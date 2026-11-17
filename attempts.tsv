@@ -653,3 +653,4 @@
 43832481467	2026-11-16T08:36:49Z	GroupApproximation/Sofic/LiteralBaseP13RotationReplay/TorsionTrace9.lean	torsionTrace9
 43933866831	2026-11-16T18:56:09Z	GroupApproximation/Sofic/LiteralBasePropertyTBridge.lean	base_hasKazhdanPropertyT_of_rotation
 44003137198	2026-11-17T02:28:39Z	GroupApproximation/Sofic/LiteralBaseRelations.lean	baseRelator_eq_one
+44071438899	2026-11-17T11:10:32Z	GroupApproximation/Sofic/LiteralBaseRotationMatrix.lean	rotationGeneratorToMatrix_kills
