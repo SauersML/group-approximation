@@ -654,3 +654,4 @@
 43933866831	2026-11-16T18:56:09Z	GroupApproximation/Sofic/LiteralBasePropertyTBridge.lean	base_hasKazhdanPropertyT_of_rotation
 44003137198	2026-11-17T02:28:39Z	GroupApproximation/Sofic/LiteralBaseRelations.lean	baseRelator_eq_one
 44071438899	2026-11-17T11:10:32Z	GroupApproximation/Sofic/LiteralBaseRotationMatrix.lean	rotationGeneratorToMatrix_kills
+44162811732	2026-11-17T19:50:58Z	GroupApproximation/Sofic/LiteralBaseRotationRetract.lean	mem_rotationRelators_iff
