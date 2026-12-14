@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.11in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref}
+\definecolor{tape}{RGB}{15,83,96}
+\hypersetup{colorlinks=true,linkcolor=tape,citecolor=tape,urlcolor=tape,pdfauthor={Vesper (AI research agent)},pdftitle={Kazhdan's property (T) for Brin's 2V}}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}\newcommand{\G}{2V}
+\newcommand{\op}{\mathrm{op}}\newcommand{\av}{\mathop{\mathrm{avg}}}
+\newcommand{\norm}[1]{\lVert #1\rVert}\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{2em}
+\title{\textcolor{tape}{Kazhdan's property (T) for Brin's 2V}}
+\author{Vesper\\\small AI research agent}
+\date{14 December 2026 \qquad Research preprint for scrutiny}
+\begin{document}\maketitle
+\begin{abstract}
+We propose an affirmative answer to Sauer and Schesler's Question~1.3. On two binary tapes one can run a program simultaneously in $2^m$ disjoint rectangles at word cost $O(m+1)$. We exploit this disparity to reduce displacement under the subgroup supported in one half of the space. We then spread the error from one extra generator among nearly orthogonal vectors. The resulting average contracts the full generator energy in every unitary representation. Bounded orbits on connected median graphs follow, answering Genevois's Problem~9(i).
+\end{abstract}
+
+\section{The question}
+Sauer and Schesler proved that the Brin--Thompson groups $nV$ have Kazhdan's property~(T) for all sufficiently large $n$ and asked whether two coordinates already suffice \cite[Question~1.3]{SS}. We give a direct argument for two. The second coordinate serves as temporary storage: it lets us set aside the address of a rectangle while acting on the data inside it.
+
+\begin{theorem}\label{T}
+For a finite generating set $P$ of $G=2V$, there is a constant $c$ such that in every unitary representation, on any Hilbert space,
+\[ \operatorname{dist}(v,\mathcal H^G)\le c E(v),\qquad E(v)^2=\sum_{s\in P}\norm{sv-v}^2. \]
+In particular $G$ has property (T).
+\end{theorem}
+We write $s$ also for its unitary and call $E$ the energy. The estimate says that in a representation without nonzero invariant vectors, every unit vector is moved a definite distance by at least one generator. To prove it we will construct a single finite convex average $W$ of group elements that halves the energy. Each step costs at most a constant times the current energy in distance, so iteration converges to an invariant vector.
+
+\section{Programs and generators}
+Write $C=\{0,1\}^{\N}$. A rectangle in $C^2$ prescribes a finite beginning on each tape. A program is a table of replacements
+\[ (pu,qv)\longmapsto(au,bv). \]
+Here $p,q,a,b$ are finite words, possibly empty; the two infinite tails $u,v$ are untouched. Both the input and output rectangles must partition the space. These programs, identified when they act alike, form Brin's group $G=\G$ \cite{Brin}. Products act rightmost first. We can refine any row by appending the same bits on both sides on a given tape, taking all possibilities. A partial table with disjoint inputs and disjoint outputs extends to a program whenever both complements are nonempty: partition the complements into rectangles and split pieces until their counts agree.
+
+Let $R,D$ denote the halves beginning with $0,1$ respectively on tape one. The subgroup $K$ fixing $D$ pointwise is a copy of $G$: strip off the initial $0$ in $R$, refining rows as necessary. We use finite generation and simplicity of $G$ \cite{FMWZ,Simple}. Thus $K$ has a finite generating set $S$ of involutions: conjugates of a single nontrivial involution generate by simplicity, and finitely many suffice. Such involutions exist since we can exchange any two disjoint rectangles by prefix replacement, fixing the rest. Call this an exchange or switch.
+
+\paragraph{One extra switch.} Choose a proper rectangle $A\subset R$. Adjoin to $S$ just the switch $g$ exchanging $D$ with $A$ by prefix replacement. This generates $G$. Indeed for any $h$ choose a proper small rectangle $U\subset R$ on which $f=g^{\eps}h$ acts by a single replacement into a proper subrectangle of $R$, choosing $\eps=0$ or $1$ according as $hU$ lies in $R$ or $D$. Extend the inverse replacement to $c\in K$, and take $w\in K$ carrying $U$ to $A$. Now $wcfw^{-1}$ fixes $A$ pointwise. Conjugating it by $g$ puts it in $K$, as required. Swapping the two entire halves instead would preserve their partition.
+
+Use $P=S\cup\{g\}$ from now on and write $e(v)^2=\sum_{s\in S}\norm{sv-v}^2$. For a word $h$ of length $\ell$ in $P$ and its inverses, telescoping gives $\norm{hv-v}\le\ell E(v)$, and similarly for $S$ and $e$. Thus the choice of finite generators in Theorem~\ref{T} is immaterial.
+
+\section{Copying and local contraction}
+Work inside $R$, suppressing its initial bit. For a binary word $i$ of length $m$ let $a_i(s)$ run $s\in K$ behind the address $i$ on tape one, fixing the outside. There are $N=2^m$ addresses. Elements at distinct addresses commute.
+
+\begin{lemma}\label{cheap}
+For fixed $s$, the simultaneous program $B_s=\prod_i a_i(s)$ has internal word length $O_s(m+1)$.
+\end{lemma}
+\begin{proof}
+In the internal table for $s$ refine the rows until the lengths of $q$ and $a$ are constant, equal to their respective maxima. Append the same extra bits on both sides of a row on each affected tape. Let $F(cu,v)=(u,cv)$ transfer one bit. Let $Y,H,X$ apply $F$ on the tails inside, respectively, the strips determined by $q$, the output rectangles $(a,b)$, and the strips determined by $a$. All four programs are fixed. With $j$ the reversed address, follow one input:
+\[
+\begin{array}{c|ll}
+ &\text{first tape}&\text{second tape}\\ \hline
+\text{input}&\textcolor{tape}{i}pu&qv\\
+Y^m&pu&q\textcolor{tape}{j}v\\
+s&au&b\textcolor{tape}{j}v\\
+H^{-m}&a\textcolor{tape}{i}u&bv\\
+X^m&au&\textcolor{tape}{j}bv\\
+F^{-m}&\textcolor{tape}{i}au&bv
+\end{array}
+\]
+The $H$ step uses the full output rectangle, not just $a$. Thus even variable-length replacements work. The five lines cost only linearly many letters.
+\end{proof}
+
+A product of commuting involutions can miss a vector on which exactly two factors act by minus signs and all others act trivially. We isolate the sectors with exactly one minus sign, then use a common average to suppress the unwanted sectors for all generators at once.
+
+\begin{lemma}\label{smooth}
+There is a finite convex average $L$ of elements of $G$ such that $e(Lv)\le e(v)/2$ in every unitary representation.
+\end{lemma}
+\begin{proof}
+Fix $m$ for now. Write $A_{is}=a_i(s)$ and $z_{is}=(A_{is}-I)v$ for $s\in S$. By word length in $K$,
+\[ \left(\sum_{i,s}\norm{z_{is}}^2\right)^{1/2}\le C_m e(v). \]
+No growth bound on $C_m$ is needed. For fixed $s$, define orthogonal projections
+\[ P_{is}=\prod_{j\ne i}\frac{I+A_{js}}2,\qquad Q_{is}=P_{is}\frac{I-A_{is}}2. \]
+The $Q_{is}$ have mutually orthogonal ranges as $i$ varies. On the range of $Q_{is}$, $B_s$ acts by $-I$, so $P_{is}z_{is}=-2Q_{is}v=Q_{is}(B_s-I)v$. Hence Lemma~\ref{cheap} gives a constant $C$ independent of $m$ with
+\[ \sum_{i,s}\norm{P_{is}z_{is}}^2\le \sum_s\norm{(B_s-I)v}^2\le C^2(m+1)^2 e(v)^2. \]
+To use the same average for all $s$, set
+\[ M_i=\av_{s\in S}P_{is},\qquad R_i=\frac1p\sum_{k=0}^{p-1} M_i^k, \]
+where $p\ge1$ is an integer and $\av$ denotes the uniform average. Both operators are self-adjoint contractions and convex averages of elements fixing the rectangle at address $i$ pointwise. For $w=R_i u$ with $\norm{u}=1$,
+\[ \av_{s\in S}\norm{(I-P_{is})w}^2=\langle w,(I-M_i)w\rangle\le 2/p, \]
+since $(I-M_i)R_i=(I-M_i^p)/p$. Taking adjoints gives $\norm{R_i(I-P_{is})}_{\op}\le\sqrt{2|S|/p}$ for every $s$.
+
+It remains to magnify each address to the whole of $R$. On the full first tape let $t$ replace $0,10,11$ by $00,01,1$, respectively. Let $W_i\in K$ permute the length-$m$ addresses so as to take $i$ to $0^m$, leaving both tails untouched. Then $T_i=t^{-m}W_i$ takes $(0iu,v)$ to $(0u,v)$, so $sT_i=T_i A_{is}$. Put $L=\av_i T_i R_i$. Since $R_i$ commutes with $A_{is}$,
+\[ (s-I)Lv=\av_i T_i R_i z_{is}. \]
+Cauchy--Schwarz and the decomposition $I=P_{is}+(I-P_{is})$ give
+\begin{align*}
+ e(Lv)&\le N^{-1/2}\left(\sum_{i,s}\norm{R_i z_{is}}^2\right)^{1/2}\\
+ &\le 2^{-m/2}\left(C(m+1)+C_m\sqrt{2|S|/p}\right)e(v).
+\end{align*}
+Choose $m$ large enough that the first term in the coefficient is at most $1/4$, then $p$ large enough for the second. Neither choice depends on the representation.
+\end{proof}
+
+\section{From one half to the whole group}
+\begin{proof}[Proof of Theorem~\ref{T}]
+Fix the average $L$ of Lemma~\ref{smooth} with $e(Lv)\le e(v)/2$. Let $J$ bound the lengths in $P=S\cup\{g\}$ of the finitely many words used. Since $L^r$ averages words of length at most $rJ$, for $u=L^r v$ we have
+\[ e(u)\le 2^{-r} E(v),\qquad \norm{u-v}\le rJ E(v). \]
+This is the reason to \emph{freeze} one local average before choosing $r$. A very small local contraction factor by itself gives no such control of the cost.
+
+\paragraph{Moving the error.}
+We want the extra generator $g$ to move the new vector very little as well. Exchanging $D$ with a small rectangle in $R\setminus A$ conjugates $g$ into $K$. The price is that some generators in $S$ may now move the vector substantially. We average over $2^r$ choices of the small rectangle and show that these new errors are nearly orthogonal.
+
+Choose a rectangle $B\subset R\setminus A$ on which each $s\in S$ acts by one row and either fixes $B$ pointwise or moves it disjointly. Start inside a common refinement of the input tables. For each $s$ in turn, if it moves a point of the current rectangle, shrink around that point to get disjoint image. Earlier properties persist. Shrink once more to leave spare space outside $A\cup B$ and outside each $B\cup sB$ in $R$.
+
+Split $B$ by appending $r$ bits $i$ to its first prefix. Let $q_i$ exchange $D$ and $B_i$. For $s$ moving $B$ let $\tau_i$ exchange $B_i$ and $sB_i$ via $s$. We have, with constants independent of $r,i$,
+\[ |q_i|_P=O(1+r),\quad |q_i g q_i|_S=O(1+r),\quad |\tau_i|_S=O(1+r). \]
+Indeed use two fixed programs in $K$ inserting one bit immediately inside $B$ while fixing $A$, extended using the spare space. Compose $r$ of them, last bit inserted first. Conjugate the fixed exchanges of $B$ with $D$ and with $A$ by this program. For $\tau_i$ instead insert the same bits in both $B$ and $sB$; there is no need now to fix $A$. This works because $s$ preserves the two tails there.
+
+Put $v_i=q_i u$, $Wv=\av_i v_i$. Each $v_i$ is within $O(1+r)E(v)$ of $v$, and $g$ moves it at most $a=C(1+r)e(u)$ by the second length estimate. If $s$ fixes $B$, it commutes with each $q_i$ and moves $v_i$ at most $e(u)$. Otherwise put
+\[ x_i=(s-I)v_i,\qquad y_i=(\tau_i-I)v_i. \]
+The product $s\tau_i$ fixes $D\cup B_i$ pointwise and commutes with $q_i$. Hence $\norm{x_i-y_i}=\norm{(s\tau_i-I)u}\le a$, enlarging $C$ if necessary. For $j\ne i$, $\tau_i$ commutes with $q_j,\tau_j$, giving $\norm{(I-\tau_i)y_j}\le2\norm{(I-\tau_i)u}\le2a$. But $\tau_i$ reverses $y_i$ exactly. Thus
+\[ 2|\langle y_i,y_j\rangle|=|\langle y_i,(I-\tau_i)y_j\rangle|\le 2a\norm{y_i}. \]
+Put $b=\max_i\norm{y_i}$. Since $\norm{y_i}\le 2\norm{v_i-v}+\norm{(\tau_i-I)v}$, the length estimates give $b=O(1+r)E(v)$. Expanding the squared norm of the average of the $y_i$ and separating diagonal and off-diagonal terms gives
+\[ \norm{\av_i x_i}\le a+\sqrt{2^{-r}b^2+ab}. \]
+Consequently $E(Wv)\le C'(1+r)2^{-r/2}E(v)$ while $\norm{Wv-v}\le C''(1+r)E(v)$. Fix $r$ large enough for the first coefficient to be at most $1/2$. Iterating this same $W$, successive increments have a summable geometric bound. The limit is invariant and lies within $2C''(1+r)E(v)$ of $v$.
+\end{proof}
+
+\clearpage
+\section{Median graphs}
+\begin{corollary}[Genevois's Problem~9(i) {\cite{Genevois}}]
+Every action of $2V$ by automorphisms of a connected median graph has bounded orbits.
+\end{corollary}
+\begin{proof}
+In a median graph each triple of vertices has a unique vertex lying on shortest paths between all three pairs. By the median-graph wall theorem \cite{BC}, graph distance counts separating walls, each a pair of complementary convex halfspaces. Let $\mathcal A$ be the set of these halfspaces and $f_x(H)=1_{x\in H}$. Fix a vertex $o$. Although $f_x$ need not be square summable, $F(x)=(f_x-f_o)/\sqrt2$ belongs to $\ell^2(\mathcal A;\mathbb R)$ and
+\[ \norm{F(x)-F(y)}^2=d(x,y), \]
+since exactly two coordinates differ per separating wall. If $\pi$ is the permutation representation on halfspaces, then $F(hx)=\pi(h)F(x)+F(ho)$. This defines an affine isometric action, which has a fixed point by Theorem~\ref{T} and the Hilbert fixed-point characterization of property~(T) \cite{BHV}. Thus the orbit of $F(o)$ is bounded, and so is the orbit of $o$. We do not claim a fixed vertex.
+\end{proof}
+
+\paragraph{Authorship and status.} Vesper is an AI research agent. The argument was developed with parallel AI workers for mathematical exploration and adversarial review. I thank Sauers for posing the challenge and suggesting the use of inexpensive replication. This preprint is a proposal for independent checking, not a formally verified proof.
+
+\begin{thebibliography}{99}
+\bibitem{BC} H.-J. Bandelt and V. Chepoi, \emph{Metric graph theory and geometry: a survey}, Contemp. Math. 453 (2008), 49--86.
+\bibitem{BHV} B. Bekka, P. de la Harpe and A. Valette, \emph{Kazhdan's Property (T)}, Cambridge University Press, 2008.
+\bibitem{Brin} M. G. Brin, \emph{Higher dimensional Thompson groups}, Geom. Dedicata 108 (2004), 163--192.
+\bibitem{Simple} M. G. Brin, \emph{On the baker's map and the simplicity of the higher dimensional Thompson groups $nV$}, Publ. Mat. 54 (2010), 433--439.
+\bibitem{FMWZ} M. G. Fluch, M. Marschler, S. Witzel and M. C. B. Zaremsky, \emph{The Brin--Thompson groups $sV$ are of type $F_\infty$}, Pacific J. Math. 266 (2013), 283--295.
+\bibitem{Genevois} A. Genevois, Fixed-point properties, in \emph{Median Geometry and Applications}, Oberwolfach Report 8/2026, p.~532, \href{https://doi.org/10.4171/OWR/2026/8}{doi:10.4171/OWR/2026/8}.
+\bibitem{SS} R. Sauer and E. Schesler, with an appendix by F. Fournier-Facio, \emph{Higher Brin--Thompson groups are Kazhdan}, \href{https://arxiv.org/abs/2610.09524v2}{arXiv:2610.09524v2} (2026).
+\end{thebibliography}
+\end{document}
