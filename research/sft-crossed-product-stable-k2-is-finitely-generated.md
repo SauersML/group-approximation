@@ -12,6 +12,8 @@ distinct_from:
 **OPEN.** Let `Ω` be a free minimal `Z^2`-SFT such that `R = LC(Ω, F_q) ⋊ Z^2` is finitely
 presented. Then `K_2(R)` is a finitely generated abelian group.
 
+**Partial answer, 2026-12-15.** Yes over the two-element field. For general finite fields the exact remaining test is finiteness of first cohomology with locally constant coefficients in the multiplicative group. See [[plane-crossed-product-k2-by-torus-assembly]], [[plane-crossed-product-fp-by-finite-cohomology]] and [[binary-plane-elementary-one-extra-relation]]. The universal quantifier over fields remains open. The attempts below predate this reduction.
+
 ## Attempts
 
 - **It is nonzero.** `z2-crossed-product-steinberg-kernel-is-nonzero` gives a class of order divisible

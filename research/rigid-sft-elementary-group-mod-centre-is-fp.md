@@ -15,6 +15,8 @@ This is gate (b) of `sofic-fp-simple-kazhdan-group-from-fp-simple-ring` and of
 `fp-simple-kazhdan-linear-sofic-group-exists`. For `n >= 4`, simplicity of `EL_n(R)` modulo centre
 follows from the `n = 3` box-tower argument, transcribed with more indices.
 
+**Partial answer, 2026-12-15.** Yes over the two-element field. For general finite fields the exact remaining test is finiteness of first cohomology with locally constant coefficients in the multiplicative group. See [[plane-crossed-product-k2-by-torus-assembly]], [[plane-crossed-product-fp-by-finite-cohomology]] and [[binary-plane-elementary-one-extra-relation]]. The universal quantifier over fields remains open. The attempts below predate this reduction.
+
 ## Attempts
 
 - **Reduction.**
