@@ -1,0 +1,13 @@
+# One common semicircular witness for the whole interval of algebras
+
+Addendum to `tri-php.md`. Use G = GL_n(R) and E = EL_n(R), or any countable discrete group G and subgroup E in which the alternating construction of that note always places its t_i. Assume the construction works for arbitrary finite F⊂G with 1∈F, giving C_i=D_i and all translates disjoint. The following implication is not just permanence of a group property. Between C*_r(E) and C*_r(G) take **any** intermediate C*-algebra A, not necessarily a group algebra. Give all these algebras the restriction of the faithful regular trace. Assume E nontrivial.
+
+All A are completely selfless, via the **same** external isometry and a real part from the smallest algebra. To see this, realize the inclusions on ℓ²G, let B=B(ℓ²G) with state ω at δ_e and apply Ozawa, arXiv:2508.07938, Theorem 13. For finite F containing the identity choose n pairs as in `tri-php.md`. Suppress regular representation symbols and put P_i=1_{C_i}, P′_i=t_i⁻¹(1−P_i)t_i, both diagonal. Set
+
+    W=(2n)^(−1/2) Σ_i (P_i t_i + P′_i t_i⁻¹).
+
+The 2n range projections are mutually orthogonal. Therefore W*W=1−Σ_i(P_i+P′_i)/(2n), and W* a W=0 for each a∈F other than 1 by translate disjointness. Moreover W+W*=(2n)^(−1/2)Σ_i(t_i+t_i⁻¹), which is in C*_r(E) exactly. Since at most one of the 2n projections covers a given point x, ‖W*δ_x‖≤(2n)^(−1/2). Thus ω(aWW*a*)→0 for every finite sum of translations and then every a∈C*_r(G), by norm density and ‖W‖≤1. Take increasing finite sets exhausting G and n tending to infinity. In a free ultrapower of B we get an isometry with W* a W=τ(a) and ω^ω(aWW*a*)=0 on the largest algebra, with real part in the ultrapower of the smallest. Ozawa's Theorem 13 applies simultaneously to every intermediate algebra. The vector state on B has faithful GNS representation because Bδ_e=ℓ²G and the defining action is faithful; faithfulness as a state on B is not needed.
+
+Here is the useful split: mixed alternation in the big group, separators in the small group. The large algebra determines the tests; the small algebra supplies all the witnesses. It would not suffice to know that both endpoints separately were completely selfless.
+
+In the binary minimal subshift case, n≥2 (matrix size, independent of the summation parameter), arbitrarily large finite elementary abelian 2-subgroups in E give dyadic projection traces already in the smallest algebra. Thus Robert regularity and the dense K₀ trace criterion give strict comparison, stable rank one and real rank zero throughout. This does not assert that all those intermediate algebras are isomorphic or have the same K-theory. No general claim about arbitrary C*-simple groups.
