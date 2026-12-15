@@ -1,0 +1,45 @@
+# One marked limit for infinitely many mutually incompatible finitely presented groups
+
+15 December 2026. Research proof, conditional on the fixed-zoom construction in conclusion72, its group bridge, and the graph's Grigorchuk estimates. The alphabet and verifier are mathematical specifications, not a computer-verified tiling. No priority claim.
+
+**Statement.** There is a countable family of finitely presented infinite simple groups with property (T), linear sofic over the binary field, with no nontrivial homomorphism between distinct members in either direction. Each admits markings by five involutions converging to the *same* marked torsion LEF group of intermediate growth. For any requested radius one may choose a marking on each member and on a finite simple group so that the labelled balls, partial multiplication and exact orders of all their elements agree with the limit through that radius. In particular all the infinite simple groups have non-uniform exponential growth. The markings depend on the radius. There is no assertion of an infinite marked group being LEF merely because it admits these changing markings.
+
+## Amplifying the same ring, not changing the group
+
+For each odd prime p take b=2p and use a fixed sufficiently large N=b^t in the replacement construction of stationary72 with the conventions of conclusion72. The parameter change is justified in dyadic73-review, scales73-review and prufer73-review: compute the new base in both the rule and verifier; store full-width canonical anchors and reduce modulo N before rotating their data by the row modulo three. Three consecutive interior rows suffice for the one-bit recurrence witness. There is no use of a homomorphism from the cyclic group of order N to one of order three. For fixed b all geometric slack and polynomial-time estimates hold for sufficiently large t. Use X_b for this shift, R_b for the algebraic binary plane crossed product and G_b for E₅(R_b). The finite presentation, simplicity, property (T) and rank approximation are as in conclusion72 and bridge72-review.
+
+The origin-phase corner is a copy of the same ring, with displacement g sent to Ng on that corner. Its N² translates partition the identity, giving R_b ≅ M_(N²)(R_b) as unital rings. This is not extraction of a square root of a matrix size or an isomorphism of the free modules of ranks one and two. Iterate entrywise. For **any** sufficiently large common integer n, take j separately for each b so large that 2tj≥n and s=2^(2tj−n)p^(2tj) exceeds the number of ring generators by at least three. Ordinary block expansion gives
+
+    G_b ≅ E_(5·2^n)(A),   A=M_s(R_b).
+
+A block root expands into commuting entries. Within-block roots are brackets through another block. This proves the asserted group equality in both directions.
+
+## Why homomorphisms cannot survive
+
+Inside an amplified binary scalar group take a single p-cycle z. Further amplifications repeat each cycle in packets divisible by p. Interlace p copies to obtain a p-th root and repeat, keeping the inactive complement fixed. This embeds a Prüfer p-group with the same initial z. Killing z in any homomorphism kills the full finite simple binary matrix group at its initial stage, then all elementary roots by taking brackets with unit roots. See prufer73-review for the construction in all ranks at least two.
+
+In the target GL_a(R_c), c=2q for q≠p an odd prime and a fixed finite integer, normalized orbit rank of each idempotent lies in D⁻¹ℤ[1/c] for a fixed D independent of any finite scalar extension. The proof in scales73-review and prufer73-review uses only occurring two-by-two patterns for the frequency denominator and generation of K₀ by clopens from the degree-zero version of torus71. It uses neither a real-valued additive trace on the binary ring nor an assumption that all idempotents are themselves clopens.
+
+If the image of z were nontrivial, the projection off its fixed space, 1−p⁻¹Σ z^i for 0≤i<p in the target, would have strictly positive rank. A root of order p^k expresses this same projection over a splitting field as the sum of the primitive character projections, including possible zeros. Frobenius orbits on their labels have length ord_(p^k)(2), with equal ranks within each orbit. Therefore this one positive rank belongs to ord_(p^k)(2) D⁻¹ℤ[1/c] for every k. The orders have unbounded p-part, impossible. This proves the stronger obstruction into every GL_a(R_c), even though finite binary subgroups of unbounded size occur. It is vital that z be fixed during amplification. This argument does not apply to the characteristic prime. The auxiliary centralizer approach is recorded separately in scales73-review; it is not required here.
+
+## Why the labelled balls nevertheless coincide
+
+Use the notation and right-action convention of torsion73-review. A cyclic permutation matrix C and the matrix B=E₁₁+Σ r_i E_(2,i+2) for a fixed finite list of ring generators of R_b generate A: B²=E₁₁, multiplication by powers of C gives all matrix units, and sandwiching B then recovers each generator. I,C,B are binary linearly independent. Before the distant supports meet, the lamp entries use only this additive three-dimensional space, not its multiplication. The initial four-dimensional encoding using a separate diagonal is described in common73-review; the three-dimensional one is the version used below.
+
+Start with the full markings of `el-small-ball-generating-sets-from-grigorchuk-levels` on five sheets with these coefficients. The normal form, depth test and power test in torsion73-review give the common marked limit
+
+    (Sym(5)^(X) × Sym_fin(X) × (𝔽₂³)^(X)) ⋊ Γ,
+
+where Γ is the first Grigorchuk group, X is the orbit of the all-ones ray and the powers in parentheses are restricted sums. The three factors are distinguished; the two occurrences of the same ray in the notation do not identify their supports. In particular this is the **full-label** limit. For five labels use the subgroup generated by the five words of common73-review, not an assumed equality with the whole semidirect product.
+
+More explicitly use the base involutions a,b,c and P=r L U(B), Q=t U(C), where r,t are pentagon reflections on the η fibre whose product is a five-cycle, L the sheet-one link, and U the sheet-two-to-three lamp. Here b,t denote labels, not the zoom parameters. The initial supports commute across types. The square of PQ gives a fibre rotation, and its translates give independent rotations everywhere. Commuting P with the rotation at the other link endpoint gives a three-cycle. The connected triple argument in common73-review gives alternating permutations and hence t. This isolates U(C); taking root brackets yields U(I) from a power of C, so all transpositions are available, and then U(B). This generation proof is for the finite-level groups, not the limit. It also works for A=𝔽₈ with I,C,B any such ordered basis, replacing the cyclic permutation order by the multiplicative order of C. The corresponding SL_(5·2^n)(𝔽₈) is finite simple since 7 does not divide the dimension.
+
+For clarity, one conservative common radius for labelled balls *with partial multiplication and exact element orders* is
+
+    floor(min(2^(n−5)/9, 2^((n−13)/5)/3)).
+
+Indeed substitute at most three letters per new generator. Three words suffice to test partial multiplication, or two and a generator for labelled edges. For the orders one must test the expanded power before invoking separation. The explicit torsion bound in torsion73-review does this for full-label word lengths at most floor(2^((n−13)/5)). This radius tends to infinity independently of p. No stronger order exponent from the optional refinement is needed.
+
+The limit subgroup is torsion (locally finite kernel under the projection to a torsion group) and LEF by the finite simple comparisons. The imported upper estimate on balls passes to the limit one fixed length at a time. For the lower bound, toggle nontrivial independent fibre rotations at k orbit points within distance k; the orbit is infinite and connected and each toggle costs O(k) by conjugation. This yields ≥2^k elements in radius O(k²). Hence the limit has intermediate growth. Ball agreement and submultiplicativity now make the infimum of exponential growth rates of each G_b equal to one. Each fixed marking gives exponential growth: even without (T), the diagonal translation and binary lamp in dyadic73-review give exponentially many words. In particular the growing torsion windows do not mean the infinite groups are torsion.
+
+**Limits and attribution.** The small-ball mechanism uses the Sauer–Schesler and Grigorchuk level estimates and their elementary-group transfer in the earlier graph. The stationary tiling witness, assembly and stabilization inputs are separate research proofs. The new combination concerns one common labelled limit and simultaneous exact-order windows for an antichain of fixed groups. It proves no ordinary soficity, no uniform finite presentation length in these markings, and no separation of groups merely by the presence of arbitrarily large finite subgroups.
