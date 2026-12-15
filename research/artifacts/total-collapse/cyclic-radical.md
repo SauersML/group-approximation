@@ -1,0 +1,13 @@
+# Ambient normal generation rules out cyclic tracial quotient
+
+**Audit: pass.** Checked local shallow Cairn history a42df266, 866498a8 (recheck-normal-generation), and via git show hyperlinear-residual-restricts-along-amenable-quotients, mf-nonhyperlinear-residual-with-amenable-quotient-is-critical, fp-quotient-iff-kernel-finitely-normally-generated.
+
+Let N normal in countable G be normally generated in G by finite S, and Res(N)=N. Every norm matrix corona representation of G kills N. Take unitaries U lifting all G letters. For some finite null words F on N letters and constant K, all assignments V on N satisfy
+
+    sum_S ||V_s-I||_HS² ≤ K sum_F ||r(V)-I||_HS².
+
+Indeed finite normalized HS tests force every s below distance one by exhaustion and ultraproduct. For maximum normalized squared displacement b>0 on S, tensor the direct sum of V, conjugate V and two identities ceil(8/b) times. A word of normalized squared displacement h now has normalized trace (1-h/4)^ceil(8/b). A maximizer moves more than one, while squared errors increase by at most 6/b. Clearing dimension proves the inequality.
+
+Write A(t) for summed counts over S of singular values of U_s-I above t. Express each letter x of F as a product of G-conjugates of S and inverses, using the tautology for s in S. Evaluate each expression with only central factors rounded to identity on deviations ≤t and all conjugators unchanged. These V_x differ from U_x by O(t)+o(1) in operator norm and from I by rank O(A(t)). Thus for fixed 0<t<a, eventually a² A(a) ≤ C t² A(t) by applying the inequality to V (test errors have rank O(A(t)) and operator norm O(t)). Since N is perfect by intrinsic collapse, write each s as a product of commutators of N elements, expanding arguments as above. Now delete deviations above a in central factors only. Rank cost is O(A(a)), each edited argument is O(a) from I, and each commutator O(a²). Including o(1) expression errors gives eventually A(Da²) ≤ D A(a), D independent of fixed a. Set t=Da², take a arbitrarily small with CD³a²<1; then A(a)=0 eventually. Conjugators are parameters, not part of the edited assignment, even when also N letters. Mere ambient invisibility would not suffice: tests might involve uncontrolled letters outside N.
+
+For N=Res(G) and G/N amenable, Res(N)=N by residual restriction. If G finitely generated and G/N finitely presented, map a finite rank free group onto G; finite normal generators of the kernel of the composite onto G/N map to normal generators of N. No finite presentation of G needed. Thus for finitely generated weak MF nonhyperlinear G, an amenable maximal hyperlinear quotient cannot be finitely presented, in particular cannot be cyclic. This obstructs any such lamp upgrade.
