@@ -11,8 +11,6 @@ requires:
   - free-minimal-subshifts-all-rf-iff-virtually-cyclic
   - free-minimal-subshift-el-groups-all-lef-iff-virtually-cyclic
   - labbe-wang-shift-crossed-product-is-exactly-matricial
-  - subshift-crossed-product-ring-has-bass-stable-rank-at-most-two
-  - minimal-cantor-crossed-product-is-an-exchange-ring
   - subshift-crossed-product-algebraic-cartans-are-conjugate
   - fp-simple-finite-group-models-reduce-to-alternating-constituents
   - hyperlinear-groups-embed-in-simple-kazhdan-hyperlinear-groups

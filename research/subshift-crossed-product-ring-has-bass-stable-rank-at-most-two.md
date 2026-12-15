@@ -7,9 +7,15 @@ distinct_from:
   vaserstein-local-stable-range-normal-subgroups: that is Vaserstein's theorem giving standard normal subgroups below the stable rank; this asks whether its hypothesis at n = 3 holds for the subshift ring.
 artifacts:
   - research/artifacts/sk-stable-rank-b-stepanov-route-2026-09-13.md
+  - research/artifacts/total-collapse/surplus69b-review.md
+  - research/artifacts/total-collapse/unit69-audit.md
+  - research/artifacts/total-collapse/surplus69-check.md
+root: true
 ---
 
-**OPEN.** Let `X` be an infinite minimal subshift, `K` a field and `R = LC(X,K) ⋊_T Z`. Is `sr(R) ≤ 2`? Stronger: is
+**Research proof, 2026-12-15.** Yes, including the stronger question: the Bass stable rank is one. See [[free-lattice-clean-stable-range]]. The earlier attempts and open-status statements below are historical.
+
+Original question. Let `X` be an infinite minimal subshift, `K` a field and `R = LC(X,K) ⋊_T Z`. Is `sr(R) ≤ 2`? Stronger: is
 `sr(R) = 1`? That would be the algebraic analog of Putnam's theorem that `C(X) ⋊ Z` has stable rank one.
 
 **Why it was asked.**

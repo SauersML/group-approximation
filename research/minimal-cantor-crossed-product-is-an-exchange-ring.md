@@ -8,9 +8,14 @@ distinct_from:
 artifacts:
   - research/artifacts/sk-stable-rank-a-shortcut-2026-09-13-part1.md
   - research/artifacts/sk-exchange-2026-09-14-part1.md
+  - research/artifacts/total-collapse/clean69b-audit.md
+  - research/artifacts/total-collapse/clean69-review.md
+root: true
 ---
 
-**OPEN.** Let `k` be a field, `(X,T)` a minimal homeomorphism of the Cantor set, and `R = LC(X,k) ⋊_T Z`. Is `R`
+**Research proof, 2026-12-15.** Yes. In fact every element is a sum of an idempotent and a unit. See [[free-lattice-clean-stable-range]]. The earlier attempts and open-status statements below are historical.
+
+Original question. Let `k` be a field, `(X,T)` a minimal homeomorphism of the Cantor set, and `R = LC(X,k) ⋊_T Z`. Is `R`
 an exchange ring, i.e. for every `a ∈ R` is there an idempotent `e ∈ aR` with `1 − e ∈ (1−a)R`?
 
 If yes, `standard-normal-structure-makes-simple-ring-el-simple` and Preusser's Theorem 3

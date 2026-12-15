@@ -9,9 +9,15 @@ distinct_from:
   subshift-crossed-product-ring-has-bass-stable-rank-at-most-two: that is the same question for infinite minimal subshifts, landed independently by sk-stable-rank-b; this is the general minimal Cantor case, which implies it through subshift-bass-stable-rank-from-minimal-cantor-case.
 artifacts:
   - research/artifacts/sk-stable-rank-a-shortcut-2026-09-13-part1.md
+  - research/artifacts/total-collapse/surplus69b-review.md
+  - research/artifacts/total-collapse/unit69-audit.md
+  - research/artifacts/total-collapse/surplus69-check.md
+root: true
 ---
 
-**OPEN.** Let `k` be a field, `(X,T)` a minimal homeomorphism of the Cantor set, and `R = LC(X,k) ⋊_T Z`. Is
+**Research proof, 2026-12-15.** Yes, including the stronger question: the Bass stable rank is one. See [[free-lattice-clean-stable-range]]. The earlier attempts and open-status statements below are historical.
+
+Original question. Let `k` be a field, `(X,T)` a minimal homeomorphism of the Cantor set, and `R = LC(X,k) ⋊_T Z`. Is
 `sr(R) ≤ 2`? Is it `1`?
 
 If yes, `standard-normal-structure-makes-simple-ring-el-simple` gives simplicity of `EL_3(R)/Z` from Vaserstein's
