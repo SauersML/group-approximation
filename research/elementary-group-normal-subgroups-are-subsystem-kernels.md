@@ -3,9 +3,18 @@ rg: 2
 id: elementary-group-normal-subgroups-are-subsystem-kernels
 kind: claim
 title: Normal subgroups of EL_n over an aperiodic subshift crossed product are exactly the restriction kernels to subsystems
+artifacts:
+  - research/artifacts/total-collapse/open-cut68.md
+  - research/artifacts/total-collapse/unstable68-review.md
+  - research/artifacts/total-collapse/seam68-audit.md
+  - research/artifacts/total-collapse/detect68-audit.md
+  - research/artifacts/total-collapse/slots68-audit.md
+root: true
 ---
 
-**OPEN.** Let X ⊆ A^Z be a subshift without periodic points and n ≥ 3. Put G_X = EL_n(LC(X,F_2) ⋊ Z).
+**Research proof, 2026-12-15.** Yes. The two bounds in the subsystem sandwich coincide for every subsystem, including in the presence of accumulating minimal sets. Earlier status and attempts below are historical. See [[free-zero-dimensional-shift-steinberg-multiplier]].
+
+Original question. Let X ⊆ A^Z be a subshift without periodic points and n ≥ 3. Put G_X = EL_n(LC(X,F_2) ⋊ Z).
 
 Conjecture:
 - Y ↦ ker(G_X → G_Y) is an inclusion-reversing bijection from closed invariant subsets of X onto normal subgroups of G_X.

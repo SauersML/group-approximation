@@ -17,7 +17,7 @@ print (route `simple-kazhdan-lef-program-open-problems-conjunction`). Grouped:
 - **Acting groups.** Whether every free minimal subshift is residually finite, or has LEF elementary groups, exactly
   over virtually cyclic groups; exact matricial models for Labbé's Wang shift.
 - **Ring theory and normal structure.** Stable rank at most two and the exchange property for subshift crossed
-  products; normal subgroups as subsystem kernels for aperiodic subshifts; `EL_n` as its own Steinberg group.
+  products. The binary-field subsystem and finite-rank Steinberg questions were retired on 2026-12-15 by [[free-zero-dimensional-shift-steinberg-multiplier]].
 - **Structure.** Cartan uniqueness.
 
 Scope: open claims first landed by the sk swarm before 20:00 on 2026-09-13; later ones are wired by

@@ -2,13 +2,21 @@
 rg: 2
 id: subshift-elementary-groups-are-steinberg-groups-in-finite-rank
 kind: claim
-title: Open - is EL_n(LC(X,F_2)⋊Z) its own Steinberg group St_n, with trivial Schur multiplier, for some finite n
+title: EL_n over a minimal infinite binary-field subshift algebra is its own Steinberg group and superperfect for n at least three
 artifacts:
   - research/artifacts/sk-open-4-dictionary-2026-09-13-part1.md
   - research/artifacts/sk-open-4-dictionary-2026-09-13-part2.md
+  - research/artifacts/total-collapse/open-cut68.md
+  - research/artifacts/total-collapse/unstable68-review.md
+  - research/artifacts/total-collapse/seam68-audit.md
+  - research/artifacts/total-collapse/detect68-audit.md
+  - research/artifacts/total-collapse/slots68-audit.md
+root: true
 ---
 
-**OPEN.** Let `X` be an infinite minimal subshift and `R_X = LC(X,F_2) ⋊_T Z`. Is there a finite `n ≥ 3`, ideally
+**Research proof, 2026-12-15.** Yes for every n≥3. The Steinberg group is superperfect and the Steinberg map over F₂ is an isomorphism. Earlier status and attempts below are historical. See [[free-zero-dimensional-shift-steinberg-multiplier]].
+
+Original question. Let `X` be an infinite minimal subshift and `R_X = LC(X,F_2) ⋊_T Z`. Is there a finite `n ≥ 3`, ideally
 `n = 3`, with `St_n(R_X) → EL_n(R_X)` an isomorphism and `H_2(EL_n(R_X);Z) = 0`?
 
 A positive answer would give an explicit presentation of the note's simple Kazhdan LEF groups by Steinberg relations over

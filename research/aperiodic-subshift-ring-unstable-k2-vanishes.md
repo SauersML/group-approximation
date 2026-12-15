@@ -3,9 +3,18 @@ rg: 2
 id: aperiodic-subshift-ring-unstable-k2-vanishes
 kind: claim
 title: K_2(n, LC(Y,F_2) ⋊ Z) vanishes for every subshift Y without periodic points and every n ≥ 3
+artifacts:
+  - research/artifacts/total-collapse/open-cut68.md
+  - research/artifacts/total-collapse/unstable68-review.md
+  - research/artifacts/total-collapse/seam68-audit.md
+  - research/artifacts/total-collapse/detect68-audit.md
+  - research/artifacts/total-collapse/slots68-audit.md
+root: true
 ---
 
-**OPEN.** Let Y ⊆ A^Z be a subshift without periodic points (possibly non-minimal, possibly empty) and n ≥ 3.
+**Research proof, 2026-12-15.** Yes at every rank n≥3, with no minimality requirement. The empty case is trivial. Earlier status and attempts below are historical. See [[free-zero-dimensional-shift-steinberg-multiplier]].
+
+Original question. Let Y ⊆ A^Z be a subshift without periodic points (possibly non-minimal, possibly empty) and n ≥ 3.
 
 Claim: the kernel K_2(n, R_Y) of St_n(R_Y) → EL_n(R_Y), where R_Y = LC(Y,F_2) ⋊ Z, is trivial.
 
