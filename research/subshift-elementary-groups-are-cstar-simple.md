@@ -3,9 +3,13 @@ rg: 2
 id: subshift-elementary-groups-are-cstar-simple
 kind: claim
 title: The simple Kazhdan LEF groups EL_n(LC(X,F_2)⋊Z) are C*-simple
+root: true
+artifacts:
+  - research/artifacts/total-collapse/cstar-tri.md
+  - research/artifacts/total-collapse/cstar-tri-judge.md
 ---
 
-**OPEN.** Let `X` be an infinite minimal subshift, `n ≥ 3` and `G = EL_n(LC(X,F_2) ⋊_T Z)`. Is `C*_r(G)` simple?
+**Yes (research proof, 2026-12-15).** Let `X` be an infinite minimal subshift, `n ≥ 3` and `G = EL_n(LC(X,F_2) ⋊_T Z)`. Then `C*_r(G)` is simple. The proof by triangular displacement works already at rank two and for every intermediate group between the elementary and general linear groups. It only needs one direction of displacement. The earlier attempts below are historical. No claim of formal verification or external priority.
 
 **Known.**
 - `C*_r(G)` has a unique tracial state (`subshift-elementary-group-reduced-cstar-has-unique-trace`).
