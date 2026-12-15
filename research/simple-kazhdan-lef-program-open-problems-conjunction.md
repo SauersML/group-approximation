@@ -15,7 +15,6 @@ requires:
   - minimal-cantor-crossed-product-is-an-exchange-ring
   - elementary-group-normal-subgroups-are-subsystem-kernels
   - subshift-elementary-groups-are-steinberg-groups-in-finite-rank
-  - binary-subshift-elementary-groups-are-two-generated
   - subshift-crossed-product-algebraic-cartans-are-conjugate
   - subshift-elementary-group-lef-growth-at-least-exp-r-squared
   - subshift-elementary-group-lef-growth-tracks-complexity
