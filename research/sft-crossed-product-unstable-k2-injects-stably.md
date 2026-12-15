@@ -7,9 +7,15 @@ distinct_from:
   aperiodic-subshift-ring-unstable-k2-vanishes: that asks for vanishing of K_2(n, LC(Y,F_2) ⋊ Z) in d = 1; this is d = 2, where the kernel is nonzero in every rank, and only injectivity into K_2(R) is asked.
   leavitt-tensor-steinberg-kernel-is-stable-k2: that proves centrality and stability of the unstable kernel over Leavitt tensor hosts; this is the same stability question over a tracial Z^2 crossed product, where no Leavitt factor is available.
   rigid-sft-elementary-group-mod-centre-is-fp: that is finite normal generation of K_2(n,R); this is the stability half only.
+artifacts:
+  - research/artifacts/total-collapse/stability70.md
+  - research/artifacts/total-collapse/k2source70.md
+  - research/artifacts/total-collapse/rww70-audit.md
 ---
 
-**OPEN.** Let `Ω` be a free minimal `Z^2`-SFT such that `R = LC(Ω, F_q) ⋊ Z^2` is finitely
+**Research proof, 2026-12-15.** Yes, in every rank at least five. The earlier open-status notes are historical. This proves the stability step, not finite generation of stable K₂.
+
+Original question. Let `Ω` be a free minimal `Z^2`-SFT such that `R = LC(Ω, F_q) ⋊ Z^2` is finitely
 presented. Then there is `n >= 4` such that the stabilization map `K_2(n,R) -> K_2(R)` is injective.
 
 ## Attempts
