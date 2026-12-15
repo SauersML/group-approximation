@@ -6,9 +6,14 @@ title: Some free minimal Z^2 subshift of finite type is quantum rigid
 distinct_from:
   labbe-wang-shift-crossed-product-is-finitely-presented: that is the single instance of Labbé's shift; this is the existence statement over all free minimal Z^2 SFTs and all their recodings.
   permutive-triangle-sfts-are-quantum-rigid: that is a sufficient local mechanism, which holds for shifts with periodic points; this asks for rigidity with no periodic point at all.
+artifacts:
+  - research/artifacts/total-collapse/conclusion72.md
+  - research/artifacts/total-collapse/bridge72-review.md
 ---
 
-**OPEN.** There is a free minimal `Z^2`-SFT `Ω` that is `D`-quantum rigid for some `D`.
+**Research proof, 2026-12-15.** The stationary construction works over every field. It does not certify the old variable-scale table. See [[stationary-plane-rigid-wang-shift]] and the attached proof and review. The status discussion and attempts below are historical. Internal review only, not a claim of publication priority.
+
+Original question. There is a free minimal `Z^2`-SFT `Ω` that is `D`-quantum rigid for some `D`.
 Equivalently (`sft-crossed-product-fp-iff-quantum-rigid`), some free minimal `Z^2`-SFT has a
 finitely presented crossed-product algebra over some field.
 

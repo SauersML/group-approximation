@@ -6,9 +6,14 @@ title: Some finitely presented infinite-dimensional simple algebra over a finite
 distinct_from:
   algebra-boone-higman-conjecture: that asks for finitely presented simple envelopes of decidable algebras, built so far from Leavitt tensor hosts, which have halvable corners; this asks for one finitely presented simple algebra with a faithful rank function, which no halvable corner allows.
   sofic-fp-simple-kazhdan-group-from-fp-simple-ring: that is the group target of the ring route; this is its ring gate (a), in the strengthened rank-model form.
+artifacts:
+  - research/artifacts/total-collapse/conclusion72.md
+  - research/artifacts/total-collapse/bridge72-review.md
 ---
 
-**OPEN.** There is a finitely presented, infinite-dimensional, simple unital algebra `R` over a
+**Research proof, 2026-12-15.** Take the binary stationary plane algebra with its orbit rank model. See [[stationary-plane-rigid-wang-shift]] and the attached proof and review. The status discussion and attempts below are historical. Internal review only, not a claim of publication priority.
+
+Original question. There is a finitely presented, infinite-dimensional, simple unital algebra `R` over a
 finite field `k` with a unital homomorphism `R -> prod_omega M_(n_i)(k) / {rank-null}`.
 
 **Payoff.** By `rank-modelled-simple-rings-give-linear-sofic-projective-el`,
