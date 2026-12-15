@@ -16,8 +16,6 @@ requires:
   - elementary-group-normal-subgroups-are-subsystem-kernels
   - subshift-elementary-groups-are-steinberg-groups-in-finite-rank
   - subshift-crossed-product-algebraic-cartans-are-conjugate
-  - subshift-elementary-group-lef-growth-at-least-exp-r-squared
-  - subshift-elementary-group-lef-growth-tracks-complexity
   - accumulating-minimal-sets-el-restriction-kernel-elementary
   - fp-simple-finite-group-models-reduce-to-alternating-constituents
   - hyperlinear-groups-embed-in-simple-kazhdan-hyperlinear-groups
@@ -25,7 +23,6 @@ requires:
   - subshift-elementary-group-reduced-cstar-is-not-mf
   - fp-sofic-kazhdan-group-not-residually-finite
   - infinite-simple-kazhdan-limit-of-alternating-groups
-  - subshift-group-finite-simple-shadows-are-ring-models
   - every-subshift-elementary-group-non-uniform-growth
   - topological-full-group-derived-uniform-exponential-growth
   - subshift-elementary-groups-are-exact

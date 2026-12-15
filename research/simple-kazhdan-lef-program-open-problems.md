@@ -18,8 +18,7 @@ print (route `simple-kazhdan-lef-program-open-problems-conjunction`). Grouped:
   over virtually cyclic groups; exact matricial models for Labbé's Wang shift.
 - **Ring theory and normal structure.** Stable rank at most two and the exchange property for subshift crossed
   products; normal subgroups as subsystem kernels for aperiodic subshifts; `EL_n` as its own Steinberg group.
-- **Structure.** Cartan uniqueness; LEF growth at least
-  `exp(c r^2)` for every subshift and its dependence on complexity.
+- **Structure.** Cartan uniqueness.
 
 Scope: open claims first landed by the sk swarm before 20:00 on 2026-09-13; later ones are wired by
 sk-cairn-steward-2, which may extend this conjunction.

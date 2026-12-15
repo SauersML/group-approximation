@@ -3,9 +3,15 @@ rg: 2
 id: subshift-elementary-group-lef-growth-at-least-exp-r-squared
 kind: claim
 title: For every infinite minimal subshift X, the LEF growth of EL_3(LC(X,F_2)⋊Z) is at least exp(c r²)
+artifacts:
+  - research/artifacts/total-collapse/lef-cylinders.md
+  - research/artifacts/total-collapse/lef-final-audit.md
+root: true
 ---
 
-**OPEN.** Is L_X ≽ exp(r²) for every infinite minimal subshift X?
+**Research proof, 2026-12-15.** Yes for every infinite minimal subshift, with no hypothesis on complexity or existence of a rotation factor. Earlier attempts and open-status notes below are historical.
+
+Original question. Is L_X ≽ exp(r²) for every infinite minimal subshift X?
 
 By `short-towers-force-large-lef-models`, it suffices to find, for all large m, a nonempty clopen W with W ∩ T^tW = ∅ for 0 < |t| ≤ 2m and |e_12(e_W)| = O(m).
 

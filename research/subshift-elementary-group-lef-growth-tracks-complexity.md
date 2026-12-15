@@ -3,9 +3,15 @@ rg: 2
 id: subshift-elementary-group-lef-growth-tracks-complexity
 kind: claim
 title: The LEF growth of EL_3(LC(X,F_q)⋊Z)/Z is controlled by the complexity function of the minimal subshift X
+artifacts:
+  - research/artifacts/total-collapse/lef-cylinders.md
+  - research/artifacts/total-collapse/lef-final-audit.md
+root: true
 ---
 
-**OPEN.** For `S_X = EL_3(LC(X,F_q)⋊Z)/Z`, let `L_X(r)` be the least order of a finite group `F` admitting a map
+**Research proof, 2026-12-15.** Yes for every infinite minimal subshift, with the field fixed and the stated standard marking. The lower bound also gains a factor linear in the radius before rescaling. Earlier attempts and open-status notes below are historical.
+
+Original question. For `S_X = EL_3(LC(X,F_q)⋊Z)/Z`, let `L_X(r)` be the least order of a finite group `F` admitting a map
 from the `r`-ball of `S_X` (for `σ_X`) that is injective and multiplicative on the ball (Bradford-style LEF
 growth). Let `p_X(n) = |L_n(X)|` be the complexity function. Is there `C` such that
 `p_X(r/C) ≲ log L_X(r) ≲ p_X(Cr)^C`, uniformly in the minimal subshift `X`? That would make the zero-entropy /

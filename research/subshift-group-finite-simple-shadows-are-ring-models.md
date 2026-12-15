@@ -8,9 +8,15 @@ distinct_from:
   subshift-group-model-sizes-see-rational-spectrum: that settles the sizes for ring-type approximants; this asks whether every approximant is ring type, which would make those sizes, and so the rational spectrum of X, invariants of the abstract group G_X.
 artifacts:
   - research/artifacts/sk-free-4-finite-simple-shadows-2026-09-13-part3.md
+  - research/artifacts/total-collapse/shadow-parking.md
+  - research/artifacts/total-collapse/shadow-check.md
+  - research/artifacts/total-collapse/shadow-final-audit.md
+root: true
 ---
 
-**OPEN.** Let `X` be an infinite minimal subshift and `G_X = EL_3(LC(X,F_2) ⋊ Z)`. Question: if
+**Research proof, 2026-12-15.** Yes, including totally minimal subshifts. The maps are on the free algebra; each fixed finite set of relations is eventually respected. This is not a homomorphism from the entire crossed product into a finite ring. Earlier attempts and open-status notes below are historical.
+
+Original question. Let `X` be an infinite minimal subshift and `G_X = EL_3(LC(X,F_2) ⋊ Z)`. Question: if
 `(Q_k, T_k) → (G_X, T)` in the space of marked groups with `Q_k` finite simple (for any finite generating set `T`),
 are the `Q_k` eventually `PSL_(3d_k)(F_(2^(f_k)))`, with markings induced by ring maps `F → M_(d_k)(F_(2^(f_k)))`?
 
