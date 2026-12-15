@@ -3,6 +3,8 @@ rg: 2
 id: total-collapse-amenable-presentation
 kind: claim
 title: "A finitely presented amenable maximal hyperlinear quotient is also the maximal weak MF quotient"
+distinct_from:
+  mf-nonhyperlinear-residual-with-amenable-quotient-is-critical: "That gives intrinsic collapse of the residual of an MF counterexample. Here a finitely presented amenable visible quotient forces equality of residuals even without assuming MF."
 artifacts:
   - research/artifacts/total-collapse/cyclic-radical.md
 ---

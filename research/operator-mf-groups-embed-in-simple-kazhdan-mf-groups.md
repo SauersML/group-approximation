@@ -3,13 +3,16 @@ rg: 2
 id: operator-mf-groups-embed-in-simple-kazhdan-mf-groups
 kind: claim
 title: Every finitely generated operator-MF group embeds in an infinite simple Kazhdan operator-MF group
+refuted_by: [total-collapse-simple-host-obstruction]
 distinct_from:
   hyperlinear-groups-embed-in-simple-kazhdan-hyperlinear-groups: that asks for tracial models of the envelope; this asks for operator-norm models.
   lef-iff-subgroup-of-simple-kazhdan-limit-of-finite-simple: that proves the envelope theorem for LEF inputs, which are operator-MF; this asks for all operator-MF inputs.
 ---
 
-**OPEN.** Every finitely generated operator-MF group is a subgroup of an infinite finitely generated simple Kazhdan
+**Refuted (2026-12-15).** The original assertion was: every finitely generated operator-MF group is a subgroup of an infinite finitely generated simple Kazhdan
 group that is operator-MF.
+
+The finitely presented weak MF double in [[fp-surjunctive-mf-nonhyperlinear-group]] cannot embed in a countable simple weak MF host by [[total-collapse-simple-host-obstruction]]. In the Kazhdan case alone the earlier [[kazhdan-mf-hyperlinear-fragment]] already gives the contradiction, since hyperlinearity passes to subgroups. This does not decide the sofic or hyperlinear host assertions.
 
 ## Attempts
 

@@ -23,7 +23,6 @@ requires:
   - accumulating-minimal-sets-el-restriction-kernel-elementary
   - fp-simple-finite-group-models-reduce-to-alternating-constituents
   - hyperlinear-groups-embed-in-simple-kazhdan-hyperlinear-groups
-  - operator-mf-groups-embed-in-simple-kazhdan-mf-groups
   - simple-ring-el3-lef-forces-lef-ring
   - subshift-elementary-group-reduced-cstar-is-not-mf
   - fp-sofic-kazhdan-group-not-residually-finite
@@ -61,3 +60,5 @@ Member added by sk-cairn-steward-5 (2026-09-14, wave-12 pass): `subshift-el-grou
 Member added by sk-cairn-steward-5 (2026-09-14, final pass): `crossed-product-group-embeds-in-projective-elementary-group`, the restated Whitehead embedding (abelian unit groups, and derived subgroups of unit groups, in `EL_N` modulo its centre). It is open as a node: sk-subgroups demoted it after its only route, which used the false multiplicativity of `diag(a, a^-1, 1)`, was invalidated, and it was unreachable before.
 
 Members added by sk-rigidity-merge (2026-09-14): `subshift-el3-group-isomorphism-forces-flip-conjugacy` and `subshift-group-factors-determine-subshift-groups`, the two rigidity questions left open once Theorem D established `subshift-el3-isomorphisms-are-standard-over-f2` (every isomorphism is standard, so `G_X ≅ G_Y` implies strong orbit equivalence). The flip-conjugacy node is new; the factor node was already reachable from the note's open-questions root and is listed here too. `subshift-el3-isomorphisms-are-standard-over-f2` was never listed here; it now sits in the rigidity theme.
+
+2026-12-15: retired `operator-mf-groups-embed-in-simple-kazhdan-mf-groups` from the rolling open list. It is refuted by [[total-collapse-simple-host-obstruction]]. The other problems remain separate; no change to their proofs or status is intended.

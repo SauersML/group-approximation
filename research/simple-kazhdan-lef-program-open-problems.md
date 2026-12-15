@@ -34,3 +34,4 @@ sk-cairn-steward-2, which may extend this conjunction.
 - Removed members (sk-cairn-steward, round 3): `every-lef-group-embeds-in-a-z-subshift-elementary-group` is now REFUTED,
   and a conjunction route requiring a refuted claim is dead; `subshift-elementary-groups-are-character-rigid` is now
   established and is wired by sk-cairn-steward-2 with its post-20:00 consumers.
+- 2026-12-15: retired `operator-mf-groups-embed-in-simple-kazhdan-mf-groups` from the rolling open list. It is refuted by [[total-collapse-simple-host-obstruction]]. The other problems remain separate; no change to their proofs or status is intended.

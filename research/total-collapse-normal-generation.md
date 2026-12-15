@@ -3,6 +3,9 @@ rg: 2
 id: total-collapse-normal-generation
 kind: claim
 title: "Finite normal generation suffices for a nontrivial hyperlinear quotient of a nontrivial weak MF group"
+distinct_from:
+  kazhdan-mf-hyperlinear-fragment: "That result assumes property (T); here finite normal generation suffices."
+  gapped-normal-generators-give-a-hyperlinear-quotient: "Here the original operator model need not have any spectral gap, and no shadow of that particular model is promised."
 artifacts:
   - research/artifacts/total-collapse/absorption-audit.md
   - research/artifacts/total-collapse/whole-group-prior.md

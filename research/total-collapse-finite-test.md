@@ -3,6 +3,8 @@ rg: 2
 id: total-collapse-finite-test
 kind: claim
 title: "Total tracial collapse has one finite certificate at every unitary error scale"
+distinct_from:
+  hyperlinear-radical-has-linear-word-certificate: "That controls HS alone for a word. Here every singular threshold including rank is controlled under total collapse."
 artifacts:
   - research/artifacts/total-collapse/finite-collapse.md
   - research/artifacts/total-collapse/whole-group-audit.md

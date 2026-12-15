@@ -3,6 +3,8 @@ rg: 2
 id: total-collapse-ambient-finite
 kind: claim
 title: "Finite ambient normal generation promotes intrinsic total tracial collapse to norm collapse"
+distinct_from:
+  total-collapse-central-counterexample: "The hypothesis here is collapse for maps from the kernel itself, not only restrictions of maps from the ambient group."
 artifacts:
   - research/artifacts/total-collapse/cyclic-radical.md
 ---
