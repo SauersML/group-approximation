@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}{\Large Dimension is not group order}\\[5pt]
+Notes on Questions and Conjectures 6.14--6.17 of Arzhantseva and Cherix\\[3pt]
+Research note, 15 December 2026\end{center}
+
+\noindent A scalar can be arbitrarily close to $1$ and still be at rank distance $1$ from it. This observation alone changes several answers in the published list of problems. We give the details as a correction under the printed definitions, not as a claim of discovery.
+
+\paragraph{Conventions.} In \href{https://doi.org/10.5802/afst.1788}{Arzhantseva--Cherix, \emph{Quantifying metric approximations of discrete groups}} (2024), Definitions 2.1, 2.2 and 3.9, the linear profile at radius $n$ charges dimension $k$. Products in the ball must be respected to error $<1/n$, and distinct ball elements must be separated by more than $1/4-1/n$ in
+\[
+ d(A,B)=k^{-1}\operatorname{rank}(A-B).
+\]
+All our maps are genuine homomorphisms, so the first condition is automatic. The variants on p.~848 still use rank. We use ordinary rank, not rank after minimizing over scalar multiples. Growth equivalence permits constant rescaling of argument and value.
+
+\paragraph{Conjecture 6.14 and Question 6.15 (p.~873).} For $G=\mathbb Z$ the proposed growth is linear. In fact the following one-dimensional representations over $\mathbb C$ work for every radius:
+\[
+ m\longmapsto e^{2\pi i\sqrt{2}m},\qquad m\longmapsto 2^m.
+\]
+The first uses unitary, hence normal, matrices. The second uses positive self-adjoint matrices. Both are injective, and any two distinct values differ by a rank-one matrix in dimension one. Thus the linear, unitary, normal and self-adjoint rank profiles all equal one. For the self-adjoint variant it suffices that the image itself is a group of self-adjoint matrices.
+
+The second representation already occurs, in scalar multiples of the identity, in \href{https://arxiv.org/pdf/1212.6780v1}{Arzhantseva--P\u aunescu, Example 7.2} (2012 preprint). The boundedness observation on p.~847 of Arzhantseva--Cherix also anticipates the issue. Here the representations verify the required separation directly.
+
+\paragraph{A fixed finite field.} Take $q$ fixed and $k$ least with $q^k-1>2n$. Represent $1\in\mathbb Z$ by multiplication by a generator of $\mathbb F_{q^k}^{\times}$ on the extension viewed as a $k$-dimensional $\mathbb F_q$-space. Distinct powers in $[-n,n]$ differ by multiplication by a nonzero field element. The rank distance is one and $k=O_q(\log(n+1))$. This rules out the linear lower bound in 6.14 even over a fixed finite field.
+
+\paragraph{Conjecture 6.17 (p.~874).} The proposed chain of equivalences for virtually nilpotent groups includes equality of growth type between the linear profile and full residual finiteness growth. Already on $\mathbb Z$ every finite quotient injective on the ball needs at least $2n+1$ elements, and reduction modulo $2n+1$ attains this size. The preceding bounds disprove the chain, not every pairwise comparison in it.
+\newpage
+\section*{The Heisenberg case}
+\paragraph{Conjecture 6.16 (p.~874).} For the integer Heisenberg group of dimension three, the prediction for the linear term is $n^6$. Write $(a,b,c)$ for the entries in positions $12,23,13$ of a unitriangular matrix. Over $\mathbb C$, the defining representation separates distinct elements by at least $1/3$ in normalized rank. This already refutes the conjecture. We give a second argument valid over every field, which also tests the asserted permutation and Hilbert--Schmidt rates in Example 4.11(2).
+
+In dimension $2l+1$, let $a,b\in\mathbb Z^l$, $c\in\mathbb Z$, and use the product
+\[
+ (a,b,c)(a',b',c')=(a+a',b+b',c+c'+a\cdot b').
+\]
+Take the coordinate generators in $a,b$ and their inverses. At word length at most $2n$, each coordinate of $a,b$ has magnitude at most $2n$ and $|c|\le4n^2$: each of at most $2n$ steps adds at most $2n$ to its magnitude. Choose a prime $5n^2<p<10n^2$ by Bertrand's postulate. Reduction modulo $p$ kills no nonidentity element of the $2n$-ball.
+
+Act on $\mathbb F_p\times\mathbb F_p^l$ by
+\[
+ (x,y)\longmapsto(x+a\cdot y+c,y+b).
+\]
+Composition gives precisely the cross term above. A nonidentity element has no fixed points if $b\ne0$, or if $a=b=0$ and $c\ne0$. Otherwise $a\cdot y=-c$ cuts out a hyperplane. At most $1/p$ of all points are fixed. Apply this to $h^{-1}g$ for each distinct pair in the $n$-ball. In degree $p^{l+1}=O_l(n^{2l+2})$ we obtain all three separations:
+\begin{itemize}
+\item normalized Hamming distance $t\ge1-1/p>1-1/n$;
+\item normalized rank distance at least $t/2>1/4-1/n$ in permutation matrices over any field (a cycle of length $s$ contributes rank $s-1$);
+\item normalized Hilbert--Schmidt distance $\sqrt{2t}>\sqrt 2-1/n$, since $1-\sqrt{1-1/p}\le1/p$.
+\end{itemize}
+Definitions 3.1, 3.9 and 3.5 thus give upper bounds strictly below the proposed order $n^{4l+2}$ for every $l\ge1$. This says nothing against the computation of \emph{full residual finiteness growth} in \href{https://arxiv.org/pdf/1406.3763v3}{Bou-Rabee--Studenmund, Proposition 2.2}. A permutation action on $k$ points need not have image of order at most $k$. In particular this argument leaves the separate weakly sofic term of 6.16 undecided.
+
+\paragraph{Scope.} The journal numbers correspond to 62--65 of \href{https://arxiv.org/pdf/2008.12954v1}{the preprint}. The calculations use classical representations and should be read as consequences of the stated conventions. This is an AI-assisted research draft for scrutiny.
+\end{document}

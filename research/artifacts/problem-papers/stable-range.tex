@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.06in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\LC}{LC}
+\DeclareMathOperator{\St}{St}
+\DeclareMathOperator{\im}{im}
+\title{Stable range and exchange in algebraic crossed products of free lattice actions}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}\normalsize
+For a free minimal action of $\Z^d$ on a nonempty compact zero-dimensional Hausdorff space, the crossed product of locally constant functions over any field has Bass stable rank one and is clean. We use the interior of a finite orbit tile twice: to complete a split row to a unit, and to arrange that the error in a tilewise inverse has square zero. Without minimality the stable rank is at most two. Consequently the Steinberg kernel stabilizes from rank five, in particular for free minimal two-dimensional shifts of finite type.
+\end{abstract}
+
+\section{Statements and conventions}
+Let $d\ge1$, let $X$ be nonempty, compact, zero-dimensional and Hausdorff, and let $T$ be a free action of $\Z^d$ by homeomorphisms. For a field $k$ put
+\[
+ R=\LC(X,k)\rtimes_T\Z^d,\qquad u^v f u^{-v}=f\circ T^{-v}.
+\]
+All sums in this crossed product are finite. We use right unimodular rows: stable range $s$ means that a row of length $s+1$ generating the unit right ideal can be shortened by adding right multiples of its last entry to the preceding entries and deleting the last entry. Bass stable rank is the least such positive $s$. The anti-involution fixing functions and sending $u^v$ to $u^{-v}$ interchanges the two sides.
+
+\begin{theorem}\label{main}
+The Bass stable rank of $R$ is at most two. If the action is minimal, then:
+\begin{enumerate}
+\item For $aR+bR=R$ there is $x\in R$ with $a+bx$ a unit. In particular the Bass stable rank is one.
+\item Every $a\in R$ is a sum of a unit and an idempotent. In particular $R$ is exchange: there is an idempotent $p\in aR$ with $1-p\in(1-a)R$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}
+Both conclusions for minimal actions hold for every minimal Cantor homeomorphism and for the shift of every infinite minimal one-dimensional subshift over a finite alphabet.
+\end{corollary}
+\begin{proof}
+A periodic orbit would be a nonempty finite closed invariant set, impossible by infinitude and minimality. Thus the action is free. A closed subshift has the requisite compact zero-dimensional topology by the cylinder basis.
+\end{proof}
+
+\begin{theorem}\label{stability}
+With freeness but without assuming minimality, the usual inclusions induce isomorphisms
+\[
+ K_2(n,R)\longrightarrow K_2(n+1,R)\longrightarrow K_2(R)\qquad(n\ge5),
+\]
+where $K_2(n,R)=\ker(\St_n(R)\to E_n(R))$. In particular this holds over $\mathbb F_q$ for every nonempty free minimal $\Z^2$ shift of finite type, whether or not its crossed product is finitely presented.
+\end{theorem}
+
+\section{Finite orbit tiles}
+On the finitely supported vectors with basis $(\delta_j)_{j\in\Z^d}$, the representation at $x\in X$ is given by
+\[
+ \left(\sum_v u^v f_v\right)\delta_j=\sum_v f_v(T^j x)\delta_{j+v}.
+\]
+These representations jointly detect identities by taking $j=0$. Call $D$ a propagation bound if all displacements have Euclidean norm at most $D$. Write $B_D(j)$ for the closed lattice ball. A tile $I$ has boundary $\partial_D I=\{j\in I:B_D(j)\not\subset I\}$, with remaining sites called interior.
+
+\begin{lemma}\label{tiles}
+Fix an integer $D\ge1$. For all sufficiently large integers $H$ there is a finite collection of clopen bases $B$ with finite shapes $I_B\subset\Z^d$ such that the levels $T^j B$, $j\in I_B$, partition $X$. For every shape $I$,
+\[
+ h=|I|\ge c_d H^d,\qquad r=|\partial_D I|\le C_{d,D}H^{d-1}.
+\]
+If the action is minimal and $0\ne c\in R$ has propagation at most $2D$, we can also choose in each tile at least $2r$ sites $j$ with nonzero $c$-columns, with $B_{4D}(j)\subset I$ and with pairwise disjoint $B_{2D}(j)$. Choices may be made constant on each refined base.
+\end{lemma}
+\begin{proof}
+By freeness each point has a clopen neighborhood disjoint from all its translates by $0<\|v\|<H$: separate each of the finitely many translated points from the original point and shrink. Take a finite cover by these neighborhoods. Starting with $M=\varnothing$, for each member $C$ replace $M$ by
+\[
+ M\cup\left(C\setminus\bigcup_{\|v\|<H}T^v M\right).
+\]
+The marker set $M$ is clopen. On each orbit its marker sites are separated by at least $H$, and every site lies at distance less than $H$ from one. Assign each site to its nearest marker, breaking ties by lexicographic order of the markers. The rule commutes with translation. The tile of $m$ contains $B_{H/3}(m)$ and is contained in $B_H(m)$. Testing markers within $2H$ suffices for the relative shape. Partition $M$ by these finitely many clopen patterns, taking the marker at zero. The resulting levels partition $X$ by uniqueness of the assigned marker.
+
+A boundary site has a neighbor within $D$ assigned to another marker $n$. Hence $\|n-m\|\le 2H+D$ and the site lies within $D$ of the bisecting hyperplane. Packing disjoint open balls of radius $H/2$ bounds the number of such markers by a constant depending only on $d$ for $H>D$. For each hyperplane fix all coordinates except one whose unit normal component has magnitude at least $1/\sqrt d$. Only $2D\sqrt d+1$ or fewer integers in this coordinate meet the slab for each of $O_d(H^{d-1})$ choices of the others. This proves the boundary estimate; the inner ball gives the volume estimate.
+
+Some coefficient of $c$ is nonzero on a nonempty clopen set $U$. Minimality gives a cover by translates of $U$, hence a finite subcover. Thus within a fixed distance $A$ of every site is a site with orbit point in $U$. In $B_{H/4}(m)$ take a lattice mesh based at $m$ of fixed integer spacing greater than $2A+4D$. It has at least a positive constant times $H^d$ points for large $H$. Choose one hit within $A$ of each. The indicated smaller balls are disjoint and the larger ones lie in $B_{H/3}(m)$ for large $H$. This supplies the stated number. Order the finite choices and refine the bases by the hit tests and coefficient values. These are finite clopen refinements since locally constant functions on a compact space have finite image.
+\end{proof}
+
+\paragraph{From tiles to modules.}
+We always refine whole bases by the finite coefficient patterns required on the levels. For one base $B$ the elements
+\[
+ u^i 1_B u^{-j}\qquad(i,j\in I_B)
+\]
+are matrix units. Indeed on each orbit they carry level $j$ to level $i$ in each copy of that tower and vanish elsewhere. Different towers have zero cross products and the sum of the diagonal units is $1$. Thus the block matrices, one per refined tower, form a unital finite product of matrix algebras inside $R$. Tilewise basis changes, projections and identifications of subspaces of equal dimension in each block belong to this product. Acting by left multiplication on $V=R_R$, a projection $e$ gives the summand $eV$; we use the same notation for a family of tile subspaces with chosen complements and the corresponding summand. A map $eV\to gV$ is left multiplication by its value at $e$, in $gRe$. In particular global module maps need not preserve tiles.
+
+\section{Shortening rows}
+\paragraph{Three entries without minimality.}
+Given $a,b,c$, choose $D$ bounding their propagations and then $H$ so large that $|I+B_D(0)|\le h+|B_D(0)|r\le2h$ in every tile. For inputs in $I$ take the full outputs in this enlarged set. Write $M=[a_I\ b_I]$, $N=c_I$, $L=\im N$ and $W=\im M+L$. The kernel $S$ of $M$ modulo $L$ has dimension $2h-\dim W+\dim L\ge\dim L$. Choose a surjection $g:S\to L$. Lift $g-M|_S$ through $N$ and extend the lift linearly to $Z=[P\ Q]:k^{2h}\to k^h$. Then $M+NZ$ maps $S$ onto $L$ and surjects modulo $L$ onto $W/L$, hence has image $W$. Lift $N$ through this map to a column with blocks $U,V_1$. All four square blocks are tile matrices, giving globally
+\[
+ c=(a+cP)U+(b+cQ)V_1.
+\]
+Indeed the intermediate inputs stay in the tile and the outputs were never truncated. Thus the shortened pair generates exactly the original right ideal, proving the bound even with extra entries left unchanged.
+
+\paragraph{Two entries under minimality.}
+Suppose $a\alpha+b\beta=1$ and first $b\ne0$. Apply Lemma~\ref{tiles} with $c=b$ and $D$ bounding both $a,b$. Let $E$ be the boundary projection, $F=EV$. The interior maps $a_0=a(1-E)$ and $b_0=b(1-E)$ preserve tiles. In each tile let $P=\im b_0$ of dimension $p\ge2r$ by the independent columns of the lemma. Choose $W$ complementary to $P$ in $\im a_0+P$, then $Q$ completing the output decomposition $W\oplus Q\oplus P$. Write $w,q$ for their respective dimensions $\dim W,\dim Q$. We have a tilewise section $\sigma:P\to(1-E)V$ of $b$ onto $P$.
+
+Split the interior inputs into a complement $W'$ of the kernel of $a_0$ modulo $P$ (on interior inputs) and that kernel. Identify $W'$ with $W$ by the induced map. The kernel has dimension
+\[
+ h-r-w=p+q-r=r+q+(p-2r).
+\]
+Split it accordingly into $G,Q',L$. Choose identifications $J:G\to F$, $Q'\simeq Q$, and $P\simeq D_0\oplus L$ where $D_0=F\oplus G$. All of these choices use only the tile matrices, with dimensions allowed to vary from tile to tile.
+
+Add $bX_0$ to $a$ where $X_0=J\pi_G$ and $\pi_G$ is the input projection. In the new coordinates, modulo $P$ this gives
+\[
+ (v,x,z,l)\in W\oplus D_0\oplus Q\oplus L\longmapsto (v+t x, f x)\in W\oplus Q,
+\]
+where $t,f$ are the $W,Q$ projections of $(x_1,x_2)\mapsto ax_1+bJx_2$. The crucial section is the \emph{global} map
+\[
+ s:Q\to D_0,\qquad s(y)=(E\alpha y,J^{-1}E\beta y).
+\]
+Indeed $fs=1_Q$ since both interior maps have zero $Q$ component. Compressing a right inverse separately to tiles would not give this conclusion.
+
+Put $H_0=1-sf$. Complete the prescribed rows to the map into $W\oplus Q\oplus D_0\oplus L$ given by
+\[
+ A(v,x,z,l)=(v+t x, f x, H_0 x+s z,l).
+\]
+Its inverse on $(v',y,d',l)$ takes $x=H_0d'+sy$, $z=fd'$, $v=v'-t x$ and leaves $l$ unchanged: use $H_0^2=H_0$, $H_0s=fH_0=0$ and $H_0+sf=1$. In original coordinates $\Delta=A-a-bX_0$ has image in $P$, so $A=a+b(X_0+\sigma\Delta)$. Since $\operatorname{End}_R(V)=R$ by left multiplication, this gives a unit in the ring.
+
+If $b=0$ write $ac=1$. If $e=1-ca\ne0$, apply the case just proved to $ca+e=1$ to obtain a unit $c+ex$. Its left inverse is $a$, so $a$ is a unit. If $e=0$ this is immediate. This completes the stable rank assertion.
+
+\paragraph{Why minimality matters.}
+Let $Y$ be a free Cantor $\Z$-system (for instance addition of one on the $2$-adic integers) and use the product action on $Y\times(\Z\cup\{-\infty,+\infty\})$ with translation fixing the two ends of the two-end compactification. This is free but not minimal. Write $u$ for the forward shift and $e$ for the clopen projection of the nonnegative half including $+\infty$. Then
+\[
+ v=(1-e)+ue,\qquad w=(1-e)+eu^{-1}
+\]
+satisfy $wv=1$ and $vw=1-1_{Y\times\{0\}}$, since $ueu^{-1}=e-1_{Y\times\{0\}}$. The row $[v,1-vw]$ is right unimodular. Every $v+(1-vw)x$ has left inverse $w$, so a right inverse would make $w$ a unit, contradicting $wv=1\ne vw$. Thus the bound two can be attained.
+
+\section{An idempotent that controls the inverse}
+Assume minimality. For $a^2=a$ take $e=1-a$, so $(a-e)^2=1$. Otherwise fix $D\ge1$ bounding the propagation of $a$, and apply Lemma~\ref{tiles} with $c=a^2-a$. In each tile let $A$ be the square compression of $a$, $W$ the coordinate space of its boundary and $U$ the span of $r$ of the selected sites. Put $C=A^2-A$. Then
+\[
+ (U+AU)\cap W=0,\qquad U\xrightarrow{C} k^I\longrightarrow k^I/(W+AW)\quad\text{is injective}.
+\]
+Indeed both steps on a selected site stay in the tile, so its $C$-column agrees with its nonzero $c$-column. The radius $2D$ supports are disjoint. No boundary site is within $3D$ of a selected site since its $4D$ ball lies in the tile. Thus those supports also avoid the supports of $W+AW$.
+
+Choose an isomorphism $\ell:U\to W$. Define $P(u)=Au-\ell u$ and $Q(u)=u-P(u)$. If $u+P(v)=0$ for $u,v\in U$, then $u+Av=\ell v\in W$, forcing $v=u=0$. Thus $U\oplus P(U)$ is also the internal direct sum $P(U)\oplus Q(U)$, by the invertible change of parameters $P(v)+Q(u)=u+P(v-u)$. On this subspace define $e$ to be the projection onto $P(U)$ along $Q(U)$. Then
+\[
+ (A-e)(u+P(v))=\ell u+Cv-(A-1)\ell v.
+\]
+If this vanishes, reduction modulo $W+AW$ gives $v=0$, then $u=0$. Moreover $(A-e)U=W$.
+
+Suppose $e$ is now idempotent on a proper subspace $S$ and $A-e$ is injective there. Put $L=(A-e)S$. Choose $z$ outside $S\cup L$: either they coincide, or they have equal dimension and one may sum a vector in each difference. At least one of $Az,(A-1)z$ is outside $L$, since their difference is $z$. Set $ez=0$ or $ez=z$, respectively. This extends the idempotent to $S\oplus kz$ preserving injectivity. Iteration gives an invertible $B=A-e$ with $B^{-1}W=U$, also over a field of two elements.
+
+Use the same choices on every copy of a refined tower. Write $A,e,B,B^{-1}$ also for the assembled block operators in $R$. The error $N=a-A$ has only cross-tile entries. Both endpoints of every such entry are boundary sites in their own tiles, since the propagation ball is symmetric. Thus $N$ maps into the sum of the boundary spaces and vanishes on the selected spaces. Consequently $NB^{-1}N=0$, an identity detected on the orbits, and
+\[
+ (a-e)^{-1}=B^{-1}-B^{-1}NB^{-1}.
+\]
+Finally with $t=a-e$ a unit, the idempotent $p=t(1-e)t^{-1}=a(1-e)t^{-1}$ has complement $te t^{-1}=-(1-a)e t^{-1}$. This proves the exchange assertion and finishes Theorem~\ref{main}. No commutation of $e$ with $a$ is required.
+
+\section{Stabilizing the Steinberg kernel}
+\begin{proof}[Proof of Theorem~\ref{stability}]
+Write $E_n(R)$ for the subgroup generated by elementary transvections and $\St_n(R)$ for the Steinberg group on their formal generators with the Steinberg relations. The base $E_n(R)$ is perfect: for distinct $i,j,l$ the transvection with entry $a$ in position $(i,j)$ is the commutator of those with entries $a,1$ in positions $(i,l),(l,j)$, respectively.
+
+We use two external results. First apply Voronetsky \cite[Theorem 2 and the paragraph following its proof]{vor} with commutative base $k$ and matrix algebra $M_n(R)$. Its standard diagonal idempotents are complete and Morita equivalent, as witnessed by the matrix units. Their corners are copies of $R$ with ordinary multiplication on composable corners, giving exactly the groups above. The local stable rank condition on the diagonal corner tests localizations over $k$; the only maximal ideal is zero, so the corner remains $R$. Its stable rank is at most $2\le n-2$ by Theorem~\ref{main}. The crossed module assertion implies centrality of the kernel: conjugation by a kernel element is the action of the identity. In ranks $n\ge5$ the map to $E_n(R)$ is the universal central extension by the cited result. Centrality alone would not identify the kernel with second homology.
+
+It follows that $K_2(n,R)$ identifies naturally with $H_2(E_n(R);\Z)$, the kernel of the universal central extension of a perfect group \cite[III, Theorem 5.4]{weibel}. For compatibility, pull back the rank $n+1$ extension along $E_n(R)\to E_{n+1}(R)$. The homomorphism on Steinberg generators with the same indices gives a lift into that pullback, necessarily the unique one by universality. Thus the map on kernels is precisely the induced map on second homology.
+
+Second, van der Kallen \cite[Convention 2.2 and Theorem 4.11]{vdk} allows an associative unital ring and a parameter $\operatorname{sdim}\ge\operatorname{sr}(R)-1$. Take $\operatorname{sdim}=1$, hence $e=\max(1,\operatorname{sdim})=1$. For integral $H_m$ of the elementary groups the stabilization from rank $n$ is surjective for $n\ge2m+e-1$ and injective for $n\ge2m+e$. With $m=2$ this gives the asserted isomorphism for $n\ge5$. This uses stability for the elementary groups themselves, not just for general linear groups.
+
+Finally the filtered colimit of the kernels is the kernel of the stable Steinberg map: every word, relation witnessing equality, and matrix identity uses only finitely many indices. This kernel is stable $K_2(R)$. A shift of finite type over a finite alphabet is compact and zero-dimensional, so the stated application follows under the assumed freeness.
+\end{proof}
+
+\paragraph{Scope.}
+The homological argument does not settle ranks three or four. It does not compute the stable group or establish finite generation or vanishing. The minimality assumption in the two interior-column constructions is used for uniform recurrence of nonzero coefficients; freeness alone supplies no such recurrence.
+
+\begin{thebibliography}{9}
+\bibitem{vdk} W. van der Kallen, \emph{Homology stability for linear groups}, Invent. Math. \textbf{60} (1980), 269--295, especially pp.~273 and 289.
+\bibitem{vor} E. Voronetsky, \emph{Centrality of $K_2$-functor revisited}, \href{https://arxiv.org/abs/2004.08551v2}{arXiv:2004.08551v2}, especially the local stable rank convention before Proposition 3 and pp.~15--16.
+\bibitem{weibel} C. A. Weibel, \emph{The $K$-book: An Introduction to Algebraic $K$-theory}, Graduate Studies in Mathematics 145, American Mathematical Society, 2013.
+\end{thebibliography}
+\end{document}

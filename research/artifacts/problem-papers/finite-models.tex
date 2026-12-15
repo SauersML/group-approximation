@@ -1,0 +1,233 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amsfonts}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\EL}{EL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\St}{St}
+\DeclareMathOperator{\LC}{LC}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\title{Finite models of elementary groups over subshifts}
+\author{}\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+\begin{abstract}\normalsize
+For an infinite minimal subshift of word complexity $p$, the logarithm of the LEF growth of its rank-three elementary group over a finite field is bounded below by a constant times $n p(n)$ at radius $500000n$. The same holds modulo the centre. The proof constructs short transvections for at least half of the words at each length. A cyclic model gives the complementary polynomial upper bound in the complexity. Over $\F_2$ we also classify all sufficiently late finite simple groups in any marked approximation. We obtain the defining ring parameters by transporting relations on a large family of equal summands, then recovering the remaining summands by conjugation.
+\end{abstract}
+
+\section{Statements and conventions}
+Let $X$ be an infinite minimal two-sided subshift on a finite alphabet, with left shift $T$ and $p(n)$ distinct words of length $n$. Thus no point is periodic. For a finite field $\F_q$ put
+\[
+ R=\LC(X,\F_q)[u,u^{-1};T],\qquad u f u^{-1}=f\circ T^{-1},\qquad
+ G=\EL_3(R),\qquad S=G/Z(G).
+\]
+Here $\LC$ denotes locally constant functions and the crossed product consists of finite sums $\sum f_j u^j$. Write $f_w$ for the indicator of a word $w$ starting at zero. Take the ring generators $\mathcal D$ consisting of $u,u^{-1}$, the one-letter indicators and, for a nonprime field, a primitive field element. These generate as a unital ring: shifted letter tests multiply to arbitrary cylinder tests, which span $\LC$. Mark $G$ by all $x_{ij}(a)=I+aE_{ij}$ for $i\ne j$ and $a\in\{1\}\cup\mathcal D$, and $S$ by their images. Indeed additivity and
+\[
+ [x_{ij}(a),x_{jk}(b)]=x_{ik}(ab)\qquad(i,j,k\text{ distinct}),\qquad [g,h]=ghg^{-1}h^{-1},
+\]
+give every elementary generator. Length allows inverses.
+
+For either marking let $L(r)$ be the least order of a finite group receiving an injective map from the closed word ball of radius $r$ which preserves products whenever both inputs and the product lie in the ball.
+\begin{theorem}\label{growth}
+For integers $n,r\ge1$, for both $G$ and $S$,
+\[
+ \log_2 L(500000n)\ \ge\ \frac12\lceil n/4\rceil p(n)\ \ge\ n(n+1)/8,
+ \qquad \log_q L(r)<9p(4r+1)^4.
+\]
+The first logarithm may have base $\operatorname{char}\F_q$ when $500000n\ge\operatorname{char}\F_q$.
+\end{theorem}
+In particular, for $r\ge500000$ take $n=\lfloor r/500000\rfloor\ge r/10^6$. Restriction of models and monotonicity of $p$ give
+\[
+ \log_2 L(r)\ge \frac{r}{8\cdot10^6}p(\lceil r/10^6\rceil)\ge \frac{r^2}{8\cdot10^{12}}.
+\]
+Thus $L(r)\ge\exp(c r^2)$ for large $r$ with an absolute $c>0$, and $\log L$ is bounded between rescaled complexity and a fixed power of rescaled complexity, uniformly in $X$ for fixed field. The elementary complexity estimate used here follows since $p(1)\ge2$ and equality $p(k+1)=p(k)$ would give each $k$-word a unique successor. Every bi-infinite path of this finite successor map lies on a cycle.
+
+For the second assertion take $q=2$, write $F=\F_2\langle\mathcal D\rangle$ for the free unital associative algebra on formal names (including separate names for the two shifts), and let $\pi:F\to R$ be evaluation. Marked convergence means that for each fixed group word, being trivial eventually has the same truth value as in the limit.
+\begin{theorem}\label{shadow}
+Let $(Q_k,\tau_k)\to(G,\tau)$ with $Q_k$ finite simple and $\tau$ any finite generating tuple. Fix expressions for $\tau$ in the elementary marking. For all sufficiently large $k$ there are positive integers $d_k,f_k$, unital surjections and isomorphisms
+\[
+ \rho_k:F\longrightarrow M_{d_k}(\F_{2^{f_k}}),\qquad
+ Q_k\simeq\PSL_{3d_k}(\F_{2^{f_k}})
+\]
+such that $\tau_k$ corresponds to the chosen expressions evaluated by block transvections using $\rho_k$ and then projected. For each finite list of $P\in F$, eventually $\rho_k(P)=0$ exactly when $\pi(P)=0$ throughout the list. Moreover $d_k\to\infty$.
+\end{theorem}
+The quantifier on lists is essential: the maps are not asserted to factor through $R$. The proof uses the semilocal centrality theorem of Voronetsky at the last step. We include the finite presentation argument used to pass from finitely many marked relations to an entire family of Steinberg relations.
+
+\section{Cylinders with few short returns}
+Call a word of length $n$ good if its least period is at least $n/4$. A period $1\le d\le n$ requires agreement at every pair of positions at distance $d$ and determines a unique two-sided $d$-periodic extension. Two two-sided sequences of periods $a,b$ agreeing on $a+b$ consecutive positions agree everywhere: the first satisfies equality at distance $b$ for $a$ consecutive starts, hence everywhere by $a$-periodicity. Now use agreement for $b$ positions.
+
+\begin{lemma}\label{count}
+At least $p(n)/2$ of the $n$-words are good. Every good word of length $n>64$ contains a good word of length $k=\lceil n/16\rceil$.
+\end{lemma}
+\begin{proof}
+Group the bad words by the shift orbit of their least-period extensions. An orbit of least period $d<n/4$ contributes at most $d$ bad words. Choose an occurrence at zero of one of these words in $x\in X$ and let $b\ge n$ be the first disagreement to the right with its periodic extension. Such a break exists, since otherwise shifting $x$ by positive multiples of $d$ tending to infinity gives a periodic limit in $X$.
+
+For each $t=n-d,\ldots,n-1$ take the $n$-word starting at $b-t$. Its first $t$ letters match the corresponding periodic phase and letter $t$ differs, numbering from zero. A period $<n/4$ would give an extension agreeing with the phase for more than the sum of their periods, a contradiction. The first $\lfloor n/2\rfloor$ letters already determine the entire old phase among sequences of period $<n/4$ by the same agreement test. The first mismatch then determines $t$. Thus each orbit supplies $d$ distinct good words without duplication between orbits.
+
+For the second statement, if all consecutive $k$-windows were bad, the extensions of adjacent windows would agree on $k-1$ positions, at least the sum of their periods. A common extension would give the whole word period $<k/4$.
+\end{proof}
+
+\begin{lemma}\label{cost}
+For every good $w$ of length $n$ and every $i\ne j$ one has $|x_{ij}(f_w)|\le80000n$ in $G$.
+\end{lemma}
+\begin{proof}
+The signed interchange $x_{ij}(u)x_{ji}(-u^{-1})x_{ij}(u)$ has block $\left(\begin{matrix}0&u\\-u^{-1}&0\end{matrix}\right)$. Multiplying by the inverse interchange at $1$ gives $\operatorname{diag}(u,u^{-1})$ at cost six. Compensating diagonal powers on the spare coordinate, conjugation replaces $a$ in a root by $u^s a u^t$ at extra cost at most $12(|s|+|t|)$.
+
+First, arbitrary words of lengths $1$ to $2^h$ cost at most $B_h=25\cdot4^h$ for their cylinder roots. In fact the maximum cost starts at one and is bounded recursively by four times the previous maximum plus $48\cdot2^{h-1}$. Cover a longer word by its prefix and suffix of length $2^{h-1}$, translating the suffix to start $s$ by $f\mapsto u^{-s}fu^s$, and use the root commutator for multiplication. Overlap does not affect the product of indicators. Dividing the recurrence by $4^h$ gives the asserted geometric sum bound. Thus $100n^2$ suffices, proving the lemma for $n\le64$.
+
+Suppose $n>64$. Take the good $k$-window of Lemma~\ref{count} and let $W$ be its indicator at its actual start in $w$. Inductively its roots cost at most $80000k+24n$. Overlapping occurrences at distance $d<k$ force period $d$, so
+\begin{equation}\label{filter}
+ W u^d W=0\qquad(0<|d|<k/4).
+\end{equation}
+Cut $w$ into $m=\lceil n/64\rceil$ successive blocks of length at most $64$, starting at $0=t_1<\cdots<t_m$. Write $f_i$ for block $i$'s indicator at zero and $F_i=u^{-t_i}f_i u^{t_i}$. Introduce
+\[
+ B_i'=\begin{pmatrix} f_i&1-f_i\\-(1-f_i)&f_i\end{pmatrix}\oplus(1),\quad
+ D(t)=\operatorname{diag}(u^{-t},u^{-t},u^{2t}),\quad E=\operatorname{diag}(1,u,u^{-1}).
+\]
+With $g=1-f_i$, idempotence gives $B_i'=x_{12}(g)x_{21}(-g)x_{12}(g)$. Set
+\[
+ M=\prod_{i=1}^m D(t_i)B_i'E D(-t_i)=A\oplus(u^{-m}),
+ \qquad A=\prod_{i=1}^m\begin{pmatrix}F_i&(1-F_i)u\\-(1-F_i)&F_i u\end{pmatrix},
+\]
+in increasing order from left to right. Since $D(t)$ costs at most $12|t|$, adjacent translations combine to increments, with total travel including the final return at most $2n$. Using $m\le n/32$ gives
+\[
+ |M|\le24n+m\big[3(1+25\cdot64^2)+6\big]\le9700n.
+\]
+Expand $A_{11}$ over paths from $1$ to $1$. Each intermediate index $2$ contributes one positive power of $u$ from the column just selected. Moving powers to the right translates coefficients but preserves degree. The path staying in $1$ gives $\prod F_i=f_w$; every other path has degree from $1$ to $m-1<n/64\le k/4$. Its term is killed between two copies of $W$ by \eqref{filter}, since degree-zero coefficients commute. Consequently $W A_{11}W=f_w$. The two copies matter: a failed test alone need not prevent a path from returning to index $1$.
+
+Direct multiplication gives
+\begin{align*}
+ H=M x_{13}(W)M^{-1}&=x_{13}(A_{11}Wu^m)x_{23}(A_{21}Wu^m),\\
+ [x_{21}(W),H]&=x_{23}(WA_{11}Wu^m)=x_{23}(f_wu^m).
+\end{align*}
+Indeed $x_{21}(W)$ commutes with the second factor of $H$. Remove the right power and relabel coordinates. Since $k\le n/8$, the total cost is at most
+\[
+ 4|M|+4(80000k+24n)+12m\le (38800+40000+96+12)n<80000n.\qedhere
+\]
+\end{proof}
+
+\section{Counting in a finite group and constructing a model}
+\begin{proof}[Proof of Theorem~\ref{growth}, lower bound]
+Take the good $n$-words $V$ of $X$ and $J=\{0,\ldots,\lceil n/4\rceil-1\}$. Use the elements
+\[
+ a_{wj}=x_{12}(f_wu^j),\quad b_{wj}=x_{32}(f_wu^j),\quad
+ c_v=x_{31}(f_v),\quad d_{vl}=x_{21}(u^{-l}f_v)
+\]
+for $w,v\in V$ and $j,l\in J$. All cost at most $K=80012n$. The $a$'s and $b$'s together commute, and the $c$'s commute with the $b$'s. We have
+\[
+ [c_v,a_{wj}]=b_{wj}^{\delta_{vw}},\qquad [b_{vj},d_{vl}]=c_v^{\delta_{jl}}.
+\]
+The first uses disjoint cylinders and the second $f_vu^{j-l}f_v=0$ for unequal indices by goodness. Each $c_v$ survives even modulo the centre since its commutator with $x_{12}(1)$ is a nonidentity root.
+
+In any finite model $Q$ of radius $500000n$ all these relations hold for the images: their relators have length at most $5K$, so each prefix stays in the ball. Here the identity maps to the identity and inverses are preserved. Form all products of images of the $a$'s with exponents zero or one, now working entirely inside $Q$. A collision gives a relation with exponents $h_{wj}\in\{-1,0,1\}$. Conjugating by $c_v$ and cancelling yields $\prod_j b_{vj}^{h_{vj}}=1$. Since $d_{vl} b_{vj}d_{vl}^{-1}=c_v^{-\delta_{jl}}b_{vj}$, another conjugation and cancellation gives $c_v^{-h_{vl}}=1$. Injectivity implies $h_{vl}=0$ for every pair. Thus $|Q|\ge2^{|V||J|}$, enough by Lemma~\ref{count}. The long products were never required to belong to the ball.
+
+If $\ell=\operatorname{char}\F_q\le500000n$, transport $x_{12}(1)^\ell=1$. Conjugating by $c_v$ and cancelling gives $b_{v0}^\ell=1$ by the same-column commutation with $x_{12}(1)$, also a short relation. Conjugating by $d_{v0}$ gives $c_v^\ell=1$. Its order is exactly $\ell$, so the counting works with exponents $0,\ldots,\ell-1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{growth}, upper bound]
+Take the directed graph with length $4r$ words as vertices and length $4r+1$ words as edges from prefix to suffix. It is strongly connected since every positive orbit visits every nonempty cylinder by minimality. Order the edges arbitrarily and join each head to the next tail cyclically by a shortest path, of length at most $p(4r)-1$. Reading the overlapping labels of this closed walk produces a cyclic word $y$ whose length $4r+1$ windows are precisely the legal ones, with length $N$ satisfying
+\[
+ 4r+2\le p(4r+1)\le N\le p(4r+1)p(4r)\le p(4r+1)^2.
+\]
+Entries in a radius $s$ matrix word have degrees in $[-s,s]$ and coefficient functions determined on $[-s,s]$: in expanding the product, each letter test is translated by the partial shift sum before it. On this linear space for $s=2r$ evaluate $f_j u^j$ as $D(f_j)P^j$, where $P\delta_i=\delta_{i+1}$ on cyclic indices and $D(f)_{ii}$ uses the legal window centred at $i$ in $y$. This does not require $y\in X$. Different degrees give disjoint cyclic diagonals since $N>4r$, and all windows occur, so evaluation is linearly injective. It respects products of radius $r$ matrices: $P^j D(g)P^{-j}$ reads site $i-j$ at $i$, and the shifted windows fit inside $[-2r,2r]$. In particular inverse pairs give inverse matrices, yielding a model in $\GL_{3N}(\F_q)$.
+
+Commutation with all $x_{ij}(1)$ forces a central element of $G$ to be scalar as a matrix, and commutation with all $x_{ij}(a)$ forces its entry into $Z(R)$. If $\sum f_j u^j$ commutes with every function $g$, then $f_j(x)(g(T^{-j}x)-g(x))=0$. Separation by clopens and aperiodicity kill all nonzero degrees; commutation with $u$ makes the remaining function constant by minimality. Thus for $S$ choose radius $r$ lifts and evaluate projectively. Two lifts differ by a field scalar, also when comparing a product lift of length at most $2r$ with a chosen lift. Conversely proportional evaluations imply proportional lifts by linear injectivity; their ratio is central in $G$. This gives an injective local map into $\PGL_{3N}(\F_q)$. Both orders are bounded by $|\GL_{3N}(\F_q)|<q^{9N^2}$.
+\end{proof}
+
+\section{A finite family of relations in high rank}
+For a unital ring $A$ write $\St_m(A)$ for the group on symbols $X_{ij}(a)$ for $i\ne j$, $a\in A$, additive in $a$, with the laws
+\begin{align}
+ [X_{ij}(a),X_{jk}(b)]&=X_{ik}(ab) &&(i,j,k\text{ distinct}),\label{mul}\\
+ [X_{ij}(a),X_{kl}(b)]&=1 &&(j\ne k,\ i\ne l).\label{comm}
+\end{align}
+It maps onto $\EL_m(A)$ by elementary matrices. Given any homomorphism out of $\St_m(A)$, $m\ge3$, the parameters killed in one root are the same in every root: bracketing with unit roots moves either endpoint to any third index, and these moves connect all ordered pairs, including reversed pairs via a spare. Bracketing with arbitrary coefficients then shows the common additive kernel is a two-sided ideal $I$. Root images therefore satisfy the same laws over $A/I$ and each root embeds its additive group. In particular $A/I$ is finite for a finite target.
+
+\begin{lemma}\label{fp}
+For $m\ge5$ and $H$ the free unital $\F_2$-algebra on finitely many letters, $\St_m(H)$ is finitely presented on the roots with parameters the letters and $1$.
+\end{lemma}
+\begin{proof}
+First work over the free associative $\Z$-algebra. On the indicated generators impose \eqref{comm} for all pairs of these parameters and \eqref{mul} for total word length at most one (the empty word is $1$). We verify these suffice. For a monomial $w=ab$ split into nonempty words, recursively define
+\[
+ X_{ij}(w)=[X_{ih}(a),X_{hj}(b)]\quad(h\ne i,j).
+\]
+Inductively assume well-definedness through length $L$, \eqref{comm} for each length at most $L$, and \eqref{mul} for total length at most $L$, starting at $L=1$.
+
+Use $[x,[y,z]]=[[x,y],z]$ when $[x,z]=1$ and $[y,z]$ commutes with both $[x,y]$ and $z$. Indeed with $v=[x,y]$, conjugating $[y,z]$ by $x$ gives $[vy,z]=v[y,z]v^{-1}[v,z]$, proving the identity. For length $L+1$ apply it along the four distinct indices $i,h,h',j$, with $x,y,z$ the three successive roots and parameters $a,1,b$. This compares the two intermediate indices. Parameters $a,c,b$ with $a,c,b$ nonempty and $acb=w$ compare the splits $a\,(cb)$ and $(ac)\,b$. In both applications the two inner products have length at most $L$, and the required commutations follow from \eqref{comm} at that bound.
+
+To prove \eqref{comm} with one new length and one old, split the new root via an index outside all four endpoints. Both factors commute with the old root by induction. With two new lengths split one and apply the preceding case twice. For \eqref{mul} the positive-length splits now follow by definition. For the two cases involving a unit apply the same identity on a four-index chain with parameters $a,b,1$ or $1,a,b$ for $ab=w$. Here the inner root of length $L+1$ is allowed by the commutations just proved, and the other inner product follows by induction. This completes the induction.
+
+Extend to integral polynomials by products of powers in each commuting root. The product law extends by bilinearity since its outputs commute with both input roots. This constructs the inverse to the presentation map. Finally impose $X_{12}(1)^2=1$. The common kernel ideal observation kills all multiples of $2$ in all roots, so the resulting maps from and to $\St_m(H)$ are inverse on generators.
+\end{proof}
+
+\section{Recovering the partial summands}
+We prove Theorem~\ref{shadow}. From now on $q=2$. A fixed equality in $G$ between words in $\tau$ holds in all sufficiently late $Q=Q_k$ under the same substitutions. We use this for finite families only. Choose also expressions for the elementary marking in $\tau$; the equations recovering each original mark after the two substitutions transfer. The groups $Q$ are eventually nonabelian, by a fixed nontrivial commutator in $G$.
+
+\subsection*{Coordinates from return times}
+Choose a nonempty clopen set with translates numbered $0$ through $224$ disjoint, by separating the first $225$ points of an orbit and shrinking around its start. First returns are bounded by compactness and minimality, and each return time defines a clopen piece of the base. The levels from each piece up to but excluding its first return partition $X$: each point has a most recent visit in its past or present. Every height is $15k+s$ with $k\ge15$ and $0\le s<15$, hence is a sum of $k-s$ heights $15$ and $s$ heights $16$. Cut accordingly. Let $e$ indicate all new bases and $z$ the bases of height $16$. Put $A=eRe$ with unit $e$, and $p_i=e$ for $0\le i<15$, $p_{15}=z$. For $0\le i\le15$ let
+\[
+ l_i=u^i p_i,\quad h_i=p_i u^{-i},\quad h_i l_j=\delta_{ij}p_i,\qquad \sum_i l_i h_i=1.
+\]
+Indeed the range indicators $l_i h_i$ partition unity. Thus with $p=\operatorname{diag}(p_0,\ldots,p_{15})$ we have
+\[
+ R\simeq D(A):=pM_{16}(A)p,\quad a\mapsto (h_i a l_j)_{ij},\qquad
+ (a_{ij})\mapsto\sum_{i,j}l_i a_{ij}h_j.
+\]
+The ring $A$ has a finite generating list $\mathcal A$: include $z$ and $e h_i g l_j e$ for $g\in\mathcal D\cup\{1\}$, allowing either outside arrow to be replaced by $1$. To expand $e g_1\cdots g_t e$, insert $1=\sum_i l_i e h_i$ between letters.
+
+In the three copies of these coordinates call an index $(a,i)$ a label, regular if $i<15$ and extra otherwise. There are $45$ regular and three extra labels. Write $p_I$ for the idempotent of a label $I$. For $I\ne J$, the shear $y_{IJ}(b)$ adding the single cell $b\in p_I A p_J$ to the identity belongs to $G$. Across different big blocks it is elementary; within one, take the commutator through a regular label of another block with parameters $b,p_J$. For an extra $I$ and regular $h$ the element
+\[
+ s_{Ih}=y_{Ih}(z)y_{hI}(z)y_{Ih}(z)
+\]
+exchanges the extra summand with the $z$-part of $h$ and fixes the rest: its block in order $I,h$ is $\left(\begin{matrix}0&z\\z&e-z\end{matrix}\right)$ in characteristic two. This includes $z=0$.
+
+\subsection*{Regular roots in the finite group}
+Let $H=\F_2\langle\mathcal A\rangle$ on formal names. Choose fixed $\tau$-words for the regular shears at $1$ and the listed generators of $A$, and for all swaps. In $G$ the regular shears give a homomorphism from $\St_{45}(H)$ by evaluating in $A$. By Lemma~\ref{fp} only finitely many relations need transfer to obtain a homomorphism to $Q$ on the chosen words. It need not be onto. By the common kernel observation we now have a finite ring $B=H/I$ and regular roots $x_{ij}(b)$ in $Q$ satisfying all Steinberg laws for $b\in B$. A unit root remains nontrivial by convergence. For any fixed polynomial, additivity and \eqref{mul} give a fixed word spelling its root in both groups. In particular transfer the vanishing of the root at $z^2-z$, so the image denoted $z$ in $B$ is idempotent. Use $p_I=1_B$ or $z$ accordingly, and define $D(B)$ by the same diagonal construction as $D(A)$.
+
+\subsection*{Independence of the spare coordinates}
+For any set of at most four labels, assign each extra one a distinct regular location outside the set. A choice of set and locations will be called a chart. Let $r_I$ be the assigned location, or $I$ for a regular label in the set. Write $W$ for the product of the corresponding swaps in fixed order, interpreted by the chosen words. For two labels of this chart define in $Q$
+\[
+ Y_{IJ}(b)=W^{-1}x_{r_I r_J}(b)W,\qquad I\ne J,\quad b\in p_I B p_J.
+\]
+We show this is independent of the chart, including any additional swaps in it. For two charts choose the same two distinct regular labels $u',v'$ outside both sets and all their assigned locations. There is ample room among $45$ labels. In either chart the root being conjugated equals
+\[
+ [x_{r_I u'}(p_I),[x_{u'v'}(b),x_{v'r_J}(p_J)]],
+\]
+since $p_I b p_J=b$. Conjugating the outer two leaves by $W^{-1}$ gives fixed words for $y_{Iu'}(p_I)$ and $y_{v'J}(p_J)$ respectively. More precisely, these equations hold in $G$ by the displayed swap matrix, since the endpoint idempotents remove the untouched parts. Choose one word for each resulting shear and transfer the equations for all chart and spare choices, a finite family.
+
+The middle leaf is fixed for \emph{every} $b$. Indeed in $G$ the swaps in $W$ fix the regular coordinates outside their assigned locations. Transfer commutation of $W$ with the regular roots on this complement at $1$ and the finitely many generators. At least three regular labels remain, so additivity and \eqref{mul} generate every root there over $B$. Thus the conjugated expression is identical for both charts. No equation involving a varying parameter was transferred by convergence.
+
+All addition, independent commutation and composable-root laws for the $Y$'s now hold: choose a single chart containing the at most four labels of the law and conjugate the regular identity. No relation on opposite roots is required.
+
+\section{Reassembly and simple quotients}
+For distinct big blocks $a,b$ send a Steinberg root $X_{ab}(C)$ over $D(B)$ to
+\[
+ \prod_{i,j=0}^{15} Y_{(a,i),(b,j)}(C_{ij}).
+\]
+All cells here commute. Additivity and independent commutations follow cellwise. For blocks $ab,bc$ with $a,b,c$ distinct, only matching middle labels yield nontrivial cell commutators. These lie in $ac$ and commute with both input blocks, so the commutator is the product of all outputs, giving entries $\sum_j C_{ij}C'_{jl}$ in position $il$. This defines a homomorphism $\St_3(D(B))\to Q$.
+
+For each generator of $\mathcal D$ choose a matrix of polynomials in $\mathcal A$ representing its coordinates in $D(A)$, multiplying each entry on the left and right by its endpoint idempotents. The same expressions in $B$ define a unital map $F\to D(B)$, with unit sent to the diagonal $p$ over $B$. The composite
+\[
+ \St_3(F)\longrightarrow\St_3(D(B))\longrightarrow Q
+\]
+recovers the elementary marking words at $1$ and $\mathcal D$. Indeed choose one chart for each cell and fixed regular root spellings of the polynomials. In $G$ the conjugations return precisely the desired cells by the swap matrix, and multiplying gives the desired elementary generator. These are finitely many word equalities and hence hold eventually in $Q$. Together with recovery of $\tau_k$, this proves surjectivity. Put $C=\operatorname{im}(F\to D(B))$; then $\St_3(C)$ still surjects onto $Q$, without having to prove that the matrices generate all of $D(B)$.
+
+We use Voronetsky's semilocal crossed-module theorem \cite{V}: for a semilocal unital ring with a complete family of at least three Morita equivalent orthogonal idempotents the Steinberg map for that family into the unit group is a crossed module. Its kernel is central, since conjugation by a source element is the action of its image. Apply this to $M_3(C)$, semilocal since finite, with the three equivalent diagonal matrix units. Its Steinberg map is $\St_3(C)\to\GL_3(C)$ with image $\EL_3(C)$. We do not apply the theorem to unequal partial summands. The central kernel dies in the centreless quotient $Q$.
+
+Let $J$ be the Jacobson radical of $C$. It is nilpotent since $C$ is finite, and the kernel of reduction to $\EL_3(C/J)$ lies in $1+M_3(J)$, a finite $2$-group by the filtration by powers of $J$ with additive successive quotients. Its normal image in $Q$ is trivial. Reduction is onto by lifting elementary generators. By Artin--Wedderburn and the finite division ring theorem, $C/J$ is a product of matrix algebras $M_d(K)$ over finite fields $K$ of characteristic two. Elementary groups respect this product, using parameters supported on single factors. Each $\EL_3(M_d(K))$ is $\SL_{3d}(K)$: the block transvections have determinant one and supply all scalar transvections across blocks; within-block ones follow by commutation through another block. These generate by elimination.
+
+Exactly one factor surjects onto $Q$, since the images are commuting normal subgroups and $Q$ is nonabelian simple. The centre dies, and simplicity of $\PSL_{3d}(K)$ for $3d\ge3$ identifies the quotient with that group. Projection $F\longrightarrow C\longrightarrow C/J\longrightarrow M_d(K)$ gives the asserted surjective marking map $\rho_k$.
+
+Finally spell the root at any fixed $P\in F$ by a fixed elementary word. Its block transvection in the selected factor is scalar only if $\rho_k(P)=0$. Marked convergence therefore gives the claimed agreement with $\pi(P)=0$ on every fixed finite list. For any $m$, choose $m$ disjoint nonempty clopen sets and lift their indicators to polynomials. Eventually their images are nonzero pairwise orthogonal idempotents, by testing also their products and idempotence relations. Their ranges form a direct sum, so $d_k\ge m$ eventually. This proves Theorem~\ref{shadow}.\hfill\qedsymbol
+
+\begin{thebibliography}{1}
+\bibitem{V} E. Voronetsky, \emph{Centrality of $K_2$-functor revisited}, J. Pure Appl. Algebra \textbf{225} (2021), no.~4, arXiv:2004.08551.
+\end{thebibliography}
+\end{document}

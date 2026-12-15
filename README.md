@@ -11,6 +11,32 @@ norm. The proof uses one-sided compression of Kazhdan subgroups and a
 projection-corner argument to force nontrivial elements to vanish in every
 norm matrix corona. It also constructs sofic groups that are not MF.
 
+## Brin–Thompson groups and finite models
+
+These are **proposed proofs**, not Lean certificates or priority guarantees.
+The [question-by-question index](research/artifacts/problem-papers/README.md)
+links each statement to a PDF, its TeX source and the scope of the answer.
+
+| Question | Proposed result | Proof |
+| --- | --- | --- |
+| [Sauer–Schesler 1.3](https://arxiv.org/pdf/2610.09524v2#page=3), [Genevois 9(i)](https://ems.press/content/serial-article-files/53603#page=46) and [Zaremsky §2, problem 7](research/zaremsky-2-07-brin-thompson-nv-haagerup-or-t.md) | A displacement estimate gives property (T) for ordinary 2V, hence bounded median-graph orbits. The same argument in each finite dimension at least two excludes the Haagerup property there. | [Rigidity PDF](research/artifacts/problem-papers/rigidity.pdf) and [TeX](research/artifacts/problem-papers/rigidity.tex) |
+| Can finite matrix models distinguish elements of 2V? | A separate argument, without property (T), gives triviality in unitary quotients by arbitrary algebraic star ideals of bounded matrix products. Nonsoficity, nonhyperlinearity and failure of MF follow together. [Comparison with prior work](research/artifacts/problem-papers/priority-2v.md). | [Obstruction PDF](research/artifacts/two-tapes-illustrated/ideal.pdf) and [TeX](research/artifacts/two-tapes-illustrated/ideal.tex) |
+
+The [six companion papers](research/artifacts/problem-papers/README.md#project-questions)
+cover fourteen project questions on subshift groups and crossed products.
+The proposed plane tiling witness is separated from its conditional group theorem.
+These projects are not counted as fourteen named literature problems.
+
+**Deductions and corrections, not claims of first solutions.** For Bradford 7.7
+(existence) and Arzhantseva–Cherix 6.11 and 6.13, compare permutation degree
+with group order ([PDF](research/artifacts/permutation-profiles/profile.pdf) and
+[TeX](research/artifacts/permutation-profiles/profile.tex)). The
+[prior-art check](research/artifacts/problem-papers/priority-prime.md) explains
+how earlier arguments already imply these answers. For 6.14–6.17 see the
+[rank convention note](research/artifacts/problem-papers/conventions.pdf),
+[TeX](research/artifacts/problem-papers/conventions.tex) and
+[earlier examples](research/artifacts/problem-papers/priority-rank.md).
+
 ## Named problems solved here
 
 The following are original written solutions to named questions, selected

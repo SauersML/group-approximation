@@ -1,0 +1,246 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\LC}{\operatorname{LC}}
+\newcommand{\St}{\operatorname{St}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\one}{1}
+\setlength{\emergencystretch}{2em}
+\title{From commuting edge tests on the plane to a simple Kazhdan group in the binary rank metric}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a sufficient local condition for a plane Wang shift to yield a finitely presented infinite simple group with property~(T) admitting approximations by invertible binary matrices. The condition concerns arbitrary idempotents, not just orthogonal projections on Hilbert space. We propose a stationary self-simulation satisfying it. The main difficulty is that the copies of small patterns used to ensure minimality obscure the coordinates needed to prove commutation. We recover the coordinates by a two-sided algebraic argument before passing to any summand. The group implication is stated separately so that its dependence on the proposed tile construction is explicit.
+\end{abstract}
+
+\section{The criterion}
+A tile is a quadruple of edge colours, with no extra state. Write $X$ for the set of all tilings of $\Z^2$ by a finite set $\Omega$ of such tiles with equal colours on shared edges. A face means a unit tile site. A partition in a unital algebra consists of idempotents summing to one, pairwise orthogonal in both orders; zero parts are allowed. A \emph{face family} assigns a partition indexed by colours to each unoriented grid edge. Around each face the four partitions commute with one another and the product for any quadruple outside $\Omega$ vanishes. Call $\Omega$ \emph{rigid over $k$} if in every such family in any unital $k$-algebra all parts commute globally.
+
+\begin{theorem}\label{criterion}
+Suppose $X$ is nonempty, free and minimal under translations and $\Omega$ is rigid over $k=\F_2$. Put $A=\LC(X,k)$, the locally constant functions, and $R=A\rtimes\Z^2$ algebraically. Then
+\[
+ \Gamma=E_5(R)=\langle I+aE_{ij}:i\ne j,\ a\in R\rangle
+\]
+is finitely presented, infinite, simple and has Kazhdan's property~(T). It embeds in a metric ultraproduct of $\GL_{5L^2}(k)$ with distance $\rk(g-h)/(5L^2)$ as $L\to\infty$.
+\end{theorem}
+
+Sections 2--5 give the proposed witness and the argument for its hypotheses. The construction adapts the self-inspection technique of Durand, Romashchenko and Shen \cite{DRS} and the pattern displays of Durand and Romashchenko \cite{DR}. Neither reference supplies the idempotent assertion. The point of requiring the four side inputs to meet pairwise is that the algebra of one large square then becomes commutative, even though neighbouring squares need not yet commute. Sections 6--8 prove Theorem~\ref{criterion} independently of the particular simulator. The rank conclusion does not assert approximation by permutations, or by unitaries in Hilbert--Schmidt distance.
+
+\section{An ordinary square with prescribed coordinates}
+Choose integers $d,t$ as specified below. Use the same parameters at every scale. Write
+\[
+ N=3^t,\qquad G=(\Z/N)^2,\qquad f=4\lfloor N/128\rfloor,\qquad m=2f.
+\]
+Use representatives $0,\ldots,N-1$ on each axis. A colour is an anchor in $G$ and a supplementary symbol from a fixed finite set $S$. At coordinate $z$ the west and south anchors are $z$, the east and north anchors $z+e_1,z+e_2$, respectively. Section 3 permits an exception on at most one edge per tile. The majority of the four inferred coordinates still defines its \emph{nominal coordinate}. Majority is a test on a finite set, independent of the characteristic.
+
+Encode a colour by a word $w$ consisting of $01$, two binary coordinates of width $\lceil\log_2 N\rceil$ each, and a fixed-width index in $S$. Cyclically rotate the three words $(w,0^{|w|},1^{|w|})$ by the anchor's second coordinate modulo three and concatenate. This gives $k_0=3|w|=O(t)$ bits. The nonconstant word is unique; decoding includes checking the indices and re-encoding. In three consecutive ordinary rows each fixed bit position sees both constant values for either edge orientation. It is the row of the edge anchor, not necessarily that of the face, which controls this test.
+
+\subsection{Paths}
+Supply four strings of length $k_0$ at the bottom, left, right and top borders, respectively. Number positions $i=1,\ldots,k_0$ within a string and $q=1,\ldots,K=4k_0$ in the concatenation in that order. Set
+\begin{align*}
+ p_i&=16f+4i,& \ell_i&=3f+4i,& b_i&=29f+4i,\\
+ h_q&=4f+4q,& c_q&=10f+4q,& r_q&=10f+4q,\\
+ E&=10f+4K+4,&Y&=12f,& D&=t^d,\quad P=D+4.
+\end{align*}
+Require $2P+4K+16<f$. Trace the paths on face centres, including the incident border edge, through these lists:
+\[
+\begin{array}{c|lll}
+ B&(p_i,0)&(p_i,h_q)\\
+ L&(0,p_i)&(\ell_i,p_i)&(\ell_i,h_q)\\
+ R&(N-1,p_i)&(b_i,p_i)&(b_i,h_q)\\
+ T&(p_i,N-1)&(p_i,h_q).
+\end{array}
+\]
+Append $(c_q,h_q),(c_q,Y-1)$ and the edge entering row $Y$. Branch to the right at $(c_q,r_q)$, ending at $(E,r_q)$. Use a common bit on incident path edges at any straight passage, turn or branch, a single bit at a dead end, and two independent opposite-edge equalities at a transverse crossing. All other supplementary symbols here are the exterior blank $*$. In particular the final ascent is continuous between branch rows.
+
+\begin{lemma}\label{paths}
+The path rules are compatible for arbitrary inputs. Each pair of inputs meets at a crossing. In each margin of width $m$ there are only perpendicular passages of bits of that side, and the corner overlaps are blank. A $2\times2$ window away from the computation, turns, branches, ends and all crossings involves at most one input bit, including across a matched border.
+\end{lemma}
+\begin{proof}
+We have $32f\le N<32f+128$. The vertical line bands, in units of $f$, are $(3,4),(10,11),(16,17),(29,30)$ and the horizontal ones $(4,5),(10,11),(16,17)$. Distinct parallel lines are separated by at least four. Reused $p_i$ columns have a gap $12k_0$ between bottom and top paths, and reused $p_i$ rows have gap $26f$. The branch endpoints lie four beyond the last ascent. Thus no bend, branch or end coincides with a foreign path. At $(c_b,r_a)$ for $a<b$ the branch of $a$ crosses the ascent of $b$. There can also be other intersections. Except at isolated parallel entries to the square or computation, segment endpoints lie on the mesh of multiples of four. Perpendicular segments meeting the same two-by-two window must reach their supporting lines' intersection in it: missing by one is impossible on this mesh. The border positions match on opposite sides, and their neighbourhoods have the asserted form by the line bands.
+\end{proof}
+
+\subsection{Computation rules}
+Fix a deterministic universal single-tape interpreter $U$, with a finite work alphabet, one head, an absorbing accepting stay transition and undefined rejection. There are static tracks for a delimited binary header (program $\pi$, integers $t,d$) starting at $c_1-1$, and an end flag at $c_K$. Blank elsewhere on these tracks is prescribed. The interpreter makes the program available as data to the interpreted machine. All symbols below, including the head states of $U$, belong to the fixed supplementary alphabet, independently of $\pi,t,d$. Use disjoint symbols for the exterior blank, bits, tape cells (headed or not), and messages including a null message.
+
+Use columns $[c_1-P,c_K+P]$, update rows $Y,\ldots,Y+D-1$ and a terminal row $Y+D$. The following rules specify allowed quadruples, not an extra hidden state.
+\begin{itemize}
+\item At row $Y$ the physical bottom is a bit at each $c_q$ and $*$ elsewhere. Its logical value is the initial work symbol (that bit or work blank), prescribed static data and a start head precisely at $c_1-1$. Higher bottoms are tape cells. Check static data throughout and preserve them on updates.
+\item A headed cell writes and sends the new state in the direction of its move, or retains the new head on a stay. It accepts no incoming message. An unheaded cell sends nothing, preserves its symbol and acquires exactly the head received, allowing at most one arrival. Side symbols specify direction and new state or null. Require null on unused interfaces, encoding it by $*$ only at the two outside walls, where no crossing is allowed. Tops are the resulting cells.
+\item The terminal row permits only unheaded or accepting-headed bottoms, null sides with the same wall convention, and $*$ above. There is no update there.
+\end{itemize}
+The padding prevents escape in $D$ steps. Starting with one head, each move forces exactly one receiving cell and no other arrival is possible. Thus the square has a unique computation precisely on acceptance by time $D$. A second fact does not require one head: on any internal horizontal adjacency the right-going state tests are functions of the left bottom and the left-going ones of the right bottom. The null test is one minus their sum. Each top is a function of the bottom and the two sides. These are identities of tests on locally allowed faces, including histories which never occur in a whole computation.
+
+\section{Displays and a stationary local test}
+Let $D_0=[2f,31f]\times[3f,18f]$ in $G$. List all path bends, branches, dead ends, transverse intersections (test \emph{all} segment pairs), final contacts with the computation, and every cell of the computation including its terminal row. For each site list the four choices of a two-by-two window containing it. These windows and a one-step collar lie inside $D_0$: the listed coordinates lie in $[3f,30f]\times[4f,17f]$ by the spacing inequalities. Straight border entries are not listed.
+
+For each window list all $|S|^{12}$ assignments on its twelve edges, using ordinary anchors. Activate an assignment precisely if all four ordinary local tests pass. Local admissibility suffices. Keep repetitions and reserve inactive entries for failed intersection tests. Index the resulting list, including inactive entries, from $a=0$. Reserve a four-by-four square with lower left corner
+\[
+ (5f+8a,22f)
+\]
+for each entry. Require eight times the list length plus sixteen to be less than $f$. These squares and their immediate surroundings are ordinarily blank: above $18f$ only the top inputs near $16f$ remain. Inactive entries, including dummy indices, keep ordinary blanks.
+
+For each active entry replace the twelve outer roles by prescribed tiles. They have ordinary anchors and blank data except that each side facing the inner two-by-two square carries the exact corresponding perimeter colour of the source window, \emph{including its anchor}. The four interior coordinates have no allowed nominal tiles at all. Instead the four ordinary source tiles themselves fit inside this ring. All other nominal positions retain their ordinary rules. This defines $\Omega$ by the majority test followed by the indicated role test.
+
+\begin{lemma}\label{directed}
+Given the ordinary roles of a listed window, its perimeter determines its four internal edges by directed local identities valid also for face families.
+\end{lemma}
+\begin{proof}
+Trace each internal wire bit upstream to the perimeter, following the same channel at a crossing and the stem at a branch. The directed paths are trees with no cycles, and this also determines any edge into initialization. Other external contacts of the computation are blank. Process the computation portion bottom row first. Each bottom is on the perimeter, already supplied, or a preceding top. Determine internal message tests by the two sending tests and their complement, using fixed values at walls and in the terminal row. Then determine the tops. This covers mixed windows even at corners. Copy equalities, sums of disjoint sending events and products on a single face are all consequences of the partition on that face. No simultaneous assignment to the entire window was used.
+\end{proof}
+
+\subsection{Closing the definition}
+The apparent circularity is that membership in $\Omega$ tests cells of the very machine checking membership. Here are details of the quantifiers. Fix $U$ and $S$ first. Use an interpreter for finite transition lists with binary state numbers, able to copy the header, retain the transition list and initialize a virtual tape from the header and spaced input. It can scan the list and the marked tape at each step, so its overhead is polynomial in description length, initial span and simulated time. The flag ends the input scan. No program-specific physical states are added.
+
+Define a decision algorithm $F(w,t,d,x)$ for the four strings $x$, using $w$ as the header program. Decode and check colours, find the nominal coordinate and test its role. An ordinary computation role uses just one step of the fixed table of $U$ or the terminal rule. A header symbol is found by subtracting the origin and comparing with the actual serialized length before indexing. For a possible display, test row range, nonnegative horizontal offset, quotient and remainder on division by eight and the list bound. Use a fixed ordering of segments by input and path order, pairs in lexicographic order, then computation cells in row order; use fixed orders for corners and assignments. Recover the addressed item by mixed-radix division, in particular dividing by the computation width for its cell index. Dummy items give blanks without a source query. Otherwise evaluate four \emph{ordinary} tests, never another display test. A successful candidate gives exactly the ring rule and interior exclusion above. Invalid codes are rejected.
+
+There are $O(K^2)$ non-computation indices before the constant corner and assignment factors, and
+\[
+ (c_K-c_1+2P+1)(D+1)
+\]
+computation indices. The algorithm does not scan the latter list or simulate $D$ transitions. Computing $3^t,t^d$ by repeated multiplication and indexing even out-of-range inputs uses integers of $O(t+d\log(t+1)+|w|+1)$ bits. Segment scans, ordinary tests and arithmetic thus have polynomial time in $2+t+d+|w|$ with degree independent of $d$ (parameters counted by value). One may reject parameters failing the size inequalities before using the layout.
+
+Compile this algorithm to a program $\pi$. With that program installed, $U$ evaluates $F(\pi,t,d,x)$: the very same bytes occur in the data and in the static-track test. The actual time on all four-string inputs is at most $C(2+t+d+|\pi|)^e$ for constants independent of $d,t$. Choose $d>e$, then $t$ sufficiently large. The time fits in $D$, the header fits the tape and both spacing requirements hold since the list length is polynomial in $t$ for fixed $d$. Thus no bound on the running time of arbitrary programs is needed. This is an algorithmic specification, not a tabulation of a particular universal machine or a numerical zoom.
+
+\section{Recovering the grid before restricting the algebra}
+Let $H$ be the union of the active interiors, $J$ the union of their rings and $C=G\setminus(D_0\cup H)$. Thus $J\subset C$. The deleted density tends to $435/1024<1/2$, so $C-C=G$. The periodic lift of $C$ is connected: detour around each deleted rectangle on its one-cell external collar, corners included. The collars are disjoint even across periods. From any point of $D_0$ one can reach $C$ without touching a ring or hole.
+
+\begin{lemma}\label{phase}
+In the algebra generated by any face family there is a central partition $(P_h)_{h\in G}$ such that on $P_h$ the real coordinate at $z$ is $z+h$ modulo $N$. This means ordinary roles off the reserved active squares and precisely the fixed ring and copied source pattern on each such square.
+\end{lemma}
+\begin{proof}
+Write $T_z(a)$ for the product at face $z$ specifying tile $a$. These products partition unity and recover each incident edge partition by summation. Let $C_z(p)$ sum them for nominal coordinate $p$. For $w=z+v$ a unit step, let $B(p)$ be the shared edge test that its anchor implies endpoints $(p,p+v)$ in this order. Then
+\[
+ C_z(p)-B(p)=\sum_a\big(\one_{\mathrm{nom}(a)=p}-\one_{\mathrm{endpoint}(a)=p}\big)T_z(a),
+\]
+with the analogous formula for $C_w(p+v)-B(p)$. Only inward ring edges contribute errors; both decoded endpoints there lie in $D_0$. For $p,p+v\in C$ neither error is possible, since a real inward side would point into $H$.
+
+Set $P_h=C_z(z+h)$ using any $z$ with $z+h\in C$. Lifted connectivity gives independence of $z$. For two shifts one can use a common site by $C-C=G$, giving orthogonality in both orders. Put $Q=1-\sum_h P_h$. Every ring event at $z$ of nominal coordinate $r$ is supported on $P_{r-z}$, so $Q$ annihilates all errors. Hence $QC_z(p)=QC_w(p+v)$ for every $p$. Transport to a site at which the translated coordinate is in $C$ to get zero, then sum over $p$. Thus $Q=0$.
+
+Fix $P=P_h$. Say a test $A$ has value $b$ on $P$ if $PA=AP=bP$. This property respects sums, products in either order and complements. It is stronger than knowing $PAP$. Along a path avoiding expected rings, every possible ring error is supported on a different phase and is killed on both sides by $P$. The endpoint equations therefore transport the expected nominal test of value one from $C$ into $D_0$. At expected rings the unique prescribed tile has value one. Each expected interior cell touches a prescribed inward edge. Use the endpoint equation on the \emph{interior} side only: all its ring errors are unexpected, so its nominal coordinate is the displayed source coordinate on $P$.
+
+Now Lemma~\ref{directed} determines the internal tests on both sides of $P$. Indeed each local identity for a particular role holds after multiplication by its nominal test on that face. Multiplying on the left by $P$ removes that test there; multiplying instead on the right does the same on the right. Thus all four edge tests of each displayed face have scalar values on $P$. This step cannot be replaced by classical uniqueness of filling.
+
+For $h\ne h'$ consider $P_hT_z(a)P_{h'}$. If either phase places $z$ inside a display, use the scalar equality at that end to get zero. Otherwise the two real nominal coordinates are distinct and at least one end kills the product. Summing over the complete partition proves centrality for all face products and hence all edge parts.
+\end{proof}
+
+\section{Iteration, recurrence and commutation}
+In a scalar tiling Lemma~\ref{phase} gives a unique grid. In a prescribed square of this grid the input bits determine all wires, the computation and the displays. The machine accepts exactly encodings of members of $\Omega$. Thus each tile has a unique prescribed $N$-square expansion, and contracting such squares gives another tiling by $\Omega$. Two expansions match along their common side exactly when the parent colours match: anchors agree across the wrap, ports are aligned and the code is injective. This uniqueness refers to the prescribed grid, not to arbitrary finite patches with unknown coordinates.
+
+An ordinary blank role near $(f,f)$ is legal. Expand it repeatedly, centring the resulting squares, and take a diagonal subsequence. Every fixed finite box eventually satisfies matching, proving nonemptiness. A period must preserve the unique phase and hence belong to $N\Z^2$; dividing by $N$ gives a period of the contracted tiling. Iteration gives freeness.
+
+For minimality consider any occurring two-by-two window at any rank. We show it occurs inside every two-step expansion.
+\begin{itemize}
+\item A window containing a listed special site has its exact filling displayed in every one-step expansion. A window touching an active footprint is fixed at that position, since even the outside collar is blank.
+\item Other windows inside a square are fixed or depend on a single oriented input bit by Lemma~\ref{paths}. Across one seam the same assertion holds with the common bit; across a junction the window is fixed.
+\item Inside any one-step expansion a four-by-four blank array near $(f,f)$ has internal shared edges in each orientation with three consecutive anchor rows. For the desired index some edge gives the requested value by the rotated code. Expand those two adjacent tiles. Use the same relative position across their seam, or in the appropriate one of them for a one-sided request. Fixed seam and junction patterns use any internal pair or square of parents.
+\end{itemize}
+No simultaneous prescription on several sides is needed. Any finite pattern fits in the expansion of a two-by-two window at sufficiently high rank, even if it crosses a seam at every rank. Reproducing that window reproduces the pattern with its offset. Thus all patterns occur with bounded gaps in every tiling, proving minimality.
+
+For a general face family first split by Lemma~\ref{phase}, omitting zero parts. On each part all bits belonging to one square commute, since copying identifies each test with its occurrence at every crossing and every pair crosses. The side messages and tops are then in their commutative algebra by the row recursion. More explicitly, multiply by any joint input event: all determined bottoms give the sending predicates, hence all side events and then each top, row by row. An undefined update or forbidden terminal bottom kills the event by the face partition. Thus every nonzero joint event describes an accepted input. Grouping bit events by decoded colours gives a face family on the parent grid, with equality across each border. Conversely the bits are sums of parent colour events, so all events inside the square are functions of its four parent edges. Displays are fixed scalars. The algebras generated on the two grids therefore coincide on this part, and the next central splitting is legitimate downstairs.
+
+Iterate finitely. Within a rank-$j$ square all ground events are functions of its four commuting sides, by substitution. In its first $m$ layers of rank-$(j-1)$ children at a side, they depend only on that side, and at a corner they are constant, by the blank and straight margins. Given two ground faces at sup distance $r$, choose $j$ with $mN^{j-1}>r+2$. On each resulting part they are in the same square, in facing margins of side neighbours, or in corner overlaps at a junction. In each case their tests commute. Summing the finite central partition proves rigidity over every field.
+
+\paragraph{Scope of the proposed witness.}
+The construction rests on the ordinary local implementation of the interpreter in Sections 2 and 3, in particular the uniform polynomial bound, and on the exact incidence and display rules given there. The argument specifies a family by algorithms rather than supplying a separately checked transition table. Scanning the computation rectangle when deciding a single role would invalidate the time bound. Omitting crossings outside the branch rows would leave the recurrence argument incomplete. Allowing unspecified tiles in the copies would invalidate the two-sided phase argument. The application below is conditional on the stated construction realizing these rules; it does not follow from a general existence theorem for minimal aperiodic tile sets.
+
+\section{The ring presentation}
+We now assume only the hypotheses of Theorem~\ref{criterion}. Write $U_z$ for the translation unit, with $U_z f U_{-z}=\alpha_z(f)$ translating the origin test to site $z$. Present a unital ring $B$ by $2\cdot1=0$, two commuting units $u,v$ with named inverses, and a partition $(p_a)_{a\in\Omega}$. Put $U_z=u^{z_1}v^{z_2}$ in this presentation. For each $s=e_1,e_2$ and colour $c$ impose
+\[
+ \sum_{a:\ a_s=c}p_a=U_s\left(\sum_{b:\ b_{-s}=c}p_b\right)U_{-s}.
+\]
+The map $B\to R$ given by origin cylinders is onto, since their translates generate the locally constant functions. Conversely the translated partitions in $B$ have shared edge marginals by these relations. They form a face family, and each tile part is the product of its four marginals since the quadruples are distinct. Rigidity gives commutation of all translates.
+
+Assign a finite pattern its product of translated parts. Refining by additional sites preserves sums. If the pattern does not extend to $X$, compactness gives a finite box on which no matching extension exists. Refine to this box: every term vanishes by a mismatch on a shared edge. Consequently the products give a well-defined map on cylinder functions by common refinement. It is covariant, so extends to $R\to B$ inverse on generators. This proves finite presentation without deciding which local patterns occur.
+
+\section{Why one extra Steinberg relation suffices}
+\subsection{Stable and unstable kernels}
+Write $G_0=\Z^2$. We use the following assembly calculation with nonconnective algebraic $K$-theory:
+\[
+ K_2(A\rtimes G_0)\simeq \LC(X,\Z)^{G_0}=\Z .
+\]
+We detail the comparison because regularity of a second, twisted coefficient ring would be a substantially different hypothesis.
+
+Use the additive category of finite free right $A$-matrices with strict right action applying $\alpha_{-g}$ to entries. Its group integral is matrices over $R$: the structural arrows satisfy $T_g g^*(a)=aT_g$ and correspond to $U_g$. The additive-coefficient Farrell--Jones theorem for virtually finitely generated abelian groups \cite[Theorem 2.1]{BFL} identifies assembly from the virtually cyclic family to the point. To replace that family by the trivial one, consider the projection $G_0/V\times EG_0\to G_0/V$ for each virtually cyclic $V$. At $V=1$ it is an equivalence. For $V$ infinite cyclic, the comparison of L\"uck and Steimle \cite[Lemmas 7.4--7.5 and proof of Theorem 0.1]{LS} identifies the induced map as the mapping-torus summand, with two extra summands the fibres of evaluation at zero for the two twisted polynomial categories. It matters here that the summand map is induced by projection.
+
+For every $a\ge0$, $A[\Z^a]$ is regular coherent. It is the filtered union over finite clopen partitions of finite products of Laurent rings over $k$. A finite presentation descends to one stage, where a finite resolution by finitely generated projectives exists by finite global dimension and Noetherianity. Refinements repeat factors and are flat, so extension to the union preserves the resolution. Thus the all-Laurent hypothesis of Bartels and L\"uck \cite[Definition 2.3, Corollary 6.5, Theorem 7.8 and its proof]{BL} holds for the original matrix category, and both twisted Nil fibres vanish. No invariant choice of partition is used. By cellular induction over the virtually cyclic classifying space the projection comparison is an equivalence there; its product with $EG_0$ is a free contractible model. Hence ordinary free assembly computes $K(R)$.
+
+The lifted cells of the two-torus give a finite filtration with second page $H_p(G_0;K_q(A))$, $0\le p\le2$. By finite products, filtered colimits and the finite-field calculation \cite{Q},
+\[
+ K_0(A)=\LC(X,\Z),\qquad K_1(A)=K_2(A)=0.
+\]
+Here $k^\times$ being trivial is essential. Only $(2,0)$ contributes in total degree two, and its possible outgoing differential lands on the zero $K_1$ row. The top cellular kernel is the simultaneous invariants by the two boundary entries $1-v,u-1$, up to sign and inversion. Minimality forces constant rank, as asserted.
+
+Now $X$ is nonempty compact zero-dimensional Hausdorff and the lattice action is free. Theorem~3 of \cite{SR} gives, for the ordinary inclusions,
+\[
+ \ker(\St_5(R)\longrightarrow E_5(R))\ \xrightarrow{\ \sim\ }\ K_2(R).
+\]
+Thus the actual kernel is infinite cyclic, not just a group mapping onto a cyclic stable quotient. Cyclicity alone suffices for finite presentation. We can also identify the additional relation explicitly.
+
+\begin{prop}
+For $w_{ij}(z)=x_{ij}(z)x_{ji}(-z^{-1})x_{ij}(z)$ and $h_{ij}(z)=w_{ij}(z)w_{ij}(-1)$ the kernel is generated by
+\[
+ [h_{12}(u),h_{13}(v)].
+\]
+\end{prop}
+\begin{proof}
+The same assembly calculation for the constant ring $k$ gives $K_2(k[u^{\pm1},v^{\pm1}])=\Z$, and the constants map induces an isomorphism in degree two by naturality on invariant ranks. It suffices to test primitivity over this Laurent ring. The two displayed factors map to commuting diagonal matrices.
+
+Put $F=k(u)$ and embed the Laurent ring into $F((v))$. For $L=F[[v]]^n$ associate to $g\in\GL_n(F((v)))$ the nonzero vectors of the relative determinant line
+\[
+ \det(L:gL)=\det_F(L/C)\otimes\det_F(gL/C)^*,
+\]
+where $C$ is any common sublattice of finite codimension. Refining $C$ cancels the extra determinant factors by the exact sequence formula. Multiply lifts of $g,h$ by tensoring the first vector with the $g$-translate of the second and cancelling the intermediate $gL$ factors. A common refinement for four lattices gives associativity; there are no signs in characteristic two. This is a central extension by $F^\times$. Restrict to the elementary group and use the universal central extension by the Steinberg group over a field in ranks $n\ge5$ \cite{Mil}. The lifts are compatible under adding an identity coordinate, since the extra determinant factors cancel and lifts from a perfect group are unique. Thus on the stable Laurent kernel the scalar of the lift followed by the $u$-adic valuation gives a homomorphism to $\Z$.
+
+The diagonal $a=(u,u^{-1},1,\ldots)$ preserves $L$ and has the canonical lift. For $b=(v,1,v^{-1},\ldots)$ the commutator of lifts is the action of $a$ on $\det(L:bL)$. Taking $C=L\cap bL$, the quotient lines are the first and third coordinate lines respectively. The action is $u$, of valuation one. This proves primitivity and hence the assertion by stabilization.
+\end{proof}
+
+\subsection{Finite presentation before the quotient}
+For completeness we give the rank-five argument. The Steinberg relations are additivity within each root, the chain relation $[x_{ij}(a),x_{jl}(b)]=x_{il}(ab)$ for distinct indices, and commutation of $ij,kl$ if $j\ne k,i\ne l$. Here $[x,y]=xyx^{-1}y^{-1}$. For a free unital ring on finitely many letters take generators $X_{ij}(w)$ for words of length at most one, including the empty word. Impose commutation as above on these generators and chain relations of total length at most one.
+
+Inductively define $X_{ij}(ab)=[X_{ip}(a),X_{pj}(b)]$ for nonempty factors. Suppose definitions and commutations hold through individual length $L$, and chains through total length $L$. Use
+\[
+ [x,[y,z]]=[[x,y],z]
+\]
+when $[x,z]=1$ and $[y,z]$ commutes with both $[x,y]$ and $z$; this follows by conjugating $[y,z]$ by $x$. On a path of four distinct indices with successive labels $a,1,b$ this changes the intermediate index for length $L+1$. With labels $a,c,b$ all nonempty it changes the split from $a(cb)$ to $(ac)b$. All adjacent pair products used here have length at most $L$ and the required commutations follow from the indices. For commutation of a new word with an old one split the new word through an index outside both pairs; both factors commute with the old word. Then split one of two new words and use the preceding case. This is where five indices suffice. Chains of total length $L+1$ are now definitions, except at an empty factor; apply the same identity on paths labelled $1,a,b$ or $a,b,1$, using the just proved commutations. This closes the induction.
+
+Extend to integer linear combinations by products of powers. Chain brackets distribute since their outputs commute with both input roots. The resulting Steinberg presentation and the finite presentation are inverse on generators. For a quotient ring impose the root words for the finite ring relators at every index pair. Bracketing on either side gives every left and right multiple, and additivity gives the full ideal. The remaining root words are therefore well-defined on the quotient ring, proving the desired presentation. Applying this to Section 6 and then killing the cyclic kernel proves finite presentation of $\Gamma$.
+
+\section{Normal subgroups and finite matrix models}
+First $R$ is simple. Translate a nonzero coefficient of an element of a nonzero ideal to displacement zero. By freeness choose a nonempty clopen set where that coefficient is one, disjoint from its translates by the remaining finitely many displacements. Cutting on both sides by its indicator puts the indicator in the ideal. Finitely many translates cover by minimality, so the ideal contains one. Commuting with all clopen indicators forces all nonzero displacements to vanish, since clopens separate each point from each nontrivial translate. Thus $Z(R)=A^{G_0}=k$. Commuting with the elementary matrices forces a matrix to be scalar with entries in this centre, so the centralizer of $\Gamma$ in $\GL_5(R)$ is trivial.
+
+Here is a localized proof of group simplicity. Given a nonidentity $g$ in a normal subgroup $M$, choose $w$ bounding the sup norms of displacements in $g,g^{-1}$ and let $B=[-w-1,w+1]^2\cap\Z^2$. Take a finite clopen partition refining the origin cylinders, with the $B$-translates of each part disjoint. Such a partition exists by freeness and compactness. The coefficients $pU_s$ for part indicators $p$ and $s=0,\pm e_1,\pm e_2$ generate the ring, hence their elementary roots generate $\Gamma$ by additivity and brackets. Some such root $I+T$ fails to commute with $g$.
+
+For its part $p$ the elements
+\[
+ U_a f U_{-b},\qquad a,b\in B,\quad f\in pA,
+\]
+span a matrix algebra over $pA$, by disjointness. Including the five indices gives a matrix algebra of size $l=5|B|$. Both $T$ and $gTg^{-1}$ belong to it: for displacements $a$ of $g$ and $c$ of $g^{-1}$, the corresponding term has indices $a,-s-c$, since its coefficient between $U_a$ and $U_{s+c}$ is supported on $p$. In particular both lie in $B$. Thus $[g,I+T]$ differs from identity only in this algebra and is nonidentity. On a nonempty clopen subset $W$ of the base its matrix value is a fixed nonidentity element of $\GL_l(k)=\SL_l(k)$.
+
+The copy of $\SL_l(k)$ on $W$, extended by identity elsewhere, lies in $\Gamma$. A transvection between different original indices is an elementary root. Within one original index, a transvection from level $b$ to level $a\ne b$ is a bracket through a different index at level zero: the two tower units multiply to the desired one and in reverse order to zero. These transvections generate the copy. Since this finite group is centreless, commuting the preceding commutator with a suitable member of the copy gives a nonidentity element in its intersection with $M$. Simplicity of $\SL_l(\F_2)$ now puts the entire copy in $M$, including the root with coefficient $\one_W$ at level zero. Permutations of indices and chain brackets show that the coefficients whose roots lie in $M$ form a nonzero two-sided ideal. Hence $M=\Gamma$.
+
+A free orbit is infinite, so there are infinitely many clopen functions and distinct elementary roots. The theorem of Ershov and Jaikin-Zapirain \cite{EJ} applies to the finitely generated associative unital ring $R$, giving property~(T).
+
+Finally represent $R$ on the finitely supported vectors of one orbit, with $U_s\delta_z=\delta_{z+s}$ and $f\delta_z=\alpha_{-z}(f)(x)\delta_z$ for fixed $x\in X$. Compress to $[0,L-1]^2$ on each of the five copies. For any fixed pair of matrices the product of compressions and compression of the product differ only through a boundary strip of fixed width, hence by rank $O(L)$. Represent each group element by a word in elementary matrices and take the product of the corresponding finite elementary matrices with compressed coefficients. These are invertible, and by the boundary estimate any two choices differ by normalized rank tending to zero. This defines a homomorphism to the metric ultraproduct for any nonprincipal ultrafilter. The root $I+E_{12}$ has distance $1/5$ from identity, so simplicity makes the homomorphism injective. This proves Theorem~\ref{criterion}.
+
+\begin{thebibliography}{99}
+\bibitem{BFL} A. Bartels, F. T. Farrell and W. L\"uck, \emph{The Farrell--Jones conjecture for cocompact lattices in virtually connected Lie groups}, arXiv:1101.0469v2.
+\bibitem{BL} A. Bartels and W. L\"uck, \emph{Vanishing of Nil-terms and negative $K$-theory for additive categories}, arXiv:2002.03412v4.
+\bibitem{DR} B. Durand and A. Romashchenko, \emph{The expressiveness of quasiperiodic and minimal shifts of finite type}, arXiv:1802.01461v5.
+\bibitem{DRS} B. Durand, A. Romashchenko and A. Shen, \emph{Fixed-point tile sets and their applications}, J. Comput. System Sci. 78 (2012), 731--764.
+\bibitem{EJ} M. Ershov and A. Jaikin-Zapirain, \emph{Property (T) for noncommutative universal lattices}, Invent. Math. 179 (2010), 303--347.
+\bibitem{LS} W. L\"uck and W. Steimle, \emph{Splitting the relative assembly map, Nil-terms and involutions}, arXiv:1501.02602v2.
+\bibitem{Mil} J. Milnor, \emph{Introduction to Algebraic $K$-Theory}, Annals of Mathematics Studies 72, Princeton University Press, 1971.
+\bibitem{Q} D. Quillen, \emph{On the cohomology and $K$-theory of the general linear groups over a finite field}, Ann. of Math. 96 (1972), 552--586.
+\bibitem{SR} \emph{Stable range and exchange in algebraic crossed products of free lattice actions}, companion paper, Theorem~3 (\emph{stable-range.tex}, label \emph{stability}).
+\end{thebibliography}
+\end{document}

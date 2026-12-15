@@ -1,0 +1,244 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1.12in,vmargin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\St}{\operatorname{St}}
+\newcommand{\EL}{\operatorname{EL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\LC}{\operatorname{LC}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\diag}{\operatorname{diag}}
+\title{A determinant at a cut and the Steinberg kernel of a free zero-dimensional system}
+\author{}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compute the Steinberg kernel at every rank at least three for the algebraic crossed product of a free zero-dimensional system over a finite field. Compressing a word to a half-orbit gives an invariant determinant. To show that it detects the entire kernel, we compare two decompositions into finite matrix rings, one on intervals and the other across their boundaries. A separate refinement of the Steinberg presentation proves universality even at rank three. Over the two-element field the elementary group is superperfect, and its normal subgroups are precisely the relative elementary subgroups associated to closed invariant subsystems. No separation of minimal sets is needed.
+\end{abstract}
+
+\section{The finite-rank questions}
+Let $T$ be a homeomorphism of a compact Hausdorff space $X$ with a clopen basis. Assume $T^j x\ne x$ for every $x$ and every nonzero integer $j$. In particular $X$ may be a subshift on a finite alphabet without periodic points. For a finite field $k$ put
+\[
+ R_X=\LC(X,k)\rtimes_T\Z,\qquad u f u^{-1}=f\circ T^{-1}.
+\]
+The coefficients are locally constant and all sums are finite. Write $R=R_X$, $e_{ij}(a)=I+aE_{ij}$ and $\EL_n(R)=\langle e_{ij}(a):i\ne j,\ a\in R\rangle$. Our commutator is $[g,h]=ghg^{-1}h^{-1}$. The group $\St_n(R)$ has generators $x_{ij}(a)$ and relations
+\begin{align*}
+ x_{ij}(a)x_{ij}(b)&=x_{ij}(a+b),\\
+ [x_{ij}(a),x_{lm}(b)]&=1 &&(j\ne l,\ i\ne m),\\
+ [x_{ij}(a),x_{jl}(b)]&=x_{il}(ab) &&(i,j,l\text{ distinct}).
+\end{align*}
+Call the edges in the second line independent. The kernel of $x_{ij}(a)\mapsto e_{ij}(a)$ is $K_2(n,R)$. We use $n\ge3$ throughout.
+
+\begin{theorem}\label{main}
+The Steinberg map is a universal central extension, its source is superperfect, and
+\[
+ H_2(\EL_n(R),\Z)\simeq K_2(n,R)\simeq \LC(X,k^\times)^T.
+\]
+For $z\in R^\times$ write $w_{ij}(z)=x_{ij}(z)x_{ji}(-z^{-1})x_{ij}(z)$ and $h_{ij}(z)=w_{ij}(z)w_{ij}(1)^{-1}$. The map from invariant functions to the kernel is
+\[
+ f\longmapsto [h_{13}(u),h_{12}(f)].
+\]
+It commutes with stabilization and restriction to closed invariant subsystems.
+\end{theorem}
+
+\begin{theorem}\label{normal}
+For $k=\F_2$ the Steinberg map is an isomorphism and $\EL_n(R)$ is superperfect. For each closed invariant $Y\subseteq X$ put $I_Y=\ker(R_X\to R_Y)$. Then
+\[
+ 1\longrightarrow E_n(R_X,I_Y)\longrightarrow \EL_n(R_X)
+ \xrightarrow{\pi_Y}\EL_n(R_Y)\longrightarrow 1
+\]
+is exact, where the first group is the normal closure of the $e_{ij}(a)$ with $a\in I_Y$ in $\EL_n(R_X)$. The assignment $Y\mapsto\ker\pi_Y$ is an order-reversing bijection from the closed invariant sets onto all normal subgroups, with order-reversing inverse.
+\end{theorem}
+
+In particular an infinite minimal subshift yields a simple superperfect group already at rank three. The restriction statement applies even if minimal subsets of the complement accumulate on $Y$. We use the zero ring and trivial groups for the empty system; henceforth take $X\ne\varnothing$.
+
+There are two distinct obstacles. A calculation after stabilization does not exclude classes that die on increasing the rank. Even a trivial Steinberg kernel does not itself preclude other central extensions. We treat the first issue by cutting orbit matrices, and the second by finding enough auxiliary indices inside each coordinate. We do not assume a stable rank bound on $R$.
+
+\section{Refining blocks in the presentation}
+Let $A$ be a unital ring, $p_1,\ldots,p_h$ idempotents in $A$, $P=\diag(p_1,\ldots,p_h)$ and $B=P M_h(A)P$. Call a position regular if $p_i=1_A$. Repeat this list in each of $n$ blocks and write $p_i$ also for the idempotent of a repeated label $i$. Define $S$ by the three relations above on distinct fine labels, with roots $X_{ij}(a)$ for $a\in p_i A p_j$.
+
+\begin{lemma}\label{refine}
+Suppose that every position is regular or that at least two positions per block are regular. Expanding a block root into the product of its individual entries gives an isomorphism $\St_n(B)\simeq S$.
+\end{lemma}
+\begin{proof}
+The case $h=1$ under the hypothesis is immediate. For expansion, entries in a single block root commute, as do entries in independent block roots. For composable blocks the only nontrivial commutators have matching middle labels. They commute with both inputs and with each other, and their sums give the matrix product. Thus expansion is a homomorphism. Edges between different blocks, called cross edges, generate $S$: an internal edge factors through an external regular $s$ with coefficients $a,p_j$.
+
+For the inverse, work in $\St_n(B)$, using $X_{ij}(a)$ first only for single-entry cross roots. Composition through three different blocks holds directly. Independent cross edges commute by the block relations and zero products, except possibly when their blocks are opposite. In that case factor $X_{ij}(a)$ as $[X_{is}(a),X_{sj}(p_j)]$ through a regular label in a third block. Both factors commute with the other edge by the two mismatches of fine labels.
+
+We use the identity
+\begin{equation}\label{comm}
+ [x,[y,z]]=[[x,y],z]
+\end{equation}
+when $[x,z]=1$ and $f=[y,z]$ commutes with both $d=[x,y]$ and $z$. Indeed $xfx^{-1}=[dy,z]=f[d,z]$, and $f$ centralizes $[d,z]$.
+
+For distinct $i,j$ in a block $D$ put $C_s(a,b)=[X_{is}(a),X_{sj}(b)]$ for $s$ external. If $s,t$ lie in two different external blocks, apply \eqref{comm} along $i,s,t,j$ with coefficients $a,b,c$. The intermediate brackets are $X_{it}(ab),X_{sj}(bc)$, and the commuting hypotheses follow from cross independence. Thus
+\begin{equation}\label{path}
+ C_s(a,bc)=C_t(ab,c).
+\end{equation}
+Define $X_{ij}(a)=C_s(a,p_j)$ for regular external $s$. Taking $b=1_A,c=p_j$ compares two regular choices in different blocks; choices in the same block compare through another external block. For arbitrary external $s$, take regular $t$ in another external block and $c=p_j$ to get $C_s(a,b)=X_{ij}(ab)$, viewing $b\in p_s A p_j$ also as an element of $p_s A p_t$.
+
+If an internal edge is independent of a cross edge, choose its defining regular $s$ outside $D$ avoiding both endpoints of the cross edge. Each external block loses at most one choice. Both inputs then commute with that edge. This proves mixed independence, and expanding the bracket defining $C_s(a+a',p_j)$ proves additivity since the output for $a'$ commutes with $X_{is}(a)$.
+
+For mixed composition take $i,j\in D$, $l\in F\ne D$ and use a regular $s$ in a third block $L$. The column roots from $D,L$ to $F$ form an additive group of pairs $(V,W)$ of block entries: they commute and the parameters are recovered by elementary projection. Conjugation by block roots $DL(U)$ and $LD(Q)$ acts respectively by
+\[
+ (V+UW,W),\qquad (V,W+QV).
+\]
+On rows from $F$ to $D,L$ the corresponding formulas are $(V,W-VU)$ and $(V-WQ,W)$, by reversed commutation. Hence the defining bracket with single entries $U_{is}=a$, $Q_{sj}=p_j$ acts by its elementary matrix on columns and by right multiplication by the inverse on rows. Since $QU=0$ and $UQ$ has only entry $a$ at $ij$, this gives
+\[
+ [X_{ij}(a),X_{jl}(b)]=X_{il}(ab),\qquad
+ [X_{li}(b),X_{ij}(a)]=X_{lj}(ba).
+\]
+For independent internal edges, expand the second through a regular label outside both blocks. Mixed independence applies twice. Finally let $i,j,l$ be distinct in $D$ and let $s$ be regular and external. Apply \eqref{comm} to the three roots $X_{ij}(a)$, $X_{js}(b)$ and $X_{sl}(p_l)$. The brackets $d=X_{is}(ab)$ and $f=X_{jl}(b)$ meet the required hypotheses by mixed independence. This yields internal composition. The resulting inverse homomorphism and expansion fix all cross generators on composition, as required.
+\end{proof}
+
+\begin{corollary}\label{chart}
+Let $B$ be a finite product of $M_h(k)$, with possibly different $h\ge2$. For any ring embedding $\iota:B\hookrightarrow R$, not necessarily unital, two root words over $B$ with equal ambient matrices agree in $\St_n(R)$. On each factor the elementary image realizes all of $\SL_{nh}(k)$ independently.
+\end{corollary}
+\begin{proof}
+Different factors commute in the presentation, even for opposite roots: factor one as a bracket through a third index with its own component identity as second parameter. Both products with the other component vanish. Additivity and projection therefore split the Steinberg group into a direct product. Lemma~\ref{refine} identifies each factor with $\St_{nh}(k)$, compatibly with the ordinary matrix expansion. Over a field the elementary matrices generate $\SL$ by elimination. We use the field case of Steinberg kernel stability $K_2(m,k)\simeq K_2(k)$ for $m\ge 6$ (more than sufficient for a field of stable rank one; see \cite[III, Remark 5.5.2]{W}) and Quillen's $K_2(k)=0$ for finite fields \cite{Q}. Thus the matrix projection is faithful here. The embedding induces a homomorphism on presentations and the injective matrix map $g\mapsto I+\iota(g-I)$. This proves the claim without asserting that a nonunital embedding preserves units.
+\end{proof}
+
+\section{The determinant of a compressed word}
+At $x\in X$ represent $R$ on the algebraic direct sum of one copy of $k$ for each integer site. The operator $u$ shifts forward by one and $f$ is diagonal with entries $f(T^j x)$. These representations jointly detect ring elements: in $a=\sum_b u^b f_b$ the arrow from site $0$ to site $b$ reads $f_b(x)$. The bandwidth of $a$ is bounded by the largest $|b|$ used. For matrices there are $n$ colors at each site.
+
+Write $P_c$ for projection to sites $j\ge c$ and $a_c$ for $P_c a P_c$ acting there. Evaluate a word $W$ on the half-line by replacing every letter $x_{ij}(a)$ by $I+E_{ij}a_c$, and call the product $U_c(W)$. This is an evaluation on the free group, not an assertion that compression respects multiplication.
+
+\begin{lemma}\label{det}
+For a word with identity elementary matrix, $d_x(W)=\det U_0(W)$ is well defined as a finite determinant. It induces a conjugation-invariant homomorphism
+\[
+ d:K_2(n,R)\longrightarrow \LC(X,k^\times)^T.
+\]
+\end{lemma}
+\begin{proof}
+If $r$ bounds the sum of the letter bandwidths, the difference $U_c(W)-I$ is supported in the square of sites $[c,c+r)$. Indeed a path in the full product missing in the compressed one visits a site below $c$, so both endpoints on the half-line must be in that interval. For an invertible $I+F$ with $F$ of finite rank take the determinant on any finite-dimensional space containing $\im F$. The quotient action is identity, proving independence by enlargement, multiplicativity by common enlargement and conjugation invariance by transport of the space.
+
+Addition and independence hold literally. The only error in composition is a shear with entry
+\[
+ a_c b_c-(ab)_c=-P_c a(1-P_c)bP_c,
+\]
+of finite support and determinant one. The determinant therefore kills every conjugate of a relator and their products. This gives descent and conjugation invariance. To compare cuts, extend the evaluation at $c+1$ by identity on site $c$. For each letter the ratio to its evaluation at $c$ is a finite-support shear, again of determinant one. The word ratio is a product of conjugates of these ratios. Thus the determinant is unchanged. Replacing $x$ by $Tx$ moves the cut by one site, and only finitely many locally constant coefficient evaluations enter the determinant. This proves the lemma.
+\end{proof}
+
+\section{Two systems of finite intervals}
+For any integer $H\ge2$ there is a clopen marker set $M$ whose successive visits on each orbit have gaps in $[H,2H-1]$. Indeed freeness and clopen separation give a finite clopen cover by sets disjoint from their first $H-1$ forward translates. Starting with the empty set, add from each cover member the part outside the translates of the current set by $|j|<H$. This preserves separation and leaves every site within $H-1$ of a marker. The next-marker map $S:M\to M$ is a homeomorphism since the bounded forward and backward return times are clopen data.
+
+We call the following matrix subrings charts. Take a finite list of clopen bases $C$ with bounded integer offset intervals $J_C$ such that all levels $T^i C$, $i\in J_C$, are pairwise disjoint across the list. For each base the elements
+\[
+ u^i 1_C u^{-j}\qquad (i,j\in J_C)
+\]
+are matrix units. Indeed the output and input levels must match for a nonzero product; the disjointness then forces the same base and the same intermediate offset. They are linearly independent by the orbit representation, omitting empty bases. Their span is a product of full matrix rings. Subdividing bases by finitely many clopen tests enlarges the chart. In particular, finitely many parameters whose arrows stay within individual intervals are in such a chart after recording on each base all their entries at the indicated offsets. The entries are locally constant and the list of offsets is finite.
+
+\begin{proposition}\label{inj}
+The determinant $d$ is injective.
+\end{proposition}
+\begin{proof}
+Let $W$ be a nonempty kernel word with $d(W)=1$. Absorb inverses by negating parameters. For $\ell$ letters of bandwidth at most $D\ge2$ put $r=\ell D$ and choose markers with $H>4r$. On every orbit use two families of intervals:
+\begin{itemize}
+\item the tiles $[c,c')$ between consecutive markers;
+\item the seams $[c-r,c+r)$ about each marker.
+\end{itemize}
+Each family separately has disjoint levels, with bases in $M$, partitioned by return time for tiles. The two halves of each seam also form a disjoint family (translate the left bases by $T^{-r}$ to use offsets starting at zero).
+
+\paragraph{Opening the word.}
+In each letter delete all arrows crossing from one tile to another. This gives a word $W_0$ over a tile chart. Indeed on the summand $u^b f_b$ the deletion multiplies $f_b(y)$ by the indicator that there is no marker at offsets in $(\min(0,b),\max(0,b)]$ from $y$. This is clopen. We use the operation only on literal words.
+
+We claim that $\Delta(W)=W W_0^{-1}$ has an expression in $\St_n(R)$ over a seam chart. More precisely for a suffix $Y$ of length $m$, each arrow in the expression for $\Delta(Y)$ has both endpoints in a single seam of half-width $s=mD$. The empty suffix starts the induction. For a letter $L=x_{ij}(a)$,
+\[
+ \Delta(LY)=\Ad(L)(\Delta(Y))\,L L_0^{-1}.
+\]
+The final shear contains just the crossing arrows, each within distance $D$ of its cut. Let $p$ indicate the union of the current seams, namely the levels $T^iM$ for $-s\le i<s$. The part $a'=(1-p)a(1-p)$ induces a root commuting with the old expression. For parameters $b=pbp$ this follows from zero products and independence; for the opposite root write
+\[
+ x_{ji}(b)=[x_{jt}(b),x_{ti}(p)]\qquad(t\ne i,j).
+\]
+Both factors commute with $x_{ij}(a')$. By additivity only $a-a'$ is needed to conjugate. Each retained arrow touches a current seam and hence lies wholly within that same seam widened to half-width $s+D$. This proves the claim; membership only in the corner $pRp$ would not have sufficed. The finitely many masks are clopen, giving the asserted chart.
+
+\paragraph{Comparing the matrices.}
+Use bars for elementary projections. Since $\overline W=I$, we have $\overline{\Delta(W)}=\overline{W_0}^{-1}$. Thus $\overline{W_0}$ preserves tiles and seams and is identity away from seams. It splits on their nonempty intersections, exactly the individual half-seams with all colors. On the right half at $c$ its determinant is $d_{T^c x}(W)$: paths starting there cannot reach the far tile boundary in total propagation $r$, and Lemma~\ref{det} confines the half-line change to those first $r$ sites. The determinant on the entire seam is one since the inverse is a product of seam shears. The left determinant is therefore one as well.
+
+\paragraph{One common word.}
+Fix initial clopen tile and seam labels $A(y),B(y)$ on marker points $y\in M$ sufficient for the two expressions, including tile lengths. Label the right and left halves at $y$ respectively by
+\[
+ (+,A(y),B(y)),\qquad (-,A(S^{-1}y),B(y)).
+\]
+These labels determine the half matrices. Refine each tile once by the labels of its two end halves and each seam by its two half labels. Every half-chart unit is now the sum of its copies in either refined chart: on a tile's final half the offsets are translated by the tile length when measured from the next marker. Hence the half chart lies in both. As every half matrix is special linear, Corollary~\ref{chart} gives one half-chart word $V$ with $\overline V=\overline{W_0}$. By the same corollary in the refined tile chart $V=W_0$, and in the refined seam chart $V^{-1}=\Delta(W)$. Thus $W=1$. No intersection assertion for Steinberg groups is required.
+\end{proof}
+
+For an invariant unit $f$, the two diagonal matrices of $h_{13}(u)$ and $h_{12}(f)$ commute, so their word commutator $C(f)$ is in the kernel. On the half-line $w_{13}(u)$ interchanges color $3$ at $j$ with color $1$ at $j+1$ up to signs, fixing the initial color $1$. This follows by applying its three shears to each such pair. Multiplying on the right by $w_{13}(1)^{-1}$ sends color $1$ forward, color $3$ backward for $j>0$, and the initial color $3$ to the initial color $1$, up to signs. Conjugating $\diag(f,f^{-1},1)$ on the first three colors by this signed permutation and dividing by the same diagonal changes only color $1$ at zero, by $f(x)^{-1}$. Thus
+\[
+ d(C(f))=f^{-1}.
+\]
+The isomorphism in Theorem~\ref{main} is the pointwise inverse determinant. Its injectivity and conjugation invariance give centrality, and the word formula gives both naturality assertions.
+
+\section{Central extensions in small rank}
+Choose a new marker set with minimum gap at least $20$. Split each tile of length $h$ into $b$ pieces of length six and $(h-6b)/5$ pieces of length five, where $0\le b<5$ and $b\equiv h\pmod5$. This is possible since $h\ge20+b\ge6b$, and all choices are clopen by height. Let $p$ be the indicator of the new bases and $q$ that of the length-six bases. Put $A=pRp$ and index slots from $0$ to $5$, with $p_i=p$ for $i<5$ and $p_5=q$. Write
+\[
+ v_i=u^i p_i,\qquad w_i=p_i u^{-i}.
+\]
+The range projections $v_i w_i$ are orthogonal and sum to one by the level partition, so $w_i v_j=\delta_{ij}p_i$. Thus
+\[
+ a\longmapsto (w_i a v_j)_{ij},\qquad (a_{ij})\longmapsto\sum_{i,j}v_i a_{ij}w_j
+\]
+are inverse ring isomorphisms between $R$ and the corner of $M_6(A)$ with these slots. The idempotent $q$ need not be central in $A$ and may vanish. Lemma~\ref{refine} gives a presentation $S$ of $\St_n(R)$ with at least fifteen regular labels.
+
+\begin{proposition}
+Every central extension of this $S$ splits, and $S$ is perfect.
+\end{proposition}
+\begin{proof}
+Each root is a bracket through a fresh regular label, proving perfection. In a central extension brackets of lifts do not depend on lift choices. Lifts of independent roots commute exactly: factor the first root downstairs through a regular label avoiding all endpoints. A lift of the other root conjugates each lifted factor by a central multiplier and therefore fixes their bracket, a lift of the first root. This also covers coincident edges.
+
+Let $C_s(a,b)$ now denote the bracket of arbitrary lifts for a path $i,s,j$ with distinct labels. For any four distinct labels $i,s,t,j$ the identity \eqref{path} holds upstairs: the intermediate brackets lift the prescribed product roots and all commuting hypotheses of \eqref{comm} are independent pairs. Define the preferred lift of $X_{ij}(a)$ by $C_s(a,p_j)$ through a regular $s$. Equation~\eqref{path} with $b=1_A,c=p_j$ compares any two such choices. For any middle $s$, regular or not, choose a fresh regular $t$ and take $c=p_j$ to see that $C_s(a,b)$ is the preferred lift of $X_{ij}(ab)$. For addition use a product of lifts as a lift of $X_{is}(a+a')$. Expanding the bracket with a lift of $X_{sj}(p_j)$ gives the product of preferred lifts, since the output for $a'$ commutes with the input for $a$ and both outputs commute. All defining relations hold, giving a section.
+\end{proof}
+
+A perfect group with this splitting property is superperfect: the identity extension is universal, since two sections differ by a homomorphism to a central abelian group. Here we use the universal central extension theorem identifying the kernel with integral $H_2$ for a perfect group \cite[III, \S5]{W}. Thus $H_1(S,\Z)=H_2(S,\Z)=0$. The elementary image is perfect as a quotient. Pull back any of its central extensions to $S$ and split there. Projection gives a lift from $S$, unique by perfection. Since the Steinberg map was proved central, it is universal. This completes Theorem~\ref{main}.
+
+\section{Restriction and the normal subgroup lattice}
+Restriction of coefficients to a closed invariant $Y$ is surjective: a clopen subset of $Y$ extends to a clopen subset of $X$ by compactness and clopen separation, and a finite partition extends by disjoint refinement, assigning the unused complement to one part when $Y$ is nonempty. Consequently the elementary map is onto. Killing all $x_{ij}(I_Y)$ in the Steinberg presentation gives exactly $\St_n(R_Y)$: lifts of a parameter agree by additivity modulo these roots, and each relation holds on lifting since sums and products agree modulo $I_Y$. Projecting first to the elementary group thus gives
+\[
+ \ker\pi_Y/E_n(R_X,I_Y)\simeq
+ K_2(n,R_Y)\big/\im\big(K_2(n,R_X)\to K_2(n,R_Y)\big).
+\]
+Indeed the middle quotient $\EL_n(R_X)/E_n(R_X,I_Y)$ is the quotient of $\St_n(R_Y)$ by that image. By Theorem~\ref{main} the obstruction is precisely the failure of invariant units to extend invariantly. For $k=\F_2$ it vanishes. This argument does not require an equivariant retraction or any assumption on orbit closures in the complement.
+
+For the rest of the proof take $k=\F_2$. Write $G=\EL_n(R)$ and let $N\triangleleft G$. Define
+\[
+ J=\{a\in R:e_{12}(a)\in N\}.
+\]
+Permutation matrices belong to $G$ since a transposition is $e_{ij}(1)e_{ji}(1)e_{ij}(1)$ in characteristic two. Thus the definition is independent of the ordered pair, and addition and composition through a third index make $J$ a two-sided ideal.
+
+\paragraph{Recovering the subsystem.}
+Let $U$ be the union of clopen $V$ with $1_V\in J$. Conjugation by $u$ makes $U$ invariant. With $Y=X\setminus U$ we have $I_Y\subseteq J$: any coefficient supported in $U$ is supported in a finite union of such sets, whose indicator belongs to $J$ by inclusion-exclusion. Conversely write $a=\sum_j f_j u^j\in J$. If $f_i(x)=1$, choose a clopen neighborhood $V$ of $x$ where $f_i=1$ disjoint from its translates by all nonzero exponents occurring in $au^{-i}$. Freeness makes this possible. Then $1_V a u^{-i}1_V=1_V\in J$, so $x\in U$. Hence $J=I_Y$ and $E_n(R,I_Y)\subseteq N$.
+
+\paragraph{Detecting a nontrivial restriction.}
+Suppose $g\in N$ has $\pi_Y(g)\ne I$. The center of $\EL_n(R_Y)$ is trivial: commuting with all $e_{ij}(1)$ forces a scalar matrix, and commuting with all roots forces its scalar to be central in $R_Y$. Commutation with clopen indicators rules out every nonzero exponent by separating $y$ from $T^j y$; the remaining function is invariant by commutation with $u$. An invertible binary-valued function must be one (a zero would annihilate a nonzero clopen indicator).
+
+Choose $w\ge1$ bounding the bandwidths of $g,g^{-1}$ and put $m=w+1$. Some $h=e_{ij}(s)$ with
+\[
+ s=1_C u^a,\qquad a\in\{-1,0,1\},\qquad
+ C\cap T^j C=\varnothing\quad(0<|j|\le 2m)
+\]
+has $\pi_Y([g,h])\ne I$. Otherwise $\pi_Y(g)$ commutes with all roots: any clopen set can be finitely partitioned into such $C$ by freeness, and the indicated parameters generate $R$ as a ring since they give all indicators and $u^{\pm1}$. The family of parameters for which every root commutes with a given matrix is closed under addition, negation and products by the root relations. This would contradict triviality of the center.
+
+\paragraph{Extracting a root.}
+For $0\le l\le m$ let $B_l$ be the ring of matrices on levels $[-l,l]$ over $C$, with locally constant entries on $C$, embedded by the matrix units $u^i1_Wu^{-j}$ for clopen $W\subseteq C$. Thus $B_l\simeq M_{2l+1}(\LC(C,k))$ and $s\in B_1$. Left and right multiplication of a member of $B_1$ by bandwidth-$w$ elements puts the result in $B_m$: each endpoint is moved by at most $w$, with coefficients still locally constant on the base. Hence $z=[g,h]\in N$ and $z^{-1}$ both differ from identity by elements of $M_n(B_m)$, by expanding $gh^{\pm1}g^{-1}$ and multiplying by $h^{\mp1}$ in the appropriate order. On these levels $z$ acts by a locally constant matrix $\kappa:C\to\GL_d(k)$, $d=n(2m+1)$, and it acts identically elsewhere. Restriction simply replaces $C$ by $C\cap Y$. There is therefore a clopen $W\subseteq C$ meeting $Y$ where $\kappa$ has constant value $K\ne I$.
+
+The copy $H_W$ of $\GL_d(\F_2)=\SL_d(\F_2)$ acting on this tower over $W$ and identically elsewhere lies in $G$: transvections between colors are roots, and those within a color are brackets through another color. Conjugation by $z$ on $H_W$ is conjugation by $K$. Some transvection $t$ does not commute with $K$, since only scalars commute with every transvection. Thus $N\cap H_W$ contains a nonidentity $L=[K,t]$. For completeness, $L-I$ has rank at most two as $L$ is a product of two transvections. Choose a nonzero fixed vector $v$ of $L$; since $d>2$ one exists. If $\im(L^{-1}-I)\subseteq kv$, then $L^{-1}$ is itself a transvection. Otherwise choose a functional $\lambda$ vanishing on $v$ but not on that image. Then
+\[
+ [L,I+v\lambda]=I+v\lambda(L^{-1}-I)
+\]
+is a nonidentity transvection in $N\cap H_W$. All such transvections are conjugate by a change of basis, so normality gives $H_W\subseteq N$. In particular $e_{12}(1_W)\in N$, contradicting $1_W\in I_Y$.
+
+This proves $N\subseteq\ker\pi_Y$, and the restriction result gives equality. Finally $e_{12}(1_V)\in\ker\pi_Y$ exactly when $V\cap Y=\varnothing$. Clopen separation recovers $Y$ and reverses inclusions in both directions. This proves Theorem~\ref{normal}.
+
+\begin{thebibliography}{9}
+\bibitem{Q} D. Quillen, On the cohomology and $K$-theory of the general linear groups over a finite field, \emph{Ann. of Math.} (2) \textbf{96} (1972), 552--586.
+\bibitem{W} C. A. Weibel, \emph{The $K$-book: An introduction to algebraic $K$-theory}, Graduate Studies in Mathematics 145, American Mathematical Society, 2013.
+\end{thebibliography}
+\end{document}
