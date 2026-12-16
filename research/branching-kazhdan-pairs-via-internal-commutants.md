@@ -8,7 +8,7 @@ requires:
   - kazhdan-commutants-are-internal
 ---
 
-This proof rests on Theorem B of arXiv:2609.37761v2 through the required claim, and on nothing else that is not proved here. The proof of that theorem was read in this lane on 2026-12-15 by three fresh referees, each on a different part (sections 2 and 3; section 4; sections 5 and 6), and none found a gap. So each part was read once here. It is not machine-checked.
+This proof rests on the required claim, and on nothing else that is not proved here. The claim is Theorem 1.2 / 6.7 of Liu's manuscript of 20 September 2026 and Theorem B of the preprint arXiv:2609.37761v2, which is based on it. The proof of Theorem B was read in this lane on 2026-12-15 by three fresh referees, each on a different part (sections 2 and 3; section 4; sections 5 and 6), and none found a gap. So each part was read once here. It is not machine-checked.
 
 Notation is that of the target. All limits are along `ω`, `o(1)` is a quantity with limit 0, and `‖·‖_2` is the normalized
 Hilbert--Schmidt norm, `τ` the normalized trace. For subsets `S_k ⊆ M_(d_k)`, `[S_k]` is the set of classes in `M` of

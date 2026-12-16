@@ -9,7 +9,7 @@ distinct_from:
   a-t-menable-groups-have-no-rigid-compression-defect: "That is a limit of the compression method in Haagerup groups; this is a positive criterion."
 ---
 
-**What this rests on.** The route `branching-kazhdan-pairs-via-internal-commutants` uses one deep input, `kazhdan-commutants-are-internal`: Theorem B of a preprint of autumn 2026 (arXiv:2609.37761v2). The proof of that theorem was read in this lane on 2026-12-15 by three fresh referees, each on a different part (sections 2 and 3; section 4; sections 5 and 6), and none found a gap. So each part was read once here. It is not machine-checked,
+**What this rests on.** The route `branching-kazhdan-pairs-via-internal-commutants` uses one deep input, `kazhdan-commutants-are-internal`. It is due to Jihao Liu (*Nonhyperlinear groups exist*, manuscript of 20 September 2026, Theorem 1.2 / 6.7), and a derivation from that manuscript was accepted on main before this node was written (`kazhdan-internality-from-blocks-and-exhaustion`). It is also Theorem B of a preprint of autumn 2026 (arXiv:2609.37761v2), whose proofs are based on that manuscript, so the two are not independent. The proof of Theorem B was read in this lane on 2026-12-15 by three fresh referees, each on a different part (sections 2 and 3; section 4; sections 5 and 6), and none found a gap. So each part was read once here. It is not machine-checked,
 and it is a preprint that no journal has refereed as far as we know. The conclusion is as strong as that input. A second route, `branching-kazhdan-pairs-via-prediction`, does not use it, and depends instead on `no-rooms-in-matrix-algebras`, which is not established.
 
 ## Statement
@@ -48,7 +48,7 @@ In 2V the pair is the group acting on one half of the square and the group actin
 
 ## What is and is not in the papers of autumn 2026 (checked 2026-12-15)
 
-- **The input.** Internal commutants: Theorem B of Alekseev--Liu--Thom, arXiv:2609.37761v2.
+- **The input.** Internal commutants: Liu's manuscript of 20 September 2026, Theorem 1.2 / 6.7, and Theorem B of Alekseev--Liu--Thom, arXiv:2609.37761v2.
 - **Already there: the case of a Kazhdan ambient group.** Kun--Thom, arXiv:2608.06222, Theorem B (sofic case), and Alekseev--Liu--Thom, Corollary D (hyperlinear case): if `Γ` is Kazhdan,
   the elements `g` with `Γ^g ≤ Γ` generate `G`, and `G` is Kazhdan and hyperlinear, then the centralizer of `Γ` is normal in `G`. If the elements `g` with `D^g ≤ D` generate a Kazhdan group,
   which always contains `y x_1`, `y x_2`, this makes `D` abelian for a branching pair. So for branching pairs inside such a group the conclusion on hyperlinearity is not new.

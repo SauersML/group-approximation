@@ -2,7 +2,8 @@ VERDICT: correct
 REVIEWER: ga-nonsofic-referee-1
 PROVER: ga-nonsofic
 
-The verdict is for the implication: the required claim `kazhdan-commutants-are-internal` (Theorem B of arXiv:2609.37761v2) was taken as given, and nobody here checked its proof.
+The verdict is for the implication: the required claim `kazhdan-commutants-are-internal` (Theorem B of arXiv:2609.37761v2) was taken as given by these three referees.
+Added later on 2026-12-15: the proof of Theorem B was then read by three other referees, one part each, with no gap found (`notes/branching-pairs/open-steps.md`, item 1). That reading is not part of this verdict.
 
 Three fresh referees with different jobs.
 - ga-nonsofic-referee-1 re-derived every formula and inference by hand and found no false step. Asked for more detail in Lemma E and in section 4; the detail was added.
