@@ -1,11 +1,12 @@
 """THESE ARE TESTS ON EXAMPLES. THEY ARE NOT A PROOF, and they do not replace one.
 
-check_numbers.py tests statements of "A group that finite matrices cannot imitate" (version 13) on random examples.
+check_numbers.py tests statements of "A group that finite matrices cannot imitate" (version 14) on random examples.
 Needs only numpy.  Run: python3 check_numbers.py [rounds]    (10 rounds by default)
 
 Section 1 and Detail A are tested by letting the moves act on random states of the hotel; there is no rounding there.
 Everything else uses random d x d matrices with small d, and floating point numbers.
 Not tested: what is said about every model of G (there is none), so neither Lemma 4 in general nor the theorems.
+Proposition 7 is tested as it stands, with five checks, only on a few lists; its steps are tested with one and two checks.
 Inside the repository it also looks whether the pages that quote these numbers have the present ones (letter P).
 In the table at the end each line is one statement:
   '='   worst = the largest difference between the two sides that was found; it must be below 1e-7
@@ -161,6 +162,10 @@ def test_hotel():
         same('1  (3) x b = b x', do(x, b), do(b, x))
         same('1  (4) z_k x_k = c x_k z_k', do(zk, xk), do(c, xk, zk))
         same('1  (4) z_k x_j = x_j z_k', do(zk, xj), do(xj, zk))
+        same('1  (4) x_j x_k = x_k x_j', do(xj, xk), do(xk, xj))
+        I = [i for i in range(1, 7) if random.random() < .5]
+        xI = do(*[do(p(i), x, p(i)) for i in I])
+        same('8  a check notices a pattern exactly if its switch is in it', do(zk, xI), do(c, xI, zk) if k in I else do(xI, zk))
         same('1  c = z_1 x_1 z_1 x_1', c, do(z.copy(room(1)), p(1), x, p(1), z.copy(room(1)), p(1), x, p(1)))
         if k > 1:
             same('1  b_k = W_1k b_1 W_1k', bk, do(W(1, k), b.copy(room(1)), W(1, k)))
@@ -319,6 +324,8 @@ def test_lists(d):
     eq('C  the pieces are a rotation of the list', Sigma(v), Sigma(X))
     eq('5  the pieces of a full symmetric list: sum v_h^2 = 1', total(v), np.eye(d))
     le("5  |uZu^-1 - wZw^-1| <= 2|u-w|", size(u @ X @ star(u) - q @ X @ star(q)), 2 * size((u - q)[None]))
+    A = (X + s @ X @ s) / 2
+    le('5  an average of full lists is bounded', max(np.linalg.eigvalsh(total(m))[-1] for m in (A, star(A))), 1)
     # Lemma "Filling up"
     Z, eta = rotate(bounded(2, d)), rng.choice([.25, .03, .003])
     r, Zp = turn(d, rng.choice([.01, .3, 2])), fill(Z, eta)
@@ -375,74 +382,63 @@ def test_copies_are_free(n):
         Lam.append((u * np.clip(e, 0, 1)**q) @ u.T)
         w = Lam[i] @ Z
         for g in O:
-            le('3  (forget): |(1-g) L_i v| <= theta |v|', length(w - g @ w), theta * length(Z))
+            le('3  (forget): |(1-g) L_i v| <= eps |v|', length(w - g @ w), theta * length(Z))
     for s in (SZ, SX):
         u = Z - act(s, everywhere) @ Z
         vs = [Z - act(s, [i]) @ Z for i in range(n)]
         ys = [L @ vi for L, vi in zip(Lam, vs)]
-        G = max(map(length, vs + [Z - act(s, [k for k in everywhere if k != i]) @ Z for i in range(n)]))
-        le('3  sum |y_i|^2 <= |u|^2 + n^2 theta (gamma E)^2', sum(length(y)**2 for y in ys), length(u)**2 + n*n * theta * G**2)
+        G = max(map(length, vs + [u]))
+        le('3  sum |y_i|^2 <= |v_oo|^2 + 2 n^2 eps (gamma E)^2', sum(length(y)**2 for y in ys), length(u)**2 + 2*n*n * theta * G**2)
 
 
 # ==================================================================== Section 4, Steps 1 to 3
-def test_step_1_of_counting():                         # eigenvalues >= 0 with average 1/6 (lambda = 1): how many are > 7/10?
-    D = int(rng.integers(1, 60))
-    if rng.random() < .5:                              # as many as possible just above 7/10, the rest 0
-        k = int(D / 6 / .7000001)
-        t = np.array([.7000001] * k + [0.] * (D - k))
+def test_step_1_of_counting():                         # eigenvalues >= 0 with average 1/12 (lambda = 1): how many are > 1/3?
+    D = int(rng.integers(1, 80))
+    if rng.random() < .5:                              # as many as possible just above 1/3, the rest 0
+        k = int(D / 12 / .3333334)
+        t = np.array([.3333334] * k + [0.] * (D - k))
     else:
         t = rng.random(D)**rng.choice([1, 3, 9])
-        t = t * D / 6 / t.sum()
-    le('4  Step 1: average <= 1/6, then at most D/4 eigenvalues are > 7/10', np.sum(t > .7), D / 4)
+        t = t * D / 12 / t.sum()
+    le('4  Step 1: average <= 1/12, then at most D/4 eigenvalues are > 1/3', np.sum(t > 1/3), D / 4)
 
 
 def test_doubling():
-    k = 2 * int(rng.integers(1, 4))                    # the space is C^2 (room n+1) times C^k (room i and the rest)
+    k = 2 * int(rng.integers(1, 4))                    # the space is C^2 (room k) times C^k (room i and the rest)
     L2 = lambda y: size2(y[None])
     L = lambda y: L2(y)**.5
     g = unitary(2*k)                                   # everything is seen in a random basis
     see = lambda m: g @ m @ star(g)
-    zz = see(np.kron(SZ, np.eye(k)))                   # the check z'
-    xx = see(np.kron(SX, np.eye(k)))                   # the switch x'; the check carries it to -xx
+    zz = see(np.kron(SZ, np.eye(k)))                   # the check z_k
+    xx = see(np.kron(SX, np.eye(k)))                   # the switch x_k; the check carries it to -xx
     s = see(np.kron(np.eye(2), reflection(k)))         # s_i: it commutes with both
-    P = lambda m: (m + zz @ m @ zz) / 2
+    calm = lambda m: (m + zz @ m @ zz) / 2
     move = lambda m: s @ m @ s
-    scale = 10.**rng.uniform(-1, 1)
-    a, b = gauss(2, 2*k)
-    b = scale * b
-    if rng.random() < .5:                              # then a + x'b = 0: without P the two would cancel completely
-        b = -xx @ a
+    unit = lambda m: m / L(m)
     ip = lambda y, y2: np.trace(star(y) @ y2) / len(y)
-    eq("4  Step 2: Pa and x'Pb are perpendicular", ip(P(a), xx @ P(b)) / (L(a) * L(b)), 0)
-    le('4  Step 2: |Pa| <= |a|', L(P(a)), L(a))
-    r = turn(2*k, rng.choice([.001, .01, .1]))         # a switch that the check does not carry exactly to its negative
-    x2 = r @ xx @ star(r)
-    gap = np.linalg.norm(zz @ x2 @ zz + x2, 2)
-    le("4  Step 2: |<Pa,x'Pb>| <= (1/2) ||z'x'z'+x'|| |a||b|", abs(ip(P(a), x2 @ P(b))), gap / 2 * L(a) * L(b))
-    # v within 1/20 of a matrix that z' leaves alone; this matrix stands for P Lambda_i v
-    pairs = []
-    for size_ in (1., scale):
-        calm = P(gauss(1, 2*k)[0])
-        calm = calm / L(calm)
-        if rng.random() < .5:
-            v = calm * 20/19                           # the worst case: P Lambda_i v = (19/20) v
-        else:
-            e = gauss(1, 2*k)[0]
-            v = calm + e / L(e) / 21
-        if L(calm - v) > L(v) / 20 * (1 + 1e-9):
-            raise SystemExit('bad example in test_doubling')
-        pairs.append((size_ * calm, size_ * v))
-    (Pv, v), (Pw, w) = pairs
-    le('4  Step 2: 9/10 |v|^2 <= |P Lambda_i v|^2', .9 * L2(v), L2(Pv))
-    u = Pv + xx @ Pw
-    eq('4  Step 2: |u|^2 = |P Lambda_i v|^2 + |P Lambda_i w|^2', L2(u) / (L2(Pv) + L2(Pw)), 1)
-    le('4  Step 2: 4/5 (|v|^2 + |w|^2) <= |u|^2', .8 * (L2(v) + L2(w)), L2(u))
-    # Step 3, with any matrices m, m2 in the place of Lambda_i v, Lambda_i w
+    lv, lw = 1., 10.**rng.uniform(-1, 1)               # the lengths of v and w
+    # a = Lambda_i v: at least 9/10 as long as v and at most as long, and the check moves it by at most |v|/20
+    # (we need no more of v than its length; for v we may take a multiple of a)
+    ta, tb, ra, rb = [rng.choice([lo, 1, rng.uniform(lo, 1)]) for lo in (.9, .9, 0, 0)]
     m, m2 = gauss(2, 2*k)
-    m2 = scale * m2
-    u, a, b = P(m) + xx @ P(m2), move(m) - m, move(m2) - m2
-    eq("4  Step 3: s_i u - u = Pa + x'Pb", (move(u) - u) / L(u), (P(a) + xx @ P(b)) / L(u))
-    le('4  Step 3: |s_i u - u|^2 <= |a|^2 + |b|^2', L2(move(u) - u), L2(a) + L2(b))
+    Ca, Wa = unit(calm(m)), unit(m - calm(m))
+    if rng.random() < .5:                              # the worst case: x_k b is turned towards a
+        Cb, Wb = -xx @ Wa, -xx @ Ca
+    else:
+        Cb, Wb = unit(calm(m2)), unit(m2 - calm(m2))
+    a = lv * ((ta**2 - (ra/40)**2)**.5 * Ca + ra/40 * Wa)
+    b = lw * ((tb**2 - (rb/40)**2)**.5 * Cb + rb/40 * Wb)
+    for name, y, ly in (('a', a, lv), ('b', b, lw)):
+        if L(zz @ y @ zz - y) > ly / 20 * (1 + 1e-9) or not .9 * (1 - 1e-9) <= L(y) / ly <= 1 + 1e-9:
+            raise SystemExit('bad example in test_doubling: ' + name)
+    le('4  Step 2: |<a, x_k b>| <= 1/20 |v||w|', abs(ip(a, xx @ b)), lv * lw / 20)
+    u = a + xx @ b
+    le('4  Step 2: |a|^2 + |b|^2 - 2|<a, x_k b>| <= |u|^2', L2(a) + L2(b) - 2 * abs(ip(a, xx @ b)), L2(u))
+    le('4  Step 2: 3/4 (|v|^2 + |w|^2) <= |u|^2', .75 * (lv**2 + lw**2), L2(u))
+    eq('4  Step 3: s_i u - u = (s_i a - a) + x_k (s_i b - b)', (move(u) - u) / L(u), (move(a) - a + xx @ (move(b) - b)) / L(u))
+    le('4  Step 3: |s_i u - u|^2 <= 2|s_i a - a|^2 + 2|s_i b - b|^2', L2(move(u) - u), 2 * L2(move(a) - a) + 2 * L2(move(b) - b))
+    lam = 3 * max(L2(move(a) - a) / lv**2, L2(move(b) - b) / lw**2)
+    le('4  Step 3: E_i(u)^2 <= 8/9 lambda |u|^2', L2(move(u) - u), 8/9 * lam * L2(u))
 
 
 # ==================================================================== Section 6 and Detail D
@@ -461,7 +457,7 @@ def test_score(d):
     Z = Z / max(1, size(Z))
     Z2 = Z + gauss(2, d) * 10.**-rng.integers(0, 5) / d
     Z2 = Z2 / max(1, size(Z2))
-    le("6  (d) |m_X(Z) - m_X(Z')| <= 2|Z - Z'|", abs(score(X, Z) - score(X, Z2)), 2 * size(Z - Z2))
+    le("6  (d) |m_X(Z) - m_X(Z')| <= 6 sqrt|Z - Z'|", abs(score(X, Z) - score(X, Z2)), 6 * size(Z - Z2)**.5)
     # (e): parts Z_h chosen at random, or all members that are not much larger than v_h
     L = R if rng.random() < .5 else pieces(D)[1]
     bound = 10.**rng.uniform(-2, 1)
@@ -478,13 +474,27 @@ def test_score(d):
     best = np.array([right_by(vh) @ C @ np.linalg.inv(C + ah * np.eye(d*d)) for ah, vh in zip(a, v)])
     other = .1 * (rng.normal(size=best.shape) + 1j * rng.normal(size=best.shape))
     more = sum(np.sum(np.abs(B @ U)**2) / d + ah * np.sum(np.abs(B)**2) for B, ah in zip(other, a))
-    eq('6  (guess) = (fit): the rules of Detail D cost the score', cost(best, a, v, Z), score(X, Z))
+    eq('6  (guess) = (fit): the best rules cost the score', cost(best, a, v, Z), score(X, Z))
     eq('6  other rules cost more, by a sum of squares', cost(best + other, a, v, Z), score(X, Z) + more)
-    Gamma = np.array([right_by(vh) for vh in v]) - best
-    Theta = np.einsum('hba,hbc->ac', Gamma.conj(), Gamma)
-    GZ, TZ = np.sum(np.abs(Gamma @ U)**2) / d, np.sum(np.abs(Theta @ U)**2) / d
-    le('D  |Theta Z| <= |Gamma Z|', TZ**.5, GZ**.5)
-    le('D  |Gamma Z| <= |Z|', GZ**.5, size(Z))
+    test_detail_D(a, v, Z, Z2, best, True)
+    test_detail_D(a, v, Z, Z2, best + 10.**rng.integers(0, 4) * other, False)
+
+
+def test_detail_D(a, v, Z, Z2, rules, best):
+    """calm and wild directions, for any rules; for the best ones also the last line"""
+    d, delta = Z.shape[-1], size(Z - Z2)
+    wrong = np.array([right_by(vh) for vh in v]) - rules
+    e, V = np.linalg.eigh(np.einsum('hba,hbc->ac', wrong.conj(), wrong))
+    calm = (V * (e <= 1 / delta)) @ star(V)
+    new = rules @ calm
+    err = lambda B, W: (sum(np.sum(np.abs((Bh - right_by(vh)) @ W.reshape(len(W), -1).T)**2) for Bh, vh in zip(B, v)) / d)**.5
+    price = lambda B: sum(ah * np.sum(np.abs(Bh)**2) for ah, Bh in zip(a, B))
+    rho, nu = err(rules, Z), 2 * delta**.5 + delta
+    le('D  the new rules are not larger', price(new), price(rules))
+    le('D  err(Z) <= (1 + sqrt(delta)) rho', err(new, Z), (1 + delta**.5) * rho)
+    le("D  err(Z' - Z) <= sqrt(delta) + delta", err(new, Z2 - Z), delta**.5 + delta)
+    if best:
+        le("D  cost(B', Z') <= m_X(Z) + 2 nu + nu^2", cost(new, a, v, Z2), cost(rules, a, v, Z) + 2 * nu + nu**2)
 
 
 def test_equal_pieces():                               # products of Pauli matrices: perpendicular, m = m^*, m^2 = 1
@@ -516,80 +526,116 @@ def test_step_1(d):
     eq('7  Step 1: the probabilities add up to 1', prob.sum(), 1)
     le('7  Step 1: 1/4 <= P(a_i <= a_h and a_j <= a_l)', .25, np.sum(prob * both))
     le('7  Step 1: 5/8 <= P(good)', 5/8, np.sum(prob * good))
-    # a hundred switches that commute with Y, without errors: they cut every piece of Y^6 into 100 equal ones
+    # 32 patterns without errors, all commuting with Y: they cut every piece of Y^6 into 32 equal ones
     C = Sigma(np.eye(d)[None])
-    le('7  Prop. 7, 100 switches: 5/8 - 2/100 <= m_Y(YYYQYYY)', 5/8 - .02, score_from(a, v, Sigma_H(v, C), thinner=100.))
+    le('7  Prop. 7, 32 patterns that commute with Y: 4/7 <= m_Y(H)', 4/7, score_from(a, v, Sigma_H(v, C), thinner=32.))
 
 
-def test_switches(N, k0, noise):
-    d = 2**N * k0
-    ws = [np.kron(on_factors(SZ, [i], N), np.eye(k0)) for i in range(N)]
-    xs = []
-    for i in range(N):                                 # a switch that need not commute with Y
-        t = np.zeros((d, d), complex)
-        for j in range(2**N):
-            t[j*k0:(j+1)*k0, j*k0:(j+1)*k0] = unitary(k0)
-        t = turn(d, noise) @ t
-        xs.append(t @ np.kron(on_factors(SX, [i], N), np.eye(k0)) @ star(t))
-    t = turn(d, noise)
-    Y = t @ full(d, ws) @ star(t)
-    a, v = pieces(Y)
-    if len(a) > 8:
-        return
+def test_products(d):
+    Y, Z = bounded(2, d), bounded(3, d)
+    Y2, Z2 = [L + 10.**-rng.integers(0, 4) * (gauss(len(L), d) / d) for L in (Y, Z)]
+    Y2, Z2 = [L / max(1, *[np.linalg.eigvalsh(total(m))[-1] for m in (L, star(L))])**.5 for L in (Y2, Z2)]
+    le("7  products of bounded lists: |YZ - Y'Z'| <= |Y - Y'| + |Z - Z'|",
+       size(product(Y, Z) - product(Y2, Z2)), size(Y - Y2) + size(Z - Z2))
+    P = product(Y2, Z2)
+    le('7  a product of bounded lists is bounded', max(np.linalg.eigvalsh(total(m))[-1] for m in (P, star(P))), 1)
+    Y, Z = full(d), full(d)
+    eq('7  a product of full lists is full', [total(product(Y, Z)), total(star(product(Y, Z)))], [np.eye(d)] * 2)
+
+
+def test_patterns(k, noise, most=7):
+    """k checks and the 2^k patterns of k switches; the paper has k = 5, and says that the same proof works for every k"""
+    N = d = 2**k
+    ws = [on_factors(SZ, [i], k) for i in range(k)]
+    xs, sets = [], []
+    for b in range(N):                                 # the patterns need not be self-adjoint, commute, or commute with Y
+        I = [i for i in range(k) if b >> i & 1]
+        t = turn(d, noise) @ np.diag(np.exp(6.3j * rng.random(d)))
+        xs.append(t @ (on_factors(SX, I, k) if I else np.eye(d)))
+        sets.append(I)
+    a = range(most + 1)
+    while len(a) > most:                               # short lists only, to save time
+        t = turn(d, noise)
+        a, v = pieces(t @ full(d, ws) @ star(t))
     eps = max([size(w @ v @ w - v) for w in ws] +
-              [size((w @ q @ w + (1 if i == j else -1) * q)[None]) for i, w in enumerate(ws) for j, q in enumerate(xs)])
-    kind = 'exact switches' if noise == 0 else 'disturbed switches'
+              [size((w @ q @ w + (1 if i in I else -1) * q)[None]) for i, w in enumerate(ws) for q, I in zip(xs, sets)])
+    kind = 'exact' if noise == 0 else 'disturbed'
     m = score_from(a, v, Sigma_H(v, Sigma(np.array(xs) / N**.5)))
-    y3, prob, good, _ = rows(a, v)
-    le('7  Prop. 7, %s: 5/8 - 2/N - 16N eps <= m_Y(H)' % kind, 5/8 - 2/N - 16*N*eps, m)
-    le('7  end of the proof, %s: P(good)/(1+3/N) - 16N eps <= m_Y(H)' % kind, np.sum(prob * good) / (1 + 3/N) - 16*N*eps, m)
-    if d > 8:
+    if k == 5:
+        if eps > 1/1000:
+            raise SystemExit('bad example in test_patterns: the errors are too large')
+        le('7  Prop. 7, five checks, %s: 4/7 - 30 sqrt(eps) <= m_Y(H)' % kind, 4/7 - 30 * eps**.5, m)
         return
-    # Step 2: P_alpha as a matrix, and the part H'_h
-    one = np.eye(d*d)
-    Ps = [(one + np.kron(w, w.T)) / 2 for w in ws]
-    ask = []
-    for b in range(N):                                 # P_1 ... P_{b-1} (1 - P_b)
-        M = one - Ps[b]
-        for P in reversed(Ps[:b]):
-            M = P @ M
-        ask.append(M)
+    y3, prob, good, _ = rows(a, v)
+    far = 3.5 * k * eps                                # the bound for |H - H'|
+    le("7  Prop. 7 with %d checks, %s" % (k, kind), (np.sum(prob * good) - 2 * far) / (1 + 3/N) - 6 * far**.5, m)
+    if d > 4:
+        return
+    one, asked = np.eye(d*d), []
+    for I in sets:                                     # u' = P_1 ... P_k u for the members u with the pattern x_I
+        A = one
+        for i, w in enumerate(ws):
+            A = A @ (one + (-1 if i in I else 1) * np.kron(w, w.T)) / 2
+        asked.append(A)
+    r = gauss(1, d)[0].reshape(-1)
+    eq('7  (parts): sum |r_I|^2 = |r|^2', sum(np.sum(np.abs(star(A) @ r)**2) for A in asked) / np.sum(np.abs(r)**2), 1)
     change = 0.
-    for b in range(N):
-        C = Sigma_H(v, Sigma(xs[b][None])) / N
-        change += np.trace((one - ask[b]) @ C @ star(one - ask[b])).real
+    for A, q in zip(asked, xs):
+        change += np.trace((one - A) @ Sigma_H(v, Sigma(q[None])) @ star(one - A)).real / N
+    change = max(change, 0)**.5
     if noise == 0:
-        eq("7  Step 2: H' = H for exact switches", max(change, 0), 0)
+        eq("7  Step 3: H' = H without errors", change**2, 0)
     else:
-        le("7  Step 2: |H - H'| <= 4N eps", max(change, 0)**.5, 4 * N * eps)
+        le("7  Step 3: |H - H'| <= 7/2 eps for each check", change, far)
+    sum0 = sum1 = 0.
     for h in range(len(a)):
         if not good[h].any():
             continue
-        part, sum_ = Sigma(y3[good[h]]), 0
-        for b in range(N):
-            C = times_left(xs[b][None], part) / N
+        part, C0, C1 = Sigma(y3[good[h]]), 0, 0
+        for A, q in zip(asked, xs):
+            C = times_left(q[None], part) / N
             for _ in range(3):
                 C = times_left(v, C)
-            sum_ = sum_ + ask[b] @ C @ star(ask[b])
-        le("7  (fine): sum |<u',r>|^2 <= (3/N) a_h |r|^2", np.linalg.eigvalsh((sum_ + star(sum_)) / 2)[-1], 3 / N * a[h])
+            C0, C1 = C0 + C, C1 + A @ C @ star(A)
+        le("7  (fine) for H': sum |<u',r>|^2 <= 3/(number of patterns) a_h |r|^2", np.linalg.eigvalsh((C1 + star(C1)) / 2)[-1], 3 / N * a[h])
+        T = right_by(v[h])
+        sum0 += np.trace(T @ C0 @ star(T)).real
+        sum1 += np.trace(T @ C1 @ star(T)).real
+    eq('7  (goodsum): the sum of |u v_h|^2 over good rows is P(good)', sum0, np.sum(prob * good))
+    if noise:
+        le("7  Step 4: with u' for u this sum changes by at most 2|H - H'|", abs(sum0 - sum1), 2 * change)
 
 
-# ==================================================================== Section 8
+# ==================================================================== Section 8 and Detail E
 def test_game(d):
     s = reflection(d)                                  # in the place of sigma
     f = lambda X, Z: score(X, s @ Z @ s) - .5
-    X, Zs = full(d), [full(d) for _ in range(3)]
-    eq('8  Lemma 8: the game is fair', f(X, Zs[0]), -f(Zs[0], X))
-    eq('8  Lemma 8: f(X,X) = 0', f(X, X), 0)
-    mu = np.array([max(0, f(X, Z)) for Z in Zs])
-    if mu.sum() < 1e-6:
-        return
-    X1 = mixture(Zs, mu / mu.sum())
-    f1_ = np.array([f(X1, Z) for Z in Zs])
-    le("8  Lemma 8: sum mu_j m_X'(sigma Z_j) <= 1/2 sum mu_j", np.sum(mu * (f1_ + .5)), .5 * mu.sum())
-    t = 10.**-rng.uniform(0, 3)
-    new = np.array([max(0, f(mixture([X1, X], [t, 1 - t]), Z)) for Z in Zs])
-    le('8  Lemma 8: the new sum of squares', np.sum(new**2), np.sum(((1 - t) * mu + t * f1_)**2))
+    Zs, q = [full(d) for _ in range(3)], rng.random(3)
+    q, A = q / q.sum(), np.array([[f(X, Z) for Z in Zs] for X in Zs])
+    eq('8  Lemma 8, Step 1: f(Z,X) = -f(X,Z)', A, -A.T)
+    X = mixture(Zs, q)
+    for j in range(3):
+        le('8  Lemma 8, Step 2: f(X,Z_j) <= sum q_i a_ij  (1/2 added)', f(X, Zs[j]) + .5, q @ A[:, j] + .5)
+
+
+def test_fair_game():                                  # the step of Detail E, done 200 times with the best t for its bound
+    k, steps = int(rng.integers(2, 7)), 200
+    A = rng.normal(size=(k, k)) * 10.**rng.uniform(-1, 1)
+    A, q = A - A.T, rng.dirichlet(np.ones(k))
+    gain = lambda q: np.maximum(0, q @ A)
+    for _ in range(steps):
+        mu = gain(q)
+        Phi = np.sum(mu**2)
+        if Phi < 1e-9 * np.max(A)**2:
+            break
+        q1 = mu / mu.sum()
+        eq("E  (neutral): sum b'_j mu_j = 0", (q1 @ A) @ mu / Phi**.5 / np.max(A), 0)
+        more = np.sum((q1 @ A)**2)
+        t = Phi / (Phi + more)
+        q = (1 - t) * q + t * q1
+        le("E  the new sum of squares <= Phi - 2t Phi + t^2 (Phi + sum b'_j^2)", np.sum(gain(q)**2), Phi - 2*t*Phi + t*t*(Phi + more))
+    # these bounds give Phi <= k max a_ij^2 / (number of steps), so the least Phi is 0
+    le('E  after 200 steps the sum of squares is as small as it must be', np.sum(gain(q)**2), k * np.max(A)**2 / steps)
 
 
 def test_view(d):
@@ -609,19 +655,28 @@ def test_view(d):
 def test_constants():
     ell, K = max(len(word_infinity(k)) for k in range(10)), 1450
     eq('N  K = (12^2 + 1) * 10 = 1450', (ell**2 + 1) * len(S), K)
-    eq('N  Section 4: n = 6 K = 8700', 6 * K, 8700)
-    le('N  Section 4: 1/6 < 1/4 * 7/10', 1/6, 1/4 * 7/10)
-    le('N  Section 4: 9/10 <= (19/20)^2', 9/10, (19/20)**2)
-    le('N  Section 4: 4/5 < 9/10', 4/5, 9/10)
-    eq('N  Section 4: 7/10 = 7/8 * 4/5', 7/10, 7/8 * 4/5)
-    le('N  Section 4: 7/8 < 9/10', 7/8, 9/10)
-    eta, n = 1e-6, 1.5e11
-    le('N  Section 8: 100 K / eta <= 1.5e11', 100 * K / eta, n)
-    le('N  Section 8: 36 K / (eta n) <= 0.36', 36 * K / (eta * (100 * K / eta)), .36)
-    le('N  Section 8: sqrt(2/n) <= sqrt(eta)', (2 / n)**.5, eta**.5)
-    le('N  Section 8: 6 * 3 sqrt(eta) < 0.02', 18 * eta**.5, .02)
-    le('N  Section 8: 0.6 < 5/8 - 2/100 - 1600/10^6', .6, 5/8 - 2/100 - 16 * 100 * eta)
-    le('N  Section 8: 1/2 < 0.6 - 0.04', .5, .6 - .04)
+    n = 20000
+    le('N  Section 4: 12 K < n = 20000', 12 * K, n - 1)
+    eq('N  Section 4: 1/12 = 1/4 * 1/3', 1/12, 1/4 * 1/3)
+    eq('N  Section 4: (9/10)^2 - 1/20 = 76/100', (9/10)**2 - 1/20, 76/100)
+    le('N  Section 4: 3/4 < 76/100', 3/4, 76/100)
+    eq('N  Section 4: 2/3 * 4/3 = 8/9', 2/3 * 4/3, 8/9)
+    le('N  Section 4: 8/9 < 9/10', 8/9, 9/10)
+    eq('N  Section 7: 5/8 / (1 + 3/32) = 4/7', 5/8 / (1 + 3/32), 4/7)
+    le('N  Section 7: three switches are not enough: 5/8 / (1 + 3/8) < 1/2', 5/8 / (1 + 3/8), 1/2)
+    le('N  Section 7: four are only just enough: 1/2 < 5/8 / (1 + 3/16)', 1/2, 5/8 / (1 + 3/16))
+    le('N  Section 7: 5 * 7/2 <= 20', 5 * 7/2, 20)
+    le('N  Section 7: 6 sqrt(20) < 27', 6 * 20**.5, 27)
+    le('N  Section 7: 40 eps <= 2 sqrt(eps) for eps = 1/1000', 40 / 1000, 2 / 1000**.5)
+    eta, n = 1e-10, 8e22
+    le('N  Section 8: 36 K < eta n for n = 8 * 10^22', 36 * K, eta * n * (1 - 1e-9))
+    le('N  Section 8: sqrt(2/n) <= eta/20', (2 / n)**.5, eta / 20)
+    le('N  Section 8: 6 * (eta/20 + eta/20) < eta', 6 * (eta/20 + eta/20), eta)
+    eq('N  Section 8: 2 sqrt(eta) = 2 * 10^-5', 2 * eta**.5 / 2e-5, 1)
+    le('N  Section 8: 6 sqrt(2 sqrt(eta)) < 0.03', 6 * (2 * eta**.5)**.5, .03)
+    le('N  Section 8: 0.57 < 4/7 - 30 sqrt(eta)', .57, 4/7 - 30 * eta**.5)
+    le('N  Section 8: 1/2 < 0.57 - 0.03', .5, .57 - .03)
+    le('N  Detail D: 13/6 * 85/36 < 6', 13/6 * 85/36, 6)
 
 
 # ==================================================================== the pages that quote the numbers
@@ -632,19 +687,23 @@ def test_pages():
     if not (root / proof).is_file():
         print('The pages were not looked at: this copy of the script stands outside the repository.')
         return
-    K = (12**2 + 1) * 10
-    n = 6 * K
-    for page, words in [('notes/short-proof/lamps.tex', ['Let $n\\ge6K$', '$K=%d$' % K, '$n=%d$' % n]),
-                        ('notes/short-proof/README.md', ['The paper, version %s:' % version]),
-                        (proof, ['(version %s,' % version, '`n >= 6K`', '`K = %d`' % K, '%d rooms' % n])]:
+    number = r'20(?:000|,000| 000|\\,000)(?!\d)'       # 20000, however it is written
+    plain = re.escape
+    for page, words in [('notes/short-proof/lamps.tex', [plain('n>12K'), plain('K=1450'), 'n=' + number, plain(r'n=8\cdot10^{22}'), plain(r'\eta=\epsilon=10^{-10}'),
+                                                         plain(r'm_Y(H)\ \ge\ \tfrac47-30\sqrt\epsilon'), plain(r'\le6\sqrt{\abs{Z-Z')]),
+                        ('notes/short-proof/README.md', [plain('The paper, version %s:' % version)]),
+                        (proof, [plain('(version %s,' % version), plain('`n > 12K`'), plain('`K = 1450`'), number + ' rooms'])]:
         text = (root / page).read_text()
         for w in words:
-            note('P  %s has: %s' % (page.split('/')[-1][:40], w), '=', w not in text)
-    # 145000 was the number of rooms up to version 12: it may stand only next to the present number or an old version
-    old, right = re.compile(r'(?<!\d)145[ ,]?000(?!\d)'), re.compile(r'(?<!\d)8,?700(?!\d)|[Vv]ersion 1[12]\b')
-    for page in [proof, 'README.md', 'notes/ga-overview.md', 'notes/short-proof/README.md', 'notes/short-proof/lean.md']:
-        lines = (root / page).read_text().splitlines()
-        note('P  no 145000 as the present number: ' + page[-40:], '=', any(old.search(x) and not right.search(x) for x in lines))
+            note('P  %s has: %s' % (page.split('/')[-1][:30], re.sub(r'\\(.)', r'\1', w) if number not in w else '20000'), '=', not re.search(w, text))
+    # The first proof had 8700 rooms in version 13 and 145000 up to version 12. The old numbers may stand only next to
+    # the present one, to the name of an old version, or to the Lean proof, which follows version 13. The page lean.md is about version 13.
+    for old, right, pages in [(r'(?<!\d)145[ ,]?000(?!\d)', r'8,?700(?!\d)|[Vv]ersion 1[12]\b', [proof, 'README.md', 'notes/ga-overview.md', 'notes/short-proof/README.md', 'notes/short-proof/lean.md']),
+                              (r'(?<!\d)8,?700(?!\d)', number + r'|[Vv]ersion 13\b|Lean', [proof, 'README.md', 'notes/ga-overview.md', 'notes/short-proof/README.md'])]:
+        for page in pages:
+            lines = (root / page).read_text().splitlines()
+            note('P  no %s as the present number: %s' % ('145000' if '145' in old else '8700', page[-34:]), '=',
+                 any(re.search(old, line) and not re.search(right, line) for line in lines))
 
 
 test_hotel()
@@ -658,20 +717,22 @@ for _ in range(ROUNDS):
         test_step_1_of_counting()
         test_doubling()
         test_equal_pieces()
+        test_fair_game()
     for d in (1, 2, 3):
         test_step_1(d)
+        test_products(d)
         test_game(d)
     test_view(2)
     test_view(3)
     test_copies_are_free(2)
-    for noise in (0, 1e-4, 1e-3):
-        for N, k0 in [(2, 1), (3, 1), (2, 2)]:
-            test_switches(N, k0, noise)
+    for noise in (0, 1e-7, 1e-4, 1e-2):
+        for k in (1, 2, 2):
+            test_patterns(k, noise)
 for _ in range(max(1, ROUNDS // 5)):                   # larger matrices, fewer rounds
     test_copies_are_free(3)
-    for noise in (0, 1e-4):
-        test_switches(4, 1, noise)
-        test_switches(3, 2, noise)
+    for noise in (0, 1e-6):
+        test_patterns(3, noise)
+        test_patterns(5, noise, 5)
 
 bad = 0
 print('These are tests on examples, not a proof.  Number: section of the paper; letter: detail; N: a number in the text.')
