@@ -1,6 +1,6 @@
 # The 3-sphere at infinity without the theorem of Lytchak, Nagano and Stadler: a sketch
 
-**Status, 16 December 2026. This is a sketch, not a proof.** Written by an AI agent, read by nobody else. Step 4 is not written out and may fail. The hypothesis it would replace is B in `what-lean-assumes.md`.
+**Status, 16 December 2026. Replaced by `sphere-at-infinity-proof.md`.** This is the first sketch, kept as a record. Its open step 4 is written out there. Do not use this page.
 
 Why another manifold is hard to find: the proof that there is no Riemannian metric needs a subgroup that fixes a point in every Hadamard manifold. Such a group does not act without a fixed point on a CAT(0) cube complex of finite dimension. So the easy proofs for right-angled tilings, where one crosses one wall after another, are not available for any example of this kind.
 
