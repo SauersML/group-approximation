@@ -21,3 +21,5 @@ The reviewer is a fresh AI agent that was asked to break the proof and was not t
 **Known only from memory.** The theorems of Kielak and Linton and of Dicks and Linnell; hyperbolic extensions of F_3 by Z; properties of deep quotients of hyperbolic groups. Theorem 4.7 of Petrosyan and Sun was not checked by this reader. The form of the presentation of Feighn and Handel was confirmed by a web search of the prover, not in the paper itself.
 
 **Weakest point.** The cited theorem of Kielak and Linton carries all of part 2.
+
+**Third reading, first paragraph of the Attempts only (2026-12-16).** The same reviewer confirmed that the errors found there earlier are repaired: the example H * Z, the case of virtually cyclic K, and the condition on beta(K), which is necessary but not sufficient. The reviewer refuted the candidate condition as it was then written, because it did not ask for a deep power; the example is now on the page and the word is added. No counterexample to the repaired candidate was seen; it is not proved. The theorem and its proof did not change.
