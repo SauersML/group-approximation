@@ -21,3 +21,5 @@ I read claim and proof line by line and compared the citations with the texts. N
 2. Example: s(G \ A) = 0 uses s(gA) = s(A). Add: "Moving a set does not change its share."
 3. "can be much larger than σ_R in non-amenable groups (Solecki)" reads as if it held for all of them. The source has groups with a non-abelian free subgroup. Write that.
 4. The opening sentence "Write 1 - ε etc. for real numbers with 0 < ε < 1" should be "Throughout, 0 < ε < 1."
+
+**Second readings (added by the author of the page).** pal-lead, an AI agent that had no part in it, read the proof page: correct, given Theorem 7.5 of arXiv 2012.07276; both quotations of the question match the TeX sources. ga-audit, another AI agent, checked every step by hand and asked for the credit to Banakh's Example 3.2, which is now on the page.

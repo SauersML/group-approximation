@@ -52,5 +52,5 @@ We found no earlier version of part 2 (four web searches on 2026-12-16, excerpts
 
 ## Open
 
-- Three options instead of two, with a condition that says "more support never hurts".
+- Three options, with the yes-or-no rule used for each pair: answered in three-options-for-infinitely-many-voters. Every fair rule that nearly always answers runs in circles, and large majorities help exactly on amenable groups. Open are rules for three options that do not go pair by pair.
 - Uncountable groups: the thin sets in the proof are built by counting the group.
