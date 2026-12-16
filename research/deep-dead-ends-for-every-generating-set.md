@@ -31,7 +31,7 @@ This works for *every* generating set of the group, so one can treat one generat
 
 ## The question that this answers
 
-L. Brieussel and A. Gournay, *Connectedness of spheres in Cayley graphs*, arXiv:1606.02506, section 9 (Algebra and Discrete Mathematics 26, 2018), Question 9.2: "Is there a group which never has connected spheres? never has bounded retreat depth?"
+J. Brieussel and A. Gournay, *Connectedness of spheres in Cayley graphs*, arXiv:1606.02506, section 9 (Algebra and Discrete Mathematics 26, 2018), Question 9.2: "Is there a group which never has connected spheres? never has bounded retreat depth?"
 
 * The second half is answered by item 2: yes.
 * The first half is easier. It follows quickly from Lemma 3.24 of Olshanskii, Osin and Sapir (arXiv:math/0701365); see `no-dead-ends-and-still-thick-spheres`. The groups there are other groups.

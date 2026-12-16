@@ -27,7 +27,7 @@ one-group-with-retreat-depth-near-half-the-length-proof
 
 B. Gapinski, M. Horak and T. Weber, *Strong depth and quasigeodesics in finitely generated groups*, Involve 9:3 (2016), 367–377, prove that the strong depth is at most half of the length (Theorem 2.2). They report families with ratio up to 1/4, define `Ω(G)` as the upper limit of the ratio for growing length, "and ask if there are groups for which `Ω(G) = 1/2`" (p. 372). The answer is yes.
 
-L. Brieussel and A. Gournay (arXiv:1606.02506, Question 9.3) ask whether the ratio `rd(x)/|x|` can be arbitrarily close to 1/2. If the group may change with the length, [lamps on a ring](retreat-depth-can-be-half-the-length.md) are enough. Here the group stays the same.
+J. Brieussel and A. Gournay (arXiv:1606.02506, Question 9.3) ask whether the ratio `rd(x)/|x|` can be arbitrarily close to 1/2. If the group may change with the length, [lamps on a ring](retreat-depth-can-be-half-the-length.md) are enough. Here the group stays the same.
 
 **Searched on 16 December 2026:** five web searches (excerpts only), the index of this repository, and the two sources. Semantic Scholar lists six papers that cite arXiv:1606.02506 and one that cites the article in Involve (arXiv:2406.16794, which uses only its Theorem 3.3 on quasi-geodesic rays); their texts were searched, and none of them discusses the ratio. pal-scout searched the listings of arXiv and DataCite for "retreat depth", "dead-end depth" and "dead ends" and found no other paper on it. We found no earlier answer.
 

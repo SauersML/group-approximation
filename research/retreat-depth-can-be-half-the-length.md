@@ -25,7 +25,7 @@ retreat-depth-can-be-half-the-length-proof
 
 ## What this answers, and what it does not
 
-L. Brieussel and A. Gournay (*Connectedness of spheres in Cayley graphs*, arXiv:1606.02506, Question 9.3; Algebra and Discrete Mathematics 26:2, 2018) recall the bound `rd(x) ≤ |x|/2` (their Corollary after Proposition 5 of Funar, Giannoudovardi and Otera), note that in the known examples `rd(x) ≤ |x|/4`, and ask: "Can the ratio rd(x)/|x| be arbitrarily close to 1/2?" As the question is worded, the answer is yes, by the very simple groups above.
+J. Brieussel and A. Gournay (*Connectedness of spheres in Cayley graphs*, arXiv:1606.02506, Question 9.3; Algebra and Discrete Mathematics 26:2, 2018) recall the bound `rd(x) ≤ |x|/2` (their Corollary after Proposition 5 of Funar, Giannoudovardi and Otera), note that in the known examples `rd(x) ≤ |x|/4`, and ask: "Can the ratio rd(x)/|x| be arbitrarily close to 1/2?" As the question is worded, the answer is yes, by the very simple groups above.
 
 **It does not answer the harder question.** B. Gapinski, M. Horak and T. Weber (*Strong depth and quasigeodesics in finitely generated groups*, Involve 9:3, 2016, 367–377) prove the same bound for the strong depth `σ` (Theorem 2.2), report families with ratio up to 1/4, and ask on p. 372 for *one* group `G` in which the upper limit of `σ(g)/|g|` for `|g| -> ∞` is 1/2. In each single `G_n` the ratio tends to 0: once the walker is at least `n` steps away from the start, walking on never shortens the way back, so only finitely many elements have `rd > 0`. That question is answered in [another page](one-group-with-retreat-depth-near-half-the-length.md), with much more work.
 

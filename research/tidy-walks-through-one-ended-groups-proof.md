@@ -7,7 +7,7 @@ target: tidy-walks-through-one-ended-groups
 requires: []
 ---
 
-`Γ` is the Cayley graph of `(G,S)`, with an edge between `g` and `gs`. It has one end. As in the claim, `C_r` is the infinite component of `Γ \ B(r)`, `U_r = G \ C_r`, and `p(r)` is the largest length in `U_r`. [BG] is L. Brieussel and A. Gournay, arXiv:1606.02506.
+`Γ` is the Cayley graph of `(G,S)`, with an edge between `g` and `gs`. It has one end. As in the claim, `C_r` is the infinite component of `Γ \ B(r)`, `U_r = G \ C_r`, and `p(r)` is the largest length in `U_r`. [BG] is J. Brieussel and A. Gournay, arXiv:1606.02506.
 
 ## 0. Known facts
 
