@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1020" height="530" viewBox="0 0 1020 530" font-family="Helvetica, Arial, sans-serif">
 <title>hexagon, cube and 24-cell</title>
 <rect width="1020" height="530" fill="#ffffff"/>
-<text x="510.0" y="42.0" font-size="24" fill="#222222" font-weight="bold" text-anchor="middle">The most symmetric body has the fewest faces</text>
+<text x="510.0" y="42.0" font-size="24" fill="#222222" font-weight="bold" text-anchor="middle">With the same mirrors, the regular body has the fewest faces</text>
 <polygon points="275.0,225.0 222.5,134.1 117.5,134.1 65.0,225.0 117.5,315.9 222.5,315.9" fill="#9dbfe0" fill-opacity="0.35" stroke="#222222" stroke-width="2.2" stroke-linejoin="round"/>
 <line x1="42.0" y1="225.0" x2="298.0" y2="225.0" stroke="#8a8a8a" stroke-width="1.2" stroke-opacity="1.00" stroke-linecap="round" stroke-dasharray="6 5"/>
 <line x1="59.1" y1="289.0" x2="280.9" y2="161.0" stroke="#8a8a8a" stroke-width="1.2" stroke-opacity="1.00" stroke-linecap="round" stroke-dasharray="6 5"/>
