@@ -45,6 +45,8 @@ So `P` is proper, and it contains no element together with its inverse. One can 
 
 Hence there is no such `P` in which each element has only finitely many divisors, and none with a homomorphism to the additive monoid `[0,∞)` that is not zero. In particular `P` cannot be given by finitely many generators and relations `u = v` between words of equal length.
 
+Also, *every homogeneous quasimorphism `φ != 0` on `G` takes positive and negative values on `P`.* Suppose `φ >= 0` on `P` (otherwise take `-φ`), with `|φ(gh) - φ(g) - φ(h)| <= D`. From `r = x p y` we get `φ(r) >= φ(p) - 2D` for all `p in P`. So `φ` is bounded on `P`, and `φ(p^n) = nφ(p)` gives `φ = 0` on `P`. Then `|φ(pq^{-1})| <= D` for all `p, q in P`, so `φ` is bounded on `G`, and `φ = 0`.
+
 *Proof.* `G` acts on the hyperbolic plane with boundary circle `M`; let `o` be a point of the plane.
 
 1. *The limit set of `P` is `M`.* Otherwise there is `g != 1` with both fixed points outside it. `P` together with its limit set is closed, so it misses neighbourhoods of `g^-` and `g^+`, and for large `n` the sets `g^n P` and `P` are disjoint. But `g^n = p q^{-1}` gives `g^n q = p`.
@@ -52,5 +54,7 @@ Hence there is no such `P` in which each element has only finitely many divisors
 3. *A minimal element.* Let `C = G \ P`. Then `P^{-1} C P^{-1} ⊂ C`. Write `x >= y` if `x in P y P`. By 2 each `c in C` is `>= b` for some `b` in the finite set `B ∩ C`. Choose `b_0 in B ∩ C` minimal, that is, `b_0 >= b` with `b in B ∩ C` implies `b >= b_0`. Then every `c in P^{-1} b_0 P^{-1}` satisfies `c >= b_0`, since `b_0 >= c >= b` for some `b in B ∩ C`, and so `b >= b_0`.
 4. *`b_0^{-1} in P`.* Since `G = P P^{-1}`, there is `w in P` with `b_0^{-1}w in P`. By 3, `w^{-1}b_0 = p_1 b_0 p_2` with `p_1, p_2 in P`. Put `u = b_0^{-1} w p_1`, which lies in `P`. Then `u b_0 = p_2^{-1}`, so `b_0 = u^{-1}p_2^{-1}` lies in `P^{-1}`.
 5. Put `r = b_0^{-1}`. By 3, `r in P s P` for each `s in P r P`. If `p in P`, then `pr in P r P`, so `r in P p r P ⊂ P p P`. So `K = P r P` lies in every two-sided ideal. If `K` contained an invertible element, then `1 in K`, so `1 = x p y` for every `p in P`, and `p^{-1} = yx in P`. Then `r^{-1} = b_0 in P`, but `b_0 in C`. ∎
+
+*Compared with free groups.* The proof of Kielak's theorem in the book of Deroin, Navas and Rivas (Theorem 2.2.44) has two steps: first `G = P B` for a finite set `B`, then `P = G` by taking `B` minimal. The second step works in every group. In a free group the first step follows from step 1 above, because a path from `1` to a far point must pass near each vertex between them. In the plane a path can go around, and we only get `G = P B P`.
 
 *Where it stops.* To exclude such a `P` one would like a line in the plane that stays away from `P` by more than the length of its generators; for positive cones of left orders this is the proof of Alonso, Antolín, Brum and Rivas. The complement of `P` does contain arbitrarily large balls, but we could not join them to a line: they may shrink to horoballs at different points of the circle.
