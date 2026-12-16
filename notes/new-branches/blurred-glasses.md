@@ -57,8 +57,8 @@ in any way and take the quotient of the two lifted copies. A wrong choice of the
 
 The group `G` above is large: it contains two commuting copies of `K`. If `K` is hyperbolic, can `G` be hyperbolic too? This turns out to be an old question in new clothes.
 Gromov asked whether every hyperbolic group is residually finite, that is, whether each of its elements can be seen in some finite quotient.
-*Take a one-ended torsion-free hyperbolic group `K`. Then some torsion-free hyperbolic group forces `K` on everybody who looks like it if and only if
-some torsion-free hyperbolic group is not residually finite* ([theorem](../../research/hyperbolic-groups-can-be-forced-by-hyperbolic-groups.md)).
+*Take a one-ended torsion-free hyperbolic group `K`. Then some hyperbolic group forces `K` on everybody who looks like it if and only if
+some hyperbolic group is not residually finite.* The same is true if one speaks only of torsion-free groups ([theorem](../../research/hyperbolic-groups-can-be-forced-by-hyperbolic-groups.md)).
 
 - If all of them were residually finite, one could always find a subgroup of finite index that avoids `K`. It looks the same from far away.
 - Since September 2026 one knows a torsion-free hyperbolic group that is not residually finite. So every torsion-free hyperbolic group `K` can be made visible by a

@@ -59,7 +59,13 @@ As `G` is hyperbolic and residually finite, it has a torsion-free subgroup of fi
 
 A one-ended group is not an amalgam or an HNN extension over a finite group in a nontrivial way (this is the easy half of the theorem of Stallings). So an injective homomorphism `K -> G` does not factor through such a splitting: if it did, the first map would be an isomorphism of `K` with an amalgam or HNN extension over a group whose image in `G` is finite, so over a finite group. By (D) the subgroups of `G` isomorphic to `K` form finitely many conjugacy classes. Let `K_1, ..., K_m` be representatives (if there are none, there is nothing to prove), and choose `1 != k_i` in `K_i`. As `G` is residually finite, it has a normal subgroup `H` of finite index that contains none of the `k_i`. If a subgroup of `H` were isomorphic to `K`, it would be `g K_i g^(-1)` for some `g` and `i`, and `g k_i g^(-1)` would lie in `H`, so `k_i` too, a contradiction. QED
 
-## 5. The remaining statements
+## 5. Proof of Theorem 3
+
+From the second statement to the first: a subgroup of finite index in `G` is quasi-isometric to `G`, so by Theorem 2 `G` is not residually finite.
+
+From the first to the second: by I. Kapovich and D. Wise, *The equivalence of some residual properties of word-hyperbolic groups*, J. Algebra 223 (2000), there is then a nontrivial hyperbolic group `Q` without proper subgroups of finite index (we know this theorem from quotations, for instance in G. Niblo and B. Williams, https://arxiv.org/abs/math/0209185). `Q` is infinite, because the trivial subgroup of a finite group has finite index. So `Q` has an element `q` of infinite order, and `q` lies in all subgroups of finite index of `Q`. Take `M` for `K` as in Lemma 2 and repeat the proof of Lemma 3 with this `Q` and `q`. The torsion of `Q` does no harm: (a) and (b) are about the torsion-free group `M_0`; the group `<y_j>` is malnormal in `S'` by the action on the tree and by (a) in `M_0`; and (C) needs malnormality only on this side. So we get a hyperbolic group `S`, perhaps with torsion, such that every subgroup of finite index contains `M`. By `every-fg-group-embeds-in-a-qi-rigid-group` `S` lies in a hyperbolic group `G` that is rigid from far away, and the rest of Section 3 holds word for word: it uses that `K` and `M` are torsion-free, but not that `S` or `G` is. QED
+
+## 6. The remaining statements
 
 *Corollary.* Let `K` be a torsion-free hyperbolic group without `Prop`, and `G` as in Theorem 1.
 

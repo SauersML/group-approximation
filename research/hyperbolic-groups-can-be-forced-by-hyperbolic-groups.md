@@ -21,7 +21,10 @@ distinct_from:
 
 (From the second to the first: a subgroup of finite index is quasi-isometric to `G`, so by Theorem 2 `G` is not residually finite. From the first to the second: the proof of Theorem 1 works with any torsion-free hyperbolic group that is not residually finite, and this group enters only in the second step below. For a free group `K` the second statement needs no such group: every nonabelian free group of finite rank lies in every group quasi-isometric to it.) The first statement is true: `torsion-free-non-residually-finite-hyperbolic-group`.
 
-**With torsion (a sketch).** Gromov's question is about all hyperbolic groups. The same proof seems to give: for every one-ended torsion-free hyperbolic group `K`, some hyperbolic group is not residually finite if and only if there is a hyperbolic group `G`, torsion allowed, such that every finitely generated group quasi-isometric to `G` contains `K`. From right to left this is Theorem 2. From left to right one uses, as the group glued in, a nontrivial hyperbolic group without proper subgroups of finite index, which exists then by Kapovich and Wise. This was proposed by the reader of the proof and has not been checked by anybody else.
+**Theorem 3 (Gromov's question itself, torsion allowed).** For every one-ended torsion-free hyperbolic group `K` the following are equivalent:
+
+- some hyperbolic group is not residually finite;
+- there is a hyperbolic group `G` such that every finitely generated group quasi-isometric to `G` contains `K`.
 
 **Corollary.** Let `Prop` be a property that depends only on the isomorphism class and passes to subgroups. If some torsion-free hyperbolic group does not have `Prop`, then there is a torsion-free hyperbolic group `G` such that no finitely generated group quasi-isometric to `G` has `Prop`.
 
@@ -35,4 +38,4 @@ distinct_from:
 
 **What was known.** Relative strict hyperbolization: R. Charney and M. Davis; M. Davis, T. Januszkiewicz and S. Weinberger; relative hyperbolicity by I. Belegradek, https://arxiv.org/abs/math/0509490. Finitely many conjugacy classes of images in a hyperbolic group: M. Gromov and T. Delzant. A torsion-free hyperbolic group that is not residually finite: OpenAI, 23 September 2026; one that is not sofic: H. Sandhu and A. Thom, https://arxiv.org/abs/2610.24836. Other equivalent forms of Gromov's question: I. Kapovich and D. Wise, *The equivalence of some residual properties of word-hyperbolic groups*, J. Algebra 223 (2000); I. Agol, D. Groves and J. Manning, https://arxiv.org/abs/0802.0709. Theorem 2 is a short consequence of the finiteness theorem and probably known to experts. We made about ten short web searches on 16 December 2026, read mostly excerpts, and found no statement of this kind; no priority is claimed.
 
-**Status.** Written proof by an AI agent, checked by one AI reader; afterwards the title and the plain words were narrowed to torsion-free groups, and missing words named in the review were added. No human expert and no proof assistant has checked it.
+**Status.** Written proof by an AI agent, checked by one AI reader; afterwards the title and the plain words were narrowed to torsion-free groups, and missing words named in the review were added. Theorem 3 was proposed by the reader as a sketch in the review and written out by the author, so two AI agents have gone through it. No human expert and no proof assistant has checked it.
