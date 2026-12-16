@@ -13,11 +13,17 @@ A group is of type `F_∞` if it has a classifying space with finitely many cell
 
 Route: `type-f-infinity-group-with-centre-z-one-over-p-pf`.
 
+**How far this is from print: a short step.** H. Abels and K. S. Brown (*Finiteness properties of solvable S-arithmetic groups: an example*, J. Pure Appl. Algebra 44 (1987)) had for every `n` a group of type `F_n` with this centre; that the centre is `Z[1/p]` is written out in R. Bieri, Y. Cornulier, L. Guyot and R. Strebel, *Infinite presentability of groups and condensation*, arXiv:1010.0271, in the section on the groups of Abels. None of these groups is of type `F_∞`. The way to glue them into one group of type `F_∞` is due to S. Witzel and M. Zaremsky (arXiv:1405.5491): their Theorem 7.3 and Propositions 5.9 and 8.3 give almost everything. Our step is to leave the two outer indices alone.
+
+**Groups of type F stay open.** Whether a group with a finite classifying space can have a centre that is not finitely generated is Question 2.5 of I. Belegradek, arXiv:1208.5220. The group here has infinite cohomological dimension and says nothing about it.
+
 **The question.** R. Bieri, *A connection between the integral homology and the centre of a rational linear group*, Math. Z. 170 (1980), 263--266, proves that every `Q`-linear group of type `(FP)_∞` has a finitely generated centre, and writes on page 264:
 
 > It would be highly interesting to know whether in fact every group of type (FP)_∞ has finitely generated centre.
 
 The answer is no.
+
+This agrees with Bieri's theorem: `𝒯_p` is not linear over `Q`. It is not linear over any field, because it contains Thompson's group `F`. (`F` is finitely generated and not residually finite, and finitely generated linear groups are residually finite.) The pieces `G_n` below are linear over `Q`, and none of them is of type `FP_∞`.
 
 **The group.** Let `G_n` be the group of upper triangular matrices over `Z[1/p]` with rows and columns `0, 1, ..., n+1`, whose diagonal entries are powers of `p`, the first and the last one being 1. This is, up to finite index, a group of H. Abels. Its centre `Z[1/p]` sits in the upper right corner. It is of type `F_n` but not `F_{n+1}`.
 S. Witzel and M. Zaremsky (*Thompson groups for systems of groups, and their finiteness properties*, Groups Geom. Dyn. 12 (2018), arXiv:1405.5491) glue such groups along the splittings of an interval into one group of Thompson type: an element is a triple `[T, A, U]` of two binary trees with `n` leaves and a matrix `A`, and splitting a leaf doubles the corresponding index of the matrix. They show that this can give a group of type `F_∞` although no single matrix group is.
