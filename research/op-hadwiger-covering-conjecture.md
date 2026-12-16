@@ -18,7 +18,8 @@ root: true
 | invariant under an irreducible finite reflection group, with equality | all | [[op-hadwiger-reflection-groups]] (proved here; no earlier result found for `A_d` with `d >= 4`, `D_d` with `d >= 5`, `E_6`, `E_7`, `E_8`) |
 | 1-symmetric, with equality | `d >= 3` | [[op-hadwiger-one-symmetric]] |
 | 1-unconditional, with equality | `d = 3, 4` | [[op-hadwiger-unconditional-dims-3-4]] |
-| 1-unconditional with all extreme points in `{-1,0,1}^d`, bound only | `d <= 6`; all `d` for the flag ones and for binary matroids | [[op-hadwiger-zero-one-unconditional]], [[op-hadwiger-zero-one-largest-facet]] (proved here; no earlier result found for `d = 5, 6` in this generality) |
+| 1-unconditional with all extreme points in `{-1,0,1}^d`, bound only | `d <= 7`; all `d` for the flag ones, for binary matroids, and if one facet is larger than the others by `log_2(d ln 3)` | [[op-hadwiger-zero-one-dim-seven]], [[op-hadwiger-zero-one-unconditional]], [[op-hadwiger-zero-one-largest-facet]], [[op-hadwiger-zero-one-all-dims]] (proved here; no earlier result found for `d = 5, 6, 7` in this generality) |
+| the same bodies without further condition, `I(K) <= ⌈d ln 3⌉ 2^d` | all | [[op-hadwiger-zero-one-all-dims]] (a direct consequence of the fractional bound of Naszódi) |
 | 1-unconditional with all extreme points in `{-1,0,1}^d`, containing a coordinate cube of dimension `d-2`, bound only | all | [[op-hadwiger-zero-one-codim-two]] (proved here; no earlier result found for `d >= 7`) |
 | smooth bodies (`I = d+1`) | all | Levi 1955 |
 | strictly convex with an irreducible reflection group (`I = d+1`) | all | Schramm, Mathematika 35 (1988) |

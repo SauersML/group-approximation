@@ -1,11 +1,11 @@
-# 1-unconditional bodies with extreme points in {-1,0,1}^d: what is missing for d >= 7
+# 1-unconditional bodies with extreme points in {-1,0,1}^d: what is missing for d >= 8
 
 **Update, 2026-12-16.** `ν(Δ) <= 2^d` is now proved for `d = 6` and for several classes in all dimensions, by another method that does not use `M(a)`: [[op-hadwiger-zero-one-largest-facet]].
 The *fractional* form of the inequality below is also proved, for every `Δ` that is not the full simplex and every vertex `a` outside some largest facet `N`. Put `n = d-1`, `V = [d]\{a}`, `R = V\N`; choose `S ⊆ R` uniformly at random and put
 `R\S` at the bottom, then `N`, then `S`. A face `G` of `lk(a)` is good if `S = G\N`, which has probability `2^{-|R|}`. As `G ∪ {a}` is a face, `|G| <= |N|-1`, so `2^{-|R|} = 2^{-(n-|N|)} >= 2·2^{-(n-|G|)}`. With independent uniform signs and total weight
 `2^{n-1} = 2^{d-2}`, each pair (face, sign pattern) gets weight at least `1`. ∎
 So the random tests described below are no longer needed as evidence for the fractional form. The integral inequality `M(a) <= 2^{d-2}` is still open. `ν(Δ) <= 2^d` is also proved if some facet has at least `d-2` elements ([[op-hadwiger-zero-one-codim-two]]); this includes the example at the end of this note, so the vertex Turán density of the hypercube is no obstruction there.
-The smallest open case is `d = 7` with largest facets of four elements. There the complements of the largest facets are triples, and one has to find the analogue of the three cases used for graphs.
+The case `d = 7` is now proved too: [[op-hadwiger-zero-one-dim-seven]]. The fractional inequality, with its proof, is part 2 of [[op-hadwiger-zero-one-all-dims]], where the general case is discussed. The smallest open dimension is `d = 8`.
 
 The rest of this note is the version of 2026-12-15.
 
