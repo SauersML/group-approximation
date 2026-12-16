@@ -223,27 +223,32 @@ that respects the labels. Hence we may give each cell `s x (face of the cube)` o
 agree on common faces. Call the result `P_z`.
 
 If the metric of `C_z(s,k)` is multiplied by `1/z`, then for `z -> 0` it converges to the product of the Euclidean simplex `s` and
-`[0,2]^k`. So the link of a vertex `(v,h)` in `P_z` is `L_v` with a PS metric that converges, simplex by simplex, to that of Step 3.
+`[0,2]^k`. So the link of a vertex `(v,h)` in `P_z` is `L_v` with a PS metric that converges, simplex by simplex, to that of Step 3. In particular its edge lengths converge. All these edges are shorter than in Step 3: the cosines of the angles that tend to `pi/2` are `tanh(z l/2) tanh(z)` and `tanh(z)^2`, and hyperbolic triangles have smaller angles than Euclidean ones with the same sides. So the strict inequality in Lemma C is needed.
 By Lemma C and the following lemma, the vertex links of `P_z` are CAT(1) for small `z`, and `P_z` has curvature `<= -1` by the link condition [BH, II.5.2; Davis, Theorem I.3.5].
 
-**Lemma D.** Let `L` be an extra large finite PS simplicial complex. Then every PS metric `L'` on the same complex that is simplexwise
-close enough to `L` is CAT(1).
+**Lemma D.** Let `L` be a finite PS simplicial complex such that neither `L` nor any link `Lk(s, L)` contains a closed geodesic of length at most `2 pi`. (Every extra large complex is of this kind.) Then there is `delta > 0` such that every PS metric on the same complex whose edge lengths differ from those of `L` by less than `delta` is CAT(1).
 
-*Proof.* This is a case of a lemma of Moussong (*Hyperbolic Coxeter groups*, thesis, 1988, Lemma 5.11, as quoted in Davis' book, Lemma
-I.6.7). As quoted there, for arbitrary PS complexes, the lemma is too general (the review of this route gives an example), so we give
-the argument for the case we need. Use induction on the dimension. The links of
-the vertices of `L` are extra large, so by induction the vertex links of `L'` are CAT(1) if `L'` is close to `L`. So `L'` is
-locally CAT(1). Every point of `L'` has a neighbourhood that is a ball of a spherical cone over a link, and by moving the centre to
-a lower-dimensional face when necessary one finds `r > 0` such that, for all `L'` close to `L`, every ball of radius `r` in `L'` lies in such a
-ball of a cone, of radius less than `pi/2`.
-Balls of radius less than `pi/2` in a spherical cone over a CAT(1) space are CAT(1). So in each such `L'` all closed geodesics have
-length at least `r`, and arcs of closed geodesics of length at most `r/2` are shortest paths.
+*Proof.* Conventions: complexes need not be connected, and points in different components have distance infinity. The empty complex is CAT(1), its join with a space `A` is `A`, and the cone over it is a point. The round sphere of dimension -1 is empty. The distance to the empty set is infinity. We use three facts.
 
-If the lemma were false, there would be metrics `L_n` converging to `L` with closed geodesics `c_n` of length less than `2 pi` [BH, II.5.4].
-The simplexwise linear maps from `L_n` to `L` are bi-Lipschitz with constants tending to 1. By the theorem of Arzela and Ascoli a
-subsequence of the images of the `c_n`, parametrized proportionally to arc length, converges to a closed curve `c` in `L`. Its short arcs are limits of
-shortest paths, so they are shortest paths, and the length of `c` is the limit of the lengths of the `c_n`. So `c` is a closed
-geodesic in `L` of length between `r` and `2 pi`. This contradicts `sys(L) > 2 pi`.
+- (BH1) A finite PS complex is CAT(1) if and only if the links of its vertices are CAT(1) and it contains no isometrically embedded circle of length less than `2 pi` [BH, II.5.4]. (An isometrically embedded circle of length `l` is a map from a circle of length `l` that preserves distances, where the distance on the circle is the length of the shorter arc. It is a closed geodesic.)
+- (BH2) The spherical cone over a CAT(1) space is CAT(1), and so is the spherical join of a round sphere and a CAT(1) space [BH, II.3.14 and II.3.15]. A CAT(1) space has only one geodesic between two points at distance less than `pi`. So it contains no isometrically embedded circle of length less than `2 pi`: two opposite points of the circle would be joined by two geodesics.
+- (BH3) A spherical simplex is determined by its edge lengths. Its points are `|sum t_i v_i|^(-1) sum t_i v_i`, where the `v_i` are the vertices, as linearly independent unit vectors, `t_i >= 0` and `sum t_i = 1`. We call the `t_i` the coordinates of the point. They are compatible with passing to a face.
+
+We use induction on the dimension of `L`. In dimension at most 0 (this includes the empty complex, which is the link of a maximal simplex) there is nothing to show. Suppose that the lemma is false for `L`. Then there are PS metrics `L_n` on the same complex that are not CAT(1), and whose edge lengths converge to those of `L`.
+
+*The links.* Let `s` be a nonempty simplex. `Lk(s, L)` has smaller dimension and satisfies the hypothesis of the lemma, since a link in a link is a link. The edge lengths of `Lk(s, L_n)` are dihedral angles of simplices of `L_n`, so they converge to those of `Lk(s, L)`. By induction, and since there are only finitely many `s`, all `Lk(s, L_n)` with `s` nonempty are CAT(1) for large `n`. We consider only such `n`. By (BH1), `L_n` contains an isometrically embedded circle `c_n` of length `l_n < 2 pi`. After passing to a subsequence, `l_n` converges to a number `l` in `[0, 2 pi]`.
+
+*Comparison.* Let `h_n : L_n -> L` be the map that preserves the coordinates in (BH3). On each closed simplex the metric tensors of `L_n`, written in the coordinates `t_i`, converge uniformly to that of `L`, which is positive definite. So there are numbers `q_n >= 1` that converge to 1 such that `h_n` multiplies the length of each path by a factor between `1/q_n` and `q_n`. Distances are infima of lengths of paths. So `h_n` also changes distances by a factor between `1/q_n` and `q_n`.
+
+*First case: `l > 0`.* Parametrize `c_n` by the circle `R/Z`, proportionally to arc length. The maps `h_n c_n` are Lipschitz with a common constant, and `L` is compact. By the theorem of Arzela and Ascoli we may assume that they converge uniformly to a map `c : R/Z -> L`. For `a, b` in `R/Z`, at distance `|a - b|` in `R/Z`, the distance of `h_n c_n(a)` and `h_n c_n(b)` lies between `l_n |a - b| / q_n` and `q_n l_n |a - b|`. So the distance of `c(a)` and `c(b)` is `l |a - b|`. Hence `c` is an isometrically embedded circle in `L` of length `l <= 2 pi`, so a closed geodesic. This contradicts the hypothesis on `L`.
+
+*Second case: `l = 0`.* We may assume that the points `h_n c_n(0)` converge to a point `x` of `L`. Let `s` be the simplex that contains `x` in its interior, and let `y_n` be the point of `L_n` with `h_n(y_n) = x`. It lies in the interior of `s` too. For a simplex `t` that contains `s` let `e_n(t)` be the distance, measured in the spherical simplex `t` of `L_n`, from `y_n` to the union of the faces of `t` that do not contain `s`. Let `e_n` be the minimum of `pi/2` and of all `e_n(t)`. Let `e` be the number defined in the same way for `x` in `L`. Then `e > 0`, since `x` does not lie on a face that does not contain `s`, and `e_n` converges to `e`, since all these distances depend continuously on the edge lengths. So `e_n > e/2` for large `n`.
+
+In each `t`, every geodesic that starts at `y_n` and points into `t` has at least the length `e_n` before it leaves `t`. So the points of `L_n` that can be reached from `y_n` by such a geodesic of length less than `e_n` form a ball `U_n` of radius `e_n` in the spherical cone over `Lk(y_n, L_n)`, with cone point `y_n`, and `U_n` is the open ball of radius `e_n` around `y_n` in `L_n`. If `p` and `q` have distance less than `e_n/2` from `y_n`, then a path from `p` to `q` that is shorter than the way over `y_n` stays in `U_n`, both in `L_n` and in the cone. So `p` and `q` have the same distance in `L_n` and in the cone. (This is [BH, I.7.16].)
+
+The distance of `c_n(0)` and `y_n` is at most `q_n` times the distance of `h_n c_n(0)` and `x`, so it converges to 0, and so does the length of `c_n`. So for large `n` all of `c_n` has distance less than `e/4 < e_n/2` from `y_n`. Hence `c_n` is an isometrically embedded circle of length `l_n < 2 pi` in the spherical cone over `Lk(y_n, L_n)`. But `Lk(y_n, L_n)` is the join of a round sphere of dimension `dim s - 1` and `Lk(s, L_n)`, which is CAT(1). By (BH2) the cone is CAT(1) and contains no such circle. This is a contradiction. []
+
+*Remarks.* (1) The proof needs no radius that is uniform for all points and all metrics near `L`; the limit point `x` tells which cone to use. The second case also shows, from the condition on the links alone, that for some `r > 0` no PS metric close enough to `L` has an isometrically embedded circle of length less than `r`. (By the lemma itself, `r = 2 pi` works.) (2) The lemma is a case of a lemma of Moussong (*Hyperbolic Coxeter groups*, thesis, 1988, Lemma 5.11), which we know only as quoted in a draft of 2007 of Davis' book, Lemma I.6.7. As quoted there, for arbitrary PS complexes and without a condition on the links, it is too general: the first review of this route has an example.
 
 ## Step 6. Conclusion
 
