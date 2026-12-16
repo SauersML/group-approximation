@@ -36,6 +36,11 @@ contradictions with known results and for prior work, not by an outside expert.
 **A second proof for the regular action.** For `A wr H` the free product `H * Z` is not needed: `wreath-products-of-hyperlinear-via-flat-matrices`
 takes the small projection to be an explicit diagonal matrix, in a basis in which every matrix of the model of `H` has constant diagonal. That proof was refereed by one AI agent.
 
+**In Lean.** The sentence "In particular the regular wreath product `A wr H` is hyperlinear if and only if `A` and `H` are" is proved in Lean
+without extra hypotheses: `GroupApproximation.isHyperlinear_regularWreath_iff` in `GroupApproximation/Sofic/WreathHyperlinear/Endpoint.lean`,
+by the second proof. It uses only the three standard axioms. The Lean proof does not cover actions with amenable stabilizers other than the
+regular one, nor the general statement with the amalgam.
+
 **Limits.** Amenability of the stabilizers cannot be dropped in general: there are residually finite `H` with a Kazhdan subgroup `K` for
 which `Z/2 wr_(H/K) H` is not hyperlinear (`kun-thom-wreath-family-is-not-hyperlinear`, which rests on unrefereed 2026 sources). In that
 case the amalgam in the general statement is not hyperlinear either.
