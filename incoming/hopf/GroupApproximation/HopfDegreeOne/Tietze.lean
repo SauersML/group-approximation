@@ -560,13 +560,15 @@ theorem homotopyEquiv_common (e : P.group ≃* P'.group) (u : P'.S → List (P.S
   have h : ∀ j, (wordPath (PC.loop (PC.addRel P.rel u)) []).Homotopic
       (wordPath (PC.loop (PC.addRel P.rel u)) (otherRel P P' u' j)) := fun j ↦
     (wordPath_homotopic_refl _ _ (otherRel_mem e u u' hu hu' j)).symm
-  refine ⟨((PC.addLettersEquiv _ u).trans (PC.renameEquiv (Equiv.refl _)
-    (sumRightComm P.R (P'.R ⊕ P.S) P'.S) ?_)).trans
-      (PC.changeEquiv (PC.addRel P.rel u) (v := fun _ ↦ []) fun j ↦ pathOfHomotopy (h j).some)⟩
+  refine ⟨((PC.addLettersEquiv (PC.sph P.rel (P'.R ⊕ P.S)) u).trans
+    (PC.renameEquiv (rel' := PC.sph (PC.addRel P.rel u) (P'.R ⊕ P.S)) (Equiv.refl (P.S ⊕ P'.S))
+      (sumRightComm P.R (P'.R ⊕ P.S) P'.S) ?_)).trans
+        (PC.changeEquiv (PC.addRel P.rel u) (v := fun _ ↦ []) (v' := otherRel P P' u')
+          fun j ↦ pathOfHomotopy (h j).some)⟩
   rintro ((r | j) | s)
-  · exact (mapWord_id _ (fun _ ↦ rfl) _).symm
+  · exact (mapWord_id (Equiv.refl (P.S ⊕ P'.S)) (fun _ ↦ rfl) _).symm
   · rfl
-  · exact (mapWord_id _ (fun _ ↦ rfl) _).symm
+  · exact (mapWord_id (Equiv.refl (P.S ⊕ P'.S)) (fun _ ↦ rfl) _).symm
 
 theorem exists_word (P : PresData) (g : P.group) : ∃ w, P.proj (FreeGroup.mk w) = g := by
   obtain ⟨x, hx⟩ := PresentedGroup.mk_surjective _ g

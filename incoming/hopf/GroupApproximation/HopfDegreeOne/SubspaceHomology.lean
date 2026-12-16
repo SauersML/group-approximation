@@ -108,15 +108,6 @@ theorem isZero_homology_congr {i : ℕ} {S T : Set X} (h : S = T) (hS : IsZero (
   subst h
   exact hS
 
-theorem setIncl_refl (i : ℕ) (S : Set X) : setIncl i (Set.Subset.refl S) = 𝟙 (Homology i S) :=
-  homologyMap_id i
-
-/-- Inclusions commute with maps. -/
-theorem setIncl_setMap (i : ℕ) (f : C(X, Y)) {S S' : Set X} {T T' : Set Y} (hS : S ⊆ S')
-    (hT : T ⊆ T') (h : Set.MapsTo f S T) (h' : Set.MapsTo f S' T') :
-    setIncl i hS ≫ setMap i f h' = setMap i f h ≫ setIncl i hT :=
-  (setMap_comp i _ _ _ _).trans (setMap_comp i _ _ _ _).symm
-
 /-- If the restriction `S → T` of `f` has a homotopy inverse, `setMap` is an isomorphism. -/
 theorem isIso_setMap (i : ℕ) (f : C(X, Y)) {S : Set X} {T : Set Y} (h : Set.MapsTo f S T)
     (g : C(T, S)) (h₁ : (g.comp (restrictMap f h)).Homotopic (ContinuousMap.id S))
@@ -220,37 +211,40 @@ local macro "degreewise" : tactic => `(tactic|
 
 section Supported
 
-variable {X Y Z : TopCat.{0}}
+variable {R : Type} [CommRing R] {X Y Z : TopCat.{0}}
 
+variable (R) in
 /-- The chain map of a continuous map. -/
-abbrev chMap (f : X ⟶ Y) : singularChainComplex ℤ X ⟶ singularChainComplex ℤ Y :=
-  ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat.{0} ℤ)).obj (ModuleCat.of ℤ ℤ)).map f
+abbrev chMap (f : X ⟶ Y) : singularChainComplex R X ⟶ singularChainComplex R Y :=
+  ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat.{0} R)).obj (ModuleCat.of R R)).map f
 
-theorem chMap_comp (f : X ⟶ Y) (g : Y ⟶ Z) : chMap (f ≫ g) = chMap f ≫ chMap g :=
+theorem chMap_comp (f : X ⟶ Y) (g : Y ⟶ Z) : chMap R (f ≫ g) = chMap R f ≫ chMap R g :=
   Functor.map_comp _ _ _
 
 theorem setMap_hom {A B : Type} [TopologicalSpace A] [TopologicalSpace B] (i : ℕ) (f : C(A, B))
     {S : Set A} {T : Set B} (h : Set.MapsTo f S T) (x : Homology i S) :
-    (setMap i f h).hom x = hc i (chMap (TopCat.ofHom (restrictMap f h))) x := rfl
+    (setMap i f h).hom x = hc i (chMap ℤ (TopCat.ofHom (restrictMap f h))) x := rfl
 
 theorem setIncl_hom {A : Type} [TopologicalSpace A] (i : ℕ) {S T : Set A} (h : S ⊆ T)
-    (x : Homology i S) : (setIncl i h).hom x
-      = hc i (chMap (TopCat.ofHom (restrictMap (ContinuousMap.id A) (mapsTo_id_of_subset h)))) x :=
+    (x : Homology i S) : (setIncl i h).hom x = hc i
+      (chMap ℤ (TopCat.ofHom (restrictMap (ContinuousMap.id A) (mapsTo_id_of_subset h)))) x :=
   rfl
 
+variable (R) in
 /-- The inclusion of the chains supported in `S` into all chains. -/
 def suppι (X : TopCat.{0}) (S : Set X) :
-    subChainComplex ℤ X S ⟶ singularChainComplex ℤ X where
-  f n := ModuleCat.ofHom (subChainSubmodule ℤ X S n).subtype
+    subChainComplex R X S ⟶ singularChainComplex R X where
+  f n := ModuleCat.ofHom (subChainSubmodule R X S n).subtype
   comm' i j hij := by
     have hij' : j + 1 = i := hij
     subst hij'
     rw [subChainComplex_d]
     exact ModuleCat.hom_ext (LinearMap.ext fun _ => rfl)
 
-instance suppι_mono (S : Set X) : Mono (suppι X S) :=
-  HomologicalComplex.mono_of_mono_f _ fun _ =>
-    (ModuleCat.mono_iff_injective _).2 fun _ _ h => Subtype.ext h
+instance suppι_mono (S : Set X) : Mono (suppι R X S) :=
+  HomologicalComplex.mono_of_mono_f _ fun n =>
+    (ModuleCat.mono_iff_injective _).2 (Subtype.val_injective
+      (p := fun c : singularChainGroup R X n => c ∈ subChainSubmodule R X S n))
 
 theorem isSubordinate_push (f : X ⟶ Y) {S : Set X} {T : Set Y}
     (h : ∀ x ∈ S, (ConcreteCategory.hom f) x ∈ T) (n : ℕ) {σ : singularSimplices X n}
@@ -263,21 +257,22 @@ theorem isSubordinate_push (f : X ⟶ Y) {S : Set X} {T : Set Y}
 
 theorem push_mem_sub (f : X ⟶ Y) {S : Set X} {T : Set Y}
     (h : ∀ x ∈ S, (ConcreteCategory.hom f) x ∈ T) (n : ℕ) :
-    ∀ c ∈ subChainSubmodule ℤ X S n,
-      (singularChainMap ℤ f n).hom c ∈ subChainSubmodule ℤ Y T n := by
-  have hle : subChainSubmodule ℤ X S n
-      ≤ Submodule.comap (singularChainMap ℤ f n).hom (subChainSubmodule ℤ Y T n) := by
+    ∀ c ∈ subChainSubmodule R X S n,
+      (singularChainMap R f n).hom c ∈ subChainSubmodule R Y T n := by
+  have hle : subChainSubmodule R X S n
+      ≤ Submodule.comap (singularChainMap R f n).hom (subChainSubmodule R Y T n) := by
     rw [subChainSubmodule, Submodule.span_le]
     rintro _ ⟨σ, hσ, rfl⟩
     rw [SetLike.mem_coe, Submodule.mem_comap, singularChainMap_generator]
     exact chainGenerator_mem_subChainSubmodule (isSubordinate_push f h n hσ)
   exact fun c hc => hle hc
 
+variable (R) in
 /-- The push-forward of chains supported in `S` to chains supported in `T`. -/
 def suppMap (f : X ⟶ Y) {S : Set X} {T : Set Y}
     (h : ∀ x ∈ S, (ConcreteCategory.hom f) x ∈ T) :
-    subChainComplex ℤ X S ⟶ subChainComplex ℤ Y T where
-  f n := ModuleCat.ofHom ((singularChainMap ℤ f n).hom.restrict (push_mem_sub f h n))
+    subChainComplex R X S ⟶ subChainComplex R Y T where
+  f n := ModuleCat.ofHom ((singularChainMap R f n).hom.restrict (push_mem_sub f h n))
   comm' i j hij := by
     have hij' : j + 1 = i := hij
     subst hij'
@@ -286,24 +281,24 @@ def suppMap (f : X ⟶ Y) {S : Set X} {T : Set Y}
     apply LinearMap.ext
     intro c
     apply Subtype.ext
-    exact congrArg (fun g => g.hom (c : singularChainGroup ℤ X (j + 1)))
-      (singularChainMap_boundary ℤ f j)
+    exact singularChainMap_boundary_apply R f j (Subtype.val
+      (p := fun c : singularChainGroup R X (j + 1) => c ∈ subChainSubmodule R X S (j + 1)) c)
 
 theorem suppMap_ι (f : X ⟶ Y) {S : Set X} {T : Set Y}
     (h : ∀ x ∈ S, (ConcreteCategory.hom f) x ∈ T) :
-    suppMap f h ≫ suppι Y T = suppι X S ≫ chMap f := by
+    suppMap R f h ≫ suppι R Y T = suppι R X S ≫ chMap R f := by
   degreewise
 
 theorem subChainInclusion_ι {S T : Set X} (h : S ⊆ T) :
-    subChainInclusion (R := ℤ) S T h ≫ suppι X T = suppι X S := by
+    subChainInclusion (R := R) S T h ≫ suppι R X T = suppι R X S := by
   degreewise
 
 theorem corestrict_ι (S : Set X) :
-    subChainCorestrict ℤ X S ≫ suppι X S = chMap (sInclusion S) := by
+    subChainCorestrict R X S ≫ suppι R X S = chMap R (sInclusion S) := by
   degreewise
 
 theorem toSmall_ι (𝒰 : OpenCoverData X) (S : Set X) (hS : S ∈ 𝒰.sets) :
-    subChainToSmall (R := ℤ) 𝒰 S hS ≫ smallChainsInclusion ℤ X 𝒰 = suppι X S := by
+    subChainToSmall (R := R) 𝒰 S hS ≫ smallChainsInclusion R X 𝒰 = suppι R X S := by
   degreewise
 
 end Supported
@@ -312,16 +307,16 @@ end Supported
 
 section Covers
 
-variable {X Y : TopCat.{0}} (f : X ⟶ Y) {U V : Opens X} (hUV : U ⊔ V = ⊤) {U' V' : Opens Y}
-  (hUV' : U' ⊔ V' = ⊤)
+variable {R : Type} [CommRing R] {X Y : TopCat.{0}} (f : X ⟶ Y) {U V : Opens X} (hUV : U ⊔ V = ⊤)
+  {U' V' : Opens Y} (hUV' : U' ⊔ V' = ⊤)
 
 theorem push_mem_small (hU : ∀ x ∈ (U : Set X), (ConcreteCategory.hom f) x ∈ (U' : Set Y))
     (hV : ∀ x ∈ (V : Set X), (ConcreteCategory.hom f) x ∈ (V' : Set Y)) (n : ℕ) :
-    ∀ c ∈ smallChainSubmodule ℤ X (twoSetCover U V hUV) n,
-      (singularChainMap ℤ f n).hom c ∈ smallChainSubmodule ℤ Y (twoSetCover U' V' hUV') n := by
-  have hle : smallChainSubmodule ℤ X (twoSetCover U V hUV) n
-      ≤ Submodule.comap (singularChainMap ℤ f n).hom
-        (smallChainSubmodule ℤ Y (twoSetCover U' V' hUV') n) := by
+    ∀ c ∈ smallChainSubmodule R X (twoSetCover U V hUV) n,
+      (singularChainMap R f n).hom c ∈ smallChainSubmodule R Y (twoSetCover U' V' hUV') n := by
+  have hle : smallChainSubmodule R X (twoSetCover U V hUV) n
+      ≤ Submodule.comap (singularChainMap R f n).hom
+        (smallChainSubmodule R Y (twoSetCover U' V' hUV') n) := by
     rw [smallChainSubmodule, Submodule.span_le]
     rintro _ ⟨σ, ⟨S, hS, hσ⟩, rfl⟩
     rw [SetLike.mem_coe, Submodule.mem_comap, singularChainMap_generator]
@@ -331,12 +326,13 @@ theorem push_mem_small (hU : ∀ x ∈ (U : Set X), (ConcreteCategory.hom f) x �
     · exact (isSubordinate_push f hV n hσ).isSmallSimplex (twoSetCover_memV U' V' hUV')
   exact fun c hc => hle hc
 
+variable (R) in
 /-- The push-forward of small chains. -/
 def smallMap (hU : ∀ x ∈ (U : Set X), (ConcreteCategory.hom f) x ∈ (U' : Set Y))
     (hV : ∀ x ∈ (V : Set X), (ConcreteCategory.hom f) x ∈ (V' : Set Y)) :
-    twoOpenCoverSmallChains ℤ U V hUV ⟶ twoOpenCoverSmallChains ℤ U' V' hUV' where
+    twoOpenCoverSmallChains R U V hUV ⟶ twoOpenCoverSmallChains R U' V' hUV' where
   f n := ModuleCat.ofHom
-    ((singularChainMap ℤ f n).hom.restrict (push_mem_small f hUV hUV' hU hV n))
+    ((singularChainMap R f n).hom.restrict (push_mem_small f hUV hUV' hU hV n))
   comm' i j hij := by
     have hij' : j + 1 = i := hij
     subst hij'
@@ -346,48 +342,50 @@ def smallMap (hU : ∀ x ∈ (U : Set X), (ConcreteCategory.hom f) x ∈ (U' : S
     apply LinearMap.ext
     intro c
     apply Subtype.ext
-    exact congrArg (fun g => g.hom (c : singularChainGroup ℤ X (j + 1)))
-      (singularChainMap_boundary ℤ f j)
+    exact singularChainMap_boundary_apply R f j (Subtype.val
+      (p := fun c : singularChainGroup R X (j + 1) =>
+        c ∈ smallChainSubmodule R X (twoSetCover U V hUV) (j + 1)) c)
 
 theorem smallMap_ι (hU : ∀ x ∈ (U : Set X), (ConcreteCategory.hom f) x ∈ (U' : Set Y))
     (hV : ∀ x ∈ (V : Set X), (ConcreteCategory.hom f) x ∈ (V' : Set Y)) :
-    smallMap f hUV hUV' hU hV ≫ smallChainsInclusion ℤ Y (twoSetCover U' V' hUV')
-      = smallChainsInclusion ℤ X (twoSetCover U V hUV) ≫ chMap f := by
+    smallMap R f hUV hUV' hU hV ≫ smallChainsInclusion R Y (twoSetCover U' V' hUV')
+      = smallChainsInclusion R X (twoSetCover U V hUV) ≫ chMap R f := by
   degreewise
 
+variable (R) in
 /-- The map of short exact sequences. -/
 def mvMap (hU : ∀ x ∈ (U : Set X), (ConcreteCategory.hom f) x ∈ (U' : Set Y))
     (hV : ∀ x ∈ (V : Set X), (ConcreteCategory.hom f) x ∈ (V' : Set Y)) :
-    mvShortComplex ℤ U V hUV ⟶ mvShortComplex ℤ U' V' hUV' where
-  τ₁ := suppMap f (S := (U : Set X) ∩ (V : Set X)) (T := (U' : Set Y) ∩ (V' : Set Y))
+    mvShortComplex R U V hUV ⟶ mvShortComplex R U' V' hUV' where
+  τ₁ := suppMap R f (S := (U : Set X) ∩ (V : Set X)) (T := (U' : Set Y) ∩ (V' : Set Y))
     fun x hx => ⟨hU x hx.1, hV x hx.2⟩
-  τ₂ := biprod.map (suppMap f hU) (suppMap f hV)
-  τ₃ := smallMap f hUV hUV' hU hV
+  τ₂ := biprod.map (suppMap R f hU) (suppMap R f hV)
+  τ₃ := smallMap R f hUV hUV' hU hV
   comm₁₂ := by
-    have h₁ : suppMap f (S := (U : Set X) ∩ (V : Set X)) (T := (U' : Set Y) ∩ (V' : Set Y))
-        (fun x hx => ⟨hU x hx.1, hV x hx.2⟩) ≫ mvInclUV_U ℤ U' V'
-        = mvInclUV_U ℤ U V ≫ suppMap f hU := by
+    have h₁ : suppMap R f (S := (U : Set X) ∩ (V : Set X)) (T := (U' : Set Y) ∩ (V' : Set Y))
+        (fun x hx => ⟨hU x hx.1, hV x hx.2⟩) ≫ mvInclUV_U R U' V'
+        = mvInclUV_U R U V ≫ suppMap R f hU := by
       degreewise
-    have h₂ : suppMap f (S := (U : Set X) ∩ (V : Set X)) (T := (U' : Set Y) ∩ (V' : Set Y))
-        (fun x hx => ⟨hU x hx.1, hV x hx.2⟩) ≫ mvInclUV_V ℤ U' V'
-        = mvInclUV_V ℤ U V ≫ suppMap f hV := by
+    have h₂ : suppMap R f (S := (U : Set X) ∩ (V : Set X)) (T := (U' : Set Y) ∩ (V' : Set Y))
+        (fun x hx => ⟨hU x hx.1, hV x hx.2⟩) ≫ mvInclUV_V R U' V'
+        = mvInclUV_V R U V ≫ suppMap R f hV := by
       degreewise
-    show _ ≫ biprod.lift (mvInclUV_U ℤ U' V') (-(mvInclUV_V ℤ U' V'))
-      = biprod.lift (mvInclUV_U ℤ U V) (-(mvInclUV_V ℤ U V)) ≫ _
+    show _ ≫ biprod.lift (mvInclUV_U R U' V') (-(mvInclUV_V R U' V'))
+      = biprod.lift (mvInclUV_U R U V) (-(mvInclUV_V R U V)) ≫ _
     apply biprod.hom_ext
     · rw [Category.assoc, biprod.lift_fst, Category.assoc, biprod.map_fst,
         biprod.lift_fst_assoc, h₁]
     · rw [Category.assoc, biprod.lift_snd, Category.assoc, biprod.map_snd,
         biprod.lift_snd_assoc, Preadditive.comp_neg, Preadditive.neg_comp, h₂]
   comm₂₃ := by
-    have h₁ : suppMap f hU ≫ mvInclU_small ℤ U' V' hUV'
-        = mvInclU_small ℤ U V hUV ≫ smallMap f hUV hUV' hU hV := by
+    have h₁ : suppMap R f hU ≫ mvInclU_small R U' V' hUV'
+        = mvInclU_small R U V hUV ≫ smallMap R f hUV hUV' hU hV := by
       degreewise
-    have h₂ : suppMap f hV ≫ mvInclV_small ℤ U' V' hUV'
-        = mvInclV_small ℤ U V hUV ≫ smallMap f hUV hUV' hU hV := by
+    have h₂ : suppMap R f hV ≫ mvInclV_small R U' V' hUV'
+        = mvInclV_small R U V hUV ≫ smallMap R f hUV hUV' hU hV := by
       degreewise
-    show _ ≫ biprod.desc (mvInclU_small ℤ U' V' hUV') (mvInclV_small ℤ U' V' hUV')
-      = biprod.desc (mvInclU_small ℤ U V hUV) (mvInclV_small ℤ U V hUV) ≫ _
+    show _ ≫ biprod.desc (mvInclU_small R U' V' hUV') (mvInclV_small R U' V' hUV')
+      = biprod.desc (mvInclU_small R U V hUV) (mvInclV_small R U V hUV) ≫ _
     apply biprod.hom_ext'
     · rw [biprod.inl_map_assoc, biprod.inl_desc, biprod.inl_desc_assoc, h₁]
     · rw [biprod.inr_map_assoc, biprod.inr_desc, biprod.inr_desc_assoc, h₂]
@@ -421,21 +419,21 @@ def piece {S W : Set X} (h : S ⊆ W) :
     asIso (subChainCorestrict ℤ (TopCat.of W) (inside W S))
 
 theorem piece_ι {S W : Set X} (h : S ⊆ W) :
-    (piece h).hom ≫ suppι (TopCat.of W) (inside W S)
-      = chMap (TopCat.ofHom (restrictMap (ContinuousMap.id X) (mapsTo_id_of_subset h))) := by
-  show (chMap (TopCat.isoOfHomeo (X := TopCat.of S) (Y := TopCat.of ↥(inside W S))
+    (piece h).hom ≫ suppι ℤ (TopCat.of W) (inside W S)
+      = chMap ℤ (TopCat.ofHom (restrictMap (ContinuousMap.id X) (mapsTo_id_of_subset h))) := by
+  show (chMap ℤ (TopCat.isoOfHomeo (X := TopCat.of S) (Y := TopCat.of ↥(inside W S))
       (pieceHomeo h)).hom
-    ≫ subChainCorestrict ℤ (TopCat.of W) (inside W S)) ≫ suppι (TopCat.of W) (inside W S) = _
+    ≫ subChainCorestrict ℤ (TopCat.of W) (inside W S)) ≫ suppι ℤ (TopCat.of W) (inside W S) = _
   rw [Category.assoc, corestrict_ι, ← chMap_comp]
   rfl
 
 /-- `piece` commutes with the map induced by `f : X → Y`. -/
 theorem piece_natural (f : C(X, Y)) {S W : Set X} {S' W' : Set Y} (h : S ⊆ W) (h' : S' ⊆ W')
     (hS : Set.MapsTo f S S') (hW : Set.MapsTo f W W') :
-    (piece h).hom ≫ suppMap (TopCat.ofHom (restrictMap f hW)) (S := inside W S)
+    (piece h).hom ≫ suppMap ℤ (TopCat.ofHom (restrictMap f hW)) (S := inside W S)
         (T := inside W' S') (fun _ hx => hS hx)
-      = chMap (TopCat.ofHom (restrictMap f hS)) ≫ (piece h').hom := by
-  rw [← cancel_mono (suppι (TopCat.of W') (inside W' S')), Category.assoc, Category.assoc,
+      = chMap ℤ (TopCat.ofHom (restrictMap f hS)) ≫ (piece h').hom := by
+  rw [← cancel_mono (suppι ℤ (TopCat.of W') (inside W' S')), Category.assoc, Category.assoc,
     suppMap_ι, ← Category.assoc, piece_ι, piece_ι, ← chMap_comp, ← chMap_comp]
   rfl
 
@@ -443,9 +441,9 @@ theorem piece_natural (f : C(X, Y)) {S W : Set X} {S' W' : Set Y} (h : S ⊆ W) 
 theorem piece_incl {S T W : Set X} (hST : S ⊆ T) (hT : T ⊆ W) :
     (piece (hST.trans hT)).hom ≫ subChainInclusion (R := ℤ) (X := TopCat.of W) (inside W S)
         (inside W T) (fun _ hx => hST hx)
-      = chMap (TopCat.ofHom (restrictMap (ContinuousMap.id X) (mapsTo_id_of_subset hST)))
+      = chMap ℤ (TopCat.ofHom (restrictMap (ContinuousMap.id X) (mapsTo_id_of_subset hST)))
         ≫ (piece hT).hom := by
-  rw [← cancel_mono (suppι (TopCat.of W) (inside W T)), Category.assoc, Category.assoc,
+  rw [← cancel_mono (suppι ℤ (TopCat.of W) (inside W T)), Category.assoc, Category.assoc,
     subChainInclusion_ι, piece_ι, piece_ι, ← chMap_comp]
   rfl
 
@@ -529,7 +527,7 @@ theorem setIncl_left_eq (i : ℕ) (hU : IsOpen U) (hV : IsOpen V) (u : Homology 
       = hc i (smallι hU hV) (hc i (mvInclU_small ℤ (insideOpen (U ∪ V) hU)
         (insideOpen (U ∪ V) hV) (insideOpen_sup hU hV))
         (hc i (piece (Set.subset_union_left : U ⊆ U ∪ V)).hom u)) := by
-  have e : chMap (TopCat.ofHom (restrictMap (ContinuousMap.id X)
+  have e : chMap ℤ (TopCat.ofHom (restrictMap (ContinuousMap.id X)
       (mapsTo_id_of_subset (Set.subset_union_left : U ⊆ U ∪ V))))
       = (piece (Set.subset_union_left : U ⊆ U ∪ V)).hom
         ≫ (mvInclU_small ℤ (insideOpen (U ∪ V) hU) (insideOpen (U ∪ V) hV)
@@ -537,7 +535,8 @@ theorem setIncl_left_eq (i : ℕ) (hU : IsOpen U) (hV : IsOpen V) (u : Homology 
     rw [← piece_ι]
     exact congrArg (fun φ => (piece (Set.subset_union_left : U ⊆ U ∪ V)).hom ≫ φ)
       (toSmall_ι _ _ _).symm
-  rw [setIncl_hom, e, hc_comp, hc_comp]
+  rw [setIncl_hom, e]
+  exact (hc_comp i _ _ u).trans (hc_comp i _ _ _)
 
 /-- The inclusion `V → U ∪ V` through small chains. -/
 theorem setIncl_right_eq (i : ℕ) (hU : IsOpen U) (hV : IsOpen V) (v : Homology i V) :
@@ -545,7 +544,7 @@ theorem setIncl_right_eq (i : ℕ) (hU : IsOpen U) (hV : IsOpen V) (v : Homology
       = hc i (smallι hU hV) (hc i (mvInclV_small ℤ (insideOpen (U ∪ V) hU)
         (insideOpen (U ∪ V) hV) (insideOpen_sup hU hV))
         (hc i (piece (Set.subset_union_right : V ⊆ U ∪ V)).hom v)) := by
-  have e : chMap (TopCat.ofHom (restrictMap (ContinuousMap.id X)
+  have e : chMap ℤ (TopCat.ofHom (restrictMap (ContinuousMap.id X)
       (mapsTo_id_of_subset (Set.subset_union_right : V ⊆ U ∪ V))))
       = (piece (Set.subset_union_right : V ⊆ U ∪ V)).hom
         ≫ (mvInclV_small ℤ (insideOpen (U ∪ V) hU) (insideOpen (U ∪ V) hV)
@@ -553,7 +552,8 @@ theorem setIncl_right_eq (i : ℕ) (hU : IsOpen U) (hV : IsOpen V) (v : Homology
     rw [← piece_ι]
     exact congrArg (fun φ => (piece (Set.subset_union_right : V ⊆ U ∪ V)).hom ≫ φ)
       (toSmall_ι _ _ _).symm
-  rw [setIncl_hom, e, hc_comp, hc_comp]
+  rw [setIncl_hom, e]
+  exact (hc_comp i _ _ v).trans (hc_comp i _ _ _)
 
 /-- The inclusion `U ∩ V → U` in the Mayer-Vietoris sequence. -/
 theorem piece_setIncl_inter_left (i : ℕ) (hU : IsOpen U) (hV : IsOpen V)
@@ -708,32 +708,34 @@ theorem mvδ_natural (i : ℕ) (f : C(X, Y)) (hU : IsOpen U) (hV : IsOpen V) (hU
       (ConcreteCategory.hom F) x ∈ (insideOpen (U' ∪ V') hV' : Set (TopCat.of ↥(U' ∪ V'))) :=
     fun _ hx => h₂ hx
   have e₁ : (setMap (i + 1) f (h₁.union_union h₂)).hom (hc (i + 1) (smallι hU hV) b)
-      = hc (i + 1) (smallι hU' hV') (hc (i + 1) (smallMap F (insideOpen_sup hU hV)
+      = hc (i + 1) (smallι hU' hV') (hc (i + 1) (smallMap ℤ F (insideOpen_sup hU hV)
         (insideOpen_sup hU' hV') hFU hFV) b) := by
     calc (setMap (i + 1) f (h₁.union_union h₂)).hom (hc (i + 1) (smallι hU hV) b)
-        = hc (i + 1) (smallι hU hV ≫ chMap F) b := (hc_comp (i + 1) _ (chMap F) b).symm
-      _ = hc (i + 1) (smallMap F (insideOpen_sup hU hV) (insideOpen_sup hU' hV') hFU hFV
+        = hc (i + 1) (smallι hU hV ≫ chMap ℤ F) b := (hc_comp (i + 1) _ (chMap ℤ F) b).symm
+      _ = hc (i + 1) (smallMap ℤ F (insideOpen_sup hU hV) (insideOpen_sup hU' hV') hFU hFV
             ≫ smallι hU' hV') b := congrArg (fun φ => hc (i + 1) φ b)
           (smallMap_ι F (insideOpen_sup hU hV) (insideOpen_sup hU' hV') hFU hFV).symm
       _ = _ := hc_comp (i + 1) _ _ b
-  have e₂ : smallδ hU' hV' i (hc (i + 1) (smallMap F (insideOpen_sup hU hV)
+  have e₂ : smallδ hU' hV' i (hc (i + 1) (smallMap ℤ F (insideOpen_sup hU hV)
       (insideOpen_sup hU' hV') hFU hFV) b)
-      = hc i (mvMap F (insideOpen_sup hU hV) (insideOpen_sup hU' hV') hFU hFV).τ₁
+      = hc i (mvMap ℤ F (insideOpen_sup hU hV) (insideOpen_sup hU' hV') hFU hFV).τ₁
         (smallδ hU hV i b) :=
     (congrArg (fun m => m.hom b) (HomologicalComplex.HomologySequence.δ_naturality
-      (mvMap F (insideOpen_sup hU hV) (insideOpen_sup hU' hV') hFU hFV)
+      (mvMap ℤ F (insideOpen_sup hU hV) (insideOpen_sup hU' hV') hFU hFV)
       (mvShortExact ℤ (insideOpen (U ∪ V) hU) (insideOpen (U ∪ V) hV) (insideOpen_sup hU hV))
       (mvShortExact ℤ (insideOpen (U' ∪ V') hU') (insideOpen (U' ∪ V') hV')
         (insideOpen_sup hU' hV')) (i + 1) i (down_rel i))).symm
   have e₃ : ∀ w : Homology i ↥(U ∩ V),
       hc i (interPiece hU' hV').hom ((setMap i f (h₁.inter_inter h₂)).hom w)
-        = hc i (mvMap F (insideOpen_sup hU hV) (insideOpen_sup hU' hV') hFU hFV).τ₁
+        = hc i (mvMap ℤ F (insideOpen_sup hU hV) (insideOpen_sup hU' hV') hFU hFV).τ₁
           (hc i (interPiece hU hV).hom w) := by
     intro w
-    rw [setMap_hom, ← hc_comp, ← hc_comp]
-    exact congrArg (fun φ => hc i φ w) (piece_natural f (S := U ∩ V) (W := U ∪ V)
-      (S' := U' ∩ V') (W' := U' ∪ V') (fun _ hx => Or.inl hx.1) (fun _ hx => Or.inl hx.1)
-      (h₁.inter_inter h₂) (h₁.union_union h₂)).symm
+    have e := piece_natural f (S := U ∩ V) (W := U ∪ V) (S' := U' ∩ V') (W' := U' ∪ V')
+      (fun _ hx => Or.inl hx.1) (fun _ hx => Or.inl hx.1) (h₁.inter_inter h₂)
+      (h₁.union_union h₂)
+    rw [setMap_hom]
+    refine (hc_comp i _ _ w).symm.trans ((congrArg (fun φ => hc i φ w) e.symm).trans ?_)
+    exact hc_comp i _ _ w
   show hc i (interPiece hU' hV').hom ((mvδ i hU' hV').hom
       ((setMap (i + 1) f (h₁.union_union h₂)).hom (hc (i + 1) (smallι hU hV) b)))
     = hc i (interPiece hU' hV').hom ((setMap i f (h₁.inter_inter h₂)).hom

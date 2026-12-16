@@ -210,25 +210,29 @@ theorem exists_doubleMap (P : Domain ι) (J : (ι → ℝ) ≃ₜ (ι → ℝ))
     rw [hv0 z hz]
     exact F.apply_zero z
   -- the map on the larger domain
+  have hGmem : ∀ z : P.thick, (((F (v z, z) : P.carrier) : ι → ℝ), h z) ∈ P.double := by
+    intro z
+    refine P.mem_double_of (F (v z, z)).2 (hh3 z) ?_
+    rcases le_total (P.H z) (P.c / 2) with hz | hz
+    · rcases le_total (P.H z) 0 with hz0 | hz0
+      · exact Or.inr (by rw [hh1 z hz0, abs_one])
+      · left
+        rw [hF0 z hz]
+        change P.H (P.push 0 1 z) = 0
+        rw [P.H_of_push P.neg_c_le_zero (P.H_thick_le z) zero_le_one le_rfl, sub_zero,
+          max_eq_left hz0, one_mul, sub_self]
+    · exact Or.inr (by rw [hh2 z hz, abs_neg, abs_one])
+  have hFc : Continuous fun z : P.thick ↦ ((F (v z, z) : P.carrier) : ι → ℝ) :=
+    continuous_subtype_val.comp ((map_continuous F).comp (hvc.prodMk continuous_id))
   let G : C(P.thick, P.double) :=
-    { toFun := fun z ↦ ⟨((F (v z, z) : P.carrier), h z), by
-        refine P.mem_double_of (F (v z, z)).2 (hh3 z) ?_
-        rcases le_total (P.H z) (P.c / 2) with hz | hz
-        · rcases le_total (P.H z) 0 with hz0 | hz0
-          · exact Or.inr (by rw [hh1 z hz0, abs_one])
-          · left
-            rw [hF0 z hz]
-            change P.H (P.push 0 1 z) = 0
-            rw [P.H_of_push P.neg_c_le_zero (P.H_thick_le z) zero_le_one le_rfl, sub_zero,
-              max_eq_left hz0, one_mul, sub_self]
-        · exact Or.inr (by rw [hh2 z hz, abs_neg, abs_one])⟩
-      continuous_toFun := ((continuous_subtype_val.comp
-        ((map_continuous F).comp (hvc.prodMk continuous_id))).prodMk hhc).subtype_mk _ }
+    { toFun := fun z ↦ ⟨(((F (v z, z) : P.carrier) : ι → ℝ), h z), hGmem z⟩
+      continuous_toFun := Continuous.subtype_mk (hFc.prodMk hhc) hGmem }
   have hG1 : ∀ z : P.thick, P.H z ≤ 0 → ((G z : P.double) : (ι → ℝ) × ℝ) = (z.1, 1) := by
     intro z hz
     refine Prod.ext ?_ (hh1 z hz)
     change ((F (v z, z) : P.carrier) : ι → ℝ) = z
     rw [hF0 z (hz.trans (by linarith))]
+    change P.push 0 1 z = z
     exact P.push_of_le 1 hz
   -- which points lie in the image of the larger domain, on the top
   let θ : P.double → ℝ := fun p ↦ max (P.H (J.symm p.1.1)) (P.c * (1 - p.1.2))
@@ -261,8 +265,11 @@ theorem exists_doubleMap (P : Domain ι) (J : (ι → ℝ) ≃ₜ (ι → ℝ))
         fun q : ({p | θ p ≤ P.c} : Set P.double) ↦ G ⟨J.symm q.1.1.1, hθ1 q.1 q.2⟩ := by
       funext q
       exact dif_pos (hθ1 q.1 q.2)
+    have h2 : Continuous fun q : ({p | θ p ≤ P.c} : Set P.double) ↦
+        (⟨J.symm q.1.1.1, hθ1 q.1 q.2⟩ : P.thick) :=
+      Continuous.subtype_mk (hzc.comp continuous_subtype_val) fun q ↦ hθ1 q.1 q.2
     rw [h1]
-    exact G.continuous.comp ((hzc.comp continuous_subtype_val).subtype_mk _)
+    exact G.continuous.comp h2
   have hf₂ : Continuous f₂ :=
     P.bottom.continuous.comp (R.continuous.comp P.fold.continuous)
   have hglue : ∀ p, θ p = P.c → f₁ p = f₂ p := by
@@ -356,8 +363,9 @@ variable {D : Domain ι} {Q : Domain (ι ⊕ κ)}
 /-- The projection of the product onto the domain. -/
 def proj (h : D.IsCube Q) : C(Q.carrier, D.carrier) where
   toFun z := ⟨fun i ↦ z.1 (.inl i), ((h.le_iff z.1 0 le_rfl).mp z.2).1⟩
-  continuous_toFun := Continuous.subtype_mk (continuous_pi fun i ↦
-    (continuous_apply (Sum.inl i)).comp continuous_subtype_val) _
+  continuous_toFun := by
+    refine Continuous.subtype_mk (continuous_pi fun i ↦ ?_) _
+    exact (continuous_apply (Sum.inl i)).comp continuous_subtype_val
 
 /-- The domain as the middle of the product. -/
 def zero (h : D.IsCube Q) : C(D.carrier, Q.carrier) where
@@ -368,7 +376,8 @@ def zero (h : D.IsCube Q) : C(D.carrier, Q.carrier) where
     · exact (continuous_apply i).comp continuous_subtype_val
     · exact (continuous_const : Continuous fun _ : D.carrier ↦ (0 : ℝ))
 
-theorem proj_comp_zero (h : D.IsCube Q) : h.proj.comp h.zero = .id D.carrier := rfl
+theorem proj_comp_zero (h : D.IsCube Q) : h.proj.comp h.zero = .id D.carrier :=
+  ContinuousMap.ext fun _ ↦ rfl
 
 theorem zero_comp_proj (h : D.IsCube Q) : (h.zero.comp h.proj).Homotopic (.id Q.carrier) := by
   refine ⟨⟨⟨fun p ↦ ⟨Sum.elim (fun i ↦ p.2.1 (.inl i)) fun j ↦ (p.1 : ℝ) * p.2.1 (.inr j), ?_⟩,
@@ -444,7 +453,10 @@ def shear (S : C(ι → ℝ, ι → ℝ)) (a b : ℝ) (ha : a ≠ 0) (hb : b ≠
     refine continuous_pi ?_
     rintro (i | i | j)
     · exact (continuous_apply _).div_const _
-    · exact ((continuous_apply _).sub ((continuous_apply i).comp hS)).div_const _
+    · have h1 : Continuous fun w : ι ⊕ (ι ⊕ κ) → ℝ ↦ w (.inl i) := continuous_apply _
+      have h2 : Continuous fun w : ι ⊕ (ι ⊕ κ) → ℝ ↦ (S fun k ↦ w (.inr (.inl k)) / b) i :=
+        (continuous_apply i).comp hS
+      exact (h1.sub h2).div_const a
     · exact continuous_const.mul (continuous_apply _)
 
 /-- The double of the product of `D` with a large cube has a self-map that covers the open top once
@@ -554,8 +566,11 @@ theorem exists_selfMap (D : Domain ι) (Q : Domain (ι ⊕ (ι ⊕ κ))) (hQ : D
     exact (h1.trans h2).trans hQ.zero_comp_proj
   obtain ⟨f, hf1, hf2⟩ := Q.exists_doubleMap J hJ R hRJ
   refine ⟨f, ?_, hf2⟩
-  refine KillsLoop.of_retract (i := Q.bottom.comp hQ.zero) (k := hQ.proj.comp Q.fold)
-    (R := r) (Homotopic.refl _) ?_ hr
+  have h0 : (hQ.proj.comp Q.fold).comp (Q.bottom.comp hQ.zero) = .id D.carrier :=
+    ContinuousMap.ext fun _ ↦ rfl
+  refine KillsLoop.of_retract (i := Q.bottom.comp hQ.zero) (k := hQ.proj.comp Q.fold) (R := r)
+    (Eq.subst (motive := fun F : C(D.carrier, D.carrier) ↦ F.Homotopic (.id D.carrier)) h0.symm
+      (Homotopic.refl _)) ?_ hr
   have h1 : f.comp (Q.bottom.comp hQ.zero) = (Q.bottom.comp hQ.zero).comp r :=
     congrArg (fun F : C(Q.carrier, Q.double) ↦ F.comp hQ.zero) hf1
   exact Eq.subst (motive := fun F ↦ (f.comp (Q.bottom.comp hQ.zero)).Homotopic F) h1

@@ -75,12 +75,10 @@ theorem PiecewiseAffine.trans {γ : Path x y} {γ' : Path y z} (h : PiecewiseAff
   obtain ⟨𝒞', hfin', hC', hcov', haff'⟩ := h'
   have hcont : Continuous fun t : ℝ ↦ 2 * t := by fun_prop
   have hcont' : Continuous fun t : ℝ ↦ 2 * t - 1 := by fun_prop
-  have hmono : Monotone fun t : ℝ ↦ 2 * t := fun s t h ↦ by
-    change 2 * s ≤ 2 * t
-    linarith
-  have hmono' : Monotone fun t : ℝ ↦ 2 * t - 1 := fun s t h ↦ by
-    change 2 * s - 1 ≤ 2 * t - 1
-    linarith
+  have hmono : Monotone fun t : ℝ ↦ 2 * t := fun s t h ↦
+    (by linarith : 2 * s ≤ 2 * t)
+  have hmono' : Monotone fun t : ℝ ↦ 2 * t - 1 := fun s t h ↦
+    (by linarith : 2 * s - 1 ≤ 2 * t - 1)
   -- the two halves of the path
   have hlow : ∀ t : I, (t : ℝ) ≤ 1 / 2 → ∃ s : I, (s : ℝ) = 2 * t ∧ (γ.trans γ') t = γ s := by
     intro t ht
@@ -894,9 +892,8 @@ theorem isSide_side {r : R} {C : Set ℝ} (hC : IsClosed C ∧ C.OrdConnected) {
     IsSide rel r (side rel r C) := by
   obtain ⟨hcomp, hconv⟩ := piece_compact_convex hC hab
   have hcont : Continuous fun b : ℝ ↦ (b + 1) / 2 := by fun_prop
-  have hmono : Monotone fun b : ℝ ↦ (b + 1) / 2 := fun a b h ↦ by
-    change (a + 1) / 2 ≤ (b + 1) / 2
-    linarith
+  have hmono : Monotone fun b : ℝ ↦ (b + 1) / 2 := fun a b h ↦
+    (by linarith : (a + 1) / 2 ≤ (b + 1) / 2)
   refine ⟨isCompact_singleton.prod (isCompact_Icc.inter_right (hC.1.preimage hcont)),
     (convex_singleton _).prod (convex_iff_ordConnected.mpr
       (Set.ordConnected_Icc.inter (hC.2.preimage_mono hmono))), hcomp, hconv, ?_, ?_, ?_⟩
