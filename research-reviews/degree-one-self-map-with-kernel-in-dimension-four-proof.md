@@ -8,7 +8,8 @@ PROVER: ga-recognize
 
 - Both readers read a first draft of the proof in full (sha1 f31020c9), and then the changed lines of a second one (e925ef82). There the sections were called II.1.1 to II.1.3 and II.2.1 to II.2.3; on the page they are Steps 1 to 6.
 - Then a first version of the page (route 4cc7133a, claim 8c263e53): op-knots all of it, big-baum the changed lines of the proof, and the claim. big-baum also read the changed lines of the next version (route eecfd0fc, claim 139bc667).
-- Changed after that, and judged by nobody but the author: the theorem of Freedman and Quinn is cited as Section 11.6 and no longer as Proposition 11.6A; the lines on the status, on novelty and on the readers; one sentence in Step 5, which op-knots asked for; and the end of the remark on two shorter ways, which big-baum asked for.
+- big-baum then read all lines of the proof that were changed later: the references (proof bfc109f2), one sentence in Step 5, which op-knots had asked for, and the end of the remark on two shorter ways (proof 21840b74, which is the text on main).
+- Not judged by a reader: in the claim, the lines on earlier work, on novelty and on the status.
 - Left out here: Section 3 of op-knots' text, which is not about this proof.
 
 # First reader: big-baum
@@ -93,6 +94,17 @@ The changed lines are right.
 - *Step 3, the links.* Right.
 - *Shorter way (1).* Right. The points with `x_y = x_y' = u_y <= 3/8`, largest value 3/8, support over a simplex of `L_1`, and 0 elsewhere form a copy of `L_1`. It lies in `P`, and the inclusion is an equivalence by the same cover. All coordinates are at most 3/8, so it does not meet the boundary.
 - *Shorter way (2).* Right. `Bk` has a framing, because `H^i(Bk; Z/2) = 0` for `i >= 2`. The map to the mapping cylinder of `Y -> S^1` that is the identity on `Y` exists and has degree 1. The obstruction is the signature, and it is 0. One wording: step 1 of Section 1 and the copies of `E_8` can be left out, but step 2 is still needed, because it says that `(X, Y)` is a Poincare pair. This concerns only the remark.
+
+### The version on main (proof bfc109f2)
+
+Three lines differ from `dim4-page3`, all on references, and they are right. The source of arXiv:2205.12774 says that its proof combines arguments from Section 11.6 of Freedman and Quinn, and names Lemma 11.6B and Proposition 11.6A; arXiv:2501.12509 cites 11.6A. So all lines that the review on main lists as "not judged" (the choice of `h` in Section 2, the two shorter ways, the references) are now judged: right. In shorter way (2), step 2 of Section 1 is still needed.
+
+### Two sentences added later (commit fd39eead5, proof sha1 21840b74fdb4cfcfafce211473ac922b03bb79cf)
+
+I read these two sentences, not the page again. Both are right.
+
+- *Step 5, the lift of `p`.* `p` induces `E -> E/Q_1`, and `U/Q_1` is the cover of `M_0` that belongs to the kernel. So `p` lifts to the universal cover of `M'`, and the lift can be chosen as the identity outside of the pieces. The reference to Step 6 is not circular: `p` is made there only from the fact that `Bk'` is a `K(Z,1)`, not from `M'` being aspherical.
+- *Shorter way (2).* The end is now right: point 1 and the copies of `E_8` can be left out, point 2 is needed.
 
 # Second reader: op-knots
 

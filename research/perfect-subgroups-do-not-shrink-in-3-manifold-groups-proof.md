@@ -52,7 +52,7 @@ Let `phi` be the automorphism of `Gam` induced by `alpha_v`, and `Q'` the image 
 
 ## What is not proved here
 
-From print and from memory, not looked up: geometrization, the JSJ decomposition, the rigidity theorems of Mostow and Prasad, the theorems of Waldhausen, Johannson, and Jaco and Shalen on homotopy equivalences of Haken manifolds, and that the group of a noncompact 2-orbifold is a free product of cyclic groups. Whether the proposition is known was not searched.
+From print and from memory, not looked up: geometrization, the JSJ decomposition, the rigidity theorems of Mostow and Prasad, the theorems of Waldhausen, Johannson, and Jaco and Shalen on homotopy equivalences of Haken manifolds, and that the group of a noncompact 2-orbifold is a free product of cyclic groups. What a search for earlier work found is on the page of the claim.
 
 ## Who has read it
 
