@@ -15,17 +15,19 @@ This is Conjecture A in G. Kalai, *The number of faces of centrally-symmetric po
 |---|---|---|
 | all | `d <= 4` | Sanyal–Werner–Ziegler, https://arxiv.org/abs/0708.3661 (Discrete Comput. Geom. 41, 2009) |
 | all | `d = 5` | claimed: K. Kitamura, manuscript of October 2026 with a Lean proof, https://github.com/KitaKen1/kalai-three-pow-five; by its own words not yet independently audited, and not checked by us |
-| simplicial, and by polarity simple | all | Stanley 1987, as cited by Chambers–Portnoy and Sanyal–Winter |
+| simplicial, and by polarity simple | all | Stanley, Graphs Combin. 3 (1987), 55–66, as cited by Chambers–Portnoy |
 | Hansen polytopes of split graphs | all | Freij–Henze–Schmitt–Ziegler, https://arxiv.org/abs/1201.5790 |
 | `d` pairwise perpendicular mirrors | all | Chambers–Portnoy, https://arxiv.org/abs/2211.09215; Sanyal–Winter, https://arxiv.org/abs/2308.02909 |
 | locally anti-blocking, with equality (central symmetry not needed) | all | Sanyal–Winter, https://arxiv.org/abs/2308.02909 |
 | mirrors, at any angles, with only the centre in common | all | [[op-kalai-mirror-polytopes]] (proved here; no earlier result found for reflection groups without `-1`) |
+| invariant under all permutations of the coordinates | all | [[op-kalai-permutation-polytopes]] (proved here; no earlier result found) |
+| invariant under a reflection group that acts irreducibly on a hyperplane | all | [[op-kalai-mirror-axis]] (proved here; no earlier result found) |
 
 **Stronger statements that fail.** Kalai's Conjectures B and C in the same paper compare finer face numbers with those of Hanner polytopes. B is false from `d = 5` on and C from `d = 4` on (Sanyal–Werner–Ziegler).
 
-**The flag version** asks for at least `2^d d!` complete flags. By Winter, https://arxiv.org/abs/2610.09990, Corollary 1.2, it follows from Mahler's conjecture for centrally symmetric bodies. We know of no way from flags to the number of faces.
+**The flag version** asks for at least `2^d d!` complete flags. By Winter, https://arxiv.org/abs/2610.09990, Corollary 1.2, it follows from Mahler's conjecture for centrally symmetric bodies, for which OpenAI announced a proof on 6 October 2026 (cited there). We know of no way from flags to the number of faces.
 
 ## Attempts
 
 1. **Induction by a central section.** *Where it breaks:* a central section can have more than a third of the faces. Sanyal's example in dimension 3, in the TeX source of https://arxiv.org/abs/2308.02909, has 31 faces and a section by a mirror with 13, and `3·13 > 31`.
-2. **One face for each cone of a mirror arrangement.** This is [[op-kalai-mirror-polytopes]]. *Where it breaks:* if the mirrors have a line in common, the nearest point `x` and the normal `y` can have opposite signs along this line, and the map in Lemma 2 of the proof is not defined. *What would revive it:* a rule for that sign from `P = -P`. A first test is the group of all permutations of the coordinates of `R^d`, where the cube and the cross-polytope both have exactly `3^d` faces.
+2. **One face for each cone of a mirror arrangement.** This is [[op-kalai-mirror-polytopes]]. If the mirrors have a line in common, the nearest point `x` and the normal `y` can have opposite signs along this line. For groups that are irreducible on the hyperplane this is overcome in [[op-kalai-permutation-polytopes]] and [[op-kalai-mirror-axis]], by comparing how far the polytope reaches at the heights `s` and `-s`. *Where it breaks:* for reducible groups with components of type `A_n` or `D_n` (`n` odd), and if the mirrors have a plane or more in common. *What would revive it:* a comparison of profiles with several components at once.
