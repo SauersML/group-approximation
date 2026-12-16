@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" font-family="sans-serif" font-size="14" fill="#333">
+<rect width="780" height="330" fill="#fff"/>
+<text x="30" y="30" font-size="16" fill="#222">In a surface</text>
+<text x="420" y="30" font-size="16" fill="#222">In a graph</text>
+
+<!-- left: strings from the boundary line to three things; two of them twisted once around each other -->
+<rect x="30" y="60" width="320" height="180" fill="#f2f5f8"/>
+<g fill="none" stroke-width="3">
+<path d="M180,132 C180,168 80,168 80,204" stroke="#1f5fa8"/>
+<path d="M180,60 C180,96 80,96 80,132" stroke="#c2571a"/>
+<path d="M80,60 C80,96 180,96 180,132" stroke="#f2f5f8" stroke-width="11"/>
+<path d="M80,60 C80,96 180,96 180,132" stroke="#1f5fa8"/>
+<path d="M80,132 C80,168 180,168 180,204" stroke="#f2f5f8" stroke-width="11"/>
+<path d="M80,132 C80,168 180,168 180,204" stroke="#c2571a"/>
+<path d="M280,60 V204" stroke="#777"/>
+</g>
+<path d="M30,60 H350" stroke="#555" stroke-width="3" fill="none"/>
+<circle cx="80" cy="212" r="9" fill="#fff" stroke="#1f5fa8" stroke-width="3"/>
+<circle cx="180" cy="212" r="9" fill="#fff" stroke="#c2571a" stroke-width="3"/>
+<circle cx="280" cy="212" r="9" fill="#fff" stroke="#777" stroke-width="3"/>
+<circle cx="318" cy="150" r="2.5"/><circle cx="328" cy="150" r="2.5"/><circle cx="338" cy="150" r="2.5"/>
+<text x="30" y="270">Two holes change places twice.</text>
+<text x="30" y="290">The strings cannot cross each other,</text>
+<text x="30" y="310">so a twist is left.</text>
+
+<!-- right: a line with loops; two of them pass through each other -->
+<path d="M420,100 H725" stroke="#555" stroke-width="3" fill="none"/>
+<circle cx="735" cy="100" r="2.5"/><circle cx="745" cy="100" r="2.5"/><circle cx="755" cy="100" r="2.5"/>
+<g fill="none" stroke-width="3">
+<path d="M450,100 C400,205 500,205 450,100" stroke="#777"/>
+<path d="M530,100 C480,205 580,205 530,100" stroke="#1f5fa8"/>
+<path d="M610,100 C560,205 660,205 610,100" stroke="#c2571a"/>
+<path d="M690,100 C640,205 740,205 690,100" stroke="#777"/>
+</g>
+<g fill="none" stroke-width="2" stroke-dasharray="5 4">
+<path d="M562,100 C512,205 612,205 562,100" stroke="#1f5fa8"/>
+<path d="M578,100 C528,205 628,205 578,100" stroke="#c2571a"/>
+</g>
+<path d="M532,86 C545,62 595,62 606,82" fill="none" stroke="#1f5fa8" stroke-width="2"/>
+<path d="M610,88 L599,82 L610,76 Z" fill="#1f5fa8"/>
+<path d="M608,196 C595,222 545,222 534,202" fill="none" stroke="#c2571a" stroke-width="2"/>
+<path d="M530,196 L541,202 L530,208 Z" fill="#c2571a"/>
+<text x="420" y="270">Two loops change places twice.</text>
+<text x="420" y="290">They pass through each other,</text>
+<text x="420" y="310">and everything is as before.</text>
+</svg>
