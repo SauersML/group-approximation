@@ -3,7 +3,10 @@ rg: 2
 id: finite-simple-rr0-algebras-have-stable-rank-one
 kind: claim
 title: Every finite simple unital C*-algebra of real rank zero has stable rank one
+refuted_by: [stw29-rr0-mixed-simple-algebra-exists]
 ---
+
+**REFUTED (2026-12-16)** by `stw29-rr0-mixed-simple-algebra-exists`: by `stw29-counterexample-level-two-fingerprint`(b) a finite corner of that algebra has infinite stable rank. This is given the preprint arXiv 2612.22470. This rests on a preprint that was two days old when we wrote this. We read the statement, not the proof. The corner is not exact; the question for nuclear algebras stays open. What follows was written before we knew this.
 
 Let `C` be a unital simple C\*-algebra of real rank zero with finite unit.  Must
 `tsr(C) = 1`?

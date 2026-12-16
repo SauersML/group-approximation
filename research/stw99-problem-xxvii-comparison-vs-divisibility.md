@@ -10,9 +10,12 @@ artifacts:
   - research/artifacts/stw27-soft-divider-hinge-audit-2026-08-30.md
   - research/artifacts/stw27-dimension-drop-high-rank-audit-2026-08-30.md
   - research/artifacts/stw27-real-rank-zero-divisibility-audit-2026-08-30.md
+refuted_by: [almost-divisible-nuclear-algebra-that-is-not-pure]
 ---
 
-**Note, 2026-12-16.** Part (1) has the answer yes for all exact algebras, in particular for nuclear ones: a simple exact non-elementary C*-algebra with strict comparison has an almost divisible and almost unperforated Cuntz semigroup, so it is pure, by OpenAI, [*Cuntz comparison and Jiang–Su absorption*](https://github.com/openai/math/tree/main/preprints/Cuntz-comparison-and-Jiang-Su-absorption-September-23-2026), 23 September 2026, Theorem 5.1 and Corollary 5.2. Nuclear ones are even `Z`-stable (`toms-winter-via-openai`). Two things stay open: part (1) for algebras that are not exact, and part (2), whether almost divisibility implies pureness. **What this changes for us:** the remarks below on an "open class" for part (1), and on what a counterexample to it needs, are void for exact algebras. What follows was written before we knew this.
+**Part (2) has the answer no (2026-12-16)** by `almost-divisible-nuclear-algebra-that-is-not-pure`, given Q. An, G. Gong and Z. Liu, [*On simple C\*-algebras of real rank zero*](https://arxiv.org/abs/2612.22470), arXiv 2612.22470, 14 December 2026, Theorem A and Corollary 4.4. This rests on a preprint that was two days old when we wrote this. We read the statement, not the proof. So the statement in the title is false. For part (1) see the next note.
+
+**Note, 2026-12-16.** Part (1) has the answer yes for all exact algebras, in particular for nuclear ones: a simple exact non-elementary C*-algebra with strict comparison has an almost divisible and almost unperforated Cuntz semigroup, so it is pure, by OpenAI, [*Cuntz comparison and Jiang–Su absorption*](https://github.com/openai/math/tree/main/preprints/Cuntz-comparison-and-Jiang-Su-absorption-September-23-2026), 23 September 2026, Theorem 5.1 and Corollary 5.2. Nuclear ones are even `Z`-stable (`toms-winter-via-openai`). Part (1) stays open for algebras that are not exact. **What this changes for us:** the remarks below on an "open class" for part (1), and on what a counterexample to it needs, are void for exact algebras. What follows was written before we knew this.
 
 **Problem XXVII of Schafhauser--Tikuisis--White, arXiv:2506.10902**, two
 parts, for `A` unital simple separable (nuclear) non-elementary: (1)

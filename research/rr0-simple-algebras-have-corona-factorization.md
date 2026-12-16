@@ -6,7 +6,10 @@ title: Every separable simple real rank zero C*-algebra has the corona factoriza
 distinct_from:
   stw99-problem-xxix-rr0-dichotomy: that asks only for the stably-finite/purely-infinite dichotomy; this asks for the corona factorization property, which implies the dichotomy by Ortega-Perera-Rordam Corollary 5.16 and is strictly stronger a priori.
   stw99-problem-lx-rr0-weak-cancellation: that asks for weak cancellation (separativity) of real rank zero algebras; this asks for a comparability property of V(A) of a different shape (monoid CFP), with no cancellation content.
+refuted_by: [stw29-rr0-mixed-simple-algebra-exists]
 ---
+
+**REFUTED (2026-12-16)** by `stw29-rr0-mixed-simple-algebra-exists`: with the corona factorization property the algebra would be stably finite or purely infinite, by `opr-cfp-rr0-dichotomy`. This is given the preprint arXiv 2612.22470. This rests on a preprint that was two days old when we wrote this. We read the statement, not the proof. What follows was written before we knew this.
 
 Let `A` be a separable simple C\*-algebra of real rank zero.  Does `A` have the
 Corona Factorization Property, i.e. is every full projection in

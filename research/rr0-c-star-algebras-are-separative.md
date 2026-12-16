@@ -9,7 +9,10 @@ distinct_from:
   stw29-separative-projection-monoid-dichotomy: that derives the dichotomy for simple algebras from separativity of V(A); this asks whether real rank zero forces separativity.
 artifacts:
   - research/artifacts/rr0-separativity-prime-reduction-2026-09-16.md
+refuted_by: [stw29-rr0-mixed-simple-algebra-exists]
 ---
+
+**REFUTED (2026-12-16)** by `stw29-rr0-mixed-simple-algebra-exists`: by `stw29-counterexample-level-two-fingerprint`(c) a finite corner of that algebra is not separative. This is given the preprint arXiv 2612.22470. This rests on a preprint that was two days old when we wrote this. We read the statement, not the proof. See also `a-simple-exchange-ring-is-not-separative`. What follows was written before we knew this.
 
 Let `A` be a C\*-algebra of real rank zero.  For projections `p, q` in
 `M_inf(A)`, must `p direct_sum p ~ p direct_sum q ~ q direct_sum q` imply

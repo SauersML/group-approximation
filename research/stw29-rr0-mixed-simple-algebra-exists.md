@@ -9,13 +9,16 @@ refuted_by:
   - stw99-problem-xxix-rr0-dichotomy
 ---
 
+**ESTABLISHED (2026-12-16)** by `mixed-real-rank-zero-algebra-via-an-gong-liu`, given the preprint arXiv 2612.22470 (An, Gong and Liu, Theorem B). This rests on a preprint that was two days old when we wrote this. We read the statement, not the proof. The algebra is not exact. Whether a nuclear one exists is open. What follows was written before we knew this.
+
 There is a simple C\*-algebra of real rank zero containing a nonzero finite
 projection and an infinite projection.  By
 `stw29-counterexample-level-two-fingerprint` this is equivalent to: some
 unital simple real-rank-zero `C` is finite while `M_2(C)` is infinite.
 
 Any such algebra would simultaneously give negative answers to:
-* STW XXX (it cannot be `Z`-stable, by Kirchberg's dichotomy);
+* STW XXX, if it is nuclear (it cannot be `Z`-stable, by
+  Kirchberg's dichotomy);
 * LX(1) and the Ara--Goodearl--O'Meara--Pardo separativity problem for exchange
   rings (its `V` is not separative);
 * the corona factorization property for real rank zero algebras

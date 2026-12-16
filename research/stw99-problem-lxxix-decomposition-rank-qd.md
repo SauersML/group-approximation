@@ -10,6 +10,8 @@ artifacts:
   - research/artifacts/stw79-rational-index-criterion-2026-09-05.md
 ---
 
+**Note, 2026-12-16.** The simple case is known without the UCT: every unital separable simple finite nuclear C\*-algebra of finite nuclear dimension has finite decomposition rank, by Huaxin Lin, [*C\*-algebras of Essentially Tracially Rank One*](https://arxiv.org/abs/2610.14711), arXiv 2610.14711, 10 October 2026, Corollary 1.4. The list already had this under the condition that all traces are quasidiagonal; the paper shows that they always are. So in the unital simple case finiteness is the condition. The question with ideals stays open. What follows was written before we knew this.
+
 **Problem LXXIX of Schafhauser--Tikuisis--White, arXiv:2506.10902.**
 For nowhere scattered `A` with finitely many ideals and finite nuclear
 dimension, characterise finite decomposition rank in terms of

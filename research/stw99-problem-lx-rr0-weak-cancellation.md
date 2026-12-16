@@ -6,7 +6,10 @@ title: Real rank zero algebras have weak cancellation and are K1-surjective (STW
 root: true
 artifacts:
   - research/artifacts/stw99-k1-kk-cluster-2026-08-30.md
+refuted_by: [stw29-rr0-mixed-simple-algebra-exists]
 ---
+
+**REFUTED (2026-12-16) in its first part** by `stw29-rr0-mixed-simple-algebra-exists`, given Q. An, G. Gong and Z. Liu, [*On simple C\*-algebras of real rank zero*](https://arxiv.org/abs/2612.22470), arXiv 2612.22470, 14 December 2026, Corollary 6.4. This rests on a preprint that was two days old when we wrote this. We read the statement, not the proof. A simple unital C\*-algebra of real rank zero can fail weak cancellation. **Open:** the second part, whether all C\*-algebras of real rank zero are `K_1`-surjective. The proof through separativity is no longer possible, see `rr0-c-star-algebras-are-separative`. What follows was written before we knew this.
 
 **Problem LX of Schafhauser--Tikuisis--White, arXiv:2506.10902**, two
 parts: (1) do real rank zero C\*-algebras have weak cancellation

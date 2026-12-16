@@ -6,7 +6,10 @@ title: Every unital prime C*-algebra of real rank zero is separative
 distinct_from:
   rr0-c-star-algebras-are-separative: that asks separativity of every real rank zero algebra; this is the prime unital case, which with Zhang's conjecture is equivalent to it.
   finite-simple-rr0-algebras-have-weak-cancellation: that is the finite simple case, equivalent to stable rank one; this allows prime non-simple algebras and infinite units.
+refuted_by: [stw29-rr0-mixed-simple-algebra-exists]
 ---
+
+**REFUTED (2026-12-16)** by `stw29-rr0-mixed-simple-algebra-exists`: by `stw29-counterexample-level-two-fingerprint`(c) a finite corner of that algebra is simple, hence prime, and not separative. This is given the preprint arXiv 2612.22470. This rests on a preprint that was two days old when we wrote this. We read the statement, not the proof. What follows was written before we knew this.
 
 Let `B` be a unital C\*-algebra of real rank zero which is prime: any two
 nonzero closed two-sided ideals have nonzero intersection.  For projections

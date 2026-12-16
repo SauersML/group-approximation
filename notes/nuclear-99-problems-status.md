@@ -4,7 +4,8 @@ In June 2025 C. Schafhauser, A. Tikuisis and S. White wrote a list of 99 problem
 ([arXiv 2506.10902](https://arxiv.org/abs/2506.10902); second version of May 2026). Since then many of them have been settled. This page
 says for each problem what we know on 16 December 2026.
 
-**In numbers.** 32 problems are settled, 31 are settled in part, and for 36 we found no answer.
+**In numbers.** 34 problems are settled, 33 are settled in part, and for 32 we found no answer. The rows XXVII(2), XXIX, XXX, LX(1) and LXXVIII rest on a
+preprint of 14 December 2026.
 
 **How to read the table.** The second column is a statement, not a question. "Yes" means that the statement is true, "no" that it is
 false. The name in code type is our page with the exact words and with our own attempts. For the problems that we call open we searched
@@ -44,10 +45,10 @@ that is missing here, please tell us.
 | XXIV | All ranks almost occur in every unital simple non-elementary ASH algebra. `stw99-problem-xxiv-ash-ranks-almost-occur` | yes | Thiel, [2610.06761](https://arxiv.org/abs/2610.06761) |
 | XXV | Simple nuclear unique-trace algebras of stable rank one are Z-stable. `stw99-problem-xxv-unique-trace-sr1-z-stable` | open |  |
 | XXVI | Cuntz semigroup Z-absorption forces Z-stability for simple nuclear algebras. `stw99-problem-xxvi-cu-regularity-z-stability` | yes | OpenAI, [Cuntz comparison and Jiang–Su absorption](https://github.com/openai/math/tree/main/preprints/Cuntz-comparison-and-Jiang-Su-absorption-September-23-2026) |
-| XXVII | Strict comparison implies pure, and almost divisibility implies pure. `stw99-problem-xxvii-comparison-vs-divisibility` | in part | first part yes for exact algebras: OpenAI, [Cuntz comparison and Jiang–Su absorption](https://github.com/openai/math/tree/main/preprints/Cuntz-comparison-and-Jiang-Su-absorption-September-23-2026) |
+| XXVII | Strict comparison implies pure, and almost divisibility implies pure. `stw99-problem-xxvii-comparison-vs-divisibility` | in part | first part yes for exact algebras: OpenAI, [Cuntz comparison and Jiang–Su absorption](https://github.com/openai/math/tree/main/preprints/Cuntz-comparison-and-Jiang-Su-absorption-September-23-2026); second part no: `almost-divisible-nuclear-algebra-that-is-not-pure`, from An, Gong and Liu, [2612.22470](https://arxiv.org/abs/2612.22470) |
 | XXVIII | Winter's tracial divisibility property forces uniform property Gamma. `stw99-problem-xxviii-tracial-divisibility-gamma` | yes | Fu, [2605.21655](https://arxiv.org/abs/2605.21655), together with OpenAI's answer to XXI |
-| XXIX | Simple real rank zero C\*-algebras are stably finite or purely infinite. `stw99-problem-xxix-rr0-dichotomy` | open |  |
-| XXX | Simple nuclear real rank zero algebras are Z-stable. `stw99-problem-xxx-rr0-z-stable` | in part | in the unital stably finite case only strict comparison is left (see the page) |
+| XXIX | Simple real rank zero C\*-algebras are stably finite or purely infinite. `stw99-problem-xxix-rr0-dichotomy` | in part | no without nuclearity: An, Gong and Liu, [2612.22470](https://arxiv.org/abs/2612.22470), Theorem B; the nuclear case is open |
+| XXX | Simple nuclear real rank zero algebras are Z-stable. `stw99-problem-xxx-rr0-z-stable` | no | An, Gong and Liu, [2612.22470](https://arxiv.org/abs/2612.22470), Theorem A |
 | XXXI | Algebraic Cuntz semigroups detect real rank zero in simple stably finite algebras. `stw99-problem-xxxi-cu-algebraic-rr0` | open |  |
 | XXXII | Free minimal actions give Z-stable crossed products, amenable and nonamenable halves. `stw99-problem-xxxii-z-stable-crossed-products` | in part | first part yes: Glasner and Liu, [2609.23702](https://arxiv.org/abs/2609.23702) |
 | XXXIII | All free minimal amenable actions have dynamical comparison. `stw99-problem-xxxiii-dynamical-comparison` | in part | Glasner and Liu, [2609.23702](https://arxiv.org/abs/2609.23702) |
@@ -77,7 +78,7 @@ that is missing here, please tell us.
 | LVII | KK plus trace data classifies Z-stable nuclear algebras without the UCT. `stw99-problem-lvii-kk-trace-classification` | open |  |
 | LVIII | Pure C\*-algebras are K1-bijective and K-stable. `stw99-problem-lviii-pure-k1-bijective` | in part | unital simple algebras whose quasitraces are traces: [2610.09390](https://arxiv.org/abs/2610.09390) |
 | LIX | Unital simple C\*-algebras are K1-injective. `stw99-problem-lix-simple-k1-injective` | no | this project (see the page) and Toms, [2609.09535](https://arxiv.org/abs/2609.09535) |
-| LX | Real rank zero algebras have weak cancellation and are K1-surjective. `stw99-problem-lx-rr0-weak-cancellation` | open |  |
+| LX | Real rank zero algebras have weak cancellation and are K1-surjective. `stw99-problem-lx-rr0-weak-cancellation` | in part | weak cancellation: no, An, Gong and Liu, [2612.22470](https://arxiv.org/abs/2612.22470), Corollary 6.4; `K_1`-surjectivity is open |
 | LXI | Properly infinite unital C\*-algebras are K1-injective. `stw99-problem-lxi-properly-infinite-k1-injective` | no | Ravnanger, Rørdam and Toyota, [2612.11305](https://arxiv.org/abs/2612.11305) |
 | LXII | Vanishing KK class gives strong asymptotic unitary equivalence for absorbing representations. `stw99-problem-lxii-kk-uniqueness` | yes | Szabó, [2601.23029](https://arxiv.org/abs/2601.23029) |
 | LXIII | Any two unital embeddings of the Jiang–Su algebra into a unital C-star algebra are approximately unitarily equivalent. `stw99-problem-lxiii-z-embedding-uniqueness` | no | Pagliero, [2610.02174](https://arxiv.org/abs/2610.02174) |
@@ -95,8 +96,8 @@ that is missing here, please tell us.
 | LXXV | The nonsimple Toms-Winter equivalences for nowhere scattered nuclear algebras. `stw99-problem-lxxv-nonsimple-toms-winter` | yes | OpenAI, [Nuclear dimension and Jiang–Su stability without elementary subquotients](https://github.com/openai/math/tree/main/preprints/Nuclear-dimension-and-Jiang-Su-stability-without-elementary-subquotients-September-23-2026) |
 | LXXVI | Every pure C\*-algebra is Cuntz semigroup regular. `stw99-problem-lxxvi-pure-implies-cu-regular` | in part | simple nuclear algebras: [2610.09390](https://arxiv.org/abs/2610.09390) |
 | LXXVII | Finite nuclear dimension and properly infinite image force O-infinity-stability. `stw99-problem-lxxvii-proper-image-map-oinfty-stable` | in part | identity maps: OpenAI, [Weak pure infiniteness and O-infinity absorption](https://github.com/openai/math/tree/main/preprints/Weak-pure-infiniteness-and-O-infinity-absorption-September-25-2026) |
-| LXXVIII | Every unital map from a simple nuclear Z-stable algebra to a quasitraceless target is O-infinity-stable. `stw99-problem-lxxviii-zstable-map-to-quasitraceless-target` | open |  |
-| LXXIX | Characterise finite decomposition rank by quasidiagonality conditions for nowhere scattered algebras. `stw99-problem-lxxix-decomposition-rank-qd` | open |  |
+| LXXVIII | Every unital map from a simple nuclear Z-stable algebra to a quasitraceless target is O-infinity-stable. `stw99-problem-lxxviii-zstable-map-to-quasitraceless-target` | no | Gabe's remark in the list together with An, Gong and Liu, [2612.22470](https://arxiv.org/abs/2612.22470); `stw78-finite-target-containing-jiang-su` |
+| LXXIX | Characterise finite decomposition rank by quasidiagonality conditions for nowhere scattered algebras. `stw99-problem-lxxix-decomposition-rank-qd` | in part | unital simple algebras: Lin, [2610.14711](https://arxiv.org/abs/2610.14711) |
 | LXXX | Character-free central sequence algebras force Z-stability. `stw99-problem-lxxx-central-sequence-characters` | yes | OpenAI, [The Kirchberg–Rørdam character criterion](https://github.com/openai/math/tree/main/preprints/The-Kirchberg-Rordam-character-criterion-September-25-2026) |
 | LXXXI | One-dimensional commutative hereditary shadows force nuclear dimension zero, one, or infinity. `stw99-problem-lxxxi-commutative-hereditary-dimension` | in part | no elementary subquotients: OpenAI, [Nuclear dimension and Jiang–Su stability without elementary subquotients](https://github.com/openai/math/tree/main/preprints/Nuclear-dimension-and-Jiang-Su-stability-without-elementary-subquotients-September-23-2026) |
 | LXXXII | Nuclear dimension should be the maximum across an extension. `stw99-problem-lxxxii-nuclear-dimension-extensions` | in part | no elementary subquotients: OpenAI, [Nuclear dimension and Jiang–Su stability without elementary subquotients](https://github.com/openai/math/tree/main/preprints/Nuclear-dimension-and-Jiang-Su-stability-without-elementary-subquotients-September-23-2026); bounds: [2611.03082](https://arxiv.org/abs/2611.03082) |
@@ -120,6 +121,6 @@ that is missing here, please tell us.
 | XCVIII | Distinguish or identify finite reduced free powers of Jiang-Su and the interval. `stw99-problem-xcviii-free-isomorphism` | yes, all isomorphic | Shlyakhtenko, [2610.19590](https://arxiv.org/abs/2610.19590) |
 | XCIX | Z-stability is uniformly open for the Kadison–Kastler metric. `stw99-problem-xcix-z-stability-kadison-kastler` | open |  |
 
-**Combinations.** Three answers or partial answers come from putting two papers together, and we have not seen them written down:
-XXVIII (Fu, and OpenAI's answer to XXI), the case of real rank zero in XXX (for unital stably finite algebras uniform property Γ is
-automatic, so only strict comparison is left), and the nuclear stably finite case of XCII. The proofs are a few lines, on the pages named in the table.
+**Combinations.** Some answers or partial answers come from putting two papers together, and we have not seen them written down:
+XXVIII (Fu, and OpenAI's answer to XXI), the second part of XXVII,
+uniform property Γ for unital stably finite algebras of real rank zero (see XXX), and the nuclear stably finite case of XCII. The proofs are a few lines, on the pages named in the table.

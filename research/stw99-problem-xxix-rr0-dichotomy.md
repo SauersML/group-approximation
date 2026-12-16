@@ -13,6 +13,8 @@ refuted_by:
   - stw29-rr0-mixed-simple-algebra-exists
 ---
 
+**REFUTED (2026-12-16) as stated here, without nuclearity,** by `stw29-rr0-mixed-simple-algebra-exists`, given Q. An, G. Gong and Z. Liu, [*On simple C\*-algebras of real rank zero*](https://arxiv.org/abs/2612.22470), arXiv 2612.22470, 14 December 2026, Theorem B. This rests on a preprint that was two days old when we wrote this. We read the statement, not the proof. **Open:** the problem for nuclear algebras. The counterexample is not exact. What follows was written before we knew this.
+
 **Problem XXIX of Schafhauser--Tikuisis--White, arXiv:2506.10902**
 (Rordam, Acta 2003, Question 7.6, contrapositive form).  Is every
 simple (nuclear) C\*-algebra with real rank zero either stably finite

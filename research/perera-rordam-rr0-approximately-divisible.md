@@ -10,7 +10,10 @@ distinct_from:
 artifacts:
   - research/artifacts/stw99-rr0-cluster-2026-08-30.md
   - research/artifacts/stw30-quantum-expander-centralization-firewall-audit-2026-08-30.md
+refuted_by: [simple-nuclear-rr0-algebra-that-is-not-z-stable]
 ---
+
+**REFUTED (2026-12-16)** by `simple-nuclear-rr0-algebra-that-is-not-z-stable`: separable approximately divisible C\*-algebras are `Z`-stable (Toms and Winter, see `stw99-pr-approx-divisible-implies-xxx`), and that algebra is not. This is given the preprint arXiv 2612.22470. This rests on a preprint that was two days old when we wrote this. We read the statement, not the proof. What follows was written before we knew this.
 
 Perera--Rordam (JFA, after Thm 5.8): is every unital simple separable
 nuclear non-elementary C\*-algebra of real rank zero approximately

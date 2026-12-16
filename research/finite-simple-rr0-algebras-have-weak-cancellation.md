@@ -5,7 +5,14 @@ kind: claim
 title: Every finite simple unital C*-algebra of real rank zero has weak cancellation
 distinct_from:
   stw99-problem-lx-rr0-weak-cancellation: that asks for weak cancellation of ALL real rank zero algebras (plus K1-surjectivity); this is its restriction to finite simple unital algebras, which is exactly the range where it decides Rordam's dichotomy.
+refuted_by: [stw29-rr0-mixed-simple-algebra-exists]
 ---
+
+**REFUTED (2026-12-16)** by `stw29-rr0-mixed-simple-algebra-exists`: by `stw29-counterexample-level-two-fingerprint`(c) a finite corner of that algebra fails weak cancellation, for projections in a matrix algebra over it. This is given the preprint arXiv 2612.22470. This rests on a preprint that was two days old when we wrote this. We read the statement, not the proof.
+
+**Two projections in the corner `C` itself.** Let `u = [1_C]`. It is finite, and `2u` is properly infinite. The infinite classes in `V(C)` form a group; let `e` be its zero and `g = u + e`. Then `g` is infinite and `u + u = u + g`. By Riesz refinement `u = a + b = c + d`, `u = a + c` and `g = b + d`. If `b = c`, then `g = c + d = u` is finite. If `b = 0`, then `g = d ≤ u` is finite. If `c = 0`, then `u = a = u + b` with `b` not zero, so `u` is infinite. All three are impossible. So `b` and `c` are different non-zero classes of projections in `C`, and `a + b = a + c`. (The argument is due to the reader of this page.)
+
+What follows was written before we knew this.
 
 Let `C` be a unital simple C\*-algebra of real rank zero whose unit is finite.
 Does `C` have weak cancellation, i.e. do `p direct_sum r ~ q direct_sum r`
