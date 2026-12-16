@@ -93,3 +93,15 @@ If `s^4 != 1`, the eigenvalues `s^-2` and `s^2` are different. So `W_1(g)`, whic
 **Remarks.** The same proof shows that a simple group `S` lies in some `K_n` if there are bounds for two things: how many conjugates of `g` and `g^-1` one needs to write every element (for every `g != 1`), and how many conjugates of `g` have together a trivial centralizer. (If the signs in the products are in another order, use `k = g^x g^-1 != 1` in place of `g`. It lies in `W_1(g)`, which is closed under conjugation and inverses and contains 1.)
 
 Condition (c) cannot be left out. The reader of this proof found a simple group `S` with (a) and (b) for `n = 2`, in which every finite set commutes with a nontrivial element, and two normal subgroups `A`, `B` of a group `AB` that satisfy (a) and (b) for `n = 2`, while `AB` does not satisfy (b) for any `n`: `A` consists of the sequences in `S` that are constant from some place on, and `B` of sequences that move away and in the end commute with every given element. The details are in the review.
+
+## 7. A shorter way through Section 5
+
+The proof in Lean (`GroupApproximation/Kourovka639/`, for `n = 2`) goes through Section 5 without (2.4) and without (5.4). There are two changes.
+
+*One factor after the other.* In (5.3) and in Section 4 one need not form the product `E` of all `<d_i^D>`. One splits off the group for `d_1`, then the group for the next commutator, and so on. As in (5.2), the elements that commute already still commute after the next step.
+
+*In place of (5.4) and (5.5).* Let `g = ab` with `a in A`, `b in B`, and `F = <a^A>`. By (5.3), `G = F x C_G(F)`. Write `b = b_1 b_2` with `b_1 in F` and `b_2 in C_G(F)`. Then `b_1 in A`. We show `b_1 in B`. Let `x in G`, `x = uv` with `u in F`, `v in C_G(F)`. Then `[x,b_1] = [u,b_1] = [u,b]`, and this lies in `B`. By (a) in `A`, `b_1` is a product of elements `b_1^x (b_1^-1)^y = [x,b_1] [y,b_1]^-1`. So `b_1 in B`, and so `b_2 in B`.
+
+So `g = (a b_1) b_2` with `a b_1 in A n F` and `b_2 in B n C_G(F)`. By (5.3), used for `a b_1 in A` and for `b_2 in B`, the conditions (a), (b), (c) hold in `G` for each of these two elements. They lie in the two factors of `G = F x C_G(F)`, so the conditions can be put together factor by factor, and they hold for `g`.
+
+The example in Lean is `SL_2(F)` for the field `F` of rational functions in one variable over the field with two elements. Conditions (a) and (b) are shown by a calculation like the one in Section 6. For (c) the Lean proof does not use fixed points: it gives two explicit conjugates of `g` and calculates that only 1 commutes with both.
