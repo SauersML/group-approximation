@@ -24,8 +24,6 @@ artifacts:
 
 **A way in.** Tensor products give `w(W x W') <= w(W) w(W')`. Suppose that for one list `W` in one group the prices of `W`, `W x W`, `W x W x W`, ... are unbounded. Then the answer is yes: all finite powers of a countable group lie together in one finitely generated group, and each of these lists lies in some ball of it. So the question is whether repeating a table can multiply its price.
 
-**Neighbours in the literature.** (Seen only in excerpts. As far as these show, neither treats tables of groups with the cube bound.)
-- Briët and Palazuelos, https://arxiv.org/abs/1812.09726: Grothendieck's theorem fails for forms in three variables. So prices of tables in three variables need not stay below a constant.
-- Palazuelos and Vidick, https://arxiv.org/abs/1512.00419: a survey on norms of games with three players and on what they say about repetition.
+**Neighbours in the literature** (links only, seen in excerpts). Briët and Palazuelos, https://arxiv.org/abs/1812.09726. Palazuelos and Vidick, https://arxiv.org/abs/1512.00419.
 
 **What it would mean.** For such a group no fixed amount of weight is enough for all tables, whatever the width.
