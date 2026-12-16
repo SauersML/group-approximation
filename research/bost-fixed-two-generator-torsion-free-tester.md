@@ -38,5 +38,9 @@ corresponding assertion for the reduced Baum--Connes conjecture: reduced
 crossed products do not have the arbitrary-homomorphism colimit permanence
 used here, and the distinction is essential.
 
+**Reported since (entered 16 December 2026).** The Bost conjecture with coefficients holds for every discrete
+group, see `bost-conjecture-holds-for-discrete-groups` (Q. Gu, not refereed, not checked by us). The reduction
+here stays correct and does not depend on it.
+
 **ESTABLISHED 2026-08-30** by
 [[bost-fixed-two-generator-torsion-free-tester-proof]].

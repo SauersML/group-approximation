@@ -4,7 +4,7 @@ id: bijective-ca-preserve-uniform-bernoulli-measure
 kind: claim
 title: Bijective cellular automata preserve the uniform Bernoulli measure over every group
 distinct_from:
-  bernoulli-shift-entropy-classifies-for-every-group: that is the isomorphism classification of Bernoulli shifts by base entropy, open over nonsofic groups; this is invariance of the uniform product measure under reversible cellular automata, which needs no entropy theory.
+  bernoulli-shift-entropy-classifies-for-every-group: that is the isomorphism classification of Bernoulli shifts by base entropy, reported to fail over some nonsofic group; this is invariance of the uniform product measure under reversible cellular automata, which needs no entropy theory.
 artifacts:
   - research/artifacts/gottschalk-product-trace-zero-one-law-2026-09-12.md
 ---

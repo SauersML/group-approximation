@@ -4,7 +4,7 @@ id: bernoulli-shifts-with-equal-base-entropy-are-isomorphic
 kind: claim
 title: Bernoulli shifts whose bases have equal Shannon entropy are isomorphic over every countably infinite group
 distinct_from:
-  bernoulli-shift-entropy-classifies-for-every-group: that is the open converse, that different base entropies give non-isomorphic shifts; this is the established half, that equal base entropies give isomorphic shifts.
+  bernoulli-shift-entropy-classifies-for-every-group: that is the converse, refuted as reported, that different base entropies give non-isomorphic shifts; this is the established half, that equal base entropies give isomorphic shifts.
 ---
 
 **ESTABLISHED (import).** Let `G` be a countably infinite group, and let

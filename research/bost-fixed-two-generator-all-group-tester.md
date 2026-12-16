@@ -27,5 +27,9 @@ torsion order. This is an exact reduction only. It does not make the
 corresponding assertion for reduced Baum--Connes, whose arbitrary-map
 colimit permanence is unavailable.
 
+**Reported since (entered 16 December 2026).** The Bost conjecture with coefficients holds for every discrete
+group, see `bost-conjecture-holds-for-discrete-groups` (Q. Gu, not refereed, not checked by us). The reduction
+here stays correct and does not depend on it.
+
 **ESTABLISHED 2026-08-31** by
 [[bost-all-group-tester-proof]].

@@ -5,7 +5,7 @@ kind: claim
 title: Over every countably infinite group, full shifts on alphabets of different sizes are not topologically conjugate
 distinct_from:
   gottschalk-surjunctivity-conjecture: that asks every injective cellular automaton on one full shift to be surjective, and it is open; this is the elementary fact that a conjugacy bijects the constant configurations, so it separates no hypotheses.
-  bernoulli-shift-entropy-classifies-for-every-group: that is the measurable isomorphism classification of Bernoulli shifts by base entropy, open over nonsofic groups; this is the topological conjugacy classification, which is elementary because conjugacies biject fixed points, and fixed points are null for every Bernoulli measure.
+  bernoulli-shift-entropy-classifies-for-every-group: that is the measurable isomorphism classification of Bernoulli shifts by base entropy, reported to fail over some nonsofic group; this is the topological conjugacy classification, which is elementary because conjugacies biject fixed points, and fixed points are null for every Bernoulli measure.
   measurable-alphabet-compression-over-leavitt-units: that asks for a Borel code into fewer symbols injective almost everywhere, where fixed points are invisible; this concerns homeomorphisms, where fixed points already obstruct.
 artifacts:
   - research/artifacts/gk-p-inf-wild-borel-and-topological-2026-09-12.md

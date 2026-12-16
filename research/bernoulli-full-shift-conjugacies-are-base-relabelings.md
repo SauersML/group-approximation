@@ -5,7 +5,7 @@ kind: claim
 title: Over every group, a conjugacy of full shifts carries a Bernoulli measure only to a relabeled Bernoulli measure
 distinct_from:
   bijective-ca-preserve-uniform-bernoulli-measure: that shows a bijective automaton of one full shift fixes the uniform measure; this shows a conjugacy between two full shifts carrying one product measure to another forces the bases to be relabelings, for arbitrary non-uniform bases, via a homoclinic Livsic lemma over every group.
-  bernoulli-shift-entropy-classifies-for-every-group: that is the classification for arbitrary measurable isomorphisms, open over nonsofic groups; this settles the class of isomorphisms that are continuous, or have bounded homoclinic propagation, in both directions.
+  bernoulli-shift-entropy-classifies-for-every-group: that is the classification for arbitrary measurable isomorphisms, reported to fail over some nonsofic group; this settles the class of isomorphisms that are continuous, or have bounded homoclinic propagation, in both directions.
 ---
 
 **Claim (every countable group `G`).** Let `λ` and `κ` be probability vectors of full
