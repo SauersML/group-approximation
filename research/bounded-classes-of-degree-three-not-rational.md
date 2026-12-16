@@ -18,4 +18,4 @@ title: A finitely presented group with finitely generated homology whose bounded
 
 **What stays open.** Weakly bounded classes: we do not know which classes in H³(H; ℝ) are weakly bounded.
 
-**Search for earlier answers (2026-12-16).** The referee made six web searches and searched the text of the papers named here; three more searches and the arXiv listings failed for technical reasons. The searches made for the other degrees apply here too. MathSciNet and zbMATH were not searched, and we did not see Monod's *Stabilization* paper itself, only its theorem as quoted in [arXiv 2304.00607](https://arxiv.org/abs/2304.00607) and [arXiv 2301.00476](https://arxiv.org/abs/2301.00476). We found no earlier example.
+**Search for earlier answers (2026-12-16).** The referee made six web searches and searched the text of the papers named here; three more searches and the arXiv listings failed for technical reasons. The searches made for the other degrees apply here too. MathSciNet and zbMATH were not searched for this statement. We found no earlier example.

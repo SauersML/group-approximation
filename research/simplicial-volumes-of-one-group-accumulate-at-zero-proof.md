@@ -6,6 +6,8 @@ title: The relation s g s⁻¹ = g² ties the value of a bounded class on a new 
 target: simplicial-volumes-of-one-group-accumulate-at-zero
 requires: []
 ---
+**The first objection, and why it does not apply.** A homogeneous quasimorphism on G has the same value on g and on sgs⁻¹ = g², so it is 0 on g. This is true, and the proof does not use quasimorphisms on G. A bounded class in H²(G; ℝ) gives a homogeneous quasimorphism φ on a central extension of G by ℝ. There the relation holds only up to a central element: if ŵ is a lift of a power of g and ŝ a lift of s, then ŝŵŝ⁻¹ = ρŵ² with a real number ρ. So φ(ŵ) = ρ + 2φ(ŵ), and ρ = −φ(ŵ). This number ρ need not be 0. For the class that extends the Euler class it is, up to sign, the translation number of a lift of a power of g, and this is irrational. It is also the value of the class on a closed surface.
+
 Notation: Γ = SL_2(ℤ[1/2]), g with rows (0, −1) and (1, 1/2), G = ⟨Γ, s | sgs⁻¹ = g²⟩. A *quasimorphism* is a real function q on a group for which q(xy) − q(x) − q(y) is bounded. It is *homogeneous* if q(xⁿ) = nq(x) for all integers n. A homogeneous quasimorphism is invariant under conjugation and additive on commuting elements, and every quasimorphism q has a homogenization lim q(xⁿ)/n, which is a homogeneous quasimorphism.
 
 ## The facts about Γ
