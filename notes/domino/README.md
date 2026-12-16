@@ -1,0 +1,28 @@
+# The missing domino
+
+![Long before, in the middle, and long after](journey.svg)
+
+## For readers from school
+
+The infinite chessboard is covered with dominoes, without gaps. One free square comes in from infinity. A domino next to it slides or turns into it, and now another square is free. So the free square wanders about, and in the end it disappears to infinity again. Which floor does it leave behind?
+
+**Any floor you like.** You choose the floor before and the floor afterwards. One free square is enough, and it has to pass only once. No square of the board is disturbed more than finitely many times.
+
+How can that be? The free square works from the outside to the inside and then from the inside to the outside. Imagine that you watch only the middle of the board. For a long time nothing happens there: the old floor lies in peace. But far away everything has been changed already, into plain columns of dominoes. The columns come nearer, until at some moment there is nothing but columns. Then the new floor begins to grow in the middle, and after some time nothing changes there any more.
+
+The journey has no first step. That sounds strange, but it is the same with the whole numbers: …, −3, −2, −1, 0, 1, 2, 3, … also have no first one.
+
+**What if there must be a first step?** Then it depends on the floor. Look for two dominoes that lie side by side and form a square. We assume that the floor repeats itself, like a wallpaper. If there is such a square somewhere, the free square can still make every other floor. If there is none, the floor is *frozen*. Then the free square can choose its way at each step, but it can never go round in a circle. It draws one endless line, or it goes back on its own way, and in the end at most this one line has changed.
+
+![A frozen floor before and after](frozen.svg)
+
+The colours in the pictures show in which direction a domino lies, seen from its white square of the chessboard: right, left, up or down. In a frozen floor there are only two colours, and they form staircases.
+
+**In space** the same is true for bricks of size 2×1×1: one free cube is enough to turn every stack of bricks that fills the space into every other. On boards that look like a tree it is quite different: there one passage changes at most one line.
+
+## The theorems
+
+- [One free square turns every domino floor into every other](../../research/op-one-free-square-makes-every-domino-floor.md), with [proof](../../research/op-one-free-square-makes-every-domino-floor-proof.md)
+- [Frozen floors keep all but one line](../../research/op-frozen-domino-floors-keep-all-but-one-line.md), with [proof](../../research/op-frozen-domino-floors-keep-all-but-one-line-proof.md)
+
+See also [sliding puzzles on infinite boards](../sliding-puzzles/README.md) and [infinite crowds](../crowd/README.md).
