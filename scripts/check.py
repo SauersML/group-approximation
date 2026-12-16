@@ -87,10 +87,47 @@ FORBIDDEN = [
 FORBIDDEN_ALLOWLIST = {
     ("hand-declared axiom", "scripts/Audit/Plants.lean", 28,
      "axiom plantedAxiom : True"),
+    # The holes of the Palomar challenge files, each stated without a proof on purpose.
+    ("sorry / sorryAx", "Palomar/BlanchardToeplitzChallenge.lean", 154, "sorry"),
+    ("sorry / sorryAx", "Palomar/BooneHigmanChallenge.lean", 150, "sorry"),
+    ("sorry / sorryAx", "Palomar/BooneHigmanChallenge.lean", 157, "sorry"),
+    ("sorry / sorryAx", "Palomar/BooneHigmanChallenge.lean", 165, "sorry"),
+    ("sorry / sorryAx", "Palomar/BooneHigmanChallenge.lean", 174, "sorry"),
     ("sorry / sorryAx", "Palomar/Challenge.lean", 247, "sorry"),
-    # Palomar/SurjunctiveNonsoficChallenge.lean states its two theorems the same way.
+    ("sorry / sorryAx", "Palomar/GKPCommutingActionsChallenge.lean", 168, "sorry"),
+    ("sorry / sorryAx", "Palomar/GKPCommutingActionsChallenge.lean", 178, "sorry"),
+    ("sorry / sorryAx", "Palomar/GubaThompsonChallenge.lean", 88, "sorry"),
+    ("sorry / sorryAx", "Palomar/GubaThompsonChallenge.lean", 96, "sorry"),
+    ("sorry / sorryAx", "Palomar/LIXChallenge.lean", 96, "sorry"),
+    ("sorry / sorryAx", "Palomar/LIXChallenge.lean", 103, "sorry"),
+    ("sorry / sorryAx", "Palomar/LIXChallenge.lean", 119, "sorry"),
+    ("sorry / sorryAx", "Palomar/LIXStrongChallenge.lean", 159, "sorry"),
+    ("sorry / sorryAx", "Palomar/LIXStrongChallenge.lean", 182, "sorry"),
+    ("sorry / sorryAx", "Palomar/LIXStrongChallenge.lean", 205, "sorry"),
+    ("sorry / sorryAx", "Palomar/MetabelianBooneHigmanChallenge.lean", 99, "sorry"),
+    ("sorry / sorryAx", "Palomar/MetabelianBooneHigmanChallenge.lean", 106, "sorry"),
+    ("sorry / sorryAx", "Palomar/Pestov91Challenge.lean", 202, "sorry"),
+    ("sorry / sorryAx", "Palomar/Pestov91Challenge.lean", 210, "sorry"),
+    ("sorry / sorryAx", "Palomar/STWProblemX1Challenge.lean", 144, "sorry"),
+    ("sorry / sorryAx", "Palomar/STWProblemX1Challenge.lean", 151, "sorry"),
+    ("sorry / sorryAx", "Palomar/STWProblemXXIIChallenge.lean", 170, "sorry"),
+    ("sorry / sorryAx", "Palomar/STWProblemXXIIChallenge.lean", 180, "sorry"),
     ("sorry / sorryAx", "Palomar/SurjunctiveNonsoficChallenge.lean", 111, "sorry"),
     ("sorry / sorryAx", "Palomar/SurjunctiveNonsoficChallenge.lean", 118, "sorry"),
+    ("sorry / sorryAx", "Palomar/TypeA2Challenge.lean", 77, "sorry"),
+    # Messages printed by the axiom drivers: the word stands inside a string.
+    ("sorry / sorryAx", "scripts/PalomarAxioms.lean", 82,
+     'rejects a solution whose closure exceeds it.  A `sorryAx` here means the \\'),
+    ("sorry / sorryAx", "scripts/PalomarAxioms.lean", 84,
+     '`sorry` scan of Palomar/Solution.lean can see."'),
+    ("sorry / sorryAx", "scripts/PalomarLIXAxioms.lean", 100,
+     'Comparator rejects a solution whose closure exceeds it.  A `sorryAx` here \\'),
+    ("sorry / sorryAx", "scripts/PalomarLIXAxioms.lean", 102,
+     'which no `sorry` scan of Palomar/LIXSolution.lean can see."'),
+    ("sorry / sorryAx", "scripts/PalomarLIXStrongAxioms.lean", 84,
+     'and Comparator rejects a solution whose closure exceeds it.  A `sorryAx` here \\'),
+    ("sorry / sorryAx", "scripts/PalomarLIXStrongAxioms.lean", 86,
+     'development, which no `sorry` scan of Palomar/LIXStrongSolution.lean can see."'),
 }
 
 # Strings known to have been fabricated in earlier edits and purged from the
@@ -325,7 +362,11 @@ def _mask_lean_comments(text: str) -> str:
     return "".join(out)
 
 
+# `sorry` and `axiom` are here since 2026-12-16: 64 comment lines that say "no `sorry`" were
+# counted as findings. Code is searched as before, and strings still are.
 CODE_TOKEN_TAGS = {
+    "sorry / sorryAx",
+    "hand-declared axiom",
     "admit",
     "unsafe / implemented_by / opaque escape hatch",
 }
@@ -617,6 +658,7 @@ CLEAN_TREE = {
     f"{LIB}/Beta.lean":
         f"import {LIB}.Alpha\n-- an ordinary comment that claims nothing\n"
         "-- Groups admit models; audit prose may say unsafe, opaque, or implemented_by.\n"
+        "/- This file has no `sorry`, and no new\naxiom is introduced here. -/\n"
         "def commentMarker : String := \"/-\"\n"
         "theorem beta : True := trivial\n",
     f"{LIB}/Endpoint/Audit.lean": f"import {LIB}.Alpha\n#audit_axioms alpha\n",
@@ -637,6 +679,11 @@ PLANTS = [
                      f"import {LIB}.Endpoint.Audit\n/-! a docstring -/\n"
                      f"import {LIB}.Alpha\n"}),
     ("sorry / sorryAx", {f"{LIB}/Alpha.lean": "theorem alpha : True := by sorry\n"}),
+    ("sorry / sorryAx",
+     {f"{LIB}/Alpha.lean":
+      "def commentMarker : String := \"/-\"\ntheorem alpha : True := by sorry\n"}),
+    ("sorry / sorryAx",
+     {f"{LIB}/Alpha.lean": "/- a /- nested -/ comment -/ theorem alpha : True := by sorry\n"}),
     ("admit", {f"{LIB}/Alpha.lean": "theorem alpha : True := by admit\n"}),
     ("admit", {f"{LIB}/Alpha.lean": "theorem alpha : True := by\n  admit\n"}),
     ("hand-declared axiom",
