@@ -75,6 +75,21 @@ that source (§ Sources of the artifact).
 - `E_n = span{z_(i,u) : ν(u) >= n}` is invariant, of finite index, and has
   normal preimage `F_n`. The intersection of the `F_n` is trivial.
 
+**Correction (16 December 2026).** Step 4 used an isomorphism `φ: T_0 -> T_1`, which does not exist: part 3 of
+[[kms-group-with-stop-relations-simulates-all-words]] was false and has been corrected. Work in `T_0` itself, with the corrected
+basis. For a word `w` with `A_0` let `w^i` be `w` without `A_0` and without the markers `A_j` with `i_j != 1`; put `ν(i,w) = ν(w^i)`, the largest total
+`a`-exponent of a word equal to `w^i` in `S(M)`. This is finite by (FC), since `w^i` is a nonzero element of `S(M)`. For words `v` without `A_0` let
+`ν(i,v)` be the total `a`-exponent of `v`. Let `E_n` be the span of the basis elements with `ν >= n`; it takes the place of `E_n` and of `F_n`.
+
+- *Invariant.* If `A_j` is not in `w`, then `a_j, a_j'` lead to `x_(i',w)` with `i'` different from `i` only at `j`, where `w^(i') = w^i`, and to `x_(i',w a_j)`, where
+  `(w a_j)^(i') = w^i a_j` has larger `ν`. `A_j` leads to `x_(i,wA_j)`, and `(wA_j)^i` is `w^i A_j` or `w^i`, so `ν` does not drop. `A_0` leads from `x_(i,v)` to `x_(i,vA_0)`, with
+  `ν(v^i) >= ν(i,v)`. All other actions are trivial or as before.
+- *Slices.* If `A_j` is not in `w`, the three elements `x_(i,w)` with `i_j = 1, 2, 3` and the other `i_r` fixed are different basis elements, since `w^i` does not depend on `i_j`. On them the letters act by `α`
+  and `α - 1`, up to larger `ν`. If `A_j` is in `w`, the letters `a_j, a_j'` act trivially. On words without `A_0` the letters `ã_j, ã_j'` act on the slices by `α` and `α - 1`, also if `A_j` is in the word.
+- *Finite index, and intersection 0.* There are finitely many words with total exponent below `n`, and each basis element has finite `ν`.
+
+With this, Steps 5 and 6 are unchanged, with `T_0/E_n` in place of `T_1/E_n`. Clauses 1--3 of the claim do not change.
+
 **Step 5 (§5): orders on `T_1/E_n`.**
 - On `E_m/E_(m+1)` the `N`-parts vanish, so the `L_2` letters act through
   `α` or `α - 1`. Their eigenvalues are roots of `chi(x)` or of `chi(x+1)`.

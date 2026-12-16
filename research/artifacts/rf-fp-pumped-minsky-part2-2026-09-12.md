@@ -11,6 +11,10 @@ Lane `ex-complexity-sofic`, 2026-09-12.  Notation from part 1
 > the displayed `G(M)`.  B1--B3 and the invariance of `F` are unaffected and
 > were re-derived by the reviewer (PASS).
 
+> **Correction (16 December 2026).** The map `T_0 -> T_1` is not injective, also for `G_0`: clause 3 of the
+> claim just named was false and has been corrected.  B4 has to be replaced by the version in
+> `research/pumped-halting-clocked-minsky-group-is-residually-finite-proof.md`.  Lemma B is still true.
+
 ## 4. Lemma B (halting machines give residually finite groups)
 
 Call a deterministic machine *simple* if each command number carries either

@@ -2,7 +2,7 @@
 rg: 2
 id: kms-natural-affine-actor-orbit-count-proof
 kind: route
-title: The KMS comparison map is injective on the module and the letter automorphisms never shorten words, so the spans over long words are invariant
+title: The letter automorphisms of the KMS model never shorten words, so the spans over long words are invariant, also after pulling them back to the group
 target: kms-natural-affine-actor-has-infinitely-many-orbits
 requires:
   - orbit-finite-affine-actions-are-type-a
@@ -21,12 +21,14 @@ artifacts:
 Some primes and tildes are lost in the extraction. The shapes below follow the
 surrounding definitions, and the inverses are recomputed here rather than copied.
 
-**Step 1: `gamma` is an isomorphism.**
-- Lemma 4.10 gives the homomorphism `gamma`. By Lemma 4.11 it is surjective and
-  `gamma^(-1)(T_1) = T`.
-- The proof of Lemma 4.11 gives `gamma(x(i, w)) = z(i, w)`. By Lemma 4.13 the
-  `x(i, w)` form a basis of `T`, so `gamma` is injective on `T`.
-- `ker gamma` lies in `gamma^(-1)(1)`, which is inside `T`, so it is trivial.
+**Step 1: `gamma` is surjective and carries `T` onto `T_1`.** (corrected 16 December 2026)
+- Lemma 4.10 gives the homomorphism `gamma`. By Lemma 4.11 it is surjective.
+- `G(MM_k) = T x| H` with `H = <L_1 ∪ L_2>`: all relations with a letter `x` become trivial
+  when all `x_u` are put equal to 1.
+- `gamma` maps `H` onto `M`, and `gamma(T) <= T_1`. Since `gamma` is surjective,
+  `gamma(T) = T_1`. The map `T -> T_1` is equivariant for `H -> M`.
+- Lemma 4.13 (the `x(i, w)` form a basis of `T`) was used here before. The corresponding
+  Lemma 4.14 of the arXiv version 5 is false as stated. No such lemma is needed here.
 
 **Step 2: the shapes of the letter automorphisms.** Write `T_1` additively.
 - Fix a letter index `j`. For a basis word `w` and a vector `i`, write
@@ -80,7 +82,11 @@ So each generator of `M`, and its inverse, maps `U_n` into `U_n`, and `U_n` is
 **Step 5: orbits.**
 - The sets `U_n \ U_(n+1)`, `n >= 0`, are nonempty, `M`-invariant and pairwise disjoint.
   So `M` has infinitely many orbits on `T_1`.
-- `M <= Aut(T_1)`, so `orbit-finite-affine-actions-are-type-a`, item 2, puts the
-  `G(MM_k)`-orbits on pairs in bijection with the `M`-orbits on `T_1`.
-- The affine action therefore has infinitely many orbits of pairs, and is not of
+- The map `T -> T_1` is onto and equivariant. So the preimages of the sets `U_n \ U_(n+1)` in `T` are
+  nonempty, `H`-invariant and pairwise disjoint, and `H` has infinitely many orbits on `T`.
+- `G(MM_k) = T x| H` acts on `T`, with `T` acting by translations and `H` by conjugation. As in
+  `orbit-finite-affine-actions-are-type-a`, item 2, its orbits on pairs are in bijection with the
+  `H`-orbits on `T`: move the first point to 0. In the same way its orbits on pairs of points of `T_1`
+  are in bijection with the `M`-orbits on `T_1`.
+- Both affine actions therefore have infinitely many orbits of pairs, and are not of
   type (A). `∎`

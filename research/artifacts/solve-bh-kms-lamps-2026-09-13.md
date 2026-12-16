@@ -48,8 +48,9 @@ No GAP computation was needed: the obstruction is uniform in `B`.
   free of rank one.
 - `t` and `t - 1` are multiplicatively independent units, so `<a, a'> ≅ Z^2` acts
   faithfully.
-- `T ∩ <H_1, H_2> = 1`, because `gamma` is an isomorphism onto `T_1 x| M` and sends the
-  letters into `M`.
+- `T ∩ <H_1, H_2> = 1`, because the group is the semidirect product of `T` and `<H_1, H_2>`.
+  (Changed on 16 December 2026: `gamma` is onto, but it is not an isomorphism in general, see
+  `kms-group-with-stop-relations-simulates-all-words`, part 3.)
 - So `<x, a, a'> ≅ R x| Z^2`. With `x = t - 1` this is Baumslag's group
   `F_p[x^(±1), (1+x)^(-1)] x| Z^2`, which `char-p-linear-groups-satisfy-permutational-boone-higman`
   already places in `B_A`.
@@ -64,7 +65,8 @@ lamp and finitary placements.
 
 ## The natural affine actor
 
-- **The isomorphism.** `gamma` is an isomorphism, by Lemmas 4.10, 4.11 and 4.13:
+- **The isomorphism.** (Correction of 16 December 2026: this step is false, and the proof page now does
+  without it.) `gamma` is an isomorphism, by Lemmas 4.10, 4.11 and 4.13:
   injective on `T`, and the kernel lies in `T`.
 - **Shapes of the letters.** Each letter acts on the vectors at a word `w` by one of four
   shapes: (P) identity; (N) triangular plus a shift to `w a_j`; (N-1), its conjoint; or

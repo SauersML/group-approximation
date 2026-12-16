@@ -10,8 +10,6 @@ distinct_from:
   lef-of-finite-presentations-is-pi2-complete: "That says how hard it is to recognize LEF groups from finite presentations. This is about groups that contain all of them, and does not follow from the degree alone."
 ---
 
-> **Note of 16 December 2026: repair in progress.** The proof uses `pumped-halting-clocked-minsky-group-is-residually-finite`, and the proof of that claim uses part 3 of `kms-group-with-stop-relations-simulates-all-words`, which rests on a published lemma that is false as stated. A repair is written and is being reviewed; until then please do not cite this page as proved.
-
 **The question.** Higman found one finitely presented group that contains every finitely presented group. For torsion-free groups there is such a group too, and it is torsion-free (Belegradek; Chiodo, arXiv:1107.1489, Theorem 3.10). What about groups that can be imitated by finite groups? A group is *LEF* if each of its finite pieces of multiplication table occurs in a finite group. A finitely presented group is LEF if and only if it is residually finite.
 
 One finitely generated LEF group containing all recursively presented finitely generated LEF groups does exist (`simple-kazhdan-lef-host-for-recursive-lef-groups`). Can one write down rules for it?

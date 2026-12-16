@@ -22,6 +22,9 @@ the bookkeeping.
 >    "Lemma 4.14 makes `T -> T_1` injective", read the corresponding clause of
 >    that claim for `G_0`.  `G_0` is a quotient of `G`, so it still lies in
 >    `A_p^2 A`, is finitely presented, and is computable from `M`.
+>    *Correction of 16 December 2026:* `T_0 ~= T_1` is false too, if a glass is tested
+>    for zero.  Part 3 of the claim just named has the right basis.  Lemma A below uses
+>    only Theorem 4.3(b) and is not affected.
 > 2. **The pumped input.**  In Lemma A it is `(c; 1 + e_tau(c), 0)` (see there).
 
 ## 0. Theorem

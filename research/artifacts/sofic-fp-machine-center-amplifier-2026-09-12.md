@@ -9,7 +9,9 @@ Lane `ex-complexity-sofic`, 2026-09-12.  Unreviewed.  Builds on
 > proof uses two facts that hold for `G_0` but not for the displayed relations
 > G1--G8:
 > - every zero word, in particular every stop word, is `1`;
-> - `T -> T_1` is injective.
+> - `T -> T_1` is injective. (Correction of 16 December 2026: this is false, see
+>   `kms-group-with-stop-relations-simulates-all-words`, part 3. Centrality is proved without it in
+>   `machine-center-vanishes-exactly-on-inf-proof`.)
 
 ## 1. A structural dichotomy for any sofic switch
 
@@ -71,6 +73,8 @@ e in FIN  ==>  Phi_e != 1, and Phi_e meets the profinite kernel nontrivially.
   commutator `[w(c), y]` lies in `T` and maps to `1`.  Since `T -> T_1` is
   injective (Lemma 4.14), it is trivial.  `T` is abelian, so `w(c)` is
   central.  (This is also the content of G5c and Lemma 4.8.)
+  *Correction of 16 December 2026: `T -> T_1` is not injective; the direct argument from G5c is in
+  `machine-center-vanishes-exactly-on-inf-proof`.*
 - *INF.*  `M_e` is simple, so at a nonzero command exactly one command applies,
   and it is universally halting.  Hence every full configuration reaches
   command `0`, and so does its lift in `P(M_e)`.  So every full configuration

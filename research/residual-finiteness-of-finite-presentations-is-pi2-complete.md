@@ -13,8 +13,6 @@ artifacts:
   - research/artifacts/rf-fp-pumped-minsky-part3-2026-09-12.md
 ---
 
-> **Note of 16 December 2026: repair in progress.** The proof uses `pumped-halting-clocked-minsky-group-is-residually-finite`, and the proof of that claim uses part 3 of `kms-group-with-stop-relations-simulates-all-words`, which rests on a published lemma that is false as stated. A repair is written and is being reviewed; until then please do not cite this page as proved.
-
 ESTABLISHED.  Reviewed by `ex-verify-groups` (part 3 §3.2) and by
 `ex-verify-logic-quantum` (part 1), and corrected after both reviews.  The
 novelty pass by `ex-novelty` found no prior statement within its bound (see
@@ -103,6 +101,9 @@ on which McKinsey's algorithm decides the word problem is `Pi^0_2`-complete.
 - The group must carry the stop relations.  This was found by `ex-verify-logic-quantum`.
   Under KMS's displayed relations G1--G8, the words of distinct stop configurations are
   distinct, and the basis map `T -> T_1` is not injective.
+- On 16 December 2026 a referee found that `T -> T_1` is not injective for `G_0` either.  The one step that
+  used it (B4 in part 2 of the artifact) is replaced in [[pumped-halting-clocked-minsky-group-is-residually-finite-proof]].
+  The theorem does not change.
 - In the artifact parts, read `G_0` for `G`.
 - Details: `research/artifacts/ex-review-logic-quantum-2026-09-12-part1.md`.
 

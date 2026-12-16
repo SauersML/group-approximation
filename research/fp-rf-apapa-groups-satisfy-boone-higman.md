@@ -51,8 +51,9 @@ group.
   source, Lemmas 4.4 and 4.5). The quotient `H_1^(H_2) ⋊ H_2` is finitely
   generated metabelian, so it lies in B_A by
   `fp-metabelian-groups-satisfy-boone-higman`. All the difficulty sits in the
-  exponent-`p` module `T`, whose basis is indexed by configurations of a Minsky
-  machine (Lemma 4.14).
+  exponent-`p` module `T`, with generators indexed by configurations of a Minsky
+  machine (for the exact basis see `kms-group-with-stop-relations-simulates-all-words`;
+  Lemma 4.14 is not correct as printed).
 - No hard group in this class is known to embed in a finitely presented simple
   group, a finitely presented self-similar group, or a group with a type (A)
   action. The quasi-linear route of the metabelian case cannot reach them: every
@@ -95,11 +96,12 @@ group.
    - What remains are placements where `V` has infinite orbits or infinite orbit
      support: translations, or germs.
 4. **The natural affine actor.** *Dead* (2026-09-13).
-   - `G(MM_k) ≅ T_1 x| M` with `M <= Aut(T_1)`, by KMS Lemmas 4.10, 4.11 and 4.13.
+   - `G(MM_k) = T x| H` maps onto `T_1 x| M` with `M <= Aut(T_1)`, by KMS Lemmas 4.10 and 4.11
+     (corrected 16 December 2026: this map is not an isomorphism).
    - The letter automorphisms never shorten words. So the spans `U_n` over words with at
      least `n` a-letters, together with all machine words, are `M`-invariant and strictly
      decreasing.
-   - So `M` has infinitely many orbits on `T_1`, and the affine action is not of type (A)
+   - So `M` has infinitely many orbits on `T_1`, and `H` on `T`, and the affine action is not of type (A)
      (`kms-natural-affine-actor-has-infinitely-many-orbits`).
    - Any affine host needs a module with finitely many submodules. Every surviving
      placement is a hard host, so it needs `type-a-actors-with-arbitrarily-hard-word-problem`.

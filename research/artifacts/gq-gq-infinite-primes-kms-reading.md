@@ -90,7 +90,8 @@ analysis, NOT proved: the KMS structure lemmas were not re-derived over `Z`.
 - *Where exponent `p` enters KMS.*
   - The structure of `T` is Lemma 4.14 (label `l097`): `T` is "the direct product of cyclic subgroups generated
     by the elements `x_(i,w)`". It is proved by linear independence of the images in the model `T_1` of a group
-    `Ḡ`, built over `F_p` (Lemmas 4.9–4.13).
+    `Ḡ`, built over `F_p` (Lemmas 4.9–4.13). (Correction of 16 December 2026: the lemma needs a change, see
+     `kms-group-with-stop-relations-simulates-all-words`, part 3; `T` is still elementary abelian of exponent `p`.)
   - A finite-index step is Lemma 4.15 (`l096`); the proof of Theorem 4.17 redoes finite index inline, with
     `Y_D`, and never cites 4.15. Lemma 4.15: `T(V_R)` is normal and of finite index. Finite index holds
     because `T/T(V_R)` is spanned by finitely many `x_(i,w)` of order `p`.

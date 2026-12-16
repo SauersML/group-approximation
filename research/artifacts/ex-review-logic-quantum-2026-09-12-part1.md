@@ -95,6 +95,8 @@ element of the profinite kernel.
 3. **Basis.**  `x_(i,w) = 1` whenever `w = 0`, so the convention `x_(i,0) = 1` of Lemmas 4.12 and
    4.15 is a relation.  The spanning half of Lemma 4.14 follows, and independence comes from `Ḡ`.
    So `T_0 ≅ T_1`.
+   *Correction of 16 December 2026: this step is wrong. `x_(i,w)` depends on the word, not only on the
+   element `w`; see part 3 of `kms-group-with-stop-relations-simulates-all-words`.*
 
 **Step 2 with `G_0`.**
 - The stop word is `1`, so `phi(w(c')) = 1` for every finite quotient `phi`.

@@ -21,7 +21,7 @@ presented group `G(M)`, computable from `M`, with the following properties.
    are equal in `G(M)` iff the words `q_i a^m A^al` are equal in `S(M)`.  Here
    `f * a_i = f^(-1) f^(a_i) (f^(a_i^(-1)))^(-1) f^((a_i')^(-1))` and
    `f * A_i = [f, A_i]`.
-5. The elements `x_(i,w)`, with `i in {1,2,3}^K` and `w in W cup W_0` nonzero, are
+5. (See the second correction below for the dependence on words.) The elements `x_(i,w)`, with `i in {1,2,3}^K` and `w in W cup W_0` nonzero, are
    independent: the surjection `G(M) -> Ḡ` sends them to the basis `z_(i,w)` of the
    elementary abelian group `T_1`.  Here `W_0` is the set of nonzero `q`-elements
    of `S(M)` (with `A_0`), and `W` those of the machine-free semigroup `Š`.
@@ -41,8 +41,13 @@ presented group `G(M)`, computable from `M`, with the following properties.
   - The v5 proofs cover nonzero elements only.
 - **The published version.**  Bull. Math. Sci. 7 (2017) 309--352 keeps `q_0` nonzero in `S`
   (§3.1 p. 325, Remark 3.10 p. 328).
-- **The full statements.**  They hold after adding the stop relations: see
+- **The full statements.**  Clause 4 holds for all elements after adding the stop relations: see
   [[kms-group-with-stop-relations-simulates-all-words]].
+  The isomorphism `T ≅ T_1` does not.
+- **Second correction (16 December 2026).**  For `w in W_0` the element `x_(i,w)` of `G(M)` depends on the
+  word that represents `w`, if a glass `j` with `i_j != 1` is tested for zero.  Clause 5 is true if one
+  chooses a word for each `w`: the images `z_(i,w)` are independent.  But `T -> T_1` is not injective,
+  also after adding the stop relations.  The right basis is in part 3 of the same page.
 - **Review.**  `research/artifacts/ex-review-logic-quantum-2026-09-12-part1.md` §1.4.
 
 DERIVATION

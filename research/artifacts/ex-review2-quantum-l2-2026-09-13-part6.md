@@ -76,6 +76,8 @@ clause of KMS Theorem 4.3(b) feeds the Pi^0_2-completeness of RF_fp and LEF_fp.
     `x_(i',w')` with `w' = 0`, and that element is now `1`. So the `x_(i,w)` with `w` nonzero span `T_0`.
   - Lemma 4.14's independence half maps them to a basis of `T_1`. A spanning set mapped bijectively onto a
     basis gives an isomorphism `T_0 -> T_1`.
+   *Correction of 16 December 2026: this step is wrong, see part 3 of
+   `kms-group-with-stop-relations-simulates-all-words`.*
 
 ## 6.3 Scope and not re-checked
 

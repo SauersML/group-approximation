@@ -65,7 +65,7 @@ distinct_from:
   - A KMS-type encoding of a hard machine therefore needs `K ≥ 2` counters.
   - **Top factor, computed on main:** `R_K = F_p[s_i^{±1}, (1 − s_i)^{-1} : i ≤ K]` is a localization of
     `F_p[s_1, …, s_K]`, so it has Krull dimension `K` (`two-counter-kms-top-has-no-affine-self-similar-action`).
-  - **Configuration module, heuristic:** the counter letters `a_1, …, a_K` act on it, and by KMS Lemma 4.14 it has
+  - **Configuration module, heuristic:** the counter letters `a_1, …, a_K` act on it, and by KMS Lemma 4.14 (in the corrected form of `kms-group-with-stop-relations-simulates-all-words`) it has
     a basis indexed by all counter values. That suggests support in dimension `≥ K ≥ 2` over the counter ring, but
     no Krull dimension is computed.
 - **In Krull dimension 2 there are two known kills and one hope.**

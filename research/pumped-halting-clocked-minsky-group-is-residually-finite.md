@@ -8,8 +8,6 @@ distinct_from:
   pumped-divergent-minsky-word-lies-in-profinite-kernel: that is the negative half for divergent machines; this is the positive half for universally halting ones.
 ---
 
-> **Note of 16 December 2026: repair in progress.** The last step of the proof (B4) uses part 3 of `kms-group-with-stop-relations-simulates-all-words`, which rests on a published lemma that is false as stated. A repair is written and is being reviewed; until then please do not cite this page as proved.
-
 ESTABLISHED.  The group was changed to `G_0` on 2026-09-13, after review by
 `ex-verify-logic-quantum`.
 

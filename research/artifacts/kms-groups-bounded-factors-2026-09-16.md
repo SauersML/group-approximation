@@ -242,6 +242,11 @@ groups are residually finite, which gives no control on primes.)
 
 ## 4. The model and the filtration `E_n`
 
+> **Correction (16 December 2026).** `φ: T_0 -> T_1` below is not injective: clause 3 of the claim
+> it is taken from was false and has been corrected.  The argument works in `T_0` itself with the corrected
+> basis; see the correction in
+> `research/finite-class-kms-groups-act-on-regular-rooted-trees-proof.md`.
+
 **The model.**  Let `Ḡ = T_1 x| <automorphisms>` be the KMS model:
 - `T_1` is elementary abelian with basis `z_(i,u)`, where
   `i in {1,2,3}^K` and `u in W ∪ W_0` is nonzero;
@@ -502,7 +507,8 @@ only.
 2. **Imported structure.**
    - The exact block `α` is read off KMS `(ea)`, and the shape `D + N`
      (including for `ã_j` on `vA_j`) off pp. 23--24.
-   - `T_0 ≅ T_1` equivariantly is imported from the stop-relation claim.
+   - `T_0 ≅ T_1` equivariantly was imported from the stop-relation claim. It is false (16 December
+     2026); the proof page gives the argument with the corrected basis.
 3. **The source of (FC).**  The only machines covered are those with (FC),
    for instance clocked ones through an imported repo claim.
 4. **Lemma 2.1, `B_i ≅ Q_i`.**  This uses that G3/G4 are the only relations

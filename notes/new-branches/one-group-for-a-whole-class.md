@@ -44,15 +44,14 @@ Rogers and Miller. For recursively enumerable classes of finite presentations it
 | finitely generated linear groups, over all fields | yes | list tuples of matrices over polynomial rings (`char-zero-linear-groups-embed-in-polynomial-s-integer-groups`, `char-p-linear-groups-embed-in-polynomial-f-p-groups`) |
 | finitely presented, solvable of class 3, residually finite | no (being checked, 16 December 2026: the printed proof of the cited theorem uses a lemma that is false as stated) | their word problems are harder than any fixed bound (`kms-arbitrarily-hard-fp-rf-groups`) |
 | finitely presented with Dehn function at most `K n^2`, for any `K` | no, given a construction in a preprint of Wagner | each word problem is in NP, but no list exists (`no-markov-property-is-decidable-at-quadratic-dehn-function`; for `K n^10` no preprint is needed: `adian-rabin-exponent-ten`) |
-| finitely generated with word problem solvable in polynomial time | no (proof under repair, 16 December 2026) | already the finitely presented solvable ones of derived length at most 3 with one exponent for all have no list; in each of them the only hidden information is whether a program halts (`no-decidable-group-hosts-all-polytime-groups`) |
+| finitely generated with word problem solvable in polynomial time | no | already the finitely presented solvable ones of derived length at most 3 with one exponent for all have no list; in each of them the only hidden information is whether a program halts (`no-decidable-group-hosts-all-polytime-groups`) |
 | all finitely presented simple groups | no | `no-universal-finitely-presented-simple-group` |
 
 For the automatic and the one-relator groups we rely on textbook algorithms, which we did not read again.
 
 We know several ways to have no host. The difficulty in the class can be unbounded. Or every word problem is in NP, but a
 number such as the constant `K` cannot be computed from the presentation. Or every
-word problem is solvable in time `O(n^d)` with the same `d`, and a single bit is missing for each group (proof under repair,
-16 December 2026). Or the good presentations have one algorithm, but
+word problem is solvable in time `O(n^d)` with the same `d`, and a single bit is missing for each group. Or the good presentations have one algorithm, but
 nobody can list them: this happens for the groups that have a presentation with Dehn function at most `n^3`, with constant
 `1` (same page).
 
@@ -86,7 +85,7 @@ symmetric as Hall's universal group for finite groups.
    would give one algorithm that works if it is promised that the group is CAT(0). This is not yet a host: a promise is not a
    list. For a list one needs a finite certificate for nonpositive curvature, which is the question at the end of that problem.
 2. **Easy and residually finite.** Do the finitely presented residually finite groups with word problem solvable in
-   polynomial time have a common host? Without "residually finite" the answer is no, by the table (proof under repair, 16 December 2026). With it, one algorithm
+   polynomial time have a common host? Without "residually finite" the answer is no, by the table. With it, one algorithm
    serves all of them (McKinsey), if it is promised that the group is residually finite. So this asks again whether a
    promise can be turned into a list. Without "polynomial time" the answer is no, because the word problems are too hard.
 3. **A small host.** Is Brin's group `2V`, or some `nV`, already a host for all hyperbolic groups? For `nV` this is close to
@@ -108,8 +107,7 @@ with their relations, such that every group in question embeds in one of them. (
 principle some classes fail at once:
 
 - *LEF groups*, whose finite pieces occur in finite groups: no LEF group with listable relations contains all finitely presented
-  residually finite groups (`no-universal-lef-group-has-listable-rules`; proof under repair,
-  16 December 2026).
+  residually finite groups (`no-universal-lef-group-has-listable-rules`).
 - *Amenable groups*: a group with listable relations that contains all amenable groups with listable relations contains a free
   group of rank 2 (`no-universal-amenable-group-has-listable-rules`).
 - *Sofic groups*, which finite permutations imitate: open, together with Higman's embedding theorem inside this class

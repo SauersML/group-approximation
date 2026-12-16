@@ -63,7 +63,8 @@ The mechanism:
    This uses the BR lemma, KMS Lemma 4.1.
 2. Elements outside `T_0` are separated by evaluating `s` at a point `ω` with
    `ω, ω - 1` units in `F_(q_p)`, and applying Krull.
-3. On `T_0 ≅ T_1`, filter by the maximal `a`-weight `ν` of a representative
+3. On `T_0` (Correction of 16 December 2026: it is not isomorphic to `T_1`, as an earlier version said; see
+   `finite-class-kms-groups-act-on-regular-rooted-trees-proof`), filter by the maximal `a`-weight `ν` of a representative
    word. This is finite by (FC).
    - Each `a`-letter is `D + N`: `D` preserves slices, and `N = S E_11` raises
      the weight.
@@ -197,7 +198,7 @@ approach dies.
 2. **Imported structure.**
    - The exact block `α`, read off KMS formula `(ea)`, and the shape `D + N`
      from pp. 23--24.
-   - The equivariant isomorphism `T_0 ≅ T_1` from
+   - The equivariant isomorphism `T_0 ≅ T_1` (false, corrected on 16 December 2026) from
      `kms-group-with-stop-relations-simulates-all-words`.
 3. **The derivation argument for (FC).** A nonzero `q`-free word only admits the
    commutativity relations `(ec)`, as in the proof of KMS Lemma 3.3.

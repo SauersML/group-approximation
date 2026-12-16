@@ -8,8 +8,6 @@ distinct_from:
   compression-wreath-not-finitely-presented: that proves K^(G*/Gamma*) x| G* is not finitely presented for the multi-mover HNN compression pair with a height homomorphism; this is the Kun--Thom Theorem E pair and the switchable machine center Phi_e, and it makes the obstruction unconditional by quoting the general infranormal-non-normal double-coset theorem rather than a height map.
 ---
 
-> **Note of 16 December 2026: repair in progress.** The proof uses `machine-center-vanishes-exactly-on-inf`, and the proof of that claim uses part 3 of `kms-group-with-stop-relations-simulates-all-words`, which rests on a published lemma that is false as stated. A repair is written and is being reviewed; until then please do not cite this page as proved.
-
 ESTABLISHED.  Let `Gamma <= G` be the Kun--Thom Theorem E infranormal
 non-normal Kazhdan pair ([[kun-thom-nonsofic-wreath]]), let `G_e = G_0(P(M_e))`
 be the pumped clocked machine group with the KMS stop relations

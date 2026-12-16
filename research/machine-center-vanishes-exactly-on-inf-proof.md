@@ -17,14 +17,12 @@ The full proof is Section 2 of
 `research/artifacts/sofic-fp-machine-center-amplifier-2026-09-12.md`.  The group
 is `G_0(P(M_e))`, with the stop relations.
 
-1. **Centrality.**  By KMS Lemma 4.9, a full configuration word maps in `Ḡ` to
-   `z_(1,u)`, where `u` contains `A_0..A_(K+2)`.  By the automorphism formulas
-   (clause 6 of [[kms-minsky-machine-groups-simulate-their-machines]]), every
-   letter fixes `z_(1,u)`: `a_j, a_j', A_j` because `u` contains `A_j`, and
-   `ã_j, ã_j'` because `u` contains `A_0`.  So `[w(c), y]` lies in `T_0` and
-   maps to `1`.  The map `T_0 -> T_1` is injective (clause 3 of
-   [[kms-group-with-stop-relations-simulates-all-words]]), so the commutator is
-   `1`, and `T_0` is abelian.
+1. **Centrality.**  (Changed on 16 December 2026; the earlier argument used an embedding `T_0 -> T_1` that does not
+   exist.)  A full configuration word is the element `x_(1,w)` of `T_0` for a word `w` that contains
+   `A_0..A_(K+2)`.  By Step 1 (ii) and (iii) of
+   [[kms-group-with-stop-relations-simulates-all-words-proof]] it commutes with `a_j, a_j', A_j`, because `w`
+   contains `A_j`, and with `ã_j, ã_j', A_0`, because `w` contains `A_0`.  This uses only the relations
+   G2, G5 and G6.  And `T_0` is abelian.  So it is central.
 2. **INF.**  `M_e` is universally halting
    ([[clocked-search-machine-halts-universally-exactly-on-inf]]) and simple:
    at every nonzero command exactly one command applies.  So every full

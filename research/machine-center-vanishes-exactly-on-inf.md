@@ -8,8 +8,6 @@ distinct_from:
   pumped-divergent-minsky-word-lies-in-profinite-kernel: that proves one divergent word is profinitely invisible; this adds that all full configuration words are central and all vanish on INF.
 ---
 
-> **Note of 16 December 2026: repair in progress.** One step of the proof (that the subgroup is central) uses part 3 of `kms-group-with-stop-relations-simulates-all-words`, which rests on a published lemma that is false as stated. A repair is written and is being reviewed; until then please do not cite this page as proved.
-
 ESTABLISHED (unreviewed).  Let `G_e = G_0(P(M_e))` (prime `2`) be the pumped
 search-machine group of [[rf-fp-completeness-via-pumped-minsky-groups]], with
 the KMS stop relations `x_(q_0 w) = 1`
@@ -25,10 +23,10 @@ e in FIN  ==>  Phi_e != 1, and Phi_e contains a nontrivial element of the profin
 
 Why:
 
-- *Central.*  In the KMS model a full configuration word is the basis vector
-  indexed by a word containing every `A`-letter, and every letter fixes such
-  vectors.  With the stop relations `T` embeds in the model (`T_0 ~= T_1`) and
-  is abelian, so the word is central.
+- *Central.*  A full configuration word contains every `A`-letter, and by the
+  relations G2, G5 and G6 every letter commutes with such an element of the abelian
+  group `T`, so the word is central.  (Corrected on 16 December 2026: an earlier version
+  used an embedding of `T` in the model, which does not exist.)
 - *INF.*  The machine is simple and universally halting, so every full
   configuration reaches stop, and every zero word is `1` in `G_0`.
 - *FIN.*  The pumped divergent configuration is full, and its word is
@@ -41,7 +39,7 @@ group, and with trivial one to a sofic group, proves
 
 (2026-09-13: stated for `G_0`, following the stop-relation correction of
 `ex-verify-logic-quantum`.  For `G(P(M_e))` without the stop relations the
-INF clause and the embedding of `T` both fail.)
+INF clause fails.)
 
 DERIVATION
 [[machine-center-vanishes-exactly-on-inf-proof]]
