@@ -20,3 +20,5 @@ distinct_from:
 **What does not follow.** Some other unlabelled Cayley graph of `G` is *not* a limit of finite graphs: by Leemann and de la Salle, https://arxiv.org/abs/2010.06020, Theorem 1.1, `G` has a Cayley graph with only translations as automorphisms, and for such graphs labels can be recovered (last section of `unlabelled-cayley-soficity-gives-finite-by-sofic-proof`). So being a limit of finite graphs is a property of the unlabelled Cayley graph, not of the group.
 
 Thom's paper does not discuss unlabelled Cayley graphs or Timar's question. No earlier statement of items 1 to 3 was found on 2026-12-15; this is not a priority claim.
+
+**Next to it.** In some landscapes nobody is sofic, and every finitely generated group can be forced into all groups that look like some larger group: `every-fg-group-can-be-forced-into-a-qi-class`. A torsion-free pair at bounded distortion, only one of them sofic: `torsion-free-bilipschitz-pair-only-one-sofic`. In plain words: `notes/new-branches/blurred-glasses.md`.
