@@ -6168,6 +6168,17 @@ import GroupApproximation.NaiveEntropy.Statement
 import GroupApproximation.NaiveEntropy.Topological
 import GroupApproximation.NaiveEntropy.Translate
 import GroupApproximation.NaiveEntropy.Weights
+import GroupApproximation.PerfectOrGuessing.Algebra
+import GroupApproximation.PerfectOrGuessing.Blocks
+import GroupApproximation.PerfectOrGuessing.Compress
+import GroupApproximation.PerfectOrGuessing.Coordinates
+import GroupApproximation.PerfectOrGuessing.Cut
+import GroupApproximation.PerfectOrGuessing.Defs
+import GroupApproximation.PerfectOrGuessing.Families
+import GroupApproximation.PerfectOrGuessing.Guess
+import GroupApproximation.PerfectOrGuessing.Main
+import GroupApproximation.PerfectOrGuessing.Quality
+import GroupApproximation.PerfectOrGuessing.Separate
 import GroupApproximation.TwoTapes.Active
 import GroupApproximation.TwoTapes.Bridge
 import GroupApproximation.TwoTapes.Cells
