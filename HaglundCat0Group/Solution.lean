@@ -41,7 +41,7 @@ theorem main_result : ∃ (Γ : Type) (_ : Group Γ), IsCAT0Group Γ ∧
       ∀ (Y : Scwol.{u}) (G : ComplexOfGroups.{u, v} Y) (σ₀ : Y.V),
         G.IsSimple → (∀ σ, Finite (G.grp σ)) → G.HasCAT0Development.{u, v, w} σ₀ →
           IsEmpty (H ≃* G.fundamentalGroup σ₀) :=
-  ⟨Γ, inferInstance, isCAT0Group, fun H hH _ G σ₀ hs hf hd =>
+  ⟨Γ, (inferInstance : Group Γ), isCAT0Group, fun H hH _ G σ₀ hs hf hd =>
     no_simple_subgroup Z (fun _ => mem_Z_of_isOfFinOrder) z z_ne_one z_isOfFinOrder
       z_mem_of_finiteIndex H hH G σ₀ hs hf hd⟩
 

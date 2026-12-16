@@ -194,13 +194,10 @@ variable [Nonempty V]
 noncomputable instance : MetricSpace (Hull V) where
   dist F G := ⨆ x, |F.f x - G.f x|
   dist_self F := by
-    change (⨆ x, |F.f x - F.f x|) = 0
     simp only [sub_self, abs_zero, ciSup_const]
   dist_comm F G := by
-    change (⨆ x, |F.f x - G.f x|) = ⨆ x, |G.f x - F.f x|
     exact congrArg iSup (funext fun x => abs_sub_comm _ _)
   dist_triangle F G K := by
-    change (⨆ x, |F.f x - K.f x|) ≤ (⨆ x, |F.f x - G.f x|) + ⨆ x, |G.f x - K.f x|
     refine ciSup_le fun x => ?_
     have a := le_ciSup (bddAbove F G) x
     have b := le_ciSup (bddAbove G K) x

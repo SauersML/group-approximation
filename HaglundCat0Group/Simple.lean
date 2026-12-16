@@ -102,7 +102,7 @@ theorem mul_kill_inv_mem (hs : G.IsSimple) (hf : ∀ σ, Finite (G.grp σ)) {σ�
     obtain ⟨d, hd, e⟩ := ih
     have hp : G.IsPath σ₀ σ₀ (c * G.ofGrp σ x * c⁻¹) := (h.grp x).trans h.symm
     have ho : IsOfFinOrder (⟨c * G.ofGrp σ x * c⁻¹, hp⟩ : G.fundamentalGroup σ₀) := by
-      haveI := hf σ
+      have := hf σ
       obtain ⟨n, hn, hx⟩ := isOfFinOrder_iff_pow_eq_one.mp (isOfFinOrder_of_finite x)
       refine isOfFinOrder_iff_pow_eq_one.mpr ⟨n, hn, Subtype.ext ?_⟩
       change (c * G.grpHom σ x * c⁻¹) ^ n = 1

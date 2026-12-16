@@ -6,7 +6,7 @@ project:
     A CAT(0) group that is not virtually the fundamental group of a nonpositively curved simple
     complex of finite groups
   description: >-
-    Problem 20 (Haglund) in the list of Farb, Hruska and Thomas (arXiv:0803.2484v2, page 24) ends with
+    Problem 20 (Haglund) in the list of Farb, Hruska and Thomas (arXiv:0803.2484v2, June 2008, page 24) ends with
     the question: "Is there a CAT(0) group which is not virtually the fundamental group of any
     (nonpositively curved) simple complex of groups?" A complex of groups is simple if all its
     twisting elements are trivial. The answer is yes, if the local groups are finite, as they are for
@@ -27,7 +27,8 @@ project:
     follows from a theorem of Raghunathan (1984) on lattices in coverings of Spin(2,n) by the splitting
     argument used here. What was not found in print is the link to the question, and the example. The
     proof uses the axioms
-    propext, Classical.choice and Quot.sound. This text was written by Claude (Anthropic).
+    propext, Classical.choice and Quot.sound. AI agents, directed by Sauers, found the argument and wrote the
+    Lean proof and this text. No human expert has reviewed this work.
   # People only. Never list an AI model, agent or tool in these two fields.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
@@ -42,9 +43,9 @@ sources:
     type: original-proof
     relationship: other
     contributors:
-      - name: "Claude (Anthropic)"
+      - name: AI agents
         role: >-
-          found the argument and the group, wrote the Lean proof and the prose
+          found the argument and the group, wrote the Lean proof and the prose, directed by Sauers
     note: >-
       The answer was first written down in the notes of this project
       (research/cat0-group-that-is-never-a-simple-complex-of-groups.md on the main branch of
@@ -65,8 +66,8 @@ sources:
     authors: ["Benson Farb", "Chris Hruska", "Anne Thomas"]
     year: "2008"
     type: paper
-    id: "https://arxiv.org/abs/0803.2484"
-    location: "Problem 20, page 24, arXiv version 2"
+    id: "https://arxiv.org/abs/0803.2484v2"
+    location: "Problem 20, page 24, arXiv version 2 of 18 June 2008; the problem is not in version 1"
     relationship: background
     contributors:
       - name: "Frédéric Haglund"
@@ -114,8 +115,135 @@ sources:
     location: "Definitions I.8.2, II.1.1, III.C.1.1, III.C.2.1 and III.C.3.1 to III.C.3.5"
     relationship: background
     note: >-
-      The source of the definitions: CAT(0) spaces, proper actions, small categories without loops,
-      complexes of groups and their fundamental groups.
+      The standard source of the definitions: CAT(0) spaces, proper actions, small categories without
+      loops, complexes of groups and their fundamental groups. The book was not opened: the definitions
+      and their numbers were written from memory. Complexes of groups are also defined in section 2.3 of
+      the problem list, which was read; that section only sketches the fundamental group.
+
+  - title: "Complexes of groups and orbihedra"
+    authors: ["André Haefliger"]
+    year: "1991"
+    type: paper
+    location: "Group Theory from a Geometrical Viewpoint (Trieste 1990), World Scientific 1991"
+    relationship: background
+    note: >-
+      Complexes of groups, and their developability under nonpositive curvature. Not opened; cited from
+      the problem list.
+
+  - title: "Non-positively curved triangles of groups"
+    authors: ["John Stallings"]
+    year: "1991"
+    type: paper
+    location: "Group Theory from a Geometrical Viewpoint (Trieste 1990), World Scientific 1991"
+    relationship: background
+    note: >-
+      The theory of S. Gersten and J. Stallings, and the developability theorem. Not opened; cited from the
+      problem list.
+
+  - title: "Extensions centrales non résiduellement finies de groupes arithmétiques"
+    authors: ["Pierre Deligne"]
+    year: "1978"
+    type: paper
+    location: "C. R. Acad. Sci. Paris 287 (1978), 203-208"
+    relationship: background
+    note: >-
+      The first finite central extensions in which a central element lies in every subgroup of finite
+      index. Not opened.
+
+  - title: "Projective varieties with non-residually finite fundamental group"
+    authors: ["Domingo Toledo"]
+    year: "1993"
+    type: paper
+    location: "Publ. Math. IHES 77 (1993), 103-119, pages 104 and 105"
+    relationship: background
+    note: >-
+      Quotes the theorem of Raghunathan and reports its use by M. V. Nori and by F. Catanese and J. Kollár.
+
+  - title: "Complete square complexes"
+    authors: ["Daniel T. Wise"]
+    year: "2007"
+    type: paper
+    location: "Comment. Math. Helv. 82 (2007), Example 9.7"
+    relationship: background
+    note: >-
+      The first compact nonpositively curved complexes of finite groups such that every finite covering
+      keeps a nontrivial local group (thesis, 1996). They answer the first sentence of the problem.
+
+  - title: "Controlled embeddings into groups that have no non-trivial finite quotients"
+    authors: ["Martin R. Bridson"]
+    year: "1998"
+    type: paper
+    id: "https://arxiv.org/abs/math/9810188"
+    location: "3.6 and 3.7"
+    relationship: background
+    note: >-
+      Another example of this kind.
+
+  - title: "Lattices in a product of trees, hierarchically hyperbolic groups and virtual torsion-freeness"
+    authors: ["Sam Hughes"]
+    year: "2022"
+    type: paper
+    id: "https://arxiv.org/abs/2105.02847"
+    relationship: background
+    note: >-
+      CAT(0) lattices that are not virtually torsion-free. Seen only in excerpts.
+
+  - title: "Embedding theorems for groups"
+    authors: ["Graham Higman", "B. H. Neumann", "Hanna Neumann"]
+    year: "1949"
+    type: paper
+    location: "J. London Math. Soc. 24 (1949), 247-254"
+    relationship: background
+    note: >-
+      HNN extensions, used from Mathlib (C. Hughes). Not opened.
+
+  - title: "The word problem"
+    authors: ["John L. Britton"]
+    year: "1963"
+    type: paper
+    location: "Ann. of Math. 77 (1963), 16-32"
+    relationship: background
+    note: >-
+      The lemma on reduced words in HNN extensions, used from Mathlib (C. Hughes). Not opened.
+
+  - title: "Some two-generator one-relator non-Hopfian groups"
+    authors: ["Gilbert Baumslag", "Donald Solitar"]
+    year: "1962"
+    type: paper
+    location: "Bull. Amer. Math. Soc. 68 (1962), 199-201"
+    relationship: background
+    note: >-
+      For groups of this kind a similar argument by repeated conjugation is known. Not opened.
+
+  - title: "Arbres, amalgames, SL₂"
+    authors: ["Jean-Pierre Serre"]
+    year: "1977"
+    type: book
+    location: "Astérisque 46"
+    relationship: background
+    note: >-
+      Groups that act on trees; written with H. Bass. Not opened.
+
+  - title: "Abstract length functions in groups"
+    authors: ["Ian M. Chiswell"]
+    year: "1976"
+    type: paper
+    location: "Math. Proc. Cambridge Philos. Soc. 80 (1976)"
+    relationship: background
+    note: >-
+      Trees from length functions, after R. C. Lyndon (1963). The four-point condition for trees is known
+      from P. Buneman (1974), and similar hulls of metric spaces from J. R. Isbell (1964) and A. W. M. Dress
+      (1984). None of these was opened.
+
+  - title: "Groupes réductifs sur un corps local I"
+    authors: ["François Bruhat", "Jacques Tits"]
+    year: "1972"
+    type: paper
+    location: "Publ. Math. IHES 41 (1972)"
+    relationship: background
+    note: >-
+      The fixed point theorem, after É. Cartan, and the inequality for midpoints. Not opened; the fixed
+      point theorem is quoted in section 2.2 of the problem list.
 
 related_formalizations: []
 
@@ -138,13 +266,11 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude (Anthropic)"]
-      framework: Claude Code
-      tool_setup: >-
-        Claude Code agents; Lean compiled on GitHub Actions
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
   notes: >-
     Sauers directed the project. AI agents found the argument, wrote the Lean files and the prose, and
-    compared the statement with the question.
+    compared the statement with the question. The AI systems used are not named here.
 
 fidelity:
   divergences: >-
@@ -154,8 +280,8 @@ fidelity:
     property. It says nothing about nonpositively curved complexes whose development is not complete;
     without completeness the question has a trivial answer, since every finitely presented group is the
     fundamental group of an open subset of five-dimensional Euclidean space. (2) The local groups are
-    assumed to be finite; the printed question does not say so, but without this it has a trivial
-    answer. Points (1) and (2) make the theorem weaker than a literal "yes". (3) Y is any small
+    assumed to be finite. This is our reading: the printed question does not say so, but without it the
+    question has a trivial answer. Points (1) and (2) make the theorem weaker than a literal "yes". (3) Y is any small
     category without loops, not only that of a polyhedral complex; it need not be finite or
     connected. (4) Only the last sentence of Problem 20 is stated.
 
@@ -167,8 +293,9 @@ review:
     of finite groups with a complete development, "stronger". Both found that the remarks claimed too
     much for complexes whose development is not complete; the remarks were corrected, and neither has
     read the corrected text. They did not check the proof, and they could not compare the numbers of the
-    definitions in the book of Bridson and Haefliger with the book. No human expert has reviewed this
-    work.
+    definitions in the book of Bridson and Haefliger with the book. Another AI agent of the project went
+    through the argument on paper and found no wrong step; it did not read the Lean files. No human
+    expert has reviewed this work.
 
 alignment:
   namespace: HaglundCat0Group
@@ -176,11 +303,23 @@ alignment:
     - source: "Farb, Hruska and Thomas, arXiv:0803.2484v2, Problem 20 (Haglund), page 24, last sentence"
       lean: HaglundCat0Group.main_result
       module: HaglundCat0Group.Challenge
-      status: "proof complete and compiled with Lean and Mathlib v4.32.0; the build with v4.37.0 is pending"
+      status: "proof complete; compiled with Lean and Mathlib v4.32.0 on another branch of this repository, not yet with v4.37.0 when this text was written"
       note: >-
         The Lean theorem gives the answer yes, for simple complexes of finite groups with complete
         developments and with the differences listed under fidelity.
 
 acknowledgements: >-
-  Built on Lean 4 and Mathlib, in particular on its HNN extensions and their normal forms. The groups
-  of Ian Leary and Ashot Minasyan are the starting point of the example.
+  The question is Frédéric Haglund's, from the list of B. Farb, C. Hruska and A. Thomas. The groups of
+  Ian Leary and Ashot Minasyan are the starting point of the example. M. S. Raghunathan proved in 1984 the
+  theorem from which an answer also follows; the first finite central extensions with this property are
+  P. Deligne's, and D. Toledo, M. V. Nori, F. Catanese and J. Kollár carried the theorem further. Complexes of
+  groups are due to S. Gersten, J. Stallings and A. Haefliger, and the definitions follow the book of
+  M. R. Bridson and A. Haefliger; CAT(0) spaces to M. Gromov, after É. Cartan, A. D. Alexandrov and
+  V. A. Toponogov. D. T. Wise, M. R. Bridson and S. Hughes had CAT(0) groups with torsion in every subgroup
+  of finite index. The proof uses HNN extensions (G. Higman, B. H. Neumann, H. Neumann) with the lemma of
+  J. L. Britton, both in Mathlib by C. Hughes; groups that act on trees, after J.-P. Serre and H. Bass;
+  length functions and trees, after R. C. Lyndon, I. M. Chiswell, P. Buneman, J. R. Isbell and
+  A. W. M. Dress; and the fixed point theorem of É. Cartan, F. Bruhat and J. Tits. One step is similar to
+  an argument for groups of G. Baumslag and D. Solitar, and the inequality for CAT(0) comes from
+  M. Stewart's theorem. An earlier proof used the groups of M. Burger and S. Mozes. Built on Lean 4 and
+  Mathlib, with the work of all their contributors. We claim no approval by anybody cited here.

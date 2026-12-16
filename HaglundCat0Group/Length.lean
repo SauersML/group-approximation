@@ -231,7 +231,7 @@ theorem tlen_join (y : List (ℤˣ × G)) : ∀ (x : List (ℤˣ × G)) (r p q :
         exact hneg c hc hac)
       have e : (of r * ev φ (a :: x) * of p * (ev φ (b :: y))⁻¹ * of q : HNNExtension G A B φ) =
           of r * ev φ ((-b.1, 1) :: (a.1, a.2 * p * b.2⁻¹) :: x) * of 1 * (ev φ y)⁻¹ * of q := by
-        simp only [ev, map_mul, map_inv, mul_inv_rev, ht, map_one, mul_one, one_mul, mul_assoc]
+        simp only [ev, map_mul, map_inv, mul_inv_rev, ht, map_one, mul_one, mul_assoc]
       rw [e, k, List.length_cons, List.length_cons, List.length_cons, List.length_cons]
       omega
 
@@ -359,11 +359,8 @@ noncomputable instance : PseudoMetricSpace (Vertex φ) where
   dist_self g := by
     rw [inv_mul_cancel, tlen_one, Nat.cast_zero]
   dist_comm g h := by
-    change (tlen φ (g.val⁻¹ * h.val) : ℝ) = (tlen φ (h.val⁻¹ * g.val) : ℝ)
     rw [← tlen_inv φ (g.val⁻¹ * h.val), mul_inv_rev, inv_inv]
   dist_triangle g h k := by
-    change (tlen φ (g.val⁻¹ * k.val) : ℝ) ≤
-      (tlen φ (g.val⁻¹ * h.val) : ℝ) + (tlen φ (h.val⁻¹ * k.val) : ℝ)
     exact_mod_cast tlen_triangle φ g.val h.val k.val
 
 theorem dist_vtx (g h : HNNExtension G A B φ) :

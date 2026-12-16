@@ -95,7 +95,7 @@ example : ¬ IsCAT0 (ℝ × ℝ) := by
 
 /-- Finite groups are CAT(0) groups: they act on a point. -/
 theorem isCAT0Group_of_finite (Q : Type*) [Group Q] [Finite Q] : IsCAT0Group Q :=
-  ⟨PUnit, inferInstance, 1, inferInstance, isCAT0_of_subsingleton _,
+  ⟨PUnit, (inferInstance : MetricSpace PUnit), 1, ⟨PUnit.unit⟩, isCAT0_of_subsingleton _,
     fun _ => ⟨1, one_pos, Set.toFinite _⟩, Set.univ, isCompact_univ,
     fun x => ⟨1, x, Set.mem_univ _, rfl⟩⟩
 
@@ -197,7 +197,7 @@ theorem IsCAT0Group.countable {Γ : Type*} [Group Γ] (h : IsCAT0Group Γ) : Cou
 /-- The additive group of the real numbers is not a CAT(0) group. -/
 example : ¬ IsCAT0Group (Multiplicative ℝ) := by
   intro h
-  haveI : Countable ℝ := h.countable
+  have : Countable ℝ := h.countable
   exact Cardinal.not_countable_real Set.countable_univ
 
 /-! ### Complexes of groups over one point -/
@@ -280,7 +280,8 @@ theorem pointComplex_fundamentalGroup :
 /-- The complex over one point has a CAT(0) development: a point. -/
 theorem pointComplex_hasCAT0Development :
     (pointComplex Q).HasCAT0Development.{0, 0, w} PUnit.unit := by
-  refine ⟨PUnit, inferInstance, 1, inferInstance, inferInstance, isCAT0_of_subsingleton _,
+  refine ⟨PUnit, (inferInstance : MetricSpace PUnit), 1, ⟨PUnit.unit⟩, inferInstance,
+    isCAT0_of_subsingleton _,
     fun _ => ⟨PUnit.unit, 1, .nil, fun γ _ => ?_⟩⟩
   obtain ⟨q, hq⟩ := pointComplex_path Q (ComplexOfGroups.isPath_coe γ)
   exact ⟨q, by rw [one_mul, inv_one, mul_one]; exact hq⟩

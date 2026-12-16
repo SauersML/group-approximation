@@ -88,7 +88,7 @@ theorem IsCAT0.exists_fixed [CompleteSpace X] [Nonempty X] (h : IsCAT0 X) (g : X
       rw [← hI]
       have : (0 : ℝ) < 1 / ((k : ℝ) + 1) := by positivity
       linarith
-    haveI : Nonempty X := ⟨p⟩
+    have : Nonempty X := ⟨p⟩
     exact exists_lt_of_ciInf_lt hk
   choose x hx using hex
   have hmono : ∀ N k : ℕ, N ≤ k → 1 / ((k : ℝ) + 1) ≤ 1 / ((N : ℝ) + 1) := by

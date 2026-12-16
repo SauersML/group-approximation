@@ -164,13 +164,13 @@ theorem c₁_ne : c₁ ≠ 0 := fun h => absurd (congrArg Zsqrtd.re h) (by decid
 theorem c₂_ne : c₂ ≠ 0 := fun h => absurd (congrArg Zsqrtd.re h) (by decide)
 
 theorem c₁_norm : ((c₁.re * c₁.re + c₁.im * c₁.im : ℤ) : ZMod 5) = 0 := by
-  first | decide | rfl
+  decide
 
 theorem c₂_norm : ((c₂.re * c₂.re + c₂.im * c₂.im : ℤ) : ZMod 5) = 0 := by
-  first | decide | rfl
+  decide
 
 theorem c₁_mul_c₂ : c₁ * c₂ = 5 := by
-  first | decide | rfl
+  decide
 
 /-- `(w, c) ↦ ((2 - i) w, c)`. -/
 def α : Multiplicative (GaussianInt × ZMod 5) →* P := stretch c₁ c₁_norm
@@ -228,7 +228,7 @@ theorem z_ne_one : z ≠ 1 := by
 theorem z_pow : z ^ 5 = 1 := by
   have h : (⟨0, 1⟩ : P) ^ 5 = 1 := by
     have h1 : P.cenHom (Multiplicative.ofAdd 1) ^ 5 = 1 := by
-      have h2 : (Multiplicative.ofAdd (1 : ZMod 5)) ^ 5 = 1 := by first | decide | rfl
+      have h2 : (Multiplicative.ofAdd (1 : ZMod 5)) ^ 5 = 1 := by decide
       rw [← map_pow, h2, map_one]
     exact h1
   have h2 : z ^ 5 = of ((⟨0, 1⟩ : P) ^ 5) := (map_pow (of : P →* Γ) _ 5).symm
@@ -246,10 +246,10 @@ theorem conj_t (w : GaussianInt) (c : ZMod 5) :
 
 /-! ### `z` lies in every subgroup of finite index -/
 
-theorem coprime_c : IsCoprime c₁ c₂ := ⟨⟨-1, 0⟩, ⟨1, -1⟩, by first | decide | rfl⟩
+theorem coprime_c : IsCoprime c₁ c₂ := ⟨⟨-1, 0⟩, ⟨1, -1⟩, by decide⟩
 
 theorem eq_zero_of_two_mul {x : ZMod 5} (h : 2 * x = 0) : x = 0 := by
-  have h5 : (5 : ZMod 5) = 0 := by first | decide | rfl
+  have h5 : (5 : ZMod 5) = 0 := by decide
   linear_combination 3 * h - x * h5
 
 theorem dvd_of_om {v : GaussianInt} (h : ∀ w, om v w = 0) : ∃ u, v = c₁ * (c₂ * u) := by
@@ -273,7 +273,7 @@ theorem dvd_of_om {v : GaussianInt} (h : ∀ w, om v w = 0) : ∃ u, v = c₁ * 
 
 theorem z_mem_of_cen {N : Subgroup Γ} {c : ZMod 5} (hc : c ≠ 0) (h : (of (⟨0, c⟩ : P) : Γ) ∈ N) :
     z ∈ N := by
-  haveI : Fact (Nat.Prime 5) := ⟨by norm_num⟩
+  have : Fact (Nat.Prime 5) := ⟨by norm_num⟩
   have h1 := N.pow_mem h (c⁻¹).val
   have h2 : (⟨0, c⟩ : P) ^ (c⁻¹).val = ⟨0, 1⟩ := by
     have h3 : P.cenHom (Multiplicative.ofAdd c) ^ (c⁻¹).val =
@@ -286,7 +286,7 @@ theorem z_mem_of_cen {N : Subgroup Γ} {c : ZMod 5} (hc : c ≠ 0) (h : (of (⟨
 
 /-- If a normal subgroup does not contain `z`, then the vertex group meets it only in elements
 `(v, c)` with `v` divisible by all powers of `2 - i`. -/
-theorem pow_dvd_of_mem {N : Subgroup Γ} [N.Normal] (hz : z ∉ N) (n : ℕ) :
+theorem pow_dvd_of_mem {N : Subgroup Γ} [hN : N.Normal] (hz : z ∉ N) (n : ℕ) :
     ∀ (v : GaussianInt) (c : ZMod 5), (of (⟨v, c⟩ : P) : Γ) ∈ N → c₁ ^ n ∣ v := by
   induction n with
   | zero => intro v c _; rw [pow_zero]; exact one_dvd v
@@ -299,13 +299,13 @@ theorem pow_dvd_of_mem {N : Subgroup Γ} [N.Normal] (hz : z ∉ N) (n : ℕ) :
       refine hz (z_mem_of_cen hne ?_)
       have h1 : (of (⟨v, c⟩ : P) : Γ) *
           (of (⟨w, 0⟩ : P) * (of (⟨v, c⟩ : P))⁻¹ * (of (⟨w, 0⟩ : P))⁻¹) ∈ N :=
-        N.mul_mem h (Subgroup.Normal.conj_mem inferInstance _ (N.inv_mem h) _)
+        N.mul_mem h (hN.conj_mem _ (N.inv_mem h) _)
       rw [← map_inv, ← map_inv, ← map_mul, ← map_mul, ← map_mul, P.commutator] at h1
       exact h1
     obtain ⟨u, rfl⟩ := dvd_of_om hom
     have h2 : (of (⟨c₂ * (c₂ * u), c⟩ : P) : Γ) ∈ N := by
       rw [← conj_t]
-      exact Subgroup.Normal.conj_mem inferInstance _ h _
+      exact hN.conj_mem _ h _
     have h3 := ih _ _ h2
     have cop : IsCoprime (c₁ ^ n) c₂ := coprime_c.pow_left
     have h4 := cop.dvd_of_dvd_mul_left (cop.dvd_of_dvd_mul_left h3)
@@ -319,7 +319,7 @@ theorem not_all_pow_dvd {m : ℕ} (hm : 0 < m) : ∃ n : ℕ, ¬ c₁ ^ n ∣ (m
     rw [map_pow] at h2
     have h3 : Zsqrtd.normMonoidHom ((m : ℕ) : GaussianInt) = (m : ℤ) * m := Zsqrtd.norm_natCast m
     rwa [h3] at h2
-  have h4 : (Zsqrtd.normMonoidHom c₁ : ℤ) = 5 := by first | decide | rfl
+  have h4 : (Zsqrtd.normMonoidHom c₁ : ℤ) = 5 := by decide
   rw [h4] at h1
   have h5 : 5 ^ (m * m) ∣ m * m := by exact_mod_cast h1
   have h6 := Nat.le_of_dvd (Nat.mul_pos hm hm) h5

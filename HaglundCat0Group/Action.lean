@@ -49,7 +49,7 @@ theorem c₁_ne' : (c₁ : ℂ) ≠ 0 := fun h => c₁_ne (GaussianInt.toComplex
 theorem c₂_ne' : (c₂ : ℂ) ≠ 0 := fun h => c₂_ne (GaussianInt.toComplex_eq_zero.mp h)
 
 theorem norm_c_eq : ‖(c₂ : ℂ)‖ = ‖(c₁ : ℂ)‖ := by
-  have h : c₂.norm = c₁.norm := by first | decide | rfl
+  have h : c₂.norm = c₁.norm := by decide
   rw [Complex.norm_def, Complex.norm_def, ← GaussianInt.intCast_real_norm,
     ← GaussianInt.intCast_real_norm, h]
 
@@ -472,7 +472,8 @@ theorem isCompact_compactPart : IsCompact compactPart := by
   exact (continuousOn_edge.comp continuousOn_fst fun q hq => hq.1).prodMk continuousOn_snd
 
 /-- Every complex number is close to a multiple of `2 + i` in `ℤ[i]`. -/
-theorem exists_lattice (x : ℂ) : ∃ v : GaussianInt, ‖x - ((c₂ * v : GaussianInt) : ℂ)‖ ≤ ‖(c₂ : ℂ)‖ := by
+theorem exists_lattice (x : ℂ) :
+    ∃ v : GaussianInt, ‖x - ((c₂ * v : GaussianInt) : ℂ)‖ ≤ ‖(c₂ : ℂ)‖ := by
   refine ⟨⟨round (x / c₂).re, round (x / c₂).im⟩, ?_⟩
   have h1 : x - ((c₂ * ⟨round (x / c₂).re, round (x / c₂).im⟩ : GaussianInt) : ℂ) =
       (c₂ : ℂ) * (x / c₂ - ((⟨round (x / c₂).re, round (x / c₂).im⟩ : GaussianInt) : ℂ)) := by
@@ -518,7 +519,8 @@ theorem act_cocompact (x : Space) : ∃ g : Γ, ∃ y ∈ compactPart, act g y =
 
 /-- `Γ` is a CAT(0) group. -/
 theorem isCAT0Group : IsCAT0Group Γ :=
-  ⟨Space, inferInstance, act, ⟨base⟩, isCAT0_space, act_proper, compactPart, isCompact_compactPart,
+  ⟨Space, (inferInstance : MetricSpace Space), act, ⟨base⟩, isCAT0_space, act_proper,
+    compactPart, isCompact_compactPart,
     act_cocompact⟩
 
 /-! ### Completeness and torsion -/
@@ -546,7 +548,7 @@ noncomputable instance : ProperSpace Space where
 /-- Every element of finite order lies in the central subgroup `Z`. -/
 theorem mem_Z_of_isOfFinOrder {g : Γ} (hg : IsOfFinOrder g) : g ∈ Z := by
   obtain ⟨n, hn, hgn⟩ := isOfFinOrder_iff_pow_eq_one.mp hg
-  haveI : Nonempty Space := ⟨base⟩
+  have : Nonempty Space := ⟨base⟩
   obtain ⟨x, hx⟩ := isCAT0_space.exists_fixed (act g) n hn (by rw [← map_pow, hgn, map_one])
   have hF : actT g x.fst = x.fst := congrArg (fun y : Space => y.fst) hx
   obtain ⟨h, s, h0, h1, hs⟩ := exists_edge x.fst

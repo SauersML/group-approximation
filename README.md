@@ -1,20 +1,83 @@
 # A CAT(0) group that is not virtually the group of a nonpositively curved simple complex of finite groups
 
 **In short.** This package answers only the last sentence of Haglund's Problem 20, for complexes of
-*finite* groups with *complete* developments. The printed question names neither condition; without
-either one it has a trivial answer. The step from "nonpositively curved" to the property used in the
+*finite* groups with *complete* developments. The printed question names neither condition; that the
+local groups are finite is our reading. Without either condition the question has a trivial answer. The
+step from "nonpositively curved" to the property used in the
 Lean statement is quoted, not proved. No earlier answer was found in print, but the answer follows
-from a theorem of Raghunathan of 1984 by an easy splitting argument (see "What is not new"). No human
-expert has reviewed this work.
+from a theorem of Raghunathan of 1984 by an easy splitting argument (see "An answer was close at hand
+since 1984"). AI agents, directed by Sauers, found the argument and wrote the Lean proof and this text. No
+human expert has reviewed this work.
 
 A complex of groups is a way to describe a group that acts on a polyhedral complex: it records the
 quotient, the stabilizers of the cells, the inclusions between them, and certain *twisting elements*
 that measure how far the inclusions are from being compatible. It is *simple* if all twisting
-elements are trivial. Frédéric Haglund asked whether every CAT(0) group is, up to finite index, the
-fundamental group of a simple complex of groups that is nonpositively curved. The answer is no, for
+elements are trivial. Frédéric Haglund asked, in a list of problems printed in 2008, whether every CAT(0)
+group is, up to finite index, the fundamental group of a simple complex of groups that is nonpositively
+curved. The answer is no, for
 complexes of finite groups with complete developments; without these two conditions the question has a
 trivial answer. This package gives an explicit group and proves the Lean statement completely: it has
 no hypothesis taken from the literature.
+
+## What this builds on
+
+Works marked with ° were not opened for this package; they are cited from the works named here or from
+general knowledge. The others were read, by AI agents, in the parts that are used.
+
+**The question and its notions**
+
+* The question is Frédéric Haglund's. It was printed in 2008 by Benson Farb, Chris Hruska and Anne Thomas
+  (full reference below).
+* Complexes of groups are due to S. Gersten and J. Stallings (*Non-positively curved triangles of
+  groups*°, in: Group Theory from a Geometrical Viewpoint, 1991) and to A. Haefliger (*Complexes of groups
+  and orbihedra*°, in the same book). That a nonpositively curved complex of groups is developable is a
+  theorem of Stallings and Haefliger. Complexes of groups, "simple" and "nonpositively curved" are defined
+  in section 2.3 of the problem list, which only sketches the fundamental group. For the fundamental group,
+  small categories without loops, CAT(0) spaces and proper actions the source is M. R. Bridson and
+  A. Haefliger, *Metric Spaces of Non-Positive Curvature*°, Springer 1999. These definitions, and the numbers
+  from that book in our files, were written from memory and not compared with the book.
+* CAT(0) spaces were named by M. Gromov (*Hyperbolic groups*°, 1987), after É. Cartan, A. D. Alexandrov
+  and V. A. Toponogov.
+
+**The steps of the proof**
+
+* *The group.* Without its centre it is one of the groups of Ian Leary and Ashot Minasyan, *Commensurating
+  HNN extensions: nonpositive curvature and biautomaticity*°, Geometry & Topology 25 (2021), 1819-1860,
+  [arXiv:1907.03515](https://arxiv.org/abs/1907.03515). They proved that their groups of this kind are
+  CAT(0), by the action on the product of a tree and the plane that is used here, and decided which are
+  residually finite. HNN extensions are due to G. Higman, B. H. Neumann and H. Neumann, *Embedding theorems
+  for groups*°, J. London Math. Soc. 24 (1949), 247-254, with the lemma of J. L. Britton, *The word
+  problem*°, Ann. of Math. 77 (1963), 16-32. Both are in Mathlib, by C. Hughes.
+* *A central element in every subgroup of finite index.* The first finite central extensions of this kind
+  are due to P. Deligne, *Extensions centrales non résiduellement finies de groupes arithmétiques*°, C. R.
+  Acad. Sci. Paris 287 (1978), 203-208. M. S. Raghunathan proved it for the cocompact lattices described
+  below, in 1984. M. V. Nori, and independently F. Catanese and J. Kollár, used his theorem for fundamental
+  groups of projective varieties, as D. Toledo reports (*Projective varieties with non-residually finite
+  fundamental group*, Publ. Math. IHES 77 (1993), 103-119). Our proof, by repeated conjugation with the
+  stable letter, is similar to the known argument for groups of G. Baumslag and D. Solitar, *Some
+  two-generator one-relator non-Hopfian groups*°, Bull. Amer. Math. Soc. 68 (1962), 199-201.
+* *Finite local groups that no finite covering removes.* D. T. Wise found the first compact examples
+  (thesis, 1996; *Complete square complexes*, Comment. Math. Helv. 82 (2007), Example 9.7). M. R. Bridson
+  has another one ([arXiv:math/9810188](https://arxiv.org/abs/math/9810188), 3.7), and S. Hughes has CAT(0)
+  lattices in products of trees that are not virtually torsion-free
+  ([arXiv:2105.02847](https://arxiv.org/abs/2105.02847)°).
+* *The tree.* Groups that act on trees: J.-P. Serre, *Arbres, amalgames, SL₂*°, Astérisque 46 (1977),
+  written with H. Bass. Lengths that define a tree: R. C. Lyndon, *Length functions in groups*°, Math.
+  Scand. 12 (1963), and I. M. Chiswell, *Abstract length functions in groups*°, Math. Proc. Cambridge
+  Philos. Soc. 80 (1976). The four-point condition is known from P. Buneman, *A note on the metric
+  properties of trees*°, J. Combin. Theory Ser. B 17 (1974). Our tree of functions is similar to the hulls
+  of J. R. Isbell (1964)° and A. W. M. Dress (1984)°.
+* *Fixed points.* An isometry of finite order of a complete CAT(0) space has a fixed point: É. Cartan°, and
+  F. Bruhat and J. Tits, *Groupes réductifs sur un corps local I*°, Publ. Math. IHES 41 (1972). The problem
+  list quotes the theorem in section 2.2. The inequality by which we check CAT(0) is the theorem of
+  M. Stewart (1746) with "at most" in the place of "equal"; for midpoints it is the inequality of Bruhat
+  and Tits.
+* *Simple complexes split.* This is close to folklore. We know no source for exactly this statement.
+* *The first proof* of the answer in this project used the simple groups of M. Burger and S. Mozes,
+  *Lattices in product of trees*°, Publ. Math. IHES 92 (2000), 151-194. The proof here does not.
+* *Lean 4 and Mathlib*, with the work of all their contributors.
+
+We claim no approval by anybody cited here.
 
 ## The question
 
@@ -26,9 +89,14 @@ polyhedral complexes and their lattices*, arXiv:0803.2484v2 (2008), Problem 20 (
 > which is not virtually the fundamental group of *any* (nonpositively curved) simple complex of
 > groups?
 
+**Year: 2008.** The problem is in version 2 of the list, of 18 June 2008, and not in version 1, of 17 March
+2008. We found no older source, and we do not know whether Haglund asked it elsewhere before. The list was
+also printed in *Geometry, Rigidity, and Group Actions*, University of Chicago Press 2011, 515-560; we did
+not open the book.
+
 **Only the last sentence is answered here.** The first sentence follows from examples of Wise (thesis,
 1996; *Complete square complexes*) and of Bridson (arXiv:math/9810188) that are older than the list.
-The negatively curved part is not treated.
+The second one, the negatively curved setting, is not treated.
 
 **Search for earlier answers.** No earlier answer to the last sentence was found. AI agents searched
 the web several times up to 16 December 2026; on that day one of them also looked at the three papers
@@ -58,8 +126,9 @@ Differences from the printed question:
   question has a trivial answer: every finitely presented group is the fundamental group of an open
   subset of five-dimensional Euclidean space, which can be triangulated by infinitely many straight
   simplices.
-* **The local groups are finite**, as they are for proper actions. The printed question does not say
-  this, so this too makes the theorem weaker than a literal "yes". Without it the question has a
+* **The local groups are finite: this is our reading.** They are finite for proper actions, but the
+  printed question does not say it, so this too makes the theorem weaker than a literal "yes". Without
+  it the question has a
   trivial answer: every CAT(0) group is the local group of a complex of groups over one point.
 * `Y` is any small category without loops, as in Bridson and Haefliger, not only the category of cells
   of a polyhedral complex. It need not be finite or connected.
@@ -98,15 +167,9 @@ Modulo `z` this is one of the groups of Leary and Minasyan.
    of `z` for all `g` in `H`. So `S` has finite index in `Γ`, and by 1 it contains `z`. But `r(z) = 1`,
    so `z = r(z) = 1`, a contradiction.
 
-**What is not new.** The groups without the centre are due to Ian Leary and Ashot Minasyan
-(*Commensurating HNN extensions: nonpositive curvature and biautomaticity*, Geometry & Topology 25
-(2021), arXiv:1907.03515), who proved that they are CAT(0) and decided which are residually finite.
-Finite central extensions in which a central element lies in every subgroup of finite index go back
-to Deligne (1978). CAT(0) groups in which every subgroup of finite index has torsion were known
-before, among others from Wise and from Sam Hughes (arXiv:2105.02847). The splitting in step 4 is
-close to folklore.
+## An answer was close at hand since 1984
 
-**An answer was close at hand since 1984.** M. S. Raghunathan (*Torsion in cocompact lattices in
+M. S. Raghunathan (*Torsion in cocompact lattices in
 coverings of Spin(2,n)*, Math. Ann. 266 (1984), 403-419) proved for odd `n ≥ 3`: every lattice in the
 universal covering of `Spin(2,n)` contains `8 π₁`, where `π₁ ≅ ℤ` is the kernel of the covering map. The
 corrigendum (Math. Ann. 303 (1995), 575-578) repairs one step of the proof and confirms the result. Take
@@ -127,13 +190,15 @@ and Mozes. The proof here needs neither them nor any other deep theorem.
 `Palomar package` builds the package, prints the axioms of the compared theorem
 (only `propext`, `Classical.choice` and `Quot.sound` are allowed) and, when the commit message asks for it, runs the
 complete Palomar preflight. `HaglundCat0Group/ModelTests.lean` tries every definition on
-known examples and is not part of the statement. Among them: an uncountable group is not a CAT(0)
-group, and the projective plane with trivial local groups has no CAT(0) development.
+known examples and is not part of the statement. When this text was written, the proof had been compiled
+with Lean and Mathlib v4.32.0 on another branch of this repository, and not yet with v4.37.0. Among the
+tests: an uncountable group is not a CAT(0) group, and the projective plane with trivial local groups has
+no CAT(0) development.
 
 ## How it was made
 
-The project is directed by Sauers. The mathematics, the Lean files and this text were written by AI
-agents (Claude, by Anthropic), running in Claude Code. Two separate AI agents that had no part in the
+AI agents, directed by Sauers, found the argument and the group and wrote the Lean proof and all text. The
+AI systems used are not named here. Two separate AI agents that had no part in the
 proof compared the statement with the printed question and found no wrong definition; both found that
 the remarks had claimed too much for developments that are not complete, and this was corrected. No
 human expert has reviewed this work.
