@@ -69,15 +69,40 @@ Proofs and sources: [the table](../../research/action-densities-of-well-known-gr
 kinds of pictures come in about the same number, the good and the bad. Then the count notices only one thing: that there are no
 exact pictures with the given mixture at all.
 
+## A finer ruler
+
+`d!` counts free choices of arrows. There is a finer ruler, `2^d`: the number of ways to write a label 0 or 1 at each of `d` dots.
+On it one cannot count pictures, because moving a small share of the arrows already gives more pictures than any power of `2^d`. So
+we count *kinds*: the largest number of pictures no two of which become nearly equal after renumbering. This is a test too: if
+every almost picture can be repaired, there are not more kinds of almost pictures than there are exact pictures up to renumbering
+with `d` dots or a few more.
+
+| Ruler | It counts | An example where it is the first to notice a difference |
+|---|---|---|
+| Are there exact pictures at all? | existence | infinite amenable groups without finite quotients |
+| powers of `d!` | choices of arrows | some products of alternating groups |
+| powers of `2^d` | choices of labels | a group of lamps, see below |
+| none of these three | | two free letters and a third that commutes with both |
+
+Each row is about one suitable mixture. *The group of lamps.* Take a group P whose finite pictures come in very different sizes with
+wide gaps between them, and hang a lamp, on or off, at each of its elements. In a gap there is an almost picture in one large piece
+that holds together firmly. Labels on its dots give about `2^(d/2)` kinds. The exact pictures of that size consist of many small
+pieces, and labels on many equal small pieces give far fewer kinds. The ruler `d!` sees no difference there.
+
+For the last row the finer ruler fails for the opposite reason: both numbers of kinds are larger than every power of `2^d`. So `d!`
+is too coarse for this group and `2^d` is too fine. For amenable groups the number of kinds stays bounded
+([statements and proofs](../../research/rulers-for-counting-almost-actions.md)).
+
 ## Open
 
 - Is there a group with equal numbers for every mixture that is not *flexibly* stable, that is, not even with extra dots?
 - Is `b` always at least the first L2-Betti number of an infinite group, a standard measure of its freedom? This is known for some
   classes ([statement](../../research/free-by-cyclic-groups-have-many-almost-actions.md)).
-- Is there a finer ruler, for instance powers of `2^d`, that still sees something when `d!` sees nothing?
+- Is there a ruler that notices the difference for two free letters and a third that commutes with both?
+- Does `2^d` see something for a group without lamps, for instance for P itself?
 
 **What it does not do.** Some pictures always exist, for example the one with loops only. The count does not say whether every group
 has almost pictures in which almost no dot is led back by a word unless the rules force it. Groups that have them are called sofic.
 
-*Status.* The statements behind this page were read by independent AI agents, and so was an earlier version of the page. Nothing is
-formalised.
+*Status.* The statements behind this page were read by independent AI agents, and so was an earlier version of the page, without the
+section on the finer ruler. Nothing is formalised.

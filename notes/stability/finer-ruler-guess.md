@@ -24,3 +24,13 @@ eps*: the largest number of almost actions no two of which become `eps`-close af
 
 **What would refute it.** For 2: an upper bound of the form `C^d` for the types of nearly free exact actions of F_2 x Z. For 3: exact
 actions of the group on one large piece of almost the same size.
+
+## Outcome (added on 2026-12-16)
+
+All three guesses are now proved near suitable limits, in `rulers-for-counting-almost-actions` (read by one independent AI agent).
+
+- Guess 1: yes, the number of types is bounded for amenable groups.
+- Guess 2: yes. The exact rate `(d!)^(1/k)` was not proved, only a lower bound `(d!)^(c/k)` with c > 0. For a fixed precision only
+  large `k` occur, so the words "for every `k`" above are wrong as they stand.
+- Guess 3: yes, for a lamp group over a group P made from the groups SL_3 over matrix rings of size `2^n`. That `d!` is silent is
+  proved only near one limit, not near all.
