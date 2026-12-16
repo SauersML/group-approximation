@@ -9,7 +9,7 @@ distinct_from:
   codense-tau-amalgams-fold-under-flexible-stability: that folds two vertex copies of doubled finite actions using a swap vector; this is the unitary normalized-HS gluing of two independent roundings along a finite edge group by a representation-ring balance and a Mirsky polar correction.
 ---
 
-**ESTABLISHED** (route `flexible-rounding-finite-edge-amalgam-gluing-proof`; lane proof, unreviewed,
+**ESTABLISHED** (route `flexible-rounding-finite-edge-amalgam-gluing-proof`; reviewed on 2026-12-15 by a fresh agent, which found no gap;
 elementary, no priority claimed).
 
 **Setting.** `A` and `B` are groups containing a common finite subgroup `H`, and
@@ -26,7 +26,7 @@ there are genuine representations `λ_n : S -> U(D_n)`, `D_n >= d_n`, `D_n/d_n -
 `M_n/d_n -> 1`, with `||σ_n(x) - P ρ_n(x) P*||_(2,d_n) -> 0` for every `x in A ∪ B`. If moreover
 `σ_n` is an asymptotic representation of `G`, this holds for every `x in G`.
 
-**Corollary.** If `A` and `B` are flexibly HS-stable (Dogon, arXiv:2211.10492v3, Definition 1.2),
+**Corollary.** In the same setting (some finite quotient of `G` is injective on `H`), if `A` and `B` are flexibly HS-stable (Dogon, arXiv:2211.10492v3, Definition 1.2),
 then so is `G`.
 
 **Mechanism.**
