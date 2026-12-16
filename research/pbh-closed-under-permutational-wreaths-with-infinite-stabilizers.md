@@ -19,8 +19,10 @@ restricted permutational wreath product `A wr_X G = A^(X) ⋊ G` lies in `B_A`.
 `δ_(gC) δ_C = 1` iff `g ∈ C`. Mihailova's subgroup `C <= F_2 × F_2` has undecidable
 membership, so `Z/2 wr_(G/C) G` with `G = F_2 × F_2` is a finitely generated group with
 unsolvable word problem, and is not in `B_A`. The corrected statement, with point
-stabilizers of decidable membership, is `pbh-closed-under-decidable-permutational-wreaths`
-(OPEN). Its test cases include both test cases listed below.
+stabilizers of decidable membership and finitely many orbits, is
+`pbh-closed-under-decidable-permutational-wreaths` (now ESTABLISHED, by OpenAI's
+proof of the Boone–Higman conjecture). The first test case below is one of its cases, and so
+is the second when membership in `K` is decidable.
 
 **Source.** This is the remaining part of the wreath-product clause of Zaremsky's
 Question 5.7 (arXiv:2405.18354, TeX l.534--536, quoted in
