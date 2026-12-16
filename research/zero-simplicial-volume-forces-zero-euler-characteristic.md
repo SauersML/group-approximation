@@ -47,7 +47,7 @@ and Euler characteristic `2 chi(Gamma)`.
 
 *Why it dies.* Nothing makes the volume zero. For a lattice of total rank `r` Monod's theorem gives vanishing in degrees `0 < n < 2r`, so up
 to `2r - 1`. The fundamental class of `N` has the degree `dim N`. By Schreve (*Action dimension of lattices in Euclidean buildings*,
-arXiv:1703.00616, Theorem 1) a torsion-free cocompact lattice in a thick `r`-dimensional Euclidean building acts properly on a contractible
+arXiv:1703.00616, Theorem 1.1) a torsion-free cocompact lattice in a thick `r`-dimensional Euclidean building acts properly on a contractible
 manifold of dimension `2r`, and of no smaller dimension. So `dim N >= 2r`, for every rank, and the theorem always stops at least one degree
 too early. This does not show that the volume is positive. It removes the only reason to expect zero. In rank 1 the same picture gives
 surfaces with boundary, whose relative simplicial volume is positive if `chi` is negative.
