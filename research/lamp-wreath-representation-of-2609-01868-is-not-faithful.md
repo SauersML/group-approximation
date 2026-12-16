@@ -4,7 +4,7 @@ id: lamp-wreath-representation-of-2609-01868-is-not-faithful
 kind: claim
 title: In the self-similar representation that arXiv:2609.01868 builds for Z wr_X PSL_2(Z[1/2]), every lamp acts as the same tree automorphism, as we compute it, so we could not follow why the representation is faithful
 distinct_from:
-  z-wr-psl2-z-half-is-not-residually-finite: that proves no faithful self-similar representation of the group exists (it is not residually finite) ; this reads the source's construction, checks (Ω) for PSL_2(Z), and gives the kernel of the representation as we compute it.
+  z-wr-psl2-z-half-is-not-residually-finite: that proves no faithful self-similar representation of the group exists (it is not residually finite); this reads the source's construction, checks (Ω) for PSL_2(Z), and gives the kernel of the representation as we compute it.
   z-wr-psl2-z-half-embeds-in-fp-self-similar-group: that is the printed question, answered with no; this is about the construction printed alongside it.
 ---
 
