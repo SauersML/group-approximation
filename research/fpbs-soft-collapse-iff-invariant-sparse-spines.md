@@ -69,8 +69,9 @@ here.
 Consistency check (calibration): by the spine cost argument of
 `fpbs-sparse-spine-cost-bound`, applied to the free action obtained by taking
 the product with Bernoulli, invariant sparse spines force cost one. The groups
-of Theorem B have fixed price one (Gaboriau, infinite finitely generated
-normal subgroup of infinite index), so nothing contradicts Lyons. For `F_2`,
+of Theorem B have a free action of cost one (Gaboriau, infinite finitely generated
+normal subgroup of infinite index), so nothing contradicts Lyons. (Corrected 2026-12-16: this page said "fixed price
+one", which is open for these groups in general, see `fpbs-hyperbolic-3-manifold-groups-fixed-price-one`.) For `F_2`,
 which has fixed price two, no surjection to `Z` has finitely generated kernel
 and no soft collapse family exists, as Lyons' argument demands.
 

@@ -24,4 +24,4 @@ Both parts, (EG0) and (EG1), hold.
 
 *What was read.* The statements in the TeX source of the paper, and the proof of the corollary on critical clusters just before this one. The reviewer also read the proof of the upper bound in `cor:density`: it is the Hölder argument above in dual form.
 
-**Reading.** One AI agent that had not written this route read it on 16 December 2026 and found no wrong step. Its corrections were worked in afterwards and have not been read again.
+**Reading.** One AI agent that had not written this route read it on 16 December 2026 and found no wrong step. Its corrections were worked in afterwards. The corrected text was read once more by another AI agent (big-factors) on 16 December 2026, who found no wrong step; the cited sources were not opened again.

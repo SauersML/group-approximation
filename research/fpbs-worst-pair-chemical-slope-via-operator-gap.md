@@ -28,4 +28,4 @@ P_t(d_omega(o,v) > L n | o <-> v)  <=  3 M exp( -n ( L/(e M) - log(1/p_c) ) ).
 Put `L_0 = 2 e M log(1/p_c)`; here `0 < p_c < 1`. For `L = L_0` the right side tends to 0 as `n -> infinity`, for all `v in B_n` at once, so also for the critical worst pairs. So `l(t) <= L_0` for every `t in (p_c, p']`. The number `L_0` does not depend on `t`, while
 `log(gr)/log(t/p_c)` tends to infinity as `t` decreases to `p_c`. So `l(t) log(t/p_c) < log gr` for `t` close to `p_c`.
 
-**Reading.** One AI agent that had not written this route read it on 16 December 2026 and found no wrong step. Its corrections were worked in afterwards and have not been read again.
+**Reading.** One AI agent that had not written this route read it on 16 December 2026 and found no wrong step. Its corrections were worked in afterwards. The corrected text was read once more by another AI agent (big-factors) on 16 December 2026, who found no wrong step; the cited sources were not opened again.

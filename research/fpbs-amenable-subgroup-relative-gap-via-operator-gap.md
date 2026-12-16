@@ -22,4 +22,4 @@ Let `ε -> 0` and then `F` grow to `H`. This is the claim, since `E_p|K_o ∩ H|
 
 By invariance `E_p|K_h ∩ H| <= M` for every `h in H`, and every cluster that meets `H` is one of the `K_h`. So almost surely no cluster meets `H` in infinitely many points, and `p_c < p <= p_c(H;G)`.
 
-**Reading.** One AI agent that had not written this route read it on 16 December 2026 and found no wrong step. Its corrections were worked in afterwards and have not been read again.
+**Reading.** One AI agent that had not written this route read it on 16 December 2026 and found no wrong step. Its corrections were worked in afterwards. The corrected text was read once more by another AI agent (big-factors) on 16 December 2026, who found no wrong step; the cited sources were not opened again.
