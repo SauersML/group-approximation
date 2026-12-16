@@ -25,12 +25,12 @@ For part 2 there was also an exact computation, evidence only: with one random c
 - Section 3, symplectic case: the lift for the direction `v_i + v_j` belongs to a summand that is not a coordinate summand; this is covered only by an earlier remark.
 - Section 5.2: "all the comparisons in the proof of Proposition 3.1 apply" to the covering group is stated without details. The agent went through them and found that they do.
 
-## One defect in a cited source
+## One step in a cited source that we could not verify
 
-The paper uses the expander decomposition of sofic approximations of Kazhdan groups with permutation labels: Kun, https://arxiv.org/abs/1606.04471, through Theorem 2.5 of Alekseev and Thom, https://arxiv.org/abs/2608.05362, which states the labelled form without proof. In the arXiv version of Kun's paper, the last lemma before "(4) to (1)" removes edges that are only required not to be adjacent to the boundary set of the piece, while the expansion estimate uses larger balls around
-them. The proof as written does not suffice; choosing the removed edges far from the boundary set and with correct Cayley balls around them repairs it. The agent for part 1 found this repair, and ga-open then worked through the details. Kun's Lemma on `M^(k+1) - M^k` also needs the case of very small boundary treated apart, which is trivial.
+The paper uses the expander decomposition of sofic approximations of Kazhdan groups with permutation labels: Kun, https://arxiv.org/abs/1606.04471, through Theorem 2.5 of Alekseev and Thom, https://arxiv.org/abs/2608.05362. In the arXiv version of Kun's paper we could not verify one step, in the last lemma before "(4) to (1)". Choosing the removed edges far from the boundary set, with correct Cayley balls around them, supplies the argument we needed. This has not been confirmed by a second reader, and the journal
+version was not compared.
 
-The decomposition does not depend on this repair here: main has a Lean proof (`kun-expander-decomposition-formalized`), and `kt-component-family-from-expander-decomposition` produces components with genuine permutations as labels and a uniform Cheeger constant. The Lean files were not rebuilt for this check; only the definitions of the two structures were read.
+The decomposition does not depend on this here: main has a Lean proof (`kun-expander-decomposition-formalized`), and `kt-component-family-from-expander-decomposition` produces components with genuine permutations as labels and a uniform Cheeger constant. The Lean files were not rebuilt for this check; only the definitions of the two structures were read.
 
 ## Cited results
 
