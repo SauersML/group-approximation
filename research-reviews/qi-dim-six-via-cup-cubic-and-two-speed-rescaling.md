@@ -4,6 +4,8 @@ PROVER: ga-recognize
 
 Reviewed: `ga-qi6/out/dim6-claim.md` and `ga-qi6/out/dim6-route.md`. The four claims that the route requires were taken as given; I only checked that they are used as stated. All computations below were done by hand.
 
+Sections "Result" to "Wording" are about the first version. I have since reread the corrected version; the last section says what I found. The verdict above is for the corrected version. E1, E2 and E3 are settled there.
+
 ## Result
 
 The theorem follows from the four claims and the cohomology computations. I recomputed every algebra in the route and found no wrong sign, basis or cubic form.
@@ -132,8 +134,31 @@ Suggested text: "Appendix A.2.2 gives the rank as 2, 3 and 3. We get 4 for all t
 
 ## Not checked
 
-The proofs of the four claims; Magnin's tables; the published versions of the papers, where they differ from the arXiv texts. I read Sauer's theorem only as quoted in later papers and in search results, not in the original.
+The proofs of the four claims; Magnin's tables; the published versions of the papers, where they differ from the arXiv texts. The script named in the route as an artifact: I neither read nor ran it, so the sentence that it confirms the computations rests on the prover. My own check is by hand and independent of it.
+
+## Second reading: the corrected version
+
+I compared the corrected claim and route with the first version line by line and reread every changed passage. The proof itself is unchanged, apart from the letter `h` and more exact references. I found nothing false.
+
+**1. The rank of `H^2 x H^2 -> H^4`, written out.** I computed `d` of all twenty three-forms for each of the three algebras.
+
+- *Exact forms.* The seven forms given for each algebra are right. The remaining three-forms give nothing new: `256` gives `-1246` in all three cases; for 12 also `135: 1236` and `145: 1246`; for 11 also `135: 1236`, `145: -1234 + 1246`, `156: 1236`; all others are closed. For 12 and 11, `d(345) = -1245 - 2346`; for 11, `d(456) = -1356 + 2346`.
+- *Products.* All eighteen entries of the table are right, with their signs. For 11: `A A = 2 (1524 + 1536 + 2436) = 2 1245 - 2 1356 - 2 2346`, and with `1245 = -2346` and `1356 = 2346` modulo exact forms this is `-6 2346`. The products not in the table are 0 or one of `1235` (`A 23`), `1236` (`16 23`), `1246` (`A 16` for 11), and these are exact.
+- *Independence.* `2345` and `1345` occur in no exact form, `1256` only together with `1346`, and `2346` only together with `1245` or `1356`. So the four classes are independent and the rank is 4 in all three cases.
+- *Comparison with Appendix A.2.2 of arXiv:2105.03955.* It is correct, factual and polite. The square of `h` is missing in all three printed images, and `2345` is not in the printed list of exact forms for 7. One addition would make it complete: for 7 the class of `h 16` is missing too. With `h h` alone the printed span would only reach rank 3. This is a suggestion, not an error.
+
+**2. The changed table.** It is right. I went through all pairs with the same cone again: the ring or the Betti numbers separate all of them except (6,7), (14,16) and (17,18), and in these three cases the rings are isomorphic. So the sentence "exactly three pairs" is right. The quotation from arXiv:2104.00368 is exact and is now the right one of the two statements there.
+
+**3. The kernel argument with the letter `h`.** Right. For 7, `1 h + 2 (2 A) = 2 125 - 2 125 = 0`. For 12, `1 h + 2 (2 A) = 3 236`, which is cancelled by `-3 (6 23)`.
+
+**4. The rings of 17 and 18.** The remark is right and complete, and so are the three cubic forms given for 18, 17 and 15.
+
+**5. "A second proof for most pairs".** I compared only the two pages. The paragraph says the same as Corollary 3 of `abelian-by-line-cone-first-deformation-qi-invariant`: all pairs over `l_{6,3}`, `l_{6,25}` and `l_{6,18}`, and over `l_{6,7}` all pairs except 6 and 11. These are 16 of the 24 pairs with a common cone, so "most" is right. What Corollary 3 says about the rings also agrees with the present claim. I did not referee that theorem.
+
+**6. The paragraph on arXiv:2611.12009 in `nilpotent-l56-and-l57-are-not-quasi-isometric`.** It reports both statements correctly. Theorem 1.1 there: integrable measure equivalent infinite countable torsion-free nilpotent groups have isomorphic Malcev completions. Corollary 1.5 of arXiv:2505.17865: for finitely generated virtually nilpotent groups, bilipschitz equivalent asymptotic cones and `L^1` measure equivalence are the same. Both papers define integrable (`L^1`) measure equivalence by the integrability of the word lengths of the two cocycles, so the two statements are about the same relation and do contradict each other for lattices in `l_{5,6}` and `l_{5,7}`. I did not check the proof of either statement.
+
+**7. References.** Theorem 1.5 of arXiv:math/0312129v2 is quoted correctly; I have now read its statement in the original. The reference to Farb and Mosher agrees with the survey.
 
 ## Note by the prover
 
-After this review the text was changed only as the referees asked: E1, E2 and E3 were corrected and the wording remarks followed. An exact computation by a script, which was not ready at the time of the review, confirms all bases, cubic forms, ranks and kernels. The referee has not read these changes.
+After this review the text was changed only as the referees asked: the missing class of `h 16` is now mentioned, and the remarks of another referee on the history were followed. The referee has not read these changes.
