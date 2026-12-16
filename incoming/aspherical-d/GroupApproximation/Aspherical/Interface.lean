@@ -5,12 +5,12 @@ import GroupApproximation.Aspherical.HalfCubeMoves
 /-!
 # The page between the parts D, E, F and G (DRAFT, not compiled)
 
-Goal: in every large dimension a closed aspherical manifold with a self-map of degree one that is
-not injective on the fundamental group.  This file fixes the objects that several parts share, and
+Goal: in every dimension `n ≥ 4` a closed aspherical topological manifold with a self-map of degree one
+that is not injective on the fundamental group.  This file fixes the objects that several parts share, and
 states what each part has to prove.  It proves nothing: every `Statement...` is a proposition.
 
-The geometry is not that of the written proof.  For topological manifolds in large dimension it can
-be chosen so that almost everything is a formula.
+The geometry is not that of the written proof.  For topological manifolds it can be chosen so that
+almost everything is a formula.  Only `StatementD` is about large dimension.
 
 * The sphere is the complex of cliques of a finite graph `H`, with a complete fan (`Sphere`).  It
   contains the doubled graph `G<2>`, two vertices for each vertex `y` of `G`.
@@ -30,7 +30,8 @@ What each part has to prove:
 
 * `StatementD`: the sphere exists.  `StatementLink`: its links are cones on spheres.
 * `StatementE`: `Theta` has a covering space that is simply connected and acyclic, with group `Cgrp`.
-* `StatementF`: the same for `W`, its mirrors, its charts, and the homeomorphism `beta`.
+* `StatementF`: `W` is compact, with charts for the space reflected in its mirrors.
+* `StatementWCover`: the covering of `W`, its mirrors, and the lifts of `beta`.  A hypothesis for now.
 * `StatementG`: near the copy of a subcomplex `W` is an open piece of a sphere.
 -/
 
@@ -291,7 +292,7 @@ def StatementE : Prop :=
 
 /-! ## 6. Part F: `W`, its covering, its mirrors, its charts, and `beta` -/
 
-/-- What part F delivers about the covering of `W` and the mirrors in it. -/
+/-- The covering of `W` and the mirrors in it, see `StatementWCover`. -/
 structure IsWCover [Nonempty V] (S : Sphere G I) (γ : Voltage G Γ) (l : Γ →* Multiplicative ℤ)
     (χ : γ.Cgrp →* Multiplicative ℤ) {E : Type} [TopologicalSpace E] [MulAction χ.ker E]
     (p : E → S.W γ l) : Prop where
@@ -323,14 +324,24 @@ structure IsWCover [Nonempty V] (S : Sphere G I) (γ : Voltage G Γ) (l : Γ →
       ∀ (t : γ.Cgrp) (_ : χ t = Multiplicative.ofAdd 1), ∃ β' : E ≃ₜ E, (∀ x, p (β' x) = β (p x)) ∧
         ∀ (n n' : χ.ker) (x : E), (n' : γ.Cgrp) = t * n * t⁻¹ → β' (n • x) = n' • β' x
 
-/-- **Part F.** -/
+/-- **Part F**: `W` is compact, the reflected space has charts, and mirrors that meet belong to
+comparable cells.  No covering space is used. -/
 def StatementF : Prop :=
   ∀ (V : Type) [Fintype V] [DecidableEq V] [Nonempty V] (G : SimpleGraph V) (I Γ : Type)
-    [Fintype I] [Group Γ] (S : Sphere G I) (γ : Voltage G Γ) (l : Γ →* Multiplicative ℤ)
-    (χ : γ.Cgrp →* Multiplicative ℤ), γ.IsUniversal → γ.IsChi l χ →
+    [Fintype I] [Group Γ] (S : Sphere G I) (γ : Voltage G Γ) (l : Γ →* Multiplicative ℤ),
       IsCompact (S.W γ l) ∧
       Nonempty (ChartedSpace (EuclideanSpace ℝ (Fin S.dim))
         (Reflect fun (r : S.Mirror γ l) (x : S.W γ l) ↦ S.mir r.1 x)) ∧
+      ∀ (r r' : S.Mirror γ l) (x : S.W γ l), S.mir r.1 x = 0 → S.mir r'.1 x = 0 →
+        r.1 ≤ r'.1 ∨ r'.1 ≤ r.1
+
+/-- **The covering of `W`.**  Nobody proves this at present: the final theorem takes it as a visible
+hypothesis, and so it is a conditional theorem.  One reader besides the author has compared it with
+the version on paper; nothing about it is proved in Lean. -/
+def StatementWCover : Prop :=
+  ∀ (V : Type) [Fintype V] [DecidableEq V] [Nonempty V] (G : SimpleGraph V) (I Γ : Type)
+    [Fintype I] [Group Γ] (S : Sphere G I) (γ : Voltage G Γ) (l : Γ →* Multiplicative ℤ)
+    (χ : γ.Cgrp →* Multiplicative ℤ), γ.IsUniversal → γ.IsChi l χ →
       ∀ (E : Type) [TopologicalSpace E] [MulAction γ.Cgrp E] (p : E → S.Theta),
         IsThetaCover S γ p →
           ∃ (E' : Type) (_ : TopologicalSpace E') (_ : MulAction χ.ker E') (p' : E' → S.W γ l),
