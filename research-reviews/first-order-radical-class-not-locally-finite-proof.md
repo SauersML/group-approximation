@@ -114,7 +114,7 @@ I found no answer to either question and no published version of Bergman's lette
 
 **Afterwards (author).** The sharpening to `n = 2` and the shorter proof of (c) in part 3 of the verdict were checked by the author and are now in the text; so are the wordings of part 6 and a short form of part 4. The author also recomputed the example of part 4. The reader has not seen the text after these changes, and has not read the claim page. The claim page quotes both questions of Problem 6.39.
 
-The survey of Plotkin named in part 7 and Fisher's paper were not opened. Vaught's theorem from part 5 is not used anywhere.
+The survey of Plotkin named in part 7 and Fisher's paper were not opened. Vaught's theorem from part 5 is not used anywhere. (Later on 16 December 2026: Fisher's paper has been opened. Its Lemma (e) is the remark of part 5 for rings, with a reference for the theorem. The remark is now on the claim page. The proof does not use it.)
 
 Searches of the author (WebSearch), made for both pages on this problem:
 
