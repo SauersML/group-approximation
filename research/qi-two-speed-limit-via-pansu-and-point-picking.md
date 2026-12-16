@@ -37,7 +37,7 @@ Choose `a` in `g` over the class of `a`, and a linear isomorphism of `c` with `g
 
 *Proof.* If not, take `z_k`, `b_k` and `r_k -> infinity` that violate it. Left translations are isometries, so all maps `f_z` are quasi-isometries with the same constants as `f`. So by Pansu's theorem the maps `S_(1/r_k) f_(z_k) S_(r_k)` have a subsequence that converges, uniformly on compact sets, to a bilipschitz homeomorphism `F` of `C`, `F(1) = 1`. Now use Lemma 1; since `F` maps cosets of `exp(V)` onto cosets, it induces a bilipschitz map `s` of `C/exp(V) = R`. QED
 
-*Remark.* This is the step that needs a quasi-isometry. `G` and `C` are always equivalent by a map with sublinear errors (Cornulier). For such a map the errors of `f_z` at scale `r` are not small when `z` is far away compared with `r`, and the lemma fails.
+*Remark.* This is the step that needs a quasi-isometry. `G` and `C` are always equivalent by a map with sublinear errors (Cornulier). For such a map the errors of `f_z` at scale `r` need not be small when `z` is far away compared with `r`, and the lemma can fail.
 
 ## 3. The two speeds
 
