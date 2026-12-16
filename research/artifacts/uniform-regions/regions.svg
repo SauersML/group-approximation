@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="40" y="50.0" width="360" height="9.6" fill="#dbe8f3"/>
+<rect x="40" y="59.6" width="360" height="19.2" fill="#fbe3d3"/>
+<rect x="40" y="78.8" width="360" height="9.6" fill="#dbe8f3"/>
+<rect x="40" y="88.4" width="360" height="9.6" fill="#fbe3d3"/>
+<rect x="40" y="98.0" width="360" height="211.2" fill="#dbe8f3"/>
+<rect x="40" y="309.2" width="360" height="9.6" fill="#fbe3d3"/>
+<rect x="40" y="318.8" width="360" height="19.2" fill="#dbe8f3"/>
+<rect x="40" y="338.0" width="360" height="48.0" fill="#fbe3d3"/>
+<rect x="40" y="386.0" width="360" height="9.6" fill="#dbe8f3"/>
+<rect x="40" y="395.6" width="360" height="9.6" fill="#fbe3d3"/>
+<rect x="40" y="405.2" width="360" height="28.8" fill="#dbe8f3"/>
+<rect x="40" y="434.0" width="360" height="19.2" fill="#fbe3d3"/>
+<rect x="40" y="453.2" width="360" height="9.6" fill="#dbe8f3"/>
+<rect x="40" y="462.8" width="360" height="9.6" fill="#fbe3d3"/>
+<circle cx="220" cy="203.6" r="84" fill="#ffffff" fill-opacity="0.65" stroke="#1b3a57" stroke-width="2"/>
+<circle cx="220" cy="203.6" r="5" fill="#1b3a57"/>
+<text x="220" y="181" font-size="15" fill="#222" text-anchor="middle">all places here</text>
+<text x="220" y="233" font-size="15" fill="#222" text-anchor="middle">have four links</text>
+<text x="220" y="34" font-size="17" fill="#222" text-anchor="middle">Layers of random thickness</text>
+<text x="220" y="498" font-size="15" fill="#222" text-anchor="middle">Thick layers are rare, but not rare enough</text>
+<text x="680" y="34" font-size="17" fill="#222" text-anchor="middle">One place and its links</text>
+<rect x="500" y="50" width="230" height="75" fill="#dbe8f3"/>
+<rect x="500" y="125" width="230" height="75" fill="#dbe8f3"/>
+<line x1="615" y1="125" x2="587.0" y2="70" stroke="#6f8ea6" stroke-width="2"/>
+<circle cx="587.0" cy="70" r="5" fill="#1b3a57"/>
+<line x1="615" y1="125" x2="643.0" y2="70" stroke="#6f8ea6" stroke-width="2"/>
+<circle cx="643.0" cy="70" r="5" fill="#1b3a57"/>
+<line x1="615" y1="125" x2="587.0" y2="180" stroke="#6f8ea6" stroke-width="2"/>
+<circle cx="587.0" cy="180" r="5" fill="#1b3a57"/>
+<line x1="615" y1="125" x2="643.0" y2="180" stroke="#6f8ea6" stroke-width="2"/>
+<circle cx="643.0" cy="180" r="5" fill="#1b3a57"/>
+<circle cx="615" cy="125" r="7" fill="#1b3a57"/>
+<text x="743" y="130" font-size="15" fill="#222" text-anchor="start">4 links</text>
+<rect x="500" y="210" width="230" height="75" fill="#fbe3d3"/>
+<rect x="500" y="285" width="230" height="75" fill="#dbe8f3"/>
+<line x1="615" y1="285" x2="559.0" y2="230" stroke="#6f8ea6" stroke-width="2"/>
+<circle cx="559.0" cy="230" r="5" fill="#1b3a57"/>
+<line x1="615" y1="285" x2="615.0" y2="230" stroke="#6f8ea6" stroke-width="2"/>
+<circle cx="615.0" cy="230" r="5" fill="#1b3a57"/>
+<line x1="615" y1="285" x2="671.0" y2="230" stroke="#6f8ea6" stroke-width="2"/>
+<circle cx="671.0" cy="230" r="5" fill="#1b3a57"/>
+<line x1="615" y1="285" x2="587.0" y2="340" stroke="#6f8ea6" stroke-width="2"/>
+<circle cx="587.0" cy="340" r="5" fill="#1b3a57"/>
+<line x1="615" y1="285" x2="643.0" y2="340" stroke="#6f8ea6" stroke-width="2"/>
+<circle cx="643.0" cy="340" r="5" fill="#1b3a57"/>
+<circle cx="615" cy="285" r="7" fill="#1b3a57"/>
+<text x="743" y="290" font-size="15" fill="#222" text-anchor="start">5 links</text>
+<rect x="500" y="370" width="230" height="75" fill="#fbe3d3"/>
+<rect x="500" y="445" width="230" height="75" fill="#fbe3d3"/>
+<line x1="615" y1="445" x2="559.0" y2="390" stroke="#6f8ea6" stroke-width="2"/>
+<circle cx="559.0" cy="390" r="5" fill="#1b3a57"/>
+<line x1="615" y1="445" x2="615.0" y2="390" stroke="#6f8ea6" stroke-width="2"/>
+<circle cx="615.0" cy="390" r="5" fill="#1b3a57"/>
+<line x1="615" y1="445" x2="671.0" y2="390" stroke="#6f8ea6" stroke-width="2"/>
+<circle cx="671.0" cy="390" r="5" fill="#1b3a57"/>
+<line x1="615" y1="445" x2="559.0" y2="500" stroke="#6f8ea6" stroke-width="2"/>
+<circle cx="559.0" cy="500" r="5" fill="#1b3a57"/>
+<line x1="615" y1="445" x2="615.0" y2="500" stroke="#6f8ea6" stroke-width="2"/>
+<circle cx="615.0" cy="500" r="5" fill="#1b3a57"/>
+<line x1="615" y1="445" x2="671.0" y2="500" stroke="#6f8ea6" stroke-width="2"/>
+<circle cx="671.0" cy="500" r="5" fill="#1b3a57"/>
+<circle cx="615" cy="445" r="7" fill="#1b3a57"/>
+<text x="743" y="450" font-size="15" fill="#222" text-anchor="start">6 links</text>
+</svg>
