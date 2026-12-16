@@ -26,6 +26,25 @@ distinct_from:
 - for all virtually RFRS groups of dimension at most two with `b_2^(2) = 0`, with any finite presentation (`coherent-rfrs-2-groups-are-approximately-treeable`); in this class `td = 0` means coherent;
 - for aspherical mapping tori with extra relators, among them hyperbolic groups with `b_2^(2) > 0` (`mapping-torus-presentations-have-sharp-tree-defect`).
 
+**Table of examples in dimension two.** All presentations are finite and aspherical.
+
+| Group | `b_2^(2)` | `td` | Equal? |
+|---|---|---|---|
+| torsion-free one-relator groups; reducible presentations without proper powers | 0 | 0 | yes (Son) |
+| free-by-cyclic groups | 0 | 0 | yes |
+| groups of dimension two with an infinite cyclic normal subgroup | 0 | 0 | yes: the quotient is virtually free (Bieri), so `amenable-kernels-keep-tree-defect-zero` applies |
+| coherent virtually RFRS groups | 0 | 0 | yes |
+| right-angled Artin groups of a connected graph `L` without triangles | `b_1(L)` | `b_1(L)` | yes |
+| aspherical mapping tori of free groups with `j` more relators | `j` | `j` | yes |
+| other virtually RFRS groups that are not coherent | positive | at least `b_2^(2)` | not known |
+| other groups of graphs of free groups | at least 0 | at least `b_2^(2)` | not known |
+| the group of Sandhu and Thom that is not sofic | positive | at least `b_2^(2)` | not known; it is no counterexample to the consequence for `b_2^(2) = 0` |
+| infinite groups with property (T), if they have dimension two | `1 + b_2(G)` | at least `b_2^(2)` | not known |
+
+So no example is known where the two numbers differ, and the groups that one would try first against the statement have `b_2^(2) > 0`.
+
+**A reason, and what is missing.** `tree-defect-counted-by-rank` proves the statement in a weaker form: if edges are replaced by chains instead of words, and the damage is measured by a rank instead of a number of 2-cells, then the least damage is exactly `b_2^(2)` for every group with cost `1 + b_1^(2)`. So three steps are missing: the cost, the way from a small rank to few 2-cells, and the way from chains to words.
+
 **Not true in dimension three:** torsion-free subgroups of finite index in `SL_3(Z)` have dimension three, `b_2^(2) = 0` and positive defect (`kazhdan-groups-have-positive-tree-defect`). This does not decide the question: an infinite group with property (T) and a finite 2-dimensional
 `K(G,1)` has `b_2^(2) = 1 + b_2(G) >= 1`.
 

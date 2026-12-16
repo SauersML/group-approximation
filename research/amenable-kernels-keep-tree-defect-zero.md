@@ -8,7 +8,7 @@ distinct_from:
   broken-2-cells-at-least-second-l2-betti-number: that defines the tree defect and lists first groups with defect zero; this shows that the class is closed under extensions by amenable groups on both sides.
 ---
 
-> **How to use this.** To show that `G` is sofic, find an amenable normal subgroup `N` such that `G/N` has *defect zero* (defined below). Nothing has to be known about how `G/N` acts on `N`.
+> **How to use this.** To show that `G` is sofic, find an amenable normal subgroup `N` such that `G/N` has *defect zero* (defined below). Nothing has to be known about how `G/N` acts on `N`. The kernel `N` may also be free of any rank, residually solvable, or finitely generated and residually finite (`residually-solvable-kernels-over-defect-zero`). If `G` itself has defect zero, then even all its actions are sofic (`defect-zero-makes-every-action-sofic`).
 >
 > *Known to have defect zero:*
 > - amenable groups; free, virtually free and surface groups, and all other treeable groups;
