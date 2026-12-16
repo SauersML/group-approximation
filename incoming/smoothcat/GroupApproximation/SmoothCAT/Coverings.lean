@@ -202,8 +202,9 @@ theorem exists_lift_star (hcov : IsCoveringMap cov) (hs : Function.Surjective co
     have c : Continuous fun x : K.star {v} => L (1, x) :=
       L.continuous.comp (continuous_const.prodMk continuous_id)
     refine c.congr fun x => ?_
-    show L (1, x) = if h : (x : K.space) ∈ K.star {v} then L (1, ⟨x, h⟩) else e
-    exact (dif_pos x.2).symm
+    have e1 : (if h : (x : K.space) ∈ K.star {v} then L (1, ⟨x, h⟩) else e) = L (1, ⟨x, x.2⟩) :=
+      dif_pos x.2
+    exact e1.symm
   · have e1 : (if h : x ∈ K.star {v} then L (1, ⟨x, h⟩) else e) = L (1, ⟨x, hx⟩) := dif_pos hx
     exact (congrArg cov e1).trans ((hL _).trans (congrArg i (s1 ⟨x, hx⟩)))
 

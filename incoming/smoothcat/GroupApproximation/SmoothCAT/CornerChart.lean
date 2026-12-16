@@ -19,6 +19,8 @@ open scoped Topology
 
 namespace SmoothCAT
 
+set_option linter.unusedSectionVars false
+
 theorem Cx.smul_mem_cone {U : Type*} {L : Cx U} {x : U → ℝ} (h : x ∈ L.cone) {t : ℝ} (ht : 0 ≤ t) :
     t • x ∈ L.cone := by
   obtain ⟨h1, h2⟩ := h
@@ -286,8 +288,10 @@ theorem cornerVec_eq (hz : 0 < z) (he : ∀ j, e j = 0 ∨ e j = 2)
     have k : (cornerDir z v e ξ₀ p).1 =
         (√(gramForm (linkGram z) (cornerVec z v e p.1) (cornerVec z v e p.1)))⁻¹ •
           cornerVec z v e p.1 := by
+      have hh : cornerVec z v e p.1 ≠ 0 ∧ cornerVec z v e p.1 ∈ (vertexLink K X v).cone :=
+        ⟨h, cornerVec_mem_cone hz he hp⟩
       unfold cornerDir
-      rw [dif_pos ⟨h, cornerVec_mem_cone hz he hp⟩]
+      rw [dif_pos hh]
     rw [k, smul_smul, mul_inv_cancel₀ (Real.sqrt_pos.2 g).ne', one_smul]
 
 /-- The distance from the corner, and its hyperbolic functions. -/
@@ -344,7 +348,7 @@ theorem corner_law (hz : 0 < z) (he : ∀ j, e j = 0 ∨ e j = 2) {c : body K X}
     bodyLen z p q = hypLaw (bodyLen z c p) (bodyLen z c q)
       (Sph.len (cornerDir z v e ξ₀ p) (cornerDir z v e ξ₀ q)) := by
   obtain ⟨-, n1, c1, s1⟩ := corner_radius (z := z) he hc p
-  obtain ⟨-, n2, c2, s2⟩ := corner_radius (z := z) he hc q
+  obtain ⟨-, -, c2, s2⟩ := corner_radius (z := z) he hc q
   obtain ⟨-, p2, p3⟩ := body_coords p
   obtain ⟨-, q2, q3⟩ := body_coords q
   have b := abs_le.1 (abs_gramForm_linkGram_le z (cornerDir z v e ξ₀ p).2.2
@@ -360,9 +364,7 @@ theorem corner_law (hz : 0 < z) (he : ∀ j, e j = 0 ∨ e j = 2) {c : body K X}
   unfold bodyLen
   congr 1
   rw [Real.sqrt_mul n1.le, bodyForm_eq_corner (v := v) he p3 q3 p2 q2, g]
-  have m1 := (Real.sqrt_pos.2 n1).ne'
-  have m2 := (Real.sqrt_pos.2 n2).ne'
-  field_simp
+  ring
 
 theorem cornerVec_ne_of_dir (hz : 0 < z) (he : ∀ j, e j = 0 ∨ e j = 2)
     (ξ₀ : Sph (vertexLink K X v) (linkGram z)) {p : body K X} (hp : p ∈ cornerNhd K X v e)
@@ -435,7 +437,7 @@ theorem corner_star (he : ∀ j, e j = 0 ∨ e j = 2) {c : body K X} (hc : c.1 =
     by_cases k : b = v
     · rw [k]
       exact hv
-    · exact absurd (Pi.single_eq_of_ne k 1) hb
+    · exact absurd (Pi.single_eq_of_ne k 1 : (Pi.single v 1 : V → ℝ) b = 0) hb
   · have k : p.1.2 j = e j := by
       by_contra hn
       exact hj (h2 j hn)
@@ -461,7 +463,7 @@ theorem corner_radius_self (hz : 0 < z) (he : ∀ j, e j = 0 ∨ e j = 2) {c : b
   rcases i with b | j
   · obtain ⟨k1, k2⟩ := (cornerVec_inl_ne hz).1 k
     rw [hc] at k2
-    exact k2 (Pi.single_eq_of_ne k1 1)
+    exact k2 (Pi.single_eq_of_ne k1 1 : (Pi.single v 1 : V → ℝ) b = 0)
   · have k1 := (cornerVec_inr_ne hz).1 k
     rw [hc] at k1
     exact k1 rfl
@@ -560,16 +562,16 @@ theorem corner_point (hz : 0 < z) (he : ∀ j, e j = 0 ∨ e j = 2) {c : body K 
       rw [hA]
       exact sum_le_card_mul fun b => x1 _
     rw [hM]
-    nlinarith [mul_nonneg cW C2.le]
+    linarith [mul_nonneg cW C2.le]
   have B1 : B ≤ M := by
     have k : B ≤ Fintype.card W * (C + 1) := by
       rw [hB]
       exact sum_le_card_mul fun b => x1 _
     rw [hM]
-    nlinarith [mul_nonneg cV C2.le]
+    linarith [mul_nonneg cV C2.le]
   have x2 : ∀ i, ξ.1 i ≤ M := fun i => (x1 i).trans (by
     rw [hM]
-    nlinarith [mul_nonneg cV C2.le, mul_nonneg cW C2.le])
+    linarith [mul_nonneg cV C2.le, mul_nonneg cW C2.le])
   have t1' := mul_nonneg M0.le q10
   have t2' := mul_nonneg M0.le q20
   have t3' := mul_nonneg M0.le q30.le

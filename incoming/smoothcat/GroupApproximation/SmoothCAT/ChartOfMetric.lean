@@ -17,10 +17,45 @@ coordinates are constant near the point.
 open scoped Manifold ContDiff Topology
 open Bundle VectorField Set
 
+namespace SmoothCAT
+
+/-! ### Two rules for derivatives, in any normed space
+
+They are proved here for a space `E` without further structure: in Euclidean space the search for
+the instances on spaces of bilinear maps takes too long. -/
+
+section Rules
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {U : Set E} {z : E}
+
+/-- The product rule for `y ↦ G y (a y) (b y)`. -/
+theorem fderiv_form_apply {G : E → E →L[ℝ] E →L[ℝ] ℝ} (hU : IsOpen U) (hG : ContDiffOn ℝ ∞ G U)
+    (hz : z ∈ U) {a b : E → E} (ha : DifferentiableAt ℝ a z) (hb : DifferentiableAt ℝ b z) (c : E) :
+    fderiv ℝ (fun y => G y (a y) (b y)) z c =
+      fderiv ℝ G z c (a z) (b z) + G z (fderiv ℝ a z c) (b z) + G z (a z) (fderiv ℝ b z c) := by
+  have dG : HasFDerivAt G (fderiv ℝ G z) z :=
+    ((hG.contDiffAt (hU.mem_nhds hz)).differentiableAt infty_ne_zero).hasFDerivAt
+  have d : HasFDerivAt (fun y => G y (a y) (b y)) _ z :=
+    (dG.clm_apply ha.hasFDerivAt).clm_apply hb.hasFDerivAt
+  rw [d.fderiv]
+  simp only [add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply]
+  ring
+
+/-- The derivative of `y ↦ Γ y a b`, for constant vectors `a` and `b`. -/
+theorem fderiv_symbol_apply {Γ : E → E →L[ℝ] E →L[ℝ] E} (hU : IsOpen U) (hΓ : ContDiffOn ℝ 2 Γ U)
+    (hz : z ∈ U) (a b c : E) : fderiv ℝ (fun y => Γ y a b) z c = fderiv ℝ Γ z c a b := by
+  have dΓ : HasFDerivAt Γ (fderiv ℝ Γ z) z :=
+    ((hΓ.contDiffAt (hU.mem_nhds hz)).differentiableAt two_ne_zero).hasFDerivAt
+  have d : HasFDerivAt (fun y => Γ y a b) (((fderiv ℝ Γ z).flip a).flip b) z := by
+    have k := (dΓ.clm_apply (hasFDerivAt_const a z)).clm_apply (hasFDerivAt_const b z)
+    refine k.congr_fderiv (ContinuousLinearMap.ext fun v => ?_)
+    simp
+  exact congrArg (fun L : E →L[ℝ] E => L c) d.fderiv
+
+end Rules
+
 -- `TangentSpace` is a definition; the unifier must look through it in the types of linear maps.
 set_option backward.isDefEq.respectTransparency false
-
-namespace SmoothCAT
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
   [IsManifold (𝓡 n) ∞ M]
@@ -262,15 +297,9 @@ theorem dirDeriv_inner_chart (hz : z ∈ (extChartAt (𝓡 n) p).target)
       fun y => chartMetric g p y (coords p Y y) (coords p Z y) := by
     filter_upwards [nz] with y hy
     rw [chartMetric_apply, frame_coords p hy, frame_coords p hy]
-  have dG : HasFDerivAt (chartMetric g p) (fderiv ℝ (chartMetric g p) z) z :=
-    (((contDiffOn_chartMetric g p).contDiffAt nz).differentiableAt infty_ne_zero).hasFDerivAt
-  have d := (dG.clm_apply (differentiableAt_coords p hz hY).hasFDerivAt).clm_apply
-    (differentiableAt_coords p hz hZ).hasFDerivAt
-  rw [e.fderiv_eq, d.fderiv]
-  show chartMetric g p z (coords p Y z) (fderiv ℝ (coords p Z) z (coords p X z)) +
-    (chartMetric g p z (fderiv ℝ (coords p Y) z (coords p X z)) (coords p Z z) +
-      fderiv ℝ (chartMetric g p) z (coords p X z) (coords p Y z) (coords p Z z)) = _
-  ring
+  rw [e.fderiv_eq]
+  exact fderiv_form_apply (isOpen_extChartAt_target (I := 𝓡 n) p) (contDiffOn_chartMetric g p) hz
+    (differentiableAt_coords p hz hY) (differentiableAt_coords p hz hZ) _
 
 theorem mlieBracket_eq_lieBracket' (v w : 𝔼 → 𝔼) (z : 𝔼) :
     mlieBracket 𝓘(ℝ, 𝔼) v w z = fderiv ℝ w z (v z) - fderiv ℝ v z (w z) := by
@@ -370,9 +399,6 @@ theorem curvature_chart (hz : z ∈ (extChartAt (𝓡 n) p).target) (hX : IsSmoo
   have nz := (isOpen_extChartAt_target (I := 𝓡 n) p).mem_nhds hz
   have sΓ := contDiffOn_christoffel (isOpen_extChartAt_target (I := 𝓡 n) p)
     (contDiffOn_chartMetric g p) (fun y hy => chartMetric_pos g p hy)
-  have dΓ : HasFDerivAt (christoffel (chartMetric g p))
-      (fderiv ℝ (christoffel (chartMetric g p)) z) z :=
-    ((sΓ.contDiffAt nz).differentiableAt two_ne_zero).hasFDerivAt
   -- the field `∇_V Y`, if the coordinates of `V` are constant near the point
   have key : ∀ (V : Π x : M, TangentSpace (𝓡 n) x) (v : 𝔼), (∀ᶠ y in 𝓝 z, coords p V y = v) →
       ∀ c : 𝔼, D.toFun (fun x => D.toFun Y x (V x)) ((extChartAt (𝓡 n) p).symm z) (frame p z c) =
@@ -392,11 +418,9 @@ theorem curvature_chart (hz : z ∈ (extChartAt (𝓡 n) p).target) (hX : IsSmoo
         fun y => christoffel (chartMetric g p) y v b := by
       filter_upwards [nz, ev] with y hy hey
       exact coords_eq p hy hey
-    have d := ((dΓ.clm_apply (hasFDerivAt_const v z)).clm_apply (hasFDerivAt_const b z)).fderiv
     have d2 : fderiv ℝ (fun y => christoffel (chartMetric g p) y v b) z c =
-        fderiv ℝ (christoffel (chartMetric g p)) z c v b := by
-      rw [d]
-      simp
+        fderiv ℝ (christoffel (chartMetric g p)) z c v b :=
+      fderiv_symbol_apply (isOpen_extChartAt_target (I := 𝓡 n) p) sΓ hz v b c
     rw [nabla_frame g p hD hz fd, ec.fderiv_eq, ec.eq_of_nhds, d2]
   have hx := frame_coords p hz X
   have hy := frame_coords p hz Y

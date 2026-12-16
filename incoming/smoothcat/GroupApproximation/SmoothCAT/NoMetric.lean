@@ -25,6 +25,8 @@ would act in this way too.
 
 namespace SmoothCAT
 
+set_option linter.unusedSectionVars false
+
 /-! ### Deck transformations -/
 
 /-- The group of deck transformations. -/

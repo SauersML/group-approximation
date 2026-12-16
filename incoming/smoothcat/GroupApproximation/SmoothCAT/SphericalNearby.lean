@@ -59,6 +59,8 @@ theorem tendsto_linkMatrix {G : Matrix U U ℝ} {u : U} (hu : 0 < G u u) :
   have el : ∀ a b, Tendsto (fun G' : Matrix U U ℝ => G' a b) (𝓝 G) (𝓝 (G a b)) := fun a b =>
     (continuous_id.matrix_elem a b).tendsto G
   refine tendsto_pi_nhds.2 fun a => tendsto_pi_nhds.2 fun b => ?_
+  show Tendsto (fun G' : Matrix U U ℝ => G' a b - G' a u * G' u b / G' u u) (𝓝 G)
+    (𝓝 (G a b - G a u * G u b / G u u))
   exact (el a b).sub (((el a u).mul (el u b)).div (el u u) hu.ne')
 
 omit [Fintype U] [DecidableEq U] in

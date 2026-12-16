@@ -19,6 +19,8 @@ open scoped Topology
 
 namespace SmoothCAT
 
+set_option linter.unusedSectionVars false
+
 /-! ### Hyperbolic lengths -/
 
 section Lengths
@@ -247,6 +249,7 @@ section Points
 
 variable {V W : Type*} [Fintype V] [Fintype W] {K : Cx V} {X : V → Cx W}
 
+omit [Fintype W] in
 theorem body_coords (p : body K X) : (∀ a, 0 ≤ p.1.1 a ∧ p.1.1 a ≤ 1) ∧ ∑ a, p.1.1 a = 1 ∧
     ∀ j, 0 ≤ p.1.2 j ∧ p.1.2 j ≤ 2 := by
   obtain ⟨⟨h1, h2, -⟩, h3, -⟩ := p.2
@@ -259,9 +262,10 @@ theorem one_le_bodyForm (z : ℝ) (p : body K X) : 1 ≤ bodyForm z p.1 p.1 := b
   have s1 : ∑ a, p.1.1 a * p.1.1 a ≤ 1 := by
     rw [← h2]
     exact Finset.sum_le_sum fun a _ => mul_le_of_le_one_right (h1 a).1 (h1 a).2
-  have s2 : 0 ≤ ∑ j, (1 - (p.1.2 j - 1) * (p.1.2 j - 1)) :=
-    Finset.sum_nonneg fun j _ => by nlinarith [(h3 j).1, (h3 j).2, mul_nonneg (h3 j).1
-      (sub_nonneg.2 (h3 j).2)]
+  have s2 : 0 ≤ ∑ j, (1 - (p.1.2 j - 1) * (p.1.2 j - 1)) := by
+    refine Finset.sum_nonneg fun j _ => ?_
+    have k := mul_nonneg (h3 j).1 (sub_nonneg.2 (h3 j).2)
+    linarith
   have c := Real.one_le_cosh z
   have m1 := mul_le_mul_of_nonneg_left s1 (sub_nonneg.2 c)
   have m2 := mul_nonneg (sq_nonneg (Real.sinh z)) s2

@@ -202,6 +202,7 @@ theorem compactSpace_sph (h : IsGram L G) : CompactSpace (Sph L G) := by
     exact h4
   exact isCompact_iff_compactSpace.1 (Metric.isCompact_of_isClosed_isBounded cl bd)
 
+omit [Fintype U] in
 theorem sub_eq_comb (c c' : U → ℝ) : c - c' = comb 1 (-1) c c' := by
   funext a
   show c a - c' a = 1 * c a + -1 * c' a
@@ -212,6 +213,7 @@ theorem form_sub (h : IsGram L G) (c c' : Sph L G) :
   rw [sub_eq_comb, gramForm_comb_self h.symm, sph_form, sph_form]
   ring
 
+omit [Fintype U] in
 /-- A combination of two vectors of a cell is supported on the common simplex. -/
 theorem comb_support {s : Finset U} {c c' : U → ℝ} (h : ∀ a, c a ≠ 0 → a ∈ s)
     (h' : ∀ a, c' a ≠ 0 → a ∈ s) (x y : ℝ) : ∀ a, comb x y c c' a ≠ 0 → a ∈ s := by
@@ -284,9 +286,9 @@ theorem sph_upper (h : IsGram L G) :
   have e := cos_len h hc
   have p := gramForm_self_le (G := G) (c.1 - c'.1)
   rw [form_sub h, ← e, ← sph_dist, ← hM] at p
-  have q := Real.cos_le_one_sub_mul_cos_sq (x := Sph.len c c') (by
-    rw [abs_of_nonneg (Real.arccos_nonneg _)]
-    exact Real.arccos_le_pi _)
+  have l0 : 0 ≤ Sph.len c c' := Real.arccos_nonneg _
+  have l1 : Sph.len c c' ≤ Real.pi := Real.arccos_le_pi _
+  have q := Real.cos_le_one_sub_mul_cos_sq (x := Sph.len c c') ((abs_of_nonneg l0).trans_le l1)
   have pi0 : 0 < Real.pi ^ 2 := pow_pos Real.pi_pos 2
   have q' : 2 / Real.pi ^ 2 * Sph.len c c' ^ 2 ≤ M * dist c c' ^ 2 / 2 := by linarith
   have q'' := mul_le_mul_of_nonneg_left q' (half_pos pi0).le
@@ -362,7 +364,7 @@ theorem sph_divide (h : IsGram L G) (c c' : Sph L G) (hc : Sph.cell c c') :
     refine ⟨c, ⟨t, ht, h1, h1⟩, hc, ?_, by rw [s0, sub_zero]⟩
     show Real.arccos (gramForm G c.1 c.1) = s
     rw [sph_form, Real.arccos_one, s0]
-  · obtain ⟨x, y, x0, y0, i1, i2, i3⟩ := sphere_division h0 lt hs
+  · obtain ⟨x, y, x0, y0, i1, i2, i3⟩ := sphere_division (θ := Sph.len c c') h0 lt hs
     rw [e] at i1 i2 i3
     have sup := comb_support h1 h2 x y
     have mem : comb x y c.1 c'.1 ∈ L.cone ∧

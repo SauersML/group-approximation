@@ -20,6 +20,8 @@ open scoped Topology
 
 namespace SmoothCAT
 
+set_option linter.unusedSectionVars false
+
 /-! ### General facts -/
 
 theorem IsHyperbolic.of_subsingleton {X : Type*} [MetricSpace X] (h : ∀ x y : X, x = y) :
@@ -262,10 +264,12 @@ theorem bodyLinkCondition (h2 : LinkMetricExists) : BodyLinkCondition := by
         exact zero_le_one
       · rw [Pi.single_eq_of_ne h]
     · show ∑ a, (Pi.single v 1 : V → ℝ) a = 1
-      rw [Finset.sum_eq_single v (fun b _ hb => Pi.single_eq_of_ne hb 1)
+      rw [Finset.sum_eq_single v (fun b _ hb =>
+          (Pi.single_eq_of_ne hb 1 : (Pi.single v 1 : V → ℝ) b = 0))
         (fun hn => absurd (Finset.mem_univ v) hn), Pi.single_eq_same]
     · by_contra h
-      exact ha (Pi.single_eq_of_ne (fun k => h (Finset.mem_singleton.2 k)) 1)
+      have hn : a ≠ v := fun k => h (Finset.mem_singleton.2 k)
+      exact ha (Pi.single_eq_of_ne hn 1 : (Pi.single v 1 : V → ℝ) a = 0)
     · show 0 ≤ e j ∧ e j ≤ 2
       rcases he j with h | h <;> rw [h] <;> norm_num
     · obtain ⟨j, hj⟩ := ht

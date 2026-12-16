@@ -33,7 +33,7 @@ theorem IsSpherical.of_forall_eq {X : Type*} [MetricSpace X] (h : ∀ x y : X, x
     · rw [h x y, dist_self]
       linarith [hs.1, hs.2]
   stewart x y p _ _ z := by
-    rw [h x z, h y z, h p z, dist_self, sin_zero, zero_mul, zero_mul, zero_mul, add_zero]
+    rw [h x z, h y z, h p z, dist_self, sin_zero, zero_mul, add_zero]
 
 section Compare
 
@@ -97,7 +97,10 @@ theorem star_of_chain {y z : Sph L G} {a : ℝ} (k : Chain Sph.cell Sph.len y z 
     obtain ⟨s, hs, k3, k4⟩ := h1
     have ce : Star.cell (⟨x.1, Sph.mem_star hx⟩ : Star G u L) ⟨y.1, hy⟩ :=
       ⟨s, hs, k3 u hx.ne', k3, k4⟩
-    exact ⟨Sph.mem_star hx, hw, Chain.cons (len := Star.len) ce c⟩
+    have e : Star.len (⟨x.1, Sph.mem_star hx⟩ : Star G u L) ⟨y.1, hy⟩ = Sph.len x y := rfl
+    have k := Chain.cons (len := Star.len) ce c
+    rw [e] at k
+    exact ⟨Sph.mem_star hx, hw, k⟩
 
 omit [DecidableEq U] in
 /-- A chain in the star that starts far enough from the faces without `u` is a chain of `L`. -/
@@ -122,7 +125,10 @@ theorem sph_of_chain {c c' : Star G u L} {a : ℝ} (k : Chain Star.cell Star.len
     rw [mul_sub] at k2
     obtain ⟨hy, hw, c⟩ := ih (by linarith)
     have ce : Sph.cell (⟨x.1, Star.mem_sph hx.le⟩ : Sph L G) ⟨y.1, hy⟩ := ⟨s, hs, k3, k4⟩
-    exact ⟨Star.mem_sph hx.le, hw, Chain.cons (len := Sph.len) ce c⟩
+    have e : Sph.len (⟨x.1, Star.mem_sph hx.le⟩ : Sph L G) ⟨y.1, hy⟩ = Star.len x y := rfl
+    have k := Chain.cons (len := Sph.len) ce c
+    rw [e] at k
+    exact ⟨Star.mem_sph hx.le, hw, k⟩
 
 /-- If the link of `u` is empty, then there is only one point with a positive coordinate at `u`. -/
 theorem Sph.eq_of_isEmpty (hu : 0 < G u u) (emp : IsEmpty (Lk L G u)) {y z : Sph L G}

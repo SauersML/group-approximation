@@ -20,11 +20,25 @@ The conclusion is drawn in the file `SmallBalls`.
 open Bundle Set MeasureTheory Manifold Metric
 open scoped ENNReal NNReal ContDiff Topology
 
+namespace SmoothCAT
+
+/-- The image of a path under a linear map is at least as long as the distance of its ends. -/
+theorem enorm_clm_sub_le {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] (L : E →L[ℝ] F) {η : ℝ → E}
+    (hη : ContDiffOn ℝ 1 η (Icc 0 1)) {φ : ℝ → ℝ≥0∞}
+    (h : ∀ t ∈ Icc (0 : ℝ) 1, ‖L (derivWithin η (Icc 0 1) t)‖ₑ ≤ φ t) :
+    ‖L (η 1) - L (η 0)‖ₑ ≤ ∫⁻ t in Icc (0 : ℝ) 1, φ t := by
+  have k := enorm_sub_le_lintegral_derivWithin_Icc_of_contDiffOn_Icc
+    (L.contDiff.comp_contDiffOn hη) zero_le_one
+  refine k.trans (setLIntegral_mono' measurableSet_Icc fun t ht => ?_)
+  have d : HasDerivWithinAt (L ∘ η) (L (derivWithin η (Icc 0 1) t)) (Icc 0 1) t :=
+    L.hasFDerivAt.comp_hasDerivWithinAt t (hη.differentiableOn one_ne_zero t ht).hasDerivWithinAt
+  rw [d.derivWithin (uniqueDiffOn_Icc zero_lt_one t ht)]
+  exact h t ht
+
 -- The norms on the tangent spaces come from `RiemannianBundle`; the unifier must see that they
 -- induce the topology that the tangent spaces have already.
 set_option backward.isDefEq.respectTransparency false
-
-namespace SmoothCAT
 
 noncomputable section
 
@@ -145,15 +159,10 @@ theorem enorm_frame_sub_le {z : 𝔼} (hz : z ∈ ball z₀ δ) {a b : 𝔼} (ha
     show extChartAt (𝓡 n) p (σ 1) = e z b
     rw [h1]
     exact (extChartAt (𝓡 n) p).right_inv (exp_mem_target p g H hzρ hb)
-  let f : ℝ → TangentSpace (𝓡 n) ((extChartAt (𝓡 n) p).symm z) := fun t => frame p z (η t)
-  have fs : ContDiffOn ℝ 1 f (Icc 0 1) := (frame p z).contDiff.comp_contDiffOn ηc
   have ud : ∀ t ∈ Icc (0 : ℝ) 1, UniqueDiffWithinAt ℝ (Icc (0 : ℝ) 1) t :=
     uniqueDiffOn_Icc zero_lt_one
   have dη : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivWithinAt η (derivWithin η (Icc 0 1) t) (Icc 0 1) t :=
     fun t ht => (ηc.differentiableOn one_ne_zero t ht).hasDerivWithinAt
-  have df : ∀ t ∈ Icc (0 : ℝ) 1,
-      HasDerivWithinAt f (frame p z (derivWithin η (Icc 0 1) t)) (Icc 0 1) t :=
-    fun t ht => (frame p z).hasFDerivAt.comp_hasDerivWithinAt t (dη t ht)
   -- the speed of the path in the chart, computed in two ways
   have dc : ∀ t ∈ Icc (0 : ℝ) 1,
       mfderiv (𝓡 n) 𝓘(ℝ, 𝔼) (extChartAt (𝓡 n) p) (σ t)
@@ -169,10 +178,9 @@ theorem enorm_frame_sub_le {z : 𝔼} (hz : z ∈ ball z₀ δ) {a b : 𝔼} (ha
     have b2 : HasDerivWithinAt c (A z (η t) (derivWithin η (Icc 0 1) t)) (Icc 0 1) t :=
       b1.congr (fun s hs => ((eη s hs).2).symm) ((eη t ht).2).symm
     exact (ud t ht).eq_deriv _ a3 b2
-  have k := enorm_sub_le_lintegral_derivWithin_Icc_of_contDiffOn_Icc fs zero_le_one
-  have k2 : ∫⁻ t in Icc (0 : ℝ) 1, ‖derivWithin f (Icc 0 1) t‖ₑ ≤ pathELength (𝓡 n) σ 0 1 := by
-    rw [pathELength_eq_lintegral_mfderivWithin_Icc]
-    refine setLIntegral_mono' measurableSet_Icc fun t ht => ?_
+  have speed : ∀ t ∈ Icc (0 : ℝ) 1, ‖frame p z (derivWithin η (Icc 0 1) t)‖ₑ ≤
+      ‖mfderivWithin 𝓘(ℝ, ℝ) (𝓡 n) σ (Icc 0 1) t (1 : ℝ)‖ₑ := by
+    intro t ht
     have sp : ‖frame p z (derivWithin η (Icc 0 1) t)‖ ≤
         ‖mfderivWithin 𝓘(ℝ, ℝ) (𝓡 n) σ (Icc 0 1) t (1 : ℝ)‖ := by
       rw [← pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero,
@@ -180,12 +188,11 @@ theorem enorm_frame_sub_le {z : 𝔼} (hz : z ∈ ball z₀ δ) {a b : 𝔼} (ha
       have x := H.expand z hzρ (η t) (eη t ht).1 (derivWithin η (Icc 0 1) t)
       rw [(eη t ht).2] at x
       exact x
-    rw [(df t ht).derivWithin (ud t ht)]
     exact (ofReal_norm _).symm.trans_le ((ENNReal.ofReal_le_ofReal sp).trans (ofReal_norm _).le)
-  have f0 : f 0 = frame p z a := congrArg (frame p z) η0
-  have f1 : f 1 = frame p z b := congrArg (frame p z) η1
-  rw [f0, f1] at k
-  exact k.trans k2
+  have k := enorm_clm_sub_le (frame p z) ηc speed
+  rw [η0, η1] at k
+  rw [pathELength_eq_lintegral_mfderivWithin_Icc]
+  exact k
 
 include H hg in
 /-- Rays from `0` go to paths of constant speed. -/
@@ -276,11 +283,14 @@ theorem exists_radius : ∃ R > 0, ∀ x ∈ ball p R, ∃ z ∈ (extChartAt (�
   obtain ⟨C, C0, hC⟩ := eventually_norm_mfderiv_extChartAt_lt (𝓡 n) p
   have near : ∀ᶠ x in 𝓝 p, x ∈ (extChartAt (𝓡 n) p).source ∧
       extChartAt (𝓡 n) p x ∈ ball (extChartAt (𝓡 n) p p) δ ∧
-      ‖mfderiv (𝓡 n) 𝓘(ℝ, 𝔼) (extChartAt (𝓡 n) p) x‖ < C := by
+      ∀ (v : TangentSpace (𝓡 n) x) (b : 𝔼),
+        mfderiv (𝓡 n) 𝓘(ℝ, 𝔼) (extChartAt (𝓡 n) p) x v = b → ‖b‖ ≤ C * ‖v‖ := by
     filter_upwards [extChartAt_source_mem_nhds (I := 𝓡 n) p,
       (continuousAt_extChartAt (I := 𝓡 n) p).preimage_mem_nhds (ball_mem_nhds _ H.δ_pos), hC]
       with x h1 h2 h3
-    exact ⟨h1, h2, h3⟩
+    refine ⟨h1, h2, fun v b hb => ?_⟩
+    have k := (mfderiv (𝓡 n) 𝓘(ℝ, 𝔼) (extChartAt (𝓡 n) p) x).le_of_opNorm_le h3.le v
+    exact (congrArg (fun b : 𝔼 => ‖b‖) hb).symm.le.trans k
   obtain ⟨R, R0, hR⟩ := Metric.eventually_nhds_iff_ball.1 near
   refine ⟨min R (ρ / C), lt_min R0 (div_pos H.ρ_pos C0), fun x hx => ?_⟩
   obtain ⟨h1, h2, h3⟩ := hR x (ball_subset_ball (min_le_left _ _) hx)
@@ -288,11 +298,7 @@ theorem exists_radius : ∃ R > 0, ∀ x ∈ ball p R, ∃ z ∈ (extChartAt (�
     ⟨_, (extChartAt (𝓡 n) p).map_source h1, (extChartAt (𝓡 n) p).left_inv h1⟩
   rw [(extChartAt (𝓡 n) p).right_inv hz] at h2
   refine ⟨z, hz, h2, rfl, fun a ha => ?_⟩
-  have k := (mfderiv (𝓡 n) 𝓘(ℝ, 𝔼) (extChartAt (𝓡 n) p)
-    ((extChartAt (𝓡 n) p).symm z)).le_of_opNorm_le h3.le (frame p z a)
-  have k1 : ‖a‖ ≤ C * ‖frame p z a‖ := by
-    have m := mfderiv_chart_frame p hz a
-    exact (congrArg (fun b : 𝔼 => ‖b‖) m).symm.le.trans k
+  have k1 : ‖a‖ ≤ C * ‖frame p z a‖ := h3 _ a (mfderiv_chart_frame p hz a)
   have k2 : ‖frame p z a‖ < ρ / C := ha.trans_le (min_le_right _ _)
   rw [mem_ball_zero_iff]
   calc ‖a‖ ≤ C * ‖frame p z a‖ := k1

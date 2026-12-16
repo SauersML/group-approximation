@@ -17,6 +17,8 @@ open scoped Topology
 
 namespace SmoothCAT
 
+set_option linter.unusedSectionVars false
+
 /-! ### Boosts -/
 
 section Abstract

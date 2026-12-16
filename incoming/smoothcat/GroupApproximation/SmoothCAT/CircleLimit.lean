@@ -359,9 +359,11 @@ variable {ι : Type*} {l : Filter ι} {Γ : ι → Matrix U U ℝ} {ξ η : ι �
 theorem tendsto_gramForm (hΓ : Tendsto Γ l (𝓝 G)) (hξ : Tendsto ξ l (𝓝 x))
     (hη : Tendsto η l (𝓝 y)) :
     Tendsto (fun i => gramForm (Γ i) (ξ i) (η i)) l (𝓝 (gramForm G x y)) := by
-  have k : Tendsto (fun i => (Γ i, ξ i, η i)) l (𝓝 (G, x, y)) :=
-    hΓ.prodMk_nhds (hξ.prodMk_nhds hη)
-  exact (continuous_gramForm.tendsto (G, x, y)).comp k
+  unfold gramForm
+  refine tendsto_finsetSum _ fun a _ => tendsto_finsetSum _ fun b _ => ?_
+  have c : Continuous fun G' : Matrix U U ℝ => G' a b := continuous_id.matrix_elem a b
+  have k : Tendsto (fun i => Γ i a b) l (𝓝 (G a b)) := (c.tendsto G).comp hΓ
+  exact ((tendsto_pi_nhds.1 hξ a).mul k).mul (tendsto_pi_nhds.1 hη b)
 
 theorem tendsto_arccos (hΓ : Tendsto Γ l (𝓝 G)) (hξ : Tendsto ξ l (𝓝 x))
     (hη : Tendsto η l (𝓝 y)) :

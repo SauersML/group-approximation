@@ -154,7 +154,7 @@ theorem hypLaw_cut {a b α β : ℝ} (ha : 0 < a) (hb : 0 < b) (hα : 0 ≤ α) 
       τ * (Real.sinh b * Real.cos β) := ⟨_, rfl⟩
   obtain ⟨n, hn⟩ : ∃ n, n = (1 - τ) ^ 2 * 1 + 2 * τ * (1 - τ) * g + τ ^ 2 * 1 := ⟨_, rfl⟩
   obtain ⟨n0, -, sum⟩ := arcosh_segment (a := 1) (b := g) (c := 1) (τ := τ) one_pos (by linarith)
-    one_pos (by nlinarith) τ0.le (by linarith) hn rfl rfl
+    one_pos (by rw [one_mul]; exact one_le_pow₀ g1) τ0.le (by linarith) hn rfl rfl
   have ca := Real.cosh_sq a
   have cb := Real.cosh_sq b
   have ta := Real.sin_sq_add_cos_sq α
