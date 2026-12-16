@@ -31,6 +31,30 @@ distinct_from:
 
 ![The five rounds](../notes/crowd/five-rounds.svg)
 
+**Play it by hand.** Over a tree in which every place has one parent and two children, called child 0 and child 1, write a mark from 0 to 6 on every floor of every column, going up in the order 0, 1, ..., 6, 0, 1, ... On one and the same floor the column over the child 0 has the next higher mark, and the column over the child 1 the next lower one. In each round every person looks at the mark where they stand:
+
+| Round | go to the parent | go to the child 0 | go to the child 1 | change with each other: the first goes up, the second down |
+|---|---|---|---|---|
+| 1 | 0 | 6 | 1 | 2 and 3, 4 and 5 |
+| 2 | 3 | 2 | 4 | 5 and 6, 0 and 1 |
+| 3 | 6 | 5 | 0 | 1 and 2, 3 and 4 |
+| 4 | 2 | 1 | 3 | 4 and 5, 6 and 0 |
+| 5 | 5 | 4 | 6 | 0 and 1, 2 and 3 |
+
+Every move is a change of places: the person who goes to the parent changes with a person who goes to a child. The seven kinds of floors, named by the mark on which a person starts, then have these stories:
+
+| Start | Round 1 | Round 2 | Round 3 | Round 4 | Round 5 |
+|---|---|---|---|---|---|
+| 0 | to the parent | down | home | up | up |
+| 1 | to the child 1 | up | up | home | down |
+| 2 | up | to the parent | down | home | up |
+| 3 | down | to the child 0 | up | up | home |
+| 4 | up | up | to the parent | down | home |
+| 5 | down | to the child 1 | up | up | home |
+| 6 | to the child 0 | up | up | home | down |
+
+Everybody goes up twice, down once, and out and home again: one floor up in five rounds.
+
 **What it says.** Amenable groups are often described by averages, by random walks or by paradoxical decompositions. Here is a description that one can play: *a group is amenable if and only if a crowd over it cannot rise by changing places.* It is a finite and local form of a paradox: nobody is created, all people come home to their column, and each person meets only neighbours.
 
 **Who can use this.**
@@ -43,8 +67,9 @@ distinct_from:
 **Open.**
 - What is the right power of `1/h` in part 3, between `1/2` and 1?
 - Is flow 0 enough for a move of a crowd with one person per place, on every infinite finitely generated group?
-- How fast can a crowd rise? Let `r(k)` be the number of rounds for `k` floors. What is the limit of `r(k)/k` for the free group?
 - For which Cayley graphs are 5 rounds enough?
 - Can quantum circuits do it in fewer rounds than changes of places?
 
-**Literature** (2026-12-16; three web searches, and four papers read in full or in part). Ludewig (arXiv:2603.10501) shows that quantum cellular automata modulo circuits form a coarse homology theory. There the systems at a place may be arbitrarily large, and extra systems may be added without a bound; amenability, and the number of rounds that a shift needs, do not appear. That a bounded flow with excess 1 at every place exists exactly over non-amenable groups is due to Block and Weinberger, and that a shift next to its inverse is a circuit is standard for cellular automata; the proof puts the two together. Juschenko and de la Salle (arXiv:1301.4736) study all permutations with bounded displacement, without circuits. We found no earlier description of amenability by changing places, and no earlier count of rounds.
+**Answered since.** How fast can a crowd rise in the long run? At the full speed of one floor per round, over every group that is not amenable: `a-crowd-rises-at-full-speed-or-never`.
+
+**Literature** (2026-12-16; three web searches, and four papers read in full or in part). Ludewig (arXiv:2603.10501) shows that quantum cellular automata modulo circuits form a coarse homology theory. There the systems at a place may be arbitrarily large, and extra systems may be added without a bound; amenability, and the number of rounds that a shift needs, do not appear. That a bounded flow with excess 1 at every place exists exactly over non-amenable groups is due to Block and Weinberger, and that a shift next to its inverse is a circuit is standard for cellular automata; the upper bound in part 3 puts the two together. Juschenko and de la Salle (arXiv:1301.4736) study all permutations with bounded displacement, without circuits. We found no earlier description of amenability by changing places, and no earlier count of rounds.
