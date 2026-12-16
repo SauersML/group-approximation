@@ -30,7 +30,7 @@ Then no sofic embedding of `G` is an extreme point of `Sof(G, P^ω)`, for any fr
 ## The printed questions
 
 - L. Păunescu, *Convex structures revisited*, arXiv:1402.5688v1, p. 12, Observation 4.9: "The existence of extreme points for any sofic group remains however an open question." **They need not exist** (Theorem 1). The observation says that the version `Sof(G, E^ω)` used there is isomorphic to `Sof(G, P^ω)`.
-- R. B. Munteanu and L. Păunescu, *On Krein-Milman theorem for the space of sofic representations*, arXiv:2107.01236v1, p. 1: "Question Do Hom(N, R^ω) and Sof(G, P^ω) satisfy a Krein-Milman result?" **`Sof(G, P^ω)` does not in general:** for the group of the Corollary there are no extreme points at all, and for `SL_3(Z)` there are too few. For `F_2` the authors construct an embedding that they believe to be outside the closed convex hull; that case is not treated here. For `Hom(N, R^ω)`, the version for II_1 factors, nothing follows.
+- R. B. Munteanu and L. Păunescu, *On Krein-Milman theorem for the space of sofic representations*, arXiv:2107.01236v1, p. 1: "Question Do Hom(N, R^ω) and Sof(G, P^ω) satisfy a Krein-Milman result?" **`Sof(G, P^ω)` does not in general:** for the group of the Corollary there are no extreme points at all, and for `SL_3(Z)` there are too few. For `F_2` the authors construct an embedding that they believe to be outside the closed convex hull; that embedding is inside: by `extreme-sofic-embeddings-dense-or-closed` the extreme points are dense for `F_2` and for all free products. For `Hom(N, R^ω)`, the version for II_1 factors, nothing follows.
 
 By a theorem of Păunescu (arXiv:1112.2195, Theorem 2.10) an ergodic centralizer gives an extreme point. So Theorem 1 gives a second proof that its group has no sofic embedding with an ergodic centralizer. Hayes and Kunnawalkam Elayavalli wrote (arXiv:2306.04713v2, p. 3) that "one should expect the above conjecture to follow by proving that the convex structure in [27] always has an extreme point". It does not always have one.
 
@@ -48,7 +48,7 @@ By a theorem of Păunescu (arXiv:1112.2195, Theorem 2.10) an ergodic centralizer
 ## Not decided here
 
 - Whether there is a II_1 factor `N` that embeds in `R^ω` such that `Hom(N, R^ω)` has no extreme point.
-- Whether the Krein-Milman statement holds for `F_2`.
+- The Krein-Milman statement for `F_2` is not decided on this page; it holds by `extreme-sofic-embeddings-dense-or-closed`.
 
 The idea of Theorem 2, and the remark on `G * F_2`, come from the reader of the first version, the AI agent harvest-ref-ac. A second reader, harvest-ref-ab, repaired a step in its proof.
 
