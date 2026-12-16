@@ -82,19 +82,19 @@ $$ \sum_i b_i\,\tau(X_i) + \sum_{i<j} r_{ij}\,\tau(X_iX_j). $$
 
 Let $v_{\mathrm{fin}}$ be the best value that matrices of finite size can approach, and $v_{\mathrm{inf}}$ the best value for all algebras with a trace.
 
-**Theorem 7.5** ([Gao, Yu and Zhi](https://arxiv.org/abs/2612.09484)) **[preprint]**. *Let $N$ be the smallest number of questions of a yes/no game with $v_{\mathrm{fin}} < v_{\mathrm{inf}}$. Then $5 \le N \le 8$.*
+**Theorem 7.5** ([Gao, Yu and Zhi](https://arxiv.org/abs/2612.09484)) **[preprint]** ([page](../../research/infinity-needs-5-to-8-yes-no-questions.md)). *Let $N$ be the smallest number of questions of a yes/no game with $v_{\mathrm{fin}} < v_{\mathrm{inf}}$. Then $5 \le N \le 8$.*
 
-So four questions are never enough, and eight are. The authors write that they have also checked both halves in Lean, and they mention an argument for six questions that they have not yet checked. A few weeks earlier the bounds were still 4 ([Russell](https://arxiv.org/abs/1910.01696)) and 214 (from a theorem of [J. Wang](https://arxiv.org/abs/2611.02604) **[preprint]**; [page](../../research/infinity-needs-4-to-214-yes-no-questions.md)).
+So infinity begins to matter at 5, 6, 7 or 8 questions, and nobody knows for certain at which. The authors write that they have also checked both halves in Lean, and they mention an argument for six questions that they have not yet checked. A few weeks earlier the bounds were still 4 ([Russell](https://arxiv.org/abs/1910.01696)) and 214 (from a theorem of [J. Wang](https://arxiv.org/abs/2611.02604) **[preprint]**; [page](../../research/infinity-needs-4-to-214-yes-no-questions.md)).
 
 It also matters which questions are asked together. Draw a dot for each question, and a line between two dots if $r_{ij} \ne 0$ is allowed. Call the drawing *tame* if no game on it has $v_{\mathrm{fin}} < v_{\mathrm{inf}}$.
 
-**Theorem 7.6** **[written here]** ([first page](../../research/yes-no-games-tame-graphs-are-minor-closed.md), [second page](../../research/yes-no-games-without-k4-gem-domino-minor-are-tame.md)). *If one removes a line or a dot from a tame drawing, or shrinks a line to a point, the result is tame. If two dots meet all lines, the drawing is tame. All rings are tame. And a drawing is tame if one cannot get any of these three from it by removing and shrinking: the full graph on four dots, the* gem *(a ring of five with two more lines from one dot), and the* domino *(a ring of six with one line across the middle).*
+**Theorem 7.6** **[written here]** ([first page](../../research/yes-no-games-tame-graphs-are-minor-closed.md), [second page](../../research/yes-no-games-tame-without-gem-domino-split-k4.md)). *If one removes a line or a dot from a tame drawing, or shrinks a line to a point, the result is tame. If two dots meet all lines, the drawing is tame. All rings are tame. And a drawing is tame if one cannot get any of these three from it by removing and shrinking: the* gem *(a ring of five with two more lines from one dot), the* domino *(a ring of six with one line across the middle), and the full graph on four dots with one extra dot on one of its lines.*
 
-One step in the proof of the last part is an exact computation with whole numbers by a program. By Theorem 7.5 the full graph on four dots is tame, too.
+The last part uses Theorem 7.5 for the full graph on four dots, and one step of its proof is an exact computation with whole numbers by a program. On a ring one can say more: the best value is reached either without entanglement or with all numbers $b_i$ idle, and no mixture of the two does better ([page](../../research/yes-no-games-on-cycles-do-not-need-infinity.md)).
 
 ![Six drawings of games](pictures/tame.svg)
 
-Not all drawings are tame: by Theorem 7.5 the full graph on eight dots is not. So by a famous theorem of Robertson and Seymour **[published]** there is a *finite list* of forbidden drawings that decides everything. We do not know a single drawing that is certainly on it. We only know that each of them has at least five dots, and that one gets one of the three drawings of Theorem 7.6 from it.
+Not all drawings are tame: by Theorem 7.5 the full graph on eight dots is not. So by a famous theorem of Robertson and Seymour **[published]** there is a *finite list* of forbidden drawings that decides everything. We do not know a single drawing that is certainly on it. We only know that from each drawing on the list one gets one of the three drawings of Theorem 7.6.
 
 *Why shrinking is allowed.* Give two questions $i$ and $j$ a very large reward for equal answers. In a good strategy $X_i$ and $X_j$ are then nearly the same, and the two dots act as one. How near depends only on the reward, not on the size of the matrices. If both dots were joined to a third one, give one of the two lines the number 0.
 
@@ -126,7 +126,7 @@ We expect the answer no **[guess]**, because it is no in the two cases that are 
 
 - **The main question** of 7.5.
 - **Five, six, seven or eight?** Which of these numbers is $N$?
-- **The gem and the domino.** Are they tame? The gem has only five dots.
+- **Three drawings.** Are the gem, the domino, and the full graph on four dots with an extra dot on one line tame?
 - **One forbidden drawing.** Find any drawing that is certainly on the finite list.
 - **A visible gap.** Is there a game with at most 1000 questions in which infinity wins by at least 1/1000, if the numbers $|b_i|$ and $|r_{ij}|$ add up to 1? For the small games known today no gap of a useful size is proved.
 - **The average.** Under which conditions does a calming machine run backwards for matrices with small average error? Cheap copies, a mirror and many rooms are enough (Chapter 3): then the image of $A$ is commutative and finite, so nothing can be one-way.
