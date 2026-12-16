@@ -1,12 +1,35 @@
 # One half is an eigenvalue of a Cayley graph
 
-The adjacency operator of a graph sends a function on the vertices to the function whose value at `v` is the sum over the neighbours of `v`. For a finite graph all eigenvalues of this operator are algebraic integers, so `1/2` is never one of them. Bordenave and Salez ask whether the same holds for infinite graphs in which all vertices look alike, in particular for Cayley graphs of finitely generated groups. The answer is no: some connected Cayley graph of a finitely generated group has the eigenvalue `1/2` on the square-summable functions, and its spectral measure has an atom at `1/2`.
+The adjacency operator of a graph sends a function on the vertices to the function whose value at `v` is the sum over the neighbours of `v`. For a finite graph all eigenvalues of this operator are algebraic integers, so `1/2` is never one of them. In 2016 Bordenave and Salez asked whether the same holds for infinite graphs in which all vertices look alike, in particular for Cayley graphs of finitely generated groups. The answer is no: some connected Cayley graph of a finitely generated group has the eigenvalue `1/2` on the square-summable functions, and its spectral measure has an atom at `1/2`.
 
 **This is not about trees.** For unimodular random trees Salez proved that every atom of the average spectral measure is a totally real algebraic integer. For a Cayley graph the atoms are exactly the eigenvalues. For Cayley graphs that are not trees the statement can fail: `1/2` can be an eigenvalue.
 
 **What the Lean covers.** The number `1/2` and one graph that has a cycle. It does not cover every totally real algebraic number, and it says nothing about trees.
 
+## What this builds on
+
+Works without a mark were opened for this package or for the page named under "The proof". Works marked with ° are cited from the papers of Bordenave and Salez, from that page or from general knowledge. The result is a corollary of papers of OpenAI and others.
+
+**The question and its notions**
+
+* The question is Bordenave's and Salez's; the next section quotes both. The definition of the spectral measure by its resolvent is taken from Salez, Section 1.2.
+* Unimodular random graphs were introduced by I. Benjamini and O. Schramm, *Recurrence of distributional limits of finite planar graphs*° (2001), according to Bordenave. The basic reference is D. Aldous and R. Lyons, *Processes on unimodular random networks*°, Electron. J. Probab. (2007).
+* That all atoms are algebraic integers for limits of finite graphs is due to A. Thom, *Sofic groups and Diophantine approximation*°, https://arxiv.org/abs/math/0701294, Theorem 1.1, for sofic groups, and to M. Abért, A. Thom and B. Virág, *Benjamini-Schramm convergence and spectral measure*°, Corollary 5.
+* For unimodular random trees it is a theorem of Salez. As Salez notes, it also follows because these trees are limits of finite graphs, by G. Elek, *On the limit of large girth graph sequences*°, Combinatorica 30 (2010), or by I. Benjamini, R. Lyons and O. Schramm, *Unimodular random trees*°, https://arxiv.org/abs/1207.1752.
+
+**The steps of the proof**
+
+* *Elements with `a b = 1` and `b a ≠ 1` in characteristic 2.* That this never happens was a conjecture of I. Kaplansky. The counterexample is OpenAI's: *A Counterexample to Kaplansky's Direct-Finiteness Conjecture in Characteristic Two*, 23 September 2026, https://github.com/openai/math. The folder [`CayleyGraphEigenvalueOneHalf/ThirdParty/OpenAI`](CayleyGraphEigenvalueOneHalf/ThirdParty/OpenAI) holds the 121 Lean files that their theorem needs, at commit `d8a83e95f2784780115951f4e26343f0de305676`, under the Apache License 2.0. Every file says at its top what was changed: the comment itself, the module header, the import lines, and in a few files some lines that Mathlib 4.37.0 needs. For other proofs of such failures see A. Jaikin-Zapirain, https://arxiv.org/abs/2611.08268, and N. Mghirbi and S. Douglas°, https://arxiv.org/abs/2611.04599.
+* *The projection with the larger trace, made from lamps, and its factorization modulo a prime* are OpenAI's: *A Counterexample to the Group-Ring Determinant Conjecture*, 23 September 2026, same repository, Proposition 2.2 and Lemma 3.1. The form used here is shorter and works modulo 2 only.
+* *The vector in the kernel* is found with the mean ergodic theorem of J. von Neumann°, and *the spectral measure* with the continuous functional calculus and the representation theorem of F. Riesz, A. Markov and S. Kakutani°. All three are in Mathlib.
+* *From an element of the group ring to a Cayley graph:* the way to hide signs and coefficients in a finite group is from the page named under "The proof". We know no earlier source, and we do not claim that there is none.
+* *Lean 4 and Mathlib*, with the work of all their contributors.
+
+We claim no approval by anybody cited here.
+
 ## The question
+
+Asked in 2016 by both authors: Bordenave's lecture notes carry the date 2 June 2016, and the arXiv number of Salez's paper is from September 2016.
 
 Charles Bordenave, *Spectrum of random graphs* (lecture notes, 2016), https://www.math.univ-toulouse.fr/~bordenave/coursSRG.pdf, page 18, after Corollary 2.6 ("If ρ ∈ P(G∗) is sofic then all atoms of µρ are algebraic integers."):
 
@@ -16,7 +39,7 @@ Justin Salez, *Spectral atoms of unimodular random trees*, https://arxiv.org/abs
 
 > Whether the conclusion extends to all unimodular networks -- and, in particular, to Caylay graphs of finitely generated groups -- remains an open problem.
 
-For limits of finite graphs the answer is yes (A. Thom, https://arxiv.org/abs/math/0701294, Theorem 1.1, for sofic groups; M. Abert, A. Thom and B. Virag, *Benjamini-Schramm convergence and spectral measure*, Corollary 5). On 16 December 2026 the web and arXiv were searched for eigenvalues or atoms of Cayley graphs and of unimodular networks that are not algebraic integers. No earlier answer was found. This is not a priority claim.
+For limits of finite graphs and for trees the answer is yes, see above. On 16 December 2026 the web and arXiv were searched for eigenvalues or atoms of Cayley graphs and of unimodular networks that are not algebraic integers. No earlier answer was found. This is not a priority claim.
 
 ## The statement
 
@@ -33,6 +56,8 @@ Differences from the printed question:
 
 ## The proof
 
+The argument, for every totally real algebraic number, is on the page `research/cayley-graphs-can-have-the-eigenvalue-one-half.md` of https://github.com/SauersML/group-approximation. The proof here is a shorter one for `1/2`.
+
 The hard input is a theorem of OpenAI: for some finite field `K` of characteristic 2 and some group `G` there are `a`, `b` in `K[G]` with `a b = 1` and `b a ≠ 1`. Their Lean proof is part of this package.
 
 1. From `K` to the field with two elements: `x y = 1` and `y x ≠ 1` in `F₂[H]` for a larger group `H`.
@@ -41,21 +66,12 @@ The hard input is a theorem of OpenAI: for some finite field `K` of characterist
 4. A coefficient of `N` becomes that many generators. A character of a finite group of signs gives each generator the sign of its coefficient. Two more generators with opposite signs cancel, and they give a cycle of length four.
 5. The spectral measure comes from the continuous functional calculus and the theorem of Riesz, Markov and Kakutani. An eigenvector that is not zero at the identity gives an atom.
 
-## What is not ours
-
-The result is a corollary of papers of OpenAI and others.
-
-* The failure of `a b = 1 ⇒ b a = 1` in characteristic 2: OpenAI, *A Counterexample to Kaplansky's Direct-Finiteness Conjecture in Characteristic Two*, 23 September 2026, https://github.com/openai/math. The folder [`CayleyGraphEigenvalueOneHalf/ThirdParty/OpenAI`](CayleyGraphEigenvalueOneHalf/ThirdParty/OpenAI) holds the 121 Lean files that their theorem needs, at commit `d8a83e95f2784780115951f4e26343f0de305676`, under the Apache License 2.0. Every file says at its top what was changed: the comment itself, the module header, the import lines, and in a few files a line that Mathlib 4.37.0 needs. For other proofs of such failures see A. Jaikin-Zapirain, https://arxiv.org/abs/2611.08268, and N. Mghirbi and S. Douglas, https://arxiv.org/abs/2611.04599.
-* The projection with the larger trace and its factorization modulo a prime: OpenAI, *A Counterexample to the Group-Ring Determinant Conjecture*, 23 September 2026, same repository. The form used here is shorter and works modulo 2 only.
-
-The step from there to a Cayley graph is from the page `research/cayley-graphs-can-have-the-eigenvalue-one-half.md` of https://github.com/SauersML/group-approximation.
-
 ## Checking it
 
 The package uses Lean and Mathlib 4.37.0. `comparator-cayley-graph-eigenvalue-one-half.json` names the two compared theorems. The workflow `Palomar package` builds the package and prints the axioms of both theorems (only `propext`, `Classical.choice` and `Quot.sound` are allowed). `CayleyGraphEigenvalueOneHalf/ModelTests.lean` tries the definitions on a graph with one vertex and on a graph with one edge and is not part of the statement.
 
 ## How it was made
 
-Sauers directed the work. Claude (Anthropic) found the argument on the page and the shorter proof used here, and wrote the Lean files outside `ThirdParty` and this text. No human expert has reviewed this work.
+AI agents, directed by Sauers, found the argument on the page and the shorter proof used here, and wrote the Lean files outside `ThirdParty` and this text. The AI systems used are not named here. An AI agent other than the author compared the statement with both printed questions. No human expert has reviewed this work.
 
 Released under the Apache License 2.0; see [`LICENSE`](LICENSE).

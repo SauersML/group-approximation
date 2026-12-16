@@ -2,12 +2,13 @@
 From OpenAI's repository https://github.com/openai/math, commit
 d8a83e95f2784780115951f4e26343f0de305676,
 file lean/OAI/RingTheory/DirectFiniteness/PrescribedSearch.lean. Apache License 2.0, see the file LICENSE.
-Changed here: this comment, the line `module`, `public` before each import, the paths of the
+Changed here: this comment, the line `module`, `public` before each import, the list of the
 imported files, and the line `@[expose] public section`.
 Nothing else was changed.
 -/
 module
 
+public import CayleyGraphEigenvalueOneHalf.ThirdParty.OpenAI.DirectFiniteness.WordDiagrams
 public import CayleyGraphEigenvalueOneHalf.ThirdParty.OpenAI.DirectFiniteness.PrescribedIncidence
 
 @[expose] public section

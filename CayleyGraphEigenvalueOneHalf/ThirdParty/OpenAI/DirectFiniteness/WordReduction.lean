@@ -2,8 +2,9 @@
 From OpenAI's repository https://github.com/openai/math, commit
 d8a83e95f2784780115951f4e26343f0de305676,
 file lean/OAI/RingTheory/DirectFiniteness/WordReduction.lean. Apache License 2.0, see the file LICENSE.
-Changed here: this comment, the line `module`, `public` before each import, the paths of the
+Changed here: this comment, the line `module`, `public` before each import, the list of the
 imported files, and the line `@[expose] public section`.
+Changed for Mathlib 4.37.0: the set `carrier` is written in braces, because `Set` is a structure now.
 Nothing else was changed.
 -/
 module
@@ -101,7 +102,7 @@ lemma related_append_null {u v : Word α} (hu : Related Allowed u [])
 /-- Words reducible to the empty word form a subgroup of the free group. -/
 def nullSubgroup (Allowed : Word α → Prop)
     (hinv : ∀ w, Allowed w → Allowed (FreeGroup.invRev w)) : Subgroup (FreeGroup α) where
-  carrier g := ∃ w : Word α, FreeGroup.mk w = g ∧ Related Allowed w []
+  carrier := {g | ∃ w : Word α, FreeGroup.mk w = g ∧ Related Allowed w []}
   one_mem' := ⟨[], rfl, .refl _⟩
   mul_mem' := by
     rintro _ _ ⟨u, rfl, hu⟩ ⟨v, rfl, hv⟩

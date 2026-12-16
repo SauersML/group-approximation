@@ -4,9 +4,9 @@ version: "v0.4"
 project:
   name: "One half is an eigenvalue, and an atom of the spectral measure, of a Cayley graph"
   description: >-
-    All eigenvalues of a finite graph are algebraic integers. Bordenave
+    All eigenvalues of a finite graph are algebraic integers. In 2016 Bordenave
     (Spectrum of random graphs, after Corollary 2.6) and Salez (Spectral atoms
-    of unimodular random trees, page 6) ask whether the atoms of the spectral
+    of unimodular random trees, page 6) asked whether the atoms of the spectral
     measure are algebraic integers for all unimodular random graphs, in
     particular for Cayley graphs of finitely generated groups. The answer is
     no: some connected Cayley graph of a finitely generated group has the
@@ -19,8 +19,9 @@ project:
     group ring with the eigenvalue 1/2, and a finite group of signs turns this
     element into a Cayley graph. The result is a corollary of papers of OpenAI
     and others. Nothing is assumed; the axioms are propext,
-    Classical.choice and Quot.sound. This text was written by Claude
-    (Anthropic).
+    Classical.choice and Quot.sound. AI agents, directed by
+    Sauers, found the argument and wrote the Lean proof and this text. No human
+    expert has reviewed it.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
   license: Apache-2.0
@@ -34,7 +35,7 @@ sources:
     type: original-proof
     relationship: other
     contributors:
-      - name: "Claude (Anthropic)"
+      - name: "AI agents"
         role: >-
           found the argument and its shorter form used here, wrote the Lean
           proof outside the folder ThirdParty, wrote the prose
@@ -102,6 +103,81 @@ sources:
       The idea of the lamp projections comes from this paper. The proof here
       is written anew in a shorter form for the prime 2.
 
+  - title: "Sofic groups and Diophantine approximation"
+    authors: ["Andreas Thom"]
+    year: "2008"
+    type: paper
+    id: "https://arxiv.org/abs/math/0701294"
+    location: "Theorem 1.1"
+    relationship: background
+    note: >-
+      For sofic groups all eigenvalues are algebraic integers. Not opened for
+      this package.
+
+  - title: "Benjamini-Schramm convergence and spectral measure"
+    authors: ["Miklós Abért", "Andreas Thom", "Bálint Virág"]
+    type: other
+    location: "Corollary 5"
+    relationship: background
+    note: >-
+      The same for all limits of finite graphs. Not opened for this package.
+
+  - title: "On the limit of large girth graph sequences"
+    authors: ["Gábor Elek"]
+    year: "2010"
+    type: paper
+    relationship: background
+    note: >-
+      Unimodular random trees are limits of finite graphs. Not opened for this
+      package.
+
+  - title: "Unimodular random trees"
+    authors: ["Itai Benjamini", "Russell Lyons", "Oded Schramm"]
+    year: "2012"
+    type: paper
+    id: "https://arxiv.org/abs/1207.1752"
+    relationship: background
+    note: >-
+      Another proof that unimodular random trees are limits of finite graphs.
+      Not opened for this package.
+
+  - title: "Recurrence of distributional limits of finite planar graphs"
+    authors: ["Itai Benjamini", "Oded Schramm"]
+    year: "2001"
+    type: paper
+    relationship: background
+    note: >-
+      The origin of unimodular random graphs, according to Bordenave. Not
+      opened for this package.
+
+  - title: "Processes on unimodular random networks"
+    authors: ["David Aldous", "Russell Lyons"]
+    year: "2007"
+    type: paper
+    relationship: background
+    note: >-
+      The basic reference for unimodular random graphs. Not opened for this
+      package.
+
+  - title: "Failure of direct finiteness of group rings in positive characteristic"
+    authors: ["A. Jaikin-Zapirain"]
+    year: "2026"
+    type: paper
+    id: "https://arxiv.org/abs/2611.08268"
+    relationship: background
+    note: >-
+      Another proof of the hard input. The title here is a description.
+
+  - title: "Failure of direct finiteness of group rings in all positive characteristics"
+    authors: ["N. Mghirbi", "S. Douglas"]
+    year: "2026"
+    type: paper
+    id: "https://arxiv.org/abs/2611.04599"
+    relationship: background
+    note: >-
+      Another proof of the hard input. The title here is a description. Not
+      opened for this package.
+
 related_formalizations: []
 
 status:
@@ -129,13 +205,12 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude (Anthropic)"]
-      framework: Claude Code
-      tool_setup: Claude Code agents; Lean compiled on GitHub Actions
+      models: []
+      tool_setup: Lean compiled on GitHub Actions
   notes: >-
-    Sauers directed the work. Claude Code agents found the argument and wrote
-    the Lean files outside the folder ThirdParty. The files in ThirdParty are
-    OpenAI's.
+    AI agents, directed by Sauers, found the argument and wrote the Lean files
+    outside the folder ThirdParty and the text. The files in ThirdParty are
+    OpenAI's. The AI systems used are not named here.
 
 fidelity:
   divergences: >-
@@ -148,7 +223,7 @@ fidelity:
 review:
   status: agent-reviewed
   notes: >-
-    A separate agent compared the statement with both printed questions on 16
+    An AI agent other than the author compared the statement with both printed questions on 16
     December 2026 and found it the same as print; it did not check the proof.
     No human expert has reviewed this work.
 
@@ -171,4 +246,12 @@ alignment:
         finitely generated groups.
 
 acknowledgements: >-
-  Built on Lean 4 and Mathlib, and on the Lean proof of OpenAI named above.
+  The question is by Charles Bordenave and Justin Salez. The hard input and its
+  Lean proof, and the idea of the lamp projections, are OpenAI's; other proofs of
+  the input are by A. Jaikin-Zapirain and by N. Mghirbi and S. Douglas, and the
+  conjecture behind it is I. Kaplansky's. The notions and the known cases are due
+  to Itai Benjamini, Oded Schramm, David Aldous, Russell Lyons, Andreas Thom,
+  Miklós Abért, Bálint Virág and Gábor Elek. The proof uses theorems of J. von
+  Neumann and of F. Riesz, A. Markov and S. Kakutani from Mathlib. Built on Lean 4
+  and Mathlib, with the work of all their contributors. We claim no approval by
+  anybody cited here.
