@@ -23,4 +23,4 @@ For an operator `Q` with `0 <= Q <= 1` on `l^2(W)` let `P^Q` be the determinanta
 transitive graphs". Before that L. Bowen (arXiv:math/0301291) had the spanning forests for residually amenable groups. P. Mester (arXiv:1011.2283) shows that some assumption on the measures is needed: there are invariant random subgraphs of a Cayley graph with a monotone coupling but without an invariant one.
 OpenAI (*The free uniform spanning forest is a factor of IID*, September 2026) shows that invariant determinantal measures on every countable group are factors of independent random variables. That gives invariant couplings, but not monotone ones. We found no earlier answer beyond the sofic case.
 
-**Not claimed.** We do not know whether the monotone coupling can be chosen as a factor of independent random variables. Unimodular random networks that are not transitive are not treated here.
+**Not claimed.** We do not know whether the monotone coupling can be chosen as a factor of independent random variables. Unimodular random networks are treated in `ordered-determinantal-laws-couple-on-random-networks`.
