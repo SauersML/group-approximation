@@ -17,8 +17,9 @@ project:
     conjugate X of a generator has X² in H, and X³ is in H too, so X is in H; hence s normalizes H,
     and H is the kernel. The Challenge defines the group by its presentation, over
     Mathlib alone. The proofs use
-    only the axioms propext, Classical.choice and Quot.sound. The text of this submission, this
-    abstract included, was written by Claude (Anthropic).
+    only the axioms propext, Classical.choice and Quot.sound. AI agents, directed by the author, found the
+    argument and wrote the Lean proof and the text of this submission, this abstract included. No human
+    expert has reviewed it.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
   license: Apache-2.0
@@ -32,7 +33,7 @@ sources:
     type: original-proof
     relationship: other
     contributors:
-      - name: Claude (Anthropic)
+      - name: AI agents
         role: >-
           found the first proof, by Novikov homology, and the elementary one formalized here, and
           wrote the Lean proof, the metadata and all text, under the author's direction
@@ -42,12 +43,16 @@ sources:
       and 06:20 UTC), with a different proof by Novikov homology. The
       elementary proof given here is of 15 December 2026. Searches of arXiv, Zenodo, OpenAlex,
       zbMATH, papers citing the sources, the web and the Palomar registry on 15 and 16 December 2026
-      found no earlier answer. MathSciNet and Google Scholar were not searched. The full text of Almeida and Kochloukova, Comm.
+      found no earlier answer. On 16 December an AI agent that had not searched for this question before
+      repeated the search (works citing nine papers on the subject, DataCite, all 2,902 results of the
+      Palomar registry, the web) and found none either; arXiv's own search was asked
+      again that day at 19:55 UTC (sixteen queries, newest papers first), and by their titles none of the
+      papers since 15 September 2026 treats the question. MathSciNet and Google Scholar were not searched. The full text of Almeida and Kochloukova, Comm.
       Algebra 43 (2015) 702-718, which treats a class of Artin groups on the complete graph with four
       vertices, was not available to us, and neither was Almeida and F. F. Lima, Arch. Math. 116 (2021)
       131-139; Kochloukova, one of the authors of the first, states the present example
       as open in 2020. The 2026 thesis of Escartín-Ferrer (zaguan.unizar.es/record/181056, p. 85),
-      of which we read the parts on the conjecture, says that a general solution to it remains open.
+      says that a general solution to the conjecture remains open; it is a scan, was searched by words and read only in its parts on Σ¹.
       Almeida and Mendonça (arXiv:2512.16039v1, 17 December 2025, Section 6.2) still speak of "an
       ongoing general conjecture for Artin groups". Hartmann (arXiv:2407.09264v4; J. Algebra 715 (2027) 62-93) gives a general
       procedure that can confirm that a character lies in a Σ-invariant, and names certain Artin
@@ -92,6 +97,86 @@ sources:
       230 (2026) 108209; we read the arXiv version. It lists the families for which it is proved. The present group is in none of the
       families whose definition we could read. Not used in the proof.
 
+  - title: "The Σ¹-invariant for Artin groups of circuit rank 1"
+    authors: [Kisnney Almeida, Dessislava H. Kochloukova]
+    year: 2015
+    type: paper
+    location: "Forum Mathematicum 27 (2015), 2901-2925; Corollary 2.11"
+    relationship: background
+    note: >-
+      Source of the conjecture, together with the paper of Almeida of 2018. Its Corollary 2.11 says that for
+      an Artin group and a character with values in the integers, the character lies in Σ¹ exactly if its
+      kernel is finitely generated. We know both from quotations: arXiv:2009.14269, p. 2, and
+      arXiv:1605.00271v1, Lemma 1.3. Used only for the step from the kernel to the conjecture, which is not
+      formalized.
+
+  - title: "The BNS-invariant for Artin groups of circuit rank 2"
+    authors: [Kisnney Almeida]
+    year: 2018
+    type: paper
+    location: "J. Group Theory 21 (2018), 189-228"
+    relationship: background
+    note: >-
+      The conjecture is credited to this paper in arXiv:2501.08692. It proves the conjecture for graphs of
+      circuit rank 2. Known to us from quotations. Not used in the proof.
+
+  - title: "Geometric invariants for Artin groups"
+    authors: [John Meier]
+    year: 1997
+    type: paper
+    location: "Proc. London Math. Soc. (3) 74 (1997), 151-173"
+    relationship: background
+    note: >-
+      The results that inspired the conjecture. One half of the conjecture is proved there for every Artin
+      group: a character with a connected and dominant living subgraph lies in Σ¹. The present example
+      contradicts the other half only. Known to us from arXiv:2501.08692, Proposition 2.15, and
+      arXiv:2009.14269, p. 2, and from its abstract. Not used in the proof.
+
+  - title: "On the Σ-invariants of Artin groups"
+    authors: [John Meier, Holger Meinert, Leonard VanWyk]
+    year: 2001
+    type: paper
+    location: "Topology and its Applications 110 (2001), 71-81"
+    relationship: background
+    note: >-
+      Cited for the case of trees in arXiv:2501.08692, Theorem 2.17 (Kochloukova cites Meier's paper of 1997
+      for it), and for the theorem on one half of the conjecture in arXiv:2009.14269, Theorem 2.4. Known to us
+      from these two quotations. Not used in the proof.
+
+  - title: A geometric invariant of discrete groups
+    authors: [Robert Bieri, Walter D. Neumann, Ralph Strebel]
+    year: 1987
+    type: paper
+    location: "Invent. Math. 90 (1987), 451-477"
+    relationship: background
+    note: >-
+      Defines the invariant Σ¹. The criterion for kernels in all degrees is due to Bieri and Renz, Comment.
+      Math. Helv. 63 (1988), 464-497. Known to us from arXiv:2009.14269, Section 2.1. Used only for the step
+      from the kernel to the conjecture, which is not formalized.
+
+  - title: "On the Σ-invariants of Artin groups satisfying the K(π,1)-conjecture"
+    authors: [Marcos Escartín-Ferrer, Conchita Martínez-Pérez]
+    year: 2023
+    type: paper
+    id: https://arxiv.org/abs/2309.03091
+    location: "Theorem 1.3"
+    relationship: background
+    note: >-
+      Proves the conjecture if one prime divides half of every even label greater than 2. In the present
+      example these halves are 2, 2, 2 and 3. Examples 6.13 (2) is the present example without two of the edges with
+      label 4; there the kernel is not finitely generated. Not used in the proof.
+
+  - title: Notes on the Sigma invariants
+    authors: [Ralph Strebel]
+    year: 2013
+    type: paper
+    id: https://arxiv.org/abs/1204.0214
+    location: "arXiv version 2, Proposition A3.4"
+    relationship: background
+    note: >-
+      Step 3 of the proof is the simplest case of this proposition, which goes back to Bieri, Neumann and
+      Strebel. The Lean proof does it by hand.
+
 related_formalizations: []
 
 status:
@@ -117,12 +202,11 @@ status:
 automation:
   methods:
     - method: agent
-      models: [Claude (Anthropic)]
-      framework: Claude Code
-      tool_setup: Claude Code agents; Lean compiled on GitHub Actions
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
   notes: >-
-    Claude Code agents found the argument, wrote the Lean proof, the metadata and all text, and
-    compared the statement with the paper, under the author's direction. After the build every proof was
+    AI agents found the argument, wrote the Lean proof, the metadata and all text, and compared the
+    statement with the paper, under the author's direction. The AI systems used are not named here. After the build every proof was
     checked a second time in Lean's kernel, with leanchecker on the modules Solution and ModelTests
     (GitHub Actions run 49861688224, commit ce10962dd0de); Mathlib was not checked again.
 
@@ -156,4 +240,12 @@ alignment:
       note: The label 6 is replaced by 2q for an arbitrary odd q.
 
 acknowledgements: >-
-  Built on Lean 4 and Mathlib. The example and the question are due to Dessislava H. Kochloukova.
+  The example and the question are Dessislava H. Kochloukova's; so are the first part of the answer,
+  for the largest metabelian quotient, where she observed that the obstruction disappears. That it is not enough that the
+  halves 2 and 3 have no common divisor is shown by an example of Marcos Escartín-Ferrer and Conchita Martínez-Pérez. The
+  conjecture is due to Kisnney Almeida and Dessislava H. Kochloukova and was inspired by results of John Meier, Holger
+  Meinert and Leonard VanWyk; one half of it is a theorem of John Meier. The invariant and its criterion for kernels are
+  due to Robert Bieri, Walter D. Neumann, Ralph Strebel and Burkhardt Renz. Our first proof used the homology of
+  S. P. Novikov and J.-C. Sikorav, in the form printed by Alexander Suciu. The families for which the conjecture
+  holds, by the authors above, F. F. Lima, Marcos Escartín-Ferrer and Conchita Martínez-Pérez, show where an
+  example can be. Built on Lean 4 and Mathlib, with the work of all their contributors. We claim no approval by anybody cited here.
