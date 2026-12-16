@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" font-family="Helvetica, Arial, sans-serif">
+<title>From matrices to finite groups</title>
+<rect width="1100" height="300" fill="#ffffff"/>
+<defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f6fb5"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f8f5f"/></marker>
+</defs>
+<rect x="20.0" y="40.0" width="250.0" height="235.0" fill="#fbfcfd" stroke="#1f2328" stroke-width="2" rx="10"/>
+<text x="145.0" y="70.0" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold">whole numbers</text>
+<text x="85.0" y="100.0" font-size="16" fill="#1f2328" text-anchor="middle">m</text>
+<text x="205.0" y="100.0" font-size="16" fill="#1f2328" text-anchor="middle">m - 1</text>
+<text x="68.0" y="136.0" font-size="20" fill="#1f2328" text-anchor="middle">1</text>
+<text x="102.0" y="136.0" font-size="20" fill="#1f2328" text-anchor="middle">6</text>
+<text x="68.0" y="166.0" font-size="20" fill="#1f2328" text-anchor="middle">0</text>
+<text x="102.0" y="166.0" font-size="20" fill="#1f2328" text-anchor="middle">5</text>
+<path d="M51 114H45V176H51" fill="none" stroke="#1f2328" stroke-width="2"/>
+<path d="M119 114H125V176H119" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="188.0" y="136.0" font-size="20" fill="#1f2328" text-anchor="middle">0</text>
+<text x="222.0" y="136.0" font-size="20" fill="#1f2328" text-anchor="middle">6</text>
+<text x="188.0" y="166.0" font-size="20" fill="#1f2328" text-anchor="middle">0</text>
+<text x="222.0" y="166.0" font-size="20" fill="#1f2328" text-anchor="middle">4</text>
+<path d="M171 114H165V176H171" fill="none" stroke="#1f2328" stroke-width="2"/>
+<path d="M239 114H245V176H239" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="145.0" y="214.0" font-size="15" fill="#1f2328" text-anchor="middle">determinant 5</text>
+<text x="145.0" y="240.0" font-size="15" fill="#1f2328" text-anchor="middle">m - 1 has rank 1</text>
+<rect x="290.0" y="40.0" width="250.0" height="235.0" fill="#fbfcfd" stroke="#3f8f5f" stroke-width="2" rx="10"/>
+<text x="415.0" y="70.0" font-size="18" fill="#3f8f5f" text-anchor="middle" font-weight="bold">modulo 7: good</text>
+<text x="355.0" y="100.0" font-size="16" fill="#1f2328" text-anchor="middle">m</text>
+<text x="475.0" y="100.0" font-size="16" fill="#1f2328" text-anchor="middle">m - 1</text>
+<text x="338.0" y="136.0" font-size="20" fill="#1f2328" text-anchor="middle">1</text>
+<text x="372.0" y="136.0" font-size="20" fill="#1f2328" text-anchor="middle">6</text>
+<text x="338.0" y="166.0" font-size="20" fill="#1f2328" text-anchor="middle">0</text>
+<text x="372.0" y="166.0" font-size="20" fill="#1f2328" text-anchor="middle">5</text>
+<path d="M321 114H315V176H321" fill="none" stroke="#1f2328" stroke-width="2"/>
+<path d="M389 114H395V176H389" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="458.0" y="136.0" font-size="20" fill="#1f2328" text-anchor="middle">0</text>
+<text x="492.0" y="136.0" font-size="20" fill="#1f2328" text-anchor="middle">6</text>
+<text x="458.0" y="166.0" font-size="20" fill="#1f2328" text-anchor="middle">0</text>
+<text x="492.0" y="166.0" font-size="20" fill="#1f2328" text-anchor="middle">4</text>
+<path d="M441 114H435V176H441" fill="none" stroke="#1f2328" stroke-width="2"/>
+<path d="M509 114H515V176H509" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="415.0" y="214.0" font-size="15" fill="#1f2328" text-anchor="middle">determinant 5, not 0</text>
+<text x="415.0" y="240.0" font-size="15" fill="#1f2328" text-anchor="middle">m - 1 still has rank 1</text>
+<rect x="560.0" y="40.0" width="250.0" height="235.0" fill="#fbfcfd" stroke="#c2410c" stroke-width="2" rx="10"/>
+<text x="685.0" y="70.0" font-size="18" fill="#c2410c" text-anchor="middle" font-weight="bold">modulo 5: bad</text>
+<text x="625.0" y="100.0" font-size="16" fill="#1f2328" text-anchor="middle">m</text>
+<text x="745.0" y="100.0" font-size="16" fill="#1f2328" text-anchor="middle">m - 1</text>
+<text x="608.0" y="136.0" font-size="20" fill="#1f2328" text-anchor="middle">1</text>
+<text x="642.0" y="136.0" font-size="20" fill="#1f2328" text-anchor="middle">1</text>
+<text x="608.0" y="166.0" font-size="20" fill="#1f2328" text-anchor="middle">0</text>
+<text x="642.0" y="166.0" font-size="20" fill="#1f2328" text-anchor="middle">0</text>
+<path d="M591 114H585V176H591" fill="none" stroke="#1f2328" stroke-width="2"/>
+<path d="M659 114H665V176H659" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="728.0" y="136.0" font-size="20" fill="#1f2328" text-anchor="middle">0</text>
+<text x="762.0" y="136.0" font-size="20" fill="#1f2328" text-anchor="middle">1</text>
+<text x="728.0" y="166.0" font-size="20" fill="#1f2328" text-anchor="middle">0</text>
+<text x="762.0" y="166.0" font-size="20" fill="#1f2328" text-anchor="middle">4</text>
+<path d="M711 114H705V176H711" fill="none" stroke="#1f2328" stroke-width="2"/>
+<path d="M779 114H785V176H779" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="685.0" y="214.0" font-size="15" fill="#c2410c" text-anchor="middle">determinant 0: not invertible</text>
+<text x="685.0" y="240.0" font-size="15" fill="#1f2328" text-anchor="middle">m - 1 has rank 1</text>
+<rect x="830.0" y="40.0" width="250.0" height="235.0" fill="#fbfcfd" stroke="#c2410c" stroke-width="2" rx="10"/>
+<text x="955.0" y="70.0" font-size="18" fill="#c2410c" text-anchor="middle" font-weight="bold">modulo 2: bad</text>
+<text x="895.0" y="100.0" font-size="16" fill="#1f2328" text-anchor="middle">m</text>
+<text x="1015.0" y="100.0" font-size="16" fill="#1f2328" text-anchor="middle">m - 1</text>
+<text x="878.0" y="136.0" font-size="20" fill="#1f2328" text-anchor="middle">1</text>
+<text x="912.0" y="136.0" font-size="20" fill="#1f2328" text-anchor="middle">0</text>
+<text x="878.0" y="166.0" font-size="20" fill="#1f2328" text-anchor="middle">0</text>
+<text x="912.0" y="166.0" font-size="20" fill="#1f2328" text-anchor="middle">1</text>
+<path d="M861 114H855V176H861" fill="none" stroke="#1f2328" stroke-width="2"/>
+<path d="M929 114H935V176H929" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="998.0" y="136.0" font-size="20" fill="#1f2328" text-anchor="middle">0</text>
+<text x="1032.0" y="136.0" font-size="20" fill="#1f2328" text-anchor="middle">0</text>
+<text x="998.0" y="166.0" font-size="20" fill="#1f2328" text-anchor="middle">0</text>
+<text x="1032.0" y="166.0" font-size="20" fill="#1f2328" text-anchor="middle">0</text>
+<path d="M981 114H975V176H981" fill="none" stroke="#1f2328" stroke-width="2"/>
+<path d="M1049 114H1055V176H1049" fill="none" stroke="#1f2328" stroke-width="2"/>
+<text x="955.0" y="214.0" font-size="15" fill="#1f2328" text-anchor="middle">determinant 1</text>
+<text x="955.0" y="240.0" font-size="15" fill="#c2410c" text-anchor="middle">m - 1 = 0: m does nothing</text>
+</svg>
