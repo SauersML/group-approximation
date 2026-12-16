@@ -22,4 +22,7 @@ pairwise orthogonal maximal abelian `*`-subalgebras, while `M_n(C)` has `n + 1` 
 Corollary 1.3 says the same for Cartan subalgebras of `sl_6(C)` that are orthogonal for the Killing form and all closed under
 the same adjoint.
 
+**A weaker bound without these conditions (2026-12-16).** OpenAI, [*Exact Fourier certificates for complex Hadamard matrices of order six*](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Exact-Fourier-certificates-for-complex-Hadamard-matrices-of-order-six-September-24-2026/Exact-Fourier-certificates-for-complex-Hadamard-matrices-of-order-six-September-24-2026.pdf),
+24 September 2026, Theorem 1.2, excludes seven such bases by an exact certificate that a program checks, with integer and rational arithmetic only. By a theorem of Weiner that the paper cites, six would extend to seven, so there are at most five.
+
 **Not said.** Nothing about other dimensions that are not prime powers.
