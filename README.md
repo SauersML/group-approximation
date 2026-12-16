@@ -19,7 +19,8 @@ elements", Question 8.2, page 16:
 
 > Is every group in `C_reg` acylindrically hyperbolic?
 
-The class is defined there for countable groups.
+The class is defined there for countable groups. The question has the same words in versions 1 and 2
+(page 15) and in version 3 (page 16). Version 1 is of 5 June 2013, so the question is from 2013.
 
 **What was known.**
 
@@ -27,14 +28,27 @@ The class is defined there for countable groups.
   discrete groups*, [arXiv:1410.2518](https://arxiv.org/abs/1410.2518), page 22, write: "The classes
   `C_reg` and `D_reg` both properly contain the class of acylindrically hyperbolic groups". They give no
   example and no reference for the word "properly". For `C_reg` we found no source. So the answer may have
-  been known to experts; what is offered here is an example with a proof.
+  been known to experts; what is offered here is an example with a proof. The sentence is already in the first
+  version, of 9 October 2014, on page 7.
+- Torsion groups of Osin (2009) and Lück-Osin (2011) are not acylindrically hyperbolic and lie in `D_reg`;
+  whether they lie in `C_reg` was not known (Thom 2009, Osin 2015). Here `D_reg` is Thom's class of the
+  non-amenable groups `G` that have an unbounded quasi-cocycle into `ℓ²(G)`. The sources: D. Osin,
+  *L²-Betti numbers and non-unitarizable groups without free subgroups*, Int. Math. Res. Not. 2009,
+  [arXiv:0812.2093](https://arxiv.org/abs/0812.2093), Theorem 2.3; W. Lück and D. Osin, *Approximating the
+  first L²-Betti number of residually finite groups*, J. Topol. Anal. 3 (2011); A. Thom, *Low degree bounded
+  cohomology and L²-invariants for negatively curved groups*, Groups Geom. Dyn. 3 (2009),
+  [arXiv:0710.4207](https://arxiv.org/abs/0710.4207), Remark 2.7; D. Osin, *On acylindrical hyperbolicity of
+  groups with positive first ℓ²-Betti number*, [arXiv:1501.03066](https://arxiv.org/abs/1501.03066).
 - A. Minasyan and D. Osin, *Acylindrical hyperbolicity of groups acting on trees*,
   [arXiv:1310.6289](https://arxiv.org/abs/1310.6289), ask a related question for finitely presented
   groups, and write that they do not really believe in a positive answer in full generality. This package
   says nothing about finitely presented or finitely generated groups.
 
-No earlier answer was found in a search on 16 December 2026. It was a web search, together with the
-titles of the papers that cite Belegradek, Minasyan and Osin, and Bucher et al. MathSciNet was not used.
+We found no earlier answer with a proof in two searches on 16 December 2026, both made by AI agents. The
+first was a web search, together with the titles of the papers that cite Belegradek, Minasyan and Osin, and
+Bucher et al. The second was independent of it. It covered the papers that cite 13 sources on these classes,
+zbMATH and MathOverflow. The full text of 416 citing papers on arXiv was searched; three more on arXiv were
+not. Also not covered: MathSciNet, Google Scholar, and the printed book chapter of Belegradek's survey.
 
 ## What this builds on
 
@@ -88,8 +102,8 @@ titles of the papers that cite Belegradek, Minasyan and Osin, and Bucher et al. 
 Lean 4 and Mathlib carry all of this; the package uses Mathlib's Hilbert spaces, `ℓ²` spaces, weak-*
 compactness, direct limits of groups and HNN extensions.
 
-**What we have read.** The papers with an arXiv number were read in the parts that are used here. All other
-works in this section are cited from these papers or from general knowledge, and were not opened.
+**What we have read.** The papers with an arXiv number, here and above, were read in the parts that are used.
+All other works are cited from these papers or from general knowledge, and were not opened.
 None of the people named here has seen this work.
 
 ## The statement
@@ -109,8 +123,10 @@ How this differs from the printed question:
   Belegradek's text does not fix a definition; Osin, from whom it takes the notion, uses geodesic spaces.
 - The hyperbolic spaces are taken in the universe of the group. By Osin's Theorem 1.2 a Cayley graph of the
   group can be used, so nothing is lost. That theorem is not proved here.
-- The group is not finitely generated. The theorem does not say so, and for finitely generated groups
-  the question stays open as far as we know.
+- The group is not finitely generated, and the theorem does not say so.
+  [A later page of the main branch](https://github.com/SauersML/group-approximation/blob/main/research/finitely-generated-torsion-group-in-monod-shalom-class.md)
+  gives a written proof that there are finitely generated examples too. It is not formalized and is not part
+  of this package, and no human expert has reviewed it.
 
 ## The proof
 

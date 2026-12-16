@@ -55,14 +55,18 @@ sources:
       4e032b04811657278323b01af17c8c63bb4e6d5f, page
       research/monod-shalom-group-without-loxodromics.md), with two other groups
       as examples. The group in Lean is a variant made for this package.
-      Literature search on 2026-12-16: web searches on the class of Monod and
+      First literature search, 2026-12-16: web searches on the class of Monod and
       Shalom and groups that are not acylindrically hyperbolic, on infinite
       torsion groups with unbounded quasi-cocycles, on bounded cohomology of
       amalgams over amenable groups with dual coefficients, and on divisible
       groups; the titles of the papers that cite arXiv:1306.1256,
-      arXiv:1310.6289 and arXiv:1305.2612. No earlier answer with a proof was
-      found. Not opened: the papers of Hamenstaedt, of Hull and Osin, and of
-      Bestvina, Bromberg and Fujiwara on this class. Not used: MathSciNet.
+      arXiv:1310.6289 and arXiv:1305.2612. Second, independent search, also on
+      2026-12-16: the papers that cite 13 sources on these classes (the full text
+      of 416 of them on arXiv was searched, three more on arXiv were not), zbMATH
+      and MathOverflow. No earlier answer with a proof was found in either. Not
+      covered: MathSciNet, Google Scholar, and the printed book chapter of
+      Belegradek's survey. Not opened: the papers of Hamenstaedt, of Hull and
+      Osin, and of Bestvina, Bromberg and Fujiwara on this class.
 
   - title: Topology of open nonpositively curved manifolds
     authors: ["Igor Belegradek"]
@@ -71,15 +75,16 @@ sources:
     id: "https://arxiv.org/abs/1306.1256"
     location: >-
       Section "Monod-Shalom's class and rank one elements", Question 8.2,
-      page 16 of version 3
+      page 16 of version 3, page 15 of versions 1 and 2
     relationship: background
     contributors:
       - name: Igor Belegradek
         role: problem-proposer
     note: >-
       The question, word for word: "Is every group in C_reg acylindrically
-      hyperbolic?" The definitions of C_reg and of acylindrically hyperbolic
-      groups are taken from the same paper.
+      hyperbolic?" The words are the same in versions 1, 2 and 3; version 1, of
+      5 June 2013, gives the year. The definitions of C_reg and of acylindrically
+      hyperbolic groups are taken from the same paper.
 
   - title: C*-simplicity and the unique trace property for discrete groups
     authors: ["Emmanuel Breuillard", "Mehrdad Kalantar", "Matthew Kennedy", "Narutaka Ozawa"]
@@ -92,6 +97,42 @@ sources:
       "The classes C_reg and D_reg both properly contain the class of
       acylindrically hyperbolic groups", without an example or a reference for
       the word "properly".
+
+  - title: L2-Betti numbers and non-unitarizable groups without free subgroups
+    authors: ["Denis Osin"]
+    year: "2009"
+    type: paper
+    id: "https://arxiv.org/abs/0812.2093"
+    location: "Theorem 2.3"
+    relationship: background
+    note: >-
+      Finitely generated torsion groups with positive first l^2-Betti number.
+      They are not acylindrically hyperbolic and lie in the class D_reg of A.
+      Thom; whether they lie in C_reg was not known. The same holds for the
+      groups of W. Lueck and D. Osin, "Approximating the first L2-Betti number
+      of residually finite groups", J. Topol. Anal. 3 (2011), which was not
+      opened and is cited from Minasyan and Osin.
+
+  - title: Low degree bounded cohomology and L2-invariants for negatively curved groups
+    authors: ["Andreas Thom"]
+    year: "2009"
+    type: paper
+    id: "https://arxiv.org/abs/0710.4207"
+    location: "Definition 2.6 and Remark 2.7"
+    relationship: background
+    note: >-
+      The class D_reg. Remark 2.7: neither inclusion between C_reg and D_reg is
+      known to hold.
+
+  - title: On acylindrical hyperbolicity of groups with positive first l2-Betti number
+    authors: ["Denis Osin"]
+    year: "2015"
+    type: paper
+    id: "https://arxiv.org/abs/1501.03066"
+    location: "page 5 of version 2"
+    relationship: background
+    note: >-
+      Says that no relation between C_reg and D_reg is known.
 
   - title: Isometric embeddings in bounded cohomology
     authors: ["Michelle Bucher", "Marc Burger", "Roberto Frigerio", "Alessandra Iozzi", "Cristina Pagliantini", "Maria Beatrice Pozzetti"]
