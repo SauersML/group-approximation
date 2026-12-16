@@ -2,86 +2,149 @@
 rg: 2
 id: multispinal-groups-need-not-be-amenable-proof
 kind: route
-title: "A subgroup as the set of marked letters, two translates of it in general position and one extra letter; then the spectral gap argument of the first example, and the published theorems on the C*-algebra"
+title: "Different quotients give commutators that live at one letter; averaging with two different numbers of places gives a spectral gap; then the published theorems on the C*-algebra"
 target: multispinal-groups-need-not-be-amenable
-requires: []
+requires:
+  - contracting-group-that-is-not-amenable
 ---
 
-Notation as in the target. Elements act from the left, `[a,b] = a b a^-1 b^-1`. `g|x` is the section of `g` at the letter `x`, and `g_x` is the automorphism that does `g` behind `x` and fixes all words that do not begin with `x`. If `g` fixes all letters and `t in Q`, then `t g t^-1` fixes all letters, and its section at `x` is `g|(t^-1 x)`. "C-page" means `contracting-group-that-is-not-amenable-proof`. `m : Q -> m(Q)` is an isomorphism, `S = Q u m(Q)` is closed under inverses, and `Q` and `m(Q)` meet in 1 only.
+Notation as in the target. Elements act from the left, `[a,b] = a b a^-1 b^-1`. `g|x` is the section of `g` at the letter `x`: what `g` does behind `x`. `g_x` is the automorphism that does `g` behind `x` and fixes all words that do not begin with `x`; for words, `g_(wx) = (g_x)_w`. For `t in Q`: `t g_x t^-1 = g_(tx)`. If `g` fixes all letters, then `t g t^-1` fixes all letters, and its section at `x` is `g|(t^-1 x)`. Let `P = Y u F`. "T-page" means `three-marked-letters-are-not-amenable-proof`; the argument of Sections 2 and 3 comes from there and is written out here. "MS" means arXiv:2409.02359v4. The page on the first example is used only for item 5.
 
-`G` is multispinal: `Q` acts freely on `X = Q`, both kinds of maps occur, and the isomorphism `m(q) -> q` separates the elements of `B = m(Q)`.
+`m : Q -> m(Q)` is an isomorphism, and
 
-## 1. Letters in general position
+    (0)   m(q) = prod_(y in Y) m(q)_y . prod_(f in F) q_f .
 
-Let `P = Y u F`. Permutations are multiplied from the right to the left. `Alt(10)` stands for the even permutations that fix 11, 12, 13. It contains `K`, `e_1`, `e_2`, and all its elements commute with `f_0`. Put `z = (1 2 3) in K`.
+`Q` acts freely and transitively on `X = Q`. Both kinds of maps `Phi_x` occur, and the isomorphism `m(q) -> q` separates the elements of `B = m(Q)`. So `G` is multispinal.
 
-**(1.1)** `K`, `e_1 K`, `e_2 K`, `{f_0}` are pairwise disjoint, and `P n zP = Y`.
+**The example.** Permutations are multiplied from the right to the left. The quotient `p r^-1` stands in the row of `p` and the column of `r`.
 
-**(1.2)** `e_1^-1 P n e_2^-1 P = Y`.
+| | 1 | (3 4 5) | (2 3 4) | (1 2 3) | (1 2 5) |
+|---|---|---|---|---|---|
+| 1 | | (3 5 4) | (2 4 3) | (1 3 2) | (1 5 2) |
+| (3 4 5) | (3 4 5) | | (2 5 3) | (1 4 5 3 2) | (1 3 4 5 2) |
+| (2 3 4) | (2 3 4) | (2 3 5) | | (1 4 2) | (1 5 3 4 2) |
+| (1 2 3) | (1 2 3) | (1 2 3 5 4) | (1 2 4) | | (1 5 3) |
+| (1 2 5) | (1 2 5) | (1 2 5 4 3) | (1 2 4 3 5) | (1 3 5) | |
 
-**(1.3)** For `y in Y` let `t_1 = y f_0^-1`, `t_2 = y e_1^-1`. Then `t_1 P n t_2 P = {y}`, and `t_1^-1 y = f_0`, `t_2^-1 y = e_1` are in `F`.
+The 20 entries are different, so (*) holds.
 
-*Proof.* Two cosets `gK`, `hK` are equal only if `h^-1 g in K`, and an element that moves one of the points 7 to 10 is not in `K`. The cosets in (1.1) and (1.2) are different because of
+## 1. The structure of `G`
 
-    e_1 : 8 -> 1;    e_2 : 10 -> 1;    e_1^-1 e_2 : 9 -> 10;
-    e_i^-1 z e_1 : 8 -> 2  and  e_i^-1 z e_2 : 10 -> 2,   i = 1, 2        (z e_1 K, z e_2 K against e_1 K, e_2 K);
-    e_2 e_1^-1 : 8 -> 7;    e_2 e_1^-1 e_2 : 9 -> 1;    e_1^-1 e_2 e_1^-1 : 8 -> 1;    e_1^-1 e_2 e_1^-1 e_2 : 9 -> 8
-                                                    (e_1^-1 K, e_1^-1 e_2 K against e_2^-1 K, e_2^-1 e_1 K).
+**(1.1)** *`g_x in G` for all `g in G` and all letters `x`.*
 
-Also `zK = K`, and `e_1^-1 e_1 K = e_2^-1 e_2 K = K`. The single elements `f_0`, `z f_0`, and `e_1^-1 f_0`, `e_2^-1 f_0`, are not in `Alt(10)`, and they are different from each other. This proves (1.1) and (1.2). In (1.3), `t_1 P` consists of `y` and of elements `u f_0^-1` with `u in Alt(10)`, and `t_2 P` consists of elements of `Alt(10)` and of `y e_1^-1 f_0`. As `f_0` has order 3, `f_0^-1` and `f_0` are different modulo `Alt(10)`. So the only common element can be `y`, and `y = t_2 e_1` is in `t_2 P`. QED (A program also checked (1.1) to (1.3) for all elements.)
+*Proof.* Let `p, r in P`, `p != r`, and `t = p r^-1 in Q`. If `x in P` and `x in tP`, then `x = t x'` with `x' in P`, so `t = x x'^-1`, and `x != x'` since `t != 1`. By (*), `x = p` and `x' = r`. So `P` and `tP` have only the letter `p` in common.
 
-## 2. Copying for nine letters
+For `a, b in Q` the element `m(a)` has nontrivial sections at most at letters in `P`, and `t m(b) t^-1` at most at letters in `tP`. So their commutator has a nontrivial section at most at `p`, and there it is `[m(a)|p, m(b)|r]`. If `p` and `r` are in `F`, this is `[a,b]`. If they are in `Y`, it is `[m(a), m(b)] = m([a,b])`. Both `Y` and `F` have at least two elements, so both cases occur: for some `f in F` and `y in Y`
 
-For an automorphism `g` let `D(g)` be the product of all `g_y`, `y in Y`. Let `c in Q`. Then `c = [a,b]` with `a, b in Q` (Ore 1951), and
+    [a,b]_f in G    and    m([a,b])_y in G        for all a, b in Q.
 
-    D(m(c)) = [ m(a), z m(b) z^-1 ],                                8 letters of S;
-    D(c)    = [ e_1^-1 m(a) e_1, e_2^-1 m(b) e_2 ],                 9 letters of S.
+`Q` is perfect, so it is generated by commutators. So `q_f in G` and `m(q)_y in G` for all `q in Q`. Conjugate with elements of `Q`, which acts transitively on the letters: `q_x` and `m(q)_x` are in `G` for all letters `x`. As `S` generates `G`, (1.1) follows. QED
 
-*First identity.* `m(a)` has nontrivial sections only at letters in `P`, and `z m(b) z^-1` only at letters in `zP`. So by (1.1) the commutator has nontrivial sections only at letters `y in Y`. There the sections are `m(a)` and `m(b)|(z^-1 y) = m(b)`, as `z^-1 y in K = Y`.
+*Item 1.* `G` is generated by two copies of the perfect group `Q`, so it is perfect. Sections of elements of `G` are in `G`, since this holds for `S`. With (1.1), taking an element to its sections at the letters and its permutation of the letters is an isomorphism from `G` to `G wr_X Q`. `G` acts faithfully on the finite levels of the tree, so it is residually finite. By Proposition 7.1 of arXiv:2008.04220v3 and the sentence on the nucleus in it, `G` is contracting with nucleus `S`. `G` is infinite: for `q != 1` in `Q` and a letter `x` the elements `q_x, q_(xx), q_(xxx), ...` are in `G` and different.
 
-*Second identity.* By (1.2) the nontrivial sections are at `y in Y` only. There they are `m(a)|(e_1 y) = a` and `m(b)|(e_2 y) = b`, as `e_i y in e_i K`, a subset of `F`. (The number of letters is 9, since `e_1 e_2^-1` and `e_2 e_1^-1` are single elements of `Q`.)
+## 2. One step
 
-So `D(s)` is a product of at most 9 elements of `S` for every `s in S`, and `D` maps `G` into `G`. This is (1.1) of the C-page.
+Let a unitary representation of `G` on a Hilbert space be given. Let `P_0` and `R_0` be the orthogonal projections onto the vectors fixed by `Q` and by `m(Q)`. For a letter `x` let `P_x` and `R_x` be the projections onto the vectors fixed by `{q_x : q in Q}` and by `{m(q)_x : q in Q}`. All these are averages over finite subgroups of `G`. Let `s = sqrt(1/N + 1/N')`. This is less than 1, since `N, N' >= 2` and not both are 2.
 
-## 3. `G` contains `g_x` for all `g in G`, `x in X`
+**Lemma.** *For every `e > 0` there is `C`, which does not depend on the representation, such that the following holds. Let `P_0 v = v` and `b = |(1 - R_0) v|`. Then there are a letter `x` and a vector `v'` with*
 
-`G` is perfect, since it is generated by two copies of a perfect group. Let `y in Y` and `R = {g in G : g_y in G}`. This is a subgroup.
+    P_x v' = v',        |(1 - R_x) v'| <= (s + e) b,        |v' - v| <= C b .
 
-*`R` contains `Q`.* By (1.3), for `a, b in Q` the commutator of `t_1 m(a) t_1^-1` and `t_2 m(b) t_2^-1` has a nontrivial section at most at `y`, and there it is `[m(a)|f_0, m(b)|e_1] = [a,b]`. So `[a,b]_y in G`, and every element of `Q` is such a commutator.
+*Proof.* This is the lemma in Section 2 of the T-page, where `N = N'` and `Q = Alt(X)`. We repeat it with the changes.
 
-*`R` is normal in `G`.* For `s in S` the element `D(s)` is in `G`, fixes `y` and has the section `s` there. So `(s g s^-1)_y = D(s) g_y D(s)^-1`.
+*Step 1.* Let `z in Q`. For a letter `x` in `zP` put `e^z_x = R_x` if `x in zY`, and `e^z_x = P_x` if `x in zF`. Projections at different letters commute. Let `K^z_x` be the product of all `e^z_u` with `u in zP`, `u != x`. The `N + N'` projections `(1 - e^z_x) K^z_x`, `x in zP`, are pairwise orthogonal, because `K^z_u` contains the factor `e^z_x` if `u != x`. The projection `R^z = z R_0 z^-1` is the average over the elements `z m(q) z^-1`. By (0) such an element is a product of one factor at each letter `u` of `zP`, and this factor is in the group to which `e^z_u` belongs. So `K^z_x z m(q) z^-1` is `K^z_x` times the factor at `x`, and the average over `q` gives `K^z_x R^z = K^z_x e^z_x`. Hence `(1 - e^z_x) K^z_x (1 - R^z) = (1 - e^z_x) K^z_x`. Since `z v = v`, `|(1 - R^z) v| = b`. So
 
-*`R = G`.* In `G/R` the elements of `Q` are trivial. So the image of `D(m(c)) = [m(a), z m(b) z^-1]` is the image of `[m(a), m(b)] = m(c)`. Choose `t in Q` that is not in `K`. Then `tY` and `Y` are disjoint, so `D(m(c))` and `t D(m(c')) t^-1` commute for all `c, c' in Q`. Their images are those of `m(c)` and `m(c')`. So the image of `m(Q)`, which is all of `G/R`, is abelian. As `G` is perfect, `G/R` is trivial.
+    (1)   sum over x in zP of |(1 - e^z_x) K^z_x v|^2  <=  b^2 .
 
-So `g_y in G` for all `g in G` and `y in Y`. For the other letters conjugate with elements of `Q`.
+*Step 2.* For a letter `x` let `Z_x = {z in Q : x in zY}` and `Z'_x = {z in Q : x in zF}`. As `Q` acts freely and transitively, these sets have `N` and `N'` elements, and they are disjoint. Add (1) over all `z in Q`. The right side is `|Q| b^2`, and there are `|Q|` letters. So for at least one letter `x`
 
-*Item 1.* Sections of elements of `G` are in `G`, since this holds for `S`; with the above, `G` is isomorphic to `G wr_X Q`. `G` acts faithfully on the finite levels of the tree, so it is residually finite. It is contracting with nucleus `S` by Proposition 7.1 of arXiv:2008.04220v3.
+    (2)   N beta^2 + N' alpha^2  <=  b^2 ,
 
-## 4. The spectral gap
+where `beta^2` is the mean of `|(1 - R_x) K^z_x v|^2` over `z in Z_x`, and `alpha^2` is the mean of `|(1 - P_x) K^z_x v|^2` over `z in Z'_x`. Fix this `x`. By the inequality of Cauchy and Schwarz, `alpha + beta <= s b`.
 
-Sections 3 and 4 of the C-page use the following and nothing else: `S` is a finite set of generators, closed under inverses, and is the union of the finite groups `Q` and `m(Q)`; for `s in S` the element `D^l(s)`, the product of all `s_u` with `u in Y^l`, is a product of at most `9^l` elements of `S`; `s_u in G` for all words `u in Y^l`; the number `N` of elements of `Y` is more than 81; and every `s in Q`, `s != 1`, moves some letter. All this holds here with `N = 360`. (`D^l(s)` is a product of at most `9^l` elements because `D` is a homomorphism.) So item 2 is proved there: the spectral gap first, and then that `G`, which is infinite, is not amenable and does not have the Haagerup property.
+*Step 3.* Let `M` be the mean of the `J = N + N'` projections `K^z_x`, `z in Z_x u Z'_x`. Then `0 <= M <= 1`, and `1 - K^z_x <= J (1 - M)`. Every `K^z_x` is a product of projections that belong to letters other than `x`, so `K^z_x` and `M` commute with `P_x` and `R_x`. For a unit vector `u` and `K = K^z_x`
 
-## 5. The C*-algebra
+    |(1 - K) M^n u|^2  =  <(1 - K) M^n u, M^n u>  <=  J <(1 - M) M^(2n) u, u>  <=  J/(2n) ,
 
-`O_G` is the C*-algebra of the groupoid of germs of the action of `G` and of the maps `w -> xw` on infinite words. "MS" is arXiv:2409.02359v4.
+since `(1 - t) t^(2n) <= 1/(2n)` for `0 <= t <= 1`. So `(1 - K^z_x) M^n` and its adjoint `M^n (1 - K^z_x)` have norm at most `(J/(2n))^(1/2)`.
 
-*Item 3.* By MS, Corollary 2.24, the groupoid is amenable. By MS, Proposition 2.25, (1), (2) and (4), `O_G` is separable, unital and nuclear. *Simple:* by Theorem 7.6(1) of arXiv:2008.04220v3 the complex algebra of the groupoid is simple if and only if the kernels of certain linear maps `C[B] -> C[A]` have intersection 0. These are the extensions of the homomorphisms `Phi_x`, composed with products of those `Phi_x` that are automorphisms. One of them is the isomorphism `m(q) -> q`, and its kernel is 0. By Theorem 5.2 of [arXiv:2501.11482v1](https://arxiv.org/abs/2501.11482v1) the C*-algebra of a contracting group is simple if and only if the complex algebra is. (For multispinal groups this is due to Yoshida, [arXiv:2102.02199](https://arxiv.org/abs/2102.02199).) *Purely infinite:* MS, Proposition 2.25(6). *UCT:* MS, pp. 62-63, for all multispinal groups.
+*Step 4.* By (1.1) there is a number `L` such that all `q_u` and `m(q)_u` are words in `S` with at most `L` letters from `m(Q)`. Elements of `Q` fix `v`, and elements of `m(Q)` move it by at most `2b`. So `|(1 - P_u) v|` and `|(1 - R_u) v|` are at most `2Lb` for all letters `u`. Let `v'' = M^n v` and `c = 2L (J/(2n))^(1/2)`. For every `z in Z_x`
 
-*K-theory.* Use MS, Theorem 7.5, with `d = |A| = |Q|`. The letters with an automorphism are those of `Y = K`, and each of these 360 automorphisms is the identity. So the matrix `T`, which counts for each such letter where the characters go, is 360 times the identity matrix. For a nontrivial irreducible character `theta` the number `w_theta` is a sum over the other letters. A letter with the trivial homomorphism contributes `<|Q| . 1, theta> = 0`. Each of the 721 letters of `F` contributes `<regular character, theta> = theta(1)`. So `w_theta = 721 theta(1)`, and
+    |(1 - R_x) v''|  <=  |M^n K^z_x (1 - R_x) v| + |M^n (1 - K^z_x)(1 - R_x) v|  <=  |(1 - R_x) K^z_x v| + cb .
 
-    C  =  ( 1 - |Q|      -w      )
-          (    0      -359 . Id  )        on  Z + Z^54.
+For at least one `z in Z_x` the first term on the right is at most `beta`. In the same way with `P_x` and `Z'_x`. So
 
-`C` is injective, so `K_1(O_G) = ker C = 0`. `K_0(O_G) = coker C` has order `(|Q| - 1) . 359^54`. Here `|Q| - 1 = 13!/2 - 1 = 3113510399` and 359 have no common divisor. For primes that divide `|Q| - 1` the number 359 is invertible, and the cokernel is that of `|Q| - 1` on the first coordinate; for the prime 359 the number `|Q| - 1` is invertible, and the cokernel is `(Z/359)^54`. The class of the unit is the image of the first basis vector. It is killed by `|Q| - 1`, and it generates the first summand.
+    |(1 - R_x) v''| <= beta + cb,        |(1 - P_x) v''| <= alpha + cb .
 
-*The number 54.* 13 has 101 partitions, and 3 of them are equal to their transpose. So `Alt(13)` has `(101 - 3)/2 + 2 . 3 = 55` irreducible characters.
+*Step 5.* Let `v' = P_x v''`. Then `P_x v' = v'`, and `(1 - R_x) v' = (1 - R_x) v'' - (1 - R_x)(1 - P_x) v''`, so
 
-*Item 4.* Now let `G` be the group of `contracting-group-that-is-not-amenable`, with `Q = Alt(X)` and `|X| >= 246`. The free product of `Q` and `m(Q)` acts on the tree through `G`. This action is contracting with nucleus `Q u m(Q)` by the same count as for `G` (Section 2 of the C-page), and nontrivial elements of the nucleus act nontrivially. So by MS, Corollary 2.18, both groups have the same groupoid. It is amenable, so `O_G` is nuclear. The C*-algebra of a free product of two finite groups satisfies the UCT (MS, p. 63, from a theorem of Cuntz), so `O_G` does too by MS, Proposition 2.25(8).
+    |(1 - R_x) v'| <= alpha + beta + 2cb <= (s + 2c) b .
 
-It is not simple. `Q` has more than `|X|^2` elements. So there are complex numbers `a_q`, `q in Q`, not all 0, such that the sum of all `a_q q` acts as 0 on the space `C^X`: for all letters `u, u'` the sum of the `a_q` with `q(u) = u'` is 0. Let `f` be the function on the groupoid that is the sum over `q` of `a_q` times the indicator function of the germs of `m(q)`. Let `w` be an infinite word.
+Choose `n` with `2c <= e`. Finally, `K^z_x` is a product of `J - 1` commuting projections, so `|(1 - K^z_x) v| <= 2JLb`, and the same holds for `M`. So `|v'' - v| <= 2nJLb` and `|v' - v''| <= (1 + e) b`. So `C = 2nJL + 1 + e` is good. QED
 
-- If `w = vxuw'` with `v` in letters of `Y`, `x in F` and a letter `u`, then near `w` the map `m(q)` only changes `u` to `q(u)`. So its germ at `w` depends only on `q(u)`, and `f` is 0 at all germs over `w`.
-- If `w = vxw'` with `v` in letters of `Y` and `x` not in `Y u F`, all `m(q)` have the trivial germ at `w`, and `f` is there the sum of all `a_q`. This is 0: add the equations above over all `u'`.
-- If all letters of `w` are in `Y`, then the germs of the `m(q)` at `w` are different, as `m(q)` has the section `m(q)` at every beginning of `w`. So `f` has there the values `a_q`, not all 0.
+## 3. The gap
 
-So `f` is not 0, and it is 0 outside the germs over the closed set of infinite words in `Y`, which has no inner point. The functions in the complex algebra that vanish at all germs over some dense open set of words form an ideal, since the maps of the groupoid carry dense open sets to such sets. `f` is in it, and the unit is not. So the complex algebra is not simple, and by arXiv:2501.11482v1, p. 10, `O_G` is not simple either. QED
+Choose `e > 0` with `s + e < 1`. Let a unitary representation of `G` be given whose coefficients tend to 0. Let `v` be a vector, `E = max_(g in S) |g v - v|`, and `v_0 = P_0 v`. Then `|v_0 - v| <= E`, and `b_0 = |(1 - R_0) v_0| <= 3E`. By (1.1), for every word `w` the map `g -> g_w` is an injective homomorphism from `G` to `G`, so `G` also acts on the same space with `g` acting as `g_w`. Apply the lemma to these representations, one after the other. This gives words `w_k` of length `k`, each a beginning of the next, and vectors `v_k` such that `v_k` is fixed by all `q_(w_k)`, `q in Q`; its distance `b_k` to the vectors fixed by all `m(q)_(w_k)` is at most `(s + e)^k b_0`; and `|v_(k+1) - v_k| <= C b_k`. So the `v_k` converge to a vector `v*` with `|v* - v_0| <= C b_0 / (1 - s - e)`.
+
+Fix `q != 1` in `Q`. Then `|q_(w_k) v* - v*| <= 2 |v* - v_k|`, which tends to 0. The elements `q_(w_k)` are different from each other, since `q_(w_k)` fixes all words of length `k` and moves some word of length `k + 1`. So `<q_(w_k) v*, v*>` tends to 0, and `|q_(w_k) v* - v*|^2` tends to `2 |v*|^2`. Hence `v* = 0`, and `|v| <= |v_0| + E <= C' E` with a number `C'` that does not depend on the representation. This is the last sentence of item 2.
+
+The coefficients of the regular representation of the infinite group `G` tend to 0. If `G` were amenable, this representation would contain unit vectors that all elements of `S` move by as little as one likes. If `G` had the Haagerup property, some representation with coefficients tending to 0 would contain such vectors. Both are impossible. This proves item 2.
+
+## 4. The C*-algebra
+
+`O_G` is the C*-algebra of the groupoid of germs of the action of `G` and of the maps `w -> xw` on infinite words.
+
+*Item 3.* By MS, Corollary 2.24, the groupoid is amenable. By MS, Proposition 2.25, (1), (2) and (4), `O_G` is separable, unital and nuclear. *Simple:* by Theorem 7.6(1) of arXiv:2008.04220v3 the complex algebra of the groupoid is simple if and only if the kernels of certain linear maps `C[B] -> C[A]` have intersection 0. These are the extensions of the homomorphisms `Phi_x`, composed with products of those `Phi_x` that are automorphisms. One of them is the isomorphism `m(q) -> q`, and its kernel is 0. By Theorem 5.2 of [arXiv:2501.11482v1](https://arxiv.org/abs/2501.11482v1) the C*-algebra of a contracting group is simple if and only if the complex algebra is. (For multispinal groups this is due to Yoshida, [arXiv:2102.02199v2](https://arxiv.org/abs/2102.02199v2).) *Purely infinite:* MS, Proposition 2.25(6). *UCT:* MS, pp. 62-63, for all multispinal groups.
+
+*K-theory.* Use MS, Theorem 7.5, with `d = |A| = |Q|`. The letters with an automorphism are the `N` letters of `Y`, and each of these automorphisms is the identity. So the matrix of that theorem which counts, for each such letter, where the nontrivial irreducible characters of `B` go is `N` times the identity matrix. Hence
+
+    D  =  ( 1 - |Q|        -w       )
+          (    0      (1 - N) . Id  )        on  Z + Z^r,
+
+where `w` has the entry `N' theta(1)` for the character `theta`, `K_0(O_G) = coker D` and `K_1(O_G) = ker D`. As `|Q| > 1` and `N > 1`, `D` is injective, so `K_1(O_G) = 0`, and the cokernel has `|det D| = (|Q| - 1)(N - 1)^r` elements. The class of the unit is the image of the first basis vector.
+
+*Item 4.* Let `N = 2`. Then the block `(1 - N) . Id` is `-Id`. So in the cokernel every other basis vector is a multiple of the first one, and `K_0(O_G) = Z/(|Q| - 1)`, generated by the class of the unit. `K_1` is 0. The Cuntz algebra `O_n` with `n = |Q|` is unital, separable, nuclear, simple and purely infinite and satisfies the UCT (for the UCT use MS, Proposition 2.25(8), for the trivial group); `K_0(O_n) = Z/(n - 1)` is generated by the class of the unit, and `K_1(O_n) = 0` (Cuntz 1981). By the theorem of Kirchberg and Phillips, in the form of MS, p. 28, two such algebras are isomorphic if there is an isomorphism of their K-groups that respects the class of the unit. So `O_G` is isomorphic to `O_n`.
+
+For the trivial group on the alphabet `X` the algebra is generated by `|X|` isometries whose ranges are orthogonal and have sum 1. This is `O_n` with `n = |X|`, by the definition of Cuntz.
+
+*Item 5.* Now let `G` be the group of `contracting-group-that-is-not-amenable`, with `Q = Alt(X)` and `|X| >= 246`. The free product of `Q` and `m(Q)` acts on the tree through `G`. This action is contracting with nucleus `Q u m(Q)`: write an element of the free product as a word with factors from the two groups in turn; if there are `k >= 2` factors from `m(Q)`, then every section at a letter is a word with at most `(k+1)/2 < k` such factors, as is shown in Section 2 of `contracting-group-that-is-not-amenable-proof` for `G`, and the count there takes place in the free product. Nontrivial elements of the nucleus act nontrivially. So by MS, Corollary 2.18, the free product and `G` have the same groupoid. It is amenable, so `O_G` is nuclear. The C*-algebra of a free product of two finite groups satisfies the UCT (MS, p. 63, from a theorem of Cuntz), so `O_G` does too by MS, Proposition 2.25(8).
+
+It is not simple. `Q` has more than `|X|^2` elements. So there are complex numbers `a_q`, `q in Q`, not all 0, such that the sum of all `a_q q` acts as 0 on the space `C^X`: for all letters `u, u'` the sum of the `a_q` with `q(u) = u'` is 0. Let `h` be the function on the groupoid that is the sum over `q` of `a_q` times the indicator function of the germs of `m(q)`. Let `w` be an infinite word.
+
+- If `w = vxuw'` with `v` in letters of `Y`, `x in F` and a letter `u`, then near `w` the map `m(q)` only changes `u` to `q(u)`. So its germ at `w` depends only on `q(u)`, and `h` is 0 at all germs over `w`.
+- If `w = vxw'` with `v` in letters of `Y` and `x` not in `Y u F`, all `m(q)` have the trivial germ at `w`, and `h` is there the sum of all `a_q`. This is 0: add the equations above over all `u'`.
+- If all letters of `w` are in `Y`, then the germs of the `m(q)` at `w` are different, as `m(q)` has the section `m(q)` at every beginning of `w`. So `h` has there the values `a_q`, not all 0.
+
+The infinite words in letters of `Y` form a closed set without inner points. So `h` is not 0, and it vanishes at all germs over a dense open set of words. The functions in the complex algebra that vanish at all germs over some dense open set of words form an ideal, since the maps of the groupoid carry dense open sets to such sets. The unit is not in it. So the complex algebra is not simple, and by arXiv:2501.11482v1, p. 10, `O_G` is not simple either. QED
+
+## 5. The critical exponent (item 6)
+
+Let `k(g)` be the least number of factors from `m(Q)` in a word in `S` for `g in G`, and let `l` be the word length for `S`. Then `k(g) <= l(g) <= 2 k(g) + 1`.
+
+**(5.1)** *For `p >= 1` and all `g in G`, with the sum over all letters `x`,*
+
+    sum of k(g|x)^p  <=  theta_p (k(g) + 3)^p ,        theta_p = (4N - 2)/4^p + 1/2^p .
+
+*Proof.* Let `k = k(g)`. For `k = 0` all `g|x` are 1. Let `k >= 1` and take a word `g = q_0 m(r_1) q_1 ... m(r_k) q_k`. As it is shortest, `q_i != 1` for `0 < i < k`. Fix a letter `x`. The factor `m(r_i)` acts on a word whose first letter is a certain letter `x_i`, and `x_i = q_i x_(i+1)`. For each `i` the map from `x` to `x_i` is a bijection of the letters. The section `g|x` is the product of the sections of the `m(r_i)` at `x_i`. These are `m(r_i)` if `x_i in Y`, `r_i` if `x_i in F`, and 1 otherwise.
+
+Let `j_x` be the number of factors from `m(Q)` that are left when neighbours of the same kind are joined. Then `k(g|x) <= j_x`. For each `i` there are exactly `N` letters `x` with `x_i in Y`. So the sum of all `j_x` is at most `N k`.
+
+Let `c_x` be the number of `i` with `0 < i < k` such that `x_i` and `x_(i+1)` are both in `P`. Then `q_i = x_i x_(i+1)^-1` and `x_i != x_(i+1)`. By (*) `q_i` determines `x_i`, and so `x`. So for each `i` this happens for at most one `x`, and the sum of all `c_x` is at most `k - 1`.
+
+Let `v_x` be the number of `i` with `x_i in P`. These `i` form `v_x - c_x` blocks of consecutive numbers, with at least one number between two blocks. So `2 v_x - c_x - 1 <= k`. Between two factors from `m(Q)` that are left there is one from `Q`, so `2 j_x - 1 <= v_x`. Together, with `t = (k + 3)/4`,
+
+    j_x  <=  t + c_x/4  <=  2t .
+
+Let `e_x = max(j_x - t, 0)`. The sum `E` of all `e_x` is at most `(k - 1)/4 <= t`. The function `a -> a^p` is convex. So it is at most `t^(p-1) a` for `0 <= a <= t`, and at most `t^p + (2^p - 1) t^(p-1) (a - t)` for `t <= a <= 2t`. Hence
+
+    sum of j_x^p  <=  t^(p-1) ( (N k - E) + (2^p - 1) E )  <=  t^(p-1) ( 4 N t + (2^p - 2) t )  =  theta_p (k + 3)^p .   QED
+
+*Item 6.* Let `p >= 1` with `theta_p < 1`, and choose `theta` with `theta_p < theta < 1`. By (5.1) there is a number `c` with `sum of k(g|x)^p <= theta k(g)^p + c` for all `g`. Use this `n` times: for every `n` there is `c_n` such that the sum of `k(g|v)^p` over all words `v` of length `n` is at most `theta^n k(g)^p + c_n`. As `l(h) <= 2 k(h) + 1` and `k(g) <= l(g)`, the upper limit of
+
+    ( sum over v of l(g|v)^p )^(1/p) / l(g)        for l(g) -> infinity
+
+is at most `2 theta^(n/p)`. The contraction coefficient `eta_p` of arXiv:2305.14545v4, Section 4.1, is the limit of the `n`-th roots of these numbers. So `eta_p <= theta^(1/p) < 1`, and the critical exponent, which is the infimum of all `p` with `eta_p < 1`, is at most `p`.
+
+For `N = 2` and `p = log2 3` we have `2^p = 3` and `4^p = 9`, so `theta_p = 6/9 + 1/3 = 1`. For larger `p` it is less than 1. For `N = 3` and `p = 1.89` it is `10/4^p + 1/2^p < 0.998`. This proves item 6.
+
+*The question at the end of the target.* If the critical exponent of a finitely generated contracting group is less than 1, the group has subexponential growth (arXiv:2305.14545v4, p. 3 and after Proposition 4.5), so it is amenable.
