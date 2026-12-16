@@ -8,7 +8,8 @@ distinct_from:
   weakly-sofic-not-sofic: that separates weak soficity from soficity; this separates it from linear soficity over C, which is a larger class than the sofic groups.
 ---
 
-**OPEN.** There is a countable weakly sofic group that is not linear sofic over `C`.
+There is a countable, even finitely generated, weakly sofic group that is not linear sofic over `C`.
 
-By `weakly-sofic-not-hyperlinear`, this claim or `c-linear-sofic-nonhyperlinear-group` holds: test the weakly sofic
-nonhyperlinear witness for linear soficity over `C`.
+**Established** by `weakly-sofic-not-c-linear-sofic-via-elek-group`. The witness is Elek's group `EL_80(F_(2^20)[D])`, where `D` is a double
+of a residually finite group. That it is not linear sofic over `C` is Elek's theorem (14 December 2026, not refereed), which rests on other
+unrefereed papers of 2026. That it is weakly sofic is `residually-p-by-rf-group-ring-units-weakly-sofic`.

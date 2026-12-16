@@ -29,18 +29,14 @@ other 16:
 | `H` not in `S` | established by citation | `hyperlinear-nonsofic-group` |
 | `W` not in `H`, hence `W` not in `S` | established | `weakly-sofic-not-hyperlinear` |
 | `L` not in `H`, hence `L` not in `S` if it holds | open | `c-linear-sofic-nonhyperlinear-group` |
-| `W` not in `L` | open here until Elek's theorem is imported; the other half is `residually-p-by-rf-group-ring-units-weakly-sofic` | `weakly-sofic-not-c-linear-sofic` |
+| `W` not in `L` | established | `weakly-sofic-not-c-linear-sofic` |
 | `H` not in `W`, hence `H` not in `L` if it holds | open | `hyperlinear-non-weakly-sofic-group` |
 | `M` not in `W`, hence `M` not in `L` if it holds | open | `mf-non-weakly-sofic-group` |
 
-In this table, `H` not in `S`, `M` not in `H` and `W` not in `H`, and what follows from them, rest on unrefereed 2026 papers, which are named in
+In this table, `H` not in `S`, `M` not in `H`, `W` not in `H` and `W` not in `L`, and what follows from them, rest on unrefereed 2026 papers, which are named in
 those claims.
 
-So nine separations are established and seven are open. The four open claims in the table settle all seven.
-
-**At least one of the first two open rows holds.** Let `K` be a group in `W` and not in `H`. If `K` is in `L`, then `L` is
-not in `H`; otherwise `W` is not in `L`. For `F = C` this sharpens `sofic-linear-weakly-sofic-chain-has-a-strict-link`, where
-the first alternative is only that `L` is not in `S`.
+So ten separations are established and six are open. The three open claims in the table settle all six.
 
 ## Attempts
 
