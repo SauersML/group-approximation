@@ -127,6 +127,7 @@ theorem pop_push (b : B) (p : Pile B J) : pop r adj b (push r adj b p) = p := by
 
 theorem top_push_self (hirr : ∀ b, ¬ adj b b) (b : B) (p : Pile B J) :
     Top b (push r adj b p) := by
+  classical
   have h : (push r adj b p).stack b = true :: p.stack b := by
     show (if adj b b then p.stack b else decide (b = b) :: p.stack b) = _
     rw [if_neg (hirr b), decide_eq_true (rfl : b = b)]
@@ -136,6 +137,7 @@ theorem top_push_self (hirr : ∀ b, ¬ adj b b) (b : B) (p : Pile B J) :
 
 theorem top_push_of_ne {b c : B} (hne : b ≠ c) (p : Pile B J) :
     Top b (push r adj c p) ↔ adj c b ∧ Top b p := by
+  classical
   by_cases h : adj c b
   · have h1 : (push r adj c p).stack b = p.stack b := if_pos h
     unfold Top
@@ -152,6 +154,7 @@ theorem top_push_of_ne {b c : B} (hne : b ≠ c) (p : Pile B J) :
 
 theorem push_comm (hsymm : ∀ a b, adj a b → adj b a) {a b : B} (h : adj a b) (p : Pile B J) :
     push r adj a (push r adj b p) = push r adj b (push r adj a p) := by
+  classical
   ext1
   · rfl
   · funext c
@@ -583,7 +586,8 @@ theorem exists_finite_closed (c : C) : ∃ T : Finset C, c ∈ T ∧
         refine Finset.mem_insert_of_mem (Finset.mem_biUnion.2 ⟨b, ?_, (hT b hb).1⟩)
         exact (Set.Finite.mem_toFinset _).2 hb
       · obtain ⟨a, ha, hda⟩ := Finset.mem_biUnion.1 hd
-        have ha' : S.len (S.act a c) < S.len c := (Set.Finite.mem_toFinset _).1 ha
+        have ha1 := (Set.Finite.mem_toFinset _).1 ha
+        have ha' : S.len (S.act a c) < S.len c := ha1
         exact Finset.mem_insert_of_mem (Finset.mem_biUnion.2 ⟨a, ha, (hT a ha').2 d hda b hb⟩)
   exact key _ c le_rfl
 

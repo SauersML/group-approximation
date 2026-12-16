@@ -93,7 +93,7 @@ theorem eq_of_mem_cell {c : ι → ℤ} {x : ι → ℝ} (hx : x ∈ cell c) {i 
 theorem isClosed_cell (c : ι → ℤ) : IsClosed (cell c) := by
   have h : cell c = ⋂ i, {x : ι → ℝ | |x i - c i| ≤ width (c i)} := by
     ext x
-    exact mem_iInter.symm
+    exact ⟨fun hx => mem_iInter.2 fun i => hx i, fun hx i => mem_iInter.1 hx i⟩
   rw [h]
   exact isClosed_iInter fun i =>
     isClosed_le ((continuous_apply i).sub continuous_const).abs continuous_const

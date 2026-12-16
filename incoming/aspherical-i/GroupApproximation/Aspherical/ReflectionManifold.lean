@@ -302,7 +302,7 @@ theorem isClosed_reflected (hF : ∀ j, IsClosed (F j)) : IsClosed (Reflected F)
   have h1 : Reflected F = ⋂ j, (({m : W × (J → ℝ) | m.1 ∈ F j} ∩ {m : W × (J → ℝ) | |m.2 j| ≤ 1}) ∪
       {m : W × (J → ℝ) | |m.2 j| = 1}) := by
     ext m
-    exact ⟨fun hm => mem_iInter.2 hm, fun hm => mem_iInter.1 hm⟩
+    exact ⟨fun hm => mem_iInter.2 fun j => hm j, fun hm j => mem_iInter.1 hm j⟩
   rw [h1]
   refine isClosed_iInter fun j => ?_
   have h2 : Continuous fun m : W × (J → ℝ) => |m.2 j| :=
