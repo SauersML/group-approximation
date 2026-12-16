@@ -16,6 +16,8 @@ One round, 2026-12-16, by a fresh AI reader who did not write the proof. The ver
 3. Reasons that were missing: independence of the decisions, approximation by a rule of bounded radius, ergodicity of the stack, hyperfiniteness of the law, the number of ends.
 4. A constant, and wording.
 
+**Second look (same reader, changed sentences only).** The repairs close the gaps, and nothing new was found wrong. Six more changes were proposed and made: the reason why the usual definition of cost gives the same results, two credits that said too much, and wording.
+
 **Not checked.** That `2V` is not sofic; the proofs of the quoted theorems.
 
 **Web queries of the author, excerpts only.** "cost of unimodular random graphs upper semicontinuous under local convergence; factor of iid sparse generating graph; cost one network"; "one-ended unimodular random graph residual dense set of ergodic measures, typical number of ends Baire category Schreier graphs or graphings"; "generic properties of ergodic unimodular random graphs or invariant random subgroups of free groups, number of ends, cost, dense orbit, Baire category".

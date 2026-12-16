@@ -10,7 +10,7 @@ One round, 2026-12-16, by a fresh AI reader who did not write the proof. The ver
 
 **Computer test of the reader.** For closed rings of 6 pieces with four different graphs `H` the number of automorphisms was the predicted one. With equal lengths of the long paths there were 12 times as many, so the random lengths are needed. The doubled graph over the complete graph with four vertices had 8 automorphisms that fix all small graphs.
 
-**Added after the reading, on the reader's proposal, checked by the author but not read again.** The products of two exchanges in Theorem 2; the statement for limits of finite trees and planar graphs; Theorem 4 with its proof, which was only a sketch under "Attempts" before.
+**Added after the reading, on the reader's proposal, read by the reader in a second look.** The products of two exchanges in Theorem 2; the statement for limits of finite trees and planar graphs; Theorem 4 with its proof, which was only a sketch under "Attempts" before.
 
 **Repaired after the reading, not read again.**
 1. The plain words had said more than was proved about exchanges.
@@ -18,6 +18,8 @@ One round, 2026-12-16, by a fresh AI reader who did not write the proof. The ver
 3. The sketch had described the symmetries wrongly, since the tree has symmetries of its own.
 4. The converse for the `G_delta` condition, the invariance of the measure under `R`, a constant and a count were added or corrected.
 5. The credits on random colourings.
+
+**Second look (same reader, changed sentences only).** The three additions are true and their proofs are right, with these repairs, which were made and not read again: a wrong reason for "one end" was replaced, the root in Theorem 4 was named, the hyperfiniteness of one graphing was added, the hypotheses in the sentence on free groups were completed. The second paragraph under "Attempts" was rewritten by the author: the proof on even sets is the reader's, the example with the product of two trees was read by nobody else.
 
 **Not checked.** The quoted theorems of Aldous and Lyons, Gaboriau, Gaboriau and Popa, Dye, and Elek.
 
