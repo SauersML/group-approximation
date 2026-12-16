@@ -40,7 +40,7 @@ sources:
       research/free-group-p-pinverse-p-fg-semigroup-proof.md. In rank three and higher it uses
       another semigroup than the formal proof. The Lean proof for Lean 4.32.0 is in the same
       repository, folder GroupApproximation/ThreeSteps (commit cfdfefa0d, 16 December 2026). On 16
-      December 2026 two independent searches found no earlier answer. zbMATH, arXiv and the DataCite
+      December 2026 two searches by different AI agents found no earlier answer. zbMATH, arXiv and the DataCite
       registry were searched; MathSciNet was not, and there is no complete list of the papers that
       cite Kielak's. A search can miss work, and this is not a certification of priority.
 

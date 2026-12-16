@@ -122,7 +122,7 @@ one; the proof in Lean uses one rule for all ranks.
 
 ## Earlier work
 
-On 16 December 2026 we found no earlier answer, in two independent searches. The question is in all three arXiv versions
+On 16 December 2026 we found no earlier answer, in two searches by different AI agents. The question is in all three arXiv versions
 of the book, first in August 2014; the third version, of December 2025, adds the conjecture. For two factors the answer is
 Kielak's theorem. Dehornoy studies products of this kind over a monoid, but not this question. zbMATH, arXiv and the
 DataCite registry, which contains Zenodo, were searched; MathSciNet was not. We have no complete list of the papers that
