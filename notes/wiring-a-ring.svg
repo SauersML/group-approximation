@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 400" font-family="Helvetica, Arial, sans-serif">
+<rect width="1120" height="400" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-size="17" fill="#191919" text-anchor="start" font-weight="bold">A nest: walkers in it gain nothing from the bridges</text>
+<line x1="48.0" y1="270.0" x2="472.0" y2="270.0" stroke="#257de0" stroke-width="3" />
+<line x1="48.0" y1="270.0" x2="22.0" y2="270.0" stroke="#257de0" stroke-width="3" stroke-dasharray="5 5"/>
+<line x1="472.0" y1="270.0" x2="498.0" y2="270.0" stroke="#257de0" stroke-width="3" stroke-dasharray="5 5"/>
+<path d="M92.0 270 A168.0 168.0 0 0 1 428.0 270" fill="none" stroke="#f47230" stroke-width="2"/>
+<path d="M140.0 270 A120.0 120.0 0 0 1 380.0 270" fill="none" stroke="#f47230" stroke-width="2"/>
+<path d="M188.0 270 A72.0 72.0 0 0 1 332.0 270" fill="none" stroke="#f47230" stroke-width="2"/>
+<path d="M236.0 270 A24.0 24.0 0 0 1 284.0 270" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="92" cy="270" r="7" fill="#191919" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="140" cy="270" r="7" fill="#191919" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="188" cy="270" r="7" fill="#191919" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="236" cy="270" r="7" fill="#191919" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="284" cy="270" r="7" fill="#191919" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="332" cy="270" r="7" fill="#191919" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="380" cy="270" r="7" fill="#191919" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="428" cy="270" r="7" fill="#191919" stroke="#ffffff" stroke-width="1.5"/>
+<text x="24.0" y="330.0" font-size="15" fill="#191919" text-anchor="start" font-weight="normal">Eight places in a row on the ring. A walker can leave</text>
+<text x="24.0" y="350.0" font-size="15" fill="#191919" text-anchor="start" font-weight="normal">only at the two ends. The chance that a draw has such</text>
+<text x="24.0" y="370.0" font-size="15" fill="#191919" text-anchor="start" font-weight="normal">a nest is about one in n to the third power.</text>
+<text x="604.0" y="34.0" font-size="17" fill="#191919" text-anchor="start" font-weight="bold">How rare are slow draws?</text>
+<line x1="640.0" y1="282.9" x2="1060.0" y2="282.9" stroke="#e6e6e6" stroke-width="1" />
+<text x="630.0" y="287.9" font-size="13" fill="#666666" text-anchor="end" font-weight="normal">1</text>
+<line x1="640.0" y1="243.9" x2="1060.0" y2="243.9" stroke="#e6e6e6" stroke-width="1" />
+<text x="630.0" y="248.9" font-size="13" fill="#666666" text-anchor="end" font-weight="normal">2</text>
+<line x1="640.0" y1="204.8" x2="1060.0" y2="204.8" stroke="#e6e6e6" stroke-width="1" />
+<text x="630.0" y="209.8" font-size="13" fill="#666666" text-anchor="end" font-weight="normal">3</text>
+<line x1="640.0" y1="165.8" x2="1060.0" y2="165.8" stroke="#e6e6e6" stroke-width="1" />
+<text x="630.0" y="170.8" font-size="13" fill="#666666" text-anchor="end" font-weight="normal">4</text>
+<line x1="640.0" y1="126.7" x2="1060.0" y2="126.7" stroke="#e6e6e6" stroke-width="1" />
+<text x="630.0" y="131.7" font-size="13" fill="#666666" text-anchor="end" font-weight="normal">5</text>
+<line x1="640.0" y1="87.6" x2="1060.0" y2="87.6" stroke="#e6e6e6" stroke-width="1" />
+<text x="630.0" y="92.6" font-size="13" fill="#666666" text-anchor="end" font-weight="normal">6</text>
+<line x1="640.0" y1="322.0" x2="1060.0" y2="322.0" stroke="#666666" stroke-width="1" />
+<text x="640.0" y="342.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="normal">20</text>
+<text x="745.0" y="342.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="normal">40</text>
+<text x="850.0" y="342.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="normal">60</text>
+<text x="955.0" y="342.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="normal">80</text>
+<text x="1060.0" y="342.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="normal">100</text>
+<path d="M654.8 322.0 L654.8 282.9 L663.0 282.9 L663.0 243.9 L720.1 243.9 L720.1 204.8 L801.3 204.8 L801.3 165.8 L901.3 165.8 L901.3 126.7 L1019.2 126.7 L1019.2 87.6 L1060.0 87.6" fill="none" stroke="#257de0" stroke-width="2.5"/>
+<text x="604.0" y="60.0" font-size="13" fill="#666666" text-anchor="start" font-weight="normal">q, where the chance has the order one in n to the power q</text>
+<text x="1060.0" y="366.0" font-size="13" fill="#666666" text-anchor="end" font-weight="normal">the draw needs more than this number of steps</text>
+</svg>

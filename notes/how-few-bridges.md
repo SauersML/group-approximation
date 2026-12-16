@@ -6,7 +6,7 @@
 
 ## The question
 
-A ring is a cheap network, but a slow one: news walks along it step by step. A *bridge* joins two places directly. If each place has a bridge to a random partner, the ring becomes one of the fastest networks with three neighbours at each place ([rings and sheets](rings-and-sheets.md)). But bridges cost money. What can one do with few?
+A ring is a cheap network, but a slow one: news walks along it step by step. A *bridge* joins two places directly. If each place has a bridge to a random partner, the ring becomes one of the fastest networks with three neighbours at each place ([rings and sheets](rings-and-sheets.md)); how to do it, and what can go wrong, is on the page [How to wire a slow ring into a fast network](wiring-a-ring.md). But bridges cost money. What can one do with few?
 
 We measure speed with a random walker. In each step the walker stays with chance 1/4, goes left or right on the ring with chance 1/4 each, and takes the bridge with chance 1/4 (they stay if there is none). A crowd of walkers that starts unevenly becomes even. We count the steps until the unevenness of the worst crowd has shrunk to about 37% (that is 1/e) of what it was. (Unevenness is the root mean square difference from the average. If all walkers start at one place, it takes longer until no place has clearly more than its fair share: by a factor that grows like `log B`, which we do not prove here.)
 
