@@ -14,4 +14,4 @@ Then T is a tile: G is a disjoint union of left translates cT.
 
 **Meaning.** Fix a point y of Y and think of x⁻¹y as the direction in which the group element x sees y. If this direction lies in K_i, then x can be covered by the translate xz_i⁻¹T, and all other elements of this translate see y in one of the pieces. The piece tells which translate it was. So the possible translates form a forest, and a forest without cycles can be covered by taking every second generation.
 
-**Used in** `extreme-boundary-actions-are-monotileable`. No topology, metric or amenability assumption enters here.
+**Used in** `extreme-boundary-actions-are-monotileable` and `euclidean-building-lattices-are-monotileable`. No topology, metric or amenability assumption enters here.

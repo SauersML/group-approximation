@@ -1,0 +1,233 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,tikz}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\renewcommand{\thetheorem}{\arabic{theorem}}
+\newcommand{\Z}{\mathbb Z}\newcommand{\inv}{^{-1}}\newcommand{\cP}{\mathcal P}
+\DeclareMathOperator{\Opp}{Opp}
+\definecolor{ca}{HTML}{E69F00}\definecolor{cb}{HTML}{56B4E9}\definecolor{cc}{HTML}{009E73}
+\title{Does every finite set in a group fit into a tile?}
+\author{[author]}
+\date{December 2026. Not peer reviewed.}
+\begin{document}
+\maketitle
+\begin{abstract}
+A finite subset $T$ of a group $G$ is a tile if $G$ is a disjoint union of left translates of $T$. Chou asked whether every finite subset of every group lies in a tile. We show that this is true for groups with a faithful action with arbitrarily small supports, for groups with a faithful extremely proximal minimal action, and for groups that act properly and cocompactly on locally finite thick Euclidean buildings. The general question stays open.
+\end{abstract}
+
+\section{The question and the results}
+
+Does every finite subset of a group $G$ lie in a finite set $T$ such that $G$ is a disjoint union of left translates $cT$? Such a set $T$ is called a \emph{tile}, and $G$ is called \emph{monotileable} if the answer is yes for all its finite subsets. This is a question of Chou~\cite{Chou}, Problem 8.9 in the Kourovka Notebook~\cite{Kou}. Weiss~\cite{Weiss} asked it too, and for amenable groups he asked for almost invariant tiles. In $\Z$ the set $\{0,1,3\}$ is not a tile, since every translate that contains $2$ meets it, but it lies in the tile $\{0,1,2,3\}$.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=.58cm,y=.58cm]
+\foreach \s/\col in {0/ca,2/cb,8/ca,10/cb,16/ca,18/cb} \foreach \k in {0,1,4,5} \draw[fill=\col] (\s+\k,0) rectangle (\s+\k+1,1);
+\draw[very thick] (0,-.12)--(2,-.12) (4,-.12)--(6,-.12);
+\node[below] at (3,-.2) {$T=\{0,1,4,5\}$};
+\node at (-.8,.5) {$\cdots$}; \node at (24.8,.5) {$\cdots$};
+\end{tikzpicture}
+\caption{A tile of $\Z$ with a hole. Its translates by $8n$ and $8n+2$, $n\in\Z$, fill everything.}
+\end{figure}
+
+The class of monotileable groups contains all residually finite and all elementary amenable groups and is closed under extensions, directed unions and free products (Chou). It contains all acylindrically hyperbolic groups and all one-relator groups (MacManus and Mineh~\cite{MM}, after Akhmedov~\cite{Akh}). No group is known to fail.
+
+All actions on spaces are by homeomorphisms. An action on a Hausdorff space is \emph{micro-supported} if for every nonempty open set $U$ some nontrivial element fixes every point outside $U$.
+
+\begin{theorem}\label{micro}
+Every group with a faithful micro-supported action on a nonempty Hausdorff space is monotileable.
+\end{theorem}
+
+Examples are Thompson's groups $F$, $T$, $V$, and the finitely generated infinite simple amenable groups of Juschenko and Monod~\cite{JM}.
+
+\begin{theorem}\label{extreme}
+Let $G$ act on a Hausdorff space $Y$ with at least three points. Suppose that for every closed $C\neq Y$ and every nonempty open $W\subset Y$ some $g\in G$ maps $C$ into $W$. If the kernel of the action is monotileable, so is $G$.
+\end{theorem}
+
+For compact $Y$ these are the minimal extremely proximal actions.
+
+\begin{corollary}\label{hyp}
+Let $G$ act by isometries on a geodesic hyperbolic space, with two loxodromic elements that have no common fixed point at infinity. If the subgroup that fixes the limit set pointwise is monotileable, so is $G$.
+\end{corollary}
+
+This contains the theorem of~\cite{MM} on acylindrically hyperbolic groups, since for them the kernel is finite. Here is an example in which nothing is assumed about the factors.
+
+\begin{corollary}\label{amalgam}
+An amalgam $G=A*_CB$ with $C\ne A,B$ is monotileable if $C$ contains no nontrivial subgroup that is normal in both $A$ and $B$.
+\end{corollary}
+\begin{proof}
+If $C$ has index $2$ in $A$ and in $B$, it is normal in both, so $C=1$ and $G$ is infinite dihedral, which is residually finite. Otherwise the Bass--Serre tree has a vertex with at least three edges. $G$ is transitive on the edges, so there is no invariant line. $A$ is transitive on the at least two edges at its vertex, and so is $B$, so $G$ fixes no end. For $a\in A\setminus C$ and $b\in B\setminus C$ the element $ab$ is loxodromic. Hence there are two loxodromic elements without common fixed point. An element that fixes the limit set pointwise fixes the centre of any three limit points, hence every axis pointwise. The axes cover the tree, so the kernel is a normal subgroup of $G$ inside $C$, and it is trivial.
+\end{proof}
+
+For $C=1$ this is Chou's theorem on free products.
+
+\begin{theorem}\label{building}
+Every group that acts by automorphisms, properly and cocompactly, on a locally finite thick Euclidean building is monotileable.
+\end{theorem}
+
+MacManus and Mineh asked whether groups that act geometrically on symmetric spaces or Euclidean buildings are monotileable~\cite[Question 6.2]{MM}. Theorem~\ref{building} answers this for thick buildings, whose isometries are automorphisms. For symmetric spaces of noncompact type the answer is yes for a known reason: modulo a finite kernel these groups are finitely generated and linear, hence residually finite (Malcev). For products of trees, thick or not, Theorem~\ref{extreme} and an induction on the number of trees are enough; this was found by another AI agent of the project, and is written up in its notes~\cite{notes}. Lattices in buildings need not be residually finite: see Burger and Mozes~\cite{BM} for products of trees, and Titz Mite and Witzel~\cite{TMW} for irreducible buildings.
+
+We use the following fact of Chou several times.
+
+\begin{lemma}\label{ext}
+If a normal subgroup $K$ of $G$ and the quotient $G/K$ are monotileable, so is $G$.
+\end{lemma}
+\begin{proof}
+Let $F\subset G$ be finite. Let $\bar T$ be a finite tile of $G/K$ that contains the image of $F$, and let $S,C\subset G$ be sets of representatives of $\bar T$ and of a set of centres of $\bar T$, that is, of elements whose translates of $\bar T$ partition $G/K$. The finitely many $k\in K$ with $ks\in F$ for some $s\in S$ lie in a finite tile $T_K$ of $K$, say $K=\bigsqcup_{e\in E} eT_K$. Then $T_KS$ contains $F$, and $G=\bigsqcup_{c,s} csK=\bigsqcup_{c,s} cKs=\bigsqcup_{c,e}ce(T_KS)$, with $c\in C$ and $s\in S$.
+\end{proof}
+
+\section{Far-away steps complete a finite set to a tile}
+
+The idea of adding a far-away element to $F$ is due to Akhmedov~\cite{Akh}, and MacManus and Mineh~\cite{MM} developed it further. Lemma~\ref{pp} is a version with $k$ elements and an arbitrary action.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\tikzset{dot/.style={circle,fill=black,inner sep=1.3pt}}
+\draw[very thick,ca] (0,0)--(3,0)--(5.7,1.1); \draw[fill=ca!35] (3,0) circle (.5);
+\node[dot,label=left:{$x=cz_1$}] at (0,0) {}; \node[dot,label=right:{$cz_2$}] at (5.7,1.1) {};
+\foreach \p in {(2.8,.15),(3.2,.2),(3,-.2)} \node[dot] at \p {}; \node at (3,.8) {$cF$};
+\draw[very thick,cb] (4.1,-.7)--(7.1,-1)--(9.9,-.1); \draw[fill=cb!35] (7.1,-1) circle (.5);
+\node[dot,label=below:{$w$}] at (4.1,-.7) {}; \node[dot] at (9.9,-.1) {};
+\foreach \p in {(6.9,-.85),(7.3,-.8),(7.1,-1.2)} \node[dot] at \p {};
+\draw[->] (0,-1.6)--(2.4,-1.6) node[midway,below] {outwards};
+\end{tikzpicture}
+\caption{The tile $T=F\cup\{z_1,z_2\}$. The first uncovered element $x$ becomes the end of one long arm, and the rest of the translate points outwards. The next uncovered element $w$ starts a new translate. This is only the idea; the proof treats all elements at once.}
+\end{figure}
+
+\begin{lemma}\label{pp}
+Let $G$ act on a nonempty set $Y$. Let $F\subset G$ be finite, let $z_1,\dots,z_k$ $(k\ge2)$ be distinct elements of $G\setminus F$, and put $T=F\cup\{z_1,\dots,z_k\}$. Let $K_i,W_i$ $(1\le i\le k)$ be subsets of $Y$. For $t\in T$ and $i$ with $t\ne z_i$ call $t\inv W_i$ the piece with label $(t,i)$. Suppose that
+\begin{enumerate}\renewcommand{\labelenumi}{(\arabic{enumi})}
+\item $K_1\cup\dots\cup K_k=Y$, and $z_iK_i\subset W_i$ for all $i$;
+\item the sets $W_i$ are pairwise disjoint, and pieces whose labels have different first entries are disjoint;
+\item every piece lies in some $K_j$, and no $K_j$ lies in a piece.
+\end{enumerate}
+Then $T$ is a tile of $G$.
+\end{lemma}
+\begin{proof}
+By (2) pieces with different labels are disjoint. So by (1) and (3) there is a function $\kappa:Y\to\{1,\dots,k\}$ that is constant on each piece and satisfies $q\in K_{\kappa(q)}$ for all $q$. Fix $y\in Y$ and put $q(x)=x\inv y$ for $x\in G$. With $i=\kappa(q(x))$ let $c(x)=xz_i\inv$. So $x=c(x)z_i$ lies in $c(x)T$. The other elements $x'=c(x)t$, $t\in T\setminus\{z_i\}$, are called the \emph{children} of $x$. They satisfy
+\[q(x')=t\inv z_iq(x)\in t\inv z_iK_i\subset t\inv W_i .\]
+So $q(x')$ determines the label $(t,i)$, and $x=x't\inv z_i$. Hence $x'$ is a child of at most one element, which we call $\pi(x')$.
+
+\emph{There are no cycles.} Let $x_0,x_1,\dots,x_m=x_0$ with $m\ge1$, where $x_l$ is a child of $x_{l-1}$ with label $(t_l,i_l)$. Put $g_l=t_l\inv z_{i_l}$. Then $x_l=x_{l-1}g_l\inv$, so $g_m\cdots g_1=1$. The element $g_l$ maps $K_{i_l}$ into the piece $P_l$ with label $(t_l,i_l)$. Since $q(x_l)\in P_l$, the constant value of $\kappa$ on $P_l$ is $i_{l+1}$ for $l<m$, so $P_l\subset K_{i_{l+1}}$. Therefore $1=g_m\cdots g_1$ maps $K_{i_1}$ into $P_m$, which contradicts (3).
+
+\emph{Every second generation.} We want a set $R\subset G$ with: $x\in R$ if and only if $\pi(x)$ is undefined or $\pi(x)\notin R$. Call $x,x'$ equivalent if $\pi^a(x)=\pi^b(x')$ for some $a,b\ge0$. In each class choose $x_0$, and take for $x_0$ the element on which $\pi$ is undefined if there is one. For $\pi^a(x)=\pi^b(x_0)$ put $x$ into $R$ if and only if $a-b$ is even. Since there are no cycles, $a-b$ depends only on $x$, and passing from $x$ to $\pi(x)$ lowers it by one. So $R$ has the desired property.
+
+Now let $x'\in G$. The translates $c(x)T$ with $x\in R$ that contain $x'$ are those with $x=x'\in R$ or $x=\pi(x')\in R$, and exactly one of the two occurs. So $G=\bigsqcup_{x\in R}c(x)T$.
+\end{proof}
+
+\section{Small supports: proof of Theorem~\ref{micro}}
+
+The idea: commuting elements of small support form a finite box, which is a tile. We cut the box and move each part by a different element of $F$. If the cut depends only on what a group element does near finitely many points, the result is again a tile.
+
+Let $G$ act on $X$ as in the theorem, and let $F\subset G$ be finite. We may assume that $F$ has at least two elements.
+
+\emph{Small open sets.} No nontrivial bijection moves only one point, so $X$ has no isolated point, and nonempty open sets are infinite. The boundary of the closed set $\{fx=f'x\}$ is closed with empty interior. So outside the finitely many boundaries, on an open dense set $X_0$, either $fx\ne f'x$ or $f=f'$ near $x$, for all $f,f'\in F$. For each pair $f\neq f'$ in $F$ choose a point $u_i\in X_0$ with $fu_i\ne f'u_i$, one after the other so that $fu_i\neq f'u_j$ for all $f,f'\in F$ and $i\ne j$; this is possible since nonempty open sets are infinite. Then there are open sets $U_i\ni u_i$, $1\le i\le r$, with
+\begin{itemize}
+\item[(a)] for all $f,f'\in F$ either $f=f'$ on $U_i$, written $f\sim_if'$, or $fU_i\cap f'U_i=\emptyset$;
+\item[(b)] $fU_i\cap f'U_j=\emptyset$ for all $f,f'\in F$ and $i\ne j$;
+\item[(c)] for $f\ne f'$ in $F$ there is an $i$ with $f\not\sim_if'$.
+\end{itemize}
+Let $V_i$ be the set of classes of $\sim_i$, and $[f]_i$ the class of $f$.
+
+\emph{Boxes.} For each $i$ there is an abelian group $A_i$ of elements supported in $U_i$, with subsets $R_i,P_i$ such that $R_i\times P_i\to A_i$, $(r,p)\mapsto rp$, is bijective and $|F|\le|P_i|<\infty$. We call $p$ the $P_i$-part of $rp$. To see this, take nontrivial elements supported in $m$ disjoint open subsets of $U_i$, where $2^m\ge|F|$. If one of them, $t$, has infinite order, let $A_i=\langle t\rangle$, $R_i=\langle t^n\rangle$ and $P_i=\{1,t,\dots,t^{n-1}\}$ with $n=|F|$. If not, they generate a finite abelian group $A_i=P_i$ of order at least $2^m$, and $R_i=\{1\}$.
+
+\emph{Coordinates.} Let $H_i$ be the group of all elements that fix $U_i$ pointwise. It commutes with $A_i$ and $A_i\cap H_i=1$. Representatives of the left cosets of $A_iH_i=A_i\times H_i$ give a map $\rho_i:G\to A_i$ with
+\[\rho_i(gah)=\rho_i(g)a\qquad(g\in G,\ a\in A_i,\ h\in H_i).\]
+Let $v=[f]_i$. If $f\sim_if'$ then $f\inv f'\in H_i$. So the element $a^v=faf\inv$ for $a\in A_i$, and the function $\rho_{i,v}(z)=\rho_i(zf)$, do not depend on the choice of $f$ in $v$. The element $a^v$ is supported in $fU_i$, and by (a), (b) these sets are disjoint for different $(i,v)$. So elements $a^v$ with different $(i,v)$ commute, $\rho_{i,v}(za^v)=\rho_i(zfa)=\rho_{i,v}(z)a$, and $\rho_{i,v}(zb)=\rho_{i,v}(z)$ if $b=a^w$ belongs to another pair $(j,w)$, because then $f\inv bf\in H_i$.
+
+Let $\cP$ be the finite set of all families $p=(p_{i,v})$ with $p_{i,v}\in P_i$, and $\beta(p)=\prod(p_{i,v})^v$. Let $C$ be the set of all $c\in G$ with $\rho_{i,v}(c)\in R_i$ for all $(i,v)$. Since $\rho_{i,v}(z\beta(p)\inv)=\rho_{i,v}(z)p_{i,v}\inv$, we get:
+\begin{equation}\tag{$*$}\label{box}
+\text{every }z\in G\text{ is uniquely }z=c\beta(p)\text{ with }c\in C,\ p\in\cP,\text{ and }p_{i,v}\text{ is the }P_i\text{-part of }\rho_{i,v}(z).
+\end{equation}
+
+\emph{The cut.} Choose injections $\sigma_i:V_i\to P_i$. By (c) the points $\pi_f=(\sigma_i([f]_i))_i$ of $P_1\times\dots\times P_r$ are different for different $f\in F$. So there is a partition $P_1\times\dots\times P_r=\bigsqcup_{f\in F}D_f$ with $\pi_f\in D_f$. Put
+\[T'=\{\beta(p)f:\ f\in F,\ p\in\cP,\ (p_{i,[f]_i})_i\in D_f\}.\]
+Let $x\in G$. For each $f\in F$, (\ref{box}) for $z=xf\inv$ gives exactly one pair $(c,p)$ with $x=c\beta(p)f$, and $p_{i,[f]_i}$ is the $P_i$-part of $\rho_{i,[f]_i}(xf\inv)=\rho_i(x)$. This does not depend on $f$. So the point $(p_{i,[f]_i})_i$ is the same for all $f$, and it lies in $D_f$ for exactly one $f$. Hence $G=\bigsqcup_{c\in C}cT'$. Finally let $s=\beta(\sigma)$ for the family with entries $\sigma_i(v)$. Since $\pi_f\in D_f$, we have $sf\in T'$ for all $f\in F$. So $s\inv T'$ is a tile that contains $F$.\hfill$\qed$
+
+\section{Extreme boundaries: proof of Theorem~\ref{extreme}}
+
+By Lemma~\ref{ext} we may assume that the action is faithful. $Y$ has no isolated point: a set of two points is closed and different from $Y$, so it can be moved into every nonempty open set.
+
+\emph{Case 1: some $g\ne1$ is the identity on a nonempty open set $O$.} If $W$ is nonempty and open, there is $h$ with $h(Y\setminus O)\subset W$. Then $hgh\inv\neq1$ is the identity on $hO\supset Y\setminus W$. So the action is micro-supported, and Theorem~\ref{micro} applies.
+
+\emph{Case 2: every $g\ne1$ has a fixed point set with empty interior.} Let $F\subset G$ be finite and nonempty. Choose $p_1$ that is not fixed by any $b\neq1$ in $FF\inv$, and then $p_2$ with the same property and outside $FF\inv p_1$. Then the $2|F|$ points $t\inv p_i$, $t\in F$, are different. Choose two more points $q_1\ne q_2$. There are open sets $W_i\ni p_i$ and $O_i\ni q_i$ such that the sets $t\inv W_i$ $(t\in F,\ i=1,2)$ and $O_1,O_2$ are pairwise disjoint. Put $K_i=Y\setminus O_i$ and choose $z_i\in G$ with $z_iK_i\subset W_i$. We show that $F\cup\{z_1,z_2\}$ is a tile, by Lemma~\ref{pp}. Let $\{i,j\}=\{1,2\}$. Since $W_i\cap W_j=\emptyset$, we have
+\[z_j\inv W_i\subset O_j .\]
+So $z_j\notin F$, and $z_1\neq z_2$ because otherwise $K_1\cap K_2$ would be empty. Condition (1) holds as $O_1\cap O_2=\emptyset$. The pieces are the sets $t\inv W_i$ with $t\in F$, and $z_j\inv W_i\subset O_j$; this gives (2). The first lie in $K_1$, the second in $K_i$. Each $K_j$ contains all sets $t\inv W_1$ and $t\inv W_2$ with $t\in F$, and no piece contains two of them. This gives (3).\hfill$\qed$
+
+\begin{proof}[Proof of Corollary~\ref{hyp}]
+Let $\Lambda$ be the limit set. It is infinite, and for nonempty open $U,V\subset\Lambda$ there is a loxodromic $h\in G$ with attracting point in $U$ and repelling point in $V$; large powers of $h$ map the complement of $V$ in $\Lambda$ into $U$ (Hamann~\cite[Theorem 2.9 and Corollary 3.5]{Ham}, for all geodesic hyperbolic spaces). So Theorem~\ref{extreme} applies to $\Lambda$: for given $C$ and $W$ use $V=\Lambda\setminus C$ and $U=W$.
+\end{proof}
+
+\section{Buildings: proof of Theorem~\ref{building}}
+
+In higher rank a strongly regular element attracts the chambers at infinity that are opposite to its repelling chamber. The others need not lie in a small set. But finitely many sets $\Opp(r)$ of this kind cover everything, and Lemma~\ref{pp} allows finitely many elements $z_i$.
+
+\emph{Setting.} Let $\Delta$ be the building, with its complete system of apartments. The type-preserving elements of $G$ have finite index, and the kernel of the action is finite. By Lemma~\ref{ext} we may assume that $G$ is type-preserving and acts faithfully. Let $Y$ be the set of chambers of the spherical building at infinity. For a special vertex $v$ and $\xi\in Y$ let $S(v,\xi)$ be the sector from $v$ to $\xi$, and $\xi_v$ its germ, a chamber of the link of $v$. If $\xi,\eta$ are opposite, let $A(\xi,\eta)$ be the apartment with both at infinity. We use standard facts~\cite{AB}:
+\begin{itemize}
+\item[(E1)] Every chamber of the link of $v$ is $\xi_v$ for some $\xi\in Y$. If $\xi_v,\eta_v$ are opposite, then $\xi,\eta$ are opposite and $S(v,\xi),S(v,\eta)\subset A(\xi,\eta)$. If $\xi,\eta$ are opposite, then $\xi_v,\eta_v$ are opposite for every special vertex $v$ of $A(\xi,\eta)$.
+\item[(E2)] Two apartments with a common chamber $\xi$ at infinity have a common sector $S(v,\xi)$.
+\item[(E3)] For a special vertex $x$ let $U_x(v)=\{\xi: v\in S(x,\xi)\}$, where $v$ is a special vertex in the interior of a sector at $x$. These sets are open and closed and form a basis of a compact metrizable topology on $Y$, which does not depend on $x$, and automorphisms act by homeomorphisms (for regular buildings see~\cite[Theorem 3.17]{Par}). If $v_n\in S(x,\xi)$ moves away from all bounding walls, each neighbourhood of $\xi$ contains $U_x(v_n)$ for large $n$. The map $\xi\mapsto\xi_v$ is locally constant.
+\item[(E4)] Galleries of reduced type are minimal, and minimal galleries lie in apartments.
+\end{itemize}
+A type-preserving automorphism that fixes two opposite chambers $\xi,\eta$ acts on $A(\xi,\eta)$ as a translation. We also need two facts on a thick spherical building.
+
+(F1) \emph{Two chambers $c,d$ have a common opposite chamber.} Let $e$ be opposite to $c$ and as far from $d$ as possible. If $e$ is not opposite to $d$, it has a panel in which all other chambers are farther from $d$. All but one of the chambers of this panel are opposite to $c$, and there are at least three, a contradiction.
+
+(F2) \emph{The intersection of all apartments through a chamber $c$ is the closed chamber $c$.} Let $u$ be a point of an apartment $A\ni c$ outside the closed chamber. Some panel of $c$ spans a wall of $A$ that separates $u$ from $c$; let $\alpha$ be the closed half of $A$ that contains $c$. There are a chamber $e\not\subset A$ at this panel and an apartment $A'$ that contains $\alpha$ and $e$. Then $A\cap A'=\alpha$, so $u\notin A'$.
+
+\emph{Step 1. Opposition is open, each set $\Opp(\eta)$ of chambers opposite to $\eta$ is open and dense, and $Y$ has no isolated points.} The first claim follows from (E1), (E3). Let $\xi\in U_x(v)$ with $v$ in the interior of $S(x,\xi)$, and let $\zeta$ be opposite to $\xi$ in an apartment that contains $S(x,\xi)$. Then $x\in S(v,\zeta)$. By (F1) and (E1) there is $\xi'$ such that $\xi'_v$ is opposite to $\zeta_v$ and $\eta_v$. So $\xi'\in\Opp(\eta)$, and in $A(\xi',\zeta)$ we see that $v\in S(x,\xi')$, that is, $\xi'\in U_x(v)$. If $\xi$ were isolated, $\Opp(\xi)$ would contain $\xi$.
+
+\emph{Step 2. Dynamics.} Call $a$ \emph{strongly regular} if it acts on an apartment $A$ as a translation whose direction lies in the interior of a chamber $a^+$ at infinity; let $a^-$ be the opposite chamber of $A$. Caprace and Ciobotaru proved that these elements exist and described their dynamics~\cite[Theorem 1.2 and Proposition 2.10]{CC}. We need a uniform form. \emph{If $K\subset\Opp(a^-)$ is compact and $W$ is a neighbourhood of $a^+$, then $a^nK\subset W$ for large $n$.} Let $p\in A$ be a special vertex, $p_m=a^{-m}p$, and let $O_m$ be the open set of all $\xi$ with $\xi_{p_m}$ opposite to $a^-_{p_m}$. For $\xi\in O_m$ the apartment $A(\xi,a^-)$ contains $S(p_m,a^-)\ni p_{m+1}$, so $O_m\subset O_{m+1}$. By (E2) the sets $O_m$ cover $\Opp(a^-)$. So $K\subset O_m$ for some $m$. Let $\xi\in K$, $n>m$ and $q=a^np_m=a^{n-m}p$. Then $(a^n\xi)_q$ is opposite to $a^-_q$, and $p\in S(q,a^-)$. So $q\in S(p,a^n\xi)$, that is, $a^n\xi\in U_p(a^{n-m}p)$, which lies in $W$ for large $n$ by (E3).
+
+\emph{Step 3. For each special vertex $v$ there are nonempty open sets $\Omega_0,\dots,\Omega_N\subset Y$ such that every type-preserving automorphism $g$ that fixes a chamber in each $\Omega_i$ fixes $v$.} Fix a chamber $c_0$ of the link of $v$, let $c_1,\dots,c_N$ be the chambers opposite to it, and $\Omega_i=\{\xi:\xi_v=c_i\}$. Let $g$ fix $\xi_i\in\Omega_i$. Then $g$ acts on each $A(\xi_0,\xi_i)\ni v$ as a translation. If $gv\ne v$, the line through $v$ and $gv$ lies in all these apartments. So its two opposite directions at $v$ lie in every apartment of the link through $c_0$, hence in the closed chamber $c_0$ by (F2). This is impossible. \emph{In particular a type-preserving automorphism that is trivial on $Y$ is trivial:} on every apartment it is a translation with a fixed point.
+
+\emph{Step 4. The pairs $(g^+,g^-)$, $g\in G$ strongly regular, are dense among the opposite pairs.} (For discrete groups the existence of such elements also follows from Ballmann and Brin, by Poincar\'e recurrence; see~\cite{CC}. The following argument is of the same kind.) In the model apartment $A_0$ choose a translation $\tau$ in the affine Weyl group with direction in the interior of a chamber at infinity, and a line $L$ in this direction, invariant under $\tau$, that meets no face of codimension two. It passes through chambers $\dots,C_0,C_1,\dots$ with $C_{i+d}=\tau C_i$, and it crosses every wall at most once. Let $s_i$ be the type of the panel between $C_{i-1}$ and $C_i$. Call a sequence $(D_i)$ of chambers of $\Delta$ \emph{admissible} if $D_{i-1}\ne D_i$ share a panel of type $s_i$ for all $i$. By (E4) and compactness it lies in an apartment, in the same position as $(C_i)$ in $A_0$.
+
+Consider the random walk that goes from $(D,i)$, $i\in\Z/d$, to $(D',i+1)$, with $D'$ uniformly chosen among the chambers different from $D$ in the panel of $D$ of type $s_{i+1}$. On the finite set of $G$-orbits of pairs $(D,i)$ it induces a Markov chain. \emph{The measure that gives the orbit of $(D,i)$ the mass $1/|G_D|$ is stationary.} The groups $G_D$ are finite. Let $q+1$ be the number of chambers in the panel of $D'$ of type $s_{i+1}$; below, $D$ runs through this panel. By the orbit formula, first for $G_D$ and then for $G_{D'}$, the mass that arrives at the orbit of $(D',i+1)$ is
+\[\sum_{(D,D')\text{ mod }G}\frac1{q\,|G_D\cap G_{D'}|}=\frac1{|G_{D'}|}\sum_{D\ne D'}\frac1q=\frac1{|G_{D'}|}.\]
+The measure is positive on every state, so all states are recurrent: from every state that can be reached one can return, by paths of positive length. Hence \emph{every finite admissible sequence $D_0,\dots,D_{nd}$ extends to an admissible sequence $D_0,\dots,D_{Nd}$ with $N>n$ and $D_{Nd}=gD_0$ for some $g\in G$.} Continue it by $D_{i+kNd}=g^kD_i$. The new sequence is admissible and lies in an apartment $A$, where $L$ corresponds to a line $\ell$. As $g$ is type-preserving, it maps $\ell\cap D_i$ to $\ell\cap D_{i+Nd}$. So it translates $\ell$, fixes the two opposite chambers at infinity that contain the ends of $\ell$, and preserves $A$. So $g$ is strongly regular.
+
+Now let $\xi,\zeta$ be opposite. Identify $A_0$ with $A(\xi,\zeta)$ such that $\tau$ points into the interior of $\xi$, and let $D_i$ be the image of $C_i$. Let $x$ be a special vertex of $D_0$, and $x_n\in D_{nd}$ its image under $\tau^n$. Extend $D_{-nd},\dots,D_{nd}$ as above. We get a strongly regular $g_n\in G$ with $x_n\in S(x,g_n^+)$ and $x_{-n}\in S(x,g_n^-)$. By (E3) $(g_n^+,g_n^-)\to(\xi,\zeta)$.
+
+\emph{Step 5. The fixed point set in $Y$ of every $g\ne1$ in $G$ has empty interior.} Let $g$ be trivial on a nonempty open set $O$. By Step 4 there is a strongly regular $a\in G$ with $a^-\in O$. If $\xi\in\Opp(a^+)$, then $a^{-n}\xi\in O$ for large $n$, by Step 2 for $a\inv$, so $b_n=a^nga^{-n}$ fixes $\xi$. Let $v$ be a special vertex. As $\Opp(a^+)$ is dense and open, it meets the sets $\Omega_i$ of Step 3. So $b_n\in G_v$ for large $n$. This group is finite, so some $h\in G_v$ equals $b_n$ for infinitely many $n$. Then $h$ is trivial on $\Opp(a^+)$, hence on $Y$, and $h=1$. So $g=1$.
+
+\emph{Step 6. The tile.} Let $F\subset G$ be finite and nonempty. The sets $\Opp(r)$ cover $Y$. By compactness there are $k\ge3$ different points $r_1,\dots,r_k$ and nonempty open and closed sets $K_j\subset\Opp(r_j)$ that cover $Y$. By Step 1 there are disjoint open sets $R_j\ni r_j$ with $K_j\subset\Opp(r)$ for all $r\in R_j$. By Steps 1, 4 and 5 we can choose, one after the other, strongly regular $h_1,\dots,h_k\in G$ such that $P_j=h_j^+$ and $Q_j=h_j^-\in R_j$ satisfy
+\begin{itemize}
+\item[(a)] $bP_j\ne P_j$ for all $b\neq1$ in $FF\inv$;
+\item[(b)] $P_i$ and $P_j$ are opposite, and $bP_i\ne P_j$ for all $b\in FF\inv$, if $i\ne j$;
+\item[(c)] $t\inv P_i\ne Q_j$ for all $t\in F$ and all $i,j$;
+\end{itemize}
+since each condition on the next pair $(P_j,Q_j)$ holds on an open and dense subset of $Y\times R_j$. So the points $t\inv P_i$ $(t\in F,\ i\le k)$ and $Q_1,\dots,Q_k$ are pairwise different. They have pairwise disjoint open neighbourhoods $N(t,i)$ and $N_j$, each contained in some $K_m$ and none containing a $K_m$, because $Y$ has no isolated points. Let $W_i$ be a compact neighbourhood of $P_i$ with $t\inv W_i\subset N(t,i)$ for all $t\in F$ and $W_i\subset\Opp(P_j)$ for all $j\ne i$. Put $z_j=h_j^n$. By Step 2 we can choose $n$ so large that for all $j$ and all $i\ne j$
+\[z_jK_j\subset W_j\qquad\text{and}\qquad z_j\inv W_i\subset N_j .\]
+If $z_j=t\in F$, then $t\inv W_i\subset N(t,i)\cap N_j=\emptyset$ for $i\neq j$. If $z_j=z_m$ with $j\ne m$, take $i\ne j,m$; then $z_j\inv W_i\subset N_j\cap N_m=\emptyset$. So $z_1,\dots,z_k$ are distinct and not in $F$. The pieces lie in the disjoint sets $N(t,i)$ and $N_j$. All conditions of Lemma~\ref{pp} hold, and $F\cup\{z_1,\dots,z_k\}$ is a tile.\hfill$\qed$
+
+\section{What is open}
+
+As far as we know, the question of Chou is open for torsion groups such as Tarski monsters and free Burnside groups of large odd exponent. They have no faithful micro-supported action, since their abelian subgroups are cyclic, and no two loxodromic elements on any hyperbolic space, since they are torsion groups. It is also open for $\mathrm{CAT}(0)$ groups in general~\cite[Question 6.1]{MM}. If a counterexample exists, then monotileability passes neither to subgroups nor to quotients: every group $G$ lies in $G*\Z$, which is monotileable (Chou; for countable $G$ see also~\cite[Theorem 4.5.7]{GJS}), and every group is a quotient of a free group, which is residually finite.
+
+For amenable groups one wants tiles that are almost invariant. We do not treat this here. The project's notes~\cite{notes} contain a proof for countable amenable groups with a faithful micro-supported action, which combines the cut box of Section 3 with a theorem of Ornstein and Weiss.
+
+\paragraph{How the proofs were checked.} The theorems were found and written by AI agents. Other AI agents checked each proof line by line in a longer version~\cite{notes}, and one more read a draft of this text; its corrections were worked in afterwards. No human expert has checked anything. In the literature we found no earlier proofs of Theorems \ref{micro}, \ref{extreme} and \ref{building}; the search was short.
+
+\begin{thebibliography}{99}\small
+\bibitem{AB} P. Abramenko, K. S. Brown, \emph{Buildings: theory and applications}, Springer, 2008.
+\bibitem{Akh} A. Akhmedov, Big tiles in hyperbolic groups, arXiv:2309.02607.
+\bibitem{BM} M. Burger, S. Mozes, Lattices in product of trees, \emph{Publ. Math. IH\'ES} 92 (2000).
+\bibitem{CC} P.-E. Caprace, C. Ciobotaru, Gelfand pairs and strong transitivity for Euclidean buildings, arXiv:1304.6210.
+\bibitem{Chou} C. Chou, Elementary amenable groups, \emph{Illinois J. Math.} 24 (1980), 396--407.
+\bibitem{GJS} S. Gao, S. Jackson, B. Seward, Group colorings and Bernoulli subflows, \emph{Mem. Amer. Math. Soc.} 241 (2016), arXiv:1201.0513.
+\bibitem{Ham} M. Hamann, Group actions on metric spaces: fixed points and free subgroups, arXiv:1301.6513.
+\bibitem{JM} K. Juschenko, N. Monod, Cantor systems, piecewise translations and simple amenable groups, \emph{Ann. of Math.} 178 (2013).
+\bibitem{Kou} E. I. Khukhro, V. D. Mazurov (eds.), \emph{The Kourovka Notebook: unsolved problems in group theory}, arXiv:1401.0300.
+\bibitem{MM} J. MacManus, L. Mineh, Tiling in some nonpositively curved groups, arXiv:2401.09545.
+\bibitem{notes} Notes of the project, folder \texttt{research}: \texttt{every-group-is-monotileable.md} and the pages named there; same repository as this text.
+\bibitem{Par} J. Parkinson, Spherical harmonic analysis on affine buildings, arXiv:math/0604058.
+\bibitem{TMW} T. Titz Mite, S. Witzel, Non-residually finite $\tilde C_2$-lattices, arXiv:2509.05054.
+\bibitem{Weiss} B. Weiss, Monotileable amenable groups, \emph{Amer. Math. Soc. Transl.} (2) 202 (2001), 257--262.
+\end{thebibliography}
+\end{document}
