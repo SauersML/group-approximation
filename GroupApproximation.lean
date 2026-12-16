@@ -6145,6 +6145,9 @@ import GroupApproximation.TwoTapes.HalfTwoV
 import GroupApproximation.TwoTapes.HalfWords
 import GroupApproximation.TwoTapes.Halves
 import GroupApproximation.TwoTapes.Hide
+import GroupApproximation.TwoTapes.Hotel.Copies
+import GroupApproximation.TwoTapes.Hotel.Fade
+import GroupApproximation.TwoTapes.Hotel.Rooms
 import GroupApproximation.TwoTapes.Ideal
 import GroupApproximation.TwoTapes.Interface
 import GroupApproximation.TwoTapes.Lamps.Control
