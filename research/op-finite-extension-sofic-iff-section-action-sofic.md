@@ -47,6 +47,23 @@ distinct_from:
 - **Where nonsoficity would show.** If `Q` is sofic and `W` is not, then `Ω/N` is an explicit free nonsofic action of `Q`.
   For Deligne's triple cover `1 -> C_3 -> E_3 -> Sp_4(Z) -> 1`, soficity of `E_3` is equivalent to soficity of one explicit action of `Sp_4(Z)`.
 
+## Open questions it bears on
+
+By itself it settles none of these. In each case it turns a question about `W` into one about a single action of `W/N`.
+
+- **Finite-by-sofic groups.** There is a nonsofic group with a nontrivial finite normal subgroup and a sofic quotient
+  exactly when, for some such pair, the section action of the sofic quotient is not sofic. If that group is finitely
+  generated, it answers Timar's Question 2 with no, by `unlabelled-cayley-soficity-gives-finite-by-sofic`. Such groups exist
+  if Thom, https://arxiv.org/abs/2612.24298 (15 December 2026, not refereed), is right: see
+  `soficity-not-visible-in-unlabelled-cayley-graphs`. The resulting nonsofic action is
+  `op-sp2g-z-section-action-free-mixing-nonsofic`.
+- **Deligne's triple cover.** `deligne-triple-cover-is-sofic` holds exactly when the section action of `Sp_4(Z)` for
+  `C_3 ◁ E_3` is sofic. Both sides are open.
+- **`SL_3(Z)`.** If some extension of `SL_3(Z)` with nontrivial finite kernel is not sofic, then its section action proves
+  `sl3z-admits-nonsofic-action`; for Păunescu's sense of soficity, used there, see the comparison in
+  `op-sp2g-z-section-action-free-mixing-nonsofic-proof`. No such extension is known here. The converse is not claimed: a nonsofic action of
+  `SL_3(Z)` need not come from a nonsofic extension.
+
 ## Prior work
 
 - The central, finitely presented case of (c) ⇒ (a), for a lift weakly contained in Bernoulli, is
