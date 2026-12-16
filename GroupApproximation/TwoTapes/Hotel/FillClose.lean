@@ -13,7 +13,8 @@ filled list `fill η Z` is within `2 √η` of `x`, with a `0` added to `x`.
 `lnorm_fill_sub_le` in `Fill.lean` is the older version, with an older proof, for `η ≤ 1/4`.  Here `Z` need not be
 symmetric.
 
-The main theorem in Lean does not use this file yet; its proof follows version 13 of the paper.
+`Thirteen.paperGroup_theorem_as_in_text` in `PaperWeigh.lean` uses this file.  `Thirteen.paperGroup_theorem` does
+not: its proof follows version 13 of the paper.
 -/
 
 open Matrix

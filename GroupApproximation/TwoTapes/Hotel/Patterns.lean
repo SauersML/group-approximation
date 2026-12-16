@@ -19,7 +19,8 @@ pieces of a full symmetric list `Y`, and `sc v a (cov Z)` is `d` times the score
 Step 1 is `five_eighths_le` in `Paths.lean`.  `notice` in `Notice.lean` is the older proposition, with one check for
 each of `N` switches.
 
-The main theorem in Lean does not use this file yet; its proof follows version 13 of the paper.
+`Thirteen.paperGroup_theorem_as_in_text` in `PaperWeigh.lean` uses this file.  `Thirteen.paperGroup_theorem` does
+not: its proof follows version 13 of the paper.
 -/
 
 namespace GroupApproximation.TwoTapes.Hotel

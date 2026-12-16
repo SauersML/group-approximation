@@ -20,7 +20,8 @@ in which they react strongly.
 * `score_le_of_near`: the bound for matrices of any shape, with `ν = 2 √δ + δ`;
 * `abs_sc_sub_le`: property (d).
 
-The main theorem in Lean does not use this file yet; its proof follows version 13 of the paper.
+`Thirteen.paperGroup_theorem_as_in_text` in `PaperWeigh.lean` uses this file.  `Thirteen.paperGroup_theorem` does
+not: its proof follows version 13 of the paper.
 -/
 
 namespace GroupApproximation.TwoTapes.Hotel

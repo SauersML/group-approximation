@@ -6410,6 +6410,7 @@ import GroupApproximation.TwoTapes.Hotel.Fill
 import GroupApproximation.TwoTapes.Hotel.FillClose
 import GroupApproximation.TwoTapes.Hotel.Forget
 import GroupApproximation.TwoTapes.Hotel.Hidden
+import GroupApproximation.TwoTapes.Hotel.LatePatterns
 import GroupApproximation.TwoTapes.Hotel.LateRooms
 import GroupApproximation.TwoTapes.Hotel.Mixtures
 import GroupApproximation.TwoTapes.Hotel.Notice
@@ -6418,6 +6419,7 @@ import GroupApproximation.TwoTapes.Hotel.OpNorm
 import GroupApproximation.TwoTapes.Hotel.Painting
 import GroupApproximation.TwoTapes.Hotel.PaperCount
 import GroupApproximation.TwoTapes.Hotel.PaperGroup
+import GroupApproximation.TwoTapes.Hotel.PaperWeigh
 import GroupApproximation.TwoTapes.Hotel.Paths
 import GroupApproximation.TwoTapes.Hotel.Patterns
 import GroupApproximation.TwoTapes.Hotel.QuietSpaces
@@ -6428,6 +6430,7 @@ import GroupApproximation.TwoTapes.Hotel.Unbeaten
 import GroupApproximation.TwoTapes.Hotel.Usual
 import GroupApproximation.TwoTapes.Hotel.View
 import GroupApproximation.TwoTapes.Hotel.WarmUp
+import GroupApproximation.TwoTapes.Hotel.Weighing
 import GroupApproximation.TwoTapes.Hotel.Winner
 import GroupApproximation.TwoTapes.Hotel.Words
 import GroupApproximation.TwoTapes.Ideal

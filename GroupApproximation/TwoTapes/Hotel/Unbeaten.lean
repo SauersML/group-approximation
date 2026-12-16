@@ -21,7 +21,8 @@ This is the lemma "An unbeaten list" of the paper `notes/short-proof/lamps.tex` 
 As elsewhere in the Lean proof, a list up to rotation is given by its covariance `cov X`; mixtures of lists are convex
 combinations of covariances.  `exists_quiet_winner` in `Winner.lean` is the same statement with an older proof.
 
-The main theorem in Lean does not use this file yet; its proof follows version 13 of the paper.
+`Thirteen.paperGroup_theorem_as_in_text` in `PaperWeigh.lean` uses this file.  `Thirteen.paperGroup_theorem` does
+not: its proof follows version 13 of the paper.
 -/
 
 open Matrix Filter Topology

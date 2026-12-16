@@ -20,7 +20,8 @@ win against `q`: they gain nothing against each other (`sum_gain_mul`), so the s
 
 `exists_unbeaten` in `Winner.lean` is the same idea for a compact convex set in place of finitely many choices.
 
-The main theorem in Lean does not use this file yet; its proof follows version 13 of the paper.
+`Thirteen.paperGroup_theorem_as_in_text` in `PaperWeigh.lean` uses this file.  `Thirteen.paperGroup_theorem` does
+not: its proof follows version 13 of the paper.
 -/
 
 namespace GroupApproximation.TwoTapes.Hotel
