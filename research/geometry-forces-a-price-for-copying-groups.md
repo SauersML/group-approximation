@@ -35,11 +35,13 @@ The bounds hold for every finite generating set, without a constant. They compar
 
 **Examples.**
 - *Thompson's group `V`.* Let `A` be the group of elements supported in a cylinder `R` that is not everything. `V` acts properly on an infinite-dimensional CAT(0) cube complex (Farley), so `p(N) >= N`; a linear upper bound is easy. As `A` contains two commuting conjugates of itself, its elements have drift 0 in every action of `V` on a CAT(0) space of finite telescopic dimension.
-- *Brin's group `2V`.* For the elements supported in the brick `R` of all pairs `(0x,y)`, `p(2^k) <= C k` for `k >= 1` (`cheap-symmetric-copies-kill-matrix-models-proof`, Section 5). So every element of `2V` that is supported in `R`, or in the image of `R` under an element of `2V`, has drift 0 in every isometric action of `2V` on a CAT(0) space, and bounded orbits in every action on a CAT(0) cube complex, of any dimension.
+- *Brin's group `2V`.* For the elements supported in the brick `R` of all pairs `(0x,y)`, `p(2^k) <= C k` for `k >= 1` (`cheap-symmetric-copies-kill-matrix-models-proof`, Section 5). So every element of `2V` that is supported in `R`, or in the image of `R` under an element of `2V`, has drift 0 in every isometric action of `2V` on a CAT(0) space, and bounded orbits in every action on a CAT(0) cube complex, of any dimension. For Hilbert spaces, and hence for cube complexes, more is proposed in `two-tapes-uc-fixed`: all of `2V` has a fixed point in every affine isometric action on a uniformly convex Banach space.
 
 **The exponents are right.** `V` shows it for 1. The others follow from the page `every-rational-copying-exponent-in-0-1-occurs`, whose proof uses only the definition and Section 0 of the proof of this page. For 2. it gives a perfect group with an element of drift 1 in a Hilbert space for which `p(N)` lies between `sqrt(N)` and `c sqrt(N)`. For 4. it has examples with every rational `q >= 2`.
 
 **Finite abelianization is needed.** Let `A` be `Z x B` in `Z x 2V`, where `B` is the group of the last example. On the factor `Z` the correction `T(z) = (1-N) z` undoes all copies but one, so `p(N)` is at most a constant times `log N` for `N >= 2`. But `Z x 2V` acts on the line, and the generator of `Z` has drift 1.
+
+**The same inequality for finite models.** For Hilbert spaces and `L^q` the bound follows from an inequality for displacements that also contains the smoothing step for finite matrix models: `one-inequality-behind-both-copying-borders`.
 
 **Who can use this.** Anyone who asks which groups act on cube complexes, Hilbert spaces or symmetric spaces with moving elements: exhibiting one short product of commuting copies answers the question for the copied group. In the other direction, an action with drift bounds how fast parallel copies can be made.
 
