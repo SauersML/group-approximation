@@ -6201,6 +6201,13 @@ import GroupApproximation.PerfectOrGuessing.Guess
 import GroupApproximation.PerfectOrGuessing.Main
 import GroupApproximation.PerfectOrGuessing.Quality
 import GroupApproximation.PerfectOrGuessing.Separate
+import GroupApproximation.TuckerDrob.Columns
+import GroupApproximation.TuckerDrob.FiniteEntropy
+import GroupApproximation.TuckerDrob.Grid
+import GroupApproximation.TuckerDrob.Main
+import GroupApproximation.TuckerDrob.ShiftEntropy
+import GroupApproximation.TuckerDrob.Statement
+import GroupApproximation.TuckerDrob.Windows
 import GroupApproximation.TwoTapes.Active
 import GroupApproximation.TwoTapes.Bridge
 import GroupApproximation.TwoTapes.Cells
