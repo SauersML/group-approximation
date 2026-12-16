@@ -5,6 +5,8 @@
 `2a46461c0e3230c6085acb9ea56c1c47e4e8a6cb` on 16 December 2026 under Lean 4.37.0 with Mathlib 4.37.0, without errors.
 `sorry` stands only in the Challenge file, the proofs use only the three standard axioms of Lean, and Lean's kernel
 accepted all proofs of this package a second time (Mathlib was not checked again). Later commits change only this file and `formalization.yaml`.
+The build was made when the package had a branch of its own. It has been moved into this folder since, and no Lean file was
+changed.
 
 **Who made it.** AI agents, directed by Sauers, found the argument and wrote the Lean proof and all text. No human expert
 has reviewed it.
