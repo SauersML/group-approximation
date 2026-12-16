@@ -60,6 +60,5 @@ group*, version 1.2.1, Section 7, list it as open for OpenAI's group.
   Betti number is needed.
 - **Still open.** An injective homomorphism of such a double into the unitary group of
   an ultraproduct of algebras `M_k(L(Gamma_n))`, or of one `M_k(L(Gamma_1 x Gamma_2))`,
-  with hyperbolic groups, would prove this claim. Neither is excluded. The next
-  step is to decide whether commutants of Kazhdan groups are internal in
-  ultraproducts of the algebras `M_k(L(Gamma_n))`.
+  with hyperbolic groups, would prove this claim. Neither is excluded.
+  The question is open; no next step is recorded.
