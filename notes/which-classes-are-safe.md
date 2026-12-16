@@ -24,9 +24,9 @@ Links go to pages of this repository, which name the original authors, or to arX
 
 | Class | sofic | hyperlinear | MF | Why |
 |---|---|---|---|---|
-| Amenable; so also nilpotent, solvable, elementary amenable, locally finite | all | all | all | Sofic: [Elek and Szabó](../research/elek-szabo-sofic-permanence.md). MF: [Tikuisis, White and Winter](../research/amenable-implies-operator-mf.md) |
+| Amenable; so also nilpotent, solvable, elementary amenable, locally finite ([why](small-edges.md)) | all | all | all | Sofic: [Elek and Szabó](../research/elek-szabo-sofic-permanence.md). MF: [Tikuisis, White and Winter](../research/amenable-implies-operator-mf.md) |
 | Residually finite, locally residually finite, LEF | all | all | all | [Finite quotients of finite pieces](../research/lef-implies-operator-mf.md) |
-| Linear over a field | all | all | all | [Malcev](../research/finitely-generated-linear-groups-are-residually-finite.md): finitely generated ones are residually finite |
+| Linear over a field | all | all | all | [Malcev](../research/finitely-generated-linear-groups-are-residually-finite.md): finitely generated ones are residually finite ([proof](shadow-mod-p.md)) |
 | Residually nilpotent | all | all | all | [They are LEF](../research/residually-nilpotent-implies-lef.md) |
 | Free-by-cyclic, the free kernel of any rank | all | all | all | Finitely generated ones are conjugacy separable, so residually finite: Dahmani, Hughes, Kudlinska and Touikan, [arXiv:2509.22346](https://arxiv.org/abs/2509.22346), preprint. For sofic, Elek and Szabó is enough |
 | Fundamental groups of 3-manifolds | all | all | all | Compact ones are residually finite (Hempel, Thurston, Perelman), the rest locally so by Scott's core theorem: survey of Aschenbrenner, Friedl and Wilton, [arXiv:1205.0202](https://arxiv.org/abs/1205.0202), items C.4 and C.25 |
