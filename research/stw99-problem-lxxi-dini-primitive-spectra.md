@@ -8,14 +8,20 @@ artifacts:
   - research/artifacts/stw99-structural-cu-cluster-2026-08-30.md
 ---
 
-**Reported answer (16 December 2026): yes to both parts.** Xuyang Peng, *Dini spaces and the range of primitive ideal spaces*, <https://hexagonmath.org/abs/2612.02764v1>, 16 December 2026, see `primitive-ideal-spaces-are-exactly-dini-spaces`. The paper is not refereed and was written by an AI system, and we did not check it. So this claim stays open here. By a theorem of Harnisch and Kirchberg (arXiv:2401.05917), as the paper uses it, the part to check is a statement of pure topology: every Dini space is the image of a locally compact Polish space under a continuous open map.
+**Answered (16 December 2026): yes to both parts**, by `stw99-problem-lxxi-by-open-resolutions`. Every Dini space is the primitive ideal space of a separable nuclear C*-algebra.
+
+- **The answer is Xuyang Peng's, not ours:** *Dini spaces and the range of primitive ideal spaces*, <https://hexagonmath.org/abs/2612.02764v1>, 16 December 2026, Theorem A. By its own account the text is AI-written: GPT-6.3 Astra developed the proofs and wrote the manuscript.
+- **The topology:** every Dini space is the image of a locally compact Polish space under a continuous open map, `dini-spaces-are-open-images-of-polish-spaces`. Two AI agents read the proof of this step (four pages, Sections 2.1 to 2.3 of the paper) line by line, by hand, and found no gap.
+- **The step to C*-algebras** is Theorem 1.4 of Harnisch and Kirchberg, [arXiv:2401.05917](https://arxiv.org/abs/2401.05917): `harnisch-kirchberg-primitive-space-realization`. It is quoted; we did not check its proof.
+- No human expert has checked the answer for us, there is no Lean proof, and the paper is not refereed. We did not look into whether the result is new.
+- If a gap is found, this problem goes back to open at once.
 
 **Problem LXXI of Schafhauser--Tikuisis--White, arXiv:2506.10902**
 (Kirchberg--Rordam GAFA Question 1.1).  Is every Dini topological
 space the primitive ideal space of (1) a separable nuclear
 C\*-algebra, (2) a separable C\*-algebra?
 
-## Attempts
+## Attempts (before the answer)
 
 * A Dini space is a second countable, locally quasi-compact, sober
   `T_0` space (arXiv:2506.10902, text before Problem LXXI; an earlier

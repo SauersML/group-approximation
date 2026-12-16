@@ -2,37 +2,39 @@
 rg: 2
 id: primitive-ideal-spaces-are-exactly-dini-spaces
 kind: claim
-title: "Reported: the primitive ideal spaces of separable C*-algebras are exactly the second countable, locally quasi-compact, sober T0 spaces, and separable nuclear algebras already give all of them (Peng)"
+title: "The primitive ideal spaces of separable C*-algebras are exactly the second countable, locally quasi-compact, sober T0 spaces, and separable nuclear algebras already give all of them (Peng, with a theorem of Harnisch and Kirchberg)"
 distinct_from:
-  stw99-problem-lxxi-dini-primitive-spectra: that is the open problem in the words of Schafhauser, Tikuisis and White; this is a reported paper that answers it and says more.
+  stw99-problem-lxxi-dini-primitive-spectra: that is the problem in the words of Schafhauser, Tikuisis and White, which asks only whether these spaces occur; this adds the known converse and says what else the paper reports.
 ---
-**In plain words.** The primitive ideals of a C*-algebra form a topological space, and its open sets are the closed two-sided ideals of the algebra. For a separable algebra this space has some well-known properties. The question is whether every space with these properties occurs. The paper says yes.
+**In plain words.** The primitive ideals of a C*-algebra form a topological space, and its open sets are the closed two-sided ideals of the algebra. For a separable algebra this space has some well-known properties. The question was whether every space with these properties occurs. The answer is yes.
 
-**Source.** Contributed by Xuyang Peng: *Dini spaces and the range of primitive ideal spaces*, <https://hexagonmath.org/abs/2612.02764v1>, 16 December 2026.
+**Source.** Contributed by Xuyang Peng: *Dini spaces and the range of primitive ideal spaces*, <https://hexagonmath.org/abs/2612.02764v1>, 16 December 2026, Theorem A. By the source, GPT-6.3 Astra developed the proofs and wrote the manuscript. Hexagon marks the text "Primarily AI-generated text. Human understanding: no parts".
 
-**Status.** Reported, not established here, so Cairn shows this claim as open. Not refereed, no Lean. Hexagon marks the text "Primarily AI-generated text. Human understanding: no parts". The source says that GPT-6.3 Astra developed the proofs and wrote the manuscript.
-
-**What we checked** (16 December 2026). We read the abstract, the introduction with Theorems A to D, and the statement of the problem in arXiv:2506.10902. We did not check the proof.
+**How far it is checked.** The statement below follows by `primitive-ideal-spaces-are-exactly-dini-spaces-proof`. It rests on `dini-spaces-are-open-images-of-polish-spaces`, whose proof two AI agents read line by line and found correct, and no human expert has read for us, and on `harnisch-kirchberg-primitive-space-realization`, which is quoted. The converse, that separable algebras have Dini spaces, was known; it is quoted from Harnisch and Kirchberg (page 2), and only its last step, sobriety, is written out. No Lean, no referee.
 
 ## Statement
 
 A space is *Dini* if it is second countable, locally quasi-compact, sober and `T_0`. Locally quasi-compact means that every point has a base of neighbourhoods with the finite-subcover property. Sober means that every nonempty closed set that is not a union of two smaller closed sets is the closure of exactly one point.
 
-**Theorem A.** For a `T_0` space `X` the following are equivalent:
+For a `T_0` space `X` the following are equivalent:
 
 1. `X` is Dini;
-2. there is a continuous open map from a locally compact Polish space of covering dimension at most one onto `X`;
-3. `X` is homeomorphic to the primitive ideal space of a separable nuclear C*-algebra;
-4. `X` is homeomorphic to the primitive ideal space of a separable C*-algebra.
+2. `X` is homeomorphic to the primitive ideal space of a separable nuclear C*-algebra;
+3. `X` is homeomorphic to the primitive ideal space of a separable C*-algebra.
+
+By the source this answers Question 1.1 of Kirchberg and Rørdam (arXiv:math/0312286), two questions of Kirchberg (J. Operator Theory 55 (2006)), and both parts of Problem LXXI of Schafhauser, Tikuisis and White (arXiv:2506.10902).
+
+## Also in the paper, reported only
+
+The route above does not cover these. Apart from the bound on the dimension below, we did not check them.
+
+**From the rest of Theorem A.** A `T_0` space is Dini if and only if it is the image of a locally compact Polish space of covering dimension at most one under a continuous open map. Without the bound on the dimension, one direction is `dini-spaces-are-open-images-of-polish-spaces`. The bound rests on a quoted theorem on the dimension of products; one of the two agents read this step. For the open map alone, dimension zero suffices exactly when `X` has a base of compact open sets.
 
 **Theorem C.** Let `A` be separable and `B` any C*-algebra. A map `Φ` from the closed ideals of `A` to those of `B` has the form "`I` goes to the ideal generated by `φ(I)`", for a completely positive contraction `φ`, if and only if `Φ` preserves arbitrary joins and every `Φ(I)` is generated as an ideal by one positive element.
 
 Theorem B embeds a separable continuous algebra over a Dini space `X` in a separable algebra whose ideals are exactly the open sets of `X`, by a `KK(X)`-equivalence. Theorem D treats prime ideals of algebras of density at most `ℵ_1`.
 
-By the source, Theorem A answers Question 1.1 of Kirchberg and Rørdam (arXiv:math/0312286), two questions of Kirchberg (J. Operator Theory 55 (2006)), and both parts of Problem LXXI of Schafhauser, Tikuisis and White (arXiv:2506.10902).
-
 ## What it gives us
 
-- A reported answer, yes to both parts, for our root `stw99-problem-lxxi-dini-primitive-spectra`.
-- **What somebody would have to check.** By a theorem of Harnisch and Kirchberg (arXiv:2401.05917), as the source uses it, a continuous open map as in 2 already gives the nuclear algebra in 3. That separable algebras have Dini spaces was known. So for Problem LXXI the new part is one statement of pure topology, that 1 implies 2. Its proof is Section 2 of the paper, pages 4 to 7. It can be read, or formalized, without any C*-algebras.
-- If it holds, every ideal lattice of a separable C*-algebra is also the ideal lattice of a separable nuclear one: the ideals are the open sets of the primitive ideal space, and by 4 and 3 a nuclear algebra has the same space.
+- An answer to our root `stw99-problem-lxxi-dini-primitive-spectra`.
+- Every ideal lattice of a separable C*-algebra is also the ideal lattice of a separable nuclear one: the ideals are the open sets of the primitive ideal space, and by 3 and 2 a nuclear algebra has the same space.
