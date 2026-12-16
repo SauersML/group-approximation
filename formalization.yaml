@@ -23,8 +23,8 @@ project:
     conjugates there are large almost invariant finite sets. The analogous theorem for sofic entropy
     and sofic groups is Meyerovitch's; Weiss had pointed out the case of amenable groups. The formal
     proof uses Mathlib and Lean's
-    three standard axioms only. The text of this submission, this abstract included, was written by
-    Claude (Anthropic).
+    three standard axioms only. AI agents, directed by Sauers, found the argument and wrote the Lean
+    proof and all text, this abstract included. No human expert has reviewed this work.
   # People only. Never list an AI model, agent or tool in these two fields.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
@@ -39,20 +39,20 @@ sources:
     type: original-proof
     relationship: other
     contributors:
-      - name: Claude (Anthropic)
+      - name: AI agents
         role: >-
-          AI system that found the argument, wrote the Lean proof, the metadata and all text, under
-          the author's direction
+          found the argument, wrote the Lean proof, the metadata and all text, under the author's
+          direction
     note: >-
       The written proofs are in the public repository SauersML/group-approximation, folder research:
       positive-naive-entropy-forces-finite-stabilizers-proof.md (commit b8af448cb, 16 December 2026,
       09:32 UTC) and the shorter positive-naive-entropy-finite-stabilizers-one-doubling.md (commit
       d9a90548b, 16 December 2026, 10:02 UTC), which the Lean proof follows. The Lean proof for Lean
       4.32.0 is in the same repository, folder GroupApproximation/NaiveEntropy (commit 59ef215f2, 16
-      December 2026, 11:38 UTC). On 16 December 2026 we looked at the titles of the 45 papers that
+      December 2026, 11:38 UTC). On 16 December 2026 AI agents looked at the titles of the 45 papers that
       Semantic Scholar lists as citing arXiv:1704.06349, at the arXiv papers with "naive entropy" in
       the abstract, at the text of arXiv:1603.02621, 1503.06360, 1901.02657 and 2410.12528 for
-      "stabilizer", and made eight web searches. A second AI agent looked at the titles of the papers
+      "stabilizer", and made eight web searches. Another AI agent looked at the titles of the papers
       citing arXiv:1504.08137 and 1603.02621, searched the text of 18 papers for "naive" and
       "stabilizer", and made four more web searches. On Zenodo no mathematical record has "naive entropy"
       in its title or description, and the public list of results at nilradical.ai does not contain the
@@ -97,6 +97,28 @@ sources:
       The naive entropy is 0 if infinitely many elements of the group act trivially. Not used in the
       proof.
 
+  - title: Naive entropy of dynamical systems
+    authors: [Peter Burton]
+    year: 2016
+    type: paper
+    id: https://arxiv.org/abs/1503.06360
+    location: "arXiv version 3 (February 2016)"
+    relationship: background
+    note: >-
+      Studies naive entropy for measurable and for topological actions of any countable group. Bowen
+      credits topological naive entropy to this work (page 40 of arXiv:1704.06349v3). Not used in the
+      proof.
+
+  - title: Groups covered by permutable subsets
+    authors: [Bernhard H. Neumann]
+    year: 1954
+    type: paper
+    location: "J. London Math. Soc. 29 (1954), Lemma 4.1"
+    relationship: background
+    note: >-
+      A group is not a finite union of cosets of subgroups of infinite index. Used in step 4 of the
+      proof, from Mathlib, which contains its proof and this reference. The paper was not opened.
+
 related_formalizations: []
 
 status:
@@ -123,13 +145,11 @@ status:
 automation:
   methods:
     - method: agent
-      models: [Claude (Anthropic)]
-      framework: Claude Code
-      tool_setup: >-
-        Claude Code agents working in a shared repository; Lean was compiled on GitHub Actions
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
   notes: >-
-    The author directed the work. Claude found the argument and wrote the Lean development, the
-    metadata and all text.
+    AI agents found the argument and wrote the Lean development, the metadata and all text. The author
+    directed the work. The AI systems used are not named here.
 
 fidelity:
   divergences: >-
@@ -159,5 +179,9 @@ alignment:
         answers it for topological naive entropy with no, by a trivial example.
 
 acknowledgements: >-
-  Built on Lean 4 and Mathlib. The question and both definitions of naive entropy are taken from
-  L. Bowen's article. The proof uses B. H. Neumann's theorem on coset covers, which is in Mathlib.
+  The question is Lewis Bowen's, and both definitions of naive entropy are taken from Bowen's article;
+  topological naive entropy is due to Peter Burton. The theorem is modelled on Tom Meyerovitch's
+  theorem for sofic entropy, whose idea of repeating labels is used here; Benjamin Weiss had pointed
+  out the case of amenable groups. The proof uses B. H. Neumann's theorem on coset covers, which is in
+  Mathlib. Built on Lean 4 and Mathlib, with the work of all their contributors. Nobody named here has
+  seen or approved this package.

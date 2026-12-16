@@ -14,7 +14,7 @@ Each definition of the shared block is tried on objects where the answer is know
 number is positive, and on one where it fails or the number is `0`. Nothing here is part of the compared statement.
 
 The examples are the shift of the integers on the sequences `ℤ → Bool`, with the measure of independent fair coins
-(`fair`) and with the measure of one constant sequence (`Measure.dirac still`).
+(`fair`) and with the measure of one constant sequence (`Measure.dirac tails`).
 -/
 
 set_option autoImplicit false
@@ -52,7 +52,7 @@ example : ¬IsMeasurablePartition fun _ : Bool => (Set.univ : Set Coins) := fun 
 example {X : Type} [MeasurableSpace X] (μ : Measure X) [IsProbabilityMeasure μ] :
     shannonEntropy μ (fun _ : Unit => (Set.univ : Set X)) = 0 := by
   rw [shannonEntropy]
-  refine ENNReal.tsum_eq_zero.2 fun _ => ?_
+  refine tsum_eq_zero_iff.2 fun _ => ?_
   show ENNReal.ofReal (-(μ.real Set.univ * Real.log (μ.real Set.univ))) = 0
   rw [probReal_univ, Real.log_one, mul_zero, neg_zero, ENNReal.ofReal_zero]
 
@@ -68,17 +68,30 @@ example : 0 < shannonEntropy fair (refinement tossPartition ({1} : Finset Z)) :=
 example : 0 < naiveEntropy Z fair :=
   lt_of_lt_of_le (ENNReal.ofReal_pos.2 (Real.log_pos one_lt_two)) log_two_le_naiveEntropy
 
-instance : PolishSpace Seqs := inferInstanceAs (PolishSpace (Z → Bool))
+/-- The constant sequence `false`, as a sequence of coin tosses. -/
+def tails : Coins := fun _ => false
 
-instance : MeasurableConstSMul Z Seqs where
-  measurable_const_smul g := (ContinuousConstSMul.continuous_const_smul g).measurable
+theorem smul_tails (g : Z) : g • tails = tails := rfl
+
+instance : SMulInvariantMeasure Z Coins (Measure.dirac tails) where
+  measure_preimage_smul g s hs := by
+    have hm : MeasurableSet ((fun F : Coins => g • F) ⁻¹' s) := measurable_shift g hs
+    by_cases h : tails ∈ s
+    · have h' : tails ∈ (fun F : Coins => g • F) ⁻¹' s := h
+      rw [Measure.dirac_apply_of_mem h, Measure.dirac_apply_of_mem h']
+    · have h' : tails ∉ (fun F : Coins => g • F) ⁻¹' s := h
+      rw [Measure.dirac_apply' _ hs, Measure.dirac_apply' _ hm, Set.indicator_of_notMem h,
+        Set.indicator_of_notMem h']
 
 /-- It is `0` for the same shift with the measure of the constant sequence `false`. -/
-example : naiveEntropy Z (Measure.dirac still) = 0 := by
-  refine naiveEntropy_eq_zero _ ?_
-  rw [ae_dirac_eq, eventually_pure]
-  intro h
-  exact Set.infinite_univ (α := Z) (h.subset fun g _ => MulAction.mem_stabilizer_iff.2 (smul_still g))
+example : naiveEntropy Z (Measure.dirac tails) = 0 := by
+  have hm : MeasurableSet {F : Coins | (MulAction.stabilizer Z F : Set Z).Finite} := measurableSet_finite_stabilizer
+  have h : tails ∉ {F : Coins | (MulAction.stabilizer Z F : Set Z).Finite} := fun h => by
+    have h1 : (MulAction.stabilizer Z tails : Set Z).Finite := h
+    exact Set.infinite_univ (α := Z) (h1.subset fun g _ => MulAction.mem_stabilizer_iff.2 (smul_tails g))
+  have h2 : Measure.dirac tails {F : Coins | (MulAction.stabilizer Z F : Set Z).Finite} = 0 := by
+    rw [Measure.dirac_apply' _ hm, Set.indicator_of_notMem h]
+  exact naiveEntropy_eq_zero _ (measure_eq_zero_iff_ae_notMem.1 h2)
 
 /-! ### Covers and topological naive entropy -/
 
