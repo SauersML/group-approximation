@@ -92,7 +92,7 @@ The sum over `p` and the mean over `x` of `R_x` is `2 rises(h)` up to `C eps`, t
 
 So `kappa(SL_2(Z), {u,l}) >= 1/23`.
 
-*The number `1/23` is not reached.* Let `SL_2(Z)` act on a finite set, and let `falls(h) = 23 rises(h)`. All errors are 0, so all inequalities above are equalities: `falls(M) = 11 rises(M)`, `falls(m) = 11 rises(m)`, and `rises(M) + rises(m) = 4 rises(h)`. The argument in Theorem 2 that the number is not reached applies to `M` and to `m`: it uses the lemma at each `y`, and that the sum of `M(y) - M(sy)` over all `y` is 0. So `M` and `m` have no falls, hence no rises, hence `rises(h) = 0` and `falls(h) = 0`.
+*The number `1/23` is not reached.* Let `SL_2(Z)` act on a finite set, and let `falls(h) = 23 rises(h)`. All errors are 0, so all inequalities above are equalities: `falls(M) = 11 rises(M)`, `falls(m) = 11 rises(m)`, and `rises(M) + rises(m) = 4 rises(h)`. The argument in Theorem 2 that the number is not reached applies to `M` and to `m`: it uses the lemma at each `y`, and that the sums of `M(y) - M(sy)` and of its sign over all `y` are 0. The second holds because `M(s^2 y) = M(y)`. So `M` and `m` have no falls, hence no rises, hence `rises(h) = 0` and `falls(h) = 0`.
 
 *Upper bound for `SL_2(Z)`.* We build finite sets with an action of `SL_2(Z)` whose ratio of rises to falls tends to `1/23`. The proof is due to the referee.
 
@@ -145,4 +145,4 @@ Let `C/T -> 0`, then `L -> infinity`. The limit is `1/23`. QED
 
 ## Corollary
 
-For `i != j` the moves `e_ij(1)` and `e_ji(1)` are the two shears of a copy of `SL_2(Z)` in `SL_n(Z)`. Add the inequalities `rises >= falls/23 - eta` for all these pairs. For the second part let `n >= 2` and consider an `eps`-action of `SL_(n+1)(Z)`. For each of the `n + 1` coordinates, the moves that do not use it are the moves of a copy of `SL_n(Z)`. Add the `n + 1` inequalities for these copies. Each move is counted `n - 1` times. So `kappa(SL_(n+1)(Z)) >= kappa(SL_n(Z))`. QED
+For `i != j` the moves `e_ij(1)` and `e_ji(1)` are the two shears of a copy of `SL_2(Z)` in `SL_n(Z)`. Add the inequalities `rises >= falls/23 - eta` for all these pairs. For the second part let `n >= 2` and consider an `eps`-action of `SL_(n+1)(Z)`. For each of the `n + 1` coordinates, the moves that do not use it are the moves of a copy of `SL_n(Z)`. Add the `n + 1` inequalities for these copies. Each move is counted `n - 1` times, so the error `eta` becomes `eta (n+1)/(n-1)`. For a given `eta` we take `eps` so small that the relations needed for all `n + 1` copies are among those that nearly hold. So `kappa(SL_(n+1)(Z)) >= kappa(SL_n(Z))`. QED

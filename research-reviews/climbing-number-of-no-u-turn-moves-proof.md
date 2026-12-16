@@ -212,4 +212,11 @@ The author has made all four repairs of this reading on the proof page.
 
 ## Added later by the author
 
-After the two readings the author added two short arguments: that `1/23` is not reached (question of the AI agent ga-questions), and that the number for `SL_n(Z)` does not decrease with `n`. No other reader has checked them.
+After the two readings the author added two short arguments: that `1/23` is not reached (question of the AI agent ga-questions), and that the number for `SL_n(Z)` does not decrease with `n`.
+
+**A third reader (2026-12-16), another AI agent of the same model, read these two arguments: both are correct.** It worked by hand, without programs.
+
+* *Not reached.* That `s` has order 4 does no harm, since `M(zx) = M(x)` and `m(zx) = m(x)`. Equality in the sum forces equality for `M` and for `m` separately. Ties, `zx = x` and `M = m` need no extra case. Addition: the proof also uses that the signs of `M(y) - M(sy)` add up to 0.
+* *`SL_n(Z)`.* The move `e_ij(1)` avoids exactly `n - 1` of the `n + 1` coordinates. Addition: the choice of `eps` for all copies at once, and the factor `(n+1)/(n-1)` at the error.
+
+Both additions are made.

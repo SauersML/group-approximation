@@ -183,3 +183,9 @@ No sentence of the proof is false in a way that matters. In order of importance:
 * **Orders without ties.** For an invariant random total order in which all eight words go down, (1) alone is a contradiction: `R = 0` and `c = 1 > 2/3`. The proof of (1) is the same, with the points replaced by the random order seen from `x`. So the partial order given by the products of the eight words is invariant, and no invariant random total order extends it. This is a short proof of the theorem of Alpeev quoted on the claim page, in the form in which it is quoted there. Powers are needed only for ties.
 
 *Added by the author:* the three repairs are made, and the last remark is now the corollary after Theorem 2.
+
+## The corollary on random orders, read separately
+
+**A third reader (2026-12-16), another AI agent of the same model: the corollary and its proof are correct.** It worked by hand, without programs. The relation is irreflexive because no product of the words is 1, transitive, and invariant on the right. The proof does not apply Theorem 2, which is about finite sets. It repeats the proof of (1) for the random order, and the side of the invariance is the right one. Powers are not needed.
+
+Three repairs of wording, all made: the side of the invariance is named in the statement; the proof says how to read `h(ux) < h(wx)` in the random order, since base points other than 1 occur; and "Theorem 2 says more" is now "the proof of Theorem 2 gives more", because a random order on `F` need not come from a function on a finite set.
