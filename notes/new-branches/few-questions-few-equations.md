@@ -39,7 +39,7 @@ In infinite dimension all 232 equations hold together. In finite dimension they 
 |---|---|---|
 | equations in a list that matrices solve and numbers do not | exactly 5 (Mermin's pentagram; the square has 6) | `lcs-with-at-most-five-equations-has-no-ru-gap` |
 | equations in a list that infinity solves and matrices do not, not even nearly | at least 6, at most **225** (seven of the 232 are superfluous; we keep them for symmetry) | `linear-system-of-232-equations-separates-quantum-models` |
-| different questions to the two players in a game that infinity always wins and matrices do not, not even nearly | with 2 for one player: impossible. With **3 and 4**: possible. With 3 and 3: open | `three-by-four-questions-capture-synchronous-games` |
+| different questions to the two players in a game that infinity always wins and matrices do not, not even nearly | with 2 for one player: impossible. With **3 and 4**: possible. With 3 and 3: impossible if the rules are linear modulo 2, otherwise open | `three-by-four-questions-capture-synchronous-games`, `three-by-three-linear-games-need-only-two-qubits` |
 
 There is a price to pay. The list of 232 equations gives a game with 232 and 191 questions and at most 8 answers. The game with 3 and 4 questions made from it has about 17 million possible answers to each question (17,627,358 at most), except for one question with four answers.
 
@@ -65,7 +65,7 @@ But the players could cheat: they could agree on one place for each dial, and th
 ## Open problems
 
 1. **A list with fewer than 100 equations.** We made no serious effort to save equations. About 140 seems possible with the same idea.
-2. **Three questions for each player.** The magic square is such a game, and it needs only 4 x 4 matrices. Is there a `3 x 3` game that needs infinity?
+2. **Three questions for each player.** The magic square is such a game, and it needs only 4 x 4 matrices. Is there a `3 x 3` game that needs infinity? If the rules are linear equations modulo 2, there is none: each such game that can be won at all is won with fixed answers or with the 4 x 4 matrices of the magic square, however long the answers are. So one has to look among rules that are not linear.
 3. **A number for the margin** of the list of 232 equations. The proof for `2V` is by contradiction and gives none.
 4. **A short list with a margin that one can see,** say 1000 equations and 1/1000.
 5. **Can six equations need infinity?** The lower bound comes from a complete list of the systems with at most five equations.

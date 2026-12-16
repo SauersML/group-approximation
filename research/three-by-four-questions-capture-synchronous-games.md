@@ -33,7 +33,7 @@ If `𝒮` has `m` variables and `n` contexts, all with exactly two variables, le
 4. *(Size.)* For each `h` there is a game of this shape that has perfect finite-dimensional strategies, and in each of them both local dimensions are at least `64^h`.
 5. *(Two questions are not enough.)* If one player has only two questions, a perfect commuting-operator strategy implies a perfect classical strategy.
 
-So for perfect play only **three questions for each player** remain open: `3 x 3` is the shape of the magic square, and we do not know whether it separates the models.
+So for perfect play only **three questions for each player** remain open: `3 x 3` is the shape of the magic square, and we do not know whether it separates the models. If the rules are linear equations modulo 2, it does not: then two pairs of qubits are enough whenever the game can be won at all (`three-by-three-linear-games-need-only-two-qubits`).
 
 DERIVATION
 three-by-four-questions-capture-proof
@@ -54,4 +54,4 @@ We searched this repository, the web and arXiv on 16 December 2026 for the numbe
 
 *Three questions for each player.* The game below consists of a `3 x 3` array, which forces that certain large registers are either classical or fully quantum, and of one more question for Bob, which excludes "classical" by one sign. With the operators of the proof this sign cannot be moved into
 Bob's other questions: the operator `A` moves the registers `K` and `L`, so it does not commute with `Z_K` and `Z_L`, which `C3` needs. The other idea was the magic square played `k` times with the same question. There all `k` copies may use the same two pairs of qubits, so nothing forces a large register, and small registers only see a small part of `𝒮`, which can be
-solved. What would revive it: a `3 x 3` square with a perfect strategy whose dimension is forced to be large. We know no such square, and no proof that there is none.
+solved. What would revive it: a `3 x 3` square with a perfect strategy whose dimension is forced to be large. We know no such square, and no proof that there is none. *Later the same day:* with linear rules there is none, and none with an empty cell (`three-by-three-linear-games-need-only-two-qubits`; what we tried for other rules is written there).
