@@ -127,17 +127,17 @@ theorem eventually_ev_seg (γ : C(I, X)) (t₀ : I) {i : ι} (h : γ t₀ ∈ A.
     rwa [Real.dist_eq] at ht
   have hs : ∀ s, seg γ t₀ t s ∈ A.U i := by
     intro s
-    have e : ((Icc.convexComb t₀ t s : I) : ℝ) - (t₀ : ℝ) = (s : ℝ) * ((t : ℝ) - (t₀ : ℝ)) := by
-      rw [Icc.coe_convexComb]
+    have e : ((Set.Icc.convexComb t₀ t s : I) : ℝ) - (t₀ : ℝ) = (s : ℝ) * ((t : ℝ) - (t₀ : ℝ)) := by
+      rw [Set.Icc.coe_convexComb]
       ring
-    have hb : Icc.convexComb t₀ t s ∈ Metric.ball t₀ ε := by
-      change dist ((Icc.convexComb t₀ t s : I) : ℝ) (t₀ : ℝ) < ε
+    have hb : Set.Icc.convexComb t₀ t s ∈ Metric.ball t₀ ε := by
+      change dist ((Set.Icc.convexComb t₀ t s : I) : ℝ) (t₀ : ℝ) < ε
       rw [Real.dist_eq, e, abs_mul, abs_of_nonneg s.2.1]
       exact lt_of_le_of_lt (mul_le_of_le_one_left (abs_nonneg _) s.2.2) ht'
     exact hball hb
   change A.transport.ev (seg γ 0 t) = _
   rw [← A.transport.ev_seg_mul γ 0 t₀ t, A.ev_transport hs, seg_apply, seg_apply,
-    Icc.convexComb_zero, Icc.convexComb_one, mul_assoc]
+    Set.Icc.convexComb_zero, Set.Icc.convexComb_one, mul_assoc]
 
 /-! ## Potentials -/
 

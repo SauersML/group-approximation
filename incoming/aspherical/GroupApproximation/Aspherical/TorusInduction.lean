@@ -210,7 +210,10 @@ theorem hol_cross_wall (M : Set V) (y : V) :
     rw [val, Function.update_of_ne hp]
   have hchart : ∀ t, c t ∈ chart G (insert y M) (y, {y}) := by
     intro t
-    refine ⟨by rw [val_y]; exact one_pos, fun z ↦ ⟨fun hz ↦ ?_, fun hz ↦ ?_⟩⟩
+    have hpos : 0 < ((c t).1 y).1 := by
+      rw [val_y]
+      exact one_pos
+    refine ⟨hpos, fun z ↦ ⟨fun hz ↦ ?_, fun hz ↦ ?_⟩⟩
     · rw [Finset.mem_singleton.1 hz, val_y]
       exact kap_ne_one _
     · rw [val_ne t z fun e ↦ hz (Finset.mem_singleton.2 e)]

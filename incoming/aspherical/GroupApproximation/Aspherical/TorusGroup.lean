@@ -162,7 +162,9 @@ theorem torL_congr {H : Type*} [Group H] {φ ψ : γ.Cgrp →* H} {y : V} {n : V
     rw [torL_cons, map_mul, map_mul, ih, map_zpow, map_zpow]
     by_cases hz : n z = 0
     · rw [hz, zpow_zero, zpow_zero]
-    · rw [tt, map_mul, map_mul, map_inv, map_mul, map_mul, map_inv, h₁, h₂ z hz]
+    · have e : φ (γ.tt y z) = ψ (γ.tt y z) := by
+        simp only [tt, map_mul, map_inv, h₁, h₂ z hz]
+      rw [e]
 
 theorem torL_zero {y : V} {n : V → ℤ} (l : List V) (h : ∀ z ∈ l, n z = 0) :
     γ.torL y n l = 1 := by
