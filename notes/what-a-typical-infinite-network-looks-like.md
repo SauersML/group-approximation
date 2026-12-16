@@ -75,6 +75,8 @@ Some things remain. [It still has one end](../research/what-a-typical-infinite-n
 
 So this is what one loses if one looks only at networks with finite models: in the typical one of these no node is special, and in the typical one of all some nodes are.
 
+**Can one notice the difference from inside?** Suppose that you stand at a random node. Either the network was drawn from a random infinite network that you know, or it is a finite network, chosen by an opponent who knows your rule. You may look around up to some distance, and then you have to decide. If finite networks can imitate the infinite one, no rule is better than guessing: the two errors add up to at least 1. For a typical one among all infinite networks, both errors can be made as small as you like by looking further. But no speed that is fixed in advance holds. This is proved on [another page](new-branches/can-a-traveller-find-out-that-the-world-is-infinite.md).
+
 **Trees** are different again. A typical infinite random *tree* has infinitely many ends, no link can be erased, and it has more than one link per node. The nodes that no single link cuts off form its core, and [each symmetry fixes every node of the core](../research/symmetries-of-typical-random-networks.md). There is no contradiction: infinite trees are a small part of all networks, and what is typical in a small part need not be typical in the whole.
 
 **What we do not know.** Take a typical infinite network, among all with equal rights. Is each of its symmetries a limit of symmetries that move only finitely many nodes? In other words: for each symmetry and each finite set of nodes, is there a symmetry that does the same on this set and moves only finitely many nodes? For a typical member of `S` this is true.
