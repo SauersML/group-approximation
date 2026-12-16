@@ -24,7 +24,7 @@ Short invitations to new questions that came out of this project.
 
 **Two meanings of price.** On page 1 (except its last sentence), in the recipe and in question 3 one move is copied, and all letters of the group count. From "The other half is a paradox" on, and at the marks V and 2V on the ruler, all moves of a room are copied at once. Then the copies lie in the room itself, and only the room's own letters count.
 
-**The price belongs to a room inside a given group**, not to the moves of the room alone. The same room can be expensive to copy in one group and almost free in a larger one.
+**The price belongs to a room inside a given group**, not to the moves of the room alone. The same room can be expensive to copy in one group and almost free in a larger one. Only the price in the best possible larger group belongs to the moves of the room alone (question 2).
 
 | In the story | Page with the exact statement |
 |---|---|
@@ -33,6 +33,8 @@ Short invitations to new questions that came out of this project.
 | The recipe, and prices with exponent log m / log d | [copying-prices-log-m-over-log-d-occur](../../research/copying-prices-log-m-over-log-d-occur.md) |
 | Every fraction is an exponent, if all moves of a room are copied | [every-rational-copying-exponent-in-0-1-occurs](../../research/every-rational-copying-exponent-in-0-1-occurs.md) |
 | Every fraction above 1 is an exponent too, and so is log₂ 3, if all moves of a room are copied | [copying-exponents-above-one-occur](../../research/copying-exponents-above-one-occur.md) |
+| Question 2: in the best larger group the price can be bounded, of the order N (Thompson's group V), or infinite | [intrinsic-copying-price-of-a-group](../../research/intrinsic-copying-price-of-a-group.md) |
+| Question 2: in the best larger group the price can be of the order N^(1/d), for every d = 1, 2, 3, ... | [copying-price-n-to-the-1-over-d](../../research/copying-price-n-to-the-1-over-d.md) |
 | V pays N and 2V about log N, if all moves of a room are copied | [exact-copying-prices-of-v-and-2v](../../research/exact-copying-prices-of-v-and-2v.md) |
 | Prices multiply; groups of matrices cannot copy a room many times | [copying-prices-multiply](../../research/copying-prices-multiply.md) |
 | The theorem: the paradox, and one time fewer than the square root of N | [one-mirrored-cheap-copy-excludes-matrix-models](../../research/one-mirrored-cheap-copy-excludes-matrix-models.md) |
@@ -40,6 +42,7 @@ Short invitations to new questions that came out of this project.
 | Area-preserving moves from 2V, with a map that doubles all areas, copy cheaply and can be imitated | [cheap-copying-one-way-in-a-sofic-group](../../research/cheap-copying-one-way-in-a-sofic-group.md) |
 | Another group with cheap copies that can be imitated: every orbit looks like Z^d, d ≥ 3, and N copies cost about N^(1/d) letters, for large d far below the square root of N. "About" means up to a factor N^ε, for any ε > 0 chosen beforehand | [full-groups-of-zd-copy-for-the-d-th-root-of-n](../../research/full-groups-of-zd-copy-for-the-d-th-root-of-n.md) |
 | Question 4: tame groups pay at least the square root of N, if their moves do not all commute, their abelianization is finite, and the copies are made inside the group with one zoom | [haagerup-groups-pay-sqrt-n-for-copies](../../research/haagerup-groups-pay-sqrt-n-for-copies.md) |
+| The same bound, however the copies are made | [proper-actions-make-every-copying-expensive](../../research/proper-actions-make-every-copying-expensive.md) |
 | For question 4: cheap copies in amenable groups when all letters of the group count, or when not all moves of the room are copied | [cheap-disjoint-copies-in-amenable-groups](../../research/cheap-disjoint-copies-in-amenable-groups.md) |
 | For question 4: many classical groups cannot copy themselves inside themselves at all, and some amenable groups can. In full groups of minimal homeomorphisms such copies, made by conjugation, cost at least a constant times N if the copied subgroup is large enough | [inner-copying-prices-of-classical-groups](../../research/inner-copying-prices-of-classical-groups.md) |
 | The group of signed lamps (a proposed proof) | [lamps.pdf](../short-proof/lamps.pdf) |
