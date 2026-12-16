@@ -62,7 +62,7 @@ alignment:
     - source: The textbook exercise named above
       lean: KitTest.main_result
       module: KitTest.Challenge
-      status: proved
+      status: not compiled, the only build was cancelled
       note: >-
         The second half of the conclusion restates commutativity through the
         subgroup of elements commuting with a given one.

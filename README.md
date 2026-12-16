@@ -3,6 +3,7 @@
 This branch tests the layout of a small stand-alone Lean package. Its statement
 is a textbook exercise: a group in which every element is its own inverse is
 commutative. It is not a research result and is not meant for registration.
+No build of this test has finished: its only run was cancelled.
 
 ## The statement
 
