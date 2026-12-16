@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 270" width="900" height="270" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#222" role="img" aria-label="A long circle of points imitates the whole numbers: only one arrow is new">
+<rect x="0" y="0" width="900" height="270" fill="#ffffff"/>
+
+<text x="40" y="34" text-anchor="start" >The whole numbers: “one step to the right”, for ever</text>
+<circle cx="60" cy="62" r="5" fill="#222"/>
+<path d="M68 62 H98" stroke="#222" stroke-width="1.5"/><path d="M102 62 l-9 -4 v8 z"/>
+<circle cx="108" cy="62" r="5" fill="#222"/>
+<path d="M116 62 H146" stroke="#222" stroke-width="1.5"/><path d="M150 62 l-9 -4 v8 z"/>
+<circle cx="156" cy="62" r="5" fill="#222"/>
+<path d="M164 62 H194" stroke="#222" stroke-width="1.5"/><path d="M198 62 l-9 -4 v8 z"/>
+<circle cx="204" cy="62" r="5" fill="#222"/>
+<path d="M212 62 H242" stroke="#222" stroke-width="1.5"/><path d="M246 62 l-9 -4 v8 z"/>
+<circle cx="252" cy="62" r="5" fill="#222"/>
+<path d="M260 62 H290" stroke="#222" stroke-width="1.5"/><path d="M294 62 l-9 -4 v8 z"/>
+<circle cx="300" cy="62" r="5" fill="#222"/>
+<path d="M308 62 H338" stroke="#222" stroke-width="1.5"/><path d="M342 62 l-9 -4 v8 z"/>
+<circle cx="348" cy="62" r="5" fill="#222"/>
+<path d="M356 62 H386" stroke="#222" stroke-width="1.5"/><path d="M390 62 l-9 -4 v8 z"/>
+<circle cx="396" cy="62" r="5" fill="#222"/>
+<path d="M404 62 H434" stroke="#222" stroke-width="1.5"/><path d="M438 62 l-9 -4 v8 z"/>
+<circle cx="444" cy="62" r="5" fill="#222"/>
+<path d="M452 62 H482" stroke="#222" stroke-width="1.5"/><path d="M486 62 l-9 -4 v8 z"/>
+<circle cx="492" cy="62" r="5" fill="#222"/>
+<path d="M500 62 H530" stroke="#222" stroke-width="1.5"/><path d="M534 62 l-9 -4 v8 z"/>
+<circle cx="540" cy="62" r="5" fill="#222"/>
+<path d="M548 62 H578" stroke="#222" stroke-width="1.5"/><path d="M582 62 l-9 -4 v8 z"/>
+<circle cx="588" cy="62" r="5" fill="#222"/>
+<path d="M596 62 H626" stroke="#222" stroke-width="1.5"/><path d="M630 62 l-9 -4 v8 z"/>
+<circle cx="636" cy="62" r="5" fill="#222"/>
+<path d="M644 62 H674" stroke="#222" stroke-width="1.5"/><path d="M678 62 l-9 -4 v8 z"/>
+<circle cx="684" cy="62" r="5" fill="#222"/>
+<path d="M692 62 H722" stroke="#222" stroke-width="1.5"/><path d="M726 62 l-9 -4 v8 z"/>
+<circle cx="732" cy="62" r="5" fill="#222"/>
+<path d="M740 62 H770" stroke="#222" stroke-width="1.5"/><path d="M774 62 l-9 -4 v8 z"/>
+<circle cx="780" cy="62" r="5" fill="#222"/>
+<path d="M788 62 H818" stroke="#222" stroke-width="1.5"/><path d="M822 62 l-9 -4 v8 z"/>
+<circle cx="828" cy="62" r="5" fill="#222"/>
+<text x="850" y="67" text-anchor="middle" >…</text>
+<text x="40" y="122" text-anchor="start" >A finite imitation: 12 points, and one long arrow back</text>
+<circle cx="100" cy="150" r="6" fill="#9ec0de" stroke="#222"/>
+<path d="M109 150 H148" stroke="#222" stroke-width="1.5"/><path d="M153 150 l-9 -4 v8 z"/>
+<circle cx="160" cy="150" r="6" fill="#9ec0de" stroke="#222"/>
+<path d="M169 150 H208" stroke="#222" stroke-width="1.5"/><path d="M213 150 l-9 -4 v8 z"/>
+<circle cx="220" cy="150" r="6" fill="#9ec0de" stroke="#222"/>
+<path d="M229 150 H268" stroke="#222" stroke-width="1.5"/><path d="M273 150 l-9 -4 v8 z"/>
+<circle cx="280" cy="150" r="6" fill="#9ec0de" stroke="#222"/>
+<path d="M289 150 H328" stroke="#222" stroke-width="1.5"/><path d="M333 150 l-9 -4 v8 z"/>
+<circle cx="340" cy="150" r="6" fill="#9ec0de" stroke="#222"/>
+<path d="M349 150 H388" stroke="#222" stroke-width="1.5"/><path d="M393 150 l-9 -4 v8 z"/>
+<circle cx="400" cy="150" r="6" fill="#9ec0de" stroke="#222"/>
+<path d="M409 150 H448" stroke="#222" stroke-width="1.5"/><path d="M453 150 l-9 -4 v8 z"/>
+<circle cx="460" cy="150" r="6" fill="#9ec0de" stroke="#222"/>
+<path d="M469 150 H508" stroke="#222" stroke-width="1.5"/><path d="M513 150 l-9 -4 v8 z"/>
+<circle cx="520" cy="150" r="6" fill="#9ec0de" stroke="#222"/>
+<path d="M529 150 H568" stroke="#222" stroke-width="1.5"/><path d="M573 150 l-9 -4 v8 z"/>
+<circle cx="580" cy="150" r="6" fill="#9ec0de" stroke="#222"/>
+<path d="M589 150 H628" stroke="#222" stroke-width="1.5"/><path d="M633 150 l-9 -4 v8 z"/>
+<circle cx="640" cy="150" r="6" fill="#9ec0de" stroke="#222"/>
+<path d="M649 150 H688" stroke="#222" stroke-width="1.5"/><path d="M693 150 l-9 -4 v8 z"/>
+<circle cx="700" cy="150" r="6" fill="#9ec0de" stroke="#222"/>
+<path d="M709 150 H748" stroke="#222" stroke-width="1.5"/><path d="M753 150 l-9 -4 v8 z"/>
+<circle cx="760" cy="150" r="6" fill="#f2a82d" stroke="#222"/>
+<path d="M760 158 C 740 215, 120 215, 101 164" stroke="#222" stroke-width="1.5" fill="none"/><path d="M100 158 l-3 11 h9 z"/>
+<text x="430" y="232" text-anchor="middle" >Eleven of twelve points cannot tell the difference after one step. With n points, all but k of them after k steps.</text>
+</svg>

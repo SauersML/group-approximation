@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 200" width="900" height="200" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#222" role="img" aria-label="One fixed budget is shared by all rooms, so with many rooms the average share is tiny">
+<rect x="0" y="0" width="900" height="200" fill="#ffffff"/>
+
+<text x="20" y="30" text-anchor="start" >The square of what the single move “do it in every room” disturbs. All rooms together get no more than this.</text>
+<text x="108" y="72" text-anchor="end" >4 rooms</text>
+<rect x="120" y="50" width="218.8" height="32" fill="#9ec0de" stroke="#222" stroke-width="1.3"/>
+<rect x="338.8" y="50" width="160.9" height="32" fill="#9ec0de" stroke="#222" stroke-width="1.3"/>
+<rect x="499.7" y="50" width="212.3" height="32" fill="#9ec0de" stroke="#222" stroke-width="1.3"/>
+<rect x="712.0" y="50" width="148.0" height="32" fill="#9ec0de" stroke="#222" stroke-width="1.3"/>
+<text x="108" y="127" text-anchor="end" >16 rooms</text>
+<rect x="120" y="105" width="61.2" height="32" fill="#9ec0de" stroke="#222" stroke-width="1.3"/>
+<rect x="181.2" y="105" width="36.7" height="32" fill="#9ec0de" stroke="#222" stroke-width="1.3"/>
+<rect x="217.9" y="105" width="67.3" height="32" fill="#9ec0de" stroke="#222" stroke-width="1.3"/>
+<rect x="285.1" y="105" width="42.8" height="32" fill="#9ec0de" stroke="#222" stroke-width="1.3"/>
+<rect x="327.9" y="105" width="55.0" height="32" fill="#9ec0de" stroke="#222" stroke-width="1.3"/>
+<rect x="383.0" y="105" width="30.6" height="32" fill="#9ec0de" stroke="#222" stroke-width="1.3"/>
+<rect x="413.6" y="105" width="67.3" height="32" fill="#9ec0de" stroke="#222" stroke-width="1.3"/>
+<rect x="480.8" y="105" width="36.7" height="32" fill="#9ec0de" stroke="#222" stroke-width="1.3"/>
+<rect x="517.5" y="105" width="48.9" height="32" fill="#9ec0de" stroke="#222" stroke-width="1.3"/>
+<rect x="566.4" y="105" width="24.5" height="32" fill="#9ec0de" stroke="#222" stroke-width="1.3"/>
+<rect x="590.9" y="105" width="55.0" height="32" fill="#9ec0de" stroke="#222" stroke-width="1.3"/>
+<rect x="646.0" y="105" width="42.8" height="32" fill="#9ec0de" stroke="#222" stroke-width="1.3"/>
+<rect x="688.8" y="105" width="30.6" height="32" fill="#9ec0de" stroke="#222" stroke-width="1.3"/>
+<rect x="719.3" y="105" width="61.2" height="32" fill="#9ec0de" stroke="#222" stroke-width="1.3"/>
+<rect x="780.5" y="105" width="36.7" height="32" fill="#9ec0de" stroke="#222" stroke-width="1.3"/>
+<rect x="817.2" y="105" width="42.8" height="32" fill="#9ec0de" stroke="#222" stroke-width="1.3"/>
+<text x="120" y="172" text-anchor="start" >Rooms may differ, but the average share is the whole budget divided by the number of rooms.</text>
+</svg>

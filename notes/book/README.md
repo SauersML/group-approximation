@@ -1,0 +1,41 @@
+# Groups that no finite system can imitate
+
+*A short book for people who want to start working on them. December 2026.*
+
+A group is a collection of moves that can be combined and undone. For a long time the best way to study an infinite group was to replace it by something finite: shuffles of a finite list, or matrices of finite size, that are right about any finitely many moves up to a small error. In 2026 it turned out that this is not always possible. Some groups cannot be imitated by permutations, and not by matrices either.
+
+(The title is a little bolder than the truth. For the widest notion, imitation by arbitrary finite groups with arbitrary even distances, it is still open whether some group cannot be imitated. Chapter 1 has the exact list.)
+
+So how do we study them? This book tries to answer that question. It is a guide and not a list of results. Each chapter asks one question in plain words, shows one picture, explains two or three theorems with the idea of the proof, gives exercises, and says what nobody knows.
+
+You need linear algebra and the definition of a group. Where a chapter needs more, it says so.
+
+## Chapters
+
+| | Chapter | Question | Status |
+|---|---|---|---|
+| 1 | [What it means to imitate](01-what-imitation-means.md) | What is a finite imitation, and what was it good for? | ready |
+| 2 | [Why imitation fails](02-why-imitation-fails.md) | What stops a finite system? | ready |
+| 3 | Paradox and cheap copying | Which two abilities can a finite system not have together? | in preparation |
+| 4 | Living without finite models | Which theorems survive, and what replaces the models? | in preparation |
+| 5 | How far from imitable? | Can one compare groups that cannot be imitated? | in preparation |
+| 6 | Forced elements | What do finite systems know that no word says? | in preparation |
+| 7 | Laws of finiteness | Which laws hold for matrices of every size and fail beyond? | in preparation |
+| 8 | Computing with such groups | What can a program decide? | in preparation |
+| 9 | Forty open problems | Where to start? | in preparation |
+
+## How far you can trust a statement
+
+Every mathematical statement carries a mark, or stands next to a link that says more.
+
+- **[published]** A theorem in a journal or a book, or a standard fact with a well-known proof.
+- **[preprint]** A public paper that no journal has refereed yet. The recent papers of OpenAI and of Thom with coauthors are used here like published theorems. The link shows whose paper it is.
+- **[written here]** The proof is in this repository. AI agents of this project have read it, and no human expert has.
+- **[Lean]** A computer has checked the proof.
+- **[guess]** Nobody has a proof. We say why we believe it.
+
+Statements without a mark are proved on the spot, or left as exercises.
+
+The book was written by an AI agent. One fresh AI reader went through each chapter before it was put here, and its corrections are in. Nobody has read the corrections again. Links that begin with `research/` lead to the claim graph of this repository, where each statement has its own page with the exact hypotheses, the proof or the source, and the reviews. If a sentence of the book and such a page disagree, the page is right; please tell us.
+
+*Where next?* The [overview](../ga-overview.md) lists what is known about imitation, with credits. The [field map](../ga-field-map-2026-12-15.md) lists what is settled and what is open.
