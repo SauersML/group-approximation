@@ -4,7 +4,7 @@ A field guide, 16 December 2026. For readers who know what a group is.
 
 For a long time there was one method for almost everything: replace the infinite group by something finite that is right about any finitely many products, up to a small error; count there; carry the answer back. In 2026 groups were found for which this is impossible. So how can we study them at all?
 
-**Short answer: the way one studies an animal that does not fit into a cage. Watch what it does.** Let it order things, walk on trees, fill space with tiles, carry robots, solve puzzles. None of this needs a finite model. This page goes through twelve tools. For each: what it sees, what it cannot see, one theorem, and one group without finite models on which it still works.
+**Short answer: the way one studies an animal that does not fit into a cage. Watch what it does.** Let it order things, walk on trees, fill space with tiles, carry robots, solve puzzles. None of this needs a finite model. This page goes through thirteen tools. For each: what it sees, what it cannot see, one theorem, and one group without finite models on which it still works.
 
 **Words.** *Finite models* are here permutations of finite sets, or unitary matrices of finite size, that multiply almost like the group and keep different elements apart, with errors measured on average. A group is *sofic* if permutations can do this, and *hyperlinear* if matrices can. Sofic groups are hyperlinear. (For a much wider notion, all finite groups with all reasonable distances, nobody knows a group without models. So the title is a little bold.) *Amenable* means that one can take fair averages over the group. Amenable groups are sofic.
 
@@ -108,7 +108,7 @@ For a long time there was one method for almost everything: replace the infinite
 - *Sees* how much of a group can be written in a finite book.
 - *Theorem* (published, Belk and Bleak). [In `2V` a program can decide which products are trivial, but not which elements have finite order](../../research/belk-bleak-2v-torsion-problem-is-undecidable.md).
 - *Without finite models.* That theorem is about such a group. No finite model is needed, and none exists.
-- *Cannot see* whether finite models exist: the same happens in [a solvable group](../../research/fate-of-robot-teams-on-groups.md), and solvable groups are sofic.
+- *Cannot see* whether finite models exist: the same happens in [a solvable group](../../research/fate-of-robot-teams-on-groups.md), and solvable groups are sofic. And where finite models exist, a program may not find them: [for a certain finite list of 4 by 4 matrices with whole numbers](../../research/f2xf2-subgroup-with-uncomputable-finite-quotients.md) no program can say which assignments of the matrices to elements of a finite group respect all products (*here*).
 
 ### 12. How good is the best imitation?
 
@@ -117,6 +117,16 @@ For a long time there was one method for almost everything: replace the infinite
 - *Theorem* (*here*). [If a group contains a copy of its own square `G x G`, then matrices imitate it perfectly, or no better than by guessing](../../research/imitation-by-matrices-is-perfect-or-guessing.md). The smallest error is 0 or `√3 - 1 = 0.732...`, and nothing in between.
 - *Without finite models.* `2V` contains its own square. So its best error is 0.732.
 - *Cannot see* groups that do not contain their square: nobody knows which errors occur there.
+
+### 13. The view from far away
+
+- *Picture.* Look at a group from so far away that you see only distances, up to the choice of a unit. How much of what you see is the group, and how much is the ruler, that is, the choice of generators? For a road the ruler does not matter. The plane is a diamond with one ruler and a hexagon with another.
+- *Sees* roads: groups in which a copy of the integers has finite index. They have exactly one view.
+- *Theorem* (*here*). [An infinite, finitely generated group that is linear over a field, or hyperbolic, or solvable has exactly one view if it is a road, and infinitely many views otherwise](../../research/one-view-from-far-away-or-infinitely-many.md).
+- *Without finite models.* `2V` has infinitely many views. The same page shows this for every group that grows exponentially and has an element whose powers move away at a steady speed. In `2V` take the baker's move, which makes the whole dough half as wide and twice as high. Its `n`-th power changes the width by the factor `2ⁿ`, and one generator can change it only by a bounded factor.
+- *Cannot see* much else so far: the plane, the free group and `2V` all have infinitely many views.
+
+(A neighbour of this tool: [for which groups can a machine with finite memory recognise the shortest names of the elements, whatever the generators?](../../research/geodesics-regular-for-every-generating-set.md))
 
 ## And the scale
 
@@ -141,36 +151,24 @@ Can the tool tell apart infinite, finitely generated groups that differ in the p
 | 10. Does it lie in a simple group with finitely many rules? | no | no | no | yes, in itself |
 | 11. Can a program decide which words are trivial, and which have finite order? | no | no | one way | the first yes, the second no |
 | 12. How good is the best imitation by matrices? | one way | one way |   | no better than guessing |
+| 13. How many views from far away? |   |   |   | infinitely many |
 | Scale: how much do kernels weigh? | one way | one way | **yes** | the first `L²`-number is 0 |
 
-**Reasons.** `F` is the free group with two generators, `Γ` is Grigorchuk's group. In `Γ` every element has finite order, and `Γ` is amenable.
-
-- *Rows 1, 1b.* An order excludes elements of finite order. Orders from both sides exist on `Z` and on `F`. An order from the left exists on `Z` and on [a finitely generated group, close to `L`, that is not hyperlinear and has solvable word problem](../../research/fp-left-orderable-group-that-is-not-hyperlinear.md). None exists on `Z × Z/2`, and none on `2V`.
-- *Row 2.* Two independent directions on a tree give a free subgroup, so the group is not amenable. A group that acts freely on a tree is free, so it has finite models. If all elements have finite order, a finitely generated group always fixes a point (Serre, published).
-- *Row 3.* In an amenable group every tile has a random tiling that looks the same from every place, and in a group with a free subgroup some tile has none. If the group does not have enough finite quotients to tell its elements apart, some tile can never be laid periodically. So if all tiles can, there are finite models. [All this is here](../../research/never-periodic-tiles-by-growth-degree.md). On `Z` every tiling is periodic (Newman, published). In an infinite group with an element of finite order that is not 1 some tiling is not: the powers of this element form a tile with uncountably many tilings, and only countably many tilings can be periodic.
-- *Row 4.* Two robots are enough only if a copy of `Z` has finite index. That is the only case that settles the first two questions.
-- *Row 5.* A board with corridors only plays amenable groups. They are subgroups of Houghton's groups, and there a finitely generated group in which all elements have finite order is finite.
-- *Row 6.* See tool 6. An infinite group that grows like a power of `n` contains an element of infinite order.
-- *Row 7.* If the network is not a limit, the group is not sofic. For the third question: both answers occur for groups with elements of infinite order (`Z`, `2V`), and both for groups without (`Γ`, and [groups that are not sofic](../../research/periodic-minimal-nonsofic-unbounded-exponent.md), from a preprint).
-- *Row 8.* If the crowd cannot rise, the group is amenable, so it has finite models. `Z` and `Γ` are both amenable, `F` and the free Burnside groups of large odd exponent are both not (Adian, published).
-- *Row 9.* For the second question see tool 9. If a group is not abelian, has finite abelianization, and `N` copies cost less than `√N`, [it is not amenable](../../research/proper-actions-make-every-copying-expensive.md). If all elements have finite order, there are no such copies at any price: if `gAg⁻¹` lies in `A` and `g` has finite order, then `gAg⁻¹ = A`, and two copies that commute would make `A` abelian.
-- *Row 10.* The answer depends only on whether a program can decide which words are trivial, and [this can be as hard as one likes in groups in which all elements have finite order](../../research/four-robots-see-the-jump-of-the-word-problem.md), which can be chosen amenable. Take products of such a group with `Z`, `F` or `2V` for the other cases.
-- *Row 11.* `Z`, `F` and the group in row 1 have the answer "yes, yes"; `2V` and a [solvable group](../../research/fate-of-robot-teams-on-groups.md) have "yes, no". For the answers that begin with "no" take products with the group of row 10. If all elements have finite order, the second question is trivial, so the answer "no" to it settles the last column.
-- *Row 12.* A positive error excludes matrices, so also permutations, so also amenability. Whether error 0 gives permutations is a famous open question.
-- *Scale.* The first `L²`-number of an infinite amenable group is 0 (Cheeger and Gromov, published). The eigenvalue 1/2 excludes finite models by permutations (Thom, published). The kernel of `1 - g` weighs `1/n` if `g` has the finite order `n`, and nothing if `g` has infinite order. For `2V` see [fixed price one](../../research/micro-supported-groups-have-fixed-price-one.md).
+The reason for each cell is on [a page of its own](how-to-study-an-infinite-group-reasons.md).
 
 ## The empty cells are the next problems
 
 1. **Orders from both sides against finite models.** Is every group with a two-sided order sofic, or hyperlinear? For errors measured by the worst case [the answer is no](../../research/bi-orderable-group-that-is-not-mf.md) (*here*).
-2. **Best imitation against finite order.** We know no group in which all elements have finite order and which matrices cannot imitate. For permutations there are such groups (row 7). Tool 9 cannot help, by the reason in row 9.
+2. **Best imitation against finite order.** We know no group in which all elements have finite order and which matrices cannot imitate. For permutations [there are such groups](../../research/periodic-minimal-nonsofic-unbounded-exponent.md) (from a preprint). Tool 9 cannot help: such groups have no copies made by conjugation.
+3. **Views against everything.** Is there an infinite, finitely generated group that is not a road and has only one view, or only finitely many? One answer could fill a whole row. Groups in which every element has finite order are the first place to look.
 
 Two more questions stand behind cells that are not empty.
 
-3. **Tiles.** Is there any group with a finite subset that lies in no finite tile? And does Grigorchuk's group have a tile that can never be laid periodically?
-4. **Copying by other means.** If the copies need not be made by conjugation, also a group in which all elements have finite order can copy itself. [A subgroup of finite index in Grigorchuk's group](../../research/inner-copying-prices-of-classical-groups.md) does it for at most about `N²` letters, and it needs at least `√N`. Is there such a group that pays only about `log N`? It cannot be amenable.
+4. **Tiles.** Is there any group with a finite subset that lies in no finite tile? And does Grigorchuk's group have a tile that can never be laid periodically?
+5. **Copying by other means.** If the copies need not be made by conjugation, also a group in which all elements have finite order can copy itself. [A subgroup of finite index in Grigorchuk's group](../../research/inner-copying-prices-of-classical-groups.md) does it for at most about `N²` letters, and it needs at least `√N`. Is there such a group that pays only about `log N`? It cannot be amenable.
 
-For 2, for the second question in 3, and for 4 we looked only in this repository. More open cells, for classes of groups instead of tools, are in [which classes of groups are safe](../which-classes-are-safe.md).
+For 2, for the second question in 4, and for 5 we looked only in this repository. More open cells, for classes of groups instead of tools, are in [which classes of groups are safe](../which-classes-are-safe.md).
 
 ## What this page is
 
-A guide, not a new result. The theorems belong to the authors named on the linked pages. The remark on boards under tool 5 and the short reasons for the table were added here. The guide was written by an AI agent. Another AI agent tried to break this remark, the table and the open problems, and found two cells that were wrongly left empty, a question that was not exact, and some missing reasons. They are repaired, and nobody has read the repairs again. The other sentences were compared with the linked pages by the writer only.
+A guide, not a new result. The theorems belong to the authors named on the linked pages. The remark on boards under tool 5, the remark on the baker's move under tool 13, and the table with its reasons were added here. The guide was written by an AI agent. Another AI agent tried to break the remark on boards, the table and the open problems, and found two cells that were wrongly left empty, a question that was not exact, and some missing reasons. They are repaired, and nobody has read the repairs again. Tool 13 with its row was added after that; its theorem has its own page and reader, but nobody has checked the row and the remark on the baker's move. The other sentences were compared with the linked pages by the writer only.
