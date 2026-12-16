@@ -143,7 +143,8 @@ theorem binaryLeavitt_idempotent_dichotomy (k : Type) [Field k]
           calc ∑ j, (l i * μ j - (if i = j then 1 else 0)) • w j
               = ∑ j, ((l i * μ j) • w j -
                   (if i = j then (1 : BinaryLeavittAlgebra k) else 0) • w j) :=
-                Finset.sum_congr rfl fun j _ => sub_smul _ _ _
+                Finset.sum_congr rfl fun j _ =>
+                  sub_smul (l i * μ j) (if i = j then (1 : BinaryLeavittAlgebra k) else 0) (w j)
             _ = w i - w i := by rw [Finset.sum_sub_distrib, hA, hB]
             _ = 0 := sub_self _
         have h0 := eq_zero_of_sum_smul_eq_zero k w hw hli _ hrow

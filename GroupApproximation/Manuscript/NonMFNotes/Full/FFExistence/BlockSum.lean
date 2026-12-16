@@ -1,4 +1,5 @@
 import GroupApproximation.Leavitt.ElementaryStabilization
+import Mathlib.GroupTheory.NoncommCoprod
 
 /-!
 # Block-diagonal sums of elementary groups

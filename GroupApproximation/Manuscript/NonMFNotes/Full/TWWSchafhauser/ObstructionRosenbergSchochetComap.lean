@@ -55,7 +55,7 @@ def BusbyCycle.comap (φ : A →⋆ₙₐ[ℂ] B) (x : BusbyCycle B J) : BusbyCy
     exact x.map_mul (φ a) (φ a')
   map_star a := by
     show CompactEq J (x.lift (φ (star a))) (Adjointable.adjoint (x.lift (φ a)))
-    rw [_root_.map_star]
+    rw [StarHomClass.map_star]
     exact x.map_star (φ a)
 
 theorem BusbyCycle.comap_lift (φ : A →⋆ₙₐ[ℂ] B) (x : BusbyCycle B J) (a : A) :
@@ -81,7 +81,7 @@ theorem isRepresentation_comp (φ : A →⋆ₙₐ[ℂ] B) {ρ : B → StdOp J}
     exact hρ.map_mul (φ a) (φ a') v
   map_star a v := by
     show (ρ (φ (star a))).toFun v = (ρ (φ a)).adj v
-    rw [_root_.map_star]
+    rw [StarHomClass.map_star]
     exact hρ.map_star (φ a) v
 
 /-- Pulling back a split cycle gives a split cycle. -/
@@ -113,9 +113,9 @@ theorem BusbyCycle.comap_comp (ψ : B →⋆ₙₐ[ℂ] C) (φ : A →⋆ₙₐ[
 /-- The relation-respecting assignment `x ↦ [x ∘ φ]`. -/
 def ExtGroup.comapRespecting (φ : A →⋆ₙₐ[ℂ] B) : ExtGroup.Respecting B J (ExtGroup A J) where
   toFun x := ExtGroup.mk (x.comap φ)
-  map_split x hx := ExtGroup.mk_eq_zero_of_isSplit (hx.comap φ)
-  map_unitary x y h := ExtGroup.mk_eq_of_isUnitarilyEquivalent (h.comap φ)
-  map_sum z x y h := ExtGroup.mk_eq_add_of_isDirectSum (h.comap φ)
+  map_split _ hx := ExtGroup.mk_eq_zero_of_isSplit (hx.comap φ)
+  map_unitary _ _ h := ExtGroup.mk_eq_of_isUnitarilyEquivalent (h.comap φ)
+  map_sum _ _ _ h := ExtGroup.mk_eq_add_of_isDirectSum (h.comap φ)
 
 /-- **`Ext(-, J)` on morphisms**: the pull-back `φ^* : Ext(B, J) → Ext(A, J)`. -/
 def ExtGroup.comap (φ : A →⋆ₙₐ[ℂ] B) : ExtGroup B J →+ ExtGroup A J :=

@@ -235,8 +235,8 @@ def unitize (Φ : CoronaPushforward J J') (v : StdBdd J) : StdBdd J' :=
 
 theorem star_unitize (Φ : CoronaPushforward J J') (v : StdBdd J) :
     star (Φ.unitize v) = Φ.toHom (star v) + (1 - Φ.toHom 1) := by
-  rw [CoronaPushforward.unitize, star_add, star_sub, star_one, ← _root_.map_star Φ.toHom v,
-    ← _root_.map_star Φ.toHom 1, star_one]
+  rw [CoronaPushforward.unitize, star_add, star_sub, star_one, ← StarHomClass.map_star Φ.toHom v,
+    ← StarHomClass.map_star Φ.toHom 1, star_one]
 
 /-- `u Φ(T) u⋆ = Φ(v T v⋆)` for `u = Φ.unitize v`. -/
 theorem unitize_conj (Φ : CoronaPushforward J J') (v T : StdBdd J) :

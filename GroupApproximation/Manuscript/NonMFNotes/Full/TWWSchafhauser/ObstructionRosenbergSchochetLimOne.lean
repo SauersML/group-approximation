@@ -86,7 +86,7 @@ theorem sub_shift_injective :
     | succ k ih =>
       rw [h2, shift_apply_succ g x k, ih]
       exact map_zero (g k)
-  exact DirectSum.ext fun k => key k
+  exact DirectSum.ext G key
 
 end LimOne
 

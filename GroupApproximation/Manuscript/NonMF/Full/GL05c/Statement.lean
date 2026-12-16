@@ -89,6 +89,7 @@ noncomputable def flipFaces (M : CombMap.{v}) (faces : Finset M.Face) (z : M.Dar
 theorem mem_flipFaces_iff {M : CombMap.{v}} {faces : Finset M.Face} {z : M.Dart → Bool}
     {f : M.Face} :
     f ∈ flipFaces M faces z ↔ ∃ x, M.faceOf x = f ∧ (M.faceOf x ∈ faces ↔ z x = false) := by
+  classical
   rw [flipFaces, Finset.mem_filter]
   exact and_iff_right (Finset.mem_univ f)
 

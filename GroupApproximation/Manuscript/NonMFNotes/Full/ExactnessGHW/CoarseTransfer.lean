@@ -98,7 +98,7 @@ theorem pushWeight_eq_sum_superset [Group D] [DecidableEq Γ] [DecidableEq D]
     (hU : (W.template.image fun s ↦ f g * s) ⊆ U) :
     pushWeight W f π g x = ∑ d ∈ U.filter (fun d ↦ π d = x), W.weight (f g) d := by
   unfold pushWeight
-  refine Finset.sum_subset (Finset.filter_subset_filter hU) ?_
+  refine Finset.sum_subset (Finset.filter_subset_filter _ hU) ?_
   intro d hdU hdS
   refine weight_eq_zero_of_not_mem_image W f g d fun hd ↦ hdS ?_
   exact Finset.mem_filter.mpr ⟨hd, (Finset.mem_filter.mp hdU).2⟩

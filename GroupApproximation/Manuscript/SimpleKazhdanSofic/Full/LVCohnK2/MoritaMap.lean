@@ -24,9 +24,9 @@ open scoped commutatorElement
 variable {I : Type*} [Fintype I] [DecidableEq I] {J : Type*} [Fintype J] [DecidableEq J]
   {R : Type*} [Ring R]
 
+omit [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] in
 /-- A pair `(i, k) ≠ (i, l)` has `k ≠ l`.  (`simple_kazhdan_sofic_group.tex` l.733-735,
 leaf T1b.iii.) -/
-omit [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] in
 theorem pair_snd_ne {i : I} {k l : J} (h : (i, k) ≠ (i, l)) : k ≠ l :=
   fun e => h (congrArg (Prod.mk i) e)
 
@@ -35,8 +35,8 @@ leaf T1b.iii.) -/
 noncomputable def auxIndex (hI : ∀ a b c : I, ∃ d : I, d ≠ a ∧ d ≠ b ∧ d ≠ c) (i : I) : I :=
   (hI i i i).choose
 
-/-- `i ≠ auxIndex hI i`.  (`simple_kazhdan_sofic_group.tex` l.733-735, leaf T1b.iii.) -/
 omit [Fintype I] [DecidableEq I] in
+/-- `i ≠ auxIndex hI i`.  (`simple_kazhdan_sofic_group.tex` l.733-735, leaf T1b.iii.) -/
 theorem auxIndex_ne (hI : ∀ a b c : I, ∃ d : I, d ≠ a ∧ d ≠ b ∧ d ≠ c) (i : I) :
     i ≠ auxIndex hI i :=
   ((hI i i i).choose_spec.1).symm

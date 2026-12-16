@@ -69,10 +69,12 @@ theorem exists_matMapUnitary_eq_of_map_eq_one {φ : C →⋆ₐ[ℂ] A} {ψ : A 
   have hij : ∀ i j : Fin n,
       ψ ((v : CStarMat n A) i j) = algebraMap ℂ B ((1 : CStarMat n ℂ) i j) := fun i j =>
     (congrArg (fun M : CStarMat n B => M i j) hv').trans (cstarMat_one_apply_eq_algebraMap n i j)
-  choose X hX using fun i j : Fin n => hlift ((v : CStarMat n A) i j) _ (hij i j)
-  have hM : matMapStarAlgHom φ n (X : CStarMat n C) = (v : CStarMat n A) :=
+  choose X₀ hX₀ using fun i j : Fin n => hlift ((v : CStarMat n A) i j) _ (hij i j)
+  obtain ⟨X, hX⟩ : ∃ X : CStarMat n C, ∀ i j : Fin n, φ (X i j) = (v : CStarMat n A) i j :=
+    ⟨CStarMatrix.ofMatrix X₀, hX₀⟩
+  have hM : matMapStarAlgHom φ n X = (v : CStarMat n A) :=
     CStarMatrix.ext fun i j => hX i j
-  have hu : (X : CStarMat n C) ∈ unitary (CStarMat n C) := by
+  have hu : X ∈ unitary (CStarMat n C) := by
     have hvu := Unitary.mem_iff.mp v.prop
     refine Unitary.mem_iff.mpr ⟨matMapStarAlgHom_injective hφ n ?_,
       matMapStarAlgHom_injective hφ n ?_⟩

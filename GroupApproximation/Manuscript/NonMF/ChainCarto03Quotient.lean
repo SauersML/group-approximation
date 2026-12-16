@@ -83,7 +83,7 @@ theorem mapMatrix_coreRestrict_eq_zero_iff
         (GroupApproximation.ChainCore.DynamicRankBudget.image_core T) :=
   (mapMatrix_eq_zero_iff (Fin m)
       (GroupApproximation.ChainCore.DynamicRankBudget.coreRestrict T k) M).trans
-    (forall_congr' fun i => forall_congr' fun j =>
+    (forall_congr' fun _ => forall_congr' fun _ =>
       (GroupApproximation.ClopenCrossedProduct.mem_transientIdeal T k
         (GroupApproximation.ChainCore.DynamicRankBudget.image_core T)).symm)
 

@@ -145,7 +145,7 @@ def coneIncl (f : X →⋆ₙₐ[ℂ] Y) : Suspension Y →⋆ₙₐ[ℂ] coneSu
   map_zero' := Subtype.ext (Prod.ext rfl rfl)
   map_add' _ _ := Subtype.ext (Prod.ext (show (0 : X) = 0 + 0 from (add_zero 0).symm) rfl)
   map_mul' _ _ := Subtype.ext (Prod.ext (show (0 : X) = 0 * 0 from (mul_zero 0).symm) rfl)
-  map_star' _ := Subtype.ext (Prod.ext (show (0 : X) = star 0 from star_zero.symm) rfl)
+  map_star' _ := Subtype.ext (Prod.ext (show (0 : X) = star 0 from (star_zero X).symm) rfl)
 
 /-- The quotient map `C_f → X`, `(x, g) ↦ x`. -/
 def coneQuot (f : X →⋆ₙₐ[ℂ] Y) : coneSubalgebra f →⋆ₙₐ[ℂ] X where
@@ -240,7 +240,7 @@ def excisionMap' (ι : Z →⋆ₙₐ[ℂ] X) (f : X →⋆ₙₐ[ℂ] Y)
   map_mul' z z' := Subtype.ext (Prod.ext (map_mul ι z z')
     (show (0 : C(unitInterval, Y)) = 0 * 0 from (mul_zero 0).symm))
   map_star' z := Subtype.ext (Prod.ext (map_star ι z)
-    (show (0 : C(unitInterval, Y)) = star 0 from star_zero.symm))
+    (show (0 : C(unitInterval, Y)) = star 0 from (star_zero _).symm))
 
 end Cone
 

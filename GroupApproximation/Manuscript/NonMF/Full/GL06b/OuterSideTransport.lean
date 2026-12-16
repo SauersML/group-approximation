@@ -144,7 +144,7 @@ theorem outerSide_targetHead (a : OuterDoublingTransport.Transportable X j D eps
   (congrArg List.head? ((Embedded.CyclicArc.mapTo_darts a.val.2.targetArc
     (OuterSpurThickening.targetImage X j hlen a.val.2.target)
     (OuterSpurThickening.targetDarts_eq X j hlen a.val.2.target)).trans
-    (List.map_congr_left fun y hy => outerSide_targetImage_eq X j hlen a.val.2.target
+    (List.map_congr_left fun _ hy => outerSide_targetImage_eq X j hlen a.val.2.target
       fun h => a.property (Eq.mp (congrArg (fun y' => y' ∈ a.val.2.targetArc.darts) h) hy)))).trans
     List.head?_map
 

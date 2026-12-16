@@ -110,9 +110,9 @@ theorem refine_mulVec (g : SteinbergGroup (Fin n) R) (v : Fin n → R) :
       rw [← h1, Matrix.mulVec_mulVec, ← map_mul, ← map_mul, inv_mul_cancel, map_one, map_one,
         Matrix.one_mulVec]
 
+include L in
 /-- `K₂(n, R) = ⊥` implies `K₂(n + 1, R) = ⊥` for a ring with a Leavitt family, once `n ≥ 2`
 (witnessed by two distinct indices `r` and `k`). -/
-include L in
 theorem K2_eq_bot_succ (k : Fin n) (hk : k ≠ r)
     (h : BooneHigman.SteinbergBasic.K2 (Fin n) R = ⊥) :
     BooneHigman.SteinbergBasic.K2 (Fin (n + 1)) R = ⊥ := by

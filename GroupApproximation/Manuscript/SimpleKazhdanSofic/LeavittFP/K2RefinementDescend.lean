@@ -85,7 +85,7 @@ theorem refineGen_kills_relations (w : FreeGroup (SteinbergGenerator (Fin n) R))
       simp only [map_mul, map_inv, map_commutatorElement, FreeGroup.lift_apply_of]
       change ⁅refineRoot L r i j hij a, refineRoot L r j k hjk b⁆ *
         (refineRoot L r i k hik (a * b))⁻¹ = 1
-      rw [refineRoot_adjacent, mul_inv_cancel]
+      rw [refineRoot_adjacent L r hij hjk hik, mul_inv_cancel]
 
 /-- The Leavitt refinement homomorphism `St_n(R) → St_{n+1}(R)` splitting the index `r`. -/
 def refineHom : SteinbergGroup (Fin n) R →* SteinbergGroup (Fin (n + 1)) R :=

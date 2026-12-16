@@ -26,6 +26,8 @@ This file sets up the splitting at finite stages:
 * `halfK2Statement_of_nilK2Trivial`: that reduction.
 -/
 
+set_option linter.unusedSectionVars false
+
 namespace GroupApproximation.Full.LVSkewLaurentK2
 
 open SteinbergGroup
@@ -171,8 +173,8 @@ theorem skewHalf_le_halfSupport (ε : ℤ) : skewHalf S ε ≤ halfSupport S ε 
     rw [SetLike.mem_coe, mem_halfSupport]
     intro g hg
     have hg1 : g ≠ Multiplicative.ofAdd ε := by
-      rintro rfl
-      rw [toAdd_ofAdd] at hg
+      intro h
+      rw [h, toAdd_ofAdd] at hg
       exact absurd hg (not_lt.mpr (mul_self_nonneg ε))
     change SkewMonoidAlgebra.coeff
       (SkewMonoidAlgebra.single (Multiplicative.ofAdd ε) (1 : S)) g = 0
@@ -181,7 +183,7 @@ theorem skewHalf_le_halfSupport (ε : ℤ) : skewHalf S ε ≤ halfSupport S ε 
 /-- For `ε ≠ 0`, the coefficient of `t⁰` is a ring map on `halfSupport S ε`.
 (`yaoseq6.tex` `thm:skewyao`, Step 1, the augmentation `R[t₊] → R`;
 `simple_kazhdan_sofic_group.tex` l.733-735, leaf T1b.iii.) -/
-def halfSupportAug (ε : ℤ) (hε : ε ≠ 0) : halfSupport S ε →+* S where
+noncomputable def halfSupportAug (ε : ℤ) (hε : ε ≠ 0) : halfSupport S ε →+* S where
   toFun x := SkewMonoidAlgebra.coeff (x : SkewLaurent S) 1
   map_one' := by
     change SkewMonoidAlgebra.coeff (1 : SkewLaurent S) 1 = 1
@@ -202,7 +204,7 @@ def halfSupportAug (ε : ℤ) (hε : ε ≠ 0) : halfSupport S ε →+* S where
 /-- The augmentation `S[t^ε;φ^ε] → S`, `t^ε ↦ 0`, for `ε ≠ 0`.
 (`yaoseq6.tex` `thm:skewyao`, Step 1, the augmentation `R[t₊] → R`;
 `simple_kazhdan_sofic_group.tex` l.733-735, leaf T1b.iii.) -/
-def halfAug (ε : ℤ) (hε : ε ≠ 0) : skewHalf S ε →+* S :=
+noncomputable def halfAug (ε : ℤ) (hε : ε ≠ 0) : skewHalf S ε →+* S :=
   (halfSupportAug S ε hε).comp (Subring.inclusion (skewHalf_le_halfSupport S ε))
 
 /-- The augmentation takes the coefficient of `t⁰`.

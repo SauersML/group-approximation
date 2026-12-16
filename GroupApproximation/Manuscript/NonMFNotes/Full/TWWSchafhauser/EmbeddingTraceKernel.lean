@@ -41,6 +41,8 @@ Proved here:
 
 namespace GroupApproximation.Full.TWWSchafhauser
 
+open scoped Matrix.Norms.L2Operator
+
 noncomputable section
 
 variable (X : ℕ → FiniteModel) [∀ n, Nonempty (X n)]

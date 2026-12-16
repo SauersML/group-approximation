@@ -69,7 +69,7 @@ theorem eq_nil_of_isReduced_of_eq_invRev :
       obtain ⟨hY', hb⟩ := List.append_inj' hrest rfl
       have hYred : FreeGroup.IsReduced Y' := hX.infix ⟨[a], [b], by simp⟩
       have hn' := hn
-      simp only [List.length_cons, List.length_append, List.length_singleton] at hn'
+      simp only [List.length_cons, List.length_append] at hn'
       have hlen : Y'.length < n := by omega
       have hnil : Y' = [] := ih Y'.length hlen Y' rfl hYred hY'
       subst hnil

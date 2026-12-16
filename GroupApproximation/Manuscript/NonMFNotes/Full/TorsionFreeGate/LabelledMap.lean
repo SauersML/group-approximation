@@ -69,10 +69,10 @@ variable {α : Type u} (M : LabelledMap α)
 def rot (d : M.Dart) : M.Dart := M.next (M.opp d)
 
 /-- The length of the face through `d`. -/
-def flen (d : M.Dart) : ℕ := Function.minimalPeriod M.next d
+noncomputable def flen (d : M.Dart) : ℕ := Function.minimalPeriod M.next d
 
 /-- The degree of the origin vertex of `d`. -/
-def vdeg (d : M.Dart) : ℕ := Function.minimalPeriod M.rot d
+noncomputable def vdeg (d : M.Dart) : ℕ := Function.minimalPeriod M.rot d
 
 /-- The underlying graph of the map is connected. -/
 def IsConnected : Prop :=
@@ -89,7 +89,7 @@ def run : M.Dart → ℕ → List (α × Bool)
   | d, k + 1 => M.label d :: run (M.next d) k
 
 /-- The boundary word of the face through `d`, read from `d`. -/
-def wordFrom (d : M.Dart) : List (α × Bool) := M.run d (M.flen d)
+noncomputable def wordFrom (d : M.Dart) : List (α × Bool) := M.run d (M.flen d)
 
 /-- `d` lies on the face through `o`. -/
 def OnFace (o d : M.Dart) : Prop := ∃ n : ℕ, M.next^[n] o = d

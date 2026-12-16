@@ -44,7 +44,7 @@ def toLp : PreFree A →ₙ+* lp (fun i : Rep A => i.D) ∞ where
 theorem toLp_apply (x : PreFree A) (i : Rep A) : toLp x i = evalQ i x :=
   rfl
 
-theorem toLp_injective : Function.Injective (toLp (A := A)) := fun x y h =>
+theorem toLp_injective : Function.Injective (toLp (A := A)) := fun _ _ h =>
   toPi_injective (congrArg (fun f : lp (fun i : Rep A => i.D) ∞ => (f : ∀ i : Rep A, i.D)) h)
 
 theorem toLp_smul (c : ℂ) (x : PreFree A) : toLp (c • x) = c • toLp x :=

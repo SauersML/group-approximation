@@ -81,7 +81,7 @@ theorem truncate_apply_of_lt {N n : ℕ} (x : ∀ n : Fin N, F n) (h : n < N) :
 
 theorem truncate_apply_of_not_lt {N n : ℕ} (x : ∀ n : Fin N, F n) (h : ¬n < N) :
     truncate N x n = 0 := by
-  show (if h' : n < N then x ⟨n, h'⟩ else 0) = 0
+  show (if h' : n < N then x ⟨n, h'⟩ else (0 : F n)) = 0
   rw [dif_neg h]
 
 /-- Truncation is `1`-Lipschitz, hence continuous. -/

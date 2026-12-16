@@ -114,10 +114,8 @@ theorem sameCorner_mid {a z : M.Dart} (ha : M.sigma z = a) :
       (EdgeInsertion.embed M z) ≠ EdgeInsertion.embed M w := by
   intro t ht ht3 w hw
   rcases (by omega : t = 1 ∨ t = 2) with rfl | rfl
-  · rw [sameCorner_sigma_one ha] at hw
-    simp [EdgeInsertion.embed] at hw
-  · rw [sameCorner_sigma_two ha] at hw
-    simp [EdgeInsertion.embed] at hw
+  · exact Option.some_ne_none w (Option.some.inj (hw.symm.trans (sameCorner_sigma_one ha)))
+  · exact Option.some_ne_none _ (hw.symm.trans (sameCorner_sigma_two ha))
 
 end SameCorner
 
@@ -218,14 +216,14 @@ noncomputable def outerDiagram (hlen : (X.faceBoundary X.outerFace).darts.length
       rw [List.map_map]
       rfl
     exact (congrArg List.prod hvalues).trans (X.boundary_product.trans
-      (congrArg (fun word => RelLetter.listVal (RelWord.revInv word))
+      (congrArg (fun word => RelLetter.listVal (HullSC.RelWord.revInv word))
         (MonogonDoubling.boundary_cellFace_word X X.outerFace hlen).symm))
 
 variable (hlen : (X.faceBoundary X.outerFace).darts.length = 1)
 
 /-- The doubling keeps the boundary word (`thm:hull`). -/
 theorem outerBoundaryWord_eq : (outerDiagram X hlen).boundaryWord = X.boundaryWord :=
-  congrArg RelWord.revInv (MonogonDoubling.boundary_cellFace_word X X.outerFace hlen)
+  congrArg HullSC.RelWord.revInv (MonogonDoubling.boundary_cellFace_word X X.outerFace hlen)
 
 /-- The relator cells, literally (`thm:hull`). -/
 noncomputable def outerCellMap :

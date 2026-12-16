@@ -64,7 +64,7 @@ def ampStarAlgHom (α : Type u) :
   map_star' x := (star_ampOperator x).symm
 
 theorem ampStarAlgHom_apply (α : Type u) (x : H →L[ℂ] H) (F : VecHilbert α H) (a : α) :
-    ampStarAlgHom α x F a = x (F a) :=
+    ampStarAlgHom (H := H) α x F a = x (F a) :=
   rfl
 
 end Amp

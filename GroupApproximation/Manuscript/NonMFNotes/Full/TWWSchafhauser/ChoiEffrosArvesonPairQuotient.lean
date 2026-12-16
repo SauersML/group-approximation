@@ -65,7 +65,9 @@ instance arvesonKernel_isClosed (π : B →⋆ₐ[ℂ] C) :
     simp only [Set.mem_preimage, Set.mem_singleton_iff, SetLike.mem_coe]
     exact mem_arvesonKernel_iff π a
   rw [hset]
-  exact IsClosed.preimage (map_continuous π) isClosed_singleton
+  have hcont : Continuous π := AddMonoidHomClass.continuous_of_bound π 1 fun x => by
+    simpa only [one_mul] using NonUnitalStarAlgHom.norm_apply_le π x
+  exact IsClosed.preimage hcont isClosed_singleton
 
 /-- `π` factored through its kernel. -/
 def arvesonLift [Nontrivial B] (π : B →⋆ₐ[ℂ] C) :

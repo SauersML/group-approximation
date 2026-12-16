@@ -52,7 +52,7 @@ theorem sideColour_eq_false_iff {M : CombMap.{v}} {faces faces' : Finset M.Face}
   unfold sideColour
   split_ifs with h
   · exact ⟨fun _ => h, fun _ => by trivial⟩
-  · exact ⟨fun h' => nomatch h', fun h' => absurd h' h⟩
+  · exact ⟨fun h' => (nomatch h'), fun h' => absurd h' h⟩
 
 /-- Two booleans with the same `false` fibre are equal. -/
 theorem bool_eq_of_eq_false_iff {a b : Bool} (h : a = false ↔ b = false) : a = b := by

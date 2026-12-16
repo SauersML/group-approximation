@@ -45,7 +45,8 @@ def RootGroup (i j : Fin 5) (_hij : i ≠ j) : Type _ :=
   ↥(Subgroup.closure (rootWords X i j))
 
 instance (i j : Fin 5) (hij : i ≠ j) : CommGroup (RootGroup X i j hij) :=
-  { (inferInstanceAs (Group ↥(Subgroup.closure (rootWords X i j)))) with
+  { (inferInstanceAs (Group ↥(Subgroup.closure (rootWords X i j))) :
+      Group (RootGroup X i j hij)) with
     mul_comm := fun a b => Subtype.ext
       (closure_commute X i j i j hij hij (Ne.symm hij) hij (Subtype.property a)
         (Subtype.property b)).eq }

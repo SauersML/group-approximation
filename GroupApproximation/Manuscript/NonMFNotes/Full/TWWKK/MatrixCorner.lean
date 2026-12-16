@@ -29,6 +29,8 @@ TWWKK.
 
 namespace GroupApproximation.Full.TWWKK
 
+set_option linter.unusedSectionVars false
+
 universe u
 
 noncomputable section

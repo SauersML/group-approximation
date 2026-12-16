@@ -250,12 +250,12 @@ def sepIdeal (D : StarSubalgebra ℂ B) (J : NonUnitalStarSubalgebra ℂ B) :
 
 theorem mem_sepIdeal {D : StarSubalgebra ℂ B} {J : NonUnitalStarSubalgebra ℂ B} {x : B} :
     x ∈ sepIdeal D J ↔ x ∈ D ∧ x ∈ J :=
-  NonUnitalStarSubalgebra.mem_inf
+  NonUnitalStarAlgebra.mem_inf
 
 theorem isClosed_sepIdeal {D : StarSubalgebra ℂ B} {J : NonUnitalStarSubalgebra ℂ B}
     (hD : IsClosed (D : Set B)) (hJ : IsClosed (J : Set B)) :
     IsClosed (sepIdeal D J : Set B) := by
-  rw [sepIdeal, NonUnitalStarSubalgebra.coe_inf]
+  rw [sepIdeal, NonUnitalStarAlgebra.coe_inf]
   exact hD.inter hJ
 
 /-- `J_D` is a left ideal of `D` when `J` is a left ideal of `B`. -/

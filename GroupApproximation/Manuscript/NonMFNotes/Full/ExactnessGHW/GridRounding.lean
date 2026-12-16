@@ -38,10 +38,7 @@ theorem uni_congr {a b c d e f a' b' c' d' e' f' : ℚ} (h1 : a = a') (h2 : b = 
 
 theorem uni_zero : uni 0 0 0 0 0 0 = 1 :=
   Matrix.ext fun i j => by
-    fin_cases i <;> fin_cases j <;>
-      first
-      | rfl
-      | simp [uni]
+    fin_cases i <;> fin_cases j <;> rfl
 
 /-- Multiplication law of unitriangular matrices. -/
 theorem uni_mul_uni (a b c d e f a' b' c' d' e' f' : ℚ) :
@@ -113,16 +110,8 @@ theorem abs_uni_apply_le {a b c d e f r : ℚ} (hr : 1 ≤ r) (ha : |a| ≤ r) (
   have h1 : |(1 : ℚ)| ≤ r := by
     rw [abs_one]
     exact hr
-  fin_cases i <;> fin_cases j <;>
-    first
-    | exact h0
-    | exact h1
-    | exact ha
-    | exact hb
-    | exact hc
-    | exact hd
-    | exact he
-    | exact hf
+  fin_cases i <;> fin_cases j
+  exacts [h1, ha, hb, hc, h0, h1, hd, he, h0, h0, h1, hf, h0, h0, h0, h1]
 
 theorem intCast_mem_range (p : ℤ) : (p : ℚ) ∈ (Int.castRingHom ℚ).range :=
   ⟨p, rfl⟩

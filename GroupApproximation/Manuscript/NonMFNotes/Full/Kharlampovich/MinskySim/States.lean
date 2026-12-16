@@ -1,5 +1,7 @@
 import GroupApproximation.Manuscript.NonMFNotes.Full.Kharlampovich.MinskySim.Macros
 import GroupApproximation.Computability.BooneGroupModularMachine
+import Mathlib.Data.Fintype.Sigma
+import Mathlib.Data.Fintype.Sum
 import Mathlib.Tactic.DeriveFintype
 
 /-!

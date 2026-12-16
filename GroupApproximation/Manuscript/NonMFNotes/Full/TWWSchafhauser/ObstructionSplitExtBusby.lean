@@ -47,22 +47,22 @@ theorem BusbyCycle.busbyFun_eq_stdCoronaMk (x : BusbyCycle S J) (a : S) :
 theorem BusbyCycle.busbyFun_add (x : BusbyCycle S J) (a a' : S) :
     x.busbyFun (a + a') = x.busbyFun a + x.busbyFun a' :=
   ((stdCoronaQuot_eq_iff (x.bddLift (a + a')) (x.bddLift a + x.bddLift a')).mpr
-    (x.map_add a a')).trans (map_add (stdCoronaQuot J) (x.bddLift a) (x.bddLift a'))
+    (x.map_add a a')).trans (_root_.map_add (stdCoronaQuot J) (x.bddLift a) (x.bddLift a'))
 
 theorem BusbyCycle.busbyFun_smul (x : BusbyCycle S J) (c : ℂ) (a : S) :
     x.busbyFun (c • a) = c • x.busbyFun a :=
   ((stdCoronaQuot_eq_iff (x.bddLift (c • a)) (c • x.bddLift a)).mpr
-    (x.map_smul c a)).trans (map_smul (stdCoronaQuot J) c (x.bddLift a))
+    (x.map_smul c a)).trans (_root_.map_smul (stdCoronaQuot J) c (x.bddLift a))
 
 theorem BusbyCycle.busbyFun_mul (x : BusbyCycle S J) (a a' : S) :
     x.busbyFun (a * a') = x.busbyFun a * x.busbyFun a' :=
   ((stdCoronaQuot_eq_iff (x.bddLift (a * a')) (x.bddLift a * x.bddLift a')).mpr
-    (x.map_mul a a')).trans (map_mul (stdCoronaQuot J) (x.bddLift a) (x.bddLift a'))
+    (x.map_mul a a')).trans (_root_.map_mul (stdCoronaQuot J) (x.bddLift a) (x.bddLift a'))
 
 theorem BusbyCycle.busbyFun_star (x : BusbyCycle S J) (a : S) :
     x.busbyFun (star a) = star (x.busbyFun a) :=
   ((stdCoronaQuot_eq_iff (x.bddLift (star a)) (star (x.bddLift a))).mpr
-    (x.map_star a)).trans (map_star (stdCoronaQuot J) (x.bddLift a))
+    (x.map_star a)).trans (StarHomClass.map_star (stdCoronaQuot J) (x.bddLift a))
 
 theorem BusbyCycle.busbyFun_zero (x : BusbyCycle S J) : x.busbyFun 0 = 0 := by
   have h0 : x.busbyFun 0 = x.busbyFun 0 + x.busbyFun 0 :=

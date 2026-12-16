@@ -1,5 +1,6 @@
 import Mathlib.Tactic.Group
 import Mathlib.Data.Matrix.Basis
+import Mathlib.Algebra.Field.ZMod
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.LeavittK2.Weyl.Basic
 import GroupApproximation.Leavitt.UniversalLeavittOver
 import GroupApproximation.Leavitt.ElementaryGroup
@@ -68,7 +69,7 @@ theorem elementaryUnit_mem_vertexStab (i j : Fin 4) (hij : i ≠ j) (hj : j ≠ 
     GroupApproximation.elementaryUnit i j hij a ∈ vertexStab := by
   show (1 + Matrix.single i j a) *ᵥ lastCol = lastCol
   have hj0 : lastCol j = 0 := by
-    show Pi.single (3 : Fin 4) (1 : BinL) j = 0
+    show (Pi.single (3 : Fin 4) (1 : BinL) : Fin 4 → BinL) j = 0
     exact Pi.single_eq_of_ne hj 1
   rw [Matrix.add_mulVec, Matrix.one_mulVec, Matrix.single_mulVec_eq, hj0, mul_zero, zero_smul,
     add_zero]

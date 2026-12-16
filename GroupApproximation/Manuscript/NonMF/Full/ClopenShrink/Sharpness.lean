@@ -29,7 +29,7 @@ namespace GroupApproximation.Full.NM11
 open GroupApproximation.Dynamics (IsWandering)
 
 /-- The 2-adic odometer `x ↦ x + 1`. -/
-def odometer : ℤ_[2] ≃ₜ ℤ_[2] :=
+noncomputable def odometer : ℤ_[2] ≃ₜ ℤ_[2] :=
   Homeomorph.addRight 1
 
 theorem odometer_apply (x : ℤ_[2]) : odometer x = x + 1 :=

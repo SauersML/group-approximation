@@ -118,7 +118,7 @@ inclusion `ℂ → A` (Blackadar 22.3.5).  `non_mf_group_notes.tex`,
 `thm:fixed-radical-membership` (UCT input). -/
 def characterSplitExtension [TopologicalSpace.SeparableSpace A] :
     SplitExtension (characterKernel χ) (SepNUCStarAlgebra.of A) (SepNUCStarAlgebra.of ℂ) where
-  incl := NonUnitalStarSubalgebra.subtype (characterKernelSubalgebra χ)
+  incl := NonUnitalStarSubalgebraClass.subtype (characterKernelSubalgebra χ)
   quot := χ.toNonUnitalStarAlgHom
   incl_injective := fun _ _ h => Subtype.ext h
   exact := fun a =>

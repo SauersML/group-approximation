@@ -186,6 +186,7 @@ theorem remFFRealization_of_equiv {P S : Type} [Group P] [Group S]
     ePα_mark_ne_one (D.alphaOfEquiv_injective e) haα
   exact ⟨hne, EPα.w (D.alphaOfEquiv e) a, hne, ePα_w_sq _ a⟩
 
+set_option linter.unusedVariables false in
 /-- **`rem:ff-realization` as one closed proposition**: all printed data are
 quantified inside. -/
 def FFRealizationStatement : Prop :=

@@ -22,6 +22,8 @@ Duke Math. J. 44 (1977), §4; Kasparov, J. Operator Theory 4 (1980), §7, Thm 2;
   `ObstructionSplitExtCorona`).
 -/
 
+set_option linter.unusedSectionVars false
+
 noncomputable section
 
 namespace GroupApproximation.Full.TWWSchafhauser
@@ -110,7 +112,7 @@ theorem toFun_split (T : StdSumOp J) (ξ η : (standardModule ℕ J).carrier) :
   have h : ((ξ, η) : (StdSum J).carrier) = (ξ, 0) + (0, η) := by
     show (ξ, η) = (ξ + 0, 0 + η)
     rw [add_zero, zero_add]
-  rw [h, Adjointable.map_add]
+  exact (congrArg T.toFun h).trans (Adjointable.map_add T (ξ, 0) (0, η))
 
 theorem toFun_split' (T : StdSumOp J) (p : (StdSum J).carrier) :
     T.toFun p = T.toFun (p.1, 0) + T.toFun (0, p.2) :=

@@ -85,7 +85,7 @@ noncomputable def rStar : WStar :=
   SemidirectProduct.inl (Lamp.single (stableLetter • baseCoset) a5)
 
 /-- The lamp subgroup `A₅^(X) ≤ W_{A₅}`. -/
-abbrev lampStar : Subgroup WStar :=
+noncomputable abbrev lampStar : Subgroup WStar :=
   (SemidirectProduct.inl : Lamp (alternatingGroup (Fin 5)) GstarCosets →* WStar).range
 
 /-- The printed `W_{A₅}` is the repository's `A₅`-lamp group. -/

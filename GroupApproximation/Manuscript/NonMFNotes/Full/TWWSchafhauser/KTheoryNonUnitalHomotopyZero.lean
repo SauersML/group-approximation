@@ -30,6 +30,8 @@ built on `Matrix`. The two small transfer lemmas `isStarProjection_ofMatrix` and
 `murrayVonNeumannEquiv_of_ofMatrix` cross between the two, as term-mode definitional equalities.
 -/
 
+set_option linter.unusedSectionVars false
+
 namespace GroupApproximation
 namespace Full
 namespace TWWSchafhauser

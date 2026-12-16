@@ -109,25 +109,26 @@ theorem matUnit_apply (i j : ℕ) (T : RepSpace B →L[ℂ] RepSpace B) (x : Spa
 theorem matUnit_add (i j : ℕ) (S T : RepSpace B →L[ℂ] RepSpace B) :
     matUnit B i j (S + T) = matUnit B i j S + matUnit B i j T := by
   refine ContinuousLinearMap.ext fun x => ?_
-  change lp.single 2 i ((S + T) (x j)) = lp.single 2 i (S (x j)) + lp.single 2 i (T (x j))
-  exact lp.single_add 2 i (S (x j)) (T (x j))
+  change (lp.single 2 i ((S + T) (x j)) : Space B) =
+    (lp.single 2 i (S (x j)) : Space B) + (lp.single 2 i (T (x j)) : Space B)
+  exact lp.single_add (E := fun _ : ℕ => RepSpace B) 2 i (S (x j)) (T (x j))
 
 theorem matUnit_smul (i j : ℕ) (c : ℂ) (T : RepSpace B →L[ℂ] RepSpace B) :
     matUnit B i j (c • T) = c • matUnit B i j T := by
   refine ContinuousLinearMap.ext fun x => ?_
-  change lp.single 2 i ((c • T) (x j)) = c • lp.single 2 i (T (x j))
-  exact lp.single_smul 2 i c (T (x j))
+  change (lp.single 2 i ((c • T) (x j)) : Space B) = c • (lp.single 2 i (T (x j)) : Space B)
+  exact lp.single_smul (E := fun _ : ℕ => RepSpace B) 2 i c (T (x j))
 
 theorem matUnit_zero (i j : ℕ) : matUnit B i j 0 = 0 := by
   refine ContinuousLinearMap.ext fun x => ?_
-  change lp.single 2 i ((0 : RepSpace B →L[ℂ] RepSpace B) (x j)) = 0
-  exact lp.single_zero 2 i
+  change (lp.single 2 i ((0 : RepSpace B →L[ℂ] RepSpace B) (x j)) : Space B) = 0
+  exact lp.single_zero (E := fun _ : ℕ => RepSpace B) 2 i
 
 theorem matUnit_neg (i j : ℕ) (T : RepSpace B →L[ℂ] RepSpace B) :
     matUnit B i j (-T) = -matUnit B i j T := by
   refine ContinuousLinearMap.ext fun x => ?_
-  change lp.single 2 i ((-T) (x j)) = -lp.single 2 i (T (x j))
-  exact lp.single_neg 2 i (T (x j))
+  change (lp.single 2 i ((-T) (x j)) : Space B) = -(lp.single 2 i (T (x j)) : Space B)
+  exact lp.single_neg (E := fun _ : ℕ => RepSpace B) 2 i (T (x j))
 
 theorem matUnit_sub (i j : ℕ) (S T : RepSpace B →L[ℂ] RepSpace B) :
     matUnit B i j (S - T) = matUnit B i j S - matUnit B i j T := by
@@ -141,7 +142,8 @@ theorem matUnit_mul_matUnit (i j k l : ℕ) (S T : RepSpace B →L[ℂ] RepSpace
     (if j = k then matUnit B i l (S * T) else 0) x
   by_cases h : j = k
   · rw [if_pos h, h]
-    exact congrArg (fun v => lp.single 2 i (S v)) (lp.single_apply_self 2 k (T (x l)))
+    exact congrArg (fun v : RepSpace B => (lp.single 2 i (S v) : Space B))
+      (lp.single_apply_self (E := fun _ : ℕ => RepSpace B) 2 k (T (x l)))
   · rw [if_neg h, lp.single_apply_ne 2 k _ h, map_zero]
     exact lp.single_zero 2 i
 

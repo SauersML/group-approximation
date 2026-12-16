@@ -45,7 +45,8 @@ theorem norm_gnsRep_sliceLeft_rep_le (φ : State A) (ρ : StarRep C K)
   have hmin : ‖spatialHom φ.gnsRep ρ x‖ ≤ minTensorNorm x := by
     have h := spatialNorm_le_minTensorNorm φ.gnsRep ρ x
     rwa [spatialNorm_apply] at h
-  have hmin0 : 0 ≤ minTensorNorm x := (norm_nonneg _).trans hmin
+  have hmin0 : 0 ≤ minTensorNorm x := 
+    le_trans (norm_nonneg (spatialHom φ.gnsRep ρ x)) hmin
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun ξ ↦ ?_
   have hkey := inner_spatialHom_apply_left φ.gnsRep ρ ξ (S ξ) η η' x
   have hval : vecFunctional φ.gnsRep ξ (S ξ) L = ⟪S ξ, S ξ⟫_ℂ := rfl

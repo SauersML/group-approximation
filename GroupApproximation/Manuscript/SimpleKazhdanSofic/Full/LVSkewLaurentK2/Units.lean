@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Group.Pi.Units
 import GroupApproximation.Leavitt.ElementaryGroup
 import GroupApproximation.Algebra.FinitaryLinearBinarySimple
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.Full.LVSkewLaurentK2.Interface
@@ -68,7 +69,8 @@ theorem piMatrixUnitsEquiv_apply_val {J : Type*} {A : J → Type*} [∀ j, Ring 
 the `j`-th coordinate of the coefficient. -/
 theorem piMatrixUnitsEquiv_elementaryUnit {J : Type*} {A : J → Type*} [∀ j, Ring (A j)]
     {ι : Type*} [Fintype ι] [DecidableEq ι] (k l : ι) (hkl : k ≠ l) (x : Π j, A j) (j : J) :
-    piMatrixUnitsEquiv (elementaryUnit k l hkl x) j = elementaryUnit k l hkl (x j) := by
+    piMatrixUnitsEquiv (ι := ι) (A := A) (elementaryUnit k l hkl x) j =
+      elementaryUnit k l hkl (x j) := by
   have h := elementaryMatrixUnitMap_elementaryUnit (ι := ι) (Pi.evalRingHom A j) k l hkl x
   apply Units.ext
   ext k' l'
@@ -79,10 +81,10 @@ that coordinate, and `1` in the others. -/
 theorem piMatrixUnitsEquiv_elementaryUnit_single {J : Type*} [DecidableEq J] {A : J → Type*}
     [∀ j, Ring (A j)] {ι : Type*} [Fintype ι] [DecidableEq ι]
     (k l : ι) (hkl : k ≠ l) (j : J) (a : A j) :
-    piMatrixUnitsEquiv (elementaryUnit k l hkl (Pi.single j a : Π j, A j)) =
+    piMatrixUnitsEquiv (ι := ι) (A := A) (elementaryUnit k l hkl (Pi.single j a : Π j, A j)) =
       Pi.mulSingle j (elementaryUnit k l hkl a) := by
   funext j'
-  rw [piMatrixUnitsEquiv_elementaryUnit]
+  rw [piMatrixUnitsEquiv_elementaryUnit (A := A) k l hkl (Pi.single j a) j']
   by_cases hj : j' = j
   · subst hj
     rw [Pi.single_eq_same, Pi.mulSingle_eq_same]
@@ -103,7 +105,7 @@ theorem units_mem_elementaryGroup_pi {J : Type*} [Fintype J] [DecidableEq J] {A 
         ((elementaryGroup ι (Π j, A j)).map
           (piMatrixUnitsEquiv (ι := ι) (A := A)).toMonoidHom).comap
           (MonoidHom.mulSingle (fun j => (Matrix ι ι (A j))ˣ) j) := by
-      refine Subgroup.closure_le.mpr ?_
+      refine (Subgroup.closure_le _).mpr ?_
       rintro _ ⟨k, l, hkl, a, rfl⟩
       show (Pi.mulSingle j (elementaryUnit k l hkl a) : Π j, (Matrix ι ι (A j))ˣ) ∈
         (elementaryGroup ι (Π j, A j)).map (piMatrixUnitsEquiv (ι := ι) (A := A)).toMonoidHom

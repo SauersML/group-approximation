@@ -37,9 +37,9 @@ theorem natExps_apply (n : ℕ) (i : Fin n) : natExps n i = ((i : ℕ) : ℤ) :=
 
 /-- The three-cycle `(0 1 2)` of `S₅` as a commutator of two commutators. -/
 theorem swap_commutator_eq_fin_five :
-    (⁅Equiv.swap (0 : Fin 5) 1, Equiv.swap 0 2⁆ : Equiv.Perm (Fin 5)) =
-      ⁅⁅Equiv.swap 0 1, Equiv.swap 0 3 * Equiv.swap 1 4⁆,
-        ⁅Equiv.swap 0 2, Equiv.swap 0 3 * Equiv.swap 2 4⁆⁆ := by
+    (⁅Equiv.swap (0 : Fin 5) 1, Equiv.swap (0 : Fin 5) 2⁆ : Equiv.Perm (Fin 5)) =
+      ⁅⁅Equiv.swap (0 : Fin 5) 1, Equiv.swap (0 : Fin 5) 3 * Equiv.swap (1 : Fin 5) 4⁆,
+        ⁅Equiv.swap (0 : Fin 5) 2, Equiv.swap (0 : Fin 5) 3 * Equiv.swap (2 : Fin 5) 4⁆⁆ := by
   decide +kernel
 
 /-- **WO-A1**: a three-cycle on a five-tower inside the room `V` lies in `N`. -/
@@ -71,8 +71,8 @@ theorem threeCycle_mem_of_room [TopologicalSpace X] [CompactSpace X] [T2Space X]
       ⁅towerPerm f U (natExps 5) hdisj' σ, towerPerm f U (natExps 5) hdisj' τ⁆ := fun σ τ => by
     rw [map_commutatorElement]
   have hthree : threeCycle f U = towerPerm f U (natExps 5) hdisj'
-      ⁅⁅Equiv.swap (0 : Fin 5) 1, Equiv.swap 0 3 * Equiv.swap 1 4⁆,
-        ⁅Equiv.swap 0 2, Equiv.swap 0 3 * Equiv.swap 2 4⁆⁆ := by
+      ⁅⁅Equiv.swap (0 : Fin 5) 1, Equiv.swap (0 : Fin 5) 3 * Equiv.swap (1 : Fin 5) 4⁆,
+        ⁅Equiv.swap (0 : Fin 5) 2, Equiv.swap (0 : Fin 5) 3 * Equiv.swap (2 : Fin 5) 4⁆⁆ := by
     show ⁅swapAlong f U, swapAlong (f * f) U⁆ = _
     rw [s1, s2, ← hφ, swap_commutator_eq_fin_five]
   have hsupp : ∀ σ : Equiv.Perm (Fin 5),

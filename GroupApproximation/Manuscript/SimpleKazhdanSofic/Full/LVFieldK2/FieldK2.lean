@@ -56,7 +56,7 @@ theorem Blk_faithful (hN : 3 ≤ N) (A : Finset (Fin N)) :
 theorem Blk_univ : Blk (Finset.univ : Finset (Fin N)) = ⊤ := by
   have hgen := PresentedGroup.closure_range_of (SteinbergGroup.relations (I := Fin N)
     (R := ZMod 2))
-  refine eq_top_iff.mpr (hgen.symm.le.trans (Subgroup.closure_le.mpr ?_))
+  refine eq_top_iff.mpr (hgen.symm.le.trans ((Subgroup.closure_le _).mpr ?_))
   rintro _ ⟨⟨i, j, hij, a⟩, rfl⟩
   change x (R := ZMod 2) i j hij a ∈ Blk Finset.univ
   rcases zmodTwo_eq_zero_or_one a with rfl | rfl

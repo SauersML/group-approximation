@@ -19,6 +19,8 @@ Here `‖M‖₂² = re tr(M⋆M)` is the unnormalized Hilbert--Schmidt norm, as
 `ContractionSqrtCommutatorControl`.
 -/
 
+set_option linter.unusedSectionVars false
+
 namespace GroupApproximation.Full.TWWSchafhauser.SqrtLeaf
 
 open Matrix

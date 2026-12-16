@@ -90,7 +90,6 @@ def transport (M : StableK2Model R A) (e : A ≃* A') : StableK2Model R A' where
   exists_cls a := by
     obtain ⟨n, k, hk, hka⟩ := M.exists_cls (e.symm a)
     refine ⟨n, k, hk, ?_⟩
-    change e (M.cls n k hk) = a
     rw [hka, MulEquiv.apply_symm_apply]
   exists_indexMap_eq n m k l hk hl hkl :=
     M.exists_indexMap_eq n m k l hk hl (e.injective hkl)

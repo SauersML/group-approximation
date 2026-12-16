@@ -56,6 +56,7 @@ theorem norm_trace_le_one_mul (x : Q) : ‖M.trace x‖ ≤ 1 * ‖x‖ := by
   rw [one_mul]
   exact M.norm_trace_le x
 
+include M in
 /-- A C⋆-algebra carrying a UHF model is nontrivial, since its trace is unital. -/
 theorem nontrivial : Nontrivial Q := by
   refine ⟨⟨0, 1, fun h ↦ ?_⟩⟩

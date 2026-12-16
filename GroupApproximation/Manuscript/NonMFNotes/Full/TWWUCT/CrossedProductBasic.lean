@@ -79,7 +79,7 @@ instance instGCStarAlgebraComplex (G : Type u) [Group G] : GCStarAlgebra G ℂ w
   act := 1
 
 theorem act_complex_apply {G : Type u} [Group G] (g : G) (z : ℂ) :
-    GCStarAlgebra.act (A := ℂ) g z = z :=
+    GCStarAlgebra.act (G := G) (A := ℂ) g z = z :=
   rfl
 
 section Equivariant

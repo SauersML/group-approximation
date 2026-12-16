@@ -72,10 +72,13 @@ theorem summable_weight_sq_mul_boundary (g : G) :
       (((AmenableActionSofic.boundary (D.sets n) g).card : ℝ) +
         (AmenableActionSofic.boundary (D.sets n) g⁻¹).card) := by
   obtain ⟨k, hk⟩ := D.seq_surj g
+  have hgeo : Summable fun n : ℕ ↦ 2 * (1 / 2 : ℝ) ^ n := summable_geometric_two.mul_left 2
+  have hshift : Summable fun m : ℕ ↦ 2 * (1 / 2 : ℝ) ^ (m + (k + 1)) :=
+    (summable_nat_add_iff (f := fun n : ℕ ↦ 2 * (1 / 2 : ℝ) ^ n) (k + 1)).mpr hgeo
   refine (summable_nat_add_iff (k + 1)).mp ?_
-  exact Summable.of_nonneg_of_le (fun m => by positivity)
-    (fun m => D.weight_sq_mul_boundary_le hk (by omega))
-    ((summable_nat_add_iff (k + 1)).mpr (summable_geometric_two.mul_left 2))
+  exact Summable.of_nonneg_of_le
+    (fun m => mul_nonneg (sq_nonneg _) (add_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)))
+    (fun m => D.weight_sq_mul_boundary_le (n := m + (k + 1)) hk (by omega)) hshift
 
 /-- The coordinates of the Haagerup cocycle `b(g)`. -/
 def cocycleFun (g : G) (i : ℕ × G) : ℝ :=

@@ -125,22 +125,21 @@ theorem regularMat_mul (K : Subgroup G) [Finite K] {g h : G} (hg : g ∈ K)
     (hh : h ∈ K) : regularMat K (g * h) = regularMat K g * regularMat K h := by
   rw [regularMat_of_mem K (K.mul_mem hg hh), regularMat_of_mem K hg,
     regularMat_of_mem K hh]
-  have hq : ((⟨g * h, K.mul_mem hg hh⟩ : K) : subgroupModel K) =
-      ((⟨g, hg⟩ : K) : subgroupModel K) * ((⟨h, hh⟩ : K) : subgroupModel K) := rfl
-  rw [hq, map_mul, Submonoid.coe_mul]
+  exact congrArg Subtype.val
+    (map_mul (Manuscript.MFRecognition.Sentences.finiteGroupRegularHom (subgroupModel K))
+      (⟨g, hg⟩ : K) (⟨h, hh⟩ : K))
 
 theorem regularMat_inv (K : Subgroup G) [Finite K] {g : G} (hg : g ∈ K) :
     regularMat K g⁻¹ = (regularMat K g)ᴴ := by
   rw [regularMat_of_mem K (K.inv_mem hg), regularMat_of_mem K hg]
-  have hq : ((⟨g⁻¹, K.inv_mem hg⟩ : K) : subgroupModel K) =
-      ((⟨g, hg⟩ : K) : subgroupModel K)⁻¹ := rfl
-  rw [hq, map_inv, ← Unitary.star_eq_inv, Unitary.coe_star,
-    Matrix.star_eq_conjTranspose]
+  exact congrArg Subtype.val
+    (map_inv (Manuscript.MFRecognition.Sentences.finiteGroupRegularHom (subgroupModel K))
+      (⟨g, hg⟩ : K))
 
 theorem regularMat_one (K : Subgroup G) [Finite K] : regularMat K 1 = 1 := by
   rw [regularMat_of_mem K K.one_mem]
-  have hq : ((⟨1, K.one_mem⟩ : K) : subgroupModel K) = 1 := rfl
-  rw [hq, map_one, Submonoid.coe_one]
+  exact congrArg Subtype.val
+    (map_one (Manuscript.MFRecognition.Sentences.finiteGroupRegularHom (subgroupModel K)))
 
 theorem card_subgroupModel_pos (K : Subgroup G) [Finite K] :
     0 < Fintype.card (subgroupModel K) :=

@@ -58,7 +58,7 @@ theorem hopfSubgroupMap_ker (f : F →* G) :
 
 /-- **Hopf formula, literal subquotient form**: `(R ∩ [F,F]) / [F,R] ≃* hopfMultiplier f`. -/
 noncomputable def hopfQuotientEquiv (f : F →* G) :
-    (f.ker ⊓ commutator F) ⧸ ⁅(⊤ : Subgroup F), f.ker⁆.subgroupOf (f.ker ⊓ commutator F) ≃*
+    ↥(f.ker ⊓ commutator F) ⧸ ⁅(⊤ : Subgroup F), f.ker⁆.subgroupOf (f.ker ⊓ commutator F) ≃*
       hopfMultiplier f :=
   (QuotientGroup.quotientMulEquivOfEq (hopfSubgroupMap_ker f)).symm.trans
     (QuotientGroup.quotientKerEquivOfSurjective
@@ -114,7 +114,7 @@ def hopfMultiplierMap (f : F →* G) (g : F' →* G') (φ : F →* F')
   toFun y := ⟨hopfQuotientMap f g φ hker y,
     map_hopfMultiplier_le f g φ hker (Subgroup.mem_map_of_mem _ y.2)⟩
   map_one' := Subtype.ext (map_one (hopfQuotientMap f g φ hker))
-  map_mul' y z := Subtype.ext (map_mul (hopfQuotientMap f g φ hker) y z)
+  map_mul' y z := Subtype.ext (map_mul (hopfQuotientMap f g φ hker) y.1 z.1)
 
 end Functoriality
 

@@ -27,6 +27,8 @@ same trace have literally the same diagonal `D`, and `D * U*` implements
   equivalent, in `M_N(ℂ)`.
 -/
 
+set_option linter.unusedSectionVars false
+
 namespace GroupApproximation.Full.TWWSchafhauser
 
 open Matrix

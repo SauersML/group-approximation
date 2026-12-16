@@ -57,8 +57,10 @@ theorem summable_prod_of_nonneg {β γ : Type*} {a : β × γ → J} (ha : ∀ p
     rw [hA2]
     refine le_trans (norm_sum_le _ _) (le_trans ?_ hδε)
     have hrow : ∀ b ∈ S₀,
-        ‖∑ c ∈ (t.image Prod.snd).filter (fun c => c ∉ R b), a (b, c)‖ ≤ δ := fun b _ =>
-      (hR b _ (Finset.disjoint_left.mpr fun _ hc hcR => (Finset.mem_filter.mp hc).2 hcR)).le
+        ‖∑ c ∈ (t.image Prod.snd).filter (fun c => c ∉ R b), a (b, c)‖ ≤ δ := fun b _ => by
+      have hdisj : Disjoint ((t.image Prod.snd).filter fun c => c ∉ R b) (R b) :=
+        Finset.disjoint_left.mpr fun _ hc hcR => (Finset.mem_filter.mp hc).2 hcR
+      exact (hR b _ hdisj).le
     have h := Finset.sum_le_card_nsmul S₀ _ δ hrow
     rwa [nsmul_eq_mul] at h
   -- the pairs of `t` whose first coordinate avoids `S₀`: dominated by row sums off `S₀`

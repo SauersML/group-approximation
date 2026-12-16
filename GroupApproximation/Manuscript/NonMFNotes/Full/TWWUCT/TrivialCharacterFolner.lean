@@ -25,6 +25,8 @@ namespace GroupApproximation.Full.TWWUCT
 open Filter Topology ReducedGroupCStarTrace
 open scoped ENNReal
 
+set_option linter.unusedSectionVars false
+
 universe u
 
 variable {G : Type u} [Group G]
@@ -69,8 +71,8 @@ theorem norm_leftRegular_indicatorVec_sub_le (A : Finset G) (g : G) :
   have hb : (0 : ℝ) ≤ ((AmenableActionSofic.boundary A g).card : ℝ) +
       (AmenableActionSofic.boundary A g⁻¹).card := by positivity
   refine lp.norm_le_of_forall_sum_le hp (Real.sqrt_nonneg _) fun s ↦ ?_
-  simp only [leftRegular_indicatorVec_sub_apply, Complex.norm_real, norm_rpow_two_toReal,
-    rpow_two_toReal, Real.norm_eq_abs, sq_abs]
+  simp only [leftRegular_indicatorVec_sub_apply, Complex.norm_real, rpow_two_toReal,
+    Real.norm_eq_abs, sq_abs]
   rw [Real.sq_sqrt hb]
   exact sum_jump_sq_le A g s
 

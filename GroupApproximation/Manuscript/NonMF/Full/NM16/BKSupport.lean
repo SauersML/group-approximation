@@ -131,7 +131,7 @@ theorem localization_exists_coeff {ι : Type} [Fintype ι] [DecidableEq ι]
     (f : (ι → ℂ) →L[ℂ] ℂ) : ∃ c : ι → ℂ, ∀ z, f z = ∑ p, c p * z p :=
   ⟨fun p ↦ f fun j ↦ if p = j then 1 else 0, fun z ↦
     (LinearMap.pi_apply_eq_sum_univ (f : (ι → ℂ) →ₗ[ℂ] ℂ) z).trans
-      (Finset.sum_congr rfl fun p _ ↦ (smul_eq_mul _ _).trans (mul_comm _ _))⟩
+      (Finset.sum_congr rfl fun _ _ ↦ (smul_eq_mul _ _).trans (mul_comm _ _))⟩
 
 /-- Pairing coefficients with a vector state is the quadratic form of `H_n`. -/
 theorem localization_sum_coeff_vectorState (X : ℕ → FiniteModel) [∀ n, Nonempty (X n)]

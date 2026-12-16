@@ -113,7 +113,9 @@ theorem finite_ker_windowMap (S : Finset ((i : I) × B i)) :
       (⟨((k : window I B S) : BlockClifford I B), hmem k⟩ :
         ({1, sign I B} : Set (BlockClifford I B)))) ?_
   intro k k' h
-  exact Subtype.ext (Subtype.ext (congrArg Subtype.val h))
+  have h2 : ((k : window I B S) : BlockClifford I B) = ((k' : window I B S) : BlockClifford I B) :=
+    congrArg (fun z : ({1, sign I B} : Set (BlockClifford I B)) => (z : BlockClifford I B)) h
+  exact Subtype.ext (Subtype.ext h2)
 
 /-- If `S` contains every site of each of its blocks, `windowMap` is onto:
 the lamps hit the coordinate flips, which generate each factor. -/

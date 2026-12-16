@@ -185,8 +185,11 @@ theorem tailQuotientLinear_mul (hl : l ≤ atTop) (a b : A) :
       (tailSeq M N (a * b) - tailSeq M N a * tailSeq M N b) = 0 :=
     (TracialUltraproduct.tracialMatrixQuotientMk_eq_zero_iff (tailSpace M N) l _).mpr
       ((tendsto_hsNorm_tailSeq_mul M N a b).mono_left hl)
-  rw [map_sub, map_mul, sub_eq_zero] at hzero
-  exact hzero
+  have hsub := RingHom.map_sub (TracialUltraproduct.tracialMatrixQuotientMk (tailSpace M N) l)
+    (tailSeq M N (a * b)) (tailSeq M N a * tailSeq M N b)
+  have hmul := RingHom.map_mul (TracialUltraproduct.tracialMatrixQuotientMk (tailSpace M N) l)
+    (tailSeq M N a) (tailSeq M N b)
+  exact (sub_eq_zero.mp (hsub.symm.trans hzero)).trans hmul
 
 /-- **The model as a unital ⋆-homomorphism into the tracial matrix quotient**
 (Schafhauser 2020, §3), along any filter finer than `atTop`. -/
