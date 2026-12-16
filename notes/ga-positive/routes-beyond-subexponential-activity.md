@@ -1,39 +1,51 @@
-# Soficity of V_d(G) beyond subexponential activity: what was tried (2026-12-15)
+# Soficity of V_d(G) beyond subexponential activity (2026-12-15)
 
-Lane ga-positive. Nothing here is reviewed; these are working notes, not claims. The established case is
-`subexponential-activity-rn-groups-are-sofic`. Not decided there: `V_d(G)` for a self-similar `G` of exponential activity, for
-example `Z^2` with an expanding integer matrix, the lamplighter group, free groups, or a Kazhdan group. Some groups of
-exponential activity are sofic for other reasons, for example the group flipping every letter; see the claim.
+Lane ga-positive. Working notes, not claims; nothing in this file is reviewed. Two cases are established elsewhere:
+`subexponential-activity-rn-groups-are-sofic`, and `expanding-matrix-rn-groups-are-sofic`, which covers `Z^r` with any
+expanding integer matrix, in particular `V_4(Z^2)`. An earlier version of this file listed `V_4(Z^2)` as open and
+described five routes that failed for it. Four of them were attempts to prove soficity. They fail for one reason, and
+the second theorem gets around it.
 
 Notation: `k^(v)` is the element acting as `k` in `G` on the cylinder of `v`. The basic relation is
 `k^(v) = pi * prod_x (k|_x)^(vx)`, with `pi` in `V_d` permuting the children of `v` as `k` does.
 
-1. **Labels on pointers instead of pushing down.** Let a pointer carry a label in `G`, or in a finite quotient, and
-   let `k^(v)` only change the label of the pointer to the cell at `v`. The two sides of the basic relation then differ
-   by a change of frame of that cell. The path from the root does not see it, but every other pointer to the cell
-   does, and in a random pointer structure a cell has about `d` incoming pointers. To repair this one needs an action
-   of a copy of `V_d(G)` on nodes with `G`-frames that extends prefix replacement up to finitely many nodes. For
-   `k` fixing the first level the left side puts the label `k` on `v` and the right side puts none there. I found no
-   such action, and for level-transitive recurrent `G` a counting argument with `(G,G)`-bisets suggests there is none.
-   Amenability of `G` does not help with this point.
-2. **Labels in finite quotients.** Pushing a label through a cell loses one level of precision. For faithful infinite
-   `G` no finite quotient is closed under taking sections, so the loss cannot be avoided exactly. Letting precision
-   vary from cell to cell fails too: after a rotation a cell must be more precise than its new children, and by
-   symmetry that has probability at most about 1/2.
-3. **Cutting at a fixed depth `N`.** `h^(N) g^(N)` and `(hg)^(N)` differ by an element of `V` supported at depth about
-   `N`. It is not close to the identity in any model of `V`, so depth gives no small error.
-4. **Marks with a higher density, or dependent marks.** The proof needs no mark near the root with probability close
-   to 1, so the density must tend to 0, and then the open part of a tree of branching number above 1 is infinite with
-   positive probability. `V` acts highly transitively on nodes, so an invariant random marking should be a mixture of
-   independent ones; dependent marks do not look like a way out.
-5. **The negative side for Kazhdan `G`.** Compare the sizes of the expander components of `G^(v)` and `G^(vx)` in a
-   sofic model. Conjugacy in `V_d(G)` makes them equal in distribution, and commuting copies force the component of a
-   product to be large. This gives a contradiction only if the first-level stabilizer has large orbits in the
-   *product* of the components of its sections. For arithmetic groups the sections at different letters are conjugate
-   over the rationals, so modulo a coprime number the orbit is a graph and not the product, and nothing contradicts.
-   Consistently, `kazhdan-subgroups-of-rover-nekrashevych-groups-are-rf` leaves no obvious property (T) obstruction.
+## The common reason
 
-**Suggested next test cases.** `V_4(Z^2)` for the matrix `2I`, and `C({0,1}^omega, H) x| V` for a sofic `H` that is not
-locally embeddable into finite groups. The second is the same problem with the recursion `h -> (h,h)`. For `H` locally
-embeddable into finite groups it should be sofic, by approximating `H` with finite groups `Q` and embedding
-`C({0,1}^omega, Q) x| V` in `V`.
+Each route keeps a cell of the pointer structure whole when a group element cuts it. Then `k` has to be pushed down and
+stopped somewhere, on a finite set of cells chosen in the same way for all states:
+
+1. *Labels on pointers*: stop at `v` itself. The two sides of the basic relation then differ for the other pointers into the cell.
+2. *Labels in finite quotients*: stop where the precision is used up, one level per push.
+3. *Cutting at a fixed depth*: stop at depth `N`. The error is a nontrivial element of `V`.
+4. *Denser or dependent marks*: stop at the marks.
+
+No such choice can be asymptotically equivariant when the active set of `k` is large. Sketch for `V_4(Z^2)`: the words where the
+translation by `(1,0)` has a nontrivial section are the cells that meet the line `{-1} x Z_2`. Elements of `V_4` that preserve this line
+act on it through all of `V_2`. An asymptotically invariant random finite partition of the line into cells would give an
+invariant mean on a `V_2`-set with finite stabilizers, so `V_2` would be amenable, which is false. For the one-dimensional odometer the active set is a
+point, only the scalings at that point act, and stopping works.
+
+## The way around it
+
+Do not stop. Let a cell be a finite torus of frames, and when it is cut, move what is attached to it frame by frame, by
+the honest action on pairs (point, scale). The loss of precision in route 2 becomes an error at the boundary of a
+fundamental domain, which is small because `Z^r` is amenable. So the obstruction was in the models, not in the group, and it is not
+the start of a proof that `V_4(Z^2)` is not sofic.
+
+## The negative side for Kazhdan G (still without result)
+
+Compare the sizes of the expander components of `G^(v)` and `G^(vx)` in a sofic model. Conjugacy in `V_d(G)` makes them equal in
+distribution, and commuting copies force the component of a product to be large. This gives a contradiction only if the first-level
+stabilizer has large orbits in the *product* of the components of its sections. For arithmetic groups the sections at different letters are
+conjugate over the rationals, so modulo a coprime number the orbit is a graph and not the product, and nothing contradicts. Consistently,
+`kazhdan-subgroups-of-rover-nekrashevych-groups-are-rf` leaves no obvious property (T) obstruction.
+
+## What to try next
+
+- *Amenable `G` in general.* The proof for `Z^r` uses three things: a finite quotient of `G` with a fundamental domain of small boundary; that the
+  first-level stabilizer maps isomorphically to `G`, transitively on letters; and that a frame is determined by a germ. The first holds for every
+  residually finite amenable `G`. The other two fail for general `G`, so the action on frames needs a new idea there.
+- *Non-amenable `G`*, for example free groups or arithmetic groups: the fundamental domains have large boundary. Not decided.
+- `C({0,1}^omega, H) x| V` for a sofic `H` that is not locally embeddable into finite groups: the recursion is `h -> (h,h)`. Not decided.
+- *Letterwise groups* `V_d(H)`, `H <= Sym(d)` finite, are settled in the literature: they embed in `V` (Bodart, D'Angeli, Perego and Rodaro,
+  arXiv:2608.02111, Theorem B), so they are sofic.

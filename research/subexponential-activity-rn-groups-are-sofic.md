@@ -49,11 +49,13 @@ truncation is exactly multiplicative, and subexponential activity is what guaran
 **Where it stops.** If `k` is a state of exponential activity in a finite automaton and the marks are rare
 enough, then with positive probability the truncated `k` still changes infinitely many places. The proof
 needs rare marks, so it does not apply. Soficity of `V_d(G)` is then not decided here in general, though it can
-hold for other reasons. For example let `d = 2` and let `k` flip every letter, so `theta_k(m) = 2^m`. The
+hold for other reasons. For `Z^r` with an expanding integer matrix, which has exponential activity already for `r = 2` and the
+matrix `2I`, it is proved by a different model in `expanding-matrix-rn-groups-are-sofic`. As a simpler example let `d = 2` and let `k` flip every letter, so `theta_k(m) = 2^m`. The
 homeomorphism `y_1 = x_1`, `y_(i+1) = x_i + x_(i+1)` mod 2 turns `k` into the flip of the first letter and turns
 prefix replacements followed by powers of `k` into prefix replacements one letter deeper, so `V_2(<k>)` embeds in
 `V_2` and is sofic. (Bleak, Donoven and Jonusas, arXiv:1410.8726, show that such letterwise groups `V_n(G)`,
-`G <= S_n`, are isomorphic to `V_n` exactly when `G` acts freely on the letters.)
+`G <= S_n`, are isomorphic to `V_n` exactly when `G` acts freely on the letters. For every `G <= S_n` they embed in `V`:
+Bodart, D'Angeli, Perego and Rodaro, arXiv:2608.02111, Theorem B.)
 
 What the proof needs of `k` is only that independent marks of any positive density almost surely cut the tree
 `{w : k|_w != 1}` to a finite one. Subexponential growth is sufficient for this, not necessary.
