@@ -498,6 +498,13 @@ theorem evIn_eq {S : Set X} (T : Transport S G) {γ : C(I, X)} (h : ∀ t, γ t 
     evIn T γ = T.ev (into γ h) :=
   dif_pos h
 
+/-- Around a square that stays in the subspace. -/
+theorem evIn_square {S : Set X} (T : Transport S G) {K : C(I × I, X)} (h : ∀ z, K z ∈ S) :
+    evIn T (row K 0) * evIn T (col K 1) = evIn T (col K 0) * evIn T (row K 1) := by
+  rw [evIn_eq T (γ := row K 0) (fun t ↦ h (t, 0)), evIn_eq T (γ := col K 1) (fun t ↦ h (1, t)),
+    evIn_eq T (γ := col K 0) (fun t ↦ h (0, t)), evIn_eq T (γ := row K 1) (fun t ↦ h (t, 1))]
+  exact T.square (into K h)
+
 /-- The values of a family of transports on the sets of a cover. -/
 noncomputable def localTransport {U : ι → Set X} (hU : ∀ i, IsOpen (U i))
     (hc : ∀ x, ∃ i, x ∈ U i) (T : ∀ i, Transport (U i) G)
@@ -530,14 +537,7 @@ noncomputable def localTransport {U : ι → Set X} (hU : ∀ i, IsOpen (U i))
     rw [e1, e2, seg_zero_one] at e
     rw [evIn_eq (T i) h1, evIn_eq (T i) h2, evIn_eq (T i) hac]
     exact e
-  square i K h := by
-    change evIn (T i) (row K 0) * evIn (T i) (col K 1) =
-      evIn (T i) (col K 0) * evIn (T i) (row K 1)
-    rw [evIn_eq (T i) (γ := row K 0) (fun t ↦ h (t, 0)),
-      evIn_eq (T i) (γ := col K 1) (fun t ↦ h (1, t)),
-      evIn_eq (T i) (γ := col K 0) (fun t ↦ h (0, t)),
-      evIn_eq (T i) (γ := row K 1) (fun t ↦ h (t, 1))]
-    exact (T i).square (into K h)
+  square i _ h := evIn_square (T i) h
 
 /-- **Van Kampen without base points.** -/
 theorem gluesOverCover.{u, v, w} : GluesOverCover.{u, v, w} := by

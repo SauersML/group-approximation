@@ -58,13 +58,14 @@ variable {X Y G H : Type*} [TopologicalSpace X] [TopologicalSpace Y] [Group G] [
 /-- The transport of the image paths. -/
 def comap (T : Transport X G) (f : C(Y, X)) : Transport Y G where
   hol p := T.hol (p.map f.continuous)
-  hol_trans p q := by rw [Path.map_trans, T.hol_trans]
+  hol_trans p q :=
+    (congrArg (fun r ↦ T.hol r) (Path.map_trans p q f.continuous)).trans (T.hol_trans _ _)
   hol_congr h := T.hol_congr (h.map f)
 
 /-- The same transport, seen in another group. -/
 def push (T : Transport X G) (f : G →* H) : Transport X H where
   hol p := f (T.hol p)
-  hol_trans p q := by rw [T.hol_trans, map_mul]
+  hol_trans p q := (congrArg f (T.hol_trans p q)).trans (map_mul f _ _)
   hol_congr h := congrArg f (T.hol_congr h)
 
 /-- Only contractible loops get `1`. -/
