@@ -56,9 +56,6 @@ for t in last:
     for i in range(3):
         total[t[i]] += ang(V[t[i-1]], V[t[i]], V[t[(i+1) % 3]])
 curv = [2*math.pi-x for x in total]
-bad = 0
-for (a, b), t in edge.items():
-    if (b, a) in edge and t in set(last[:0]): bad += 1
 print('vertices', len(V), 'smallest curvature', min(curv), 'sum/4pi', sum(curv)/4/math.pi)
 kap = {}
 def k(t):

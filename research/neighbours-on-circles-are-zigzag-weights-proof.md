@@ -5,6 +5,7 @@ kind: route
 title: Send a vertex to infinity, compare the two views of an edge, and count angles
 target: neighbours-on-circles-are-zigzag-weights
 requires: []
+artifacts: [research/artifacts/op-rings/six-neighbours-on-a-circle.svg, research/artifacts/op-rings/six_neighbours_check.py]
 ---
 ## 1. The two views of an edge
 
@@ -134,3 +135,5 @@ Let `d = d(v) >= 5` and let all vertices at distance `1` and `2` from `v` have d
 Moreover `p_i = (u_i; S_i)`, and across `w_{i+1} u_i` also `(u_i; S_i) = (w_{i+1}; Q_{i+1}) = q_{i+1}`. So `p = q`. The first equation gives `p = πd - 2A`, the third then gives `m = πd - A - p = A`, and the second becomes `2A + 3πd - 6A + A = 2πd`, that is, `πd = 3A = 6π`. So `d = 6`.
 
 *The two applications.* If one vertex of a triangulation of the plane has degree different from `6` and all others have degree `6`, the theorem excludes a circle drawing for degree at least `5`, and for degree `3` or `4` Section 3 does, because the triangulation would be a finite one. On a geodesic dome all degrees are `5` or `6`; if the vertices of degree `5` have distances at least `3`, all vertices at distance `1` and `2` from one of them have degree `6`. ∎
+
+**A numerical check, not part of the proof.** The script `research/artifacts/op-rings/six_neighbours_check.py` takes ten values of `δ` between `-59°` and `59°` and `49` points of the lattice for each. In all cases the images of the six neighbours lie on a circle of radius `1`, up to rounding, and go once around the image of the point, in the right order. For the capped antiprisms with `n = 5, ..., 12` it confirms that the five neighbours of every `u_k` lie on a circle. It does not test Theorem 1, Theorem 4 or the uniqueness statements. The picture on the page of the theorem was drawn by the same script.

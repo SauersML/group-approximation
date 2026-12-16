@@ -20,6 +20,10 @@ So a non-linear question about circles becomes a system of linear equations, one
 
 are the vertices of a triangulation of the plane by straight triangles with six triangles at every vertex, and the six neighbours of every point lie on a circle of radius `1`. For `P = 2` this is the triangular lattice. For different `P` with `Im P >= 0` the drawings are not Moebius equivalent.
 
+![Three triangulations of the plane from the family, each with two marked points and the circles through their six neighbours](artifacts/op-rings/six-neighbours-on-a-circle.svg)
+
+*Three members of the family: `P = 2`, the triangular lattice, then `|P| = 1.95` and `|P| = 1.83`. In each of them two points (white) are marked, with the circle through their six neighbours. Both circles have radius `1`. The red point stays the centre of its circle, the blue one moves away from it.*
+
 **Theorem 3 (polyhedra).** Let `Q` be a convex polyhedron with triangular faces and with all corners on a sphere, such that the neighbours of every corner lie in one plane.
 
 1. If a corner has degree `3`, then `Q` is a tetrahedron. If a corner has degree `4`, then `Q` has the type of the octahedron.
