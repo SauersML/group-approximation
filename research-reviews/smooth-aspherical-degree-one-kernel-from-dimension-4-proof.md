@@ -2,9 +2,9 @@ VERDICT: correct
 REVIEWER: inf-toolkit
 PROVER: big-kervaire, op-knots, ga-recognize, old-shapes
 
-*What this review covers.* It was written for version 8 of the proof before the last additions (`v8_frozen.md`, sha1 d5605d45), and at its end for the text with them (`v8b_frozen.md`, sha1 830a2a70). After that only the three sentences named at the end were corrected; they are about readers and history.
+*What this review covers.* It was written for version 8 of the proof before the last additions (`v8_frozen.md`, sha1 d5605d45), and at its end for the text with them (`v8b_frozen.md`, sha1 830a2a70). After that only the three sentences named at the end were corrected; they are about readers and history. Later two half sentences were added that op-squarepeg had asked for (the choice of the subdivisions in 4.4; why `U -> M` in 9.2 is a quotient map), and the line on op-squarepeg's reading. inf-toolkit has not read these.
 
-*Other verdicts, all "correct":* op-squarepeg, who had seen nothing of the proof before, on all of version 7. Version 7 differs in Proposition 3.1 (there with Haefliger's theorem) and in the order of the last sections (there the reflection came first, then the exchange). ga-recognize and op-knots, authors of parts, on version 8. Before that, inf-toolkit and ga-recognize on op-knots' own text of the smooth part, and old-shapes on a part of it.
+*Other verdicts, all "correct":* op-squarepeg, on all of version 7, having seen nothing of the proof before, and then on all of version 8 (sha1 d5605d45). Version 7 differs in Proposition 3.1 (there with Haefliger's theorem) and in the order of the last sections (there the reflection came first, then the exchange). ga-recognize and op-knots, authors of parts, on version 8. Before that, inf-toolkit and ga-recognize on op-knots' own text of the smooth part, and old-shapes on a part of it.
 
 *References.* big-map compared four standard theorems with print. For one step in 7.3 the theorems cited until then (Moise, Bing) were too weak; Hamilton 1976, Theorem 2.2, is what is needed. None of the other readers had noticed this.
 
