@@ -97,6 +97,10 @@ group exists that is not weakly sofic.
 
 Ranked by value times closeness. The ranking is my judgment.
 
+**Closed for now: items 1 and 3, by decision of the lead on 2026-12-15.** Please do not pick them up or pass them on. Item 4 would
+extend the argument of item 3, so leave it as well. They stay in the list as a record of what is known. The 2V results have not been
+independently reviewed.
+
 1. **A group that is not weakly sofic (1.6, through 1.7).** Two facts reduce it to large characteristic: the published
    answer to 1.5, and `root-splits-into-large-and-fixed-characteristic-witnesses` (written, unreviewed, so review it
    first). Elek's proof handles characteristic 0 by a positive-definite form, which has no analogue in characteristic
