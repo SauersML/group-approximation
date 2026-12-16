@@ -10,6 +10,8 @@ distinct_from:
   thompson-f-relator-system-stable-in-permutations: that is the open root; this closes the measured amalgam route (Dykema--Kerr--Pichot, Paunescu) left open by the algebraic closure node at finite depth, and names directed unions and products as its survivors.
 ---
 
+**Decided (2026-12-16).** `F` is not amenable, by a theorem of OpenAI (`thompson-f-is-not-amenable`). So parts 2 to 4 hold without a hypothesis: `what-follows-from-nonamenability-of-thompson-f`.
+
 **ESTABLISHED (unreviewed).** Proof:
 `thompson-f-relations-not-finite-hyperfinite-amalgam-trees-proof`.
 

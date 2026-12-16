@@ -15,6 +15,8 @@ artifacts:
   - experiments/monod-hz-prechain-2026-09-17/golden_prechain_check.out
 ---
 
+**Decided (2026-12-16).** `F` is not amenable, by a theorem of OpenAI (`thompson-f-is-not-amenable`). So `H(Z)` is not amenable, and Monod's Problem 12 has the answer no: `what-follows-from-nonamenability-of-thompson-f`. The text below was written while this was open.
+
 **ESTABLISHED** (lane proof, not reviewed) by `monod-h-z-amenable-iff-f-proof`. The embedding step
 imports Kim–Koberda–Lodha. The other direction is the established local conjugacy into F.
 

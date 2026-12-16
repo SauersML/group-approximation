@@ -8,7 +8,9 @@ artifacts:
   - research/artifacts/fpbs/query-strong-converse.md
 ---
 
-OPEN CONSTRUCTION. For every locally finite Cayley graph G of a
+**ESTABLISHED (2026-12-16), without content,** by `fpbs-optimistic-budget-hypothesis-never-holds`. The hypothesis `p_c(G)=p_u(G)` never holds, by OpenAI's theorem (`fpbs-benjamini-schramm-universal`). The text below was written while that was open.
+
+The construction that was asked for. For every locally finite Cayley graph G of a
 nonamenable group, put c=p_c(G), rho=the lazy-walk operator norm, and
 lambda=-log rho. Under the hypothesis p_c(G)=p_u(G), there exist
 q in (c,1), b with 0<b<lambda/k(q,c), and finite deterministic

@@ -11,6 +11,8 @@ distinct_from:
 artifacts: []
 ---
 
+**Decided (2026-12-16).** `F` is not amenable, by a theorem of OpenAI (`thompson-f-is-not-amenable`). So the statement holds without its first hypothesis: `what-follows-from-nonamenability-of-thompson-f`.
+
 **ESTABLISHED** (the implication, conditional on its hypothesis) by
 `thompson-t-bernoulli-euler-splittings-need-amenable-f-proof`.
 

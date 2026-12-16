@@ -11,7 +11,9 @@ distinct_from:
   fpbs-stationary-boundary-half-tilt-dies-on-amenable-lamplighter: that kills stationary boundary inputs for [BT] on an amenable lamplighter and proves the ceiling p^nu_t <= exp(-h/2); this is the open universal statement
 ---
 
-**OPEN ([BT]).** Let `G = Cay(Gamma,S)` be a Cayley graph of a finitely
+**ESTABLISHED (2026-12-16)** by `fpbs-boundary-half-tilt-from-operator-threshold`. OpenAI proved that `p_c` lies strictly below the `l2` operator threshold on every nonamenable Cayley graph (`fpbs-operator-threshold-exceeds-pc`). The Poisson boundary of the lazy walk then has the two properties, with `chi^nu_(1/2)(p) <= ||T_p||_(2->2)` and `h_nu >= 2 log(1/r)`, where `r` is the norm of the lazy walk. **What this changes for us:** [BT] is a theorem, but no longer a way to `p_c < p_u`, because its proof uses a stronger theorem. The text below was written while it was open.
+
+**Statement ([BT]).** Let `G = Cay(Gamma,S)` be a Cayley graph of a finitely
 generated nonamenable group. Then there are a standard Borel `Gamma`-space `Z`
 and a quasi-invariant probability `nu` on it with the following two properties:
 

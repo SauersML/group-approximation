@@ -12,6 +12,8 @@ artifacts:
   - research/f-vn-rigidity-invariants-cannot-decide-amenability-proof.md
 ---
 
+**Decided (2026-12-16).** `F` is not amenable, by a theorem of OpenAI (`thompson-f-is-not-amenable`). So all properties in part (A) fail for `L(F)`; for instance it is not solid: `what-follows-from-nonamenability-of-thompson-f`.
+
 **ESTABLISHED (written proof; not Lean-verified).** Parts (A1), (A2),
 (A4) and (B1) are proved in-graph. They use only the elementary halves of
 Connes' theorem, and the route reproves both. The other parts rest on

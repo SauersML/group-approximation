@@ -11,6 +11,8 @@ artifacts:
   - research/artifacts/thompson-f-monomial-doubling-2026-09-13.md
 ---
 
+**Decided (2026-12-16).** `F` is not amenable, by a theorem of OpenAI (`thompson-f-is-not-amenable`). So part 2 applies: `S_(m+1,m+d+1)` is doubling for some `d, m`: `what-follows-from-nonamenability-of-thompson-f`. We do not know the smallest ones.
+
 **ESTABLISHED** through `thompson-f-nonamenable-iff-some-monomial-set-doubles-proof`
 (direct proof from standard facts; not independently reviewed; no priority claimed).
 

@@ -9,7 +9,7 @@ distinct_from:
   outer-extensions-of-fp-simple-groups-are-isolated: that is the theorem that such extensions are isolated; this is the open universality statement asking every decidable input to sit inside one.
 ---
 
-**OPEN.**
+**ESTABLISHED (2026-12-16)** by `outer-extension-hosts-from-boone-higman`, with `Q = 1`. It is an immediate consequence of the Boone--Higman conjecture, which OpenAI proved (`boone-higman-conjecture`). The text below was written while that was open.
 
 **Statement.** For every finitely generated group `G` with solvable word
 problem there is an extension `1 → S → I → Q → 1` with

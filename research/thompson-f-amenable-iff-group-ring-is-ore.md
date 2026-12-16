@@ -7,6 +7,8 @@ distinct_from:
   kaplansky-zero-divisor-conjecture: that asks for zero divisors in group rings of torsion-free groups; this uses the known absence of zero divisors for F to turn amenability into the Ore condition.
 ---
 
+**Decided (2026-12-16).** `F` is not amenable, by a theorem of OpenAI (`thompson-f-is-not-amenable`). So `K[F]` is not an Ore domain, for every field `K`: `what-follows-from-nonamenability-of-thompson-f`. No explicit pair without a common multiple is known to us.
+
 **ESTABLISHED by citation plus standard facts.** For a field `K`, `F` is amenable
 iff `K[F]` is an Ore domain: every two nonzero elements `a, b` have nonzero
 `u, v` with `au = bv`, and symmetrically on the other side.

@@ -10,7 +10,7 @@ distinct_from:
   permutational-boone-higman-conjecture: that asks for a finitely presented overgroup with a type (A) action; by the hand remark below that implies this, and no converse is known.
 ---
 
-**OPEN.**
+**ESTABLISHED (2026-12-16)** by `locally-moving-hosts-from-type-a-actions`. It follows from OpenAI's theorem that every finitely generated group with solvable word problem lies in a group with a type (A) action (`permutational-boone-higman-conjecture`). The text below was written while that was open.
 
 ## Statement
 

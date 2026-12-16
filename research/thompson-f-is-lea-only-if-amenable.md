@@ -9,6 +9,8 @@ distinct_from:
   lodha-moore-group-is-bi-orderable-and-not-lea: that is the same collapse for the Lodha--Moore group G_0, which is known to be nonamenable and hence not LEA; this is F, whose amenability is open.
 ---
 
+**Decided (2026-12-16).** `F` is not amenable, by a theorem of OpenAI (`thompson-f-is-not-amenable`). So `F` is not locally embeddable into amenable groups: `what-follows-from-nonamenability-of-thompson-f`.
+
 **ESTABLISHED (unreviewed).** Let `F = <a, b | [ab^-1, a^-1ba], [ab^-1, a^-2ba^2]>` be Thompson's
 group. If `F` is locally embeddable into amenable groups (LEA: every finite subset admits a map into
 some amenable group that is injective on it and multiplicative on its pairs), then `F` is amenable.
