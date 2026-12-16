@@ -12,8 +12,12 @@ artifacts:
   - experiments/bs12-twist-holonomy-2026-09-17/output.txt
 ---
 
-**ESTABLISHED** by `bs12-sharp-pair-twist-holonomy-proof`. This is a lane proof
-(swarm-0917-w15, reframing, not reviewed). It is elementary and claims no priority.
+**OPEN**, with a written proof that nobody has reviewed: `bs12-sharp-pair-twist-holonomy-proof`
+(swarm-0917-w15, reframing). It is elementary and claims no priority.
+
+**2026-12-16.** This page said ESTABLISHED until today. The proof has no independent review, so the claim now
+waits for `bs12-sharp-pair-twist-holonomy-independent-review`. Parts (A), (B) and (D) have a written proof; that the
+constant 3/2 is attained is only computed, for the values of `N` listed in (C). No error is known.
 
 ## Setting
 

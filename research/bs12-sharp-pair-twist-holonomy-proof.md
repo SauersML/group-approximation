@@ -4,10 +4,11 @@ id: bs12-sharp-pair-twist-holonomy-proof
 kind: route
 title: A twist u with C u C^* = u^2 commutes with C^L, so C^L must have the same diagonal entry at f_0 and at u f_0, while A_s^L has e^(2isL) and hol_p(s) there
 target: bs12-sharp-pair-twist-coherent-corrections-are-bounded-below
-requires: []
+requires: [bs12-sharp-pair-twist-holonomy-independent-review]
 ---
 
-This is a lane proof (swarm-0917-w15, 2026-09-19), not reviewed. It is self-contained. The notation
+This is a lane proof (swarm-0917-w15, 2026-09-19), not reviewed; since 2026-12-16 it therefore requires
+`bs12-sharp-pair-twist-holonomy-independent-review` and does not count as a complete proof. It is self-contained. The notation
 is that of the target. The numerical checks are in
 `experiments/bs12-twist-holonomy-2026-09-17/twist_holonomy.py`, with output in `output.txt`.
 
