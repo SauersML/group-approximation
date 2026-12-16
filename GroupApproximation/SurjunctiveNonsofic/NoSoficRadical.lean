@@ -23,6 +23,10 @@ where `Γ < G` is the pair of Kun and Thom, here `Peripheral` and `Ambient`.  It
 
 The answer is short for a reader who knows that `CosetWreath` is not sofic: each factor of `G × G`
 acts freely on the cosets, and the diagonal does not.  The depth is in the theorem of Kun and Thom.
+
+`Sofic/SoficRadicalQuestion.lean` answers both halves of the question by a shorter argument that
+works for every group that is not hyperlinear.  In the example here the intersection of the two
+normal subgroups is abelian.
 -/
 
 namespace GroupApproximation.SurjunctiveNonsofic

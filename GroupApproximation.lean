@@ -5221,6 +5221,7 @@ import GroupApproximation.Manuscript.NonMFSentences.TransientMatricesClosed
 import GroupApproximation.Manuscript.NonMFSentences.ChainCoreModelsStatement
 import GroupApproximation.Dynamics.ChainCoreDefectPullback
 import GroupApproximation.Algebra.IntegerPolynomialUnisolvence
+import GroupApproximation.Algebra.NormalFreeFactors
 import GroupApproximation.GGT.VanKampen.SurgeryGCellCollapse
 import GroupApproximation.KOne.LeavittKOnePowerColimit
 import GroupApproximation.KOne.LeavittKOneRankTwo
@@ -5255,12 +5256,14 @@ import GroupApproximation.Sofic.HyperlinearRatio
 import GroupApproximation.Sofic.KambitesUnitAction
 import GroupApproximation.Sofic.MonotoneFibres
 import GroupApproximation.Sofic.Mostly
+import GroupApproximation.Sofic.NormalRadicals
 import GroupApproximation.Sofic.NormalSoficSubgroups
 import GroupApproximation.Sofic.NullMonoidSofic
 import GroupApproximation.Sofic.RightZeroExtension
 import GroupApproximation.Sofic.RightZeroExtensionOpposite
 import GroupApproximation.Sofic.SoficMonoid
 import GroupApproximation.Sofic.SoficMonoidHamming
+import GroupApproximation.Sofic.SoficRadicalQuestion
 import GroupApproximation.Sofic.UnitActionMonoids
 import GroupApproximation.Sofic.WreathHyperlinear.Build
 import GroupApproximation.Sofic.WreathHyperlinear.Endpoint
