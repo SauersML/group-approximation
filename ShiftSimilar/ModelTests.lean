@@ -130,12 +130,14 @@ theorem shiftingMap_addFixedPoint (g : Equiv.Perm ℕ) : shiftingMap 0 (addFixed
 example : IsStronglyShiftSimilar ⊤ := by
   refine ⟨?_, fun _ _ _ => Subgroup.mem_top _, fun g _ =>
     ⟨addFixedPoint g, Subgroup.mem_top _, 0, fun i _ => ?_⟩⟩
-  · haveI := infinite_exampleGroup
+  · have := infinite_exampleGroup
     refine Infinite.of_injective
       (fun g : exampleGroup =>
         (⟨(g : Equiv.Perm ℕ), Subgroup.mem_top _⟩ : (⊤ : Subgroup (Equiv.Perm ℕ)))) ?_
     intro a b hab
-    exact Subtype.ext (congrArg Subtype.val hab)
+    have h : (a : Equiv.Perm ℕ) = (b : Equiv.Perm ℕ) :=
+      congrArg (fun x : (⊤ : Subgroup (Equiv.Perm ℕ)) => (x : Equiv.Perm ℕ)) hab
+    exact Subtype.ext h
   · rw [shiftingMap_addFixedPoint]
 
 /-- A transposition has the germ of the identity. -/
