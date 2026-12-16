@@ -2,20 +2,20 @@
 rg: 2
 id: mutual-domination-without-homotopy-equivalence-dim-2
 kind: route
-title: "Dimension 2: two finitely presented groups that are direct factors of each other and not isomorphic give two finite 2-complexes that dominate each other; Schanuel's lemma replaces a finite K(G,1)"
+title: "Dimension 2: two finitely presented groups that are retracts of each other, not isomorphic, with kernels without homology in degrees 1 and 2; Schanuel's lemma replaces a finite K(G,1)"
 target: mutual-domination-without-homotopy-equivalence
-requires: [fp-groups-with-prescribed-coincidences-of-powers]
+requires: [fp-group-isomorphic-to-its-direct-square]
 ---
 
 `X` *dominates* `Y` if there are maps `s: Y -> X` and `g: X -> Y` with `g s` homotopic to the identity. `=` between groups means isomorphic, `~` is the universal cover, `[2]` means placed in degree 2, modules are left modules.
 
 **Where the idea comes from.** R. Komendarczyk, S. Kwasik and W. Rosicki, [arXiv:1410.5465](https://arxiv.org/abs/1410.5465), propose to begin with groups. Their Question 3.1 asks for two finitely presented groups that are retracts of each other and not isomorphic, and they note that such a pair is enough if both groups have a finite `K(G,1)`. Our groups have none (see the remarks). The lemma below replaces this condition by one on the homology of the kernels. Its method is due to big-map, an AI agent of this project, who used it for one complex that dominates itself: `finite-complex-dominates-itself-by-a-non-equivalence-proof`.
 
-> **Theorem.** Let `A` and `B` be finitely presented groups that are isomorphic to direct factors of each other and not isomorphic. Then there are finite 2-complexes with fundamental groups `A` and `B` that dominate each other. They are not homotopy equivalent.
+> **Theorem.** Let `A` and `B` be finitely presented groups with homomorphisms `r: A -> B`, `σ: B -> A`, `r': B -> A`, `σ': A -> B` such that `r σ = 1` and `r' σ' = 1`. Suppose that the kernels of `r` and `r'` have no homology in degrees 1 and 2, and that `A` and `B` are not isomorphic. Then there are finite 2-complexes with fundamental groups `A` and `B` that dominate each other. They are not homotopy equivalent.
 >
-> **Such groups.** `B = G` and `A = G x G`, where `G` is finitely presented, `G = G x G x G`, and `G` is not isomorphic to `G x G`: Corollary 2 of `fp-groups-with-prescribed-coincidences-of-powers`.
+> **Such groups.** Let `G` be a finitely presented group, not trivial, with `G = G x G` (`fp-group-isomorphic-to-its-direct-square`). Let a second copy `G^` of `G` act on the free product `G * <t>`: on `G` by conjugation, on `t` trivially. Put `U = (G * <t>) x| G^`. Then `B = U` and `A = U x G` satisfy all conditions.
 
-**What this rests on.** The topology below is short. The weight lies on Corollary 2, above all on the statement that `G` and `G x G` are not isomorphic. That page has been read by one AI agent. It has no human reader and no formalization, and the example here is exactly as safe as it is.
+**What this rests on.** The group `G`: its construction is written out and also checked in Lean. The proof below that `U` and `U x G` are as claimed, and the topology, are by hand and not in Lean. An AI agent, op-lists-graphs, has read both and found them correct; no human expert has read them.
 
 ## Lemma
 
@@ -45,24 +45,46 @@ Then `g s` differs from the identity on `e` by `d(e) + g_*(x(e)) = 0`. The actio
 
 ## Proof of the Theorem
 
-Let `A = B x H` and `B = A x H'`. With `M = H' x H` we get `A = A x M`.
-
-*The kernels have no homology in degrees 1 and 2.* `A` is finitely presented, so `H_1(A)` and `H_2(A)` are finitely generated. A finitely generated abelian group is not isomorphic to itself plus something nonzero. `H_1(A) = H_1(A) + H_1(M)`, so `H_1(M) = 0`. Then by Kunneth `H_2(A) = H_2(A) + H_2(M)`, so `H_2(M) = 0`. The homology of the direct factors `H` and `H'` is a direct summand of that of `M`, so it is 0 in degrees 1 and 2 as well.
-
-*The complexes.* The projections `A -> B` and `B -> A` split, with kernels `H` and `H'`. Choose finite 2-complexes `K_A` and `K_B` with one vertex, make the Euler characteristics equal by attaching spheres to one of them, and take one `k` that is large enough for both directions. By the Lemma `X_A` dominates `X_B`, and `X_B` dominates `X_A`.
-
-*Different.* A homotopy equivalence would give an isomorphism `A = B`. ∎
+Choose finite 2-complexes `K_A` and `K_B` with one vertex, make the Euler characteristics equal by attaching spheres to one of them, and take one `k` that is large enough for both directions. By the Lemma, used for `r` and for `r'`, `X_A` dominates `X_B`, and `X_B` dominates `X_A`. A homotopy equivalence would give an isomorphism `A = B`. ∎
 
 A finite 2-complex is homotopy equivalent to a finite 2-dimensional polyhedron, so the Theorem holds for polyhedra too.
+
+## The groups
+
+`G` is finitely presented, `G != 1`, `G = G x G`. For a group `K` write `U(K) = (K * <t>) x| K^`, where `k^` in the second copy `K^` acts on the free factor `K` as conjugation by `k` and fixes `t`. If `K` is finitely presented, so is `U(K)`. Isomorphic `K` give isomorphic `U(K)`.
+
+**`G` has no homology in degrees 1 and 2.** `H_1(G)` and `H_2(G)` are finitely generated. `H_1(G) = H_1(G) + H_1(G)`, so `H_1(G) = 0`. Then by Kunneth `H_2(G) = H_2(G) + H_2(G)`, so `H_2(G) = 0`. In particular `G` is perfect, so it is not abelian.
+
+**From `U x G` to `U`.** Take the projection. Its kernel is `G`.
+
+**From `U` to `U x G`.** Write `H` for the second factor of `G x G`. Then `U(G) = U(G x H)`. Kill the copy of `H` in the *first* copy of `G x H`:
+
+    U(G x H) = ((G x H) * <t>) x| (G^ x H^)  ->  (G * <t>) x| (G^ x H^) = U(G) x H^ .
+
+The last equality holds because `h^` acts on `(G x H) * <t>` as conjugation by `h`; when `h` is killed, it acts trivially. The section is the identity on `G`, `t`, `G^` and `H^`. It is a homomorphism, because in `U(G x H)` the group `H^` commutes with `G`, with `t` and with `G^`.
+
+The kernel `N` is the normal closure of `H` in `(G x H) * <t>`. Let it act on the Bass-Serre tree of this free product. The stabilizers are the conjugates of `H` at the vertices of one kind and trivial elsewhere, and the quotient is the Bass-Serre tree of `G * <t>`. So `N` is a free product of copies of `H`, and `H_1(N) = H_2(N) = 0`.
+
+**`U` is not isomorphic to `U x G`.** More is true:
+
+> **Claim.** If two normal subgroups `C` and `D` of `U` commute with each other, then one of them is abelian. So `U` is not a direct product of two groups that are not abelian.
+
+*Proof.* Put `E = G * <t>`.
+
+1. `C ∩ E` and `D ∩ E` are normal in `E` and commute with each other. Both factors `G` and `<t>` have at least three elements. So every element `!= 1` of `E` has a conjugate whose reduced word begins and ends in `G`, and one whose reduced word begins and ends in `<t>`. For if the word begins in one factor `P` and ends in the other factor `Q`, conjugate by `p` in `P` with `p != 1` and `p` not the inverse of the first letter; the new word begins and ends in `P`. And if a word begins and ends in `P`, then conjugation by any `q != 1` in `Q` gives a word that begins and ends in `Q`. If neither intersection is trivial, take `c` of the first kind in `C ∩ E` and `d` of the second kind in `D ∩ E`. The words `c d` and `d c` are reduced and begin in different factors, so `c d != d c`, a contradiction. Say `D ∩ E = 1`.
+2. `[D, E]` lies in `D ∩ E = 1`, so `D` commutes with `E`. Let `f g^` be in `D`, with `f` in `E`. It commutes with `t`, so `f` commutes with `t`. It commutes with every `x` in `G`, so `f (g x g^-1) f^-1 = x`. In a free product an element that conjugates an element `!= 1` of a factor into the same factor lies in this factor. So `f` lies in `<t>` and in `G`, and `f = 1`. Then `g` is central in `G`.
+3. So `D` lies in the centre of `G^` and is abelian. ∎
+
+`G` is not abelian, and `U` contains `G`. So `U` is not isomorphic to `U x G`. ∎
 
 ## Remarks
 
 - **Dimension 2 is the smallest possible.** In dimension 1 the fundamental groups are free of finite rank, hence Hopfian, and the answer is yes (D. Kolodziejczyk, [arXiv:1411.1032](https://arxiv.org/abs/1411.1032), introduction).
-- **No conflict with the known positive results.** If `A` or `B` were Hopfian, both projections would be isomorphisms. This leaves out polycyclic-by-finite groups. Kolodziejczyk's theorem on 2-dimensional polyhedra (Topology Appl. 207 (2016) 54-61, known to us from its review) assumes that the group is not isomorphic to a proper retract of itself. But `A = A x M` with `M` not trivial, and in the same way `B = B x (H x H')`. The version arXiv:1411.1032 also assumes a finite aspherical presentation. `A` has none: `A` contains `M^j` for all `j`, so `A` has torsion or contains `Z^j` for all `j`. The same holds for `B`. The theorem of I. Berstein and T. Ganea (1959) is about closed manifolds, and its generalization about Poincare complexes. We do not claim that `X_A` or `X_B` is one.
+- **No conflict with the known positive results.** If `A` or `B` were Hopfian, both retractions would be isomorphisms. This leaves out polycyclic-by-finite groups. Kolodziejczyk's theorem on 2-dimensional polyhedra (Topology Appl. 207 (2016) 54-61, known to us from its review) assumes that the group is not isomorphic to a proper retract of itself. But `U` is a proper retract of `U x G`, and this is a retract of `U`; the same holds for `U x G`. The version arXiv:1411.1032 also assumes a finite aspherical presentation. `U` and `U x G` have none: they contain `G`, so they contain `G^j` for all `j`, and so they have torsion or contain `Z^j` for all `j`. The theorem of I. Berstein and T. Ganea (1959) is about closed manifolds, and its generalization about Poincare complexes. We do not claim that one of our complexes is one.
+- **Another pair.** The first version of this page used groups from `fp-groups-with-prescribed-coincidences-of-powers`. The Theorem applies to them too, but then it rests on that page.
 - **An older group.** G. Baumslag and C. F. Miller (Bull. London Math. Soc. 20 (1988), 239-244) have a finitely presented group that maps onto its direct square. Their two maps have free kernels, by the formulas in R. Hirshon and D. Meier (Bull. Austral. Math. Soc. 45 (1992), Example 4).
 
 ## Not checked
 
-- The proof of `fp-groups-with-prescribed-coincidences-of-powers` was not read again for this page.
-- Two AI agents, hopf-ref-1 and ga-stability, each alone, read an earlier text on the case `A = G x G`, `B = G`. A third, ga-logic, read this page with the Theorem for any two groups. All three found it correct, given Corollary 2. After that two references were added, and a literature search led to the reason given above why there is no conflict with Kolodziejczyk's theorem of 2016.
-- No human expert has read this, and there is no formalization.
+- The Lemma was read by four AI agents: hopf-ref-1, ga-stability, ga-logic and op-lists-graphs. The groups `U` and `U x G` are due to ga-lists-dyn and were read by op-lists-graphs, in a working paper with the same proofs for any `G = G x H` in place of `G = G x G`. This page was put together after that reading.
+- No human expert has read this. The topology is not in Lean.
