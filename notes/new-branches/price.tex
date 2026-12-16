@@ -1,0 +1,75 @@
+% The price of copying: a two-page invitation. Exact statements: see README.md in this folder.
+\documentclass[11pt]{article}
+\usepackage[margin=.8in,top=.5in,bottom=.45in]{geometry}
+\usepackage{amsmath,amssymb,tikz}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\hd}[1]{\par\vspace{2.5pt}\noindent\textbf{#1}\ }
+\newcommand{\pic}{\par\vspace{3pt}\begingroup\centering}\newcommand{\epic}{\par\endgroup\vspace{-1pt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}\setlength{\emergencystretch}{2em}\pagestyle{empty}
+\definecolor{lamp}{RGB}{242,168,45}\definecolor{prog}{RGB}{158,192,222}\definecolor{list}{RGB}{176,211,170}
+\definecolor{lampt}{RGB}{176,102,0}\definecolor{progt}{RGB}{28,84,140}\definecolor{listt}{RGB}{44,110,50}
+\definecolor{cRoom}{RGB}{158,192,222}\definecolor{cYes}{RGB}{218,236,215}\definecolor{cNo}{RGB}{246,190,95}
+\begin{document}
+\begin{center}
+{\LARGE\textbf{The price of copying}}\\[3pt]
+{\small An invitation to a new question about groups. The theorems are from this project, December 2026.\\ One AI agent has checked each proof, no human expert has.}
+\end{center}
+\hd{The question.} A \emph{group} is a collection of moves that can be undone and done one after another. Choose finitely many of them as \emph{letters}, so that every move is a word in these letters and their undoings. Now take a move $s$ that happens in one room, and do the same in $N$ separate rooms. \emph{How many letters does it take to do all $N$ copies?} This number is the price. The honest way is to walk from room to room. If the next room is always near, this costs about $N$:
+\pic
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \k in {0,...,5} {\draw[fill=prog] (2.1*\k,0) rectangle (2.1*\k+1.3,.6); \node at (2.1*\k+.65,.3) {$s$};}
+\foreach \k in {0,...,4} \draw[->,thick] (2.1*\k+.9,.7) .. controls (2.1*\k+1.3,1.05) and (2.1*\k+2.1,1.05) .. (2.1*\k+2.5,.7);
+\node at (12.35,.3) {$\cdots$}; \node[right] at (12.7,.3) {then go back};
+\end{tikzpicture}\epic
+
+\hd{Some groups do it almost for free.} Let the points of a square be pairs $(x,y)$ of endless strings of 0s and 1s. The letter $F$ takes the first digit of $x$ and puts it in front of $y$: it cuts the square into a left and a right half, stretches both to full width, and stacks them. Let $s$ be a move that changes only $x$; ours shrinks the amber part, shifts the blue one and stretches the green one. We want to do it in each of four strips, on a small scale:
+\pic
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\newcommand{\band}[6]{% x, y, width, height, first cut, second cut
+ \fill[lamp] (#1,#2) rectangle (#1+#5*#3,#2+#4); \fill[prog] (#1+#5*#3,#2) rectangle (#1+#6*#3,#2+#4); \fill[list] (#1+#6*#3,#2) rectangle (#1+#3,#2+#4);}
+\foreach \o/\a/\b in {0/.5/.75,11.4/.25/.5} {\foreach \i in {0,...,3} {\band{\o+.65*\i}{0}{.65}{2.6}{\a}{\b} \pgfmathtruncatemacro{\n}{\i+1} \node[below] at (\o+.65*\i+.325,0) {\n};}
+ \foreach \i in {1,2,3} \draw[very thick] (\o+.65*\i,0)--(\o+.65*\i,2.6); \draw[very thick] (\o,0) rectangle (\o+2.6,2.6);}
+\foreach \o/\a/\b in {3.8/.5/.75,7.6/.25/.5} {\band{\o}{0}{2.6}{2.6}{\a}{\b} \foreach \i in {1,2,3} \draw[very thick] (\o,.65*\i)--(\o+2.6,.65*\i); \draw[very thick] (\o,0) rectangle (\o+2.6,2.6);
+ \foreach \i/\n in {0/1,1/3,2/2,3/4} \node[left] at (\o+.05,.65*\i+.325) {\n};}
+\draw[->,thick] (2.75,1.3)--(3.35,1.3) node[midway,above] {$F^2$}; \draw[->,thick] (6.55,1.3)--(7.15,1.3) node[midway,above] {$s$}; \draw[->,thick] (10.35,1.3)--(11.2,1.3) node[midway,above] {$F^{-2}$};
+\end{tikzpicture}\epic
+After $F^2$ the strips lie on top of each other, stretched to full width. \emph{They are lined up, and one single $s$ serves them all.} Then we undo $F^2$. In the same way $F^{-k}sF^k$ does $s$ in $2^k$ strips. For more than a million strips take $k=20$: forty letters and one $s$. The second direction stores the addresses. This happens in Brin's group 2V. Thompson's group V works on one string only. It has no place to put the addresses, and for a move like this $s$ it pays about $N$.
+
+\hd{Three worlds.} Why must some groups pay and others not? Let the group act on a space without changing distances. If we repeat a move, it may carry the points away at a steady speed, its \emph{drift}. A letter moves a given point only so far, so a move with a large drift needs many letters. Suppose that $s$ has drift 1, and that there are infinitely many rooms, any two of which look like any other two.\footnote{Exactly: the copies commute, and for any two pairs of copies some move of the group carries the one pair to the other.} Then the copies cannot pull against each other, and the shape of the space decides:
+\pic
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\newcommand{\cube}[1]{\begin{scope}[shift={(#1,0)}] \draw[black!45] (0,0)--(1.3,0)--(1.3,1.3)--(0,1.3)--cycle (.6,.45)--(1.9,.45)--(1.9,1.75)--(.6,1.75)--cycle (0,0)--(.6,.45) (1.3,0)--(1.9,.45) (1.3,1.3)--(1.9,1.75) (0,1.3)--(.6,1.75); \end{scope}}
+\cube{.9} \draw[->,line width=1.6pt,progt] (.9,0)--(2.2,0)--(2.8,.45)--(2.8,1.75);
+\cube{6.2} \draw[->,line width=1.6pt,lampt] (6.2,0)--(8.1,1.75);
+\draw[black!45,dashed] (12.45,.9) circle [radius=.85]; \draw[->,thick,listt] (12.2,.75) .. controls (12.9,.3) and (13.1,1.3) .. (12.5,1.35); \draw[->,thick,listt] (12.4,1.4) .. controls (11.8,1.4) and (11.8,.8) .. (12.1,.75);
+\node at (1.85,-.4) {\textbf{Cubes}}; \node at (1.85,-.85) {paths follow the edges:}; \node at (1.85,-1.3) {drifts add up, to $N$};
+\node at (7.1,-.4) {\textbf{Flat or saddle-shaped}}; \node at (7.1,-.85) {paths cut across, Pythagoras:}; \node at (7.1,-1.3) {drift at least $\sqrt N$};
+\node at (12.45,-.4) {\textbf{Nothing drifts}}; \node at (12.45,-.85) {these worlds ask for nothing:}; \node at (12.45,-1.3) {copies may be almost free};
+\end{tikzpicture}\epic
+So the price is at least a constant times $N$ in the first world and $\sqrt N$ in the second. (The spaces must have no holes, and the cubes must fit together without positive curvature. All dimensions are allowed, also infinite ones.) V lives in the first world. And the theorem can be read backwards: \emph{if copying is much cheaper than $\sqrt N$, then what is copied drifts in no world of the first two kinds.} Short words in the group tell us something about all these spaces at once.
+
+\newpage
+\hd{Every kind of price?} A recipe: let doing $e$ once in \emph{each} of $d$ parts of a room be the same as doing it $m$ times in the whole room. Then going one level down gives $d$ times as many places for $m$ times the price. With $d=4$ and $m=2$, 4 places cost 2 letters, 16 cost 4, 64 cost 8: exactly $\sqrt N$. The exponents $\log m/\log d$ (blue, for $d\le12$) come as close as you like to every number from 0 to 1.
+\pic
+\begin{tikzpicture}[x=13.6cm,y=1cm,font=\small]
+\draw[thick] (0,0)--(1,0);
+\foreach \d in {3,...,12} {\pgfmathtruncatemacro{\t}{\d-1} \foreach \m in {2,...,\t} \draw[progt] ({ln(\m)/ln(\d)},-.12)--({ln(\m)/ln(\d)},.12);}
+\foreach \p in {0,.5,1} \fill[lamp,draw=black] (\p,0) circle [radius=3pt];
+\node[above right] at (-.03,.15) {2V: about $\log N$\,$^*$}; \node[above] at (.5,.15) {$\sqrt N$: 4 for 2}; \node[above left] at (1.03,.15) {V: $N$\,$^*$};
+\node[above] at (.3333,.15) {8 for 2}; \node[above] at (.6309,.15) {3 for 2}; \node[above] at (.7737,.15) {6 for 4};
+\node[below] at (0,-.12) {$0$}; \node[below] at (.5,-.12) {$\frac12$}; \node[below] at (1,-.12) {$1$}; \node[below] at (.75,-.12) {exponent $a$ of the price $N^a$}; \node[below] at (.22,-.12) {$^*$ all moves of a room at once};
+\end{tikzpicture}\epic
+
+\hd{Why cheap copies matter.} Can finite tables of numbers \emph{imitate} a group: tables that keep all lengths, so that products come out nearly right and different moves stay clearly different? (The exact word is \emph{hyperlinear}.) Until this autumn no group was known where the answer is no. Cheap copies are one half of a way to prove it. How much does a move \emph{disturb} a given table? All $N$ copies together are one word of $\ell$ letters and disturb it at most $\ell$ times as much as one letter. Now average over all other rooms, and keep what one room alone still disturbs. These parts are perpendicular, so their squares add up. The $N$ rooms share one budget, $\ell^2$, and the average room gets $\ell^2/N$. This is tiny if $\ell$ is far below $\sqrt N$.
+
+\hd{The other half is a paradox.} From here on we copy \emph{all} moves of a room at once. They do not all commute, and only the room's own letters count. There may be many rooms, and \emph{any one of them can be blown up to a whole half of the world, while all the others fit together into the other half.} Together with cheap copies, this lets us hide a thing in many rooms so well that leaving out any one of them changes almost nothing. Neither half is dangerous alone:
+\pic\input{corners}\epic
+\textbf{Theorem.} \emph{Let a mirror exchange a room with all the rest. Let the moves inside the room not all commute, and let them be words in finitely many of them, our letters, each of which does nothing if repeated often enough. If there is the paradox with as many rooms as we like, and if one single time $N$ copies of each letter inside the room cost fewer than $\sqrt N$ letters, then no finite tables imitate the group.}\footnote{All letters are copied by one zoom, whose mirror image is its undoing, and the same moves inside the room.} Once is enough, as \emph{prices multiply}: if 100 copies cost 9 letters, 10\,000 cost at most 81.
+
+\hd{Five open questions.} And where to begin? Take a group you like and a room, and compute the price.\\
+\textbf{1. $\sqrt N$ or $N$?} V has the paradox and pays $N$. Is there a group with the paradox that finite tables can imitate and that pays much less than $N$ for the same room?\\
+\textbf{2. Which prices exist?} Every fraction from 0 to 1 is an exponent. Is every number? Can one be greater than 1?\\
+\textbf{3. Groups that move everything.} Let a group act on a flat space of any dimension so that only finitely many moves leave a point within a given distance. What can one move cost, below $N$, in infinitely many rooms that look alike?\\
+\textbf{4. Tame groups.} A group is \emph{amenable} if it has finite sets of moves that the letters hardly change. Can it copy cheaply \emph{inside} a room whose moves are all words in finitely many of them, our letters, and do not all commute?\\
+\textbf{5. Is this the only reason?} Groups that finite tables cannot imitate have also been found in quite other ways. Do they, too, have both the paradox and cheap copies?
+\end{document}
