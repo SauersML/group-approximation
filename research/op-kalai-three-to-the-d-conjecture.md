@@ -9,12 +9,14 @@ root: true
 
 This is Conjecture A in G. Kalai, *The number of faces of centrally-symmetric polytopes*, Graphs and Combinatorics 5 (1989), 389–391. The cube has exactly `3^d` faces: one for each word of length `d` in the signs `-, 0, +`. So do all Hanner polytopes (built from segments by products and polars).
 
-**Open** for `d >= 6`. For `d = 5` there is a manuscript with a formal proof, see the table. Literature checked 2026-12-16.
+**Open** for `d >= 6`. For `d = 5` there are two manuscripts with proofs, see the table; we have not checked them. In every dimension there are more than `(107/50)^d` faces (Wu–Peng, see the table). Literature checked 2026-12-16.
 
 | class | dimension | source |
 |---|---|---|
 | all | `d <= 4` | Sanyal–Werner–Ziegler, https://arxiv.org/abs/0708.3661 (Discrete Comput. Geom. 41, 2009); a proof by hand is in [[op-kalai-up-to-dimension-four]] |
-| all | `d = 5` | claimed: K. Kitamura, manuscript of October 2026 with a Lean proof, https://github.com/KitaKen1/kalai-three-pow-five; by its own words not yet independently audited, and not checked by us |
+| all | `d = 5` | claimed: K. Kitamura, manuscript of October 2026 with a Lean proof, https://github.com/KitaKen1/kalai-three-pow-five; a second proof by P. Wu and Q. Peng, version 2.0.0 of 16 December 2026, https://doi.org/10.5281/zenodo.25255614, Theorem 1, and there a third one from the flag bound, Theorem 2. Not checked by us |
+| all, with the weaker bound `(107/50)^d` | all | P. Wu and Q. Peng, version 1.1.0 of 15 December 2026, https://doi.org/10.5281/zenodo.25229470, Theorem 1; not checked by us |
+| central hyperplane sections of Hanner polytopes, and their projections along a line | all | P. Wu and Q. Peng, version 1.1.0 of 29 November 2026, https://doi.org/10.5281/zenodo.24647765, Theorem 1.1 and Corollary 1.2; for the cube Kitamura, Lemma 4.1 of the manuscript above. By the same paper the case of the cube gives the bound for all `P` with at most `2d + 2` facets or vertices |
 | simplicial, and by polarity simple | all | Stanley, Graphs Combin. 3 (1987), 55–66, as cited by Chambers–Portnoy |
 | Hansen polytopes of split graphs | all | Freij–Henze–Schmitt–Ziegler, https://arxiv.org/abs/1201.5790 |
 | `d` pairwise perpendicular mirrors | all | Chambers–Portnoy, https://arxiv.org/abs/2211.09215; Sanyal–Winter, https://arxiv.org/abs/2308.02909 |
@@ -22,7 +24,7 @@ This is Conjecture A in G. Kalai, *The number of faces of centrally-symmetric po
 | mirrors, at any angles, with only the centre in common | all | [[op-kalai-mirror-polytopes]] (proved here; no earlier result found for reflection groups without `-1`) |
 | invariant under all permutations of the coordinates | all | [[op-kalai-permutation-polytopes]] (proved here; no earlier result found) |
 | invariant under a reflection group that acts irreducibly on a hyperplane | all | [[op-kalai-mirror-axis]] (proved here; no earlier result found) |
-| at least `d - 4` pairwise perpendicular mirrors | all | [[op-kalai-a-mirror-is-worth-a-dimension]] (proved here from the case `d <= 4`; no earlier statement found) |
+| at least `d - 4` pairwise perpendicular mirrors | all | [[op-kalai-a-mirror-is-worth-a-dimension]] (proved here from the case `d <= 4`; no earlier statement found). If the bound for `d = 5` is accepted, then `d - 5` mirrors are enough, and in dimension 6 one mirror |
 | one mirror, or one centrally symmetric facet, or one facet with at least 81 faces | `d = 5` | [[op-kalai-a-mirror-is-worth-a-dimension]] (proved here from the case `d = 4`; no earlier statement found) |
 | mirrors with exactly a line in common, in several groups around this line; one case with four groups or more is excepted, and there at least `2·3^{d-1}` faces | all | [[op-kalai-common-line]] (proved here; no earlier result found) |
 
@@ -34,7 +36,9 @@ This is Conjecture A in G. Kalai, *The number of faces of centrally-symmetric po
 
 **Stronger statements that fail.** Kalai's Conjectures B and C in the same paper compare finer face numbers with those of Hanner polytopes. B is false from `d = 5` on and C from `d = 4` on (Sanyal–Werner–Ziegler).
 
-**The flag version** asks for at least `2^d d!` complete flags. By Winter, https://arxiv.org/abs/2610.09990, Corollary 1.2, it follows from Mahler's conjecture for centrally symmetric bodies, for which OpenAI announced a proof on 6 October 2026 (cited there). We know of no way from flags to the number of faces.
+**The flag version** asks for at least `2^d d!` complete flags. By Winter, https://arxiv.org/abs/2610.09990, it follows from Mahler's conjecture for centrally symmetric bodies: `vol(P)·vol(P°) <= 2^d N(P)/(d!)^2` for the number `N(P)` of complete flags. OpenAI has announced a proof of Mahler's conjecture with its equality cases ([[op-mahler-symmetric]]). The equality cases carry over in one line: if `N(P) = 2^d d!`, then `vol(P)·vol(P°) = 4^d/d!`, so `P` is a Hanner polytope; and Hanner polytopes have exactly `2^d d!` flags, since `N(A × B) = C(a+b,a) N(A) N(B)` for the dimensions `a, b`. From flags to faces: in dimension 5, `3840` flags imply at least 243 faces (Wu–Peng, https://doi.org/10.5281/zenodo.25255614, Theorem 2), and in high dimensions they quote from a further manuscript of theirs a bound `2^d exp(cd/log d)` (https://doi.org/10.5281/zenodo.25229470, Section 1). No way from flags to `3^d` is known to us, and `f(P) >= 3^d M(P)^α` with the normalised volume product `M` fails for every fixed `α > 0` in high dimensions (https://doi.org/10.5281/zenodo.25255614, Theorem 3).
+
+**Only the growth rate matters.** If `f(P) >= 3^{d - o(d)}` holds for all `P`, then the conjecture follows: the product `P^N` has `f(P)^N` faces and dimension `dN`, so `f(P) >= 3^{d - o(dN)/N}`, and `N` can go to infinity.
 
 ## Attempts
 

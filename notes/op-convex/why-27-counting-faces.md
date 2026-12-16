@@ -48,7 +48,7 @@ With many mirrors one can say more. In space, the mirrors of a cube or an icosah
 
 ## What is not known
 
-For dimension 5 we know of one manuscript that announces a proof checked by computer; we have not examined it. From dimension 6 on the law is open. The count with two ends and a belt fails if there are too few faces near every corner and every edge. Then the belt must be richer than the outline shows, and we do not know how to prove that.
+For dimension 5 there are two recent manuscripts with proofs, one by Kenta Kitamura and one by Peiwei Wu and Qian Peng; we have not examined them. From dimension 6 on the law is open. Wu and Peng also announce that there are always more than 2.14 · 2.14 · … · 2.14 (d times) faces, in every dimension ([their paper](https://doi.org/10.5281/zenodo.25229470)). The count with two ends and a belt fails if there are too few faces near every corner and every edge. Then the belt must be richer than the outline shows, and we do not know how to prove that.
 
 ## Where this comes from
 
