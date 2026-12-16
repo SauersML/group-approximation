@@ -14,6 +14,8 @@ PROVER: ga-harvest
 
 **Moved after the review.** The proof in Section 3 is now, word for word, in the route of `monotone-quantities-on-kazhdan-models-are-constant`; Section 3 keeps the statement.
 
+**Later (16 December 2026).** The result is now proved in Lean, for a simpler pair of monoids; see the claim. The paragraphs on the claim page about the Lean proof, the simpler example and the general theorem were written after this review. The Lean statement was compared with the article by a second fresh AI agent.
+
 **Weakest point.** That `N` is not sofic rests on Kun's Theorem 1. The rest is elementary.
 
 **Not checked.** Kun's proof and the Lean proof of it in this repository; property (T) of `SL_3(Z)`; Gruenberg's theorem; the journal reference. Three web searches found no earlier answer to Question 5.4 (excerpts only).
