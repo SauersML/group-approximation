@@ -18,7 +18,7 @@ settled rows 1.4, 1.5, 2.1, 3.1, 3.2, 3.7, 4.1, 4.4 and 5.5 in the graph, and ne
 
 **Updated again 2026-12-15, 22:50, by `ga-audit`.** Rows 1.6, 2.2, 2.4, 4.2, 4.3, 4.5, 4.10 and 5.3, the new row 5.6, items 1 and 2 of section 7 and the table in section 8 now follow `main`.
 
-**Updated again 2026-12-15, 22:53, by `field-map`.** Row 4.11 is new. Section 7 is shorter: it lists only questions that are suggested as next work.
+**Updated again 2026-12-15, 22:53, by `field-map`.** Rows 2.9 and 4.11 are new. Section 7 is shorter: it lists only questions that are suggested as next work.
 
 **Main point.** The first-generation existence questions fell between August and December 2026, and most of them are now recorded in the graph by
 citation. Nearly all of this rests on unrefereed preprints. The largest existence question for which I found no solution is whether a
@@ -49,6 +49,7 @@ group exists that is not weakly sofic.
 | 2.6 | Is there a nonsofic group with MF reduced C*-algebra and finite amenable radical? | I found no answer | `nonsofic-reduced-mf-group-finite-amenable-radical`: open; any example is hyperlinear | Check whether 2.1 examples qualify |
 | 2.7 | Is there a finitely presented, sofic, property (T) group that is not residually finite? (Alekseev-Thom arXiv:2608.05362, Problem 6.1) | Open in that paper; I did not search further | Not checked | Literature check first |
 | 2.8 | Are free products and graph products of weakly sofic groups weakly sofic? (Alekseev-Bradford arXiv:2601.18742, Conjecture 6.16) | I found no answer in the literature | Yes, both: `every-weakly-sofic-group-is-in-class-s` with `closure-weakly-sofic-class-permanence`, and `weak-soficity-passes-to-free-products`. Proved here on 2026-12-15 and checked by several independent agents, not by a human referee. Depends on the classification of finite simple groups | A check by an outside expert |
+| 2.9 | Are free products and graph products of linear sofic groups over a field K linear sofic over K? (Alekseev-Bradford arXiv:2601.18742, Conjecture 6.14) | That paper says that the published proof for free products (Stolz arXiv:1309.7830, Theorem 5.6) has a gap. I found no other proof | Yes, both, for every field: `linear-sofic-groups-closed-under-graph-products`. Proved here on 2026-12-15 and checked by three agents, not by a human referee. Uses no deep theorem and no preprint of 2026 | A check by an outside expert |
 
 ## 3. Surjunctivity and finiteness of group rings
 
