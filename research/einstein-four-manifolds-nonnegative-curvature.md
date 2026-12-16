@@ -16,7 +16,7 @@ Let `(M, g)` be a closed connected smooth Riemannian four-manifold with `Ric = 3
    of two round two-spheres of radius `1/sqrt(3)`.
 2. If the sectional curvature of at least one tangent plane is zero, the cover is the product of the two spheres.
 
-*Strictly positive sectional curvature.* Then `M` itself is, up to scale, the round `S^4`, the round `RP^4` or `CP^2` with the Fubini--Study metric. This is the main theorem of an earlier paper of OpenAI, the second source below.
+*Strictly positive sectional curvature.* If the sectional curvature of every tangent plane is positive, then `M` itself is, up to scale, the round `S^4`, the round `RP^4` or `CP^2` with the Fubini--Study metric. This is the main theorem of an earlier paper of OpenAI, the second source below.
 
 The number 3 only fixes the scale: every Einstein metric with positive constant can be brought to this form.
 

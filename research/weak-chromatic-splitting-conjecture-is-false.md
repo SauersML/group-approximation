@@ -25,6 +25,7 @@ has a left inverse up to homotopy, also with completions of other finite spectra
 - At height three, for `p >= 5`, the predicted layers are joined by a filtration, and by the second paper one of its attaching maps is not
   zero. By its abstract, another OpenAI paper, *Filtered chromatic splitting at generic primes* (25 September 2026), has such a filtration at
   every height `n` for `p > n + 1`. This does not reach the heights of part 1.
+- *The strong form at height three.* For every prime `p >= 5` the overlap `L_2 L_K(3) X` is not equivalent to the sum of the layers in part 2, by a further paper of OpenAI; see `strong-chromatic-splitting-fails-at-height-three`.
 - Whoever uses the splitting as a hypothesis at height `p` or `p + 1`, in the ranges of part 1, needs another argument.
 - No page of ours uses it so far.
 
