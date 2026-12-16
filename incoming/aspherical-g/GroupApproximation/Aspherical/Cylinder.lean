@@ -216,7 +216,7 @@ theorem flatten_injective : Function.Injective (flatten : Round V → ℝ × V) 
     exact h
   rw [← ha] at hx
   rw [← hb] at hy
-  have e₁ : a * (coords V x).1 = b * (coords V y).1 := congrArg Prod.fst e
+  have e₁ : a * (coords V x).1 = b * (coords V y).1 := (Prod.ext_iff.1 e).1
   have e₂ : a * ‖(coords V x).2‖ = b * ‖(coords V y).2‖ := by
     have h' := congrArg (fun p : ℝ × V => ‖p.2‖) e
     have h'' : ‖a • (coords V x).2‖ = ‖b • (coords V y).2‖ := h'

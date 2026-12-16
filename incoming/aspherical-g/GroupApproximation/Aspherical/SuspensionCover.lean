@@ -53,11 +53,11 @@ theorem unroll_suspension (K : Set (Circle × Metric.sphere (0 : V) 1)) :
   have key : ∀ (ε : ℝ), |ε| = 1 → ∀ y : ℝ × (V × ℝ), (Circle.exp y.1, y.2) ∈ sheet K ε →
       y ∈ susp (unroll K) := by
     rintro ε hε y (⟨x, hx, e⟩ | h)
-    · have e₁ : x.1.1 = Circle.exp y.1 := congrArg Prod.fst e
-      have e₂ : coneMap (0 : V) ((x.1.2 : V), x.2) = y.2 := congrArg Prod.snd e
+    · have e₁ : x.1.1 = Circle.exp y.1 := (Prod.ext_iff.1 e).1
+      have e₂ : coneMap (0 : V) ((x.1.2 : V), x.2) = y.2 := (Prod.ext_iff.1 e).2
       rw [coneMap_zero] at e₂
-      have e₃ : x.2 = y.2.2 := congrArg Prod.snd e₂
-      have e₄ : (1 - |x.2|) • (x.1.2 : V) = y.2.1 := congrArg Prod.fst e₂
+      have e₃ : x.2 = y.2.2 := (Prod.ext_iff.1 e₂).2
+      have e₄ : (1 - |x.2|) • (x.1.2 : V) = y.2.1 := (Prod.ext_iff.1 e₂).1
       rw [e₃] at e₄
       refine Or.inl ⟨x.1.2, ?_, ?_, e₄.symm⟩
       · show (Circle.exp y.1, x.1.2) ∈ K
@@ -146,6 +146,7 @@ theorem mem_cap_inter {x : ↥(susp C)} :
 /-- How far a point lies on the other side. -/
 def depth (ε : ℝ) (x : ℝ × (V × ℝ)) : ℝ := max (-(ε * x.2.2)) 0
 
+omit [InnerProductSpace ℝ V] in
 theorem continuous_depth (ε : ℝ) : Continuous (depth ε : ℝ × (V × ℝ) → ℝ) :=
   (continuous_const.mul (continuous_snd.comp continuous_snd)).neg.max continuous_const
 

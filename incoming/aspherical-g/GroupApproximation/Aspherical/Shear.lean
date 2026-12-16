@@ -78,6 +78,7 @@ def push (b : F) (ρ : ℝ) (B : Set Y) (t : ℝ) (p : F × Y) : F × Y :=
 
 variable {b : F} {ρ : ℝ} {B : Set Y}
 
+omit [NormedSpace ℝ F] in
 theorem push_denominator_pos (hB : IsClosed B) (hne : B.Nonempty) {p : F × Y}
     (hp : p ∈ (({b} : Set F) ×ˢ B)ᶜ) : 0 < ‖p.1 - b‖ + Metric.infDist p.2 B := by
   by_cases h : p.1 = b
@@ -99,6 +100,7 @@ theorem push_zero (p : F × Y) : push b ρ B 0 p = p := by
   show b + (1 + 0 * (ρ / (‖p.1 - b‖ + Metric.infDist p.2 B))) • (p.1 - b) = p.1
   rw [zero_mul, add_zero, one_smul, add_sub_cancel]
 
+omit [NormedSpace ℝ F] [MetricSpace Y] in
 theorem compl_ball_prod_subset (hρ : 0 < ρ) :
     ((Metric.closedBall b ρ ×ˢ B)ᶜ : Set (F × Y)) ⊆ (({b} : Set F) ×ˢ B)ᶜ :=
   Set.compl_subset_compl.2 (Set.prod_mono
@@ -295,7 +297,7 @@ theorem exists_extended_contraction (hB : IsCompact B) [ContractibleSpace B] (hb
     refine Continuous.isClosedEmbedding
       (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)) ?_
     intro p q h
-    exact Prod.ext (congrArg Prod.fst h) (Subtype.ext (congrArg Prod.snd h))
+    exact Prod.ext ((Prod.ext_iff.1 h).1) (Subtype.ext ((Prod.ext_iff.1 h).2))
   obtain ⟨Φ, hΦ⟩ := ContinuousMap.exists_extension he
     (⟨fun p => (c p : F), continuous_subtype_val.comp (map_continuous c)⟩ : C(I × B, F))
   have h : ∀ (t : I) (x : F) (hx : x ∈ B), Φ (t, x) = c (t, ⟨x, hx⟩) := fun t x hx =>

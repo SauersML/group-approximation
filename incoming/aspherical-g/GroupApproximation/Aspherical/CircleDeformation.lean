@@ -254,6 +254,10 @@ theorem cylinder_one (K : Set (Circle × Metric.sphere (0 : V) 1)) (k : K) :
 
 /-! ## 3. The deformation -/
 
+/-- The cylinder over `K` and the two circles of apexes, each times the interval. -/
+abbrev Pieces (K : Set (Circle × Metric.sphere (0 : V) 1)) : Type :=
+  (I × (K × I)) ⊕ ((I × Circle) ⊕ (I × Circle))
+
 /-- **The double mapping cylinder of `K → Circle` can be deformed into the circle of its upper
 apexes**, if `K → Circle` looks like the identity of the circle to all spaces of paths. -/
 theorem exists_deformation [FiniteDimensional ℝ V] {K : Set (Circle × Metric.sphere (0 : V) 1)}
@@ -267,8 +271,7 @@ theorem exists_deformation [FiniteDimensional ℝ V] {K : Set (Circle × Metric.
   obtain ⟨G, Ψ, hG, hΨ₀, hΨ₁, hΨ⟩ := h.exists_fibrewise ξ hξ
     (family (a := lowerApex K) (b := upperApex K) (toCircle K) (cylinder K) (cylinder K).continuous
       (cylinder_zero K) (cylinder_one K)) fun _ => rfl
-  let Z : Type := (I × (K × I)) ⊕ ((I × Circle) ⊕ (I × Circle))
-  let Q : C(Z, I × suspension K) :=
+  let Q : C(Pieces K, I × suspension K) :=
     ⟨Sum.elim (fun x => (x.1, cylinder K x.2))
       (Sum.elim (fun x => (x.1, lowerApex K x.2)) fun x => (x.1, upperApex K x.2)),
       (continuous_fst.prodMk ((cylinder K).continuous.comp continuous_snd)).sumElim
@@ -286,14 +289,14 @@ theorem exists_deformation [FiniteDimensional ℝ V] {K : Set (Circle × Metric.
           (c₁.sub continuous_const))))
   have c₄ : Continuous fun x : I × Circle => run (G x.2) (clamp (2 * (x.1 : ℝ) - 1)) :=
     continuous_run.comp ((G.continuous.comp continuous_snd).prodMk (clamp.continuous.comp c₂))
-  let W : C(Z, suspension K) :=
+  let W : C(Pieces K, suspension K) :=
     ⟨Sum.elim (fun x => run (Ψ (clamp (2 * (x.1 : ℝ)), x.2.1))
         (clamp (max (x.2.2 : ℝ) (2 * (x.1 : ℝ) - 1))))
       (Sum.elim (fun x => run (G x.2) (clamp (2 * (x.1 : ℝ) - 1))) fun x => upperApex K x.2),
       c₃.sumElim (c₄.sumElim ((upperApex K).continuous.comp continuous_snd))⟩
-  -- a point of `Z` lies inside of the cylinder, or it is a lower or an upper apex
-  have hZ : ∀ z : Z, (∃ (u : I) (k : K) (s : I), z = Sum.inl (u, (k, s)) ∧ 0 < (s : ℝ) ∧
-      (s : ℝ) < 1) ∨ (∃ (u : I) (c : Circle), Q z = (u, lowerApex K c) ∧
+  -- a point of the pieces lies inside of the cylinder, or it is a lower or an upper apex
+  have hZ : ∀ z : Pieces K, (∃ (u : I) (k : K) (s : I), z = Sum.inl (u, (k, s)) ∧
+      0 < (s : ℝ) ∧ (s : ℝ) < 1) ∨ (∃ (u : I) (c : Circle), Q z = (u, lowerApex K c) ∧
         W z = run (G c) (clamp (2 * (u : ℝ) - 1))) ∨
       ∃ (u : I) (c : Circle), Q z = (u, upperApex K c) ∧ W z = upperApex K c := by
     rintro (⟨u, k, s⟩ | ⟨u, c⟩ | ⟨u, c⟩)
@@ -322,7 +325,7 @@ theorem exists_deformation [FiniteDimensional ℝ V] {K : Set (Circle × Metric.
         · exact Or.inl ⟨u, k, s, rfl, h₀, h₁⟩
     · exact Or.inr (Or.inl ⟨u, c, rfl, rfl⟩)
     · exact Or.inr (Or.inr ⟨u, c, rfl, rfl⟩)
-  have hQW : ∀ z z' : Z, Q z = Q z' → W z = W z' := by
+  have hQW : ∀ z z' : Pieces K, Q z = Q z' → W z = W z' := by
     intro z z' e
     have ht : ∀ {x x' : I × suspension K}, x = x' →
         (x.2 : Circle × (V × ℝ)).2.2 = (x'.2 : Circle × (V × ℝ)).2.2 := fun h => by rw [h]
@@ -330,7 +333,7 @@ theorem exists_deformation [FiniteDimensional ℝ V] {K : Set (Circle × Metric.
         (x.2 : Circle × (V × ℝ)).1 = (x'.2 : Circle × (V × ℝ)).1 := fun h => by rw [h]
     rcases hZ z with ⟨u, k, s, rfl, h₀, h₁⟩ | ⟨u, c, hq, hw⟩ | ⟨u, c, hq, hw⟩
     · rcases hZ z' with ⟨u', k', s', rfl, h₀', h₁'⟩ | ⟨u', c', hq', hw'⟩ | ⟨u', c', hq', hw'⟩
-      · have e₁ : u = u' := congrArg Prod.fst e
+      · have e₁ : u = u' := (Prod.ext_iff.1 e).1
         have e₂ : 2 * (s : ℝ) - 1 = 2 * (s' : ℝ) - 1 := ht e
         have e₃ : s = s' := Subtype.ext (by linarith)
         subst e₁
@@ -355,7 +358,7 @@ theorem exists_deformation [FiniteDimensional ℝ V] {K : Set (Circle × Metric.
       · have e₁ : (-1 : ℝ) = 2 * (s' : ℝ) - 1 := ht (hq.symm.trans e)
         exact absurd e₁ (by linarith)
       · have e₀ := hq.symm.trans (e.trans hq')
-        have e₁ : u = u' := congrArg Prod.fst e₀
+        have e₁ : u = u' := (Prod.ext_iff.1 e₀).1
         have e₂ : c = c' := hc e₀
         rw [hw, hw', e₁, e₂]
       · have e₁ : (-1 : ℝ) = 1 := ht (hq.symm.trans (e.trans hq'))
@@ -383,11 +386,13 @@ theorem exists_deformation [FiniteDimensional ℝ V] {K : Set (Circle × Metric.
       exact e
     rcases x.2 with (⟨y, hy, e⟩ | e) | (⟨y, hy, e⟩ | e)
     · exact key 1 y hy e
-    · exact ⟨Sum.inr (Sum.inr (u, (x : Circle × (V × ℝ)).1)),
-        Prod.ext rfl (Subtype.ext (Prod.ext rfl (show _ = _ from e.symm)))⟩
+    · have e' : (x : Circle × (V × ℝ)).2 = (0, 1) := e
+      exact ⟨Sum.inr (Sum.inr (u, (x : Circle × (V × ℝ)).1)),
+        Prod.ext rfl (Subtype.ext (Prod.ext rfl e'.symm))⟩
     · exact key (-1) y hy e
-    · exact ⟨Sum.inr (Sum.inl (u, (x : Circle × (V × ℝ)).1)),
-        Prod.ext rfl (Subtype.ext (Prod.ext rfl (show _ = _ from e.symm)))⟩
+    · have e' : (x : Circle × (V × ℝ)).2 = (0, -1) := e
+      exact ⟨Sum.inr (Sum.inl (u, (x : Circle × (V × ℝ)).1)),
+        Prod.ext rfl (Subtype.ext (Prod.ext rfl e'.symm))⟩
   have hquot : IsQuotientMap Q :=
     Topology.IsClosedMap.isQuotientMap Q.continuous.isClosedMap Q.continuous hsurj
   let D : C(I × suspension K, suspension K) := hquot.lift W fun z z' e => hQW z z' e
@@ -428,10 +433,10 @@ theorem exists_deformation [FiniteDimensional ℝ V] {K : Set (Circle × Metric.
     · rfl
   refine ⟨D, fun x => ?_, fun x => ?_⟩
   · obtain ⟨z, hz⟩ := hsurj (0, x)
-    have h₁ := hW₀ z (congrArg Prod.fst hz)
+    have h₁ := hW₀ z ((Prod.ext_iff.1 hz).1)
     rw [← hz, hD, h₁, hz]
   · obtain ⟨z, hz⟩ := hsurj (1, x)
-    have h₁ := hW₁ z (congrArg Prod.fst hz)
+    have h₁ := hW₁ z ((Prod.ext_iff.1 hz).1)
     rw [← hz, hD]
     exact h₁
 

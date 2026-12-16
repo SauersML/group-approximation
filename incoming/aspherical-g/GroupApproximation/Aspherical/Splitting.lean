@@ -75,6 +75,7 @@ def regroup (W : Type) [NormedAddCommGroup W] (a : E) :
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
 
+omit [NormedSpace ℝ E] [NormedSpace ℝ W] in
 theorem mem_regroup (a : E) (B : Set E) (p : E × (W × (E × W))) :
     p ∈ (B ×ˢ ({0} : Set (W × (E × W))))ᶜ ↔
       regroup W a p ∈ ((B ×ˢ ({0} : Set W)) ×ˢ ({(a, 0)} : Set (E × W)))ᶜ := by
@@ -89,8 +90,9 @@ theorem mem_regroup (a : E) (B : Set E) (p : E × (W × (E × W))) :
       exact Prod.ext (zero_add a) rfl
   · have h₁ : p.2.1 = 0 := h.1.2
     have h₂ : (p.2.2.1 + a, p.2.2.2) = (a, (0 : W)) := h.2
-    have h₃ : p.2.2.1 = 0 := add_eq_right.1 (congrArg Prod.fst h₂)
-    exact ⟨h.1.1, Prod.ext h₁ (Prod.ext h₃ (congrArg Prod.snd h₂))⟩
+    have h₄ : p.2.2.1 + a = a := (Prod.ext_iff.1 h₂).1
+    have h₃ : p.2.2.1 = 0 := add_eq_right.1 h₄
+    exact ⟨h.1.1, Prod.ext h₁ (Prod.ext h₃ ((Prod.ext_iff.1 h₂).2))⟩
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ W]
 
@@ -169,7 +171,7 @@ theorem inclIso_compl_of_isSplit {E : Type} [NormedAddCommGroup E] [NormedSpace 
   have θc : Continuous θ := f.continuous.prodMk (dc.prodMk (dc.smul continuous_id))
   have θi : Function.Injective θ := by
     intro g g' h
-    have e₁ : f g = f g' := congrArg Prod.fst h
+    have e₁ : f g = f g' := (Prod.ext_iff.1 h).1
     have e₂ : d g = d g' := congrArg (fun p : E × (ℝ × G) => p.2.1) h
     have e₃ : d g • g = d g' • g' := congrArg (fun p : E × (ℝ × G) => p.2.2) h
     by_cases h₃ : d g = 0

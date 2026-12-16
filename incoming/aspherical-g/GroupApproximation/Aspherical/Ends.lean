@@ -213,7 +213,7 @@ theorem abs_squash_sub_le {t t' D : ℝ} (h : |t' - t| ≤ D) :
 
 section Extend
 
-variable {X : Type} [TopologicalSpace X] {B : Set (ℝ × P)}
+variable {X : Type} {B : Set (ℝ × P)}
 
 /-- Extend a family of maps on `B` to `withEnds B`; the two ends stay fixed. -/
 def extendEnds (F : X × B → ℝ × P) (q : X × withEnds B) : ℝ × P :=
@@ -272,7 +272,7 @@ theorem norm_extendEnds_sub_le {F : X × B → ℝ × P} {R D : ℝ} (hR : ∀ x
   · have h' := ((mem_withEnds_of_not_lt h).1 q.2.2).1
     rw [extendEnds_of_not_lt F h, sub_self, norm_zero, h', sub_self, mul_zero]
 
-theorem continuous_extendEnds {F : X × B → ℝ × P} (hF : Continuous F) {R D : ℝ}
+theorem continuous_extendEnds [TopologicalSpace X] {F : X × B → ℝ × P} (hF : Continuous F) {R D : ℝ}
     (hR : ∀ x ∈ B, ‖x.2‖ ≤ R) (hFR : ∀ q, ‖(F q).2‖ ≤ R)
     (hD : ∀ q, |(F q).1 - (q.2 : ℝ × P).1| ≤ D) (hD₀ : 0 ≤ D) (hR₀ : 0 ≤ R) :
     Continuous (extendEnds F) := by

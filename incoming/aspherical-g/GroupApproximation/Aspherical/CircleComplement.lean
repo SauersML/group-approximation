@@ -90,8 +90,8 @@ theorem sheet_star {K : Set (Circle × Metric.sphere (0 : V) 1)} {ε : ℝ} (hε
     {p : V × ℝ} (h : (z, p) ∈ sheet K ε) {μ ν : ℝ} (hμ : 0 ≤ μ) (hν : 0 ≤ ν) (hμν : μ + ν = 1) :
     (z, μ • ((0, ε) : V × ℝ) + ν • p) ∈ sheet K ε := by
   rcases h with ⟨x, hx, e⟩ | h
-  · have hz : x.1.1 = z := congrArg Prod.fst e
-    have hp : coneMap (0 : V) ((x.1.2 : V), x.2) = p := congrArg Prod.snd e
+  · have hz : x.1.1 = z := (Prod.ext_iff.1 e).1
+    have hp : coneMap (0 : V) ((x.1.2 : V), x.2) = p := (Prod.ext_iff.1 e).2
     have hs := starConvex_cone_arm {(x.1.2 : V)} 0 hε
       ⟨((x.1.2 : V), x.2), ⟨rfl, hx.2⟩, hp⟩ hμ hν hμν
     obtain ⟨q, ⟨hq₁, hq₂⟩, hq⟩ := hs
@@ -130,9 +130,9 @@ theorem unroll_sheet_inter (K : Set (Circle × Metric.sphere (0 : V) 1)) :
     have a₂ : -1 * |y.2.2| = y.2.2 := (sheet_height h₂ h').1
     have h₀ : y.2.2 = 0 := by linarith
     rcases h with ⟨x, hx, e⟩ | h
-    · have e₁ : x.1.1 = Circle.exp y.1 := congrArg Prod.fst e
-      have e₂ : coneMap (0 : V) ((x.1.2 : V), x.2) = y.2 := congrArg Prod.snd e
-      have e₃ : x.2 = 0 := (congrArg Prod.snd e₂).trans h₀
+    · have e₁ : x.1.1 = Circle.exp y.1 := (Prod.ext_iff.1 e).1
+      have e₂ : coneMap (0 : V) ((x.1.2 : V), x.2) = y.2 := (Prod.ext_iff.1 e).2
+      have e₃ : x.2 = 0 := (Prod.ext_iff.1 e₂).2.trans h₀
       rw [coneMap_of_height_zero 0 (p := ((x.1.2 : V), x.2)) e₃] at e₂
       refine ⟨(y.1, (x.1.2 : V)), ⟨(y.1, x.1.2), ?_, rfl⟩, ?_⟩
       · show (Circle.exp y.1, x.1.2) ∈ K

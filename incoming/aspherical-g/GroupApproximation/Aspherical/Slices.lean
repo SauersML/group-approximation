@@ -59,9 +59,11 @@ end Union
 /-- The points `(x, s)` with `0 < ε s` whenever `x ∈ A`.  Here `ε` is `1` or `-1`. -/
 def side (A : Set E) (ε : ℝ) : Set (E × ℝ) := {p | p.1 ∈ A → 0 < ε * p.2}
 
+omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
 theorem side_anti {A A' : Set E} (h : A' ⊆ A) (ε : ℝ) : side A ε ⊆ side A' ε :=
   fun _ hp hx => hp (h hx)
 
+omit [NormedSpace ℝ E] in
 theorem isOpen_side {A : Set E} (hA : IsClosed A) (ε : ℝ) : IsOpen (side A ε) := by
   have h : side A ε = (Prod.fst ⁻¹' A)ᶜ ∪ {p : E × ℝ | 0 < ε * p.2} :=
     Set.ext fun _ => imp_iff_not_or
@@ -123,6 +125,7 @@ theorem contractibleSpace_side (A : Set E) {ε : ℝ} (hε : ε * ε = 1) :
       rw [sub_self, zero_smul]) rfl) }
   exact ⟨_, h₁.trans h₂⟩
 
+omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
 theorem side_inter (A : Set E) : side A 1 ∩ side A (-1) = Prod.fst ⁻¹' Aᶜ := by
   ext p
   constructor
@@ -132,6 +135,7 @@ theorem side_inter (A : Set E) : side A 1 ∩ side A (-1) = Prod.fst ⁻¹' Aᶜ
     linarith
   · exact fun hp => ⟨fun h => absurd h hp, fun h => absurd h hp⟩
 
+omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
 theorem side_union (A : Set E) : side A 1 ∪ side A (-1) = (A ×ˢ ({0} : Set ℝ))ᶜ := by
   ext p
   constructor
@@ -281,6 +285,7 @@ theorem isZero_homology_side (A : Set E) {ε : ℝ} (hε : ε * ε = 1) {i : ℕ
   haveI := contractibleSpace_side A hε
   exact isZero_homology_of_contractible hi
 
+omit [NormedSpace ℝ E] in
 /-- The inclusion of `S` as `S × {0}` in `S × V`. -/
 theorem bijective_setMap_inl (i : ℕ) (V : Type) [NormedAddCommGroup V] [NormedSpace ℝ V]
     (S : Set E) : Function.Bijective (setMap i
@@ -304,6 +309,7 @@ theorem bijective_setMap_inl (i : ℕ) (V : Type) [NormedAddCommGroup V] [Normed
       show (1 : ℝ) • (p : E × V).2 = (p : E × V).2
       exact one_smul ℝ _)) }
 
+omit [NormedSpace ℝ E] in
 theorem InclIso.of_preimage_fst {i : ℕ} {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {S T : Set E} (h : InclIso i (Prod.fst ⁻¹' S : Set (E × V)) (Prod.fst ⁻¹' T)) :
     InclIso i S T :=

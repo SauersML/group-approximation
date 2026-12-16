@@ -101,8 +101,8 @@ theorem cone_inter (K : Set E) (a : E) :
   ext p
   constructor
   · rintro ⟨⟨q, ⟨hq, h₁⟩, e⟩, ⟨q', ⟨_, h₂⟩, e'⟩⟩
-    have t₁ : q.2 = p.2 := congrArg Prod.snd e
-    have t₂ : q'.2 = p.2 := congrArg Prod.snd e'
+    have t₁ : q.2 = p.2 := (Prod.ext_iff.1 e).2
+    have t₂ : q'.2 = p.2 := (Prod.ext_iff.1 e').2
     have h₃ : 1 * |q.2| = q.2 := h₁.1
     have h₄ : -1 * |q'.2| = q'.2 := h₂.1
     rw [t₁] at h₃
@@ -203,7 +203,7 @@ theorem contractibleSpace_doubleCone {K : Set E} (hK : IsCompact K) {a : E} (ha 
     rw [← hz'] at e ⊢
     have e₁ : coneMap a ((z'.1 : E), 2 * (z'.2 : ℝ) - 1)
         = coneMap a ((z.1 : E), 2 * (z.2 : ℝ) - 1) := congrArg Subtype.val e
-    have h₂ : 2 * (z'.2 : ℝ) - 1 = 2 * (z.2 : ℝ) - 1 := congrArg Prod.snd e₁
+    have h₂ : 2 * (z'.2 : ℝ) - 1 = 2 * (z.2 : ℝ) - 1 := (Prod.ext_iff.1 e₁).2
     have h₃ : z'.2 = z.2 := Subtype.ext (by linarith)
     rw [h₃]
     by_cases h₀ : z.2 = 0
@@ -214,7 +214,7 @@ theorem contractibleSpace_doubleCone {K : Set E} (hK : IsCompact K) {a : E} (ha 
     have l₁ : (z.2 : ℝ) < 1 := lt_of_le_of_ne z.2.2.2 fun h => h₁ (Subtype.ext h)
     have hlt : |2 * (z.2 : ℝ) - 1| < 1 := abs_lt.2 ⟨by linarith, by linarith⟩
     have h₄ : a + (1 - |2 * (z'.2 : ℝ) - 1|) • ((z'.1 : E) - a)
-        = a + (1 - |2 * (z.2 : ℝ) - 1|) • ((z.1 : E) - a) := congrArg Prod.fst e₁
+        = a + (1 - |2 * (z.2 : ℝ) - 1|) • ((z.1 : E) - a) := (Prod.ext_iff.1 e₁).1
     rw [h₂] at h₄
     have hc : 1 - |2 * (z.2 : ℝ) - 1| ≠ 0 := (sub_pos.2 hlt).ne'
     have h₅ : (z'.1 : E) - a = (z.1 : E) - a := by
