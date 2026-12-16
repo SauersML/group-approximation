@@ -22,7 +22,7 @@ This contains all actions by diffeomorphisms on closed manifolds with an invaria
 
 where `h(a, P)` is the Kolmogorov-Sinai entropy of the single transformation `a` with respect to `P`. So if `a` and `b` have finite entropy and `μ` is not a point mass, then the action is not weakly contained in `s_Γ`.
 
-For `SL_2(Z)` acting on the torus `T^2` this gives a proof in one line: the matrices `(1 2; 0 1)` and `(1 0; 2 1)` freely generate a free group, and both have entropy 0. The inequality is sharp: for the free group `F` on `a, b` acting on `{0,1}^{F/<a>}` and the partition by the coordinate at the coset `<a>`, one has `h(a, P) = 0` and `h(b, P) = H(P)`, and this action is weakly contained in `s_F` (arXiv:1611.07921, Proposition 19.1).
+For `SL_2(Z)` acting on the torus `T^2` this gives a proof in one line: the matrices `(1 2; 0 1)` and `(1 0; 2 1)` freely generate a free group, and both have entropy 0. Section 7 of the proof page has a finite proof for this case, by `pal-big`: a grid of 16 squares and the count `3 log 16 > 2 log 48`. The inequality of Theorem 2 is sharp: for the free group `F` on `a, b` acting on `{0,1}^{F/<a>}` and the partition by the coordinate at the coset `<a>`, one has `h(a, P) = 0` and `h(b, P) = H(P)`, and this action is weakly contained in `s_F` (arXiv:1611.07921, Proposition 19.1).
 
 **Corollary 1.** Let a countably infinite group `Γ` act on a torus `T^d`, `d >= 1`, by automorphisms. The action is weakly contained in `s_Γ` if and only if `Γ` is amenable.
 

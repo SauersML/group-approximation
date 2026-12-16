@@ -103,3 +103,62 @@ Let `F ⊂ Γ` be a free group of rank 2. Embed `F` into `SL_2(Z)`, and let `a` 
 - *Free groups.* If `S` consists of `r` free generators and their inverses, then `h = 2r - 2`, and the Proposition reads `Σ_i H(P ∨ s_iP) >= (2r-1)H(P)` with the sum over the `r` generators. This is Bowen's inequality. For independent translates, `H(P ∨ s_iP) = 2H(P)`, the left side is `2r·H(P)`.
 - *Lipschitz is needed.* Enumerate a free group `F` by growing balls, and let `d(x, y) = 2^{-m}` on `{0,1}^F`, where `m` is the first place at which `x` and `y` differ. This is a doubling Cantor set. The generators act by Hölder maps that are not Lipschitz, and the action is a Bernoulli shift.
 - *Infinite-dimensional spaces.* `[0,1]^Γ` has metrics for which `Γ` acts by Lipschitz maps, but it is not doubling in them.
+
+## 7. A finite proof for SL_2(Z) on the torus
+
+This form of the proof is by `pal-big`, an AI agent. It proves again that the action of `SL_2(Z)` on `T^2` is not weakly contained in the Bernoulli shift, and uses only finite sums and entropies of finite partitions. It is a finite version of Section 3. The entropy inequality is due to L. Bowen for free groups, and to Csóka, Harangi and Virág (arXiv:1811.09560, Theorem 3.4) for all nonamenable groups. A draft in Lean exists; it has not been compiled.
+
+**Notation.** `Gamma = SL_2(Z)`, `a = (1 2; 0 1)`, `b = (1 0; 2 1)`. The shift acts on `[0,1]^Gamma` by `(g z)(h) = z(g^-1 h)`. For a function `L` on a space with an action put `(sL)(z) = L(s^-1 z)`. `H` is Shannon entropy, and `r^+ = max(r, 0)`.
+
+### 7.1 Comparing two columns
+
+**Lemma 1.** Let `f >= 0` be a function on `Gamma` with finite support. Then
+`sum_x f(x) <= sum_x (f(xa) - f(x))^+ + sum_x (f(xb) - f(x))^+`.
+
+*Proof.* Let `u, v` be the columns of `x`, and `|.|` the Euclidean length. Then `x a^k` has the columns `u, v + 2ku`, and `x b^k` has the columns `u + 2kv, v`.
+Call `x` *a-good* if `|v| <= |u|`. Each coset `x<a>` has at most one a-good element: if `|v| <= |u|` and `|v + 2ku| <= |u|` with `k` not 0, then
+`2|k||u| <= |v + 2ku| + |v| <= 2|u|`, so equality holds everywhere and `v` is parallel to `u`. This is impossible, since `det(u, v) = 1`.
+Walk from an a-good `x` along `x a^-1, x a^-2, ...`. In the end `f` is 0, so `f(x)` is at most the sum of `(f(ya) - f(y))^+` over the `y` on this path. Paths from
+different a-good elements lie in different cosets. So the sum of `f` over all a-good `x` is at most `sum_y (f(ya) - f(y))^+`.
+All other `x` have `|u| < |v|`, and the same argument with `b` applies to them. QED
+
+### 7.2 A finite quotient
+
+**Lemma 2.** Let `L` be a function with finitely many values on `[0,1]^Gamma` that depends only on the coordinates in a finite set `W`, each rounded to finitely many values. Then
+`3 H(L) <= H(L, aL) + H(L, bL)`.
+
+*Proof.* Let `N = W u aW u bW`. **Choose a homomorphism `pi` from `Gamma` to a finite group `G` that is injective on `N`**; for example `G = SL_2(Z/p)` with `p` large.
+(Then `pi` is also injective on `N^-1 = W^-1 u W^-1 a^-1 u W^-1 b^-1`. This is the only condition on `pi`.)
+
+Write `L(z) = phi(h -> q(z(h)))`, where `q` rounds and `phi` looks only at `h` in `W`. Give each `g` in `G` an independent seed `t(g)` with the law of `q`, and put
+`X_v = phi(h -> t(v pi(h)))` for `v` in `G`. As `pi` is injective on `N`, the pair `(X_v, X_(v pi(s)))` has the law of `(L, sL)` for `s = a, b` and every `v`.
+
+Reveal the seeds one after the other in any fixed order. Let `alpha(g, v) >= 0` be the drop of the entropy of `X_v` when `t(g)` is revealed. Then
+- `sum_g alpha(g, v) = H(L)`;
+- `alpha(g, v) = 0` unless `v` is in `g pi(W^-1)`, since otherwise `X_v` does not use the seed `t(g)`;
+- `sum_g max(alpha(g, v), alpha(g, v')) <= H(X_v, X_v')`, since a seed says at least as much about the pair as about each of the two.
+
+Fix `g`. Put `f(x) = alpha(g, g pi(x))` for `x` in `W^-1` and `f(x) = 0` otherwise, and apply Lemma 1. A term `(f(xa) - f(x))^+` can be positive only if `x` is in `W^-1 a^-1`. On this set
+`f(x) = alpha(g, g pi(x))` as well, and different `x` have different `pi(x)`; both because `pi` is injective on `N^-1`. The same holds for `b`. So
+`sum_v alpha(g, v) <= sum_v (alpha(g, v pi(a)) - alpha(g, v))^+ + sum_v (alpha(g, v pi(b)) - alpha(g, v))^+`.
+
+Sum over `g` and use `(r - s)^+ = max(r, s) - s`. The left side is `|G| H(L)`. The right side is at most `|G| (H(L, aL) - H(L) + H(L, bL) - H(L))`. Divide by `|G|`. QED
+
+### 7.3 A 4 x 4 grid
+
+**Theorem.** The action of `SL_2(Z)` on the torus `T^2` is not weakly contained in the Bernoulli shift of `SL_2(Z)`.
+
+*Proof.* Suppose it is, and let `P` be a finite measurable partition of `T^2`. Then there are functions `L_n` as in Lemma 2 such that the laws of `(L_n, aL_n)` and `(L_n, bL_n)`
+converge to those of `(P, aP)` and `(P, bP)`: weak containment gives sets on the shift that imitate the cells of `P`; the element 1 in the finite set `F` makes them almost a partition; and each
+measurable set is close to one that depends on finitely many rounded coordinates. As entropy is continuous, `3 H(P) <= H(P, aP) + H(P, bP)`.
+
+Take for `P` the grid of 16 equal squares of side 1/4. Then `H(P) = log 16`. The matrix `a^-1` maps `(x, y)` to `(x - 2y, y)`. If the square of `(x, y)` is known, then `x - 2y` lies in an interval of
+length 3/4 that starts at a multiple of 1/4. So only 3 squares are possible for `a^-1 (x, y)`, and the pair `(P, aP)` has at most 48 values. The same holds for `b`. Together
+
+`3 log 16 = log 4096 <= 2 log 48 = log 2304`,
+
+which is false. QED
+
+![One square of the grid and its image under a^-1, which meets three squares](artifacts/ga-harvest/sl2z-torus-grid.svg)
+
+For the grid of side 1/3 counting alone gives no contradiction: `3 log 9 = log 729 = 2 log 27`. The exact entropies still do, since the three squares have probabilities 1/4, 1/2, 1/4: `log 729 > log 648 = H(P, aP) + H(P, bP)`.

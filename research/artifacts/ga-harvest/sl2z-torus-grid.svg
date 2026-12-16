@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 338" width="630" height="338" font-family="sans-serif">
+<rect width="630" height="338" fill="#fff"/>
+<polygon points="360,224 420,224 420,164 360,164" fill="#cfe3f7"/>
+<polygon points="420,224 480,224 480,164 420,164" fill="#cfe3f7"/>
+<polygon points="480,224 540,224 540,164 480,164" fill="#cfe3f7"/>
+<polygon points="30,224 90,224 90,164 30,164" fill="#2f7dc4"/>
+<polygon points="480,224 540,224 420,164 360,164" fill="#2f7dc4"/>
+<path d="M30.0 44V284M30 44.0H270" stroke="#555" fill="none"/>
+<path d="M90.0 44V284M30 104.0H270" stroke="#555" fill="none"/>
+<path d="M150.0 44V284M30 164.0H270" stroke="#555" fill="none"/>
+<path d="M210.0 44V284M30 224.0H270" stroke="#555" fill="none"/>
+<path d="M270.0 44V284M30 284.0H270" stroke="#555" fill="none"/>
+<path d="M360.0 44V284M360 44.0H600" stroke="#555" fill="none"/>
+<path d="M420.0 44V284M360 104.0H600" stroke="#555" fill="none"/>
+<path d="M480.0 44V284M360 164.0H600" stroke="#555" fill="none"/>
+<path d="M540.0 44V284M360 224.0H600" stroke="#555" fill="none"/>
+<path d="M600.0 44V284M360 284.0H600" stroke="#555" fill="none"/>
+<text x="150.0" y="28" font-size="15" text-anchor="middle">a square Q of the grid</text>
+<text x="480.0" y="28" font-size="15" text-anchor="middle">its image meets 3 squares</text>
+<text x="315.0" y="156.0" font-size="13" text-anchor="middle">(x - 2y, y)</text>
+<path d="M284 170.0h62m-9 -6l9 6l-9 6" stroke="#000" fill="none"/>
+<text x="315.0" y="318" font-size="15" text-anchor="middle">3 log 16 = log 4096  is larger than  2 log(16 x 3) = log 2304</text>
+</svg>

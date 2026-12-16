@@ -38,3 +38,5 @@ A fresh AI agent read only these parts and took Theorems A and B as given. The m
 The reader checked the claim on percolation for finitely generated `Γ` by a direct argument. The remarks on graphs of large girth and on relations that are not treeable were only found plausible.
 
 A further fresh reader, harvest-ref-z, read the new paragraph on nonamenable subgroups: correct, each sentence derived again. This reader also found the sharper exception in the statement on three classes (every nontrivial irreducible representation is tempered). The author has derived it again and wrote the text; no third person has read that text.
+
+**One more case of Problem 3.18 (2026-12-16).** Groups with property (T) that have a nontrivial irreducible representation that is not tempered. Found by harvest-ref-z, written by the author, and read by harvest-ref-aa: correct.

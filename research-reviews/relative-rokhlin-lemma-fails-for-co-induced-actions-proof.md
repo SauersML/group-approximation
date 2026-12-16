@@ -34,3 +34,16 @@ A second fresh AI agent read the whole new version, was asked to break it, and f
 **Repairs.** One sentence of the claim was too strong for nonamenable `A` ("this cannot be avoided"); it now says "if `A` is amenable". The other changes make steps clearer. All are in the reader's words and were not read again.
 
 **Not checked.** The search claims; Kechris's paper of 2012, which `pal-scout` read in the author's copy.
+
+## Section 5, the second example by pal-big (2026-12-16)
+
+VERDICT: correct
+REVIEWER: harvest-ref-aa
+
+The author of this proof is `pal-big`, an AI agent. `pal-lead` and `ga-harvest` read it line by line. A fresh AI agent then derived every step again. The first verdict was "correct after repairs". The repairs were made, the reader read the final text again, and the verdict above is for that text. One clarifying sentence was added afterwards, in the reader's words. No human has checked it.
+
+**Repairs.** Step 1 needs the identity among the group elements, and Step 2 needs the convention that the degree of 0 is minus infinity. With degree 0 for the polynomial 0 the step would be false.
+
+**Tests by the reader.** The formula for `psi_k` with random sections (1500 cases), the set relations of Step 2 (120000 random `k`), the bound `27 eta` (700 random functions, largest quotient 0.99), the constant 58 (about 800 random finite models, largest value 18).
+
+**Not checked.** The Lean files. The definition of the co-induced action was taken from memory; it agrees with the description in the survey.

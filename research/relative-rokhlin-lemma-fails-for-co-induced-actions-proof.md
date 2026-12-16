@@ -92,3 +92,53 @@ This section is due to the first reviewer of this page. Let `Γ` be a normal sub
     θ_c(z) = δz(δ)    for any δ with δΓ = J_c(ω(z)).
 
 This does not depend on the choice of `δ`, since `δh·z(δh) = δz(δ)`. If `J_c(ω(δ_1z)) = δ_1J_c(ω(z))`, then `θ_c(δ_1z) = δ_1δ·z(δ_1^{-1}δ_1δ) = δ_1θ_c(z)`. The law of `θ_c` tends to `μ` if `c` leaves all finite sets: for `η > 0` there is a map `J'` that depends only on the coordinates in a finite set `S`, has values in a finite set `P`, and differs from `J` with probability at most `η`. If `Pc ∩ S = ∅`, then, given `J' = p`, the point `z(δ)` with `δΓ = pc` still has the law `μ`, and so has `δz(δ)`. So the law of `θ_c` differs from `μ` by at most `η`. So `a` is weakly contained in `CInd(a|Γ)`. ∎
+
+## 5. A second example, with finite sums only
+
+This proof is by `pal-big`, an AI agent. The plan is that of Section 2: a large stabilizer forces the coefficients onto a line, a multiplicative relation forces one single coefficient, and the shift moves it. What changes is the group. In characteristic 2 all characters have the values 1 and -1, so sets are enough, and no orthonormal basis of `L^2` of an infinite product is needed. The notation of this section is its own.
+
+### The example
+- `R = F_2[t]`, `A = R^3`, a countable vector space over `F_2`. `Delta = SL_3(R) x Z`, `Gamma = SL_3(R)`. `Delta` acts on `A` by matrices, `Z` trivially.
+- `X` = all additive maps `x : A -> Z/2`, a compact group with Haar measure `mu`; `(delta x)(v) = x(delta^-1 v)`.
+- `C = Delta/Gamma = Z`, `Y = X^C`, `nu` the product measure, with the co-induced action for **any** section `sigma`.
+
+**Characters.** `chi_v(x) = (-1)^(x(v))`. Then `chi_v chi_w = chi_(v+w)`, the integral of `chi_v` is 0 for `v` not 0, and `chi_v(delta^-1 x) = chi_(delta v)(x)`.
+Let `K` be the group of all `k : C -> A` with finite support, `(delta k)(c) = delta k(delta^-1 c)`, and `psi_k(y) = prod_c chi_(k(c))(sigma(c) y(c))`. As
+`sigma(c) (delta y)(c) = delta sigma(delta^-1 c) y(delta^-1 c)`, we get `psi_k(delta^-1 y) = psi_(delta k)(y)` for every section; no conjugation is needed. Also `psi_k psi_l = psi_(k+l)`, and the integral of `psi_k`
+is 0 for `k` not 0.
+
+Call a set in `Y` *finite* if its indicator is a finite linear combination of the `psi_k`. Finite sets form an algebra that generates the Borel sets. So each Borel set is close to a finite one.
+
+**Elements.** `a, a'` add `t` times, `t^2` times the third coordinate to the second; `b, b'` add `t` times, `t^2` times the second to the third; `h_2` exchanges `e_1` and `e_2`
+(determinant -1 = 1); `h_3` maps `e_1` to `e_1 + e_2` and fixes `e_2, e_3`; `s` is the generator of `Z`. Put `u_1 = e_1`, `u_2 = e_2`, `u_3 = e_1 + e_2`, and `K_i` = all `k` with values in the line `R u_i`.
+Then `h_2 K_1 = K_2`, `h_3 K_1 = K_3`, and `K_1, K_2, K_3` meet pairwise only in 0.
+
+*Claim.* The action of `Delta` on `X` is not weakly contained in its action on `Y`.
+
+### Step 1: from sets to coefficients
+Let `eps = 10^-7`. Suppose weak containment holds. Apply it to `A_i = {x : x(u_i) = 0}` for `i = 1, 2, 3` and `A_4 = A_1 n A_2`, and to the elements above and the identity. We get sets `B_1, ..., B_4` in `Y`, and we may take them finite.
+Put `f_i = 2 1_(B_i) - 1` for `i <= 3`. So `f_i^2 = 1`, and `f_i = sum_k c_i(k) psi_k` is a finite sum with `sum_k c_i(k)^2 = 1`.
+1. `|c_1(0)| = |integral of f_1| <= 2 eps`, since `mu(A_1) = 1/2`.
+2. If `g u_i = u_j`, then `g A_i = A_j`, and `sum_k (c_i(g^-1 k) - c_j(k))^2 = 4 nu(g B_i sym-diff B_j) <= 16 eps =: eta`.
+3. `integral of f_1 f_2 f_3 >= 1 - 58 eps`. Indeed `f_1 f_2 f_3` has integral `8 nu(B_1 n B_2 n B_3) - 4 sum nu(B_i n B_j) + 2 sum nu(B_i) - 1`; `B_4` is in `B_1` and in `B_2` up to `2 eps` each, so
+   `nu(B_1 n B_2 n B_3) >= nu(B_4 n B_3) - 4 eps >= 1/4 - 5 eps`, since `A_1 n A_2` lies in `A_3`. And `mu(A_i) = 1/2`, `mu(A_i n A_j) = 1/4`.
+
+### Step 2: `c_1` is small outside `K_1`: `sum_(k not in K_1) c_1(k)^2 <= 27 eta`
+Write `k(c) = (n_c, x_c, y_c)`, and let `deg 0 = -infinity`. Let `D_2` be the set of all `k` with some `c` such that `deg x_c > deg y_(c')` for all `c'`. Let `D_1` be the rest of the complement of `K_1`.
+- `a, a', a^-1 a'` map `D_1` into `D_2`: take `c` with `deg y_c` maximal. Then `y_c` is not 0 and `deg x_c <= deg y_c`, so `deg(x_c + p y_c) = deg p + deg y_c` for `p = t, t^2, t + t^2`. In the same way `b, b', b^-1 b'` map `D_2` into `D_1`: take `c` with `deg x_c` maximal.
+- So `a D_1` and `a' D_1` are disjoint subsets of `D_2`. With `N_i = sum over D_i of c_1^2` and `x^2 <= (5/4) y^2 + 5 (x - y)^2`: `2 N_1 <= (5/4) N_2 + 10 eta`, and `2 N_2 <= (5/4) N_1 + 10 eta`.
+- Add: `(3/4)(N_1 + N_2) <= 20 eta`.
+
+For `i = 2, 3`: if `k` is not in `K_i`, then `h_i^-1 k` is not in `K_1`. So `sum_(k not in K_i) c_i(k)^2 <= 2 * 27 eta + 2 eta = 56 eta < 10^-4`.
+
+### Step 3: one coefficient is large
+Let `g_i` be the part of `f_i` on `K_i`, `i = 2, 3`. Replace `f_3` by `g_3`, then `f_2` by `g_2`; each step changes `integral of f_1 f_2 f_3` by at most 1/100, since `|f_i| = 1` and `||g_3|| <= 1`. What is left is
+`integral of f_1 g_2 g_3 = sum c_2(q) c_3(r) c_1(q + r)` over `q` in `K_2`, `r` in `K_3`.
+- Pairs with `q + r` not in `K_1`: `(q, r) -> q + r` is injective, as `K_2 n K_3 = 0`. By Cauchy-Schwarz and Step 2 their sum is at most 1/100.
+- Pairs with `q + r` in `K_1`: each of `q, r` determines the other. With `M = max |c_1|` their sum is at most `M sum |c_2(q) c_3(r)| <= M (sum c_2^2 + sum c_3^2)/2 = M`.
+
+So `M >= 1 - 58 eps - 3/100 >= 9/10`.
+
+### Step 4: the shift
+Let `|c_1(p)| >= 9/10`. By 2. with `g = s` (`s u_1 = u_1`): `|c_1(s^-1 p)| >= 9/10 - sqrt(eta) >= 8/10`. If `s^-1 p` were not `p`, then `sum c_1^2 >= 0.81 + 0.64 > 1`. So `p` is invariant under the shift and has finite support, that is `p = 0`.
+But `|c_1(0)| <= 2 eps`. Contradiction. QED

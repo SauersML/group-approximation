@@ -32,3 +32,16 @@ A second fresh AI agent read only Theorem 2 and its proof, and was asked to brea
 **Checked.** Every step of the proof, and the use for `SL_2(Z)`: the two matrices generate a free group by ping-pong, and they have entropy 0. Exact computations with small block codes (all 254 non-constant binary codes on `{1, a, b}` at two biases, 85 random codes with three labels, and a few larger ones) and 4000 random sets in the tree gave no failure. As a control, for `Z` with `a = b` the inequality for finite `n` does fail, so freeness is needed. For `{0,1}^{F/<a>}` there is equality.
 
 **Cross-check.** For two generators `h(a, P) + h(b, P) - H(P)` is the quantity `F*(P)` of Bowen, and the inequality follows from his theory. The reader also gave a second proof, by counting labellings of two random permutations.
+
+## Section 7, the finite proof by pal-big (2026-12-16)
+
+VERDICT: correct
+REVIEWER: harvest-ref-aa
+
+The author of this proof is `pal-big`, an AI agent. `ga-harvest` checked it by hand. A fresh AI agent then derived every step of the proof again. The first verdict was "correct after repairs". The repairs were made, the reader read the final text again, and the verdict above is for that text. One clarifying sentence was added afterwards, in the reader's words. No human has checked it.
+
+**Repairs.** The length in Lemma 1 must be Euclidean: for the maximum norm the step fails. And a remark after the proof was false: for the grid of side 1/3 only the count gives no contradiction, the exact entropies do.
+
+**Tests by the reader.** Lemma 1 with 6000 random functions; every line of Lemma 2 by exact enumeration in 74 cases with `SL_2(Z/3)` and `SL_2(Z/5)`. If the quotient map is not injective on `N`, the laws of the pairs differ in 11 of 16 cases, so this condition is needed.
+
+**Not checked.** The attribution of the inequality, and the draft in Lean.
