@@ -6,7 +6,7 @@ This page says which statements of the paper are proved in Lean 4 with Mathlib, 
 
 For the bijection that the paper gives as an example the group is called `Thirteen.PaperGroup`, and the theorem is also there as `Thirteen.paperGroup_theorem_as_in_text` and, for the usual definitions, `Thirteen.paperGroup_usual_as_in_text` (commits `82ef78d8c` for the first proof and `ecd1a2503` for the second).
 
-**The present text is [version 15](lamps.tex)** (commit `69bea5133bd`). It is version 14 with three pictures of a cat and some clearer sentences. The statements, the proofs, the constants and the numbering are the same. So what this page says about version 14 is true of version 15 too.
+**The present text is [version 15](lamps.tex)** (commit `69bea5133bd`). It is version 14 with three pictures of a cat and some clearer sentences. The statements, the proofs, the constants and the numbering are the same. So what this page says about version 14 is true of version 15 too. **On Lean this page is newer than the paper:** the box on page 1 and the paragraph "Formal proof" there still name only the older theorems, which follow version 13.
 
 The names below are in the namespace `GroupApproximation.TwoTapes`.
 
