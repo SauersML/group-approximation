@@ -18,6 +18,8 @@ There is a closed smooth 4-manifold `P` with the following properties.
 
 Route: `smooth-cat-minus-one-4-manifold-not-riemannian-proof`.
 
+**Why a subgroup is enough.** We do not claim that the whole group `pi_1(P)` has the fixed point property. Only the subgroup `H = pi_1(K)` has it: whenever `H` acts by isometries on a Hadamard manifold (complete, simply connected, of nonpositive curvature), some point is fixed by all of `H`. Suppose that `P` had a Riemannian metric of nonpositive curvature. It is complete, since `P` is closed, so the universal cover `Y` with this metric is a Hadamard manifold. `pi_1(P)` acts on `Y` by deck transformations. These are isometries, and none of them except the identity fixes a point. This is true for the elements of `H` in particular. But `H` has a fixed point in `Y`. So `H` would be trivial, and it is not, because the universal cover of `K` is unbounded. Nothing else about the position of `H` in `pi_1(P)` is used, only that `pi_1(K) -> pi_1(P)` is injective. This holds because `P` retracts onto its copy of `K`.
+
 **Easier input** (2026-12-16). The complex of triangles used in the proof can be replaced by the explicit one in `explicit-triangle-complex-with-fixed-points`. Then Weil's bound for a character sum is not needed; everything else stays. An example cannot have links that are all orthogonal joins of circles and a round sphere: `orthogonal-cone-angles-smooth-to-riemannian`.
 
 **The question.** M. Davis, T. Januszkiewicz and J.-F. Lafont, *4-dimensional locally CAT(0)-manifolds with no Riemannian smoothings*, Duke Math. J. 161 (2012),
