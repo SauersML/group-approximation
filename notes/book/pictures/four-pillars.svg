@@ -1,36 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#222" role="img" aria-label="A finite model gives four things: dimension, arithmetic, counting, uniformity. Every group has the first; the second and third can fail; the fourth is open">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#222" role="img" aria-label="A finite model gives four things: dimension, arithmetic, counting, uniformity. Every group has the first; the second and third can fail; the fourth is open">
 <rect x="0" y="0" width="900" height="360" fill="#ffffff"/>
 
 <path d="M40 92 L450 28 L860 92 z" fill="#ffffff" stroke="#222" stroke-width="1.6"/>
 <text x="450" y="74" text-anchor="middle" >theorems about groups that finite systems can imitate</text>
 <rect x="70" y="92" width="160" height="200" fill="#b0d3aa" stroke="#222" stroke-width="1.6"/>
 <text x="150" y="122" text-anchor="middle" font-weight="bold">Dimension</text>
-<text x="150" y="152" text-anchor="middle" font-size="14">a share of the</text>
-<text x="150" y="176" text-anchor="middle" font-size="14">whole space</text>
-<text x="150" y="200" text-anchor="middle" font-size="14"></text>
-<text x="150" y="224" text-anchor="middle" font-size="14"></text>
-<text x="150" y="248" text-anchor="middle" font-size="14" font-weight="bold">every group has it</text>
+<text x="150" y="152" text-anchor="middle" font-size="16">a share of the</text>
+<text x="150" y="176" text-anchor="middle" font-size="16">whole space</text>
+<text x="150" y="200" text-anchor="middle" font-size="16"></text>
+<text x="150" y="224" text-anchor="middle" font-size="16"></text>
+<text x="150" y="248" text-anchor="middle" font-size="16" font-weight="bold">every group has it</text>
 <rect x="270" y="92" width="160" height="200" fill="#f2b5a0" stroke="#222" stroke-width="1.6"/>
 <text x="350" y="122" text-anchor="middle" font-weight="bold">Arithmetic</text>
-<text x="350" y="152" text-anchor="middle" font-size="14">a whole number</text>
-<text x="350" y="176" text-anchor="middle" font-size="14">that is not 0</text>
-<text x="350" y="200" text-anchor="middle" font-size="14">is at least 1</text>
-<text x="350" y="224" text-anchor="middle" font-size="14"></text>
-<text x="350" y="248" text-anchor="middle" font-size="14" font-weight="bold">can fail</text>
+<text x="350" y="152" text-anchor="middle" font-size="16">a whole number</text>
+<text x="350" y="176" text-anchor="middle" font-size="16">that is not 0</text>
+<text x="350" y="200" text-anchor="middle" font-size="16">is at least 1</text>
+<text x="350" y="224" text-anchor="middle" font-size="16"></text>
+<text x="350" y="248" text-anchor="middle" font-size="16" font-weight="bold">can fail</text>
 <rect x="470" y="92" width="160" height="200" fill="#f2b5a0" stroke="#222" stroke-width="1.6"/>
 <text x="550" y="122" text-anchor="middle" font-weight="bold">Counting</text>
-<text x="550" y="152" text-anchor="middle" font-size="14">only finitely</text>
-<text x="550" y="176" text-anchor="middle" font-size="14">many patterns</text>
-<text x="550" y="200" text-anchor="middle" font-size="14"></text>
-<text x="550" y="224" text-anchor="middle" font-size="14"></text>
-<text x="550" y="248" text-anchor="middle" font-size="14" font-weight="bold">can fail</text>
+<text x="550" y="152" text-anchor="middle" font-size="16">only finitely</text>
+<text x="550" y="176" text-anchor="middle" font-size="16">many patterns</text>
+<text x="550" y="200" text-anchor="middle" font-size="16"></text>
+<text x="550" y="224" text-anchor="middle" font-size="16"></text>
+<text x="550" y="248" text-anchor="middle" font-size="16" font-weight="bold">can fail</text>
 <rect x="670" y="92" width="160" height="200" fill="#f6dfb4" stroke="#222" stroke-width="1.6"/>
 <text x="750" y="122" text-anchor="middle" font-weight="bold">Uniformity</text>
-<text x="750" y="152" text-anchor="middle" font-size="14">bounds that do</text>
-<text x="750" y="176" text-anchor="middle" font-size="14">not depend on</text>
-<text x="750" y="200" text-anchor="middle" font-size="14">the model</text>
-<text x="750" y="224" text-anchor="middle" font-size="14"></text>
-<text x="750" y="248" text-anchor="middle" font-size="14" font-weight="bold">not known</text>
+<text x="750" y="152" text-anchor="middle" font-size="16">bounds that do</text>
+<text x="750" y="176" text-anchor="middle" font-size="16">not depend on</text>
+<text x="750" y="200" text-anchor="middle" font-size="16">the model</text>
+<text x="750" y="224" text-anchor="middle" font-size="16"></text>
+<text x="750" y="248" text-anchor="middle" font-size="16" font-weight="bold">not known</text>
 <rect x="40" y="292" width="820" height="16" fill="#dddddd" stroke="#222" stroke-width="1.6"/>
 <text x="450" y="338" text-anchor="middle" >Four things that a finite model gives. Ask of each proof which of them it uses.</text>
 </svg>

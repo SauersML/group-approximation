@@ -1,27 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" width="900" height="350" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#222" role="img" aria-label="Four corners: paradox or not, cheap copying or not. Only the corner with both excludes finite imitation">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" width="900" height="350" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#222" role="img" aria-label="Four corners: paradox or not, cheap copying or not. Only the corner with both excludes finite imitation">
 <rect x="0" y="0" width="900" height="350" fill="#ffffff"/>
 
 <text x="330" y="28" text-anchor="middle" >copying is expensive or impossible</text>
 <text x="690" y="28" text-anchor="middle" >copying is cheap</text>
 <rect x="160" y="40" width="340" height="130" fill="#b0d3aa" stroke="#222" stroke-width="1.3"/>
 <text x="330" y="72" text-anchor="middle" font-weight="bold">can be imitated (examples)</text>
-<text x="330" y="95" text-anchor="middle" font-size="14">groups of matrices over a field,</text>
-<text x="330" y="118" text-anchor="middle" font-size="14">for example all finite groups</text>
+<text x="330" y="95" text-anchor="middle" font-size="16">groups of matrices over a field,</text>
+<text x="330" y="118" text-anchor="middle" font-size="16">for example all finite groups</text>
 <rect x="520" y="40" width="340" height="130" fill="#b0d3aa" stroke="#222" stroke-width="1.3"/>
 <text x="690" y="72" text-anchor="middle" font-weight="bold">can be imitated (example)</text>
-<text x="690" y="95" text-anchor="middle" font-size="14">area-keeping moves and a map that doubles</text>
-<text x="690" y="118" text-anchor="middle" font-size="14">all areas, all of it twice, with a mirror</text>
+<text x="690" y="95" text-anchor="middle" font-size="16">area-keeping moves and a map that doubles</text>
+<text x="690" y="118" text-anchor="middle" font-size="16">all areas, all of it twice, with a mirror</text>
 <rect x="160" y="180" width="340" height="130" fill="#b0d3aa" stroke="#222" stroke-width="1.3"/>
 <text x="330" y="212" text-anchor="middle" font-weight="bold">can be imitated (example)</text>
-<text x="330" y="235" text-anchor="middle" font-size="14">Thompson’s group V:</text>
-<text x="330" y="258" text-anchor="middle" font-size="14">N copies cost at least N letters</text>
+<text x="330" y="235" text-anchor="middle" font-size="16">Thompson’s group V:</text>
+<text x="330" y="258" text-anchor="middle" font-size="16">N copies cost at least N letters</text>
 <rect x="520" y="180" width="340" height="130" fill="#f2b5a0" stroke="#222" stroke-width="1.3"/>
 <text x="690" y="212" text-anchor="middle" font-weight="bold">cannot be imitated (theorem)</text>
-<text x="690" y="235" text-anchor="middle" font-size="14">Brin’s group 2V: about log N letters</text>
-<text x="690" y="258" text-anchor="middle" font-size="14">the shuffles: a fixed number of letters</text>
+<text x="690" y="235" text-anchor="middle" font-size="16">Brin’s group 2V: about log N letters</text>
+<text x="690" y="258" text-anchor="middle" font-size="16">the shuffles: a fixed number of letters</text>
 <text x="145" y="95" text-anchor="end" >no paradox</text>
 <text x="145" y="115" text-anchor="end" ></text>
 <text x="145" y="235" text-anchor="end" >paradox</text>
 <text x="145" y="255" text-anchor="end" >of rooms</text>
-<text x="520" y="336" text-anchor="middle" font-size="14">Only the red corner is a theorem about all groups in it. The green corners are examples.</text>
+<text x="520" y="336" text-anchor="middle" font-size="16">Only the red corner is a theorem about all groups in it. The green corners are examples.</text>
 </svg>

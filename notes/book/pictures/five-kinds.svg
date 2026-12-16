@@ -1,25 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#222" role="img" aria-label="Arrows between the five kinds of imitation: sofic implies hyperlinear and linear sofic, linear sofic implies weakly sofic; MF stands apart">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#222" role="img" aria-label="Arrows between the five kinds of imitation: sofic implies hyperlinear and linear sofic, linear sofic implies weakly sofic; MF stands apart">
 <rect x="0" y="0" width="900" height="330" fill="#ffffff"/>
 
 <rect x="330" y="20" width="240" height="56" rx="6" fill="#b0d3aa" stroke="#222" stroke-width="1.3"/>
 <text x="450.0" y="44" text-anchor="middle" font-weight="bold">sofic</text>
-<text x="450.0" y="64" text-anchor="middle" font-size="13">permutations, share of points</text>
+<text x="450.0" y="64" text-anchor="middle" font-size="15">permutations, share of points</text>
 <rect x="60" y="135" width="240" height="56" rx="6" fill="#b0d3aa" stroke="#222" stroke-width="1.3"/>
 <text x="180.0" y="159" text-anchor="middle" font-weight="bold">hyperlinear</text>
-<text x="180.0" y="179" text-anchor="middle" font-size="13">unitary matrices, average error</text>
+<text x="180.0" y="179" text-anchor="middle" font-size="15">unitary matrices, average error</text>
 <rect x="330" y="135" width="240" height="56" rx="6" fill="#b0d3aa" stroke="#222" stroke-width="1.3"/>
 <text x="450.0" y="159" text-anchor="middle" font-weight="bold">linear sofic over a field</text>
-<text x="450.0" y="179" text-anchor="middle" font-size="13">invertible matrices, rank</text>
+<text x="450.0" y="179" text-anchor="middle" font-size="15">invertible matrices, rank</text>
 <rect x="330" y="250" width="240" height="56" rx="6" fill="#f6dfb4" stroke="#222" stroke-width="1.3"/>
 <text x="450.0" y="274" text-anchor="middle" font-weight="bold">weakly sofic</text>
-<text x="450.0" y="294" text-anchor="middle" font-size="13">finite groups, any even distance</text>
+<text x="450.0" y="294" text-anchor="middle" font-size="15">finite groups, any even distance</text>
 <rect x="620" y="135" width="240" height="56" rx="6" fill="#b0d3aa" stroke="#222" stroke-width="1.3"/>
 <text x="740.0" y="159" text-anchor="middle" font-weight="bold">MF</text>
-<text x="740.0" y="179" text-anchor="middle" font-size="13">unitary matrices, worst error</text>
+<text x="740.0" y="179" text-anchor="middle" font-size="15">unitary matrices, worst error</text>
 <path d="M395 78 L220.7 131.2" stroke="#222" stroke-width="2"/><path d="M215.0 133.0 L224.9 134.2 L222.5 126.4 z"/>
 <path d="M450 78 L450.0 127.0" stroke="#222" stroke-width="2"/><path d="M450.0 133.0 L454.1 123.9 L445.9 123.9 z"/>
 <path d="M450 193 L450.0 242.0" stroke="#222" stroke-width="2"/><path d="M450.0 248.0 L454.1 238.9 L445.9 238.9 z"/>
-<text x="60" y="275" text-anchor="start" >Green: some group is known to fail.</text>
-<text x="60" y="297" text-anchor="start" >Yellow: no group is known to fail.</text>
+<text x="30" y="275" text-anchor="start" >Green: some group is known to fail.</text>
+<text x="30" y="297" text-anchor="start" >Yellow: no group is known to fail.</text>
 <text x="620" y="275" text-anchor="start" >No other arrow is known.</text>
 </svg>

@@ -35,7 +35,7 @@ In the first two rows an error may be large in a few places if it is small on av
 
 The two upper arrows are easy: a permutation is a unitary matrix, and it is an invertible matrix over every field. The lower arrow is easy over a finite field, where the invertible matrices of one size form a finite group. Over the complex numbers it is a theorem of [Arzhantseva and Păunescu](https://arxiv.org/abs/1212.6780) **[published]**, and for the other fields see this [page](../../research/linear-sofic-implies-weakly-sofic-over-every-field.md) **[written here]**.
 
-No other arrow is known. If "linear sofic" means over the complex numbers, twelve of the missing arrows are known to be false, by preprints of 2026 and by arguments written here, and four are open: whether every hyperlinear group, or every MF group, is weakly sofic, or even linear sofic over the complex numbers ([table](../../research/approximation-classes-have-only-known-inclusions.md)).
+No other arrow is known. If "linear sofic" means over the complex numbers, twelve of the missing arrows are known to be false, by preprints of 2026 and by arguments written here, and four are open: whether every hyperlinear group, or every MF group, is weakly sofic, or even linear sofic over the complex numbers ([table](../../research/approximation-classes-have-only-known-inclusions.md)). For one of the twelve no preprint is needed. That a weakly sofic group need not be sofic follows from a group whose failure to be sofic is proved in **[Lean]**, together with a theorem of Glebsky, 2023 **[published]** ([page](../../research/weakly-sofic-not-sofic-via-lean-double.md)).
 
 ## 1.3 Who can be imitated
 

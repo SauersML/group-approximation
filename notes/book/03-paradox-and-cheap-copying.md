@@ -47,15 +47,15 @@ A related question asks for the price of one single element in separate places, 
 
 ## 3.3 Paradox
 
-Recall the lamp group of Chapter 2. Its rooms had a strange property. Each room could be blown up to a whole half, and at the same time *all other rooms together* fitted into the other half. Here is the general form. Let an element $m$ of $G$ be a *mirror*: $m^2 = 1$, and $A$ and $A' = mAm$ commute. So $A$ acts in one half, and $A'$ in the other.
+Recall the lamp group of Chapter 2. Its rooms had a strange property. Each room could be blown up to the size of all the other rooms together, and at the same time *all other rooms together* fitted into one room. So the hotel had two equal halves, room 0 and the rest, and each room could play the part of either half. Here is the general form. Let an element $m$ of $G$ be a *mirror*: $m^2 = 1$, and $A$ and $A' = mAm$ commute. So $A$ acts in one half, and $A'$ in the other.
 
 **Definition 3.3.** The room has a *paradox* if for every $n$ there are $q_0, \dots, q_n$ in $G$ such that $q_iAq_i^{-1} \subseteq q_jA'q_j^{-1}$ whenever $i \ne j$.
 
-Read $q_iAq_i^{-1}$ as "inside room $i$" and $q_jA'q_j^{-1}$ as "outside room $j$". Seen through $q_j$, room $j$ is one half and everything else is the other half. This holds for every $j$ at once. (In Chapter 2 the mirror is $\sigma$, and $q_j = p_j\sigma$.)
+Read $q_iAq_i^{-1}$ as "inside room $i$" and $q_jA'q_j^{-1}$ as "outside room $j$". Seen through $q_j$, room $j$ is one half and everything else is the other half. This holds for every $j$ at once. (In Chapter 2 the mirror is $\sigma$, and $q_j = p_j\sigma$, with $p_0 = 1$.)
 
 **Theorem 3.4.** *If the condition of Definition 3.3 holds for $n = 2$ and $A$ is not abelian, then $G$ has no exact finite picture: every homomorphism to a finite group, or to matrices of finite size over a field, sends all commutators of elements of $A$ to 1.*
 
-*Proof.* As in Theorem 2.1, inside 0 is part of outside 2, which contains inside 1, which is part of outside 0. All these groups are conjugate in $G$. So in the picture they have the same size, or their matrices span spaces of the same dimension, and all are equal. Then $q_0Aq_0^{-1}$ and $q_0A'q_0^{-1}$ span the same space. These two commute, so the image of $A$ commutes with itself. $\square$
+*Proof.* Inside 0 is part of outside 2, which contains inside 1, which is part of outside 0. All these groups are conjugate in $G$. So in the picture they have the same size, or their matrices span spaces of the same dimension, and all are equal. Then $q_0Aq_0^{-1}$ and $q_0A'q_0^{-1}$ span the same space. These two commute, so the image of $A$ commutes with itself. $\square$
 
 So paradox alone kills *exact* pictures. It does not kill imitation with small errors: $V$ has the paradox, and permutations imitate it **[preprint]** ([page](../../research/thompson-v-is-sofic.md)).
 
@@ -93,10 +93,10 @@ So a finite system can live with paradox, and it can live with cheap copying. In
 
 ## 3.6 Why both together are fatal
 
-The proof uses each ingredient for one of the two ideas of Chapter 2.
+The proof uses each ingredient for one step of the proof.
 
 - *Cheap copying gives calm.* Let a list of matrices be hardly disturbed by the letters. A word of $c$ letters disturbs it at most $c$ times as much. By the one-budget Lemma 2.3 the average copy then disturbs its part by about $c/\sqrt N$. If $c < \sqrt N$, we apply the copying map again and again: $c/\sqrt N$ becomes $(c/\sqrt N)^l$, as small as we like. So one can move a list into a room in such a way that it becomes much calmer.
-- *Paradox gives opponents.* Everything outside room $j$ is, seen from room $j$, one legal opponent in the other half. So the lists in many rooms can play against each other. In a fair game a safe list exists, and against it the hidden move cannot be noticed.
+- *Paradox gives opponents.* For the groups of Theorem 3.5 the place of the painting of Chapter 2 is taken by a *fair game* between two players, one for each half. Each brings a list that the letters hardly disturb. The list that is cut finer wins, and if the players exchange their lists, they exchange the result. So the game is fair, and since the lists live in a space of finite dimension, there is a safe list, which never loses (von Neumann's minimax theorem) **[published]**. Everything outside room $j$ is, seen from room $j$, one legal opponent in the other half. So the lists in many rooms can play against each other, and against the safe list a hidden move cannot be noticed.
 
 If one ingredient is missing, exactly one of these steps breaks. In $V$, $N$ copies cost $N$ letters and $c/\sqrt N$ grows. In the area-keeping group the many rooms are not legal opponents for one room.
 

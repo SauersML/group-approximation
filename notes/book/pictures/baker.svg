@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" width="900" height="250" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#222" role="img" aria-label="The baker trick: line up four strips, use one move once, and undo">
-<rect x="0" y="0" width="900" height="250" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 276" width="900" height="276" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#222" role="img" aria-label="The baker trick: line up four strips, use one move once, and undo">
+<rect x="0" y="0" width="900" height="276" fill="#ffffff"/>
 
 <rect x="20.0" y="30" width="20.0" height="160" fill="#f2a82d"/>
 <rect x="40.0" y="30" width="10.0" height="160" fill="#9ec0de"/>
@@ -66,5 +66,6 @@
 <path d="M183 105 H227" stroke="#222" stroke-width="2"/><path d="M237 105 l-12 -6 v12 z"/><text x="209" y="93" text-anchor="middle" >F²</text>
 <path d="M413 105 H457" stroke="#222" stroke-width="2"/><path d="M467 105 l-12 -6 v12 z"/><text x="439" y="93" text-anchor="middle" >s</text>
 <path d="M648 105 H692" stroke="#222" stroke-width="2"/><path d="M702 105 l-12 -6 v12 z"/><text x="674" y="93" text-anchor="middle" >F⁻²</text>
-<text x="450" y="236" text-anchor="middle" >Four strips are lined up, one single s serves them all, and the strips go back. With k letters F there are 2 to the power k strips.</text>
+<text x="450" y="236" text-anchor="middle" >Four strips are lined up, one single s serves them all, and the strips go back.</text>
+<text x="450" y="260" text-anchor="middle" >With k letters F there are 2 to the power k strips.</text>
 </svg>

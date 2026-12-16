@@ -22,7 +22,7 @@ that holds for all elements of all groups that can be imitated in this way. A gr
 
 *Proof.* One direction is the definition. For the other, let $G$ break no law. List its relations $r_1, r_2, \dots$, and let $w \ne 1$ in $G$. For each $m$, "if $r_1 = \dots = r_m = 1$ then $w = 1$" is not a law, because $G$ would break it. So there is a group $L_m$ that can be imitated, and in it elements with $r_1 = \dots = r_m = 1$ and $w \ne 1$. As in the proof of Theorem 5.1 we find a limit $L$ of these groups. Limits of groups that can be imitated can be imitated, for each of the four kinds; for MF this needs a short argument, which is on the page. It is a quotient of $G$ in which $w \ne 1$. Do this for every $w$. Then $G$ is a subgroup of a product of groups that can be imitated, and countable subgroups of such products can be imitated. $\square$
 
-So "$G$ cannot be imitated" is never an infinite accident. There are finitely many equations $r_i = 1$ and a word $w$ such that $G$ has a solution with $w \ne 1$, while in finite systems of this kind every solution has $w = 1$. If the kind allows small errors, then every near-solution has $w$ near 1, with a bound that does not depend on the size.
+So "$G$ cannot be imitated" is never an infinite accident. There are finitely many equations $r_i = 1$ and a word $w$ such that $G$ has a solution with $w \ne 1$, while in finite systems of this kind every solution has $w = 1$. If the kind allows small errors, then every near-solution has $w$ near 1, with a bound that does not depend on the size. The reason can even be a small multiplication table with gaps: the smallest one that some group fills, with different elements for different labels, but no sofic group fills has at least 13 and at most 144 cells **[written here]** ([page](../../research/smallest-table-only-nonsofic-groups-fill.md)).
 
 ## 7.2 Five instruments
 
@@ -32,11 +32,11 @@ A definition is not yet a method. How does one find a law? This book mentions fi
 |---|---|---|
 | *Compare sizes.* A finite set, or a space of finite dimension, has no copy of itself as a proper part | no errors | 7.1, and the warm-ups of Chapter 2 |
 | *Count calm vectors.* How many directions hardly move? | small error on every vector | 7.3 |
-| *Play a fair game.* Somebody never loses | small error on average | Chapter 2 |
+| *Find a fixed point, or play a fair game.* Some list is its own view; some player never loses | small error on average | Chapters 2 and 3 |
 | *Use rigidity.* Property (T) saves the comparison of sizes | permutations; small error on average | 6.3 |
 | *Count dimensions over a finite field.* Permutations act on lists of numbers modulo $p$ | permutations | Chapters 1 and 4: $ab = 1$ implies $ba = 1$ |
 
-The page [The price of a loop, and three reasons](../new-branches/only-two-reasons.md) asks why known groups are not sofic, and finds three reasons: cheap copying (its proof is the fair game), rigidity, and counting dimensions over a finite field.
+The page [The price of a loop, and three reasons](../new-branches/only-two-reasons.md) asks why known groups are not sofic, and finds three reasons: cheap copying (Chapters 2 and 3), rigidity, and counting dimensions over a finite field.
 
 Rigidity gives the law of Chapter 6: *if $E(x, y, z) = 1$ and $E(x, y', z') = 1$, then $y = y'$*, although $y$ is not a word in $x$. It holds for permutations and for matrices with small average error.
 
