@@ -5245,7 +5245,12 @@ import GroupApproximation.Analysis.AmenableExtensionPrintedSteps
 import GroupApproximation.Manuscript.NonMFSentences.CliffordDefectCommutatorSentence
 import GroupApproximation.Sofic.VerticalAscendingHNN
 import GroupApproximation.Sofic.CliffordWitnessHSRemarkGeneral
+import GroupApproximation.Sofic.Coamenable
+import GroupApproximation.Sofic.CoamenableLevels
+import GroupApproximation.Sofic.CoamenablePermanence
 import GroupApproximation.Sofic.CompressionInSoficMonoids
+import GroupApproximation.Sofic.HyperlinearExtensions
+import GroupApproximation.Sofic.HyperlinearProd
 import GroupApproximation.Sofic.HyperlinearRatio
 import GroupApproximation.Sofic.KambitesUnitAction
 import GroupApproximation.Sofic.MonotoneFibres
