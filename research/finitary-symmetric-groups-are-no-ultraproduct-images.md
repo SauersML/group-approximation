@@ -44,6 +44,8 @@ Compare: a direct sum of infinitely many copies of a finite *abelian* group is a
 
 **Status.** Proved in `finitary-symmetric-groups-are-no-ultraproduct-images-proof`. The proof is elementary and complete; only the corollary uses Adian's theorem, which we quote from memory (S. I. Adian, *The Burnside problem and identities in groups*, 1979). An AI agent wrote a first proof of part 1 for countable `X`. Its first AI reader found it correct, and also found the word for five points that settles all infinite `X`. The author then added parts 2 and 3. A second AI reader, who was not shown the first proof or its review, recomputed every step of the present proof by hand, tested the two words by computer, and found it correct. That reader also proposed the corollary. A few wordings and the corollary were added afterwards and have not been read again. No human expert has read it, and there is no formal proof. For items 2 and 3 and the corollary we found no earlier answer (item 1: see the top of the page) in sixteen web searches (of which we read only the summaries) and in the sources of the papers of Bergman, Corson, and Conner, Corson and Kent.
 
+**Answered since.** All free Burnside groups with at least 2 generators whose exponent has an odd divisor of at least 665 are not such images: `countable-ultraproduct-images-obey-finite-counting`. This contains the corollary above.
+
 **What stays open.** Is there an infinite finitely generated group of finite exponent that *is* such an image? Is the infinite finitary alternating group one? (Our word uses transpositions.) Corson's Question (A): if an image has elements of unbounded finite order and is a torsion group, does it contain a nontrivial divisible subgroup?
 
 ## Attempts
