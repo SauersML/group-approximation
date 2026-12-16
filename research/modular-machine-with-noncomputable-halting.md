@@ -9,12 +9,17 @@ distinct_from:
 artifacts:
   - GroupApproximation/Computability/BooneGroupModularMachine.lean
   - GroupApproximation/Computability/ModularMachineUndecidable.lean
+  - GroupApproximation/Computability/ModularMachineConfigHalting.lean
   - GroupApproximation/Computability/QuadMachine.lean
   - GroupApproximation/Computability/QuadMachineTM0.lean
 ---
 
-ESTABLISHED (2026-08-16),
-`Computability/ModularMachineUndecidable.exists_modularMachine_halting_not_computablePred`.
+ESTABLISHED (2026-08-17),
+`Computability/ModularMachineConfigHalting.exists_modularMachine_config_halting_not_computablePred`.
+(Until 2026-12-16 this page named the theorem of 2026-08-16,
+`ModularMachineUndecidable.exists_modularMachine_halting_not_computablePred`.  It has a
+map `f` from `N` to configurations and does not say that `f` is computable, so it says no
+more than that some configuration halts and some other one does not.)
 Item **S9** of the roadmap in `Computability/BooneGroupBase`, and Simpson's
 Theorem 4: there is a modular machine `M` whose halting set
 `H_M subseteq N x N` is not computable.

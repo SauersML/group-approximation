@@ -4,7 +4,7 @@ id: uniform-word-problem-on-presentation-codes-undecidable
 kind: claim
 title: The word problem is undecidable as a predicate on presentation codes
 distinct_from:
-  novikov-boone-fp-group-undecidable-word-problem: that is the abstract existence statement, and it is established; this asks for the same group in coordinates, because `Group.IsFinitelyPresented` is a Prop-valued class and records no code, no generator numbering, and no words.
+  novikov-boone-fp-group-undecidable-word-problem: that is the statement for one fixed group, with the word as input; here the presentation code is part of the input. Since 2026-12-16 both are proved from the same computable words.
   word-problem-of-finite-presentation-is-re: that is D2, the positive instances of the word problem being recursively enumerable for an arbitrary code; this is the negative fact for one particular code, and neither implies the other.
   mf-recognition-undecidable: that is undecidability of recognising MF among finite presentations, the endpoint; this is undecidability of the *source* predicate the reduction to that endpoint starts from.
   markov-post-undecidable-monoid-word-problem: that is the monoid statement over a rewriting system, with no presentation coding in it; this is about `PresentationCodes.PresentationCode`, a Primcodable type of group presentations.
@@ -36,9 +36,14 @@ This is *not* [[novikov-boone-fp-group-undecidable-word-problem]], and the
 difference is the reason this node exists rather than the graph treating the
 obligation as discharged.
 
-## Why the established theorem does not already give it
+## Why the first theorem for one group did not already give it
 
-`NovikovBoone.exists_finitelyPresented_wordProblem_not_computablePred` produces
+This section is about the statement that `NovikovBoone` had until 2026-12-16.  The
+argument below shows how weak it was: with elements in place of words, and no word
+on computability, it was true for a trivial reason.  It has been replaced by a
+statement on words, proved from the pieces of this page.
+
+The old `NovikovBoone.exists_finitelyPresented_wordProblem_not_computablePred` produced
 a group `G`, a proof of `Group.IsFinitelyPresented G`, and a sequence of
 *elements* `g : ℕ → G` with `fun m => g m = 1` not computable.  To contradict
 computability of `wordProblemPred` one needs a code `c₀` and a **computable**

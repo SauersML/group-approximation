@@ -43,6 +43,13 @@ has an empty outer telescope and audits to `propext`, `Classical.choice`,
 | Theorem suite (abstract) | `GroupApproximation.Manuscript.MFRadicals.manuscriptMFRadicalPaperSuite` | closed |
 <!-- END-LEDGER-ROWS -->
 
+Correction, 2026-12-16, Theorem D.  Until this day the Lean statement spoke of a
+function from configurations into the group and did not say that it is computable, as
+the paper does.  So its last part, on undecidability, said nothing, and "closed" was
+too much.  Now the family consists of words in a finite list of generators, and
+`Computable w` is part of the statement (commit 72709926f).  The computability itself
+had been proved before, in `MFRadicalComputer`.
+
 ## Deliberately not advertised
 
 One statement the package could be extended with is **not** claimed anywhere

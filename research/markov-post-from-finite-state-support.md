@@ -40,7 +40,10 @@ finiteness needs it) and `Fintype (TM2to1.G' K' _)`, since `TM2to1.G'` is a
 `def` and instance search does not unfold it.
 
 The input family is `fun m => TM2to1.trInit K'.main (trList [m])`, matching
-the family on which the first prerequisite's undecidability is stated.
+the family on which the first prerequisite's undecidability is stated.  The words that
+belong to it are computable in `m` (`computable_startWord`, added on 2026-12-16).
+Without this step only the equations along the family are undecidable, and that says
+nothing about the word problem.
 
 ## Not a restatement of either prerequisite
 

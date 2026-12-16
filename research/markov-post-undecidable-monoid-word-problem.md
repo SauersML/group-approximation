@@ -15,11 +15,18 @@ artifacts:
 ---
 
 ESTABLISHED, unconditionally and with no literature input.
-`Computability.MarkovPost.exists_undecidable_wordProblem`: there are finite
-alphabets and a finite rewriting system `R` over them, together with a family
-of words `g : N -> List (Letter G0 (HState L0))`, such that
+`Computability.MarkovPost.exists_undecidable_wordProblem`: there are a finite
+alphabet `Fin k`, a finite rewriting system `R` over it and a fixed word `v` such that
 
-    not ComputablePred (fun m => mk R (g m) = mk R finalWord).
+    not ComputablePred (fun w : List (Fin k) => mk R w = mk R v).
+
+The input is the word `w`.
+
+**What was wrong until 2026-12-16.**  The Lean theorem of this name spoke of some
+family of words `g m` and did not ask that it is computable, so it was true for a
+trivial reason.  The family of the proof is computable: the word for the input `m` is
+a fixed beginning, the binary digits of `m`, and a fixed end.  This is now proved
+(`computable_startWord`) and used.
 
 Equality is in the monoid presented by `R`; `RewriteSystem` is a `List` of
 rules, so "finitely presented" is structural.  This is **Markov--Post**, and

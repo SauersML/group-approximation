@@ -10,6 +10,7 @@ distinct_from:
   torsion-free-finitely-presented-non-mf: That asks for a finitely presented group failing an approximation property, with no decision problem in it; this asks for one whose word problem is undecidable, and says nothing about MF or torsion.
 artifacts:
   - GroupApproximation/Computability/NovikovBoone.lean
+  - GroupApproximation/Computability/BooneWordProblemUndecidable.lean
   - GroupApproximation/Computability/BooneWordProblem.lean
   - GroupApproximation/Computability/BooneGroupFinitePresentation.lean
   - GroupApproximation/Computability/ModularMachineUndecidable.lean
@@ -17,12 +18,23 @@ artifacts:
   - GroupApproximation/Computability/BooneGroupTower.lean
 ---
 
-ESTABLISHED (2026-08-16),
+ESTABLISHED (2026-08-16; the Lean statement was corrected on 2026-12-16),
 `Computability/NovikovBoone.exists_finitelyPresented_wordProblem_not_computablePred`:
-there is a finitely presented group and a sequence of words in it for which
-triviality is not decidable.  Unconditional, with no literature input --- the
-only undecidable source anywhere in the chain is Mathlib's
-`ComputablePred.halting_problem`.
+there is a finitely presented group such that, for every finite list of
+generators, no algorithm decides which words in them are trivial.  The input is
+the word; the group and the generators are fixed.  The same for one presentation
+code is `exists_code_wordProblem_not_computablePred`.  Unconditional, with no
+literature input --- the only undecidable source anywhere in the chain is
+Mathlib's `ComputablePred.halting_problem`.
+
+**What was wrong until 2026-12-16.**  The Lean theorem of this name said only that
+some sequence `g : N -> G` of *elements* of a finitely presented group has
+`g m = 1` not computable in `m`.  It did not ask that `g` is computable, so it was
+true for a trivial reason: in the group with two elements, let `g m` be `1` exactly
+for the `m` in a set that is not computable.  The mathematics on this page was
+right, and all parts of the real theorem were already in Lean
+([[uniform-word-problem-on-presentation-codes-undecidable]]); only the statement
+under this name was too weak.
 
 Item **D4** of the cost table in [[adian-rabin-transform-for-mf]], and its
 critical path.  To the best of current knowledge this had never been done in
@@ -63,9 +75,10 @@ tracks them stage by stage.  Established, and all machine-checked:
   the last external input, closed by reading a modular machine as a two-stack
   machine and simulating a Post-Turing tape with it.
 
-Nothing is open.  The capstone is `Computability/NovikovBoone`, which is the
-conjunction of S7's biconditional, S8's finite presentation and S9's machine,
-all three about the same group `G_M`.
+Nothing is open.  The capstone is `Computability/NovikovBoone`.  It is put together
+from S7's biconditional, S9's machine, a presentation code for `G_M`, and a
+computable map from configurations to words of this code
+(`BooneWordProblemUndecidable.exists_boone_words`).
 
 **Novikov--Boone is therefore complete.**  S3--S7 produce the halting
 biconditional for an arbitrary modular machine, S8 makes that group finitely

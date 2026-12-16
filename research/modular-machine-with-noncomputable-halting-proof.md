@@ -35,8 +35,11 @@ never sees `side`, because the digit tags already determine it.
 simulation in the other direction, and `ModularMachineUndecidable` composes:
 `exists_reaches_restrict` cuts the machine down to the states a run visits, and
 `exists_modularMachine_halting_not_computablePred` transports non-computability
-across the encoding, giving a modular machine whose halting set is not
-computable.
+across the encoding, along a map from `N` to configurations.  That this map is
+computable is `IndexMapComputable.computable_index_map`, and with it
+`ModularMachineConfigHalting` gives a modular machine whose halting set is not
+computable.  The second step is needed: along a map that is not computable the
+statement says nothing.
 
 ## Why this was the last external input
 
