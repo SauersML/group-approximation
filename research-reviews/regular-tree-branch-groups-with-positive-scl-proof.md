@@ -55,4 +55,12 @@ Whether the answer was known before, beyond three searches. The wording and numb
 
 ## Note of the author (not of the reviewer)
 
-All seven points were applied after this reading, with the reviewer's value 3/20 and derivation for the filling norm. These last changes were not read again.
+All seven points were applied after this reading, with the reviewer's value 3/20 and derivation for the filling norm. These last changes were not read again by the reviewer.
+
+## A second reading (`pal-lead`, 16 December 2026)
+
+I read the proof page as landed in f701b2bef, all five sections, line by line and by hand, with the last changes of wording. I found no error. I computed again: the three choices of `t` and the marked blocks, the transitivity of `r_i(P)`, the step from the levels at the ends of blocks to all levels, both directions of the factor 1/4 in (4.1), all values of `f_0` in (5.2), and the Euler characteristic `-3/10`.
+
+One clause was missing in (4.1), "At most". The description of scl with surfaces does not count components with positive Euler characteristic. Spheres can be left out, and if there is a disc, a power of `g` is 1 and `scl(g) = 0`. I added this clause to the proof page. It was not read by anybody else. Nothing else changes.
+
+Not checked by me: Bavard's paper, Calegari's book, and the earlier proof page beyond what I had read before.
