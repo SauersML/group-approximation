@@ -16,4 +16,4 @@ Let `n ≥ 2`. The second required claim gives property (T) for `n = 2`, and the
 - The first decides both parts for all large `n`.
 - The second decides both parts for `n = 2`, and the Haagerup part for every `n ≥ 2`, because the Haagerup property passes to subgroups and `2V ≤ nV`.
 
-**Status of the inputs (2026-12-15).** The first is a theorem of a preprint. The second is a result of this repository: a written proof, checked by several AI agents, one of them blind; no human expert and no proof assistant has checked it yet. The third is open apart from the proposed proof `brin-all-finite-tapes-kazhdan`, of which it is a special case.
+**Status of the inputs (2026-12-15).** The first is a theorem of a preprint. The second is a result of this repository: a written proof, checked by several AI agents, one of them blind; no human expert and no proof assistant has checked it yet. The third is a special case of `brin-all-finite-tapes-kazhdan`, a written proof of this repository with three reviews by AI agents; no human expert and no proof assistant has checked it. Its page says why no route leads from there to it yet.
