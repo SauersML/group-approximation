@@ -94,6 +94,7 @@ noncomputable def testSet (H : Subgroup G) (k : G) (F : Finset G) : Finset G :=
 
 theorem mem_testSet_of_eq (hinf : ∀ m : ℕ, 0 < m → k ^ m ∉ H) {F : Finset G} {a : G}
     (ha : a ∈ H) {p : ℤ} (hx : a * k ^ p ∈ F) : a ∈ testSet H k F := by
+  classical
   have h : hpart H k (a * k ^ p) ∈ testSet H k F := by
     rw [testSet]
     exact Finset.mem_image_of_mem _ hx
@@ -102,6 +103,7 @@ theorem mem_testSet_of_eq (hinf : ∀ m : ℕ, 0 < m → k ^ m ∉ H) {F : Finse
 theorem testSet_subset (hc : ∀ h ∈ H, k * h = h * k) (hinf : ∀ m : ℕ, 0 < m → k ^ m ∉ H)
     {F : Finset G} (hF : ∀ x ∈ F, x ∈ H ⊔ Subgroup.zpowers k) :
     ∀ g ∈ testSet H k F, g ∈ H := by
+  classical
   intro g hg
   rw [testSet, Finset.mem_image] at hg
   obtain ⟨x, hx, rfl⟩ := hg

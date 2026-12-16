@@ -117,6 +117,13 @@ theorem span_star_mem {x : Ambient A C} (hx : x ∈ Submodule.span ℂ (generato
     rw [star_smul]
     exact Submodule.smul_mem _ (star r) hx
 
+/-- Addition and multiplication of a C⋆-algebra are continuous.  Stated once for a variable
+algebra and handed to the closure below, because the instance search does not identify the two
+ways to the ring structure of the completion `Ambient A C`. -/
+theorem isSemitopologicalSemiring_of_cstarAlgebra (D : Type) [CStarAlgebra D] :
+    IsSemitopologicalSemiring D :=
+  inferInstance
+
 variable (A C)
 
 /-- The `⋆`-algebra spanned by the elementary tensors `a ⊗ c`, `a ∈ A`, `c ∈ C`. -/
@@ -128,10 +135,11 @@ def preAlgebra : NonUnitalStarSubalgebra ℂ (Ambient A C) :=
 /-- **The minimal tensor product `A ⊗_min C`** of non-unital algebras: the norm closure of the
 elementary tensors inside `A⁺ ⊗_min C⁺`. -/
 def closed : NonUnitalStarSubalgebra ℂ (Ambient A C) :=
-  (preAlgebra A C).topologicalClosure
+  @NonUnitalStarSubalgebra.topologicalClosure ℂ (Ambient A C) _ _ _ _ _ _ _
+    (isSemitopologicalSemiring_of_cstarAlgebra (Ambient A C)) (preAlgebra A C)
 
 instance isClosed_closed : IsClosed (closed A C : Set (Ambient A C)) :=
-  (preAlgebra A C).isClosed_topologicalClosure
+  (isClosed_closure : IsClosed (closure (preAlgebra A C : Set (Ambient A C))))
 
 noncomputable instance instNonUnitalCStarAlgebraClosed : NonUnitalCStarAlgebra (closed A C) :=
   NonUnitalStarSubalgebra.nonUnitalCStarAlgebra (closed A C)
@@ -168,7 +176,8 @@ theorem continuous_gen : Continuous fun p : A × C => gen A C p.1 p.2 := by
       ((Unitization.inr p.1 : Unitization ℂ A), (Unitization.inr p.2 : Unitization ℂ C)) :=
     ((Unitization.continuous_inr (𝕜 := ℂ)).comp continuous_fst).prodMk
       ((Unitization.continuous_inr (𝕜 := ℂ)).comp continuous_snd)
-  exact h1.comp h2
+  have h3 := h1.comp h2
+  exact h3.congr fun _ => rfl
 
 variable {A C}
 

@@ -252,6 +252,7 @@ theorem isSpherical : D.toLabelledMap.IsSpherical := by
     intro d
     show Function.minimalPeriod D.toLabelledMap.rot d = _
     rw [D.rot_eq]
+    rfl
   have e1 : (∑ d : D.toLabelledMap.Dart, (1 : ℚ) / (D.toLabelledMap.flen d : ℚ)) =
       (D.map.faceCount : ℚ) :=
     sum_one_div_minimalPeriod D.map.facePerm

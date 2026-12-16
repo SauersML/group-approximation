@@ -1,6 +1,7 @@
 import GroupApproximation.Algebra.WreathFunctor
 import GroupApproximation.Algebra.VisibleQuotient
 import GroupApproximation.Meta.AxiomGuard
+import Mathlib.Data.ZMod.Basic
 
 /-!
 # Height lamplighters with finite lamps are residually finite
@@ -52,6 +53,18 @@ theorem wreath_finite {A : Type u} [Group A] [Finite A] {G : Type w} [Group G]
   simp only [Prod.mk.injEq] at hw
   exact SemidirectProduct.ext hw.1 hw.2
 
+/-- If `x₀` is the only site of the support in its fibre, the fibre product over that
+fibre is the lamp value at `x₀`. -/
+theorem pushFun_eq_of_unique {A : Type u} [CommGroup A] {X : Type v} {Y : Type w}
+    (q : X → Y) (f : Lamp A X) {x₀ : X} (hx₀ : x₀ ∈ supp f)
+    (huniq : ∀ y ∈ supp f, q y = q x₀ → y = x₀) :
+    WreathLampPushforward.pushFun q f (q x₀) = f.toFun x₀ := by
+  classical
+  rw [WreathLampPushforward.pushFun]
+  refine Finset.prod_eq_single_of_mem x₀ (Finset.mem_filter.mpr ⟨hx₀, rfl⟩) fun y hy hyx => ?_
+  obtain ⟨hys, hqy⟩ := Finset.mem_filter.mp hy
+  exact absurd (huniq y hys hqy) hyx
+
 /-- **thm:notes-visible-quotient, residual finiteness of `P_K`, general form.**
 Finite abelian lamps over sites with an injective equivariant height, acted on
 by a residually finite group, give a residually finite wreath product. -/
@@ -76,6 +89,7 @@ theorem wreath_isResiduallyFinite_of_height {A : Type u} [CommGroup A] [Finite A
         = ((heightMod m).comp h) g • heightMod m (ℓ y) := by
       intro g y
       rw [hequiv, map_mul, smul_eq_mul, MonoidHom.comp_apply]
+    haveI : Finite (Multiplicative (ZMod m)) := Finite.of_equiv (ZMod m) Multiplicative.ofAdd
     haveI : Finite (Wreath A (Multiplicative (ZMod m)) (Multiplicative (ZMod m))) :=
       wreath_finite
     have hker := VisibleQuotient.finiteResidual_le_ker_of_finite
@@ -101,23 +115,19 @@ theorem wreath_isResiduallyFinite_of_height {A : Type u} [CommGroup A] [Finite A
         (fun f : Lamp A (Multiplicative (ZMod m)) => f.toFun (heightMod m (ℓ x₀)))
         (hpush m hm)
       exact h1
-    rw [pushFun, Finset.prod_eq_single_of_mem x₀ ?_ ?_] at hval
-    · exact hx₀ hval
-    · exact Finset.mem_filter.mpr ⟨mem_supp.mpr hx₀, rfl⟩
-    · intro y hy hyx
-      exfalso
-      obtain ⟨hys, hqy⟩ := Finset.mem_filter.mp hy
-      have hadd : Multiplicative.toAdd (heightMod m (ℓ y))
-          = Multiplicative.toAdd (heightMod m (ℓ x₀)) :=
-        congrArg Multiplicative.toAdd hqy
-      rw [toAdd_heightMod, toAdd_heightMod, ZMod.intCast_eq_intCast_iff_dvd_sub] at hadd
-      have hzero := Int.eq_zero_of_dvd_of_natAbs_lt_natAbs hadd (by
-        rw [Int.natAbs_natCast, hmdef]
-        exact Nat.lt_succ_of_le (Finset.single_le_sum
-          (f := fun z => Int.natAbs (Multiplicative.toAdd (ℓ x₀) - Multiplicative.toAdd (ℓ z)))
-          (fun _ _ => Nat.zero_le _) hys))
-      rw [sub_eq_zero] at hzero
-      exact hyx (hℓ (Multiplicative.toAdd.injective hzero.symm))
+    refine hx₀ ((pushFun_eq_of_unique (fun y => heightMod m (ℓ y)) w.left (mem_supp.mpr hx₀)
+      fun y hys hqy => ?_).symm.trans hval)
+    have hadd : Multiplicative.toAdd (heightMod m (ℓ y))
+        = Multiplicative.toAdd (heightMod m (ℓ x₀)) :=
+      congrArg Multiplicative.toAdd hqy
+    rw [toAdd_heightMod, toAdd_heightMod, ZMod.intCast_eq_intCast_iff_dvd_sub] at hadd
+    have hzero := Int.eq_zero_of_dvd_of_natAbs_lt_natAbs hadd (by
+      rw [Int.natAbs_natCast, hmdef]
+      exact Nat.lt_succ_of_le (Finset.single_le_sum
+        (f := fun z => Int.natAbs (Multiplicative.toAdd (ℓ x₀) - Multiplicative.toAdd (ℓ z)))
+        (fun _ _ => Nat.zero_le _) hys))
+    rw [sub_eq_zero] at hzero
+    exact hℓ (Multiplicative.toAdd.injective hzero.symm)
   exact SemidirectProduct.ext hleft hright
 
 /-- **thm:notes-visible-quotient, residual finiteness of `P_K`.**  Take the

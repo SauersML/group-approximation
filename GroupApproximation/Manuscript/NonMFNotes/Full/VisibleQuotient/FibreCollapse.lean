@@ -1,6 +1,7 @@
 import GroupApproximation.Algebra.WreathLampPushforward
 import GroupApproximation.Algebra.PermutationalWreathSimple
 import GroupApproximation.Meta.AxiomGuard
+import Mathlib.GroupTheory.Abelianization.Defs
 
 /-!
 # Collapsing lamps along fibres, through the abelianization
@@ -221,7 +222,7 @@ theorem map_eq_one_of_pushHom_eq_one (ψ : Lamp K X →* H) (q : X → Y)
           have hCg : (pushHom q (lampValueHom Abelianization.of g)).toFun (q y)
               = 1 := by
             show pushFun q (lampValueHom Abelianization.of g) (q y) = 1
-            rw [pushFun]
+            rw [WreathLampPushforward.pushFun]
             refine Finset.prod_eq_one fun z hz => ?_
             rw [Finset.mem_filter] at hz
             exfalso

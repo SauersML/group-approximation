@@ -35,6 +35,11 @@ theorem factor_three {G : Type*} [Group G] (p q s t : G) :
     p⁻¹ * t = (p⁻¹ * q) * (q⁻¹ * s) * (s⁻¹ * t) := by
   simp only [mul_assoc, mul_inv_cancel_left]
 
+/-- The quotient of two elements of a subgroup, read in the group. -/
+theorem coe_inv_mul_mk {G : Type*} [Group G] {H : Subgroup G} {x y : G} (hx : x ∈ H)
+    (hy : y ∈ H) : (((⟨x, hx⟩ : H)⁻¹ * ⟨y, hy⟩ : H) : G) = x⁻¹ * y :=
+  rfl
+
 /-- Entry bound for a product of `4 × 4` matrices. -/
 theorem abs_mul_apply_le {a b : Mat} {A B : ℚ} (ha : ∀ i j, |a i j| ≤ A)
     (hb : ∀ i j, |b i j| ≤ B) (i j : Fin 4) : |(a * b) i j| ≤ 4 * (A * B) := by
@@ -171,7 +176,10 @@ theorem hasPropertyA_of_gridApprox (Γ : Subgroup Matˣ) (hint : ∀ γ ∈ Γ, 
     intro g h hgh
     refine (Set.Finite.mem_toFinset _).mpr ?_
     show (((g : Matˣ)⁻¹ * h : Matˣ) : Mat) ∈ boundedDyadicMat 0 _
-    have hC : ∀ i j, |(((b g)⁻¹ * b h : Matˣ) : Mat) i j| ≤ M := hM _ hgh
+    have hC : ∀ i j, |(((b g)⁻¹ * b h : Matˣ) : Mat) i j| ≤ M := by
+      intro i j
+      rw [← coe_inv_mul_mk (hb g).mem_borel (hb h).mem_borel]
+      exact hM _ hgh i j
     refine mem_boundedDyadicMat.mpr fun i j ↦ ⟨?_, ?_⟩
     · rw [factor_three (g : Matˣ) (b g) (b h) (h : Matˣ), Units.val_mul, Units.val_mul]
       exact abs_mul3_apply_le (fun i j ↦ (hc g i j).2) hC

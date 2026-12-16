@@ -146,7 +146,8 @@ theorem ultratrace_filterCoronaToTracialQuotient_conj (X : ℕ → FiniteModel)
   have hv : star (filterCoronaToTracialQuotient X ω u) * filterCoronaToTracialQuotient X ω u
       = 1 := by
     rw [← map_star, ← map_mul, hu, map_one]
-  rw [map_mul, map_mul, map_star]
+  rw [map_mul (filterCoronaToTracialQuotient X ω), map_mul (filterCoronaToTracialQuotient X ω),
+    map_star (filterCoronaToTracialQuotient X ω)]
   exact ultratrace_conj X ω hv (filterCoronaToTracialQuotient X ω x)
 
 /-- **Trace transfer through the 3b trace-kernel quotient.**  Suppose `π (ψ a) = v θ(a) v⋆`

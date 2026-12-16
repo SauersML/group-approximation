@@ -66,7 +66,7 @@ theorem IsCPLift.comp (f : S →⋆ₙₐ[ℂ] T) {ψ : T → StdOp J} (hψ : Is
     exact hψ.map_smul c (f a) v
   positive n a v := by
     have e : ∀ i j : Fin n, f (star (a i) * a j) = star (f (a i)) * f (a j) := fun i j => by
-      rw [_root_.map_mul, _root_.map_star]
+      rw [_root_.map_mul, StarHomClass.map_star]
     show 0 ≤ ∑ i, ∑ j,
       (standardModule ℕ J).inner (v i) ((ψ (f (star (a i) * a j))).toFun (v j))
     simp only [e]

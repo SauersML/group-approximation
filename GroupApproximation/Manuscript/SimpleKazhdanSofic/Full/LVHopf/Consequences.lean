@@ -144,7 +144,8 @@ variable {F : Type u} {G : Type v} [Group F] [Group G]
 
 /-- The map `F ⧸ [F, ker f] → G` induced by `f`. -/
 def hopfLift (f : F →* G) : F ⧸ ⁅(⊤ : Subgroup F), f.ker⁆ →* G :=
-  QuotientGroup.lift ⁅(⊤ : Subgroup F), f.ker⁆ f Subgroup.commutator_le_right
+  QuotientGroup.lift ⁅(⊤ : Subgroup F), f.ker⁆ f
+    (Subgroup.commutator_le_right (⊤ : Subgroup F) f.ker)
 
 theorem hopfLift_mk' (f : F →* G) (x : F) :
     hopfLift f (QuotientGroup.mk' ⁅(⊤ : Subgroup F), f.ker⁆ x) = f x :=

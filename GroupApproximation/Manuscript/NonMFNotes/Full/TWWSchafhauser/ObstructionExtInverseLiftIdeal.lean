@@ -101,7 +101,7 @@ theorem BusbyCycle.mk_liftBdd_add (x : BusbyCycle S J) (a a' : S) :
       Ideal.Quotient.mk (stdCptIdeal J) (x.liftBdd a) +
         Ideal.Quotient.mk (stdCptIdeal J) (x.liftBdd a') :=
   ((mk_eq_mk_iff_compactEq (x.liftBdd (a + a')) (x.liftBdd a + x.liftBdd a')).mpr
-    (x.map_add a a')).trans (map_add (Ideal.Quotient.mk (stdCptIdeal J)) _ _)
+    (x.map_add a a')).trans (_root_.map_add (Ideal.Quotient.mk (stdCptIdeal J)) _ _)
 
 /-- Multiplicativity in the corona (`non_mf_group_notes.tex`, `thm:fixed-radical-membership`). -/
 theorem BusbyCycle.mk_liftBdd_mul (x : BusbyCycle S J) (a a' : S) :
@@ -109,7 +109,7 @@ theorem BusbyCycle.mk_liftBdd_mul (x : BusbyCycle S J) (a a' : S) :
       Ideal.Quotient.mk (stdCptIdeal J) (x.liftBdd a) *
         Ideal.Quotient.mk (stdCptIdeal J) (x.liftBdd a') :=
   ((mk_eq_mk_iff_compactEq (x.liftBdd (a * a')) (x.liftBdd a * x.liftBdd a')).mpr
-    (x.map_mul a a')).trans (map_mul (Ideal.Quotient.mk (stdCptIdeal J)) _ _)
+    (x.map_mul a a')).trans (_root_.map_mul (Ideal.Quotient.mk (stdCptIdeal J)) _ _)
 
 /-- Linearity in the corona (`non_mf_group_notes.tex`, `thm:fixed-radical-membership`). -/
 theorem BusbyCycle.mk_liftBdd_smul (x : BusbyCycle S J) (c : ℂ) (a : S) :

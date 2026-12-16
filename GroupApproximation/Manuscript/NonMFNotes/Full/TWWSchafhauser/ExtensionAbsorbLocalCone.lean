@@ -276,8 +276,9 @@ theorem CompressesOn.norm_le [One S] {ℓ φ : S → StdBdd J} {G : Finset S}
   by_contra hlt
   push Not at hlt
   have ht : 0 < ‖v‖ := by linarith [norm_nonneg (φ 1)]
+  have hφ : 0 ≤ ‖φ 1‖ := norm_nonneg (φ 1)
   nlinarith [mul_lt_mul_of_pos_right hlt ht,
-    mul_nonneg (norm_nonneg (φ 1)) (by linarith : (0 : ℝ) ≤ ‖v‖ - 2)]
+    mul_nonneg hφ (by linarith : (0 : ℝ) ≤ ‖v‖ - 2)]
 
 /-- **Compact perturbations of the lift**: if `ℓ(1) − 1` is compact and `ℓ' − ℓ` is pointwise
 compact, every map compressible into `ℓ` is compressible into `ℓ'`. The error

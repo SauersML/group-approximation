@@ -74,7 +74,7 @@ def BusbyCycle.mapOf (Φ : CoronaPushforward J J') (x : BusbyCycle S J) : BusbyC
     exact h
   map_star a := by
     have h := Φ.compactEq (A := x.bddLift (star a)) (B := star (x.bddLift a)) (x.map_star a)
-    rw [_root_.map_star Φ.toHom] at h
+    rw [StarHomClass.map_star Φ.toHom] at h
     exact h
 
 theorem BusbyCycle.mapOf_lift (Φ : CoronaPushforward J J') (x : BusbyCycle S J) (a : S) :
@@ -111,7 +111,7 @@ theorem ExtMap.isRepresentation_pushforward (Φ : CoronaPushforward J J') {ρ : 
     congrArg (fun T : StdBdd J' => (T : StdOp J').toFun v)
       ((congrArg Φ.toHom (ExtMap.bdd_ext (T := ExtMap.repBdd hρ (star a))
         (U := star (ExtMap.repBdd hρ a)) (hρ.map_star a))).trans
-        (_root_.map_star Φ.toHom _))
+        (StarHomClass.map_star Φ.toHom _))
 
 /-- Pushing forward a split cycle gives a split cycle. The splitting representation is pushed
 forward too. -/
@@ -159,9 +159,9 @@ theorem BusbyCycle.mapOf_comp (Ψ : CoronaPushforward J' J'') (Φ : CoronaPushfo
 def ExtGroup.mapOfRespecting (Φ : CoronaPushforward J J') :
     ExtGroup.Respecting S J (ExtGroup S J') where
   toFun x := ExtGroup.mk (x.mapOf Φ)
-  map_split x hx := ExtGroup.mk_eq_zero_of_isSplit (hx.mapOf Φ)
-  map_unitary x y h := ExtGroup.mk_eq_of_isUnitarilyEquivalent (h.mapOf Φ)
-  map_sum z x y h := ExtGroup.mk_eq_add_of_isDirectSum (h.mapOf Φ)
+  map_split _ hx := ExtGroup.mk_eq_zero_of_isSplit (hx.mapOf Φ)
+  map_unitary _ _ h := ExtGroup.mk_eq_of_isUnitarilyEquivalent (h.mapOf Φ)
+  map_sum _ _ _ h := ExtGroup.mk_eq_add_of_isDirectSum (h.mapOf Φ)
 
 /-- **`Ext(S, -)` on push-forwards**: `Φ_* : Ext(S, J) → Ext(S, J')`. -/
 def ExtGroup.mapOf (Φ : CoronaPushforward J J') : ExtGroup S J →+ ExtGroup S J' :=

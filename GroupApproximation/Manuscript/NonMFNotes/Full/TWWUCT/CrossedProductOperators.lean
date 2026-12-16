@@ -23,6 +23,8 @@ namespace GroupApproximation.Full.TWWUCT.CrossedProduct
 
 open scoped InnerProductSpace
 
+set_option linter.unusedSectionVars false
+
 universe u v w
 
 noncomputable section

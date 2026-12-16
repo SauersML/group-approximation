@@ -236,7 +236,7 @@ theorem addClass_comp_neg (SD : CuntzStable D) (ν : D →⋆ₙₐ[ℂ] D)
 /-- **The Cuntz abelian group structure** on `[D, E]`.  The sum is `addClass`, zero is `[0]`,
 and `-[x] = [x ∘ ν]` for an endomorphism `ν` with `[id ⊕ ν] = 0` (Cuntz 1987, §1--3;
 Blackadar 17.8). -/
-def cuntzAddCommGroup (SD : CuntzStable D) (ν : D →⋆ₙₐ[ℂ] D)
+@[reducible] def cuntzAddCommGroup (SD : CuntzStable D) (ν : D →⋆ₙₐ[ℂ] D)
     (hν : HomotopyClass.mk (SD.sum (NonUnitalStarAlgHom.id ℂ D) ν) = HomotopyClass.mk 0) :
     AddCommGroup (HomotopyClass D E) where
   add := S.addClass
@@ -244,9 +244,11 @@ def cuntzAddCommGroup (SD : CuntzStable D) (ν : D →⋆ₙₐ[ℂ] D)
   zero := HomotopyClass.mk 0
   zero_add x := S.zero_addClass x
   add_zero x := S.addClass_zero x
-  nsmul := nsmulRec
+  nsmul := @nsmulRec _ ⟨HomotopyClass.mk 0⟩ ⟨S.addClass⟩
   neg x := HomotopyClass.comp x (HomotopyClass.mk ν)
-  zsmul := zsmulRec
+  zsmul := @zsmulRec _ ⟨HomotopyClass.mk 0⟩ ⟨S.addClass⟩
+    ⟨fun x => HomotopyClass.comp x (HomotopyClass.mk ν)⟩
+    (@nsmulRec _ ⟨HomotopyClass.mk 0⟩ ⟨S.addClass⟩)
   neg_add_cancel x :=
     (S.addClass_comm (HomotopyClass.comp x (HomotopyClass.mk ν)) x).trans
       (S.addClass_comp_neg SD ν hν x)

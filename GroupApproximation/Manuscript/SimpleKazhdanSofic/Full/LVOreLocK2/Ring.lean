@@ -24,6 +24,8 @@ dimension one.  This file proves the ring-theoretic hypotheses of that sequence 
   `t R₊ = R₊ t`, so `R₊ / t R₊ = S`.
 -/
 
+set_option linter.unusedSectionVars false
+
 namespace GroupApproximation.Full.LVOreLocK2
 
 open GroupApproximation.Full.LVSkewLaurentK2

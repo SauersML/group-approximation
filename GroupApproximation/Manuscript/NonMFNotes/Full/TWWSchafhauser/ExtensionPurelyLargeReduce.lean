@@ -71,7 +71,7 @@ theorem exists_isSepClosed_and_isPurelyLargeIdeal {P : StarSubalgebra ℂ B → 
       exact hPn _
   have h0 : D₀ ≤ (a 0).1 := by
     rw [ha0]
-    exact hle _
+    exact hle ⟨D₀, h₀⟩
   exact ⟨chainClosure fun n => (a n).1, h0.trans (le_chainClosure (fun n => (a n).1) 0),
     isSepClosed_chainClosure hmono fun n => (a n).2, hP.2 _ hmono (fun n => (a n).2) hPa,
     isPurelyLargeIdeal_chainClosure_of_step W hmono (fun n => (a n).2) hJR hsteps⟩

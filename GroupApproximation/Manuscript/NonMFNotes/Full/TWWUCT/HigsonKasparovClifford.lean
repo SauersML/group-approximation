@@ -31,6 +31,8 @@ noncomputable section
 open CliffordSystem
 open scoped InnerProductSpace
 
+set_option linter.unusedSectionVars false
+
 universe v w
 
 variable {H : Type v} [NormedAddCommGroup H] [InnerProductSpace ℝ H]

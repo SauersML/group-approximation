@@ -69,7 +69,7 @@ noncomputable def outerSide_collapsedEmbedding : (collapsedMap S.family).Dart �
     (collapsedMap (OuterSideThickening.sectionFamilyOfTransport S j hlen htgt).family).Dart where
   toFun x := ⟨(outerSideTransport S j hlen htgt).darts x.1,
     (outerSide_keepEmbed S j hlen htgt x.1).mpr x.2⟩
-  inj' x y h :=
+  inj' _ _ h :=
     Subtype.ext ((outerSideTransport S j hlen htgt).darts.injective (congrArg Subtype.val h))
 
 /-- The doubled dart in the old collapsed map (Osin Lemma 9.7(b), outer-side step; `thm:hull`,

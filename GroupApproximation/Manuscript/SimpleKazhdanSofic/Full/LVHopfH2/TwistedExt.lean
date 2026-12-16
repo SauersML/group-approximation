@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Group.MinimalAxioms
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.Full.LVHopfH2.Chains
 
 /-!
@@ -81,7 +82,7 @@ structure HopfTwExt where
 noncomputable instance hopfTwExtMul : Mul (HopfTwExt G) :=
   ⟨fun x y => ⟨x.a + y.a + hopfTwR x.g y.g, x.g * y.g⟩⟩
 
-instance hopfTwExtOne : One (HopfTwExt G) :=
+noncomputable instance hopfTwExtOne : One (HopfTwExt G) :=
   ⟨⟨0, 1⟩⟩
 
 noncomputable instance hopfTwExtInv : Inv (HopfTwExt G) :=

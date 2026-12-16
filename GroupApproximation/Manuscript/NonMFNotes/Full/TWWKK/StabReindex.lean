@@ -81,7 +81,8 @@ theorem pullback_single (k : ℕ) (v : RepSpace B) :
   by_cases h : m = k
   · subst h
     rw [lp.single_apply_self, lp.single_apply_self]
-  · rw [lp.single_apply_ne 2 (α k) v (hα.ne h), lp.single_apply_ne 2 k v h]
+  · exact (lp.single_apply_ne (E := fun _ : ℕ => RepSpace B) 2 (α k) v (hα.ne h)).trans
+      (lp.single_apply_ne (E := fun _ : ℕ => RepSpace B) 2 k v h).symm
 
 variable (B) in
 /-- **The reindexing isometry** `V_α = P_α⋆`, `δ_i ⊗ v ↦ δ_{α i} ⊗ v`. -/
@@ -98,26 +99,47 @@ theorem reindex_single (i : ℕ) (v : RepSpace B) :
       = inner ℂ (lp.single 2 i v : Space B) (pullback B α hα y) := by
         rw [reindex, ContinuousLinearMap.star_eq_adjoint]
         exact ContinuousLinearMap.adjoint_inner_left _ _ _
-    _ = inner ℂ v (y (α i)) := lp.inner_single_left i v _
-    _ = inner ℂ (lp.single 2 (α i) v : Space B) y := (lp.inner_single_left (α i) v y).symm
+    _ = inner ℂ v (y (α i)) :=
+        (lp.inner_single_left (𝕜 := ℂ) (G := fun _ : ℕ => RepSpace B) i v
+          (pullback B α hα y)).trans (congrArg (inner ℂ v) (pullback_apply y i))
+    _ = inner ℂ (lp.single 2 (α i) v : Space B) y :=
+        (lp.inner_single_left (𝕜 := ℂ) (G := fun _ : ℕ => RepSpace B) (α i) v y).symm
 
 theorem reindex_comp_inj (i : ℕ) : reindex B α hα ∘L inj B i = inj B (α i) :=
   ContinuousLinearMap.ext fun v => reindex_single i v
+
+/-- Moving `V_α` to the other side of the inner product. -/
+theorem inner_reindex_right (y x : Space B) :
+    inner ℂ y (reindex B α hα x) = inner ℂ (pullback B α hα y) x := by
+  rw [reindex, ContinuousLinearMap.star_eq_adjoint]
+  exact ContinuousLinearMap.adjoint_inner_right _ _ _
+
+/-- `(V_α x)_{α k} = x_k`, tested against a vector. -/
+theorem inner_reindex_apply (x : Space B) (k : ℕ) (v : RepSpace B) :
+    inner ℂ v ((reindex B α hα x : Space B) (α k)) = inner ℂ v (x k) := by
+  have h1 : inner ℂ (lp.single 2 (α k) v : Space B) (reindex B α hα x) =
+      inner ℂ v ((reindex B α hα x : Space B) (α k)) :=
+    lp.inner_single_left (𝕜 := ℂ) (G := fun _ : ℕ => RepSpace B) (α k) v (reindex B α hα x)
+  have h2 : inner ℂ (lp.single 2 (α k) v : Space B) (reindex B α hα x) =
+      inner ℂ (pullback B α hα (lp.single 2 (α k) v)) x := inner_reindex_right _ x
+  have h3 : inner ℂ (pullback B α hα (lp.single 2 (α k) v)) x =
+      inner ℂ (lp.single 2 k v : Space B) x :=
+    congrArg (fun z : Space B => inner ℂ z x) (pullback_single k v)
+  have h4 : inner ℂ (lp.single 2 k v : Space B) x = inner ℂ v (x k) :=
+    lp.inner_single_left (𝕜 := ℂ) (G := fun _ : ℕ => RepSpace B) k v x
+  exact h1.symm.trans (h2.trans (h3.trans h4))
+
+/-- `(V_α x)_{α k} = x_k`. -/
+theorem reindex_apply_apply (x : Space B) (k : ℕ) :
+    (reindex B α hα x : Space B) (α k) = x k :=
+  ext_inner_left ℂ fun v => inner_reindex_apply x k v
 
 /-- **`V_α` is an isometry**: `V_α⋆ V_α = 1`. -/
 theorem star_reindex_mul_reindex : star (reindex B α hα) * reindex B α hα = 1 := by
   rw [star_reindex]
   refine ContinuousLinearMap.ext fun x => lp.ext (funext fun k => ?_)
-  refine ext_inner_left ℂ fun v => ?_
-  change inner ℂ v ((reindex B α hα x : Space B) (α k)) = inner ℂ v (x k)
-  calc inner ℂ v ((reindex B α hα x : Space B) (α k))
-      = inner ℂ (lp.single 2 (α k) v : Space B) (reindex B α hα x) :=
-        (lp.inner_single_left (α k) v _).symm
-    _ = inner ℂ (pullback B α hα (lp.single 2 (α k) v)) x := by
-        rw [reindex, ContinuousLinearMap.star_eq_adjoint]
-        exact ContinuousLinearMap.adjoint_inner_right _ _ _
-    _ = inner ℂ (lp.single 2 k v : Space B) x := by rw [pullback_single]
-    _ = inner ℂ v (x k) := lp.inner_single_left k v x
+  change (reindex B α hα x : Space B) (α k) = x k
+  exact reindex_apply_apply x k
 
 /-- `V_α (e_{ij} ⊗ T) = e_{α(i) j} ⊗ T`. -/
 theorem reindex_mul_matUnit (i j : ℕ) (T : RepSpace B →L[ℂ] RepSpace B) :

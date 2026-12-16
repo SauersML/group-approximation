@@ -76,7 +76,8 @@ theorem BusbyCycle.IsUnitarilyEquivalent.isUnitarilyEquivalentBusby {x y : Busby
     refine (stdCoronaQuot_eq_iff _ _).mpr ?_
     rw [hA]
     exact compactEq_symm (hc a)
-  rw [map_mul, map_mul, map_star] at hq
+  rw [_root_.map_mul (stdCoronaQuot J), _root_.map_mul (stdCoronaQuot J),
+    StarHomClass.map_star (stdCoronaQuot J)] at hq
   exact hq
 
 /-- **A direct sum is the Cuntz sum of the Busby maps**, up to unitary equivalence in the
@@ -110,7 +111,8 @@ theorem BusbyCycle.IsDirectSum.isUnitarilyEquivalentBusby {z x y : BusbyCycle S 
     refine (stdCoronaQuot_eq_iff _ _).mpr ?_
     rw [hA]
     exact compactEq_symm (hc a)
-  rw [map_mul, map_mul, map_star,
+  rw [_root_.map_mul (stdCoronaQuot J), _root_.map_mul (stdCoronaQuot J),
+    StarHomClass.map_star (stdCoronaQuot J),
     (stdCuntzPairBdd J).map_diag (stdCoronaQuot J) (x.bddLift a) (y.bddLift a)] at hq
   exact hq
 

@@ -111,7 +111,7 @@ theorem exists_mem_sepIdeal_near {J : NonUnitalStarSubalgebra ℂ B} (hJ : IsClo
     exact (mem_jIdeal J hideal).mp (Ideal.Quotient.eq_zero_iff_mem.mp hj0)
   · have hnorm : ‖(⟨d, hd⟩ : D) - j‖ = ‖d - (j : B)‖ := rfl
     rw [← hnorm]
-    linarith
+    exact hjn.trans_eq (add_sub_cancel _ _)
 
 /-- **`⋃ₖ (Dₖ ∩ J)` is dense in `chainClosure D ∩ J`.** Approximate `x` by `d ∈ Dₖ`; then `d`
 is close to `J`, hence to `Dₖ ∩ J` by `exists_mem_sepIdeal_near`. -/

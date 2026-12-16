@@ -83,8 +83,9 @@ the lane that is working on it.  No clause is supplied as a hypothesis.
 Every numbered claim has at least one entry.  Three are PARTIAL:
 * `thm:fixed-radical-membership`: only the retraction clauses and the
   conditional shape;
-* `thm:exact-mf-residual`: only the equivalence with
-  `IsOperatorMF TerminalAmalgam`;
+* `thm:exact-mf-residual`: the entries here give only the equivalence with
+  `IsOperatorMF TerminalAmalgam`; the whole theorem is
+  `GroupApproximation.Full.NN01b.notesExactMFResidual` in `ExactResidualMF/Endpoint.lean`;
 * `thm:torsionfree`: only the routed step.
 
 The four data declarations of the manifest (`LiteralBlockNormalForm.markedGroupEquivModel`,
@@ -469,12 +470,13 @@ N_conj`, `E/D ≅ Σ *_B (B × C₂)`, `D ≤ Res_MF(E)`. Alias of
 alias notes_thm_exact_mf_residual_defects := GroupApproximation.Full.NN01.exactResidualDefects
 
 /-- `thm:exact-mf-residual` (`non_mf_group_notes.tex` l.1826): PARTIAL: the printed theorem is
-equivalent to `IsOperatorMF TerminalAmalgam`, which is not yet proved (NN01b, Shulman
-amalgam). Alias of `GroupApproximation.Full.NN01.notesExactMFResidual_iff`. -/
+equivalent to `IsOperatorMF TerminalAmalgam`. Both are proved in
+`ExactResidualMF/Endpoint.lean` (`NN01b.terminalAmalgam_isOperatorMF`,
+`NN01b.notesExactMFResidual`). Alias of `GroupApproximation.Full.NN01.notesExactMFResidual_iff`. -/
 alias notes_thm_exact_mf_residual_iff := GroupApproximation.Full.NN01.notesExactMFResidual_iff
 
-/-- `thm:exact-mf-residual` (`non_mf_group_notes.tex` l.1826): PARTIAL: the closed package of
-everything proved about the residual. Alias of
+/-- `thm:exact-mf-residual` (`non_mf_group_notes.tex` l.1826): PARTIAL: what was proved about the
+residual before `NN01b.notesExactMFResidual`. Alias of
 `GroupApproximation.Full.NN01.exactResidual_state`. -/
 alias notes_thm_exact_mf_residual_state := GroupApproximation.Full.NN01.exactResidual_state
 

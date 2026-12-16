@@ -131,7 +131,7 @@ theorem isPositiveElem_sum_inner_of_eq_sum_star_mul {n : ℕ} (T P : Fin n → F
   have hterm : ∀ i j, (standardModule ℕ J).inner (ξ i) ((T i j).1.toFun (ξ j)) =
       ∑ k, (standardModule ℕ J).inner ((P k i).1.toFun (ξ i)) ((P k j).1.toFun (ξ j)) := by
     intro i j
-    rw [hP i j, StdBdd.sum_toFun, CStarModule.inner_sum_right]
+    rw [hP i j, StdBdd.sum_toFun, HilbertModule.CStarModule.inner_sum_right]
     exact Finset.sum_congr rfl fun k _ =>
       ((P k i).1.inner_adj (ξ i) ((P k j).1.toFun (ξ j))).symm
   have hsum : (∑ i, ∑ j, (standardModule ℕ J).inner (ξ i) ((T i j).1.toFun (ξ j))) =
@@ -150,9 +150,9 @@ theorem isPositiveElem_sum_inner_of_eq_sum_star_mul {n : ℕ} (T P : Fin n → F
       _ = ∑ k, (standardModule ℕ J).inner (∑ i, (P k i).1.toFun (ξ i))
             (∑ j, (P k j).1.toFun (ξ j)) := by
           refine Finset.sum_congr rfl fun k _ => ?_
-          rw [CStarModule.inner_sum_left]
+          rw [HilbertModule.CStarModule.inner_sum_left]
           exact Finset.sum_congr rfl fun i _ =>
-            (CStarModule.inner_sum_right (standardModule ℕ J) Finset.univ
+            (HilbertModule.CStarModule.inner_sum_right (standardModule ℕ J) Finset.univ
               ((P k i).1.toFun (ξ i)) fun j => (P k j).1.toFun (ξ j)).symm
   rw [hsum]
   exact OrderZero.isPositiveElem_of_nonneg (Finset.sum_nonneg fun k _ =>

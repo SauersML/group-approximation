@@ -81,7 +81,7 @@ theorem summable_inner_toFun_ampCol {T : StdOp J} {C : ℝ} (hT : IsInnerBounded
     (f : (standardModule ℕ J).carrier) :
     Summable fun k =>
       (standardModule ℕ J).inner (T.toFun (ampCol k f)) (T.toFun (ampCol k f)) :=
-  summable_of_nonneg_of_le (fun k => CStarModule.inner_self_nonneg (T.toFun (ampCol k f)))
+  summable_of_nonneg_of_le (fun k => (standardModule ℕ J).inner_self_nonneg (T.toFun (ampCol k f)))
     (fun k => hT (ampCol k f)) ((summable_inner_ampCol f).const_smul ((C ^ 2 : ℝ) : ℂ))
 
 /-! ## The amplified vector -/
@@ -104,7 +104,12 @@ theorem summable_amp_star_mul {T : StdOp J} {C : ℝ} (hT : IsInnerBoundedBy T C
 def ampVec (T : StdOp J) {C : ℝ} (hT : IsInnerBoundedBy T C)
     (f : (standardModule ℕ J).carrier) : (standardModule ℕ J).carrier :=
   ⟨fun n => (T.toFun (ampCol (Nat.pairEquiv.symm n).1 f)).1 (Nat.pairEquiv.symm n).2, by
-    exact (Equiv.summable_iff Nat.pairEquiv.symm).mpr (summable_amp_star_mul hT f)⟩
+    have h : Summable fun n : ℕ =>
+        star ((T.toFun (ampCol (Nat.pairEquiv.symm n).1 f)).1 (Nat.pairEquiv.symm n).2) *
+          (T.toFun (ampCol (Nat.pairEquiv.symm n).1 f)).1 (Nat.pairEquiv.symm n).2 := by
+      have h' := (Equiv.summable_iff Nat.pairEquiv.symm).mpr (summable_amp_star_mul hT f)
+      exact h'
+    exact h⟩
 
 theorem ampVec_apply (T : StdOp J) {C : ℝ} (hT : IsInnerBoundedBy T C)
     (f : (standardModule ℕ J).carrier) (n : ℕ) :
@@ -180,7 +185,7 @@ theorem isBoundedBy_of_isInnerBoundedBy {T : StdOp J} {C : ℝ} (hT : IsInnerBou
   have hle : ‖(standardModule ℕ J).inner (T.toFun x) (T.toFun x)‖
       ≤ C ^ 2 * ‖(standardModule ℕ J).inner x x‖ := by
     refine (OrderZero.norm_le_norm_of_nonneg_of_le
-      (CStarModule.inner_self_nonneg (T.toFun x)) (hT x)).trans_eq ?_
+      ((standardModule ℕ J).inner_self_nonneg (T.toFun x)) (hT x)).trans_eq ?_
     rw [norm_smul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (sq_nonneg C)]
   rw [CStarModule.norm_def, CStarModule.norm_def, ← Real.sqrt_sq_eq_abs,
     ← Real.sqrt_mul (sq_nonneg C)]

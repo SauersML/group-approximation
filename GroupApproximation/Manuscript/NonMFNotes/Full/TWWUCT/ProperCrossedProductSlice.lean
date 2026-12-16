@@ -36,6 +36,8 @@ namespace GroupApproximation.Full.TWWUCT
 
 open Topology
 
+set_option linter.unusedSectionVars false
+
 universe u v
 
 /-- A discrete group acting on a topological space by continuous maps. -/

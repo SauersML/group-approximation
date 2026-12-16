@@ -1,4 +1,5 @@
 import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.ObstructionVanishExt
+import Mathlib.Order.Filter.Ultrafilter.Defs
 
 /-!
 # The rank-defect obstruction: `K₀` of the matrix trace kernel is not divisible
@@ -77,9 +78,8 @@ theorem not_exists_two_zsmul_eq_rankOne (l : Filter ℕ) [l.NeBot] :
   have hb' : (QuotientAddGroup.mk ((2 : ℤ) • f) : RankDefectGroup l) =
       QuotientAddGroup.mk (fun _ => (1 : ℤ)) := hb
   have h : -((2 : ℤ) • f) + (fun _ => (1 : ℤ)) ∈ nullSubgroup l := QuotientAddGroup.eq.mp hb'
-  obtain ⟨n, hn⟩ := Filter.Eventually.exists
-    (show ∀ᶠ n in l, (-((2 : ℤ) • f) + fun _ => (1 : ℤ)) n = 0 from h)
-  simp only [Pi.add_apply, Pi.neg_apply, Pi.smul_apply, smul_eq_mul] at hn
+  obtain ⟨n, hn⟩ := (mem_nullSubgroup.mp h).exists
+  have hn' : -((2 : ℤ) * f n) + 1 = 0 := hn
   omega
 
 /-- If some element of `K` maps under a homomorphism to a non-`2`-divisible element, then `K` is

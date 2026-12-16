@@ -105,12 +105,14 @@ theorem code_step_none (p : ℕ × ℕ) (hp : p ≠ (0, 0)) (hs : mm.step p = no
         intro hv
         apply hp
         rw [eq_zero_of_div_mod mm hu ha0, eq_zero_of_div_mod mm hv hb0]
-      obtain ⟨w, hw⟩ : ∃ w, β / mm.size = w + 1 := ⟨β / mm.size - 1, by omega⟩
+      obtain ⟨w, hw⟩ : ∃ w, β / mm.size = w + 1 :=
+        Nat.exists_eq_succ_of_ne_zero hv
       have h2 := (tm mm).leads1_test_zero (delta_disp_zero mm) (hg1.h2.trans hu)
       have h3 := (tm mm).leads1_test_pos (delta_chk0 mm) (hg1.h3.trans hw)
       exact fixed_of_leads_stuck mm ((tm mm).leads_trans hl1 ((tm mm).leads_of_leads1
         ((tm mm).leads1_trans_leads h2 ((tm mm).leads_of_leads1 h3))))
-    · obtain ⟨w, hw⟩ : ∃ w, α / mm.size = w + 1 := ⟨α / mm.size - 1, by omega⟩
+    · obtain ⟨w, hw⟩ : ∃ w, α / mm.size = w + 1 :=
+        Nat.exists_eq_succ_of_ne_zero hu
       have h2 := (tm mm).leads1_test_pos (delta_disp_zero mm) (hg1.h2.trans hw)
       exact fixed_of_leads_stuck mm ((tm mm).leads_trans hl1 ((tm mm).leads_of_leads1 h2))
   · refine ⟨_, hl1,

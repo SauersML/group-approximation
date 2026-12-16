@@ -195,7 +195,7 @@ theorem exists_vec : ∃ v : RepSpace ℂ, e v ≠ 0 := by
   by_contra hcon
   push Not at hcon
   exact e_ne_zero (ContinuousLinearMap.ext fun v =>
-    (hcon v).trans (ContinuousLinearMap.zero_apply v).symm)
+    (hcon v).trans (_root_.zero_apply v).symm)
 
 /-- A vector not killed by `e`. -/
 def v0 : RepSpace ℂ :=
@@ -248,7 +248,7 @@ theorem E00_ne : E 0 0 ≠ 0 := by
   intro h
   have h3 : E 0 0 xi = (0 : Ambient ℂ) xi := congrArg (fun T : Ambient ℂ => T xi) h
   have h1 : xi = 0 := by
-    rw [ContinuousLinearMap.zero_apply, E00_xi] at h3
+    rw [_root_.zero_apply, E00_xi] at h3
     exact h3
   have h2 := inner_xi_xi
   rw [h1, inner_zero_left] at h2

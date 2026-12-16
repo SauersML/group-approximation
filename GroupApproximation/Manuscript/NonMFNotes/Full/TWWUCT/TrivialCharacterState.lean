@@ -21,6 +21,8 @@ namespace GroupApproximation.Full.TWWUCT
 open Filter Topology ReducedGroupCStarTrace
 open scoped InnerProductSpace
 
+set_option linter.unusedSectionVars false
+
 universe u
 
 variable {G : Type u} [Group G]
@@ -113,7 +115,7 @@ theorem limitState_one : V.limitState 1 = 1 := by
 theorem limitState_star (T : GroupHilbert G →L[ℂ] GroupHilbert G) :
     V.limitState (star T) = star (V.limitState T) :=
   tendsto_nhds_unique (V.tendsto_limitState (star T))
-    ((V.tendsto_limitState T).star.congr fun n ↦ (vectorState_star _ T).symm)
+    ((V.tendsto_limitState T).star.congr fun _ ↦ (vectorState_star _ T).symm)
 
 /-- If `ωₙ(S) - ωₙ(T) → 0` then `ω(S) = ω(T)`. -/
 theorem limitState_eq_of_tendsto_sub {S T : GroupHilbert G →L[ℂ] GroupHilbert G}

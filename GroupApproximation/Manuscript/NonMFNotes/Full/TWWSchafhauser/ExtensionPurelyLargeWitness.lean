@@ -201,7 +201,7 @@ theorem stableWitness_mem_witnessSet (W : PurelyLargeWitnessData J) {c : Set B} 
 
 theorem countable_jSet (J : NonUnitalStarSubalgebra ℂ B) {c : Set B} (hc : c.Countable) :
     (jSet J c).Countable :=
-  Set.countable_iUnion fun m => hc.image _
+  Set.countable_iUnion fun _ => hc.image _
 
 theorem countable_witnessSet (W : PurelyLargeWitnessData J) {c : Set B} (hc : c.Countable) :
     (witnessSet W c).Countable := by

@@ -30,11 +30,13 @@ noncomputable def liftTestSet (H : Subgroup G) (k : G) (m : ℕ) (F : Finset G) 
 
 theorem mem_liftTestSet_H {H : Subgroup G} {k : G} {m : ℕ} {F : Finset G} {g : G}
     (hg : g ∈ liftTestSet H k m F) : g ∈ H := by
+  classical
   rw [liftTestSet, Finset.mem_filter] at hg
   exact hg.2
 
 theorem mem_liftTestSet {H : Subgroup G} {k : G} {m : ℕ} {F : Finset G} {x : G}
     (hx : x ∈ F) (i j : Fin m) (hmem : cc k x i j ∈ H) : cc k x i j ∈ liftTestSet H k m F := by
+  classical
   rw [liftTestSet, Finset.mem_filter, Finset.mem_image]
   exact ⟨⟨(x, i, j), Finset.mem_product.mpr ⟨hx, Finset.mem_univ _⟩, rfl⟩, hmem⟩
 
@@ -58,17 +60,17 @@ noncomputable def inducedModel {H : Subgroup G} {k : G} {m : ℕ} {F : Finset G}
   carrier := ⟨Fin m × π.carrier, inferInstance, inferInstance⟩
   nonempty := card_induced_pos hm π
   map := inducedMat H k m π
-  bounded := fun x hx =>
+  bounded := fun _ hx =>
     norm_inducedMat_le_one hmin π fun i j hmem => mem_liftTestSet hx i j hmem
-  multiplicative := fun x hx y hy =>
+  multiplicative := fun x hx _ hy =>
     norm_inducedMat_mul_sub_le hk hk' hm hkm hmin π (hF x hx)
       (fun i j hmem => mem_liftTestSet hx i j hmem)
       (fun i j hmem => mem_liftTestSet hy i j hmem) hε.le
-  star_compatible := fun x hx =>
+  star_compatible := fun _ hx =>
     norm_inducedMat_inv_sub_le hmin π (fun i j hmem => mem_liftTestSet hx i j hmem) hε.le
   trace_correct_one := fun h1 =>
     norm_trace_inducedMat_one_sub_le H k hm π (one_mem_liftTestSet hm h1)
-  trace_correct_ne := fun x hx hne =>
+  trace_correct_ne := fun _ hx hne =>
     norm_trace_inducedMat_le H k hm π hε.le (fun i j hmem => mem_liftTestSet hx i j hmem) hne
 
 /-- **Cyclic extension, finite order modulo `H`.** If `k` normalizes `H` and

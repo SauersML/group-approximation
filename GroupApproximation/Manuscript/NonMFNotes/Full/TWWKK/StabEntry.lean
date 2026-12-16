@@ -69,9 +69,15 @@ theorem compress_matUnit (i j k l : ℕ) (T : RepSpace B →L[ℂ] RepSpace B) :
     · rw [if_pos (show i = k ∧ j = l from ⟨hik, hjl⟩), hjl, lp.single_apply_self, hik,
         lp.single_apply_self]
     · rw [if_neg (fun h : i = k ∧ j = l => hik h.1), lp.single_apply_ne 2 k _ hik,
-        ContinuousLinearMap.zero_apply]
-  · rw [if_neg (fun h : i = k ∧ j = l => hjl h.2), lp.single_apply_ne 2 j v (Ne.symm hjl),
-      map_zero, lp.single_zero, ContinuousLinearMap.zero_apply, lp.coeFn_zero, Pi.zero_apply]
+        _root_.zero_apply]
+  · rw [if_neg (fun h : i = k ∧ j = l => hjl h.2), _root_.zero_apply]
+    have h0 : (lp.single 2 j v : Space B) l = 0 :=
+      lp.single_apply_ne (E := fun _ : ℕ => RepSpace B) 2 j v (Ne.symm hjl)
+    have h1 : (lp.single 2 k (T ((lp.single 2 j v : Space B) l)) : Space B) = 0 :=
+      (congrArg (fun w : RepSpace B => (lp.single 2 k (T w) : Space B)) h0).trans
+        ((congrArg (fun w : RepSpace B => (lp.single 2 k w : Space B)) (map_zero T)).trans
+          (lp.single_zero (E := fun _ : ℕ => RepSpace B) 2 k))
+    exact congrArg (fun y : Space B => y i) h1
 
 theorem compress_matUnit_self (i j : ℕ) (T : RepSpace B →L[ℂ] RepSpace B) :
     compress B i j (matUnit B i j T) = T := by
@@ -304,6 +310,11 @@ theorem tendsto_trunc_mul_mul_trunc {x : Ambient B} (hx : x ∈ closedSubalgebra
     _ < ε := by linarith
 
 /-! ## Entries -/
+
+/-- The scalar multiplication of `𝒦 ⊗ B`, taken from its module structure.  Named because the
+instance search for `c • x` alone runs into its limit. -/
+instance instSMulComplex : SMul ℂ (Stab B) :=
+  (inferInstance : Module ℂ (Stab B)).toSMul
 
 /-- **The `(i, j)` entry** of `x ∈ 𝒦 ⊗ B`: the unique `b ∈ B` with `π(b) = P_i x P_j`. -/
 def entry (i j : ℕ) (x : Stab B) : B :=
