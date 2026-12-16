@@ -11,7 +11,7 @@ distinct_from:
   some-finitely-presented-group-embeds-in-no-f-infinity-group: that is the negative answer to the second part only; this is the question, established only when both parts are answered
 ---
 
-**ANSWERED (2026-12-16): yes to both parts,** by `zaremsky-1-01-by-yes`. One group of type `F_∞` contains every finitely presented group, by OpenAI, [*A universal group of type F∞*](https://github.com/openai/math/tree/main/preprints/A-universal-group-of-type-F-infinity-September-23-2026), 23 September 2026 (`fp-groups-in-one-f-infinity-group-via-openai`). What follows was written before we knew this.
+**ANSWERED (2026-12-16): yes to both parts,** by `zaremsky-1-01-by-yes`. One group of type `F_∞` contains every finitely presented group, by OpenAI, [*A universal group of type F∞*](https://github.com/openai/math/tree/main/preprints/A-universal-group-of-type-F-infinity-September-23-2026), 23 September 2026 (`fp-groups-in-one-f-infinity-group-via-openai`). For the first part alone there is also a proof by L. Bartholdi and R. Mikhailov: for every `n ≥ 2` one group of type `F_n` contains every recursively presented group ([arXiv:2609.37562v2](https://arxiv.org/abs/2609.37562v2), 8 October 2026, Theorem B; a preprint, see `countable-groups-embed-in-type-fp-n-groups`). Their first version is of 29 September 2026; they say that it was completed before OpenAI's result, which was released on 6 October 2026. The proofs were not checked here. What follows was written before we knew this.
 
 M. C. B. Zaremsky, *Some open problems* (version of July 12, 2026,
 https://zaremsky.github.io/open_problems.pdf), Section 1, Problem 1, verbatim:
