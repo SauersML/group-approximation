@@ -2,12 +2,12 @@
 import math,sys
 def poly(n,cx,cy,r,rot=-90): return [(cx+r*math.cos(math.radians(rot+360*i/n)),cy+r*math.sin(math.radians(rot+360*i/n))) for i in range(n)]
 P=[]
-p=poly(5,150,140,75); P.append(("Pentagon","stable","#1b7f4b",p,[(i,(i+1)%5) for i in range(5)],None))
-k=[(395,75),(395,140),(395,205),(505,75),(505,140),(505,205)]
-P.append(("K(3,3)","not stable","#b3261e",k,[(i,j) for i in range(3) for j in range(3,6)],None))
-t=[(670,140),(830,140),(750,75),(750,120),(715,205),(785,205)]
-P.append(("Paths of length 2, 2, 3","unknown","#8a6d00",t,[(0,2),(2,1),(0,3),(3,1),(0,4),(4,5),(5,1)],"abcdxy"))
-o=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Three graphs: the pentagon is stable, K(3,3) is not stable, two vertices joined by paths of lengths 2, 2 and 3 are unknown">','<rect width="900" height="300" fill="#ffffff"/>']
+def bip(cx): return [(cx-55,75),(cx-55,140),(cx-55,205),(cx+55,75),(cx+55,140),(cx+55,205)]
+K=[(i,j) for i in range(3) for j in range(3,6)]
+P.append(("K(3,3) without one edge","stable","#1b7f4b",bip(150),[e for e in K if e!=(2,5)],None))
+P.append(("K(3,3)","not stable","#b3261e",bip(450),K,None))
+P.append(("Triangular prism","unknown","#8a6d00",poly(3,750,150,88)+poly(3,750,150,36),[(0,1),(1,2),(2,0),(3,4),(4,5),(5,3),(0,3),(1,4),(2,5)],None))
+o=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Three graphs with six vertices: K(3,3) without one edge is stable, K(3,3) is not stable, the triangular prism is unknown">','<rect width="900" height="300" fill="#ffffff"/>']
 for (name,st,col,v,e,lab),cx in zip(P,(150,450,750)):
     for a,b in e: o.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#444" stroke-width="2.5"/>'%(*v[a],*v[b]))
     for i,(x,y) in enumerate(v):

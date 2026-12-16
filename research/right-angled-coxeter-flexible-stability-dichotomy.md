@@ -24,7 +24,7 @@ A *bad join* in L is an induced subgraph L_1 * L_2 in which L_1 and L_2 have thr
 3. W_L has no subgroup isomorphic to F_2 x F_2.
 4. L has no bad join.
 
-**The class D** contains all chordal graphs, all graphs without an induced path on four vertices (cographs), all outerplanar graphs, and all graphs with at most 5 vertices. Outerplanar graphs have no bad join, so *W_L is flexibly Hilbert-Schmidt stable for every outerplanar graph L*. By an exhaustive computation (the script in the artifacts), of the 156 graphs with 6 vertices, 145 are in D without a bad join, 3 are in D with a bad join, and 8 are not in D and have no bad join. The last 8 are not decided here.
+**The class D** contains all chordal graphs, all graphs without an induced path on four vertices (cographs), all outerplanar graphs, and all graphs with at most 5 vertices. Outerplanar graphs have no bad join, so *W_L is flexibly Hilbert-Schmidt stable for every outerplanar graph L*. By an exhaustive computation (the script in the artifacts), of the 156 graphs with 6 vertices, 145 are in D without a bad join, 3 are in D with a bad join, and 8 are not in D and have no bad join. The last 8 are not decided here; 5 of them have flexibly stable groups by `groups-with-a-flat-core-and-pages-are-hs-stable`, and 3 are open (`racg-stability-is-decided-by-f2xf2`).
 
 **Trust.** That 2 implies 4 rests on unrefereed preprints of November and December 2026 (Ioana, Roydor, Ma), as explained in `virtual-f2xf2-retract-forbids-flexible-stability`. That 4 implies 1 does not. It uses `polygon-coxeter-groups-are-flexibly-hs-stable`, which is reviewed inside this project only.
 
