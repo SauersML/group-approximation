@@ -36,7 +36,8 @@ places.
 
 **What this is good for.** The systems of Giol and Kerr can have large mean dimension, and they are minimal. They look as if they were built with great
 care, but from the side of invariant measures they are all the same. This is the one step that was missing for a question on
-C\*-algebras, see `giol-kerr-and-villadsen-share-one-tracial-completion`. The other steps are in print.
+C\*-algebras, see `giol-kerr-and-villadsen-share-one-tracial-completion`. The other steps are in print. In particular Elliott and Niu ([arXiv 2611.40364](https://arxiv.org/abs/2611.40364), Remark 8.9)
+identify the tracial completion for a system of Giol and Kerr with that of an AF algebra with the same trace simplex, without saying which simplex it is.
 
 **What was known.** For the full shift over an amenable group, and more generally over any group without property (T), density of the ergodic measures
 is classical (Parthasarathy; Glasner and Weiss). For finite alphabets that do not move, density over a fixed ergodic measure `m` follows from a theorem of
