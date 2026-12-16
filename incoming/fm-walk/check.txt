@@ -1,0 +1,15 @@
+# fm-walk, 2026-12-16 15:25: Dor-On: the strong ratio limit property can fail (parts)
+GroupApproximation.RandomWalk.RatioLimit.Defs
+GroupApproximation.RandomWalk.RatioLimit.TwoDoors
+GroupApproximation.RandomWalk.RatioLimit.Walk
+GroupApproximation.RandomWalk.RatioLimit.FreeProduct RatioLimit.FreeProduct.twoDoors
+GroupApproximation.RandomWalk.RatioLimit.Continuity RatioLimit.TwoDoors.continuous
+GroupApproximation.RandomWalk.RatioLimit.Quad
+GroupApproximation.RandomWalk.RatioLimit.Amenable
+GroupApproximation.RandomWalk.RatioLimit.PingPong
+GroupApproximation.RandomWalk.RatioLimit.Lamp
+GroupApproximation.RandomWalk.RatioLimit.Family RatioLimit.nice_Kinf RatioLimit.Nice.inf_ker RatioLimit.Nice.le_prob RatioLimit.prob_phi_le
+GroupApproximation.RandomWalk.RatioLimit.Bridge
+GroupApproximation.RandomWalk.RatioLimit.Lattice RatioLimit.lat_tsum_le RatioLimit.lat_ge
+GroupApproximation.RandomWalk.RatioLimit.Door RatioLimit.TwoDoors.exists_lt
+GroupApproximation.RandomWalk.RatioLimit.Main RatioLimit.exists_not_strongRatioLimitProperty RatioLimit.not_forall_aperiodic_strongRatioLimitProperty
