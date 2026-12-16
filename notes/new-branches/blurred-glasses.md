@@ -29,6 +29,12 @@ So there are three kinds of landscapes. "Can be imitated" means *sofic* here: th
 Take a group with a finite normal subgroup `N`. Choose as steps all elements that lie over the steps of the quotient. Then the
 network of steps only knows the quotient and the size of `N`. It does not know how the two are glued.
 
+**Matrices with small mistakes.** The same happens for imitation by finite matrices whose mistakes are small in the operator norm (*MF groups*), and here no preprint is needed
+([page](../../research/mf-not-visible-in-unlabelled-cayley-graphs.md)). Take a group `V`, a subgroup `P`, and hang a cluster of 16 points on every coset of `P`.
+In one group, walking with `P` leaves the 16 points where they are. In the other it turns them. The network is the same, because a turn only changes the names of the points.
+Both groups can be imitated by permutations. But matrices see the turn: a smaller copy `tPt^-1` of `P` fixes something that `P` moves, and in a matrix
+algebra a group and its smaller copy have equally many fixed vectors, so what one fixes the other fixes too.
+
 Finite subgroups are not the only reason. There are two groups without elements of finite order and a one-to-one
 correspondence between them that changes distances only by a bounded factor, and only one of them is sofic
 ([page](../../research/torsion-free-bilipschitz-pair-only-one-sofic.md), given Thom's preprint).
@@ -89,14 +95,13 @@ blurred. The points on all maps, glued along these changes, form a finite set, a
 
 1. Is every coarsely sofic group quasi-isometric to a sofic group?
 2. Is Brin's group `2V` coarsely sofic?
-3. Two groups that look the same from far away: can only one of them be imitated by matrices (hyperlinear, or MF)? For hyperlinear groups
+3. Two groups that look the same from far away: can only one of them be hyperlinear (imitated by matrices with mistakes that are small on average)?
    Thom's preprint announces work of A. Dogon that would give a pair.
 4. Are there two torsion-free groups with the same network of steps, only one of them sofic?
 5. Are there two *hyperbolic* groups that look the same, only one of them sofic?
 6. Can a hyperbolic group `K` *with* elements of finite order be forced into all groups that look like some hyperbolic group?
 
-**Where our methods stop.** Problem 3: our pairs differ by a finite kernel, and we know no two groups with the same quotient and the same size of
-the kernel of which only one is MF. Problem 4: our bounded correspondence rounds a height down to a whole number, and this changes the network.
+**Where our methods stop.** Problem 3: our proof for MF groups compares dimensions, and this needs mistakes that are small everywhere, not only on average. Problem 4: our bounded correspondence rounds a height down to a whole number, and this changes the network.
 
 **Status.** The proofs were written by one AI agent, and each was read once by another one. No human expert has read them, and no proof assistant has checked them. What was known
 before, and what we searched on 16 December 2026, is on the pages. No priority is claimed.

@@ -118,7 +118,7 @@ diagonal over `F_n`, and its fibre at `(k, ω)` is the corresponding word in the
 
 - **Case `q != 1`.** For large `n`, `q_n(q) != 1`. The operator `\tilde U_n(f) Λ_n(q)` maps the
   fibre over `ω` into the fibre over `q_n(q) ω != ω`, which is orthogonal to it. Hence
-  `||(Φ_n(f,q) - 1) ξ|| = sqrt(2) ||ξ||` for every `ξ`. So the corona norm of `Φ(f,q) - 1` is at
+  `||(Φ_n(f,q) - 1) ξ|| = sqrt(2) ||ξ||` for every `ξ` supported in one fibre. So the corona norm of `Φ(f,q) - 1` is at
   least `sqrt(2)`.
 - **Case `q = 1`, `f = f_k != 1`.** Take `n >= k` and look at the fibre over `(k, ω = 1)`. For
   `z ∈ S_k`, the fibre value of `U_(z,n)` is `B^(k)_(o(z),n)(q_n(r_z)^(-1)) = B^(k)_(o(z),n)(p_z)`.
@@ -132,7 +132,7 @@ So `Φ` is injective and `W` is MF.
 ## 5. Corollary
 
 Item 1 of `free-kernel-tree-actions-embed-in-free-generalized-wreath` embeds `Γ` in
-`Z ≀^*_(E^±(Y)) (Γ/Λ)`. Here `E^±(Y)` is countable because `Γ` is, and `Γ/Λ` is countable and
+`Z ≀^*_(E^±(Y)) (Γ/Λ)`. Replace the tree by the invariant subtree spanned by one orbit of vertices. Then `E^±(Y)` is countable because `Γ` is, and `Γ/Λ` is countable and
 residually finite. Restrict `Φ`.
 
 ## Remarks
