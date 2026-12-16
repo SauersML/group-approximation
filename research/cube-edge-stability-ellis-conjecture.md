@@ -5,6 +5,15 @@ kind: claim
 title: A set of 2^r vertices of the cube whose average boundary degree is less than one half above the minimum is a subcube up to an exactly determined error (Ellis's conjecture on almost isoperimetric sets)
 artifacts: [research/artifacts/frankl/stability_q5.c, research/artifacts/frankl/subcube_correlation_q5.c, research/artifacts/frankl/subcube_correlation_anneal.c]
 ---
+**Compared with the earlier papers.** Write δ for |A Δ S|/|A| with the nearest subcube S of the same size, and ε for the excess of |∂A|/|A| over its minimum.
+
+- D. Ellis, *Almost isoperimetric subsets of the discrete cube* ([arXiv:1310.8179](https://arxiv.org/abs/1310.8179), version 2), Theorem 9 and Corollary 10: the exact bound δ log2(1/δ) <= ε, for sets whose size is a power of two and for ε below an absolute constant c that is not given. With the examples in Remark 4 there, this gives the exact value f(2^(-j)) = j 2^(-j) for all sufficiently large j. Conjecture 11 there asks for every j.
+- D. Ellis, N. Keller and N. Lifshitz, *On the structure of subsets of the discrete cube with small edge boundary* ([arXiv:1612.06680](https://arxiv.org/abs/1612.06680), version 4), Theorem 1.5: for sets A of every size and with no condition on ε, |A Δ G| <= C (|∂A| - |∂L|), where L is the initial segment with |A| elements and G is a copy of L. For sets of all sizes this is of the right order; only the constant is open (Example 1.6 shows C >= 2, Conjecture 10.1 asks for C = 2). For a power of two it says δ <= Cε, which for small δ is weaker than Theorem 9 of Ellis, as they note after Example 1.6.
+- New here: the exact value f(2^(-j)) = j 2^(-j) for *each* j >= 1, and the bound δ log2(1/δ) <= ε for *each* excess ε < 1/2, with no unspecified constant. For δ that is not a power of 1/2 this is a lower bound for f(δ), not its exact value (except that f = 1/2 between 1/4 and 1/2).
+- Taken from Ellis: the last step, from "δ < 1/2 for some S" to "δ log2(1/δ) <= ε" (Remark 3 there). The new step is that ε < 1/2 forces a subcube at distance less than |A|/4.
+
+The statements of both papers were compared in the arXiv versions named above, not in the printed ones.
+
 Statement. Let A be a set of k = 2^r vertices of the n-cube, and let ∂A be the set of cube edges with exactly one end in A. By Harper's theorem |∂A| = k(n - r + ε) with ε >= 0, and ε = 0 exactly for r-dimensional subcubes.
 
 **Theorem.** If ε < 1/2, there is an r-dimensional subcube S for which δ = |A Δ S|/|A| satisfies
@@ -18,8 +27,6 @@ Statement. Let A be a set of k = 2^r vertices of the n-cube, and let ∂A be the
 - f(δ) >= δ log2(1/δ) for 0 < δ <= 1/4.
 
 There is no unspecified constant and no condition that ε or δ be small. The proof uses frankl-max-bias-bound-below-three-eighths, which rests on an exact finite check by a program (about 80 vertices, rational arithmetic, least positive margin about 0.0003); everything else is done by hand.
-
-Earlier work. Ellis (Almost isoperimetric subsets of the discrete cube, https://arxiv.org/abs/1310.8179) proved the lower bound δ log2(1/δ) for ε below an unspecified small absolute constant (Theorem 9) and gave the examples that show it is sharp at δ = 2^(-j). So the value f(2^(-j)) = j 2^(-j) was known for all sufficiently large j, as Ellis says there, and Conjecture 11 is that it holds for every j. New here is every j >= 1, with the explicit threshold ε < 1/2. The last step of the proof, from "δ < 1/2 for some S" to "δ log2(1/δ) <= ε", is Remark 3 of Ellis; the new step is that ε < 1/2 forces a subcube at distance less than |A|/4.
 
 Ellis, Keller and Lifshitz (https://arxiv.org/abs/1612.06680) quote the result as Theorem 1.4 with the condition "δ < c" and say that this condition was conjectured to be unnecessary. Read literally for every δ < 1 that remark is false (see below); the conjecture of Ellis concerns only δ = 2^(-j).
 
@@ -38,3 +45,9 @@ Other graphs. If G is an induced subgraph of a cube (a grid, a product of trees,
 - Larger excess. We expect: for every A with |A| = 2^r there is an r-dimensional subcube S with |A Δ S| <= ε|A|. This would be sharp for two opposite subcubes of dimension r-1 and for many other sets. It holds for all subsets of the 5-cube (exhaustive check) and had no counterexample in short random searches in dimensions 6 and 7 (evidence only). The theorem gives it for ε < 1/2. One step of an induction is easy. Suppose some coordinate splits A into halves C, D of k/2 points each, and (r-1)-dimensional subcubes S_C, S_D miss at most λ(C) and λ(D) points of them, where λ(B) = e(|B|) - e(B). Then λ(A) = λ(C) + λ(D) + |C∖D| (C and D projected to the same cube), and the numbers of points of A outside S_C x {0,1} and outside S_D x {0,1} have average at most λ(C) + λ(D) + (1/2)|C Δ D| = λ(A), so one of the two subcubes works. Open is the case in which no coordinate halves A exactly: then sizes that are not powers of two appear.
 - Correlation for every size. For every A and every r with 2^r >= |A|, is there an r-dimensional subcube that contains at least 2^d points of A, d being the average inner degree of A? Equivalently |∂A| >= |A| log2(2^n/M), where M is the largest number of points of A in an r-dimensional subcube; for r = n this is Harper's inequality. It holds for all subsets of the 5-cube with at most 16 points, and had no counterexample in the same searches (evidence only).
 - Sizes that are not powers of two. Ellis, Keller and Lifshitz conjecture |A Δ G| <= 2(|∂A| - b(|A|)) for a copy G of an initial segment, b being the smallest boundary (their Conjecture 10.1). The argument here uses in an essential way that initial segments of complementary sizes in the r-cube have the same boundary.
+
+## Attempts
+
+- Earlier wording of the comparison with the literature, replaced on 2026-12-16 by the list at the top because it named no theorem of Ellis, Keller and Lifshitz for sets of every size:
+
+  > Earlier work. Ellis (Almost isoperimetric subsets of the discrete cube, https://arxiv.org/abs/1310.8179) proved the lower bound δ log2(1/δ) for ε below an unspecified small absolute constant (Theorem 9) and gave the examples that show it is sharp at δ = 2^(-j). So the value f(2^(-j)) = j 2^(-j) was known for all sufficiently large j, as Ellis says there, and Conjecture 11 is that it holds for every j. New here is every j >= 1, with the explicit threshold ε < 1/2. The last step of the proof, from "δ < 1/2 for some S" to "δ log2(1/δ) <= ε", is Remark 3 of Ellis; the new step is that ε < 1/2 forces a subcube at distance less than |A|/4.
