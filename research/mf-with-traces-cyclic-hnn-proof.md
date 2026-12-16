@@ -10,8 +10,9 @@ requires: []
 Norms are operator norms, `tr` is the normalized trace, `Tr` the usual one, `||x||_2 = tr(x^* x)^(1/2)`. A *model sequence* of `G` is a sequence of maps `u_n : G -> U(d_n)` with `u_n(1) = 1`, `||u_n(g)u_n(h) - u_n(gh)|| -> 0` for all `g, h`, and
 `tr u_n(g) -> 0` for all `g != 1`. It exists if and only if `G` is MF with traces. Replacing `u_n` by `u_n (tensor) 1_(k_n)` we may assume `d_n -> infinity`, and that two given groups have model sequences with the same `d_n`.
 
-**Fact (Voiculescu, Internat. Math. Res. Notices 1998).** Let `X_1^(n), ..., X_s^(n)` be matrices in `M_(N_n)` of norm at most 1 with a joint limit distribution, `N_n -> infinity`, and let `r_1, ..., r_m` be independent Haar unitaries in
-`U(N_n)`. Then in probability the family `(r_1, ..., r_m)` is asymptotically free from `(X_i^(n))`, and converges to free Haar unitaries: for every noncommutative *-polynomial, the normalized trace of its value converges in probability to the value in the free product.
+**Fact (Voiculescu; Anderson, Guionnet and Zeitouni, *An Introduction to Random Matrices*, Theorem 5.4.10).** Let `X_1^(n), ..., X_s^(n)` be matrices in `M_(N_n)` of norm at most 1 with a joint limit distribution, `N_n -> infinity`, and let `r_1, ..., r_m` be independent Haar unitaries in
+`U(N_n)`. Then in probability the family `(r_1, ..., r_m)` is asymptotically free from `(X_i^(n))`, and converges to free Haar unitaries: for every noncommutative *-polynomial, the normalized trace of its value converges in probability to the value in the free product. The theorem quoted is for Hermitian matrices with bounded moments and gives almost sure convergence;
+apply it to the real and imaginary parts of the `X_i^(n)`. Every subsequence has a further subsequence with strictly increasing `N_n`, and there the convergence is almost sure; so it holds in probability.
 
 **Subgroups, finite direct products, unions of countable increasing chains.** Restriction; tensor products of models; the definition only concerns finite subsets.
 
