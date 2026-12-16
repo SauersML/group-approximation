@@ -5344,8 +5344,11 @@ import GroupApproximation.BieriCentre.Defs
 import GroupApproximation.BieriCentre.FPGroup
 import GroupApproximation.BieriCentre.FPModule
 import GroupApproximation.BieriCentre.Marks
+import GroupApproximation.BieriCentre.Pairs
+import GroupApproximation.BieriCentre.RowFP
 import GroupApproximation.BieriCentre.Thompson
 import GroupApproximation.BieriCentre.ThompsonMarks
+import GroupApproximation.BieriCentre.TriFP
 import GroupApproximation.CoInduction.Counting
 import GroupApproximation.CoInduction.Dual
 import GroupApproximation.CoInduction.Induced
