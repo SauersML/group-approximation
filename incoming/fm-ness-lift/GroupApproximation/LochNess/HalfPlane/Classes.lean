@@ -89,6 +89,9 @@ theorem zpowers_apply (φ : MulAut surfaceGroup) {a b : surfaceGroup}
   rw [h] at h1
   exact h1.symm.trans (MonoidHom.map_zpowers (MulEquiv.toMonoidHom φ) b)
 
+/-- The action of a group on the cosets of a subgroup. -/
+abbrev cosetAction {G : Type*} [Group G] (H : Subgroup G) : MulAction G (G ⧸ H) := inferInstance
+
 variable (Γ : Subgroup (Surface ≃ₜ Surface)) (c : surfaceGroup)
 
 /-- The elements for which some lift maps the cyclic group of `c` to itself. -/
@@ -105,6 +108,13 @@ def classGroup : Subgroup (fixing Γ basePoint) where
 
 /-- The classes of the images of the circle of `c`. -/
 abbrev Classes : Type := fixing Γ basePoint ⧸ classGroup Γ c
+
+/-- The action on the classes, stated here because the general search for it takes too long. -/
+instance classesAction : MulAction (fixing Γ basePoint) (Classes Γ c) :=
+  cosetAction (classGroup Γ c)
+
+instance classesSMul : SMul (fixing Γ basePoint) (Classes Γ c) :=
+  (classesAction Γ c).toSemigroupAction.toSMul
 
 /-- The class of `c` itself. -/
 def baseClass : Classes Γ c := QuotientGroup.mk 1
