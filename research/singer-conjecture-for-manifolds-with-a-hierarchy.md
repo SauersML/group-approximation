@@ -1,0 +1,41 @@
+---
+rg: 2
+id: singer-conjecture-for-manifolds-with-a-hierarchy
+kind: claim
+title: "If a closed aspherical manifold can be cut in finitely many steps into contractible pieces, and its fundamental group is virtually residually torsion-free nilpotent, then its L2-Betti numbers vanish outside the middle dimension; Okun and Schreve proved this up to dimension 4 without the condition on the group"
+distinct_from:
+  l2-betti-numbers-when-the-nerve-is-a-manifold: that page computes L2-Betti numbers of reflection groups whose nerve is any closed manifold; this page proves Singer's conjecture for manifolds that can be cut into contractible pieces.
+  closed-aspherical-manifolds-have-hopfs-sign: that page is the open question on the sign of the Euler characteristic for all closed aspherical manifolds; this page is a vanishing theorem for a class of them.
+---
+
+Cut a closed surface of genus at least 1 along a curve, then along arcs, until only disks are left. Many manifolds of higher dimension can be cut in the same way, step by step, until all pieces are contractible. This page shows that for such manifolds a well-known conjecture on L2-Betti numbers holds in all dimensions, if the fundamental group is of a certain kind.
+
+**Setting.** A closed manifold `M` of dimension `n` is *aspherical* if its universal cover is contractible. Singer's conjecture says that then its L2-Betti numbers `b_p^{(2)}(M)` are 0 for `2p ≠ n`. A group is *residually torsion-free nilpotent* if each element `g ≠ 1` survives in some torsion-free nilpotent quotient. A property holds *virtually* if it holds for a subgroup of finite index.
+
+**Groups with a hierarchy.** Let `𝓗_0` contain only the trivial group. Let `𝓗_{r+1}` contain all groups that act on a tree, without inverting an edge, such that every stabilizer of a vertex has a subgroup of finite index in `𝓗_r`. Let `𝓗` be the union of all `𝓗_r`. It contains free groups, free abelian groups of finite rank, right-angled Artin groups on finite graphs, and all subgroups and all extensions of its members.
+
+If `M` is cut along hypersurfaces whose lifts to the universal cover are contractible, `π_1(M)` acts on the tree whose vertices are the pieces of the universal cover and whose edges are the lifts of the hypersurfaces. (If an element exchanges the two sides of a lift, we put a new vertex into the middle of this edge.) So if finitely many such cuts lead to contractible pieces, `π_1(M)` is in `𝓗`.
+
+**Theorem 1.** *Let `M` be a closed aspherical manifold of dimension `n`, and suppose that `π_1(M)` has a subgroup of finite index that is in `𝓗` and residually torsion-free nilpotent. Then `b_p^{(2)}(M) = 0` for `2p ≠ n`.* In particular `(-1)^{n/2} χ(M) ≥ 0` if `n` is even.
+
+**Theorem 2 (with boundary).** *Let `N` be a compact aspherical manifold of dimension `n`, with or without boundary, with a group as in Theorem 1. Then `b_p^{(2)}(N) = 0` for `2p > n`.*
+
+So a group of this kind with `b_p^{(2)} ≠ 0` is not the fundamental group of a compact aspherical manifold of dimension less than `2p`.
+
+**Theorem 3 (algebra).** *Let `F` be any field, and `G` a group in `𝓗` that is residually torsion-free nilpotent. Let `D` be the universal division ring of fractions of the group ring `FG`. Then `Tor_i^{FG}(D, D) = 0` for all `i ≥ 1`, and `D ⊗_{FG} D = D`.*
+
+In words: the group ring sits in its division ring as if one had only inverted some elements, although `D` is in general not flat over `FG`.
+
+**Why it is so.** Theorem 3 goes up the hierarchy. For a group that acts on a tree, the Tor groups are built from those of the stabilizers, and only one new Tor group, in degree 1, can appear at each step. It is 0 because `D` is universal. Theorems 1 and 2 follow from Theorem 3 with a method of Gupta: over the field with two elements a cohomology class `x ≠ 0` with coefficients in `D` leaves something nonzero on the diagonal, with coefficients in `D ⊗ D` and in degrees at most twice the degree of `x`. By Theorem 3 there is no cohomology with such coefficients below the top degree. So a class below the middle is 0.
+
+**What is known.**
+
+- Okun and Schreve (*The L2-(co)homology of groups with hierarchies*, Algebr. Geom. Topol. 16 (2016), arXiv:1407.1340, Theorem 4.8) proved Singer's conjecture for manifolds with a hierarchy in dimensions at most 4, without a condition on the group. Their starting point was a question of Edmonds for Haken manifolds. For higher dimensions they have a conditional statement. In dimension four Singer's conjecture is now proved for all closed aspherical manifolds (OpenAI, *The Singer conjecture in dimension four*, 25 September 2026). So Theorem 1 can say something new only from dimension 5 on.
+- A. Gupta (Zenodo 10.5281/zenodo.25208164, 14 December 2026, developed with the help of AI systems, not refereed) proved Theorem 3 over the field with two elements for bi-orderable groups that have a finite series with free quotients, and Theorem 1 for subgroups of right-angled Artin groups. We take from there the method and the step for extensions. New here is the step for groups that act on trees. Over subfields of the complex numbers closed under conjugation, a step related to degree 1 is known for amalgams over *finite* groups: *Universal localizations, Atiyah conjectures and graphs of groups* (arXiv:2409.12268).
+- Davis and Edmonds (arXiv:1402.7096) showed that for manifolds with a hierarchy the sign of `χ(M)` follows from the inequality of Charney and Davis. So for the sign Theorem 1 gives nothing new if that inequality holds, as Gupta reports.
+- For fields of odd characteristic the analogue of Theorem 1 is false already for subgroups of right-angled Artin groups (Avramidi, Okun and Schreve, arXiv:2003.01020). Theorem 3 holds there, too; it is the square that needs characteristic 2.
+- Without the condition on the group Singer's conjecture is reported to be false in dimension 7 (see [[singer-conjecture-fails-in-dimension-seven]]). The groups there are not residually torsion-free nilpotent, because their group ring over the field with two elements lies in no division ring.
+
+**Limits.** We do not know a closed aspherical manifold that Theorem 1 covers and that is not covered by Gupta's theorem in its most general form; a hierarchy is often easier to see than a series with free quotients. We did not find Theorems 1 to 3 in print (six searches on 2026-12-16; MathSciNet was not used).
+
+**Open.** Is Theorem 3 true for all residually torsion-free nilpotent groups? Then Theorem 1 would hold without the hierarchy. Can the condition on the group be removed in Theorem 1 if there is a hierarchy?
