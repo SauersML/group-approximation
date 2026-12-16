@@ -1,0 +1,35 @@
+---
+rg: 2
+id: tree-defect-equals-second-l2-betti-in-dimension-two
+kind: claim
+title: "Question: for a finite aspherical presentation, is the least number of 2-cells one must break to reach a tree equal to b_2^(2)? If so, aspherical 2-complexes with b_2^(2) = 0 have sofic groups"
+distinct_from:
+  broken-2-cells-at-least-second-l2-betti-number: that proves one inequality for all presentations and equality for triangle-free right-angled Artin groups; this asks for equality for all aspherical ones.
+  one-relator-groups-sofic: torsion-free one-relator groups are the case of one relator, where both numbers are zero.
+---
+
+**OPEN.** Let `P` be a finite presentation whose presentation complex is aspherical, and `G` its group. Is `td(P) = b_2^(2)(G)`? The tree defect `td` is defined in
+`broken-2-cells-at-least-second-l2-betti-number`: the least number of 2-cells per vertex that stay broken when every edge of the Cayley complex may be replaced by another path.
+
+**Why it matters.**
+- A positive answer would make every group with a finite aspherical 2-complex and `b_2^(2) = 0` sofic, because defect zero gives finite models (Son, arXiv:2610.02213v3, Proposition 3.2). This would contain Son's theorem on
+  torsion-free one-relator groups.
+- It would fit what is known on the other side. The non-sofic group with a finite aspherical 2-complex of Sandhu and Thom (arXiv:2610.24836v1) has far more relators than generators, so positive Euler characteristic and
+  `b_2^(2) > 0`.
+- A negative answer would be a group of dimension two that hides from L2-homology something that every tree picture must break.
+
+**Evidence.** `td >= b_2^(2)` always. Equality holds
+- for reducible presentations without proper powers, in particular one relator that is not a proper power (both are 0);
+- for right-angled Artin groups of graphs without triangles, so for products of two free groups;
+- for free groups extended by the integers with the usual presentation (both are 0).
+
+**Not true in dimension three:** torsion-free subgroups of finite index in `SL_3(Z)` have dimension three, `b_2^(2) = 0` and positive defect (`kazhdan-groups-have-positive-tree-defect`). This does not decide the question: an infinite group with property (T) and a finite 2-dimensional
+`K(G,1)` has `b_2^(2) = 1 + b_2(G) >= 1`.
+
+**First cases to try.**
+1. A presentation with `|S|` generators where `|S| - 1` relators per vertex can be saved, although no order of the generators is visible. For an aspherical presentation of an infinite group with `b_1^(2) = 0` this is what equality means:
+   `b_2^(2) = |R| - |S| + 1`.
+2. Small cancellation presentations with more relators than generators.
+3. Two-dimensional groups with `b_2^(2) = 0` that are not known to be sofic.
+
+**Status.** Open. Searches of 2026-12-16 found no source that asks this; they were not exhaustive.
