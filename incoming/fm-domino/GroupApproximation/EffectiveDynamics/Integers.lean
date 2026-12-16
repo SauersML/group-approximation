@@ -25,8 +25,9 @@ theorem closure_unit : Subgroup.closure (Set.range unit) = ⊤ := by
     rw [toAdd_zpow]
     change _ = Multiplicative.toAdd g • (1 : ℤ)
     rw [smul_eq_mul, mul_one]
+  have h0 : unit 0 ∈ Set.range unit := ⟨0, rfl⟩
   rw [h]
-  exact Subgroup.zpow_mem _ (Subgroup.subset_closure ⟨0, rfl⟩) _
+  exact Subgroup.zpow_mem _ (Subgroup.subset_closure h0) _
 
 /-- The number of letters `+1` in a word. -/
 def ups (w : Word 1) : ℕ := w.foldr (fun p n => bif p.2 then n + 1 else n) 0
@@ -245,7 +246,7 @@ theorem exists_colouring_iff (m : ℕ) (P : List RowPattern) :
     omega
   constructor
   · rintro ⟨x, hx, hP⟩
-    refine ⟨(List.range (rowLength m (reach P))).map fun i => x (Multiplicative.ofAdd (i : ℤ)),
+    refine ⟨(List.range (rowLength m (reach P))).map fun i : ℕ => x (Multiplicative.ofAdd (i : ℤ)),
       mem_allRows.2 ⟨by simp, fun a ha => ?_⟩, fun p hp n hn hall => ?_⟩
     · obtain ⟨i, -, hi⟩ := List.mem_map.1 ha
       rw [← hi]
@@ -257,7 +258,7 @@ theorem exists_colouring_iff (m : ℕ) (P : List RowPattern) :
         unfold place
         omega
       have h4 := hall c hc
-      have h5 : ((List.range (rowLength m (reach P))).map fun i =>
+      have h5 : ((List.range (rowLength m (reach P))).map fun i : ℕ =>
           x (Multiplicative.ofAdd (i : ℤ))).getD (place (reach P) n c.1) 0 =
             x (Multiplicative.ofAdd ((place (reach P) n c.1 : ℕ) : ℤ)) := by
         simp [h3]

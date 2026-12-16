@@ -72,16 +72,14 @@ theorem re_sheetBad : REPred (SheetBad G) := by
   have h1 : REPred fun c : List (ℕ × Bool) =>
       c = (List.range (Nat.card G)).map (fun i => (i, false)) :=
     re_eq Computable.id (Computable.const _)
-  have h2 := re_image
-    (N := fun t : ℕ × ℕ => t.1 < Nat.card G ∧ t.2 < Nat.card G ∧ t.1 ≠ t.2)
-    (f := fun t => [(t.1, true), (t.2, true)])
-    (re_of_primrec ((Primrec.nat_lt.comp Primrec.fst (Primrec.const _)).and
-      ((Primrec.nat_lt.comp Primrec.snd (Primrec.const _)).and
-        (Primrec.eq.comp Primrec.fst Primrec.snd).not)))
-    (Primrec.list_cons.comp (Primrec.fst.pair (Primrec.const true))
-      (Primrec.list_cons.comp (Primrec.snd.pair (Primrec.const true))
-        (Primrec.const []))).to_comp
-  exact re_or h1 h2
+  have a1 : PrimrecPred fun t : ℕ × ℕ => t.1 < Nat.card G :=
+    Primrec.nat_lt.comp Primrec.fst (Primrec.const _)
+  have a2 : PrimrecPred fun t : ℕ × ℕ => t.2 < Nat.card G :=
+    Primrec.nat_lt.comp Primrec.snd (Primrec.const _)
+  have a3 : PrimrecPred fun t : ℕ × ℕ => t.1 = t.2 := Primrec.eq.comp Primrec.fst Primrec.snd
+  have h2 := re_image (re_of_primrec (a1.and (a2.and a3.not)))
+    (Primrec.to_comp (primrec_two Primrec.fst Primrec.snd true true))
+  exact (re_or h1 h2).of_eq fun _ => Iff.rfl
 
 theorem mem_range_sheetCode_iff (z : ℕ → Bool) :
     z ∈ Set.range (sheetCode : Sheets G → ℕ → Bool) ↔

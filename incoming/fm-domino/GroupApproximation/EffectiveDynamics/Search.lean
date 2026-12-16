@@ -29,13 +29,100 @@ theorem re_mem {β : Type*} [Primcodable β] : REPred fun q : β × List β => q
   · intro h
     exact ⟨_, h, rfl⟩
 
+section Lists
+
+variable {β : Type*} [Primcodable β] {I : β × β → Prop}
+
+/-- A program can confirm that `r.1` is in the first list or is connected by `I` with a member of
+the second list. -/
+theorem re_linked (hI : REPred I) : REPred fun r : β × List β × List β =>
+    r.1 ∈ r.2.1 ∨ ∃ m, m ∈ r.2.2 ∧ I (m, r.1) := by
+  have h1 := re_comp (f := fun r : β × List β × List β => (r.1, r.2.1)) re_mem
+    (Computable.pair Computable.fst (Computable.fst.comp Computable.snd))
+  have h2 := re_comp (f := fun r : (β × List β × List β) × β => (r.2, r.1.2.2)) re_mem
+    (Computable.pair Computable.snd (Computable.snd.comp (Computable.snd.comp Computable.fst)))
+  have h3 := re_comp (f := fun r : (β × List β × List β) × β => (r.2, r.1.1)) hI
+    (Computable.pair Computable.snd (Computable.fst.comp Computable.fst))
+  have h4 := re_exists (p := fun (r : β × List β × List β) (m : β) => m ∈ r.2.2 ∧ I (m, r.1))
+    (re_and h2 h3)
+  exact (re_or h1 h4).of_eq fun _ => Iff.rfl
+
+/-- A program can search a list with the property `K` whose members are all in the first list or
+connected by `I` with a member of the second list. -/
+theorem re_search (hI : REPred I) {K : List β → Prop} (hK : REPred K) :
+    REPred fun q : List β × List β =>
+      ∃ l : List β, (∀ b ∈ l, b ∈ q.1 ∨ ∃ m, m ∈ q.2 ∧ I (m, b)) ∧ K l := by
+  have h1 := re_forall_mem (p := fun (b : β) (q : List β × List β) =>
+    b ∈ q.1 ∨ ∃ m, m ∈ q.2 ∧ I (m, b)) (re_linked hI)
+  have h2 := re_comp (f := fun r : (List β × List β) × List β => (r.2, r.1)) h1
+    (Computable.pair Computable.snd Computable.fst)
+  have h3 := re_comp (f := fun r : (List β × List β) × List β => r.2) hK Computable.snd
+  exact re_exists (p := fun (q : List β × List β) (l : List β) =>
+    (∀ b ∈ l, b ∈ q.1 ∨ ∃ m, m ∈ q.2 ∧ I (m, b)) ∧ K l) (re_and h2 h3)
+
+end Lists
+
 /-! ### Balls that are visibly far from each other -/
+
+/-- The inequality of `sum_le_iff`, written with natural numbers. -/
+def Far (a q a' q' n c d : ℕ) : Prop :=
+  (((a + 1) * (q' + 1) + (q + 1) * (a' + 1)) * 2 ^ n + (q + 1) * (q' + 1) * 1) * (d + 1) ≤
+    c * ((q + 1) * (q' + 1) * 2 ^ n)
+
+section Far
+
+variable {α : Type*} [Primcodable α]
+
+theorem primrec_mul_succ {f g : α → ℕ} (hf : Primrec f) (hg : Primrec g) :
+    Primrec fun x => (f x + 1) * (g x + 1) :=
+  Primrec.nat_mul.comp (Primrec.succ.comp hf) (Primrec.succ.comp hg)
+
+theorem primrec_two_pow {n : α → ℕ} (hn : Primrec n) : Primrec fun x => 2 ^ n x :=
+  (Primrec₂.unpaired'.1 Nat.Primrec.pow).comp (Primrec.const 2) hn
+
+theorem primrecPred_far {a q a' q' n c d : α → ℕ} (ha : Primrec a) (hq : Primrec q)
+    (ha' : Primrec a') (hq' : Primrec q') (hn : Primrec n) (hc : Primrec c) (hd : Primrec d) :
+    PrimrecPred fun x => Far (a x) (q x) (a' x) (q' x) (n x) (c x) (d x) := by
+  have h1 : Primrec fun x => (a x + 1) * (q' x + 1) + (q x + 1) * (a' x + 1) :=
+    Primrec.nat_add.comp (primrec_mul_succ ha hq') (primrec_mul_succ hq ha')
+  have h2 : Primrec fun x => ((a x + 1) * (q' x + 1) + (q x + 1) * (a' x + 1)) * 2 ^ n x :=
+    Primrec.nat_mul.comp h1 (primrec_two_pow hn)
+  have h3 : Primrec fun x => (q x + 1) * (q' x + 1) * 1 :=
+    Primrec.nat_mul.comp (primrec_mul_succ hq hq') (Primrec.const 1)
+  have h4 : Primrec fun x => (((a x + 1) * (q' x + 1) + (q x + 1) * (a' x + 1)) * 2 ^ n x +
+      (q x + 1) * (q' x + 1) * 1) * (d x + 1) :=
+    Primrec.nat_mul.comp (Primrec.nat_add.comp h2 h3) (Primrec.succ.comp hd)
+  have h5 : Primrec fun x => c x * ((q x + 1) * (q' x + 1) * 2 ^ n x) :=
+    Primrec.nat_mul.comp hc
+      (Primrec.nat_mul.comp (primrec_mul_succ hq hq') (primrec_two_pow hn))
+  exact (Primrec.nat_le.comp h4 h5).of_eq fun _ => Iff.rfl
+
+theorem re_far {b b' : α → BallIndex} {n : α → ℕ} {g : α → ℕ × ℕ} (hb : Primrec b)
+    (hb' : Primrec b') (hn : Primrec n) (hg : Computable g) :
+    REPred fun x =>
+      Far (b x).2.1 (b x).2.2 (b' x).2.1 (b' x).2.2 (n x) (g x).1 (g x).2 := by
+  have h1 : Primrec fun t : α × ℕ × ℕ => (b t.1).2 := Primrec.snd.comp (hb.comp Primrec.fst)
+  have h2 : Primrec fun t : α × ℕ × ℕ => (b' t.1).2 := Primrec.snd.comp (hb'.comp Primrec.fst)
+  have h3 : PrimrecPred fun t : α × ℕ × ℕ =>
+      Far (b t.1).2.1 (b t.1).2.2 (b' t.1).2.1 (b' t.1).2.2 (n t.1) t.2.1 t.2.2 :=
+    primrecPred_far (Primrec.fst.comp h1) (Primrec.snd.comp h1) (Primrec.fst.comp h2)
+      (Primrec.snd.comp h2) (hn.comp Primrec.fst) (Primrec.fst.comp Primrec.snd)
+      (Primrec.snd.comp Primrec.snd)
+  exact (re_comp (f := fun x : α => (x, g x)) (re_of_primrec h3)
+    (Computable.pair Computable.id hg)).of_eq fun _ => Iff.rfl
+
+theorem primrec_centres {β γ δ ε : Type*} [Primcodable β] [Primcodable γ] [Primcodable δ]
+    [Primcodable ε] :
+    Primrec fun r : ((α × β) × γ × δ) × ε => (r.1.1.1, r.1.2.1, r.2) :=
+  Primrec.pair (Primrec.fst.comp (Primrec.fst.comp Primrec.fst))
+    (Primrec.pair (Primrec.fst.comp (Primrec.snd.comp Primrec.fst)) Primrec.snd)
+
+end Far
 
 theorem sum_le_iff (a q a' q' n c d : ℕ) :
     ((a : ℝ) + 1) / ((q : ℝ) + 1) + ((a' : ℝ) + 1) / ((q' : ℝ) + 1) + (1 / 2) ^ n ≤
-        (c : ℝ) / ((d : ℝ) + 1) ↔
-      (((a + 1) * (q' + 1) + (q + 1) * (a' + 1)) * 2 ^ n + (q + 1) * (q' + 1) * 1) * (d + 1) ≤
-        c * ((q + 1) * (q' + 1) * 2 ^ n) := by
+        (c : ℝ) / ((d : ℝ) + 1) ↔ Far a q a' q' n c d := by
+  unfold Far
   have h1 : ((q : ℝ) + 1) ≠ 0 := by positivity
   have h2 : ((q' : ℝ) + 1) ≠ 0 := by positivity
   have h3 : ((q : ℝ) + 1) * ((q' : ℝ) + 1) ≠ 0 := mul_ne_zero h1 h2
@@ -50,51 +137,20 @@ variable {M : Type*} [MetricSpace M] (C : ComputableMetric M)
 
 /-- The algorithm of the metric shows that the balls number `q.1` and `q.2` are disjoint. -/
 def Apart (q : BallIndex × BallIndex) : Prop :=
-  ∃ n : ℕ, (((q.1.2.1 + 1) * (q.2.2.2 + 1) + (q.1.2.2 + 1) * (q.2.2.1 + 1)) * 2 ^ n +
-      (q.1.2.2 + 1) * (q.2.2.2 + 1) * 1) * ((C.approx (q.1.1, q.2.1, n)).2 + 1) ≤
-    (C.approx (q.1.1, q.2.1, n)).1 * ((q.1.2.2 + 1) * (q.2.2.2 + 1) * 2 ^ n)
+  ∃ n : ℕ, Far q.1.2.1 q.1.2.2 q.2.2.1 q.2.2.2 n (C.approx (q.1.1, q.2.1, n)).1
+    (C.approx (q.1.1, q.2.1, n)).2
+
+theorem computable_approx_centres : Computable fun r : (BallIndex × BallIndex) × ℕ =>
+    C.approx (r.1.1.1, r.1.2.1, r.2) :=
+  C.computable_approx.comp (Primrec.to_comp primrec_centres)
 
 theorem re_apart : REPred (Apart C) := by
-  have hb : Primrec fun t : ((BallIndex × BallIndex) × ℕ) × ℕ × ℕ => t.1.1.1 :=
-    Primrec.fst.comp (Primrec.fst.comp Primrec.fst)
-  have hb' : Primrec fun t : ((BallIndex × BallIndex) × ℕ) × ℕ × ℕ => t.1.1.2 :=
-    Primrec.snd.comp (Primrec.fst.comp Primrec.fst)
-  have ha : Primrec fun t : ((BallIndex × BallIndex) × ℕ) × ℕ × ℕ => t.1.1.1.2.1 + 1 :=
-    Primrec.succ.comp (Primrec.fst.comp (Primrec.snd.comp hb))
-  have hq : Primrec fun t : ((BallIndex × BallIndex) × ℕ) × ℕ × ℕ => t.1.1.1.2.2 + 1 :=
-    Primrec.succ.comp (Primrec.snd.comp (Primrec.snd.comp hb))
-  have ha' : Primrec fun t : ((BallIndex × BallIndex) × ℕ) × ℕ × ℕ => t.1.1.2.2.1 + 1 :=
-    Primrec.succ.comp (Primrec.fst.comp (Primrec.snd.comp hb'))
-  have hq' : Primrec fun t : ((BallIndex × BallIndex) × ℕ) × ℕ × ℕ => t.1.1.2.2.2 + 1 :=
-    Primrec.succ.comp (Primrec.snd.comp (Primrec.snd.comp hb'))
-  have hn : Primrec fun t : ((BallIndex × BallIndex) × ℕ) × ℕ × ℕ => 2 ^ t.1.2 :=
-    (Primrec₂.unpaired'.1 Nat.Primrec.pow).comp (Primrec.const 2)
-      (Primrec.snd.comp Primrec.fst)
-  have hc : Primrec fun t : ((BallIndex × BallIndex) × ℕ) × ℕ × ℕ => t.2.1 :=
-    Primrec.fst.comp Primrec.snd
-  have hd : Primrec fun t : ((BallIndex × BallIndex) × ℕ) × ℕ × ℕ => t.2.2 + 1 :=
-    Primrec.succ.comp (Primrec.snd.comp Primrec.snd)
-  have h1 : PrimrecPred fun t : ((BallIndex × BallIndex) × ℕ) × ℕ × ℕ =>
-      (((t.1.1.1.2.1 + 1) * (t.1.1.2.2.2 + 1) + (t.1.1.1.2.2 + 1) * (t.1.1.2.2.1 + 1)) *
-        2 ^ t.1.2 + (t.1.1.1.2.2 + 1) * (t.1.1.2.2.2 + 1) * 1) * (t.2.2 + 1) ≤
-      t.2.1 * ((t.1.1.1.2.2 + 1) * (t.1.1.2.2.2 + 1) * 2 ^ t.1.2) :=
-    Primrec.nat_le.comp
-      (Primrec.nat_mul.comp
-        (Primrec.nat_add.comp
-          (Primrec.nat_mul.comp
-            (Primrec.nat_add.comp (Primrec.nat_mul.comp ha hq') (Primrec.nat_mul.comp hq ha')) hn)
-          (Primrec.nat_mul.comp (Primrec.nat_mul.comp hq hq') (Primrec.const 1))) hd)
-      (Primrec.nat_mul.comp hc (Primrec.nat_mul.comp (Primrec.nat_mul.comp hq hq') hn))
-  have h2 : Computable fun r : (BallIndex × BallIndex) × ℕ =>
-      (r, C.approx (r.1.1.1, r.1.2.1, r.2)) := by
-    refine Computable.id.pair (C.computable_approx.comp ?_)
-    exact (Computable.fst.comp (Computable.fst.comp Computable.fst)).pair
-      ((Computable.fst.comp (Computable.snd.comp Computable.fst)).pair Computable.snd)
-  exact re_exists (p := fun (q : BallIndex × BallIndex) (n : ℕ) =>
-    (((q.1.2.1 + 1) * (q.2.2.2 + 1) + (q.1.2.2 + 1) * (q.2.2.1 + 1)) * 2 ^ n +
-      (q.1.2.2 + 1) * (q.2.2.2 + 1) * 1) * ((C.approx (q.1.1, q.2.1, n)).2 + 1) ≤
-    (C.approx (q.1.1, q.2.1, n)).1 * ((q.1.2.2 + 1) * (q.2.2.2 + 1) * 2 ^ n))
-    (re_comp (re_of_primrec h1) h2)
+  have h := re_far (b := fun r : (BallIndex × BallIndex) × ℕ => r.1.1) (b' := fun r => r.1.2)
+    (n := fun r => r.2) (Primrec.fst.comp Primrec.fst) (Primrec.snd.comp Primrec.fst) Primrec.snd
+    (computable_approx_centres C)
+  exact (re_exists (p := fun (q : BallIndex × BallIndex) (n : ℕ) =>
+    Far q.1.2.1 q.1.2.2 q.2.2.1 q.2.2.2 n (C.approx (q.1.1, q.2.1, n)).1
+      (C.approx (q.1.1, q.2.1, n)).2) h).of_eq fun _ => Iff.rfl
 
 variable {C}
 
@@ -267,29 +323,7 @@ theorem re_preimage_cover [CompactSpace X] (he : Continuous e)
     (hI : REPred I) (hIa : ∀ m x, e (a x) ∈ C.ball m ↔ ∃ b, I (m, b) ∧ e x ∈ C.ball b) :
     REPred fun q : List BallIndex × List BallIndex =>
       ∀ x, Hit C e q.1 x ∨ Hit C e q.2 (a x) := by
-  have h1 : REPred fun r : BallIndex × List BallIndex × List BallIndex => r.1 ∈ r.2.1 :=
-    re_comp re_mem (Computable.fst.pair (Computable.fst.comp Computable.snd))
-  have h2 : REPred fun r : (BallIndex × List BallIndex × List BallIndex) × BallIndex =>
-      r.2 ∈ r.1.2.2 :=
-    re_comp re_mem
-      (Computable.snd.pair (Computable.snd.comp (Computable.snd.comp Computable.fst)))
-  have h3 : REPred fun r : (BallIndex × List BallIndex × List BallIndex) × BallIndex =>
-      I (r.2, r.1.1) :=
-    re_comp hI (Computable.snd.pair (Computable.fst.comp Computable.fst))
-  have h4 : REPred fun r : BallIndex × List BallIndex × List BallIndex =>
-      r.1 ∈ r.2.1 ∨ ∃ m, m ∈ r.2.2 ∧ I (m, r.1) :=
-    re_or h1 (re_exists (p := fun (r : BallIndex × List BallIndex × List BallIndex) m =>
-      m ∈ r.2.2 ∧ I (m, r.1)) (re_and h2 h3))
-  have h5 := re_forall_mem (p := fun (b : BallIndex) (q : List BallIndex × List BallIndex) =>
-    b ∈ q.1 ∨ ∃ m, m ∈ q.2 ∧ I (m, b)) h4
-  have h6 : REPred fun r : (List BallIndex × List BallIndex) × List BallIndex =>
-      ∀ b ∈ r.2, b ∈ r.1.1 ∨ ∃ m, m ∈ r.1.2 ∧ I (m, b) :=
-    re_comp h5 (Computable.snd.pair Computable.fst)
-  have h7 : REPred fun r : (List BallIndex × List BallIndex) × List BallIndex =>
-      ∀ x, Hit C e r.2 x := re_comp hcov Computable.snd
-  refine (re_exists (p := fun (q : List BallIndex × List BallIndex) (l : List BallIndex) =>
-    (∀ b ∈ l, b ∈ q.1 ∨ ∃ m, m ∈ q.2 ∧ I (m, b)) ∧ ∀ x, Hit C e l x)
-    (re_and h6 h7)).of_eq fun q => ?_
+  refine (re_search (K := fun l => ∀ x, Hit C e l x) hI hcov).of_eq fun q => ?_
   constructor
   · rintro ⟨l, hl, hc⟩ x
     obtain ⟨b, hb, hx⟩ := hc x

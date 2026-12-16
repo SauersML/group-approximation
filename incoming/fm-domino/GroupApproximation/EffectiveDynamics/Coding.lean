@@ -126,49 +126,75 @@ def CodeBad (s : Fin k → G) (F : List (Word k × Fin m) → Prop) (c : List (�
   (∃ t : Word k × List (Word k × Fin m), F t.2 ∧
     c = t.2.map fun q => (encode ((t.1 ++ q.1, q.2) : Word k × Fin m), true))
 
+section Patterns
+
+/-! A program lists each of the five kinds of patterns. The lemmas are stated for general types. -/
+
+variable {α β γ : Type*} [Primcodable α] [Primcodable β] [Primcodable γ]
+
+theorem primrec_two {f g : α → ℕ} (hf : Primrec f) (hg : Primrec g) (b c : Bool) :
+    Primrec fun t => [(f t, b), (g t, c)] :=
+  Primrec.list_cons.comp (Primrec.pair hf (Primrec.const b))
+    (Primrec.list_cons.comp (Primrec.pair hg (Primrec.const c)) (Primrec.const []))
+
+theorem re_bad_none : REPred fun c : List (ℕ × Bool) =>
+    ∃ n : ℕ, decode₂ α n = none ∧ c = [(n, true)] := by
+  have h1 : PrimrecPred fun n : ℕ => decode₂ α n = none :=
+    Primrec.eq.comp Primrec.decode₂ (Primrec.const none)
+  have h2 : Primrec fun n : ℕ => [(n, true)] :=
+    Primrec.list_cons.comp (Primrec.pair Primrec.id (Primrec.const true)) (Primrec.const [])
+  exact re_image (re_of_primrec h1) (Primrec.to_comp h2)
+
+theorem re_bad_colours : REPred fun c : List (ℕ × Bool) => ∃ t : α × β × β, t.2.1 ≠ t.2.2 ∧
+    c = [(encode ((t.1, t.2.1) : α × β), true), (encode ((t.1, t.2.2) : α × β), true)] := by
+  have h1 : PrimrecPred fun t : α × β × β => t.2.1 = t.2.2 :=
+    Primrec.eq.comp (Primrec.fst.comp Primrec.snd) (Primrec.snd.comp Primrec.snd)
+  have h2 : Primrec fun t : α × β × β => encode ((t.1, t.2.1) : α × β) :=
+    Primrec.encode.comp (Primrec.pair Primrec.fst (Primrec.fst.comp Primrec.snd))
+  have h3 : Primrec fun t : α × β × β => encode ((t.1, t.2.2) : α × β) :=
+    Primrec.encode.comp (Primrec.pair Primrec.fst (Primrec.snd.comp Primrec.snd))
+  exact re_image (re_of_primrec h1.not) (Primrec.to_comp (primrec_two h2 h3 true true))
+
+theorem re_bad_empty (L : List β) : REPred fun c : List (ℕ × Bool) =>
+    ∃ w : α, w = w ∧ c = L.map fun a => (encode ((w, a) : α × β), false) := by
+  have h1 : REPred fun w : α => w = w := re_eq Computable.id Computable.id
+  have h2 : Primrec fun q : α × β => (encode q, false) :=
+    Primrec.pair Primrec.encode (Primrec.const false)
+  have h3 : Primrec₂ fun (w : α) (a : β) => (encode ((w, a) : α × β), false) := h2.to₂
+  exact re_image h1 (Primrec.to_comp (Primrec.list_map (Primrec.const L) h3))
+
+theorem re_bad_places {E : α × α → Prop} (hE : REPred E) : REPred fun c : List (ℕ × Bool) =>
+    ∃ t : (α × α) × β, E t.1 ∧
+      c = [(encode ((t.1.1, t.2) : α × β), true), (encode ((t.1.2, t.2) : α × β), false)] := by
+  have h1 : REPred fun t : (α × α) × β => E t.1 := re_comp hE Computable.fst
+  have h2 : Primrec fun t : (α × α) × β => encode ((t.1.1, t.2) : α × β) :=
+    Primrec.encode.comp (Primrec.pair (Primrec.fst.comp Primrec.fst) Primrec.snd)
+  have h3 : Primrec fun t : (α × α) × β => encode ((t.1.2, t.2) : α × β) :=
+    Primrec.encode.comp (Primrec.pair (Primrec.snd.comp Primrec.fst) Primrec.snd)
+  exact re_image h1 (Primrec.to_comp (primrec_two h2 h3 true false))
+
+theorem re_bad_pattern {F : List (List γ × β) → Prop} (hF : REPred F) :
+    REPred fun c : List (ℕ × Bool) => ∃ t : List γ × List (List γ × β), F t.2 ∧
+      c = t.2.map fun q => (encode ((t.1 ++ q.1, q.2) : List γ × β), true) := by
+  have h1 : REPred fun t : List γ × List (List γ × β) => F t.2 := re_comp hF Computable.snd
+  have h2 : Primrec fun r : (List γ × List (List γ × β)) × (List γ × β) =>
+      (r.1.1 ++ r.2.1, r.2.2) :=
+    Primrec.pair (Primrec.list_append.comp (Primrec.fst.comp Primrec.fst)
+      (Primrec.fst.comp Primrec.snd)) (Primrec.snd.comp Primrec.snd)
+  have h3 : Primrec fun r : (List γ × List (List γ × β)) × (List γ × β) =>
+      (encode ((r.1.1 ++ r.2.1, r.2.2) : List γ × β), true) :=
+    Primrec.pair (Primrec.encode.comp h2) (Primrec.const true)
+  exact re_image h1 (Primrec.to_comp (Primrec.list_map Primrec.snd h3.to₂))
+
+end Patterns
+
 theorem re_codeBad (hW : ComputablePred fun w : Word k => wordValue s w = 1)
-    {F : List (Word k × Fin m) → Prop} (hF : REPred F) : REPred (CodeBad s F) := by
-  have h0 := re_image (N := fun n : ℕ => decode₂ (Word k × Fin m) n = none)
-    (f := fun n => [(n, true)])
-    (re_of_primrec (Primrec.eq.comp Primrec.decode₂ (Primrec.const none)))
-    (Primrec.list_cons.comp (Primrec.id.pair (Primrec.const true)) (Primrec.const [])).to_comp
-  have h1 := re_image (N := fun t : Word k × Fin m × Fin m => t.2.1 ≠ t.2.2)
-    (f := fun t => [(encode ((t.1, t.2.1) : Word k × Fin m), true),
-      (encode ((t.1, t.2.2) : Word k × Fin m), true)])
-    (re_of_primrec (Primrec.eq.comp (Primrec.fst.comp Primrec.snd)
-      (Primrec.snd.comp Primrec.snd)).not)
-    (Primrec.list_cons.comp
-      ((Primrec.encode.comp (Primrec.fst.pair (Primrec.fst.comp Primrec.snd))).pair
-        (Primrec.const true))
-      (Primrec.list_cons.comp
-        ((Primrec.encode.comp (Primrec.fst.pair (Primrec.snd.comp Primrec.snd))).pair
-          (Primrec.const true)) (Primrec.const []))).to_comp
-  have h2 := re_image (N := fun w : Word k => w = w)
-    (f := fun w => (List.finRange m).map fun a => (encode ((w, a) : Word k × Fin m), false))
-    (re_eq Computable.id Computable.id)
-    (Primrec.list_map (Primrec.const (List.finRange m))
-      (g := fun (w : Word k) (a : Fin m) => (encode ((w, a) : Word k × Fin m), false))
-      (Primrec.encode.pair (Primrec.const false)).to₂).to_comp
-  have h3 := re_image
-    (N := fun t : (Word k × Word k) × Fin m => wordValue s t.1.1 = wordValue s t.1.2)
-    (f := fun t => [(encode ((t.1.1, t.2) : Word k × Fin m), true),
-      (encode ((t.1.2, t.2) : Word k × Fin m), false)])
-    (re_comp (re_wordValue_eq hW) Computable.fst)
-    (Primrec.list_cons.comp
-      ((Primrec.encode.comp ((Primrec.fst.comp Primrec.fst).pair Primrec.snd)).pair
-        (Primrec.const true))
-      (Primrec.list_cons.comp
-        ((Primrec.encode.comp ((Primrec.snd.comp Primrec.fst).pair Primrec.snd)).pair
-          (Primrec.const false)) (Primrec.const []))).to_comp
-  have h4' : Primrec fun r : (Word k × List (Word k × Fin m)) × (Word k × Fin m) =>
-      (encode ((r.1.1 ++ r.2.1, r.2.2) : Word k × Fin m), true) :=
-    (Primrec.encode.comp ((Primrec.list_append.comp (Primrec.fst.comp Primrec.fst)
-      (Primrec.fst.comp Primrec.snd)).pair (Primrec.snd.comp Primrec.snd))).pair
-      (Primrec.const true)
-  have h4 := re_image (N := fun t : Word k × List (Word k × Fin m) => F t.2)
-    (f := fun t => t.2.map fun q => (encode ((t.1 ++ q.1, q.2) : Word k × Fin m), true))
-    (re_comp hF Computable.snd) (Primrec.list_map Primrec.snd h4'.to₂).to_comp
-  exact re_or h0 (re_or h1 (re_or h2 (re_or h3 h4)))
+    {F : List (Word k × Fin m) → Prop} (hF : REPred F) : REPred (CodeBad s F) :=
+  (re_or (re_bad_none (α := Word k × Fin m))
+    (re_or (re_bad_colours (α := Word k) (β := Fin m))
+      (re_or (re_bad_empty (α := Word k) (List.finRange m))
+        (re_or (re_bad_places (β := Fin m) (re_wordValue_eq hW))
+          (re_bad_pattern hF))))).of_eq fun _ => Iff.rfl
 
 /-- A sequence of zeros and ones belongs to a configuration of the subshift if and only if it
 contains none of the patterns of `CodeBad`. -/

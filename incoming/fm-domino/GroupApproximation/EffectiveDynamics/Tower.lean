@@ -67,61 +67,80 @@ def Forbidden (u : ℕ → Word k) (n : ℕ) (p : List (Word k × Fin (numColour
     (Never t.1 ∧ ((paint n).symm t.2).1 = 3 ∧ ((paint n).symm t.2).2 t.1 = true) ∧
     p = [([], t.2)])
 
+section Patterns
+
+/-! A program lists each of the four kinds of patterns. The lemmas are stated for general types. -/
+
+variable {α β γ : Type*} [Primcodable α] [Primcodable β] [Primcodable γ]
+
+theorem re_not_halts : REPred fun t : ℕ × List α => ¬ halts t.1 t.2.length := by
+  have h : PrimrecPred fun t : ℕ × List α => halts t.1 t.2.length :=
+    primrec_halts.comp Primrec.fst (Primrec.list_length.comp Primrec.snd)
+  exact re_of_primrec h.not
+
+theorem re_three {E : ℕ × α → Prop} (hE : REPred E) {D : β × β × β → Prop} (hD : REPred D)
+    (w : α) {u : ℕ → α} (hu : Computable u) : REPred fun p : List (α × β) =>
+      ∃ t : (ℕ × α) × (β × β × β), (E t.1 ∧ D t.2) ∧
+        p = [(w, t.2.1), (u t.1.1, t.2.2.1), (t.1.2, t.2.2.2)] := by
+  have h1 : REPred fun t : (ℕ × α) × (β × β × β) => E t.1 ∧ D t.2 :=
+    re_and (re_comp hE Computable.fst) (re_comp hD Computable.snd)
+  have c1 : Computable fun t : (ℕ × α) × (β × β × β) => (w, t.2.1) :=
+    Computable.pair (Computable.const w) (Computable.fst.comp Computable.snd)
+  have c2 : Computable fun t : (ℕ × α) × (β × β × β) => (u t.1.1, t.2.2.1) :=
+    Computable.pair (hu.comp (Computable.fst.comp Computable.fst))
+      (Computable.fst.comp (Computable.snd.comp Computable.snd))
+  have c3 : Computable fun t : (ℕ × α) × (β × β × β) => (t.1.2, t.2.2.2) :=
+    Computable.pair (Computable.snd.comp Computable.fst)
+      (Computable.snd.comp (Computable.snd.comp Computable.snd))
+  exact re_image h1 (Computable.list_cons.comp c1 (Computable.list_cons.comp c2
+    (Computable.list_cons.comp c3 (Computable.const []))))
+
+theorem re_two {D : β × β × γ → Prop} (hD : REPred D) (w : α) :
+    REPred fun p : List (α × β) => ∃ t : α × (β × β × γ), D t.2 ∧
+      p = [(w, t.2.1), (t.1, t.2.2.1)] := by
+  have h1 : REPred fun t : α × (β × β × γ) => D t.2 := re_comp hD Computable.snd
+  have c1 : Computable fun t : α × (β × β × γ) => (w, t.2.1) :=
+    Computable.pair (Computable.const w) (Computable.fst.comp Computable.snd)
+  have c2 : Computable fun t : α × (β × β × γ) => (t.1, t.2.2.1) :=
+    Computable.pair Computable.fst (Computable.fst.comp (Computable.snd.comp Computable.snd))
+  exact re_image h1 (Computable.list_cons.comp c1 (Computable.list_cons.comp c2
+    (Computable.const [])))
+
+theorem re_two_of_index {D : γ × β × β → Prop} (hD : REPred D) (w : α) {v : γ → α}
+    (hv : Computable v) : REPred fun p : List (α × β) => ∃ t : γ × β × β, D t ∧
+      p = [(w, t.2.1), (v t.1, t.2.2)] := by
+  have c1 : Computable fun t : γ × β × β => (w, t.2.1) :=
+    Computable.pair (Computable.const w) (Computable.fst.comp Computable.snd)
+  have c2 : Computable fun t : γ × β × β => (v t.1, t.2.2) :=
+    Computable.pair (hv.comp Computable.fst) (Computable.snd.comp Computable.snd)
+  exact re_image hD (Computable.list_cons.comp c1 (Computable.list_cons.comp c2
+    (Computable.const [])))
+
+theorem re_one {D : γ × β → Prop} (hD : REPred D) (w : α) :
+    REPred fun p : List (α × β) => ∃ t : γ × β, D t ∧ p = [(w, t.2)] := by
+  have c1 : Computable fun t : γ × β => (w, t.2) :=
+    Computable.pair (Computable.const w) Computable.snd
+  exact re_image hD (Computable.list_cons.comp c1 (Computable.const []))
+
+end Patterns
+
 /-- For every single `n` a program lists the forbidden patterns of level `n`. -/
 theorem re_forbidden (hu : Computable u) (n : ℕ) : REPred (Forbidden u n) := by
-  have hA := re_image
-    (N := fun t : (ℕ × Word k) ×
-        (Fin (numColours n) × Fin (numColours n) × Fin (numColours n)) =>
-      ¬ halts t.1.1 t.1.2.length ∧ ((paint n).symm t.2.1).1 = 1 ∧
-        ((paint n).symm t.2.2.1).1 = 2 ∧ ((paint n).symm t.2.2.2).1 = 3)
-    (f := fun t => [(([] : Word k), t.2.1), (u t.1.1, t.2.2.1), (t.1.2, t.2.2.2)])
-    (re_and
-      (re_of_primrec (primrec_halts.comp (Primrec.fst.comp Primrec.fst)
-        (Primrec.list_length.comp (Primrec.snd.comp Primrec.fst))).not)
-      (re_comp (re_of_finite
-        fun a : Fin (numColours n) × Fin (numColours n) × Fin (numColours n) =>
-          ((paint n).symm a.1).1 = 1 ∧ ((paint n).symm a.2.1).1 = 2 ∧
-            ((paint n).symm a.2.2).1 = 3) Computable.snd))
-    (Computable.list_cons.comp
-      ((Computable.const []).pair (Computable.fst.comp Computable.snd))
-      (Computable.list_cons.comp
-        ((hu.comp (Computable.fst.comp Computable.fst)).pair
-          (Computable.fst.comp (Computable.snd.comp Computable.snd)))
-        (Computable.list_cons.comp
-          ((Computable.snd.comp Computable.fst).pair
-            (Computable.snd.comp (Computable.snd.comp Computable.snd)))
-          (Computable.const []))))
-  have hB := re_image
-    (N := fun t : Word k × (Fin (numColours n) × Fin (numColours n) × Fin n) =>
-      ((paint n).symm t.2.1).2 t.2.2.2 ≠ ((paint n).symm t.2.2.1).2 t.2.2.2)
-    (f := fun t => [(([] : Word k), t.2.1), (t.1, t.2.2.1)])
-    (re_comp (re_of_finite fun a : Fin (numColours n) × Fin (numColours n) × Fin n =>
-      ((paint n).symm a.1).2 a.2.2 ≠ ((paint n).symm a.2.1).2 a.2.2) Computable.snd)
-    (Computable.list_cons.comp
-      ((Computable.const []).pair (Computable.fst.comp Computable.snd))
-      (Computable.list_cons.comp
-        (Computable.fst.pair (Computable.fst.comp (Computable.snd.comp Computable.snd)))
-        (Computable.const [])))
-  have hC := re_image
-    (N := fun t : Fin n × Fin (numColours n) × Fin (numColours n) =>
+  have hv : Computable fun i : Fin n => u i := hu.comp (Primrec.to_comp Primrec.fin_val)
+  have hA := re_three (α := Word k) (re_not_halts (α := Fin k × Bool)) (re_of_finite
+    fun a : Fin (numColours n) × Fin (numColours n) × Fin (numColours n) =>
+      ((paint n).symm a.1).1 = 1 ∧ ((paint n).symm a.2.1).1 = 2 ∧ ((paint n).symm a.2.2).1 = 3)
+    [] hu
+  have hB := re_two (α := Word k) (re_of_finite
+    fun a : Fin (numColours n) × Fin (numColours n) × Fin n =>
+      ((paint n).symm a.1).2 a.2.2 ≠ ((paint n).symm a.2.1).2 a.2.2) []
+  have hC := re_two_of_index (α := Word k) (re_of_finite
+    fun t : Fin n × Fin (numColours n) × Fin (numColours n) =>
       Never t.1 ∧ ((paint n).symm t.2.1).1 = 1 ∧ ((paint n).symm t.2.2).1 = 2 ∧
-        ((paint n).symm t.2.1).2 t.1 = false)
-    (f := fun t => [(([] : Word k), t.2.1), (u t.1, t.2.2)])
-    (re_of_finite _)
-    (Computable.list_cons.comp
-      ((Computable.const []).pair (Computable.fst.comp Computable.snd))
-      (Computable.list_cons.comp
-        ((hu.comp (Primrec.fin_val.to_comp.comp Computable.fst)).pair
-          (Computable.snd.comp Computable.snd))
-        (Computable.const [])))
-  have hD := re_image
-    (N := fun t : Fin n × Fin (numColours n) =>
-      Never t.1 ∧ ((paint n).symm t.2).1 = 3 ∧ ((paint n).symm t.2).2 t.1 = true)
-    (f := fun t => [(([] : Word k), t.2)])
-    (re_of_finite _)
-    (Computable.list_cons.comp ((Computable.const []).pair Computable.snd)
-      (Computable.const []))
-  exact re_or hA (re_or hB (re_or hC hD))
+        ((paint n).symm t.2.1).2 t.1 = false) [] hv
+  have hD := re_one (α := Word k) (re_of_finite fun t : Fin n × Fin (numColours n) =>
+    Never t.1 ∧ ((paint n).symm t.2).1 = 3 ∧ ((paint n).symm t.2).2 t.1 = true) []
+  exact (re_or hA (re_or hB (re_or hC hD))).of_eq fun _ => Iff.rfl
 
 /-- The subshift of level `n`. -/
 noncomputable def level (s : Fin k → G) (u : ℕ → Word k) (n : ℕ) : Subshift G (numColours n) :=
