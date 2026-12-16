@@ -81,6 +81,16 @@ jobs:
           print("only the three standard axioms")
           PY
 
+      - name: Check every proof again in Lean's kernel
+        run: |
+          mapfile -t modules < <(git ls-files 'FirstOrderRadicalClass/*.lean' | grep -v '/Challenge\.lean$' | sed 's|/|.|g; s|\.lean$||')
+          test "${#modules[@]}" -gt 0
+          for m in "${modules[@]}"; do
+            echo "leanchecker $m"
+            lake env leanchecker "$m"
+          done
+          echo "leanchecker accepted ${#modules[@]} modules; Mathlib was not checked again"
+
   preflight:
     needs: build
     if: ${{ contains(github.event.head_commit.message, '[preflight]') && !contains(github.event.head_commit.message, '[build-only]') }}

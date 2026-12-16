@@ -86,7 +86,7 @@ related_formalizations: []
 
 status:
   scope: >-
-    Compiled under Lean 4.32.0; this package has not been compiled yet.
+    Compiled under Lean 4.37.0 (commit 16879642e, run 49856697198).
     FirstOrderRadicalClass/Challenge.lean states two theorems with all definitions.
     FirstOrderRadicalClass/Defs.lean repeats the definitions for the proof files, and
     FirstOrderRadicalClass/Solution.lean proves the theorems from the other modules of the package.
@@ -140,14 +140,14 @@ alignment:
     - source: Kourovka Notebook, arXiv:1401.0300v52, Problem 6.39, first question
       lean: FirstOrderRadicalClass.first_question
       module: FirstOrderRadicalClass.Challenge
-      status: "compiled under Lean 4.32.0; this package has not been compiled yet"
+      status: "compiled under Lean 4.37.0, commit 16879642e, run 49856697198"
       note: >-
         The full answer yes to the first question, with "similar" read as "radical and definable by
         first-order sentences".
     - source: Kourovka Notebook, arXiv:1401.0300v52, Problem 6.39, first question
       lean: FirstOrderRadicalClass.one_sentence
       module: FirstOrderRadicalClass.Challenge
-      status: "compiled under Lean 4.32.0; this package has not been compiled yet"
+      status: "compiled under Lean 4.37.0, commit 16879642e, run 49856697198"
       note: >-
         A stronger form that is not asked for in the first question: one sentence is enough, and the
         class is closed under Cartesian products. It does not answer the last question of the
