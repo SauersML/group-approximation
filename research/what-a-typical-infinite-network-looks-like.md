@@ -24,7 +24,7 @@ We use the words of `typical-infinite-networks-have-no-finite-models`. Let `d >=
 
 **In plain words.** Networks that finite ones can imitate and networks that they cannot imitate look alike in many respects. The typical ones of both kinds contain the same finite patterns, they cannot be cut into two infinite parts at finitely many vertices, and one can erase links until hardly more than one link per vertex is left, and they still hold together. The difference lies in the frequencies of the patterns: one kind falls into finite pieces when a few links are cut, the other (given that `2V` is not sofic) does not.
 
-**Random does not mean without symmetry.** One might expect a typical random object to have no symmetries. Here this is false for a simple reason. Somewhere two dead ends hang on the same vertex, and this survives every small change of the law. We do not know whether all symmetries of a typical network are limits of symmetries that move only finitely many vertices.
+**Random does not mean without symmetry.** One might expect a typical random object to have no symmetries. Here this is false for a simple reason. Somewhere two dead ends hang on the same vertex, and this survives every small change of the law. For typical limits of finite graphs and for typical trees all symmetries are limits of symmetries that move only finitely many vertices (`symmetries-of-typical-random-networks`). For all networks we do not know this.
 
 **The construction.** Take infinitely many copies of a network, one above the other, and join neighbouring copies by few long links, always above the same places. This hardly changes the frequencies, and it gives one end and cost 1.
 

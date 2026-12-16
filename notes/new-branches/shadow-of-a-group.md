@@ -78,6 +78,8 @@ For planar networks it is the other way round: all infinite ones are limits of f
 
 What does a typical infinite network look like? It has one end, it contains every finite pattern, and one can erase links until hardly more than one link per vertex is left, without cutting it. This holds for the typical ones that finite networks imitate and for the typical ones that they do not. What separates the two kinds is how often the patterns occur (`what-a-typical-infinite-network-looks-like`).
 
+Does a random network have symmetries? In a typical infinite random tree only finite dead ends can be permuted. But in a typical network that finite networks imitate, every vertex can be moved arbitrarily far by exchanging two finite pieces (`symmetries-of-typical-random-networks`).
+
 ### How strongly is it hidden?
 
 If `w` is hidden, there is a constant `C` such that in every finite copy the part of the cards moved by `w` is at most `C` times the part for which a relation fails. For one word we have an explicit number: `10^128` for permutations (`explicit-forcing-constant-for-one-hidden-word`). Programme G studies this constant (`forcing-constant-is-area-in-dimension-two`, [only-two-reasons.md](only-two-reasons.md)). For words that are trivial in `G` it is at most the area of `w`. For amenable groups with an aspherical finite presentation there is a lower bound at every density of failures (`finite-models-see-area-in-amenable-groups`). It gives a group in which every nearly correct copy is close to a correct one, but only at a very slow rate: `BS(1,m)` is stable and not polynomially stable (`bs1m-is-stable-but-not-polynomially-stable`). This answers Problem 3 of Becker, Lubotzky and Mosheiff, *Testability in group theory*.
