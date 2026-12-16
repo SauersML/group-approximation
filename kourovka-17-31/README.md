@@ -5,8 +5,7 @@ answer follows at once from Chiswell and Kropholler (1993).*
 
 A group is *right-orderable* if it has a total order such that `a < b` implies `a c < b c`. This
 package proves that the quotient of a nontrivial soluble right-orderable group by its derived subgroup
-is infinite. New is only the case of groups that are not finitely generated. For finitely generated
-groups the answer follows at once from Chiswell and Kropholler (1993).
+is infinite.
 
 ## What this builds on
 
@@ -20,7 +19,8 @@ V. M. Kopytov and N. Ya. Medvedev, on arXiv since June 2009.
   were studied by P. Conrad, *Right-ordered groups*, Michigan Math. J. 6 (1959), 267-275.
 - The total left-invariant preorders of the second part are the *relative orders* of Y. Antolín and
   C. Rivas, *The space of relative orders and a generalization of Morris indicability theorem*,
-  [arXiv:1802.05217](https://arxiv.org/abs/1802.05217), Definition 1.3, which they call folklore.
+  J. Topol. Anal. 13 (2021), 75-85, [arXiv:1802.05217](https://arxiv.org/abs/1802.05217), Definition 1.3, which
+  they call folklore.
 
 **Finitely generated groups.** That nontrivial finitely generated soluble right-orderable groups map onto
 the integers is Theorem A of I. M. Chiswell and P. H. Kropholler, *Soluble right orderable groups are locally
@@ -40,7 +40,7 @@ most of its steps have forerunners:
   inside an abelian normal subgroup in Section 4 of Chiswell and Kropholler. It is also similar to the invariant
   families of intervals, any two of them nested or disjoint, which J. Brum, N. Matte Bon, C. Rivas and
   M. Triestino obtain from an abelian normal subgroup (*Solvable groups and affine actions on the line*,
-  [arXiv:2209.00091](https://arxiv.org/abs/2209.00091), Section 5.2).
+  J. Éc. polytech. Math. 12 (2025), 23-69, [arXiv:2209.00091](https://arxiv.org/abs/2209.00091), Section 5.2).
 - *The limit along an ultrafilter* is a compactness argument. Lemma 8 of Chiswell and Kropholler is one, too.
   The space of all left orders of a group is compact by A. S. Sikora, *Topology on the spaces of orderings of
   groups*, Bull. London Math. Soc. 36 (2004), 519-526, and by an observation of Ghys that Witte Morris
@@ -63,8 +63,8 @@ earlier source was found.
 **Lean 4 and Mathlib,** with the work of all their contributors.
 
 *What was opened:* the paper of Chiswell and Kropholler; the introduction and Section 1 of Witte Morris; the
-introduction of Antolín and Rivas and their Theorem 3.1; in Brum et al. and in Farb and Franks the passages named above; page 1 of
-Linnell; and the two problem lists. The works of Conrad, Hölder, Plante, Rhemtulla, Sikora and Tararin were not
+introduction of Antolín and Rivas and their Theorem 3.1; in Brum et al. and in Farb and Franks the passages
+named above; page 1 of Linnell; and the two problem lists. The works of Conrad, Hölder, Plante, Rhemtulla, Sikora and Tararin were not
 opened; they are cited from these papers or, for Hölder, from general knowledge.
 
 We claim no approval by anybody cited here.
@@ -151,8 +151,14 @@ a nonzero additive map to the real numbers, a contradiction.
 `Palomar package` builds the package, prints the axioms of the compared theorem
 (only `propext`, `Classical.choice` and `Quot.sound` are allowed), checks every proof of the package once more in
 Lean's kernel (Mathlib is not checked again) and, when the commit message asks for it, runs the complete Palomar
-preflight. `Kourovka1731/ModelTests.lean` tries the definition on
-known examples and is not part of the statement.
+preflight. `Kourovka1731/ModelTests.lean` tries the definition on known examples and is not part of the statement.
+
+On 16 December 2026 the workflow built commit `7d871e77f80b73f2616152b79b6678aa11a6e820` without errors
+([run 49905814725](https://github.com/SauersML/group-approximation/actions/runs/49905814725)). The compared theorem
+depends only on the three axioms above. The kernel check accepted `Preorder`, `Conjugates`, `Solution` and
+`ModelTests`. The only `sorry` is the one in `Challenge.lean`, which states the theorem without proof. The build was
+made when the package had a branch of its own. It has been moved into this folder since, and no Lean file was
+changed.
 
 ## How it was made
 

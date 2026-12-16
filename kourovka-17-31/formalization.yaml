@@ -119,7 +119,7 @@ sources:
     year: "2021"
     type: paper
     id: "https://arxiv.org/abs/1802.05217"
-    location: "Definition 1.3, Theorem 1.4 and Theorem 3.1 of the preprint"
+    location: "J. Topol. Anal. 13 (2021), 75-85; Definition 1.3, Theorem 1.4 and Theorem 3.1 of the preprint"
     relationship: background
     note: >-
       The second part of the proof is a special case of Theorem 3.1; the proof given here is a different
@@ -132,7 +132,7 @@ sources:
     year: "2025"
     type: paper
     id: "https://arxiv.org/abs/2209.00091"
-    location: "Section 5.2 of version 2 of the preprint"
+    location: "J. Éc. polytech. Math. 12 (2025), 23-69; Section 5.2 of version 2 of the preprint"
     relationship: background
     note: >-
       Invariant families of intervals, any two nested or disjoint, from an abelian normal subgroup;
@@ -251,7 +251,11 @@ review:
     Lean proof is based and found no error in its final form; no single one of them read all sections in
     that form. One of these four also read the complete Lean proof line by line before it first compiled and
     found no mathematical error. Another agent compared the statement with the TeX source of the
-    Kourovka Notebook and found that they match. No human expert has reviewed this work.
+    Kourovka Notebook and found that they match. On 16 December 2026 GitHub Actions built commit
+    7d871e77f80b73f2616152b79b6678aa11a6e820 without errors (run 49905814725); Lean's kernel then
+    accepted the proofs of all four modules besides the Challenge once more, without checking Mathlib
+    again. The build was made when the package had a branch of its own. It has been moved into this
+    folder since, and no Lean file was changed. No human expert has reviewed this work.
 
 alignment:
   namespace: Kourovka1731
