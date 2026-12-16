@@ -27,7 +27,7 @@ The group fails all three usual tests:
 **The idea.** Picture a hotel with infinitely many rooms and lamps in all of them, and
 suppose that matrices could imitate the group. Call a matrix *quiet* if it hardly feels
 what is done outside room 0, and take a largest space of quiet matrices. Doing the same
-thing in all rooms at once is a *single* move of the group, and it hardly disturbs a quiet
+thing in all other rooms at once is a *single* move of the group, and it hardly disturbs a quiet
 matrix. So, once the matrix has been averaged a little for each room, the average room
 disturbs it almost not at all. Now hide a lamp switch in one more room. The average room
 does not disturb the switch either, and the products of the quiet matrices with the switch
@@ -41,7 +41,8 @@ rooms, and hide a switch in each of a hundred further rooms: what the rooms see 
 
 **NOT PEER REVIEWED.** Prepared with AI assistance. It was read by AI agents of the
 same project only: a referee that had no part in the work derived every step of both proofs again and found no gap,
-and a second reader redid every calculation as a student would. No human expert has
+and a second reader redid every calculation as a student would. That was version 11; the changes
+of wording since then were read by other agents of the project. No human expert has
 checked it. Here are the [reports](notes/short-proof/referee-report.md).
 
 **In Lean.** The theorem is proved in Lean 4 with Mathlib for this group, with both proofs, along
