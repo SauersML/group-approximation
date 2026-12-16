@@ -23,7 +23,7 @@ there are `n >= 1` and a map `phi : N -> GL_n(K)` with
 
 **Credit.** Amplifying the rank metric by tensor powers is due to Arzhantseva and Paunescu, arXiv:1212.6780, Section 5, who get `1/4` over `C`. Stolz, arXiv:1309.7830, Theorem 3.13, gets `1/8` over every field. Mallahi-Karai and
 Mohammadi Yekta, *Optimal linear sofic approximations of countable groups*, Glasgow Math. J. 67 (2025), arXiv:2112.10111, get `1/2` and show that it is optimal, over fields of characteristic zero. They also show that torsion-free groups reach `1` in
-characteristic zero, which is not treated here. Their Remark 5.2 says that a part of their proof does not work in positive characteristic and that it would be interesting to see whether the method extends.
+characteristic zero, which is not treated here; for every field, and with the exact value `1 - 1/ord(g)` for each element, see `linear-sofic-approximations-regular-on-cyclic-subgroups`. Their Remark 5.2 says that a part of their proof does not work in positive characteristic and that it would be interesting to see whether the method extends.
 
 Part 3 is mostly theirs as well. In characteristic `2` it is contained in their Theorem C, which computes the best constant of some finite groups in characteristic `p`. The invariant subspace in the proof is their Proposition 6.2, and the averaging over
 `(Z/2)^k` is their Proposition 6.4, stated there over `C`.
