@@ -468,7 +468,7 @@ theorem exists_turn (x : (thetaAtlas S γ).Total) (y : V) (h : ‖S.om y x.pt.1�
     exact γ.gau_turn (hd 0) (hz 0) _
   refine ⟨x.val⁻¹ * γ.ofG (γ.g (base (depthPt (F 0))) y),
     ⟨fun s ↦ ⟨F₀ s, (k s)⁻¹ * (k 0 * x.val)⟩,
-      (thetaAtlas S γ).continuous_lift F₀.continuous H (k 0 * x.val)⟩, ?_, fun s ↦ rfl, ?_⟩
+      (thetaAtlas S γ).continuous_lift F₀.continuous H (k 0 * x.val)⟩, ?_, fun _ ↦ rfl, ?_⟩
   · refine GaugeAtlas.Total.ext e0 ?_
     change (k 0)⁻¹ * (k 0 * x.val) = x.val
     rw [inv_mul_cancel_left]

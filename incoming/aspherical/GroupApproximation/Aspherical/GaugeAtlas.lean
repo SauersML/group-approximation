@@ -214,7 +214,7 @@ theorem isOpenMap_proj : IsOpenMap A.proj := by
   refine isOpen_iff_mem_nhds.2 ?_
   rintro _ ⟨e, he, rfl⟩
   obtain ⟨i, hi⟩ := A.covers e.pt
-  exact (A.isOpen_iff.1 hS e he i hi).mono fun y hy ↦ ⟨_, hy, rfl⟩
+  exact (A.isOpen_iff.1 hS e he i hi).mono fun _ hy ↦ ⟨_, hy, rfl⟩
 
 /-- The points over `U i` with a fixed value of `k i x * g`. -/
 def sheet (i : ι) (c : G) : Set A.Total := {e | e.pt ∈ A.U i ∧ A.k i e.pt * e.val = c}
@@ -304,7 +304,7 @@ theorem loopsContract (h : A.transport.Faithful) : LoopsContract A.Total := by
     l.source.trans ((A.liftOf_zero (l.map hc.continuous).toContinuousMap e.val).trans
       (Total.ext (l.map hc.continuous).source rfl)).symm
   have h1 : (⇑l : I → A.Total) = ⇑(A.liftOf (l.map hc.continuous).toContinuousMap e.val) :=
-    hc.eq_of_comp_eq l.continuous (A.liftOf _ _).continuous (funext fun t ↦ rfl) 0 h0
+    hc.eq_of_comp_eq l.continuous (A.liftOf _ _).continuous (funext fun _ ↦ rfl) 0 h0
   have h2 : e = ⟨(l.map hc.continuous).toContinuousMap 1,
       (A.transport.ev (l.map hc.continuous).toContinuousMap)⁻¹ * e.val⟩ :=
     l.target.symm.trans ((congrFun h1 1).trans (A.liftOf_one _ _))

@@ -72,7 +72,7 @@ theorem commute_t {y z : V} (h : G.Adj y z) :
 theorem induct (S : Subgroup γ.Cgrp) (h₁ : ∀ a, γ.ofG a ∈ S) (h₂ : ∀ y, γ.t y ∈ S)
     (x : γ.Cgrp) : x ∈ S := by
   let ψ : γ.Cgrp →* S := γ.lift (γ.ofG.codRestrict S h₁) (fun y ↦ ⟨γ.t y, h₂ y⟩)
-    fun y z h ↦ Subtype.ext (γ.commute_t h).eq
+    fun _ _ h ↦ Subtype.ext (γ.commute_t h).eq
   have e : S.subtype.comp ψ = MonoidHom.id γ.Cgrp := by
     refine γ.hom_ext (fun a ↦ ?_) fun y ↦ ?_
     · exact congrArg S.subtype (γ.lift_ofG a)

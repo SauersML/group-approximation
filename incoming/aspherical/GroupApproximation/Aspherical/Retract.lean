@@ -93,7 +93,7 @@ end Retract
 theorem isAsph_of_subsingleton (X : Type) [TopologicalSpace X] [Subsingleton X] : IsAsph X := by
   intro E _ p hp _ i
   haveI : TotallyDisconnectedSpace (TopCat.of E) :=
-    ⟨fun t _ ht a ha b hb ↦ hp.constOn_of_comp (g := (id : E → E)) ht continuousOn_id
+    ⟨fun _ _ ht _ ha _ hb ↦ hp.constOn_of_comp (g := (id : E → E)) ht continuousOn_id
       (fun _ _ _ _ ↦ Subsingleton.elim _ _) ha hb⟩
   exact AlgebraicTopology.isZero_singularHomologyFunctor_of_totallyDisconnectedSpace
     (ModuleCat.{0} ℤ) (i + 1) (ModuleCat.of ℤ ℤ) (TopCat.of E) (by omega)
