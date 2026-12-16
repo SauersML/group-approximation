@@ -54,7 +54,7 @@ exists, and
 **What stays open.**
 
 1. Compute the rate of one group that is not sofic. We know no value.
-2. Is there a finitely generated group whose rate is equal to its growth rate and positive, as for the two networks in Theorem 3? For such a group finite worlds would be as bad as they can be.
+2. Is there a finitely generated group whose rate is equal to its growth rate and positive, as for the two networks in Theorem 3? For such a group finite worlds would be as bad as they can be. *No hyperbolic group is like this:* [`non-sofic-groups-expand-over-sofic-stabilizers`](non-sofic-groups-expand-over-sofic-stabilizers.md).
 3. Is there a rate for matrices? A point is right or wrong, but a vector can be a little of both.
 
 Proof in `finite-worlds-fool-nearly-all-or-exponentially-few-proof`.

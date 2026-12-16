@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 500" font-family="Helvetica, Arial, sans-serif">
+<title>Floors over a piece</title>
+<rect width="1100" height="500" fill="#ffffff"/>
+<defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f6fb5"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f8f5f"/></marker>
+</defs>
+<text x="290.0" y="32.0" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">Floors over a piece</text>
+<rect x="33.0" y="72.0" width="34.0" height="200.0" fill="#f3f4f6" stroke="#57606a" stroke-width="1.4" rx="14"/>
+<circle cx="50.0" cy="92.0" r="4" fill="#9aa3ad" stroke="none"/>
+<circle cx="50.0" cy="132.0" r="4" fill="#9aa3ad" stroke="none"/>
+<circle cx="50.0" cy="172.0" r="4" fill="#9aa3ad" stroke="none"/>
+<circle cx="50.0" cy="212.0" r="4" fill="#9aa3ad" stroke="none"/>
+<circle cx="50.0" cy="252.0" r="4" fill="#9aa3ad" stroke="none"/>
+<circle cx="50.0" cy="318.0" r="7" fill="#9aa3ad" stroke="none"/>
+<line x1="59.0" y1="318.0" x2="100.0" y2="318.0" stroke="#57606a" stroke-width="1.6"/>
+<rect x="93.0" y="72.0" width="34.0" height="200.0" fill="#f3f4f6" stroke="#57606a" stroke-width="1.4" rx="14"/>
+<circle cx="110.0" cy="92.0" r="4" fill="#9aa3ad" stroke="none"/>
+<circle cx="110.0" cy="132.0" r="4" fill="#9aa3ad" stroke="none"/>
+<circle cx="110.0" cy="172.0" r="4" fill="#9aa3ad" stroke="none"/>
+<circle cx="110.0" cy="212.0" r="4" fill="#9aa3ad" stroke="none"/>
+<circle cx="110.0" cy="252.0" r="4" fill="#9aa3ad" stroke="none"/>
+<circle cx="110.0" cy="318.0" r="7" fill="#9aa3ad" stroke="none"/>
+<line x1="119.0" y1="318.0" x2="160.0" y2="318.0" stroke="#57606a" stroke-width="1.6"/>
+<rect x="153.0" y="72.0" width="34.0" height="200.0" fill="#dce9f5" stroke="#1f6fb5" stroke-width="1.4" rx="14"/>
+<circle cx="170.0" cy="92.0" r="4" fill="#1f2328" stroke="none"/>
+<circle cx="170.0" cy="132.0" r="4" fill="#1f2328" stroke="none"/>
+<circle cx="170.0" cy="172.0" r="4" fill="#1f2328" stroke="none"/>
+<circle cx="170.0" cy="212.0" r="4" fill="#1f2328" stroke="none"/>
+<circle cx="170.0" cy="252.0" r="4" fill="#1f2328" stroke="none"/>
+<circle cx="170.0" cy="318.0" r="7" fill="#1f6fb5" stroke="none"/>
+<line x1="179.0" y1="318.0" x2="220.0" y2="318.0" stroke="#57606a" stroke-width="1.6"/>
+<rect x="213.0" y="72.0" width="34.0" height="200.0" fill="#dce9f5" stroke="#1f6fb5" stroke-width="1.4" rx="14"/>
+<circle cx="230.0" cy="92.0" r="4" fill="#1f2328" stroke="none"/>
+<circle cx="230.0" cy="132.0" r="4" fill="#1f2328" stroke="none"/>
+<circle cx="230.0" cy="172.0" r="4" fill="#1f2328" stroke="none"/>
+<circle cx="230.0" cy="212.0" r="4" fill="#1f2328" stroke="none"/>
+<circle cx="230.0" cy="252.0" r="4" fill="#1f2328" stroke="none"/>
+<circle cx="230.0" cy="318.0" r="7" fill="#1f6fb5" stroke="none"/>
+<line x1="239.0" y1="318.0" x2="280.0" y2="318.0" stroke="#57606a" stroke-width="1.6"/>
+<rect x="273.0" y="72.0" width="34.0" height="200.0" fill="#dce9f5" stroke="#1f6fb5" stroke-width="1.4" rx="14"/>
+<circle cx="290.0" cy="92.0" r="4" fill="#1f2328" stroke="none"/>
+<circle cx="290.0" cy="132.0" r="4" fill="#1f2328" stroke="none"/>
+<circle cx="290.0" cy="172.0" r="4" fill="#1f2328" stroke="none"/>
+<circle cx="290.0" cy="212.0" r="4" fill="#1f2328" stroke="none"/>
+<circle cx="290.0" cy="252.0" r="4" fill="#1f2328" stroke="none"/>
+<circle cx="290.0" cy="318.0" r="7" fill="#1f6fb5" stroke="none"/>
+<line x1="299.0" y1="318.0" x2="340.0" y2="318.0" stroke="#57606a" stroke-width="1.6"/>
+<rect x="333.0" y="72.0" width="34.0" height="200.0" fill="#dce9f5" stroke="#1f6fb5" stroke-width="1.4" rx="14"/>
+<circle cx="350.0" cy="92.0" r="4" fill="#1f2328" stroke="none"/>
+<circle cx="350.0" cy="132.0" r="4" fill="#1f2328" stroke="none"/>
+<circle cx="350.0" cy="172.0" r="4" fill="#1f2328" stroke="none"/>
+<circle cx="350.0" cy="212.0" r="4" fill="#1f2328" stroke="none"/>
+<circle cx="350.0" cy="252.0" r="4" fill="#1f2328" stroke="none"/>
+<circle cx="350.0" cy="318.0" r="7" fill="#1f6fb5" stroke="none"/>
+<line x1="359.0" y1="318.0" x2="400.0" y2="318.0" stroke="#57606a" stroke-width="1.6"/>
+<rect x="393.0" y="72.0" width="34.0" height="200.0" fill="#dce9f5" stroke="#1f6fb5" stroke-width="1.4" rx="14"/>
+<circle cx="410.0" cy="92.0" r="4" fill="#1f2328" stroke="none"/>
+<circle cx="410.0" cy="132.0" r="4" fill="#1f2328" stroke="none"/>
+<circle cx="410.0" cy="172.0" r="4" fill="#1f2328" stroke="none"/>
+<circle cx="410.0" cy="212.0" r="4" fill="#1f2328" stroke="none"/>
+<circle cx="410.0" cy="252.0" r="4" fill="#1f2328" stroke="none"/>
+<circle cx="410.0" cy="318.0" r="7" fill="#1f6fb5" stroke="none"/>
+<line x1="419.0" y1="318.0" x2="460.0" y2="318.0" stroke="#57606a" stroke-width="1.6"/>
+<rect x="453.0" y="72.0" width="34.0" height="200.0" fill="#f3f4f6" stroke="#57606a" stroke-width="1.4" rx="14"/>
+<circle cx="470.0" cy="92.0" r="4" fill="#9aa3ad" stroke="none"/>
+<circle cx="470.0" cy="132.0" r="4" fill="#9aa3ad" stroke="none"/>
+<circle cx="470.0" cy="172.0" r="4" fill="#9aa3ad" stroke="none"/>
+<circle cx="470.0" cy="212.0" r="4" fill="#9aa3ad" stroke="none"/>
+<circle cx="470.0" cy="252.0" r="4" fill="#9aa3ad" stroke="none"/>
+<circle cx="470.0" cy="318.0" r="7" fill="#9aa3ad" stroke="none"/>
+<line x1="479.0" y1="318.0" x2="520.0" y2="318.0" stroke="#57606a" stroke-width="1.6"/>
+<rect x="513.0" y="72.0" width="34.0" height="200.0" fill="#f3f4f6" stroke="#57606a" stroke-width="1.4" rx="14"/>
+<circle cx="530.0" cy="92.0" r="4" fill="#9aa3ad" stroke="none"/>
+<circle cx="530.0" cy="132.0" r="4" fill="#9aa3ad" stroke="none"/>
+<circle cx="530.0" cy="172.0" r="4" fill="#9aa3ad" stroke="none"/>
+<circle cx="530.0" cy="212.0" r="4" fill="#9aa3ad" stroke="none"/>
+<circle cx="530.0" cy="252.0" r="4" fill="#9aa3ad" stroke="none"/>
+<circle cx="530.0" cy="318.0" r="7" fill="#9aa3ad" stroke="none"/>
+<line x1="293.6" y1="136.8" x2="345.8" y2="206.4" stroke="#c2410c" stroke-width="2.4" marker-end="url(#o)"/>
+<line x1="352.7" y1="206.6" x2="406.9" y2="98.3" stroke="#c2410c" stroke-width="2.4" marker-end="url(#o)"/>
+<circle cx="290.0" cy="132.0" r="6" fill="#c2410c" stroke="none"/>
+<path d="M539 330C550 372 30 372 41 330" fill="none" stroke="#57606a" stroke-width="1.4" stroke-dasharray="5 5"/>
+<text x="290.0" y="380.0" font-size="13" fill="#57606a" text-anchor="middle">closed at the edge in any way</text>
+<text x="290.0" y="408.0" font-size="15" fill="#1f2328" text-anchor="middle">Below: a piece P of the cosets G/H. Blue: the inner part Q.</text>
+<text x="290.0" y="430.0" font-size="15" fill="#1f2328" text-anchor="middle">Over each point: the same finite world for H.</text>
+<text x="290.0" y="452.0" font-size="15" fill="#1f2328" text-anchor="middle">A move goes along P and shuffles the floor.</text>
+<text x="290.0" y="474.0" font-size="15" fill="#1f2328" text-anchor="middle">Whoever starts over Q does not meet the edge in 2 steps.</text>
+<text x="830.0" y="32.0" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">A hyperbolic group that is not sofic</text>
+<text x="830.0" y="54.0" font-size="13" fill="#57606a" text-anchor="middle">(a sketch: the order is proved, the slopes are not computed)</text>
+<line x1="640.0" y1="84.0" x2="640.0" y2="344.0" stroke="#57606a" stroke-width="1.2"/>
+<line x1="640.0" y1="344.0" x2="1010.0" y2="344.0" stroke="#57606a" stroke-width="1.2"/>
+<text x="630.0" y="89.0" font-size="13" fill="#57606a" text-anchor="end">1</text>
+<text x="825.0" y="368.0" font-size="14" fill="#57606a" text-anchor="middle">radius r</text>
+<text x="606" y="214" font-size="13" fill="#57606a" text-anchor="middle" transform="rotate(-90 606 214)">best share, logarithmic</text>
+<line x1="640.0" y1="84.0" x2="840.0" y2="344.0" stroke="#c2410c" stroke-width="3"/>
+<line x1="640.0" y1="84.0" x2="970.0" y2="344.0" stroke="#1f6fb5" stroke-width="3"/>
+<line x1="640.0" y1="84.0" x2="1010.0" y2="204.0" stroke="#3f8f5f" stroke-width="3" stroke-dasharray="9 6"/>
+<text x="732.0" y="284.0" font-size="14" fill="#c2410c" text-anchor="end" font-weight="bold">pieces of G</text>
+<text x="908.0" y="269.0" font-size="14" fill="#1f6fb5" text-anchor="start" font-weight="bold">floors over</text>
+<text x="908.0" y="287.0" font-size="14" fill="#1f6fb5" text-anchor="start" font-weight="bold">a piece of G/N</text>
+<text x="1002.0" y="150.0" font-size="14" fill="#3f8f5f" text-anchor="end" font-weight="bold">the best worlds</text>
+<text x="830.0" y="408.0" font-size="15" fill="#1f2328" text-anchor="middle">Pieces of G are exponentially worse than floors over</text>
+<text x="830.0" y="430.0" font-size="15" fill="#1f2328" text-anchor="middle">a quotient G/N, where N is a free normal subgroup.</text>
+<text x="830.0" y="452.0" font-size="15" fill="#1f2328" text-anchor="middle">How far the best worlds lie above the blue line,</text>
+<text x="830.0" y="474.0" font-size="15" fill="#1f2328" text-anchor="middle">or whether they lie on it for a good N, is not known.</text>
+</svg>
