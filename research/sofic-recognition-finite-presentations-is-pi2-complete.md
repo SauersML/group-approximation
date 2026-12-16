@@ -92,3 +92,11 @@ missing is the finite-output compiler
     diagonal matrix in rank four.
   - *Residue.*  Only the rank-three pairs remain, together with rank four for `q ∈ {2, 3, 5}`.  The test case is
     [[rank-three-finite-twisted-kazhdan-cone-is-sofic]].
+- **ga-recognize, 2026-12-15: literature check only.**  No argument was tried.  Not continued.  The note as written:
+  2026-12-15, literature check, exact arithmetical level of soficity / hyperlinearity for finite
+  presentations: no solution and no negative answer found. Looked in: the graph, arXiv and open web (newest
+  first), openai/math CONTENTS.md (full text search), front page of Tao's blog, search hits from
+  hexagonmath, Palomar and aixiv. Nearest: arXiv:2604.15843 Prop. 12.4 (sofic locus in NSub(F_infinity) is
+  Pi-0-1-complete, topological coding, not finite presentations); arXiv:1903.05143 Thm 3 (Markov properties
+  Pi-0-2-hard for recursive presentations, already credited); arXiv:2111.01179v6 Conj. 8.18 and
+  arXiv:2111.01190 Problem 62 (open questions nearby).
