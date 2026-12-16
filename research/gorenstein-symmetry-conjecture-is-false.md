@@ -23,4 +23,4 @@ The *Gorenstein symmetry conjecture* says that for an Artin algebra one of the t
 - M. Auslander and I. Reiten raised the question in 1991. It is Conjecture (13) in the list of homological conjectures in the book of Auslander, Reiten and Smalø (1995).
 - If both dimensions are finite, they are equal (A. Zaks 1969). If the square of the radical is zero, the conjecture holds (Zaks 1969).
 - The finitistic dimension conjecture implies the Gorenstein symmetry conjecture. Finite-dimensional algebras with infinite little finitistic dimension were found by OpenAI (preprint, 23 September 2026) over the complex numbers and by Q. Tang (<https://hexagonmath.org/abs/2610.00140v5>) over arbitrary fields.
-- S. Shaul (2026) has a noetherian ring, not an Artin algebra, with the two dimensions 1 and infinity.
+- L. Shaul (2026) has a noetherian ring, not an Artin algebra, with the two dimensions 1 and infinity: `noetherian-ring-gorenstein-on-one-side-only`.
