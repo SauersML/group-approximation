@@ -76,7 +76,9 @@ sources:
     id: https://arxiv.org/abs/1111.0512
     location: "Section 8, Problem 3"
     relationship: background
-    note: Asks the same question again. Not used in the proof.
+    note: >-
+      "Does there exist a finitely generated cancellative semigroup S of subexponential growth such
+      that the group G = S^(-1)S of left quotients has exponential growth?" Not used in the proof.
 
   - title: On the reduction of Gap Conjecture to certain classes of groups and around
     authors: [Rostislav Grigorchuk]
@@ -85,7 +87,11 @@ sources:
     id: https://arxiv.org/abs/2611.16279
     location: "arXiv version 1 (12 November 2026), Problem 5(b)"
     relationship: background
-    note: Asks the same question again. Not used in the proof.
+    note: >-
+      "Is there a cancellative semigroup S of subexponential growth such that the group of quotients
+      G=S^(-1)S has the exponentail growth?" (The word "exponentail" is printed so.) Part (a) of the
+      problem asks whether the group of quotients can have growth strictly larger than the growth of
+      S; an answer yes to (b) is also an answer yes to (a). Not used in the proof.
 
 related_formalizations: []
 

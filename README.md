@@ -17,9 +17,20 @@ arXiv:1401.0300v52 (14 December 2026), Problem 10.12, posed by R. I. Grigorchuk 
 > Does there exist a finitely generated semigroup S with cancellation having non-exponential growth and such
 > that its group of left quotients G = S⁻¹S (which exists) is a group of exponential growth?
 
-In that edition the problem stands without a solution. Grigorchuk asks it again in *Milnor's problem on the
-growth of groups and its consequences*, arXiv:1111.0512, Section 8, Problem 3, and in *On the reduction of Gap
-Conjecture to certain classes of groups and around*, arXiv:2611.16279v1 (12 November 2026), Problem 5(b).
+In that edition the problem stands without a solution. Grigorchuk asks it again twice. In *Milnor's problem on the
+growth of groups and its consequences*, arXiv:1111.0512 (2011), Section 8, Problem 3:
+
+> Does there exist a finitely generated cancellative semigroup S of subexponential growth such that the group
+> G = S⁻¹S of left quotients has exponential growth?
+
+And in *On the reduction of Gap Conjecture to certain classes of groups and around*, arXiv:2611.16279v1
+(12 November 2026), Problem 5(b):
+
+> Is there a cancellative semigroup S of subexponential growth such that the group of quotients G=S⁻¹S has the
+> exponentail growth?
+
+("exponentail" is printed so.) Part (a) of the same problem asks whether the group of quotients can have growth
+strictly larger than the growth of S. An answer yes to (b) is also an answer yes to (a).
 
 **What this does not answer.** The Notebook adds: "An affirmative answer would give a positive solution to
 Problem 12 in" S. Wagon, *The Banach–Tarski Paradox*. According to T. Ceccherini-Silberstein, R. Grigorchuk and
