@@ -62,6 +62,19 @@ commit d822c285e, [run 49746315848](https://github.com/SauersML/group-approximat
 New in the paper are its group and the two proofs. The [overview](notes/ga-overview.md) says who
 found which groups before, and explains what else is known.
 
+## For beginners
+
+Seven puzzles that a finite world cannot solve and an infinite one can, from the full hotel to the main theorem:
+[Things only infinity can do](notes/things-only-infinity-can-do.md). Nothing in it is claimed to be new. It was checked by AI agents only, by no human expert.
+If you know linear algebra and what a group is, there is [a reading order from zero](notes/learn-from-zero.md), with proofs.
+
+One result needs no knowledge at all. The infinite chessboard is covered with dominoes. One free square that comes in from infinity
+and passes once [can turn this floor into every other floor of the plane](research/op-one-free-square-makes-every-domino-floor.md),
+and it [never has to touch a square more than 32 times](research/op-one-hole-need-disturb-no-cell-often.md).
+([Page with pictures](notes/domino/README.md). One AI reader for each proof, no human expert. We found no earlier statement.)
+
+![Long before: the old floor inside a dashed square, with plain columns of dominoes far away. In the middle of the journey: nothing but columns, and the free square. Long after: the new floor inside the dashed square](notes/domino/journey.svg)
+
 ## Newest results
 
 Written proofs of December 2026, newest first. Each was read by at least one AI agent of the
@@ -69,16 +82,16 @@ project who had not written it, and by no human expert. For each we searched for
 but the searches were limited; the linked pages say what was searched. The
 [overview](notes/ga-overview.md#new-theorems) explains them in plain words, with a list of [ten results to start with](notes/ga-overview.md#ten-to-start-with).
 
+- **Groups and their products:** some finitely generated group G is [bilipschitz equivalent to G × Z](research/fg-group-bilipschitz-to-its-product-with-integers.md) (Bridson, second part of Question 11.6 in Bestvina's list). Some nontrivial finitely presented group is [isomorphic to its direct square](research/fp-group-isomorphic-to-its-direct-square.md) (World of Groups, Problem FP2; Kourovka Notebook 21.47).
+- **Free groups and orders** (questions of Navas, 2007, and of Deroin, Navas and Rivas): the space of left orders of a free group of rank at least two [has infinite Hausdorff dimension](research/free-group-orders-infinite-hausdorff-dimension.md). Some finitely generated proper subsemigroup P of a free group F satisfies [P P⁻¹ P = F](research/free-group-p-pinverse-p-fg-semigroup.md); they had conjectured the opposite. And a finitely generated left-orderable group in which all left orders are Conradian [need not be residually almost nilpotent](research/left-orderable-subexponential-growth-containing-q.md).
+- **Groups that look negatively curved** (a question printed by Belegradek in 2013): a countable group in the class of Monod and Shalom (second bounded cohomology not zero, with coefficients in the regular representation) [need not be acylindrically hyperbolic](research/monod-shalom-group-without-loxodromics.md). Our examples are not finitely generated. And in the space of marked groups the acylindrically hyperbolic groups, and also the relatively hyperbolic ones, [are Borel sets](research/acylindrically-hyperbolic-groups-are-f-sigma.md), namely countable unions of closed sets (Osin, Question 7.7).
+- **Quantum groups** (a question printed by Banica, Bichon and Collins in 2006): a twist of the symmetric group S_n [need not be a quantum permutation group](research/twisted-symmetric-groups-not-quantum-permutation.md). For one twist it is so exactly for n up to 6, and from n = 7 on the twist of the alternating group has no nontrivial action on any finite set.
 - **Locally compact groups** (Bowen and Burton, Problems 18 and 19, and Problem 2 if matrices over the p-adic numbers count as linear): a unimodular group of 5 by 5 matrices with one p-adic entry [is not sofic](research/irrational-clock-groups-are-not-sofic.md), although all its discrete subgroups are residually finite, and [two conjectures](research/bowen-burton-section-and-poisson-conjectures-fail.md) on reading soficity from one action, or from a Poisson process, are false.
-- **Complexes of groups** (Haglund, Problem 20 in the list of Farb, Hruska and Thomas): some two-dimensional CAT(0) group is [not virtually the group of a nonpositively curved simple complex of finite groups](research/cat0-group-that-is-never-a-simple-complex-of-groups.md).
+- **Complexes of groups** (Haglund, last question of Problem 20 in the list of Farb, Hruska and Thomas): some two-dimensional CAT(0) group is [not virtually the group of a nonpositively curved simple complex of finite groups](research/cat0-group-that-is-never-a-simple-complex-of-groups.md).
 - **Random walks** (a question printed by Dor-On in 2021): the chances to be at two given places after n steps [need not have a limiting ratio](research/strong-ratio-limit-property-can-fail.md), even for a symmetric walk with finitely many kinds of step that may also rest. Dividing by a nonamenable normal subgroup [can keep the speed, or the Cheeger constant](research/speed-and-cheeger-can-ignore-a-free-kernel.md), against two conjectures of Kassabov and Pak.
 - **Computable actions** (Barbieri and Poirier, Question 5.2): for every infinite finitely generated group with decidable word problem, some inverse limit of effective subshifts is [not a factor of any effective dynamical system](research/limits-of-computable-actions-need-not-be-covered.md).
 - **Networks** (Abért, *Some questions*, 2010, Question 36): two sequences of finite networks with the same local limit [need not have spanning trees with the same limits](research/alike-networks-only-one-has-a-comb-tree.md).
 - **Infinite surfaces** (Chandran, Patel and Vlamis, Questions 2.4 and, for finite groups, 2.8): every finite group is [a quotient of the mapping class group](research/loch-ness-monster-group-maps-onto-every-finite-group.md) of the surface with infinite genus, one end and no boundary. The abelianization of this group [has elements of order 2](research/loch-ness-monster-abelianization-has-torsion.md).
-- **Free groups and orders** (two questions of Deroin, Navas and Rivas): some finitely generated proper subsemigroup P of a free group F satisfies [P P⁻¹ P = F](research/free-group-p-pinverse-p-fg-semigroup.md); they had conjectured the opposite. And a finitely generated left-orderable group in which all left orders are Conradian [need not be residually almost nilpotent](research/left-orderable-subexponential-growth-containing-q.md).
-- **A group that is two copies of itself:** some nontrivial finitely presented group is [isomorphic to its direct square](research/fp-group-isomorphic-to-its-direct-square.md) (World of Groups, Problem FP2; Kourovka Notebook 21.47).
-- **Closed manifolds** (two questions of Belegradek): in each dimension from 4 up, the group of loops of some closed aspherical manifold [acts trivially on every Hadamard manifold](research/closed-aspherical-n-manifold-generated-by-copies.md), and some [bound nothing](research/aspherical-manifold-bounding-no-hadamard-quotient.md) whose inside has a complete metric of nonpositive curvature. For every finitely presented group there is a closed aspherical 4-manifold (its universal covering is contractible) whose group maps onto it and has [the same finite quotients and the same finite-dimensional linear representations](research/fp-groups-as-aspherical-manifold-groups-mod-copies.md). So no algorithm decides whether such a manifold has a connected finite covering other than itself. This uses a theorem of Bridson and Wilton; with hyperbolic groups in place of manifolds, the construction is due to Belegradek and Osin (2008).
-- **Contracting groups** (Kourovka Notebook 16.73(b), Nekrashevych) [need not be amenable](research/contracting-group-that-is-not-amenable.md). For the groups of rational functions the question stays open in general.
 
 ## Brin–Thompson groups and finite models
 
