@@ -33,9 +33,10 @@ No generation, simplicity, compactness or minimality hypothesis is used.
 the cost of free actions carries no information on whether `2V`, or any other group of this kind, is sofic. Nothing is
 said here about non-free actions or about combinatorial cost.
 
-**Scope.** This settles fixed price for one class. It gives no comparison between two actions of a group outside the
-class, so it does not advance `fpbs-fixed-price-universal` in general. A preprint, OpenAI, *A group without fixed price*
-(5 October 2026), Theorem 1.1, claims that the general statement is false; its proof was not checked here.
+**Scope.** This settles fixed price for one class. The general statement `fpbs-fixed-price-universal` is false, by OpenAI,
+*A group without fixed price* (5 October 2026, unrefereed preprint, no formal proof), Theorem 1.1. Two AI agents here read its
+whole proof and found no gap (`fpbs-rank-100-amalgam-has-no-fixed-price`). So a theorem for a class, like this one, cannot be
+replaced by a general one.
 
 **Earlier work (checked 2026-12-15).** Part of this is not new. R. Slutsky, *A product-neighbourhood criterion for fixed
 price one*, <https://arxiv.org/abs/2607.20273> (preprint, 22 July 2026), Corollary 1.2, treats finitely generated groups with an
