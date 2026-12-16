@@ -10,7 +10,7 @@ Is there a left-orderable group that is not sofic?
 
 **Yes.** `left-orderable-group-that-is-not-hyperlinear` gives a countable left-orderable group that is not even
 hyperlinear, through `left-orderable-non-sofic-via-perfect-copies` (16 December 2026;
-read by three fresh AI agents of the project, no human expert so far).  It uses no
+the first version read by three fresh AI agents of the project, the present shorter one by two of them, no human expert so far).  It uses no
 property (T).  The same question for bi-orderable and for locally indicable groups
 stays open.  The rest of this page is the earlier record.
 

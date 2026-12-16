@@ -12,8 +12,7 @@ sofic.
 
 **Status (16 December 2026).**  True: `left-orderable-group-that-is-not-hyperlinear`
 gives a left-orderable group that is not hyperlinear, and left-orderable groups have
-unique products (route `unique-product-non-sofic-from-left-orderable`).  Read by three
-fresh AI agents of the project, no human expert so far.  What follows is the earlier record.
+unique products (route `unique-product-non-sofic-from-left-orderable`).  The first version read by three fresh AI agents of the project, the present shorter one by two of them, no human expert so far.  What follows is the earlier record.
 
 **Why it matters.**  A group `W` with unique products satisfies, over every
 field `K`, Kaplansky's unit and zero-divisor conjectures.  So `K[W]` is a

@@ -60,18 +60,16 @@ base-2 logarithm of the slope at `0` from the right, a homomorphism. Let `z in Q
 
 ## 2. The group G
 
-Let `B = ((A x A) x| <sigma>) x <c>`, with `sigma` and `c` of infinite order, and `sigma (a,a') sigma^-1 = (a',a)`. We write `A` for the first factor and
-`a_o = sigma^-1 a sigma` for the element `a` of the second factor `A_o`. `sigma^2` and `c` are central in `B`. For `k in N` let `P_k = (+)_(j != k) A_j`, so `P = A_k x P_k`.
+Let `B = A x A_o x <c>`, where `A_o` is a second copy of `A`, written `a -> a_o`, and `c` has infinite order. For `k in N` let `P_k = (+)_(j != k) A_j <= A`, so `P = A_k x P_k`.
 
-`G` is the multiple HNN extension of `B` with stable letters `p_k` (`k in N`) and `x`, and the relations
+`G` is the multiple HNN extension of `B` with stable letters `sigma`, `x` and `p_k` (`k in N`), all of which commute with `c`, and the relations
 
-- `p_k a_o p_k^-1 = a_k` (`a in A`), and `p_k` commutes with `P_k`, `sigma^2`, `c`. (An isomorphism
-  `A_o x P_k x <sigma^2> x <c>  ->  A_k x P_k x <sigma^2> x <c>`.)
-- `x v_o x^-1 = c^(-chi(v)) v_o` (`v in V`), and `x` commutes with `A`, `sigma^2`, `c`. (An automorphism of `A x V_o x <sigma^2> x <c>`.)
+- `sigma^-1 a sigma = a_o` and `sigma^-1 a_o sigma = a` (`a in A`). (An automorphism of `B`.)
+- `p_k a_o p_k^-1 = a_k` (`a in A`), and `p_k` commutes with `P_k`. (An isomorphism `A_o x P_k x <c>  ->  A_k x P_k x <c>`.)
+- `x v_o x^-1 = c^(-chi(v)) v_o` (`v in V`), and `x` commutes with `A`. (An automorphism of `A x V_o x <c>`.)
 
-`G` is countable, and `B` embeds in it. *The hypotheses of the criterion hold:* (H1) and (H2) are clear, with `z_o x = c x z_o` since `chi(z) = 1`; (H3) `A_k <= A` by Lemma 1,
-and `p_j` commutes with `A_k <= P_j` for `j != k`; (H4) with `a_oo` from Lemma 1 (and `a_k = p_k a_o p_k^-1` is the `a_k` of Lemma 1, by the first relation), `a_oo a_k^-1 = a_(N - {k})` commutes with `A_k`. And `c != 1`. So **`G` is not
-hyperlinear.** It remains to order `G`.
+`G` is countable, and `B` embeds in it, so `c` has infinite order. *The hypotheses of the criterion hold:* (H1) `c` is central, and `sigma^2` commutes with `A`. (H2) `A` commutes with `A_o` and `x`, and `z_o x = c x z_o` since `chi(z) = 1`. (H3) `A_k <= A` by Lemma 1,
+and `p_j` commutes with `A_k <= P_j` for `j != k`; here `a_k = p_k a_o p_k^-1` is the `a_k` of Lemma 1, by the second relation. (H4) With `a_oo` from Lemma 1, `a_oo a_k^-1 = a_(N - {k})` commutes with `A_k`. So **`G` is not hyperlinear.** It remains to order `G`.
 
 **Relatively convex subgroups.** Call `H <= L` *rc* in `L` if the set `L/H` has a total order that is preserved by the left action of `L`.
 
@@ -89,20 +87,14 @@ its orientation, and each interior vertex counts `+1` if the edge of arrival is 
 different from `u,v,w`, all terms cancel except the three turns at `m`, which are the signs of `e_1<e_2`, `e_2<e_3`, `e_3<e_1` for three different edges; if, say, `v` lies on the path from `u` to `w`, all terms cancel except the turn at `v`. So
 if `f(u,v) >= 1` and `f(v,w) >= 1`, then `u != w`, and `f(u,w) >= 2 - 1 = 1`. This is an `L`-invariant total order on the vertices, and `L_v` is a point stabilizer. QED
 
-**`G` is left-orderable.** Let `G'` be the kernel of the homomorphism `G -> Z` with `sigma -> 1` and `A, A_o, c, p_k, x -> 0` (it respects all relations). As `G/G' = Z`, it is enough to order `G'`. Let `G'`
-act on the Bass-Serre tree of the HNN extension. The stabilizers in `G` of the vertices are the `gBg^-1`, and the stabilizers of the edges at the vertex `B` are the conjugates in `B` of the subgroups
+**`G` is left-orderable.** Let `G` act on the Bass-Serre tree of the HNN extension. The stabilizers of the vertices are the conjugates of `B`, and the stabilizers of the edges at the vertex `B` are the conjugates in `B` of `B` itself (for `sigma`; it is rc in `B` in a trivial way) and of
 
-    A_o x P_k x <sigma^2> x <c>,     A_k x P_k x <sigma^2> x <c>,     A x V_o x <sigma^2> x <c>.
+    (1)  A_o x P_k x <c>,        (2)  P x <c>  (= A_k x P_k x <c>),        (3)  A x V_o x <c>.
 
-Intersecting with `G'` (which is normal in `G`) we get: the stabilizer of the vertex `B` in `G'` is `B' = A x A_o x <c>`, and those of the edges at this vertex are the conjugates by elements of `B` of
+It is enough that these are rc in `B`: conjugation by an element of `B` is an automorphism of `B`, and all other vertices are translates of this one.
 
-    (1)  A_o x P_k x <c>,        (2)  P x <c>,        (3)  A x V_o x <c>.
+- (2): `P` is normal in `A`, and `B/(P x <c>) = (A/P) x A_o` is left-orderable (Lemma 2).
+- (1): `P_k` is normal in `P` with `P/P_k = A_k` left-orderable, and `P` is rc in `A`, so `P_k` is rc in `A` by (R2). And `B/(A_o x P_k x <c>) = A/P_k` as a set on which `B` acts through `A`.
+- (3): `B/(A x V_o x <c>) = A/V = Q/Q_0`, on which `B` acts through its second factor, where `Q_0` is the stabilizer of `0 in R`; so this is the orbit of `0` in the ordered set `R`.
 
-Conjugation by `b in B` is an automorphism of `B'`, so it is enough that (1), (2), (3) are rc in `B'`; the other vertices are translates of the vertex `B` by elements `g in G`, and conjugation by `g`
-carries everything along.
-
-- (2): `P` is normal in `A`, and `B'/(P x <c>) = (A/P) x A_o` is left-orderable (Lemma 2).
-- (1): `P_k` is normal in `P` with `P/P_k = A_k` left-orderable, and `P` is rc in `A`, so `P_k` is rc in `A` by (R2). And `B'/(A_o x P_k x <c>) = A/P_k` as a set on which `B'` acts through `A`.
-- (3): `B'/(A x V_o x <c>) = A/V = Q/Q_0`, on which `B'` acts through the second factor, where `Q_0` is the stabilizer of `0 in R`; so this is the orbit of `0` in the ordered set `R`.
-
-By Lemma 3, `B'` is rc in `G'`; and `B'` is left-orderable. So `G'` is left-orderable by (R1), and so is `G`. QED
+By Lemma 3, `B` is rc in `G`; and `B` is left-orderable. So `G` is left-orderable by (R1). QED
