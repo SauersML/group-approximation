@@ -16,7 +16,7 @@ Put `a(z) = log(2+|z|)` and `F(z) = exp(a(z)v)z`. Let `|w| <= |z|` and `c = a(z)
 
 `|d(F(z),F(w)) - D| <= |w^-1 exp(cv) w| <= C (1 + c) + C (1 + (c|w|)^(1/2)) <= C (1 + D^(1/2))`.
 
-So `F` is a quasi-isometric embedding. The maps `F_e(z) = exp(e a(z) v) z`, `0 <= e <= 1`, satisfy `d(F_e(z),z) <= C (1 + a(z) + (a(z)|z|)^(1/2))`, which is at most `|z|/2` for large `|z|`. So they form a proper homotopy from the identity to `F`, `F` has degree 1 and is onto.
+So `F` is a quasi-isometric embedding. It is onto: for `w` in `G` the function `e -> log(2 + |exp(-e v) w|) - e` is continuous, positive at 0, and tends to minus infinity, since `|exp(-e v) w| <= |w| + C(1+e)`. For a zero `e` put `z = exp(-e v) w`; then `a(z) = e` and `F(z) = w`.
 
 ## 2. The choice of v
 

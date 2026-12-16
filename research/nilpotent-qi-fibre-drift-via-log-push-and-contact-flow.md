@@ -23,7 +23,7 @@ Since `v` is in `n_(s-1)`, `[v,.]` has values in the centre `n_s` and vanishes o
 
 By symmetry this holds for all `z, w`. In particular `F` is a quasi-isometric embedding.
 
-*F is onto.* For `0 <= e <= 1` let `F_e(z) = exp(e a(z) v) z`. As above, `d(F_e(z),z) = |z^-1 exp(e a(z) v) z| <= C (1 + a(z) + (a(z) + a(z)|z|)^(1/s))`, which is at most `|z|/2` for large `|z|`. So this is a proper homotopy from the identity to `F`. Hence the continuous proper map `F` has degree 1 and is onto.
+*F is onto.* Let `w` be in `N`. The function `e -> log(2 + |exp(-e v) w|) - e` is continuous, positive at `e = 0`, and tends to minus infinity for `e -> infinity`, since `|exp(-e v) w| <= |w| + C(1+e)`. So it has a zero `e`. Put `z = exp(-e v) w`. Then `a(z) = e` and `F(z) = w`.
 
 *Cosets.* The projection `N -> N/N_s` is Lipschitz and maps each coset of `N_s` to a point. So a set at finite Hausdorff distance from a coset of `N_s` has bounded image in `N/N_s`. The class of `v` in `n_1/n_s` is central and not 0. So for `n` in `N_s` the image of `F(zn)` in `N/N_s` has distance `|exp(log(2+|zn|) v)|` from the image of `z`, measured in `N/N_s`, and this is unbounded by (0).
 
@@ -31,7 +31,7 @@ By symmetry this holds for all `z, w`. In particular `F` is a quasi-isometric em
 
 ## 2. The right push E
 
-`exp(V_2)` is central, so `E(w)^-1 E(z) = w^-1 z exp((|z|-|w|)u)`, and by (0) `|d(E(z),E(w)) - d(z,w)| <= C (1 + d(z,w)^(1/2))`. On the fibre `zN_2` the map is `zn -> zn exp(|zn|u)`. In the vector space `V_2` this is `n -> n + |zn|u`, and `|zn| = O(1 + |n|^(1/2))`, where `|n|` on the right is the norm in `V_2`. So it is proper and homotopic to the identity through proper maps, hence onto. So `E` is a quasi-isometry that maps each fibre onto itself.
+`exp(V_2)` is central, so `E(w)^-1 E(z) = w^-1 z exp((|z|-|w|)u)`, and by (0) `|d(E(z),E(w)) - d(z,w)| <= C (1 + d(z,w)^(1/2))`. `E` maps each fibre `zN_2` into itself. It is onto: for `w` in `N` the function `e -> |w exp(-eu)| - e` is not negative at `e = 0` and tends to minus infinity, since `|w exp(-eu)| <= |w| + C(1+e^(1/2))`. For a zero `e` put `z = w exp(-eu)`; then `|z| = e` and `E(z) = w`. So `E` is a quasi-isometry that maps each fibre onto itself.
 
 Suppose that `d(E(z),S_g L_b A(z))` is bounded. The first layers are `z_1` and `A_1 z_1 + b_1`, so `A_1` is the identity. Since `V_2 = [V_1,V_1]` is central, `A` is the identity on `V_2`. Hence for `n` in `N_2` we have `S_g L_b A(n) = b n exp(g(b_1))`, and
 
@@ -62,6 +62,22 @@ Let `P` be the flow at time 1. It is a biLipschitz homeomorphism. In coordinates
 *Every vertical line.* `x Xr = (4x^2(x^2+y^2) - xyt)/(4r^3) >= -r/8`, because `|xy| <= r^2/2` and `|t| <= r^2`. So `y' >= (7/8) r` everywhere. On the orbit of `(x_0,y_0,t)` during `[0,1]` we have `r >= e^(-C)|t|^(1/2)`. So the second coordinate of `P(x_0,y_0,t)` is at least `y_0 + c|t|^(1/2)` with a constant `c > 0`.
 
 The projection `(x,y,t) -> (x,y)` is Lipschitz and constant on vertical lines. So `P` maps each vertical line to a curve at infinite Hausdorff distance from every vertical line.
+
+## 3a. The vertical lines once more, without a flow
+
+This second proof gives only the bare statement: there is a biLipschitz homeomorphism that maps every vertical line to a curve at infinite Hausdorff distance from every vertical line. The image of each line comes back to the line again and again.
+
+We use the coordinates of Xie's paper: `(z,t)` with `z = x+iy` complex, `(z,t)(w,s) = (z+w, t+s+2 Im(z w*))`, where `*` is complex conjugation, `|(z,t)| = (|z|^4+t^2)^(1/4)` and `d(p,q) = |p^-1 q|`. This is a metric, comparable to every Carnot metric.
+
+*A shear.* With `T = (2xy-t)/4` the product is `(x,y,T)(x',y',T') = (x+x', y+y', T+T'+xy')`, and `d(p_1,p_2)` is comparable to the maximum of `|dx|`, `|dy|` and `|dT - x_1 dy|^(1/2)`, with `dx = x_2 - x_1` and so on. Let `g(x) = max(0, 1/2 - |x - 3/2|)`, `G(x)` the integral of `s g'(s)` from 0 to `x`, and `S(x,y,T) = (x, y+g(x), T+G(x))`. The third difference changes by the integral of `(s-x_1)g'(s)` from `x_1` to `x_2`, at most `dx^2/2`. So `S` is Lipschitz, and so is its inverse, which belongs to `-g`. `S` moves only points with `x > 1`.
+
+*The inversion.* For `p = (z,t)`, not 0, let `A(p) = |z|^2 - it` and `I(p) = (-z/A(p), -t/|A(p)|^2)`. Then `|A(p)| = |p|^2` and `A(I(p)) = 1/A(p)`, so `I` is an involution. For `q = (w,s)` we have `d(p,q)^2 = |A(p)* + A(q) - 2 z* w|`. Inserting `I(p)`, `I(q)` gives `A(p)* + A(q) - 2z* w` divided by `A(p)* A(q)`. So `d(I(p),I(q)) = d(p,q)/(|p||q|)`.
+
+*A bounded bend.* As `S` fixes 0 and is biLipschitz, `|S(p)|` is comparable to `|p|`. So `B = I S I`, `B(0) = 0`, is biLipschitz. It moves only points with `|p| < 1`. For `p = (3/2, 0)` we get `S(p) = (3/2 + i/2, -1)`. The horizontal parts of `I(p)` and `I(S(p))` are `-2/3` and `-(17-i)/29`. So `B` moves the point `(-2/3,0)` sideways. After a left translation we have a biLipschitz homeomorphism `J` that is the identity outside the ball of radius 2 around 0 and moves the point 0 sideways by some `e > 0`.
+
+*Copies at all scales.* Let `D_k(z,t) = (2^k z, 4^k t)`, `h_k = (0, 64 * 4^k)`, and let `P` be `h_k D_k J D_k^-1 h_k^-1` on the ball `B_k` of radius `2^(k+1)` around `h_k`, `k = 0, 1, 2, ...`, and the identity elsewhere. For `k > l` the distance of `h_k` and `h_l` is at least `(48 * 4^k)^(1/2) >= 6 * 2^k >= 2^(k+2) + 2^(l+2)`. So points `p` in `B_k` and `q` in `B_l` have distance at least `2^(k+1) + 2^(l+1)`. Each piece maps its ball onto itself, so `p` and `q` move by at most `2^(k+2)` and `2^(l+2)`, and `d(P(p),P(q)) <= 3 d(p,q)`. If `p` is in `B_k` and `q` in no ball, the piece for `k` fixes `q`, so its constant, which does not depend on `k`, serves for both. The same holds for the inverse. So `P` is biLipschitz.
+
+*All lines.* `D_k^-1 h_k^-1` maps the vertical line over `w` to the line over `2^-k w`. These lines tend to the centre, and `J` is continuous. So for large `k` some point of the line over `w` is moved sideways by at least `2^k e/2`. So the image of this line has an unbounded projection to the plane, and as at the end of Section 3 it is at infinite Hausdorff distance from every vertical line.
 
 ## 4. The upper bound, and the quaternionic Heisenberg groups
 
