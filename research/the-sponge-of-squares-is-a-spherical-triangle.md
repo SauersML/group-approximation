@@ -74,6 +74,7 @@ The reason is a second sponge made of points. A folding of `{6,4|4}` is the same
 | Statement | Source |
 |---|---|
 | The three sponges | Coxeter and Petrie, 1926; Coxeter, "Regular skew polyhedra in three and four dimensions" (1937) |
+| The endless sponge of squares folds: a program that changes it by three angles | Izidor Hafner, "Flexing Petrie's Honeycombs", Wolfram Demonstrations Project, November 2012, https://demonstrations.wolfram.com/FlexingPetriesHoneycombs/ (without a proof and without a count of the freedoms) |
 | A cube with six tunnels has three freedoms; so has the material that repeats it | Overvelde and others, Nature Communications 7, 10929 (2016) |
 | Other endless surfaces made of rigid tiles that move, among them some whose repetition survives every motion | Miranda, "Rigidity and Flexibility of Polyhedral Structures", thesis, UCLA 2025, Chapter 3; with two periods Gaifullin and Gaifullin (2014), Glazyrin and Pak (2022) |
 | Points in three circles at right angles to each other, all at distance `1` | Lenz, in work of Erdős on equal distances |
@@ -81,6 +82,6 @@ The reason is a second sponge made of points. A folding of `{6,4|4}` is the same
 | Tiles fit together if they fit around everything that can be filled | a standard argument with closed ways |
 | Theorem 0, part 2, and Theorems 1 to 5 | [[the-sponge-of-squares-is-a-spherical-triangle-proof]] |
 
-We found no earlier answer for the endless sponge without assuming repetition, for the triangle and its volumes, or for the two sponges of hexagons (six web searches on 2026-12-16, read as excerpts only, and Chapter 3 of the thesis named above; the work in the second line, too, we know only from excerpts).
+That the sponge of squares folds is known, and so are three parameters for it. What we did not find in earlier work: a proof that these are all open foldings, without assuming repetition; the triangle and the two volumes; and the answer for the two sponges of hexagons. We made six web searches on 2026-12-16 and read their results as excerpts only. We read Chapter 3 of the thesis named above. The work of Overvelde and others we know only from excerpts. Of Hafner's program we know the text and the controls, not the code.
 
 **What stays open.** Which other endless surfaces of regular tiles move, and is the space of positions again a known figure? What are all foldings of the sponge of squares in which holes may be shut?
