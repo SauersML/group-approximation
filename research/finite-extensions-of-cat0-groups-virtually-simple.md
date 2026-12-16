@@ -57,22 +57,24 @@ properly and cocompactly on the product of the plane and the 10-regular tree.
 the same question with a different group. That group acts on a two-dimensional complex and
 has no finite quotients, which `Γ` does not give: `Γ` has many finite quotients. But its proof
 needs the simple groups of Burger and Mozes and a gluing theorem. Theorem 2 needs neither.
-Its proof is one page long, and it is the proof that this project is writing in Lean.
+Its proof is one page long, and it is the one used in the Lean proof of this project.
 
-**An answer was close at hand for a long time.** Raghunathan (*Torsion in cocompact lattices in
-coverings of Spin(2,n)*, Math. Ann. 266 (1984), 403–419; corrigendum Math. Ann. 303 (1995),
-575–578) studies lattices in covering groups of `Spin(2,n)`. Toledo (*Projective varieties with
-non-residually finite fundamental group*, Publ. Math. IHÉS 77 (1993), page 104) quotes the main
-theorem so: any lattice in a certain covering group contains a fixed infinite cyclic subgroup
-`C` of its centre. For `n ≥ 3` the centre is virtually cyclic, so `C` has finite index in it.
-Take a cocompact lattice there whose image in the adjoint group is torsion-free, and divide it by
-`mC` with `m ≥ 2`. This is an extension as in Theorem 1. Here `X` is the symmetric space, and
-`F` is the part of the centre in the lattice, modulo `mC`. The subgroup `C/mC` of `F` lies in all
-subgroups of finite index. So Theorem 1 and Raghunathan's theorem, as Toledo quotes it, together
-answer the question. We read only Toledo's paper of 1993, not Raghunathan's paper and not the
-later corrigendum.
+**An answer was within reach since 1984.** Raghunathan, *Torsion in cocompact lattices in coverings
+of Spin(2,n)*, Math. Ann. 266 (1984), 403–419, proves this as the Main Theorem. Let `n` be odd (and
+`n ≥ 3`), let `G` be the universal covering of `Spin(2,n)`, and let `π_1 ≅ Z` be the kernel of
+`G → Spin(2,n)`. Then every lattice in `G` contains `8π_1`. The corrigendum, Math. Ann. 303 (1995),
+575–578, replaces the proof of one assertion and says that all stated results are correct.
 
-Groups with the property that Theorem 1 asks for are therefore in print: Toledo writes on page 105
+Take a cocompact lattice in `G` whose image in the adjoint group is torsion-free, and divide it by
+`8mπ_1` with `m ≥ 2`. The group `π_1` has finite index in the centre of `G`, so this is an extension as
+in Theorem 1. Here `X` is the symmetric space, and `F` is the part of the centre in the lattice,
+modulo `8mπ_1`. The subgroup `8π_1/8mπ_1` of `F` has order `m`. It lies in all subgroups of finite
+index, because their preimages in `G` are lattices too. So Theorem 1 and Raghunathan's theorem
+together answer the question. We read the introduction of the paper and the whole corrigendum, not
+the proof of the theorem.
+
+More groups with the property that Theorem 1 asks for are in print. Toledo (*Projective varieties with
+non-residually finite fundamental group*, Publ. Math. IHÉS 77 (1993)) writes on page 105
 that Nori, and independently Catanese and Kollár, used the same theorem to get fundamental groups
 of projective varieties in which the intersection of all subgroups of finite index is a finite
 cyclic group. The step from (c) to (a) is standard too; for central extensions see Stover and
