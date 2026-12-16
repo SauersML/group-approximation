@@ -16,7 +16,7 @@ B. Mallery and M. C. B. Zaremsky, *Houghton-like groups from "shift-similar" gro
 
 > Does there exist an infinite shift-similar group that is not strongly shift-similar?
 
-Just before it the authors write that they "do not know of an example where it is not" surjective.
+Just before Definition 3.17 the authors write that they "do not know of an example where it is not" surjective.
 
 **The answer** is yes.
 
@@ -53,14 +53,21 @@ c_m + k for all large m. How large m must be may depend on g and k.
 - An answer, with a countable group, was first committed to the repository
   [SauersML/group-approximation](https://github.com/SauersML/group-approximation) on 18 September 2026. The
   simpler group used here was found on 15 December 2026.
-- Searches of arXiv, of papers citing the source and of the Palomar registry, repeated on 15 December
-  2026, found no earlier answer. MathSciNet and zbMATH were not searched. A search can miss things.
+- The distance from the paper is short. By its Lemma 3.15 and Definition 3.16, the question asks for a group
+  of germs that ψ_∞ maps to a proper part of itself, and our group is one.
+- Searches of arXiv, Zenodo, papers citing the source, the web and the Palomar registry, repeated on 15 and
+  16 December 2026, found no earlier answer. MathSciNet and zbMATH were not searched. A search can miss
+  things.
+- E. Bashwinger and P. DeBonis, *Property Gamma and McDuff factors from shift-similar and Houghton-like
+  groups*, [arXiv:2611.09227](https://arxiv.org/abs/2611.09227) (November 2026), Theorem 7.3, say for which
+  metrics d on ℕ the wobbling group W(ℕ, d) is shift-similar. They do not discuss the question. With a
+  suitable metric their theorem seems to give other examples; we have not proved this.
 
 ## Checking it
 
 `comparator-shift-similar.json` names the compared theorem. The workflow `Palomar package` builds the
 package, prints the axioms of the theorem (only `propext`, `Classical.choice` and `Quot.sound` are allowed)
-and runs the complete Palomar preflight.
+and, when the commit message asks for it, runs the complete Palomar preflight.
 
 ## How it was made
 

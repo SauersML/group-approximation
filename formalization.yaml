@@ -34,8 +34,8 @@ sources:
     note: >-
       An answer with a countable group was first committed to the repository
       SauersML/group-approximation on 18 September 2026 (commit 6d4b6e87e, 15:15 UTC). The simpler group
-      used here was found on 15 December 2026. Searches of arXiv, of papers citing the question and of the
-      Palomar registry, last repeated on 15 December 2026, found no earlier answer; MathSciNet and zbMATH
+      used here was found on 15 December 2026. Searches of arXiv, Zenodo, papers citing the question, the web and
+      the Palomar registry, last repeated on 16 December 2026, found no earlier answer; MathSciNet and zbMATH
       were not searched. This is not a certification of priority.
 
   - title: Houghton-like groups from "shift-similar" groups
@@ -50,6 +50,17 @@ sources:
     note: >-
       Asks the question answered here, "Does there exist an infinite shift-similar group that is not
       strongly shift-similar?", and defines both notions.
+
+  - title: Property Gamma and McDuff factors from shift-similar and Houghton-like groups
+    authors: [Eli Bashwinger, Patrick DeBonis]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2611.09227
+    location: Theorem 7.3
+    relationship: background
+    note: >-
+      Later work that says which wobbling groups of metrics on N are shift-similar. It does not discuss the
+      question. Not used in the proof.
 
 related_formalizations: []
 
