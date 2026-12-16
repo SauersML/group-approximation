@@ -1,0 +1,18 @@
+pl 6 17 1 9 18   (36 cells)
+w=6 m=9 c=0.2500 p=24 bound=24.000 (strip 25.500, squares 24.000) ok
+w=6 m=10 c=0.2778 p=24 bound=23.267 (strip 23.267, squares 23.873) ok
+w=6 m=11 c=0.3056 p=24 bound=21.470 (strip 21.470, squares 23.364) ok
+w=6 m=12 c=0.3333 p=21 bound=20.000 (strip 20.000, squares 20.785) ok
+w=6 m=13 c=0.3611 p=21 bound=18.782 (strip 18.782, squares 20.747) ok
+w=6 m=14 c=0.3889 p=21 bound=17.762 (strip 17.762, squares 20.623) ok
+w=6 m=15 c=0.4167 p=19 bound=16.900 (strip 16.900, squares 20.391) ok
+w=6 m=16 c=0.4444 p=18 bound=16.167 (strip 16.167, squares 20.000) ok
+w=6 m=17 c=0.4722 p=17 bound=15.539 (strip 15.539, squares 19.321) ok
+w=6 m=18 c=0.5000 p=15 bound=15.000 (strip 15.000, squares 16.971) ok
+pl 8 18 2 17 22   (64 cells)
+w=8 m=17 c=0.2656 p=32 bound=31.950 (strip 32.243, squares 31.950) ok
+w=8 m=18 c=0.2812 p=32 bound=30.694 (strip 30.694, squares 31.780) ok
+w=8 m=19 c=0.2969 p=32 bound=29.322 (strip 29.322, squares 31.445) ok
+w=8 m=20 c=0.3125 p=31 bound=28.100 (strip 28.100, squares 30.833) ok
+w=8 m=21 c=0.3281 p=31 bound=27.006 (strip 27.006, squares 29.495) ok
+w=8 m=22 c=0.3438 p=29 bound=26.023 (strip 26.023, squares 27.706) ok

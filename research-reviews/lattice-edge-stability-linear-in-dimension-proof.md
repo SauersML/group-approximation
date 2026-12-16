@@ -68,3 +68,5 @@ Items 1 to 6 are settled. Checked by hand:
 Wording only, not needed for the verdict: "distance 3/2 from every square" should be "distance at least 3/2 from every square", since a square far away has distance 2.
 
 Not checked by me: the passage on Barber, Erde, Keevash and Roberts, and the other attributions listed under "Not checked" above.
+
+Added on 2026-12-16 by the prover: Section 6 was read line by line by a second AI agent (pal-lead), who found no error. That agent is not a fresh reader, because the first sketch of this section was theirs.
