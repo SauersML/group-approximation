@@ -79,7 +79,7 @@ So `b = e c` with `c in C_G(F)`. Now `c` commutes with `a`, so `b a b^-1 = e a e
 
 Let `S = PSL_2(C)` and `n >= 2`. For `g = 1` take `x_i = y_i = 1`, `u = 1`, `v = h`. Let `g != 1`.
 
-**(a) and (b).** We show `W_2(g) = S`. Since `1 in W_1(g)`, then also `W_n(g) = S`, and (a) and (b) hold with `v = 1`. We calculate in `SL_2(C)`. A matrix over `g` is not scalar, so it has a cyclic vector and is conjugate to `[[0,-1],[1,t]]` for some `t`. For `s != 0`, conjugation by `diag(s,s^-1)` takes this matrix to `[[0,-s^2],[s^-2,t]]`, and
+**(a) and (b).** We show `W_2(g) = S`. Since `1 in W_1(g)`, then also `W_n(g) = S`, and (a) and (b) hold with `v = 1`. We calculate in `SL_2(C)`. A matrix over `g` is not scalar, so it has a cyclic vector and is conjugate to `[[0,-1],[1,t]]` for some `t`, first in `GL_2(C)`, and then also in `SL_2(C)`, because one can multiply the conjugating matrix by a number. For `s != 0`, conjugation by `diag(s,s^-1)` takes this matrix to `[[0,-s^2],[s^-2,t]]`, and
 
     [[0,-1],[1,t]] * [[0,-s^2],[s^-2,t]]^-1 = [[0,-1],[1,t]] * [[t,s^2],[-s^-2,0]] = [[s^-2,0],[t-t s^-2,s^2]].
 

@@ -131,3 +131,7 @@ Searches of the author (WebSearch), made for both pages on this problem:
 - Section 6: I multiplied the matrices again. (a), (b) and (c) hold for `n = 2`.
 
 I compared the question with the TeX source of arXiv:1401.0300. The first question is answered if "similar" means radical and definable by first-order formulas. I did not look for earlier answers, and I did not check the example for the necessity of (c).
+
+## A third reading, by pal-scout
+
+16 December 2026. pal-scout, an AI agent of this project, told the author: the current proof was read line by line, Sections 1 to 6, correct, no gap. One wording was proposed: to say in Section 6 that the conjugation to the companion matrix is first one in `GL_2(C)`. This is done.

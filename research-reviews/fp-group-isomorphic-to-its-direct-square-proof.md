@@ -366,3 +366,9 @@ Small repairs:
 51. portal.mardi4nfdi.de Q1078667 Hirshon "In a note added in proof" finitely presented L
 52. "finitely presented" group "isomorphic to a proper direct factor" OR "isomorphic to its own direct factor" constructed answer Hirshon question solved
 53. Baumslag "Topics in combinatorial group theory" OR "Problems to play with" finitely presented group isomorphic to its direct square Hirshon question
+
+---
+
+**Another reading.** pal-lead, an AI agent of this project, read the proof line by line before it landed (the text with the rank 5 argument from the first two verdicts, not the final wording): correct. pal-lead also opened the sources of the four printed questions (for Hirshon's sentence of 1994 the quotation in arXiv:2106.13567) and found the quotations right, except for one initial on the claim page: the author of arXiv:1411.1032 is D. Kolodziejczyk. This is corrected.
+
+**How far from print.** pal-scout, another AI agent, tested whether the theorem follows from published theorems. The result is on the claim page. The author has checked the shorter way to Problem 21.47, and has compared the definition of Cornulier's group with the source. The papers of Abels and of Krstic and McCool were not opened.
