@@ -1,6 +1,6 @@
 import Mathlib
 import GroupApproximation.HopfDegreeOne.Statement
-import GroupApproximation.Aspherical.HalfCubes
+import GroupApproximation.Aspherical.HalfCubeMoves
 
 /-!
 # The page between the parts D, E, F and G (DRAFT, not compiled)
@@ -231,12 +231,22 @@ def dim [Fintype I] (_ : Sphere G I) : ℕ := Fintype.card I - 2
 
 /-! ## 4. The mirrors -/
 
-/-- The weight of a cell of half-cubes at a point of the ball. -/
+/-- Stretch the interval from `4/5` to `‖x‖` to the interval from `4/5` to `1`; the coordinates up to
+`4/5` do not move.  So a point of the ball with `9/10 ≤ ‖x‖` goes to the boundary, and a point of the
+boundary does not move. -/
+def stretch (x : S.U → ℝ) (v : S.U) : ℝ :=
+  min (x v) (4 / 5) + max 0 (x v - 4 / 5) / (5 * (max ‖x‖ (9 / 10) - 4 / 5))
+
+/-- The barycentric coordinate of `x` at the cell `r`: first go to the boundary of the ball by
+`stretch`, then take the coordinate for the barycentric subdivision of the half-cubes.  A cell has
+five possible values in each coordinate: `0`, `2`, `4` are the points `0`, "the middle", `1`, and
+`1`, `3` are the open intervals `(0, 1/5)` and `(4/5, 1)`. -/
 def cellWt [Nonempty V] (r : HalfCube.Cell S.U) (x : S.U → ℝ) : ℝ :=
-  HalfCube.wt r fun v ↦ HalfCube.scale (x v)
+  HalfCube.wt r (HalfCube.sc (S.stretch x))
 
 /-- The mirror function of a cell: the distance from the boundary of the ball, plus what is missing
-to the largest weight.  The mirror is its set of zeros. -/
+to the largest weight.  The mirror is its set of zeros.  Near a corner these functions are the
+coordinates of the corner. -/
 def mir [Nonempty V] (r : HalfCube.Cell S.U) (x : S.U → ℝ) : ℝ :=
   (1 - ‖x‖) + ((⨆ r', S.cellWt r' x) - S.cellWt r x)
 
@@ -317,7 +327,7 @@ structure IsWCover [Nonempty V] (S : Sphere G I) (γ : Voltage G Γ) (l : Γ →
 def StatementF : Prop :=
   ∀ (V : Type) [Fintype V] [DecidableEq V] [Nonempty V] (G : SimpleGraph V) (I Γ : Type)
     [Fintype I] [Group Γ] (S : Sphere G I) (γ : Voltage G Γ) (l : Γ →* Multiplicative ℤ)
-    (χ : γ.Cgrp →* Multiplicative ℤ), γ.IsChi l χ →
+    (χ : γ.Cgrp →* Multiplicative ℤ), γ.IsUniversal → γ.IsChi l χ →
       IsCompact (S.W γ l) ∧
       Nonempty (ChartedSpace (EuclideanSpace ℝ (Fin S.dim))
         (Reflect fun (r : S.Mirror γ l) (x : S.W γ l) ↦ S.mir r.1 x)) ∧
