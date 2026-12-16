@@ -11,7 +11,7 @@ distinct_from:
 
 **Question** (Question 8.B.1 there). Is the growth of a near action of finite type asymptotically bounded above by the growth of the group, that is, is `b_X(r) <= C b_G(Cr) + C` for some `C`?
 
-For actions this is clear, and for groups of exponential growth too. For virtually abelian groups the paper proves that the answer is yes (Theorem 9.D.1).
+For actions this is clear, and for groups of exponential growth too. For virtually abelian groups the paper proves that the answer is yes (Theorem 9.D.1). It is yes for all groups of polynomial growth: `near-actions-of-nilpotent-groups`.
 
 **Theorem.**
 
@@ -30,7 +30,7 @@ For actions this is clear, and for groups of exponential growth too. For virtual
 
 **The construction.** Grigorchuk's group acts on words in two letters. On the words of length `n` its graph is a path with `2^n` points, and at the two ends the letters `b, c, d` have nothing to do yet. The group also has a graph with four infinite arms that meet in one place, where `1, b, c, d` permute the four ends. So one can take a tree in which four edges meet at each node, and put a path of this kind on each edge. A relation of length `l` sees no difference to an honest action, except near paths with fewer than about `l` points. If the lengths of the paths tend to infinity, each relation fails only finitely often. If they do so slowly, the tree branches almost as often as it can.
 
-**What this says about the paper.** Proposition 8.B.2 there gives partial positive answers. Its third statement, that subexponential growth passes to near Schreier graphs, is right; part 1 has a short proof of it. Its second statement, that growth at most `exp(n^alpha)` passes to near Schreier graphs, is false for Grigorchuk's group and `beta <= alpha < 1`. The proof uses Lemma 8.B.3, which has one constant for all relations at once; for the near actions of part 2, with `h` growing slowly, there is no such constant, since the lemma would give the second statement. If the constant may depend on the radius `r`, the lemma is right, and this is enough for the third statement. We say nothing about the first statement, on groups of polynomial growth.
+**What this says about the paper.** Proposition 8.B.2 there gives partial positive answers. Its third statement, that subexponential growth passes to near Schreier graphs, is right; part 1 has a short proof of it. Its second statement, that growth at most `exp(n^alpha)` passes to near Schreier graphs, is false for Grigorchuk's group and `beta <= alpha < 1`. The proof uses Lemma 8.B.3, which has one constant for all relations at once; for the near actions of part 2, with `h` growing slowly, there is no such constant, since the lemma would give the second statement. If the constant may depend on the radius `r`, the lemma is right, and this is enough for the third statement. The first statement, a bound for groups of polynomial growth, is true: `near-actions-of-nilpotent-groups` gives a better one.
 
 **What is known.** The graph with four arms: Vorobets, https://arxiv.org/abs/1112.4574v1; Bartholdi, Nekrashevych and Zheng, https://arxiv.org/abs/2205.01792v1, section 4.1, where it is used for upper bounds on growth. The growth of the group: Grigorchuk (1984); Bartholdi; Muchnik and Pak; the best exponent, about 0.7674, with a proof that it is best, Erschler and Zheng. We found no earlier answer to the question (two web searches on 2026-12-16, topic words: near actions, near Schreier graphs, growth, Grigorchuk group, graph of germs, four ends, finitary permutations; excerpts only). No claim of priority.
 
@@ -40,5 +40,6 @@ For actions this is clear, and for groups of exponential growth too. For virtual
 
 **Open.**
 
-1. The question for groups of polynomial growth that are not virtually abelian, above all for the integral Heisenberg group, which the paper names. These groups are finitely presented, so a near action of finite type breaks its rules only near the starting point, and the construction here says nothing.
-2. Is there for every group of intermediate growth a near action of finite type that grows faster than the group?
+- Is there for every group of intermediate growth a near action of finite type that grows faster than the group?
+
+An earlier version of this page also asked about groups of polynomial growth, above all the integral Heisenberg group, which the paper names. This is settled, with yes, in `near-actions-of-nilpotent-groups`.

@@ -6,7 +6,7 @@ Files read completely: `near-actions-can-grow-faster-than-the-group.md`, `near-a
 
 Both parts of the theorem and both corollaries are proved. I found no error in the mathematics.
 
-This is the second reading. In the first reading I listed eight faults, in wording and small omissions. All eight are repaired in the final text, and I read all three files again in full. The repairs brought in no false mathematics. One small new point is left, number 9 below: a half sentence in the line "Trust".
+This is the second reading. In the first reading I listed eight faults, in wording and small omissions. All eight are repaired in the final text, and I read all three files again in full. The repairs brought in no false mathematics. One small new point, number 9 below, a half sentence in the line "Trust", was repaired afterwards.
 
 ## Definitions, compared with the paper
 
@@ -54,7 +54,7 @@ Numbers 1 to 8 are from the first reading and quote the first version; the note 
 6. **Proof, Lemma 2.** "So we may suppose that `s = s_(i+1)` or `s = s_i`" uses that this letter of the path is in `V`. This is clear, since `a` changes the first letter of `xi_i` and `V` does not, but it should be said in half a sentence. **Repaired.**
 7. **Proof, section 6 against Corollary 1.** The proof takes `h(r) = 1 + log(1 + r)`, the corollary says `exp(r/log r)`. "At least like" covers the difference. Simpler: take `h(r) = max(1, log r)` for `r >= 1` and `h(0) = 1`, which gives `b_X(r) >= exp(r/log r)` itself. **Repaired.**
 8. **Claim page, "By computer".** The finite pieces have loops for `b, c, d` at the outermost ends; the program says so, the page does not. This does no harm, since such an end looks like the point `1^oo` of the honest action. In the program `valence`, `inner` and the import of `sys` are not used. **Repaired**, in the page and in the program; the output of the program is the same as before.
-9. **Claim page, "Trust": "for the corollaries only".** New, and small. The theorem now ends with "By part 1 the condition on `h` cannot be weakened". This uses that Grigorchuk's group has subexponential growth, so it also rests on the trusted fact. Repair: "for the corollaries, and for the remark that the condition on `h` cannot be weakened". **Open at the time of this reading.** The existence statement of part 2 does not use the trusted fact.
+9. **Claim page, "Trust": "for the corollaries only".** New, and small. The theorem now ends with "By part 1 the condition on `h` cannot be weakened". This uses that Grigorchuk's group has subexponential growth, so it also rests on the trusted fact. Repair: "for the corollaries, and for the remark that the condition on `h` cannot be weakened". **Repaired afterwards, with this wording.** The existence statement of part 2 does not use the trusted fact.
 
 None of these touches the proof of the theorem.
 
