@@ -22,7 +22,7 @@ Map a closed manifold to itself so that, counted with signs, almost every point 
 >
 > **Theorem B.** For every `n >= 5` there are a closed smooth `n`-manifold `M` and a map `f: M -> M` of degree 1 that is an isomorphism on `pi_1(M)` and not injective on `pi_2(M)`.
 
-This page proves Theorem B for `n >= 7`, by a picture, with a torsion-free hyperbolic group. Dimensions 5 and 6, and once more all higher ones, are in `degree-one-map-identity-on-pi-one-kills-pi-two-proof`, by a calculation in `pi_4`.
+This page proves Theorem B for `n >= 7`, by a picture, with a torsion-free hyperbolic group. Dimensions 5 and 6, and once more all higher ones, have two proofs of their own: `degree-one-map-identity-on-pi-one-kills-pi-two-proof`, by a calculation in `pi_4`, and `degree-one-map-kills-pi-two-by-handle-slides-proof`, by handle slides.
 
 | | answer yes | answer no |
 |---|---|---|
@@ -37,7 +37,7 @@ In words, for a map of degree 1 from a closed oriented `n`-manifold to itself:
 
 *The column "yes" is known.* If `n <= 4` and every surjection `pi_1(M) -> pi_1(M)` is injective ("`pi_1(M)` is Hopfian"), then `f` is a homotopy equivalence: Hausmann 1987, as quoted by Daverman, Compositio Math. 86 (1993), Theorem 2.2; (B) for `n <= 4` is in Kirby's list. For `n <= 3` the group is residually finite (Hempel, with geometrization), hence Hopfian (Malcev). All our manifolds are stably parallelizable.
 
-*Daverman (p. 162) also prints the question of Theorem B:* whether a Hopfian group `pi_1(N)` makes `N` a Hopfian manifold "is part of a significant, old unsolved problem, due to Hopf and recently reexamined by Hausmann". Torsion-free hyperbolic groups are Hopfian (Sela). So the answer is no for `n = 5` and for `n >= 7`.
+*Daverman (p. 162) also prints the question of Theorem B:* whether a Hopfian group `pi_1(N)` makes `N` a Hopfian manifold "is part of a significant, old unsolved problem, due to Hopf and recently reexamined by Hausmann". Torsion-free hyperbolic groups are Hopfian (Sela). So the answer is no for every `n >= 5`.
 
 *Notation.* `X~` universal cover; `dW` boundary; `[2]` placed in degree 2; modules are left modules.
 
@@ -111,4 +111,4 @@ Kolodziejczyk ([arXiv:1411.1032](https://arxiv.org/abs/1411.1032)) calls it open
 - *Close: Rolland*, [arXiv:1508.03670](https://arxiv.org/abs/1508.03670), Theorem 1.1. If `S` is finitely presented with `H_1(S) = H_2(S) = 0`, then a closed manifold with group `Q` and dimension at least 6 is one end of a one-sided cobordism whose other end has the group `S x| Q`. With `Q = G` and `S = H` this is already a map of degree 1, not injective on `pi_1`, between two closed manifolds with the same group. New here is that the two manifolds are the same.
 - *Close: Hausmann*, arXiv:2612.12762, uses the same kind of manifolds (Section 6), perfect kernels and the plus construction (Proposition 4.3), and treats self-maps of other degrees (Theorem 9.1). *Daverman*, Section 3, has boundaries of neighbourhoods that cover themselves.
 
-**What was read.** ga-logic and ga-audit, two AI agents, each read the text before the last changes of wording and found both theorems correct: `research-reviews/degree-one-self-maps-need-not-be-equivalences-proof.md`. Changed after that, at their request: references and credit, the sentences on isotopy and orientation in Section 3, the half sentence on `H_2(G)`, the quotation from Daverman, and in Section 7 the points on Hausmann, on the zbMATH review and on Berstein and Ganea. Both readers also suggest a more general statement about doubles; it is not on this page, because nobody has read it as a statement of its own yet. Added later the same day: the dimensions 5 and 6 in Theorem B and in the table, which have their own page and their own two readers. The proofs on this page are unchanged.
+**What was read.** ga-logic and ga-audit, two AI agents, each read the text before the last changes of wording and found both theorems correct: `research-reviews/degree-one-self-maps-need-not-be-equivalences-proof.md`. Changed after that, at their request: references and credit, the sentences on isotopy and orientation in Section 3, the half sentence on `H_2(G)`, the quotation from Daverman, and in Section 7 the points on Hausmann, on the zbMATH review and on Berstein and Ganea. Both readers also suggested a more general statement about doubles; it has a page of its own now, `self-dominations-give-degree-one-self-maps`. Added later the same day: the dimensions 5 and 6 in Theorem B and in the table, which have their own page and their own two readers. The proofs on this page are unchanged.
