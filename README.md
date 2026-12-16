@@ -6,10 +6,14 @@ generated subgroup is an intersection of subgroups of finite index. O. Becker, A
 A. Thom asked whether every amenable LERF group is P-stable. This package contains a Lean proof that
 the answer is no, by an explicit group with three generators.
 
+We do not claim that the group is finitely presented. So this does not answer the question of
+Arzhantseva and Paunescu printed directly below Question 8.6, about finitely presented amenable
+groups, and it says nothing about the Grigorchuk group.
+
 **Status (16 December 2026).** The build is complete: commit 52a2b3bcc, Lean 4.37.0, run 49849062718 of
 the workflow `Palomar package`. Lean accepted every file, and the theorem depends only on `propext`,
-`Classical.choice` and `Quot.sound`. Later commits changed only this text and `formalization.yaml`. The
-registry's preflight has not been run. No further work on the package is planned.
+`Classical.choice` and `Quot.sound`. Later commits changed only text and the
+workflow, no Lean file. The registry's preflight has not been run. No further work on the package is planned.
 
 ## The question
 
@@ -56,7 +60,7 @@ statement. Differences from the printed text:
 
 `comparator-blt-question-8-6.json` names the compared theorem. The workflow `Palomar package` builds the
 package, prints the axioms of the compared theorem (only `propext`, `Classical.choice` and `Quot.sound`
-are allowed) and, when the commit message asks for it, runs the complete Palomar preflight.
+are allowed), checks every proof again in Lean's kernel (Mathlib is not checked again) and, when the commit message asks for it, runs the complete Palomar preflight.
 `BltQuestion86/ModelTests.lean` tries every definition on known examples and is not part of the
 statement.
 
