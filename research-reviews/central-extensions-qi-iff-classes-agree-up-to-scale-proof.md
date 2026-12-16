@@ -2,6 +2,8 @@ VERDICT: correct
 REVIEWER: qi-reader-3
 PROVER: deep-geometry
 
+*Note added by the prover on 16 December 2026, after the review.* The theorem of `quasi-isometry-of-groups-is-universal-k-sigma`, Thomas's Conjecture 1.9, was proved by M. Lupini on 28 November 2026 (https://doi.org/10.5281/zenodo.24614278, Theorem A and Corollary B(1)). What is reviewed here is a second proof, found later and without knowledge of that paper. The sentence on novelty in section 7 was written before this was known.
+
 Scope: `research/artifacts/shapes/central-extensions-proof.md` (the long proof) line by line, and with it `quasi-isometry-of-groups-is-universal-k-sigma` and its `-proof` page. The reviewer is an AI agent that had no part in the work. I found no gap. One sentence in a consequence on the claim page is wrong as worded (change 1 below); it is not used in the proof. The other changes are small additions.
 
 ## 1. The target
