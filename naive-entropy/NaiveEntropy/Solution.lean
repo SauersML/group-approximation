@@ -1,9 +1,6 @@
 /-
 Copyright (c) 2026 Sauers. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-
-Adapted from `GroupApproximation/NaiveEntropy/Answer.lean` in the repository
-SauersML/group-approximation (commit 59ef215f2).
 -/
 module
 
@@ -14,17 +11,16 @@ public import Mathlib.Dynamics.Ergodic.Action.Basic
 /-!
 # Infinite stabilizers force naive entropy zero
 
-The three compared theorems.  Their definitions are in the file `Defs`, and the statements are those of the Challenge.
-
-* `naiveEntropy_eq_zero_of_infinite_stabilizers` is the general theorem.  Its proof is in the files before this one.
+* `naiveEntropy_eq_zero_of_infinite_stabilizers` is the general theorem.  For finitely many labels it is
+  `exists_ent_lt`: a finite set whose entropy per element is nearly the smallest possible cannot be doubled by an element
+  `g` that fixes many points, since `E g` tells nothing new there.  A partition of finite entropy is a finite one up to a
+  part of small entropy (`naiveEntropy_eq_zero`).
 * `finite_stabilizers_of_naiveEntropy_pos` answers Bowen's Question 9 (arXiv:1704.06349v3, page 59) for measure naive
   entropy.  The points with finite stabilizer form a measurable invariant set.  For an ergodic action this set or its
   complement has measure `0`, and in the first case the naive entropy is `0` by the general theorem.
-* `not_topologicalVersion` answers it for topological naive entropy, by the example in the file `Topological`.
-
-The proof of the general theorem is written out in this repository on the page
-`positive-naive-entropy-finite-stabilizers-one-doubling`.  The files here follow it with two changes: slow growth is
-proved by counting words, without amenability, and the sets of fixed points may overlap.
+* `not_topologicalVersion` answers it for topological naive entropy.  The shift of the integers on two symbols has
+  positive topological naive entropy (`topologicalNaiveEntropy_pos`), and the measure of one constant sequence is ergodic
+  and is fixed by the whole group.
 -/
 
 @[expose] public section

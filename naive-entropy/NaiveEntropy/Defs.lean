@@ -13,8 +13,7 @@ public import Mathlib.Topology.Metrizable.Basic
 /-!
 # The definitions of the statement
 
-The shared block repeats the definitions of `NaiveEntropy/Challenge.lean` byte for byte. It stands in a file of its own
-because the whole proof uses it.
+These are the definitions of the Challenge, repeated word for word. They stand apart because the whole proof uses them.
 -/
 
 @[expose] public section

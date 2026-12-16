@@ -44,6 +44,8 @@ sources:
     note: >-
       The written proof that the Lean proof follows is in the public repository
       SauersML/group-approximation, page research/positive-naive-entropy-finite-stabilizers-one-doubling.md.
+      The Lean proof was first written there, in the folder GroupApproximation/NaiveEntropy, and adapted here.
+      It proves slow growth by counting words, without amenability, where the page uses Følner sets.
       AI agents searched for an earlier answer in December 2026, in arXiv, zbMATH, the DataCite register,
       the lists of papers that cite Bowen, Burton and Meyerovitch, and the web, and found none for measure
       naive entropy. MathSciNet was not searched, the journal version of Bowen's article was not seen, and
@@ -135,9 +137,8 @@ sources:
     location: "arXiv version 2 (May 2017), Theorems 1.5 and 7.5"
     relationship: background
     note: >-
-      For free actions the Rokhlin entropy is at most the naive entropy of a generating partition, and
-      for sofic groups the same bound holds for sofic entropy. The README compares the theorem with this.
-      Not used in the proof.
+      For free actions the Rokhlin entropy is at most the naive entropy of a generating partition. The
+      README compares the theorem with this. Not used in the proof.
 
   - title: Groups covered by permutable subsets
     authors: [Bernhard H. Neumann]
@@ -157,8 +158,8 @@ status:
     measure naive entropy, and the answer for topological naive entropy. NaiveEntropy/Defs.lean repeats
     the definitions for the proof files, and NaiveEntropy/Solution.lean proves the theorems from the other
     modules. NaiveEntropy/FairCoin.lean, an example in which the hypotheses of the second theorem hold, is
-    not part of the statement. Not formalized: the two consequences in the README, on Rokhlin and on sofic
-    entropy, and the example that follows from Liu's theorem.
+    not part of the statement. Not formalized: the example that follows from
+    Liu's theorem.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]

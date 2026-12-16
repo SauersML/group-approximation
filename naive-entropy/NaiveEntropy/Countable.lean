@@ -1,9 +1,6 @@
 /-
 Copyright (c) 2026 Sauers. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-
-Adapted from `GroupApproximation/NaiveEntropy/Countable.lean` in the repository
-SauersML/group-approximation (commit 59ef215f2).
 -/
 module
 
@@ -339,8 +336,8 @@ theorem shannonEntropy_eq_cent {X ι : Type} [MeasurableSpace X] (μ : Measure X
     (h : ∀ i, P i = φ ⁻¹' {i}) : shannonEntropy μ P = cent μ φ :=
   tsum_congr fun i => by rw [h i, Real.negMulLog, neg_mul]
 
-/-- If almost no point has a finite stabilizer, the measure naive entropy is `0`. The file `Solution` states this as
-`naiveEntropy_eq_zero_of_infinite_stabilizers`. -/
+/-- If almost no point has a finite stabilizer, the measure naive entropy is `0`. This is the form in which
+`naiveEntropy_eq_zero_of_infinite_stabilizers` is proved. -/
 theorem naiveEntropy_eq_zero {Γ X : Type} [Group Γ] [Countable Γ] [MulAction Γ X] [MeasurableSpace X]
     [StandardBorelSpace X] [MeasurableConstSMul Γ X] (μ : Measure X) [IsProbabilityMeasure μ]
     [SMulInvariantMeasure Γ X μ] (hinf : ∀ᵐ x ∂μ, ¬(MulAction.stabilizer Γ x : Set Γ).Finite) :

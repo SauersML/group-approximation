@@ -1,9 +1,6 @@
 /-
 Copyright (c) 2026 Sauers. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-
-Adapted from `GroupApproximation/NaiveEntropy/FairCoin.lean` in the repository
-SauersML/group-approximation (commit 13b0ec556).
 -/
 module
 
@@ -18,7 +15,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Order
 /-!
 # An example: the fair-coin shift
 
-This file is not used in the proofs of the theorems. It shows that the hypotheses of
+This example is not used in the proofs of the theorems. It shows that the hypotheses of
 `finite_stabilizers_of_naiveEntropy_pos` hold for an infinite group: the integers act on the sequences of coin tosses
 by the shift, the action is ergodic, and its measure naive entropy is at least `log 2`
 (`exists_ergodic_pos_naiveEntropy`).
