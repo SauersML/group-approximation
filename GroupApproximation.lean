@@ -5347,8 +5347,11 @@ import GroupApproximation.CoInduction.Walsh
 import GroupApproximation.Contracting.Answer
 import GroupApproximation.Contracting.Average
 import GroupApproximation.Contracting.Calm
+import GroupApproximation.Contracting.CalmCopies
+import GroupApproximation.Contracting.Gap
 import GroupApproximation.Contracting.Places
 import GroupApproximation.Contracting.Sections
+import GroupApproximation.Contracting.SpectralGap
 import GroupApproximation.Contracting.Statement
 import GroupApproximation.Contracting.Tree
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.SturmianLanguageCriterion

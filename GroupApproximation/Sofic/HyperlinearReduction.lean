@@ -404,11 +404,12 @@ immaterial: `isSofic_iff_weak` shows that pinning separation at any fixed
 `δ ∈ (0,1)` gives the same class, tensor powers driving a fixed separation to the
 maximum while multiplying the defect only by the number of factors.
 
-On the unitary side only one direction is established here.  The easy
+On the unitary side only one direction is established in this file.  The easy
 direction is below.  `tensorPow_phase_collapse` shows why the permutation
 amplification argument does not transfer: `1` and `i·1` are unitary,
-maximally separated, and have equal fourth tensor powers.  Accordingly the
-formal API records only the direction proved in this corpus.
+maximally separated, and have equal fourth tensor powers.  The other
+direction needs another argument.  It is `isHyperlinear_of_isHyperlinearWeak` in
+`HyperlinearWeakBridge.lean`, for every `δ > 0`.
 -/
 
 /-- A hyperlinear model with separation pinned at a constant `δ` rather than
