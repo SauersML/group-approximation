@@ -54,3 +54,21 @@ We found no earlier answer to these in arXiv and web searches on 2026-12-15.
 interesting for groups with many finite quotients, for example residually finite groups. Item 3 uses the
 same remark as the proof of Proposition 1.23 in *Testability in group theory*: the solutions depend only on
 the quotient by the finite residual.
+
+## Credit: the answers also follow from published theorems
+
+Added 2026-12-16. Problem 7 and both parts of Question 5.3 follow in a few lines from published theorems, so
+no priority is claimed for the answers. We know no text that says so.
+
+- *A finitely generated group.* K. Juschenko and N. Monod, *Cantor systems, piecewise translations and simple
+  amenable groups*, arXiv:1204.2132, Corollary B, give infinite, finitely generated, simple, amenable groups.
+  Such a group acts on finite sets only trivially. So the only solution is the tuple of identities, and item 3
+  above applies, with the generators as test words. By Theorem 1.14(2) of *Testability in group theory* the
+  group is not stable.
+- *A finitely presented group.* A stable sofic group is residually finite (G. Arzhantseva and L. Paunescu,
+  arXiv:1410.2626, Theorem 4.3). So a finitely presented sofic group with very few finite quotients is enough.
+  The group `Gamma` above is one: it is an HNN extension of `BS(1, 2)` over infinite cyclic subgroups, and such
+  extensions are sofic. Thompson's group `V` is another, since it is sofic by arXiv:2610.25415 (October 2026).
+
+What this page adds is an elementary proof with explicit pairs `(A_r, B_r)`. A complete Lean proof is on the
+branch `palomar/unstable-rigid` of this repository.

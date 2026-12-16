@@ -57,3 +57,19 @@ solution. This extends survey Corollary 3.21, which is the case `g_i = x_(i-1)`.
 
 Proof route: `thompson-f-one-minus-x1-is-ore-with-every-element-proof`. Artifact:
 `research/artifacts/thompson-f-certificate-shapes-2026-09-12.md`.
+
+## Credit: the answer is a short step from Guba's own theorem
+
+Added 2026-12-16. Survey Theorem 3.18 is Guba's, and the answer to Question 3.20 follows from it in about
+ten lines. So no priority is claimed for the answer. We know no text that contains the derivation.
+
+- In the action of `F` on a half line, let `H` be the subgroup of elements that fix `(-∞, 1]`. It contains
+  `x_1`, and it is isomorphic to `F` by a map that sends `x_1` to `x_0`. So Theorem 3.18 holds for `x_1` in `K[H]`.
+- For every `c` in `F`, one of `c H c^(-1)` and `c^(-1) H c` lies in `H`. So finitely many conjugates of `H`
+  form a chain. Going up the chain gives a nonzero common right multiple of `1 - g_1, ..., 1 - g_m`, for any
+  conjugates `g_i` of `x_1`. The proof of survey Corollary 3.21 goes up the same kind of chain for `x_0, ..., x_m`.
+- `t (1 - t^(-1) x_1 t) = (1 - x_1) t` for every `t` in `F`. If `v` is a nonzero common right multiple of the
+  elements `1 - t^(-1) x_1 t`, with `t` in the support of `b`, then `b v` lies in `(1 - x_1) K[F]`.
+
+`F` is not amenable (OpenAI, preprint of 23 September 2026), so the question no longer bears on amenability.
+A complete Lean proof is on the branch `palomar/guba-thompson` of this repository.
