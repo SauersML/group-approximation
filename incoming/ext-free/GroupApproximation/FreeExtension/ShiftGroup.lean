@@ -390,8 +390,8 @@ theorem nor_countable : Countable Nor := by
 theorem nor_isSofic : IsSofic Nor :=
   isSofic_of_locallyResiduallyFinite nor_locally_residuallyFinite
 
-/-- **An extension by a free group that is not hyperlinear.**  There are a group `N` and an action of
-the free group of rank two on `N` such that
+/-- **An extension by a free group that is not hyperlinear.**  There are a group `N` and an action
+of the free group of rank two on `N` such that
 
 * `N` is countable;
 * `N` is locally residually finite: in every finitely generated subgroup of `N` the normal subgroups

@@ -7,11 +7,13 @@ import Mathlib.Analysis.SpecificLimits.Basic
 /-!
 # Averages of a subgroup with property (T) are smoothing
 
-Let `K` be a subgroup of `G` with property (T).  It has a finite generating set `S` such that high powers
-of the average of `S` make the displacement by the elements of `K` as small as we like, compared with the
-displacement at the start.  The bound is the same for all actions of `G` by isometries.
+Let `K` be a subgroup of `G` with property (T).  It has a finite generating set `S` such that high
+powers of the average of `S` make the displacement by the elements of `K` as small as we like,
+compared with the displacement at the start.  The bound is the same for all actions of `G` by
+isometries.
 
-* `compRep`: an action by isometries on a space with a seminorm gives a representation on its completion;
+* `compRep`: an action by isometries on a space with a seminorm gives a representation on its
+  completion;
 * `norm_sub_averageOperator_pow_le`: the estimate in a Hilbert space;
 * `exists_smooth_avg`: the statement used in the construction of the rooms.
 -/
@@ -134,8 +136,8 @@ theorem contraction_lt_one {s : ℕ} (hs : 0 < s) {ε : ℝ} (h0 : 0 < ε) : 1 -
   have h2 : 0 < ε ^ 2 / (4 * s) := by positivity
   linarith
 
-/-- If the elements of the Kazhdan set move `x` by at most `m`, all elements of the group move the image of
-`x` under a high power of the average by little. -/
+/-- If the elements of the Kazhdan set move `x` by at most `m`, all elements of the group move the
+image of `x` under a high power of the average by little. -/
 theorem norm_sub_averageOperator_pow_le {K : Type} [Group K] {E : Type} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [CompleteSpace E] {S : Finset K} {ε : ℝ} (hS : IsKazhdanPair.{0, 0} K S ε)
     (h1 : 1 ∈ S) (hε1 : ε ≤ 1) (ρ : K →* (E ≃ₗᵢ[ℝ] E)) (x : E) {m : ℝ}
@@ -185,9 +187,9 @@ theorem norm_le_sqrt_en {σ : Type} [Fintype σ] (u : σ → G) {H : Type} [Semi
   Real.le_sqrt_of_sq_le (Finset.single_le_sum (f := fun x => ‖Φ (gl (u x)) v - v‖ ^ 2)
     (fun _ _ => sq_nonneg _) (Finset.mem_univ x))
 
-/-- **Averages are smoothing.**  `S` generates the subgroup `K` with property (T).  For every finite family
-`u` of elements of `K` that contains `S`, and every `r > 0`, a finite average `ν` of products of elements of
-`S` reduces the squared displacement by `u` to `r` times its value. -/
+/-- **Averages are smoothing.**  `S` generates the subgroup `K` with property (T).  For every
+finite family `u` of elements of `K` that contains `S`, and every `r > 0`, a finite average `ν` of
+products of elements of `S` reduces the squared displacement by `u` to `r` times its value. -/
 theorem exists_smooth_avg {K : Subgroup G} (hK : HasKazhdanPropertyT.{0, 0} K) :
     ∃ S : Finset K, 1 ∈ S ∧ Subgroup.closure (S : Set K) = ⊤ ∧
       ∀ {σ : Type} [Fintype σ] (u : σ → G), (∀ x, u x ∈ K) → (∀ q ∈ S, ∃ x, u x = (q : G)) →

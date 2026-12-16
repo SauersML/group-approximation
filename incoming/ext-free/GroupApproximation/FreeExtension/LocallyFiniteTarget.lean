@@ -7,7 +7,7 @@ import Mathlib.GroupTheory.Finiteness
 # One locally finite group for all words, and the homomorphisms `theta w`
 
 `Gam` is the elementary group of rank three over the finitely generated ring `selfRing`.  Its value
-at a word `w` lies in the finite group `GL |w|` of invertible `3 × 3` matrices over `Lev (|w| + 1)`.
+at a word `w` lies in the finite group `Lvl |w|` of invertible `3 × 3` matrices over `Lev (|w| + 1)`.
 These finite groups are put into one group `Tar`, the direct limit along the corner inclusions; in
 `Tar` every finitely generated subgroup is finite (`finite_of_fg`).
 
@@ -61,30 +61,30 @@ end Corner
 /-! ### The finite groups and their direct limit -/
 
 /-- The finite group of level `n`. -/
-abbrev GL (n : ℕ) : Type := (Matrix (Fin 3) (Fin 3) (Lev (n + 1)))ˣ
+abbrev Lvl (n : ℕ) : Type := (Matrix (Fin 3) (Fin 3) (Lev (n + 1)))ˣ
 
 /-- The inclusion of one level into the next. -/
-def up (n : ℕ) : GL n →* GL (n + 1) := cornerUnitHom (corner (n + 1))
+def up (n : ℕ) : Lvl n →* Lvl (n + 1) := cornerUnitHom (corner (n + 1))
 
 theorem up_injective (n : ℕ) : Function.Injective (up n) :=
   cornerUnitHom_injective _ (corner_injective (n + 1))
 
 /-- The inclusion of one level into a later one. -/
-def tr (k m : ℕ) (h : k ≤ m) : GL k →* GL m :=
-  Nat.leRecOn (C := fun m ↦ GL k →* GL m) h (fun {m} f ↦ (up m).comp f) (MonoidHom.id (GL k))
+def tr (k m : ℕ) (h : k ≤ m) : Lvl k →* Lvl m :=
+  Nat.leRecOn (C := fun m ↦ Lvl k →* Lvl m) h (fun {m} f ↦ (up m).comp f) (MonoidHom.id (Lvl k))
 
-theorem tr_self (k : ℕ) (x : GL k) : tr k k le_rfl x = x := by
-  have h := DFunLike.congr_fun (Nat.leRecOn_self (C := fun m ↦ GL k →* GL m)
-    (next := fun {m} f ↦ (up m).comp f) (MonoidHom.id (GL k))) x
+theorem tr_self (k : ℕ) (x : Lvl k) : tr k k le_rfl x = x := by
+  have h := DFunLike.congr_fun (Nat.leRecOn_self (C := fun m ↦ Lvl k →* Lvl m)
+    (next := fun {m} f ↦ (up m).comp f) (MonoidHom.id (Lvl k))) x
   exact h
 
-theorem tr_succ {k m : ℕ} (h : k ≤ m) (h' : k ≤ m + 1) (x : GL k) :
+theorem tr_succ {k m : ℕ} (h : k ≤ m) (h' : k ≤ m + 1) (x : Lvl k) :
     tr k (m + 1) h' x = up m (tr k m h x) := by
-  have e := DFunLike.congr_fun (Nat.leRecOn_succ (C := fun m ↦ GL k →* GL m) h (h2 := h')
-    (next := fun {m} f ↦ (up m).comp f) (MonoidHom.id (GL k))) x
+  have e := DFunLike.congr_fun (Nat.leRecOn_succ (C := fun m ↦ Lvl k →* Lvl m) h (h2 := h')
+    (next := fun {m} f ↦ (up m).comp f) (MonoidHom.id (Lvl k))) x
   exact e
 
-theorem tr_tr {i k m : ℕ} (hik : i ≤ k) (hkm : k ≤ m) (x : GL i) :
+theorem tr_tr {i k m : ℕ} (hik : i ≤ k) (hkm : k ≤ m) (x : Lvl i) :
     tr k m hkm (tr i k hik x) = tr i m (hik.trans hkm) x := by
   induction m, hkm using Nat.le_induction with
   | base => exact tr_self k _
@@ -102,25 +102,25 @@ theorem tr_injective (k m : ℕ) (h : k ≤ m) : Function.Injective (tr k m h) :
     rw [tr_succ h, tr_succ h] at hxy
     exact ih (up_injective m hxy)
 
-instance directedSystem_tr : DirectedSystem GL (fun i k h ↦ ⇑(tr i k h)) where
+instance directedSystem_tr : DirectedSystem Lvl (fun i k h ↦ ⇑(tr i k h)) where
   map_self i x := tr_self i x
   map_map _ _ _ hik hkm x := tr_tr hik hkm x
 
 /-- The direct limit of the finite groups. -/
-def Tar : Type := DirectLimit GL tr
+def Tar : Type := DirectLimit Lvl tr
 
-instance : Group Tar := inferInstanceAs (Group (DirectLimit GL tr))
+instance : Group Tar := inferInstanceAs (Group (DirectLimit Lvl tr))
 
 /-- The inclusion of a level into the limit. -/
-def incl (n : ℕ) : GL n →* Tar where
-  toFun x := (Quotient.mk _ ⟨n, x⟩ : DirectLimit GL tr)
+def incl (n : ℕ) : Lvl n →* Tar where
+  toFun x := (Quotient.mk _ ⟨n, x⟩ : DirectLimit Lvl tr)
   map_one' := (DirectLimit.one_def (f := tr) n).symm
   map_mul' x y := (DirectLimit.mul_def (f := tr) n x y).symm
 
 theorem incl_injective (n : ℕ) : Function.Injective (incl n) :=
   DirectLimit.mk_injective tr tr_injective n
 
-theorem incl_up (n : ℕ) (x : GL n) : incl (n + 1) (up n x) = incl n x := by
+theorem incl_up (n : ℕ) (x : Lvl n) : incl (n + 1) (up n x) = incl n x := by
   have h : tr n (n + 1) n.le_succ x = up n x := by
     rw [tr_succ le_rfl, tr_self]
   rw [← h]
@@ -135,8 +135,8 @@ theorem range_incl_mono : Monotone fun n ↦ (incl n).range := by
   rintro _ ⟨x, rfl⟩
   exact ⟨up n x, incl_up n x⟩
 
-instance finite_GL (n : ℕ) : Finite (GL n) :=
-  Finite.of_injective (fun x : GL n ↦ (x : Matrix (Fin 3) (Fin 3) (Lev (n + 1))))
+instance finite_Lvl (n : ℕ) : Finite (Lvl n) :=
+  Finite.of_injective (fun x : Lvl n ↦ (x : Matrix (Fin 3) (Fin 3) (Lev (n + 1))))
     fun _ _ h ↦ Units.ext h
 
 /-- Every finitely generated subgroup of the limit is finite. -/
@@ -176,7 +176,7 @@ theorem gam_hasKazhdanPropertyT : HasKazhdanPropertyT.{0, 0} Gam :=
 /-- The endomorphism given by a shift of the ring. -/
 def phi (i : Bool) : Gam →* Gam :=
   ((cornerUnitHom (alpha i)).comp Gam.subtype).codRestrict Gam fun g ↦
-    elementaryGroup_map_cornerUnitHom_le (alpha i) ⟨g, g.2, rfl⟩
+    elementaryGroup_map_cornerUnitHom_le (alpha i) ⟨g.1, g.2, rfl⟩
 
 /-- The value at the word `w`, as an element of the limit group. -/
 def theta (w : List Bool) : Gam →* Tar :=
@@ -185,8 +185,8 @@ def theta (w : List Bool) : Gam →* Tar :=
 theorem theta_same (i : Bool) (w : List Bool) (g : Gam) :
     theta (i :: w) (phi i g) = theta w g := by
   have h1 : (cornerUnitHom (ev (i :: w))
-      (cornerUnitHom (alpha i) (g : (Matrix (Fin 3) (Fin 3) selfRing)ˣ)) : GL (w.length + 1)) =
-      up w.length (cornerUnitHom (ev w) (g : (Matrix (Fin 3) (Fin 3) selfRing)ˣ)) :=
+      (cornerUnitHom (alpha i) g.1) : Lvl (w.length + 1)) =
+      up w.length (cornerUnitHom (ev w) g.1) :=
     (cornerUnitHom_comp_apply (ev (i :: w)) (alpha i) ((ev (i :: w)).comp (alpha i))
       (fun _ ↦ rfl) _).symm.trans
       (cornerUnitHom_comp_apply (corner (w.length + 1)) (ev w) ((ev (i :: w)).comp (alpha i))
@@ -196,7 +196,7 @@ theorem theta_same (i : Bool) (w : List Bool) (g : Gam) :
 theorem theta_ne {i j : Bool} (h : j ≠ i) (w : List Bool) (g : Gam) :
     theta (j :: w) (phi i g) = 1 := by
   have h1 : cornerUnitHom (ev (j :: w))
-      (cornerUnitHom (alpha i) (g : (Matrix (Fin 3) (Fin 3) selfRing)ˣ)) = 1 :=
+      (cornerUnitHom (alpha i) g.1) = 1 :=
     (cornerUnitHom_comp_apply (ev (j :: w)) (alpha i) ((ev (j :: w)).comp (alpha i))
       (fun _ ↦ rfl) _).symm.trans
       (cornerUnitHom_eq_one _ (ev_alpha_ne h w) _)
@@ -204,7 +204,7 @@ theorem theta_ne {i j : Bool} (h : j ≠ i) (w : List Bool) (g : Gam) :
 
 theorem theta_nil (i : Bool) (g : Gam) : theta [] (phi i g) = 1 := by
   have h1 : cornerUnitHom (ev [])
-      (cornerUnitHom (alpha i) (g : (Matrix (Fin 3) (Fin 3) selfRing)ˣ)) = 1 :=
+      (cornerUnitHom (alpha i) g.1) = 1 :=
     (cornerUnitHom_comp_apply (ev []) (alpha i) ((ev []).comp (alpha i))
       (fun _ ↦ rfl) _).symm.trans
       (cornerUnitHom_eq_one _ (ev_alpha_nil i) _)
