@@ -1,10 +1,16 @@
 # The character kernel in Kochloukova's even Artin group on four vertices is finitely generated
 
-The Bieri-Neumann-Strebel invariant Σ¹(G) of a finitely generated group G decides which kernels of
-characters of G are finitely generated. For Artin groups a conjecture describes it through the
-defining graph. Kochloukova gave an even Artin group on four vertices and a character χ for which the
-conjecture predicts that Ker(χ) is not finitely generated, and left open whether this is so. Here it is
-proved, and checked in Lean, that Ker(χ) **is** finitely generated.
+**The Σ¹-conjecture for Artin groups is false, already for Kochloukova's test case of 2020.** The
+paper, quoted below, gives an even Artin group on four vertices and a character χ, says that the
+conjecture predicts that Ker(χ) is not finitely generated, and leaves open whether this is so. Here it is proved, and checked in
+Lean, that Ker(χ) **is** finitely generated (`kochloukova_kernel_fg`). The kernel is also finitely
+generated if the label 6 in the example is replaced by 2q, for every odd q
+(`kochloukova_kernel_fg_of_odd`). The step from the kernel to the conjecture is a theorem of Bieri,
+Neumann and Strebel; it is not formalized here.
+
+The invariant Σ¹(G) of Bieri, Neumann and Strebel, for a finitely generated group G, decides which
+kernels of characters of G are finitely generated. The conjecture describes it for Artin groups through
+the defining graph.
 
 ## The question
 
@@ -24,8 +30,8 @@ The conjecture is printed as Conjectures 1.1 and 2.16 of M. Escartín-Ferrer, *O
 Σ²-invariants of Artin groups*, arXiv:2501.08692v3, and is credited there to K. Almeida, J. Group Theory
 21 (2018), 189-228. That paper lists the families for which it is proved. No earlier answer to the
 question was found in searches of arXiv, Zenodo, OpenAlex, zbMATH, papers citing the sources, the web
-and the Palomar registry on 15 and 16 December 2026. The full text of K. Almeida and D. Kochloukova,
-Comm. Algebra 43 (2015), 702-718, was not available to us.
+and the Palomar registry on 15 and 16 December 2026. MathSciNet and Google Scholar were not searched.
+The full text of K. Almeida and D. Kochloukova, Comm. Algebra 43 (2015), 702-718, was not available to us.
 
 K. Almeida and L. Mendonça, arXiv:2512.16039v1 (17 December 2025), Section 6.2, still speak of "an ongoing
 general conjecture for Artin groups". E. Hartmann, *Computer-assisted methods in Σ-theory*,
@@ -35,6 +41,13 @@ there. Two known families do not contain the example. Theorem A of Kochloukova's
 closed reduced path with all labels greater than 2 has odd length; here u, v, w, s is such a path of
 length 4. Theorem 1.3 of M. Escartín-Ferrer and C. Martínez-Pérez, arXiv:2309.03091, asks for one prime
 that divides half of every even label greater than 2; here these halves are 2, 2, 2 and 3.
+
+There is no conflict with the theorem of arXiv:2501.08692v3 that the conjecture holds for balanced Artin
+groups, because the present group is not balanced. A balanced graph has a colouring of its edges in which
+the halves of the labels of each colour have a common prime divisor and every closed path of even length
+contains exactly two or zero edges of each colour. Here the edges with label greater than 2 form the
+4-cycle u, v, w, s with halves 2, 2, 2 and 3. The edge with half 3 has a colour of its own, which occurs
+once on this cycle.
 
 ## The statement
 
@@ -67,11 +80,13 @@ All three lie in Ker(χ).
 
 ## Checking it
 
-`comparator-sigma1-artin.json` names the compared theorems. The workflow
-`Palomar package` builds the package, prints the axioms of the compared theorems
-(only `propext`, `Classical.choice` and `Quot.sound` are allowed) and runs the
-complete Palomar preflight. `Sigma1Artin/ModelTests.lean` tries the definitions on
-known examples and is not part of the statement.
+`comparator-sigma1-artin.json` names the compared theorems. The workflow `Palomar package` builds the
+package and prints the axioms of the compared theorems; only `propext`, `Classical.choice` and
+`Quot.sound` are allowed. Then every proof was checked a second time in Lean's kernel, with `leanchecker`
+on the modules `Solution` and `ModelTests`; Mathlib was not checked again. This passed in run 49861688224
+on commit ce10962dd0de. The workflow runs the complete Palomar preflight only when the commit message
+asks for it. `Sigma1Artin/ModelTests.lean` tries the definitions on known examples and is not part of the
+statement.
 
 ## How it was made
 
