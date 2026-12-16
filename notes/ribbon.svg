@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 430" font-family="Helvetica, Arial, sans-serif">
+<title>The ribbon</title>
+<rect width="1100" height="430" fill="#ffffff"/>
+<defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f6fb5"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f8f5f"/></marker>
+</defs>
+<text x="270.0" y="32.0" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">Cut, stretch or shrink, glue</text>
+<path d="M40 116L270.0 116L500.0 266L385.0 266Z" fill="#f2a72e" stroke="#f2a72e" stroke-width="0.8" fill-opacity="0.35"/>
+<path d="M270.0 116L385.0 116L270.0 266L40 266Z" fill="#9dbede" stroke="#9dbede" stroke-width="0.8" fill-opacity="0.35"/>
+<path d="M385.0 116L500.0 116L385.0 266L270.0 266Z" fill="#afd3a8" stroke="#afd3a8" stroke-width="0.8" fill-opacity="0.35"/>
+<rect x="40.0" y="70.0" width="230.0" height="46.0" fill="#f2a72e" stroke="#1f2328" stroke-width="1.4" rx="0"/>
+<text x="155.0" y="99.0" font-size="16" fill="#1f2328" text-anchor="middle" font-weight="bold">0</text>
+<rect x="385.0" y="266.0" width="115.0" height="46.0" fill="#f2a72e" stroke="#1f2328" stroke-width="1.4" rx="0"/>
+<text x="442.5" y="295.0" font-size="16" fill="#1f2328" text-anchor="middle" font-weight="bold">11</text>
+<rect x="270.0" y="70.0" width="115.0" height="46.0" fill="#9dbede" stroke="#1f2328" stroke-width="1.4" rx="0"/>
+<text x="327.5" y="99.0" font-size="16" fill="#1f2328" text-anchor="middle" font-weight="bold">10</text>
+<rect x="40.0" y="266.0" width="230.0" height="46.0" fill="#9dbede" stroke="#1f2328" stroke-width="1.4" rx="0"/>
+<text x="155.0" y="295.0" font-size="16" fill="#1f2328" text-anchor="middle" font-weight="bold">0</text>
+<rect x="385.0" y="70.0" width="115.0" height="46.0" fill="#afd3a8" stroke="#1f2328" stroke-width="1.4" rx="0"/>
+<text x="442.5" y="99.0" font-size="16" fill="#1f2328" text-anchor="middle" font-weight="bold">11</text>
+<rect x="270.0" y="266.0" width="115.0" height="46.0" fill="#afd3a8" stroke="#1f2328" stroke-width="1.4" rx="0"/>
+<text x="327.5" y="295.0" font-size="16" fill="#1f2328" text-anchor="middle" font-weight="bold">10</text>
+<text x="270.0" y="346.0" font-size="16" fill="#1f2328" text-anchor="middle">0z goes to 11z,   10z goes to 0z,   11z goes to 10z</text>
+<text x="270.0" y="372.0" font-size="15" fill="#57606a" text-anchor="middle">The beginning is replaced, the endless rest z stays.</text>
+<text x="830.0" y="32.0" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">A move that shrinks the room 0</text>
+<rect x="600.0" y="62.0" width="215.0" height="36.0" fill="#f2a72e" stroke="#1f2328" stroke-width="1.4" rx="0"/>
+<text x="707.5" y="86.0" font-size="16" fill="#1f2328" text-anchor="middle" font-weight="bold">0</text>
+<rect x="815.0" y="62.0" width="107.5" height="36.0" fill="#9dbede" stroke="#1f2328" stroke-width="1.4" rx="0"/>
+<text x="868.8" y="86.0" font-size="16" fill="#1f2328" text-anchor="middle" font-weight="bold">10</text>
+<rect x="922.5" y="62.0" width="107.5" height="36.0" fill="#afd3a8" stroke="#1f2328" stroke-width="1.4" rx="0"/>
+<text x="976.2" y="86.0" font-size="16" fill="#1f2328" text-anchor="middle" font-weight="bold">11</text>
+<text x="1042.0" y="86.0" font-size="13" fill="#57606a" text-anchor="start">start</text>
+<line x1="815.0" y1="102.0" x2="815.0" y2="132.0" stroke="#57606a" stroke-width="1.6" marker-end="url(#b)"/>
+<rect x="600.0" y="136.0" width="107.5" height="36.0" fill="#f2a72e" stroke="#1f2328" stroke-width="1.4" rx="0"/>
+<rect x="707.5" y="136.0" width="107.5" height="36.0" fill="#9dbede" stroke="#1f2328" stroke-width="1.4" rx="0"/>
+<rect x="815.0" y="136.0" width="215.0" height="36.0" fill="#afd3a8" stroke="#1f2328" stroke-width="1.4" rx="0"/>
+<text x="1042.0" y="160.0" font-size="13" fill="#57606a" text-anchor="start">once</text>
+<line x1="815.0" y1="176.0" x2="815.0" y2="206.0" stroke="#57606a" stroke-width="1.6" marker-end="url(#b)"/>
+<rect x="600.0" y="210.0" width="53.8" height="36.0" fill="#f2a72e" stroke="#1f2328" stroke-width="1.4" rx="0"/>
+<rect x="653.8" y="210.0" width="53.8" height="36.0" fill="#9dbede" stroke="#1f2328" stroke-width="1.4" rx="0"/>
+<rect x="707.5" y="210.0" width="322.5" height="36.0" fill="#afd3a8" stroke="#1f2328" stroke-width="1.4" rx="0"/>
+<text x="1042.0" y="234.0" font-size="13" fill="#57606a" text-anchor="start">twice</text>
+<line x1="815.0" y1="250.0" x2="815.0" y2="280.0" stroke="#57606a" stroke-width="1.6" marker-end="url(#b)"/>
+<rect x="600.0" y="284.0" width="26.9" height="36.0" fill="#f2a72e" stroke="#1f2328" stroke-width="1.4" rx="0"/>
+<rect x="626.9" y="284.0" width="26.9" height="36.0" fill="#9dbede" stroke="#1f2328" stroke-width="1.4" rx="0"/>
+<rect x="653.8" y="284.0" width="376.2" height="36.0" fill="#afd3a8" stroke="#1f2328" stroke-width="1.4" rx="0"/>
+<text x="1042.0" y="308.0" font-size="13" fill="#57606a" text-anchor="start">3 times</text>
+<text x="830.0" y="346.0" font-size="16" fill="#1f2328" text-anchor="middle">0z goes to 00z,   10z goes to 01z,   11z goes to 1z</text>
+<text x="830.0" y="372.0" font-size="15" fill="#57606a" text-anchor="middle">Repeated, it squeezes the room 0 towards the point 000...</text>
+<text x="550.0" y="410.0" font-size="15" fill="#1f2328" text-anchor="middle">The number of pieces grows slowly: each further letter adds at most a fixed number of cuts.</text>
+</svg>

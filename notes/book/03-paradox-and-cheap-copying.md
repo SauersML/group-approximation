@@ -16,7 +16,7 @@ The *letters* are finitely many moves that generate everything else, and the *le
 
 ![The baker trick](pictures/baker.svg)
 
-For more than a million strips take $k = 20$: forty letters $F$ and one $s$. If $s$ also changes $y$, a few more maps like $F$ are needed, and the cost is still about $k$. The second direction of the square stores the addresses. This happens in Brin's group $2V$, the group of all moves of the square that cut it into finitely many rectangles and replace the first digits on each. Thompson's group $V$ does the same with one string only. It has no place for the addresses.
+For more than a million strips take $k = 20$: forty letters $F$ and one $s$. If $s$ also changes $y$, a few more maps like $F$ are needed, and the cost is still about $k$. The second direction of the square stores the addresses. This happens in Brin's group $2V$, the group of all moves of the square that cut it into finitely many rectangles and replace the first digits on each. Thompson's group $V$ does the same with one string only. It has no place for the addresses. ([A lesson on both groups](../ribbon-and-square.md))
 
 ## 3.2 The definition
 

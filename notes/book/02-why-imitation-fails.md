@@ -67,7 +67,7 @@ So the proof is complete, up to the list of the ten programs in Detail A of the 
 
 Imitation, in the sense of this book, allows small errors. For finitely many moves $g, k$ the matrix of $gk$ need only be close to the product of the matrices. Then one has to be careful with dimensions. Take two matrices equal to the identity, and all products of them. These span a space of dimension 1. After a tiny change of the two matrices the products can span all matrices, a space of dimension $d^2$.
 
-The gap is real. Thompson's group $V$ is infinite, simple and finitely generated, so by a classical theorem of Malcev **[published]** ([proof](../shadow-mod-p.md)) its only homomorphism to matrices of finite size over a field is the trivial one. Yet permutations of finite sets imitate it as well as one likes **[preprint]** ([page](../../research/thompson-v-is-sofic.md)). *Having no exact finite pictures is common. Having no approximate ones is a much stronger property.*
+The gap is real. Thompson's group $V$ is infinite, simple and finitely generated ([proof](../ribbon-and-square.md)), so by a classical theorem of Malcev **[published]** ([proof](../shadow-mod-p.md)) its only homomorphism to matrices of finite size over a field is the trivial one. Yet permutations of finite sets imitate it as well as one likes **[preprint]** ([page](../../research/thompson-v-is-sofic.md)). *Having no exact finite pictures is common. Having no approximate ones is a much stronger property.*
 
 What can still be counted depends on how the errors are measured. In what follows the length $|m|$ of a matrix $m$ of size $d$ is given by $|m|^2$, the sum of the squares of the absolute values of its entries, divided by $d$. All moves are again given by unitary matrices.
 
