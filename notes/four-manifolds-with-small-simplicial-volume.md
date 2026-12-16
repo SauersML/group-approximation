@@ -1,5 +1,7 @@
 # Four-manifolds with one fixed fundamental group and simplicial volumes tending to zero
 
+**What was known, and what is new.** Simplicial volumes of closed oriented 4-manifolds come as close to zero as you like, and are even dense in the positive real numbers, *if the fundamental group may change from manifold to manifold*: N. Heuer and C. Löh, [arXiv 1904.04539](https://arxiv.org/abs/1904.04539), Theorem A. New here is only that one fixed group is enough. Many other groups do have a gap at zero.
+
 **Statement.** There is one finitely presented group P such that for every ε > 0 there is a closed oriented connected 4-manifold N with fundamental group P and simplicial volume 0 < ‖N‖ < ε. We can take
 
 P = ⟨ SL_2(ℤ[1/2]), s | s g s⁻¹ = g² ⟩ × π_1(surface of genus two), where g is the matrix with rows (0, −1) and (1, 1/2).
