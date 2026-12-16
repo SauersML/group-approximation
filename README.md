@@ -42,7 +42,7 @@ rooms, and hide a switch in each of a hundred further rooms: what the rooms see 
 **NOT PEER REVIEWED.** Prepared with AI assistance. It was read by AI agents of the
 same project only: a referee that had no part in the work derived every step of both proofs again and found no gap,
 and a second reader redid every calculation as a student would. That was version 11; the changes
-of wording since then were read by other agents of the project. No human expert has
+since then, among them a shorter form of three steps of the first proof, were read by other agents of the project. No human expert has
 checked it. Here are the [reports](notes/short-proof/referee-report.md).
 
 **In Lean.** The theorem is proved in Lean 4 with Mathlib for this group, with both proofs, along
@@ -51,6 +51,8 @@ and [`paperGroup_usual`](GroupApproximation/TwoTapes/Hotel/Usual.lean) for the u
 commit 580b5b48e), without assumptions beyond Lean's three standard axioms. All files of the
 project that it needs were compiled afresh and checked a second time by Lean's kernel
 ([run 49778310959](https://github.com/SauersML/group-approximation/actions/runs/49778310959), [log](notes/short-proof/lean-cold-build-580b5b48e.txt)).
+Three steps of the first proof have a new form since then; it is in Lean too (commit 6716b2516), but was not yet
+compiled afresh or checked a second time.
 [This page](notes/short-proof/lean.md) compares paper and Lean, statement by statement. No human
 expert has read the formal statements. Two existence theorems were proved in Lean before, for a group
 that is built like this one: there is a finitely presented group that is not sofic, not hyperlinear and not MF

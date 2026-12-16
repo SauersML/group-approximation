@@ -1,6 +1,6 @@
 """THESE ARE TESTS ON EXAMPLES. THEY ARE NOT A PROOF, and they do not replace one.
 
-check_numbers.py tests statements of "A group that finite matrices cannot imitate" (version 11) on random examples.
+check_numbers.py tests statements of "A group that finite matrices cannot imitate" (version 13) on random examples.
 Needs only numpy.  Run: python3 check_numbers.py [rounds]    (10 rounds by default)
 
 Section 1 and Detail A are tested by letting the moves act on random states of the hotel; there is no rounding there.
@@ -381,29 +381,65 @@ def test_copies_are_free(n):
         le('3  sum |y_i|^2 <= |u|^2 + n^2 theta (gamma E)^2', sum(length(y)**2 for y in ys), length(u)**2 + n*n * theta * G**2)
 
 
-# ==================================================================== Section 4, Step 2
-def test_no_cancelling():
-    k = int(rng.integers(1, 4))
-    zero, cc = np.zeros((k, k)), unitary(k)
-    xx = np.block([[zero, cc], [star(cc), zero]])      # the switch; the check is diag(1,-1), and it carries xx to -xx
-    zz = np.diag([1.] * k + [-1.] * k)
-    unit = lambda m: m / size(m[None])
-    m, m2 = gauss(2, 2*k)
-    calm, calm2 = unit(m + zz @ m @ zz), unit(m2 + zz @ m2 @ zz)
-    if rng.random() < .5:                              # the errors point where they help cancelling most
-        err, err2 = -xx @ calm2, -xx @ calm
+# ==================================================================== Section 4, Steps 1 to 3
+def test_step_1_of_counting():                         # eigenvalues >= 0 with average 1/6 (lambda = 1): how many are > 7/10?
+    D = int(rng.integers(1, 60))
+    if rng.random() < .5:                              # as many as possible just above 7/10, the rest 0
+        k = int(D / 6 / .7000001)
+        t = np.array([.7000001] * k + [0.] * (D - k))
     else:
-        err, err2 = unit(m - zz @ m @ zz), unit(m2 - zz @ m2 @ zz)
+        t = rng.random(D)**rng.choice([1, 3, 9])
+        t = t * D / 6 / t.sum()
+    le('4  Step 1: average <= 1/6, then at most D/4 eigenvalues are > 7/10', np.sum(t > .7), D / 4)
+
+
+def test_doubling():
+    k = 2 * int(rng.integers(1, 4))                    # the space is C^2 (room n+1) times C^k (room i and the rest)
+    L2 = lambda y: size2(y[None])
+    L = lambda y: L2(y)**.5
+    g = unitary(2*k)                                   # everything is seen in a random basis
+    see = lambda m: g @ m @ star(g)
+    zz = see(np.kron(SZ, np.eye(k)))                   # the check z'
+    xx = see(np.kron(SX, np.eye(k)))                   # the switch x'; the check carries it to -xx
+    s = see(np.kron(np.eye(2), reflection(k)))         # s_i: it commutes with both
+    P = lambda m: (m + zz @ m @ zz) / 2
+    move = lambda m: s @ m @ s
     scale = 10.**rng.uniform(-1, 1)
-    v1 = calm + .078 * rng.choice([1, rng.random()]) * err
-    w0 = scale * (calm2 + .078 * rng.choice([1, rng.random()]) * err2)
-    v, w = v1 / .95, w0 / .95                          # v' = Lambda_i v = 0.95 v,  and w0 = Lambda_i w
-    L = lambda y: size(y[None])
-    if L(zz @ v1 @ zz - v1) > .15 * L(v) or L(zz @ w0 @ zz - w0) > .15 * L(w):
-        raise SystemExit('bad example in test_no_cancelling')
-    uu = v1 + xx @ w0
-    le('4  Step 2: |v|^2 + |w|^2 <= 4|u|^2', L(v)**2 + L(w)**2, 4 * L(uu)**2)
-    le('4  Step 2: 4/5 of the larger one of |v|, |w| is <= |u|', .8 * max(L(v), L(w)), L(uu))
+    a, b = gauss(2, 2*k)
+    b = scale * b
+    if rng.random() < .5:                              # then a + x'b = 0: without P the two would cancel completely
+        b = -xx @ a
+    ip = lambda y, y2: np.trace(star(y) @ y2) / len(y)
+    eq("4  Step 2: Pa and x'Pb are perpendicular", ip(P(a), xx @ P(b)) / (L(a) * L(b)), 0)
+    le('4  Step 2: |Pa| <= |a|', L(P(a)), L(a))
+    r = turn(2*k, rng.choice([.001, .01, .1]))         # a switch that the check does not carry exactly to its negative
+    x2 = r @ xx @ star(r)
+    gap = np.linalg.norm(zz @ x2 @ zz + x2, 2)
+    le("4  Step 2: |<Pa,x'Pb>| <= (1/2) ||z'x'z'+x'|| |a||b|", abs(ip(P(a), x2 @ P(b))), gap / 2 * L(a) * L(b))
+    # v within 1/20 of a matrix that z' leaves alone; this matrix stands for P Lambda_i v
+    pairs = []
+    for size_ in (1., scale):
+        calm = P(gauss(1, 2*k)[0])
+        calm = calm / L(calm)
+        if rng.random() < .5:
+            v = calm * 20/19                           # the worst case: P Lambda_i v = (19/20) v
+        else:
+            e = gauss(1, 2*k)[0]
+            v = calm + e / L(e) / 21
+        if L(calm - v) > L(v) / 20 * (1 + 1e-9):
+            raise SystemExit('bad example in test_doubling')
+        pairs.append((size_ * calm, size_ * v))
+    (Pv, v), (Pw, w) = pairs
+    le('4  Step 2: 9/10 |v|^2 <= |P Lambda_i v|^2', .9 * L2(v), L2(Pv))
+    u = Pv + xx @ Pw
+    eq('4  Step 2: |u|^2 = |P Lambda_i v|^2 + |P Lambda_i w|^2', L2(u) / (L2(Pv) + L2(Pw)), 1)
+    le('4  Step 2: 4/5 (|v|^2 + |w|^2) <= |u|^2', .8 * (L2(v) + L2(w)), L2(u))
+    # Step 3, with any matrices m, m2 in the place of Lambda_i v, Lambda_i w
+    m, m2 = gauss(2, 2*k)
+    m2 = scale * m2
+    u, a, b = P(m) + xx @ P(m2), move(m) - m, move(m2) - m2
+    eq("4  Step 3: s_i u - u = Pa + x'Pb", (move(u) - u) / L(u), (P(a) + xx @ P(b)) / L(u))
+    le('4  Step 3: |s_i u - u|^2 <= |a|^2 + |b|^2', L2(move(u) - u), L2(a) + L2(b))
 
 
 # ==================================================================== Section 6 and Detail D
@@ -570,10 +606,12 @@ def test_view(d):
 def test_constants():
     ell, K = max(len(word_infinity(k)) for k in range(10)), 1450
     eq('N  K = (12^2 + 1) * 10 = 1450', (ell**2 + 1) * len(S), K)
-    eq('N  Section 4: n = 100 K = 145000', 100 * K, 145000)
-    le('N  Section 4: 4/50 <= 1/12', 4/50, 1/12)
-    le('N  Section 4: 2 * 1/12 * 4 <= 3/4', 2 * 4 / 12, 3/4)
-    le('N  Section 4: 2 * (5/4)^2 <= 4', 2 * (5/4)**2, 4)
+    eq('N  Section 4: n = 6 K = 8700', 6 * K, 8700)
+    le('N  Section 4: 1/6 < 1/4 * 7/10', 1/6, 1/4 * 7/10)
+    le('N  Section 4: 9/10 <= (19/20)^2', 9/10, (19/20)**2)
+    le('N  Section 4: 4/5 < 9/10', 4/5, 9/10)
+    eq('N  Section 4: 7/10 = 7/8 * 4/5', 7/10, 7/8 * 4/5)
+    le('N  Section 4: 7/8 < 9/10', 7/8, 9/10)
     eta, n = 1e-6, 1.5e11
     le('N  Section 8: 100 K / eta <= 1.5e11', 100 * K / eta, n)
     le('N  Section 8: 36 K / (eta n) <= 0.36', 36 * K / (eta * (100 * K / eta)), .36)
@@ -590,7 +628,8 @@ for _ in range(ROUNDS):
         test_lists(d)
         test_score(d)
     for _ in range(5):
-        test_no_cancelling()
+        test_step_1_of_counting()
+        test_doubling()
         test_equal_pieces()
     for d in (1, 2, 3):
         test_step_1(d)
