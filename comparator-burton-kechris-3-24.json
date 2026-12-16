@@ -1,0 +1,6 @@
+{
+  "challenge_module": "BurtonKechris324.Challenge",
+  "solution_module": "BurtonKechris324.Solution",
+  "theorem_names": ["BurtonKechris324.problem_3_24"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

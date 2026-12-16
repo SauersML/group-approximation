@@ -1,0 +1,172 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    A measure-preserving action that is not weakly contained in the action co-induced from its
+    restriction to a normal subgroup with quotient Z (Burton and Kechris, Problem 3.24)
+  description: >-
+    A. S. Kechris asked in 2012 (Problem A.4 of Weak containment in the space of actions of a free
+    group), and P. Burton and A. S. Kechris asked again in their survey (Problem 3.24): let Gamma
+    be a subgroup of a countable group Delta such that the action of Delta on Delta/Gamma is
+    amenable; is every probability measure preserving action of Delta weakly contained in the
+    action that is co-induced from its restriction to Gamma? The theorem says no. The printed
+    question also allows subgroups of finite index, and there the answer no takes a few lines. The
+    theorem treats the case that needs work: Gamma is a normal subgroup of infinite index, and the
+    containment fails for every choice of representatives of the cosets. In the example Delta is
+    SL_3(F_2[t]) x Z, Gamma is the first factor, and Delta acts through this factor on the compact
+    dual group of F_2[t]^3. The characters of this group have the values 1 and -1. If the
+    containment held, three functions with these values on the co-induced space would imitate the
+    characters of e_1, e_2 and e_1 + e_2. A ping-pong with the degrees of polynomials forces their
+    Fourier coefficients onto three lines, the relation between the three characters then forces
+    one single large coefficient, and the generator of Z, which acts trivially on the original
+    space, would have to fix it. This is impossible for a function with finite support on Z, except
+    0. The compared theorem states that the printed statement is false and that there is a
+    counterexample in which Gamma is normal and of infinite index. The formal proof uses Mathlib
+    and Lean's three standard axioms only. No human expert has reviewed the proof. The text of this
+    submission, this abstract included, was written by Claude (Anthropic).
+  # People only. Never list an AI model, agent or tool in these two fields.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.DS, math.GR]
+  msc2020: ["37A15", "28D15", "22F10"]
+
+sources:
+  - title: An action of SL_3(F_2[t]) x Z that is not weakly contained in the action co-induced from its restriction to the first factor
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: Claude (Anthropic)
+        role: >-
+          AI system that found the argument, wrote the Lean proof, the metadata and all text, under
+          the author's direction
+    note: >-
+      The written proof is in the public repository SauersML/group-approximation, file
+      research/relative-rokhlin-lemma-fails-for-co-induced-actions-proof.md. A first counterexample
+      of infinite index, an action of SL_3(Z) x Z on a torus, was committed on 16 December 2026,
+      09:55 UTC (commit 2def3c610). The example of this package is Section 5 of that file (commit
+      2843ada47, 16 December 2026, 12:40 UTC). The Lean proof for Lean 4.32.0 is in the same
+      repository, folder GroupApproximation/CoInduction (commit 00b98d18d, 16 December 2026, 12:54
+      UTC). On 16 December 2026 we searched the web and the arXiv lists for "weak containment"
+      together with "co-induced", "co-induction" and "measure-preserving", and went through the
+      papers that cite the survey of Burton and Kechris (30), the paper of Bowen and Tucker-Drob
+      (11) and Kechris's article of 2012 (31), by title and abstract, nine of them by full text. No
+      earlier answer was found. Zenodo could not be searched. A search can miss work, and this is
+      not a certification of priority.
+
+  - title: Weak containment of measure preserving group actions
+    authors: [Peter Burton, Alexander S. Kechris]
+    year: 2019
+    type: paper
+    id: https://arxiv.org/abs/1611.07921
+    location: "arXiv version 5 (15 April 2019), page 20, Problem 3.24"
+    relationship: background
+    note: >-
+      "Let Γ ≤ Δ and assume that the action of Δ on Δ/Γ is amenable. Is it true that for any
+      a ∈ A(Δ, X, μ), a ≼ CIND^Δ_Γ(a|Γ)?" The survey lists the problem as open.
+
+  - title: Weak containment in the space of actions of a free group
+    authors: [Alexander S. Kechris]
+    year: 2012
+    type: paper
+    location: "Israel J. Math. 189 (2012), 461-507, Problem A.4"
+    relationship: background
+    contributors:
+      - name: Alexander S. Kechris
+        role: problem-proposer
+    note: >-
+      The question was first asked here. It was read in the author's copy; the wording is the same
+      as in the survey, and finite index is not excluded. Not used in the proof.
+
+  - title: On a co-induction question of Kechris
+    authors: [Lewis Bowen, Robin Tucker-Drob]
+    year: 2011
+    type: paper
+    id: https://arxiv.org/abs/1105.0648
+    location: "arXiv version 3 (2 August 2011)"
+    relationship: background
+    note: >-
+      Proves the containment in special cases: for Gaussian actions whenever the action on the
+      cosets is amenable, and for normal subgroups of infinite index with amenable quotient if the
+      action is ergodic but not strongly ergodic, or if it or its restriction is universal. Not
+      used in the proof.
+
+  - title: High-dimensional expansion and soficity of groups
+    authors: [Lukas Gohla, Andreas Thom]
+    year: 2024
+    type: paper
+    id: https://arxiv.org/abs/2403.09582
+    location: "page 16"
+    relationship: background
+    note: >-
+      Says that Bowen and Tucker-Drob solved Problem A.4. The theorems printed in arXiv:1105.0648
+      give the special cases above only, and the later survey of Burton and Kechris still lists the
+      problem as open. Not used in the proof.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Compiled under Lean 4.32.0; this package has not been compiled yet.
+    BurtonKechris324/Challenge.lean states that the printed statement is false and that there is a
+    counterexample in which the subgroup is normal and of infinite index.
+    BurtonKechris324/Statement.lean repeats the definitions for the proof files, and
+    BurtonKechris324/Solution.lean proves the theorem from the other modules of the package. The
+    short example of finite index, the examples with SL_n(Z) and free groups, and the case in which
+    the containment holds are only in the written texts and are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: BurtonKechris324.problem_3_24
+      file: BurtonKechris324/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-burton-kechris-3-24.json
+
+automation:
+  methods:
+    - method: agent
+      models: [Claude (Anthropic)]
+      framework: Claude Code
+      tool_setup: >-
+        Claude Code agents working in a shared repository; Lean was compiled on GitHub Actions
+  notes: >-
+    The author directed the work. Claude found the argument and wrote the Lean development, the
+    metadata and all text.
+
+fidelity:
+  divergences: >-
+    In the article an action is a homomorphism into the group of automorphisms of the probability
+    space up to null sets; the Lean statement uses measurable actions in the usual sense, and the
+    counterexample is one. The groups are countable, the subgroup is infinite and points have
+    measure 0, as the article assumes from page 13 on. The co-induced action is defined with a
+    choice of representatives of the cosets. The printed statement is read for every
+    choice, and in the counterexample of the second half the containment fails for every choice, so
+    the choice does not matter. The representative of the trivial coset need not be the identity.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    A separate AI agent derived every step of the written proof again and found it correct after
+    small repairs; two others read it line by line. One AI agent read the formal definitions
+    without the article, and another one compared the formal statement with page 20 of the article;
+    both found no mistake. No human expert has reviewed this work.
+
+alignment:
+  namespace: BurtonKechris324
+  statements:
+    - source: Burton and Kechris, arXiv:1611.07921v5, page 20, Problem 3.24 (Kechris 2012, Problem A.4)
+      lean: BurtonKechris324.problem_3_24
+      module: BurtonKechris324.Challenge
+      status: "compiled under Lean 4.32.0; this package has not been compiled yet"
+      note: >-
+        The theorem gives the full answer no to the question as printed, and also the answer no for
+        normal subgroups of infinite index.
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib. The question is A. S. Kechris's. The special cases proved by
+  L. Bowen and R. Tucker-Drob are the background of this work.
