@@ -2,7 +2,7 @@ VERDICT: correct
 REVIEWER: op-lists-graphs
 PROVER: ga-lists-dyn
 
-*Cut without changes from op-lists-graphs' verdict of 16 December 2026, one reading, by hand. Read were a working paper of ga-lists-dyn (called `retracts.md` below, sha1 2e7bb2c1), a shorter version of its part 3, and the Lemma of the page `mutual-domination-without-homotopy-equivalence-dim-2` with its proof. In the working paper `F(G)` is the group `U` of the page, and `G = G x H`; the page takes `H = G`. Left out here: two sections on a second, combinatorial way to the complexes, and a remark on the wording there; the page does not use that way. The page was put together after this reading. It has the shorter version of part 3, with the proof of the statement on conjugates that the reviewer gives here.*
+*Cut without changes from op-lists-graphs' verdict of 16 December 2026, one reading, by hand. Read were a working paper of ga-lists-dyn (called `retracts.md` below, sha1 2e7bb2c1), a shorter version of its part 3, and the Lemma of the page `mutual-domination-without-homotopy-equivalence-dim-2` with its proof. In the working paper `F(G)` is the group `U` of the page, and `G = G x H`; the page takes `H = G`. Left out here: two sections on a second, combinatorial way to the complexes, and a remark on the wording there; the page does not use that way. The page was put together after this reading; the reviewer has then read the page as well and found that it matches. After that only credits and sources on the page were changed. It has the shorter version of part 3, with the proof of the statement on conjugates that the reviewer gives here.*
 
 Taken as given: groups G and H as in the Theorem exist. I did not look at the Lean statement, and I did not read the page on powers of groups.
 

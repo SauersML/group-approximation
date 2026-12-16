@@ -51,7 +51,7 @@ One page for students, with a picture: [two copies of itself](../notes/new-branc
 - D. Kolodziejczyk, [arXiv:1411.1032](https://arxiv.org/abs/1411.1032): "Does there exist a finitely presented group which is not weakly Hopfian?" A group is weakly Hopfian if it is not a semidirect product `N x| H` with `N != 1` and `H` isomorphic to the group.
 - G. Paolini, [arXiv:2401.00079](https://arxiv.org/abs/2401.00079), end of the introduction: "it is a long-standing open problem whether there exists a f.p. non weakly Hopfian group."
 
-The theorem answers all of these questions with yes. (Kolodziejczyk's second problem asks for a finite aspherical presentation. Our group has none: it contains `Z^n` for every `n`, see below.)
+The theorem answers all of these questions with yes. The last two, on groups that are not weakly Hopfian, were answered before us and before Ji and Yang, by another group: a Lean proof by bufoproover, sent in by deetilya and merged on Left to Solve on 9 December 2026 ([MathOverflow 283336](https://lefttosolve.com/p/mo-283336), [pull request 235154](https://github.com/lefttosolve2/open-math-agents/pull/235154)). The statement there asks for a sequence of groups, each a proper retract of the one before; the proof takes the same finitely presented group `P` each time, with homomorphisms `f, g: P -> P` such that `g f = 1` and `g` is not injective. So `P` is not weakly Hopfian. We read the statement and the end of the proof, and did not run it. (Kolodziejczyk's second problem asks for a finite aspherical presentation. Our group has none: it contains `Z^n` for every `n`, see below.)
 
 **Known before, and credit.**
 
