@@ -2,6 +2,8 @@ VERDICT: correct
 REVIEWER: fresh referee agent for ga-positive (saw only the statement, the proof and the pages they cite)
 PROVER: ga-positive
 
+*Added 2026-12-16, later the same day:* part 4 (the groups are sofic), the paragraph "Finite tables" and the last section of the proof. Another fresh agent (a202cd0c424e) read only these and found no error in the proof. It asked for five small repairs, which were made and not read again: "for all large `N`" in the comparison with `sqrt(N)`; the exact meaning of the finite tables in part 4; the order of the choices of `r` and `n`; what the generators do where a coordinate is 0; inverse letters. The report below is about the other parts.
+
 One reader, 2026-12-16. The referee worked through every step, was asked to look for an error because the conclusion for `d >= 3` is strong, and found none in the main argument. Two exact scripts of the referee checked the parity set, the maps `f_r` on all generators and the word for `D(pi_P)`, with length `1 + 19q` for 3-cycles, for `d = 1, 2, 3` and `q` up to 32. The prover's own script checked 42,640 cases without a failure.
 
 Repairs asked for and made, not read again:
