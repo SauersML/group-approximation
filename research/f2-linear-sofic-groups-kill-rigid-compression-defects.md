@@ -6,13 +6,17 @@ title: An F_2-linear sofic group containing an infranormal Kazhdan pair has triv
 distinct_from:
   hyperlinear-groups-kill-rigid-compression-defects: that is the normalized Hilbert--Schmidt row, where property (T) supplies a spectral gap and only a size is missing; this is the normalized-rank row over F_2, where neither a (T) rounding nor a size is known.
   sofic-groups-kill-rigid-compression-defects: that is the established normalized-Hamming row; this is the row one class up, since sofic groups are F_2-linear sofic and F_2-linear sofic groups are weakly sofic.
-  weakly-sofic-groups-can-carry-rigid-defects: that is the established failure one class further up; this is the open intermediate row, which that failure does not decide.
+  weakly-sofic-groups-can-carry-rigid-defects: that is the established failure one class further up; this is the intermediate row, which that failure does not decide.
   rigid-compression-defect-normalization-dichotomy: that is the class-independent equivalence between killing defects and normalizing Kazhdan centralizers, with the witness construction; this is the F_2-linear sofic instance stated as a standalone target with its two payoffs.
+refuted_by:
+  - linear-sofic-nonsofic-in-every-characteristic
 artifacts:
   - research/artifacts/rigid-compression-defect-ladder-2026-09-11.md
 ---
 
-**OPEN, and a win--win.** The claim: for every countable `F_2`-linear sofic
+**REFUTED (2026-12-15)** by `linear-sofic-nonsofic-in-every-characteristic`: `EL_3(F_2[N])`, `N` a sofic group with a perfect compression pair, is `F_2`-linear sofic, and the
+defect of `EL_3(F_2[C])` is nontrivial. The refutation uses no preprint: only property (T), the defect, and linear soficity. So the second case below is the one that happens; its
+conclusion "nonsofic" does use Kun--Thom, Theorem B (arXiv:2608.06222, preprint). The text below was written while this was open. The claim was: for every countable `F_2`-linear sofic
 group `H` and every `Gamma <= G <= H` with `Gamma` and `G` Kazhdan and `Gamma`
 infranormal in `G`,
 
@@ -157,7 +161,7 @@ normalizes `C_U(sigma(Gamma))`.
     that does not come from atoms.
   - Not covered: pieces of sublinear dimension in perturbed models, and whether some
     other size on the (possibly commutative) relative commutant forbids strict
-    compression. This claim stays OPEN in both directions.
+    compression. This claim stayed open at that time.
 - **Matrix-unit models of Laurent pairs: normalization holds exactly (2026-09-17, lane
   `sw-071`, inverter).**
   - [[matrix-unit-rank-models-normalize-laurent-commutants]]: take a
@@ -169,4 +173,4 @@ normalizes `C_U(sigma(Gamma))`.
     normalization failure needs `rk(N_23 N_12) >= cn` on the Laurent vertex. Honest
     modules, degree truncations and Fourier boxes cannot host it.
   - Not covered: models violating the identity, such as regular modules of finite
-    quotients, and the non-Laurent Leavitt pair. This row stays OPEN.
+    quotients, and the non-Laurent Leavitt pair. The row stayed open at that time.

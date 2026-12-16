@@ -14,6 +14,9 @@ distinct_from:
 
 **ESTABLISHED** by route `approximable-base-faithful-lamp-ranks-defect-proof`.
 
+**Update (2026-12-15).** `DD(F_p-linear sofic)` is false for every prime `p`, and so is its version over `C` (`linear-sofic-nonsofic-in-every-characteristic`). So the hypothesis
+of part 2 never holds, and part 2 excludes nothing. Parts 1, 3, 4 and 5 are not affected. Where the text below calls these rows open, it is older.
+
 ## Setting
 
 - `Gamma < G` is the Kun--Thom Theorem E pair (`kun-thom-nonsofic-wreath`).

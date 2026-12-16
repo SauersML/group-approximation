@@ -11,7 +11,10 @@ refuted_by:
   - fg-simple-weakly-sofic-groups-are-sofic
 ---
 
-**OPEN.** There is a finitely generated simple group that is weakly sofic and not sofic. This is the
+**ESTABLISHED, given Kun--Thom Theorem B (arXiv:2608.06222, preprint; 2026-12-15)**, by `fg-simple-weakly-sofic-nonsofic-via-linear-sofic`: the simple Kazhdan group of
+`simple-kazhdan-linear-sofic-nonsofic-group` is linear sofic over `F_2`. The text below is older.
+
+There is a finitely generated simple group that is weakly sofic and not sofic. This is the
 negation of `fg-simple-weakly-sofic-groups-are-sofic`.
 
 **Sources of instances.**

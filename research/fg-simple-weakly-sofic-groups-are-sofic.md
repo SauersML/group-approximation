@@ -11,7 +11,10 @@ distinct_from:
   non-weakly-sofic-group-exists: that is the existence of a non-weakly-sofic group; this rigidity statement implies it through a simple Kazhdan envelope of the Kun--Thom wreath.
 ---
 
-**OPEN.** If `G` is a finitely generated simple group that is weakly sofic, then `G` is sofic.
+**REFUTED, given Kun--Thom Theorem B (arXiv:2608.06222, preprint; 2026-12-15)**, by `fg-simple-weakly-sofic-nonsofic-group-exists`, which now has a proof. The restriction to
+finitely presented groups is not decided: the group found there is not known to be finitely presented. The statement was:
+
+If `G` is a finitely generated simple group that is weakly sofic, then `G` is sofic.
 
 **Payoff.** It implies `non-weakly-sofic-group-exists`
 (`non-weakly-sofic-group-from-simple-weak-sofic-rigidity`). The Kazhdan case alone suffices, since

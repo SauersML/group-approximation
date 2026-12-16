@@ -8,7 +8,7 @@ distinct_from:
   hyperlinear-groups-kill-rigid-compression-defects: that is the normalized Hilbert--Schmidt row, where property (T) supplies rounding and only a size is missing; this is the rank row over C, where property (T) supplies no rounding.
   sofic-groups-kill-rigid-compression-defects: that is the established Hamming row; this is the row one class up, since sofic groups are linear sofic (Arzhantseva--Paunescu Proposition 4.5).
   rigid-compression-defect-normalization-dichotomy: that is the class-independent equivalence between killing defects and normalizing Kazhdan centralizers; this is the complex-linear instance as a standalone win--win target.
-  a-t-menable-groups-have-no-rigid-compression-defect: that shows rigid pairs inside an a-T-menable group are finite with trivial defect in every ambient group, with no approximation hypothesis; this is the open criterion for arbitrary rigid pairs inside complex-linear sofic ambient groups, whose payoff groups contain infinite Kazhdan pairs.
+  a-t-menable-groups-have-no-rigid-compression-defect: that shows rigid pairs inside an a-T-menable group are finite with trivial defect in every ambient group, with no approximation hypothesis; this is the criterion for arbitrary rigid pairs inside complex-linear sofic ambient groups, whose payoff groups contain infinite Kazhdan pairs.
 refuted_by:
   - c-linear-sofic-group-carries-nontrivial-rigid-defect
 artifacts:
@@ -16,7 +16,10 @@ artifacts:
   - research/artifacts/weakly-sofic-extension-metric-scope-2026-09-12.md
 ---
 
-**OPEN, and a win--win.** For every countable group `H` that is linear sofic over `C`,
+**REFUTED (2026-12-15)** by `c-linear-sofic-group-carries-nontrivial-rigid-defect`, which now has a proof: in `EL_3(Z[N])`, `N` a sofic group with a perfect compression pair,
+the defect of `EL_3(Z[C])` is nontrivial, and the group is linear sofic over `C`. The refutation uses no preprint. So the second case
+below is the one that happens; its conclusion "nonsofic" does use Kun--Thom, Theorem B (arXiv:2608.06222, preprint). The text below was written while this was open.
+The statement was: for every countable group `H` that is linear sofic over `C`,
 and every `Gamma <= G <= H` with `Gamma` and `G` Kazhdan and `Gamma` infranormal in `G`,
 
 ```text

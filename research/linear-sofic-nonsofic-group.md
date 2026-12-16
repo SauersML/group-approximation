@@ -6,10 +6,17 @@ title: Exhibit a linear sofic group that is not sofic
 root: true
 distinct_from:
   hyperlinear-nonsofic-group: that separates hyperlinearity from soficity (Pestov 3.4); this separates complex linear soficity from soficity, and no implication between hyperlinear and linear sofic is known in either direction.
-  weakly-sofic-not-sofic: that is the settled separation for weak soficity; this is the open separation one step lower in the chain.
+  weakly-sofic-not-sofic: that is the settled separation for weak soficity; this is the separation one step lower in the chain.
 ---
 
-OPEN.  Exhibit a countable group that is linear sofic over `C` but not sofic.
+**ANSWERED, if a 2026 preprint is right (2026-12-15).** `EL_3(Z[N])` is linear sofic over `C` and not sofic, for an explicit sofic group `N`:
+[[linear-sofic-nonsofic-in-every-characteristic]], through [[c-linear-sofic-rigid-defect-via-group-rings]]. The same works in every characteristic. It rests on Kun--Thom, arXiv:2608.06222, Theorem B, a preprint of 2026.
+If Corollary D of Alekseev--Liu--Thom, arXiv:2609.37761v2, is right as well, the group is not even hyperlinear.
+
+The text below was written while this was open. Its remark that a witness needs non-algebraic rank models holds for localization pairs of commutative rings; the models of
+`EL_3(Z[N])` are algebraic.
+
+The problem: exhibit a countable group that is linear sofic over `C` but not sofic.
 
 Arzhantseva--Paunescu, arXiv:1212.6780, after Proposition 4.5: "The following
 result shows that linear soficity is a priori weaker than soficity. Observe

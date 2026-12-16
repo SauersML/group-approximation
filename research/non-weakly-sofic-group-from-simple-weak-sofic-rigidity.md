@@ -19,5 +19,5 @@ So `S` witnesses `non-weakly-sofic-group-exists`.
 
 Only the Kazhdan case of the prerequisite is used. The same argument with Schupp's
 two-generator envelope (`countable-group-embeds-in-two-generator-simple-group`) needs the
-prerequisite for two-generator simple groups instead. This route does not fire until the
-prerequisite is established, and it is open.
+prerequisite for two-generator simple groups instead. This route does not fire: the
+prerequisite is refuted, given Kun--Thom Theorem B (arXiv:2608.06222), by `fg-simple-weakly-sofic-nonsofic-group-exists` (2026-12-15).

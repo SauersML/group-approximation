@@ -10,9 +10,18 @@ distinct_from:
   sofic-non-lef-infinite-simple-kazhdan-group-exists: that asks for one example; this claim at a single Δ with non-LEF derived subgroup, for instance the half-line overgroup of BS(2,3), would give one.
   free-minimal-subshift-elementary-groups-are-sofic: that is Z^2 subshifts of finite type, with an amenable acting group and a free action; this is a topologically free action of an arbitrary sofic acting group.
   column-model-kazhdan-cut-downs-certify-only-lef: that rules out one family of candidate approximations; this asks whether any approximation exists.
+refuted_by:
+  - simple-kazhdan-linear-sofic-nonsofic-group
 ---
 
-**OPEN.** Let `Δ` be a finitely generated infinite sofic group, and let `L = Z/2 ≀ Δ` act on `2^Δ`: `Δ` by shifts,
+**REFUTED, given Kun--Thom Theorem B (arXiv:2608.06222, preprint; 2026-12-15)**, by `simple-kazhdan-linear-sofic-nonsofic-group`: for the sofic group `Δ = N` of
+`linear-sofic-nonsofic-in-every-characteristic`, `EL_3(R_Δ)` contains `EL_3(F_2[N])`, which is not sofic. The Kun--Thom mechanism named under *Attempts* as not analyzed is the
+one that applies. For other `Δ`, for instance amenable groups that are not LEF, nothing is decided here. In particular the case `Δ = C(Γ)` used by
+`sofic-envelope-from-sofic-lamplighter-host` is not decided for every `Γ`; it fails for `Γ = N`, since `N` embeds in `[C(N),C(N)]`, so `EL_3(F_2[N]) <= EL_3(R_(C(N)))`.
+So the route `sofic-envelope-from-sofic-lamplighter-host` cannot work as it stands; its target is not decided here.
+The statement was:
+
+Let `Δ` be a finitely generated infinite sofic group, and let `L = Z/2 ≀ Δ` act on `2^Δ`: `Δ` by shifts,
 and the flip `a` at the coordinate `e`. Put `R_Δ = LC(2^Δ,F_2) ⋊ L`. Then `EL_3(R_Δ)` is sofic.
 
 **Known about the host.**

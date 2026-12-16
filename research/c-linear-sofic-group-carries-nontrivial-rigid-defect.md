@@ -14,7 +14,10 @@ artifacts:
   - research/artifacts/weakly-sofic-extension-metric-scope-2026-09-12.md
 ---
 
-**OPEN.** There are a countable group `H`, linear sofic over `C`, and
+**ESTABLISHED (2026-12-15)** by `c-linear-sofic-rigid-defect-via-group-rings`: `H = G = EL_3(Z[N])`, `Gamma = EL_3(Z[C])` for a sofic group `N` with a perfect compression
+pair (`linear-sofic-nonsofic-in-every-characteristic`). This part uses neither Kun--Thom nor Alekseev--Liu--Thom. The attempts below are older.
+
+There are a countable group `H`, linear sofic over `C`, and
 `Gamma <= G <= H`, with:
 
 - `Gamma` and `G` Kazhdan, and `Gamma` infranormal in `G`;
