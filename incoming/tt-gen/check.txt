@@ -1,0 +1,4 @@
+# tt-gen, 2026-12-16 17:41: comments of 14 TwoTapes files; ThreeSteps: the property passes from a quotient to the group
+GroupApproximation.TwoTapes.FirstGroup.Main GroupApproximation.TwoTapes.FirstGroup.exists_eight_generators GroupApproximation.TwoTapes.FirstGroup.exists_locallyIndicable_not_isHyperlinear GroupApproximation.TwoTapes.FirstGroup.exists_locallyIndicable_not_isSofic
+GroupApproximation.ThreeSteps.Answer DeroinNavasRivas.strongAnswer DeroinNavasRivas.answer
+GroupApproximation.ThreeSteps.Quotient DeroinNavasRivas.HasProperty.of_quotient DeroinNavasRivas.hasProperty_freeGroup
