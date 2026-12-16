@@ -26,7 +26,7 @@ needs flats, which a CAT(-1) space does not have. This claim answers the questio
 **Dimensions.** In dimension at most 3 there is no such closed manifold: by geometrization a closed aspherical 3-manifold with hyperbolic group is hyperbolic.
 For `n >= 5` closed locally CAT(-1) manifolds that are not homotopy equivalent to a closed Riemannian manifold of negative curvature were known, from the hyperbolization of
 Davis and Januszkiewicz (1991) and its strict form by Charney and Davis (1995); see Section 2 of the paper of 2012. In some of them the boundary at infinity is not a sphere. For `n = 4k >= 8` there are
-some with a sphere at infinity, but they are not homotopy equivalent to any smooth manifold (A. Bartels, W. Lueck and S. Weinberger, *On hyperbolic groups with spheres as boundary*, arXiv:0911.3725, Example 5.2).
+some with a sphere at infinity, but they are not homotopy equivalent to any closed smooth manifold (A. Bartels, W. Lueck and S. Weinberger, *On hyperbolic groups with spheres as boundary*, arXiv:0911.3725, Example 5.2).
 We do not know *smooth* closed examples with a sphere at infinity for `n >= 5`.
 
 **Credit.** That a group with a fixed point on every Hadamard manifold, embedded in the group of a closed aspherical manifold by Davis' reflection group trick, gives a
@@ -34,6 +34,6 @@ closed aspherical manifold without a complete metric of nonpositive curvature is
 arXiv:1306.1256, Section "Homotopy obstructions (after Gromov and Izeki--Nayatani)". With one of Gromov's hyperbolic groups and the hyperbolic reflection group trick of Avramidi, Okun and Schreve
 (`hyperbolic-reflection-group-trick`) the closed manifold can even have a hyperbolic group. What is added here is the locally CAT(-1) metric on the closed manifold, from
 `two-complex-cat-minus-one-closed-4-manifold-retract`, and an explicit locally CAT(-1) complex to start from. A closed 4-manifold with hyperbolic group that is not
-homotopy equivalent to any PL manifold, so to no smooth one, was known (J.-F. Lafont and L. Ruffoni, arXiv:2206.03620, Corollary 1.6, after Davis and Januszkiewicz); the question asks for smooth manifolds.
+homotopy equivalent to any PL 4-manifold, so to no smooth 4-manifold, was known (J.-F. Lafont and L. Ruffoni, arXiv:2206.03620, Corollary 1.6, after Davis and Januszkiewicz); the question asks for smooth manifolds.
 
 **Searched** on 2026-12-16: this graph, the web, arXiv and Zenodo by web search, and texts that mention the paper of 2012. We found no earlier answer.

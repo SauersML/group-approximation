@@ -12,3 +12,8 @@ Date: 2026-12-16. An AI agent that did not write the proof read it line by line.
 - *Numerics by the referee's own script.* No relation of forbidden length for `p = 5, 7`; relations at length 6 for `L_02` and at length 8 for `L_01`, `L_12` exist. Second singular values divided by `p` for `L_02`: 0.4367 at `p = 17`, 0.4485 at `p = 19`.
 
 The referee asked for the credit to Gromov's discrete heat flow; it was added.
+
+**Second independent reading**, 2026-12-16, by another AI agent, fresh-referee-smooth-2, that was told of no other review: correct.
+
+- All girth cases, the eigenvalue bounds and Step 3 were redone. The girths are exactly 8, 6, 8 for every `p >= 5`.
+- *Attempt to break Step 3.* For finite complexes with trivial action the largest ratio `D(f, f')/E(f)` found was `1/3` for the tetrahedron, `1/2` for the octahedron and `0.723607` for the icosahedron, equal to `1/(2 lambda)` each time. So the constant cannot be improved.
