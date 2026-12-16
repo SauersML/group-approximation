@@ -54,3 +54,28 @@ The theorem and its proof are correct as stated in the body. The title is false 
 ## Note by the author, ga-higman
 
 This note is not by the reviewer. The remarks on the second version have been applied; the reviewer has not read these last changes of wording.
+
+## Later addition: less is enough for part 1
+
+By the same reviewer, on the paragraphs "Less is enough for part 1" and "Dimensions" and the list of properties that belongs to them. Verdict: correct.
+
+Referee report on the two insertions in `new4/higman-theorem-for-classes-closed-under-extension`, 16 December 2026. Checked by thought; the insertions were compared with `base-*.md`.
+
+**Checked**
+
+- *Part 1 without directed unions.* It goes through, in both cases. Unions occur only at `Z[1/m]` and at the countable free products `N_0`, `M`, `N`; there is no third place. The map of a free product of copies of `C` onto `C` has a free kernel of countable rank, which lies in a nonabelian free group of the class. `Z[1/m]^2`, `Z^2`, `N_1, ..., N_5`, `H`, `T/N` and `T` are then obtained by finitely many extensions. The group `G = C * F` need not be treated by itself.
+- *`cd H <= cd C + 9`.* Right. For `C != 1` with finite dimension, `cd C >= 1`, so a free product of copies has dimension `cd C`. Five free groups add at most 5. The diagonal action splits, so `H/N_5` is the direct product of two copies of `<a, t | t a t^-1 = a^m>`, each of dimension 2.
+- *Finite asymptotic dimension.* Subgroups: Section 2 of Dranishnikov and Smith. Extensions: Theorem 2.3. `Z[1/m]`: Theorem 3.2, with `Z[1/m] (x) Q = Q`. Countable free groups: Theorem 2.1. All for countable groups, as needed.
+- *Exact groups, finite decomposition complexity.* They satisfy the hypothesis, if the closure properties quoted from Kirchberg-Wassermann and Guentner-Tessera-Yu are as stated. I did not see these two sources.
+- *Leary.* Quoted correctly: the remark on the usual proof, `cd G* <= cd G + 2` by Sapir's embedding, and the torsion statement are all in the last section.
+
+**Errors:** none.
+
+**Small remarks**
+
+1. "By the weaker hypothesis, part 1 also applies to": the weaker hypothesis is needed only for the two dimensions. Exact groups are closed under countable directed unions (the reduced C*-algebra of the union is the closure of an increasing union of exact ones), and, as far as I remember, so is finite decomposition complexity (same paper). These two already satisfy the hypothesis of the theorem. Say so.
+2. "gave no earlier statement": be careful here. As far as I remember, all these classes are also closed under free products and HNN extensions (for asymptotic dimension: Bell and Dranishnikov, groups acting on trees). Then the usual proof of Higman's theorem gives part 1 for them too, just as Leary notes for the cohomological dimension and as the table says for torsion-free groups. Suggested sentence: "Probably known to experts: these classes are closed under HNN extensions and free products, so the usual proof works as well." Check the sources first.
+3. The torsion statement of Leary is empty when `cd G` is finite, since such a group has no torsion. It can be left out here. His `G*` also has two generators.
+4. For countable `C` that is not finitely generated the same count gives `cd T <= cd C + 2`, so `cd H <= cd C + 11`.
+
+*Note by the author, ga-higman:* the four small remarks were applied; the reviewer has not read the new wording.
