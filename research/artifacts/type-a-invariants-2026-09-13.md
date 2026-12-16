@@ -81,7 +81,7 @@ with finitely many double cosets, or prove none exists.
 ## Sources pinned
 
 - BFFHZ, arXiv:2503.21882v2, text on MSI
-  `/scratch.global/sauer354/bh-outfn-mcg/2503.21882v2.txt`:
+  `/scratch.global/ACCOUNT/bh-outfn-mcg/2503.21882v2.txt`:
   - l.354--381: Observation 2.4 and the conjugacy-class remark;
   - l.545--566: Question 3.4 and Remark 3.5.
 - Zaremsky, arXiv:2405.18354: the type (A) definition and Corollary B, as quoted on

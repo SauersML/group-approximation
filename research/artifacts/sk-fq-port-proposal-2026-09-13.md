@@ -37,7 +37,7 @@ Kazhdan set of $\EL_n(F)$, the rest is unchanged.
 
 ## (c) Length and compile
 - **Length:** +16 source lines replace 2 comment lines, a net +14. No new bibitem.
-- **Compile:** rev4 plus this subsection (md5 7f5940cfa3a8ae610d035220492a260c, 785 lines) on MSI at `/scratch.global/sauer354/sk/fq-port`, texlive/2025, 3 passes, md5 identical on both ends.
+- **Compile:** rev4 plus this subsection (md5 7f5940cfa3a8ae610d035220492a260c, 785 lines) on MSI at `/scratch.global/ACCOUNT/sk/fq-port`, texlive/2025, 3 passes, md5 identical on both ends.
   - 0 errors, 0 overfull, 0 undefined.
   - 1 underfull: the Champetier bibitem, the same as in rev4.
   - **9 pages**, against rev4's 8.

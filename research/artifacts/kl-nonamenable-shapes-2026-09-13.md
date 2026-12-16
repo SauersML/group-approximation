@@ -1,7 +1,7 @@
 # Kervaire--Laudenbach at non-amenable t-shapes: pins and census (2026-09-13)
 
 Lane kl-nonamenable-shapes. TeX sources were fetched on MSI into
-`/scratch.global/sauer354/solve-kl-nonamenable-shapes/src/` from
+`/scratch.global/ACCOUNT/solve-kl-nonamenable-shapes/src/` from
 `https://arxiv.org/e-print/<id>`. Quotes are verbatim up to TeX macros; line
 numbers refer to the fetched files. The shape definitions and the Main Theorem
 of Forester--Rourke are already pinned in

@@ -90,7 +90,7 @@ With the easy Lemma 1.2 alone, the same holds when `N ≥ 4r`.
 - `B_6, B_7, B_8 → SL_63(F_2)`;
 - in general `B_r → SL_{3N}(F_2)` with `N ≤ φ(2r+2)`, where φ is the golden ratio.
 
-## 3. Exact computations (MSI, `/scratch.global/sauer354/sk/sk-open-3/fibmodels.py`, 0 → 01, 1 → 0)
+## 3. Exact computations (MSI, `/scratch.global/ACCOUNT/sk/sk-open-3/fibmodels.py`, 0 → 01, 1 → 0)
 **Table 1.** Columns:
 - N = `|f_k|`;
 - L_sub = the largest L such that every cyclic L-word of `f_k^∞` lies in L(X);

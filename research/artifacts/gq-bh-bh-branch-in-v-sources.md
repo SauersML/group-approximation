@@ -1,6 +1,6 @@
 # bh-branch-in-v: sources read, 2026-09-18
 
-Lane bh-branch-in-v. Target: `finitely-generated-weakly-branch-group-embeds-in-thompson-v`, i.e. the Bodart–D'Angeli–Perego–Rodaro question in its finitely generated form. All sources were fetched with the msi wrapper into `/projects/standard/hsiehph/sauer354/gqsrc/bh-branch-in-v/` and read locally from TeX.
+Lane bh-branch-in-v. Target: `finitely-generated-weakly-branch-group-embeds-in-thompson-v`, i.e. the Bodart–D'Angeli–Perego–Rodaro question in its finitely generated form. All sources were fetched with the msi wrapper into `/projects/standard/hsiehph/ACCOUNT/gqsrc/bh-branch-in-v/` and read locally from TeX.
 
 ## Sources
 

@@ -1,7 +1,7 @@
 # Two candidate sources for Kourovka 21.46 (f.p. simple groups of finite cd > 2): reading record (09-18)
 
 Lane bh-free-extensions. Both TeX sources fetched on MSI as arXiv e-prints:
-`/scratch.global/sauer354/bhfe/al/main.tex` and `/scratch.global/sauer354/bhfe/rsv/main.tex`.
+`/scratch.global/ACCOUNT/bhfe/al/main.tex` and `/scratch.global/ACCOUNT/bhfe/rsv/main.tex`.
 Line numbers refer to those files. Statements are paraphrased; short phrases are quoted.
 
 ## A. M. Amir, N. Lazarovich, "Simple lattices in products of Davis complexes", arXiv:2605.09493 (May 2026)

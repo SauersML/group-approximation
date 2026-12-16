@@ -228,7 +228,7 @@ Exact gap:
   witness needs a superperfect group with no finite quotient, which these lengths do not produce.
 - **No certified candidate** exists anywhere yet.
 
-## 10. Jobs (MSI, `/scratch.global/sauer354/hl-balanced-census-16/`)
+## 10. Jobs (MSI, `/scratch.global/ACCOUNT/hl-balanced-census-16/`)
 
 All completed:
 - 775702 census;

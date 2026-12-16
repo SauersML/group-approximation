@@ -133,7 +133,7 @@ property, and it is a nontrivial R-fibre W*-bundle.
 
 ## 5. Mechanical check of the combinatorics (MSI, 2026-09-13)
 
-**The script.** A small Python script (`/scratch.global/sauer354/ex/ex2-tw-unsplittable-tails/moore_check.py`)
+**The script.** A small Python script (`/scratch.global/ACCOUNT/ex/ex2-tw-unsplittable-tails/moore_check.py`)
 multiplies all nonzero `F_2`-linear forms in the tail variables `t_{2n+1}, …, t_{2m}` and truncates by
 `t_j^{d_j+1}`, with `d_j = 2^{j−1}`.
 

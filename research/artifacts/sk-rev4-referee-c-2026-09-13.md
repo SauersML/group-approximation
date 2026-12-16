@@ -2,7 +2,7 @@
 
 Lane sk-rev4-referee-c (ROSTER-I). The target is `simple_kazhdan_sofic_group.tex` as landed on main at c8b6021ca9, md5 9144d8536cdca9073d50ffb64b826c00, 771 lines, 8 pp (checked at tip 2260a3a655).
 - Line numbers refer to that file.
-- The page breaks come from the MSI compile of the same md5 (`/scratch.global/sauer354/sk/main-rev4/rev4.pdf`, ghostscript txtwrite).
+- The page breaks come from the MSI compile of the same md5 (`/scratch.global/ACCOUNT/sk/main-rev4/rev4.pdf`, ghostscript txtwrite).
 - Scope: cuts, what a reader remembers, section order, title and abstract, and three rev4.1 candidates. No new mathematics.
 - I did not read referees (a) or (b).
 

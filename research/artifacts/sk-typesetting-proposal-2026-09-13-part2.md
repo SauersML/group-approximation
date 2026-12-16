@@ -13,7 +13,7 @@ Part 1 (landed 067c1208f9): `research/artifacts/sk-typesetting-proposal-2026-09-
   - Treat the join as the current rev3 until the editor re-assembles.
 - Both variants: no Codex, OpenAI or Astra anywhere; every `\cite` preceded by `~`; every cited key has a bibitem and every bibitem is cited.
 
-## 1. Compile evidence (MSI, texlive/2025, pdflatex 3 passes, `/scratch.global/sauer354/sk/sk-typesetting/`)
+## 1. Compile evidence (MSI, texlive/2025, pdflatex 3 passes, `/scratch.global/ACCOUNT/sk/sk-typesetting/`)
 
 | file | md5 | ERR | OVF | UNF | UNDEF | pages |
 |---|---|---|---|---|---|---|

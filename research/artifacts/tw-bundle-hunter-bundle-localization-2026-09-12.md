@@ -10,7 +10,7 @@ localizing Gamma failure on Bauer simplices, and the mechanisms tested.
 ## Sources and what was read
 
 PDFs were fetched and converted to text on MSI
-(`/projects/standard/hsiehph/sauer354/lit/tw-bundle-hunter/`, ghostscript
+(`/projects/standard/hsiehph/ACCOUNT/lit/tw-bundle-hunter/`, ghostscript
 `txtwrite`).  Only the statements quoted were read.
 
 - N. Ozawa, *Dixmier approximation and symmetric amenability for C*-algebras*,
@@ -45,7 +45,7 @@ PDFs were fetched and converted to text on MSI
     Bauer trace simplex.
 - J. Castillejos, S. Evington, A. Tikuisis, S. White, *Uniform property Gamma*,
   arXiv:1912.04207, introduction (text in
-  `/projects/standard/hsiehph/sauer354/lit/toms-winter/`).  For Bauer `T(A)`,
+  `/projects/standard/hsiehph/ACCOUNT/lit/toms-winter/`).  For Bauer `T(A)`,
   Question C is "is the W*-bundle obtained as the strict closure of A trivial?";
   by Ozawa's Theorem 15 triviality happens when the bundle has "an appropriate
   version of uniform property Γ (which in the case of bundles coming from strict

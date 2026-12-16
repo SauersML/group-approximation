@@ -12,7 +12,7 @@ Lane sk-verify-14, queue `sk/queue/sk-verify-13.txt`, lines 32–33.
 | `kazhdan-group-factor-popa-corners-have-vanishing-trace` (Lemma S) | **PASS** |
 
 ## 1. Statement fidelity
-- **Source check.** Brown, arXiv:math/0111286, e-print on MSI (`/scratch.global/sauer354/sk/sk-strong-7/br/src`), l.3134: "contain a weakly dense, QD C$^*$-subalgebra? How about a Popa algebra?" This matches the lane's quotation.
+- **Source check.** Brown, arXiv:math/0111286, e-print on MSI (`/scratch.global/ACCOUNT/sk/sk-strong-7/br/src`), l.3134: "contain a weakly dense, QD C$^*$-subalgebra? How about a Popa algebra?" This matches the lane's quotation.
 - **No trace condition.** I agree with the lane's reading. An amenable trace on a weakly dense subalgebra would force injectivity of the factor, yet Brown–Dykema answer the free group case positively. So the printed QD clause asks only for a weakly dense quasidiagonal C*-subalgebra, and T1 answers it for every separable II_1 factor.
 - **The Popa clause** needs simplicity. T1 does not give it, and the node says so.
 

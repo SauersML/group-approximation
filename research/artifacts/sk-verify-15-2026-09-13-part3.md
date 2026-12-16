@@ -87,7 +87,7 @@ Lane sk-verify-15. Parts 1–2: `research/artifacts/sk-verify-15-2026-09-13-part
 - PASS.
 
 ## 5. Line 56, the Pavlov–Schmieding citation
-I read arXiv:2203.15159v1 e-print `hausdorffArxivSubmission.tex` on MSI (`/scratch.global/sauer354/sk/sk-verify-15/ps`):
+I read arXiv:2203.15159v1 e-print `hausdorffArxivSubmission.tex` on MSI (`/scratch.global/ACCOUNT/sk/sk-verify-15/ps`):
 - l.234–240: Theorem `maintrans` matches the node verbatim:
   - (1) "X is a regular Toeplitz subshift (and hence is minimal, uniquely ergodic, and has zero entropy) which factors onto the universal odometer";
   - (2) "X has topological rank two";

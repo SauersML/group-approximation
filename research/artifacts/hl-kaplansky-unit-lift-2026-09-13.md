@@ -4,7 +4,7 @@ Target: `rational-unit-conjecture-torsion-free` / `integral-unit-conjecture-tors
 for the Promislow group `P = <a, b | (a^2)^b = a^-2, (b^2)^a = b^-2>`,
 `x = a^2`, `y = b^2`, `z = (ab)^2`. All computation ran on MSI.
 
-## 1. Sources (fetched on MSI into `/scratch.global/sauer354/hl-kaplansky-unit-lift/src/`)
+## 1. Sources (fetched on MSI into `/scratch.global/ACCOUNT/hl-kaplansky-unit-lift/src/`)
 
 - Gardam, arXiv:2102.11818 (`units.tex`), Section 3.1: the product formula in
   `K[P]` in terms of `K[x^±, y^±, z^±]`, with conjugation acting on the right
@@ -63,7 +63,7 @@ Exact ranks over `F_d` (output `lift_results.json`):
 
 ## 3. Groebner classification of the Murray `F_3` support pairs (Slurm, Sage 10.7)
 
-`pairgb.py` (in `/scratch.global/sauer354/hl-kaplansky-unit-lift/`) computes the
+`pairgb.py` (in `/scratch.global/ACCOUNT/hl-kaplansky-unit-lift/`) computes the
 ideal of units on `(S,T)` with `eps(u) = 1`, its Krull dimension and vdim over
 `GF(1000003)`, then saturates away every trivial unit on the pair. The Gardam
 pair is the calibration: main's exact `Q` computation gives 16 nontrivial units.

@@ -14,7 +14,7 @@ The closure is not a formal permanence property. Every route found needs one of 
 
 ## 0. Sources (PDF text extracted on MSI)
 
-**BFFHZ**, Belk–Fournier-Facio–Hyde–Zaremsky, arXiv:2503.21882v2, file `/scratch.global/sauer354/bh-outfn-mcg/2503.21882v2.txt`.
+**BFFHZ**, Belk–Fournier-Facio–Hyde–Zaremsky, arXiv:2503.21882v2, file `/scratch.global/ACCOUNT/bh-outfn-mcg/2503.21882v2.txt`.
 - **Lines 145–151**, Theorem C: "For a finitely generated group G (with solvable word problem) the following are equivalent:
   (i) G satisfies the permutational Boone–Higman conjecture, i.e., it embeds in a group admitting an action of type (A).
   (ii) G embeds in a finitely presented (simple) twisted Brin–Thompson group.
@@ -25,7 +25,7 @@ The closure is not a formal permanence property. Every route found needs one of 
 - **Lines 545–548**, Question 3.4: "Does every finitely presented simple group embed in a finitely presented simple MIF group? If the answer is yes, then BH is equivalent to PBH, and finitely presented twisted Brin–Thompson groups are universal among finitely presented simple groups."
 - **Line 621:** "PBH is invariant under commensurability [Zarb, Proposition 5.6]."
 
-**FFWZ**, Fournier-Facio–Wu–Zaremsky, arXiv:2603.24687v2, file `/scratch.global/sauer354/bh-reviewer/2603.24687.txt`.
+**FFWZ**, Fournier-Facio–Wu–Zaremsky, arXiv:2603.24687v2, file `/scratch.global/ACCOUNT/bh-reviewer/2603.24687.txt`.
 - **Lines 152–156**, Definition 1.6: "(G,N) embeds in (G′,N′) if there exists an injective homomorphism ι: G ֒→ G′ such that ι(G) ∩ N′ = ι(N). We say a group Γ sharply embeds in a normal pair (G,N) if the normal pair (Γ,{1}) embeds in (G,N)."
 - **Lines 161–164**, Conjecture 1.8 (relPBH): "Let Γ be a finitely generated group with solvable word problem. Then there exists a group G with a type [A2] action on a set S such that Γ sharply embeds in (G,ker(G ↷ S))".
 - **Lines 185–186**, Theorem C (Theorem 5.1): "If a group satisfies the Boone–Higman conjecture then it satisfies the relative permutational Boone–Higman conjecture."

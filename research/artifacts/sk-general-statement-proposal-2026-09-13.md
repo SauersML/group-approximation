@@ -47,7 +47,7 @@ $\lambda$ is central in $G$ exactly when its image in
 $\SL_{nN_\ell}(\F_q)$ is scalar.
 ```
 
-**Compile** (MSI texlive/2025, pdflatex ×3). Paths are in `/scratch.global/sauer354/sk/sk-general-statement/`, and the inputs are `coderepo.tex` from main plus the draft.
+**Compile** (MSI texlive/2025, pdflatex ×3). Paths are in `/scratch.global/ACCOUNT/sk/sk-general-statement/`, and the inputs are `coderepo.tex` from main plus the draft.
 - Base `rev4-base.tex` (md5 eee41cb5…): 0 errors, 0 overfull, 0 undefined, 8 pages.
 - With the subsection, `rev4-fq.tex` (763 lines, md5 47bf8f27a604e051df476ab3ffbf9252): 0 errors, 0 overfull, 0 undefined, 8 pages.
 - `\PSL` is already defined in the draft. No new bibitem.

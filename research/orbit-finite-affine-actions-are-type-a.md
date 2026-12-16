@@ -44,7 +44,7 @@ on the set `S` by
 ## Definition used
 
 BFFHZ, arXiv:2503.21882, lines 120–125 of the text extracted on MSI
-(`/scratch.global/sauer354/bh-reviewer/2503.21882.txt`), verbatim:
+(`/scratch.global/ACCOUNT/bh-reviewer/2503.21882.txt`), verbatim:
 
 > "Given a group Γ acting faithfully on a set S, we say that the action is of
 > type (A) if: (i) The group Γ is ﬁnitely presented. (ii) The stabilizer

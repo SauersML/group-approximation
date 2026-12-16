@@ -186,9 +186,9 @@ and `kazhdan-subgroups-of-rover-nekrashevych-groups-are-rf` in `review-swarm4` a
 
 - **Source.**
   - This lane fetched the arXiv e-print `0809.4095v2` with curl on MSI at 21:02, into
-    `/scratch.global/sauer354/rv6g/ejz/`.
+    `/scratch.global/ACCOUNT/rv6g/ejz/`.
   - In `EL_n0909.tex`, lines 405–410 hold `\label{thm:main}` and the quoted statement word for word.
-- **Nit, corrected forward.** The citation route put the file in `/scratch.global/sauer354/fcah/`, but it is in
+- **Nit, corrected forward.** The citation route put the file in `/scratch.global/ACCOUNT/fcah/`, but it is in
   `fcah/src/`. The route now gives the full path.
 - **Consequences.**
   - (T) passes to finite-index subgroups, and (T) implies (FH), then FW, then FA.
@@ -240,7 +240,7 @@ These landed shortly before 17:00, and no review file has a verdict on them. Two
 
 ### 8.1 `minimal-aperiodic-wang-shift-exists`: PASS as a citation, source re-read
 
-- **Source.** In `/scratch.global/sauer354/fpsz2/src/1802.03265.d/article1.tex`, lines 295–298 hold
+- **Source.** In `/scratch.global/ACCOUNT/fpsz2/src/1802.03265.d/article1.tex`, lines 295–298 hold
   `\label{thm:main}`: "The Wang shift `Ω_U` is self-similar, aperiodic and minimal."
 - **Consequences.**
   - Wang shifts are nearest-neighbour SFTs by definition.
@@ -461,7 +461,7 @@ are from `bh-outfn-mcg/2503.21882v2.txt`, also re-read.
 
 ## 12. bh-number-field-linear (86a739ec2, cd4a37676): PASS, five checks hold, one check example corrected; B was OPEN here, since marked ESTABLISHED by 01e86d638
 
-Sources re-read on MSI for this section, in `/scratch.global/sauer354/rv6g-src/`: the Stacks pages for tags 00NM and
+Sources re-read on MSI for this section, in `/scratch.global/ACCOUNT/rv6g-src/`: the Stacks pages for tags 00NM and
 02JU, and the arXiv abstract page of 2609.01868. Zaremsky is `bh-reviewer/2405.09722.txt` (v2, 21 January 2025), also
 re-read. Matsumura was not re-read.
 

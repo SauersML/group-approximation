@@ -24,7 +24,7 @@ Nodes:
 
 ## Sources and verbatim pins
 
-All TeX sources were fetched on MSI into `/scratch.global/sauer354/bh-3manifold/`.
+All TeX sources were fetched on MSI into `/scratch.global/ACCOUNT/bh-3manifold/`.
 
 ### Aschenbrenner--Friedl--Wilton, *3-manifold groups*, arXiv:1205.0202
 
@@ -114,7 +114,7 @@ PDF fetched on MSI, text extracted locally.
 
 ### BFFHZ, arXiv:2503.21882v2
 
-Extracted text `/scratch.global/sauer354/bh-outfn-mcg/2503.21882v2.txt`.
+Extracted text `/scratch.global/ACCOUNT/bh-outfn-mcg/2503.21882v2.txt`.
 - Corollary B, first bullet: "The (extended) mapping class group of an orientable
   surface Σ of finite type, where Σ either has non-empty boundary, at least one
   puncture, and/or genus at most two."

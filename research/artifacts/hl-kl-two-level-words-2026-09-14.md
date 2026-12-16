@@ -33,7 +33,7 @@ Nodes landed:
 
 Source: A. A. Klyachko, *A funny property of sphere and equations over groups*,
 Comm. Algebra 21(7) (1993), 2555--2575. Publisher PDF from
-`/scratch.global/sauer354/hl-kl-torsion/src/k93/k93.pdf`, md5
+`/scratch.global/ACCOUNT/hl-kl-torsion/src/k93/k93.pdf`, md5
 `f312bfcc4bed22ff5dfb23f82181f2ab`. Pages 2568--2575 were read as rendered page
 images; the scan prints some `<=` as `<`.
 

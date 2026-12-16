@@ -7,7 +7,7 @@
 - `sk/drafts/rev4-typeset.tex` (patch3.pl | order.pl): 771 lines, md5 cf078a7ff220a4ee1b485f3d4107633a.
 - Earlier drafts kept: `rev4-v1.tex` (21:41, pre-gate, md5 eee41cb5…) and `rev4-v1-typeset.tex`.
 
-**Compile.** MSI `/scratch.global/sauer354/sk/editor4/`, texlive/2025, pdflatex 3 passes, COPYFILE_DISABLE=1, md5 identical on both ends. Both files: **0 errors, 0 overfull, 0 undefined, 1 underfull (the Champetier bibitem), 8 pages.**
+**Compile.** MSI `/scratch.global/ACCOUNT/sk/editor4/`, texlive/2025, pdflatex 3 passes, COPYFILE_DISABLE=1, md5 identical on both ends. Both files: **0 errors, 0 overfull, 0 undefined, 1 underfull (the Champetier bibitem), 8 pages.**
 
 **Checks.**
 - 46 cite keys = 46 bibitems; every label resolves.

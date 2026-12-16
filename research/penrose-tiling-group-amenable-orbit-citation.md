@@ -10,7 +10,7 @@ requires:
 
 **Source.** Chornyi, Juschenko, Nekrashevych, *On topological full groups of
 `Z^d`-actions*, arXiv:1602.04255. The TeX source `IET_copy.tex` was read on MSI
-(`/scratch.global/sauer354/fpsz2/src/1602.04255.d/`, 2026-09-12). Line numbers
+(`/scratch.global/ACCOUNT/fpsz2/src/1602.04255.d/`, 2026-09-12). Line numbers
 refer to that file.
 
 - Lines 90--93: "In the last Section we associate a group `𝒫` to the Penrose

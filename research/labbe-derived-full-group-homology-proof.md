@@ -15,7 +15,7 @@ artifacts:
 ---
 
 **Source for the hypotheses.** Labbé, arXiv:1802.03265. The TeX source `article1.tex` was read on
-MSI at `/scratch.global/sauer354/fpsz2/src/1802.03265.d/` on 2026-09-13.
+MSI at `/scratch.global/ACCOUNT/fpsz2/src/1802.03265.d/` on 2026-09-13.
 - Proposition `prop:pre-main`, lines 2269–2280, verbatim: "The d-dimensional morphism
   `ω : Omega_U -> Omega_U` defined as `ω = α ∘ β ∘ γ` is expansive, recognizable in `Omega_U` and
   satisfies `Omega_U = ω(Omega_U) ∪ σ^{e_1} ω(Omega_U) ∪ σ^{e_2} ω(Omega_U) ∪ σ^{e_1+e_2} ω(Omega_U)`."

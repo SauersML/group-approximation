@@ -22,7 +22,7 @@ Lane `b3-verify`, 2026-09-13. Verification only. No Cairn node was edited.
 - **L. Chen, arXiv:1710.00786v2** (October 9, 2017). The abstract and §1.
 - **Luo–Watanabe, arXiv:2502.14343v2** (v1 February 20, 2025; v2 April 21, 2025). §1 and the acknowledgement; the rest grepped.
 - **Salter–Tshishiku, Notices AMS, February 2020.** Author PDF (dated October 21, 2019). The passage on sections of tautological bundles; the rest grepped.
-- **Citers.** Every citer of Chen–Salter listed by Semantic Scholar (9 papers), grepped for their uses of it. The texts are on MSI in `/scratch.global/sauer354/bh-outfn-mcg`.
+- **Citers.** Every citer of Chen–Salter listed by Semantic Scholar (9 papers), grepped for their uses of it. The texts are on MSI in `/scratch.global/ACCOUNT/bh-outfn-mcg`.
 
 ## 1. Printed question
 

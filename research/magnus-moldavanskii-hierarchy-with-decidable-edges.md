@@ -35,7 +35,7 @@ cyclically reduced. A **Magnus subgroup** is a subgroup `<A_0>` with
 
 Read on 2026-09-12 from M. Linton and C.-F. Nyberg-Brodda, *The theory of
 one-relator groups: history and recent progress*, arXiv:2501.18306, extracted
-on MSI (`/scratch.global/sauer354/orbh-lit/2501.18306.txt`):
+on MSI (`/scratch.global/ACCOUNT/orbh-lit/2501.18306.txt`):
 - item 1 is its Theorem 1.3.1, with the free-factor remark that follows it;
 - item 2 is Theorem 1.3.6 and §1.3.3: "the generalized word problem asks for
   deciding membership in Magnus subgroups of one-relator groups", and "This

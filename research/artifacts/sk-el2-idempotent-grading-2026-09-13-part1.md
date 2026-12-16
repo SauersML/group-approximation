@@ -6,7 +6,7 @@ Part 2 (`sk-el2-idempotent-grading-2026-09-13-part2.md`) applies this to subshif
 ## 0. Sources, quoted verbatim
 
 Ershov–Jaikin-Zapirain–Kassabov, *Property (T) for groups graded by root systems*, arXiv:1102.0031. The TeX source
-`2014gradedT0310.tex` was fetched on MSI (`/scratch.global/sauer354/sk/sk-el2/src-1102.0031/`). Main already imports
+`2014gradedT0310.tex` was fetched on MSI (`/scratch.global/ACCOUNT/sk/sk-el2/src-1102.0031/`). Main already imports
 it as `strongly-root-graded-groups-have-kazhdan-root-unions` and `elementary-linear-semidir-pair-relative-t`.
 
 - **Grading** (definition opening §4 of the source): "A $\Phi$-grading of $G$ ... is a collection of subgroups

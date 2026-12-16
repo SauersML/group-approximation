@@ -8,14 +8,14 @@
 ## 0. Sources and verification level
 
 **Read from PDF text extracted on MSI:**
-- **FFWZ.** Fournier-Facio–Wu–Zaremsky, *Abstract twisted Brin–Thompson groups*, arXiv:2603.24687v2, extracted at `/scratch.global/sauer354/bh-reviewer/2603.24687.txt`.
+- **FFWZ.** Fournier-Facio–Wu–Zaremsky, *Abstract twisted Brin–Thompson groups*, arXiv:2603.24687v2, extracted at `/scratch.global/ACCOUNT/bh-reviewer/2603.24687.txt`.
   - Lines 118–200: Conjectures 1.4, 1.5, 1.7 and 1.8, Definition 1.6, the statement of Theorem C, and the introduction's sentence on known PBH classes.
   - Lines 1205–1360: the proof of Theorem 5.1, Remark 5.3, Observation 5.4, Lemma 5.5 with its proof, Remark 5.6, and Questions 5.7–5.9 with the note after them.
-- **BFFHZ.** Belk–Fournier-Facio–Hyde–Zaremsky, arXiv:2503.21882v2, extracted at `/scratch.global/sauer354/bh-outfn-mcg/2503.21882v2.txt`. Only grep hits at lines 99–499 were read: the opening of Theorem C, Corollary D, Theorem E, Corollary F, the MIF remarks, and the non-MIF kernel discussion.
+- **BFFHZ.** Belk–Fournier-Facio–Hyde–Zaremsky, arXiv:2503.21882v2, extracted at `/scratch.global/ACCOUNT/bh-outfn-mcg/2503.21882v2.txt`. Only grep hits at lines 99–499 were read: the opening of Theorem C, Corollary D, Theorem E, Corollary F, the MIF remarks, and the non-MIF kernel discussion.
 
 **Not re-extracted in this session:**
 - **FFWZ Definition 1.3 (type [A_n]) and Theorem B.** These stay at the level recorded on main, a summarizing fetch.
-- **Zaremsky, arXiv:2405.18354 (Theorem A, Corollary B).** These stay at main's level, "read from source 2026-08-24". The PDF was downloaded to `/scratch.global/sauer354/bh-type-a/`, but `pdftotext` on MSI failed with a libstdc++ version mismatch.
+- **Zaremsky, arXiv:2405.18354 (Theorem A, Corollary B).** These stay at main's level, "read from source 2026-08-24". The PDF was downloaded to `/scratch.global/ACCOUNT/bh-type-a/`, but `pdftotext` on MSI failed with a libstdc++ version mismatch.
 - **Later literature.** The MSI master dropped mid-session and the fleet auth breaker was set, and the session's web-search budget was exhausted. So no literature after the FFWZ text was searched.
 
 ## 1. Exact hypotheses

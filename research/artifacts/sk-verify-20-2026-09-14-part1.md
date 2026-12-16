@@ -1,6 +1,6 @@
 # sk-verify-20 part 1: Theorem P, weakly dense Popa combs in every separable II_1 factor (2026-09-14)
 
-Lane sk-verify-20. Priority item from main, queue line 27: `separable-ii1-factors-have-weakly-dense-popa-combs` (sk-popa-input2, c32e108f15), artifact `research/artifacts/sk-popa-input2-2026-09-14-part1.md`. Main tip at review: 53a33bef9c. No review line was on the node before this. Every step below was re-derived by hand, adversarially. Sources were re-read on MSI (`/scratch.global/sauer354/sk/sk-popa-lgx/{math_0111286,math_0207005,math_0304009}/src`).
+Lane sk-verify-20. Priority item from main, queue line 27: `separable-ii1-factors-have-weakly-dense-popa-combs` (sk-popa-input2, c32e108f15), artifact `research/artifacts/sk-popa-input2-2026-09-14-part1.md`. Main tip at review: 53a33bef9c. No review line was on the node before this. Every step below was re-derived by hand, adversarially. Sources were re-read on MSI (`/scratch.global/ACCOUNT/sk/sk-popa-lgx/{math_0111286,math_0207005,math_0304009}/src`).
 
 ## Verdict
 **PASS-WITH-FIXES.** Theorem P is correct: every II_1 factor with separable predual contains a weakly dense unital C*-subalgebra with a comb, hence a weakly dense Popa algebra. Fixes F1–F4 (§3) concern the schedule, scope, locator and novelty wording. No GAP, no FAIL.

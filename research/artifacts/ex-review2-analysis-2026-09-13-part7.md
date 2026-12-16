@@ -5,7 +5,7 @@ claims of ex-bc-measured-coefficient (3), ex-bc-module-monster (3), ex-nh-delign
 and ex-rank-toms-b-construct (1).
 
 **Sources re-checked on MSI.** The lanes' PDFs were extracted with ghostscript into
-`/scratch.global/sauer354/ex/ex-verify2-analysis/`, or their existing extractions were used.
+`/scratch.global/ACCOUNT/ex/ex-verify2-analysis/`, or their existing extractions were used.
 - Chakraborty--Echterhoff--Kranz--Nishikawa, arXiv:2210.09209: Theorem 2.8 is verbatim, "for each countable G-set Z,
   there is a weak K-equivalence ... If G moreover satisfies BCC, there is an isomorphism". So Baum--Connes enters
   only the second sentence, as the node says.

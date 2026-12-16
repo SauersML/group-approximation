@@ -4,7 +4,7 @@
 
 - One approved direct run on acn112, through the msi wrapper, as `taskset -c 30,31 nice -n 19 timeout 900`.
   It took 78 s, with `rc=0`.
-- Output is in `/projects/standard/hsiehph/sauer354/bh-finf-hyp/` (`atomtypes.out`, `atomtypes.json`).
+- Output is in `/projects/standard/hsiehph/ACCOUNT/bh-finf-hyp/` (`atomtypes.out`, `atomtypes.json`).
 - The script is `atomtypes.py`, below. It imports the exact atom machinery of `cmp_test.py` (in
   `gq-bh-finf-hyp-cone-matching-test.md`).
 - Nothing ran locally.

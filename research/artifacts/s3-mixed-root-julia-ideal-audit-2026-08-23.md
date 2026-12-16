@@ -105,7 +105,7 @@ Script:
 `experiments/s3_mixed_root_julia_ideal_audit.py`
 
 Remote directory:
-`/projects/standard/hsiehph/sauer354/cairn-s3-packed-root-20260823`
+`/projects/standard/hsiehph/ACCOUNT/cairn-s3-packed-root-20260823`
 
 Environment: `acn112`, Python `3.11.13`.  The canonical JSON output has
 SHA-256

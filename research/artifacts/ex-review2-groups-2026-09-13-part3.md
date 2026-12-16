@@ -8,7 +8,7 @@ Sources: `research/artifacts/hyperbolic-triangle-linear-search-2026-09-13.md` an
 ## 1. The rerun
 
 - **Where.** MSI (sioux node), `module load sagemath/10.7`, one core, `DOT_SAGE` in the lane's scratch directory,
-  `/scratch.global/sauer354/ex/ex-verify2-groups/tri/`. The scripts were taken from main at `7d41d1a16`, with
+  `/scratch.global/ACCOUNT/ex/ex-verify2-groups/tri/`. The scripts were taken from main at `7d41d1a16`, with
   checksums matched after upload.
 - **Jobs.** `lin4.py cal`, `lin4.py cands`, `lin5.py cal`, `lin5.py cands`, `linD.py d6c2 cands`, `linZ.py cal`,
   `linZ.py 1`, `linD.py d7c0 cands` and `linZ.py 2,3,4`. They took 9 to 72 s of wall time each, and every exit was 0.

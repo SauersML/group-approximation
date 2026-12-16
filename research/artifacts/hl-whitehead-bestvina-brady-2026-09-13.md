@@ -5,7 +5,7 @@
 **Paper.** M. Bestvina, N. Brady, *Morse theory and finiteness properties of
 groups*, Invent. Math. 129 (1997), 445--470.
 - Springer PDF (doi 10.1007/s002220050168), fetched on MSI into
-  `/scratch.global/sauer354/hl-whitehead-bestvina-brady/src/`.
+  `/scratch.global/ACCOUNT/hl-whitehead-bestvina-brady/src/`.
 - Converted with ghostscript `txtwrite`. Some symbols were lost; the quotes
   below restore them in obvious places only.
 

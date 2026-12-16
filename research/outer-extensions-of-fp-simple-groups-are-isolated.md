@@ -12,7 +12,7 @@ distinct_from:
 
 Terms as in `fp-simple-groups-are-isolated`, from Cornulier--Guyot--Pitsch,
 arXiv:math/0511714 (TeX source on MSI,
-`/scratch.global/sauer354/bh-isolated/math_0511714.tex`).
+`/scratch.global/ACCOUNT/bh-isolated/math_0511714.tex`).
 
 **Statement.** Let `1 → S → I → Q → 1` be an extension of groups such that
 - `S` is finitely presented, simple and nonabelian,

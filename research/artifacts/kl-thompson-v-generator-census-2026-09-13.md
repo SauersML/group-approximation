@@ -191,7 +191,7 @@ So some `n = 6` frontier words may already be covered on main.
 - **Reused unchanged from an earlier lane.** `klcx.g` (md5 `99e3e3a43a4819dca465d0a1bf18efaf`),
   `vgroup.py` (md5 `5a57c59b59c97fe27ba02d9774f1d135`), `calib.g` and calibration job 730440 were
   written by `solve-kl-counterexample-search`. That lane died before landing; the files come from
-  `/scratch.global/sauer354/solve-kl-counterexample-search/`, and its GAP 4.13.1 build is the one
+  `/scratch.global/ACCOUNT/solve-kl-counterexample-search/`, and its GAP 4.13.1 build is the one
   used here.
 - **Written by this lane:** census version 2, calibration 2, certification, verification, and all
   production runs.

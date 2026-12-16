@@ -15,10 +15,10 @@ Belk–Bleak–Matucci–Zaremsky (BBMZ), arXiv:2306.16356v3.
 
 | Source | How it was read | Used for |
 |---|---|---|
-| BBMZ survey, arXiv:2306.16356v3 | extracted PDF text on MSI (`/scratch.global/sauer354/bh-reviewer/2306.16356.txt`) | Problem 5.3(7), footnote 9; no product-closure statement for BH |
+| BBMZ survey, arXiv:2306.16356v3 | extracted PDF text on MSI (`/scratch.global/ACCOUNT/bh-reviewer/2306.16356.txt`) | Problem 5.3(7), footnote 9; no product-closure statement for BH |
 | Zaremsky, arXiv:2405.09722 | extracted PDF text on MSI (`bh-reviewer/2405.09722.txt`) | Theorem 1.1 and its proof (envelope `[V_d′(G), V_d′(G)]`), Definition 4.2, Corollary 4.5, Example 4.7, proof of Theorem 1.2 |
 | BFFHZ, arXiv:2503.21882v2 | extracted PDF text on MSI (`bh-reviewer/2503.21882.txt`) | Theorem C and its proof, Remark 3.5, product closure of PBH ("[Zarb, Proposition 5.5]") |
-| Bux, arXiv:math/0212365, Geom. Topol. 8 (2004) | arXiv TeX source on MSI (`/scratch.global/sauer354/bhmeta/src-math_0212365/2004-15.tex`) | Theorem A; "Chevalley group" there means semisimple |
+| Bux, arXiv:math/0212365, Geom. Topol. 8 (2004) | arXiv TeX source on MSI (`/scratch.global/ACCOUNT/bhmeta/src-math_0212365/2004-15.tex`) | Theorem A; "Chevalley group" there means semisimple |
 | Kochloukova–Sidki, arXiv:1710.04745 | arXiv TeX source on MSI (`bhmeta/src-1710.04745/main.tex`) | Theorem A: `PU(m, A)` over `F_p[x^±1, 1/f_i]` is state-closed, and of type `F_n` by Bux |
 | arXiv:2509.05798, *Non self-similar metabelian groups* | arXiv TeX source on MSI | known finitely presented self-similar metabelian groups |
 | Wehrfritz, Canad. J. Math. 27 (6) (1975), 1355–1360 | PDF downloaded from Cambridge Core on MSI (`bhmeta/wehrfritz1975.pdf`), read page by page | Theorem 1.1, Corollary 1.2, and the quoted statement of Remeslennikov's theorem |

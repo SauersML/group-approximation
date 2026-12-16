@@ -25,7 +25,7 @@ This record proves four things.
 
 ## Sources, read from the PDFs
 
-The texts are on MSI in `/projects/standard/hsiehph/sauer354/lit-groups/`.
+The texts are on MSI in `/projects/standard/hsiehph/ACCOUNT/lit-groups/`.
 
 - **Khanh, arXiv:2609.08428v1** (`khanh-clean.txt`; verified import
   `research/artifacts/khanh-2609-08428-leavitt-gl-verified-2026-09-11.md`).

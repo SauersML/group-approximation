@@ -11,7 +11,7 @@ Question 5.9.
 ## 1. Source pins
 
 **BFFHZ, arXiv:2503.21882v2.** Extracted text on MSI at
-`/scratch.global/sauer354/bh-reviewer/2503.21882.txt`. Subscripts and
+`/scratch.global/ACCOUNT/bh-reviewer/2503.21882.txt`. Subscripts and
 superscripts were split onto separate lines by the extraction and are restored
 inline below.
 

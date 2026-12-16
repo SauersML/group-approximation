@@ -13,7 +13,7 @@ unknowns in the square system over a torsion-free subgroup of finite index.
 
 ## 1. Pins
 
-Sources fetched on MSI into `/scratch.global/sauer354/hl-kl-howie-overlap/src/`.
+Sources fetched on MSI into `/scratch.global/ACCOUNT/hl-kl-howie-overlap/src/`.
 
 ### 1.1 Klyachko--Mikheenko, arXiv:2204.01122 (`GR-E.TEX`)
 

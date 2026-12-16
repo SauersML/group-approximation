@@ -1,7 +1,7 @@
 # ZP steward log, 2026-09-13
 
 Steward lane: z-steward. Every check runs `tools/cairn.py check` on MSI, in a `--shared` clone of the
-live `origin/main` tip on scratch (`/scratch.global/sauer354/zp/steward/`). Root status comes from the
+live `origin/main` tip on scratch (`/scratch.global/ACCOUNT/zp/steward/`). Root status comes from the
 compiled `.cairn/cache/graph.json`. `cairn why` is recorded for every root that reads established.
 Roots are the 62 numbered roots of RULES §1, plus 2.15b and the hub `zaremsky-open-problems-2026-07-12`.
 

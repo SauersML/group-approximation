@@ -18,7 +18,7 @@ coefficient-ring claim it uses (cbc0cacb1). The Farrell–Jones half was reviewe
 ## 1. What the Nil theorem actually assumes
 
 Read from the arXiv e-print TeX of Bartels–Lück, arXiv:2002.03412 (`main.tex` on MSI,
-`/scratch.global/sauer354/nilk/src/2002.03412`).
+`/scratch.global/ACCOUNT/nilk/src/2002.03412`).
 
 - **Theorem** `the:The_non_connective_K-theory_of_additive_categories` (lines 2748–2760): "Let A be
   an additive category. Suppose that A[Z^m] is regular coherent for every m ≥ 0. Consider any

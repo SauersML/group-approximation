@@ -120,7 +120,7 @@ The same-fact pairs among them:
 | `topChernClass_ne_zero_odd_iso` / `topChernClass_ne_zero_odd_local_of_iso` | `ThomStepCOddIso`, `ThomStepCOddLocal` | lx-stepcK-agree |
 | `LIX.Gen.matEval_fromBlocks`, `reindex_conjTranspose`, `reindex_mul` / the rank-two `LIX.*` | `LIXCor4PowersStage`, `LIXLemmaSixCor4` | lx-endpoint |
 
-The scanner is `lixs/remote/lix_dupscan.py` in session 39213f46's scratchpad; its MSI copy is `/projects/standard/hsiehph/sauer354/lixs/`.
+The scanner is `lixs/remote/lix_dupscan.py` in session 39213f46's scratchpad; its MSI copy is `/projects/standard/hsiehph/ACCOUNT/lixs/`.
 
 ## Root wiring
 

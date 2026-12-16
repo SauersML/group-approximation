@@ -2,7 +2,7 @@
 
 Source: K.-U. Bux, C. Llosa Isenrich, X. Wu, *On the Boone–Higman Conjecture for groups
 acting on locally finite trees*, arXiv:2408.05673v2 (24 Jan 2025). I read the text extracted on
-MSI (`/scratch.global/sauer354/orbh-lit/2408.05673.txt`, 90,310 bytes, extracted 2026-09-12),
+MSI (`/scratch.global/ACCOUNT/orbh-lit/2408.05673.txt`, 90,310 bytes, extracted 2026-09-12),
 §§10.1, 10.5, 11, 12.1–12.5. Paraphrased statements, numbers as in the paper:
 
 - **Lemma 10.1.** Let H_Λ ≤ G_Γ be a subgraph of groups with H_e = G_e for every edge e of Λ.

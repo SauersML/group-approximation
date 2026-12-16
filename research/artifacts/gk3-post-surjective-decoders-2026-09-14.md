@@ -118,4 +118,4 @@ retraction.
   `decoder-defect-chain-repair-proof`, and a reduction paragraph in
   `strict-pairs-admit-post-surjective-decoders`.
 - No compute was run. The MSI work was source reading only, under
-  `/scratch.global/sauer354/gk3-post-surjective-decoders/`.
+  `/scratch.global/ACCOUNT/gk3-post-surjective-decoders/`.

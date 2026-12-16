@@ -8,7 +8,7 @@ Lane `ex-verify2-analysis`. Verdict legend as in `ex-review2-analysis-2026-09-13
 **Landings.** Lane ex2-rr0-clopen-type: `7dc75e41d1`, `b1bf8d5286`, `8fb9b615a3`, `38e7fde4e6`, `8c95e31923`, `84f5d99869`,
 `5bc29216b1` and `205df44f66`.
 
-**Sources re-checked** on MSI, extracted into `/scratch.global/sauer354/ex/ex-verify2-analysis/`.
+**Sources re-checked** on MSI, extracted into `/scratch.global/ACCOUNT/ex/ex-verify2-analysis/`.
 - **Boldrini--Prasad, arXiv:2607.01896v1.**
   - Theorem 6.10 verbatim: "Let M be a countable 2-divisible simple refinement cone which is not almost unperforated, and
     u ∈ M be a nonzero element. ... A generic countable subgroup of Aut(B, µ) is dense, isomorphic to F∞, and acts

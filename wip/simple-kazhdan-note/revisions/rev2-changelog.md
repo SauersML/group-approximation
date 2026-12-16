@@ -2,7 +2,7 @@
 
 - **Base:** main's revision 1 at 5b1890ce6c (md5 8e04b341…, 291 lines). Main may have since landed a one-sentence Origin fix; rev2 uses main's new paragraph verbatim.
 - **Output:** `sk/drafts/rev2.tex`, 386 lines, md5 3d6be9dd…, assembled from rev2-partA.tex and rev2-partB.tex.
-- **Compile:** MSI, texlive/2025, pdflatex 3 passes in /scratch.global/sauer354/sk/editor2/, md5 checked on both ends. 0 errors, 0 overfull, 0 undefined. 2 underfull hboxes. 5 pages.
+- **Compile:** MSI, texlive/2025, pdflatex 3 passes in /scratch.global/ACCOUNT/sk/editor2/, md5 checked on both ends. 0 errors, 0 overfull, 0 undefined. 2 underfull hboxes. 5 pages.
 - **Name check:** grep for Codex, OpenAI and Astra in rev2.tex finds nothing.
 
 ## A. Title, abstract, opening (sk-title-abstract Variant B)

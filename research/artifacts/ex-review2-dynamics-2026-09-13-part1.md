@@ -59,7 +59,7 @@ parts 5–7 (§§11, 20, 30, 33). The derivations below were redone independentl
 ## 1.2 `bdhv-central-extension-property-t`: PASS
 
 The first pass read the quotation, not the source. Here the source was read.
-- `/scratch.global/sauer354/bh-rn/bdlhv.txt`, line 2860: "Theorem 1.7.11 Let G be a locally compact group and C
+- `/scratch.global/ACCOUNT/bh-rn/bdlhv.txt`, line 2860: "Theorem 1.7.11 Let G be a locally compact group and C
   a closed subgroup contained in the centre of G. Assume that G/C has Property (T) and that G/[G,G] is compact.
   Then G has Property (T)."
 - Line 2871: Remark 1.7.12 (i), as quoted.
@@ -201,7 +201,7 @@ vertices, 9 edges and 4 triangles.
 
 ## 1.8 Credit quotes against the sources
 
-- **Dogon, arXiv:2211.10492v3** (text extraction `/scratch.global/sauer354/bh-rn/2211.10492.txt`).
+- **Dogon, arXiv:2211.10492v3** (text extraction `/scratch.global/ACCOUNT/bh-rn/2211.10492.txt`).
   - *Definition 1.2 (p. 2).* Flexible HS-stability: asymptotic homomorphisms `φ_n : Γ → U(d_n)`, genuine
     `π_n : Γ → U(D_n)` with `D_n >= d_n`, `lim D_n/d_n = 1`, and `||φ_n(g) − P_nπ_n(g)P_n||_(2,τ_(d_n)) → 0`.
     This matches the nodes.

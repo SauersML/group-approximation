@@ -102,7 +102,7 @@ every one of them joins the identity row.
 
 ## 4. Reproduction
 
-On MSI under `/scratch.global/sauer354/hl-gottschalk-dynamics/`, with `/usr/bin/python3.12` and a
+On MSI under `/scratch.global/ACCOUNT/hl-gottschalk-dynamics/`, with `/usr/bin/python3.12` and a
 venv holding numpy 2.5.3:
 
 1. `python3 enum_tables.py <ns> <nm> tables_<ns>x<nm>.jsonl` for the four shapes.

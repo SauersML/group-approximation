@@ -16,7 +16,7 @@ unchanged in mathematical content at origin/main b72d5921a; only status lines ch
 **Sources read at source on MSI:**
 - **BZ** = Belk–Zaremsky arXiv:2001.04579, `gqsrc/bh-openq/2001.04579/twisted_Brin_Thompson.tex`
   (md5 76e00cd6…): l.157–227, §§2–7 (l.296–870).
-- **FFWZ** = arXiv:2603.24687v2, `/scratch.global/sauer354/bh-reviewer/2603.24687.txt`
+- **FFWZ** = arXiv:2603.24687v2, `/scratch.global/ACCOUNT/bh-reviewer/2603.24687.txt`
   (md5 be32b748…): l.83–125, 437–535, 740–1193.
 
 ## Verdicts

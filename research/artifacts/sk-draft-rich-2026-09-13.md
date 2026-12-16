@@ -4,7 +4,7 @@ Lane `sk-draft-rich` (ROSTER-D Family P).
 - **Architecture:** Theorem 1, the two strongest corollaries, and a questions paragraph of at most 15 lines.
 - **Draft:** `sk/drafts/sk-draft-rich/sk-draft-rich.tex`, 448 lines, md5 6253fccafb3b24a4c7af6e5aaaaa7f17. The halves are `partA.tex` and `partB.tex`.
 - **PDF:** `sk/drafts/sk-draft-rich/sk-draft-rich.pdf`, 5 pages.
-- **MSI compile** (texlive 2025, pdflatex, 3 passes, `/scratch.global/sauer354/sk/sk-draft-rich/`): 0 errors, 0 overfull boxes, 0 undefined references. Two underfull boxes, one in the Questions list and one in the Kionke–Schesler bibitem, badness about 1100–1400.
+- **MSI compile** (texlive 2025, pdflatex, 3 passes, `/scratch.global/ACCOUNT/sk/sk-draft-rich/`): 0 errors, 0 overfull boxes, 0 undefined references. Two underfull boxes, one in the Questions list and one in the Kionke–Schesler bibitem, badness about 1100–1400.
 - **Base:** main's revision 1, 5b1890ce6c (md5 8e04b341…, 292 lines).
 
 ## 1. Changelog against main (revision 1)

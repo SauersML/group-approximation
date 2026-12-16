@@ -16,7 +16,7 @@ After this lane the closure follows from any one of four open inputs:
 
 ## 0. Sources (PDF text extracted on MSI)
 
-**FFWZ**, Fournier-Facio–Wu–Zaremsky, *Abstract twisted Brin–Thompson groups*, arXiv:2603.24687v2, file `/scratch.global/sauer354/bh-reviewer/2603.24687.txt`. The extraction damages ligatures ("ifnitely"); the quotes below repair them and restore subscripts.
+**FFWZ**, Fournier-Facio–Wu–Zaremsky, *Abstract twisted Brin–Thompson groups*, arXiv:2603.24687v2, file `/scratch.global/ACCOUNT/bh-reviewer/2603.24687.txt`. The extraction damages ligatures ("ifnitely"); the quotes below repair them and restore subscripts.
 - **Lines 56–60**, Definition 1.2: "Call a proper normal pair (G,N) relatively simple if every proper normal subgroup of G is contained in N. … If (G,N) is relatively simple then G/N is simple."
 - **Lines 84–91**, type [A_n]: "(i) G is of type F_n. (ii) For any finite T ⊆ S, Stab_G(T) is of type F_{n−|T|}. (iii) The diagonal action of G on S^n has finitely many orbits." Faithful such actions are of type (A_n).
 - **Lines 69–72 and 502–511**, the canonical kernel: `SK_G = ker(SV_G → SV_{G/ker(G↷S)})`, "the subgroup of elements of the form [T,id,(k_1,…,k_n),T] for T a multicolored tree and k_1,…,k_n ∈ ker(G ↷ S)".
@@ -34,7 +34,7 @@ After this lane the closure follows from any one of four open inputs:
 - **Lines 1251–1254**: "a finitely presented relatively simple group itself may have unsolvable word problem, for example if |S| = 1 and G has unsolvable word problem, then SV_G has unsolvable word problem (but any group sharply embedding in it has solvable word problem)."
 - **Lines 1339–1351**, Question 5.9 (second part) and note: "Does every finitely presented relatively simple (G,N) sharply embed in a finitely presented relatively simple (G′,N′) such that N′ is finitely normally generated in G′? Note that a 'yes' answer to the first part of Question 5.9 would tell us that (relPBH) implies (PBH), and the second part would tell us that (relBH) implies (BH). … the second part would imply that (BH), (relPBH), and (relBH) are all equivalent to each other."
 
-**BFFHZ**, Belk–Fournier-Facio–Hyde–Zaremsky, arXiv:2503.21882v2, file `/scratch.global/sauer354/bh-outfn-mcg/2503.21882v2.txt`.
+**BFFHZ**, Belk–Fournier-Facio–Hyde–Zaremsky, arXiv:2503.21882v2, file `/scratch.global/ACCOUNT/bh-outfn-mcg/2503.21882v2.txt`.
 - **Line 178:** "PBH is stable under commensurability and direct products [Zarb]."
 - **Lines 180–183**, Corollary F: "If A and B satisfy the permutational Boone–Higman conjecture, then the free product A ∗ B also satisfies the (permutational) Boone–Higman conjecture. For example the free product V ∗ V of Thompson's group V with itself satisfies BH, which was not known before."
 - Theorem C (lines 145–151) and Question 3.4 (lines 545–548) are quoted in `research/artifacts/bh-product-closure-2026-09-12.md`.

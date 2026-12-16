@@ -39,7 +39,7 @@ Panel (b) pairs this with the other way the note turns dynamics into matrices: a
 
 ## Checks on MSI
 
-One-shot scripts `check.py` and `check2.py` in `/scratch.global/sauer354/sk/design-example-figure/`. Output, verbatim:
+One-shot scripts `check.py` and `check2.py` in `/scratch.global/ACCOUNT/sk/design-example-figure/`. Output, verbatim:
 
 ```
 L3 via arcs: ['001', '010', '100', '101'] 4

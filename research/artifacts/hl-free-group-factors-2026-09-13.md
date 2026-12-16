@@ -1,7 +1,7 @@
 # Free group factor isomorphism problem: source pins and route map (2026-09-13)
 
 Lane hl-free-group-factors. All TeX sources were fetched on MSI into
-`/scratch.global/sauer354/hl-free-group-factors/src/` via `https://arxiv.org/e-print/<id>`.
+`/scratch.global/ACCOUNT/hl-free-group-factors/src/` via `https://arxiv.org/e-print/<id>`.
 The arXiv API query endpoint returned nothing from MSI, so ids were found by web
 search and then the sources were fetched directly.
 

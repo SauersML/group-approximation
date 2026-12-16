@@ -1,7 +1,7 @@
 # Configuration-matching test (bh-finf-hyp, 2026-09-18)
 
 - **The run.** One Slurm job, 1328791 (msismall, node acl11, 4 cores, 37 s, 1.2 GB). Output is
-  in `/projects/standard/hsiehph/sauer354/bh-finf-hyp/cfg-1328791.out`. The script is
+  in `/projects/standard/hsiehph/ACCOUNT/bh-finf-hyp/cfg-1328791.out`. The script is
   `cfg_test.py`: the cone-matching script of `gq-bh-finf-hyp-cone-matching-test.md` plus the
   block below.
 - **What it computes.** For every atom `D` that fails cone matching under a generator `k`, it

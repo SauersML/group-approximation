@@ -175,7 +175,7 @@ so it is nonsofic by `openai-leavitt-unit-nonsofic`. ∎
 ## 6. Citation record (read from PDF text on MSI, 2026-09-12)
 
 W. Lück, *L²-Invariants from the Algebraic Point of View*, arXiv:math/0310489 (text extracted
-with ghostscript, `/scratch.global/sauer354/ex/ex-lueck-approximation/lit/math_0310489.txt`).
+with ghostscript, `/scratch.global/ACCOUNT/ex/ex-lueck-approximation/lit/math_0310489.txt`).
 
 - (L1) **Theorem 1.11 (iii)**: "There exists precisely one dimension function
   dim_N(G): {N(G)-modules} → [0,∞] which satisfies: (a) Extension Property [...]

@@ -7,7 +7,7 @@ Targets: `cut-stabilizers-of-el-n-are-locally-finite-normalish` (+ route `cut-st
 and `subshift-el-groups-vanishing-l2-betti-and-bounded-cohomology` (+ route `subshift-el-groups-vanishing-l2-bounded-cohomology-proof`).
 
 Every step was re-derived by hand. BKKO quotes were re-checked against the arXiv:1410.2518 e-print, fetched to
-`/scratch.global/sauer354/sk/sk-verify-13/bkko/src/main.tex`.
+`/scratch.global/ACCOUNT/sk/sk-verify-13/bkko/src/main.tex`.
 
 ## 0. Verdicts
 

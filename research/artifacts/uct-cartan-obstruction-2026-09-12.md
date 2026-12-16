@@ -9,7 +9,7 @@ subalgebras directly.
 
 # 1. Sources and what was read
 
-All fetched from arXiv on MSI (`/scratch.global/sauer354/uct-cartan`).
+All fetched from arXiv on MSI (`/scratch.global/ACCOUNT/uct-cartan`).
 `pdftotext` does not run on the MSI nodes (the `poppler/25.11.0` module needs a
 newer `libstdc++`), so statements were read from the arXiv TeX sources.
 Numbering was computed from each source's `\newtheorem` setup (one counter per

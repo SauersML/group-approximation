@@ -2,7 +2,7 @@
 
 Lane `hl-f-kernel-profiles`, 2026-09-14. Executes idea 3 of `research/artifacts/ideas-f-hyperbolic-2026-09-13.md`
 (kernel-dimension profiles for stubborn `P_(2,2)` pairs). MSI directory:
-`/scratch.global/sauer354/hl-f-kernel-profiles/`. Code: `experiments/thompson-f/kprof/`.
+`/scratch.global/ACCOUNT/hl-f-kernel-profiles/`. Code: `experiments/thompson-f/kprof/`.
 
 Nodes landed with this artifact:
 - `thompson-f-ore-window-kernel-profiles-monotone-binomial-floor` and route

@@ -6,7 +6,7 @@
   - the frozen disk copy;
   - `sk/drafts/rev2-decisions.md`;
   - the drafts `sk/drafts/sk-draft-minimal/minimal.tex` (19:21) and `sk/drafts/sk-draft-ring/sk-draft-ring.tex` (19:25);
-  - the Stepanov page images, pp. 2150–2153 of the Springer PDF (`/projects/standard/hsiehph/sauer354/un-stepanov/stepanov.pdf`);
+  - the Stepanov page images, pp. 2150–2153 of the Springer PDF (`/projects/standard/hsiehph/ACCOUNT/un-stepanov/stepanov.pdf`);
   - the lane artifacts sk-stable-rank-a/b, sk-universal-embedding-a, sk-generators, sk-open-4, and sk-review-1 parts 1–5.
 - Standard: Annals / Inventiones / JEMS.
 

@@ -85,7 +85,7 @@ radius-4 Case A certificate) are untouched.
 ## Checks
 
 MSI, login node `ahl04`, `/usr/bin/python3.12` (3.12.13), exact integer
-arithmetic, 0.36 s. Run in `/scratch.global/sauer354/hl-kaplansky-class-shadows/`.
+arithmetic, 0.36 s. Run in `/scratch.global/ACCOUNT/hl-kaplansky-class-shadows/`.
 
 | file | md5 |
 |---|---|

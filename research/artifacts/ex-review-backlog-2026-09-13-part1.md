@@ -47,7 +47,7 @@ Lane `ex-verify-backlog`. Index: `ex-review-backlog-2026-09-13.md`. Owning lane:
 
 Both fixes are landed on the claim node with this part.
 
-**Citations, checked.** Source: `/scratch.global/sauer354/ex/ex-lueck-approximation/lit/math_0310489.txt`,
+**Citations, checked.** Source: `/scratch.global/ACCOUNT/ex/ex-lueck-approximation/lit/math_0310489.txt`,
 read with `grep -a`.
 - Line 334: "Theorem 1.11. (Dimension function for arbitrary N(G)-modules)".
 - Line 461: "Theorem 1.18 (Induction and dimension). Let i: H → G be an injective group homomorphism".

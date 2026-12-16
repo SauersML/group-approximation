@@ -2,7 +2,7 @@
 
 Lane target: `tracial-nonru-bcs-has-phase-surviving-local-colimit`.
 Sources fetched as arXiv TeX on MSI under
-`/scratch.global/sauer354/hl-nh-local-colimit/src/`. Line numbers are source lines.
+`/scratch.global/ACCOUNT/hl-nh-local-colimit/src/`. Line numbers are source lines.
 
 ## 1. Pins
 

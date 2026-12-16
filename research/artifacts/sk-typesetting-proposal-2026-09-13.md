@@ -4,7 +4,7 @@ Lane sk-typesetting (ROSTER-F). Target: main's `simple_kazhdan_sofic_group.tex` 
 
 Nothing here changes mathematics or wording. Every item is typography, metadata or bibliography format.
 
-## 0. Evidence (MSI, texlive/2025, pdflatex 3 passes, `/scratch.global/sauer354/sk/sk-typesetting/`)
+## 0. Evidence (MSI, texlive/2025, pdflatex 3 passes, `/scratch.global/ACCOUNT/sk/sk-typesetting/`)
 - **Main as landed:** 0 errors, 0 overfull, **2 underfull**, 0 undefined, 5 pages.
   - Underfull (badness 1389), bibliography lines 307–310: the Brown bibitem.
   - Underfull (badness 1132), lines 358–362: the Ozawa bibitem.

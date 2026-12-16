@@ -20,7 +20,7 @@ Lane `hl-bh-a2-boundary-hosts`, 2026-09-14, executes idea 2 of
   obstruction in the idea artifact is bypassed, because Li's Garside-category method needs
   no nucleus.
 
-## 1. Sources read at source (TeX on MSI, `/scratch.global/sauer354/hl-bh-a2-boundary-hosts/src/`)
+## 1. Sources read at source (TeX on MSI, `/scratch.global/ACCOUNT/hl-bh-a2-boundary-hosts/src/`)
 
 - **Robertson–Steger, arXiv:1302.5593:**
   - Theorem `main2` (C(Ω)⋊Γ ≅ 𝒜 with `1_{Ω(p)} = φ(s_{w̄,w̄})`);

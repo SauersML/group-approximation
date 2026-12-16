@@ -6,7 +6,7 @@ Routes: `research/promislow-radius4-orbit1-units-need-zeta8-any-inverse-proof.md
 `research/promislow-radius4-orbit0-units-need-zeta8-any-inverse-proof.md`.
 
 All runs used Sage 10.7 (`sage -python`) on MSI, partition `agsmall`, in
-`/scratch.global/sauer354/uc0/t00103/anc`. That is the directory of
+`/scratch.global/ACCOUNT/uc0/t00103/anc`. That is the directory of
 `promislow-radius4-support-pairs-zeta8-2026-09-12.md`, and it holds the same
 `census_pairs.json`.
 

@@ -83,7 +83,7 @@ You OWN your problem.
 ## 4. Compute
 - Locally, only reading, git show/grep, small edits, and skland/skshow/sktip. Nothing heavy: no Python sweeps, builds, SAT, or long loops.
 - Anything heavier goes to MSI:
-  - `/Users/user/msi-node/msi '<cmd>' < /dev/null`, at most 8 cores per job, storage in `/scratch.global/sauer354/sk/<lane>/`, Python via `/usr/bin/python3.11`.
+  - `/Users/user/msi-node/msi '<cmd>' < /dev/null`, at most 8 cores per job, storage in `/scratch.global/ACCOUNT/sk/<lane>/`, Python via `/usr/bin/python3.11`.
   - Jobs should take seconds to minutes. End each remote command with `echo SENTINEL=$?`.
   - Check the master with `ssh -O check -o ControlPath=/tmp/msi-login.sock x`. Never loop msi calls, and never remove `/tmp/msi_breaker`.
 - Literature:

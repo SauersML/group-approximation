@@ -157,7 +157,7 @@ separates them.
   Neumann dimension.
 - Pinned at source: Lück's survey *L²-Invariants from the Algebraic Point of View*
   (arXiv:math/0310489), from its e-print TeX
-  `/scratch.global/sauer354/ideas-topology/src/luck/ltwoalg.tex`. The pinned statements
+  `/scratch.global/ACCOUNT/ideas-topology/src/luck/ltwoalg.tex`. The pinned statements
   are:
   - the definition of b_p^(2)(G) (l.1176);
   - cellular computation (l.1292);

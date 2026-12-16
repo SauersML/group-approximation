@@ -12,7 +12,7 @@ distinct_from:
 
 Terms are those of Cornulier--Guyot--Pitsch, arXiv:math/0511714, read on
 2026-09-13 from the TeX source on MSI
-(`/scratch.global/sauer354/bh-isolated/math_0511714.tex`).
+(`/scratch.global/ACCOUNT/bh-isolated/math_0511714.tex`).
 - **Finitely discriminable** (Proposition--Definition, lines 519–533). Among
   the equivalent conditions: "There exists a finite discriminating subset in
   G: this is a finite subset F ⊂ G−{1} such that any non-trivial normal

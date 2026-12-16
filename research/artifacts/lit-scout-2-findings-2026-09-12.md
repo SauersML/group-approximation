@@ -1,7 +1,7 @@
 # Literature check for hyperbolic RF, Rokhlin entropy, percolation and Baum–Connes (lit-scout-2, 2026-09-12)
 
 Scope: four requests from the coordinator, forwarded to the lanes named in each section.
-- Items marked **[PDF]** were read from text extracted on MSI (`/scratch.global/sauer354/lit2/`).
+- Items marked **[PDF]** were read from text extracted on MSI (`/scratch.global/ACCOUNT/lit2/`).
 - Items marked **[abstract]** were read only from the arXiv abstract page.
 - Nothing here is imported into Cairn; lanes add -citation routes when they use a statement.
 

@@ -1,7 +1,7 @@
 # SAT census of strict pairs: ternary 3x3 and binary 3x4, 4x3
 
 Lane `gk3-strict-census-4`, 2026-09-14. Scripts are in `research/artifacts/gk3-strict-census-4-2026-09-14/`.
-All computation ran on MSI under `/scratch.global/sauer354/gk3-strict-census-4/`.
+All computation ran on MSI under `/scratch.global/ACCOUNT/gk3-strict-census-4/`.
 
 A *strict pair* over a group `G` and alphabet `A` is an injective, non-surjective cellular automaton `tau`
 with memory `M` and a left inverse `sigma` with memory `S` (both containing `1`, `sigma tau = id`).

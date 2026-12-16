@@ -1,6 +1,6 @@
 # SMART induced on genuine level-0 moves: desubstitution and local-phase computation (lane gq-nv-obstruct, 2026-09-17)
 
-Supports `smart-level-zero-return-map-factors-onto-3-adic-odometer`, which is still under review. Run on MSI (acn node, single core), with `module load python3` and `python3 smart_induced_odometer.py 177147 7`, in `/projects/standard/hsiehph/sauer354/gqsrc/gq-nv-obstruct/`. Script md5 `a6d2f623bb432404d86b681b73c818bf`. The run took well under 10 minutes and left no processes. Nothing was run locally.
+Supports `smart-level-zero-return-map-factors-onto-3-adic-odometer`, which is still under review. Run on MSI (acn node, single core), with `module load python3` and `python3 smart_induced_odometer.py 177147 7`, in `/projects/standard/hsiehph/ACCOUNT/gqsrc/gq-nv-obstruct/`. Script md5 `a6d2f623bb432404d86b681b73c818bf`. The run took well under 10 minutes and left no processes. Nothing was run locally.
 
 ## Output (run1.out, verbatim)
 

@@ -23,7 +23,7 @@ The Boone–Higman conjecture itself is untouched.
 
 H. Matui, *Topological full groups of one-sided shifts of finite type*,
 arXiv:1210.5800. The e-print `tfgossftarXiv.tex` (modified 7 May 2013) is in
-`/scratch.global/sauer354/hl-bh-groupoid-embedding/src/matui/`.
+`/scratch.global/ACCOUNT/hl-bh-groupoid-embedding/src/matui/`.
 
 - **Abstract:** "The \'etale groupoid $G$ arising from a one-sided irreducible
   shift of finite type is a typical example of a purely infinite minimal

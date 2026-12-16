@@ -15,7 +15,7 @@ Everything below except the stability question is proved. Stability stays open.
 
 Caprace--Conder--Kaluba--Witzel, *Hyperbolic generalized triangle groups, property (T)
 and finite simple quotients*, arXiv:2011.09276. Downloaded from arXiv on 2026-09-12
-and extracted with ghostscript on MSI (`/scratch.global/sauer354/hs-cand/cckw2.txt`).
+and extracted with ghostscript on MSI (`/scratch.global/ACCOUNT/hs-cand/cckw2.txt`).
 
 - **Theorem 1.3.** For each odd prime `p`,
   `G_{HB_2}(p) = <a,b,c | a^p, b^p, c^p, [a,b,a], [a,b,b], [c,b,c], [c,b,b,c], [c,b,b,b], [c,a,c], [c,a,a,c], [c,a,a,a]>`

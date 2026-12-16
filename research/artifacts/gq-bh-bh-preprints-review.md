@@ -5,7 +5,7 @@ Method: arXiv API searches by keyword, category (math.GR listing from 2026-08-15
 about 400 entries screened by title), and author (Zaremsky, Belk, Hyde, Matucci, Fournier-Facio,
 Bleak, Nekrashevych, Lodha, Llosa Isenrich, Bux, Kojima, Xin Li, Mallery, Khanh, Voronetsky).
 Relevant papers were fetched as TeX e-prints on MSI
-(`/projects/standard/hsiehph/sauer354/gqsrc/preprints/<id>/x/`) and read at source for their main
+(`/projects/standard/hsiehph/ACCOUNT/gqsrc/preprints/<id>/x/`) and read at source for their main
 theorems and open questions. Every id was grepped against `origin/main:research/` to separate new
 material from material the graph already cites.
 

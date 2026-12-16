@@ -50,7 +50,7 @@ That commutator subgroup is highly transitive
 (`rover-nekrashevych-groups-are-highly-transitive`), and BFFHZ Theorem C gives
 `B_A` for its subgroups.
 
-**Source check** (2026-09-13, `/scratch.global/sauer354/bh-reviewer/2503.21882.txt`,
+**Source check** (2026-09-13, `/scratch.global/ACCOUNT/bh-reviewer/2503.21882.txt`,
 l.168--177). Theorem C: "For a finitely generated group G (with solvable word
 problem) the following are equivalent: (i) G satisfies the permutational
 Boone–Higman conjecture, i.e., it embeds in a group admitting an action of type

@@ -1,14 +1,14 @@
 # Boone–Higman for one-relator groups: sources, conditional theorem, frontier
 
 Lane `bh-one-relator-hierarchy`, 2026-09-12. Sources were extracted on MSI into
-`/scratch.global/sauer354/orbh-lit/` with pypdf:
+`/scratch.global/ACCOUNT/orbh-lit/` with pypdf:
 - `2501.18306.txt`: Linton–Nyberg-Brodda, *The theory of one-relator groups:
   history and recent progress*;
 - `2202.11324.txt`: Linton, *One-relator hierarchies*, v3;
 - `2408.05673.txt`: Bux–Llosa Isenrich–Wu, v2;
 - `2303.05976.txt`: Jaikin-Zapirain–Linton.
 
-The BBMZ survey text is `/scratch.global/sauer354/bh-reviewer/2306.16356.txt`
+The BBMZ survey text is `/scratch.global/ACCOUNT/bh-reviewer/2306.16356.txt`
 (v3). Quotations are verbatim, except that PDF ligatures and math glyphs are
 normalized.
 

@@ -42,7 +42,7 @@
   - Darbinyan–Steenbock, arXiv:2504.12707 pp. 1, 4, quoted in sk-answered-questions part2: "every finitely generated group G with decidable word problem Frattini embeds into a finitely-generated simple group H that also has decidable word problem" [Tho80].
 - **OsajdaRF:** Crossref confirms GAFA 28(2), 509–517, 2018, author Osajda.
 
-## Compile (MSI `/scratch.global/sauer354/sk/editor5`, texlive/2025, pdflatex ×3; md5 identical on both ends)
+## Compile (MSI `/scratch.global/ACCOUNT/sk/editor5`, texlive/2025, pdflatex ×3; md5 identical on both ends)
 
 | file | lines | md5 | errors | overfull | undefined | underfull | pages | last page |
 |---|---|---|---|---|---|---|---|---|

@@ -14,7 +14,7 @@ distinct_from:
 
 Terms are those of Fournier-Facio--Wu--Zaremsky, arXiv:2603.24687v2, read on
 2026-09-13 from the PDF text on MSI
-(`/scratch.global/sauer354/bh-reviewer/2603.24687.txt`): normal pairs and
+(`/scratch.global/ACCOUNT/bh-reviewer/2603.24687.txt`): normal pairs and
 relative simplicity (Definitions 1.1 and 1.2, lines 53–59), embeddings of pairs
 (Definition 1.6, lines 151–153), and types [A_2] and (A_2) (Definition 1.3,
 lines 84–93), as recorded in `a2-kernel-removable-iff-image-in-type-a2-actor`.

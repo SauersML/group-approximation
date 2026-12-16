@@ -14,7 +14,7 @@ routes closes the gap; exact failing steps are in section 3.
 
 ## 1. Pins
 
-### 1.1 Mikheenko, arXiv:2309.09096 `main.tex` (MSI: `/scratch.global/sauer354/solve-kl-torsion-car-crash/src/2309.09096/`)
+### 1.1 Mikheenko, arXiv:2309.09096 `main.tex` (MSI: `/scratch.global/ACCOUNT/solve-kl-torsion-car-crash/src/2309.09096/`)
 
 - l.227--232: "The following conjecture is as yet neither proved nor disproved
   ... Howie conjecture [How81]. Any non-singular system of equations over any
@@ -40,7 +40,7 @@ coefficient groups. A torsion-free `H` with these properties already makes
 `G = H.Q` locally `p`-indicable, so Krstic solves the square system outright.
 The open case is torsion-free `H` that is not locally `p`-indicable.
 
-### 1.2 Klyachko, arXiv:math/0406382v4 `main.tex` (MSI: `/scratch.global/sauer354/hl-kl-torsion/src/0406382/`)
+### 1.2 Klyachko, arXiv:math/0406382v4 `main.tex` (MSI: `/scratch.global/ACCOUNT/hl-kl-torsion/src/0406382/`)
 
 - l.252--254: "Theorem 1'. Any unimodular generalized equation over a
   torsion-free group is solvable over it."

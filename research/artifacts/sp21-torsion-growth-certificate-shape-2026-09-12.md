@@ -48,7 +48,7 @@ used by name below.
 ## 1. Sources
 
 Read 2026-09-12 from the arXiv PDFs. They were downloaded and extracted with
-`pdftotext` on MSI in `/projects/standard/hsiehph/sauer354/rf-torsion-lit`.
+`pdftotext` on MSI in `/projects/standard/hsiehph/ACCOUNT/rf-torsion-lit`.
 
 - **[BV] Bergeron–Venkatesh, arXiv:1004.1083, §1.2–1.4.**
   - Definition: "δ(G) to be the difference rank(G) − rank(K) ... It equals zero if

@@ -1,8 +1,8 @@
 # Verbatim pins for the torsion lane of Kervaire--Laudenbach (2026-09-13)
 
 Lane `hl-kl-torsion`. Sources fetched on MSI into
-`/scratch.global/sauer354/hl-kl-torsion/src/` and
-`/scratch.global/sauer354/solve-kl-torsion-car-crash/src/`.
+`/scratch.global/ACCOUNT/hl-kl-torsion/src/` and
+`/scratch.global/ACCOUNT/solve-kl-torsion-car-crash/src/`.
 
 ## 1. Klyachko 1993, published PDF
 

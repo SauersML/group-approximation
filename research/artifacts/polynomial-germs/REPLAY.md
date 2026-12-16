@@ -11,7 +11,7 @@ Fresh replay:
 - Start: `2026-09-20T17:24:15Z` (UTC).
 - Interpreter: `/usr/bin/python3.12`, Python `3.12.13`, standard library only.
 - Working directory:
-  `/projects/standard/hsiehph/sauer354/bh-finalize-20260920/polynomial-germs`.
+  `/projects/standard/hsiehph/ACCOUNT/bh-finalize-20260920/polynomial-germs`.
 - Source SHA-256:
   `d87751d0b557d2c8513c504f74a64e002f043759b8dad56d400fdf06515946ab`.
 - Limits: 60-second wall timeout, one CPU (affinity 63), nice level 10,
@@ -22,7 +22,7 @@ Fresh replay:
 Command, executed remotely through `/Users/user/msi-node/msi -n acn112`:
 
 ```sh
-cd /projects/standard/hsiehph/sauer354/bh-finalize-20260920/polynomial-germs
+cd /projects/standard/hsiehph/ACCOUNT/bh-finalize-20260920/polynomial-germs
 ulimit -v 1048576
 /usr/bin/time -f 'elapsed_seconds=%e max_rss_kib=%M exit_status=%x' \
   -o timing.txt timeout 60s nice -n 10 taskset -c 63 \

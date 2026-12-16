@@ -1,6 +1,6 @@
 # Finitely presented groups of intermediate growth: source pins (2026-09-13)
 
-Sources fetched on MSI under `/scratch.global/sauer354/solve-fp-intermediate-growth/src/`.
+Sources fetched on MSI under `/scratch.global/ACCOUNT/solve-fp-intermediate-growth/src/`.
 
 ## Grigorchuk, arXiv:1111.0512 (TeX source `Grigorchuk10.tex`)
 

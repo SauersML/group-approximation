@@ -10,7 +10,7 @@ Nothing here is reviewed.
   coefficients.
 - H. V. Khanh, *Group algebras that do not embed into L_K(1,2)*, Res. Math. Sci. 13 (2026), Paper 72,
   doi:10.1007/s40687-026-00656-5 (published 2026-08-18). Springer PDF fetched on MSI.
-- PDFs and text: `/scratch.global/sauer354/ex/ex3-ara-cortinas-q57/` (`bs1603.pdf`, `ga_springer.pdf`).
+- PDFs and text: `/scratch.global/ACCOUNT/ex/ex3-ara-cortinas-q57/` (`bs1603.pdf`, `ga_springer.pdf`).
 
 ## 1. What Brownlowe--Sørensen prove (verbatim)
 - **Abstract.** "We show that the tensor product L2,Z ⊗ L2,Z does not embed in L2,Z (as a unital ∗-algebra). We also

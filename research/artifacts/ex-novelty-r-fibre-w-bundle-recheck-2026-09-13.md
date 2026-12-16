@@ -6,7 +6,7 @@ Lane `ex-novelty`, requested by main after the review PASS at 4961a6532c
   Evington–Pennig and Mommaerts, but no citing works and not Evington's thesis.
 - **Witness:** route `nontrivial-w-star-bundle-via-pauli-tower` into root `nontrivial-w-star-bundle-with-r-fibres-exists`
   (BBSTWW Question 3.14).
-- **Method:** arXiv sources and PDFs were fetched on MSI (`/scratch.global/sauer354/ex/ex-novelty/q314/`). Semantic
+- **Method:** arXiv sources and PDFs were fetched on MSI (`/scratch.global/ACCOUNT/ex/ex-novelty/q314/`). Semantic
   Scholar citation lists were read with their context snippets.
 
 ## Verdict

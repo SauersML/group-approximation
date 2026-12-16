@@ -3,8 +3,8 @@
 Lane `solve-bh-poly-dehn`. It tests the Röver–Nekrashevych route for the
 `BS(1,2)` case of `np-word-problem-groups-embed-in-fp-simple-polynomial-dehn-groups`.
 Sources were fetched as arXiv e-prints on the MSI login node, into
-`/scratch.global/sauer354/poly-dehn/` (Cornulier–Tessera) and
-`/scratch.global/sauer354/simple-bors/x_2305.15176/` (Zaremsky), and read from
+`/scratch.global/ACCOUNT/poly-dehn/` (Cornulier–Tessera) and
+`/scratch.global/ACCOUNT/simple-bors/x_2305.15176/` (Zaremsky), and read from
 their TeX.
 
 ## 1. Verbatim source lines

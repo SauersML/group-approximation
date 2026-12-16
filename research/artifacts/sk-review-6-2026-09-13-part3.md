@@ -2,7 +2,7 @@
 
 Lane sk-verify-6 (literature and credit verifier). Queue `sk/queue/sk-verify-6.txt`, entries 4 and 5. Coordinator priority: the Stepin credit and the GPS page fix, both going into revision 4.
 
-**Method.** Sources fetched on MSI into `/scratch.global/sauer354/sk/sk-verify-6/`:
+**Method.** Sources fetched on MSI into `/scratch.global/ACCOUNT/sk/sk-verify-6/`:
 - arXiv e-print TeX of Thom 0810.2180, Caprace–Rémy math/0607664, Rădulescu math/0004172, Pestov 0804.3968v8, Ozawa math/0306067v2 and Lubotzky 1105.2389;
 - the Vershik–Gordon Algebra i Analiz PDF from mathnet.ru, read locally as page images (pp. 71, 72, 97);
 - Crossref records (api.crossref.org) and zbMATH records (api.zbmath.org).

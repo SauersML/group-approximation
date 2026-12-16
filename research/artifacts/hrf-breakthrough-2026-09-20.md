@@ -169,7 +169,7 @@ verifier finished under a 15-second cap; its hardened replacement,
 which also reconstructs and binds every input, finished in 3.11 seconds
 under a 30-second wall cap and 28-second CPU cap. All storage and temporary
 directories were under
-`/projects/standard/hsiehph/sauer354/hrf-breakthrough-2026-09-20-sym4`.
+`/projects/standard/hsiehph/ACCOUNT/hrf-breakthrough-2026-09-20-sym4`.
 No local computation ran, no packages were installed, and all processes
 finished normally. An earlier all-case setup run exited before testing
 any case because constant matrices were inverted after polynomial-ring

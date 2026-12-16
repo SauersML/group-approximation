@@ -18,7 +18,7 @@
 
 ### 2.1 Stepanov
 A. V. Stepanov, *On the normal structure of the general linear group over a ring*, J. Math. Sci. 95 (1999) 2146-2155
-(Zap. POMI 236 (1997)). The Springer page images (MSI `/projects/standard/hsiehph/sauer354/un-stepanov/stepanov.pdf`,
+(Zap. POMI 236 (1997)). The Springer page images (MSI `/projects/standard/hsiehph/ACCOUNT/un-stepanov/stepanov.pdf`,
 744600 bytes) were copied and pp. 2146-2153 read locally. This is a second independent reading; the first is
 `un-stepanov-credit`.
 - §1.1: "x^y = y^{-1}xy the conjugate of x by y".
@@ -49,7 +49,7 @@ A. V. Stepanov, *On the normal structure of the general linear group over a ring
 
 ### 2.2 Vaserstein
 L. N. Vaserstein, *On the normal subgroups of GL_n over a ring*, LNM 854 (1981), p. 456 (page image, MSI
-`/projects/standard/hsiehph/sauer354/un-stepanov/vaserstein.pdf`).
+`/projects/standard/hsiehph/ACCOUNT/un-stepanov/vaserstein.pdf`).
 - "We write sr(A) ≤ n, if for any b_1,…,b_{n+1} in A satisfying Σ_{i=1}^{n+1} A b_i = A there exist c_i in A such that
   Σ_{i=1}^{n} A(b_i + c_i b_{n+1}) = A."
 - "THEOREM 1 (H. Bass [1, 2]). Let sr(A) ≤ n − 1 and n ≥ 3. Then (2) a subgroup H of GL_n A is normalized by E_n A if

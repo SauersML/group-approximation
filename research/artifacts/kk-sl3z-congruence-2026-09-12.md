@@ -5,7 +5,7 @@ subgroups `Γ` of `SL_3(Z)`, e.g. the principal congruence subgroup `Γ(3)` and 
 level-3 elementary subgroup `E_3(3)`. Root: `kadison-kaplansky-torsion-free`.
 
 All quotations below come from arXiv PDFs downloaded and extracted with
-`pdftotext -layout` on MSI (`/scratch.global/sauer354/kkcong`). The line numbers
+`pdftotext -layout` on MSI (`/scratch.global/ACCOUNT/kkcong`). The line numbers
 refer to those text files.
 
 ## 1. Status: open

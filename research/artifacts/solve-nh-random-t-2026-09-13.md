@@ -7,7 +7,7 @@ Target: hyperlinearity or soficity of random hyperbolic groups with property
 - **Landed:** one elementary theorem, a dimension collapse for almost-representations of random presentations (`density-random-groups-no-small-nondegenerate-almost-reps`). It is ESTABLISHED in the graph but has not been independently reviewed.
 - **Not decided:** the hyperlinearity of random groups at densities in [1/6, 1/2).
 
-## 1. Literature, from source text (TeX on MSI, `/scratch.global/sauer354/random-t`)
+## 1. Literature, from source text (TeX on MSI, `/scratch.global/ACCOUNT/random-t`)
 
 **Ashcroft, arXiv:2202.12318**, *Property (T) in random quotients of hyperbolic groups at densities above 1/3*.
 - TeX l.128–129, Theorem A: "Let G=⟨S | T⟩ be a non-elementary hyperbolic group with growth rate 𝔥. Let ω(l) ≤ log log l be any slow-growing function. Let d>1/3 and for each l≥1 uniformly randomly select a set R_l ⊆ Ann_{l,ω}(G) of size exp{𝔥ld}. The group G/⟨⟨R_l⟩⟩ has Property (T) with probability tending to 1 as l tends to infinity."

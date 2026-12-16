@@ -164,7 +164,7 @@ DONE
 ```
 
 The linear forms `L` and the polynomials `cp` are in `census_points_k.txt` on
-MSI (`/scratch.global/sauer354/uc0/t00103/anc`).
+MSI (`/scratch.global/ACCOUNT/uc0/t00103/anc`).
 
 ## Group-law check of the 16 points (job 590737)
 

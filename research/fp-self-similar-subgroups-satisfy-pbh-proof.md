@@ -14,7 +14,7 @@ requires:
 1. **Envelope.** By Zaremsky's Theorem 1.1, imported as
    `fp-self-similar-groups-embed-in-fp-simple-groups`, `G` embeds in a finitely
    presented simple group. Its proof, read from the extracted PDF text
-   (`/scratch.global/sauer354/bh-reviewer/2405.09722.txt`, Section 3):
+   (`/scratch.global/ACCOUNT/bh-reviewer/2405.09722.txt`, Section 3):
    - *Re-embedding.* `G` is re-embedded self-similarly in `Aut(T_(d'))`, with
      `d' = md` for an even `m`, through the wreath recursion `σ^⊕m`. This makes
      `V_(d')(G)` have finite abelianization.

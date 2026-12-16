@@ -3,7 +3,7 @@
 Lane `ex-verify2-analysis`. Verdict legend as in `ex-review2-analysis-2026-09-13.md` §0. The scope is the 14 census
 claims of ex-rr0-dichotomy and ex-rr0-tarski-ideals.
 
-**Sources re-checked.** Fetched to `/scratch.global/sauer354/ex/ex-verify2-analysis/` and extracted with ghostscript.
+**Sources re-checked.** Fetched to `/scratch.global/ACCOUNT/ex/ex-verify2-analysis/` and extracted with ghostscript.
 - Rainone, arXiv:1502.06153: Proposition 4.17 is verbatim. Its hypotheses are "A has cancellation and K_0(A)^+ has the
   Riesz refinement property", and it proves (1) ⟺ (2) ⟺ (3), with (3) "θ = [g] is infinite".
 - Ortega--Perera--Rørdam, arXiv:0904.0541: Corollary 5.16, Proposition 5.17 and Theorem 4.3 are verbatim.

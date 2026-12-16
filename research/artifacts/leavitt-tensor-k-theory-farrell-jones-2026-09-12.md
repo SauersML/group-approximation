@@ -26,7 +26,7 @@ over the semihereditary, `K`-trivial ring `C = L_0^(⊗(d−1)) ⊗ L`.
 ## 2. Sources, read from arXiv e-print TeX on MSI
 
 All four were fetched with `curl https://arxiv.org/e-print/<id>` into
-`/scratch.global/sauer354/nilk/src/` and read as TeX.
+`/scratch.global/ACCOUNT/nilk/src/` and read as TeX.
 
 ### 2.1 Bartels–Farrell–Lück, arXiv:1101.0469
 

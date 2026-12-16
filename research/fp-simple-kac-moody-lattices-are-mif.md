@@ -15,7 +15,7 @@ is MIF, and its reduced C*-algebra is selfless.
 
 **Source.** E. Rybak, *Boundary dynamics, triple transitivity, and mixed identities
 in weakly hyperbolic groups*, arXiv:2605.14159v3, TeX source fetched on MSI on
-2026-09-13 (`/scratch.global/sauer354/km-ht/2605.14159.d/main.tex`).
+2026-09-13 (`/scratch.global/ACCOUNT/km-ht/2605.14159.d/main.tex`).
 
 - Proposition A, l.251--252: "Non-affine simple finitely presented Kac-Moody
   groups over finite fields constructed in \cite{CR} are MIF, and their reduced

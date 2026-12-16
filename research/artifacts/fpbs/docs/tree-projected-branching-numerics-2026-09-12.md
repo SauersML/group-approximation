@@ -124,4 +124,4 @@ mean-field rate `beta = 1/(2n-1)`.
   `p_c`. Its bubble values are biased low by truncation.
 * **Scope.** No claim here depends on these numbers.
 
-MSI outputs: `/scratch.global/sauer354/bs-pc-pu-2/scan1/` and `scan2/`.
+MSI outputs: `/scratch.global/ACCOUNT/bs-pc-pu-2/scan1/` and `scan2/`.

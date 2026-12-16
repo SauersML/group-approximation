@@ -25,7 +25,7 @@ Lane `hl-hyperbolic-rf-2`. Computer-assisted, unreviewed.
 ## 2. Sources (read on MSI)
 
 - **The arXiv source** of 2011.09276, downloaded on 2026-09-13 to
-  `/scratch.global/sauer354/ex/ex-hyperbolic-triangle-search/cckw/src/`.
+  `/scratch.global/ACCOUNT/ex/ex-hyperbolic-triangle-search/cckw/src/`.
   - The abs page lists v1 and v2, and the files do not name their version.
   - md5 sums:
 

@@ -111,7 +111,7 @@ part, high transitivity, which this node asks.
    transfer, and no known tool decides the case (2026-09-13, lane
    solve-bh-ht-hyperbolic).**
    - **Where FLMMS use the tree.** In arXiv:2003.11116 (TeX
-     `HTacttrees-DAJ-final.tex`, on MSI at `/scratch.global/sauer354/km-ht/2003.11116.d/`)
+     `HTacttrees-DAJ-final.tex`, on MSI at `/scratch.global/ACCOUNT/km-ht/2003.11116.d/`)
      high transitivity is built from the Bass--Serre decomposition of `Γ`. A partial
      bijection is extended by a "free globalization" of a *pre-action* of an HNN extension
      or amalgam through its Bass--Serre graph (l.739--745; sections on free globalizations

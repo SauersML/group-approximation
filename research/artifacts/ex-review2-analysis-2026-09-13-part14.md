@@ -8,7 +8,7 @@ Lane `ex-verify2-analysis`. Verdict legend as in `ex-review2-analysis-2026-09-13
 - `nonzero-fibre-projection-full-under-weak-omega-comparison` and its `-proof`, at `28a12381b`;
 - artifacts `k1-defect-ideal-o2-quotient-lifting`, `-z-stable-quotients` and `-corona-converse` (2026-09-13), unchanged.
 
-**Sources checked verbatim** on MSI (`/scratch.global/sauer354/ex/ex-verify2-analysis/`):
+**Sources checked verbatim** on MSI (`/scratch.global/ACCOUNT/ex/ex-verify2-analysis/`):
 - **Jiang**, arXiv:math/9707228: Theorem 2, "Let A be a unital Z-stable C∗-algebra. Then the natural map µ : U(A)/U0(A) →
   K1(A) is an isomorphism", and Theorem 3.
 - **Blanchard**, arXiv:0804.4624:

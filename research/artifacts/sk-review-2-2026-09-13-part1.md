@@ -161,7 +161,7 @@ decidable word problem iff L(Ω) is recursive (Grigorchuk–Medynets, J. Algebra
 
 **Independent check.**
 - I fetched arXiv:1508.04454 on MSI and extracted it with `gs txtwrite` into
-  `/scratch.global/sauer354/sk/sk-referee-2/gm15.txt`. The extraction drops primes and subscripts.
+  `/scratch.global/ACCOUNT/sk/sk-referee-2/gm15.txt`. The extraction drops primes and subscripts.
 - Abstract (text l.14-15): "the word problem in a topological full group is solvable if and only if the language of
   the underlying subshift is recursive."
 - Theorem 1.1, setting: "Let (Ω,T) be a minimal subshift over a finite alphabet. (1) There exists n ≥ 3 such that the

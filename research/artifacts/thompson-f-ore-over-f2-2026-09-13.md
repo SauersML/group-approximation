@@ -1,6 +1,6 @@
 # Thompson's F, Ore route over F_2: exact minimal common-multiple degrees for Guba's P_(1,2), P_(2,1), P_(2,2)
 
-Lane `hl-thompson-f-ore`, 2026-09-13. All computation ran on MSI in `/scratch.global/sauer354/hl-thompson-f-ore/`.
+Lane `hl-thompson-f-ore`, 2026-09-13. All computation ran on MSI in `/scratch.global/ACCOUNT/hl-thompson-f-ore/`.
 Nodes:
 - `thompson-f-p21-over-f2-every-pair-meets-in-degree-seven` and route `thompson-f-p21-over-f2-degree-seven-exhaustive-proof`;
 - `thompson-f-p22-over-f2-exhaustive-degree-seven-census` and route `thompson-f-p22-over-f2-census-exhaustive-proof`.

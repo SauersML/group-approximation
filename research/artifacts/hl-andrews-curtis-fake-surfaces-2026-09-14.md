@@ -3,7 +3,7 @@
 Lane `hl-andrews-curtis`, second pass. Earlier status pins:
 `research/artifacts/hl-andrews-curtis-status-2026-09-13.md`.
 Code: `experiments/andrews-curtis-fake-surfaces/`.
-MSI working directory: `/scratch.global/sauer354/hl-andrews-curtis/fs/`.
+MSI working directory: `/scratch.global/ACCOUNT/hl-andrews-curtis/fs/`.
 
 ## 1. The handle
 

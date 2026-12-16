@@ -27,7 +27,7 @@ Lane `ex-novelty`, at main's request.
 
 ## Sources read
 
-MSI copies are under `/scratch.global/sauer354/ex/ex-novelty/q15/`. Each paper was downloaded as arXiv
+MSI copies are under `/scratch.global/ACCOUNT/ex/ex-novelty/q15/`. Each paper was downloaded as arXiv
 source. The three main papers were also downloaded as PDF and converted to text with ghostscript, to
 get their printed numbers.
 - **CCEGSTW (Carrión, Castillejos, Evington, Gabe, Schafhauser, Tikuisis, White).** *Tracially

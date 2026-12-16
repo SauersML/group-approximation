@@ -1,7 +1,7 @@
 # Thompson F cogrowth: literature pins (2026-09-13)
 
 Lane solve-thompson-f. Sources fetched as arXiv e-print sources on MSI
-(`/scratch.global/sauer354/thompson-f-lit/`) and read from the TeX. Line numbers refer to
+(`/scratch.global/ACCOUNT/thompson-f-lit/`) and read from the TeX. Line numbers refer to
 those TeX files.
 
 ## Haagerup–Haagerup–Ramirez-Solano, arXiv:1409.1486 (IJAC 25 (2015) 381–432)

@@ -64,9 +64,9 @@ escape. Here the linear part varies with the parameter point.
 | Source | How read | Used for |
 |---|---|---|
 | Zaremsky, arXiv:2405.09722 | extracted text on MSI (`bh-reviewer/2405.09722.txt`, l.109–110) | Definition 2.1 (self-similar), quoted in the host proof |
-| Weibel, *K-book*, Chapter III | chapter PDF from Weibel's site, downloaded on MSI (`/scratch.global/sauer354/bhcharp/`), page images read locally | Ex. 1.1.1 and 1.1.2 (p. 1–2); Remark 1.2.5, Vaserstein (p. 3); Remark 5.5.2, stability (p. 38); Cor. 6.1.1, `K_2(F_q) = 1` (p. 48) |
+| Weibel, *K-book*, Chapter III | chapter PDF from Weibel's site, downloaded on MSI (`/scratch.global/ACCOUNT/bhcharp/`), page images read locally | Ex. 1.1.1 and 1.1.2 (p. 1–2); Remark 1.2.5, Vaserstein (p. 3); Remark 5.5.2, stability (p. 38); Cor. 6.1.1, `K_2(F_q) = 1` (p. 48) |
 | Weibel, *K-book*, Chapter V | same | Theorem 6.3, homotopy invariance for regular noetherian rings (p. 40) |
-| Stacks Project | `algebra.tex` on MSI (`/scratch.global/sauer354/bc0/`), statements printed from the labels mapped by the `tags` file | 00OQ, 00OD, 00NQ, 0BC1, 0AFV, 00H8, 00ON, 00R4, 00HT, 00NX |
+| Stacks Project | `algebra.tex` on MSI (`/scratch.global/ACCOUNT/bc0/`), statements printed from the labels mapped by the `tags` file | 00OQ, 00OD, 00NQ, 0BC1, 0AFV, 00H8, 00ON, 00R4, 00HT, 00NX |
 | Quillen, Invent. Math. 36 (1976) | journal PDF (`bc0/quillen1976.pdf`), page image | Theorem 4 (p. 169) |
 
 **Not re-read here; taken from established nodes:**

@@ -8,8 +8,8 @@ amenability. It proves four statements and pins the remaining crux.
 
 These are arXiv e-print TeX sources, fetched with `curl` on MSI and then `msi get`, and read locally.
 1503.04977 and 1903.06137 were fetched on 2026-09-12 at 21:08 CDT into
-`/scratch.global/sauer354/labbe-amen/`. 1201.0257, 1305.2637 and 1602.04255 came from
-`/scratch.global/sauer354/fpsz2/src/`. Line numbers refer to those files.
+`/scratch.global/ACCOUNT/labbe-amen/`. 1201.0257, 1305.2637 and 1602.04255 came from
+`/scratch.global/ACCOUNT/fpsz2/src/`. Line numbers refer to those files.
 
 - **JMMdlS**, arXiv:1503.04977, `extAmen2.tex`.
   - l.112: `I` is the category of finite sets with injections. A functor `F: I -> Amen` is extended to all sets by direct limits, so every element of `F(X)` comes from `F(A)` for some finite `A ⊆ X`.

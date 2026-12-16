@@ -6,7 +6,7 @@ Lane `kdf-sat`. Target: `leavitt-unit-group-algebra-not-directly-finite`, that i
 question, so no matrix sizes are searched.
 
 Encoder: `experiments/nonsofic-certificates/kaplansky-df/sat/dfsat.py` (57e16adfd).
-Runs: MSI, `/projects/standard/hsiehph/sauer354/kdf-sat/runs/`, single-threaded
+Runs: MSI, `/projects/standard/hsiehph/ACCOUNT/kdf-sat/runs/`, single-threaded
 CryptoMiniSat 5.14.3 through `pycryptosat`, on acn112 at `nice 10`.
 
 ## Encoding

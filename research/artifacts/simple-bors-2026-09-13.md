@@ -7,7 +7,7 @@ finitely generated group with word problem in NP embeds in a finitely presented
 `research/artifacts/ideas-2026-09-13/bh/bh-simple-subgroup-fp.md`.
 
 Sources were fetched as arXiv e-prints on the MSI login node into
-`/scratch.global/sauer354/simple-bors/` and read from their TeX.
+`/scratch.global/ACCOUNT/simple-bors/` and read from their TeX.
 
 ## 1. Verbatim source lines
 

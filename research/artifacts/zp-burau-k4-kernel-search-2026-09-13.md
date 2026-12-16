@@ -72,7 +72,7 @@ below `2^62`.
 
 ## Run record
 
-Run on MSI acn112/acn116 (sioux) from `/scratch.global/sauer354/zp/z3-05-burau-search/`,
+Run on MSI acn112/acn116 (sioux) from `/scratch.global/ACCOUNT/zp/z3-05-burau-search/`,
 using module `python3/3.10.9_anaconda2023.03_libmamba` (numpy),
 `OMP_NUM_THREADS=2` and a 40 GiB virtual-memory cap.
 

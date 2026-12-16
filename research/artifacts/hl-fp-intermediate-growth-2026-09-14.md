@@ -2,7 +2,7 @@
 
 Lane hl-fp-intermediate-growth.
 - Ershov survey TeX fetched on MSI under
-  `/scratch.global/sauer354/hl-fp-intermediate-growth/src/1206.0490/main.tex`.
+  `/scratch.global/ACCOUNT/hl-fp-intermediate-growth/src/1206.0490/main.tex`.
 - Kochloukova's paper read from the EMS Press PDF.
 - Earlier pins: `fp-intermediate-growth-pins-2026-09-13.md`, `hl-intermediate-growth-pins-2026-09-13.md`.
 

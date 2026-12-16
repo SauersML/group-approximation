@@ -39,7 +39,7 @@ Lane `ex-verify-groups`, 2026-09-13, ~03:15 CDT. Index: `ex-review-groups-2026-0
   - compatibility is tested inside `B(R+3)`;
   - joins over sphere sites capture every candidate;
   - unions of pairs of sub-balls are tested first.
-- **Reproduced once on MSI** (`/usr/bin/python3.11`, 2.4 s, `/scratch.global/sauer354/ex/ex-verify-groups/labbe/`).
+- **Reproduced once on MSI** (`/usr/bin/python3.11`, 2.4 s, `/scratch.global/ACCOUNT/ex/ex-verify-groups/labbe/`).
   Every number in the node matches the output:
   - `|L_2x2| = 50` from both seeds, with all images valid;
   - `|L_(B(r))| = 19, 69, 152, 267, 413, 592, 804, 1047`;

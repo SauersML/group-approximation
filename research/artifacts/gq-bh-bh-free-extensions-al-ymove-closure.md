@@ -7,7 +7,7 @@ AL's scaffolding axioms, for `d = 7, …, 12`.
 
 - **Job.** MSI SLURM job 1300364: partition msismall, 1 core, node acn64,
   2026-09-18 10:16 CDT. Wall time 284.7 s. Output
-  `/scratch.global/sauer354/bhfe/torsion/al_ymove_1300364.out` (149 lines).
+  `/scratch.global/ACCOUNT/bhfe/torsion/al_ymove_1300364.out` (149 lines).
 - **Script.** Pure Python 3.6, md5 `ff4059af10239ecb9630a741181279df`, reproduced below.
 - **Data.** AL's explicit n-scaffolding with `n = d − 1`, `ℓ = k = 2d − 1`. Only the
   `y`-part (`υ_i`, `γ_i`, `B`, `C_i`) is used, so the run does not depend on `Γ`.

@@ -33,7 +33,7 @@ tau(chi) = lim_(p' -> inf) #{eigenvalues of pi_(p')(a) below c} / [G : N_(p')].
 
 Lück--Reich, *The Baum--Connes and the Farrell--Jones Conjectures in K- and L-Theory*,
 arXiv:math/0402405. The PDF was downloaded and extracted with `pdftotext` on MSI
-(`/scratch.global/sauer354/bcgl-lit/lr.txt`).
+(`/scratch.global/ACCOUNT/bcgl-lit/lr.txt`).
 
 **(I1)** Section 3.3.1, verbatim apart from typesetting:
 

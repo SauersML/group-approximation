@@ -36,7 +36,7 @@ theorems:
 ## 1. Sources re-verified
 
 Seward, *Krieger's finite generator theorem for actions of countable groups II*, arXiv:1501.03367v4. The PDF text on
-MSI (`/scratch.global/sauer354/lit2/1501.03367v4.txt`) was re-read on 2026-09-14:
+MSI (`/scratch.global/ACCOUNT/lit2/1501.03367v4.txt`) was re-read on 2026-09-14:
 - Theorem 1.10 at line 239: "Let G be a countably infinite group and let (L;λ) be a standard probability space with
   H(L;λ) < ∞. Then h^Rok_G(L^G;λ^G) = min{H(L;λ), h^Rok_sup(G)}."
 - Theorem 1.11 at line 252 and Theorem 1.12 at line 269.

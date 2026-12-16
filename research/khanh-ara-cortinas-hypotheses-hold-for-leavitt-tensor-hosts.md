@@ -182,7 +182,7 @@ The repository steps are transfers of his arguments. They are not independent pr
 
 **Source.** I read the v1 e-print (the only version on arXiv on 2026-09-18), TeX
 `hvkhanh_general_linear_L_1,2_.tex` (sha256 `91d3f540…`, 761 lines, fetched on MSI to
-`/scratch.global/sauer354/bhrefmisc/khanh/`), §§2–6 in full. What it proves, with its hypotheses:
+`/scratch.global/ACCOUNT/bhrefmisc/khanh/`), §§2–6 in full. What it proves, with its hypotheses:
 
 | Khanh | Statement at source | Hypotheses at source |
 |---|---|---|

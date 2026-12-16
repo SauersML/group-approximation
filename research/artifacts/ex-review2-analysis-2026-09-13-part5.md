@@ -3,7 +3,7 @@
 Lane `ex-verify2-analysis`. Verdict legend as in `ex-review2-analysis-2026-09-13.md` §0. This part covers the census
 claims of ex-bk-glued-uct (6), ex-blackadar-kirchberg (2) and ex-k1-halving-homotopy (4).
 
-**Sources re-checked.** Fetched to `/scratch.global/sauer354/ex/ex-verify2-analysis/` and extracted with ghostscript.
+**Sources re-checked.** Fetched to `/scratch.global/ACCOUNT/ex/ex-verify2-analysis/` and extracted with ghostscript.
 - **Moutzouris, arXiv:2112.03224v3.**
   - Verbatim: Lemma 2.12 (H_1 ⊂ H_2 ⊂ G with the listed conditions); Remark 2.13 ("By Lemma 2.12 for H1 = H2 = G and the
     fact that the map in (2.5) is onto ... τ^(G) = 0", and faithful when every state comes from a faithful trace);

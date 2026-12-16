@@ -51,7 +51,7 @@ its trace simplex, and Z-stability gives uniform Gamma. No new cell there.
     nuclear dimension gives uniform Gamma.
   - Question 3.5 and Question 5.8.
   - A text copy of the PDF is on MSI at
-    `/projects/standard/hsiehph/sauer354/lit/toms-winter/1912.04207.txt`.
+    `/projects/standard/hsiehph/ACCOUNT/lit/toms-winter/1912.04207.txt`.
 - **Vaccaro.** A. Vaccaro, *Stable rank one, tracial local homogeneity and
   uniform property Gamma*, arXiv:2604.24682v2. Pages 1–12 were read from the
   arXiv PDF, and the MSI text copy `2604.24682.txt`, lines 281–529, confirms the

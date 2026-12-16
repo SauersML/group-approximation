@@ -19,7 +19,7 @@ Lane `solve-leavitt-pbh-general`. It extends 19108f02e, which established
 
 ### Brownlowe–Sørensen, arXiv:1503.08705v3
 
-The PDF was fetched on MSI (`/scratch.global/sauer354/lpg/bs.pdf`) and converted with
+The PDF was fetched on MSI (`/scratch.global/ACCOUNT/lpg/bs.pdf`) and converted with
 `pdftotext -layout` (`bs.txt`). The extraction puts subscripts on separate lines; they are
 restored in brackets below.
 
@@ -36,7 +36,7 @@ restored in brackets below.
 
 ### Martínez-Pérez–Matucci–Nucinkis, arXiv:1309.7858v2
 
-The e-print was fetched on MSI (`/scratch.global/sauer354/lpg/mmn.tar`, gzip of
+The e-print was fetched on MSI (`/scratch.global/ACCOUNT/lpg/mmn.tar`, gzip of
 `2014-10-01-F-infty.tex`) and read from the TeX (`mmn.tex`).
 
 - l.376: "we say that $\Sigma$ is {\sl valid} if for any admissible $Y\subseteq W_\Omega(X)$, we

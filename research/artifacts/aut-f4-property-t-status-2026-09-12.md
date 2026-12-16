@@ -8,7 +8,7 @@ statements, and a scan for a nearby open computational question.
 ## 1. Sources, read from the PDFs
 
 All PDFs were downloaded from arXiv on 2026-09-12 and extracted on MSI
-(`/scratch.global/sauer354/autf4-lit/`). The arXiv API was queried the same day for
+(`/scratch.global/ACCOUNT/autf4-lit/`). The arXiv API was queried the same day for
 `abs:"Aut(F_4)"`, `abs:"SAut(F_4)"`, `abs:"Out(F_4)"`, `abs:"property (T)" AND abs:Aut`,
 and for the authors Kaluba, Mizerka and Nitsche.
 

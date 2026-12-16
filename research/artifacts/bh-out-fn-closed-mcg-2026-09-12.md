@@ -26,7 +26,7 @@ No hit treats Out(F_n) or closed-surface mapping class groups.
 ## 1. Sources read
 
 All PDFs were fetched from arxiv.org on MSI and extracted with pypdf into
-`/scratch.global/sauer354/bh-outfn-mcg`.
+`/scratch.global/ACCOUNT/bh-outfn-mcg`.
 
 | Source | Version | Used for |
 |---|---|---|

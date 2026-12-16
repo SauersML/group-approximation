@@ -1,7 +1,7 @@
 # Andrews–Curtis conjecture: status pins and the stable-AK(3) correction (2026-09-13)
 
 Lane `hl-andrews-curtis`. Sources were fetched as arXiv e-prints on MSI
-(`/scratch.global/sauer354/hl-andrews-curtis/lit/`) and read there. Line numbers
+(`/scratch.global/ACCOUNT/hl-andrews-curtis/lit/`) and read there. Line numbers
 refer to those files. Primary sources that were not read are marked.
 
 ## 1. The rank-2 frontier

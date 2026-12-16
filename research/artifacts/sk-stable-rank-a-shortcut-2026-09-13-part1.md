@@ -14,7 +14,7 @@ the image of `H` in `GL_n(A/B)` is central and `H ⊃ [E_n A, E_n B]`.
 
 **(P) Preusser, arXiv:1912.11386v1 (23 Dec 2019), "On general linear groups over exchange rings", Theorem 3.**
 Text extracted with ghostscript on MSI from the arXiv PDF
-(`/scratch.global/sauer354/sk/sk-stable-rank-a/a1912.11386.pdf`), lines 47-52 of the extraction:
+(`/scratch.global/ACCOUNT/sk/sk-stable-rank-a/a1912.11386.pdf`), lines 47-52 of the extraction:
 "Theorem 3. Suppose that R is an exchange ring and n ≥ 3. Let H be a subgroup of GL_n(R). Then H is normalised
 by E_n(R) iff there is an ideal I ⊴ R such that E_n(R,I) ⊆ H ⊆ C_n(R,I). Moreover, the ideal I is uniquely
 determined."

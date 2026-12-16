@@ -42,7 +42,7 @@ candidate is `amir-lazarovich-lattice-torsion-is-square-diagonals`.
 ## Referee (bh-ref-misc, 2026-09-18): PASS
 
 Internal referee lane, not an external review. Checked against the TeX e-print of
-arXiv:1808.03290 read on MSI (`/scratch.global/sauer354/bhfe/rsv/main.tex`).
+arXiv:1808.03290 read on MSI (`/scratch.global/ACCOUNT/bhfe/rsv/main.tex`).
 - **The question.** l.754 reads "It is tempting to ask if these non-residually finite lattices are also
   virtually simple". "These" are the doubles `π_1(D(X_S))` of Theorem `thm:non residually finite doubles`
   (l.2922–2925, `#S_0 >= 2`).

@@ -6,7 +6,7 @@ Lane sk-popa-lgx (wave 11). Problem: the Popa clause of Brown's Question 3 for p
 - **Brown**, arXiv:math/0111286, §Questions item 3 (quoted verbatim in `research/artifacts/sk-free-5-brown-q3-2026-09-13-part1.md` §1): "Can a free group factor or a II$_1$ factor with property T contain a weakly dense, QD C$^*$-subalgebra? How about a Popa algebra?"
 - **Popa algebra** (Brown–Dykema, arXiv:math/0207005, introduction): a unital simple C*-algebra `A` such that for every finite `𝔉 ⊆ A` and `ε > 0` there is a nonzero finite-dimensional subalgebra `B ⊆ A` with unit `e`, `‖[x,e]‖ < ε` and `dist(exe, B) < ε` for `x ∈ 𝔉`.
 
-## 2. What the known constructions use (read at source on MSI, `/scratch.global/sauer354/sk/sk-popa-lgx`)
+## 2. What the known constructions use (read at source on MSI, `/scratch.global/ACCOUNT/sk/sk-popa-lgx`)
 - **Brown, Theorem `thm:basicconstruction`** (math/0111286 l.872ff): a residually finite-dimensional `E` gives a Popa algebra `A` and traces `γ` with `π_γ(A)'' ≅ R ⊗̄ π_τ(E)''`.
   - The inductive system is `E → E ⊗ M_{k(1)} → …`, with connecting maps `x ↦ 1_E ⊗ diag(0_{n−k}, π(x)) + x ⊗ diag(1_{n−k}, 0)` (l.905ff).
   - The finite-dimensional structure hides on the matrix corner. The matrix units become the `R` tensor factor, so every weak closure is McDuff.

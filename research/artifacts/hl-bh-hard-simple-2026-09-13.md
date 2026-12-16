@@ -61,7 +61,7 @@ one search session, not a systematic survey.
 
 ## 2. Belk–Hyde–Matucci definitions used
 
-From `2407.03149.txt` on MSI (`/scratch.global/sauer354/bh-reviewer/`), lines
+From `2407.03149.txt` on MSI (`/scratch.global/ACCOUNT/bh-reviewer/`), lines
 45–56. Ligatures were lost in extraction and are restored here.
 
 > If h ∈ Homeo(X), the singular points of h are the set

@@ -99,7 +99,7 @@ Theorem E pair).
   infinite-entropy free actions at supremum 0), that is `every-group-has-positive-rokhlin-entropy-action`.
 
 **`bernoulli-shifts-are-von-neumann-day`.**
-- *Source.* `/scratch.global/sauer354/ex/ex-bernoulli-rokhlin-complete/1707.09573.txt`, lines 99–100: "Theorem 1.1. Let
+- *Source.* `/scratch.global/ACCOUNT/ex/ex-bernoulli-rokhlin-complete/1707.09573.txt`, lines 99–100: "Theorem 1.1. Let
   Γ be a countable non-amenable group and (K;κ) a nontrivial probability space. Then the Bernoulli shift Γ↷(K;κ)^Γ is
   von Neumann-Day." This matches the node.
 - *Remarks.* The Lusin–Novikov remarks on measure preservation are correct.

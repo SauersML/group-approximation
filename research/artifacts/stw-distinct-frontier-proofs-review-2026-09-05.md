@@ -94,7 +94,7 @@ surjectivity problem remain unresolved.
 ## Validation scope and problem count
 
 All native graph validation runs use the existing MSI environment at
-`/projects/standard/hsiehph/sauer354/stw79-cairn-check-20260904/cu-all-base-scope-20260905/`,
+`/projects/standard/hsiehph/ACCOUNT/stw79-cairn-check-20260904/cu-all-base-scope-20260905/`,
 running `check --changed` and `preview`. They validate the stated
 dependency closure, not all concurrent repository work and not the
 mathematical proofs themselves. Logs are `proof-batch-check.log` and

@@ -7,7 +7,7 @@ repair of its own GAP (logic-quantum part 1 §1.4). It asked for an independent 
 clause of KMS Theorem 4.3(b) feeds the Pi^0_2-completeness of RF_fp and LEF_fp.
 
 **Source.** Kharlampovich–Myasnikov–Sapir arXiv:1204.6506v5, extracted with ghostscript on MSI
-(`/scratch.global/sauer354/ex/ex-verify2-quantum-l2/pdf/1204.6506v5.txt`). Line numbers refer to that file.
+(`/scratch.global/ACCOUNT/ex/ex-verify2-quantum-l2/pdf/1204.6506v5.txt`). Line numbers refer to that file.
 
 ## 6.0 Verdict
 

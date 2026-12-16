@@ -8,7 +8,7 @@
   - Disk l.67–227 is 161 source lines. v2 is 105 lines (−56, −35%); v1 (part 2) is 119.
   - The Simplicity subsection is 47 lines, and it replaces l.102–116 plus l.154–227 (89 lines).
   - Full note: 340 → 284 lines.
-  - MSI pdflatex, 3 passes (`/scratch.global/sauer354/sk/sk-proof-minimal-concrete/cand2`): 0 errors, 0 overfull boxes, 0 undefined references, 4 pages.
+  - MSI pdflatex, 3 passes (`/scratch.global/ACCOUNT/sk/sk-proof-minimal-concrete/cand2`): 0 errors, 0 overfull boxes, 0 undefined references, 4 pages.
 - **Sentences that go stale if v2 is adopted.**
   - Abstract, l.32–33: "with a commutator supported on a finite tower".
   - Introduction, l.58–62: "a nontrivial normal subgroup meets a finite simple matrix group supported on a clopen tower, and therefore contains an elementary matrix".

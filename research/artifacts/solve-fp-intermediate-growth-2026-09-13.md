@@ -6,7 +6,7 @@ Lane on Grigorchuk's question: is there a finitely presented group of intermedia
 
 Source: Grigorchuk, *Milnor's problem on the growth of groups and its consequences*,
 arXiv:1111.0512, e-print fetched on MSI to
-`/scratch.global/sauer354/solve-fp-intermediate-growth/src/1111.0512/Grigorchuk10.tex`.
+`/scratch.global/ACCOUNT/solve-fp-intermediate-growth/src/1111.0512/Grigorchuk10.tex`.
 
 - l.292–293: "we do not know yet if there are finitely presented groups of intermediate growth,
   and this is the main open problem in the field."

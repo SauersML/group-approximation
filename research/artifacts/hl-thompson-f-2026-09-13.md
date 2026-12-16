@@ -6,7 +6,7 @@ last six hours, so this lane only adds nodes:
 - `thompson-f-cardinality-certificates-need-tower-degree`
 - `thompson-f-p22-explicit-pair-no-common-multiple-below-degree-9`
 
-MSI work directory: `/scratch.global/sauer354/hl-thompson-f/`.
+MSI work directory: `/scratch.global/ACCOUNT/hl-thompson-f/`.
 
 ## 1. Verbatim pins
 

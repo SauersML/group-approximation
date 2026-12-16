@@ -8,7 +8,7 @@ Lane `ex-verify2-analysis`. Verdict legend as in `ex-review2-analysis-2026-09-13
 - **Also reviewed:** the prerequisite `izumi-rokhlin-approximately-representable-duality`, which was established
   without a PASS.
 
-**Sources checked verbatim** on MSI (`/scratch.global/sauer354/ex/ex-verify2-analysis/`):
+**Sources checked verbatim** on MSI (`/scratch.global/ACCOUNT/ex/ex-verify2-analysis/`):
 - **Barlak--Enders--Matui--Szabó--Winter**, arXiv:1312.6289:
   - Corollary 2.2, "A faithful, quasi-free action Z2 y O∞ ... has Rokhlin dimension 1";
   - Theorem 2.3, "Let A be a unital Kirchberg algebra and α : Z2 y A an action. If α is outer, then α has Rokhlin

@@ -4,7 +4,7 @@ Lane `sk-novelty`, 2026-09-13. Continues part 1 (e8c3931be3). Line numbers refer
 (`$SK/manuscript-disk-1646.tex`).
 
 **New tag.** PT = passage read in the PDF text layer. The arXiv PDF was fetched on MSI and extracted with `gs txtwrite`
-into `/scratch.global/sauer354/sk/sk-novelty/{matui,gm15}.txt`. The extracted line numbers are given, and the math
+into `/scratch.global/ACCOUNT/sk/sk-novelty/{matui,gm15}.txt`. The extracted line numbers are given, and the math
 symbols are as extracted.
 
 ## 4. Technique credit for the simplicity step (l.154–221)

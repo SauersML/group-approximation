@@ -5,7 +5,7 @@ Target: `one-cell-complement-groups-have-vanishing-first-l2-betti` (OPEN).
 ## 1. Sources read at source on MSI (2026-09-14)
 
 - **Lück, *L²-Invariants from the Algebraic Point of View*, arXiv:math/0310489**, TeX `ltwoalg.tex`,
-  kept in `/scratch.global/sauer354/hl-one-cell-l2/`. Pinned passages:
+  kept in `/scratch.global/ACCOUNT/hl-one-cell-l2/`. Pinned passages:
   - l.1127–1178: definitions of `b_p^(2)(X; N(G))` and `b_p^(2)(G)`;
   - l.1292: singular = cellular lemma;
   - l.1317–1345: homology invariance;

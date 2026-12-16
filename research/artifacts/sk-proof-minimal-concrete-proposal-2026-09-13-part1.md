@@ -44,7 +44,7 @@
 ## (c) Length
 - Lines 67–227: 161 source lines. Part 2: 119 source lines, so Δ = −42 lines (−26%).
 - Full note: 340 → 298 lines.
-- MSI pdflatex (texlive 2025, 3 passes, `/scratch.global/sauer354/sk/sk-proof-minimal-concrete/{cur,cand}`): both notes give 0 errors, 0 overfull boxes, 0 undefined references, 4 pages.
+- MSI pdflatex (texlive 2025, 3 passes, `/scratch.global/ACCOUNT/sk/sk-proof-minimal-concrete/{cur,cand}`): both notes give 0 errors, 0 overfull boxes, 0 undefined references, 4 pages.
 
 ## (d) Reader-facing trade-off
 Same theorem and same rigor, in 42 fewer lines. The reader no longer checks the simplicity of R, permutation matrices, a special same-row commutator, translated towers or corner units, and nothing new must be trusted.

@@ -9,7 +9,7 @@ Part 1 (`un-orbit-equivalence-2026-09-13-part1.md`) has step (a): Zel'manov, The
 ## 1. Ara–Brustenga–Cortiñas, verbatim
 
 P. Ara, M. Brustenga, G. Cortiñas, *K-theory of Leavitt path algebras*, Münster J. Math. 2 (2009),
-arXiv:0903.0056v2. Source: `/projects/standard/hsiehph/sauer354/lit-groups/abc-clean.txt` on MSI. The extraction
+arXiv:0903.0056v2. Source: `/projects/standard/hsiehph/ACCOUNT/lit-groups/abc-clean.txt` on MSI. The extraction
 drops Greek letters, ⊗, ± and arrows. Those glyphs are restored from context and marked [·]; all words are verbatim.
 
 (A1) Theorem 3.6 (l.389–398):

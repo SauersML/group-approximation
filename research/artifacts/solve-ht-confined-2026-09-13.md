@@ -19,7 +19,7 @@ The question itself stays OPEN.
 ## Source pins
 
 **Le Boudec--Matte Bon**, *Confined subgroups and high transitivity*, Ann. H.
-Lebesgue 5 (2022) 491--522, PDF on MSI (`/scratch.global/sauer354/km-ht/lbmb/lbmb.pdf`),
+Lebesgue 5 (2022) 491--522, PDF on MSI (`/scratch.global/ACCOUNT/km-ht/lbmb/lbmb.pdf`),
 read as page images:
 - **p. 492:** "A subgroup $H$ of $G$ is called a confined subgroup if the closure of the
   $G$-orbit of $H$ in Sub($G$) does not contain the trivial subgroup. Equivalently, $H$

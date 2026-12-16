@@ -4,7 +4,7 @@ Lane sk-verify-6 (literature and credit verifier).
 
 **Queue:** `sk/queue/sk-verify-6.txt`, entries 1–3.
 
-**Method:** sources fetched on MSI into `/scratch.global/sauer354/sk/sk-verify-6/`.
+**Method:** sources fetched on MSI into `/scratch.global/ACCOUNT/sk/sk-verify-6/`.
 - arXiv e-print TeX sources were grepped for statements and theorem counters.
 - Springer PDFs (Elek–Szabó, Wilson) were read locally as page images.
 - Crossref records came from api.crossref.org; zbMATH records from api.zbmath.org.

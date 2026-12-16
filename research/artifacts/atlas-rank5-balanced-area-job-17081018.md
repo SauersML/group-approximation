@@ -42,10 +42,10 @@ Audit and retrieval commands:
 /Users/user/msi-node/msi \
   "sacct -j 17081018 --format=JobID,State,Elapsed,MaxRSS,ExitCode"
 /Users/user/msi-node/msi get \
-  /projects/standard/hsiehph/sauer354/nonsofic_existence/experiments/atlas-rank5-balanced-area-17081018.log \
+  /projects/standard/hsiehph/ACCOUNT/nonsofic_existence/experiments/atlas-rank5-balanced-area-17081018.log \
   experiments/atlas-rank5-balanced-area-17081018.log
 /Users/user/msi-node/msi get \
-  /projects/standard/hsiehph/sauer354/nonsofic_existence/experiments/atlas-rank5-balanced-area.json \
+  /projects/standard/hsiehph/ACCOUNT/nonsofic_existence/experiments/atlas-rank5-balanced-area.json \
   experiments/atlas-rank5-balanced-area.json
 ```
 

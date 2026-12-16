@@ -22,7 +22,7 @@ Lane sk-fp-sofic-host (wave 10). Everything here is unreviewed; review is queued
 
 ## 1. Sources read at source
 
-**Alekseev–Thom, arXiv:2608.05362** (e-print `main_final.tex`, MSI `/scratch.global/sauer354/sk/sk-fp-sofic-host/`).
+**Alekseev–Thom, arXiv:2608.05362** (e-print `main_final.tex`, MSI `/scratch.global/ACCOUNT/sk/sk-fp-sofic-host/`).
 - l.1732, Open problem 6.1, verbatim: "Are there examples of finitely presented sofic groups with Kazhdan's
   property~\((T)\) that are not residually finite?"
 - l.1709–1724, the review, verbatim excerpts:

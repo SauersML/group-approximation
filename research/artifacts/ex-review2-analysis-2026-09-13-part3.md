@@ -8,7 +8,7 @@ Lane `ex-verify2-analysis`. Verdict legend as in `ex-review2-analysis-2026-09-13
   `3b0ebd5c8a` and `39e6a004a7`.
 
 **Sources re-checked** on MSI, in the lanes' ghostscript extractions under
-`/scratch.global/sauer354/ex/ex-uct-detection-{phantom,prove}/`:
+`/scratch.global/ACCOUNT/ex/ex-uct-detection-{phantom,prove}/`:
 - Meyer, arXiv:1906.11163v3, Lemma 4.2: matches the citation route verbatim.
 - Meyer--Nadareishvili, arXiv:2406.11787v2: both "We do not know whether" sentences are there (introduction, and
   before Corollary 3.5).

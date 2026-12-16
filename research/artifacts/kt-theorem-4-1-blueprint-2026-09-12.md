@@ -14,7 +14,7 @@ inputs.
   arXiv:2608.05362v1 (5 Aug 2026), e-print source `main_final.tex`.
   Section 2 is lines 143–414, Section 3 is 415–907 and Section 4 is 908–1312.
 
-Both sources are on MSI under `/projects/standard/hsiehph/sauer354/bc-kt-norm-paper/`.
+Both sources are on MSI under `/projects/standard/hsiehph/ACCOUNT/bc-kt-norm-paper/`.
 
 ## The statement
 

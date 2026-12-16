@@ -20,7 +20,7 @@ Lane sk-lef-proof-compress (ROSTER-H, wave 10), 2026-09-13.
   - candA.tex (base with the Theorem 2 stub at l.95 and variant A; md5 83419a0b06bbef4f8128f456bf0d4fd4) and candB.tex (base with variant B; md5 7f69ec2779da201a316a715feb72fc62).
   - Both: 0 errors, 0 overfull, 0 undefined, 7 pages.
   - Both have one underfull box, the Champetier bibitem, identical to the base compile of main's rev3 in the same run.
-  - Files: `sk/lanes/sk-lef-proof-compress/{proofA,proofB,candA,candB,stubA}.tex`; on MSI in `/scratch.global/sauer354/sk/sk-lef-proof-compress/`.
+  - Files: `sk/lanes/sk-lef-proof-compress/{proofA,proofB,candA,candB,stubA}.tex`; on MSI in `/scratch.global/ACCOUNT/sk/sk-lef-proof-compress/`.
 
 ## (a) Current text, l.281–346 verbatim
 ```latex

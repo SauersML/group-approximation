@@ -2,7 +2,7 @@
 
 Lane `ex-verify2-quantum-l2`, 2026-09-13. Index: `ex-review2-quantum-l2-2026-09-13.md`.
 
-**Method.** arXiv PDFs were extracted with ghostscript on MSI (`/scratch.global/sauer354/ex/ex-verify2-quantum-l2/pdf/`).
+**Method.** arXiv PDFs were extracted with ghostscript on MSI (`/scratch.global/ACCOUNT/ex/ex-verify2-quantum-l2/pdf/`).
 Line numbers refer to the `.txt` files.
 
 ## 4.0 Verdicts

@@ -25,7 +25,7 @@ embeds in a finitely presented simple MIF group, so BFFHZ Question 3.4 holds for
 ## Context
 
 - **BFFHZ's remark.** BFFHZ (arXiv:2503.21882v2, text on MSI
-  `/scratch.global/sauer354/bh-outfn-mcg/2503.21882v2.txt`, l.376--381) discuss the
+  `/scratch.global/ACCOUNT/bh-outfn-mcg/2503.21882v2.txt`, l.376--381) discuss the
   rank-one action of `Aut_G(G * F_1)` on `Hom_G(G * F_1, G)`: "we would need G to
   have finitely many conjugacy classes: this is certainly not always the case (and
   it is an open question whether it can ever occur for a finitely presented

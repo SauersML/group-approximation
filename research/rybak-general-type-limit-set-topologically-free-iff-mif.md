@@ -14,7 +14,7 @@ the action of `G` on `Λ_S(G)` is topologically free.
 
 **Source.** E. Rybak, *Boundary dynamics, triple transitivity, and mixed identities
 in weakly hyperbolic groups*, arXiv:2605.14159v3, TeX source fetched on MSI on
-2026-09-13 (`/scratch.global/sauer354/km-ht/2605.14159.d/main.tex`), Theorem
+2026-09-13 (`/scratch.global/ACCOUNT/km-ht/2605.14159.d/main.tex`), Theorem
 `real main theorem`, l.946--952:
 
 > "Suppose that an action of a group $G$ on a hyperbolic space $S$ is of general

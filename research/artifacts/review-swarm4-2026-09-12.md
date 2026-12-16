@@ -357,7 +357,7 @@ Priority review, requested by the coordinator: three named checks and a must-fai
 - **Source.** arXiv:1711.02590. First checked 2026-09-12 against the ar5iv HTML rendering through WebFetch,
   while the MSI auth breaker was set.
   - Re-checked the same day against the v3 PDF text extracted on MSI with `pdftotext`
-    (`/scratch.global/sauer354/rev4-pdf/h.txt`): Theorem 1.2 at lines 130–131 and the definition at lines
+    (`/scratch.global/ACCOUNT/rev4-pdf/h.txt`): Theorem 1.2 at lines 130–131 and the definition at lines
     144–151. The wording is identical.
   - The definition takes `Stab_x y` to be the orbit of `y` under `Stab_x`, and it puts no closedness
     hypothesis on `Γ`.

@@ -30,7 +30,7 @@
 
 ## Compile
 - **File:** `rev41.tex`, 767 lines (rev4: 771; net −4), md5 52a691e05042f0f7f2aa482a37a6574c, identical on both ends.
-- **Run:** MSI `/scratch.global/sauer354/sk/editor5`, texlive/2025, pdflatex ×3.
+- **Run:** MSI `/scratch.global/ACCOUNT/sk/editor5`, texlive/2025, pdflatex ×3.
 - **Log:** 0 errors, 0 overfull, 0 undefined; 1 underfull hbox (Champetier bibitem, same as rev4).
 - **Pages:** 8. Page 8 ends at references [45]–[46].
 - **Citations:** 46 cited keys = 46 bibitems, no orphan either way. Rauzy's \cite spans a line break.

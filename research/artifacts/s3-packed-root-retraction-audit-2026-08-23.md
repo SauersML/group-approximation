@@ -93,7 +93,7 @@ Script:
 `experiments/s3_packed_root_retraction_audit.py`
 
 Remote directory:
-`/projects/standard/hsiehph/sauer354/cairn-s3-packed-root-20260823`
+`/projects/standard/hsiehph/ACCOUNT/cairn-s3-packed-root-20260823`
 
 Command:
 

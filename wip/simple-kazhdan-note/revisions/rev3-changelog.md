@@ -4,7 +4,7 @@
 - **Base:** main e80dcf20ad (rev2, md5 4ad49212…), identical to sk/drafts/rev2.tex.
 - **Assembly:** rev3.tex = rev3-partA.tex (front matter, ring, finite models) + rev3-partB.tex (simplicity, Brown's formulation, §2 LEF groups, universal host) + rev3-partC.tex (word problems, questions, origin, bibliography).
 - **rev3.tex:** 614 lines, md5 2a0264d7ec918ea5b8ad7fc198a97c3d (matches on MSI).
-- **Compile:** /scratch.global/sauer354/sk/editor3/, texlive/2025, pdflatex 3 passes.
+- **Compile:** /scratch.global/ACCOUNT/sk/editor3/, texlive/2025, pdflatex 3 passes.
   - 0 errors, 0 overfull, 0 undefined references or citations, 7 pages.
   - 3 underfull boxes, all in bibitems (Brown, Champetier, Ozawa).
   - Every \cite key has a bibitem, and every bibitem is cited.

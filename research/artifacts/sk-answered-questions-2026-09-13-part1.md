@@ -55,7 +55,7 @@ What this lane adds: the sweep against R2–R8, which no earlier lane did, and a
 - Verdict: VARIANT (sharpening in spirit), pending sk-verify-10. Direct verification against the PDF text is in part 2.
 
 ## 3. In progress (part 2)
-Sources downloaded to MSI `/scratch.global/sauer354/sk/sk-answered-questions/`:
+Sources downloaded to MSI `/scratch.global/ACCOUNT/sk/sk-answered-questions/`:
 - Capraro–Lupini arXiv:1309.2034; Pestov BSL arXiv:0804.3968;
 - Kharlampovich–Myasnikov–Sapir arXiv:1204.6506; arXiv:2111.01190 (problems on algorithmic descriptions of groups); arXiv:2402.01882 (universal groups);
 - Cyr–Franks–Kra–Petite arXiv:1611.05913;

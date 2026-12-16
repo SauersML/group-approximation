@@ -2,7 +2,7 @@
 
 **What was run.**
 - `linkgeo.py` (below), on acn112 as `taskset -c 30,31 nice -n 19 timeout 900 python3 linkgeo.py`.
-- It took 6 s, RC 0. Output: `/projects/standard/hsiehph/sauer354/bh-q12-kazhdan/runs/linkgeo.out`, reproduced below.
+- It took 6 s, RC 0. Output: `/projects/standard/hsiehph/ACCOUNT/bh-q12-kazhdan/runs/linkgeo.out`, reproduced below.
 - Script md5 `7a46e948ce0bffb47a067593489cf205`, verified on both sides.
 - It is an exact enumeration of two finite coset graphs, with no heuristics:
   - `PSL_2(31)`, with `a, b` the matrices of CCKW (arXiv:2011.09276, Proposition "PSL2(p)", `p = 31`);

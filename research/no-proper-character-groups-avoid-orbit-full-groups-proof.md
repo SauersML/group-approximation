@@ -10,7 +10,7 @@ requires:
 ---
 
 **Sources**, read from arXiv TeX on MSI
-(`/scratch.global/sauer354/ex/ex-fp-simple-sofic/`, 2026-09-12).
+(`/scratch.global/ACCOUNT/ex/ex-fp-simple-sofic/`, 2026-09-12).
 - **Dudko--Medynets**, *Finite factor representations of Higman--Thompson groups*,
   arXiv:1212.1230, `main.tex`.
   - Definition `DefinitionCompressibleBase` (lines 139--145): a base `U` of the topology

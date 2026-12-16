@@ -36,7 +36,7 @@ hypothesis of Belk--Fournier-Facio--Hyde--Zaremsky Theorem C
 
 **Credit: known.** Belk--Fournier-Facio--Hyde--Zaremsky, arXiv:2503.21882v2,
 Remark 3.5, read from the extracted PDF text on MSI
-(`/scratch.global/sauer354/bh-reviewer/2503.21882.txt`). They list as "obviously"
+(`/scratch.global/ACCOUNT/bh-reviewer/2503.21882.txt`). They list as "obviously"
 highly transitive "any finitely presented simple groups of homeomorphisms of the
 Cantor space {1,...,n}^N that contain the commutator subgroup of the
 Higman–Thompson group V_n. In particular this includes Thompson's group V itself,

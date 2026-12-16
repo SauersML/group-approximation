@@ -103,4 +103,4 @@ Applied from `sk2/rev44-fixes-perfect-{a,b,d}.md` and `-prior-art-3.md`:
   - "A half-line form of the Neumann–Neumann construction, used by Darbinyan to preserve solvable word problems, keeps it."
   - "This proves Corollaries 3 and 4." (tier 3 only)
   - The §3 opening "Kionke and Schesler asked which groups embed in finitely generated simple amenable groups".
-- The compiled PDFs are on MSI in `/scratch.global/sauer354/sk/shorten/`.
+- The compiled PDFs are on MSI in `/scratch.global/ACCOUNT/sk/shorten/`.

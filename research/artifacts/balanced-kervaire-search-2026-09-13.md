@@ -160,7 +160,7 @@ Directory `research/artifacts/balanced-kervaire-search-2026-09-13/`:
 
 The L = 14, 15 inputs and outputs are not landed, being about 2 MB. They are
 reproducible with `census_balanced.py 15` and the two enumerators, and sit on MSI in
-`/scratch.global/sauer354/hl-balanced-kl-search/` with md5s:
+`/scratch.global/ACCOUNT/hl-balanced-kl-search/` with md5s:
 - `census_L1415.txt` `00470fef9a671234c886c513f3db651d`;
 - GAP results (sorted) `9543a7245c7f0237df2e607e63efcaf1`;
 - `tc15.txt` `a8feedc246ca6cc067d978d3db065803`.

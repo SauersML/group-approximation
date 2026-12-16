@@ -2,7 +2,7 @@
 
 This is the one certificate search of the G2 lanes, coordinated on the bh-g2-labbe and bh-g2-fixedpoint-a boards.
 - It ran as two `msismall` Slurm jobs with one core: 1325784 (9 min 40 s, 181 MB) and 1326491 (6 min 28 s, 195 MB).
-- Output is in `/projects/standard/hsiehph/sauer354/bh-free-35/cert/run-<job>/`.
+- Output is in `/projects/standard/hsiehph/ACCOUNT/bh-free-35/cert/run-<job>/`.
 - The driver is in `research/artifacts/gq-bh-free-35-certificate-search-driver.md`.
 
 ## What is computed

@@ -9,7 +9,7 @@ Reviewer lane `review-zds22`. The reviewer did not write any of the reviewed mat
 `research/artifacts/zero-divisor-search-2026-09-12-search/`.
 
 Each item gets a verdict: PASS, FAIL or NIT. All items are complete. The MSI evidence comes from jobs
-692041 and 693043. Their outputs are in `/projects/standard/hsiehph/sauer354/review-zds/out/`, with the
+692041 and 693043. Their outputs are in `/projects/standard/hsiehph/ACCOUNT/review-zds/out/`, with the
 harness `harness.c` and generator `gen.py` beside them.
 
 ## 1. Abdollahi–Taheri, read in the source: PASS

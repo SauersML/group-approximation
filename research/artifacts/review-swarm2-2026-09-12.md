@@ -230,7 +230,7 @@ Read against `research/artifacts/w-bundle-sigma-finite-dim-triviality-2026-09-12
 
 ## 13. `tf-kazhdan-hyperbolic-alternating-kernels-not-separating` (b42f86698): PASS
 
-- **Literature, re-read from `/scratch.global/sauer354/lit2/2210.00730.txt` on MSI.**
+- **Literature, re-read from `/scratch.global/ACCOUNT/lit2/2210.00730.txt` on MSI.**
   - **CK1 (§1.2).** `G_HC(1)(p)` "maps onto G_(F_p;(1;1;2)) by sending the triple (a;b;c) to (τ(2);τ(1);τ(1)), see Corollary 4.2". The two groups are "infinite hyperbolic as soon as p is an odd prime; they have property (T) if p ≥ 7 (resp. p ≥ 11)".
   - **CK2.** Corollary 1.3(i), with `n = 3`, gives `Alt((p^(3ℓ) − p^3)/ℓ)` for `p ≥ 5` and every prime `ℓ ≥ 3`.
   - **CK3.** Corollary 6.3 needs `n ≥ 3`, `p > max e_i`, `R` an `F_p`-algebra, and `max e_i > 1`. All four hold for `e = (1,1,2)`, `R = F_p` and `p ≥ 7`.

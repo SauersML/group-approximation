@@ -22,7 +22,7 @@ The polynomial host links were already reviewed in
 - `polynomial-parameter-affine-groups-are-self-similar`.
 
 **Sources.** Line numbers refer to the text extracted on MSI, in
-`/scratch.global/sauer354/bh-reviewer/`:
+`/scratch.global/ACCOUNT/bh-reviewer/`:
 - `2503.21882.txt`: Belk--Fournier-Facio--Hyde--Zaremsky (BFFHZ), arXiv:2503.21882v2;
 - `2405.09722.txt`: Zaremsky, arXiv:2405.09722;
 - `2603.24687.txt`: Fournier-Facio--Wu--Zaremsky (FFWZ), arXiv:2603.24687v2;

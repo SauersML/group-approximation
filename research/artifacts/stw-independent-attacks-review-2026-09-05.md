@@ -99,7 +99,7 @@ LVIII, LXI, and LXXVI remained open.
 
 The MSI logs are `proof-batch-check.log` and
 `proof-batch-preview.log` under
-`/projects/standard/hsiehph/sauer354/stw79-cairn-check-20260904/cu-all-base-scope-20260905/`.
+`/projects/standard/hsiehph/ACCOUNT/stw79-cairn-check-20260904/cu-all-base-scope-20260905/`.
 These files are replaced by subsequent scoped validation runs.
 
 ## Compatible stable surjectivity and function algebras

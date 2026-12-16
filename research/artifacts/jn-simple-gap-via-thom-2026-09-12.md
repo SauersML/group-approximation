@@ -10,7 +10,7 @@ Question 6(1) exactly as posed. It is a literature import and contains nothing n
 - K. Juschenko, T. Nagnibeda, *Small spectral radius and percolation constants on
   non-amenable Cayley graphs*, arXiv:1206.2183v3 (13 Mar 2015).
 
-Both were fetched by curl on MSI into `/projects/standard/hsiehph/sauer354/jnt/`,
+Both were fetched by curl on MSI into `/projects/standard/hsiehph/ACCOUNT/jnt/`,
 copied back with `msi get`, and read page by page (Thom pp.1--5, JN in full). Not re-read, and
 used only through JN's quotations: Pak--Smirnova-Nagnibeda (PSN), C. R. Acad. Sci. Paris 330
 (2000) 495--500, not on arXiv; and Benjamini--Schramm (BS), Electron. Comm. Probab. 1 (1996)

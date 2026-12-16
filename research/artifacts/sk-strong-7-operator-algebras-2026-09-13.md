@@ -2,7 +2,7 @@
 
 Lane sk-strong-7, 2026-09-13.
 - **Subject:** `G_X = EL_3(LC(X,F_2) ⋊ Z)` for an infinite minimal subshift `X`, as in `simple_kazhdan_sofic_group.tex` on main (tip a1f1820bd9, blob md5 274f1936…).
-- **Sources:** read from arXiv e-print sources extracted on MSI, `/scratch.global/sauer354/sk/sk-strong-7/`. Metadata checked through Crossref.
+- **Sources:** read from arXiv e-print sources extracted on MSI, `/scratch.global/ACCOUNT/sk/sk-strong-7/`. Metadata checked through Crossref.
 
 ## 0. Verdict
 

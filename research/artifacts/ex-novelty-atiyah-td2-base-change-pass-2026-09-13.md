@@ -7,7 +7,7 @@ Lane `ex-novelty`, at main's request.
   - Items 1–2 were reviewed PASS by ex-verify2-quantum-l2
     (`research/artifacts/ex-review2-quantum-l2-2026-09-13-part5.md`).
   - Item 3 (Part 4, finite extensions) is unreviewed.
-- **Where the files are:** all sources below were fetched on MSI (`/scratch.global/sauer354/ex/ex-novelty/atiyah/`).
+- **Where the files are:** all sources below were fetched on MSI (`/scratch.global/ACCOUNT/ex/ex-novelty/atiyah/`).
   - The GAFA paper and the St Andrews survey came as publisher PDFs, through MSI's institutional access.
   - The others came as arXiv sources.
 

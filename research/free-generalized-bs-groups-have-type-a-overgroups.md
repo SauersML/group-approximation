@@ -19,7 +19,7 @@ action of type (A), as defined in
 `type-a-action-gives-boone-higman-for-subgroups`.
 
 Source: K.-U. Bux, C. Llosa Isenrich, X. Wu, arXiv:2408.05673v2, extracted on
-MSI (`/scratch.global/sauer354/orbh-lit/2408.05673.txt`).
+MSI (`/scratch.global/ACCOUNT/orbh-lit/2408.05673.txt`).
 - **Remark 12.7, verbatim:** "Our proof of Theorem 12.5 shows that for every
   group in BS_{F_k} the permutational Boone–Higman Conjecture holds, that is,
   every such group embeds in a finitely presented group that admits an action of

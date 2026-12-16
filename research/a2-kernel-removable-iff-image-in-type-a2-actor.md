@@ -14,7 +14,7 @@ distinct_from:
 
 Terms are those of Fournier-Facio--Wu--Zaremsky, arXiv:2603.24687v2, read on
 2026-09-13 from the PDF text on MSI
-(`/scratch.global/sauer354/bh-reviewer/2603.24687.txt`).
+(`/scratch.global/ACCOUNT/bh-reviewer/2603.24687.txt`).
 - **Type [A_2] and type (A_2)** (Definition 1.3, lines 84–93). The action of `G`
   on a non-empty set `S` is of type [A_2] when `G` is of type `F_2`, `Stab_G(T)`
   is of type `F_(2−|T|)` for finite `T ⊆ S`, and the diagonal action on `S^2`

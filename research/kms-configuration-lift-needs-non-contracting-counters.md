@@ -15,7 +15,7 @@ distinct_from:
 - Part 2 is a remark; Part 3 is a sketch, and its hypotheses are stated.
 - KD2_p stays **OPEN**. **Referee (bh-ref-q11, 2026-09-19):** Part 0 and Lemma 1 PASS; Part 2 PASS as a necessary-condition remark; Part 3 graded a sketch. See the Referee section.
 
-Source for `G(M)`: KMS arXiv:1204.6506v5 §4.1, read in the e-print on MSI (`/scratch.global/sauer354/gq-kms/x/main.tex`,
+Source for `G(M)`: KMS arXiv:1204.6506v5 §4.1, read in the e-print on MSI (`/scratch.global/ACCOUNT/gq-kms/x/main.tex`,
 lines 970–1062).
 - **Generators.** `x_u`, for `u = q_j w` with `w` a divisor of `A_0 ⋯ A_K`; `A_0, …, A_K`; and
   `a_i, a_i', ã_i, ã_i'`.

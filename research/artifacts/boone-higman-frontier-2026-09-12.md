@@ -1,7 +1,7 @@
 # Boone–Higman: literature frontier, 2026-09-12
 
 Lane `bh-lit-map`, Boone–Higman swarm. Statements were read from the source
-PDFs, extracted on MSI (`/scratch.global/sauer354/bhlit`), or from arXiv
+PDFs, extracted on MSI (`/scratch.global/ACCOUNT/bhlit`), or from arXiv
 abstract pages where marked. This is a bounded search: arXiv abstract pages,
 the survey's own list, four full PDFs, and targeted web searches.
 

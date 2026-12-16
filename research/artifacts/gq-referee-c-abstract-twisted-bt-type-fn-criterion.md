@@ -5,7 +5,7 @@
   2. `abstract-twisted-bt-type-fn-criterion` and `abstract-twisted-bt-type-fn-colored-stein-proof`;
   3. `interval-spherical-brown-criterion` and its `-proof` (09f800afb).
 - **Lens:** a second independent proof-gap pass, after `gq-referee-a` (efa4f3b5c). I checked the definitions against
-  the FFWZ text (`/scratch.global/sauer354/bh-reviewer/2603.24687.txt`, l.78–117, l.425–500) and the BZ TeX
+  the FFWZ text (`/scratch.global/ACCOUNT/bh-reviewer/2603.24687.txt`, l.78–117, l.425–500) and the BZ TeX
   (`lem:Relations`, §§5–7) on MSI.
 - **Verdict: PASS** for all three, with two nits (§4). This builds on my faithful-case pass
   (`gq-referee-c-twisted-brin-thompson-type-fn-criterion.md`, b74ee10f0), which covers the FP_n machinery reused

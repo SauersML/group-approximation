@@ -42,6 +42,6 @@ Mechanism:
 - Verify the recognizability isomorphism R_X ≅ M_2(R_X) at source (Mossé) or by a direct proof.
 
 ## 6. Process
-- Read the Sauer–Schesler proofs at source on MSI (/scratch.global/sauer354/sk/sk-free-8/ss-*).
+- Read the Sauer–Schesler proofs at source on MSI (/scratch.global/ACCOUNT/sk/sk-free-8/ss-*).
 - Write the EL_m engine with a complete proof.
 - Land nodes `simple-kazhdan-groups-of-non-uniform-exponential-growth` (claim) and the engine claim with its proof route; queue both with sk-verify-13.

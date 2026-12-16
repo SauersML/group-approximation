@@ -143,7 +143,7 @@ added by 8f5bd6faa. For why it was held, see Flag 2.
 ## Cairn check on MSI
 
 **Workspace.** A shared, no-checkout clone of b7dcc5c7f at
-/scratch.global/sauer354/cc-sweep13. Setup:
+/scratch.global/ACCOUNT/cc-sweep13. Setup:
 
 - The 23 swept node ids were marked changed with `git rm --cached`: fpbs ×7,
   h31 ×4, kms ×4, finite-density ×2, finite-moment ×2, nested, zpc,

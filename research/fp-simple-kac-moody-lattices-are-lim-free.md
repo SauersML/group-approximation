@@ -17,7 +17,7 @@ with an action of general type, and the induced action on the limit set
 lim-free weakly hyperbolic group.
 
 **Source.** E. Rybak, arXiv:2605.14159v3, TeX source on MSI
-(`/scratch.global/sauer354/km-ht/2605.14159.d/main.tex`), proof of Proposition A
+(`/scratch.global/ACCOUNT/km-ht/2605.14159.d/main.tex`), proof of Proposition A
 (`Kac-Moody`):
 - l.1549: "We want to show that $G(F)$ is lim-free weakly hyperbolic."
 - l.1558 (end of the first part): "Thus, we can pass to the space $E(X_D)$ to

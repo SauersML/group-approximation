@@ -27,7 +27,7 @@ Part 2 (`full-group-homology-fp-obstruction-labbe-2026-09-13.md`) treats Labbé'
 ## 1. Source: Xin Li, arXiv:2209.08087
 
 We read the TeX source `main.tex`, whose e-print name is `Homology_TFG.tex` (modified 2024-11-25), on MSI at
-`/scratch.global/sauer354/ex/ex-fp-simple-full-group-obstruct/src/2209.08087/`.
+`/scratch.global/ACCOUNT/ex/ex-fp-simple-full-group-obstruct/src/2209.08087/`.
 - **Numbering.** Theorem and section numbers are those printed in the current arXiv version, as
   reported from the PDF by ex-verify2-groups (`research/artifacts/ex-review2-groups-2026-09-13-part4.md`, §1).
   This lane checked them against the shared `[section]` theorem counter of the TeX source. TeX

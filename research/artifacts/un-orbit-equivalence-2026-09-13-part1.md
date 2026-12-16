@@ -19,7 +19,7 @@ Lane `un-orbit-equivalence`, 2026-09-13. Status:
 
 E. I. Zel'manov, *Isomorphisms of linear groups over an associative ring*, Sibirsk. Mat. Zh. 26 (1985), no. 4,
 49–67. English translation: Siberian Math. J. 26 (1985) 515–530, doi:10.1007/BF00971299. Read from the Plenum
-translation scan (pp. 515–529), fetched from Springer on MSI (`/scratch.global/sauer354/ex/un-orbit-equivalence/`).
+translation scan (pp. 515–529), fetched from Springer on MSI (`/scratch.global/ACCOUNT/ex/un-orbit-equivalence/`).
 
 (Z0), p. 515, Introduction:
 > "Let R be an associative ring, R* its group of invertible elements: GL_n(R) = R_n^* is the general linear group;

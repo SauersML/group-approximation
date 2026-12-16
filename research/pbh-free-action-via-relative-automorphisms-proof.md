@@ -14,7 +14,7 @@ artifacts:
 
 Direct proof (2026-09-13, lane `solve-bh-free-solvable`). Not independently reviewed.
 Sources were read 2026-09-13 in the extracted text of arXiv:2503.21882v2 on MSI
-(`/scratch.global/sauer354/bh-reviewer/2503.21882.txt`).
+(`/scratch.global/ACCOUNT/bh-reviewer/2503.21882.txt`).
 
 Let `G ≤ E`, where `E` admits an action of type (A).
 

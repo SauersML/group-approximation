@@ -1,6 +1,6 @@
 # sk-popa-lgx part 1: rigidity of Popa corners, combs, and where the Popa clause stands for property (T) factors (2026-09-13)
 
-Lane sk-popa-lgx. The problem is the Popa clause of Brown's Question 3 for property (T) factors, `property-t-factors-contain-weakly-dense-popa-algebras`. Plan: `research/artifacts/sk-popa-lgx-plan-2026-09-13.md`. Sources were read on MSI: `/scratch.global/sauer354/sk/sk-popa-lgx/{math_0111286,math_0207005,math_0304009}/src`.
+Lane sk-popa-lgx. The problem is the Popa clause of Brown's Question 3 for property (T) factors, `property-t-factors-contain-weakly-dense-popa-algebras`. Plan: `research/artifacts/sk-popa-lgx-plan-2026-09-13.md`. Sources were read on MSI: `/scratch.global/ACCOUNT/sk/sk-popa-lgx/{math_0111286,math_0207005,math_0304009}/src`.
 
 ## 0. Verdict
 - **O, ESTABLISHED (unreviewed).** `kazhdan-generators-admit-no-norm-popa-corners`. In `L(Γ)`, for `Γ` infinite with Kazhdan pair `(S,ε)`, no finite-dimensional corner satisfies `max_s(‖[λ_s,p]‖ + dist(pλ_sp,B)) < ε/2`. So every C*-subalgebra with local quantization satisfies `max_s dist(λ_s, A) ≥ ε/6`. The proof is scale-free: normalized canonical vectors in the coarse bimodule.

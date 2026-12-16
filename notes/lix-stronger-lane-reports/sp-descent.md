@@ -21,7 +21,7 @@ against `sp-design`'s word model, the descent over `ℤ` and mod `p`, the dual d
 domino closed form), `descent_lemmas.py` (every identity the Lean proof states, on every
 basis element), `check_general.py` (the two identities that quantify over `T`-invariant
 inputs).  Node copies under
-`/projects/standard/hsiehph/sauer354/nonsofic_existence/scratch/sp-descent/`.
+`/projects/standard/hsiehph/ACCOUNT/nonsofic_existence/scratch/sp-descent/`.
 
 ### 0. The mathematical route, settled by model test before any Lean
 

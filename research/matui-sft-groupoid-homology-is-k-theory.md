@@ -7,7 +7,7 @@ title: Matui — the groupoid of a one-sided shift of finite type has H_0 = K_0 
 
 **ESTABLISHED (import).** H. Matui, *Homology and topological full groups of étale groupoids on totally
 disconnected spaces*, arXiv:0909.1624 (Proc. London Math. Soc. 2012). Read 2026-09-13 from the TeX source
-`htfgeg.tex` on MSI (`/scratch.global/sauer354/ex/un-k1-homology/0909.1624/main.tex`, lines 1043–1110).
+`htfgeg.tex` on MSI (`/scratch.global/ACCOUNT/ex/un-k1-homology/0909.1624/main.tex`, lines 1043–1110).
 
 **Setting, verbatim.** "Let $\sigma$ be a one-sided subshift of finite type on a compact totally disconnected
 space $X$. We assume that $\sigma$ is surjective. The étale groupoid $G$ associated with $\sigma$ is given by

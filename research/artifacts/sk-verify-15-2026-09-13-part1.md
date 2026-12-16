@@ -55,7 +55,7 @@ Lane sk-verify-15, an independent verifier serving queue lines 35+ of `sk/queue/
 - Property A is equivalent to exactness for countable groups (Guentner–Kaminker, Ozawa). ✓
 - PASS. *Remark:* exactness passes to subgroups directly (Kirchberg–Wassermann), so the coarse step could be one clause; not a fix.
 
-**Line 44, Osajda's construction is effective.** I read §3 of the arXiv source at l.300–440 on MSI (`/scratch.global/sauer354/sk/sk-verify-15/osajda`).
+**Line 44, Osajda's construction is effective.** I read §3 of the arXiv source at l.300–440 on MSI (`/scratch.global/ACCOUNT/sk/sk-verify-15/osajda`).
 - The induction needs (A_i) C′(λ) labelling, (B_i) proper Z_2-walling, (C_i) φ_j nontrivial on B_j∖{1}, and (D_i) commutativity.
 - **Basis:** Θ̂_1 is the Z_2-homology cover, computable. φ_1 is found by search, since G_1 is f.p. and RF (Wise–Agol, l.353–355).
 - **Cover step (l.375–381):** find a finite normal cover Θ̄_{i+1} of Θ_{i+1} such that the normal closure in G_i of the words read along Θ̄_{i+1} lies in K_i = ⋂_j ker φ_i^j. Finite normal covers of a finite graph are enumerable. K_i is normal and given by finitely many maps to finite groups, so containment of the normal closure is decided on a finite generating set of the cycle words.

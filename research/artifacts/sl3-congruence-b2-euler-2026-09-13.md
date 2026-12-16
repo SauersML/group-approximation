@@ -2,7 +2,7 @@
 
 This is the script and raw output behind `sl3-polynomial-congruence-subgroups-have-large-b2`.
 - **Run.** `/usr/bin/python3.11` on MSI, under
-  `/scratch.global/sauer354/ex/ex-hs-instability-kazhdan/`; runtime a few seconds.
+  `/scratch.global/ACCOUNT/ex/ex-hs-instability-kazhdan/`; runtime a few seconds.
 - **What it computes.** `χ(Y_R) = Σ_(σ ⊂ Q_R) (-1)^(dim σ) |SL_3(A)|/|π(Γ_σ)|` for `R = 0..12`.
 - **What the image orders depend on.** Only the degree `D` of `f`. The order `|SL_3(A)|` depends
   on the factorization type, given as a list of (degree of prime factor, exponent).

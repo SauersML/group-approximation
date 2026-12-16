@@ -16,7 +16,7 @@ are the literature's best-studied candidates of this shape.
 
 ## 2. The 19 groups of half-girth type (3,3,4)
 
-- **Source.** The arXiv source (`/scratch.global/sauer354/ex/ex-hyperbolic-triangle-search/cckw/src/`),
+- **Source.** The arXiv source (`/scratch.global/ACCOUNT/ex/ex-hyperbolic-triangle-search/cckw/src/`),
   files `table_3_3_4.tex` and `presentations_3_3_4.tex`.
 - **Criterion.** Empty `L_2`-quotient column, empty "small quotients" column (simple quotients up to order
   `5·10^7`), and alternating-quotient degrees contained in `{3, 4}` (checked up to degree 30).

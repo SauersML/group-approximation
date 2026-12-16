@@ -1,7 +1,7 @@
 # sk-rigidity-ring, part 2: verbatim imports
 
 Lane `sk-rigidity-ring`, 2026-09-13. All sources were read from arXiv TeX sources or publisher pages. The TeX was
-fetched on MSI into `/scratch.global/sauer354/sk/sk-rigidity-ring/src-<id>/` and grepped there. Line numbers refer to
+fetched on MSI into `/scratch.global/ACCOUNT/sk/sk-rigidity-ring/src-<id>/` and grepped there. Line numbers refer to
 those files. Primary papers that were NOT opened are marked as such.
 
 ## (I1) Giordano–Putnam–Skau, strong orbit equivalence theorem

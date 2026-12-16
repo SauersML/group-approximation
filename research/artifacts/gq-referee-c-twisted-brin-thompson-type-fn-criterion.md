@@ -6,7 +6,7 @@
   - `research/stein-complex-elementary-intervals-are-grid-spheres.md` and its route `stein-interval-grid-sphere-proof`.
 - **Lens:** a second independent proof-gap pass, after `gq-referee-a` (16bd2d9b5). I re-derived every step. I also
   checked the Belk–Zaremsky inputs against the TeX on MSI (`gqsrc/bh-openq/2001.04579/twisted_Brin_Thompson.tex`,
-  l.555–870) and FFWZ Proposition 4.8 against `/scratch.global/sauer354/bh-reviewer/2603.24687.txt`, l.852–960.
+  l.555–870) and FFWZ Proposition 4.8 against `/scratch.global/ACCOUNT/bh-reviewer/2603.24687.txt`, l.852–960.
 - **Verdict: PASS** for the sufficiency proof (items 1–2), for item 4, and for the grid-sphere lemma. Item 3 and
   necessity rest on imports (Cameron 1976; FFWZ Corollary 4.18) that I did not re-read; that is referee b's lane.
   One claim in the "Lesson" paragraph is not supported as stated (§6). It is not part of the theorem.

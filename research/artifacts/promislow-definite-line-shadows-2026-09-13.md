@@ -6,7 +6,7 @@ This note covers four nodes:
 
 All computation ran on MSI (login node `ahl02`, `/usr/bin/python3.12`, pure
 Python, exact integer arithmetic, a few seconds per script), in
-`/scratch.global/sauer354/hl-kaplansky-units/run2`. The log is copied verbatim.
+`/scratch.global/ACCOUNT/hl-kaplansky-units/run2`. The log is copied verbatim.
 
 | file | md5 |
 |---|---|
@@ -15,7 +15,7 @@ Python, exact integer arithmetic, a few seconds per script), in
 | `research/artifacts/promislow-definite-shadows-census.py` | `6b83bca2dea80535e46b636faa5de8b6` |
 | `research/artifacts/gardam-support-pair-gsp.py` (already on main, imported unchanged) | `1debc5ec75d10b1b92b6e688a385f916` |
 | `research/artifacts/promislow-definite-shadows-run-2026-09-13.log` | `0ffb7b000eb9368b6342546b5ed1849c` |
-| `census52.json` (MSI, `/scratch.global/sauer354/uc0/t00103/anc`; pinned in `promislow-radius4-support-pairs-zeta8-2026-09-12.md`) | `8f51cffbea19199424772e315aae0a94` |
+| `census52.json` (MSI, `/scratch.global/ACCOUNT/uc0/t00103/anc`; pinned in `promislow-radius4-support-pairs-zeta8-2026-09-12.md`) | `8f51cffbea19199424772e315aae0a94` |
 | `census_pairs.json` (same directory; pinned in `promislow-radius4-census-box-2026-09-13.md`) | `88d50831522fe612ef9412f27237bfb3` |
 
 ## 1. The shadows

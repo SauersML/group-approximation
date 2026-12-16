@@ -3,7 +3,7 @@
 Lane sk-pdf-visual, a typesetting referee for `simple_kazhdan_sofic_group.tex` rev4.3 (main 696c4b602e, md5 0648e5f876e467e21ebf475e08b8ee92; the local copy matches). No .tex edits. Every fix below is verbatim LaTeX, and none adds a line except where marked.
 
 ## 0. Verdict
-- **Compile** (MSI /scratch.global/sauer354/sk/pdf-visual, texlive/2025, pdflatex ×3, tex md5 identical on both ends): 0 errors, 0 overfull, 0 undefined, 1 underfull hbox (the Champetier bibitem, badness 1072, source l.610–612), 9 pages, US letter 612×792.
+- **Compile** (MSI /scratch.global/ACCOUNT/sk/pdf-visual, texlive/2025, pdflatex ×3, tex md5 identical on both ends): 0 errors, 0 overfull, 0 undefined, 1 underfull hbox (the Champetier bibitem, badness 1072, source l.610–612), 9 pages, US letter 612×792.
 - **The GHA draft PDF on main** (commit cc5dc9168, github-actions[bot], "build: update simple Kazhdan PDF (draft; unattested)") matches this build: 9 pages, the same 21 embedded font subsets, and identical extracted text (33238 characters). The CI build is correct.
 - **No typesetting defect** blocks publication. There are six small consistency fixes (§3–§5), all 0 or +1 lines.
 

@@ -21,7 +21,7 @@ dependencies and duplicate declarations; its derived `ESTABLISHED`
 status is not an independent verification of mathematical proofs.
 
 The MSI check directory is
-`/projects/standard/hsiehph/sauer354/stw79-cairn-check-20260904/reviewed-scope-20260905`.
+`/projects/standard/hsiehph/ACCOUNT/stw79-cairn-check-20260904/reviewed-scope-20260905`.
 Its `check.log` and `preview.log` record the successful commands; the
 parent directory's `reviewed-global-audit-20260905.json` records the
 full-snapshot errors, six initial duplicate checks and derived statuses.

@@ -2,7 +2,7 @@
 
 Artifact for `rank-three-edge-split-spine-closes-at-twelve-pieces`. The lane stopped before
 writing this page, so the coordinator assembled it verbatim from the lane's MSI directory
-(`/projects/standard/hsiehph/sauer354/bh-free-54`). Nothing below was rerun or edited.
+(`/projects/standard/hsiehph/ACCOUNT/bh-free-54`). Nothing below was rerun or edited.
 
 ## What the output shows
 
@@ -31,8 +31,8 @@ writing this page, so the coordinator assembled it verbatim from the lane's MSI 
 #SBATCH --mem=6G
 #SBATCH --time=00:09:00
 #SBATCH --job-name=bhf54-spineG
-#SBATCH --output=/projects/standard/hsiehph/sauer354/bh-free-54/%j.out
-cd /projects/standard/hsiehph/sauer354/bh-free-54
+#SBATCH --output=/projects/standard/hsiehph/ACCOUNT/bh-free-54/%j.out
+cd /projects/standard/hsiehph/ACCOUNT/bh-free-54
 python3 -c "import ast; [ast.parse(open(f).read()) for f in ('ore.py','spineG.py')]; print('syntax ok')"
 python3 - <<'PY'
 import threading, sys, runpy
@@ -259,8 +259,8 @@ print(json.dumps({"done": True, "secs": round(time.time() - T0, 1)}), flush=True
 #SBATCH --mem=6G
 #SBATCH --time=00:09:30
 #SBATCH --job-name=bhf54-spinechk
-#SBATCH --output=/projects/standard/hsiehph/sauer354/bh-free-54/%j.out
-cd /projects/standard/hsiehph/sauer354/bh-free-54
+#SBATCH --output=/projects/standard/hsiehph/ACCOUNT/bh-free-54/%j.out
+cd /projects/standard/hsiehph/ACCOUNT/bh-free-54
 python3 -c "import ast; [ast.parse(open(f).read()) for f in ('ore.py','spineG.py','revlib.py','spinecheck.py')]; print('syntax ok')"
 python3 - <<'PY'
 import threading, sys, runpy

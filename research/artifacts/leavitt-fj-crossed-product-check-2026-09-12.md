@@ -12,7 +12,7 @@ imports against their sources. It authors no claim, because authoring one here
 would duplicate that lane's nodes.
 
 All quotations below were extracted on MSI from the arXiv e-print TeX sources,
-under `/scratch.global/sauer354/fj-cp/tex/`.
+under `/scratch.global/ACCOUNT/fj-cp/tex/`.
 
 ## 1. The chain
 

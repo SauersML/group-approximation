@@ -3,7 +3,7 @@
 Lane sk-answered-questions, 2026-09-13 ~22:40 CDT. Continues part 1 (fb104eec26), whose §0 defines R1–R8. Literature facts only: no Cairn claims.
 
 ## 0. Method and bound
-- Sources: arXiv PDFs downloaded to MSI `/scratch.global/sauer354/sk/sk-answered-questions/` and extracted with poppler 25.11. Kourovka, Kionke–Schesler, Cornulier (Bourbaki), Grigorchuk–Medynets, Katzlinger and Juschenko's text were reused from sk-questions-ggt's directory. The Vershik–Gordon Russian PDF came from sk-verify-6's directory.
+- Sources: arXiv PDFs downloaded to MSI `/scratch.global/ACCOUNT/sk/sk-answered-questions/` and extracted with poppler 25.11. Kourovka, Kionke–Schesler, Cornulier (Bourbaki), Grigorchuk–Medynets, Katzlinger and Juschenko's text were reused from sk-questions-ggt's directory. The Vershik–Gordon Russian PDF came from sk-verify-6's directory.
 - For each source I grepped `Question N|Problem N|Conjecture N|open question|natural question|would be interesting|remains open|we do not know|is unknown|open problem`, then read the surrounding windows. Keyword greps were added per result (universal, word problem, Turing, distort, nilpotent, Heisenberg, character, II_1, expander, embed … simple).
 - Page numbers are arXiv page numbers counted from form feeds, unless marked "journal".
 - Web searches: seven, for Boone–Higman analogues, universal LEF/sofic groups, Capraro–Lupini problems, Popa's problem lists, Cyr–Franks–Kra–Petite, Turing degrees of simple groups, character rigidity, and Heisenberg subgroups of topological full groups.

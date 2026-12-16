@@ -12,7 +12,7 @@ requires:
 
 Sources:
 - BZ = Belk--Zaremsky, arXiv:2001.04579, TeX on MSI (`gqsrc/bh-openq/2001.04579/`);
-- FFWZ = arXiv:2603.24687v2, text on MSI (`/scratch.global/sauer354/bh-reviewer/2603.24687.txt`).
+- FFWZ = arXiv:2603.24687v2, text on MSI (`/scratch.global/ACCOUNT/bh-reviewer/2603.24687.txt`).
 
 Let `G` act faithfully on a countable set `S`, and let `Γ = SV_G`. Necessity in items 1 and 2
 is `twisted-brin-thompson-type-fn-implies-type-an`. Item 3 is recorded on the target, and

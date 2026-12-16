@@ -7,7 +7,7 @@ This note covers three nodes:
 
 All computation ran on MSI (login node `ahl02`, `/usr/bin/python3.12`, pure
 Python, exact integer arithmetic, a few seconds per run), in
-`/scratch.global/sauer354/uc0lift/`.
+`/scratch.global/ACCOUNT/uc0lift/`.
 
 | file | md5 |
 |---|---|

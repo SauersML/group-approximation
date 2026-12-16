@@ -41,7 +41,7 @@ An exhaustive census on MSI took unimodular words with at most five
 occurrences of `x`, coefficients from `{(0 1), (0 2), (0 1 2), 1}`, and all `x`
 in `S_K`. It found no root for 4406 of the 20864 words at `K = 3, 4`, and for
 4006 at `K = 5, 6`. The word above is the first one listed. Script:
-`/scratch.global/sauer354/hl-kl-homeo-universal/search/internal_s.py`. The
+`/scratch.global/ACCOUNT/hl-kl-homeo-universal/search/internal_s.py`. The
 census is a sanity check; the proof in
 `infinite-symmetric-groups-miss-a-unimodular-root-proof` covers every
 `Omega`.

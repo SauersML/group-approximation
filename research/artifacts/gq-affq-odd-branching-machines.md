@@ -63,7 +63,7 @@ fresh mark `2j` descends `2j → ⋯ → j+1 → 0`.
 ## 3. Scripts
 
 `branch_search.c` (exhaustive), `branch_dfs.c` (lazy DFS) and `family.c` are in MSI
-`/projects/standard/hsiehph/sauer354/gqsrc/gq-affq/`. `family.c` in full:
+`/projects/standard/hsiehph/ACCOUNT/gqsrc/gq-affq/`. `family.c` in full:
 
 ```c
 /* Guessed family M_m, m = 2j+1, alphabet 0..2j, shapes F=0, H=1 (SMART format, mirror-symmetric):

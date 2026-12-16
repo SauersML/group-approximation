@@ -17,7 +17,7 @@ published proof of that item has the gap recorded in
   by `abstract-twisted-bt-type-fn-criterion`, item 2. That proof runs the Stein-complex
   argument on the `S`-colored subgroup of the faithful `(S ⊔ G)V_G`.
 - **Item 2 (relative simplicity).** Imported from FFWZ, arXiv:2603.24687v2, Theorem 3.6
-  (text lines 667–670 of `/scratch.global/sauer354/bh-reviewer/2603.24687.txt`): "Let G be a
+  (text lines 667–670 of `/scratch.global/ACCOUNT/bh-reviewer/2603.24687.txt`): "Let G be a
   group acting on a non-empty set S. The abstract twisted Brin–Thompson group SV_G is
   relatively simple, with largest normal subgroup the canonical kernel SK_G." The proof (§3)
   does not use the Stein complex.

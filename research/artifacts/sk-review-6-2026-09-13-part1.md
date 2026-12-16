@@ -5,7 +5,7 @@ Lane sk-verify-6 (literature and credit verifier).
 **Subject:** main's `simple_kazhdan_sofic_group.tex` at e80dcf20ad (revision 2, md5 4ad49212…). Line numbers below refer to that blob.
 
 **Method:**
-- All sources were fetched on MSI into `/scratch.global/sauer354/sk/sk-verify-6/`.
+- All sources were fetched on MSI into `/scratch.global/ACCOUNT/sk/sk-verify-6/`.
 - arXiv e-print TeX sources were grepped for theorem counters, section order and the quoted environments.
 - Kirchberg's Springer PDF was downloaded and read locally as page images.
 - The check was done from the sources, independently of the earlier lanes (sk-citations, sk-operator-algebras, sk-review-2, sk-panel-referee-2).

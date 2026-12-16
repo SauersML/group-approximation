@@ -1,8 +1,8 @@
 # Finitely presented intermediate growth: cover, automorphism and gap pins (2026-09-13)
 
 Lane hl-intermediate-growth. Sources fetched on MSI under
-`/scratch.global/sauer354/hl-intermediate-growth/src/` (the Grigorchuk survey TeX from the earlier
-lane lives in `/scratch.global/sauer354/solve-fp-intermediate-growth/src/1111.0512/`).
+`/scratch.global/ACCOUNT/hl-intermediate-growth/src/` (the Grigorchuk survey TeX from the earlier
+lane lives in `/scratch.global/ACCOUNT/solve-fp-intermediate-growth/src/1111.0512/`).
 
 ## Benli–Grigorchuk–de la Harpe, arXiv:1206.2072, TeX `BGHS+3may13.tex`
 

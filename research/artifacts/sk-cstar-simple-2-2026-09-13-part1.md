@@ -21,7 +21,7 @@ sufficient criteria from the literature and records which of them can work.
    boundary action.
 
 ## 1. Sources read at source
-All from arXiv e-print TeX, fetched and extracted on MSI under `/scratch.global/sauer354/sk/sk-cstar-simple-2/`. Journal
+All from arXiv e-print TeX, fetched and extracted on MSI under `/scratch.global/ACCOUNT/sk/sk-cstar-simple-2/`. Journal
 numbering was not opened.
 
 ### U. Haagerup, *A new look at C*-simplicity and the unique trace property of a group*, arXiv:1509.05880 (`main.tex`)

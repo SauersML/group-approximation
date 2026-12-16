@@ -155,4 +155,4 @@ None.
 - "elementary group" crossed product minimal subshift property (T) simple
 - "simple" "Kazhdan" group "locally embeddable into finite groups" OR "LEF" OR "sofic" September 2026
 
-Raw outputs are on MSI in `/scratch.global/sauer354/sk/novelty-db/`: `mathscinet.json`, `zbmath.json`, `tw2.txt`, `thomas-subshifts.txt`, `blsw.txt`, `ad.txt`, `bl.txt`.
+Raw outputs are on MSI in `/scratch.global/ACCOUNT/sk/novelty-db/`: `mathscinet.json`, `zbmath.json`, `tw2.txt`, `thomas-subshifts.txt`, `blsw.txt`, `ad.txt`, `bl.txt`.

@@ -3,7 +3,7 @@
 Lane `ex-verify2-quantum-l2`, 2026-09-13. Index: `ex-review2-quantum-l2-2026-09-13.md`.
 
 **Method.**
-- **Texts.** Ghostscript `txtwrite` extracts on MSI, in `/scratch.global/sauer354/ex/ex-verify2-quantum-l2/pdf/`:
+- **Texts.** Ghostscript `txtwrite` extracts on MSI, in `/scratch.global/ACCOUNT/ex/ex-verify2-quantum-l2/pdf/`:
   - `CE-docmath6.txt`, from EMS Press;
   - `1804.02725v3.txt`, `2508.07938v8.txt` and `Cout.txt`, from arXiv or the author's page;
   - `trc.txt`, from `him-lueck.uni-bonn.de`.

@@ -17,7 +17,7 @@ with expanders for n ≥ 3.
 Two sentences of the rev4 proof are specific to F_2, and "the proofs above apply … and three changes" carries them over
 silently. These are G1 and G2 below. Each costs one line. G3 is recommended at 0 lines; G4–G6 are optional wording.
 
-**Compile, spot-checked on MSI.** `/scratch.global/sauer354/sk/sk-general-statement/rev4-fq.log`: 0 errors, 0 overfull,
+**Compile, spot-checked on MSI.** `/scratch.global/ACCOUNT/sk/sk-general-statement/rev4-fq.log`: 0 errors, 0 overfull,
 0 undefined, 8 pages. `rev4-fq.tex` md5 47bf8f27… matches the proposal, and the diff against the base is exactly the
 subsection inserted after l.284.
 

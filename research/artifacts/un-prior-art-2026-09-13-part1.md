@@ -9,7 +9,7 @@ simple groups from such rings, and the consequences for each UN hypothesis.
 
 ## 0. Method and bound
 
-- **Sources read.** arXiv TeX sources fetched with curl on MSI (`/scratch.global/sauer354/ex/un-prior-art/src/`)
+- **Sources read.** arXiv TeX sources fetched with curl on MSI (`/scratch.global/ACCOUNT/ex/un-prior-art/src/`)
   and grepped there. Quotations below are verbatim up to TeX macro expansion (`\cstar` → C*, `\Gunit`,
   `\go` → G^(0), `\ag` → A_K(G)). An ellipsis `[...]` marks a cut I did not re-read.
 - **Web search.** 12 queries (September 2026). No MathSciNet or zbMATH. Journal copies not consulted.

@@ -3,7 +3,7 @@
 Lane sk-cornulier-q7 (wave 11). This is a plan artifact with no claims.
 
 ## The printed question, read at source
-Cornulier, "Groupes pleins-topologiques [d'après Matui, Juschenko, Monod, …]", Séminaire Bourbaki 1064, arXiv:2002.09342. From the e-print source `bou1064.tex` l.216 (MSI copy in /scratch.global/sauer354/sk/sk-free-8/corn), section "Problèmes et questions ouvertes", item 7, verbatim:
+Cornulier, "Groupes pleins-topologiques [d'après Matui, Juschenko, Monod, …]", Séminaire Bourbaki 1064, arXiv:2002.09342. From the e-print source `bou1064.tex` l.216 (MSI copy in /scratch.global/ACCOUNT/sk/sk-free-8/corn), section "Problèmes et questions ouvertes", item 7, verbatim:
 
 > Le groupe $\lb\vpi\rb'$ a-t-il une croissance exponentielle uniforme? A-t-il un diamètre semi-libre (resp. sans torsion) uniforme (c'est-à-dire, existe-t-il un entier $N$ tel que pour tout système générateur, la $N$-boule contient un couple d'éléments engendrant librement un semi-groupe libre (resp. contient un élément sans torsion)?
 

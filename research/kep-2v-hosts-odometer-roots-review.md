@@ -11,7 +11,7 @@ distinct_from:
 - the node and its `-proof`;
 - the referee artifact for `odometer-2v-is-fp-simple-and-contains-bs12`.
 
-Sources read on MSI (arXiv LaTeX e-prints, `/projects/standard/hsiehph/sauer354/refs/`):
+Sources read on MSI (arXiv LaTeX e-prints, `/projects/standard/hsiehph/ACCOUNT/refs/`):
 - Li, arXiv:2110.04505v2 (Cor. `intro:ZS`, Example `ex:ZS`);
 - Matui, arXiv:1210.5800v3 (Def. `pi`, Thm `simple2`).
 

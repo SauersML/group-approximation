@@ -2,7 +2,7 @@
 
 **Source.** O. Kharlampovich, A. Myasnikov, M. Sapir, *Algorithmically complex residually finite groups*,
 arXiv:1204.6506v5 (22 Mar 2013).
-- Fetched as the arXiv e-print on MSI (`/scratch.global/sauer354/gq-kms/`): a gzipped single file `KMS-322.tex`,
+- Fetched as the arXiv e-print on MSI (`/scratch.global/ACCOUNT/gq-kms/`): a gzipped single file `KMS-322.tex`,
   1829 lines.
 - Local copy: session scratchpad `gq/src/kms/KMS-322.tex`.
 - Theorem numbers below are from the tex counters (`\newtheorem{theorem}{Theorem}[section]`, with lemmas, remarks

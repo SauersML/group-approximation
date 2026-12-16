@@ -157,17 +157,17 @@ an `⟨a,b⟩`-invariant piece, then `a` must fix some point outside that piece.
   the structure of minimal equicontinuous homeomorphisms (standard).
 - Checked from source on 2026-09-12, using copies on MSI left by earlier lanes:
   - **Zaremsky, arXiv:2405.09722.** Extracted PDF text,
-    `/scratch.global/sauer354/bh-reviewer/2405.09722.txt`, lines 29–30.
+    `/scratch.global/ACCOUNT/bh-reviewer/2405.09722.txt`, lines 29–30.
     Theorem 1.1: "Every finitely presented self-similar group embeds in a
     finitely presented simple group, and hence satisfies the Boone–Higman
     conjecture."
   - **BBMZ, arXiv:2309.06224.** TeX source,
-    `/scratch.global/sauer354/bh-rsg/src-2309.06224/hyperbolic_boone_higman.tex`.
+    `/scratch.global/ACCOUNT/bh-rsg/src-2309.06224/hyperbolic_boone_higman.tex`.
     Title at line 97. The abstract at line 126 says every hyperbolic group
     embeds in a full, contracting RSG. Line 202 gives the horofunction boundary
     `∂_h G`.
   - **Zaremsky, arXiv:2405.18354v2.** Page 1 of the PDF,
-    `/scratch.global/sauer354/bh-type-a/2405.18354.pdf`: the definition of
+    `/scratch.global/ACCOUNT/bh-type-a/2405.18354.pdf`: the definition of
     type (A) and Theorem A.
   - **FFWZ.** Fournier-Facio–Wu–Zaremsky, *Abstract twisted Brin–Thompson
     groups*, arXiv:2603.24687. Checked against the title page of the extracted

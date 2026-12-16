@@ -19,7 +19,7 @@ source here.
   - `kazhdan-subgroups-of-amenable-orbit-full-groups-are-rf`;
   - `deligne-lattice-embeds-in-no-rover-nekrashevych-group`.
 
-**Sources read on MSI** (`/scratch.global/sauer354/bh-reviewer/`):
+**Sources read on MSI** (`/scratch.global/ACCOUNT/bh-reviewer/`):
 - BFFHZ arXiv:2503.21882v2, l.140–215 and 498–532 (Theorems C and E,
   Corollary F, Remark 2.5), l.660–730 (proof of Corollary F, Questions 3.1–3.4)
   and l.860–896;

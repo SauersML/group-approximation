@@ -8,7 +8,7 @@ Lane `birman-genus3-review` (adversarial), 2026-09-12.
 - commit 53f80e1e6, artifact `research/artifacts/bh-birman-genus3-section-2026-09-12.md`.
 
 **Sources, read here:**
-- Chen–Salter, arXiv:1804.11235v1, all 787 extracted lines (MSI `/scratch.global/sauer354/bh-outfn-mcg/1804.11235v1.txt`).
+- Chen–Salter, arXiv:1804.11235v1, all 787 extracted lines (MSI `/scratch.global/ACCOUNT/bh-outfn-mcg/1804.11235v1.txt`).
 - Luo–Watanabe, arXiv:2502.14343v2: abstract, §1, acknowledgement.
 
 ## Verdict: PASS

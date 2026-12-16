@@ -4,7 +4,7 @@ Lane `ex-verify2-quantum-l2`, 2026-09-13. Index: `ex-review2-quantum-l2-2026-09-
 
 **Method.**
 - **Texts.** The PDFs were fetched from arXiv on MSI on 2026-09-13 into
-  `/scratch.global/sauer354/ex/ex-verify2-quantum-l2/pdf/` and extracted with ghostscript `txtwrite`.
+  `/scratch.global/ACCOUNT/ex/ex-verify2-quantum-l2/pdf/` and extracted with ghostscript `txtwrite`.
 - **Comparison.** Each statement quoted in a node was compared with the extracted lines. Line numbers
   refer to the `.txt` files.
 - **What PASS means here.** "PASS at source" certifies that the theorem number, the statement and the

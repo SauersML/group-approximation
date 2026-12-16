@@ -32,7 +32,7 @@ finite-index subgroups of the full mapping class group. Four changes do it (§3)
 
 ## 1. Sources read
 
-The PDFs were fetched on MSI and extracted with pypdf into `/scratch.global/sauer354/bh-outfn-mcg`.
+The PDFs were fetched on MSI and extracted with pypdf into `/scratch.global/ACCOUNT/bh-outfn-mcg`.
 
 | Source | Read |
 |---|---|

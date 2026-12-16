@@ -11,7 +11,7 @@ Nodes landed with this artifact:
 - `thompson-f-ore-obstructions-must-see-finite-support` and its proof route;
 - `thompson-f-private-pivot-orders-give-doubling-and-non-ore-pairs` and `thompson-f-private-pivot-orders-proof`.
 
-MSI directory: `/scratch.global/sauer354/hl-f-p22-invariant/`.
+MSI directory: `/scratch.global/ACCOUNT/hl-f-p22-invariant/`.
 
 ## 1. Pins used (already verbatim on main)
 
@@ -20,7 +20,7 @@ MSI directory: `/scratch.global/sauer354/hl-f-p22-invariant/`.
   least one case, then $F$ is not amenable."
 - **Lemma `gig`** (l.615), pinned in `research/artifacts/thompson-f-monomial-doubling-2026-09-13.md` §1.
 - **Kielak's criterion**, pinned in `thompson-f-ore-criterion-citation`.
-- The survey TeX is on MSI, e.g. `/scratch.global/sauer354/thompson-f-lit/x2305.07113/jgcc-template.tex`.
+- The survey TeX is on MSI, e.g. `/scratch.global/ACCOUNT/thompson-f-lit/x2305.07113/jgcc-template.tex`.
 
 ## 2. Candidate invariants and why each fails
 

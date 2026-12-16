@@ -11,7 +11,7 @@ Lane `ex-fp-simple-relation-climbing`, 2026-09-13. Unreviewed. Positive side of
 infinite presentation lives inside the known infinite presentation, and computes the first
 combinatorial layer of the climbing step for `Omega_U` exactly.
 
-## 1. Sources (TeX on MSI, `/scratch.global/sauer354/fpsa/src/`, `/scratch.global/sauer354/fpsz2/src/`)
+## 1. Sources (TeX on MSI, `/scratch.global/ACCOUNT/fpsa/src/`, `/scratch.global/ACCOUNT/fpsz2/src/`)
 
 - **Grigorchuk–Medynets, arXiv:1508.04454** (`RelationsFullGroupsUber.tex`), "Presentations of
   Topological Full Groups by Generators and Relations".
@@ -106,7 +106,7 @@ elements of `𝒯_(r+1)` to be the colimit of its subgroups on `k` generators.
 ## 4. Exact computations for `Omega_U`
 
 **Scripts.** `experiments/fp-simple-relation-climbing/labbe_lang.py` and `labbe_orders.py`, run
-on MSI with `/usr/bin/python3.11` in `/scratch.global/sauer354/ex/ex-fp-simple-relation-climbing/`.
+on MSI with `/usr/bin/python3.11` in `/scratch.global/ACCOUNT/ex/ex-fp-simple-relation-climbing/`.
 Each run takes under 2 seconds.
 
 **Completeness of the language (proof).**

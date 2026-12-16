@@ -6,11 +6,11 @@ Lane sk-impact-questions. Base: rev4.5 on main (8b36733d78), md5 29d63f7944bcccc
 **Already on main, read first and not repeated:**
 - sk-answered-questions part1, part2 and proposal;
 - sk-kourovka-hunt;
-- sk-questions-ggt parts 1–2, with its cached texts at MSI `/scratch.global/sauer354/sk/sk-questions-ggt`;
+- sk-questions-ggt parts 1–2, with its cached texts at MSI `/scratch.global/ACCOUNT/sk/sk-questions-ggt`;
 - sk-prior-art-2/3, sk-lit-novelty-2, sk-verify-10;
 - `pestov91-priority-credit-2026-09-13` §0 and §2.2.
 
-**New sources read this pass** (e-print TeX or PDF text on MSI `/scratch.global/sauer354/sk2/sk-impact-questions/src`):
+**New sources read this pass** (e-print TeX or PDF text on MSI `/scratch.global/ACCOUNT/sk2/sk-impact-questions/src`):
 - **Read in full:**
   - Bekka–de la Harpe–Valette, *Kazhdan's Property (T)*, the author's total PDF (`KazhdanTotal.pdf`): Chapter 7, "A short list of open questions", text l.12679–12830. Greps over the rest of the book.
   - Arzhantseva, *Asymptotic approximations of finitely generated groups*, the author's PDF (`arzh.txt`).

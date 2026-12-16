@@ -2,7 +2,7 @@
 
 Lane `bh-artin-solvable-wp`. Target: item (13) of Problem 5.3 in
 Belk–Bleak–Matucci–Zaremsky, "Artin groups with solvable word problem". Sources
-were fetched on MSI into `/scratch.global/sauer354/bh-artin` and extracted to
+were fetched on MSI into `/scratch.global/ACCOUNT/bh-artin` and extracted to
 text with pypdf. Quotes below are verbatim up to the extractor's spacing.
 
 ## 1. Sources read

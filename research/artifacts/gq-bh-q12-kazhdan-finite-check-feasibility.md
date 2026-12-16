@@ -16,7 +16,7 @@ parallel edges. This is the form corrected by bh-ref-q12 (5af33a077b, landed b96
 
 Caprace–Conder–Kaluba–Witzel, *Hyperbolic generalized triangle groups, property (T) and finite simple quotients*,
 arXiv:2011.09276, Theorem 1.2. It was read in the arXiv source (`SmallHyp.tex`, fetched to
-`/projects/standard/hsiehph/sauer354/bh-q12-kazhdan/cckw/`).
+`/projects/standard/hsiehph/ACCOUNT/bh-q12-kazhdan/cckw/`).
 
 `𝓗_31 = ⟨a, b, c | a^5, b^5, c^5, [a,c], [b,c,b], [b,c,c,b], [b,c,c,c], a b a^2 b a^2 b a b^{-1} a b^{-1},
 b^2 a b a^{-1} b a^{-1} b a b^2 a, (b a b^{-1} a b a^{-1})^2⟩`

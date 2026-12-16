@@ -3,7 +3,7 @@
 User order: "make sure everything is in Cairn". This lane runs ONE full `tools/cairn.py check` on MSI at the current main tip and reports every sk id that does not reach a root.
 
 ## Method
-- Script: steward-3/5's `cc-msi.sh`, copied to `/scratch.global/sauer354/sk/steward6/` with its paths rewritten (0 references to steward3 left).
+- Script: steward-3/5's `cc-msi.sh`, copied to `/scratch.global/ACCOUNT/sk/steward6/` with its paths rewritten (0 references to steward3 left).
   - It takes a `git archive` of main into a clean workspace and applies workspace-only stubs for known peer errors, and for ids over 64 characters.
   - It runs `cairn.py check` under `timeout 1500`, then reads `.cairn/cache/graph.json` and prints `UNREACH <kind> <status> <id>` for every scoped id without `reachable`.
 - Launched detached (nohup setsid) at 11:13:21 CDT. Local calls were single ssh waits of at most 520 s; no local loop and no local background probe.

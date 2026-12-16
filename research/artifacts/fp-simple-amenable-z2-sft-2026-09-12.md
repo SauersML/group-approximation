@@ -19,7 +19,7 @@ Lane `fp-simple-amenable-z2-sft`, 2026-09-12.
 - So the concrete candidate `D([[Omega_U]])` stays live, with amenability and finite presentation both open.
 - The suggested mechanism ("finite presentation forces periodic points") cannot work as it stands. The mechanism reads only finite orbits of an SFT neighbourhood, and here the SFT neighbourhood can be the shift itself, which has none.
 
-## 1. Sources read (arXiv TeX sources on MSI, `/scratch.global/sauer354/fpsz2/src/`)
+## 1. Sources read (arXiv TeX sources on MSI, `/scratch.global/ACCOUNT/fpsz2/src/`)
 
 - **Labbé, arXiv:1802.03265** (`article1.tex`), "A self-similar aperiodic set of 19 Wang tiles".
   - Definitions, lines 225–240: `Omega_T` is the set of valid Wang tilings `Z^2 -> T` (contiguous edges share colours). A nonempty Wang shift is *aperiodic* if none of its tilings has a nontrivial period.
@@ -39,12 +39,12 @@ Lane `fp-simple-amenable-z2-sft`, 2026-09-12.
   - Theorem 1.1 (line 48): "There exists a free minimal Cantor `Z^2`-action whose topological full group contains a non-abelian free group."
   - The example (lines 66–97) is a minimal subsystem of proper edge-colourings by six letters. Its free product of three involutions (translate across the edge carrying the letter) acts faithfully.
   - Remark 1 (line 54) gives free minimal `Z^2`-actions with locally virtually abelian full groups (products of odometers).
-- **Xin Ma, arXiv:2209.00580** (`main.tex`, read in `/scratch.global/sauer354/fpsa/src/`).
+- **Xin Ma, arXiv:2209.00580** (`main.tex`, read in `/scratch.global/ACCOUNT/fpsa/src/`).
   - Definition `defn: residually finite action` (line 1191, after Kerr–Nowak): for every finite `F ⊆ G` and `epsilon > 0` there is a finite `E ⊆ X` with a `G`-action `beta` such that `E` is `epsilon`-dense and `d(alpha(s) z, beta(s) z) < epsilon` for all `z` in `E` and `s` in `F`.
   - Theorem C (line 405): minimal topologically free residually finite actions on the Cantor set have LEF full groups.
 - **Juschenko–Nekrashevych–de la Salle, arXiv:1305.2637** (`amenable.tex`), Theorem `th:amenhomeo1` (lines 104–117). If `[[H]]` is amenable, every `g` in `G` coincides locally with `H` off a finite set, all orbital Schreier graphs of `G` are recurrent, and germ groups are amenable, then `[[G]]` is amenable.
-- **Sources for the finite presentation question** (lane `labbe-full-group-finite-presentation`, TeX in `/scratch.global/sauer354/fpsa/src/`).
-  - Xin Ma was re-read from `/scratch.global/sauer354/lfp-cgp/ma/ma.tex`, because the `fpsa/src/main.tex` copy named above is gone.
+- **Sources for the finite presentation question** (lane `labbe-full-group-finite-presentation`, TeX in `/scratch.global/ACCOUNT/fpsa/src/`).
+  - Xin Ma was re-read from `/scratch.global/ACCOUNT/lfp-cgp/ma/ma.tex`, because the `fpsa/src/main.tex` copy named above is gone.
   - **Grigorchuk–Medynets, arXiv:1105.0719** (`1105.0719/main.tex`):
     - Theorem `IntroMainResult` (line 159): `[[T]]` is LEF for minimal `Z`-subshifts.
     - The proof (lines 523–545) factors an element uniquely as a permutation of Kakutani–Rokhlin atoms times a rotation.

@@ -23,7 +23,7 @@ Lane `ex-fp-simple-full-group-obstruct`, 2026-09-13. **Unreviewed.** Part 1 is
 
 ## 1. Source: Labbé, arXiv:1802.03265
 
-TeX `article1.tex`, on MSI in `/scratch.global/sauer354/fpsz2/src/1802.03265.d/`. Line numbers
+TeX `article1.tex`, on MSI in `/scratch.global/ACCOUNT/fpsz2/src/1802.03265.d/`. Line numbers
 refer to that file.
 
 - **Definitions, lines 813–823.** For `X ⊆ A^{*^d}`, a map `ω : X -> B^{*^d}` is a *d-dimensional

@@ -31,8 +31,8 @@ by Cornulier's criterion plus a check of the other clauses. Magnus's embedding
 ## 3. Sources read (all on MSI, 2026-09-13)
 
 Extracted text of BFFHZ arXiv:2503.21882v2 in
-`/scratch.global/sauer354/bh-reviewer/`; arXiv TeX sources in
-`/scratch.global/sauer354/solve-bh-free-solvable/`.
+`/scratch.global/ACCOUNT/bh-reviewer/`; arXiv TeX sources in
+`/scratch.global/ACCOUNT/solve-bh-free-solvable/`.
 
 - **BFFHZ arXiv:2503.21882v2.**
   - l.97: the only "wreath" occurrence, `V wr_S Γ` in the definition of `SV_Γ`.

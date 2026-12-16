@@ -17,7 +17,7 @@ For every `n >= 1`, the group `B_n(O_S)` of invertible upper triangular
 **Source.** K.-U. Bux, *Finiteness properties of soluble arithmetic groups over
 global function fields*, Geom. Topol. 8 (2004), arXiv:math/0212365. Theorem A,
 read from the arXiv TeX source on MSI
-(`/scratch.global/sauer354/bhmeta/src-math_0212365/2004-15.tex`), verbatim up to
+(`/scratch.global/ACCOUNT/bhmeta/src-math_0212365/2004-15.tex`), verbatim up to
 macros: "Let G be a Chevalley group, B ≤ G a Borel subgroup, K a global function
 field, S a non-empty set of places over K, and O_S the corresponding
 S-arithmetic ring. Then B(O_S) is of type F_{|S|-1} but not of type FP_{|S|}."

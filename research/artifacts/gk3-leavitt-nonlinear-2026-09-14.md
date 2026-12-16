@@ -108,7 +108,7 @@ elementary-matrix commutation relations.
 **Method.**
 
 `experiments/gk3-leavitt-nonlinear/general_window_screen.py`, MSI outputs under
-`/scratch.global/sauer354/gk3-leavitt-nonlinear/runs/`.
+`/scratch.global/ACCOUNT/gk3-leavitt-nonlinear/runs/`.
 
 - **Stage 0.** A finite subgroup `<S u M>` is dead.
 - **Stage 1.** GAP, run through `sage -gap` as in the earlier small-window screen:

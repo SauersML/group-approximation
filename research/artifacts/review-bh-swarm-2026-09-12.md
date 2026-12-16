@@ -31,7 +31,7 @@ No false establishment.
 ## 1. `khanh-acyclicity-and-steinberg-criteria` (301921778) — PASS, at the level of statements
 
 Every quoted statement was checked against the extracted text of Khanh
-arXiv:2609.08428v1 on MSI (`/projects/standard/hsiehph/sauer354/lit-groups/khanh-clean.txt`):
+arXiv:2609.08428v1 on MSI (`/projects/standard/hsiehph/ACCOUNT/lit-groups/khanh-clean.txt`):
 
 | Item | Line | Text found |
 |---|---|---|

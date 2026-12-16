@@ -74,4 +74,4 @@ If main prefers to keep "p. 527", it rests on the position estimate and on Thom'
 | Ozawa "p. 527" | no, Cloudflare 403 | UNVERIFIED at journal; remark verified in e-print §7 after Theorem 7.4 | `\cite[p.~527]{Ozawa}` → `\cite[\S7]{Ozawa}` |
 | Ozawa Proposition 7.1 | e-print only | verified in e-print numbering | none |
 
-Local copies: `$SK2/lanes/sk-rev5-locators/bhv_ch1.pdf` and `arzh.pdf`. MSI work directory: `/scratch.global/sauer354/sk/locators/`.
+Local copies: `$SK2/lanes/sk-rev5-locators/bhv_ch1.pdf` and `arzh.pdf`. MSI work directory: `/scratch.global/ACCOUNT/sk/locators/`.

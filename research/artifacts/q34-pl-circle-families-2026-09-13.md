@@ -88,4 +88,4 @@ Lane `solve-q34-lodha-stein`. Continues `research/artifacts/q34-known-actors-cov
 
 **Sources.**
 - arXiv:2503.21882, arXiv:1309.7858, arXiv:1710.06220, arXiv:1806.00108, arXiv:2006.02401, arXiv:2012.05000, arXiv:2605.20564.
-- All fetched as e-prints into `/scratch.global/sauer354/q34-lodha-stein/` on MSI.
+- All fetched as e-prints into `/scratch.global/ACCOUNT/q34-lodha-stein/` on MSI.

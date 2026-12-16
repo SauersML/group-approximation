@@ -241,7 +241,7 @@ Read from `lit-groups/khanh-clean.txt` on MSI (the extracted text of arXiv:2609.
 
 ## 7. MSI results
 
-Detached job `/scratch.global/sauer354/charp-chain-review/why2.sh` on acn112. It cloned `--shared` at GitHub main
+Detached job `/scratch.global/ACCOUNT/charp-chain-review/why2.sh` on acn112. It cloned `--shared` at GitHub main
 `2c463ed44`, which contains 2b19d1c07, d34e26446 and this artifact's first landing. Python 3.12.
 
 A first job ran at a stale MSI checkout (`ad9aaff10`, without `tools/cairn.py`) and produced nothing. I discarded it.

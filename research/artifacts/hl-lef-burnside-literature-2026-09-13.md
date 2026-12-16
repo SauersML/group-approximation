@@ -1,7 +1,7 @@
 # LEF Burnside groups and limits of finite simple groups: literature pins
 
 Lane hl-lef-burnside, 2026-09-13. The TeX sources below were fetched from arXiv on MSI into
-`/scratch.global/sauer354/hl-lef-burnside/src/` and read there. Line numbers refer to those files.
+`/scratch.global/ACCOUNT/hl-lef-burnside/src/` and read there. Line numbers refer to those files.
 
 ## Bradford, "Quantifying local embeddings into finite groups" (arXiv:2104.07111)
 

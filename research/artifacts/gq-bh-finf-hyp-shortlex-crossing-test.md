@@ -4,7 +4,7 @@
 
 - One direct run on acn112 through the msi wrapper, as the coordinator approved: `taskset -c 30,31 nice -n 19 timeout 900`.
   It took 13 s, with `rc=0`.
-- Output is in `/projects/standard/hsiehph/sauer354/bh-finf-hyp/` (`xrun.out`, `xresults.jsonl`).
+- Output is in `/projects/standard/hsiehph/ACCOUNT/bh-finf-hyp/` (`xrun.out`, `xresults.jsonl`).
 - The code is the three files below. Nothing ran locally.
 
 ## What it measures

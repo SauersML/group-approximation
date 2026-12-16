@@ -1,6 +1,6 @@
 # sk-free-5: Brown's Question 3, weakly dense QD and Popa subalgebras of II_1 factors (2026-09-13, part 1)
 
-Lane sk-free-5 (wave 10, free lane, operator algebras). Sources were read from arXiv e-print sources on MSI (`/scratch.global/sauer354/sk/sk-strong-7/br/src`, `/scratch.global/sauer354/sk/sk-free-5/bdx/x`) unless stated otherwise.
+Lane sk-free-5 (wave 10, free lane, operator algebras). Sources were read from arXiv e-print sources on MSI (`/scratch.global/ACCOUNT/sk/sk-strong-7/br/src`, `/scratch.global/ACCOUNT/sk/sk-free-5/bdx/x`) unless stated otherwise.
 
 ## 0. Verdict
 - **T1, ESTABLISHED (unreviewed).** Every II_1 factor with separable predual contains a weakly dense unital C*-subalgebra isomorphic to the full group C*-algebra `C*(F_∞)`. It is residually finite-dimensional, hence quasidiagonal, and has the local lifting property.

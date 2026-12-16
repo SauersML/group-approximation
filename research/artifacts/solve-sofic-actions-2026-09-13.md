@@ -18,7 +18,7 @@ transfer and rigidity results landed as nodes.
   > If R is sofic and A ⊆ X is any (non-null) subset, then R|_A is sofic.
 * **Popa**, *Cocycle and orbit equivalence superrigidity for malleable actions of
   w-rigid groups*, arXiv:math/0512646. The TeX source was fetched on MSI
-  (`/scratch.global/sauer354/solve-sofic-actions/popa/p`). Abstract, verbatim:
+  (`/scratch.global/ACCOUNT/solve-sofic-actions/popa/p`). Abstract, verbatim:
   > We prove that if a countable discrete group $\Gamma$ is {\it w-rigid}, i.e. it
   > contains an infinite normal subgroup $H$ with the relative property (T) (e.g.
   > $\Gamma= SL(2,\Bbb Z) \ltimes \Bbb Z^2$, or $\Gamma = H \times H'$ with $H$ an

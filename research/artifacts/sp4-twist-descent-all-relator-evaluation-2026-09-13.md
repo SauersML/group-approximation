@@ -17,7 +17,7 @@ Numerics only. This completes Section 3 of
 # Run
 
 MSI job `721130` (`nh-evalall`, COMPLETED, 00:04:50), work directory
-`/projects/standard/hsiehph/sauer354/nhnum`, script `eval_descent_all.py`.
+`/projects/standard/hsiehph/ACCOUNT/nhnum`, script `eval_descent_all.py`.
 - **md5s:** `eval_descent_all.py` c5b8cc3eaa3a5924c9236a6d5912d261; `pres6.json`
   3b6b79835437ee157005e7fa65cd3671; `seed_theta_d10.json` da7d9eb2d9ada1eefad991df4ab90e30.
 - **Product convention.** The evaluator requires the exact `d = 10` metaplectic seed to give

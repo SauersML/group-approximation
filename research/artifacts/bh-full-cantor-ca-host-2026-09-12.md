@@ -108,7 +108,7 @@ Two directions not attempted here:
 ## 5. Verification record
 
 - **Property (T) import.** Ershov--Jaikin-Zapirain, arXiv:0809.4095v2, fetched to
-  MSI (`/scratch.global/sauer354/fcah/ejz.pdf`). The quoted theorem is in the
+  MSI (`/scratch.global/ACCOUNT/fcah/ejz.pdf`). The quoted theorem is in the
   citation node.
 - **Imported, not re-read.** Suslin's `SL_n(Z[t]) = EL_n(Z[t])`; Matui's finite
   presentation theorem, used only as a description of the host family; Scott,

@@ -61,7 +61,7 @@ unbounded prime torsion is already known was **not checked**.
 ## Machine check (MSI, python3/3.10.9_anaconda2023.03_libmamba, numpy + sympy)
 
 The script `gamma_check.py` below has md5 `d023da5a0e5b7bcf19ab3ea79545bd00`
-both locally and on MSI. It was run in `/scratch.global/sauer354/bhfprf`. It
+both locally and on MSI. It was run in `/scratch.global/ACCOUNT/bhfprf`. It
 checks three things:
 
 1. **Support of `g_p`.** For primes `5 <= p <= 31`, `g_p = [c_(p+1), c_(p-1)]`

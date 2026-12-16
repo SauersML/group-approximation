@@ -58,7 +58,7 @@ satisfy all 11 CCKW relators, which calibrates the commutator convention. Exact 
 | `X_1`, `c,b` identity, `a ↦` element 1 of `X_1` | 2401 | 1029 | 345 | 1716 | `1,1,1,1,7,7` |
 
 Run: `orbit_survival.py` (`ABELIAN_EXIT=0`) and `retraction_survival.py` on MSI, in
-`/scratch.global/sauer354/hl-ghb7-central-survival/`. The retraction run hit its 3600 s timeout
+`/scratch.global/ACCOUNT/hl-ghb7-central-survival/`. The retraction run hit its 3600 s timeout
 (`RETRACTION_EXIT=143`) after the first retraction onto `X_1`. The remaining retractions onto `X_1`,
 `X_2` and `X_0` were not computed.
 

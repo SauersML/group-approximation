@@ -24,7 +24,7 @@ Target: `fp-rf-apapa-groups-satisfy-boone-higman` (OPEN). It feeds the root
 ## Sources read
 
 - **Cornulier, arXiv:math/0509090,** TeX lines 147--157 on MSI
-  (`/scratch.global/sauer354/bh-isolated/math_0509090.tex`), verbatim in
+  (`/scratch.global/ACCOUNT/bh-isolated/math_0509090.tex`), verbatim in
   `bh-type-a-lamp-wreath-closure-proof`.
 - **Kharlampovich--Myasnikov--Sapir, Bull. Math. Sci. 7 (2017) 309--352,** PDF text
   (lane scratch `bhwp/kms-bms.txt`):

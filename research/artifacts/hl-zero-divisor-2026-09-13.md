@@ -14,7 +14,7 @@ support-three theory artifact `research/artifacts/zds-three-support-theory-2026-
 | `f2-support-three-zero-divisor-lifts-without-balanced-odd-cycle` | an F_2 support-three zero divisor whose Kaplansky graph has no balanced odd cycle gives a zero divisor `1 + s x + t y` with the same supports over every algebraically closed field of characteristic `!= 2` |
 
 Bavard duality was pinned from Calegari's *scl* (the PDF fetched on MSI into
-`/scratch.global/sauer354/hl-zero-divisor/`, text extracted with ghostscript):
+`/scratch.global/ACCOUNT/hl-zero-divisor/`, text extracted with ghostscript):
 Theorem 2.70 and Definition 2.15.
 
 ## 2. Reformulations used (F_2, `alpha = 1 + x + y`, `beta = 1_B`, `|B| = n`)
