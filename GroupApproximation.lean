@@ -6202,6 +6202,11 @@ import GroupApproximation.PerfectOrGuessing.Guess
 import GroupApproximation.PerfectOrGuessing.Main
 import GroupApproximation.PerfectOrGuessing.Quality
 import GroupApproximation.PerfectOrGuessing.Separate
+import GroupApproximation.Tiles.Answer
+import GroupApproximation.Tiles.PingPong
+import GroupApproximation.Tiles.Roots
+import GroupApproximation.Tiles.Statement
+import GroupApproximation.Tiles.Window
 import GroupApproximation.TuckerDrob.Columns
 import GroupApproximation.TuckerDrob.FiniteEntropy
 import GroupApproximation.TuckerDrob.Grid
