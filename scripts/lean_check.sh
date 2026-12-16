@@ -5,7 +5,8 @@
 # axioms are printed. The files are laid over this checkout of main, built with the
 # settings of main, and taken away again. Nothing is written to the repository: the
 # logs go to $OUT/LANE.txt, and $STATE lists the folders that have been built as they
-# are, so each state is built once. Small lanes come first.
+# are, so each state is built once. The lanes named in $FIRST come first, in
+# that order, then the small ones.
 # Warnings are errors, as on main. If a lane fails, its unfinished files are built once
 # more with warnings allowed, only to show what lies behind them; the exit code, the
 # axioms and everything that a landing needs come from the first, strict build.
@@ -15,13 +16,16 @@ mkdir -p "$OUT" "$(dirname "$STATE")"; touch "$STATE"
 clock() { printf '%(%s)T' -1; }
 
 todo() { # LANE TREE of every folder that has not been built in this state
-  local d lane tree
+  local d lane tree rank i
   for d in incoming/*/; do
     lane=${d#incoming/}; lane=${lane%/}
     [[ $lane =~ ^[a-z0-9-]+$ && -f incoming/$lane/check.txt ]] || continue
     tree=$(git rev-parse "HEAD:incoming/$lane") || continue
-    grep -qxF "$lane $tree" "$STATE" || echo "$(find "incoming/$lane" -name '*.lean' | wc -l) $lane $tree"
-  done | sort -n | cut -d' ' -f2-
+    grep -qxF "$lane $tree" "$STATE" && continue
+    rank=99 i=0
+    for d in ${FIRST:-}; do i=$((i + 1)); [[ $d == "$lane" ]] && rank=$i; done
+    echo "$rank $(find "incoming/$lane" -name '*.lean' | wc -l) $lane $tree"
+  done | sort -k1,1n -k2,2n | cut -d' ' -f3-
 }
 
 if [[ ${1:-} == look ]]; then

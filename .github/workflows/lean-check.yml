@@ -5,6 +5,12 @@ name: Lean check of incoming files
 
 on:
   workflow_dispatch:
+    inputs:
+      first:
+        description: Lanes to build first, separated by blanks
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: read
@@ -72,6 +78,7 @@ jobs:
         env:
           OUT: ${{ runner.temp }}/lean-check-logs
           STATE: ${{ runner.temp }}/lean-check-state/state
+          FIRST: ${{ inputs.first }}
         run: |
           cp scripts/lean_check.sh "$RUNNER_TEMP/lean_check.sh"
           bash "$RUNNER_TEMP/lean_check.sh" build
