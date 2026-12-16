@@ -10,7 +10,9 @@ distinct_from:
   amenability-of-finite-presentations-is-pi1-hard: that is the open amenable analogue of Pi^0_1-hardness; the gadgets here do not transfer to it, because amalgams over Z are not amenable (see the calibration below).
 ---
 
-**The proof is written but not reviewed.**  Derivation: `sofic-fp-hard-for-every-finite-difference-level-proof`.
+**Complete proof, reviewed by an AI agent of this project; no human expert and no proof assistant has checked it.**
+Derivation: `sofic-fp-hard-for-every-finite-difference-level-proof`.  Review: `research-reviews/sofic-fp-hard-for-every-finite-difference-level-proof.md`.  The citation for property (M) in
+Section 2 of the proof needs other words, which the review gives; the proof is not affected.
 
 **Theorem.**  Uniformly in `n >= 1`, every `n`-c.e. set (level `D_n` of the Ershov difference hierarchy)
 many-one reduces to `NONSOFIC_fp`.  The same holds for every omega-c.e. set with a computable change bound.
