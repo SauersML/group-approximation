@@ -5336,6 +5336,13 @@ import GroupApproximation.Computability.OracleTruthTable
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.CylinderTables
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.KazhdanQuotientExpanders
 import GroupApproximation.Analysis.TwistedGroupVonNeumann
+import GroupApproximation.Contracting.Answer
+import GroupApproximation.Contracting.Average
+import GroupApproximation.Contracting.Calm
+import GroupApproximation.Contracting.Places
+import GroupApproximation.Contracting.Sections
+import GroupApproximation.Contracting.Statement
+import GroupApproximation.Contracting.Tree
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.SturmianLanguageCriterion
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.SturmianSubshiftSetting
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.LEFSoficHyperlinear
