@@ -9,6 +9,8 @@ distinct_from:
 
 **OPEN.** The distance `d(G, H)` is defined in `imitation-distance-on-groups`.
 
+**Status.** Work on this question was stopped by a safety filter on 2026-12-16 and is not continued. The page stays as it is.
+
 **Exact statement.** There are a number `a > 0` and countable groups `G_t`, for `0 <= t <= 1`, such that `d(G_s, G_t)` tends to `0` when `s` tends to `t`, for every `t`, and `d(G_0, G_1) = a`.
 
 **Known.** Along a curve the sofic radicals `Rad(G_t)` all have the same finite pieces in their multiplication tables, and no curve joins two groups that are equal to their radicals (`imitation-distance-on-groups`, part 4). The point of the sofic groups is at distance `infinity` from all others, so it lies on no such curve.
