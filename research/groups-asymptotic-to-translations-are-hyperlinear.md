@@ -23,4 +23,4 @@ The condition holds with δ = 1 if every f ≠ 1 in G has no fixed points near i
 
 **Use.** `exponential-germ-groups-are-hyperlinear`.
 
-**Earlier work.** One web search on 2026-12-16 (excerpts only) and the index of this repository gave no earlier statement. The search is incomplete.
+**Earlier work.** We found no earlier statement on soficity or hyperlinearity of groups of germs of definable functions, or of C¹ germs tangent to the identity. The search was made by pal-scout on 2026-12-16: four web searches, the papers that cite arXiv:2402.00549, arXiv:2206.09652 and arXiv:1909.01581, and the titles of the newest arXiv papers on groups of germs. MathSciNet and Google Scholar were not searched.

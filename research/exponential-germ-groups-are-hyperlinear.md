@@ -24,4 +24,4 @@ distinct_from:
 
 **Known before.** As an ordered group 𝓖 is studied by Bagayoko ([arXiv:2402.00549v3](https://arxiv.org/abs/2402.00549v3)), who also uses the levels.
 
-**Earlier work.** A few web searches on 2026-12-16 (excerpts only) gave no earlier statement. The search is incomplete.
+**Earlier work.** We found no earlier statement on soficity or hyperlinearity of groups of germs of definable functions, or of C¹ germs tangent to the identity. The search was made by pal-scout on 2026-12-16: four web searches, the papers that cite arXiv:2402.00549, arXiv:2206.09652 and arXiv:1909.01581, and the titles of the newest arXiv papers on groups of germs. MathSciNet and Google Scholar were not searched.
