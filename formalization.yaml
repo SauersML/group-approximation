@@ -3,15 +3,17 @@ version: "v0.4"
 
 project:
   name: >-
-    Higman-type groups on five or more generators are sofic: the cyclic amalgams of BS(1,m) for
-    m >= 2 and k >= 5
+    Higman-type groups on five or more generators are sofic: a partial answer (k >= 5, m >= 2) to
+    an open point of Kassabov, Kuperberg and Riley; the case k = 4 stays open
   description: >-
     For k >= 5 and m >= 2 the group with generators a_1, ..., a_k and relations
     a_i^(-1) a_(i+1) a_i = a_(i+1)^m, with i modulo k, is sofic, and so is its extension by the
     rotation a_i -> a_(i+1). For m = 2 these are Higman's groups with k generators. Kassabov,
-    Kuperberg and Riley (2019) write that they do not know whether these groups are sofic for
-    k >= 4. The theorem answers this for k >= 5; the case k = 4, which contains Higman's own
-    group, stays open.
+    Kuperberg and Riley (2019) write, in a remark, that they do not know whether these groups are
+    sofic for k >= 4. The theorem is a partial answer: it settles k >= 5. The case k = 4, which
+    contains Higman's own group, stays open. No group is known to be non-sofic, and Higman's group
+    is a candidate because it has no nontrivial finite quotients; for m = 2 the groups with k >= 5
+    have none either.
     The proof writes down finite sets with permutations on which the relations hold at almost
     every point and every nontrivial word moves almost every point. Odometers on a circle of
     digits model BS(1,m); they are stacked along common generators; an extra coordinate with
@@ -45,10 +47,11 @@ sources:
       December 2026). An earlier proof in the same repository, file
       research/higman-groups-on-five-or-more-generators-are-sofic.md (commit b3530ec1b), covers all
       nonzero exponents by a theorem on amalgams; the cut of the cycle at a_1 and a_3 and a wreath
-      product with a_3 as its lamps are taken from it. On 15 December 2026 the arXiv abstracts that
-      contain both "Higman" and "sofic", the papers citing the source below according to
-      Semantic Scholar, and the web were searched, and no earlier proof was found. A search can miss work, and this is not a
-      certification of priority.
+      product with a_3 as its lamps are taken from it. On 15 December 2026 we searched arXiv
+      abstracts (Higman groups; sofic groups with amalgams, HNN extensions, Baumslag-Solitar or
+      one-relator groups), the papers citing the source below according to Semantic Scholar and
+      OpenAlex, and the web, and found no earlier proof. A search can miss work, and this is not a
+      certification of priority. README.md lists the nearest results.
 
   - title: Soficity and variations on Higman's group
     authors: [Martin Kassabov, Vivian Kuperberg, Tim Riley]
@@ -122,7 +125,8 @@ alignment:
       module: HigmanSofic.Challenge
       status: proved
       note: >-
-        Answers the printed sentence for every k >= 5 and m >= 2. It says nothing about k = 4.
+        Partial answer: the printed sentence is about k >= 4, and the theorem settles k >= 5 for
+        every m >= 2. The case k = 4 stays open.
 
 acknowledgements: >-
   Built on Lean 4 and Mathlib. The groups for m = 2 are Graham Higman's; the question and the general

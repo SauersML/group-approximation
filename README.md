@@ -1,4 +1,4 @@
-# Higman-type groups on five or more generators are sofic
+# Higman-type groups on five or more generators are sofic (partial answer; four stays open)
 
 For `k ≥ 5` and `m ≥ 2` this package proves in Lean that the group
 
@@ -9,18 +9,38 @@ groups with `k` generators. A group is *sofic* if every finite part of its multi
 imitated, up to a small proportion of errors, by permutations of a finite set in which every nontrivial
 element moves almost all points.
 
-## The question
+## The open point, and what is answered
 
 M. Kassabov, V. Kuperberg and T. Riley, *Soficity and variations on Higman's group*, J. Comb.
 Algebra 3 (2019), no. 1, 41–70, arXiv:1712.07191v1, Section 6.3, page 21:
 
 > We do not know whether Hig_k(BS(1,m)) is sofic for k ≥ 4.
 
-The theorem answers this for all `k ≥ 5` and `m ≥ 2`. **The case `k = 4`, which contains Higman's own
-group, stays open.** The sentence is a remark in the paper, not a numbered problem.
+This package gives a **partial answer**: the groups are sofic for all `k ≥ 5` and `m ≥ 2`. **The case
+`k = 4`, which contains Higman's own group, stays open.** The sentence is a remark in the paper, not a
+numbered problem.
 
-Searches on 15 December 2026 (arXiv abstracts with both "Higman" and "sofic", the papers that cite the
-source according to Semantic Scholar, and the web) found no earlier proof. Searches can miss work, and no claim of priority is made.
+Why these groups: no group is known to be non-sofic, and the paper calls Higman's group (`k = 4`, `m = 2`) a
+candidate, because it contains a free group and has no nontrivial finite quotients. Higman's groups with
+`k ≥ 5` generators have no nontrivial finite quotients either (I. Soroko and N. Vaskou, arXiv:2604.27526v2,
+Section 1).
+
+## Earlier work
+
+On 15 December 2026 we searched arXiv (abstracts on Higman groups, and on sofic groups together with
+amalgams, HNN extensions, Baumslag–Solitar groups or one-relator groups), the papers that cite the source
+according to Semantic Scholar and OpenAlex, and the web. We found no earlier proof. Searches can miss work, and
+no claim of priority is made. The nearest results we found do not cover these groups in an evident way:
+
+* Amalgams, and more generally graphs of groups, are sofic if the vertex groups are sofic and the edge groups
+  are amenable (Elek–Szabó, Păunescu; Ciobanu–Holt–Rees, arXiv:1212.2739, Theorem 1.2). The groups here split
+  along a free group of rank two, which is not amenable.
+* Groups with a reducible presentation without proper powers are sofic (J. Son, arXiv:2610.02213v3). By a
+  theorem of Howie such groups are locally indicable. The cyclic groups here are not: they are nontrivial and
+  finitely generated, and their abelianization is finite.
+* Doubles of a sofic group along a separable subgroup are sofic (Gao, Kunnawalkam Elayavalli and Mj,
+  arXiv:2408.11724), and so are certain one-relator groups (F. Berlai, arXiv:2502.05064). Neither paper
+  mentions Higman's groups.
 
 ## The statement
 

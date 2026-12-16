@@ -21,8 +21,19 @@ Section 6.3, page 21 of the arXiv PDF, verbatim:
 The introduction (page 4) says it too: "where soficity of Hig_k(G,φ) remains
 unknown for m ≥ 2".
 
-The theorem below answers this for every `k ≥ 5` and every `m ≥ 2`: the groups
-are sofic. It says nothing about `k = 4`, the length of Higman's own group.
+The theorem below is a partial answer to this open point, which the authors state
+as a remark and not as a numbered problem: for every `k ≥ 5` and every `m ≥ 2` the
+groups are sofic. The case `k = 4`, the length of Higman's own group, stays open.
+
+## Why these groups
+
+No group is known to be non-sofic. The source calls Higman's group (`k = 4`,
+`m = 2`) a candidate, because it contains a free group and has no nontrivial
+finite quotients. Higman's groups with `k ≥ 5` generators (`m = 2`) have no
+nontrivial finite quotients either (I. Soroko and N. Vaskou, arXiv:2604.27526v2,
+Section 1). The source splits the groups with `k ≥ 4` as amalgams over a free
+group of rank two. That subgroup is not amenable, so the theorem that amalgams of
+sofic groups over amenable subgroups are sofic does not apply to this splitting.
 
 ## Vocabulary
 
