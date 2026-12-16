@@ -65,10 +65,11 @@ no priority is claimed for the answers. We know no text that says so.
   Such a group acts on finite sets only trivially. So the only solution is the tuple of identities, and item 3
   above applies, with the generators as test words. By Theorem 1.14(2) of *Testability in group theory* the
   group is not stable.
-- *A finitely presented group.* A stable sofic group is residually finite (G. Arzhantseva and L. Paunescu,
-  arXiv:1410.2626, Theorem 4.3). So a finitely presented sofic group with very few finite quotients is enough.
-  The group `Gamma` above is one: it is an HNN extension of `BS(1, 2)` over infinite cyclic subgroups, and such
-  extensions are sofic. Thompson's group `V` is another, since it is sofic by arXiv:2610.25415 (October 2026).
+- *A finitely presented group.* Thompson's group `V` is finitely presented, infinite and simple, so it also acts
+  on finite sets only trivially, and item 3 applies in the same way. It is not permutation stable by
+  M. Chaudkhari, K. Juschenko and K. Muliarchyk, arXiv:2610.25415 (October 2026), Corollary 1.2.
+- *The group `Gamma` above.* A stable sofic group is residually finite (G. Arzhantseva and L. Paunescu,
+  arXiv:1410.2626, Theorem 7.2(ii)), and `Gamma` is not. So `Gamma` is not stable once it is known to be sofic.
 
 What this page adds is an elementary proof with explicit pairs `(A_r, B_r)`. A complete Lean proof is on the
 branch `palomar/unstable-rigid` of this repository.
