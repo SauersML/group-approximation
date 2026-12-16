@@ -79,7 +79,9 @@ symmetric as Hall's universal group for finite groups.
 
 1. **Nonpositive curvature.** Do all CAT(0) groups have a common host? By the list principle this asks whether they all occur
    in one decidable list. The problem behind it is stated in full on the page
-   [The wall at exponent two](the-wall-at-exponent-two.md), as problem 1, with what we know.
+   [The wall at exponent two](the-wall-at-exponent-two.md), as problem 1, with what we know. A computable bound for the constant `K`
+   would give one algorithm that works if it is promised that the group is CAT(0). This is not yet a host: a promise is not a
+   list. For a list one needs a finite certificate for nonpositive curvature, which is the question at the end of that problem.
 2. **Easy word problem.** Is the class of all finitely generated groups with word problem solvable in polynomial time
    hostable? For NP the answer is no, by the table.
 3. **A small host.** Is Brin's group `2V`, or some `nV`, already a host for all hyperbolic groups? For `nV` this is close to
@@ -91,6 +93,21 @@ symmetric as Hall's universal group for finite groups.
 5. **The shape of the order.** Is there a minimal group among the infinite finitely presented simple groups? Are there
    infinitely many such that none embeds in another? For the second question, Kac--Moody groups over different finite fields
    are natural candidates.
+
+## The sister question: hosts that can be imitated
+
+Here the host has a solvable word problem. One can ask instead that the host has finite pictures, or an invariant mean, and that
+its relations can be listed by a program. For a class of groups that is closed under direct sums and subgroups the easy half of
+the list principle stays: some host in the class has listable relations if and only if a program can list groups of the class,
+with their relations, such that every group in question embeds in one of them. (Take the direct sum of the list.) With this
+principle some classes fail at once:
+
+- *LEF groups*, whose finite pieces occur in finite groups: no LEF group with listable relations contains all finitely presented
+  residually finite groups (`no-universal-lef-group-has-listable-rules`).
+- *Amenable groups*: a group with listable relations that contains all amenable groups with listable relations contains a free
+  group of rank 2 (`no-universal-amenable-group-has-listable-rules`).
+- *Sofic groups*, which finite permutations imitate: open, together with Higman's embedding theorem inside this class
+  (`sofic-higman-embedding-theorem`).
 
 ## Who can use it
 
