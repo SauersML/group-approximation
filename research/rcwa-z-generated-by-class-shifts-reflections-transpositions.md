@@ -33,6 +33,14 @@ The three series are defined there as follows.
 The manual's `FactorizationIntoCSCRCT` "may return `fail`, stop with an error message or
 run into an infinite loop". Residue classes are written `r(m)` with `0 ≤ r < m`.
 
+## Credit
+
+The conjecture is a sentence in the RCWA manual and has no number there. Everything beyond the
+identification of `CT(Z)` is the short argument in steps 1-3 and 5 below. For that identification
+see the section **Credit** of `ct-z-is-the-rcwa-group-fixing-the-nonnegative-integers`: it follows
+from published theorems of X. Li and H. Matui, and A. Henriksson's preprints of 7 December 2026
+prove its main step independently.
+
 ## Statement
 
 Every `g ∈ RCWA(Z)` factors as

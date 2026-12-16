@@ -2,15 +2,16 @@
 rg: 2
 id: ct-z-is-the-rcwa-group-fixing-the-nonnegative-integers
 kind: claim
-title: Kohl's class transposition group CT(Z) is exactly the group of residue-class-wise affine permutations of Z that fix the nonnegative integers setwise; this answers Kourovka Problem 17.59 positively
+title: Kohl's class transposition group CT(Z) is exactly the group of residue-class-wise affine permutations of Z that fix the nonnegative integers setwise, which is what Kourovka Problem 17.59 asks
 artifacts:
   - research/artifacts/gq-bh-bh-kourovka-problems.md
 ---
 
-**ESTABLISHED** (lane proof, not reviewed). It uses only
-`ct-p-z-is-a-one-vertex-k-graph-full-group` (whose cited inputs are listed there) plus
-elementary arithmetic. No priority is claimed. The Kourovka Notebook, 21st issue
-(2026), still lists 17.59 as unsolved.
+**ESTABLISHED.** The answer follows from published theorems of X. Li and H. Matui, and an
+independent preprint proves the main step; see **Credit**. The proof below uses
+`ct-p-z-is-a-one-vertex-k-graph-full-group`, whose cited inputs are listed there, plus elementary
+arithmetic. An elementary proof, checked in Lean, is in
+`piecewise-canonical-permutations-are-transposition-products`. No priority is claimed.
 
 ## Statement
 
@@ -21,6 +22,28 @@ restriction to each residue class mod `m` is affine, `n ↦ (a n + b)/c`. Let
     CT(Z) = RCWA^+(Z).
 
 Kourovka 17.59 (S. Kohl) asks exactly whether this holds.
+
+## Credit
+
+- **Published theorems give the answer.** X. Li, *Ample groupoids, topological full groups,
+  algebraic K-theory spectra and infinite loop spaces*, Forum Math. Pi 13 (2025),
+  doi 10.1017/fmp.2024.31, arXiv:2209.08087 (2022), Corollaries D and E, together with the homology
+  computed by Farsi, Kumjian, Pask and Sims, arXiv:1808.07807, shows that the topological full
+  group of the one-vertex k-graph in question is perfect. H. Matui, *Topological full groups of
+  one-sided shifts of finite type*, J. reine angew. Math. 705 (2015), 35-84, arXiv:1210.5800,
+  Theorem 4.16, shows that its commutator subgroup is simple. Steps 1-5 of
+  `ct-p-z-is-a-one-vertex-k-graph-full-group` deduce that this group is `CT_P(Z)`; a referee agent
+  compared those steps with the sources on 2026-09-18. The passage from there to `CT(Z)` is the
+  elementary argument below. We found no text that draws this conclusion from these theorems.
+- **Independent proof of the main step.** A. Henriksson, two preprints of 7 December 2026: Zenodo,
+  doi 10.5281/zenodo.24911186, Proposition 2.2 ("Thus CT(Z) consists exactly of the restrictions to
+  Z of tables"), and doi 10.5281/zenodo.24911235, Remark 4.1(2). A *table* there is a piecewise
+  canonical permutation here. The proof there is elementary.
+- **Not read.** G. Xue, J. Yang, R. Yao, *Generation and finiteness properties of class
+  transposition groups on the integers*, doi 10.13140/RG.2.2.25764.72328, registered on
+  9 December 2026. We found no open copy.
+- The Kourovka Notebook, arXiv:1401.0300v52 (14 December 2026), prints Problem 17.59 without an
+  answer.
 
 ## Proof
 
