@@ -93,16 +93,16 @@ theorem isLift_components {G : J → Set Z} (hZ : WeaklyContractible (univ : Set
     rw [Lift.colour_eq] at h2
     rw [Lift.carrier_eq hx]
     exact h1 h2
-  contractible σ hσ := by
+  contractible τ hτ := by
     classical
-    rcases σ.eq_empty_or_nonempty with hσ0 | hσ0
-    · have h1 : (⋂ b ∈ σ, Lift.carrier b) = (univ : Set Z) := by
-        rw [hσ0]
+    rcases τ.eq_empty_or_nonempty with hτ0 | hτ0
+    · have h1 : (⋂ b ∈ τ, Lift.carrier b) = (univ : Set Z) := by
+        rw [hτ0]
         exact eq_univ_of_forall fun z => mem_iInter₂.2 fun b hb => absurd hb (Finset.notMem_empty b)
       rw [h1]
       exact hZ
-    -- two lifts in `σ` meet
-    have hmeet : ∀ a ∈ σ, ∀ b ∈ σ, (Lift.carrier a ∩ Lift.carrier b).Nonempty := by
+    -- two lifts in `τ` meet
+    have hmeet : ∀ a ∈ τ, ∀ b ∈ τ, (Lift.carrier a ∩ Lift.carrier b).Nonempty := by
       intro a ha b hb
       by_cases hab : a = b
       · obtain ⟨z, hz, h⟩ := a.2
@@ -110,11 +110,11 @@ theorem isLift_components {G : J → Set Z} (hZ : WeaklyContractible (univ : Set
         refine ⟨z, ?_⟩
         rw [← hab, inter_self, h1]
         exact mem_pathComponentIn_self hz
-      · exact (hσ a ha b hb hab).2
-    obtain ⟨s, hs⟩ : ∃ s : Finset J, s = σ.image Lift.index := ⟨_, rfl⟩
+      · exact (hτ a ha b hb hab).2
+    obtain ⟨s, hs⟩ : ∃ s : Finset J, s = τ.image Lift.index := ⟨_, rfl⟩
     have hsne : s.Nonempty := by
       rw [hs]
-      exact hσ0.image _
+      exact hτ0.image _
     obtain ⟨i, hi, hit⟩ := htop s hsne fun j hj k hk => by
       rw [hs] at hj hk
       obtain ⟨a, ha, rfl⟩ := Finset.mem_image.1 hj
@@ -132,7 +132,7 @@ theorem isLift_components {G : J → Set Z} (hZ : WeaklyContractible (univ : Set
       rw [h1, hbi]
       rw [hbi] at hz'
       exact hit t ht hi0 z hz'
-    have h1 : (⋂ b ∈ σ, Lift.carrier b) = b₀.carrier ∩ ⋂ j ∈ s, G j := by
+    have h1 : (⋂ b ∈ τ, Lift.carrier b) = b₀.carrier ∩ ⋂ j ∈ s, G j := by
       ext z
       constructor
       · intro hz

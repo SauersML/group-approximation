@@ -319,14 +319,14 @@ theorem exists_extension_of_homotopyGroup {X : Type*} [TopologicalSpace X] {k : 
         (smul_right_injective (Option (Fin k) → ℝ) ht h2) with h6 | ⟨h6, h7⟩
       · rw [hinj s s' h6]
       · exact (Hb t s (hbd s h6)).trans (Hb t s' (hbd s' h7)).symm
-  obtain ⟨σ, hσ'⟩ := hΦs.hasRightInverse
-  have hσ : ∀ v, Φ (σ v) = v := hσ'
-  have hg : Continuous fun v => H (σ v) := by
+  obtain ⟨τ, hτ'⟩ := hΦs.hasRightInverse
+  have hτ : ∀ v, Φ (τ v) = v := hτ'
+  have hg : Continuous fun v => H (τ v) := by
     refine hΦq.continuous_iff.2 ?_
-    have h2 : (fun v => H (σ v)) ∘ Φ = H := funext fun q => hfib _ _ (hσ (Φ q))
+    have h2 : (fun v => H (τ v)) ∘ Φ = H := funext fun q => hfib _ _ (hτ (Φ q))
     rw [h2]
     exact H.continuous
-  refine ⟨fun v => if hv : v ∈ closedBall (0 : Option (Fin k) → ℝ) 1 then H (σ ⟨v, hv⟩)
+  refine ⟨fun v => if hv : v ∈ closedBall (0 : Option (Fin k) → ℝ) 1 then H (τ ⟨v, hv⟩)
     else f v, ?_, fun v hv => ?_⟩
   · rw [continuousOn_iff_continuous_restrict]
     refine hg.congr fun v => ?_
@@ -338,7 +338,7 @@ theorem exists_extension_of_homotopyGroup {X : Type*} [TopologicalSpace X] {k : 
       show (1 - (0 : ℝ)) • wrap (e s) = v
       rw [hs, hzv, sub_zero, one_smul]
     refine (dif_pos (sphere_subset_closedBall hv)).trans ?_
-    rw [← h2, hfib _ _ (hσ (Φ (0, s))), H0 s, hs, hzv]
+    rw [← h2, hfib _ _ (hτ (Φ (0, s))), H0 s, hs, hzv]
 
 /-- Renaming the coordinates does not change the maximum norm. -/
 theorem norm_comp_equiv {ι κ : Type*} [Fintype ι] [Fintype κ] (ε : ι ≃ κ) (z : ι → ℝ) :

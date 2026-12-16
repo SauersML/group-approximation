@@ -1,4 +1,4 @@
-# aspherical-i, 2026-12-16 17:23: Davis' reflection theorem, and the quotient of an acyclic space by an acyclic group is acyclic
+# aspherical-i, 2026-12-16 17:37: Davis' reflection theorem: the letters that are notation, and three errors in Reflection
 GroupApproximation.Aspherical.WeakContractible GroupApproximation.Aspherical.WeaklyContractible.iUnion GroupApproximation.Aspherical.WeaklyContractible.union GroupApproximation.Aspherical.WeaklyContractible.of_homotopy GroupApproximation.Aspherical.WeaklyContractible.image GroupApproximation.Aspherical.WeaklyContractible.of_compact
 GroupApproximation.Aspherical.Chambers GroupApproximation.Aspherical.exists_chamberSystem GroupApproximation.Aspherical.ChamberSystem.Orbit.exists_descent GroupApproximation.Aspherical.ChamberSystem.exists_orbit_sign GroupApproximation.Aspherical.ChamberSystem.exists_sign
 GroupApproximation.Aspherical.Reflection GroupApproximation.Aspherical.subsingleton_homotopyGroup_reflected GroupApproximation.Aspherical.pathConnectedSpace_reflected GroupApproximation.Aspherical.Cover.isCoveringMap_proj GroupApproximation.Aspherical.Cover.weaklyContractible_univ
@@ -7,4 +7,3 @@ GroupApproximation.Aspherical.Lifts GroupApproximation.Aspherical.isLift_compone
 GroupApproximation.Aspherical.SphereExtension GroupApproximation.Aspherical.weaklyContractible_of_homotopyGroup GroupApproximation.Aspherical.weaklyContractible_of_homotopyGroup_subtype
 GroupApproximation.Aspherical.Davis GroupApproximation.Aspherical.locallyJoined_of_corners GroupApproximation.Aspherical.davis_aspherical GroupApproximation.Aspherical.davis_manifold
 GroupApproximation.Aspherical.SingularChains GroupApproximation.Aspherical.isZero_homology_iff GroupApproximation.Aspherical.exists_bdry_of_total_eq_zero
-GroupApproximation.Aspherical.Bridge GroupApproximation.Aspherical.ker_acyclic GroupApproximation.Aspherical.isZero_homology_quotient

@@ -13,8 +13,8 @@ along the mirror; in general it is the closed manifold that M. Davis (1983) gets
 reflections, for the group of signs.  It retracts to `W`.
 
 Let `p : Z → W` be a surjective covering map.  Suppose that `p ⁻¹' F j` is the disjoint union of sets
-`E b`, the *lifts* of `F j`, each open in the union, and that `⋂ b ∈ σ, E b` is weakly contractible for
-every finite set `σ` of lifts that meet in pairs; for the empty set this says that `Z` is weakly
+`E b`, the *lifts* of `F j`, each open in the union, and that `⋂ b ∈ τ, E b` is weakly contractible for
+every finite set `τ` of lifts that meet in pairs; for the empty set this says that `Z` is weakly
 contractible.  Then all homotopy groups of the reflected space in degrees at least two vanish
 (`subsingleton_homotopyGroup_reflected`).
 
@@ -55,11 +55,11 @@ theorem eq_of_neg_one_lt {a z : ℝ} (ha : a = 1 ∨ a = -1) (hz : |z| = 1) (h :
 
 /-! ## Two general remarks on products -/
 
-theorem continuous_of_forall_right {X I Y : Type*} [TopologicalSpace X] [TopologicalSpace I]
-    [DiscreteTopology I] [TopologicalSpace Y] {f : X × I → Y}
+theorem continuous_of_forall_right {X K Y : Type*} [TopologicalSpace X] [TopologicalSpace K]
+    [DiscreteTopology K] [TopologicalSpace Y] {f : X × K → Y}
     (h : ∀ i, Continuous fun x => f (x, i)) : Continuous f := by
   refine continuous_def.2 fun s hs => ?_
-  have h1 : f ⁻¹' s = ⋃ i, ((fun x => f (x, i)) ⁻¹' s) ×ˢ ({i} : Set I) := by
+  have h1 : f ⁻¹' s = ⋃ i, ((fun x => f (x, i)) ⁻¹' s) ×ˢ ({i} : Set K) := by
     ext ⟨x, i⟩
     constructor
     · exact fun hx => mem_iUnion.2 ⟨i, hx, rfl⟩
@@ -71,8 +71,8 @@ theorem continuous_of_forall_right {X I Y : Type*} [TopologicalSpace X] [Topolog
   rw [h1]
   exact isOpen_iUnion fun i => (hs.preimage (h i)).prod (isOpen_discrete _)
 
-theorem isOpenMap_of_forall_right {X I Y : Type*} [TopologicalSpace X] [TopologicalSpace I]
-    [TopologicalSpace Y] {f : X × I → Y} (h : ∀ i, IsOpenMap fun x => f (x, i)) : IsOpenMap f := by
+theorem isOpenMap_of_forall_right {X K Y : Type*} [TopologicalSpace X] [TopologicalSpace K]
+    [TopologicalSpace Y] {f : X × K → Y} (h : ∀ i, IsOpenMap fun x => f (x, i)) : IsOpenMap f := by
   intro O hO
   have h1 : f '' O = ⋃ i, (fun x => f (x, i)) '' {x | (x, i) ∈ O} := by
     ext y
@@ -131,8 +131,8 @@ structure IsLift [TopologicalSpace Z] (r : B → J) (E : B → Set Z) : Prop whe
   /-- each lift is open in the union of all lifts of its mirror -/
   nhds : ∀ b, ∀ x ∈ E b, ∀ᶠ x' in 𝓝 x, x' ∈ colour r E (r b) → x' ∈ E b
   /-- lifts that meet in pairs have a weakly contractible intersection -/
-  contractible : ∀ σ : Finset B, (∀ a ∈ σ, ∀ b ∈ σ, a ≠ b → Meet E a b) →
-    WeaklyContractible (⋂ b ∈ σ, E b)
+  contractible : ∀ τ : Finset B, (∀ a ∈ τ, ∀ b ∈ τ, a ≠ b → Meet E a b) →
+    WeaklyContractible (⋂ b ∈ τ, E b)
 
 /-- the lifts in whose open collar the point `m` lies -/
 def letters (r : B → J) (E : B → Set Z) (m : Z × (J → ℝ)) : Set B :=
@@ -277,19 +277,22 @@ theorem isOpenMap_mk [TopologicalSpace Z] [Finite J] (h : IsLift r E) : IsOpenMa
   obtain ⟨⟨c, x₀⟩, hO₀, h1⟩ := hm₀
   obtain ⟨h2, h3⟩ := mk_eq_iff.1 h1
   have h2' : x₀.1 = m₀.1 := h2
-  have h4 : IsOpen (Subtype.val '' (Sigma.mk c ⁻¹' O) : Set (Reflected (colour r E))) :=
-    (isOpen_half S c).isOpenMap_subtype_val _ (isOpen_sigma_iff.1 hO c)
+  obtain ⟨P, hP, hPO⟩ : ∃ P : Set (half S c), IsOpen P ∧
+      ∀ x, x ∈ P ↔ (⟨c, x⟩ : Σ c : C, half S c) ∈ O :=
+    ⟨_, isOpen_sigma_iff.1 hO c, fun _ => Iff.rfl⟩
+  have h4 : IsOpen ((Subtype.val : half S c → Reflected (colour r E)) '' P) :=
+    (isOpen_half S c).isOpenMap_subtype_val P hP
   have h5 : IsOpen {m : Reflected (colour r E) | letters r E x₀.1.1 ⊆ letters r E m.1} :=
     h.isOpen_letters x₀.1.1
   have h6 : (Subtype.val : half S c' → Reflected (colour r E)) ⁻¹'
-      (Subtype.val '' (Sigma.mk c ⁻¹' O) ∩
+      ((Subtype.val : half S c → Reflected (colour r E)) '' P ∩
         {m : Reflected (colour r E) | letters r E x₀.1.1 ⊆ letters r E m.1}) ∈ 𝓝 m₀ := by
-    refine ((h4.inter h5).preimage continuous_subtype_val).mem_nhds ⟨⟨x₀, hO₀, h2'⟩, ?_⟩
+    refine ((h4.inter h5).preimage continuous_subtype_val).mem_nhds ⟨⟨x₀, (hPO x₀).2 hO₀, h2'⟩, ?_⟩
     show letters r E x₀.1.1 ⊆ letters r E m₀.1.1
     rw [h2']
   filter_upwards [h6] with m hm
   obtain ⟨⟨x, hx, hxm⟩, hm'⟩ := hm
-  refine ⟨⟨c, x⟩, hx, mk_eq_iff.2 ⟨hxm, h3.mono ?_⟩⟩
+  refine ⟨⟨c, x⟩, (hPO x).1 hx, mk_eq_iff.2 ⟨hxm, h3.mono ?_⟩⟩
   show letters r E x₀.1.1 ⊆ letters r E x.1.1
   rw [hxm]
   exact hm'
@@ -339,8 +342,8 @@ theorem isCoveringMap_proj [TopologicalSpace Z] [Finite J] (h : IsLift r E) :
       ∀ j, s₀ j = 1 ∨ s₀ j = -1 := by
     refine ⟨fun j => if |m₀.1.2 j| = 1 then m₀.1.2 j else 1, fun j hj => if_pos hj, fun j => ?_⟩
     by_cases hj : |m₀.1.2 j| = 1
-    · rw [if_pos hj]
-      exact (abs_eq zero_le_one).1 hj
+    · exact ((abs_eq zero_le_one).1 hj).imp (fun e => (if_pos hj).trans e)
+        fun e => (if_pos hj).trans e
     · exact Or.inl (if_neg hj)
   -- the neighbourhood
   obtain ⟨V, hV⟩ : ∃ V : Set (Reflected (colour r E)), V = (⋂ j, {m : Reflected (colour r E) |
@@ -438,18 +441,19 @@ theorem isCoveringMap_proj [TopologicalSpace Z] [Finite J] (h : IsLift r E) :
     have heq : mk S ⟨d, m, hhalf m hmV d hd'⟩ = mk S ⟨c, m, hm⟩ := mk_eq_iff.2 ⟨rfl, hd.symm⟩
     exact ⟨(⟨m, hmV⟩, ⟨d, hd'⟩), Subtype.ext heq⟩
   have hΨ : IsHomeomorph Ψ := ⟨hcont, hopen, hinj, hsurj⟩
-  refine IsEvenlyCovered.to_isEvenlyCovered_preimage (I := {c : C // S.sign c = s₀})
-    ⟨inferInstance, V, hm₀, hVo, hVo.preimage (continuous_proj S), (hΨ.homeomorph Ψ).symm,
-      fun u => ?_⟩
-  have h1 : Ψ ((hΨ.homeomorph Ψ).symm u) = u := (hΨ.homeomorph Ψ).apply_symm_apply u
-  exact congrArg (fun w : proj S ⁻¹' V => proj S w.1) h1
+  have hev : IsEvenlyCovered (proj S) m₀ {c : C // S.sign c = s₀} := by
+    refine ⟨inferInstance, V, hm₀, hVo, hVo.preimage (continuous_proj S),
+      (hΨ.homeomorph Ψ).symm, fun u => ?_⟩
+    have h1 : Ψ ((hΨ.homeomorph Ψ).symm u) = u := (hΨ.homeomorph Ψ).apply_symm_apply u
+    exact congrArg (fun w : proj S ⁻¹' V => proj S w.1) h1
+  exact hev.to_isEvenlyCovered_preimage
 
 /-! ### The covering space is weakly contractible -/
 
-theorem weaklyContractible_model [TopologicalSpace Z] (h : IsLift r E) (c : C) (σ : Finset B)
-    (hσ : ∀ a ∈ σ, ∀ b ∈ σ, a ≠ b → Meet E a b) :
+theorem weaklyContractible_model [TopologicalSpace Z] (h : IsLift r E) (c : C) (τ : Finset B)
+    (hτ : ∀ a ∈ τ, ∀ b ∈ τ, a ≠ b → Meet E a b) :
     WeaklyContractible {p : Z × (J → ℝ) | p ∈ Reflected (colour r E) ∧
-      (∀ j, -1 < S.sign c j * p.2 j) ∧ ∀ b ∈ σ, b ∈ letters r E p} := by
+      (∀ j, -1 < S.sign c j * p.2 j) ∧ ∀ b ∈ τ, b ∈ letters r E p} := by
   classical
   have hs : ∀ j, S.sign c j * S.sign c j = 1 := by
     intro j
@@ -457,26 +461,26 @@ theorem weaklyContractible_model [TopologicalSpace Z] (h : IsLift r E) (c : C) (
   have hs' : ∀ j, |S.sign c j| = 1 := by
     intro j
     rcases S.sign_eq c j with h1 | h1 <;> rw [h1] <;> norm_num
-  obtain ⟨y, y0, y1⟩ : ∃ y : J → ℝ, (∀ b ∈ σ, y (r b) = 0) ∧
-      ∀ j, (¬ ∃ b ∈ σ, r b = j) → y j = S.sign c j :=
-    ⟨fun j => if ∃ b ∈ σ, r b = j then 0 else S.sign c j, fun b hb => if_pos ⟨b, hb, rfl⟩,
+  obtain ⟨y, y0, y1⟩ : ∃ y : J → ℝ, (∀ b ∈ τ, y (r b) = 0) ∧
+      ∀ j, (¬ ∃ b ∈ τ, r b = j) → y j = S.sign c j :=
+    ⟨fun j => if ∃ b ∈ τ, r b = j then 0 else S.sign c j, fun b hb => if_pos ⟨b, hb, rfl⟩,
       fun j hj => if_neg hj⟩
   have y2 : ∀ j, 0 ≤ S.sign c j * y j := by
     intro j
-    by_cases hj : ∃ b ∈ σ, r b = j
+    by_cases hj : ∃ b ∈ τ, r b = j
     · obtain ⟨b, hb, hbj⟩ := hj
       rw [← hbj, y0 b hb, mul_zero]
     · rw [y1 j hj, hs j]
       exact zero_le_one
   have y3 : ∀ j, |y j| ≤ 1 := by
     intro j
-    by_cases hj : ∃ b ∈ σ, r b = j
+    by_cases hj : ∃ b ∈ τ, r b = j
     · obtain ⟨b, hb, hbj⟩ := hj
       rw [← hbj, y0 b hb, abs_zero]
       exact zero_le_one
     · rw [y1 j hj]
       exact (hs' j).le
-  refine (h.contractible σ hσ).of_homotopy (fun p => p.1) (fun x => (x, y))
+  refine (h.contractible τ hτ).of_homotopy (fun p => p.1) (fun x => (x, y))
     continuous_fst.continuousOn (fun p hp => mem_iInter₂.2 fun b hb => (hp.2.2 b hb).1)
     (continuous_id.prodMk continuous_const).continuousOn ?_
     (fun q => (q.2.1, fun j => (1 - q.1) * q.2.2 j + q.1 * y j)) (Continuous.continuousOn ?_) ?_
@@ -484,7 +488,7 @@ theorem weaklyContractible_model [TopologicalSpace Z] (h : IsLift r E) (c : C) (
   · intro x hx
     have hx' := mem_iInter₂.1 hx
     refine ⟨fun j => ?_, fun j => ?_, fun b hb => ⟨hx' b hb, ?_⟩⟩
-    · by_cases hj : ∃ b ∈ σ, r b = j
+    · by_cases hj : ∃ b ∈ τ, r b = j
       · obtain ⟨b, hb, hbj⟩ := hj
         exact Or.inl ⟨⟨b, hbj, hx' b hb⟩, y3 j⟩
       · right
@@ -549,35 +553,35 @@ theorem weaklyContractible_model [TopologicalSpace Z] (h : IsLift r E) (c : C) (
     ring
 
 variable (S) in
-/-- the points of the piece of `c` in the open collars of the lifts in `σ` -/
-def collar (c : C) (σ : Finset B) : Set (Cover S) :=
-  chart S c '' {m | ∀ b ∈ σ, b ∈ letters r E m.1.1}
+/-- the points of the piece of `c` in the open collars of the lifts in `τ` -/
+def collar (c : C) (τ : Finset B) : Set (Cover S) :=
+  chart S c '' {m | ∀ b ∈ τ, b ∈ letters r E m.1.1}
 
 theorem collar_empty (c : C) : collar S c ∅ = range (chart S c) := by
   have h1 : {m : half S c | ∀ b ∈ (∅ : Finset B), b ∈ letters r E m.1.1} = univ :=
     eq_univ_of_forall fun m b hb => absurd hb (Finset.notMem_empty b)
   rw [collar, h1, image_univ]
 
-theorem isOpen_collar [TopologicalSpace Z] [Finite J] (h : IsLift r E) (c : C) (σ : Finset B) :
-    IsOpen (collar S c σ) := by
+theorem isOpen_collar [TopologicalSpace Z] [Finite J] (h : IsLift r E) (c : C) (τ : Finset B) :
+    IsOpen (collar S c τ) := by
   refine (isOpenEmbedding_chart h c).isOpenMap _ ?_
-  have h1 : {m : half S c | ∀ b ∈ σ, b ∈ letters r E m.1.1} =
-      ⋂ b ∈ σ, {m : half S c | b ∈ letters r E m.1.1} := by
+  have h1 : {m : half S c | ∀ b ∈ τ, b ∈ letters r E m.1.1} =
+      ⋂ b ∈ τ, {m : half S c | b ∈ letters r E m.1.1} := by
     ext m
     exact ⟨fun hm => mem_iInter₂.2 hm, fun hm => mem_iInter₂.1 hm⟩
   rw [h1]
   exact isOpen_biInter_finset fun b _ => (h.isOpen_letter b).preimage continuous_subtype_val
 
 theorem weaklyContractible_collar [TopologicalSpace Z] [Finite J] (h : IsLift r E) (c : C)
-    (σ : Finset B)
-    (hσ : ∀ a ∈ σ, ∀ b ∈ σ, a ≠ b → Meet E a b) : WeaklyContractible (collar S c σ) := by
+    (τ : Finset B)
+    (hτ : ∀ a ∈ τ, ∀ b ∈ τ, a ≠ b → Meet E a b) : WeaklyContractible (collar S c τ) := by
   refine WeaklyContractible.image ?_ (isOpenEmbedding_chart h c).isInducing
   have he : IsInducing (fun m : half S c => m.1.1) :=
     IsInducing.subtypeVal.comp IsInducing.subtypeVal
   refine WeaklyContractible.of_image he ?_
-  have h1 : (fun m : half S c => m.1.1) '' {m | ∀ b ∈ σ, b ∈ letters r E m.1.1} =
+  have h1 : (fun m : half S c => m.1.1) '' {m | ∀ b ∈ τ, b ∈ letters r E m.1.1} =
       {p : Z × (J → ℝ) | p ∈ Reflected (colour r E) ∧ (∀ j, -1 < S.sign c j * p.2 j) ∧
-        ∀ b ∈ σ, b ∈ letters r E p} := by
+        ∀ b ∈ τ, b ∈ letters r E p} := by
     ext p
     constructor
     · rintro ⟨m, hm, rfl⟩
@@ -585,7 +589,7 @@ theorem weaklyContractible_collar [TopologicalSpace Z] [Finite J] (h : IsLift r 
     · rintro ⟨h1, h2, h3⟩
       exact ⟨⟨⟨p, h1⟩, h2⟩, h3, rfl⟩
   rw [h1]
-  exact weaklyContractible_model h c σ hσ
+  exact weaklyContractible_model h c τ hτ
 
 variable (S) in
 /-- the union of the pieces of finitely many elements -/

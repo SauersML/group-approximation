@@ -50,7 +50,7 @@ theorem δ_succAbove (p : Fin (k + 2)) (u : Simp k) (a : Fin (k + 1)) :
   rw [δ_apply]
   refine Finset.sum_eq_single a (fun b hb hba ↦ ?_) fun ha ↦ ?_
   · exact absurd (Fin.succAbove_right_injective (Finset.mem_filter.1 hb).2) hba
-  · exact absurd (Finset.mem_filter.2 ⟨Finset.mem_univ _, rfl⟩) ha
+  · exact (ha (Finset.mem_filter.2 ⟨Finset.mem_univ a, rfl⟩)).elim
 
 /-- Forget the coordinate `p` and share it out among the others. -/
 noncomputable def del (p : Fin (k + 2)) : C(Simp (k + 1), Simp k) where
@@ -401,42 +401,43 @@ theorem exists_extend (σ : C(Simp (k + 1), X)) (G : Fin (k + 2) → C(Simp k ×
     rw [spread_apply, h4, h2, sub_self, sub_self, mul_zero, zero_div, add_zero]
   have hc : Continuous fun p : Simp (k + 1) × ℝ ↦ size p.1 * (1 + height p) :=
     (continuous_size.comp continuous_fst).mul (continuous_const.add continuous_height)
-  obtain ⟨H, hH⟩ := exists_glue
-    (fun o : Option (Fin (k + 2)) ↦ o.elim {p : Simp (k + 1) × ℝ | size p.1 * (1 + height p) ≤ 1}
-      fun j ↦ {p | 1 ≤ size p.1 * (1 + height p)} ∩ {p | p.1 j = least p.1})
-    (fun o ↦ by
-      cases o with
-      | none => exact isClosed_le hc continuous_const
-      | some j => exact (isClosed_le continuous_const hc).inter
-          (isClosed_eq ((continuous_coord j).comp continuous_fst)
-            (continuous_least.comp continuous_fst)))
+  have mixed : ∀ (p : Simp (k + 1) × ℝ) (j : Fin (k + 2)), size p.1 * (1 + height p) ≤ 1 →
+      1 ≤ size p.1 * (1 + height p) → p.1 j = least p.1 →
+      σ (spread p) = G j (del j (spread p), scale p - 1) := by
+    intro p j h1 h2 h3
+    have h4 : scale p = 1 := max_eq_left h1
+    rw [h4, sub_self, h0, δ_del (key p j h2 h3)]
+  let A : Set (Simp (k + 1) × ℝ) := {p | size p.1 * (1 + height p) ≤ 1}
+  let B : Fin (k + 2) → Set (Simp (k + 1) × ℝ) := fun j ↦
+    {p | 1 ≤ size p.1 * (1 + height p) ∧ p.1 j = least p.1}
+  have hA : IsClosed A := isClosed_le hc continuous_const
+  have hB : ∀ j, IsClosed (B j) := fun j ↦ (isClosed_le continuous_const hc).inter
+    (isClosed_eq ((continuous_coord j).comp continuous_fst) (continuous_least.comp continuous_fst))
+  have gA : Continuous fun p : Simp (k + 1) × ℝ ↦ σ (spread p) :=
+    σ.continuous.comp spread.continuous
+  have gB : ∀ j, Continuous fun p : Simp (k + 1) × ℝ ↦ G j (del j (spread p), scale p - 1) :=
+    fun j ↦ (G j).continuous.comp (((del j).continuous.comp spread.continuous).prodMk
+      (continuous_scale.sub continuous_const))
+  -- The pieces are `A`, once for every `j`, and the `B j`.
+  obtain ⟨H, hH⟩ := exists_glue (fun o : Bool × Fin (k + 2) ↦ cond o.1 A (B o.2))
+    (by
+      rintro ⟨_ | _, j⟩
+      exacts [hB j, hA])
     (fun p ↦ by
       rcases le_total (size p.1 * (1 + height p)) 1 with h | h
-      · exact ⟨none, h⟩
+      · exact ⟨(true, 0), h⟩
       · obtain ⟨j, hj⟩ := exists_lowest fun i ↦ p.1 i
-        exact ⟨some j, h, hj⟩)
-    (fun o p ↦ o.elim (σ (spread p)) fun j ↦ G j (del j (spread p), scale p - 1))
-    (fun o ↦ by
-      cases o with
-      | none => exact σ.continuous.comp spread.continuous
-      | some j => exact (G j).continuous.comp (((del j).continuous.comp spread.continuous).prodMk
-          (continuous_scale.sub continuous_const)))
+        exact ⟨(false, j), h, hj⟩)
+    (fun o p ↦ cond o.1 (σ (spread p)) (G o.2 (del o.2 (spread p), scale p - 1)))
     (by
-      have mixed : ∀ (p : Simp (k + 1) × ℝ) (j : Fin (k + 2)), size p.1 * (1 + height p) ≤ 1 →
-          1 ≤ size p.1 * (1 + height p) → p.1 j = least p.1 →
-          σ (spread p) = G j (del j (spread p), scale p - 1) := by
-        intro p j h1 h2 h3
-        have h4 : scale p = 1 := max_eq_left h1
-        rw [h4, sub_self, h0, δ_del (key p j h2 h3)]
-      rintro (_ | i) (_ | j) p hi hj
-      · rfl
-      · obtain ⟨h1, h2⟩ : 1 ≤ size p.1 * (1 + height p) ∧ p.1 j = least p.1 := hj
-        exact mixed p j hi h1 h2
-      · obtain ⟨h1, h2⟩ : 1 ≤ size p.1 * (1 + height p) ∧ p.1 i = least p.1 := hi
-        exact (mixed p i hj h1 h2).symm
-      · obtain ⟨h1, h2⟩ : 1 ≤ size p.1 * (1 + height p) ∧ p.1 i = least p.1 := hi
-        obtain ⟨-, h3⟩ : 1 ≤ size p.1 * (1 + height p) ∧ p.1 j = least p.1 := hj
-        exact hG i j _ _ (key p i h1 h2) (key p j h1 h3))
+      rintro ⟨_ | _, j⟩
+      exacts [gB j, gA])
+    (by
+      rintro ⟨_ | _, i⟩ ⟨_ | _, j⟩ p hi hj
+      · exact hG i j _ _ (key p i hi.1 hi.2) (key p j hj.1 hj.2)
+      · exact (mixed p i hj hi.1 hi.2).symm
+      · exact mixed p j hi hj.1 hj.2
+      · rfl)
   refine ⟨H, fun z t ht ↦ ?_, fun j z t hz ht ↦ ?_⟩
   · have h1 : height (z, t) = 0 := max_eq_right ht
     have h2 : size z * (1 + height (z, t)) ≤ 1 := by
@@ -446,7 +447,7 @@ theorem exists_extend (σ : C(Simp (k + 1), X)) (G : Fin (k + 2) → C(Simp k ×
       linarith
     have h4 : factor (z, t) = 1 := by
       rw [factor, scale, max_eq_left h2, h1, add_zero, div_one]
-    refine (hH none (z, t) h2).trans ?_
+    refine (hH (true, 0) (z, t) h2).trans ?_
     exact congrArg σ (spread_of_factor h4)
   · have h1 : height (z, t) = t := max_eq_left ht
     have h2 : least z = 0 := lowest_eq_zero (fun _ ↦ stdSimplex.zero_le _ _) hz
@@ -458,7 +459,7 @@ theorem exists_extend (σ : C(Simp (k + 1), X)) (G : Fin (k + 2) → C(Simp k ×
       rw [scale, max_eq_right h4, h1, h3, one_mul]
     have h6 : factor (z, t) = 1 := by
       rw [factor, h5, h1, div_self (by linarith : (0 : ℝ) < 1 + t).ne']
-    refine (hH (some j) (z, t) ⟨h4, hz.trans h2.symm⟩).trans ?_
+    refine (hH (false, j) (z, t) ⟨h4, hz.trans h2.symm⟩).trans ?_
     change G j (del j (spread (z, t)), scale (z, t) - 1) = _
     rw [spread_of_factor h6, h5, add_sub_cancel_left]
 
