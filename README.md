@@ -34,7 +34,8 @@ it is printed. The papers were opened, except where it says otherwise.
 
 * **The question** is Lewis Bowen's, and so is the definition of measure naive entropy used here (Definition 7 of the
   article). Topological naive entropy (Definition 8) was introduced by P. Burton, as Bowen writes on page 40: *Naive entropy
-  of dynamical systems*, [arXiv:1503.06360](https://arxiv.org/abs/1503.06360), which studies both notions.
+  of dynamical systems*, Israel J. Math. 219 (2017), 637–659, [arXiv:1503.06360](https://arxiv.org/abs/1503.06360), which
+  studies both notions.
 * **The theorem it is modelled on** is T. Meyerovitch's: *Positive sofic entropy implies finite stabilizer*, Entropy 18
   (2016), [arXiv:1504.08137](https://arxiv.org/abs/1504.08137), Theorem 1.1. For amenable groups the fact was pointed out
   by B. Weiss, as Meyerovitch says there; the survey of Weiss was not opened.
@@ -47,6 +48,8 @@ it is printed. The papers were opened, except where it says otherwise.
 * **Step 4** uses a theorem of B. H. Neumann, *Groups covered by permutable subsets*, J. London Math. Soc. 29 (1954), Lemma 4.1
   (not opened; cited as in Mathlib, which contains the proof).
 * **Step 5** was found by the AI agents. The searches below found no earlier use of it for this purpose.
+* **The topological half.** The example used here is trivial. An earlier and stronger one follows from a theorem of C. Liu;
+  see "Earlier work".
 * **Lean.** The proof is written in Lean 4 and uses the library Mathlib, the work of many contributors.
 
 We claim no approval by anybody cited here.
@@ -58,9 +61,22 @@ arXiv papers with "naive entropy" in the abstract, at the text of arXiv:1603.026
 2410.12528 for "stabilizer", and made eight web searches. Another AI agent looked at the titles of the papers that cite
 arXiv:1504.08137 (9) and 1603.02621 (17), searched the text of 18 papers for "naive" and "stabilizer", and made four more
 web searches. On Zenodo no mathematical record has "naive entropy" in its title or description. The public list of
-results at nilradical.ai (109 results at 16:42 UTC) does not contain the question. No earlier answer was found. MathSciNet
-and zbMATH were not searched, and most of the citing papers were not opened. A search can miss work, and no claim of
+results at nilradical.ai (109 results at 16:42 UTC) does not contain the question. No earlier answer was found.
+
+A second search was made on 16 December 2026 by another AI agent, which read this section only after its own search. It
+covered zbMATH, the DataCite register (which carries the records of arXiv), the papers citing the article, arXiv:1503.06360,
+1504.08137 and 1603.02621, public lists of results, and the web. It found no earlier answer for measure naive entropy
+either. MathSciNet was not searched, and most of the citing papers were not opened. A search can miss work, and no claim of
 priority is made.
+
+**An earlier example for the topological half.** C. Liu, *Li–Yorke chaos along any infinite sequence: relative mixing, sofic
+and Rokhlin entropy versus naive entropy*, [arXiv:2607.20735v2](https://arxiv.org/abs/2607.20735v2) (24 September 2026),
+Theorem 1.4, constructs a subshift with positive topological naive entropy in which all points converge to one common fixed
+point along a sequence in the group. This says more than the trivial example of this package. It follows that the only
+invariant probability measure is the point mass at this fixed point: the integral of a continuous function does not change
+along the sequence, and it converges to the value at the fixed point. So the topological version fails even for a system that
+has no other invariant measure. This consequence is our remark. The paper does not state it and does not mention Bowen's
+question.
 
 **What was known and what is added.** T. Meyerovitch (*Positive sofic entropy implies finite stabilizer*, Entropy 18
 (2016), arXiv:1504.08137v3, Theorem 1.1) proved that an ergodic action of a countable sofic group with positive sofic
@@ -75,8 +91,10 @@ Other results near this one:
 
 * B. Weiss had pointed out the case of amenable groups in a remark, as Meyerovitch (page 1) and Bowen (page 58) say; the
   survey of Weiss was not opened. An earlier case for free groups is in B. Seward, arXiv:1205.5090.
-* A. Alpeev and B. Seward, arXiv:1705.09707, Corollary 1.12: if almost all stabilizers have at least `k` elements, the
-  sofic entropy is at most `1/k` times the Rokhlin entropy.
+* A. Alpeev and B. Seward, *Krieger's finite generator theorem for actions of countable groups III*, Ergodic Theory Dynam.
+  Systems 41 (2021), 2881–2917, arXiv:1705.09707, Corollary 1.12, for sofic groups: (i) if almost all stabilizers have at
+  least `k` elements, the sofic entropy is at most `1/k` times the Rokhlin entropy; (ii) if almost all stabilizers are
+  infinite, the sofic entropy is `0`. As they say, their results also give a new proof of Meyerovitch's theorem.
 * L. Bowen, *Zero entropy is generic*, arXiv:1603.02621, Lemma 9.3: the naive entropy is `0` if infinitely many elements
   of the group act trivially.
 
@@ -102,8 +120,9 @@ that file. The theorem `question_9` has two halves. The first is the result; the
 
 **The second half is a trivial example.** The shift of the integers on the sequences `ℤ → {false, true}` has positive
 topological naive entropy. The measure of one constant sequence is ergodic, and the whole group fixes this sequence. It
-shows only that the topological naive entropy of `X` says nothing about the points that `μ` sees. The answer stays no if
-`μ` has to be positive on every nonempty open set; that example is in Section 6 of the [page of the first
+shows only that the topological naive entropy of `X` says nothing about the points that `μ` sees. An earlier and stronger
+example follows from a theorem of C. Liu; see "Earlier work". The answer stays no if `μ` has to be positive on every
+nonempty open set; that example is in Section 6 of the [page of the first
 proof](https://github.com/SauersML/group-approximation/blob/main/research/positive-naive-entropy-forces-finite-stabilizers-proof.md)
 and is not formalized.
 
