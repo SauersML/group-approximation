@@ -12,7 +12,8 @@ One fresh reader, who had not seen the work before, checked the page and section
 - "Settled at time `t_0`" depends on the future; the argument in `(M_k)` and in section 4 is now written out with fixed configurations and partitions.
 - The summary after Theorem 2 now speaks of the probability of the event "all places are visited".
 - The former open question on two robots with coins and `Z^3` was already answered by Kondakova and Kanel-Belov (arXiv:1912.04701); it is replaced.
-- With paint one robot is enough, not two (section 5), and a common coin really breaks the proposition of section 3 (section 6). Both ideas are the reader's. The prover wrote these two sections and checked them; no further reader has seen them.
+- With paint one robot is enough, not two (section 5), and a common coin really breaks the proposition of section 3 (section 6). Both ideas are the reader's; the prover wrote these two sections.
+- *Second reader, sections 5 and 6 only.* Section 5: correct, with small additions to the wording and to the attributions. Section 6: the first version had a wrong rule for the robot `B` (it stayed with `A` after a meeting, and then the pair stays together for ever). With the rule that is now in the text the example is correct; the reader checked this also by a simulation. The prover worked in the repairs; the repaired text was not read again.
 - Attributions made more exact: three pebbles are a sketch in the paper of Gusev, Ivanov-Pogodaev and Kanel-Belov, and "fewer than three pebbles" is stated there without proof; grids with arbitrary names of directions by Brandt, Portmann and Uitto.
 
 **Computer checks (not part of the proof).** The step Move(`s,d,e`) was simulated with local rules in the Heisenberg group for `n ≤ 24`, `d, e ≤ 6` and five choices of `s`: 4320 runs, no failure. The reader simulated 600 random programs on `Z^2`, the Heisenberg group and a free group, no failure.
