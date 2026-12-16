@@ -19,6 +19,7 @@ root: true
 | 1-symmetric, with equality | `d >= 3` | [[op-hadwiger-one-symmetric]] |
 | 1-unconditional, with equality | `d = 3, 4` | [[op-hadwiger-unconditional-dims-3-4]] |
 | 1-unconditional with all extreme points in `{-1,0,1}^d`, bound only | `d <= 6`; all `d` for the flag ones and for binary matroids | [[op-hadwiger-zero-one-unconditional]], [[op-hadwiger-zero-one-largest-facet]] (proved here; no earlier result found for `d = 5, 6` in this generality) |
+| 1-unconditional with all extreme points in `{-1,0,1}^d`, containing a coordinate cube of dimension `d-2`, bound only | all | [[op-hadwiger-zero-one-codim-two]] (proved here; no earlier result found for `d >= 7`) |
 | smooth bodies (`I = d+1`) | all | Levi 1955 |
 | strictly convex with an irreducible reflection group (`I = d+1`) | all | Schramm, Mathematika 35 (1988) |
 | constant width | all | Schramm (`d >= 16`); for `d = 3`, `d = 4` and `5 <= d <= 15` see the references in Sun–Vritsiou, https://arxiv.org/abs/2407.11331, Introduction |
