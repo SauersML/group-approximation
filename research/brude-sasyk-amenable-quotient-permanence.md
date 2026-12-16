@@ -13,8 +13,8 @@ wreath products when the acting group is amenable*, Communications in Algebra
 50 (2022), no. 3, 949--961,
 doi:10.1080/00927872.2021.1976790, arXiv:2004.05735v4.
 
-Corollary 1.2 is exactly the target statement. Its proof is equivalent to
-Theorem 1.1 plus the Kaloujnine--Krasner embedding. Theorem 1.1 says that, for
+Corollary 1.2 is exactly the target statement. It follows from Theorem 1.1 by
+the Kaloujnine--Krasner embedding. Theorem 1.1 says that, for
 amenable `A`, the unrestricted wreath product
 
 ```text

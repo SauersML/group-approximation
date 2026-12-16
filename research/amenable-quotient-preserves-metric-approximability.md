@@ -28,8 +28,9 @@ hyperlinear,
 if `N` has the property, then `G` has the same property.
 
 The direction of the hypothesis is essential. An amenable normal subgroup
-with merely sofic quotient does not suffice: the established Kun--Thom
-nonsofic wreath products have abelian kernel and residually finite quotient.
+with merely sofic quotient does not suffice for soficity: the nonsofic wreath
+products of Kun and Thom (preprint, arXiv:2608.06222) have abelian kernel and
+residually finite quotient. That example is about soficity only.
 
 **ESTABLISHED 2026-08-31** by
 [[brude-sasyk-amenable-quotient-permanence]].
