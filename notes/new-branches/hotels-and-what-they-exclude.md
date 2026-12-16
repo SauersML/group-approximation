@@ -46,6 +46,32 @@ finite nor linear in general. Its commutator subgroup can be finitely generated,
 in one sentence: some point sees a positive share of the first `n` rooms, and in every such room one of two guests moves it in a
 new way, but on a line there is no space for so many places.
 
+## The shift never comes back
+
+One principle covers several lines of the table. **In a group with any Hausdorff topology in which multiplication and inverse are
+continuous, the element `t` of a hotel generates an infinite discrete subgroup.** If powers `t^k`, `k >= 1`, came close to 1,
+then `t^k a t^-k` would come close to `a`; but it commutes with `b`, so `a` would commute with `b`
+(`the-shift-of-a-hotel-generates-a-discrete-subgroup`). So there is no hotel in a compact group. `t` cannot be equicontinuous on a compact metric
+space on which `[A, A]` acts non-trivially, it cannot be rigid for an invariant probability measure if some element of `[A, A]` moves a set of positive measure, and it cannot
+have a basis of eigenvectors in a unitary representation in which `[A, A]` is not trivial.
+
+## Full groups: the action decides
+
+The theorem on measures leaves actions of groups of exponential growth. There both things happen, for free minimal
+actions of the same amenable group (`whether-full-groups-have-hotels-depends-on-the-action`).
+
+- *Without a hotel.* In an equicontinuous action, for example of `BS(1,2)` on its profinite completion, the powers of every element of
+  the topological full group come back to the identity. So there is no hotel.
+- *With a hotel.* `BS(1,m)`, `m >= 2`, acts on two-sided sequences of digits: `a` adds 1 at place 0 with carry, and `s` shifts. Permute the
+  blocks of digits at the places `0, ..., B-1`, and let `t = s^B`, with `m^B >= 3`. This action is not free, but it can be lifted to a free minimal one.
+- *Bigger groups keep hotels.* If a subgroup of a countable group has a minimal, topologically free action on a Cantor set with a
+  hotel, then the whole group has a free minimal action with one.
+
+For a single minimal homeomorphism of the Cantor set there is never a hotel, but Matui (arXiv:1111.3134) proved that the topological full group contains `Z/2 wr Z` if
+and only if the homeomorphism is not an odometer. So the odometers are again the case in which
+powers come back: if powers `f^k`, `k >= 1`, of a homeomorphism of the Cantor set tend to the identity, then every clopen set has
+finitely many translates, so `f` is equicontinuous.
+
 ## What a hotel does not exclude
 
 Amenability, the Haagerup property, soficity, LEF and MF. If a countable group `A` has one of them, so has `A wr Z`. So a hotel alone is harmless for imitation by finite matrices or permutations. Trouble needs more, for example
@@ -76,10 +102,9 @@ finitary permutations of a countable set, a cycle of `n + 1` blocks gives `n + 1
 
 ## Open questions
 
-1. Let an amenable group of exponential growth act minimally on the Cantor set. When does the topological full group have a
-   hotel? It can have one although the group has none: let `Z/6 wr Z` act on the two-sided sequences with entries in `Z/6`, the lamps by
-   adding to the entries and `Z` by the shift. Identify the set `Z/6` with `Sym(3)`, and let `Sym(3)` act on the entry at 0 by
-   left multiplication. This is a guest in the topological full group, and the shift moves its room.
+1. Which finitely generated amenable groups of exponential growth have *some* free minimal action on the Cantor set with a hotel in the
+   topological full group? We expect all elementary amenable ones. Groups that contain `BS(1,m)`, `m >= 2`, or `L wr Z`,
+   `L != 1`, have one. The proof does not cover polycyclic groups.
 2. A group with a hotel in which `t^k` can be written with `o(k)` letters has a distorted element. What does such a cheap hotel
    exclude that does not follow from the distortion or from the hotel alone?
 
