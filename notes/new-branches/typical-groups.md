@@ -1,84 +1,99 @@
-# What does the typical group do?
+# All or nothing: what a random quotient still remembers
 
-New branch, programme E. Written 2026-12-16. Status words: *proved here* means a written proof in this repository, reviewed by AI agents; *known* means a cited theorem.
+New branch, programme E. First written 2026-12-16, reordered twice the same day after criticism. *Proved here* means a written proof in this repository, reviewed by AI agents. *Known* means a cited theorem.
 
-## The picture
+## The theorem
 
-Finite models of a group can be permutations, or matrices up to a small error in one norm or another. Until recently no group was known that has no such models. In 2026 many were found, one at a time and by special constructions. So it looked as if they were rare.
+Let `G` be a torsion-free hyperbolic group, not cyclic, and let `P` be any class of groups at all: finite groups, matrix groups, amenable groups, free groups. Say that `G` is *residually `P`* if every nontrivial element of `G` survives in some homomorphism to a group in `P`. Then one of two things happens (`near-critical-random-quotients-have-no-shadow`):
 
-They are the rule. Pick a countable group in the sense of Baire: it cannot be imitated by permutations, nor by matrices in either norm, and not even one nontrivial quotient of it can. The groups that can be imitated are the exception, like the rational numbers among the reals.
+- `G` is residually `P`;
+- or the random quotients of `G`, at every density in an interval that ends at the critical density `1/2`, are infinite hyperbolic groups without a single nontrivial homomorphism to a group in `P`, with probability tending to `1`.
 
-There is also a finer picture, and it is the reason for this page. Take a torsion-free hyperbolic group and add random relations, more and more of them. At a critical density the group disappears. Its *shadow* is what finite models can see of it. If some of the group was hidden from the start, the shadow disappears earlier. In between is a range of densities where the group is infinite and nothing of it can be seen. So the shadow has its own phase transition, and one can ask where it is. For free groups, where nothing is hidden at the start, this is open.
+So if `P` misses one element of `G`, it misses everything in the typical quotient near the critical density. The class `P` can be chosen freely, and nothing about finite models is used.
 
-## The definition
+**How hard is it?** For an expert on random groups this is an exercise once the question is asked: a birthday argument, Ollivier's theorem on random quotients, and the theorem of Arzhantseva and Lysenok on growth. The same is true of the maximum law below. What may be new is the question, and that the answer holds for every class. The hard questions are at the end.
 
-Let `P` be a class of groups: finite groups, sofic groups, hyperlinear groups, linear groups, any class. The *`P`-shadow* of `G` is the quotient of `G` by all elements that every homomorphism to a group in `P` kills. (Programme B studies it for its own sake.)
+## The picture behind it
 
-Let `G` be a hyperbolic group with a finite generating set, and `Q` its quotient by `|V_l|^d` random elements of length `l-1`, `l` or `l+1`, where `V_l` is the set of all these elements. The **vanishing density** `d*_P(G)` is the density at which the shadow of `Q` becomes trivial. By a theorem of Ollivier `Q` itself becomes trivial at density `1/2`, so `0 <= d*_P(G) <= 1/2`.
-The more a class can see, the larger its vanishing density. (That there is one such density is not proved. In general one has to speak of a lower and an upper vanishing density. For free groups and relators of one odd length `l` the passage is sharp for each `l`, but its place is not known to converge.)
+Take a group `G` of exponential growth and add random relations, more and more of them. At a critical density the group collapses to nothing. Now watch a subgroup `C` of `G` at the same time. Its image in the random group is at first a proper part. At some density it becomes the whole group. The larger `C` is, the earlier this happens.
 
-What is known about it:
+If `C = N` is a normal subgroup, this is the moment when the quotient `G/N` dies under the same relations. A quotient dies no later than its group, and often strictly before. Then there is a range of densities where the random group is alive and its quotient is dead. Two cases to keep in mind:
 
-| base `G` | class `P` | vanishing density |
-|---|---|---|
-| free group | abelian or soluble groups; linear groups of bounded degree | `0` (Kozma and Lubotzky for the linear ones) |
-| free group | all groups; torsion-free groups; hyperbolic groups | `1/2` (Gromov, Ollivier) |
-| free group, relators of one odd length | finite, sofic, hyperlinear, MF groups | between `1/6` and `1/2`; open |
-| torsion-free non-elementary hyperbolic, not residually `P` | any `P` | at most `h(shadow)/(2h(G)) < 1/2`; proved here |
-| hyperbolic without shadow | the same `P` | `0` |
-| a nonsofic hyperbolic group, free product with a free group | sofic groups | strictly between `0` and `1/2`; proved here |
+- `N` is generated, as a normal subgroup, by one word. Then the lower threshold is the density at which this word normally generates the whole random group;
+- `N` is the part of `G` that finite models cannot see, so `G/N` is the *shadow* of `G`. Then between the thresholds there are infinite groups of which finite models see nothing.
 
-Here `h` is the exponential growth rate. So the vanishing density is at most half the growth of what can be seen, divided by the growth of what is there.
+## The formula
 
-## First theorems
+Let `h` be the exponential growth rate for a fixed finite generating set of `G`. Add `|V_l|^d` random elements of length `l-1`, `l` or `l+1` as relations, where `V_l` is the set of all such elements and `l → ∞`. Then the image of `C` is the whole random group as soon as
 
-**Birthday bound** (`birthday-bound-for-normal-generation`). Draw random elements of `G` from a ball or a sphere. Once many pairs of them are expected to look the same in the shadow, they kill the whole shadow. This is a statement about every finitely generated group and every normal subgroup, with an explicit error and a proof of half a page.
+```text
+d  >  min( 1/2, 1 - h(C)/h(G) ) ,
+```
 
-**All or nothing** (`near-critical-random-quotients-have-no-shadow`). Let `G` be torsion-free, hyperbolic and not cyclic, and `P` any class. Either `G` is residually `P`, or at all densities in some interval ending at `1/2` its random quotients are infinite hyperbolic groups without any nontrivial homomorphism to a group in `P`. The interval is explicit.
+with probability tending to `1`, whenever these growth rates are limits and `h(G) > 0`. This is a theorem for every finitely generated group of exponential growth and every subgroup (`birthday-bound-for-normal-generation`; half a page, with an explicit error). The reason is the birthday paradox for the cosets of `C`. For free groups `G`, up to small differences in how the relations
+are chosen, it contains the upper half of three known theorems: Gromov's (`C` trivial), Tsai's (`C` generated by some of the free generators), and Ollivier's (`C` normal). In these cases the lower half is true as well, for normal `C ≠ 1` when `G/C` is non-elementary hyperbolic with harmless torsion.
 
-**A real phase change** (`shadow-of-random-quotients-phase-change`). There is a hyperbolic group whose random quotients, at every density below `1/2`, are nonsofic with probability tending to `1`. At small density they have an infinite residually finite quotient. At larger density, still below `1/2`, they have no nontrivial sofic quotient.
+The **critical density** `c(G, C)` is the density at which the image of `C` becomes everything, if there is one such density. So `c(G, C) <= min( 1/2, 1 - h(C)/h(G) )`, and the question is when this is an equality.
 
-**Typical groups** (`typical-countable-group-has-no-shadow`, `typical-hyperbolic-limit-all-or-no-shadow`). The typical countable group is simple and has no shadow for any of these classes. The typical limit of hyperbolic groups has no nontrivial sofic quotient. For any class closed under subgroups, products and limits, either all limits of hyperbolic groups belong to it, or the typical one has no quotient in it.
+## More theorems
 
-**One-line explanations of older results.** A torsion-free hyperbolic group that is not residually finite gives one without finite quotients (Olshanskii; Kapovich and Wise): take a random quotient near density `1/2`. Random groups are trivial above density `1/2` (Gromov): the birthday bound with the trivial subgroup. No finite list of equations and
-inequations can show that a whole group is sofic: the typical group satisfying it is not.
+**Words** (`words-that-normally-generate-random-groups`). In ordinary random groups every word `w ≠ 1` normally generates the group above a density `c(w) < 1/2`. If `F/⟨⟨w⟩⟩` is torsion-free hyperbolic and not cyclic, it does not do so below. For a free generator there is a formula: with three generators `c = 0.0935`, with ten `0.3017`. This is Ollivier's theorem, read
+for a pair of groups.
 
-## What is known for ordinary random groups
+**The maximum law** (`critical-densities-obey-a-maximum-law`). In random groups the critical density of `N_1 ∩ N_2`, and also of the commutator `[N_1, N_2]`, is the larger of the two critical densities. The proof is three lines: random groups are perfect. So as soon as each single generator normally generates the random group, the Brunnian words do so together, although they are
+much rarer.
 
-`Q` is a quotient of a free group, at density `d` in Gromov's model, with relators of one length `l`. In the row marked (*) the relators have lengths `l-1`, `l` and `l+1`.
+**Same Cayley graph, different critical density** (same page). Rattaggi's group `Σ`, which has a simple subgroup of index 4, has the same Cayley graph as `F_6 × F_4`. Under the relations of a random group on ten generators `Σ` dies at every positive density, and `F_6 × F_4` at `0.1239`. So the critical density is not a matter of growth or of geometry. It measures how many
+quotients a group has to retreat to.
 
-| density | known | source |
+**Large subgroups impose their relations** (`large-centralizers-lower-the-critical-density`). For `w = a^4 b^-5` in three generators the critical density is `0.3574`, strictly below the value of the growth formula. Above density `0.3174` the subgroup generated by `a` and `b` is everything, so what it centralizes becomes central.
+
+**A phase change inside the nonsofic range** (`shadow-of-random-quotients-phase-change`). There is a hyperbolic group whose random quotients, at every density below `1/2`, are nonsofic with probability tending to `1`. At small density they still have an infinite residually finite quotient. Nearer to `1/2` they have no nontrivial sofic quotient.
+
+**One-line explanations of older results.** A torsion-free hyperbolic group that is not residually finite gives one without finite quotients (Olshanskii; Kapovich and Wise): take a random quotient near density `1/2`. Random groups are trivial above density `1/2`: take `C` trivial in the formula. Random groups with relators of odd length are perfect at every positive density: `[F,F]` has full growth,
+because `F/[F,F]` is amenable (Grigorchuk).
+
+## Ordinary random groups and finite models
+
+For a free group nothing is hidden at the start, and the theorems above do not say when its random quotients lose their shadow. This is the hardest question here. For relators of one odd length `l`, the passage is sharp for each `l`, at a density `d*(l)`, and all limit points lie between `1/6` and `1/2` (`random-group-shadow-threshold-is-sharp`).
+
+| density | known about the random group | source |
 |---|---|---|
 | `d < 1/6` | acts freely and cocompactly on a cube complex, so residually finite and sofic | Ollivier and Wise; Agol |
 | `d < 3/14` | acts without fixed point on a cube complex | Montee; `1/5` and `5/24` earlier, Ollivier and Wise; Mackay and Przytycki |
 | `d < 1/4` | the same, with a finite-dimensional cube complex; gives no finite quotient by itself | Ashcroft |
 | `1/6 <= d < 1/2` | infinite, hyperbolic, torsion-free; whether it has a finite quotient, or is sofic, is not known as far as we could find | Gromov; Ollivier |
 | any `0 < d < 1/2` | no nontrivial representation of any fixed degree (order at most 2 if `l` is even), so finite quotients must grow with `l` | Kozma and Lubotzky |
-| `d` close to `1/2` (*) | for every fixed radius: every nontrivial quotient is injective on the ball of that radius, so it has at least as many elements as the ball | proved here |
+| `d` close to `1/2`, lengths `l-1`, `l`, `l+1` | for every fixed radius: every nontrivial quotient is injective on the ball of that radius | proved here |
 | `d > 1/2` | trivial, or of order 2 | Gromov |
 
-In the triangular model random groups are free below density `1/3` (Żuk; Antoniuk, Łuczak and Świątkowski), so there the vanishing density is at least `1/3`.
+In the triangular model random groups are free below density `1/3` (Żuk; Antoniuk, Łuczak and Świątkowski), so there finite quotients survive at least up to `1/3`.
 
-**First provable steps.** (a) For each length the threshold is sharp, and it lies between `1/6` and `1/2` in the limit: `random-group-shadow-threshold-is-sharp`. (b) Raise `1/6`, for finite quotients, by any amount. (c) Show that a random group with a nontrivial hidden part, at some density `d_0 < 1/2`, loses its whole shadow at some density below `1/2`. For
-a fixed base this is the all-or-nothing theorem. Here the base changes with `l`, and what is needed is that the hidden part has exponentially many elements of length `2l` beyond the minimum `(2m-1)^l`.
+**First provable steps.** (a) Prove the formula for all torsion-free hyperbolic `G` and torsion-free hyperbolic quotients `G/N`. Ollivier's general theorem allows many ways to choose the relations, and one has to check its conditions for images of random elements of `G`. (b) Prove it for quasiconvex subgroups `C`, as Tsai did for free factors. (c) Raise `1/6`, for finite
+quotients, by any amount.
 
 ## Open problems
 
-1. **Where does the shadow of a random group vanish?** Find `d*` for free groups and finite, sofic or hyperlinear groups. Is it `1/2`, `1/3`, `1/6`? Does it converge? A value below `1/2` for hyperlinear groups gives a hyperbolic group that is not hyperlinear.
-2. **Is there a range in which random groups are not sofic but still have an infinite sofic quotient?** For some hyperbolic bases there is. For free groups nothing is known.
-3. **Is the birthday bound sharp?** Let `G` be torsion-free hyperbolic with hidden part `N ≠ 1`. Is the vanishing density equal to `1 - h(N)/h(G)`? For free products with a free group, as above, this is a form of problem 1 with relators of varying length.
-4. **Which alternative holds for matrices?** Either all limits of hyperbolic groups are hyperlinear, or the typical one has no hyperlinear quotient. The same for MF. One hyperbolic group that is not hyperlinear would settle it in favour of the second alternative.
-5. **Smaller worlds.** Is the typical left-orderable group sofic? One nonsofic left-orderable group would show that it is not.
+1. **What decides the critical density of a quotient `F/N`?** It is at most `1 - h(N)/h(F)`, but growth and geometry do not determine it, as `Σ` shows. The maximum law, large centralizers and a lack of quotients can make it smaller. Is there a formula in terms of the quotients of `F/N`? For which groups is the growth formula exact, beyond the hyperbolic ones above?
+2. **The order in which words die.** Which numbers are critical densities of words? Is there a smallest positive one for a given number of generators? In a random group at density `d`, what is the shortest word that does not normally generate it?
+3. **Where does the shadow of a random group vanish?** Find `d*` for free groups and finite, sofic or hyperlinear groups. Does it converge? Is it `1/2`? A value below `1/2` for hyperlinear groups gives a hyperbolic group that is not hyperlinear.
+4. **Is there a range in which random groups are not sofic but still have an infinite sofic quotient?** For some hyperbolic groups in place of the free group there is. For free groups nothing is known.
 
 ## Who outside group theory could use it
 
-- *Operator algebras.* The typical countable group has a von Neumann algebra outside the hyperfinite ultrapower. So this failure is the normal case.
-- *Random constraint problems.* A random system of relations in the dark range has solutions in an infinite group, but every approximate solution by permutations is close to the trivial one, with a constant that does not depend on the number of points (`sofically-trivial-iff-positive-permutation-cheeger`). This is a random problem with a gap between finite and infinite solutions, and the place where it opens can be bounded.
-- *Probability.* The birthday bound says when random elements kill a quotient, in terms of one number, the chance that two of them agree there. A version for random walks should follow in the same way; it is not written.
-- *Logic.* The theorems are zero--one laws with a named answer.
+- *Probability.* A family of phase transitions, one for each subgroup, with critical points given by growth rates and a simple reason for one half. No knowledge of finite models is needed.
+- *Random constraint problems.* Where there is a range in which the sofic shadow is dead and the group alive, a random system of relations has solutions in an infinite group, but every approximate solution by permutations is close to the trivial one, with a constant that does not depend on the number of points (`sofically-trivial-iff-positive-permutation-cheeger`).
+- *Operator algebras and logic.* See the last section.
+
+## The other meaning of "typical"
+
+One can also ask for the typical group in the sense of Baire. Then the answer is short, and mostly known. The typical countable group is simple and has only trivial homomorphisms to sofic, hyperlinear and MF groups (`typical-countable-group-has-no-shadow`); so its von Neumann algebra lies outside the hyperfinite ultrapower. The typical limit of hyperbolic
+groups has no nontrivial sofic quotient, and for hyperlinear or MF groups there is an all-or-nothing law (`typical-hyperbolic-limit-all-or-no-shadow`). For typical limits of torsion-free hyperbolic groups more is known: `reduced-norm-is-continuous-at-generic-groups` gives a tool, continuity of norms at almost every group, and shows that the typical one has a
+simple reduced C*-algebra with one trace and no projections except `0` and `1`.
 
 ## What is not new
 
-That typical enumerated groups are nonsofic once one nonsofic group exists: Glebsky; Goldbring, Kunnawalkam Elayavalli and Lodha (https://arxiv.org/abs/2006.14048). The zero--one law for limits of hyperbolic groups: Osin (https://arxiv.org/abs/2004.07479). Random quotients and critical densities: Gromov; Ollivier
-(https://arxiv.org/abs/math/0301187). Growth tightness: Arzhantseva and Lysenok. The nonsofic hyperbolic group: Sandhu and Thom (https://arxiv.org/abs/2610.24836), after OpenAI. Another random model, with random labels on a fixed kind of graph, gives nonsofic hyperbolic groups with high probability: Lee and Miasnikov
-(https://arxiv.org/abs/2612.02155). Gromov suggested that generic hyperbolic groups are not residually finite; see the survey of Caprace (https://arxiv.org/abs/1709.05949). The vanishing density, the all-or-nothing theorem and the phase change were not found in a search on 2026-12-16.
+Random quotients and critical densities: Gromov; Ollivier (https://arxiv.org/abs/math/0301187), who also remarks that the upper halves hold for any group, notes the effect of trivial generators, and gives a hyperbolic group with torsion whose random quotients die below the predicted density. Subgroups generated by some of the generators: Tsai (https://arxiv.org/abs/2111.08958). Growth tightness: Arzhantseva and Lysenok. Growth of
+subgroups and amenability: Grigorchuk; Coulon, Dal'Bo and Sambusetti (https://arxiv.org/abs/1709.07287). The nonsofic hyperbolic group: Sandhu and Thom (https://arxiv.org/abs/2610.24836), after OpenAI. The group `Σ`: Rattaggi (https://arxiv.org/abs/math/0411546), after Burger and Mozes. Another random model, with random labels on a fixed kind of graph, gives nonsofic hyperbolic groups with high probability: Lee and Miasnikov
+(https://arxiv.org/abs/2612.02155). Gromov suggested that generic hyperbolic groups are not residually finite; see the survey of Caprace (https://arxiv.org/abs/1709.05949). Typical enumerated groups are nonsofic once one nonsofic group exists: Glebsky; Goldbring, Kunnawalkam Elayavalli and Lodha (https://arxiv.org/abs/2006.14048). Typical limits of hyperbolic
+groups: Champetier; Osin's zero--one law (https://arxiv.org/abs/2004.07479). The common formula for all subgroups, the critical densities of words, the maximum law, the two groups with the same Cayley graph, the failure of the formula for `a^4 = b^5`, the all-or-nothing theorem and the phase change were not found in searches on 2026-12-16.
