@@ -16,6 +16,6 @@ distinct_from:
 
 **What it says about classes.** Let `Upsilon` have finite index in `SL(d,Z)`, `d >= 6`, let `A` be a finite abelian group and `alpha` a class in `H^2(Upsilon, A)`. If `alpha` does not vanish on any subgroup of finite index, then the central extension given by `alpha` is not sofic. By `finite-actions-with-vanishing-class-norm-make-extension-sofic` there is then `eps > 0` such that `alpha` has normalized Hamming norm at least `eps` on every finite `Upsilon`-set. The proof gives no value for `eps`.
 
-**What does not follow.** Nothing is said about `d = 3, 4, 5`, about infinite kernels, or about approximation by unitary matrices. The analogous statement for `Sp(2g,Z)`, `g >= 5`, is `finite-by-sp10z-lattice-sofic-iff-rf`.
+**What does not follow.** Nothing is said about `d = 3, 4, 5` or about approximation by unitary matrices. Infinite central kernels are treated in `central-extensions-sofic-iff-virtually-split`; other infinite kernels are not. The analogous statement for `Sp(2g,Z)`, `g >= 5`, is `finite-by-sp10z-lattice-sofic-iff-rf`.
 
 **Literature.** Two web searches on 2026-12-15 found no statement of this. The closest results are listed in `hill-extensions-over-sl6z-are-nonsofic`. This is not a priority claim.

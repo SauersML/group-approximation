@@ -15,6 +15,6 @@ distinct_from:
 
 **Examples.** For Deligne's extensions of `Sp(2g,Z)` by `Z/m`, `m >= 3`, this gives back Thom's result that they are not sofic. By Hill's theorem there are such groups with central kernel `Z/n` for every `n >= 2`, over finite-index subgroups: `hill-extensions-over-sp10z-are-nonsofic`.
 
-**What does not follow.** Nothing is said about `g = 2, 3, 4`, about infinite kernels, or about approximation by unitary matrices.
+**What does not follow.** Nothing is said about `g = 2, 3, 4` or about approximation by unitary matrices. Infinite central kernels are treated in `central-extensions-sofic-iff-virtually-split`; other infinite kernels are not.
 
 This is not a priority claim. Thom's preprint announces, without proof, stability for arithmetic subgroups of relative rank at least three.
