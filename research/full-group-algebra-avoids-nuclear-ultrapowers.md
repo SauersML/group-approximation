@@ -19,6 +19,9 @@ That `G` is finitely presented and residually finite is not part of the theorem.
 -  The property that `C*(G)` embeds unitally into `O_2^ω` sees more than finite models do. `G` is residually finite, so finite groups and matrices approximate it as a group, and still its full
   C*-algebra does not embed unitally into an ultrapower of any nuclear algebra. Such an embedding must keep the norm of every element of the group algebra, and this norm is a
   supremum over all unitary representations of `G`.
+- *Follows from an older result:* `C*(G)` is not MF, that is, it embeds into no quotient of a product `∏ M_{n_k}` of matrix algebras by the sequences that tend to zero in norm. So it is not quasidiagonal and not residually finite-dimensional either, although `G` is residually finite.
+  Proof: `C*(G)` contains an element `v` with `v*v = 1` and `vv* ≠ 1` (Sauers; Eckhardt; the paper cites both, its references 13 and 4). In a quotient as above this is impossible: for square matrices `v_k* v_k` and `v_k v_k*` have the same eigenvalues, so if one of them tends to 1 in norm, the other does too. If an embedding does not send 1 to 1, first cut down by projections that lift the image of 1.
+  The theorem above says more: `O_2^ω` contains such elements `v` as well, so this fact alone does not exclude an embedding into `O_2^ω`, as the paper points out.
 - `G` itself is MF, because it is residually finite. But known groups that are not MF are built from groups of this type; the paper cites that work (its references 4 and 13). So one group configuration obstructs two different kinds of
   approximation.
 - Consequences in the paper (Corollary 6.1): no nuclear or exact unital C*-algebra is existentially closed, and embeddability into `O_2^ω` is not preserved by crossed products with `Z`.
