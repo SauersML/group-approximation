@@ -231,3 +231,32 @@ The move list is the one printed in Shehper et al., arXiv:2408.15332v2,
     - **Dead end.** Proving that the short part of S_C stops growing, and bounding the cap
       needed to join a short state to AK(3) by any fixed tower of its length. Both would
       settle a case of AC.
+
+11. **Word maps into Lie groups, up to homotopy (op-twodim, 2026-12-16). Dead end.**
+    - *Idea.* Let `H` be a compact connected Lie group, for example SU(2). A balanced
+      presentation of the trivial group with relators `r_1, ..., r_n` gives a map
+      `r: H^n -> H^n` by evaluation. Use its homotopy class to separate presentations. (Maps
+      of this kind, with their degree, are used in OpenAI's counterexample to
+      Eilenberg--Ganea, see `fg-group-of-cd-two-and-gd-three-exists`.)
+    - *Why it is blind.*
+      - Evaluation gives a homomorphism from `F_n` to the group `[H^n, H]` of homotopy
+        classes. This group is nilpotent, by a theorem of G. W. Whitehead (*On mappings into
+        group-like spaces*, Comment. Math. Helv. 28 (1954), 320--328; read as quoted in
+        arXiv:2607.03484v1, Theorem 8.1: for path-connected group-like `G` the class of
+        `[X, G]` is at most `cat(X)`). So the homomorphism kills `gamma_c(F_n)` for large `c`.
+      - For every `c` the moves (AC1)--(AC3) bring `(r_1, ..., r_n)` to a tuple with
+        `r_i = x_i` modulo `gamma_c(F_n)`. For `c = 2`: the exponent matrix is in `GL_n(Z)`,
+        so row moves and signs reduce it to the identity. From `c` to `c + 1`: modulo
+        `gamma_(c+1)` the error `r_i x_i^(-1)` is a product of commutators `[y, x_j]` and their
+        inverses, with `y` in `gamma_(c-1)`, and `[y, x_j] = [y, r_j]` modulo `gamma_(c+1)`.
+        For `j = i` conjugate `r_i` by `y` or its inverse. For `j` different from `i` multiply
+        `r_i` by a conjugate of `r_j` and by `r_j^(-1)`, or the same in the other order.
+      - So after some moves `r` has the homotopy class of the identity map. Hence every
+        function of the homotopy class that is constant under the moves has the same value
+        on all balanced presentations of the trivial group. The same holds for every
+        invariant that only sees the relators in nilpotent quotients of `F_n`.
+    - *What could be left, not proved.* One move changes the distance of the values `r_i(h)`
+      from 1 at most by a factor of about 2. So the presence of labels `h` that are far from
+      1, with all `r_i(h)` very close to 1, may bound the number of moves from below. This
+      would not separate classes.
+    - Checked by hand by a second agent (`big-white`); no human expert has read it.
