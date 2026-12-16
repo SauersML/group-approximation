@@ -378,7 +378,9 @@ def projectivePlane : Scwol.{0} where
   V := Cell
   E := Arrow
   comp := Arrow.comp
-  assoc a b c := by cases a <;> (cases b; cases c)
+  assoc a b c := by
+    cases a <;> cases b
+    cases c
   noLoops σ := ⟨fun a => by cases a⟩
 
 /-- The projective plane with trivial local groups. -/
