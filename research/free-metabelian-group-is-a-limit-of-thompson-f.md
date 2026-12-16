@@ -27,4 +27,4 @@ All these pairs have the same commutator `[a, b]`.
 **Known before.** Free groups are limits of `F`: Brin for rank 2 (arXiv:0904.2626), Akhmedov, Stein and Taback for rank at least 3
 (arXiv:0908.1268). Searches on 2026-12-15 (web, and the texts of these two papers and of Ivanov and Zarzycki, arXiv:2509.20035v2) found no
 mention of a metabelian or amenable limit of `F`. The closest earlier result is Example 2.26 of Bartholdi and Erschler, *Ordering the space of finitely generated groups*, arXiv:1301.4669: the group `Z wr Z` has generating
-pairs that converge to `F_2/F_2''`, for the same reason, that the conjugates of the commutator get different supports. As `Z wr Z` embeds in `F`, it was already easy that `F_2/F_2''` is a limit of two-generator *subgroups* of `F`. New here is that the pairs generate `F`.
+pairs that converge to `F_2/F_2''`, for a similar reason: the conjugates of the commutator get different supports. As `Z wr Z` embeds in `F`, it was already easy that `F_2/F_2''` is a limit of two-generator *subgroups* of `F`. New here is that the pairs generate `F`.

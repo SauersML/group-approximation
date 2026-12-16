@@ -120,6 +120,6 @@ if `|b_x - b_y - m| <= 2`, that is, if `b_x - b_y` differs from `b_j - b_i` by a
 shifted by `b*`. So `H` contains `F[J]` with `J = [1/8, 11/8] + b*`. Since `a'` maps `b* + 1/8` to `b* + 9/8`, consecutive intervals `a'^m(J)`, `m` in `Z`, overlap; and since `a'` has no fixed point, they cover the line. As `H` contains `F[a'^m(J)] = a'^m F[J] a'^-m` for all `m`, it contains `F_c`. Finally `a'` and `g'`
 have the same translation lengths near `+-infinity` as `a` and `g`, namely `(1,1)` and `(0,1)`, which generate `F/F_c`. So `H = F`. QED
 
-**Check by computer.** One example of Step 3 in exact rational arithmetic, with `N = 6`, `N_1 = 14`, a map `g_0` that moves points both ways on `[N, N_1]`, and four markers: for all six pairs `i < j` the element `[D, D[m]]` equals `[mu_j, mu_i^-1]` shifted by `b_j`.
+**Check by computer.** One example of Step 3 in exact rational arithmetic, with maps in `F`, `N = 6`, `N_1 = 14`, a map `g_0` that moves points both ways on `[N, N_1]`, three markers in `J_1` and three in `J_2`: for all six pairs `i < j` with both markers in the same `J_s` the element `[D, D[m]]` equals `[mu_j, mu_i^-1]` shifted by `b_j`.
 
 **Remark.** `kappa_0` is explicit once `f` is, and (1) with `a' = a`, `g' = g` gives an explicit positive lower bound for the Cheeger constant of `F` itself.

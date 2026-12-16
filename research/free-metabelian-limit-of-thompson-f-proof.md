@@ -58,4 +58,4 @@ conjugates that occur in `w` have pairwise disjoint supports. So they commute, a
 `F` is torsion-free. Hence, for large `n`, `w(U_n,V_n) = 1` exactly when all `m_{i,j}` vanish, that is, when `w` lies in `F_2''`. QED
 
 **Check by computer** (by the author and, with separate code, by the referee; exact arithmetic). Here `K = [0,3]`. For `n = 2, ..., 5` every reduced word of length at most 4 with nonzero exponent sums moves the open interval `(0,3)` off itself; for `n = 0, 1` some do not.
-The constant in step (2) stays at 3 for `n = 1, ..., 6` and words of length at most 3.
+In the referee's code the constant in step (2) stays at 3 for `n = 1, ..., 6` and words of length at most 3.

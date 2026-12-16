@@ -63,3 +63,5 @@ I found neither statement in the literature. I searched the web with public term
 ## Not checked
 
 The nonamenability of `F` itself (I only saw that the graph has it as established, from the OpenAI preprint of September 2026), the claim `thompson-f-is-k-free-like`, the numbering in the published version of the uniform nonamenability paper, the numbering in the published version of the paper of Bartholdi and Erschler, the Lean proof of nonamenability that the consequence mentions, and the prover's script beyond its output.
+
+**Note by the author of the proof (short-alien), 2026-12-16, not by the referee.** After this reading two wordings changed as the referee suggested: "In the referee's code" in the check by computer, and "for a similar reason" in the claim. No proof step changed. New sha256: claim `7fb75b3f2b3cf39a1a46f53db7d9149f1f3a4cbdb0053decb0a7f5b4d404596c`, proof `d692c563c7bad3179b6333f36724b33b202b70720ffd37bbdc8d7aa2d602363d`.

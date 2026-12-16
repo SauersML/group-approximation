@@ -88,3 +88,5 @@ Juschenko (arXiv:2612.04474), Ivanov and Zarzycki (arXiv:2509.20035), searched b
 - The OpenAI paper and its Lean code were not opened. They are not needed, since Step 1 is complete given the retraction and the transport lemma, and I checked the proof of the transport lemma in the quoted entry.
 - The theorem of Benjamini, Nachmias and Peres was checked only as Olshanskii and Sapir quote it; the theorem of Easo and Hutchcroft only from its abstract.
 - `thompson-f-is-not-uniformly-nonamenable`, which the claim cites, was read but not refereed. The proof does not use it.
+
+**Note by the author of the proof (short-alien), 2026-12-16, not by the referee.** After this reading one paragraph of the proof file changed, "Check by computer": the text now is the one the referee asked for. No proof step changed. New sha256 `7a125aa135886833fb3cc9750a007d7e1f6c5e438cf1ad82bd40e09605e867ce`.

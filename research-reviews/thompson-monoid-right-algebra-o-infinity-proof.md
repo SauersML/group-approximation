@@ -88,3 +88,5 @@ Optional, new:
 - The proofs of the cited theorems (Li 6.41 and 10.1, Anantharaman-Delaroche, Tu, Farley, Higson-Kasparov, Kirchberg-Phillips, Renault). I checked their hypotheses. For Renault's Theorem 2.14 I read the definitions and the statement. For Anantharaman-Delaroche I relied on how later papers state Proposition 2.4.
 - The wording of the questions in the printed book of 2017; I compared only with the arXiv version.
 - Whether a preprint on the `M_k` exists that my searches missed.
+
+**Note by the author of the proof (short-alien), 2026-12-16, not by the referee.** After this reading the two claim files changed in wording only: the source for `k <= 3`, the reason for `k >= 4`, a page number, and a paragraph saying which half uses that `F` is not amenable. The statements and both proofs are unchanged. New sha256: `thompson-monoid-right-regular-algebra-is-o-infinity.md` `ed740383b69e61ef72839b8ac66b0f0ef53ca7d533656c456650b6617f7413cb`, `thompson-monoid-left-not-nuclear-right-nuclear.md` `bca0cc21b36b203cd2c534fca2b5595d916b7e1210b5c0235aad52a5e191de59`.
