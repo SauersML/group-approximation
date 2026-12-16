@@ -5,6 +5,8 @@ kind: route
 title: "Let each point carry a sign that some generators flip, some forget and some read; then the three relations of Malcev hold and the fourth fails at every point"
 target: malcev-monoid-is-strongly-sofic
 requires: []
+artifacts:
+  - GroupApproximation/Sofic/MalcevMonoid.lean
 ---
 Notation as in the claim. Products of maps are read from right to left: `(pq)z = p(qz)`.
 

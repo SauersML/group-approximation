@@ -6,6 +6,8 @@ title: "Malcev's cancellative monoid that lies in no group acts on finite sets s
 distinct_from:
   soficity-of-monoids-depends-on-nonunit-products: that compares two monoids with the same units, one sofic and one not; here one cancellative monoid outside groups satisfies the stronger condition with bounded fibres.
   sofic-units-do-not-make-a-monoid-sofic: that gives a monoid that is not sofic; this one is strongly sofic.
+artifacts:
+  - GroupApproximation/Sofic/MalcevMonoid.lean
 ---
 A monoid is a set with an associative multiplication and an identity. It is *cancellative* if `pq = pr` implies `q = r` and `qp = rp` implies `q = r`. Every monoid inside a group is cancellative. Malcev showed in 1937 that the converse is false. His example, with an identity added, is the monoid
 
@@ -68,6 +70,14 @@ to `N × F`. The three relations hold, so this is a homomorphism on `M`. It is i
 **Searched on 2026-12-16.** This graph and the titles of OpenAI's preprints; the papers that cite arXiv:2410.17688 (Semantic Scholar lists none); Zenodo by title; the web (three searches, excerpts only). This is not a priority claim.
 
 **Computer test.** A script went through all 30,903 normal words of length at most 5 and found their images different at both signs, with the group `Q` replaced by the free group. It also checked the relations and the size of the fibres in one finite model, and one-letter cancellation for words of length at most 3. The proof does not use this.
+
+## In Lean
+
+The answer to Question 1 is checked by Lean 4 with Mathlib: `GroupApproximation.exists_cancellative_stronglySofic_not_embeddable` in `GroupApproximation/Sofic/MalcevMonoid.lean` (commit 567c30d4f, 2026-12-16). It says that there is a monoid that is cancellative on both sides, is strongly sofic in the sense of Definition 3.1, and has no injective multiplicative map into any group. The example is Malcev's monoid. Nothing is assumed; there is no `sorry`, and the axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
+`GroupApproximation.MalcevMonoid.exists_finite_model` in the same file is part 1, in a slightly stronger form: *every* element of `M`, not only each generator, sends at most two points to the same point. The reason is that for a fixed sign `s` an element acts on the first coordinate by left multiplication with one element of `Q`, so two points with the same image have different signs.
+
+Part 2 (the invariant measure) is not in Lean. A second AI reader compared the Lean statement with the printed question and definition. No human expert has reviewed this.
 
 ## Attempts
 
