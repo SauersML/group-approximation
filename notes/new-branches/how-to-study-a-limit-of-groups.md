@@ -63,7 +63,7 @@ All groups are infinite, with a fixed finite list of generators. For the word *d
 - *4.* Two robots are enough only if a copy of the integers has finite index. Such a group has finitely many rules, so all groups with the same large ball are quotients of it, and its infinite quotients are of the same kind. Three are enough if there is an element of infinite order. The rate is the length of a shortest one: that a given word has infinite order survives. That the answer *no* dies is in Benli and Kaya.
 - *5.* There are only countably many such groups, and one group alone is a closed set. So the rate is only a place in a list of all these groups, not the number of corridors. That *no* dies is [here](../../research/amenability-cannot-be-learned-from-finite-balls.md).
 - *6.* Groups that grow like a power have finitely many rules and pass this on to their quotients (Gromov). For exponential growth the rate is a number `k`: that `|B_n| ≥ (1 + 1/k)ⁿ` for all `n` survives. The rest is in Benli and Kaya.
-- *8.* The rate is the number of rounds; choices of rounds on larger and larger balls fit together. That *no* dies is [here](../../research/amenability-cannot-be-learned-from-finite-balls.md).
+- *8.* The rate is the number of rounds; choices of rounds on larger and larger balls fit together. That *no* dies is [here](../../research/amenable-hopfian-cohopfian-groups-are-borel-pi2-complete.md), and [here](../../research/amenability-cannot-be-learned-from-finite-balls.md) for groups in which every element has finite order.
 - *9.* This is a statement about finitely many words: it is enough to copy two elements that do not commute.
 - *10, 11.* As in row 5; the rate is the number of the program. That *no* dies is in Benli and Kaya.
 - *Scale.* The rate is a number `k` such that the `L²`-number is at least `1/k`. That *no* dies is [here](../../research/amenability-cannot-be-learned-from-finite-balls.md).
@@ -75,6 +75,6 @@ All groups are infinite, with a fixed finite list of generators. For the word *d
 
 ## What this page is
 
-A guide. The cells "dies" in rows 2, 5 and 8 and in the last row are new as far as we found, and have their own pages with proofs. The theorem on amenable groups also answers a question that Benli and Kaya printed. The cells "dies" in rows 4, 6 and 10, 11 are theirs, and most of the other cells are standard.
+A guide. The cells "dies" in rows 2 and 5 and in the last row are new as far as we found, and have their own pages with proofs. The cell in row 8 answers a question that Benli and Kaya printed; it was settled on [an older page](../../research/amenable-hopfian-cohopfian-groups-are-borel-pi2-complete.md) of this repository, and new here is only that it does not help to know that every element has finite order. The cells "dies" in rows 4, 6 and 10, 11 are due to Benli and Kaya, and most of the other cells are standard.
 
 Written by an AI agent. Another AI agent read this page and the theorem on amenable groups, tried to break them, found no error in the theorem, and found two false sentences and some gaps on this page. They are repaired, and the reader has read the repairs. The proof for row 2 was found by that reader and checked by the writer, so for this row a reader who had no part in it is still missing. No human expert has read any of this.

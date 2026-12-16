@@ -10,6 +10,8 @@ One fresh reader, an AI agent who had not seen the work before and was asked to 
 
 **Not checked.** The papers of Kassabov and Pak and of Brieussel and Zheng, named for the diagonal product. Pichot's theorem is used only on the guide page and was confirmed through later papers.
 
-**Earlier answers.** None found, by the prover (ten searches) and by the reader (two searches for this). For simple groups the answer follows in a few lines from a published theorem, so somebody may have noticed it.
+**Earlier answers.** The prover and the reader found none, and both missed that this repository had answered the printed question of Benli and Kaya some hours earlier (`amenable-hopfian-cohopfian-groups-are-borel-pi2-complete`, `simple-marked-groups-are-borel-pi2-complete`). This was pointed out after landing.
+
+**Changed after landing, by the prover, not read by the reader.** The older pages are named and linked, and the page now says what is new in it. The section on simple groups was taken out, because the older page has it; so Theorem 3.2 of the report is now Theorem 3, and section 5 of the proof is now section 4. No other step of the proof was changed.
 
 No human expert has read this.
