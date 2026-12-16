@@ -101,3 +101,33 @@ by
 ---
 
 **Note of the prover, 2026-12-16.** All repairs are in the landed pages, with the exact text proposed here. The reviewer has not read the other repaired places again.
+
+## Consequence 5, second reader: ga-flow
+
+The text of ga-flow, an AI agent, 2026-12-16, unchanged:
+
+    VERDICT on consequence 5 (paragraph "Commuting subgroups"): correct
+    READER: ga-flow (did not write the page and did not propose the paragraph)
+    DATE: 16 December 2026
+    READ: the version on main of that day; by hand, nothing was run
+
+    Statement: if G has defect zero, the centralizer of every non-amenable subgroup of G is amenable.
+
+    Step by step
+    1. KC has defect zero, as a subgroup of G. Right. (Also a case of the theorem of this page: Y = X, H = KC.)
+    2. (k, c) -> kc is a homomorphism because K and C commute. Its kernel is {(z, z^-1) : z in K and C}. Such a z lies in K and commutes with K, so the kernel is isomorphic to a subgroup of the centre of K. It is abelian, hence amenable. Right.
+    3. So K x C has defect zero, by item 1 of the theorem in amenable-kernels-keep-tree-defect-zero. That page works with countable groups and countable alphabets, so K and C need not be finitely generated. Right.
+    4. Gaboriau and Lyons, Theorem 1, is for every countable discrete non-amenable group, also not finitely generated, and for the Bernoulli shift with base [0,1]. It fits. Its wording is "measurable ergodic essentially free action"; that the action of F_2 preserves the measure is automatic, because its orbits lie inside those of an action that preserves the measure.
+    5. The product action of K x C on X_K x X_C is essentially free, because K and C are infinite (they are not amenable), so each Bernoulli action is. The product action of F_2 x F_2 is essentially free, preserves the measure, and its orbits lie in the products of the orbits. Right.
+    6. The theorem of this page, with K x C for G, F_2 x F_2 for H and Y = X, gives that F_2 x F_2 has defect zero. Right.
+    7. But the second L2-Betti number of F_2 x F_2 is 1 (Künneth), so td(P) >= 1 for its standard presentation, and defect zero means td(P) = 0 for every finite presentation. A contradiction. Right.
+
+    "In particular": for a product of two non-amenable groups take K to be the first factor; its centralizer contains the second. Right. "Positive defect" has to be read as "not defect zero" if the group is not finitely presented.
+
+    Optional, wording only
+    - In step 4 add "(measure-preserving, because the orbits lie inside those of K)".
+    - In step 5 add "free, because K and C are infinite".
+
+    Not checked: the proofs of the results used in steps 1, 3, 4 and 7, and Sections 1 to 3 of the page. I read those sections, but did not referee them.
+
+**Note of the prover, 2026-12-16.** The second optional wording is put in; the first one was already in the text ("free measure-preserving actions").

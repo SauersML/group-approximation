@@ -43,7 +43,7 @@ distinct_from:
 
 So no example is known where the two numbers differ, and the groups that one would try first against the statement have `b_2^(2) > 0`.
 
-**A reason, and what is missing.** `tree-defect-counted-by-rank` proves the statement in a weaker form: if edges are replaced by chains instead of words, and the damage is measured by a rank instead of a number of 2-cells, then the least damage is exactly `b_2^(2)` for every group with cost `1 + b_1^(2)`. So three steps are missing: the cost, the way from a small rank to few 2-cells, and the way from chains to words.
+**A reason, and what is missing.** `tree-defect-counted-by-rank` proves the statement in a weaker form: if edges are replaced by chains instead of words, and the damage is measured by a rank instead of a number of 2-cells, then the least damage is exactly `b_2^(2)` for every group with cost `1 + b_1^(2)`. So three steps are missing: the cost, the way from a small rank to few 2-cells, and the way from chains to words. Between `b_2^(2)` and `td` lies a number with a picture, the least density of 2-cells that meet every infinite 2-cycle (`infinite-2-cycles-and-the-linear-tree-defect`).
 
 **Not true in dimension three:** torsion-free subgroups of finite index in `SL_3(Z)` have dimension three, `b_2^(2) = 0` and positive defect (`kazhdan-groups-have-positive-tree-defect`). This does not decide the question: an infinite group with property (T) and a finite 2-dimensional
 `K(G,1)` has `b_2^(2) = 1 + b_2(G) >= 1`.
