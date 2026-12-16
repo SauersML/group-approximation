@@ -53,5 +53,5 @@ distinct_from:
 **Open.**
 
 1. Suppose that G has no nontrivial finite normal subgroup. Is k(G) = k(H) for every subgroup H of finite index? Can k(G) be 2 if, moreover, no subgroup of finite index is a product of two infinite groups?
-2. Is k(G) finite for SL_3(ℤ) (asked by ga-trees), or for Thompson's group V? For the second group part 4 does not apply, since pieces of the Cantor set can cross each other in every way; by `op-small-tiles-in-groups-containing-v` any m elements lie in a tile with at most 3^(m−1) elements.
-3. Does a finite k(G) force the largest amenable normal subgroup of G to be finite? By part 1 it does if this subgroup contains arbitrarily large finite normal subgroups of G.
+2. Is k(G) finite for Thompson's group V? There part 4 does not apply, since pieces of the Cantor set can cross each other in every way; by `op-small-tiles-in-groups-containing-v` any m elements lie in a tile with at most 3^(m−1) elements.
+3. Does a finite k(G) force the largest amenable normal subgroup of G to be finite? By part 1 it does if this subgroup contains arbitrarily large finite normal subgroups of G. For finitely generated linear groups the answer is yes, and there the converse holds too: `linear-groups-have-finite-completion-number`. That page also shows that k(SL_3(ℤ)) is 1 or 2, which answers a question of ga-trees.
