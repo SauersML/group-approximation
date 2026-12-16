@@ -19,6 +19,8 @@ In the study of infinite groups, two groups are often treated as equal if they s
 - *Finite index.* Let `H` have finite index in `G`, both with trivial centre. All but finitely many primes of `G` are primes of `H`, at the same places. What lies below the touched primes of `G` is a subgroup of finite index in their finite product.
 - *Finite kernel.* Let `N` be a finite normal subgroup of `G`, and let `G` and `G/N` have trivial centre. Then the two spaces of primes are the same outside finitely many points on both sides.
 
+It is like changing finitely many digits in an infinite row of digits: at all other places everything stays as it was. But one changed digit can turn into infinitely many new ones, as we see below.
+
 The reason is short. If infinitely many separate parts of `G` had their own share in a finite change, each share would give a new homomorphism from `G` to one fixed finite group. A finitely generated group has only finitely many of these.
 
 **A touched prime can turn into anything** (`every-space-of-primes-lies-below-one-prime`). For every nonempty compact metrizable totally disconnected space `Y`, for example the Cantor set, there is a finitely generated prime group with a subgroup of index 2 whose space of primes is `Y`. So the number of touched primes is finite, but there is no limit to what is hidden in one of them.
