@@ -16,6 +16,9 @@ refuted_by:
 
 **REFUTED (recorded 2026-12-15).** By `hyperlinear-near-representation-criterion` such a near representation exists iff `W` is hyperlinear, and `kun-thom-wreath-family-is-not-hyperlinear` says that it is not. The text below and the comparison lines above were written while the question was open.
 
+**Rests on** `kazhdan-commutants-are-internal`, a theorem from papers that are not refereed (Jihao Liu, 20 September 2026; Alekseev--Liu--Thom,
+arXiv:2609.37761). If it fails, the refutation falls with it.
+
 Construct an essentially free amenable near representation of
 `W = (⊕_{G/Γ} ℤ/2ℤ) ⋊ G` on a Hilbert space, in the sense of Kahl–Schneider.
 By `hyperlinear-near-representation-criterion` this is equivalent to `W` being

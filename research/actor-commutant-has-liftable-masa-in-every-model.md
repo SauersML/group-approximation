@@ -18,6 +18,9 @@ artifacts:
 **SETTLED (2026-12-15).** True because commutants of Kazhdan groups are internal
 (`actor-liftable-masa-from-internality`); (H1) is not needed. The text below and the comparison lines above were written while this was open.
 
+**Rests on** `kazhdan-commutants-are-internal`, a theorem from papers that are not refereed (Jihao Liu, 20 September 2026; Alekseev--Liu--Thom,
+arXiv:2609.37761). If it fails, this is open again.
+
 Let `Gamma < G` be the Kun--Thom Theorem E pair. For every trace-preserving
 `sigma : G -> U(prod_U M_n)` satisfying (H1) of `hs-stable-vertex-rounding-for-every-model`,
 the algebra `Q = sigma(G)' cap prod_U M_n` has a maximal abelian subalgebra of the form

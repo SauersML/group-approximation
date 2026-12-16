@@ -14,7 +14,8 @@ There is a countable group `W` such that for every field `K`, `W` does not embed
 distance.
 
 **What it rests on.** Two theorems from 2026 preprints that are not refereed as far as we know. In characteristic zero: commutants of Kazhdan groups are internal
-(Liu; Alekseev--Liu--Thom, arXiv:2609.37761), through `binary-leavitt-units-not-char-zero-linear-sofic`. In positive characteristic: direct finiteness fails for some
+(Liu; Alekseev--Liu--Thom, arXiv:2609.37761), here `kazhdan-commutants-are-internal`, through `binary-leavitt-units-not-char-zero-linear-sofic`; the step
+from rank models to unitary models is from the manuscript *A group which is not linearly sofic* and is written out in this graph. In positive characteristic: direct finiteness fails for some
 group algebra in every positive characteristic (Mghirbi--Douglas, arXiv:2611.04599).
 
 **What it does not say.** The field is fixed along the ultraproduct. The group `W` may still have rank models over finite fields whose characteristic tends to infinity. That is the only

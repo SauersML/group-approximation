@@ -15,6 +15,9 @@ artifacts:
 **SETTLED (2026-12-15).** Such `m` and `eta` exist, because the group is not hyperlinear
 (`leavitt-24k-gap-from-nonhyperlinearity`). No explicit `m` or `eta` is known from this. The text below and the comparison lines above were written while this was open.
 
+**Rests on** `kazhdan-commutants-are-internal`, a theorem from papers that are not refereed (Jihao Liu, 20 September 2026; Alekseev--Liu--Thom,
+arXiv:2609.37761). If it fails, this is open again.
+
 In the notation of `binary-leavitt-hyperlinear-iff-24k-feasible`,
 there are `m` and `eta > 0` with
 

@@ -11,6 +11,9 @@ distinct_from:
 **SETTLED (2026-12-15).** True **vacuously**: `H` is not hyperlinear
 (`leavitt-factorial-model-implication-is-vacuous`). This is not a positive result on factorial commutants. The text below and the comparison lines above were written while this was open.
 
+**Rests on** `kazhdan-commutants-are-internal`, a theorem from papers that are not refereed (Jihao Liu, 20 September 2026; Alekseev--Liu--Thom,
+arXiv:2609.37761). If it fails, this is open again.
+
 Let `H = L_(F_2)(1,2)^x`. If `H` is hyperlinear, some homomorphism
 `pi : H -> U(prod_omega M_(d_n))` with regular trace has a factor as global
 commutant `pi(H)' cap prod_omega M_(d_n)`.

@@ -21,6 +21,9 @@ refuted_by:
 
 **REFUTED (recorded 2026-12-15).** Maps as in (RAT1) have defects tending to `0` in operator norm, hence in normalized Hilbert--Schmidt norm, and their traces converge to the canonical trace. In the tracial ultraproduct the image of `1` is a projection of trace `1`, so it is `1`, and the images of group elements are unitaries. So the maps would make `D` hyperlinear. That contradicts `kt-q2-double-is-not-hyperlinear`. The text below and the comparison lines above were written while the question was open.
 
+**Rests on** `kazhdan-commutants-are-internal`, a theorem from papers that are not refereed (Jihao Liu, 20 September 2026; Alekseev--Liu--Thom,
+arXiv:2609.37761). If it fails, the refutation falls with it.
+
 Fix the binary Kun--Thom Theorem E pair
 
 ```text

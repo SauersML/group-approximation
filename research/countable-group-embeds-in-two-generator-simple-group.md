@@ -31,3 +31,6 @@ gives, and it makes the reduced problem concrete, but no node depends on it:
 were the refinement to fail, `kl-counterexample-can-be-two-generator-simple`
 would weaken to "simple" and every downstream statement would stand
 unchanged.
+
+**Source that was read (2026-12-15, by the referee `ga-cite-exist-ref-7`).** Z. Sunic, *A pastiche on embeddings into simple groups (following P. E. Schupp)*,
+https://arxiv.org/abs/0711.0476, Theorem S and Corollary S, which state the theorem for every countable group, finite or infinite. Schupp's own paper was not opened.

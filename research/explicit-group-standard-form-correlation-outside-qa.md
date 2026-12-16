@@ -12,6 +12,9 @@ distinct_from:
 **SETTLED (2026-12-15).** Existence follows from a finitely presented nonhyperlinear group
 (`group-standard-form-witness-from-fp-leavitt`). **No explicit witness is given**, and the question for a prescribed host stays open. The text below and the comparison lines above were written while this was open.
 
+**Rests on** `kazhdan-commutants-are-internal`, a theorem from papers that are not refereed (Jihao Liu, 20 September 2026; Alekseev--Liu--Thom,
+arXiv:2609.37761). If it fails, this is open again.
+
 The claim: there are a finitely presented group `Lambda`, finite sets `X,Y,A,B`,
 projection-valued measures `{P_(x,a)}_a` in `L(Lambda)` and `{Q_(y,b)}_b` in
 `L(Lambda)'`, and a unit vector `xi in l^2(Lambda)`, such that

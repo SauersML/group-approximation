@@ -9,13 +9,14 @@ distinct_from:
   linear-sofic-nonsofic-group: that asks for a linear sofic group outside the sofic class; this asks for a group outside the linear sofic class over some field.
 ---
 
-**SETTLED (2026-12-15).** There are a countable group `G` and a field `F` such that `G` is not `F`-linear sofic; `F = C` works.
+**SETTLED IF TWO UNREFEREED PAPERS ARE RIGHT (2026-12-15):** *A group which is not linearly sofic* (Elek's repository, 14 December 2026) and the internality theorem of
+Liu and of Alekseev--Liu--Thom, arXiv:2609.37761. There are a countable group `G` and a field `F` such that `G` is not `F`-linear sofic; `F = C` works.
 - First witness: `EL_80(F_(2^20)[D])` for a Kun--Thom double `D`, from the manuscript *A group which is not linearly sofic* (author line "GPT-6.3 Astra, with minor help
   of Gabor Elek", 14 December 2026, not refereed): `non-linear-sofic-group-via-elek`.
 - Finitely presented simple witness: the unit group of the binary Leavitt algebra, `non-linear-sofic-group-via-binary-leavitt`.
 - Both routes share one step, `char-two-elementary-rank-models-give-unitary-models`, whose proof is written out in this graph.
 - Both also need that a certain group has no faithful, or no nontrivial, unitary matrix models. That rests on the theorem that commutants of Kazhdan groups are
-  internal (Liu, manuscript of September 2026; Alekseev--Liu--Thom, arXiv:2609.37761), which no journal has refereed as far as we know.
+  internal (Liu, manuscript of September 2026; Alekseev--Liu--Thom, arXiv:2609.37761), which no journal has refereed as far as we know. It is one node here, `kazhdan-commutants-are-internal`; if it fails, this is open again.
 
 The text below and the comparison lines above were written while this was open.
 

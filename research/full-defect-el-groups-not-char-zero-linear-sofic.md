@@ -23,7 +23,10 @@ is not linearly sofic* (GPT-6.3 Astra with Gabor Elek, 14 December 2026), here
 `char-two-elementary-rank-models-give-unitary-models`. The absence of unitary models is
 `full-defect-rings-have-full-hyperlinear-radical`, which rests on the theorem that commutants of
 Kazhdan groups are internal (Jihao Liu, manuscript of 20 September 2026; Alekseev--Liu--Thom, arXiv:2609.37761) and on Thom, arXiv:2609.27795. The combination, and the embedding that removes the condition on the ground
-field, are from this repository (2026-12-15). I found no statement of it in the literature on that date.
+field, were worked out in this repository. We found no earlier statement (searched 2026-12-15).
+
+**Rests on** two papers that are not refereed: that manuscript, whose argument is written out here, and the internality theorem
+(`kazhdan-commutants-are-internal`). If the second fails, this is open again.
 
 **Limits.** The characteristic of the approximating field is zero. This does not exclude rank models over finite
 fields in unbounded dimension, and it does not decide weak soficity.

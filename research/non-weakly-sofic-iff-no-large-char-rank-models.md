@@ -17,5 +17,5 @@ The following are equivalent.
 Both are open. This records what is left of the Glebsky--Rivera question after the results of November 2026: the fixed characteristics are done, by the failure of direct finiteness in
 every positive characteristic (Mghirbi--Douglas, a preprint).
 
-**What it rests on.** Besides that preprint, the equivalence uses `non-weakly-sofic-iff-non-finite-field-linear-sofic-group`, whose proof in this graph has not had an independent
-review.
+**What it rests on.** Besides that preprint, the equivalence uses `non-weakly-sofic-iff-non-finite-field-linear-sofic-group`. That was reviewed on 2026-12-15: its first proof
+had a gap, which is repaired in `non-weakly-sofic-iff-lsf-via-schupp`. It rests on Theorem 4 of Nikolov--Schneider--Thom, whose last step is only sketched in print.

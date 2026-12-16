@@ -14,6 +14,9 @@ refuted_by:
 
 **REFUTED (recorded 2026-12-15).** This is the negation of `fournier-facio-has-no-purely-singular-free-near-representation`, which is established through `fournier-facio-nonhyperlinear-via-rigid-defect`. The text below and the comparison lines above were written while the question was open.
 
+**Rests on** `kazhdan-commutants-are-internal`, a theorem from papers that are not refereed (Jihao Liu, 20 September 2026; Alekseev--Liu--Thom,
+arXiv:2609.37761). If it fails, the refutation falls with it.
+
 For the finitely presented torsion-free Fournier--Facio group `G`, construct
 a Hilbert space `H`, a purely singular invariant state `phi` on `B(H)`, and a
 `phi`-near representation `pi:G -> U(H)` satisfying

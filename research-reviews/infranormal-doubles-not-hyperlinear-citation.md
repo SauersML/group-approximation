@@ -2,31 +2,29 @@ VERDICT: correct
 REVIEWER: ga-cite-exist-ref-3
 PROVER: ga-cite-exist
 
-**Result.** Corollary C of arXiv:2609.37761v2 says what the claim says. No hypothesis is missing, added or weakened. This review describes the present texts of the route and of the claim `infranormal-kazhdan-doubles-are-not-hyperlinear` (second reading, 2026-12-15). Nothing is left to fix.
+**Result.** The route is now a proof, and the proof is right. From the one required claim, `kazhdan-compression-pairs-normalize-all-tracial-models`, it derives the full target `infranormal-kazhdan-doubles-are-not-hyperlinear`. No step needs a correction. This review describes the text in `b2/new` (third reading, 2026-12-15). It replaces my review of the earlier text, which only cited Corollary C.
 
-**What I opened.**
-- arXiv:2609.37761v2. I downloaded a fresh PDF from arXiv; it is byte-identical to `dl/alt.pdf`, and `dl/alt.txt` is its text. I read pages 1 to 3, Section 6 and the references.
-- arXiv:2609.27795v1. The text matches the PDF. I read the introduction, Definition 2.1 and Section 5 (the proofs of Theorems 1.2 and 1.3).
-- The arXiv records. v2 of 26 October 2026 is the latest version of the first paper; v1 of 14 September 2026 is the only version of the second. Titles and authors match the draft.
-- arXiv:2608.06222v3, Theorem E. Liu's manuscript, Theorem 1.2.
+**The required claim fits.** It asks for finitely generated Kazhdan groups `Gamma <= G` and elements `t_i` with `G = <Gamma, t_1, ..., t_s>` and `t_i Gamma t_i^(-1) <= Gamma`. It then covers every homomorphism to the unitary group of a tracial matrix ultraproduct, with no condition on trace or injectivity. This matters, because the proof applies it to the restriction of `pi` to the first factor, and that restriction need not have the canonical trace.
 
-**Word-by-word comparison.**
-- Corollary C: the quotation is exact. It is on page 3 and is labelled Corollary C.
-- "A countable discrete group ... is called hyperlinear if it embeds into the unitary group of a tracial matrix ultraproduct": exact, page 1.
-- Compression semigroup and "infranormal": exact, page 3.
-- Explicit pair: agrees with Section 6 and with Theorem E of Kun--Thom at q = 2, r = d = 3.
-- "Theorem B gives a positive answer to the centralizer problem" and "Theorem 1.3 of arXiv:2609.27795 says that a positive answer implies Corollary C": both agree with the sources. The centralizer problem has the same dimensions `d_n` on both sides in both papers, so the two results fit together.
+**Each step, checked by hand.**
+1. *Generation.* A discrete Kazhdan group is finitely generated. Each of the finitely many generators of `G` is a word in finitely many elements of `P_H` and their inverses. So finitely many `t_i in P_H`, together with `H`, generate `G`. `H` is Kazhdan, so it is finitely generated too.
+2. *Existence of `t`.* If `tHt^(-1) = H` for all `t in P_H`, then `P_H` lies in the normalizer of `H`, which is a group, so `G` normalizes `H`. This contradicts the hypothesis. The chosen `t` is not in `H`, since elements of `H` satisfy `tHt^(-1) = H`.
+3. *Existence of `h`.* `tHt^(-1)` is contained in `H` and different from it, so some `h in H` lies outside it.
+4. *The element `c`.* `a` and `b` are the copies of `t` in the two factors. For `x in H` both conjugate `x` to the same element `txt^(-1)`, which lies in the common subgroup because `t in P_H`. So `c = a^(-1) b` commutes with `H`, and `pi(c) in A`.
+5. *Normalization.* `a c a^(-1) = b a^(-1)`. The required claim for the first factor says that `pi(a)` normalizes `A`. So `pi(b a^(-1)) in A`, and it commutes with `pi(h)`. The commutant `A` of `pi(H)` is the same for both factors, because `H` is the common subgroup.
+6. *Normal form.* `[h, b a^(-1)] = h b a^(-1) h^(-1) a b^(-1)`, which is the displayed product. `h b` and `b^(-1)` are in the second copy and outside `H`, because `t` is not in `H`. `a^(-1) h^(-1) a` is in the first copy. It is in `H` only if `h in tHt^(-1)`, which is excluded. So this is a reduced word of length three and is not `1`.
+7. *Conclusion.* Every `pi` kills this element, so no `pi` is injective. This is the negation of the definition of hyperlinear in the target.
 
-**Countability and finite generation.** The claim says "countable groups with property (T)". Corollary C and Theorem 1.3 say "Kazhdan" and do not mention countability. A discrete Kazhdan group is finitely generated, hence countable, so the hypotheses are the same. Thom uses finite generation of G in this way in the proof of Theorem 1.2.
+**No circle.** I followed the required claim down through its established routes. It goes back to `kazhdan-commutants-are-internal` and does not use the target. If that node is removed, the target has no established route left. So the sentence "it falls if the internality theorem falls" is true.
 
-**The step from normalization to the double.** I checked Thom's Section 5.2 by hand. The element `c = t_1^(-1) t_2` centralizes H. Normalization puts `t_2 t_1^(-1)` in the commutant. The commutator with `h in H \ tHt^(-1)` is a reduced word of length three, so it is not trivial. This part is right.
+**Sentences about the sources.**
+- Corollary C is quoted exactly (page 3 of arXiv:2609.37761v2).
+- "The source combines its Theorem B with Theorem 1.3 of Andreas Thom": true, page 3 and Section 6. The words in brackets, "commutants of Kazhdan groups are internal", are a consequence of Theorem B, not its statement. Theorem B is about unitary tuples with spectral gap, and property (T) gives the Kazhdan case. This is harmless here, since the route does not use Theorem B directly.
+- "Thom's normalization theorem is the required claim": right. It is Theorem 1.2 of arXiv:2609.27795, which assumes a positive answer to the centralizer problem. That answer is the internality node.
+- "The last step, which is Thom's": right. It is his proof of Theorem 1.3 in Section 5.2, with the same `c`, the same commutator and the same three factors.
+- The sentence on Danus agrees with page 3.
+- "How far I read" names only the statements of arXiv:2609.27795v1, although the last step is the proof in its Section 5.2. This is a small understatement and not an error.
 
-**Points of the first reading, all fixed.**
-1. The claim now says that `P_H` generates G "as a group". Without this the hypothesis could be read so that the claim is empty.
-2. "This is the published general theorem" is now "the general theorem, from a preprint".
-3. The origin of the proof is now stated in both files. The sentence agrees with page 3: the proof in Liu's manuscript was obtained with Danus, "an automated mathematical reasoning system", this paper is based on that manuscript, and the disclosure separates the automated reviews from external human verification.
-4. The route now says that `non-hyperlinear-from-internality-and-thom-double` writes out only the last step and cites Theorem 1.2 of arXiv:2609.27795 for normalization. That is what the route does.
+**What I read.** arXiv:2609.37761v2: pages 1 to 3 and Section 6. arXiv:2609.27795v1: the introduction and Section 5. I did not check Sections 2 to 5 of the first paper or Sections 2 to 4 of the second.
 
-**"How far I read".** Fair. Sections 2 to 5 of the first paper were not checked, and only the statements of the second paper were read. I did not check Sections 2 to 5 either.
-
-**Weakest point.** Theorem B itself. It is an unrefereed proof of about twenty pages that started from a machine-generated manuscript. This review says that the citation is accurate. It does not say that Theorem B is proved correctly.
+**Weakest point.** The proof here is short and safe. All the risk is in the required claim, and it has two parts, both from preprints that are not refereed: the internality theorem, and Thom's argument that internality gives normalization (Sections 2 to 5 of arXiv:2609.27795). The route names both, but its warning covers only the first. The target would also lose its support if the second failed.

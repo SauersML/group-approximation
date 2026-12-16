@@ -16,6 +16,9 @@ refuted_by:
 
 **REFUTED (recorded 2026-12-15).** The claim asks for a hyperlinear model of `W` with an extra property. By `kun-thom-wreath-family-is-not-hyperlinear`, `W` has no hyperlinear model. The text below and the comparison lines above were written while the question was open.
 
+**Rests on** `kazhdan-commutants-are-internal`, a theorem from papers that are not refereed (Jihao Liu, 20 September 2026; Alekseev--Liu--Thom,
+arXiv:2609.37761). If it fails, the refutation falls with it.
+
 Construct a hyperlinear model of `W` — finite data `Θ_n` on `ℂ^{d_n}` that is
 `(F,ε)`-multiplicative and `(F,ε)`-separated in the normalized Hilbert–Schmidt
 metric, in the sense of `Sofic/Hyperlinear.HyperlinearModel` — in which the

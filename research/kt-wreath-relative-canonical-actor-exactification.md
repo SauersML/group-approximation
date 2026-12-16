@@ -13,6 +13,9 @@ distinct_from:
 **SETTLED (2026-12-15).** True **vacuously**: `W` is not hyperlinear, so it has no canonical microstates
 (`kt-actor-exactification-is-vacuous`). It gives nothing on flexible stability of `G`. The text below and the comparison lines above were written while this was open.
 
+**Rests on** `kazhdan-commutants-are-internal`, a theorem from papers that are not refereed (Jihao Liu, 20 September 2026; Alekseev--Liu--Thom,
+arXiv:2609.37761). If it fails, this is open again.
+
 Fix the explicit Kun--Thom Theorem E pair `Gamma<G`, a strict
 compressor `t Gamma t^(-1)<Gamma`, and
 

@@ -16,6 +16,9 @@ refuted_by:
 
 **REFUTED (recorded 2026-12-15).** This is the negation of `leavitt-steinberg-hs-stable`, which is established from `binary-leavitt-unit-group-is-not-hyperlinear`. The text below and the comparison lines above were written while the question was open.
 
+**Rests on** `kazhdan-commutants-are-internal`, a theorem from papers that are not refereed (Jihao Liu, 20 September 2026; Alekseev--Liu--Thom,
+arXiv:2609.37761). If it fails, the refutation falls with it.
+
 Construct a normalized-HS asymptotic representation of
 `St_5(L_(F_2)(1,2))` that cannot be corrected to genuine finite-dimensional
 representations.  Since every such genuine representation is trivial, it

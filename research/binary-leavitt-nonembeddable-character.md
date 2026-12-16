@@ -13,6 +13,9 @@ artifacts:
 **SETTLED (2026-12-15).** The regular character is a witness, because the group is not hyperlinear
 (`leavitt-bad-character-from-nonhyperlinearity`). The text below and the comparison lines above were written while this was open.
 
+**Rests on** `kazhdan-commutants-are-internal`, a theorem from papers that are not refereed (Jihao Liu, 20 September 2026; Alekseev--Liu--Thom,
+arXiv:2609.37761). If it fails, this is open again.
+
 The claim: there is a character `chi` of `H=L_(F_2)(1,2)^x` whose
 tracial GNS von Neumann algebra is not Connes embeddable.
 

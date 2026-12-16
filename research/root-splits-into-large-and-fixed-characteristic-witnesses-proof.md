@@ -71,7 +71,7 @@ most `(n - k)^2 + k^2`. Consequently `rho(A (x) A^(-T), 1) >= 2r(1 - r)`, where 
    - In case (i) all `F_j` have characteristic `p`. In case (ii) the characteristic tends to infinity.
 2. *Embeddings give models.*
    - Let `Psi` be an embedding into `prod_omega GL_(n_i)(F_(q_i)) / N_omega` with lifts `(phi_i(g))_i`.
-   - Fix `(W, eps)`. Let `r_0` be the minimum over `g` in `W \ {1}` of the length of `Psi(g)`. It is positive. Choose
+   - Fix `(W, eps)`. Let `r_0` be the minimum over `g` in `W \ {1}` of the length of `Psi(g)`. It is positive (put `r_0 = 1` if `W = {1}`). Choose
      `m` with `(5/4)^m r_0/2 >= 1/4`.
    - The set `I` of indices `i` for which `phi_i` has defect at most `(2/3)^m eps` on `W` and separation at least
      `r_0/2` lies in `omega`.
@@ -98,7 +98,7 @@ most `(n - k)^2 + k^2`. Consequently `rho(A (x) A^(-T), 1) >= 2r(1 - r)`, where 
      `b` differ.
    - `rank(P_a - 1) = n - #cycles(a)`, which is at least half the number of moved points.
    - So sofic models give linear models over every field, with separation at least half the Hamming separation.
-     Sofic separation can be taken close to `1`, so this is at least `1/4`. Hence `S(G)` is everything.
+     Sofic models have a fixed positive separation, and Lemma 2 raises it to at least `1/4`. Hence `S(G)` is everything.
 4. **Finiteness.**
    - Suppose `S(G)` contains infinitely many primes. Fix `(W, eps)` and `N`, and pick a prime `p >= N` in `S(G)`.
    - Lemma 3(i) gives a `(W, eps)`-model over `F_p`, with the same separation `1/4`.
@@ -123,5 +123,6 @@ most `(n - k)^2 + k^2`. Consequently `rho(A (x) A^(-T), 1) >= 2r(1 - r)`, where 
 4. **Two-generator simple witnesses.**
    - Component (b) with one group is equivalent to "for every `p` some `G_p` is not in `L_p`". Take the free product of
      countably many `G_p`; its spectrum is empty on the primes.
-   - Countable witnesses of (a), (b), or the root embed in two-generator simple groups
-     (`countable-group-embeds-in-two-generator-simple-group`). Spectra only shrink under this embedding. ∎
+   - Countable witnesses of (a) or (b), and countable groups with empty spectrum, embed in two-generator simple groups
+     (`countable-group-embeds-in-two-generator-simple-group`). Spectra only shrink under this embedding. For a group that is not
+     weakly sofic the same embedding works because weak soficity passes to subgroups. ∎

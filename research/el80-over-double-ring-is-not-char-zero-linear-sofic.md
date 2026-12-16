@@ -24,3 +24,6 @@ https://github.com/GaborElek/non-linearly-sofic, 14 December 2026: Theorem 1 and
 repository states Theorem 1 under the hypothesis that `D` is not hyperlinear; it was not built here. The input that `D` is not
 hyperlinear is Alekseev--Liu--Thom, arXiv:2609.37761v2, Corollary C and Section 6, after the manuscript of Jihao Liu
 (20 September 2026) and the conditional construction of Thom, arXiv:2609.27795.
+
+**Rests on** the internality theorem (`kazhdan-commutants-are-internal`) through the nonhyperlinearity of `D`. If it fails, the first statement is open again; the general
+statement about `L` does not use it.

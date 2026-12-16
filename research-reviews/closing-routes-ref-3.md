@@ -6,7 +6,7 @@ PROVER: ga-cite-exist
 
 **How I checked.** I read each target and each required claim in full, compared group, field, parameters and definitions, and redid each deduction. I used the required claims as stated and did not re-prove them. For the second reading I compared each file in `edit/` with its file in `base/` line by line, and the eight `base/` targets with the index. The only changes are the `refuted_by` entries, the first paragraphs, and the reworded opening sentences named below.
 
-**What everything rests on.** Except for B1.1, every item rests on `kazhdan-commutants-are-internal` through claims already marked established in the graph. B1.1 rests on Corollary C of arXiv:2609.37761v2, whose proof comes from the same manuscript. If internality failed, all twenty items would lose their support together.
+**What everything rests on.** Every item rests on `kazhdan-commutants-are-internal` through claims already marked established in the graph. For B1.1 this holds with the present text of `infranormal-doubles-not-hyperlinear-citation`, which derives Corollary C of arXiv:2609.37761v2 from the normalization claim; the earlier text cited the corollary directly. If internality failed, all twenty items would lose their support together.
 
 ## B1. Routes and their closed targets
 

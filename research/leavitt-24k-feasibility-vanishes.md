@@ -15,6 +15,9 @@ refuted_by:
 
 **REFUTED (recorded 2026-12-15).** By `binary-leavitt-hyperlinear-iff-24k-feasible` this is equivalent to hyperlinearity of the binary Leavitt unit group, which fails by `binary-leavitt-unit-group-is-not-hyperlinear`. The text below and the comparison lines above were written while the question was open.
 
+**Rests on** `kazhdan-commutants-are-internal`, a theorem from papers that are not refereed (Jihao Liu, 20 September 2026; Alekseev--Liu--Thom,
+arXiv:2609.37761). If it fails, the refutation falls with it.
+
 In the notation of `binary-leavitt-hyperlinear-iff-24k-feasible`,
 show that
 
