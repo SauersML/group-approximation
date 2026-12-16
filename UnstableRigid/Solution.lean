@@ -518,7 +518,8 @@ theorem permDist_model_le (hN : 0 < N) (u : (ZMod (N + 1))ˣ) :
     _ = 1 / ((N : ℝ) + 1) := by rw [div_mul_eq_div_div, div_self hpos.ne']
 
 theorem permDist_modelA_one (hN : 0 < N) : permDist (modelA N) 1 = 1 := by
-  have h : {p : ZMod (N + 1) × ZMod (N + 1) | modelA N p ≠ (1 : Equiv.Perm _) p} = Set.univ := by
+  have h : {p : ZMod (N + 1) × ZMod (N + 1) |
+      modelA N p ≠ (1 : Equiv.Perm (ZMod (N + 1) × ZMod (N + 1))) p} = Set.univ := by
     ext p
     refine ⟨fun _ => Set.mem_univ _, fun _ => ?_⟩
     change (p.1 + 1, p.2) ≠ p
