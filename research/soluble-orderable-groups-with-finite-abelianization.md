@@ -2,13 +2,13 @@
 rg: 2
 id: soluble-orderable-groups-with-finite-abelianization
 kind: claim
-title: "A nontrivial soluble right-orderable group has infinite abelianization"
+title: "A nontrivial soluble right-orderable group has infinite abelianization, finitely generated or not"
 distinct_from:
   amenable-left-orderable-groups-are-locally-indicable: "That theorem settles finitely generated groups; here the groups need not be finitely generated, and only the abelianization of the whole group is assumed to be finite."
   divisible-closure-can-destroy-right-orderability: "That is another problem of the same list, on adding roots to a normal abelian subgroup."
 ---
 
-**The question.** *Can a soluble right-orderable group have finite quotient by the derived subgroup?* This is Problem 17.31 (V. V. Bludov, A. H. Rhemtulla) of the Kourovka Notebook, [arXiv:1401.0300](https://arxiv.org/abs/1401.0300), without a solution mark in version 52 of 14 December 2026; it is also Problem 2.32 in [arXiv:0906.2621](https://arxiv.org/abs/0906.2621). **The answer is no**, apart from the trivial group.
+**The question.** *Can a soluble right-orderable group have finite quotient by the derived subgroup?* This is Problem 17.31 (V. V. Bludov, A. H. Rhemtulla) of the Kourovka Notebook, [arXiv:1401.0300](https://arxiv.org/abs/1401.0300), without a solution mark in version 52 of 14 December 2026; it is also Problem 2.32 in [arXiv:0906.2621](https://arxiv.org/abs/0906.2621). **The answer is no**, apart from the trivial group. New is only the case of groups that are not finitely generated. For finitely generated groups the answer follows at once from Chiswell and Kropholler (1993).
 
 **Theorem.** Let `G` be a nontrivial group with finite `G/G'`. Suppose that `G` is soluble, or more generally that `G` has a soluble normal subgroup `K` with finitely generated `G/K`. Then `G` has a nontrivial finitely generated subgroup `H` with finite `H/H'`.
 
@@ -38,3 +38,9 @@ What we did not find in print is the theorem above, the proposition behind it, a
 **Search.** On 16 December 2026 we found no earlier answer. We looked at arXiv, the web and GitHub, mostly through search excerpts; at the titles and abstracts of Zenodo records, through the DataCite registry, by subject and for several authors who answer other problems of these two lists (some records have no abstract and a title that does not tell the subject, and we read no full texts there); at the 21 papers that Semantic Scholar lists as citing Chiswell and Kropholler, by title and a few of them by text; and at the Russian text of the paper of Bludov, Kopytov and Rhemtulla, in part and by a search for words. We did not see Tararin's paper, the book of Kopytov and Medvedev on right-ordered groups (1996), or Longobardi and Maj, *On some classes of orderable groups* (1998). An older source there is possible.
 
 **Status.** Proved in `soluble-orderable-groups-with-finite-abelianization-proof`, by hand, by AI agents: the author found the proof, and the first reader found the short form of its last step that is printed there. The review file says who read what; no human expert so far. The theorem uses nothing beyond the definitions. The corollary uses the theorem of Chiswell and Kropholler; Section 4 of the proof page proves the part of it that is needed, from the definitions (with ultrafilters, so with a form of the axiom of choice). An earlier version of this page (commit 4c78fe2e3) had the result only for derived length at most 4 and some other cases, with a longer proof.
+
+## Attempts
+
+**Old title and first paragraph, replaced on 16 December 2026.** They did not say at once that the case of finitely generated groups was known. The title was "A nontrivial soluble right-orderable group has infinite abelianization", and the first paragraph was:
+
+> **The question.** *Can a soluble right-orderable group have finite quotient by the derived subgroup?* This is Problem 17.31 (V. V. Bludov, A. H. Rhemtulla) of the Kourovka Notebook, [arXiv:1401.0300](https://arxiv.org/abs/1401.0300), without a solution mark in version 52 of 14 December 2026; it is also Problem 2.32 in [arXiv:0906.2621](https://arxiv.org/abs/0906.2621). **The answer is no**, apart from the trivial group.
