@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 435" font-family="Helvetica, Arial, sans-serif" font-size="15">
+<title>Rings with 5, 7, 9 and 11 beads hang from one line; the three red beads are at the top. Below, the primes Alt(5), Alt(7), Alt(9), Alt(11) are points of a row that runs to a limit point, the prime at infinity; above it the ring has become a straight row of beads.</title>
+<rect width="960" height="435" fill="#ffffff"/>
+<line x1="30" y1="120" x2="930" y2="120" stroke="#d5d9de" stroke-width="1" stroke-dasharray="4 5"/>
+<circle cx="85" cy="139.6" r="19.6" fill="none" stroke="#9aa3ad" stroke-width="1.5"/>
+<circle cx="85.0" cy="120.0" r="6.5" fill="#c0392b"/>
+<circle cx="103.6" cy="133.5" r="6.5" fill="#c0392b"/>
+<circle cx="96.5" cy="155.4" r="5.5" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="73.5" cy="155.4" r="5.5" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="66.4" cy="133.5" r="6.5" fill="#c0392b"/>
+<circle cx="215" cy="146.5" r="26.5" fill="none" stroke="#9aa3ad" stroke-width="1.5"/>
+<circle cx="215.0" cy="120.0" r="6.5" fill="#c0392b"/>
+<circle cx="235.7" cy="130.0" r="6.5" fill="#c0392b"/>
+<circle cx="240.8" cy="152.4" r="5.5" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="226.5" cy="170.4" r="5.5" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="203.5" cy="170.4" r="5.5" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="189.2" cy="152.4" r="5.5" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="194.3" cy="130.0" r="6.5" fill="#c0392b"/>
+<circle cx="355" cy="153.6" r="33.6" fill="none" stroke="#9aa3ad" stroke-width="1.5"/>
+<circle cx="355.0" cy="120.0" r="6.5" fill="#c0392b"/>
+<circle cx="376.6" cy="127.9" r="6.5" fill="#c0392b"/>
+<circle cx="388.1" cy="147.8" r="5.5" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="384.1" cy="170.4" r="5.5" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="366.5" cy="185.2" r="5.5" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="343.5" cy="185.2" r="5.5" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="325.9" cy="170.4" r="5.5" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="321.9" cy="147.8" r="5.5" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="333.4" cy="127.9" r="6.5" fill="#c0392b"/>
+<circle cx="505" cy="160.8" r="40.8" fill="none" stroke="#9aa3ad" stroke-width="1.5"/>
+<circle cx="505.0" cy="120.0" r="6.5" fill="#c0392b"/>
+<circle cx="527.1" cy="126.5" r="6.5" fill="#c0392b"/>
+<circle cx="542.1" cy="143.9" r="5.5" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="545.4" cy="166.6" r="5.5" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="535.8" cy="187.5" r="5.5" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="516.5" cy="200.0" r="5.5" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="493.5" cy="200.0" r="5.5" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="474.2" cy="187.5" r="5.5" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="464.6" cy="166.6" r="5.5" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="467.9" cy="143.9" r="5.5" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="482.9" cy="126.5" r="6.5" fill="#c0392b"/>
+<line x1="668" y1="120" x2="932" y2="120" stroke="#9aa3ad" stroke-width="1.5"/>
+<circle cx="685.0" cy="120.0" r="5.5" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="708.0" cy="120.0" r="5.5" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="731.0" cy="120.0" r="5.5" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="754.0" cy="120.0" r="5.5" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="777.0" cy="120.0" r="6.5" fill="#c0392b"/>
+<circle cx="800.0" cy="120.0" r="6.5" fill="#c0392b"/>
+<circle cx="823.0" cy="120.0" r="6.5" fill="#c0392b"/>
+<circle cx="846.0" cy="120.0" r="5.5" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="869.0" cy="120.0" r="5.5" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="892.0" cy="120.0" r="5.5" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="915.0" cy="120.0" r="5.5" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text x="657" y="125" text-anchor="middle" fill="#222222" font-size="18">...</text>
+<text x="944" y="125" text-anchor="middle" fill="#222222" font-size="18">...</text>
+<line x1="40" y1="300" x2="800" y2="300" stroke="#9aa3ad" stroke-width="1.5"/>
+<circle cx="85" cy="300" r="6" fill="#1f5fa8"/>
+<text x="85" y="328" text-anchor="middle" fill="#1f5fa8" font-size="16" font-weight="bold">Alt(5)</text>
+<text x="85" y="348" text-anchor="middle" fill="#222222" font-size="14">5 beads</text>
+<circle cx="215" cy="300" r="6" fill="#1f5fa8"/>
+<text x="215" y="328" text-anchor="middle" fill="#1f5fa8" font-size="16" font-weight="bold">Alt(7)</text>
+<text x="215" y="348" text-anchor="middle" fill="#222222" font-size="14">7 beads</text>
+<circle cx="355" cy="300" r="6" fill="#1f5fa8"/>
+<text x="355" y="328" text-anchor="middle" fill="#1f5fa8" font-size="16" font-weight="bold">Alt(9)</text>
+<text x="355" y="348" text-anchor="middle" fill="#222222" font-size="14">9 beads</text>
+<circle cx="505" cy="300" r="6" fill="#1f5fa8"/>
+<text x="505" y="328" text-anchor="middle" fill="#1f5fa8" font-size="16" font-weight="bold">Alt(11)</text>
+<text x="505" y="348" text-anchor="middle" fill="#222222" font-size="14">11 beads</text>
+<circle cx="584.6" cy="300" r="4.3" fill="#1f5fa8"/>
+<circle cx="642.8" cy="300" r="3.7" fill="#1f5fa8"/>
+<circle cx="685.2" cy="300" r="3.2" fill="#1f5fa8"/>
+<circle cx="716.2" cy="300" r="2.7" fill="#1f5fa8"/>
+<circle cx="738.8" cy="300" r="2.4" fill="#1f5fa8"/>
+<circle cx="755.4" cy="300" r="2.0" fill="#1f5fa8"/>
+<circle cx="767.4" cy="300" r="1.7" fill="#1f5fa8"/>
+<circle cx="776.2" cy="300" r="1.6" fill="#1f5fa8"/>
+<circle cx="782.6" cy="300" r="1.6" fill="#1f5fa8"/>
+<circle cx="787.3" cy="300" r="1.6" fill="#1f5fa8"/>
+<text x="640" y="328" text-anchor="middle" fill="#222222" font-size="14">13, 15, 17, ...</text>
+<circle cx="800" cy="300" r="8" fill="#c0392b"/>
+<text x="810" y="328" text-anchor="middle" fill="#c0392b" font-size="16" font-weight="bold">the prime at infinity</text>
+<text x="810" y="348" text-anchor="middle" fill="#222222" font-size="14">endless row of beads</text>
+<text x="480" y="34" text-anchor="middle" fill="#222222" font-size="18" font-weight="bold">One group, and the row of its primes</text>
+<text x="480" y="60" text-anchor="middle" fill="#222222" font-size="15">Button a: the beads in the three red places change places in a circle. Button b: all beads move on by one place.</text>
+<text x="480" y="392" text-anchor="middle" fill="#222222" font-size="15">Near the red beads a bigger ring looks more and more like a straight line. The line is the limit of the rings,</text>
+<text x="480" y="413" text-anchor="middle" fill="#222222" font-size="15">and what the two buttons do on the line is one more prime. It is the only one that cannot be cut off.</text>
+</svg>
