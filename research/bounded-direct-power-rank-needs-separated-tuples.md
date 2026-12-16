@@ -47,7 +47,7 @@ Bestvina's list *Questions in Geometric Group Theory* (version of July 2004).
   replaced by "relatively hyperbolic", not even for torsion-free CAT(0) groups.
   This is an easy consequence of the theorem of Wiegold and Wilson. The
   conjecture itself is not touched; see
-  `wise-and-wiegold-direct-power-predictions-clash`.
+  `wise-and-wiegold-direct-power-predictions-clash`. We do not continue this.
 
 **Credit for part 1.** For `k = 1` a separated set is, up to a translation, what
 Stewart and Wiegold (Bull. Austral. Math. Soc. 40, 1989) call a Meier set. They
@@ -69,4 +69,5 @@ AI reader. No human expert has checked it. We searched the web for growth
 sequences of direct powers, for infinite simple groups, free products and
 relatively hyperbolic groups, and read Bridson's paper in part. We found neither
 part 1 in this form nor the example `Γ * Γ`. We could not open the papers of
-Wiegold and Wilson (1978) and of Wise (2002), so either may be there.
+Wiegold and Wilson (1978) and of Wise (2002), so either may be there. Of Wise's
+paper we saw only the abstract, which states the conjecture.

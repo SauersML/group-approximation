@@ -29,6 +29,13 @@ over distinct subgroups isomorphic to F_2?" The answer is yes. The remark under 
 problem asks for families of hyperbolic-hyperbolic splittings. The splittings over
 `C_{2k}`, `k ∈ Z`, are such a family, by part 4.
 
+**What it does not answer.** An older print of the question, Question 7.5 in
+Bestvina's *Questions in Geometric Group Theory* (version of July 2004), asks for a
+torsion-free group. Our `G` has elements of order 2: the group `V_1` in the proof is a
+nontrivial quotient of the triangle group `(2,3,7)`, and if the generator of order 2
+died there, the other one would have an order dividing 3 and 7. (This paragraph was
+added after the reading.)
+
 **The picture.** Over `Z`, infinite families of splittings that cross each other
 come from the simple closed curves on a surface. Here they come from the arcs on
 an annulus that join its two boundary circles, and `τ` is the Dehn twist. The

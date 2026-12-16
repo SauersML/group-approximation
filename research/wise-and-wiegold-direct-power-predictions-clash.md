@@ -38,7 +38,7 @@ whether both do. For a single infinite hyperbolic group `H` without nontrivial
 finite quotients exactly one of them fails, and by
 `bounded-direct-power-rank-needs-separated-tuples` the question is: is there a `k`
 such that `H^k` contains arbitrarily large finite sets of tuples that stay
-pairwise different in every nontrivial quotient of `H`?
+pairwise different in every nontrivial quotient of `H`? We do not continue this.
 
 ## Status
 
