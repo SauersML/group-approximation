@@ -7,7 +7,7 @@ artifacts:
   - experiments/m11-separated-loop-host-2026-09-18/separated_loop_checks.py
   - experiments/m11-separated-loop-host-2026-09-18/separated_loop_checks.out
 distinct_from:
-  m11-odometer-free-host-is-not-finitely-presented: that kills R'' = <M_11, b, c> through its non-finitely-presented loop subgroup at 1^infinity; this is the redesign proposed there, whose loop subgroups are finitely presented, and it is stopped at FP_10 by a character rather than at FP_2.
+  m11-odometer-free-host-is-not-finitely-presented: that kills R'' = <M_11, b, c> through its non-finitely-presented loop subgroup at 1^infinity; this is the redesign proposed there, whose loop subgroups are finitely presented, and it is stopped by a character, not by a loop subgroup.
   m11-torsion-linear-host-has-b1-one: that group has b_1 = 1 from an odometer state; this group has no odometer, and its character is the loop character at 4^infinity.
   fp-self-similar-finitely-supported-loops-give-characters: that is the general loop-character theorem; this applies it to one explicit candidate.
 ---
@@ -49,22 +49,22 @@ This is the design proposed at the end of `m11-odometer-free-host-is-not-finitel
    Tits host `(R' ≀ M_12) *_{R'×R'} (R' ≀ M_12)` this is not decided. An earlier version excluded `FP_{10}`
    for the host, and called it simple, from false lemmas
    (`tree-amalgams-of-self-replicating-groups`). The host is **not simple**: its abelianization is
-   `Z`. `FP_2` of `R'` is not obstructed by
-   anything on the graph:
+   `Z`. `R'` is not of type `FP_2` either, and so not
+   finitely presented, because `b_1 = 1` (`fully-self-replicating-fp2-groups-have-odd-cyclic-h1`, item 3; corrected
+   2026-12-16). The other tests do not see this:
    - `b_1 = 1` meets the bound of `fully-self-replicating-fp-infinity-groups-are-acyclic`
      item 3(d), and one odd class gives no excess in degree 2;
    - the ray-loop test passes (item 3);
    - Bartholdi's theorem does not apply, and Σ-invariants, `L²` invariants and congruence
      quotients are blind.
 
-   Finite presentation of `R'` is open.
 
 **Answers to the three checks.** (1) Yes: fully self-replicating. (2) Yes: `c'` has infinite
 order. (3) No: `H_1(R')` is infinite. The separation of loop rays that saves the ray-loop test
 is exactly what makes the loop cocycle at `4^∞` finitely supported, and hence produces the
 character.
 
-**What is left for the Tits route of `boone-higman-conjecture`.** A candidate that can be
-`FP_∞` must have infinitely supported loop cocycles, while keeping its loop groups finitely
-presented. `m11-balanced-loop-host-has-finite-h1` gives such a candidate. It adds the exit
+**What is left for the Tits route of `boone-higman-conjecture`.** No fully self-replicating
+candidate is `FP_∞` (`self-wreathing-groups-are-not-fp-infinity`, item 3). One with finite `H_1` must have
+infinitely supported loop cocycles, while keeping its loop groups finitely presented. `m11-balanced-loop-host-has-finite-h1` gives such a candidate. It adds the exit
 `c°^{−1}` at letter `6`, and this gives `H_1` finite, unconditionally.

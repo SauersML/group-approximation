@@ -45,7 +45,8 @@ it is now `g`, which has `a`-exponent `0`, instead of `a`.
    involves only the primes `5` and `11`. So `b_1(R') = 1`. The `a`-exponent sum
    survives, by the stable-cycle descent of the dead node.
 4. **Where `R'` stands against the known obstructions.**
-   - **FP_2 is unobstructed.** The acyclicity bound `b_1 ≤ 1` (item 3(d) there) holds. One
+   - **FP_2 fails**, because `b_1 = 1` (`fully-self-replicating-fp2-groups-have-odd-cyclic-h1`,
+     item 3; corrected 2026-12-16). The older tests do not see it. The acyclicity bound `b_1 ≤ 1` (item 3(d) there) holds. One
      odd class in degree 1 gives no excess `E_2`, so that theorem forces nothing in
      `H_2`. Bartholdi's theorem does not apply, since `R'` is not contracting.
      Characters, Σ-invariants and L² invariants are blind for all such groups

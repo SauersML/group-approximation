@@ -29,7 +29,7 @@ Given the preprint of Kun--Thom named below, the case `k_0 = Z` answers Question
 - These groups are not hyperlinear either. This is not part of the statement above, because it needs a second preprint: Alekseev--Liu--Thom, arXiv:2609.37761v2, Corollary D
   (`group-ring-elementary-groups-nonhyperlinear`). That corollary alone would also give "not sofic".
 
-The core of that preprint for our purpose, its Theorem 4.1, has since been proved in Lean in this repository (`GroupApproximation/KunThom/CompressorNormalizationCore.lean`).
+The core of the preprint of Kun and Thom for our purpose, its Theorem 4.1, has since been proved in Lean in this repository (`GroupApproximation/KunThom/CompressorNormalizationCore.lean`).
 
 **Finitely presented examples** in positive characteristic: `fp-linear-sofic-nonsofic-group`.
 
@@ -38,7 +38,7 @@ Bartholdi--Kaimanovich--Nekrashevych for amenability of bounded automata groups.
 
 **Review (2026-12-15).** Three fresh AI referees, each asked to break the whole argument and not told of each other's results, read it for `m = 3` and `k_0 = Z` or `F_p` and found
 no gap. One of them also read the proof of Theorem B of Kun--Thom in the source. A fourth read the version for all `m >= 3` and all finite fields. It found that the proof of linear
-soficity did not cover fields `K` that do not contain `F_q`, and a wrong subring in the infranormality step for non-prime `q`; both are repaired. Nothing here is machine-checked.
+soficity did not cover fields `K` that do not contain `F_q`, and a wrong subring in the infranormality step for non-prime `q`; both are repaired. Nothing here is machine-checked, except Theorem 4.1 of Kun and Thom (see above).
 
 A fifth was given only Theorem B of Kun--Thom and the definition of the two groups, without our argument. It checked every hypothesis word for word, with its own proofs, in version 3
 of the preprint, and confirmed that the theorem applies.

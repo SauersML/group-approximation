@@ -2,7 +2,7 @@
 rg: 2
 id: m11-odometer-free-linear-host-h1-is-z55-squared
 kind: claim
-title: The odometer-free linear-activity group R'' = <M_11, b, c>, c = (c, b alpha, 1, ..., 1), is fully self-replicating, amenable and non-contracting, with H_1(R''; Z) = (Z/55)^2 exactly; so b_1 = 0 and R'' passes every known homological obstruction to finite presentation, including the FP_infinity prime condition; its Tits host is finitely generated and not simple
+title: The odometer-free linear-activity group R'' = <M_11, b, c>, c = (c, b alpha, 1, ..., 1), is fully self-replicating, amenable and non-contracting, with H_1(R''; Z) = (Z/55)^2 exactly; so b_1 = 0 and R'' passes the acyclicity bounds, but it is not FP_2, since H_1 is not cyclic; its Tits host is finitely generated and not simple
 artifacts:
   - experiments/m11-torsion-linear-host-2026-09-18/odometer_free_host.py
   - experiments/m11-torsion-linear-host-2026-09-18/odometer_free_host.out
@@ -49,8 +49,9 @@ the products `bπ`.
    mod `55`. Along the way, `H_1(R_0; Z) ≅ Z/55` via `e_b`. So `b_1(R'') = 0`, and
    `H_1(R''; k) = 0` for every field `k` whose characteristic does not divide
    `|M_11| = 2^4 · 3^2 · 5 · 11`.
-4. **Where `R''` stands against the known obstructions.** Every one of the following
-   passes:
+4. **Where `R''` stands against the known obstructions.** `R''` is not of type `FP_2`, because `H_1` is not
+   cyclic (`fully-self-replicating-fp2-groups-have-odd-cyclic-h1`, item 3; corrected 2026-12-16). The following
+   tests do not see this:
    - `b_1 ≤ 1`, and more strongly `H_1(R''; k) = 0` for `char k ∤ |M_11|`. This covers
      item 3(d) of `fully-self-replicating-fp-infinity-groups-are-acyclic`.
    - `R''^{ab}` is finite, with primes `5, 11` dividing `|M_11|`. This is the `FP_{d−1}`
@@ -60,9 +61,6 @@ the products `bπ`.
    - Contracting obstructions are out, since `R''` is not contracting.
    - Characters, Σ-invariants, L² invariants and congruence quotients are blind, as for
      every such group.
-
-   `R''` is the first non-contracting fully self-replicating `M_11` group on the graph for
-   which no homological obstruction to type `FP_∞` is known in degree 1.
 5. **Tits host.** By `tits-hosts-for-transitive-local-actions`,
    `Γ⁺ = (R'' ≀ M_12) *_{R''×R''} (R'' ≀ M_12)` is a finitely generated group. It is
    finitely presented, or of type `F_∞`, if `R''` is. An earlier version said "if and only if", and
@@ -74,7 +72,8 @@ the products `bπ`.
 - The degree-1 test is passed, and the next test is `H_2`. Item 3(a) of the acyclicity node
   says that if `R''` is of type `FP_{20}`, then `H_2(R''; Q) = 0`. A computation of `H_2(R''; Q)`, for example
   from the relators of the L-presented cover over `⟨b, u⟩` and `M_11`, is the next check.
-- Finite presentability of `R''` is open. The candidate relators are
+- `R''` is not finitely presented (item 4, and `m11-odometer-free-host-is-not-finitely-presented`). The relators that were
+  considered are
   `u^{55}`, `b^{55}`, the `M_11` relators, and commutation of `R''` elements with disjoint
   supports, closed under the section substitution.
 

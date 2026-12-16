@@ -88,10 +88,9 @@ stable section-cycles, as proposed under "What the next candidate needs" in
 the ambient group `𝒪_d`, so no relation of any subgroup can carry flux.
 
 **What survives.**
-- For finite presentation: candidates in `𝒪_d` whose singular germs all have slope zero, for
-  example a variant of `c` with sections `a` at digit `0` and `a^{−1}` at digit `1`, and which may
-  still contain the odometer.
-- For `FP_{d−1}`: candidates with `A ≡ B ≡ 0`.
+- For finite presentation, and for `FP_{d−1}`: candidates with `A ≡ B ≡ 0`. An earlier version allowed the
+  odometer in the case of finite presentation. That is wrong: it gives `b_1 ≥ 1`, which excludes `FP_2`
+  (`fully-self-replicating-fp2-groups-have-odd-cyclic-h1`, item 3; corrected 2026-12-16).
 - Candidates outside `𝒪_d` for every digit identification `σ`, that is, groups not contained in
   the singular extension of any odometer's orbit relation.
 
