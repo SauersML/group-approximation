@@ -45,7 +45,7 @@ integrated on 2026-09-20. The linked artifact is an edited reconstruction of
 Sections 4–10, not a verbatim archival copy or a review certificate. The
 new conditional synthesis route requires the unresolved structural theorem
 `padded-abstract-rn-local-derived-normal-subgroup-theorem`, the existing
-abstract RN finite-presentation theorem, and the explicitly repaired
+abstract RN finite-presentation theorem, and the explicitly modified
 Bartholdi–Mitrofanov input. It is not an unconditional proof submission and
 is not Lean verified. No priority or novelty determination is asserted.
 

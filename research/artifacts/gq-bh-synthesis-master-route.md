@@ -206,7 +206,7 @@ Lead synthesis of the BH swarm, lane `bh-synth-lead`.
   - (P2) is REFUTED by an explicit two-class-transposition product with finite cycles and infinite order
     (82aa08a416). So the 3-generator case of 18.47(a) is open again.
   - 18.47(a) for finitely many class transpositions is undecidable (1311695095, in review).
-- **Birget route.** A possible proof gap in Bartholdi–Mitrofanov Prop. 2.4 has been found, with a repair using a
+- **Birget route.** One step of the printed proof of Bartholdi–Mitrofanov Prop. 2.4 we could not follow; a variant uses a
   partner supported on 0*1A^ω (8a7ca6bacd, 3e2cc67b22). Both are under independent review. The A″-dependent
   nodes are marked conditional until it passes.
 - **Q4.7.** Lemma B passes (7ff5a6abf0). The compression lemma is the one remaining step.

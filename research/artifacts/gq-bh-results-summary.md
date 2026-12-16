@@ -238,20 +238,23 @@ Not counted:
   St_10(R_L) is an explicit fp group containing every GL_n(Q) (Kourovka 14.10(c) = BBMZ 2.7; gq
   swarm, refereed). GL_n(Q) in an fp **simple** group, BBMZ 5.3(5), is OPEN.
 
-## 6. Possible errors found in the literature (lane findings, for expert confirmation)
+## 6. Places in the literature that we could not follow (lane findings)
 
-- **FFWZ 2603.24687, Lemma 4.9(i),** fails for non-faithful actions
-  (`ffwz-nonfaithful-stein-stabilizers-contain-canonical-kernel`). Referee c confirmed the gap is
-  genuine. Our proof of their §1.2 conjecture avoids it.
-- **Belk–Zaremsky `lem:VE_conn`:** the conclusion is true, but the proof has two errors. The
-  node's N1 note fixed one, and referee c supplied a repair for the second
+These are readings by AI agents. No human expert has looked at them, and we may misunderstand the texts.
+
+- **FFWZ 2603.24687, Lemma 4.9(i):** for non-faithful actions we compute larger stabilizers and could not follow the
+  proof (`ffwz-nonfaithful-stein-stabilizers-contain-canonical-kernel`). Referee c read it in the same way.
+  Our proof of their §1.2 conjecture does not use this lemma.
+- **Belk–Zaremsky `lem:VE_conn`:** we use the statement and could not follow two steps of its proof. The
+  node's N1 note gives an argument for one, and referee c for the other
   (`gq-bh-referee-c-conjecture-h-and-ffwz.md`, W1).
-- **Kojima–Sheng 2603.18410:** the two-generator torsion criterion is false in V ([R] a).
-- **arXiv:2609.01868:** in the Theorem A representation every lamp acts the same way, so it is not
-  faithful. Their Theorem B item (3), deduced from Theorem A, fails with it.
+- **Kojima–Sheng 2603.18410:** our example in V does not agree with the two-generator torsion criterion as we read it
+  ([R] a). We do not use the criterion.
+- **arXiv:2609.01868:** as we compute the representation of Theorem A for one group, every lamp acts in the same way. So
+  we do not see why it is faithful there, and we do not use Theorem B item (3), which is deduced from Theorem A.
 - **Amir–Lazarovich 2605.09493,** Discussion l.2386–2407: their fp simple lattices have torsion,
   hence infinite cohomological dimension (`amir-lazarovich-simple-lattices-have-torsion`, [LP]). So
-  they do not answer Kourovka 21.46, which stays OPEN.
+  by our computation, which nobody has reviewed, they do not answer Kourovka 21.46, and we keep it OPEN.
 
 ## 7. The mechanisms: what the day teaches about general BH
 

@@ -33,8 +33,7 @@ Brin--Thompson group of `P ↷ Ω` (FFWZ Definition 2.12), and let `M = SK_P` be
 kernel.
 
 - **Finite presentation.** `H` is finitely presented, by `abstract-twisted-bt-type-fn-criterion`
-  item 2. That is the non-faithful case, proved on main by a route that avoids the gap in
-  FFWZ's proof.
+  item 2. That is the non-faithful case, proved on main by a route of its own.
 - **Relative simplicity.** FFWZ Theorem 3.6 (Theorem A) says every proper normal subgroup of
   `SV_P` lies in `SK_P`, imported in `abstract-btb-pairs-fp-and-relatively-simple`. This gives
   item 1.
@@ -99,7 +98,7 @@ The rest of the argument:
   then gives a contradiction. This is correct.
 - **The one external dependency is that `H = SV_P` is finitely presented.** It rests on FFWZ
   Theorem B (fp iff type [A_2], non-faithful case). That theorem is stated in their paper,
-  but the repo records a gap in its printed proof. The node therefore invokes
+  but we could not follow one step of its printed proof. The node therefore invokes
   `abstract-twisted-bt-type-fn-criterion` item 2, which I did not referee here. Referee that
   node before citing part 2 unconditionally.
 - **Reading of "sharply embeds" for pairs.** The same equality reading is used; see the

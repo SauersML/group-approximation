@@ -17,19 +17,19 @@ Main node: `research/birget-question-via-decidable-bartholdi-mitrofanov-hosts.md
 2. **Reduction.** Birget "no cap" follows from (a) + (c) for one family: (a) a hard word problem, and (c) a
    finitely generated lift ideal. Solvability, formerly item (b), is automatic by Kuznetsov. Referee bh-ref-e,
    03514e0598.
-3. **Bartholdi–Mitrofanov Proposition 2.4.** In arXiv v1 and v4 the printed proof has a gap, and `[g,u] ≠ 1`
-   for every machine. Replacing `u` by a partner `p` supported on `0^*1A^ω` restores Proposition 2.4′ and
-   Theorems A and A″ for `G′_M = ⟨Φ_M, p, p′⟩`.
+3. **Bartholdi–Mitrofanov Proposition 2.4.** We could not follow one step of the printed proof in arXiv v1 and v4: as we read
+   the table, `[g,u] ≠ 1` for every machine. No human expert has looked at this. With a partner `p` supported on
+   `0^*1A^ω` in the place of `u` we have Proposition 2.4′ and Theorems A and A″ for `G′_M = ⟨Φ_M, p, p′⟩`.
    - Node `bartholdi-mitrofanov-proposition-2-4-gap-and-repair`, e83e0ac345; referee bh-ref-f PASS,
      6747a7e43d.
-   - The published version was not checked, and the authors have not been contacted (the user's call).
+   - The published version was not checked.
 4. **(a) holds for `G′_M`** once the machine uses Minsky's encoded input with a doubly exponential rescaling.
    bh-ref-e.
 5. **Survival criterion.** Take a self-or-trivial recursion, or a weighted one where each section of a
    generator is itself, a lighter generator, or trivial. If every survival-graph loop group has a finitely
    presented image, then (c) holds. Referee bh-ref-f PASS, 6747a7e43d.
 6. **(c) holds** for the calibration machine, for the increment loop `G_1` (loop images `D₁₂` and `Z`), for
-   the repaired `G′_1` (loop images `Z/2 × D₁₂` and `Z`), and for the ternary core `Q`, where
+   the modified `G′_1` (loop images `Z/2 × D₁₂` and `Z`), and for the ternary core `Q`, where
    `N_Q = ⟨⟨b²⟩⟩_lift`. Referee bh-ref-f PASS, e733763d78 and 6747a7e43d.
 7. **(c) fails** for Theorem A″'s universal machine, by Kuznetsov and the transfer lemma.
 

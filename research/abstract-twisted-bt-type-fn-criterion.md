@@ -5,7 +5,7 @@ kind: claim
 title: For every action G on S, the abstract twisted Brin--Thompson group SV_G is finitely presented iff the action is of type [A_2], of type F_n iff it is of type [A_n], and of type FP_n iff it is of type [HA_n]
 distinct_from:
   twisted-brin-thompson-type-fn-criterion: that is the faithful case (Belk--Zaremsky's conjecture); this removes faithfulness, answering the Fournier-Facio--Wu--Zaremsky conjecture for abstract twisted Brin--Thompson groups.
-  abstract-btb-pairs-fp-and-relatively-simple: that imports FFWZ Theorem 4.1(ii) for type [A_2]; this re-proves the sufficiency half of that theorem by a route that avoids the gap recorded in ffwz-nonfaithful-stein-stabilizers-contain-canonical-kernel.
+  abstract-btb-pairs-fp-and-relatively-simple: that imports FFWZ Theorem 4.1(ii) for type [A_2]; this proves the sufficiency half of that theorem by another route, which does not use the step discussed in ffwz-nonfaithful-stein-stabilizers-contain-canonical-kernel.
   twisted-brin-thompson-type-fn-implies-type-an: that is the necessity half for all n, proved by FFWZ through a quasi-retraction; this adds sufficiency for every action.
 ---
 
@@ -32,8 +32,9 @@ Its quasi-retraction (Proposition 4.17) is cited together with the realization o
 twists in `G` well defined.
 Sufficiency is new here:
 - in item 1, for every `n ≥ 3`;
-- in items 2 and 3, for non-faithful actions: FFWZ Theorem B(ii), (iii) had a proof with a
-  gap, recorded in `ffwz-nonfaithful-stein-stabilizers-contain-canonical-kernel`.
+- in items 2 and 3, for non-faithful actions: FFWZ state this as Theorem B(ii), (iii). We
+  could not follow one step of their proof in this case; see
+  `ffwz-nonfaithful-stein-stabilizers-contain-canonical-kernel`.
 
 **FFWZ's conjecture.** Item 3 is the conjecture FFWZ state in their §1.2 (text lines
 115–117): "we conjecture that SV_G is of type F_n if and only if G ↷ S is of type [A_n]".
@@ -56,8 +57,8 @@ Sufficiency is new here:
 - `abstract-btb-pairs-fp-and-relatively-simple`, item 1, and the nodes resting on it
   (`relatively-simple-removal-via-twisted-product-actor`,
   `relatively-simple-removal-between-pbh-and-bh-of-quotient`,
-  `bh-product-closure-via-relatively-simple-kernel-removal`, and the others listed on the gap
-  node) are supported again by this node in place of the FFWZ proof. Their owners should add
+  `bh-product-closure-via-relatively-simple-kernel-removal`, and the others listed on that
+  node) can use this node in place of the FFWZ proof. Their owners should add
   it as a requirement.
 - FFWZ Theorem C (Boone--Higman implies relative permutational Boone--Higman), in its "hence"
   form, is again fully proved: every finitely presented simple group sharply embeds in a

@@ -42,6 +42,6 @@ Then:
 A non-faithful action is a faithful action with invisible coordinates. Every statement about
 abstract twisted Brin--Thompson groups can be read inside a faithful groupoid of Cantor
 homeomorphisms, where the Belk--Zaremsky machinery applies (splits, partitions, twisted
-permutations, stabilizers of Stein cells). This is what repairs the non-faithful finiteness
+permutations, stabilizers of Stein cells). This is what gives the non-faithful finiteness
 theory (`abstract-twisted-bt-type-fn-criterion`) and with it the relative permutational
 route.

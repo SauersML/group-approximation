@@ -1,5 +1,7 @@
 # Referee report (gq-referee-c, independent second proof-gap pass): Belk–Zaremsky Conjecture H and the FFWZ §1.2 conjecture
 
+**Note on the wording (2026-12-16).** This report was written by an AI agent and is left as it was. Where it says that a printed proof of other authors has a gap or an error, this is that agent's reading. No human expert has looked at it, and we may misunderstand the text. The claim pages say only what we use and prove.
+
 **Reviewed** (lane bh-typeA-universal), read with `git show 2921c743f:<path>`. The nodes are
 unchanged in mathematical content at origin/main b72d5921a; only status lines changed since.
 - **Item (1).** `twisted-brin-thompson-type-fn-criterion`, with route

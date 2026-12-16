@@ -2,7 +2,7 @@
 rg: 2
 id: padded-abstract-rn-perfect-decidable-witness-via-structure
 kind: route
-title: Pad the repaired hard recursion, compute finite abelianization, and apply the explicit abstract RN structural theorem
+title: Pad the modified hard recursion, compute finite abelianization, and apply the explicit abstract RN structural theorem
 target: padded-abstract-rn-perfect-decidable-nonrecursive-kernel
 requires:
   - bartholdi-mitrofanov-proposition-2-4-gap-and-repair
@@ -17,7 +17,7 @@ manuscript has already been proved or refereed. The third prerequisite is
 unresolved. Sections 4–10 of the artifact supply the detailed argument for
 the implication; the structural prerequisite is used at Sections 7 and 9.
 
-The repaired Bartholdi–Mitrofanov input provides a finite free recursion
+The modified Bartholdi–Mitrofanov input provides a finite free recursion
 with nonrecursive, co-c.e. tree kernel `N`. Add `k` fixed state-preserving
 letters with `D=d+k` even and `k−1>||A||₁`. The padded recursion is injective
 and has the same tree kernel. The abstract presentation gives a finitely

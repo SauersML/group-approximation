@@ -49,7 +49,7 @@ this claim is ESTABLISHED.
   `non-removable-a2-kernel-from-nonrecursive-mixed-identities`). No route from it to
   this claim is recorded here.
 
-**Correction (2026-09-19).** As printed in the arXiv versions, Bartholdi–Mitrofanov's Theorem A″ rests on their Proposition 2.4, whose proof has a gap. There `[g,u] ≠ 1` for every machine. It is repaired by replacing `u` with a partner `p` supported on `0^*1A^ω`; see `bartholdi-mitrofanov-proposition-2-4-gap-and-repair` (referee bh-ref-f PASS, 6747a7e43d). Theorem A″ holds for the repaired table `G′_M = ⟨Φ_M, p, p′⟩`. The witness uses the repaired recursion table, which includes `p` and `p′`.
+**Which table is used (2026-09-19, reworded 2026-12-16).** Bartholdi–Mitrofanov's Theorem A″ rests on their Proposition 2.4. We could not follow one step of its proof in the arXiv versions: as we read the table, `[g,u] ≠ 1` for every machine. No human expert has looked at this, and we may misunderstand the table. So we use a variant with a partner `p`, supported on `0^*1A^ω`, in the place of `u`; see `bartholdi-mitrofanov-proposition-2-4-gap-and-repair` (referee bh-ref-f PASS, 6747a7e43d). Theorem A″ holds for this modified table `G′_M = ⟨Φ_M, p, p′⟩`. The witness uses the modified recursion table, which includes `p` and `p′`.
 
 ## Attempts
 

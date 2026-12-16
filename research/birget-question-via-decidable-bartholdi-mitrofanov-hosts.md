@@ -2,7 +2,7 @@
 rg: 2
 id: birget-question-via-decidable-bartholdi-mitrofanov-hosts
 kind: claim
-title: A hard Bartholdi–Mitrofanov group whose relator kernel is a finitely generated lift ideal would answer Birget's cap question negatively (no cap), since Zaremsky's embedding transfers verbatim to lift-ideal kernels; the route needs no finitely presented self-similar group; item (a) uses the repaired family G′_M, after a gap in the printed proof of Bartholdi–Mitrofanov Proposition 2.4
+title: A hard Bartholdi–Mitrofanov group whose relator kernel is a finitely generated lift ideal would answer Birget's cap question negatively (no cap), since Zaremsky's embedding transfers verbatim to lift-ideal kernels; the route needs no finitely presented self-similar group; item (a) uses the modified family G′_M, in which a partner p takes the place of the element u of Bartholdi–Mitrofanov Proposition 2.4
 distinct_from:
   fp-simple-groups-with-arbitrarily-complex-word-problem: that is the "no cap" form of Birget's question; this is a sufficient condition for it, through V_d(G) for a functionally recursive G, and never needs a finitely presented self-similar group.
   fp-self-similar-groups-with-arbitrarily-hard-word-problem: that asks for finitely presented self-similar (hence residually finite) hard groups; this asks only for functionally recursive hard groups with a finitely generated lift ideal, a strictly weaker hypothesis on the input.
@@ -88,8 +88,8 @@ Bartholdi–Mitrofanov, arXiv:1710.10109 (Groups Geom. Dyn. 2020), §2, read in 
 - **Rules for a type I (increment) state `s_i -> s_j`.** `Φ(0,sᵢ)=(sⱼ,𝐢₁)`, `Φ(𝐢₁,sᵢ)=(ϵ,0)`,
   `Φ(𝐢₁,x)=(x²,𝐢₁)`, `Φ(𝐢₁,y)=(y,𝐢₁)`.
 - **Proposition 2.4.** "The Minsky machine 𝐌 halts if and only if [(s*xy)t(s*xy)^-1,u]≠1 in ⟨Φ𝐌⟩". So `w_n` is
-  **nontrivial iff `M` halts** from `(s_*, 0, n)`, as printed. Its printed proof has a gap, repaired below by
-  replacing `u` with `p`; see `bartholdi-mitrofanov-proposition-2-4-gap-and-repair`.
+  **nontrivial iff `M` halts** from `(s_*, 0, n)`, as printed. We could not follow one step of the printed proof, so
+  below we use `p` in the place of `u`; see `bartholdi-mitrofanov-proposition-2-4-gap-and-repair`.
 
 **(a), repaired as bh-ref-e showed.** A two-counter machine cannot read its input directly as a counter value
 (Schroeppel). So:
@@ -99,9 +99,9 @@ Bartholdi–Mitrofanov, arXiv:1710.10109 (Groups Geom. Dyn. 2020), §2, read in 
 - An algorithm for `WP(⟨Φ_M⟩)` in time `T(l)` therefore decides `X` in time `T(C·2^(2^x)) + O(2^(2^x))`.
 - By the time hierarchy theorem, some decidable `X` beats every such bound, so (a) holds for that `M`.
 
-**(a) uses the repaired family `G′_M`.** In the arXiv versions, the printed proof of Proposition 2.4 has a gap:
-`[g,u] ≠ 1` for every machine. See `bartholdi-mitrofanov-proposition-2-4-gap-and-repair`, confirmed at source
-by bh-ref-f (6747a7e43d).
+**(a) uses the modified family `G′_M`.** As we read the arXiv versions, `[g,u] ≠ 1` for every machine, and we could not
+follow the printed proof of Proposition 2.4 at this point. No human expert has looked at this, and we may misunderstand the
+table. See `bartholdi-mitrofanov-proposition-2-4-gap-and-repair`; bh-ref-f read the source in the same way (6747a7e43d).
 - Replacing `u` by the partner `p`, which is supported on `0^* 1 A^ω`, gives Proposition 2.4′: `M` halts from
   `(s_*, 0, n)` iff `[g_n, p] ≠ 1`.
 - The argument for (a) above then runs verbatim for `G′_M = ⟨Φ_M, p, p′⟩`, and the route uses `G′_M`
@@ -155,7 +155,7 @@ The ternary core `Q` is the case where `Σ` has loop images `⟨b⟩ ≅ Z/2` an
      necessity half gives (c).
    - `x` and `y` are trivial and go into `R`, since `x|_0 = x`. Equivalently, drop them from `S`.
    - This calibration says nothing about hardness.
-2. **The full increment loop `G_1`, and the repaired `G′_1`. (c) holds for both** (lane proof by the survival
+2. **The full increment loop `G_1`, and the modified `G′_1`. (c) holds for both** (lane proof by the survival
    criterion; referee bh-ref-f PASS, 6747a7e43d, with the `s_†` correction applied).
    - **Recursions.** `A = {0,1,†₁,†₂,𝐢₁}`, with sections listed at `0, 1, †₁, †₂, 𝐢₁`, and
      `S = {α, b, t, u}^(±1)`. The generators `x` and `y` are trivial and dropped, which Theorem A's invariance
@@ -196,7 +196,7 @@ The ternary core `Q` is the case where `Σ` has loop images `⟨b⟩ ≅ Z/2` an
      and `y` act nontrivially, and an increment gives `x|_(𝐢₁) = x²`. That recursion is not self-or-trivial and
      grows word length, so the lemma needs a weighted version, in which doubling at increments is paid for by
      halving at decrements. The first test is an increment/decrement loop.
-3. **The universal machine of Theorem A″, for the repaired table `G′_M`: (c) fails.** Its word problem is undecidable, by Theorem A″ for `G′_M`. If its kernel were a
+3. **The universal machine of Theorem A″, for the modified table `G′_M`: (c) fails.** Its word problem is undecidable, by Theorem A″ for `G′_M`. If its kernel were a
    finitely generated lift ideal, the transfer lemma would put `G` in a finitely presented simple group, whose
    finitely generated subgroups have solvable word problem (Kuznetsov). So its relator kernel is **not** a
    finitely generated lift ideal.

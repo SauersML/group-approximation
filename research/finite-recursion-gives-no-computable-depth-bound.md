@@ -13,7 +13,7 @@ distinct_from:
 Referee bh-ref-t0 PASS (14b9c876b6). One wording fix is applied: a uniform bound *implies* the negation of the
 hard-WP target and is not equivalent to it.
 
-**Correction (2026-09-19).** As printed in the arXiv versions, Bartholdi–Mitrofanov's Theorem A″ rests on their Proposition 2.4, whose proof has a gap. There `[g,u] ≠ 1` for every machine. It is repaired by replacing `u` with a partner `p` supported on `0^*1A^ω`; see `bartholdi-mitrofanov-proposition-2-4-gap-and-repair` (referee bh-ref-f PASS, 6747a7e43d). Theorem A″ holds for the repaired table `G′_M = ⟨Φ_M, p, p′⟩`. This node uses only that some faithful functionally recursive group has a non-recursive word problem. The repaired group is one, so every conclusion here stands.
+**Which table is used (2026-09-19, reworded 2026-12-16).** Bartholdi–Mitrofanov's Theorem A″ rests on their Proposition 2.4. We could not follow one step of its proof in the arXiv versions: as we read the table, `[g,u] ≠ 1` for every machine. No human expert has looked at this, and we may misunderstand the table. So we use a variant with a partner `p`, supported on `0^*1A^ω`, in the place of `u`; see `bartholdi-mitrofanov-proposition-2-4-gap-and-repair` (referee bh-ref-f PASS, 6747a7e43d). Theorem A″ holds for this modified table `G′_M = ⟨Φ_M, p, p′⟩`. This node uses only that some faithful functionally recursive group has a non-recursive word problem. The modified group is one, so every conclusion here stands.
 
 ## Setting
 

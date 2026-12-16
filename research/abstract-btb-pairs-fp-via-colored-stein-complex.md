@@ -9,9 +9,9 @@ requires:
 ---
 
 This is a second derivation of `abstract-btb-pairs-fp-and-relatively-simple`. The first, the
-citation route, imports item 1 from FFWZ Theorem 4.1(ii). For non-faithful actions the
-published proof of that item has the gap recorded in
-`ffwz-nonfaithful-stein-stabilizers-contain-canonical-kernel`. This route avoids it.
+citation route, imports item 1 from FFWZ Theorem 4.1(ii). For non-faithful actions we
+could not follow one step of the published proof of that item; see
+`ffwz-nonfaithful-stein-stabilizers-contain-canonical-kernel`. This route does not use that step.
 
 - **Item 1 (finite presentation).** For a type `[A_2]` action, `SV_G` is finitely presented
   by `abstract-twisted-bt-type-fn-criterion`, item 2. That proof runs the Stein-complex

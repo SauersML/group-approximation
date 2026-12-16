@@ -26,10 +26,10 @@ change Cairn's compiled state.
 ### Inputs and attribution
 
 * The hard finite recursion comes from Bartholdi–Mitrofanov's Theorem A″,
-  with the repository's explicitly recorded repair of its detector:
+  with the repository's variant of its detector:
   `bartholdi-mitrofanov-proposition-2-4-gap-and-repair`. The original machine
   encoding and undecidability input are theirs. The new route requires the
-  repair claim; it does not silently treat the printed argument as repaired.
+  claim about this variant.
 * Finite presentations of Higman–Thompson groups, finite generation of their
   finite-forest variants, generation by prefix swaps, and simplicity of `V_D`
   for even `D` are classical Higman–Thompson inputs. The table presentation is
@@ -59,7 +59,7 @@ Use left actions, right-to-left composition, and
 The finite words specifying the states of the free generators define this
 homomorphism. The induced action `ρ` on the rooted `d`-ary tree is defined
 recursively by `ρ(f)(iu) = π_f(i)ρ(f|_i)(u)`. Write `N = ker ρ`.
-The repaired hard input supplies such data with nonrecursive `N`. It is
+The modified hard input supplies such data with nonrecursive `N`. It is
 co-computably-enumerable: a nonmember moves a finite word, and this is a finite,
 effectively checkable witness. The kernel is section closed: if `f ∈ N`, its
 root permutation is trivial and each `f|_i` lies in `N`.

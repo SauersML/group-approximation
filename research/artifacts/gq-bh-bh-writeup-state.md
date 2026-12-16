@@ -343,12 +343,14 @@ is open.
 | Solvable cases | Every free centre-by-metabelian group is linear; FP_∞ soluble groups are PBH | `free-centre-by-metabelian-groups-are-linear`, `fp-infinity-soluble-groups-satisfy-permutational-bh` | [LP], priority not checked beyond a bounded search |
 | BBCMP Q1.16, first part | Partial: low-complexity MCGs are continuous automatic; once-punctured MCGs are asynchronously so | `low-complexity-mapping-class-groups-are-continuous-automatic` et al. | [LP] |
 
-**Possible errors found in the literature** (all lane proofs, for expert confirmation):
-- FFWZ 2603.24687 Lemma 4.9(i) fails for non-faithful actions, which leaves a gap in
-  their non-faithful finiteness proofs. Their answer to Q5.8 does not use it.
-- The two-generator torsion criterion in Kojima–Sheng 2603.18410 is false in V [RA].
-- In the self-similar representation of 2609.01868, Theorem A, every lamp acts the same
-  way, so the representation is not faithful.
+**Places in the literature that we could not follow** (readings by AI agents; no human expert has looked at them, and we
+may misunderstand the texts):
+- FFWZ 2603.24687 Lemma 4.9(i): for non-faithful actions we compute larger stabilizers, and we use another
+  proof there. Their answer to Q5.8 does not use this lemma.
+- Kojima–Sheng 2603.18410: our example in V does not agree with the two-generator torsion criterion as we read it
+  [RA].
+- 2609.01868, Theorem A: as we compute the self-similar representation for one group, every lamp acts in the same way, so
+  we do not see why it is faithful there.
 
 ## 4. Corrections and refutations in this pass
 

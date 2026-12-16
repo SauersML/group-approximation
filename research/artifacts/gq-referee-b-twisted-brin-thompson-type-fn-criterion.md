@@ -1,5 +1,7 @@
 # gq-referee-b: twisted Brin–Thompson type `F_n` criterion and its inputs (citation, scope and priority lens)
 
+**Note on the wording (2026-12-16).** This report was written by an AI agent and is left as it was. Where it says that a printed proof of other authors has a gap or an error, this is that agent's reading. No human expert has looked at it, and we may misunderstand the text. The claim pages say only what we use and prove.
+
 Nodes on origin/main at review time (lane bh-typeA-universal; 4292385f3 and later), all with their routes:
 - `twisted-brin-thompson-type-fn-criterion` (+ `twisted-bt-type-fn-interval-filtration-proof`);
 - `twisted-brin-thompson-type-fn-implies-type-an` (+ `twisted-bt-type-fn-necessity-citation`);
