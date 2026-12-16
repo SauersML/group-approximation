@@ -394,6 +394,8 @@ status:
     whose central element is not 1 is not hyperlinear and not sofic. Not formalized: that Pestov's
     conditions are equivalent to his definitions by metric ultraproducts, and the step from the group
     to the generic group, which is Corollary 1.3.7 of Goldbring, Kunnawalkam Elayavalli and Lodha.
+    The package compiles completely under Lean 4.37.0 with Mathlib. Lean's kernel then accepted all of
+    its proofs a second time; Mathlib was not checked again.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -431,10 +433,11 @@ review:
   notes: >-
     Separate AI agents checked the written proof and found it correct. The formal proof goes another
     way than the written one at one point (it does not cut at the spectrum of the central element) and
-    stands on its own. Another AI agent, who had not seen the proof, compared the definitions of locally
-    indicable, sofic and hyperlinear with Kielak and Sun and with Pestov's Theorems 3.5 and 3.6, and an
-    earlier form of main_result, without left-orderable, with the sentence of Kielak and Sun, and found
-    that they match. The definition of left-orderable and the test have not yet been read in this way.
+    stands on its own. Another AI agent, who had not seen the proof, compared both formal statements
+    with the sources: the definition of locally indicable and the sentence with Kielak and Sun, the
+    definition of left-orderable and Corollary 1.3.7 with Goldbring, Kunnawalkam Elayavalli and Lodha,
+    and sofic and hyperlinear with Pestov's Theorems 3.5 and 3.6, and found that they match. The test has
+    no printed source; its data were compared with their description in words.
     No human expert has reviewed this work.
 
 alignment:

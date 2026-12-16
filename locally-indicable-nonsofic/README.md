@@ -7,8 +7,9 @@ enumerated groups*](https://arxiv.org/abs/2006.14048), Trans. Amer. Math. Soc. 3
 
 > For any P ∈ 𝒫, either all groups in 𝒢_P are sofic or else the generic group in 𝒢_P is nonsofic.
 
-Here `𝒫` is a list of properties, among them left orderability and local indicability, and `𝒢_P` is the space of the countable groups
-with the property `P`. No group that is not sofic was known then, so nobody could say which case holds.
+Here `𝒫` is a list of properties, among them left orderability and local indicability, and `𝒢_P` is the space of the countably
+infinite groups with the property `P`. No group that is not sofic was known then, so for these two properties nobody could say which
+case holds.
 
 In 2024 D. Kielak and B. Sun met the same question ([*Agrarian and ℓ²-Betti numbers of locally indicable groups, with a
 twist*](https://doi.org/10.1007/s00208-024-02835-7), Math. Ann. 390, page 3569): "it is currently unknown if locally indicable groups
