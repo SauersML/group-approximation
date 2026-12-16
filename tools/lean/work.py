@@ -1,0 +1,13 @@
+"""Where the tools of this folder work. Nothing about a machine is written here; two variables say it:
+  GA_WORK      a folder with  tt/ga  and  land/ga  (two clones of this repository without a checkout: one to read, one to commit from),
+               tt/jobs  (one job file for each lane)  and  tt/checks, tt/typeset  (logs, PDFs; made by the tools)
+  GA_TRAILER   lines that end every commit message (may be empty)"""
+import os, subprocess, sys
+W = os.environ.get("GA_WORK") or sys.exit(__doc__); TRAILER = os.environ.get("GA_TRAILER", "").replace("\\n", "\n")
+G, R, LOCK, JOBS, CHECKS, SET = W + "/tt/ga", W + "/land/ga", W + "/land/ga.lock", W + "/tt/jobs", W + "/tt/checks", W + "/tt/typeset"
+M = "refs/remotes/origin/main"; REPO = ["-R", "SauersML/group-approximation"]; HERE = os.path.dirname(os.path.abspath(__file__))
+os.makedirs(CHECKS + "/logs", exist_ok=True); os.makedirs(SET + "/out", exist_ok=True)
+def git(*x, inp=None, ok=False, cwd=G, env=None):
+    p = subprocess.run(["git", *x], cwd=cwd, capture_output=True, input=inp, env={**os.environ, **(env or {})})
+    if p.returncode and not ok: sys.exit(f"git {x[0]} failed: {p.stderr.decode()[-1200:]}")
+    return p if ok else p.stdout.decode("utf-8", "replace").strip()

@@ -1,0 +1,162 @@
+"""Lean checks from main, without branches: the part behind lane.py.
+  incoming.py serve     one background process for all lanes: starts the workflow lean-check when something waits, fetches logs and PDFs; ends after 40 idle minutes
+  incoming.py news      sleeps until the background process has something new, prints it and ends (no loop)
+A push puts files on main under incoming/LANE/ in one commit [skip ci]. It never takes a file away unless the job names it with `drop`.
+One push per lane and round: while a state waits for its log, the next one is refused (REPLACE=1 if the waiting one is wrong)."""
+import fcntl, importlib.util, json, os, re, subprocess, sys, tempfile, time
+from pathlib import Path
+from work import CHECKS as D, G, HERE, LOCK, M, R, REPO, SET, TRAILER, git
+def tree(lane): p = git("rev-parse", f"{M}:incoming/{lane}", ok=True); return p.stdout.decode().strip() if p.returncode == 0 else ""
+def log(lane): p = f"{D}/logs/{lane}.txt"; return open(p).read() if os.path.exists(p) else ""
+def built(lane, t): return f"\nfolder incoming/{lane}, state {t}\n" in log(lane)
+
+def scan(files):
+    """Main's own source scan, on these files alone: what it would find on main is refused here."""
+    with tempfile.TemporaryDirectory() as d:
+        os.makedirs(d + "/s/scripts"); os.makedirs(d + "/t")
+        for f in ("check.py", "claim_map.py", "lean_decls.py"): open(f"{d}/s/scripts/{f}", "wb").write(git("show", f"{M}:scripts/{f}", ok=True).stdout)
+        for k, v in files.items(): p = Path(d + "/t/" + k); p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(v)
+        sys.path.insert(0, d + "/s/scripts"); sys.dont_write_bytecode = True
+        sp = importlib.util.spec_from_file_location("check", d + "/s/scripts/check.py"); m = importlib.util.module_from_spec(sp); sys.modules["check"] = m; sp.loader.exec_module(m)
+        out = []
+        class F:
+            def add(self, tag, text): out.append(f"{tag}: {text}")
+        m.check_forbidden(Path(d + "/t"), F()); m.check_fabricated_citations(Path(d + "/t"), F()); return out
+
+def push(lane, files, listing, msg, drop=()):
+    git("fetch", "-q", "origin", f"+refs/heads/main:{M}"); now = tree(lane)
+    if now and not built(lane, now) and not os.environ.get("REPLACE"):
+        serve_soon(); sys.exit(f"Nothing was pushed: the files of {lane} that lie on main have no log yet. One push per round. If the waiting ones are wrong, use REPLACE=1.")
+    bad = scan({f"incoming/{lane}/{k}": v for k, v in files.items()})
+    if bad: sys.exit("Nothing was pushed. main's source scan refuses these lines, in incoming/ too (no sorry, no axiom, no raised limit):\n  " + "\n  ".join(bad[:40]) + "\nReplace a stand-in by a proof or by a named hypothesis of the theorem.")
+    put = {f"incoming/{lane}/{k}": v for k, v in files.items()}; stamp = time.strftime("%Y-%m-%d %H:%M")
+    put[f"incoming/{lane}/check.txt"] = f"# {lane}, {stamp}: {msg}\n{listing}".encode()
+    gone = [f"incoming/{lane}/{f}" for f in drop]; rest = [f for f in git("ls-tree", "-r", "--name-only", M, "--", f"incoming/{lane}/").split("\n") if f.endswith(".lean") and f not in put and f not in gone]
+    if rest: print(f"these files lie in incoming/{lane}/ too and stay there:", *[f.split("GroupApproximation/")[-1] for f in rest])
+    if os.environ.get("DRY"): print(f"dry run, nothing pushed: {len(files)} files would go to incoming/{lane}/"); sys.exit()
+    ids = {k: git("hash-object", "-w", "--stdin", inp=v, cwd=R) for k, v in put.items()}
+    lock = open(LOCK, "w"); fcntl.flock(lock, fcntl.LOCK_EX)
+    for i in range(6):
+        git("fetch", "-q", "origin", f"+refs/heads/main:{M}", cwd=R); git("update-ref", "--no-deref", "HEAD", M, cwd=R); git("read-tree", M, cwd=R)
+        old = [f for f in gone if git("cat-file", "-e", f"{M}:{f}", ok=True, cwd=R).returncode == 0]
+        git("update-index", "--index-info", cwd=R, inp=("".join(f"0 {'0' * 40}\t{f}\n" for f in old) + "".join(f"100644 {h}\t{k}\n" for k, h in ids.items())).encode())
+        git("-c", "rerere.enabled=false", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "commit", "-q", "-m", f"incoming/{lane}, not built yet: {msg} [skip ci]\n\nAgent: {lane}\n{TRAILER}", cwd=R)
+        p = git("push", "-q", "origin", "HEAD:refs/heads/main", ok=True, cwd=R)
+        if p.returncode == 0: break
+        if b"BLOCKED" in p.stderr or i == 5: sys.exit("push failed: " + p.stderr.decode()[-800:])
+        time.sleep(2 + i)
+    sha = git("rev-parse", "HEAD", cwd=R); fcntl.flock(lock, fcntl.LOCK_UN); git("fetch", "-q", "origin", f"+refs/heads/main:{M}"); t = tree(lane)
+    print(f"pushed {sha} - {len(files)} files are on main in incoming/{lane}/ (state {t[:9]}); the check starts as soon as no run for the registry waits", flush=True)
+    serve_soon(); return t
+
+def serve_soon():
+    """Start the background process if none runs."""
+    open(D + "/want", "w").close(); l = open(D + "/lock", "w")
+    try: fcntl.flock(l, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError: return
+    fcntl.flock(l, fcntl.LOCK_UN); l.close()
+    subprocess.Popen([sys.executable, "-S", os.path.abspath(__file__), "serve"], stdin=subprocess.DEVNULL, stdout=open(D + "/serve.log", "a"), stderr=subprocess.STDOUT, start_new_session=True)
+
+def gh(*a):
+    p = subprocess.run(["gh", *a], capture_output=True, text=True, cwd=G)
+    if p.returncode: print(time.strftime("%T"), "gh failed:", p.stderr.strip()[-200:], flush=True)
+    return p.stdout if p.returncode == 0 else None
+
+def take(lane, text, run):
+    """A fetched log. The state it belongs to becomes a local commit, main plus these files at their places, so that the tools for reading and landing work as before."""
+    B, t = text.split("\n", 1)[0][4:], re.search(rf"\nfolder incoming/{lane}, state (\w+)\n", text)[1]
+    if git("cat-file", "-e", B + "^{commit}", ok=True).returncode: git("fetch", "-q", "--depth", "1", "origin", B)   # a clone without history
+    if git("rev-parse", f"{B}:incoming/{lane}") != t: print("state does not match", lane); return
+    ls = [l.split("\t") for l in git("ls-tree", "-r", B, "--", f"incoming/{lane}/").split("\n")]; n = len(f"incoming/{lane}/")
+    e = {"GIT_INDEX_FILE": D + "/index"}; git("read-tree", B, env=e); when = git("log", "-1", "--format=%cI", B)
+    git("update-index", "--index-info", env=e, inp="".join(f"100644 {m.split()[2]}\t{'scripts/lean_lane.txt' if p[n:] == 'check.txt' else p[n:]}\n" for m, p in ls).encode())
+    d = {"GIT_AUTHOR_DATE": when, "GIT_COMMITTER_DATE": when}
+    C = git("commit-tree", git("write-tree", env=e), "-p", B, "-m", f"incoming/{lane} laid over main {B[:9]}", env=d)
+    text = f"sha {C}\n" + text.split("\n", 1)[1].replace(f", state {t}\n", f", state {t}\nchecked on main {B}, run {run}\n", 1)
+    h = git("hash-object", "-w", "--stdin", inp=text.encode()); L = git("commit-tree", git("mktree", inp=f"100644 blob {h}\tlog.txt\n".encode()), "-m", f"log for {C}")
+    git("update-ref", f"refs/remotes/origin/lean-next/{lane}", C); git("update-ref", "--create-reflog", f"refs/remotes/origin/lean-next-log/{lane}", L)
+    open(f"{D}/logs/{lane}.new", "w").write(text); os.replace(f"{D}/logs/{lane}.new", f"{D}/logs/{lane}.txt"); news(f"incoming/{lane}: " + " ".join(text.split("\n")[1:4]))
+
+def news(line):
+    open(D + "/news.txt", "a").write(time.strftime("%H:%M ") + line + "\n"); print(time.strftime("%T"), "news:", line, flush=True)
+def ring():
+    """Wake the listener (warm/news.sh) if something is unread. Without a listener nothing happens; the next round rings again."""
+    n = len(open(D + "/news.txt").readlines()) if os.path.exists(D + "/news.txt") else 0; s = int(open(D + "/news.seen").read() or 0) if os.path.exists(D + "/news.seen") else 0
+    if n > s and os.path.exists(D + "/bell"):
+        try: f = os.open(D + "/bell", os.O_WRONLY | os.O_NONBLOCK); os.write(f, b"new\n"); os.close(f)
+        except OSError: pass
+def oldlogs():
+    """New logs of the builder that still works on the old lane branches."""
+    p = git("ls-remote", "--heads", "origin", "refs/heads/lean-next-log/*", ok=True)
+    if p.returncode: return
+    now = {l.split("\t")[1].split("/")[-1]: l.split("\t")[0] for l in p.stdout.decode().split("\n") if l}; f = D + "/oldlogs.json"
+    was = json.load(open(f)) if os.path.exists(f) else dict(now)
+    for lane, h in now.items():
+        if lane.startswith("_") or was.get(lane) == h: continue
+        git("fetch", "-q", "origin", f"+refs/heads/lean-next-log/{lane}:refs/oldlog/{lane}", ok=True); x = git("show", f"refs/oldlog/{lane}:log.txt", ok=True).stdout.decode("utf-8", "replace").split("\n")
+        news(f"old lane {lane}: {x[0][4:13]} {' '.join(x[1:4])}")
+    json.dump(now, open(f, "w"))
+def papers():
+    """Typesetting runs that were started and are not fetched yet."""
+    T = SET
+    W = json.load(open(T + "/wait.json")) if os.path.exists(T + "/wait.json") else {}
+    for k in list(W):   # typeset.py refuses while a run for the registry waits; then the next round tries again
+        p = subprocess.run([sys.executable, HERE + "/typeset.py", "start", k, *W[k]], capture_output=True, text=True); print(time.strftime("%T"), "typeset", k, (p.stdout + p.stderr).strip()[-160:], flush=True)
+        if p.returncode == 0: del W[k]; json.dump(W, open(T + "/wait.json", "w"))
+        elif "these go first" not in p.stderr: news(f"typeset {k} could not be started: " + p.stderr.strip()[-160:]); del W[k]; json.dump(W, open(T + "/wait.json", "w"))
+    if not os.path.exists(T + "/open.json") or not json.load(open(T + "/open.json")): return bool(W)
+    p = subprocess.run([sys.executable, HERE + "/typeset.py", "get"], capture_output=True, text=True)
+    for l in p.stdout.split("\n"):
+        if l.startswith("=="): news("typeset " + l[3:])
+    if p.returncode: print(time.strftime("%T"), "typeset:", p.stderr.strip()[-200:], flush=True)
+    return True
+def serve():
+    l = open(D + "/lock", "w")
+    try: fcntl.flock(l, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError: return
+    seen = set(open(D + "/runs").read().split()) if os.path.exists(D + "/runs") else set(); idle = time.time(); tries, dry = {}, 0
+    print(time.strftime("%F %T"), "serving", flush=True)
+    while time.time() - idle < 2400 or os.path.exists(D + "/until") and time.time() < float(open(D + "/until").read() or 0):
+        if os.path.exists(D + "/until"): oldlogs()
+        if papers(): idle = time.time()
+        git("fetch", "-q", "origin", f"+refs/heads/main:{M}", ok=True)
+        lanes = [x.split("/")[1] for x in git("ls-tree", "-d", "--name-only", M, "incoming/", ok=True).stdout.decode().split("\n") if x]
+        want = [x for x in lanes if not built(x, tree(x)) and git("cat-file", "-e", f"{M}:incoming/{x}/check.txt", ok=True).returncode == 0]
+        if want:
+            idle = time.time(); o = gh("run", "list", *REPO, "--workflow", "lean-check.yml", "--limit", "10", "--json", "databaseId,status,conclusion"); runs = json.loads(o) if o else None
+            for r in reversed(runs or []):
+                i = str(r["databaseId"])
+                if r["status"] != "completed" or i in seen: continue
+                d = f"{D}/run-{i}"
+                got = 0
+                if r["conclusion"] in ("success", "failure"):
+                    if gh("run", "download", i, *REPO, "-n", "logs", "-D", d) is None:
+                        tries[i] = tries.get(i, 0) + 1
+                        if tries[i] < 3: continue
+                    else:
+                        for f in sorted(os.listdir(d)):
+                            if f.endswith(".txt"): take(f[:-4], open(f"{d}/{f}").read(), i); got += 1
+                dry = 0 if got else dry + 1
+                seen.add(i); open(D + "/runs", "a").write(i + "\n"); print(time.strftime("%T"), "run", i, r["conclusion"], flush=True)
+            want = [x for x in want if not built(x, tree(x))]
+            if dry >= 3: news("three runs in a row left no log; nothing more is started, look at the runs"); ring(); return
+            if want and runs is not None and all(r["status"] == "completed" and (str(r["databaseId"]) in seen) for r in runs):
+                q = gh("run", "list", *REPO, "--status", "queued", "--limit", "60", "--json", "workflowName,headBranch")
+                wait = [r["headBranch"] for r in json.loads(q or "[]") if r["workflowName"] == "Palomar package"]
+                if wait: print(time.strftime("%T"), "waiting for", *wait, flush=True)
+                elif q is not None and gh("workflow", "run", "lean-check.yml", *REPO, "-f", "first=" + (open(D + "/first").read().strip() if os.path.exists(D + "/first") else "")) is not None: print(time.strftime("%T"), "started for", *want, flush=True); time.sleep(60)
+        ring(); time.sleep(300)
+
+def listen():
+    """Sleep on the named pipe until something is unread."""
+    f, s = D + "/news.txt", D + "/news.seen"; open(f, "a").close(); old = int(open(s).read() or 0) if os.path.exists(s) else 0
+    if not os.path.exists(D + "/bell"): os.mkfifo(D + "/bell")
+    if len(open(f).readlines()) <= old: open(D + "/bell").read()
+    new = open(f).readlines(); print("".join(new[old:]), end=""); open(s, "w").write(str(len(new)))
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if a == ["serve"]: serve()
+    elif a == ["start"]: serve_soon()
+    elif a == ["news"]: listen()
+    else: sys.exit(__doc__)
