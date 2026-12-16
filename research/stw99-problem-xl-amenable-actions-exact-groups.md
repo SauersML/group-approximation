@@ -10,7 +10,7 @@ artifacts:
   - research/artifacts/stw99-presentations-cartan-cluster-2026-08-30.md
 ---
 
-**Note, 2026-12-16.** For free groups the answer is yes, by Yuhei Suzuki, [*Free groups amenably act on unital simple AF-algebras*](https://arxiv.org/abs/2610.01460), arXiv 2610.01460, 1 October 2026, Theorem 1.3 and Remark 1.5, on unital simple AF algebras. For other exact groups the question is open. What follows was written before we knew this.
+**Note, 2026-12-16.** For free groups the answer is yes (`free-groups-act-amenably-on-simple-af-algebras`), by Yuhei Suzuki, [*Free groups amenably act on unital simple AF-algebras*](https://arxiv.org/abs/2610.01460), arXiv 2610.01460, 1 October 2026, Theorem 1.3 and Remark 1.5, on unital simple AF algebras. For exact groups in general the question is open. What follows was written before we knew this.
 
 **Problem XL of Schafhauser--Tikuisis--White, arXiv:2506.10902.**  Does
 every countable discrete exact non-amenable group act amenably on a
