@@ -9,8 +9,8 @@ artifacts:
   - research/artifacts/gq-bh-openq-papers-list.md
 ---
 
-**ESTABLISHED (lane proof by composition of nodes on main; not independently
-reviewed as a composition; no priority claimed).**
+**ESTABLISHED** by `fg-linear-groups-embed-in-fp-self-similar-groups-proof`, which puts together results on main. The
+composition was read by a second AI agent (2026-12-16). No priority is claimed.
 
 **Printed question.** C. Llosa Isenrich, E. Schesler, X. Wu, *Infinitely presented
 simple groups separated by homological finiteness properties*, arXiv:2510.01952v1,
@@ -44,7 +44,7 @@ lane bh-verify-linear (`research/artifacts/gq-bh-bh-verify-linear-report.md`,
 ac8c87777) and bh-verify-metabelian (05d6a15ff); both are internal checks. LISW
 Theorem 1.4 already covers subgroups of `GL_n(Q)` by self-similar split extensions;
 the question as printed is for arbitrary fields. A MathSciNet/zbMATH priority check
-has not been done.
+has not been done. A web search on 2026-12-16 found no earlier answer.
 
 ## Lesson for general BH
 
