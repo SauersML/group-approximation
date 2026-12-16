@@ -3,8 +3,9 @@ import GroupApproximation.Aspherical.VoltageTransport
 /-!
 # The group of the torus space
 
-`Cgrp` has the group `Γ`, a generator `t y` for every vertex, and one relation for every edge.  This
-file has what the gluing along the walls needs of it, without normal forms.
+`Cgrp` has the group `Γ`, a generator `t y` for every vertex, and one relation for every edge: it is
+the right-angled Artin group of the covering complex, extended by `Γ`.  This file has what the gluing
+along the walls needs of it, without normal forms.
 
 * `lift`, `hom_ext`, `induct`: homomorphisms from `Cgrp`, and generators.
 * `tt y z`: the generator `t z`, seen from `y`.  For a clique these commute (`commute_tt`).
@@ -18,11 +19,33 @@ file has what the gluing along the walls needs of it, without normal forms.
 
 namespace GroupApproximation.Aspherical
 
+open scoped commutatorElement
+
 noncomputable section
 
 namespace Voltage
 
 variable {V : Type} {G : SimpleGraph V} {Γ : Type} [Group Γ] (γ : Voltage G Γ)
+
+/-! ## The group -/
+
+/-- The relations of `Cgrp`: the generators of joined vertices commute, up to the group elements of
+the edges. -/
+def rels : Set (Monoid.Coprod Γ (FreeGroup V)) :=
+  {c | ∃ y z, G.Adj y z ∧
+    c = ⁅(Monoid.Coprod.inr (FreeGroup.of y) : Monoid.Coprod Γ (FreeGroup V)),
+      (Monoid.Coprod.inl (γ.g y z) * Monoid.Coprod.inr (FreeGroup.of z) *
+        Monoid.Coprod.inl (γ.g y z)⁻¹ : Monoid.Coprod Γ (FreeGroup V))⁆}
+
+/-- The right-angled Artin group of the covering complex, extended by `Γ`. -/
+abbrev Cgrp : Type := Monoid.Coprod Γ (FreeGroup V) ⧸ Subgroup.normalClosure γ.rels
+
+/-- `Γ` in `Cgrp`. -/
+def ofG : Γ →* γ.Cgrp := (QuotientGroup.mk' (Subgroup.normalClosure γ.rels)).comp Monoid.Coprod.inl
+
+/-- The generator of the circle of `y`. -/
+def t (y : V) : γ.Cgrp :=
+  QuotientGroup.mk' (Subgroup.normalClosure γ.rels) (Monoid.Coprod.inr (FreeGroup.of y))
 
 /-! ## Homomorphisms -/
 

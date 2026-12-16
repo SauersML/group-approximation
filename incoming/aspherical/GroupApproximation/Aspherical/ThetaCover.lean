@@ -1,7 +1,7 @@
 import GroupApproximation.Aspherical.ThetaRetract
 
 /-!
-# The covering of `Theta` (part E)
+# The covering of `Theta`
 
 `thetaCover`: let the transport of a voltage graph be full and faithful, and the complex of cliques
 aspherical.  Then `Theta` has a covering with the group `Cgrp` that is simply connected and has no
@@ -14,9 +14,6 @@ of `Cgrp`.  The two lifts are given by formulas, by `GaugeAtlas.continuous_lift`
 * for a turn the function is `gau`, with the number of passages through `-1` as exponent;
 * for a point `ξ` of the covering complex it is the group element of the vertex of the support of `ξ`
   that lies over the base vertex (`height`).
-
-*The hypothesis.*  `StatementE` in `Interface.lean` assumes instead that the covering complex is
-simply connected and acyclic.  Here the same is said on the finite complex below.
 -/
 
 namespace GroupApproximation.Aspherical
@@ -482,7 +479,7 @@ theorem exists_turn (x : (thetaAtlas S γ).Total) (y : V) (h : ‖S.om y x.pt.1�
     rw [hk']
     group
 
-/-- **Part E.**  The covering of `Theta` with the group `Cgrp`. -/
+/-- **The covering of `Theta`** with the group `Cgrp`. -/
 theorem thetaCover [Nonempty V] (h₁ : γ.transport.Full) (h₂ : γ.transport.Faithful)
     (h₃ : IsAsph (Realization G)) :
     ∃ (E : Type) (_ : TopologicalSpace E) (_ : MulAction γ.Cgrp E) (p : E → S.Theta),

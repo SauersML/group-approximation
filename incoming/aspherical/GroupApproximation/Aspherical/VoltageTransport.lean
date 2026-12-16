@@ -1,4 +1,4 @@
-import GroupApproximation.Aspherical.Interface
+import GroupApproximation.Aspherical.CliqueComplex
 import GroupApproximation.Aspherical.Glue
 
 /-!
