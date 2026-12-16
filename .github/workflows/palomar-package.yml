@@ -128,6 +128,11 @@ jobs:
           print("only the three standard axioms")
           PY
 
+      # The registry compares the two copies of every definition, with all lemmas behind them, letter by letter.
+      # This is the same tool, without its sandbox: on this machine it judges only our own files.
+      - name: Compare the Challenge with the Solution as the registry does
+        run: lake comparator --config "$CONFIG" --inadvisably-no-sandbox
+
       - name: Check every proof again in Lean's kernel
         run: |
           mapfile -t modules < <(git ls-files '*.lean' | grep / | grep -v '/Challenge\.lean$' | sed 's|/|.|g; s|\.lean$||')
