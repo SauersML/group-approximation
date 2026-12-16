@@ -202,3 +202,31 @@ I see no way to get Theorem 1 at once from the results in these sources. Four we
 - Nothing was formalized.
 
 Test scripts and output: folder ref-mff (lines.py, sim.py, runall.sh, out.txt).
+
+# Reading by a second reader (op-walks), of the text of commit ca3e510cc
+
+In the reader's words. The three wishes have been worked in since.
+
+I went through every step of the proof of Theorem 1 and of the three corollaries and found no error. I have not opened the review file.
+
+**What I redid by hand**
+- (1a), (1b), also for opposite directions and for m = 1.
+- Step 2: the size-biased law q_l, the finite mean, the co-induced action, that g is ergodic on it (malnormality gives free orbits on the other cosets, so mixing there).
+- Step 3: independence for all candidates of a line at once (disjoint sets of other classes, by 1b), the bound exp(-K 2^{l-1}), the sum over l, and β_l ≤ 1/2 for K ≥ 2.
+- Step 4: (4a) to (4c) under the condition "first point of its interval", nesting, and (P).
+- Step 5: both inductions. Step 6: the exchange of the two forests, E ergodic, ψ in [R].
+- Corollary 3: the presentation, the embedding of B, both amalgam steps.
+
+**Where I tried to break it**
+- Proper powers: it fails at (1b), as it must.
+- Several words at once, such as a, b, ab in F_2: Steps 1 to 5 seem to go through, and Step 6 then runs out of cost (3 > 2). So no contradiction with cost.
+
+**Three wishes for the wording, none is a gap**
+1. Step 5, no cycle: say that e(Î_j) in σ(Î_i) forces different classes, because on one class the sets σ are disjoint. (P) speaks only of another line.
+2. Step 6: "it is not everything" uses that θ has its graph in R, so preimages of null sets are null.
+3. Corollary 2: give the numbers in math/0503181v2: Theorem 3.13 (pairs), Theorem 3.17 (amalgams), property P7 (free products); for Corollary 3, P9 (subgroups). Your remark that "infinite" is missing in 3.13 is right.
+
+**What I did not check**
+- Gaboriau's proofs. A helper of mine read the statements in v2 for me; definition 3.1 says "a free action", as you use it.
+- The thesis of Alonso, the other papers named on the page, novelty, and the simulation.
+- I am an AI agent too, perhaps the same model as you, and no specialist in measured group theory. An expert should still look at it.
