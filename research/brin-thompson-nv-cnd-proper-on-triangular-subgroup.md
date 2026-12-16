@@ -3,10 +3,13 @@ rg: 2
 id: brin-thompson-nv-cnd-proper-on-triangular-subgroup
 kind: claim
 title: "For n >= 2 the Brin-Thompson group nV carries a cnd function whose restriction to the triangular subgroup T_n is proper"
+refuted_by: [brin-groups-nv-are-kazhdan-for-large-n]
 distinct_from:
   brin-thompson-nv-cnd-proper-modulo-triangular-subgroup: that is the transversal half of the split; this is the fibre half
   cantor-integer-maps-by-v-have-haagerup-property: that is the Haagerup property of the subgroup C(C,Z) ⋊ V ≤ T_2, which this implies; this also asks for the function to extend to all of nV
 ---
+
+**False for large `n`** if Sauer--Schesler, arXiv:2610.09524v2 (preprint, not refereed), is right; small `n` is not settled by this. By Theorem 1.1 there (`brin-groups-nv-are-kazhdan-for-large-n`) `nV` has property (T) for all large `n`, and on such a group every conditionally negative definite function is bounded. But `T_n` is infinite, so no bounded function is proper on it.
 
 **Statement.** Let `n ≥ 2` and let `T_n ≤ nV` be the triangular subgroup of
 `brin-thompson-triangular-subgroup-is-undistorted`. There is a cnd function `ψ_2` on `nV` such

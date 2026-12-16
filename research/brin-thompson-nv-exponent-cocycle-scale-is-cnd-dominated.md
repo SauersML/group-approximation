@@ -3,10 +3,13 @@ rg: 2
 id: brin-thompson-nv-exponent-cocycle-scale-is-cnd-dominated
 kind: claim
 title: "For n >= 2 some cnd function on nV tends to infinity with the sup-norm of the exponent cocycle"
+refuted_by: [brin-groups-nv-are-kazhdan-for-large-n]
 distinct_from:
   cantor-integer-maps-sup-norm-is-cnd-dominated: that asks growth with ‖f‖_∞ on C(C,Z) ⋊ V; this asks growth with ‖c(g)‖ on all of nV, and for n = 2 it implies that claim (supplement (c) of brin-thompson-nv-haagerup-iff-cocycle-and-kernel-domination), but no converse is known
   brin-thompson-nv-cnd-proper-modulo-triangular-subgroup: that asks properness modulo T_n, which contains elements of unbounded scale; this asks only for growth in scale, ignoring pattern and kernel
 ---
+
+**False for large `n`** if Sauer--Schesler, arXiv:2610.09524v2 (preprint, not refereed), is right; small `n` is not settled by this. By Theorem 1.1 there (`brin-groups-nv-are-kazhdan-for-large-n`) `nV` has property (T) for all large `n`, and on such a group every conditionally negative definite function is bounded. But `‖c(g)‖` is unbounded on `nV`: it is at least `M` at `(id × x_0)^M`.
 
 Let `n ≥ 2`, and let `c: nV → C(C^n, Z^n)` be the exponent cocycle with `‖c(g)‖ = max_{x,i} |c(g)(x)_i|`.
 The claim: there are a cnd function `ψ` on `nV` and `F: N → R` with `F(t) → ∞` such that

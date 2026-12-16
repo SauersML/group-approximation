@@ -3,10 +3,13 @@ rg: 2
 id: brin-thompson-nv-cnd-proper-modulo-triangular-subgroup
 kind: claim
 title: "For n >= 2 the Brin-Thompson group nV carries a cnd function proper modulo the triangular subgroup T_n"
+refuted_by: [brin-groups-nv-are-kazhdan-for-large-n]
 distinct_from:
   brin-thompson-nv-cnd-proper-on-triangular-subgroup: that is the fibre half of the split (properness on T_n); this is the transversal half (properness on the coset space nV/T_n)
   brin-thompson-nv-no-cubical-action-proper-mod-triangular: that proves the cubical version of this statement is false; this asks for an arbitrary cnd function
 ---
+
+**False for large `n`** if Sauer--Schesler, arXiv:2610.09524v2 (preprint, not refereed), is right; small `n` is not settled by this. By Theorem 1.1 there (`brin-groups-nv-are-kazhdan-for-large-n`) `nV` has property (T) for all large `n`, and on such a group every conditionally negative definite function is bounded. So a sublevel set of `ψ_1` would be all of `nV`, and `T_n` would have finite index. But `nV` is infinite and simple, so it has no proper subgroup of finite index, and `T_n ≠ nV`.
 
 **OPEN.** No proof and no refutation is recorded.
 - The cubical candidates are dead, by `brin-thompson-nv-no-cubical-action-proper-mod-triangular`.

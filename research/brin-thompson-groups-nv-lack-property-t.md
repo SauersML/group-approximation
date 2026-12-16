@@ -3,7 +3,10 @@ rg: 2
 id: brin-thompson-groups-nv-lack-property-t
 kind: claim
 title: "No Brin-Thompson group nV (n >= 2) has Kazhdan's property (T)"
+refuted_by: [brin-groups-nv-are-kazhdan-for-large-n]
 ---
+
+**False for large `n`** if Sauer--Schesler, arXiv:2610.09524v2 (preprint, not refereed), is right; small `n` is not settled by this. By Theorem 1.1 there (`brin-groups-nv-are-kazhdan-for-large-n`) `nV` has property (T) for all large `n`, so the statement for every `n ≥ 2` fails. For `n = 2` see `brin-2v-has-kazhdan-t`.
 
 For every `n >= 2`, the Brin–Thompson group `nV` does not have property (T):
 it has an isometric affine action on a Hilbert space without a fixed point,

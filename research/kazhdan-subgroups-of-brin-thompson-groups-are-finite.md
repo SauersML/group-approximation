@@ -3,11 +3,14 @@ rg: 2
 id: kazhdan-subgroups-of-brin-thompson-groups-are-finite
 kind: claim
 title: For every n, every subgroup of the Brin-Thompson group nV with property (T) is finite
+refuted_by: [brin-groups-nv-are-kazhdan-for-large-n]
 distinct_from:
   thompson-v-has-haagerup-property: that is Farley's theorem for V = 1V, which gives this finiteness for n = 1 through a proper action; this asks for the finiteness for every n, where no proper action and no commensurated subset are known.
   kazhdan-subgroups-of-rover-nekrashevych-groups-are-rf: that treats Rover-Nekrashevych groups over one tree, where a commensurated set of cones exists; this treats the product Cantor cubes of nV, where subcubes are not commensurated.
   some-hyperbolic-group-embeds-in-no-brin-thompson-group: that is the negative answer to Zaremsky 2.19(a), which this claim implies but which could also come from another obstruction; this is the finiteness of all Kazhdan subgroups of all nV.
 ---
+
+**False for large `n`** if Sauer--Schesler, arXiv:2610.09524v2 (preprint, not refereed), is right; small `n` is not settled by this. By Theorem 1.1 there (`brin-groups-nv-are-kazhdan-for-large-n`) `nV` has property (T) for all large `n`, and then `nV` is itself an infinite Kazhdan subgroup of `nV`. The case `n = 1` below stays true.
 
 For every `n ≥ 1` and every subgroup `K ≤ nV` with property (T), `K` is finite.
 

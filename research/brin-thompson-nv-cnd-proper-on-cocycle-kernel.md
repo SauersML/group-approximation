@@ -3,9 +3,12 @@ rg: 2
 id: brin-thompson-nv-cnd-proper-on-cocycle-kernel
 kind: claim
 title: "For n >= 2 some cnd function on nV is proper on the locally finite kernel of the exponent cocycle"
+refuted_by: [brin-groups-nv-are-kazhdan-for-large-n]
 distinct_from:
   brin-thompson-nv-cnd-proper-on-triangular-subgroup: that asks properness on T_n, which contains infinite-order undistorted elements; this asks properness only on K = ker c, a directed union of finite symmetric groups, where every element is torsion
 ---
+
+**False for large `n`** if Sauer--Schesler, arXiv:2610.09524v2 (preprint, not refereed), is right; small `n` is not settled by this. By Theorem 1.1 there (`brin-groups-nv-are-kazhdan-for-large-n`) `nV` has property (T) for all large `n`, and on such a group every conditionally negative definite function is bounded. But `K` is infinite, so no bounded function is proper on it.
 
 Let `n ≥ 2`, let `c` be the exponent cocycle of `nV`, and let `K = ker c = ⋃_m K_m` with
 `K_m ≅ Sym(2^{nm})` the prefix-replacement permutations of level-`m` cubes (notation of

@@ -12,6 +12,8 @@ There is `n ≥ 2` and an infinite group `K ≤ nV` with property (T). Then kV
 contains `K` for every `k ≥ n`. By Farley's theorem this is impossible for
 n = 1.
 
+**Status.** It follows from `brin-groups-nv-are-kazhdan-for-large-n` (Sauer--Schesler, arXiv:2610.09524v2, a preprint, not refereed): for large `n` take `K = nV`. The route is `brin-infinite-kazhdan-from-large-n`. Which `n` is the least one is not known; the attempts below were written before that paper.
+
 ## What it would give
 
 - kV fails the Haagerup property for every k ≥ n. That is a negative answer to

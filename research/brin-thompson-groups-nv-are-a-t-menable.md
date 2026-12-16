@@ -3,7 +3,10 @@ rg: 2
 id: brin-thompson-groups-nv-are-a-t-menable
 kind: claim
 title: "Every Brin-Thompson group nV (n >= 2) has the Haagerup property"
+refuted_by: [brin-groups-nv-are-kazhdan-for-large-n]
 ---
+
+**False for large `n`** if Sauer--Schesler, arXiv:2610.09524v2 (preprint, not refereed), is right; small `n` is not settled by this. By Theorem 1.1 there (`brin-groups-nv-are-kazhdan-for-large-n`) `nV` has property (T) for all large `n`, and an infinite group with property (T) does not have the Haagerup property. For `n = 2` see `brin-thompson-2v-is-not-a-t-menable`.
 
 For every `n >= 2`, the Brin–Thompson group `nV` admits a proper conditionally
 negative definite function, equivalently a metrically proper affine isometric
