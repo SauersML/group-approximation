@@ -22,4 +22,4 @@ One fresh reader, who had not seen the statement before, was asked to break it. 
 
 **Not checked.** The proofs in the cited papers; Hjorth's theorem, quoted from memory; the details of the second derivation; the papers that cite arXiv:2512.09301, beyond two searches; whether any particular group without free subgroups is exact.
 
-**Added after the review.** The Corollary on strongly ergodic actions and the answer to Problem 3.18, with a proof of a few lines at the end of Section 6. Only the author has checked it.
+**Added after the review.** The Corollary on strongly ergodic actions and the answer to Problem 3.18, with a proof of a few lines at the end of Section 6. Only the author has checked it. The same holds for the paragraph on three weak equivalence classes, and for the section Attempts on the claim page.

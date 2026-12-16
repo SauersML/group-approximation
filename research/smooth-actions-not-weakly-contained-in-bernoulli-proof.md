@@ -69,7 +69,7 @@ Let `T = {1, a, ..., a^{n-1}}` and let `W ⊂ F` be finite and nonempty. A coset
 
 Consider the graph whose vertices are all cosets `v<a>` and `v<b>`, `v ∈ F`, and whose edges are the elements of `F`: the edge `v` joins `v<a>` to `v<b>`. This is the Bass-Serre tree of `F = <a> * <b>`. The edges in `W` form a finite forest with `|W|` edges and `c_a(W) + c_b(W)` vertices. So `c_a(W) + c_b(W) >= |W| + 1`.
 
-Add (*) for `a` and for `b`. Since `∫ |W_u| du = Σ_v f(v) = H(P)`, we get
+Write `T_a` and `T_b` for the two sets `T`. For finite nonempty `W` the counts give `|W T_a^{-1}| + |W T_b^{-1}| >= 2|W| + (n-1)(|W| + 1) >= (n+1)|W|`. Put `W = W_u`, integrate over `u`, and use (*) for `a` and for `b`. Since `∫ |W_u| du = Σ_v f(v) = H(P)`, we get
 
     H(P ∨ aP ∨ ... ∨ a^{n-1}P) + H(P ∨ bP ∨ ... ∨ b^{n-1}P) >= (n+1)·H(P).
 

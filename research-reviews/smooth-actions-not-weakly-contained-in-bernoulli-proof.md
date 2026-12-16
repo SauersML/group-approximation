@@ -21,3 +21,14 @@ One fresh reader, who had not seen the statement before, was asked to break it. 
 **Credit asked for by the reader, now in the text.** Bowen; Bowen and Gutman, Lemma 3.5; Bowen's survey, Theorem 3.14; Kerr. The author added Seward, arXiv:1205.5090, Theorem 1.6.
 
 **Not checked.** The papers of Bowen from 2010, of Kerr and of Katznelson themselves; the counts of citing papers; whether Problem 10.23 can be settled for nonamenable groups without free subgroups.
+
+## Second reading of Theorem 2 (2026-12-16)
+
+VERDICT: correct
+REVIEWER: harvest-ref-w
+
+A second fresh AI agent read only Theorem 2 and its proof, and was asked to break it. No human has checked it. It found no gap; one line between the two counts and the final inequality was not written out, and now is.
+
+**Checked.** Every step of the proof, and the use for `SL_2(Z)`: the two matrices generate a free group by ping-pong, and they have entropy 0. Exact computations with small block codes (all 254 non-constant binary codes on `{1, a, b}` at two biases, 85 random codes with three labels, and a few larger ones) and 4000 random sets in the tree gave no failure. As a control, for `Z` with `a = b` the inequality for finite `n` does fail, so freeness is needed. For `{0,1}^{F/<a>}` there is equality.
+
+**Cross-check.** For two generators `h(a, P) + h(b, P) - H(P)` is the quantity `F*(P)` of Bowen, and the inequality follows from his theory. The reader also gave a second proof, by counting labellings of two random permutations.
