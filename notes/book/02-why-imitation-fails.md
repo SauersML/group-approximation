@@ -109,6 +109,12 @@ The lamp group itself is countable, and every countable group lies inside a grou
 
 The five steps with all estimates take five pages: [paper](../short-proof/lamps.pdf), [exact statement](../../research/lamp-rooms-group-has-no-matrix-imitation.md), [report of the AI agent that derived the proof again](../short-proof/referee-report.md). No human expert has checked it.
 
+**The same ideas, checked by a computer.** Brin's group $2V$ also has rooms and a mirror. There $N$ copies are not one move, but they cost only about $\log N$ letters, and that is enough.
+
+**Theorem 2.6** **[Lean]**. *Every homomorphism from $2V$ to a group of unitary matrices of finite sizes with errors, for any reasonable meaning of "small error", is trivial. In particular $2V$ is not sofic, not hyperlinear and not MF.*
+
+The exact statement, with "small error" replaced by an arbitrary ideal, is on this [page](../../research/brin-2v-trivial-maps-to-matrix-ideal-quotients.md). So for this group no trust in a long text is needed: the proof is in the folder [TwoTapes](../../GroupApproximation/TwoTapes/Main.lean). Chapter 3 explains what $2V$ and the lamp group have in common.
+
 *Others were first.* The first group that is not sofic is due to OpenAI, August 2026 ([page](../../research/openai-leavitt-unit-nonsofic.md)). A second proof, written here with a criterion of OpenAI and theorems of Kun and Thom, is checked in Lean ([page](../../research/universal-leavitt-el4-nonsofic.md)) **[Lean]**. The first groups that are not hyperlinear are due to Liu and to [Alekseev, Liu and Thom](https://arxiv.org/abs/2609.37761), September 2026 **[preprint]** ([page](../../research/non-hyperlinear-group.md)). Those proofs go by other ideas. Groups with all three properties at once are due to Fournier-Facio, in an appendix to [Sauer and Schesler](https://arxiv.org/abs/2610.09524), October 2026 **[preprint]**: Brin's groups $nV$ for large $n$. The [overview](../ga-overview.md) says who proved what.
 
 ## 2.8 Why the same proof does not kill everything

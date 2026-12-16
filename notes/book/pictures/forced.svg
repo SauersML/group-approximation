@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#222" role="img" aria-label="Two copies of a group glued along H. In general they share exactly H. Seen by finite systems they share more: the forced part">
+<rect x="0" y="0" width="900" height="320" fill="#ffffff"/>
+
+<circle cx="153" cy="150" r="100" fill="#dcebff" stroke="#222" stroke-width="1.6"/><circle cx="297" cy="150" r="100" fill="#dcebff" stroke="#222" stroke-width="1.6"/>
+<path d="M225 80.6 A100 100 0 0 1 225 219.4 A100 100 0 0 1 225 80.6 z" fill="#b0d3aa" stroke="#222" stroke-width="1.6"/>
+<text x="225" y="155" text-anchor="middle" >H</text>
+<text x="105" y="155" text-anchor="middle" >G</text>
+<text x="345" y="155" text-anchor="middle" >G</text>
+<text x="225" y="26" text-anchor="middle" >in the class of all groups</text>
+<circle cx="627" cy="150" r="100" fill="#dcebff" stroke="#222" stroke-width="1.6"/><circle cx="723" cy="150" r="100" fill="#dcebff" stroke="#222" stroke-width="1.6"/>
+<path d="M675 62.3 A100 100 0 0 1 675 237.7 A100 100 0 0 1 675 62.3 z" fill="#f2a82d" stroke="#222" stroke-width="1.6"/>
+<path d="M675 80.6 A100 100 0 0 1 675 219.4 A100 100 0 0 1 675 80.6 z" fill="#b0d3aa" stroke="#222" stroke-width="1.6"/>
+<text x="675" y="155" text-anchor="middle" >H</text>
+<text x="579" y="155" text-anchor="middle" >G</text>
+<text x="771" y="155" text-anchor="middle" >G</text>
+<text x="675" y="26" text-anchor="middle" >as finite systems see it</text>
+<text x="225" y="290" text-anchor="middle" >The two copies share exactly H.</text>
+<text x="675" y="290" text-anchor="middle" >They share more. Orange: forced, but not in H.</text>
+</svg>
