@@ -47,6 +47,8 @@ No other arrow is known. If "linear sofic" means over the complex numbers, twelv
 
 The order in the last sentence matters. A group with an amenable, even commutative, normal subgroup and a sofic quotient need not be sofic: examples are the wreath products of [Kun and Thom](https://arxiv.org/abs/2608.06222) **[preprint]** ([page](../../research/kun-thom-nonsofic-wreath.md)).
 
+An exact picture may have to be large. The group of a knot (the loops in the space around it) is residually finite, by a theorem of Hempel, which rests on Thurston's work **[published]**. For the unknot, a round ring, it is $\mathbb Z$, and all its pictures are commutative. *For each $n$ there is a knotted ring whose group has only commutative pictures by shuffles of $n$ things. So in all these pictures it looks like the unknot. Among the twist knots (a loop, twisted several times, whose ends are hooked together) the simplest one of this kind has $e^{(1+o(1))n}$ crossings, so the logarithm of their number is about $n$* **[written here]** ([page](../../research/sheets-needed-to-see-a-twist-or-torus-knot.md)). That such knots exist was known ([Ishikawa, Morifuji and Suzuki](https://arxiv.org/abs/2310.10936), Proposition 2.11). We found no earlier growth law.
+
 Some groups can be imitated although they have no finite quotients at all. Thompson's group $V$ is one **[preprint]** ([page](../../research/thompson-v-is-sofic.md)).
 
 ## 1.4 If imitation fails, a finite part is to blame

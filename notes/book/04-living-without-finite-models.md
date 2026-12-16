@@ -160,6 +160,26 @@ The picture is exact. It shows the plane $x = 0$, which the flow carries into it
 
 **A round horizon.** From far away a hyperbolic group also shows a horizon, its *boundary at infinity*. If the group belongs to a closed Riemannian manifold of dimension $n$ with negative curvature, the horizon is a sphere of dimension $n - 1$. Is it true the other way round: does a round horizon come from such a smooth space? No, not even if the group belongs to a closed manifold that is negatively curved in the sense of triangles (locally CAT($-1$): small triangles are at least as thin as in the hyperbolic plane). *In every dimension $n \ge 4$ there is a closed smooth manifold with such a metric and with a sphere as its horizon that has no Riemannian metric of nonpositive curvature. Its group is not even contained in the group of a complete Riemannian manifold of nonpositive curvature, of any dimension* **[written here]** ([page](../../research/smooth-cat-minus-one-n-manifolds-not-riemannian.md), [construction](../../research/triangle-complexes-in-closed-cat-minus-one-manifolds.md)). The question is from [Davis, Januszkiewicz and Lafont](https://arxiv.org/abs/1002.4235). In dimension at most 3 there is no such closed manifold.
 
+## 4.10 Put the elements in order
+
+A *left order* of a group is a total order of its elements in which $g < h$ implies $fg < fh$ for all $f$. Call $g$ positive if $g > 1$. An order can replace finite pictures: it gives $ba = 1$ whenever $ab = 1$ in the group algebra over a field **[published]**, for the reason in Section 3.4. (It does not make a group imitable: the group on the line in that section has a left order. Compare two moves at the first point of a dense sequence where they differ.)
+
+How many orders does a group have? Fix a whole number $n \ne 0$. Let $G_n$ consist of all pairs $(x, k)$, $k$ a whole number, $x$ a fraction whose denominator is a power of $n$, with $(x,k)(x',k') = (x + n^k x', k + k')$. $G_1$ is $\mathbb Z^2$, and $G_{-1}$ is the fundamental group of the Klein bottle. For $n \ge 2$, $(x,k)$ is the map $y \mapsto n^k y + x$. Put $[k] = \frac{n^k - 1}{n - 1}$, and $[k] = k$ if $n = 1$.
+
+**Theorem (orders on a circle).** *Let $n \ge 1$. Each direction $\theta$ on the circle gives an order: $(x,k)$ is positive if $x \cos\theta + [k] \sin\theta > 0$. If $\tan\theta$ is rational or infinite, this leaves some signs open, and there are two orders: take the signs just after $\theta$, or just before. There are no other orders. For $n < 0$ there are exactly four.*
+
+![All orders of these groups in one picture](pictures/orders.svg)
+
+An order is *lonely* if finitely many of its inequalities determine it. For $n \ge 1$ none is: they always leave a whole arc. The group acts on its orders ($h$ becomes positive if $g^{-1}hg$ was): $(x,k)$ carries $\tan\theta$ to $n^k \tan\theta + (n-1)x$. For $n = 1$ nothing moves. For $n \ge 2$ the whole group fixes exactly four orders, two at the top and two at the bottom, where $\tan\theta$ is infinite. For $n < 0$ all four are lonely, and $(0,1)$ swaps them in pairs.
+
+*Proof that there are no others.* Any two fractions have a common multiple, so all $(x,0)$ with $x > 0$ have the same sign. We may assume that they are positive; otherwise reverse the order. If $(x,k) > 1$ and $d > 0$, then $(x+d,k) = (d,0)(x,k) > (d,0) > 1$. So there are thresholds $c_k$, perhaps infinite: $(x,k) > 1$ for $x > c_k$, and $(x,k) < 1$ for $x < c_k$.
+
+Let $n \ge 2$. If $c_1 = \pm\infty$, all $(x,1)$ have the same sign, and we are at the top or the bottom. If not, multiplying gives, as the fractions $x$ are dense in the line, $c_k + n^k c_1 = c_{k+1} = c_1 + n c_k$. So $c_k = c_1[k]$ and $\tan\theta = -c_1$. For $n = 1$ first allow all fractions $x$: call $(x,k)$ positive if a positive multiple in $\mathbb Z^2$ is. Then $c_{k+1} = c_k + c_1$, so $c_k = c_1[k]$ again. The elements exactly on the thresholds form a group in which $k$ determines $x$. If it is not trivial, it is a copy of $\mathbb Z$, and $\mathbb Z$ has two orders.
+
+Let $n < 0$. The inverse of $(x,1)$ is $(x/|n|, -1)$. If some $(x,1) > 1$, then $(y,-1) < 1$ for all large $y$, so for all $y$, and so all $(x,1) > 1$. Hence the signs of $(1,0)$ and $(0,1)$ determine the order. All four choices occur: look first at the sign of $k$, and if $k = 0$, at the sign of $x$. $\square$
+
+For $n = 2$ all this is due to Rivas ([arXiv:0907.4340](https://arxiv.org/abs/0907.4340)), who says that it extends to many similar groups; groups with finitely many orders were classified by Tararin **[published]**. This proof is **[written here]**; the [longer version](../orders-you-can-see.md) has the details.
+
 ## Exercises
 
 **4.1.** Let $G$ be finite with $n$ elements. Show that the weight of a subspace as in 4.2 is its dimension divided by $n$. Find all weights for the group with 3 elements. Find a finite group for which some multiple of $1/n$ between 0 and 1 is not a weight.
