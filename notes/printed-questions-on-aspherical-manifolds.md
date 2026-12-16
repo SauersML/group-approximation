@@ -15,6 +15,7 @@ Sources by short name:
 |---|---|---|---|
 | R. Bieri, Math. Z. 170 (1980), p. 264 | "It would be highly interesting to know whether in fact every group of type (FP)_∞ has finitely generated centre." | No. For every prime `p` there is a torsion-free group of type `F_∞` with centre `Z[1/p]` | `type-f-infinity-group-with-centre-z-one-over-p` |
 | HLLRW, questions 1 and 2 | "Is the centre of its fundamental group finitely generated?" (closed aspherical manifolds) and "Are fundamental groups of aspherical manifolds always contained in CP?" | A yes to the second gives a yes to the first. This is essentially in Bieri's paper of 1980. Both stay open | `centre-fg-if-one-even-betti-of-quotient-vanishes` |
+| B, Section 8 | "Is every group in" the class of Monod and Shalom "acylindrically hyperbolic?" | No. The free `Q`-group of rank 2 is in the class and is not acylindrically hyperbolic. Finitely generated examples stay open for us | `monod-shalom-group-without-loxodromics` |
 | B, Question 11.9 | "Is there a group that contains two commuting co-amenable subgroups, has finite cohomological dimension, and is not virtually solvable?" | Such a group is amenable. So the question is equivalent to the open question of P. Kropholler on amenable groups of finite cohomological dimension | `amenable-centralizer-of-co-amenable-in-finite-cd` |
 | B, Section 12 | "Is there a closed aspherical manifold whose fundamental group satisfies (a)?" (every isometric action on a Hadamard manifold is trivial) | Yes | `closed-aspherical-manifold-no-hadamard-actions` (by others) |
 | B, Section 17 | Is every closed aspherical manifold the boundary of a manifold whose interior has a complete metric of finite volume with `K ≤ 0`? (short form) | No | `aspherical-manifold-bounding-no-hadamard-quotient` (by others) |
@@ -64,7 +65,6 @@ Sources by short name:
 
 | Source | Question | Reach | Later answer |
 |---|---|---|---|
-| B, Section 8 | "Is every group in" the class of Monod and Shalom "acylindrically hyperbolic?" | perhaps | not searched |
 | B, Section 14 | "Does every complete manifold with −1 ≤ K ≤ 0 and sublinear volume growth admit a finite volume metric?" | no | not searched |
 | B, Section 15 | "Is there a complete manifold of K ≤ 0 and Inj Rad → 0 that admits no complete finite volume of K ≤ 0?" | no | not searched |
 | B, Section 13 | "Can one strengthen the conclusion 'countably many' in the part (4) of" a theorem on products with the line "to 'a continuum of'?" | no | not searched |
