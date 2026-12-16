@@ -25,7 +25,7 @@ Among ordinary groups nothing of the kind exists: a finite group acts on itself,
 - (H1) no homomorphism `N -> PU_p` is injective on `A`;
 - (H2) every subgroup `S` of `G` that meets each conjugate of `A` nontrivially contains `A`.
 
-Then in every action of the twisted `G` on a probability space `A` acts trivially, and the action comes from an action of the ordinary group `G/N`. Conversely, if `G` is finite and (H2) fails for `S`, the twisted `G` acts on the finite set `G/S`, and `A` acts nontrivially there.
+Then in every action of the twisted `G` on a probability space `A` acts trivially, and the action comes from an action of the ordinary group `G/N`. Conversely, if `G` is finite and (H2) fails for `S`, the twisted `G` acts on the finite set `G/S`, and `A` acts nontrivially there. For `p = 2` both conditions hold as soon as `G` contains a copy of `A_7` in which `A` is the Klein four-group above, whatever the countable group `G` is (Lemma 4 in `sofic-discrete-quantum-groups-proof`).
 
 **Why it is so, in three sentences.** Twisting back turns an action on a commutative algebra into an action of the ordinary group `G` on an algebra `E` that is commutative up to roots of unity governed by `A`. Such an `E` splits canonically into a part of the form `Z ⊗ M_p`, which gives (H1), and a commutative part, on which every point has a nontrivial stabiliser in every conjugate of `A`, which gives (H2). For `S_n` the second condition is a count: a permutation group that contains a double transposition on each four-element set contains a 3-cycle as soon as `n >= 7`; for `n = 6` the count is an equality, and `PGL_2(5)` realises it.
 
