@@ -46,6 +46,7 @@ Four rows of this table were first written as "ours" and then corrected by steps
 | Munteanu, Păunescu, arXiv:2107.01236v1, p. 15, Open Problem 7.11; Groups Geom. Dyn. 20 (2026), p. 400, Open Problem 6.11 | A sofic embedding in the closed convex hull of the extreme points has "at most countably many different sofic representations that are obtained as cuts"; in print "different extreme sofic representations" | False as stated on arXiv, true as printed, then without any condition | same claim | nothing |
 | Munteanu, Păunescu, Groups Geom. Dyn. 20 (2026), p. 388, Open Problem 2.4 | "Does this result follow directly from Nate Brown's axioms for any convex-like structure?" (minimal faces are points) | Yes | same claim | Capraro, Fritz, arXiv:1105.1270 |
 | Munteanu, Păunescu, Groups Geom. Dyn. 20 (2026), p. 392, Open Problem 5.1 | Are two sofic embeddings of `G` with conjugate amplifications conjugate? | Yes if `G` has property (T). Open for `F_2` | same claim | Alekseev, Thom, arXiv:2608.05362 (preprint) |
+| Fournier-Facio, arXiv:2105.00516v5, p. 79, Question 10.1 | "Does there exist a finitely presented group that is not GL(o)-stable?" ("the main one" of the questions left open) | Yes, for every `o`: the integral Heisenberg group, and every finitely generated virtually nilpotent group that is not virtually abelian | `nonabelian-nilpotent-groups-not-p-adically-stable` | nothing; the obstruction for scalar matrices is in Section 8 of the source |
 
 ## 2. Answered by another claim of this repository
 
