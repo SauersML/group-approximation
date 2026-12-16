@@ -28,15 +28,15 @@ One question about a single move is beyond every program.
 
 In Thompson's group $V$, with one string in the place of two, a move has only half a tape. There the question can be decided (Higman) **[published]**. So the second string, which made cheap copies possible in Chapter 3, also makes room for a computer.
 
-**How many robots?** A distance can also be a memory. A robot with a finite memory walks on the map of an infinite group. In each step it follows one of the generators or waits. It sees another robot only if both stand on the same place. How many robots, each with its own program, must work together to visit every place?
+**How many robots?** A distance can also be a memory. A robot with a finite memory walks on the map of an infinite group. All robots start at the same place and move in step: in each step every robot follows one of the generators or waits. A robot sees another one only if both stand on the same place. How many robots, each with its own program and without coins, must work together to visit every place?
 
 ![Robots on infinite groups](pictures/robots.svg)
 
-**Theorem (two, three or never)** **[written here]** ([page](../../research/finite-robot-teams-on-infinite-groups.md)). *Let $G$ be an infinite group with finitely many generators. If $G$ has a cyclic subgroup of finite index, the least number of robots is two. If it has no such subgroup, but an element of infinite order, the number is three. If every element has finite order (a torsion group), no finite number of robots is enough.*
+**Theorem (two, three or never)** **[written here]** ([page](../../research/finite-robot-teams-on-infinite-groups.md)). *Let $G$ be an infinite group with finitely many generators, and let the robots move in step and without coins. If $G$ has a cyclic subgroup of finite index, the least number of robots is two. If it has no such subgroup, but an element of infinite order, the number is three. If every element has finite order (a torsion group), no finite number of robots is enough.*
 
 That a finite team exists exactly if some element has infinite order was known ([Gusev, Ivanov-Pogodaev and Kanel-Belov](https://arxiv.org/abs/1812.00716)) **[published]**, and so was the number three for the grids $\mathbb Z^d$, $d \ge 2$ (Emek and coauthors 2015 for $d = 2$ **[published]**; [Brandt, Portmann and Uitto](https://arxiv.org/abs/2005.12623)).
 
-*Why three.* Let $g$ have infinite order. Two robots on the line $y, yg, yg^2, \dots$ store a number as their distance. A third one helps them to calculate with it and to carry it to another line. This is a computer again, and it can be told to walk along all words, one after the other. If every element has finite order, there are no straight lines. A robot repeats a word $w$ sooner or later, some power of $w$ is 1, and so it walks in a circle. If the robots may flip coins, they can leave the circle. But then the team falls apart, and with probability 1 infinitely many places are never visited **[written here]** (same page).
+*Why three.* Let $g$ have infinite order. Two robots on the line $y, yg, yg^2, \dots$ store a number as their distance. A third one helps them to calculate with it and to carry it to another line. This is a computer again, and it can be told to walk along all words, one after the other. If every element has finite order, there are no straight lines. A robot repeats a word $w$ sooner or later, some power of $w$ is 1, and so it walks in a circle. If the robots may flip coins, they can leave the circle. But then the team falls apart into clusters that never meet again (perhaps there is only one), and with probability 1 infinitely many places are never visited **[written here]** (same page).
 
 ## 8.3 How to check a proof about such a group
 
@@ -64,7 +64,23 @@ For sofic and for hyperlinear groups we expect the same **[guess]**, because the
 
 ## 8.5 One group for many
 
-A group in which one can compute can also serve as a computer for other groups.
+A group in which one can compute can also serve as a computer for other groups. We begin with a classical theorem on groups that contain others. It needs no computer.
+
+**Theorem (Higman, B. H. Neumann and Hanna Neumann 1949)** **[published]**. *Every countable group $G$ is contained in a group with two generators.*
+
+![A building with two moves](pictures/two-moves.svg)
+
+*Proof* (with the method of B. H. and Hanna Neumann, 1959, told with permutations; we have not opened the papers of 1949 and 1959). Think of a building with a floor for each whole number, also for the negative ones, and on each floor a room for each whole number. In each room stands a copy of $G$. Write $G$ as an endless list $g_1, g_2, g_3, \dots$, with repetitions if necessary. There are two moves. The move $t$ is the lift: everything goes up one floor. The move $s$ depends on the floor. On floor 0 everything goes one room to the right. On floor $2n - 1$, for $n = 1, 2, 3, \dots$, each $x$ in the rooms $0, 1, 2, \dots$ becomes $g_nx$. Everything else stays where it is. Both moves can be undone. In a product the move on the right comes first.
+
+*One room.* On a single floor let $r$ be the step to the right, and let $u$ multiply by $g$ in the rooms $0, 1, 2, \dots$ Then $ru^{-1}r^{-1}$ multiplies by $g^{-1}$ in the rooms $1, 2, 3, \dots$ So $u\,ru^{-1}r^{-1}$ multiplies by $g$ in room 0 and does nothing else.
+
+*One floor.* The move $s_n = t^{-(2n-1)}\,s\,t^{2n-1}$ does on floor $k$ what $s$ does on floor $k + 2n - 1$. Let $c_n = s_n\,s\,s_n^{-1}s^{-1}$. On a floor where $s_n$ or $s$ does nothing, $c_n$ does nothing. Now $s$ does something only on the floors $0, 1, 3, 5, \dots$ If both do something on floor $k$, then $k$ and $k + 2n - 1$ are in this list. The second number is at least 1, so it is odd. So $k$ is even, and $k = 0$. On floor 0 the move $s$ is the step $r$, and $s_n$ multiplies by $g_n$ in the rooms $0, 1, 2, \dots$ So $c_n$ multiplies by $g_n$ in room 0 of floor 0 and does nothing else.
+
+The multiplications by elements of $G$ in this one room form a copy of $G$, and each of them is some $c_n$, a product of $s$, $t$ and their inverses. $\square$
+
+The word for $g_n$ has only $8n$ letters. One generator is not enough, since it gives only cyclic groups. An uncountable group does not fit, since with two letters one can write only countably many words. Exercise 8.7 asks which good properties of $G$ survive.
+
+Can the large group be simple, and given by finitely many relations?
 
 **Theorem 8.5 (OpenAI, September 2026; conjectured by Boone and Higman in 1973)** **[preprint]**. *Every group with finitely many generators and a solvable word problem is contained in a simple group with a finite presentation.* ([page](../../research/boone-higman-conjecture.md))
 
@@ -110,7 +126,9 @@ An experiment of this kind proves nothing about infinite groups by itself. Its u
 
 **8.6.** Suppose that one simple group with a finite presentation contains all groups of a class $\mathcal C$, and that each group of $\mathcal C$ is given by a finite presentation. Give a single algorithm for all word problems of the class. Its input is a presentation and a word, but not the embedding.
 
-*Hints.* 8.1: $g^2$ has four rows; look at the first one. 8.2: $(0\dots, \dots) \to (\dots, 0\dots)$ and the same with 1. 8.3: count how many digits each letter reads. This gives a row in which the two beginnings change. If one beginning continues the other, choose one more digit, different from the next digit of the longer one. 8.5: list all finite quotients, and at the same time all consequences of the relations. 8.6: search for elements of the big group that satisfy the relations and for which $w$ is not 1.
+**8.7.** Let $H$ be the group generated by the moves $s$ and $t$ of Section 8.5. Show that $H$ is solvable if $G$ is, that $H$ has no elements of finite order except 1 if $G$ has none, and that $H$ is sofic if $G$ is.
+
+*Hints.* 8.1: $g^2$ has four rows; look at the first one. 8.2: $(0\dots, \dots) \to (\dots, 0\dots)$ and the same with 1. 8.3: count how many digits each letter reads. This gives a row in which the two beginnings change. If one beginning continues the other, choose one more digit, different from the next digit of the longer one. 8.5: list all finite quotients, and at the same time all consequences of the relations. 8.6: search for elements of the big group that satisfy the relations and for which $w$ is not 1. 8.7: forget first the floors, then the rooms. What is left only multiplies, in each room by an element of $G$, so it lies in a product of copies of $G$. For the last part use Theorem 1.2.
 
 ## What we do not know
 
