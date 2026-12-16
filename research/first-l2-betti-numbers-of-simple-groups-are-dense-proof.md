@@ -14,7 +14,7 @@ requires:
 **Further imports.**
 
 - (J1) *Excision* (Sun, arXiv:1809.08762, for the Cohen--Lyndon property; Petrosyan--Sun, arXiv:1908.01290, Theorem A(ii) for cohomology and one subgroup, and Remark 4.5 there for homology and families). Let `K` be hyperbolic relative to a finite family `{H_λ}`. For long fillings `K' = K/⟨⟨∪ N_λ⟩⟩`, `H'_λ = H_λ/N_λ`, one has `H_n(K, {H_λ}; A) ≅ H_n(K', {H'_λ}; A)` for all `n` and all `K'`-modules `A`, naturally in `A`. All filled subgroups belong to the family of the pair.
-- (J2) *Special elements* (Osin--Thom, arXiv:1108.2411, Section 3). Let `K` be a hyperbolic group, not virtually cyclic, without nontrivial finite normal subgroup. Call `y ∈ K` *special* if it has infinite order and `E(y) = ⟨y⟩`. Every nontrivial normal subgroup of `K` contains a special element. If `y` is special and `s ∉ ⟨y⟩`, then `sy^k` is special for all large `k`. (Their lemma states this for one `k`; the proof works for all large `k`.)
+- (J2) *Special elements* (Osin--Thom, arXiv:1108.2411, Section 3). Let `K` be a hyperbolic group, not virtually cyclic, without nontrivial finite normal subgroup. Call `y ∈ K` *special* if it has infinite order and `E(y) = ⟨y⟩`. Every nontrivial normal subgroup of `K` contains a special element. If `y` is special and `s ∉ ⟨y⟩`, then for all large `k` the element `sy^k` has infinite order, and `⟨sy^k⟩` has index at most 2 in `E(sy^k)`. Call such elements *almost special*. (Their Lemma 3.2 says "special", and for one `k`; the proof works for all large `k`. It uses the remark that the elements of `E(sy^k)` commute with large powers of `sy^k`. They may also invert them, and then the proof gives index 2.)
 - (J3) (Osin, *Elementary subgroups of relatively hyperbolic groups and bounded generation*, 2006, Lemma 4.4 and Corollary 1.7.) Let `K` be hyperbolic and hyperbolic relative to `{H_λ}`. Call an element of infinite order *loxodromic* if it is not conjugate into any `H_λ`. If `h` is loxodromic, `K` is hyperbolic relative to `{H_λ} ∪ {E(h)}`. If `s ∉ H_λ`, then `sb` is loxodromic for all but finitely many `b ∈ H_λ`; the exceptional set depends on `s`.
 
 ## Step 1. A lower bound that needs no approximation
@@ -35,7 +35,7 @@ Put `λ(K, B) = β(B) + χ(B) - χ(K)`.
 
 **Lemma C (one relation).** Let `(K, B)` be admissible, `𝒜 ⊆ K` finite and `η > 0`.
 
-1. Let `h ∈ K` be loxodromic relative to `{B}`. There is `c ≥ 1` such that for all large multiples `M` of `c` the group `K' = K/⟨⟨h^M⟩⟩` has these properties: `K -> K'` is injective on `𝒜` and on `B`, `h` has order `M` in `K'`, `(K', B)` is admissible, and `λ(K', B) ≥ λ(K, B) - 1/M`. If `h` is special, `c = 1`.
+1. Let `h ∈ K` be loxodromic relative to `{B}`. There is `c ≥ 1` such that for all large multiples `M` of `c` the group `K' = K/⟨⟨h^M⟩⟩` has these properties: `K -> K'` is injective on `𝒜` and on `B`, `h` has order `M` in `K'`, `(K', B)` is admissible, and `λ(K', B) ≥ λ(K, B) - 1/M`. If `h` is almost special, `c = 1`, since `⟨h^M⟩` is then normal in `E(h)` for every `M`.
 2. Let `f ∈ B` have infinite order, and `η < β(B)`. There is `c ≥ 1` such that for all large multiples `M` of `c` the groups `B' = B/⟨⟨f^M⟩⟩_B` and `K' = K/⟨⟨f^M⟩⟩_K` have these properties: `K -> K'` is injective on `𝒜`, `f` has order `M`, `(K', B')` is admissible, `β(B') > β(B) - η`, and `λ(K', B') > λ(K, B) - η`.
 
 *Proof of 1.* Let `E = E(h)`, a virtually cyclic group, and `c` such that `⟨h^c⟩` is normal in `E`. By (J3) `K` is hyperbolic relative to `{B, E}`. These subgroups are proper, so by (I3) there is `t` of infinite order such that `K` is hyperbolic relative to `{B, E, ⟨t⟩}`. Apply (I1) to the families `{B, E, ⟨t⟩}` and `{B, E}` with `N_E = ⟨h^M⟩` and trivial subgroups of `B` and `⟨t⟩`; for large `M` the filling is long. So `K'` contains `B`, `E' = E/⟨h^M⟩` and `⟨t⟩`.
@@ -74,11 +74,11 @@ So in every case there is a first `j` with `β(B_(I_j)) ≤ x - k + 1 + 2η`, an
 
 ## Step 3. Relations that make the limit simple
 
-**Lemma E.** Let `(K, B)` be admissible, `1 ≠ f ∈ K`, and let `1 ≠ s ∈ K` have finite order. The coset `s⟨⟨f⟩⟩` contains a special element that is loxodromic relative to `{B}`.
+**Lemma E.** Let `(K, B)` be admissible, `1 ≠ f ∈ K`, and let `1 ≠ s ∈ K` have finite order. The coset `s⟨⟨f⟩⟩` contains an almost special element that is loxodromic relative to `{B}`.
 
-*Proof.* By (J2) there is a special `y ∈ ⟨⟨f⟩⟩`. Suppose first that `y` is loxodromic relative to `{B}`. Then `K` is hyperbolic relative to `{B, ⟨y⟩}`. As `s ∉ ⟨y⟩`, by (J3) and (J2) `sy^k` is loxodromic relative to `{B, ⟨y⟩}`, hence relative to `{B}`, and special, for all large `k`.
+*Proof.* By (J2) there is a special `y ∈ ⟨⟨f⟩⟩`. Suppose first that `y` is loxodromic relative to `{B}`. Then `K` is hyperbolic relative to `{B, ⟨y⟩}`. As `s ∉ ⟨y⟩`, by (J3) and (J2) `sy^k` is loxodromic relative to `{B, ⟨y⟩}`, hence relative to `{B}`, and almost special, for all large `k`.
 
-Otherwise `y ∈ qBq^(-1)` for some `q`. The intersection of all conjugates of `B` is a normal subgroup, finite by (I2), so it is trivial. So `s ∉ rBr^(-1)` for some `r`. Replace `y` by its conjugate by `rq^(-1)`, a special element of `⟨⟨f⟩⟩ ∩ rBr^(-1)`. `K` is hyperbolic relative to `{rBr^(-1)}`. By (J3) and (J2) `sy^k` is loxodromic relative to this family, hence relative to `{B}`, and special, for all large `k`. ∎
+Otherwise `y ∈ qBq^(-1)` for some `q`. The intersection of all conjugates of `B` is a normal subgroup, finite by (I2), so it is trivial. So `s ∉ rBr^(-1)` for some `r`. Replace `y` by its conjugate by `rq^(-1)`, a special element of `⟨⟨f⟩⟩ ∩ rBr^(-1)`. `K` is hyperbolic relative to `{rBr^(-1)}`. By (J3) and (J2) `sy^k` is loxodromic relative to this family, hence relative to `{B}`, and almost special, for all large `k`. ∎
 
 ## Step 4. The theorem
 
@@ -88,7 +88,7 @@ We construct admissible pairs `(K_m, B_m)` and surjections `K_0 -> K_1 -> ...`, 
 
 *First step: the generators.* For `i = 1, ..., d`, if the image of `s_i` has infinite order, it is conjugate to an element of `B`, or loxodromic relative to `{B}`. Lemma C.2 or C.1 gives a quotient in which it has finite order. After this there are `M_1, ..., M_d ≥ 1` with `s_i^(M_i) = 1`, also in all later groups. This gives `(K_1, B_1)`.
 
-*Step `m + 1`, `m ≥ 1`.* Let `f` be the image of `f_m` in `K_m`. If it has infinite order, make its order finite in the same way, by a quotient in which it stays nontrivial. If now `f ≠ 1`, treat `i = 1, ..., d` one after the other. If `s_i ≠ 1` in the current group, take a special `h ∈ s_i⟨⟨f⟩⟩` from Lemma E, and add the relation `h^n = 1` for a large `n` that is prime to `M_i`. This is possible by Lemma C.1, since `c = 1`. Choose `n` so large that `f` stays nontrivial. The result is `(K_(m+1), B_(m+1))`.
+*Step `m + 1`, `m ≥ 1`.* Let `f` be the image of `f_m` in `K_m`. If it has infinite order, make its order finite in the same way, by a quotient in which it stays nontrivial. If now `f ≠ 1`, treat `i = 1, ..., d` one after the other. If `s_i ≠ 1` in the current group, take an almost special `h ∈ s_i⟨⟨f⟩⟩` from Lemma E, and add the relation `h^n = 1` for a large `n` that is prime to `M_i`. This is possible by Lemma C.1, since `c = 1`. Choose `n` so large that `f` stays nontrivial. The result is `(K_(m+1), B_(m+1))`.
 
 If `f ≠ 1`, then `K_(m+1)` is the normal closure of `f`: modulo `f` the relation `h^n = 1` becomes `s_i^n = 1`, and with `s_i^(M_i) = 1` this gives `s_i = 1`, for every `i`.
 
