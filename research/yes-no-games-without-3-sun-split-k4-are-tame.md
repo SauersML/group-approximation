@@ -28,7 +28,7 @@ Yes/no games, tame graphs, `v_fin` and `v_inf` are defined in `yes-no-games-tame
 
 **What is used.** `two-pair-laws-of-symmetries-have-matrix-models`; for graphs that contain `K_4`, the theorem of M. Gao, T. Yu and L. Zhi (arXiv:2612.09484) that four questions never need infinity.
 
-**First open cases.** Is the 3-sun tame? Is `K_4'`? For the 3-sun it would be enough to copy the joint laws of all three pairs of three symmetries (`pair-laws-of-three-symmetries-have-matrix-models`).
+**First open cases.** Is the 3-sun tame? Is `K_4'`? On the 3-sun only games with three frustrated outer triangles are open (`yes-no-games-on-the-3-sun-and-frustration`). It would be enough to copy the dimensions of three subspaces that meet pairwise at one angle each (`three-subspaces-with-one-angle-per-pair`).
 
 **Limit of the method.** The triangles are glued along at most two sides each. By a computation of the referee, up to 7 vertices the 2-connected graphs that can be treated in this way are exactly those with neither `K_4` nor the 3-sun as a minor.
 

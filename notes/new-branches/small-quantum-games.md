@@ -43,6 +43,9 @@ By Russell's theorem the existence of a single group that no matrices can imitat
 | **Every graph without a `K_4`, gem or domino minor is tame.** The gem is a 5-cycle with two chords from one vertex, the domino a 6-cycle with a long chord. One lemma is checked by an exact computation | `yes-no-games-without-k4-gem-domino-minor-are-tame` |
 | **The gem and the domino are tame too.** A game can need infinity only if its graph has the 3-sun (a triangle with a triangle on each side) or `K_4` with one subdivided edge as a minor. All fans and ladders are tame. (For graphs that contain `K_4` this uses the theorem on four questions.) | `yes-no-games-without-3-sun-split-k4-are-tame` |
 | For three symmetries `A, B, C` matrices can copy the full joint laws of `(A,B)` and `(A,C)` together with the number `τ(BC)`. This is the tool for the line above | `two-pair-laws-of-symmetries-have-matrix-models` |
+| **Infinity needs an expander.** In a best strategy of a game with `v_inf - v_fin = δ > 0` every finite-dimensional piece leaks, by at least a fixed multiple of `δ` per dimension. So slow growth of the algebra excludes a margin | `yes-no-games-that-need-infinity-have-a-gap` |
+| On the 3-sun infinity can win only if all three outer triangles are frustrated (the product of the three couplings is negative), and then each pair of middle questions meets at one single angle, apart from parts where they commute | `yes-no-games-on-the-3-sun-and-frustration` |
+| All graphs without a `K_4` minor are tame if and only if matrices can copy the three pair laws of three symmetries | `yes-no-games-no-k4-tame-iff-pair-laws-copy` |
 | If the couplings come from a tree, for instance if all pairs count alike, then `v_fin = v_inf` for any number of questions | `tree-coupled-yes-no-games-do-not-need-infinity` |
 
 All but the first are our own proofs, each read by one AI referee and by no outside expert. They explain several known facts at once: Russell's theorem on three questions is the graph `K_3`, and the five-question example of Dykema, Paulsen and Prakash, where no finite strategy is best, is a game in which all pairs count alike. There finite strategies still come as close as one likes.
@@ -86,8 +89,8 @@ Fourteen equations in four unitary matrices `a, c, k, u`: in every finite size t
 ## Open problems
 
 1. **Can five yes/no questions separate?** (`five-yes-no-questions-do-not-need-infinity`) If not, what about six and seven? Gao, Yu and Zhi mention a proposed argument for six that they had not yet verified.
-2. **Is the 3-sun tame? Is `K_4` with one subdivided edge?** These are the smallest open graphs. (The first version of this list had the gem and the domino; both are tame, `yes-no-games-without-3-sun-split-k4-are-tame`.)
-3. **Can the three pair laws of three symmetries always be copied by matrices?** (`pair-laws-of-three-symmetries-have-matrix-models`) This is Horn's problem for products. If yes, every graph without a `K_4` minor is tame.
+2. **Is the 3-sun tame? Is `K_4` with one subdivided edge?** These are the smallest open graphs. For the 3-sun one statement on three subspaces would be enough (`three-subspaces-with-one-angle-per-pair`): if they meet pairwise at one angle each, can matrices copy the dimensions of all the parts? (The first version of this list had the gem and the domino; both are tame, `yes-no-games-without-3-sun-split-k4-are-tame`.)
+3. **Can the three pair laws of three symmetries always be copied by matrices?** (`pair-laws-of-three-symmetries-have-matrix-models`) This is Horn's problem for products. If yes, every graph without a `K_4` minor is tame. If no, some triangle with several further questions on each side is not tame.
 4. **A game with at most 1000 questions and a gap of at least 1/1000** (`yes-no-game-with-few-questions-and-visible-gap`). Today we have 2035 questions and `10^-900`. How does `δ(n)` grow?
 5. **One graph on the forbidden list.** Any single minimal graph that is not tame, with a proof.
 
