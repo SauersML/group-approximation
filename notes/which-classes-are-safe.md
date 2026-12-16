@@ -58,9 +58,9 @@ Links go to pages of this repository, which name the original authors, or to arX
 | Left-orderable; also finitely presented | [some are not](../research/fp-left-orderable-group-that-is-not-hyperlinear.md) † | [some are not](../research/fp-left-orderable-group-that-is-not-hyperlinear.md) † | [some are not](../research/left-orderable-group-that-is-not-mf.md) †‡ |
 | Locally indicable; also finitely presented | [some are not](../research/fp-locally-indicable-group-that-is-not-hyperlinear.md) † | [some are not](../research/fp-locally-indicable-group-that-is-not-hyperlinear.md) † | [some are not](../research/locally-indicable-group-that-is-not-mf.md) †‡ |
 | Without nontrivial subgroups with property (T) | some are not: the locally indicable ones above † | same † | same † |
-| Bi-orderable | [**open**](../research/locally-indicable-group-that-is-not-hyperlinear.md) | **open**: same | [**open**](../research/locally-indicable-group-that-is-not-mf.md) |
+| Bi-orderable | [**open**](../research/bi-orderable-group-that-is-not-mf.md) | **open**: same | [some are not](../research/bi-orderable-group-that-is-not-mf.md) †, even a sofic one |
 
-† From this repository, 16 December 2026: written proofs, reviewed by AI agents, not read by a human expert so far. The two proofs for the MF column and the two for finite presentations have had one AI reader each.
+† From this repository, 16 December 2026: written proofs, reviewed by AI agents, not read by a human expert so far. The proofs for the MF column and those for finite presentations have had one AI reader each.
 
 ‡ The linked page gives a group that need not be finitely presented. A finitely presented one exists too, by part 3 of [Higman's theorem inside classes](../research/higman-theorem-for-classes-closed-under-extension.md): being MF can be seen on finite pieces of the group, [with a fixed distance between different elements](../research/countable-group-mf-conventions.md). This short step is written only here.
 
@@ -76,9 +76,9 @@ An open cell is narrow if a slightly smaller class is safe and a slightly larger
 
 ### 1. Are all bi-orderable groups sofic, or at least hyperlinear?
 
-*Above:* locally indicable groups can fail in all three columns, and every bi-orderable group is locally indicable. *Below:* residually torsion-free nilpotent groups are safe in all three columns, and they are bi-orderable (a standard fact; we did not open a source). [The germs at infinity of semialgebraic functions](../research/semialgebraic-germ-groups-are-sofic.md) are bi-orderable and sofic.
+*Above:* locally indicable groups can fail in all three columns, and every bi-orderable group is locally indicable. *Next column:* [not all bi-orderable groups are MF](../research/bi-orderable-group-that-is-not-mf.md). *Below:* residually torsion-free nilpotent groups are safe in all three columns, and they are bi-orderable (a standard fact; we did not open a source). [The germs at infinity of semialgebraic functions](../research/semialgebraic-germ-groups-are-sofic.md) are bi-orderable and sofic.
 
-*What it would teach.* Torsion-free, unique products, left-orderable, locally indicable: each step up this ladder has been climbed this year, and none of these properties protects a group. An order that is respected from both sides is the last step. The criterion behind the locally indicable examples [never applies to a bi-orderable group](../research/locally-indicable-group-that-is-not-hyperlinear.md). And a proof of "all" cannot go through finite or amenable quotients, since the Lodha–Moore group is finitely presented and bi-orderable, but [its finite pieces do not all embed in amenable groups](../research/lodha-moore-group-is-bi-orderable-and-not-lea.md).
+*What it would teach.* Torsion-free, unique products, left-orderable, locally indicable: each step up this ladder has been climbed this year, and none of these properties protects a group. An order that is respected from both sides is the last step. For the operator norm it does not protect a group either. For permutations, and for errors measured on average, we do not know. The bi-orderable group that is not MF is sofic, so it does not help here. The criterion behind the locally indicable examples [never applies to a bi-orderable group](../research/locally-indicable-group-that-is-not-hyperlinear.md). And a proof of "all" cannot go through finite or amenable quotients, since the Lodha–Moore group is finitely presented and bi-orderable, but [its finite pieces do not all embed in amenable groups](../research/lodha-moore-group-is-bi-orderable-and-not-lea.md).
 
 ### 2. Are all groups of cohomological dimension 2 hyperlinear?
 
