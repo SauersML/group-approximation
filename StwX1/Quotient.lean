@@ -32,6 +32,7 @@ set_option autoImplicit false
 namespace StwX1
 
 open Filter Topology
+open scoped commutatorElement
 open scoped InnerProductSpace
 
 variable (E : ℕ → Type) [∀ n, NormedAddCommGroup (E n)] [∀ n, InnerProductSpace ℂ (E n)]
@@ -462,9 +463,9 @@ theorem tendsto_fixed (hA : ∀ g, cls E (a g) = A g) (hs : ∀ g, cls E (star (
         ∑ i, (ζ i).1 n ((a (h i)).1 n (v n) - v n) := by
     have e2 : (∑ i, (ζ i).1 n * ((a (h i)).1 n - 1)) (v n) =
         ∑ i, (ζ i).1 n ((a (h i)).1 n (v n) - v n) := by
-      rw [ContinuousLinearMap.sum_apply]
+      rw [sum_apply]
       rfl
-    rw [← e2, ← ContinuousLinearMap.add_apply, sub_add_cancel]
+    rw [← e2, ← add_apply, sub_add_cancel]
     rfl
   rw [e1]
   refine (norm_add_le _ _).trans (add_le_add ?_ ?_)

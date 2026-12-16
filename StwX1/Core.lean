@@ -34,6 +34,8 @@ set_option autoImplicit false
 
 namespace StwX1
 
+open scoped commutatorElement
+
 variable {R : Type*} [Ring R] [Algebra ℂ R]
 
 /-- The average of the powers `1, x, …, x ^ (p - 1)`. -/
@@ -213,8 +215,12 @@ theorem pair_identity (q : ℂ) {X Y Z : R} (hX : X * X = X) (hY : Y * Y = Y) (h
   have h1' : ∀ w, Z * (Y * (X * w)) = Z * (X * (Y * w)) := fun w => by
     have := congrArg (· * w) h1
     simpa only [mul_assoc] using this
+  have h3 : Z * (X * (Y * X)) = Z * (X * Y) := by rw [← hXZ', h1, hXZ', hX']
+  have h3' : ∀ w, Z * (X * (Y * (X * w))) = Z * (X * (Y * w)) := fun w => by
+    have := congrArg (· * w) h3
+    simpa only [mul_assoc] using this
   simp only [mul_add, add_mul, mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, mul_one, one_mul,
-    mul_assoc, hX, hY, hZ, hXZ, hYZ, h1, h2, hX', hY', hZ', hXZ', hYZ', h1']
+    mul_assoc, hX, hY, hZ, hXZ, hYZ, h1, h2, h3, hX', hY', hZ', hXZ', hYZ', h1', h3']
   module
 
 /-- Summing the pair terms over all ordered pairs gives `2 (T ^ 2 - (1 - (m - 1) q) T)`. -/

@@ -82,7 +82,7 @@ theorem re_star_mul (y : E →L[ℂ] E) (w : E) : (⟪(star y * y) w, w⟫_ℂ).
 
 theorem re_sum_star_mul {m : ℕ} (y : Fin m → E →L[ℂ] E) (w : E) :
     (⟪(∑ j, star (y j) * y j) w, w⟫_ℂ).re = ∑ j, ‖y j w‖ ^ 2 := by
-  rw [ContinuousLinearMap.sum_apply, sum_inner, Complex.re_sum]
+  rw [sum_apply, sum_inner, Complex.re_sum]
   exact Finset.sum_congr rfl fun j _ => re_star_mul (y j) w
 
 /-- A summand of `∑ y* y` is controlled by the sum, after multiplication by any operator. -/
