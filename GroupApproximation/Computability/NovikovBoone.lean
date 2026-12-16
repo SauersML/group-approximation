@@ -1,5 +1,4 @@
-import GroupApproximation.Computability.BooneWordProblem
-import GroupApproximation.Computability.BooneGroupFinitePresentation
+import GroupApproximation.Computability.BooneWordProblemUndecidable
 
 /-!
 # Novikov--Boone, in full
@@ -10,77 +9,134 @@ Unconditionally, with no hypothesis and no literature input.  The undecidable
 source is Mathlib's `ComputablePred.halting_problem`; every step between it and
 here is in this repository.
 
-The two halves arrived separately and this file is their conjunction.
+## What is stated
 
-* `BooneWordProblem.exists_group_wordProblem_not_computablePred` is the
-  word-problem half: Simpson's Theorem 8 (`conj_k_finalTw_eq_iff`) turns a
-  machine's halting set into triviality of an explicit sequence of words in
-  `G_M`, and `ModularMachineUndecidable` supplies a modular machine whose
-  halting set is not computable.
-* `BooneGroupFinitePresentation.finalGroup_isFinitelyPresented` is the
-  adjective: `G_M` is finitely presented, because the base group is
-  `⟨t, x, y | xy = yx⟩`, each `G_{ab}^{MN}` is three-generated, `⟨t⟩'` is
-  finitely generated in the tower (though not in the base group), and an HNN
-  extension of a finitely presented group along finitely generated associated
-  subgroups is finitely presented (`Algebra.HNNFinitePresentation`).
+The input of a word problem is a *word*, a list of letters, and the group and
+its presentation are fixed.
 
-Both are about the *same* group, `FinalGroup mm hM`, so nothing has to be
-transported: the theorem below re-runs the word-problem argument with the
-finite-presentation fact carried alongside.
+* `exists_code_wordProblem_not_computablePred`: there is one presentation code
+  `c`, that is, a number of generators and a finite list of relators, such that
+  no algorithm decides which words are trivial in the group of `c`.
+* `exists_finitelyPresented_wordProblem_not_computablePred`: the same without
+  codes.  There is a finitely presented group `G` such that for **every** finite
+  list of generators `x 0, …, x (n - 1)` of `G` no algorithm decides which words
+  in them are trivial.  (A finitely presented group has such lists, so this is
+  not empty.)  The step from the first statement to this one is
+  `computablePred_wordProblem_of_generators`: the choice of generators does not
+  matter.
 
-## What this closes
+## A warning about sequences of elements
 
-Item **D4** of the debt table in
-`GroupApproximation.Computability.AdianRabinMarkovProperty`, and with it the
-last stage of the roadmap in `Computability.BooneGroupBase`.  The route was
-Aanderaa--Cohen modular machines in Simpson's writeup rather than
+Until 2026-12-16 this file stated only that some sequence `g : ℕ → G` of
+*elements* of a finitely presented group has `fun m => g m = 1` not computable.
+That is true for a trivial reason, already in the group with two elements: let
+`g m` be `1` exactly for the `m` in a set that is not computable.  Nothing there
+asked for `g` to be computable.  In the statements below there is no sequence at
+all.
+
+## The proof
+
+* `BooneGroupGoodness.conj_k_finalTw_eq_iff` is Simpson's Theorem 8: for every
+  modular machine, `k` commutes with `t(α,β)` in `G_M` exactly when `(α,β)`
+  halts.
+* `ModularMachineConfigHalting` gives a machine for which no algorithm decides
+  which configurations halt.
+* `BooneGroupCode.finalGroupCode` is a code for `G_M`.
+* `exists_boone_words` gives a **computable** map from configurations to words of
+  this code which are trivial exactly when the configuration halts.
+
+The route is Aanderaa--Cohen modular machines in Simpson's writeup rather than
 Boone--Britton; Britton's Lemma itself is used in exactly one place, the
 good-subgroup lemma of S4.
-
-What remains before the manuscript's `cor:undecidable` loses its hypothesis is
-**D5**, the effective Adian--Rabin construction, which is a different
-construction and consumes this theorem as its source.
 -/
 
 namespace GroupApproximation
 namespace BooneGroup
 
-open Computability
+open Computability PresentationCodes AdianRabinWordProblem
 
-/-- **Novikov--Boone.**  There is a finitely presented group and a sequence of
-words in it for which triviality is not decidable.
+/-- **Novikov--Boone, for one presentation code.**  There is a finite
+presentation such that no algorithm decides which words are trivial in its
+group.  The input of the algorithm is the word; the presentation is fixed.
 
 Unconditional: no hypothesis, and no literature input. -/
-theorem exists_finitelyPresented_wordProblem_not_computablePred (n : ℕ) :
-    ∃ (G : Type) (_ : Group G),
-      Group.IsFinitelyPresented G ∧
-        ∃ g : ℕ → G, ¬ ComputablePred fun m : ℕ => g m = 1 := by
-  obtain ⟨mm, f, hf⟩ := exists_modularMachine_halting_not_computablePred n
+theorem exists_code_wordProblem_not_computablePred :
+    ∃ c : PresentationCode,
+      ¬ ComputablePred fun w : List (ℕ × Bool) => WordProblem c w := by
+  obtain ⟨mm, hmm⟩ := exists_modularMachine_config_halting_not_computablePred
   have hM : (mm.size : ℤ) ≠ 0 := by
     have h := mm.size_pos
     exact_mod_cast h.ne'
-  refine ⟨FinalGroup mm hM, inferInstance, finalGroup_isFinitelyPresented mm hM,
-    fun m => (HNNExtension.t⁻¹ * finalTw mm hM (((f m).1 : ℤ), ((f m).2 : ℤ)) *
-      HNNExtension.t) * (finalTw mm hM (((f m).1 : ℤ), ((f m).2 : ℤ)))⁻¹, ?_⟩
-  intro hcomp
-  refine hf ?_
-  have hEq : (fun m : ℕ => mm.Halts (f m))
-      = fun m : ℕ => ((HNNExtension.t⁻¹ *
-          finalTw mm hM (((f m).1 : ℤ), ((f m).2 : ℤ)) * HNNExtension.t) *
-            (finalTw mm hM (((f m).1 : ℤ), ((f m).2 : ℤ)))⁻¹ : FinalGroup mm hM) = 1 := by
-    funext m
-    rw [mul_inv_eq_one]
-    exact propext (conj_k_finalTw_eq_iff mm hM (f m)).symm
-  exact hEq ▸ hcomp
+  obtain ⟨w, hw, hspec⟩ := exists_boone_words mm hM
+  exact ⟨finalGroupCode mm hM, fun h =>
+    hmm ((MarkovMFConsequences.computablePred_comp h hw).of_eq hspec)⟩
 
-/-- The manuscript's form: existence alone, with every binder after the
-colon.  Weaker than the parametrised statement above, which is why it is a
-separate proposition rather than a restatement of it. -/
+/-- **The choice of generators does not matter.**  If an algorithm decides which
+words in *some* finite list `x` of generators are trivial in the group of `c`,
+then an algorithm decides the word problem of the code `c`: replace each letter
+of `c` by a word in `x`, from a finite table. -/
+theorem computablePred_wordProblem_of_generators (c : PresentationCode) {n : ℕ}
+    (x : Fin n → Carrier c) (hx : Subgroup.closure (Set.range x) = ⊤)
+    (h : ComputablePred fun w : List (Fin n × Bool) =>
+      FreeGroup.lift x (FreeGroup.mk w) = 1) :
+    ComputablePred fun w : List (ℕ × Bool) => WordProblem c w := by
+  have hsurj : Function.Surjective (FreeGroup.lift x) := by
+    rw [← MonoidHom.range_eq_top, eq_top_iff, ← hx, Subgroup.closure_le]
+    rintro _ ⟨i, rfl⟩
+    exact ⟨FreeGroup.of i, by simp⟩
+  have hword : ∀ q : Fin (genCount c) × Bool, ∃ u : List (Fin n × Bool),
+      FreeGroup.lift x (FreeGroup.mk u) =
+        PresentedGroup.mk (relatorSet c) (FreeGroup.mk [q]) := by
+    intro q
+    obtain ⟨y, hy⟩ := hsurj (PresentedGroup.mk (relatorSet c) (FreeGroup.mk [q]))
+    exact ⟨y.toWord, by rw [FreeGroup.mk_toWord, hy]⟩
+  choose u hu using hword
+  have hletter : Primrec fun i : ℕ => letterOf c i :=
+    Primrec.fin_val_iff.mp
+      (Primrec.nat_mod.comp Primrec.id (Primrec.const (genCount c)))
+  have hsub : Primrec fun w : List (ℕ × Bool) =>
+      w.flatMap fun p => u (letterOf c p.1, p.2) :=
+    Primrec.list_flatMap Primrec.id ((Primrec.dom_finite u).comp
+      (Primrec.pair (hletter.comp (Primrec.fst.comp Primrec.snd))
+        (Primrec.snd.comp Primrec.snd))).to₂
+  have heval : ∀ w : List (ℕ × Bool),
+      FreeGroup.lift x (FreeGroup.mk (w.flatMap fun p => u (letterOf c p.1, p.2))) =
+        PresentedGroup.mk (relatorSet c) (wordOf c w) := by
+    intro w
+    induction w with
+    | nil =>
+      exact (map_one (FreeGroup.lift x)).trans
+        (map_one (PresentedGroup.mk (relatorSet c))).symm
+    | cons p w ih =>
+      have h1 : wordOf c (p :: w) =
+          FreeGroup.mk [(letterOf c p.1, p.2)] * wordOf c w := by
+        simp only [wordOf, FreeGroup.mul_mk, List.map_cons, List.singleton_append]
+      rw [List.flatMap_cons, ← FreeGroup.mul_mk, map_mul, ih, hu, h1, map_mul]
+  exact (MarkovMFConsequences.computablePred_comp h hsub.to_comp).of_eq fun w => by
+    rw [heval w]
+    exact Iff.rfl
+
+/-- **Novikov--Boone.**  There is a finitely presented group whose word problem
+is undecidable: for every finite list `x` of generators, no algorithm decides
+which words in them are trivial.
+
+Unconditional: no hypothesis, and no literature input. -/
+theorem exists_finitelyPresented_wordProblem_not_computablePred :
+    ∃ (G : Type) (_ : Group G), Group.IsFinitelyPresented G ∧
+      ∀ (n : ℕ) (x : Fin n → G), Subgroup.closure (Set.range x) = ⊤ →
+        ¬ ComputablePred fun w : List (Fin n × Bool) =>
+          FreeGroup.lift x (FreeGroup.mk w) = 1 := by
+  obtain ⟨c, hc⟩ := exists_code_wordProblem_not_computablePred
+  exact ⟨Carrier c, inferInstance, inferInstance, fun _ x hx h =>
+    hc (computablePred_wordProblem_of_generators c x hx h)⟩
+
+/-- The same statement under the name that the lists for the manuscript use. -/
 theorem exists_finitelyPresented_wordProblem_undecidable :
-    ∃ (G : Type) (_ : Group G),
-      Group.IsFinitelyPresented G ∧
-        ∃ g : ℕ → G, ¬ ComputablePred fun m : ℕ => g m = 1 :=
-  exists_finitelyPresented_wordProblem_not_computablePred 0
+    ∃ (G : Type) (_ : Group G), Group.IsFinitelyPresented G ∧
+      ∀ (n : ℕ) (x : Fin n → G), Subgroup.closure (Set.range x) = ⊤ →
+        ¬ ComputablePred fun w : List (Fin n × Bool) =>
+          FreeGroup.lift x (FreeGroup.mk w) = 1 :=
+  exists_finitelyPresented_wordProblem_not_computablePred
 
 end BooneGroup
 end GroupApproximation

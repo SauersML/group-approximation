@@ -28,7 +28,7 @@ an undecidable `TM0.eval` --- for instance by way of Mathlib's
 `TM1to0.tr_eval` --- hands its undecidability straight to this word problem.
 
 That last step is not taken here.  What is taken is everything that does not
-depend on which machine is chosen.
+depend on which machine is chosen.  The last step is in `Computability.MarkovPost`.
 -/
 
 namespace GroupApproximation
@@ -77,17 +77,17 @@ theorem exists_system_tm0_eval_dom_iff [Fintype Γ] [Fintype Λ]
   ⟨tm0System M (Finset.univ : Finset Λ).toList (Finset.univ : Finset Γ).toList,
     fun l => tm0_eval_dom_iff_mk_eq_finalWord M (fun _ => by simp) (fun _ => by simp) l⟩
 
-/-! ## What is left, stated exactly once
+/-! ## Undecidable halting
 
-Everything above is unconditional.  What it does not do is exhibit a machine
-whose halting is undecidable; for that the chain needs Mathlib's
-`ToPartrec.exists_code`, `PartrecToTM2.tr_eval`, `TM2to1.tr_eval` and
-`TM1to0.tr_eval`, which is plumbing that has not been done here.
+What this file does not do is exhibit a machine whose halting is undecidable, over
+finite alphabets and on a computable family of inputs.  That is
+`Computability.UniversalMachineUndecidable` and `Computability.MachineRestrict`, and
+`Computability.MarkovPost` puts the parts together.
 
-Rather than leave that gap implicit, it is isolated below: `UndecidableTM0`
-names precisely the missing input, and `not_computablePred_of_undecidableTM0`
-shows it is the *only* thing missing --- given it, the word problem of an
-explicitly presented monoid is undecidable, with no further hypothesis. -/
+Until 2026-12-16 this file ended with a proposition `UndecidableTM0` and a theorem
+with it as a hypothesis.  They are gone: nothing used them, and they spoke of a family
+of inputs and a sequence of words that did not have to be computable, so they said
+nothing. -/
 
 /-- Transporting computability along an equivalence of predicates. -/
 theorem computablePred_congr {p q : ℕ → Prop} (h : ∀ n, p n ↔ q n)
@@ -110,40 +110,6 @@ theorem not_computablePred_wordProblem (M : TM0.Machine Γ Λ)
         StringRewriting.mk (tm0System M states tapes) finalWord :=
   fun hc => h (computablePred_congr
     (fun n => (tm0_eval_dom_iff_mk_eq_finalWord M hstates htapes (f n)).symm) hc)
-
-/-- **The single remaining input.**  A Post--Turing machine over finite
-alphabets, together with a family of inputs on which its halting is
-undecidable.
-
-This is what Mathlib's partrec-to-TM0 chain supplies, and it is the only thing
-between this development and an unconditional undecidability theorem for the
-word problem of a finitely presented monoid.  Stating it as a `Prop` rather than
-carrying it as a hypothesis everywhere keeps the trust surface to one line. -/
-def UndecidableTM0 : Prop :=
-  ∃ (Γ' Λ' : Type) (iΓ : Inhabited Γ') (iΛ : Inhabited Λ')
-    (states : List Λ') (tapes : List Γ'),
-    (∀ q : Λ', q ∈ states) ∧ (∀ a : Γ', a ∈ tapes) ∧
-    ∃ (M : @TM0.Machine Γ' Λ' iΛ) (f : ℕ → List Γ'),
-      ¬ ComputablePred fun n => (@TM0.eval Γ' Λ' iΛ iΓ M (f n)).Dom
-
-/-- **Given that one input, the word problem of an explicitly presented monoid
-is undecidable.**  No other hypothesis: the rules are a computable list, the
-target word is fixed, and the equivalence with halting is proved above. -/
-theorem not_computablePred_of_undecidableTM0 (h : UndecidableTM0) :
-    ∃ (Γ' Λ' : Type) (iΓ : Inhabited Γ')
-      (R : RewriteSystem (Letter Γ' (HState Λ')))
-      (g : ℕ → List (Letter Γ' (HState Λ'))),
-      ¬ ComputablePred fun n =>
-        StringRewriting.mk R (g n) =
-          StringRewriting.mk R (@finalWord Γ' Λ' iΓ) := by
-  obtain ⟨Γ', Λ', iΓ, iΛ, states, tapes, hstates, htapes, M, f, hf⟩ := h
-  -- `letI`, not `haveI`: `Inhabited` carries data, and `haveI` makes the
-  -- instance opaque, so the one synthesised stops being defeq to `iΛ`.
-  letI := iΓ
-  letI := iΛ
-  exact ⟨Γ', Λ', iΓ, tm0System M states tapes,
-    fun n => encode (liftCfg (ofInput (f n))),
-    not_computablePred_wordProblem M hstates htapes f hf⟩
 
 end PostMachine
 end StringRewriting

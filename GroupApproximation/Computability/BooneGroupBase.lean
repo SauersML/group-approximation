@@ -250,10 +250,11 @@ machine.
 
 **Nothing remains.**  S8 and S9 both closed on 2026-08-16, and the capstone is
 `Computability.NovikovBoone.exists_finitelyPresented_wordProblem_not_computablePred`:
-a finitely presented group and a sequence of words in it for which triviality is
-not decidable, with no hypothesis and no literature input.  It is the
-conjunction of S7's biconditional, S8's finite presentation and S9's machine,
-all three about the same group `G_M`.
+a finitely presented group such that for every finite list of generators no
+algorithm decides which words in them are trivial, with no hypothesis and no
+literature input.  It is put together from S7's biconditional, a presentation code
+for `G_M`, a computable map from configurations to words of this code, and S9's
+machine.
 
 The discipline of not naming Simpson's Theorem 4 anywhere in Lean until it was
 proved paid for itself: nothing below S9 ever depended on it, so when it arrived

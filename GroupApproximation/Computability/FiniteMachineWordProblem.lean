@@ -13,11 +13,14 @@ finitely many states.
 This file closes everything except that.  Given
 
 * a Post--Turing machine over a finite tape alphabet whose halting on a family
-  of inputs is undecidable, and
+  `f` of inputs is undecidable, and
 * a `Finset` of states containing the initial state and closed under the
   transition function,
 
-the word problem of an explicitly presented finite monoid is undecidable.  The
+there is a finite system `R` of rules such that no algorithm decides for which `m`
+the word of the first configuration on the input `f m` is equal in the monoid of `R`
+to one fixed word.  If `f` is computable, then so are these words, and the word
+problem of `R` is undecidable; `Computability.MarkovPost` does this step.  The
 restriction is `Computability.MachineRestrict`, which loses nothing; the rest is
 `TM0WordProblem`.
 
@@ -64,7 +67,12 @@ theorem restricted_halts_iff (M : TM0.Machine Γ Λ) {S : Finset Λ}
     exact ⟨d, hd, (step_restrict_eq_none_iff (ofTM0 M) hclosed d).mpr hnone⟩
 
 /-- **The capstone.**  An undecidable machine with finitely many relevant states
-gives a finitely presented monoid with undecidable word problem.
+gives a finite system of rules in which these equations are undecidable: the word of
+the first configuration on the input `f m` is equal to `finalWord`.
+
+The words are given in the statement.  Until 2026-12-16 it said only that some
+sequence of words exists for which this is undecidable.  That said nothing, because
+the sequence was not tied to `f` and did not have to be computable.
 
 Everything is explicit except the enumerations, which are existential only
 because `Finset.toList` is noncomputable; the rules are built from them by a
@@ -73,13 +81,12 @@ theorem not_computablePred_wordProblem_of_finite [Fintype Γ]
     (M : TM0.Machine Γ Λ) (f : ℕ → List Γ)
     (hund : ¬ ComputablePred fun m : ℕ => (TM0.eval M (f m)).Dom)
     {S : Finset Λ} (hdef : (default : Λ) ∈ S) (hclosed : Closed (ofTM0 M) S) :
-    ∃ (R : RewriteSystem (Letter Γ (HState {q // q ∈ S})))
-      (g : ℕ → List (Letter Γ (HState {q // q ∈ S}))),
+    ∃ R : RewriteSystem (Letter Γ (HState {q // q ∈ S})),
       ¬ ComputablePred fun m : ℕ =>
-        StringRewriting.mk R (g m) = StringRewriting.mk R finalWord := by
+        StringRewriting.mk R (encode (liftCfg (restrictedInput S hdef (f m)))) =
+          StringRewriting.mk R finalWord := by
   obtain ⟨states, hstates⟩ := exists_states_enumeration S
-  refine ⟨haltingSystem (restrict (ofTM0 M) S) states (Finset.univ : Finset Γ).toList,
-    fun m => encode (liftCfg (restrictedInput S hdef (f m))), ?_⟩
+  refine ⟨haltingSystem (restrict (ofTM0 M) S) states (Finset.univ : Finset Γ).toList, ?_⟩
   intro hcomp
   refine hund ?_
   have hkey : ∀ m : ℕ,

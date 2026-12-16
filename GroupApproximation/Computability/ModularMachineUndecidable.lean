@@ -227,10 +227,17 @@ theorem tmHalts_iff (M : TM0.Machine Γ Λ)
 
 end TM0Restrict
 
-/-- **S9, Simpson's Theorem 4.**  There is a modular machine and a map from `ℕ`
-to configurations along which halting is not decidable.
+/-- There is a modular machine and a map `f` from `ℕ` to configurations along which
+halting is not decidable.
 
-Unconditional: no hypothesis, and no literature input. -/
+**This is not yet Simpson's Theorem 4 (S9)**, although this comment said so until
+2026-12-16.  Nothing in the statement asks for `f`
+to be computable, so it says no more than that some configuration of `mm` halts and
+some other one does not.  The `f` of the proof is computable, and the full statements
+are in `Computability.ModularMachineConfigHalting`:
+`exists_modularMachine_halting_computable_index`, with a computable `f`, and
+`exists_modularMachine_config_halting_not_computablePred`, on configurations and
+without `f`.  Use those. -/
 theorem exists_modularMachine_halting_not_computablePred (n : ℕ) :
     ∃ (mm : BooneGroup.ModularMachine) (f : ℕ → ℕ × ℕ),
       ¬ ComputablePred fun m : ℕ => mm.Halts (f m) := by

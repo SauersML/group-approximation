@@ -1,8 +1,7 @@
 import GroupApproximation.Computability.BooneGroupGoodness
-import GroupApproximation.Computability.ModularMachineUndecidable
 
 /-!
-# Novikov--Boone: a group whose word problem is not decidable
+# From halting to an equation in Simpson's group
 
 Simpson's Theorem 8 (`BooneGroupGoodness.conj_k_finalTw_eq_iff`) is a
 biconditional between a word in the generators of `G_M` and a fact about the
@@ -10,51 +9,32 @@ machine `M`:
 
     `k⁻¹ t(α,β) k = t(α,β)`   in   `G_M`    ↔    `(α,β)` halts.
 
-It holds for *every* modular machine, and by itself says nothing about
-decidability.  S9 (`Computability.ModularMachineUndecidable`) supplies a machine
-whose halting set is not computable, and the two together give a group in which
-deciding whether a word is trivial is not possible.
+So if no algorithm decides which configurations of `M` halt, then no algorithm
+decides for which `(α,β)` this equation holds.  That is the theorem below.
 
-The theorem below is the word-problem half of Novikov--Boone, stated for the
-group as constructed.  **S8, the other half, is also proved**: Mathlib indeed
-has no closure property for `Group.IsFinitelyPresented` under HNN extensions,
-and `Algebra.HNNFinitePresentation` supplies one, from which
-`BooneGroupFinitePresentation.finalGroup_isFinitelyPresented` gives that `G_M`
-is finitely presented.  `Computability.NovikovBoone` is the conjunction of the
-two, and is the classical statement.
+The elements in it are explicit, and this matters.  Until 2026-12-16 this file
+stated only that there is a group with a sequence `g : ℕ → G` such that `g m = 1` is
+not computable.  That says nothing about the word problem, because nothing asks for
+`g` to be computable; it holds in the group with two elements.  The word problem
+itself, on words and for
+one finite presentation, is in `Computability.NovikovBoone`.
 -/
 
 namespace GroupApproximation
 namespace BooneGroup
 
-open Computability
-
-/-- **Novikov--Boone, the word-problem half.**  There is a group and a sequence
-of words in it for which triviality is not decidable.
-
-Unconditional: no hypothesis, and no literature input.  The undecidable source
-is Mathlib's `ComputablePred.halting_problem`; everything between it and here
-is in this repository. -/
-theorem exists_group_wordProblem_not_computablePred (n : ℕ) :
-    ∃ (G : Type) (_ : Group G) (g : ℕ → G),
-      ¬ ComputablePred fun m : ℕ => g m = 1 := by
-  obtain ⟨mm, f, hf⟩ := exists_modularMachine_halting_not_computablePred n
-  have hM : (mm.size : ℤ) ≠ 0 := by
-    have h := mm.size_pos
-    exact_mod_cast h.ne'
-  refine ⟨FinalGroup mm hM, inferInstance,
-    fun m => (HNNExtension.t⁻¹ * finalTw mm hM (((f m).1 : ℤ), ((f m).2 : ℤ)) *
-      HNNExtension.t) * (finalTw mm hM (((f m).1 : ℤ), ((f m).2 : ℤ)))⁻¹, ?_⟩
-  intro hcomp
-  refine hf ?_
-  have hEq : (fun m : ℕ => mm.Halts (f m))
-      = fun m : ℕ => ((HNNExtension.t⁻¹ *
-          finalTw mm hM (((f m).1 : ℤ), ((f m).2 : ℤ)) * HNNExtension.t) *
-            (finalTw mm hM (((f m).1 : ℤ), ((f m).2 : ℤ)))⁻¹ : FinalGroup mm hM) = 1 := by
-    funext m
+/-- **Halting is an equation in `G_M`.**  If no algorithm decides which
+configurations of the machine halt, then no algorithm decides for which
+configurations `(α,β)` the element `k⁻¹ t(α,β) k t(α,β)⁻¹` of `G_M` is trivial. -/
+theorem not_computablePred_conj_k_finalTw (mm : ModularMachine)
+    (hM : (mm.size : ℤ) ≠ 0)
+    (h : ¬ ComputablePred fun p : ℕ × ℕ => mm.Halts p) :
+    ¬ ComputablePred fun p : ℕ × ℕ =>
+      ((HNNExtension.t⁻¹ * finalTw mm hM ((p.1 : ℤ), (p.2 : ℤ)) * HNNExtension.t) *
+        (finalTw mm hM ((p.1 : ℤ), (p.2 : ℤ)))⁻¹ : FinalGroup mm hM) = 1 :=
+  fun hcomp => h (hcomp.of_eq fun p => by
     rw [mul_inv_eq_one]
-    exact propext (conj_k_finalTw_eq_iff mm hM (f m)).symm
-  exact hEq ▸ hcomp
+    exact conj_k_finalTw_eq_iff mm hM p)
 
 end BooneGroup
 end GroupApproximation

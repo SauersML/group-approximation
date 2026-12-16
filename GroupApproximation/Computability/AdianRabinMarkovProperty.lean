@@ -327,13 +327,17 @@ the assembly consumes; D5 is (a).
   * `Computability.ModularMachineUndecidable` supplies a machine whose halting
     set is not computable --- the input Simpson leaves to the reader --- by
     reading a modular machine as a two-stack machine and running a `TM0` on it.
-  * `BooneGroup.exists_group_wordProblem_not_computablePred` is the two
-    together: a group and a sequence of words in it for which triviality is not
-    decidable.  Axiom-clean.
-  **DONE (2026-08-16).**  S8 --- that `G_M` is finitely presented --- is
-  `BooneGroupFinitePresentation.finalGroup_isFinitelyPresented`, and
-  `NovikovBoone.exists_finitelyPresented_wordProblem_not_computablePred` is the
-  conjunction of the two halves over the same `FinalGroup mm hM`.  Axiom-clean,
+  * `BooneGroup.not_computablePred_conj_k_finalTw` is the two together: if no
+    algorithm decides which configurations halt, then none decides for which
+    `(α,β)` the elements `k` and `t(α,β)` of `G_M` commute.  Axiom-clean.
+  **DONE (2026-08-16; the statement was corrected on 2026-12-16).**  S8 --- that
+  `G_M` is finitely presented --- is
+  `BooneGroupFinitePresentation.finalGroup_isFinitelyPresented`.  The theorem is
+  `NovikovBoone.exists_finitelyPresented_wordProblem_not_computablePred`: a
+  finitely presented group such that for every finite list of generators no
+  algorithm decides which words in them are trivial.  It needs D4' below, because
+  the input is a word.  The first version spoke of a sequence of elements that
+  need not be computable, and that was true for a trivial reason.  Axiom-clean,
   no hypothesis, no literature input.
 
   The estimate above was **~500--900 lines**; it came to about 300, because the

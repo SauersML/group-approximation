@@ -5,9 +5,8 @@ import Mathlib.Computability.PartrecCode
 # One code whose halting is undecidable
 
 `Computability.TM0WordProblem` reduces the word problem of an explicitly
-presented monoid to the halting of a Post--Turing machine, and isolates the one
-missing input as `UndecidableTM0`: a *finite* machine with an undecidable
-halting family.
+presented monoid to the halting of a Post--Turing machine.  What it needs as input
+is a *finite* machine with an undecidable halting family.
 
 Supplying it splits cleanly in two, and only the first half is about
 computability:
