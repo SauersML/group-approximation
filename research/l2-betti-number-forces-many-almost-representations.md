@@ -19,6 +19,7 @@ b(G) >= beta(G)/4.
 1. If G is as in the theorem and k-flexibly stable in rank over C, then 1 + beta(G)/4 <= k^2 (1 + t(G)).
 2. An infinite finitely generated sofic torsion group with beta(G) > 0 is not k-flexibly stable in rank over C for any k >= 1 with k^2 < 1 + beta(G)/4. In particular it is not flexibly stable.
 3. For every n >= 2 and every real x with 0 < x < n - 1 there is an infinite residually finite torsion group with n generators and beta(G) = x (`residually-finite-torsion-groups-take-every-value`). None of these groups is flexibly stable in rank.
+4. For every prime p the groups in 3 can be chosen as p-groups (`residually-finite-p-groups-take-every-value`).
 
 **In plain words.** The first L2-Betti number counts the infinitesimal ways to move the regular representation. Usually an infinitesimal move need not come from an actual one. But if one doubles the dimension, each infinitesimal move of an almost representation A is an actual almost representation: write A twice on the diagonal and the move in the upper right corner. This costs the factor 4 = 2^2, and nothing else.
 

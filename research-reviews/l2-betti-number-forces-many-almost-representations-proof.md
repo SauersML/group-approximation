@@ -19,4 +19,6 @@ The reviewer is a fresh AI agent that was asked to break the proof and was not t
 
 **Not checked by this reader.** The page `residually-finite-torsion-groups-take-every-value`, which is used only for Corollary 3; the statements on the literature.
 
+**Added later by the prover, not read by the reviewer.** Corollary 4: it is Corollary 2 applied to the p-groups of `residually-finite-p-groups-take-every-value`, a page with its own review.
+
 **Weakest point.** Corollary 3, because it depends on another page. Inside the proof (2.1) is the only analytic step.
