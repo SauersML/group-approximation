@@ -20,7 +20,10 @@ Let `D(G)` be the collapse subgroup of `bernoulli-isomorphism-collapse-set-is-a-
    base entropy classifies Bernoulli shifts over every such `K` as soon as it does over `U_*`.
 3. For the binary Leavitt unit group `U = L_(F_2)(1,2)^x`, `D(U) ⊆ D(U_*)`.
 
-**Reading.** For the negative direction, the first thing to decide is whether `D(U_*)` is nonzero. `U_*`
+**Decided (2026-12-16).** `D(U_*) = R`, and `D(S) = R` for some two-generator simple group `S`, by
+`burton-group-has-all-bernoulli-shifts-isomorphic` (Burton, October 2026).
+
+**Reading (written before that).** For the negative direction, the first thing to decide is whether `D(U_*)` is nonzero. `U_*`
 contains `U_* × U_*` and finite subgroups of every order. By item 8 of
 `bernoulli-isomorphism-collapse-set-is-a-subgroup`, a collapse over `U_*` forces `h^Rok_sup(U_*) = 0`, which
 is the negation of POS for `U_*`.

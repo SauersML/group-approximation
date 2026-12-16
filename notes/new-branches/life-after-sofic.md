@@ -37,7 +37,7 @@ A finite model supplies four different things. For each "theorem for sofic group
 | `L^2`-Betti numbers are seen by the homology of coverings (known for residually finite groups only, by Lück) | arithmetic, uniformity | **False** as a general rule: `vanishing-homology-in-all-covers-positive-l2-betti` |
 | Injective cellular automata are surjective (Gottschalk) | counting | **False**, because direct finiteness fails in characteristic `p`. Not pursued further here |
 | Bernoulli shifts have Rokhlin entropy equal to base entropy | counting | **False.** `tester-host-has-zero-rokhlin-entropy` |
-| Bernoulli shifts of different base entropy differ | counting | **Open.** `bernoulli-shift-entropy-classifies-for-every-group` |
+| Bernoulli shifts of different base entropy differ | counting | **False.** Peter Burton, October 2026: `burton-group-has-all-bernoulli-shifts-isomorphic` |
 | Eigenvalues are algebraic numbers; conjugate ones have equal multiplicity | arithmetic | **Open** |
 | Kernel dimensions pass to limits of groups (Lück approximation) | arithmetic, for uniformity | **Open.** True when the limit is virtually locally indicable, whatever the approximants are (Jaikin-Zapirain and López-Álvarez), and at typical limits: `kernel-dims-converge-at-free-and-typical-groups` |
 

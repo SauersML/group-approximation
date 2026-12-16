@@ -10,7 +10,12 @@ distinct_from:
   coset-bernoulli-action-is-essentially-free: that is freeness of one generalized Bernoulli action over a coset space; this is the isomorphism classification of ordinary Bernoulli shifts by base entropy, over all groups.
 ---
 
-**OPEN.** Let `G` be a countably infinite group, and let `(L,λ)` and `(K,κ)`
+**REFUTED (October 2026, Peter Burton).** Over one countable group, and so over one finitely presented
+group, all nontrivial Bernoulli shifts are isomorphic, whatever their base entropies
+(`burton-group-has-all-bernoulli-shifts-isomorphic`). The text below was written while
+this was open.
+
+**The refuted claim.** Let `G` be a countably infinite group, and let `(L,λ)` and `(K,κ)`
 be standard probability spaces with `H(L,λ) ≠ H(K,κ)`. Then the Bernoulli
 shifts `G ↷ (L^G,λ^G)` and `G ↷ (K^G,κ^G)` are not isomorphic.
 
@@ -44,6 +49,15 @@ Necessary conditions on a counterexample group are recorded in
 `bernoulli-entropy-counterexample-constraints`.
 
 ## Attempts
+
+- **Answered by others; what our attempts missed (2026-12-16, op-latin).** Peter Burton found the counterexample in October 2026.
+  - Our note below says that algebra plus co-induced Ornstein "never collapses", because module isomorphisms conserve the lifted trace.
+    The trace is indeed conserved. Burton's splitting has `d/κ` on one side, and `m > d/κ` plus a remainder `Y` on the other. So `Y`
+    has the negative trace `d/κ - m`. We treated only remainders that are induced from finite subgroups, whose trace is not negative.
+  - `Y` need not be a Bernoulli factor. It is absorbed at the end by an infinite Bernoulli factor, `B x Y^∞ ≅ B`.
+  - Exactness comes from randomly chosen packets along growing finite subgroups: each coordinate is recovered after finitely many
+    steps. No density statement is used, which fits `spectral-gap-refutes-exactification-on-nonamenable-groups`.
+  - The check of 2026-12-16 in the next item missed it, because it was a web search. The DataCite registry finds it.
 
 - **Checked again (2026-12-16, ga-uses).** No answer in the titles of OpenAI's mathematics manuscripts or in one more web search. The hypothesis of the route through positive Rokhlin entropy is refuted (`tester-host-has-zero-rokhlin-entropy`): over one finitely presented group every Bernoulli shift has Rokhlin entropy 0. So this route cannot prove the claim for all groups. The claim itself stays open, also for that group.
 - **Origin and wiring.** The strategy lane `opportunity-mapper` opened this
@@ -120,7 +134,8 @@ Necessary conditions on a counterexample group are recorded in
     Bernoulli shift (`coinduced-finite-subgroup-shifts-add-entropy-to-bernoulli`). On induced modules this
     is `log p` times the lifted p-adic trace, and module isomorphisms conserve that trace
     (`finite-subgroup-induced-absorption-conserves-entropy`). So algebra plus co-induced Ornstein never
-    collapses.
+    collapses
+    (too strong, see the first item).
   - The negation is `some-group-has-isomorphic-bernoulli-shifts-of-different-entropy`. The live
     constructive target is exact collapse above the Rokhlin supremum
     (`bernoulli-shifts-above-rokhlin-supremum-are-isomorphic`).

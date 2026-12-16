@@ -50,6 +50,11 @@ isomorphic, i.e. `X_h ≅ X_∞` for every `h > 0`.
   Bernoulli factor. Every split Bernoulli factor already generates up to zero relative
   Rokhlin entropy.
 
+**An example (added 2026-12-16).** Over the group of `burton-group-has-all-bernoulli-shifts-isomorphic` (Burton, October 2026)
+the strong form holds: every nontrivial Bernoulli shift is isomorphic to `X_∞`, and so the supremum is `0`. The proof uses algebraic
+data and finite subgroups of the group, not the vanishing of the supremum. So this claim stays open for groups in general. The root that
+is compared with Seward's question above is refuted.
+
 ## Attempts
 
 - **Seward's recoding along the pseudogroup.** The equal-entropy isomorphisms of

@@ -6,11 +6,12 @@ title: Some countably infinite group has isomorphic Bernoulli shifts whose bases
 distinct_from:
   bernoulli-shift-entropy-classifies-for-every-group: that is the universal classification; this is its negation, the existence of one group where it fails.
   bernoulli-isomorphism-collapse-set-is-a-subgroup: that proves the structure of the collapse subgroup D(G) on every group; this asks that D(G) be nonzero for one group.
-refuted_by:
-  - bernoulli-shift-entropy-classifies-for-every-group
 ---
 
-**OPEN.** There is a countably infinite group `G` and standard probability spaces `(L, lambda)`, `(K, kappa)`
+**ESTABLISHED (October 2026, Peter Burton)** by `burton-group-gives-bernoulli-shifts-of-different-entropy`, from
+`burton-group-has-all-bernoulli-shifts-isomorphic`. The Attempts below are older.
+
+There is a countably infinite group `G` and standard probability spaces `(L, lambda)`, `(K, kappa)`
 with `H(L, lambda) != H(K, kappa)` such that `G ↷ (L^G, lambda^G)` and `G ↷ (K^G, kappa^G)` are isomorphic.
 Equivalently, `D(G) != {0}` in `bernoulli-isomorphism-collapse-set-is-a-subgroup`.
 

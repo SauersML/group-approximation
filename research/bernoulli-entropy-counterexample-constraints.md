@@ -4,7 +4,7 @@ id: bernoulli-entropy-counterexample-constraints
 kind: claim
 title: A Bernoulli isomorphism that changes base entropy forces a small Rokhlin supremum and passes to supergroups and finite-index subgroups
 distinct_from:
-  bernoulli-shift-entropy-classifies-for-every-group: that is the open universal classification; this proves necessary conditions on any single group where it fails.
+  bernoulli-shift-entropy-classifies-for-every-group: that is the universal classification, refuted in October 2026; this proves necessary conditions on any single group where it fails.
   seward-per-group-rokhlin-entropy-of-bernoulli-shifts: that is Seward's imported computation of Bernoulli Rokhlin entropy; this derives from it, with co-induction and restriction, what a counterexample group must satisfy.
 ---
 
@@ -33,8 +33,11 @@ shifts form a class closed under infinite subgroups and under finite-index
 supergroups. It contains every sofic group.
 
 **Hosts.**
+- A group with such isomorphisms exists: `burton-group-has-all-bernoulli-shifts-isomorphic` (Burton, October 2026).
 - No lower bound on `h_sup` is known for `L_(F_2)(1,2)^×` or for the Kun–Thom
   groups, so (a)–(e) exclude neither.
 - `L^×` is simple and infinite, so the finite-index half of (d) is vacuous for it.
-- The Kun–Thom groups are residually finite, but their finite-index subgroups are
-  again nonsofic, so (d) gives no reduction to a sofic group.
+- The Kun–Thom groups are wreath products and doubles built from residually finite groups. They are not
+  residually finite themselves, since residually finite groups are sofic. Their finite-index subgroups are
+  again nonsofic, so (d) gives no reduction to a sofic group. (Corrected 2026-12-16: this said that the
+  groups are residually finite.)

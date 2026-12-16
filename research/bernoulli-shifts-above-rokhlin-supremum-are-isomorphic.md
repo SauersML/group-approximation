@@ -24,7 +24,8 @@ isomorphic.
   - Sofic groups have `s = ∞`, so the claim is vacuous there, as it must be.
   - A trivial world with `s = 0` would make all nontrivial finite-entropy Bernoulli shifts isomorphic,
     matching the total collapse of `bernoulli-isomorphism-collapse-set-is-a-subgroup`, item 5.
-  - No group with `s < ∞` is known, so nothing tests it against a known example.
+  - Burton's group has `s = 0`, and there the claim holds (`burton-group-has-all-bernoulli-shifts-isomorphic`, added
+    2026-12-16). No group with `0 < s < ∞` is known to us.
 
 **Reformulation.** `L^G ≅ K^G` iff `K^G` has a generating partition `alpha` with distribution `lambda` whose
 `G`-translates are independent. Pull back the coordinate partition; conversely, `x ↦ (g ↦ alpha(g^-1 x))`
@@ -36,7 +37,8 @@ of them can be taken with independent translates.
 
 ## Attempts
 
-- **Algebra.** Dead as a mechanism. Algebraic identities among free and finite-subgroup-induced modules conserve
+- **Algebra.** Dead as a mechanism in the form below, but not in general: Burton's collapse starts from algebra and
+  absorbs a remainder of negative trace into an infinite Bernoulli factor (`burton-group-has-all-bernoulli-shifts-isomorphic`). Algebraic identities among free and finite-subgroup-induced modules conserve
   the lifted trace, which equals the entropy the co-induced Ornstein theorem adds
   (`finite-subgroup-induced-absorption-conserves-entropy`).
 - **Relative Ornstein recoding.** Dead as a mechanism. Seward-type isomorphisms fix a common factor and recode

@@ -5,7 +5,7 @@ kind: claim
 title: The base-entropy differences realized by isomorphic Bernoulli shifts over a group form an additive subgroup of the reals, trivial exactly when base entropy classifies
 distinct_from:
   bernoulli-entropy-counterexample-constraints: that proves necessary conditions on a group where classification fails, including an arithmetic progression of isomorphic bases; this organizes all failures over one group into an additive subgroup of the reals with upward-closed witness sets, and shows that collapse with infinite entropy is total.
-  bernoulli-shift-entropy-classifies-for-every-group: that is the open claim that the subgroup is trivial for every group; this proves the structure the subgroup has on any group.
+  bernoulli-shift-entropy-classifies-for-every-group: that is the claim that the subgroup is trivial for every group, refuted in October 2026; this proves the structure the subgroup has on any group.
 ---
 
 Let `G` be a countably infinite group. For `h ∈ [0, ∞]` let `X_h` be a Bernoulli shift
@@ -38,7 +38,9 @@ and for `d ∈ D(G)` let `W_d` be the set of such `h`.
    unbounded order (`rokhlin-supremum-dichotomy-with-centralized-self-copies`), as for
    the binary Leavitt unit group and Thompson's `V`.
 
-`D(G) = {0}` for every sofic `G`. For no nonsofic group is `D(G)` decided.
+`D(G) = {0}` for every sofic `G`. `D(G) = R` for the group of
+`burton-group-has-all-bernoulli-shifts-isomorphic` and for every countable group that contains it
+(Burton, October 2026).
 
 **Open structure questions** (recorded here, not claimed):
 - whether `D(G)` is closed;
