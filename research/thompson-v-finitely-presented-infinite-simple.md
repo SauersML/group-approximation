@@ -10,4 +10,4 @@ distinct_from:
 **ESTABLISHED (classical).**  Thompson's group `V` is finitely presented,
 infinite and simple.
 
-Proof: `thompson-v-fp-simple-citation`.
+Proof: `thompson-v-fp-simple-citation`. Proofs for readers: [simple and finitely generated](../notes/ribbon-and-square.md), [finitely presented](../notes/rules-of-the-ribbon.md).

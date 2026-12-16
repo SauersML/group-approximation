@@ -186,7 +186,7 @@ Alone, neither of the two prevents imitation. *V* has the second one, and by a r
 
 *V* was found by Richard Thompson in 1965; 2*V* is due to Matthew Brin ([arXiv:math/0406046](https://arxiv.org/abs/math/0406046)). Brin proved there that it is simple, and later that swaps generate it ([arXiv:0904.2624](https://arxiv.org/abs/0904.2624)). The proofs of Theorems 1 to 3 above are written for this page. Theorems 1 and 2 for the square are also proved in Lean, by another road ([page](../research/brin-2v-generated-by-short-swaps.md)). Theorem 4 is a small case of what is known about elements of *V* that commute (Bleak and others, [arXiv:1107.0672](https://arxiv.org/abs/1107.0672)); there are much stronger results of this kind, for example that *V* does not contain the free product of **Z**² and **Z** (Bleak and Salazar-Díaz, [arXiv:0911.0979](https://arxiv.org/abs/0911.0979)), while 2*V* does (Salo, [arXiv:2103.06663](https://arxiv.org/abs/2103.06663)). We have seen only excerpts of these papers.
 
-Not proved here: *V* and 2*V* are finitely presented, that is, finitely many rules are enough (for 2*V* this is due to Brin, for more directions see Hennig and Matucci, [arXiv:1105.3714](https://arxiv.org/abs/1105.3714)); the two theorems on imitation; and that all moves, also those that change `y`, have cheap copies in 2*V*.
+That *V* is finitely presented, that is, that finitely many rules are enough, is proved on the next page, [The rules of the ribbon](rules-of-the-ribbon.md). Not proved here: the same for 2*V* (this is due to Brin, for more directions see Hennig and Matucci, [arXiv:1105.3714](https://arxiv.org/abs/1105.3714)); the two theorems on imitation; and that all moves, also those that change `y`, have cheap copies in 2*V*.
 
 ## Exercises
 

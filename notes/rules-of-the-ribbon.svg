@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 480" font-family="Helvetica, Arial, sans-serif">
+<title>The rules of the ribbon</title>
+<rect width="1100" height="480" fill="#ffffff"/>
+<defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f6fb5"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f8f5f"/></marker>
+</defs>
+<text x="170.0" y="32.0" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">Tear, and join in another order</text>
+<rect x="100.0" y="110.0" width="60.0" height="26.0" fill="#cfe2f3" stroke="#1f2328" stroke-width="1.2" rx="0"/>
+<text x="130.0" y="128.0" font-size="14" fill="#1f2328" text-anchor="middle">0z</text>
+<rect x="180.0" y="110.0" width="60.0" height="26.0" fill="#fbdccb" stroke="#1f2328" stroke-width="1.2" rx="0"/>
+<text x="210.0" y="128.0" font-size="14" fill="#1f2328" text-anchor="middle">1z</text>
+<rect x="20.0" y="260.0" width="60.0" height="26.0" fill="#cfe2f3" stroke="#1f2328" stroke-width="1.2" rx="0"/>
+<text x="50.0" y="278.0" font-size="14" fill="#1f2328" text-anchor="middle">0z</text>
+<rect x="80.0" y="260.0" width="60.0" height="26.0" fill="#fbdccb" stroke="#1f2328" stroke-width="1.2" rx="0"/>
+<text x="110.0" y="278.0" font-size="14" fill="#1f2328" text-anchor="middle">1z</text>
+<rect x="200.0" y="260.0" width="60.0" height="26.0" fill="#fbdccb" stroke="#1f2328" stroke-width="1.2" rx="0"/>
+<text x="230.0" y="278.0" font-size="14" fill="#1f2328" text-anchor="middle">1z</text>
+<rect x="260.0" y="260.0" width="60.0" height="26.0" fill="#cfe2f3" stroke="#1f2328" stroke-width="1.2" rx="0"/>
+<text x="290.0" y="278.0" font-size="14" fill="#1f2328" text-anchor="middle">0z</text>
+<line x1="98.0" y1="250.0" x2="138.0" y2="148.0" stroke="#1f6fb5" stroke-width="2" marker-end="url(#b)"/>
+<line x1="202.0" y1="148.0" x2="246.0" y2="250.0" stroke="#c2410c" stroke-width="2" marker-end="url(#o)"/>
+<text x="92.0" y="200.0" font-size="14" fill="#1f6fb5" text-anchor="middle">tear</text>
+<text x="262.0" y="200.0" font-size="14" fill="#c2410c" text-anchor="middle">join</text>
+<text x="80.0" y="312.0" font-size="15" fill="#1f2328" text-anchor="middle">the ribbon, {1}</text>
+<text x="260.0" y="312.0" font-size="15" fill="#c2410c" text-anchor="middle">the exchange, {x}</text>
+<text x="170.0" y="90.0" font-size="15" fill="#1f2328" text-anchor="middle">two sheets</text>
+<text x="170.0" y="404.0" font-size="15" fill="#1f2328" text-anchor="middle">Each move is a walk of tears and joins</text>
+<text x="170.0" y="428.0" font-size="15" fill="#1f2328" text-anchor="middle">from {1} to a cover with one sheet.</text>
+<text x="170.0" y="452.0" font-size="15" fill="#1f2328" text-anchor="middle">Each rule is a walk that comes back.</text>
+<text x="560.0" y="32.0" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">There is a way around each peak</text>
+<line x1="392.0" y1="110.0" x2="748.0" y2="110.0" stroke="#d5dae0" stroke-width="1.2"/>
+<text x="378.0" y="115.0" font-size="14" fill="#57606a" text-anchor="middle">9</text>
+<line x1="392.0" y1="200.0" x2="748.0" y2="200.0" stroke="#d5dae0" stroke-width="1.2"/>
+<text x="378.0" y="205.0" font-size="14" fill="#57606a" text-anchor="middle">8</text>
+<line x1="392.0" y1="290.0" x2="748.0" y2="290.0" stroke="#d5dae0" stroke-width="1.2"/>
+<text x="378.0" y="295.0" font-size="14" fill="#57606a" text-anchor="middle">7</text>
+<text x="400.0" y="78.0" font-size="13" fill="#57606a" text-anchor="middle">sheets</text>
+<line x1="428.6" y1="192.8" x2="466.4" y2="117.2" stroke="#c2410c" stroke-width="2.6"/>
+<line x1="473.6" y1="117.2" x2="511.4" y2="192.8" stroke="#c2410c" stroke-width="2.6"/>
+<line x1="428.6" y1="207.2" x2="466.4" y2="282.8" stroke="#1f6fb5" stroke-width="2.6"/>
+<line x1="473.6" y1="282.8" x2="511.4" y2="207.2" stroke="#1f6fb5" stroke-width="2.6"/>
+<circle cx="470.0" cy="110.0" r="6" fill="#c2410c" stroke="none"/>
+<text x="470.0" y="98.0" font-size="14" fill="#c2410c" text-anchor="middle" font-weight="bold">X</text>
+<circle cx="425.0" cy="200.0" r="6" fill="#1f2328" stroke="none"/>
+<text x="417.0" y="224.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">X/p</text>
+<circle cx="515.0" cy="200.0" r="6" fill="#1f2328" stroke="none"/>
+<text x="525.0" y="224.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">X/q</text>
+<circle cx="470.0" cy="290.0" r="6" fill="#1f6fb5" stroke="none"/>
+<text x="470.0" y="314.0" font-size="14" fill="#1f6fb5" text-anchor="middle" font-weight="bold">X/pq</text>
+<line x1="594.9" y1="193.7" x2="655.1" y2="116.3" stroke="#c2410c" stroke-width="2.6"/>
+<line x1="664.9" y1="116.3" x2="725.1" y2="193.7" stroke="#c2410c" stroke-width="2.6"/>
+<line x1="592.9" y1="207.5" x2="622.1" y2="282.5" stroke="#1f6fb5" stroke-width="2.6"/>
+<line x1="627.9" y1="282.5" x2="657.1" y2="207.5" stroke="#1f6fb5" stroke-width="2.6"/>
+<line x1="662.9" y1="207.5" x2="692.1" y2="282.5" stroke="#1f6fb5" stroke-width="2.6"/>
+<line x1="697.9" y1="282.5" x2="727.1" y2="207.5" stroke="#1f6fb5" stroke-width="2.6"/>
+<circle cx="660.0" cy="110.0" r="6" fill="#c2410c" stroke="none"/>
+<text x="660.0" y="98.0" font-size="14" fill="#c2410c" text-anchor="middle" font-weight="bold">X</text>
+<circle cx="590.0" cy="200.0" r="6" fill="#1f2328" stroke="none"/>
+<text x="580.0" y="188.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">X/p</text>
+<circle cx="730.0" cy="200.0" r="6" fill="#1f2328" stroke="none"/>
+<text x="740.0" y="188.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">X/q</text>
+<circle cx="660.0" cy="200.0" r="6" fill="#1f6fb5" stroke="none"/>
+<text x="660.0" y="188.0" font-size="14" fill="#1f6fb5" text-anchor="middle" font-weight="bold">X/r</text>
+<circle cx="625.0" cy="290.0" r="6" fill="#1f6fb5" stroke="none"/>
+<text x="625.0" y="314.0" font-size="14" fill="#1f6fb5" text-anchor="middle" font-weight="bold">X/pr</text>
+<circle cx="695.0" cy="290.0" r="6" fill="#1f6fb5" stroke="none"/>
+<text x="695.0" y="314.0" font-size="14" fill="#1f6fb5" text-anchor="middle" font-weight="bold">X/rq</text>
+<text x="560.0" y="404.0" font-size="15" fill="#1f2328" text-anchor="middle">Left: the two joins p and q have no common sheet.</text>
+<text x="560.0" y="428.0" font-size="15" fill="#1f2328" text-anchor="middle">Right: they have one, and a third pair r helps.</text>
+<text x="560.0" y="452.0" font-size="15" fill="#1f2328" text-anchor="middle">With at least five sheets there is always such an r.</text>
+<text x="935.0" y="32.0" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">Below the peak nothing is lost</text>
+<path d="M838.0 154.0L935.0 98.0L935.0 210.0L838.0 266.0Z" fill="#dce9f5" stroke="none" stroke-width="0"/>
+<path d="M1032.0 154.0L1032.0 266.0L935.0 210.0L935.0 98.0Z" fill="#eef6f0" stroke="none" stroke-width="0"/>
+<path d="M935.0 322.0L838.0 266.0L935.0 210.0L1032.0 266.0Z" fill="#fbeee6" stroke="none" stroke-width="0"/>
+<line x1="844.9" y1="150.0" x2="928.1" y2="102.0" stroke="#1f6fb5" stroke-width="2.6"/>
+<line x1="941.9" y1="102.0" x2="1025.1" y2="150.0" stroke="#1f6fb5" stroke-width="2.6"/>
+<line x1="1032.0" y1="162.0" x2="1032.0" y2="258.0" stroke="#1f6fb5" stroke-width="2.6"/>
+<line x1="1025.1" y1="270.0" x2="941.9" y2="318.0" stroke="#1f6fb5" stroke-width="2.6"/>
+<line x1="928.1" y1="318.0" x2="844.9" y2="270.0" stroke="#1f6fb5" stroke-width="2.6"/>
+<line x1="838.0" y1="258.0" x2="838.0" y2="162.0" stroke="#1f6fb5" stroke-width="2.6"/>
+<line x1="935.0" y1="106.0" x2="935.0" y2="202.0" stroke="#3f8f5f" stroke-width="2.6"/>
+<line x1="1025.1" y1="262.0" x2="941.9" y2="214.0" stroke="#3f8f5f" stroke-width="2.6"/>
+<line x1="844.9" y1="262.0" x2="928.1" y2="214.0" stroke="#3f8f5f" stroke-width="2.6"/>
+<circle cx="838.0" cy="154.0" r="6" fill="#1f2328" stroke="none"/>
+<text x="812.0" y="159.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">X/p</text>
+<circle cx="935.0" cy="98.0" r="6" fill="#1f6fb5" stroke="none"/>
+<text x="935.0" y="84.0" font-size="14" fill="#1f6fb5" text-anchor="middle" font-weight="bold">X/pq</text>
+<circle cx="1032.0" cy="154.0" r="6" fill="#1f2328" stroke="none"/>
+<text x="1060.0" y="159.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">X/q</text>
+<circle cx="1032.0" cy="266.0" r="6" fill="#1f6fb5" stroke="none"/>
+<text x="1062.0" y="274.0" font-size="14" fill="#1f6fb5" text-anchor="middle" font-weight="bold">X/qr</text>
+<circle cx="935.0" cy="322.0" r="6" fill="#1f2328" stroke="none"/>
+<text x="935.0" y="348.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">X/r</text>
+<circle cx="838.0" cy="266.0" r="6" fill="#1f6fb5" stroke="none"/>
+<text x="808.0" y="274.0" font-size="14" fill="#1f6fb5" text-anchor="middle" font-weight="bold">X/pr</text>
+<circle cx="935.0" cy="210.0" r="6" fill="#3f8f5f" stroke="none"/>
+<text x="967.0" y="200.0" font-size="14" fill="#3f8f5f" text-anchor="middle" font-weight="bold">X/pqr</text>
+<text x="935.0" y="404.0" font-size="15" fill="#1f2328" text-anchor="middle">Three pairs far apart, seen from above:</text>
+<text x="935.0" y="428.0" font-size="15" fill="#1f2328" text-anchor="middle">the ways around the peak X fit together</text>
+<text x="935.0" y="452.0" font-size="15" fill="#1f2328" text-anchor="middle">over one common lowest cover X/pqr.</text>
+</svg>
