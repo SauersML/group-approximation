@@ -6,7 +6,7 @@ title: The characteristic-two triple product, the same-leaf transposition identi
 target: leavitt-cylinder-swaps-generate-thompson-in-el
 requires: []
 artifacts:
-  - c1168433:official/counterexample.tex
+  - c1168433831f2b551a5e9f02678a922ecece5cfb:official/counterexample.tex
 ---
 
 ## Why sufficient

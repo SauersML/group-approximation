@@ -6,7 +6,7 @@ title: Finitely presented plus LEF gives residually finite, which an infinite si
 target: thompson-v-not-lef
 requires: []
 artifacts:
-  - c1168433:official/counterexample.tex
+  - c1168433831f2b551a5e9f02678a922ecece5cfb:official/counterexample.tex
 ---
 
 ## Why sufficient

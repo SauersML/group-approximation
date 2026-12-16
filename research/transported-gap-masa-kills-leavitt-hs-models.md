@@ -9,7 +9,7 @@ distinct_from:
   hs-expander-block-decomposition: that is the open nested decomposition claim; this proves that its fine clauses plus the clause for the single compressor u already select the stable branch, with no coarse blocks, median, or second compressor.
   commutant-no-growth: that is dimension counting for genuine finite-dimensional representations; this is a masa argument valid in every finite von Neumann algebra, with no size and no counting.
 artifacts:
-  - c1168433:official/counterexample.tex
+  - c1168433831f2b551a5e9f02678a922ecece5cfb:official/counterexample.tex
 ---
 
 **ESTABLISHED.**

@@ -6,7 +6,7 @@ title: Decompose twice, match by bounded medians, select one component, complete
 target: openai-expander-matching-criterion
 requires: [kun-expander-decomposition-formalized, kun-thom-expander-centralizer-formalized, openai-bounded-median-component-matching]
 artifacts:
-  - c1168433:official/counterexample.tex
+  - c1168433831f2b551a5e9f02678a922ecece5cfb:official/counterexample.tex
 ---
 
 ## Why sufficient

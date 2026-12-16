@@ -6,7 +6,7 @@ title: Bound small projections by their own trace and count collisions of the ma
 target: hs-per-atom-compressor-clause-is-vacuous
 requires: []
 artifacts:
-  - c1168433:official/counterexample.tex
+  - c1168433831f2b551a5e9f02678a922ecece5cfb:official/counterexample.tex
 ---
 
 Write `t_j = tau(p_j)`, `y_j = W p_j W^*`, and note `||P||_2 = tau(P)^(1/2)`

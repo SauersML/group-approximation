@@ -6,7 +6,7 @@ title: Read the scalar-gap atoms as a masa of the relative commutant and conjuga
 target: transported-gap-masa-kills-leavitt-hs-models
 requires: [openai-nine-leaf-leavitt-configuration, binary-leavitt-elementary-group-is-simple, leavitt-gl-equals-el-and-perfect-unit-group, steinberg-hs-stability-equals-nonhyperlinearity]
 artifacts:
-  - c1168433:official/counterexample.tex
+  - c1168433831f2b551a5e9f02678a922ecece5cfb:official/counterexample.tex
 ---
 
 ## Proof of (A)

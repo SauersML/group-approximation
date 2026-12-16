@@ -10,7 +10,7 @@ requires:
 artifacts:
   - GroupApproximation/Computability/MFRadicalQuine.lean
   - GroupApproximation/Computability/MFRadicalQuineSource.lean
-  - f1746067c:mf_radical_tex_quine.tex
+  - f1746067ca2a8b96b5617cfc4b5ecf92cf1a328a:mf_radical_tex_quine.tex
   - scripts/check_mf_radical_tex_quine.py
 ---
 

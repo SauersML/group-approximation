@@ -6,7 +6,7 @@ title: Transcribe the one-sided-compression nonsoficity argument to normalized H
 target: leavitt-steinberg-hs-stable
 requires: [hs-expander-block-decomposition, tracial-median-concentration, leavitt-steinberg-hs-stability-fork]
 artifacts:
-  - c1168433:official/counterexample.tex
+  - c1168433831f2b551a5e9f02678a922ecece5cfb:official/counterexample.tex
   - notes/NOTEPAD.md
 ---
 

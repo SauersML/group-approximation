@@ -6,8 +6,8 @@ title: Normalize by a bounded median, then convert zero drift into concentration
 target: openai-bounded-median-component-matching
 requires: [kun-expander-decomposition-formalized]
 artifacts:
-  - c1168433:official/counterexample.tex
-  - c1168433:official/reasoning.tex
+  - c1168433831f2b551a5e9f02678a922ecece5cfb:official/counterexample.tex
+  - c1168433831f2b551a5e9f02678a922ecece5cfb:official/reasoning.tex
 ---
 
 ## Why sufficient

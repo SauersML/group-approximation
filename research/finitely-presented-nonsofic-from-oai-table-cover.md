@@ -6,7 +6,7 @@ title: Cover the first nonsofic group by its own failed finite table
 target: finitely-presented-nonsofic-group-exists
 requires: [openai-leavitt-unit-nonsofic]
 artifacts:
-  - c1168433:official/reasoning.tex
+  - c1168433831f2b551a5e9f02678a922ecece5cfb:official/reasoning.tex
   - GroupApproximation/Covers/TableCover.lean
 ---
 

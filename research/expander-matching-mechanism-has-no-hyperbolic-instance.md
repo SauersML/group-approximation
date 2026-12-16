@@ -7,7 +7,7 @@ distinct_from:
   hyperbolic-compression-centralizer-rigidity: that shows a compressor of a non-elementary subgroup normalizes its centralizer, killing the finite-residual commutator witnesses; this is the commuting-factor step of the nonsoficity criterion, where the commuting group must be non-LEF, and it dies because that group is finite
   nonsofic-hyperbolic-group: that is the open target; this closes one way of reaching it, subgroup transfer of the Kazhdan-plus-commuting-factor witnesses, and says nothing about other mechanisms
 artifacts:
-  - c1168433:official/counterexample.tex
+  - c1168433831f2b551a5e9f02678a922ecece5cfb:official/counterexample.tex
 ---
 
 **ESTABLISHED** through `expander-matching-no-hyperbolic-instance-proof`.

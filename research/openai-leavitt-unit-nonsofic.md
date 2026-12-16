@@ -10,9 +10,9 @@ distinct_from:
   openai-nine-leaf-leavitt-configuration: That asserts only that one explicit subgroup triple satisfies the criterion's hypotheses, with no approximation property in it; this is the nonsoficity conclusion drawn from it.
 root: true
 artifacts:
-  - c1168433:official/counterexample.tex
-  - c1168433:official/reasoning.tex
-  - 22863aed:official/README.md
+  - c1168433831f2b551a5e9f02678a922ecece5cfb:official/counterexample.tex
+  - c1168433831f2b551a5e9f02678a922ecece5cfb:official/reasoning.tex
+  - 22863aed30a91a6e83e00dc04763a7382d708ec9:official/README.md
 ---
 
 ESTABLISHED.

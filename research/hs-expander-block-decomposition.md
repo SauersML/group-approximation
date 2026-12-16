@@ -11,7 +11,7 @@ distinct_from:
 artifacts:
   - notes/TRUE_DIAGONAL_NORMALIZER_RIGIDITY.md
   - notes/TRUE_SPECTRAL_COAREA_INVARIANT_CUT.md
-  - c1168433:official/counterexample.tex
+  - c1168433831f2b551a5e9f02678a922ecece5cfb:official/counterexample.tex
 ---
 
 Use the explicit compression triple from
