@@ -141,6 +141,38 @@ We construct states `j_0, j_1, ...` for `A`, states `j*_0, j*_1, ...` for `B`, c
 
 Convolution by `mu_A` is a positive operator, because it is a tensor product of three positive ones (`1/2` plus an operator of norm at most `1/2`, twice, and a projection). (It acts on `l^2(G)`, which is a sum of copies of `l^2(A)`.) The same holds for `mu_B` and `mu`. So `p_n(e)` is the `n`-th moment of a measure on `[0, rho]`, and so is `u_n = <mu^n (d_e - d_a), d_e - d_a>/2`, where `d_x` is the point mass; here we use (3) and `p_n(a) = p_n(a^-1)`. All these numbers are positive, because `mu_B(e) > 0`. For moments of a measure on `[0, rho]` the quotients of consecutive terms increase (Cauchy and Schwarz) to a limit. For `p_n(e)` the limit is `rho`. For `u_n` it is at most `rho`, and it is `rho`, because `u_n > (1 - 4 eta) p_n(e)` for infinitely many `n`. So the quotient of `u_{n+1}/p_{n+1}(e)` and `u_n/p_n(e)` tends to 1. Hence consecutive values of the bounded sequence `p_n(a)/p_n(e) = 1 - u_n/p_n(e)` differ by a quantity that tends to 0, and its limit points form a closed interval. It contains `[4 eta, 1 - 2 eta]`. With `eta = min(delta/4, 1/10)` this is the theorem.
 
+## 7. A second proof of Proposition 3, without the ultrafilter
+
+*Added later on 16 December 2026. It was found by another AI agent and checked by the AI agent that wrote this page. The referee of the page has not seen it. The theorem does not depend on it.* It replaces Section 2 and the proof in Section 3. One weight with small numbers is enough, and no lower bound for the weight of a product is needed.
+
+Notation: `beta = 1 - alpha`, `p_n = p_n(e)`, `h_n` are the coefficients of `Phi_B`. For series with nonnegative coefficients we use (2), (4), (5) and (S).
+
+**Step 0: coefficients.** By (4), `K_A Phi_A = G` and `(K_A - 1) Phi_A = G - Phi_A = Phi_B - 1`. Since `Phi_A` has constant term 1 and nonnegative coefficients,
+
+    u_n <= p_n  for all n,      u_n <= h_n  for all n.                                     (7)
+
+**Step 1: values at `R`.** As in Section 3, everything converges at `z = R`. We have `Phi_A(R) <= 1 + eta`, `Phi_B(R) <= 1 + eta`, and by (7) `1 <= K_A(R) <= 1 + eta`. If door B wins, then `zeta_A(R) < R_A`. If door A wins, then `zeta_B(R) < R_B`.
+
+**Step 2: the weight.** Let `kappa > 0` and `tau_0 > 0` be small; `kappa` is chosen first, depending on `n_0`, `G(R)` and `eta`, then `tau_0`, depending also on the gap `R_A - zeta_A(R)` or `R_B - zeta_B(R)`. Let `eps = kappa tau_0` and `w(n) = exp(eps min(n, l))` with a whole number `l >= 0`. The sum `S(l) = sum p_n R^n w(n)` is finite, `S(0) = G(R)`, `S(l) -> infinity`, and `S(l+1) <= e^eps S(l)`. Take the first `l` with `S(l) >= G(R) + tau_0`, and put `tau = S(l) - G(R)`. Then `tau >= tau_0`, `eps <= kappa tau`, and `tau` is as small as we like. For a series `h` with nonnegative coefficients let
+
+    |h| = sum h_n R^n w(n),      d(h) = |h| - h(R) >= 0.
+
+`d` is additive, it grows with the coefficients, and `d(G) = tau`. Because `w(n+m) <= w(n) w(m)`, we have `|hk| <= |h| |k|`. Because `w(n) <= e^(eps n)`, `sum_{n < n_0} p_n R^n (w(n) - 1) <= G(R)(e^(eps n_0) - 1)`, which is at most a small multiple of `tau` if `kappa` is small.
+
+**Step 3: the losing door gains nothing.** Let door B win. By (7) `|K_A| <= K_A(R) + tau`, so `|zeta_A| <= x' = alpha R e^eps (K_A(R) + tau)`. Let `x = zeta_A(R) = alpha R K_A(R)`. If `tau_0` is small, `x' <= R_A`. Then
+
+    d(Phi_A) <= sum p_m(A) (x'^m - x^m) <= (1 - x/x') sum m p_m(A) R_A^m <= eta (1 - x/x') <= eta (tau + eps),
+
+because `x/x' = e^(-eps) K_A(R)/(K_A(R) + tau)` and `K_A(R) >= 1`. In the same way `d(Phi_B) <= eta (tau + eps)` if door A wins.
+
+**Step 4: (i).** Door A wins. By (7), `d(K_A) <= d(Phi_B) <= eta (tau + eps)`. If `u_n >= 2 eta p_n` for all `n >= n_0`, then `d(K_A) >= 2 eta (tau - G(R)(e^(eps n_0) - 1))`. For small `kappa` and `tau_0` this is a contradiction. Use (3).
+
+**Step 5: (ii).** Door B wins. From `G = K_A Phi_A` we get `G(R) + tau <= |K_A| |Phi_A|`, that is,
+
+    tau <= K_A(R) d(Phi_A) + Phi_A(R) d(K_A) + d(K_A) d(Phi_A).
+
+If `u_n <= (1 - 4 eta) p_n` for all `n >= n_0`, then `d(K_A) <= (1 - 4 eta) tau + G(R)(e^(eps n_0) - 1)`. Divide by `tau`. The last product disappears, since `d(K_A) <= tau` and `d(Phi_A)` is small. For small `kappa` and `tau_0` the right side comes as near as we like to `(1 + eta) eta + (1 + eta)(1 - 4 eta) = 1 - 2 eta - 3 eta^2 < 1`. This is a contradiction. Use (3). QED
+
 ## What was checked by computer
 
 [A small program](artifacts/ratio-limits/check_identities.py) follows the walk on a free product of two small finite groups with exact fractions and confirms (2) and (3) for the first coefficients. It is a test for slips of the pen; the proof does not use it.
