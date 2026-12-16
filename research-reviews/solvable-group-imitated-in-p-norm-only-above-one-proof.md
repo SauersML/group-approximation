@@ -162,3 +162,80 @@ Not checked, because no search was allowed: the contents of the cited papers, th
 
 - **Only `p = 1` is needed, with a better constant.** For `p = 1`, moving half of the mass costs half: `W_1(mu, (mu + S mu)/2) <= e/8`. So `W_1(mu,u) <= e/8 + e/8 + W_1(mu,u)/2`, that is `W_1 <= e/2`. The arcs give `W_1 >= d/(4n) >= 1/4`. Hence `e >= 1/2` for `p = 1`. By Hoelder `|A|_1 <= d^(1-1/p) |A|_p`, so `e >= (1/2) d^(1/p-1)` for all `1 <= p <= infinity`. This removes `W_p`, the factor `(p+1)^(1/p)` and repair 1 at one stroke.
 - **The exact kernel for `p <= 1`.** The map `(a,b,c,k) -> (2a,b,2c,k)` is an automorphism of `H` and carries `z(Z/2)` to `z(Z)`. So `G/<z>` is isomorphic to `G`, with `z(1/4)` going to `z(1/2)`. As `z` is killed, every imitation of `G` for `p <= 1` is one of `G/<z>`, and by induction the whole centre `z(Z[1/2])/z(Z)` is killed. The quotient by it is residually finite. So for `0 < p <= 1` exactly this central subgroup is killed, a group of type `2^infinity`.
+
+# A second reader: the three parts that the first reader proposed
+
+By gem-ladder-reader-4, who had not seen the text or the verdicts above. The reading is of the text as first landed. All repairs and optional changes named here (1a, 2a, 2b, 3a, 3b, 3c, 3d) were made afterwards by the author and were not read again.
+
+First line of this reading: "VERDICT: correct after small repairs"
+
+The mathematics of all three parts holds. I redid every step by hand. Two sentences need a repair of wording (2a and 3a below). The other remarks are optional. I did not read the earlier verdicts, and I did not check the claims about the literature.
+
+## Part 1. Sections 2 and 3, Theorem 2 by way of p = 1
+
+**Lemma (2.1), constant 1/4.**
+- `|exp(ih) - 1| = 2 |sin(h/2)| >= 2|h|/pi` for `|h| <= pi`. So `|h| <= (pi/2)|exp(ih) - 1|`, and `|A|_1 <= (pi/2)|U*V - 1|_1 = (pi/2)|U - V|_1`.
+- `U(0) = U`, `U(1) = V`, `U'(s) = U(s) iA`. Differentiate `U w = e(l) w` and take the inner product with `w`. The terms with `w'` cancel because `U* w = e(-l) w`. What remains is `2 pi l' = <w, A w>`.
+- `sum_j |<w_j, A w_j>| = Tr(DA)` for a matrix `D` that is diagonal with entries of absolute value at most 1 in the basis `w_j`. So the sum is at most `|A|_1`.
+- Pieces: a number that is not an eigenvalue of `U(s0)` is not one for `s` near `s0`, and `[0,1]` is compact. So finitely many pieces are enough. On each the Cayley transform is selfadjoint and real analytic, and Rellich's theorem applies. At the ends of the pieces only the set of eigenvalues matters, and the triangle inequality for `W` joins the pieces.
+- Total: `(1/(2 pi)) (pi/2) = 1/4`. The constant is sharp: for `d = 1`, `U = 1`, `V = -1` both sides are 1/2.
+
+**The map M.** All three properties hold. `M u = u`: each half has mass `d/2` on an arc of length 1/2, so density `d`. The factor 1/2 is right, also for general measures (apply the argument to an optimal plan). It is sharp: point masses at 0 and 1/2 have distance 1/2, their images have distance 1/4.
+
+**The chain.** `W(mu, MB mu) <= (1/2)(e/4)`, `W(MB mu, M mu) <= (1/2)(e/4)`, `W(M mu, M u) <= W(mu, u)/2`. All masses are `d` and `W` is finite, so one may subtract. This gives `W(mu, u) <= e/2`.
+
+**The lower bound.** The density of `u` is `d`, and an arc of length `l` contributes `d l^2/4`. Cauchy-Schwarz gives `sum l_i^2 >= 1/n`. The case `n = 1` (one arc of length 1) is included. So `e/2 >= 1/4`.
+
+**Hoelder.** `|A|_1 <= d^(1 - 1/p) |A|_p`, also for `p = infinity`. So `e >= (1/2) d^(1/p - 1)`, as stated.
+
+**Small cases.**
+- `d = 1`: the second relation alone gives `e >= 2`.
+- `d = 2`, eigenvalues the two primitive third roots of 1: the first error is 0, the second is 2 in the trace norm. `W(mu, S mu) = 1/3 <= 2/4`.
+- `d = 3`, all third roots of 1: the errors are 0 and 3, and 3 lies between 1/2 and `pi`. `W(mu, u) = 1/4` exactly, so the lower bound for `W` is sharp.
+
+No errors. One optional clarification:
+
+- 1a. "Cut `[0,1]` into short pieces such that on each piece some number of absolute value 1 is not an eigenvalue of `U(s)`." Say that it is the same number for all `s` of the piece: "... such that for each piece there is a number of absolute value 1 that is not an eigenvalue of `U(s)` for any `s` in the piece (possible by continuity and compactness)."
+
+## Part 2. The exact kernel for p = 1
+
+**The automorphism** is conjugation by the diagonal matrix with entries `2, 1, 1`. It maps `(a, b, c, k)` to `(2a, b, 2c, k)`, it preserves `H`, and it is invertible because 2 is invertible in `Z[1/2]`.
+
+**The isomorphism.** `<z> = z((1/2)Z)/z(Z)`, so `G/<z> = H/z((1/2)Z)`, and the automorphism carries this to `H/z(Z) = G`. The class of `z(1/4)` goes to `z(1/2)`. Correct.
+
+**The induction** works. I also checked its first step without the isomorphism: put `y(1/4)` and `z(1/4)` in place of `y(1/2)` and `z(1/2)` in Section 4. As `z(1/2)` is killed, `Z^2 ~ 1` and `Y X Y* ~ XZ` hold again, and the same argument kills `z(1/4)`.
+
+**Nothing else is killed.** For `g` outside the image of the centre, Section 1 gives a finite quotient in which `g` is not 1. This part of Section 1 does not use `p > 1`: homomorphisms have error 0 in every norm. I checked both cases (`k != 0`: `m` cannot divide `2^|k| - 1` if `2^|k| < m`; `k = 0`: `a'` or `b'` is not 0).
+
+**Comparison with Theorem 1.** The centre of `H` is exactly `z(Z[1/2])`, and its image in `G` is `Z[1/2]/Z`. So the last sentence of Theorem 1 is what is proved.
+
+Places to repair:
+
+- 2a (needed, small). "An imitation of `G` in the trace norm kills `z`, so it is also an imitation of `G/<z>`, and there it kills the class of `z(1/4)`." The maps `phi_n` are defined on `G`, not on `G/<z>`, so one has to choose representatives. Proposal: "An imitation `phi_n` of `G` in the trace norm kills `z`. Choose for every `q in G/<z>` an element `q^` of `G` over it. Then `q -> phi_n(q^)` is an imitation of `G/<z>`, because `q^ r^` and `(qr)^` differ by a power of `z`. By the isomorphism it kills the class of `z(1/4)`. So `phi_n` kills `z(1/4)` or `z(1/4) z`, and as it kills `z`, it kills `z(1/4)`."
+- 2b (optional). "By induction it kills all `z(2^-j)`". Say what is assumed: "If every imitation of `G` kills `z(2^-j)`, the same argument shows that every imitation of `G` kills `z(2^-(j+1))`."
+
+## Part 3. The price for imitations
+
+I computed the constants. Let `f` be the largest error, all norms for `p`, `1 <= p <= infinity`. Only the triangle inequality, `|ABC|_p <= |A| |B|_p |C|` and comparison of eigenvalues are used, so nothing depends on `p`. Write `x = x(1)`, `y = y(1/2)`.
+
+- `|phi(1) - 1| <= f`, `|Z^2 - 1| <= 2f`. From `tx = x^2 t` and `yx = (xz)y`: `|T X T* - X^2| <= 3f`, `|Y X Y* - XZ| <= 3f`. Commutators of `Z` with `X, Y, T`: at most `2f`.
+- `|Z - (1 - 2E)| <= |Z^2 - 1| <= 2f`, so `|[A, E]| <= (2f + 4f)/2 = 3f` for `A = X, Y, T`, and the same for `A*`.
+- `|(1 - E)AE| <= 3f`, `|1 - A_E* A_E| <= 3f`, `|A_E - A°| <= 3f`, and each product rule costs `3f`.
+- First relation on `V`: `9f + 6f + 3f + 3f + 6f = 27f`. Second relation: `9f + 6f + 3f + 2f + 3f = 23f`.
+
+So `K = 27` is enough, and `c = 1/54`.
+
+**`E != 0` for infinitely many `n`.** "Survives" means that `|Z - 1|_p >= delta > 0` for infinitely many `n`. If `E = 0`, then `|Z - 1|_p <= 2 f_n`, which is below `delta` for large `n`. Correct.
+
+**The final inequality.** The exponent `1/p - 1` is not positive and `1 <= d <= d_n`, so `d^(1/p - 1) >= d_n^(1/p - 1)`. Correct.
+
+**Attempts at a counterexample.** Adding a large trivial representation to `rho_m` makes `d_n` larger and only weakens the bound. Taking `r` copies of `rho_m` makes the error larger. Mixing in trivial representations for every second `n` gives error 0 there, so "for infinitely many `n`" cannot be replaced by "for all `n`"; the text says it correctly.
+
+**Comparison with the statement page.** The sentence there is supported, and the representations of Section 1 show that the size `d^(1/p - 1)` is reached.
+
+Places to repair:
+
+- 3a (needed, wording, on the statement page). "New here is a group in which nothing does better: an imitation that keeps `z` alive has, for infinitely many `n`, at least this error in the same dimension, up to a constant." In the sentences before it `n` is the dimension, here `n` is the index of the sequence. It is also not said which error is meant. Proposal: "New here is a group in which nothing does better: if an imitation `phi_n : G -> U(d_n)` keeps `z` alive, then for infinitely many `n` its largest error on a fixed finite set of pairs `g, h` is at least `c d_n^(1/p - 1)`, with an absolute constant `c > 0`."
+- 3b (optional). "the finitely many pairs `g, h` used above for `X, Y, T, Z`". The pairs are listed nowhere. This list is enough for the constants above: `(1,1)`, `(z,z)`, `(x,x)`, `(t,x)`, `(x^2,t)`, `(y,x)`, `(x,z)`, `(xz,y)`, `(z,x)`, `(z,y)`, `(y,z)`, `(z,t)`, `(t,z)`. With it the inverses are not needed.
+- 3c (optional). "where `K` is an absolute constant": one can write "for example `K = 27`".
+- 3d (optional). For `p = 1` the paragraph is about nothing, since no imitation in the trace norm keeps `z` alive. It is not wrong. One can write `1 < p <= infinity`, or add "(for `p = 1` this says again that there is no such imitation)".
