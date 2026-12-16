@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="340 0 860 440" font-family="Helvetica, Arial, sans-serif">
+<title>Small steps about imitation</title>
+<rect width="1200" height="440" fill="#ffffff"/>
+<defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f6fb5"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f8f5f"/></marker>
+</defs>
+<text x="600.0" y="32.0" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">Rows of points</text>
+<rect x="490.0" y="65.0" width="150.0" height="30.0" fill="#eaf5ee" stroke="#3f8f5f" stroke-width="1.5" rx="6"/>
+<circle cx="520.0" cy="80.0" r="7" fill="#3f8f5f" stroke="none"/>
+<circle cx="565.0" cy="80.0" r="7" fill="#3f8f5f" stroke="none"/>
+<circle cx="610.0" cy="80.0" r="7" fill="#3f8f5f" stroke="none"/>
+<text x="655.0" y="85.0" font-size="15" fill="#3f8f5f" text-anchor="start">stays</text>
+<rect x="490.0" y="107.0" width="150.0" height="30.0" fill="#fdf0ea" stroke="#c2410c" stroke-width="1.5" rx="6"/>
+<circle cx="520.0" cy="122.0" r="7" fill="#3f8f5f" stroke="none"/>
+<circle cx="565.0" cy="122.0" r="7" fill="#c2410c" stroke="none"/>
+<circle cx="610.0" cy="122.0" r="7" fill="#3f8f5f" stroke="none"/>
+<text x="655.0" y="127.0" font-size="15" fill="#c2410c" text-anchor="start">moves</text>
+<rect x="490.0" y="149.0" width="150.0" height="30.0" fill="#fdf0ea" stroke="#c2410c" stroke-width="1.5" rx="6"/>
+<circle cx="520.0" cy="164.0" r="7" fill="#c2410c" stroke="none"/>
+<circle cx="565.0" cy="164.0" r="7" fill="#c2410c" stroke="none"/>
+<circle cx="610.0" cy="164.0" r="7" fill="#3f8f5f" stroke="none"/>
+<text x="655.0" y="169.0" font-size="15" fill="#c2410c" text-anchor="start">moves</text>
+<rect x="490.0" y="191.0" width="150.0" height="30.0" fill="#fdf0ea" stroke="#c2410c" stroke-width="1.5" rx="6"/>
+<circle cx="520.0" cy="206.0" r="7" fill="#3f8f5f" stroke="none"/>
+<circle cx="565.0" cy="206.0" r="7" fill="#3f8f5f" stroke="none"/>
+<circle cx="610.0" cy="206.0" r="7" fill="#c2410c" stroke="none"/>
+<text x="655.0" y="211.0" font-size="15" fill="#c2410c" text-anchor="start">moves</text>
+<rect x="490.0" y="233.0" width="150.0" height="30.0" fill="#fdf0ea" stroke="#c2410c" stroke-width="1.5" rx="6"/>
+<circle cx="520.0" cy="248.0" r="7" fill="#c2410c" stroke="none"/>
+<circle cx="565.0" cy="248.0" r="7" fill="#3f8f5f" stroke="none"/>
+<circle cx="610.0" cy="248.0" r="7" fill="#c2410c" stroke="none"/>
+<text x="655.0" y="253.0" font-size="15" fill="#c2410c" text-anchor="start">moves</text>
+<text x="600.0" y="296.0" font-size="13" fill="#57606a" text-anchor="middle">green: this point stays, red: it moves</text>
+<text x="600.0" y="350.0" font-size="15" fill="#1f2328" text-anchor="middle">A row stays only if each of its points stays.</text>
+<text x="600.0" y="372.0" font-size="15" fill="#1f2328" text-anchor="middle">If the share 1 − D of the points stays, then</text>
+<text x="600.0" y="394.0" font-size="15" fill="#1f2328" text-anchor="middle">of the rows of j points the share (1 − D)^j stays.</text>
+<text x="1000.0" y="32.0" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">Side by side, with shares</text>
+<rect x="850.0" y="90.0" width="147.0" height="150.0" fill="#1f6fb5" stroke="none" stroke-width="0" rx="3"/>
+<text x="924.0" y="172.0" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">f₁</text>
+<text x="924.0" y="262.0" font-size="14" fill="#1f2328" text-anchor="middle">1/2</text>
+<rect x="1000.0" y="90.0" width="72.0" height="150.0" fill="#c2410c" stroke="none" stroke-width="0" rx="3"/>
+<text x="1036.5" y="172.0" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="bold">f₂</text>
+<text x="1036.5" y="262.0" font-size="14" fill="#1f2328" text-anchor="middle">1/4</text>
+<rect x="1075.0" y="90.0" width="34.5" height="150.0" fill="#3f8f5f" stroke="none" stroke-width="0" rx="3"/>
+<text x="1092.8" y="172.0" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">f₃</text>
+<text x="1092.8" y="262.0" font-size="14" fill="#1f2328" text-anchor="middle">1/8</text>
+<rect x="1112.5" y="90.0" width="34.5" height="150.0" fill="#8250a8" stroke="none" stroke-width="0" rx="3"/>
+<text x="1130.2" y="172.0" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">f₄</text>
+<text x="1130.2" y="262.0" font-size="14" fill="#1f2328" text-anchor="middle">rest</text>
+<text x="1000.0" y="292.0" font-size="13" fill="#57606a" text-anchor="middle">share of the i-th system: about 1/2^i</text>
+<text x="1000.0" y="350.0" font-size="15" fill="#1f2328" text-anchor="middle">An element that is not 1 in the i-th entry</text>
+<text x="1000.0" y="372.0" font-size="15" fill="#1f2328" text-anchor="middle">moves at least a fixed part of the whole,</text>
+<text x="1000.0" y="394.0" font-size="15" fill="#1f2328" text-anchor="middle">however many systems stand beside it.</text>
+</svg>

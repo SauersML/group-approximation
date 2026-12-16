@@ -24,7 +24,7 @@ To *join* an out-door of one room to an in-door of another room, choose a point 
 
     t(ap) = a' t(p)        for all a in A and all points p of the door.        (1)
 
-Start with one room. Join each of its doors to a door of the other kind in a new room, one new room for each door. Do the same with all doors of the new rooms that are still free, and so on for ever. In the end each door is joined to exactly one other door. So `t` is a bijection of the set `X` of all points, and (1) holds everywhere. This says that `t a t^(-1)` and `a'` act on `X` in the same way. **So the whole group `G*` acts on `X`.**
+Start with one room. Join each of its doors to a door of the other kind in a new room, one new room for each door. Do the same with all doors of the new rooms that are still free, and so on for ever. In the end each door is joined to exactly one other door. So `t` is a bijection of the set `X` of all points, and (1) holds everywhere. This says that `t a t^(-1)` and `a'` act on `X` in the same way. **So the whole group `G*` acts on `X`** ([why it is enough to check the rules](letters-and-rules.md))**.**
 
 **The rooms form a tree.** Draw a line between two rooms if they are joined. The picture is connected. It has no closed circuit: the newest room of a circuit would be joined to two rooms that are not newer, but each room is joined to at most one such room, the one for which it was built, and through one door only. For the same reason no room is joined to itself, and no two rooms are joined twice.
 

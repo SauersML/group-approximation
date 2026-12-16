@@ -6,7 +6,7 @@ Nothing on this page is claimed to be new. It proves with one picture: free grou
 
 ## Letters are arrows
 
-Let `F` be the free group with the letters `a, b, ...`. If `F` acts on a set, draw an arrow with the name `a` from each point `p` to `a p`, and the same for each other letter. So for each letter exactly one arrow leaves each point and exactly one arrives. In the other direction, **any choice of one permutation for each letter gives an action of `F`**. This is all we need to know about free groups.
+Let `F` be the free group with the letters `a, b, ...` ([what this is](letters-and-rules.md)). If `F` acts on a set, draw an arrow with the name `a` from each point `p` to `a p`, and the same for each other letter. So for each letter exactly one arrow leaves each point and exactly one arrives. In the other direction, **any choice of one permutation for each letter gives an action of `F`**. This is all we need to know about free groups.
 
 A word is read from right to left. Applied to a point it is a walk: along an arrow for `a`, against an arrow for `a^(-1)`. The *end pieces* of the word `x_n ... x_2 x_1` are `1`, `x_1`, `x_2 x_1`, and so on up to the whole word.
 
