@@ -79,7 +79,8 @@ finite, and let `G × G` act on `X = (G × G) / {(γ, γ) | γ ∈ Γ}`.
    Kunnawalkam Elayavalli and Patchell.
 2. If the combined action were sofic, then so would be its restriction to the diagonal subgroup and to
    the orbit of the base point, by their Proposition 2.15.
-3. This orbit is `G` acting on `G/Γ`. Kun and Thom state that this action is not sofic.
+3. This orbit is `G` acting on `G/Γ`. Kun and Thom state in their introduction, after Theorem A, that
+   this action is not sofic.
 
 This argument was committed to this repository on 18 August 2026 (commit 393a096b6), twelve days after
 the preprint of Kun and Thom was submitted. A Lean proof of it followed on 13 September 2026 (commit
