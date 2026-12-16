@@ -543,60 +543,60 @@ theorem wt_eq {w : Cell G → ℝ} (w0 : ∀ r, 0 ≤ w r) (w1 : ∑ r, w r = 1)
   exact ((Finset.sum_eq_sum_iff_of_le fun r _ => main r).1
     (w1.trans (sum_wt (mean_box w0 w1)).symm) r (Finset.mem_univ r)).symm
 
-/-! ## The scale: from `[0,1]` to `[0,4]`, constant 2 on `[1/4, 3/4]` -/
+/-! ## The scale: from `[0,1]` to `[0,4]`, constant 2 on `[1/5, 4/5]` -/
 
-/-- `8x` up to `1/4`, then 2 up to `3/4`, then `8x - 4`. -/
-def scale (x : ℝ) : ℝ := min (8 * x) 2 + max (8 * x - 6) 0
+/-- `10x` up to `1/5`, then 2 up to `4/5`, then `10x - 6`. -/
+def scale (x : ℝ) : ℝ := min (10 * x) 2 + max (10 * x - 8) 0
 
 theorem continuous_scale : Continuous scale :=
   ((continuous_const.mul continuous_id).min continuous_const).add
     (((continuous_const.mul continuous_id).sub continuous_const).max continuous_const)
 
-theorem scale_low {x : ℝ} (h : x ≤ 1 / 4) : scale x = 8 * x := by
+theorem scale_low {x : ℝ} (h : x ≤ 1 / 5) : scale x = 10 * x := by
   unfold scale
   rw [min_eq_left (by linarith), max_eq_right (by linarith), add_zero]
 
-theorem scale_mid {x : ℝ} (h : 1 / 4 ≤ x) (h' : x ≤ 3 / 4) : scale x = 2 := by
+theorem scale_mid {x : ℝ} (h : 1 / 5 ≤ x) (h' : x ≤ 4 / 5) : scale x = 2 := by
   unfold scale
   rw [min_eq_right (by linarith), max_eq_right (by linarith), add_zero]
 
-theorem scale_high {x : ℝ} (h : 3 / 4 ≤ x) : scale x = 8 * x - 4 := by
+theorem scale_high {x : ℝ} (h : 4 / 5 ≤ x) : scale x = 10 * x - 6 := by
   unfold scale
   rw [min_eq_right (by linarith), max_eq_left (by linarith)]
   ring
 
 theorem scale_nonneg {x : ℝ} (h : 0 ≤ x) : 0 ≤ scale x := by
-  rcases le_total x (1 / 4) with h1 | h1
+  rcases le_total x (1 / 5) with h1 | h1
   · rw [scale_low h1]
     linarith
-  rcases le_total x (3 / 4) with h2 | h2
+  rcases le_total x (4 / 5) with h2 | h2
   · rw [scale_mid h1 h2]
     norm_num
   · rw [scale_high h2]
     linarith
 
 theorem scale_le_four {x : ℝ} (h : x ≤ 1) : scale x ≤ 4 := by
-  rcases le_total x (1 / 4) with h1 | h1
+  rcases le_total x (1 / 5) with h1 | h1
   · rw [scale_low h1]
     linarith
-  rcases le_total x (3 / 4) with h2 | h2
+  rcases le_total x (4 / 5) with h2 | h2
   · rw [scale_mid h1 h2]
     norm_num
   · rw [scale_high h2]
     linarith
 
-/-- If `scale x` is not 2, it can be moved to any value on the same side of 2 by moving `x` with slope `1/8`. -/
+/-- If `scale x` is not 2, it can be moved to any value on the same side of 2 by moving `x` with slope `1/10`. -/
 theorem scale_move {x s : ℝ} (h : scale x < 2 ∧ s ≤ 2 ∨ 2 < scale x ∧ 2 ≤ s) :
-    scale (x + (s - scale x) / 8) = s := by
-  rcases le_total x (1 / 4) with h1 | h1
+    scale (x + (s - scale x) / 10) = s := by
+  rcases le_total x (1 / 5) with h1 | h1
   · rw [scale_low h1] at h ⊢
     rcases h with ⟨_, h3⟩ | ⟨h2, _⟩
-    · have e : x + (s - 8 * x) / 8 = s / 8 := by ring
+    · have e : x + (s - 10 * x) / 10 = s / 10 := by ring
       rw [e, scale_low (by linarith)]
       ring
     · exfalso
       linarith
-  rcases le_total x (3 / 4) with h2 | h2
+  rcases le_total x (4 / 5) with h2 | h2
   · rw [scale_mid h1 h2] at h
     exfalso
     rcases h with ⟨h3, _⟩ | ⟨h3, _⟩ <;> exact lt_irrefl _ h3
@@ -604,7 +604,7 @@ theorem scale_move {x s : ℝ} (h : scale x < 2 ∧ s ≤ 2 ∨ 2 < scale x ∧ 
     rcases h with ⟨h3, _⟩ | ⟨_, h4⟩
     · exfalso
       linarith
-    · have e : x + (s - (8 * x - 4)) / 8 = (s + 4) / 8 := by ring
+    · have e : x + (s - (10 * x - 6)) / 10 = (s + 6) / 10 := by ring
       rw [e, scale_high (by linarith)]
       ring
 
