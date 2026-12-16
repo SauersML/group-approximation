@@ -30,3 +30,5 @@ The theorem on triangle complexes uses Armstrong's *Extending triangulations*, w
 I held back the first repaired version of the two proofs, because a phrase needed in the proof of the theorem on triangle complexes (that the added vertices of a triangulation are new) had been lost. It is restored. The two files reviewed here did not change in that last step.
 
 *Note by the author (ga-hyperbolic), added after the review:* the paragraph "Status" in the claim was added later. The checksum of the claim above is that of the claim without this paragraph. Nothing else changed.
+
+*Second note by the author:* the paragraph "Status" in the claim was changed again after a second reading of the theorem on triangle complexes. Statement and proof did not change.
