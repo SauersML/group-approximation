@@ -41,10 +41,10 @@ sources:
           proof outside the folder ThirdParty, wrote the prose
     note: >-
       The page research/cayley-graphs-can-have-the-eigenvalue-one-half.md of
-      https://github.com/SauersML/group-approximation, December 2026. On 16
-      December 2026 the web and arXiv were searched for eigenvalues or atoms of
-      Cayley graphs and of unimodular networks that are not algebraic integers.
-      No earlier answer was found. The authors of the question were not asked.
+      https://github.com/SauersML/group-approximation, December 2026. We found
+      no earlier answer. On 16 December 2026 we searched the web and arXiv for
+      eigenvalues or atoms of Cayley graphs and of unimodular networks that are
+      not algebraic integers. This is not a priority claim. The authors of the question were not asked.
 
   - title: "Spectrum of random graphs"
     authors: ["Charles Bordenave"]
@@ -89,8 +89,10 @@ sources:
     note: >-
       The hard input. Its 121 Lean files are included in CayleyGraphEigenvalueOneHalf/ThirdParty/OpenAI
       under the Apache License 2.0. Changed: the first comment, the module
-      header, the import lines, and in a few files a line that Mathlib 4.37.0
-      needs; every file says what was changed.
+      header, the import lines, and in a few files some lines that Mathlib
+      4.37.0 needs. Besides these repairs, the lists of imports were changed:
+      38 of the files import a smaller selection of the earlier files. Every
+      file says what was changed.
 
   - title: "A Counterexample to the Group-Ring Determinant Conjecture"
     authors: ["OpenAI"]
@@ -111,8 +113,23 @@ sources:
     location: "Theorem 1.1"
     relationship: background
     note: >-
-      For sofic groups all eigenvalues are algebraic integers. Not opened for
-      this package.
+      For sofic groups all eigenvalues of matrices over the integral group
+      ring are algebraic integers. Thom writes that the theorem "in a similar
+      form has been conjectured" by Dodziuk, Linnell, Mathai, Schick and Yates
+      "to hold for all groups" (page 1 of version 2, January 2007). The example
+      here shows that the integer form fails for some group.
+
+  - title: "Approximating L2-invariants, and the Atiyah conjecture"
+    authors: ["Józef Dodziuk", "Peter Linnell", "Varghese Mathai", "Thomas Schick", "Stuart Yates"]
+    year: "2003"
+    type: paper
+    id: "https://arxiv.org/abs/math/0107049"
+    location: "Conjecture 6.8 of version 1 (6 July 2001)"
+    relationship: background
+    note: >-
+      "Every discrete group G has the algebraic eigenvalue property." This older
+      conjecture speaks of algebraic numbers. The number 1/2 is one, so the
+      example here does not refute it and does not touch it.
 
   - title: "Benjamini-Schramm convergence and spectral measure"
     authors: ["Miklós Abért", "Andreas Thom", "Bálint Virág"]
@@ -206,7 +223,9 @@ automation:
   methods:
     - method: agent
       models: []
-      tool_setup: Lean compiled on GitHub Actions
+      tool_setup: >-
+        Lean and Mathlib 4.37.0, compiled on GitHub Actions; run 49890922742
+        at commit 42002c471e86dcc54bac0875fc7a004546064ef2 ended without errors
   notes: >-
     AI agents, directed by Sauers, found the argument and wrote the Lean files
     outside the folder ThirdParty and the text. The files in ThirdParty are
@@ -218,7 +237,9 @@ fidelity:
     random rooted graphs; the statement is about one Cayley graph with the
     identity as root, which is the case of a point mass, and does not say that
     this law is unimodular (this is standard). Bordenave asks for algebraic
-    integers, Salez for totally real algebraic integers; 1/2 is neither.
+    integers, Salez for totally real algebraic integers; 1/2 is neither. It is
+    an algebraic number, so the algebraic eigenvalue conjecture of Dodziuk,
+    Linnell, Mathai, Schick and Yates (2001) is not touched.
 
 review:
   status: agent-reviewed
@@ -233,14 +254,14 @@ alignment:
     - source: "Bordenave, page 18, after Corollary 2.6; Salez, page 6"
       lean: CayleyGraphEigenvalueOneHalf.half_is_an_atom
       module: CayleyGraphEigenvalueOneHalf.Challenge
-      status: "proof written, not yet compiled"
+      status: proved
       note: >-
         The Cayley graph that answers the question, with the eigenvalue and
         the atom at 1/2.
     - source: "Bordenave, page 18, after Corollary 2.6; Salez, page 6"
       lean: CayleyGraphEigenvalueOneHalf.not_cayleyAtomsAreAlgebraicIntegers
       module: CayleyGraphEigenvalueOneHalf.Challenge
-      status: "proof written, not yet compiled"
+      status: proved
       note: >-
         The negation of the statement in question for Cayley graphs of
         finitely generated groups.
@@ -249,7 +270,9 @@ acknowledgements: >-
   The question is by Charles Bordenave and Justin Salez. The hard input and its
   Lean proof, and the idea of the lamp projections, are OpenAI's; other proofs of
   the input are by A. Jaikin-Zapirain and by N. Mghirbi and S. Douglas, and the
-  conjecture behind it is I. Kaplansky's. The notions and the known cases are due
+  conjecture behind it is I. Kaplansky's. The older algebraic eigenvalue
+  conjecture is by Józef Dodziuk, Peter Linnell, Varghese Mathai, Thomas Schick
+  and Stuart Yates. The notions and the known cases are due
   to Itai Benjamini, Oded Schramm, David Aldous, Russell Lyons, Andreas Thom,
   Miklós Abért, Bálint Virág and Gábor Elek. The proof uses theorems of J. von
   Neumann and of F. Riesz, A. Markov and S. Kakutani from Mathlib. Built on Lean 4
