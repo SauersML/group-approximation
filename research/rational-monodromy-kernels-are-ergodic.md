@@ -20,7 +20,7 @@ Let `f` be a rational function of degree `d >= 2` for which the orbits of all cr
 | no critical point lies on a cycle, and `f` is a quotient of a map of a torus | yes, the group is a finite extension of `Z^2` |
 | no critical point lies on a cycle, and `f` is not such a quotient | **not known** |
 
-In all three rows the graphs of the action on infinite backward orbits are recurrent (Nekrashevych, Pilgrim and Thurston, *On amenable iterated monodromy groups*, Theorem 7.1; a preprint on Nekrashevych's web page, not found on arXiv), and the group has no nonabelian free subgroup ([arXiv:0802.2554v1](https://arxiv.org/abs/0802.2554v1), Theorem 4.2).
+In all three rows the graphs of the action on infinite backward orbits are recurrent (Nekrashevych, Pilgrim and Thurston, [*On amenable iterated monodromy groups*](https://people.tamu.edu/~nekrash/Preprints/amenableimg.pdf), Theorem 7.1; a preprint on Nekrashevych's web page, not found on arXiv), and the group has no nonabelian free subgroup ([arXiv:0802.2554v1](https://arxiv.org/abs/0802.2554v1), Theorem 4.2).
 
 ## Where the border lies
 
