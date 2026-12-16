@@ -1,0 +1,233 @@
+sha 924ccce390ce29c8865b9a587303a84b68e63a53
+cold build in run 49820255103, number 6, started 2026-12-16 14:31:19 UTC
+toolchain leanprover/lean4:v4.32.0, warnings are errors: 1
+build of GroupApproximation.Stability.AbelsNilApproximation GroupApproximation.Stability.DyadicFrobeniusStable GroupApproximation.Sofic.SoficSequential GroupApproximation.Sofic.HyperlinearWeakBridge GroupApproximation.Sofic.MFDefinitions GroupApproximation.CoInduction.Main GroupApproximation.PerfectOrGuessing.Quality GroupApproximation.TwoTapes.Hotel.Numbers GroupApproximation.Contracting.Gap GroupApproximation.TuckerDrob.Main GroupApproximation.TwoTapes.Cheap.Main GroupApproximation.TwoTapes.FirstGroup.Main GroupApproximation.TwoTapes.Controls GroupApproximation.TwoTapes.ExactTwoV GroupApproximation.TwoTapes.Hotel.Brouwer GroupApproximation.TwoTapes.Hotel.Usual GroupApproximation.TwoTapes.Lamps.Exact GroupApproximation.TwoTapes.Lamps.WarmUp GroupApproximation.TwoTapes.Solution GroupApproximation.TwoTapes.Tuples: exit 0, 454 seconds
+project modules compiled: 285
+info: GroupApproximation/Stability/LinearMetricApproximation.lean:227:21: 'GroupApproximation.LinearMetricApproximation.limsupSubsequencePrinciple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: GroupApproximation/Stability/LinearMetricApproximation.lean:228:21: 'GroupApproximation.LinearMetricApproximation.limsupStableLinearPrinciple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: GroupApproximation/Stability/AbelsNilApproximation.lean:1118:14: 'GroupApproximation.AbelsNilApproximation.approximatedByPGroups_quotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: GroupApproximation/Stability/AbelsNilApproximation.lean:1119:14: 'GroupApproximation.AbelsNilApproximation.not_residuallyFinite_quotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: GroupApproximation/Stability/AbelsNilApproximation.lean:1120:14: 'GroupApproximation.AbelsNilApproximation.not_stable_quotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: GroupApproximation/Stability/AbelsNilApproximation.lean:1121:14: 'GroupApproximation.AbelsNilApproximation.quotient_answers_question' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: GroupApproximation/Stability/UnnormalizedSchattenApproximation.lean:433:14: 'GroupApproximation.UnnormalizedSchattenApproximation.operatorNorm_le_schattenPNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: GroupApproximation/Stability/UnnormalizedSchattenApproximation.lean:434:14: 'GroupApproximation.UnnormalizedSchattenApproximation.dist_eq_schattenTwoDist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: GroupApproximation/Stability/UnnormalizedSchattenApproximation.lean:435:21: 'GroupApproximation.UnnormalizedSchattenApproximation.allFinitePStabilityForcesResidualFiniteness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: GroupApproximation/Stability/UnnormalizedSchattenApproximation.lean:436:21: 'GroupApproximation.UnnormalizedSchattenApproximation.schattenTwoStabilityPrinciple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: GroupApproximation/Stability/DyadicFrobeniusStable.lean:692:14: 'GroupApproximation.DyadicFrobeniusStable.isStable_unitary_of_biinvariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: GroupApproximation/Stability/DyadicFrobeniusStable.lean:693:21: 'GroupApproximation.DyadicFrobeniusStable.dyadic_frobeniusStable_with_nonzero_second_cohomology' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: GroupApproximation/Analysis/MFAlgebra.lean:267:14: 'GroupApproximation.isCDEOperatorMF_of_faithful_corona_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GroupApproximation/Kazhdan/HaagerupKazhdanFinite.lean:123:14: 'GroupApproximation.Haagerup.ProperAffineAction.finite_of_hasKazhdanPropertyT' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: GroupApproximation/Kazhdan/HaagerupKazhdanFinite.lean:124:14: 'GroupApproximation.Haagerup.HasHaagerupProperty.subgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GroupApproximation/Kazhdan/HaagerupKazhdanFinite.lean:125:14: 'GroupApproximation.Haagerup.kazhdanHaagerupFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8939 jobs).
+--- axioms
+'GroupApproximation.DyadicFrobeniusStable.dyadic_frobeniusStable_with_nonzero_second_cohomology' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GroupApproximation.AbelsNilApproximation.quotient_answers_question' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GroupApproximation.isSofic_iff_nonempty_soficApproximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.isHyperlinear_of_isHyperlinearWeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.isGroupTheoreticMF_iff_isOperatorMF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.isFiniteSetMF_iff_isGroupTheoreticMF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.isUltraproductMF_iff_isGroupTheoreticMF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.hasMFAlgebraUnitaryEmbedding_iff_isGroupTheoreticMF' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GroupApproximation.standardMFDefinitions_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoInduction.problem_3_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoInduction.not_containedInCoinduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.PerfectOrGuessing.isHyperlinear_of_imitated_powers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GroupApproximation.PerfectOrGuessing.quality_eq_zero_or' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.PerfectOrGuessing.quality_brinTwoV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.Contracting.SelfCopies.spectral_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.Contracting.SelfCopies.not_hasHaagerupProperty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContractingGroup.exists_contracting_with_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TuckerDrob.not_specialQuestion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Cheap.statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.FirstGroup.exists_locallyIndicable_not_isHyperlinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BrinTwoTapes.hom_unitary_quotient_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrinTwoTapes.brinTwoV_nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrinTwoTapes.not_sofic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrinTwoTapes.not_hyperlinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrinTwoTapes.not_MF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.collapses_brinTwoV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.brinTwoV_noImitation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.brinTwoV_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.brinTwoV_not_isHyperlinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.brinTwoV_not_isSofic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.brinTwoV_not_isCoronaMF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.brinTwoV_not_isSequentialMF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.brinTwoV_not_isOperatorMF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.no_rooms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.isSimpleGroup_brinTwoV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.exists_finite_involutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.brinTwoV_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Lamps.no_minus_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Lamps.exists_lampData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Lamps.exists_two_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Lamps.exists_countable_not_hyperlinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GroupApproximation.TwoTapes.Lamps.exists_two_generator_not_hyperlinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GroupApproximation.TwoTapes.Lamps.exists_finitely_presented_not_hyperlinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GroupApproximation.TwoTapes.Thirteen.swap_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Thirteen.room_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Thirteen.all_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.map_c_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Thirteen.hotel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Thirteen.hotel_c_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Thirteen.closure_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Thirteen.closure_hotel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Thirteen.card_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Thirteen.hotelGroup_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Thirteen.paperHotel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Thirteen.paperHotel_c_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Thirteen.pairing_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Thirteen.exists_hotel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.exists_fixedPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.op_near_Lam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.op_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.op_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.exists_quiet_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.exists_max_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.counting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.awayOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.not_isOperatorMF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.full_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.lsym_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.hidden_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.five_eighths_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.notice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.finely_cut_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.full_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.esq_fill_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.lnorm_fill_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.sc_lavg_le_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.HotelRooms.painting_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.exists_unbeaten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.exists_quiet_winner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.HotelRooms.exists_winner_view' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.exists_hotelRooms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.not_approximable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Lamps.exists_herm_near_op' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Lamps.AwayOp.not_isOperatorMF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Text.not_hyperlinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Text.not_sofic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Text.not_mf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.Approx.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.Approx.of_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.Approx.ctl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.lnorm_lconj_sub_le_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.awayOp_of_lateOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.Approx.copies_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.op_copies_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.op_ctl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.op_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.op_doubled_quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.op_look' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Text.hyperlinear_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Text.sofic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Text.mf_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Thirteen.paperGroup_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Thirteen.paperGroup_no_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Thirteen.paperGroup_not_approximable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GroupApproximation.TwoTapes.Thirteen.paperGroup_not_mf_by_counting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GroupApproximation.TwoTapes.Thirteen.paperGroup_two_generators' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GroupApproximation.TwoTapes.Thirteen.paperGroup_finitely_presented' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GroupApproximation.TwoTapes.Thirteen.paperGroup_warm_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Text.no_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.late_copies_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Text.Hyperlinear.of_isHyperlinearWeak' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GroupApproximation.TwoTapes.Text.Hyperlinear.of_isHyperlinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GroupApproximation.TwoTapes.Text.Sofic.of_isSoficWeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Text.Sofic.of_isSofic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Text.MF.of_isOperatorMF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Text.MF.of_isCDEOperatorMF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Thirteen.paperGroup_usual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Thirteen.paperGroup_text' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Thirteen.paperGroup_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.op_perp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.awayOp_of_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Hotel.exists_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.Thirteen.paperGroup_not_mf_with_numbers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GroupApproximation.TwoTapes.Thirteen.paperGroup_away_with_numbers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GroupApproximation.TwoTapes.FirstGroup.exists_eight_generators' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+--- kernel check of 285 project modules: 1874 seconds
+--- source scan (not part of this build's result): the counts below are for ALL Lean files of the repository, not only for TwoTapes
+source scan of all of main (scripts/check.py): exit 1; lines that name TwoTapes: 0
+sorry / sorryAx: 166
+admit: 0
+hand-declared axiom: 3
+native_decide (trusts the compiler, not the kernel): 0
+unsafe / implemented_by / opaque escape hatch: 0
+warningAsError disabled: 0
+maxHeartbeats budget bump: 175
+maxRecDepth budget bump: 1
+unmapped result: NOT RUN -- sofic_manuscript.tex is not in the tree; the roster it generated is frozen and cannot be regenerated or diffed
+dangling Lean reference: 0
+dangling Lean reference (wrapped note): NOT RUN -- sofic_manuscript.tex is not in the tree; the roster it generated is frozen and cannot be regenerated or diffed
+axiom-report pinning: NOT RUN -- sofic_manuscript.tex is not in the tree; the roster it generated is frozen and cannot be regenerated or diffed
+stale generated claim map: NOT RUN -- sofic_manuscript.tex is not in the tree; the roster it generated is frozen and cannot be regenerated or diffed
+status contract: NOT RUN -- sofic_manuscript.tex is not in the tree; the roster it generated is frozen and cannot be regenerated or diffed
+source scan: 11951 Lean sources, 3439 findings, FINDINGS
+RESULT: passed
+ended 2026-12-16 15:12:45 UTC

@@ -48,11 +48,9 @@ checked it. Here are the [reports](notes/short-proof/referee-report.md).
 **In Lean.** The theorem is proved in Lean 4 with Mathlib for this group, with both proofs, along
 the lines of the paper ([`paperGroup_theorem`](GroupApproximation/TwoTapes/Hotel/PaperGroup.lean),
 and [`paperGroup_usual`](GroupApproximation/TwoTapes/Hotel/Usual.lean) for the usual definitions,
-commit 580b5b48e), without assumptions beyond Lean's three standard axioms. All files of the
+commit 924ccce39), without assumptions beyond Lean's three standard axioms. All files of the
 project that it needs were compiled afresh and checked a second time by Lean's kernel
-([run 49778310959](https://github.com/SauersML/group-approximation/actions/runs/49778310959), [log](notes/short-proof/lean-cold-build-580b5b48e.txt)).
-Three steps of the first proof have a new form since then; it is in Lean too (commit 6716b2516), but was not yet
-compiled afresh or checked a second time.
+([run 49820255103](https://github.com/SauersML/group-approximation/actions/runs/49820255103), [log](notes/short-proof/lean-cold-build-924ccce39.txt)).
 [This page](notes/short-proof/lean.md) compares paper and Lean, statement by statement. No human
 expert has read the formal statements. Two existence theorems were proved in Lean before, for a group
 that is built like this one: there is a finitely presented group that is not sofic, not hyperlinear and not MF
