@@ -25,6 +25,10 @@ direction of `kazhdan-weak-ucp-stability-is-flexible-stability`), so by
 non-residually-finite lattice, is not hyperlinear.  Route
 `non-hyperlinear-from-sp2g-flexible-hs-stability`.
 
+**Announced (2026-12-15).** Thom, arXiv:2612.24298v1, p. 11, says that Alon Dogon has proved flexible Hilbert--Schmidt stability of
+`Sp(16,Z)`, the case `g = 8` of this claim. The paper is marked "in preparation", so this claim stays open here. Check for it before working
+on this. The permutation version, for `g >= 5`, is `thom-sl-and-sp-over-z-flexibly-p-stable`.
+
 ## Attempts
 
 - **Becker--Lubotzky scope (arXiv:1809.00632v2, read from the PDF on

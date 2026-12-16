@@ -27,6 +27,15 @@ as commentary, not as separate nodes.
 
 **Payoff.** `E_3^(g)` is finitely presented, so this gives `non-hyperlinear-group`.
 
+## Nonsoficity is reported (2026-12-15)
+
+By `thom-deligne-extensions-nonsofic-in-genus-at-least-5` (Thom, unrefereed preprint of 15 December 2026) `E_3^(g)` is nonsofic for
+`g >= 5`. That does not give this claim: a nonsofic group can be hyperlinear. The preprint also announces, without proof, work of
+Alon Dogon: flexible Hilbert--Schmidt stability of `Sp(16,Z)` and non-hyperlinearity of its infinite cyclic Deligne extension. Finite covers
+are not mentioned in that announcement. If it holds, the finite cover of order `m` in genus 8 is hyperlinear for at most finitely many `m`, because
+the infinite cyclic extension embeds in the product of the covers over any infinite set of `m`. That does not decide `m = 3`.
+Check for that paper before working here.
+
 ## Attempts
 
 - **Genus two suffices.** `(DCM1)` at `g = 2` gives this claim by monotonicity

@@ -25,6 +25,9 @@ the presentation complex of the action (`finite-actions-with-vanishing-class-nor
 - Remark, with the congruence subgroup property recalled and not re-read (Mennicke 1965, Bass--Milnor--Serre 1967):
   the infimum is the limit of `nu_(Gamma/Gamma(k!))(alpha)` over the principal congruence covers. See artifact §4.
 
+**Higher genus (2026-12-15).** For `g >= 5` the opposite holds: the norms are bounded below on all finite actions
+(`deligne-class-norm-bounded-below-in-genus-at-least-5`, resting on an unrefereed preprint of Thom). Nothing follows for `Sp_4(Z)`.
+
 ## Attempts
 - **Exact monomial truncations.** Dead (`deligne-monomial-twisted-modules-have-no-folner-truncations`). A witness
   sequence must vary its cochains with `n`.

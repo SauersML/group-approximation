@@ -27,6 +27,12 @@ artifacts:
   - If `Sp_4(Z)` is stable in finite actions, that vanishing is equivalent to soficity
     (`stable-finite-actions-extension-sofic-iff-class-norm-vanishes`).
 
+## Higher genus (2026-12-15)
+
+`thom-deligne-extensions-nonsofic-in-genus-at-least-5` imports a preprint of Thom (15 December 2026, not refereed): the corresponding covers
+of `Sp_(2g)(Z)` of every order `m >= 3` are nonsofic for `g >= 5`. This claim is the case `g = 2`, `m = 3`, and stays open.
+Nonsoficity is known to pass upward in genus, not down. The stability theorem behind it is announced for `g >= 3`, not for `Sp_4(Z)`.
+
 ## Attempts
 
 - **Characteristic three.** `k[E_3]` is stably finite for `char k = 3`

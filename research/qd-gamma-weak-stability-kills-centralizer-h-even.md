@@ -12,10 +12,10 @@ delocalized character of a genuine finite-dimensional unitary representation has
 cohomological degree, for every countable group and every finite-order `g`. The case `g = 1` of the statement below is
 Dadarlat, arXiv:2007.12655, Theorem 1.2. Two of his theorems, 4.1 (due to Kasparov) and 4.6, are cited in the proof and
 carry it. Weinberger-Wu-Yu also realize every equivariant K-theory class by quasi-representations when `G` has the
-Haagerup property and is QR-quasidiagonal (Theorems 10.3 and 10.4). The lift to a telescope in Step 2 of our proof is
+Haagerup property and is QR-quasidiagonal (Theorems 10.3 and 10.4; the latter in a quantitative form). The lift to a telescope in Step 2 of our proof is
 their Lemma 10.7, which they state for Haagerup groups while noting the general kernel `(1 − γ)KK^G`. What this node adds is
-the realization without the Haagerup property, rationally and for one class at a time, from a gamma-element and
-quasidiagonality of `G`. Infinite groups with property (T), such as `SL_n(Z)` for `n ≥ 3`, are not Haagerup.
+the realization without the Haagerup property for torsion elements `g ≠ 1`, rationally and for one class at a time, from a
+gamma-element and quasidiagonality of `G`. For `g = 1` Dadarlat's Theorem 4.6 already does this. Infinite groups with property (T), such as `SL_n(Z)` for `n ≥ 3`, are not Haagerup.
 
 Let `G` be a countable discrete group that is quasidiagonal in Dadarlat's sense (for example residually finite)
 and admits a gamma-element (for example `G` embeds uniformly in a Hilbert space). Suppose one of the following.

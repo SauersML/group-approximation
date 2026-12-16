@@ -26,10 +26,20 @@ Magee--de la Salle Theorem 1.1, which is the case of genuine representations.
   `Gamma` containing `SL_4(Z)` (route `sl4z-reduced-not-mf-from-corona-block-sl2-norm-four`).
 - It is implied by `sl4z-matricially-stable` (route
   `sl4z-corona-block-sl2-norm-four-from-matricial-stability`), so it is a weaker crux
-  for the same root.
+  for the same root.  That hypothesis is now refuted (`sl4z-is-not-matricially-stable`, 2026-12-15), so
+  this route cannot prove the claim.  The refutation does not decide the claim.
 
 ## Attempts
+* **Small Frobenius defect.**  Done: `sl4z-block-sl2-norm-four-at-frobenius-small-defect`.
+  - Norm four holds when the relator defects tend to zero in the unnormalized Frobenius
+    norm, for example when the operator-norm defect is `o(k^(-1/2))`.
+  - Slower defects are open.  The correction to a genuine representation used there is not
+    available for them: `SL_4(Z)` is not stable in operator norm.
 
+* **Limit traces.**  Done: `sln-z-corona-traces-are-finite-dimensional-or-regular`.
+  - In a counterexample every normalized limit trace vanishes off the centre, for the whole
+    space and for every almost invariant corner, and such corners have unbounded rank.
+  - So traces cannot tell a counterexample from a matrix model of `C*_r(SL_4(Z))`.
 * **Congruence side.**  Done: `sl4z-block-sl2-norm-four-unless-unipotent-spectrum-is-full`.
   - If the joint spectrum of the column unipotent `Z^3` is not all of `T^3`, the
     representation factors through some `SL_4(Z/NZ)` and has norm four

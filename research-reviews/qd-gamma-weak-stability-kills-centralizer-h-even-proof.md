@@ -30,7 +30,11 @@ novelty.
 **Weakest point.** The identification of the `χ`-component with `D(φ(R_χ), ψ(R_χ))`. It rests on Kasparov's Lemma 6.2 as
 quoted by Dadarlat and on the isotypic splitting.
 
-## First review, ref-kk-1 (original text)
+**Re-read, 2026-12-15.** ref-kk-2 then read these changes and found them correct as mathematics and accurate about both sources. It asked for two
+more precise phrases in the credit paragraph of the statement, which were made. It names the gluing over the telescope, one sentence for
+coefficients `𝒬`, as the tersest point, and supplied the argument: insert the homotopy on a collar and glue over two closed sets.
+
+## First review, ref-kk-1 (original text, then the repaired text)
 
 **Checked line by line:** the same steps, with the sources (C1), (C2) and (C5) opened in arXiv:2007.12655v2. (C3), (C4), (C6)
 and Mayer-Vietoris were judged from knowledge as standard and correct as used.
@@ -38,6 +42,8 @@ and Mayer-Vietoris were judged from knowledge as standard and correct as used.
 **Repairs it asked for, all made before the second review:** connected intersections in the cover and `M ⊂ BΛ` in (C5); the
 scalar `d` in the K-theory identity; a fixed increasing chain of matrix algebras in `𝒬`; the product of a projection with a
 Cuntz pair; compatibility of (C4) with a change of group; a left-invariant metric; the reason why the telescope is a model.
+
+**Confirmation.** ref-kk-1 read the repaired text before the second review and returned `correct`: all repairs are right and nothing else had changed.
 
 **Weakest point named:** the identifications between Kasparov's `RKK` groups and bundle K-theory, and full dependence on
 Dadarlat's Theorems 4.1 and 4.6.
