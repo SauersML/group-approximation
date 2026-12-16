@@ -31,7 +31,7 @@ Short invitations to new questions that came out of this project.
 | [tables-that-matrices-cannot-learn.md](tables-that-matrices-cannot-learn.md) | What does a multiplication table cost if the size of the matrices is free? Some finite tables need large blocks, however many small ones are used, and some infinite groups have a list of questions with an error at every size |
 | [higman-theorems-that-keep-a-property.md](higman-theorems-that-keep-a-property.md) | **When does a property survive Higman's embedding?** It survives if it survives on trees or in layers. One table: yes, no, open; and the two open cases we like most |
 | [what-finite-models-were-for.md](what-finite-models-were-for.md) | What were finite models needed for? One table: true for every group, false in general, still open |
-| [views-from-far-away.md](views-from-far-away.md) | Look at an infinite group from very far away. How much of what you see is the group, and how much is your ruler, the choice of generators? A group of matrices has exactly one view if it has two ends, and infinitely many otherwise. For a group with two ends the count of disjoint lanes, the smallest road block and half of every large sphere are the same number. With a picture and one open question |
+| [views-from-far-away.md](views-from-far-away.md) | Look at an infinite group from very far away. How much of what you see is the group, and how much is your ruler, the choice of generators? Every group has one view or infinitely many. A group of matrices has exactly one if it has two ends, and infinitely many otherwise. For a group with two ends the count of disjoint lanes, the smallest road block and half of every large sphere are the same number. With two pictures and one open question |
 
 ## The price of copying
 

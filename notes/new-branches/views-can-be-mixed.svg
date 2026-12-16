@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 270" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-label="Five views of the plane. The price of a diagonal step falls from 2 to 1, and the diamond turns into an octagon and then into a square">
+<rect width="920" height="270" fill="#ffffff"/>
+<text x="460.0" y="28.0" font-size="16" text-anchor="middle" font-weight="bold" fill="#1f2328">Two views can always be mixed, so there are infinitely many</text>
+<text x="460.0" y="50.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#6b7280">Everything in the plane that you can reach for a fixed price. A straight step costs 1, a diagonal step costs s</text>
+<path d="M166.0 142.0L133.0 109.0L100.0 76.0L67.0 109.0L34.0 142.0L67.0 175.0L100.0 208.0L133.0 175.0Z" fill="#e3edf9" stroke="#2a6fc9" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="100.0" cy="142.0" r="3" fill="#1f2328"/>
+<text x="100.0" y="232.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#1f2328">s = 2</text>
+<text x="100.0" y="251.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#6b7280">only straight steps matter</text>
+<path d="M180.0 142.0h20m-6 -5l6 5l-6 5" fill="none" stroke="#6b7280" stroke-width="1.5"/>
+<path d="M346.0 142.0L318.8 103.2L280.0 76.0L241.2 103.2L214.0 142.0L241.2 180.8L280.0 208.0L318.8 180.8Z" fill="#e3edf9" stroke="#2a6fc9" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="280.0" cy="142.0" r="3" fill="#1f2328"/>
+<text x="280.0" y="232.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#1f2328">s = 1.7</text>
+<path d="M360.0 142.0h20m-6 -5l6 5l-6 5" fill="none" stroke="#6b7280" stroke-width="1.5"/>
+<path d="M526.0 142.0L505.5 96.5L460.0 76.0L414.5 96.5L394.0 142.0L414.5 187.5L460.0 208.0L505.5 187.5Z" fill="#e3edf9" stroke="#2a6fc9" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="460.0" cy="142.0" r="3" fill="#1f2328"/>
+<text x="460.0" y="232.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#1f2328">s = 1.45</text>
+<path d="M540.0 142.0h20m-6 -5l6 5l-6 5" fill="none" stroke="#6b7280" stroke-width="1.5"/>
+<path d="M706.0 142.0L695.0 87.0L640.0 76.0L585.0 87.0L574.0 142.0L585.0 197.0L640.0 208.0L695.0 197.0Z" fill="#e3edf9" stroke="#2a6fc9" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="640.0" cy="142.0" r="3" fill="#1f2328"/>
+<text x="640.0" y="232.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#1f2328">s = 1.2</text>
+<path d="M720.0 142.0h20m-6 -5l6 5l-6 5" fill="none" stroke="#6b7280" stroke-width="1.5"/>
+<path d="M886.0 142.0L886.0 76.0L820.0 76.0L754.0 76.0L754.0 142.0L754.0 208.0L820.0 208.0L886.0 208.0Z" fill="#e3edf9" stroke="#2a6fc9" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="820.0" cy="142.0" r="3" fill="#1f2328"/>
+<text x="820.0" y="232.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#1f2328">s = 1</text>
+<text x="820.0" y="251.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#6b7280">both steps cost the same</text>
+</svg>
