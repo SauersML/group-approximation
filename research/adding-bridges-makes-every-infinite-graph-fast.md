@@ -54,5 +54,5 @@ We found no earlier statement of parts 1 to 4 (this graph and five web searches,
 
 ## Questions
 
-1. How fast can `ℤ + B` be if only every `r`-th place has a bridge? Is the best value again that of the corresponding tree of copies? We expect that the proof of part 3 carries over, but have not written this out.
+1. *Mostly answered.* How fast can `ℤ + B` be if only every `r`-th place has a bridge? With bridges between these places only, the angle is at most `π/(6r)`, the value for the tree of copies when `r` is large. But with some more bridges, whose ends have density zero, it comes near `π/r`, and nothing is better: `bridges-on-infinite-networks-work-as-traps`. For finite rings see `few-bridges-on-a-ring-best-in-groups-of-three-or-two`. Open: is the value of the tree of copies reached exactly by bridges between these places only? We expect that the proof of part 3 carries over, but have not written this out.
 2. *Answered.* Part 3 is about one rule, the simple random walk. No perfect matching is best for *all* rules at once, but some are as near to it as one likes: `no-set-of-bridges-is-best-for-all-rules`.

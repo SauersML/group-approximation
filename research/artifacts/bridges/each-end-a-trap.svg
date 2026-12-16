@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="Helvetica, Arial, sans-serif" fill="#222">
+<title>Four ways to place the ends of bridges, and how slow the network is with each of them</title>
+<rect width="1000" height="600" fill="#ffffff"/>
+<text x="30" y="34" font-size="17" text-anchor="start" style="fill:#222" font-weight="bold">Where the ends of the bridges are</text>
+<text x="560" y="34" font-size="17" text-anchor="start" style="fill:#222" font-weight="bold">As slow as a bare ring of</text>
+<path d="M30 76 H510" stroke="#aaa" stroke-width="1.5"/>
+<circle cx="30" cy="76" r="4.2" fill="#8a8f98"/>
+<circle cx="60" cy="76" r="4.2" fill="#8a8f98"/>
+<circle cx="90" cy="76" r="4.2" fill="#8a8f98"/>
+<circle cx="120" cy="76" r="4.2" fill="#8a8f98"/>
+<circle cx="150" cy="76" r="4.2" fill="#8a8f98"/>
+<circle cx="180" cy="76" r="4.2" fill="#8a8f98"/>
+<circle cx="210" cy="76" r="4.2" fill="#8a8f98"/>
+<circle cx="240" cy="76" r="4.2" fill="#8a8f98"/>
+<circle cx="270" cy="76" r="4.2" fill="#8a8f98"/>
+<circle cx="300" cy="76" r="4.2" fill="#8a8f98"/>
+<circle cx="330" cy="76" r="4.2" fill="#8a8f98"/>
+<circle cx="360" cy="76" r="4.2" fill="#8a8f98"/>
+<circle cx="390" cy="76" r="4.2" fill="#8a8f98"/>
+<circle cx="420" cy="76" r="4.2" fill="#8a8f98"/>
+<circle cx="450" cy="76" r="4.2" fill="#8a8f98"/>
+<circle cx="480" cy="76" r="4.2" fill="#8a8f98"/>
+<circle cx="510" cy="76" r="4.2" fill="#8a8f98"/>
+<text x="30" y="103" font-size="15" text-anchor="start" style="fill:#222">evenly spaced, with the best partners</text>
+<rect x="560" y="65" width="324" height="22" rx="4" fill="#8a8f98"/>
+<text x="894" y="81" font-size="15" text-anchor="start" style="fill:#222">12 m places</text>
+<path d="M30 148 H510" stroke="#aaa" stroke-width="1.5"/>
+<circle cx="68" cy="148" r="4.2" fill="#8a8f98"/>
+<circle cx="75" cy="148" r="4.2" fill="#8a8f98"/>
+<circle cx="82" cy="148" r="4.2" fill="#8a8f98"/>
+<circle cx="158" cy="148" r="4.2" fill="#8a8f98"/>
+<circle cx="165" cy="148" r="4.2" fill="#8a8f98"/>
+<circle cx="172" cy="148" r="4.2" fill="#8a8f98"/>
+<circle cx="248" cy="148" r="4.2" fill="#8a8f98"/>
+<circle cx="255" cy="148" r="4.2" fill="#8a8f98"/>
+<circle cx="262" cy="148" r="4.2" fill="#8a8f98"/>
+<circle cx="338" cy="148" r="4.2" fill="#8a8f98"/>
+<circle cx="345" cy="148" r="4.2" fill="#8a8f98"/>
+<circle cx="352" cy="148" r="4.2" fill="#8a8f98"/>
+<circle cx="428" cy="148" r="4.2" fill="#8a8f98"/>
+<circle cx="435" cy="148" r="4.2" fill="#8a8f98"/>
+<circle cx="442" cy="148" r="4.2" fill="#8a8f98"/>
+<text x="30" y="175" font-size="15" text-anchor="start" style="fill:#222">groups of three</text>
+<rect x="560" y="137" width="162" height="22" rx="4" fill="#8a8f98"/>
+<text x="732" y="153" font-size="15" text-anchor="start" style="fill:#222">6 m places</text>
+<path d="M30 220 H510" stroke="#aaa" stroke-width="1.5"/>
+<circle cx="56" cy="220" r="4.2" fill="#8a8f98"/>
+<circle cx="64" cy="220" r="4.2" fill="#8a8f98"/>
+<circle cx="116" cy="220" r="4.2" fill="#8a8f98"/>
+<circle cx="124" cy="220" r="4.2" fill="#8a8f98"/>
+<circle cx="176" cy="220" r="4.2" fill="#8a8f98"/>
+<circle cx="184" cy="220" r="4.2" fill="#8a8f98"/>
+<circle cx="236" cy="220" r="4.2" fill="#8a8f98"/>
+<circle cx="244" cy="220" r="4.2" fill="#8a8f98"/>
+<circle cx="296" cy="220" r="4.2" fill="#8a8f98"/>
+<circle cx="304" cy="220" r="4.2" fill="#8a8f98"/>
+<circle cx="356" cy="220" r="4.2" fill="#8a8f98"/>
+<circle cx="364" cy="220" r="4.2" fill="#8a8f98"/>
+<circle cx="416" cy="220" r="4.2" fill="#8a8f98"/>
+<circle cx="424" cy="220" r="4.2" fill="#8a8f98"/>
+<circle cx="476" cy="220" r="4.2" fill="#8a8f98"/>
+<circle cx="484" cy="220" r="4.2" fill="#8a8f98"/>
+<text x="30" y="247" font-size="15" text-anchor="start" style="fill:#222">pairs and a few threes: best on finite rings</text>
+<rect x="560" y="209" width="108" height="22" rx="4" fill="#8a8f98"/>
+<text x="678" y="225" font-size="15" text-anchor="start" style="fill:#222">4 m places</text>
+<path d="M30 292 H510" stroke="#aaa" stroke-width="1.5"/>
+<circle cx="30" cy="292" r="4.2" fill="#c23b4a"/>
+<circle cx="60" cy="292" r="4.2" fill="#c23b4a"/>
+<circle cx="90" cy="292" r="4.2" fill="#c23b4a"/>
+<circle cx="120" cy="292" r="4.2" fill="#c23b4a"/>
+<circle cx="150" cy="292" r="4.2" fill="#c23b4a"/>
+<circle cx="180" cy="292" r="4.2" fill="#c23b4a"/>
+<circle cx="210" cy="292" r="4.2" fill="#c23b4a"/>
+<circle cx="240" cy="292" r="4.2" fill="#c23b4a"/>
+<circle cx="270" cy="292" r="4.2" fill="#c23b4a"/>
+<circle cx="300" cy="292" r="4.2" fill="#c23b4a"/>
+<circle cx="330" cy="292" r="4.2" fill="#c23b4a"/>
+<circle cx="360" cy="292" r="4.2" fill="#c23b4a"/>
+<circle cx="390" cy="292" r="4.2" fill="#c23b4a"/>
+<circle cx="420" cy="292" r="4.2" fill="#c23b4a"/>
+<circle cx="450" cy="292" r="4.2" fill="#c23b4a"/>
+<circle cx="480" cy="292" r="4.2" fill="#c23b4a"/>
+<circle cx="510" cy="292" r="4.2" fill="#c23b4a"/>
+<circle cx="338.2" cy="292" r="1.8" fill="#2b7bba"/>
+<circle cx="342.7" cy="292" r="1.8" fill="#2b7bba"/>
+<circle cx="347.2" cy="292" r="1.8" fill="#2b7bba"/>
+<circle cx="351.7" cy="292" r="1.8" fill="#2b7bba"/>
+<rect x="335" y="286" width="20" height="12" rx="5" fill="none" stroke="#2b7bba" stroke-width="1.4"/>
+<text x="30" y="319" font-size="15" text-anchor="start" style="fill:#c23b4a">evenly spaced, with rare stations: only on an infinite line</text>
+<rect x="560" y="281" width="54" height="22" rx="4" fill="#c23b4a"/>
+<text x="624" y="297" font-size="15" text-anchor="start" style="fill:#222">2 m places</text>
+<text x="30" y="358" font-size="14" text-anchor="start" style="fill:#555">In all four rows one place in m has a bridge, up to a set of density zero; m is large.</text>
+<path d="M30 377 H970" stroke="#ddd" stroke-width="1"/>
+<text x="30" y="407" font-size="17" text-anchor="start" style="fill:#222" font-weight="bold">What the stations do</text>
+<path d="M138 495 L266 495" stroke="#2b7bba" stroke-width="2.2" fill="none"/>
+<path d="M298 495 L426 495" stroke="#2b7bba" stroke-width="2.2" fill="none"/>
+<path d="M106 495 L60 495" stroke="#2b7bba" stroke-width="2.2" fill="none" stroke-dasharray="4 4"/>
+<path d="M458 495 L540 495" stroke="#2b7bba" stroke-width="2.2" fill="none" stroke-dasharray="4 4"/>
+<path d="M122 495 L122 450" stroke="#2b7bba" stroke-width="2.2" fill="none" stroke-dasharray="4 4"/>
+<path d="M154 495 L154 557" stroke="#c23b4a" stroke-width="2.2" fill="none"/>
+<rect x="96" y="484" width="68" height="22" rx="10" fill="#eaf2f9" stroke="#2b7bba" stroke-width="1.8"/>
+<path d="M106 495 H154" stroke="#2b7bba" stroke-width="1.4"/>
+<circle cx="106" cy="495" r="3.6" fill="#2b7bba"/>
+<circle cx="122" cy="495" r="3.6" fill="#2b7bba"/>
+<circle cx="138" cy="495" r="3.6" fill="#2b7bba"/>
+<circle cx="154" cy="495" r="3.6" fill="#2b7bba"/>
+<path d="M128 557 H180" stroke="#aaa" stroke-width="1.5"/>
+<circle cx="154" cy="557" r="5.5" fill="#c23b4a"/>
+<path d="M282 495 L282 450" stroke="#2b7bba" stroke-width="2.2" fill="none" stroke-dasharray="4 4"/>
+<path d="M314 495 L314 557" stroke="#c23b4a" stroke-width="2.2" fill="none"/>
+<rect x="256" y="484" width="68" height="22" rx="10" fill="#eaf2f9" stroke="#2b7bba" stroke-width="1.8"/>
+<path d="M266 495 H314" stroke="#2b7bba" stroke-width="1.4"/>
+<circle cx="266" cy="495" r="3.6" fill="#2b7bba"/>
+<circle cx="282" cy="495" r="3.6" fill="#2b7bba"/>
+<circle cx="298" cy="495" r="3.6" fill="#2b7bba"/>
+<circle cx="314" cy="495" r="3.6" fill="#2b7bba"/>
+<path d="M288 557 H340" stroke="#aaa" stroke-width="1.5"/>
+<circle cx="314" cy="557" r="5.5" fill="#c23b4a"/>
+<path d="M442 495 L442 450" stroke="#2b7bba" stroke-width="2.2" fill="none" stroke-dasharray="4 4"/>
+<path d="M474 495 L474 557" stroke="#c23b4a" stroke-width="2.2" fill="none"/>
+<rect x="416" y="484" width="68" height="22" rx="10" fill="#eaf2f9" stroke="#2b7bba" stroke-width="1.8"/>
+<path d="M426 495 H474" stroke="#2b7bba" stroke-width="1.4"/>
+<circle cx="426" cy="495" r="3.6" fill="#2b7bba"/>
+<circle cx="442" cy="495" r="3.6" fill="#2b7bba"/>
+<circle cx="458" cy="495" r="3.6" fill="#2b7bba"/>
+<circle cx="474" cy="495" r="3.6" fill="#2b7bba"/>
+<path d="M448 557 H500" stroke="#aaa" stroke-width="1.5"/>
+<circle cx="474" cy="557" r="5.5" fill="#c23b4a"/>
+<text x="570" y="457" font-size="14" text-anchor="start" style="fill:#222">Each station (blue) has four neighboring places. Three have</text>
+<text x="570" y="480" font-size="14" text-anchor="start" style="fill:#222">bridges to other stations, one has a bridge to an evenly spaced</text>
+<text x="570" y="503" font-size="14" text-anchor="start" style="fill:#222">end (red). The stations form an endless branching tree:</text>
+<text x="570" y="526" font-size="14" text-anchor="start" style="fill:#222">whoever reaches a red place gets lost there, as in a trap.</text>
+<text x="570" y="549" font-size="14" text-anchor="start" style="fill:#222">On an infinite line there are enough stations for all red places,</text>
+<text x="570" y="572" font-size="14" text-anchor="start" style="fill:#222">although they are rare, as in Hilbert&#8217;s hotel.</text>
+</svg>
