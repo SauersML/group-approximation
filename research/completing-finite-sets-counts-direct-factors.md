@@ -31,6 +31,7 @@ distinct_from:
 | mapping class group (orientation-preserving classes) of a closed orientable surface of genus g ≥ 3; Out(F_n) for n ≥ 3 | 1 |
 | mapping class group (orientation-preserving classes) of a closed orientable surface of genus 1 or 2 | 2 |
 | BS(2, 3) | 1 |
+| Brin's groups 2V, 3V, …; all homeomorphisms of the Cantor set | 1 (`one-added-element-is-enough-in-brins-group-2v`) |
 | BS(1, 2), and BS(2, 2) | ∞ |
 | ℤ, ℤ², every group with ℤ² as a normal subgroup, the braid groups on at least 3 strands | ∞ |
 | Grigorchuk's group of intermediate growth | ∞ |
@@ -65,5 +66,5 @@ distinct_from:
 **Open.**
 
 1. Suppose that G has no nontrivial finite normal subgroup. Is k(G) = k(H) for every subgroup H of finite index? By `fibre-products-need-two-added-elements` this is true for subdirect products of groups from 𝓗 that meet every factor. That page also answers a second question asked here before: k(G) can be 2 for a torsion-free group G in which no subgroup of finite index is a product of two infinite groups.
-2. Is k(G) finite for Thompson's group V? There part 4 does not apply, since pieces of the Cantor set can cross each other in every way.
+2. Is k(G) finite for Thompson's group V? There part 4 does not apply, since pieces of the Cantor set can cross each other in every way. For Brin's groups nV with n ≥ 2 the answer is yes, and the number is 1: `one-added-element-is-enough-in-brins-group-2v`.
 3. Does a finite k(G) force the largest amenable normal subgroup of G to be finite? Yes, with one possible exception that is described in `wreath-products-with-free-groups-have-cheap-tiles` (by ga-trees). For linear groups the converse holds too: `tile-cost-gap-for-linear-groups` (by ga-trees). In general it does not: F_2 ≀ ℤ and Thompson's group T.

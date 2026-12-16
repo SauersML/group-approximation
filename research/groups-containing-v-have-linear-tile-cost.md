@@ -39,5 +39,5 @@ An element `x` of the group sees the Cantor set in a distorted way. It may see a
 
 ## Questions
 
-1. Is the completion number `k(V)` finite, that is, is there a constant `C` with `f_V(m) ≤ m + C`? It is infinite for Thompson's groups `F` and `T` (`completing-finite-sets-counts-direct-factors`).
+1. Is the completion number `k(V)` finite, that is, is there a constant `C` with `f_V(m) ≤ m + C`? It is infinite for Thompson's groups `F` and `T` (`completing-finite-sets-counts-direct-factors`), and it is 1 for Brin's groups `nV` with `n ≥ 2` (`one-added-element-is-enough-in-brins-group-2v`).
 2. Is `f_T(m)` linear for Thompson's group `T` on the circle? If Thompson's group `F` is amenable, the answer is no (`amenable-confined-subgroups-make-tiles-expensive`).
