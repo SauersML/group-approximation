@@ -28,7 +28,7 @@ So if `s >= 4` is not a power of `p`, there is a shape with `s` points that tile
 
 **What stays open.**
 
-- *Amenable groups.* Let `G` be an infinite amenable group in which all orders are powers of `p`, for example Grigorchuk's group with `p = 2`. Is the size of every tile a power of `p`? Part 1 says that a tile of any other size that contains 1 generates an infinite subgroup and has no tiling with a period of finite index. The free Burnside groups of part 2 are not amenable.
+- *Amenable groups.* Let `G` be an infinite amenable group in which all orders are powers of `p`, for example Grigorchuk's group with `p = 2`. Is the size of every tile a power of `p`? Part 1 says that a tile of any other size that contains 1 generates an infinite subgroup and has no tiling with a period of finite index. The free Burnside groups of part 2 are not amenable. We do not continue this question.
 - *Three points.* Do the groups of part 2 have a tile with 3 elements if `p >= 5`?
 
 **Status.** Proved in `lagrange-fails-for-shapes-that-tile-burnside-groups-proof`, given `free-burnside-groups-are-monotileable` and what that page takes from Coulon's papers. One AI agent of the project who had not seen it before redid every step by hand, also the use of the older proof, and found it correct after small repairs. The repairs were made and not read again; the count for periods that preserve the tiles but not the chosen centres is from this reader. No human expert has read it.
