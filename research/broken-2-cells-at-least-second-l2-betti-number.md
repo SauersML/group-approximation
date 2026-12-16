@@ -35,6 +35,7 @@ of free groups of ranks `m, n >= 1` the tree defect is `(m-1)(n-1)`: of the `mn`
 **What it means.**
 - `F_2 x F_2` is residually finite, so sofic, and still one of its four squares must be broken. So a small defect is a reason to be sofic, not the only one.
 - Let `G` be infinite with property (T) and a finite 2-dimensional `K(G,1)`. Then `b_2^(2)(G) = 1 + b_2(G)`, so at least one 2-cell per vertex is broken.
+- The gap between the cost of `G` and `1 + b_1^(2)(G) - b_0^(2)(G)` can be added on the right side of Theorem 1: see `few-broken-2-cells-make-a-group-cheap`.
 - The number depends on the presentation: if the squares of the four commutators are added as relators for `F_2 x F_2`, it is 2. For presentations with aspherical presentation complex we know no
   example where the bound is not sharp. See `tree-defect-equals-second-l2-betti-in-dimension-two`.
 

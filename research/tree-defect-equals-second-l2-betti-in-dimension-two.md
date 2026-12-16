@@ -16,6 +16,8 @@ distinct_from:
   torsion-free one-relator groups.
 - It would fit what is known on the other side. The non-sofic group with a finite aspherical 2-complex of Sandhu and Thom (arXiv:2610.24836v1) has far more relators than generators, so positive Euler characteristic and
   `b_2^(2) > 0`.
+- A positive answer would also answer Gaboriau's question on cost for these groups: every infinite group with a finite aspherical 2-complex would have cost `1 + b_1^(2)` (`few-broken-2-cells-make-a-group-cheap`). So this question is at least as
+  hard, and a group with a finite aspherical 2-complex and larger cost would answer it negatively. For random groups with few relators the cost is `1 + b_1^(2)` (Donoso-Echenique and Silva, arXiv:2610.29502v1, Theorem A), which fits.
 - A negative answer would be a group of dimension two that hides from L2-homology something that every tree picture must break.
 
 **Evidence.** `td >= b_2^(2)` always. Equality holds
