@@ -8,6 +8,7 @@ distinct_from:
 artifacts:
   - experiments/climbing-number-2026-12-16/staircase.py
   - experiments/climbing-number-2026-12-16/sl2_crossing_lp.py
+  - experiments/climbing-number-2026-12-16/small_sets.py
   - experiments/climbing-number-2026-12-16/ref_sl2_gluing.py
   - experiments/climbing-number-2026-12-16/ref_sl2_design.py
 ---
@@ -56,9 +57,16 @@ In particular `falls(h) <= 23 rises(h) + C eps` in every `eps`-action of `SL_2(Z
 2. For which `(G, P)` is `kappa` rational, and is there an algorithm that computes it for free products of finite groups?
 3. The value for `SL_3(Z)` with the moves `e_ij(1)`.
 
-**What was known.** For one finite graph this is a problem of graph theory under another name. If ties are not allowed, the least number of rises is the smallest *feedback arc set* of the non-backtracking digraph (oriented line graph). E. Galby, R. Sharma and B. van der Steenhoven, https://arxiv.org/abs/2611.06250, Lemma 14, prove that it has at least `(d/2 - 1)n + 1` arcs for a connected simple graph with `n` vertices and `d` streets at each: if one deletes the street before each deleted turn, a graph without cycles remains. For `d = 3` and `d = 4` this gives the lower bound in Theorem 2 for exact actions whose graph is simple, when there are no ties. New here, as far as we found: ties, the larger bound for `d >= 5`, the examples that show that the constants are exact, and the number for groups. For semigroups of positive elements and invariant random orders see Y. Glasner, Y. F. Lin and T. Meyerovitch, https://arxiv.org/abs/2205.09205, and A. Alpeev, https://arxiv.org/abs/2206.14177; they ask whether an order extends, not how often it must fail.
+**What was known.** For one finite graph this is a problem of graph theory and of computer networks. If ties are not allowed, the least number of rises is the smallest set of turns that one must forbid so that no closed walk without U-turns remains. Networks do this to avoid deadlock (C. Glass and L. Ni, *The turn model for adaptive routing*, 1992).
 
-**Searched on 2026-12-16:** this graph; the web for feedback arc sets of non-backtracking line digraphs and of Schreier and Cayley digraphs, for monotone functions along generators, ascents and descents, sofic approximations and invariant random orders, and for the number under the names maximal cycle ratio, ergodic optimization and stable commutator length. We found no earlier statement about groups. We read excerpts, and Appendix B of the first paper in full.
+* L. Levitin, M. Karpovsky, M. Mustafa and L. Zakrevski, *A new algorithm for finding minimal cycle-breaking sets of turns in a graph*, J. Graph Algorithms Appl. 10 (2006), https://jgaa.info/index.php/jgaa/article/download/paper134/2843, forbid a turn always in both directions. Their Theorem 1 says that at least `M - N + 1` turns are needed in a connected graph with `N` vertices and `M` edges: if one deletes one street of each forbidden turn, a graph without cycles remains. Their Theorem 2 adds a constant that depends on the least degree, and by their Corollary 6 the bound is exact for some graphs with three streets at each crossing. There `1/6` of all turns must be forbidden, up to `2/(3N)`.
+* E. Galby, R. Sharma and B. van der Steenhoven, https://arxiv.org/abs/2611.06250, Lemma 14, have the bound `M - N + 1` for turns with a direction, as a bound for *feedback arc sets* of the non-backtracking digraph (oriented line graph) of a simple regular graph.
+
+For `d = 3` and `d = 4` this gives the lower bound in Theorem 2 for exact actions whose graph is simple, when there are no ties. New here, as far as we found: ties, the larger bound for `d >= 5` and turns with a direction, the examples that show that the constants are exact, and the number for groups. In the language of networks Theorem 2 says: more than `k/(8k+4)` of all one-way turns must be forbidden, and this fraction, `1/12` for `d = 3`, cannot be improved. (A real network also needs that each vertex can still reach each other vertex. We did not ask for this.)
+
+For semigroups of positive elements and invariant random orders see Y. Glasner, Y. F. Lin and T. Meyerovitch, https://arxiv.org/abs/2205.09205, and A. Alpeev, https://arxiv.org/abs/2206.14177; they ask whether an order extends, not how often it must fail.
+
+**Searched on 2026-12-16:** this graph; the web for feedback arc sets of non-backtracking line digraphs and of Schreier and Cayley digraphs, for monotone functions along generators, ascents and descents, sofic approximations and invariant random orders, and for the number under the names maximal cycle ratio, ergodic optimization and stable commutator length. We found no earlier statement about groups. A later search on forbidden turns in networks found the paper of 2006. We read its Sections 2, 3 and 7 in part, Appendix B of arXiv:2611.06250 in full, and otherwise excerpts.
 
 **Credit inside the project.** The upper bound `1/23` in Theorem 3 and item 5 of Theorem 1 were found by the AI referee of the first version, which had only `1/23 <= kappa(SL_2(Z), {u,l}) <= 1/11`. The author checked both by hand. No third reader has checked them.
 
