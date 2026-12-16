@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="734" viewBox="0 0 760 734" role="img" aria-labelledby="t d" font-family="sans-serif">
+  <title id="t">An agent looks for its own place in a group</title>
+  <desc id="d">A city at night. A small agent with a lantern always carries its own text and a map; the question is where it stands. Panel 1: the six corners of the group S3 with the landmark r, a turn by a third. The streets for r form two separate triangles. At the corners 1, r and r² the agent is sure. At s, sr and sr² it stands three times in exactly the same way, with a question mark. Panel 2: a second landmark s adds three streets which join the triangles, 1 with s, r with sr², r² with sr. The agent says: I am at sr. Panel 3: another city, where a corner is a permutation x of the integers, drawn as arrows on the number line. The lantern lights the stretch from −4 to 7. Below is a look-alike: x takes 11 to 14 and 12 to 15, the look-alike takes 11 to 15 and 12 to 14, all other arrows are the same. The guesses of the agent are wrong, wrong, right, right, right, right and so on. The box marked sure is never ticked.</desc>
+  <defs>
+    <g id="agent" stroke-width="2" stroke-linecap="round">
+      <path d="M0,-20V-30M-10,20V26H-15M10,20V26H15" fill="none" stroke="#f4f1e4"/>
+      <circle cx="0" cy="-33" r="3.5" fill="#f59a3e" stroke="#11142a"/>
+      <g stroke="#11142a"><rect x="-24" y="-20" width="48" height="40" rx="9" fill="#ffd76a"/>
+      <circle cx="-9" cy="-5" r="6.5" fill="#fff"/><circle cx="9" cy="-5" r="6.5" fill="#fff"/></g>
+    </g>
+    <g id="lantern"><circle r="13" fill="#ffd76a" opacity=".35"/><path d="M-3.5,-5Q0,-12 3.5,-5" fill="none" stroke="#f4f1e4" stroke-width="1.5"/>
+      <rect x="-4.5" y="-5" width="9" height="11" rx="2" fill="#fff3b8" stroke="#11142a" stroke-width="1.2"/></g>
+    <g id="sheet"><rect x="-7" y="-9" width="14" height="18" fill="#fff" stroke="#11142a"/><path d="M-4.5,-5H4.5M-4.5,-1.5H4.5M-4.5,2H4.5M-4.5,5.5H1" stroke="#11142a" stroke-width="1"/></g>
+    <g id="small"><use xlink:href="#sheet" x="-20" y="3"/><use xlink:href="#lantern" x="21" y="4"/><use xlink:href="#agent" transform="scale(.55)"/></g>
+    <g id="lost"><use xlink:href="#small"/><g transform="scale(.55)" fill="#11142a"><circle cx="-7" cy="-7" r="2.8"/><circle cx="11" cy="-7" r="2.8"/>
+      <circle cx="0" cy="10" r="3" fill="#fff" stroke="#11142a" stroke-width="2"/></g><text x="17" y="-10" font-size="15" font-weight="bold" fill="#f4f1e4">?</text></g>
+    <g id="found"><use xlink:href="#small"/><g transform="scale(.55)" fill="#11142a"><circle cx="-9" cy="-5" r="2.8"/><circle cx="9" cy="-5" r="2.8"/>
+      <path d="M-8,8Q0,16 8,8" fill="none" stroke="#11142a" stroke-width="2" stroke-linecap="round"/></g></g>
+    <g id="town"><g fill="#343d6e"><path d="M14,22V8L25,0L36,8V22Z"/><path d="M44,22V8L55,0L66,8V22Z"/><path d="M74,22V8L85,0L96,8V22Z"/><path d="M104,22V8L115,0L126,8V22Z"/><path d="M134,22V8L145,0L156,8V22Z"/><path d="M164,22V8L175,0L186,8V22Z"/><path d="M194,22V8L205,0L216,8V22Z"/><path d="M224,22V8L235,0L246,8V22Z"/><path d="M254,22V8L265,0L276,8V22Z"/><path d="M284,22V8L295,0L306,8V22Z"/><path d="M314,22V8L325,0L336,8V22Z"/></g><g fill="#ffd76a" opacity=".55"><rect x="22" y="10" width="6" height="6"/><rect x="52" y="10" width="6" height="6"/><rect x="82" y="10" width="6" height="6"/><rect x="112" y="10" width="6" height="6"/><rect x="142" y="10" width="6" height="6"/><rect x="172" y="10" width="6" height="6"/><rect x="202" y="10" width="6" height="6"/><rect x="232" y="10" width="6" height="6"/><rect x="262" y="10" width="6" height="6"/><rect x="292" y="10" width="6" height="6"/><rect x="322" y="10" width="6" height="6"/></g></g>
+  </defs>
+  <rect width="760" height="734" fill="#fff"/>
+  <g transform="translate(16,16)">
+  <rect width="356" height="264" rx="10" fill="#232a4d"/>
+  <g fill="#b3bbe2"><circle cx="20" cy="48" r="1.2"/><circle cx="178" cy="44" r="1.2"/><circle cx="330" cy="60" r="1.2"/><circle cx="176" cy="128" r="1.2"/><circle cx="338" cy="112" r="1.2"/></g>
+  <use xlink:href="#town" y="212"/>
+  <text x="14" y="25" font-size="14" fill="#f4f1e4" font-weight="bold">1. One landmark: there are mirrors</text>
+  <path d="M101.0,101.0L132.0,147.5" stroke="#f59a3e" stroke-width="3"/><path d="M137.0,155.0L127.9,150.3L136.2,144.8Z" fill="#f59a3e"/>
+  <path d="M129.0,170.0L62.0,170.0" stroke="#f59a3e" stroke-width="3"/><path d="M53.0,170.0L62.0,165.0L62.0,175.0Z" fill="#f59a3e"/>
+  <path d="M45.0,155.0L76.0,108.5" stroke="#f59a3e" stroke-width="3"/><path d="M81.0,101.0L80.2,111.2L71.9,105.7Z" fill="#f59a3e"/>
+  <path d="M281.6,111.0L299.4,137.6" stroke="#f59a3e" stroke-width="3"/><path d="M304.4,145.0L295.2,140.3L303.5,134.8Z" fill="#f59a3e"/>
+  <path d="M291.0,170.0L248.0,170.0" stroke="#f59a3e" stroke-width="3"/><path d="M239.0,170.0L248.0,165.0L248.0,175.0Z" fill="#f59a3e"/>
+  <path d="M225.6,145.0L243.4,118.4" stroke="#f59a3e" stroke-width="3"/><path d="M248.4,111.0L247.5,121.2L239.2,115.7Z" fill="#f59a3e"/>
+  <circle cx="91" cy="86" r="15" fill="#f4f1e4" stroke="#11142a" stroke-width="1.5"/><text x="91" y="90.5" font-size="12.5" font-weight="bold" fill="#11142a" text-anchor="middle">1</text>
+  <circle cx="147" cy="170" r="15" fill="#f4f1e4" stroke="#11142a" stroke-width="1.5"/><text x="147" y="174.5" font-size="12.5" font-weight="bold" fill="#11142a" text-anchor="middle">r</text>
+  <circle cx="35" cy="170" r="15" fill="#f4f1e4" stroke="#11142a" stroke-width="1.5"/><text x="35" y="174.5" font-size="12.5" font-weight="bold" fill="#11142a" text-anchor="middle">r²</text>
+  <path d="M147,155V130" stroke="#f4f1e4" stroke-width="2"/><path d="M147,130L164,136L147,142Z" fill="#f59a3e" stroke="#11142a"/>
+  <use xlink:href="#lost" x="265" y="86"/>
+  <text x="265" y="115" font-size="12" fill="#b3bbe2" text-anchor="middle" font-style="italic">s</text>
+  <use xlink:href="#lost" x="321" y="170"/>
+  <text x="321" y="199" font-size="12" fill="#b3bbe2" text-anchor="middle" font-style="italic">sr</text>
+  <use xlink:href="#lost" x="209" y="170"/>
+  <text x="209" y="199" font-size="12" fill="#b3bbe2" text-anchor="middle" font-style="italic">sr²</text>
+  <text x="14" y="240" font-size="12" fill="#f4f1e4">Sure at 1, r and r². The other three corners</text>
+  <text x="14" y="256" font-size="12" fill="#f4f1e4">give the same answers, whatever it asks.</text>
+  </g>
+  <g transform="translate(388,16)">
+  <rect width="356" height="264" rx="10" fill="#232a4d"/>
+  <g fill="#b3bbe2"><circle cx="20" cy="48" r="1.2"/><circle cx="178" cy="50" r="1.2"/><circle cx="336" cy="46" r="1.2"/><circle cx="176" cy="128" r="1.2"/></g>
+  <use xlink:href="#town" y="212"/>
+  <text x="14" y="25" font-size="14" fill="#f4f1e4" font-weight="bold">2. Two landmarks: sure</text>
+  <path d="M101.0,101.0L132.0,147.5" stroke="#f59a3e" stroke-width="3"/><path d="M137.0,155.0L127.9,150.3L136.2,144.8Z" fill="#f59a3e"/>
+  <path d="M129.0,170.0L62.0,170.0" stroke="#f59a3e" stroke-width="3"/><path d="M53.0,170.0L62.0,165.0L62.0,175.0Z" fill="#f59a3e"/>
+  <path d="M45.0,155.0L76.0,108.5" stroke="#f59a3e" stroke-width="3"/><path d="M81.0,101.0L80.2,111.2L71.9,105.7Z" fill="#f59a3e"/>
+  <path d="M275.0,101.0L299.4,137.6" stroke="#f59a3e" stroke-width="3"/><path d="M304.4,145.0L295.2,140.3L303.5,134.8Z" fill="#f59a3e"/>
+  <path d="M291.0,170.0L236.0,170.0" stroke="#f59a3e" stroke-width="3"/><path d="M227.0,170.0L236.0,165.0L236.0,175.0Z" fill="#f59a3e"/>
+  <path d="M219.0,155.0L250.0,108.5" stroke="#f59a3e" stroke-width="3"/><path d="M255.0,101.0L254.2,111.2L245.9,105.7Z" fill="#f59a3e"/>
+  <path d="M109.0,86.0L247.0,86.0" stroke="#8fc1ff" stroke-width="3" stroke-dasharray="6 4"/>
+  <path d="M165.0,170.0L191.0,170.0" stroke="#8fc1ff" stroke-width="3" stroke-dasharray="6 4"/>
+  <path d="M46,183Q178,224 304,186" fill="none" stroke="#8fc1ff" stroke-width="3" stroke-dasharray="6 4"/>
+  <circle cx="91" cy="86" r="15" fill="#f4f1e4" stroke="#11142a" stroke-width="1.5"/><text x="91" y="90.5" font-size="12.5" font-weight="bold" fill="#11142a" text-anchor="middle">1</text>
+  <circle cx="147" cy="170" r="15" fill="#f4f1e4" stroke="#11142a" stroke-width="1.5"/><text x="147" y="174.5" font-size="12.5" font-weight="bold" fill="#11142a" text-anchor="middle">r</text>
+  <circle cx="35" cy="170" r="15" fill="#f4f1e4" stroke="#11142a" stroke-width="1.5"/><text x="35" y="174.5" font-size="12.5" font-weight="bold" fill="#11142a" text-anchor="middle">r²</text>
+  <circle cx="265" cy="86" r="15" fill="#f4f1e4" stroke="#11142a" stroke-width="1.5"/><text x="265" y="90.5" font-size="12.5" font-weight="bold" fill="#11142a" text-anchor="middle">s</text>
+  <circle cx="209" cy="170" r="15" fill="#f4f1e4" stroke="#11142a" stroke-width="1.5"/><text x="209" y="174.5" font-size="12.5" font-weight="bold" fill="#11142a" text-anchor="middle">sr²</text>
+  <path d="M147,155V130" stroke="#f4f1e4" stroke-width="2"/><path d="M147,130L164,136L147,142Z" fill="#f59a3e" stroke="#11142a"/>
+  <path d="M265,71V46" stroke="#f4f1e4" stroke-width="2"/><path d="M265,46L282,52L265,58Z" fill="#8fc1ff" stroke="#11142a"/>
+  <use xlink:href="#found" x="321" y="170"/>
+  <text x="321" y="199" font-size="12.5" fill="#f4f1e4" text-anchor="middle" font-weight="bold">sr</text>
+  <path d="M309,94H345a6,6 0 0 1 6,6V122a6,6 0 0 1 -6,6H331L324,143L321,128H309a6,6 0 0 1 -6,-6V100a6,6 0 0 1 6,-6Z" fill="#fff" stroke="#11142a" stroke-width="1.5"/><g fill="#11142a" font-size="11" text-anchor="middle"><text x="327" y="108">I am</text><text x="327" y="121">at sr.</text></g>
+  <text x="14" y="240" font-size="12" fill="#f4f1e4">The second landmark adds three streets.</text>
+  <text x="14" y="256" font-size="12" fill="#f4f1e4">Now every corner has its own name.</text>
+  </g>
+  <g transform="translate(16,296)">
+  <rect width="728" height="422" rx="10" fill="#232a4d"/>
+  <g fill="#b3bbe2"><circle cx="300" cy="30" r="1.2"/><circle cx="420" cy="22" r="1.2"/><circle cx="560" cy="34" r="1.2"/><circle cx="650" cy="24" r="1.2"/><circle cx="704" cy="66" r="1.2"/><circle cx="610" cy="74" r="1.2"/><circle cx="40" cy="92" r="1.2"/></g>
+  <text x="14" y="25" font-size="14" fill="#f4f1e4" font-weight="bold">3. Right in the end, never sure</text>
+  <text x="14" y="44" font-size="12" fill="#f4f1e4">Another city. Here every corner is a whole pattern of arrows on the number line.</text>
+  <path d="M391.5,116L253.5,140H529.5Z" fill="#ffd76a" opacity=".28"/><rect x="253.5" y="140" width="276" height="190" fill="#ffd76a" opacity=".28"/>
+  <path d="M94.8,194H715.8" stroke="#b3bbe2" stroke-width="1.5"/>
+  <g fill="#f4f1e4"><circle cx="104" cy="194" r="2"/><circle cx="127" cy="194" r="2"/><circle cx="150" cy="194" r="2"/><circle cx="173" cy="194" r="2"/><circle cx="196" cy="194" r="2"/><circle cx="219" cy="194" r="2"/><circle cx="242" cy="194" r="2"/><circle cx="265" cy="194" r="2"/><circle cx="288" cy="194" r="2"/><circle cx="311" cy="194" r="2"/><circle cx="334" cy="194" r="2"/><circle cx="357" cy="194" r="2"/><circle cx="380" cy="194" r="2"/><circle cx="403" cy="194" r="2"/><circle cx="426" cy="194" r="2"/><circle cx="449" cy="194" r="2"/><circle cx="472" cy="194" r="2"/><circle cx="495" cy="194" r="2"/><circle cx="518" cy="194" r="2"/><circle cx="541" cy="194" r="2"/><circle cx="564" cy="194" r="2"/><circle cx="587" cy="194" r="2"/><circle cx="610" cy="194" r="2"/><circle cx="633" cy="194" r="2"/><circle cx="656" cy="194" r="2"/><circle cx="679" cy="194" r="2"/><circle cx="702" cy="194" r="2"/></g>
+  <path d="M130,194A31.5,20 0 0 1 193,190" fill="none" stroke="#f4f1e4" stroke-width="1.6"/><path d="M193,193L189,185H197Z" fill="#f4f1e4"/>
+  <path d="M193,194A20,15 0 0 1 153,198" fill="none" stroke="#f4f1e4" stroke-width="1.6"/><path d="M153,195L149,203H157Z" fill="#f4f1e4"/>
+  <path d="M147,194A8.5,10 0 0 1 130,198" fill="none" stroke="#f4f1e4" stroke-width="1.6"/><path d="M130,195L126,203H134Z" fill="#f4f1e4"/>
+  <path d="M291,194A43,25 0 0 1 377,190" fill="none" stroke="#f4f1e4" stroke-width="1.6"/><path d="M377,193L373,185H381Z" fill="#f4f1e4"/>
+  <path d="M383,194A20,15 0 0 1 423,190" fill="none" stroke="#f4f1e4" stroke-width="1.6"/><path d="M423,193L419,185H427Z" fill="#f4f1e4"/>
+  <path d="M423,194A66,35 0 0 1 291,198" fill="none" stroke="#f4f1e4" stroke-width="1.6"/><path d="M291,195L287,203H295Z" fill="#f4f1e4"/>
+  <path d="M360,194A20,15 0 0 1 400,190" fill="none" stroke="#f4f1e4" stroke-width="1.6"/><path d="M400,193L396,185H404Z" fill="#f4f1e4"/>
+  <path d="M400,194A43,25 0 0 1 314,198" fill="none" stroke="#f4f1e4" stroke-width="1.6"/><path d="M314,195L310,203H318Z" fill="#f4f1e4"/>
+  <path d="M314,194A20,15 0 0 1 354,190" fill="none" stroke="#f4f1e4" stroke-width="1.6"/><path d="M354,193L350,185H358Z" fill="#f4f1e4"/>
+  <path d="M475,194A20,15 0 0 1 515,190" fill="none" stroke="#f4f1e4" stroke-width="1.6"/><path d="M515,193L511,185H519Z" fill="#f4f1e4"/>
+  <path d="M515,194A8.5,10 0 0 1 498,198" fill="none" stroke="#f4f1e4" stroke-width="1.6"/><path d="M498,195L494,203H502Z" fill="#f4f1e4"/>
+  <path d="M492,194A8.5,10 0 0 1 475,198" fill="none" stroke="#f4f1e4" stroke-width="1.6"/><path d="M475,195L471,203H479Z" fill="#f4f1e4"/>
+  <path d="M613,194A31.5,20 0 0 1 676,190" fill="none" stroke="#f59a3e" stroke-width="3"/><path d="M676,193L672,185H680Z" fill="#f59a3e"/>
+  <path d="M636,194A31.5,20 0 0 1 699,190" fill="none" stroke="#f59a3e" stroke-width="3"/><path d="M699,193L695,185H703Z" fill="#f59a3e"/>
+  <path d="M676,194A31.5,20 0 0 1 613,198" fill="none" stroke="#f4f1e4" stroke-width="1.6"/><path d="M613,195L609,203H617Z" fill="#f4f1e4"/>
+  <path d="M699,194A31.5,20 0 0 1 636,198" fill="none" stroke="#f4f1e4" stroke-width="1.6"/><path d="M636,195L632,203H640Z" fill="#f4f1e4"/>
+  <path d="M94.8,286H715.8" stroke="#b3bbe2" stroke-width="1.5"/>
+  <g fill="#f4f1e4"><circle cx="104" cy="286" r="2"/><circle cx="127" cy="286" r="2"/><circle cx="150" cy="286" r="2"/><circle cx="173" cy="286" r="2"/><circle cx="196" cy="286" r="2"/><circle cx="219" cy="286" r="2"/><circle cx="242" cy="286" r="2"/><circle cx="265" cy="286" r="2"/><circle cx="288" cy="286" r="2"/><circle cx="311" cy="286" r="2"/><circle cx="334" cy="286" r="2"/><circle cx="357" cy="286" r="2"/><circle cx="380" cy="286" r="2"/><circle cx="403" cy="286" r="2"/><circle cx="426" cy="286" r="2"/><circle cx="449" cy="286" r="2"/><circle cx="472" cy="286" r="2"/><circle cx="495" cy="286" r="2"/><circle cx="518" cy="286" r="2"/><circle cx="541" cy="286" r="2"/><circle cx="564" cy="286" r="2"/><circle cx="587" cy="286" r="2"/><circle cx="610" cy="286" r="2"/><circle cx="633" cy="286" r="2"/><circle cx="656" cy="286" r="2"/><circle cx="679" cy="286" r="2"/><circle cx="702" cy="286" r="2"/></g>
+  <path d="M130,286A31.5,20 0 0 1 193,282" fill="none" stroke="#f4f1e4" stroke-width="1.6"/><path d="M193,285L189,277H197Z" fill="#f4f1e4"/>
+  <path d="M193,286A20,15 0 0 1 153,290" fill="none" stroke="#f4f1e4" stroke-width="1.6"/><path d="M153,287L149,295H157Z" fill="#f4f1e4"/>
+  <path d="M147,286A8.5,10 0 0 1 130,290" fill="none" stroke="#f4f1e4" stroke-width="1.6"/><path d="M130,287L126,295H134Z" fill="#f4f1e4"/>
+  <path d="M291,286A43,25 0 0 1 377,282" fill="none" stroke="#f4f1e4" stroke-width="1.6"/><path d="M377,285L373,277H381Z" fill="#f4f1e4"/>
+  <path d="M383,286A20,15 0 0 1 423,282" fill="none" stroke="#f4f1e4" stroke-width="1.6"/><path d="M423,285L419,277H427Z" fill="#f4f1e4"/>
+  <path d="M423,286A66,35 0 0 1 291,290" fill="none" stroke="#f4f1e4" stroke-width="1.6"/><path d="M291,287L287,295H295Z" fill="#f4f1e4"/>
+  <path d="M360,286A20,15 0 0 1 400,282" fill="none" stroke="#f4f1e4" stroke-width="1.6"/><path d="M400,285L396,277H404Z" fill="#f4f1e4"/>
+  <path d="M400,286A43,25 0 0 1 314,290" fill="none" stroke="#f4f1e4" stroke-width="1.6"/><path d="M314,287L310,295H318Z" fill="#f4f1e4"/>
+  <path d="M314,286A20,15 0 0 1 354,282" fill="none" stroke="#f4f1e4" stroke-width="1.6"/><path d="M354,285L350,277H358Z" fill="#f4f1e4"/>
+  <path d="M475,286A20,15 0 0 1 515,282" fill="none" stroke="#f4f1e4" stroke-width="1.6"/><path d="M515,285L511,277H519Z" fill="#f4f1e4"/>
+  <path d="M515,286A8.5,10 0 0 1 498,290" fill="none" stroke="#f4f1e4" stroke-width="1.6"/><path d="M498,287L494,295H502Z" fill="#f4f1e4"/>
+  <path d="M492,286A8.5,10 0 0 1 475,290" fill="none" stroke="#f4f1e4" stroke-width="1.6"/><path d="M475,287L471,295H479Z" fill="#f4f1e4"/>
+  <path d="M613,286A43,25 0 0 1 699,282" fill="none" stroke="#f59a3e" stroke-width="3"/><path d="M699,285L695,277H703Z" fill="#f59a3e"/>
+  <path d="M636,286A20,15 0 0 1 676,282" fill="none" stroke="#f59a3e" stroke-width="3"/><path d="M676,285L672,277H680Z" fill="#f59a3e"/>
+  <path d="M676,286A31.5,20 0 0 1 613,290" fill="none" stroke="#f4f1e4" stroke-width="1.6"/><path d="M613,287L609,295H617Z" fill="#f4f1e4"/>
+  <path d="M699,286A31.5,20 0 0 1 636,290" fill="none" stroke="#f4f1e4" stroke-width="1.6"/><path d="M636,287L632,295H640Z" fill="#f4f1e4"/>
+  <text x="127" y="244" font-size="10.5" fill="#b3bbe2" text-anchor="middle">−10</text>
+  <text x="242" y="244" font-size="10.5" fill="#b3bbe2" text-anchor="middle">−5</text>
+  <text x="357" y="244" font-size="10.5" fill="#b3bbe2" text-anchor="middle">0</text>
+  <text x="472" y="244" font-size="10.5" fill="#b3bbe2" text-anchor="middle">5</text>
+  <text x="587" y="244" font-size="10.5" fill="#b3bbe2" text-anchor="middle">10</text>
+  <text x="702" y="244" font-size="10.5" fill="#b3bbe2" text-anchor="middle">15</text>
+  <text x="14" y="192" font-size="16" fill="#f4f1e4" font-weight="bold" font-style="italic">x</text>
+  <text x="14" y="207" font-size="11" fill="#b3bbe2">where it is</text>
+  <text x="14" y="284" font-size="12" fill="#f4f1e4" font-weight="bold">look-alike</text>
+  <text x="14" y="299" font-size="11" fill="#b3bbe2">not x</text>
+  <text x="656" y="326" font-size="12" fill="#f59a3e" text-anchor="middle">two ends exchanged</text>
+  <g transform="translate(0,5)">
+  <g transform="translate(364.5,86) scale(1.0)"><use xlink:href="#agent"/><circle cx="-6" cy="-3" r="2.8" fill="#11142a"/><circle cx="12" cy="-3" r="2.8" fill="#11142a"/><g stroke="#11142a" stroke-width="2" stroke-linecap="round"><circle cx="0" cy="10" r="3" fill="#fff"/></g></g>
+  <path d="M388.5,90Q394.5,92 391.5,94" fill="none" stroke="#f4f1e4" stroke-width="2" stroke-linecap="round"/><use xlink:href="#lantern" x="391.5" y="104"/>
+  <path d="M340.5,90Q332.5,92 328.5,88" fill="none" stroke="#f4f1e4" stroke-width="2" stroke-linecap="round"/>
+  <use xlink:href="#sheet" transform="translate(314.5,84) rotate(-6) scale(1.5)"/>
+  <g transform="translate(272.5,86)" stroke="#11142a" stroke-width="1.2"><path d="M-16,-13L-5,-17L6,-13L17,-17V13L6,17L-5,13L-16,17Z" fill="#d3e4f5"/><path d="M-5,-17V13M6,-13V17" fill="none"/><path d="M-12,6L-4,-4L7,3L13,-8" fill="none" stroke="#f59a3e" stroke-width="2"/></g>
+  <text x="246.5" y="82" font-size="12" fill="#f4f1e4" text-anchor="end">its map and its own text:</text>
+  <text x="246.5" y="98" font-size="12" fill="#f4f1e4" text-anchor="end">readable everywhere</text>
+  <path d="M432.5,62H624.5a7,7 0 0 1 7,7V88a7,7 0 0 1 -7,7H432.5a7,7 0 0 1 -7,-7V82L395.5,78L425.5,74V69a7,7 0 0 1 7,-7Z" fill="#fff" stroke="#11142a" stroke-width="1.5"/><text x="528.5" y="83" font-size="12" fill="#11142a" text-anchor="middle">Looks like x to me. So far.</text>
+  </g>
+  <text x="14" y="361" font-size="12" fill="#f4f1e4">its guesses</text>
+  <rect x="104" y="344" width="54" height="26" rx="5" fill="none" stroke="#f4f1e4" stroke-width="1.5"/><text x="131" y="361.5" font-size="12.5" fill="#f4f1e4" text-anchor="middle">wrong</text>
+  <rect x="166" y="344" width="54" height="26" rx="5" fill="none" stroke="#f4f1e4" stroke-width="1.5"/><text x="193" y="361.5" font-size="12.5" fill="#f4f1e4" text-anchor="middle">wrong</text>
+  <rect x="228" y="344" width="54" height="26" rx="5" fill="#f4f1e4" stroke="#f4f1e4" stroke-width="1.5"/><text x="255" y="361.5" font-size="12.5" fill="#11142a" text-anchor="middle">right</text>
+  <rect x="290" y="344" width="54" height="26" rx="5" fill="#f4f1e4" stroke="#f4f1e4" stroke-width="1.5"/><text x="317" y="361.5" font-size="12.5" fill="#11142a" text-anchor="middle">right</text>
+  <rect x="352" y="344" width="54" height="26" rx="5" fill="#f4f1e4" stroke="#f4f1e4" stroke-width="1.5"/><text x="379" y="361.5" font-size="12.5" fill="#11142a" text-anchor="middle">right</text>
+  <rect x="414" y="344" width="54" height="26" rx="5" fill="#f4f1e4" stroke="#f4f1e4" stroke-width="1.5"/><text x="441" y="361.5" font-size="12.5" fill="#11142a" text-anchor="middle">right</text>
+  <text x="490" y="361" font-size="16" fill="#f4f1e4" text-anchor="middle">…</text>
+  <rect x="534" y="347" width="20" height="20" fill="none" stroke="#f59a3e" stroke-width="2.5"/>
+  <text x="563" y="362" font-size="14" fill="#f59a3e" font-weight="bold">sure</text>
+  <text x="611" y="361" font-size="11.5" fill="#b3bbe2">(never ticked)</text>
+  <text x="14" y="394" font-size="12" fill="#f4f1e4">However many questions it has asked, a look-alike is left: the exchange lies outside the light.</text>
+  <text x="14" y="411" font-size="12" fill="#f4f1e4">From some time on every guess is right. But the agent never knows that this time has come.</text>
+  </g>
+</svg>
