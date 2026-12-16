@@ -47,7 +47,10 @@ We say that `G` *hides in degree n* if `H_b^n(G) = 0`, and that `G` *hides* if t
 | The generic countable group (in the sense of Baire category) | yes | 0 | Next to every finitely generated subgroup it contains a second copy that commutes with it. | same paper |
 | Interval exchanges of the half line `[0, ∞)` | yes | 0 | There is always fresh room to the right. | same paper |
 | **Interval exchanges of `[0, 1)`** | **not known** | **not known** | There is no fresh room: a copy needs as much length as the original. | same paper, p. 51: "To our knowledge, nothing is known"; Question 5.44 |
-| **Infinite finitely generated torsion groups**, for example free Burnside groups of large odd exponent | **we found nothing** | **we found nothing** | Every quasimorphism is bounded, because `q` is almost linear on powers, and all powers of an element are only finitely many; but errors without a ruler are not excluded. | see below |
+| Certain infinite finitely generated torsion groups, made from a hyperbolic group by killing larger and larger powers | no | infinite | There is no ruler at all, because `q` is almost linear on powers. But surfaces stay visible: a disc that kills a large power needs so many neighbours that a surface has room for few such discs. | [page of this repository](../research/torsion-group-with-large-second-bounded-cohomology.md) |
+| Infinite finitely generated torsion groups that are amenable, for example Grigorchuk's group | yes | 0 | Averaging. | Johnson 1972 |
+| A torsion group that is finitely generated and not amenable: `B wr Γ`, with a free Burnside group `B` and Grigorchuk's group `Γ` | yes | 0 | Lamplighter: the lamps of `B` stand along a group that can be averaged. | Monod, [arXiv:2112.13741](https://arxiv.org/abs/2112.13741), Section 4.2 |
+| **Free Burnside groups of large odd exponent** | **we found nothing** | **we found nothing** | All rulers are bounded, but errors without a ruler are not excluded. | see below |
 
 ## Three ways to hide
 
@@ -75,7 +78,7 @@ We say that `G` *hides in degree n* if `H_b^n(G) = 0`, and that `G` *hides* if t
 
 **Interval exchanges of `[0, 1)`.** Cut the interval into finitely many pieces and rearrange them. It is not known whether this group is amenable. If it is, it hides. So a visible class would show that it is not amenable.
 
-**Torsion groups in degree 2.** Let every element of `G` have finite order. If `q` is a ruler with `q(g^k) = k q(g)`, then `q = 0`. So `H_b^2(G)` consists of errors without a ruler, and it is a subspace of the ordinary cohomology `H^2(G; R)`. Is it zero? For amenable torsion groups it is. For an infinite torsion group that is not amenable we found no answer in print, neither for one group nor in general. We searched on 16 December 2026: two web searches, two searches of arXiv abstracts, the papers in the table, and the index of this repository. This is a short search.
+**Free Burnside groups in degree 2.** Let every element of `G` have finite order. If `q` is a ruler with `q(g^k) = k q(g)`, then `q = 0`. So `H_b^2(G)` consists of errors without a ruler, and it is a subspace of the ordinary cohomology `H^2(G; R)`. When this page was made, the cell was empty for all torsion groups that are not amenable. Now there are [torsion groups with a very large `H_b^2`](../research/torsion-group-with-large-second-bounded-cohomology.md). And there are torsion groups that are not amenable and hide. So torsion alone decides nothing. In the visible examples the orders of the elements are not bounded. For the free Burnside groups `B(r, n)`, where `g^n = 1` for all `g`, we do not know the answer. A concrete form of the question is on the same page: is the exponent `k(g)` in `g^n = z^(k(g))`, in Adian's central extension of `B(r, n)`, a quasimorphism?
 
 ## How the table was made
 
