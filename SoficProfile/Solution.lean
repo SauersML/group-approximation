@@ -143,7 +143,7 @@ abbrev LinearGroup : Type :=
   Subgroup.closure ({scale, shift} : Set (GL (Fin 2) (RatFunc ℚ)))
 
 /-- The two generators, as elements of the group that they generate. -/
-def generators : Set LinearGroup :=
+noncomputable def generators : Set LinearGroup :=
   Subtype.val ⁻¹' ({scale, shift} : Set (GL (Fin 2) (RatFunc ℚ)))
 
 -- END SHARED BLOCK
@@ -292,7 +292,7 @@ theorem soficProfile_le_lefGrowth {n : ℕ} (hn : 1 ≤ n) : soficProfile S n �
   unfold lefGrowth
   refine le_iInf₂ fun q hq => ?_
   obtain ⟨Q, iG, iF, π, rfl, hinj, hmul⟩ := hq
-  haveI : Fintype Q := Fintype.ofFinite Q
+  have : Fintype Q := Fintype.ofFinite Q
   have h₁ : ∀ g ∈ wordBall S n, ∀ h ∈ wordBall S n, g * h ∈ wordBall S n →
       Equiv.mulLeft (π (g * h)) = Equiv.mulLeft (π g) * Equiv.mulLeft (π h) := by
     intro g hg h hh hgh
@@ -358,9 +358,7 @@ theorem incl_injective : Function.Injective incl := by
 theorem T_injective {k l : ℤ} (h : (T k : LaurentPolynomial ℤ) = T l) : k = l := by
   have h' := congrArg LaurentPolynomial.degree h
   rw [LaurentPolynomial.degree_T, LaurentPolynomial.degree_T] at h'
-  first
-    | exact WithBot.coe_injective h'
-    | exact_mod_cast h'
+  exact WithBot.coe_injective h'
 
 /-! ### The shape of the elements of the group -/
 
@@ -789,7 +787,7 @@ theorem count_aux {n p A : ℕ} (hn : 1 ≤ n) (hp : 8 * n ^ 2 + 1 < p)
   obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, by omega⟩
   rw [Nat.add_sub_cancel] at hA ⊢
   have hnn : n ≤ n ^ 2 := by nlinarith
-  have h5 : 5 * n ^ 2 < q := by first | omega | nlinarith [Nat.zero_le (n ^ 2)]
+  have h5 : 5 * n ^ 2 < q := by omega
   calc n * A ≤ n * (2 * (2 * n) * (q + 1) + q) := Nat.mul_le_mul_left n hA
     _ ≤ 5 * n ^ 2 * (q + 1) := by nlinarith [Nat.mul_le_mul_right q hnn, Nat.zero_le (n ^ 2)]
     _ < q * (q + 1) := mul_lt_mul_of_pos_right h5 (Nat.succ_pos q)
@@ -818,7 +816,7 @@ theorem exists_prime_action {n : ℕ} (hn : 1 ≤ n) :
     have hwB : h⁻¹ * g ∈ wordBall generators (2 * n) := by
       rw [two_mul]
       exact wordBall_mul (wordBall_inv hh) hg
-    have hfix := card_fixed_le p hw hwB (by first | omega | nlinarith)
+    have hfix := card_fixed_le p hw hwB (by omega)
     refine count_aux hn hlt (le_trans (Finset.card_le_card ?_) hfix)
     intro z hz
     have hz' : act p g z = act p h z := (Finset.mem_filter.1 hz).2
@@ -907,10 +905,7 @@ theorem word_isForm (l : List Bool) :
     rw [h₁, h₂] at h
     have h₃ : ((word (e :: l) : LinearGroup) : GL (Fin 2) (RatFunc ℚ))
         = ((if e then shiftG else 1 : LinearGroup) : GL (Fin 2) (RatFunc ℚ))
-          * (scale * (word l : GL (Fin 2) (RatFunc ℚ))) := by
-      first
-        | rfl
-        | simp [word, scaleG]
+          * (scale * (word l : GL (Fin 2) (RatFunc ℚ))) := rfl
     rw [h₃]
     exact h
 

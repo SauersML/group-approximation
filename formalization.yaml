@@ -15,8 +15,7 @@ project:
     (16 n^2 + 2)^2, and it is LEF. For the proof one takes a prime p of size about n^2, lets t run through
     the nonzero residues modulo p, and lets the group act on all pairs of such a residue and a point of the
     affine line. The answers are for the sofic profile exactly as the paper defines it by permutations;
-    they say nothing about the profile defined by finite graphs in the same paper. No new method is
-    claimed. The definitions are stated over Mathlib alone. The text of this submission, this abstract
+    they say nothing about the profile defined by finite graphs in the same paper. The method is not new. The definitions are stated over Mathlib alone. The text of this submission, this abstract
     included, was written by Claude (Anthropic).
   authors: [Sauers]
   responsible_maintainers: [SauersML]
@@ -109,9 +108,10 @@ automation:
 
 fidelity:
   divergences: >-
-    The sofic profile is the one of Definitions 2.1, 2.2 and 3.1 of the paper. Proposition 3.3 of the paper
-    says that it is equivalent to a profile defined by finite labelled graphs; for the group used here the
-    two cannot be equivalent, and the theorems say nothing about the second one. The least k is taken over
+    The sofic profile is the one of Definitions 2.1, 2.2 and 3.1 of the paper. Growth rates stated in
+    Proposition 3.3 (p. 842), after Corollary 4.10 (p. 859) and in Examples 3.4 and 4.11 (1) differ from
+    what these definitions give; README.md lists them. The theorems say nothing about the profile defined by
+    finite labelled graphs in Proposition 3.3. The least k is taken over
     k >= 1, and approximations are considered for n >= 1, because the definition divides by n. The constant
     in the relation on growth functions may be 0, which makes its failure stronger. Only the first sentence
     of Bradford's Question 7.7 is answered, and only an upper bound for the sofic profile is proved.

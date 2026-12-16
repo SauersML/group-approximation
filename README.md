@@ -31,6 +31,48 @@ which the ball of radius n embeds locally.
 
 **The answers** are: 6.13 yes; 6.11 not in general; 7.7, first sentence, yes. One group does all three.
 
+## The definitions
+
+The answers depend on the exact definition of the sofic profile, so here it is word for word. F is a family
+of groups G_α, each with a bi-invariant distance d_α, a dimension k_α and a constant ε_α > 0.
+
+> **Definition 2.1** (p. 834). Let n ∈ ℕ and ε_α > 0. An (n, ε_α)-approximation of (G, S) by a group G_α is
+> a function π: G → G_α satisfying the following: (1) d_α(π(g)π(h), π(gh)) < 1/n for every g, h ∈ B_{G,S}(n)
+> with gh ∈ B_{G,S}(n), and (2) d_α(π(g), π(h)) > ε_α − 1/n for every g, h ∈ B_{G,S}(n) such that g ≠ h. Such
+> an (n, ε_α)-approximation is said to be of dimension k_α.
+
+> **Definition 2.2** (p. 834). [...] The F-profile of G is the function D^F_{G,S}: ℕ → ℕ ∪ {+∞} defined by
+> D^F_{G,S}(n) = min {k ∈ ℕ | there exists an (n, ε_α)-approximation of G by G_α of dimension k_α = k}. [...]
+
+> **Definition 3.1** (p. 841). A group G is said to be sofic if it is approximable by
+> F^sof = (Sym(n), d_Ham, n, 1)_{n∈ℕ}, in the sense of Definition 2.1. We call sofic profile D^sof_G and sofic
+> dimension dim^sof_G of a sofic group G the F^sof-profile and F^sof-dimension (respectively) for such a choice
+> of the approximating family F = F^sof.
+
+Here d_Ham(σ, τ) = |{i | σ(i) ≠ τ(i)}| / n for σ, τ in Sym(n) (p. 841).
+
+## How this fits with other statements in the paper
+
+At three places the paper gives growth rates that differ from what we get from these definitions. We list
+them so that readers can judge for themselves. Nothing in this list is part of the Lean statement, and none
+of it questions which groups are sofic: only growth rates are concerned.
+
+1. *Proposition 3.3 (p. 842)* says that D^sof is equivalent to a profile defined by finite labelled graphs.
+   In the graph version one good vertex already needs as many vertices as the ball has elements, so for the
+   group used here that profile grows at least exponentially, while D^sof is at most polynomial. A reader who
+   understands Questions 6.11 and 6.13 through the graph profile is asking something else, and this package
+   does not answer that.
+2. *The text after Corollary 4.10 (p. 859)* says that D^sof ≃ Φ for sofic groups that are stable in
+   permutations, where Φ(n) is the least index of a normal subgroup that meets the ball of radius n only in
+   the identity. As we read it, D^sof counts the points that are permuted, while Φ counts the elements of a
+   finite group, and a finite group can act on far fewer points than it has elements. The group used here is
+   stable in permutations (Levit and Lubotzky, [arXiv:1909.11842](https://arxiv.org/abs/1909.11842), Theorem
+   1.4), and its Φ grows at least exponentially.
+3. *Examples 3.4 and 4.11 (1) (pp. 842, 843 and 859)* give D^sof(n) ≃ n^d for ℤ^d. For ℤ³ the definitions
+   give at most 16n²: let v in ℤ³ act on 𝔽_p × 𝔽_p by (s, x) ↦ (s, x + v₁ + v₂s + v₃s²) with a prime
+   2n < p ≤ 4n. Two different elements of the ball of radius n then agree on at most a fraction 2/p < 1/n of
+   the points. This is not formalized here.
+
 ## The statement
 
 [`SoficProfile/Challenge.lean`](SoficProfile/Challenge.lean) states the results using only Mathlib and the
@@ -64,14 +106,12 @@ value.
 
 ## What is not claimed
 
-- The answers are for the sofic profile as the paper defines it by permutations (Definitions 2.1, 2.2 and
-  3.1). Proposition 3.3 of the paper says that it is equivalent to a profile defined by finite labelled
-  graphs. For this group the two cannot be equivalent, because one good vertex of such a graph already needs
-  as many vertices as the ball has elements. The theorems say nothing about the second profile.
+- The answers are for the sofic profile as quoted above, and for nothing else.
 - Only an upper bound for the sofic profile is proved. How far apart D^sof and L can be, the second sentence
   of Question 7.7, is not answered.
-- No new method is claimed. That such groups exist can also be derived from arguments in
-  [arXiv:0707.1833](https://arxiv.org/abs/0707.1833) and [arXiv:2202.04060](https://arxiv.org/abs/2202.04060).
+- The method is not new. Acting through reductions modulo a prime is standard, and that such groups
+  exist can also be derived from arguments in [arXiv:0707.1833](https://arxiv.org/abs/0707.1833) and
+  [arXiv:2202.04060](https://arxiv.org/abs/2202.04060).
 - A first answer, with x ↦ 2x and x ↦ x + 1 over ℚ, was committed to the repository
   [SauersML/group-approximation](https://github.com/SauersML/group-approximation) on 15 December 2026.
 - Searches of arXiv, Zenodo, papers citing the two sources and the Palomar registry on 15 December 2026
