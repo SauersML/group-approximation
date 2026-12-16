@@ -4,6 +4,7 @@ id: sofic-units-do-not-make-a-monoid-sofic
 kind: claim
 title: A finitely generated monoid whose group of units is residually finite, and whose non-units form one orbit of right-zero elements, need not be sofic
 distinct_from:
+  soficity-of-monoids-depends-on-nonunit-products: there the failure comes from products of non-units, with a right action of the units that also occurs in a sofic monoid, and only Kun's theorem of 2016 is used; here it comes from the right action alone.
   kun-thom-nonsofic-wreath: that is about groups; this is about monoids with a residually finite group of units.
   commuting-sofic-actions-need-not-combine: that is about actions on sets by permutations; here a transitive set is made into a monoid and acts by maps that are far from injective.
 ---
@@ -32,5 +33,5 @@ T. Ceccherini-Silberstein and M. Coornaert, *On sofic monoids*, arXiv:1304.4919v
 
 **Trust.** Item 2 rests on Kun and Thom, arXiv:2608.06222v3, Theorems E and 4.1, an unrefereed preprint of 2026. The other items are elementary. For `q = 2`, `r = d = 3` this repository has a Lean file, `GroupApproximation/CommutingSoficActions/KunThomCosetAction.lean`, whose statement is that the action of `G` on `G/Γ` is not sofic; the second proof in the route deduces item 2 from that statement. The step from monoids to actions is not formalized, and we did not build the file or inspect its axioms for this claim.
 
-**What it does not say.** Question 5.4 of the same paper, whether soficity depends only on the units and their right translation action, is not answered. In our example the failure comes from the right action alone, which fits a positive answer. The monoid `M` is far from cancellative; a nonsofic group is a cancellative nonsofic monoid, so
+**What it does not say.** Question 5.4 of the same paper, whether soficity depends only on the units and their right translation action, is not answered by this example: here the failure comes from the right action alone. The answer is no, by another example, see `soficity-of-monoids-depends-on-nonunit-products`. That example also answers Questions 5.2 and 5.3, without the theorem of Kun and Thom. The monoid `M` is far from cancellative; a nonsofic group is a cancellative nonsofic monoid, so
 the remark in arXiv:1304.4919 that such an example would be interesting is answered by the nonsofic groups themselves.
