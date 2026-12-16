@@ -1,0 +1,6 @@
+{
+  "challenge_module": "LocallyIndicableNonsofic.Challenge",
+  "solution_module": "LocallyIndicableNonsofic.Solution",
+  "theorem_names": ["LocallyIndicableNonsofic.main_result"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
