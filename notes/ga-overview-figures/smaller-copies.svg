@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" width="780" height="330" font-family="Helvetica,Arial,sans-serif"><rect width="780" height="330" fill="#fff"/>
+<polygon points="50.0,60.0 161.6,60.0 161.6,171.6 50.0,171.6" fill="#2f6f9f" fill-opacity="0.22" stroke="#2f6f9f" stroke-width="1.8"/>
+<polygon points="118.4,60.0 230.0,60.0 230.0,171.6 118.4,171.6" fill="#c8641b" fill-opacity="0.22" stroke="#c8641b" stroke-width="1.8"/>
+<polygon points="118.4,128.4 230.0,128.4 230.0,240.0 118.4,240.0" fill="#3a8a55" fill-opacity="0.22" stroke="#3a8a55" stroke-width="1.8"/>
+<polygon points="50.0,128.4 161.6,128.4 161.6,240.0 50.0,240.0" fill="#8a4f9e" fill-opacity="0.22" stroke="#8a4f9e" stroke-width="1.8"/>
+<polygon points="50.0,60.0 230.0,60.0 230.0,240.0 50.0,240.0" fill="none" stroke="#222" stroke-width="3"/>
+<polygon points="390.0,50.0 308.6,191.0 471.4,191.0" fill="#2f6f9f" fill-opacity="0.22" stroke="#2f6f9f" stroke-width="1.8"/>
+<polygon points="361.4,99.5 280.0,240.5 442.8,240.5" fill="#c8641b" fill-opacity="0.22" stroke="#c8641b" stroke-width="1.8"/>
+<polygon points="418.6,99.5 337.2,240.5 500.0,240.5" fill="#3a8a55" fill-opacity="0.22" stroke="#3a8a55" stroke-width="1.8"/>
+<polygon points="390.0,50.0 280.0,240.5 500.0,240.5" fill="none" stroke="#222" stroke-width="3"/>
+<circle cx="640.0" cy="126.4" r="79.2" fill="#2f6f9f" fill-opacity="0.22" stroke="#2f6f9f" stroke-width="1.8"/>
+<circle cx="674.3" cy="185.8" r="79.2" fill="#c8641b" fill-opacity="0.22" stroke="#c8641b" stroke-width="1.8"/>
+<circle cx="605.7" cy="185.8" r="79.2" fill="#3a8a55" fill-opacity="0.22" stroke="#3a8a55" stroke-width="1.8"/>
+<circle cx="640" cy="166" r="88" fill="none" stroke="#222" stroke-width="3"/>
+<text x="140" y="28" font-size="16" font-weight="bold" fill="#222" text-anchor="middle">square: four</text>
+<text x="390" y="28" font-size="16" font-weight="bold" fill="#222" text-anchor="middle">triangle: three</text>
+<text x="640" y="28" font-size="16" font-weight="bold" fill="#222" text-anchor="middle">disc: three</text>
+<text x="390" y="300" font-size="15" font-weight="normal" fill="#222" text-anchor="middle">Smaller copies of a shape (coloured) that together cover the shape (black outline).</text>
+<text x="390" y="320" font-size="14" font-weight="normal" fill="#222" text-anchor="middle">No smaller copy of the square covers two of its corners, so each corner needs its own.</text>
+</svg>

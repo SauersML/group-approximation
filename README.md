@@ -25,10 +25,13 @@ fair game one can play so as never to lose. Now hide a move *x* in the list of s
 a player. The player does not notice it, and so cannot tell *x* from *−x*. But
 another move of the group can. That is a contradiction, so no imitation exists.
 
-**NOT PEER REVIEWED.** A proposed proof, prepared with AI assistance. An AI agent
-of the same project re-derived the full proof step by step; it found no gap in the
-proof. The last few edits were not read again. No human expert has checked it, and it
-is not formally verified. Here are [excerpts from the reports](notes/short-proof/referee-report.md).
+**NOT PEER REVIEWED.** A proposed proof, prepared with AI assistance. Three AI agents of
+the same project read the text in full, each on its own, and later the changes made
+after that reading: one derived every line again, one followed only the quantifiers and
+constants, one compared definitions and credits with the sources. None found a gap in
+the proof. The last few edits were not read again. No human expert has read it yet, and
+it is not formally verified. Here are [excerpts from the
+reports](notes/short-proof/referee-report.md).
 
 Others found groups that are not sofic, and groups that are not hyperlinear, earlier
 in 2026. The [overview](notes/ga-overview.md) names them and explains what else is known.

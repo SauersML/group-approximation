@@ -10,7 +10,8 @@ Short invitations to new questions that came out of this project.
 | [the-wall-at-exponent-two.md](the-wall-at-exponent-two.md) | When can one program solve the word problem for all groups of a kind? |
 | [one-group-for-a-whole-class.md](one-group-for-a-whole-class.md) | Which classes of groups fit into one finitely presented simple group? |
 | [shadow-of-a-group.md](shadow-of-a-group.md) | What is left of a group when only finite models look at it, and which parts can hide? |
-| [typical-groups.md](typical-groups.md) | What does the typical group do? |
+| [typical-groups.md](typical-groups.md) | **All or nothing: what a random quotient still remembers.** Take a torsion-free hyperbolic group that is not cyclic, and any kind of target: finite groups, groups of matrices, anything. Either maps to such targets tell all its elements apart, or, with almost as many random relations as the group can bear, the typical result is infinite and has no nontrivial map to any such target |
+| [last-map.md](last-map.md) | **When does the last map die?** Take a free group and add random relations. After how many does it lose its last nontrivial map to finite groups, to matrices, or to the symmetries of a surface? One number, a dimension known from learning theory, gives an upper bound for every kind of target |
 | [only-two-reasons.md](only-two-reasons.md) | Why can a group not be imitated by finite things? One number, the forcing constant, and three known reasons |
 | [twisted-laplacians.md](twisted-laplacians.md) | How much energy does a mistake cost? Matrices that almost obey the laws of a group act on it like a magnetic field, and the lowest energies tell whether they can be repaired |
 | [laws-of-finiteness.md](laws-of-finiteness.md) | Which laws do finite systems obey that some infinite groups break, and can they be listed? |

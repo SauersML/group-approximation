@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" font-family="Georgia, serif">
+<title>Seven gluings, eight curves: when a₁ dies, all die</title>
+<defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#555"/></marker></defs>
+<rect width="780" height="300" fill="#fff"/>
+<line x1="98.1" y1="139.5" x2="199.1" y2="101.6" stroke="#555" stroke-width="2" marker-end="url(#h)"/>
+<line x1="98.1" y1="160.5" x2="199.1" y2="198.4" stroke="#555" stroke-width="2" marker-end="url(#h)"/>
+<line x1="260.0" y1="90.0" x2="357.0" y2="90.0" stroke="#555" stroke-width="2" marker-end="url(#h)"/>
+<line x1="254.0" y1="108.0" x2="363.6" y2="190.2" stroke="#555" stroke-width="2" marker-end="url(#h)"/>
+<line x1="420.0" y1="90.0" x2="517.0" y2="90.0" stroke="#555" stroke-width="2" marker-end="url(#h)"/>
+<line x1="414.0" y1="108.0" x2="523.6" y2="190.2" stroke="#555" stroke-width="2" marker-end="url(#h)"/>
+<line x1="580.0" y1="90.0" x2="677.0" y2="90.0" stroke="#555" stroke-width="2" marker-end="url(#h)"/>
+<circle cx="70" cy="150" r="28" fill="#1f5f8b" stroke="#1f5f8b" stroke-width="3"/><text x="70" y="157" text-anchor="middle" font-size="21" fill="#fff">a₁</text>
+<circle cx="230" cy="90" r="28" fill="#fff" stroke="#b5541c" stroke-width="3"/><text x="230" y="97" text-anchor="middle" font-size="21" fill="#b5541c">b₂</text>
+<circle cx="230" cy="210" r="28" fill="#fff" stroke="#b5541c" stroke-width="3"/><text x="230" y="217" text-anchor="middle" font-size="21" fill="#b5541c">b₂*</text>
+<circle cx="390" cy="90" r="28" fill="#fff" stroke="#1f5f8b" stroke-width="3"/><text x="390" y="97" text-anchor="middle" font-size="21" fill="#1f5f8b">a₂</text>
+<circle cx="390" cy="210" r="28" fill="#fff" stroke="#1f5f8b" stroke-width="3"/><text x="390" y="217" text-anchor="middle" font-size="21" fill="#1f5f8b">a₂*</text>
+<circle cx="550" cy="90" r="28" fill="#fff" stroke="#b5541c" stroke-width="3"/><text x="550" y="97" text-anchor="middle" font-size="21" fill="#b5541c">b₁</text>
+<circle cx="550" cy="210" r="28" fill="#fff" stroke="#b5541c" stroke-width="3"/><text x="550" y="217" text-anchor="middle" font-size="21" fill="#b5541c">b₁*</text>
+<circle cx="710" cy="90" r="28" fill="#fff" stroke="#1f5f8b" stroke-width="3"/><text x="710" y="97" text-anchor="middle" font-size="21" fill="#1f5f8b">a₁*</text>
+<text x="390" y="277" text-anchor="middle" font-size="17" fill="#333">Each arrow is one glued piece: when the curve at its tail dies, so does the curve at its head.</text></svg>
