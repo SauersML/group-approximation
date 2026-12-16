@@ -5,7 +5,7 @@ kind: claim
 title: "Retreat depth can be exactly half of the word length: for each n, lamps on a ring of n+1 places with a walker on the line have an element of length 2n and retreat depth n"
 distinct_from:
   deep-dead-ends-for-every-generating-set: "that makes the retreat depth unbounded in one group for every generating set, without control of its ratio to the length; here the ratio is exactly 1/2, but the group changes with n"
-  one-group-with-retreat-depth-near-half-the-length: "that asks for a single group with infinitely many elements whose ratio tends to 1/2; here each group gives one such element"
+  one-group-with-retreat-depth-near-half-the-length: "that has a single group with infinitely many elements whose ratio tends to 1/2, and a long proof; here each group gives one such element, with ratio exactly 1/2, and the proof is short"
 ---
 
 **In plain words.** In the Cayley graph of an infinite group, the *retreat depth* of a place says how far back towards the entrance one must go before one can get away for good. It is never more than half of the length of the place. Can it be that large? Yes. Put `n + 1` lamps on a ring and let a walker go up and down an endless staircase that winds around the ring. To switch on all lamps and come back to the start takes `2n` steps. But whoever is `n` steps up or down has passed every lamp on the way, so there every pattern of lamps costs only `n` steps. Every way to infinity leads through such a place.
@@ -27,7 +27,7 @@ retreat-depth-can-be-half-the-length-proof
 
 L. Brieussel and A. Gournay (*Connectedness of spheres in Cayley graphs*, arXiv:1606.02506, Question 9.3; Algebra and Discrete Mathematics 26:2, 2018) recall the bound `rd(x) ≤ |x|/2` (their Corollary after Proposition 5 of Funar, Giannoudovardi and Otera), note that in the known examples `rd(x) ≤ |x|/4`, and ask: "Can the ratio rd(x)/|x| be arbitrarily close to 1/2?" As the question is worded, the answer is yes, by the very simple groups above.
 
-**It does not answer the harder question.** B. Gapinski, M. Horak and T. Weber (*Strong depth and quasigeodesics in finitely generated groups*, Involve 9:3, 2016, 367–377) prove the same bound for the strong depth `σ` (Theorem 2.2), report families with ratio up to 1/4, and ask on p. 372 for *one* group `G` in which the upper limit of `σ(g)/|g|` for `|g| -> ∞` is 1/2. In each single `G_n` the ratio tends to 0: once the walker is at least `n` steps away from the start, walking on never shortens the way back, so only finitely many elements have `rd > 0`. That question is [open here](one-group-with-retreat-depth-near-half-the-length.md).
+**It does not answer the harder question.** B. Gapinski, M. Horak and T. Weber (*Strong depth and quasigeodesics in finitely generated groups*, Involve 9:3, 2016, 367–377) prove the same bound for the strong depth `σ` (Theorem 2.2), report families with ratio up to 1/4, and ask on p. 372 for *one* group `G` in which the upper limit of `σ(g)/|g|` for `|g| -> ∞` is 1/2. In each single `G_n` the ratio tends to 0: once the walker is at least `n` steps away from the start, walking on never shortens the way back, so only finitely many elements have `rd > 0`. That question is answered in [another page](one-group-with-retreat-depth-near-half-the-length.md), with much more work.
 
 **Two remarks.**
 

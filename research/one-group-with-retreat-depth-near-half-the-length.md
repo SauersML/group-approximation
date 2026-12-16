@@ -2,37 +2,55 @@
 rg: 2
 id: one-group-with-retreat-depth-near-half-the-length
 kind: claim
-title: "(OPEN) One finitely generated group with elements of growing length whose retreat depth comes close to half of the length"
+title: "There is a finitely generated group with elements of growing length whose retreat depth comes as close as one likes to half of the length, which is the most possible"
 distinct_from:
-  retreat-depth-can-be-half-the-length: "that has ratio exactly 1/2, but with a new group for each length; here one group must do it for infinitely many lengths"
-  deep-dead-ends-for-every-generating-set: "that makes the retreat depth unbounded in one group, with no control of the ratio"
+  retreat-depth-can-be-half-the-length: "that has ratio exactly 1/2, but with a new group for each length; here one group does it for infinitely many lengths, with ratios tending to 1/2"
+  deep-dead-ends-for-every-generating-set: "that makes the retreat depth unbounded in one group for every generating set, with no control of the ratio; here the ratio is optimal, for one generating set"
 ---
 
-OPEN.
+**In plain words.** In a maze you may stand at a place from which every way out first leads back towards the entrance. In the Cayley graph of an infinite group, the *retreat depth* of a place says how far back one must go before one can get away for good. It is never more than half of the way to the entrance. In the families of examples reported in the two papers named below, such as the lamplighter group, it is at most a quarter for all long ways. Here is one group in which it comes as close to a half as one likes, for places farther and farther away.
 
-**Statement.** There are an infinite group `G`, a finite generating set and elements `x_j` with `|x_j| -> ∞` and `rd(x_j)/|x_j| -> 1/2`.
+**Words.** `S` is a finite generating set of an infinite group `G`, `|g|` is the word length and `B(r)` the ball. The *retreat depth* `rd(g)` is the least `d ≥ 0` such that `g` lies in an infinite component of the Cayley graph without `B(|g| - d - 1)`. In every infinite finitely generated group `rd(g) ≤ |g|/2`.
 
-Here `rd(g)` is the retreat depth: the least `d ≥ 0` such that `g` lies in an infinite component of the Cayley graph without the ball `B(|g| - d - 1)`. In every infinite finitely generated group `rd(g) ≤ |g|/2`.
+## Statement
 
-**Source.** B. Gapinski, M. Horak, T. Weber, *Strong depth and quasigeodesics in finitely generated groups*, Involve 9:3 (2016), p. 372, for the closely related strong depth. They report families with ratio up to 1/4. L. Brieussel and A. Gournay (arXiv:1606.02506, Question 9.3) ask whether the ratio can be arbitrarily close to 1/2, without saying that the group must stay the same; [that is easy](retreat-depth-can-be-half-the-length.md).
+For each `k ≥ 2` there are a group `G` with `k` generators and elements `x_1, x_2, ...` of `G`, central and of order 2, with
+
+`|x_j| -> ∞` and `rd(x_j)/|x_j| -> 1/2`.
+
+The same holds for the *strong depth* (how far each path to a longer element must go back), for suitable elements `y_j`. The group `G` is an extension of a limit of torsion-free hyperbolic groups by the direct sum of the groups `<x_j>`.
+
+DERIVATION
+one-group-with-retreat-depth-near-half-the-length-proof
+
+## The question that this answers
+
+B. Gapinski, M. Horak and T. Weber, *Strong depth and quasigeodesics in finitely generated groups*, Involve 9:3 (2016), 367–377, prove that the strong depth is at most half of the length (Theorem 2.2). They report families with ratio up to 1/4, define `Ω(G)` as the upper limit of the ratio for growing length, "and ask if there are groups for which `Ω(G) = 1/2`" (p. 372). The answer is yes.
+
+L. Brieussel and A. Gournay (arXiv:1606.02506, Question 9.3) ask whether the ratio `rd(x)/|x|` can be arbitrarily close to 1/2. If the group may change with the length, [lamps on a ring](retreat-depth-can-be-half-the-length.md) are enough. Here the group stays the same.
+
+**Searched on 16 December 2026:** five web searches (excerpts only), the index of this repository, and the two sources. Semantic Scholar lists six papers that cite arXiv:1606.02506 and one that cites the article in Involve (arXiv:2406.16794, which uses only its Theorem 3.3 on quasi-geodesic rays); their texts were searched, and none of them discusses the ratio. We found no earlier answer.
+
+## The idea
+
+Take very many relators of length about `ℓ`: one for *each* element `q` of length `a`, a little less than `ℓ/2`, that begins with `q`. Do not kill them, but make them all equal to one central element `x` of order 2. Then over each `q` there are two elements, `q` and `qx`. The second one can be reached by reading the rest of the relator backwards, with about `ℓ/2` letters. Whoever walks from `x` to infinity must come past some `qx`. So if `x` has length about `ℓ`, its retreat depth is about `ℓ/2`.
+
+**The difficulty** is that several relators together can give a shorter word for `x`. There must be about as many relators as elements of length `a`. This is density `a/ℓ` in the sense of Gromov's random groups, just below the critical density 1/2, where random relators overlap a great deal: a rough count for three random relators would allow a ratio of only 1/3.
+
+**The way around it** is to choose the ends of the relators and not to leave them to chance. The beginnings `q` are prescribed, all of them, also very regular ones. For the ends the Lovász local lemma gives a choice in which the relators have no more in common than a count of free letters allows. From this alone it follows that no diagram with at least one relator has a boundary shorter than about `ℓ` (Step 4 of the proof). A linear isoperimetric inequality follows too, by the local-to-global principle, so the quotient is again hyperbolic. Then one repeats the step at a much larger scale.
+
+**What may be useful elsewhere.** Proposition 1 of the proof: over a torsion-free hyperbolic group one can prescribe *every* element of length `(1/2 - δ)ℓ` as the beginning of a relator of length about `ℓ`, and still have a hyperbolic quotient in which nothing shorter than about `(1 - δ)ℓ` dies. This is a version of random quotients just below density 1/2 with a guarantee for all beginnings at once.
+
+## What it is not
+
+- The generating set is fixed. We do not know whether the ratio can be close to 1/2 for all generating sets of one group.
+- `G` is given by infinitely many relators. Whether a finitely presented group can have unbounded retreat depth is open, as far as we know.
+- For a group in which the ratio is *exactly* 1/2 for infinitely many elements we have no example.
 
 ## Attempts
 
-**1. Rings of all sizes in one group.** The groups with ratio 1/2 are lamps on a ring of `n + 1` places with a walker on the line. In the product of all these groups, the subgroup generated by the common lamp and the common step is the usual lamplighter group on the line, since only finitely many lamps are on. There the rings are gone. *Where it breaks:* one lamp generator cannot feed rings of different sizes independently. *What would revive it:* lamps that are seen by one ring only and that still cost little to switch.
+These came before the proof, or show other limits.
 
-**2. Central elements, one relation per place (a plan; nothing here is proved).** Let `H` be a free group, or later a hyperbolic group. Take many relators `r_1, ..., r_N` of length about `ℓ`, and let `G` be the quotient of `H` in which all `r_i` become one and the same central element `x` of order 2. Let `Q = G/<x>`. Suppose that `G` is infinite and that
-
-- (a) every element `q` of `Q` of length `a` is the beginning of some relator, and
-- (b) no word shorter than `(1 - ε) ℓ` represents `x`.
-
-Then over each `q` with `|q| = a` lie two elements of `G`, one of length `a` and one of length at most `ℓ - a`, namely the rest of the relator read backwards. Every path from `x` to infinity passes over such a `q`. So `rd(x) ≥ (1 - ε) ℓ - max(a, ℓ - a)`, which is close to `ℓ/2` if `a` is close to `ℓ/2`.
-
-Condition (a) needs about as many relators as there are elements of length `a`. For random relators this is density `a/ℓ` in Gromov's sense, just below the critical density 1/2 if `a` is just below `ℓ/2`.
-
-- *Random relators without a choice.* A diagram with three relators can have a boundary as short as about `3 (1 - 2 a/ℓ) ℓ`, and it also represents `x`. This is at least `ℓ` only for `a ≤ ℓ/3`. So plain random relators should give the ratio 1/3, better than the known 1/4, but not 1/2.
-- *With a choice.* The short diagrams with few relators come from few bad relators. One would delete these. A count of free letters suggests that for `a = (1/2 - δ) ℓ` each beginning `q` keeps at least one good relator, and that afterwards each diagram with an odd number of relators has boundary at least `(1 - ε) ℓ`. Deleting relators does no harm to the linear isoperimetric inequality that random groups below density 1/2 satisfy.
-- *One group.* Repeat the step over the hyperbolic group obtained before, with much longer relators each time, and take the limit. The depth of `x` can be read off in a finite ball, so later steps keep it.
-
-*Where it stops now:* the count for the deletion has to be proved for all beginnings `q` at once, first over a free group and then over a hyperbolic group with a finite centre.
-
-**3. A lamplighter-like group with central commutators.** For lamps `a_i` on the line whose commutators `[a_i, a_{i+k}] = c_k` are central and independent, the element `c_k` has length about `4k`. If the walker then goes out along the line, the length falls to about `3k` at distance `k` and grows afterwards. So `c_k` gives a ratio of at most about 1/4.
+1. **Rings of all sizes in one group.** The groups with ratio exactly 1/2 are lamps on a ring of `n + 1` places with a walker on the line. In the product of all these groups, the subgroup generated by the common lamp and the common step is the usual lamplighter group on the line, since only finitely many lamps are on. There the rings are gone. *What would revive it:* lamps that are seen by one ring only and that still cost little to switch.
+2. **Random relators without a choice.** Diagrams with three relators then have boundaries as short as about `3(1 - 2a/ℓ)ℓ`, so `x` keeps length about `ℓ` only for `a ≤ ℓ/3`. This would give the ratio 1/3. It is a rough count, not a proof.
+3. **A lamplighter-like group with central commutators.** For lamps `a_i` on the line whose commutators `[a_i, a_{i+k}] = c_k` are central and independent, the element `c_k` has length about `4k`. If the walker then goes out along the line, the length falls to about `3k` at distance `k` and grows afterwards. So `c_k` gives a ratio of at most about 1/4.
