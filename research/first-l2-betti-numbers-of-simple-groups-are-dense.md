@@ -26,13 +26,15 @@ This proof was found by pal-scout after our first one, which is longer: `first-l
 
 **What was known.** Osin and Thom (arXiv:1108.2411): for every `ε > 0` there is an infinite simple group with `d` generators and `β ≥ d - 1 - ε`. The steps that make the limit simple follow them, and the lower bound extends the proof of a theorem of Peterson and Thom on quotients of free products. In arXiv:2601.00074 simple groups with property (T) and prescribed second L2-Betti number are constructed. L2-Betti numbers of fillings are studied by Petrosyan and Sun (arXiv:2412.16090). Searched on 2026-12-16: this graph, the web, arXiv and Zenodo, by topic. We found no earlier statement of the theorem. This is not a priority claim.
 
-**Not decided here.** Whether every number in `[0, d-1)` occurs exactly. Whether a finitely generated torsion-free simple group can have `β > 0`.
+**The exact value.** Every number in `[0, d-1)` occurs exactly: `simple-torsion-groups-have-every-l2-betti-number`. That proof needs more: residually finite quotients at every stage. The proof here stays shorter.
+
+**Not decided here.** Whether a finitely generated torsion-free simple group can have `β > 0`.
 
 Routes: `first-l2-betti-numbers-of-simple-groups-are-dense-short` (the short proof) and `first-l2-betti-numbers-of-simple-groups-are-dense-proof` (the first one).
 
 ## Attempts
 
-**The exact value.** We tried to repeat the construction of `torsion-groups-have-every-first-l2-betti-number`, where the value is corrected at every stage.
+**The exact value.** (Solved later on 2026-12-16 along the lines of "What would revive it": `every-large-power-keeps-cubulated-groups-cubulated` and `simple-torsion-groups-have-every-l2-betti-number`.) We tried to repeat the construction of `torsion-groups-have-every-first-l2-betti-number`, where the value is corrected at every stage.
 
 *Where it breaks.* One has to know that a relation `h^n = 1` lowers `β` by little. The short proof only shows that `β(Q)` lies in an interval of length `Σ 1/m_j`. The first proof has the same gap: it knows a lower bound for `β(K)` at every stage `K` that falls slowly, but `β(K)` itself may be larger, and nothing excludes that it later falls to this bound at once.
 
