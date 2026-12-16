@@ -25,6 +25,7 @@ For d = 2 the bound is sharp: k(SL_2(ℤ)) = 2, see `completing-finite-sets-coun
 
 **Open.** Is k(SL_3(ℤ)) one or two?
 
+- *When one is enough.* Let F lie in a subgroup Δ ≠ 1 of SL_3(ℤ), and suppose that Δ and some z in SL_3(ℤ) of infinite order generate their free product Δ * ⟨z⟩. Then F lies in a tile with at most |F| + 1 elements, since a free product with an infinite factor has completion number 1 (`completing-finite-sets-counts-direct-factors`), and a tile of a subgroup is a tile of the group. This does not help for F ⊂ ℤ²: whether SL_3(ℤ) has any subgroup isomorphic to ℤ² * ℤ is an open question (Douba, Kubrak and Tsouvalas, [arXiv 2505.13639](https://arxiv.org/abs/2505.13639); Douba and Tsouvalas, [arXiv 2306.11262](https://arxiv.org/abs/2306.11262), Question 1.1).
 - *Why the lower bound for products does not help.* It needs, for every added element z, two elements a and a′ of a fixed finite list such that a and z^{−1}a′z commute. In SL_3(ℤ) there is no such list, because z can be generic.
 - *Why this proof does not give one.* With one long element z the bad elements are no longer isolated. Let U be a group of matrices 1 + pξ with a fixed row ξ and with columns p such that ξp = 0. There are elements x such that all elements xu with u in a large part of U are bad for the same z. So one would need a tiling that does not grow only from the inside to the outside.
 
