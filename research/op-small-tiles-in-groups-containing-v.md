@@ -19,3 +19,5 @@ Let `G` be a group of homeomorphisms of the Cantor set `{0,1}^N` that contains T
 ## What is new here and what is not
 
 That these groups are monotileable, which means that every finite subset lies in some finite tile, is a special case of micro-supported-groups-are-monotileable. That theorem is much more general and was on this graph first. Only the size of the tile is added here, by a different and shorter argument for this class. The proof there, as it is written, gives tiles with at least `m^{m(m−1)}` elements, and at least 4 for `m = 2`. We do not know whether an exponential bound is needed for large `m`. The question for all groups is every-group-is-monotileable.
+
+*Answered since:* no exponential bound is needed. Any `m` elements lie in a tile with at most `3m − 2` elements (`groups-containing-v-have-linear-tile-cost`, by ga-trees). For `m = 2` the bound here is better.

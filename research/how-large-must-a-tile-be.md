@@ -41,19 +41,21 @@ A positive answer would show that every group is monotileable, an open question 
 | Groups | Size of a tile around `m` elements | Page |
 |---|---|---|
 | groups of general type on a hyperbolic space in which every nontrivial element moves generic limit points, for instance free groups of rank at least 2 | `m + 1` for `m ≥ 6`, never more | `tile-cost-counts-the-factors`; for acylindrically hyperbolic groups the upper bound is due to MacManus and Mineh |
-| products of `n` such groups, for instance `F_2 × F_2` with `n = 2` | exactly `m + n` for `m ≥ 4n^2 + n + 1` | `tile-cost-counts-the-factors` |
+| acylindrically hyperbolic groups with largest finite normal subgroup `K`, for instance all hyperbolic groups that are not virtually cyclic | at most `m + |K|` | `completing-finite-sets-counts-direct-factors` |
+| products of `n` such groups with trivial `K`, for instance `F_2 × F_2` with `n = 2` | exactly `m + n` for `m ≥ 4n^2 + n + 1` | `tile-cost-counts-the-factors` |
 | direct sum of infinitely many free groups of rank 2 | at most `2m − 1`, at least `m + m^{2/3}/4` for large `m` | `tile-cost-counts-the-factors` |
 | wreath products `F_2 ≀ L`, for every group `L` whatsoever | at most `2m`; exactly `m + |L|` for large `m` if `L` is finite | `wreath-products-with-free-groups-have-cheap-tiles` |
 | Thompson's group `V`, and every group of homeomorphisms of the Cantor set that contains it | at most `3m − 2`; exactly 3 for `m = 2` | `groups-containing-v-have-linear-tile-cost`, `op-small-tiles-in-groups-containing-v` |
 | the automorphisms of the planar tree with three edges at every vertex that reverse the cyclic order at only finitely many vertices | at least `m^2/64`, although the largest amenable normal subgroup is trivial | `amenable-confined-subgroups-make-tiles-expensive` |
 | Thompson's group `T`, if Thompson's group `F` is amenable | at least `m^2/16` | `amenable-confined-subgroups-make-tiles-expensive` |
 | infinite amenable groups with elements of unbounded order or an infinite abelian subgroup (we know no others) | at least `κ m^2` | `wreath-products-with-free-groups-have-cheap-tiles` |
-| all linear groups, over any field | at most `m + C` if the largest amenable normal subgroup is finite, for instance `m + 3` for `SL_3(Z)`; at least `κ m^2` if it is infinite; nothing in between | `tile-cost-gap-for-linear-groups` |
+| all linear groups, over any field | at most `m + C` if the largest amenable normal subgroup is finite, for instance `m + 2` for `SL_3(Z)` (`linear-groups-have-finite-completion-number`); at least `κ m^2` if it is infinite; nothing in between | `tile-cost-gap-for-linear-groups` |
 | right-angled Artin groups | `m + n` for large `m` if the centre is trivial, where `n` is the number of irreducible factors; at least `κ m^2` otherwise | `tile-cost-counts-the-factors` |
 | groups with an acylindrically hyperbolic quotient, for instance `K × F_2` for any group `K` whatsoever | at most `2m^2`; at least `κ m^2` if the kernel is infinite and abelian | `groups-with-hyperbolic-quotients-have-cheap-tiles` |
 | groups acting faithfully on a rooted tree with at most `q` children per vertex; all finitely generated linear groups | at most `q^{m−1}` | `tiles-of-bounded-size-in-rooted-tree-groups` |
 | the integers | at most `2^{m−1}`; sharp for `m ≤ 5`, and for all `m` given the Coven–Meyerowitz conjecture, which a preprint of September 2026 claims to prove | `integers-need-exponentially-large-tiles` |
 | Prüfer group `Z(p^∞)` | exactly `p^{m−1}` | `tile-sizes-in-abelian-groups` |
+| Grigorchuk's group | at most `2^{m−1}`, at least `κ m^2` | `tiles-of-bounded-size-in-rooted-tree-groups`, `wreath-products-with-free-groups-have-cheap-tiles` |
 | the lamplighter group over a free group, `Z/2 ≀ F_2` (finitely generated) | quadratic: between `κ m^2` and `2m^2` | `groups-with-hyperbolic-quotients-have-cheap-tiles` |
 | the lamplighter group `Z/2 ≀ Z` | at most `2^{m−1}`, at least `κ m^2`; for large balls more than `m^{1.15}` | `tiles-of-bounded-size-in-rooted-tree-groups`, `groups-with-hyperbolic-quotients-have-cheap-tiles`, `lamplighter-tiles-are-much-larger-than-balls` |
 | vector spaces over the field with `p` elements | quadratic: at least `κ m^2`, at most `1 + (p−1)m(m−1)/2` | `tile-cost-gap-for-torsion-abelian-groups` |
@@ -65,7 +67,7 @@ So very different kinds of behaviour occur: linear, quadratic, exponential (in t
 ## Questions
 
 1. Is there a finitely generated group with `f_G(2) = ∞`? In abelian groups this happens exactly if elements of infinitely many prime orders exist, but those groups are not finitely generated.
-2. We know linear, quadratic and exponential cost. Does any other growth occur, for instance `m^{3/2}` or `m^3`? In linear groups there is a gap between linear and quadratic cost (`tile-cost-gap-for-linear-groups`). Is there one for all groups? Is there a group whose cost lies between all polynomials and all exponential functions? No torsion abelian group is of this kind (`tile-cost-gap-for-torsion-abelian-groups`).
+2. We know linear, quadratic and exponential cost. Does any other growth occur, for instance `m^{3/2}` or `m^3`? In linear groups there is a gap between linear and quadratic cost (`tile-cost-gap-for-linear-groups`). The same gap holds for hyperbolic groups: those that are not virtually cyclic cost at most `m + C`, and the infinite virtually cyclic ones at least `κ m^2`. Is there a gap for all groups? Is there a group whose cost lies between all polynomials and all exponential functions? No torsion abelian group is of this kind (`tile-cost-gap-for-torsion-abelian-groups`).
 3. The question in the box above. For linear groups the completion number `k(G)`, the smallest `C` with `f_G(m) ≤ m + C`, is finite exactly if the largest amenable normal subgroup is finite. In general `k(G)` can be infinite for C*-simple groups, for instance for `F_2 ≀ Z` (`tile-cost-counts-the-factors`); for exact values see `completing-finite-sets-counts-direct-factors`.
 4. Balls instead of arbitrary sets: in which groups is the smallest tile around the ball of radius `n` at most a constant times larger than the ball? True in free groups. False in the lamplighter group `Z/2 ≀ Z`, where every such tile is exponentially larger (`lamplighter-tiles-are-much-larger-than-balls`). What about the other groups of exponential growth?
 

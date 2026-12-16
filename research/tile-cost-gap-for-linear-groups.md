@@ -24,8 +24,8 @@ So there is a gap: in linear groups no cost lies between `m + C` and `κ m^2`, f
 
 **Examples.**
 
-- `SL_3(Z)`: at most `m + 3`. More generally `SL_d(Z)` for odd `d ≥ 3`: at most `m + d`.
-- `F_2 × SL_3(Z)`: at most `m + 4`. Here `F_2` is the free group of rank 2.
+- `SL_3(Z)`: at most `m + 3`; op-graphs has saved one element, so `m + 2` is enough (`linear-groups-have-finite-completion-number`). More generally `SL_d(Z)` for odd `d ≥ 3`: at most `m + d`.
+- `F_2 × SL_3(Z)`: at most `m + 4`, and with the same improvement `m + 3`. Here `F_2` is the free group of rank 2.
 - `SL_d(Q)`, and `SL_d(R)` as an abstract group, for `d ≥ 2`: at most `m + C`.
 - `SL_2(Z) ⋉ Z^2`, or invertible upper triangular integer matrices of size at least 2: at least `κ m^2`.
 
@@ -41,5 +41,5 @@ So there is a gap: in linear groups no cost lies between `m + C` and `κ m^2`, f
 
 ## Questions
 
-1. What is the smallest constant for `SL_3(Z)`? We know that it is 1, 2 or 3. It is not 0: if `a` has infinite order, then `{1, a, a^3}` is not a tile, since `{0, 1, 3}` is not a tile of the integers.
+1. What is the smallest constant for `SL_3(Z)`? We know that it is 1 or 2 (`linear-groups-have-finite-completion-number`). It is not 0: if `a` has infinite order, then `{1, a, a^3}` is not a tile, since `{0, 1, 3}` is not a tile of the integers.
 2. Is there a group, necessarily not linear, whose cost lies between `Cm` for all `C` and `κ m^2` for all `κ`?
