@@ -28,4 +28,6 @@ not of this kind: it depends on the presentation when it is positive.
 
 **What is known and what is added.** That subrelations of treeable relations are treeable is due to Gaboriau, and to Jackson, Kechris and Louveau; the tree on a subset of a free group is their tool. Added: that the translation can be made with words, without new errors. Consequence 2 also follows from `defect-zero-makes-every-action-sofic` and `paunescu-class-is-measure-equivalence-invariant`; new here is that these groups have defect zero. Consequence 5 uses the theorem of Gaboriau and Lyons (arXiv:0711.1643) that every non-amenable group contains a free group in the sense of orbits; that a product of two infinite groups, one of them non-amenable, is not treeable is known (Pemantle and Peres). Consequence 5 and its proof were proposed by the reviewer of this page and checked by the author, so the review of this part is not independent. We found no earlier source (the notion of defect zero itself is new here).
 
+**What stays open.** Graphs of groups are not treated here.
+
 **Status.** Proved in `defect-zero-is-a-measure-equivalence-invariant-proof`.
