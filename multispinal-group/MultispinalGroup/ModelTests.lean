@@ -8,7 +8,7 @@ import MultispinalGroup.Solution
 import Mathlib.Algebra.Group.Int.Units
 import Mathlib.Algebra.Group.PUnit
 import Mathlib.Algebra.Group.Subgroup.Ker
-import Mathlib.Data.Fintype.Units
+import Mathlib.Algebra.GroupWithZero.Units.Fintype
 import Mathlib.Data.Set.Disjoint
 import Mathlib.Data.Set.Finite.Basic
 import Mathlib.Logic.Equiv.Nat

@@ -1,6 +1,9 @@
 /-
 Copyright (c) 2026 Sauers. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
+
+Adapted from `GroupApproximation/Contracting/Multispinal.lean` in the repository
+SauersML/group-approximation.
 -/
 module
 
@@ -9,7 +12,7 @@ public import MultispinalGroup.Base
 public import MultispinalGroup.Halving
 public import Mathlib.Algebra.Group.Int.Units
 public import Mathlib.Algebra.Group.Prod
-import Mathlib.Data.Fintype.Units
+import Mathlib.Algebra.GroupWithZero.Units.Fintype
 import Mathlib.Tactic.NormNum
 
 /-!
