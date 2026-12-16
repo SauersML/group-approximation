@@ -19,8 +19,13 @@ for `n`. The same question for `2V` is printed in Oberwolfach Report 8/2026, *Me
 [doi:10.4171/OWR/2026/8](https://doi.org/10.4171/OWR/2026/8), p. 532, Problem 9 (Genevois), Question i): "Does 2V admit an action
 with unbounded orbits on some median graph? Does it satisfy Kazhdan's property (T)?". M. C. B. Zaremsky's list *Some open
 problems* (version of 8 October 2026), Section 2, Problem 7, asks about the Haagerup property and property (T) for `nV`, `n ≥ 2`.
+F. Fournier-Facio, X. Wu and M. C. B. Zaremsky, [arXiv:2603.24687v2](https://arxiv.org/abs/2603.24687v2) (2 April 2026),
+p. 31, write: "as far as we know, the Haagerup and Kazhdan properties are open for 2V".
 On 16 December 2026 version 2 was still the current version of arXiv:2610.09524, and Question 1.3 is printed there as a
 question.
+
+Sauer and Schesler also announce, on page 3 of that paper, property FW for `nV` for all `n ≥ 2`, in forthcoming work.
+Property (T) implies property FW, so for `2V` the theorem of this package is stronger.
 
 `2V` is the smallest case that can have property (T). The group `1V` is Thompson's group `V`. It is infinite and has the
 Haagerup property (D. S. Farley, *Proper isometric actions of Thompson's groups on Hilbert space*, Int. Math. Res. Not.
@@ -33,8 +38,11 @@ has property (T), then it is not hyperlinear (in particular not sofic)." With th
 
 Searches on 15 and 16 December 2026 found no earlier answer. They covered arXiv (all listings for "Brin-Thompson", "higher
 dimensional Thompson", property (T) with Cantor sets, the Haagerup property with Thompson groups, and the papers of
-R. Sauer), the versions of arXiv:2610.09524, Zaremsky's list, Zenodo, and general web searches. zbMATH, MathSciNet and
-theses were not searched, and nobody was asked.
+R. Sauer), the versions of arXiv:2610.09524 and the papers that Semantic Scholar lists as citing it, zbMATH Open, Zenodo
+and other records with a DOI, MathOverflow, several public lists of results found with AI, and general web searches. Of
+the longer lists of hits only the newest were read. Zaremsky's list was read in its version of 8 October; on 16 December
+it could not be opened. MathSciNet, Google Scholar and theses were not searched, and nobody was asked. A search can miss
+work.
 
 ## The statement
 

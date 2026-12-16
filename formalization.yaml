@@ -65,11 +65,14 @@ sources:
       dimensional Thompson" (newest: 2610.11124), property (T) with Cantor,
       Haagerup property with Thompson, and the papers of R. Sauer;
       arXiv:2610.09524 has versions 1 and 2 only, with the same Question 1.3; M.
-      C. B. Zaremsky's list Some open problems in its version of 8 October 2026;
-      Zenodo records for Brin-Thompson, Thompson with Kazhdan, and property (T)
-      with groups; and general web searches for 2V or nV with property (T). No
-      earlier answer was found. Not checked: zbMATH, MathSciNet, theses, and
-      unpublished work; nobody was asked.
+      C. B. Zaremsky's list Some open problems in its version of 8 October 2026
+      (on 16 December it could not be opened); the papers that Semantic Scholar
+      lists as citing arXiv:2610.09524; zbMATH Open; Zenodo and other DOI records
+      for Brin-Thompson, Thompson with Kazhdan, and property (T) with groups;
+      MathOverflow; several public lists of results found with AI; and general
+      web searches for 2V or nV with property (T). Of the longer lists of hits
+      only the newest were read. No earlier answer was found. Not checked:
+      MathSciNet, Google Scholar, theses, and unpublished work; nobody was asked.
 
   - title: Higher Brin-Thompson groups are Kazhdan
     authors: [Roman Sauer, Eduard Schesler]
@@ -89,7 +92,9 @@ sources:
       Question 1.3, word for word: "Does the Brin–Thompson group 2V have
       property (T)?" Theorem 1.1 of the paper gives property (T) for nV for all
       sufficiently large n, without a bound for n. On 16 December 2026 version 2
-      was still the current version. Corollary A.5, in the appendix by F.
+      was still the current version. Page 3 announces property FW for nV, for all
+      n at least 2, in forthcoming work; property (T) implies FW, so for 2V the
+      theorem of this package is stronger. Corollary A.5, in the appendix by F.
       Fournier-Facio, says: "If nV has property (T), then it is not hyperlinear
       (in particular not sofic)." With the theorem of this package it follows
       that 2V is not hyperlinear and not sofic; that step is Fournier-Facio's
@@ -118,6 +123,17 @@ sources:
       Word for word: "Does 2V admit an action with unbounded orbits on some
       median graph? Does it satisfy Kazhdan's property (T)?" This package
       answers the second sentence. The first is not formalized here.
+
+  - title: Abstract twisted Brin-Thompson groups
+    authors: [Francesco Fournier-Facio, Xiaolei Wu, Matthew C. B. Zaremsky]
+    year: "2026"
+    type: paper
+    id: https://arxiv.org/abs/2603.24687
+    location: Page 31, version 2 of 2 April 2026
+    relationship: background
+    note: >-
+      Word for word: "as far as we know, the Haagerup and Kazhdan properties are
+      open for 2V". Not used in the proof.
 
   - title: Some open problems
     authors: [Matthew C. B. Zaremsky]
