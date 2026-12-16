@@ -11,6 +11,8 @@ distinct_from:
   titz-witzel-soficity-is-one-finite-csp: that is a finite permutation gate equivalent to soficity of one particular kernel; this is a general position statement about a geometric construction, and is expected to be false as stated rather than open-and-plausible.
 ---
 
+**REFUTED** by `finite-branched-covers-force-connected-vertex-links`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN**, and expected to be false as stated; see the counterexample below.
 It is recorded because it is the exact hypothesis that
 `sparse-fully-branched-covers-iff-sofic-simple-residual` needs and does not

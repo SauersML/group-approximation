@@ -10,6 +10,8 @@ refuted_by:
   - block-subpairs-make-twisted-kazhdan-cones-nonsofic
 ---
 
+**REFUTED** by `block-subpairs-make-twisted-kazhdan-cones-nonsofic`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN.**  Let `Gamma = EL_r(F_q[x_1..x_d]) ≤ G = EL_r(F_q[x^(±1)]) x| SL_d(Z)` (`r, d ≥ 3`) be the
 Kun-Thom Theorem E pair.  Let `psi : Gamma -> F = PSL_r(F_q)` be evaluation at the origin followed by
 projection.  Is

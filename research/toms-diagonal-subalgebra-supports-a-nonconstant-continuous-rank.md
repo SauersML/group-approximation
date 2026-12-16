@@ -10,6 +10,8 @@ distinct_from:
   toms-diagonal-quotient-has-nonconstant-continuous-ranks: that realizes ranks on a quotient where all leaf coordinates coincide; this asks for them on a subalgebra, against every trace of A.
 ---
 
+**REFUTED** by `toms-line-subalgebra-has-no-nonconstant-continuous-rank`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN.** Let `A = lim (A_N, phi_N)` be the non-simple limit of Toms's Section 4
 (arXiv:2606.12188v2), with `p_1 = theta^d in M_k(A_1)`. Let `P_(1,j)` be the
 coordinate lines of `theta^d`, and `P_(N,lambda)` their pushforwards to stage `N`,

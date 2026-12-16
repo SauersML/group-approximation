@@ -10,6 +10,8 @@ distinct_from:
   resolvent-ring-corner-symbols-survive-in-k2: that proves K_2(R_l) contains the infinitely generated symbol group of K_2(Z_(l)); for T_l the expected stable K_2 is K_2(D) ⊕ K_2(Z), with no Z_(l) summand.
 ---
 
+**REFUTED** by `euler-ring-rational-symbols-are-infinitely-generated`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN.** There are a prime `l` and `N >= 5` such that `K_2(N, T_l) = ker(St_N(T_l) -> E_N(T_l))` is
 central in `St_N(T_l)` and finitely generated.
 

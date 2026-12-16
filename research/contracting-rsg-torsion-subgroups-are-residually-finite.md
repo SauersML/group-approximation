@@ -13,6 +13,8 @@ artifacts:
   - research/artifacts/gq-bh-bh-lit-survey.md
 ---
 
+**REFUTED** by `golden-mean-periodic-group-lies-in-a-contracting-rsg`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN.** Let `G ≤ R_{Γ,E}` be a contracting rational similarity group in the sense of Belk–Bleak–Matucci–Zaremsky
 (arXiv:2309.06224, Defs. 2.32 and 2.41). Then every finitely generated torsion subgroup of `G` is residually finite.
 So, by Zelmanov (`restricted-burnside-finiteness`), `G` contains no infinite finitely generated group of finite

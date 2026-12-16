@@ -13,6 +13,8 @@ refuted_by:
   - hyperlinear-groups-kill-rigid-compression-defects
 ---
 
+**REFUTED** by `hyperlinear-groups-kill-rigid-compression-defects`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN.** There are a countable hyperlinear group `H` and
 `Gamma <= G <= H`, with:
 

@@ -10,6 +10,8 @@ distinct_from:
   resolvent-steinberg-rf-residual-is-finitely-normally-generated: that allows killing only the finite residual of St_N(R_l); this asks that the whole kernel K_2(N,R_l) be finitely normally generated.
 ---
 
+**REFUTED** by `resolvent-elementary-groups-are-not-fp`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN.** There are a prime `l` and `N >= 5` such that `E_N(R_l)` is finitely
 presented. Equivalently, since `St_N(R_l)` is finitely presented
 (`steinberg-groups-of-fp-rings-are-fp-in-rank-five`), the kernel

@@ -13,6 +13,8 @@ artifacts:
   - research/artifacts/gq-gq-cuntz-cstar-dictionary.md
 ---
 
+**REFUTED** by `harmonic-cuntz-simple-group-is-not-finitely-presented`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN.** The group `Λ_h = EL_3(C_h) / (Q^x · I)` of
 `harmonic-cuntz-el3-is-fg-simple-over-all-gl-n-q` is finitely presented.
 

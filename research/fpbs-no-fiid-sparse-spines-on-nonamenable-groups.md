@@ -13,6 +13,8 @@ distinct_from:
   fpbs-soft-collapse-on-fg-normal-and-kazhdan-groups: that builds invariant, not factor-of-iid, spines on large classes; they do not contradict this claim
 ---
 
+**REFUTED** by `fpbs-central-z2-groups-have-fiid-sparse-spines` and `fpbs-fiid-spines-lift-via-infinite-conjugate-intersection`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN (root).** For every finitely generated nonamenable group `Gamma` and
 finite symmetric generating set `S`, there is `eps > 0` such that every
 factor-of-iid random subgraph of `Cay(Gamma,S)` that is a.s. connected and

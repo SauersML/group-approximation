@@ -14,6 +14,8 @@ distinct_from:
   subshift-crossed-product-algebraic-cartans-are-conjugate: that asks whether every Cartan-type B is conjugate to the diagonal; this asks whether group isomorphisms produce such a B at all
 ---
 
+**REFUTED** by `subshift-el3-diagonal-recognition-fails-up-to-g-conjugacy`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN.** Let `X, Y` be infinite minimal subshifts, `R_X = LC(X,F_2) ⋊ Z`, `G_X = EL_3(R_X)`, and
 `L_X = GL_3(LC(X,F_2))`. Question: for every group isomorphism `α: G_X → G_Y`, is `α(L_X) = hGL_3(B)h^{-1}` for some
 `h ∈ G_Y` and some subalgebra `B ⊆ R_Y` that is commutative, spanned by its idempotents, and maximal commutative?

@@ -13,6 +13,8 @@ artifacts:
   - research/artifacts/cantor-maps-by-v-in-brin-thompson-2026-09-16.md
 ---
 
+**REFUTED** by `cone-product-laws-break-depth-uniform-atom-transport`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN.**
 
 ## Statement

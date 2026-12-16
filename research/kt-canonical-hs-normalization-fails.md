@@ -13,6 +13,8 @@ artifacts:
   - research/artifacts/kt-wreath-double-re-unification-2026-09-11.md
 ---
 
+**REFUTED** by `kazhdan-compression-pairs-normalize-all-tracial-models`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN.**  For the Kun--Thom Theorem E pair `Gamma < G`, there exist a
 Connes-embeddable finite tracial algebra `M` and a homomorphism
 `sigma: G -> U(M)`, with no condition on `tau o sigma` and `sigma` not necessarily injective, such that

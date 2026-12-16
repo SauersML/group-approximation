@@ -11,6 +11,8 @@ refuted_by:
   - v-times-golden-silver-wang-product-full-group-is-not-fp
 ---
 
+**REFUTED** by `v-times-golden-silver-wang-product-full-group-is-not-fp`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN.** Premise (P2) of route
 `boone-higman-via-v-times-aperiodic-sft-full-groups`.
 

@@ -12,6 +12,8 @@ artifacts:
   - research/artifacts/unified-compression-rigidity-2026-09-12.md
 ---
 
+**REFUTED** by `hs-uniform-compression-stability-at-the-theorem-e-pair`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN.** With `Gamma < G = <Gamma, A, B>` and `F` as in
 [[hs-uniform-compression-stability-at-the-theorem-e-pair]], there are `eta > 0`, `eps_k -> 0`,
 `R_k -> infinity`, dimensions `n_k`, maps `u^(k)` from the `R_k`-ball of `G` to `U(n_k)`

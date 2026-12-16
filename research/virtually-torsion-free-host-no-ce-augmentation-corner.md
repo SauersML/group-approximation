@@ -14,6 +14,8 @@ artifacts:
   - research/nonhyperlinear-finite-augmentation-corner-kills-mf.md
 ---
 
+**REFUTED** by `virtually-torsion-free-mf-radical-is-torsion-free`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN HOLE, NO PROPERTY `(T)` PERMITTED.**  Construct the following:
 
 - a unital star algebra `B` with no Connes-embeddable tracial state, for

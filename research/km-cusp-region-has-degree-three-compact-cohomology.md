@@ -10,6 +10,8 @@ distinct_from:
   km-development-has-nonzero-end-cohomology-in-degree-one: that is the same nonvanishing expressed on the two-dimensional development as end cohomology; this is its expression on the complement of the four-dimensional thick part, where Borel--Serre-type reduction theory should apply.
 ---
 
+**REFUTED** by `km-group-ring-h2-vanishes-for-the-lattices`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN.**  With `Z = X_+ x X_-` and `X^ = Z_(<=0)` the bottom thick part,
 prove
 

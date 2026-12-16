@@ -14,6 +14,8 @@ artifacts:
   - research/artifacts/fg-simple-groups-and-the-permanence-closure-2026-09-12.md
 ---
 
+**REFUTED** by `permanence-closure-fg-simple-groups-are-sofic`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN.** There is an infinite, finitely generated, simple, nonsofic group `Q` in the
 closure `S*` of `gottschalk-counterexamples-lie-outside-the-permanence-closure`.
 

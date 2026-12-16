@@ -13,6 +13,8 @@ artifacts:
   - research/artifacts/sp4-schur-li-packets-2026-09-17.md
 ---
 
+**REFUTED** by `sp4-schur-kernels-miss-every-deligne-multiplier`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN.** Let `alpha` be the multiplier of Deligne's triple cover
 `1 -> <z> = Z/3 -> E_3 -> Sp_4(Z) -> 1`, with evaluation
 `alpha_H : H_2(Sp_4(Z); Z) -> Z/3`. There is `w in Sp_4(Z) * <t>` with

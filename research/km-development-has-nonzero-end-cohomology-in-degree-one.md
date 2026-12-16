@@ -12,6 +12,8 @@ distinct_from:
   km-lattices-admit-no-cocompact-npc-model: that shows the development is not CAT(0), so neither contractibility nor visual-boundary methods are available; this asks a weaker question about the development, which does not require contractibility and is insensitive to `H_2(X)` except through the pairing with compactly supported classes.
 ---
 
+**REFUTED** by `km-group-ring-h2-vanishes-for-the-lattices`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN.**  Let `Lambda=Lambda_(2,4,6)(q)`, `q>1764^3`, with its
 Abramenko--Mühlherr triangle of finite rank-`<=2` Levi subgroups, and let
 `X` be the development (the opposition complex of the twin building:

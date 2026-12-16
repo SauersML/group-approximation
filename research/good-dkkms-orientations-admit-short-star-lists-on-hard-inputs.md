@@ -13,6 +13,8 @@ refuted_by:
   - exact-kernel-rank-does-not-exclude-flip-violators
 ---
 
+**REFUTED** by `exact-kernel-rank-does-not-exclude-flip-violators`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN.**
 
 ## Statement

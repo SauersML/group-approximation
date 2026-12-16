@@ -10,6 +10,8 @@ distinct_from:
   thompson-f-is-amenable: that is the root; this claim implies it through Moore's Theorem 3.3, and it may be strictly stronger.
 ---
 
+**REFUTED** by `free-binary-systems-carry-no-idempotent-mean`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN.** Let `T` be the free magma on one generator `1` (finite binary trees), with operation `^`. Let `Pr(T)` be the
 finitely additive probability measures on `T`, with `μ^ν(Z) = ∫∫ χ_Z(x^y) dν(y) dμ(x)`. The claim is that some
 `ν ∈ Pr(T)` satisfies `ν^ν = ν`.

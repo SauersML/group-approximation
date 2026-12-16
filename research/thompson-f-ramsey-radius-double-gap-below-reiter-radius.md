@@ -12,6 +12,8 @@ distinct_from:
   thompson-f-coarse-reiter-radius-is-one-ramsey-call-away: that is the established bound CR(M) ≤ A·R(A·6^{556M²}) + A·M², which refutes this claim (see the 2026-09-19 referee entry under Attempts).
 ---
 
+**REFUTED** by `thompson-f-coarse-reiter-radius-is-one-ramsey-call-away`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN.** Notation is as in `thompson-f-ramsey-amplification-is-the-ramsey-reiter-gap`: `R = R_{F,{x_0,x_1}}`, `CR` is
 the coarse Reiter radius, and values lie in `[0, ∞]`.
 

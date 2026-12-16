@@ -15,6 +15,8 @@ artifacts:
   - experiments/fpbs-zg-ladder-zeros-2026-09-17/pinch.py
 ---
 
+**REFUTED** by `fpbs-flat-rate-point-exceeds-l2-point-on-free-products`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 OPEN research hypothesis. Let `G` be a nonamenable Cayley graph with simple
 random walk `X_n` and spectral radius `rho`. Write:
 

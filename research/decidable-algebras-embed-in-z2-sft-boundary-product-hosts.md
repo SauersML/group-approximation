@@ -11,6 +11,8 @@ artifacts:
 refuted_by: [cantor-crossed-hosts-of-finite-cd-have-bounded-polynomial-rank]
 ---
 
+**REFUTED** by `cantor-crossed-hosts-of-finite-cd-have-bounded-polynomial-rank`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN.** Let `G` be a finitely generated group with solvable word problem.
 Then there are:
 - a free minimal `Z^2`-SFT `Ω` over `F_2` with `B_Ω = LC(Ω, F_2) ⋊ Z^2` finitely

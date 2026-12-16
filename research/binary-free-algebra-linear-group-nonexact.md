@@ -12,6 +12,8 @@ distinct_from:
   elementary-group-property-t-over-free-algebras: that proves property (T) for EL_3(F_2<x,y>); this asks for the failure of exactness, which property (T) does not decide either way.
 ---
 
+**REFUTED** by `free-algebra-linear-groups-are-exact`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN.** There are `n ≥ 1` and a finitely generated subgroup
 `Γ ≤ GL_n(F_2<x,y>)` that is not exact.
 

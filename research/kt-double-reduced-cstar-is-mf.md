@@ -15,6 +15,8 @@ artifacts:
   - research/artifacts/kt-double-mf-trace-literature-audit-2026-08-30.md
 ---
 
+**REFUTED** by `kt-double-reduced-cstar-is-not-mf`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN.**  For the explicit Kun--Thom pair over `F_2`, put
 
 ```text

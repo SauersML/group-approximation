@@ -12,6 +12,8 @@ refuted_by:
   - dkkms-2to1-value-is-at-least-seed-concentration
 ---
 
+**REFUTED** by `dkkms-2to1-value-is-at-least-seed-concentration`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN.** The notation is that of
 `dkkms-quotient-free-bit-lifts-seed-mass-to-unique-games`. `G(I; l,k,beta)` is
 the folded DKKMS game (TR16-198 §4.2) built on a regular 3LIN instance `I`,

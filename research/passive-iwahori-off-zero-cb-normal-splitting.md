@@ -12,6 +12,8 @@ distinct_from:
   normalized-hs-taylor-remainder-is-not-dimension-free: that proves an L2-only Newton argument is invalid; the operator-norm half of the splitting below is exactly what pays its mixed-norm remainder.
 ---
 
+**REFUTED** by `proper-torus-reynolds-is-edge-refinement`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN; STRONG SUFFICIENT PASSIVE CONDITION.**  Work on the smooth constraint
 manifold `M_(R,S)` of involutions satisfying `XRX=R^(-1)` over one supplied
 exact `BS(1,4)` core `(R,S)`, modulo the genuine gauge.  (There is no

@@ -12,6 +12,8 @@ distinct_from:
   automorphism-twisted-shell-actions-have-finitely-many-orbits: that constrains orbit counts of shell actions twisted by the shift; here the twisting map t is an honest bijection of X fixing x_0, and the constraint is on one finite orbit of the compressed image.
 ---
 
+**REFUTED** by `automorphic-compressions-have-no-approximable-hilbert-hotel` and `finite-actions-kill-schreier-hilbert-hotel-data`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN.** There exist data (HH) as in `schreier-hilbert-hotel-data-give-matricial-compression-rings`:
 
 - a finitely generated `Gamma` with `alpha in Aut(Gamma)`;

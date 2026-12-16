@@ -12,6 +12,8 @@ distinct_from:
   thompson-f-ramsey-radii-in-the-elementary-degree-order: that is the established bookkeeping; this is the open gap it isolates.
 ---
 
+**REFUTED** by `thompson-f-amenability-radii-collapse-to-one-tower-degree`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN.** Notation is as in `thompson-f-ramsey-radii-in-the-elementary-degree-order`: `ψ(t) = R̃_{F,S}(t, 1/t)`,
 the fine Ramsey radius with one test function, and `CR` the coarse Reiter radius, with `S = {x_0, x_1}`.
 

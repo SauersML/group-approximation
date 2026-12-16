@@ -13,6 +13,8 @@ refuted_by:
   - af-by-z2-ample-groupoid-full-group-contains-infinite-kazhdan
 ---
 
+**REFUTED** by `af-by-z2-ample-groupoid-full-group-contains-infinite-kazhdan`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **Status: OPEN.**
 
 ## Statement

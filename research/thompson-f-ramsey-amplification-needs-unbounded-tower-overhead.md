@@ -11,6 +11,8 @@ distinct_from:
   thompson-f-is-amenable: that is the root; this claim implies it (see the route thompson-f-amenable-via-costly-ramsey-amplification) and is strictly stronger unless AMP fails in F.
 ---
 
+**REFUTED** by `thompson-f-coarse-reiter-radius-is-one-ramsey-call-away`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN.** Notation is as in `moore-ramsey-criterion-for-amenability`, with `S = {x_0, x_1}`, `R = R_{F,S}`, `R̃ = R̃_{F,S}`
 and `exp_D` the `D`-fold tower. Values may be `∞`, with `exp_D(∞) = ∞`.
 

@@ -39,6 +39,8 @@ artifacts:
   - research/artifacts/universal-hyperlinearity-audit-2026-08-18.md
 ---
 
+**REFUTED** by `binary-leavitt-unit-group-is-not-hyperlinear`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 OPEN.  Does `L_{F_2}(1,2)^x` -- or its finitely generated nonsofic subgroup
 `G = EL_D(R)` from `openai-leavitt-unit-nonsofic` -- admit normalized
 Hilbert--Schmidt models?  Equivalently, is `L(G)` Connes embeddable?

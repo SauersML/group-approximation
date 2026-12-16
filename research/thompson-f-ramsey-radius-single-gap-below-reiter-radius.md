@@ -13,6 +13,8 @@ distinct_from:
   thompson-f-folner-function-exceeds-every-tower: that says CR is not elementary; this says CR is not elementary relative to R, which is a statement that R is small.
 ---
 
+**REFUTED** by `thompson-f-amenability-radii-collapse-to-one-tower-degree` and `thompson-f-coarse-reiter-radius-is-one-ramsey-call-away`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN.** Notation is as in `thompson-f-ramsey-amplification-is-the-ramsey-reiter-gap`: `S = {x_0, x_1}`,
 `R = R_{F,S}`, `CR` the coarse Reiter radius, values in `[0, ∞]` with `exp_E(∞) = ∞`.
 

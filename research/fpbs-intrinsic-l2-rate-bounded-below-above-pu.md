@@ -11,6 +11,8 @@ distinct_from:
   fpbs-uniform-chemical-stretch-above-pu: that is a geometric sufficient condition for this claim; this is the operator statement actually used by the route
 ---
 
+**REFUTED** by `fpbs-l2-at-pu-kills-intrinsic-rate-and-stretch`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN.**
 
 Notation and definitions as in `fpbs-intrinsic-l2-rate-closed-zero-set`: `T^(R)_t(u,v) = P_t(d_omega(u,v) <= R)` and

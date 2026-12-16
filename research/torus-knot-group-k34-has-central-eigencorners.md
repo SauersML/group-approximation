@@ -12,6 +12,8 @@ distinct_from:
   torus-knot-group-k34-is-matricially-stable: that is a lifting statement which implies this; this asks only for the central spectral corner.
 ---
 
+**REFUTED** by `torus-knot-k34-expander-pair-has-no-eigencorner`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN.**  Let `Q` be a norm matrix corona, and let `X, Y in U(Q)` with
 `X^4 = Y^3 =: u`.  If `u != 1`, then there are a nonzero projection
 `P in {X, Y}' ∩ Q` and `lambda != 1` with `u P = lambda P`.

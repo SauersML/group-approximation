@@ -12,6 +12,8 @@ distinct_from:
   stabilizer-rounding-constant-is-one-over-sqrt2: that is the sharp qubit constant 1/sqrt2; this is the prime-qudit analogue, which grows linearly in d.
 ---
 
+**REFUTED** by `qudit-weyl-rounding-constant-triangular-harper-bound`, as the header of this page already records; see there for how far that proof has been checked. (Status line added 2026-12-16; what follows was written while this was open.)
+
 **OPEN (conjecture with rigorous lower bounds and numerics).** Let `c_d` be the least
 constant such that every explicit Weyl decomposition `K = sum_j c_j g_j` on any number of
 prime-`d` qudits, with weight `W`, has a stabilizer state with
