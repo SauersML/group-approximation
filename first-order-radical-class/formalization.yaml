@@ -48,7 +48,7 @@ sources:
       functions in characteristic 2 and a shorter argument for two normal subgroups. The Lean proof for
       Lean 4.32.0 is in the same repository, folder GroupApproximation/Kourovka639 (commit 1b3c28380,
       16 December 2026). On 16 December
-      2026 two independent searches found no earlier answer to the first question. The newest edition
+      2026 two searches by different AI agents found no earlier answer to the first question. The newest edition
       of the Notebook, of December 2026, prints it without a solution or a comment. Not opened:
       Plotkin's survey in Amer. Math. Soc. Transl. (2) 119 (1983), 89-118; by title, author and year
       it is the translation of a Russian paper of 1973, so it is older than the question. zbMATH was

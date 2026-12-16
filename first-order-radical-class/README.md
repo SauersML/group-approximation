@@ -5,6 +5,8 @@
 `0116bb211d2bf2d6dd481b89993f53702cc6ab96` on 16 December 2026 under Lean 4.37.0 with Mathlib 4.37.0, without errors.
 `sorry` stands only in the Challenge file, the proofs use only the three standard axioms of Lean, and Lean's kernel
 accepted all proofs of this package a second time (Mathlib was not checked again). Later commits change only this file and `formalization.yaml`.
+The build was made when the package had a branch of its own. It has been moved into this folder since, and no Lean file was
+changed.
 The same proof for Lean 4.32.0 is on the main branch, in the folder
 [GroupApproximation/Kourovka639](https://github.com/SauersML/group-approximation/tree/main/GroupApproximation/Kourovka639).
 
@@ -144,7 +146,7 @@ has the same three conditions. Its example is `PSL₂(ℂ)`, and it treats step 
 
 ## Earlier work
 
-On 16 December 2026 we found no earlier answer to the first question, in two independent searches. The newest edition of
+On 16 December 2026 we found no earlier answer to the first question, in two searches by different AI agents. The newest edition of
 the Notebook, of December 2026, prints it without a solution or a comment. The nearest work in print is on other
 structures: Fisher studies radical classes of rings defined by first-order sentences, and Gorbachuk and Komarnitskij, to
 judge by the title, those of modules and abelian groups. We read Nilradical's result page and their sketch of the proof.
