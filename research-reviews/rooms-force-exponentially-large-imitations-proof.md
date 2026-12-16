@@ -17,3 +17,5 @@ One fresh AI agent of the same project read `notes/short-proof/size.tex`. It was
 **Not checked:** `lamps.tex` itself, apart from the definition of the group and the statement of the quoted theorem, both read in a draft (version 8); the lemma on finitely many generators; the sentences about novelty; the note on Brin's `2V` (it read that note later, see `two-tapes-exponential-hs-profile-proof.md` in this folder); the proofs in the two arXiv papers.
 
 **Later change.** After the note on `2V` had been checked, the half-sentence of `size.tex` that called it unreviewed was corrected. Nobody has read that half-sentence again. Nothing in the statements or proofs changed.
+
+**Second later change.** Version 10 of the paper uses the hotel, which `size.tex` had announced as "in preparation". The passage with the two examples now names the commit of each version and puts the hotel first; the formulas for `r_k`, `x_k`, `z_k`, `s_*` are the ones that the reviewer had checked for both groups. The first lines of the section "Is this the truth?" now speak of both groups. The reviewer has not read the new wording. Nothing in the theorem or its proof changed.

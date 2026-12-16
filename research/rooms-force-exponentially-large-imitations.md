@@ -21,9 +21,9 @@ distinct_from:
 
 Here `|m|^2` is the normalized trace of `m*m`; the same holds for the operator norm, which is larger. So an imitation with error `eps > 0` has size at least `exp(kappa/eps^2 - 1)`, and without errors there is none.
 
-**Examples.** The lamp group of `notes/short-proof/lamps.tex` has any number of rooms at a cost that does not depend on `n`.
+**Examples.** The hotel, the group of `notes/short-proof/lamps.tex` since version 10 (commit `4837c72737`), and the lamps in two halves, the group of the version before (commit `78e3865458`), have any number of rooms at a cost that does not depend on `n`.
 
-**What it means.** How large must a finite imitation be before it can hide that `c` ought to be 1? At least this large. For the lamp group this is not the truth: [[lamp-rooms-group-has-no-matrix-imitation]] says that no size is enough. The exact collapse `ĉ = 1` alone does not force large size: the page gives a group with four generators in which `c` is 1 in all exact finite matrices, but size of order `1/eps` allows `ĉ = -1`.
+**What it means.** How large must a finite imitation be before it can hide that `c` ought to be 1? At least this large. For the hotel this is not the truth: [[lamp-rooms-group-has-no-matrix-imitation]] says that no size is enough. The exact collapse `ĉ = 1` alone does not force large size: the page gives a group with four generators in which `c` is 1 in all exact finite matrices, but size of order `1/eps` allows `ĉ = -1`.
 
 **What is new.** Not the order `1/eps^2`. It is proved for `2V` in [[two-tapes-exponential-hs-profile]] (checked by one AI agent, by no human expert), and Douglas and Mghirbi ([arXiv:2610.04271](https://arxiv.org/abs/2610.04271), Theorem A) have it up to powers of `log(1/eps)` for an amenable group, with a nearly matching upper bound. New, as far as we know, are the short proof and the class of groups.
 
