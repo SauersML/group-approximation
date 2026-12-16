@@ -36,7 +36,7 @@ So the order is **a web and not a ladder**: every group `H` gives a notion of ap
 
 ## More computed cases
 
-`W_A` is the lamp group of Kun and Thom with lamps `A`. `D` is a hyperbolic group without sofic quotients (Sandhu and Thom).
+`W_A` is the lamp group of Kun and Thom with lamps `A`. `D` is a [hyperbolic group](../thin-triangles.md) without sofic quotients (Sandhu and Thom).
 
 | Question | Answer |
 |---|---|

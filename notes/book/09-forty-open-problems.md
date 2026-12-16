@@ -88,7 +88,7 @@ When you have something, even a failed attempt, write it down where others find 
 
 ## 9.5 A lifetime
 
-**34. Hyperbolic groups and matrices.** (Chapters 1 and 6) Is every hyperbolic group hyperlinear? For permutations the answer is no. *Why it matters.* Most groups are hyperbolic. So this asks whether matrices can imitate the typical group. *First step.* Learn why cheap copying, and rigidity in its commuting form, cannot occur in a hyperbolic group without elements of finite order **[preprint]** ([page](../../research/known-reasons-do-not-reach-hyperbolic-groups.md)).
+**34. Hyperbolic groups and matrices.** (Chapters 1 and 6) Is every [hyperbolic group](../thin-triangles.md) hyperlinear? For permutations the answer is no. *Why it matters.* Most groups are hyperbolic. So this asks whether matrices can imitate the typical group. *First step.* Learn why cheap copying, and rigidity in its commuting form, cannot occur in a hyperbolic group without elements of finite order **[preprint]** ([page](../../research/known-reasons-do-not-reach-hyperbolic-groups.md)).
 
 **35. Where does the shadow of a random group vanish?** (Chapter 8) Add random relations to a free group. At density $1/2$ the group dies. Do its finite quotients, or its sofic quotients, die before? *Why it matters.* If they do, the typical group in some range is infinite and has no finite picture at all. *First step.* Problem 8. Then the [proof](../../research/random-group-shadow-threshold-is-sharp.md) that for each odd length the change is sudden.
 

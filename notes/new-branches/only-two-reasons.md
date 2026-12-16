@@ -26,7 +26,7 @@ One can always follow the chain of rules that proves `w`, so the price is at mos
 
 | Group | Dehn function | Price function | How |
 |---|---|---|---|
-| free groups, surface groups of genus at least 2, hyperbolic groups | `n` | at most linear | |
+| free groups, surface groups of genus at least 2, [hyperbolic groups](../thin-triangles.md) | `n` | at most linear | |
 | `Z^d`, `d >= 2` | `n^2` | `n^2` | the price of `[a^m,b^n]` in `Z^2` is exactly `mn` (`forcing-constant-is-area-in-dimension-two`) |
 | right-angled Artin groups that are not free; braid groups on at least 3 strands; Thompson's group F | `n^2` | `n^2` | two commuting elements that are independent in the abelianization of a subgroup of finite index |
 | Heisenberg group | `n^3` | `n^3` | an explicit model |

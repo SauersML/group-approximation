@@ -1,6 +1,6 @@
 # One group for a whole class
 
-**The picture.** There is one finitely presented simple group that contains every hyperbolic group. So a single finite list
+**The picture.** There is one finitely presented simple group that contains every [hyperbolic group](../thin-triangles.md). So a single finite list
 of rules knows them all, and one program for the word problem of that one group solves the word problem of every hyperbolic
 group. This stops at the first possible place. Hyperbolic groups are the groups in which area grows slower than the square of
 the length. The next groups are those with quadratic area, and there is nothing between. For them there is no such group

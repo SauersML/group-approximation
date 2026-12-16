@@ -4,7 +4,7 @@ New branch, programme E. First written 2026-12-16, reordered twice the same day 
 
 ## The theorem
 
-Let `G` be a torsion-free hyperbolic group, not cyclic, and let `P` be any class of groups at all: finite groups, matrix groups, amenable groups, free groups. Say that `G` is *residually `P`* if every nontrivial element of `G` survives in some homomorphism to a group in `P`. Then one of two things happens (`near-critical-random-quotients-have-no-shadow`):
+Let `G` be a torsion-free [hyperbolic group](../thin-triangles.md), not cyclic, and let `P` be any class of groups at all: finite groups, matrix groups, amenable groups, free groups. Say that `G` is *residually `P`* if every nontrivial element of `G` survives in some homomorphism to a group in `P`. Then one of two things happens (`near-critical-random-quotients-have-no-shadow`):
 
 - `G` is residually `P`;
 - or the random quotients of `G`, at every density in an interval that ends at the critical density `1/2`, are infinite hyperbolic groups without a single nontrivial homomorphism to a group in `P`, with probability tending to `1`.

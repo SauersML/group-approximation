@@ -1,6 +1,6 @@
 # The wall at exponent two
 
-**The picture.** Between hyperbolic groups and groups with quadratic Dehn function there is no group at all. And exactly at
+**The picture.** Between [hyperbolic groups](../thin-triangles.md) and groups with quadratic Dehn function there is no group at all. And exactly at
 this gap nearly all decidability is lost.
 
 Think of a finite presentation as a finite description of a space. Its Dehn function measures how much area is needed to fill

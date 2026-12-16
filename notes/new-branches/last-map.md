@@ -53,7 +53,7 @@ So at every positive density a random group has no nontrivial orientation-preser
 
 ## Why it may matter
 
-Whether every hyperbolic group is residually finite is an old question, and the answer is no (`torsion-free-non-residually-finite-hyperbolic-group`, OpenAI, September 2026, a preprint with a Lean proof). The dimension turns another road to a counterexample into a question about finite simple groups only.
+Whether every [hyperbolic group](../thin-triangles.md) is residually finite is an old question, and the answer is no (`torsion-free-non-residually-finite-hyperbolic-group`, OpenAI, September 2026, a preprint with a Lean proof). The dimension turns another road to a counterexample into a question about finite simple groups only.
 
 **Consequence** (`density-one-half-is-a-vc-dimension`). Take the maps from a free group onto finite simple groups. If the largest set of words of length `l` that they shatter has at most `q^(cl)` elements, for some `c < 1/2` and infinitely many odd `l`, then there are infinite hyperbolic groups without nontrivial finite quotients. If every hyperbolic group is residually finite, then for every `c < 1/2` and every large odd `l` (how large depends on `M` and `c`) some set of more than `q^(cl)` words is shattered. (This condition is now known to fail (`torsion-free-non-residually-finite-hyperbolic-group`, OpenAI, September 2026, a preprint with a Lean proof), so what follows from it here says nothing; it is kept as written.)
 

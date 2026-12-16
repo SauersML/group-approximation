@@ -101,7 +101,7 @@ So permutations cannot help with the hidden part at all. *Only the labels can ca
 
 So $W_2$ and $W_3$ cannot imitate each other, and $W_2$ lies strictly between the sofic groups and $W_4$. There is no ladder of difficulty here either.
 
-**Copies.** [Sandhu and Thom](https://arxiv.org/abs/2610.24836) found a hyperbolic group $D \ne 1$ without elements of finite order of which nothing is visible to permutations **[preprint]**. Let $D^k$ be the product of $k$ copies of $D$. How well does $D$ imitate $D^2$?
+**Copies.** [Sandhu and Thom](https://arxiv.org/abs/2610.24836) found a [hyperbolic group](../thin-triangles.md) $D \ne 1$ without elements of finite order of which nothing is visible to permutations **[preprint]**. Let $D^k$ be the product of $k$ copies of $D$. How well does $D$ imitate $D^2$?
 
 **Theorem 5.7** **[written here]**, for the group $D$ of Sandhu and Thom **[preprint]**. *$c(D^k | D^m) = m/k$ for $k \ge m$.* ([page](../../research/copies-of-a-hyperbolic-group-are-logarithmically-apart.md))
 

@@ -118,7 +118,7 @@ Can one simple group contain a whole class of groups?
 
 | Class | One simple group for all? |
 |---|---|
-| hyperbolic groups | yes **[written here]**, from Theorem 8.5 ([page](../../research/all-hyperbolic-groups-lie-in-one-fp-simple-group.md)) |
+| [hyperbolic groups](../thin-triangles.md) | yes **[written here]**, from Theorem 8.5 ([page](../../research/all-hyperbolic-groups-lie-in-one-fp-simple-group.md)) |
 | groups of matrices with finitely many generators, over all fields | yes **[written here]**, from Theorem 8.5 ([note](../new-branches/one-group-for-a-whole-class.md)) |
 | residually finite, solvable groups with a finite presentation | no: their word problems can be as hard as one likes (theorem of Kharlampovich, Myasnikov and Sapir) **[published]**; the linked page has a proof of our own **[written here]** ([page](../../research/kms-arbitrarily-hard-fp-rf-groups.md)) |
 | groups with finitely many generators whose word problem can be solved in polynomial time | no **[written here]** ([page](../../research/no-decidable-group-hosts-all-polytime-groups.md)) |
