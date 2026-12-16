@@ -7,7 +7,9 @@ artifacts:
   - research/artifacts/fpbs/docs/global-pivotal-tails-and-volume-defect.md
 ---
 
-OPEN. For every fixed nonamenable Cayley graph, does some p0 in (pc,1) satisfy limsup_n log(1+L_n(p0))/n < (-log rho)/2, where L_n(p0)=sup_(R>=n,pc<=p<=p0) E_p[N_(n,R)|E_(n,R)]/n? The supremum may be infinite. No such universal upper bound is established. This is a sufficient target, not an asserted equivalent formulation.
+**ESTABLISHED (2026-12-16)** by `fpbs-subcritical-pivotal-growth-rate-via-operator-gap`, from the theorem `p_c < p_(2->2)` on every nonamenable Cayley graph (OpenAI, *Nonuniqueness of percolation on nonamenable quasi-transitive graphs*, 24 September 2026, not refereed; `fpbs-operator-threshold-exceeds-pc`). The rate is 0 for every `p0` in `(p_c, p_(2->2))`. The text below was written while this was open.
+
+**Statement.** For every nonamenable Cayley graph some p0 in (pc,1) satisfies limsup_n log(1+L_n(p0))/n < (-log rho)/2, where L_n(p0)=sup_(R>=n,pc<=p<=p0) E_p[N_(n,R)|E_(n,R)]/n. The supremum may be infinite. This is a sufficient target, not an asserted equivalent formulation.
 
 ## Attempts
 

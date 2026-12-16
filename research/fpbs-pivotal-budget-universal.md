@@ -5,7 +5,9 @@ kind: claim
 title: Every nonamenable Cayley graph has a uniform near-critical linear pivotal budget
 ---
 
-OPEN research hypothesis P2. There exist graph-dependent C>0 and p0 in (pc,1) such that for all n>=1, all R>=n and all p in [pc,p0], E[N_piv | o connects to X_n inside B_R]<=Cn. No universal proof is supplied.
+**ESTABLISHED (2026-12-16)** by `fpbs-pivotal-budget-universal-via-operator-gap`, from the theorem `p_c < p_(2->2)` on every nonamenable Cayley graph (OpenAI, *Nonuniqueness of percolation on nonamenable quasi-transitive graphs*, 24 September 2026, not refereed; `fpbs-operator-threshold-exceeds-pc`). The count is even bounded independently of `n`. The text below was written while this was open.
+
+**Statement (P2).** For every nonamenable Cayley graph there exist graph-dependent C>0 and p0 in (pc,1) such that for all n>=1, all R>=n and all p in [pc,p0], E[N_piv | o connects to X_n inside B_R]<=Cn.
 
 ## Attempts
 

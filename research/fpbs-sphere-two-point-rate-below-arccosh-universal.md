@@ -11,7 +11,9 @@ artifacts:
   - research/artifacts/fpbs/docs/gauge-certificates-and-sphere-rate-2026-09-17.md
 ---
 
-**OPEN (kernel G).** For every nonamenable Cayley graph, some `p > p_c` has
+**ESTABLISHED (2026-12-16)** by `fpbs-sphere-rate-below-arccosh-via-right-continuity`, from the theorem `p_c < p_(2->2)` on every nonamenable Cayley graph (OpenAI, *Nonuniqueness of percolation on nonamenable quasi-transitive graphs*, 24 September 2026, not refereed; `fpbs-operator-threshold-exceeds-pc`). It goes through `fpbs-sphere-two-point-rate-right-continuous-universal`, which also uses a corollary of Hutchcroft (2019). The text below was written while this was open.
+
+**Statement (kernel G).** For every nonamenable Cayley graph, some `p > p_c` has
 
 ```text
 limsup_r (1/r) log E_p|K_o ∩ S_r|  <  arccosh(1/rho).

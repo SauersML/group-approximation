@@ -5,14 +5,16 @@ kind: claim
 title: On every nonamenable Cayley graph p_c lies strictly below the relative critical threshold of every infinite amenable subgroup
 distinct_from:
   fpbs-amenable-wq-normal-relative-subcriticality: that asks for the relative gap along one amenable wq-normal subgroup, where it is equivalent to p_c < p_u; this asks for it along every infinite amenable subgroup, including all cyclic ones, and is a necessary condition for the replica meet gap [cap_fin].
-  fpbs-relative-gap-along-any-subgroup-separates: that proves the relative gap along one infinite subgroup implies p_c < p_u; this is the open universal statement that the gap holds along every amenable subgroup.
+  fpbs-relative-gap-along-any-subgroup-separates: that proves the relative gap along one infinite subgroup implies p_c < p_u; this is the universal statement that the gap holds along every amenable subgroup.
   fpbs-replica-meet-threshold-gap-universal: that is [cap_fin], a.s. finiteness of a k-replica meet above p_c; this is implied by it through fpbs-meet-threshold-capped-by-amenable-relative-threshold, and is not known to imply it.
   fpbs-benjamini-schramm-universal: that is p_c < p_u; this implies it on every group with an infinite amenable subgroup, and is not known to follow from it.
 artifacts:
   - research/artifacts/fpbs/docs/replica-meet-amenable-caps-2026-09-19.md
 ---
 
-**OPEN (RG).** Let `G = Cay(Gamma,S)` for a finitely generated nonamenable
+**ESTABLISHED (2026-12-16)** by `fpbs-amenable-subgroup-relative-gap-via-operator-gap`, from the theorem `p_c < p_(2->2)` on every nonamenable Cayley graph (OpenAI, *Nonuniqueness of percolation on nonamenable quasi-transitive graphs*, 24 September 2026, not refereed; `fpbs-operator-threshold-exceeds-pc`). The text below was written while this was open.
+
+**Statement (RG).** Let `G = Cay(Gamma,S)` for a finitely generated nonamenable
 group `Gamma`. For every infinite amenable subgroup `H <= Gamma`,
 
 ```text

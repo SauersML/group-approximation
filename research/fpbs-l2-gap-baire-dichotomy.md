@@ -11,9 +11,11 @@ artifacts:
   - research/artifacts/fpbs-l2-gap-baire-dichotomy-proof-attempt-2026-09-17.md
 ---
 
-**OPEN.** A drafted proof (Theorems 2.1 and 2.2 of
+**ESTABLISHED (2026-12-16)** by `fpbs-l2-gap-baire-dichotomy-via-operator-gap`, from the theorem `p_c < p_(2->2)` on every nonamenable Cayley graph (OpenAI, *Nonuniqueness of percolation on nonamenable quasi-transitive graphs*, 24 September 2026, not refereed; `fpbs-operator-threshold-exceeds-pc`). **Only items 1 to 3 are established.** In item 1 the good case (a) always holds, and the kernel in item 2 is empty. The last paragraph does not follow from items 1 to 3 (referees, 17 September 2026) and is not part of the claim. Since there are no failures, it is now empty. The text below was written while this was open.
+
+**History.** A drafted proof (Theorems 2.1 and 2.2 of
 `research/artifacts/fpbs-l2-baire-kernel-2026-09-17.md`) is recorded as an
-attempt (see Attempts). It is not established because two referee lenses
+attempt (see Attempts). It was not accepted then because two referee lenses
 refuted the claim as written: the closing "never isolated" sentence does not
 follow from the theorems.
 
@@ -42,7 +44,7 @@ compact, and its members are infinite nonamenable groups. Let
    empty, that is, if and only if every point of `X_{k,eta}` has a
    neighbourhood inside some `U_{M,delta}`.
 
-This is a reframing, not a proof of any gap. It says that a failure of the l2
+**Withdrawn paragraph, not part of the claim.** This is a reframing, not a proof of any gap. It says that a failure of the l2
 gap on Cayley graphs is never isolated in the marked-group topology: it lies in
 a kernel on which failures are comeager. Any fixed-constant certificate on an
 open set of marked groups shrinks the kernel.

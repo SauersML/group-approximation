@@ -10,7 +10,9 @@ artifacts:
   - research/artifacts/fpbs/docs/tree-projected-branching-numerics-2026-09-12.md
 ---
 
-**OPEN.** Let `Gamma`, `H = <z>` and `S` be as in
+**ESTABLISHED (2026-12-16)** by `fpbs-tree-projected-sphere-bubble-via-operator-gap`, from the theorem `p_c < p_(2->2)` on every nonamenable Cayley graph (OpenAI, *Nonuniqueness of percolation on nonamenable quasi-transitive graphs*, 24 September 2026, not refereed; `fpbs-operator-threshold-exceeds-pc`). The text below was written while this was open.
+
+**Statement.** Let `Gamma`, `H = <z>` and `S` be as in
 `fpbs-tree-projected-sphere-bubble-l2-equivalence`: `Gamma/H = F_n`, and the
 image of `S` lies in a free basis, its inverses and `1`. Then there is `R >= 1`
 with

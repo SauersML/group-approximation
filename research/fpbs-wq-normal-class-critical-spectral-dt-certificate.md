@@ -4,14 +4,16 @@ id: fpbs-wq-normal-class-critical-spectral-dt-certificate
 kind: claim
 title: Cayley graphs of nonamenable groups with an infinite amenable wq-normal subgroup admit a critical spectral DT certificate
 distinct_from:
-  fpbs-nonamenability-bounds-critical-connectivity-operator: that asks for ||T_(p_c)|| < infinity on all nonamenable graphs; this asks for one finite set S whose boundary measure at p_c has spectral radius below one, which implies that bound on the graphs of this class (the converse is open).
+  fpbs-nonamenability-bounds-critical-connectivity-operator: that asks for ||T_(p_c)|| < infinity on all nonamenable graphs; this asks for one finite set S whose boundary measure at p_c has spectral radius below one, which implies that bound on the graphs of this class (and the converse holds, by item 3 of fpbs-spectral-dt-threshold-equals-l2-threshold).
   fpbs-critical-sphere-fibre-operator-below-one: that is a norm condition on the full critical two-point function over a hyperbolic quotient; this is a spectral-radius condition on finite-volume connection probabilities with no hyperbolicity.
   fpbs-amenable-wq-normal-relative-subcriticality: that is the relative susceptibility statement; this finite-volume certificate implies it, is blind to H, and also implies the critical l2 bound.
 artifacts:
   - research/artifacts/fpbs-spectral-dt-certificate-2026-09-17.md
 ---
 
-**OPEN.** Let `Gamma` be a nonamenable finitely generated group with an
+**ESTABLISHED (2026-12-16)** by `fpbs-wq-normal-spectral-dt-certificate-via-operator-gap`, from the theorem `p_c < p_(2->2)` on every nonamenable Cayley graph (OpenAI, *Nonuniqueness of percolation on nonamenable quasi-transitive graphs*, 24 September 2026, not refereed; `fpbs-operator-threshold-exceeds-pc`). It holds for every nonamenable finitely generated group; the subgroup is not needed. The text below was written while this was open.
+
+**Statement.** Let `Gamma` be a nonamenable finitely generated group with an
 infinite amenable wq-normal subgroup, and `D` a finite symmetric generating set.
 Then there is a finite `S` containing `o` with
 
@@ -54,8 +56,8 @@ Equivalently, `p_c < p_sDT` in the notation of
   This answers the board need for a certificate on `F_2 x Z` (existence only).
   An explicit `R` would need an upper bound on `||T_{p_c}||`; none is recorded.
   Nothing is gained outside product generating sets, where
-  `p_c < p_{2->2}` is itself open. The claim stays OPEN: it is equivalent,
-  graph by graph, to Hutchcroft's conjecture on the class.
+  `p_c < p_{2->2}` is itself open. The claim is equivalent, graph by graph, to Hutchcroft's conjecture on
+  the class; that conjecture was open when this was written.
 * **Quotient certificates do not help.** For normal `H`,
   `fpbs-quotient-dt-threshold-is-quotient-l2-threshold` shows the
   quotient certificate threshold is `p^Q_(2->2)(H;G)`. By blindness that is at

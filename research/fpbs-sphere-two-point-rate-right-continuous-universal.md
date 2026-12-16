@@ -10,7 +10,9 @@ artifacts:
   - research/artifacts/fpbs/docs/gauge-certificates-and-sphere-rate-2026-09-17.md
 ---
 
-**OPEN (kernel EG).** For every nonamenable Cayley graph,
+**ESTABLISHED (2026-12-16)** by `fpbs-sphere-rate-right-continuous-via-operator-gap`, from the theorem `p_c < p_(2->2)` on every nonamenable Cayley graph (OpenAI, *Nonuniqueness of percolation on nonamenable quasi-transitive graphs*, 24 September 2026, not refereed; `fpbs-operator-threshold-exceeds-pc`). So `g(p_c) = 0` as well. The step from there is a corollary of Hutchcroft (2019). The text below was written while this was open.
+
+**Statement (kernel EG).** For every nonamenable Cayley graph,
 `g(p) = limsup_r (1/r) log E_p|K_o ∩ S_r|` tends to `0` as `p` decreases to
 `p_c`.
 
@@ -23,7 +25,7 @@ artifacts:
 - **(EG0)** `g(p_c) = 0`. The lower bound `g(p_c) >= 0` is established.
   `g(p_c) <= 0` would follow from Hutchcroft's critical bound
   `tau_{p_c}(o,x) <= gr^{-|x|}` (arXiv:1603.00555), which is not re-verified
-  here.
+  here. (2026-12-16: a pointwise bound of this kind is false in general, see Attempts. Now `g(p_c) <= 0` follows from a corollary of Hutchcroft, `cor:logbound` in the source of arXiv:1904.05804: `E_{p_c}|K_v ∩ B(v,n)| <= C n`.)
 - **(EG1)** Right-continuity at `p_c` of the nondecreasing function `g`.
 
 It holds on regular trees, where `g(p) = log((d-1)p)`.

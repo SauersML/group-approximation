@@ -9,7 +9,9 @@ distinct_from:
   fpbs-integrated-sensitivity-iff-subscale-chemical-saturation: that (SE) asks walk-averaged chemical slope o(1/epsilon) for all small epsilon; this asks slope below about p_c log(gr)/epsilon for one pair per radius at a single t
 ---
 
-**OPEN (kernel CS).** Notation as in
+**ESTABLISHED (2026-12-16)** by `fpbs-worst-pair-chemical-slope-via-operator-gap`, from the theorem `p_c < p_(2->2)` on every nonamenable Cayley graph (OpenAI, *Nonuniqueness of percolation on nonamenable quasi-transitive graphs*, 24 September 2026, not refereed; `fpbs-operator-threshold-exceeds-pc`). In fact the slope stays bounded as `t` decreases to `p_c`, so the order `epsilon^(-1/2)` suggested below is not the true one. The step from there is a proposition of Hutchcroft (2019). The text below was written while this was open.
+
+**Statement (kernel CS).** Notation as in
 `fpbs-worst-pair-critical-rate-and-chemical-slope-tradeoff`. For every Cayley
 graph of a finitely generated nonamenable group there is `t in (p_c,1)` with
 
