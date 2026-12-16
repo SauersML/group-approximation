@@ -114,6 +114,9 @@ order that multiplication from one side respects, and it is not hyperlinear, hen
 errors are averaged (whether this group is MF is open; three fresh AI agents read a longer first proof and two
 of them the present shorter one, no human expert has read either; we found no earlier example).
 
+Which classes of groups are safe? [One table](notes/which-classes-are-safe.md) says for about 30 well-known
+classes whether all their groups are sofic, hyperlinear or MF, with a source for each answer.
+
 ## For experts: the older paper on MF groups
 
 [`non_mf_groups_exist.tex`](non_mf_groups_exist.tex) answers the
