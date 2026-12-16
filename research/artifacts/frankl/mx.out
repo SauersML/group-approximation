@@ -1,0 +1,5 @@
+n=2 slack by k: 0 0  | min slack 0
+n=3 slack by k: 0 0 0 0  | min slack 0
+n=4 slack by k: 0 0 0 0 0 0 -1 0  | min slack -1
+n=5 slack by k: 0 0 0 0 0 0 0 0 0 0 -1 0 -1 -2 -1 0  | min slack -2
+n=6 slack by k: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1 0 -2 -2 -1 0 -2 -2 -3 -4 -3 -2 -1 0  | min slack -4

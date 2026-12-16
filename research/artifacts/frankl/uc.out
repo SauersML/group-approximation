@@ -1,0 +1,30 @@
+n=3 families=61
+  k=1 beta=0.1250 min(I+sum|d|)=1.5000  maxT/2^n=0.3750  arg=00000001
+  k=2 beta=0.2500 min(I+sum|d|)=1.5000  maxT/2^n=0.5000  arg=00000081
+  k=3 beta=0.3750 min(I+sum|d|)=2.5000  maxT/2^n=0.5000  arg=00000051
+  k=4 beta=0.5000 min(I+sum|d|)=2.0000  maxT/2^n=0.5000  arg=00000055
+  k=5 beta=0.6250 min(I+sum|d|)=2.5000  maxT/2^n=0.3750  arg=000000d5
+n=4 families=2480
+  k=2 beta=0.1250 min(I+sum|d|)=1.0000  maxT/2^n=0.3750  arg=00008001
+  k=3 beta=0.1875 min(I+sum|d|)=1.7500  maxT/2^n=0.4375  arg=00008101
+  k=4 beta=0.2500 min(I+sum|d|)=1.5000  maxT/2^n=0.5000  arg=0000c003
+  k=5 beta=0.3125 min(I+sum|d|)=2.2500  maxT/2^n=0.5000  arg=0000c203
+  k=6 beta=0.3750 min(I+sum|d|)=2.2500  maxT/2^n=0.5000  arg=0000e00d
+  k=7 beta=0.4375 min(I+sum|d|)=2.5000  maxT/2^n=0.5000  arg=00005551
+  k=8 beta=0.5000 min(I+sum|d|)=2.0000  maxT/2^n=0.5000  arg=00005555
+  k=9 beta=0.5625 min(I+sum|d|)=2.5000  maxT/2^n=0.4375  arg=0000d555
+n=5 families=1385552
+  k=4 beta=0.1250 min(I+sum|d|)=1.0000  maxT/2^n=0.3750  arg=c0000003
+  k=5 beta=0.1562 min(I+sum|d|)=1.5000  maxT/2^n=0.4062  arg=c0020003
+  k=6 beta=0.1875 min(I+sum|d|)=1.5000  maxT/2^n=0.4375  arg=e000000d
+  k=7 beta=0.2188 min(I+sum|d|)=1.7500  maxT/2^n=0.4688  arg=e000000f
+  k=8 beta=0.2500 min(I+sum|d|)=1.5000  maxT/2^n=0.5000  arg=f000000f
+  k=9 beta=0.2812 min(I+sum|d|)=2.0000  maxT/2^n=0.5000  arg=f008000f
+  k=10 beta=0.3125 min(I+sum|d|)=2.1250  maxT/2^n=0.5000  arg=f800008f
+  k=11 beta=0.3438 min(I+sum|d|)=2.3750  maxT/2^n=0.5000  arg=f80000cf
+  k=12 beta=0.3750 min(I+sum|d|)=2.2500  maxT/2^n=0.5000  arg=fc0000f3
+  k=13 beta=0.4062 min(I+sum|d|)=2.5000  maxT/2^n=0.5000  arg=fc0000fb
+  k=14 beta=0.4375 min(I+sum|d|)=2.3750  maxT/2^n=0.5000  arg=fe0000fd
+  k=15 beta=0.4688 min(I+sum|d|)=2.3750  maxT/2^n=0.5000  arg=55555551
+  k=16 beta=0.5000 min(I+sum|d|)=2.0000  maxT/2^n=0.5000  arg=55555555
+  k=17 beta=0.5312 min(I+sum|d|)=2.3750  maxT/2^n=0.4688  arg=d5555555

@@ -1,0 +1,9 @@
+# Evidence for the dense case of Frankl's conjecture
+
+Small searches. They are evidence, not proof. Notation as in research/frankl-boundary-bias.md: A is a set of k vertices of the n-cube, I + B = 2(|boundary of A| + sum |d_i|)/2^n, and g is the conjectured lower bound for it.
+
+- ib2.c, ib2.out: least I + B found for each size k, against g. n = 3, 4: all sets. n = 5, 6: simulated annealing, so the printed value is an upper bound for the minimum. No value is below g; equality occurs at every even k for n = 4, 5, 6. The range n <= 6 is now proved (research/frankl-boundary-bias-small-cases.md).
+- maxform_check.py, maxform_check.out: exact, n = 4. The inequality holds for all sets with k <= 8. The version with the largest |d_i| in place of the sum fails, for k = 7 only.
+- mx.c, mx.out: the same max version for n = 2 to 6; a negative entry is a violation at that size. All sets for n <= 4, annealing for n = 5, 6.
+- uc.c, uc.out: all union-closed families that contain the empty set, for ground sets of 3, 4 and 5 elements (61, 2480 and 1385552 families). For each size: the least I + B, and the largest number of outside sets covering a member, divided by 2^n. For densities strictly between 1/4 and 1/2 the least I + B is at least 2 here, with equality only for n = 5, k = 9; arbitrary sets go lower (n = 5, k = 10: 1.875).
+- tree_counterexample.py, tree_counterexample.out: exact check of the 32-point set in dimension 6 on which the decision-tree statement fails.
