@@ -9,7 +9,7 @@ distinct_from:
   simple-kazhdan-groups-have-full-mf-radical: that proves full MF radical for simple Kazhdan groups, none of which is known to be hyperbolic; this asks for a hyperbolic Kazhdan group without finite quotients, which is non-MF by Ozawa--Thom (premise refuted 2026-09-12, see body)
 ---
 
-**ESTABLISHED (2026-12-15)** through `kazhdan-quotientless-hyperbolic-via-common-quotient`. A stronger example is `kazhdan-hyperbolic-group-with-no-sofic-quotient`.
+**ESTABLISHED (2026-12-15)** through `kazhdan-quotientless-hyperbolic-via-common-quotient`. A stronger example is `kazhdan-hyperbolic-group-with-no-sofic-quotient`. This rests on a preprint of OpenAI, 23 September 2026, which has a Lean proof.
 
 Exhibit an infinite word-hyperbolic group `Q` with property `(T)` such that
 every homomorphism from `Q` to a finite group is trivial.

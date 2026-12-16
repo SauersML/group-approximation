@@ -4,7 +4,7 @@ id: torsion-free-nonsofic-hyperbolic-group
 kind: claim
 title: "Sandhu--Thom: a finite locally CAT(-1) triangle complex has a torsion-free word-hyperbolic fundamental group that is not sofic"
 distinct_from:
-  nonsofic-hyperbolic-group: that asks for any nonsofic hyperbolic group; this is the full published statement, which adds torsion-freeness and a finite two-dimensional locally CAT(-1) classifying space
+  nonsofic-hyperbolic-group: that asks for any nonsofic hyperbolic group; this is the full statement of the preprint, which adds torsion-freeness and a finite two-dimensional locally CAT(-1) classifying space
   torsion-free-non-residually-finite-hyperbolic-group: that asks only for failure of residual finiteness, which is weaker because residually finite groups are sofic
 ---
 

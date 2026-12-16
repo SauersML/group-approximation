@@ -3,15 +3,19 @@ rg: 2
 id: thompson-v-not-hyperlinear
 kind: claim
 title: Thompson's group V is not hyperlinear
+refuted_by:
+  - thompson-v-hyperlinear
 distinct_from:
   thompson-v-one-word-strict-hs-ceiling: that is the quantitative one-word energy ceiling for a fixed finite presentation; this is the qualitative approximation property. The binary trace face makes them equivalent, but the ceiling is the form an estimate can target, while this is the form other groups and branches consume.
-  thompson-v-not-lef: that excludes exact local embeddings into finite groups, a classical and established fact; this excludes approximate unitary models in normalized Hilbert--Schmidt norm, which is open.
+  thompson-v-not-lef: that excludes exact local embeddings into finite groups, a classical and established fact; this excludes approximate unitary models in normalized Hilbert--Schmidt norm, which is refuted.
   leavitt-hyperlinear-branch-implies-thompson-v-hyperlinear: that records what the hyperlinear branch of the Leavitt fork would cost; this is the opposite answer for V itself, which selects the stable branch.
 artifacts:
   - research/artifacts/thompson-v-one-word-ce-frontier-2026-08-21.md
 ---
 
-**OPEN.** Thompson's group `V = G_(2,1)` admits no injective homomorphism into
+**REFUTED (2026-12-15)** by `thompson-v-hyperlinear`, which rests on the preprint arXiv:2610.25415. The statement and notes below are kept as history.
+
+Thompson's group `V = G_(2,1)` admits no injective homomorphism into
 a tracial matrix ultraproduct `prod_omega (M_n, tr_n)`.
 
 ## Why this is the cheapest nonhyperlinearity test in the graph

@@ -9,7 +9,7 @@ distinct_from:
   thompson-f-ramsey-amplification-needs-unbounded-tower-overhead: that concerns Ramsey-function amplification; this concerns the Følner function itself.
 ---
 
-**ESTABLISHED (2026-12-15)** through `thompson-f-folner-ackermann-from-nonamenability`. This is the trivial case below: `F` is not amenable, so the function is infinite from some point on.
+**ESTABLISHED (2026-12-15)** through `thompson-f-folner-ackermann-from-nonamenability`. This is the trivial case below: `F` is not amenable, so the function is infinite from some point on. This rests on OpenAI's proof that `F` is not amenable, a preprint with a Lean proof.
 
 For the generating set `Γ = {x0^±1, x1^±1}`, and hence for every finite generating
 set, the function

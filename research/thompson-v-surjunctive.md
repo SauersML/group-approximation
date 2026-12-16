@@ -14,7 +14,7 @@ artifacts:
   - research/artifacts/surjunctivity-permanence-envelope-2026-09-12.md
 ---
 
-**ESTABLISHED (2026-12-15)** through `thompson-v-surjunctive-from-soficity`. `V` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415.
+**ESTABLISHED (2026-12-15)** through `thompson-v-surjunctive-from-soficity`. `V` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415, a preprint.
 
 For every finite alphabet `A`, every injective cellular automaton
 `A^V -> A^V` over Thompson's group `V = G_(2,1)` is surjective.

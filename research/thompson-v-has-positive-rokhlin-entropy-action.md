@@ -13,7 +13,7 @@ artifacts:
   - research/artifacts/rokhlin-co-amenable-ascent-and-thompson-v-2026-09-12.md
 ---
 
-**ESTABLISHED (2026-12-15)** through `thompson-v-positive-rokhlin-entropy-from-soficity`. `V` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415.
+**ESTABLISHED (2026-12-15)** through `thompson-v-positive-rokhlin-entropy-from-soficity`. `V` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415, a preprint.
 
 Some free ergodic p.m.p. action of Thompson's group `V = G_(2,1)` on a standard probability space has positive Rokhlin entropy.
 

@@ -3,6 +3,8 @@ rg: 2
 id: thompson-v-r5-a6-seam-pointwise-synchronization
 kind: claim
 title: R5 synchronizes adjacent Carmichael A5 charts across their A6 seam
+refuted_by:
+  - thompson-v-hyperlinear
 distinct_from:
   thompson-v-r5-coherent-carmichael-family: that asks directly for one global unbounded Carmichael family; this asks for contextual three-generator charts with pointwise consistency on every adjacent overlap.
   thompson-v-r5-coherent-alternating-packet: that asks for all swap names and the full symmetric-group multiplication table; this asks only for adjacent A5 charts in the common-pivot Carmichael star.
@@ -12,6 +14,8 @@ distinct_from:
   common-pivot-r2-r3-data-preserve-a6-label-swap: that strengthens the five-dimensional firewall by adding exact contextual R2 arms and exact R3 binary refinements; this claim now specifically requires a genuinely shared label endpoint rather than a permutation-invariant common pivot.
   finite-s6-selector-centralizer-pins-common-pivot-arm: that gives a positive fixed-packet alternative to literal endpoint sharing; this claim is completed by it only if the same three selector occurrences can be retained across both contextual charts.
 ---
+
+**REFUTED (2026-12-15)** by `thompson-v-hyperlinear`, which rests on the preprint arXiv:2610.25415. By `pointwise-a5-overlap-globalizes-carmichael-family` the charts would give `thompson-v-r5-coherent-carmichael-family`, which is refuted. The statement and notes below are kept as history.
 
 In the Bleak--Quick presentation of Thompson `V`, put
 

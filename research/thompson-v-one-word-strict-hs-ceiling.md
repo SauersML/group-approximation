@@ -3,6 +3,8 @@ rg: 2
 id: thompson-v-one-word-strict-hs-ceiling
 kind: claim
 title: Bound one nontrivial Thompson-V word strictly below regular Hilbert--Schmidt energy
+refuted_by:
+  - thompson-v-hyperlinear
 artifacts:
   - research/artifacts/thompson-v-one-word-ce-frontier-2026-08-21.md
 distinct_from:
@@ -10,6 +12,8 @@ distinct_from:
   thompson-v-not-lef: that rules out finite local embeddings and operator-norm-separated exact models; this is a normalized-HS statement about approximate unitary representations.
   thompson-pauli-prefix-rounding-has-polynomial-cost: that rounds addressed Pauli data carried by V prefix words; this target concerns the bare group V and one ordinary group word.
 ---
+
+**REFUTED (2026-12-15)** by `thompson-v-hyperlinear`, which rests on the preprint arXiv:2610.25415. By `thompson-v-ce-one-word-trace-face-is-binary` the bound would make `V` nonhyperlinear. The statement and notes below are kept as history.
 
 Fix a finite presentation `V=<X|R>` and one word `w!=1`. Prove that there are
 `epsilon>0` and `delta>0` such that every finite-dimensional unitary tuple

@@ -3,6 +3,8 @@ rg: 2
 id: thompson-v-r5-coherent-carmichael-family
 kind: claim
 title: Compile arbitrarily large Carmichael families from the Bleak--Quick R5 presentation
+refuted_by:
+  - thompson-v-hyperlinear
 artifacts:
   - research/artifacts/thompson-v-r5-coherent-alternating-packet-2026-08-21.md
 distinct_from:
@@ -10,6 +12,8 @@ distinct_from:
   affine-clone-model-defeats-pure-thompson-prefix-error-spreading: that realizes context-local clone and finite leaf-permutation packets with private gauges; this claim requires all Carmichael generators to be literal matrix conjugates of one fixed Bleak--Quick generator in a single presentation model.
   gowers-hatami-finite-group-hs-stability: no finite-group exactification is used here; compact packing in the original matrix dimension is enough once the Carmichael family exists.
 ---
+
+**REFUTED (2026-12-15)** by `thompson-v-hyperlinear`, which rests on the preprint arXiv:2610.25415. By `thompson-carmichael-collapse` the families would force `U(b)` to the identity in every model, and then `V` would not be hyperlinear. The statement and notes below are kept as history.
 
 In the Bleak--Quick presentation let `b=(01 10 11)`.  Prove constants
 `C,delta_0>0`, independent of family size and matrix dimension, such that the

@@ -10,7 +10,7 @@ distinct_from:
   thompson-v-not-hyperlinear: that is nonhyperlinearity of V, implied by this one because F <= V.
 ---
 
-**REFUTED (2026-12-15)** by `thompson-f-is-hyperlinear`. `F` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415, hence hyperlinear. The statement and notes below are kept as history.
+**REFUTED (2026-12-15)** by `thompson-f-is-hyperlinear`. `F` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415, a preprint, hence hyperlinear. The statement and notes below are kept as history.
 
 Thompson's group `F` admits no injective homomorphism into a tracial matrix ultraproduct.
 

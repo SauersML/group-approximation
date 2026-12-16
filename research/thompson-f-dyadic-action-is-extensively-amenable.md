@@ -12,7 +12,7 @@ refuted_by:
   - thompson-f-is-not-amenable
 ---
 
-**REFUTED (2026-12-15)** by `thompson-f-is-not-amenable`. By `thompson-f-amenable-iff-dyadic-action-extensively-amenable` the claim is equivalent to amenability of `F`. OpenAI's proof refutes it directly. The statement and notes below are kept as history.
+**REFUTED (2026-12-15)** by `thompson-f-is-not-amenable`. By `thompson-f-amenable-iff-dyadic-action-extensively-amenable` the claim is equivalent to amenability of `F`. OpenAI's proof, a preprint with a Lean proof, refutes it directly. The statement and notes below are kept as history.
 
 The action of `F` on the dyadic rationals `D ⊂ (0,1)` is extensively amenable. That is, some
 `F`-invariant mean on the finite subsets of `D` gives full weight to the subsets containing any given

@@ -3,6 +3,8 @@ rg: 2
 id: thompson-v-r5-coherent-alternating-packet
 kind: claim
 title: Synchronize the Bleak--Quick R5 swap complex into a uniform alternating packet
+refuted_by:
+  - thompson-v-hyperlinear
 artifacts:
   - research/artifacts/thompson-v-r5-coherent-alternating-packet-2026-08-21.md
 distinct_from:
@@ -10,6 +12,8 @@ distinct_from:
   affine-clone-model-defeats-pure-thompson-prefix-error-spreading: that exact countermodel covers context-local split, conjugacy, and leaf-permutation axioms; this claim requires global synchronization through the Bleak--Quick overlap and R5 collision cells.
   gowers-hatami-finite-group-hs-stability: that exactifies an all-pairs approximate map once supplied; this claim constructs such maps from one fixed V-presentation model with constants independent of packet size.
 ---
+
+**REFUTED (2026-12-15)** by `thompson-v-hyperlinear`, which rests on the preprint arXiv:2610.25415. By `thompson-v-r5-cap-implies-one-word-collapse` the packets would force `U(a)` to the identity in every model, and then `V` would not be hyperlinear. The statement and notes below are kept as history.
 
 Fix the Bleak--Quick prefix-transposition presentation `V=<X|R>` with relation
 families R1--R5, and let `a=(00 01)`.  Prove constants `C,delta_0>0`,

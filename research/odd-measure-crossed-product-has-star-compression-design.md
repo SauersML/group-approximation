@@ -3,6 +3,8 @@ rg: 2
 id: odd-measure-crossed-product-has-star-compression-design
 kind: claim
 title: The odd-measure crossed product carries a star compression design below the cylinder idempotent
+refuted_by:
+  - thompson-v-carries-ternary-nonaugmentation-rank-function
 distinct_from:
   odd-measure-crossed-product-unit-below-cylinder-idempotent: that asks for any b', c' with c' q_[0] b' = eps_-; this asks for the self-adjoint special case x* x = eps_- with q_[0] x = x, which is sufficient and is constrained by the weight theorem.
   star-compression-designs-need-weight-four-colliding-columns: that is the established set of necessary conditions on every star design; this is the open existence question.
@@ -10,7 +12,9 @@ artifacts:
   - research/artifacts/odd-measure-star-compression-designs-2026-09-12.md
 ---
 
-**OPEN.** Exhibit `x in B = C(M_-, F_3) ⋊_alg V`, the signed Thompson crossed product, with
+**REFUTED (2026-12-15)** by `thompson-v-carries-ternary-nonaugmentation-rank-function`, which rests on the preprint arXiv:2610.25415. By `star-compression-design-solves-odd-measure-target` a design would give `odd-measure-crossed-product-unit-below-cylinder-idempotent`, which is refuted. The statement and notes below are kept as history.
+
+Exhibit `x in B = C(M_-, F_3) ⋊_alg V`, the signed Thompson crossed product, with
 
     x* x = eps_-     and     q_[0] x = x,
 

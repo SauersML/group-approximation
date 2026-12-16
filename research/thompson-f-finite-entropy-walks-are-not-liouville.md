@@ -9,7 +9,7 @@ distinct_from:
   thompson-f-is-not-amenable: that is non-amenability, which forbids Liouville measures of every kind; this only forbids finite-entropy ones, and it would not decide amenability, since some amenable groups admit no finite-entropy Liouville measure (Erschler 2004).
 ---
 
-**ESTABLISHED (2026-12-15)** through `thompson-f-not-liouville-from-nonamenability`. No nondegenerate measure on `F` is Liouville, with finite entropy or not.
+**ESTABLISHED (2026-12-15)** through `thompson-f-not-liouville-from-nonamenability`. No nondegenerate measure on `F` is Liouville, with finite entropy or not. This rests on OpenAI's proof that `F` is not amenable, a preprint with a Lean proof.
 
 Let `µ` be a probability measure on `F` with `H(µ) < ∞` and `sgr supp µ = F`. Then `(F, µ)` has a
 nonconstant bounded harmonic function.

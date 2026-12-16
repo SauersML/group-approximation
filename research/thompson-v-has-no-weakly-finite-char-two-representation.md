@@ -15,7 +15,7 @@ artifacts:
   - research/artifacts/thompson-v-weakly-finite-representations-2026-09-16.md
 ---
 
-**REFUTED (2026-12-15)** by `thompson-v-modular-group-algebras-are-stably-finite`. `V` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415. The statement and notes below are kept as history.
+**REFUTED (2026-12-15)** by `thompson-v-modular-group-algebras-are-stably-finite`. `V` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415, a preprint. The statement and notes below are kept as history.
 
 Let `W` be a unital ring with `2 · 1 = 0` that is weakly finite: `XY = I_n` implies `YX = I_n` for
 square matrices of every size. Then every group homomorphism `V -> W^x` is trivial.

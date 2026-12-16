@@ -12,7 +12,7 @@ refuted_by:
   - thompson-f-is-not-amenable
 ---
 
-**REFUTED (2026-12-15)** by `thompson-f-is-not-amenable`. By `jones-subgroup-coamenable-iff-thompson-f-amenable` the claim is equivalent to amenability of `F`. So the answer to the question in Remark 4.7 of Aiello, Brothier and Conti is no. The statement and notes below are kept as history.
+**REFUTED (2026-12-15)** by `thompson-f-is-not-amenable`. By `jones-subgroup-coamenable-iff-thompson-f-amenable` the claim is equivalent to amenability of `F`. So the answer to the question in Remark 4.7 of Aiello, Brothier and Conti is no. This rests on OpenAI's proof that `F` is not amenable, a preprint with a Lean proof. The statement and notes below are kept as history.
 
 The homogeneous space `F/\vec F` of Jones' oriented subgroup (`\vec F ≅ F_3`, the vacuum stabilizer
 of Jones' chromatic representation at `Q = 2`) carries an `F`-invariant mean. Equivalently, `1_F ≺ λ_(F/\vec F)`.

@@ -10,7 +10,7 @@ distinct_from:
   thompson-f-amenable-iff-group-ring-is-ore: that is an established reformulation of amenability as the Ore condition in K[F]; this is the question as posed on Zaremsky's list, which that reformulation does not answer.
 ---
 
-**ESTABLISHED (2026-12-15)** through `zaremsky-2-01-by-no`. The answer is no.
+**ESTABLISHED (2026-12-15)** through `zaremsky-2-01-by-no`. The answer is no. This rests on OpenAI's proof that `F` is not amenable, a preprint with a Lean proof.
 
 M. C. B. Zaremsky, *Some open problems* (version of July 12, 2026,
 https://zaremsky.github.io/open_problems.pdf), Section 2 (Thompson groups),

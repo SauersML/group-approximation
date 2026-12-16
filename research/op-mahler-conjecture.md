@@ -10,7 +10,7 @@ Let `n >= 1`. For a convex body `K ⊂ R^n` (compact, convex, nonempty interior)
 1. **Symmetric form.** If `K = -K`, then `|K| |K°| >= 4^n/n!`, with equality iff `K` is an invertible linear image of a Hanner polytope ([[op-mahler-symmetric]]).
 2. **General form.** `inf_{z in int K} |K| |(K-z)°| >= (n+1)^{n+1}/(n!)^2`, with equality iff `K` is a simplex ([[op-mahler-general]]).
 
-Both forms are claimed as theorems in two preprints dated 22 September and released 6 October 2026; see the two nodes for the exact status. Mahler proved the inequalities for `n = 2` (1938/39).
+Both forms are claimed as theorems in two unrefereed preprints produced by an OpenAI model, dated 22 September and released 6 October 2026, with Lean proofs that were not run here; see the two nodes for the exact status. Mahler proved the inequalities for `n = 2` (1938/39).
 
 | case | source |
 |---|---|

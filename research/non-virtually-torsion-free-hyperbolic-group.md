@@ -9,7 +9,7 @@ distinct_from:
   hyperbolic-finite-residual-is-torsion-free: that is the positive universal assertion; this is the existence of a counterexample to it
 ---
 
-**ESTABLISHED (2026-12-15)** through `non-vtf-hyperbolic-via-residual-cyclic-filling`. The input `non-residually-finite-hyperbolic-group` now holds by citation.
+**ESTABLISHED (2026-12-15)** through `non-vtf-hyperbolic-via-residual-cyclic-filling`. The input `non-residually-finite-hyperbolic-group` now holds by citation. This rests on a preprint of OpenAI, 23 September 2026, which has a Lean proof.
 
 Exhibit a word-hyperbolic group `G` with no torsion-free subgroup of finite
 index.  By `finite-torsion-carrier-virtual-torsionfree-criterion` this is the

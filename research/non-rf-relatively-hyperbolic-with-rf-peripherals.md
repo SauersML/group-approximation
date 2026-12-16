@@ -11,7 +11,7 @@ artifacts:
   - research/artifacts/hyperbolic-residual-finiteness-audit-2026-08-17.md
 ---
 
-**ESTABLISHED (2026-12-15)** through `non-rf-relatively-hyperbolic-from-hyperbolic`. A hyperbolic group that is not residually finite is an example, with the trivial group as peripheral subgroup. The use planned below, to reach hyperbolic groups by filling, is no longer needed.
+**ESTABLISHED (2026-12-15)** through `non-rf-relatively-hyperbolic-from-hyperbolic`. A hyperbolic group that is not residually finite is an example, with the trivial group as peripheral subgroup. The use planned below, to reach hyperbolic groups by filling, is no longer needed. This rests on a preprint of OpenAI, 23 September 2026, which has a Lean proof.
 
 Produce a group `G` that is hyperbolic relative to finitely many finitely
 generated **residually finite** peripheral subgroups, such that `G` itself is

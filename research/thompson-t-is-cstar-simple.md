@@ -8,7 +8,7 @@ distinct_from:
   thompson-t-has-cstar-simple-subgroup-with-disjoint-pair: that asks for some C*-simple subgroup of T with two disjointly supported elements; this asks that T itself be C*-simple, which implies that claim.
 ---
 
-**ESTABLISHED (2026-12-15)** through `thompson-t-cstar-simple-from-f-not-amenable`. The input `thompson-f-is-not-amenable` now holds by citation.
+**ESTABLISHED (2026-12-15)** through `thompson-t-cstar-simple-from-f-not-amenable`. The input `thompson-f-is-not-amenable` now holds by citation. This rests on OpenAI's proof that `F` is not amenable, a preprint with a Lean proof.
 
 Thompson's group `T` is C*-simple: its reduced group C*-algebra `C*_r(T)` is simple.
 By `thompson-f-not-amenable-iff-thompson-t-cstar-simple` this is equivalent to

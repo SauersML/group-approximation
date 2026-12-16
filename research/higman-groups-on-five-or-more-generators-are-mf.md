@@ -11,6 +11,8 @@ distinct_from:
 `Hig = < a_1, ..., a_k | a_i a_(i+1)^(m_i) a_i^(-1) = a_(i+1)^(n_i), i in Z/k >` is operator MF: it has an injective
 homomorphism to `Prod_n U(d_n) / { (u_n) : ||u_n - 1|| -> 0 }` for some `d_n`.
 
+The proof uses Theorem 19 of Shulman, arXiv:2603.13564, a 2026 preprint.
+
 **Consequence.** For every `k >= 5` there are finite-dimensional unitary tuples `(U_(1,n), ..., U_(k,n))` with
 
 `max_i || U_(i,n) U_(i+1,n) U_(i,n)^* - U_(i+1,n)^2 || -> 0` and `|| U_(i,n) - 1 || >= 1` for all `i` and `n`.

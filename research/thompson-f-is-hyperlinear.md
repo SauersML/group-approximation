@@ -10,7 +10,7 @@ distinct_from:
   thompson-v-hyperlinear: that is hyperlinearity of V, which implies this claim because F <= V.
 ---
 
-**ESTABLISHED (2026-12-15)** through `thompson-f-hyperlinear-from-soficity`. `F` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415.
+**ESTABLISHED (2026-12-15)** through `thompson-f-hyperlinear-from-soficity`. `F` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415, a preprint.
 
 Thompson's group `F` embeds in a tracial matrix ultraproduct `prod_omega (M_n, tr_n)`.
 

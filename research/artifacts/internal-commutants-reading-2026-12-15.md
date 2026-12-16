@@ -18,7 +18,7 @@
 | three readers of `ga-radical`, earlier | [ALT], Sections 2-3, 4, and 5 with the deduction of Theorem B, one each | the other parts | no gap; `research/artifacts/branching-pairs/theorem-b-reading-2026-12-15.md` |
 | 1 | [ALT], Sections 2 to 6 as one proof; arXiv:2609.27795, except one lemma that is not needed | nothing inside [ALT] | correct after repairs of wording |
 | 2 | [L], Sections 3 and 4 (3.1, 3.2, 4.1 to 4.3), and our version | Lemmas 4.1 and 4.2, which are cited; the reader also proved the cases that are used | correct |
-| 3 | [L], Section 5 (5.1 to 5.4), and our version | [L] 3.2 and 4.3 | correct; our version of 5.1 is not complete |
+| 3 | [L], Section 5 (5.1 to 5.4), and our version | [L] 3.2 and 4.3 | correct; our version of 5.1 was not complete, see below |
 | 4 | [L], Section 6 (6.1 to 6.7), and our version | [L] 3.1 and 5.1 | correct |
 | `ga-audit` | how the parts of [L] fit: statements 3.1, 3.2, 4.3, 5.1, 5.4, 6.4, 6.5 and 6.6, and the proofs of 6.6 and 6.7 line by line | the reports of readers 2 to 4 | the parts fit |
 
@@ -46,8 +46,8 @@ number of projections, steps or blocks: all sums run against `sum tr(p_i) <= 8`,
 4. Smaller points are in the three earlier reports. Reader 1 agrees with them.
 
 **Our derivation**
-1. The artifacts for `quotient-gap-gives-large-scalar-expanding-blocks` are checking notes. Some steps of the assembly are only in [L]: the window `b_i`, the bound `tr(B_i) >= k_t tr(p_i)`, several constants, the cutoff `g`, and the derivation of the
-   bound on `tr(R_0)`. Reader 3 checked them there. The claim now says so.
+1. The September artifacts for `quotient-gap-gives-large-scalar-expanding-blocks` are checking notes. Some steps of the assembly were only in [L]. Reader 3 checked them there and then wrote out the complete proof from its four inputs:
+   `research/artifacts/liu-large-block-assembly-2026-12-15.md`. `ga-audit` checked that text line by line. So our derivation is complete.
 2. Four small points in `kazhdan-internality-from-blocks-and-exhaustion`, a normalization in `scalar-expanding-kazhdan-blocks-give-internality`, and the constant for property (T) in `quotient-gap-expectations-have-coordinate-lifts` were missing. They are added.
 
 ## The most delicate steps

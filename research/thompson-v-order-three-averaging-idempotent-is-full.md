@@ -12,7 +12,7 @@ refuted_by:
   - thompson-v-modular-group-algebras-are-stably-finite
 ---
 
-**REFUTED (2026-12-15)** by `thompson-v-modular-group-algebras-are-stably-finite`. The claim would make `F_2[V]` not directly finite, as said below, and that algebra is stably finite because `V` is sofic. The statement and notes below are kept as history.
+**REFUTED (2026-12-15)** by `thompson-v-modular-group-algebras-are-stably-finite`. The claim would make `F_2[V]` not directly finite, as said below, and that algebra is stably finite because `V` is sofic (arXiv:2610.25415, a preprint). The statement and notes below are kept as history.
 
 Let `h` in `V` be the element with prefix codes `(00, 01, 1) -> (01, 1, 00)`, of
 order three, and `e_h = 1 + h + h^2` in `F_2[V]`. There are `b, c` in `F_2[V]` with

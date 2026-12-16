@@ -13,7 +13,7 @@ artifacts:
   - research/artifacts/thompson-v-rank-models-cantor-covariance-2026-09-12.md
 ---
 
-**REFUTED (2026-12-15)** by `thompson-v-is-f2-linear-sofic`. `V` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415. The statement and notes below are kept as history.
+**REFUTED (2026-12-15)** by `thompson-v-is-f2-linear-sofic`. `V` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415, a preprint. The statement and notes below are kept as history.
 
 Let `M = prod_(k->omega) M_(n_k)(F) / N_rk` be a rank ultraproduct over a field `F` of
 characteristic two. Then every group homomorphism `sigma : V -> M^x` is trivial.

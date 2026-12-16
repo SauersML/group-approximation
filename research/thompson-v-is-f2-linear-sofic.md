@@ -12,7 +12,7 @@ artifacts:
   - research/artifacts/thompson-v-rank-models-cantor-covariance-2026-09-12.md
 ---
 
-**ESTABLISHED (2026-12-15)** through `thompson-v-f2-linear-sofic-from-soficity`. `V` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415.
+**ESTABLISHED (2026-12-15)** through `thompson-v-f2-linear-sofic-from-soficity`. `V` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415, a preprint.
 
 There is an injective homomorphism
 

@@ -12,7 +12,7 @@ refuted_by:
   - non-virtually-torsion-free-hyperbolic-group
 ---
 
-**REFUTED (2026-12-15)** by `non-virtually-torsion-free-hyperbolic-group`. By the equivalence below, the finite residual of a hyperbolic group that is not virtually torsion-free contains an element of prime order. The statement and notes below are kept as history.
+**REFUTED (2026-12-15)** by `non-virtually-torsion-free-hyperbolic-group`. By the equivalence below, the finite residual of a hyperbolic group that is not virtually torsion-free contains an element of prime order. This rests on a preprint of OpenAI, 23 September 2026, which has a Lean proof. The statement and notes below are kept as history.
 
 For every word-hyperbolic group `G`, prove that
 

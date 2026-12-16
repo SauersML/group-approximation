@@ -8,7 +8,7 @@ distinct_from:
   hyperbolic-group-trivial-radical-residual-prime-torsion: that is the shape with prime torsion in the residual, into which every counterexample converts; this is the opposite shape, with no torsion in the residual, and no conversion into it is known
 ---
 
-**ESTABLISHED (2026-12-15)** through `torsion-free-residual-from-torsion-free-nonrf`. The input `torsion-free-non-residually-finite-hyperbolic-group` now holds by citation.
+**ESTABLISHED (2026-12-15)** through `torsion-free-residual-from-torsion-free-nonrf`. The input `torsion-free-non-residually-finite-hyperbolic-group` now holds by citation. This rests on a preprint of OpenAI, 23 September 2026, which has a Lean proof.
 
 Exhibit a word-hyperbolic group `G` with `R_f(G) != 1` and `R_f(G)`
 torsion-free.

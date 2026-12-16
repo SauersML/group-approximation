@@ -22,5 +22,5 @@ There are integers ell_n ->_omega infinity such that Phi_n = T_n^(ell_n) induces
 ```
 More generally the criterion holds for any uniformly operator- and 2-norm-bounded coordinate maps inducing E_C. This is not internality: existence of A_n is a separate question.
 
-Source: Liu, Proposition 3.1. The bounded-sequence witness argument and diagonalization are written in the proof route. For a homomorphism of a Kazhdan group the conjugation representation on L^2(M) gives the quotient gap. If max_j ||sigma(s_j)xi-xi|| >= kappa||xi|| for every unitary representation sigma
+Source: Liu, Proposition 3.1. The bounded-sequence witness argument and diagonalization are written in the proof route. For a homomorphism of a Kazhdan group the conjugation representation on L^2(M) gives the quotient gap. Let u_j be the image of s_j, for a finite generating list s_1, ..., s_h. If kappa > 0 and max_j ||sigma(s_j)xi-xi|| >= kappa||xi|| for every unitary representation sigma
 without invariant vectors, then <(I-T)xi,xi> = (4h)^(-1) sum_j ||[u_j,xi]||_2^2 >= (kappa^2/(4h)) ||xi||_2^2 for xi orthogonal to L^2(C).

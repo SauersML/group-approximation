@@ -6,6 +6,7 @@ title: "Quotient gap yields arbitrarily large physical scalar-expanding block de
 distinct_from:
   hs-one-level-expander-block-decomposition: "That asks for a stronger fixed-gap decomposition for compressed original generators as discarded trace vanishes; this allows a tolerance-dependent gap and doubled perturbed generators."
 artifacts:
+  - research/artifacts/liu-large-block-assembly-2026-12-15.md
   - research/artifacts/liu-theorem-five-assembly-cross-review-2026-09-20.md
   - research/artifacts/liu-block-construction-audit-2026-09-20.md
 ---
@@ -26,6 +27,5 @@ Ranks and outcome counts are unrestricted. Epsilon is fixed BEFORE the ultrafilt
 
 2026-09-20: the initial partial audit is superseded by acceptance of the four analytic inputs and an independent review of their assembly in Liu Theorem 5.1. The route `large-scalar-blocks-from-repair-and-resolvents` has no remaining open premise. The cross-review checks every transported half-rank test, summed covariance and range leakage, and the fixed-tolerance order of limits. This is a checked proof, not a new Lean verification.
 
-2026-12-15: a fresh reader went through Liu's Section 5 line by line and found no gap (`research/artifacts/internal-commutants-reading-2026-12-15.md`). They also found that the two artifacts of this node are checking notes and not a
-complete proof: the choice of the window `b_i`, the bound `tr(B_i) >= k_t tr(p_i)`, several constants, the cutoff `g` and the derivation of the bound on `tr(R_0)` are only in the manuscript. They checked
-these steps there.
+2026-12-15: a fresh reader went through Liu's Section 5 line by line and found no gap (`research/artifacts/internal-commutants-reading-2026-12-15.md`). They also found that
+the two artifacts of September are checking notes and not a complete proof. The complete proof from the four inputs is now written out in `research/artifacts/liu-large-block-assembly-2026-12-15.md`. A second reader checked it line by line.

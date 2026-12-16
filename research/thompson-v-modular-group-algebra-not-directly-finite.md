@@ -11,7 +11,7 @@ artifacts:
   - research/artifacts/thompson-v-linear-counterexample-targets-2026-09-12.md
 ---
 
-**REFUTED (2026-12-15)** by `thompson-v-modular-group-algebras-are-stably-finite`. `V` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415. The statement and notes below are kept as history.
+**REFUTED (2026-12-15)** by `thompson-v-modular-group-algebras-are-stably-finite`. `V` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415, a preprint. The statement and notes below are kept as history.
 
 There are a prime `p` and `a, d` in `F_p[V]` with `d a = 1 != a d`.
 

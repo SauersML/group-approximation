@@ -11,7 +11,7 @@ distinct_from:
   fournier-facio-simple-factor-not-hyperlinear: That is the negative assertion for the specific simple factor of the Fournier--Facio construction; this is the positive existence statement over all finitely presented infinite simple groups.
 ---
 
-**ESTABLISHED (2026-12-15)** through `hyperlinear-fp-simple-group-is-thompson-v`. Thompson's `V` is an example, and it is even sofic, by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415. A torsion-free example is not claimed.
+**ESTABLISHED (2026-12-15)** through `hyperlinear-fp-simple-group-is-thompson-v`. Thompson's `V` is an example, and it is even sofic, by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415, a preprint. A torsion-free example is not claimed.
 
 There exists a finitely presented infinite simple group `S` whose
 group von Neumann algebra embeds in `R^omega`, i.e. `S` is hyperlinear.

@@ -10,7 +10,7 @@ refuted_by:
   - brin-groups-nv-are-kazhdan-for-large-n
 ---
 
-**REFUTED (2026-12-15)** by `brin-groups-nv-are-kazhdan-for-large-n`. Sauer and Schesler, arXiv:2610.09524, Theorem 1.1, prove property (T) for `nV` when `n` is large. Take `K = nV`: its orbits are infinite. The statement and notes below are kept as history.
+**REFUTED (2026-12-15)** by `brin-groups-nv-are-kazhdan-for-large-n`. Sauer and Schesler, arXiv:2610.09524, a preprint, Theorem 1.1, prove property (T) for `nV` when `n` is large. Take `K = nV`: its orbits are infinite. The statement and notes below are kept as history.
 
 For every `n ≥ 1`, every subgroup `K ≤ nV` with property (T), and every
 `x ∈ C^n`, the orbit `Kx` is finite.

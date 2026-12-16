@@ -8,7 +8,7 @@ distinct_from:
   thompson-f-is-not-automatic: that is the other disjunct alone; this is the disjunction, the consequence Zaremsky attaches to Problem 4.1
 ---
 
-**ESTABLISHED (2026-12-15)** through `thompson-f-not-amenable-and-automatic-if-nonamenable`. `F` is not amenable. Whether `F` is automatic stays open.
+**ESTABLISHED (2026-12-15)** through `thompson-f-not-amenable-and-automatic-if-nonamenable`. `F` is not amenable. Whether `F` is automatic stays open. This rests on OpenAI's proof that `F` is not amenable, a preprint with a Lean proof.
 
 Richard Thompson's group `F` is non-amenable, or `F` has no automatic
 structure (or both).

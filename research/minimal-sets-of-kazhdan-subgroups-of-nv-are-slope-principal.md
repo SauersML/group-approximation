@@ -11,7 +11,7 @@ refuted_by:
   - brin-groups-nv-are-kazhdan-for-large-n
 ---
 
-**REFUTED (2026-12-15)** by `brin-groups-nv-are-kazhdan-for-large-n`. Sauer and Schesler, arXiv:2610.09524, Theorem 1.1, prove property (T) for `nV` when `n` is large. Take `K = nV`, the whole cube as minimal set, and an element that acts near a fixed point by `x -> 0x` on the first coordinate; its slope there is not zero. The statement and notes below are kept as history.
+**REFUTED (2026-12-15)** by `brin-groups-nv-are-kazhdan-for-large-n`. Sauer and Schesler, arXiv:2610.09524, a preprint, Theorem 1.1, prove property (T) for `nV` when `n` is large. Take `K = nV`, the whole cube as minimal set, and an element that acts near a fixed point by `x -> 0x` on the first coordinate; its slope there is not zero. The statement and notes below are kept as history.
 
 Let `n >= 1` and `K <= nV` have property (T). Let `Z ⊆ C^n` be a minimal closed
 `K`-invariant set, `g ∈ K` and `z ∈ Z` with `gz = z`. Then `s(g,z) = 0`.

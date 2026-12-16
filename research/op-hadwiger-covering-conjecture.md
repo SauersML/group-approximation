@@ -15,7 +15,7 @@ root: true
 | all bodies, bound only | `d = 3` | [[op-hadwiger-dimension-three]] |
 | all bodies, fractional version with equality | all | [[op-hadwiger-fractional-bound]] |
 | all bodies, `I(K) <= 2^d (d log d + d log log d + O(d))` | `d -> ∞` | [[op-hadwiger-fractional-bound]] |
-| invariant under an irreducible finite reflection group, with equality | all | [[op-hadwiger-reflection-groups]] (new, proved here) |
+| invariant under an irreducible finite reflection group, with equality | all | [[op-hadwiger-reflection-groups]] (proved here; no earlier result found for `A_d` with `d >= 4`, `D_d` with `d >= 5`, `E_6`, `E_7`, `E_8`) |
 | 1-symmetric, with equality | `d >= 3` | [[op-hadwiger-one-symmetric]] |
 | 1-unconditional, with equality | `d = 3, 4` | [[op-hadwiger-unconditional-dims-3-4]] |
 | smooth bodies (`I = d+1`) | all | Levi 1955 |

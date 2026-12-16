@@ -13,7 +13,7 @@ refuted_by:
   - thompson-v-surjunctive
 ---
 
-**REFUTED (2026-12-15)** by `thompson-v-surjunctive`. `V` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415, and sofic groups are surjunctive. The statement and notes below are kept as history.
+**REFUTED (2026-12-15)** by `thompson-v-surjunctive`. `V` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415, a preprint, and sofic groups are surjunctive. The statement and notes below are kept as history.
 
 For some finite alphabet `A` there is a cellular automaton `A^V -> A^V` over
 Thompson's group `V = G_(2,1)` that is injective and not surjective.

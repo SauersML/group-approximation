@@ -17,7 +17,7 @@ refuted_by:
   - thompson-f-is-not-amenable
 ---
 
-**REFUTED (2026-12-15)** by `thompson-f-is-not-amenable`. By `f-dyadic-ea-iff-inverted-orbit-confinement` the claim is equivalent to extensive amenability of the action on the dyadic points, hence to amenability of `F`. The statement and notes below are kept as history.
+**REFUTED (2026-12-15)** by `thompson-f-is-not-amenable`. By `f-dyadic-ea-iff-inverted-orbit-confinement` the claim is equivalent to extensive amenability of the action on the dyadic points, hence to amenability of `F`. This rests on OpenAI's proof that `F` is not amenable, a preprint with a Lean proof. The statement and notes below are kept as history.
 
 Let `μ` be a non-degenerate symmetric finitely supported probability measure on `F` with
 generating support, `x_0 ∈ D`, `g_n = h_n⋯h_1` the left random walk, and

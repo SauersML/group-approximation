@@ -12,7 +12,7 @@ artifacts:
   - research/artifacts/signed-thompson-minus-one-gate-is-v-rank-gate-2026-09-12.md
 ---
 
-**ESTABLISHED (2026-12-15)** through `thompson-v-ternary-nonaugmentation-rank-function-from-soficity`. `V` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415.
+**ESTABLISHED (2026-12-15)** through `thompson-v-ternary-nonaugmentation-rank-function-from-soficity`. `V` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415, a preprint.
 
 Some Sylvester matrix rank function on `F_3[V]` has `rk(1 - [g]) > 0` for some `g in V`. Since `V` is
 simple, such a function then detects every nontrivial element.
