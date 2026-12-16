@@ -44,7 +44,7 @@ example : IsMeasurablePartition tossPartition := isMeasurablePartition_toss
 /-- The whole space, taken twice, is not a partition. -/
 example : ¬IsMeasurablePartition fun _ : Bool => (Set.univ : Set Coins) := fun h => by
   have h1 : Disjoint (Set.univ : Set Coins) Set.univ := h.2.1 false true Bool.false_ne_true
-  exact Set.disjoint_left.1 h1 (Set.mem_univ fun _ => false) (Set.mem_univ _)
+  exact Set.disjoint_left.1 h1 (Set.mem_univ (α := Coins) fun _ => false) (Set.mem_univ _)
 
 /-! ### Shannon entropy -/
 

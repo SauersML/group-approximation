@@ -243,6 +243,7 @@ theorem restrict_eq {E : Set Coins} (hE : MeasurableSet E) (hinv : ∀ g : Z, (f
         (ENNReal.mul_ne_top (measure_ne_top _ _) (measure_ne_top _ _))).1 (h1.trans ENNReal.toReal_mul.symm)
     have h3 : fair.restrict E (look S ⁻¹' B) = fair (look S ⁻¹' B ∩ E) := Measure.restrict_apply (measurableSet_look S B)
     rw [Set.inter_comm] at h3
+    show fair.restrict E (look S ⁻¹' B) = (fair E • fair) (look S ⁻¹' B)
     rw [_root_.smul_apply, smul_eq_mul]
     exact h3.trans h2
   · rw [Measure.restrict_apply MeasurableSet.univ, Set.univ_inter, _root_.smul_apply, measure_univ, smul_eq_mul, mul_one]
@@ -316,7 +317,9 @@ theorem fair_refinement (W : Finset Z) (b : W → Bool) :
       Measure.infinitePi_pi (μ := fun _ : Z => coin) fun a _ => (Set.toFinite (t a)).measurableSet
     rw [h3, ← Finset.prod_const]
     exact Finset.prod_congr rfl fun a ha => by rw [ht, dite_eq_left ha, coin_singleton]
-  rw [h1, measureReal_def, h2, ENNReal.toReal_pow, ENNReal.toReal_inv, ENNReal.toReal_ofNat]
+  rw [h1]
+  exact (congrArg ENNReal.toReal h2).trans
+    (by rw [ENNReal.toReal_pow, ENNReal.toReal_inv, ENNReal.toReal_ofNat])
 
 /-- The entropy of the refinement along `W` is at least `|W| log 2`. -/
 theorem le_shannonEntropy (W : Finset Z) :
