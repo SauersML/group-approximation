@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" font-family="Helvetica, Arial, sans-serif">
+<rect width="760" height="230" fill="#ffffff"/>
+<rect x="60" y="96" width="320" height="34" fill="#f7d9d2"/>
+<text x="220.0" y="118" font-size="15" fill="#a5321a" text-anchor="middle">impossible</text>
+<rect x="380" y="96" width="132.5" height="34" fill="#f7d9d2"/>
+<text x="446.2" y="118" font-size="15" fill="#a5321a" text-anchor="middle">impossible</text>
+<line x1="60" y1="130" x2="728" y2="130" stroke="#333333" stroke-width="2"/>
+<path d="M728 124 L740 130 L728 136 Z" fill="#333333"/>
+<line x1="60" y1="125" x2="60" y2="135" stroke="#333333" stroke-width="2"/>
+<text x="60" y="155" font-size="15" fill="#333333" text-anchor="middle">1</text>
+<line x1="220" y1="125" x2="220" y2="135" stroke="#333333" stroke-width="2"/>
+<text x="220" y="155" font-size="15" fill="#333333" text-anchor="middle">2</text>
+<line x1="700" y1="125" x2="700" y2="135" stroke="#333333" stroke-width="2"/>
+<text x="700" y="155" font-size="15" fill="#333333" text-anchor="middle">5</text>
+<circle cx="380" cy="130" r="6.5" fill="#1f5fbf"/>
+<text x="380" y="52" font-size="20" font-weight="bold" fill="#1f5fbf" text-anchor="middle">3</text>
+<text x="380" y="74" font-size="14" fill="#1f5fbf" text-anchor="middle">free group, a and b</text>
+<circle cx="512.5" cy="130" r="6.5" fill="#1f5fbf"/>
+<text x="498.5" y="52" font-size="20" font-weight="bold" fill="#1f5fbf" text-anchor="start">3.83</text>
+<text x="498.5" y="74" font-size="14" fill="#1f5fbf" text-anchor="start">free group, a, a² and b</text>
+<circle cx="540" cy="130" r="6.5" fill="#6b7682"/>
+<text x="546" y="172" font-size="20" font-weight="bold" fill="#6b7682" text-anchor="end">4</text>
+<text x="546" y="193" font-size="14" fill="#6b7682" text-anchor="end">free group, a, b and ab</text>
+<circle cx="577.8" cy="130" r="6.5" fill="#6b7682"/>
+<text x="571.8" y="172" font-size="20" font-weight="bold" fill="#6b7682" text-anchor="start">4.24</text>
+<text x="571.8" y="193" font-size="14" fill="#6b7682" text-anchor="start">Z² * Z</text>
+<text x="60" y="218" font-size="14" fill="#333333">Growth rates for b = 1, torsion-free groups as in the text</text>
+</svg>
