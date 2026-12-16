@@ -1,13 +1,13 @@
 VERDICT: correct
-REVIEWER: struct-ref-floor-h
+REVIEWER: struct-ref-floor-i
 PROVER: survey-structure
 
-Second version of part 1 (16 December 2026): `S` need only be symmetric and contain 1, the products of its elements need not lie in it, and different elements are separated directly. A fresh AI referee, started by the prover, saw only the statement and the proof of this version and was asked to break them. No human expert has read this.
+Third version (16 December 2026): exponent 1/4 and constant 14 in part 1, and the new part 4. A fresh AI referee, started by the prover, saw only the statement and the proof of this version and was asked to break them. No human expert has read this.
 
-Checked by hand: every triple that is used lies in `S^3`; steps 0 to 4 with all constants (at `e = 1/100` the referee finds 12.94, 5.15, 11.96 and 18.8 where the proof has 14, 5.3, 12 and 19); order of factors and adjoints in step 3; `u_1 = 1`; the passage to one matrix size; both directions of part 2; part 3.
+Checked by hand: the quoted inequalities in the form used, for two different positive matrices and the normalized trace (three of them derived, three as known); the Poisson density, its mass 2/3 and second moment 5/3; order of factors, adjoints and moduli; the number of errors added; all constants for `0 < e < 14^(-4)` (13.1 for products, about 10.5 for traces); the case of larger `e`; the passage to finitely many `t` and one matrix size; every triple that is used lies in `S^3` and is linked; the inequality `e(S) <= 3 D(S)` for all linked triples; parts 2 and 3.
 
-Repaired after the report, by the referee's own proposal and not read again: in the converse of part 2, a remark on passing from distances to traces was not enough (making traces real does not make them small); it now uses tensor powers of the direct sum with the identity. The case `q > 3` is mentioned in part 3.
+After the report only explanations were added: the power is fixed before the errors, the range of exponents in one inequality, `z = z'` in a list of triples, Jensen's inequality for `q > 3`.
 
-Not checked: the original texts of the inequalities of Powers and Størmer, Birman, Koplienko and Solomyak, Ando, and Ball, Carlen and Lieb; the numbering in Pestov's paper; the search for earlier versions.
+Not checked: the original papers, including the numbering in Pestov's; the search for earlier versions.
 
-The first version, for `S = F F`, was read by another fresh AI referee (struct-ref-floor-a), who found a gap at `e = 0` only, which was repaired.
+Two earlier versions, with `25 e^(1/8)`, were each read by another fresh AI referee (struct-ref-floor-a, struct-ref-floor-h). Their findings, a gap at `e = 0` and one on passing from distances to traces, are repaired.
