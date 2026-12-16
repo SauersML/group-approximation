@@ -36,4 +36,17 @@ arXiv:1306.1256, Section "Homotopy obstructions (after Gromov and Izeki--Nayatan
 `two-complex-cat-minus-one-closed-4-manifold-retract`, and an explicit locally CAT(-1) complex to start from. A closed 4-manifold with hyperbolic group that is not
 homotopy equivalent to any PL 4-manifold, so to no smooth 4-manifold, was known (J.-F. Lafont and L. Ruffoni, arXiv:2206.03620, Corollary 1.6, after Davis and Januszkiewicz); the question asks for smooth manifolds.
 
+**Can it be put together from known results?** We asked this on 2026-12-16, for a reader who knows Izeki and Nayatani, Belegradek's survey and the hyperbolization theorems. Half of it, yes.
+
+- *The obstruction takes less than a page.* A group of type F with a fixed point on every Hadamard manifold, and a reflection group trick, give a closed aspherical manifold without a complete metric of nonpositive curvature. This is
+  Belegradek's remark, quoted under Credit.
+- *The locally CAT(-1) metric on the closed manifold we could not get this way.* One needs a closed locally CAT(-1) manifold whose group contains the given fixed point group. The relative construction of B. Hu, described in Section 2 of
+  R. Charney and M. Davis, *Strict hyperbolization*, Topology 34 (1995), keeps a given complex as a totally geodesic subcomplex and a retract, but its metric is piecewise Euclidean of curvature `<= 0`. Their strict step replaces the cubes and so changes the group, and they
+  write that they understand a relative version only in Hu's case.
+- *Strict hyperbolization of closed manifolds cannot help, for a reason.* With suitable pieces its groups are virtually compact special (J.-F. Lafont and L. Ruffoni, arXiv:2206.03620), so they have a finite-index subgroup that embeds in some `SL_N(Z)`. An infinite torsion-free
+  subgroup of such a group has a finite-index subgroup that acts on the Hadamard manifold `SL_N(R)/SO(N)` without a fixed point, and the fixed point property passes to subgroups of finite index. So no infinite torsion-free group with the fixed point property lies in it.
+- The reflection group trick of Avramidi, Okun and Schreve gives a hyperbolic group, not a CAT(-1) metric. The relative strict version in Lafont and Ruffoni and the pieces of M. Bustamante, E. Reyes and S. Riolo, arXiv:2604.05956, do not contain such a statement either.
+
+So the new part is the metric, that is `two-complex-cat-minus-one-closed-4-manifold-retract`. Its proof takes several pages. It uses links without empty squares after P. Przytycki and J. Swiatkowski. This is our reading of the papers named here; no expert has confirmed it.
+
 **Searched** on 2026-12-16: this graph, the web, arXiv and Zenodo by web search, and texts that mention the paper of 2012. We found no earlier answer.

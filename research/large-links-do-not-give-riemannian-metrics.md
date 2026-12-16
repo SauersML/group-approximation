@@ -8,6 +8,9 @@ distinct_from:
   smooth-cat-minus-one-4-manifold-not-riemannian: that gives one closed 4-manifold without a Riemannian metric of nonpositive curvature; this shows that larger links do not remove the obstruction
 ---
 
+The natural hope is that enough room in the links is enough: if the closed geodesics in the vertex links of a locally CAT(-1) complex are much longer than `2 pi`, the complex should thicken to a complete Riemannian manifold of nonpositive curvature.
+This is false already for complexes of dimension 2, however long the closed geodesics are.
+
 **A complex from a group and a subset.** Let `Q` be a finite group and `S` a subset. `K(Q, S)` is the simplicial complex whose vertices are three copies `Q_1, Q_2, Q_3` of `Q`. Any two vertices in
 different copies span an edge, and `a` in `Q_1`, `b` in `Q_2`, `c` in `Q_3` span a triangle if and only if `abc` lies in `S`. `L(Q, S)` is the bipartite graph on two copies of `Q` in which `u` and `v` are joined
 if and only if `uv` lies in `S`.
@@ -22,8 +25,7 @@ if and only if `uv` lies in `S`.
 
 Route: `large-links-do-not-give-riemannian-metrics-proof`.
 
-**Meaning.** A singular metric of curvature `<= -1` has "room" at a vertex if the closed geodesics in the link are much longer than `2 pi`. One could hope that enough room allows a thickening to a Riemannian manifold of
-negative curvature, at least in high dimension. By this claim, for 2-complexes no bound on the length of closed geodesics in the vertex links is enough for a thickening to a complete Riemannian manifold of nonpositive curvature, of any dimension.
+**Meaning.** For 2-complexes no lower bound on the length of closed geodesics in the vertex links is enough for a thickening to a complete Riemannian manifold of nonpositive curvature, of any dimension.
 Nothing is said about the links of the 4-manifold in part 3. What matters in the example is the first eigenvalue of the
 links: above `1/2` the fixed point is forced.
 
