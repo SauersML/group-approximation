@@ -1,4 +1,4 @@
-# ext-free, 2026-12-16 17:50: Extensions by a free group that are not hyperlinear: the criterion for branching pairs, the ring and the group
+# ext-free, 2026-12-16 17:58: Extensions by a free group that are not hyperlinear: the criterion for branching pairs, the ring and the group
 GroupApproximation.TwoTapes.Branching.Smoothing GroupApproximation.TwoTapes.Branching.exists_smooth_avg
 GroupApproximation.TwoTapes.Branching.Rooms GroupApproximation.TwoTapes.Branching.exists_rooms
 GroupApproximation.TwoTapes.Branching.Models GroupApproximation.TwoTapes.exists_hom_quot GroupApproximation.TwoTapes.exists_separatedModel

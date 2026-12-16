@@ -21,6 +21,13 @@ open Filter Topology
 
 namespace GroupApproximation.TwoTapes
 
+/-- A bijection of the indices does not change the distance of two matrices. -/
+theorem hsSq_submatrix_sub {m k : Type*} [Fintype m] [Fintype k] (A B : Matrix m m ℂ) (e : k ≃ m) :
+    hsSq (A.submatrix e e - B.submatrix e e) = hsSq (A - B) := by
+  have h1 : A.submatrix e e - B.submatrix e e = (A - B).submatrix e e := by
+    ext i j; rfl
+  rw [h1, hsSq_submatrix_equiv]
+
 section Kernel
 
 variable {G : Type*} [Group G] {ι : Type*} {l : Filter ι} {n : ι → Type}
@@ -82,12 +89,12 @@ theorem exists_fin_model {φ : ∀ i, G → Matrix.unitaryGroup (n i) ℂ} (hφ 
     show _ = hsSq ((φ i (a * b)).1.submatrix (e i) (e i)
       - (φ i a).1.submatrix (e i) (e i) * (φ i b).1.submatrix (e i) (e i))
     rw [Matrix.submatrix_mul_equiv]
-    exact (hsSq_submatrix_equiv _ (e i)).symm
+    exact (hsSq_submatrix_sub _ _ (e i)).symm
   · intro i a b
     show hsSq ((φ i a).1.submatrix (e i) (e i) * (φ i b).1.submatrix (e i) (e i)
       - (φ i b).1.submatrix (e i) (e i) * (φ i a).1.submatrix (e i) (e i)) = _
     rw [Matrix.submatrix_mul_equiv, Matrix.submatrix_mul_equiv]
-    exact hsSq_submatrix_equiv _ (e i)
+    exact hsSq_submatrix_sub _ _ (e i)
 
 end Kernel
 
@@ -129,10 +136,7 @@ theorem exists_separatedModel {G : Type*} [Group G] (hG : IsHyperlinear G) :
   have hdist : ∀ p (A B : Matrix (M p).carrier (M p).carrier ℂ),
       hsSq (A.submatrix (e p) (e p) - B.submatrix (e p) (e p)) = hsDistSq (M p).carrier A B := by
     intro p A B
-    have h1 : A.submatrix (e p) (e p) - B.submatrix (e p) (e p)
-        = (A - B).submatrix (e p) (e p) := by
-      ext i j; rfl
-    rw [h1, hsSq_submatrix_equiv, hsDistSq_eq_hsSq]
+    rw [hsSq_submatrix_sub, hsDistSq_eq_hsSq]
   have hφ : AsympMul (n := fun p => Fin (Fintype.card (M p).carrier))
       (atTop : Filter (Finset G × ℕ)) φ := by
     intro a b
