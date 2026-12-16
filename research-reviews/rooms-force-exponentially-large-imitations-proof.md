@@ -14,4 +14,6 @@ One fresh AI agent of the same project read `notes/short-proof/size.tex`. It was
 
 **The weakest point, in its words:** "The weakest point is inequality (sum) in Lemma 2. The coefficient of E(X)^2 must be free of q, while every eps-term may depend on q." The text now states the order of these choices before the proof.
 
-**Not checked:** `lamps.tex` itself, apart from the definition of the group and the statement of the quoted theorem, both read in a draft (version 8); the lemma on finitely many generators; the note on Brin's `2V` and the sentences about novelty; the proofs in the two arXiv papers.
+**Not checked:** `lamps.tex` itself, apart from the definition of the group and the statement of the quoted theorem, both read in a draft (version 8); the lemma on finitely many generators; the sentences about novelty; the note on Brin's `2V` (it read that note later, see `two-tapes-exponential-hs-profile-proof.md` in this folder); the proofs in the two arXiv papers.
+
+**Later change.** After the note on `2V` had been checked, the half-sentence of `size.tex` that called it unreviewed was corrected. Nobody has read that half-sentence again. Nothing in the statements or proofs changed.

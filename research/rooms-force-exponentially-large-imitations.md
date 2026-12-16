@@ -25,7 +25,7 @@ Here `|m|^2` is the normalized trace of `m*m`; the same holds for the operator n
 
 **What it means.** How large must a finite imitation be before it can hide that `c` ought to be 1? At least this large. For the lamp group this is not the truth: [[lamp-rooms-group-has-no-matrix-imitation]] says that no size is enough. The exact collapse `ĉ = 1` alone does not force large size: the page gives a group with four generators in which `c` is 1 in all exact finite matrices, but size of order `1/eps` allows `ĉ = -1`.
 
-**What is new.** Not the order `1/eps^2`. It is stated for `2V` in [[two-tapes-exponential-hs-profile]] (a route without review), and Douglas and Mghirbi ([arXiv:2610.04271](https://arxiv.org/abs/2610.04271), Theorem A) have it up to powers of `log(1/eps)` for an amenable group, with a nearly matching upper bound. New, as far as we know, are the short proof and the class of groups.
+**What is new.** Not the order `1/eps^2`. It is proved for `2V` in [[two-tapes-exponential-hs-profile]] (checked by one AI agent, by no human expert), and Douglas and Mghirbi ([arXiv:2610.04271](https://arxiv.org/abs/2610.04271), Theorem A) have it up to powers of `log(1/eps)` for an amenable group, with a nearly matching upper bound. New, as far as we know, are the short proof and the class of groups.
 
 **Open.** Is there a group with `n >= 4 |S| (l^2 + 1)` rooms that has imitations with `ĉ = -1` and errors tending to 0? We know none.
 

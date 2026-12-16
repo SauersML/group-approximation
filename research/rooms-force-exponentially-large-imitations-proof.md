@@ -6,7 +6,7 @@ title: Halve the largest share of a quiet list that lies in one direction, at a 
 target: rooms-force-exponentially-large-imitations
 requires: []
 ---
-The complete proof is `notes/short-proof/size.tex` (sha256 `52f5657daf173c49725d68a004145b634386e4f1eb5803fe2b207612cebf6f9c`). Its steps:
+The complete proof is `notes/short-proof/size.tex` (sha256 `c7432f8750910bedebb60fd8792420b06bb60b3783fac8cc34cc2c871145e21d`). Its steps:
 
 1. **Lists.** A list `X = (x_i)` of `d x d` matrices is bounded if `sum x_i x_i^*` and `sum x_i^* x_i` are at most 1. On bounded lists, two products that are the same element of `G` act by conjugation in the same way up to a constant times `eps`, whatever `d` and the length of the list are. The energy `E(X)` measures how much the elements of `S` move `X`.
 2. **Copies are cheap (Lemma 2).** For each room `i`, a high power `Lambda_i` of an average over moves in the other rooms makes `X` quiet for room `i`. By Pythagoras the squared energies in all rooms together are at most `|S|(l^2 + 1) E(X)^2` plus a constant times `eps^2`. So with `n >= 4|S|(l^2 + 1)` rooms some room `i` has at most half the energy. The squared length drops by at most a constant times `(E(X) + eps)^2`.
