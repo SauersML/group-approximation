@@ -61,5 +61,6 @@ Suppose that `A_1, A_2, ...` are finite sets of words such that a finite group h
 
 ## Remarks
 
+- *Quotients.* If a quotient of `G`, with the images of the named generators, has `A`, then `G` has `A`, because `A` only says that certain words are different from 1. Rauzy proves this for every property that a machine confirms in this way (Proposition 36 of the paper).
 - *Lists instead of programs.* Suppose that the machine gets only a list of the words that are not 1, in any order, and not the program. The list may have pauses, and the machine is not told when it has ended. Then the answer to the question is yes. Let `A_1, A_2, ...` be all finite sets of words after which the machine stops when it reads them, in some order, as the beginning of a list; if there are none, take the set with the empty word only. A program can list these sets: it runs the machine on all finite beginnings at the same time. If a group has the property, the machine stops on its list after finitely many words. If no word of `A_i` is 1 in a group, then the group has a list with this beginning, so the machine stops, and the group has the property.
 - *Two generators.* The first version of this page (commit `648fd3b62`) has a proof with two generators, in which the groups are infinite and residually finite. It was read by another reader and found correct.

@@ -4,7 +4,7 @@ id: what-a-list-of-finite-quotients-can-tell
 kind: claim
 title: "What a list of all finite quotients can tell about a group: a rule and a small table"
 distinct_from:
-  f2xf2-subgroup-with-uncomputable-finite-quotients: that is one group whose finite quotients no program can list; here the list is given, and the question is what a machine can learn from it.
+  f2xf2-subgroup-with-uncomputable-finite-quotients: that is one group whose pictures (finite quotients with named generators) no program can list; here the list is given, and the question is what a machine can learn from it.
   rice-shapiro-fails-for-lists-of-nontrivial-words: that is about groups given by a list of the words that are not 1; here a group is given by a list of its finite quotients.
 ---
 

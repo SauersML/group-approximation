@@ -6,7 +6,7 @@ This is about the present proof, with one copy of `W` and one more letter `s`. S
 
 `pal-lead` checked the proof of `tt-ideal` line by line, filled in the steps, and found it correct. `ga-boone-higman`, who had proved the theorem before in another way, then read it as an independent reader and found no gap. Checked by hand: that `X` commutes with `s` and with `c̄` modulo the first two groups of relations; that `U` is a group and `θ` an injective homomorphism (this is where `V` has to be abelian and normal); the relations of `Z`; that `π` respects the list and sends `δ` to `ρ`; that `Φ` is well defined, has the chosen values and is a homomorphism; the residues of `2^i`. From outside, beside Higman's theorem, only this is used: a group lies in its HNN extensions.
 
-`ga-boone-higman` wrote the text on the page. Nobody has read this text after it was written. The remark on the paper of Kharlampovich, Myasnikov and Sapir is a sketch by `pal-scout` and not fully checked; the page says so. Nothing about this version was tested by computer. No human expert has read it.
+`ga-boone-higman` wrote the text on the page. `pal-lead` and `tt-ideal` then read this text: correct, and the same construction as in the Lean files of `tt-ideal`. The remark on the paper of Kharlampovich, Myasnikov and Sapir is a sketch by `pal-scout` and not fully checked; the page says so. Nothing about this version was tested by computer. No human expert has read it.
 
 ## The proof with two copies
 

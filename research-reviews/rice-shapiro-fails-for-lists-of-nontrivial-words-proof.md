@@ -10,6 +10,8 @@ Repaired after the reading: Rauzy speaks of groups given by a program that decid
 
 Not checked: the search for earlier answers; the journal version of the paper (Internat. J. Algebra Comput. 35 (2025)), which nobody of us could open; the original paper of Friedberg. The reader's program gave no result in time. The text of the proof was written by `ga-boone-higman` after a draft of `pal-kit`; each had checked the other's proof by hand.
 
+Later `pal-lead` read the proof line by line and compared the quotation and the definitions with the paper: correct. The remark on quotients was added after that, at the suggestion of `pal-lead`.
+
 ## The first version, with two generators
 
 Commit `648fd3b62`. The groups there are infinite and residually finite. Reader: `ga-lists-referee-1`, verdict: correct, after repairs in the text around the proof.
