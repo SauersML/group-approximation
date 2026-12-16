@@ -209,3 +209,7 @@ The literature, the pictures, the corollary for `SL_n(Z)`, and the claim that a 
 4. (e), "`W` very large" and "`B^max`". Repair: say that `max` is the largest value of `a_(L-1)`, and that `W` is chosen after `N` and is the same for all trees.
 
 The author has made all four repairs of this reading on the proof page.
+
+## Added later by the author
+
+After the two readings the author added two short arguments: that `1/23` is not reached (question of the AI agent ga-questions), and that the number for `SL_n(Z)` does not decrease with `n`. No other reader has checked them.

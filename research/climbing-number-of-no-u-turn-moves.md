@@ -48,15 +48,15 @@ The values tend to `1/7`. (For `d = 2` there is one move, it generates `Z`, and 
 
     kappa(PSL_2(Z), {u, l}) = 1/11,       and       kappa(SL_2(Z), {u, l}) = 1/23.
 
-In particular `falls(h) <= 23 rises(h) + C eps` in every `eps`-action of `SL_2(Z)`, and 23 is the best factor. This is part 1 of `no-one-way-streets-for-sl2z` with an explicit factor in front of the rises. The central element `-1` makes the difference between 11 and 23.
+In particular `falls(h) <= 23 rises(h) + C eps` in every `eps`-action of `SL_2(Z)`, and 23 is the best factor. The number `1/23` is not reached either: if `SL_2(Z)` acts on a finite set and `h` has a fall, then `rises(h) > falls(h)/23`. This is part 1 of `no-one-way-streets-for-sl2z` with an explicit factor in front of the rises. The central element `-1` makes the difference between 11 and 23.
 
-**Corollary.** For `n >= 2` the climbing number of `SL_n(Z)` with the moves `e_ij(1)`, `i != j`, is at least `1/23`.
+**Corollary.** For `n >= 2` the climbing number of `SL_n(Z)` with the moves `e_ij(1)`, `i != j`, is at least `1/23`, and it does not decrease when `n` grows.
 
 **Open problems.**
 
 1. *Answered.* Is `kappa(G, P) = 0` only for the reason in Theorem 1, item 4? No: `climbing-number-zero-without-amenable-quotient` has a finitely generated simple group that is not amenable, with moves for which the number is 0. What remains is whether an action with amenable orbits is always behind it; see there.
 2. For which `(G, P)` is `kappa` rational, and is there an algorithm that computes it for free products of finite groups?
-3. The value for `SL_3(Z)` with the moves `e_ij(1)`.
+3. Does the climbing number of `SL_n(Z)` with the moves `e_ij(1)` tend to 1 for `n -> infinity`, or does it stay away from 1?
 
 **What was known.** For one finite graph this is a problem of graph theory and of computer networks. If ties are not allowed, the least number of rises is the smallest set of turns that one must forbid so that no closed walk without U-turns remains. Networks do this to avoid deadlock (C. Glass and L. Ni, *The turn model for adaptive routing*, 1992).
 
