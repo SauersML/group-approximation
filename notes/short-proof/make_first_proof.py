@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 IN = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "lamps.tex")
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "first-proof.tex")
 VERSION = "14"
-COMMIT = "416907058f701403919a5cb92d132d1dd2f70b21"  # the commit of the paper that the copy names
+COMMIT = "4d6b849d8dfbbcdb8ecb4ead07594b9af84f6874"  # the commit of the paper that the copy names
 BLOB = "https://github.com/SauersML/group-approximation/blob/" + COMMIT + "/notes/short-proof/lamps.pdf"
 
 text = open(IN, encoding="utf-8").read()
@@ -117,7 +117,7 @@ cut("\\section{The average norm: weighing instead of counting}\\label{average}",
     r"Then one weighs the quiet matrices instead of counting them. This is the second proof, in Sections~5 to~8 of the paper~\cite{Paper}." "\n\n")
 
 # ---------------------------------------------------------------- the Details
-put("are enough in Section~\\ref{count}, and $n=8\\cdot10^{22}$ in Section~\\ref{end}.", "are enough in Section~\\ref{count}.")
+put("are enough in Section~\\ref{count}, and $n=8\\cdot10^{22}$ in Section~\\ref{end}. (The second number does not come from $K$, but from $\\sqrt{2/n}\\le\\eta/20$.)", "are enough in Section~\\ref{count}.")
 put("This part connects the usual definitions with what the two proofs use: a model with $\\hat c=-1$. The first proof needs B1 to B3, the second B1, B2 and B4.",
     "This part connects the usual definition of MF with what the proof uses: a strict model with $\\hat c=-1$.")
 put("\\abs{m-w}\\le\\abs{m^*m-1}\\qquad\\text{and}\\qquad\\norm{m-w}", "\\norm{m-w}")
@@ -143,9 +143,9 @@ cut("for the same group $G$, with the example of", "There is no unproved",
     "file \\nolinkurl{GroupApproximation/TwoTapes/Hotel/PaperGroup.lean}). ")
 cut("At this commit all files of the project", r"\emph{The Lean proof follows version 13", "The paper says more about this.\n\n")
 put("\\emph{The Lean proof follows version 13 of this paper}", "\\emph{The Lean proof follows version 13 of the paper}")
-cut("The file \\nolinkurl{notes/short-proof/lean.md} compares", r"\hd{Earlier work.}")
+cut("Five more parts have a new proof here", r"\hd{Earlier work.}")
 put("The theorems are the same, and so is the plan of both proofs. But some steps", "The theorems are the same, and so is the plan of the proof. But some steps")
-cut(r"\item \emph{Lemma~\ref{fill}.}", r"\end{itemize}")
+cut(r"\item \emph{Symmetric lists.}", r"\end{itemize}")
 cut(r"\hd{Earlier work.}", r"{\footnotesize\sloppy")
 
 # ---------------------------------------------------------------- references: only those that are used
