@@ -12,16 +12,20 @@ and V. Shpilrain, section "Finitely presented groups",
 
 > Can a non-trivial finitely presented group be isomorphic to its direct square?
 
-The theorem answers it: yes. Two weaker questions follow, because one can take the second factor equal to `G`:
+The theorem answers it: yes. **This is all that the package claims.**
+
+Two weaker questions follow from it. We do not claim to be the first to answer them, because an example of the
+weaker kind was announced in 1986 (see below).
 
 * *The Kourovka Notebook*, [arXiv:1401.0300v52](https://arxiv.org/abs/1401.0300) (14 December 2026), Problem 21.47,
   posed by F. Fournier-Facio: "(Well-known problem). Does there exist a finitely presented group G such that
-  G ≅ G × H for some non-trivial group H?" R. Hirshon called this "an unsolved problem which has been around for a
-  long time" (J. Algebra 167 (1994), 284–290; quoted from [arXiv:2106.13567](https://arxiv.org/abs/2106.13567),
-  Section 6.3).
-* D. Kołodziejczyk, [arXiv:1411.1032](https://arxiv.org/abs/1411.1032): "Does there exist a finitely presented group
-  which is not weakly Hopfian?" A group is weakly Hopfian if it is not a semidirect product `N ⋊ H` with `N ≠ 1` and `H`
-  isomorphic to the group. Her second question, about finite aspherical presentations, is not answered.
+  G ≅ G × H for some non-trivial group H?" Take `H = G`. R. Hirshon called this "an unsolved problem which has been
+  around for a long time" (J. Algebra 167 (1994), 284–290; quoted from
+  [arXiv:2106.13567](https://arxiv.org/abs/2106.13567), Section 6.3).
+* D. Kołodziejczyk, [arXiv:1411.1032](https://arxiv.org/abs/1411.1032), Problem 2: "Does there exist a finitely presented
+  group which is not weakly Hopfian?" Not weakly Hopfian means `G = K ⋊ H` with `H` isomorphic to `G` and `K` not
+  trivial. Problem 3 there, which also asks for a finite aspherical presentation, is not answered, and a group
+  isomorphic to its square cannot answer it: it would contain `ℤ³`, but have cohomological dimension at most 2.
 
 ## What was known, and how much is new
 
@@ -40,7 +44,7 @@ The theorem answers it: yes. Two weaker questions follow, because one can take t
   dozen lines. The proof in this package uses neither theorem.
 * **An announcement of 1986.** According to its review (B. H. Neumann, Zbl 0597.20027), R. Hirshon's paper in J. Algebra 99
   (1986), 232–238, has a note added in proof that promises a finitely presented `G ≅ G × H` with `H ≠ 1` in a later
-  publication. That would answer the weaker question, not FP2. **We have not seen this note**, and we found no such
+  publication. That would answer the weaker questions, not FP2. **We have not seen this note**, and we found no such
   publication. Hirshon calls the question unsolved in 1992 (with Meier) and in 1994.
 
 On 16 December 2026 we made about 60 web searches (web, arXiv, Zenodo, papers that cite the ones above) and looked into the

@@ -34,12 +34,18 @@ Every notion is Mathlib's; this file makes no definition.
   is countable.
 * The theorem says that such a group exists. It does not say which one; the
   proof takes a Steinberg group `St_5(R)`.
-* Two weaker questions follow by taking the second factor equal to `G`: Problem
-  21.47 of the Kourovka Notebook (a finitely presented `G` isomorphic to `G × H`
-  for some nontrivial `H`), and the question of D. Kołodziejczyk
-  (arXiv:1411.1032) whether there is a finitely presented group that is not
-  weakly Hopfian. Neither is stated here. Her second question, about finite
-  aspherical presentations, is not answered.
+* The proof goes through a finitely presented ring `R`, not zero, that is
+  isomorphic to `R × R`. That statement is not part of this file.
+* Two weaker questions follow, and neither is stated here. Problem 21.47 of the
+  Kourovka Notebook asks for a finitely presented `G` isomorphic to `G × H` for
+  some nontrivial `H`: take `H = G`. Problem 2 of D. Kołodziejczyk
+  (arXiv:1411.1032) asks for a finitely presented group that is not weakly
+  Hopfian, that is, `G = K ⋊ H` with `H` isomorphic to `G` and `K` not trivial:
+  take the two factors of `G × G`. Problem 3 there, which also asks for a finite
+  aspherical presentation, is not answered, and a group isomorphic to its square
+  cannot answer it.
+* This file makes no claim to be first. `README.md` names the nearest earlier
+  work, and an announcement of 1986 about the weaker questions.
 * The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 * No human expert has reviewed this work; see `README.md` and
   `formalization.yaml` for how it was made.
