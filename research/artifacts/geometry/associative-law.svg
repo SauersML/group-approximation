@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" font-family="Helvetica, Arial, sans-serif" fill="#222">
+<title>The associative law as a figure of six points and four lines in the geometry of a free group</title>
+<rect width="1000" height="480" fill="#ffffff"/>
+<path d="M60 410 L540 410" stroke="#d9731a" stroke-width="2" fill="none" stroke-dasharray="3 6"/>
+<path d="M300 50 L300 290" stroke="#d9731a" stroke-width="2" fill="none" stroke-dasharray="3 6"/>
+<path d="M180 230 L420 230" stroke="#d9731a" stroke-width="2" fill="none" stroke-dasharray="3 6"/>
+<path d="M60 410 L300 50" stroke="#2b7bba" stroke-width="3.4" fill="none"/>
+<path d="M300 50 L540 410" stroke="#2b7bba" stroke-width="3.4" fill="none"/>
+<path d="M60 410 L420 230" stroke="#2b7bba" stroke-width="3.4" fill="none"/>
+<path d="M180 230 L540 410" stroke="#2b7bba" stroke-width="3.4" fill="none"/>
+<circle cx="300" cy="50" r="8" fill="#222"/>
+<text x="300" y="34" font-size="21" text-anchor="middle" style="fill:#222" font-style="italic" font-weight="bold">y</text>
+<circle cx="60" cy="410" r="8" fill="#222"/>
+<text x="46" y="416" font-size="21" text-anchor="end" style="fill:#222" font-style="italic" font-weight="bold">x</text>
+<circle cx="540" cy="410" r="8" fill="#222"/>
+<text x="554" y="416" font-size="21" text-anchor="start" style="fill:#222" font-style="italic" font-weight="bold">z</text>
+<circle cx="180" cy="230" r="8" fill="#222"/>
+<text x="164" y="226" font-size="21" text-anchor="end" style="fill:#222" font-style="italic" font-weight="bold">xy</text>
+<circle cx="420" cy="230" r="8" fill="#222"/>
+<text x="436" y="226" font-size="21" text-anchor="start" style="fill:#222" font-style="italic" font-weight="bold">yz</text>
+<circle cx="300" cy="290" r="8" fill="#222"/>
+<text x="300" y="322" font-size="21" text-anchor="middle" style="fill:#222" font-style="italic" font-weight="bold">xyz</text>
+<text x="640" y="70" font-size="19" text-anchor="start" style="fill:#222" font-weight="bold">The associative law is a picture</text>
+<text x="640" y="106" font-size="16" text-anchor="start" style="fill:#222">Points: elements of a free group.</text>
+<text x="640" y="132" font-size="16" text-anchor="start" style="fill:#222">Lines: maximal subgroups with two generators.</text>
+<text x="640" y="170" font-size="16" text-anchor="start" style="fill:#2b7bba">x, y, xy</text>
+<text x="640" y="196" font-size="16" text-anchor="start" style="fill:#2b7bba">y, z, yz</text>
+<text x="640" y="222" font-size="16" text-anchor="start" style="fill:#2b7bba">x, yz, x(yz)</text>
+<text x="640" y="248" font-size="16" text-anchor="start" style="fill:#2b7bba">xy, z, (xy)z</text>
+<text x="640" y="286" font-size="16" text-anchor="start" style="fill:#d9731a">Dotted: three lines with only two of the</text>
+<text x="640" y="312" font-size="16" text-anchor="start" style="fill:#d9731a">six points. Fewer than three is impossible,</text>
+<text x="640" y="338" font-size="16" text-anchor="start" style="fill:#d9731a">for any finite set of points that is not</text>
+<text x="640" y="364" font-size="16" text-anchor="start" style="fill:#d9731a">on one line.</text>
+</svg>
