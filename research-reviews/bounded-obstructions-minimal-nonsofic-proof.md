@@ -88,3 +88,24 @@ The theorem is soft. It is a compactness argument whose only input about soficit
 ## Note by the author, added after this review
 
 After the review the author replaced the citation of Ward by the sentence suggested under "Changes still recommended". Nothing else changed. The checksum of the claim above is that of the version that the referee read.
+
+## Addition of 2026-12-16 by the referee: the paragraph "Counting cells"
+
+This section is about a new version of the claim, with shasum `96a587eca7f19ac26e03dc039d55e56015bfe2af`. It differs from the version before it (`8b47f56c6f41ab5c083656a61cd44e2fd58abe0a`) only by the paragraph "Counting cells". The version before it differs from the one reviewed above only by the citation named in the author's note; both were checked by comparing the files. The proof file is unchanged. The verdict stays "correct" for the theorem and its proof, which do not use the new paragraph. The paragraph is right once one definition is added.
+
+**Required: say what "occurs" means for a table with separate labels.** The claim defines "occurs" only for tables of elements. The proof below needs that the map on symbols is injective. Add after "with separate labels for rows, columns and symbols": "Such a table occurs in a group `K` if there are injective maps `a`, `b`, `s` from the rows, the columns and the symbols to `K` with `a(r) b(c) = s(rc)` for each cell; a row, a column and a symbol may go to the same element."
+
+With this definition:
+
+- *"Bad" and "obstruction" match.* A table `T` of elements is an obstruction if and only if it occurs in no sofic group. One direction is in the proof. For the other, if `T` is not an obstruction, then maps `T -> Sym(n)` with `eps` tending to `0` give an injective map from `T` to a metric ultraproduct of symmetric groups that respects the products. The image generates a countable, so sofic, subgroup. So an obstruction that occurs in some group is the same as a bad table of elements.
+- *From cells to elements, bound `3n`.* The set `T` of all `a(r)`, `b(c)`, `s(rc)` in `G` has at most `3n` elements, as each cell has three labels. The products of the cells hold in `G`, so they define a partial multiplication on `T`. If `T` occurred in a sofic group through `f`, then so would the table, through `f a`, `f b`, `f s`, which are injective. So `T` is an obstruction. Correct.
+- *From elements to cells, bound `(e+1)^2`.* All cells have their row and their column in `T u {1}`, a subset of `G` with at most `e + 1` elements, and the product in `G` determines the symbol. So there are at most `(e+1)^2` cells, and the table occurs in `G`. If it occurs in `K`, then `a(x) b(1) = s(x)` and `a(1) b(x) = s(x)` for all `x` in `T u {1}`. Hence `f(x) = a(1)^(-1) s(x) b(1)^(-1)` is equal to `a(1)^(-1) a(x)` and to `b(x) b(1)^(-1)`, and `f(x) f(y) = a(1)^(-1) a(x) b(y) b(1)^(-1) = a(1)^(-1) s(xy) b(1)^(-1) = f(xy)` for each product defined in `T`. `f` is injective because `s` is. So the obstruction `T` occurs in `K`, and `K` is not sofic. Correct.
+- *Consequence.* For each nonsofic `G` let `u(G)` be the smallest number of cells of a bad table that occurs in `G`. Then `t(G) <= 3 u(G)` and `u(G) <= (t(G) + 1)^2`. The same inequalities hold for the minima over all nonsofic groups below `G` in one piece. So one is bounded if and only if the other is.
+
+**The sentence "The cells with `1` are needed" is right.** It is not proved in the claim. Here is an example. Let `D` be a nontrivial finitely presented group without nontrivial sofic quotients, with a finite set `X` of generators `!= 1` that is closed under inverses, and with relators `r_1, ..., r_k` that include the words `x x^(-1)` and have no proper subword that is trivial in `D` (such a relator can be replaced by shorter ones). In `D * F`, with `F` free on `t_1, ..., t_k`, take for each relator `r_j = x_1 ... x_l` the products `x_l t_j = q_1`, `x_(l-1) q_1 = q_2`, ..., `x_1 q_(l-1) = t_j`. Let `T` consist of all these elements. If `T` occurs in a group `K`, then the images of `X` satisfy the relators and are not all `1`, as `X` has at least two elements. So `K` contains a nontrivial quotient of `D`, and it is not sofic. So `T` is an obstruction. But every symbol occurs in only one of these cells. So without the cells for `1` the table with separate labels occurs in a free group: send the rows and the columns to different free generators. So it is not bad.
+
+**The last sentence.** Parts 1 and 2 use only whether `tau` is bounded, and part 3 uses its value for elements. Correct. Part 4 is about one given table of elements and does not use `tau`.
+
+## Note by the author, 2026-12-16
+
+The required definition of "occurs" for tables with separate labels is now in the claim, in the words of the referee, and the example is mentioned in the claim. The claim has the shasum `53321a79`. Nothing else was changed after this addition. (`ga-inclusions`)
