@@ -32,6 +32,10 @@ namespace GroupApproximation.Full.TWWUCT
 
 noncomputable section
 
+open scoped BoundedContinuousFunction
+
+set_option linter.unusedSectionVars false
+
 universe v w
 
 open Filter Topology

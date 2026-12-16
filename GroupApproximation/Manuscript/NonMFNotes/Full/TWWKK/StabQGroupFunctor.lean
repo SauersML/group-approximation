@@ -28,7 +28,7 @@ namespace StableFunctor
 variable (F : StableFunctor)
 
 /-- **The Cuntz group structures** on the morphism sets of a stabilized homotopy functor. -/
-def cuntzGroups (S : ∀ A : KK.SepCStarAlgebra.{0}, CuntzStable (F.obj A))
+@[reducible] def cuntzGroups (S : ∀ A : KK.SepCStarAlgebra.{0}, CuntzStable (F.obj A))
     (ν : ∀ A : KK.SepCStarAlgebra.{0}, F.obj A →⋆ₙₐ[ℂ] F.obj A)
     (hν : ∀ A : KK.SepCStarAlgebra.{0},
       HomotopyClass.mk ((S A).sum (NonUnitalStarAlgHom.id ℂ (F.obj A)) (ν A)) =

@@ -46,6 +46,12 @@ theorem isQTraceNull_of_isNullCStarSequence {a : BoundedCStarSequence (fun _ : �
 
 end NormNull
 
+/-- A closed `⋆`-subalgebra of a C⋆-algebra is a non-unital C⋆-algebra. -/
+theorem nonempty_nonUnitalCStarAlgebra_of_isClosed {A : Type*} [CStarAlgebra A]
+    (S : NonUnitalStarSubalgebra ℂ A) (hS : IsClosed (S : Set A)) :
+    Nonempty (NonUnitalCStarAlgebra S) :=
+  ⟨NonUnitalStarSubalgebra.nonUnitalCStarAlgebra S (h_closed := hS)⟩
+
 section Kernel
 
 variable {Q : Type} [CStarAlgebra Q] [Nontrivial Q] (M : UHFModel Q) (ω : Ultrafilter ℕ)
@@ -83,12 +89,16 @@ def qTraceKernel : NonUnitalStarSubalgebra ℂ (QNormCorona Q ω) where
   carrier := {x | qTraceKernelQuotient M ω x = 0}
   add_mem' := fun {x y} (hx : qTraceKernelQuotient M ω x = 0)
       (hy : qTraceKernelQuotient M ω y = 0) ↦
-    show qTraceKernelQuotient M ω (x + y) = 0 by rw [map_add, hx, hy, add_zero]
+    show qTraceKernelQuotient M ω (x + y) = 0 from
+      (RingHom.map_add (qTraceKernelQuotient M ω).toAlgHom.toRingHom x y).trans
+        ((congrArg₂ (· + ·) hx hy).trans (add_zero 0))
   zero_mem' := map_zero (qTraceKernelQuotient M ω)
   mul_mem' := fun {x y} _ (hy : qTraceKernelQuotient M ω y = 0) ↦
     show qTraceKernelQuotient M ω (x * y) = 0 by rw [map_mul, hy, mul_zero]
   smul_mem' := fun c {x} (hx : qTraceKernelQuotient M ω x = 0) ↦
-    show qTraceKernelQuotient M ω (c • x) = 0 by rw [map_smul, hx, smul_zero]
+    show qTraceKernelQuotient M ω (c • x) = 0 from
+      (LinearMap.map_smul (qTraceKernelQuotient M ω).toAlgHom.toLinearMap c x).trans
+        ((congrArg (c • ·) hx).trans (smul_zero c))
   star_mem' := fun {x} (hx : qTraceKernelQuotient M ω x = 0) ↦
     show qTraceKernelQuotient M ω (star x) = 0 by rw [map_star, hx, star_zero]
 
@@ -113,7 +123,7 @@ instance qTraceKernel_isClosed : IsClosed (qTraceKernel M ω : Set (QNormCorona 
 /-- Audit pin: `J_ω` is a non-unital C⋆-algebra. -/
 theorem qTraceKernel_hasNonUnitalCStarAlgebra :
     Nonempty (NonUnitalCStarAlgebra (qTraceKernel M ω)) :=
-  ⟨inferInstance⟩
+  nonempty_nonUnitalCStarAlgebra_of_isClosed (qTraceKernel M ω) (isClosed_qTraceKernel M ω)
 
 end Kernel
 

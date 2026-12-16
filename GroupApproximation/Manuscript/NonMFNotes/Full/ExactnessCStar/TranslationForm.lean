@@ -2,6 +2,7 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.ExactnessCStar.CoefficientS
 import GroupApproximation.Analysis.ReducedGroupCStarMFObstruction
 import GroupApproximation.Analysis.ReducedGroupCStarSpan
 import GroupApproximation.Analysis.CStarTakesakiDense
+import GroupApproximation.Analysis.CompressionTraceLocallyFinite
 
 /-!
 # Translation forms in `B ⊗ C*_r(G)` and their coefficients
@@ -32,6 +33,55 @@ universe u v
 
 noncomputable section
 
+set_option linter.unusedSectionVars false
+
+section Estimates
+
+/-- Two factors equal to one can be dropped from an upper bound. -/
+theorem le_of_le_unit_mul {a b c d : ℝ} (h : a ≤ b * c * d) (hb : b = 1) (hc : c = 1) :
+    a ≤ d := by
+  rw [hb, hc, one_mul, one_mul] at h
+  exact h
+
+/-- The error left by the choice of the tolerance `ε / (2 (M + 1))`. -/
+theorem mul_div_two_mul_lt {M ε : ℝ} (hM : 0 ≤ M) (hε : 0 < ε) :
+    M * (ε / (2 * (M + 1))) < ε / 2 := by
+  have h1 : 0 < 2 * (M + 1) := by linarith
+  rw [mul_div_assoc', div_lt_div_iff₀ h1 two_pos]
+  nlinarith
+
+/-- The triangle inequality through a middle point. -/
+theorem norm_sub_lt_of_le {E : Type*} [SeminormedAddCommGroup E] {z x y : E} {ε r : ℝ}
+    (h1 : ‖z - x‖ < ε / 2) (h2 : ‖x - y‖ ≤ r) (h3 : r < ε / 2) : ‖z - y‖ < ε := by
+  linarith [norm_sub_le_norm_sub_add_norm_sub z x y]
+
+/-- Changing the second legs of a finite sum of elementary tensors by at most `η` changes
+the sum by at most `∑ ‖v i‖ η` in the minimal tensor product. -/
+theorem norm_minTensorIn_sum_sub_le {B : Type u} {C : Type v} [CStarAlgebra B] [Nontrivial B]
+    [CStarAlgebra C] [Nontrivial C] {n : ℕ} (v : Fin n → B) (k a : Fin n → C) {η : ℝ}
+    (h : ∀ i, ‖k i - a i‖ ≤ η) :
+    ‖minTensorIn B C (∑ i, v i ⊗ₜ[ℂ] k i) - minTensorIn B C (∑ i, v i ⊗ₜ[ℂ] a i)‖
+      ≤ (∑ i, ‖v i‖) * η := by
+  have e : minTensorIn B C (∑ i, v i ⊗ₜ[ℂ] k i) - minTensorIn B C (∑ i, v i ⊗ₜ[ℂ] a i)
+      = ∑ i, minTensorIn B C (v i ⊗ₜ[ℂ] (k i - a i)) := by
+    have hsub : (∑ i, v i ⊗ₜ[ℂ] k i) - ∑ i, v i ⊗ₜ[ℂ] a i
+        = ∑ i, v i ⊗ₜ[ℂ] (k i - a i) := by
+      refine Eq.symm ((Finset.sum_congr rfl fun i _ ↦
+        TensorProduct.tmul_sub (v i) (k i) (a i)).trans ?_)
+      exact Finset.sum_sub_distrib ..
+    calc minTensorIn B C (∑ i, v i ⊗ₜ[ℂ] k i) - minTensorIn B C (∑ i, v i ⊗ₜ[ℂ] a i)
+        = minTensorIn B C ((∑ i, v i ⊗ₜ[ℂ] k i) - ∑ i, v i ⊗ₜ[ℂ] a i) :=
+          (map_sub (minTensorIn B C) _ _).symm
+      _ = minTensorIn B C (∑ i, v i ⊗ₜ[ℂ] (k i - a i)) :=
+          congrArg (fun x ↦ minTensorIn B C x) hsub
+      _ = ∑ i, minTensorIn B C (v i ⊗ₜ[ℂ] (k i - a i)) := map_sum (minTensorIn B C) _ _
+  rw [e, Finset.sum_mul]
+  refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ ↦ ?_)
+  rw [norm_minTensorIn_tmul]
+  exact mul_le_mul_of_nonneg_left (h i) (norm_nonneg _)
+
+end Estimates
+
 section Form
 
 variable (G : Type u) [Group G]
@@ -61,7 +111,7 @@ theorem norm_single_one (h : G) : ‖(lp.single 2 h (1 : ℂ) : GroupHilbert G)�
 theorem coeffFunctional_reducedLeftRegular (g h : G) :
     coeffFunctional G h (reducedLeftRegular G g) = if g = h then 1 else 0 := by
   rw [coeffFunctional, vecFunctional_apply, lp.inner_single_left]
-  change ⟪(1 : ℂ), (lp.single 2 (1 : G) (1 : ℂ)) (g⁻¹ * h)⟫_ℂ = _
+  change ⟪(1 : ℂ), (lp.single 2 (1 : G) (1 : ℂ) : GroupHilbert G) (g⁻¹ * h)⟫_ℂ = _
   rw [lp.single_apply, RCLike.inner_apply', map_one, one_mul]
   by_cases hgh : g = h
   · rw [if_pos hgh, hgh, inv_mul_cancel, Pi.single_eq_same]
@@ -82,6 +132,29 @@ theorem sliceLeft_coeffFunctional_translationForm (h : G) (f : G →₀ B) :
     · rw [if_neg hgh, if_neg hgh, zero_smul]
   exact LinearMap.congr_fun hlin f
 
+/-- The translation form of a finite double sum of point masses. -/
+theorem translationForm_sum_single {n : ℕ} (v : Fin n → B) {m : Fin n → ℕ}
+    (c : ∀ i, Fin (m i) → ℂ) (γ : ∀ i, Fin (m i) → G) :
+    translationForm G B (∑ i, ∑ j, Finsupp.single (γ i j) (c i j • v i))
+      = ∑ i, v i ⊗ₜ[ℂ] ∑ j, c i j • reducedLeftRegular G (γ i j) := by
+  rw [map_sum]
+  refine Finset.sum_congr rfl fun i _ ↦ ?_
+  rw [map_sum, TensorProduct.tmul_sum]
+  refine Finset.sum_congr rfl fun j _ ↦ ?_
+  rw [translationForm_single, TensorProduct.smul_tmul]
+
+/-- The slice estimate for a coefficient functional: its two vectors have norm one. -/
+theorem norm_mk_sliceLeft_coeffFunctional_le [Nontrivial B] (I : Ideal B) [I.IsTwoSided]
+    [IsStarStable I] [IsClosed (I : Set B)] [Nontrivial (B ⧸ I)] (h : G)
+    (x : B ⊗[ℂ] ReducedGroupCStar G)
+    {z : MinTensorProduct B (ReducedGroupCStar G)} (hz : quotientMinTensorMap I z = 0) :
+    ‖Ideal.Quotient.mk I (sliceLeft (coeffFunctional G h) x)‖
+      ≤ ‖minTensorIn B (ReducedGroupCStar G) x - z‖ :=
+  le_of_le_unit_mul
+    (norm_mk_sliceLeft_le I (StarRep.ofStarAlgHom (reducedGroupCStarSubalgebra G).subtype)
+      (lp.single 2 (1 : G) (1 : ℂ)) (lp.single 2 h (1 : ℂ)) x hz)
+    (norm_single_one G 1) (norm_single_one G h)
+
 /-- **The coefficients of an approximant of a kernel element are almost in the
 ideal**: if `(q ⊗ id) z = 0`, then `‖q(f(h))‖ ≤ ‖∑_g f(g) ⊗ λ_g - z‖_min`. -/
 theorem norm_mk_translationForm_apply_le [Nontrivial B] (I : Ideal B) [I.IsTwoSided]
@@ -89,12 +162,10 @@ theorem norm_mk_translationForm_apply_le [Nontrivial B] (I : Ideal B) [I.IsTwoSi
     {z : MinTensorProduct B (ReducedGroupCStar G)} (hz : quotientMinTensorMap I z = 0) :
     ‖Ideal.Quotient.mk I (f h)‖
       ≤ ‖minTensorIn B (ReducedGroupCStar G) (translationForm G B f) - z‖ := by
-  have h1 := norm_mk_sliceLeft_le I
-    (StarRep.ofStarAlgHom (reducedGroupCStarSubalgebra G).subtype)
-    (lp.single 2 (1 : G) (1 : ℂ)) (lp.single 2 h (1 : ℂ)) (translationForm G B f) hz
-  rw [norm_single_one, norm_single_one, one_mul, one_mul] at h1
-  rw [← sliceLeft_coeffFunctional_translationForm G B h f]
-  exact h1
+  have h2 := congrArg (fun b : B ↦ ‖Ideal.Quotient.mk I b‖)
+    (sliceLeft_coeffFunctional_translationForm G B h f)
+  exact h2.symm.trans_le
+    (norm_mk_sliceLeft_coeffFunctional_le G B I h (translationForm G B f) hz)
 
 end Form
 
@@ -111,61 +182,16 @@ theorem exists_translationForm_approx (z : MinTensorProduct B (ReducedGroupCStar
   obtain ⟨x, hx⟩ := (denseRange_minTensorIn (A := B) (B := ReducedGroupCStar G)).exists_dist_lt
     z (half_pos hε)
   obtain ⟨n, v, k, rfl⟩ := exists_fin_sum_tmul x
-  obtain ⟨M, hM⟩ : ∃ M : ℝ, M = ∑ i, ‖v i‖ := ⟨_, rfl⟩
-  have hM0 : 0 ≤ M := by
-    rw [hM]
-    exact Finset.sum_nonneg fun i _ ↦ norm_nonneg (v i)
-  have hM1 : 0 < 2 * (M + 1) := mul_pos two_pos (by linarith)
-  have hη : 0 < ε / (2 * (M + 1)) := div_pos hε hM1
-  have happrox : ∀ i : Fin n, ∃ (m : ℕ) (c : Fin m → ℂ) (γ : Fin m → G),
-      ‖((k i : ReducedGroupCStar G) : GroupHilbert G →L[ℂ] GroupHilbert G)
-        - ∑ j, c j • leftRegularOperator G (γ j)‖ < ε / (2 * (M + 1)) :=
-    fun i ↦ exists_translationSum_approx G (k i).2 hη
-  choose m c γ hk using happrox
-  let a : Fin n → ReducedGroupCStar G := fun i ↦
-    ∑ j, c i j • reducedLeftRegular G (γ i j)
-  have ha : ∀ i, ‖k i - a i‖ < ε / (2 * (M + 1)) := by
-    intro i
-    change ‖(reducedGroupCStarSubalgebra G).subtype
-      (k i - ∑ j, c i j • reducedLeftRegular G (γ i j))‖ < _
-    rw [map_sub, map_sum]
-    simp only [map_smul]
-    exact hk i
+  have hM0 : 0 ≤ ∑ i, ‖v i‖ := Finset.sum_nonneg fun i _ ↦ norm_nonneg (v i)
+  have hη : 0 < ε / (2 * ((∑ i, ‖v i‖) + 1)) := div_pos hε (by linarith)
+  choose m c γ hk using fun i ↦
+    GroupApproximation.Quasidiagonal.exists_reducedTranslationSum_approx (k i) hη
   refine ⟨∑ i, ∑ j, Finsupp.single (γ i j) (c i j • v i), ?_⟩
-  have hT : translationForm G B (∑ i, ∑ j, Finsupp.single (γ i j) (c i j • v i))
-      = ∑ i, v i ⊗ₜ[ℂ] a i := by
-    simp only [map_sum, translationForm_single, a, TensorProduct.tmul_sum,
-      TensorProduct.smul_tmul]
-  have hdiff : minTensorIn B (ReducedGroupCStar G) (∑ i, v i ⊗ₜ[ℂ] k i)
-      - minTensorIn B (ReducedGroupCStar G)
-          (translationForm G B (∑ i, ∑ j, Finsupp.single (γ i j) (c i j • v i)))
-      = ∑ i, minTensorIn B (ReducedGroupCStar G) (v i ⊗ₜ[ℂ] (k i - a i)) := by
-    rw [hT, ← map_sub, ← Finset.sum_sub_distrib, map_sum]
-    simp only [TensorProduct.tmul_sub]
-  have hbound : ‖∑ i, minTensorIn B (ReducedGroupCStar G) (v i ⊗ₜ[ℂ] (k i - a i))‖
-      ≤ M * (ε / (2 * (M + 1))) := by
-    refine (norm_sum_le _ _).trans ?_
-    have hsum : M * (ε / (2 * (M + 1))) = ∑ i, ‖v i‖ * (ε / (2 * (M + 1))) := by
-      rw [← Finset.sum_mul, ← hM]
-    rw [hsum]
-    refine Finset.sum_le_sum fun i _ ↦ ?_
-    rw [norm_minTensorIn_tmul]
-    exact mul_le_mul_of_nonneg_left (ha i).le (norm_nonneg _)
-  have hsmall : M * (ε / (2 * (M + 1))) < ε / 2 := by
-    rw [mul_div_assoc', div_lt_div_iff₀ hM1 (by norm_num)]
-    nlinarith
-  rw [dist_eq_norm] at hx
-  calc ‖z - minTensorIn B (ReducedGroupCStar G)
-        (translationForm G B (∑ i, ∑ j, Finsupp.single (γ i j) (c i j • v i)))‖
-      ≤ ‖z - minTensorIn B (ReducedGroupCStar G) (∑ i, v i ⊗ₜ[ℂ] k i)‖
-        + ‖minTensorIn B (ReducedGroupCStar G) (∑ i, v i ⊗ₜ[ℂ] k i)
-          - minTensorIn B (ReducedGroupCStar G)
-            (translationForm G B (∑ i, ∑ j, Finsupp.single (γ i j) (c i j • v i)))‖ :=
-        norm_sub_le_norm_sub_add_norm_sub _ _ _
-    _ < ε / 2 + ε / 2 := by
-        rw [hdiff]
-        exact add_lt_add hx (hbound.trans_lt hsmall)
-    _ = ε := add_halves ε
+  rw [translationForm_sum_single G B v c γ]
+  exact norm_sub_lt_of_le ((dist_eq_norm z _).symm.trans_lt hx)
+    (norm_minTensorIn_sum_sub_le v k (fun i ↦ ∑ j, c i j • reducedLeftRegular G (γ i j))
+      fun i ↦ (hk i).le)
+    (mul_div_two_mul_lt hM0 hε)
 
 end Density
 

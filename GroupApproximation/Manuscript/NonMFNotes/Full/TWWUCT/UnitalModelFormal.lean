@@ -78,6 +78,7 @@ namespace UnitalComparison
 
 variable {S : TWWKK.StableFunctor} {F : KKnFunctor} (Φ : UnitalComparison S F)
 
+include Φ in
 /-- **`KKn`-equivalence of unital algebras gives `KK`-equivalence.**
 `non_mf_group_notes.tex`, `thm:fixed-radical-membership` (UCT input). -/
 theorem kkEquivalent [∀ A B, AddCommGroup (S.Hom A B)] {A B : KK.SepCStarAlgebra.{0}}
@@ -90,6 +91,7 @@ theorem kkEquivalent [∀ A B, AddCommGroup (S.Hom A B)] {A B : KK.SepCStarAlgeb
   · show S.comp (Φ.toHom x) (Φ.toHom y) = HomotopyClass.id (S.obj B)
     rw [← Φ.toHom_comp x y, hxy, Φ.toHom_id B]
 
+include Φ in
 /-- **A unital algebra `KKn`-equivalent to the unital model of a commutative algebra satisfies
 the UCT** (in the form `KasparovTheory.SatisfiesUCT`: `KK`-equivalence to a separable
 commutative C⋆-algebra).  `non_mf_group_notes.tex`, `thm:fixed-radical-membership`

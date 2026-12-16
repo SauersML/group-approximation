@@ -25,6 +25,8 @@ namespace GroupApproximation.Full.TWWUCT
 
 noncomputable section
 
+open scoped BoundedContinuousFunction
+
 universe u v w
 
 open Filter Topology

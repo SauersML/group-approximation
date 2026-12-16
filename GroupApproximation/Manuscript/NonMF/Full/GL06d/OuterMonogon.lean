@@ -147,7 +147,8 @@ noncomputable def outerMonogonPocket (K : PocketFaceSet D eps X lo hi)
     exact K.kept_mem
   sourceArc :=
     K.sourceArc.mapTo (outerEmbedding X hlen).darts (outer_cellDarts_eq X hlen K.source)
-  targetArc := zeroArc K.targetArc (outerDarts_length_eq X hlen)
+  targetArc := zeroArc (K.targetArc.map (outerEmbedding X hlen).darts)
+    ((outerDarts_length_eq X hlen).trans (List.length_map _).symm)
   firstSide := K.firstSide.map (outerEmbedding X hlen).darts
   secondSide := K.secondSide.map (outerEmbedding X hlen).darts
   boundary := (outerEmbedding X hlen).boundaryCycle K.faces K.outerFace_not_mem K.boundary

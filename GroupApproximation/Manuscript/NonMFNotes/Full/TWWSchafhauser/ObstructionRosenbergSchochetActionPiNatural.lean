@@ -50,7 +50,7 @@ theorem qalg_pi_natural (φ : A →⋆ₙₐ[ℂ] B) :
     show φ (TWWKK.Qalg.pi A x) = TWWKK.Qalg.pi B (TWWKK.Qalg.map φ x)
     rw [TWWKK.Qalg.pi_apply, TWWKK.Qalg.pi_apply, TWWKK.Qalg.coe_map,
       ← unitization_snd_starMap φ]
-    exact congrArg Unitization.snd
+    exact congrArg (fun z : Unitization ℂ B => z.snd)
       (DFunLike.congr_fun (starMap_comp_piPre φ) (x : TWWKK.FreeProd.FreeUnital A))
 
 end PiNatural

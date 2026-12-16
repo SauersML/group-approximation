@@ -34,6 +34,15 @@ noncomputable section
 
 universe u v
 
+/-- The Choi--Effros lift of a unital `⋆`-homomorphism into any quotient C⋆-algebra. -/
+theorem exists_ucp_lift_starAlgHom_of_isNuclear {A B C : Type*} [CStarAlgebra A]
+    [TopologicalSpace.SeparableSpace A] [Nontrivial A] [CStarAlgebra B] [CStarAlgebra C]
+    (hA : CStarExactness.IsNuclearCStarAlgebra A)
+    (π : B →⋆ₐ[ℂ] C) (hπ : Function.Surjective π) (ψ : A →⋆ₐ[ℂ] C) :
+    ∃ L : A →ₗ[ℂ] B, CStarExactness.IsCompletelyPositive L ∧ L 1 = 1 ∧ ∀ a, π (L a) = ψ a :=
+  exists_ucp_lift_of_isNuclear hA π hπ (ψ.toNonUnitalStarAlgHom : A →ₗ[ℂ] C)
+    (CStarExactness.isCompletelyPositive_of_starAlgHom ψ.toNonUnitalStarAlgHom) (map_one ψ)
+
 /-- **Choi--Effros lift into a product corona** (Schafhauser, Crelle 759 (2020), §5).
 A unital `⋆`-homomorphism `ψ : A → B_l` out of a separable nuclear C⋆-algebra has a
 ucp lift `A → ℓ^∞(ℕ, B)`, i.e. it is the `hom` of a `ProductCoronaLift`. -/
@@ -42,12 +51,9 @@ theorem exists_productCoronaLift_of_isNuclear {A : Type v} [CStarAlgebra A]
     [Nontrivial B] {l : Filter ℕ} (hA : CStarExactness.IsNuclearCStarAlgebra A)
     (ψ : A →⋆ₐ[ℂ] CStarProductCorona (fun _ : ℕ ↦ B) l) :
     ∃ L : ProductCoronaLift A B l, L.hom = ψ := by
-  obtain ⟨L, hL, hL1, hLπ⟩ := exists_ucp_lift_of_isNuclear hA
+  obtain ⟨L, hL, hL1, hLπ⟩ := exists_ucp_lift_starAlgHom_of_isNuclear hA
     (cStarProductCoronaQuotient (fun _ : ℕ ↦ B) l)
-    (cStarProductCoronaQuotient_surjective (fun _ : ℕ ↦ B) l)
-    (ψ : A →ₗ[ℂ] CStarProductCorona (fun _ : ℕ ↦ B) l)
-    (CStarExactness.isCompletelyPositive_of_starAlgHom ψ.toNonUnitalStarAlgHom)
-    (map_one ψ)
+    (cStarProductCoronaQuotient_surjective (fun _ : ℕ ↦ B) l) ψ
   exact ⟨⟨ψ, L, hL1, hL, hLπ⟩, rfl⟩
 
 section Endpoint

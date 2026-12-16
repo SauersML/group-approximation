@@ -72,18 +72,22 @@ namespace Qalg
 
 variable {A B : Type u} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
 
+/-- A pointwise continuous path of `⋆`-homomorphisms stays pointwise continuous under `q`. -/
+theorem continuous_map_path (k : ℝ → (A →⋆ₙₐ[ℂ] B)) (hk : ∀ a, Continuous fun t : ℝ => k t a)
+    (x : Qalg A) : Continuous fun t : ℝ => map (k t) x :=
+  continuous_induced_rng.2
+    (continuous_freeMap_path k hk (x : FreeUnital A) :
+      Continuous fun t : ℝ => freeMap (k t) (x : FreeUnital A))
+
 /-- **Homotopy invariance** of `q`: homotopic `⋆`-homomorphisms `f ≃ g` give homotopic
 `q f ≃ q g`. -/
 theorem map_nhomotopic {f g : A →⋆ₙₐ[ℂ] B} (h : NHomotopic f g) :
-    NHomotopic (map f) (map g) := by
+    @NHomotopic (Qalg A) (Qalg B) instNonUnitalCStarAlgebra instNonUnitalCStarAlgebra
+      (map (A := A) (B := B) f) (map (A := A) (B := B) g) := by
   obtain ⟨k, hk, h0, h1⟩ := h
-  refine ⟨fun t => map (k t), fun x => ?_, ?_, ?_⟩
-  · exact ((continuous_freeMap_path k hk (x : FreeUnital A)).subtype_mk
-      (fun t => freeMap_mem (k t) x x.2)).congr fun t => Subtype.ext (coe_map (k t) x).symm
-  · show map (k 0) = map f
-    rw [h0]
-  · show map (k 1) = map g
-    rw [h1]
+  exact ⟨fun t => map (A := A) (B := B) (k t), continuous_map_path k hk,
+    congrArg (fun φ : A →⋆ₙₐ[ℂ] B => map (A := A) (B := B) φ) h0,
+    congrArg (fun φ : A →⋆ₙₐ[ℂ] B => map (A := A) (B := B) φ) h1⟩
 
 /-! ### The projection `π : qA → A` -/
 
@@ -124,26 +128,29 @@ theorem starMap_zero_comp_piPre (A : Type u) [NonUnitalCStarAlgebra A] :
 /-- `piPre` and the fold map have the same scalar part. -/
 theorem fst_piPre (x : FreeUnital A) : (piPre A x).fst = (fold A x).fst :=
   (fst_starMap 0 (piPre A x)).symm.trans
-    ((congrArg Unitization.fst (DFunLike.congr_fun (starMap_zero_comp_piPre A) x)).trans
+    ((congrArg (fun z : Unitization ℂ A => z.fst)
+      (DFunLike.congr_fun (starMap_zero_comp_piPre A) x)).trans
       (fst_starMap 0 (fold A x)))
 
 theorem fst_piPre_of_mem {x : FreeUnital A} (hx : x ∈ ideal A) : (piPre A x).fst = 0 :=
-  (fst_piPre x).trans ((congrArg Unitization.fst (mem_ideal.mp hx)).trans Unitization.fst_zero)
+  (fst_piPre x).trans ((congrArg (fun z : Unitization ℂ A => z.fst) (mem_ideal.mp hx)).trans
+    Unitization.fst_zero)
 
 /-- **The projection** `π : qA → A`, `π (q a) = a`. -/
 def pi (A : Type u) [NonUnitalCStarAlgebra A] : Qalg A →⋆ₙₐ[ℂ] A where
   toFun x := (piPre A x).snd
-  map_zero' := (congrArg Unitization.snd (map_zero (piPre A))).trans Unitization.snd_zero
-  map_add' x y := (congrArg Unitization.snd
+  map_zero' := (congrArg (fun z : Unitization ℂ A => z.snd) (map_zero (piPre A))).trans
+    Unitization.snd_zero
+  map_add' x y := (congrArg (fun z : Unitization ℂ A => z.snd)
     (map_add (piPre A) (x : FreeUnital A) (y : FreeUnital A))).trans (Unitization.snd_add _ _)
-  map_smul' c x := (congrArg Unitization.snd
+  map_smul' c x := (congrArg (fun z : Unitization ℂ A => z.snd)
     (map_smul (piPre A) c (x : FreeUnital A))).trans (Unitization.snd_smul c _)
   map_mul' x y := by
     show (piPre A ((x : FreeUnital A) * (y : FreeUnital A))).snd =
       (piPre A x).snd * (piPre A y).snd
     rw [map_mul, Unitization.snd_mul, fst_piPre_of_mem x.2, fst_piPre_of_mem y.2,
       zero_smul ℂ, zero_smul ℂ, zero_add, zero_add]
-  map_star' x := (congrArg Unitization.snd
+  map_star' x := (congrArg (fun z : Unitization ℂ A => z.snd)
     (map_star (piPre A) (x : FreeUnital A))).trans (Unitization.snd_star _)
 
 theorem pi_apply (x : Qalg A) : pi A x = (piPre A x).snd :=
@@ -253,7 +260,7 @@ theorem lift_q {D : Type u} [CStarAlgebra D] (φ ψ : A →⋆ₙₐ[ℂ] D)
 /-- The lift of the pair `(ι, ῑ)` itself, into `J = qA ⊆ A * A`, is the identity of `qA`. -/
 theorem lift_ι_eq_id :
     lift (ι₁ A) (ι₂ A) (ideal A) (isClosed_ideal A)
-      (fun d x hx => ⟨mul_mem_left hx d, mul_mem_right hx d⟩)
+      (fun d _ hx => ⟨mul_mem_left hx d, mul_mem_right hx d⟩)
       (fun a => (q A a).2) = NonUnitalStarAlgHom.id ℂ (Qalg A) :=
   NonUnitalStarAlgHom.ext fun x => Subtype.ext
     (DFunLike.congr_fun (hom_ext (f := FreeProd.lift (FreeUnital A) (ι₁ A) (ι₂ A))

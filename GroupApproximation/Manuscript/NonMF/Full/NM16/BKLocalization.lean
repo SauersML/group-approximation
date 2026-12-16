@@ -196,14 +196,11 @@ theorem coronaUCPFiniteCoordinateLocalization :
   obtain ⟨Φ, hΦdef, hΦ⟩ :
       ∃ Φ : BoundedMatrixSequence (fun n ↦ X n) →ₗ[ℂ] Matrix R.model R.model ℂ,
         (∀ x, Φ x = R.embedding (Ext (normMatrixCStarCoronaMk (fun n ↦ X n) x))) ∧
-          IsCompletelyPositive Φ :=
-    ⟨(R.embedding.toNonUnitalStarAlgHom : D →ₗ[ℂ] Matrix R.model R.model ℂ) ∘ₗ Ext ∘ₗ
-        ((normMatrixCStarCoronaQuotient (fun n ↦ X n)).toNonUnitalStarAlgHom :
-          BoundedMatrixSequence (fun n ↦ X n) →ₗ[ℂ] NormMatrixCStarCorona (fun n ↦ X n)),
-      fun _ ↦ rfl,
-      (isCompletelyPositive_of_starAlgHom R.embedding.toNonUnitalStarAlgHom).comp
-        (hExt.comp (isCompletelyPositive_of_starAlgHom
-          (normMatrixCStarCoronaQuotient (fun n ↦ X n)).toNonUnitalStarAlgHom))⟩
+          IsCompletelyPositive Φ := by
+    refine ⟨_, ?_, (isCompletelyPositive_of_starAlgHom R.embedding.toNonUnitalStarAlgHom).comp
+      (hExt.comp (isCompletelyPositive_of_starAlgHom
+        (normMatrixCStarCoronaQuotient (fun n ↦ X n)).toNonUnitalStarAlgHom))⟩
+    exact fun _ ↦ rfl
   have hΦ1 : Φ 1 = 1 := by
     rw [hΦdef, map_one, hExt1, map_one]
   have htail : ∀ x : BoundedMatrixSequence (fun n ↦ X n),
@@ -343,13 +340,13 @@ theorem coronaUCPFiniteCoordinateLocalization :
       have h := hmain x hx i j
       calc ‖(Ψ (localizationRho X m x) - Φ x) i j‖
           = ‖Ψ (localizationRho X m x) i j - Φ x i j‖ := rfl
-        _ = ‖(Ψ (localizationRho X m x) i j - (s : ℂ) * Φ x i j) +
+        _ = ‖(Ψ (localizationRho X m x) i j - (s : ℂ) * Φ x i j) -
               ((1 - s : ℝ) : ℂ) * Φ x i j‖ := by
             congr 1
             push_cast
             ring
         _ ≤ ‖Ψ (localizationRho X m x) i j - (s : ℂ) * Φ x i j‖ +
-              ‖((1 - s : ℝ) : ℂ) * Φ x i j‖ := norm_add_le _ _
+              ‖((1 - s : ℝ) : ℂ) * Φ x i j‖ := norm_sub_le _ _
         _ ≤ ε + (1 - s) * ‖x‖ := by
             refine add_le_add (h.trans (mul_le_of_le_one_left hε.le hsle)) ?_
             rw [norm_mul, Complex.norm_of_nonneg (sub_nonneg.2 hsle)]

@@ -36,7 +36,7 @@ variable {B : Type u} [NonUnitalCStarAlgebra B]
 
 theorem sum_fin_fin_eq_range {M : Type*} [AddCommMonoid M] (n : ℕ) (F : ℕ → ℕ → M) :
     ∑ i : Fin n, ∑ j : Fin n, F i j = ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n, F i j :=
-  (Finset.sum_congr rfl fun i _ => Fin.sum_univ_eq_sum_range (F i) n).trans
+  (Finset.sum_congr rfl fun (i : Fin n) _ => Fin.sum_univ_eq_sum_range (F i) n).trans
     (Fin.sum_univ_eq_sum_range (fun i => ∑ j ∈ Finset.range n, F i j) n)
 
 /-! ## Matrix unit systems and matrix algebras -/

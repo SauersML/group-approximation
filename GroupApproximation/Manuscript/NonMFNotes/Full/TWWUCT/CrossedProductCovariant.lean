@@ -30,8 +30,20 @@ variable {A : Type v} [NonUnitalCStarAlgebra A] [GCStarAlgebra G A]
 variable (ρ : A →⋆ₙₐ[ℂ] (H →L[ℂ] H))
 
 omit [CompleteSpace H] in
-theorem norm_shift_le (g : G) : ‖shift (H := H) g‖ ≤ 1 :=
-  LinearIsometry.norm_toContinuousLinearMap_le ((shiftLinear g).isometryOfInner _)
+theorem norm_shift_le (g : G) : ‖shift (H := H) g‖ ≤ 1 := by
+  refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun ξ => ?_
+  have h2 : 0 < (2 : ENNReal).toReal := by norm_num
+  have h : (∑' s : G, ‖(shift g ξ : L2 G H) s‖ ^ (2 : ENNReal).toReal) =
+      ∑' s : G, ‖ξ s‖ ^ (2 : ENNReal).toReal :=
+    (tsum_congr fun s => congrArg (fun v : H => ‖v‖ ^ (2 : ENNReal).toReal)
+      (shift_apply g ξ s)).trans
+      (Equiv.tsum_eq (Equiv.mulLeft g⁻¹) fun s => ‖ξ s‖ ^ (2 : ENNReal).toReal)
+  have h3 : ‖(shift g ξ : L2 G H)‖ = ‖ξ‖ :=
+    (lp.norm_eq_tsum_rpow h2 (shift g ξ : L2 G H)).trans
+      ((congrArg (fun r : ℝ => r ^ (1 / (2 : ENNReal).toReal)) h).trans
+        (lp.norm_eq_tsum_rpow h2 ξ).symm)
+  rw [one_mul]
+  exact h3.le
 
 variable (G) in
 /-- **The twisted diagonal representation** `π̃ : A → B(ℓ²(G, H))`,
@@ -43,21 +55,21 @@ def diag : A →⋆ₙₐ[ℂ] (L2 G H →L[ℂ] L2 G H) where
     refine ContinuousLinearMap.ext fun ξ => lp.ext (funext fun s => ?_)
     change ρ (GCStarAlgebra.act (A := A) s⁻¹ (c • a)) (ξ s) =
       c • ρ (GCStarAlgebra.act (A := A) s⁻¹ a) (ξ s)
-    rw [map_smul, map_smul, ContinuousLinearMap.smul_apply]
+    rw [map_smul, map_smul, _root_.smul_apply]
   map_zero' := by
     refine ContinuousLinearMap.ext fun ξ => lp.ext (funext fun s => ?_)
     change ρ (GCStarAlgebra.act (A := A) s⁻¹ (0 : A)) (ξ s) = 0
-    rw [map_zero, map_zero, ContinuousLinearMap.zero_apply]
+    rw [map_zero, map_zero, _root_.zero_apply]
   map_add' a b := by
     refine ContinuousLinearMap.ext fun ξ => lp.ext (funext fun s => ?_)
     change ρ (GCStarAlgebra.act (A := A) s⁻¹ (a + b)) (ξ s) =
       ρ (GCStarAlgebra.act (A := A) s⁻¹ a) (ξ s) + ρ (GCStarAlgebra.act (A := A) s⁻¹ b) (ξ s)
-    rw [map_add, map_add, ContinuousLinearMap.add_apply]
+    rw [map_add, map_add, _root_.add_apply]
   map_mul' a b := by
     refine ContinuousLinearMap.ext fun ξ => lp.ext (funext fun s => ?_)
     change ρ (GCStarAlgebra.act (A := A) s⁻¹ (a * b)) (ξ s) =
       ρ (GCStarAlgebra.act (A := A) s⁻¹ a) (ρ (GCStarAlgebra.act (A := A) s⁻¹ b) (ξ s))
-    rw [map_mul, map_mul, ContinuousLinearMap.mul_apply]
+    rw [map_mul, map_mul, mul_apply_eq_comp]
   map_star' a := by
     change diagOp (G := G) ρ (star a) = star (diagOp (G := G) ρ a)
     rw [ContinuousLinearMap.star_eq_adjoint, ContinuousLinearMap.eq_adjoint_iff]

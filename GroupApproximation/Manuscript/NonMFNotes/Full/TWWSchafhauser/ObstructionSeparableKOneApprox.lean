@@ -25,6 +25,8 @@ separable subalgebras `D`. This file proves the continuity half of that statemen
   `K₁(Dₖ ∩ J)` for some `k`.
 -/
 
+set_option linter.unusedSectionVars false
+
 namespace GroupApproximation.Full.TWWSchafhauser
 
 noncomputable section
@@ -45,6 +47,7 @@ theorem cStarMat_norm_le_sum_norm {n : ℕ} (M : CStarMat n A) :
   simp only [CStarMatrix.toCLM_apply_eq_sum, Finset.sum_mul]
   apply pi_norm_le_sum_norm _ |>.trans
   gcongr with i _
+  change ‖∑ k, v k * M k i‖ ≤ _
   apply norm_sum_le _ _ |>.trans
   gcongr with j _
   apply norm_mul_le _ _ |>.trans
@@ -250,42 +253,42 @@ theorem exists_kOneN_map_eq_of_chain {J : NonUnitalStarSubalgebra ℂ B}
     rw [hεdef]
     exact one_div_pos.mpr hpos
   obtain ⟨k, z, hz, hzn⟩ := exists_sepIdeal_chain_near_fintype hJ hideal hmono hD
-    (fun p : Fin n × Fin n => (((v : CStarMat n _) p.1 p.2).snd : B))
-    (fun p => ((v : CStarMat n _) p.1 p.2).snd.2) hε
+    (fun p : Fin n × Fin n => ((v.1 p.1 p.2).snd : B))
+    (fun p => (v.1 p.1 p.2).snd.2) hε
   have hψ : Function.Injective (Unitization.starMap (sepIncl J (le_chainClosure D k))) :=
     Unitization.starMap_injective (sepIncl_injective J _)
   obtain ⟨y, hy⟩ : ∃ y : CStarMat n (Unitization ℂ (sepIdeal (D k) J)), ∀ i j,
-      y i j = Unitization.inl ((v : CStarMat n _) i j).fst +
+      y i j = Unitization.inl (v.1 i j).fst +
         ((⟨z (i, j), hz (i, j)⟩ : sepIdeal (D k) J) : Unitization ℂ (sepIdeal (D k) J)) :=
-    ⟨fun i j => Unitization.inl ((v : CStarMat n _) i j).fst +
+    ⟨fun i j => Unitization.inl (v.1 i j).fst +
       ((⟨z (i, j), hz (i, j)⟩ : sepIdeal (D k) J) : Unitization ℂ (sepIdeal (D k) J)),
       fun _ _ => rfl⟩
   have hψy : ∀ i j,
       matMapHom (Unitization.starMap (sepIncl J (le_chainClosure D k))) n y i j =
-        Unitization.inl ((v : CStarMat n _) i j).fst +
+        Unitization.inl (v.1 i j).fst +
           ((sepIncl J (le_chainClosure D k) ⟨z (i, j), hz (i, j)⟩ :
             sepIdeal (chainClosure D) J) : Unitization ℂ (sepIdeal (chainClosure D) J)) := by
     intro i j
     rw [matMapHom_apply, hy i j, map_add, Unitization.starMap_inr, Unitization.starMap_inl,
       Unitization.algebraMap_eq_inl]
-  have hentry : ∀ i j, ‖((v : CStarMat n _) -
+  have hentry : ∀ i j, ‖(v.1 -
       matMapHom (Unitization.starMap (sepIncl J (le_chainClosure D k))) n y) i j‖ < ε := by
     intro i j
-    have hsub : ((v : CStarMat n _) -
+    have hsub : (v.1 -
         matMapHom (Unitization.starMap (sepIncl J (le_chainClosure D k))) n y) i j =
-        (((((v : CStarMat n _) i j).snd - sepIncl J (le_chainClosure D k) ⟨z (i, j), hz (i, j)⟩ :
+        ((((v.1 i j).snd - sepIncl J (le_chainClosure D k) ⟨z (i, j), hz (i, j)⟩ :
           sepIdeal (chainClosure D) J)) : Unitization ℂ (sepIdeal (chainClosure D) J)) := by
-      show (v : CStarMat n _) i j -
+      show v.1 i j -
         matMapHom (Unitization.starMap (sepIncl J (le_chainClosure D k))) n y i j = _
       rw [hψy i j]
       exact sub_inl_fst_add_inr _ _
     rw [hsub, Unitization.norm_inr]
     exact hzn (i, j)
-  have hnorm : ‖(v : CStarMat n _) -
+  have hnorm : ‖v.1 -
       matMapHom (Unitization.starMap (sepIncl J (le_chainClosure D k))) n y‖ ≤ 1 / 10 := by
-    calc ‖(v : CStarMat n _) -
+    calc ‖v.1 -
           matMapHom (Unitization.starMap (sepIncl J (le_chainClosure D k))) n y‖
-        ≤ ∑ j, ∑ i, ‖((v : CStarMat n _) -
+        ≤ ∑ j, ∑ i, ‖(v.1 -
           matMapHom (Unitization.starMap (sepIncl J (le_chainClosure D k))) n y) i j‖ :=
           cStarMat_norm_le_sum_norm _
       _ ≤ ∑ _j : Fin n, ∑ _i : Fin n, ε :=

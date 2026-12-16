@@ -19,6 +19,8 @@ Manuscript: `non_mf_group_notes.tex`, `thm:fixed-radical-membership`: the K-theo
 input of the UCT argument of Tikuisis--White--Winter.
 -/
 
+set_option linter.unusedSectionVars false
+
 namespace GroupApproximation
 namespace Full
 namespace TWWSchafhauser
