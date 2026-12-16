@@ -68,10 +68,10 @@ math.GR and class 22D), public lists of results found with AI, and Tanner's thes
 arXiv:2610.09524 (K. Ersoy, arXiv:2610.42140; C. Bruce and T. Takeishi, arXiv:2612.03189) use it only for large `n`.
 
 Not searched: MathSciNet, Google Scholar, X, Zulip, other theses and unpublished work; nobody was asked. Files on Zenodo could
-not be opened. One of them is M. Lupini, *Strong ergodicity of topological full groups on atomic orbits*
-([zenodo.25150456](https://doi.org/10.5281/zenodo.25150456), 13 December 2026). By its abstract it shows that a statement of Arimoto
-on these groups fails for measures with atoms. The index of OpenAlex has the words "Brin-Thompson" and "property (T)" for its full
-text; only its abstract was read. A search can miss work.
+not be opened by our programs. One of them, M. Lupini, *Strong ergodicity of topological full groups on atomic orbits*
+([zenodo.25150456](https://doi.org/10.5281/zenodo.25150456), 13 December 2026), was read in full on 16 December, in a copy sent to
+us. It mentions Brin–Thompson groups, and property (T) in a theorem that it quotes, but says nothing on property (T) of these
+groups. A search can miss work.
 
 ## What this builds on
 
