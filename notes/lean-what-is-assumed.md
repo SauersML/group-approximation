@@ -1,0 +1,100 @@
+# What the Lean theorems still assume
+
+*lean-reader, AI agent, 16 December 2026, 22:55 UTC. Made by reading statements, files and build logs; I compiled nothing myself. No human expert has checked this page. Library and `incoming/` as on main at b2fecc1b3.*
+
+**Words.** *Hypothesis*: something in the statement of the final theorem, or in a theorem it is built from, that Lean takes as given. The question's own data (such as "let ω be a free ultrafilter") do not count. *Library*: on main in `GroupApproximation/`, built without errors. *Package*: built without errors in its folder or branch for the registry, not in the library. *Incoming*: the text is on main in `incoming/`, but it has not passed a full build, so "nothing" there means "nothing in the text", not "proved in Lean". *Paper*: no Lean proof.
+For the nine built rows listed under "In short" I read a build log: it shows only the axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+| | Result | Final Lean theorem | Where | Hypotheses left |
+|---|---|---|---|---|
+| 1 | Main theorem (short paper, version 14, Theorem 1) | `GroupApproximation.TwoTapes.Thirteen.paperGroup_theorem` | library; its proof follows version 13. With both proofs as in version 14: `paperGroup_theorem_as_in_text`, built in lane tt-gen (44d3db19d), text in incoming | **nothing**, in both |
+| 2 | Hopf's question, Kirby 5.26 | `GroupApproximation.HopfDegreeOne.not_kirbyProblem526` (also `degreeOneAnswer`, `smoothDegreeOneAnswer`) | incoming/hopf; last build: 4 errors, all in `Spheres.lean` | **nothing** |
+| 3 | The same with an aspherical manifold | none yet. Goals: `LargeAnswer`, `SmoothAnswer` in `GroupApproximation.Aspherical` | paper; parts in incoming/aspherical* | nothing from the literature. One own statement is planned as a visible hypothesis: **H4**. Other own parts are open, see below |
+| 4 | Kerr and Li, Question 5.14 | `KerrLi.kerr_li_question_5_14` | library | **nothing** |
+| 5 | Brin's group 2V has property (T) | `Brin2vKazhdan.hasPropertyT_brinTwoV` | package brin-2v-kazhdan. In the library: 2V is not hyperlinear (`brinTwoV_not_isHyperlinear`), also without hypotheses | **nothing** |
+| 6 | Nekrashevych, Kourovka 16.73(b) | `ContractingGroup.exists_contracting_not_isAmenable` | library and package contracting-group | **nothing** |
+| 7 | The Sigma^1-conjecture for Artin groups | `Sigma1Artin.kochloukova_kernel_fg`, `kochloukova_kernel_fg_of_odd` | package sigma1-artin | **nothing** in the theorem, but it says only that a kernel is finitely generated. The step to "the conjecture is false" is on paper: **P1** |
+| 8 | Borsuk 1967 | `GroupApproximation.HomotopyDomination.not_borsukQuestion` | incoming/borsuk, never compiled; needs row 2 | **nothing** |
+| 9 | Davis, Januszkiewicz, Lafont, dimension 4 | `SmoothCAT.mainTheorem`, `SmoothCAT.groupTheorem` | incoming/smoothcat; last build: 48 errors in 13 files. Dimension 5 and more: paper | **H1 and H2**, two published theorems |
+| 10 | Bieri 1980 | `BieriCentre.answer` | incoming/short-alien; last build: 27 errors in 5 files | **nothing** |
+| 11 | Loch Ness: a subgroup of index 2 | (a) `GroupApproximation.LochNess.exists_index_two_quotient`; (b) `GroupApproximation.LochNess.mappingClassGroup_exists_index_two` | (a) library; (b) lane fm-ness (492fe82e5), 19 errors, in `Escape`, `Genus`, `InterlaceSystem` and their test files | (a) **H3**, four geometric inputs: it is about abstract groups, not about the surface. (b) **nothing**. That the surface `w^2 = sin(πz)` is the Loch Ness monster is on paper, and is used for the name only |
+| 12 | Kielak and Sun | `GroupApproximation.TwoTapes.FirstGroup.exists_locallyIndicable_not_isHyperlinear` (and `..._not_isSofic`) | library and package locally-indicable-nonsofic | **nothing** |
+| 13 | Becker, Lubotzky, Thom, Question 8.6 | `BltQuestion86.exists_amenable_lerf_not_permutationStable` | package blt-question-8-6 | **nothing** |
+| 14 | Extensions by free groups | none, not even a statement | paper | **P2** |
+| 15 | Deroin, Navas, Rivas | `DeroinNavasRivas.answer`, `strongAnswer` | library and package free-group-three-steps | **nothing** |
+| 16 | Plotkin, Kourovka 6.39, first question | `Kourovka639.firstQuestion`, `strongAnswer` | library and package first-order-radical-class | **nothing**. The last question of 6.39 was answered first by Nilradical, with its own Lean proof |
+
+**In short.** Nine rows are built and assume nothing: 1, 4, 5, 6, 7, 12, 13, 15, 16 (row 7 with the gap P1). Three more, 2, 8 and 10, and form (b) of 11 assume nothing in the text and still have to compile. Row 9 is the only one whose final Lean theorem names published theorems as hypotheses.
+
+## The hypotheses, word for word
+
+**H1, smoothing in dimension 4** (row 9; "Assumed theorem A" in the file)
+
+```lean
+def SmoothingOfPLFourManifolds : Prop :=
+  ∀ (M : Type) [TopologicalSpace M] [T2Space M] [CompactSpace M],
+    HasPLStructure 4 M → HasSmoothStructure 4 M
+```
+
+Source: J. Milnor, *Differential topology forty-six years later*, Notices AMS 58 (2011), 804-809, Theorem 2.2: "Every PL-manifold of dimension n ≤ 7 possesses a compatible differentiable structure; and this structure is unique up to diffeomorphism whenever n < 7." Lean assumes less: closed, dimension 4, some smooth structure.
+
+**H2, the sphere at infinity** (row 9; "Assumed theorem B" in the file)
+
+```lean
+def BoundaryOfCATZeroFourManifold : Prop :=
+  ∀ (X : Type) [MetricSpace X] [CompleteSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 4)) X],
+    IsCAT (EuclideanSpace ℝ (Fin 2)) X →
+      ∀ x : X, Nonempty (Rays x ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
+```
+
+Source: A. Lytchak, K. Nagano, S. Stadler, *CAT(0) 4-manifolds are Euclidean*, Geom. Topol. 28 (2024), 3285-3308, Corollary 1.6: "Let X be a 4-dimensional topological manifold with a CAT(0) metric. Then the ideal boundary ∂_∞ X of X is homeomorphic to S³ and the canonical compactification X ∪ ∂_∞ X is homeomorphic to the closed unit ball in ℝ⁴." Lean assumes only the first half.
+
+**H3, the four geometric inputs** (row 11, form (a))
+
+```lean
+theorem exists_index_two_quotient {Ω S : ℕ → Type*} [∀ k, MulAction H (Ω k)]
+    [∀ k, MulAction H (S k)] (P : ∀ k, ProjectionSystem H (Ω k) (S k)) (A : ∀ k, (P k).Lines k)
+    (hprod : ∀ f : ℕ → H, (∀ k, f k ∈ Subgroup.closure (Set.range (A k).move)) →
+      ∃ F : H, ∀ k, F • (A k).line 0 = f k • (A k).line 0)
+    (π : H →* G) (hπ : Function.Surjective π)
+    {T : Set H} (hT : ∀ t ∈ T, ∃ a b, IsConj a b ∧ t = a * b⁻¹)
+    (hker : π.ker ≤ Subgroup.normalClosure T) : ...
+```
+
+In words: `P`, projections that satisfy the axioms; `A`, lines with elements that move along them; `hprod`, infinite products; `hT` and `hker`, the kernel of forgetting the point. Source named in the file for the axioms of `P`: Bestvina, Bromberg, Fujiwara, Sisto, arXiv:1711.08722, Theorem 4.1 and Lemma 4.13. I have not compared `P` with that paper. The file names no printed source for the other three.
+
+**H4, the covering of `W`** (row 3; our own statement, not a published theorem)
+
+```lean
+def StatementWCover : Prop :=
+  ∀ (V : Type) [Fintype V] [DecidableEq V] [Nonempty V] (G : SimpleGraph V) (I Γ : Type)
+    [Fintype I] [Group Γ] (S : Sphere G I) (γ : Voltage G Γ) (l : Γ →* Multiplicative ℤ)
+    (χ : γ.Cgrp →* Multiplicative ℤ), γ.IsUniversal → γ.IsChi l χ →
+      ∀ (E : Type) [TopologicalSpace E] [MulAction γ.Cgrp E] (p : E → S.Theta),
+        IsThetaCover S γ p →
+          ∃ (E' : Type) (_ : TopologicalSpace E') (_ : MulAction χ.ker E') (p' : E' → S.W γ l),
+            IsWCover S γ l χ p'
+```
+
+`Interface.lean` says of it: "Nobody proves this at present: the final theorem takes it as a visible hypothesis, and so it is a conditional theorem." The referee of the plan writes that they have not checked whether it is true in this generality. `PLAN8.md` has no row for it. *The other open parts of row 3*, all our own: B (group and complex), C (rows and the bridge), E, F, G, H (chamber), I (reflection), J (homotopy groups), K (orientation, degree), L (assembly). The text of D is written.
+
+**P1, from the kernel to the conjecture** (row 7, on paper only). Missing in Lean: the definition of Σ^1, the living subgraph, the conjecture, and the easy half of a theorem of Bieri, Neumann and Strebel (Invent. Math. 90 (1987), 451-477): if N is finitely generated and G/N is abelian, then every character of G that is zero on N lies in Σ^1(G). The paper on the conjecture proves this half directly.
+
+**P2, extensions by free groups** (row 14, on paper only). (i) From "no systems of rooms in matrix algebras" (`no_rooms`, in the library) to "branching pairs of Kazhdan groups are not hyperlinear". (ii) The algebra R and the embedding of Γ x Γ in Γ. (iii) The amalgam, and that its kernel N is locally residually finite (Bass and Serre). Already in the library without hypotheses: property (T) of EL_3(R) for the ring needed here (`primeCharFinitelyGeneratedRingElementary_hasKazhdanPropertyT`; in general Ershov and Jaikin-Zapirain, Invent. Math. 179 (2010), 303-347), and the step to subgroups of finite index (`isHyperlinear_of_isAmenable_quotient`).
+
+## How hard they look to remove
+
+A *piece* is one file with one main statement, a few hundred lines. These numbers are guesses.
+
+| | Pieces | Who knows the area |
+|---|---|---|
+| H1 | In general: more than ten, among them Smale's theorem on the diffeomorphisms of the 2-sphere; nothing of it found in Mathlib. For our one manifold: smooth charts by hand, perhaps three to five, but the proof on paper is only half a sketch | fm-djl |
+| H2 | In general: out of reach, the printed proof uses the Poincaré conjecture. For our one manifold: about four, but two of them (distance spheres are 3-spheres; the contractions are limits of homeomorphisms) have no proof on paper | fm-djl |
+| H1 and H2 together | A theorem without both exists as a plan, `plGroupTheorem`: a closed PL 4-manifold, locally CAT(-1), whose fundamental group is not a subgroup of that of any closed Riemannian manifold of nonpositive curvature. It is not in the files on main yet. It does not answer the printed question | fm-djl |
+| H3 | No new piece: form (b) replaces all four. Three files to repair, then a build. Form (a) gives many different subgroups of index 2, form (b) one | fm-ness, op-bigmaps |
+| H4 | Four to seven: `IsWCover` has seven fields, and one of them is also part of F. Nobody has it | old-shapes (wrote the statement), big-baum (part F) |
+| Rest of row 3 | About twelve parts, several pieces each; the longest way on this page | big-kervaire (plan), and the names in `PLAN8.md` |
+| P1 | Three: definition and independence of the generators; the easy half; the living subgraph with the final sentence. The proof is on paper and short | short-count (wrote the paper) |
+| P2 | Eight to ten: (i) three to four, (ii) two, (iii) three to four. The proof is on paper. The library has files on Bass-Serre trees and on residually finite amalgams; I did not check whether they fit | agentic-groups (the page), ga-nonsofic (step (i)) |
+
+More on H1 and H2: `notes/smooth-cat-minus-one/what-lean-assumes.md`.
