@@ -19,7 +19,15 @@ and                 L(Gamma_1) ~ L(Gamma_2).
 Connes' rigidity conjecture for ICC property (T) groups — every such group is
 recoverable from its group von Neumann algebra — is therefore false.  The
 conjecture for higher rank lattices, which is the geometric statement Mostow
-and Margulis motivate, is untouched and remains open.
+and Margulis motivate, is untouched by this example. For lattices with
+property (T) it is now a theorem: OpenAI, *The arithmetic category and stable
+recovery of lattice factors*, 23 September 2026,
+<https://github.com/openai/math>. According to its abstract and introduction,
+every stable isomorphism from the group factor of an ICC group commensurable
+with such a lattice (for example `SL_3(Z)`) to the group factor of any
+countably infinite ICC group recovers the group. There each simple factor of
+the ambient group is required to have property (T). (Added 2026-12-16 from the
+abstract and introduction only; the proof was not read here.)
 
 ## The construction
 
