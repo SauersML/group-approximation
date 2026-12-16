@@ -40,6 +40,8 @@ exists, and
 1. If `o` and `y` are vertices at distance `m >= 1`, and the symmetries that fix `o` move `y` to `p` places, while those that fix `y` move `o` to `q` places, then the rate is at least `|log(p/q)| / m`.
 2. For the tree in which each vertex has one incoming and `d >= 2` outgoing arrows, the rate is `log d`; exactly, `a_Y(r) = d^(-(r-1))` for all `r >= 1`. For the grandparent graph over this tree (forget the directions and join each vertex to its parent and to its grandparent) it is `2 log d`. In both cases it is equal to the growth rate: no finite world does better, on the exponential scale, than a large piece cut out of the network itself.
 
+**A traveller who walks at random.** For somebody who follows random letters, instead of going everywhere within a distance, the rate is another number, the forgetting rate; it is at most the speed of the walk times `rate(G,S)`: `forgetting-is-the-exponent-of-a-random-traveller`.
+
 **In words.** Imagine a finite world built to make its inhabitants believe that they live in `G`. For a sofic group nearly everybody can be fooled for as long as one likes. For any other group there is no middle way: the best possible share of those who still believe it after exploring up to radius `r` falls exponentially, with a rate that belongs to `G` and its generators, and in no single world is it better. One need not ask by which method the world was built.
 
 **Why.** Cut a world down to the set `A_r(X)` of the points that are fooled up to radius `r`. In this smaller world the points of `A_(r+t)(X)` are still fooled up to radius `t`, because a walk of `t` steps from them does not leave `A_r(X)`. So they are at most the share `a(t)` of it.
