@@ -63,6 +63,7 @@ variable (s : Seam κ S R R')
 
 theorem val_new {u v : U} (h : S u v) : s.val u v = s.e u v := if_pos h
 
+include s in
 theorem not_back {u v : U} (h : S u v) : ¬ S v u := fun h' ↦
   s.disjoint u (s.left u v h) (s.right v u h')
 
@@ -70,6 +71,7 @@ theorem val_back {u v : U} (h : S v u) : s.val u v = (s.e v u)⁻¹ := by
   unfold val
   rw [if_neg (s.not_back h), if_pos h]
 
+include s in
 theorem not_new_of_adj {u v : U} (h : K.Adj u v) : ¬ S u v := fun h' ↦
   s.apart u v (s.left u v h') (s.right u v h') h
 
@@ -105,6 +107,7 @@ theorem val_over {u v u' : U} (h : S u u') (h₁ : (Aspherical.sew K S).Adj u v)
     · exact absurd (s.right u u' h) (s.disjoint u' (s.left u' v h₂))
   · exact absurd (s.right v u h₁) (s.disjoint u (s.left u u' h))
 
+include s in
 /-- Between the two sides there are only the new edges. -/
 theorem adj_sides {u u' : U} (hu : u ∈ R) (hu' : u' ∈ R') :
     (Aspherical.sew K S).Adj u u' ↔ S u u' := by
@@ -115,6 +118,7 @@ theorem adj_sides {u u' : U} (hu : u ∈ R) (hu' : u' ∈ R') :
   · exact h
   · exact absurd hu' (s.disjoint u' (s.left u' u h))
 
+include s in
 /-- **The seam is a wall**: a vertex joined to both ends of a new edge lies on one of the sides. -/
 theorem common {u u' v : U} (h : S u u') (h₁ : (Aspherical.sew K S).Adj u v)
     (h₂ : (Aspherical.sew K S).Adj v u') : v ∈ R ∨ v ∈ R' := by

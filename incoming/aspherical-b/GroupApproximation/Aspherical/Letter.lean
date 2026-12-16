@@ -5,7 +5,7 @@ import Mathlib.GroupTheory.HNNExtension
 # The new letter of a cylinder
 
 * `Letter hm hp`: the group `⟨Γ, t | t (m x) t⁻¹ = p x⟩` for two injective maps `m p : P → Γ`.  It
-  is the HNN extension of `Row.lean`, with the same gluing map.
+  is an HNN extension in the sense of Mathlib.
 * `letter_lift`: its universal property, in the form that the wall needs.
 * `along φ k`: the product of the first `k` elements along a closed walk.
 * `seamElt_step`: in a group with `a * s = s * b`, where `a` and `b` are the elements of two closed
@@ -152,9 +152,9 @@ variable {V : Type} {G : SimpleGraph V} {Γ : Type} [Group Γ]
 /-- The same group elements, seen in another group. -/
 def Voltage.map {Γ' : Type} [Group Γ'] (γ : Voltage G Γ) (ι : Γ →* Γ') : Voltage G Γ' where
   g y z := ι (γ.g y z)
-  self y := by rw [γ.self, map_one]
-  symm y z h := by rw [γ.symm y z h, map_inv]
-  tri x y z h h' h'' := by rw [← map_mul, γ.tri x y z h h' h'']
+  self y := (congrArg ι (γ.self y)).trans (map_one ι)
+  symm y z h := (congrArg ι (γ.symm y z h)).trans (map_inv ι _)
+  tri x y z h h' h'' := (map_mul ι _ _).symm.trans (congrArg ι (γ.tri x y z h h' h''))
 
 variable {n : ℕ} (γ : Voltage G Γ)
 
@@ -194,6 +194,19 @@ def attachVoltage {a b : Γ} (hf : ∀ i, Close G (f i) (f (i + 1)))
     (eb : γ.around g = b) (hb : Function.Injective (zpowersHom Γ b))
     (ha : Function.Injective (zpowersHom Γ a)) : Voltage (cylinder G f g) (Letter hb ha) :=
   (attachSeam γ hf hg hd ea eb hb ha).sew
+
+/-- The element of the first edge of the seam is the new letter. -/
+theorem attachSeam_first {a b : Γ} (hf : ∀ i, Close G (f i) (f (i + 1)))
+    (hg : ∀ i, Close G (g i) (g (i + 1))) (hd : ∀ i j, f i ≠ g j) (ea : γ.around f = a)
+    (eb : γ.around g = b) (hb : Function.Injective (zpowersHom Γ b))
+    (ha : Function.Injective (zpowersHom Γ a)) :
+    (attachVoltage γ hf hg hd ea eb hb ha).g (c₀ 0) (m₀ 0) = HNNExtension.t := by
+  refine ((attachSeam γ hf hg hd ea eb hb ha).val_new (u := c₀ 0) (v := m₀ 0)
+    ⟨0, Or.inl ⟨rfl, rfl⟩⟩).trans ?_
+  change seamElt _ _ HNNExtension.t 0 *
+    (HNNExtension.of (γ.g (g 0) (g 0)) : Letter hb ha) = HNNExtension.t
+  rw [γ.self, map_one, mul_one, seamElt, ZMod.val_zero, along_zero, along_zero, inv_one, one_mul,
+    mul_one]
 
 end Attach
 

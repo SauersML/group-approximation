@@ -4,11 +4,11 @@ import GroupApproximation.Aspherical.Loops
 /-!
 # Attaching a cylinder gives the HNN extension
 
-**Theorem** (`grow_full`, `grow_faithful`).  Let `G` be a finite graph with elements of a group `Γ`
-on its edges, such that the transport on the complex of cliques is full and faithful: the fundamental
-group is `Γ`.  Let two closed walks at a vertex have the elements `a` and `b` of infinite order.  Then
-the explicit finite graph `grow` of `Loops.lean`, which contains `G` as a full subgraph, has the same
-property for the group `⟨Γ, t | a * t = t * b⟩`.
+**Theorem** (`grow_full`, `grow_faithful`).  Let `G` be a finite graph with elements of a group
+`Γ` on its edges, such that the transport on the complex of cliques is full and faithful: the
+fundamental group is `Γ`.  Let two closed walks at a vertex have the elements `a` and `b` of
+infinite order.  Then the explicit finite graph `grow` of `Loops.lean`, which contains `G` as a
+full subgraph, has the same property for the group `⟨Γ, t | a * t = t * b⟩`.
 
 *The proof.*  Cut the new complex along the wall in the middle of the cylinder.  What is left folds
 back onto `G`.  One loop in the wall runs once around the cylinder (`exists_wall_loop`).  Seen from
@@ -22,6 +22,8 @@ open Topology Set
 open scoped unitInterval
 
 noncomputable section
+
+open IsCut (seamSet half_ne)
 
 /-! ## The seam is a cut -/
 
@@ -50,25 +52,30 @@ theorem IsCut.exists_mid {U : Type} [Fintype U] {H K : SimpleGraph U} {R R' : Se
   have pos : ∀ w, 0 ≤ x w := by
     intro w
     by_cases e : w = u ∨ w = u'
-    · exact (show x w = 1 / 2 from if_pos e).symm ▸ (by norm_num)
+    · rw [show x w = 1 / 2 from if_pos e]
+      norm_num
     · exact (x₀ w e).ge
   have total : ∑ w, x w = 1 := by
     rw [Fintype.sum_eq_add u u' k.ne fun w e ↦ x₀ w (not_or.2 e), x₁, x₂]
     norm_num
   have m₁ : mass R x = 1 / 2 := by
+    have z : ∀ w, w ≠ u → R.indicator x w = 0 := by
+      intro w e
+      by_cases hw : w ∈ R
+      · rw [Set.indicator_of_mem hw]
+        exact x₀ w (not_or.2 ⟨e, fun e' ↦ h.disjoint w hw (e' ▸ hu')⟩)
+      · exact Set.indicator_of_notMem hw x
     unfold mass
-    rw [Fintype.sum_eq_single u fun w e ↦ ?_, Set.indicator_of_mem hu, x₁]
-    by_cases hw : w ∈ R
-    · rw [Set.indicator_of_mem hw]
-      exact x₀ w (not_or.2 ⟨e, fun e' ↦ h.disjoint w hw (e' ▸ hu')⟩)
-    · exact Set.indicator_of_notMem hw x
+    rw [Fintype.sum_eq_single u z, Set.indicator_of_mem hu, x₁]
   have m₂ : mass R' x = 1 / 2 := by
+    have z : ∀ w, w ≠ u' → R'.indicator x w = 0 := by
+      intro w e
+      by_cases hw : w ∈ R'
+      · rw [Set.indicator_of_mem hw]
+        exact x₀ w (not_or.2 ⟨fun e' ↦ h.disjoint w (e' ▸ hu) hw, e⟩)
+      · exact Set.indicator_of_notMem hw x
     unfold mass
-    rw [Fintype.sum_eq_single u' fun w e ↦ ?_, Set.indicator_of_mem hu', x₂]
-    by_cases hw : w ∈ R'
-    · rw [Set.indicator_of_mem hw]
-      exact x₀ w (not_or.2 ⟨fun e' ↦ h.disjoint w (e' ▸ hu) hw, e⟩)
-    · exact Set.indicator_of_notMem hw x
+    rw [Fintype.sum_eq_single u' z, Set.indicator_of_mem hu', x₂]
   refine ⟨⟨⟨x, ⟨pos, fun v w hne hadj ↦ ?_⟩, Set.toFinite _,
     (finsum_eq_sum_of_fintype _).trans total⟩, m₁, m₂⟩, xs⟩
   by_contra e
@@ -133,10 +140,12 @@ theorem exists_wall_loop (hf : ∀ i, Close G (f i) (f (i + 1))) (hg : ∀ i, Cl
       · exact e₄
       · exact e₂
     refine ⟨IsCut.seamPath near, ?_, ?_⟩
-    · refine (h.hol_side _ (Or.inl rfl) h.left h.left_apply near).trans ?_
+    · refine (h.hol_side (γ.pull (cylBack_simplicial hf hg)) (Or.inl rfl) h.left h.left_apply
+        near).trans ?_
       rw [bl, bl]
       rfl
-    · refine (h.hol_side _ (Or.inr rfl) h.right h.right_apply near).trans ?_
+    · refine (h.hol_side (γ.pull (cylBack_simplicial hf hg)) (Or.inr rfl) h.right h.right_apply
+        near).trans ?_
       rw [br, br]
       rfl
   -- the edges of the seam and of the two circles
@@ -151,12 +160,13 @@ theorem exists_wall_loop (hf : ∀ i, Close G (f i) (f (i + 1))) (hg : ∀ i, Cl
   have cc : ∀ i, Close (cylinder G f g) (c₀ i) (c₁ i) := fun i ↦ Or.inr (h.le _ _
     (hang_inl_inl.2 (hang_inl_inl.2 (hang_inr_inl.2 (Or.inr (Or.inl rfl))))))
   have cc' : ∀ i, Close (cylinder G f g) (c₁ i) (c₀ (i + 1)) := fun i ↦ Or.inr (h.le _ _
-    (hang_inl_inl.2 (hang_inl_inl.2 (hang_inr_inl.2 (Or.inr (Or.inr
-      (congrArg Sum.inr (add_sub_cancel_right i 1).symm)))).symm)))
+    (hang_inl_inl.2 (hang_inl_inl.2 (SimpleGraph.Adj.symm (hang_inr_inl.2 (Or.inr (Or.inr
+      (congrArg Sum.inr (add_sub_cancel_right i 1).symm))))))))
   have mm : ∀ i, Close (cylinder G f g) (m₀ i) (m₁ i) := fun i ↦ Or.inr (h.le _ _
     (hang_inr_inl.2 (Or.inr (Or.inl rfl))))
   have mm' : ∀ i, Close (cylinder G f g) (m₁ i) (m₀ (i + 1)) := fun i ↦ Or.inr (h.le _ _
-    (hang_inr_inl.2 (Or.inr (Or.inr (congrArg Sum.inr (add_sub_cancel_right i 1).symm)))).symm)
+    (SimpleGraph.Adj.symm (hang_inr_inl.2 (Or.inr (Or.inr
+      (congrArg Sum.inr (add_sub_cancel_right i 1).symm))))))
   -- four steps
   have s₁ := fun i ↦ step (k₀ i) (k₁ i) (Or.inl rfl) (mm i) (cr (k₁ i)) (cr (k₀ i)).symm
   have s₂ := fun i ↦ step (k₁ i) (k₂ i) (cc i) (Or.inl rfl) (cr (k₁ i)) (cr (k₂ i)).symm
@@ -233,8 +243,20 @@ end Loop
 
 section Attach
 
-variable {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {n : ℕ} [NeZero n]
-  {f g : ZMod n → V} {Γ : Type} [Group Γ] (γ : Voltage G Γ)
+variable {V : Type} {G : SimpleGraph V} {n : ℕ} {f g : ZMod n → V} {Γ : Type} [Group Γ]
+  (γ : Voltage G Γ)
+
+theorem inl_step (hg : ∀ i, Close G (g i) (g (i + 1))) (i : ZMod n) :
+    Close (fine G f) (Sum.inl (Sum.inl (g i))) (Sum.inl (Sum.inl (g (i + 1)))) :=
+  close_inl.2 (close_inl.2 (hg i))
+
+theorem pull_cylBack (hf : ∀ i, Close G (f i) (f (i + 1))) (hg : ∀ i, Close G (g i) (g (i + 1))) :
+    γ.pull (cylBack_simplicial hf hg) = (γ.pull (fineBack_simplicial hf)).pull
+      (fineBack_simplicial (inl_step (f := f) hg)) :=
+  Voltage.ext_g (by
+    rintro ((((v | i) | i) | i) | i) ((((w | j) | j) | j) | j) <;> rfl)
+
+variable [Fintype V] [DecidableEq V] [NeZero n]
 
 /-- Hanging a fine circle on a closed walk does not change the group. -/
 theorem fine_full (hf : ∀ i, Close G (f i) (f (i + 1))) (h : γ.transport.Full) :
@@ -253,28 +275,6 @@ theorem fine_faithful (hf : ∀ i, Close G (f i) (f (i + 1))) (h : γ.transport.
   rw [e]
   exact fine_isFold.faithful ((fineOdd_isFold hf).full h) ((fineOdd_isFold hf).faithful h h')
 
-theorem inl_step (hg : ∀ i, Close G (g i) (g (i + 1))) (i : ZMod n) :
-    Close (fine G f) (Sum.inl (Sum.inl (g i))) (Sum.inl (Sum.inl (g (i + 1)))) :=
-  close_inl.2 (close_inl.2 (hg i))
-
-theorem pull_cylBack (hf : ∀ i, Close G (f i) (f (i + 1))) (hg : ∀ i, Close G (g i) (g (i + 1))) :
-    γ.pull (cylBack_simplicial hf hg) = (γ.pull (fineBack_simplicial hf)).pull
-      (fineBack_simplicial (inl_step (f := f) hg)) :=
-  Voltage.ext_g (by
-    rintro ((((v | i) | i) | i) | i) ((((w | j) | j) | j) | j) <;> rfl)
-
-/-- The element of the first edge of the seam is the new letter. -/
-theorem attachSeam_first {a b : Γ} (hf : ∀ i, Close G (f i) (f (i + 1)))
-    (hg : ∀ i, Close G (g i) (g (i + 1))) (hd : ∀ i j, f i ≠ g j) (ea : γ.around f = a)
-    (eb : γ.around g = b) (hb : Function.Injective (zpowersHom Γ b))
-    (ha : Function.Injective (zpowersHom Γ a)) :
-    (attachVoltage γ hf hg hd ea eb hb ha).g (c₀ 0) (m₀ 0) = HNNExtension.t := by
-  refine ((attachSeam γ hf hg hd ea eb hb ha).val_new ⟨0, Or.inl ⟨rfl, rfl⟩⟩).trans ?_
-  change seamElt _ _ HNNExtension.t 0 *
-    (HNNExtension.of (γ.g (g 0) (g 0)) : Letter hb ha) = HNNExtension.t
-  rw [γ.self, map_one, mul_one, seamElt, ZMod.val_zero, along_zero, along_zero, inv_one, one_mul,
-    mul_one]
-
 /-- **Attaching a cylinder gives the HNN extension.** -/
 theorem attach_spec {a b : Γ} (hf : ∀ i, Close G (f i) (f (i + 1)))
     (hg : ∀ i, Close G (g i) (g (i + 1))) (hd : ∀ i j, f i ≠ g j) (ea : γ.around f = a)
@@ -285,7 +285,7 @@ theorem attach_spec {a b : Γ} (hf : ∀ i, Close G (f i) (f (i + 1)))
       (attachVoltage γ hf hg hd ea eb hb ha).transport.Faithful := by
   have hc : IsCut (cylinder G f g) (cylOpen G f g) cSide mSide :=
     (attachSeam γ hf hg hd ea eb hb ha).isCut
-  obtain ⟨hW, v₀, hl, hr, p, hp, hp'⟩ := exists_wall_loop γ hf hg hc
+  obtain ⟨_, v₀, hl, hr, p, hp, hp'⟩ := exists_wall_loop γ hf hg hc
     fun u hu u' hu' ↦ (attachSeam γ hf hg hd ea eb hb ha).adj_sides hu hu'
   have full : (γ.pull (cylBack_simplicial hf hg)).transport.Full := by
     rw [pull_cylBack]
@@ -308,8 +308,9 @@ theorem attach_spec {a b : Γ} (hf : ∀ i, Close G (f i) (f (i + 1)))
     rw [hl, hr, cross]
     refine letter_lift hb ha φ x fun z ↦ ?_
     have e' : SemiconjBy x (φ b) (φ a) := e.symm
+    have e'' : x * φ b ^ z.toAdd = φ a ^ z.toAdd * x := e'.zpow_right z.toAdd
     rw [zpowersHom_apply, zpowersHom_apply, map_zpow, map_zpow]
-    exact (e'.zpow_right z.toAdd).symm
+    exact e''.symm
 
 end Attach
 

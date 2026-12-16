@@ -3,11 +3,11 @@ import GroupApproximation.Aspherical.Transfer
 /-!
 # Cutting a complex of cliques along a wall
 
-Let `H` be a finite graph, and `R`, `R'` disjoint sets of vertices.  Let `K` be `H` without the edges
-between `R` and `R'`.  Assume that every vertex joined to both ends of such an edge lies in `R` or in
-`R'` (`IsCut`).  Then the points with half of their weight on `R` and half on `R'` form a wall in the
-complex of cliques of `H` (`IsCut.wall`), and the complement of the wall deforms to the complex of
-cliques of `K` (`IsCut.retract`, `IsCut.homotopy`).
+Let `H` be a finite graph, and `R`, `R'` disjoint sets of vertices.  Let `K` be `H` without the
+edges between `R` and `R'`.  Assume that every vertex joined to both ends of such an edge lies in
+`R` or in `R'` (`IsCut`).  Then the points with half of their weight on `R` and half on `R'` form
+a wall in the complex of cliques of `H` (`IsCut.wall`), and the complement of the wall deforms to
+the complex of cliques of `K` (`IsCut.retract`, `IsCut.homotopy`).
 
 *Why.*  If a point has positive weight on both sides, then its support lies in `R ∪ R'`, so the two
 weights have the sum one.  Scale the two parts: this is the strip.  Off the wall one of the weights
@@ -402,8 +402,9 @@ def stripHomeo (h : IsCut H K R R') : seamSet H R R' × ℝ ≃ₜ seamOpen H R 
       rw [div_div_eq_mul_div, div_one, mul_one_div_cancel (mul_ne_zero two_ne_zero ha.ne')]
     have e₂ : 2 * (mass R' x.1.1 / mass R x.1.1) / (1 / mass R x.1.1) *
         (1 / (2 * mass R' x.1.1)) = 1 := by
-      rw [div_div_eq_mul_div, div_one, mul_assoc, div_mul_cancel₀ _ ha.ne',
-        mul_one_div_cancel (mul_ne_zero two_ne_zero hb.ne')]
+      have e : 2 * (mass R' x.1.1 / mass R x.1.1) * mass R x.1.1 = 2 * mass R' x.1.1 := by
+        rw [mul_assoc, div_mul_cancel₀ _ ha.ne']
+      rw [div_div_eq_mul_div, div_one, e, mul_one_div_cancel (mul_ne_zero two_ne_zero hb.ne')]
     refine Subtype.ext (Subtype.ext ?_)
     change scale R (2 / (1 + Real.exp (Real.log (mass R' x.1.1 / mass R x.1.1))))
       (2 * Real.exp (Real.log (mass R' x.1.1 / mass R x.1.1)) /

@@ -29,4 +29,12 @@ structure Voltage {V : Type} (G : SimpleGraph V) (Γ : Type) [Group Γ] where
   symm : ∀ y z, G.Adj y z → g z y = (g y z)⁻¹
   tri : ∀ x y z, G.Adj x y → G.Adj y z → G.Adj x z → g x y * g y z = g x z
 
+/-- Two choices of group elements are equal if all their elements are. -/
+theorem Voltage.ext_g {V : Type} {G : SimpleGraph V} {Γ : Type} [Group Γ] {γ γ' : Voltage G Γ}
+    (h : ∀ v w, γ.g v w = γ'.g v w) : γ = γ' := by
+  obtain ⟨g, _, _, _⟩ := γ
+  obtain ⟨g', _, _, _⟩ := γ'
+  obtain rfl : g = g' := funext fun v ↦ funext fun w ↦ h v w
+  rfl
+
 end GroupApproximation.Aspherical

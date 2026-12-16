@@ -130,8 +130,8 @@ theorem closes (l : Lap γ v₀ a) {N : ℕ} (h : l.len ≤ N) : l.walk N = l.wa
 
 theorem around (l : Lap γ v₀ a) {N : ℕ} [NeZero N] (h : l.len ≤ N) :
     γ.around (wrap l.walk N) = a := by
-  rw [around_wrap γ (l.closes h), ← l.elt]
-  refine upTo_rest (fun k hk ↦ ?_) h
+  rw [around_wrap γ (l.closes h)]
+  refine (upTo_rest (fun k hk ↦ ?_) h).trans l.elt
   rw [l.rest k hk, l.rest (k + 1) (Nat.le_succ_of_le hk), γ.self]
 
 /-- First one lap, then the other. -/
@@ -169,11 +169,9 @@ def mul (l : Lap γ v₀ a) (l' : Lap γ v₀ b) : Lap γ v₀ (a * b) where
   elt := by
     rw [upTo_add]
     refine congrArg₂ (· * ·) ?_ ?_
-    · rw [← l.elt]
-      refine upTo_congr fun k hk ↦ ?_
+    · refine (upTo_congr fun k hk ↦ ?_).trans l.elt
       rw [joined_lo l l' hk.le, joined_lo l l' hk]
-    · rw [← l'.elt]
-      refine upTo_congr fun k _ ↦ ?_
+    · refine (upTo_congr fun k _ ↦ ?_).trans l'.elt
       rw [joined_hi, Nat.add_assoc, joined_hi]
 
 /-- The image of a lap in a larger graph and a larger group. -/
@@ -186,7 +184,8 @@ def map {V' : Type} {G' : SimpleGraph V'} {Γ' : Type} [Group Γ'] {γ' : Voltag
   step k := hi _ _ (l.step k)
   rest k h := congrArg i (l.rest k h)
   elt := by
-    rw [← l.elt, ← upTo_map]
+    refine Eq.trans ?_ (congrArg ι l.elt)
+    rw [← upTo_map ι]
     exact upTo_congr fun k _ ↦ hg _ _
 
 /-- The walk `v₀, u, v, w, v₀`. -/
@@ -267,7 +266,7 @@ theorem copyAt_step (k : ℕ) : Close (fine G f) (copyAt V N k) (copyAt V N (k +
   · rw [copyAt_even, copyAt_odd]
     exact Or.inr (hang_inr_inl.2 (Or.inr (Or.inl rfl)))
   · rw [copyAt_odd, copyAt_next]
-    refine Or.inr (hang_inr_inl.2 (Or.inr (Or.inr ?_))).symm
+    refine Or.inr (SimpleGraph.Adj.symm (hang_inr_inl.2 (Or.inr (Or.inr ?_))))
     change (Sum.inr (j : ZMod N) : V ⊕ ZMod N) = Sum.inr ((j : ZMod N) + 1 - 1)
     rw [add_sub_cancel_right]
 
@@ -375,6 +374,7 @@ def growOld (v : V) : Grown l l' := old (Sum.inl (Sum.inl v))
 theorem growOld_injective : Function.Injective (growOld l l') := fun _ _ h ↦
   Sum.inl.inj (Sum.inl.inj (old_injective h))
 
+include hb ha in
 /-- **The old graph is a full subgraph.** -/
 theorem grow_adj {v w : V} : (grow l l').Adj (growOld l l' v) (growOld l l' w) ↔ G.Adj v w := by
   have h := (attachSeam (hungVoltage l l') (leftWalk_step l l') (rightWalk_step l l')
@@ -416,18 +416,17 @@ def letterLap : Lap (growVoltage l l' hb ha) (growOld l l' v₀) (HNNExtension.t
   let s := attachSeam (hungVoltage l l') (leftWalk_step l l') (rightWalk_step l l')
     (walks_disjoint l l') (around_left l l') (around_right l l') hb ha
   have k₁ : (grow l l').Adj (growOld l l' v₀) (old (leftWalk l l' 0)) := by
-    refine s.adj_iff.2 (Or.inl (hang_inl_inl.2 (hang_inl_inl.2 (hang_inl_inl.2 (hang_inl_inl.2
-      ?_)))))
     rw [leftWalk_zero]
-    refine (hang_inr_inl.2 (Or.inl ?_)).symm
-    rw [firstWalk_zero]
+    exact s.adj_iff.2 (Or.inl (hang_inl_inl.2 (hang_inl_inl.2 (hang_inl_inl.2 (hang_inl_inl.2
+      (SimpleGraph.Adj.symm (hang_inr_inl.2 (Or.inl
+        (congrArg Sum.inl (firstWalk_zero l l').symm)))))))))
   have k₂ : (grow l l').Adj (old (leftWalk l l' 0)) (c₀ 0) :=
-    s.adj_iff.2 (Or.inl (hang_inl_inl.2 (hang_inl_inl.2 (hang_inr_inl.2 (Or.inl rfl)).symm)))
+    s.adj_iff.2 (Or.inl (hang_inl_inl.2 (hang_inl_inl.2
+      (SimpleGraph.Adj.symm (hang_inr_inl.2 (Or.inl rfl))))))
   have k₃ : seamRel (c₀ 0 : Grown l l') (m₀ 0) := ⟨0, Or.inl ⟨rfl, rfl⟩⟩
-  have k₄ : (grow l l').Adj (m₀ 0) (growOld l l' v₀) := by
-    refine s.adj_iff.2 (Or.inl (hang_inr_inl.2 (Or.inl ?_)))
-    rw [rightWalk_zero]
-    rfl
+  have k₄ : (grow l l').Adj (m₀ 0) (growOld l l' v₀) :=
+    s.adj_iff.2 (Or.inl (hang_inr_inl.2 (Or.inl
+      (congrArg (fun x ↦ Sum.inl (Sum.inl (Sum.inl x))) (rightWalk_zero l l').symm))))
   have e₁ : (growVoltage l l' hb ha).g (growOld l l' v₀) (old (leftWalk l l' 0)) = 1 := by
     refine (s.val_other (fun k ↦ old_not_cSide _ (seam_left k))
       fun k ↦ old_not_cSide _ (seam_left k)).trans ?_
@@ -442,13 +441,9 @@ def letterLap : Lap (growVoltage l l' hb ha) (growOld l l' v₀) (HNNExtension.t
     change (HNNExtension.of ((hungVoltage l l').g (leftWalk l l' 0) (leftWalk l l' 0)) :
       Letter hb ha) = 1
     rw [(hungVoltage l l').self, map_one]
-  have e₃ : (growVoltage l l' hb ha).g (c₀ 0) (m₀ 0) = HNNExtension.t := by
-    refine (s.val_new k₃).trans ?_
-    change seamElt _ _ HNNExtension.t 0 *
-      (HNNExtension.of ((hungVoltage l l').g (rightWalk l l' 0) (rightWalk l l' 0)) :
-        Letter hb ha) = HNNExtension.t
-    rw [(hungVoltage l l').self, map_one, mul_one, seamElt, ZMod.val_zero, along_zero, along_zero,
-      inv_one, one_mul, mul_one]
+  have e₃ : (growVoltage l l' hb ha).g (c₀ 0) (m₀ 0) = HNNExtension.t :=
+    attachSeam_first (hungVoltage l l') (leftWalk_step l l') (rightWalk_step l l')
+      (walks_disjoint l l') (around_left l l') (around_right l l') hb ha
   have e₄ : (growVoltage l l' hb ha).g (m₀ 0) (growOld l l' v₀) = 1 := by
     refine (s.val_other (fun k ↦ old_not_mSide _ (seam_right k))
       fun k ↦ old_not_cSide _ (seam_left k)).trans ?_

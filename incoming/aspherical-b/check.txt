@@ -1,4 +1,4 @@
-# aspherical-b, 2026-12-16 17:35: Graphs with group elements on their edges: the transport on the complex of cliques, folds, circles hung on closed walks, cylinders between them, and the theorem that attaching a cylinder gives the HNN extension. Independent of the page Interface.lean
+# aspherical-b, 2026-12-16 17:56: Graphs with group elements on their edges: the transport on the complex of cliques, folds, circles hung on closed walks, cylinders between them, and the theorem that attaching a cylinder gives the HNN extension. Independent of the page Interface.lean
 GroupApproximation.Aspherical.Glue GroupApproximation.Aspherical.gluesOverCover
 GroupApproximation.Aspherical.WallTransport GroupApproximation.Aspherical.extendsOverWall GroupApproximation.Aspherical.faithfulOverWall
 GroupApproximation.Aspherical.VoltageTransport GroupApproximation.Aspherical.Voltage.exists_transport GroupApproximation.Aspherical.Voltage.hol_star GroupApproximation.Aspherical.Voltage.hol_segment
@@ -12,3 +12,4 @@ GroupApproximation.Aspherical.Transfer GroupApproximation.Aspherical.injectiveOn
 GroupApproximation.Aspherical.Cut GroupApproximation.Aspherical.IsCut.wall GroupApproximation.Aspherical.IsCut.homotopy
 GroupApproximation.Aspherical.CutTransport GroupApproximation.Aspherical.IsCut.hol_cross GroupApproximation.Aspherical.IsCut.faithful GroupApproximation.Aspherical.IsCut.full
 GroupApproximation.Aspherical.Tower GroupApproximation.Aspherical.exists_wall_loop GroupApproximation.Aspherical.attach_spec GroupApproximation.Aspherical.grow_full GroupApproximation.Aspherical.grow_faithful
+GroupApproximation.Aspherical.Realized GroupApproximation.Aspherical.isRealized_unit GroupApproximation.Aspherical.isRealized_int GroupApproximation.Aspherical.IsRealized.hnn GroupApproximation.Aspherical.IsRealized.congr

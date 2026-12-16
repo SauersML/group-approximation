@@ -4,8 +4,8 @@ import GroupApproximation.Aspherical.Letter
 /-!
 # The transport of a graph across a cut
 
-Let `K` be `H` without the edges between `R` and `R'` (`IsCut`), with group elements `τ` on the edges
-of `H` that agree on `K` with those of `κ`.
+Let `K` be `H` without the edges between `R` and `R'` (`IsCut`), with group elements `τ` on the
+edges of `H` that agree on `K` with those of `κ`.
 
 * `IsCut.fixed`: on the complement of the wall the transport of `τ` is the transport of `κ`, up to a
   change of coordinates.
@@ -202,8 +202,8 @@ theorem fixed_push (ha : ∀ u v, K.Adj u v → τ.g u v = ι (κ.g u v)) :
   rw [h.fixed τ (κ.map ι) ha, κ.transport_map ι]
   rfl
 
-/-- **The transport of the larger graph is faithful**, if the larger group has the universal property
-of the HNN extension. -/
+/-- **The transport of the larger graph is faithful**, if the larger group has the universal
+property of the HNN extension. -/
 theorem faithful [PathConnectedSpace (seamSet H R R')]
     (ha : ∀ u v, K.Adj u v → τ.g u v = ι (κ.g u v)) (hf : κ.transport.Full)
     (hf' : κ.transport.Faithful) (v₀ : seamSet H R R')
