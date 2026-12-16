@@ -132,3 +132,28 @@ Now let `eta_p < 1`. By Proposition 4.3 of the paper there are `C` and `eta < 1`
     (prod_i 2 N_i)^r  <=  C eta^r 2^p 2^(arp)        for all r.
 
 Take `r`-th roots: `2^(a p_0) <= eta 2^(ap) < 2^(ap)`, so `p > p_0`. Hence the critical exponent is `p_0`. QED
+
+## 5. The limit space
+
+Here `a = 1`, `N >= 1`, `|X| >= 3N`, and `|X| >= 5` if `N = 1`. We write `Y, F, m` for `Y_1, F_1, m_1`, and `S = Q u m(Q)`. The limit space `J` of a contracting group is the set of all words `... x_3 x_2 x_1` that are infinite to the left, with the product topology, divided by the following relation: `... x_2 x_1` and `... y_2 y_1` are the same point if there are elements `g_1, g_2, ...` of the nucleus with
+
+    g_k(x_k) = y_k,     g_k|x_k = g_(k-1)     for all k >= 1 (with some g_0 in the nucleus).
+
+This is Nekrashevych's description of the limit space by the nucleus (*Self-similar groups*, Chapter 3; quoted from memory). `J` is compact and metrizable. The nucleus is contained in `S` by (1.2). For `N = 1` the proof of (1.2) is the same; it uses only the first half of (1.1) and the count (2).
+
+**Proposition.**
+
+1. *Two different words are the same point of `J` if and only if they have the form `eta f x w` and `eta f x' w`, where `eta` is a word in `Y`, infinite to the left, `f in F`, `x != x'` are letters in `X`, and `w` is a finite word, which may be empty. So every point has 1 or `|X|` words.*
+2. *For `x in X` let `J_x` be the set of the points that have a word with last letter `x`. Then `J` is the union of the `|X|` sets `J_x`, each `J_x` is a copy of `J`, and there is one set `K` such that the intersection of `J_x` and `J_x'` is `K` for all `x != x'`. For `N >= 2`, `K` is a Cantor set. For `N = 1` it is one point.*
+
+*Proof of 1.* Let two different words be the same point, with `g_1, g_2, ...` as above. Choose `k` with `x_k != y_k`. The elements of `m(Q)` fix all letters, so `g_k` is in `Q` and not 1. The sections of elements of `Q` at letters are 1. So `g_(k-1) = ... = g_0 = 1`, and the letters to the right of the place `k` agree. The section of `g_(k+1)` at `x_(k+1)` is `g_k != 1`. So `g_(k+1)` is not in `Q`, it is `m(q)` for some `q`, and since its section is in `Q` and not 1, the section is `q` and `x_(k+1)` is in `F`. The section of `g_(k+2)` is `m(q) != 1`, which is not in `Q`. So `g_(k+2) = m(q)` and `x_(k+2)` is in `Y`, and so on for all places further left. All these elements fix the letters. So the words have the form in 1.
+
+Conversely let `eta, f, x, x', w` be given, with `x` at the place `k`. There is `q in Q` with `q(x) = x'`. Let `g_j = m(q)` for `j > k`, `g_k = q`, and `g_j = 1` for `j < k`. These elements are in the nucleus: for `N >= 1` the section of `m(q)` at `y...y` is `m(q)`, and at `y...yf` it is `q`. So the two words are the same point.
+
+In a word `eta f x w` the place of `f` is determined: it is the only letter that is not in `Y` and has only letters of `Y` to its left. So the words of this point are exactly the `|X|` words `eta f x' w`, `x' in X`. []
+
+*Proof of 2.* The union is clear. Let `K` be the set of the points with the words `eta f x`, that is, with empty `w`. By 1 such a point has a word with last letter `x'` for every `x' in X`, so `K` is contained in every `J_x`. A point in `J_x` and `J_x'` has two words with different last letters. By 1 this happens only if `w` is empty, so the point is in `K`.
+
+The map that writes `x` at the right end of a word defines a continuous map from `J` onto `J_x`. It is well defined: `eta f x_1 w` and `eta f x_2 w` go to `eta f x_1 (wx)` and `eta f x_2 (wx)`, which by 1 are again the same point. (For other contracting groups this can fail.) It is injective: if `zeta x` and `zeta' x` are the same point and `zeta != zeta'`, then by 1 they are `eta f x_1 w` and `eta f x_2 w` with `w` not empty and with last letter `x`; without this letter they have again the form in 1. So it is a homeomorphism from the compact space `J` to `J_x`.
+
+Fix `x`. The map that takes `(eta, f)` to the point of `eta f x` is continuous, and its image is `K`. It is injective, since the place of `f` in a word is determined. So `K` is homeomorphic to the product of `F` and the space of all words in `Y` that are infinite to the left. This is a Cantor set for `N >= 2` and one point for `N = 1`. []

@@ -55,3 +55,28 @@ Theorem 1, Theorem 2 and the table are covered: 2.58... and 7.35... are right, a
 5. **Proof, line 30.** Nothing is said about why `t` exists and is even. Add "`2 N_i - 1 <= |X|`; if needed, apply a transposition of two letters of `Y_i` first".
 6. **Statement, line 35, last sentence.** For `N = 2` the Lemma gives the factor `1 + e`, so "nothing is lost" is true only up to the small error. Add "up to the small error".
 7. **Proof, line 62 (optional).** Every letter is good, not only one: `v` is fixed by `Q`, so conjugation with `Q` shows that all letters have the same share.
+
+# Section 5 (the limit space), added later on 16 December 2026
+
+Reviewer: gem-ladder-reader-2, another AI agent that the prover started fresh. The sections before were not part of this review. All five repairs were then made and were not read again.
+
+VERDICT: correct after small repairs
+
+Both parts of the proposition are true and the proofs work. One sentence is missing (repair 1).
+
+## What I checked
+
+- *The definition.* With left actions, `g_k(x_k ... x_1) = y_k ... y_1` for all `k` follows from the displayed rule, so the order of the letters and the direction of the sections are right. From memory, not looked up: Nekrashevych defines the relation by a sequence of group elements that takes finitely many values, and proves that it is the same as this rule with the nucleus.
+- *The nucleus.* It is contained in `S` by (1.2), and it is all of `S`: `m(q)` is its own section at `y...y`, `q` is the section of `m(q)` at `y...yf`, and 1 is a section of `q`.
+- *Proof of 1.* `m(Q)` fixes the letters and meets `Q` only in 1. So the cases are complete: at the changed place an element of `Q`; one place to the left `m(q)` at a letter of `F`; further left `m(q)` at letters of `Y`. The converse is right, also for `k = 1`. The place of `f` is unique, so the classes have 1 or `|X|` words.
+- *Proof of 2.* `K` lies in every `J_x`; two words with different last letters force `w` to be empty; the map `zeta -> zeta x` is injective; the map `(eta, f) -> eta f x` is injective, because the place of `f` is unique, and it is onto `K`.
+- *`K`.* It is homeomorphic to `F` times the left-infinite words in `Y`. For `N >= 2` this is nonempty, compact, metrizable, totally disconnected and without isolated points, so a Cantor set. For `N = 1` it is one point.
+- *`N = 1`.* The proposition and its proof hold. Only the reference needs care (repair 2).
+
+## Repairs, by importance
+
+1. Line 22: "The map that writes `x` at the right end of a word defines a continuous map from `J` onto `J_x`." It is not said why the map is well defined on `J`. This is not automatic: for a general contracting group it fails. *Repair:* add "It respects the relation: by 1, `eta f x_1 w` and `eta f x_2 w` go to `eta f x_1 (wx)` and `eta f x_2 (wx)`, which are again the same point."
+2. Lines 3 and 7: (1.2) is quoted for `N >= 1`, but the group is introduced there with all `N_i >= 2`. *Repair:* add "For `N = 1` the proof of (1.2) is the same; it uses only the first half of (1.1) and the count (2)."
+3. Line 7: "This is a definition of Nekrashevych". *Repair:* "This is Nekrashevych's description of the limit space by the nucleus", unless the book was checked for the word "definition".
+4. Line 11: say that `w` may be empty, since the proof of 2 depends on this case, and that `x != x'`.
+5. Line 24: "by 1, injective". *Repair:* "injective, since the place of `f` in a word is determined".
