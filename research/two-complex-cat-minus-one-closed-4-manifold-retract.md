@@ -33,6 +33,6 @@ its convexity. `P` is not claimed to have a Riemannian metric of negative curvat
 - Avramidi, Okun and Schreve close up any compact aspherical manifold with triangulated boundary and hyperbolic group, and keep the
   group hyperbolic, in every dimension (`hyperbolic-reflection-group-trick`). They give no metric on the result.
 - The construction triangulates the complement of a handlebody in the 3-sphere without empty squares (Przytycki and Swiatkowski). Flag
-  triangulations of spheres of dimension 4 or more always have empty squares, so the method does not extend directly to higher dimension.
+  triangulations of spheres of dimension 4 or more always have empty squares, so the method does not extend directly to higher dimension. For a special kind of triangle complexes `triangle-complexes-in-closed-cat-minus-one-manifolds` does it in every dimension from 4 on by another method, and keeps the metric of the complex.
 
 No text with this statement was found in searches on 2026-12-15.

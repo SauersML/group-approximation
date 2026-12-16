@@ -27,7 +27,7 @@ needs flats, which a CAT(-1) space does not have. This claim answers the questio
 For `n >= 5` closed locally CAT(-1) manifolds that are not homotopy equivalent to a closed Riemannian manifold of negative curvature were known, from the hyperbolization of
 Davis and Januszkiewicz (1991) and its strict form by Charney and Davis (1995); see Section 2 of the paper of 2012. In some of them the boundary at infinity is not a sphere. For `n = 4k >= 8` there are
 some with a sphere at infinity, but they are not homotopy equivalent to any closed smooth manifold (A. Bartels, W. Lueck and S. Weinberger, *On hyperbolic groups with spheres as boundary*, arXiv:0911.3725, Example 5.2).
-We do not know *smooth* closed examples with a sphere at infinity for `n >= 5`.
+*Smooth* closed examples with a sphere at infinity for every `n >= 4` are in `smooth-cat-minus-one-n-manifolds-not-riemannian`, by another construction.
 
 **Credit.** That a group with a fixed point on every Hadamard manifold, embedded in the group of a closed aspherical manifold by Davis' reflection group trick, gives a
 closed aspherical manifold without a complete metric of nonpositive curvature is in I. Belegradek, *Topology of open nonpositively curved manifolds*,
