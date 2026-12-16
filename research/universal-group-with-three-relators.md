@@ -23,6 +23,8 @@ A group is *universal* if it contains a copy of every finitely presented group.
 
 **In the paper only, not in Lean.** For every `n ≥ 2` no algorithm recognises the connected sum of `n` copies of `S^2 × S^2` among closed four-manifolds, neither up to homeomorphism nor up to diffeomorphism.
 
+**Earlier steps.** V. V. Borisov (1969) had a finitely presented group with 12 relators and undecidable word problem. M. Kegel, S. Y. Li and Q. Ren, *Small undecidable groups and unrecognizable 4-manifolds*, arXiv:2609.10461v1, 9 September 2026, went down to 3 generators and 9 relators, and for undecidable triviality to 4 generators and 11 relators and to 2 generators and 10 relators. These three statements have a Lean proof, registered as [PALOMAR-2026-09-22-000002](https://palomar-registry.org/entry?id=PALOMAR-2026-09-22-000002&version=1); we read the statements and did not run it. The sentence on Borisov is from their introduction.
+
 ## What it gives us
 
 - It replaces the 13 relators of `universal-fp-group-with-thirteen-relators`.

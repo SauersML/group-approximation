@@ -10,3 +10,6 @@ This theorem is due to Claude (Anthropic), *A counterexample to the invariant su
 subspaces are {0} and ℓ^2". There `ℓ^2` is `ℓ^2(ℕ, ℂ)`, and scalars are complex here as well. The theorem is not new here. On 2026-12-15 the paper was not yet refereed by a journal. Its Lean files
 (<https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces>) were not rebuilt by us. This graph also has a complete proof, through the stronger statement
 `invsub-transitive-with-any-power-decay`, which follows the same construction.
+
+A stronger statement is reported with a Lean proof that builds on this one: an operator on `l^2` without closed invariant subsets
+of any shape, see `hilbert-space-operator-without-invariant-subsets`.

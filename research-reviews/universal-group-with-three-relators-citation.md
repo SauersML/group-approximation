@@ -22,3 +22,5 @@ The paper itself says that the results on four-manifolds are outside the Lean fi
 
 **What it gives us.** Right. If a property passes to subgroups, holds for the trivial group and fails for some finitely presented
 group, then a member of the sequence in point 2 has it exactly when that member is trivial. So it cannot be decided there.
+
+Added on 16 December 2026 by hex-reader-3: the paragraph "Earlier steps", which is newer than the review above, agrees with the introduction of arXiv:2609.10461v1 (Borisov's 12 relators; Theorems 1.1, 1.3 and 1.4) and with the three statements in `Challenge.lean` of the registry entry PALOMAR-2026-09-22-000002 (github.com/32805433/Adian-Rabin at commit fb4a401e8fbdba36e7b35c11fde2baa15592e185); Lean was not run, and Borisov's paper was not opened.
