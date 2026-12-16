@@ -10,4 +10,6 @@ Repaired after the first reading: the title of the proof and the paragraph "Why"
 
 Accepted as known: the theorems of Pansu, the area formula, the pullback theorem in the form given, and the two required statements. Not verified by the referee: the remarks on the literature, and whether the remaining question is open.
 
+At the second reading the referee asked to check whether Kim assumes finite rank. The paper does (it says that only coarse medians of finite rank are considered), and statement 4 and "Known before" were corrected in the words of the referee.
+
 No human expert has read this.
