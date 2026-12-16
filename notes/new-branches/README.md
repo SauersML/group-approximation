@@ -15,7 +15,9 @@ Short invitations to new questions that came out of this project.
 
 **Status.** The theorems were proved in this project in December 2026. One AI agent has checked each proof; no human expert has. One AI reader compared two drafts of the two pages with the sources, and the AI agent who proved the results on geometry read its own parts. Their corrections are in, and nobody has read the final wording since. That Thompson's group V can be imitated is taken from a [preprint](https://arxiv.org/abs/2610.25415).
 
-**Two meanings of price.** On page 1 (except its last sentence), in the recipe and in question 3 one move is copied, and all letters of the group count. From "The other half is a paradox" on, and at the marks V and 2V on the ruler, all moves of a room are copied at once, and only the room's own letters count.
+**Two meanings of price.** On page 1 (except its last sentence), in the recipe and in question 3 one move is copied, and all letters of the group count. From "The other half is a paradox" on, and at the marks V and 2V on the ruler, all moves of a room are copied at once. Then the copies lie in the room itself, and only the room's own letters count.
+
+**The price belongs to a room inside a given group**, not to the moves of the room alone. The same room can be expensive to copy in one group and almost free in a larger one.
 
 | In the story | Page with the exact statement |
 |---|---|
@@ -23,11 +25,13 @@ Short invitations to new questions that came out of this project.
 | V pays about N for one move like s | [local-similarity-groups-pay-linear-copying-cost](../../research/local-similarity-groups-pay-linear-copying-cost.md), [drift-bounds-the-price-of-separate-copies](../../research/drift-bounds-the-price-of-separate-copies.md) |
 | The recipe, and prices with exponent log m / log d | [copying-prices-log-m-over-log-d-occur](../../research/copying-prices-log-m-over-log-d-occur.md) |
 | Every fraction is an exponent, if all moves of a room are copied | [every-rational-copying-exponent-in-0-1-occurs](../../research/every-rational-copying-exponent-in-0-1-occurs.md) |
+| Every fraction above 1 is an exponent too, and so is log₂ 3, if all moves of a room are copied | [copying-exponents-above-one-occur](../../research/copying-exponents-above-one-occur.md) |
 | V pays N and 2V about log N, if all moves of a room are copied | [exact-copying-prices-of-v-and-2v](../../research/exact-copying-prices-of-v-and-2v.md) |
 | Prices multiply; groups of matrices cannot copy a room many times | [copying-prices-multiply](../../research/copying-prices-multiply.md) |
 | The theorem: the paradox, and one time fewer than the square root of N | [one-mirrored-cheap-copy-excludes-matrix-models](../../research/one-mirrored-cheap-copy-excludes-matrix-models.md) |
 | The two square roots of N have one source: one inequality, for flat spaces (Hilbert spaces) of any dimension, if all moves of a room are copied and its group has finite abelianization. Saddle-shaped spaces are not covered and have their own proof | [one-inequality-behind-both-copying-borders](../../research/one-inequality-behind-both-copying-borders.md) |
 | Area-preserving moves from 2V, with a map that doubles all areas, copy cheaply and can be imitated | [cheap-copying-one-way-in-a-sofic-group](../../research/cheap-copying-one-way-in-a-sofic-group.md) |
+| Question 4: tame groups pay at least the square root of N, if their moves do not all commute, their abelianization is finite, and the copies are made inside the group with one zoom | [haagerup-groups-pay-sqrt-n-for-copies](../../research/haagerup-groups-pay-sqrt-n-for-copies.md) |
 | For question 4: cheap copies in amenable groups when all letters of the group count, or when not all moves of the room are copied | [cheap-disjoint-copies-in-amenable-groups](../../research/cheap-disjoint-copies-in-amenable-groups.md) |
 | The group of signed lamps (a proposed proof) | [lamps.pdf](../short-proof/lamps.pdf) |
 | The same proof with shuffles only, without lamps and without a sign (a proposed proof) | [shuffles-only.md](shuffles-only.md) |
@@ -48,4 +52,4 @@ Short invitations to new questions that came out of this project.
 
 Groups of matrices can be imitated by a classical theorem of Malcev: a finitely generated group of matrices over a field has enough finite quotients. More prices are in the [table for classical groups](../../research/artifacts/copying-price-table-2026-12-16.md), with proofs in [copying-prices-of-some-classical-groups](../../research/copying-prices-of-some-classical-groups.md).
 
-**Earlier work.** Making many copies at once with few letters is a classical trick for homeomorphisms and permutations. F. Le Roux and K. Mann ([Strong distortion in transformation groups](https://arxiv.org/abs/1610.06720), Bull. London Math. Soc. 50, 2018, Construction 2.3) trace it to G. M. Fisher (1960), F. Galvin (1995), and D. Calegari and M. H. Freedman ([Distortion in transformation groups](https://arxiv.org/abs/math/0509701), Geom. Topol. 10, 2006). There infinitely many copies are put in place, and one of them is then recovered as a commutator. We found no earlier study of the price of N copies as a function of N.
+**Earlier work.** Making many copies at once with few letters is a classical trick for homeomorphisms and permutations. F. Le Roux and K. Mann ([Strong distortion in transformation groups](https://arxiv.org/abs/1610.06720), Bull. London Math. Soc. 50, 2018, Construction 2.3) trace it to G. M. Fisher (1960), F. Galvin (1995), and D. Calegari and M. H. Freedman ([Distortion in transformation groups](https://arxiv.org/abs/math/0509701), Geom. Topol. 10, 2006). What they do with it is said under "What was known". We found no earlier study of the price of N copies as a function of N.
