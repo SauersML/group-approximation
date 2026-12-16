@@ -57,7 +57,7 @@ theorem stdSimplex_map_barycenter_equiv (e : X ≃ Y) [Nonempty X] [Nonempty Y] 
   · intro b hb hne
     exact absurd ((Equiv.eq_symm_apply e).mpr (Finset.mem_filter.mp hb).2) hne
   · intro h
-    exact absurd (Finset.mem_filter.mpr ⟨Finset.mem_univ _, e.apply_symm_apply y⟩) h
+    exact (h (Finset.mem_filter.mpr ⟨Finset.mem_univ _, e.apply_symm_apply y⟩)).elim
 
 /-- If two maps out of the prefix domain differ only by a permutation of that
  domain, then the corresponding prefix barycenters are equal. -/
