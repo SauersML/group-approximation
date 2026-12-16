@@ -93,7 +93,7 @@ Second, `es = ese + esf` with `ese ∈ I_1`, `esf ∈ I_2`, so
 
     q(es ε_2) = (ese ε_2 + r ese ε_1) + esf ε_2 = es ε_2 + r ese ε_1.
 
-So `res = rese`, and with `r = 1`: `es = ese` for all `s`. The same argument with `D` and `D'` exchanged gives `fs = fsf`, so `fse = 0` and `se = ese`. So `es = se`.
+So `res = rese`, and with `r = 1`: `es = ese` for all `s`. The same argument with `D` and `D'` exchanged gives `fs = fsf`. As `fe = 0` (because `f = ff`), `fse = 0` and `se = ese`. So `es = se`.
 
 *(d) `D = A(eR)`.* `D` commutes with `T_2 = (fR)^3`. If `(t,g)` commutes with `(fR)^3`, then `g f = f`, so the component of `g` in `E_3(fR)` is 1 and `g ∈ E_3(eR)`. So `D ⊂ T x| E_3(eR)`. An element of `D ∩ A(fR)` then has matrix part in `E_3(eR) ∩ E_3(fR) = 1`, so it lies in `T ∩ D ∩ (fR)^3 = (eR)^3 ∩ (fR)^3 = 0`. So `D ∩ A(fR) = 1`. By Lemma 1, `D = (D ∩ A(eR)) x (D ∩ A(fR))`, so `D ⊂ A(eR)`. In the same way `D' ⊂ A(fR)`. As `D D' = A(R)`, both are equalities. QED
 
