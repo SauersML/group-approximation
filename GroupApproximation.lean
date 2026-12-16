@@ -6116,6 +6116,24 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.ExtensionAbs
 import GroupApproximation.Manuscript.NonMFNotes.Full.TWWKK.QalgStabMuAux
 import GroupApproximation.Manuscript.NonMFNotes.Full.TWWKK.QalgStabMuCore
 import GroupApproximation.Manuscript.NonMFNotes.Full.TWWKK.QalgStabMuLaws
+import GroupApproximation.TwoTapes.Cells
+import GroupApproximation.TwoTapes.Comb
+import GroupApproximation.TwoTapes.Copy
+import GroupApproximation.TwoTapes.Defs
+import GroupApproximation.TwoTapes.Exchange
+import GroupApproximation.TwoTapes.ExchangeSplit
+import GroupApproximation.TwoTapes.Extend
+import GroupApproximation.TwoTapes.Generate
+import GroupApproximation.TwoTapes.Half
+import GroupApproximation.TwoTapes.HalfWords
+import GroupApproximation.TwoTapes.Normal
+import GroupApproximation.TwoTapes.Rect
+import GroupApproximation.TwoTapes.RowColumn
+import GroupApproximation.TwoTapes.Simple
+import GroupApproximation.TwoTapes.Switches
+import GroupApproximation.TwoTapes.Tiling
+import GroupApproximation.TwoTapes.Trace
+import GroupApproximation.TwoTapes.Words
 
 /-!
 # An unconditional construction of a finitely presented nonsofic group
