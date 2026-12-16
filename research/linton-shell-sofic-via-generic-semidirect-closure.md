@@ -4,7 +4,9 @@ id: linton-shell-sofic-via-generic-semidirect-closure
 kind: route
 title: Get the Linton shell from closure of soficity under semidirect products
 target: linton-shell-sofic
-requires: []
+requires:
+  - linton-radical-sofic
+  - soficity-survives-every-free-acting-group
 artifacts:
   - research/artifacts/one-relator-soficity-audit-2026-08-17.md
 ---
@@ -34,13 +36,15 @@ reference means the next session reads the kill instead of re-deriving the hope.
 The kill is about hypotheses on the **factors**.  Nothing here refutes a theorem
 whose hypothesis is on the **action** — Kun--Thom's counterexamples fail exactly
 such a hypothesis, since their coordinate action is not sofic
-(`sofic-action-permanence` records that in the wreath setting).  Nor does
-anything refute a theorem restricted to free acting groups, which is unexplored:
-Kun--Thom's acting groups have property (T).  The live successors are therefore
-`linton-shell-sofic-via-sofic-action`, which puts the hypothesis where the
-counterexamples put the failure, and — if anyone wants the stronger statement —
-a free-acting-group closure theorem, which would be at least as hard as Pestov's
-question itself and so is a target rather than a lemma.
+(`sofic-action-permanence` records that in the wreath setting).  The live
+successor is therefore `linton-shell-sofic-via-sofic-action`, which puts the
+hypothesis where the counterexamples put the failure.
+
+Changed on 2026-12-16: this page used to name a second successor, a closure
+theorem for free acting groups.  It is refuted by
+[[extensions-by-free-groups-need-not-be-hyperlinear]], where the acting group is
+free of rank 2 and the kernel is locally residually finite.  A theorem for the
+shell must use something about `R` or about the action.
 
 The explicit embedding in
 [[one-relator-fox-magnus-descent-to-derived-linton-radical]] does not revive

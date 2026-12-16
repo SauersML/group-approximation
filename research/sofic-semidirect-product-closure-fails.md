@@ -37,7 +37,9 @@ Because it is the form the rest of this graph consumes, and because the gap
 between the two statements is where mistakes happen.  Reading Kun--Thom as "some
 exotic wreath products are nonsofic" invites the thought that a *tame* semidirect
 product — say, one with a **free** acting group — is safe by default.  It is
-not safe by default; it is merely not refuted.  Any route that wants soficity of
+not safe: `extensions-by-free-groups-need-not-be-hyperlinear` gives a sofic group
+with an action of the free group of rank 2 whose semidirect product is not sofic.
+Any route that wants soficity of
 a semidirect product must produce the models, or invoke a permanence theorem
 whose hypotheses are checked, not assume closure.
 
@@ -49,12 +51,23 @@ That is exactly the discipline the Linton shell needs.
 
 ## What is left standing
 
-A theorem restricted to **free** acting groups is not excluded by anything
-here — Kun--Thom's acting groups have property (T) and are about as far from
-free as a group gets, and no counterexample with free `Q` is known.  Such a
-theorem would settle [[linton-shell-sofic]] and hence, with the reduction, all
-of Pestov's Question 4.10.  Note what that means: proving generic
-"free-acting-group semidirect closure" is at least as hard as the whole
-question, so it is a target and not a lemma.  The realistic conditional form is
-the Alekseev--Bradford one — soficity of the *action*, not just of the factors —
-which is what [[linton-radical-free-action-sofic]] asks for.
+Changed on 2026-12-16.  This page used to say that a theorem restricted to
+**free** acting groups is not excluded, and that no counterexample with free `Q`
+is known.  There is one now:
+[[extensions-by-free-groups-need-not-be-hyperlinear]] gives a locally residually
+finite `N` and an action of the free group of rank 2 such that the semidirect
+product is not hyperlinear, so not sofic.  The same holds for every acting group
+that contains a nonabelian free group.  So a generic closure theorem for free
+acting groups, which would have settled [[linton-shell-sofic]], is false.
+
+What is left are theorems with a hypothesis on `N` or on the action.  Amenable
+acting groups are safe for every `N`, and finitely generated residually finite
+`N` are safe for every sofic acting group
+([[fg-rf-kernel-split-extensions-preserve-soficity]]).  The realistic conditional
+form for the Linton shell is the Alekseev--Bradford one — soficity of the
+*action*, not just of the factors — which is what
+[[linton-radical-free-action-sofic]] asks for.
+
+J. Son, arXiv:2610.02213v3 (16 October 2026), claims that every one-relator group
+is sofic. The proof uses no general theorem about free acting groups, so it does
+not conflict with the counterexample above. It was not checked here.
