@@ -12,6 +12,8 @@ distinct_from:
 **OPEN.** Is there a torsion-free, finitely presented, metabelian group `G` that is self-similar (it has a
 faithful state-closed action on a regular rooted tree) and contains `Z wr Z`?
 
+**Reported answer: no.** The Kourovka Notebook, version of 14 December 2026 ([arXiv:1401.0300v52](https://arxiv.org/abs/1401.0300v52)), prints "No, it cannot" for Problem 21.41 as an "unverified AI solution": Z. Lu, C. Veilleu, preprint, 2026, <https://doi.org/10.5281/zenodo.24894811>. By the rules of the Notebook a problem with this mark should be regarded as unsolved. We have not seen the preprint. If it is right, this claim is false, as Kochloukova and de Sousa Luiz conjectured (see below).
+
 ## Source
 
 - Kourovka Notebook, arXiv:1401.0300v46 (1 September 2026), Problem 21.41, posed by A. Dantas and S. Sidki.

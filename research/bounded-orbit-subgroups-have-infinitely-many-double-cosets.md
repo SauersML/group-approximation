@@ -38,6 +38,8 @@ infinite group, some point orbit `G/H` is infinite and `H\G/H` is finite. So by
 orbit, and by 2, `H` is not commensurated. The first is the working constraint
 in `out-free-pair-finite-stabilizers-contain-fully-irreducibles`.
 
+**A third condition.** In every group such an `H` is also not virtually cyclic, by a theorem of K. Muliarchyk: `cyclic-subgroups-with-finitely-many-double-cosets`.
+
 **Calibration.** For a lattice `Γ` acting on a tree, a vertex stabilizer has a
 bounded orbit, and `Γ` has infinitely many orbits on vertex pairs (their distance
 is an invariant). A boundary-point stabilizer, as in the highly transitive
