@@ -1,6 +1,6 @@
 # Orders you can tell apart
 
-*A group may have infinitely many orders, but with short elements one can only tell finitely many of them apart. How fast does this number grow when the elements get longer? For a large class of groups it stops, or grows at least like the square, or grows exponentially. Nothing else happens.*
+*A group may have infinitely many orders, but with short elements one can only tell finitely many of them apart. How fast does this number grow when the elements get longer? For two large classes of groups it stops, or grows at least like the square and at most like a power, or grows at least exponentially. Nothing else happens.*
 
 ## The question
 
@@ -16,7 +16,7 @@ A *left order* of a group is a total order in which $g < h$ implies $fg < fh$. I
 | Heisenberg group | 4 | 16 | 72 | 208 | 512 | 912 | $r^4$ |
 | $BS(1,2)$ | 4 | 12 | 32 | 68 | 144 | 288 | exponential |
 
-(The numbers were computed by a small program from the known description of all orders. For $r = 2$ and $r = 3$ a search through all sign patterns gave the same numbers; in the first row only $r = 2$ was searched.)
+(The numbers were computed by a small program from the known description of all orders. For $r \le 3$ a search through all sign patterns gave the same numbers.)
 
 ## The answer for polycyclic groups
 
@@ -48,6 +48,37 @@ Say that $m$ elements have *free signs* if all $2^m$ choices "positive or negati
 
 It is not polycyclic, but its orders are known: they are the points of the same circle as for $\mathbb Z^2$. With $(x,k)(x',k') = (x + 2^k x', k + k')$, the element $(x,k)$ cuts the circle at the directions $\theta$ with $x\cos\theta + (2^k - 1)\sin\theta = 0$. So $o(r)$ is the number of these directions for elements of length at most $r$. It is at most the size of the ball. For $k = 1$ the cut is at $\tan\theta = -x$. All whole numbers $x = e_0 + 2e_1 + \dots + 2^{n-1}e_{n-1}$ with digits $e_j \in \{0,1\}$ occur in elements $(x,1)$ of length at most $Cn$. So there are at least $2^n$ cuts, and the growth is exponential. The circle is the same as for the plane; only the speed at which the cuts become visible is different.
 
+## Beyond polycyclic groups
+
+What happens for the smallest groups that are not polycyclic? The proofs are in [counting-orders-beyond-polycyclic-groups](../research/counting-orders-beyond-polycyclic-groups.md).
+
+**Theorem.** *For every finitely generated metabelian group with a left order, $o(r)$ is bounded, or lies between $c\,r^2$ and $C\,r^k$, or is at least $e^{cr}$.* So again there is nothing in between. (A group is metabelian if its commutator subgroup is commutative. $BS(1,n)$ and $\mathbb Z \wr \mathbb Z$ are of this kind.)
+
+| group | Hirsch length | size of the ball | $o(r)$ |
+|---|---|---|---|
+| $\mathbb Z$ | 1 | $r$ | 2 |
+| Klein bottle group | 2 | $r^2$ | 4 |
+| $T_n$ | $n$ | $r^n$ | $2^n$ |
+| $\mathbb Z^2$ | 2 | $r^2$ | $r^2$ |
+| $T_n \times \mathbb Z$ | $n+1$ | $r^{n+1}$ | $r^{n+1}$ |
+| Heisenberg group | 3 | $r^4$ | $r^4$ |
+| $\mathbb Z^d$ | $d$ | $r^d$ | $r^{d(d-1)}$ |
+| $\mathbb Z^2$ twisted by a stretching matrix | 3 | exponential | exponential |
+| $BS(1,-2)$ | 2 | exponential | 4 |
+| $E$ | 4 | exponential | $r^2$ |
+| $BS(1,2)$ | 2 | exponential | exponential, $o(r)/\lvert B(r)\rvert \to 1$ |
+| $\mathbb Z \wr \mathbb Z$ | infinite | exponential | $\exp(r^2)$ |
+| $\mathbb Z \wr \mathbb Z^d$ | infinite | exponential | $\exp(r^{d+1})$ |
+| free group | infinite | exponential | at least $\exp(\exp(cr))$ |
+
+(All entries are up to constant factors, in the exponent for the exponential ones; the entries 2, 4 and $2^n$ are exact. $T_n$ has generators $g_1, \dots, g_n$; $g_{i+1}$ turns $g_i$ into its inverse, and all other pairs commute. $E$ is built from the plane $\mathbb Z^2$, a group $\mathbb Z[1/2]$ that turns the plane by thirds of a turn, and one more element that multiplies $\mathbb Z[1/2]$ by $-2$.)
+
+**What the table shows.** The size of the group and the number of its orders are different things. $BS(1,2)$ and $BS(1,-2)$ look alike from far away, but one minus sign makes the second group rigid: it has only four orders. In $E$ this rigid part makes the group large, and one plane at the bottom gives $r^2$ orders.
+
+**Almost every element asks a new question.** In $\mathbb Z^2$ two proportional vectors ask the same question, so $o(r)$ counts the vectors that are not multiples of others; their share of the ball goes to $6/\pi^2$, about 61 percent. In $BS(1,2)$ two elements ask the same question if they fix the same point of the line, that is, if they are powers of the same element. There almost no element is a proper power, and the share goes to 1.
+
+**One cut per street.** For the upper bounds there is a simple general principle. Let $K$ be a subgroup. An order of the whole group restricted to $K$ is an order of $K$, and each coset $Kq$ is described by one cut: which elements of $K$ are smaller than $q$. So one needs an order of $K$ and as many cuts as there are cosets in sight. For $\mathbb Z \wr \mathbb Z$ this gives $\exp(Cr^2)$ at once.
+
 ## Who could use this
 
 - Computer searches for left orders go through the sign patterns on a ball. The theorem says how many of them can survive: few for virtually nilpotent groups, exponentially many for other polycyclic groups with a left order.
@@ -55,12 +86,12 @@ It is not polycyclic, but its orders are known: they are the points of the same 
 
 ## Open
 
-1. Is there a finitely generated group in which $o(r)$ grows faster than every power of $r$ and slower than every exponential function? Is there one in which it is unbounded but slower than $r^2$?
+1. Is there a finitely generated group (by the theorems above it is neither polycyclic nor metabelian) in which $o(r)$ grows faster than every power of $r$ and slower than every exponential function? Is there one in which it is unbounded but slower than $r^2$?
 2. Is the growth of every virtually nilpotent group exactly $r^k$ with a whole number $k$, and how does one read $k$ off the group?
 3. Is the largest number of free signs equal to $h$ for all polycyclic groups?
 
 ## What is known, and what was checked
 
-The main tool is a theorem of Plante (1983): polycyclic groups act on the line, up to semi-conjugacy, by maps $y \mapsto ay + b$. Groups with finitely many left orders were classified by Tararin. Rivas and Tessera ([arXiv:1209.3251](https://arxiv.org/abs/1209.3251)) showed that a countable virtually solvable group has finitely many left orders or a Cantor set of them. Six web searches on 16 December 2026 (excerpts only) found no earlier paper that counts the left orders of non-commutative groups in this way.
+The main tool is a theorem of Plante (1983): polycyclic groups act on the line, up to semi-conjugacy, by maps $y \mapsto ay + b$. Groups with finitely many left orders were classified by Tararin. Rivas and Tessera ([arXiv:1209.3251](https://arxiv.org/abs/1209.3251)) showed that a countable virtually solvable group has finitely many left orders or a Cantor set of them. Eight web searches on 16 December 2026 (excerpts only) found no earlier paper that counts the left orders of non-commutative groups in this way.
 
-The proof was written by an AI agent. Another AI agent read it, tried to break it, and found no error; a few sentences were changed afterwards. It has not read this page. No human expert has read either.
+The proofs were written by an AI agent. For each of the two proof pages another AI agent read it, tried to break it, and found no error; some sentences were changed afterwards. These readers have not read this page. No human expert has read any of it.
