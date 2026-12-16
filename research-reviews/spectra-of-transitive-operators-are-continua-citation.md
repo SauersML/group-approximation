@@ -18,3 +18,5 @@ Compared (16 December 2026), all in github.com/CoolRmal/transitive-operators at 
 Not on the page: the part of 2 on the inverses of `T - z`, and `closure_transitive_subset`, which gives the necessary conditions of 5 on every infinite-dimensional Banach space. That is less than the source, not more.
 
 Added on 16 December 2026: I read the page again after changes in the title, in point 5 and in the status. Point 5 now has a letter of its own for the index condition and agrees with `closure_transitive_hilbert_tfae`. The sentence on who wrote the Lean code agrees with `formalization.yaml`, lines 137 to 162.
+
+Added on 16 December 2026, second reading: the title now has `1 <= p < infinity`, as in the Lean theorems. The new paragraph "Not listed here" agrees with `HasNontransitiveInverse` and `closure_transitive_subset`, so the last remark above is settled.

@@ -13,3 +13,5 @@ Compared (16 December 2026): `Challenge.lean`, `Solution.lean`, `Kourovka135c/De
 - Quotation, dates, axioms, proof checkers and the outcome of the registry's review are as in the sources.
 
 Added on 16 December 2026: three additions are now on the page, and I read them. The deduction starts from a nontrivial linearly ordered group. The words on Claude Opus 5.5 and the quotation "No mathematician has reviewed the proof." agree with the README. The paragraph on the survey agrees with Problems 3.16, 3.30 and 3.31 of arXiv:0906.2621 and with its comment on 3.31.
+
+Added on 16 December 2026, second reading: the new title gives the order of the results as the README does. The sentences on Lupini's abstract agree with the public DataCite record of 10.5281/zenodo.23419996, which I read; the preprint itself was not opened. Bagayoko's introduction says that the paper solves Problem 3.31 of the survey.

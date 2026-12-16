@@ -2,7 +2,7 @@
 rg: 2
 id: simple-pro-orderable-group-exists
 kind: claim
-title: "There is a simple group on which every two-sided invariant partial order extends to a linear one (Kourovka 1.35(c)): follows from a theorem of Bagayoko; also by Lupini; Lean proof by Bearzi"
+title: "There is a simple group on which every two-sided invariant partial order extends to a two-sided invariant linear order (Kourovka 1.35(c)): follows from a theorem of Bagayoko; also by Lupini; Lean proof by Bearzi"
 distinct_from:
   nilradical-kourovka-2-28: that embeds every bi-ordered group in a pro-orderable one; this is about a pro-orderable group that is simple.
 ---
@@ -11,7 +11,7 @@ distinct_from:
 **Whose result.**
 
 - V. Bagayoko, *Ordered groups of formal series, and a conjugacy problem*, arXiv:2509.09186v1, September 2025: a nontrivial linearly ordered group in which all positive elements are conjugate (Corollary 4.22; Remark 4.23 gives one that is a set and not a proper class). The answer follows in a few lines, see below. We did not find the Kourovka question 1.35(c) mentioned there; the paper answers Problem 3.31 of the 2009 survey named below.
-- M. Lupini, *Thompson's group F′ is an O\*-group*, preprint of 16 October 2026, <https://doi.org/10.5281/zenodo.23419996>: points this out, and shows that the commutator subgroup of Thompson's group `F`, which is countable, is an example. We read its abstract in the public [DataCite record](https://api.datacite.org/dois/10.5281/zenodo.23419996), not the preprint. The abstract says that every two-sided invariant partial order on this group extends to a linear one, and that this gives an explicit countable simple example for the question of Mal'cev and Fuchs. That it also points to Bagayoko's group we know only from Bearzi's README.
+- M. Lupini, *Thompson's group F′ is an O\*-group: Positive conjugacy semigroups in Thompson's group F′*, preprint of 16 October 2026, <https://doi.org/10.5281/zenodo.23419996>: points this out, and shows that the commutator subgroup of Thompson's group `F`, which is countable, is an example. We read its abstract in the public [DataCite record](https://api.datacite.org/dois/10.5281/zenodo.23419996), not the preprint. The abstract says that every two-sided invariant partial order on this group extends to a two-sided invariant linear order, and that this gives an explicit countable simple example for the question of Mal'cev and Fuchs. That it also points to Bagayoko's group we know only from Bearzi's README.
 - Y. Bearzi, *A simple pro-orderable group*, registered on 29 November 2026 as [PALOMAR-2026-11-29-000108](https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000108&version=1): a Lean proof with a third group, found before its author knew of the other two papers. The README says: "No novelty is claimed for the existence result." Lean: [`Challenge.lean`](https://github.com/yohann-bearzi/kourovka-1-35c-lean/blob/5f0a040e54e9768ba8f5fde6950f47b085667dc4/Challenge.lean); the statement comes from the collection `google-deepmind/formal-conjectures`.
 
 **Status.** Reported, with a Lean proof. We do not know whether one of the papers has been refereed. By Bearzi's README the Lean proof was found and written by an AI agent, Claude Opus 5.5, under Bearzi's direction, and "No mathematician has reviewed the proof." The registry records that its own run accepted the Lean proof, with two proof checkers; the only reviewer it names is an AI model, with the outcome "neutral".

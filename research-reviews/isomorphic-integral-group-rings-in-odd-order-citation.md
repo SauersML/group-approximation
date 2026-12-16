@@ -15,3 +15,5 @@ Compared (16 December 2026), all in github.com/diegog-l/oddiso at commit c7a48a9
 - The first point under "What it gives us" is right: tensor the isomorphism over the integers with the commutative ring.
 
 Added on 16 December 2026: the sentence on finite `p`-groups for odd `p` now says "as far as the source knows" and "nonisomorphic". I read it; it agrees with the introduction.
+
+Added on 16 December 2026, second reading: the page now says "By this result the answer is no" and, in the first consequence, "depends only on a group ring as a ring". Both are right.

@@ -9,8 +9,9 @@ distinct_from:
 ---
 
 **ESTABLISHED** (lane proof, elementary, not reviewed). No novelty claimed: this is the
-standard double-commutator computation behind the fact that groups with a locally
-moving action satisfy mixed identities (they are not MIF).
+standard double-commutator computation. (Corrected on 16 December 2026: an earlier version said
+here that groups with a locally moving action satisfy mixed identities. The relation below has
+constants that are chosen for the given `t`; it is not one identity for all elements.)
 
 ## Statement
 
@@ -90,10 +91,17 @@ of `F`. ∎
 
 ## Lesson for general BH
 
-A locally moving group satisfies a mixed identity with every element of its ambient homeomorphism
-group, namely `[[x,a],b] = [a^{-1},b]` with `a, b` supported where `x` displaces. So a
+Every element `t ≠ 1` of the ambient homeomorphism group satisfies an equation with constants from
+the locally moving group, namely `[[t,a],b] = [a^{-1},b]`. The constants `a, b` are chosen for this
+`t`: they are supported in an open set that `t` moves off itself. So a
 Thompson-like host cannot be enlarged to a free product inside its own space. Closure of `B_A`
 under free products (BFFHZ) has to go through abstract envelopes (`SV` of the free product), not
-through adding generic dynamical elements. The same identity is why these groups are never MIF.
-Any closure step that asks for "independence" inside one fixed locally moving action is dead on
+through adding generic dynamical elements. Any closure step that asks for "independence" inside one fixed locally moving action is dead on
 arrival.
+
+Whether one equation holds for all elements at once, that is, a mixed identity, is a different
+question. The equation above is not one: for `t = 1` it says `[a^{-1},b] = 1`, which is false.
+Thompson's `V` has no nontrivial mixed identities (`homeomorphism-group-mixed-identities-depend-only-on-closure`,
+part 2). Thompson's `T` on the circle passes every mixed identity it has to all groups of
+orientation-preserving homeomorphisms that contain it in its standard action
+(`circle-overgroups-of-thompson-t-satisfy-all-its-mixed-identities`).
