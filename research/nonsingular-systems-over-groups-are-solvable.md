@@ -1,0 +1,38 @@
+---
+rg: 2
+id: nonsingular-systems-over-groups-are-solvable
+kind: claim
+title: Every system of equations over a group whose exponent rows are linearly independent over Q is solvable in an overgroup
+distinct_from:
+  kervaire-laudenbach-nonsingular-conjecture: that is the case of one equation in one unknown; this allows any set of unknowns and equations with linearly independent exponent rows (Howie's conjecture).
+  kervaire-laudenbach-holds-for-hyperlinear: that covers hyperlinear coefficient groups only; this is for every coefficient group.
+---
+
+**Statement.** Let `G` be a group, `F` the free group on a set `T`, and `(w_i)`, `i` in `I`, a
+family in `G * F`. Let `a_i` in `Z^(T)` be the vector of exponent sums of `w_i` in the letters of
+`T`. If the `a_i` are linearly independent over `Q`, then `G -> (G * F)/<<w_i : i in I>>` is
+injective.
+
+**Reduction to finite systems.** An element of `G` killed in the quotient is a product of finitely
+many conjugates of relators. Only finitely many equations and letters occur in that product, and
+the finite subsystem still has independent rows. So the finite case implies the general case.
+
+## Status (checked 2026-12-15)
+
+**Not established on this graph.** A proof is claimed in the preprint OpenAI, *Nonsingular systems
+of equations over arbitrary groups*, 5 October 2026
+(https://raw.githubusercontent.com/openai/math/main/preprints/Nonsingular-systems-of-equations-over-arbitrary-groups-October-5-2026/nonsingular-systems-over-arbitrary-groups.pdf).
+Its Theorem 1 is the finite case above, and its Remark 5.1 is the reduction above.
+- The statement was read here in search extracts of that paper. The proof was not read, so there is
+  no citation route.
+- Bartholdi, Ionin, Kuzminskiy and Mikhailov (arXiv:2612.22493, 14 December 2026) use the theorem
+  and report a Lean 4 verification of their own result that includes it. That check was not rerun.
+- The Lean statement released with the preprint is narrower: one unknown, one equation, exponent
+  sum 1 or -1. This is the reading of two outside groups quoted at
+  https://wcook04.github.io/plectis-atlas/families/256.html.
+
+## What it gives
+
+- `kervaire-laudenbach-nonsingular-conjecture`, as the case of one equation in one unknown.
+- `b1-zero-2-complexes-map-trivially-into-class-s`, and through it the Whitehead asphericity
+  conjecture.
