@@ -14,3 +14,5 @@
 | Products of trees (by pal-scout) | [groups-on-products-of-trees-are-monotileable](../../research/groups-on-products-of-trees-are-monotileable.md) |
 | Almost invariant tiles, only mentioned in the paper | [micro-supported-amenable-groups-folner-tiles](../../research/micro-supported-amenable-groups-folner-tiles.md) |
 | The question, what is known, failed attempts | [every-group-is-monotileable](../../research/every-group-is-monotileable.md) |
+
+**Not in the paper: torsion groups.** [torsion.md](torsion.md) says which known methods stop when every element has finite order, and why. A method that does not stop is on [torsion-limits-of-hyperbolic-groups-can-be-tiled](../../research/torsion-limits-of-hyperbolic-groups-can-be-tiled.md), with a [picture](torsion-tile.svg).
