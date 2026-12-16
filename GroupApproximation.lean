@@ -6202,6 +6202,10 @@ import GroupApproximation.PerfectOrGuessing.Guess
 import GroupApproximation.PerfectOrGuessing.Main
 import GroupApproximation.PerfectOrGuessing.Quality
 import GroupApproximation.PerfectOrGuessing.Separate
+import GroupApproximation.ThreeSteps.Answer
+import GroupApproximation.ThreeSteps.Semigroup
+import GroupApproximation.ThreeSteps.Statement
+import GroupApproximation.ThreeSteps.Words
 import GroupApproximation.Tiles.Answer
 import GroupApproximation.Tiles.PingPong
 import GroupApproximation.Tiles.Roots
