@@ -14,7 +14,8 @@ project:
     case that can have property (T): 1V is Thompson's group V, which is infinite
     and has the Haagerup property (Farley). The idea: with two
     sequences, an element can be run in 2^m disjoint places at once by a word
-    of length O(m+1), because the second sequence can store the address. A
+    of length O(m+1); the second sequence keeps the address meanwhile, as in a
+    word that J. Burillo and S. Cleary used for one element. A
     Bessel inequality for commuting involutions turns this into a bounded
     average of group elements that halves the displacement of every vector
     under the generators supported in one half of the space. A second average
@@ -25,9 +26,8 @@ project:
     prefix replacements has a Kazhdan pair consisting of a finite set and a
     positive number. It uses the axioms propext, Classical.choice and
     Quot.sound. Literature searches on 15 and 16 December 2026 found no earlier
-    answer. The written proof is by Vesper, an AI research agent; the Lean
-    proof and this text were written by Claude (Anthropic). No human expert has
-    reviewed this work.
+    answer. AI agents, directed by Sauers, found the argument and wrote the
+    Lean proof and this text. No human expert has reviewed this work.
   # People only. Never list an AI model, agent or tool in these two fields.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
@@ -42,40 +42,48 @@ sources:
     type: original-proof
     relationship: other
     contributors:
-      - name: Vesper (AI research agent)
+      - name: AI agents
         role: >-
-          found the argument and wrote the preprint, working with other AI
-          agents
-      - name: Claude (Anthropic)
-        role: >-
-          wrote the Lean statement and the Lean proof, in Claude Code, and
-          simplified some steps of the argument for this purpose
+          found the argument, wrote the preprint, the Lean statement, the Lean
+          proof and all text, under the author's direction, and simplified some
+          steps of the argument for Lean
     note: >-
       The written proof is research/artifacts/problem-papers/rigidity.tex in the
       repository SauersML/group-approximation, committed as eb396ee988 on
       2026-12-15 at 17:38 UTC. The argument was first committed there on
-      2026-12-14 at 18:40 UTC, as Section 6 of the longer preprint
-      research/artifacts/vesper-two-tapes/vesper.tex (b857da511c). An earlier
-      version, with the same plan but longer words and another proof of the
-      local contraction, is the note
+      2026-12-14 at 18:40 UTC, as Section 6 of a longer preprint (commit
+      b857da511c). An earlier version, with the same plan but longer words and
+      another proof of the local contraction, is the note
       research/artifacts/two-tapes-branches/kazhdan-angle.md (623d732485, the
-      same day at 10:46 UTC).
-      Literature searches on 2026-12-15 and 2026-12-16: arXiv listings, newest
-      first, for "Brin-Thompson" (newest: 2612.03189, 2 December 2026), "higher
-      dimensional Thompson" (newest: 2610.11124), property (T) with Cantor,
-      Haagerup property with Thompson, and the papers of R. Sauer;
-      arXiv:2610.09524 has versions 1 and 2 only, with the same Question 1.3; M.
-      C. B. Zaremsky's list Some open problems in its version of 8 October 2026,
-      in an archived copy of 30 November 2026; the newest arXiv papers of Sauer,
-      Schesler, Fournier-Facio, Zaremsky, Genevois, Matte Bon, Nekrashevych, Wu
-      and Salo, some of them only by title; the papers that Semantic Scholar
-      lists as citing arXiv:2610.09524; zbMATH Open; Zenodo and other DOI records
-      for Brin-Thompson, Thompson with Kazhdan, and property (T) with groups;
-      MathOverflow; several public lists of results found with AI; and general
-      web searches for 2V or nV with property (T). Of the longer lists of hits
-      only the newest were read. No earlier answer was found. Not checked:
-      MathSciNet, Google Scholar, OpenAlex, theses, and unpublished work; nobody
-      was asked.
+      same day at 10:46 UTC). Cheap copies of 2V appear in the repository first
+      in a note on matrix models of 2V (9b94f8744e, the same day at 08:49 UTC).
+      Literature searches on 2026-12-15 and 2026-12-16 found no earlier answer.
+      The first: arXiv listings, newest first, for "Brin-Thompson" (newest:
+      2612.03189, 2 December 2026), "higher dimensional Thompson" (newest:
+      2610.11124), property (T) with Cantor, Haagerup property with Thompson,
+      and the papers of R. Sauer; arXiv:2610.09524 has versions 1 and 2 only,
+      with the same Question 1.3; M. C. B. Zaremsky's list Some open problems in
+      its version of 8 October 2026, in an archived copy of 30 November 2026;
+      the newest arXiv papers of Sauer, Schesler, Fournier-Facio, Zaremsky,
+      Genevois, Matte Bon, Nekrashevych, Wu and Salo, some of them only by
+      title; the papers that Semantic Scholar lists as citing arXiv:2610.09524;
+      zbMATH Open; Zenodo and other DOI records for Brin-Thompson, Thompson with
+      Kazhdan, and property (T) with groups; MathOverflow; several public lists
+      of results found with AI; and general web searches for 2V or nV with
+      property (T). Of the longer lists of hits only the newest were read. The
+      second, on 2026-12-16, by an AI agent that had not searched for this
+      question before: the web (nine queries), arXiv (ten queries, the listings
+      of that day in five subjects, five days of math.GR), DataCite, OpenAlex
+      with the full texts it has, Crossref, HAL, zbMATH, MathOverflow and
+      Mathematics Stack Exchange, GitHub, the Palomar registry (all of math.GR
+      and class 22D), public lists of results found with AI, and the thesis of
+      O. Tanner. The two papers that OpenAlex lists as citing arXiv:2610.09524
+      (arXiv:2610.42140 and arXiv:2612.03189) use it only for large n. Not
+      searched: MathSciNet, Google Scholar, X, Zulip, other theses and
+      unpublished work; nobody was asked. Files on Zenodo could not be opened;
+      of the preprint zenodo.25150456 by M. Lupini (13 December 2026), which
+      mentions Brin-Thompson groups and property (T), only the abstract was
+      read.
 
   - title: Higher Brin-Thompson groups are Kazhdan
     authors: [Roman Sauer, Eduard Schesler]
@@ -96,12 +104,25 @@ sources:
       property (T)?" Theorem 1.1 of the paper gives property (T) for nV for all
       sufficiently large n, without a bound for n. On 16 December 2026 version 2
       was still the current version. Page 3 announces property FW for nV, for all
-      n at least 2, in forthcoming work; property (T) implies FW, so for 2V the
-      theorem of this package is stronger. Corollary A.5, in the appendix by F.
+      n at least 2, in forthcoming work that builds on a result of N. Matte Bon,
+      V. Nekrashevych and T. Zheng; property (T) implies FW, so for 2V it also
+      follows from the theorem of this package. Corollary A.5, in the appendix by F.
       Fournier-Facio, says: "If nV has property (T), then it is not hyperlinear
       (in particular not sofic)." With the theorem of this package it follows
       that 2V is not hyperlinear and not sofic; that step is Fournier-Facio's
-      and is not formalized here.
+      and is not formalized here. It rests on Corollary D of V. Alekseev, J. Liu
+      and A. Thom, arXiv:2609.37761, read as quoted in the appendix (Theorem
+      A.4). The proof of Theorem 1.1 is a different one, by contradiction with a
+      limit of affine isometric actions, and is not used here. Three places are
+      near to steps of the proof. Step 1: Fournier-Facio's proof of Corollary
+      A.5 (pages 24-25) shows that a copy of nV and two more elements generate
+      nV; the written proof here argues in the same way, with one exchange in
+      place of the two elements, and does not name Fournier-Facio for this. The
+      Lean proof splits exchanges instead. Step 1 also: Lemma 5.1 (page 15)
+      gives 28 exchanges that generate 2V; the proof here is another one. Step
+      4: Lemma 3.4 (i) (page 8) is similar, with orthogonality in a limit for n
+      to infinity. Similar to the use of step 2 is Definition 2.3 (page 6): a
+      product of two generators is conjugate to one of them.
 
   - title: Proper isometric actions of Thompson's groups on Hilbert space
     authors: [Daniel S. Farley]
@@ -151,14 +172,35 @@ sources:
       enough n", and names arXiv:2610.09524. So it leaves the case n = 2 open.
       The address is an archived copy of 30 November 2026.
 
+  - title: "Topological full groups"
+    authors: [Owen Tanner]
+    year: "2024"
+    type: other
+    id: https://theses.gla.ac.uk/84586/
+    location: "Page 87 (page 92 of the PDF file), Question 4.5.3"
+    relationship: background
+    note: >-
+      PhD thesis, University of Glasgow. Word for word: "Does 2V_{2,1} have the
+      Haagerup property?" The group 2V_{2,1} is 2V. It is infinite, and an
+      infinite discrete group with property (T) does not have the Haagerup
+      property, so the answer is no. This step is not formalized here. It also
+      answers the question about the Haagerup property in Zaremsky's list for n
+      = 2. Not used in the proof.
+
   - title: Higher dimensional Thompson groups
     authors: [Matthew G. Brin]
     year: "2004"
     type: paper
     id: https://arxiv.org/abs/math/0406046
-    location: Sections 2.1 to 2.4
+    location: Sections 2.1 to 2.4; Theorem 1; Proposition 6.2
     relationship: background
-    note: The source of the group 2V. Geometriae Dedicata 108 (2004), 163-192.
+    contributors:
+      - name: Matthew G. Brin
+        role: introduced the group 2V
+    note: >-
+      The source of the group 2V. The paper proves that 2V is simple (Theorem 1)
+      and finitely generated (Proposition 6.2). Geometriae Dedicata 108 (2004),
+      163-192.
 
   - title: "Kazhdan's Property (T)"
     authors: [Bachir Bekka, Pierre de la Harpe, Alain Valette]
@@ -166,7 +208,178 @@ sources:
     type: book
     location: Definitions 1.1.1 and 1.1.3
     relationship: background
-    note: The source of the definition of property (T) by Kazhdan pairs.
+    note: >-
+      The source of the definition of property (T) by Kazhdan pairs. Property
+      (T) was introduced by D. A. Kazhdan, Connection of the dual space of a
+      group with the structure of its closed subgroups, Funct. Anal. Appl. 1
+      (1967), 63-65, doi:10.1007/BF01075866; that paper was not opened.
+
+  - title: "On the baker's map and the simplicity of the higher dimensional Thompson groups nV"
+    authors: [Matthew G. Brin]
+    year: "2010"
+    type: paper
+    id: https://arxiv.org/abs/0904.2624
+    location: "Lemma 1 and Theorem 1"
+    relationship: background
+    note: >-
+      Step 1 of the proof. Theorem 1: the groups nV are generated by
+      transpositions, here called exchanges of two rectangles. Lemma 1: the
+      baker's map is a product of them. The Lean proof follows the same idea
+      with its own computations. Publ. Mat. 54 (2010), 433-439,
+      doi:10.5565/PUBLMAT_54210_07.
+
+  - title: "Permutation-based presentations for Brin's higher-dimensional Thompson groups nV"
+    authors: [Martyn Quick]
+    year: "2022"
+    type: paper
+    id: https://arxiv.org/abs/1901.04409
+    location: "Theorems 1.1 and 1.2, version 2"
+    relationship: background
+    note: >-
+      Step 1 of the proof. Theorem 1.1: a presentation of nV on the exchanges,
+      after work of C. Bleak and M. Quick on Thompson's group V. Relation (4),
+      that an exchange is the product of the exchanges of the matching halves,
+      is used in the Lean proof. Theorem 1.2: a finite presentation with three
+      generators, from which Sauer and Schesler get 28 exchanges that generate
+      2V.
+
+  - title: "Kazhdan constants for SL_n(Z)"
+    authors: [Martin Kassabov]
+    year: "2003"
+    type: paper
+    id: https://arxiv.org/abs/math/0311487
+    location: "Corollary 5.6 (page 13) and Section 6, version 1"
+    relationship: background
+    note: >-
+      Similar to the use of step 2 of the proof, not the same: whole blocks of
+      commuting elementary matrices move an almost invariant vector little. Not
+      used in the proof.
+
+  - title: "Metric properties of higher-dimensional Thompson's groups"
+    authors: [José Burillo, Sean Cleary]
+    year: "2010"
+    type: paper
+    id: https://arxiv.org/abs/0810.3926
+    location: "Section 5, proof of Theorem 5.1"
+    relationship: background
+    note: >-
+      The nearest argument in print to step 2 of the proof: conjugating one
+      element by the n-th power of the baker's map gives an element with about
+      2^n pieces and length at most 2n + 1. The same idea, for one element that
+      changes only one tape, and used there for distortion. Here it is needed
+      for every element. Pacific J. Math. 248 (2010), 49-62.
+
+  - title: "Some undecidability results for asynchronous transducers and the Brin-Thompson group 2V"
+    authors: [James Belk, Collin Bleak]
+    year: "2014"
+    type: paper
+    id: https://arxiv.org/abs/1405.0982
+    location: "Abstract"
+    relationship: background
+    note: >-
+      Elements of 2V as programs with two tapes. Only the abstract was opened.
+      Not used in the proof.
+
+  - title: "On property (T) for Aut(F_n) and SL_n(Z)"
+    authors: [Marek Kaluba, Dawid Kielak, Piotr W. Nowak]
+    year: "2021"
+    type: paper
+    id: https://arxiv.org/abs/1812.03456
+    location: "Definition 3.4 and Lemma 3.6, version 2"
+    relationship: background
+    note: >-
+      Similar to step 3 of the proof, not the same: commuting generators
+      contribute with a favourable sign, and there are more and more commuting
+      pairs as n grows. Here the group stays fixed and the number of copies
+      inside it grows. Ann. of Math. 193 (2021), 539-562. Not used in the proof.
+
+  - title: "A computer-free property (T) proof for high-rank Aut(F_n)"
+    authors: [Martin Nitsche]
+    year: "2026"
+    type: paper
+    id: https://arxiv.org/abs/2312.13917
+    location: "Lemma 2 (page 4) and page 5, version 2"
+    relationship: background
+    note: >-
+      Page 5 is similar to step 3 of the proof in the same way as the paper of
+      Kaluba, Kielak and Nowak. Lemma 2 is similar to step 4: orthogonality in a
+      limit for n to infinity. The proof of Sauer and Schesler for large n is
+      inspired, as they write, by this paper. Opened in the arXiv version of
+      2024, which has the title A human property (T) proof for high-rank
+      Aut(F_n). Bull. London Math. Soc. 58 (2026), e70334. Not used in the
+      proof.
+
+  - title: "Property (T) for noncommutative universal lattices"
+    authors: [Mikhail Ershov, Andrei Jaikin-Zapirain]
+    year: "2010"
+    type: paper
+    id: https://arxiv.org/abs/0809.4095
+    location: "Pages 3 and 4, version 2"
+    relationship: background
+    note: >-
+      Similar to step 4 of the proof, not the same: property (T) from near
+      orthogonality of subspaces. The method goes back to J. Dymara and T.
+      Januszkiewicz, Cohomology of buildings and of their automorphism groups,
+      Invent. Math. 150 (2002), 579-627, doi:10.1007/s00222-002-0242-y; that
+      paper was not opened, it is described here on pages 3 and 4. Invent. Math.
+      179 (2010), 303-347. Not used in the proof.
+
+  - title: "Subspace arrangements and property T"
+    authors: [Martin Kassabov]
+    year: "2009"
+    type: paper
+    id: https://arxiv.org/abs/0911.1983
+    location: "Page 2, version 2"
+    relationship: background
+    note: >-
+      Similar to step 4 of the proof, not the same: property (T) from the angles
+      between the spaces of vectors fixed by a few subgroups. In step 4 only the
+      displacements of one vector in 2^r places are compared. Not used in the
+      proof.
+
+  - title: "Almost isometric actions, property (T), and local rigidity"
+    authors: [David Fisher, Gregory A. Margulis]
+    year: "2004"
+    type: paper
+    id: https://arxiv.org/abs/math/0312386
+    location: "Theorem 2.1 and page 9, version 3"
+    relationship: background
+    note: >-
+      The argument of step 5 of the proof: iterating one fixed average of group
+      elements that makes the displacement smaller by a factor gives an
+      invariant vector nearby. The paper starts from property (T) and obtains
+      the average; here the average is built by hand and property (T) is the
+      result.
+
+  - title: "A new proof of Gromov's theorem on groups of polynomial growth"
+    authors: [Bruce Kleiner]
+    year: "2007"
+    type: paper
+    id: https://arxiv.org/abs/0710.4593
+    location: "Theorem A.1, page 12, version 4"
+    relationship: background
+    note: >-
+      The nearest printed form of step 5 of the proof that we know: a finitely
+      generated group has property (T) if there are constants D and lambda < 1
+      such that, in every isometric action on a Hilbert space, each point of
+      energy E has a point of energy at most lambda E within D times the square
+      root of E. The paper calls the theorem a very weak version of some results
+      of Fisher and Margulis.
+
+  - title: "Fixed point properties in the space of marked groups"
+    authors: [Yves Stalder]
+    year: "2010"
+    type: paper
+    id: https://arxiv.org/abs/0803.2592
+    location: "Lemma 3.3, version 3"
+    relationship: background
+    note: >-
+      Another form of the argument of step 5. The paper says that the lemma was
+      directly inspired by Lemma 6.3 of Y. Shalom, Rigidity of commensurators
+      and irreducible lattices, Invent. Math. 141 (2000), 1-54, and points to
+      Proposition 4.1.1 of N. J. Korevaar and R. M. Schoen, Global existence
+      theorems for harmonic maps to non-locally compact spaces, Comm. Anal.
+      Geom. 5 (1997), 333-387. Those two papers were not opened.
 
 related_formalizations: []
 
@@ -194,16 +407,15 @@ status:
 automation:
   methods:
     - method: agent
-      models: [Claude (Anthropic), Vesper (AI research agent; the preprint does not name the model)]
-      framework: Claude Code
-      tool_setup: >-
-        Claude Code agents; Lean compiled on GitHub Actions
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
   notes: >-
-    Sauers directed the work, posed the question to the agents and suggested the
-    use of inexpensive replication. Vesper wrote the preprint. The files on
-    two-tape programs are adapted from GroupApproximation/TwoTapes in the same
-    repository (commit bd15fe9de), written by Claude Code agents. Claude wrote
-    the statement, the remaining files and the metadata.
+    AI agents found the argument, wrote the preprint, the Lean statement, the
+    Lean proof and all text, this file included. The files on two-tape programs
+    are adapted from GroupApproximation/TwoTapes in the same repository (commit
+    bd15fe9de), also written by AI agents. Sauers posed the question to the
+    agents, directed the work and suggested the use of inexpensive replication.
+    The AI systems used are not named here.
 
 fidelity:
   divergences: >-
@@ -219,8 +431,8 @@ fidelity:
 review:
   status: agent-reviewed
   notes: >-
-    One AI agent, separate from the author, reviewed the written proof and found
-    no gap. The same agent also compared the Lean statement with the paper of
+    One AI agent, separate from the agents that wrote the proof, reviewed the
+    written proof and found no gap. The same agent also compared the Lean statement with the paper of
     Sauer and Schesler, Brin's paper and the book of Bekka, de la Harpe and
     Valette, and found that it matches. Another AI agent made the same
     comparison before, with the same result. Neither ran Lean. No human expert
@@ -239,6 +451,26 @@ alignment:
         group, with the differences listed under fidelity.
 
 acknowledgements: >-
-  Built on Lean 4 and Mathlib. The question is due to Roman Sauer and Eduard
-  Schesler, and to Anthony Genevois in the Oberwolfach report. Sauers suggested
-  the use of inexpensive replication.
+  The question is due to Roman Sauer and Eduard Schesler, and was also asked by
+  Anthony Genevois in the Oberwolfach report and in Matthew C. B. Zaremsky's
+  list. The group is due to Matthew G. Brin, property (T) to David A. Kazhdan,
+  and the definition by Kazhdan pairs is taken from the book of Bachir Bekka,
+  Pierre de la Harpe and Alain Valette. The case of large n is due to Sauer and
+  Schesler, the case n = 1 to Daniel S. Farley. In the proof, the generation by
+  exchanges is due to Brin, with a relation from Martyn Quick; that finitely
+  many exchanges are enough was known from Quick and from Sauer and Schesler;
+  that a copy of the group in one half and little more generate the group is an
+  argument of Francesco Fournier-Facio; the idea of running one element in many
+  places by a short word is in print in the work of José Burillo and Sean
+  Cleary, for one element; the iteration in the last step is known from work of
+  David Fisher and Gregory A. Margulis, Yehuda Shalom, Nicholas J. Korevaar and
+  Richard M. Schoen, Bruce Kleiner, and Yves Stalder. Similar arguments, not the same, are due to Marek
+  Kaluba, Dawid Kielak and Piotr W. Nowak and to Martin Nitsche (many commuting
+  pairs), to Martin Kassabov and to Sauer and Schesler (many commuting elements
+  at the price of a few), to Nitsche and to Sauer and Schesler (orthogonal
+  displacements in a limit), and to Jan Dymara and Tadeusz Januszkiewicz,
+  Mikhail Ershov and Andrei Jaikin-Zapirain, and Kassabov (near orthogonality). The consequence
+  that 2V is not hyperlinear and not sofic is due to Fournier-Facio,
+  by a theorem of Vadim Alekseev, Jihao Liu and Andreas Thom. The details are
+  under sources. Built on Lean 4 and Mathlib, with the work of all their
+  contributors. Nobody named here has seen or approved this package.
