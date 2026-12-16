@@ -28,7 +28,7 @@ In the words of `yes-no-games-tame-graphs-are-minor-closed`: the complete graph 
 
 ## What is left
 
-- If the graph of the nonzero couplings has none of the gem, the domino and `K_4` with one subdivided edge as a minor, the statement is true (`yes-no-games-tame-without-gem-domino-split-k4`). So a five-question game that is still open contains the gem or `K_4` with one subdivided edge.
+- If the graph of the nonzero couplings does not contain `K_4` with one subdivided edge (5 vertices, 7 edges), the statement is true (`yes-no-games-without-3-sun-split-k4-are-tame`). So only games whose graph contains this one are still open.
 - If the couplings come from a tree, the statement is true (`tree-coupled-yes-no-games-do-not-need-infinity`). If all `b_i` are 0, it is true (Tsirelson).
 
 ## Attempts

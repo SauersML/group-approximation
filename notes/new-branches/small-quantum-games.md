@@ -12,9 +12,9 @@ For a long time nobody knew. In 2020 Ji, Natarajan, Vidick, Wright and Yuen show
 
 So a new question can be asked, one with a number as its answer: **how small can such a game be?** Since this month we know that four questions are never enough and that eight are enough (Gao, Yu and Zhi). So infinity begins to matter at 5, 6, 7 or 8 questions, and nobody knows for certain at which.
 
-It also matters *which* questions the referee combines. Draw a dot for every question and a line between two dots if they are asked together. For some drawings no payment rule whatsoever makes infinite entanglement useful. We call these drawings **tame**. If you remove a line from a tame drawing, or shrink a line to a point, it stays tame. A famous theorem of Robertson and Seymour then says that a *finite list* of forbidden drawings decides everything. We do not know a single drawing on that list for certain. But each of them must contain one of the three small drawings in the lower row.
+It also matters *which* questions the referee combines. Draw a dot for every question and a line between two dots if they are asked together. For some drawings no payment rule whatsoever makes infinite entanglement useful. We call these drawings **tame**. If you remove a line from a tame drawing, or shrink a line to a point, it stays tame. A famous theorem of Robertson and Seymour then says that a *finite list* of forbidden drawings decides everything. We do not know a single drawing on that list for certain. But each of them must contain one of the two small drawings in the lower row.
 
-![Six small graphs: K4, the 5-cycle and the 5-cycle with a chord are tame; the gem, K4 with a subdivided edge and the domino are open](small-quantum-games-graphs.svg)
+![Six small graphs: K4, the 5-cycle, the gem and the domino are tame; the 3-sun and K4 with a subdivided edge are open](small-quantum-games-graphs.svg)
 
 *"Better" here means better by a margin, not just harder to reach.* There are games whose best value no finite strategy reaches, although finite strategies come as close as one likes. That is a different phenomenon, and it is conjectured for a famous game with three questions for each player, the inequality I3322 (Pál and Vértesi, arXiv:1006.3032).
 
@@ -41,12 +41,13 @@ By Russell's theorem the existence of a single group that no matrices can imitat
 | Tame graphs are closed under minors, and tameness is decided block by block. If two questions meet all pairs, there is a closed formula for the value, and 2×2 matrices reach it | `yes-no-games-tame-graphs-are-minor-closed` |
 | Every cycle is tame. The value is the larger of two numbers: the best value with fixed answers, and the best value of the game without biases. No mixture of biases and entanglement does better | `yes-no-games-on-cycles-do-not-need-infinity` |
 | **Every graph without a `K_4`, gem or domino minor is tame.** The gem is a 5-cycle with two chords from one vertex, the domino a 6-cycle with a long chord. One lemma is checked by an exact computation | `yes-no-games-without-k4-gem-domino-minor-are-tame` |
-| With the theorem on four questions this gives: a game can need infinity only if its graph has the gem, the domino or `K_4` with one subdivided edge as a minor | `yes-no-games-tame-without-gem-domino-split-k4` |
+| **The gem and the domino are tame too.** A game can need infinity only if its graph has the 3-sun (a triangle with a triangle on each side) or `K_4` with one subdivided edge as a minor. All fans and ladders are tame. (For graphs that contain `K_4` this uses the theorem on four questions.) | `yes-no-games-without-3-sun-split-k4-are-tame` |
+| For three symmetries `A, B, C` matrices can copy the full joint laws of `(A,B)` and `(A,C)` together with the number `τ(BC)`. This is the tool for the line above | `two-pair-laws-of-symmetries-have-matrix-models` |
 | If the couplings come from a tree, for instance if all pairs count alike, then `v_fin = v_inf` for any number of questions | `tree-coupled-yes-no-games-do-not-need-infinity` |
 
 All but the first are our own proofs, each read by one AI referee and by no outside expert. They explain several known facts at once: Russell's theorem on three questions is the graph `K_3`, and the five-question example of Dykema, Paulsen and Prakash, where no finite strategy is best, is a game in which all pairs count alike. There finite strategies still come as close as one likes.
 
-**The tool: a conserved current.** For a best strategy the operators `K_ij = r_ij (X_iX_j - X_jX_i)` add up to zero at every vertex, like electrical currents (this relation is known, from Dykema, Paulsen and Prakash and from Russell), and `K_ij` anticommutes with `X_i` and `X_j`. Where one current flows through a whole path, the biases along the path earn nothing, and the game becomes one about vectors. Where it vanishes, neighbours commute. What remains open are graphs in which several independent currents can flow.
+**The tool: a conserved current.** For a best strategy the operators `K_ij = r_ij (X_iX_j - X_jX_i)` add up to zero at every vertex, like electrical currents (this relation is known, from Dykema, Paulsen and Prakash and from Russell), and `K_ij` anticommutes with `X_i` and `X_j`. Where one current flows through a whole path, the biases along the path earn nothing, and the game becomes one about vectors. Where it vanishes, neighbours commute. Several independent currents can be handled when the graph can be cut into triangles of which each shares at most two sides with others: then the triangles are copied into matrices one by one and glued.
 
 Without biases nothing happens: if all `b_i = 0`, then `v_fin = v_inf` (Tsirelson). Infinity needs both biases and couplings.
 
@@ -85,7 +86,7 @@ Fourteen equations in four unitary matrices `a, c, k, u`: in every finite size t
 ## Open problems
 
 1. **Can five yes/no questions separate?** (`five-yes-no-questions-do-not-need-infinity`) If not, what about six and seven? Gao, Yu and Zhi mention a proposed argument for six that they had not yet verified.
-2. **Is the gem tame? Is the domino? Is `K_4` with one subdivided edge?** These are the smallest open graphs. In all three several independent currents can flow.
+2. **Is the 3-sun tame? Is `K_4` with one subdivided edge?** These are the smallest open graphs. (The first version of this list had the gem and the domino; both are tame, `yes-no-games-without-3-sun-split-k4-are-tame`.)
 3. **Can the three pair laws of three symmetries always be copied by matrices?** (`pair-laws-of-three-symmetries-have-matrix-models`) This is Horn's problem for products. If yes, every graph without a `K_4` minor is tame.
 4. **A game with at most 1000 questions and a gap of at least 1/1000** (`yes-no-game-with-few-questions-and-visible-gap`). Today we have 2035 questions and `10^-900`. How does `δ(n)` grow?
 5. **One graph on the forbidden list.** Any single minimal graph that is not tame, with a proof.
@@ -103,6 +104,6 @@ The bounds 5 and 8 are due to Gao, Yu and Zhi (arXiv:2612.09484). The equivalenc
 
 ## Attempts
 
-- The gem, the domino and other graphs of treewidth two: see the sections Attempts of `yes-no-games-without-k4-gem-domino-minor-are-tame` and `yes-no-games-tame-graphs-are-minor-closed`.
+- Graphs of treewidth two: see the sections Attempts of `yes-no-games-without-k4-gem-domino-minor-are-tame` and `yes-no-games-tame-graphs-are-minor-closed`. The gem and the domino, where the first attempts failed, are now settled. What is left is a triangle with something glued to all three sides.
 - Five questions by the growth of an algebra, with random coefficients: the computed numbers grow exponentially, so the method that works for four questions does not seem to carry over. See the section Attempts of `five-yes-no-questions-do-not-need-infinity`.
 - An explicit gap from the group in `lamp-rooms-group-has-no-matrix-imitation`: we used its proof, but for Brin's group `2V`, where a short list of equations was at hand. See `explicit-gap-for-linear-systems-from-2v`. For the lamp group itself we have not counted anything.

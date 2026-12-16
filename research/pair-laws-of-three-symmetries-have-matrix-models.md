@@ -25,4 +25,4 @@ These numbers determine the joint law of each pair, because in the infinite dihe
 - A positive answer implies that no yes/no game on a graph without a `K_4` minor needs infinite entanglement (sketch): such a graph lies in one that is built from triangles by glueing along edges; the best value depends only on the laws of the pairs on edges; and two pairs of symmetries with the same joint law in an ultrapower of the hyperfinite II_1 factor are conjugate, because they generate algebras of type I.
 - A negative answer gives a tracial algebra without matrix models that is detected by pairs alone.
 
-For the first moments only (`k = 1`) the answer is yes: T. B. Russell, arXiv:1910.01696, Theorem 4.8.
+For the first moments only (`k = 1`) the answer is yes: T. B. Russell, arXiv:1910.01696, Theorem 4.8. For all moments of two of the three pairs and the first moment of the third the answer is also yes: `two-pair-laws-of-symmetries-have-matrix-models`.

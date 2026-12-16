@@ -18,4 +18,4 @@ So every graph on the finite list of forbidden minors for tameness has one of th
 
 **What is used.** The theorem of M. Gao, T. Yu and L. Zhi (arXiv:2612.09484) that four questions never need infinity, and `yes-no-games-without-k4-gem-domino-minor-are-tame`.
 
-**First open cases.** Whether the gem, the domino and `K_4'` are tame.
+**Improved since.** The gem and the domino are tame, and the 3-sun, which contains the gem, takes their place: `yes-no-games-without-3-sun-split-k4-are-tame`. The open cases are now the 3-sun and `K_4'`.

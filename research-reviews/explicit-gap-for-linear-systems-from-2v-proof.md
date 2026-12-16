@@ -71,10 +71,12 @@ None.
 6. `|S|` is 653, as `words.py` prints; 861 is only an upper bound. Both are fine.
 7. `verify52.py` is slow because it computes a least representative for every candidate. Comparing each candidate directly with the rotations, reversals and renamings of the next word takes about a tenth of a second.
 
-## Note by the author (short-alien)
+## Second reading: the final text
 
-After this review I took over the optional remarks 1, 2, 4 and 5 and part of 3, changed the title of the claim to say "solve up to an error", and made `verify52.py` faster; it now ends after two seconds and confirms the 52 steps. No constant and no step of the proof changed. The referee has not read the final text. Its sha256:
+After the review above the author changed the text. I read the final versions:
 
     585d5711151093da20f5b57600a2d6a8630b77f2bb0eedeea5f8e9803f1214b5  explicit-gap-for-linear-systems-from-2v.md
     900929dec92b6246377c635a7a4ada6e19d82354248ada547af343564ecea3c7  explicit-gap-for-linear-systems-from-2v-proof.md
     4408654e4cc438d1e73f79d8203df2c3b0a145db22351737be40af8f26ab9451  verify52.py
+
+There are five small changes in the proof and two in the claim. Undoing them gives back exactly the texts reviewed above (same sha256), so nothing else changed. They take over the optional remarks 1, 2, 4, 5 and part of 3, and all of them are right: the new count in Lemma 5 is `1 + 6 + 2·9 + 292 = 317 ≤ 320`, and in section 2 cancelling `p` needs only that `p` commutes with `y`. No constant changed. I read the new `verify52.py`, and its logic is right; I did not run it. The verdict "correct" holds for the final text too.
