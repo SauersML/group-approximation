@@ -148,6 +148,6 @@ So it never sees more than 1/4, and the total area is 3/4. The two segments make
 
 *Pinwheel.* Put s = s'/2, t = t'/2 with s', t' in [0,2]. In units of 1/4 the window sees 1 - s't' if s', t' <= 1; 1 - s'(2-t') if s' <= 1 <= t'; 1 - t'(2-s') if t' <= 1 <= s'; and 1 - (2-s')(2-t') if s', t' >= 1. So it never sees more than 1/4, and the total area is 1.
 
-The smaller squares with side 1/2 - δ have disjoint projections to both axes, so every line meets at most one of them. Their total area 4(1/2-δ)² tends to 1, and a window sees at most 1/4 of area as before. This is the example without connectedness.
+The smaller squares with side 1/2 - δ have disjoint projections to both axes, so every line meets at most one of them. The four formulas stay true in units of (1/2-δ)², if we now put s' = min(1, s/(1/2-δ)) for s <= 1/2 and s' = 1 + min(1, (s-1/2)/(1/2-δ)) for s >= 1/2, and t' in the same way; for the window loses of one square exactly what it gains of the square that begins at distance 1 from it. So a window sees at most the area of one square, a quarter of the total. This is the example without connectedness.
 
 For the example with connectedness only, join the original squares by the segments from (1/2,1) to (1/2,3/2), from (1,3/2) to (3/2,3/2) and from (3/2,1) to (3/2,1/2). The set is connected and exactly a quarter is seen. The rows with 1 < y < 3/2 meet it in two pieces, the first segment and the third square.

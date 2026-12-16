@@ -34,6 +34,6 @@ Some bound on the area is needed, because of the whole big square only a quarter
 ## Open
 
 - Large shapes. Is ω(E) >= min(1, |E|/3) for all E as in the theorem? This would say: a window sees a third of E, or can be filled completely. The reader of the proof found two parts of the answer, both yes: if ω(E) < 1, then |E| <= 3, and in the case of Section 3 of the proof even |E| <= 3ω(E). The arguments are in the review file, and nobody else has checked them. What remains is 1/2 <= ω(E) < 1 in the cases of Sections 1 and 2.
-- A window of side 1 in a square of side m. How large can |E|/ω(E) be for a shape with both conditions of which no window sees 1/2 or more? For m = 2 the answer is 3; without connectedness one gets as close to 4 = m² as one likes.
+- A window of side 1 in a square of side m. How large can |E|/ω(E) be for a shape with both conditions of which no window sees 1/2 or more? For m = 2 the answer is 3; without connectedness it is 4 = m². For general m see hiding-from-a-unit-window: between 2m-1 and about 2m+1 for small shapes, and m² with only one of the two conditions.
 
 Related work. The four-quadrant lemma used at the start of the proof is well known for polyominoes in discrete tomography; a form of it is Lemma 1 in https://arxiv.org/abs/2012.08332 (seen as an excerpt). We found no earlier version of the theorem. Searched on 2026-12-16: the open web, for orthogonally convex sets and hv-convex polyominoes together with square windows, translates of a square, density and discrepancy; results were read as excerpts only.
