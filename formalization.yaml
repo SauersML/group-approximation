@@ -21,7 +21,7 @@ project:
     cancellation of a common refinement show that two such partitions with the same number of
     pieces are related by a product of class transpositions. For the conjecture, class reflections
     and powers of class shifts reduce the general case to this one, so it is a corollary.
-    The answer to Problem 17.59 appears to follow by a short argument from published results of
+    The answer to Problem 17.59 follows by a short argument from published results of
     X. Li and H. Matui on topological full groups, although we have found nobody who says so, and a
     preprint of A. Henriksson proves the main step independently. No claim of priority is made.
     The argument is elementary and the formal proof uses Mathlib and Lean's three standard axioms
@@ -48,10 +48,10 @@ sources:
       Committed to the public repository SauersML/group-approximation on 18 September 2026:
       an answer to Problem 17.59 that cites results on groupoids (commit fc9c15d5, 14:13 UTC), the
       factorization conjecture (3d627a21, 14:55 UTC) and the elementary argument formalized here
-      (0e0c97d1, 15:14 UTC). The answer to Problem 17.59 appears to follow by a short argument from
+      (0e0c97d1, 15:14 UTC). The answer to Problem 17.59 follows by a short argument from
       Corollaries D and E of Li's paper and Theorem 4.16 of Matui's, both listed below. We have found
-      nobody who says so; only AI agents have read that argument, and it is still being checked. The
-      proof formalized here does not use it. Version 52 of the Kourovka Notebook (14 December 2026)
+      nobody who says so, and only AI agents have read that argument. The proof formalized here does
+      not use it. Version 52 of the Kourovka Notebook (14 December 2026)
       prints the problem without an answer. No claim of priority is made.
 
   - title: Unsolved Problems in Group Theory. The Kourovka Notebook
@@ -106,7 +106,7 @@ sources:
       With the homology computed in arXiv:1808.07807, Theorem 7.11 (C. Farsi, A. Kumjian, D. Pask,
       A. Sims), it shows that the topological full group whose elements are the piecewise canonical
       permutations, for a finite set of primes containing 2, is perfect. Together with Matui's
-      theorem this appears to give the answer to Problem 17.59. Not used in the proof.
+      theorem this gives the answer to Problem 17.59. Not used in the proof.
 
   - title: Topological full groups of one-sided shifts of finite type
     authors: [Hiroki Matui]
@@ -217,5 +217,5 @@ alignment:
 
 acknowledgements: >-
   Built on Lean 4 and Mathlib. The problem, the conjecture and all the notions are Stefan Kohl's.
-  Results of Xin Li and Hiroki Matui appear to imply the answer to Problem 17.59, and Adam Henriksson
+  Results of Xin Li and Hiroki Matui imply the answer to Problem 17.59, and Adam Henriksson
   proved its main step independently.

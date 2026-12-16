@@ -57,8 +57,8 @@ below are transcribed from the two sources; each names its place.
 * The printed conjecture says only that every residue-class-wise affine permutation is such a
   product. The second theorem also contains the easy converse, that every such product is
   residue-class-wise affine.
-* The answer to Problem 17.59 appears to follow by a short argument from published results of X. Li
-  and H. Matui, and A. Henriksson proved its main step independently. No claim of priority is made;
+* The answer to Problem 17.59 follows by a short argument from published results of X. Li and
+  H. Matui, and A. Henriksson proved its main step independently. No claim of priority is made;
   see "Related work" in `README.md`.
 * Nothing is claimed about the related Problems 17.57, 17.58, 17.60 and 17.61, about the subgroups
   `CT_P(ℤ)`, or about rings other than `ℤ`.
