@@ -10,4 +10,4 @@ One fresh agent, 2026-12-16. It saw the statement and the proof and was asked to
 
 **Test by script.** The model of step 3 with 3x3 matrices over the field with two elements, `M = 6`, `n = 1, ..., 5`: the relators with `b` fail only on one level, and the ratio of the errors is 1, 2, 2, 3, 4 for the best choice of the evaluation.
 
-**Weakest point.** Finite presentation of the matrix group is put together from four cited theorems. The bounds in 1 and 2 do not depend on residual finiteness.
+**Weakest point.** Finite presentation of the matrix group was put together from four cited theorems. After the review this was replaced by a reviewed page of this graph, `elementary-groups-over-polynomial-s-integers-are-fp`, pointed out by ga-boone-higman; the new sentence was not read by the referee. The bounds in 1 and 2 do not depend on residual finiteness.

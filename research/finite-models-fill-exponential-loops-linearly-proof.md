@@ -4,12 +4,12 @@ id: finite-models-fill-exponential-loops-linearly-proof
 kind: route
 title: Conjugate the almost commuting permutation by b step by step and repair it after each step
 target: finite-models-can-fill-exponential-loops-linearly
-requires: [kazhdan-almost-commutants-repair-linearly]
+requires: [kazhdan-almost-commutants-repair-linearly, elementary-groups-over-polynomial-s-integers-are-fp]
 ---
 
 Notation as in the claim. Words act from the left. `beta` is the ring automorphism of `R = Z[x,y]` with `beta(x) = y`, `beta(y) = x + y^2`; its inverse sends `y` to `x` and `x` to `y - x^2`.
 
-**0. The two groups are finitely presented and residually finite.** For the matrices, `N = EL_k(R)` is the quotient of the Steinberg group `St_k(R)` by `K_2(k,R)`. `St_k(R)` is finitely presented for `k >= 4`, since `R` is a finitely presented ring (Krstic and McCool, *Presenting GL_n(k<T>)*, J. Pure Appl. Algebra 141, 1999, Theorem 3, as quoted by Ershov and Jaikin-Zapirain, https://arxiv.org/abs/0809.4095, 6.1). `R` has Krull dimension 3, so its stable rank is at most 4 (Bass), and `K_2(k,R) -> K_2(R)` is injective for `k >= 6` (Suslin and Tulenbaev, *Stabilization theorem for the Milnor K_2-functor*, 1976). We take `k >= 7` to be on the safe side with the normalization of the stable rank. `K_2(R) = K_2(Z)` since `Z` is regular (Quillen), and this group has two elements (Milnor). So `N` is the quotient of a finitely presented group by a finite group, and it is finitely presented. The elements `e_ij(1), e_ij(x), e_ij(y)` generate it, because `e_ij(fg) = [e_il(f), e_lj(g)]` for different `i,j,l`. It is residually finite, because the finite quotient rings of `R` separate its points.
+**0. The two groups are finitely presented and residually finite.** For the matrices, `N = EL_k(R)` is finitely presented by `elementary-groups-over-polynomial-s-integers-are-fp`, which covers `k >= 6` for two variables. It follows from Theorem I of Rehmann and Soule, *Finitely presented groups of matrices*, Lecture Notes in Math. 551 (1976), as that page explains. The elements `e_ij(1), e_ij(x), e_ij(y)` generate it, because `e_ij(fg) = [e_il(f), e_lj(g)]` for different `i,j,l`. It is residually finite, because the finite quotient rings of `R` separate its points.
 
 A semidirect product of a finitely generated residually finite group `N` with a free group `F` of finite rank is residually finite. For an element outside `N` use finite quotients of `F`. For `1 != g in N` there is a characteristic subgroup `K` of finite index in `N` with `g` not in `K`; a subgroup `F_0` of finite index, normal in `F`, acts trivially on `N/K`; and `g` survives in the finite group `(N/K)` semidirect `(F/F_0)`.
 
