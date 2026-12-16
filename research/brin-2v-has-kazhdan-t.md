@@ -4,6 +4,8 @@ id: brin-2v-has-kazhdan-t
 kind: claim
 title: "Ordinary Brin 2V has Kazhdan property (T)"
 artifacts:
+  - papers/brin-2v-property-t/brin-2v-property-t.tex
+  - papers/brin-2v-property-t/brin-2v-property-t.pdf
   - research/artifacts/problem-papers/rigidity.tex
   - research/artifacts/problem-papers/rigidity.pdf
   - research/artifacts/two-tapes-branches/kazhdan-angle.md
@@ -11,8 +13,10 @@ artifacts:
 
 **Status (2026-12-16).** Proved in Lean 4, and by a written proof that several AI agents checked, one of them blind. No human expert has checked either.
 
+**The short paper** (9 pages, 16 December 2026) is `papers/brin-2v-property-t/brin-2v-property-t.pdf`: question, answer, picture and idea on page one, then the whole proof. Two AI agents went through all its proofs and found no gap.
+
 **The Lean proof** states that `2V` has a finite Kazhdan set with a positive constant, for all unitary representations on complex Hilbert spaces (`Brin2vKazhdan.hasPropertyT_brinTwoV`). It imports only Mathlib, assumes nothing from the literature, has no `sorry` outside the separate statement file, and uses the axioms `propext`, `Classical.choice` and `Quot.sound`.
-It is on branch `palomar/brin-2v-kazhdan`, commit [`754ea567e`](https://github.com/SauersML/group-approximation/tree/754ea567e5ed675a5344fc78f577714995179ccc) ([build](https://github.com/SauersML/group-approximation/actions/runs/49733511591)). The bound by the energy stated below is `exists_invariant_near_unitary` there. It does not use that `2V` is simple; see `brin-2v-generated-by-short-swaps`.
+It is on branch `palomar/brin-2v-kazhdan`, commit [`754ea567e`](https://github.com/SauersML/group-approximation/tree/754ea567e5ed675a5344fc78f577714995179ccc) ([build](https://github.com/SauersML/group-approximation/actions/runs/49733511591)). The bound by the energy stated below is `exists_invariant_near_unitary` there. The package was built again on 16 December at commit [`3bffdd466`](https://github.com/SauersML/group-approximation/tree/3bffdd4666e8ee35297cde9713742e737fd41505) ([build](https://github.com/SauersML/group-approximation/actions/runs/49864275249)). It does not use that `2V` is simple; see `brin-2v-generated-by-short-swaps`.
 
 **Earlier answers.** Searches on 15 and 16 December 2026 (arXiv, Zenodo, the web, papers citing the source) found none. zbMATH and MathSciNet were not searched.
 
