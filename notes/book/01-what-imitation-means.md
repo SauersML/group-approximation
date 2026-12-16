@@ -39,7 +39,7 @@ No other arrow is known. If "linear sofic" means over the complex numbers, twelv
 
 ## 1.3 Who can be imitated
 
-- **Groups with many finite quotients.** If every $g \ne 1$ stays different from $1$ in some finite quotient, then finite quotients imitate the group without any error. Such a group is called *residually finite*. Every finitely generated group of matrices over a field is one, by a theorem of Malcev **[published]**. So are free groups.
+- **Groups with many finite quotients.** If every $g \ne 1$ stays different from $1$ in some finite quotient, then finite quotients imitate the group without any error. Such a group is called *residually finite*. Every finitely generated group of matrices over a field is one, by a theorem of Malcev **[published]**. So are free groups, as we shall see in a moment.
 - **Groups with large pieces that have small edges** (*amenable* groups). Let the group act on itself by $p \mapsto gp$. Cut out a finite piece $P$ of the group such that each of the finitely many $g$ in question carries only few points of $P$ out of $P$. Repair these few points in any way. The result is a permutation of $P$ with a small error. So amenable groups are sofic. The whole numbers, the lattice $\mathbb Z^2$ and all solvable groups are of this kind.
 - **Groups built from these.**
 
@@ -47,7 +47,15 @@ No other arrow is known. If "linear sofic" means over the complex numbers, twelv
 
 The order in the last sentence matters. A group with an amenable, even commutative, normal subgroup and a sofic quotient need not be sofic: examples are the wreath products of [Kun and Thom](https://arxiv.org/abs/2608.06222) **[preprint]** ([page](../../research/kun-thom-nonsofic-wreath.md)).
 
-An exact picture may have to be large. The group of a knot (the loops in the space around it) is residually finite, by a theorem of Hempel, which rests on Thurston's work **[published]**. For the unknot, a round ring, it is $\mathbb Z$, and all its pictures are commutative. *For each $n$ there is a knotted ring whose group has only commutative pictures by shuffles of $n$ things. So in all these pictures it looks like the unknot. Among the twist knots (a loop, twisted several times, whose ends are hooked together) the simplest one of this kind has $e^{(1+o(1))n}$ crossings, so the logarithm of their number is about $n$* **[written here]** ([page](../../research/sheets-needed-to-see-a-twist-or-torus-knot.md)). That such knots exist was known ([Ishikawa, Morifuji and Suzuki](https://arxiv.org/abs/2310.10936), Proposition 2.11). We found no earlier growth law.
+**Close the walk.** Why are free groups residually finite? Take a word in which no letter stands next to its inverse, such as $ba^{-1}ba$. Let it have $n$ letters. Put $n + 1$ points in a row and read the word from right to left as a walk along the row: for each letter draw an arrow with its name, and for an inverse letter draw it backwards.
+
+![A walk, closed up so that each letter is a permutation](pictures/close-the-walk.svg)
+
+At each point at most one arrow $a$ leaves, and at most one arrives, because no letter stands next to its inverse. So as many points lack a leaving arrow $a$ as lack an arriving one. Join the first to the second by new arrows $a$, one to one, in any way. Do this for each letter. Now each letter is a permutation of the $n + 1$ points, and nothing else is asked of the letters of a free group. So this is a picture without errors. The old walk is still there, and it leads from the first point to the last. So the word does not become "do nothing". $\square$
+
+The right part of the drawing shows the same method at work for a theorem of M. Hall (1949) **[published]**: if a subgroup $H$ of a free group has finitely many generators and $w$ is not in $H$, then there is a finite picture with a point that all elements of $H$ fix and $w$ moves ([page with proof](../close-the-walk.md)).
+
+**How large must an exact picture be?** For a word with $n$ letters in a free group $n + 1$ points are enough. Another example is the group of a knot (the loops in the space around it). It is residually finite, by a theorem of Hempel, which rests on Thurston's work **[published]**. For the unknot, a round ring, it is $\mathbb Z$, and all its pictures are commutative. A knotted ring can look the same for a while: for each $n$ there is a knot whose group has only commutative pictures by shuffles of $n$ things ([Ishikawa, Morifuji and Suzuki](https://arxiv.org/abs/2310.10936), Proposition 2.11). So no fixed number of things is enough for all knots. But some knots hide badly. *Take the twist knots (a loop, twisted several times, whose ends are hooked together) with at most $c$ crossings. The one that hides best is found out with $(1 + o(1)) \log c$ things* **[written here]** ([page](../../research/sheets-needed-to-see-a-twist-or-torus-knot.md)). We found no earlier growth law.
 
 Some groups can be imitated although they have no finite quotients at all. Thompson's group $V$ is one **[preprint]** ([page](../../research/thompson-v-is-sofic.md)).
 
@@ -116,7 +124,7 @@ In the field "sum" the size of an error is the $p$-norm of its singular values, 
 
 **1.1.** Let $P$ be the square of side $n$ in $\mathbb Z^2$. Let each vector $g$ of length at most 20 act on $P$ by $p \mapsto p + g$, and repair the points that leave $P$ in any way that gives a permutation $\varphi(g)$. Show that for $g, h$ of length at most 10 the permutations $\varphi(g)\varphi(h)$ and $\varphi(g+h)$ differ at no more than $Cn$ of the $n^2$ points. Now repair by wrapping around. What is the error?
 
-**1.2.** Let $T$ be a large ball in the free group on two letters. Show that more than two thirds of its points lie on the edge. Other finite pieces are no better: join neighbours in a finite piece $P$ by lines. There are no loops, so there are fewer lines than points. Deduce that the method for amenable groups fails. Find other finite systems that imitate the free group without any error.
+**1.2.** Let $T$ be a large ball in the free group on two letters. Show that more than two thirds of its points lie on the edge. Other finite pieces are no better: join neighbours in a finite piece $P$ by lines. There are no loops, so there are fewer lines than points. Deduce that the method for amenable groups fails. Section 1.3 has finite systems that imitate the free group without any error. Find others, made of matrices.
 
 **1.3.** Show that $d(u, v) = \mathrm{rank}(u - v)/n$ satisfies the triangle inequality and does not change if $u$ and $v$ are multiplied by the same invertible matrix.
 
