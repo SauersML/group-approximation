@@ -1,4 +1,0 @@
-# tt-gen, 2026-12-16 17:25: Kourovka 6.39, first question: in every group of the class every element generates a direct factor
-GroupApproximation.Kourovka639.Class Kourovka639.InK.directProduct
-GroupApproximation.Kourovka639.Radical Kourovka639.inK_of_sSup
-GroupApproximation.Kourovka639.Main Kourovka639.directFactorAnswer Kourovka639.strongAnswer Kourovka639.firstQuestion Kourovka639.splitsOff_of_defined
