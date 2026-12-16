@@ -45,6 +45,8 @@ Let `c in Q`. As `|X| >= 5`, `c = [a,b]` with `a, b in Q` (Ore 1951).
 
 *Contracting.* Write `g in G` as `q_0 m(r_1) q_1 ... m(r_k) q_k` with `q_i, r_i in Q`. The factors `q_i` have trivial sections, and each `m(r_i)` contributes to the section of `g` at a letter one of `m(r_i)`, `r_i`, `1`. In the resulting word join neighbours of the same kind to one element of `m(Q)` or of `Q`. If `j` elements of `m(Q)` remain, then at least `j - 1` elements `r_i in Q` stand between them, so `2j - 1 <= k`. So for `k >= 2` every section is such a word with at most `(k+1)/2 < k` elements of `m(Q)`. For `k = 1` every section is in `S`, and the sections of elements of `S` are in `S`. So all sections of `g` at sufficiently long words are in the finite set `S`, and `G` is contracting with nucleus contained in `S`. It is equal to `S`: for `y in Y`, `f in F`, the section of `m(q)` at `yy...y` is `m(q)`, and at `yy...yf` it is `q`.
 
+*Contracting in the sense of the Kourovka Notebook, Problem 16.73.* Let `l` be the word length for `S = Q u m(Q)`. Then `l(g|x) <= (l(g) + 1)/2` for every `g in G` and every letter `x`. So `l(g|x) < lambda l(g) + C` with `lambda = 1/2` and `C = 1`. Indeed, in a shortest word for `g` no two neighbours are both in `Q` or both in `m(Q)`, because these are groups. So at most `(l(g) + 1)/2` of its factors are in `m(Q)`. A factor from `Q` has trivial sections, and a section of a factor from `m(Q)` is an element of `S` or 1. So `g|x` is a product of at most `(l(g) + 1)/2` elements of `S`.
+
 This proves item 1.
 
 ## 3. Calm copies
