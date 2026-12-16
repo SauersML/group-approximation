@@ -9,6 +9,7 @@ Short invitations to new questions that came out of this project.
 | [degrees-of-approximability.md](degrees-of-approximability.md) | If finite things cannot imitate a group, what else is needed? |
 | [the-wall-at-exponent-two.md](the-wall-at-exponent-two.md) | When can one program solve the word problem for all groups of a kind? |
 | [one-group-for-a-whole-class.md](one-group-for-a-whole-class.md) | Which classes of groups fit into one finitely presented simple group? |
+| [shadow-of-a-group.md](shadow-of-a-group.md) | What is left of a group when only finite models look at it, and which parts can hide? |
 | [typical-groups.md](typical-groups.md) | What does the typical group do? |
 | [only-two-reasons.md](only-two-reasons.md) | Why can a group not be imitated by finite things? One number, the forcing constant, and three known reasons |
 | [twisted-laplacians.md](twisted-laplacians.md) | How much energy does a mistake cost? Matrices that almost obey the laws of a group act on it like a magnetic field, and the lowest energies tell whether they can be repaired |
