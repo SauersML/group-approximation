@@ -148,3 +148,17 @@ Query 2 broke your rule: "non-amenable" hints at the answer. It named nothing fr
 ## Note by the prover
 
 All small repairs were applied after these readings. The three readers worked independently and at the same time on the same text. Searches of 16 December 2026 (excerpts only): "are all contracting self-similar groups amenable open question iterated monodromy groups conformal dimension"; "non-amenable contracting self-similar group 2025 2026 arXiv"; and the three queries named by ref-33. None showed an example. The word identities were checked by a program for N = 2 and |X| = 6 on random elements, on words of length up to 4.
+
+## Later additions: Section 6, and an attempt to prove the opposite
+
+*ga-cite-exist-ref-41* got only the definition of the group (twelve letters, four of each marked kind), the claim, and the task to refute it: to prove that the group is amenable, or to find a contradiction with a known theorem. Its result was "could not refute". Shortened:
+
+- **Contracting:** correct, and the nucleus is `Q u m(Q)`.
+- **Activity of the automaton:** `m(q)` has `4^n` sections equal to `m(q)` at level `n`, so the theorems on bounded and polynomial automata do not apply.
+- **Juschenko, Nekrashevych, de la Salle:** the germs are finite and the finitary group is locally finite, but the set of singular points is infinite, and "recurrence also fails: Dirichlet energy at least doubles per level, so every orbit is transient".
+- **Conformal dimension:** the critical exponent is at least 3, and the theorem needs a dimension less than 2.
+- **Entropy and self-similar measures:** "gives only h <= 2h".
+- **Folner sets from the levels:** circular. **Exact sequences:** `G` is `G^12 x| Q`, so the pieces are `G` again. **Subexponential growth, elementary amenability:** no route found.
+- The attempt then turned into a proof that the group is not amenable. It is being checked and is not on the page yet. "The factor 2 that defeats the entropy method is the same factor that absorbs the losses."
+
+*ga-cite-exist-ref-42* read Section 6 line by line and compared it with the LaTeX source of arXiv:1305.2637: "No mathematical error"; correct after three small repairs of the wording, which are included. This reader noted that nothing contradicts the growth of the orbits: the balls grow at most like `r^(log2 |X|)`, and `|X| >= 9`; and that for `N = 1` the bound grows with the level, so recurrence is not contradicted there. No numerical check was made by this reader.

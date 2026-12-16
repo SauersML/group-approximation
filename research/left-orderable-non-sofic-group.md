@@ -11,7 +11,8 @@ Is there a left-orderable group that is not sofic?
 **Yes.** `left-orderable-group-that-is-not-hyperlinear` gives a countable left-orderable group that is not even
 hyperlinear, through `left-orderable-non-sofic-via-perfect-copies` (16 December 2026;
 the first version read by three fresh AI agents of the project, the present shorter one by two of them, no human expert so far).  It uses no
-property (T).  There is also a finitely presented one: `fp-left-orderable-group-that-is-not-hyperlinear`.  The answer is also yes for locally indicable groups,
+property (T).  That there is a finitely generated one is also proved in Lean: `exists_leftOrderable_not_isSofic` in
+`GroupApproximation/TwoTapes/FirstGroup/Main.lean`.  There is also a finitely presented one: `fp-left-orderable-group-that-is-not-hyperlinear`.  The answer is also yes for locally indicable groups,
 `locally-indicable-group-that-is-not-hyperlinear`, again with a finitely presented example,
 `fp-locally-indicable-group-that-is-not-hyperlinear`.  The same question for bi-orderable groups
 stays open.  The rest of this page is the earlier record.
