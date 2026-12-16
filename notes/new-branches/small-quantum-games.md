@@ -78,6 +78,10 @@ Brin's group `2V` swaps pieces of Cantor squares, and matrices cannot imitate it
 
 Exact statements are in `linear-system-of-232-equations-separates-quantum-models`. The page for general readers is [few-questions-few-equations.md](few-questions-few-equations.md).
 
+## A relative of these games (by ga-reduced)
+
+Fourteen equations in four unitary matrices `a, c, k, u`: in every finite size the three matrices `a, c, k` determine a further element, `u^(-1) d u` with `d = kck`, with an error that does not depend on the size. Some infinite systems with a trace leave it open (`fourteen-equations-force-an-unknown`). It is not a game yet, and no margin is known.
+
 ## Open problems
 
 1. **Can five yes/no questions separate?** (`five-yes-no-questions-do-not-need-infinity`) If not, what about six and seven? Gao, Yu and Zhi mention a proposed argument for six that they had not yet verified.
