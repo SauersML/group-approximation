@@ -24,7 +24,7 @@ paper). Both matroids are infinite direct sums of copies of one uniform matroid 
 **History, as told in the paper.** Bowler and Carmesin showed that packing/covering and intersection are equivalent. Bowler and Geschke
 had self-dual infinite uniform matroids under an additional axiom (Martin's axiom for countable orders). Whether
 they exist in ZFC was open; the paper builds one. The original intersection conjecture, of Nash-Williams, is about finitary matroids. Joo
-proved it on countable sets, and packing/covering on countable sets for direct sums of finitary and cofinitary matroids. He also proved
+proved it on countable sets, and packing/covering on countable sets for direct sums of finitary and cofinitary matroids. Joo also proved
 the intersection statement if one of the two is a direct sum of finitely many uniform matroids, and asked about two arbitrary direct
 sums of uniform matroids on a countable set. The example answers this with no.
 

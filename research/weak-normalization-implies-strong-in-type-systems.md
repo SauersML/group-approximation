@@ -15,8 +15,8 @@ badly? In the large family of pure type systems the answer is no.
 legal expression of `P`, in every valid context, reduces to a normal form by some sequence of beta steps, then from every legal
 expression every sequence of beta steps is finite. Steps inside type annotations are allowed.
 
-**History, as told in the paper.** This is the conjecture of Barendregt, Geuvers and Klop for beta reduction, stated by Geuvers in his
-thesis, where there is also a form with
+**History, as told in the paper.** This is the conjecture of Barendregt, Geuvers and Klop for beta reduction, stated in the
+thesis of Geuvers, where there is also a form with
 eta reduction. It was known for several classes of systems without dependent types (Soerensen; Barthe, Hatcliff and Soerensen; Mull).
 
 **What it gives us.** No page here depends on it yet. Our remark: the type theory of a proof checker such as Lean is not a pure

@@ -23,7 +23,7 @@ least two over `Q`.
 **History, as told in the paper.** Grothendieck's letter to Faltings of 1983 has the conjecture over fields finitely generated over the prime
 field; this is its local form. The birational form was proved by Koenigsmann, with a refinement by Pop. Pop and Stix showed that
 every splitting comes from a valuation, which reduces the problem to excluding valuations without a point; Pajwani continued this
-approach. Bresciani proved the conjecture for so-called toric sections. He also showed that a splitting without a point lifts to some
+approach. Bresciani proved the conjecture for so-called toric sections, and also showed that a splitting without a point lifts to some
 finite etale cover on which all closed points have degree divisible by `p`. A main input of the proof is the theorem of Mochizuki and
 Tsujimura on resolution of nonsingularities, which extends results of Tamagawa and Lepage.
 

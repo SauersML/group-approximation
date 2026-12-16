@@ -21,7 +21,7 @@ permutations of `n` things one single atom, multiplied with itself, already prod
 **History, as told in the papers.** Saxl proposed part 2 in 2012; the tensor square conjecture is stated by Pak, Panova and Vallejo.
 Heide, Saxl, Tiep and Zalesski proved the analogous statement for the Steinberg representation of most finite simple groups of Lie
 type. For staircases, Ikenmeyer proved that every partition comparable with the staircase in the dominance order
-occurs in the square, and the proof of part 2 uses his arrangement of tensors. Luo and Sellke showed that almost all partitions
+occurs in the square, and the proof of part 2 uses Ikenmeyer's arrangement of tensors. Luo and Sellke showed that almost all partitions
 occur in the square, and Harman and Ryba that all occur in the third power.
 
 **What it gives us.** No page here depends on it yet. Since the sign representation occurs, `V` is isomorphic to its twist by

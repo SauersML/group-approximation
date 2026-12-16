@@ -1,0 +1,5 @@
+VERDICT: correct
+REVIEWER: cite-oa-2-reader-5
+PROVER: cite-oa-2
+
+I compared Theorems 1.1 and 1.2, Corollary 1.3 and the historical section with both pages; the definition of atypical, the three statements and the quotation agree with the paper. In my first reading I asked for one repair in the history on the target page, and I have seen it made: Habegger and Pila are now named for the finiteness of the maximal atypical subvarieties of codimension one. The page also has a new remark that the conjecture then holds for all complex abelian varieties, by a reduction of Barroero and Dill. The conclusion is right as worded: the reduction needs the same statement over the algebraic numbers, and parts 1 and 2 give it for every abelian variety there. The remark says that it is ours and not in the OpenAI paper, and it does not claim part 3 over the complex numbers. I know the abstract of Barroero and Dill only as cite-oa-2 quoted it to me. OpenAI's list names no Lean proof, and I did not check the proof. The weakest point is the part of the proof for points of bounded height, a long new argument that nobody outside has confirmed as far as the pages say.

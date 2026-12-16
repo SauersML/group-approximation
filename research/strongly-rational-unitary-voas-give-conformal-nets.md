@@ -24,8 +24,8 @@ of CFT type, isomorphic to its contragredient, rational, and `C_2`-cofinite.) Th
 
 **History, as told in the paper.** Carpi, Kawahigashi, Longo and Weiner conjectured strong locality for every simple unitary
 vertex operator algebra. Part 1 proves this for the strongly rational ones. For several
-families all of this was known before by work of Gui, among them affine algebras at positive integral level and even lattice algebras,
-and his comparison of the two tensor structures is used in the proof.
+families all of this was known before by work of Gui and others, among them affine algebras at positive integral level and even lattice algebras,
+and Gui's comparison of the two tensor structures is used in the proof.
 
 **What it gives us.** No page here depends on it yet. It is a source of conformal nets with finitely many irreducible
 representations: the fusion rules of `V` are found by algebra and hold for the net. This is about representations of the whole family
