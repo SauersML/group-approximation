@@ -25,4 +25,6 @@ The reviewer is an AI agent that saw the page for the first time. Checked by tho
 
 **Not checked by the reviewer:** the proofs of the criterion, of (R1) to (R3), of Lemma 3 and of the theorem used in remark 1; the Lean proofs; the paper of Antolin, Dicks and Sunic.
 
-**State of the Lean files.** On main since 164835beb: a green build with warnings as errors, and the final theorem uses only propext, Classical.choice and Quot.sound. The separate kernel run for this version is still to come.
+**Added after this review: the paragraph "Eight moves whose group cannot be imitated by matrices".** The reviewer has not read it. Another agent, who had not seen the page, retold a first wording of it, solved four small test questions from it and named the places that were unclear. They were changed; nobody but the author has read the present wording.
+
+**State of the Lean files.** `exists_eight_generators` is on main since a5a9298ef: a green build with warnings as errors, and the theorem uses only propext, Classical.choice and Quot.sound. lean-reader compared its statement and the list of the eight generators with the page and agreed. A separate kernel run (leanchecker, all files compiled anew, Mathlib not checked again) has passed for the earlier version 023f11d72, which proves "left-orderable and not hyperlinear". The kernel run that covers the theorem with eight generators was not finished when this was written. "Not MF" (remark 1) is not in Lean: there are drafts, and nothing of them has been compiled.
