@@ -13,3 +13,5 @@ Compared (16 December 2026), all in the folder `graham-pebbling` of github.com/F
 - `D = 10^32` as the diameter of `H` and fewer than `2^(4·10^29)` vertices are in the paper, and not in the two Lean statements, as the page says.
 - History: Chung's Question 3 and Theorem 5, the list of known cases, the 2-pebbling property and the bound of Asplund, Hurlbert and Kenter agree with the introduction. The older papers were not opened.
 - The best constant is larger than 1 and at most 2; the paper asks for it as Question 1.3.
+
+Added on 16 December 2026: after this review the title, the status and some words of the route were changed. I read the final text of both pages on main (landed in fbbe1b876), and the verdict holds for it.
