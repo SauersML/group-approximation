@@ -1,4 +1,8 @@
-# aspherical-b, 2026-12-16 17:06: Part B2 of the aspherical degree-one theorem, first three steps: the transport of a graph with group elements on its edges, folds, and circles hung on closed walks
+# aspherical-b, 2026-12-16 17:17: Part B2 of the aspherical degree-one theorem, first seven steps: the transport of a graph with group elements on its edges, folds, circles hung on closed walks, and cylinders between them
 GroupApproximation.Aspherical.VoltageTransport GroupApproximation.Aspherical.Voltage.exists_transport GroupApproximation.Aspherical.Voltage.hol_star GroupApproximation.Aspherical.Voltage.hol_segment
 GroupApproximation.Aspherical.Fold GroupApproximation.Aspherical.pushFun_comp GroupApproximation.Aspherical.IsFold.homotopyEquiv
 GroupApproximation.Aspherical.Hang GroupApproximation.Aspherical.Voltage.transport_push GroupApproximation.Aspherical.hang_isFold GroupApproximation.Aspherical.fineOdd_isFold GroupApproximation.Aspherical.fine_isFold
+GroupApproximation.Aspherical.Seam GroupApproximation.Aspherical.Seam.val_over GroupApproximation.Aspherical.Seam.sew
+GroupApproximation.Aspherical.Cylinder GroupApproximation.Aspherical.adj_cSide GroupApproximation.Aspherical.adj_mSide GroupApproximation.Aspherical.cylinderVoltage
+GroupApproximation.Aspherical.Letter GroupApproximation.Aspherical.letter_lift GroupApproximation.Aspherical.zpowers_t GroupApproximation.Aspherical.seamElt_step GroupApproximation.Aspherical.attachVoltage
+GroupApproximation.Aspherical.Loops GroupApproximation.Aspherical.Lap.mul GroupApproximation.Aspherical.around_copy GroupApproximation.Aspherical.grow_adj GroupApproximation.Aspherical.grow_old GroupApproximation.Aspherical.growVoltage GroupApproximation.Aspherical.letterLap GroupApproximation.Aspherical.oldLap

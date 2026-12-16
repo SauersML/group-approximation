@@ -130,7 +130,7 @@ theorem continuous_move : Continuous fun p : (G → ℝ) × (Cell G → ℝ) => 
   refine continuous_pi fun v => ?_
   have h1 : Continuous fun p : (G → ℝ) × (Cell G → ℝ) => p.1 v := (continuous_apply v).comp continuous_fst
   have h2 : Continuous fun p : (G → ℝ) × (Cell G → ℝ) => mean p.2 v :=
-    continuous_finset_sum _ fun r _ => ((continuous_apply r).comp continuous_snd).mul continuous_const
+    continuous_finsetSum _ fun r _ => ((continuous_apply r).comp continuous_snd).mul continuous_const
   exact h1.add ((h2.sub (continuous_scale.comp h1)).div_const 10)
 
 /-! ## Moves -/
