@@ -1,0 +1,72 @@
+/-
+Copyright (c) 2026 Sauers. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import GroupApproximation.BieriCentre.AwayRing
+import GroupApproximation.BieriCentre.CubeFP
+import GroupApproximation.BieriCentre.RowFP
+import GroupApproximation.BieriCentre.ThompsonMarks
+import GroupApproximation.BieriCentre.ThompsonNice
+
+/-!
+# The answer to Bieri's question
+
+For every prime number `p` there is a group of type (FP)_∞ whose centre is isomorphic to the
+additive group of `ℤ[1/p]`. The group consists of products `A * perm b`, where `b` is in Thompson's
+group `F` and `A` is a triangular matrix over `ℤ[1/p]` with powers of `p` on the diagonal; one
+column and one row are trivial.
+-/
+
+set_option autoImplicit false
+
+namespace BieriCentre
+
+/-- For every prime number `p` there is a group of type (FP)_∞ whose centre is `ℤ[1/p]`. -/
+theorem exists_group {p : ℕ} (hp : p.Prime) : ∃ (G : Type) (_ : Group G),
+    IsFPInfinity G ∧
+    Nonempty (Subgroup.center G ≃* Multiplicative (Localization.Away (p : ℤ))) ∧
+    ¬ (Subgroup.center G).FG := by
+  obtain ⟨hdom, hchar, π, hπ, hR⟩ := away_props hp
+  obtain ⟨c, hc⟩ := omega_infinite.nonempty
+  obtain ⟨a, ha, hac, _⟩ := omega_left hc ∅ (by simp)
+  have hinj := pow_unit_inj hp hπ
+  have hT : ∀ (T : Finset ℚ) (n : ℕ),
+      GroupFP n (Tri (Pow π) T : Subgroup (Amb ℚ (Localization.Away (p : ℤ)))) :=
+    fun T n => tri_fp p π hπ hinj hR T n
+  have hcs : ∀ x ∈ ({c} : Finset ℚ), x ∈ omegaSet := by
+    intro x hx
+    rw [Finset.mem_singleton.1 hx]
+    exact hc
+  have has : ∀ x ∈ ({a} : Finset ℚ), x ∈ omegaSet := by
+    intro x hx
+    rw [Finset.mem_singleton.1 hx]
+    exact ha
+  have hFP : ∀ n, GroupFP n (Gam (Pow π) thompson omegaSet thompsonNice.inv {c} {a} :
+      Subgroup (Amb ℚ (Localization.Away (p : ℤ)))) := fun n =>
+    gam_fp thompsonNice thompsonMirror
+      (fun S hS n => gam_diag_fp partitionMarks hT hS n) n {c} {a} hcs has
+  have h1 : (π : Localization.Away (p : ℤ)) ≠ 1 := by
+    intro h
+    have h2 := hinj 1 (by rw [zpow_one]; exact Units.ext h)
+    exact one_ne_zero h2
+  have hcen := exists_centre_equiv (hΩ := thompsonNice.inv) (P := Pow π) hac ha hc
+    (d := π) (mem_pow_iff.2 ⟨1, zpow_one π⟩) h1 omega_infinite
+    fun b hb h => thompson_eq_one hb h
+  refine ⟨↥(Gam (Pow π) thompson omegaSet thompsonNice.inv {c} {a} :
+    Subgroup (Amb ℚ (Localization.Away (p : ℤ)))), Subgroup.toGroup _,
+    isFPInfinity_of_forall hFP, hcen, fun hfg => ?_⟩
+  obtain ⟨φ⟩ := hcen
+  exact not_fg_of_mulEquiv hp hπ φ ((Group.fg_iff_subgroup_fg _).2 hfg)
+
+/-- **Answer to Bieri's question of 1980: no.** -/
+theorem answer :
+    (¬ ∀ (G : Type) [Group G], IsFPInfinity G → (Subgroup.center G).FG) ∧
+    ∀ p : ℕ, p.Prime → ∃ (G : Type) (_ : Group G),
+      IsFPInfinity G ∧
+      Nonempty (Subgroup.center G ≃* Multiplicative (Localization.Away (p : ℤ))) ∧
+      ¬ (Subgroup.center G).FG := by
+  refine ⟨fun h => ?_, fun p hp => exists_group hp⟩
+  obtain ⟨G, hG, h1, _, h2⟩ := exists_group Nat.prime_two
+  exact h2 (h G h1)
+
+end BieriCentre
