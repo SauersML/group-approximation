@@ -28,6 +28,15 @@ or no. Everything else that it does is computing.
 
 The four statements are `SelfKnowledge`, `OneMarkIsNotEnough` with `GeneratingMarksAreEnough`,
 `EnoughRoom` and `RightButNotSure`. Small tests of the definitions are in the file `Tests`.
+
+**What the page says and this file does not state.**
+
+* That an agent can have its own text. In general form this is `exists_agent` in the file `Runs`: for
+  every partial computable `P` with two arguments, the text of an agent and a list of answers, there
+  is an agent `e` whose next move after the answers `h` is `P e h`.
+* That an agent can go to another place, `u(c, g)`. A question about the new place is a question
+  about `g`, so this gives nothing more; `yes_after_walk` in the file `Tests` says so.
+* The examples with Thompson's groups `V` and `F`.
 -/
 
 namespace AgentsInGroups
@@ -180,7 +189,8 @@ def CanBeRight (p : G) : Prop :=
 
 /-! ## The four statements -/
 
-/-- **Theorem 1 (what self-knowledge gives).** For a group with a map:
+/-- **Theorem 1 (what self-knowledge gives).** For a group in which every place has a name and which
+has a map:
 
 1. some agent answers "am I at `p`?" correctly everywhere and stops, if and only if `p` is
    recognisable;
@@ -189,6 +199,7 @@ def CanBeRight (p : G) : Prop :=
    there is a computable list of descriptions of all places;
 4. some agent names its place in the limit, if and only if no place has a mirror. -/
 def SelfKnowledge : Prop :=
+  Generates s → HasMap s →
   (∀ p, CanBeSure c p ↔ Recognisable c p) ∧
   (∀ p, CanBeRight c p ↔ ¬ HasMirror c p) ∧
   (FindsItself s c ↔ FollowsRules s c) ∧
@@ -202,16 +213,18 @@ def OneMarkIsNotEnough : Prop :=
   (∃ a b : G, a * b ≠ b * a) → (∀ i j, c i * c j = c j * c i) →
     (∃ p, HasMirror c p) ∧ ¬ FindsItself s c ∧ ¬ NamesItselfInTheLimit s c
 
-/-- **Theorem 2, second part.** If the marks generate the group, some agent finds itself. -/
+/-- **Theorem 2, second part.** If every place has a name and the marks generate the group, some
+agent finds itself. -/
 def GeneratingMarksAreEnough : Prop :=
-  marked c = ⊤ → FindsItself s c
+  Generates s → marked c = ⊤ → FindsItself s c
 
-/-- **Theorem 3 (enough room to look around).** Let the group act faithfully by homeomorphisms on a
-Hausdorff space `X`. Suppose that for every nonempty open set `U` some `h ≠ 1` in the subgroup of
-the marks moves points of `U` only. Then no place has a mirror, and some agent names its place in
-the limit from every place. -/
+/-- **Theorem 3 (enough room to look around).** Let every place have a name, let the group have a
+map, and let it act faithfully by homeomorphisms on a Hausdorff space `X`. Suppose that for every
+nonempty open set `U` some `h ≠ 1` in the subgroup of the marks moves points of `U` only. Then no
+place has a mirror, and some agent names its place in the limit from every place. -/
 def EnoughRoom (X : Type*) [TopologicalSpace X] [T2Space X] [MulAction G X] [FaithfulSMul G X]
     [ContinuousConstSMul G X] : Prop :=
+  Generates s → HasMap s →
   (∀ U : Set X, IsOpen U → U.Nonempty → ∃ h ∈ marked c, h ≠ 1 ∧ ∀ x ∉ U, h • x = x) →
     (∀ p, ¬ HasMirror c p) ∧ NamesItselfInTheLimit s c
 

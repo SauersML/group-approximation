@@ -1,2 +1,10 @@
-# agents, 2026-12-16 17:13: Agents in groups: definitions and the four statements, no proofs yet
+# agents, 2026-12-16 17:49: Agents in groups: definitions, tests, and proofs of the four theorems
 GroupApproximation.AgentsInGroups.Statement
+GroupApproximation.AgentsInGroups.Words AgentsInGroups.exists_ask
+GroupApproximation.AgentsInGroups.Runs AgentsInGroups.exists_agent AgentsInGroups.exists_patient
+GroupApproximation.AgentsInGroups.SelfKnowledge AgentsInGroups.selfKnowledge
+GroupApproximation.AgentsInGroups.Mirrors AgentsInGroups.oneMarkIsNotEnough AgentsInGroups.generatingMarksAreEnough AgentsInGroups.enoughRoom
+GroupApproximation.AgentsInGroups.Tests AgentsInGroups.recognisable_of_mem AgentsInGroups.yes_after_walk
+GroupApproximation.AgentsInGroups.FreePair AgentsInGroups.injective_lift_of_notMem_zpowers AgentsInGroups.primrec_reduce
+GroupApproximation.AgentsInGroups.Permutations AgentsInGroups.injective_far
+GroupApproximation.AgentsInGroups.TwoMarks AgentsInGroups.computablePred_gens AgentsInGroups.rightButNotSure
