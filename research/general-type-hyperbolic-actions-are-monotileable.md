@@ -16,6 +16,8 @@ title: A group with a general type action on a hyperbolic space is monotileable 
 
 **Idea.** There are two cases, and both are known as a dichotomy for boundary actions. If some nontrivial element is trivial on an open part of the limit set, then conjugation by loxodromics makes elements of arbitrarily small support, and `micro-supported-groups-are-monotileable` applies. If not, there are two long loxodromics z_1, z_2 that every nontrivial element of FF⁻¹ turns into a different direction. Then F ∪ {z_1, z_2} is a tile: cover the group from the inside to the outside, and give each uncovered element the role z_1 or z_2, whichever leads away from the base point. MacManus and Mineh, after Akhmedov, used one long element in Cayley graphs with an acylindrical action. We take two because it makes the choice of centres simple; pal-scout pointed out that one is enough here as well.
 
+**How many elements are needed?** If the kernel is trivial and no nontrivial element is trivial on an open part of the limit set, one extra element is enough. In a product of n such groups n extra elements are enough, and fewer are not always enough: `tile-cost-counts-the-factors`.
+
 **Products of trees.** For groups acting with finite vertex stabilizers on finite products of trees see `groups-on-products-of-trees-are-monotileable`.
 
 **Literature.** We found no earlier statement for amalgams or for lattices in products of trees (graph, arXiv listings, Zenodo, six web searches, 2026-12-16).

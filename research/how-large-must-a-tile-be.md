@@ -14,7 +14,7 @@ artifacts:
 
 A finite subset `T` of a group is a *tile* if translates of `T` cover the group without overlap. Let `f_G(m)` be the smallest `N` such that any `m` elements of `G` lie in a tile with at most `N` elements, and `∞` if there is no such `N`. So `f_G(m)` says how much one has to add to a set of `m` elements, however scattered, before it tiles.
 
-**A surprise.** The simplest infinite group is among the most expensive ones. In a free group of rank at least 2, two extra elements are always enough. In the integers each new element can double the size of the tile (proved up to five elements, and for any number given a conjecture on tiles of the integers).
+**A surprise.** The simplest infinite group is among the most expensive ones. In a free group of rank at least 2, one extra element is always enough. In the integers each new element can double the size of the tile (proved up to five elements, and for any number given a conjecture on tiles of the integers).
 
 **The question.** Is `f_G(m)` finite for every finitely generated group `G` and every `m`? How fast does it grow?
 
@@ -26,7 +26,10 @@ A positive answer would show that every group is monotileable, an open question 
 
 | Groups | Size of a tile around `m` elements | Page |
 |---|---|---|
-| groups of general type on a hyperbolic space in which every nontrivial element moves generic limit points, for instance free groups of rank at least 2 | at most `m + 2` | `general-type-hyperbolic-actions-are-monotileable`, from its proof |
+| groups of general type on a hyperbolic space in which every nontrivial element moves generic limit points, for instance free groups of rank at least 2 | `m + 1` for `m ≥ 6`, never more | `tile-cost-counts-the-factors`; for acylindrically hyperbolic groups the upper bound is due to MacManus and Mineh |
+| products of `n` such groups, for instance `F_2 × F_2` with `n = 2` | exactly `m + n` for `m ≥ 4n^2 + n + 1` | `tile-cost-counts-the-factors` |
+| direct sum of infinitely many free groups of rank 2 | at most `2m − 1`, at least `m + m^{2/3}/4` for large `m` | `tile-cost-counts-the-factors` |
+| right-angled Artin groups | `m + n` for large `m` if the centre is trivial, where `n` is the number of irreducible factors; at least `κ m^2` otherwise | `tile-cost-counts-the-factors` |
 | groups with an acylindrically hyperbolic quotient, for instance `K × F_2` for any group `K` whatsoever | at most `2m^2`; at least `κ m^2` if the kernel is infinite and abelian | `groups-with-hyperbolic-quotients-have-cheap-tiles` |
 | groups acting faithfully on a rooted tree with at most `q` children per vertex; all finitely generated linear groups | at most `q^{m−1}` | `tiles-of-bounded-size-in-rooted-tree-groups` |
 | the integers | at most `2^{m−1}`; sharp for `m ≤ 5`, and for all `m` given the Coven–Meyerowitz conjecture, which a preprint of September 2026 claims to prove | `integers-need-exponentially-large-tiles` |
@@ -37,13 +40,14 @@ A positive answer would show that every group is monotileable, an open question 
 | infinite torsion abelian groups | polynomial (at least quadratic), exponential or infinite, and nothing in between; which one is read off from the orders of the elements | `tile-cost-gap-for-torsion-abelian-groups` |
 | direct sum of `Z/q` over all primes `q` (not finitely generated) | no bound, already for `m = 2` | `tile-sizes-in-abelian-groups` |
 
-So very different kinds of behaviour occur: linear, quadratic, exponential (in the integers given the conjecture), and no bound at all. Free directions make tiles cheap: the integers cost `2^{m−1}`, given the conjecture, but `Z × F_2` costs at most `2m^2`.
+So very different kinds of behaviour occur: linear, quadratic, exponential (in the integers given the conjecture), and no bound at all. Free directions make tiles cheap: the integers cost `2^{m−1}`, given the conjecture, but `Z × F_2` costs at most `2m^2`. Among the linear ones the number of extra elements can be read off exactly in many cases: it is the number of factors.
 
 ## Questions
 
 1. Is there a finitely generated group with `f_G(2) = ∞`? In abelian groups this happens exactly if elements of infinitely many prime orders exist, but those groups are not finitely generated.
-2. We know linear, quadratic and exponential cost. Does any other growth occur, for instance `m^{3/2}` or `m^3`? Which groups have `f_G(m) ≤ m + C`? Is there a group whose cost lies between all polynomials and all exponential functions? No torsion abelian group is of this kind (`tile-cost-gap-for-torsion-abelian-groups`).
-3. Balls instead of arbitrary sets: in which groups is the smallest tile around the ball of radius `n` at most a constant times larger than the ball? True in free groups. False in the lamplighter group `Z/2 ≀ Z`, where every such tile is exponentially larger (`lamplighter-tiles-are-much-larger-than-balls`). What about the other groups of exponential growth?
+2. We know linear, quadratic and exponential cost. Does any other growth occur, for instance `m^{3/2}` or `m^3`? Is there a gap between linear and quadratic? Is there a group whose cost lies between all polynomials and all exponential functions? No torsion abelian group is of this kind (`tile-cost-gap-for-torsion-abelian-groups`).
+3. Which infinite groups have `f_G(m) ≤ m + C` for some constant `C`? The AI referee of `small-tiles-without-invariant-random-tilings` asked whether these are exactly the groups in which the largest amenable normal subgroup is finite. The answer is no: in the wreath product `F_2 ≀ Z` this subgroup is trivial, and there is no such `C` (`tile-cost-counts-the-factors`). Open: does such a `C` force this subgroup to be finite? Is there such a `C` for `SL_3(Z)`?
+4. Balls instead of arbitrary sets: in which groups is the smallest tile around the ball of radius `n` at most a constant times larger than the ball? True in free groups. False in the lamplighter group `Z/2 ≀ Z`, where every such tile is exponentially larger (`lamplighter-tiles-are-much-larger-than-balls`). What about the other groups of exponential growth?
 
 ## Attempts
 

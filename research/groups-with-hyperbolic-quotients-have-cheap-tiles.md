@@ -35,4 +35,6 @@ So for finite kernels the cost is linear, and for infinite abelian kernels it is
 
 **Idea of 3.** Two sets of `n` numbers, `{0, …, n−1}` and `{n, 2n, …, n^2}`, have all differences up to `n^2`. So the centres of a tiling around these `2n` numbers are at least `n^2` apart.
 
+**Several factors.** If `G/K` is a product of `n` such groups, then `f_G(m) ≤ 2m^2 − m + n`. If `K` is trivial and no factor has a nontrivial finite normal subgroup, then `f_G(m) = m + n` for all large `m`: `tile-cost-counts-the-factors`.
+
 **What was known.** Acylindrically hyperbolic groups are monotileable (MacManus and Mineh, [arXiv 2401.09545](https://arxiv.org/abs/2401.09545)), and extensions of monotileable groups by monotileable groups are monotileable (Chou). Whether every group is monotileable is open, see `every-group-is-monotileable`. We found no earlier statement for a quotient with an arbitrary kernel, and none about quadratic cost (this graph, one web search, and the two closest papers, 2026-12-16: MacManus and Mineh; Cecchi Bernales, Molina and Rivas, [arXiv 2611.34879](https://arxiv.org/abs/2611.34879)).
