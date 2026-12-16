@@ -11,7 +11,7 @@ Namespace `GroupApproximation.HomotopyDomination`:
 - `Groups`: for a finitely presented group `G` isomorphic to `G × G`, a presentation of `U(G) × G` and, by adding the letters `h_i` once more, a presentation of `U(G × G)`, where `U(G) = (G ∗ ℤ) ⋊ G`.
 - `Assembly`: two finite presentations whose complexes dominate each other and whose groups are not isomorphic.
 - `Invariance`: presentations with homotopy equivalent complexes have isomorphic groups.
-- `Retract`: finite complexes are compact ANRs in the sense of `Statement`.
+- `FinitePolyhedron`: finite polyhedra are compact ANRs in the sense of `Statement`.
 - `Geometric`: finite complexes are homeomorphic to finite `Geometry.SimplicialComplex`es in `ℝⁿ`.
 - `Answer`: the two final statements, `polyhedraAnswer` and `not_borsukQuestion`.
 

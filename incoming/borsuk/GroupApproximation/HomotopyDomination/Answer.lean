@@ -1,4 +1,5 @@
 import GroupApproximation.HomotopyDomination.Assembly
+import GroupApproximation.HomotopyDomination.FinitePolyhedron
 import GroupApproximation.HomotopyDomination.Geometric
 import GroupApproximation.HomotopyDomination.Invariance
 import GroupApproximation.HopfDegreeOne.Triangulate
@@ -46,11 +47,8 @@ theorem polyhedraAnswer : PolyhedraAnswer := by
     ⟨fun E ↦ h3.false (e.toHomotopyEquiv.trans (E.trans e'.toHomotopyEquiv.symm))⟩⟩
 
 /-- **The answer to Borsuk's question is no.** -/
-theorem not_borsukQuestion : ¬ BorsukQuestion := by
-  intro h
-  obtain ⟨V, V', _, _, L, L', -, -, h1, h2, h3⟩ := exists_finComplex_pair
-  obtain ⟨E⟩ := h L.space L'.space (isCompactANR_space L) (isCompactANR_space L') h1 h2
-  exact h3.false E
+theorem not_borsukQuestion : ¬ BorsukQuestion :=
+  not_borsukQuestion_of_polyhedraAnswer polyhedraAnswer
 
 #audit_axioms GroupApproximation.HomotopyDomination.polyhedraAnswer
 #audit_axioms GroupApproximation.HomotopyDomination.not_borsukQuestion
