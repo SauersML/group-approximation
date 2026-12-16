@@ -8,6 +8,12 @@ title: Exhibit a left-orderable non-sofic group
 
 Is there a left-orderable group that is not sofic?
 
+**Yes.** `left-orderable-group-that-is-not-hyperlinear` gives a countable left-orderable group that is not even
+hyperlinear, through `left-orderable-non-sofic-via-perfect-copies` (16 December 2026;
+read by three fresh AI agents of the project, no human expert so far).  It uses no
+property (T).  The same question for bi-orderable and for locally indicable groups
+stays open.  The rest of this page is the earlier record.
+
 Left-orderability is subgroup-closed and non-soficity passes upward, so this is
 not a question that any embedding trick can reach: the witness has to be a
 non-sofic group that is *itself* left-orderable, and every subgroup of it is
@@ -22,6 +28,20 @@ Lodha--Moore group is finitely presented, bi-orderable and not LEA, hence not
 LEF (`lodha-moore-group-is-bi-orderable-and-not-lea`).
 
 ## Attempts
+
+**Copies of a perfect group (2026-12-16; this one works).**  The two
+obstacles named below, torsion and property (T), are both avoided.
+
+- *The mechanism* is cheap copying, as in the lamp group of
+  `notes/short-proof/lamps.tex`, and not a Kazhdan subgroup.  There the generators
+  have order two.  This can be replaced by perfectness of the group that is copied, because the
+  augmentation ideal of a perfect group is its own square:
+  `nonhyperlinear-by-copies-of-a-perfect-group`.
+- *The order* comes from the lifts of Thompson's group `T` to the line, from
+  extensions of left-orderable groups, and from an invariant order on the vertices of a
+  Bass-Serre tree.
+- *What it does not reach.*  A finitely generated perfect group is not locally indicable.
+  So the method says nothing on the bi-orderable and the locally indicable cell.
 
 **Use a known non-sofic group directly.**  This is where the obvious attack
 dies, and the reason is uniform across the known examples.  Left-orderability

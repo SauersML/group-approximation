@@ -46,6 +46,10 @@ quotient of `G` that has `P` (it exists, see the proof).
   `Sym(n)`, or a finite contradictory set of order clauses.
 - *If every orderable group is sofic,* that fact is a `Pi^0_2` sentence.
 
+**Since 16 December 2026** the cell LO is decided: `left-orderable-group-that-is-not-hyperlinear`
+is a left-orderable group that is not sofic.  So by (1) and (2) some forbidden table embeds in a
+left-orderable group, and there is a finitely generated, recursively presented witness.  BO and LI stay open.
+
 **What it does not claim.**
 - It does not produce a finitely presented witness.  The Bludov--Glass right-orderable Higman embedding
   (Proc. LMS 99 (2009)) would upgrade (2) to a finitely presented left-orderable witness only under its own

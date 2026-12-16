@@ -7,15 +7,20 @@ distinct_from:
   left-orderable-non-sofic-group: that asks for a left-orderable witness, which conjecturally excludes property (T); this asks only for unique products, which infinite Kazhdan groups can have, so the rigid-defect mechanism is not excluded.
 ---
 
-**Statement (OPEN).**  Some group with the unique product property is not
+**Statement.**  Some group with the unique product property is not
 sofic.
+
+**Status (16 December 2026).**  True: `left-orderable-group-that-is-not-hyperlinear`
+gives a left-orderable group that is not hyperlinear, and left-orderable groups have
+unique products (route `unique-product-non-sofic-from-left-orderable`).  Read by three
+fresh AI agents of the project, no human expert so far.  What follows is the earlier record.
 
 **Why it matters.**  A group `W` with unique products satisfies, over every
 field `K`, Kaplansky's unit and zero-divisor conjectures.  So `K[W]` is a
 domain, hence directly finite.  The torsion-free counterexample hosts hunted in
 this graph are nonsofic.  A nonsofic group with unique products would show that
 nonsoficity alone does not produce zero divisors or nontrivial units.  No
-nonsofic group satisfying either conjecture is recorded in this graph.  Direct
+nonsofic group satisfying either conjecture was recorded in this graph before 16 December 2026.  Direct
 finiteness alone is known for the torsion-containing Kun--Thom wreaths
 (`kun-thom-wreath-stably-finite`).
 
@@ -30,7 +35,8 @@ unique products exist, unlike the left-orderable case
 ## Attempts
 
 **Through left-orderability.**  `unique-product-non-sofic-from-left-orderable`.
-This is gated by Navas's Question 3 for every known mechanism.
+This was gated by Navas's Question 3 for every mechanism known then; the route is
+now complete, by copies of a perfect group and without property (T).
 
 **Residual finiteness of a hyperbolic rigid-pair host.**
 `rf-hyperbolic-rigid-pair-host-gives-up-nonsofic-group` says a residually
