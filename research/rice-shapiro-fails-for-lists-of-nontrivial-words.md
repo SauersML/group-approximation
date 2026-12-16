@@ -13,6 +13,8 @@ distinct_from:
 
 **The answer is no.**
 
+**Status.** We found no earlier answer. We have not seen the journal version (no. 7 of the volume, https://doi.org/10.1142/S0218196725500328); the problem may be changed or answered there. One fresh AI reader found the proof correct. No human expert has read it.
+
 **The words in it.** They are used as in the paper (Sections 1.2, 2.1 and 3).
 
 - A *marked group* is a group with finitely many named generators, which generate it.
@@ -25,7 +27,7 @@ distinct_from:
 1. A machine confirms `A`.
 2. There is no sequence `A_1, A_2, ...` of finite sets of words, computable or not, such that a **finite** group with three named generators has `A` exactly if for some `n` no word in `A_n` is 1 in it.
 
-Every finite group has a program. And if groups with another number of generators do not have `A`, then `A` is a property of all marked groups that a machine confirms, and a sequence for it would give one for groups with three generators. So the theorem answers the question for all marked groups that have a program, and also if one asks only about residually finite groups, or about groups in which one can decide which words are 1. For groups without a program the question would have no content: the machine cannot get such a group, so a property may be changed there at will.
+Every finite group has a program. And if groups with another number of generators do not have `A`, then `A` is a property of all marked groups that a machine confirms, and a sequence for it would give one for groups with three generators. So the theorem answers the question for all marked groups that have a program, and also if one asks only about residually finite groups, or about groups in which one can decide which words are 1. The sequence is asked to work only for groups that have a program. Without this the answer would be "no" for a worthless reason: the property "there is no program for this group" is confirmed by the machine that never stops, and no sequence describes it.
 
 **Why one could expect a yes.** When the machine stops, it has seen finitely many words that are not 1. If it got only a list of these words, and were never told that the list has ended, the answer would be yes, for this reason (first remark on the proof page). For programs that stop on the words that **are** 1, Rauzy proves the corresponding rule (Theorem 4 of the paper).
 
