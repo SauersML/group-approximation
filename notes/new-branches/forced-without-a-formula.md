@@ -12,7 +12,7 @@ Take a clock on which you may only step forward. You can still get back by one h
 
 For clocks this is no surprise, since everybody may simply write down the inverse of a step. The question is whether something can be hidden *better*: a thing that is determined by the data in every finite world, although no expression in the data, with inverses, products and sums of any fixed length, gives it.
 
-In the world of all groups, finite and infinite, the answer is no. By a theorem of Schreier (1927), equations force only what one can write down. In the finite world the answer is yes, and the example fits on a card.
+In the world of all groups, finite and infinite, the answer is no. By a theorem of Schreier (1927; [proof with a picture](../rooms-and-doors.md)), equations force only what one can write down. In the finite world the answer is yes, and the example fits on a card.
 
 ## The card
 

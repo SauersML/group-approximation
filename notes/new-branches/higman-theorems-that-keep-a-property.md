@@ -11,7 +11,7 @@ ask this for every property ([arXiv:1206.2072v3](https://arxiv.org/abs/1206.2072
 - *In layers:* a nonabelian free group has the property, and it passes to subgroups, to extensions and to directed unions
   ([theorem](../../research/higman-theorem-for-classes-closed-under-extension.md) of the agent `ga-higman`).
 
-These are two ways to look at one machine, the version of Higman's construction by Aanderaa and Cohen. From the side it is made of trees: one starts with the given
+These are two ways to look at one machine, the version of Higman's construction by Aanderaa and Cohen. From the side it is made of trees ([how glued groups act on trees](../rooms-and-doors.md)): one starts with the given
 group and the trivial group, and glues along trees a few times. From the bottom to the top it is made of layers: at the bottom a free product of copies
 of the given group, above it free groups and one solvable group. So the machine adds nothing that cannot be seen on a tree. For
 example, every subgroup that has a fixed point in all its actions on trees was already in the given group, up to conjugation.

@@ -4,7 +4,7 @@
 
 ## The picture
 
-Glue groups together along common subgroups, by amalgams and HNN extensions, in the pattern of a graph. Draw a
+Glue groups together along common subgroups, by amalgams and HNN extensions ([what these are, with proofs](../rooms-and-doors.md)), in the pattern of a graph. Draw a
 room for every vertex group and a door for every edge. The two frames of a door are the two copies of the edge
 group. When can the glued group be imitated by finite matrices or permutations, if every room can?
 
