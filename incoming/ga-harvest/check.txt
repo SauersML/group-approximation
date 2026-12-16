@@ -1,3 +1,0 @@
-# ga-harvest, 2026-12-16 15:08: Bieri's question: triangular matrices over Z[1/p] are of type FP_n
-GroupApproximation.BieriCentre.TriFP BieriCentre.GroupFP.row BieriCentre.tri_fp_of_row
-GroupApproximation.BieriCentre.RowFP BieriCentre.tri_fp
