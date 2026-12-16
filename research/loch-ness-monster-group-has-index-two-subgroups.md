@@ -11,6 +11,8 @@ artifacts:
 
 Let `L` be the surface of infinite genus with one end and without boundary (the Loch Ness monster), and `Map(L)` the group of its orientation-preserving homeomorphisms up to isotopy.
 
+**Orientation.** All statements on this page are about this group: only classes that preserve the orientation are in it. If the classes that reverse the orientation were admitted, then `Map(L)` would be a subgroup of index 2 in the larger group, and the question for the larger group would have an easy answer. The theorem says that `Map(L)` itself has a subgroup of index 2.
+
 **Theorem.** `Map(L)` has a subgroup of index 2. More precisely, there are `2^(2^(aleph_0))` homomorphisms from `Map(L)` onto the group with two elements. All those that we construct are trivial on the mapping classes with compact support, so their kernels are dense and not open. The same holds for `L` with one puncture.
 
 **Consequence.** The abelianization of `Map(L)` is not divisible. Domat and Dickmann had shown that it is a direct sum of a rational vector space of dimension `2^(aleph_0)` and a group `B` whose divisible subgroups are all torsion; so `B` is not zero.
@@ -19,7 +21,7 @@ Let `L` be the surface of infinite genus with one end and without boundary (the 
 
 **The idea.** Take infinitely many rings around a point, one behind the other. In the `k`-th ring choose `k` patterns (pieces of axes of pseudo-Anosov maps). For a symmetry `h` ask for each pattern whether it occurs an even or odd number of times on the way from a base point to its image under `h`. This gives `k` bits for the `k`-th ring. For a product of two symmetries the bits almost add up: on the triangle of the three ways only the places near its middle are wrong, and these are at most six, for every `k`. So if we neglect any bounded number of wrong bits, we have a homomorphism. And there is a symmetry for which all `k` bits in every ring are 1.
 
-**The question.** Chandran, Patel and Vlamis, [Infinite-type surfaces and mapping class groups: open problems](https://www.patelp.com/uploads/2/5/7/9/25792573/inftypeproblems.pdf), Question 2.4: "Does the mapping class group of the Loch Ness monster surface have any proper finite-index subgroups? Does the abelianization have any torsion?" The theorem answers the first half with yes. The second half is answered, also with yes, in `loch-ness-monster-abelianization-has-torsion`.
+**The question.** Chandran, Patel and Vlamis, [Infinite-type surfaces and mapping class groups: open problems](https://www.patelp.com/uploads/2/5/7/9/25792573/inftypeproblems.pdf), Question 2.4: "Does the mapping class group of the Loch Ness monster surface have any proper finite-index subgroups? Does the abelianization have any torsion?" The theorem answers the first half with yes. The second half is answered, also with yes, in `loch-ness-monster-abelianization-has-torsion`. The list does not say whether its mapping class groups contain classes that reverse the orientation. We use the convention of Patel and Vlamis, [arXiv:1703.02665](https://arxiv.org/abs/1703.02665), p. 1: "The mapping class group, denoted Map(S), of a surface S is the group of orientation preserving homeomorphisms of S up to isotopy".
 
 **What was known.**
 
