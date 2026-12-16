@@ -14,6 +14,11 @@ claim from `op-sp2g-z-section-action-free-mixing-nonsofic`: for `g >= 5`, an exp
 finite group `Sp(2g,Z)` is free, mixing and not sofic. That rests on Thom, https://arxiv.org/abs/2612.24298 (15 December
 2026, not refereed), Remark after Corollary C. If the preprint has a gap, this claim is open again.
 
+If the preprint is right, two other claims give such actions too: `sl6z-has-nonsofic-doubles-and-mixing-actions` for every
+lattice in `SL(d,R)`, `d >= 6`, and `sp10z-overgroups-have-mixing-nonsofic-actions` for every countable sofic group that
+contains `Sp(10,Z)`. The general implication, from a nonsofic group with a nontrivial finite normal subgroup to its
+quotient, is `nonsofic-finite-extension-gives-mixing-action`.
+
 **Statement.** There is a countable sofic group `G` and an essentially free, mixing
 p.m.p. action `G ↷ (X,μ)` that is not sofic (Păunescu Definition 1.4).
 

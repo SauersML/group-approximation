@@ -27,6 +27,11 @@ Conditional route: it fires exactly when `sl3z-admits-nonsofic-action` is establ
    injects are sofic approximations.
 
 So `SL_3(Z)` witnesses `mixing-free-nonsofic-action-of-sofic-group`. The same argument works with
-`SL_3(Z)` replaced by any finitely generated lattice of a group in
-`howe-moore-property-for-simple-lie-and-p-adic-groups` (part 2 artifact, Corollary MT2 and the
-remark after it).
+`SL_3(Z)` replaced by any sofic lattice that has a nonsofic p.m.p. action and lies in a group covered by
+`howe-moore-property-for-simple-lie-and-p-adic-groups` (part 2 artifact, Corollary MT1). If that group is
+linear, all its lattices are sofic, by Malcev.
+
+**Correction (2026-12-15).** This used to say "any finitely generated lattice". For nonlinear Lie groups
+the argument fails: a lattice there need not be residually finite (Deligne), so step 4 does not show that it is
+sofic. See `simple-group-lattice-admits-nonsofic-action` and the correction in the artifact. The route for
+`SL_3(Z)` is not affected.

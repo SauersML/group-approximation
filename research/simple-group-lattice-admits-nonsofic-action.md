@@ -4,7 +4,7 @@ id: simple-group-lattice-admits-nonsofic-action
 kind: claim
 title: Some lattice in a linear simple real Lie group or in a simple algebraic group over a non-Archimedean local field admits a nonsofic p.m.p. action
 distinct_from:
-  sl3z-admits-nonsofic-action: that asks it for the one lattice SL3(Z); this asks it for any lattice of any Howe-Moore group of the Lie or algebraic families, which is exactly what the mixing transfer consumes
+  sl3z-admits-nonsofic-action: that asks it for the one lattice SL3(Z); this asks it for some lattice in one of the two families of Howe-Moore groups in the statement, which is enough for the mixing transfer
   groups-containing-kun-thom-pair-have-nonsofic-actions: that covers groups containing a Kun-Thom pair, none of which is known to be such a lattice
 ---
 
@@ -14,8 +14,11 @@ December 2026, not refereed), Remark after Corollary C. If the preprint has a ga
 
 Under the same condition, every lattice in `Sp(2g,R)`, `g >= 5`, has a nonsofic p.m.p. action, by
 `paunescu-class-is-measure-equivalence-invariant`, and then a free mixing one, by
-`howe-moore-lattice-nonsofic-action-transfers-to-mixing`. Both of those claims are marked unreviewed. Nothing is claimed
-here for lattices in other groups, and `SL_3(R)` stays open (`sl3z-admits-nonsofic-action`).
+`howe-moore-lattice-nonsofic-action-transfers-to-mixing`. The proofs of both were reviewed on 2026-12-15.
+
+If the preprint is right, every lattice in `SL(d,R)`, `d >= 6`, also has a free mixing nonsofic action, by
+`sl6z-has-nonsofic-doubles-and-mixing-actions`. Nothing further is claimed here, and `SL_3(R)` stays open
+(`sl3z-admits-nonsofic-action`).
 
 **Statement.** There is a lattice `Λ` in a group `H` such that `Λ` has a p.m.p. action that is not sofic
 (Păunescu Definition 1.4), where `H` is either:
@@ -33,7 +36,8 @@ Such `Λ` is linear, so every finitely generated subgroup is residually finite, 
 nonsofic action, answering `mixing-free-nonsofic-action-of-sofic-group`.
 
 **Correction (2026-12-15).** The word "linear" was added in the first case. Without it the sentence above on soficity is
-false: for `g >= 2` and `m >= 3` the lattice `E_g/mZ` in the connected `m`-fold cover of `Sp(2g,R)` is not residually finite (Deligne),
+false. Let `E_g` be the inverse image of `Sp(2g,Z)` in the universal cover of `Sp(2g,R)`, and `Z` the infinite cyclic kernel.
+For `g >= 2` and `m >= 3` the lattice `E_g/mZ` in the connected `m`-fold cover of `Sp(2g,R)` is not residually finite (Deligne),
 and for `g >= 5` it is not sofic if Thom's preprint is right. `SL_3(R)` and `Sp(2g,R)` are linear, so the routes through them
 are not affected.
 
