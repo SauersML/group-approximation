@@ -126,7 +126,7 @@ For a long time there was one method for almost everything: replace the infinite
 - *Without finite models.* `2V` has infinitely many views. The first of the two pages shows this for every group that grows exponentially and has an element whose powers move away at a steady speed. In `2V` take the baker's move, which makes the whole dough half as wide and twice as high. Its `n`-th power changes the width by the factor `2ⁿ`, and one generator can change it only by a bounded factor.
 - *Cannot see* much else so far: the plane, the free group and `2V` all have infinitely many views.
 
-(A neighbour of this tool: [for which groups can a machine with finite memory recognise the shortest names of the elements, whatever the generators?](../../research/geodesics-regular-for-every-generating-set.md))
+(A neighbour of this tool: [for which groups can a machine with finite memory recognise the shortest names of the elements, whatever the generators?](../../research/geodesics-regular-for-every-generating-set.md) For hyperbolic groups it can (Cannon, published). For the free group times the integers [it cannot, for some generators](../../research/hyperbolic-times-z-is-not-always-good.md) (*here*).)
 
 ## And the scale
 
@@ -155,6 +155,8 @@ Can the tool tell apart infinite, finitely generated groups that differ in the p
 | Scale: how much do kernels weigh? | one way | one way | **yes** | the first `L²`-number is 0 |
 
 The reason for each cell is on [a page of its own](how-to-study-an-infinite-group-reasons.md).
+
+**And if the group is given only as a limit, piece by piece?** Then some tools still work, some work with a bound, and some fail for everybody. [A second table](how-to-study-a-limit-of-groups.md) sorts them. A surprise there: whether finite models exist is one of the easy questions, and whether the group is amenable is one of the hopeless ones.
 
 ## The empty cells are the next problems
 
