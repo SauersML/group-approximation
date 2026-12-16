@@ -2,7 +2,9 @@ VERDICT: correct
 REVIEWER: ga-flows-referee-product23
 PROVER: ga-flows
 
-One AI reader, started fresh with only the statement and the proof, and not told what the prover thinks. It returned "correct" and found no step that fails. Checked by hand, line by line:
+Two AI readers, one for parts 1 to 3 and one for part 4, each started fresh with only the statement and the proof, and not told what the prover thinks. Both returned "correct".
+
+**First reader (product23): parts 1 to 3.** It found no step that fails. Checked by hand, line by line:
 
 - Lemma 1: left and right, the use of the order of b_t, the disjoint sets;
 - part 1: elements of the tile inside and outside F, equal added elements, added elements in F, fewer than d − 1 of them, finite orders, d = 1;
@@ -17,6 +19,8 @@ One AI reader, started fresh with only the statement and the proof, and not told
 
 **What it changed.** Five corrections of wording, all made: 2ℓ in place of ℓ in the last sentence of Lemma 3; the missing sentence why k(F_2 ≀ ℤ) = ∞; the end points in the choice of the numbers p(i, s); the lower bound for τ; the reason why x lies in c(x)T.
 
-**Weakest point.** Lemma 2 with its use in Lemma 3. Some versions of Lemma 2 are only said to be proved in the same way, and the step from pairs of neighbours to products of up to four long words takes one sentence. The reader filled in both.
+**Second reader (line24): part 4, which was added after the first report.** Checked by hand: Lemma 1 again; Lemma 4 on the line, with equal right ends and unbounded intervals, and on the circle, with arcs that contain the point o or end there; that the numbers of families and intervals fit; infinite order of the a_j; supports of conjugates; equal added elements and k = 0; the examples. A script ran the induction of Lemma 4 on 40,000 random cases on the line and 20,000 on the circle without a failure. It found one sentence that was too loose: the third example has to say that the copy of Thompson's group F is trivial outside the interval J. The new wording is its own; four small corrections were made too.
 
-**Not checked.** Whether the result is new. Standard facts were used without proof: invariant means on amenable groups, free factors of finite rank, and that F_2 has no nontrivial amenable normal subgroup. Part 3 was not tested by a program.
+**Weakest point.** For parts 1 to 3: Lemma 2 with its use in Lemma 3. Some versions of Lemma 2 are only said to be proved in the same way, and the step from pairs of neighbours to products of up to four long words takes one sentence. The reader filled in both.
+
+**Not checked.** Whether the result is new. Standard facts were used without proof: invariant means on amenable groups, free factors of finite rank, and that F_2 has no nontrivial amenable normal subgroup. Part 3 was not tested by a program. For part 4, the known facts on Thompson's group T and on the groups of Lodha and Moore were used from memory; that the action on the whole line is conjugate to the standard one was tested at 8,909 rational points and not proved.
