@@ -2,34 +2,26 @@
 rg: 2
 id: f2xf2-subgroup-with-uncomputable-finite-quotients-proof
 kind: route
-title: Cards on a circle; an element may be changed by a 3-cycle at place 2^j exactly if program j never stops
+title: Cards on a circle; one more letter s may change c by a 3-cycle at place 2^j exactly if program j never stops
 target: f2xf2-subgroup-with-uncomputable-finite-quotients
 requires: []
 ---
 
-The only theorem used without proof, beside standard facts on free groups and amalgamated products and that some set can be listed but not decided, is Higman's embedding theorem (G. Higman, *Subgroups of finitely presented groups*, Proc. Roy. Soc. London Ser. A 262 (1961), 455-475): a finitely generated group whose relations can be listed by a program is a subgroup of a finitely presented group.
-
-## The finite groups
-
-Put `n` places on a circle, numbered modulo `n`, with three cards at each. Let `σ` turn the circle by one place and carry card `m` of place `i` to card `m` of place `i + 1`. Let `τ_i` swap two cards at place `i`, and let `ρ_i` move the three cards at place `i` around, in the same way at every place. They generate the wreath product `D_n = S_3 wr Z/n`. The `ρ_i` generate a normal abelian subgroup `V = (Z/3)^n`. Let `A = <τ_0, σ>`. The rules that we use, with indices modulo `n`:
-
-- `σ τ_i σ^-1 = τ_(i+1)`;
-- `τ_i ρ_i τ_i^-1 = ρ_i^-1`, and this is not `ρ_i`;
-- `τ_i` commutes with `ρ_k` for `k != i`.
+This proof is by `tt-ideal`. The only theorem used without proof, beside standard facts on free groups and HNN extensions and that some set can be listed but not decided, is Higman's embedding theorem (G. Higman, *Subgroups of finitely presented groups*, Proc. Roy. Soc. London Ser. A 262 (1961), 455-475): a finitely generated group whose relations can be listed by a program is a subgroup of a finitely presented group.
 
 ## The group P
 
-Let `E` be a set of numbers `0, 1, 2, ...` that can be listed by a program but not decided, for example the set of all programs that stop. Let
+Let `T` be a set of natural numbers that can be listed by a program, and let
 
 ```text
-S = <a, b, c | c commutes with x_t = b^t a b^-t for all t = 2^i, i in E>.
+S = <a, b, c | c commutes with b^t a b^-t for all t in T>.
 ```
 
-By Higman's theorem `S` is a subgroup of a finitely presented group `W = <w_1, ..., w_k | v_1, ..., v_l>`. Let `ā, b̄, c̄` be words in the `w_i` that give `a, b, c`. We know nothing about homomorphisms from `W` to finite groups; so we add letters `p, q`, and these will move the cards. Let `F` be the free group with the `2k + 4` generators `w_1, ..., w_k, p, q` and `w_1', ..., w_k', p', q'`. For a word `u` in the first half let `u'` be the same word in the second half. The list:
+By Higman's theorem `S` is a subgroup of a finitely presented group `W = <w_1, ..., w_k | v_1, ..., v_l>`. Let `ā, b̄, c̄` be words in the `w_i` that give `a, b, c`. We know nothing about homomorphisms from `W` to finite groups; so we add letters `p, q`, which can be sent anywhere, and one more letter `s`. Let `F` be the free group with the `k + 3` generators `w_1, ..., w_k, p, q, s`. The list:
 
-1. `v_i` and `v_i'`; the commutators of `p` and `q` with all `w_i`, and of `p'` and `q'` with all `w_i'`;
-2. `ā p (ā' p')^-1` and `b̄ q (b̄' q')^-1`;
-3. `δ = c̄ (c̄')^-1`.
+1. `v_1, ..., v_l`; the commutators of `p` and `q` with all `w_i`;
+2. the commutators of `s` with `ā p` and with `b̄ q`;
+3. `δ = s c̄ s^-1 c̄^-1`.
 
 Let `R` be the smallest normal subgroup of `F` that contains the list, and
 
@@ -41,52 +33,85 @@ P = {(u, v) in F x F : u v^-1 in R}.
 
 ## The assignments
 
-Fix `j >= 0` and `n = 2^(j+1)`. Let `α : F -> A` send `p, p'` to `τ_0`, `q, q'` to `σ`, and all `w_i, w_i'` to `1`. All words in the list go to `1`, so `α(R) = 1`. Consider the assignment
+Let `D` be a finite group, `V` an abelian normal subgroup of `D`, and let `τ, σ` be in `D` and `ρ` in `V`. Let `α : F -> D` send `p` to `τ`, `q` to `σ`, and `s` and all `w_i` to `1`. All words in the list go to `1`, so `α(R) = 1`. Consider the assignment
 
 ```text
-(y, y) -> α(y),     (r, 1) -> 1 for r in (1) and (2),     (δ, 1) -> ρ_(2^j).
+(y, y) -> α(y),     (r, 1) -> 1 for r in (1) and (2),     (δ, 1) -> ρ.
 ```
 
-**Claim.** It extends to a homomorphism `P -> D_n` if and only if `j` is not in `E`.
+**Proposition.** It extends to a homomorphism `P -> D` if and only if `ρ` commutes with `σ^t τ σ^-t` for all `t` in `T`.
 
-This proves the theorem: a program that decides which assignments extend would decide `E`. The matrices and the words are fixed once; from `j` one calculates only `n`, the table of `D_n` and `τ_0, σ, ρ_(2^j)`. These three elements generate `D_n`, so if the homomorphism exists, it is onto.
+### If ρ does not commute with σ^t τ σ^-t for some t in T, it does not extend
 
-### If j is in E, it does not extend
+Let `K` be the smallest normal subgroup of `F` that contains the words (1) and (2). Let `X = (b̄ q)^t (ā p) (b̄ q)^-t`. Modulo `K` we have:
 
-We show that `X δ X^-1 δ^-1 = 1` follows from (1) and (2) for some `X`, but that its value would not be `1`. Let `K` be the smallest normal subgroup of `F` that contains the words (1) and (2). Let `t = 2^j` and `X = (b̄ q)^t (ā p) (b̄ q)^-t`. Modulo `K` the letters `p, q` commute with all `w_i`. So `X` is the product of `b̄^t ā b̄^-t` and `q^t p q^-t`. The first commutes with `c̄` by the relations of `W`, since `j` is in `E`. The second commutes with `c̄`, a word in the `w_i`. So `X` commutes with `c̄` modulo `K`, and in the same way `X'` with `c̄'`. By (2), `X = X'` modulo `K`. Hence `X δ X^-1 δ^-1` is in `K`.
+- `X` commutes with `s`, by (2);
+- `X` is the product of `b̄^t ā b̄^-t` and `q^t p q^-t`, because `p, q` commute with all `w_i`. The first factor commutes with `c̄` by the relations of `W`, since `t` is in `T`. The second one commutes with `c̄`, a word in the `w_i`. So `X` commutes with `c̄`.
 
-Suppose that `Φ : P -> D_n` extends the assignment. Then `Φ(u, u) = α(u)` for all `u` in `F`, and `Φ(u r u^-1, 1) = α(u) Φ(r, 1) α(u)^-1` for `r` in `R`. So the `r` in `R` with `Φ(r, 1) = 1` form a normal subgroup of `F`. It contains (1) and (2), so it contains `K`. But `α(X) = σ^t τ_0 σ^-t = τ_t`, and so `Φ(X δ X^-1 δ^-1, 1) = τ_t ρ_t τ_t^-1 ρ_t^-1 = ρ_t^-2`, which is not `1`. This is a contradiction.
+So `X` commutes with `δ` modulo `K`, and `X δ X^-1 δ^-1` is in `K`.
 
-### If j is not in E, it extends
+Suppose that `Φ : P -> D` extends the assignment. Then `Φ(u, u) = α(u)` for all `u` in `F`, and `Φ(u r u^-1, 1) = α(u) Φ(r, 1) α(u)^-1` for `r` in `R`. So the `r` in `R` with `Φ(r, 1) = 1` form a normal subgroup of `F`. It contains (1) and (2), so it contains `K`. Hence `1 = Φ(X δ X^-1 δ^-1, 1) = α(X) ρ α(X)^-1 ρ^-1`. But `α(X) = σ^t τ σ^-t` does not commute with `ρ`, a contradiction.
 
-We build a group in which `δ` becomes `ρ_(2^j)`. Let `G = W x L`, where `L` is free on `p, q`. Then `a -> ā p`, `b -> b̄ q`, `c -> c̄` embeds `S` in `G`: the first coordinate is the inclusion of `S` in `W`, and the second is a homomorphism `S -> L`. Let `G` act on `V` through `α`: `W` acts trivially, `p` as conjugation by `τ_0`, `q` as conjugation by `σ`. Form `Y = V x| G` and its subgroup `H = V x| S`. In `H` the element `c` commutes with `V`, and `x_t` acts on `V` as `τ_t`.
+### If ρ commutes with σ^t τ σ^-t for all t in T, it extends
 
-*There is an automorphism `θ` of `H` that fixes `V`, `a`, `b` and sends `c` to `ρ_(2^j) c`.* Since `S` is embedded in `G`, the relations of `H` are those of `V`, the action of `a, b, c` on `V`, and those of `S`. We check them. Both `c` and `ρ_(2^j) c` commute with `V`. Let `t = 2^i` with `i` in `E`. Then `i != j`, so `2^i` is not `2^j` modulo `2^(j+1)`: for `i < j` it is smaller, and for `i > j` it is `0`. So `x_t` commutes with `ρ_(2^j)`, and hence with `ρ_(2^j) c`. The inverse of `θ` sends `c` to `ρ_(2^j)^-1 c`.
+We build a group in which `δ` becomes `ρ`. The group `S` has two homomorphisms to `D`:
 
-Take a second copy `Y'` of `Y`, and let `Z` be the amalgamated product of `Y` and `Y'` in which `h` in `H` is identified with `θ(h)'`. Both groups embed in `Z`. Since `θ` fixes `V`, the two copies of `V` are one, and `V` is normal in `Z`. Let `π : F -> Z` send the first half of the generators to `G` in `Y`, and the second half to `G'` in `Y'`.
+```text
+α_S :  a -> τ,  b -> σ,  c -> 1,          β :  a -> τ,  b -> σ,  c -> ρ.
+```
 
-- The words (1) go to `1`. The words (2) go to `a (a')^-1` and `b (b')^-1`, and these are `1`, because `a = θ(a)' = a'` and `b = θ(b)' = b'` in `Z`.
-- `c = θ(c)' = ρ_(2^j) c'`, so `π(δ) = ρ_(2^j)`.
-- Hence `π(R)` lies in `V`.
-- Conjugation by `π(u)` in `Z` and by `α(u)` in `D_n` agree on `V` for all `u` in `F`, since they do for the generators.
+The first one is clear, and the second one exists by the assumption. They agree modulo `V`, since `ρ` is in `V`. So `β(x) α_S(x)^-1` is in `V` for all `x` in `S`, and since `V` is abelian,
 
-Now put `Φ(u, v) = π(u v^-1) α(v)`, an element of `V A` in `D_n`, for `(u, v)` in `P`. It has the chosen values. It is a homomorphism: let `(u, v)` and `(u_1, v_1)` be in `P`, and `z = π(u_1 v_1^-1)` in `V`. Since `α(u) = α(v)` and `V` is abelian,
+**(4)** conjugation by `α_S(x)` and by `β(x)` are the same on `V`.
+
+Let `U` be the set of all pairs `(v α_S(x), x)` in `D x S`, with `v` in `V` and `x` in `S`. It is a subgroup of `D x W`: it consists of the pairs `(d, x)` for which `d` and `α_S(x)` are equal modulo `V`. The map
+
+```text
+θ : U -> D x W,       (v α_S(x), x) -> (v β(x), x)
+```
+
+is a homomorphism by (4), because `v α_S(x) · v_1 α_S(x_1) = v (α_S(x) v_1 α_S(x)^-1) α_S(x x_1)`, and the same holds with `β` in place of `α_S`. It is injective, since `(v β(x), x)` determines `x` and `v`. So there is an HNN extension
+
+```text
+Z = < D x W, s | s h s^-1 = θ(h) for h in U >,
+```
+
+and `D x W` is a subgroup of `Z`. In `Z` we have, by the definition of `θ`:
+
+- `s` commutes with `(v, 1)` for all `v` in `V`, with `(τ, a)`, and with `(σ, b)`;
+- `s (1, c) s^-1 = (ρ, c)`.
+
+Let `π : F -> Z` send `w_i` to `(1, w_i)`, `p` to `(τ, 1)`, `q` to `(σ, 1)`, and `s` to `s`. Then the words (1) go to `1`. The words (2) go to `1`, since `ā p` goes to `(τ, a)` and `b̄ q` to `(σ, b)`. And `π(δ) = (ρ, c)(1, c)^-1 = (ρ, 1)`. We write `V` for `V x 1` in `Z`. For all `u` in `F`:
+
+**(5)** conjugation by `π(u)` in `Z` and by `α(u)` in `D` are the same on `V`,
+
+because this holds for the generators of `F`. So `π(R)` lies in `V`.
+
+Now put `Φ(u, v) = π(u v^-1) α(v)`, an element of `D`, for `(u, v)` in `P`. It has the chosen values. It is a homomorphism: let `(u, v)` and `(u_1, v_1)` be in `P`, and `z = π(u_1 v_1^-1)` in `V`. Since `α(u) = α(v)` and `V` is abelian,
 
 ```text
 π(u u_1 v_1^-1 v^-1) = π(u) z π(u)^-1 · π(u v^-1) = π(u v^-1) · α(v) z α(v)^-1,
 ```
 
-and multiplication by `α(v v_1)` on the right gives `Φ(u u_1, v v_1) = Φ(u, v) Φ(u_1, v_1)`. QED
+and multiplication by `α(v v_1)` on the right gives `Φ(u u_1, v v_1) = Φ(u, v) Φ(u_1, v_1)`. ∎
+
+## The finite groups
+
+Put `n` places on a circle, numbered modulo `n`, with three cards at each. Let `σ` turn the circle by one place and carry card `i` of each place to card `i` of the next place. Let `τ_m` swap two cards at place `m`, and let `ρ_m` move the three cards at place `m` around. These permutations generate the wreath product `D_n = S_3 wr Z/n`. The `ρ_m` generate a normal abelian subgroup `V = (Z/3)^n`. We have `σ^t τ_0 σ^-t = τ_t` with `t` modulo `n`. This commutes with `ρ_m` if `t` is not `m` modulo `n`; and `τ_m ρ_m τ_m^-1 = ρ_m^-1`, which is not `ρ_m`. So for `D = D_n`, `τ = τ_0` and `ρ = ρ_m` the assignment extends if and only if no `t` in `T` is equal to `m` modulo `n`.
+
+**Proof of the theorem.** Let `E` be a set of numbers `0, 1, 2, ...` that can be listed by a program but not decided, for example the set of all programs that stop. Let `T = {2^i : i in E}`. For given `j` take `n = 2^(j+1)` and `m = 2^j`. A number `2^i` is equal to `2^j` modulo `2^(j+1)` only if `i = j`: for `i < j` it is smaller, and for `i > j` it is `0`. So the assignment extends if and only if `j` is not in `E`. A program that decides which assignments extend would decide `E`. The matrices and the words are fixed once; from `j` one calculates only `n`, the table of `D_n`, and `τ_0, σ, ρ_m`. These three elements generate `D_n`, so if the homomorphism exists, it is onto. ∎
 
 ## Remarks
 
+- *The earlier proof with two copies.* Instead of the letter `s` one can take two copies of `W x L` and `δ = c̄ (c̄')^-1`, and glue two semidirect products along a twisted copy of `V x| S`. This is the proof in the two-page note (`notes/finite-shadows/shadows.pdf`); it stood here before and is correct too.
+- *Another way (a sketch, not fully checked).* `pal-scout` notes that a proof seems possible from O. Kharlampovich, A. Myasnikov, M. Sapir, *Algorithmically complex residually finite groups*, https://arxiv.org/abs/1204.6506, with a fibre product over one of their groups modulo an abelian normal subgroup, and without gluing. Two steps of it have been checked by nobody.
 - *Higman's theorem can be avoided (remark and proof by `pal-lead`).* A concrete group can take the place of `W`.
-  - *Input.* Let `H` be the set of pairs `(r, s)` of numbers at which a certain modular machine halts; no program decides `H`. By Aanderaa and Cohen there are a finitely presented group `K` that contains `N = <x, y, t | xy = yx>`, and a finitely generated subgroup `C` of `K`, such that `C ∩ N` is generated by the elements `x^r y^s t y^-s x^-r` with `(r, s)` in `H`. This is in Lean on main (`GroupApproximation/Computability/`: `BooneGroupTower.lean`, `BooneGroupGoodness.lean`; for `H` the theorem `exists_modularMachine_halting_computable_index` in `ModularMachineConfigHalting.lean`).
+  - *Input.* Let `H` be the set of pairs `(r, s)` of numbers at which a certain modular machine halts; no program decides `H`. By Aanderaa and Cohen there are a finitely presented group `K` that contains `N = <x, y, t | xy = yx>`, and a finitely generated subgroup `C` of `K`, such that `C ∩ N` is generated by the elements `x^r y^s t y^-s x^-r` with `(r, s)` in `H`. This is written in Lean on main (`GroupApproximation/Computability/`: `BooneGroupTower.lean`, `BooneGroupGoodness.lean`; for `H` the theorem `exists_modularMachine_halting_computable_index` in `ModularMachineConfigHalting.lean`).
   - *Powers of 2 and 3.* Let `J = <a, b, x, y | x b x^-1 = b^2, y b y^-1 = b^3, xy = yx, a commutes with x and y>`. It is the amalgamated product of `Z[1/6] x| Z^2` and `<a> x Z^2` over `Z^2 = <x, y>`. In it `a, b` are free generators of a free group `L_0`. The map `t -> b a b^-1` embeds `N` in `J`: for `z = x^r y^s != 1` we have `b^-1 z b = z b^e` with `e = 1 - 2^-r 3^-s != 0`, and this is not in `Z^2`, so reduced words stay reduced. For `r, s >= 0` the element `x^r y^s t y^-s x^-r` becomes `b^i a b^-i` with `i = 2^r 3^s`.
   - *The group.* Glue `J` and `K` along `N`, and add a letter `c` that commutes with `C`. The result is finitely presented. Since `L_0 ∩ C` is generated by the `b^i a b^-i` with `i` in `T = {2^r 3^s : (r, s) in H}`, Britton's lemma shows that `<a, b, c>` is the group `S` with this set `T` of exponents.
-  - *The rest of the proof* stays the same, with `n = 2^(r+1) 3^(s+1)` places and the 3-cycle at place `2^r 3^s`: if `2^r' 3^s'` and `2^r 3^s` are equal modulo `n`, they are equal.
+  - *The rest of the proof* stays the same, with this set `T`, with `n = 2^(r+1) 3^(s+1)` places and `m = 2^r 3^s`: if `2^r' 3^s'` and `2^r 3^s` are equal modulo `n`, they are equal.
 - *As hard as halting.* That an assignment does not extend can always be found out, because the relations of `P` can be listed. So if `E` is the set of all programs that stop, then the finite quotients of `P` are exactly as hard to compute as the halting problem.
 - *Derived length 3 is the exact border.* The groups `D_n` are solvable of derived length 3. For every finitely generated group `P` there is an algorithm for all finite groups `D` of derived length at most 2. Indeed, `P / P''` is a finitely generated metabelian group. By P. Hall it satisfies the maximal condition on normal subgroups, so it is given by finitely many relations together with the law of metabelian groups. An assignment into `D` extends if and only if these finitely many relations hold in `D`.
 - *Why infinitely many groups `A` are needed.* Fix one homomorphism `α` from a finitely generated group `P` to a finite group `A`, with kernel `K`. Then `P / [K, K]` is finitely generated and virtually abelian, so it is finitely presented. A homomorphism from `P` to `M x| A` over `α`, with `M` abelian, factors through it. So for a fixed `α` one finite list of relations decides the question for all finite `A`-modules `M` at once.
 - *`P` has finite quotients that `F x F` does not see.* The finite quotients of `P` that factor through `P / (P ∩ N)`, with `N` normal of finite index in `F x F`, can be listed. If these were all, then `P` would have computable finite quotients. So the profinite topology of `P` is strictly finer than the one induced from `F x F`.
-- *The same proof in the language of cohomology.* Let `Q = F/R`. The twisted gluings `Z` are extensions of `Q` by `V`, and the order of `H^2(Q; V)` cannot be computed from `n`. For the exact sequence `0 -> Der(Q, V) -> Der(F, V) -> Hom_F(R, V) -> H^2(Q; V) -> 0` would then give the number of assignments `(y, y) -> α(y)`, `(r, 1) -> V` that extend, since `|Der(F, V)| = |V|^(2k+4)`, and `Der(Q, V)` can be calculated because `Q` is finitely presented; the others can be listed, so one would know which ones extend. The first proof on this page counted `H^2(Q; M)` for other modules, with a finitely presented acyclic group in place of `W`; it is in commit `a3688705e`, and it was found correct by two independent readers.
+- *The same proof in the language of cohomology.* Let `Q = F/R`. The order of `H^2(Q; V)`, where `F` acts on `V` through `α`, cannot be computed from `n`. For the exact sequence `0 -> Der(Q, V) -> Der(F, V) -> Hom_F(R, V) -> H^2(Q; V) -> 0` would then give the number of assignments `(y, y) -> α(y)`, `(r, 1) -> V` that extend, since `|Der(F, V)| = |V|^(k+3)`, and `Der(Q, V)` can be calculated because `Q` is finitely presented; the others can be listed, so one would know which ones extend. The first proof on this page counted `H^2(Q; M)` for other modules, with a finitely presented acyclic group in place of `W`; it is in commit `a3688705e`, and it was found correct by two independent readers.
