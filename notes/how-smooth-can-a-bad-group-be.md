@@ -8,8 +8,10 @@ Some groups cannot be imitated by finite matrices, not even roughly: they are *n
 |---|---|
 | continuous increasing maps | **yes**: [a group with eight generators](../research/locally-indicable-not-hyperlinear-from-a-free-group-proof.md) |
 | C^1 maps (the derivative exists and is continuous, also for the inverse) | **open**; [none](../research/row-hotels-with-commuting-switches-are-not-smooth.md) of [our three ordered examples](../research/towers-force-hyperbolic-fixed-points.md) acts in this way |
-| C^1 maps whose derivative `g'` satisfies a Hölder condition, `|g'(y) - g'(z)| <= C |y - z|^a` with some `a > 0`; for example C^2 maps | open; our method [cannot reach them](../research/independent-switches-exclude-hoelder-derivatives.md) |
+| C^1 maps whose derivative satisfies a Hölder condition (explained below), for example C^2 maps | open; our method [cannot reach them](../research/independent-switches-exclude-hoelder-derivatives.md) |
 | maps with finitely many linear or projective pieces | open; our method [cannot reach them](../research/piecewise-projective-groups-have-no-infinite-hotel.md) |
+
+A *Hölder condition* with exponent `a > 0` for the derivative of `g` means `|g'(y) - g'(z)| <= C |y - z|^a` for all points `y, z`, with a constant `C` that depends on `g`. For `a = 1` all C^2 maps satisfy it; the smaller `a`, the weaker the condition.
 
 The first step of the ladder is about order only: a countable group acts in this way exactly if it can be ordered from one side. From the second step on, derivatives matter. Smoothness is a fine scale: Kim and Koberda ([arXiv:1711.05589](https://arxiv.org/abs/1711.05589)) show that for every real number `a >= 1` some finitely generated group acts with smoothness `a` and not better (we read an excerpt).
 
