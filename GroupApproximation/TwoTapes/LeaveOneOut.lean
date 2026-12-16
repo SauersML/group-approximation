@@ -153,7 +153,54 @@ theorem HalfBound.mono {b : Bool} {g : G} {C C' : ℝ} (h : HalfBound D s b g C)
   have h1 := mul_le_mul_of_nonneg_right hC (energy_nonneg (genU D s M b) Z)
   linarith [hM ι Z hZ]
 
-set_option maxHeartbeats 1000000 in
+/-! ### Steps of the theorem -/
+
+/-- The tolerance of the completion and the factor of the contraction. -/
+theorem exists_tolerance {C₁ ε : ℝ} (hC₁ : 0 ≤ C₁) (hε : 0 < ε) : ∃ η ρ : ℝ, 0 < η ∧ η ≤ 1 ∧ √η ≤ ε / 3 ∧ η ≤ √η ∧
+    0 < ρ ∧ ρ ≤ 1 ∧ 3 * C₁ * ρ ≤ √η / 2 := by
+  obtain ⟨η, hη⟩ : ∃ η, η = min 1 ((ε / 3) ^ 2) := ⟨_, rfl⟩
+  have hη0 : 0 < η := by rw [hη]; exact lt_min one_pos (by positivity)
+  have hη1 : η ≤ 1 := by rw [hη]; exact min_le_left _ _
+  have hq0 : 0 < √η := Real.sqrt_pos.2 hη0
+  have hqε : √η ≤ ε / 3 := Real.sqrt_le_iff.2 ⟨by positivity, by rw [hη]; exact min_le_right _ _⟩
+  refine ⟨η, min 1 (√η / (6 * C₁ + 1)), hη0, hη1, hqε, Real.le_sqrt_of_sq_le (by nlinarith),
+    lt_min one_pos (by positivity), min_le_left _ _, ?_⟩
+  calc 3 * C₁ * min 1 (√η / (6 * C₁ + 1)) ≤ 3 * C₁ * (√η / (6 * C₁ + 1)) := by gcongr; exact min_le_right _ _
+    _ = (6 * C₁) * (√η / (6 * C₁ + 1)) / 2 := by ring
+    _ ≤ (6 * C₁ + 1) * (√η / (6 * C₁ + 1)) / 2 := by gcongr; linarith
+    _ = √η / 2 := by field_simp
+
+/-- From room `i` to room `t`. -/
+theorem roomElt_quot (b : Bool) (m : ℕ) {n : ℕ} (i : Fin n) (t : Option (Fin n)) :
+    (roomElt D b m (some i))⁻¹ * roomElt D b m t
+      = D.mag (!b) m * ((D.chart b (roomIdx (some i)))⁻¹ * D.chart b (roomIdx t)) * D.mag b m := by
+  rw [D.mag_not]; simp only [roomElt]; group
+
+/-- What happens in room zero lies, seen from room `j`, in the half `b`. -/
+theorem exists_half_elt (b : Bool) (m : ℕ) {n : ℕ} (j : Fin n) (y : G) : ∃ g', (roomElt D b m (some j))⁻¹
+    * (roomElt D b m (none : Option (Fin n)) * D.half (!b) y * (roomElt D b m (none : Option (Fin n)))⁻¹)
+    * roomElt D b m (some j) = D.half b g' := by
+  obtain ⟨g', hg'⟩ := D.room_conj b m (roomIdx_ne (i := j) (t := none) (by simp)) y
+  refine ⟨g', ?_⟩
+  rw [← hg']; simp only [roomElt]; group
+
+theorem size_ne_zero {d : ℕ} {x : Mat d} {κ : ℝ} (hκ : 0 < κ) (h : κ ≤ mnorm x) : d ≠ 0 := by
+  rintro rfl
+  rw [mnorm, msq, Nat.cast_zero, div_zero, Real.sqrt_zero] at h
+  linarith
+
+/-- Conjugation keeps the size of a commutator. -/
+theorem mnorm_comm_conj {d : ℕ} (p y z : UMat d) :
+    mnorm (((p * y * p⁻¹ : UMat d) : Mat d) * ((p * z * p⁻¹ : UMat d) : Mat d)
+        - ((p * z * p⁻¹ : UMat d) : Mat d) * ((p * y * p⁻¹ : UMat d) : Mat d))
+      = mnorm ((y : Mat d) * (z : Mat d) - (z : Mat d) * (y : Mat d)) := by
+  have e1 : ∀ y z : UMat d, ((p * y * p⁻¹ : UMat d) : Mat d) * ((p * z * p⁻¹ : UMat d) : Mat d)
+      = (p : Mat d) * ((y : Mat d) * (z : Mat d)) * (p : Mat d)ᴴ := by
+    intro y z
+    change (((p * y * p⁻¹) * (p * z * p⁻¹) : UMat d) : Mat d) = ((p * (y * z) * p⁻¹ : UMat d) : Mat d)
+    congr 1; group
+  rw [e1, e1, ← Matrix.sub_mul, ← Matrix.mul_sub, mnorm, mnorm, msq_conj]
+
 include hs in
 /-- **Leave one room out**, in the form consumed by the linear algebra. -/
 theorem exists_rooms (hgen : Subgroup.closure (Set.range s) = ⊤) (h k : G) {n : ℕ} (hn : 2 ≤ n) {ε κ : ℝ} (hε : 0 < ε) (hκ : 0 < κ) :
@@ -166,33 +213,12 @@ theorem exists_rooms (hgen : Subgroup.closure (Set.range s) = ⊤) (h k : G) {n 
     (P := fun q C => ChartBound D s q.1.1 (ch q.1.1 q.1.2.1 q.1.2.2) C) (fun _ _ _ hCC hq => hq.mono hCC)
     (fun q => late_chart D s hgen q.1.1 _ (D.chart_spec q.1.1 _ _ (roomIdx_ne q.2)))
   -- the tolerance of the completion and the contraction
-  set η := min 1 ((ε / 3) ^ 2) with hη
-  have hη0 : 0 < η := lt_min one_pos (by positivity)
-  have hη1 : η ≤ 1 := min_le_left _ _
-  have hq0 : 0 < √η := Real.sqrt_pos.2 hη0
-  have hqε : √η ≤ ε / 3 := Real.sqrt_le_iff.2 ⟨by positivity, min_le_right _ _⟩
-  have hηq : η ≤ √η := Real.le_sqrt_of_sq_le (by nlinarith)
-  set ρ := min 1 (√η / (6 * C₁ + 1)) with hρ
-  have hρ0 : 0 < ρ := lt_min one_pos (by positivity)
-  have hρ1 : ρ ≤ 1 := min_le_left _ _
-  have hρC : 3 * C₁ * ρ ≤ √η / 2 := by
-    calc 3 * C₁ * ρ ≤ 3 * C₁ * (√η / (6 * C₁ + 1)) := by gcongr; exact min_le_right _ _
-      _ = (6 * C₁) * (√η / (6 * C₁ + 1)) / 2 := by ring
-      _ ≤ (6 * C₁ + 1) * (√η / (6 * C₁ + 1)) / 2 := by gcongr; linarith
-      _ = √η / 2 := by field_simp
+  obtain ⟨η, ρ, hη0, hη1, hqε, hηq, hρ0, hρ1, hρC⟩ := exists_tolerance hC₁ hε
   -- smoothing and drift
   obtain ⟨m, p, hsm⟩ := late_smooth D s hs hgen hρ0
   obtain ⟨C₂, hC₂, hdr⟩ := late_drift D s hs hgen m p
   -- commutation with room zero
-  have hroom : ∀ q : Bool × Fin n × Bool, ∃ g', (roomElt D q.1 m (some q.2.1))⁻¹
-      * (roomElt D q.1 m (none : Option (Fin n)) * D.half (!q.1) (if q.2.2 then h else k) * (roomElt D q.1 m (none : Option (Fin n)))⁻¹)
-      * roomElt D q.1 m (some q.2.1) = D.half q.1 g' := by
-    rintro ⟨b, j, y⟩
-    obtain ⟨g', hg'⟩ := D.room_conj b m (roomIdx_ne (i := j) (t := none) (by simp)) (if y then h else k)
-    refine ⟨g', ?_⟩
-    try dsimp only
-    rw [← hg']; simp only [roomElt]; group
-  choose w hw using hroom
+  choose w hw using fun q : Bool × Fin n × Bool => exists_half_elt D q.1 m q.2.1 (if q.2.2 then h else k)
   obtain ⟨C₃, hC₃, h₃⟩ := exists_unif (κ := Bool × Fin n × Bool) (P := fun q C => HalfBound D s q.1 (w q) C)
     (fun _ _ _ hCC hq => hq.mono hCC) (fun q => late_half D s hgen q.1 (w q))
   -- the allowed energy and the error
@@ -211,10 +237,7 @@ theorem exists_rooms (hgen : Subgroup.closure (Set.range s) = ⊤) (h k : G) {n 
       (v := fun M => M.2 (D.mag (!q.1) m) * M.2 (ch q.1 q.2.1 q.2.2) * M.2 (D.mag q.1 m))
       (g := (roomElt D q.1 m (some q.2.1))⁻¹ * roomElt D q.1 m q.2.2)
       ((Near.of _).inv.mul (Near.of _))
-      (by
-        have e : (roomElt D q.1 m (some q.2.1))⁻¹ * roomElt D q.1 m q.2.2 = D.mag (!q.1) m * ch q.1 q.2.1 q.2.2 * D.mag q.1 m := by
-          rw [D.mag_not]; simp only [roomElt, ch]; group
-        rw [e]; exact ((Near.of _).mul (Near.of _)).mul (Near.of _)) hε₁
+      (by rw [roomElt_quot]; exact ((Near.of _).mul (Near.of _)).mul (Near.of _)) hε₁
   have ev7 := (eventually_all (ι := Bool × Fin n × Bool)).2 fun q =>
     Near.lconj_sub (u := fun M => (P M q.1 (some q.2.1))⁻¹ * R M q.1 (if q.2.2 then h else k) * P M q.1 (some q.2.1))
       (v := fun M => M.2 (D.half q.1 (w q))) (g := D.half q.1 (w q))
@@ -222,12 +245,7 @@ theorem exists_rooms (hgen : Subgroup.closure (Set.range s) = ⊤) (h k : G) {n 
         rw [← hw q]
         exact ((Near.of _).inv.mul (((Near.of _).mul (Near.of _)).mul (Near.of _).inv)).mul (Near.of _)) (Near.of _) hε₁
   filter_upwards [ev1, ev2, ev3, ev4, ev5, ev6, ev7] with M e1 e2 e3 e4 e5 e6 e7 hsep
-  have hd : M.1 ≠ 0 := by
-    intro hd
-    have h1 := hsep false
-    have h0 : ((M.1 : ℕ) : ℝ) = 0 := Nat.cast_eq_zero.2 hd
-    have h2 : ∀ x : Mat M.1, mnorm x = 0 := fun x => by rw [mnorm, msq, h0, div_zero, Real.sqrt_zero]
-    rw [h2] at h1; linarith
+  have hd : M.1 ≠ 0 := size_ne_zero hκ (hsep false)
   have hcomm : ∀ (b : Bool) (y : Bool) {ι : Type} [Fintype ι] (X : ι → Mat M.1), Good (genU D s M b) α X → ∀ j : Fin n,
       lnorm (fun i => (R M b (if y then h else k) : Mat M.1) * lconj (P M b (some j)) X i
         - lconj (P M b (some j)) X i * (R M b (if y then h else k) : Mat M.1)) ≤ ε := by
@@ -243,18 +261,7 @@ theorem exists_rooms (hgen : Subgroup.closure (Set.range s) = ⊤) (h k : G) {n 
             sep := ?_, commH := fun b _ _ X hX j => hcomm b true X hX j,
             commB := fun b _ _ X hX j => hcomm b false X hX j, leave := ?_ }⟩
   · intro b
-    refine (hsep (!b)).trans_eq ?_
-    have e : (R M b h : Mat M.1) * (R M b k : Mat M.1) - (R M b k : Mat M.1) * (R M b h : Mat M.1)
-        = (P M b none : Mat M.1) * ((M.2 (D.half (!b) h) : Mat M.1) * (M.2 (D.half (!b) k) : Mat M.1)
-          - (M.2 (D.half (!b) k) : Mat M.1) * (M.2 (D.half (!b) h) : Mat M.1)) * (P M b none : Mat M.1)ᴴ := by
-      have e1 : ∀ y z : G, (R M b y : Mat M.1) * (R M b z : Mat M.1)
-          = (P M b none : Mat M.1) * ((M.2 (D.half (!b) y) : Mat M.1) * (M.2 (D.half (!b) z) : Mat M.1)) * (P M b none : Mat M.1)ᴴ := by
-        intro y z
-        change (((R M b y) * (R M b z) : UMat M.1) : Mat M.1)
-          = ((P M b none * (M.2 (D.half (!b) y) * M.2 (D.half (!b) z)) * (P M b none)⁻¹ : UMat M.1) : Mat M.1)
-        congr 1; simp only [R]; group
-      rw [e1, e1, Matrix.mul_sub, Matrix.sub_mul]
-    rw [e, mnorm, mnorm, msq_conj]
+    exact (hsep (!b)).trans_eq (mnorm_comm_conj (P M b none) (M.2 (D.half (!b) h)) (M.2 (D.half (!b) k))).symm
   · intro b ι _ X hX i
     haveI : Nonempty {j : Fin n // j ≠ i} := by
       haveI : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.2 hn

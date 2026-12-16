@@ -169,7 +169,6 @@ theorem en_smoothL_le (b : Bool) (N p : ℕ) {K C : ℝ}
       ≤ ∑ _x : σ, (2 * K ^ 2 / (N + 1) + 4 * n * C ^ 2 / (p + 1)) * E := Finset.sum_le_sum fun x _ => hx x
     _ = _ := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, ← hn]; ring
 
-set_option maxHeartbeats 1000000 in
 variable {s} in
 /-- **Copies are free**, in exact representations; one average serves both halves and all actions. -/
 theorem exists_smooth (hgen : Subgroup.closure (Set.range s) = ⊤) {ρ : ℝ} (hρ : 0 < ρ) : ∃ N p : ℕ, ∀ b : Bool,

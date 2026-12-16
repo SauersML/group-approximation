@@ -178,7 +178,6 @@ theorem late_anti (b : Bool) {ε : ℝ} (hε : 0 < ε) : ∀ᶠ M in late G,
     ((M.2 D.c * (Y * Z) : UMat M.1) : Mat M.1)
   linarith
 
-set_option maxHeartbeats 4000000 in
 include hs in
 /-- **Leave one room out**, in the form consumed by the linear algebra. -/
 theorem exists_lampRooms (hgen : Subgroup.closure (Set.range s) = ⊤) {n : ℕ} (hn : 2 ≤ n) {ε : ℝ} (hε : 0 < ε) :
