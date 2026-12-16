@@ -34,11 +34,12 @@ from __future__ import annotations
 
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from lean_decls import DECL_RE, _strip_block_comments, build_index  # noqa: E402
+from lean_decls import DECL_RE, _strip_block_comments, build_index, index_file  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 LEDGER = REPO_ROOT / "metadata" / "ONESIDED_TRANSPORT_LEDGER.md"
@@ -190,16 +191,29 @@ PROVES_RE = re.compile(
 SCAN_DIRS = ("Manuscript", "Leavitt", "Analysis", "Kazhdan", "Criterion", "Sofic", "Endpoint")
 
 
-def _prop_universe(root: Path) -> tuple[dict[str, str], set[str]]:
+def _prop_universe(root: Path, names) -> tuple[dict[str, str], set[str]]:
     """Named `Prop` definitions in the development, and which of them are proved.
 
     Returned as (body by short name, set of short names carrying a theorem).
     A `Prop` proved in a namespace the ledger does not spell is still proved;
     matching on the short name is deliberate, because over-matching here can
     only make the gate more permissive, never wrongly fail a row.
+
+    A theorem may also write the proposition with its namespace
+    (`theorem foo : Bar.NamedProp`).  It counts for `NamedProp` if a declaration
+    of exactly that dotted name is among `names`, the full names of the
+    development; a wrong or misspelled namespace proves nothing.
     """
+    dotted = {n.split(".", i)[-1] for n in names for i in range(n.count(".") + 1)}
     bodies: dict[str, str] = {}
     proved: set[str] = set()
+
+    def prove(written: str) -> None:
+        if "." not in written:
+            proved.add(written)
+        elif written in dotted:
+            proved.add(written.rsplit(".", 1)[-1])
+
     for d in SCAN_DIRS:
         base = root / "GroupApproximation" / d
         if not base.is_dir():
@@ -222,7 +236,7 @@ def _prop_universe(root: Path) -> tuple[dict[str, str], set[str]]:
                     continue
                 pm = PROVES_RE.match(line)
                 if pm:
-                    proved.add(pm.group("prop"))
+                    prove(pm.group("prop"))
                     continue
                 # `theorem foo :\n    NamedProp := by` -- the type on its own line.
                 if re.match(r"^(?:theorem|lemma)\s+[A-Za-z_][A-Za-z0-9_'.]*\s*:\s*$", line):
@@ -230,7 +244,7 @@ def _prop_universe(root: Path) -> tuple[dict[str, str], set[str]]:
                         nxt = lines[i + 1].strip()
                         nm = re.match(r"^([A-Za-z_][A-Za-z0-9_'.]*)(?:\.\{[^}]*\})?\s*:=", nxt)
                         if nm:
-                            proved.add(nm.group(1))
+                            prove(nm.group(1))
     return bodies, proved
 
 
@@ -278,7 +292,42 @@ def unproved_props_cited(decl: str, index, bodies, proved) -> list[str]:
     return sorted(bad)
 
 
+def _self_test() -> None:
+    """A proved proposition is recognised under both spellings, and nothing else is.
+
+    Each case is one theorem line; the row under test cites `Named`, and the
+    result must be empty exactly when that line proves `Real.Space.Named`.
+    """
+    definition = "namespace Real.Space\ndef Named : Prop :=\n  True\nend Real.Space\n"
+    cases = [
+        ("theorem t : Named := trivial", []),
+        ("theorem t : Space.Named := trivial", []),
+        ("theorem t : Real.Space.Named := trivial", []),
+        ("theorem t :\n    Space.Named := trivial", []),
+        ("", ["Named"]),
+        ("theorem t : Naned := trivial", ["Named"]),
+        ("theorem t : Space.Naned := trivial", ["Named"]),
+        ("theorem t : Spice.Named := trivial", ["Named"]),
+        ("theorem t : Other.Named := trivial", ["Named"]),
+        ("theorem t :\n    Other.Named := trivial", ["Named"]),
+        ("theorem t (h : Space.Named) : True := trivial", ["Named"]),
+        ("def t : Prop := Space.Named", ["Named"]),
+    ]
+    for line, expected in cases:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "GroupApproximation" / "Endpoint" / "Test.lean"
+            path.parent.mkdir(parents=True)
+            path.write_text(
+                f"{definition}{line}\ntheorem row : Named ∧ True := both\n", encoding="utf-8"
+            )
+            index = index_file(path)
+            found = unproved_props_cited("row", index, *_prop_universe(Path(tmp), index))
+            if found != expected:
+                raise SystemExit(f"self-test: {line!r}: expected {expected}, found {found}")
+
+
 def main() -> int:
+    _self_test()
     rows = ledger_rows()
     if not rows:
         print("one-sided-transport ledger: no rows found", file=sys.stderr)
@@ -286,7 +335,7 @@ def main() -> int:
 
     index = build_index()
     closed, opened, malformed = audited_decls()
-    prop_bodies, proved_props = _prop_universe(REPO_ROOT)
+    prop_bodies, proved_props = _prop_universe(REPO_ROOT, index)
     failures: list[str] = list(malformed)
 
     for paper, decl, status in rows:
