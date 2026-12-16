@@ -48,6 +48,12 @@ distinct_from:
 2. The rest of the row "Haagerup".
 3. Exactness of the prime at a limit point `x` when `N_x` is not amenable.
 
+## Attempts
+
+- **Open question 1 on one family (16 December 2026).** A sketch by ga-radical, not written out and not checked by anybody. Take the Sturmian shifts with slopes in a compact set `Y` of irrationals, and the alternating full group of their union (section 3 of the proof of `bad-primes-and-radicals-in-the-spectrum`). Its primes are amenable and its spectrum is `Y`. Follow the proof of K. Juschenko and N. Monod for one minimal shift, for all slopes at once. Let `m(R)` be the number of different words that the chosen points show on `[-R,R]`. On each of the `m(R)` clopen pieces of `Y` take their almost invariant function at scale `R`. Its error is about `1/R`, and the errors add up to about `m(R)/R`. If `Y` is so thin that `m(R)/R` tends to 0, this suggests that the group is amenable, also for uncountable `Y`.
+  - *To be checked:* that the stabilizers of all points are amenable, and the passage from the linear to the affine action over the product of the pieces.
+  - *What it would not give:* anything for sets `Y` with `m(R)` larger than `R`. These would be the candidates for a counterexample.
+
 The largest quotients with a property of principle 1, and the places where primes without it can sit, are treated in `bad-primes-and-radicals-in-the-spectrum`.
 
 **Status (2026-12-16).** Written proof by an AI agent, checked by one AI reader. No human expert has checked it.
