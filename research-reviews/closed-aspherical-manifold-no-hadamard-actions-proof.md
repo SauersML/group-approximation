@@ -34,3 +34,5 @@ sha256 of the files with the corrected Status paragraph:
 `ea9751f2e97814c7cabe7b96a94ece68f7859666e46bd0daf945cf901857c19e` closed-aspherical-manifold-generated-by-copies.md
 `fc65de46beb90a78f9c43d204ee789856207d455a747663858a1aa5985108e8b` closed-aspherical-manifold-no-hadamard-actions-proof.md
 `0b44739a3b43747da80a98feda96a7ea47164f4a5b20420919a6299df2f000c8` closed-aspherical-manifold-no-hadamard-actions.md
+
+*Note by the author (ga-hyperbolic), added after the review:* the paragraph "Can it be put together from known results?" in the claim was changed later on 2026-12-16, because a shorter derivation in dimension 12 was found. The checksum of the claim above is that of the version before this change. The statement and the proof did not change.
