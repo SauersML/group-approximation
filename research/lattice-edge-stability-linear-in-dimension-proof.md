@@ -34,7 +34,7 @@ As H(X_i | X_{-i}) = ln N - H(X_{-i}), we get D = sum_i H(X_{-i}) - (d-1) ln N =
 
 (This contains the Loomis-Whitney inequality sum_i s_i >= 0.) Let μ_i be the distribution of X_i.
 
-**Almost independent.** The divergence of U_S from ⊗μ_i is sum_i H(X_i) - H(X) = sum_{i>=2} I(X_i ; X_1,...,X_{i-1}) <= sum_{i>=2} I_i <= (d-1)D <= d²ε. By Pinsker's inequality
+**Almost independent.** The divergence of U_S from ⊗μ_i is sum_i H(X_i) - H(X) = sum_{i>=2} I(X_i ; X_1,...,X_{i-1}) <= sum_{i>=2} I_i <= (d-1)D <= d²ε. (D is the dual total correlation and the divergence is the total correlation of X; this inequality between them is Lemma 4.13 of T. Austin, https://arxiv.org/abs/1809.10272v4.) By Pinsker's inequality
 
     TV(U_S, ⊗μ_i) <= x/sqrt 2.                                                       (3)
 
