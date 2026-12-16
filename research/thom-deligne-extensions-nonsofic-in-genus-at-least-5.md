@@ -25,3 +25,5 @@ is not peer review.
 - **Genus 2, 3, 4.** Nonsoficity is known to pass from genus `g` to genus `g + 1`, not down (`deligne-cover-hyperlinearity-is-monotone-in-genus`). So
   `deligne-triple-cover-is-sofic`, at `g = 2` and `m = 3`, stays open.
 - **Hyperlinearity**, at any genus. The preprint only announces separate work of Alon Dogon on `Sp(16,Z)` and `E_8`.
+
+**A consequence for finite pictures without labels.** `E_g/mZ` and `Sp(2g,Z) x Z/m` have a common Cayley graph, and it is a limit of finite graphs in which every place looks right. So soficity cannot be read from bare finite pictures (`one-cayley-graph-for-a-sofic-and-a-nonsofic-group`), with consequences for a question of Timár and a conjecture of Gelander.
