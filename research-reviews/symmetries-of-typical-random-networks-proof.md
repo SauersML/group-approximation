@@ -19,7 +19,9 @@ One round, 2026-12-16, by a fresh AI reader who did not write the proof. The ver
 4. The converse for the `G_delta` condition, the invariance of the measure under `R`, a constant and a count were added or corrected.
 5. The credits on random colourings.
 
-**Second look (same reader, changed sentences only).** The three additions are true and their proofs are right, with these repairs, which were made and not read again: a wrong reason for "one end" was replaced, the root in Theorem 4 was named, the hyperfiniteness of one graphing was added, the hypotheses in the sentence on free groups were completed. The second paragraph under "Attempts" was rewritten by the author: the proof on even sets is the reader's, the example with the product of two trees was read by nobody else.
+**Second look (same reader, changed sentences only).** The three additions are true and their proofs are right, with these repairs, which were made and not read again: a wrong reason for "one end" was replaced, the root in Theorem 4 was named, the hyperfiniteness of one graphing was added, the hypotheses in the sentence on free groups were completed. The second paragraph under "Attempts" was rewritten by the author: the proof on even sets is the reader's, the example with the product of two trees had been read by nobody else at that time.
+
+**The product of two trees (another fresh AI reader, a2574ecb00a30a144).** The claims about sets of squares were proved again. The reader found that they do not yet give a network with these symmetries, and constructed the graph that is now on the page, with a proof that it has one end and no other automorphisms. The author has checked this construction. The condition for finite solutions to be dense is the reader's too.
 
 **Not checked.** The quoted theorems of Aldous and Lyons, Gaboriau, Gaboriau and Popa, Dye, and Elek.
 
