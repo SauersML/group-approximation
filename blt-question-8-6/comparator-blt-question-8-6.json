@@ -1,0 +1,6 @@
+{
+  "challenge_module": "BltQuestion86.Challenge",
+  "solution_module": "BltQuestion86.Solution",
+  "theorem_names": ["BltQuestion86.exists_amenable_lerf_not_permutationStable"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
