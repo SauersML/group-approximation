@@ -29,15 +29,15 @@ Or there is no space for infinitely many independent rooms.
 | a subgroup of a hyperbolic group | centralizers of elements of infinite order are virtually cyclic there, and finite subgroups have bounded order |
 | a group in which all subgroups are finitely generated | the rooms 1, 2, 3, ... together need infinitely many generators |
 | virtually of finite cohomological dimension | a torsion-free subgroup of finite index would contain a free abelian group of infinite rank |
-| a group of subexponential growth | putting one guest `a` into any set of the first `n` rooms gives `2^n` different elements |
+| a group of subexponential growth | putting one guest `a`, not in the centre of `A`, into any set of the first `n` rooms gives `2^n` different elements |
 
 And every element of the commutator subgroup of `A` is a product of two commutators of `G`, so every homogeneous
 quasimorphism of `G` is 0 there.
 
 ## Hotels and measures
 
-**If `G` acts on a probability space, preserves the measure, and only 1 acts trivially, a hotel needs orbits that grow
-exponentially.** More exactly: if `[a, b]`, with `a, b`
+**If `G` acts on a probability space, preserves the measure, and only 1 fixes almost every point, a hotel needs orbits that
+grow exponentially.** More exactly: if `[a, b]`, with `a, b`
 in `A`, moves a set of measure `e`, then for every `n` some point is moved to at least `2^(en/2)` places by words of length at
 most `3n` in `a, b, t` (`a-hotel-with-an-invariant-measure-needs-fast-orbits`).
 
@@ -77,7 +77,7 @@ finitary permutations of a countable set, a cycle of `n + 1` blocks gives `n + 1
 ## Open questions
 
 1. Let an amenable group of exponential growth act minimally on the Cantor set. When does the topological full group have a
-   hotel? It can have one although the group has none: let `Z/6 wr Z` act on the sequences with entries in `Z/6`, the lamps by
+   hotel? It can have one although the group has none: let `Z/6 wr Z` act on the two-sided sequences with entries in `Z/6`, the lamps by
    adding to the entries and `Z` by the shift. Identify the set `Z/6` with `Sym(3)`, and let `Sym(3)` act on the entry at 0 by
    left multiplication. This is a guest in the topological full group, and the shift moves its room.
 2. A group with a hotel in which `t^k` can be written with `o(k)` letters has a distorted element. What does such a cheap hotel
