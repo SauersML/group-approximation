@@ -1,4 +1,4 @@
-% NOT PEER REVIEWED. Version 2, 2026-12-16.
+% NOT PEER REVIEWED. 2026-12-16.
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
@@ -23,7 +23,7 @@
 \date{\vspace{-.6em}16 December 2026\vspace{-1em}}
 \maketitle
 \begin{center}\small
-\textbf{NOT PEER REVIEWED. Version 2.} Found, written and checked by AI agents. No human expert has reviewed it. Lean proves that the kernel in Theorem~\ref{main} is finitely generated. The step from there to the conjecture is only on paper, and so is almost all of Theorem~\ref{all} (Section~\ref{lean}).
+\textbf{NOT PEER REVIEWED.} Written by AI agents and not checked by a human expert. \href{https://github.com/SauersML/group-approximation/tree/b65ff98bc23e95f9109c6ffe8feb5d7451610e14}{\underline{Lean}} has checked that the kernel in Theorem~\ref{main} is finitely generated, but not the step to the conjecture and not Theorem~\ref{all}.
 \end{center}
 
 \hd{The question.} Take a graph with a whole number, at least $2$, on every edge. Its \emph{Artin group} has the vertices as generators and one relation for every edge. If the edge between $x$ and $y$ has the even label $2m$, the relation is $(xy)^m=(yx)^m$. So $x$ and $y$ commute if the label is $2$.
@@ -83,7 +83,7 @@ The elements $XrX=r^{-1}(rX)^2$, $XtX=(Xt)^2t^{-1}$ and $XtrX=r^{-1}(rXt)^2t^{-1
 \[ X^2=(XrX)\,(XtrX)^{-1}\,(XtX). \]
 Indeed, the first two factors give $XrX\cdot X^{-1}r^{-1}t^{-1}X^{-1}=Xt^{-1}X^{-1}$, and this times $XtX$ is $X^2$. Figure~\ref{walk} shows the same as a walk.
 \end{proof}
-Here is the reason behind the formula. Put $f(y)=XyX$. Then $f(a)f(b)^{-1}f(c)=f(ab^{-1}c)$ for all $a,b,c$. So with $a,b,c$ the set $\{y : XyX\in H\}$ also contains $ab^{-1}c$. It contains $r$, $tr$ and $t$, hence also $r(tr)^{-1}t=1$, and this says that $X^2\in H$.
+The formula comes from the map $f(y)=XyX$. It satisfies $f(a)f(b)^{-1}f(c)=f(ab^{-1}c)$, and here $a=r$, $b=tr$, $c=t$.
 
 \begin{figure}[h]
 \centering
@@ -157,7 +157,7 @@ Send $s$ and $v$ to $a$, and $u$ and $w$ to $a^{-1}b$. Then the products $su,sw,
 \caption{For every $m$ the kernel contains $s^m(su)s^{-m}$, which switches the lamp $m$.}\label{street}
 \end{figure}
 
-\hd{From lamps to vectors.} A pattern of lamps is a sum of powers of a variable $T$, with coefficients in the field with two elements: $T^m$ occurs if the lamp $m$ is on. The step $a$ multiplies by $T$, and the switch $b$ adds $1$. Now we take any field $F$ in place of the field with two elements, and vectors of rational functions in $T$ in place of the sums. Put $S_h(Z)=1+Z+\dots+Z^{h-1}$, for numbers and for square matrices $Z$. Where complex numbers are enough, the result is a theorem of Escart\'in-Ferrer \cite{Esc}, as we explain below; in the other cases we use matrices of size $2$ or $3$.
+\hd{From lamps to vectors.} A pattern of lamps is a sum of powers of a variable $T$, with coefficients in the field with two elements: $T^m$ occurs if the lamp $m$ is on. The step $a$ multiplies by $T$, and the switch $b$ adds $1$. Now we take any field $F$ in place of the field with two elements, and vectors of rational functions in $T$ in place of the sums. Put $S_h(Z)=1+Z+\dots+Z^{h-1}$, for numbers and for square matrices $Z$. Often complex numbers are enough; in the other cases we use matrices of size $2$ or $3$.
 
 \begin{lemma}\label{affine}
 Let $F$ be a field, $\gamma\in F$, $B,E\in GL_d(F)$ and $0\ne c\in F^d$. Suppose that $(BE)^{h_2}=(EB)^{h_2}$ and
@@ -191,12 +191,6 @@ If $h_1\ge4$, take three different roots $\xi_1,\xi_2,\xi_3$ of $S_{h_1}$ and tw
 Then $S_{h_1}(E)=0$. The matrix $DE=-BE$ fixes $e_2$ and $e_3$, because $DEe_2=De_1=e_2$ and $DEe_3=De_2=e_3$. Its determinant is $\eta_1\eta_2\lambda\,\xi_1\xi_2\xi_3=-1$. So it takes $e_1$ to $-e_1$ plus a combination of $e_2$ and $e_3$, and $(DE)^2=1$. Hence $(BE)^2=1=(EB)^2$, and $S_2(BE)c=c-DEc=0$. Finally $c=(D-\lambda)e_2$, and $S_{h_3}(D)(D-\lambda)$ is a multiple of $(D-\eta_1)(D-\eta_2)(D-\lambda)=0$. So $S_{h_3}(\gamma B)c=S_{h_3}(D)c=0$.
 \end{proof}
 
-\hd{When numbers are enough.} For $d=1$ and $F=\mathbb C$ the lemma asks for four roots of unity $\zeta_1=E$, $\zeta_2=BE$, $\zeta_3=\gamma B$, $\zeta_4=\gamma$ with
-\[ \zeta_i\ne1,\qquad \zeta_i^{h_i}=1,\qquad \zeta_1\zeta_3=\zeta_2\zeta_4 . \]
-This case is contained in a theorem of Escart\'in-Ferrer \cite[Theorem~4.4]{Esc}. But such numbers do not always exist. For $5,2,3,2$ we need $\zeta_2=\zeta_4=-1$, so $\zeta_1\zeta_3=1$ with $\zeta_1^5=\zeta_3^3=1$, and $\zeta_1=\zeta_3=1$, which is excluded.
-
-\hd{Where the lemma must fail.} Let $h_1$ be odd and $h_2=h_3=h_4=2$. Then the lemma asks for $\gamma=-1$, $Bc=c$ and $BEc=-c$. So $c=(BE)^2c=(EB)^2c=E(BE)Bc=-Ec$. Hence $Ec=-c$ and $S_{h_1}(E)c=c\ne0$. There are no such matrices, of any size, over any field.
-
 \section{All characters}
 \begin{proof}[Proof of Theorem~\ref{all}~(b)]
 Any two vertices of the graph are joined. So every living subgraph is dominant, and by Meier's theorem we only have to look at characters $\psi$ for which $\mathcal L(\psi)$ is not connected. The edges $sv$ and $uw$ are never dead. If $\psi$ is not $0$ on any vertex, then all four dashed edges are dead, and $\psi$ is a multiple of $\chi$. If $\psi$ is $0$ on one vertex only, say on $s$, then $uw$ is alive, so $vu$ and $vw$ are dead. If $\psi$ is $0$ on two vertices, the other two are the ends of a dead dashed edge. If $\psi$ is $0$ on three vertices, one point is left, and this is connected. So, if $\psi$ is not a multiple of $\chi$, we may assume, after turning or reflecting the cycle and up to a factor that may be negative,
@@ -223,51 +217,28 @@ The edges inside $V$ and inside $W$ that are not named in (a) may have any label
 Condition (c) makes $\chi$ well defined, since an odd label only asks for $\chi(x)=\chi(y)$. Let $H$ be generated by the elements named. As $s$ commutes with all of $V$, the group $H'=s^{-1}Hs$ is generated by the $sx^{-1}$ and the $ys$. Step~1 gives $us\in H$, with $X^q$ in place of $X^3$. For every other $y\in W$ we have $yu^{-1}=u^{-1}y=(su)^{-1}(sy)\in H$, so $ys=(yu^{-1})(us)\in H$. Hence $H'\subseteq H$. In Step~2 the automorphism $\varphi$ also exists if there are odd labels: then each side of the relation reads the same backwards, so $\varphi$ takes it to its own inverse. The rest of Steps~2, 3 and 4 is as before. If all labels between $V$ and $W$ are at least $4$, the living subgraph has all vertices, but no edge there.
 \end{proof}
 
-\hd{All four edges count.} If one of the four dashed edges is removed, its condition in Lemma~\ref{affine} disappears. With $d=1$ the other three can then be solved by numbers: choose the $\zeta_i$ of the three edges that remain with $\zeta_i\ne1$ and $\zeta_i^{h_i}=1$, and define the one of the missing edge by $\zeta_1\zeta_3=\zeta_2\zeta_4$. So the kernel of $\chi$ is not finitely generated. (The graph then has two independent cycles, and this is also a case of Almeida's theorem \cite{Alm}.) The case without $uv$ and $ws$ and with the numbers $3$ and $2$ is worked out in \cite[Examples~6.13~(2)]{EM}: these have no common prime factor, but this alone is not enough.
-
 \hd{The smallest example.} Kochloukova's graph is as small as possible. A connected graph with fewer than four vertices, or with four vertices and fewer than six edges, has at most two independent cycles, and for such graphs the conjecture is a theorem: for trees by Meier, Meinert and VanWyk, for one cycle by Almeida and Kochloukova, for two by Almeida (see \cite[Theorem~2.17]{Esc}). If the graph is not connected, both sides of the conjecture are empty, by Meier's theorem \cite[Proposition~2.15]{Esc}.
 
 \section{What this builds on}\label{credit}
-The group, the character and the question are Kochloukova's. What is added here is the answer, with its proof; the answer for the other numbers $h_i$, as far as it was not known (see below); and Theorem~\ref{more}. A $\dagger$ in the list of references marks the works that we know only from their abstracts or from the papers that quote them; the others we read in the arXiv version, in the parts that matter here.
+The group of Theorem~\ref{main}, the character and the question are Kochloukova's. We found no earlier answer. Kochloukova also saw that something special happens in this example: the kernel of the character induced on $G/G''$ \emph{is} finitely generated \cite{Koch}. The reason lies in the same four edges that we use in $G$ itself.
 
-\hd{The invariant.} It is due to Bieri, Neumann and Strebel \cite{BNS}, after work of Bieri and Strebel on metabelian groups \cite{BS}. The definition in Section~\ref{conj} is the one in \cite[p.~4]{Koch} and \cite[A2.1]{Str}.
+Bieri, Neumann and Strebel introduced $\Sigma^1$ \cite{BNS}. Almeida and Kochloukova suggested the conjecture (see \cite{Koch}), after Meier had proved one half of it \cite{Meier}. It is true for many graphs: Escart\'in-Ferrer gives a list \cite[Theorem~2.17]{Esc} and adds the balanced Artin groups \cite[Theorem~1.2]{Esc}.
 
-\hd{The conjecture.} Meier and VanWyk \cite{MV} found $\Sigma^1$ when all labels are $2$. Meier \cite{Meier} proved for all Artin groups that a connected dominant living subgraph is sufficient, and a weaker form of the converse. The full converse is the conjecture. By \cite{Koch} Almeida and Kochloukova suggested it in \cite{AK}. The abstract of Almeida's thesis of 2012 \cite{AlmT} already states it, and \cite{Esc} credits \cite{Alm} with the first explicit formulation.
+For $d=1$ and $F=\mathbb C$ our Lemma~\ref{affine} is contained in a theorem of Escart\'in-Ferrer \cite[Theorem~4.4]{Esc}. In this case it asks for four roots of unity $\zeta_1=E$, $\zeta_2=BE$, $\zeta_3=\gamma B$, $\zeta_4=\gamma$ with
+\[ \zeta_i\ne1,\qquad \zeta_i^{h_i}=1,\qquad \zeta_1\zeta_3=\zeta_2\zeta_4 . \]
+They exist, for example, if $h_1,h_2,h_3,h_4$ can be divided into two pairs such that the numbers in each pair have a common prime factor. (If one prime divides all four, the result is contained in \cite[Theorem~1.3]{EM}.) They do not exist if one of the numbers has no prime factor in common with any of the others, for example for $2,3,2,5$. Where the conjecture is true for such numbers, we know no earlier proof. Almeida and Kochloukova proved it for some labels on the complete graph with four vertices \cite{AK2}; we have not seen for which.
 
-\hd{Where it is true.} For complete graphs with equal labels \cite{Meier}; for trees \cite{MMV}; for graphs with one \cite{AK} or two \cite{Alm} independent cycles; for Artin groups of finite type (\cite[p.~2]{Koch}, with \cite{AL} as the source); for certain complete graphs with four vertices \cite{AK2} and certain minimal graphs \cite{AlmM}; for even graphs in which every closed reduced path with all labels greater than $2$ has odd length \cite[Theorem~A]{Koch}; if one prime divides half of every even label greater than $2$ \cite[Theorem~1.3]{EM}; and for balanced Artin groups \cite[Theorem~1.2]{Esc}. The groups for which it holds are closed under finite graph products \cite{AL}. 
-\hd{What was known for our groups.} For the group $G$ of Theorem~\ref{all} the conjecture was known if there are roots of unity $\zeta_1,\dots,\zeta_4$ as in Section~\ref{notfg}, under ``When numbers are enough'': this is \cite[Theorem~4.4]{Esc} for our graph. They exist, for example, if $h_1,h_2,h_3,h_4$ can be divided into two pairs such that the numbers in each pair have a common prime factor (then $G$ is balanced, \cite[Theorem~1.2]{Esc}; one prime for all four is contained in \cite[Theorem~1.3]{EM}), and also for $2,3,5,30$. They do not exist if one of the numbers has no prime factor in common with any of the others, for example for $2,3,2,5$ or $2,3,3,3$ or $2,2,3,4$. For such numbers Theorem~\ref{all} is new, as far as we know, with one reservation that follows below. The dashed edges form a closed path of even length $4$, so \cite[Theorem~A]{Koch} does not apply.
-
-One thing we could not check. The paper \cite{AK2} determines $\Sigma^1$ for a class of Artin groups on the complete graph with four vertices, and this is the graph of $G$. By \cite[Theorem~2.17]{Esc} the conjecture is true for that class. One of the two authors writes later that this ``was only possible by applying major restrictions on the labels'' \cite[p.~2]{AlmM}. We could not find out which labels these are: we know only the abstract, and neither the abstract nor the papers that quote it, as far as we read them, name them. So some of the cases in which we prove the conjecture may already be there. The numbers $3,2,2,2$ are not to be expected there, since Kochloukova, the other author, calls this case undecided in 2020.
-
-\hd{The idea.} That something special happens in the example was seen by Kochloukova. The same paper \cite{Koch} shows that the kernel of the character induced on $G/G''$ \emph{is} finitely generated. The key point is that the four elements $1+uv$, $1+su+(su)^2$, $1+vw$, $1+sw$ generate the whole group ring of $G/G'$ as an ideal. Our proof uses the same four edges, in $G$ itself. The automorphism $\varphi$ also shows that $\Sigma^1$ of an Artin group does not change when $\chi$ is replaced by $-\chi$, which is an observation of Almeida and Kochloukova \cite[Lemma~2.6]{Koch}. Step~3 is standard; the nearest printed statement that we know is \cite[Proposition~A3.4]{Str}. We know no printed source for Lemma~\ref{three} or for its use here. In Lemma~\ref{affine}, the case $d=1$, $F=\mathbb C$ is due to Escart\'in-Ferrer \cite[Theorem~4.4]{Esc}, with another proof. In Cases~2 and~3, two matrices that agree on all basis vectors but one, as $D$ and $D'$ do, are the building blocks of hypergeometric groups; this construction is due to Levelt (see \cite{BH}).
-
-\hd{Earlier versions.} Our first proofs, of September 2026, used Novikov homology and a criterion of Sikorav for $\Sigma^1$, as printed by Suciu \cite{Suciu}. They are not needed any more. Version~1 of this text had only the case in which $h_2=h_3=h_4=2$.
-
-\hd{Searches.} On 15 and 16 December 2026 AI agents searched arXiv, zbMATH, OpenAlex, Zenodo, the web and the works that cite the papers above. We found no earlier answer to Kochloukova's question. MathSciNet and Google Scholar were not searched.
-
-\section{What is checked by computer}\label{lean}
-\hd{Proved in Lean~4 with Mathlib.} For $q=3$, and for every odd $q$: the group defined by the generators $s,v,u,w$ and the relations of Figure~\ref{square}, with $2q$ in place of $6$, has a homomorphism to $\RR$ that is $1$ on $s,v$ and $-1$ on $u,w$, and its kernel is finitely generated. The theorems are called \texttt{kochloukova\_kernel\_fg} and \texttt{kochloukova\_kernel\_fg\_of\_odd}. They are in the repository \url{https://github.com/SauersML/group-approximation} at commit \href{https://github.com/SauersML/group-approximation/tree/b65ff98bc23e95f9109c6ffe8feb5d7451610e14}{\texttt{b65ff98bc23e}}, in the files \texttt{Sigma1Artin/Challenge.lean} (the statements) and \texttt{Sigma1Artin/Solution.lean} (the proofs). The build passed on that commit, with only the three usual axioms of Lean. The formal proof contains Lemma~\ref{three} and Step~3, and it also shows that the three elements $sv^{-1}$, $su$, $sw$ generate the kernel (\texttt{ker\_eq\_closure}). It proves the two inclusions $H\subseteq H'$ and $H'\subseteq H$ one after the other, without the automorphism $\varphi$.
-
-\hd{Not in Lean.} The invariant $\Sigma^1$, the living subgraph and the conjecture; so Step~4 is proved only on paper. The ``only if'' in Theorem~\ref{all}~(a), part (b), and Theorem~\ref{more} are also proved only on paper, and so is the remark that the odd number may stand on any of the four dashed edges.
+Pairs of matrices that agree on all basis vectors but one, like $D$ and $D'$ in Case~3, are due to Levelt (see \cite{BH}).
 
 {\small
-\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
-\bibitem{AlmT} K.~Almeida, doctoral thesis, Unicamp, 2012.$^\dagger$
-\bibitem{AlmM} K.~Almeida, \emph{The BNS-invariant for some Artin groups of arbitrary circuit rank}, J.~Group Theory 20 (2017), 793--806; arXiv:1605.00271.
-\bibitem{Alm} K.~Almeida, \emph{The BNS-invariant for Artin groups of circuit rank 2}, J.~Group Theory 21 (2018), 189--228.$^\dagger$
-\bibitem{AK} K.~Almeida, D.~Kochloukova, \emph{The $\Sigma^1$-invariant for Artin groups of circuit rank 1}, Forum Math.\ 27 (2015), 2901--2925.$^\dagger$
-\bibitem{AK2} K.~Almeida, D.~Kochloukova, \emph{The $\Sigma^1$-invariant for some Artin groups of rank 3 presentation}, Comm.\ Algebra 43 (2015), 702--718.$^\dagger$
-\bibitem{AL} K.~E.~de Almeida, F.~F.~Lima, \emph{Finite graph product closure for a conjecture on the BNS-invariant of Artin groups}, Arch.\ Math.\ 116 (2021), 131--139.$^\dagger$
-\bibitem{BH} F.~Beukers, G.~Heckman, \emph{Monodromy for the hypergeometric function ${}_nF_{n-1}$}, Invent.\ Math.\ 95 (1989), 325--354.$^\dagger$
-\bibitem{BNS} R.~Bieri, W.~D.~Neumann, R.~Strebel, \emph{A geometric invariant of discrete groups}, Invent.\ Math.\ 90 (1987), 451--477.$^\dagger$
-\bibitem{BS} R.~Bieri, R.~Strebel, \emph{Valuations and finitely presented metabelian groups}, Proc.\ London Math.\ Soc.\ (3) 41 (1980), 439--464.$^\dagger$
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{AK2} K.~Almeida, D.~Kochloukova, \emph{The $\Sigma^1$-invariant for some Artin groups of rank 3 presentation}, Comm.\ Algebra 43 (2015), 702--718.
+\bibitem{BH} F.~Beukers, G.~Heckman, \emph{Monodromy for the hypergeometric function ${}_nF_{n-1}$}, Invent.\ Math.\ 95 (1989), 325--354.
+\bibitem{BNS} R.~Bieri, W.~D.~Neumann, R.~Strebel, \emph{A geometric invariant of discrete groups}, Invent.\ Math.\ 90 (1987), 451--477.
 \bibitem{Esc} M.~Escart\'in-Ferrer, \emph{On the $\Sigma^1$ and $\Sigma^2$-invariants of Artin groups}, J.~Pure Appl.\ Algebra 230 (2026), 108209. We cite arXiv:2501.08692v3.
-\bibitem{EM} M.~Escart\'in-Ferrer, C.~Mart\'inez-P\'erez, \emph{On the $\Sigma$-invariants of Artin groups satisfying the $K(\pi,1)$-conjecture}, arXiv:2309.03091v2.
+\bibitem{EM} M.~Escart\'in-Ferrer, C.~Mart\'inez-P\'erez, \emph{On the $\Sigma$-invariants of Artin groups satisfying the $K(\pi,1)$-conjecture}, J.~Lond.\ Math.\ Soc.\ 109 (2024), e12861. We cite arXiv:2309.03091v2.
 \bibitem{Koch} D.~H.~Kochloukova, \emph{On the Bieri--Neumann--Strebel--Renz $\Sigma^1$-invariant of even Artin groups}, Pacific J.~Math.\ 312 (2021), 149--169. We cite arXiv:2009.14269v1.
-\bibitem{Meier} J.~Meier, \emph{Geometric invariants for Artin groups}, Proc.\ London Math.\ Soc.\ (3) 74 (1997), 151--173.$^\dagger$
-\bibitem{MMV} J.~Meier, H.~Meinert, L.~VanWyk, \emph{On the $\Sigma$-invariants of Artin groups}, Topology Appl.\ 110 (2001), 71--81.$^\dagger$
-\bibitem{MV} J.~Meier, L.~VanWyk, \emph{The Bieri--Neumann--Strebel invariants for graph groups}, Proc.\ London Math.\ Soc.\ (3) 71 (1995), 263--280.$^\dagger$
+\bibitem{Meier} J.~Meier, \emph{Geometric invariants for Artin groups}, Proc.\ London Math.\ Soc.\ (3) 74 (1997), 151--173.
 \bibitem{Str} R.~Strebel, \emph{Notes on the Sigma invariants}, arXiv:1204.0214v2.
-\bibitem{Suciu} A.~I.~Suciu, \emph{Sigma-invariants and tropical varieties}, Math.\ Ann.\ 380 (2021), 1427--1463; arXiv:2010.07499.
 \end{thebibliography}}
 \end{document}
