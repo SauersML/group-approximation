@@ -18,4 +18,8 @@ artifacts:
 
 **Known.** Always `A(n) <= D(n)`. For `L x Z`, with `L` an infinite, residually finite hyperbolic group with property (T), `A(n)` is linear and `D(n)` quadratic (`finite-models-fill-loops-below-the-dehn-function`). For one sequence of words in a residually finite group the gap is exponential (`finite-models-can-fill-exponential-loops-linearly`). In `Z^2` both functions are quadratic, and in the groups `BS(1,m)`, `m >= 2`, both are exponential (`forcing-constant-is-area-in-dimension-two`).
 
+**Two ways in.** Each of these open claims would give a yes. If one of them is false, the question stays open.
+- `forcing-constant-of-sl-n-z-is-linear`, for `SL(3,Z)`.
+- `rf-hyperbolic-kazhdan-by-cyclic-group-exists`: a residually finite hyperbolic group with an infinite, finitely generated normal subgroup that has property (T) and quotient `Z`. Adding a letter that commutes with this subgroup gives the example (`normal-kazhdan-subgroups-make-loops-cheap`).
+
 **What it would mean.** Between groups that finite models see correctly and groups that they cannot imitate there would be a wide middle ground: loops that are trivial in the group, but exponentially cheaper to fill in finite models.
