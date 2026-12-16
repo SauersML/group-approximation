@@ -25,6 +25,6 @@ Here `tr` is the normalized trace and `||X||_2 = (tr X*X)^(1/2)`. So `q(G) = 0` 
 
 **The idea.** Look at the rooms `1, 2, 3, ...` of the direct sum of copies of `G` and let the room numbers go to infinity one after the other. In the limit only the order of the rooms matters, not their numbers. So the shift of the rooms is a symmetry of the imitation, and it can be added to it without any new error. This is an imitation of the lamplighter group, and for lamplighter groups a fixed quality is enough.
 
-**What it does not say.** `n` in part 4 is not bounded. We do not know whether `q(G) <= 1/13` alone is enough for every `G`; `small-central-extensions-have-a-fixed-quality` shows what this would imply.
+**What it does not say.** The numbers `1/13` and `10^(-9)` are not the best ones: `1/13` can be replaced by every number below `3^(1/2) - 1 = 0.732...`, but not by this number itself (`imitation-by-matrices-is-perfect-or-guessing`, with a longer proof). `n` in part 4 is not bounded. We do not know whether `q(G) <= 1/13` alone is enough for every `G`; `small-central-extensions-have-a-fixed-quality` shows what this would imply.
 
 **Known before.** Checked 16 December 2026 (web searches, this repository). Limits in which only the order of the indices matters are standard (spreading models of Brunel and Sucheston). The rest is `fixed-quality-suffices-for-lamplighter-groups` and the literature named there. We found no version of parts 1 to 4.

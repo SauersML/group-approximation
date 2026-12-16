@@ -15,4 +15,4 @@ distinct_from:
 2. Brin's group `2V` contains a copy of `2V wr Z`. So part 1 holds for `Gamma = 2V`.
 3. Let `Gamma` be a countable group that contains a copy of `Gamma wr Z`, for example `2V`. If for every finite subset `S` of `Gamma` that contains 1 there are unitary matrices `u_x`, `x` in `S`, of some size, with `u_1 = 1`, `||u_y u_z - u_(yz)||_2 <= 1/13` whenever `y, z, yz` are in `S`, and `|tr(u_y* u_z)| <= 1/13` for different `y, z` in `S`, then `Gamma` is hyperlinear.
 
-**What it says.** One group has both halves of an answer to `matrix-networks-have-an-error-floor`: a short explicit list without a number (134 elements, `list-of-134-elements-has-an-error-floor`), and a number, `10^(-9)`, for some finite list whose length we cannot bound.
+**What it says.** One group has both halves of an answer to `matrix-networks-have-an-error-floor`: a short explicit list without a number (134 elements, `list-of-134-elements-has-an-error-floor`), and a number, `10^(-9)`, for some finite list whose length we cannot bound. The better number `9 * 10^(-6)` is in `imitation-by-matrices-is-perfect-or-guessing`.
