@@ -15,3 +15,5 @@ The reviewer was a fresh agent that saw the statement, the proof and the stateme
 **After the review.** The prover made these changes; Remark 3.14 was first left out and was added after the second reading.
 
 **Second reading.** On 2026-12-15 the same reviewer read the text on main again, with all edits, and found it correct. It asked for two more changes, both made: the header said that no stability theorem is available for `SL_3(Z)`, which ignored the uniform version proved by Becker and Chapman; and the last sentence of Step 4 should say "essentially free". These last edits, and the sentence on Remark 3.14, were checked by the prover against the sources and not read by the reviewer.
+
+**Later edit.** On 2026-12-15 the prover changed the range for `SL_d(Z)` in "What it means" from `d >= 10` to `d >= 6`, after two newer reviewed claims in the graph, which are cited there. The statement and the proof did not change. This edit was not read by the reviewer.

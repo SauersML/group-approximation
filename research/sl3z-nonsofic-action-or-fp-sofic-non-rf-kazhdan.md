@@ -26,7 +26,7 @@ distinct_from:
 
 **Other groups.** The same holds, with the same proof, if `SL_3(Z)` is replaced by an arithmetic subgroup `Gamma` with property (T) of any group `G` in Hill's theorem, for example `SL_d(Z)` for `d >= 3` and `Sp_2g(Z)` for `g >= 2`.
 
-**What it means.** Both alternatives are open questions, and a negative answer to either one gives a positive answer to the other. Nothing here shows that they exclude each other. For `Sp_2g(Z)` with `g >= 5` and `SL_d(Z)` with `d >= 10` the first one holds if Thom, https://arxiv.org/abs/2612.24298 (15 December 2026, not refereed), is right (`sp10z-overgroups-have-mixing-nonsofic-actions`). That paper announces, without proof, an extension of its stability theorem to relative rank at least three, which would not include `SL_3(Z)`.
+**What it means.** Both alternatives are open questions, and a negative answer to either one gives a positive answer to the other. Nothing here shows that they exclude each other. For `Sp_2g(Z)` with `g >= 5` and `SL_d(Z)` with `d >= 6` the first one holds if Thom, https://arxiv.org/abs/2612.24298 (15 December 2026, not refereed), is right (`sp10z-overgroups-have-mixing-nonsofic-actions`, `sl6z-has-nonsofic-doubles-and-mixing-actions`). For `SL_d(Z)`, `d >= 6`, the action on `K` itself is then not sofic, and no `E` as above is sofic (`hill-extensions-over-sl6z-are-nonsofic`), so these extensions do not give the second alternative there. That paper announces, without proof, an extension of its stability theorem to relative rank at least three, which would not include `SL_3(Z)`.
 
 **What does not follow.** It is not decided which alternative holds for `SL_3(Z)`. Nothing is said about hyperlinearity.
 
