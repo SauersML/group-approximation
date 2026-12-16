@@ -149,9 +149,10 @@ alignment:
       module: FirstOrderRadicalClass.Challenge
       status: "compiled under Lean 4.37.0, commit 16879642e, run 49856697198"
       note: >-
-        A stronger form that is not asked for in the first question: one sentence is enough, and the
-        class is closed under Cartesian products. It does not answer the last question of the
-        problem, because it says nothing about infinite cyclic groups.
+        A stronger form that is not asked for in the first question: one sentence is enough. It also
+        states closure under Cartesian products, which holds for every radical class defined by
+        first-order sentences. It does not answer the last question of the problem, because it says
+        nothing about infinite cyclic groups.
 
 acknowledgements: >-
   Built on Lean 4 and Mathlib. The question is due to B. I. Plotkin.

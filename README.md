@@ -45,8 +45,8 @@ and the definitions in that file.
 
 1. `first_question`: there is a set of first-order sentences in the language of groups such that the class of all groups
    satisfying them is radical, contains a group that is not locally finite, and is not the class of all groups.
-2. `one_sentence`, a stronger form: a single sentence is enough, and the class is also closed under Cartesian products of
-   any number of factors.
+2. `one_sentence`, a stronger form: a single sentence is enough. It also states that the class is closed under Cartesian
+   products of any number of factors, which holds for every radical class defined by first-order sentences.
 
 We do not know the classes in Bergman's letter. A class of groups is a property of the groups in one universe `u`; the theorems hold for every `u`.
 
