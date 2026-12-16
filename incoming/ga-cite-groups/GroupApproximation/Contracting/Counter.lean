@@ -105,6 +105,9 @@ theorem q_loop_end {r : ZMod P} {i : Fin (u r)} (h : ¬i.1 + 1 < u r) :
 theorem q_loop_back {r : ZMod P} {i : Fin (u r)} {j : ZMod P} (h : ¬i.1 + 1 < u r) (hj : j ≠ 0) :
     qFun (.loop r i j : Letter P u) = .loop r ⟨0, pos_of_fin i⟩ j := (dif_neg h).trans (if_neg hj)
 
+theorem qInv_loop_pos {r : ZMod P} {i : Fin (u r)} {j : ZMod P} (h : 0 < i.1) :
+    qInv (.loop r i j : Letter P u) = .loop r ⟨i.1 - 1, Nat.lt_of_le_of_lt (Nat.sub_le _ _) i.2⟩ j := if_pos h
+
 theorem qInv_loop_start {r : ZMod P} {i : Fin (u r)} (h : ¬0 < i.1) :
     qInv (.loop r i 0 : Letter P u) = .read r := (if_neg h).trans (if_pos rfl)
 
@@ -130,7 +133,7 @@ theorem qInv_qFun : ∀ a : Letter P u, qInv (qFun a) = a
   | .loop r i j => by
     by_cases h : i.1 + 1 < u r
     · rw [q_loop_lt j h]
-      exact (if_pos (Nat.succ_pos i.1)).trans
+      exact (qInv_loop_pos (i := ⟨i.1 + 1, h⟩) (Nat.succ_pos i.1)).trans
         (congrArg (fun k => Letter.loop r k j) (Fin.ext (Nat.add_sub_cancel (n := i.1) (m := 1))))
     · have h1 : u r - 1 = i.1 := by
         have h2 := i.2

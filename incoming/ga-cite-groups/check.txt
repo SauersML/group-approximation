@@ -1,4 +1,4 @@
-# ga-cite-groups, 2026-12-16 15:13: A contracting group with unsolvable conjugacy problem: first draft of all files
+# ga-cite-groups, 2026-12-16 17:40: A contracting group with unsolvable conjugacy problem: first draft of all files
 GroupApproximation.Contracting.ConjugacyStatement
 GroupApproximation.Contracting.Words ContractingGroup.Conjugacy.computablePred_of_closure_eq
 GroupApproximation.Contracting.Gates ContractingGroup.Conjugacy.IsTripleSet.isContracting
