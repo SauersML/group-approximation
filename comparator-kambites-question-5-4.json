@@ -1,0 +1,6 @@
+{
+  "challenge_module": "KambitesQuestion54.Challenge",
+  "solution_module": "KambitesQuestion54.Solution",
+  "theorem_names": ["KambitesQuestion54.exists_sofic_nonsofic_same_unit_action"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
