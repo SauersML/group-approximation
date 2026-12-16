@@ -1,0 +1,6 @@
+{
+  "challenge_module": "FirstOrderRadicalClass.Challenge",
+  "solution_module": "FirstOrderRadicalClass.Solution",
+  "theorem_names": ["FirstOrderRadicalClass.first_question", "FirstOrderRadicalClass.one_sentence"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
