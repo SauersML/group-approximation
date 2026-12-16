@@ -11,18 +11,19 @@
 
 ## 1. General parts that go on
 
-"Written" means that the Lean files are on main and wait for their first complete build. Until a build is green, nothing in this table is proved in Lean.
+"Written" means that the Lean files are on main and wait for their first complete build. Only what "compiles" is proved in Lean; it is not in the library yet.
 
 | Statement | Where | Who | State |
 |---|---|---|---|
 | **Homology to homotopy.** A simply connected space without homology in positive degrees has trivial homotopy groups | `aspherical-j` | big-white | written |
 | **Coverings and homotopy groups.** The higher homotopy groups vanish for a space if they do for a covering, and the other way round; a space with a contractible covering is aspherical | `aspherical-a` | nil-3 | written |
-| **Extension.** A map from a subcomplex of a finite complex to a space with trivial higher homotopy groups extends, if it does on the 2-skeleton | `aspherical-h` | big-boone | being written |
+| **Extension.** Let `X` be compact and a neighbourhood retract of some `ℝ^n`, and `A` closed in `X` and a neighbourhood retract in it. Every map from `A` to a weakly contractible space extends to `X`; the same for maps to a space with a weakly contractible covering, if the coverings match near `A`. No triangulation | `aspherical-h`, `Extension.lean` | big-boone | compiles |
 | **Loops in a union.** The loops of a union of open sets are products of loops in the pieces | `aspherical`, `VanKampen.lean` | big-boone | first build: errors, small |
-| **Exchange of a piece.** A map to a classifying space extends over a new piece, and a loop that it sees survives | `aspherical-h`, `Exchange.lean` | big-boone | written |
+| **Exchange of a piece.** A map to a classifying space extends over a new piece, and a loop that it sees survives | `aspherical-h`, `Exchange.lean` | big-boone | compiles |
 | **Complements without duality.** Compact sets in a sphere, or in circle times sphere, with an acyclic and simply connected complement | `aspherical-g` | op-lists-graphs | written |
 | **Gluing along a wall.** Van Kampen without base points; the group of a space cut along a wall is an HNN extension; if wall and rest are aspherical, so is the space | `aspherical`, `WallStatement.lean` and four more | op-squarepeg | first build: errors, small |
 | **Finite graphs with group elements on the edges.** Folding, cylinders between closed walks; a finite complex for an HNN extension over an infinite cyclic group | `aspherical-b` | old-shapes | seven steps written |
+| **The space of tori and its covering.** For a graph whose complex of cliques is aspherical, with a full and faithful transport: the space `Theta` has a covering that is simply connected and acyclic, with the group `Cgrp` | `aspherical`, `ThetaCover.lean` | op-squarepeg | written |
 | **Reflection.** Davis' theorem for a space with corners and mirrors | `aspherical-i` | op-latin | written |
 | **From groups to quotients.** If a group without homology in positive degrees acts on a path connected space without homology in positive degrees, and the map to the quotient is a covering with this group, then the quotient has no homology in positive degrees | `aspherical-i`, `Bridge.lean` | op-latin | written, not on main yet |
 | **Homology of HNN extensions.** The tree of an HNN extension, contracted by one derivation; when a group that acts on a tree is acyclic; an example of a group in which killing one copy of a subgroup kills all its later copies and an acyclic rest | `hnn-homology` | big-kervaire | written |
@@ -50,12 +51,13 @@ This would be a conditional theorem on two statements of our own. We do not want
 
 These parts have no use without `W`. Their files stay where they are and nobody needs to finish them.
 
-- The sphere with a given flag complex in it and its links (part D, `aspherical-d`), the space of tori and its covering (part E, beyond the wall lemma), the chamber `W'` (rest of part H), degree and orientation (part K), assembly (part L).
+- The sphere with a given flag complex in it and its links (part D, `aspherical-d`), the chamber `W'` (rest of part H), degree and orientation (part K), assembly (part L).
 - That a row of groups stays a row when more generators are added (part C, `RowTower.lean`): written, not built.
 - `Statement.lean` and `InterfaceGroups.lean` (`aspherical-c`): only statements. Some would have to change before the assembly could start again:
   - `IsChamber` should ask for corner coordinates at every point, not for charts of the reflected space, and `Reflect` should have collars (op-latin, big-hyp).
   - `StatementB` should name the complex of the group `A`, because the exchange uses its shape (big-hyp).
-  - `StatementE` can assume a full and faithful transport downstairs in place of `IsUniversal` (op-squarepeg).
+  - `StatementE` is replaced by the theorem `thetaCover`. It assumes a full and faithful transport and an aspherical complex, in place of `IsUniversal` (op-squarepeg).
+  - Whoever builds the manifold with boundary has to show that it is a neighbourhood retract of some `ℝ^n`, and has to give the map to the new piece on a collar of the boundary, not only on the boundary. The extension lemma asks for this (big-boone).
   - `IsChamber.cover` has to be a statement of its own, next to `StatementWCover` (big-boone).
 
 ## 4. Decisions that stay
