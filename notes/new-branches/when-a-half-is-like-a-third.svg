@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 640" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Three rows of circles with the numbers 1 to 20. Circles of the same colour in one row stand for parts that are the same group. First row: same last digit. Second row: same number of prime factors. Third row: all parts from 2 on have one colour, 1 has another.">
+<rect width="1080" height="640" fill="#ffffff"/>
+<text x="540" y="36" font-size="19" text-anchor="middle" fill="#222" >Circle n is the part of index n. Same colour in one row: the same group.</text>
+<text x="40" y="86" font-size="20" text-anchor="start" fill="#222" font-weight="bold">The last digit</text>
+<text x="40" y="111" font-size="16" text-anchor="start" fill="#444" >the same exactly if the numbers end in the same digit</text>
+<circle cx="92.0" cy="148" r="20" fill="#1f77b4"/>
+<text x="92" y="154" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">1</text>
+<circle cx="191.5" cy="148" r="20" fill="#d17b0f"/>
+<text x="192" y="154" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">2</text>
+<circle cx="291.0" cy="148" r="20" fill="#2e8b57"/>
+<text x="291" y="154" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">3</text>
+<circle cx="390.5" cy="148" r="20" fill="#c0392b"/>
+<text x="390" y="154" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">4</text>
+<circle cx="490.0" cy="148" r="20" fill="#7d5ba6"/>
+<text x="490" y="154" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">5</text>
+<circle cx="589.5" cy="148" r="20" fill="#8c564b"/>
+<text x="590" y="154" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">6</text>
+<circle cx="689.0" cy="148" r="20" fill="#c45aa0"/>
+<text x="689" y="154" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">7</text>
+<circle cx="788.5" cy="148" r="20" fill="#5f6b76"/>
+<text x="788" y="154" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">8</text>
+<circle cx="888.0" cy="148" r="20" fill="#8a8f1a"/>
+<text x="888" y="154" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">9</text>
+<circle cx="987.5" cy="148" r="20" fill="#118f9e"/>
+<text x="988" y="154" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">10</text>
+<circle cx="92.0" cy="198" r="20" fill="#1f77b4"/>
+<text x="92" y="204" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">11</text>
+<circle cx="191.5" cy="198" r="20" fill="#d17b0f"/>
+<text x="192" y="204" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">12</text>
+<circle cx="291.0" cy="198" r="20" fill="#2e8b57"/>
+<text x="291" y="204" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">13</text>
+<circle cx="390.5" cy="198" r="20" fill="#c0392b"/>
+<text x="390" y="204" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">14</text>
+<circle cx="490.0" cy="198" r="20" fill="#7d5ba6"/>
+<text x="490" y="204" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">15</text>
+<circle cx="589.5" cy="198" r="20" fill="#8c564b"/>
+<text x="590" y="204" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">16</text>
+<circle cx="689.0" cy="198" r="20" fill="#c45aa0"/>
+<text x="689" y="204" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">17</text>
+<circle cx="788.5" cy="198" r="20" fill="#5f6b76"/>
+<text x="788" y="204" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">18</text>
+<circle cx="888.0" cy="198" r="20" fill="#8a8f1a"/>
+<text x="888" y="204" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">19</text>
+<circle cx="987.5" cy="198" r="20" fill="#118f9e"/>
+<text x="988" y="204" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">20</text>
+<text x="40" y="276" font-size="20" text-anchor="start" fill="#222" font-weight="bold">Counting prime factors</text>
+<text x="40" y="301" font-size="16" text-anchor="start" fill="#444" >the same exactly if the numbers have equally many prime factors, counted with repetition</text>
+<circle cx="92.0" cy="338" r="20" fill="#5f6b76"/>
+<text x="92" y="344" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">1</text>
+<circle cx="191.5" cy="338" r="20" fill="#1f77b4"/>
+<text x="192" y="344" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">2</text>
+<circle cx="291.0" cy="338" r="20" fill="#1f77b4"/>
+<text x="291" y="344" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">3</text>
+<circle cx="390.5" cy="338" r="20" fill="#d17b0f"/>
+<text x="390" y="344" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">4</text>
+<circle cx="490.0" cy="338" r="20" fill="#1f77b4"/>
+<text x="490" y="344" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">5</text>
+<circle cx="589.5" cy="338" r="20" fill="#d17b0f"/>
+<text x="590" y="344" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">6</text>
+<circle cx="689.0" cy="338" r="20" fill="#1f77b4"/>
+<text x="689" y="344" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">7</text>
+<circle cx="788.5" cy="338" r="20" fill="#2e8b57"/>
+<text x="788" y="344" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">8</text>
+<circle cx="888.0" cy="338" r="20" fill="#d17b0f"/>
+<text x="888" y="344" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">9</text>
+<circle cx="987.5" cy="338" r="20" fill="#d17b0f"/>
+<text x="988" y="344" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">10</text>
+<circle cx="92.0" cy="388" r="20" fill="#1f77b4"/>
+<text x="92" y="394" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">11</text>
+<circle cx="191.5" cy="388" r="20" fill="#2e8b57"/>
+<text x="192" y="394" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">12</text>
+<circle cx="291.0" cy="388" r="20" fill="#1f77b4"/>
+<text x="291" y="394" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">13</text>
+<circle cx="390.5" cy="388" r="20" fill="#d17b0f"/>
+<text x="390" y="394" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">14</text>
+<circle cx="490.0" cy="388" r="20" fill="#d17b0f"/>
+<text x="490" y="394" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">15</text>
+<circle cx="589.5" cy="388" r="20" fill="#c0392b"/>
+<text x="590" y="394" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">16</text>
+<circle cx="689.0" cy="388" r="20" fill="#1f77b4"/>
+<text x="689" y="394" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">17</text>
+<circle cx="788.5" cy="388" r="20" fill="#2e8b57"/>
+<text x="788" y="394" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">18</text>
+<circle cx="888.0" cy="388" r="20" fill="#1f77b4"/>
+<text x="888" y="394" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">19</text>
+<circle cx="987.5" cy="388" r="20" fill="#2e8b57"/>
+<text x="988" y="394" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">20</text>
+<text x="40" y="466" font-size="20" text-anchor="start" fill="#222" font-weight="bold">All parts, but not the whole</text>
+<text x="40" y="491" font-size="16" text-anchor="start" fill="#444" >all proper parts are the same, but not the same as the whole</text>
+<circle cx="92.0" cy="528" r="20" fill="#1f77b4"/>
+<text x="92" y="534" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">1</text>
+<circle cx="191.5" cy="528" r="20" fill="#d17b0f"/>
+<text x="192" y="534" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">2</text>
+<circle cx="291.0" cy="528" r="20" fill="#d17b0f"/>
+<text x="291" y="534" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">3</text>
+<circle cx="390.5" cy="528" r="20" fill="#d17b0f"/>
+<text x="390" y="534" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">4</text>
+<circle cx="490.0" cy="528" r="20" fill="#d17b0f"/>
+<text x="490" y="534" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">5</text>
+<circle cx="589.5" cy="528" r="20" fill="#d17b0f"/>
+<text x="590" y="534" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">6</text>
+<circle cx="689.0" cy="528" r="20" fill="#d17b0f"/>
+<text x="689" y="534" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">7</text>
+<circle cx="788.5" cy="528" r="20" fill="#d17b0f"/>
+<text x="788" y="534" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">8</text>
+<circle cx="888.0" cy="528" r="20" fill="#d17b0f"/>
+<text x="888" y="534" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">9</text>
+<circle cx="987.5" cy="528" r="20" fill="#d17b0f"/>
+<text x="988" y="534" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">10</text>
+<circle cx="92.0" cy="578" r="20" fill="#d17b0f"/>
+<text x="92" y="584" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">11</text>
+<circle cx="191.5" cy="578" r="20" fill="#d17b0f"/>
+<text x="192" y="584" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">12</text>
+<circle cx="291.0" cy="578" r="20" fill="#d17b0f"/>
+<text x="291" y="584" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">13</text>
+<circle cx="390.5" cy="578" r="20" fill="#d17b0f"/>
+<text x="390" y="584" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">14</text>
+<circle cx="490.0" cy="578" r="20" fill="#d17b0f"/>
+<text x="490" y="584" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">15</text>
+<circle cx="589.5" cy="578" r="20" fill="#d17b0f"/>
+<text x="590" y="584" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">16</text>
+<circle cx="689.0" cy="578" r="20" fill="#d17b0f"/>
+<text x="689" y="584" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">17</text>
+<circle cx="788.5" cy="578" r="20" fill="#d17b0f"/>
+<text x="788" y="584" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">18</text>
+<circle cx="888.0" cy="578" r="20" fill="#d17b0f"/>
+<text x="888" y="584" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">19</text>
+<circle cx="987.5" cy="578" r="20" fill="#d17b0f"/>
+<text x="988" y="584" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">20</text>
+</svg>
