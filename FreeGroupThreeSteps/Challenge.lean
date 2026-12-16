@@ -14,7 +14,7 @@ public import Mathlib.GroupTheory.FreeGroup.Basic
 # A question of Deroin, Navas and Rivas on free groups
 
 B. Deroin, A. Navas and C. Rivas, *Groups, Orders, and Dynamics*, arXiv:1408.5805,
-Question 2.2.45:
+version 3, page 93, Question 2.2.45:
 
 > Do there exist `k > 2` and a finitely-generated, proper subsemigroup `P` of `F_n` such that
 > every element of `F_n` can be written in the form `f_1 f_2^{-1} f_3 ⋯ f_k^{(-1)^{k+1}}`, with all

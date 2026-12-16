@@ -15,7 +15,7 @@ The authors of the question conjectured the opposite answer. The proof is one el
 
 ## The question
 
-B. Deroin, A. Navas and C. Rivas, *Groups, Orders, and Dynamics*, arXiv:1408.5805, Question 2.2.45. After a proof of
+B. Deroin, A. Navas and C. Rivas, *Groups, Orders, and Dynamics*, arXiv:1408.5805, version 3, page 93, Question 2.2.45. After a proof of
 Kielak's theorem they write that it "still leaves open the following question, for which we conjecture a negative
 answer":
 
