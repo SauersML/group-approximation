@@ -10,7 +10,7 @@ Yes. Think of Hilbert's hotel, which is full and still finds a room: every guest
 
 Which orders can be reached?
 
-- On the infinite chessboard: **every order whatsoever.** In the finite puzzle, with the hole back at its place, half of all orders are impossible. Here several holes can come in at once, and if two holes change places, nobody sees it.
+- On the infinite chessboard: **every order whatsoever.** In the finite puzzle, with the hole back at its place, half of all orders are impossible. Here several holes can come in at once, and if two holes change places, nobody sees it. Even one single hole is enough, if it may make infinitely many moves: it finishes one square ring after the other, and if two tiles are left in the wrong order, it pushes this mistake farther and farther out, until it is nowhere.
 - On an infinite ladder, infinitely many tiles cannot change from the left side to the right side, because all of them would have to use the same few squares in the middle. This is the only obstacle.
 - In a corridor, where the squares form a single row, tiles cannot pass each other. If three corridors meet in one square, tiles can be exchanged there, but far out in each corridor the old order remains, only shifted. The possible orders form a famous group, found by Houghton in 1978 for quite different reasons.
 - On a line that is infinite in both directions one can only shift. In a row that begins somewhere and never ends nothing can change at all. On a square with one corridor there are only 6 orders.
@@ -20,6 +20,12 @@ Apart from a row that is infinite on one or both sides, and finite boards with o
 ## Six boards
 
 ![Six infinite boards and what can be reached on them](boards.svg)
+
+## One hole is enough
+
+![One hole puts one square ring after the other in order](onehole.svg)
+
+On the infinite chessboard one single hole is enough for every order. On boards with several ways to infinity more may be needed. The picture is a simulation on a window of 23 × 23 squares. Only the colours are put in order here; the theorem puts every single tile in its place. The moves are counted from the first picture on.
 
 ## Tame or wild
 
@@ -32,3 +38,4 @@ If all ways to infinity are corridors, the possible orders form a small, well un
 - [What can be reached](../../research/op-infinite-sliding-puzzles-reach-what-ends-allow.md), with [proof](../../research/op-infinite-sliding-puzzles-reach-what-ends-allow-proof.md)
 - [What the group knows about the board](../../research/op-infinite-puzzle-boards-told-apart-by-ends.md), with [proof](../../research/op-infinite-puzzle-boards-told-apart-by-ends-proof.md)
 - [Tame or wild](../../research/op-infinite-puzzle-groups-houghton-or-huge.md), with [proof](../../research/op-infinite-puzzle-groups-houghton-or-huge-proof.md)
+- [One hole is enough on the infinite chessboard](../../research/op-one-hole-is-enough-on-the-infinite-chessboard.md), with [proof](../../research/op-one-hole-is-enough-on-the-infinite-chessboard-proof.md)
