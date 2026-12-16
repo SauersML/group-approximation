@@ -1,0 +1,40 @@
+---
+rg: 2
+id: qi-of-fp-groups-is-not-recursively-enumerable
+kind: claim
+title: "Quasi-isometry of finitely presented groups cannot be found by search: neither the quasi-isometric pairs nor the other pairs of finite presentations are recursively enumerable"
+distinct_from:
+  quasi-isometry-of-groups-is-universal-k-sigma: "That is about all finitely generated groups and Borel reductions. This is about finite presentations and algorithms."
+  arithmetical-complexity-table-of-group-properties: "That lists properties of one group. This is about a relation between two groups."
+artifacts:
+  - research/artifacts/shapes/qi-of-fp-groups-not-enumerable-proof.md
+---
+
+**In plain words.** If two finitely presented groups are isomorphic, one can find it out: search through all possible dictionaries between the generators until one works. The same is true if they become isomorphic after passing to subgroups of finite index and dividing by finite subgroups. If two groups have the same large-scale shape, no search will tell you in general. There is no list of constructions, however clever, from which all pairs of finitely presented groups of the same shape arise.
+
+**Theorem.** There is an algorithm that turns each word `w` in the generators of a certain finitely presented group `U` with unsolvable word problem into two finite presentations, of groups `A_w` and `B_w`, such that
+
+- if `w != 1` in `U`, then `A_w` and `B_w` are quasi-isometric, and even bi-Lipschitz equivalent;
+- if `w = 1` in `U`, then `A_w` and `B_w` are not quasi-isometric.
+
+`A_w` and `B_w` are torsion-free, have finite classifying spaces, and are central extensions by `Z` of the same finitely presented group `K_w`; `B_w` is the product `K_w x Z`.
+
+**Consequences.**
+
+- The set of pairs of finite presentations of quasi-isometric groups is not recursively enumerable. Its complement is not recursively enumerable either, because a group is quasi-isometric to the trivial group exactly when it is finite, and finiteness of finite presentations is semidecidable but not decidable.
+- *No list of moves.* Let `E` be a recursively enumerable set of pairs of finite presentations, all of them quasi-isometric. Then there is a word `w` such that `A_w` and `B_w` are quasi-isometric and the pair is not in `E`. For instance: `E` may be all pairs that one gets from each other by finitely many steps out of a computable list of constructions.
+- *No proof in general.* Let `T` be a consistent, recursively axiomatized theory in which the theorem can be proved, such as ZFC if it is consistent. Then there are a `w` with `A_w` and `B_w` quasi-isometric for which `T` does not prove it. (If `T` proved it for all `w != 1`, then, since `T` proves every true equation `w = 1`, one could decide the word problem of `U`.)
+- The same holds for bi-Lipschitz equivalence, and for the question whether a central extension by `Z` of a finitely presented group is quasi-isometric to the product.
+- By contrast, isomorphism, commensurability, and commensurability up to finite kernels are recursively enumerable for finite presentations.
+
+**Upper bound.** Quasi-isometry of finite presentations is a `Sigma^0_3` relation. The exact place between this and the bounds above is open here.
+
+**Why it is true.** Take the relation `[a,b] = w t` with a new central element `t`. If `w = 1`, then `a`, `b`, `t` generate a Heisenberg group: walking around a large square lifts you by its area, and no distortion of the landscape can hide this. If `w != 1`, then `w` has infinite order, the square never closes, and `a`, `b` generate a free group. On a free group the commutator can be "counted" by a quasi-morphism, a function that is additive up to a bounded error. With it the twist can be combed away, and the group looks like a product. So the twist is visible exactly when `w = 1`, and equality in `U` is what a search can find, and inequality is what it cannot find.
+
+**What was known.** G. Arzhantseva, J.-F. Lafont and A. Minasyan, *Isomorphism versus commensurability for a class of finitely presented groups*, https://arxiv.org/abs/1109.2225, note in Lemma 6.1 that the quasi-isometry problem for finite presentations is unsolvable, by the case of the trivial group, and write that the relative complexity of such problems would be of interest. That bounded classes give products up to quasi-isometry is due to S. Gersten. D. Collins and C. Miller, *The word problem in groups of cohomological dimension less than four* (Groups St Andrews 1997), showed that the groups of Boone and Britton are towers of HNN extensions over free groups. On 16 December 2026 we made three web searches for the theorem and found no earlier answer; mostly excerpts were read, and no priority is claimed.
+
+**Status.** The proof is written out in full (`research/artifacts/shapes/qi-of-fp-groups-not-enumerable-proof.md`) by an AI agent. Until a second reader has been through it line by line, it is not entered as a route. No human expert and no proof assistant has checked it.
+
+## Attempts
+
+- *Up to `Sigma^0_3`.* With central extensions by `Z` one cannot go beyond `Sigma^0_2`: "there is a constant `C` with `|h(w)| <= C|w|` for all loops `w`" is of this form, because loops can be enumerated. Rigid groups do not help either, because for them quasi-isometry comes down to an isomorphism and such an inequality. For the third level one needs finitely presented groups in one quasi-isometry class which are not connected by any computable list of reasons, and whose distances themselves cannot be computed.
