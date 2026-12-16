@@ -23,7 +23,7 @@ artifacts:
 
 **Known, so not asked.** There is a greatest degree (`top-imitation-degree-is-never-decidable`), and there are groups of which neither is below the other (`lamp-degrees-are-ordered-by-divisibility`).
 
-**Other claims that belong here.** `imitation-order-carries-the-sofic-radical`, `copies-of-a-hyperbolic-group-are-logarithmically-apart`, `sofic-radical-does-not-determine-the-imitation-degree`, `imitation-degree-detects-sofic-actions`, `lamps-in-the-radical-keep-the-full-degree`, `lamp-groups-are-not-below-groups-with-central-radical`, `symplectic-covers-are-ordered-by-divisibility`, `graph-products-of-d-have-shares-zero-or-one-over-k`.
+**Other claims that belong here.** `imitation-order-carries-the-sofic-radical`, `copies-of-a-hyperbolic-group-are-logarithmically-apart`, `sofic-radical-does-not-determine-the-imitation-degree`, `imitation-degree-detects-sofic-actions`, `lamps-in-the-radical-keep-the-full-degree`, `lamp-groups-are-not-below-groups-with-central-radical`, `below-lamp-groups-the-radical-has-no-finite-classes`, `binary-lamp-degrees-of-all-pairs-are-directed`, `symplectic-covers-are-ordered-by-divisibility`, `graph-products-of-d-have-shares-zero-or-one-over-k`.
 
 **The same question for the stronger relation.** For "below in one piece", which means `c(G|H) = 1`, a minimal nonsofic group exists if and only if the smallest obstructions to soficity stay bounded below some nonsofic group (`bounded-obstructions-give-minimal-nonsofic-groups`). That proof does not work for the relation `<=` of this claim.
 

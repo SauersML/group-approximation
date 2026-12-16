@@ -16,6 +16,6 @@ These groups `H` are exactly the central extensions of sofic groups. If `H/Z` is
 
 **Example.** No `W_A` is below any of the groups `E_g` and `E_(g,m)` of `symplectic-covers-are-ordered-by-divisibility`, for all `g` and `m`, since they are central extensions of `Sp(2g,Z)`. For `m = 4` and `g >= 5` the radical has order `2` (given Thom's preprint, see there), and every quasi-identity of it holds in the radical of `W_(Z/2)`; so the radicals alone do not show this.
 
-**Consequence for `nonsofic-group-strictly-below-binary-lamps`.** A nonsofic group with central sofic radical that lies below `W_(Z/2)` would lie strictly below it. We do not know one.
+**Consequence for `nonsofic-group-strictly-below-binary-lamps`.** A nonsofic group with central sofic radical that lies below `W_(Z/2)` would lie strictly below it. But there is none: by `below-lamp-groups-the-radical-has-no-finite-classes` such a group is not below `W_(Z/2)` either. So the two kinds of groups can never be compared.
 
 **Meaning.** A label in the radical of `H` that is central cannot be changed by moving to another point. So it is an honest function on the points, and the theorem of Kun and Thom applies to it as in the case without labels.
