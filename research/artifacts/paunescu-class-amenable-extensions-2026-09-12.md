@@ -2,7 +2,7 @@
 
 Lane `ex-nonsofic-action-entropy`, 2026-09-12. Handwritten proofs, nothing run.
 Supports `paunescu-class-closed-under-amenable-extensions` and
-`hyperbolic-3-manifold-groups-in-paunescu-class`. Status: proved here, unreviewed.
+`hyperbolic-3-manifold-groups-in-paunescu-class`. Status: proved here; reviewed 2026-12-15 (Section 1). Embeddings are trace preserving.
 
 **Bounded novelty check.** Not stated in Păunescu (arXiv:1002.0605v5, Section 3: amenable
 groups, free groups, amalgams over amenable subgroups, treeable groups), Alpeev
@@ -57,14 +57,17 @@ missing rows and columns gives a permutation `P_F(g)` with
 fixed-point fraction by at most `|F ∖ g^{-1}F| / |F|`.
 
 **Step 3 (limit).** `Q` is amenable, so there are finite `F_m` with `|gF_m Δ F_m| / |F_m| → 0` for
-every `g`. Enumerate `G` and a countable weakly dense set of `f`'s. For each `m` choose a finite
-stage `k_m` of `Θ_N` that is `1/m`-accurate, in trace and multiplicativity, on the finitely many
+every `g`. Enumerate `G` and a countable `G`-invariant weakly dense unital ∗-algebra `A_0` of `f`'s over `Q(i)`;
+fix diagonal lifts of `Θ_N(f)` bounded by `‖f‖` and permutation lifts of `Θ_N(u_h)`. For each `m` choose a finite
+stage `k_m` of `Θ_N` that is `1/m`-accurate, in the ∗-algebra operations (sums, scalar multiples, adjoints, products)
+and in the traces of the products `f u_h`, on the finitely many
 elements `α_(s(q)^{-1})(f_i)` and `u_(h(g_j,q))` with `i, j <= m`, `q ∈ F_m`. The resulting maps
-into `M_(|F_m| n_(k_m))` send each `f` to a diagonal matrix and each `u_g` to a permutation, and by
-Steps 1 and 2 they are asymptotically multiplicative and asymptotically trace preserving on `𝒜`.
-In the ultraproduct over `m` they define a trace-preserving ∗-homomorphism on `𝒜` with
-`L^∞(X)` in the diagonal and `u_g` in the permutations. It extends to the von Neumann crossed
-product. ∎
+into `M_(|F_m| n_(k_m))` send each `f ∈ A_0` to a diagonal matrix and each `u_g` to a permutation, and by
+Steps 1 and 2 they are asymptotically multiplicative and asymptotically trace preserving on
+`A_0 ⋊_alg G`. In the ultraproduct over `m` they define a trace-preserving ∗-homomorphism on
+`A_0 ⋊_alg G`, with `A_0` in the diagonal and `u_g` in the permutations. Since `A_0 ⋊_alg G` is weakly
+dense, it extends to the von Neumann crossed product. The diagonal is closed in the 2-norm, so
+`L^∞(X)` lands in it. ∎
 
 ## 2. Consequences
 
@@ -90,13 +93,15 @@ lcsc group are measure equivalent, so the non-cocompact lattices follow. ∎
 
 So every p.m.p. action of a lattice of `PSL_2(C)` is sofic, and its crossed product embeds in
 `R^ω`. These groups have cost `1` (infimal) and are not treeable, and a closed hyperbolic 3-manifold
-group does not split over an amenable subgroup, so none of the earlier permanence results reached
-them. The cusped case can also be read off directly from virtual fibering of cusped manifolds
+group does not split over an amenable subgroup, so none of the permanence results recorded earlier in this
+graph reached them. The cusped case can also be read off directly from virtual fibering of cusped manifolds
 (Wise), which is not imported here and is not needed.
 
 **Remark 2.3 (no Kazhdan groups).** An amenable quotient of a group with property (T) is finite, so
 Theorem 1.1 produces no infinite Kazhdan group in 𝒮 beyond finite extensions of Kazhdan groups
-already there. Every group known to lie in 𝒮 has the Haagerup property.
+already there. *Corrected 2026-12-15:* a sentence here said that every group known to lie
+in 𝒮 has the Haagerup property. That is false: `Z^2 ⋊ SL_2(Z)` is an amalgam of amenable groups over an amenable
+subgroup, so it lies in 𝒮, and it is not Haagerup, by relative property (T).
 
 **Remark 2.4 (what this says about the roots).** The mixing root and the `SL_3(Z)` root need groups
 outside 𝒮. Theorem 1.1 shows nonsoficity of actions cannot be created by amenable extensions:

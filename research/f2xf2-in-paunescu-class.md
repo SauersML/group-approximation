@@ -46,3 +46,7 @@ and it implies soficity of all of them, including Radu's lattice
   problem (Fournier-Facio and Willett, arXiv:2603.18456, after Question 1.6).
 * **What a proof would also give (ga-actions, 2026-12-15).** Every action of a product of two free groups on a countable set would be
   sofic, so every countable group, sofic or not, would be left-right sofic (`product-free-set-actions-via-f2xf2-paunescu-class`).
+* **Convexity of the space of models (ga-actions, 2026-12-15).** Live. Models of one free factor can be mixed by disjoint union, and the
+  action is sofic if and only if some measure on them is almost invariant under relabelling by the other factor
+  (`nonsofic-f-x-f-actions-have-lipschitz-certificates`). If the other factor were amenable, averaging would give such a measure; for a free
+  factor no way to find one is known. It would be enough to treat all actions in one weak neighborhood of the trivial action.

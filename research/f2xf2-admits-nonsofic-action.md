@@ -36,3 +36,24 @@ nonsofic action of a sofic group with the Haagerup property.
 * **The Lean counterexample for commuting actions.** Does not apply. `commuting-sofic-actions-need-not-combine` uses a Kazhdan group, and
   its action becomes sofic when it is pulled back to a product of free groups (see the attempts of
   `product-of-free-groups-set-actions-are-sofic`).
+* **A Kazhdan group acting inside (ga-actions, 2026-12-15).** Dies, also up to measure equivalence and restriction. `F_2 × F_2` has the
+  Haagerup property, so no ergodic p.m.p. relation with infinite classes and property (T) has a cocycle into it with trivial kernel
+  (`sofic-action-permanence-misses-kazhdan-groups`). So no orbit relation of a free action of `F_2 × F_2`, restricted to any set, contains
+  the relation of a free action of a group with an infinite Kazhdan subgroup. Such nonsofic groups give no seed for
+  `free-action-containing-nonsofic-group-relation-is-nonsofic`.
+* **Relative property (T) (ga-actions, 2026-12-15).** Dies. A group with the Haagerup property has no infinite subgroup with relative
+  property (T), and it has a mixing action with almost invariant
+  sets of measure `1/2`. So for no infinite subgroup of `F_2 × F_2` are almost invariant sets close to invariant ones in all actions.
+* **Nonsofic actions of `SL_d(Z)`, `d >= 6`, pulled back (ga-actions, 2026-12-15).** Dies. Thom's preprint gives nonsofic shifts over
+  `Q/C`, `Q = SL_d(Z)` (`sl6z-has-nonsofic-doubles-and-mixing-actions`). Pulled back along `F → Q`, with `F'` acting trivially, they are sofic,
+  because every action of a free group is. The same holds for stabilizers `C_1 × C_2`: the set is a product of an `F`-set and an `F'`-set.
+  Only stabilizers of left-right type remain, by `product-free-set-actions-reduce-to-left-right-actions`.
+* **A Kazhdan group acting through a quotient (ga-actions, 2026-12-15).** Live. For Hill's central extensions `E` of finite-index subgroups
+  of `SL_d(Z)`, `E` is left-right sofic if and only if one explicit `Z/n`-valued equation has a solution on some sofic action of `F × F'`
+  (`central-extension-left-right-sofic-iff-char-splits`). For `d >= 6` these `E` are not sofic, given Thom. His rigidity does not apply as it
+  stands: it corrects models in which relators fix most points, and here the relators only have to preserve the function. What is missing
+  is a reason why relators must fix most points in models of the two commuting free groups.
+* **What any proof must provide (ga-actions, 2026-12-15).** Live. An action is nonsofic if and only if, for one `c > 0` and every `n`, the models of ONE
+  free factor on `n` points carry Lipschitz functions that the generators of the other factor push up by `c` in total
+  (`nonsofic-f-x-f-actions-have-lipschitz-certificates`). Functions that depend continuously, with one modulus, on statistics of a fixed radius never
+  work. No candidate function is known. If there is a nonsofic action, there are some arbitrarily close to the trivial action.

@@ -11,7 +11,7 @@ artifacts:
 
 # Proof
 
-Full text: artifact Section 1. `α_g(f) = f∘g^{-1}`, `τ(f u_g) = δ_(g,1)∫f dμ`, `Q = G/N`,
+Full text: artifact Section 1. Embeddings are trace preserving, as in Păunescu's proofs. `α_g(f) = f∘g^{-1}`, `τ(f u_g) = δ_(g,1)∫f dμ`, `Q = G/N`,
 `s : Q → G` a section with `s(1) = 1`, `h(g,q) = s(gq)^{-1} g s(q) ∈ N`. Then
 `h(gg',q) = h(g,g'q)h(g',q)` and `h(g^{-1},gq) = h(g,q)^{-1}`.
 
@@ -31,11 +31,14 @@ Full text: artifact Section 1. `α_g(f) = f∘g^{-1}`, `τ(f u_g) = δ_(g,1)∫f
    blocks, missing `|F ∖ g^{-1}F|` blocks; completing it to a permutation moves it by at most
    `(2|F ∖ g^{-1}F|/|F|)^(1/2)` in `‖·‖_2` and moves the fixed-point fraction by at most
    `|F ∖ g^{-1}F|/|F|`.
-3. **Limit.** Take a Følner sequence `F_m` of `Q`. For each `m` choose a finite stage of `Θ_N`
-   accurate to `1/m` on the finitely many elements used by the first `m` words. The maps are
-   asymptotically multiplicative and trace preserving on `L^∞(X) ⋊_alg G`, send the base into
+3. **Limit.** Fix a countable `G`-invariant weakly dense unital ∗-algebra `A_0 ⊂ L^∞(X)` over `Q(i)`, lifts of `Θ_N(f)`, `f ∈ A_0`, to
+   diagonal matrices bounded by `‖f‖`, and lifts of `Θ_N(u_h)` to permutations. Take a Følner sequence `F_m` of `Q`. For each `m` choose a finite stage of `Θ_N`
+   accurate to `1/m`, in the ∗-algebra operations (sums, scalar multiples, adjoints,
+   products) and in the traces of the products `f u_h`, on the finitely many
+   elements of `A_0` and `N` used by the first `m` words. The maps are
+   asymptotically multiplicative and trace preserving on `A_0 ⋊_alg G`, send the base into
    diagonal matrices and each `u_g` to a permutation. The ultraproduct over `m` is a
-   trace-preserving ∗-homomorphism of the algebraic crossed product of the required shape, and it
-   extends to the von Neumann crossed product (GNS for the trace). So `G ↷ X` is sofic.
+   trace-preserving ∗-homomorphism of `A_0 ⋊_alg G` of the required shape, and it extends to the von
+   Neumann crossed product (GNS for the trace). The diagonal is closed in the 2-norm, so `L^∞(X)` lands in it. So `G ↷ X` is sofic.
 
 **Class statement.** If `N ∈ 𝒮`, every restriction `N ↷ X` is sofic, so every `G ↷ X` is sofic.

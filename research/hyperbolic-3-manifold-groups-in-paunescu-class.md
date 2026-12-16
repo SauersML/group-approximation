@@ -21,7 +21,13 @@ closed hyperbolic 3-manifolds virtually fiber (Agol), so a cocompact lattice is 
 amenable quotient and finite-index overgroups stay in `𝒮`; lattices of one group are measure
 equivalent.
 
-**Why it is worth a node.** Before this, `𝒮` was known to contain amenable groups, treeable groups,
+**Known before.** Every lattice in `PSL_2(C)` has property MD: Bowen--Tucker-Drob, arXiv:1105.0648, Theorem 1.4 and
+the text after it, with Agol, for closed manifolds; Fournier-Facio--Willett, arXiv:2603.18456, Theorem A.15 and
+Lemma A.6, in general. MD makes all actions sofic (Burton--Kechris, arXiv:1611.07921, 11.4, for free actions;
+Alekseev--Thom, arXiv:2512.15494, after Corollary E). The proof here does not use MD, and it also covers groups
+measure equivalent to a lattice.
+
+**What the graph's operations gave before.** `𝒮` was recorded here to contain amenable groups, treeable groups,
 amalgams over amenable subgroups, their subgroups and commensurable groups. Closed hyperbolic
 3-manifold groups are none of these: they have infimal cost `1` without being amenable, so they are
 not treeable, and they do not split over amenable subgroups. They are also exactly the groups where
