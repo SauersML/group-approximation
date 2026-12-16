@@ -2,9 +2,10 @@
 rg: 2
 id: brude-sasyk-amenable-quotient-permanence
 kind: route
-title: Apply the Brude--Sasyk extension theorem
+title: Apply the Brude--Sasyk extension theorem, and the direct proof for linear soficity over fields other than C
 target: amenable-quotient-preserves-metric-approximability
-requires: []
+requires:
+  - amenable-quotients-preserve-linear-soficity-every-field
 ---
 
 Source: Javier Brude and Roman Sasyk, *Metric approximations of unrestricted
@@ -26,6 +27,10 @@ inherits weak soficity, soficity, linear soficity, or hyperlinearity from
 to subgroups, so the extension inherits the property.
 
 For linear soficity the field is fixed throughout the corresponding clause.
+Over `C` the uniform constant in their proof is Arzhantseva--Paunescu,
+arXiv:1212.6780, Proposition 5.13. That proposition is about `C` only, so for
+every other field we use `amenable-quotients-preserve-linear-soficity-every-field`
+in place of the paper (corrected 2026-12-15).
 No finite generation, splitting, residual finiteness, or hypothesis on the
 extension action is imposed.
 
