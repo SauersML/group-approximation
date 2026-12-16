@@ -1,4 +1,4 @@
-# fm-rays, 2026-12-16 16:29: RayGraphs: PMap of the graphs with and without one more ray are not isomorphic
+# fm-rays, 2026-12-16 16:50: RayGraphs: PMap of the graphs with and without one more ray are not isomorphic
 GroupApproximation.RayGraphs.Defs
 GroupApproximation.RayGraphs.Letters
 GroupApproximation.RayGraphs.Rigidity RayGraphs.not_isFreeGroup_of_data RayGraphs.exists_free_normal

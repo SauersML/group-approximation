@@ -207,10 +207,12 @@ theorem contractible_slit [Nonempty (Fin n)] :
       continuous_toFun := ?_
       map_zero_left := ?_
       map_one_left := ?_ }⟩
-    · refine Continuous.subtype_mk (Continuous.subtype_mk (Continuous.prodMk ?_
-        continuous_const) _) _
-      refine Continuous.smul ?_ (continuous_pos.comp (continuous_subtype_val.comp continuous_snd))
-      exact continuous_const.sub (continuous_subtype_val.comp continuous_fst)
+    · have h1 : Continuous fun p : I × {x : RayGraph n r | (ang x : ℂ) ∈ Complex.slitPlane} ↦
+          1 - (p.1 : ℝ) := continuous_const.sub (continuous_subtype_val.comp continuous_fst)
+      have h2 : Continuous fun p : I × {x : RayGraph n r | (ang x : ℂ) ∈ Complex.slitPlane} ↦
+          pos p.2.1 := continuous_pos.comp (continuous_subtype_val.comp continuous_snd)
+      exact Continuous.subtype_mk (Continuous.subtype_mk
+        ((h1.smul h2).prodMk continuous_const) _) _
     · intro x
       refine Subtype.ext (ext_pos ?_ rfl)
       change (1 - ((0 : I) : ℝ)) • pos x.1 = pos x.1
