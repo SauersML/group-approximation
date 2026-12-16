@@ -23,9 +23,10 @@ project:
     all nonpositively curved complexes of groups with a complete development have, namely an action
     of the fundamental group on a complete CAT(0) space in which the stabilizers of points lie in
     conjugates of local groups. That step is quoted and not proved in Lean; the Lean theorem itself has
-    no hypothesis taken from the literature. No earlier answer was found in print, but one was close at
-    hand: a theorem of Raghunathan (1984) on lattices in coverings of Spin(2,n), as quoted by Toledo
-    (1993), together with the splitting argument used here, seems to give one. The proof uses the axioms
+    no hypothesis taken from the literature. No earlier answer was found in print, but the answer also
+    follows from a theorem of Raghunathan (1984) on lattices in coverings of Spin(2,n) by the splitting
+    argument used here. What was not found in print is the link to the question, and the example. The
+    proof uses the axioms
     propext, Classical.choice and Quot.sound. This text was written by Claude (Anthropic).
   # People only. Never list an AI model, agent or tool in these two fields.
   authors: [Sauers]
@@ -56,9 +57,9 @@ sources:
       "not virtually torsion-free", "commensurating HNN extensions", "finite central extension", "not
       residually finite"; the three papers that cite the problem list in Semantic Scholar, by title;
       the arXiv and Zenodo records of 2026 in the DataCite register. No earlier answer to the last
-      sentence of the problem was found, but the theorem of Raghunathan listed below brings one within
-      easy reach. Most hits were judged by title or excerpt, and there was no systematic search through
-      all papers that cite the list.
+      sentence of the problem was found, but one follows easily from the theorem of Raghunathan listed
+      below. Most hits were judged by title or excerpt, and there was no systematic search through all
+      papers that cite the list.
 
   - title: "Problems on automorphism groups of nonpositively curved polyhedral complexes and their lattices"
     authors: ["Benson Farb", "Chris Hruska", "Anne Thomas"]
@@ -97,11 +98,13 @@ sources:
     location: "Mathematische Annalen 266 (1984), 403-419; corrigendum 303 (1995), 575-578"
     relationship: background
     note: >-
-      Not read by us; known through Toledo, Projective varieties with non-residually finite fundamental
-      group, Publ. Math. IHES 77 (1993), page 104. As quoted there, every lattice in a certain covering
-      group contains a fixed infinite cyclic subgroup of the centre. Suitable quotients of such cocompact
-      lattices are CAT(0) groups with a finite central subgroup inside every subgroup of finite index, so
-      with the splitting argument of this package they seem to answer the question as well.
+      The main theorem (page 403; n odd, n at least 3): every lattice in the universal covering of
+      Spin(2,n) contains 8 times the kernel, an infinite cyclic group, of the covering map. Suitable
+      quotients of cocompact lattices of this kind are CAT(0) groups with a nontrivial finite central
+      subgroup inside every subgroup of finite index, so with the splitting argument of this package they
+      answer the question as well. An AI agent read the statement, the introduction and the corrigendum,
+      not the proof. The theorem is also quoted by Toledo, Projective varieties with non-residually
+      finite fundamental group, Publ. Math. IHES 77 (1993), page 104.
 
   - title: "Metric Spaces of Non-Positive Curvature"
     authors: ["Martin R. Bridson", "André Haefliger"]

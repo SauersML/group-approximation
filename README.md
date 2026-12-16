@@ -3,9 +3,9 @@
 **In short.** This package answers only the last sentence of Haglund's Problem 20, for complexes of
 *finite* groups with *complete* developments. The printed question names neither condition; without
 either one it has a trivial answer. The step from "nonpositively curved" to the property used in the
-Lean statement is quoted, not proved. No earlier answer was found in print, but one was close at hand:
-a theorem of Raghunathan of 1984, together with an easy splitting argument, seems to give one (see
-"What is not new"). No human expert has reviewed this work.
+Lean statement is quoted, not proved. No earlier answer was found in print, but the answer follows
+from a theorem of Raghunathan of 1984 by an easy splitting argument (see "What is not new"). No human
+expert has reviewed this work.
 
 A complex of groups is a way to describe a group that acts on a polyhedral complex: it records the
 quotient, the stabilizers of the cells, the inclusions between them, and certain *twisting elements*
@@ -107,14 +107,16 @@ before, among others from Wise and from Sam Hughes (arXiv:2105.02847). The split
 close to folklore.
 
 **An answer was close at hand since 1984.** M. S. Raghunathan (*Torsion in cocompact lattices in
-coverings of Spin(2,n)*, Math. Ann. 266 (1984), 403-419; corrigendum Math. Ann. 303 (1995), 575-578)
-studied lattices in covering groups of `Spin(2,n)`. As Domingo Toledo quotes the theorem (*Projective
-varieties with non-residually finite fundamental group*, Publ. Math. IHÉS 77 (1993), page 104), every
-lattice in a certain covering contains a fixed infinite cyclic subgroup of the centre. Suitable
-quotients of cocompact lattices of this kind are CAT(0) groups with a nontrivial finite central subgroup inside
-every subgroup of finite index, and by the argument of steps 4 and 5 they seem to answer the question too. The
-agents of this project read Toledo's paper, but not Raghunathan's paper and not the corrigendum. What
-was not found in print is the link to Haglund's question and the example used here.
+coverings of Spin(2,n)*, Math. Ann. 266 (1984), 403-419) proved for odd `n ≥ 3`: every lattice in the
+universal covering of `Spin(2,n)` contains `8 π₁`, where `π₁ ≅ ℤ` is the kernel of the covering map. The
+corrigendum (Math. Ann. 303 (1995), 575-578) repairs one step of the proof and confirms the result. Take
+a cocompact lattice there whose image in the adjoint group is torsion-free, and divide it by `8m π₁` with
+`m ≥ 2`. The quotient acts properly and cocompactly on the symmetric space, so it is a CAT(0) group. All
+its elements of finite order lie in a finite central subgroup, and `8 π₁ / 8m π₁`, of order `m`, lies in
+every subgroup of finite index. By the argument of steps 4 and 5 this group answers the question too. The
+agents of this project read the statement of the theorem, the introduction of the paper and the
+corrigendum, not the proof. What was not found in print is the link to Haglund's question and the example
+used here.
 
 An earlier proof of the same answer, in the notes of this project, uses the simple groups of Burger
 and Mozes. The proof here needs neither them nor any other deep theorem.
