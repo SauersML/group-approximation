@@ -11,6 +11,7 @@ source and have no node of their own.
 | Amalgam over a nonamenable subgroup, even with residually finite factors | no: `kt-pair-group-double-is-nonsofic` | no: `kt-doubles-are-mf-but-not-hyperlinear`, `hyperlinear-rf-gluing-permanence-fails` |
 | Amalgam of two groups with amenable quotients that agree on the edge group, under conditions on the kernels | yes: `amalgams-with-retract-kernels-are-sofic` | yes, since sofic groups are hyperlinear |
 | Cyclic amalgam of at least five groups along abelian subgroups, under similar conditions | yes: `long-cyclic-amalgams-are-sofic` | yes, since sofic groups are hyperlinear |
+| Cyclic amalgam of at least five groups, glued groups may be nonabelian, if `A_3` and `A_5` are solvable, under similar conditions | yes: `cyclic-amalgams-with-solvable-edges-are-sofic` | yes, since sofic groups are hyperlinear |
 | Graph product | yes: `graph-products-preserve-sofic-and-hyperlinear` | yes: same claim |
 | Regular wreath product, sofic acting group | yes: `regular-wreath-over-sofic-group-permanence` | yes: same claim |
 | Regular wreath product, acting group a central quotient of a sofic group | not in general, the acting group can be nonsofic: `central-cyclic-quotient-can-destroy-soficity` | yes: `wreath-over-central-quotient-is-hyperlinear` |
@@ -31,6 +32,8 @@ source and have no node of their own.
 | Quotient by a finite normal subgroup | yes: `sofic-quotients-by-finite-normal-subgroups-are-sofic` | yes: the algebra of the quotient is a corner of `L(G)` cut by a central projection |
 | Quotient by a central subgroup | no, already for an infinite cyclic one: `central-cyclic-quotient-can-destroy-soficity` | yes: `central-quotients-preserve-hyperlinearity` |
 | Quotient by a normal subgroup with property (T) | OPEN: `sofic-quotients-by-kazhdan-normal-subgroups-are-sofic` | not checked |
+
+**A limit of the positive rows.** Monod's groups `G_n`, `n >= 9`, have only trivial maps to the groups that the usual constructions produce from amenable and residually finite ones: subgroups, products, extensions, limits, graph products, doubles, and graphs of groups with amenable edge groups (for even `n` with a condition on the edge groups); see `monod-groups-avoid-graphs-of-amenable-groups`. The rows on quotients by finite or central subgroups are not covered by that statement.
 
 **The open hyperlinear entry for semidirect products.** Among finitely generated solvable kernels only derived length 3 is left. The
 obstruction to soficity behind `fg-solvable-kernel-split-extension-can-be-nonsofic` gives nothing there, because its examples are hyperlinear. For the nonsofic examples over `Sp(2g,Z)` hyperlinearity is not known. The kernel in the known counterexample to
