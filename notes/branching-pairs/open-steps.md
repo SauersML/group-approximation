@@ -7,13 +7,10 @@ Nothing in this note is a claim of the graph. Proved statements are in `research
 `kazhdan-commutants-are-internal` is Theorem B of arXiv:2609.37761v2. Two fresh referees began on sections 2 to 4 of that paper and were stopped by a usage limit before any verdict. Both had finished a first pass without an objection. That is not a
 verification. Sections 5 and 6 (reconstruction, deduction of the main results) were not started.
 
-## 2. A second proof, from the prediction argument for 2V (hand derivation, not reviewed, not written out)
+## 2. The second proof depends on an unestablished statement
 
-Let `(A,D)` be a branching pair with finite generating sets, and `E_A(v)^2 = Σ_s |sv - v|^2`. Condition (K): there are `u_k in G` and probability measures `ν_k` on `A`, `ν'_k` on `D` with finite support such that `u_k D u_k^(-1) ≤ D`, `u_k^(-1) A u_k ≤ A`, and in every
-unitary representation of `G`, `E_A(u_k ν_k v) ≤ ρ_k E_A(v)` and `E_D(u_k^(-1) ν'_k v) ≤ ρ_k E_D(v)` with `ρ_k → 0`.
-- Property (T) of `A` and `D` gives (K) with `u_k = 1`. For 2V, (K) is the smoothing lemma of the direct argument.
-- Expected statement: (K) and the group-free statement behind the 2V argument (no `Rooms` with fixed separation in any matrix algebra, being formalised) imply that `A` and `D` become abelian in every tracial matrix model.
-- This would list exactly what the 2V argument uses: the incidences of a branching pair, and (K). It would also make the tracial half independent of item 1.
+`contracting-branching-pairs-are-not-hyperlinear` and the route `branching-kazhdan-pairs-via-prediction` are written and refereed, given `no-rooms-in-matrix-algebras`. That statement is the group-free half of the direct argument for 2V. It is being formalised and is not established. If the formal statement
+changes, the match with the definition of rooms has to be checked again.
 
 ## 3. Few relators (not landed)
 
