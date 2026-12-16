@@ -25,6 +25,6 @@ For a finite presentation `<X | R>` and a word `w` let `A_R(w)` be the forcing c
 
 **What this answers.** The note `notes/new-branches/only-two-reasons.md` asks whether finite models can fill loops at a lower price than the group. For a single loop this happens already in `Z^2`: `A([a,b]^k) <= 1`, while the area is `k`. The question was therefore whether the largest price `A(n)` can grow more slowly than the Dehn function in a residually finite group. The example shows that it can.
 
-**What is open.** Is there a residually finite group with exponential Dehn function and linear `A(n)`? What happens for `SL(n,Z)`, `n >= 3`?
+**What is open.** Is there a residually finite group with exponential Dehn function and linear `A(n)`? For single loops the gap can be exponential: `finite-models-can-fill-exponential-loops-linearly`. What happens for `SL(n,Z)`, `n >= 3`?
 
 **Sources.** Searches on 2026-12-16 (web; topic words: property (T), sofic approximations, almost automorphisms, linear bound, Dehn function, Hamming distance, stability rate) found no comparison of this kind. Only excerpts were read. No claim of priority.
