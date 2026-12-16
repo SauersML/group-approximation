@@ -32,11 +32,12 @@ sources:
     contributors:
       - name: Claude (Anthropic)
         role: >-
-          found the elementary argument formalized here, and wrote the Lean proof, the metadata and
-          all text, under the author's direction
+          found the first proof, by Novikov homology, and the elementary one formalized here, and
+          wrote the Lean proof, the metadata and all text, under the author's direction
     note: >-
       The answer was first committed to the main branch of SauersML/group-approximation on 19
-      September 2026 (0ccf4f067e1b and c5e0745ecef0), with a different proof by Novikov homology. The
+      September 2026 (0ccf4f067e1b for the label 6, c5e0745ecef0 for every odd q; commit times 02:16
+      and 06:20 UTC), with a different proof by Novikov homology. The
       elementary proof given here is of 15 December 2026. Searches of arXiv, OpenAlex, zbMATH and the
       web on 15 December 2026, by the names of the authors and the titles of the papers below and for
       papers citing them, found no earlier answer. The full text of Almeida and Kochloukova, Comm.
