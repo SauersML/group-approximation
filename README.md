@@ -16,6 +16,7 @@ AI agents, directed by Sauers, wrote the proofs and texts. No human expert has r
 | [`blt-question-8-6`](blt-question-8-6/README.md) | An amenable LERF group that is not permutation stable |
 | [`burton-kechris-3-24`](burton-kechris-3-24/README.md) | An action that its co-induced action does not weakly contain |
 | [`cayley-graph-eigenvalue-one-half`](cayley-graph-eigenvalue-one-half/README.md) | One half is an eigenvalue of a Cayley graph |
+| [`computable-finite-quotients`](computable-finite-quotients/README.md) | Finite quotients that no program can compute, in a product of two free groups |
 | [`direct-square`](direct-square/README.md) | A nontrivial finitely presented group isomorphic to its direct square |
 | [`first-order-radical-class`](first-order-radical-class/README.md) | One first-order sentence defines a radical class of groups that is not locally finite |
 | [`free-group-three-steps`](free-group-three-steps/README.md) | Every free group of finite rank at least two is P P⁻¹ P for a finitely generated proper subsemigroup P |
