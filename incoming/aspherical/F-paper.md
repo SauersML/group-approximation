@@ -1,6 +1,6 @@
 # Part F on paper: h, the flow, W, its mirrors and its charts, all by formulas
 
-*big-baum, 16 December 2026. Draft, read by nobody yet. Basis: version 8 of the proof, sections 4 and 5. Written for Lean: no triangulation, no semialgebraic sets, no choice of a map in a homotopy class.*
+*big-baum, 16 December 2026. Read line by line by big-hyp: correct; the six additions of this reader are worked in. Basis: version 8 of the proof, sections 4 and 5. Written for Lean: no triangulation, no semialgebraic sets, no choice of a map in a homotopy class.*
 
 ## 0. Three changes against version 8, and one warning
 
@@ -12,16 +12,16 @@
 
 ## 1. What I need from part D
 
-`Y` = vertices of the finite flag complex `L`. `V` = a finite set that contains `Y x {+,-}` and at least one more point. A subset of `V` is *good* if it is `S<2>` or a subset of it, `S` a simplex of `L`; the empty set is good. `NS` = the nonempty proper subsets of `V` that are not good.
+`Y` = vertices of the finite flag complex `L`. `Q` = a finite set that contains `Y x {+,-}` and at least one more point. A subset of `Q` is *good* if it is `S<2>` or a subset of it, `S` a simplex of `L`; the empty set is good. `NS` = the nonempty proper subsets of `Q` that are not good.
 
 - `D`: vertices `G = (Y x {+,-}) + NS`. Simplices: `s + {σ_1 < ... < σ_j}` with `s` good, and `s` in `σ_1` if `j > 0`.
 - `B` = all `x: G -> [0,1]` whose support is a simplex of `D` or empty. `dB = {max x = 1}`.
 - `B_S`, for a simplex `S` of `L`: the same functions on the vertices outside `S<2>` whose support together with `S<2>` is a simplex. `dB_S = {max = 1}`.
 
 **(D1)** Near a point with `d_y < 1/2` for `y` in `S`, `B` is (open disc)`^S x B_S`. (`z_y` in the open disc makes both coordinates positive.)
-**(D2)** `B_S` is a ball of dimension `|V| - 1 - 2|S|`. *By a formula:* let `P = {z: V - S<2> -> [0,oo), min z = 0}`, which is `R^(|V|-1-2|S|)` through `z -> z - mean(z)`. Send `x` to `Σ x_v e_v + Σ x_σ 1_(σ - S<2>)`. The inverse reads the level sets `{z > λ}`. For `σ` in `NS` that contains `S<2>` let `m_σ` be the least `z_v` with `v` in `σ - S<2>`. Then `x_σ = max(0, m_σ - max of z outside σ)`, and `x_v = max(0, z_v - λ*)` with `λ* = max(0, all m_σ)`. (`x_σ` is the length of the set of all `λ >= 0` with `{z > λ} + S<2> = σ`; and `{z > λ} + S<2>` is good exactly for `λ >= λ*`.) Both maps commute with scaling. So `B_S = {N <= 1}` and `dB_S = {N = 1}` for a function `N` that is continuous, positive outside 0, and homogeneous. So `dB_S` is a sphere, and `(t, b) -> (1-t) b` is a collar.
+**(D2)** `B_S` is a ball of dimension `|Q| - 1 - 2|S|`. *By a formula:* let `P = {z: Q - S<2> -> [0,oo), min z = 0}`, which is `R^(|Q|-1-2|S|)` through `z -> z - mean(z)`. Send `x` to `Σ x_v e_v + Σ x_σ 1_(σ - S<2>)`. The inverse reads the level sets `{z > λ}`. For `σ` in `NS` that contains `S<2>` let `m_σ` be the least `z_v` with `v` in `σ - S<2>`. Then `x_σ = max(0, m_σ - max of z outside σ)`, and `x_v = max(0, z_v - λ*)` with `λ* = max(0, all m_σ)`. (`x_σ` is the length of the set of all `λ >= 0` with `{z > λ} + S<2> = σ`; and `{z > λ} + S<2>` is good exactly for `λ >= λ*`.) Both maps commute with scaling. So `B_S = {N <= 1}` and `dB_S = {N = 1}` for a function `N` that is continuous, positive outside 0, and homogeneous. So `dB_S` is a sphere, and `B_S` a ball. (If `Q - S<2>` is a single point, then `P = {0}`, `B_S` is a point and `dB_S` is empty.) And `(t, b) -> (1-t) b` is a collar.
 
-    Theta = { x in B : min_y |z_y| = 1/8 },      dTheta = Theta n dB,      n = dim W = |V| - 3.
+    Theta = { x in B : min_y |z_y| = 1/8 },      dTheta = Theta n dB,      n = dim W = |Q| - 3.
 
 ## 2. The function h
 
@@ -36,7 +36,7 @@ Data from part B: `ℓ(y,z)`, an integer for `y, z` in one simplex of `L`, with 
 
 - *Well defined, continuous on `Theta`.* `|z_y| >= 1/8`, so `e_y` is defined everywhere, also where `x_y = x_y' = 0`; there it is 1. Some `|z_y|` is 1/8, so the sum of the weights is not 0. If `w_y, w_z > 0`, then `y, z` lie in one simplex. Another `y_0` changes the exponent by `2πi ℓ(y_1,y_0)`, an integer times `2πi`. On the open set `w_(y_0) > 0` the formula is continuous.
 - **(H1)** `h(c *_y x) = c h(x)` whenever `|z_y| < 1/2`. `Λ` depends only on the `|z|`.
-- **(H2)** Let `lam: L -> Theta`, `x_y = x_y' = c s_y`, all other coordinates 0, `c` such that the least `|z_y|` is 1/8. Then all `e_y = 1` on `lam(L)`, and `h = 1` on `lam(L_1)`. Near `lam(L_1)` even `Λ = 1`. So *there `W` is given by `Π e_y = 1`*. (For part G.)
+- **(H2)** Let `lam: L -> Theta`, `x_y = x_y' = c s_y`, all other coordinates 0, `c` such that the least `|z_y|` is 1/8. Then all `e_y = 1` on `lam(L)`, and `h = 1` on `lam(L_1)`. Near `lam(L_1)` even `Λ = 1`. So *there `W` is given by `Π e_y = 1`*. For part G: `x_y - x_y' = √2 |z_y| sin(arg e_y)`. So `ψ = Σ (x_y - x_y')` is strictly increasing along the flow as long as all `|arg e_y| < π/2`, but not linear. The map from `{ψ = 0}` to `{h = 1}` is `phi_(-s)` with `s = (1/2π) Σ arg e_y`; the other direction is the unique zero of an increasing function.
 - **(H3)** On `pi_1`: `h` has degree 1 on every orbit of `S^1_y`, and on `lam(L)` it is `Λ`, of class `l`, because `s -> (w_y(lam(s)))` is a map `L -> L` that keeps every simplex. So `h` is the homomorphism `h: C -> Z` of the proof, once part E has identified `pi_1(Theta)`.
 - `e = (e_y): Theta -> (circle)^Y` is the map `e` of the proof.
 
@@ -62,7 +62,7 @@ Let `x` be in `W` and `|z_y(x)| = 1/8`. The *slice* is `Sl_y = { u in Theta : z_
 
     (r, (z_w), b) -> ( (z_w / r), b )      with inverse   ζ -> r = 1/(8m), z_w = ζ_w/(8m), m = min(1, min |ζ_w|)
 
-is a homeomorphism to an open set of `C^(S') x B_(S'+y)`. No polar coordinates are needed. The dimension is `2|S'| + |V| - 1 - 2|S'| - 2 = |V| - 3`. The boundary `dW` goes to `C^(S') x dB_(S'+y)`, of dimension one less, and the collar of `B_(S'+y)` gives a collar: divide the coordinates `b` by `max b = 1 - t`.
+is a homeomorphism to an open set of `C^(S') x B_(S'+y)`. No polar coordinates are needed. The dimension is `2|S'| + |Q| - 1 - 2|S'| - 2 = |Q| - 3`. The boundary `dW` goes to `C^(S') x dB_(S'+y)`, of dimension one less, and the collar of `B_(S'+y)` gives a collar: divide the coordinates `b` by `max b = 1 - t`.
 
 ## 5. The half-cubes and the mirrors
 
@@ -107,7 +107,7 @@ Let `x` be in `dW`, and `s` the set of all `r` with `x` in `F'_r`; a chain with 
 
 is a homeomorphism `[0,oo) x E -> [0,oo)^s`, and the mirror `F_r`, that is `t = 0` and `ε_r` largest, goes to `a_r = 0`.
 
-**What part I gets, for every `x` in `dW`:** an open neighbourhood `U` in `W` and a homeomorphism `ψ` from `U` to an open set of `[0,oo)^s x O_1`, such that `u` is in `F'_r` exactly if the coordinate `r` of `ψ(u)` is 0 (`r` in `s`), `U` meets no other mirror, and **`R^s x O_1` is locally `R^n`**. The last point: `R^s = R x E`, and `E x O_1` is near the point an open set of `dW`, which is locally `R^(n-1)` by (C2). It is not said that `O_1` is a manifold. After reflection `[0,oo)^s` becomes `R^s`.
+**What part I gets, for every `x` in `dW`:** an open neighbourhood `U` in `W` and a homeomorphism `ψ` from `U` to an open set of `[0,oo)^s x O_1`, such that `u` is in `F'_r` exactly if the coordinate `r` of `ψ(u)` is 0 (`r` in `s`), `U` meets no other mirror, and **`R^s x O_1` is locally `R^n`**. The last point: `R^s = R x E`. The image of `O` in `E x O_1` is open: it is given by `ε_r + mean > 0`. So every `(0, o)` has a neighbourhood in `E x O_1` that is an open set of `dW`, and `dW` is locally `R^(n-1)` by (C2). By translation in `E` the same holds at every `(ε, o)`. It is not said that `O_1` is a manifold. After reflection `[0,oo)^s` becomes `R^s`.
 For `x` in `W - dW` there is a chart by (C2) and (D2).
 
 ## 7. The mirrors are tori
@@ -118,12 +118,12 @@ Let `s = (r_0 < ... < r_k)` be a chain in `J`, `S = S(r_k)`, `F'_s` the intersec
 
 **(T1)** `T_s` is a strong deformation retract of `F'_s`, and `(e_y)_(y in S)` maps `T_s` homeomorphically to `{c in (circle)^S : Π c_y = const}`, a torus of dimension `|S| - 1`. So `F'_s` is not empty, connected and aspherical, `e` is injective on `pi_1(F'_s)`, with image the vectors in `Z^S` of sum 0. It depends only on `r_k`, so `F'_s -> F'_(r_k)` is an isomorphism on `pi_1`.
 
-*Proof.* First in `dTheta`. *Step 1:* multiply the `l_r` with `r` not in `s` by `1 - τ` and divide by the sum. This is a move (M5); the `l_r` with `r` in `s` stay equal and largest. At the end they are `1/(k+1)`. *Step 2:* now `z_y` lies in the square `[-1/4,1/4]^2` for `y` in `S`, and the minimum 1/8 is attained in `S`. Move `z_y` on its ray, `|z_y| -> (1-τ)|z_y| + τ/8`, and the other coordinates in `[1/4, 3/4]` straight to 1/2. The minimum stays 1/8, and `t` does not change. *Back to `W`:* along the path `h` is `exp(2πi η(τ))` with a continuous `η`, `η(0) = 0`; apply `phi_(-η(τ))`. The flow keeps `F_s` and the end set. Points of `T_s` do not move. On `T_s` all `|z_y|` and all `e_z` with `z` not in `S` are constant, so `h = 1` says that `Π_(y in S) e_y` is constant. ∎
+*Proof.* `T_s` lies in `dTheta` and in all `F_(r_i)`: `r_k` has a value 4 at some `v`, and there all `r_i` have it; the supports of all `r_i` lie in that of `r_k`; for `z` not in `S` one of the two means is not 2, so `|z_z| > 1/4`; and the weights of the mean are `1/(k+1)`. Now contract, first in `dTheta`. *Step 1:* multiply the `l_r` with `r` not in `s` by `1 - τ` and divide by the sum. This is a move (M5); the `l_r` with `r` in `s` stay equal and largest. At the end they are `1/(k+1)`. *Step 2:* now `z_y` lies in the square `[-1/4,1/4]^2` for `y` in `S`, and the minimum 1/8 is attained in `S`. Move `z_y` on its ray, `|z_y| -> (1-τ)|z_y| + τ/8`, and the other coordinates in `[1/4, 3/4]` straight to 1/2. The minimum stays 1/8, and `t` does not change. *Back to `W`:* along the path `h` is `exp(2πi η(τ))` with a continuous `η`, `η(0) = 0`; apply `phi_(-η(τ))`. The flow keeps `F_s` and the end set. Points of `T_s` do not move. On `T_s` all `|z_y|` and all `e_z` with `z` not in `S` are constant, so `h = 1` says that `Π_(y in S) e_y` is constant. ∎
 
 ## 8. What is left out, and the size
 
 *Not needed any more:* "PL maps can be triangulated", triangulations of `W`, semialgebraic sets, Lemma 5.1, the simplicial complex `K` as a space.
 
-*For part E.* With round discs take `theta_y = 1/2 + 3(u - u')`, cut off, instead of factor 2: for `u + u' = 1` and `|z_y| >= 1/8` we have `|u - u'| >= sqrt(2)/8 > 1/6`. As far as I see Lemma 4.2 then goes through unchanged. If part E prefers squares, (H1), (M4), (C2) also work with the maximum norm, but the rotation is then a piecewise formula instead of a product of complex numbers.
+*For part E.* With round discs take `theta_y = 1/2 + 3(u' - u)`, cut off, instead of `1/2 + 2(u - u')`. The sign is changed because `e_y` runs counterclockwise; so `h(t_v) = +1` in both parts. The factor 3: for `u + u' = 1` and `|z_y| >= 1/8` we have `|u - u'| >= sqrt(2)/8 > 1/6`. As far as I see Lemma 4.2 then goes through unchanged. If part E prefers squares, (H1), (M4), (C2) also work with the maximum norm, but the rotation is then a piecewise formula instead of a product of complex numbers.
 
 *Files, my guess:* `HalfCubes` (section 5, no topology, 500 lines), `Height` (sections 2, 3; 400), `Slice` (4; 350), `Corner` (6; 450), `Core` (7; 500). Sum about 2,200. `HalfCubes` and the linear algebra of (K2) need nothing from the other parts and can start now.
