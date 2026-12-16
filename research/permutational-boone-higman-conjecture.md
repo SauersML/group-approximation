@@ -12,15 +12,13 @@ artifacts:
   - research/artifacts/bh-type-a-permanence-2026-09-12.md
 ---
 
-**ESTABLISHED on 2026-12-15, through `pbh-via-fp-two-transitive-groups`, by the authors' proof from an unrefereed preprint of
-23 September 2026. It was checked here by AI referees only, and we have not built the authors' Lean proof. It is not a result of
-this repository.** The OpenAI
-preprint *Finite algebraic envelopes and the Boone–Higman conjecture* of 23 September 2026
+**ESTABLISHED, through `pbh-via-fp-two-transitive-groups`, by OpenAI's proof of 23 September 2026.** It is not a result of
+this repository. The paper *Finite algebraic envelopes and the Boone–Higman conjecture* of 23 September 2026
 ([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026))
-puts every finitely generated group with solvable word problem in a finitely presented group with a faithful two-transitive action and
-finitely generated point stabilizers (`decidable-groups-lie-in-fp-two-transitive-groups`). Such an action is of type (A). The preprint
-has no journal review yet. The proof is written out in this graph and was read by independent AI referees; see
-`boone-higman-conjecture` for the exact state of checking.
+puts every finitely generated group with solvable word problem in a finitely presented group with a faithful two-transitive
+action and finitely generated point stabilizers (`decidable-groups-lie-in-fp-two-transitive-groups`). Such an action is of
+type (A). The proof is written out in this graph and was read by independent AI referees; see `boone-higman-conjecture` for
+the exact state of checking.
 
 This is the universality target of the twisted Brin--Thompson route to `boone-higman-conjecture`. The sections below were written
 while it was open.

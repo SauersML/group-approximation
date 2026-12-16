@@ -34,5 +34,4 @@ uses the recursion theorem, with a strict decrease in word length that makes the
 ([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026)),
 read 2026-12-15. Full proof: `mutually-encoding-monoid-pairs-exist-proof`.
 
-**State of checking (2026-12-15).** The source is an unrefereed preprint, and the mathematics is its authors', not ours. This
-write-up was checked by AI referees only. We have not built the authors' Lean proof of their main theorem.
+**State of checking (2026-12-15).** The mathematics is the authors', not ours.

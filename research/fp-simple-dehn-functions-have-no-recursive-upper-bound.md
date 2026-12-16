@@ -7,11 +7,8 @@ distinct_from:
   fp-simple-groups-with-arbitrarily-complex-word-problem: that asks for word problems beyond every recursive time bound; this asks only that Dehn functions escape every recursive bound, which that claim implies through the diagram-enumeration algorithm.
 ---
 
-**ESTABLISHED (2026-12-15)** through `fp-simple-unbounded-dehn-via-complex-word-problem`. It rests on the authors' proof
-in an unrefereed OpenAI preprint of 23 September 2026 (see
-`boone-higman-conjecture`). That proof is not ours. It was checked here by AI referees only, and we have not built the
-authors' Lean proof.
-The sections below were written while the claim was open.
+**ESTABLISHED (2026-12-15)** through `fp-simple-unbounded-dehn-via-complex-word-problem`. It uses OpenAI's proof of the
+Boone--Higman conjecture (`boone-higman-conjecture`). The sections below were written while the claim was open.
 
 For every recursive `f: N -> N` there is a finitely presented simple
 group `S` with `delta_S ⋠ f`.

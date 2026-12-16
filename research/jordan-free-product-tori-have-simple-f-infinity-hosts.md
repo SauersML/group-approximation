@@ -8,7 +8,9 @@ artifacts:
   - research/artifacts/beyond-polynomial-germs/mapping-tori-and-compact-core.md
 ---
 
-**OPEN — conditional application of the proposed observed mapping-torus theorem.**
+**ESTABLISHED (2026-12-16)** by `jordan-free-product-tori-have-simple-f-infinity-h-via-finf`, from OpenAI's theorem
+`decidable-groups-embed-in-f-infinity-simple-groups`. The constructions described on this page are different, and
+their open steps stay open.
 
 For `r,s≥1`, use the automorphism and observation in
 `jordan-free-product-observations-separate-both-tails`. The mapping torus

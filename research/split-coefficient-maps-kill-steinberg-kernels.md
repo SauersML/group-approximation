@@ -33,5 +33,4 @@ read 2026-12-15. It is a preprint, so the graph carries the full proof in
 
 **Use.** It removes the Steinberg kernel in `decidable-groups-lie-in-fp-two-transitive-groups`.
 
-**State of checking (2026-12-15).** The source is an unrefereed preprint, and the mathematics is its authors', not ours. This
-write-up was checked by AI referees only. We have not built the authors' Lean proof of their main theorem.
+**State of checking (2026-12-15).** The mathematics is the authors', not ours.

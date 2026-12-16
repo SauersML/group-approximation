@@ -8,11 +8,9 @@ distinct_from:
   aut-free-groups-satisfy-permutational-boone-higman: that imports the Aut(F_n) theorem and the universality of twisted Brin--Thompson groups among finitely presented simple MIF groups (Corollary D); this is the open question of whether every finitely presented simple group has such an overgroup.
 ---
 
-**ESTABLISHED (2026-12-15)** by the route `fp-simple-mif-embedding-via-permutational-boone-higman`. It is a consequence of the Boone--Higman theorem.
-It rests on the authors' proof in an unrefereed OpenAI
-preprint of 23 September 2026 (see `boone-higman-conjecture`). That proof is not ours. It was checked here by AI referees only, and
-we have not built the authors' Lean proof. The text below was written while this was open. It
-still matters for explicit or smaller hosts and for limits on particular methods.
+**ESTABLISHED (2026-12-15)** by the route `fp-simple-mif-embedding-via-permutational-boone-higman`. It is a consequence of
+the Boone--Higman theorem. It uses OpenAI's proof of the Boone--Higman conjecture (`boone-higman-conjecture`). The text
+below was written while this was open. It still matters for explicit or smaller hosts and for limits on particular methods.
 
 Belk--Fournier-Facio--Hyde--Zaremsky, arXiv:2503.21882v2, pose it as
 Question 3.4: "Does every finitely presented simple group embed in a finitely

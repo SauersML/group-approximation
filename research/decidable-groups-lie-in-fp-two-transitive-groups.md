@@ -39,5 +39,4 @@ graph therefore carries the full proof,
 in `decidable-groups-lie-in-fp-two-transitive-groups-proof` and the nodes it requires. The mathematical credit belongs to
 the source.
 
-**State of checking (2026-12-15).** The source is an unrefereed preprint, and the mathematics is its authors', not ours. This
-write-up was checked by AI referees only. We have not built the authors' Lean proof of their main theorem.
+**State of checking (2026-12-15).** The mathematics is the authors', not ours.

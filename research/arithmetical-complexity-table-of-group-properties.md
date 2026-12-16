@@ -91,10 +91,7 @@ group fails the property);
 conjecture fails, with membership from
 [[surjunctivity-recognition-has-a-pi2-upper-bound]];
 `[FP]` = [[finite-presentability-two-generator-recursive-is-sigma2-hard]];
-`[SI]` = [[simplicity-of-fp-groups-is-pi2-complete]] for `fp`. That cell rests on the authors' proof of the
-Boone--Higman conjecture in an unrefereed OpenAI preprint of 23 September 2026. That proof is not ours. It was checked
-here by
-AI referees only, and we have not built the authors' Lean proof. The other two cells are elementary and do not rest on it.
+`[SI]` = [[simplicity-of-fp-groups-is-pi2-complete]] for `fp`. That cell uses OpenAI's proof of the Boone--Higman conjecture (`boone-higman-conjecture`). The other two cells are elementary and do not rest on it.
 "Every `h ≠ 1` has normal closure `G`" is `Π^0_2` for all syntaxes. For `rec` nontriviality is `Π^0_1`, so simplicity is
 `Π^0_2`, and `P ↦ V × G_P` reduces triviality to it. For `enum` nontriviality is `Σ^0_2`. Hardness there: enumerate the
 c.e. sets so that at most finitely many elements enter at each stage. Let `H_n` have

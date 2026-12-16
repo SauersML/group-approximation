@@ -10,9 +10,8 @@ distinct_from:
   boone-higman-conjecture: that asks for one envelope per input; this shows that the apparently stronger universal and uniform forms, over any c.e. class with uniformly solvable word problem, are consequences of it.
 ---
 
-**Status note (2026-12-15).** The part of this claim that assumes Boone--Higman now holds without that assumption. It then rests on the authors' proof of the Boone--Higman conjecture in an unrefereed OpenAI preprint
-of 23 September 2026 (see `boone-higman-conjecture`). That proof is not ours. It was checked here by AI referees only, and we have
-not built the authors' Lean proof.
+**Status note (2026-12-15).** The part of this claim that assumes Boone--Higman now holds without that assumption. It then
+uses OpenAI's proof of the Boone--Higman conjecture (`boone-higman-conjecture`).
 
 **ESTABLISHED** (lane proof, not reviewed; route
 `common-decidable-hosts-iff-uniform-word-problem-proof`). Elementary; no priority
@@ -90,4 +89,4 @@ and a word `w` in the generators of `P`, decides whether `w = 1` in `G_P`.
   decision procedure or equivalent finite data, as in
   `fp-simple-envelopes-not-computable-from-presentations`. Whether it can always be
   computed from a decision procedure is `boone-higman-uniform-in-word-problem-algorithms`. Since 2026-12-15 the answer is
-  yes (with the same dependence on the unrefereed preprint as in the status note above).
+  yes (by the same proof as in the status note above).

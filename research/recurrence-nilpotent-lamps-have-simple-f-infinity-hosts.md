@@ -10,6 +10,10 @@ artifacts:
   - research/artifacts/beyond-polynomial-germs/recurrence-and-matrix-proofs.md
 ---
 
+**ESTABLISHED (2026-12-16)** by `recurrence-nilpotent-lamps-have-simple-f-infinity-via-finf`, from OpenAI's theorem
+`decidable-groups-embed-in-f-infinity-simple-groups`. The constructions described on this page are different, and
+their open steps stay open.
+
 For `m,q≥2`, let `f₁,…,f_s:ℤ→ℤ` have eventually rational
 constant-coefficient recurrent tails `f_i(n)` and `f_i(−n−1)`,
 independently. Let `𝔽` be the additive span of their translates and

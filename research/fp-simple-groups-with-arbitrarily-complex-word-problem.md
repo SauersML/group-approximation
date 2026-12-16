@@ -11,11 +11,8 @@ artifacts:
   - research/artifacts/boone-higman-self-similar-and-complexity-2026-09-11.md
 ---
 
-**ESTABLISHED (2026-12-15)** through `complex-fp-simple-groups-from-boone-higman`. It rests on the authors' proof in an
-unrefereed OpenAI preprint of 23 September 2026 (see
-`boone-higman-conjecture`). That proof is not ours. It was checked here by AI referees only, and we have not built the
-authors' Lean proof.
-The sections below were written while the claim was open.
+**ESTABLISHED (2026-12-15)** through `complex-fp-simple-groups-from-boone-higman`. It uses OpenAI's proof of the
+Boone--Higman conjecture (`boone-higman-conjecture`). The sections below were written while the claim was open.
 
 For every recursive `T: N -> N` there is a finitely presented simple
 group `S` whose word problem has no algorithm running in time

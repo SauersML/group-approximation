@@ -11,7 +11,9 @@ artifacts:
   - research/artifacts/polynomial-germ-unitriangular-manuscript-2026-09-20.md
 ---
 
-**OPEN — proposed manuscript headline; independent review pending; not Lean certified.**
+**ESTABLISHED (2026-12-16)** by `polynomial-unitriangular-lamps-have-simple-f-infi-via-finf`, from OpenAI's theorem
+`decidable-groups-embed-in-f-infinity-simple-groups`. The constructions described on this page are different, and
+their open steps stay open.
 
 For every `m≥2,q≥2,d≥0`, the `m+1` generated group
 `UT_m(Z[1/q])^(Z)⋊(P_d⋊Z)`, with the shift and polynomial scaling

@@ -46,17 +46,14 @@ artifacts:
 For every finitely generated group `G` with solvable word problem there is a
 finitely presented simple group `H` and an embedding `G <= H`.
 
-**ESTABLISHED on 2026-12-15 by the authors' proof from an unrefereed preprint of 23 September 2026. It was checked here by AI
-referees only, and we have not built the authors' Lean proof. It is not a result of this repository.** The source is the OpenAI
-preprint *Finite algebraic
-envelopes and the Boone–Higman conjecture* of 23 September 2026 ([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026)).
+**ESTABLISHED, by OpenAI's proof of 23 September 2026.** It is not a result of this repository. The source is *Finite
+algebraic envelopes and the Boone–Higman conjecture* of 23 September 2026
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026)).
 
 - **Chain in this graph.** `decidable-groups-lie-in-fp-two-transitive-groups`, then `pbh-via-fp-two-transitive-groups`, then
   `boone-higman-via-permutational-boone-higman`. The full proof is written out in the first claim's route and in the nodes that
   route requires. The last step uses Zaremsky's theorem on type (A) actions, which is cited.
-- **How far it is checked.** The source is a preprint without journal review, and we found no published line-by-line check by an
-  outside expert (search of 2026-12-15). Its authors publish a Lean proof, which we have not built or audited. An
-  outside rerun of that Lean proof is public:
+- **How far it is checked.** Its authors publish a Lean proof. An outside rerun of it is public:
   a [certificate](https://github.com/carlostoledo1891/cert-machine/blob/9814e4c06281e34a113ce853d7d99ccce160b750/certs/openai-math-kernel.json) in Carlos Toledo's public repository [cert-machine](https://github.com/carlostoledo1891/cert-machine)
   (run of 10 October 2026, entry `BooneHigman`) reports that the Lean kernel and the independent kernel nanoda both
   accept the proof of

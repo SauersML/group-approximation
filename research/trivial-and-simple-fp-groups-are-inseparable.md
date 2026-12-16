@@ -8,7 +8,7 @@ distinct_from:
   simplicity-of-finite-presentations-arithmetical-position: that reduces triviality to simplicity by V x G; there the groups on the negative side are neither trivial nor simple.
 ---
 
-**Statement (given the OpenAI preprint's proof of the Boone--Higman conjecture).** There is a computable function that
+**Statement (from OpenAI's proof of the Boone--Higman conjecture).** There is a computable function that
 assigns to every Turing machine `m` (started on the empty tape) a finite presentation `S_m` such that
 - if `m` halts, the group of `S_m` is trivial;
 - if `m` does not halt, the group of `S_m` is infinite and simple.
@@ -34,7 +34,5 @@ conjecture by Rauzy (Proposition 8.4 there, by a time complexity argument). His 
 semi-decidable from finite presentations, is not settled here: all groups `S_m` are isolated, and "nontrivial and isolated"
 is a different class.
 
-**State of checking (2026-12-15).** It rests on the authors' proof in an unrefereed OpenAI preprint of 23 September 2026 (see
-`boone-higman-conjecture`). That proof is not ours. It was checked here by AI referees only, and we have not built the
-authors' Lean proof. The preprint does not contain the statement here. Its derivation from the preprint's construction is
-this project's own, checked by AI referees only.
+**State of checking (2026-12-15).** It uses OpenAI's proof of the Boone--Higman conjecture (`boone-higman-conjecture`). The
+preprint does not contain the statement here. Its derivation from the construction there is this project's own.

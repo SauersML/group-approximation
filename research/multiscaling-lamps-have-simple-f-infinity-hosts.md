@@ -10,7 +10,9 @@ artifacts:
   - research/artifacts/polynomial-germ-unitriangular-manuscript-2026-09-20.md
 ---
 
-**OPEN — proposed multiscaling envelope family; independent review pending; not Lean certified; no priority claim.**
+**ESTABLISHED (2026-12-16)** by `multiscaling-lamps-have-simple-f-infinity-hosts-via-finf`, from OpenAI's theorem
+`decidable-groups-embed-in-f-infinity-simple-groups`. The constructions described on this page are different, and
+their open steps stay open.
 
 Let `S` be a nonempty finite set of primes, `m≥2`, `d≥0`, and `h≥1`.
 Let `E_{d,h}` be the additive group of integer profiles which, on each

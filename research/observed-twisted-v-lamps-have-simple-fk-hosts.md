@@ -10,7 +10,9 @@ artifacts:
   - research/artifacts/beyond-polynomial-germs/mapping-tori-and-compact-core.md
 ---
 
-**OPEN — proposed stronger source family; independent review pending.**
+**ESTABLISHED (2026-12-16)** by `observed-twisted-v-lamps-have-simple-fk-hosts-via-finf`, from OpenAI's theorem
+`decidable-groups-embed-in-f-infinity-simple-groups`. The constructions described on this page are different, and
+their open steps stay open.
 
 Under the hypotheses of `observed-mapping-tori-have-simple-fk-hosts`,
 put `T=<D,t | t^-1gt=φ(g)>`. Then `V^(Z)⋊T` embeds in a simple

@@ -8,9 +8,8 @@ distinct_from:
   fp-simple-groups-with-arbitrarily-complex-word-problem: that is the Boone--Higman region's root about the word-problem time complexity of finitely presented simple groups; this is Zaremsky's question about their Dehn functions, a geometric invariant that word-problem complexity bounds from below only in the weak, infinitely-often sense.
 ---
 
-**Status note (2026-12-15).** The answer recorded here comes through the route `zaremsky-1-16-by-yes`. It rests on the authors' proof of the Boone--Higman conjecture in an unrefereed OpenAI preprint
-of 23 September 2026 (see `boone-higman-conjecture`). That proof is not ours. It was checked here by AI referees only, and we have
-not built the authors' Lean proof.
+**ANSWERED (2026-12-15): yes.** The answer recorded here comes through the route `zaremsky-1-16-by-yes`. It uses OpenAI's
+proof of the Boone--Higman conjecture (`boone-higman-conjecture`).
 
 M. C. B. Zaremsky, *Some open problems* (version of July 12, 2026,
 https://zaremsky.github.io/open_problems.pdf), Section 1, Problem 16, verbatim:

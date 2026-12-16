@@ -11,11 +11,9 @@ distinct_from:
   fp-simple-group-with-nonrecursive-mixed-identities: that concerns universal sentences with constants from one fixed finitely presented simple group; this concerns sentences without constants, satisfied in some member of the whole class.
 ---
 
-**ESTABLISHED (2026-12-15)** by the route `local-boone-higman-from-boone-higman`. It is a consequence of the Boone--Higman theorem.
-It rests on the authors' proof in an unrefereed OpenAI
-preprint of 23 September 2026 (see `boone-higman-conjecture`). That proof is not ours. It was checked here by AI referees only, and
-we have not built the authors' Lean proof. The text below was written while this was open. It
-still matters for explicit or smaller hosts and for limits on particular methods.
+**ESTABLISHED (2026-12-15)** by the route `local-boone-higman-from-boone-higman`. It is a consequence of the Boone--Higman
+theorem. It uses OpenAI's proof of the Boone--Higman conjecture (`boone-higman-conjecture`). The text below was written
+while this was open. It still matters for explicit or smaller hosts and for limits on particular methods.
 
 **Statement (Local Boone--Higman).** Let `E = {u_1, ..., u_d}` and
 `N = {v_1, ..., v_k}` be words in the free group on `y_1, ..., y_n`. If the

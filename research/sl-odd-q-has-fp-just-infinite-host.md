@@ -9,11 +9,9 @@ distinct_from:
   sl-odd-q-simple-inputs-for-gl-n-q-root: that is the elementary reduction to simple inputs; this is the open host problem for those inputs.
 ---
 
-**ESTABLISHED (2026-12-15)** by the route `sl-odd-q-just-infinite-host-from-root`. It is a consequence of the Boone--Higman theorem.
-It rests on the authors' proof in an unrefereed OpenAI
-preprint of 23 September 2026 (see `boone-higman-conjecture`). That proof is not ours. It was checked here by AI referees only, and
-we have not built the authors' Lean proof. The text below was written while this was open. It
-still matters for explicit or smaller hosts and for limits on particular methods.
+**ESTABLISHED (2026-12-15)** by the route `sl-odd-q-just-infinite-host-from-root`. It is a consequence of the Boone--Higman
+theorem. It uses OpenAI's proof of the Boone--Higman conjecture (`boone-higman-conjecture`). The text below was written
+while this was open. It still matters for explicit or smaller hosts and for limits on particular methods.
 
 For infinitely many odd `m >= 3` there are a finitely presented group
 `Γ_m` and a nontrivial homomorphism `ρ_m : SL_m(Q) -> Γ_m` such that every

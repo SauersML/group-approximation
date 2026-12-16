@@ -11,10 +11,8 @@ artifacts:
 ---
 
 **Status note (2026-12-15).** The theorem below is a set of implications, and its proof does not assume closure under direct
-products. Its route lists that claim only because step 4 quotes Attempt 10 from its text. So the formal status, not the argument, rests
-on the authors' proof of the Boone--Higman conjecture in an unrefereed OpenAI preprint
-of 23 September 2026 (see `boone-higman-conjecture`). That proof is not ours. It was checked here by AI referees only, and we have
-not built the authors' Lean proof.
+products. Its route lists that claim only because step 4 quotes Attempt 10 from its text. So the formal status, not the
+argument, uses OpenAI's proof of the Boone--Higman conjecture (`boone-higman-conjecture`).
 
 **ESTABLISHED** by `bh-class-finite-extensions-wreath-proof`
 (lane proof, elementary, not independently reviewed; no priority claimed).

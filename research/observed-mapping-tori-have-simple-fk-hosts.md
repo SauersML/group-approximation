@@ -10,7 +10,9 @@ artifacts:
   - research/artifacts/beyond-polynomial-germs/mapping-tori-and-compact-core.md
 ---
 
-**OPEN — proposed headline; not independently certified, not Lean formalized, no priority claim.**
+**ESTABLISHED (2026-12-16)** by `observed-mapping-tori-have-simple-fk-hosts-via-finf`, from OpenAI's theorem
+`decidable-groups-embed-in-f-infinity-simple-groups`. The constructions described on this page are different, and
+their open steps stay open.
 
 For `k≥2` or `k=∞`, let `D` have type `F_k`, let `φ∈Aut(D)`, and
 let `ρ:D→V` be a homomorphism satisfying

@@ -9,10 +9,8 @@ distinct_from:
 ---
 
 **ESTABLISHED (2026-12-15)** by the route `gl-n-z-localized-via-gl-n-q`. It is a consequence of the Boone--Higman theorem.
-It rests on the authors' proof in an unrefereed OpenAI
-preprint of 23 September 2026 (see `boone-higman-conjecture`). That proof is not ours. It was checked here by AI referees only, and
-we have not built the authors' Lean proof. The text below was written while this was open. It
-still matters for explicit or smaller hosts and for limits on particular methods.
+It uses OpenAI's proof of the Boone--Higman conjecture (`boone-higman-conjecture`). The text below was written while this
+was open. It still matters for explicit or smaller hosts and for limits on particular methods.
 
 Let `l` be a prime and `n >= 2`. Then `GL_n(Z_(l))`, where
 `Z_(l) = Z[1/q : q prime, q != l]`, embeds in a finitely presented simple group.

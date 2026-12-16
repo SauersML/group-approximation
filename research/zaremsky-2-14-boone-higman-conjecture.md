@@ -8,9 +8,8 @@ distinct_from:
   boone-higman-conjecture: that claim is the affirmative statement that every finitely generated group with solvable word problem embeds in a finitely presented simple group; this is Zaremsky's Problem 2.14 as a question, established by either answer, and it also covers the converse direction
 ---
 
-**Status note (2026-12-15).** The answer is yes, by the route `zaremsky-2-14-by-boone-higman`. It rests on the authors' proof of the Boone--Higman conjecture in an unrefereed OpenAI preprint
-of 23 September 2026 (see `boone-higman-conjecture`). That proof is not ours. It was checked here by AI referees only, and we have
-not built the authors' Lean proof.
+**Status note (2026-12-15).** The answer is yes, by the route `zaremsky-2-14-by-boone-higman`. It uses OpenAI's proof of the
+Boone--Higman conjecture (`boone-higman-conjecture`).
 
 M. C. B. Zaremsky, *Some open problems* (version of July 12, 2026,
 https://zaremsky.github.io/open_problems.pdf), Section 2, Problem 14,

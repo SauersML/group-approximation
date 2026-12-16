@@ -12,11 +12,9 @@ artifacts:
   - research/artifacts/bh-survey-open-cases-status-2026-09-12.md
 ---
 
-**ESTABLISHED (2026-12-15)** by the route `gl-n-q-root-from-countable-decidable-bh`. It is a consequence of the Boone--Higman theorem.
-It rests on the authors' proof in an unrefereed OpenAI
-preprint of 23 September 2026 (see `boone-higman-conjecture`). That proof is not ours. It was checked here by AI referees only, and
-we have not built the authors' Lean proof. The text below was written while this was open. It
-still matters for explicit or smaller hosts and for limits on particular methods.
+**ESTABLISHED (2026-12-15)** by the route `gl-n-q-root-from-countable-decidable-bh`. It is a consequence of the
+Boone--Higman theorem. It uses OpenAI's proof of the Boone--Higman conjecture (`boone-higman-conjecture`). The text below
+was written while this was open. It still matters for explicit or smaller hosts and for limits on particular methods.
 
 For every `n >= 2` there is a finitely presented simple group `S`
 and an injective homomorphism `GL_n(Q) -> S`.

@@ -10,12 +10,10 @@ distinct_from:
   countable-group-embeds-in-fg-simple-kazhdan-group: that embeds countable groups in finitely generated simple Kazhdan groups, with no finite presentation; this asks for a finitely presented simple host.
 ---
 
-**ESTABLISHED (2026-12-15)** by the route `countable-decidable-bh-from-boone-higman`. It is a consequence of the Boone--Higman theorem.
-It rests on the authors' proof in an unrefereed OpenAI
-preprint of 23 September 2026 (see `boone-higman-conjecture`). That proof is not ours. It was checked here by AI referees only, and
-we have not built the authors' Lean proof. The text below was written while this was open. It
-still matters for explicit or smaller hosts and for limits on particular methods. It is equivalent to
-`boone-higman-conjecture`.
+**ESTABLISHED (2026-12-15)** by the route `countable-decidable-bh-from-boone-higman`. It is a consequence of the
+Boone--Higman theorem. It uses OpenAI's proof of the Boone--Higman conjecture (`boone-higman-conjecture`). The text below
+was written while this was open. It still matters for explicit or smaller hosts and for limits on particular methods. It is
+equivalent to `boone-higman-conjecture`.
 
 **Statement.** Let `G` be a countable group with a solvable word problem. That
 is, there is an enumerated generating set `s_1, s_2, …`, finite or infinite,

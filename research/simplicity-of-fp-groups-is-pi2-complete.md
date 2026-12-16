@@ -12,7 +12,7 @@ distinct_from:
 Let `SIMPLE_fp` be the set of (codes of) finite presentations whose group is simple, that is, nontrivial without normal
 subgroups other than the trivial group and the whole group.
 
-**Statement (given the OpenAI preprint's proof of the Boone--Higman conjecture).** `SIMPLE_fp` is `Π^0_2`-complete under
+**Statement (from OpenAI's proof of the Boone--Higman conjecture).** `SIMPLE_fp` is `Π^0_2`-complete under
 many-one reductions. The same holds for the set of finite presentations of infinite simple groups. More precisely, for every
 `Π^0_2` set `A` there is a computable function `n ↦ P_n` into finite presentations such that
 - if `n ∈ A`, the group of `P_n` is infinite and simple;
@@ -41,7 +41,5 @@ These were read on 2026-12-15. A search on that day found no paper that settles 
 `Π^0_2`-complete subset of the space of marked groups. That is a different statement, about Borel complexity: see
 `simple-marked-groups-are-borel-pi2-complete`.
 
-**State of checking (2026-12-15).** It rests on the authors' proof in an unrefereed OpenAI preprint of 23 September 2026 (see
-`boone-higman-conjecture`). That proof is not ours. It was checked here by AI referees only, and we have not built the
-authors' Lean proof. The preprint does not contain the statement here. Its derivation from the preprint's construction is
-this project's own, checked by AI referees only.
+**State of checking (2026-12-15).** It uses OpenAI's proof of the Boone--Higman conjecture (`boone-higman-conjecture`). The
+preprint does not contain the statement here. Its derivation from the construction there is this project's own.

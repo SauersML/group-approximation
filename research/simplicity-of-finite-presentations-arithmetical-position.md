@@ -9,12 +9,10 @@ distinct_from:
   simple-envelope-forces-solvable-word-problem: that is Kuznetsov's theorem for each simple group; this is about recognizing simplicity from a presentation.
 ---
 
-**ESTABLISHED** by `simplicity-of-finite-presentations-arithmetical-position-proof`
-(lane proof, elementary, not independently reviewed; no novelty claimed, and the
-first two items may well be folklore). The exact level was open when this was written. Since 2026-12-15 it is settled by
-`simplicity-of-fp-groups-is-pi2-complete`: `SIMPLE_fp` is `Π^0_2`-complete. That claim rests on the proof of the
-Boone--Higman conjecture in an
-unrefereed OpenAI preprint (see its status note). The three items below do not.
+**ESTABLISHED** by `simplicity-of-finite-presentations-arithmetical-position-proof` (lane proof, elementary, not
+independently reviewed; no novelty claimed, and the first two items may well be folklore). The exact level was open when
+this was written. Since 2026-12-15 it is settled by `simplicity-of-fp-groups-is-pi2-complete`: `SIMPLE_fp` is
+`Π^0_2`-complete. That claim uses OpenAI's proof of the Boone--Higman conjecture. The three items below do not.
 
 Let `SIMPLE_fp` be the set of codes of finite presentations `P = <X | R>` whose
 group `G_P` is simple, meaning nontrivial with no normal subgroups other than

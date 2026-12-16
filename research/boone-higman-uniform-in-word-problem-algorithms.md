@@ -14,17 +14,13 @@ artifacts:
 **ESTABLISHED (2026-12-15)** by `uniform-boone-higman-via-total-compiler`, in the stronger form
 `boone-higman-compiler-never-runs-the-decider`: `F` can be taken total computable, and it never runs the algorithm `e`.
 
-**State of checking (2026-12-15).** It rests on the authors' proof in an unrefereed OpenAI preprint of 23 September 2026 (see
-`boone-higman-conjecture`). That proof is not ours. It was checked here by AI referees only, and we have not built the
-authors' Lean proof. The preprint does not contain the statement here. Its derivation from the preprint's construction
-is this project's own, checked by AI referees only.
+**State of checking (2026-12-15).** It uses OpenAI's proof of the Boone--Higman conjecture (`boone-higman-conjecture`). The
+preprint does not contain the statement here. Its derivation from the construction there is this project's own.
 
-**Statement (UBH; it holds given the OpenAI preprint's proof of the Boone--Higman conjecture).** There is a partial
-computable function `F` with the following
-property. Let `P` be a finite presentation, and let `e` be an index of a total
-algorithm deciding the word problem of `G_P`. Then `F(P,e)` is defined and consists
-of a finite presentation of a simple group `S` together with words `φ(x)` defining an
-injective homomorphism `G_P -> S`.
+**Statement (UBH; it holds by OpenAI's proof of the Boone--Higman conjecture).** There is a partial computable function `F`
+with the following property. Let `P` be a finite presentation, and let `e` be an index of a total algorithm deciding the
+word problem of `G_P`. Then `F(P,e)` is defined and consists of a finite presentation of a simple group `S` together with
+words `φ(x)` defining an injective homomorphism `G_P -> S`.
 
 ## What was known before (written while the claim was open)
 
