@@ -6151,6 +6151,7 @@ import GroupApproximation.TwoTapes.Lamps.Control
 import GroupApproximation.TwoTapes.Lamps.Corner
 import GroupApproximation.TwoTapes.Lamps.Data
 import GroupApproximation.TwoTapes.Lamps.Exchange
+import GroupApproximation.TwoTapes.Lamps.FinitePart
 import GroupApproximation.TwoTapes.Lamps.Generate
 import GroupApproximation.TwoTapes.Lamps.Hide
 import GroupApproximation.TwoTapes.Lamps.Involutions
