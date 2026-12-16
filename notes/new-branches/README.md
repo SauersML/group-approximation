@@ -18,6 +18,7 @@ Short invitations to new questions that came out of this project.
 | [what-genus-2-has-that-genus-3-lacks.md](what-genus-2-has-that-genus-3-lacks.md) | Do finite coverings of a surface show every finite picture of its mapping class group? Yes for at most two holes (from the torus a point must be removed), open from three on. With a picture: why a spiral settles the sphere, a half turn settles two holes, and the middle hole stops both |
 | [laws-of-finiteness.md](laws-of-finiteness.md) | Which laws do finite systems obey that some infinite groups break, and can they be listed? |
 | [the-smallest-table.md](the-smallest-table.md) | How large is the smallest multiplication table that needs a group which finite things cannot imitate? Between 13 and 144 cells |
+| [forced-without-a-formula.md](forced-without-a-formula.md) | **Forced, but no fixed formula.** Fourteen equations between matrices determine an unknown in every finite size, but no fixed expression gives it, and in infinite size it is not determined |
 | [ten-questions.md](ten-questions.md) | Ten questions a stranger could start on tomorrow, each with a first step |
 | [few-questions-few-equations.md](few-questions-few-equations.md) | How short is a list of equations that only infinity can solve? 232 equations are enough, and three and four questions are enough for a game |
 | [life-after-sofic.md](life-after-sofic.md) | How do we study infinite groups that cannot be approximated? |
