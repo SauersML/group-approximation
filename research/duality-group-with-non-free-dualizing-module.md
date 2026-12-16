@@ -14,6 +14,8 @@ For `m ≥ 1` the group `Γ × Z^m` is a duality group of dimension `3 + m` with
 
 Route: `duality-group-with-non-free-dualizing-module-pf`.
 
+More dualizing modules, among them all `Z[1/m]`: `dualizing-modules-from-laurent-modules`.
+
 ## The question
 
 R. D. Wade and T. A. Wasserman, *Cohen-Macaulay complexes, duality groups, and the dualizing module of Out(F_N)*, arXiv:2405.05881v2, Question 4, attributed there to P. Kropholler: "Is there an example of a Bieri–Eckmann duality group whose dualizing module is not free abelian?" The theorem answers it: yes.
