@@ -15,3 +15,8 @@ subgroups `Z/l` up to any prescribed error in normalized Hilbert--Schmidt norm, 
 depend on the error. Exact agreement is impossible in finite dimension.
 
 **What a negative answer means.** Then none of the groups built by OpenAI's criterion from such a system is hyperlinear, because their base groups contain realizations.
+
+## Attempts
+
+- **Central quotients of sofic groups: excluded (2026-12-15).** By `central-quotients-of-sofic-groups-carry-no-balanced-system` no such quotient contains a realization. This covers the hyperlinear nonsofic groups of Burton and Juschenko,
+  arXiv:2612.02968, Theorem A, Remark 2.3 and Theorem C. A witness cannot be a subgroup of a central quotient of a sofic group.
