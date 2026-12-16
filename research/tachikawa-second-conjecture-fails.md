@@ -15,4 +15,5 @@ dual as a bimodule.
 
 **The question it answers.** Tachikawa's second conjecture: over a finite-dimensional self-injective algebra every finite-dimensional module without self-extensions of positive degree is projective. By the abstract, the endomorphism algebra of the example also refutes the conjectures of Nakayama in the classical, generalized and strong forms, that of Auslander and Gorenstein, and the Wakamatsu tilting conjecture.
 
-**What it gives us.** Group algebras of finite groups are symmetric, but by complexity they satisfy the conjecture for finitely generated modules (see `auslander-reiten-conjecture-fails`). So being symmetric is not the reason why it holds for them.
+**What it gives us.** Group algebras of finite groups are symmetric, but by complexity they satisfy the conjecture for finitely generated modules (see `auslander-reiten-conjecture-fails`). So being symmetric is not the reason why it holds for them. By Corollary 1.3 of the paper the opposite endomorphism algebras of the example also have infinite left finitistic dimension; for a complex algebra
+with this property see `little-finitistic-dimension-can-be-infinite`.

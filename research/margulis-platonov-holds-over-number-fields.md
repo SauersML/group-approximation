@@ -13,7 +13,7 @@ OpenAI, [*The Margulis–Platonov conjecture over number fields*](https://github
 subgroup of `H`. If `A` is empty, then `N = G(k)`.
 
 **The question it answers.** The Margulis--Platonov conjecture over number fields. The paper lists the cases known before: all isotropic groups, all inner forms of type A, and all
-anisotropic groups except those of outer type A, trialitarian type D_4 and type E_6. A paper of 5 October 2026 in the same collection treats global function fields.
+anisotropic groups except those of outer type A, trialitarian type D_4 and type E_6. The same statement over global function fields is a later paper of OpenAI: `margulis-platonov-over-function-fields`.
 
 **What it gives us.** If `A` is empty, then `G(k)` modulo its centre is a simple group. It is linear over a field of characteristic zero, so its finitely generated subgroups are residually finite
 (Malcev), and therefore it is sofic and MF (it embeds in the unitary group of `∏ M_n / ⊕ M_n`). Only the simplicity is new, and only for anisotropic groups of outer type A,

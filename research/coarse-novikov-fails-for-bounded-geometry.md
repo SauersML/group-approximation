@@ -16,6 +16,6 @@ coarse K-homology `KX_1(X)` that the coarse assembly map `KX_1(X) -> K_1(C*(X))`
 **The question it answers.** The coarse Novikov conjecture for spaces of bounded geometry. Before, counterexamples were known only without bounded geometry (Yu). It is true for spaces that embed coarsely into a Hilbert space (Yu).
 
 **What it gives us.** Bounded degree alone does not make large-scale index theory faithful. For groups: a proof of the Novikov conjecture by descent from the coarse conjecture must use
-something about Cayley graphs that this space does not have; bounded degree alone is not enough.
+something about Cayley graphs that this space does not have; bounded degree alone is not enough. To replace the Roe algebra by the maximal one does not help: for some such space the map to its K-theory is not rationally injective either (`maximal-coarse-assembly-not-injective`).
 
 **What it leaves open.** Whether some finitely generated group, with its word metric, has a coarse assembly map that is not rationally injective. The theorem does not say so, and it does not touch `novikov-conjecture-for-all-groups`.

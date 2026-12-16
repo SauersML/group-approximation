@@ -21,4 +21,4 @@ not close to true ones leave no trace in the von Neumann algebras near `L(G)`.
 
 **What it leaves open.** `stw99-problem-xcix-z-stability-kadison-kastler`. For C*-algebras the same statement is false. Johnson's examples, which the paper cites, exclude a
 conjugating unitary close to 1. OpenAI, [*Close Separable C\*-Algebras Without Spatial Conjugacy*](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Close-Separable-Cstar-Algebras-Without-Spatial-Conjugacy-October-5-2026/paper.pdf),
-5 October 2026, gives for every `ε > 0` two unital separable C*-algebras at distance less than `ε` that no unitary conjugates (we read only the abstract).
+5 October 2026, gives for every `ε > 0` two unital separable C*-algebras at distance less than `ε` that no unitary conjugates: `close-separable-cstar-algebras-not-conjugate`.

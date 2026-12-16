@@ -12,6 +12,7 @@ OpenAI, [*Integral Donovan Finiteness over Witt Vectors*](https://github.com/ope
 finitely many kinds of module theory occur, no matter how large the finite groups are.
 
 **Statement.**
+
 1. Let `p` be a prime, `O = W(k)` the Witt vectors of an algebraic closure `k` of the field with `p` elements, and `M >= 1`. As
    `G` ranges over all finite groups and `b` over all blocks of `O[G]` with defect groups of order at most `M`, the algebras
    `O[G]b` belong to only finitely many classes under `O`-linear Morita equivalence.
@@ -19,7 +20,9 @@ finitely many kinds of module theory occur, no matter how large the finite group
    closed of characteristic `p`; the ring may be ramified.
 
 The prime `2` and nonabelian defect groups are included. This is the integral form of Donovan's conjecture. The form over the
-field is in a companion paper, also by OpenAI, *Donovan's Conjecture over Algebraically Closed Fields*, which this one uses.
+field came one day earlier, in a companion paper that this one uses: OpenAI, [*Donovan's Conjecture over Algebraically Closed Fields*](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Donovans-Conjecture-over-Algebraic-Closures-of-Prime-Fields-September-24-2026/main.pdf),
+24 September 2026, Theorem 1.1: for every algebraically closed field `K` of characteristic `p` and every `M >= 1` the blocks of `K[G]` with defect groups of order at most `M`, for all finite groups `G`, belong to finitely many
+`K`-linear Morita classes. It also follows from part 2 here, applied to the Witt vectors of `K`: an equivalence over the ring gives one over `K` by reduction, and blocks lift with the same defect groups. (This is no second proof, since the paper on the integral form uses the one over the field.)
 
 **History, as told in the paper.** The paper names two cases known before in the integral form: abelian `2`-groups (Eaton, Eisele, Livesey) and quaternion
 defect groups (Eaton, Eisele, Kessar, Linckelmann, Schaeffer Fry).
