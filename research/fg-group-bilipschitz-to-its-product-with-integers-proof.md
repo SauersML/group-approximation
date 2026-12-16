@@ -2,20 +2,21 @@
 rg: 2
 id: fg-group-bilipschitz-to-its-product-with-integers-proof
 kind: route
-title: One group swallows Thompson's group T, another one swallows its lift to the line
+title: One group swallows a group of circle maps, another one swallows its lift to the line
 target: fg-group-bilipschitz-to-its-product-with-integers
 requires: []
 ---
 
-The plan. Let `T` be Thompson's group of the circle and `T~` the group of all lifts of its
-elements to the line. We find two finitely generated groups `P` and `P'` with
+The plan. We take an explicit group `K` of homeomorphisms of the line with two generators. It
+contains a translation `z` that commutes with all of `K`. Let `Q = K/<z>`, a group of
+homeomorphisms of a circle. We find two finitely generated groups `P` and `P'` with
 
-- (1) `P ≅ P × T` and `P' ≅ P' × T~`;
-- (2) `T~` is bilipschitz equivalent to `T × Z`.
+- (1) `P ≅ P × Q` and `P' ≅ P' × K`;
+- (2) `K` is bilipschitz equivalent to `Q × Z`.
 
 Then `G = P × P'` is the wanted group. With `~` for bilipschitz equivalence,
 
-`G ≅ P × P' × T~ ~ P × P' × T × Z ≅ (P × T) × P' × Z ≅ G × Z`.
+`G ≅ P × P' × K ~ P × P' × Q × Z ≅ (P × Q) × P' × Z ≅ G × Z`.
 
 ## 1. Groups that swallow a factor
 
@@ -36,60 +37,83 @@ constant sequences and products give `H × 1 × 1 × ... ⊂ P`. The homomorphis
 is injective. Its image contains `H × 1`, and it projects onto the second factor because
 `σ(P) = P`. So it is an isomorphism. ∎
 
-## 2. The groups `T` and `T~`
+## 2. The groups `K` and `Q`
 
-The group `T` consists of the piecewise linear homeomorphisms of the circle `R/Z` that
-preserve the orientation and the set of dyadic points, with slopes powers of 2 and
-finitely many breaks, all at dyadic points. It is finitely generated and simple. The
-elements that fix `0` form Thompson's group `F`. The elements of `F` that are the identity near
-`0` form the commutator subgroup `F_c` of `F`, and `F_c` is simple and not abelian. All this is
-in Cannon, Floyd and Parry, *Introductory notes on Richard Thompson's groups* (Theorems 4.1
-and 4.5, Lemma 5.2, Theorem 5.8 and Corollary 5.9). By Lemma 4.2 there, two closed intervals
-with dyadic end points are always related by a map of this kind.
+Products of maps are compositions, and the right factor acts first. Let `r(x) = x + 1`. Let `p` be
+the homeomorphism of `R` with `p(x + 4) = p(x) + 4` and
 
-Let `T~` be the group of all homeomorphisms of `R` that commute with `z : x ↦ x + 1` and
-induce an element of `T` on `R/Z`. It is a central extension of `T` by `<z> ≅ Z`, and it is
-finitely generated: take `z` and one lift of each generator. If an element of `T` has a fixed
-point, exactly one of its lifts has a fixed point. We call it the *special lift*. It fixes
-every point over a fixed point of the element.
+`p(x) = 2x` on `[0, 1/2]`, `x + 1/2` on `[1/2, 1]`, `x/2 + 1` on `[1, 2]`, `x` on `[2, 4]`.
 
-**Lemma 2.** `T~` is perfect.
+Let `K = <r, p>` and `z = r^4`. All elements of `K` are increasing and commute with `z`. Let
+`p_1 = r p r^{-1}` and `p_2 = r p_1 r^{-1}`. Up to translation by multiples of 4, the maps `p`, `p_1`,
+`p_2` move only points of `[0, 2]`, `[1, 3]`, `[2, 4]`.
 
-*Proof.* As `T` is perfect, it is enough to show that `z` is a product of commutators. Let `r`
-be the translation of `R` by `1/16`, so `r^16 = z`. There is an `f ∈ T` with support in `[0, 1/2]`
-that is the translation by `1/16` on `[1/8, 1/4]`. Let `r_1` be its special lift and
-`r_2 = r_1^{-1} r`. Then `r_2` is the identity on `[1/8, 1/4]`. So `r = r_1 r_2`, and both factors are
-special lifts of elements of `T` that are the identity on an arc. After conjugation by a
-rotation in `T` such an element lies in `F_c`, so it is a product of commutators in `F_c`. The
-special lifts of the elements of `F` form a group isomorphic to `F`, since they fix all
-integers. So `r_1` and `r_2` are products of commutators in `T~`, and so are `r` and `z`. ∎
+**Two identities.**
 
-**Proof of (1).** Take `g ∈ F` with `g(x) > x` for `0 < x < 1`, a dyadic point `b` in `(0, 1)`, and
-`D = [b, g(b)]`. The intervals `g^i(D)`, `i >= 0`, have disjoint interiors. Take `s, h ∈ F` with
-support in `D` that do not commute. Then `s_i` has support in `g^i(D)`, so `h` commutes with
-`s_i` for `i >= 1`. Since `[s, h] ≠ 1` and `T` is simple, Lemma 1 applies to `H = T`.
+- (a) `p_2 p_1 p = p_1 p_2 p p_1`;
+- (b) `(p r^{-1})^5 = r^{-4}`.
 
-For `H = T~` take the special lifts of `g, s, h`. On `F` the special lift is a homomorphism, so
-the relations stay true. Let `M` be the normal closure of the lift of `[s, h]` in `T~`. It maps
-onto `T`, so `T~ = M <z>`. As `z` is central, Lemma 2 gives `T~ = [T~, T~] = [M, M] ⊂ M`. So Lemma 1
-applies again. ∎
+*Proof of (a).* Both sides fix the multiples of 4. On `[0, 4]` both sides are `2x` on `[0, 1]`,
+`x + 1` on `[1, 2]` and `x/2 + 2` on `[2, 4]`. The tables show the image of `x` after each factor.
 
-## 3. `T~` is bilipschitz equivalent to `T × Z`
+| `x` in | `p` | `p_1` | `p_2` |
+|---|---|---|---|
+| `[0, 1/2]` | `2x` | `2x` | `2x` |
+| `[1/2, 1]` | `x + 1/2` | `2x` | `2x` |
+| `[1, 2]` | `x/2 + 1` | `x/2 + 3/2` | `x + 1` |
+| `[2, 3]` | `x` | `x/2 + 3/2` | `x/2 + 2` |
+| `[3, 4]` | `x` | `x` | `x/2 + 2` |
+
+| `x` in | `p_1` | `p` | `p_2` | `p_1` |
+|---|---|---|---|---|
+| `[0, 1/2]` | `x` | `2x` | `2x` | `2x` |
+| `[1/2, 1]` | `x` | `x + 1/2` | `x + 1/2` | `2x` |
+| `[1, 3/2]` | `2x - 1` | `x + 1/2` | `x + 1/2` | `x + 1` |
+| `[3/2, 2]` | `x + 1/2` | `x + 1/2` | `2x - 1` | `x + 1` |
+| `[2, 3]` | `x/2 + 3/2` | `x/2 + 3/2` | `x/2 + 2` | `x/2 + 2` |
+| `[3, 4]` | `x` | `x` | `x/2 + 2` | `x/2 + 2` |
+
+*Proof of (b).* The map `f = p r^{-1}` is affine on each of the following intervals and carries
+
+`[4, 5] → [3, 4] → [2, 3] → [3/2, 2] → [1, 3/2] → [0, 1]`.
+
+So `f^5(x) = x - 4` on `[4, 5]`. The first five intervals cover `[1, 5]`. They are images of `[4, 5]`
+under powers of `f`, and `f` commutes with `f^5` and with `z`. So `f^5(x) = x - 4` everywhere. ∎
+
+**Lemma 2.** `K` is the normal closure of `[p, p_1]`.
+
+*Proof.* In the quotient by this normal closure `p` and `p_1` commute. After conjugation by `r`
+also `p_1` and `p_2` commute. So (a) says `p_1 p_2 p = p_1 p_2 p p_1`, which gives `p_1 = 1`, and then
+`p = 1`. Now (b) says `r^{-5} = r^{-4}`, so `r = 1`. ∎
+
+**Lemma 3.** Let `g` be the inverse of `p_1 p^2 r^{-1} p r`. Then `p_1` commutes with `g^i p g^{-i}` for
+all `i >= 1`.
+
+*Proof.* The map `g^{-1} = p_1 p^2 r^{-1} p r` fixes `-1`. It sends `0` to `2`, in the steps
+`0 → 1 → 3/2 → 1/2 → 1 → 3/2 → 2`. So `g` maps `[-1, 2]` onto `[-1, 0]`, and `g^i` maps `[0, 2]` into
+`[-1, 0]` for `i >= 1`. Up to multiples of 4, the map `g^i p g^{-i}` moves only points of
+`g^i([0, 2])`. On `[-1, 0]` the map `p_1` is the identity. ∎
+
+**Proof of (1).** By Lemmas 2 and 3 the elements `g`, `s = p` and `h = p_1` of `K` satisfy the
+conditions of Lemma 1. Their images in `Q = K/<z>` satisfy them too. So Lemma 1 applies to
+`H = K` and to `H = Q`. ∎
+
+## 3. `K` is bilipschitz equivalent to `Q × Z`
 
 This is a case of the well-known fact that a central extension with a bounded class is
 quasi-isometric to the product (see Gersten, *Bounded cocycles and combings of groups*,
 Internat. J. Algebra Comput. 2, 1992). Here it is explicit. Let
 
-`Ψ : T~ → T × Z`, `Ψ(k) = (k mod Z, ⌊k(0)⌋)`.
+`Ψ : K → Q × Z`, `Ψ(k) = (k mod <z>, ⌊k(0)/4⌋)`.
 
-It is a bijection, since the lifts of an element are the `k z^n`, and `⌊k(0) + n⌋ = ⌊k(0)⌋ + n`.
-Take a finite symmetric set `S` of generators of `T~` that contains `z`, its image in `T`, and
+It is a bijection, since the elements over a point of `Q` are the `k z^n`, and `k z^n(0) = k(0) + 4n`.
+Take a finite symmetric set `S` of generators of `K` that contains `z`, its image in `Q`, and
 the word metrics in which `k` and `ks` are neighbours. Let `C` be an integer with
-`|s(0)| <= C` for `s ∈ S`. Since `k ∈ T~` is increasing and commutes with `z`,
+`|s(0)| <= 4C` for `s ∈ S`. Since `k ∈ K` is increasing and commutes with `z`,
 
-`k(0) - C <= k(s(0)) <= k(0) + C`.
+`k(0) - 4C <= k(s(0)) <= k(0) + 4C`.
 
-So `⌊ks(0)⌋` and `⌊k(0)⌋` differ by at most `C`, and `Ψ` is Lipschitz. For the inverse map, let
+So `⌊ks(0)/4⌋` and `⌊k(0)/4⌋` differ by at most `C`, and `Ψ` is Lipschitz. For the inverse map, let
 `Ψ(k) = (q, n)`. The element over `(q, n ± 1)` is `k z^{±1}`. For `s ∈ S` with image `s̄`, the element
 over `(q s̄, n)` is `k s z^m` with `|m| <= C`. So the inverse is Lipschitz. This is (2). ∎
 
@@ -113,23 +137,23 @@ quasi-isometric. We say that `H` *can be swallowed* if `G ~ G × H` for some fin
 `G × H ~ G_1 × H × (G_2 × L) ≅ (G_1 × H × L) × G_2 ~ G`.
 
 If `H` and `L` can be swallowed, then so can `H × L`, by the same `G`. And only the
-quasi-isometry class of `H` matters. The theorem is the case `H = Z`, `L = T`, since
-`T × Z ~ T~`. So every finitely generated abelian group can be swallowed.
+quasi-isometry class of `H` matters. The theorem is the case `H = Z`, `L = Q`, since
+`Q × Z ~ K`. So every finitely generated abelian group can be swallowed.
 
-**Algebra alone cannot do it.** A group `K` is *equationally noetherian* if every system of
-equations in finitely many variables over `K`, without constants, is equivalent to a finite part
+**Algebra alone cannot do it.** A group `A` is *equationally noetherian* if every system of
+equations in finitely many variables over `A`, without constants, is equivalent to a finite part
 of it. Linear groups over a field have this property (Bryant; Baumslag, Myasnikov and
 Remeslennikov, *Algebraic geometry over groups I*).
 
 *Let `G` be finitely generated and `θ = (α, β) : G → G × H` surjective, for example an
-isomorphism. Then every homomorphism `f` from `H` to an equationally noetherian group `K` is
+isomorphism. Then every homomorphism `f` from `H` to an equationally noetherian group `A` is
 trivial.*
 
-*Proof.* Let `K_n` be the kernel of `α^n`. These groups increase with `n`. The homomorphisms from
-`G` to `K` that are trivial on the union of all `K_n` are the solutions of a system of equations,
-with one variable for each generator of `G`. A finite part of it lies in one `K_n`. So every
-homomorphism `G → K` that is trivial on `K_n` is trivial on `K_{n+1}`. Take `f β α^n`. It is trivial
-on `K_n`. As `α` is surjective, `α^n(K_{n+1}) = ker α`, and `β(ker α) = H` because `θ` is surjective.
+*Proof.* Let `N_n` be the kernel of `α^n`. These groups increase with `n`. The homomorphisms from
+`G` to `A` that are trivial on the union of all `N_n` are the solutions of a system of equations,
+with one variable for each generator of `G`. A finite part of it lies in one `N_n`. So every
+homomorphism `G → A` that is trivial on `N_n` is trivial on `N_{n+1}`. Take `f β α^n`. It is trivial
+on `N_n`. As `α` is surjective, `α^n(N_{n+1}) = ker α`, and `β(ker α) = H` because `θ` is surjective.
 So `f(H) = 1`. ∎
 
 So a group `H` with `G ≅ G × H` has no nontrivial linear representation and no nontrivial finite
