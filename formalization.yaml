@@ -6,23 +6,24 @@ project:
     A finitely generated locally indicable group that is not hyperlinear, and so not sofic
   description: >-
     D. Kielak and B. Sun wrote in 2024 that "it is currently unknown if locally indicable groups are
-    sofic". A group is locally indicable if each of its nontrivial finitely generated subgroups has
-    a homomorphism onto the integers. The theorem says that such a group need not be sofic: there is a
-    finitely generated locally indicable group that is not sofic, and not even hyperlinear, which is
-    more than was asked. That groups can fail to be sofic at all was shown by OpenAI in August
-    2026; this work came after that breakthrough and builds on it, but the formal proof does not use
-    their group or their theorem. The proof has two parts. The first is a
-    test: if a finitely generated group contains, for enough of its elements, a copy in every room of
-    an infinite hotel at once and a copy in each single room, and if an outer copy can be exchanged
-    with it and carried into the rooms, then a certain central element goes close to 1 in every good
-    enough approximate representation by unitary matrices of finite size. The second part builds such a
-    group in which this central element is not 1, from a free group with six letters, by an
-    infinite wreath construction, two HNN extensions and a semidirect product, and shows with an action
-    on a tree that it is locally indicable. The compared theorem states that the group is finitely
-    generated, locally indicable, not hyperlinear and not sofic, with sofic and hyperlinear as in
-    Theorems 3.5 and 3.6 of Pestov's survey. The formal proof uses Mathlib and Lean's three standard
-    axioms only. AI agents, directed by the author, found the argument and wrote the Lean proof and all
-    text, this abstract included. No human expert has reviewed this work.
+    sofic". That groups can fail to be sofic at all was shown by OpenAI in August 2026; this work
+    came after that breakthrough and builds on it. A group is locally indicable if each of its
+    nontrivial finitely generated subgroups has a homomorphism onto the integers. The theorem says
+    that such a group need not be sofic: there is a finitely generated locally indicable group
+    that is not sofic, and not even hyperlinear, which is more than was asked. The formal proof
+    does not use OpenAI's group or theorem. The proof has two parts. The first is a test: if a
+    finitely generated group contains, for enough of its elements, a copy in every room of an
+    infinite hotel at once and a copy in each single room, and if an outer copy can be exchanged
+    with it and carried into the rooms, then a certain central element goes close to 1 in every
+    good enough approximate representation by unitary matrices of finite size. The second part
+    builds such a group in which this central element is not 1, from a free group with six
+    letters, by an infinite wreath construction, two HNN extensions and a semidirect product, and
+    shows with an action on a tree that it is locally indicable. The compared theorem states that
+    the group is finitely generated, locally indicable, not hyperlinear and not sofic, with sofic
+    and hyperlinear as in Theorems 3.5 and 3.6 of Pestov's survey. The formal proof uses Mathlib
+    and Lean's three standard axioms only. AI agents, directed by the author, found the argument
+    and wrote the Lean proof and all text, this abstract included. No human expert has reviewed
+    this work.
   # People only. Never list an AI model, agent or tool in these two fields.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
@@ -43,13 +44,15 @@ sources:
           direction
     note: >-
       The result was first committed to the public repository SauersML/group-approximation on 16
-      December 2026, 10:55 UTC (commit 1c4d09fc7), with a different group. The written proof for the
-      group used here is in the file
-      research/locally-indicable-not-hyperlinear-from-a-free-group-proof.md (commit d6e5d67ee, 13:53
-      UTC), and the Lean proof for Lean 4.32.0 in the folder GroupApproximation/TwoTapes (commit
-      164835beb, 13:33 UTC, the same day). On 16 December 2026 we searched arXiv, the web and the
-      lists of papers that cite 15 related papers. No earlier answer was found. MathOverflow was not
-      covered. A search can miss work, and this is not a certification of priority.
+      December 2026, 10:55 UTC (commit 1c4d09fc7), with a different group. The written proof for
+      the group used here is in the file
+      research/locally-indicable-not-hyperlinear-from-a-free-group-proof.md (commit d6e5d67ee,
+      13:53 UTC), and the Lean proof for Lean 4.32.0 in the folder GroupApproximation/TwoTapes
+      (commit 164835beb, 13:33 UTC, the same day). On 16 December 2026 we searched arXiv,
+      MathOverflow, zbMATH, DataCite, the Palomar registry, OpenAI's list of results, several
+      preprint and solver sites, and the papers that cite Kielak and Sun and 17 related papers. No
+      earlier answer was found. MathSciNet and Google Scholar were not searched. A search can miss
+      work, and this is not a certification of priority.
 
   - title: Agrarian and ℓ²-Betti numbers of locally indicable groups, with a twist
     authors: [Dawid Kielak, Bin Sun]
@@ -146,19 +149,21 @@ sources:
     relationship: background
     note: >-
       A torsion-free hyperbolic group that is not sofic. The paper does not discuss local
-      indicability, and we do not know whether the group has this property. Not used in the proof.
+      indicability; whether the group has this property is open, as far as we know.
+      Not used in the proof.
 
   - title: Non-soficity of OpenAI's torsion-free hyperbolic group
     authors: [Seth Douglas, Nidhal Mghirbi]
     year: 2026
     type: paper
     id: https://github.com/Apsiape/hyperbolic-group-not-sofic
-    location: "version 1.2.1 (November 2026), Theorem 1.1, page 14, and Question (3) in Section 7"
+    location: "version 1.2.1 (28 November 2026; version 1.0.0 is of 7 October 2026), Theorem 1.1, Section 6.3 (page 14), and Question (3) on page 15"
     relationship: background
     note: >-
       Another torsion-free hyperbolic group that is not sofic. The authors ask whether it is locally
       indicable and call this open. A positive answer would give a locally indicable group that is not
-      sofic and is older than ours. Not used in the proof.
+      sofic and is older than ours.
+      Not used in the proof.
 
   - title: Left relatively convex subgroups
     authors: [Yago Antolín, Warren Dicks, Zoran Šunić]
@@ -169,6 +174,27 @@ sources:
     note: >-
       Theorem 14 is a lemma of the same shape as our lemma on trees, for left orders in the place of
       homomorphisms to the integers.
+
+  - title: Stable finiteness and combination theorems for Hughes-free embeddings
+    authors: [Sam P. Fisher, Giles Gardam, Pablo Sánchez-Peralta]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2611.34571
+    relationship: background
+    note: >-
+      The first theorem gives other conditions under which a graph of groups is locally indicable. The
+      paper also states the conjecture of A. Jaikin-Zapirain named in the README. Not used in the proof.
+
+  - title: Generic algebraic properties in spaces of enumerated groups
+    authors: [Isaac Goldbring, Srivatsav Kunnawalkam Elayavalli, Yash Lodha]
+    year: 2023
+    type: paper
+    id: https://arxiv.org/abs/2006.14048
+    location: "Trans. Amer. Math. Soc. 376 (2023), 6245-6282, Corollary 1.3.7"
+    relationship: background
+    note: >-
+      Either all countable locally indicable groups are sofic, or the generic one is not. With the
+      theorem here, the second is the case. Not used in the proof.
 
   - title: "Kaplansky's conjectures fail for torsion-free hyperbolic groups in positive characteristic"
     authors: [Nidhal Mghirbi, Seth Douglas]
@@ -418,14 +444,16 @@ acknowledgements: >-
   That groups can fail to be sofic is a discovery of OpenAI (August 2026), and this work builds on it;
   the method goes back to that of OpenAI and of G. Kun and A. Thom. The first groups that are not
   hyperlinear, as far as we know, are by J. Liu and by V. Alekseev, J. Liu and A. Thom, after a
-  conditional construction by A. Thom. The question is taken from D. Kielak and B. Sun. The notions are
+  conditional construction by A. Thom. The question is taken from a paper of D. Kielak and B. Sun of 2024. The notions are
   due to G. Higman, R. G. Burns and V. W. D. Hale (locally indicable), M. Gromov and B. Weiss (sofic), and
   A. Connes and F. Rădulescu (hyperlinear); the form used here is from V. G. Pestov's survey. That
   sofic groups are hyperlinear is due to G. Elek and E. Szabó. The proof uses the minimax theorem of
   J. von Neumann and M. Sion (in Mathlib by A. Chambert-Loir and A. Dedecker, after H. Komiya), the
   extensions of G. Higman, B. H. Neumann and H. Neumann with the lemma of J. L. Britton (in Mathlib by
   C. Hughes), and groups that act on trees, after J.-P. Serre and H. Bass; a similar lemma on trees is
-  due to Y. Antolín, W. Dicks and Z. Šunić, after W. Dicks and Z. Šunić and I. M. Chiswell. Similar
+  due to Y. Antolín, W. Dicks and Z. Šunić, after W. Dicks and Z. Šunić and I. M. Chiswell; other
+  conditions are due to S. P. Fisher, G. Gardam and P. Sánchez-Peralta. An older alternative on generic
+  locally indicable groups is due to I. Goldbring, S. Kunnawalkam Elayavalli and Y. Lodha. Similar
   constructions with wreath products are due to B. H. Neumann and H. Neumann, and with recursions
   to V. Nekrashevych and others. Built on Lean 4 and Mathlib, with the work of all their contributors.
-  Nobody named here has seen or approved this package.
+  We claim no approval by anybody cited here.

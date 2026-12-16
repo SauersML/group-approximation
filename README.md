@@ -1,14 +1,5 @@
 # A locally indicable group that is not sofic, and not even hyperlinear
 
-**State of the build.** Commit `b320dd6b1` of this branch compiles completely under Lean 4.37.0 with Mathlib
-([run 49874058014](https://github.com/SauersML/group-approximation/actions/runs/49874058014)). The theorem depends on the axioms
-`propext`, `Classical.choice` and `Quot.sound` only. Lean's kernel then accepted all proofs of the package a second time; Mathlib
-was not checked again. Since that commit only this file and `formalization.yaml` were changed. The complete Palomar preflight has
-not been run.
-
-**Who made it.** AI agents, directed by Sauers, found the argument and wrote the Lean proof and all text. No human expert has
-reviewed this work.
-
 A group is *locally indicable* if each of its nontrivial finitely generated subgroups has a homomorphism onto the integers. A
 group is *sofic* if finite pieces of it can be imitated by permutations of finite sets, and *hyperlinear* if they can be
 imitated by unitary matrices of finite size. Sofic groups are hyperlinear. This package proves that there is a finitely
@@ -20,6 +11,15 @@ hyperlinear, as far as we know, are by Liu and by Alekseev, Liu and Thom (Septem
 their groups or theorems: it assumes nothing from the literature. "Not hyperlinear" is stronger than "not sofic", and only "not
 sofic" was asked about.
 
+**State of the build.** Commit `b320dd6b1` of this branch compiles completely under Lean 4.37.0 with Mathlib
+([run 49874058014](https://github.com/SauersML/group-approximation/actions/runs/49874058014)). The theorem depends on the axioms
+`propext`, `Classical.choice` and `Quot.sound` only. Lean's kernel then accepted all proofs of the package a second time; Mathlib
+was not checked again. Since that commit only this file and `formalization.yaml` were changed. The complete Palomar preflight has
+not been run.
+
+**Who made it.** AI agents, directed by Sauers, found the argument and wrote the Lean proof and all text. No human expert has
+reviewed this work.
+
 ## What this builds on
 
 Works marked with ° were not opened for this package. They are cited from the other works named here or from general knowledge.
@@ -27,7 +27,7 @@ The others were read in the parts that are used.
 
 **The question and its notions**
 
-* The question is taken from D. Kielak and B. Sun; the next section quotes it.
+* The question is taken from a paper of D. Kielak and B. Sun of 2024; the next section quotes it.
 * Locally indicable groups go back to G. Higman, *The units of group-rings*°, Proc. London Math. Soc. (2) 46 (1940), 231–248. That
   they can be ordered from the left is due to R. G. Burns and V. W. D. Hale, *A note on group rings of certain torsion-free
   groups*°, Canad. Math. Bull. 15 (1972), 441–445.
@@ -73,9 +73,11 @@ The others were read in the parts that are used.
   and Z. Šunić, *Left relatively convex subgroups*, [arXiv:1503.01736](https://arxiv.org/abs/1503.01736). They build on W. Dicks and
   Z. Šunić, [arXiv:1405.1676](https://arxiv.org/abs/1405.1676)°, and generalize I. M. Chiswell, *Right orderability and graphs of
   groups*°, J. Group Theory 14 (2011), 589–601. Our condition on the edge groups is similar to the first one in their Remark 6.
+  Other conditions under which a graph of groups is locally indicable are in the first theorem of S. P. Fisher, G. Gardam and
+  P. Sánchez-Peralta, [arXiv:2611.34571](https://arxiv.org/abs/2611.34571).
 * *Lean 4 and Mathlib*, with the work of all their contributors.
 
-Nobody named here has seen or approved this package.
+We claim no approval by anybody cited here.
 
 ## The question
 
@@ -85,9 +87,14 @@ D. Kielak and B. Sun, *Agrarian and ℓ²-Betti numbers of locally indicable gro
 > We remark that it is unclear whether the main result of [4] generalises our Theorem 4.4 as it is currently unknown if
 > locally indicable groups are sofic.
 
-Here [4] is L. Boschheidgen and A. Jaikin-Zapirain, *Twisted ℓ²-Betti numbers of sofic groups*, arXiv:2201.03268. The sentence
+Here [4] is J. Boschheidgen and A. Jaikin-Zapirain, *Twisted ℓ²-Betti numbers of sofic groups*, arXiv:2201.03268. The sentence
 is a remark in an introduction, not a numbered question. It is in the journal version and not in arXiv:2112.07394v2. The answer
 is no: locally indicable groups need not be sofic. We do not discuss what follows for the two theorems that the sentence compares.
+
+The question also stands behind an older alternative. I. Goldbring, S. Kunnawalkam Elayavalli and Y. Lodha, *Generic algebraic
+properties in spaces of enumerated groups*, Trans. Amer. Math. Soc. 376 (2023), 6245–6282,
+[arXiv:2006.14048](https://arxiv.org/abs/2006.14048), Corollary 1.3.7, proved that either all countable locally indicable groups are
+sofic, or the generic one is not. With the theorem here, the second is the case.
 
 ## Earlier work
 
@@ -122,14 +129,21 @@ is no: locally indicable groups need not be sofic. We do not discuss what follow
   Douglas say this about their groups.
 * *No, because all proper subgroups are cyclic.* This holds for the torsion-free groups of Ersoy. They are finitely generated, and
   with a homomorphism onto the integers they would be solvable, and so sofic.
-* *Not known to us.* This is so for two hyperbolic groups: OpenAI's group that is not residually finite, and the group of Theorem A
-  of Sandhu and Thom. Douglas and Mghirbi ask this about OpenAI's group (Question (3) in their Section 7) and call it open; Sandhu and
-  Thom do not discuss it. If one of these two groups is locally indicable, then it is a locally indicable group that is not sofic,
-  and it was there before ours. It is not known either whether these two groups are hyperlinear, so "not hyperlinear" would not
-  follow.
+* *Open.* This is so for two hyperbolic groups: OpenAI's group that is not residually finite (manuscript of 23 September
+  2026; not sofic by Douglas and Mghirbi, version 1.0.0 of 7 October 2026), and the group of Theorem A of Sandhu and Thom (17 October
+  2026). For OpenAI's group Douglas and Mghirbi call the question open (version 1.2.1, page 14, and Question (3) on page 15). They also
+  show in Section 6.3 that a positive answer would refute a conjecture of A. Jaikin-Zapirain, that every locally indicable group is
+  "Hughes-free embeddable" (stated so by S. P. Fisher, G. Gardam and P. Sánchez-Peralta,
+  [arXiv:2611.34571](https://arxiv.org/abs/2611.34571)). Sandhu and Thom do not discuss the question.
+  If one of the two groups is locally indicable, then it is a locally indicable group that is not sofic, and it was there before
+  ours. This package would then only add an example with a complete proof in Lean. It is not known to us whether these two groups are
+  hyperlinear, so "not hyperlinear" would not follow.
 
-We searched arXiv and the web on 16 December 2026, and the lists of papers that cite 15 related papers. We found no earlier
-answer to the question. MathOverflow was not covered. A search can miss work, and no claim of priority is made.
+As far as we know, no group was proved before to be locally indicable and not sofic. For the two hyperbolic groups above, which
+were known before not to be sofic, it is open whether they are locally indicable. We searched arXiv, MathOverflow, zbMATH,
+DataCite, the Palomar registry, OpenAI's list of results and several preprint and solver sites on 16 December 2026, and the papers
+that cite Kielak and Sun and 17 related papers. We found no earlier answer to the question. MathSciNet and Google Scholar were not
+searched. A search can miss work, and no claim of priority is made.
 
 ## The statement
 
