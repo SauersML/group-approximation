@@ -1,0 +1,6 @@
+{
+  "challenge_module": "TwistedSymmetricGroups.Challenge",
+  "solution_module": "TwistedSymmetricGroups.Solution",
+  "theorem_names": ["TwistedSymmetricGroups.main_result"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -27,3 +27,4 @@ AI agents, directed by Sauers, wrote the proofs and texts. No human expert has r
 | [`multispinal-group`](multispinal-group/README.md) | A multispinal group that is not amenable |
 | [`naive-entropy`](naive-entropy/README.md) | Positive measure naive entropy forces finite stabilizers |
 | [`never-bounded-retreat-depth`](never-bounded-retreat-depth/README.md) | A group in which no finite generating set has bounded retreat depth |
+| [`twisted-symmetric-groups`](twisted-symmetric-groups/README.md) | Twists of symmetric groups that are not quantum permutation groups |
