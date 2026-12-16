@@ -38,6 +38,11 @@ routes while resolving their fork.
 
 ## Attempts
 
+- **Settled for `SL_n`, `n >= 6`, given Section 2 of Thom's preprint (2026-12-16).** `s-arithmetic-doubles-and-actions-are-nonsofic`, item 1, shows that the
+  wreath product of any nontrivial group with `SL_n(Z[1/p])` over `SL_n(Z[1/p])/SL_n(Z)` is not sofic for `n >= 6` and every prime `p`. It compares the inclusion of
+  `Gamma` with its conjugate by a lamp, through uniform lifts of root groups. For `n = 3` this breaks at the first step: the group of matrices that commute with a root
+  group of `SL_3(Z)` is virtually nilpotent, so no root group is central in an infinite Kazhdan subgroup and there are no uniform lifts. What would revive it: uniform
+  lifts for a subgroup with only relative property (T), such as the unipotent radical in `SL_2(Z) x| Z^2`.
 - **Kun-Thom transplant: blocked.**  Theorem A's proof runs the
   compression semigroup through the sofic approximation to normalize
   the centralizer; with `P_Lambda = N(Lambda)` there is nothing to run.
