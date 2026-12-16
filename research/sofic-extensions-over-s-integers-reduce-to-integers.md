@@ -7,6 +7,8 @@ distinct_from:
   finite-by-sl6-s-integer-lattice-sofic-iff-rf: that is the theorem for SL_d itself, used here; this transfers a theorem over O to O_S for other groups.
 ---
 
+**Status.** This is a conditional transfer and stands as it is. The types D and E are not continued.
+
 **Setting.** `K` is a number field with at least one real place, `O` its ring of integers, `S` a finite set of finite places. `G` is a simply connected, absolutely almost simple group that is split over `K`, with a homomorphism `phi : SL_6 -> G` over `K` with finite kernel that maps the root subgroups of `SL_6` onto subgroups of long roots of `G` (all roots are long if they have the same length). This exists for the types `A_n`, `n >= 5`; `B_n` and `D_n`, `n >= 6`; `E_6`, `E_7`, `E_8`. It does not exist for `C_n`, where the long roots are pairwise orthogonal or opposite.
 
 For a subgroup `Gamma` of `G(K)` commensurable with `G(O)` or `G(O_S)` let (R) be the statement: every sofic group with a finite normal subgroup and quotient `Gamma` is residually finite.

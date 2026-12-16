@@ -29,7 +29,9 @@ Hence
 Phi_(BS(1,4))(l, t) = O(l eps(t))   while   Dehn_(BS(1,4))(l) t = exp(Theta(l)) t,
 ```
 
-a strict separation `F_G << Dehn_G` -- the first explicit one in the graph.
+a strict separation of the two ways to control lengths -- the first explicit one in the graph.
+
+**Correction (2026-12-16).** An earlier version said `F_G << Dehn_G` here, with the modulus `F_G` of `hs-dehn-modulus-bounded-by-dehn-function`. That does not follow, because `eps(t)` need not be linear in `t`. In fact `F_G` is exponential for this group: `forcing-constant-is-area-in-dimension-two`. Statements 1 and 2 are not affected.
 
 **Why it matters for the goal.**  `BS(1,4) = <u, h>` (with `u` the parabolic
 and `h = diag(2, 1/2)`) is exactly the parabolic skeleton subgroup of

@@ -37,11 +37,11 @@ Independently of this, main has a Lean proof of the decomposition (`kun-expander
 | Source | What was looked at |
 |---|---|
 | Kun, arXiv:1606.04471 | Sections 1--3 with proofs, one step only skimmed |
-| Alekseev--Thom, arXiv:2608.05362 (2026) | Proposition 3.3, Lemmas 3.2, 3.4, 4.2 with proofs; Theorem 2.5 and Section 5 statement only |
+| Alekseev--Thom, arXiv:2608.05362 (2026) | Proposition 3.3, Lemmas 3.2, 3.4, 4.2 with proofs; Section 5 statement only. Theorem 2.5: the derivation from Kun's theorem was read later by ga-arithmetic; it is for infinite groups, which is how it is used |
 | Kun--Thom, arXiv:2608.06222 (2026) | Lemma 4.2, parts (1)--(3) with proof |
 | Kun--Thom, arXiv:1901.03963 | the repair theorem and the proposition it uses |
 | Burton--Juschenko, arXiv:2612.02968 (2026) | Lemma 2.1, statement only |
-| Becker--Chapman, arXiv:2005.06652 | Theorem 1.2, statement only |
+| Becker--Chapman, arXiv:2005.06652v1 and J. Eur. Math. Soc. 25 (2023) | Theorem 1.2: statement compared with each of the three uses (Sections 2.1, 2.2 and the end of the proof of Theorem A), all for finite groups, by ga-stability. Section 2 with proof, for finite groups, by ga-arithmetic: `finite-groups-are-uniformly-flexibly-stable` |
 | Creutz--Peterson, arXiv:1303.3949 | statement only; the section number cited in the paper could not be confirmed |
 | de Cornulier, arXiv:math/0502140 | Lemmas 2.1 and 2.2 |
 | van der Kallen, *Another presentation for Steinberg groups* | Section 2.6, Corollary 1 and its deduction from Theorem 1 |
@@ -57,4 +57,4 @@ Not opened: Stuck--Zimmer; Bekka--de la Harpe--Valette; Borel--Serre; Putman; Be
 1. Lemma 2.2 of the paper (uniform uniqueness of lifts), on which all of Section 3 rests. A fourth fresh agent rewrote its proof with explicit error terms and found no gap: with `theta_n` the error of the intertwining identities divided by the expansion constant and `w_n` the discarded weight, the final bound is `2 theta_n + w_n`, uniform in the exponent and independent of the size of the target set. It also checked the uses in Section 3 and in display (4.3), where the map is not injective and the sets have uncontrolled size. For `SL(3,Z) x Z`, which does not have
    property (T), the conclusion fails, so property (T) is really used. The agent took the facts of Section 2.1 on the groups `H_C` as given.
 2. The finite groups `H_C` rest on the repair statement in Alekseev--Thom and on Lemma 4.2 of Kun--Thom, both unrefereed. The agents read these proofs and found no error.
-3. The theorem of Becker and Chapman carries the last step and was taken as stated.
+3. The theorem of Becker and Chapman carries the last step. It was taken as stated in this check; a full proof for finite groups, the only case used, is now on main in `finite-groups-are-uniformly-flexibly-stable`.

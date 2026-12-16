@@ -15,6 +15,6 @@ For permutations `p, q` of a finite set let `d(p,q)` be the proportion of points
 
 In particular, if `f(g)` is extended to `Y` by the identity, `d(h(g), f(g)) <= 1367 D` on `Y` for every `g`.
 
-**Source.** This is Theorem 1.2 of O. Becker and M. Chapman, *Stability of approximate group actions: uniform and probabilistic*, J. Eur. Math. Soc. 25 (2023), 3599--3632, https://arxiv.org/abs/2005.06652, for finite groups. They prove it for all amenable groups, with the constants 1218 and 2039. The proof recorded here is theirs, with one definition widened (see the end of the proof) and a slightly shorter count. No novelty is claimed.
+**Source.** This is Theorem 1.2 of O. Becker and M. Chapman, *Stability of approximate group actions: uniform and probabilistic*, J. Eur. Math. Soc. 25 (2023), 3599--3632, https://arxiv.org/abs/2005.06652, for finite groups. They prove it for all amenable groups, with the constants 1218 and 2039. The proof in `finite-groups-are-uniformly-flexibly-stable-proof` is theirs, with one definition widened (see its last section) and a slightly shorter count. No novelty is claimed.
 
 **Why it is recorded.** It is the last step in the proof of `thom-sl-and-sp-over-z-flexibly-p-stable`, and it is also used there for the lifts of central subgroups. In all these places the group is finite.
