@@ -9,7 +9,7 @@ distinct_from:
   some-type-fn-group-embeds-in-no-type-fn-plus-1-group: that is the negation of this claim
 ---
 
-**ESTABLISHED (2026-12-16)** by `type-fn-plus-1-hosts-from-f-infinity-hosts`. One group of type `F_∞` contains every finitely presented group, by OpenAI, [*A universal group of type F∞*](https://github.com/openai/math/tree/main/preprints/A-universal-group-of-type-F-infinity-September-23-2026), 23 September 2026. L. Bartholdi and R. Mikhailov report the same for every `n`, in a paper completed, as they say, before OpenAI's: one group of type `F_n` contains every recursively presented group ([arXiv:2609.37562v2](https://arxiv.org/abs/2609.37562v2), Theorem B; see `countable-groups-embed-in-type-fp-n-groups`). What follows was written before we knew this.
+**ESTABLISHED (2026-12-16)** by `type-fn-plus-1-hosts-from-f-infinity-hosts`. One group of type `F_∞` contains every finitely presented group, by OpenAI, [*A universal group of type F∞*](https://github.com/openai/math/tree/main/preprints/A-universal-group-of-type-F-infinity-September-23-2026), 23 September 2026. L. Bartholdi and R. Mikhailov report that for every `n ≥ 2` one group of type `F_n` contains every recursively presented group ([arXiv:2609.37562v2](https://arxiv.org/abs/2609.37562v2), Theorem B; see `countable-groups-embed-in-type-fp-n-groups`). This is also enough for the claim below. Their first version is of 29 September 2026; they say that it was completed before OpenAI's result, which was released on 6 October 2026. What follows was written before we knew this.
 
 For every `n >= 2` and every group `G` of type `F_n` there are a group `H` of
 type `F_{n+1}` and an injective homomorphism `G -> H`. This is the affirmative

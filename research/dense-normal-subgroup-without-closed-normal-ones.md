@@ -2,7 +2,7 @@
 rg: 2
 id: dense-normal-subgroup-without-closed-normal-ones
 kind: claim
-title: "Some infinite profinite group with indecomposable open subgroups has a dense normal subgroup that contains no nontrivial closed normal subgroup (T. Correia, Lean proof registered)"
+title: "Some infinite profinite group, whose open subgroups are indecomposable and have no nontrivial abelian normal subgroup, has a dense normal subgroup that contains no nontrivial closed normal subgroup (T. Correia, Lean proof registered)"
 ---
 **Source.** Tomás Correia, *Dense normal subgroups of directly indecomposable profinite groups*, registered on 4 December 2026 as [PALOMAR-2026-12-04-000065](https://palomar-registry.org/entry?id=PALOMAR-2026-12-04-000065&version=1). Lean: [`Challenge.lean`](https://github.com/Toolbloxindex/solved-problems/blob/82c6d5114870a532590da4eb2ff994fd785ae7fc/Challenge.lean).
 
@@ -18,7 +18,7 @@ There are an infinite profinite group `G` and a dense normal subgroup `N` of `G`
 2. every open subgroup `U` of `G` is directly indecomposable: if `U` is the direct product of two normal subgroups, one of them is trivial;
 3. no open subgroup of `G` has a nontrivial abelian normal subgroup.
 
-This is the example asked for by Colin Reid on MathOverflow in September 2012, [*Strange normal subgroups of profinite groups*](https://mathoverflow.net/questions/106312). Without 2 and 3 there are easy examples, by the question: the integers inside the `p`-adic integers. On 16 December 2026 the question had no answer posted there.
+This is the example asked for by Colin Reid on MathOverflow in September 2012, [*Strange normal subgroups of profinite groups*](https://mathoverflow.net/questions/106312). Without 3 there are easy examples: the integers inside the `p`-adic integers `Z_p`, which the question names. They satisfy 1, because every nontrivial closed subgroup of `Z_p` is uncountable. They satisfy 2, because every open subgroup is isomorphic to `Z_p`, and if `Z_p = A × B`, then `A/pA × B/pB` has order `p`, so one factor is divisible by all powers of `p` and is trivial. On 16 December 2026 the question had no answer posted there.
 
 ## What it gives us
 

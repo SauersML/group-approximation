@@ -23,10 +23,10 @@ Let `p` and `q` be distinct odd primes. Put `e = 2` if `p = 3` and `e = 1` if `p
 
 - The isomorphism problem for integral group rings goes back to G. Higman's thesis (1940), with a positive answer for abelian groups. The answer is also yes for metabelian groups (Whitcomb 1968) and for nilpotent groups (Roggenkamp and Scott 1987, Weiss 1988).
 - Hertweck's two groups have order `2^21 · 97^28`. The key step there, a counterexample to the normalizer problem, cannot occur in odd order (Jackowski and Marciniak 1987). Hertweck's Habilitationsschrift (2004) lists what a `p`-group for such a construction must satisfy for any prime `p`; the examples here grow out of that analysis.
-- Whether the answer is yes for groups of odd order is asked as Problem 2.10 in a survey by L. Margolis. **Answer: no.**
+- Whether the answer is yes for groups of odd order is asked as Problem 2.10 in a survey by L. Margolis. By this result the answer is no.
 - Still open, as far as the source knows: whether two nonisomorphic finite `p`-groups can have isomorphic group algebras over a field of characteristic `p`, for odd `p`.
 
 ## What it gives us
 
-- If the integral group rings of two groups are isomorphic, so are their group rings over every commutative ring. So no invariant that is read off from a group ring tells these groups apart.
+- If the integral group rings of two groups are isomorphic, so are their group rings over every commutative ring. So nothing that depends only on a group ring as a ring tells these groups apart.
 - The groups are finite, so the result says nothing about approximation of infinite groups. We know of no use in this graph yet.

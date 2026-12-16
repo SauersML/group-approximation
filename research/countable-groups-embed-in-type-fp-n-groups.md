@@ -36,5 +36,5 @@ By the authors, Theorems A and B answer parts of Question 8.7 in Bestvina's prob
 
 - For finitely presented groups our graph already has more: `every-finitely-presented-group-embeds-in-an-f-infinity-group`. New here are the countable groups that lie in no finitely presented group.
 - So for a fixed `n` every countable group occurs as a subgroup of some group of type `FP_n`. A property that passes to subgroups and fails for some countable group fails for some group of type `FP_n`, for every `n`.
-- By `higman-rope-trick-group-is-never-fp3` the usual rope trick cannot give this for `n ≥ 3`; the paper uses a different construction.
+- By `higman-rope-trick-group-is-never-fp3` the group that Higman's rope trick makes from an infinite finitely generated group `F/R`, with `F` free and `R ≠ 1`, is never of type `FP_3`. The paper uses ascending HNN extensions instead.
 - It gives no simple hosts. Whether every countable group embeds in a simple group of type `FP_2` is still open here: `every-countable-group-embeds-in-a-simple-fp2-group`.
