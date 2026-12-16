@@ -36,8 +36,8 @@ The construction is simple. Take a crossing `x` far from home, and a large circl
 
 ## Open problems
 
-1. **Is there a finitely presented group with one end that has no spiral?** This asks for a finitely presented group in which one must go back arbitrarily far to leave a dead end. Brieussel and Gournay (2016) knew none. We did not search for newer examples.
-2. **Is half way ever necessary?** In the examples that Brieussel and Gournay list one has to go back at most a quarter of the way.
+1. **Is there a finitely presented group with one end that has no spiral?** *Answered since then: yes* (`finitely-presented-with-unbounded-retreat-depth`). This asks for a finitely presented group in which one must go back arbitrarily far to leave a dead end. Brieussel and Gournay (2016) knew none. Certain groups of 2 × 2 matrices do it, for their natural streets. Whether one group can do it for all choices of streets is open.
+2. **Is half way ever necessary?** In the examples that Brieussel and Gournay list one has to go back at most a quarter of the way. *Answered since then for dead ends: yes*, see [dead ends](dead-ends.md). For walks in finitely presented groups it is open.
 3. **Steps of two streets.** Two are enough for some walk, by a theorem of Thomassen, if one may walk without beginning and end. Are they enough for a tidy one?
 4. **Which orders are possible at all?** Here we asked for balls. One can also ask that at each moment the visited part has a small boundary, or that the walk can be computed quickly.
 

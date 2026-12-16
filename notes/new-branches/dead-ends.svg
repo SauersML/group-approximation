@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 484" font-family="Helvetica, Arial, sans-serif" font-size="15">
+<title>A dead end from which all eight steps lead home, and why one never has to go back more than half way</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker></defs>
+<rect width="960" height="484" fill="#ffffff"/>
+<text x="235" y="26" text-anchor="middle" fill="#222222" font-size="17" font-weight="bold">A dead end, complete</text>
+<line x1="75" y1="195" x2="235" y2="62" stroke="#9aa3ad" stroke-width="1.6"/>
+<line x1="235" y1="62" x2="395" y2="195" stroke="#c0392b" stroke-width="1.6"/>
+<line x1="75" y1="195" x2="235" y2="100" stroke="#9aa3ad" stroke-width="1.6"/>
+<line x1="235" y1="100" x2="395" y2="195" stroke="#c0392b" stroke-width="1.6"/>
+<line x1="75" y1="195" x2="235" y2="138" stroke="#9aa3ad" stroke-width="1.6"/>
+<line x1="235" y1="138" x2="395" y2="195" stroke="#c0392b" stroke-width="1.6"/>
+<line x1="75" y1="195" x2="235" y2="176" stroke="#9aa3ad" stroke-width="1.6"/>
+<line x1="235" y1="176" x2="395" y2="195" stroke="#c0392b" stroke-width="1.6"/>
+<line x1="75" y1="195" x2="235" y2="214" stroke="#9aa3ad" stroke-width="1.6"/>
+<line x1="235" y1="214" x2="395" y2="195" stroke="#c0392b" stroke-width="1.6"/>
+<line x1="75" y1="195" x2="235" y2="252" stroke="#9aa3ad" stroke-width="1.6"/>
+<line x1="235" y1="252" x2="395" y2="195" stroke="#c0392b" stroke-width="1.6"/>
+<line x1="75" y1="195" x2="235" y2="290" stroke="#9aa3ad" stroke-width="1.6"/>
+<line x1="235" y1="290" x2="395" y2="195" stroke="#c0392b" stroke-width="1.6"/>
+<line x1="75" y1="195" x2="235" y2="328" stroke="#9aa3ad" stroke-width="1.6"/>
+<line x1="235" y1="328" x2="395" y2="195" stroke="#c0392b" stroke-width="1.6"/>
+<path d="M235 62 C 270 50, 330 50, 420 62" fill="none" stroke="#2b7a4b" stroke-width="2.4" marker-end="url(#a)"/>
+<path d="M235 328 C 270 340, 330 340, 420 328" fill="none" stroke="#2b7a4b" stroke-width="2.4" marker-end="url(#a)"/>
+<text x="424" y="52" text-anchor="start" fill="#2b7a4b" font-size="15" font-weight="normal">away</text>
+<text x="424" y="344" text-anchor="start" fill="#2b7a4b" font-size="15" font-weight="normal">away</text>
+<circle cx="235" cy="62" r="6.5" fill="#2b5d9b"/>
+<circle cx="235" cy="100" r="6.5" fill="#2b5d9b"/>
+<circle cx="235" cy="138" r="6.5" fill="#2b5d9b"/>
+<circle cx="235" cy="176" r="6.5" fill="#2b5d9b"/>
+<circle cx="235" cy="214" r="6.5" fill="#2b5d9b"/>
+<circle cx="235" cy="252" r="6.5" fill="#2b5d9b"/>
+<circle cx="235" cy="290" r="6.5" fill="#2b5d9b"/>
+<circle cx="235" cy="328" r="6.5" fill="#2b5d9b"/>
+<circle cx="75" cy="195" r="10" fill="#222222"/>
+<circle cx="395" cy="195" r="10" fill="#c0392b"/>
+<text x="75" y="175" text-anchor="middle" fill="#222222" font-size="15" font-weight="normal">home</text>
+<text x="415" y="200" text-anchor="start" fill="#c0392b" font-size="19" font-weight="bold">x</text>
+<circle cx="49" cy="385" r="8.5" fill="#ffffff" stroke="#222222" stroke-width="1.4"/>
+<circle cx="75" cy="385" r="8.5" fill="#ffffff" stroke="#222222" stroke-width="1.4"/>
+<circle cx="101" cy="385" r="8.5" fill="#ffffff" stroke="#222222" stroke-width="1.4"/>
+<path d="M75 399l-6 11h12z" fill="#222222"/>
+<text x="75" y="432" text-anchor="middle" fill="#222222" font-size="14" font-weight="normal">distance 0</text>
+<circle cx="209" cy="385" r="8.5" fill="#ffffff" stroke="#222222" stroke-width="1.4"/>
+<circle cx="235" cy="385" r="8.5" fill="#f4c430" stroke="#222222" stroke-width="1.4"/>
+<circle cx="261" cy="385" r="8.5" fill="#ffffff" stroke="#222222" stroke-width="1.4"/>
+<path d="M261 399l-6 11h12z" fill="#222222"/>
+<text x="235" y="432" text-anchor="middle" fill="#222222" font-size="14" font-weight="normal">distance 1</text>
+<circle cx="369" cy="385" r="8.5" fill="#ffffff" stroke="#222222" stroke-width="1.4"/>
+<circle cx="395" cy="385" r="8.5" fill="#f4c430" stroke="#222222" stroke-width="1.4"/>
+<circle cx="421" cy="385" r="8.5" fill="#ffffff" stroke="#222222" stroke-width="1.4"/>
+<path d="M395 399l-6 11h12z" fill="#222222"/>
+<text x="395" y="432" text-anchor="middle" fill="#222222" font-size="14" font-weight="normal">distance 2</text>
+<text x="235" y="454" text-anchor="middle" fill="#555555" font-size="13" font-weight="normal">Lamps on a street; the triangle is the walker.</text>
+<text x="235" y="471" text-anchor="middle" fill="#555555" font-size="13" font-weight="normal">In the middle: one of the eight places at distance 1.</text>
+<text x="725" y="26" text-anchor="middle" fill="#222222" font-size="17" font-weight="bold">Why never more than half way back</text>
+<circle cx="725" cy="265" r="95" fill="#e9eef5" stroke="#2b5d9b" stroke-width="1.6"/>
+<path d="M581 305 C 583 255, 613 237, 643 217 C 671 177, 685 95, 725 95 C 765 95, 779 177, 807 217 C 837 237, 867 255, 869 305" fill="none" stroke="#c0392b" stroke-width="2.6" stroke-dasharray="0"/>
+<line x1="643" y1="217" x2="725" y2="265" stroke="#2b5d9b" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="807" y1="217" x2="725" y2="265" stroke="#2b5d9b" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="725" cy="265" r="8" fill="#222222"/>
+<circle cx="725" cy="95" r="9" fill="#c0392b"/>
+<circle cx="643" cy="217" r="6" fill="#2b5d9b"/>
+<circle cx="807" cy="217" r="6" fill="#2b5d9b"/>
+<text x="725" y="293" text-anchor="middle" fill="#222222" font-size="15" font-weight="normal">home</text>
+<text x="725" y="78" text-anchor="middle" fill="#c0392b" font-size="19" font-weight="bold">x</text>
+<text x="629" y="213" text-anchor="end" fill="#2b5d9b" font-size="17" font-weight="normal">p</text>
+<text x="821" y="213" text-anchor="start" fill="#2b5d9b" font-size="17" font-weight="normal">q</text>
+<text x="673" y="259" text-anchor="middle" fill="#2b5d9b" font-size="15" font-weight="normal">r</text>
+<text x="777" y="259" text-anchor="middle" fill="#2b5d9b" font-size="15" font-weight="normal">r</text>
+<text x="725" y="396" text-anchor="middle" fill="#222222" font-size="14" font-weight="normal">A straight line through x meets the ball of radius r on both sides:</text>
+<text x="725" y="416" text-anchor="middle" fill="#222222" font-size="14" font-weight="normal">from p to q it is at most 2r long, so x is at most r away from p or q,</text>
+<text x="725" y="436" text-anchor="middle" fill="#222222" font-size="14" font-weight="normal">and at most 2r away from home.</text>
+</svg>
