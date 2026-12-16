@@ -3,7 +3,9 @@ name: Palomar package
 # Two stages. `build` compiles the package and prints the axioms of every
 # compared theorem. Only if that passes does `preflight` call the registry's own
 # complete workflow, pinned to one commit, on this exact commit.
-# A commit message containing [build-only] stops after the first stage.
+# The second stage runs only when the commit message contains [preflight]: its
+# options say "I am a responsible author or maintainer", and only the person
+# named as maintainer can agree to that sentence.
 
 on:
   push:
@@ -85,7 +87,7 @@ jobs:
 
   preflight:
     needs: build
-    if: ${{ !contains(github.event.head_commit.message, '[build-only]') }}
+    if: ${{ contains(github.event.head_commit.message, '[preflight]') && !contains(github.event.head_commit.message, '[build-only]') }}
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
     with:
       repository: ${{ github.repository }}
