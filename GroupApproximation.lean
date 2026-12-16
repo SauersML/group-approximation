@@ -6151,6 +6151,7 @@ import GroupApproximation.TwoTapes.LeaveCore
 import GroupApproximation.TwoTapes.LeaveOneOut
 import GroupApproximation.TwoTapes.Lipschitz
 import GroupApproximation.TwoTapes.Lists
+import GroupApproximation.TwoTapes.Main
 import GroupApproximation.TwoTapes.Maps
 import GroupApproximation.TwoTapes.Minimax
 import GroupApproximation.TwoTapes.Mix
@@ -6174,6 +6175,7 @@ import GroupApproximation.TwoTapes.Separation
 import GroupApproximation.TwoTapes.Simple
 import GroupApproximation.TwoTapes.SingularValues
 import GroupApproximation.TwoTapes.Smooth
+import GroupApproximation.TwoTapes.Solution
 import GroupApproximation.TwoTapes.Switches
 import GroupApproximation.TwoTapes.Tiling
 import GroupApproximation.TwoTapes.Trace
