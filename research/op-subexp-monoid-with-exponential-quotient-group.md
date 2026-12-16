@@ -6,7 +6,7 @@ root: true
 title: There is a finitely generated cancellative monoid of subexponential growth whose group of left quotients has exponential growth
 ---
 
-This answers Problem 10.12 of the Kourovka Notebook as it is printed: the answer is yes. The Notebook adds a separate remark, that a yes would also settle a problem in Wagon's book. The reason given for that remark does not hold for the `S` and `G` below, and Rosenblatt's question, whether a supramenable group can have exponential growth, stays open. AI referees found the proof correct. No human expert has confirmed it, and the proof in Lean is not finished (see "Who has read what").
+This answers Problem 10.12 of the Kourovka Notebook as it is printed: the answer is yes. The Notebook adds a separate remark, that a yes would also settle a problem in Wagon's book. The reason given for that remark does not hold for the `S` and `G` below, and Rosenblatt's question, whether a supramenable group can have exponential growth, stays open. The answer to the printed question is proved in Lean, for a small variant of the construction. AI referees found the whole written proof correct. No human expert has confirmed it (see "Who has read what").
 
 ## Statement
 
@@ -52,7 +52,7 @@ The answer is yes.
 
 **In short.** The question above is answered as printed. The remark about Wagon's book is a separate sentence. The reason given for the remark does not hold. This does not make the remark false: it says that a yes to 10.12 gives a supramenable group of exponential growth, and such a group may exist for other reasons. Whether one exists is Rosenblatt's question, and it stays open.
 
-A group is supramenable if statement 4 holds with the group in place of `S` (Rosenblatt 1974). The Kourovka Notebook (in 10.12, through Problem 12 of Wagon's book), arXiv:1111.0512 (after Problem 3) and Ceccherini-Silberstein, Grigorchuk and de la Harpe, arXiv:1603.04212 (after Question 70), say that a yes to the question above would give a supramenable group of exponential growth. We have not seen Wagon's book; that its problem is Rosenblatt's question is taken from arXiv:1603.04212. This paper gives the reason, without proof: "such a semigroup of subexponential growth is supramenable and … a group of quotients of a supramenable semigroup is a supramenable group".
+A group is supramenable if statement 4 holds with the group in place of `S` (Rosenblatt 1974). The Kourovka Notebook (in 10.12, through Problem 12 of Wagon's book), arXiv:1111.0512 (after Problem 3) and Ceccherini-Silberstein, Grigorchuk and de la Harpe, arXiv:1603.04212 (after Question 70), say that a yes to the question above would give a supramenable group of exponential growth. We have not seen Wagon's book. That it asks Rosenblatt's question is taken from two papers: arXiv:1603.04212 for the first edition (Problem C.12), and Bernshteyn, Bowen and Weilacher, arXiv:2606.11558, Section 1.5.3, for the second (Tomkowicz and Wagon 2016, Question 14.22). arXiv:1603.04212 gives the reason, without proof: "such a semigroup of subexponential growth is supramenable and … a group of quotients of a supramenable semigroup is a supramenable group".
 
 **Consequence.** If our proof is right, the second half of this sentence, that a group of quotients of a supramenable semigroup is supramenable, is false in general. By statements 2, 3 and 4 it fails for our `S` and `G`: `S` is supramenable, and `G = S^{-1}S` is not. The first half is true for this `S`. We do not know whether it is true for every cancellative semigroup of subexponential growth.
 
@@ -70,6 +70,8 @@ The paper does not say what supramenable means for a semigroup. Statement 4 copi
 
 Now let `E` lie in the union of `k_1Sh, …, k_rSh`. Put `E_i = S ∩ k_i^{-1}Eh^{-1}` and take the `μ` just constructed for `B = E_1 ∪ … ∪ E_r ⊆ S`. Since `Eh^{-1}` is the union of the sets `k_iE_i`, and `μ(k_iE_i) = μ(E_i) ≤ 1`, the number `c = μ(Eh^{-1})` is at most `r`. It is positive, because `1 = μ(B) ≤ Σ_i μ(E_i) = Σ_i μ(k_iE_i) ≤ rc`. So `X ↦ μ(Xh^{-1})/c` is as required. ∎
 
+If also `G = SS^{-1}`, as for our `S`, then different `h` may occur in the translates: finitely many `h_1, …, h_r` have a common right denominator `b ∈ S`, and every `Sh_i` lies in `Sb^{-1}`.
+
 No such `μ` exists for `E = F`, since `(ga)F` and `(fga)F` are disjoint subsets of `F` and `1 ≥ 2` would follow.
 
 ## How fast such a monoid must grow
@@ -81,9 +83,9 @@ Every example has `γ_S(n) ≥ e^{c√n}` for some `c > 0` and all large `n`, by
 As of 16 December 2026:
 
 - Three AI referees, none of them the author, read the statements and the proof (Steps 0 to 6) and found them correct. The reviews are the review file of the proof page and `quotient-group-second-review.md` and `quotient-group-third-review.md` in `research/artifacts/op-growth/`. They cover earlier versions of this page. Statements 1 to 4 and the construction have not changed since.
-- Added later and not covered by these reviews: the first paragraph, "The terms", and under "What it does not give" the paragraphs "In short", "The step that fails" and "What remains true" with its proof. They were written by another AI agent. Two AI agents, the author of the proof and one who had no part in it, read first versions of "The step that fails" and "What remains true" and found no error in the argument. In those versions the proof was written out only for subsets of `S`. Nobody else has checked "The terms" or the last part of the proof, on finitely many translates `kSh`.
-- Lean: a formal proof of statements 1 to 3 is being written. That `S` has subexponential growth has been compiled, outside main. The free semigroup in `G` and the final theorem have not been compiled yet. Statement 4 will not be part of it.
-- No human expert has read or confirmed the proof.
+- Added later and not covered by these reviews: the first paragraph, "The terms", and under "What it does not give" the paragraphs "In short", "The step that fails" and "What remains true" with its proof. They were written by another AI agent. "The step that fails" and "What remains true" were also read in full by the author of the proof page, who found no mistake; this is not an independent review. An AI agent who had no part in the proof also read both in full and found them correct, and compared "The terms" with the sources.
+- Lean: the answer to the printed question is proved, without `sorry`, and depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`. The files are in `GroupApproximation/Kourovka1012/` on main (commit a15db3dfa); the main theorem is `Kourovka1012.answerYes` in `Main.lean`. The formal statement says that `S` is cancellative and generated by a finite set, that its growth is not exponential, that `G` is its group of left quotients, and that `G` has exponential growth. Two AI agents, one of whom had not seen the proof, compared it with the printed question and found that they match. The formal proof works with a small variant of the construction above: the `q_k` run through the natural numbers instead of the residues, and `f` acts only if `q_{l+1}` is the number 1. At a place with `p = 3` and `q = 4`, for example, the `f` above exchanges the signs and the `f` in Lean does nothing. For the answer to the question this makes no difference, but Lean does not prove statements 1 to 3 for exactly the `S` and `G` above. For its variant it also proves that `ga` and `fga` generate a free semigroup (`val_injective`; there they are written `a * g` and `a * g * f`, because maps act on the left). Not in Lean: statement 4, that `G` is not supramenable, and everything under "What it does not give". Lean uses a shorter argument for Lemma 3 than the proof page.
+- No human expert has read or confirmed the proof or the formal statement.
 
 ## Priority
 
