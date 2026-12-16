@@ -174,8 +174,9 @@ sources:
     location: "arXiv version 2, Proposition A3.4"
     relationship: background
     note: >-
-      Step 3 of the proof is the simplest case of this proposition, which goes back to Bieri, Neumann and
-      Strebel. The Lean proof does it by hand.
+      Step 3 of the proof is the simplest situation in this proposition: there the kernel is the union of
+      the conjugates of a finitely generated subgroup H by the powers of t, and here they are all equal to H.
+      The Lean proof does it by hand.
 
 related_formalizations: []
 
