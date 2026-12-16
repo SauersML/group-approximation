@@ -4,9 +4,9 @@ Each folder is one Lean project of its own: one question from the literature, on
 what it builds on, how it was checked and what is not claimed stand in the README of the folder. Being listed here does not mean
 that a package is registered, submitted or finished.
 
-The folders were first separate branches `palomar/NAME`. They were merged here with their history, so every commit that a README
-names can still be found. The rules of the registry do not allow these projects to stand on the main branch, whose Lean files do
-not use Lean's module system.
+The older folders were first separate branches `palomar/NAME`. They were merged here with their history, so every commit that a
+README names can still be found. The rules of the registry do not allow these projects to stand on the main branch, whose Lean
+files do not use Lean's module system.
 
 AI agents, directed by Sauers, wrote the proofs and texts. No human expert has reviewed them.
 

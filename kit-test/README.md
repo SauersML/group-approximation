@@ -1,6 +1,6 @@
 # Packaging test
 
-This branch tests the layout of a small stand-alone Lean package. Its statement
+This folder tests the layout of a small stand-alone Lean package. Its statement
 is a textbook exercise: a group in which every element is its own inverse is
 commutative. It is not a research result and is not meant for registration.
 No build of this test has finished: its only run was cancelled.
@@ -9,6 +9,10 @@ No build of this test has finished: its only run was cancelled.
 
 [`KitTest/Challenge.lean`](KitTest/Challenge.lean) states it using only Mathlib
 and the two definitions in that file.
+
+## What this builds on
+
+A standard first exercise in group theory, found in most textbooks. Lean 4 and Mathlib.
 
 ## The proof
 
@@ -24,6 +28,6 @@ known examples and is not part of the statement.
 
 ## How it was made
 
-Written by a Claude Code agent. No human expert has reviewed this work.
+AI agents, directed by Sauers, wrote it. No human expert has reviewed this work.
 
 Released under the Apache License 2.0; see [`LICENSE`](LICENSE).

@@ -7,7 +7,7 @@ project:
     A test of the layout of a small stand-alone Lean package. It proves a
     textbook exercise: if every element of a group is its own inverse, then the
     group is commutative. This is not a research result and is not meant for
-    registration. The text was written by Claude (Anthropic).
+    registration. The text was written by AI agents.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
   license: Apache-2.0
@@ -42,11 +42,10 @@ status:
 automation:
   methods:
     - method: agent
-      models: [Claude (Anthropic)]
-      framework: Claude Code
-      tool_setup: Claude Code agent; Lean compiled on GitHub Actions
+      models: []
+      tool_setup: AI agents; Lean compiled on GitHub Actions
   notes: >-
-    Written by a Claude Code agent to test the packaging.
+    AI agents, directed by Sauers, wrote this to test the packaging.
 
 fidelity:
   divergences: None known.
