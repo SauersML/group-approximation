@@ -22,6 +22,8 @@ artifacts:
   - research/artifacts/liu-internality-normalization-audit-2026-09-20.md
 ---
 
+**Two proofs.** The one described on this page is Liu's. A second one, `kun-thom-lamp-wreath-from-the-family`, does not use his theorem on internal commutants: it rests on `kun-thom-commutant-is-that-of-the-laurent-group`.
+
 **ESTABLISHED through the checked written Liu internality chain, Thom's conditional normalization theorem, and the explicit lamp argument.** This is not a new Lean certificate or external human review of the paper. The stronger one-model normalization theorem in Liu Section 7 remains a separate open import and is bypassed here.
 
 Jihao Liu, *Nonhyperlinear groups exist*, dated September 20, 2026, posted at

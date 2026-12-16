@@ -13,12 +13,19 @@ artifacts:
 
 There is a finitely presented torsion-free group P with cd_Z(P)<=3
 which is nonhyperlinear and satisfies Baum–Connes with coefficients.
-The witness is the finite Ollivier–Wise double over the preimage of
+The first witness is the finite Ollivier–Wise double over the preimage of
 the native Leavitt subgroup diag(EL_3(R),1)<=EL_4(R)≅R^x.
 
 The positive assembly proof is independent of Liu–Thom normalization;
-nonhyperlinearity depends on that named analytic input. Finite
+nonhyperlinearity of this first witness depends on that named analytic input. Finite
 presentation of R^x is the separate Khanh import. Consequently this
 witness cannot refute ordinary Baum–Connes. For this P, the canonical
 K₀ trace range is ℤ and C*ᵣ(P) has no scalar projections other than 0
 and 1. This does not compute all matrix K-classes.
+
+**A second witness, without the theorem on internal commutants.** The route
+`fp-torsion-free-nonhyperlinear-via-branching-pairs` takes the double of an
+Ollivier–Wise cover of a finitely presented group with a branching pair of
+Kazhdan subgroups that do not commute. The pair comes from a Kun–Thom group.
+The statements on dimension, Baum–Connes, the trace range and projections
+hold for it as well. The Leavitt algebra does not occur.

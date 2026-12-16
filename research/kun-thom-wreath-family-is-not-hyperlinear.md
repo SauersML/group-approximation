@@ -41,6 +41,8 @@ Theorems A and E. This family-wide conclusion is a downstream corollary
 of the named normalization premise, not the verbatim statement of Liu's
 Theorem 8.3, which fixes `q=2,r=d=3`.
 
+**A second proof without that input.** Since 16 December 2026 the route `kun-thom-wreath-family-via-quadratic-forms` proves this from `kun-thom-commutant-is-that-of-the-laurent-group`: in every tracial matrix model `Gamma` and `N = EL_r(R)` have the same commutant. That proof uses property (T) and a statement about finite matrices, and not `kazhdan-commutants-are-internal`. The family of groups is still that of Kun and Thom.
+
 ## Attempts
 
 2026-09-20: use Theorem E to obtain an infranormal, nonnormal Kazhdan pair

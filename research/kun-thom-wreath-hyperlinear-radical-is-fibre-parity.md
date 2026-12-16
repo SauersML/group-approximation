@@ -57,6 +57,8 @@ This exact radical formula is a downstream deduction using the existing
 Cairn fibre-parity theorem; it is not quoted as Liu's Theorem 8.3 or
 claimed to be an independently discovered analytic theorem.
 
+**A second proof without that input.** Since 16 December 2026 the route `kun-thom-wreath-radical-via-quadratic-forms` proves this from `kun-thom-commutant-is-that-of-the-laurent-group`: in every tracial matrix model `Gamma` and `N = EL_r(R)` have the same commutant. That proof uses property (T) and a statement about finite matrices, and not `kazhdan-commutants-are-internal`. The family of groups is still that of Kun and Thom.
+
 ## Attempts
 
 2026-09-20: checked every fibre pair is killed by the all-trace normalization

@@ -23,6 +23,7 @@ distinct_from:
 
 **Trust.** For `A` with an element of order 2, and in item 2, the nonsofic half rests only on Kun and Thom, arXiv:2608.06222v3. The rest uses `kazhdan-compression-pairs-normalize-all-tracial-models`, hence
 the theorem of Liu and the normalization theorem of Thom. All are unrefereed preprints of 2026. The remaining argument is in `unrestricted-wreath-of-sofic-groups-can-be-nonsofic-proof`.
+A second route, `unrestricted-wreath-via-quadratic-forms`, replaces these two theorems by `kun-thom-commutant-is-that-of-the-laurent-group` and does not use the theorem on internal commutants.
 
 The nonsofic half that needs only Kun and Thom is stated by itself at `unrestricted-wreath-of-sofic-groups-nonsofic-part`.
 

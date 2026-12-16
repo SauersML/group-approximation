@@ -48,8 +48,8 @@ The failure is quantitative in the canonical trace:
 The same calculation with `q_x=(1+a_x)/2` gives two projections at
 distance `1/sqrt(2)`.
 
-Consequently the unitary-ultraproduct analogue of Kun--Thom Theorem 4.1
-has an exact dichotomy for this pinned source.
+Let `G` be countable. Then the unitary-ultraproduct analogue of Kun--Thom
+Theorem 4.1 has an exact dichotomy for this pinned source.
 
 - If `W` is hyperlinear, a trace-preserving embedding
   `Theta:L(W)->product_U M_(d_n)` makes
@@ -80,6 +80,8 @@ adjoint representation on `L^2`, but (KWF2)--(KWF5) show that spectral gap
 alone cannot turn a vector fixed by `t Gamma t^(-1)` into one fixed by
 `Gamma`.  Alekseev--Thom Open Problem 6.2 asks for precisely the missing
 coordinate description of such a matrix commutant.
+
+*Added 16 December 2026: for the pairs of Kun and Thom normalization is now proved, so the first branch holds there (`kun-thom-commutant-is-that-of-the-laurent-group`). The next paragraph was written before that.*
 
 The global route remains **OPEN**: establish the coordinate/cluster
 replacement in the matrix ultraproduct and obtain a nonhyperlinear `W`,

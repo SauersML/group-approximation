@@ -13,7 +13,9 @@ artifacts:
   - research/artifacts/unified-compression-rigidity-2026-09-12.md
 ---
 
-**OPEN, and a win--win at one explicit presentation.** Take the Kun--Thom Theorem E pair with
+**Status: established**, by two routes. One goes through `kazhdan-compression-pairs-normalize-all-tracial-models`. The other, `hs-uniform-compression-via-quadratic-forms`, does not use the theorem on internal commutants. So the first of the two outcomes below is what happens. The text below was written when the question was open.
+
+Take the Kun--Thom Theorem E pair with
 `d = 3`, `r >= 3` and `q` a prime power:
 
 ```text

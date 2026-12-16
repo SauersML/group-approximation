@@ -17,8 +17,8 @@ Not done: any formal proof, and a refereed publication. The most delicate places
 
 ## 2. The second proof depends on a statement that is now proved in Lean
 
-`contracting-branching-pairs-are-not-hyperlinear` and the route `branching-kazhdan-pairs-via-prediction` are written and refereed, given `no-rooms-in-matrix-algebras`. That statement is the group-free half of the direct argument for 2V. It is now proved in Lean (`no_rooms` in
-`GroupApproximation/TwoTapes/NoRooms.lean`), and one AI agent compared the definition of rooms there with the one used here. Not in Lean: the step from branching pairs to rooms.
+`contracting-branching-pairs-are-not-hyperlinear` and the route `branching-kazhdan-pairs-via-prediction` are written and refereed. They use `no-rooms-in-matrix-algebras`. That statement is the group-free half of the direct argument for 2V. It is now proved in Lean (`no_rooms` in
+`GroupApproximation/TwoTapes/NoRooms.lean`), and one AI agent compared the definition of rooms there with the one used here. Not in Lean: the step from branching pairs to rooms. For pairs that do not commute see `branching-kazhdan-pairs-have-equal-commutants` (16 December 2026).
 
 ## 3. Few relators
 
