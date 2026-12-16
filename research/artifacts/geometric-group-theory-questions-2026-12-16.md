@@ -147,7 +147,10 @@ had no citation index, so "no answer found" means only that our web searches fou
     slender groups have a limit splitting, if the group is only finitely generated? One
     search. The printed inclusion of the edge groups seems to point the wrong way.
 27. **[FHT], Haglund.** "Find a nonpositively curved complex of groups" that is "not
-    finitely covered by a simple complex of groups". Three searches.
+    finitely covered by a simple complex of groups". Our searches found no earlier answer.
+    This sentence of the problem and its last one are answered in
+    `cat0-group-that-is-never-a-simple-complex-of-groups`, read by one AI reader and by no
+    human expert. The negatively curved case with a compact quotient stays open there.
 28. **Papasoglu, last page of arXiv 0911.0186.** "Assume that no subset of asymptotic
     dimension" zero coarsely separates the Cayley graph. "Is it true that no
     half-quasi-line coarsely separates" it? Two searches.
