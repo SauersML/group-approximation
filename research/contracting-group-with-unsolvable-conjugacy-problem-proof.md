@@ -169,11 +169,59 @@ By (i) the orbit of `ooo...` under `<w_C>` is 12 times as large as that under `<
 
 Take `G`, `o`, `s, x, y` from Theorem 2, `B = A_5`, and two different conjugate elements `b, b'` of `A_5`, for example two 3-cycles. By Theorem 1, `H` is a finitely generated contracting group, and `s x y^(2^n) b` and `s x y^(2^n) b'` are conjugate in `H` if and only if the orbit of `ooo...` under `<s x y^(2^n)>` is finite. No algorithm decides this. []
 
+# Part 4. The same group, transitive on the levels
+
+A self-similar group is *self-replicating* if it is transitive on the letters and, for a letter `a`, every element of the group is a section `g@a` of an element `g` with `a^g = a`. (If this holds for one letter it holds for all: conjugate by an element that moves one to the other.) By induction on the length such a group is transitive on the words of each length: move the first letter to `a`, then correct the rest by an element that fixes `a`.
+
+## 4.1 A second action of H
+
+Let `H = K G` be as in Part 1. Now use the alphabet `A x F`. Let `g in G` act on the `A`-coordinates of a word and leave the `F`-coordinates unchanged, and let a function `kappa : A^* -> B` act by
+
+    (a_1, f_1) (a_2, f_2) ... (a_n, f_n)   ->   the same with  f_i^(kappa(a_1 ... a_(i-1)))  in place of  f_i .
+
+Again (1.1) holds: `g^(-1) kappa g` changes `f_i` by `kappa((a_1 ... a_(i-1))^(g^(-1)))`. So this is an action of `B^(A*) G`, and it is faithful, because `G` acts faithfully on `A^*` and `B` on `F`. The section of `kappa g` at the letter `(a, f)` is `(kappa@a)(g@a)`, where `kappa@a` is the function `u -> kappa(au)`. This does not depend on `f`, and it is the same as in 1.2. So the proof in 1.2 shows again that `H` is self-similar and contracting, with the same finite set (1.2): replace `v` there by the word of its `A`-coordinates; the case of a letter in `F` does not occur. *Whether two elements of `H` are conjugate in `H` does not depend on the action.* So Theorem 1, item 2, and the corollary hold for this contracting group too.
+
+**Lemma.** *If `G` is self-replicating on `A`, `|A| >= 2`, and `B` is transitive on `F`, then `H` is self-replicating on `A x F`.*
+
+*Proof.* `G` is transitive on the words of each length, so for each `j` there is `g in G` that fixes `o^j` and moves `o^(j+1)`. As in step (a) of the Lemma in 1.3, with `g` in place of `g^m`, the functions `E_j(c)` are in `K` for all `j >= 0` and `c in B`. `E_0(c)` changes only the first `F`-coordinate, by `c`. So `H` is transitive on the letters `(a, f)`. Fix the letter `(o, f)`. If `g in G` is given, there is `g' in G` with `o^(g') = o` and `g'@o = g`; it fixes `(o, f)`. The element `kappa_b E_0(b)^(-1)` has value `b` at `o^k` for `k >= 1` and `1` elsewhere. So it fixes all letters, and its section at `(o, f)` is `kappa_b`. The sections at `(o, f)` of the elements that fix `(o, f)` form a subgroup. It contains `G` and `B`, so it is `H`. []
+
+## 4.2 The machine group can be made self-replicating
+
+In 2.1, draw an arrow from each state `s` to its next states `s'` and `s''`, whether or not a run of the machine ever uses it. Remove all states of `S_0` that cannot be reached from `s_*` along arrows. `z` can be reached, because the machine halts for some `n`. Then add three states that are never reached from `s_*`:
+
+    d_3   of type 3 with next state d_3 ;
+    d_9   of type 9 with s' = d_9 , s'' = s_* ;
+    d_10  of type 10 with s' = s'' = d_10 .
+
+Now every state, and also `z`, is the next state `s'` or `s''` of some state, and all three types occur. Theorem 2 holds for the new machine, with the same proof.
+
+**Claim.** *The group `G` of this machine is self-replicating.*
+
+*Proof.* For a machine letter `m` let `m^` be the letter of `A` with all bits 0 and machine letter `m`; so `o = 0^`. We say that a word *leads from `a` to `a'` with output `p`* if it moves `a` to `a'` and `p` is its section at `a`.
+
+(a) *If `q in S` moves `m` to `m'` at the machine gate and `p` is what comes out (`p = 1` if nothing comes out), then some word leads from `m^` to `m'^` with output `p`.* For `q = x` it is `x^2`: the first `x` passes the filter and toggle gates, makes `e_x = 1` and moves the machine letter; the second is stopped at the toggle gate and makes `e_x = 0`. The same for `y`. For a state `q = s` it is `s^4`: the first `s` passes, makes its filter bit and `e_s` equal to 1 and moves the machine letter; the second is stopped at its filter gate and makes that bit 0; the third passes this gate, makes its bit 1, is stopped at the toggle gate and makes `e_s = 0`; the fourth is stopped at its filter gate and makes that bit 0.
+
+(b) *`G` is transitive on `A`.* Let a letter be given. If some filter bits are 1, let `t` belong to the first gate with bit 1. Then `t` passes the gates before and makes this bit 0. Repeat this until all filter bits are 0. If then `e_x = 1` or `e_y = 1`, apply `x` or `y`: it is stopped at the toggle gate and makes the bit 0. If `e_s = 1`, apply `z^2`: the first `z` makes its filter bit 1 and `e_s = 0`, the second makes its filter bit 0. So every letter is moved to some `m^`. By (a) with `s in {d_3, d_9, d_10}`, and `x`, `y`, all `m^` are in one orbit: `0 -> 3_1 -> 3_2` by `d_3`; `0 -> 9_1 -> 9_4` by `d_9`, `9_1 -> 9_2` by `x`, `9_2 -> 9_3` by `d_9`; the same for type 10 with `d_10` and `y`.
+
+(c) Let `G_o` be the group of all `g@o` with `g in G`, `o^g = o`. By (a) the closed paths of the machine gate at the letter 0 give elements of `G_o`:
+
+    s of type 3:     0 -> 3_1 -> 3_2 -> 0  by s, s, s:                       output s' ;
+    s of type 9:     0 -> 9_1 -> 9_4 -> 0  by s, s, s:                       output s'' ;
+                     0 -> 9_1 -> 9_2 -> 9_3 -> 9_4 -> 0  by s, x, s, x, s:   output s' x ;
+    s of type 10:    the same with y in place of x:                          outputs s'' and s' y ;
+    d_3 :            0 -> 3_1 -> 3_1 -> 3_2 -> 0  by d_3, x, d_3, d_3:       output d_3 x ,
+                     and d_3 y with y in place of x.
+
+The first line for `d_3` gives `d_3 in G_o`, so `x, y in G_o` by the last lines. Then all next states `s'` and `s''` are in `G_o`. These are all states and `z`. So `G_o = G`. []
+
+With 4.1, for example with `B = A_5` and `F` the five points, we get: *there is a finitely generated contracting self-similar group with unsolvable conjugacy problem that is self-replicating, and so transitive on the words of each length.* []
+
 # Checks by program
 
-None of these programs is in this repository. All of them are small and none replaces the proof.
+None of these programs is in this repository. The readers wrote theirs independently. All of them are small and none replaces the proof.
 
 - *The Lemma and (1.3).* `phi` is built from the functions `kappa_b` exactly as in the Lemma, for 1554 words in six automorphisms of the binary tree, on all words of length at most 7, with random `a, b in A_5`.
 - *The nucleus, explicitly.* For the machine with one state `p` of type 3 and `p -> z`, the alphabet of `G` has 96 letters and the nucleus of `G` consists of the 9 elements `x^i y^j`, `i, j in {-1, 0, 1}`. The nucleus of `H` for `B = A_5` consists of these and the 59 nontrivial elements of `A_5`, so of 68 elements. The deep sections of 400 random elements of `H` were exactly these 68. For the machine with one state `p` of type 9, `(p, 0, j) -> z` and `(p, i, j) -> (p, i-1, j)`, the numbers are 160, 13 (the 9 elements above and `p, z` and their inverses) and 72.
 - *By the first reader:* contraction of `H` for the adding machine and for Grigorchuk's group; the equations of 1.4 at finite levels.
 - *By the second reader,* with a program of its own that follows the tables of 2.2: a machine with all three types of instructions, alphabet of 5632 letters; `[x, y] = 1`; the claim of 2.3 for all 810000 reduced words of length 5; the claim of 2.4 for 150 configurations; sizes of the orbits of `o^k`: 12, 144, 1728, 20736, 82944, 82944 for a start that halts and 12, 144, 1728, 20736, 248832 for one that does not.
+- *Part 4:* the words in (a), (b), (c) for a machine with three states and the three new ones, for all 11264 letters; transitivity of `<z, A_5>` (adding machine) on the words of length at most 4 over the alphabet `{0,1} x F`, `|F| = 5`. The second reader checked (a), (b), (c) with its own program for a machine with four states and the three new ones (22528 letters), and the second action for the adding machine and for Grigorchuk's group on the first three levels.

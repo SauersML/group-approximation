@@ -2,7 +2,7 @@ VERDICT: correct
 REVIEWER: ga-cite-groups-readers-24a-24b
 PROVER: ga-cite-groups
 
-Two readers, each told to break the proof. Reader 24a had Part 1 and Part 3, reader 24b had Part 2, Part 3 and the claim page. Their texts follow unchanged. The first two were written for the version before the last changes; line numbers, `N_j` and the "limit values" of the old section 1.4 refer to it. The third text is about the changed parts. The points on wording were taken over. Paths and program names are those of the working folder; the programs are not in this repository.
+Two readers, each told to break the proof. Reader 24a had Part 1 and Part 3, reader 24b had Part 2, Part 3 and the claim page. Their texts follow unchanged. The first two were written for the version before the last changes; line numbers, `N_j` and the "limit values" of the old section 1.4 refer to it. The third text is about the changed parts, the fourth about Part 4, which was added later. The points on wording were taken over. Paths and program names are those of the working folder; the programs are not in this repository.
 
 # Reader 24a, first reading (Part 1)
 
@@ -238,3 +238,40 @@ Program (`t3.py`, part a): filter and toggle gates with three state letters, all
 ## 6. Not checked
 
 Section 2.1, 2.4, Part 3 beyond the first round, the numbers under "The nucleus, explicitly" and "By the second reader", the reference for logarithmic space, all literature.
+
+# Reader 24b, second reading (Part 4 and the addendum)
+
+Scope: Part 4 of the proof (4.1, 4.2), the Addendum and the first sentence of "What is not claimed" on the claim page, as the files stood when I read them on 2026-12-16. I found no mathematical error. One sentence (V1) can be read in a way that breaks 4.2 and should be made exact.
+
+## A. Wording
+
+- **V1. 4.2, first sentence.** "remove all states that the machine never reaches from `s_*` for any values of the counters by following the arrows" has two readings. In the graph reading (arrows `s -> s'` and `s -> s''`, whatever the counters are) all is right. In the reading "never reached in a run" it is wrong: "add 1 to `i`" is type 3 followed by type 10, whose branch `s'` for the zero counter is never taken. Such an `s'` may then be removed although an instruction still names it, and the automaton is not defined. Proposed: "Draw an arrow from each state `s` to `s'` and to `s''`, whether or not a run ever uses it. Remove all states of `S_0` that cannot be reached from `s_*` along arrows."
+- **V2. 4.1, "So the proof in 1.2 shows again".** It is not quite word for word: in 1.2 a word `v` may have letters in `F`, here it has none. Proposed: "Replace `v` in 1.2 by the word of its `A`-coordinates; the case of a letter in `F` does not occur."
+- **V3. Part 4, definition.** "for a letter `a`" can mean one or all. For a group that is transitive on the letters it is the same: if `a^h = c`, conjugate by `h`. One half-sentence is enough. The proofs use `a = o`.
+- **V4. Page, Status.** `READER4` is still a placeholder.
+
+## B. What I checked by hand
+
+**4.1, the action.** Functions act on the `F`-coordinates with the `A`-coordinates fixed, so products of functions act as products. `g^(-1) kappa g` changes `f_i` by `kappa((a_1 ... a_(i-1))^(g^(-1)))`, which is (1.1). So this is an action of the same semidirect product. Faithful: if `kappa g` acts trivially, the `A`-coordinates give `g = 1`, and then `kappa(u)` is trivial on `F` for every `u`, the empty word included, because `u` is followed by a letter in some word. The section at `(a, f)` is `(kappa@a)(g@a)`, independent of `f`, and it is the same group element as in 1.2. So the finite set (1.2) is the same. Conjugacy in `H` is a property of the abstract group, so nothing has to be proved again. The orbit in item 2 is still the orbit of `ooo...` in the action of `G` on `A^*`.
+
+**4.1, the Lemma.** `G` is transitive on words of length `j + 1` and `|A| >= 2`, so some `g` fixes `o^j` and moves `o^(j+1)`. For `j = 0` this only says that `g` moves the letter `o`. Then `xi` and `xi^g` have exactly the common beginnings `o^0, ..., o^j`, and the commutators give `E_j([p, q])`, hence `E_j(c)` for all `c`. `E_0(c)` has a value only at the empty word, so it changes only `f_1`. `kappa_b E_0(b)^(-1)` is 1 at the empty word, so it fixes all letters; its section at `(o, f)` has value `b` at all `o^k`, `k >= 0`, so it is `kappa_b`. An element `g'` with `o^(g') = o` fixes `(o, f)`, since `G` does not touch `F`. On the stabilizer of `(o, f)` the section is a homomorphism, so its image is a subgroup; it contains `G` and `B`.
+
+**4.2, the machine** (graph reading). What is left is closed under next states. `z` is left, because some run halts, and then it is a next state. Every old state except perhaps `s_*` is the next state of an old state; `s_*` is one of `d_9`. If `s_*` was a next state before, nothing changes. `d_3, d_9, d_10` are next states of themselves. A run from `s_*` never meets them, so halting is unchanged, and Part 2 holds for every machine of this kind.
+
+**4.2, (a), (b), (c).** I followed each word through the gates of 2.2. (a) `x^2`, `y^2` and `s^4` (also for `z`) return all bits to 0 and give exactly one move and one output. (b) the state of the first gate with bit 1 passes the earlier gates and is stopped at its own, so later gates and the machine letter stay. `x`, `y` and `z^2` then clear the toggles without reaching the machine gate. The listed moves join all 11 letters. (c) every path and every output agrees with the table. The order of the conclusion is right: `d_3`, then `x` and `y`, then all `s'` and `s''`, which are all states and `z`. So `G_o = G`.
+
+**Self-replicating implies transitive on all levels.** Right with the page's definition: move the first letter to `a`; by induction some `g` moves the rest to a fixed word; some `g'` fixes `a` and has the section `g`.
+
+**The page.** The Addendum says what Part 4 proves. The automaton of the addendum has exponential activity: `x` has the section `x` at more than one letter `(a, f)`.
+
+**Beyond the question.** I also read the new 1.4, its two remarks, and the shortened end of 2.3, and found them right. The new sentence on arXiv:2609.01868 agrees with its source: contracting for finite abelian lamps under conditions, and nothing on the conjugacy problem.
+
+## C. My program (`n24/r2/t4.py`, about 1 s, written from the page)
+
+- *Machine:* four old states, `s_* = p`, where `p` is not a next state of an old state, and the three new ones; 22528 letters. (a) holds for all generators and machine letters, with exact outputs. The recipe in (b) brings every letter to `m^`, and the orbit of `o` has 22528 elements. All 14 closed paths of (c) have the stated way and output, and they give all generators. The claim of 2.4 still holds for the old states with `0 <= i, j <= 3`.
+- *Controls:* without the new states, or with `s'' = d_9` in place of `s_*`, the paths of (c) do not give `p`. So the arrow from `d_9` to `s_*` is needed for this argument. (This does not show that the smaller group is not self-replicating.)
+- *Second action,* `B = A_5`, five points, for the adding machine and for Grigorchuk's group with `o = 1`: orbits of size 10, 100, 1000 on levels 1, 2, 3. For 40 random words of `H` each, the order on the first three levels is the same in both actions. `E_0(c)` built from a commutator, and `kappa_c E_0(c)^(-1)`, act as the Lemma says on all words of length at most 3.
+
+## D. Not checked
+
+Transitivity on level 2 for the machine group itself (too many words); it rests on the proof. The author's `check_t.py` was not read or run.
