@@ -1,6 +1,6 @@
 # What were finite models needed for?
 
-2026-12-16. **A survey table, not a new branch.** It says which theorems about groups with finite models hold for every group, which fail, and which are open. Open this page to look something up. Open [life-after-sofic.md](life-after-sofic.md) for the ideas: why theorems survive or fail, and which tools remain. Names in `code` are pages in `research/`.
+2026-12-16. **A survey table, not a new branch.** It says which theorems about groups with finite models hold for every group, which fail, and which are open. Open this page to look something up. Open [life-after-sofic.md](life-after-sofic.md) for the ideas: why theorems survive or fail, and which tools remain. A table by field, with the sentences that people wrote, is in [what-the-word-sofic-costs-today.md](what-the-word-sofic-costs-today.md). Names in `code` are pages in `research/`.
 
 **How this page was reviewed.** The table was put together by the AI agent ga-audit from the cited sources and from pages of this project. The AI agent ga-questions read the page as a critic of its form. Nobody has compared all entries with their sources a second time, and no human has read the page. The proof about the matrix below was read by one fresh AI reader (reader-1 of ga-audit), who found no gap. For the other entries of this project see the end of the section Sources.
 
@@ -24,7 +24,7 @@ Each statement is a theorem for sofic groups, and those marked (h) for all hyper
 
 | | True for every group, by another proof | False in general | Still open | A group that shows the failure |
 |---|---|---|---|---|
-| **Equations over a group** | Systems with independent exponent sums can be solved in a larger group; in particular the Kervaire–Laudenbach conjecture (h) [1] | none known | One equation in several unknowns whose exponent sums may all be zero, as long as the word in the unknowns is not trivial (h) [2]. Equations with unitary coefficients in any algebra with a trace [3] | – |
+| **Equations over a group** | Systems with independent exponent sums can be solved in a larger group; in particular the Kervaire–Laudenbach conjecture (h) [1]. One equation in several unknowns whose exponent sums may all be zero, as long as the word in the unknowns is not trivial (h) [2] | none known | Three equations whose words in the unknowns are `[a,b]`, `[b,c]`, `[c,a]`; open for hyperlinear groups too [2]. Equations with unitary coefficients in any algebra with a trace [3] | – |
 | **If `ab = 1`, is `ba = 1`?** | Yes with coefficients in a field of characteristic 0 [4] | In every characteristic `p`, even for torsion-free hyperbolic groups [5] | For Brin's group 2V in characteristic `p` [6] | `G_p` |
 | **Integral matrices** | All the rules in this row, for self-adjoint matrices with only finitely many spectral values [7] | The determinant is at least 1 [8]. Eigenvalues are algebraic integers [9]. **Determinant 1 and a bounded inverse give an integral inverse (Deninger's question) [10]** | The first two rules for torsion-free groups. The first for all hyperlinear groups. Invertible integral matrices have determinant 1 [11]. Eigenvalues are algebraic numbers [9] | Determinant and eigenvalues: `C_l wr G_p`. Determinant 1: `G_p` |
 | **Dimensions (`L^2`-Betti numbers)** | Limits of groups: one inequality always; equality if the limit is virtually locally indicable, and at typical limits [12] | If the top one is positive, the homology of some covering sees it [13] | Equality for all limits (Lück approximation) [12]. For torsion-free groups: from algebraic to complex coefficients in the Atiyah conjecture [14] | A finitely presented group that contains `C_l wr G_p` |
@@ -43,7 +43,7 @@ Each statement is a theorem for sofic groups, and those marked (h) for all hyper
 "Sofic case" means where the theorem was proved for groups with finite models.
 
 1. OpenAI, *Nonsingular systems of equations over arbitrary groups*, 5 October 2026, Theorem 1: `nonsingular-systems-over-groups-are-solvable`. Hyperlinear case: Gerstenhaber–Rothaus (1962) for finite groups; Pestov, https://arxiv.org/abs/0804.3968; Nitsche–Thom, https://doi.org/10.1515/jgth-2019-0167.
-2. Hyperlinear case: Klyachko–Thom, https://arxiv.org/abs/1509.01376, and Nitsche–Thom as in 1. Open for all groups according to https://arxiv.org/abs/2204.01122 (2022); we found nothing newer.
+2. `equations-with-nontrivial-content-are-solvable`, deduced from the theorem in 1 by the argument of Nitsche and Thom. Hyperlinear case: Klyachko–Thom, https://arxiv.org/abs/1509.01376, and Nitsche–Thom as in 1. The question about three equations: https://arxiv.org/abs/1811.07737.
 3. `tracial-algebras-solve-nonsingular-equations-in-extensions`. Known if the algebra embeds in a limit of matrix algebras.
 4. Kaplansky; it never needed finite models.
 5. OpenAI (23 September and 4 October 2026); Jaikin-Zapirain, https://arxiv.org/abs/2611.08268; Mghirbi–Douglas, https://arxiv.org/abs/2611.04599: `direct-finiteness-fails-in-every-positive-char`. Sofic case: Elek–Szabó (2004).
@@ -62,4 +62,4 @@ Each statement is a theorem for sofic groups, and those marked (h) for all hyper
 18. `bernoulli-shift-entropy-classifies-for-every-group`. Sofic case: Bowen; Kerr and Li.
 19. Groups that are not hyperlinear: `fp-surjunctive-nonhyperlinear-group-exists`, and 2V in this repository.
 
-The entries by OpenAI and by the named authors are cited, not checked again here. The entries that point only to our own pages were proved in this project; no human referee has read them. The proofs behind 6, 9, 10, 12, 13 and 17 have a review by another AI agent. For 7, for the example in 19 and for `kun-thom-wreath-stably-finite` I found no review file.
+The entries by OpenAI and by the named authors are cited, not checked again here. The entries that point only to our own pages were proved in this project; no human referee has read them. The proofs behind 2, 6, 9, 10, 12, 13 and 17 have a review by another AI agent. For 7, for the example in 19 and for `kun-thom-wreath-stably-finite` I found no review file.
