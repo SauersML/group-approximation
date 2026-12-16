@@ -36,6 +36,8 @@ For reflection manifolds there is a finite form (Davis and Okun). For a flag com
 
 **This finite form is settled, if a new theorem holds.** A. Gupta, *Tate squares, Singer vanishing and Gal's conjecture* ([Zenodo](https://doi.org/10.5281/zenodo.25208164), 14 December 2026; written with AI, not refereed) proves in Theorem 1.2: if a finite aspherical complex has Poincaré duality of dimension `r` modulo 2, and a subgroup of finite index in its group embeds in a right-angled Artin group, then its L²-Betti numbers vanish outside degree `r/2`. This contains the reflection manifolds of all flag spheres, in every dimension, and with Davis and Okun, Theorem 9.3.1, also the statement on full subcomplexes. So a counterexample in dimension five needs another kind of group. One AI agent followed the proof of Theorem 1.2 line by line and found no error; it did not check the older facts on division rings that are quoted there. The method is written out in [[l2-betti-numbers-when-the-nerve-is-a-manifold-proof]].
 
+**Manifolds that can be cut into contractible pieces.** By [[singer-conjecture-for-manifolds-with-a-hierarchy]] the conjecture holds in every dimension, so also in dimension five, for closed aspherical manifolds that can be cut in finitely many steps into contractible pieces, along hypersurfaces whose lifts to the universal cover are contractible, if the fundamental group is virtually residually torsion-free nilpotent. The proof uses Gupta's method, as above. It was checked by AI agents only.
+
 ## Attempts
 
 The first attempt is about the finite form, the others are about all manifolds.
