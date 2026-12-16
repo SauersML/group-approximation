@@ -50,6 +50,8 @@ The answer is yes.
 
 ## What it does not give
 
+A short page for readers who do not know the word supramenable: [Fair measuring can be lost when moves may be undone](artifacts/op-growth/supramenable-short.md).
+
 **In short.** The question above is answered as printed. The remark about Wagon's book is a separate sentence. The reason given for the remark does not hold. This does not make the remark false: it says that a yes to 10.12 gives a supramenable group of exponential growth, and such a group may exist for other reasons. Whether one exists is Rosenblatt's question, and it stays open.
 
 A group is supramenable if statement 4 holds with the group in place of `S` (Rosenblatt 1974). The Kourovka Notebook (in 10.12, through Problem 12 of Wagon's book), arXiv:1111.0512 (after Problem 3) and Ceccherini-Silberstein, Grigorchuk and de la Harpe, arXiv:1603.04212 (after Question 70), say that a yes to the question above would give a supramenable group of exponential growth. We have not seen Wagon's book. That it asks Rosenblatt's question is taken from two papers: arXiv:1603.04212 for the first edition (Problem C.12), and Bernshteyn, Bowen and Weilacher, arXiv:2606.11558, Section 1.5.3, for the second (Tomkowicz and Wagon 2016, Question 14.22). arXiv:1603.04212 gives the reason, without proof: "such a semigroup of subexponential growth is supramenable and … a group of quotients of a supramenable semigroup is a supramenable group".
