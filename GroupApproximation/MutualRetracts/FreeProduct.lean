@@ -10,9 +10,9 @@ The file `Main` needs them for the group `G ∗ ℤ`.
 
 * `mem_factor_of_conj`: if `f` conjugates an element `≠ 1` of a factor into the same factor, then
   `f` lies in this factor.
-* `exists_conj_not_commute`: if every factor has at least three elements, then two elements `≠ 1` of
-  the free product have conjugates that do not commute.  So two normal subgroups that commute with
-  each other are not both nontrivial.
+* `exists_conj_not_commute`: if there are at least two factors and every factor has at least three
+  elements, then two elements `≠ 1` of the free product have conjugates that do not commute.  So
+  two normal subgroups that commute with each other are not both nontrivial.
 
 Both are proved by comparing the first letters of two reduced words of the same element.
 -/

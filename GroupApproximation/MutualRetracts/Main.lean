@@ -7,10 +7,11 @@ import GroupApproximation.MutualRetracts.Group
 
 `exists_retracts_of_each_other`: there are finitely presented groups `G` and `H`, each a retract of
 the other, that are not isomorphic.  R. Komendarczyk, S. Kwasik and W. Rosicki ask for such a pair
-in Question 3.1 of arXiv:1410.5465 (2014), as a step towards a question of K. Borsuk on polyhedra.
+in Question 3.1 of arXiv:1410.5465 (2014), as a step towards a question of K. Borsuk on compact
+ANRs.  That step also asks for finite classifying spaces, which Question 3.1 does not.
 Such a pair was found before, in a Lean proof of 8 December 2026 for MathOverflow question 282667 on
 the site Left to Solve (lefttosolve2/open-math-agents, pull request 227438).  The groups here are
-different.  This file is only about groups; it says nothing about polyhedra.
+different.  This file is only about groups; it says nothing about spaces.
 
 The proof.  Let `G` be a finitely presented group with an isomorphism `G ≃* G × H`, where `G` and
 `H` are not abelian.  Put `U(G) = (G ∗ ℤ) ⋊ G`, as in the file `Group`.
@@ -41,7 +42,8 @@ namespace U
 
 variable {G : Type u} [Group G]
 
-/-- An element of `U(G)` that commutes with `G ∗ ℤ` is central in the second copy of `G`. -/
+/-- If `G` is not trivial, an element of `U(G)` that commutes with `G ∗ ℤ` lies in the second copy
+of `G` and is central there. -/
 theorem left_eq_one_of_commute {x : G} (hx : x ≠ 1) {d : U G}
     (hd : ∀ e : Coprod G (Multiplicative ℤ),
       SemidirectProduct.inl e * d = d * SemidirectProduct.inl e) :
