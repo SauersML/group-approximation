@@ -48,7 +48,7 @@ theorem onSimplices_generator {Z : TopCat.{0}} {n : ℕ} {M : Type} [AddCommGrou
       ModuleCat.ofHom (LinearMap.toSpanSingleton ℤ M (f ρ)) := Limits.Sigma.ι_desc _ _
   have h2 := congrArg (fun g : ModuleCat.of ℤ ℤ ⟶ ModuleCat.of ℤ M ↦ g.hom (1 : ℤ)) h
   simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at h2
-  exact h2.trans (one_smul ℤ (f ρ))
+  exact h2.trans (LinearMap.toSpanSingleton_apply_one ℤ M (f ρ))
 
 variable {X : Type} [TopologicalSpace X]
 
@@ -158,8 +158,8 @@ theorem mkQ_push_edge {Z : Type} [TopologicalSpace Z] (f : C(Z, X)) (γ : C(I, Z
 theorem edgeClass_seg (γ : C(I, X)) (a b c : I) :
     edgeClass (seg γ a b) + edgeClass (seg γ b c) = edgeClass (seg γ a c) := by
   haveI : ContractibleSpace I := (convex_Icc (0 : ℝ) 1).contractibleSpace ⟨0, by norm_num⟩
-  have e0 : ∀ a b : I, seg (ContinuousMap.id I) a b 0 = a := fun a b ↦ Icc.convexComb_zero a b
-  have e1 : ∀ a b : I, seg (ContinuousMap.id I) a b 1 = b := fun a b ↦ Icc.convexComb_one a b
+  have e0 : ∀ a b : I, seg (ContinuousMap.id I) a b 0 = a := fun a b ↦ Set.Icc.convexComb_zero a b
+  have e1 : ∀ a b : I, seg (ContinuousMap.id I) a b 1 = b := fun a b ↦ Set.Icc.convexComb_one a b
   have h := mkQ_push_eq_zero γ
     (chainGenerator ℤ (TopCat.of I) 1 (edge (seg (ContinuousMap.id I) a b)) +
       chainGenerator ℤ (TopCat.of I) 1 (edge (seg (ContinuousMap.id I) b c)) -
@@ -245,26 +245,34 @@ theorem exists_edgeClass_eq_sub (h : LoopsContract X) :
     edgeClass (hb (γ 0)).somePath.toContinuousMap
   rw [← h2, h1, add_sub_cancel_left]
 
-/-- **If all loops contract, the first homology vanishes.** -/
-theorem isZero_homology_one (h : LoopsContract X) : IsZero (Homology 1 X) := by
-  obtain ⟨k, hk⟩ := exists_edgeClass_eq_sub h
-  obtain ⟨φ, hφ⟩ : ∃ φ : singularChainGroup ℤ (TopCat.of X) 0 →ₗ[ℤ]
-      singularChainGroup ℤ (TopCat.of X) 1 ⧸ Bdry X,
+/-- A linear map on the one-chains that is a difference of values at the ends vanishes on cycles. -/
+theorem eq_zero_of_cycle {Q : Type} [AddCommGroup Q] [Module ℤ Q]
+    (q : singularChainGroup ℤ (TopCat.of X) 1 →ₗ[ℤ] Q) (k : X → Q)
+    (hk : ∀ γ : C(I, X), q (chainGenerator ℤ (TopCat.of X) 1 (edge γ)) = k (γ 1) - k (γ 0))
+    (c : singularChainGroup ℤ (TopCat.of X) 1)
+    (hc : (singularBoundary ℤ (TopCat.of X) 0).hom c = 0) : q c = 0 := by
+  obtain ⟨φ, hφ⟩ : ∃ φ : singularChainGroup ℤ (TopCat.of X) 0 →ₗ[ℤ] Q,
       ∀ y : X, φ (chainGenerator ℤ (TopCat.of X) 0 (pointSimplex (TopCat.of X) y)) = k y := by
     refine ⟨(onSimplices fun ρ : singularSimplices (TopCat.of X) 0 ↦
       k (singularSimplexAsContinuousMap (TopCat.of X) 0 ρ (stdSimplex.vertex 0))).hom,
       fun y ↦ (onSimplices_generator _ _).trans (congrArg k ?_)⟩
     simp only [pointSimplex, singularSimplexAsContinuousMap, continuousMapAsSingularSimplex,
       Equiv.apply_symm_apply, ContinuousMap.const_apply]
-  have key : φ ∘ₗ (singularBoundary ℤ (TopCat.of X) 0).hom = (Bdry X).mkQ := by
+  have key : φ ∘ₗ (singularBoundary ℤ (TopCat.of X) 0).hom = q := by
     refine LinearMap.ext_on_range (v := chainGenerator ℤ (TopCat.of X) 1)
       (chainGenerator_span_top ℤ 1) fun ρ ↦ ?_
     obtain ⟨γ, rfl⟩ := exists_edge ρ
     rw [LinearMap.comp_apply, boundary_edge, map_sub, hφ, hφ]
     exact (hk γ).symm
+  rw [← key, LinearMap.comp_apply, hc, map_zero]
+
+/-- **If all loops contract, the first homology vanishes.** -/
+theorem isZero_homology_one (h : LoopsContract X) : IsZero (Homology 1 X) := by
+  obtain ⟨k, hk⟩ := exists_edgeClass_eq_sub h
   refine isZero_homology_of_exists (n := 0) fun c hc ↦ ?_
-  have h0 : (Bdry X).mkQ c = 0 := by
-    rw [← key, LinearMap.comp_apply, hc, map_zero]
+  have h0 : (Bdry X).mkQ c = 0 :=
+    @eq_zero_of_cycle X _ _ (Submodule.Quotient.addCommGroup (Bdry X))
+      (Submodule.Quotient.module (Bdry X)) (Bdry X).mkQ k hk c hc
   exact LinearMap.mem_range.1 ((Submodule.Quotient.mk_eq_zero _).1 h0)
 
 end Edges

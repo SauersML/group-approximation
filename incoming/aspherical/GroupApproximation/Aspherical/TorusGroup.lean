@@ -99,7 +99,8 @@ theorem induct (S : Subgroup γ.Cgrp) (h₁ : ∀ a, γ.ofG a ∈ S) (h₂ : ∀
   have e : S.subtype.comp ψ = MonoidHom.id γ.Cgrp := by
     refine γ.hom_ext (fun a ↦ ?_) fun y ↦ ?_
     · exact congrArg S.subtype (γ.lift_ofG a)
-    · exact congrArg S.subtype (γ.lift_t y)
+    · have h : ψ (γ.t y) = ⟨γ.t y, h₂ y⟩ := γ.lift_t y
+      exact congrArg S.subtype h
   have e' : (ψ x : γ.Cgrp) = x := DFunLike.congr_fun e x
   rw [← e']
   exact (ψ x).2
@@ -205,10 +206,10 @@ theorem torL_single [DecidableEq V] (y z : V) (l : List V) (hl : l.Nodup) (hz : 
     rw [List.nodup_cons] at hl
     rw [torL_cons]
     by_cases h : w = z
-    · subst h
-      rw [Pi.single_eq_same, zpow_one, γ.torL_zero l, mul_one]
+    · rw [h, Pi.single_eq_same, zpow_one, γ.torL_zero l, mul_one]
       intro v hv
-      exact Pi.single_eq_of_ne (fun e ↦ hl.1 (e ▸ hv)) 1
+      have hvz : v ≠ z := fun e ↦ hl.1 (by rw [h, ← e]; exact hv)
+      exact Pi.single_eq_of_ne hvz 1
     · rw [Pi.single_eq_of_ne h, zpow_zero, one_mul]
       exact ih hl.2 ((List.mem_cons.1 hz).resolve_left fun e ↦ h e.symm)
 
