@@ -1,0 +1,6 @@
+{
+  "challenge_module": "ShiftSimilar.Challenge",
+  "solution_module": "ShiftSimilar.Solution",
+  "theorem_names": ["ShiftSimilar.mallery_zaremsky_question_3_18"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
