@@ -80,34 +80,33 @@ A central element `g` is hidden behind another element `e`. Almost actions can f
 * **Lean 4 and Mathlib,** with the work of all their contributors.
 
 Not opened: Glebsky and Rivera, Abels, Fournier-Facio and Genevois, both papers of P. Hall, Neumann,
-Brieussel and Zheng, M. Hall, Mal'cev, de Cornulier, Scott, von Neumann, Foelner, and the journal version of
-the paper with the question. They are cited from the other papers or from general knowledge. We claim no
-approval by anybody cited here.
+Brieussel and Zheng, M. Hall, Mal'cev, de Cornulier, Scott, von Neumann, Foelner, Hilbert, Schreier, and the
+journal version of the paper with the question. They are cited from the other papers or from general
+knowledge. We claim no approval by anybody cited here.
 
 ## What others can use
 
-* `IsLERF.of_finiteIndex`: a group with a LERF subgroup of finite index is LERF. `IsLERF.of_injective`: a
-  subgroup of a LERF group is LERF.
-* `isLERF_of_periodic`: lamps over the integers with values in a finite `F_2`-space, commuting up to a
-  finite centre by a periodic pattern, form a LERF group.
-* `exists_lipschitz`: if permutations are changed a little, the value of a fixed word changes at most by a
-  constant times as much, and the constant does not depend on the number of points.
+* `IsLERF.of_finiteIndex`: if a subgroup of finite index in a group is LERF, then the group is LERF.
+  `IsLERF.of_injective`: a group that embeds into a LERF group is LERF.
+* `isLERF_of_periodic`: let `V` be a finite vector space over `F_2`, `M` a finite abelian group, and `f_n`,
+  for every integer `n`, a biadditive map from `V x V` to `M` that depends only on `n` modulo some `N > 0`.
+  Then the triples `(x, z, i)`, with `x` a finitely supported function from the integers to `V`, `z` in `M`
+  and `i` an integer, form a LERF group under `(x, z, i)(y, w, j) = (x + y', z + w + s, i + j)`. Here `y'` is
+  `y` shifted by `i`, and `s` is the sum of all `f_(b-a)(x(a), y'(b))`.
+* `exists_lipschitz`: for every word `w` in `m` letters there is a constant `C` such that, for every `n` and
+  any two families of `m` permutations of `n` points, the two values of `w` differ at a share of the points
+  that is at most `C` times the sum of the shares at which the single permutations differ.
 
-## What stays open
+## Scope
 
-The group is not claimed to be finitely presented. For finitely presented amenable groups, Arzhantseva and
-Paunescu asked whether P-stability is equivalent to this: every normal subgroup is an intersection of
-subgroups of finite index. This is not answered here.
+The theorem is about permutations of the same number of points. The group is not claimed to be finitely
+presented, so a related question of Arzhantseva and Paunescu is not answered: whether, for finitely
+presented amenable groups, P-stability is equivalent to every normal subgroup being an intersection of
+subgroups of finite index.
 
-Two stronger statements have a written proof that only AI agents have read, and they are not in Lean: such a
-group exists for every prime in place of 2, and it is not even *flexibly* stable, where the true action may
-use a few more points.
+## Who made it
 
-## How it was made
-
-AI agents, directed by Sauers, found the argument and wrote the Lean proof and all text. The AI systems
-used are not named here. The proof assumes nothing beyond the three standard axioms of Lean. Every
-definition is tested on examples with a known answer, and an AI agent that had not written the statement
-compared it with the paper. No human expert has reviewed this work.
+AI agents, directed by Sauers, found and formalized the proof. The AI systems used are not named here.
+No human expert has checked it.
 
 Released under the Apache License 2.0.
