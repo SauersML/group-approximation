@@ -40,3 +40,14 @@ constant from Arzhantseva--Paunescu, arXiv:1212.6780, Proposition 5.13, which is
 only. For other fields the clause now rests on
 [[amenable-quotients-preserve-linear-soficity-every-field]], which has its own proof for every field. The
 other three clauses rest on Brude and Sasyk as before.
+
+**In Lean.** The hyperlinear clause and the sofic clause are proved in Lean without extra hypotheses, also for uncountable groups:
+`GroupApproximation.isHyperlinear_of_isAmenable_quotient` in `GroupApproximation/Sofic/HyperlinearExtensions.lean` and
+`isSofic_of_isSofic_of_isAmenable_quotient` in `GroupApproximation/Sofic/SoficByAmenablePermanence.lean`. The weakly sofic and the linear
+sofic clauses are not proved in Lean and rest on their written sources.
+
+**A form without normality, in Lean.** Let `H` be a subgroup of `G`, normal or not, that is *co-amenable*: for every finite `T` in `G` and
+every `delta > 0` there is a nonempty finite set of cosets in `G/H` of which each `g` in `T` moves out at most a proportion `delta`. If `H`
+is hyperlinear, so is `G`, and if `H` is sofic, so is `G` (`isHyperlinear_of_isCoamenable` and `isSofic_of_isCoamenable` in
+`GroupApproximation/Sofic/CoamenablePermanence.lean`). A normal subgroup is co-amenable exactly when the quotient is amenable
+(`isCoamenable_iff_isAmenable_quotient`). We did not search whether the co-amenable form is known.

@@ -34,3 +34,6 @@ Primary source for the extension theorem: Arzhantseva--Berlai--Finn-Sell--Glebsk
 *Unrestricted wreath products and sofic groups*, Corollary 1.1,
 arXiv:1802.04688.
 
+**In Lean.** `GroupApproximation.isHyperlinear_ascendingHNN_iff` in `GroupApproximation/Sofic/HyperlinearExtensions.lean` proves, without
+extra hypotheses, that the group `G` of (AHC1) is hyperlinear if and only if `K` is. The sofic version is `isSofic_ascendingHNN_iff` in the
+same file.
