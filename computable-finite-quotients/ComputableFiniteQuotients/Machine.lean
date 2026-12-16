@@ -533,8 +533,14 @@ theorem exists_overgroup_of_rePred {U : Set ℕ} (hU : REPred fun t ↦ t ∈ U)
     have h2 := tr_eval c [2 ^ j - 1]
     have h3 : 2 ^ j ∈ U ↔ (c.eval [2 ^ j - 1]).Dom := by
       rw [hcU, Nat.sub_add_cancel Nat.one_le_two_pow]
-    rw [Starts, halts_label, h1, h3]
-    exact Iff.of_eq (congrArg Part.Dom h2)
+    have h4 : Starts (A := Γ') (K := K') (σ := Option Γ') tr K'.main Γ'.bit1
+        (trNormal c Cont'.halt) none j (K'.elim [Γ'.cons] [] [] []) ↔
+          (StateTransition.eval (TM2.step tr) (PartrecToTM2.init c [2 ^ j - 1])).Dom :=
+      (halts_label (A := Γ') (K := K') (σ := Option Γ') (M := tr)
+        (trNormal c Cont'.halt) none _).trans
+          (Iff.of_eq (congrArg (fun L : K' → List Γ' ↦ (StateTransition.eval (TM2.step tr)
+            ⟨some (trNormal c Cont'.halt), none, L⟩).Dom) h1))
+    exact h4.trans ((Iff.of_eq (congrArg Part.Dom h2)).trans h3.symm)
   constructor
   · intro ht
     obtain ⟨j, rfl⟩ := hp t ht
