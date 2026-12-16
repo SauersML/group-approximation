@@ -2,42 +2,35 @@
 rg: 2
 id: soluble-orderable-groups-with-finite-abelianization
 kind: claim
-title: "A nontrivial soluble right-orderable group of derived length at most 4 has infinite abelianization"
+title: "A nontrivial soluble right-orderable group has infinite abelianization"
 distinct_from:
-  amenable-left-orderable-groups-are-locally-indicable: "That theorem settles finitely generated groups; here the groups are not finitely generated, and the abelianization of the whole group is studied."
+  amenable-left-orderable-groups-are-locally-indicable: "That theorem settles finitely generated groups; here the groups need not be finitely generated, and only the abelianization of the whole group is assumed to be finite."
   divisible-closure-can-destroy-right-orderability: "That is another problem of the same list, on adding roots to a normal abelian subgroup."
 ---
 
-**The question.** *Can a soluble right-orderable group have finite quotient by the derived subgroup?* This is Problem 17.31 (V. V. Bludov, A. H. Rhemtulla) of the Kourovka Notebook, [arXiv:1401.0300](https://arxiv.org/abs/1401.0300), without a solution mark in version 52 of 14 December 2026; it is also Problem 2.32 in [arXiv:0906.2621](https://arxiv.org/abs/0906.2621). The trivial group is not meant. **This page answers it only for small derived length and for some further classes. The question itself stays open.**
+**The question.** *Can a soluble right-orderable group have finite quotient by the derived subgroup?* This is Problem 17.31 (V. V. Bludov, A. H. Rhemtulla) of the Kourovka Notebook, [arXiv:1401.0300](https://arxiv.org/abs/1401.0300), without a solution mark in version 52 of 14 December 2026; it is also Problem 2.32 in [arXiv:0906.2621](https://arxiv.org/abs/0906.2621). **The answer is no**, apart from the trivial group.
 
-**Theorem.** Let `G` be a nontrivial soluble group with a right order. Then `G/G'` is infinite in each of these cases:
+**Theorem.** Let `G` be a nontrivial group with finite `G/G'`. Suppose that `G` is soluble, or more generally that `G` has a soluble normal subgroup `K` with finitely generated `G/K`. Then `G` has a nontrivial finitely generated subgroup `H` with finite `H/H'`.
 
-1. the derived length of `G` is at most 4;
-2. `G` has an abelian normal subgroup `A` such that every finitely generated subgroup of `G/A` is polycyclic (any derived length);
-3. `G` even has an order that is invariant from both sides, and its derived length is at most 5.
+**Corollary.** Let `G` be a nontrivial soluble right-orderable group. Then `G/G'` is infinite. If `G/G'` is finitely generated, then `G` maps onto `Z`.
 
-More exactly: if, for some `d >= 1`, every nontrivial soluble right-orderable group of derived length at most `d` has infinite abelianization, then so has every nontrivial soluble group of derived length at most `d+1` with a two-sided order.
+*Proof of the corollary.* Soluble right-orderable groups are *locally indicable*: each nontrivial finitely generated subgroup maps onto `Z` (Chiswell and Kropholler, Canad. Math. Bull. 36 (1993), 22-29). So `G` has no subgroup `H` as in the theorem, and `G/G'` is infinite. An infinite finitely generated abelian group maps onto `Z`. QED
 
-**Why it is not obvious.** A nontrivial *finitely generated* soluble right-orderable group maps onto `Z` (Chiswell and Kropholler; Witte Morris for amenable groups). So a group as in the question is not finitely generated: it is a union of groups that map onto `Z`, and every such map is lost on the way. This does happen. In the group
+In the same way, every nontrivial locally indicable group `G` with a soluble normal subgroup `K` and finitely generated `G/K` has infinite `G/G'`. For `K = 1` this is immediate from the definition of locally indicable, and for `K = G` it gives the corollary.
 
-    < t_1, t_2, ... |  t_j t_i t_j^-1 = t_i^-1  for i < j >
+**What was the difficulty.** For finitely generated `G` the corollary is part of the theorem of Chiswell and Kropholler. A group as in the question would be the directed union of its nontrivial finitely generated subgroups. Each of them maps onto `Z`, but no such map extends to the whole group. The theorem says that in a soluble group this cannot happen: if `G/G'` is finite, some nontrivial finitely generated subgroup already has no map onto `Z`.
 
-each finitely generated nontrivial subgroup maps onto `Z`, so it is right-orderable; it is metabelian; and its abelianization is an infinite elementary abelian 2-group. So "finite" cannot be replaced by "of finite exponent" in the theorem. Soluble groups with a two-sided order and periodic abelianization are due to Bludov, Kopytov and Rhemtulla (Algebra and Logic 48 (2009), 163-172; we know it from the abstract and from Problem 3.5 of the list).
+**The idea.** Let `G` be soluble and let finitely many elements `E` generate `G` as a normal subgroup. Then for every finite set `X` in `G` there is a finite nonempty set `F` in `G` such that
 
-**The idea.** If `G/G'` is finite, a finite set `E` generates `G` as a normal subgroup, because a soluble group that equals its derived subgroup is trivial. Take the normal closure `S` of `E` in a large finitely generated subgroup `R`. Then `S/S'` is a torsion group. The main step is a lemma:
+> the group generated by the conjugates `g E g^-1`, `g in F`, contains `g X g^-1` for every `g in F`.
 
-> *Let `S` be a group with an abelian normal subgroup `A` such that `S/A` is finitely generated, and let `S/S'` be torsion. Then every finitely generated subgroup of `S` lies in a finitely generated subgroup `H` of `S` with `H/H'` finite.*
+So finitely many conjugates of `E` produce all the matching conjugates of `X`. If `X` is so large that each `e in E` has a power in the derived subgroup of `<X>`, the same is true for the conjugates, and the group they generate has a finite abelianization. The set `F` is found by induction on the derived length. The trick is to write `X` through conjugates of `E` first, and to apply the induction to the *conjugating elements*.
 
-Such an `H` contradicts the theorem on finitely generated groups. The lemma rests on one fact: if the abelianization of `S/A` is finite, then the augmentation ideal `I` of its integral group ring satisfies `k I <= I^2` for some `k >= 1`. So where one passes from a module `M` to `I M`, nothing is left that could map onto `Z`.
+**The hypotheses are needed.**
 
-**What a counterexample must look like.** Its derived length is at least 5. And for each abelian normal subgroup `A` and each large finitely generated subgroup `R`, the normal closure of `E` in `R` stays infinitely generated modulo `A`.
+- *Finite* cannot be replaced by *of finite exponent*. In the group `< t_1, t_2, ... | t_j t_i t_j^-1 = t_i^-1 for i < j >` each nontrivial finitely generated subgroup maps onto `Z`, so it is right-orderable. It is metabelian, and its abelianization is an infinite elementary abelian 2-group. (Soluble groups with a two-sided order and periodic abelianization are due to Bludov, Kopytov and Rhemtulla, Algebra and Logic 48 (2009), 163-172; we know that paper from its abstract and from Problem 3.5 of the list.)
+- *Soluble* cannot be replaced by *locally nilpotent*. McLain's group of finitary upper unitriangular matrices with rational entries, whose rows and columns are indexed by the rational numbers, is locally nilpotent and torsion-free, hence right-orderable, and it is equal to its derived subgroup.
 
-**Search.** On 16 December 2026 we found no solution and no earlier partial answer of this kind (arXiv, web and GitHub, mostly through search excerpts; Zenodo could not be reached).
+**Search.** On 16 December 2026 we found no earlier answer (arXiv, web and GitHub, mostly through search excerpts; Zenodo could not be reached).
 
-**Status.** Proved in `soluble-orderable-groups-with-finite-abelianization-proof`, by hand, by an AI agent. The review file says who read it; no human expert so far. Known theorems used: the one of Chiswell and Kropholler, Hall's theorem that the integral group ring of a virtually polycyclic group is Noetherian (in case 1 only for groups with a finitely generated abelian subgroup of finite index), Schur's theorem on groups with a central subgroup of finite index (only in case 1), Hölder's theorem on archimedean orders (only in case 3), and the theorem of Burns and Hale that locally indicable groups are right-orderable (only for the example and in the section Attempts).
-
-## Attempts
-
-- **Derived length 5 and more.** The proof needs that the normal closure of `E` in `R` is finitely generated modulo `A`. For derived length at most 4 this is always so. In general it fails for normal closures in finitely generated soluble groups: in the group above, let `r` be a new element that shifts the indices (which then run through all integers); the normal closure of `t_1` in `<t_1, r>` is the group generated by all `t_i`, and it is not finitely generated.
-- **Length 5, a sufficient condition (proposed by the reader, checked by the author, no further reader).** Let `G` have length at most 5 and `T = G/G'''`. It is enough that every finite subset of `T` lies in a finitely generated subgroup `V` that contains the image of `E` and in which `<<E>>_V` has finite index. This holds if `G/G''` is finitely generated: let `E` contain lifts of generators of `G/G''`; by the lemma there are arbitrarily large finitely generated `V` in `T` with `V/V'` finite, and `V/<<E>>_V` is abelian, hence finite. In general the condition can fail for a group `T` of length 3 with finite abelianization. We believe that this happens in the semidirect product of the augmentation ideal of `Z[C]` with the group `C x| {1,-1}`, where `C` is the group of all roots of unity of 2-power order; this example has not been checked by a reader.
-- **What right-orderability means one step up.** Let `G` be soluble, `A` a torsion-free abelian normal subgroup, and `V` a finitely generated subgroup of `G/A` with finite abelianization. Let `S` be the preimage of `V` and `f` the map from `S` to `(S/S') tensor QQ`, where `QQ` is the field of rational numbers. Then `G` is right-orderable if and only if `f(S) != f(A)` for each such `V != 1`. (If `f(S) = f(A)`, apply the lemma to the kernel of `f`: its abelianization is torsion, because `k I A <= I^2 A` for the augmentation ideal `I` of `Z[V]`. Conversely, if a finitely generated subgroup `H != 1` has finite abelianization, its image `V` in `G/A` is not trivial and has finite abelianization, and `f(S) = f(HA) = f(A)`.) So the obstruction is a matter of missing roots, as in `divisible-closure-can-destroy-right-orderability`. We did not find a family of length 5.
+**Status.** Proved in `soluble-orderable-groups-with-finite-abelianization-proof`, by hand, by AI agents: the author found the proof, and the first reader found the short form of its last step that is printed there. The review file says who read what; no human expert so far. The theorem uses nothing beyond the definitions. The corollary uses the theorem of Chiswell and Kropholler. An earlier version of this page (commit 4c78fe2e3) had the result only for derived length at most 4 and some other cases, with a longer proof.
