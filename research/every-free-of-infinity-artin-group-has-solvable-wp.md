@@ -9,6 +9,9 @@ distinct_from:
   free-of-infinity-artin-groups-satisfy-k-pi-1: that is asphericity of the Salvetti complex for the same graphs; a type-F group can have unsolvable word problem, so it does not give this.
 ---
 
+**ESTABLISHED (2026-12-16)** by `free-of-infinity-artin-wp-from-the-general-case`, as a special case of a theorem of OpenAI, [*Parabolic Intersections in Artin Groups*](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Parabolic-intersections-in-Artin-groups-September-23-2026/paper.pdf), 23 September 2026, Corollary 1.3 (`artin-word-problem-via-openai`).
+The rest of this page was written while the question was open; "covered" below means covered by the results known before.
+
 **Statement.** Let `Γ` be a Coxeter graph on a finite set `S` with `m_st < ∞` for all
 `s, t ∈ S`. Then the Artin group `A_Γ` has solvable word problem.
 

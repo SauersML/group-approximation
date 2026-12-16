@@ -46,6 +46,11 @@ that the lane does not read as a sub-question of Gottschalk. It is not on the
 way to `q3-4-resolved` and no route should be built from it toward that goal
 — see the scope note below.*
 
+**Status of the conjecture (2026-12-16).** Kaplansky's direct-finiteness conjecture is false: OpenAI gave a counterexample in characteristic two,
+Mghirbi and Douglas in every positive characteristic (`direct-finiteness-fails-in-every-positive-char`). The question of this page, about
+the one group `R^x`, stays open. Sentences below that call the conjecture open, or say that this claim would
+refute it, were written before we knew this.
+
 Exhibit `alpha, beta` in `A = F_2[R^x]`, `R = L_(F_2)(1,2)`, with
 
     alpha beta = 1        and        beta alpha != 1.

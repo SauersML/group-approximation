@@ -8,7 +8,11 @@ distinct_from:
   every-artin-group-has-solvable-word-problem: that is the word problem for all Artin groups; this is the embedding statement, equivalent to it through self-twisted-bt-group-fp-embedding-iff-solvable-wp, and kept as its own claim because Zaremsky poses the embedding.
 ---
 
-**OPEN.** For every Artin group `A` on a finite nonempty generating set, the twisted
+**ESTABLISHED (2026-12-16)** by `artin-twisted-bt-fp-hosts-from-solvable-word-problem`, because the word problem is now known to be solvable for
+all Artin groups: OpenAI, [*Parabolic Intersections in Artin Groups*](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Parabolic-intersections-in-Artin-groups-September-23-2026/paper.pdf), 23 September 2026, Corollary 1.3 (`artin-word-problem-via-openai`). We know of no host that has been written down explicitly.
+What follows was written while the question was open.
+
+For every Artin group `A` on a finite nonempty generating set, the twisted
 Brin–Thompson group `AV_A`, for `A` acting on itself by left translation, embeds in a
 finitely presented group.
 

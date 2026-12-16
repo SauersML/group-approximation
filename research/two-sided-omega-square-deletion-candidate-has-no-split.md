@@ -34,4 +34,8 @@ contragredient representation, as recorded in
 `omega-corrected-deletion-has-contragredient-kernel`. Together
 with the inverse-adjoint automorphism, these two certificates
 exclude all four literal parameter/orientation choices.
-Kaplansky's direct-finiteness conjecture remains open.
+Kaplansky's direct-finiteness conjecture was open when this was written.
+
+**Added 2026-12-16.** The conjecture is false, by other groups: OpenAI in characteristic two, Mghirbi and Douglas in every
+positive characteristic (`direct-finiteness-fails-in-every-positive-char`). For the unit group of the binary Leavitt
+algebra, for which this candidate was made (`leavitt-unit-group-algebra-not-directly-finite`), the question stays open.

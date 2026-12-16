@@ -10,6 +10,9 @@ artifacts:
   - research/artifacts/zp-z3-08-twisted-bt-artin-2026-09-13.md
 ---
 
+**ANSWERED (2026-12-16): yes,** by `zaremsky-3-08-by-yes`. The word problem is solvable for every Artin group on finitely many generators, by a theorem of OpenAI, [*Parabolic Intersections in Artin Groups*](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Parabolic-intersections-in-Artin-groups-September-23-2026/paper.pdf), 23 September 2026, Corollary 1.3
+(`every-artin-group-has-solvable-word-problem`), and by Higman's embedding theorem every `AV_A` then embeds in a finitely presented group. What follows was written before we knew this.
+
 M. C. B. Zaremsky, *Some open problems* (version of July 12, 2026,
 https://zaremsky.github.io/open_problems.pdf), Section 3, Problem 8, verbatim:
 "Given an Artin group A, we can embed it in the finitely generated simple twisted

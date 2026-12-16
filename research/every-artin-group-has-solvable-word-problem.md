@@ -8,10 +8,24 @@ distinct_from:
   every-artin-group-is-type-f-infinity: that is a finiteness property of classifying spaces; this is an algorithmic property, and neither is known to imply the other.
 ---
 
-**OPEN.** For every finite Coxeter graph `Γ`, the Artin group `A_Γ` has solvable word
-problem.
+**ESTABLISHED (2026-12-16)** by `artin-word-problem-via-openai`. This is a theorem of OpenAI, [*Parabolic Intersections in Artin Groups*](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Parabolic-intersections-in-Artin-groups-September-23-2026/paper.pdf), 23 September 2026, Corollary 1.3, and not a result of this repository.
 
-Recorded as open by Belk–Bleak–Matucci–Zaremsky, arXiv:2306.16356, footnote 10 (ar5iv
+For every finite Coxeter graph `Γ`, with finite or infinite labels, the Artin group `A_Γ` has solvable word
+problem. One algorithm works for all graphs, with the graph as part of the input. It also decides whether an
+element lies in a given parabolic subgroup.
+
+**What this changes for us.**
+- Charney's Problem 10 and Zaremsky's Problem 3.8 have the answer yes
+  (`zaremsky-3-08-twisted-brin-thompson-artin-in-fp-group`).
+- With OpenAI's proof of the Boone--Higman conjecture every such group embeds in a finitely presented simple group
+  (`artin-groups-satisfy-boone-higman`), and one finitely presented simple group contains all of them
+  (`one-fp-simple-group-contains-every-artin-group`).
+- The classes and attempts below are no longer needed for the bare question. Fast algorithms and normal forms are another matter:
+  the source gives no bound on the running time.
+
+What follows was written before we knew this.
+
+Recorded as open in 2023 by Belk–Bleak–Matucci–Zaremsky, arXiv:2306.16356, footnote 10 (ar5iv
 rendering): "It is an open question whether all Artin groups have solvable word
 problem [Charney, *Problems related to Artin groups*, Problem 10], but this is known
 for several large classes, such as right-angled Artin groups ... and Artin groups of

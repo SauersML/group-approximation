@@ -19,6 +19,10 @@ conjecture
 `boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
 interest.
 
+**The hypothesis always holds (2026-12-16).** Every Artin group on finitely many generators has solvable word problem, by another theorem of OpenAI
+(`every-artin-group-has-solvable-word-problem`). So every such group embeds in a finitely presented simple group, and one such group contains all of them
+(`one-fp-simple-group-contains-every-artin-group`).
+
 Every Artin group with solvable word problem embeds in a finitely
 presented simple group.
 

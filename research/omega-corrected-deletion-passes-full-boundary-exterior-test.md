@@ -34,4 +34,8 @@ representation has a finite period-two source kernel, proved in
 no L satisfies L T_omega=f_0. The ordinary exterior-square
 injectivity above remains valid and does not establish the
 corresponding assertion in other representations. Kaplansky's
-direct-finiteness conjecture remains unresolved.
+direct-finiteness conjecture was unresolved when this was written.
+
+**Added 2026-12-16.** The conjecture is false, by other groups: OpenAI in characteristic two, Mghirbi and Douglas in every
+positive characteristic (`direct-finiteness-fails-in-every-positive-char`). For the unit group of the binary Leavitt
+algebra, for which this candidate was made (`leavitt-unit-group-algebra-not-directly-finite`), the question stays open.
