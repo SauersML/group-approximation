@@ -1,0 +1,108 @@
+% NOT PEER REVIEWED. Integer matrices whose finite shadows no program can compute. Version 1, 2026-12-16.
+\documentclass[10pt]{article}
+\usepackage[margin=.77in,top=.42in,bottom=.5in,footskip=.22in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,tikz}
+\usepackage[hidelinks,pdftitle={Integer matrices whose finite shadows no program can compute}]{hyperref}
+\newtheoremstyle{tight}{4pt}{3pt}{\itshape}{}{\bfseries}{.}{.5em}{}\theoremstyle{tight}\newtheorem{theorem}{Theorem}
+\newcommand{\hd}[1]{\par\vspace{2.5pt}\noindent\textbf{#1}\ }
+\makeatletter\renewcommand\section{\@startsection{section}{1}{\z@}{-1.3ex plus -.4ex minus -.2ex}{.5ex plus .1ex}{\normalfont\large\bfseries}}\makeatother
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
+\newcommand{\Z}{\mathbb Z}\newcommand{\SL}{\mathrm{SL}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{2pt}\setlength{\emergencystretch}{2em}
+\definecolor{lamp}{RGB}{242,168,45}\definecolor{prog}{RGB}{158,192,222}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
+\begin{center}
+{\Large\textbf{Integer matrices whose finite shadows no program can compute}}\\[4pt]
+[author]\\[4pt]
+{\small\textbf{NOT PEER REVIEWED.} Prepared with AI assistance; read by AI agents only, no human expert has checked it.}
+\end{center}
+
+\hd{Shadows.} Let $g_1,\dots,g_r$ generate a group $P$; think of integer matrices. Choose elements $d_1,\dots,d_r$ of a finite group $D$. The choice is a \emph{shadow} of the list if it respects all products: whenever a product of the $g_i$ and their inverses is $1$, the same product of the $d_i$ is $1$. In other words, $g_i\mapsto d_i$ extends to a homomorphism $P\to D$. If a program decides, for every finite group $D$ and every choice, whether it is a shadow, then $P$ has \emph{computable finite quotients}; this does not depend on the generators. For $s=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ and $t=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ the program is easy: check $s^4=1$ and $(st)^3=s^2$, because all other rules follow from these two. The same works for every finitely presented group.
+
+\begin{theorem}\label{main}
+There is a finite list of matrices in $\SL_4(\Z)$ for which no program decides which choices are shadows. The group that they generate lies in a direct product of two free groups, $F_2\times F_2\le \SL_2(\Z)\times\SL_2(\Z)$.
+\end{theorem}
+
+\hd{Two printed questions.} The theorem answers both. E.~Rauzy \cite[Problem 19]{R2}: ``Find a finitely presented residually finite group with a finitely generated subgroup that does not have CFQ'' (computable finite quotients). $F_2\times F_2$ is one. R.~Dong and E.~Rauzy \cite[Problem 6]{DR}: ``Is there a finitely generated linear group with non-computable marked finite quotients?'' Yes. They prove that no single program works for all finite lists of integer matrices, and ask for one list.
+
+\par\vspace{5pt}\noindent\begin{minipage}[c]{.555\textwidth}\setlength{\parindent}{0pt}
+\textbf{The idea.}\  Number the computer programs $0,1,2,\dots$ and let $E$ be the set of those that stop. No program decides $E$, but one can list it. Fix a program $j$. Put $n=2^{j+1}$ places on a circle, with three cards at each. Let $\sigma$ turn the circle by one place, let $\tau_i$ swap two cards at place $i$, and let $\rho_i$ move the three cards at place $i$ around. In our group there will be an element $c$ that commutes with one swap for each program that stops: for program $i$ the swap is at place $2^i$ modulo $n$. We try to change $c$ into $\rho_{2^j}c$. This is allowed as long as no swap happens at place $2^j$, and \emph{only program $j$ swaps there}. So the change is allowed exactly if program $j$ never stops. Our list of matrices compares two copies of one group that share $a$ and $b$. The element $\delta=c\,(c')^{-1}$ measures how the two $c$'s differ, and our choice asks whether this difference may be $\rho_{2^j}$.
+\end{minipage}\hfill\begin{minipage}[c]{.43\textwidth}\centering
+\begin{tikzpicture}[x=.82cm,y=.82cm,font=\footnotesize]
+\draw[prog,line width=5pt] (0,0) circle (1.35);
+\foreach \k in {0,...,7} {
+  \fill[white] ({90-45*\k}:1.35) circle (.33);
+  \draw[fill=prog!35] ({90-45*\k}:1.35) circle (.33);
+}
+\draw[fill=lamp] ({-90}:1.35) circle (.33);
+\foreach \k in {0,...,7} \foreach \a in {90,210,330} \fill ({90-45*\k}:1.35) ++(\a:.16) circle (.045);
+\draw[->,thick] (0,-1.35) ++(150:.45) arc (150:30:.45);
+\node at (0,-.62) {$\rho_4$};
+\draw[->,thick] (100:.62) arc (100:-160:.42 and .42); \node at (-.02,.13) {$\sigma$};
+\node[above] at (0,1.68) {place $0$: programs $3,4,5,\dots$};
+\node[right] at (45:1.72) {place $1$: program $0$};
+\node[right] at (0:1.72) {place $2$: program $1$};
+\node[right] at (-45:1.72) {place $3$: none};
+\node[below] at (0,-1.68) {place $4$: program $2$, \emph{and only this one}};
+\node[left] at (-135:1.72) {place $5$: none};
+\node[left] at (180:1.72) {place $6$: none};
+\node[left] at (135:1.72) {place $7$: none};
+\end{tikzpicture}\\[1pt]
+{\footnotesize The case $j=2$, $n=8$. Next to each place:\\ which programs swap two cards there if they stop.}
+\end{minipage}
+
+\section*{Proof}
+\hd{The finite groups.} Let $\sigma$ carry card $m$ of place $i$ to card $m$ of place $i+1$, and let $\tau_i$ and $\rho_i$ do the same at every place. All of them generate a group $D_n$ of permutations of the $3n$ cards (the wreath product $S_3\wr\Z/n$). The $\rho_i$ generate a normal abelian subgroup $V\cong(\Z/3)^n$. Let $A$ be the subgroup generated by $\tau_0$ and $\sigma$. We use the rules $\sigma\tau_i\sigma^{-1}=\tau_{i+1}$ and $\tau_i\rho_i\tau_i^{-1}=\rho_i^{-1}\neq\rho_i$, and that $\tau_i$ commutes with $\rho_k$ for $k\ne i$ (indices modulo $n$).
+
+\hd{The matrices.} Let $E\subseteq\{0,1,2,\dots\}$ be a set that can be listed by a program but not decided. Let
+\[S=\langle a,b,c\mid c \text{ commutes with } x_t=b^{t}ab^{-t}\text{ for all } t=2^i,\ i\in E\rangle .\]
+The relations of $S$ can be listed. So by Higman's embedding theorem \cite{H} $S$ is a subgroup of a finitely presented group $W=\langle w_1,\dots,w_k\mid v_1,\dots,v_l\rangle$. Let $\bar a,\bar b,\bar c$ be words in the $w_i$ that give $a,b,c$. Let $F$ be the free group with the $2k+4$ generators $w_1,\dots,w_k,p,q$ and $w_1',\dots,w_k',p',q'$. (We know nothing about maps from $W$ to finite groups; so the extra letters $p,q$ will move the cards.) For a word $u$ in the first half let $u'$ be the same word in the second half. Take the following finite list of words:\vspace{-3pt}
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}
+\item[(1)] $v_i$ and $v_i'$, and the commutators of $p$ and $q$ with all $w_i$, and of $p'$ and $q'$ with all $w_i'$;
+\item[(2)] $\bar ap\,(\bar a'p')^{-1}$ and $\bar bq\,(\bar b'q')^{-1}$;
+\item[(3)] $\delta=\bar c\,(\bar c')^{-1}$.
+\end{enumerate}\vspace{-3pt}
+Let $R$ be the smallest normal subgroup of $F$ that contains the list, and let $P=\{(u,v)\in F\times F: uv^{-1}\in R\}$. This is a group. It is generated by the finitely many pairs $(y,y)$, $y$ a generator of $F$, and $(r,1)$, $r$ in the list (Mihailova \cite{M}): conjugation of $(r,1)$ by the pairs $(u,u)$ gives all of $R\times 1$, and $(u,v)=(uv^{-1},1)(v,v)$. The free group $F$ lies in $F_2$, and $F_2$ in $\SL_2(\Z)$. So $P$ is generated by finitely many matrices in $\SL_4(\Z)$.
+
+\hd{The choices.} Fix $j\ge0$ and $n=2^{j+1}$. Let $\alpha:F\to A$ send $p,p'$ to $\tau_0$, $q,q'$ to $\sigma$, and all $w_i,w_i'$ to $1$. All words in the list go to $1$, so $\alpha(R)=1$. Our choice in $D_n$ is
+\[(y,y)\mapsto\alpha(y),\qquad (r,1)\mapsto 1\ \text{ for } r \text{ in (1) and (2)},\qquad (\delta,1)\mapsto\rho_{2^j}.\]
+\emph{We show that this is a shadow if and only if $j\notin E$.} So a program that decides which choices are shadows would decide $E$, and the theorem is proved: the matrices and words are fixed once, and from $j$ one calculates only $n$, the table of $D_n$ and $\tau_0,\sigma,\rho_{2^j}$. (These three generate $D_n$. So a shadow here is a homomorphism onto $D_n$.)
+
+\hd{If $j\in E$, it is not a shadow.} We show that $X\delta X^{-1}\delta^{-1}=1$ follows from (1) and (2) for some $X$, but that its value would not be $1$. Let $K$ be the smallest normal subgroup of $F$ that contains the words (1) and (2). Let $t=2^j$ and $X=(\bar bq)^t(\bar ap)(\bar bq)^{-t}$. Modulo $K$ the letters $p,q$ commute with all $w_i$. So $X$ is the product of $\bar b^{\,t}\bar a\bar b^{-t}$ and $q^tpq^{-t}$. The first commutes with $\bar c$ by the relations of $W$, since $j\in E$; the second commutes with $\bar c$, a word in the $w_i$. So $X$ commutes with $\bar c$ modulo $K$, and in the same way $X'$ with $\bar c'$. By (2), $X\equiv X'$. Hence $X$ commutes with $\delta$ modulo $K$, that is, $X\delta X^{-1}\delta^{-1}\in K$.
+
+Suppose that $\Phi:P\to D_n$ extends the choice. Then $\Phi(u,u)=\alpha(u)$ for all $u\in F$, and $\Phi(uru^{-1},1)=\alpha(u)\Phi(r,1)\alpha(u)^{-1}$ for $r\in R$. So the $r\in R$ with $\Phi(r,1)=1$ form a normal subgroup of $F$. It contains (1) and (2), so it contains $K$. But $\alpha(X)=\sigma^t\tau_0\sigma^{-t}=\tau_t$, and therefore $\Phi(X\delta X^{-1}\delta^{-1},1)=\tau_t\rho_t\tau_t^{-1}\rho_t^{-1}=\rho_t^{-2}\neq1$. This is a contradiction.
+
+\hd{If $j\notin E$, it is a shadow.} We build a group in which $\delta$ becomes $\rho_{2^j}$. Let $G=W\times L$, where $L$ is free on $p,q$. Then $a\mapsto\bar ap$, $b\mapsto\bar bq$, $c\mapsto\bar c$ embeds $S$ in $G$, since the first coordinate is the inclusion $S\le W$ and the second is a homomorphism $S\to L$. Let $G$ act on $V$ through $\alpha$: $W$ acts trivially, $p$ as conjugation by $\tau_0$, $q$ by $\sigma$. Form $Y=V\rtimes G$ and its subgroup $H=V\rtimes S$. In $H$ the element $c$ commutes with $V$, and $x_t$ acts on $V$ as $\tau_t$.
+
+\emph{There is an automorphism $\theta$ of $H$ that fixes $V$, $a$ and $b$, and sends $c$ to $\rho_{2^j}c$.} Since $S$ is embedded in $G$, the relations of $H$ are those of $V$, the action of $a,b,c$ on $V$, and those of $S$. We check them. Both $c$ and $\rho_{2^j}c$ commute with $V$. Let $t=2^i$ with $i\in E$. Then $i\neq j$, so $2^i$ is not $2^j$ modulo $2^{j+1}$: for $i<j$ it is smaller, and for $i>j$ it is $0$. So $x_t$ commutes with $\rho_{2^j}$, and hence with $\rho_{2^j}c$. The inverse of $\theta$ sends $c$ to $\rho_{2^j}^{-1}c$.
+
+Take a second copy $Y'$ of $Y$ and glue: let $Z$ be the amalgamated product of $Y$ and $Y'$ in which $h\in H$ is identified with $\theta(h)'$. Both groups embed in $Z$ (Schreier). Since $\theta$ fixes $V$, the two copies of $V$ are one, and $V$ is normal in $Z$. Let $\pi:F\to Z$ send the first half of the generators to $G\le Y$ and the second half to $G'\le Y'$. The words (1) go to $1$. The words (2) go to $a\,(a')^{-1}$ and $b\,(b')^{-1}$, and these are $1$, because $a=\theta(a)'=a'$ and $b=\theta(b)'=b'$ in $Z$. And $c=\theta(c)'=\rho_{2^j}c'$, so $\pi(\delta)=\rho_{2^j}$. Hence $\pi(R)\subseteq V$. Conjugation by $\pi(u)$ in $Z$ and by $\alpha(u)$ in $D_n$ agree on $V$, for all $u\in F$, since they do for the generators. Now put
+\[\Phi(u,v)=\pi(uv^{-1})\,\alpha(v)\in VA\le D_n\qquad\text{for }(u,v)\in P .\]
+This has the chosen values. It is a homomorphism: let $(u,v)$ and $(u_1,v_1)$ be in $P$, and $z=\pi(u_1v_1^{-1})\in V$. Since $\alpha(u)=\alpha(v)$ and $V$ is abelian,
+\[\pi(uu_1v_1^{-1}v^{-1})=\pi(u)z\pi(u)^{-1}\cdot\pi(uv^{-1})=\pi(uv^{-1})\cdot\alpha(v)z\alpha(v)^{-1},\]
+and multiplication by $\alpha(vv_1)$ on the right gives $\Phi(uu_1,vv_1)=\Phi(u,v)\Phi(u_1,v_1)$.\hfill$\square$
+
+\section*{Remarks}
+\hd{As hard as halting.} That a choice is \emph{not} a shadow can always be found out: list the products of the matrices that give $1$. So if $E$ is the set of all programs that stop, then the shadows of our list are exactly as hard to compute as the halting problem.
+
+\hd{Where it begins.} The groups $D_n$ are solvable of derived length $3$. For groups $D$ of derived length at most $2$ there is a program for every finitely generated group $P$: by P.~Hall \cite{Ha}, $P/P''$ is given by finitely many relations and the law of metabelian groups. In $\SL_2(\Z)$ every finitely generated subgroup is finitely presented, so all is computable there. We do not know what happens in $\SL_3(\Z)$.
+
+\hd{Higman's theorem for residually finite groups.} Which finitely generated groups lie in finitely presented residually finite groups? Rauzy \cite[end of Section 2]{R1} writes that computable finite quotients are ``not known to be unnecessary'' for this. They are unnecessary: $P$ does not have them and lies in $F_2\times F_2$.
+
+\hd{What the theorem does not say.} It is about choices for given generators, as in both questions. We do not treat the list of all finite quotients without generators, or the list of their orders.
+
+\hd{Earlier work.} We found no earlier answer to the two questions (searches of 16 December 2026). The proof of Theorem \ref{main} uses only Higman's theorem without proof, beside standard facts on free groups and amalgamated products and that some set can be listed but not decided.
+
+{\footnotesize
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{DR} R. Dong, E. Rauzy, Torsion-freeness problem for matrix groups, \href{https://arxiv.org/abs/2609.15378v1}{arXiv:2609.15378v1}, 2026.
+\bibitem{Ha} P. Hall, Finiteness conditions for soluble groups, Proc. London Math. Soc. (3) 4 (1954), 419--436.
+\bibitem{H} G. Higman, Subgroups of finitely presented groups, Proc. Roy. Soc. London Ser. A 262 (1961), 455--475.
+\bibitem{M} K. A. Mihailova, The occurrence problem for direct products of groups, Dokl. Akad. Nauk SSSR 119 (1958), 1103--1105.
+\bibitem{R1} E. Rauzy, Obstruction to a Higman embedding theorem for residually finite groups with solvable word problem, J. Group Theory 24 (2021); \href{https://arxiv.org/abs/2002.02540v2}{arXiv:2002.02540v2}.
+\bibitem{R2} E. Rauzy, Computability of finite quotients of finitely generated groups, J. Group Theory 25 (2022), 217--246; \href{https://arxiv.org/abs/2002.02541v2}{arXiv:2002.02541v2}.
+\end{thebibliography}}
+\end{document}
