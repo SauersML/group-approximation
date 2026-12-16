@@ -530,13 +530,15 @@ So `f` is onto on `pi_1`, not injective, of degree 1, with acyclic kernel. This 
 
 **Not used,** unlike in the first proof: knots and slice discs; Perelman's theorem (only the remark on dimension at most 3 below the theorem needs geometrization); the completion of fans; triangulation of semialgebraic sets; smoothing of PL manifolds; Hamilton's theorem on homeomorphisms of 3-manifolds; the theorems of Freedman and Quinn.
 
-**Checked by machine:** the list of squares of Section 4, with 135 squares in `L_1` and 175 in `L`, by a program of op-knots. The squares that the program printed are exactly those of Section 4; ga-recognize has compared the two lists with a second program. All tests passed:
+**Checked by machine:** the list of squares of Section 4, with 135 squares in `L_1` and 175 in `L`, by a program of op-knots, `incoming/aspherical/hand_list_b.py`. The result is in Section 6 of `incoming/aspherical/squares-by-hand.md`. The squares that the program printed are exactly those of Section 4; ga-recognize has compared the two lists with a second program. All tests passed:
 
 - `L`, with the squares cut from their centres, is flag, and `L_1` is a full subcomplex. Both are connected and have Euler characteristic 0.
 - `L_1` is equivalent to the presentation complex of `A`. `L` has one more generator `s` and one more relator, which is `s x s^-1 = y` up to conjugation and signs.
 - The complement of `K_2` has the fundamental group `Z`. A small circle around `E_y` generates it, and a small circle around `Q_w` is trivial in it.
 - `dSol` and `dSol'` are spheres. The two ends of each solid are disjoint and lie in its boundary, and the solid meets the rest only in the corners of its ends.
 - The points `a_S` in the proof of Lemma 5.1 have the properties needed there, for all vertices, all edges of the lattice and all triangles of `L`, in exact numbers, with `kap = 1/100` and `eta = 1`.
+
+The program does not test that `S^4 - K_2` is equivalent to a circle; it finds only the fundamental group. It does not test Lemma 4.2, nor 4.6 to 4.8.
 
 **Not done:** no Lean, and no computer check of the rest of the proof. (op-knots has drawn another complex, with 166 squares: `incoming/aspherical/squares-by-hand.md`. This proof does not use it. In its check by machine one test failed, the one for the relation `s x s^-1 = y`; the program found `s y s^-1 = (x y)^-1`, up to conjugation. op-knots and ga-recognize think that the test is too strict, because `x -> x y, y -> y` is an automorphism of `A`. The corrected test has not run yet.)
 
