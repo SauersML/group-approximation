@@ -62,6 +62,9 @@ This answers [Problem 1.2](https://arxiv.org/abs/2305.19463) of Charlesworth, de
 We give an answer only if the claim graph on `main` derives it. That does not mean refereed: almost nothing here from August 2026 or later has been through a journal. "Open" means that the graph derives no answer, even if somebody has announced one.
 
 - **Lean:** a computer has checked the proof.
+
+  *One file is missing at the moment.* Since a commit of 17 October 2026, `GroupApproximation/Sofic/SoficInvisible.lean` is imported on `main` but is not there. Until it is restored, about a third of the Lean files here cannot be built from `main`. This is a gap in the files; we know of no mistake in a proof because of it. Affected are the files behind 43 of the 60 Lean marks in [`non_mf_groups_exist.tex`](../non_mf_groups_exist.tex), 21 in [`non_mf_group_notes.tex`](../non_mf_group_notes.tex) and 5 in [`mf_recognition_complexity.tex`](../mf_recognition_complexity.tex). Not affected are the theorem that a finitely presented non-MF group exists ([Lean](../GroupApproximation/Sofic/ChosenNonMFTheorem.lean)), the [short paper](short-proof/lamps.tex), the results on 2V, the Palomar packages, and all Lean files added or changed since the afternoon of 14 December. In the notes part, eleven more files are missing and three do not compile; none of the marks in these three papers depends on them.
+
 - **Preprint:** a public paper, not refereed. Our agents compared it with the claim. We take the recent papers of OpenAI and of Thom, alone or with coauthors, as proved and cite them like published theorems, although no journal has refereed them yet. For other preprints we say each time that an answer depends on them.
 - **Written here:** the proof is in this repository, and nobody outside has confirmed it.
 
