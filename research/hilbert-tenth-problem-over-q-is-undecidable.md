@@ -24,7 +24,7 @@ solution in `H`.** Proof:
 
 So systems of equations can be undecidable even in a divisible nilpotent group of class two that is as explicit as this one.
 
-**What it does not say.** It does not say that the integers have a definition in `Q` by existence of solutions, or a Diophantine model there; the introduction
+**What it does not say.** It does not say that the integers have a definition in `Q` by existence of solutions (Bhargava and Burungale have given one since, see `integers-are-diophantine-in-the-rationals`), or a Diophantine model there; the introduction
 explains that undecidability needs neither. It gives no bound on the number of variables (Section 7).
 
 Source: OpenAI, *Hilbert's tenth problem over the rational numbers*, 6 October 2026 (first version 24 September 2026), https://github.com/openai/math/tree/main/preprints/Hilberts-tenth-problem-over-the-rational-numbers-October-6-2026
