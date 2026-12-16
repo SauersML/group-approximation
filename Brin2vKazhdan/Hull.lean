@@ -8,6 +8,8 @@ public import Brin2vKazhdan.Words
 public import Mathlib.Analysis.Convex.Combination
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 import Mathlib.Analysis.Normed.Module.Convex
+import Mathlib.Algebra.Order.Chebyshev
+import Mathlib.Tactic.Abel
 
 /-!
 # Short words and nearly invariant vectors

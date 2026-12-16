@@ -5,6 +5,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Brin2vKazhdan.Hull
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Abel
 
 /-!
 # A Bessel inequality with errors for commuting involutions

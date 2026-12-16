@@ -6,7 +6,9 @@ module
 
 public import Brin2vKazhdan.Local
 import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic.Group
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Abel
 
 /-!
 # From local contraction to invariant vectors
@@ -149,9 +151,9 @@ theorem exists_contraction {G : Type*} [Group G] {σ : Type*} [Fintype σ] [None
   have hε : 0 ≤ ε := hv.nonneg
   -- `r` local contractions
   have hvk : Slow ρ k ε v := fun s ↦ hv (some s)
-  obtain ⟨u, hu, huk⟩ : ∃ u ∈ hull ρ (withExtra g k) (r * J) v, Slow ρ k (ε / 2 ^ r) u := by
-    clear hr hq1 hq2 hq3 hN hR hr0
-    induction r with
+  have iterate : ∀ n : ℕ, ∃ u ∈ hull ρ (withExtra g k) (n * J) v, Slow ρ k (ε / 2 ^ n) u := by
+    intro n
+    induction n with
     | zero =>
       refine ⟨v, self_mem_hull _ v, ?_⟩
       rwa [pow_zero, div_one]
@@ -160,11 +162,13 @@ theorem exists_contraction {G : Type*} [Group G] {σ : Type*} [Fintype σ] [None
       obtain ⟨u', hu', huk'⟩ := hJ H ρ u _ huk
       refine ⟨u', hull_mono (le_of_eq (by ring)) v (hull_trans hu hu'), ?_⟩
       rwa [div_div, ← pow_succ] at huk'
+  obtain ⟨u, hu, huk⟩ := iterate r
   have hδ : 0 ≤ ε / 2 ^ r := div_nonneg hε hN.le
   have huv : ‖u - v‖ ≤ r * J * ε := by
     have h := norm_sub_le_of_mem_hull hv hε hu
     rwa [Nat.cast_mul] at h
-  have hcast : ((C * (r + 1) : ℕ) : ℝ) = C * (r + 1) := by push_cast; rfl
+  have hcast : ((C * (r + 1) : ℕ) : ℝ) = C * (r + 1) := by
+    rw [Nat.cast_mul, Nat.cast_add, Nat.cast_one]
   -- the two sizes of error
   obtain ⟨α, hα⟩ : ∃ α : ℝ, α = (C * (r + 1) + 1) * (ε / 2 ^ r) := ⟨_, rfl⟩
   obtain ⟨β, hβ⟩ : ∃ β : ℝ, β = (3 * (C * (r + 1)) + 2 * (r * J)) * ε := ⟨_, rfl⟩
@@ -181,6 +185,8 @@ theorem exists_contraction {G : Type*} [Group G] {σ : Type*} [Fintype σ] [None
   have hα' : α ≤ (C + 1) * ((r : ℝ) + 1) ^ 2 * (ε / 2 ^ r) := by
     rw [hα]
     refine mul_le_mul_of_nonneg_right ?_ hδ
+    have h1 : 0 ≤ (C : ℝ) * (((r : ℝ) + 1) * r) := by positivity
+    have h2 : 0 ≤ (r : ℝ) * r := mul_nonneg hr0 hr0
     nlinarith
   have hβ' : β ≤ (3 * C + 2 * J) * ((r : ℝ) + 1) * ε := by
     rw [hβ]
@@ -221,7 +227,6 @@ theorem exists_contraction {G : Type*} [Group G] {σ : Type*} [Fintype σ] [None
         2 * (((C + 1) * ((r : ℝ) + 1) * (ε / 2 ^ r)) * ((3 * C + 2 * J) * ((r : ℝ) + 1) * ε)) =
         16 * ((3 * (C : ℝ) + 2 * J) ^ 2 + 2 * (C + 1) * (3 * C + 2 * J)) * ((r : ℝ) + 1) ^ 2 *
           (ε ^ 2 / 2 ^ r) / 16 := by
-      rw [div_eq_mul_inv, div_eq_mul_inv]
       ring
     have h9 : (ε / 4) ^ 2 = ε ^ 2 / 16 := by ring
     rw [h9]
@@ -257,9 +262,9 @@ theorem exists_contraction {G : Type*} [Group G] {σ : Type*} [Fintype σ] [None
     rintro (_ | s)
     · refine hsmall g fun i ↦ ?_
       have h1 : ρ g (ρ (q i) u) = ρ (q i) (ρ ((q i)⁻¹ * g * q i) u) := by
-        rw [← rep_mul, ← rep_mul]
-        congr 2
-        group
+        have h0 : q i * ((q i)⁻¹ * g * q i) = g * q i := by
+          rw [mul_assoc, mul_inv_cancel_left]
+        rw [← rep_mul ρ (q i), h0, rep_mul]
       have h2 := huk.norm_word hδ (hq2 i)
       rw [hcast] at h2
       rw [h1, norm_rep_sub_rep]
@@ -306,7 +311,8 @@ theorem exists_invariant_near {G : Type*} [Group G] {σ : Type*} [Fintype σ] [N
   have hε : 0 ≤ ε := hv.nonneg
   -- the sequence of improved vectors
   choose! f hf1 hf2 using fun (x : H) (δ : ℝ) (hx : Slow ρ (withExtra g k) δ x) ↦ hstep H ρ x δ hx
-  let x : ℕ → H := fun n ↦ Nat.rec v (fun n y ↦ f y (ε / 2 ^ n)) n
+  let x : ℕ → H := fun n ↦
+    Nat.rec (motive := fun _ ↦ H) v (fun n y ↦ f y (ε / 2 ^ n)) n
   have hx0 : x 0 = v := rfl
   have hxs : ∀ n, x (n + 1) = f (x n) (ε / 2 ^ n) := fun n ↦ rfl
   have hslow : ∀ n, Slow ρ (withExtra g k) (ε / 2 ^ n) (x n) := by
@@ -320,7 +326,6 @@ theorem exists_invariant_near {G : Type*} [Group G] {σ : Type*} [Fintype σ] [N
     intro n
     rw [dist_comm, dist_eq_norm, hxs]
     refine (hf1 (x n) (ε / 2 ^ n) (hslow n)).trans (le_of_eq ?_)
-    rw [div_eq_mul_inv, div_eq_mul_inv, div_eq_mul_inv]
     ring
   obtain ⟨w, hw⟩ := cauchySeq_tendsto_of_complete (cauchySeq_of_le_geometric_two hdist)
   have hwv : ‖w - v‖ ≤ 2 * D * ε := by
@@ -343,8 +348,7 @@ theorem exists_invariant_near {G : Type*} [Group G] {σ : Type*} [Fintype σ] [N
       le_of_tendsto_of_tendsto' h1 h2 fun n ↦ hslow n o
     exact sub_eq_zero.1 (norm_le_zero_iff.1 h4)
   refine ⟨w, hwv, fun h ↦ ?_⟩
-  obtain ⟨n, l, _, rfl⟩ := hgen h
-  clear hwv
+  obtain ⟨n, l, -, rfl⟩ := hgen h
   induction l with
   | nil => rw [List.map_nil, List.prod_nil, rep_one]
   | cons o l ih => rw [List.map_cons, List.prod_cons, rep_mul, ih, hfix]

@@ -6,6 +6,8 @@ module
 
 public import Brin2vKazhdan.Bessel
 public import Brin2vKazhdan.Cesaro
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Linarith
 
 /-!
 # Local contraction from cheap simultaneous copies
