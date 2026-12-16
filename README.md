@@ -99,8 +99,7 @@ monodromy groups K. Juschenko, V. Nekrashevych and M. de la Salle proved it befo
 inner product spaces, square summable functions and Hall's theorem.
 
 We did not open the works of Neumann, Segal, Wilson, Ore, Kaimanovich, Bartholdi and Virág, Følner, Hall, Reiter, Banach and Tarski,
-von Neumann, Shalom, Gromov, and Deuber, Simonovits and Sós; they are cited as the papers above quote them. Nobody
-named here has seen or approved this package.
+von Neumann, Shalom, Gromov, and Deuber, Simonovits and Sós; they are cited as the papers above quote them. We claim no approval by anybody cited here.
 
 ## The question
 
