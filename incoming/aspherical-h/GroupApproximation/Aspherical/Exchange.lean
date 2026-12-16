@@ -71,8 +71,10 @@ theorem cut_smul [Group Q] (q : Q) (t : ℝ) (f g : StepFun Q) :
     cut t (q • f) (q • g) = q • cut t f g := by
   funext x
   rcases lt_or_ge (x : ℝ) t with h | h
-  · rw [smul_apply, cut_of_lt _ _ h, cut_of_lt _ _ h, smul_apply]
-  · rw [smul_apply, cut_of_le _ _ h, cut_of_le _ _ h, smul_apply]
+  · rw [HopfDegreeOne.Detect.smul_apply, cut_of_lt _ _ h, cut_of_lt _ _ h,
+      HopfDegreeOne.Detect.smul_apply]
+  · rw [HopfDegreeOne.Detect.smul_apply, cut_of_le _ _ h, cut_of_le _ _ h,
+      HopfDegreeOne.Detect.smul_apply]
 
 variable {E : Type*} [TopologicalSpace E]
 
@@ -413,8 +415,7 @@ theorem exists_exchange (hp : IsQuotientCoveringMap p N)
     refine isCoveringMap_proj.eq_of_comp_eq (G.continuous.comp γ.continuous)
       (F.continuous.comp Γ.continuous) (funext fun t ↦ ?_) 0 ?_
     · exact (hG (γ t)).trans ((congrArg c (h t).symm).trans (hc (Γ t)))
-    · change G (γ 0) = F (Γ 0)
-      rw [γ.source, Γ.source, hG0]
+    · rw [γ.source, Γ.source, hG0]
   have h4 : G (γ 1) = F (Γ 1) := congrFun h3 1
   rw [γ.target, Γ.target, hμ, hF, hG0] at h4
   have hfree := (isQuotientCoveringMap_proj (Q := Q)).isCancelSMul
