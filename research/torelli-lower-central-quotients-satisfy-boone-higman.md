@@ -56,12 +56,12 @@ lattices is needed.
   (`thompson-v-has-haagerup-property`).
 - **Full groups of essentially free measure-preserving actions of amenable
   groups** (`kazhdan-subgroups-of-amenable-orbit-full-groups-are-rf`).
-- **Open for this input:** `nV` with `n >= 2`. It is excluded if any one of three
-  open statements holds:
-  - `kazhdan-subgroups-of-brin-thompson-groups-are-finite`;
-  - the weaker `kazhdan-subgroups-of-brin-thompson-groups-have-finite-center`;
-  - `heisenberg-group-embeds-in-no-brin-thompson-group`, since `Q_{g,c}` contains
-    `H_3(Z)` (`deligne-lattices-and-torelli-quotients-contain-heisenberg-groups`).
+- **Open for this input:** `nV` with `n >= 2`. It is excluded if
+  `heisenberg-group-embeds-in-no-brin-thompson-group` holds, since `Q_{g,c}` contains
+  `H_3(Z)` (`deligne-lattices-and-torelli-quotients-contain-heisenberg-groups`). For `2V` it is also
+  excluded if `kazhdan-subgroups-of-2v-have-finite-center` holds. Two other tests recorded here failed on
+  2026-12-15: `kazhdan-subgroups-of-brin-thompson-groups-are-finite` and
+  `kazhdan-subgroups-of-brin-thompson-groups-have-finite-center` are both false for large `n`.
 
 **Deligne-type sublattices.** Modulo a finite central subgroup, `Q_{g,c}`
 contains a group commensurable with the Deligne lattice over a congruence

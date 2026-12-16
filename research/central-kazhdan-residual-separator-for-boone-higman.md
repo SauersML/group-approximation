@@ -10,7 +10,9 @@ distinct_from:
   deligne-lattice-satisfies-boone-higman: that is Boone–Higman for one input; this is a hereditary class that Deligne's lattice and St_N(R_L) both leave, and it would refute Boone–Higman if it contained all finitely presented simple groups.
 ---
 
-**ESTABLISHED** (lane proof, elementary from the cited nodes; no priority claimed). The separating side is the OPEN node `fp-simple-group-with-kazhdan-subgroup-of-non-residual-centre`.
+**ESTABLISHED** (lane proof, elementary from the cited nodes; no priority claimed). The separating side is `fp-simple-group-with-kazhdan-subgroup-of-non-residual-centre`.
+
+**Update (2026-12-15).** That node is now established (`fp-simple-kazhdan-non-residual-centre-via-brin-groups`): for every `n` such that `nV` has property (T), which holds for all large `n` by Sauer and Schesler, the Brin group `(n+1)V` contains a Kazhdan group with infinite center and no finite quotients. So (S1_Z) is false, and `P_Z` does **not** separate Boone–Higman. The failure of (S1_Z) also follows from the Boone–Higman conjecture (`boone-higman-conjecture`): embed Deligne's lattice (item 3). The conjecture rests on the authors' proof in an unrefereed OpenAI preprint of 23 September 2026. That proof was checked here by AI referees only, and we have not built the authors' Lean proof. The equivalence below stands; the passages that call (S1_Z) open are history.
 
 ## Definition
 

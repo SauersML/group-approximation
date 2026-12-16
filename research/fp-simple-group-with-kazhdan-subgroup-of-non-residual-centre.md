@@ -9,11 +9,13 @@ distinct_from:
   fp-simple-nonexact-group: that is the existence of a non-exact finitely presented simple group; this is a different predicted monster, witnessed by Kazhdan central extensions rather than expanders.
 ---
 
-**OPEN.** Boone–Higman implies it: embed Deligne's lattice `Γ~_2`, or `St_3(R_L)`, in a finitely presented simple group (see `central-kazhdan-residual-separator-for-boone-higman`, item 3).
+**ESTABLISHED (2026-12-15)** through `fp-simple-kazhdan-non-residual-centre-via-brin-groups`. The host is the Brin group `(n+1)V`, for every `n` such that `nV` has property (T), and the subgroup is the group of locally constant integer-valued maps on the Cantor cube, extended by `nV`. Sauer and Schesler, arXiv:2610.09524 (a preprint), Theorem 1.1, prove (T) for all large `n` and give no bound. By `brin-all-finite-tapes-kazhdan`, a result of this repository that no human expert has checked, every `n ≥ 2` will do. So the class `P_Z` does not separate Boone–Higman. The notes below predate this.
+
+**A second source.** This also follows from the Boone–Higman conjecture (`boone-higman-conjecture`), by `fp-simple-kazhdan-non-residual-centre-via-boone-higman`: embed Deligne's lattice. The conjecture rests on the authors' proof in an unrefereed OpenAI preprint of 23 September 2026. That proof was checked here by AI referees only, and we have not built the authors' Lean proof. The example in `(n+1)V` is explicit and does not use that preprint.
 
 **Statement.** There is a finitely presented simple group `S` and a finitely generated subgroup `K ≤ S` with property (T) such that `Z(K) ∩ R_fin(K)` is infinite. Here `R_fin(K)` is the intersection of the finite-index subgroups of `K`.
 
-**Why it matters.** If it is false, the class `P_Z` separates and Boone–Higman is false, with the finitely presented decidable group `St_N(R_L)` as a witness. If it is true through a construction, the construction is a host of rank at least 2, since every rank-one cone host satisfies the opposite (item 4 there).
+**Why it mattered (before 2026-12-15).** If it were false, the class `P_Z` would separate and Boone–Higman would be false, with the finitely presented decidable group `St_N(R_L)` as a witness. If it is true through a construction, the construction is a host of rank at least 2, since every rank-one cone host satisfies the opposite (item 4 there).
 
 **Routes, each on main as an open gate:**
 - finite presentation of the finitely generated simple commutator subgroup of the Lagrangian Brin–Thompson group, which contains Deligne's lattice (`deligne-lattice-in-fg-simple-lagrangian-brin-thompson-group`);
@@ -22,4 +24,4 @@ distinct_from:
 
 ## Lesson for general BH
 
-This is the smallest structural object separating the known hosts from a universal one. Building it is a concrete intermediate milestone toward Boone–Higman. Proving it impossible would refute the conjecture.
+Before 2026-12-15 this was the smallest structural object separating the known hosts from a universal one. The Brin groups `NV` with `N` large have it. Building it was a concrete intermediate milestone toward Boone–Higman. The example does not prove any new case of the conjecture. What it adds is an explicit group inside a known host.

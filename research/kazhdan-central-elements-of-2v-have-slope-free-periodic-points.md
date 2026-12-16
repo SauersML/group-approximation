@@ -69,8 +69,7 @@ In particular:
   element with an attracting, repelling or saddle periodic point. For example,
   the baker map `(ax,y) ↦ (x,ay)`, whose fixed points have slope `(−1,+1)`, lies in
   the center of no Kazhdan or FW subgroup of 2V.
-- **What remains for `kazhdan-subgroups-of-brin-thompson-groups-have-finite-center`
-  in 2V:** infinite-order central elements all of whose periodic points have slope
+- **What remains for `kazhdan-subgroups-of-2v-have-finite-center`:** infinite-order central elements all of whose periodic points have slope
   zero. Examples of such elements are minimal elements, like the SMART moving-tape
   map on `C²`, and elements with no periodic points on a clopen set.
 - **The BH test cases.** An embedding of Deligne's lattice `Γ~`, or of the

@@ -193,7 +193,8 @@ For every `n ≥ 1` and every subgroup `K ≤ nV` with property (T), `K` is fini
   - **Weaker targets that suffice for the BH test cases.** Deligne's lattices
     and the Torelli lower-central quotients `Q_{g,c}` (g ≥ 3, c ≥ 2) are excluded
     from every mV by either of two open statements, each weaker than this claim:
-    - `kazhdan-subgroups-of-brin-thompson-groups-have-finite-center`. Each of
+    - `kazhdan-subgroups-of-brin-thompson-groups-have-finite-center` (false for
+      large n since 2026-12-15; for 2V see `kazhdan-subgroups-of-2v-have-finite-center`). Each of
       these groups contains an infinite Kazhdan group with infinite center.
     - `heisenberg-group-embeds-in-no-brin-thompson-group`, via
       `deligne-lattices-and-torelli-quotients-contain-heisenberg-groups`.

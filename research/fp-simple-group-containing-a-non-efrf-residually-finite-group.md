@@ -6,7 +6,7 @@ title: Some finitely presented simple group contains a finitely generated residu
 distinct_from:
   effective-residual-finiteness-separator-for-boone-higman: that is the separator theorem; this is the existence statement that refutes its separating hypothesis (S1_eff), so P_eff does not separate Boone–Higman.
   rf-decidable-groups-embed-in-decidable-fg-branch-groups: that asks for a residually finite branch host of Rauzy's groups with solvable word problem; this asks for a simple host, which is never residually finite, so the two questions are independent.
-  fp-simple-group-with-kazhdan-subgroup-of-non-residual-centre: that is the Kazhdan central-residual monster; this is the effectivity monster. Both are predicted by Boone–Higman; this one is now established, that one is still open.
+  fp-simple-group-with-kazhdan-subgroup-of-non-residual-centre: that is the Kazhdan central-residual monster; this is the effectivity monster. Both are predicted by Boone–Higman; both are now established.
 ---
 
 **ESTABLISHED (2026-09-18)** by `nv-machines-realize-linear-time-lamp-centralizers` with the lamp set of `linear-time-rauzy-sets-exist` (lane proofs, bh-invent-11, not reviewed; no priority claimed). Boone–Higman predicted it: embed Rauzy's `L(A)` (arXiv:2002.02540, Theorem 2).

@@ -6,16 +6,22 @@ title: Every subgroup of a Brin-Thompson group nV with property (T) has finite c
 distinct_from:
   kazhdan-subgroups-of-brin-thompson-groups-are-finite: that asks for finiteness of every Kazhdan subgroup of nV and implies this; this asks only for finiteness of the center, which already excludes Deligne-type lattices and the Torelli lower-central quotients from every Brin-Thompson host.
   kazhdan-subgroups-of-almost-v-have-no-central-v-elements: that controls central elements of Kazhdan subgroups of almost-V; this is the analogous question for the product cubes of nV.
+refuted_by:
+  - kazhdan-infinite-center-subgroups-of-brin-groups
 ---
 
-**OPEN.** For every `n ≥ 1` and every `K ≤ nV` with property (T), `Z(K)` is
+**REFUTED (2026-12-15)** by `kazhdan-infinite-center-subgroups-of-brin-groups`: for all large `n`, `nV` contains a group with property (T) and infinite cyclic center. The proof uses the theorem of Sauer and Schesler, arXiv:2610.09524, that `nV` has property (T) for large `n`. The case of `2V` stays open and is now `kazhdan-subgroups-of-2v-have-finite-center`. The statement and notes below are kept as history.
+
+**Statement.** For every `n ≥ 1` and every `K ≤ nV` with property (T), `Z(K)` is
 finite.
 
 **Status.**
 - **n = 1:** true, because Kazhdan subgroups of V are finite
   (`thompson-v-has-haagerup-property`).
-- **n ≥ 2:** open. It follows from
-  `kazhdan-subgroups-of-brin-thompson-groups-are-finite`.
+- **n = 2:** open (`kazhdan-subgroups-of-2v-have-finite-center`).
+- **n large:** false, see above. An earlier version derived the case `n ≥ 2` from
+  `kazhdan-subgroups-of-brin-thompson-groups-are-finite`; that claim is refuted, so
+  it supports nothing.
 
 **What it would give** (lane observations, not reviewed):
 - **The Torelli quotients.** `Q_{g,c}` (g ≥ 3, c ≥ 2) contains an infinite

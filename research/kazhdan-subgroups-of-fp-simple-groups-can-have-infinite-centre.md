@@ -4,9 +4,9 @@ id: kazhdan-subgroups-of-fp-simple-groups-can-have-infinite-centre
 kind: claim
 title: The integral Jacobi group Sp_2n(Z) ⋉ H(Z), n ≥ 2, is an integral linear Kazhdan group with infinite cyclic centre, so "Kazhdan subgroups have finite centre" does not separate Boone–Higman
 distinct_from:
-  central-kazhdan-residual-separator-for-boone-higman: that is the live separator, about central elements that die in every finite quotient; this kills only the naive form "finite centre", whose witness here is residually finite.
+  central-kazhdan-residual-separator-for-boone-higman: that is the residual separator, about central elements that die in every finite quotient; this kills only the naive form "finite centre", whose witness here is residually finite.
   deligne-universal-cover-lattice-is-non-rf-kazhdan: that is a Kazhdan group with infinite centre that is not residually finite and not linear; this is an integral linear one, so it sits in a known finitely presented simple group.
-  kazhdan-subgroups-of-brin-thompson-groups-have-finite-center: that is the open finite-centre question for nV hosts; this shows the finite-centre condition fails in some other finitely presented simple group, so it cannot be a property of all of them.
+  kazhdan-subgroups-of-brin-thompson-groups-have-finite-center: that is the finite-centre statement for nV hosts, refuted for large n on 2026-12-15; this shows by a different, integral linear group that the finite-centre condition fails in some finitely presented simple group.
 ---
 
 **ESTABLISHED** (lane proof, elementary; the Kazhdan property of the real Jacobi group is recalled, not re-read at source; no priority claimed).
@@ -30,7 +30,7 @@ Let `n >= 2` and let `ω` be the standard symplectic form on `Z^(2n)`, with Gram
 
 ## What survives
 
-`Γ_n` is residually finite, being integral linear. So its central elements are all detected by finite quotients. The live form of the "central Kazhdan wall" is the residual one, `central-kazhdan-residual-separator-for-boone-higman`: central elements of Kazhdan subgroups that die in every finite quotient.
+`Γ_n` is residually finite, being integral linear. So its central elements are all detected by finite quotients. The residual form of the "central Kazhdan wall" fails too since 2026-12-15 (`fp-simple-group-with-kazhdan-subgroup-of-non-residual-centre`). It is `central-kazhdan-residual-separator-for-boone-higman`: central elements of Kazhdan subgroups that die in every finite quotient.
 
 ## Lesson for general BH
 

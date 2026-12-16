@@ -15,7 +15,8 @@ requires:
   - rank-one-cone-hosts-put-fw-groups-in-local-map-groups
   - normal-germ-extensions-of-v-have-only-finite-kazhdan-subgroups
   - kazhdan-subgroups-of-fp-simple-groups-can-have-infinite-centre
-  - fp-simple-group-with-kazhdan-subgroup-of-non-residual-centre
 ---
 
 This route records the prerequisites that `central-kazhdan-residual-separator-for-boone-higman` listed in its own frontmatter (the older schema kept `requires` on claims). The argument is the one in the body of `central-kazhdan-residual-separator-for-boone-higman`, which uses exactly these inputs.
+
+**Corrected on 2026-12-15.** The list also named `fp-simple-group-with-kazhdan-subgroup-of-non-residual-centre`. That is the statement whose truth decides whether `P_Z` separates. The argument shows an equivalence with it and does not use it as an input.
