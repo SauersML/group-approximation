@@ -32,15 +32,37 @@ Kinds of copy:
 
 Pages: C1 to C9 are the parts of `copying-prices-of-some-classical-groups`; A is `cheap-disjoint-copies-in-amenable-groups`; V is `local-similarity-groups-pay-linear-copying-cost`; P is `copying-prices-log-m-over-log-d-occur`; H is `cheap-symmetric-copies-kill-matrix-models`. Lower bounds from geometry are in `drift-bounds-the-price-of-separate-copies`.
 
-## What the table says
+## Copies inside the copied group
+
+Here the copies lie in the copied group `A` itself, letters are counted in `A`, and a further commuting factor is allowed. `A` is finitely generated and not abelian. This is the price `p(N)` of `copying-prices-multiply`. It is either infinite for all `N >= 2` or finite for all `N`. In the rows I1 to I5 the copies may be made by any injective homomorphisms (the intrinsic price); in the other rows by conjugations, as said there. This is the kind of price that matters for matrix models: see `one-mirrored-cheap-copy-excludes-matrix-models`.
+
+| `A` | `p(N)`, `N >= 2` | Reason | Page |
+|---|---|---|---|
+| every `A` in a Baumslag-Solitar group or in a Higman group on 5 or more generators | infinite | nonabelian subgroups never commute | I2 |
+| solvable; elementary amenable of finite Hirsch length | infinite | a size that cannot double | I1 |
+| linear over a field | infinite | chains of centralizers are bounded | I1 |
+| every `A` in `L wr H`, `L` finite or abelian, `H` one of `Z`, a Baumslag-Solitar group, a Higman group on 5 or more generators | infinite | an element that moves lamps commutes with no lamp configuration | I3 |
+| every `A` in a Houghton group | infinite | too few rays | I4 |
+| a subgroup of index 16 in Grigorchuk's group | at most `C N^2` for `N = 2^n` | Lysenok's substitution | I5 |
+| commutator subgroup of the full group of a constant length substitution (simple, amenable) | finite; at least `N/q` for copies made by conjugation with homeomorphisms | `N` disjoint places on a line are `N` steps wide | I6, I7 |
+| the elements of Thompson's V supported in a room, conjugations in V | between `N` and `cN` | number of attracting points | E |
+| the elements of Brin's 2V supported in a room, conjugations in 2V | about `log N` | the second tape stores the address | E |
+| functions on the space of 2V together with 2V, in a room, conjugations in that group | `N^(1/q)` up to constants; every rational exponent strictly between 0 and 1 occurs | pieces of a function of norm 1 in `L^q` add up to `N^(1/q)` | R |
+| alternating part of the area preserving elements of 2V in a square, conjugations in a sofic group | at most `c log N` | the baker's map | S |
+
+Pages: I1 to I7 are the parts of `inner-copying-prices-of-classical-groups`; E is `exact-copying-prices-of-v-and-2v`; S is `cheap-copying-one-way-in-a-sofic-group`; R is `every-rational-copying-exponent-in-0-1-occurs`. Lower bounds from actions on cube complexes and CAT(0) spaces, for groups with finite abelianization, are in `geometry-forces-a-price-for-copying-groups`.
+
+## What the tables say
 
 1. **Fast distortion is cheap repetition, not cheap copying.** `a^(2^n) = t^n a t^(-n)` does something `2^n` times in one place. Independent places need room, and Baumslag-Solitar groups and Higman's groups have none for nonabelian subgroups.
 2. **Distortion of the motion between places can help only when one letter reaches infinitely many places.** In lamp groups, if every letter switches lamps at no more than `C` places, `N` disjoint copies cost at least `N/C`. For half-lines it does help: `N` copies are the difference of two half-lines, and the price is that of moving one onto the other.
 3. **Disjoint copies are not an obstruction to finite models**, if letters are counted in the whole group. In amenable groups, with a finite simple local group, their price can be `N^alpha` for every `alpha` in `(0,1/2]`, or `log N`, or grow more slowly than any given unbounded function. A square root law for hyperlinear groups must ask for more. `cheap-symmetric-copies-kill-matrix-models` asks where the copies lie, which group the moves and the letters come from, that this group is finitely generated, and for a mirror. To ask only that the copies lie in the room is not enough, by the row with constant price. Which of the conditions can be dropped is open here.
-4. **Conserved quantities give lower bounds**: a finite measure, the number of cones, the displacement along orbits.
+4. **With letters counted in the copied group, the classical groups with fast distortion cannot copy at all.** The examples in the table that can copy themselves do it because a part of them looks like the whole.
+5. **Conserved quantities give lower bounds**: a finite measure, the number of cones, the displacement along orbits.
 
 ## Questions
 
 * Which prices between `sqrt(N)` and `N` occur for disjoint copies in amenable groups?
-* Is there an amenable group with a room whose local group is finitely generated and not abelian, and which has copies inside the room for `o(N)` letters of the local group? For `o(sqrt N)`?
+* Is there an amenable group with a room whose local group is finitely generated and not abelian, and which has copies inside the room for `o(N)` letters of the local group? For `o(sqrt N)`? A sofic group with `O(log N)` exists, see S.
+* Full groups of `Z^d`-actions with a renormalization: is the intrinsic price about `N^(1/d)`? For `d >= 3` this would be below `sqrt(N)`.
 * Which conserved quantities forbid cheap copies inside a room together with a mirror? Is there one for every hyperlinear group?
