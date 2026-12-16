@@ -1,0 +1,106 @@
+% Companion to lamps.tex. Page 1 proves that there is no exact imitation (taking Lemma 2 of lamps.tex for granted). Page 2 is a story.
+\documentclass[10pt]{article}
+\usepackage[margin=.72in,top=.47in,bottom=.38in]{geometry}
+\usepackage{amsmath,amssymb,tikz}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\hd}[1]{\par\vspace{1pt}\noindent\textbf{#1}\ }
+\newcommand{\In}{\mathrm{Inside}}\newcommand{\Out}{\mathrm{Outside}}
+\newcommand{\pic}{\par\vspace{1pt}\begingroup\centering}\newcommand{\epic}{\par\endgroup\vspace{1pt}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{2.5pt}\setlength{\emergencystretch}{2em}\pagestyle{empty}
+\definecolor{on}{gray}{.75}
+\newcommand{\bare}[1]{\draw (0,#1) rectangle (4,#1+.6); \draw (4.5,#1) rectangle (10.5,#1+.6); \foreach \k in {5.7,6.9,8.1} \draw (\k,#1)--(\k,#1+.6);}
+\begin{document}
+\begin{center}
+{\Large\textbf{Why no matrices can imitate this group}}\\[2pt]
+{\small The story behind \texttt{lamps.pdf}. That text is a \emph{proposed} proof: an AI agent of this project has checked it, no human expert has.}
+\end{center}
+
+\hd{Moves and tables.} A \emph{group} is a collection of moves. Each can be undone, and two of them done one after the other are again one of them. We write $gk$ for ``first $k$, then $g$'' (read from right to left). A \emph{matrix} is a square table of numbers. It is a move too: with 2 rows it moves the arrows in a plane, with 3 rows those in space, and so on. The product of two tables does both moves, one after the other. To \emph{imitate} a group is to give every move $g$ a table $\hat g$ that can also be undone, all with the same number of rows, so that the table of $gk$ is $\hat g$ times $\hat k$, and different moves get different tables. The rotations of a cube, for example, are imitated by tables with 3 rows. Our group cannot be imitated.
+
+\hd{The lamps.} There are infinitely many lamps, in two halves. Each half is divided into rooms $0,1,2,\dots$ without end. Every room is a small copy of a whole half, so it is again divided into small rooms $0,1,2,\dots$, and so on for ever. A \emph{state} tells which lamps are lit (only finitely many) and has a sign, $+$ or $-$. Our moves are made from these:
+
+\textbullet\ \emph{rearranging}: lamps are carried to other places, and lit ones stay lit;\qquad \textbullet\ the move $c$: it always flips the sign;\\
+\textbullet\ the \emph{sign check} of a region: if the number of lit lamps there is odd, the sign flips; otherwise nothing happens;\\
+\textbullet\ the \emph{switch} $x$: it turns one particular lamp in room 0 of the right half on or off.
+
+\hd{The switch and the check disagree.} Let $w$ be the sign check of room 0 of the right half. Do both, in either order:
+\pic
+\begin{tikzpicture}[x=1cm,y=.55cm,font=\small]
+\foreach \y/\a/\b in {0/x/w,-1/w/x} {
+ \draw (0,\y) circle [radius=3.5pt]; \node at (.45,\y) {$+$}; \draw[->] (.8,\y)--(2,\y) node[midway,above=-1pt] {$\a$};
+ \draw[->] (3.4,\y)--(4.6,\y) node[midway,above=-1pt] {$\b$};}
+\fill (2.4,0) circle [radius=3.5pt]; \node at (2.85,0) {$+$}; \fill (5,0) circle [radius=3.5pt]; \node at (5.45,0) {$\mathbf-$}; \node[right] at (6,0) {the check counts one lit lamp: the sign flips};
+\draw (2.4,-1) circle [radius=3.5pt]; \node at (2.85,-1) {$+$}; \fill (5,-1) circle [radius=3.5pt]; \node at (5.45,-1) {$\mathbf+$}; \node[right] at (6,-1) {the check counts none: the sign stays};
+\end{tikzpicture}\epic
+From every state the two orders give the same lamps and opposite signs, as the check counts one lamp more or less. So $wx=c\,xw$. \emph{An imitation must keep this, and keep $c$ different from ``do nothing''. That will fail.}
+
+\hd{Programs.} Choose a certain finite list of \emph{basic programs}: rearrangings and sign checks in the left half. A \emph{program} is anything made of basic ones, done one after another. The list can be chosen so that the sign check of the whole left half is a program, and so that every program, done in only one room of the left half or in \emph{all} its rooms at once, is a program too.
+
+Programs can be carried to other places. One move of our group swaps the halves. And for each $j$ a move $p_j$ squeezes the whole right half into its room $j$ and spreads the left half over all the rest. Our group is everything made by doing and undoing $x$, the basic programs, the swap and the $p_j$. Here is $p_2$; equal letters show where each piece goes:
+\pic
+\begin{tikzpicture}[x=1cm,y=.44cm,font=\small]
+\draw (0,2) rectangle (6,2.8); \foreach \k in {.8,1.6,2.4,3.6} \draw (\k,2)--(\k,2.8); \draw (6.5,2) rectangle (13,2.8);
+\node at (.4,2.4) {$P$}; \node at (1.2,2.4) {$Q$}; \node at (2,2.4) {$R$}; \node at (3,2.4) {$S\dots$}; \node at (4.8,2.4) {$T$}; \node at (9.75,2.4) {$U$};
+\node at (1.7,3.35) {small rooms of room 0}; \node at (4.95,3.35) {rooms $1,2,\dots$}; \node at (9.75,3.35) {right half};
+\draw (0,0) rectangle (6,.8); \draw (3.6,0)--(3.6,.8); \draw (6.5,0) rectangle (13,.8); \foreach \k in {7.9,9.3,10.7} \draw (\k,0)--(\k,.8);
+\node at (1.8,.4) {$R$}; \node at (4.8,.4) {$T$}; \node at (7.2,.4) {$P$}; \node at (8.6,.4) {$Q$}; \node at (10,.4) {$U$}; \node at (11.85,.4) {$S$};
+\node at (1.8,-.45) {room 0}; \node at (4.95,-.45) {rooms $1,2,\dots$}; \node at (7.2,-.45) {room 0}; \node at (8.6,-.45) {room 1}; \node at (10,-.45) {room 2}; \node at (11.85,-.45) {rooms $3,4,\dots$};
+\node[right] at (13.1,1.4) {$\downarrow p_2$};
+\end{tikzpicture}\epic
+So we can run all programs inside room $j$ of the right half, and also on ``all except that room'', as if this were the left half. Call these two collections of moves $\In(j)$ and $\Out(j)$. Then:
+
+\textbf{1.} $\In(0)$ is part of $\Out(2)$. For seen through $p_2$, room 0 is only a small room of the left half (the piece $P$), and a program done in one small room is again a program. Likewise, $\In(1)$ is part of $\Out(2)$ and of $\Out(0)$.\\
+\textbf{2.} $w$ belongs to $\In(0)$: it is the sign check of a whole half, carried into room 0.\\
+\textbf{3.} The moves $b$ in $\Out(0)$ neither move nor count the lamp of $x$. So for them the order does not matter: $bx=xb$.
+\pic
+\begin{tikzpicture}[x=1.02cm,y=.46cm,font=\small]
+\fill[on] (4.5,0) rectangle (5.7,.6);
+\fill[on] (0,-1) rectangle (4,-.4); \fill[on] (4.5,-1) rectangle (6.9,-.4); \fill[on] (8.1,-1) rectangle (10.5,-.4);
+\fill[on] (5.7,-2) rectangle (6.9,-1.4);
+\fill[on] (0,-3) rectangle (4,-2.4); \fill[on] (5.7,-3) rectangle (10.5,-2.4);
+\foreach \y in {0,-1,-2,-3} {\bare{\y}}
+\node at (2,1) {left half}; \node at (5.1,1) {room 0}; \node at (6.3,1) {room 1}; \node at (7.5,1) {room 2}; \node at (9.35,1) {rooms $3,4,\dots$};
+\node[left] at (-.1,.3) {$\In(0)$}; \node[left] at (-.1,-.7) {$\Out(2)$}; \node[left] at (-.1,-1.7) {$\In(1)$}; \node[left] at (-.1,-2.7) {$\Out(0)$};
+\node[right] at (10.7,-.2) {is part of the next}; \node[right] at (10.7,-1.2) {contains the next}; \node[right] at (10.7,-2.2) {is part of the next};
+\end{tikzpicture}\epic
+
+\hd{No exact imitation.} Suppose there is one. The \emph{reach} of a collection of moves is all that can be built from their tables by stretching and adding. Like a line, a plane or a space it has a \emph{dimension}: the number of tables you need to build all of it. This is finite, as a table with $d$ rows has only $d^2$ numbers. Our four collections are the same programs, carried to four places by moves that can be undone. So their reaches have the same dimension. A plane that lies inside a plane is that whole plane; in the same way, a reach that is part of another one of the same dimension is equal to it. Going down the picture, all four are equal, also the first and the last. So by 2 the table $\hat w$ is built from tables of $\Out(0)$. By 3, each of those can change places with $\hat x$, and so can everything built from them: $\hat w\hat x=\hat x\hat w$. But $wx=c\,xw$ (so $c$ is in our group). So $\hat c$ is the table of ``do nothing'', and the imitation has lost $c$. \hfill$\square$
+
+The group itself is fine: an infinite collection can be a part and a perfect copy of another and not equal to it, like the even numbers among all whole numbers. \emph{Finite tables have no room for this.} (This page leaves out one thing: how the basic programs are found. See Lemma 2 of \texttt{lamps.pdf}.)
+
+\newpage
+\hd{Now allow small errors.} Perhaps tables that keep all lengths can \emph{almost} imitate the group: the table of $gk$ is only close to $\hat g$ times $\hat k$, while $\hat c$ stays clearly different from ``do nothing''. You name finitely many moves and a size of error, and tables that good must exist. (The full text has three versions of this. The story fits all three.) Then the argument above breaks: a program made of 1000 basic ones may be wrong by 1000 small errors, and dimensions say nothing about \emph{almost}. Two ideas help. From here on this is only a story.
+
+\hd{Idea 1: infinitely many rooms for one fixed price.} A program $s$ \emph{disturbs} a table $Z$ if $\hat s$ times $Z$ differs from $Z$ times $\hat s$. The switch $\hat x$, for example, is hardly disturbed, since programs run in the other half. Let every basic program disturb $Z$ by at most a small amount $e$. Now do a basic program in all rooms of the left half at once. This is a \emph{single} program, made of a fixed number $K$ of basic ones, so it disturbs $Z$ by at most about $Ke$.
+
+But infinitely many rooms share this. Think of a table, a long row of numbers, as an arrow with a length. One can split $Z$ into perpendicular parts: the part that only room 0 disturbs, the part that only room 1 disturbs, and so on, and a rest. Let $e_0,e_1,\dots$ be the disturbances of these parts. As for the sides of a right triangle, the squares add up:
+\pic
+\begin{tikzpicture}[x=1cm,y=.44cm,font=\small]
+\foreach \k in {0,...,3} {\draw[fill=on] (1.3*\k,0) rectangle (1.3*\k+1.3,.8); \node at (1.3*\k+.65,.4) {room \k}; \node at (1.3*\k+.65,-.5) {$e_{\k}$};}
+\draw[fill=on] (5.2,0) rectangle (6.2,.8); \node at (5.7,.4) {$\cdots$};
+\draw[thick] (0,-1)--(0,-1.25)--(6.2,-1.25)--(6.2,-1); \node at (3.1,-1.8) {all rooms at once: at most about $Ke$};
+\draw[thick] (7.2,-1.2)--(9,-1.2)--(9,.7)--cycle; \draw (8.8,-1.2)--(8.8,-.8)--(9,-.8); \node at (8.1,-1.75) {$e_0$}; \node at (9.3,-.25) {$e_1$};
+\node[right] at (10,-.3) {$e_0^2+e_1^2+\dots+e_{N-1}^2$ is at most about $(Ke)^2$};
+\end{tikzpicture}\epic
+This holds for any number $N$ of rooms, with the same $K$. So on average a room gets at most about $Ke/\sqrt N$: with 100 rooms, a tenth of $Ke$. Now, room by room, remove what other rooms disturb, swap this room to the front, and average. For small $e$ this changes $Z$ only a little, and with $N$ large \emph{the new $Z$ hardly feels a basic program done in room $0$ only}.
+
+\hd{Idea 2: a fair game in which you can avoid losing.} You and an opponent each choose a list of tables that the basic programs hardly disturb. Call such a list \emph{calm}. The opponent's list is then carried to the other half. Your \emph{score} is found like this. For each table $v$ in your list somebody needs a rule that turns every table $u$ of the opponent into the product $uv$. ``Multiply by $v$'' is a perfect rule, but rules cost something: the larger the rule, the higher the cost. So the best rule is a compromise, smaller than the perfect one and partly wrong. Its errors plus its cost, suitably measured, are your score, a number between 0 and 1. You want it low, the opponent wants it high. If the two lists are exchanged, the score $s$ becomes $1-s$. So the game is fair, and $\frac12$ is a tie.
+
+In rock--paper--scissors every single choice can be beaten. But if you \emph{mix}, and play each with chance $\frac13$, nobody can beat you on average. Our lists can be mixed too: put them together into one longer list, each shrunk a little. And because the tables have finite size, there is a \emph{safe list} $L$: whatever calm list the opponent plays against it, your score is at most $\frac12$. (Finite size matters: in the game ``who names the larger number?'' no choice is safe.)
+
+\hd{The end of the story.} By the full text we may take $\hat c$ to be ``multiply by $-1$''. So $\hat w\hat x$ is almost $-\hat x\hat w$: when $\hat w$ passes $\hat x$, the sign changes. Take a large $n$ and a safe list $L$, and let $p_1,\dots,p_n$ carry copies of $L$ into the rooms $1,\dots,n$. All copies together are your list. The opponent, who now carries nothing, answers with a \emph{sly list}: all tables $v$ from the copies, all products $v\hat xv'$ with a hidden switch, and all products $vv'v''$ (here $v,v',v''$ are any tables from the copies).
+\pic
+\begin{tikzpicture}[x=1cm,y=.44cm,font=\small]
+\draw (0,0) rectangle (3,.8); \node at (1.5,.4) {left half}; \draw (3.5,0) rectangle (12.3,.8);
+\foreach \k in {4.7,5.9,7.1,8.3,9.6,10.8} \draw (\k,0)--(\k,.8);
+\node at (4.1,.4) {$x$, $w$}; \node at (5.3,.4) {$L$}; \node at (6.5,.4) {$L$}; \node at (7.7,.4) {$L$}; \node at (8.95,.4) {$\cdots$}; \node at (10.2,.4) {$L$}; \node at (11.55,.4) {empty};
+\node at (4.1,-.45) {room 0}; \node at (5.3,-.45) {room 1}; \node at (6.5,-.45) {room 2}; \node at (7.7,-.45) {room 3}; \node at (10.2,-.45) {room $n$};
+\end{tikzpicture}\epic
+\textbf{The sly list does not win.} Look at the copy of $L$ in room 2. Seen through $p_2$, all except room 2 is the left half, and room 2 is the right half. So against this copy a list is allowed if the programs in $\In(2)$ hardly disturb it. Only a small part of the sly list uses room 2, since there are $n$ rooms; leave that part out. The rest is made of $\hat x$ and of the copies in other rooms, say in room 3. That copy hardly feels the basic programs carried to $\Out(3)$. As in 1, $\In(2)$ is part of $\Out(3)$, and seen through $p_3$ it runs in a small room of room 0 only. So, after the small change from Idea 1, the copy feels it even less. In a product of two or three tables the disturbances just add up. So the rest is allowed, and it cannot beat $L$. This is true for every room, so in all the score is at most a tiny bit above $\frac12$.
+
+\textbf{So the hidden switch goes unnoticed.} Imagine that for each table of the sly list you are \emph{told} what stands in front of its last factor: nothing, or $v\hat x$, or $vv'$. Then you can take it off, use the best rule for your copies against themselves, and put it back on. That gives exactly $\frac12$. The real rule is not told, and does almost as well. So it must do almost the same.
+
+\textbf{But $w$ does notice it.} By 2 and 1, $w$ is in $\In(0)$, which is part of $\Out(1),\Out(2),\dots$, so the copies in the rooms $1,\dots,n$ hardly feel $w$. Now look at what the best rule makes of a table with the hidden front $v\hat x$. By the last paragraph this is almost $v\hat x$ times what it makes of the table without the front. That contains $\hat x$ once, so it changes its sign when $\hat w$ passes. But the rule is also almost the rule for your copies against themselves. That one builds its results from products of the copies only, and those hardly change when $\hat w$ passes. So the results are almost equal to \emph{minus themselves}. A number that equals minus itself is $0$, and in the same way the best rule, suitably measured, is almost nothing. But so small a rule cannot cope with all the products $vv'v''$: its score would be clearly above $\frac12$ (one more calculation), and we saw that it is not. So, if the full text is right, such tables do not exist.
+
+\hd{What is left out here.} The exact meaning of ``close'', ``calm'' and the score, how lists are prepared, how small each error must be, and all calculations. They are in \texttt{lamps.pdf}. If that text has a mistake, this page may fall with it.
+\end{document}

@@ -6,6 +6,7 @@ A proposed proof that some group with two generators is not sofic, not hyperline
 
 | File | What it is |
 |---|---|
+| [story.pdf](story.pdf), [story.tex](story.tex) | **Start here.** Two pages with pictures, for a reader of 16. Page 1 proves that finite matrices cannot imitate the group *exactly*, taking only Lemma 2 of the paper for granted. Page 2 tells how small errors are dealt with, without the calculations. An AI agent compared every sentence with the paper, and its corrections are in. An AI agent playing a 16-year-old read an earlier draft and got lost near the end; that part was rewritten, and the new wording has not been tried on a reader |
 | [lamps.pdf](lamps.pdf), [lamps.tex](lamps.tex) | The paper: about 4.5 pages of proof, just under 6 with details and remarks |
 | [referee-report.md](referee-report.md) | Excerpt of the referee agent's report, word for word: the verdict, what it derived again, and what was **not** checked |
 | [check.py](check.py) | The referee agent's script: the rules of the group on random positions, and the score identities on small matrices |
