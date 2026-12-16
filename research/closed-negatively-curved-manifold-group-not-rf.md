@@ -37,3 +37,13 @@ or prove that there is none. The claim is stated in the direction that the resul
   residually finite and acts convex cocompactly on a complete simply connected manifold of negative curvature.
 - *Warning.* For curvature `<= 0` smoothing can be impossible for topological reasons: M. Davis, T. Januszkiewicz and J.-F. Lafont,
   *4-dimensional locally CAT(0)-manifolds with no Riemannian smoothings*, arXiv:1002.4235.
+
+2026-12-16, **the generic Sandhu--Thom group is excluded.** This is a theorem, given their preprint: `sandhu-thom-groups-not-nonpositive-riemannian`.
+
+- *What was tried.* The second revival above: let a nonsofic hyperbolic group act freely on a complete simply connected manifold of negative curvature.
+- *Exact step where it breaks.* For almost every choice of the bijections in the construction of Sandhu and Thom, the links of the complex of the nonsofic free factor have first eigenvalue
+  above `1/2`. Then every isometric action of that factor on a Hadamard manifold, of any dimension, has a fixed point. So no group that contains it is the group of a complete
+  Riemannian manifold of nonpositive curvature, and no smoothing of a 4-manifold built from such a complex can work.
+- *Consequence for the method.* A locally CAT(-1) metric on a closed smooth 4-manifold, even with the 3-sphere at infinity, does not give a Riemannian one: `smooth-cat-minus-one-4-manifold-not-riemannian`.
+- *What would revive it.* A nonsofic or non-residually-finite hyperbolic group with a proper isometric action on some Hadamard manifold. In the construction of Sandhu and Thom this needs a special choice of the
+  bijections, for which some vertex link has first eigenvalue at most `1/2`.

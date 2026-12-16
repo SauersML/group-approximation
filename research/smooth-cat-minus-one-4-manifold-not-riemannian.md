@@ -1,0 +1,39 @@
+---
+rg: 2
+id: smooth-cat-minus-one-4-manifold-not-riemannian
+kind: claim
+title: "Some smooth closed 4-manifold has a locally CAT(-1) metric and the 3-sphere as boundary at infinity, but no Riemannian metric of nonpositive curvature (a question of Davis, Januszkiewicz and Lafont)"
+distinct_from:
+  two-complex-cat-minus-one-closed-4-manifold-retract: that is the construction of the 4-manifold; this shows that some of these manifolds have no Riemannian metric of nonpositive curvature
+  closed-negatively-curved-manifold-group-not-rf: that asks for a Riemannian metric together with a group that is not residually finite; this shows that a locally CAT(-1) metric cannot always be replaced by a Riemannian one
+---
+
+There is a closed smooth 4-manifold `P` with the following properties.
+
+1. `P` has a piecewise hyperbolic metric of curvature `<= -1`, so it is locally CAT(-1), and `pi_1(P)` is word-hyperbolic.
+2. The universal cover of `P` is homeomorphic to `R^4`, and its boundary at infinity is homeomorphic to `S^3`.
+3. `P` has no Riemannian metric of nonpositive sectional curvature. More strongly, `pi_1(P)` is not a subgroup of the fundamental group of any
+   complete Riemannian manifold of nonpositive sectional curvature, of any dimension. So no manifold homotopy equivalent to `P` has a
+   complete metric of this kind either.
+
+Route: `smooth-cat-minus-one-4-manifold-not-riemannian-proof`.
+
+**The question.** M. Davis, T. Januszkiewicz and J.-F. Lafont, *4-dimensional locally CAT(0)-manifolds with no Riemannian smoothings*, Duke Math. J. 161 (2012),
+1--28, arXiv:1002.4235, end with: "Can one construct examples of smooth, locally CAT(-1)-manifolds `M^n` with the property that `d^infty M~` is homeomorphic to
+`S^(n-1)`, but which do not support any Riemannian metric of nonpositive sectional curvature?" B. Sathaye repeats it in arXiv:1707.03433. Their own obstruction
+needs flats, which a CAT(-1) space does not have. This claim answers the question with yes, in dimension 4. No Sandhu--Thom complex is used.
+
+**Dimensions.** In dimension at most 3 there is no such closed manifold: by geometrization a closed aspherical 3-manifold with hyperbolic group is hyperbolic.
+For `n >= 5` closed locally CAT(-1) manifolds that are not homotopy equivalent to a closed Riemannian manifold of negative curvature were known, from the hyperbolization of
+Davis and Januszkiewicz (1991) and its strict form by Charney and Davis (1995); see Section 2 of the paper of 2012. In some of them the boundary at infinity is not a sphere. For `n = 4k >= 8` there are
+some with a sphere at infinity, but they are not homotopy equivalent to any smooth manifold (A. Bartels, W. Lueck and S. Weinberger, *On hyperbolic groups with spheres as boundary*, arXiv:0911.3725, Example 5.2).
+We do not know *smooth* closed examples with a sphere at infinity for `n >= 5`.
+
+**Credit.** That a group with a fixed point on every Hadamard manifold, embedded in the group of a closed aspherical manifold by Davis' reflection group trick, gives a
+closed aspherical manifold without a complete metric of nonpositive curvature is in I. Belegradek, *Topology of open nonpositively curved manifolds*,
+arXiv:1306.1256, Section "Homotopy obstructions (after Gromov and Izeki--Nayatani)". With one of Gromov's hyperbolic groups and the hyperbolic reflection group trick of Avramidi, Okun and Schreve
+(`hyperbolic-reflection-group-trick`) the closed manifold can even have a hyperbolic group. What is added here is the locally CAT(-1) metric on the closed manifold, from
+`two-complex-cat-minus-one-closed-4-manifold-retract`, and an explicit locally CAT(-1) complex to start from. A closed 4-manifold with hyperbolic group that is not
+homotopy equivalent to any PL manifold, so to no smooth one, was known (J.-F. Lafont and L. Ruffoni, arXiv:2206.03620, Corollary 1.6, after Davis and Januszkiewicz); the question asks for smooth manifolds.
+
+**Searched** on 2026-12-16: this graph, the web, arXiv and Zenodo by web search, and texts that mention the paper of 2012. We found no earlier answer.
