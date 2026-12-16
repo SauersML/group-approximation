@@ -18,3 +18,7 @@ distinct_from:
 **What does not follow.** Nothing is said about `g = 2, 3, 4` or about approximation by unitary matrices. Infinite central kernels are treated in `central-extensions-sofic-iff-virtually-split`; other infinite kernels are not.
 
 This is not a priority claim. Thom's preprint announces, without proof, stability for arithmetic subgroups of relative rank at least three.
+
+## Attempts
+
+**Smaller g.** The method stops at `g = 4` at property (T) of two families of groups. The pointwise stabilizer `P_U` of an isotropic summand of rank 3 has the block `Sp(2(g-3),Z)`, which is `SL(2,Z)` for `g = 4`. The transport step uses a coordinate summand `E` of rank 5 and the subgroup of `SL(E)` that fixes a basis vector and a dual vector; for `g = 4` the largest `E` has rank 4, and the middle block is again `SL(2,Z)`. Neither group has (T), so facts (c) and (d) of `thom-uniform-lifts-along-kazhdan-subgroups` do not apply. The algebraic lemma `deep-trivial-symplectic-root-words-commute` holds for `g >= 3`. What would revive it: the same as for `SL(5,Z)`, see `finite-by-sl6-number-ring-lattice-sofic-iff-rf`.

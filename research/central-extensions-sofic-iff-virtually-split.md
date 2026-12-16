@@ -20,10 +20,18 @@ distinct_from:
 4. Let `d >= 4`, let `Upsilon` have finite index in `SL(d,Z)`, and let `W` be a central extension of `Upsilon` by a torsion-free countable abelian group. Then the extension splits virtually, so `W` is sofic. This item does not use Thom's preprint.
 
 **Trust.**
-- All items use the theorem of Li and Sun on the cohomology of congruence groups in low degrees (Sci. China Math. 62 (2019), 2287--2308, Theorem 1.8), together with the congruence subgroup theorem. Item 4 uses nothing else that is not standard.
+- All items use the theorem of Li and Sun on the cohomology of congruence groups in low degrees (Sci. China Math. 62 (2019), 2287--2308, Theorem 1.8 in the numbering of https://arxiv.org/abs/1901.00719), together with the congruence subgroup theorem. Item 4 uses nothing else that is not standard.
 - For `SL(d,Z)`, items 1 and 2 depend on `finite-by-sl6z-lattice-sofic-iff-rf`, and so on Section 2 of Thom, https://arxiv.org/abs/2612.24298 (15 December 2026, not refereed).
 - For `Sp(2g,Z)`, the case `v = 0` depends in the same way on `finite-by-sp10z-lattice-sofic-iff-rf`. The case `v != 0`, which is item 3, depends on Corollary C of the same preprint, that Deligne's group `E_g` is not sofic, and on `sofic-quotients-by-finite-normal-subgroups-are-sofic`.
 
 **What is Thom's and what is only announced.** Corollary C of the preprint and the remark after it treat `E_g` and its quotients `E_g/mZ`, over the full group `Sp(2g,Z)`. For `W = E_g`, item 2 and its proof are also there (end of Section 5.2). General central kernels and finite-index subgroups are not treated there. The section "Work in preparation" of the preprint announces, without proof, stability for arithmetic subgroups of relative rank at least three over number fields, with `d >= 4` for `SL` and `g >= 3` for `Sp`. It also announces separate work of Alon Dogon, *Non hyperlinear central extensions and flexible stability for symplectic groups*, on flexible Hilbert--Schmidt stability of `Sp(16,Z)` and on non-hyperlinearity of `E_8`. One web search on 2026-12-15 did not find that paper. The announcements do not mention general central kernels, but the work may contain them. This is not a priority claim.
 
 **What does not follow.** Nothing is said about `d = 3`, about `d = 4, 5` with torsion in `A`, about `g <= 4`, about infinite kernels that are not central, or about hyperlinearity. For other lattices or other Kazhdan groups, virtual splitting is sufficient for soficity if the base is residually finite, but it is not shown to be necessary.
+
+## Attempts
+
+**Direct proof for infinite kernels.** The first plan was to run the proof for finite kernels with an infinite central kernel `A`. It breaks at the choice of `q`: a commutator of a lifted root element with an element that commutes with it modulo `A` lies in `A`, and a power of the root element removes it only if `A` has finite exponent. For Deligne's group Thom avoids this with the unique lifts of one-parameter subgroups to the covering group (Section 5.2 of the preprint). The proof here needs no such lifts, because the second rational cohomology leaves only Deligne's class.
+
+**Kernels that are not central.** For a finitely generated virtually abelian normal subgroup on which `Upsilon` acts through an infinite group, the theorem of Li and Sun, which allows finite-dimensional coefficients, should give the same reduction to finite kernels. This was only sketched and is not claimed.
+
+**Smaller rank.** See the attempts recorded in `finite-by-sl6-number-ring-lattice-sofic-iff-rf` and `finite-by-sp10z-lattice-sofic-iff-rf`.

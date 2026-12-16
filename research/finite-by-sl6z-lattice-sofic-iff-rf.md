@@ -19,3 +19,7 @@ distinct_from:
 **What does not follow.** Nothing is said about `d = 3, 4, 5` or about approximation by unitary matrices. Infinite central kernels are treated in `central-extensions-sofic-iff-virtually-split`; other infinite kernels are not. The same over the ring of integers of any number field: `finite-by-sl6-number-ring-lattice-sofic-iff-rf`. The analogous statement for `Sp(2g,Z)`, `g >= 5`, is `finite-by-sp10z-lattice-sofic-iff-rf`.
 
 **Literature.** Two web searches on 2026-12-15 found no statement of this. The closest results are listed in `hill-extensions-over-sl6z-are-nonsofic`. This is not a priority claim.
+
+## Attempts
+
+Why the method stops at `d = 5`, and what would revive it, is recorded in `finite-by-sl6-number-ring-lattice-sofic-iff-rf`, which contains this claim as the case of the field of rational numbers.
