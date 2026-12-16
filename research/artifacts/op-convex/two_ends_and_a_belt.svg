@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="530" viewBox="0 0 1060 530" font-family="Helvetica, Arial, sans-serif">
+<title>cube, octahedron and a solid with 31 faces, sorted into two ends and a belt</title>
+<rect width="1060" height="530" fill="#ffffff"/>
+<text x="530.0" y="42.0" font-size="26" fill="#222222" font-weight="bold" text-anchor="middle">Two ends and a belt</text>
+<polygon points="161.2,256.0 262.9,274.5 208.8,309.3 107.1,290.8" fill="#7fb77e" fill-opacity="0.22"/>
+<polygon points="167.9,129.9 269.7,148.4 269.7,256.6 167.9,238.1" fill="#f3a72e" fill-opacity="0.22"/>
+<polygon points="94.4,166.7 148.5,131.9 148.5,240.2 94.4,275.0" fill="#f3a72e" fill-opacity="0.22"/>
+<line x1="155.2" y1="234.5" x2="155.2" y2="128.9" stroke="#f3a72e" stroke-width="4.0" stroke-opacity="0.45" stroke-linecap="round"/>
+<line x1="169.2" y1="251.9" x2="268.4" y2="269.9" stroke="#7fb77e" stroke-width="4.0" stroke-opacity="0.45" stroke-linecap="round"/>
+<circle cx="155.2" cy="249.4" r="5.5" fill="#7fb77e" fill-opacity="0.50"/>
+<line x1="95.1" y1="288.1" x2="147.8" y2="254.1" stroke="#7fb77e" stroke-width="4.0" stroke-opacity="0.45" stroke-linecap="round"/>
+<polygon points="161.2,120.7 262.9,139.2 208.8,174.0 107.1,155.5" fill="#5b9bd5" fill-opacity="0.80"/>
+<polygon points="221.5,189.8 275.6,155.0 275.6,263.3 221.5,298.1" fill="#f3a72e" fill-opacity="0.80"/>
+<polygon points="100.3,173.4 202.1,191.9 202.1,300.1 100.3,281.6" fill="#f3a72e" fill-opacity="0.80"/>
+<line x1="222.2" y1="311.2" x2="274.9" y2="277.3" stroke="#7fb77e" stroke-width="6.0" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="169.2" y1="116.6" x2="268.4" y2="134.6" stroke="#5b9bd5" stroke-width="6.0" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="214.8" y1="301.1" x2="214.8" y2="195.5" stroke="#f3a72e" stroke-width="6.0" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="282.4" y1="257.6" x2="282.4" y2="152.0" stroke="#f3a72e" stroke-width="6.0" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="87.6" y1="278.0" x2="87.6" y2="172.4" stroke="#f3a72e" stroke-width="6.0" stroke-opacity="1.00" stroke-linecap="round"/>
+<circle cx="87.6" cy="157.5" r="7.5" fill="#5b9bd5" fill-opacity="1.00"/>
+<line x1="101.6" y1="160.1" x2="200.8" y2="178.1" stroke="#5b9bd5" stroke-width="6.0" stroke-opacity="1.00" stroke-linecap="round"/>
+<circle cx="214.8" cy="180.6" r="7.5" fill="#5b9bd5" fill-opacity="1.00"/>
+<circle cx="214.8" cy="316.0" r="7.5" fill="#7fb77e" fill-opacity="1.00"/>
+<line x1="222.2" y1="175.9" x2="274.9" y2="141.9" stroke="#5b9bd5" stroke-width="6.0" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="101.6" y1="295.4" x2="200.8" y2="313.4" stroke="#7fb77e" stroke-width="6.0" stroke-opacity="1.00" stroke-linecap="round"/>
+<circle cx="282.4" cy="137.2" r="7.5" fill="#5b9bd5" fill-opacity="1.00"/>
+<circle cx="155.2" cy="114.0" r="7.5" fill="#5b9bd5" fill-opacity="1.00"/>
+<circle cx="282.4" cy="272.5" r="7.5" fill="#7fb77e" fill-opacity="1.00"/>
+<line x1="95.1" y1="152.7" x2="147.8" y2="118.8" stroke="#5b9bd5" stroke-width="6.0" stroke-opacity="1.00" stroke-linecap="round"/>
+<circle cx="87.6" cy="292.8" r="7.5" fill="#7fb77e" fill-opacity="1.00"/>
+<text x="185.0" y="372.0" font-size="20" fill="#222222" font-weight="bold" text-anchor="middle">cube</text>
+<text x="185.0" y="396.0" font-size="16" fill="#222222" font-weight="normal" text-anchor="middle">highest face: a square</text>
+<text x="185.0" y="422.0" font-size="18" fill="#222222" font-weight="normal" text-anchor="middle">9 + 9 + 9 = 27 faces</text>
+<polygon points="526.6,111.9 572.5,174.1 440.5,187.9" fill="#5b9bd5" fill-opacity="0.22"/>
+<polygon points="586.8,192.0 627.2,237.2 541.0,313.2" fill="#7fb77e" fill-opacity="0.22"/>
+<polygon points="440.5,203.2 572.5,189.4 526.6,310.6" fill="#7fb77e" fill-opacity="0.22"/>
+<polygon points="541.0,114.5 627.2,221.9 586.8,176.7" fill="#5b9bd5" fill-opacity="0.22"/>
+<circle cx="587.3" cy="178.2" r="5.5" fill="#f3a72e" fill-opacity="0.50"/>
+<line x1="440.4" y1="193.5" x2="569.1" y2="180.1" stroke="#f3a72e" stroke-width="4.0" stroke-opacity="0.45" stroke-linecap="round"/>
+<line x1="632.2" y1="228.4" x2="592.8" y2="184.4" stroke="#f3a72e" stroke-width="4.0" stroke-opacity="0.45" stroke-linecap="round"/>
+<line x1="581.0" y1="194.8" x2="536.3" y2="313.0" stroke="#7fb77e" stroke-width="4.0" stroke-opacity="0.45" stroke-linecap="round"/>
+<line x1="581.0" y1="169.6" x2="536.3" y2="108.9" stroke="#5b9bd5" stroke-width="4.0" stroke-opacity="0.45" stroke-linecap="round"/>
+<polygon points="533.4,119.4 619.5,226.8 487.5,240.6" fill="#5b9bd5" fill-opacity="0.80"/>
+<polygon points="432.8,208.1 473.2,253.3 519.0,315.5" fill="#7fb77e" fill-opacity="0.80"/>
+<polygon points="487.5,255.9 619.5,242.1 533.4,318.1" fill="#7fb77e" fill-opacity="0.80"/>
+<polygon points="519.0,116.8 473.2,238.0 432.8,192.8" fill="#5b9bd5" fill-opacity="0.80"/>
+<line x1="434.1" y1="185.0" x2="518.2" y2="110.8" stroke="#5b9bd5" stroke-width="6.0" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="625.9" y1="245.0" x2="541.8" y2="319.2" stroke="#7fb77e" stroke-width="6.0" stroke-opacity="1.00" stroke-linecap="round"/>
+<circle cx="422.3" cy="195.4" r="7.5" fill="#f3a72e" fill-opacity="1.00"/>
+<line x1="434.1" y1="210.2" x2="518.2" y2="314.9" stroke="#7fb77e" stroke-width="6.0" stroke-opacity="1.00" stroke-linecap="round"/>
+<circle cx="530.0" cy="329.6" r="7.5" fill="#7fb77e" fill-opacity="1.00"/>
+<circle cx="530.0" cy="100.4" r="7.5" fill="#5b9bd5" fill-opacity="1.00"/>
+<line x1="479.0" y1="235.2" x2="523.7" y2="117.0" stroke="#5b9bd5" stroke-width="6.0" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="619.6" y1="236.5" x2="490.9" y2="249.9" stroke="#f3a72e" stroke-width="6.0" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="625.9" y1="219.8" x2="541.8" y2="115.1" stroke="#5b9bd5" stroke-width="6.0" stroke-opacity="1.00" stroke-linecap="round"/>
+<circle cx="472.7" cy="251.8" r="7.5" fill="#f3a72e" fill-opacity="1.00"/>
+<line x1="479.0" y1="260.4" x2="523.7" y2="321.1" stroke="#7fb77e" stroke-width="6.0" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="427.8" y1="201.6" x2="467.2" y2="245.6" stroke="#f3a72e" stroke-width="6.0" stroke-opacity="1.00" stroke-linecap="round"/>
+<circle cx="637.7" cy="234.6" r="7.5" fill="#f3a72e" fill-opacity="1.00"/>
+<text x="530.0" y="372.0" font-size="20" fill="#222222" font-weight="bold" text-anchor="middle">octahedron</text>
+<text x="530.0" y="396.0" font-size="16" fill="#222222" font-weight="normal" text-anchor="middle">highest face: a corner</text>
+<text x="530.0" y="422.0" font-size="18" fill="#222222" font-weight="normal" text-anchor="middle">9 + 9 + 9 = 27 faces</text>
+<polygon points="849.5,194.1 951.8,209.7 980.2,287.6 775.5,256.4" fill="#7fb77e" fill-opacity="0.22"/>
+<polygon points="972.1,207.1 1000.5,179.7 1000.5,285.0" fill="#f3a72e" fill-opacity="0.22"/>
+<polygon points="753.3,142.1 827.2,185.0 753.3,247.3" fill="#f3a72e" fill-opacity="0.22"/>
+<polygon points="775.5,138.0 980.2,169.2 951.8,196.5 849.5,180.9" fill="#5b9bd5" fill-opacity="0.22"/>
+<line x1="829.4" y1="177.5" x2="757.3" y2="135.6" stroke="#5b9bd5" stroke-width="4.0" stroke-opacity="0.45" stroke-linecap="round"/>
+<line x1="971.3" y1="213.6" x2="999.0" y2="289.5" stroke="#7fb77e" stroke-width="4.0" stroke-opacity="0.45" stroke-linecap="round"/>
+<line x1="829.4" y1="192.0" x2="757.3" y2="252.7" stroke="#7fb77e" stroke-width="4.0" stroke-opacity="0.45" stroke-linecap="round"/>
+<circle cx="839.5" cy="183.4" r="5.5" fill="#f3a72e" fill-opacity="0.50"/>
+<line x1="953.4" y1="200.7" x2="853.6" y2="185.5" stroke="#f3a72e" stroke-width="4.0" stroke-opacity="0.45" stroke-linecap="round"/>
+<line x1="971.3" y1="199.1" x2="999.0" y2="172.5" stroke="#5b9bd5" stroke-width="4.0" stroke-opacity="0.45" stroke-linecap="round"/>
+<circle cx="967.4" cy="202.9" r="5.5" fill="#f3a72e" fill-opacity="0.50"/>
+<polygon points="798.2,233.5 900.5,249.1 974.5,292.0 769.8,260.8" fill="#7fb77e" fill-opacity="0.80"/>
+<polygon points="996.7,182.7 996.7,287.9 922.8,245.0" fill="#f3a72e" fill-opacity="0.80"/>
+<polygon points="769.8,142.4 974.5,173.6 900.5,235.9 798.2,220.3" fill="#5b9bd5" fill-opacity="0.80"/>
+<polygon points="749.5,145.0 777.9,222.9 749.5,250.3" fill="#f3a72e" fill-opacity="0.80"/>
+<line x1="920.6" y1="238.0" x2="992.7" y2="177.3" stroke="#5b9bd5" stroke-width="6.0" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="974.8" y1="164.4" x2="775.2" y2="134.0" stroke="#5b9bd5" stroke-width="6.0" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="778.7" y1="230.9" x2="751.0" y2="257.5" stroke="#7fb77e" stroke-width="6.0" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="1002.9" y1="183.2" x2="1002.9" y2="285.8" stroke="#f3a72e" stroke-width="6.0" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="747.1" y1="144.2" x2="747.1" y2="246.8" stroke="#f3a72e" stroke-width="6.0" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="778.7" y1="216.4" x2="751.0" y2="140.5" stroke="#5b9bd5" stroke-width="6.0" stroke-opacity="1.00" stroke-linecap="round"/>
+<circle cx="910.5" cy="246.6" r="7.5" fill="#f3a72e" fill-opacity="1.00"/>
+<line x1="920.6" y1="252.5" x2="992.7" y2="294.4" stroke="#7fb77e" stroke-width="6.0" stroke-opacity="1.00" stroke-linecap="round"/>
+<circle cx="1002.9" cy="300.3" r="7.5" fill="#7fb77e" fill-opacity="1.00"/>
+<circle cx="1002.9" cy="168.7" r="7.5" fill="#5b9bd5" fill-opacity="1.00"/>
+<line x1="974.8" y1="296.0" x2="775.2" y2="265.6" stroke="#7fb77e" stroke-width="6.0" stroke-opacity="1.00" stroke-linecap="round"/>
+<circle cx="747.1" cy="261.3" r="7.5" fill="#7fb77e" fill-opacity="1.00"/>
+<circle cx="782.6" cy="227.1" r="7.5" fill="#f3a72e" fill-opacity="1.00"/>
+<circle cx="747.1" cy="129.7" r="7.5" fill="#5b9bd5" fill-opacity="1.00"/>
+<line x1="896.4" y1="244.5" x2="796.6" y2="229.3" stroke="#f3a72e" stroke-width="6.0" stroke-opacity="1.00" stroke-linecap="round"/>
+<text x="875.0" y="372.0" font-size="20" fill="#222222" font-weight="bold" text-anchor="middle">Sanyal's solid</text>
+<text x="875.0" y="396.0" font-size="16" fill="#222222" font-weight="normal" text-anchor="middle">highest face: an edge</text>
+<text x="875.0" y="422.0" font-size="18" fill="#222222" font-weight="normal" text-anchor="middle">9 + 13 + 9 = 31 faces</text>
+<rect x="179" y="454" width="16" height="16" rx="3" fill="#5b9bd5"/>
+<text x="205.0" y="468.0" font-size="16" fill="#222222" font-weight="normal" text-anchor="start">meets only the highest face</text>
+<rect x="474" y="454" width="16" height="16" rx="3" fill="#f3a72e"/>
+<text x="500.0" y="468.0" font-size="16" fill="#222222" font-weight="normal" text-anchor="start">belt: meets both or neither</text>
+<rect x="764" y="454" width="16" height="16" rx="3" fill="#7fb77e"/>
+<text x="790.0" y="468.0" font-size="16" fill="#222222" font-weight="normal" text-anchor="start">meets only the lowest face</text>
+<text x="530.0" y="505.0" font-size="16" fill="#222222" font-weight="normal" text-anchor="middle">The solid itself is counted in the belt. The belt has at least as many faces as a symmetric body of one dimension less.</text>
+</svg>
