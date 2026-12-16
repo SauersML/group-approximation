@@ -21,5 +21,8 @@ The first statement is the Kadison--Kaplansky conclusion. The second is
 Kaplansky's idempotent conjecture for this class in characteristic zero.
 No conclusion in positive characteristic is asserted.
 
+**Update (2026-12-16).** Statement 2 holds for all torsion-free groups: `kaplansky-idempotent-conjecture-characteristic-zero`
+(OpenAI). Statement 1 does not: `kadison-kaplansky-counterexample-exists`.
+
 **ESTABLISHED 2026-08-31** by
 [[rank-one-bcc-implies-charzero-idempotent-proof]].

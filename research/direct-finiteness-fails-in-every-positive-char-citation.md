@@ -37,8 +37,9 @@ There are no further hypotheses. The case `p = 2` is their Corollary 5.2, and od
 
 - **OpenAI, 23 September 2026**, *A Counterexample to Kaplansky's Direct-Finiteness Conjecture in Characteristic Two*,
   Theorem 1.1: a finite field of characteristic two, and a finitely presented group with torsion. By manuscript date this is the first failure.
-- **OpenAI, 26 September 2026**, the companion in odd characteristic, as described by Mghirbi and Douglas: one specified odd
-  prime `p`, a field of order `p^4`, and a group with torsion. Its text was not read here.
+- **OpenAI, 26 September 2026**, *A Counterexample to Kaplansky's Direct-Finiteness Conjecture in Odd Characteristic*,
+  Theorem 1.1 (statement read on 2026-12-16): for one prime, the smallest divisor `p > 1` of `(m!)^2 + 1` with
+  `m = binom(1200, 600)`, a field of order `p^4` and a finitely generated group with torsion.
 - **OpenAI, 4 October 2026**, *A Torsion-Free Group Algebra That Is Not Directly Finite*, Theorem 1.1: a finitely presented
   torsion-free `G` with a finite two-dimensional classifying complex and `a, b, c` in `F_2[G]` with `ab = 1`, `ac = 0`,
   `c != 0`. Mghirbi and Douglas take `G` and `a` for `p = 2` from here.

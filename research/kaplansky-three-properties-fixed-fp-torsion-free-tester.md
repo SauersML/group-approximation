@@ -21,9 +21,11 @@ equivalences hold separately:
    `u in U`, iff the analogous statement holds for every torsion-free `G`.
 
 The same `U` works simultaneously for all fields. These are tester
-equivalences, not affirmative solutions: the zero-divisor and idempotent
-statements remain open globally, while the unit statement is already false
-for some fields (in particular `F_2`).
+equivalences, not affirmative solutions.
+
+**What is known (2026-12-16).** Over every field of positive characteristic all three statements fail for some torsion-free group,
+hence for `k[U]` (`direct-finiteness-fails-in-every-positive-char`). In characteristic zero the idempotent statement is true
+(`kaplansky-idempotent-conjecture-characteristic-zero`, OpenAI).
 
 **ESTABLISHED 2026-08-30** by
 [[kaplansky-tester-via-subgroups-and-directed-colimits]].

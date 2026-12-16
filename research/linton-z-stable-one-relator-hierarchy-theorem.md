@@ -13,6 +13,10 @@ artifacts:
 **Import (M. Linton, *One-relator hierarchies*, arXiv:2202.11324v3, 27 Jun 2024;
 Duke Math. J. 174 (2025)).** Statements read from the arXiv PDF, with page numbers.
 
+**Later work (2026-12-16).** OpenAI proved that every finitely generated one-relator group without Baumslag--Solitar subgroups is hyperbolic and
+virtually compact special, without the condition on the hierarchy: `one-relator-groups-without-bs-are-hyperbolic` and
+`hyperbolic-one-relator-groups-are-virtually-special`. Linton's criterion still gives the quasi-convex hierarchy.
+
 **Z-stable number (p. 3, restated p. 23).** For an isomorphism `psi : A -> B` between
 subgroups of `H`, inductively define `A_0^psi = {[H]}` and
 `A_(i+1)^psi = {[psi(A cap A_i)]}` over `[A_i] in Abar_i^psi`, where `Abar_i^psi` is the

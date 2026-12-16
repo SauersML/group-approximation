@@ -40,5 +40,8 @@ not assert the classical Bass conjecture, whose individual nonidentity
 conjugacy-class components require additional control; that control is
 supplied separately by [[classical-bass-fixed-two-generator-testers]].
 
+**Update (2026-12-16).** Both sides of the equivalence are true: OpenAI proved the Bass conjecture for all groups,
+see `bass-trace-conjecture-holds-for-all-groups`, part 2.
+
 **ESTABLISHED 2026-08-30** by
 [[weak-bass-two-generator-tester-proof]].

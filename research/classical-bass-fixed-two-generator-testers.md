@@ -46,5 +46,8 @@ chosen nonsofic and non-MF. They are the same hosts as in
 These are exact reductions, not proofs of the classical Bass conjecture in
 either lane.
 
+**Update (2026-12-16).** All four statements are true: OpenAI proved the classical Bass conjecture for every group,
+see `bass-trace-conjecture-holds-for-all-groups`, part 2.
+
 **ESTABLISHED 2026-08-31** by
 [[classical-bass-fixed-testers-proof]].

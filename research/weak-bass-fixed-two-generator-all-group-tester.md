@@ -30,5 +30,8 @@ The host is the torsionful all-group host in
 [[universal-all-group-subgroup-colimit-class-tester]]. This is an exact
 reduction, not a proof of the weak Bass conjecture.
 
+**Update (2026-12-16).** Both sides of the equivalence are true: OpenAI proved the Bass conjecture for all groups,
+see `bass-trace-conjecture-holds-for-all-groups`, part 2.
+
 **ESTABLISHED 2026-08-31** by
 [[weak-bass-all-group-tester-proof]].

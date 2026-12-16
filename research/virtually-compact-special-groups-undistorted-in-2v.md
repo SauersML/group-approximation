@@ -35,7 +35,7 @@ Zaremsky, arXiv:2201.00711v1, TeX l.495–497 (node `hyperbolic-groups-quasi-iso
 - **Hyperbolic groups.** Every cubulated hyperbolic group gets a yes to both refinements at once, with
   one host `2V` for all of them. Examples are free groups and closed surface groups. What stays open is
   the hyperbolic groups that are not virtually compact special. By Agol these are exactly the
-  non-cubulated ones (a finite-index subgroup acting geometrically on a CAT(0) cube complex induces a geometric action of `G` on a product of copies of it), for example infinite hyperbolic groups with property (T), such as cocompact
+  non-cubulated ones (if a finite-index subgroup of the hyperbolic group `G` acts geometrically on a CAT(0) cube complex, then so does `G`, perhaps on another complex, by the boundary criterion of Bergeron and Wise), for example infinite hyperbolic groups with property (T), such as cocompact
   lattices in `Sp(n,1)`.
 - **CAT(0) groups.** Both refinements hold for fundamental groups of compact special cube complexes, which
   are CAT(0) groups. Among them are finitely generated right-angled Artin groups. The class is closed

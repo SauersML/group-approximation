@@ -43,5 +43,10 @@ property, field, coefficient algebra, alphabet, or matrix is chosen. These
 are reductions, not positive resolutions of the remaining open fixed-host
 assertions.
 
+**Update (2026-12-16).** Item 6 is settled: `U` and every other group satisfy the Bass conjecture
+(`bass-trace-conjecture-holds-for-all-groups`, OpenAI). Items 8 and 9 are settled the other way: `U` is not surjunctive, and
+`k[U]` is not directly finite for any field `k` of positive characteristic (`direct-finiteness-fails-in-every-positive-char`). In characteristic zero both
+sides of item 9 are true (Kaplansky).
+
 **ESTABLISHED 2026-08-31** by
 [[two-generator-all-group-master-tester-inventory]].

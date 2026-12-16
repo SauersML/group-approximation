@@ -10,7 +10,7 @@ finite rationally solvable), for example a virtually special one. Then `G` is th
 3-manifold, and this manifold is virtually fibred over the circle.
 
 **The one step that rests on a new preprint.** The proof uses that the first L2-Betti number of a finitely presented Poincare duality
-group of dimension 3 is zero. OpenAI's *The Singer conjecture in dimension four* (25 September 2026) states the vanishing in formal
+group of dimension 3 is zero. OpenAI's *The Singer conjecture in dimension four* (25 September 2026, `singer-conjecture-in-dimension-four`) states the vanishing in formal
 dimension four only. The preprint hexagon:2611.01043 (25 November 2026, written by AI systems, not refereed) proves in its Theorem B,
 given OpenAI's argument, that the vanishing holds in every formal dimension at least 3. It credits the observation to a public comment
 of 10 October 2026. The point is that Sections 3 to 10 of OpenAI's paper use the dimension only

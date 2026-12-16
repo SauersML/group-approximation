@@ -24,10 +24,14 @@ with rational trace strictly between `0` and `1`.
   `Z[i][G]` has `cap(sigma(a)) >= 1`. In particular its spread is at least `4`,
   and a symmetric two-interval spectrum `[-b,-a] ⊔ [a,b]` needs `b^2 - a^2 >= 4`.
 
+**Update (2026-12-16).** The condition in the last item holds for every torsion-free `G`
+(`kaplansky-idempotent-conjecture-characteristic-zero`, OpenAI). So over torsion-free groups there are no witnesses of capacity
+below `1`, and the bounds `>= 4` hold without any assumption.
+
 **Where the analytic content must sit.** The algebraic idempotent conjecture is
 at least as hard as the analytic one on this shape, so a genuinely analytic
 counterexample (one not already algebraic) needs spectrum of capacity at least one.
 
-**Scope.** Nothing here rules out a trace-`1/2` idempotent over a torsion-free
-group. The two-atom measure `(delta_2 + delta_(-2))/2` passes every moment and
+**Scope.** The argument of this page alone does not rule out a trace-`1/2` idempotent over a torsion-free
+group; the theorem named in the update does. The two-atom measure `(delta_2 + delta_(-2))/2` passes every moment and
 zeta-integrality test on main; see `integral-spectra-of-small-capacity-are-finite`.

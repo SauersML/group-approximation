@@ -36,10 +36,11 @@ For each of the three properties in item 5, its assertion for every field
 and every torsion-free group is also equivalent to checking `F[E]` for
 every finite field `F`.
 
-These are equivalences, not proofs of the open sides. In particular the
-Whitehead, connective Loday, Full Farrell--Jones, zero-divisor, idempotent,
-and classical Bass conjectures remain open; the all-fields unit statement is
-already false.
+These are equivalences, not proofs. What is known about the two sides (2026-12-16): the classical Bass conjecture is true
+for all groups (`bass-trace-conjecture-holds-for-all-groups`, OpenAI). For the idempotents in item 5 the answer depends on `k`: true in
+characteristic zero (`kaplansky-idempotent-conjecture-characteristic-zero`, OpenAI), false in every positive characteristic
+(`direct-finiteness-fails-in-every-positive-char`), and there the domain property fails too. The unit statement is false in every
+positive characteristic (same page, item 4), so the statement for all fields is false. This page does not record the state of the Whitehead, Loday and Farrell--Jones statements.
 
 **ESTABLISHED 2026-08-30** by
 [[two-generator-master-tester-consequences]].
