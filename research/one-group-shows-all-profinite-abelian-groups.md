@@ -33,7 +33,7 @@ cones with finite walls, and the `p`-adic integers belong to a cone whose walls 
 `∏_{p ∈ S} Z/p` with an infinite set `S` of primes, without the topology on `𝓗`. That page names the earlier work,
 above all by Osin and Ould Houcine (arXiv 1108.2100, Theorem 1.1), who have a finitely presented group for which the number in
 the corollary takes the value 1 and all primes as values. Cornulier and Tessera (arXiv 1203.4696, Theorem 6.21) describe the cones of an
-infinite sum of groups `Z/p` with invariant ultrametrics.
+infinite sum of groups `Z/p`, for one fixed prime `p`, with invariant ultrametrics.
 
 **What we do not know.** Can a circle be a wall in a cone of a finitely presented group? In our group `Γ` the
 central part of a cone never contains a circle, whatever the scales are, because high powers of a central
@@ -42,6 +42,7 @@ element become short (last remark of the proof).
 ## Status
 
 Proved in `one-group-shows-all-profinite-abelian-groups-proof`. One AI agent, the one that
-had read the page before this one, read the proof once and found no error. No human expert has checked it. The
+had read the page before this one, read the proof once and found no error. A second AI agent read the
+final text once, with the corollary and the last section, and found no gap. No human expert has checked it. The
 proof relies on the theorem of Olshanskii that is used there; its statement was compared with the original paper. Three short web searches found no earlier
 result of this kind.

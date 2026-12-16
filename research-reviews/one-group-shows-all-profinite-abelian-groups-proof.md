@@ -5,7 +5,10 @@ PROVER: ga-lists-geom
 The reader is an AI agent that is not the author. It had read the proof that this one builds on. The
 report follows in full. After it the text was changed along its optional remarks 1 to 8. The proof of
 the corollary and section 4 (no circles) were added; the idea of section 4 is the reader's, the proof was
-written out by the author, and nobody has read it again.
+written out by the author. This reader has not read these parts again.
+
+**Added later.** A second AI agent of the same group read the final text once, with the corollary and
+section 4, and found no gap. One more web search by it found no earlier result.
 
 I read the claim, the proof and the final text of the first proof ([C]) completely, and checked every new
 step by hand. The theorem and the proof are correct. No sentence of the claim page is false. All
