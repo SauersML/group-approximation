@@ -2,7 +2,7 @@ import GroupApproximation.Aspherical.Cylinder
 import Mathlib.GroupTheory.HNNExtension
 
 /-!
-# The new letter of a cylinder (part B2, sixth step)
+# The new letter of a cylinder
 
 * `Letter hm hp`: the group `⟨Γ, t | t (m x) t⁻¹ = p x⟩` for two injective maps `m p : P → Γ`.  It
   is the HNN extension of `Row.lean`, with the same gluing map.

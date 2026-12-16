@@ -1,4 +1,6 @@
-# aspherical-b, 2026-12-16 17:17: Part B2 of the aspherical degree-one theorem, first seven steps: the transport of a graph with group elements on its edges, folds, circles hung on closed walks, and cylinders between them
+# aspherical-b, 2026-12-16 17:21: Graphs with group elements on their edges: the transport on the complex of cliques, folds, circles hung on closed walks, and cylinders between them. Independent of the page Interface.lean
+GroupApproximation.Aspherical.Glue GroupApproximation.Aspherical.gluesOverCover
+GroupApproximation.Aspherical.WallTransport GroupApproximation.Aspherical.extendsOverWall GroupApproximation.Aspherical.faithfulOverWall
 GroupApproximation.Aspherical.VoltageTransport GroupApproximation.Aspherical.Voltage.exists_transport GroupApproximation.Aspherical.Voltage.hol_star GroupApproximation.Aspherical.Voltage.hol_segment
 GroupApproximation.Aspherical.Fold GroupApproximation.Aspherical.pushFun_comp GroupApproximation.Aspherical.IsFold.homotopyEquiv
 GroupApproximation.Aspherical.Hang GroupApproximation.Aspherical.Voltage.transport_push GroupApproximation.Aspherical.hang_isFold GroupApproximation.Aspherical.fineOdd_isFold GroupApproximation.Aspherical.fine_isFold
@@ -6,3 +8,4 @@ GroupApproximation.Aspherical.Seam GroupApproximation.Aspherical.Seam.val_over G
 GroupApproximation.Aspherical.Cylinder GroupApproximation.Aspherical.adj_cSide GroupApproximation.Aspherical.adj_mSide GroupApproximation.Aspherical.cylinderVoltage
 GroupApproximation.Aspherical.Letter GroupApproximation.Aspherical.letter_lift GroupApproximation.Aspherical.zpowers_t GroupApproximation.Aspherical.seamElt_step GroupApproximation.Aspherical.attachVoltage
 GroupApproximation.Aspherical.Loops GroupApproximation.Aspherical.Lap.mul GroupApproximation.Aspherical.around_copy GroupApproximation.Aspherical.grow_adj GroupApproximation.Aspherical.grow_old GroupApproximation.Aspherical.growVoltage GroupApproximation.Aspherical.letterLap GroupApproximation.Aspherical.oldLap
+GroupApproximation.Aspherical.Transfer GroupApproximation.Aspherical.injectiveOnLoops_of_homotopy GroupApproximation.Aspherical.IsFold.full GroupApproximation.Aspherical.IsFold.faithful

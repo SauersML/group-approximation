@@ -1,7 +1,7 @@
 import GroupApproximation.Aspherical.VoltageTransport
 
 /-!
-# Folding a complex of cliques (part B2, second step)
+# Folding a complex of cliques
 
 A map `f` between the vertices of two finite graphs that sends equal or joined vertices to equal or
 joined vertices gives a continuous map between the complexes of cliques (`pushMap`).
@@ -9,10 +9,6 @@ joined vertices gives a continuous map between the complexes of cliques (`pushMa
 Let `G` sit in `H` by `ι`, with a map `r` back.  If every vertex `u'` can be replaced by `ι (r u')`
 next to all its neighbours, then `H` *folds* onto `G` (`IsFold`), and the two complexes are homotopy
 equivalent (`IsFold.homotopyEquiv`): the homotopy runs along straight segments.
-
-*How this is used.*  A circle of new vertices, twice as fine as a closed walk in `G` and hung on it,
-folds onto `G` in two steps: first the even vertices, each of which has all its neighbours next to
-one vertex of `G`, then the odd ones.  The walk may stop and may turn back.
 -/
 
 namespace GroupApproximation.Aspherical
@@ -67,7 +63,7 @@ def pushMap (f : U → V) (hf : IsSimplicial H G f) : C(Realization H, Realizati
   toFun x := ⟨pushFun f x.1, pushFun_mem hf x⟩
   continuous_toFun := by
     refine Continuous.subtype_mk (continuous_pi fun v ↦ ?_) _
-    refine continuous_finset_sum _ fun u _ ↦ ?_
+    refine continuous_finsetSum _ fun u _ ↦ ?_
     split_ifs
     · exact (continuous_apply u).comp continuous_subtype_val
     · exact continuous_const

@@ -1,7 +1,7 @@
 import GroupApproximation.Aspherical.Seam
 
 /-!
-# A cylinder between two closed walks (part B2, fifth step)
+# A cylinder between two closed walks
 
 Let `f` and `g` be closed walks of the same length `n` in `G` without a common vertex.  Hang a fine
 circle on each of them (`cylOpen`), and join the two circles along a seam (`cylinder`).

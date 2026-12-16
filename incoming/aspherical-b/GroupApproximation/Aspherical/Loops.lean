@@ -1,7 +1,7 @@
 import GroupApproximation.Aspherical.Letter
 
 /-!
-# One step of the tower, combinatorially (part B2, seventh step)
+# Closed walks with a given element, and attaching a cylinder
 
 * `Lap γ v₀ a`: a closed walk at the vertex `v₀` with the element `a`.  It is a map from the natural
   numbers that rests at `v₀` from some time on.  So two laps always have a common length.

@@ -1,25 +1,22 @@
-import GroupApproximation.Aspherical.Interface
+import GroupApproximation.Aspherical.CliqueComplex
 import GroupApproximation.Aspherical.Glue
 
 /-!
-# The transport of a voltage graph (part B2, first step)
+# The transport of a graph with group elements on its edges
 
-Let `G` be a graph with a group element for every oriented edge, multiplicative on triangles (a
-`Voltage`).  Then every path in the complex of cliques of `G` gets a group element
-(`Voltage.transport`).
+Let `G` be a graph, finite or not, with a group element for every oriented edge, multiplicative on
+triangles (a `Voltage`).  Then every path in the complex of cliques of `G` gets a group element,
+multiplicative and invariant under homotopies (`Voltage.transport`).  So the edges determine a
+functor on the fundamental groupoid.
 
-Choose for every point `x` a vertex `base x` of its support.  On the star of a vertex `v` the element
-of a path from `x` to `y` is `g (base x) v * g v (base y)`.  On the intersection of two stars the two
-formulas agree, because the support of a point is a clique.  So `gluesOverCover` puts them together.
+Choose for every point `x` a vertex `base x` of its support.  On the star of a vertex `v` the
+element of a path from `x` to `y` is `g (base x) v * g v (base y)`.  On the intersection of two
+stars the two formulas agree, because the support of a point is a clique.  So `gluesOverCover`
+puts them together.
 
 * `Voltage.hol_star`: the formula for a path in a star.
 * `Voltage.hol_segment`: the straight segment between two points whose supports lie together in a
   clique has the element `g (base x) (base y)`.
-
-*How this is used.*  If the transport is full and faithful, then all loops in the covering complex
-`γ.cover` contract.  So `γ.IsUniversal` can be proved on the finite complex, by cutting it along
-walls (`WallStatement.lean`): the complex of the group `Γ` is a circle with three cylinders, and
-each cylinder is one wall.
 -/
 
 namespace GroupApproximation.Aspherical
@@ -93,7 +90,8 @@ theorem mix_mem {x y : Realization H} (h : Near x y) {s : ℝ} (h0 : 0 ≤ s) (h
     apply hv
     change (1 - s) * x.1 v + s * y.1 v = 0
     rw [hx0, hy0, mul_zero, mul_zero, add_zero]
-  refine ⟨⟨fun v ↦ add_nonneg (mul_nonneg (sub_nonneg.2 h1) (x.2.1.1 v)) (mul_nonneg h0 (y.2.1.1 v)),
+  refine ⟨⟨fun v ↦ add_nonneg (mul_nonneg (sub_nonneg.2 h1) (x.2.1.1 v))
+      (mul_nonneg h0 (y.2.1.1 v)),
     fun v w hne hadj ↦ ?_⟩, (x.2.2.1.union y.2.2.1).subset hsub, ?_⟩
   · by_contra h'
     rw [not_or] at h'
@@ -160,7 +158,8 @@ def starTransport (v : V) : Transport (openStar G v) Γ where
 
 theorem exists_transport : ∃! T : Transport (Realization G) Γ,
     ∀ v, T.comap ⟨Subtype.val, continuous_subtype_val⟩ = γ.starTransport v := by
-  refine gluesOverCover (Realization G) Γ V (openStar G) isOpen_star exists_mem_star γ.starTransport ?_
+  refine gluesOverCover (Realization G) Γ V (openStar G) isOpen_star exists_mem_star
+    γ.starTransport ?_
   intro i j x y p hi hj
   have ends : ∀ k, (∀ t, p t ∈ openStar G k) → x ∈ openStar G k ∧ y ∈ openStar G k := fun k h ↦
     ⟨by have h0 := h 0; rwa [p.source] at h0, by have h1 := h 1; rwa [p.target] at h1⟩

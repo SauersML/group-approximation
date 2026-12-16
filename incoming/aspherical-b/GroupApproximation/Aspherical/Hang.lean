@@ -2,20 +2,17 @@ import GroupApproximation.Aspherical.Fold
 import GroupApproximation.Aspherical.WallTransport
 
 /-!
-# Hanging new vertices on a graph (part B2, third step)
+# Pulling back group elements, and hanging new vertices on a graph
 
 * `Voltage.pull`: group elements on the edges of `G` pull back along a simplicial map.
 * `Voltage.transport_push`: the transport of the image of a path is the transport of the path, for
   the pulled back group elements, up to a change of coordinates at the ends.
-* `hang G A`: new vertices, not joined to each other; the new vertex `n` is joined to the vertices in
-  `A n`.  If all of `A n` lies next to one vertex `c n` in `A n`, then the new graph folds onto `G`
-  (`hang_isFold`).
+* `hang G A`: new vertices, not joined to each other; the new vertex `n` is joined to the vertices
+  in `A n`.  If all of `A n` lies next to one vertex `c n` in `A n`, then the new graph folds onto
+  `G` (`hang_isFold`).
 * `fine f`: a circle hung on a closed walk `f` in `G`, twice as fine as the walk.  Its odd vertices
   hang on `G`, its even vertices on `G` and the odd ones.  So it folds onto `G` in two steps
   (`fineOdd_isFold`, `fine_isFold`).  The walk may stop, and it may turn back.
-
-A cylinder between two disjoint closed walks is two such circles, joined to each other along a seam.
-Without the seam everything folds back onto `G`; the seam is the wall.
 -/
 
 namespace GroupApproximation.Aspherical

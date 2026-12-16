@@ -1,7 +1,7 @@
 import GroupApproximation.Aspherical.Hang
 
 /-!
-# The seam of a cylinder (part B2, fourth step)
+# New edges between two sets of vertices
 
 * `sew K S`: new edges `S` between the vertices of a graph `K`.
 * `Seam`: group elements for new edges that run between two disjoint sets `R` and `R'` of vertices.
