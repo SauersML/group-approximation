@@ -6,7 +6,8 @@ title: A class between sofic and weakly sofic groups is closed under free produc
 distinct_from:
   weakly-sofic-not-sofic: that is one weakly sofic group that is not sofic; this gives closure properties of a class of weakly sofic groups that contains such examples.
   residually-p-by-rf-group-ring-units-weakly-sofic: that shows that certain matrix groups are weakly sofic; this shows that those groups may be put into free and graph products and the result is still weakly sofic.
-  weak-soficity-passes-to-free-products: that is the open question for all weakly sofic groups; this answers it for a subclass.
+  weak-soficity-passes-to-free-products: that is the statement for all weakly sofic groups; this proves it for groups in `S`.
+  every-weakly-sofic-group-is-in-class-s: that proves that every weakly sofic group is in `S`; this proves the closure properties of `S` and does not use that.
 ---
 
 **Definition.** Let `P` be a profinite group. Call an abstract normal subgroup `M` of `P` *closure-closed* if for all
@@ -25,7 +26,7 @@ groups that embed in `P/M` for some profinite `P` and some closure-closed normal
 **What this gives.** Alekseev--Bradford, arXiv:2601.18742 (January 2026), say that closure of weak soficity under free products
 appears to be open, and conjecture it (Conjecture 6.16(a)), and also closure under graph products (Conjecture 6.16(b)).
 Holt--Rees, arXiv:1601.01836, report unsuccessful attempts at free products. The theorem proves both statements for vertex
-groups in `S`. For all weakly sofic groups they stay open: [[weak-soficity-passes-to-free-products]].
+groups in `S`. Every weakly sofic group is in `S` by [[every-weakly-sofic-group-is-in-class-s]], proved later the same day, so both statements hold for all weakly sofic groups.
 
 **Examples in `S`.**
 
@@ -37,8 +38,7 @@ groups in `S`. For all weakly sofic groups they stay open: [[weak-soficity-passe
 - The groups `GL_m(k[W])` of [[residually-p-by-rf-group-ring-units-weakly-sofic]]: the kernel there is locally embeddable into
   finite groups, so sofic, and the quotient is residually finite. These are in `S`; that claim does not say which are nonsofic.
 
-**Not known.** Whether every weakly sofic group is in `S`. So part 4 does not settle whether all weakly sofic groups are closed under free
-products. For `H = F/N` with `F` free, weak soficity says that no element of `F`
+**How the two classes compare.** This theorem does not show that every weakly sofic group is in `S`; that is [[every-weakly-sofic-group-is-in-class-s]]. For `H = F/N` with `F` free, weak soficity says that no element of `F`
 outside `N` is a finite product of conjugates, in the profinite completion of `F`, of elements of `N`. Membership in `S` asks
 the same for the closed subgroups that finitely many such conjugates generate.
 

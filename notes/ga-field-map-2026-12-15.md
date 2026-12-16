@@ -14,7 +14,7 @@ Date: 2026-12-15. Author: agent `field-map`.
 - "Rank model" means approximate representation in the normalized rank metric.
 
 **Updated 2026-12-15, 21:47.** I computed the state of every claim named in the changed rows again, at commit 9221b3e8b. Since the first version, citation routes have
-settled rows 1.4, 1.5, 2.1, 3.1, 3.2, 3.7, 4.1, 4.4 and 5.5 in the graph, and new results changed rows 2.8, 4.8, 4.9, 5.1 and 5.4. Rows 4.2 and 4.5 still wait
+settled rows 1.4, 1.5, 2.1, 3.1, 3.2, 3.7, 4.1, 4.4 and 5.5 in the graph, and new results changed rows 2.8 (a published conjecture, proved here), 4.8, 4.9, 5.1 and 5.4. Rows 4.2 and 4.5 still wait
 for their citations. "Announced" means that a paper says so without a proof; it is never counted as settled here.
 
 **Main point.** The first-generation existence questions fell between August and December 2026, and most of them are now recorded in the graph by
@@ -45,7 +45,7 @@ group exists that is not weakly sofic.
 | 2.5 | MF against sofic and hyperlinear | Different in both directions | `finitely-presented-sofic-non-mf`, `weak-mf-does-not-imply-sofic`, `fp-surjunctive-mf-nonhyperlinear-group`: established | Reviews of the last two |
 | 2.6 | Is there a nonsofic group with MF reduced C*-algebra and finite amenable radical? | I found no answer | `nonsofic-reduced-mf-group-finite-amenable-radical`: open; any example is hyperlinear | Check whether 2.1 examples qualify |
 | 2.7 | Is there a finitely presented, sofic, property (T) group that is not residually finite? (Alekseev-Thom arXiv:2608.05362, Problem 6.1) | Open in that paper; I did not search further | Not checked | Literature check first |
-| 2.8 | Are free products and graph products of weakly sofic groups weakly sofic? (Alekseev-Bradford arXiv:2601.18742, Conjecture 6.16) | **Open**; none found | `weak-soficity-passes-to-free-products`: open. `closure-weakly-sofic-class-permanence`: yes for a subclass that contains all sofic groups and the Kun-Thom wreaths; reviewed | Decide whether that subclass is all weakly sofic groups |
+| 2.8 | Are free products and graph products of weakly sofic groups weakly sofic? (Alekseev-Bradford arXiv:2601.18742, Conjecture 6.16) | I found no answer in the literature | Yes, both: `every-weakly-sofic-group-is-in-class-s` with `closure-weakly-sofic-class-permanence`, and `weak-soficity-passes-to-free-products`. Proved here on 2026-12-15 and checked by several independent agents, not by a human referee. Depends on the classification of finite simple groups | A check by an outside expert |
 
 ## 3. Surjunctivity and finiteness of group rings
 
