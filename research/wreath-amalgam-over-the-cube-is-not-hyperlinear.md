@@ -4,6 +4,8 @@ id: wreath-amalgam-over-the-cube-is-not-hyperlinear
 kind: claim
 title: "An amalgam of two residually finite Kazhdan groups, over a subgroup of index 3 in one of them, is neither hyperlinear nor MF"
 distinct_from:
+  kt-doubles-are-mf-but-not-hyperlinear: "Those are doubles of a residually finite Kazhdan group over an infranormal subgroup; they are MF. In this amalgam the subgroup has finite index in one side, and the group is not MF."
+  lef-normal-amalgams-need-not-be-mf: "That is a sofic amalgam of locally residually finite groups that are not finitely generated; here the factors are finitely generated, residually finite and Kazhdan, and the amalgam is not hyperlinear."
   branching-kazhdan-pairs-are-not-hyperlinear: "That is the criterion; this is an explicit family of amalgams that satisfies it."
   residually-finite-kazhdan-group-containing-its-square: "That provides the input group; this is the amalgam built from it."
 ---
@@ -24,10 +26,10 @@ Then `G = K_2 *_(Γ^3) K_3` has these properties.
 4. If `Γ` is finitely presented, so is `G`.
 
 With `Γ` from `residually-finite-kazhdan-group-containing-its-square`, `G` is a finitely generated amalgam of two residually
-finite Kazhdan groups. So soficity, hyperlinearity and MF are not preserved by amalgams of residually finite Kazhdan groups
-over a common subgroup, even when that subgroup has finite index in one side.
+finite Kazhdan groups. That amalgams of residually finite Kazhdan groups need not be sofic or hyperlinear is known: the doubles
+of Kun--Thom, arXiv:2608.06222, and Alekseev--Liu--Thom, arXiv:2609.37761v2, Corollary C. What this example adds is that it also happens when the common subgroup has finite index in one side, and with failure of MF.
 
 The proof that `G` is not MF is elementary (`branching-kazhdan-pairs-corona-proof`). The proof that it is not hyperlinear uses the theorem on internal commutants of
-Kazhdan groups (`kazhdan-commutants-are-internal`, Theorem B of arXiv:2609.37761v2), whose proof was not checked in this lane.
+Kazhdan groups (`kazhdan-commutants-are-internal`, Theorem B of arXiv:2609.37761v2). The proof of that theorem was read in this lane on 2026-12-15 by three fresh referees, each on a different part (sections 2 and 3; section 4; sections 5 and 6), and none found a gap. So each part was read once here. It is not machine-checked.
 
 A finitely presented example with both vertex groups residually finite is not claimed.

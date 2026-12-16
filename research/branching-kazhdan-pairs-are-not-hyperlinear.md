@@ -9,8 +9,8 @@ distinct_from:
   a-t-menable-groups-have-no-rigid-compression-defect: "That is a limit of the compression method in Haagerup groups; this is a positive criterion."
 ---
 
-**What this rests on.** The route `branching-kazhdan-pairs-via-internal-commutants` uses one deep input, `kazhdan-commutants-are-internal`: Theorem B of a preprint of autumn 2026 (arXiv:2609.37761v2). The author and the referees of that route did not check the proof
-of that theorem. The conclusion is as strong as that input. A second route, `branching-kazhdan-pairs-via-prediction`, does not use it, and depends instead on `no-rooms-in-matrix-algebras`, which is not established.
+**What this rests on.** The route `branching-kazhdan-pairs-via-internal-commutants` uses one deep input, `kazhdan-commutants-are-internal`: Theorem B of a preprint of autumn 2026 (arXiv:2609.37761v2). The proof of that theorem was read in this lane on 2026-12-15 by three fresh referees, each on a different part (sections 2 and 3; section 4; sections 5 and 6), and none found a gap. So each part was read once here. It is not machine-checked,
+and it is a preprint that no journal has refereed as far as we know. The conclusion is as strong as that input. A second route, `branching-kazhdan-pairs-via-prediction`, does not use it, and depends instead on `no-rooms-in-matrix-algebras`, which is not established.
 
 ## Statement
 

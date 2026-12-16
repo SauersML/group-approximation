@@ -4,6 +4,7 @@ id: nonhyperlinear-groups-with-few-relators
 kind: claim
 title: "There is a nonhyperlinear group with 2 generators and 13 relators, and a torsion-free one with 2 generators and 26 relators"
 distinct_from:
+  universal-torsion-free-hosts-not-sofic-or-locally-indicable: "That shows that every group containing all finitely presented torsion-free groups is not sofic, with no count of relators; this gives counts and the stronger conclusion."
   explicit-eighteen-relator-nonsofic-group: "That is a simple group with a written presentation of moderate length, shown to be not sofic; here the first group has fewer relators and neither is hyperlinear, but they are only known through universal embeddings."
   fp-torsion-free-nonhyperlinear-group-of-cd-at-most-three: "That bounds the cohomological dimension and does not count relators; this counts relators, and its groups have infinite cohomological dimension."
 ---

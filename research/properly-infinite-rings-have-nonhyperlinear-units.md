@@ -4,6 +4,9 @@ id: properly-infinite-rings-have-nonhyperlinear-units
 kind: claim
 title: "The unit group of every ring with two orthogonal copies of its unit is neither hyperlinear nor MF"
 distinct_from:
+  full-defect-rings-have-full-hyperlinear-radical: "That is the earlier and stronger hyperlinear half: every homomorphism from EL_n(R), n >= 2, is trivial, not only from the subgroup EL_6(R_0). This node is a second proof of the weaker statement."
+  properly-infinite-unit-group-is-not-mf: "That is the earlier MF half for unit groups; this node is a second proof."
+  full-defect-ring-non-mf-at-rank-two: "That is the earlier and stronger MF half for elementary groups; this node is a second proof."
   binary-leavitt-units-over-any-field-are-not-hyperlinear: "That is the binary Leavitt algebra over a field; this needs only t_i s_j = δ_ij in an arbitrary nonzero ring, without s_1 t_1 + s_2 t_2 = 1, and also excludes MF."
   leavitt-pair-unit-hosts-contain-their-own-squares: "That is the self-square property under the stronger Leavitt relation; this is an approximation statement."
 ---
@@ -25,5 +28,8 @@ This covers Leavitt algebras `L_k(1,n)` and Cohn algebras over every nonzero coe
 of infinite-dimensional vector spaces, and every nonzero ring `R` with `R ≅ R ⊕ R` as left or right modules. It says nothing about a ring with only one pair `ts = 1 ≠ st`, such as the Jacobson algebra:
 there the triangle of the criterion is missing.
 
+**This is not new on main.** The hypothesis is equivalent to that of `full-defect-rings-have-full-hyperlinear-radical`, `full-defect-ring-non-mf-at-rank-two` and `properly-infinite-unit-group-is-not-mf` (`ts = 1` and `R(1-st)R = R`), which were there before and prove more. This node was
+created on 2026-12-15 after a faulty search that missed them. It is kept as a second derivation, from the branching-pair criterion.
+
 The part on hyperlinearity rests on `kazhdan-commutants-are-internal`; the part on MF does not. The group `EL_6(R_0)` is itself Kazhdan, so for hyperlinearity one can expect the same from the published criterion with a Kazhdan ambient group (Alekseev--Liu--Thom,
-arXiv:2609.37761v2, Corollary D), and for Leavitt algebras over fields the result is already on main. What is added is the generality of the ring and one proof for all cases.
+arXiv:2609.37761v2, Corollary D), and for Leavitt algebras over fields the result is already on main.

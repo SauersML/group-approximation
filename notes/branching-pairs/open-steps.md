@@ -2,10 +2,14 @@
 
 Nothing in this note is a claim of the graph. Proved statements are in `research/branching-kazhdan-pairs-are-not-hyperlinear.md` and the nodes it names.
 
-## 1. The input of the tracial half is unchecked in this lane
+## 1. How far the input of the tracial half was checked
 
-`kazhdan-commutants-are-internal` is Theorem B of arXiv:2609.37761v2. Two fresh referees began on sections 2 to 4 of that paper and were stopped by a usage limit before any verdict. Both had finished a first pass without an objection. That is not a
-verification. Sections 5 and 6 (reconstruction, deduction of the main results) were not started.
+`kazhdan-commutants-are-internal` is Theorem B of arXiv:2609.37761v2. Three fresh referees read its proof on 2026-12-15, one each for sections 2 and 3, section 4, and sections 5 and 6, each taking the other parts as stated. Each found no gap and only small repairs in the presentation:
+- Corollary `phy:lifts` uses two bounds that are proved inside earlier proofs and not stated there. Choosing the number of iterations more slowly removes the need for them.
+- In section 4 the coarea lemma has to be applied to the square root of the operator, and then gives a half-open spectral cut.
+- A trace convention in Lemma `pov:selection` has to be stated. Read literally it changes a constant only.
+
+Not done: a second reading of any part, a check of the cited quantum Cheeger inequality at its source, and any formal proof. The most delicate places named by the referees: the lemma `pov:selection` with its slow gain in the parameter, and the transfer of minimality to subprojections in section 4.
 
 ## 2. The second proof depends on an unestablished statement
 
