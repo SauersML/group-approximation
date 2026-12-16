@@ -1,0 +1,65 @@
+# Compiles papers/NAME/NAME.tex as it stands on main, the way arXiv does: pdfLaTeX
+# from the pinned TeX Live image of the other PDF workflows, in a container without
+# network or shell escape. It writes nothing back; the PDF and the log are kept as
+# an artifact of the run for seven days. Started by hand, one paper at a time.
+name: Typeset a paper
+
+on:
+  workflow_dispatch:
+    inputs:
+      paper:
+        description: Name of the folder under papers/
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: typeset-${{ inputs.paper }}
+  cancel-in-progress: true
+
+env:
+  TEXLIVE_IMAGE: ghcr.io/xu-cheng/texlive-alpine@sha256:556e2e2caa7d489ce155de0eb3f43e324e6502ed4e9871aa400662b156cf00ad
+
+jobs:
+  typeset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: papers
+
+      - name: Compile
+        env:
+          PAPER: ${{ inputs.paper }}
+        run: |
+          set +e -uo pipefail
+          n="$PAPER"
+          [[ $n =~ ^[a-z0-9-]+$ && -f papers/$n/$n.tex ]] || { echo "there is no such paper under papers/"; exit 1; }
+          w="$RUNNER_TEMP/work" o="$RUNNER_TEMP/out"; mkdir -p "$w" "$o"
+          cp -r "papers/$n/." "$w"; mv "$w/$n.pdf" "$RUNNER_TEMP/old.pdf" 2> /dev/null
+          code=0
+          docker run --rm --network none -e SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" \
+            -v "$w:/work" -w /work "$TEXLIVE_IMAGE" \
+            latexmk -norc -pdf -interaction=nonstopmode -halt-on-error -file-line-error \
+            -pdflatex='pdflatex -no-shell-escape %O %S' "$n.tex" > "$RUNNER_TEMP/tex.out" 2>&1 || code=$?
+          log="$w/$n.log"; bad='LaTeX Warning: .*(undefined|multiply defined)|Rerun to get|Missing character'
+          if ((code == 0)) && grep -Eq "$bad" "$log"; then code=3; fi
+          { echo "commit $GITHUB_SHA"; echo "exit $code"; sha256sum "papers/$n/$n.tex"
+            grep -E '^Output written' "$log"
+            echo "--- unresolved references, missing characters"; grep -E "$bad" "$log"
+            echo "--- lines that do not fit"; grep -E '^(Over|Under)full' "$log"
+            echo "--- the end of the TeX output"; tail -40 "$RUNNER_TEMP/tex.out"; } > "$o/log.txt" 2> /dev/null
+          if [[ -f $w/$n.pdf ]]; then cp "$w/$n.pdf" "$o/$n.pdf"; fi
+          cat "$o/log.txt"
+          exit "$code"
+
+      - uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4
+        if: always()
+        with:
+          name: paper
+          path: ${{ runner.temp }}/out
+          retention-days: 7
