@@ -89,9 +89,7 @@ theorem clock_pow {σ : Equiv.Perm X} {θ : X → ZMod K} (h : ∀ x, θ (σ x) 
 theorem clock_zpow {σ : Equiv.Perm X} {θ : X → ZMod K} (h : ∀ x, θ (σ x) = θ x + 1) (k : ℤ)
     (x : X) : θ ((σ ^ k) x) = θ x + k := by
   obtain ⟨k, rfl | rfl⟩ := k.eq_nat_or_neg
-  · rw [zpow_natCast, clock_pow h]
-    push_cast
-    rfl
+  · rw [zpow_natCast, clock_pow h, Int.cast_natCast]
   · have h1 := clock_pow h k ((σ ^ (-(k : ℤ))) x)
     rw [← Equiv.Perm.mul_apply, ← zpow_natCast, ← zpow_add, add_neg_cancel, zpow_zero,
       Equiv.Perm.one_apply] at h1
@@ -236,10 +234,10 @@ theorem sep_reverse {w : FreeGroup ℕ}
     exact hij
   refine ((M.sep w⁻¹ h).perm fun n => M.φ n w).mono' fun n x hx i j hij => ?_
   apply hx (-j) (-i)
-  rw [map_inv, Equiv.Perm.inv_eq_iff_eq, eq_comm, hij, ← Equiv.Perm.mul_apply,
-    ← Equiv.Perm.mul_apply, ← map_mul, ← map_mul]
-  congr 2
-  group
+  have h1 : M.φ n w⁻¹ (M.φ n w x) = x := by
+    rw [← Equiv.Perm.mul_apply, ← map_mul, inv_mul_cancel, map_one, Equiv.Perm.one_apply]
+  have h2 : (of 0 ^ (-j) * of l ^ (-i) * (of l ^ i * of 0 ^ j) : FreeGroup ℕ) = 1 := by group
+  rw [h1, hij, ← Equiv.Perm.mul_apply, ← map_mul, h2, map_one, Equiv.Perm.one_apply]
 
 end ChainModel
 

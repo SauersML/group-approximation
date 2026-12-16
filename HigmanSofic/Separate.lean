@@ -282,8 +282,9 @@ theorem cov_pair_moves (hε : ∀ b, ε (of b) ∈ side color b)
       fun n x hx hx' => hx (by rw [hx']))
     (w := e) (fun h => he (inj (h.trans (map_one _).symm)))
   refine h1.mono' fun n p hp hp' => hp ?_
-  rw [← coverAct_comp (orb (φ n) C) color (fun b : Bool => b) (φ n) ε hε e]
-  exact hp'
+  have h2 := coverAct_comp (Q := Equiv.Perm (Fin (n + 1))) (orb (φ n) C) color
+    (fun b : Bool => b) (φ n) ε hε e
+  exact (DFunLike.congr_fun h2 p).symm.trans hp'
 
 end Main
 

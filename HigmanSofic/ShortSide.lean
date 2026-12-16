@@ -238,14 +238,14 @@ theorem shortRel_act (n : ℕ) (e : FreeGroup Bool) (x : StepX A B n) :
         have h4 : stepView A B n (z, (lamp (B.φ n (of 0)) (midClock A n) (orb (A.φ n) mid)
             (B.φ n (of 1)) x).2) = stepView A B n (z, x.2) :=
           congrArg (turn (B.φ n (of 0)) (midClock A n) z) h3
-        rw [h4]
+        exact ⟨0, by rw [h4, zpow_zero, Equiv.Perm.one_apply]⟩
 
 theorem shortLamps_inj (n : ℕ) (e : FreeGroup Bool) (x : StepX A B n)
     (h : shortLamps A B n (stepAct A B n (shortPair e) x) = shortLamps A B n x) :
     stepAct A B n (shortPair e) x = x := by
   haveI : NeZero (m ^ n) := ⟨pow_ne_zero n (NeZero.ne m)⟩
   obtain ⟨h1, h2, h3⟩ := shortRel_act A B n e x
-  generalize stepAct A B n (shortPair e) x = x' at h h1 h2 h3
+  generalize stepAct A B n (shortPair e) x = x' at h h1 h2 h3 ⊢
   have hfst : x'.1 = x.1 :=
     eq_of_clock_eq (A.pow_first n) (A.firstClock_step n) h1 (congrArg Prod.snd h)
   refine Prod.ext hfst (funext fun s => ?_)

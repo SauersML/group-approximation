@@ -172,15 +172,16 @@ variable {m p}
 longer chain group. -/
 theorem chainMk_low {q : ℕ} {u v : FreeGroup ℕ} (hu : u ∈ Low p) (hv : v ∈ Low p)
     (h : chainMk m p u = chainMk m p v) : chainMk m (q + p) u = chainMk m (q + p) v := by
-  have h1 := eq_of_mk_eq_mk ((chainMk m (q + p)).comp (low p)) (fun r hr => ?_) h
-  · rwa [MonoidHom.comp_apply, MonoidHom.comp_apply, low_eq_self p hu, low_eq_self p hv] at h1
-  · rcases hr with ⟨i, hi, rfl⟩ | ⟨i, hi, rfl⟩
+  have hR : ∀ r ∈ chainRel m p, ((chainMk m (q + p)).comp (low p)) r = 1 := by
+    rintro r (⟨i, hi, rfl⟩ | ⟨i, hi, rfl⟩)
     · have h2 : low p (bsRel m i) = bsRel m i := by
         simp only [bsRel, map_mul, map_inv, map_pow, low_of,
-          if_pos (Nat.succ_le_of_lt hi), if_pos hi.le]
+          if_pos (by omega : i + 1 ≤ p), if_pos hi.le]
       rw [MonoidHom.comp_apply, h2]
       exact PresentedGroup.one_of_mem (Or.inl ⟨i, by omega, rfl⟩)
     · rw [MonoidHom.comp_apply, low_of, if_neg (by omega), map_one]
+  have h1 := eq_of_mk_eq_mk _ hR h
+  rwa [MonoidHom.comp_apply, MonoidHom.comp_apply, low_eq_self p hu, low_eq_self p hv] at h1
 
 /-- Words that are equal in the second group are equal, after renaming, in the
 longer chain group. -/

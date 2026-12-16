@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
-      CONFIG: comparator-higman-five.json
+      CONFIG: comparator-higman-sofic.json
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -94,4 +94,4 @@ jobs:
       request_id: preflight001
       mode: full
       execution_profile: palomar-standard-v1
-      options: '{"comparator_config_path":"comparator-higman-five.json","authorization_relationship":"I am a responsible author or maintainer"}'
+      options: '{"comparator_config_path":"comparator-higman-sofic.json","authorization_relationship":"I am a responsible author or maintainer"}'

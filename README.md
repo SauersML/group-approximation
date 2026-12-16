@@ -77,7 +77,7 @@ point, as `n` grows. It uses finite sets, free groups and counting. Put `K = m^n
 
 ## Checking it
 
-`comparator-higman-five.json` names the compared theorem. The workflow `Palomar package` builds the package,
+`comparator-higman-sofic.json` names the compared theorem. The workflow `Palomar package` builds the package,
 prints the axioms of the theorem (only `propext`, `Classical.choice` and `Quot.sound` are allowed) and runs the
 complete Palomar preflight. `HigmanSofic/ModelTests.lean` tries the definitions on known examples and is not part
 of the statement.

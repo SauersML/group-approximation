@@ -100,7 +100,7 @@ theorem dvd_of_lampAct {b : Bool} {j : ℤ} (h : lampAct K (of b ^ j) = 1) : (K 
   cases b with
   | false =>
     rw [lampAct_walk] at h1
-    exact dvd_of_clock (θ := fun d : Lamps K => d.2) (fun d => rfl) h1
+    exact dvd_of_clock (σ := lampWalk K) (θ := fun d : Lamps K => d.2) (fun d => rfl) h1
   | true =>
     rw [lampAct_turn] at h1
     exact dvd_of_clock (σ := lampTurn K) (θ := fun d : Lamps K => d.1 d.2)

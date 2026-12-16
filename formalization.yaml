@@ -90,7 +90,7 @@ status:
       file: HigmanSofic/Solution.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
-      comparator_config: comparator-higman-five.json
+      comparator_config: comparator-higman-sofic.json
 
 automation:
   methods:

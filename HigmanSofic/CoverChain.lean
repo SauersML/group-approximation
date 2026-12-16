@@ -93,8 +93,7 @@ theorem letters_eq_pair (hC : C ≤ side color false) {L : List (FreeGroup ι)}
     have h2 : FreeGroup.mk [(a, false), (a, true)] = FreeGroup.mk ([] : List _) := by
       have h3 : FreeGroup.mk [(a, false), (a, true)] =
           (FreeGroup.of a)⁻¹ * FreeGroup.of a := rfl
-      rw [h3, inv_mul_cancel]
-      rfl
+      rw [h3, inv_mul_cancel, FreeGroup.one_eq_mk]
     exact hne (eq_of_mk_eq hred FreeGroup.IsReduced.nil (h1.trans h2))
   · refine eq_of_mk_eq hred ?_ h1
     exact FreeGroup.isReduced_cons_cons.2 ⟨fun h2 => absurd h2 hab, FreeGroup.IsReduced.singleton⟩
@@ -330,8 +329,8 @@ theorem cov_sep (hC : C ≤ side color false)
         have h5 := hp₁
         clear * - h5
         induction M with
-        | nil => exact h5.2
-        | cons g M ih => exact ih h5.2
+        | nil => exact (h5 : _ ∧ Sep (orb (φ n) C) (φ n) [g₁] x).2
+        | cons g M ih => exact ih (h5 : _ ∧ Sep (orb (φ n) C) (φ n) (M ++ [g₂, g₁]) x).2
       apply h4.1
       rw [List.prod_nil, map_one, Equiv.Perm.one_apply]
       exact h6

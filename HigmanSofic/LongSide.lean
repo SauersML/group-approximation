@@ -356,7 +356,7 @@ theorem longRel_act (hl : 0 < l) (n : ℕ) (e : FreeGroup Bool) (x : LongX V B n
     · change _ = (longStack V B ph n (of 0) x.1).1
       rw [longStack_fst, zpow_one]
     · change SameCycle _ _ (longView V B ph n (longStack V B ph n (of 0) x.1))
-      rw [longView_zero V B ph hph]
+      exact ⟨0, by rw [longView_zero V B ph hph, zpow_zero, Equiv.Perm.one_apply]⟩
     · ext u
       change (∃ p : ℤ, _ = u) ↔ ∃ p : ℤ, _ = u
       simp only [last_pow_zero V B ph hph hl]
@@ -421,7 +421,8 @@ theorem longLamps_act (hl : 0 < l) (n : ℕ) (b : Bool) (x : LongX V B n) :
         (longStack V B ph n (of 0) x.1)).2 =
       update (longLamps V B ph n x).1 (B.lastClock n (longView V B ph n x.1))
         ((longLamps V B ph n x).1 (B.lastClock n (longView V B ph n x.1)) + 1) j
-    rw [hview, ← zpow_natCast, last_pow_zero V B ph hph hl, zpow_natCast]
+    rw [hview, ← zpow_natCast (longStack V B ph n (of (l + 2))), last_pow_zero V B ph hph hl,
+      zpow_natCast]
     by_cases hj : j = B.lastClock n (longView V B ph n x.1)
     · subst hj
       rw [update_self]
@@ -431,7 +432,7 @@ theorem longLamps_act (hl : 0 < l) (n : ℕ) (b : Bool) (x : LongX V B n) :
       rw [sub_self, ZMod.val_zero, pow_zero, Equiv.Perm.one_apply, update_self]
     · rw [update_of_ne hj]
       refine update_of_ne (fun h => hj ?_) _ _
-      rw [← zpow_natCast] at h
+      rw [← zpow_natCast (longStack V B ph n (of (l + 2)))] at h
       have h1 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ (m ^ n)).2 (dvd_of_snd_eq V B ph hph n _ _ h)
       rw [Int.cast_natCast, ZMod.natCast_zmod_val] at h1
       exact sub_eq_zero.1 h1
@@ -470,7 +471,7 @@ theorem longLamps_inj (hl : 0 < l) (n : ℕ) (e : FreeGroup Bool) (x : LongX V B
   haveI : NeZero (m ^ n) := ⟨pow_ne_zero n (NeZero.ne m)⟩
   obtain ⟨h1, -, h3, h4⟩ := longRel_act V B ph hph hl n e x
   have h0 := long_invariant V B ph hph hl n e x
-  generalize longAct V B ph n (longPair l e) x = x' at h h0 h1 h3 h4
+  generalize longAct V B ph n (longPair l e) x = x' at h h0 h1 h3 h4 ⊢
   rw [h] at h0
   -- the first coordinate
   have hz : x'.1.1 = x.1.1 :=
