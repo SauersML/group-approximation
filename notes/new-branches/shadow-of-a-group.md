@@ -23,14 +23,14 @@ A group with a hidden part used to be called a failure: "it is not sofic". We as
 |---|---|---|
 | free group of finite rank at least 2, group of a closed surface of negative Euler characteristic | no | center-free, finitely generated, residually finite |
 | any finitely generated residually finite group | at most elements of its center | Baumslag's theorem on automorphisms |
-| the integers; a finite cyclic group; every group with a center | yes | Deligne's and Hill's extensions, by Thom's theorem |
+| the integers; a finite cyclic group; every group with a nontrivial center | yes | Deligne's and Hill's extensions, by Thom's theorem |
 | the finitary alternating group of a countably infinite set | yes, all of it | `finitary-alternating-group-is-a-whole-hidden-part`, from the theorem of Kun and Thom |
 | free group of infinite rank | yes | `free-lamp-radical-is-free`, from the theorem of Kun and Thom |
 | a certain finitely generated solvable group of derived length 3, without center | yes | Theorem 2 |
 
-**Theorem 3: the whole hidden part** (`rf-groups-that-are-whole-hidden-parts`). A finitely generated residually finite group is the whole hidden part of some group if and only if it is abelian. And then the action is free to choose: for example there is a finitely generated group `G` with hidden part `Z^d` on which `G` acts as `SL(d,Z)`.
-
 **Theorem 2** (`solvable-group-with-nonsofic-automorphism-group`). There is a finitely generated solvable group of derived length 3, without center, whose automorphism group is not sofic. Length 3 is the least possible. This uses the nonsofic group of Burton and Juschenko.
+
+**Theorem 3: the whole hidden part** (`rf-groups-that-are-whole-hidden-parts`). A finitely generated residually finite group is the whole hidden part of some group if and only if it is abelian. And then the action is free to choose: for example there is a finitely generated group `G` with hidden part `Z^d` on which `G` acts as `SL(d,Z)`.
 
 ### How the shadow behaves (sofic case)
 
@@ -39,7 +39,7 @@ Each line is short from known theorems (Elek and Szabó: extensions of sofic gro
 - *Amenable quotients hide nothing.* If `N` is normal in `G` and `G/N` is amenable, then `G` and `N` have the same hidden part. (The hidden part `H` of `N` is normal in `G`, and `G/H` is sofic-by-amenable.)
 - *Products.* The shadow of `G x H` is the product of the shadows, and the shadow of `G * H` is their free product.
 - *Safe subgroups.* If `N` is as in Theorem 1 and `G/N` is sofic, then `G` is sofic.
-- *Hidden stays hidden nearby.* If `w` is hidden in a finitely generated group `G`, then finitely many relations of `G` already hide it. So `w` is hidden (or trivial) in every group with the same generators in which these relations hold. So what is hidden in `G` stays hidden in all groups near `G` in the space of marked groups. (This is the compactness argument behind `sofic-radical-linear-action-criterion`.)
+- *Hidden stays hidden nearby.* If `w` is hidden in a finitely generated group `G`, then finitely many relations of `G` already hide it. So `w` is hidden or trivial in every group with the same generators in which these relations hold, in particular in all groups near `G` in the space of marked groups. (This is the compactness argument behind `sofic-radical-linear-action-criterion`.)
 - *No algorithm.* No algorithm decides from a finite presentation whether something is hidden: "sofic" passes to subgroups and fails for some finitely presented group, so the Adian--Rabin theorem applies.
 - *Everything can be hidden.* The typical countable group is simple and has trivial shadow (`typical-countable-group-has-no-shadow`, programme F).
 
@@ -52,7 +52,7 @@ If `w` is hidden, there is a constant `C` such that in every finite copy the par
 1. **Which groups are whole hidden parts?** Theorem 3 answers this for finitely generated residually finite groups. A group with trivial shadow is its own hidden part. What about the rest: is there an intrinsic description of all countable groups `N` with `N = Rad_sof(G)` for some `G`?
 2. **The first test case.** Can a finitely generated sofic group without center be the whole hidden part of a group? By Theorem 1 its automorphism group cannot be sofic. In the example of Theorem 2 we only know that a part is hidden. Without "finitely generated" the answer is yes, by the finitary alternating group. *Attempt.* It would be enough to have a finitely generated simple sofic group `S` with a sofic group `Q` of automorphisms such that `S x| Q` is not sofic (the lemma in `finitary-alternating-group-is-a-whole-hidden-part`). A natural candidate is the alternating full group (Nekrashevych) of a minimal action of the solvable group `M` of Theorem 2 on the Cantor set. If the action is normalized by the nonsofic group and faithful for it, all is well except finite generation, for which the action of `M` must be expansive. Frisch, Seward and Zucker, https://arxiv.org/abs/2203.04875, find free flows of a countable group on which a given infinite normal subgroup acts minimally; expansiveness for the normal subgroup is what is missing.
 3. **The same for matrices.** The criterion of Theorem 1 for groups without center holds for every class `P`, but Theorem 2 and the examples with center are for sofic groups. Is there a finitely generated amenable group whose automorphism group is not hyperlinear? Which orders can a central element have that is hidden from all matrix models?
-4. **One number.** Compute the constant `C`, or any explicit upper bound, for one hidden word in one finitely presented group. It would be the first explicit inequality of this kind that we know, and a gap for a concrete test.
+4. **One number.** Compute the constant `C`, or any explicit upper bound, for one hidden word in one finitely presented group. We have no such number yet. It would give a concrete test with a proven gap.
 
 ## Who can use this
 
