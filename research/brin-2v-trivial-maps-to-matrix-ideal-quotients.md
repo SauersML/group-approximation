@@ -23,7 +23,7 @@ This is Theorem 1 of `research/artifacts/two-tapes-illustrated/ideal.tex`.
 - `J` = sequences that tend to zero in operator norm: `2V` is not MF, where MF means that the group embeds in the unitary group of a norm corona of matrices, with no condition on traces.
 - `J` = sequences that tend to zero in normalized Hilbert--Schmidt norm: `2V` is not hyperlinear, and so not sofic.
 
-**How far it was checked: three of three reviews done (16 December 2026).** Three AI agents have refereed exactly this text, separately, and each found it correct. None of them found a gap. The figures were not checked.
+**How far it was checked: three of three reviews done (16 December 2026).** Three AI agents have refereed exactly this text, separately, and each found it correct. None of them found a gap. The second reader also compared both figures with the text: they agree. The PDF next to the source is byte for byte what the reviewed source gives.
 - `research-reviews/two-tapes-illustrated-ideal.md`: line by line. This reader had seen the text and neighbouring files before.
 - `research-reviews/two-tapes-illustrated-ideal-second.md`: line by line and blind, with every step derived again and explicit constants.
 - `research-reviews/two-tapes-illustrated-ideal-third.md`: blind, by attack. It runs the argument on Thompson's group `V`, on infinite-dimensional representations, on sofic pieces of `2V` and on ideals that are not closed, and names the line that stops each attack.

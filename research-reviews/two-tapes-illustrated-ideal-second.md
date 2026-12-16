@@ -10,8 +10,9 @@ SHA-256 of the file: `b004fd35145ff8b1530c7a8a15e3b95eb81c246f02877294c61e51f7b9
 
 Read: all 217 lines, in order. I derived every mathematical step from line 27 to line 206 again.
 
+Figures and PDF: these files were not in my folder during the first round. They were given to me later. I have now checked both figures and the PDF against the source. See section 6. The verdict did not change.
+
 Not checked:
-- The two figures. `tape.pdf` and `room.pdf` were not in my folder. I checked only the statements in the captions (lines 50 and 72).
 - The cited papers. I did not open them. I take as known that 2V is finitely generated and simple.
 - The remark about the paper of Sauer and Schesler (line 208). The proof does not use it.
 - I looked at no other review, note or formalisation, and I made no web search.
@@ -144,6 +145,7 @@ Plain Python, less than a second each, in my folder. They are evidence only.
 - `group_check.py`: Lemma 3 for 60 random involutions with words of variable length and m = 0..4, tested on random points. Also every line of the table on line 87, the intertwining by U_A W_i, U_A(D) in D, U_A^-1(A) in A, the supports of g^-1Dg and p_j^-1p_0Dp_0^-1p_j, and the noncommuting pair. Both orientations, n = 2,3,4, m = 1,2,3. No failure.
 - `linalg_check.py`: d = 2, 3. Reciprocity and closed formula (error 2e-15), minimality, the 2-Lipschitz bound, identity (2) (error 1.3e-15), the Bessel step, and the whole chain of steps 30-33 with my constants. Also the completion step (marginals, distance, energy factor). No failure.
 - `smooth_check.py`: the operator steps of Lemma 4 on a tensor power with four commuting copies, the splitting identity for operators that do not commute, and the numerical constants of steps 24 and 28. No failure.
+- `figure_check.py` and `stream_check.py`: the figures against the maps, and the supplied figures against their scripts. See section 6. No failure.
 
 ## 5. Problems found
 
@@ -164,6 +166,74 @@ Plain Python, less than a second each, in my folder. They are evidence only.
 - Line 175. The sentence on padded and doubled coordinates is very short. Step 28 shows what it means.
 - Line 186. The constants from the mixture weights (4 and 8) are left out. This is harmless.
 
-## 6. Weakest point
+**Figures:** no figure is wrong, and none is used in the proof. Suggested changes, in order of use to the reader (details in section 6):
+- Figure 1, line 50: say that "transfer, act, undo" works only because a flip does not read the spare tape.
+- Figure 1: add a colour key and tint a second column.
+- Figure 2: say that a coloured line is reversed, not fixed. Name the x- and y-axes.
+- Embed the font of Figure 1.
+
+## 6. Figures and PDF
+
+I looked at rendered images of all nine pages of `figures/ideal.pdf`, and at larger images of both figures. I computed positions from the maps in the text, not from the drawing scripts.
+
+### Figure 1 (tape.pdf, page 2, lines 48-51): agrees with the text
+
+Convention: a top-tape prefix p is the horizontal interval of length 2^-|p| that starts at 0.p. A spare-tape prefix is the same, upward from the bottom. Colour follows the point: it is the fourth top bit of the original input. The strong colours mark the inputs with address 110.
+
+Outlined box, by hand with F(cu,v) = (u,cv):
+
+| Panel | Prefixes | Horizontal | Vertical | Colour |
+|---|---|---|---|---|
+| upper left | (1100, 01) | 12/16 to 13/16 | 1/4 to 1/2 | teal, left part of column 110 |
+| upper right | (0, 01101) | 0 to 1/2 | 13/32 to 14/32 | teal, left part of row 011 |
+| lower right | (1, 01101) | 1/2 to 1 | 13/32 to 14/32 | teal, right part of row 011 |
+| lower left | (1101, 01) | 13/16 to 14/16 | 1/4 to 1/2 | teal, right part of column 110 |
+
+The box has area 1/64 in every panel. The picture shows these four boxes, and the "Top" and "Spare" words printed at each panel are these prefixes.
+
+Three further inputs, (top, spare) = (0010,10), (1101,11), (0111,00), each followed by 10000. Position as (right, up):
+
+| Input | Upper left | Upper right | Lower right | Lower left | Colour in all four |
+|---|---|---|---|---|---|
+| (0010,10) | (.156,.625) | (.250,.578) | (.750,.578) | (.219,.625) | pale teal |
+| (1101,11) | (.844,.875) | (.750,.484) | (.250,.484) | (.781,.875) | amber |
+| (0111,00) | (.469,.125) | (.750,.766) | (.250,.766) | (.406,.125) | pale amber |
+
+The picture has the right colour at all twelve places. `figure_check.py` did the same for 16000 random points on the image of page 2. No point had a wrong colour. 2052 points fell on a white line, an outline or a colour edge and were not judged. All four outlines are where the table says.
+
+Labels: columns 000 to 111 from left to right, rows 000 to 111 from bottom to top. Both are right. The highlighted labels are 110, 011, 011, 110. Arrows: right, down, left. They agree with "clockwise from the upper left", and their texts are right.
+
+Caption, sentence by sentence: "eight jobs" (eight columns), reading order, directions, colours, "column 110 becomes row 011", "divides every row at the same line", "swaps the two sides of every row", "restores the spare tape and swaps the two sides of every original column", and the outline from (1100,01) to (1101,01). All true.
+
+### Figure 2 (room.pdf, page 3, lines 70-73): agrees with the text
+
+A(x,y,z) = (-x,y,z) and B(x,y,z) = (y,x,z).
+- A sends (1,0) to (-1,0). B sends (1,-1) to (-1,1). These are the tips of the teal and of the amber arrow. A fixes (0,1), B fixes (1,1), and both fix (0,0,1).
+- Right panel, measured on page 3: teal tips at (-1.03,0) and (1.03,0), amber tips at (-1.02,1.02) and (1.02,-1.02). The arrowheads go slightly past the ends. The four printed coordinates are right and stand level with their tips.
+- Left panel: x runs right and slightly down, y runs right and up, z runs up. This is a right-handed view from above. The tips (1,0), (-1,0), (1,-1), (-1,1) are where this projection puts them. The z-axis is dashed where the plane hides it.
+- Caption, sentence by sentence: all true. A then B: (1,0) -> (-1,0) -> (0,-1). B then A: (1,0) -> (0,1) -> (0,1).
+- The picture fits line 63. The arrows are the two minus eigenspaces. Their span has dimension k = 2, the dropped line is fixed by both, and r = 2. Each minus eigenspace has dimension 1 = k/r, so ||V-I||^2 = 2 = 4/r.
+
+### What a reader of the pictures alone could get wrong
+
+None of this is an error in a picture. The text or the caption corrects the first three.
+1. Figure 1 suggests "transfer, act, undo" as a method for every switch. This is false for a switch that reads the spare tape. Example with one address bit and s = "flip the first top bit if the spare tape begins with 1". On the input (0010..., 10...) the true simultaneous program gives (0110..., 10...). But F^-1 s F gives back (0010..., 10...), because s then reads the transferred address bit. That is why Lemma 3 needs Y, H and X. Line 77 says "not just a bit flip", but far from the figure. Fix: add to the caption "This works because a flip does not read the spare tape. Lemma 3 treats arbitrary switches."
+2. Figure 1 has no colour key. A reader may take teal for "the fourth bit is 0 now". In the lower panels teal stands at 1. Fix: a key "colour = original fourth bit".
+3. Figure 2 does not say what a coloured line means. A reader may take it for a mirror line that stays fixed. Then A would be (x,y) -> (x,-y), which is wrong. Fix: write "A reverses this arrow", or draw the two mirror lines thin and dashed.
+4. Figure 1 follows only one address. The pale strips are all alike, so one cannot see that, for example, column 001 becomes row 100. Fix: give a second column its own tint.
+5. Figure 2 has no names on the x- and y-axes, although the caption uses x and y. The coordinate labels stand outside the square, whose edge is at 1.23 and not at 1. Fix: name the axes and put the labels at the tips.
+
+Cosmetic: the white guide lines in Figure 1 look like gaps but have no meaning. In the left panel of Figure 2 the solid part of the lower z-axis starts about 1 pt above the edge of the plane. Neither figure is cited by number in the text. The font of Figure 1 (Helvetica-Bold) is not embedded, neither in `tape.pdf` nor in `ideal.pdf`, so the labels depend on the viewer. Here they appear in a lighter substitute font, and all are legible.
+
+### The PDF against the source: confirmed
+
+- `figures/ideal.tex` is byte for byte the file that I reviewed.
+- I built it again in `build/` with Tectonic 0.17.0, with the two supplied figure files, and with the clock set to the creation time stored in the PDF (`SOURCE_DATE_EPOCH=1797353351`, that is 2026-12-15 10:49:11 CST). The result is byte for byte equal to `figures/ideal.pdf`. Both have SHA-256 `ba10e59c316b778f20f687330fafed7a8d7eadcf5f81a2b89f2b268bd431d87c`.
+- So there is no difference at all. As a double check, the text of all nine pages (`pdftotext -layout`) and the images of all nine pages at 150 dpi are also equal.
+- I ran `tape.py` and `room.py` again in `regen/`. The new files are not byte for byte equal to the supplied figures. `tape.pdf` was compressed after the script wrote it, and `room.pdf` has another packing and another date. The drawing commands of each page are byte for byte equal (11566 and 6999 bytes, up to white space at the end), and the images at 72, 200 and 300 dpi are equal.
+
+What this shows: the supplied PDF is exactly what this source and these two figures give. No sentence, formula or picture was changed afterwards. What it does not show: who built the file or when (a stored date can be set freely), that the copy on any web page is this same file (I compared only the copy in my folder), or that the mathematics is right (that is sections 1 to 3).
+
+## 7. Weakest point
 
 Lemma 5 (lines 133-154) with its use on lines 173-175 is the most delicate part. It carries all the uniformity: the energy must return below the same alpha, the constant C_n must be fixed before the magnification, m must be common to both orientations, and all errors must be independent of the number of entries. I checked each of these and they hold. The text is very dense there, and a reader can easily miss that the order of choices is essential. The compactness step on line 171 is the only place where finite matrix size is needed.
