@@ -39,7 +39,7 @@ A finite quantum group stands here for the discrete quantum group whose function
 
 **Sources.** Hyperlinear quantum groups and the lemma that Connes embeddable traces are closed under convolution: Brannan–Collins–Vergnioux, arXiv:1412.7788, §3.2. Topological generation of `O_N^+`, `U_N^+`: Chirvasitu, arXiv:1904.03974, Theorems `th.o`, `th.u`; of `S_N^+`, `N >= 5`: Brannan–Chirvasitu–Freslon, arXiv:1808.08611, Theorem `th.top-gen`; maximality of `S_4` in `S_4^+`: Banica–Bichon, arXiv:math/0703118. Finite quantum groups that are not quantum permutation groups: Banica–Bichon–Natale, arXiv:1104.1400. That the duals of `O_N^+`, `U_N^+`, `S_N^+` are hyperlinear, even residually finite, was known from these papers.
 
-We found no earlier definition of a sofic discrete quantum group. Searched on 2026-12-16: this repository; the web for sofic discrete quantum groups, soficity and quantum permutations, hyperlinear and residually finite quantum groups; the sources of the papers above. A 2022 thesis of L. Troupel on sofic groups has a short section headed "What about quantum groups?", which we could not open.
+We found no earlier definition of a sofic discrete quantum group. Searched on 2026-12-16: this repository; the web for sofic discrete quantum groups, soficity and quantum permutations, hyperlinear and residually finite quantum groups; the sources of the papers above. A student memoir of A. Troupel, *Sofic groups and surjonctivity* (ENS, 2022), has a paragraph headed "What about quantum groups?" (6.11); it speaks of hyperlinear and residually finite quantum groups and gives no definition of sofic ones.
 
 ## Attempts
 
