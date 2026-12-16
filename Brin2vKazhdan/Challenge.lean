@@ -41,7 +41,8 @@ unitary operators) are Mathlib's. The rest is defined in the shared block.
   mapped by one prefix replacement onto a dyadic rectangle. In dimension two every such partition is a pattern.
   All of this gives the group defined here: a finite partition yields the local condition at once, and in the
   other direction the square is compact, so finitely many rectangles suffice, and they can be refined to a
-  grid of `2^N` by `2^N` cells. The last equivalence is proved in `Brin2vKazhdan/ModelTests.lean`.
+  grid of `2^N` by `2^N` cells. The equivalence of the local condition with a table on such a grid is proved in
+  `Brin2vKazhdan/ModelTests.lean`; the comparison with patterns and arbitrary partitions is the argument given here.
 * The elements are taken as permutations of the square, not as homeomorphisms. Nothing changes: a
   permutation that is locally a prefix replacement is continuous, and so is its inverse.
 * The group carries the discrete topology, as is implicit in the question. Its compact subsets are the finite ones, so the
