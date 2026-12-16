@@ -22,8 +22,8 @@ but `L(F_2 x Z/2)` has a centre and `L((F_2 x Z/2) * Z)` is a factor.
 **Known.**
 
 - *Absorption implies `beta_1^(2)(G) > 0`* for infinite finitely presented sofic `G`: otherwise
-  `L(G)` is strongly 1-bounded (Shlyakhtenko, arXiv:1604.08606), and `L(G * Z)` is not.
-  Details in Section 5 of `kleinian-absorption-from-smooth-boundary-functions`.
+  `L(G)` is strongly 1-bounded and `L(G * Z)` is not
+  (`no-free-absorption-when-first-betti-vanishes`).
 - *Conversely* for free products of two infinite groups (Shlyakhtenko, arXiv:2610.19590), for
   torsion-free convex cocompact Kleinian groups
   (`kleinian-factor-absorbs-iff-limit-set-not-sphere`), and for torsion-free
@@ -34,6 +34,20 @@ but `L(F_2 x Z/2)` has a centre and `L((F_2 x Z/2) * Z)` is a factor.
 Where I looked (2026-12-15): arXiv:2610.19590v2, the OpenAI preprint, the newest arXiv
 papers on free group factors, and two web searches. No other result on one-ended
 groups was found.
+
+**Tests.** The equivalence passes the following ones, all with first L2-Betti number zero
+and no absorption, and without any use of soficity: groups with property (T), products
+of two infinite groups, and groups with an infinite amenable normal subgroup
+(`no-free-absorption-when-first-betti-vanishes`). On the other side, a free product
+`A * B` of two infinite property (T) groups has positive first L2-Betti number and absorbs.
+So the rigidity of the free factors does not prevent absorption.
+
+**Is soficity needed in the statement?** It is used only to show that zero implies no
+absorption. The known proof needs that `G` is hyperlinear and that its relations satisfy the
+determinant conjecture; for nonhyperlinear groups there are no matrix models to count.
+The candidate that does not count matrices is Peterson's L2-rigidity (arXiv:math/0605033): `L(G * Z)` is
+never L2-rigid, and nonamenable II_1 factors that are not prime, or have property Gamma,
+or have property (T), are.
 
 ## Attempts
 
@@ -57,3 +71,12 @@ groups was found.
    `c_f(h)(j)` is only of size `1/|j-h|` on `Z^2`. *What would revive it:* functions `f` that
    are flat to second order at all parabolic points, uniformly in the size of the
    horoballs. Not worked out.
+4. **Prove "zero implies no absorption" without soficity, through L2-rigidity.** One would
+   like: if `G` is nonamenable and `beta_1^(2)(G) = 0` then `L(G)` is L2-rigid, or at least every
+   closable derivation of `L(G)` into multiples of the coarse bimodule vanishes in
+   Peterson's sense. *Where it breaks:* such a derivation is defined only on some weakly
+   dense *-subalgebra of `L(G)`. Such a
+   subalgebra need not contain any `u_g`, so the derivation does not restrict to a cocycle on
+   `G`, and `H^1(G; l^2(G)) = 0` cannot be applied. In the known cases property (T), a
+   tensor splitting or property Gamma replaces this restriction. *What would revive it:* a
+   way to smooth a derivation of `L(G)` so that it becomes nearly a cocycle on `G`.

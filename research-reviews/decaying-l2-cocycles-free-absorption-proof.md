@@ -13,3 +13,5 @@ A fresh referee, asked to break the proof and not told any opinion, checked all 
 **Repairs asked for and made.** Version of the source for the words `v_m`; `t_k` only for `k >= 2`; right `K`-space and finitely many relators; "non-inner"; strong convergence of the adjoints; what the second prerequisite is used for.
 
 **Weakest point.** The analytic weight rests on the first prerequisite. Inside this file the most delicate place is the order of choices in Step 4.
+
+**Second look (2026-12-16), only at the rewritten Step 6.** The step now treats `L(G * F_n)` for all `1 <= n <= infinity` directly, and the prerequisite on free group factors was dropped. Same referee, verdict: correct. The order of choices (`v_k` first, `alpha_1` applied first), the case `n = infinity`, and the surjection from the Baire argument were checked, and that the isomorphism theorem for free group factors is used nowhere. So "two prerequisites" above now reads "one prerequisite".

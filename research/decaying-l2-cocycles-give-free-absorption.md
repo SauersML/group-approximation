@@ -22,9 +22,14 @@ sum_x |c(s)(x)|^2 e^{2 eps |x|} < infinity.
    `xi` real in `l^2(G)`, are dense in the space `Z^1` of all real cocycles
    `G -> l^2(G)` (norm: `l^2` norms of the values on the generators).
 
-Then for every finite `E` in `G` and `eta > 0` there is a trace-preserving isomorphism
-`Phi` from `L(G)` onto `L(G * Z) = L(G) * L(Z)` with `||Phi(u_g) - u_g||_2 < eta` for `g`
-in `E`. Consequently `L(G) = L(G * F_n)` for all `1 <= n <= infinity`.
+Then for every `1 <= n <= infinity`, every finite `E` in `G` and `eta > 0` there is a
+trace-preserving isomorphism `Phi` from `L(G)` onto `L(G * F_n) = L(G) * L(F_n)` with
+`||Phi(u_g) - u_g||_2 < eta` for `g` in `E`.
+
+**What it rests on.** The theorem that all free group factors are isomorphic is
+not used, also not for `n = infinity`. For `G = F_k`, `k >= 2`, the statement contains that
+theorem for integer and infinite rank; the strategy (a small cocycle, one long word, a limit) is taken from its two
+proofs, see `free-group-factors-are-all-isomorphic`.
 
 **Condition 2 follows from a spectral gap.** It holds if `G` is finitely presented
 and `H^2(G; l^2(G))` is Hausdorff. Equivalently: the Fox matrix `J` of a finite

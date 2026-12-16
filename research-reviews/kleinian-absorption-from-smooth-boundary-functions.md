@@ -13,3 +13,5 @@ A fresh referee, asked to break the proof and not told any opinion, took the pre
 **Repairs asked for and made.** The radial distance estimate and the bounded distance of `z(x)` and `z(xs)` in Section 2; order of constants in display (1); a false superlative in the statement was deleted; the 3-manifold translation is now argued; Schottky and Fuchsian cases are named; the fibre group example shows that convex cocompactness matters.
 
 **Weakest point.** The prerequisite carries all the operator algebra. Inside this proof it is the third edge type in Section 2.
+
+**Change on 2026-12-16.** The argument for lattices (Section 5) moved to `no-free-absorption-when-first-betti-vanishes`, part 1, where a second fresh referee (no-absorption-referee) checked it, together with what remains of Section 5 here. Verdict: correct.

@@ -14,8 +14,8 @@ group of orientation preserving isometries of hyperbolic 3-space, with limit set
 `Lambda`.
 
 - If `Lambda` is not the whole sphere, then `L(G) = L(G * F_n)` for all
-  `1 <= n <= infinity`. The isomorphism `L(G) -> L(G * Z)` can be chosen as close to
-  the inclusion as one likes on any finite subset of `G`.
+  `1 <= n <= infinity`. The isomorphism can be chosen as close to the inclusion as one
+  likes on any finite subset of `G`.
 - If `Lambda` is the whole sphere, that is, if `G` is a cocompact lattice, then `L(G)`
   and `L(G * Z)` are not isomorphic.
 
@@ -31,8 +31,20 @@ sphere exactly if `N` is closed: compare cohomological dimension 3 with at most 
 **Why it is of interest.** If `N` is a compact hyperbolic manifold with nonempty totally
 geodesic boundary, `pi_1 N` is one-ended and does not split over a cyclic group (its
 limit set is a Sierpinski carpet; Bowditch). Still its von Neumann algebra is that of
-its free product with any free group. For Schottky groups the theorem is the
-isomorphism of the free group factors, which is an input here and not new.
+its free product with any free group. For Schottky groups the theorem is the known
+isomorphism of the free group factors.
+
+**What each direction rests on.** Neither direction uses the theorem that all free
+group factors are isomorphic.
+
+- *Not the sphere, so absorption:* a construction. Outside inputs are Sullivan's and
+  Ahlfors' theorems on limit sets and the strong Atiyah conjecture for 3-manifold
+  groups (Kielak-Linton). Random matrices and soficity play no role.
+- *The sphere, so no absorption:* an invariant, free entropy dimension in the form of
+  strong 1-boundedness (Jung, Hayes, Shlyakhtenko). It counts matrix models, so it uses
+  that lattices are residually finite. Coarser invariants do not see the difference: `G` and
+  `G * Z` are both ICC hyperbolic groups, so both factors are strongly solid (Chifan-Sinclair),
+  hence prime and without Cartan subalgebra, and neither has property (T).
 
 **Any dimension.** The first part holds for every torsion-free nonelementary convex
 cocompact discrete group `G` of isometries of `H^n` with critical exponent

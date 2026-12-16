@@ -6,6 +6,7 @@ title: Lipschitz functions on the closed ball give exponentially decaying cocycl
 target: kleinian-factor-absorbs-iff-limit-set-not-sphere
 requires:
   - decaying-l2-cocycles-give-free-absorption
+  - no-free-absorption-when-first-betti-vanishes
 ---
 
 Use the ball model of `H^n`, with closed ball `B` and Euclidean distance `|.|`. Let `o`
@@ -119,15 +120,7 @@ hypotheses of `decaying-l2-cocycles-give-free-absorption` hold.
 ## 5. Lattices
 
 Let `Lambda` be the sphere. Then the convex hull is `H^3` and `G` is a cocompact
-lattice. So `G` is finitely presented, residually finite (Malcev), hence sofic, and
-`beta_1^(2)(G) = 0` (Dodziuk: the L2 Hodge-de Rham theorem, and there are no
-`l^2`-harmonic 1-forms on `H^3`). By Shlyakhtenko,
-*Von Neumann algebras of sofic groups with beta_1^(2) = 0 are strongly 1-bounded*
-(J. Operator Theory 85 (2021), arXiv:1604.08606, Theorem 3.2), `L(G)` is strongly 1-bounded. By
-Jung (GAFA 17 (2007), Corollary 3.5 of the arXiv version) every finite generating tuple of a strongly 1-bounded
-algebra has `delta_0 <= 1`. But `H = G * Z` is residually finite, and by Shlyakhtenko,
-*Lower estimates for microstates free entropy dimension* (arXiv:0710.4111, Theorem 3),
-`delta_0(H)` is at least the dimension over `L(H)` of the closure of the space of cocycles
-`H -> CH`. For `xi, eta` in `CH` there is such a cocycle, equal to `(g-1) xi` on `G` and to
-`(g-1) eta` on `Z`. As `G` and `Z` are infinite these give dimension 2. So `L(H)` is not
-strongly 1-bounded, and `L(G)` and `L(H)` are not isomorphic.
+lattice. So `G` is infinite, finitely presented and residually finite (Malcev), hence
+sofic. And `beta_1^(2)(G) = 0` (Dodziuk: the L2 Hodge-de Rham theorem, and there are no
+`l^2`-harmonic 1-forms on `H^3`). By part 1 of
+`no-free-absorption-when-first-betti-vanishes`, `L(G)` and `L(G * Z)` are not isomorphic.
