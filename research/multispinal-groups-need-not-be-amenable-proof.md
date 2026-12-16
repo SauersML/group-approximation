@@ -8,7 +8,7 @@ requires:
   - contracting-group-that-is-not-amenable
 ---
 
-Notation as in the target. Elements act from the left, `[a,b] = a b a^-1 b^-1`. `g|x` is the section of `g` at the letter `x`: what `g` does behind `x`. `g_x` is the automorphism that does `g` behind `x` and fixes all words that do not begin with `x`; for words, `g_(wx) = (g_x)_w`. For `t in Q`: `t g_x t^-1 = g_(tx)`. If `g` fixes all letters, then `t g t^-1` fixes all letters, and its section at `x` is `g|(t^-1 x)`. Let `P = Y u F`. "T-page" means `three-marked-letters-are-not-amenable-proof`; the argument of Sections 2 and 3 comes from there and is written out here. "MS" means arXiv:2409.02359v4. The page on the first example is used only for item 5.
+Notation as in the target. Elements act from the left, `[a,b] = a b a^-1 b^-1`. `g|x` is the section of `g` at the letter `x`: what `g` does behind `x`. `g_x` is the automorphism that does `g` behind `x` and fixes all words that do not begin with `x`; for words, `g_(wx) = (g_x)_w`. For `t in Q`: `t g_x t^-1 = g_(tx)`. If `g` fixes all letters, then `t g t^-1` fixes all letters, and its section at `x` is `g|(t^-1 x)`. Let `P = Y u F`. "T-page" means `three-marked-letters-are-not-amenable-proof`; the argument of Sections 2 and 3 comes from there and is written out here. "MS" means arXiv:2409.02359v4. The page on the first example is used only for item 5 (and for the second proof by covering, which stands on the page of the claim).
 
 `m : Q -> m(Q)` is an isomorphism, and
 
