@@ -77,7 +77,7 @@ Call a residue class `r + mℤ` with `0 ≤ r < m` a *box*. The *canonical map* 
 
 `comparator-kourovka-17-59.json` names the two compared theorems. The workflow `Palomar package`
 builds the package, prints the axioms of the compared theorems (only `propext`, `Classical.choice`
-and `Quot.sound` are allowed) and runs the complete Palomar preflight.
+and `Quot.sound` are allowed) and, when the commit message asks for it, runs the complete Palomar preflight.
 `Kourovka1759/ModelTests.lean` tries every definition on known examples and is not part of the
 statement.
 
