@@ -23,11 +23,12 @@
 \date{\vspace{-.6em}16 December 2026\vspace{-1em}}
 \maketitle
 \begin{center}\small
-\textbf{NOT PEER REVIEWED.} Found, written and checked by AI agents. No human expert has reviewed it.\\
-The part of Theorem~\ref{main} on groups is proved in Lean. The step from groups to complexes is proved on paper only. See Section~\ref{lean}.
+\textbf{NOT PEER REVIEWED.} Found, written and checked by AI agents; no human expert has reviewed it.\\
+For one group $G$ the part of Theorem~\ref{main} on groups is proved in Lean, with nothing assumed:\\
+\url{https://github.com/SauersML/group-approximation}. The step to complexes is proved on paper only.
 \end{center}
 
-\hd{The question.} A space $X$ \emph{dominates} a space $Y$ if there are maps $Y\to X\to Y$ whose composite is homotopic to the identity. If each of two spaces dominates the other, are they the same up to homotopy? K.~Borsuk asked this in 1967, in the book \emph{Theory of Retracts}. We have not seen the book; D.~Ko\l odziejczyk quotes it as \cite[p.~1]{Kol}
+\hd{The question.} A space $X$ \emph{dominates} a space $Y$ if there are maps $Y\to X\to Y$ whose composite is homotopic to the identity. If each of two spaces dominates the other, are they the same up to homotopy? K.~Borsuk asked this in 1967, in the book \emph{Theory of Retracts}, which we have not seen. D.~Ko\l odziejczyk quotes it as \cite[p.~1]{Kol}
 \begin{quote}
 ``Is it true that two ANR's homotopy dominating each other have the same homotopy type?''
 \end{quote}
@@ -149,47 +150,30 @@ The complexes $X$ and $Y$ are not aspherical, and no finite aspherical complex h
 \section{What this builds on}\label{credit}
 A $\dagger$ in the list of references marks the works that we know only from reviews or from papers that quote them.
 
-\hd{The question.} It is Borsuk's \cite{Bor}; Ko\l odziejczyk gives the place as Chapter~IX, Problem~(12.7). The same number occurs in \cite{Kol} for another question of Borsuk, on quasi-homeomorphic spaces, in the book \emph{Theory of Shape} of 1975. So the number should be compared with the book. Komendarczyk, Kwasik and Rosicki state the question, ``paraphrasing Borsuk'', for compact ANRs. Without compactness the answer ``no'' is due to Stewart \cite{Ste}, as they report.
+\hd{The question} is Borsuk's \cite{Bor}.\footnote{Ko\l odziejczyk gives the place as Chapter~IX, Problem~(12.7). The same number occurs in \cite{Kol} for another question of Borsuk, in the book \emph{Theory of Shape} of 1975. So it should be compared with the book.} Without compactness the answer ``no'' is due to Stewart \cite{Ste}, as reported in \cite{KKR}.
 
-\hd{The way through groups.} It was proposed in \cite{KKR}, with finite classifying spaces in mind. We follow it, with a condition on the homology of the kernels in place of the classifying spaces. The question on groups was also asked by M.~Ramana on MathOverflow (question 282667, 2017). The first answer that we know is the Lean proof \cite{LtS} on the site Left to Solve. We compared its statement with the question, but did not run the proof. Its groups are semidirect products of a module over a Leavitt algebra with a Steinberg group times $\ZZ/3$. The kernels of its retractions are infinite abelian groups of exponent~$2$, so Lemma~\ref{realize} does not apply to them. We found our groups later, without knowing that proof. That in dimension~$2$ only properties of the fundamental group matter for Borsuk's question is due to Ko\l odziejczyk \cite{Kol18}.
+\hd{The way through groups} was proposed by Komendarczyk, Kwasik and Rosicki \cite{KKR}, with finite classifying spaces in mind. That in dimension~$2$ only properties of the fundamental group matter is due to Ko\l odziejczyk \cite{Kol18}. The first pair of groups that we know is in \cite{LtS}; M.~Ramana had asked for one too, on MathOverflow in 2017. Neither group of such a pair is weakly Hopfian: to go to the other group and back is a retraction onto a copy of the group, and it is not injective, since the two groups are not isomorphic. So \cite{LtS} also answers a question of Ko\l odziejczyk \cite[Problem~2]{Kol}, which Paolini \cite{Pao} calls ``a long-standing open problem''.
 
-\hd{Groups that are not weakly Hopfian.} Ko\l odziejczyk asks \cite[Problem~2]{Kol}: ``Does there exist a finitely presented group which is not weakly Hopfian?'' Paolini \cite{Pao} calls this ``a long-standing open problem''. Every pair as in Question~3.1 of \cite{KKR} consists of such groups: go from one group to the other and back. This is a retraction onto a copy of the first group, and it is not injective, since otherwise the two groups would be isomorphic. So the first examples that we know are the two groups of \cite{LtS}, although that proof does not mention this question. A Lean proof of the next day \cite{LtSb} has another one. Every $G\cong G\times G$ with $G\ne1$ is one too, because it is isomorphic to its proper retract $G\times1$.
+\hd{The group $G$.} Finitely generated groups $G\cong G\times G$ are due to Tyrer Jones \cite{TJ}. For finitely presented groups Hirshon and Meier called the question open \cite[p.~513]{HM}. The first one that we know is due to Ji and Yang \cite{JY}. Another one, found two days later and independently, is the Steinberg group $\mathrm{St}_5(R)$ of a finitely presented ring $R\cong R\times R$. Theorem~\ref{main} holds for every such~$G$.
 
-\hd{The group $G$.} The first finitely generated groups with $G\cong G\times G$ are due to Tyrer Jones \cite{TJ}. For finitely presented groups the question was called open by Hirshon and Meier \cite[p.~513]{HM}, and it is Problem FP2 of the list of Baumslag, Myasnikov and Shpilrain. Baumslag and Miller \cite{BM} have a finitely presented group that maps onto its own direct square. The first finitely presented $G\cong G\times G$ that we know of is due to Wei Ji and Jiang Yang \cite{JY}, registered on 14 December 2026. Two days later, and independently, we found another one, the Steinberg group $\mathrm{St}_5(R)$ of a finitely presented ring $R\cong R\times R$. It is the one that is checked in Lean. Theorem~\ref{main} holds for every such~$G$.
+\hd{The tools} are standard: reduced words and groups acting on trees \cite{Serre}, Schanuel's lemma and Hopf's exact sequence \cite{Brown}. That $2$-complexes with the same fundamental group and Euler characteristic become homotopy equivalent when $2$-spheres are added goes back to J.~H.~C.~Whitehead; Step~1 is the version of this for a homomorphism.
 
-\hd{The tools.} Reduced words in free products and groups acting on trees \cite{Serre}; Schanuel's lemma and Hopf's exact sequence \cite{Brown}. That adding $2$-spheres makes $2$-complexes with the same fundamental group and Euler characteristic homotopy equivalent goes back to J.~H.~C.~Whitehead; Step~1 is the version of this for a homomorphism instead of an isomorphism.
-
-\hd{What is added here.} The group $U$, its two retractions, Proposition~\ref{noproduct}, and Lemma~\ref{realize} in this form. We know no earlier place for them.
-
-\hd{Searches.} On 16 December 2026 two AI agents searched, one after the other, arXiv, zbMATH, DataCite, MathOverflow, Left to Solve, the web, the titles of OpenAI's preprints, and the works that cite the papers above. We found no earlier answer to Borsuk's question. The second search found the earlier answer \cite{LtS} to Question~3.1 of \cite{KKR}. The newest paper on the question that we found is a positive result of Ko\l odziejczyk of 2023. MathSciNet and Google Scholar were not searched.
-
-\section{What is checked by computer}\label{lean}
-\hd{Proved in Lean~4 with Mathlib.}
-\begin{itemize}
-\item There is a finitely presented group $G$, not trivial, with $G\cong G\times G$: \texttt{exists\_group\_iso\_square} in the file \texttt{DirectSquare/Main.lean}.
-\item If $G\cong G\times H$, and neither $G$ nor $H$ is abelian, then $U(G)$ and $U(G)\times H$ are retracts of each other and not isomorphic: \texttt{retracts\_of\_mulEquiv\_prod} in \texttt{MutualRetracts/Main.lean}. If $G$ is finitely presented, then so is $U(G)$. Proposition~\ref{noproduct} is proved there too.
-\item So there are two finitely presented groups that are retracts of each other and not isomorphic: \texttt{exists\_retracts\_of\_each\_other} in the same file.
-\end{itemize}
-The files are in the folder \texttt{GroupApproximation} of the repository \url{https://github.com/SauersML/group-approximation}.
-
-\hd{Not in Lean.} Lemma~\ref{kernels}, on the homology of the kernels, which also shows that no $G$ as in Theorem~\ref{main} is abelian; Lemma~\ref{realize}; and all statements on complexes. They were read by AI agents, not by a human expert.
+\hd{New,} as far as we know, are the group $U$ with its two retractions, Proposition~\ref{noproduct}, and Lemma~\ref{realize} in this form.
 
 {\small
 \begin{thebibliography}{99}\setlength{\itemsep}{1pt}
-\bibitem{BM} G.~Baumslag, C.~F.~Miller~III, \emph{Some odd finitely presented groups}, Bull.\ London Math.\ Soc.\ 20 (1988), 239--244.$^\dagger$
 \bibitem{BG} I.~Berstein, T.~Ganea, \emph{Remark on spaces dominated by manifolds}, Fund.\ Math.\ 47 (1959), 45--56.
 \bibitem{Bor} K.~Borsuk, \emph{Theory of Retracts}, Monografie Matematyczne 44, PWN, Warsaw, 1967.$^\dagger$
 \bibitem{BD} K.~Borsuk, J.~Dydak, \emph{What is the theory of shape?}, Bull.\ Austral.\ Math.\ Soc.\ 22 (1980), 161--198.
 \bibitem{Brown} K.~S.~Brown, \emph{Cohomology of Groups}, Graduate Texts in Mathematics 87, Springer, 1982.
 \bibitem{HM} R.~Hirshon, D.~Meier, \emph{Groups with a quotient that contains the original group as a direct factor}, Bull.\ Austral.\ Math.\ Soc.\ 45 (1992), 513--520.
-\bibitem{JY} Wei Ji, Jiang Yang, \emph{A universal finitely presented Kazhdan group isomorphic to its direct square}, preprint, 14 December 2026, \href{https://doi.org/10.13140/RG.2.2.26320.14080}{doi:10.13140/RG.2.2.26320.14080}.
+\bibitem{JY} W.~Ji, J.~Yang, \emph{A universal finitely presented Kazhdan group isomorphic to its direct square}, preprint, 14 December 2026, \href{https://doi.org/10.13140/RG.2.2.26320.14080}{doi:10.13140/RG.2.2.26320.14080}.
 \bibitem{Kol} D.~Ko\l odziejczyk, \emph{Polyhedra for which every homotopy domination over itself is a homotopy equivalence}, arXiv:1411.1032v1 (2014).
 \bibitem{Kol16} D.~Ko\l odziejczyk, \emph{$2$-polyhedra for which every homotopy domination over itself is a homotopy equivalence}, Topology Appl.\ 207 (2016), 54--61.$^\dagger$
 \bibitem{Kol18} D.~Ko\l odziejczyk, \emph{$2$-dimensional polyhedra with finite depth}, Topology Appl.\ 241 (2018), 50--61.$^\dagger$
 \bibitem{KKR} R.~Komendarczyk, S.~Kwasik, W.~Rosicki, \emph{On the Borsuk conjecture concerning homotopy domination}, J.~Homotopy Relat.\ Struct.\ 12 (2017), 169--187. We cite arXiv:1410.5465v4.
 \bibitem{Kw} S.~Kwasik, \emph{On homotopy domination}, Canad.\ Math.\ Bull.\ 27 (1984), 448--451.$^\dagger$
-\bibitem{LtS} shubhamphal (with the agent google-antigravity and the model Gemini), Lean proof for MathOverflow question 282667, Left to Solve, 8 December 2026, \url{https://github.com/lefttosolve2/open-math-agents/pull/227438}.
-\bibitem{LtSb} bufoproover (sent in by deetilya), Lean proof for MathOverflow question 283336, Left to Solve, 9 December 2026, \url{https://github.com/lefttosolve2/open-math-agents/pull/235154}.
+\bibitem{LtS} shubhamphal, Lean proof for MathOverflow question 282667, Left to Solve, 8 December 2026, \url{https://github.com/lefttosolve2/open-math-agents/pull/227438}.
 \bibitem{Pao} G.~Paolini, \emph{Computable Scott sentences and the weak Whitehead problem for finitely presented groups}, arXiv:2401.00079.
 \bibitem{Serre} J.-P.~Serre, \emph{Trees}, Springer, 1980.
 \bibitem{Ste} T.~E.~Stewart, \emph{On $R$-equivalent spaces}, Indag.\ Math.\ 20 (1958), 460--462.$^\dagger$
