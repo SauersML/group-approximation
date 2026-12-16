@@ -46,4 +46,4 @@ So in the plane one passage can do everything, and on a tree only one line. The 
 ## Open questions
 
 1. Is there a simple sign, like the squares in the plane, that shows whether a periodic floor of `Z³` is liquid? There are periodic floors of `Z³` that are neither liquid nor frozen. For example, cover the white cell `x` with `x + e_1`, `x + e_2` or `x + e_3` if `x_1 − x_2` is 0, 1 or 2 modulo 3. Then a white hole can never get to a cell with a larger sum of coordinates, but `x → x + e_2 − e_3 → x + e_1 − e_3 → x` is a round trip if `x_1 − x_2` is divisible by 3.
-2. Which passages are possible on a board with exactly two ways to infinity?
+2. Which passages are possible on a board with exactly two ways to infinity? For strips of finite width see op-domino-floors-of-a-strip-carry-one-number.

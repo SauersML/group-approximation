@@ -16,7 +16,7 @@ The trick is a kind of Hilbert's hotel. The journey has no first step: before an
 
 ## Definitions
 
-The cells of the board are the points of `Z^d`, `d ≥ 2`, coloured like a chessboard: white if the sum of the coordinates is even, black if it is odd. A *domino* is a pair of neighbours. A *floor* `M` is a set of dominoes that covers every cell exactly once; `M(x)` is the partner of `x`. A *floor with a hole* covers every cell except one. A *move*: if the hole is at `s`, `t` is a neighbour of `s` and `{t, s'}` is the domino at `t`, then this domino is replaced by `{s, t}`, and the hole is at `s'`. The hole keeps its colour; let it be white.
+The cells of the board are the points of `Z^d`, `d ≥ 2`, coloured like a chessboard: white if the sum of the coordinates is even, black if it is odd. A *domino* is a pair of neighbours. A *floor* `M` is a set of dominoes that covers every cell exactly once; `M(x)` is the partner of `x`. A *floor with a hole* covers every cell except one. A *move*: if the hole is at `s`, `t` is a neighbour of `s` and `{t, s'}` is the domino at `t`, then this domino is replaced by `{s, t}`, and the hole is at `s'`. The move touches the cells `s`, `t` and `s'`. The hole keeps its colour; let it be white.
 
 A *journey* is a sequence of floors with a hole, each made from the one before by a move, such that every cell is touched only finitely often. If the sequence goes on for ever, the hole goes to infinity, and the floors with a hole converge to a floor: at every cell nothing changes any more after some time. In the same way a sequence without beginning comes from a floor. A *passage* from `M` to `M'` is a journey `(N_i)`, `i ∈ Z`, that comes from `M` and goes to `M'`.
 
@@ -57,7 +57,7 @@ The floor in which all dominoes are parallel and lie in straight columns is liqu
 ## Open questions
 
 1. *How often?* In a passage every cell is touched finitely often. Between which floors is there a passage in which every cell is touched at most `n` times, for some `n`? This should give an invariant that is finer than nothing and coarser than equality.
-2. *Boards with several ways to infinity,* for example a strip of finite width. How many passages are necessary there? The number of dominoes across the strip, counted with signs, can change by at most 1 in each passage.
+2. *Boards with several ways to infinity.* For strips of finite width op-domino-floors-of-a-strip-carry-one-number gives the exact number of passages that are necessary, and a lower bound for all boards with finitely many ways to infinity. For which boards is this bound the exact number?
 3. *Other bricks.* What can one hole do in floors of other tiles, for example of 3×1 bricks with one free cell?
 
 ## Priority

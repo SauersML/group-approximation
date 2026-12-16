@@ -20,9 +20,16 @@ The colours in the pictures show in which direction a domino lies, seen from its
 
 **In space** the same is true for bricks of size 2×1×1: one free cube is enough to turn every stack of bricks that fills the space into every other. On boards that look like a tree it is quite different: there one passage changes at most one line.
 
+**In an endless corridor** infinity has a memory, and it remembers one number. Cut the corridor across, wherever you like, and look at the squares just left of the cut. Count the white ones whose domino is cut and the black ones whose domino is not cut. You get the same number for every cut. In a corridor with 5 rows it is one of 0, 1, 2, 3, 4, 5. A free square that passes changes it by 1, or not at all. If one floor has the number 1 and another one the number 4, exactly 3 passages are needed to turn the first into the second.
+
+![A free square on its way through a corridor](strip.svg)
+
+Try it with the picture: count at the dashed lines, and then at a line of your own.
+
 ## The theorems
 
 - [One free square turns every domino floor into every other](../../research/op-one-free-square-makes-every-domino-floor.md), with [proof](../../research/op-one-free-square-makes-every-domino-floor-proof.md)
 - [Frozen floors keep all but one line](../../research/op-frozen-domino-floors-keep-all-but-one-line.md), with [proof](../../research/op-frozen-domino-floors-keep-all-but-one-line-proof.md)
+- [Domino floors of a strip carry one number](../../research/op-domino-floors-of-a-strip-carry-one-number.md), with [proof](../../research/op-domino-floors-of-a-strip-carry-one-number-proof.md)
 
 See also [sliding puzzles on infinite boards](../sliding-puzzles/README.md) and [infinite crowds](../crowd/README.md).
