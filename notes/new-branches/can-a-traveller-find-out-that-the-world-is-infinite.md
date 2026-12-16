@@ -23,7 +23,7 @@ Take a finite network. Keep only the places that are deceived at distance `R`, w
 Let `a_R` be the largest share of deceived places at distance `R` that finite networks can reach or come as close to as one likes. The proof shows `a_(R+r) <= a_R a_r`. So `a_R` falls like `e^(-delta R)`, for one number `delta(X) >= 0`: **the rate at which a world gives itself away.**
 
 - `delta = 0` exactly for the limits of finite networks. For a network of a group with labelled streets this means: exactly for the sofic groups.
-- `delta` is at most the growth rate of `X` (the number `v` such that about `e^(vR)` places lie within distance `R`), because a ball cut out of `X` deceives at least its centre.
+- `delta` is at most the growth rate of `X` (the number `v` such that about `e^(vR)` places lie within distance `R`), because a ball cut out of `X` deceives at least its centre. If you know that the finite network is planar, or of another kind that is easy to cut into small parts, you find out faster: at least as fast as with pieces cut out of `X` ([How far is an infinite group from everything finite?](../how-far-from-finite.md)).
 - `delta` is the exact price of certainty. For a fixed `X` and a small error `eps` one has to look about `log(1/eps)/delta` far, and no rule does better, with or without coins.
 - *Two worlds at once.* If one step moves in one of two worlds, the rate of the pair is the larger of the two rates. If a step may move in both at once, the rates add up. (With labelled streets.)
 - *There is no rule for all worlds.* For every `R` there is a world that is not a limit of finite ones, but looks like a tree up to the distance `R`. (With labelled streets.)
