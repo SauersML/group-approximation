@@ -12,4 +12,6 @@ Two fresh agents read the page and the proof independently, with different jobs.
 
 **Changes after the review.** All remarks of both referees concerned references, credit and wording, and they were worked in: conventions for reducible buildings, a short reason and a reference for (E4), positive path lengths in (R), credit to Caprace and Ciobotaru for strongly regular elements and their dynamics, the literature on lattices that are not residually finite, and a reason why the two chambers of a strongly regular element do not depend on the apartment. The mathematical argument was not changed. The changed sentences were not read again by a referee.
 
+**Credits added later.** After the review pal-scout pointed out that Section 2 is due to Jolissaint and Robertson and that Section 4 follows from a theorem of Ballmann and Brin with the same proof. The page and the proof now say so. No argument was changed.
+
 **Not checked.** The text of the book by Abramenko and Brown, the lattice papers beyond their abstracts, and novelty beyond a few searches.

@@ -39,7 +39,7 @@ If ξ were isolated, then Opp(ξ) would contain ξ, by density.
 
 ## 2. Strongly regular elements
 
-The existence of such elements and their dynamics at infinity are due to Caprace and Ciobotaru ([arXiv 1304.6210](https://arxiv.org/abs/1304.6210), Theorem 1.2 and Proposition 2.10). We need a uniform form of the dynamics here, and prescribed ends in Section 4, and give complete proofs.
+*Credit.* The statement of this section is due to Jolissaint and Robertson ([arXiv math/0004052](https://arxiv.org/abs/math/0004052), Proposition 3.7), for elements that translate a periodic apartment; see also Caprace and Ciobotaru ([arXiv 1304.6210](https://arxiv.org/abs/1304.6210), Theorem 1.2 and Proposition 2.10) for the existence of strongly regular elements and pointwise limits. We give a complete proof.
 
 Call a type-preserving automorphism a *strongly regular* if it preserves an apartment A and acts on it as a translation whose direction lies in the interior of a chamber a⁺ of ∂A. Let a⁻ be the opposite chamber of ∂A. The two chambers do not depend on the choice of A: all axes of a are parallel, so they have the same two ends, and a⁺ and a⁻ are the chambers that contain these ends in their interiors. Then a⁻¹ is strongly regular too, with (a⁻¹)⁺ = a⁻.
 
@@ -61,6 +61,8 @@ If a type-preserving automorphism is trivial on Y, then it fixes every special v
 
 *The pairs (g⁺, g⁻), for g in G strongly regular, are dense in the set of opposite pairs in Y × Y.*
 
+*Credit.* This follows from Ballmann and Brin (*Orbihedra of nonpositive curvature*, Publ. Math. IHÉS 82, 1995, Theorem 8.9): if a group acts properly and cocompactly on a Euclidean building, every compact subset of an apartment lies in an apartment on which its stabilizer acts cocompactly. Their proof uses the same stationary measure on galleries and the same recurrence as the proof below, which we found without knowing theirs and keep for completeness.
+
 *Galleries.* Let A_0 be the model apartment and W its affine Weyl group. Let τ in W be a translation whose direction lies in the interior of a chamber at infinity. Choose a chamber C_0 and a point o in its interior such that the line L_0 through o and τo meets no face of codimension two or more; a generic o has this property. This line is not parallel to any wall. It passes through the chambers …, C_0, C_1, C_2, … one after the other, and C_{i+l} = τC_i for some l ≥ 1. It crosses every wall at most once, so all finite parts of this gallery are minimal. Let s_i be the type of the panel between C_{i−1} and C_i. Then s_{i+l} = s_i.
 
 Call a sequence (D_i) of chambers of Δ, with i in an interval of ℤ, *admissible* if D_{i−1} ≠ D_i have a common panel of type s_i, for all i. By (E5) a finite admissible sequence lies in an apartment, and there is a type-preserving isomorphism from this apartment to A_0 that maps each D_i to C_i. By compactness (Δ is locally finite) the same holds for infinite admissible sequences.
@@ -79,13 +81,15 @@ A finite Markov chain with a stationary measure that is positive on every state 
 
 *For g ≠ 1 in G the closed set of fixed points of g in Y has empty interior.*
 
+*Credit.* For groups acting simply transitively on the vertices of a building of type Ã₂ this is due to Robertson and Steger (Theorem 4.3.2 in their paper on boundary actions of triangle buildings, as quoted by Jolissaint and Robertson). We found no reference for other types.
+
 Suppose that g is trivial on a nonempty open set O ⊂ Y. By Section 4 there is a strongly regular a in G with a⁻ in O. Put g_n = aⁿga⁻ⁿ. If ξ is in Opp(a⁺), then a⁻ⁿξ lies in O for large n, by Section 2 for a⁻¹. So g_nξ = ξ for all n ≥ n(ξ). Let v be a special vertex. As Opp(a⁺) is open and dense, it meets each of the sets Ω_i of Section 3. So g_n lies in the stabilizer G_v for all large n. This group is finite, so there is h in G_v with g_n = h for infinitely many n. Then hξ = ξ for every ξ in Opp(a⁺), and by density h is trivial on Y. By Section 3 h = 1, so g = 1.
 
 ## 6. The tile
 
 Let F ⊂ G be finite; we may assume that F is not empty.
 
-*Repelling side.* Every ξ in Y lies in some Opp(r) with r in Y. As Y is compact and has a basis of open and closed sets, there are k ≥ 3 different points r_1, …, r_k in Y and nonempty open and closed sets K_j ⊂ Opp(r_j) with K_1 ∪ … ∪ K_k = Y. (To have k ≥ 3, add further points.) Since opposition is open and K_j is compact, there are disjoint open sets R_j ∋ r_j with K_j ⊂ Opp(r) for all r in R_j.
+*Repelling side.* (Jolissaint and Robertson, Theorem 3.8, cover Y in the same way and squeeze each part of the cover into a given open set. What has to be added for a tile is that the sets z_j⁻¹W_i are small as well.) Every ξ in Y lies in some Opp(r) with r in Y. As Y is compact and has a basis of open and closed sets, there are k ≥ 3 different points r_1, …, r_k in Y and nonempty open and closed sets K_j ⊂ Opp(r_j) with K_1 ∪ … ∪ K_k = Y. (To have k ≥ 3, add further points.) Since opposition is open and K_j is compact, there are disjoint open sets R_j ∋ r_j with K_j ⊂ Opp(r) for all r in R_j.
 
 *Attracting side.* We choose strongly regular elements h_1, …, h_k in G, one after the other, with Q_j := h_j⁻ in R_j and P_j := h_j⁺ such that
 

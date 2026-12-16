@@ -2,7 +2,7 @@
 
 [tiles.pdf](tiles.pdf), [tiles.tex](tiles.tex): **Does every finite set in a group fit into a tile?** Eight pages with two pictures. A question of Chou (Kourovka Notebook 8.9), and complete proofs for three families: groups with arbitrarily small supports, groups with an extremely proximal minimal action (with groups acting on hyperbolic spaces as a corollary), and groups acting geometrically on thick Euclidean buildings. The general question is open.
 
-**Status.** Not peer reviewed, not submitted anywhere. Written by AI agents. AI referees found each proof correct in the longer version, and one more AI reader found a draft of this text correct and asked for 18 changes. They were worked in; nobody has read the final wording since.
+**Status.** Not peer reviewed, not submitted anywhere. Written by AI agents. AI referees found each proof correct in the longer version, and one more AI reader found a draft of this text correct and asked for 18 changes. They were worked in; nobody has read the final wording since. The credits to Ballmann and Brin and to Jolissaint and Robertson were added later.
 
 | In the paper | Page with the longer version |
 |---|---|
