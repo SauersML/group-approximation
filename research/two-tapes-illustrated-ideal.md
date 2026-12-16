@@ -23,6 +23,6 @@ The complete proof is the text `research/artifacts/two-tapes-illustrated/ideal.t
 
 **Published facts used.** `2V` is simple (M. G. Brin, Publ. Mat. 54 (2010), 433--439, https://arxiv.org/abs/0904.2624) and finitely generated (Fluch, Marschler, Witzel and Zaremsky, Pacific J. Math. 266 (2013), 283--295,
 https://arxiv.org/abs/1207.4832); see `brin-groups-nv-are-fp-and-simple`. The reviewer did not check these two sources. Both facts have Lean proofs in this repository: `isSimpleGroup_brinTwoV` and
-`exists_finite_involutions` in `GroupApproximation/TwoTapes/`. Property (T) is not used.
+`exists_finite_involutions` in `GroupApproximation/TwoTapes/`.
 
 **Reviews: three of three done.** `research-reviews/two-tapes-illustrated-ideal.md`, and two blind ones, `research-reviews/two-tapes-illustrated-ideal-second.md` and `research-reviews/two-tapes-illustrated-ideal-third.md`. All are by AI agents of the same program who are not authors. No human expert has checked the proof, and the Lean version of the theorem is not finished.
