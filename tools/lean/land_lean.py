@@ -91,7 +91,8 @@ for i in range(6):
     away = [p for p, h in lie.items() if put.get(p[len(own):]) == h]   # what lands leaves incoming/, and the list with the last file
     if len(away) == len(lie) - 1: away = list(lie)
     git("update-index", "--index-info", inp=("".join(f"0 {'0' * 40}\t{p}\n" for p in away) + "".join(f"100644 {h}\t{d}\n" for d, h in put.items())).encode())
-    how = "incoming/{} laid over main {}, run {} of lean-check".format(lane, *re.search(r"^checked on main (\w+), run (\w+)$", log, re.M).groups()) if NEW else f"commit {C} on lean-next/{lane}"
+    r = re.search(r"^checked on main (\w+), run (\w+)$", log, re.M)   # a lane can have logs of both builders
+    how = f"incoming/{lane} laid over main {r[1]}, run {r[2]} of lean-check" if r else f"commit {C} on lean-next/{lane}"
     text = f"{msg} [skip ci]\n\nStrict build of these files, warnings as errors: {how}, exit 0; only the axioms propext, Classical.choice, Quot.sound.\nStatements read by {reader}.\n\nAgent: {who}\n{TRAILER}"
     p = git("-c", "rerere.enabled=false", "-c", "gc.auto=0", "-c", "maintenance.auto=false", "commit", "-q", "-m", text, ok=True)
     if p.returncode: stop("commit refused:\n" + (p.stdout + p.stderr).decode())
