@@ -1,2 +1,4 @@
-# aspherical-b, 2026-12-16 16:47: Part B2 of the aspherical degree-one theorem, first step: the transport of a graph with group elements on its edges
+# aspherical-b, 2026-12-16 17:06: Part B2 of the aspherical degree-one theorem, first three steps: the transport of a graph with group elements on its edges, folds, and circles hung on closed walks
 GroupApproximation.Aspherical.VoltageTransport GroupApproximation.Aspherical.Voltage.exists_transport GroupApproximation.Aspherical.Voltage.hol_star GroupApproximation.Aspherical.Voltage.hol_segment
+GroupApproximation.Aspherical.Fold GroupApproximation.Aspherical.pushFun_comp GroupApproximation.Aspherical.IsFold.homotopyEquiv
+GroupApproximation.Aspherical.Hang GroupApproximation.Aspherical.Voltage.transport_push GroupApproximation.Aspherical.hang_isFold GroupApproximation.Aspherical.fineOdd_isFold GroupApproximation.Aspherical.fine_isFold
