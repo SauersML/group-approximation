@@ -12,3 +12,4 @@ PROVER: ref-counting
 8. REPAIRED: "Known before" (Olshanskii has torsion-free examples; each property alone was known), the informal versions of Theorem 1, the group E added to Theorem 2, the second page under "requires", notation, "T is faithful".
 9. Not checked: Sections 2-4 of the page that builds the groups (they have their own review), novelty beyond two searches.
 10. After the report the remark on automata in "Known before" was extended by the prover.
+11. Later change: Section 5 of the proof uses K_0 = G n (M W_oo), because the letter K now means a larger group on the page that builds the groups. The new Section 5 was read by a second fresh AI agent, ref-counting-ref-5: correct, given Section 4.
