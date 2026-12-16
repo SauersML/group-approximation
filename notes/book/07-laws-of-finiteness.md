@@ -22,7 +22,9 @@ that holds for all elements of all groups that can be imitated in this way. A gr
 
 *Proof.* One direction is the definition. For the other, let $G$ break no law. List its relations $r_1, r_2, \dots$, and let $w \ne 1$ in $G$. For each $m$, "if $r_1 = \dots = r_m = 1$ then $w = 1$" is not a law, because $G$ would break it. So there is a group $L_m$ that can be imitated, and in it elements with $r_1 = \dots = r_m = 1$ and $w \ne 1$. As in the proof of Theorem 5.1 we find a limit $L$ of these groups. Limits of groups that can be imitated can be imitated, for each of the four kinds; for MF this needs a short argument, which is on the page. It is a quotient of $G$ in which $w \ne 1$. Do this for every $w$. Then $G$ is a subgroup of a product of groups that can be imitated, and countable subgroups of such products can be imitated. $\square$
 
-So "$G$ cannot be imitated" is never an infinite accident. There are finitely many equations $r_i = 1$ and a word $w$ such that $G$ has a solution with $w \ne 1$, while in finite systems of this kind every solution has $w = 1$. If the kind allows small errors, then every near-solution has $w$ near 1, with a bound that does not depend on the size. The reason can even be a small multiplication table with gaps: the smallest one that some group fills, with different elements for different labels, but no sofic group fills has at least 13 and at most 144 cells **[written here]** ([page](../../research/smallest-table-only-nonsofic-groups-fill.md)).
+So "$G$ cannot be imitated" is never an infinite accident. There are finitely many equations $r_i = 1$ and a word $w$ such that $G$ has a solution with $w \ne 1$, while in finite systems of this kind every solution has $w = 1$. If the kind allows small errors, then every near-solution has $w$ near 1, with a bound that does not depend on the size. 
+
+**A reason in one table.** Take a multiplication table in which only some cells are filled, with no symbol twice in a row or in a column. A group *fills* it if one can put different elements on the rows, different ones on the columns and different ones on the symbols, such that row times column is the symbol in every filled cell. The smallest table that some infinite group fills and no finite group does has 12 filled cells ([Dietrich and Wanless](https://arxiv.org/abs/1705.02540)) **[published]**. The smallest one that some group fills and no sofic group does has at least 13 and at most 144 **[written here]** ([page](../../research/smallest-table-only-nonsofic-groups-fill.md), [with a picture](../new-branches/the-smallest-table.md)). The table with 144 cells comes from $2V$, and no hyperlinear group fills it either.
 
 ## 7.2 Five instruments
 
@@ -125,6 +127,7 @@ We expect the answer no **[guess]**, because it is no in the two cases that are 
 ## What we do not know
 
 - **The main question** of 7.5.
+- **The smallest table.** Which number between 13 and 144 is it (7.1)?
 - **Five, six, seven or eight?** Which of these numbers is $N$?
 - **Three drawings.** Are the gem, the domino, and the full graph on four dots with an extra dot on one line tame?
 - **One forbidden drawing.** Find any drawing that is certainly on the finite list.

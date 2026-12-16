@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#222" role="img" aria-label="A branching pair: A is carried into D by y, and D is carried into A by r and by s">
+<rect x="0" y="0" width="900" height="300" fill="#ffffff"/>
+
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#222"/></marker></defs>
+<circle cx="270" cy="135" r="120" fill="#f6dfb3" stroke="#222" stroke-width="1.5"/>
+<circle cx="630" cy="135" r="120" fill="#a0bfdf" stroke="#222" stroke-width="1.5"/>
+<circle cx="280" cy="82" r="42" fill="#a0bfdf" stroke="#222" stroke-width="1.5"/>
+<circle cx="280" cy="188" r="42" fill="#a0bfdf" stroke="#222" stroke-width="1.5"/>
+<circle cx="625" cy="135" r="46" fill="#f6dfb3" stroke="#222" stroke-width="1.5"/>
+<text x="180" y="140" text-anchor="middle" >A</text>
+<text x="725" y="140" text-anchor="middle" >D</text>
+<text x="280" y="88" text-anchor="middle" >D by r</text>
+<text x="280" y="194" text-anchor="middle" >D by s</text>
+<text x="625" y="141" text-anchor="middle" >A by y</text>
+<path d="M524 82 Q424 40 324 80" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M524 188 Q424 230 324 190" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M391 135 Q484 135 577 135" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="424" y="48" text-anchor="middle" >r</text>
+<text x="424" y="232" text-anchor="middle" >s</text>
+<text x="450" y="126" text-anchor="middle" >y</text>
+<text x="450" y="285" text-anchor="middle" >Each side fits into the other, and D fits into A in two ways.</text>
+</svg>

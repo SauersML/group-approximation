@@ -49,6 +49,18 @@ So permutations and matrices with small errors remember what exact finite quotie
 
 In the small example the group is amenable, the opposite of rigid. An amenable subgroup $H$ never forces anything outside $H$ among sofic groups, because gluing sofic groups along an amenable subgroup gives a sofic group ([Elek and Szabó](https://arxiv.org/abs/1010.3424)) **[published]**.
 
+**A second proof, with two sides.** The main step above was this: what commutes with $\Gamma$ commutes with all of $N$. It also follows from a theorem about *two* groups that fit into each other. We say that $x$ *carries* $D$ into $A$ if $xDx^{-1}$ and $x^{-1}Dx$ are both part of $A$. Two subgroups $A$ and $D$ of a group are a *branching pair* if some $y$ carries $A$ into $D$, and some $r$ and $s$ carry $D$ into $A$ such that $r^{-1}s$ does so, too.
+
+![A branching pair](pictures/branching.svg)
+
+**Theorem (branching pairs)** **[written here]** ([page](../../research/branching-kazhdan-pairs-have-equal-commutants.md), [another picture](../branching-pairs/picture.md)). *Let $A$ and $D$ be a branching pair, both rigid. Then, in the limit of better and better imitations of the large group by unitary matrices, whatever commutes with $A$ commutes with $D$, and the other way round.*
+
+*Proof without errors.* Here rigidity is not needed. Let $C(A)$ be the space of all $d \times d$ matrices that commute with $A$. Since $rDr^{-1}$ is part of $A$, the space $C(A)$ is part of $rC(D)r^{-1}$. The same holds for $s$ and for $w = r^{-1}s$. By $y$, the space $C(D)$ is part of $yC(A)y^{-1}$. So both spaces have the same dimension, and "is part of" becomes "is equal to". Hence $rC(D)r^{-1} = C(A) = sC(D)s^{-1}$, so $C(D) = wC(D)w^{-1} = C(A)$. $\square$
+
+With small errors the dimension says nothing. A fair game, as in Chapter 3, takes its place, and rigidity is used to make lists of matrices calm by averaging.
+
+*Example.* Let $D$ be the group $\Gamma$ with $x_2^{-1}$ in the place of $x_2$. The substitution $y$ with $x_1 \to x_3$, $x_2 \to x_2^{-1}$, $x_3 \to x_1$ carries $\Gamma$ to $D$ and is its own inverse. Let $r$ be the substitution $x_1 \to x_3$, $x_2 \to x_2^{-1}x_3^{-1}$, $x_3 \to x_1x_2^2x_3$. Then $r^3 = 1$. It sends $x_1, x_2^{-1}, x_3$ to $x_3,\ x_2x_3,\ x_1x_2^2x_3$, and $r^{-1}$ sends them to $x_1x_2^2x_3,\ x_1x_2,\ x_1$. No negative powers are left, so $r$ carries $D$ into $\Gamma$. Take $s = r^{-1}$; then $r^{-1}s = r^{-2} = r$. So this is a branching pair, and what commutes with $\Gamma$ also commutes with matrices in which $x_2^{-1}$ occurs. *Whoever imitates $G_0$ by finite matrices cannot tell multiplying from dividing.*
+
 ## 6.4 One forced element changes the whole class
 
 One forced element is enough for much stronger examples.
