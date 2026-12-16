@@ -2,7 +2,7 @@
 rg: 2
 id: op-sp2g-z-section-action-free-mixing-nonsofic
 kind: claim
-title: For g at least 5 and m at least 3, the section action of Sp(2g,Z) attached to Deligne's extension modulo m is an essentially free, mixing p.m.p. action that is not sofic
+title: For g at least 5 and m at least 3, the section action of Sp(2g,Z) attached to Deligne's extension modulo m is an essentially free, mixing p.m.p. action that is not sofic (given Thom's preprint)
 distinct_from:
   op-finite-extension-sofic-iff-section-action-sofic: that is the general equivalence between soficity of a finite extension and of its section action; this applies it to one family of nonsofic extensions and adds mixing.
   mixing-free-nonsofic-action-of-sofic-group: that asks whether any sofic group has such an action; this names an explicit one, resting on an unrefereed preprint.

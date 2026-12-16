@@ -10,7 +10,7 @@ refuted_by:
   - sp4-mod3-twisted-fibres-fail-llp
 ---
 
-**REFUTED (2026-12-15).** By `mod3-twisted-fibre-llp-forces-f2xf2-llp` this claim would imply the local lifting property of C*(F_2 x F_2), which Ioana disproved (https://arxiv.org/abs/2611.36797, 27 November 2026; independently Roydor). See `sp4-mod3-twisted-fibres-fail-llp`. The text below is the record from before.
+**REFUTED (2026-12-15).** By `mod3-twisted-fibre-llp-forces-f2xf2-llp` this claim would imply the local lifting property of C*(F_2 x F_2), which Ioana disproved in an unrefereed preprint (https://arxiv.org/abs/2611.36797, 27 November 2026; independently Roydor). See `sp4-mod3-twisted-fibres-fail-llp`. The text below is the record from before.
 
 OPEN CLAIM.  Let `alpha` be the `mu_3`-valued multiplier of a section of
 Deligne's triple cover `1 -> Z/3 -> E_3 -> Sp_4(Z) -> 1`.  Then the twisted

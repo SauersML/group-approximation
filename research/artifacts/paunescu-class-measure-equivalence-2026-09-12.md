@@ -220,7 +220,7 @@ measure equivalence rigidity every group measure equivalent to `SL_3(Z)` is, up 
 finite index and finite kernels, a lattice in `SL_3(R)`.
 *Correction (2026-12-15, from the review of the claim).* An earlier version concluded that all these groups are linear and sofic, so that
 no transfer from a nonsofic group can reach `SL_3(Z)`. That does not follow, because of the finite kernels: by Hill, arXiv:1807.11449,
-Theorem 2, some subgroup of finite index in `SL_3(Z)` has, for every `n >= 2`, a central extension by `Z/n` in which every subgroup of
+Theorem 2, for every `n >= 2` some subgroup of finite index in `SL_3(Z)` has a central extension by `Z/n` in which every subgroup of
 finite index contains `Z/n`. Such extensions are not residually finite, and we know no proof that they are sofic. If one of them is
 nonsofic, then `SL_3(Z)` is outside 𝒮, by Theorem 3.2.
 

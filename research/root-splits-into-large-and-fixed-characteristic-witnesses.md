@@ -9,7 +9,7 @@ distinct_from:
   non-linear-sofic-group: that is failure over one field; this needs failure over all large characteristics for one group and over every fixed prime for another.
 ---
 
-**ESTABLISHED (2026-09-17, lane `sw-024`, unreviewed)** by `root-splits-into-large-and-fixed-characteristic-witnesses-proof`.
+**ESTABLISHED (2026-09-17, lane `sw-024`; reviewed 2026-12-15)** by `root-splits-into-large-and-fixed-characteristic-witnesses-proof`.
 
 **Setting.** All groups are countable. The rank length on `GL_n(F)` is `rho(A, 1) = rank(A - 1)/n`.
 - `L_p` (`p` prime) is the class of groups that embed in a rank ultraproduct `prod_omega GL_(n_i)(F_(q_i)) / N_omega`

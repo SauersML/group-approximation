@@ -12,7 +12,7 @@ refuted_by:
   - symplectic-lattice-full-cstar-algebras-fail-llp
 ---
 
-**REFUTED (2026-12-15).** Ioana proved that C*(F_2 x F_2) fails the local lifting property (https://arxiv.org/abs/2611.36797, 27 November 2026; independently Roydor). Sp_2g(Z) contains F_2 x F_2 for g >= 2, and the property passes to subgroups. So this claim is false for every g >= 2: `symplectic-lattice-full-cstar-algebras-fail-llp`. The text below is the record from before.
+**REFUTED (2026-12-15).** Ioana proved, in an unrefereed preprint, that C*(F_2 x F_2) fails the local lifting property (https://arxiv.org/abs/2611.36797, 27 November 2026; independently Roydor). Sp_2g(Z) contains F_2 x F_2 for g >= 2, and the property passes to subgroups. So this claim is false for every g >= 2 (for g >= 3 already by the earlier theorem on SL_n(Z)): `symplectic-lattice-full-cstar-algebras-fail-llp`. The text below is the record from before.
 
 OPEN CLAIM.  For some `g >= 2`, the full group C*-algebra
 `C^*(Sp_(2g)(Z))` has Kirchberg's local lifting property.

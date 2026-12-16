@@ -2,7 +2,7 @@
 rg: 2
 id: dense-gap-subgroup-of-stable-group-gives-nonsofic
 kind: claim
-title: A flexibly stable group with a proper subgroup that has a uniform spectral gap for its invariant vectors in all finite actions has a nonsofic double and nonsofic generalized Bernoulli actions
+title: A flexibly stable group with a proper, profinitely dense subgroup that has a uniform spectral gap in all finite actions has a nonsofic double and nonsofic generalized Bernoulli actions
 distinct_from:
   codense-tau-amalgams-fold-under-flexible-stability: that is an inequality for general amalgams with two stable vertex groups; this is a short direct proof for the double, and adds probability measure preserving actions.
   codense-tau-coset-soficity-forces-permutation-instability: that concerns the action on the set of cosets; this concerns p.m.p. actions and the double.

@@ -9,6 +9,8 @@ distinct_from:
 ---
 Let G be a countable group that contains a subgroup isomorphic to F_2 x F_2 (equivalently, two elementwise commuting non-abelian free subgroups; they intersect trivially, because the intersection is central in both). Then the full group C*-algebra C*(G) does not have Kirchberg's local lifting property (LLP).
 
+**Trust.** This rests on unrefereed preprints: A. Ioana, https://arxiv.org/abs/2611.36797 (27 November 2026), Theorem A, whose abstract says that the result was obtained using ChatGPT; independently J. Roydor, https://arxiv.org/abs/2611.31147, Theorem A, and Y. Ma, https://arxiv.org/abs/2612.03988, Corollary 2.
+
 **Consequences for this graph.**
 
 - For g >= 2 the lattice Sp_2g(Z) contains SL_2(Z) x SL_2(Z), so its full C*-algebra fails the LLP: `symplectic-lattice-full-cstar-algebras-fail-llp`.
