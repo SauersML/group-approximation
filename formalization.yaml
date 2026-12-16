@@ -1,0 +1,163 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    Positive measure naive entropy forces finite stabilizers, for every countable group (Bowen,
+    Examples in the entropy theory of countable group actions, Question 9)
+  description: >-
+    L. Bowen asked (arXiv:1704.06349v3, page 59, Question 9) whether an ergodic action of a countable
+    group with positive naive entropy, topological or measure, has finite stabilizers at almost every
+    point. The result is that for measure naive entropy this holds for every countable group: an
+    ergodic action on a standard probability space with positive measure naive entropy has finite
+    stabilizers almost everywhere. It is a small result, new as far as we know. The compared theorem
+    has a second half, included only so that it covers the whole printed question: for topological
+    naive entropy the answer is no, by a trivial example. The shift of the integers on two symbols has
+    positive topological naive entropy, and the measure of one constant sequence is ergodic and is
+    fixed by the whole group. Idea of the proof of the first half:
+    suppose that almost all stabilizers are infinite and take a finite set E of group elements with
+    nearly the smallest entropy for each element. If g fixes many points, the set E g gives no new
+    information at these points, so the union of E and E g has twice the size but clearly less than
+    twice the entropy, unless E has little entropy there. A theorem of B. H. Neumann on coset covers
+    makes E and E g disjoint if g has infinitely many conjugates; for the elements with finitely many
+    conjugates there are large almost invariant finite sets. The analogous theorem for sofic entropy
+    and sofic groups is Meyerovitch's; Weiss had pointed out the case of amenable groups. The formal
+    proof uses Mathlib and Lean's
+    three standard axioms only. The text of this submission, this abstract included, was written by
+    Claude (Anthropic).
+  # People only. Never list an AI model, agent or tool in these two fields.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.DS, math.GR]
+  msc2020: ["37A35", "37A15", "28D20", "37B40"]
+
+sources:
+  - title: An ergodic action with positive measure naive entropy has finite stabilizers
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: Claude (Anthropic)
+        role: >-
+          AI system that found the argument, wrote the Lean proof, the metadata and all text, under
+          the author's direction
+    note: >-
+      The written proofs are in the public repository SauersML/group-approximation, folder research:
+      positive-naive-entropy-forces-finite-stabilizers-proof.md (commit b8af448cb, 16 December 2026,
+      09:32 UTC) and the shorter positive-naive-entropy-finite-stabilizers-one-doubling.md (commit
+      d9a90548b, 16 December 2026, 10:02 UTC), which the Lean proof follows. The Lean proof for Lean
+      4.32.0 is in the same repository, folder GroupApproximation/NaiveEntropy (commit 59ef215f2, 16
+      December 2026, 11:38 UTC). On 16 December 2026 we looked at the titles of the 45 papers that
+      Semantic Scholar lists as citing arXiv:1704.06349, at the arXiv papers with "naive entropy" in
+      the abstract, at the text of arXiv:1603.02621, 1503.06360, 1901.02657 and 2410.12528 for
+      "stabilizer", and made eight web searches. A second AI agent looked at the titles of the papers
+      citing arXiv:1504.08137 and 1603.02621, searched the text of 18 papers for "naive" and
+      "stabilizer", and made four more web searches. On Zenodo no mathematical record has "naive entropy"
+      in its title or description, and the public list of results at nilradical.ai does not contain the
+      question. No earlier answer was found.
+      MathSciNet and zbMATH were not searched, the journal version of the article was not seen, and
+      most of the citing papers were not opened. A search can miss work, and this is not a
+      certification of priority.
+
+  - title: Examples in the entropy theory of countable group actions
+    authors: [Lewis Bowen]
+    year: 2018
+    type: paper
+    id: https://arxiv.org/abs/1704.06349
+    location: "arXiv version 3 (December 2018), page 59, Question 9; Definitions 7 and 8"
+    relationship: background
+    note: >-
+      "If Γ ↷^T (X, µ) is ergodic and has positive naive entropy (topological or measure) then is
+      Stab_T(x) finite for a.e. x?" Versions 1 and 2 (April 2017) ask Question 9 for Rokhlin entropy
+      and mention naive entropy in addition. The definitions of the statement are those of version 3.
+
+  - title: Positive sofic entropy implies finite stabilizer
+    authors: [Tom Meyerovitch]
+    year: 2016
+    type: paper
+    id: https://arxiv.org/abs/1504.08137
+    location: "arXiv version 3, Theorem 1.1"
+    relationship: background
+    note: >-
+      The analogous theorem for sofic entropy and countable sofic groups; it names a remark of B. Weiss
+      for amenable groups. Its idea that labels repeat along the stabilizer is also used here, for the
+      elements with finitely many conjugates. The argument for elements with infinitely many conjugates
+      has no counterpart there. The theorem itself is not used in the proof.
+
+  - title: Zero entropy is generic
+    authors: [Lewis Bowen]
+    year: 2016
+    type: paper
+    id: https://arxiv.org/abs/1603.02621
+    location: "Lemma 9.3"
+    relationship: background
+    note: >-
+      The naive entropy is 0 if infinitely many elements of the group act trivially. Not used in the
+      proof.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    This package uses Lean 4.37.0 and had not been compiled under it when this text was written; the
+    run of the workflow for a commit shows the build, the axioms and the kernel check. The same proof
+    was compiled under
+    Lean 4.32.0 in the repository. NaiveEntropy/Challenge.lean states both halves of the answer.
+    NaiveEntropy/Defs.lean repeats its definitions for the proof files, and NaiveEntropy/Solution.lean
+    proves the theorem from the other modules of the package. NaiveEntropy/FairCoin.lean, an example
+    in which the hypotheses of the first half hold, is not part of the statement. Not in this package:
+    the example that answers the topological version with a measure that is positive on every nonempty
+    open set, and the first, longer proof.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: NaiveEntropy.question_9
+      file: NaiveEntropy/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-naive-entropy.json
+
+automation:
+  methods:
+    - method: agent
+      models: [Claude (Anthropic)]
+      framework: Claude Code
+      tool_setup: >-
+        Claude Code agents working in a shared repository; Lean was compiled on GitHub Actions
+  notes: >-
+    The author directed the work. Claude found the argument and wrote the Lean development, the
+    metadata and all text.
+
+fidelity:
+  divergences: >-
+    The question is split into its two versions, which have different answers. The action is a group
+    action at every point, while the article allows exceptions of measure zero; for a countable group
+    these can be removed, and the Challenge says how. In both definitions of naive entropy the finite
+    set W is nonempty, as on page 9 of the article; page 18 leaves the word out. Sets in a partition
+    may be empty, so finite partitions are included. Groups and spaces live in Type, which is no
+    restriction for countable groups and standard Borel spaces.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Each of the two written proofs was read by one AI agent other than its author. Three AI agents
+    compared the formal statement with the article and found that it matches; one of them had not seen
+    the proof. No human expert has reviewed this work.
+
+alignment:
+  namespace: NaiveEntropy
+  statements:
+    - source: L. Bowen, arXiv:1704.06349v3, Question 9, page 59
+      lean: NaiveEntropy.question_9
+      module: NaiveEntropy.Challenge
+      status: "proof written, not yet compiled"
+      note: >-
+        The first half answers the question for measure naive entropy with yes. The second half
+        answers it for topological naive entropy with no, by a trivial example.
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib. The question and both definitions of naive entropy are taken from
+  L. Bowen's article. The proof uses B. H. Neumann's theorem on coset covers, which is in Mathlib.

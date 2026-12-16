@@ -1,0 +1,6 @@
+{
+  "challenge_module": "NaiveEntropy.Challenge",
+  "solution_module": "NaiveEntropy.Solution",
+  "theorem_names": ["NaiveEntropy.question_9"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
