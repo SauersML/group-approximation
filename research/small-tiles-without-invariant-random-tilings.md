@@ -4,6 +4,10 @@ id: small-tiles-without-invariant-random-tilings
 kind: claim
 title: If a subgroup of G maps onto a free Burnside group of rank at least two and large odd exponent, then G has a tile of at most eight elements without invariant random tiling
 ---
+![The ruler 0, 1, 2, 6, 9 measures all distances from 1 to 9. So a tile with these five marks needs ten elements in every amenable group, but eight are enough in a free Burnside group](../notes/tiles/ruler.svg)
+
+**In plain words.** A tile is a finite set whose copies fill the whole group, without gaps and without overlaps. Mark the points 0, 1, 2, 6 and 9 on a line in the group. These five marks measure every distance from 1 to 9, so two copies on the same line must start at least ten steps apart. In a group where averages make sense (an amenable group) such a tile therefore has at least ten elements. In a free Burnside group with at least two generators, where every element satisfies xⁿ = 1 for a large odd number n, eight elements are enough.
+
 **Definitions.** Let G be a countable group and T ⊂ G a finite nonempty set. A *tiling* of G by T is a set C ⊂ G such that G is the disjoint union of the sets cT, c in C; the elements of C are its *centres*. If there is a tiling, T is a *tile*. An *invariant random tiling* is a Borel probability measure on the set of all tilings by T that is invariant under C ↦ gC for all g in G. If G is amenable, every tile has one.
 
 **Statement.**
