@@ -34,9 +34,9 @@ This works for *every* generating set of the group, so one can treat one generat
 L. Brieussel and A. Gournay, *Connectedness of spheres in Cayley graphs*, arXiv:1606.02506, section 9 (Algebra and Discrete Mathematics 26, 2018), Question 9.2: "Is there a group which never has connected spheres? never has bounded retreat depth?"
 
 * The second half is answered by item 2: yes.
-* The first half is answered in `no-dead-ends-and-still-thick-spheres`, by other groups.
+* The first half is easier. It follows quickly from Lemma 3.24 of Olshanskii, Osin and Sapir (arXiv:math/0701365); see `no-dead-ends-and-still-thick-spheres`. The groups there are other groups.
 
-The authors name a likely candidate for both, lamps on a tree. We say nothing about that group. (The number of the question is that of the arXiv version, counted by us.)
+The authors name a likely candidate for both, lamps on a tree. We say nothing about that group. (The question has the same number and the same words in the journal version, page 240 and following; compared by pal-scout.)
 
 **What was known** (from search excerpts, except for the source itself, which we read):
 
@@ -45,7 +45,7 @@ The authors name a likely candidate for both, lamps on a tree. We say nothing ab
 * Riley and Warshall (arXiv:math/0504121): a finitely presented group whose depth is unbounded for one generating set and at most 2 for another.
 * In a hyperbolic group the depth is bounded for each generating set. So the groups `Γ` here are limits of groups without the property.
 
-**Searched on 16 December 2026:** six web searches on dead ends, retreat depth and strong depth for all generating sets, and on generic marked groups. We found no earlier answer. Math-Net.Ru lists one paper that cites the source, by Candellero and Stauffer (arXiv:1810.04593); it refers to it for background only. We could not see other citation indexes.
+**Searched on 16 December 2026:** six web searches on dead ends, retreat depth and strong depth for all generating sets, and on generic marked groups. We found no earlier answer. Six papers that cite the source are listed in Semantic Scholar (arXiv:1810.04593, 2107.06326, 2206.08775, 2210.14300, 2511.01851, 2603.01866); pal-scout searched the text of all six, and they cite it in passing only. The one citing paper in Math-Net.Ru is the first of them.
 
 ## A way to handle "for every generating set"
 

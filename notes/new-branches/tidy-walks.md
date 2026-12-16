@@ -20,7 +20,7 @@ On the square grid you can do it in the best way, by a spiral: you finish each r
 * **Often you can walk a spiral**, for example in all hyperbolic groups with one end, such as the symmetry groups of regular tilings of the hyperbolic plane. A spiral may come back by a fixed distance, but no more. If there is a finite list of rules, what decides it are *dead ends*: places from which every way leads back towards home first. If one must go back at most a fixed distance to leave a dead end, there is a spiral. If not, there is none.
 * **But some cities are untidy without limit.** Take any rule of the form "before you have finished everything within distance `s`, do not go further than `φ(s)`", even with a function like `2^(2^s)`. There is a city with one end where every walk breaks this rule again and again. Near home it has two sides that look as if they never meet. They do meet, but only very far away, and then the same happens again on a larger scale.
 
-Dead ends are not to blame for this: there are untidy cities without any dead end, where from every crossing you can walk straight on for ever (`no-dead-ends-and-still-thick-spheres`).
+Dead ends are not to blame for this: there are untidy cities without any dead end, where from every crossing you can walk straight on for ever. One of them has three kinds of streets and rules that fit in one line (`no-dead-ends-and-still-thick-spheres`).
 
 The exact statement and the proof are in `tidy-walks-through-one-ended-groups`.
 
@@ -44,5 +44,5 @@ The construction is simple. Take a crossing `x` far from home, and a large circl
 ## Who can use this
 
 * *Combinatorics.* For each theorem on Hamiltonian paths in infinite graphs there is now a second question: how orderly can the path be?
-* *Group theory.* Dead ends were studied for their own sake. Here they decide something one can explain on the street. The untidy groups also answer questions of Brieussel and Gournay on how thick a ring must be to be in one piece.
+* *Group theory.* Dead ends were studied for their own sake. Here they decide something one can explain on the street. Two questions of Brieussel and Gournay are answered on the way: thick rings do not need dead ends, and some groups have deep dead ends for every choice of generators.
 * *Computer science.* One can list the elements of a finitely presented group with one end by small changes, so that every ball is complete before anything more than about twice as far has been touched.
