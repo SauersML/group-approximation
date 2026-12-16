@@ -2,14 +2,36 @@
 
 The remote `verified` branch is automatically fast-forwarded after every complete Lean Prover CI success on `main`. Use that for the most recent correct Lean code.
 
-## A non-MF group
+## A group that no shuffles and no matrices can imitate
 
-[`non_mf_groups_exist.tex`](non_mf_groups_exist.tex) answers the
-[MF-group problem](https://arxiv.org/html/2508.17392v1#S1) negatively:
-not every group admits faithful asymptotic matrix representations in operator
-norm. The proof uses one-sided compression of Kazhdan subgroups and a
-projection-corner argument to force nontrivial elements to vanish in every
-norm matrix corona. It also constructs sofic groups that are not MF.
+A group is a collection of moves that can be combined and undone. Can every group
+be imitated, as exactly as we like, by something finite: by shuffles of a finite
+list, or by matrices? **No.** A [short proposed proof](notes/short-proof/lamps.pdf)
+([source](notes/short-proof/lamps.tex)) describes a group with two generators that
+fails all three usual tests at once:
+
+- it is not *sofic*: shuffles of a finite list cannot imitate it;
+- it is not *hyperlinear*: matrices cannot, even if errors are only measured on average;
+- it is not *MF*: matrices cannot, if errors are measured in the worst direction.
+
+![Lamps and rooms](notes/short-proof/lamps-and-rooms.svg)
+
+**The idea.** Lamps stand in two halves, and the halves split into infinitely many
+parts, such as the rooms in the picture. Doing the same thing in infinitely many
+places at once is a *single* move of the group. So the errors in many places
+together are no larger than the error of one move, and in an average place the
+error is tiny. This lets two players play a fair game with lists of matrices. In a
+fair game one can play so as never to lose. Now hide a move *x* in the list of such
+a player. The player does not notice it, and so cannot tell *x* from *−x*. But
+another move of the group can. That is a contradiction, so no imitation exists.
+
+**NOT PEER REVIEWED.** A proposed proof, prepared with AI assistance. An AI agent
+of the same project re-derived the full proof step by step and, afterwards, read the
+last small changes; it found no gap in the proof. No human expert has checked it,
+and it is not formally verified. Here is [the agent's report](notes/short-proof/referee-report.md).
+
+Others found groups that are not sofic, and groups that are not hyperlinear, earlier
+in 2026. The [overview](notes/ga-overview.md) names them and explains what else is known.
 
 ## Brin–Thompson groups and finite models
 
@@ -20,7 +42,7 @@ links each statement to a PDF, its TeX source and the scope of the answer.
 | Question | Proposed result | Proof |
 | --- | --- | --- |
 | [Sauer–Schesler 1.3](https://arxiv.org/pdf/2610.09524v2#page=3), [Genevois 9(i)](https://ems.press/content/serial-article-files/53603#page=46) and [Zaremsky §2, problem 7](research/zaremsky-2-07-brin-thompson-nv-haagerup-or-t.md) | A displacement estimate gives property (T) for ordinary 2V, hence bounded median-graph orbits. The same argument in each finite dimension at least two excludes the Haagerup property there. | [Rigidity PDF](research/artifacts/problem-papers/rigidity.pdf) and [TeX](research/artifacts/problem-papers/rigidity.tex) |
-| Can finite matrix models distinguish elements of 2V? | A separate argument, without property (T), gives triviality in unitary quotients by arbitrary algebraic star ideals of bounded matrix products. Nonsoficity, nonhyperlinearity and failure of MF follow together. [Comparison with prior work](research/artifacts/problem-papers/priority-2v.md). | [Obstruction PDF](research/artifacts/two-tapes-illustrated/ideal.pdf) and [TeX](research/artifacts/two-tapes-illustrated/ideal.tex) |
+| Can finite matrix models distinguish elements of 2V? | No. Every homomorphism from 2V to the unitary group of a bounded matrix product modulo a proper star ideal is trivial. So 2V is not sofic, not hyperlinear and not MF, all by one argument. [Comparison with prior work](research/artifacts/problem-papers/priority-2v.md). | [Obstruction PDF](research/artifacts/two-tapes-illustrated/ideal.pdf) and [TeX](research/artifacts/two-tapes-illustrated/ideal.tex) |
 
 **What Lean checks so far.** [`GroupApproximation/TwoTapes/`](GroupApproximation/TwoTapes)
 defines Brin's group 2V by prefix replacements on pairs of binary sequences and
@@ -51,6 +73,13 @@ how earlier arguments already imply these answers. For 6.14–6.17 see the
 [TeX](research/artifacts/problem-papers/conventions.tex) and
 [earlier examples](research/artifacts/problem-papers/priority-rank.md).
 
+## For experts: the older paper on MF groups
+
+[`non_mf_groups_exist.tex`](non_mf_groups_exist.tex) answers the
+[MF-group problem](https://arxiv.org/html/2508.17392v1#S1) negatively by a different
+and longer argument: not every group admits faithful asymptotic matrix
+representations in operator norm. It also constructs sofic groups that are not MF.
+
 ## Named problems solved here
 
 The following are original written solutions to named questions, selected
@@ -63,8 +92,8 @@ Each entry identifies the question, the new argument, and its precise scope.
 | **Explicit automorphism loops — STW L, Kirchberg alternative.** [Schafhauser–Tikuisis–White, §14](https://arxiv.org/html/2506.10902v2#S14). | **Six generators constructed.** Circle actions on two finite graph models give an integral basis of the automorphism fundamental group of the Kirchberg counterpart of the irrational rotation algebra. The construction uses fixed classification isomorphisms; explicit generators in the stably finite rotation algebra remain open. | [Six-loop construction](research/artifacts/stw50-six-kirchberg-loops-2026-09-05.md). |
 | **K₁-injectivity of simple C*-algebras — STW LIX.** [Schafhauser–Tikuisis–White, §17](https://arxiv.org/html/2506.10902v2#S17). | **Negative.** A separable simple unital algebra has a unitary outside its identity component whose first matrix stabilization is null-homotopic. A twisted bundle obstruction survives the connecting maps that make the inductive limit simple. | [Manuscript](k1_injectivity_counterexample.tex); [AH construction](research/artifacts/stw59-simple-ah-k1-counterexample-manuscript-2026-09-05.md). |
 | **Vaidyanathan's rational K-stability question for AH algebras.** Informal question in [Sarkar's compendium, §20, p. 48](https://www.isibang.ac.in/~jay/papers/oaotINSA.pdf). | **Negative for AH algebras built from compact homogeneous blocks.** A simple unital monotracial AH algebra is rationally K-stable but not integrally K-stable. A real-projective Euler tower preserves an integral torsion obstruction while establishing rational stability in every positive homotopy degree. | [Torsion Euler tower](research/artifacts/stw59-rational-k-stability-torsion-euler-tower-2026-09-05.md); [exact scope](research/artifacts/rational-k-stability-ah-literature-boundary-2026-09-05.md). |
-| **Berlai's mixed-conjugator one-relator question.** [Berlai, introduction](https://arxiv.org/html/2502.05064v1). | **Positive.** With `x^y = y⁻¹xy`, the group `⟨a,b ∣ a^(a^(b⁻¹ab²)) = a²⟩` is sofic. A triangular cyclic-amalgam construction proves this and the broader family with conjugator `b^p a^s b^q`. | [One-sided and single-block conjugator proof](research/artifacts/mixed-conjugator-one-relator-proof-2026-09-07.md). |
-| **Does surjunctivity characterize soficity?** [2010 book](https://doi.org/10.1007/978-3-642-14034-1); [2025 formulation](https://arxiv.org/html/2511.06586v1). | **Negative, even for finitely presented groups.** A new surjunctivity permanence argument for group doubles, using finite-support quotients and stabilizer intersections, applies to a Kun–Thom nonsofic double. | [Finitely presented witness](research/artifacts/fp-surjunctive-nonsofic-double-2026-09-11.md); [surjunctivity theorem](research/artifacts/finitary-split-extension-surjunctivity-2026-09-11.md). |
+| **Berlai's mixed-conjugator one-relator question.** [Berlai, introduction](https://arxiv.org/html/2502.05064v1). | **Positive.** With `x^y = y⁻¹xy`, the group `⟨a,b ∣ a^(a^(b⁻¹ab²)) = a²⟩` is sofic. A triangular cyclic-amalgam construction proves this and the broader family with conjugator `b^p a^s b^q`. | [One-sided and single-block conjugator proof](research/artifacts/mixed-conjugator-one-relator-proof-2026-09-07.md). Not yet reviewed. |
+| **Does surjunctivity characterize soficity?** [2010 book](https://doi.org/10.1007/978-3-642-14034-1); [2025 formulation](https://arxiv.org/html/2511.06586v1). | **Negative.** A new surjunctivity permanence argument for group doubles, using finite-support quotients and stabilizer intersections, applies to a Kun–Thom nonsofic double. The example can be finitely presented. | [Finitely presented witness](research/artifacts/fp-surjunctive-nonsofic-double-2026-09-11.md); [surjunctivity theorem](research/artifacts/finitary-split-extension-surjunctivity-2026-09-11.md). |
 | **Guba's Ore equation — Question 1 / survey Question 3.20.** [Original question](https://arxiv.org/abs/2201.02308); [survey](https://gcc.episciences.org/11315/pdf). | **Positive.** For every field `K` and nonzero `b ∈ K[F]`, `(1 − x₁)u = bv` has a nonzero solution. An induction through the nested supports of conjugates of `x₁` extends Guba's `x₀` theorem. This settles the specified equation, not amenability of Thompson's group `F`. | [Complete proof](research/thompson-f-one-minus-x1-is-ore-with-every-element-proof.md); [source and priority check](research/artifacts/guba-q1-novelty-2026-09-12.md). |
 | **A type [A₂] action with non-finitely-presented image — Fournier-Facio–Wu–Zaremsky Question 5.8.** [Problem statement](https://arxiv.org/html/2603.24687v2#S5). | **Positive.** A diagonal Thompson-group normalizer produces a type `[A₂]` action of a finitely presented group whose faithful image is not finitely presented. The construction verifies the stabilizer conditions and computes the action kernel; it answers this question without resolving Boone–Higman. | [Construction and proof](research/a2-non-fp-image-via-diagonal-normalizer-proof.md); [question and scope](research/a2-action-with-non-finitely-presented-image.md). |
 
@@ -80,7 +109,7 @@ external acceptance or completion of the Lean formalization.
 | Result | Contribution and prior work | Proof and formalization status |
 | --- | --- | --- |
 | **Every finitely generated linear group over any field satisfies PBH, hence BH.** | Extends [Zaremsky's rational-linear theorem](https://arxiv.org/html/2405.09722v2) to arbitrary fields. Polynomial affine hosts act self-similarly with additional parameter coordinates. | [Written BH proof](research/finitely-generated-linear-groups-satisfy-boone-higman-proof.md). The [Lean route without Suslin absorption](GroupApproximation/BooneHigmanLinear/CharZero/RouteNoSuslin.lean) still takes P1, Z1 and H1; the stronger PBH conclusion also needs its action-theoretic bridge. |
-| **Every finitely generated linear group embeds in a finitely presented self-similar group.** | Answers [Llosa Isenrich–Schesler–Wu Question 1.11](https://arxiv.org/html/2510.01952v1), strengthening the requested finite generation of the host. | [Written result](research/fg-linear-groups-embed-in-fp-self-similar-groups.md); `linearHost_noSuslin` in the [Lean route](GroupApproximation/BooneHigmanLinear/CharZero/RouteNoSuslin.lean) needs P1 and Z1. The [Palomar bridge](GroupApproximation/BHPalomar/LinearSelfSimilar.lean) still uses the older three-input route. |
+| **Every finitely generated linear group embeds in a finitely presented self-similar group.** | Answers [Llosa Isenrich–Schesler–Wu Question 1.11](https://arxiv.org/html/2510.01952v1), strengthening the requested finite generation of the host. | [Written result](research/fg-linear-groups-embed-in-fp-self-similar-groups.md), put together from proved parts; the combined proof is not yet independently reviewed. `linearHost_noSuslin` in the [Lean route](GroupApproximation/BooneHigmanLinear/CharZero/RouteNoSuslin.lean) needs P1 and Z1. The [Palomar bridge](GroupApproximation/BHPalomar/LinearSelfSimilar.lean) still uses the older three-input route. |
 | **Every finitely generated metabelian group satisfies PBH.** | A major consequence of the linear theorem, known quasi-linearity and product closure; answers [BBMZ Problem 5.3(7)](https://arxiv.org/html/2306.16356v3). | [Written deduction](research/fp-metabelian-bh-via-quasi-linear-pbh.md). The [existing Palomar solution](Palomar/MetabelianBooneHigmanSolution.lean) is a conditional skeleton. |
 | **PBH is closed under graph products over finite graphs.** | Answers [BFFHZ Question 3.1](https://arxiv.org/html/2503.21882v2), through a new embedding for amalgams over retracts. | [Written proof](research/pbh-graph-product-closure-proof.md). The [Lean endpoint](GroupApproximation/BHPalomar/GraphProducts/Main.lean) still assumes `EnvelopeInput`, encoding the required BFFHZ envelope theorems. |
 | **Every ascending HNN extension of a finite-rank free group satisfies PBH and embeds in a simple group of type F∞.** | A Hall-theorem embedding reduces arbitrary injective endomorphisms to the setting of [Bux–Llosa Isenrich–Wu](https://arxiv.org/html/2408.05673v2). This is a likely new deduction from their machinery; free-by-cyclic groups were already covered. | [Written proof](research/ascending-hnn-of-free-groups-bh-proof.md). No unconditional endpoint is selected by the BH Comparator configuration. |
@@ -90,7 +119,8 @@ linearity; this is a consequence of the same theorem package. Further candidates
 for the combined submission include the [twisted Brin–Thompson finiteness
 criterion](research/twisted-brin-thompson-type-fn-criterion.md),
 [Thompson T's mixed-identity obstruction](research/thompson-t-mixed-identities-are-not-finitely-normally-generated.md),
-and the [non-removable action-kernel construction](research/a2-pair-with-non-removable-kernel-exists.md).
+and the [non-removable action-kernel construction](research/a2-pair-with-non-removable-kernel-exists.md),
+one step of which is not yet reviewed.
 Their inclusion requires completion of the proof and formalization checks in the
 [submission plan](notes/BOONE_HIGMAN_PALOMAR_PLAN.md).
 
@@ -101,9 +131,8 @@ explicit overgroup. The Titz–Witzel lattice PBH examples already occur in
 [Le Bars–Leibtag–Vigdorovich](https://arxiv.org/html/2609.17129v1).
 The general BH conjecture was open when these results were written. On
 September 23, 2026 OpenAI released a [preprint](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026)
-with a proof of the conjecture and of its permutational form. It is not
-refereed. OpenAI supplies a Lean proof, which we have not built. If the preprint
-is right, the BH and PBH embeddings in the table are special cases of it.
+that proves the conjecture and its permutational form, together with a Lean
+proof. The BH and PBH embeddings in the table are special cases of it.
 [What was checked here](research/boone-higman-conjecture.md).
 
 The [September 20 Cairn integration](research/artifacts/boone-higman-cairn-integration-2026-09-20.md)
@@ -149,7 +178,8 @@ the explicit mathematical obligations listed there.
 ## Baum–Connes: integrated further attempt
 
 The [further attempt and proofs](research/artifacts/Cairn_Baum_Connes_General_Attempt.md)
-are integrated into Cairn with dependency routes. They prove trace
+are integrated into Cairn with dependency routes. Three of the proofs are not yet
+reviewed. They prove trace
 factorization for amenable-kernel relation quotients and locate the
 missing module obstruction as a nonzero liftable quotient K-class.
 All bounded positive traces miss its degree-zero candidates; the torus
