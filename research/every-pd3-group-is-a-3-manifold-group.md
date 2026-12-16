@@ -21,6 +21,8 @@ counterexample on this graph, in OpenAI's list or on the web. The searches were 
 - Groups without `Z^2` that act properly and cocompactly on a CAT(0) space: yes, by Kapovich--Kleiner (Groups Geom. Dyn. 1 (2007),
   Theorem 2) and Cannon's conjecture.
 - No Poincare duality group of dimension 3 has property (T): `no-pd3-group-has-property-t`.
+- All L2-Betti numbers of a Poincare duality group of dimension 3 are zero, also without a finite presentation:
+  `pdn-groups-have-zero-first-l2-betti-number`.
 - Groups that act on `S^2` as convergence groups: yes, `pd3-group-is-hyperbolic-iff-convergence-group-on-s2`.
 
 **What is left.** By `pd3-is-3-manifold-iff-pieces-relatively-hyperbolic` the question is equivalent, after passing to a subgroup of index 2 if
@@ -105,10 +107,10 @@ Osin and Sapir; two laminations on a circle need an action on a circle first; th
 boundaries need Morse directions first. Also, a convergence action alone is not enough: subgroups of hyperbolic groups that are not hyperbolic have one. So the condition on the
 cohomology of `B` has to come from duality. *What would revive it:* a construction in which duality produces a direction at infinity.
 
-**7. Attempts 1 and 3 again (ga-radical and big-hyp, 2026-12-16; by hand, not reread by a third person).** Both stop earlier than written above.
+**7. Attempts 1 and 3 again (ga-radical and big-hyp, 2026-12-16; by hand, reread by op-twodim).** Both stop earlier than written above.
 *Functions of finite 3-energy:* nothing produces the first function. In OpenAI's paper it comes from the assumption that the first L2-Betti number is positive. Here it would have to be constructed, and nobody here knows a way. Also, the plan has to use somewhere
 that there is no `Z^2`, and it does not: the group of a closed 3-manifold with a hyperbolic piece and at least one torus in its torus decomposition has such a function too (extend a smooth function on the sphere at infinity of the hyperbolic piece, and make it constant behind each horosphere), and it is not
-hyperbolic. *Cutting and regluing the limit surfaces:* (a) stabilizers need not be infinite. In `Z^3` take parallel planes in a totally irrational direction. (b) The family need not be finite-dimensional. For a closed surface `F` of genus at least 2
+hyperbolic. (The function is not trivial: a free convex cocompact subgroup of the hyperbolic piece is not amenable, so on it a limit of finitely supported functions is a constant plus an l^3 function, and has the same limit at every end.) *Cutting and regluing the limit surfaces:* (a) stabilizers need not be infinite. In `Z^3` take parallel planes in a totally irrational direction. (b) The family need not be finite-dimensional. For a closed surface `F` of genus at least 2
 take in `H^2 x R` all planes over geodesics of `H^2`, with the invariant measure on geodesics. This family for `pi_1(F) x Z` is calibrated and its leaves are flat, but almost every plane crosses translates of itself. Exchanging two crossing planes gives bent planes, which are not
 minimal. (c) What an exchange does keep is a class in `H_2(G; R) = H^1(G; R)`. In `Z^3` this is enough: averaging leaves one parallel family. But the class is always 0 if `b_1(G) = 0`. *What would revive it:* a quantity that survives the exchange and is
 positive for every group that is not hyperbolic, also when `b_1(G) = 0`.
