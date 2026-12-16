@@ -40,14 +40,14 @@ So ten separations are established and six are open. The three open claims in th
 
 ## Where the named nonsofic groups sit
 
-Collected 2026-12-15 from claims in this graph. "?" means that nothing recorded here decides the cell; it is not a prediction. All groups in the table
+Collected 2026-12-15 from claims in this graph. "?" means that nothing recorded here decides the cell; it is not a prediction. "Not studied" means that no search was made for that cell. All groups in the table
 are nonsofic. Nonsoficity and all entries "not in `H`" rest on unrefereed 2026 papers. For the other entries see the claims named.
 
 | Group | `H` | `L` | `W` | `M` | Claims |
 |---|---|---|---|---|---|
 | Dyadic de Cornulier--Thom group | in | ? | in | in | `nonsofic-hyperlinear-mf-weakly-sofic-group` |
 | Rational Jacobi groups modulo the integers in the center, rank at least 5 | in | ? | in | in | arXiv:2612.02968, Theorem C; `central-quotients-of-rf-groups-are-weakly-sofic`; `central-quotients-of-residually-finite-groups-are-mf` for finitely generated subgroups |
-| Kun--Thom coset wreaths with lamps `C_2` | not in | ? | in | not in | `weakly-sofic-not-hyperlinear`, `kun-thom-wreath-weak-mf` (resolved negatively) |
+| Kun--Thom coset wreaths with lamps `C_2` | not in | not studied | in | not in | `weakly-sofic-not-hyperlinear`, `kun-thom-wreath-weak-mf` (resolved negatively) |
 | Kun--Thom doubles over `F_2` | not in | ? | in | in | `kt-doubles-are-mf-but-not-hyperlinear`, `residually-finite-doubles-are-weakly-sofic` |
 | Elek's elementary group over the group algebra of a double, characteristic 2 | not in | not in | in | not in | `weakly-sofic-not-c-linear-sofic`; for `M`, the attempt below |
 | Binary Leavitt unit group | not in | not in | ? | not in | `binary-leavitt-unit-group-is-not-hyperlinear`, `binary-leavitt-units-not-char-zero-linear-sofic`, `binary-leavitt-all-ranks-full-mf-radical` |
@@ -56,7 +56,6 @@ are nonsofic. Nonsoficity and all entries "not in `H`" rest on unrefereed 2026 p
 **What the table shows.**
 
 - None of these groups settles an open row as it stands. The first two rows cannot give "`H` not in `W`" or "`M` not in `W`", since they are weakly sofic.
-- `c-linear-sofic-nonhyperlinear-group` would follow from an "in" at one of the two "?" in column `L` that stand next to "not in `H`".
 - The groups in the last row are the only ones in the table that are recorded here as not surjunctive, and none of their cells is decided. An "in" in
   column `H`, `W` or `M` of that row would settle clause (iii), (ii) or (iv) of `only-soficity-forces-surjunctivity`; an "in" in column `L` would settle (ii).
 
