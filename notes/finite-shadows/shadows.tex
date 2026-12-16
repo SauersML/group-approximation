@@ -51,7 +51,7 @@ There is a finite list of matrices in $\SL_4(\Z)$ for which no program decides w
 \node[left] at (180:1.72) {place $6$: none};
 \node[left] at (135:1.72) {place $7$: none};
 \end{tikzpicture}\\[1pt]
-{\footnotesize The case $j=2$, $n=8$. Next to each place:\\ which programs swap two cards there if they stop.}
+{\footnotesize The case $j=2$, $n=8$. Next to each place:\\ which programs swap two cards there if they stop.\\ $2^i$ is smaller than $4$ for $i<2$, and a multiple of $8$ for $i>2$.}
 \end{minipage}
 
 \section*{Proof}
@@ -59,7 +59,7 @@ There is a finite list of matrices in $\SL_4(\Z)$ for which no program decides w
 
 \hd{The matrices.} Let $E\subseteq\{0,1,2,\dots\}$ be a set that can be listed by a program but not decided. Let
 \[S=\langle a,b,c\mid c \text{ commutes with } x_t=b^{t}ab^{-t}\text{ for all } t=2^i,\ i\in E\rangle .\]
-The relations of $S$ can be listed. So by Higman's embedding theorem \cite{H} $S$ is a subgroup of a finitely presented group $W=\langle w_1,\dots,w_k\mid v_1,\dots,v_l\rangle$. Let $\bar a,\bar b,\bar c$ be words in the $w_i$ that give $a,b,c$. Let $F$ be the free group with the $2k+4$ generators $w_1,\dots,w_k,p,q$ and $w_1',\dots,w_k',p',q'$. (We know nothing about maps from $W$ to finite groups; so the extra letters $p,q$ will move the cards.) For a word $u$ in the first half let $u'$ be the same word in the second half. Take the following finite list of words:\vspace{-3pt}
+The relations of $S$ can be listed. So by Higman's embedding theorem \cite{H} $S$ is a subgroup of a finitely presented group $W=\langle w_1,\dots,w_k\mid v_1,\dots,v_l\rangle$. Let $\bar a,\bar b,\bar c$ be words in the $w_i$ that give $a,b,c$. We know nothing about maps from $W$ to finite groups; so we add letters $p,q$, and these will move the cards. Let $F$ be the free group with the $2k+4$ generators $w_1,\dots,w_k,p,q$ and $w_1',\dots,w_k',p',q'$. For a word $u$ in the first half let $u'$ be the same word in the second half. Take the following finite list of words:\vspace{-3pt}
 \begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}
 \item[(1)] $v_i$ and $v_i'$, and the commutators of $p$ and $q$ with all $w_i$, and of $p'$ and $q'$ with all $w_i'$;
 \item[(2)] $\bar ap\,(\bar a'p')^{-1}$ and $\bar bq\,(\bar b'q')^{-1}$;

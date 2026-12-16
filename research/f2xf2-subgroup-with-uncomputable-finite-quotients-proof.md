@@ -25,7 +25,7 @@ Let `E` be a set of numbers `0, 1, 2, ...` that can be listed by a program but n
 S = <a, b, c | c commutes with x_t = b^t a b^-t for all t = 2^i, i in E>.
 ```
 
-By Higman's theorem `S` is a subgroup of a finitely presented group `W = <w_1, ..., w_k | v_1, ..., v_l>`. Let `ā, b̄, c̄` be words in the `w_i` that give `a, b, c`. Let `F` be the free group with the `2k + 4` generators `w_1, ..., w_k, p, q` and `w_1', ..., w_k', p', q'`. We know nothing about homomorphisms from `W` to finite groups; so the extra letters `p, q` will move the cards. For a word `u` in the first half let `u'` be the same word in the second half. The list:
+By Higman's theorem `S` is a subgroup of a finitely presented group `W = <w_1, ..., w_k | v_1, ..., v_l>`. Let `ā, b̄, c̄` be words in the `w_i` that give `a, b, c`. We know nothing about homomorphisms from `W` to finite groups; so we add letters `p, q`, and these will move the cards. Let `F` be the free group with the `2k + 4` generators `w_1, ..., w_k, p, q` and `w_1', ..., w_k', p', q'`. For a word `u` in the first half let `u'` be the same word in the second half. The list:
 
 1. `v_i` and `v_i'`; the commutators of `p` and `q` with all `w_i`, and of `p'` and `q'` with all `w_i'`;
 2. `ā p (ā' p')^-1` and `b̄ q (b̄' q')^-1`;
