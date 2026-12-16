@@ -1,7 +1,9 @@
-# Compiles papers/NAME/NAME.tex as it stands on main, the way arXiv does: pdfLaTeX
+# Compiles papers/NAME/NAME.tex as it stands on main, or a draft that is handed over
+# with the start of the run, the way arXiv does: pdfLaTeX
 # from the pinned TeX Live image of the other PDF workflows, in a container without
-# network or shell escape. It writes nothing back; the PDF and the log are kept as
-# an artifact of the run for seven days. Started by hand, one paper at a time.
+# network or shell escape. SVG pictures in the same folder become PNG. It writes
+# nothing back; the results are kept as an artifact of the run for three days.
+# Started by hand, one paper at a time.
 name: Typeset a paper
 run-name: Typeset ${{ inputs.paper }}
 
@@ -11,6 +13,11 @@ on:
       paper:
         description: Name of the folder under papers/
         required: true
+        type: string
+      files:
+        description: Instead of the folder on main, a tar.gz of the files in base64
+        required: false
+        default: ''
         type: string
 
 permissions:
@@ -36,20 +43,28 @@ jobs:
       - name: Compile
         env:
           PAPER: ${{ inputs.paper }}
+          FILES: ${{ inputs.files }}
         run: |
           set +e -uo pipefail
           n="$PAPER"
-          [[ $n =~ ^[a-z0-9-]+$ && -f papers/$n/$n.tex ]] || { echo "there is no such paper under papers/"; exit 1; }
+          [[ $n =~ ^[a-z0-9-]+$ ]] || { echo "not a name"; exit 1; }
           w="$RUNNER_TEMP/work" o="$RUNNER_TEMP/out"; mkdir -p "$w" "$o"
-          cp -r "papers/$n/." "$w"; mv "$w/$n.pdf" "$RUNNER_TEMP/old.pdf" 2> /dev/null
+          if [[ -n $FILES ]]; then base64 -d <<< "$FILES" | tar -xz -C "$w" || exit 1
+          else cp -r "papers/$n/." "$w" || exit 1; fi
+          unset FILES; mv "$w/$n.pdf" "$RUNNER_TEMP/old.pdf" 2> /dev/null
           code=0
+          if compgen -G "$w/*.svg" > /dev/null; then
+            sudo apt-get install -qq -y librsvg2-bin fonts-dejavu-core > /dev/null 2>&1
+            for f in "$w"/*.svg; do rsvg-convert -w 1520 "$f" -o "$o/$(basename "$f" .svg).png" || code=1; done
+          fi
+          if [[ ! -f $w/$n.tex ]]; then { echo "commit $GITHUB_SHA"; echo "exit $code"; } > "$o/log.txt"; ls -l "$o"; exit "$code"; fi
           docker run --rm --network none -e SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" \
             -v "$w:/work" -w /work "$TEXLIVE_IMAGE" \
             latexmk -norc -pdf -interaction=nonstopmode -halt-on-error -file-line-error \
             -pdflatex='pdflatex -no-shell-escape %O %S' "$n.tex" > "$RUNNER_TEMP/tex.out" 2>&1 || code=$?
           log="$w/$n.log"; bad='LaTeX Warning: .*(undefined|multiply defined)|Rerun to get|Missing character'
           if ((code == 0)) && grep -Eq "$bad" "$log"; then code=3; fi
-          { echo "commit $GITHUB_SHA"; echo "exit $code"; sha256sum "papers/$n/$n.tex"
+          { echo "commit $GITHUB_SHA"; echo "exit $code"; (cd "$w" && sha256sum "$n.tex")
             grep -E '^Output written' "$log"
             echo "--- unresolved references, missing characters"; grep -E "$bad" "$log"
             echo "--- lines that do not fit"; grep -E '^(Over|Under)full' "$log"
@@ -63,4 +78,4 @@ jobs:
         with:
           name: paper
           path: ${{ runner.temp }}/out
-          retention-days: 7
+          retention-days: 3
