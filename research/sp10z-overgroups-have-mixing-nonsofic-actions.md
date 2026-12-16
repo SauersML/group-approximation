@@ -7,6 +7,7 @@ distinct_from:
   sl3z-admits-nonsofic-action: that asks for a nonsofic action of SL_3(Z), which is not reached here.
   kun-thom-free-nonsofic-action: that action is not mixing, and its group is a semidirect product of an elementary group over Laurent polynomials with SL_d(Z).
   nonsofic-finite-extension-gives-mixing-action: that is the general implication; this is the instance given by Deligne's extensions.
+  op-sp2g-z-section-action-free-mixing-nonsofic: that is the section action of Sp(2g,Z), the same as item 2 here; this gives it in coordinates and adds all overgroups.
 ---
 
 **Statement.** Let `g >= 5`.
