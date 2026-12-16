@@ -130,8 +130,8 @@ theorem exists_sphere (x : D.A.S × D.T) :
 
 /-! ## The right inverse -/
 
-theorem exists_section : ∃ σ : C(PC (D.relA κ), PC (D.relL κ)),
-    ((D.proj κ).comp σ).Homotopic (.id _) := by
+theorem exists_section : ∃ τ : C(PC (D.relA κ), PC (D.relL κ)),
+    ((D.proj κ).comp τ).Homotopic (.id _) := by
   have h0 : ∀ k, ∃ F : Path (wordPath (D.loopH κ) (D.R k)) (Path.refl (PC.pt (D.relL κ))),
       IsTriv (F.map (D.projMap κ).continuous) := D.fills_R κ
   choose F hF using h0
@@ -177,8 +177,8 @@ end ProductData
 right inverse up to homotopy and sends the loops of the letters `h_i` to the constant loop. -/
 theorem productSplits : ProductSplits := by
   intro D κ _
-  obtain ⟨σ, hσ⟩ := D.exists_section κ
-  exact ⟨D.proj κ, σ, hσ, fun _ ↦ homotopic_of_apply_eq fun _ ↦ rfl⟩
+  obtain ⟨τ, hτ⟩ := D.exists_section κ
+  exact ⟨D.proj κ, τ, hτ, fun _ ↦ homotopic_of_apply_eq fun _ ↦ rfl⟩
 
 end
 
