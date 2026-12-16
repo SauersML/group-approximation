@@ -12,6 +12,6 @@ Let `𝒞` be the class of torsion-free, non-elementary word hyperbolic groups t
 (b) Any `G_1,...,G_k ∈ 𝒞` have a common quotient `Ḡ ∈ 𝒞`. The epimorphisms `G_i -> Ḡ` can be chosen injective on given finite subsets.
 
 **What this answers.** P.-E. Caprace, *Finite and infinite quotients of discrete and indiscrete groups*, arXiv:1709.05949, Problem 5.19: "(ii) Is it true that any two non-elementary virtually special hyperbolic groups have a common non-elementary virtually special quotient? (iii) More generally, is Olshanskii's Theorem 5.7 valid in the virtually special framework, i.e. can one find a quotient group `G̃` with the extra property of being virtually special if the initial
-group `G` is assumed virtually special?" For torsion-free groups the answer to both is yes. For groups with torsion the questions are not answered here. For part (i) see `torsion-free-cubulated-residually-finite-simple`.
+group `G` is assumed virtually special?" For torsion-free groups the answer to both is yes. For groups with torsion see `virtually-special-olshanskii-quotients`. For part (i) see `torsion-free-cubulated-residually-finite-simple`.
 
 **Earlier work.** Without the words on cube complexes this is Ol'shanskii's theorem (1993, 2000). For compact special complexes the relators of Arenas, *A cubical Rips construction* (arXiv:2202.01048, Theorem 3.2, Lemma 3.9, Corollary 3.12), are close to what is needed for (b); common quotients are not mentioned there. We found no earlier answer to the problem (search of 2026-12-16).

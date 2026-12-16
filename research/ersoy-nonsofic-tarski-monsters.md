@@ -20,3 +20,5 @@ All these groups are *minimal non-sofic*: they are not sofic and all their prope
 
 **Among the questions left open** in Section 6 of the paper: whether some Tarski monster is sofic; whether a minimal non-sofic group can be finitely presented; whether
 a periodic minimal non-sofic group can have unbounded exponent.
+
+**Answers found since.** There are sofic torsion-free Tarski monsters: `sofic-torsion-free-tarski-monsters-exist` (Question 6.1, second half; the case of prime exponent is open). There are periodic minimal non-sofic groups of unbounded exponent: `periodic-minimal-nonsofic-unbounded-exponent` (Question 6.3).
