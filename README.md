@@ -1,12 +1,13 @@
 # The character kernel in Kochloukova's even Artin group on four vertices is finitely generated
 
-**The Σ¹-conjecture for Artin groups is false, already for Kochloukova's test case of 2020.** The
+**The Σ¹-conjecture for Artin groups is false, already for an example in Kochloukova's paper of 2020.** The
 paper, quoted below, gives an even Artin group on four vertices and a character χ, says that the
 conjecture predicts that Ker(χ) is not finitely generated, and leaves open whether this is so. Here it is proved, and checked in
 Lean, that Ker(χ) **is** finitely generated (`kochloukova_kernel_fg`). The kernel is also finitely
 generated if the label 6 in the example is replaced by 2q, for every odd q
-(`kochloukova_kernel_fg_of_odd`). The step from the kernel to the conjecture is a theorem of Bieri,
-Neumann and Strebel; it is not formalized here.
+(`kochloukova_kernel_fg_of_odd`). For every odd q ≥ 3 this contradicts the conjecture; for
+q = 1 the conjecture itself says that the kernel is finitely generated. The step from the kernel to the
+conjecture is a theorem of Bieri, Neumann and Strebel; it is not formalized here.
 
 The invariant Σ¹(G) of Bieri, Neumann and Strebel, for a finitely generated group G, decides which
 kernels of characters of G are finitely generated. The conjecture describes it for Artin groups through
@@ -28,14 +29,19 @@ arXiv:2009.14269v1, Section 7, example 1, p. 13; Pacific J. Math. 312 (2021), 14
 
 The conjecture is printed as Conjectures 1.1 and 2.16 of M. Escartín-Ferrer, *On the Σ¹ and
 Σ²-invariants of Artin groups*, arXiv:2501.08692v3, and is credited there to K. Almeida, J. Group Theory
-21 (2018), 189-228. That paper lists the families for which it is proved. No earlier answer to the
+21 (2018), 189-228. (The paper has appeared in J. Pure Appl. Algebra 230 (2026), 108209,
+[doi:10.1016/j.jpaa.2026.108209](https://doi.org/10.1016/j.jpaa.2026.108209); we read the arXiv version.)
+Kochloukova's paper, p. 2, says that Almeida and Kochloukova suggested it, inspired by results of Meier, in Forum Math. 27
+(2015), 2901-2925. Escartín-Ferrer's paper lists the families for which it is proved. No earlier answer to the
 question was found in searches of arXiv, Zenodo, OpenAlex, zbMATH, papers citing the sources, the web
 and the Palomar registry on 15 and 16 December 2026. MathSciNet and Google Scholar were not searched.
-The full text of K. Almeida and D. Kochloukova, Comm. Algebra 43 (2015), 702-718, was not available to us.
+The full text of K. Almeida and D. Kochloukova, Comm. Algebra 43 (2015), 702-718, was not available to us,
+and neither was K. Almeida and F. F. Lima, Arch. Math. 116 (2021), 131-139
+([doi:10.1007/s00013-020-01530-8](https://doi.org/10.1007/s00013-020-01530-8)).
 
 K. Almeida and L. Mendonça, arXiv:2512.16039v1 (17 December 2025), Section 6.2, still speak of "an ongoing
 general conjecture for Artin groups". E. Hartmann, *Computer-assisted methods in Σ-theory*,
-arXiv:2407.09264v4, gives a general procedure that can confirm that a character lies in a Σ-invariant,
+arXiv:2407.09264v4 (J. Algebra 715 (2027), 62-93), gives a general procedure that can confirm that a character lies in a Σ-invariant,
 and names certain Artin groups only as a class of examples in mind; the present group is not treated
 there. Two known families do not contain the example. Theorem A of Kochloukova's paper asks that every
 closed reduced path with all labels greater than 2 has odd length; here u, v, w, s is such a path of
