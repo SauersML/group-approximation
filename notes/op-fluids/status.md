@@ -22,7 +22,7 @@ Checked 2026-12-15. The search was careful but not exhaustive. "Refereed" means 
 - Dyadic model, blow-up above 1/3 at some intermediate shell ratios (https://doi.org/10.5281/zenodo.23247974, preprint; only the abstract was read).
 
 ## Announced, not refereed, some with formal code reported
-- Navier-Stokes with a smooth force: `op-ns-3d-forced-blowup`.
+- Navier-Stokes with a smooth force (announced 8 September 2026): `op-ns-3d-forced-blowup`.
 - Euler without force, smooth data: `op-euler-3d-smooth-unforced-blowup`.
 
 If these hold, the forced Navier-Stokes problem and the smooth Euler problem are settled by blow-up. The unforced Navier-Stokes problem then depends on the unreleased certificate.
@@ -43,7 +43,5 @@ Numerical evidence for a hump of α_c near Λ = 1.25: `research/artifacts/op-flu
 ## What carries over to the real equations
 Nothing is implied for Navier-Stokes or Euler. The model proofs use that all amplitudes are non-negative and that energy moves one way between neighbouring shells. The real equations have neither property. The model shows only that supercritical scaling plus the energy identity is compatible with regularity of all (non-negative) smooth data and also with blow-up, depending on α and on Λ.
 
-## Dead ends
-- Weighted sums Σ N_k^{-b}u_k as Lyapunov functions fail with viscosity: the mass Σu_k really drains at the viscous cut-off.
-- Bounds that use only the emptying of one shell lose powers of 1/log Λ and are useless as Λ → 1.
-- The plain sums Σu_k^p, p > 2, are not monotone: a sharp front overshoots by a factor of about 1.4. Whether a corrected local functional works is open. A compactness argument with one entropy inequality avoids the question.
+## Attempts
+Where each attempt breaks, and what would revive it, is written on the claims themselves: `op-dyadic-ns-threshold-tends-to-one-third` (weighted sums, one-shell emptying, local functionals of degree p > 2, exponential weights), `op-homogeneous-dyadic-spikes-decay` (no explicit rate) and `op-ns-3d-smooth-global-regularity` (nothing was attempted on the equations themselves). This lane is closed; no further work is planned.

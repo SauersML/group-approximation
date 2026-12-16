@@ -15,3 +15,6 @@ Setting: ν > 0, force zero, u_t + (u·∇)u = νΔu − ∇p, div u = 0 on R³�
 **What is proved in the literature.** Criteria: [[op-ns-ess-l3-criterion]], [[op-ns-prodi-serrin-criterion]]. Small data: [[op-ns-small-bmo-inverse-data]]. Size of the singular set: [[op-ns-partial-regularity-ckn]]. Excluded blow-up shapes: [[op-ns-no-self-similar-blowup]]. Barrier: [[op-ns-averaged-equation-blowup]].
 
 **Model result of this lane.** [[op-dyadic-ns-threshold-tends-to-one-third]]. It implies nothing for this statement.
+
+## Attempts
+Nothing was attempted on the equations themselves. A model was solved in one limit ([[op-dyadic-ns-threshold-tends-to-one-third]]). It does not transfer: its proof needs amplitudes that stay non-negative and energy transfer in one direction between neighbouring shells, and the real equations have neither. The next step is not ours: the release and an independent check of the certificate described in [[op-ns-backward-dss-profile-exists]] would decide the question in the negative.

@@ -2,13 +2,13 @@ VERDICT: correct
 REVIEWER: op-fluids-rev-a
 PROVER: op-fluids
 
-This review describes the second version of the two files (after the prover's corrections of my first report). I read only the statement file and the proof file, redid every line by hand, and opened the cited papers. I found no error in the proof. One clause in the statement's literature paragraph is false for shell ratios absurdly close to 2^{1/2}; it came from my own first report, and the theorem does not depend on it (see "Still to change").
+This review describes the third version of the two files, after two rounds of corrections. I read only the statement file and the proof file, redid every line by hand, and opened the cited papers. I found no error in the proof or in the statement, and I have no open requests.
 
 ## What I checked
 
 **Normalization.** v = N_0 u, ν' = ν N_0^{2α} does turn the system into the one with N_k = Λ^k.
 
-**Step 0, local theory.** N_k^{s+1} u_k u_{k+1} ≤ Λ^{-s} N_k^{1-s} ‖u‖_s² and N_k^s N_{k-1} u_{k-1}² ≤ Λ^s N_{k-1}^{1-s} ‖u‖_s², both bounded for s ≥ 1 because N_k ≥ 1. The nonlinearity is a bounded bilinear map on the weighted sup space and the damping factors are ≤ 1, so the fixed point works with lifespan ≥ c/‖h‖_1. Positivity: the source N_{k-1}u_{k-1}² is a square, so the integrating factor formula gives u_k ≥ 0. The Gronwall bound for ‖u‖_s in terms of sup ‖u‖_1 is right, so the continuation criterion (T* finite implies ‖u‖_1 unbounded) is right.
+**Step 0, local theory.** N_k^{s+1} u_k u_{k+1} ≤ Λ^{-s} N_k^{1-s} ‖u‖_s² and N_k^s N_{k-1} u_{k-1}² ≤ Λ^s N_{k-1}^{1-s} ‖u‖_s², both bounded for s ≥ 1 because N_k ≥ 1. The nonlinearity is a bounded bilinear map on the weighted sup space and the damping factors are ≤ 1, so the fixed point works with lifespan ≥ c/‖h‖_1. Positivity: the source N_{k-1}u_{k-1}² is a square, so the integrating factor formula gives u_k ≥ 0. The Gronwall step is now done for M_n = max_{k≤n} N_k^s u_k: the shell k−1 that feeds a shell k ≤ n has index < n, so M_n(t) ≤ ‖h‖_s + Λ^s ∫_0^t ‖u‖_1 M_n, and with ‖u‖_1 ≤ B this gives M_n(t) ≤ ‖h‖_s exp(Λ^s B t), independent of n. This is right, and it does not need ‖u‖_s to be finite beforehand. So the continuation criterion (T* finite implies ‖u‖_1 unbounded) is right.
 
 **Energy identity (1).** For smooth solutions the termwise derivative series converges uniformly on compact time intervals and the flux at infinity is zero, so telescoping is legitimate. E_0 is non-increasing, hence e_k ≤ ‖h‖².
 
@@ -36,26 +36,22 @@ The step "something is left behind" together with "the time is short" carries th
 
 ## Size of δ
 
-The sentence "below 10^{-600} for every Λ" is correct for the δ of the proof. Put x = Λ^{1/2}, so A = x²/(x−1) ≥ 4. From ε' < e^{-96A²} ε/(64A²) = e^{-96A²}/(64A²)² and 1/log x ≤ x/(x−1) ≤ A,
+The sentence "below 10^{-600} for every Λ" in the statement is correct for the δ of the proof, and the closing remark of the proof now contains the derivation, which I checked. Put x = Λ^{1/2}, so A = x²/(x−1) ≥ 4. From ε' < e^{-96A²} ε/(64A²) = e^{-96A²}/(64A²)² and 1/log x ≤ x/(x−1) ≤ A,
 
   δ = −log(1−ε')/(4 log x) ≤ (A/4) ε'/(1−ε') ≤ e^{-96A²}/(16384 A³ (1−ε')) ≤ e^{-1536}/(2^{20}(1−ε')) < 10^{-673}.
 
 A numerical scan puts the maximum at about 10^{-673.5}, near Λ = 4. As Λ tends to 1, log δ = −(384 + o(1))/(log Λ)². (My first report wrote this as exp(−384/(log Λ)²) "up to lower-order factors"; the next term in the exponent is about −576/log Λ, so that wording was too loose.)
 
-## Corrections since the first version
+## Corrections made since the first version
 
-All five small fixes I asked for are done and correct: the trivial cases and p < q in step 2, the use of N_{k-1} ≤ N_k, the constant C(h)^{1/2} in step 3, the absorption of h_k and the dependence of C' in step 4, and the size of δ in the statement. The rest of the proof is unchanged in substance.
-
-## Still to change (not in the proof)
-
-1. Statement, literature paragraph: "for Λ > 2^{1/2} this contains a much larger interval than the one here" is not true for every Λ > 2^{1/2}. Zhang's interval below 1/2 is ((1+ρ)/4, 1/2) for ρ = log 2/(2 log Λ) ≥ 1/3, of length (1−ρ)/4, and this tends to 0 as Λ decreases to 2^{1/2}, while the δ of the proof stays near 10^{-2336} there. So for Λ/2^{1/2} − 1 below roughly 10^{-2336} the present interval is the longer one. The clause and "So the new range is 1 < Λ ≤ 2^{1/2}" copy a careless remark in my first report. Suggested wording: "for Λ > 2^{1/2} this allows an interval below 1/2 which, unless Λ is within about 10^{-2300} of 2^{1/2}, is much larger than the one here; for Λ ≤ 2^{1/2} it allows no α < 1/2. So the result is new essentially for 1 < Λ ≤ 2^{1/2}, where ...".
-2. Cosmetic: the final remark of the proof uses C(h) for the bound on N_k^δ u_k, where step 3 now has C(h)^{1/2}.
+- Proof: the trivial cases and p < q in step 2, the use of N_{k-1} ≤ N_k, the constant C(h)^{1/2} in step 3 and in the closing remark, the absorption of h_k and the dependence of C' in step 4, the Gronwall clause in step 0, and the size of δ in the closing remark. I read each of these and they are correct. The argument itself has not changed.
+- Statement: the size of δ and the literature paragraph. An intermediate version said that Zhang's interval is much larger than the present one for every Λ > 2^{1/2}. That was false extremely close to 2^{1/2} and came from my first report; the present wording is correct (see the last section).
 
 ## Literature remarks
 
 - Cheskidov (read in the arXiv version math/0601074v2; Crossref confirms the journal version, Trans. AMS 360, 5101-5120, same title): general λ > 1, global regularity for α ≥ 1/2, blow-up for large non-negative data when α < 1/3. Described correctly.
 - arXiv 1007.3401 (Barbato, Morandin, Romito): λ_n = 2^n, dissipation λ_n², coefficient λ_n^β, Theorem A for 2 < β ≤ 5/2 and non-negative ℓ² data. With N = λ^β this is α = 1/β, Λ = 2^{1/α}, 2/5 ≤ α < 1/2. Described correctly.
 - arXiv 1403.2852 (same authors), Theorem 5: k_n = 2^{βn} for every β > 0, so every shell ratio, dissipation k_n/g_n with g_n non-decreasing, k_n/g_n eventually non-decreasing and Σ 1/g_n = ∞, for example g_n = n. "Every shell ratio with a logarithmic weakening of the dissipation at α = 1/2" is a correct description. It does not contain the present theorem, which lowers the power.
-- arXiv 2609.21312 (Zhang, v1, 18 Sep 2026), Theorem 1.2: α ≥ 1/3 and 4α − 1 > log 2/(2 log Λ), non-negative smooth data. The conditions and "for Λ ≤ 2^{1/2} it allows no α < 1/2" are correct; the comparison for Λ > 2^{1/2} needs the change above.
+- arXiv 2609.21312 (Zhang, v1, 18 Sep 2026), Theorem 1.2: α ≥ 1/3 and 4α − 1 > log 2/(2 log Λ), non-negative smooth data. The conditions and "for Λ ≤ 2^{1/2} it allows no α < 1/2" are correct. The comparison for Λ > 2^{1/2} is also correct: with ρ = log 2/(2 log Λ), the interval allowed below 1/2 has length min(1/6, (1−ρ)/4), which tends to 0 as Λ decreases to 2^{1/2}, while the δ of the proof is about 10^{-2336} there. So the exception "within about 10^{-2300} of 2^{1/2}" is needed and is large enough.
 - I read the statements of these theorems, not their full proofs. My search for earlier work was short (two web searches, these papers and the survey arXiv 2209.10203), so it does not prove novelty; the statement now says its search was not exhaustive.
 - Possible confusion to pre-empt: the survey arXiv 2209.10203 (section 3.2.1) quotes the result of 1007.3401 without repeating the restriction λ = 2. The original paper fixes λ = 2 and its invariant region is checked with explicit numbers, so it does not cover other shell ratios as written.

@@ -8,7 +8,7 @@ requires: []
 ---
 Replacing u by N_0 u and ν by ν N_0^{2α} we may take N_0 = 1, N_k = Λ^k. Let α ≤ 1/2.
 
-**0. Local theory.** Write ‖u‖_s = sup_k N_k^s |u_k|. For s ≥ 1 the quadratic terms map {‖u‖_s < ∞} to itself with norm ≤ C_s‖u‖_s², since N_k^{s+1} u_k u_{k+1} ≤ N_k^{1−s}‖u‖_s². So the integral equation with the contraction factors e^{−νN_k^{2α}t} has a unique local solution for data with ‖h‖_1 < ∞, on a time interval bounded below in terms of ‖h‖_1. Non-negativity is preserved (integrating factor). For u ≥ 0 and s > 1, (N_k^s u_k)' ≤ N_k^s N_{k-1}u_{k-1}^2 ≤ Λ^s ‖u‖_1‖u‖_s, so all norms stay finite while ‖u‖_1 is bounded. Hence there is a maximal smooth solution on [0,T*), and T* < ∞ implies sup_{t<T*}‖u(t)‖_1 = ∞.
+**0. Local theory.** Write ‖u‖_s = sup_k N_k^s |u_k|. For s ≥ 1 the quadratic terms map {‖u‖_s < ∞} to itself with norm ≤ C_s‖u‖_s², since N_k^{s+1} u_k u_{k+1} ≤ N_k^{1−s}‖u‖_s². So the integral equation with the contraction factors e^{−νN_k^{2α}t} has a unique local solution for data with ‖h‖_1 < ∞, on a time interval bounded below in terms of ‖h‖_1. Non-negativity is preserved (integrating factor). For u ≥ 0 and s > 1, (N_k^s u_k)' ≤ N_k^s N_{k-1}u_{k-1}^2 ≤ Λ^s ‖u‖_1‖u‖_s, so all norms stay finite while ‖u‖_1 is bounded; more precisely, for fixed n and k ≤ n, (N_k^su_k)' ≤ Λ^s‖u‖_1 max_{i<n}N_i^su_i, so Gronwall's inequality for the finite maximum over k ≤ n gives a bound that does not depend on n, and n → ∞ gives the bound for ‖u‖_s. Hence there is a maximal smooth solution on [0,T*), and T* < ∞ implies sup_{t<T*}‖u(t)‖_1 = ∞.
 
 Put E_k = Σ_{i≥k} u_i², F_k = 2N_k u_k² u_{k+1} ≥ 0, e_k = sup_{[0,T*)} E_k ≤ ‖h‖²_{ℓ²}. For smooth solutions and k ≥ 1,
 
@@ -47,4 +47,4 @@ while u_{k−1}(t)² = E_{k−1}(t) − E_k(t) < (1−q)e = ε'e. So ε − ε' 
 where h_k is absorbed because h is smooth, and C' depends on h, ν, α, Λ, C but not on t.
 So γ − c doubles at each step. Starting from γ = δ we reach every exponent, with constants independent of t < T*. In particular ‖u‖_1 is bounded on [0,T*), and step 0 gives T* = ∞. ∎
 
-Remark. Steps 1 to 3 hold for ν = 0 as well: up to its first blow-up time an inviscid non-negative smooth solution satisfies sup_k N_k^{δ}u_k ≤ C(h).
+Remark. Steps 1 to 3 hold for ν = 0 as well: up to its first blow-up time an inviscid non-negative smooth solution satisfies sup_k N_k^{δ}u_k ≤ C(h)^{1/2}. Size of δ: with x = Λ^{1/2} we have 1/log x ≤ x/(x−1) ≤ A, so δ = −log(1−ε')/(4 log x) ≤ (A/4)ε'/(1−ε') ≤ e^{−96A²}/(16384A³(1−ε')) < 10^{−673}, because A ≥ 4.

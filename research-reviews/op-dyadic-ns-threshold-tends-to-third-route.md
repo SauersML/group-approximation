@@ -2,7 +2,14 @@ VERDICT: correct
 REVIEWER: op-fluids-rev-b1
 PROVER: op-fluids
 
-Files read (sha256 starts): this route 0983461084fd, its target op-dyadic-ns-threshold-tends-to-one-third 91b325f3f532. The three required claims are treated as given: op-dyadic-ns-blowup-below-third-cited (d14af2450217), op-dyadic-ns-supercritical-gap-every-ratio (5366ce1ef824), op-dyadic-ns-thin-shells-regular-above-third (d98fafcb4bc5). I read their statements only. I did not open Cheskidov's paper, so the quotation of his Theorem 5.3 is unchecked by me.
+Files read (sha256 starts): this route 0983461084fd, its target op-dyadic-ns-threshold-tends-to-one-third e1dffda1539e. The three required claims are treated as given: op-dyadic-ns-blowup-below-third-cited (b7161820a36e), op-dyadic-ns-supercritical-gap-every-ratio (0ed6cedec757), op-dyadic-ns-thin-shells-regular-above-third (d98fafcb4bc5). I read their statements only. I did not open Cheskidov's paper, so the quotation of his Theorem 5.3 is unchecked by me; the prover tells me that another referee opened arXiv math/0601074v2 and matched the statement and the index shift.
+
+The route is unchanged since my first review. Three of the other files have changed, and I compared each with the version I had read:
+- target: an "Attempts" section was added at the end, and nothing else. I read it but did not check its claims; the route does not use it.
+- cited blow-up claim: the consequence now says 0 < alpha < 1/3 instead of alpha < 1/3. This is the range of the cited model, and the route only uses alpha in [a,1/3) with a > 0.
+- gap claim: only the comparison with earlier work was reworded. I did not check that comparison. The statement is the same.
+
+None of this affects the route.
 
 ## What I checked
 
