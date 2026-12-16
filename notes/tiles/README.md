@@ -16,3 +16,5 @@
 | The question, what is known, failed attempts | [every-group-is-monotileable](../../research/every-group-is-monotileable.md) |
 
 **Not in the paper: torsion groups.** [torsion.md](torsion.md) says which known methods stop when every element has finite order, and why. A method that does not stop is on [torsion-limits-of-hyperbolic-groups-can-be-tiled](../../research/torsion-limits-of-hyperbolic-groups-can-be-tiled.md), with a [picture](torsion-tile.svg).
+
+**Not in the paper: tilings and amenability.** [tiles-without-invariant-random-tilings](../../research/tiles-without-invariant-random-tilings.md): a torsion group with two generators is amenable exactly when every tile of its products with finite abelian groups has an invariant random tiling.
