@@ -56,6 +56,8 @@ A number is a product of primes. An infinite group can often be cut into two fac
 
 We found no earlier source for items 5 and 6, Theorem B and Theorem C, and none that states item 2 for groups. Looked on 16 December 2026: this graph, the titles of OpenAI's public list, and eight web searches (direct factors and Boolean algebras, Pierce sheaves and their stalks, groups with infinitely many direct factors). That is a short search.
 
+**Subgroups of finite index.** A subgroup of finite index with trivial centre changes only finitely many primes: `finite-changes-touch-finitely-many-primes`. But one prime can change into any space: every spectrum occurs for a subgroup of index 2 in a finitely generated prime group, see `every-space-of-primes-lies-below-one-prime`. So "prime" is not a property up to finite index.
+
 **What stays open.**
 
 1. Which spaces are spectra of finitely presented groups? There are examples with infinite spectrum, for instance one sequence with its limit, or a Cantor set; and for recursively presented groups the answer is complete: `fp-groups-with-infinitely-many-primes`. Which other properties pass between a group and its primes: `properties-decided-prime-by-prime`.
