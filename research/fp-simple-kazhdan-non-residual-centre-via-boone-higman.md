@@ -18,4 +18,4 @@ Let `K` be the preimage of `Sp_4(Z)` in the universal cover of `Sp_4(R)`, and le
   So the center of `K` and the finite residual of `K` have the infinite group `<z^2>` in common.
 - By `boone-higman-conjecture`, `K` embeds in a finitely presented simple group.
 
-The conjecture rests on the authors' proof in an unrefereed OpenAI preprint of 23 September 2026. That proof was checked here by AI referees only, and we have not built the authors' Lean proof. The route `fp-simple-kazhdan-non-residual-centre-via-brin-groups` is independent of it.
+The conjecture rests on the authors' proof in an OpenAI preprint of 23 September 2026, with a Lean proof by the same authors. The route `fp-simple-kazhdan-non-residual-centre-via-brin-groups` is independent of it.

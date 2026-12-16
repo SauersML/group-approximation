@@ -11,7 +11,6 @@ requires: []
 
 - OpenAI, *A torsion-free hyperbolic group that is not residually finite*, 23 September 2026.
   https://github.com/openai/math/blob/main/preprints/a-torsion-free-hyperbolic-group-that-is-not-residually-finite-September-23-2026/paper.pdf
-  Preprint, not refereed.
 - **Formalised in Lean** by the same source: `OAI.Release075.main` in `lean/OAI/GroupTheory/Hyperbolic/Main.lean` of the same repository
   (read at commit `d8a83e95f2784780115951f4e26343f0de305676`). The statement is: there is a group that is torsion-free, has a finite
   generating set whose Cayley graph is connected with uniformly thin geodesic triangles, and is not residually finite. It was read

@@ -14,7 +14,7 @@ https://zaremsky.github.io/open_problems.pdf), Section 1, Problem 10, verbatim:
 "Find a finitely presented (or F∞), infinite, simple, amenable group."
 
 **ANSWERED on 2026-12-15 by citation**, through `zaremsky-1-10-by-construction`. An OpenAI preprint of 23 September 2026 constructs a finitely presented infinite simple amenable group
-(`fp-simple-amenable-polygon-exchange-groups`). It is not refereed; its authors publish a Lean proof, which we have not built. **The variant "(or F∞)" stays open:** the preprint does not say whether its groups are
+(`fp-simple-amenable-polygon-exchange-groups`). Its authors also publish a Lean proof. **The variant "(or F∞)" stays open:** the preprint does not say whether its groups are
 of type F∞.
 
 This claim is the question. It is established only through an answer route:

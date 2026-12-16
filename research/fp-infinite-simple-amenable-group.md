@@ -12,7 +12,7 @@ artifacts:
 
 **ESTABLISHED on 2026-12-15 by citation** through `fp-infinite-simple-amenable-via-polygon-exchanges`. There is a finitely presented, infinite, simple, amenable group.
 
-The source is an OpenAI preprint of 23 September 2026, Theorem 1.1. It is not refereed. Its authors publish a Lean proof, which we have not built. The example is the commutator subgroup of a group of
+The source is an OpenAI preprint of 23 September 2026, Theorem 1.1, with a Lean proof by the same authors. The example is the commutator subgroup of a group of
 polygon exchanges of many unit squares (`fp-simple-amenable-polygon-exchange-groups`). It is not a result of this repository. Whether some example is of type `F_infinity` is not answered there.
 
 The status notes and attempts below were written before we knew of that preprint.

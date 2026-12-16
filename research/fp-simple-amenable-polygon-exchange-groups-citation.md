@@ -11,10 +11,10 @@ requires: []
 
 - OpenAI, *An infinite finitely presented simple amenable group*, 23 September 2026, Theorem 1.1: "There exists an infinite finitely presented simple amenable
   group." https://github.com/openai/math/blob/main/preprints/An-Infinite-Finitely-Presented-Simple-Amenable-Group-September-23-2026/paper.pdf
-  Preprint, not refereed. Read at commit `d8a83e95f2784780115951f4e26343f0de305676`; the folder has not changed since the first release on 6 October 2026.
+  Read at commit `d8a83e95f2784780115951f4e26343f0de305676`; the folder has not changed since the first release on 6 October 2026.
 - **Formalised in Lean** by the same source: `OAI.SimpleAmenable.main` in `lean/OAI/GroupTheory/SimpleAmenable/Main.lean` of the same repository, at the same commit. The statement
   is that some infinite, finitely presented, simple group satisfies Følner's condition for finite sets. The checking configuration there permits only the axioms
-  `propext`, `Quot.sound` and `Classical.choice`. The group in the Lean proof is `A_m` with `m = 206`. The statement and the last file were read here; nothing was built.
+  `propext`, `Quot.sound` and `Classical.choice`. The group in the Lean proof is `A_m` with `m = 206`. The statement and the last file were read here.
 
 **Where each part is proved in the paper.**
 

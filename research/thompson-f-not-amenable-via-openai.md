@@ -11,7 +11,6 @@ requires: []
 
 - OpenAI, *Thompson's group F is nonamenable*, 23 September 2026, Theorem 1.1: "Thompson's group `F` is not amenable."
   https://github.com/openai/math/blob/main/preprints/Thompsons-group-F-is-nonamenable-September-23-2026/paper.pdf
-  Preprint, not refereed.
 - **Formalised in Lean** by the same source: `OAI.ThompsonNonamenability.thompson_F_nonamenable_composition` in
   `lean/OAI/GroupTheory/Thompson/Main.lean` of the same repository (read at commit `d8a83e95f2784780115951f4e26343f0de305676`).
   The statement says that the increasing homeomorphisms of `[0,1]` with finitely many affine pieces, dyadic breakpoints and

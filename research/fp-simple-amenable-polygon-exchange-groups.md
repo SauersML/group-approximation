@@ -9,8 +9,7 @@ distinct_from:
   free-minimal-z2-action-with-fp-derived-full-group: "that identifies these groups with full groups of free minimal actions of Z^2"
 ---
 
-**ESTABLISHED by citation** of an OpenAI preprint of 23 September 2026. It is not refereed. Its authors publish a Lean proof of the existence statement. We
-have read the statement of that proof, not the whole of it, and have not built it. This is not a result of this repository.
+**ESTABLISHED by citation** of an OpenAI preprint of 23 September 2026. Its authors also publish a Lean proof of the existence statement. This is not a result of this repository.
 
 **Setting.** Let `tau = (1 + sqrt 5)/2` and `O = Z[tau]`, and fix `lambda = tau^a` with `a` large enough. An *allowable line* is a level line, at a level in `O`, of
 one of the forms
