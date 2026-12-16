@@ -10,7 +10,9 @@ title: Boundaries modulo q are realisable in intervals of width L when every sma
 
 s(B) = ( c − |B| − Σ_{e∈B} (1 − c/μ_B(e))⁺ )⁺.
 
-If the shortfalls of all bonds with fewer than c edges have sum at most c + 4/L, then for all integers (a_e) and every boundary β modulo q there is an integer vector y with a_e ≤ y_e ≤ a_e + L and Dy ≡ β (mod q).
+Suppose that Σ_i s(δ(X_i)) ≤ c + 4/L for every family of pairwise disjoint vertex sets X_1, …, X_k whose boundaries δ(X_i) are bonds with fewer than c edges. Then for all integers (a_e) and every boundary β modulo q there is an integer vector y with a_e ≤ y_e ≤ a_e + L and Dy ≡ β (mod q).
+
+**A simpler, stronger hypothesis that also suffices.** It is enough that the shortfalls of all bonds with fewer than c edges have sum at most c + 4/L. Indeed, in a connected graph two disjoint sets have the same boundary only if they are complementary, and then k = 2 and the sum is 2s(B) ≤ 2(c − |B|) ≤ c.
 
 **Meaning.** Tree packing alone needs average degree about c in every quotient. The theorem says that small bonds do no harm when each is surrounded by large ones, however many small bonds there are.
 
