@@ -6,7 +6,7 @@ title: "How fast does a homogeneous network with amenable symmetries give itself
 distinct_from:
   a-local-rule-can-tell-infinite-from-finite: "That defines the rate delta for every homogeneous network and bounds it from below by the modular function. This computes delta exactly if the symmetries form an amenable group, and the rate for a random traveller too."
   finite-worlds-fool-nearly-all-or-exponentially-few: "That has the same rate, and its value for two families of networks over a tree. Here both are cases of one formula."
-  forgetting-is-the-exponent-of-a-random-traveller: "That defines the random traveller for groups. There the exact value is known for no group that is not sofic. This computes it for networks that are not groups."
+  forgetting-is-the-exponent-of-a-random-traveller: "That defines the random traveller for groups. There no exact value is computed for a group that is not sofic. This computes it for networks that are not groups."
 ---
 **Setting.** `Y` is an infinite, connected, locally finite graph, with colours and directions on its edges if one likes. Its symmetries (they keep colours and directions) form the group `Aut(Y)`, and we suppose that they carry each vertex to each other vertex. For vertices `x`, `y` let
 

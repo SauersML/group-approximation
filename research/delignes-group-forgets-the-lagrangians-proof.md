@@ -36,7 +36,7 @@ Each floor `{q} x Z` is carried one-to-one to a floor, so `pi x uniform` is stat
 
 **Lemma 2.** *`H` is residually finite, so it is sofic.*
 
-*Proof.* `K = U(g)` is a maximal compact subgroup of `G`, and `G` retracts to it. The universal cover of `U(g)` is the group of the pairs `(u,t)`, `u` in `U(g)`, `t` real, `det u = e^(2 pi i t)`, because `SU(g)` is simply connected; the centre `C` corresponds to `t` in `Z`. `Q` retracts to `Q ∩ K = O(g)`, the real matrices in `U(g)`. Over `O(g)` the pairs are the `(A,t)` with `2t` in `Z` and `det A = (-1)^(2t)`. So the inverse image `Q~` of `Q` has as many components as there are numbers `2t`, its identity component maps isomorphically to that of `Q`, and its group of components is infinite cyclic, given by `2t`. So `Q~ -> Q x Z`, `x -> (image of x, 2t(x))`, is an injective homomorphism. It maps `H` into `(Q ∩ Gamma) x Z`, which is residually finite. QED
+*Proof.* `K = U(g)` is a maximal compact subgroup of `G`, and `G` retracts to it. The universal cover of `U(g)` is the group of the pairs `(u,t)`, `u` in `U(g)`, `t` real, `det u = e^(2 pi i t)`, because `SU(g)` is simply connected; the central subgroup `C` corresponds to `t` in `Z`. `Q` retracts to `Q ∩ K = O(g)`, the real matrices in `U(g)`. Over `O(g)` the pairs are the `(A,t)` with `2t` in `Z` and `det A = (-1)^(2t)`. So the inverse image `Q~` of `Q` has as many components as there are numbers `2t`, its identity component maps isomorphically to that of `Q`, and its group of components is infinite cyclic, given by `2t`. So `Q~ -> Q x Z`, `x -> (image of x, 2t(x))`, is an injective homomorphism. It maps `H` into `(Q ∩ Gamma) x Z`, which is residually finite. QED
 
 **Heights.** The points of `E_g/H` are the rational Lagrangian subspaces `V = s V_0`, `s` in `Gamma`. The *height* `ht(V)` is the covolume of the lattice `V ∩ Z^(2g)` in `V`. For `s` in `Gamma` and `V = s V_0`, `V ∩ Z^(2g) = s(V_0 ∩ Z^(2g))`, so `ht(s V_0) = |s v|`, where `v = e_1 ∧ ... ∧ e_g` and `Gamma` acts on the exterior power.
 
@@ -84,7 +84,7 @@ We may enlarge `W` first such that it contains each beginning of each of its wor
 
 ## 3. From below: Deligne's group
 
-**Lemma 5.** *Let `mu` be a probability on `E_g` whose support generates `E_g` as a semigroup, and `(Y,nu)` a `mu`-stationary action. Then the centre `C` preserves `nu`.*
+**Lemma 5.** *Let `mu` be a probability on `E_g` whose support generates `E_g` as a semigroup, and `(Y,nu)` a `mu`-stationary action. Then the central subgroup `C` preserves `nu`.*
 
 *Proof.* This is well known. Let `A` be a measurable set and `f(x) = nu(x^(-1) A)` for `x` in `E_g`. As `nu = sum mu(s) s nu`, we have `f(x) = sum mu(s) f(x s)`. So for each `x`, `f(x s_1 ... s_n)` is a bounded martingale, and `E|f(x s_1 ... s_(n+k)) - f(x s_1 ... s_n)|^2 -> 0` for each `k`. Let `z` be in `C`. It is a product of some number `k` of elements of the support. So `E|f(x s_1 ... s_n z) - f(x s_1 ... s_n)|^2 -> 0`. As `z` is central, `d(x) = f(x z) - f(x)` also satisfies `d(x) = sum mu(s) d(x s)`. So `d(x) = E d(x s_1 ... s_n) -> 0`. So `f(z) = f(1)`: `nu(z^(-1)A) = nu(A)`. QED
 
@@ -118,7 +118,7 @@ Let `V` have the law `nu_k` and let `s_1, s_2, ...` be independent with the law 
 
 - *`nu_P` is stationary.* Let `nu_P` be the `K`-invariant probability on `G/P`. The walk `x_n` converges to a random point of `G/P`. If it starts with law `m_1`, this point has the law `m_1 * nu_P = nu_P`. If one looks at the moment after the stop, it has the law `sum mu_0(s) s (m_1 * nu_P) = mu_0 * nu_P`.
 - *Moments.* After a toss that does not stop the walk, the walk is still in a fixed compact set modulo `Gamma`. So `tau` has an exponential tail, and all steps are bounded. So `log|s| <= const (tau + 1)` has exponential moments. In particular the first moment is finite, and so is the entropy, since the number of `s` in `Gamma` with `|s| <= T` is bounded by a power of `T`.
-- *Support.* The law of `x_n y` is at least `2r (s m_1)`, so the "rest" is at least half of it. So each open set that the walk reaches with positive probability it also reaches without having stopped before. So each `s` in `Gamma` has `mu_0(s) > 0`.
+- *Support.* The walk reaches every open set with positive probability, since `G` is connected and the steps have a positive density near `K`. The law of `x_n y` is at least `2r (s m_1)`, so the "rest" is at least half of it. So each open set that the walk reaches with positive probability it also reaches without having stopped before. So each `s` in `Gamma` has `mu_0(s) > 0`.
 - *Boundary.* By a theorem of Kaimanovich (*The Poisson formula for groups with hyperbolic properties*, Ann. of Math. 152 (2000); for lattices also Ledrappier 1985) the Poisson boundary of a probability on a Zariski dense discrete subgroup of `G` with finite first moment and finite entropy is `G/P` with the unique stationary measure, here `nu_P`.
 - *Exponents.* After the stop the walk starts anew from `s x'`, where `x'` has the law `m_1`. So with independent `s_1, s_2, ...` of law `mu_0` the product `s_1 ... s_n` is the position of the walk at the time `tau_1 + ... + tau_n`, up to a factor in a compact set. So the exponents of `mu_0` are those of `m`, multiplied by the mean of `tau`.
 
@@ -135,3 +135,21 @@ Let `1 <= k <= g` and suppose that `E_(g-k)` is sofic; `E_0` is `Z`, and `E_1` i
 *Proof.* Let `Q_k` be the stabilizer of the span `V_k` of the first `k` basis vectors, and `H_k` the inverse image in `E_g` of `Q_k ∩ Gamma`. *`H_k` is sofic.* We have `Q_k ∩ Gamma = U ⋊ (GL_k(Z) x Sp(2g-2k,Z))` with `U` unipotent. The real unipotent radical of `Q_k` is simply connected and lifts uniquely to the universal cover of `G`. So its lift is normalized by the inverse image of `Q_k`. Restrict it to `U`: `U` lifts to a subgroup of `E_g` that is normalized by `H_k`. So `H_k` maps to `H_k/U` and to `Q_k ∩ Gamma`, and the intersection of the two kernels `U` and `C` is trivial. So `H_k` is a subgroup of `(H_k/U) x (Q_k ∩ Gamma)`. The second factor is residually finite. The first is the inverse image of `GL_k(Z) x Sp(2g-2k,Z)`. The inverse image of `SL_k(Z) x Sp(2g-2k,Z)` has index 2 in it, and is `SL_k(Z) x E_(g-k)`, because `SL_k(R)` lifts to the universal cover of `G` (proof of Lemma 2) and commutes there with the inverse image of `Sp(2g-2k,R)`, which is its universal cover. This group is sofic, and soficity passes to groups that contain a sofic group with finite index.
 
 *Heights.* As in Lemma 3 there are at most `B T^(2g+1-k)` subspaces `s V_k`, `s` in `Gamma`, of height at most `T`: now `a_r` multiplies `V_k` by `r^(1/k)`, and changes the Haar measure of the stabilizer of `±v_k` by the factor `r^(2g+1-k)`. The rest is as in part 1. QED
+
+## 6. Walks with finite support for which part 2 fails
+
+*There are probabilities `mu_N` on `E_g` with finite support, which generates `E_g` as a semigroup, such that `F(E_g,mu_N)` is bounded and `min h_k -> infinity` for `N -> infinity`.*
+
+*Proof.* Let `c` lie over the matrix `A` that is `(2,1;1,1)` on the plane of `e_1` and its dual vector `f_1`, and 1 on the orthogonal complement. Let `u_+`, `u_-` be its unit eigenvectors in this plane and `q > 1` its larger eigenvalue. Let `mu'` have a finite support that generates `E_g` as a semigroup, and
+
+    mu_N = (1/2) mu' + (1/4) (delta_(c^N) + delta_(c^(-N))).
+
+The entropies `H(mu_N)` are bounded, and `F <= h <= H(mu_N)` by part 1 of `finite-machines-follow-every-group-but-must-forget`.
+
+Let `nu` be a `mu_N`-stationary probability on the lines of `R^(2g)`. The mean of `log |s v|/|v|`, for `s` with the law `mu_N` and `v` on a line with the law `nu`, is at most `l_1`. As `A` is symmetric, `|A^N v| |A^(-N) v| >= <A^N v, A^(-N) v> = 1` for unit vectors `v`. If the `u_+` coordinate of `v` and the rest of `v` both have length at least `d`, then `|A^N v| >= d q^N` and `|A^(-N) v| >= d`, so the product is at least `d^2 q^N`.
+
+The support of `mu'` generates a Zariski dense semigroup. So each `v` is moved by some word in this support to a vector that is neither in the hyperplane `u_+ coordinate = 0` nor on the line of `u_+`. By compactness finitely many words and one `d > 0` suffice for all `v`. As `nu >= 2^(-j) mu'^(*j) * nu` for each `j`, the lines of the vectors for which both lengths are at least `d` (for the unit vector) have `nu`-mass at least `a > 0`, and `a` and `d` do not depend on `N`. So
+
+    l_1  >=  (a/4) (N log q + 2 log d) - const,
+
+which tends to infinity. And `h_k >= (g+1) l_1` for every `k`. QED
