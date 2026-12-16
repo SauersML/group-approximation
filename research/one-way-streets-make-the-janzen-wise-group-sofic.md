@@ -31,6 +31,8 @@ group (`janzen-wise-lattice-maps-onto-a-quaternion-lattice`), and on its congrue
 
 ## Search plan
 
+**Not continued** (closed on 2026-12-16). No search was run, and none is planned. The section stays as a record.
+
 *Written on 2026-12-16, before any search was run. The facts below were checked by hand by the author and are not refereed.*
 
 **What is measured.** For data on `m` points let `E` be the number of pairs (point, broken rule), divided by `m`; there are seven rules, so `0 <= E <= 7`. Item 1 needs `E -> 0`. Only connected data count. Let `E(m)` be the smallest value that the search finds with `m` points.
