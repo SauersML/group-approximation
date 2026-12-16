@@ -4,9 +4,18 @@ There is a group `G`, not trivial, with finitely many generators and finitely ma
 isomorphic to `G × G`. One can take the Steinberg group `G = St_5(R)` of a certain ring `R`, which has finitely
 many generators and relations and is itself isomorphic to `R × R`.
 
-A preprint by Wei Ji and Jiang Yang, "A universal finitely presented Kazhdan group isomorphic to its direct square"
-([doi 10.13140/RG.2.2.26320.14080](https://doi.org/10.13140/RG.2.2.26320.14080), registered 14 December 2026), probably
-answers this question before us. We have not been able to read it yet.
+**Wei Ji and Jiang Yang announced and, as far as we can see, proved this before us** (preprint, 14 December 2026): *A
+universal finitely presented Kazhdan group isomorphic to its direct square*,
+[DOI 10.13140/RG.2.2.26320.14080](https://doi.org/10.13140/RG.2.2.26320.14080). We found their paper only after our proof was committed on 16 December 2026. Both proofs use the
+Steinberg group of a finitely presented ring isomorphic to its square, but the rings are different. This package adds a
+second such ring and a proof checked by Lean.
+
+Finitely generated groups isomorphic to their direct square are old: Tyrer Jones 1974, Meier 1982. For
+finitely generated groups the step from the ring to the group is due to Chifan, Drimbe and Ioana,
+[arXiv:2612.06551](https://arxiv.org/abs/2612.06551). For the weaker form, `G`
+isomorphic to `G × H` with `H` nontrivial, Hirshon announced a finitely presented example in 1986 (a note added in proof,
+J. Algebra 99, 232–238, reported in Zbl 0597.20027). We found no publication of it, and Hirshon lists the question as
+open in 1992, 1994 and 2002.
 
 ## The question
 
@@ -16,10 +25,10 @@ and V. Shpilrain, section "Finitely presented groups",
 
 > Can a non-trivial finitely presented group be isomorphic to its direct square?
 
-The theorem answers it: yes. **This is all that the package claims.**
+The theorem answers it: yes. This is what the package proves.
 
-Two weaker questions follow from it. We do not claim to be the first to answer them, because an example of the
-weaker kind was announced in 1986 (see below).
+The answers to two weaker questions follow from it. The theorem of Ji and Yang covers
+them too. R. Hirshon announced a finitely presented example of the weaker kind in 1986 (see below).
 
 * *The Kourovka Notebook*, [arXiv:1401.0300v52](https://arxiv.org/abs/1401.0300) (14 December 2026), Problem 21.47,
   posed by F. Fournier-Facio: "(Well-known problem). Does there exist a finitely presented group G such that
@@ -31,29 +40,55 @@ weaker kind was announced in 1986 (see below).
   trivial. Problem 3 there, which also asks for a finite aspherical presentation, is not answered, and a group
   isomorphic to its square cannot answer it: it would contain `ℤ³`, but have cohomological dimension at most 2.
 
-## What was known, and how much is new
+## What was known, and what is ours
 
+* **Wei Ji and Jiang Yang announced and, as far as we can see, proved this before us.** Their Theorem A gives an infinite finitely presented group `G ≅ G × G`,
+  and their Theorem B one that contains every finitely presented group. Two AI agents of this project read the proof of
+  Theorem A, one of them the whole paper, and found no gap. Two more readings are not finished yet. The proof uses published theorems, among them the one of Krstić and McCool below.
+* **The two proofs side by side.** Both take a finitely presented ring `R ≅ R × R`, not zero, and then its Steinberg group:
+  `St_4(R)` there, `St_5(R)` here. In both, a central element cuts `R` into two halves, and substitutions show that each
+  half is `R` again. The rings are not isomorphic. Theirs is an algebra over the field with two elements, made from three
+  commuting families of Leavitt relations and modelled on deleting the first digit of a binary sequence. In ours 2 is
+  invertible, and it comes from a group of triangular matrices.
 * **Finitely generated groups `G ≅ G × G` are old:** J. M. Tyrer Jones, *Direct products and the Hopf property*, J. Austral.
-  Math. Soc. 17 (1974), 174–196; another one is due to D. Meier (1982). The background page of the list says that the groups of Tyrer Jones are not
-  finitely presented.
+  Math. Soc. 17 (1974), 174–196, Theorem B; D. Meier, *Non-Hopfian groups*, J. London Math. Soc. (2) 26 (1982), 265–270. The
+  background page of the World of Groups list says that the groups of Tyrer Jones are not finitely presented.
+* **Near it:** G. Baumslag and C. F. Miller, *Some odd finitely presented groups*, Bull. London Math. Soc. 20 (1988), 239–244,
+  have a finitely presented group that maps onto its direct square. R. Hirshon and D. Meier, *Groups with a quotient that
+  contains the original group as a direct factor*, Bull. Austral. Math. Soc. 45 (1992), 513–520, treat related groups and list
+  the question as open.
 * **From a ring to a group:** I. Chifan, D. Drimbe and A. Ioana, [arXiv:2612.06551](https://arxiv.org/abs/2612.06551)
   (3 December 2026), Section 5, take a finitely generated ring isomorphic to its square and pass to 3 by 3 elementary
   matrices. They do not discuss finite presentation. The same step is used here, with Steinberg groups.
-* **New, as far as we know, is the finitely presented ring.** The idea is short: put one central element of
-  order 2 of a group ring equal to -1, and another one splits the ring into two copies of itself.
+* **What this package adds** is a second finitely presented ring `R ≅ R × R`, and the proof in Lean. The idea for the ring is
+  short: put one central element of order 2 of a group ring equal to -1, and another one splits the ring into two copies
+  of itself.
+* **The Steinberg group of a finitely presented ring is finitely presented.** In print this is due to S. Krstić and J.
+  McCool, *Presenting GL_n(k<T>)*, J. Pure Appl. Algebra 141 (1999), 175–183, for rank at least 4. This package does not use
+  their theorem. It proves what it needs, for rank 5: `steinberg_isFinitelyPresented` in `Main.lean`, from
+  `WordGroup.steinbergFreeAlgebra_isFinitelyPresented` in `FreeRing.lean` (free rings) and
+  `SteinbergGroup.ringMap_ker_isFinitelyNormallyGenerated_of_ker_eq_span` in `SteinbergQuotient.lean` (quotients). A proof
+  in words, for rank at least 5, is Lemma 4 of the page named below.
 * **It is not far from print.** Y. de Cornulier, [arXiv:math/0502140](https://arxiv.org/abs/math/0502140), has finitely
-  presented groups with the centre and the automorphisms that this idea needs; they are variants of a group of H. Abels (1979). S.
-  Krstić and J. McCool (J. Pure Appl. Algebra 141 (1999), 175–183) proved that Steinberg groups of rank at least 4 over
-  finitely presented rings are finitely presented. With these two theorems and the idea above the answer takes about a
-  dozen lines. The proof in this package uses neither theorem.
-* **An announcement of 1986.** According to its review (B. H. Neumann, Zbl 0597.20027), R. Hirshon's paper in J. Algebra 99
-  (1986), 232–238, has a note added in proof that promises a finitely presented `G ≅ G × H` with `H ≠ 1` in a later
-  publication. That would answer the weaker questions, not FP2. **We have not seen this note**, and we found no such
-  publication. Hirshon calls the question unsolved in 1992 (with Meier) and in 1994.
+  presented groups with the centre and the automorphisms that this idea needs; they are variants of a group of H. Abels (1979). With
+  this, the theorem of Krstić and McCool and the idea above, the answer takes about a dozen lines. The proof in this
+  package uses neither of the two theorems.
+* **An announcement of 1986.** R. Hirshon's paper *Finitely generated groups L with L ≈ L × M, M ≠ 1, M finitely presented*,
+  J. Algebra 99 (1986), 232–238, has a note added in proof. According to the review (B. H. Neumann, Zbl 0597.20027) it
+  promises such a group `L` that is itself finitely presented. As the title says, this is the weaker form `G ≅ G × H`, and
+  not FP2. **We have not seen the note ourselves.** As another reader of the paper quotes it to us, it refers to an abstract in
+  the Notices of the AMS, March 1986, with a presentation on 2 generators and 28 relations. We found neither this abstract
+  nor any published presentation or proof. Hirshon still lists the question as open in 1992 (with Meier, p. 513), in 1994
+  (J. Algebra 167) and, according to its review, in 2002 (*Misbehaved direct products*, Expo. Math. 20).
+  Ji and Yang report that Hirshon recalls the question once more in 2020 (a chapter with the same title, De Gruyter, p. 85).
 
 On 16 December 2026 we made about 60 web searches (web, arXiv, Zenodo, papers that cite the ones above) and looked into the
-current Kourovka Notebook. These searches missed the preprint named at the top. MathSciNet and Google Scholar were not searched. The
-papers of Hirshon, Tyrer Jones, Meier, Abels, and Krstić and McCool we know only through quotations and extracts.
+current Kourovka Notebook and into the public list of results of the [Nilradical](https://nilradical.ai/results/)
+project, which has answered many Kourovka problems; 21.47 is not on it. These searches missed the
+preprint of Ji and Yang, which we found later on the same day; so they were not complete. MathSciNet and Google
+Scholar were not searched. Of the older papers we have read the one of Hirshon and Meier (1992); the others of Hirshon
+and those of Tyrer Jones, Meier, Baumslag and Miller, Abels, and Krstić and McCool we know only through reviews,
+quotations and extracts.
 
 ## The statement
 
