@@ -9,7 +9,19 @@ distinct_from:
 
 **ESTABLISHED by citation (2026-12-15)**, route `hyperlinear-nonsofic-via-burton-juschenko`: the dyadic de
 Cornulier--Thom group is hyperlinear (Thom 2010) and nonsofic (Burton--Juschenko, arXiv:2612.02968, a preprint). So the
-answer to Pestov's Question 3.4 is no. Everything below was written before that paper and is kept as history.
+answer to Pestov's Question 3.4 is no. The history below was written before that paper.
+
+**An earlier proof, for another group.** Peter Burton, *A countable group that is hyperlinear and not sofic*
+(note written by Claude Fable 5.2 under Burton's direction),
+<https://hexagonmath.org/abs/2611.01103v1>, 29 November 2026. Its Lean proof was registered on 26 November 2026 as
+[PALOMAR-2026-11-26-000010](https://palomar-registry.org/entry?id=PALOMAR-2026-11-26-000010&version=1), theorem
+`HyperlinearNotSofic.exists_countable_hyperlinear_not_sofic`. The group is a quotient of a semidirect product of matrix
+groups over a nilpotent extension of `Z[1/2]` by a central infinite cyclic subgroup; it is not the de Cornulier--Thom group. Hyperlinearity comes from Thom's
+theorem on central quotients. The note is not refereed. It says that AI models found the proof under Burton's
+direction and that no human has fully checked it. The registry records that its own run accepted the proof. We did not
+run it. The Lean package reuses files from OpenAI's project and from this repository, and says so.
+
+**History.**
 
 The negative (separation) answer to Question 3.4 — one of the two admissible
 routes into the program goal `q3-4-resolved`, alongside its negation
