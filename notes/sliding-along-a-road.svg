@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 420" font-family="Helvetica, Arial, sans-serif">
+<title>Sliding along a road</title>
+<rect width="1100" height="420" fill="#ffffff"/>
+<defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f6fb5"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f8f5f"/></marker>
+</defs>
+<text x="330.0" y="32.0" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">Hyperbolic: the copy can only slide</text>
+<path d="M40 290C130 200 210 190 290 190S450 200 540 290" fill="none" stroke="#1f6fb5" stroke-width="3.4"/>
+<path d="M100 90C190 172 270 181 350 181S510 172 600 90" fill="none" stroke="#c2410c" stroke-width="3.4"/>
+<line x1="42.0" y1="283.0" x2="98.0" y2="97.0" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5 5"/>
+<line x1="542.0" y1="283.0" x2="598.0" y2="97.0" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5 5"/>
+<circle cx="40.0" cy="290.0" r="5" fill="#1f6fb5" stroke="none"/>
+<circle cx="540.0" cy="290.0" r="5" fill="#1f6fb5" stroke="none"/>
+<circle cx="100.0" cy="90.0" r="5" fill="#c2410c" stroke="none"/>
+<circle cx="600.0" cy="90.0" r="5" fill="#c2410c" stroke="none"/>
+<text x="40.0" y="314.0" font-size="16" fill="#1f6fb5" text-anchor="middle">1</text>
+<text x="540.0" y="314.0" font-size="16" fill="#1f6fb5" text-anchor="middle">gᵏ</text>
+<text x="100.0" y="76.0" font-size="16" fill="#c2410c" text-anchor="middle">c</text>
+<text x="600.0" y="76.0" font-size="16" fill="#c2410c" text-anchor="middle">gᵏc</text>
+<text x="140.0" y="262.0" font-size="15" fill="#1f6fb5" text-anchor="middle">road U</text>
+<text x="222.0" y="128.0" font-size="15" fill="#c2410c" text-anchor="middle">copy cU</text>
+<circle cx="290.0" cy="190.0" r="6" fill="#1f2328" stroke="none"/>
+<text x="290.0" y="216.0" font-size="16" fill="#1f2328" text-anchor="middle">x</text>
+<circle cx="350.0" cy="181.0" r="6" fill="#c2410c" stroke="none"/>
+<text x="352.0" y="164.0" font-size="16" fill="#c2410c" text-anchor="middle">c x</text>
+<line x1="290.0" y1="230.0" x2="350.0" y2="230.0" stroke="#3f8f5f" stroke-width="2.4" marker-end="url(#g)"/>
+<text x="320.0" y="252.0" font-size="15" fill="#3f8f5f" text-anchor="middle">shift of c</text>
+<text x="330.0" y="350.0" font-size="15" fill="#1f2328" text-anchor="middle">The ends have the distance |c|. In the middle the two roads are at most 2D apart.</text>
+<text x="330.0" y="374.0" font-size="15" fill="#1f2328" text-anchor="middle">The powers of g slide too. So c is a power of g, up to one of finitely many elements.</text>
+<text x="890.0" y="32.0" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">Squared paper: it can also go sideways</text>
+<line x1="710.0" y1="80.0" x2="710.0" y2="290.0" stroke="#d5dae0" stroke-width="1.2"/>
+<line x1="740.0" y1="80.0" x2="740.0" y2="290.0" stroke="#d5dae0" stroke-width="1.2"/>
+<line x1="770.0" y1="80.0" x2="770.0" y2="290.0" stroke="#d5dae0" stroke-width="1.2"/>
+<line x1="800.0" y1="80.0" x2="800.0" y2="290.0" stroke="#d5dae0" stroke-width="1.2"/>
+<line x1="830.0" y1="80.0" x2="830.0" y2="290.0" stroke="#d5dae0" stroke-width="1.2"/>
+<line x1="860.0" y1="80.0" x2="860.0" y2="290.0" stroke="#d5dae0" stroke-width="1.2"/>
+<line x1="890.0" y1="80.0" x2="890.0" y2="290.0" stroke="#d5dae0" stroke-width="1.2"/>
+<line x1="920.0" y1="80.0" x2="920.0" y2="290.0" stroke="#d5dae0" stroke-width="1.2"/>
+<line x1="950.0" y1="80.0" x2="950.0" y2="290.0" stroke="#d5dae0" stroke-width="1.2"/>
+<line x1="980.0" y1="80.0" x2="980.0" y2="290.0" stroke="#d5dae0" stroke-width="1.2"/>
+<line x1="1010.0" y1="80.0" x2="1010.0" y2="290.0" stroke="#d5dae0" stroke-width="1.2"/>
+<line x1="1040.0" y1="80.0" x2="1040.0" y2="290.0" stroke="#d5dae0" stroke-width="1.2"/>
+<line x1="1070.0" y1="80.0" x2="1070.0" y2="290.0" stroke="#d5dae0" stroke-width="1.2"/>
+<line x1="710.0" y1="80.0" x2="1070.0" y2="80.0" stroke="#d5dae0" stroke-width="1.2"/>
+<line x1="710.0" y1="110.0" x2="1070.0" y2="110.0" stroke="#d5dae0" stroke-width="1.2"/>
+<line x1="710.0" y1="140.0" x2="1070.0" y2="140.0" stroke="#d5dae0" stroke-width="1.2"/>
+<line x1="710.0" y1="170.0" x2="1070.0" y2="170.0" stroke="#d5dae0" stroke-width="1.2"/>
+<line x1="710.0" y1="200.0" x2="1070.0" y2="200.0" stroke="#d5dae0" stroke-width="1.2"/>
+<line x1="710.0" y1="230.0" x2="1070.0" y2="230.0" stroke="#d5dae0" stroke-width="1.2"/>
+<line x1="710.0" y1="260.0" x2="1070.0" y2="260.0" stroke="#d5dae0" stroke-width="1.2"/>
+<line x1="710.0" y1="290.0" x2="1070.0" y2="290.0" stroke="#d5dae0" stroke-width="1.2"/>
+<line x1="710.0" y1="260.0" x2="1070.0" y2="260.0" stroke="#1f6fb5" stroke-width="3.4"/>
+<line x1="710.0" y1="110.0" x2="1070.0" y2="110.0" stroke="#c2410c" stroke-width="3.4"/>
+<circle cx="710.0" cy="260.0" r="5" fill="#1f6fb5" stroke="none"/>
+<circle cx="1070.0" cy="260.0" r="5" fill="#1f6fb5" stroke="none"/>
+<circle cx="710.0" cy="110.0" r="5" fill="#c2410c" stroke="none"/>
+<circle cx="1070.0" cy="110.0" r="5" fill="#c2410c" stroke="none"/>
+<circle cx="890.0" cy="260.0" r="6" fill="#1f2328" stroke="none"/>
+<text x="890.0" y="282.0" font-size="16" fill="#1f2328" text-anchor="middle">x</text>
+<circle cx="890.0" cy="110.0" r="6" fill="#c2410c" stroke="none"/>
+<text x="890.0" y="98.0" font-size="16" fill="#c2410c" text-anchor="middle">c x</text>
+<line x1="890.0" y1="250.0" x2="890.0" y2="119.0" stroke="#3f8f5f" stroke-width="2.4" marker-end="url(#g)"/>
+<text x="698.0" y="282.0" font-size="16" fill="#1f6fb5" text-anchor="middle">1</text>
+<text x="1084.0" y="282.0" font-size="16" fill="#1f6fb5" text-anchor="middle">gᵏ</text>
+<text x="698.0" y="98.0" font-size="16" fill="#c2410c" text-anchor="middle">c</text>
+<text x="1084.0" y="98.0" font-size="16" fill="#c2410c" text-anchor="middle">gᵏc</text>
+<text x="890.0" y="350.0" font-size="15" fill="#1f2328" text-anchor="middle">The copy runs beside the road for ever.</text>
+<text x="890.0" y="374.0" font-size="15" fill="#1f2328" text-anchor="middle">Here c is nothing like a power of g.</text>
+</svg>

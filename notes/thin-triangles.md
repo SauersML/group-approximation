@@ -20,7 +20,7 @@ A *triangle* on the map consists of three points (two of them may be equal) and 
 
 A finite group is hyperbolic: take for `D` the largest distance on the map. The definition says something about infinite groups only.
 
-**Does it depend on the letters?** The number `D` does. Whether there is such a number does not: if it exists for one finite set of letters, it exists for each other one. We do not prove this here (see the end of the page), and we do not need it. Below, the letters are chosen once and stay the same, and for `Z^2` we treat all choices at once.
+**Does it depend on the letters?** The number `D` does. Whether there is such a number does not: if it exists for one finite set of letters, it exists for each other one. We do not prove this here, and we do not need it (a proof is in [Nothing between n and n²](nothing-between-n-and-n-squared.md)). Below, the letters are chosen once and stay the same, and for `Z^2` we treat all choices at once.
 
 ## Two examples
 
@@ -30,7 +30,7 @@ A finite group is hyperbolic: take for `D` the largest distance on the map. The 
 
 Let `p` be a point on one side, and let the other two sides have distance at least `r > 0` from `p`. Draw the open half disc of radius `r` around `p` on the inner side. Go from `p` along a straight line into the triangle. It does not meet the side of `p` again, since two straight lines meet at most once. So it can leave the triangle only through one of the other two sides, and these are at least `r` away. This holds in each direction, so the half disc lies in the triangle. Hence `pi (cosh r - 1) < pi`, so `cosh r < 2` and `r < 1.32`. (The best constant is smaller.)
 
-Groups that fit well into this plane inherit thin triangles. An example is the group of the closed surface with two holes. It has the letters `a, b, c, d` with their inverses and one rule, `a b a^(-1) b^(-1) c d c^(-1) d^(-1) = 1`. Its map is the net of lines of a tiling of the hyperbolic plane by octagons. That it is hyperbolic is a theorem that we only quote.
+Groups that fit well into this plane inherit thin triangles. An example is the group of the closed surface with two holes. It has the letters `a, b, c, d` with their inverses and one rule, `a b a^(-1) b^(-1) c d c^(-1) d^(-1) = 1`. Its map is the net of lines of a tiling of the hyperbolic plane by octagons. That it is hyperbolic is a theorem that we only quote here; a proof from this tiling is in [Nothing between n and n²](nothing-between-n-and-n-squared.md).
 
 ## One that is not
 
@@ -72,7 +72,7 @@ Let `G` be hyperbolic, with the number `D`. Make a list of all words of at most 
 
 **2. Finitely many rules.** *`G` is the group with the letters `S` and the finitely many rules `u = v` from the list.* All these rules hold in `G`. And if a word has the value 1 in `G`, then the shortcuts turn it into the empty word, so it is 1 as a consequence of these rules alone. (The rules `s s^(-1) = 1` are on the list.) One says that hyperbolic groups are *finitely presented*.
 
-**3. Few rules for long words.** A word with `n` letters and the value 1 is removed with at most `n` uses of the rules `u v^(-1) = 1`, and each of these rules has at most `8D + 3` letters. One says that the *area* of a closed walk grows at most like its length. In the grid of `Z^2` a square with sides of length `n` has `n^2` cells, and one needs that many uses of the rule `a b a^(-1) b^(-1) = 1` to remove the walk around it (we do not prove this).
+**3. Few rules for long words.** A word with `n` letters and the value 1 is removed with at most `n` uses of the rules `u v^(-1) = 1`, and each of these rules has at most `8D + 3` letters. One says that the *area* of a closed walk grows at most like its length. In the grid of `Z^2` a square with sides of length `n` has `n^2` cells, and one needs that many uses of the rule `a b a^(-1) b^(-1) = 1` to remove the walk around it ([proof](nothing-between-n-and-n-squared.md)).
 
 **4. `Z^2` is not hyperbolic, whatever the letters are.** *Proof.* Let `S` be a finite set of letters for `Z^2`, with inverses. In `Z^2` we write `+`, and the neutral element is 0; so "has the value 1" means here that the sum is 0. The smallest convex polygon that contains `S` has its centre at 0, since `S` contains `-s` with each `s`; and 0 lies inside it, not on its boundary, since `S` generates `Z^2`. Let `v_1, ..., v_k` be its corners, one after the other around the polygon. They belong to `S`. Take the word
 
@@ -88,7 +88,7 @@ This is the picture to remember: in `Z^2` one can walk around a large square, an
 
 ## What else is known
 
-We quote these results without proof. `[BH]` is the book of Bridson and Haefliger named below. (It calls our triangles *slim*, and uses *thin* for a slightly different condition; if one of the two holds for all triangles with some number, so does the other: Chapter III.H, 1.1, 1.16 and 1.17.)
+We quote these results without proof. Two other pages prove some of them: the first and the third are in [Nothing between n and n²](nothing-between-n-and-n-squared.md), the last in [Sliding along a road](sliding-along-a-road.md). `[BH]` is the book of Bridson and Haefliger named below. (It calls our triangles *slim*, and uses *thin* for a slightly different condition; if one of the two holds for all triangles with some number, so does the other: Chapter III.H, 1.1, 1.16 and 1.17.)
 
 - **The letters do not matter.** If the triangles are thin for one finite set of letters, they are thin for each other one, with another number `D` ([BH], Chapter III.H, Theorem 1.9). The reason is that paths which are shortest up to constant factors stay close to shortest paths.
 - **The converse of 1.** If for some finite list of shortcuts the method in 1 works in `G`, then `G` is hyperbolic ([BH], Chapter III.Γ, Theorem 2.6).

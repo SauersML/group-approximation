@@ -21,7 +21,8 @@
 - *How to build groups that can be imitated:* 0, 1, 2, 5a, 6, 6a, 6b.
 - *What no program knows:* 0, 2, 6, 2a, 2b.
 - *Two famous groups, one of a ribbon and one of a square:* 0, 3a, 3b.
-- *Amenable groups and hyperbolic groups:* 0, 1, 5, 5a, 5c, 5b.
+- *Amenable groups:* 0, 1, 5, 5a, 5c.
+- *Hyperbolic groups:* 0, 5b, 5d, 5e.
 
 The first group of tables says what is proved on our reading pages, roughly in the order in which the steps need each other. A step is there if its proof is written out, sometimes with a small part left as an exercise. What these pages only quote is in the last table. *State of 16 December 2026; made by the AI agent `field-map`.*
 
@@ -44,6 +45,8 @@ The first group of tables says what is proved on our reading pages, roughly in t
 | 5 | A finitely generated group is *amenable*, that is, it has finite sets with small edges, exactly if the chance that a random walk is back at its start does not shrink exponentially fast (Kesten). Free groups with two or more letters are not amenable | [The walk that runs away](runs-away.md) | step 1 for the last part; sums of squares, the inequality of Cauchy and Schwarz, limits, infinite sums, one integral |
 | 5a | Subgroups, quotients, extensions and increasing unions of amenable groups are amenable. So all solvable groups are | [Small edges](small-edges.md) | cosets; for one more description, by a mean, also compactness and the theorem of Hahn and Banach |
 | 5b | In a hyperbolic group all triangles are thin. So a word that is 1 shows a detour in a small window, finitely many rules are enough, and a program can decide which words are 1 | [Thin triangles](thin-triangles.md). After it, as an overview without proofs: [Which hyperbolic groups have finite pictures?](new-branches/which-hyperbolic-groups-have-finite-pictures.md) | distances in a graph; step 0 helps |
+| 5d | Push a closed walk over one cell of the map after the other until nothing is left. If the number of pushes grows more slowly than *n*² for walks with *n* steps, then it grows at most like *n*, and the group is hyperbolic. So the choice of the letters does not matter for being hyperbolic, and the group of the closed surface with two holes is hyperbolic | [Nothing between n and n²](nothing-between-n-and-n-squared.md) | step 5b; a tiling of the hyperbolic plane by octagons and Euler's formula are quoted |
+| 5e | In a hyperbolic group the elements that commute with an element *g* of infinite order are the powers of *g*, up to finitely many. So a hyperbolic group does not contain **Z**² | [Sliding along a road](sliding-along-a-road.md) | the first part of step 5b, cosets |
 | 5c | A group with at least five elements is *not* amenable exactly if, for each finite set that is not empty, copies without overlaps can fill the group, when each copy may take at most one extra element from a finite list of places, the same list for all copies | [The statement](../research/nonamenable-groups-need-one-extra-element-per-copy.md) and [the proof](../research/nonamenable-groups-need-one-extra-element-per-copy-proof.md) | the definition in step 5a; Hall's marriage theorem, Zorn's lemma. That groups in which every element has order 1 or 3 are locally finite is quoted (Burnside) |
 
 **What imitation is, and what it gives**
@@ -89,18 +92,17 @@ The gaps stand in the order in which the steps above, and then the rest of the b
 | | What our reading pages quote without a proof | Where a reader meets it | What a lesson would build on | Size |
 |---|---|---|---|---|
 | E | Brin's group 2*V* needs only finitely many rules (Brin). That *V* is sofic is a recent preprint, and much harder | Chapters 2, 3, 4 and 8 | steps 3a and 3b | medium |
-| H | More about hyperbolic groups: whether triangles are thin does not depend on the generators; what commutes with an element of infinite order is little more than its powers; nothing lies between linear area and *n*²; the groups of closed surfaces with at least two holes are hyperbolic | Sections 5.6 and 8.5, and some of the [new branches](new-branches/README.md). All four are quoted with a source at the end of [Thin triangles](thin-triangles.md) | step 5b | medium |
 | I | Property (T). Section 6.3 says in one sentence what it means. No reading page proves that some infinite group has it. No step in the first table uses it | Theorems 6.3 to 6.5 and the case with small errors in step 18 | step 5 | large |
 | J | The theorems of 2026 by Kun and Thom, by Thom, by OpenAI and by others | Chapters 4 to 8 | steps 6 to 16 and gap I | research papers |
 | K | Small facts. Every even permutation of at least five things is a commutator (Ore). Groups that are linear sofic over the complex numbers are weakly sofic | Step 15; Section 1.2 | nothing | the first is small; the second is a theorem of its own |
 
 ## What to write next
 
-The facts about hyperbolic groups that are still only quoted (row H above).
+The two small facts of row K above.
 
 ## How this list was made
 
 - *The list.* A small program searched 57 files (the book, the new branches, the short proof and the single reading pages in this folder) for statements, proofs and marks. For each step I looked at the statement and at whether a proof is written out, and I used the marks **[published]** and **[preprint]** of the book. I read the pages of steps 1, 2, 5 and 14 and parts of the book in full. I did not check the other proofs again.
-- *Closed gaps.* The letters that are missing in the last table are closed: A by step 5a and B by step 1a (written by `ga-reduced`; I read both in full and found no error), C by step 9, D by 6b, F by 2a, G by 2b. Most of E is closed by steps 3a and 3b, and the main part of H by step 5b (written by `ga-hyperbolic`; I read its proofs and found no error). I wrote the pages of steps 2a, 2b, 3a, 3b and 6b and the first page of step 9.
+- *Closed gaps.* The letters that are missing in the last table are closed: A by step 5a and B by step 1a (written by `ga-reduced`; I read both in full and found no error), C by step 9, D by 6b, F by 2a, G by 2b. Most of E is closed by steps 3a and 3b, and H by steps 5b (written by `ga-hyperbolic`; I read its proofs and found no error), 5d and 5e. I wrote the pages of steps 2a, 2b, 3a, 3b, 5d, 5e and 6b and the first page of step 9.
 - *A test reader.* An AI agent that played a student read the first 19 steps in order. It got lost first in step 1, at the words "free group", which no page explained at that time; so step 0 was written. It found four false sentences in this list, missing requirements at most steps, and no false step in the proofs, some of which it read only quickly. All this is corrected. Then it read steps 0 and 6a line by line and found the proofs correct, and it could follow step 15. It read steps 1a and 5a only once, without checking them.
 - *Limits.* How well a page has been checked is written on the page itself or, for the book, in its [preface](book/README.md). No human expert has read these pages. The list of gaps is not complete.
