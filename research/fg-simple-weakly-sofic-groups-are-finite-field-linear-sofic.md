@@ -8,7 +8,7 @@ distinct_from:
   fg-simple-weakly-sofic-groups-are-sofic: that is the rigidity claim, which implies this one; with this claim, the rigidity claim becomes the statement that finitely generated simple groups linear sofic over finite fields are sofic.
 ---
 
-**ESTABLISHED (2026-09-13, lane `ex3-weak-sofic-fg-dichotomy`, unreviewed)** by two independent routes:
+**ESTABLISHED (2026-09-13, lane `ex3-weak-sofic-fg-dichotomy`; reviewed 2026-12-15)** by two routes. They are not independent, since both use Theorem 4 of Nikolov--Schneider--Thom:
 - `fg-simple-weak-sofic-linear-sofic-via-nst-conjugacy`: the proof of Nikolov--Schneider--Thom Theorem 4 (projective-rank
   ultraproducts), then the adjoint representation;
 - `fg-simple-weak-sofic-linear-sofic-via-near-scalar-covering`: only the statement of NST Theorem 4, plus a compactness
@@ -20,7 +20,7 @@ Let `G` be a finitely generated simple group that is weakly sofic. Then `G` embe
 `GL_(n_i)(F_(q_i))` (definition on `simple-group-psl-width-is-finite-field-linear-soficity`). Since the converse inclusion
 always holds, **a finitely generated simple group is weakly sofic iff it is linear sofic over finite fields.**
 
-**Payoff.**
+**Payoff.** (Groups are countable.)
 - `fg-simple-weakly-sofic-groups-are-sofic` is equivalent to: *every finitely generated simple group that is linear sofic
   over finite fields is sofic*.
 - The Kazhdan envelope route `non-weakly-sofic-group-from-simple-weak-sofic-rigidity` needs only that statement, for the

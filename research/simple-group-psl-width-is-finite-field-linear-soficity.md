@@ -39,7 +39,7 @@ sequence of finite fields `F_(q_i)`.
      any prime power and `Z_0` any central subgroup, and every `a in Q^X`;
    - (iii) `G` has no sequence of weak models in the groups `PSL_n(q)` with bi-invariant lengths.
 2. **Fixed characteristic.** The same equivalence holds with (i) replaced by "`G` is not
-   `F_p`-linear sofic" and `Q` restricted to `SL_n(p^e)/Z_0`.
+   `F_p`-linear sofic", `Q` in (ii) restricted to `SL_n(p^e)/Z_0`, and (iii) restricted to `PSL_n(p^e)`.
 
 **What it settles.**
 - Of the three missing pieces listed on `non-linear-sofic-simple-groups-bounded-width-in-classical-groups`,
@@ -48,9 +48,9 @@ sequence of finite fields `F_(q_i)`.
     exactly `2 rk B`;
   - the determinant bookkeeping in `PSL_n`: a fixed commutator template for the generators makes
     every scalar cancel, so no scalar matching is needed.
-- Class-size bounds for `Sp`, `SU` and `Omega` remain open on that node.
+- Class-size bounds for `Sp`, `SU` and `Omega` are not treated here; see that node for their status.
 - **The hypothesis is sharp.** A group linear sofic over finite fields has unbounded width over
-  `PSL_n(q)` and has weak models there. So a counterexample to `fg-simple-weakly-sofic-groups-are-sofic`
+  `PSL_n(q)` and has weak models there. So a finitely presented counterexample to `fg-simple-weakly-sofic-groups-are-sofic`
   can get no room from special linear targets unless it is itself linear sofic over finite fields.
 - **Restricted rigidity is a linear-sofic question.** For finitely presented simple groups, the rigidity
   claim restricted to special linear targets says: every such group that is linear sofic over finite

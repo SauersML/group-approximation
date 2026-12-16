@@ -8,7 +8,8 @@ requires: [nst-simple-weakly-sofic-groups-are-psl-approximable, liebeck-shalev-n
 artifacts: [research/artifacts/fg-simple-weak-soficity-finite-field-linear-2026-09-13.md]
 ---
 
-Section 3 of the artifact. `G = <X | R_inf>` is infinite, finitely generated and simple, and `R_inf` is the set of all
+Section 3 of the artifact. If `G` is finite, the regular representation over `F_2` gives every nontrivial element normalized rank at least `1/2`, so `G` is linear
+sofic over finite fields. If `G` is infinite and simple, it is nonabelian, hence perfect. From now on `G = <X | R_inf>` is infinite, finitely generated and simple, and `R_inf` is the set of all
 words trivial in `G`. Suppose `G` is not linear sofic over finite fields. We show `G` is not weakly sofic.
 
 1. **Uniform collapse over a finite relation set (3.0).** There are finite `R' <= R_inf` and `delta_0 > 0` with
@@ -20,8 +21,14 @@ words trivial in `G`. Suppose `G` is not linear sofic over finite fields. We sho
 2. **Template (3.1).** `x = prod_(j<=J) [u_(x,j), v_(x,j)] q_x` in `F(X)` with `q_x in R_inf`, exact for every tuple.
 3. **Weak models (3.2).** If `G` were weakly sofic, NST Theorem 4 would give tuples `a^(i)` in `PSL_(n_i)(q_i)` with
    invariant lengths `l_i <= 1`, `l_i(r(a^(i))) -> 0` for every `r in R_inf`, and `l_i(a^(i)_x) = 1` for nontrivial generators.
-4. **Domination (3.3).** Liebeck--Shalev covering gives `l^c <= 4c l_i` where `l_i <= 1/4`. The NST Lipschitz equivalence
-   gives `l^pr <= C l^c`. So `G -> prod_U (PSL_(n_i)(q_i), l^pr)` is a homomorphism, hence injective or trivial.
+4. **Domination (3.3).** Liebeck--Shalev covering gives `l^c <= 4c l_i` where `l_i <= 1/4`. Also `l^pr <= C l^c` on nontrivial
+   elements `h` of `PSL_n(q)`. Put `m = min(rho(h), n/2) >= 1`.
+   - For `n >= 8`, estimate (2.1) of `simple-group-psl-width-is-finite-field-linear-soficity-proof` gives `log|class of h| >= (nm - 4) log q >= (nm/2) log q`, and `log|PSL_n(q)| <= n^2 log q`. So
+     `l^c(h) >= m/(2n) >= l^pr(h)/4`.
+   - For `n < 8`, a proper subgroup of a finite simple group `S` of bounded rank has index at least `|S|^e` with a fixed `e > 0` (Nikolov--Segal, arXiv:1102.3037, Proposition 1.24). For the
+     centralizer of `h` this gives `l^c(h) >= e >= e l^pr(h)`.
+
+   So `G -> prod_U (PSL_(n_i)(q_i), l^pr)` is a homomorphism, hence injective or trivial.
 5. **Injective (3.4).** `projective-rank-psl-ultraproducts-embed-by-adjoint` makes `G` linear sofic over finite fields.
    Contradiction.
 6. **Trivial, the near-scalar horn (3.5).**
@@ -32,5 +39,7 @@ words trivial in `G`. Suppose `G` is not linear sofic over finite fields. We sho
    - They put every template commutator in `Cons_(4 k_2)(R'(a))`, with `k_2` independent of `i`.
    - By item 2, `1 = l_i(a_x) <= 4 J k_2 max_(r in R') l_i(r(a^(i))) + l_i(q_x(a^(i))) -> 0`. Contradiction.
 
-So `G` is not weakly sofic. Linear soficity over finite fields implies weak soficity (definition bullet on
+So `G` is not weakly sofic. This route is not independent of `fg-simple-weak-sofic-linear-sofic-via-nst-conjugacy`: it starts from the statement of NST Theorem 4, whose proof ends with the step that
+is only sketched in print. It uses (Z), estimate (2.1), the constant `D` and Sections 5.1--5.5 from the text of `simple-group-psl-width-is-finite-field-linear-soficity-proof`, not only
+the statement of that claim, so a change there means checking this route again. Linear soficity over finite fields implies weak soficity (definition bullet on
 `simple-group-psl-width-is-finite-field-linear-soficity`), which gives the equivalence.

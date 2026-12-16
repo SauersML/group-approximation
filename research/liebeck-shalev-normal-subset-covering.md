@@ -16,7 +16,7 @@ distinct_from:
    conjugacy classes of `Sym(n)`, `n >= 5`, and `prod_i |C_i| > n^(6(n-2))`, then
    `C_1 ... C_k` equals `Alt(n)` or `Sym(n) \ Alt(n)`.
 3. **Minimal degrees** (Landazuri--Seitz, as stated by Nikolov--Pyber). There is an absolute
-   `c > 0` such that the minimal degree of a nontrivial representation of a finite simple
+   `c > 0` such that the minimal degree of a nontrivial complex representation of a finite simple
    group of Lie type of rank `r` over `F_q` is at least `c q^r`.
 
 A normal subset is a union of conjugacy classes. Item 1 is the diameter bound used for

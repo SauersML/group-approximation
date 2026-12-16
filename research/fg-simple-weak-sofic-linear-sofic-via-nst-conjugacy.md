@@ -16,5 +16,6 @@ Section 2 of the artifact. `G` is finitely generated, simple and weakly sofic.
    homomorphism into `prod_U (PSL_(n_i)(q_i), l^pr)`. It is injective, because `G` is simple.
 3. **Adjoint.** By item 3 of `projective-rank-psl-ultraproducts-embed-by-adjoint`, `G` is linear sofic over finite fields.
 
-The route inherits the source status of the NST import, where the authors sketch the last step of their proof. Route
-`fg-simple-weak-sofic-linear-sofic-via-near-scalar-covering` proves the same target from the statement of Theorem 4 only.
+The route inherits the source status of the NST import, where the authors only sketch the last step of their proof. That step is completed in two reviews of 2026-12-15, which must be read together:
+`research-reviews/non-weakly-sofic-iff-non-finite-field-linear-sofic-group-proof.md` ("First route", item 4) and `research-reviews/non-weakly-sofic-iff-lsf-via-schupp.md` (Part 2). Route
+`fg-simple-weak-sofic-linear-sofic-via-near-scalar-covering` starts from the statement of Theorem 4, so it does not avoid that step.

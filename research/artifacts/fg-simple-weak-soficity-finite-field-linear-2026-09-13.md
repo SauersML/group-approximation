@@ -84,6 +84,10 @@ projective length function l^pr_i (i in I)."
 
 ## 3. Second proof, from the statement of NST Theorem 4 only
 
+> **Correction, 2026-12-15.** This section starts from the statement of NST Theorem 4. NST prove that statement through the step that they only sketch, so this
+> argument does not avoid that step, and the two proofs are not independent. The case of finite `G` and the comparison `l^pr <= C l^c` are written out in
+> the route `fg-simple-weak-sofic-linear-sofic-via-near-scalar-covering`.
+
 This avoids the sketched last step of NST. It reuses `simple-group-psl-width-is-finite-field-linear-soficity-proof`
 (below: "the PSL proof"), which passed `ex-verify-groups`.
 
@@ -153,6 +157,10 @@ invariant length `l` with `sup l = 1` attained by some generator, and every tupl
 replacement for the width bound (ii) of the finitely presented theorem.
 
 ## 4. Existence corollary and consequences
+
+> **Correction, 2026-12-15.** The first sentence under "If" says that linear soficity over finite fields is local. The argument given for that did not control
+> the separation constants. The step is not needed: Schupp's theorem embeds every countable group, so take the whole non-example instead of `Gamma_0`.
+> See `non-weakly-sofic-iff-lsf-via-schupp`.
 
 **Corollary.** Some countable group is not weakly sofic iff some countable group is not linear sofic over finite
 fields.

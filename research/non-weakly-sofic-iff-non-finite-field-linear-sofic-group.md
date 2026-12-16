@@ -10,7 +10,7 @@ distinct_from:
 ---
 
 **ESTABLISHED** by `non-weakly-sofic-iff-lsf-via-schupp` (2026-12-15, reviewed). The first proof, `non-weakly-sofic-iff-non-finite-field-linear-sofic-group-proof` (2026-09-13, lane
-`ex3-weak-sofic-fg-dichotomy`), has a gap in its locality step, which the new route avoids. The step (3) => (4) rests on Theorem 4 of Nikolov--Schneider--Thom, a published theorem
+`ex3-weak-sofic-fg-dichotomy`), had a gap in its locality step; the step was not needed and was removed on 2026-12-15. The step (3) => (4) rests on Theorem 4 of Nikolov--Schneider--Thom, a published theorem
 whose last step is only sketched in print; the reviews of 2026-12-15 complete that step. The step (2) => (3) rests on Schupp's embedding theorem.
 
 The following are equivalent:
