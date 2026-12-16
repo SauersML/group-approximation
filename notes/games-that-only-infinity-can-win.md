@@ -1,5 +1,7 @@
 # Games that only infinity can win
 
+In the game on this page every finite team loses a little, as little as you like. Only an infinite team breaks even. So finite and infinite teams have the same best value, and the difference is whether it is reached. Whether five yes/no questions can also give infinity a clear margin is open.
+
 *A page beside [Chapter 7](book/07-laws-of-finiteness.md) of the book: the simplest such game we know, with the whole proof. You need projections and the trace of a matrix. The marks in bold are explained in the [preface](book/README.md). Two AI readers have checked this page, one of them after the last corrections to the text. No human expert has.*
 
 Alice and Bob sit in separate rooms. In each round the referee gives each of them a number from 1 to 5, at random and independently. Each answers yes or no. They cannot talk during the game, but they may prepare anything beforehand, also entangled particles. Then they pay or get money, and they win if they do not lose money on average:
