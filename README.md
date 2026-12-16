@@ -32,9 +32,7 @@ finer than itself. That is a contradiction, so no imitation exists.
 three fresh AI agents of the same project, and by no human expert. The last small
 corrections were not read again. Here are [excerpts from the
 reports](notes/short-proof/referee-report.md). The proof as written is not checked by a
-computer. That some group has none of the three properties is proved in Lean, by the
-plan of an earlier version of this proof ([build
-log](notes/short-proof/lean-build-log.txt)).
+computer.
 
 **In Lean, for other groups of this kind.** There is a finitely presented group that is not sofic, not
 hyperlinear and not MF ([`exists_finitely_presented_not_hyperlinear`](GroupApproximation/TwoTapes/Lamps/FinitePart.lean)),
@@ -45,9 +43,9 @@ Both are proved in Lean 4 with Mathlib, without assumptions beyond Lean's three 
 They come from a group of lamps built like the one in the paper, but not the same one, and the proof
 is that of an earlier version. So this does not verify the paper; [this page](notes/short-proof/lean.md) compares the two.
 
-New are this group and the proof. Others found groups that are not sofic, and groups
-that are not hyperlinear, earlier in 2026. The [overview](notes/ga-overview.md) names
-them and explains what else is known.
+New in the paper are its group and the proof. Others found groups that are not sofic,
+and groups that are not hyperlinear, earlier in 2026. The
+[overview](notes/ga-overview.md) names them and explains what else is known.
 
 ## Brin–Thompson groups and finite models
 
