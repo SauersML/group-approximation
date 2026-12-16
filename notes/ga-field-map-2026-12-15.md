@@ -42,10 +42,11 @@ group exists that is not weakly sofic.
 | 2.1 | Is every hyperlinear group sofic? (Pestov 3.4) | No. Burton, hexagonmath 2611.01103 (Lean, PALOMAR-2026-11-26-000010); Burton-Juschenko arXiv:2612.02968, Thm A-C | `hyperlinear-nonsofic-group`, `q3-4-resolved`: established by citation, reviewed | Nothing for existence |
 | 2.2 | Is every linear sofic group sofic? (Arzhantseva-Paunescu) | **Open**; none found | `linear-sofic-nonsofic-group`: open | Section 7, item 2 |
 | 2.3 | Is every weakly sofic group sofic? | No. Kun-Thom wreath products with Glebsky's theorem | `weakly-sofic-not-sofic`: written | A review |
-| 2.4 | Is every hyperlinear group linear sofic over C, or the reverse? | I found no answer | `c-linear-sofic-nonhyperlinear-group`, `hyperlinear-non-weakly-sofic-group`: open, added with section 8 | Test 2.1 examples and the Kun-Thom wreaths for rank models |
+| 2.4 | Is every hyperlinear group linear sofic over C, or the reverse? | I found no answer | `c-linear-sofic-nonhyperlinear-group`, `hyperlinear-non-weakly-sofic-group`: open, added with section 8 | Test 2.1 examples for rank models |
 | 2.5 | MF against sofic and hyperlinear | Different in both directions | `finitely-presented-sofic-non-mf`, `weak-mf-does-not-imply-sofic`, `fp-surjunctive-mf-nonhyperlinear-group`: established | Reviews of the last two |
 | 2.6 | Is there a nonsofic group with MF reduced C*-algebra and finite amenable radical? | I found no answer | `nonsofic-reduced-mf-group-finite-amenable-radical`: open; any example is hyperlinear | Check whether 2.1 examples qualify |
 | 2.7 | Is there a finitely presented, sofic, property (T) group that is not residually finite? (Alekseev-Thom arXiv:2608.05362, Problem 6.1) | Open in that paper; I did not search further | Not checked | Literature check first |
+| 2.8 | Are free products and graph products of weakly sofic groups weakly sofic? (Alekseev-Bradford arXiv:2601.18742, Conjecture 6.16) | **Open**; none found | `weak-soficity-passes-to-free-products`: open. `closure-weakly-sofic-class-permanence`: yes for a subclass that contains all sofic groups and the Kun-Thom wreaths; reviewed | Decide whether that subclass is all weakly sofic groups |
 
 ## 3. Surjunctivity and finiteness of group rings
 
@@ -98,7 +99,8 @@ group exists that is not weakly sofic.
 Ranked by value times closeness. The ranking is my judgment.
 
 **Closed for now: items 1 and 3, by decision of the lead on 2026-12-15.** Please do not pick them up or pass them on. Item 4 would
-extend the argument of item 3, so leave it as well. They stay in the list as a record of what is known. The 2V results have not been
+extend the argument of item 3, so leave it as well. Leave also the question whether the Kun-Thom wreath is linear sofic over C (part of
+item 2): I stopped work on it on 2026-12-15, with no result either way. They stay in the list as a record of what is known. The 2V results have not been
 independently reviewed.
 
 1. **A group that is not weakly sofic (1.6, through 1.7).** Two facts reduce it to large characteristic: the published
