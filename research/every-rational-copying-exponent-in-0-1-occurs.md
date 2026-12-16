@@ -2,7 +2,7 @@
 rg: 2
 id: every-rational-copying-exponent-in-0-1-occurs
 kind: claim
-title: "For every rational number r in [0,1], and for many irrational ones such as log_2 of the golden ratio, there is a finitely generated group with finite abelianization in which N simultaneous copies of the group cost N^r letters up to a constant (log N for r = 0)"
+title: "For every rational number r in [0,1], and for many irrational ones such as log_2 of the golden ratio, there are a group G and a finitely generated subgroup A with finite abelianization such that N simultaneous copies of A inside A, made by conjugation in G, cost N^r letters of A up to a constant (log N for r = 0)"
 distinct_from:
   copying-prices-log-m-over-log-d-occur: "That finds the price of copies of one element, with exponents log m / log d. This finds the price of copying a whole group by a homomorphism, and every rational exponent occurs."
   geometry-forces-a-price-for-copying-groups: "That gives lower bounds from geometry. This gives groups that attain them."
@@ -29,12 +29,14 @@ So `log_2 lambda` is the exponent of a price.
 
 - *Rational exponents.* For coprime `a > b >= 1` take `lambda = 2^(b/a)`, with `P = x^a - 2^b`. The exponent is `b/a`. For `q = 2` we have `P(2) = 2`, so the abelianization is trivial and `A_2` is perfect.
 - *Irrational exponents.* For the golden ratio, `P = x^2 - x - 1` and `P(2) = 1`. So `A_q` is perfect, and its exponent is `log_2((1 + sqrt 5)/2) = 0.694...`.
-- *The ends.* The exponent 1 occurs for Thompson's group `V`, and 0 for `2V`, where the price lies between two positive multiples of `log N` for `N >= 2`.
+- *The ends.* The exponent 1 occurs for Thompson's group `V`, and 0 for `2V`, where the price lies between two positive multiples of `log N` for `N >= 2` (`exact-copying-prices-of-v-and-2v`, by ref-2v-hyperlinear).
 
 **The square root is attained in Hilbert space.** `G_q` acts on `L^q(X, mu)` by affine isometries, `(f,v) xi = f + pi(v) xi`, and `e_B` acts as a translation of length 1. For `q = 2` this is a Hilbert space, so the exponent in the bound `sqrt(N)` of `geometry-forces-a-price-for-copying-groups` cannot be improved, not even for perfect groups. For rational `q >= 2` the exponent in the bound `N^(1/q)` for `L^q` cannot be improved.
 
-**Below `q = 2` the exponent is larger than geometry on `L^q` alone can show.** For `1 < q < 2` general actions on `L^q` give only `sqrt(N)`, because the affine action of `G_2` on Hilbert space extends to one on `L^q` of a Gaussian space, where the vectors are Gaussian variables; it has positive drift and price at most `c sqrt(N)`. Here the price is `N^(1/q)`, because the copies of a function have disjoint supports.
+**Below `q = 2` the exponent is larger than geometry on `L^q` alone can show.** For `1 < q < 2` general actions on `L^q` give only `sqrt(N)`, because the affine action of `G_2` on Hilbert space extends to one on `L^q` of a Gaussian space, where the vectors are Gaussian variables; it has positive drift, and the price of `A_2` in `G_2` is at most `c sqrt(N)`. Here the price is `N^(1/q)`, because the copies of a function have disjoint supports.
 
-**Who can use this.** Anyone who wants to test a statement about cheap copying against examples: the groups `G_q` have any prescribed rational exponent strictly between 0 and 1, are given by explicit functions, and act on a classical space.
+**The price belongs to the pair, not to `A` alone.** Let `G'` be the larger group in which also the multiplication of functions by `lambda` is a move: `G' = Lambda_q ⋊ (2V x Z)`. There the same group `A_q` can be copied for `O(log N)` letters: let the place `g_i` also multiply by `lambda^(-k)`. Then the `2^k` copies of the generator `e_B`, `B = (0,0)`, add up to `e_B` itself. The multiplication is not an isometry of `L^q`. So it is the choice of `G`, and not the structure of `A` alone, that makes copying expensive.
 
-**Open.** Does every real number in `[0,1]` occur? Are there finite prices with an exponent larger than 1? If `A` contains an element `c` and `g A g^(-1)`, for some `g` in `G`, such that the groups `c^i g A g^(-1) c^(-i)`, `i >= 0`, commute with each other, the exponent is at most 1, as for `V`. So `A` must be unable to shift a copy of itself away. The referee of this page sketched a candidate with exponent `log_2 3`; it has not been written out or checked.
+**Who can use this.** Anyone who wants to test a statement about cheap copying against examples: the pairs `A_q < G_q` have any prescribed rational exponent strictly between 0 and 1, are given by explicit functions, and act on a classical space.
+
+**Open.** Does every real number in `[0,1]` occur? Exponents larger than 1 occur: see `copying-exponents-above-one-occur`. If `A` contains an element `c` and `g A g^(-1)`, for some `g` in `G`, such that the groups `c^i g A g^(-1) c^(-i)`, `i >= 0`, commute with each other, the exponent is at most 1, as for `V`. So for an exponent above 1, `A` must be unable to shift a copy of itself away.

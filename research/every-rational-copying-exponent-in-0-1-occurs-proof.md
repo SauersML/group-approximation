@@ -4,7 +4,7 @@ id: every-rational-copying-exponent-in-0-1-occurs-proof
 kind: route
 title: "Cut a normalized indicator function into N equal pieces"
 target: every-rational-copying-exponent-in-0-1-occurs
-requires: [geometry-forces-a-price-for-copying-groups, cheap-symmetric-copies-kill-matrix-models, brin-groups-nv-are-fp-and-simple]
+requires: [geometry-forces-a-price-for-copying-groups, cheap-symmetric-copies-kill-matrix-models, brin-groups-nv-are-fp-and-simple, exact-copying-prices-of-v-and-2v]
 ---
 
 Elements of `2V` are given by finite tables: two partitions of `X` into bricks and a bijection between them, `(ux,vy) -> (u'x,v'y)`. We write `f` for `(f,1)` and `v` for `(0,v)`. So `v f v^(-1) = pi(v) f`.
@@ -45,9 +45,11 @@ Let any copying map for `A` in `G = G_q` be given by `g_1, ..., g_N` and `T`. Le
 
 *Counting.* We have `D(e_B) = (F + f, v)` with `F = sum_i pi(rho(g_i)) e_B`. The terms of `F` have norm 1 and are supported in the disjoint sets `R_i`, where `f` vanishes. So `||F + f|| >= ||F|| = N^(1/q)`. The norm of the first coordinate of a product is at most the sum of the norms of the first coordinates. So `N^(1/q) <= L |D(e_B)|_S <= L |e_B|_S p(N)`, where `L` is the largest norm of the first coordinate of an element of `S`. By Section 0 of the route of `geometry-forces-a-price-for-copying-groups` the constant can be removed: `p(N) >= N^(1/q)`.
 
+*The larger group.* Let `Z` act on `Lambda_q` by multiplication with the powers of `lambda`. This commutes with `2V`. In `Lambda_q ⋊ (2V x Z)` take the places `lambda^(-k) g_i`, with the `g_i` of Section 2. As `Lambda_q` is invariant under multiplication by `lambda`, the copies lie in `A`, and they commute. For elements of `W` nothing changes, and `D(e_B) = lambda^(-k) lambda^k e_B = e_B`. So the cost is `O(k)`.
+
 ## 4. The exponents 0 and 1
 
 For `V` see the first example in `geometry-forces-a-price-for-copying-groups`: `N <= p(N) <= c N`. For the group `W` in `2V` the first part of Section 2 gives `p(2^k) <= C k` for `k >= 1`, so `p(N) <= c log N` for `N >= 2`. The abelianizations are trivial, since both groups are simple.
 
-*The logarithm is needed.* Call a fixed point of `g` in `2V` *contracting* if `g` makes both coordinates of the prefixes longer near this point. This is preserved by conjugation in `2V`. If a row `(ux,vy) -> (u'x,v'y)` of a table of `g` contains such a point, then `u' = u s` and `v' = v t` with nonempty words `s, t`, and the point is `(usss..., vttt...)`. So `g` has at most as many contracting points as its table has rows. Let `h` in `W` have a contracting point; for example, let `h` map a brick `(u,v)` in `R` onto `(u0,v0)`. Consider any copying map for `W` in `2V` with `N` copies.
+*The logarithm is needed.* The idea of this lower bound, to count attracting fixed points against the number of rows of a table, is due to ref-2v-hyperlinear: see `exact-copying-prices-of-v-and-2v`, which proves more, namely the same bound for places given by arbitrary homeomorphisms. We repeat a short version for places in `2V`. Call a fixed point of `g` in `2V` *contracting* if `g` makes both coordinates of the prefixes longer near this point. This is preserved by conjugation in `2V`, since the changes of the two prefix lengths near a point add up under composition. If a row `(ux,vy) -> (u'x,v'y)` of a table of `g` contains such a point, then `u' = u s` and `v' = v t` with nonempty words `s, t`, and the point is `(usss..., vttt...)`. So `g` has at most as many contracting points as its table has rows. Let `h` in `W` have a contracting point; for example, let `h` map a proper brick `(u,v)` in `R` onto `(u0,v0)`. Consider any copying map for `W` in `2V` with `N` copies.
 As in Section 3, the places `R_i` are disjoint, and `D(h)` acts on `R_i` like `g_i h g_i^(-1)`. So `D(h)` has at least `N` contracting points, and its smallest table has at least `N` rows. The product of two elements with tables of `m` and `m'` rows has a table with at most `m m'` rows, because the intersection of two bricks is a brick or empty. So if the generators have tables with at most `K` rows, `N <= K^(|D(h)|_S)`, and `p(N) >= c' log N`. []
