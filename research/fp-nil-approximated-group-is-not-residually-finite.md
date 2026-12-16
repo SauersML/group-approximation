@@ -38,7 +38,9 @@ residually finite-solvable?" The answer is no. After the question the survey say
 be that all finitely presented groups are Sol-stable (in a suitable sense)." This is a remark, not a
 question, and "suitable" is left open. Item 3 shows only that it fails for the definition of stability in that survey when all bi-invariant metrics are allowed.
 
-We found no earlier answer in arXiv and web searches on 2026-12-15. The group is well known: Abels
+*The answer is a few lines from print.* The survey's Theorem 2.1 (Nikolov, Schneider and Thom, arXiv:1703.06092, Theorem 2) says that `F/N` is C-approximated if every product of conjugacy classes `n_1^F ... n_k^F` of elements of `N` has its pro-C closure in `N`; here `C` must be closed under finite products and subgroups. Take `C` to be the finite `q`-groups. The preimages in `F` of the elements of `z(Z)` make up `N`. Since `z(Z)` is central in `A`, such a product of classes lies in one coset of the kernel `R` of `F -> A`. `A` is a residually finite `q`-group (reduce modulo powers of `q`), so this coset is closed, and it lies in `N`. The proof on our page gives the metrics explicitly instead.
+
+We found no earlier answer in arXiv and web searches on 2026-12-15, and none on 2026-12-16 among the titles of the papers that cite the survey (48) or arXiv:1703.06092 (19) in Semantic Scholar. The group is well known: Abels
 (1979) introduced `A` as a finitely presented solvable group whose centre is not finitely generated, and
 `Gamma` is a standard example of a finitely presented solvable group that is not Hopfian, hence not
 residually finite.

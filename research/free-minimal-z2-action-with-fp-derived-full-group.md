@@ -11,6 +11,8 @@ distinct_from:
 
 **ESTABLISHED, given the OpenAI preprint** cited in `fp-simple-amenable-polygon-exchange-groups`. The step from that preprint to `Z^2`-actions is proved here and is short. We make no claim of priority.
 
+**What is theirs and what is added.** The preprint already has a free minimal action of `(O/Z)^2`, which is isomorphic to `Z^2`, on the Cantor set `X`. Its finitely presented group consists of the piecewise translations of `m` copies of `X`, with `m` large; for `m = 1`, which is the full group of the action itself, it does not claim finite presentation. It does not mention the question of Matui or the AIM problem. Added here is only that the `m` copies can be glued to *one* free minimal action of `Z^2` (about ten lines).
+
 **Theorem.** For every large enough integer `m` there is a free minimal action of `Z^2` on a Cantor set `Y_m` such that
 - the topological full group `[[Z^2 ~ Y_m]]` is amenable and finitely presented;
 - its commutator subgroup is infinite, simple, amenable and finitely presented.

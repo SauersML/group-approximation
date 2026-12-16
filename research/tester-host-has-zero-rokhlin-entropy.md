@@ -29,5 +29,7 @@ specific.
 every group. Over `U`, the principal algebraic action of `f = 2` is the Bernoulli shift with two symbols. Its Rokhlin entropy is `0`
 by item 3, and the logarithm of the determinant of `2` is `log 2`. For sofic groups this says nothing.
 
+*This answer is two lines from print.* Seward (arXiv:1501.03367, Corollary 4.1) proved that a group satisfies Gottschalk's conjecture if the shift with `k` symbols has Rokhlin entropy `log k` for every `k`. OpenAI disproved Gottschalk's conjecture in 2026. So over such a group some shift with `k` symbols, which is the principal algebraic action of `f = k`, has Rokhlin entropy below `log k`. For square matrices instead of one element `f` there is a second short way: OpenAI, *A Counterexample to the Group-Ring Determinant Conjecture* (23 September 2026), Theorem 1.1, has an integral matrix with a determinant strictly between 0 and 1. Its logarithm is negative, and Rokhlin entropy is never negative. We found nobody who says either of this about Bowen's question.
+
 **Not decided here.** Whether Bernoulli shifts over `U` with different base entropies are isomorphic
 (`bernoulli-shift-entropy-classifies-for-every-group`), and whether `h_sup(G_p)` is zero.
