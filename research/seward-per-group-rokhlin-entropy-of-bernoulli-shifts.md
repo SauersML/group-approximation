@@ -4,8 +4,8 @@ id: seward-per-group-rokhlin-entropy-of-bernoulli-shifts
 kind: claim
 title: Per group, the Rokhlin entropy of a Bernoulli shift is the smaller of its base entropy and the group's Rokhlin supremum
 distinct_from:
-  every-group-has-positive-rokhlin-entropy-action: that is the open existence hypothesis over all groups; this is Seward's per-group computation, valid for every countably infinite group without that hypothesis.
-  bernoulli-shift-entropy-classifies-for-every-group: that is the open isomorphism classification of Bernoulli shifts by base entropy; this computes their Rokhlin entropy through one invariant of the group.
+  every-group-has-positive-rokhlin-entropy-action: that is the existence hypothesis over all groups, refuted; this is Seward's per-group computation, valid for every countably infinite group without that hypothesis.
+  bernoulli-shift-entropy-classifies-for-every-group: that is the isomorphism classification of Bernoulli shifts by base entropy, refuted; this computes their Rokhlin entropy through one invariant of the group.
 ---
 
 **ESTABLISHED (import).** Let `G` be a countably infinite group, and put

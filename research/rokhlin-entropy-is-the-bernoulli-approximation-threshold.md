@@ -5,7 +5,7 @@ kind: claim
 title: Rokhlin entropy is the least base entropy of a Bernoulli measure approximated by shift models of the action, and approximate Bernoulli classification is equivalent to an infinite Rokhlin supremum
 distinct_from:
   rokhlin-entropy-is-the-largest-partition-bounded-invariant: that characterizes Rokhlin entropy among invariants bounded by generating partitions; this characterizes it as the threshold of weak* approximation of Bernoulli measures by isomorphic shift models, and derives the approximate form of Bernoulli classification.
-  bernoulli-shift-entropy-classifies-for-every-group: that is the open exact classification; this proves that its approximate form is equivalent to INF(G), so on a group with finite supremum the root is a non-closure statement.
+  bernoulli-shift-entropy-classifies-for-every-group: that is the exact classification, refuted; this proves that its approximate form is equivalent to INF(G), so on a group with finite supremum the root is a non-closure statement.
   nontrivial-bernoulli-shifts-are-weakly-equivalent: that is weak equivalence of all nontrivial Bernoulli shifts; this uses generating approximations, which are models of the whole action and separate base entropies when the supremum is infinite.
 ---
 
