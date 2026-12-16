@@ -89,7 +89,7 @@ where, for `i` modulo `M`, `beta_0 = b` and all other `beta_i` are `1`, and `bet
 
 Suppose that `f_l = 1` for some `l`. Multiply the equations for `i = l+1, ..., l+M` in this order. The `f_i` cancel, except for the first and the last, which are `f_l = f_(l+M) = 1`. We get `b = b'` or `b = 1`. In the second case also `b' = 1`, because `b'` is conjugate to `b`. Both contradict `b != b'`.
 
-So `kappa` is not trivial at any of the `M` words `u_i`, which have the same length. But a ray function is not trivial at one word of each length at most. So `M <= r`. This holds for all `n`, so by 1.3 the orbit of `xi` has at most `r` elements. []
+So `kappa` is not trivial at any of the `M` words `u_i`, which have the same length. But for each length there is only one word at which a given ray function can be nontrivial, so a product of `r` of them is nontrivial at no more than `r` words of this length. So `M <= r`. This holds for all `n`, so by 1.3 the orbit of `xi` has at most `r` elements. []
 
 If `h` is a word in elements of `G` and `B` with `r` letters from `B`, then moving all letters from `G` to the right writes it as `kappa d` with `r` ray functions.
 

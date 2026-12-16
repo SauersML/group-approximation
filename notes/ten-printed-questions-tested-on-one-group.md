@@ -15,7 +15,7 @@
 | 7 | Has every maximal subgroup of a f.g. branch group finite index? | Branch groups, Question 14; Kourovka 15.15 | not tested | no, Bondarenko 2010 |
 | 8 | Are there finitely presented branch groups? | Branch groups, Question 8; Kourovka 15.13 | `G` is none | open |
 | 9 | Are contracting groups that are not virtually nilpotent infinitely presented? | Nekrashevych 2007 | `G` is, as expected | open |
-| 10 | Is the conjugacy problem solvable in all f.g. contracting groups? | arXiv:1010.1993, Question 1.2(i) | not touched | not looked up |
+| 10 | Is the conjugacy problem solvable in all f.g. contracting groups? | arXiv:1010.1993, Question 1.2(i) | not touched | no, by another group: `contracting-group-with-unsolvable-conjugacy-problem` |
 
 *Branch groups* is the survey of Bartholdi, Grigorchuk and Šunić, [arXiv:math/0510294](https://arxiv.org/abs/math/0510294), Chapter 12. *Kourovka* is No. 21 of the Notebook, [arXiv:1401.0300v52](https://arxiv.org/abs/1401.0300), 14 December 2026. "f.g." is finitely generated, `F_2` the free group on two generators.
 
@@ -43,7 +43,7 @@
 
 **9. Infinitely presented: `G` is, as expected.** The same slide as in 1 (p. 4): "Many are infinitely presented. (All except for some virtually nilpotent?)". Nekrashevych still writes in [arXiv:2304.11232](https://arxiv.org/abs/2304.11232): "The only known examples of faithfully acting finitely presented contracting groups are the virtually nilpotent ones". By 8 `G` is infinitely presented. So it fits the guess on the slide and does not test it.
 
-**10. Conjugacy: not touched.** [arXiv:1010.1993](https://arxiv.org/abs/1010.1993), Question 1.2: "Is the conjugacy problem solvable in (i) all finitely generated, contracting, self-similar groups?" We did not try it for `G`, and we did not look whether it was answered since.
+**10. Conjugacy: not touched.** [arXiv:1010.1993](https://arxiv.org/abs/1010.1993), Question 1.2: "Is the conjugacy problem solvable in (i) all finitely generated, contracting, self-similar groups?" We did not try it for `G`. The answer to the question is no: `contracting-group-with-unsolvable-conjugacy-problem` puts a finite perfect group along one ray into a contracting group of Bartholdi and Mitrofanov. We found no earlier answer (looked on 2026-12-16).
 
 ## One thing that costs nothing
 
