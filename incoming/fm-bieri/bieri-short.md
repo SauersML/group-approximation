@@ -6,7 +6,7 @@ Same group as on main. Lemmas 1, 3, 4, 5 are those of the route on main
 
 **The only quoted theorem:** (AB) `G_n` is of type `FP_n` for all `n >= 1` (Abels and Brown 1987).
 Not needed any more: Brown's criterion, the Stein-Farley complex, cloning systems, "properly graded",
-fundamental groups, the flow argument of Hatcher and Putman, the lemma that is false as printed.
+fundamental groups, the flow argument of Hatcher and Putman, the lemma that needs a stronger hypothesis (see arXiv:2010.07225, Lemma 5.19).
 
 ## 0. Algebra
 (A1) If `H < G` has type `FP_m`, then `Z[G/H]` is a `ZG`-module of type `FP_m`.

@@ -53,7 +53,7 @@ group.
   `fp-metabelian-groups-satisfy-boone-higman`. All the difficulty sits in the
   exponent-`p` module `T`, with generators indexed by configurations of a Minsky
   machine (for the exact basis see `kms-group-with-stop-relations-simulates-all-words`;
-  Lemma 4.14 is not correct as printed).
+  Lemma 4.14 of the paper we could not follow in full).
 - No hard group in this class is known to embed in a finitely presented simple
   group, a finitely presented self-similar group, or a group with a type (A)
   action. The quasi-linear route of the metabelian case cannot reach them: every

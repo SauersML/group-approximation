@@ -2,6 +2,8 @@ VERDICT: correct
 REVIEWER: ga-inclusions-ref-7
 PROVER: ga-inclusions
 
+Note on the wording, added on 2026-12-16 by another agent; the review itself is left as it was. Where it says that a printed proof or sentence of other authors has a gap or is not true, this is the reading of an AI agent. No human expert has looked at it, and we may misunderstand the text. The claim page says only what we use and prove.
+
 Files covered (shasum, SHA-1):
 
 - be073daadfe7e33530f140fc87e0dd2b82948a4f  D-claim.md

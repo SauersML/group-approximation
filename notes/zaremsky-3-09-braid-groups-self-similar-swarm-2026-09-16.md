@@ -55,8 +55,8 @@ Statement:
   `T_7` for `p = 2` and on `T_3` for `p = 3`.
 - ~~(FC) holds for every sym-universally halting `M`, by KMS v5 Lemma 3.5(a)
   plus a derivation argument. So the corrected groups behind KMS Theorems 4.17
-  and 4.18 are not witnesses for the hole.~~ WITHDRAWN by the referee: KMS
-  Lemma 3.5(a) is false as stated; see "Referee (2026-09-16)" below.
+  and 4.18 are not witnesses for the hole.~~ WITHDRAWN by the referee: we
+  could not reconcile KMS Lemma 3.5(a) with an example; see "Referee (2026-09-16)" below.
 
 The mechanism:
 1. `G_0 = T_0 x| B` with `B = prod_i B_i`, and `B_i ≅ F_p[s^±, (s-1)^-1] x| <s, s-1>`.
@@ -263,8 +263,9 @@ Adversarial check of the lane's output before landing.
 
 **Fatal error found (fixed by replacement).**  Clause 3 of the claim said that
 (FC) holds for every sym-universally halting `M`, by KMS v5 Lemma 3.5(a), and
-therefore for the machines behind KMS Theorems 4.17/4.18.  That lemma is false
-as stated.  Counterexample, with `K = 2`:
+therefore for the machines behind KMS Theorems 4.17/4.18.  We could not
+reconcile that lemma, as we read it, with the following example, with `K = 2`.  No human expert has looked at this.
+
 
 ```text
 1; e_1 > 0 -> Sub(1); 1        q_1 a_1 = q_1
@@ -278,11 +279,11 @@ as stated.  Counterexample, with `K = 2`:
   `y > 0`.
 - `q_1 != 0` in `S(M)`, but `q_1 = q_1 a_1^x` for all `x`.  So `q_1` has
   infinitely many divisors and representatives.
-- KMS Lemma 3.3 (`l:l9`) fails for `W = q_1`.  Its proof invokes property (c)
+- KMS Lemma 3.3 (`l:l9`) we could not follow for `W = q_1`.  Its proof invokes property (c)
   of Theorem 2.6, which is specific to `MM_2`, `MM_3` and gives no bound on
   backward chains.
 - The step "Since M is sym-universally halting, E is finite" in KMS's proof of
-  Theorem 4.17 is unsupported for this `M`.
+  Theorem 4.17 we could not follow for this `M`.
 - Evidence script: `experiments/kms-groups-bounded-factors-2026-09-16/referee_fc_counterexample.py`,
   with output in `referee_output.txt`.
 
@@ -308,7 +309,7 @@ as stated.  Counterexample, with `K = 2`:
   from Theorem 2.6(d), the `M_n` of Theorem 3.9) satisfy (FC).
 - Whether Theorem 4.17 itself holds for the counterexample machine.
 - The committed literature-import nodes resting on KMS Theorems 4.17/4.18
-  (e.g. `kms-arbitrarily-hard-fp-rf-groups`) inherit this gap in KMS's proof.
+  (e.g. `kms-arbitrarily-hard-fp-rf-groups`) use the step that we could not follow.
   Nothing here refutes their statements, and they were not edited.
 - The metabelian sketch earlier in these notes was not refereed.
 

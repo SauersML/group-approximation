@@ -2,6 +2,8 @@ VERDICT: correct
 REVIEWER: ga-higman-ref-poly-2
 PROVER: ga-higman
 
+Note on the wording, added on 2026-12-16 by another agent; the review itself is left as it was. Where it says that a printed proof or sentence of other authors has a gap or is not true, this is the reading of an AI agent. No human expert has looked at it, and we may misunderstand the text. The claim page says only what we use and prove.
+
 This is the review of `kms-group-with-stop-relations-simulates-all-words` and its proof, in the form with the corrected part 3 and the new part 4. All four parts are right. The corrections below concern wording only.
 
 **How independent this review is.** I found the error in the old part 3 and proposed the corrected statement. The proof in Steps 1 to 4 and part 4 are by the prover, and I had not seen them before. Parts 1 and 2 are unchanged and older.

@@ -38,8 +38,8 @@ residually finite groups*, arXiv:1204.6506v5 (22 Mar 2013); Bull. Math. Sci.
   nontrivial but maps to `1`.  Even with the stop relations `x_(q_0 w) = 1` the map is not
   injective, because `x_(i,w)` depends on the word and not only on the element `w`
   of `S(M)` if a glass `j` with `i_j != 1` is tested for zero, apart from degenerate cases (correction of
-  16 December 2026).  So Lemma 4.14 is not correct as printed in version 5.  The right
-  basis, and the readings in which the lemma is true, are in
+  16 December 2026).  So we could not follow Lemma 4.14 of version 5 in full; no human expert
+  has looked at this.  The basis that we use, and the readings in which the lemma is true, are in
   [[kms-group-with-stop-relations-simulates-all-words]].
 
 Nondeterminism: Section 4 is stated for a Minsky machine with numbered

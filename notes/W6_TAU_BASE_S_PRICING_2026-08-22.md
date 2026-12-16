@@ -396,7 +396,7 @@ proved to yield `Seq.SwapWitness` and hence `τ`.
 
 ## 4.  Transcription traps, carried forward
 
-Unchanged and still binding: Lemma 2.8 is false as printed for `X = ∅` (carry
+Unchanged and still binding: Lemma 2.8 is used for `X ≠ ∅` (carry
 `Nonempty`); `σ³ζσ` in the `W`-construction is deliberate; the
 `a(r) < 0 < b(r)` step needs the widened window at `h(r) = 0`; p. 464's local
 `E` clashes with the sequence space.  Add one from this pass: **`ρ` in

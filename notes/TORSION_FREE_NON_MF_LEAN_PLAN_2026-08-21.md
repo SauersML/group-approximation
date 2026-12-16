@@ -293,8 +293,8 @@ W6 §4 APPARATUS TRAP (2026-08-21 night, caught by closures-1, confirmed
   lemma (oddZero = ω₂(ζZ), closures-2); the shared lemma blocks ρ/τ.
 
 W6 TRANSCRIPTION TRAPS (from the source pin; full detail in the
-  program memory and the Higman memo): Lemma 2.8 is false as printed
-  for X = ∅ (cite with the explicit hypothesis); σ³ζσ in the
+  program memory and the Higman memo): Lemma 2.8 is used
+  for X ≠ ∅ (cite with the explicit hypothesis); σ³ζσ in the
   W-construction is DELIBERATE (ζ punches the single parity hole — do
   not "simplify" to σ⁴); the a(r) < 0 < b(r) step needs the widened
   window at h(r) = 0; p.464's local E clashes with the sequence space.

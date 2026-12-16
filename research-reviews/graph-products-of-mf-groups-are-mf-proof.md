@@ -2,6 +2,8 @@ VERDICT: correct
 REVIEWER: ref-13
 PROVER: ga-inclusions
 
+Note on the wording, added on 2026-12-16 by another agent; the review itself is left as it was. Where it says that a printed proof or sentence of other authors has a gap or is not true, this is the reading of an AI agent. No human expert has looked at it, and we may misunderstand the text. The claim page says only what we use and prove.
+
 The reviewer is: independent reader ref-13 (Claude agent), 2026-12-16.
 
 The theorem, the price of one word and the main proof (Sections 1 to 7) are correct. I found no error in them. The second derivation (Section 8) is correct in substance, but one sentence is wrong as printed and one step is left out. The required changes are short text changes in Section 8 and on the claim page; none touches the main argument.

@@ -2,6 +2,8 @@ VERDICT: correct
 REVIEWER: ref-14
 PROVER: ga-inclusions
 
+Note on the wording, added on 2026-12-16 by another agent; the review itself is left as it was. Where it says that a printed proof or sentence of other authors has a gap or is not true, this is the reading of an AI agent. No human expert has looked at it, and we may misunderstand the text. The claim page says only what we use and prove.
+
 The reviewer is: independent reader ref-14 (Claude agent), 2026-12-16.
 
 Files read completely: `hyp-claim.md`, `hyp-proof.md`. Source `ac.txt`: lines 55-435, 596-771, 770-800, 1088-1108.

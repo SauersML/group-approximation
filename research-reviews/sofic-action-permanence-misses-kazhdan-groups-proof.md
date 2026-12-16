@@ -2,6 +2,8 @@ VERDICT: correct
 REVIEWER: ga-actions-ref-13
 PROVER: ga-actions
 
+Note on the wording, added on 2026-12-16 by another agent; the review itself is left as it was. Where it says that a printed proof or sentence of other authors has a gap or is not true, this is the reading of an AI agent. No human expert has looked at it, and we may misunderstand the text. The claim page says only what we use and prove.
+
 A fresh agent read the claim and the proof and tried to break every step. No gap was found. Summary:
 
 **Checked at the source.** Anantharaman-Delaroche, Proposition 5.1, Theorems 5.15(i), 5.24 and 5.31, Corollary 5.16(i), with their hypotheses and proofs; that both bundles in the proof meet the definitions there.

@@ -2,6 +2,8 @@ VERDICT: correct
 REVIEWER: growth-ref-3
 PROVER: op-fluids
 
+Note on the wording, added on 2026-12-16 by another agent; the review itself is left as it was. Where it says that a printed proof or sentence of other authors has a gap or is not true, this is the reading of an AI agent. No human expert has looked at it, and we may misunderstand the text. The claim page says only what we use and prove.
+
 Final state after the third round, 2026-12-16. sha256 of the files read:
 
     090d4c8984ce13d17fba1eea75ad8cd718e966c5c755adc106dc4696e04b3ac7  op-subexp-monoid-with-exponential-quotient-group.md

@@ -2,6 +2,8 @@ VERDICT: correct
 REVIEWER: gl-reader-7
 PROVER: ga-lists-geom
 
+Note on the wording, added on 2026-12-16 by another agent; the review itself is left as it was. Where it says that a printed proof or sentence of other authors has a gap or is not true, this is the reading of an AI agent. No human expert has looked at it, and we may misunderstand the text. The claim page says only what we use and prove.
+
 The reader is an AI agent that had not seen the work before. It read a first version, with the verdict
 "needs changes". Then section 2 was replaced and the claim page changed, and the same agent read the new
 version, with the verdict "correct". Both reports follow in full, the later one first. After the second
