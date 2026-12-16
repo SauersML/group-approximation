@@ -91,6 +91,20 @@ theorem kron_mul (a b c d : Matrix Y Y ℂ) : kron a b * kron c d = kron (a * c)
 theorem kron_one : kron (1 : Matrix Y Y ℂ) 1 = 1 := by
   rw [kron, Matrix.transpose_one, Matrix.one_kronecker_one]
 
+theorem kron_smul_left (r : ℂ) :
+    kron (r • (1 : Matrix Y Y ℂ)) 1 = r • kron (1 : Matrix Y Y ℂ) 1 := by
+  ext ⟨i, i'⟩ ⟨j, j'⟩
+  show (r • (1 : Matrix Y Y ℂ)) i j * (1 : Matrix Y Y ℂ) j' i' =
+    r * ((1 : Matrix Y Y ℂ) i j * (1 : Matrix Y Y ℂ) j' i')
+  rw [Matrix.smul_apply, smul_eq_mul, mul_assoc]
+
+theorem kron_smul_right (r : ℂ) :
+    kron 1 (r • (1 : Matrix Y Y ℂ)) = r • kron (1 : Matrix Y Y ℂ) 1 := by
+  ext ⟨i, i'⟩ ⟨j, j'⟩
+  show (1 : Matrix Y Y ℂ) i j * (r • (1 : Matrix Y Y ℂ)) j' i' =
+    r * ((1 : Matrix Y Y ℂ) i j * (1 : Matrix Y Y ℂ) j' i')
+  rw [Matrix.smul_apply, smul_eq_mul, mul_left_comm]
+
 theorem kron_star (a b : Matrix Y Y ℂ) : star (kron a b) = kron (star a) (star b) := by
   rw [kron, kron, Matrix.star_eq_conjTranspose, Matrix.conjTranspose_kronecker]
   rfl
@@ -118,8 +132,7 @@ theorem norm_kron_left (a : Matrix Y Y ℂ) : ‖kron a 1‖ ≤ ‖a‖ := by
       commutes' := fun r => by
         show kron (algebraMap ℂ (Matrix Y Y ℂ) r) 1 = algebraMap ℂ _ r
         rw [Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one, ← kron_one]
-        ext i j
-        simp [kron, mul_assoc]
+        exact kron_smul_left r
       map_star' := fun a => by
         show kron (star a) 1 = star (kron a 1)
         rw [kron_star, star_one] }
@@ -148,9 +161,7 @@ theorem norm_kron_right (b : Matrix Y Y ℂ) : ‖kron 1 b‖ ≤ ‖b‖ := by
         show op (kron 1 (algebraMap ℂ (Matrix Y Y ℂ) r)) = algebraMap ℂ _ r
         rw [Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one, ← op_one, ← op_smul,
           ← kron_one]
-        congr 1
-        ext i j
-        simp [kron, mul_left_comm]
+        exact congrArg op (kron_smul_right r)
       map_star' := fun b => by
         show op (kron 1 (star b)) = star (op (kron 1 b))
         rw [← op_star, kron_star, star_one] }
@@ -176,8 +187,9 @@ theorem norm_kron_sub_le (a b : Matrix Y Y ℂ) :
 
 theorem norm_one_matrix_le : ‖(1 : Matrix Y Y ℂ)‖ ≤ 1 := by
   have h : ‖(1 : Matrix Y Y ℂ)‖ = ‖(1 : Matrix Y Y ℂ)‖ * ‖(1 : Matrix Y Y ℂ)‖ := by
-    conv_lhs => rw [← one_mul (1 : Matrix Y Y ℂ), ← star_one, CStarRing.norm_star_mul_self]
-    rw [star_one]
+    have h0 := CStarRing.norm_star_mul_self (x := (1 : Matrix Y Y ℂ))
+    rw [star_one, one_mul] at h0
+    exact h0
   nlinarith [norm_nonneg (1 : Matrix Y Y ℂ)]
 
 end Kron
@@ -326,9 +338,10 @@ noncomputable def conjHom : G →* Quo (HS M) where
       refine Subtype.ext (funext fun n => ?_)
       rw [conjSeq_apply, map_one, M.map_one, star_one, kron_one, map_one]
       try rfl
-    rw [h, map_one]
+    rw [h]
+    exact cls_one
   map_mul' g h := by
-    rw [← map_mul, cls_eq_iff]
+    rw [← cls_mul, cls_eq_iff]
     have h1 : Tendsto (fun n => ‖M.map n (U (g * h)) - M.map n (U g) * M.map n (U h)‖ * 6)
         atTop (𝓝 0) := by
       simpa only [zero_mul] using (model_mul M U g h).mul_const 6
@@ -445,7 +458,7 @@ theorem trace_eq_one {p m : ℕ} (hp : p.Prime) (hm : ((m : ℝ) - 1) ^ 2 < p) (
           M.map n (U (g * x * g⁻¹))) -
         (M.map n (U (x⁻¹ * (g * x * g⁻¹))) - M.map n (U x⁻¹) * M.map n (U (g * x * g⁻¹))) +
         (M.map n (U (x⁻¹ * x)) - M.map n (U x⁻¹) * M.map n (U x)) := by
-      rw [model_star M U hU x]
+      rw [model_star M U hU n x]
       noncomm_ring
     rw [e2]
     refine (norm_add_le _ _).trans (add_le_add ((norm_sub_le _ _).trans

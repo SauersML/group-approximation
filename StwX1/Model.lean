@@ -408,12 +408,20 @@ theorem bracket_step₃ (g : ℤ → Digits → Digits) :
 /-- The four generating shears. -/
 def steps (u : ℤ → Digits) : Fin 4 → Equiv.Perm Point := ![step₁, step₂, step₃, step₄ u]
 
-theorem steps_pow (u : ℤ → Digits) (i : Fin 4) : steps u i ^ 11 = 1 := by
-  fin_cases i
-  · exact shear₁_pow _
-  · exact shear₂_pow _
-  · exact shear₃_pow _
-  · exact shear₃_pow _
+theorem steps_zero (u : ℤ → Digits) : steps u 0 = step₁ := rfl
+
+theorem steps_one (u : ℤ → Digits) : steps u 1 = step₂ := rfl
+
+theorem steps_two (u : ℤ → Digits) : steps u 2 = step₃ := rfl
+
+theorem steps_three (u : ℤ → Digits) : steps u 3 = step₄ u := rfl
+
+theorem steps_pow (u : ℤ → Digits) (i : Fin 4) : steps u i ^ 11 = 1 :=
+  match i with
+  | 0 => by rw [steps_zero, step₁, shear₁_pow]
+  | 1 => by rw [steps_one, step₂, shear₂_pow]
+  | 2 => by rw [steps_two, step₃, shear₃_pow]
+  | 3 => by rw [steps_three, step₄, shear₃_pow]
 
 theorem steps_central (u : ℤ → Digits) (i j : Fin 4) : CentralPair (steps u i) (steps u j) := by
   have c01 : CentralPair step₁ step₂ := by
@@ -465,12 +473,12 @@ theorem family_central (i j : Fin 4) : CentralPair (family i) (family j) := by
   · show ⁅family i, family j⁆ * family j = family j * ⁅family i, family j⁆
     exact funext fun k => (steps_central (fun l => unit (l + k)) i j).2
 
-theorem family_const (i : Fin 4) (hi : i ≠ 3) (k k' : ℤ) : family i k = family i k' := by
-  fin_cases i
-  · rfl
-  · rfl
-  · rfl
-  · exact absurd rfl hi
+theorem family_const (i : Fin 4) (hi : i ≠ 3) (k k' : ℤ) : family i k = family i k' :=
+  match i, hi with
+  | 0, _ => (steps_zero _).trans (steps_zero _).symm
+  | 1, _ => (steps_one _).trans (steps_one _).symm
+  | 2, _ => (steps_two _).trans (steps_two _).symm
+  | 3, hi => absurd rfl hi
 
 theorem family_word : (fun k => family 3 (k - 1)) = ⁅family 2, ⁅family 0, ⁅family 1, family 3⁆⁆⁆ := by
   funext k

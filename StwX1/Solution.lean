@@ -60,7 +60,7 @@ theorem elT_conj_mem (i : Fin 4) :
 state that is amenable and not quasidiagonal. -/
 theorem exists_separable_amenable_not_quasidiagonal :
     ∃ (A : Type) (_ : CStarAlgebra A), TopologicalSpace.SeparableSpace A ∧
-      ∃ τ : TracialState A, IsAmenableTrace τ ∧ ¬ IsQuasidiagonalTrace τ := by := by
+      ∃ τ : TracialState A, IsAmenableTrace τ ∧ ¬ IsQuasidiagonalTrace τ := by
   obtain ⟨A, hA, τ, U, hsep, hτ, hU, h0⟩ := exists_algebra modelGroup modelWindow
     modelWindow_nonempty (fun _ hσ => almostInvariant_of_mem hσ)
   refine ⟨A, hA, hsep, τ, hτ, ?_⟩

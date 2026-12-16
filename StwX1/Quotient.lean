@@ -114,6 +114,10 @@ theorem cls_surjective : Function.Surjective (cls E) :=
 
 variable {E}
 
+theorem cls_one : cls E (1 : bdd E) = 1 := map_one _
+
+theorem cls_mul (a b : bdd E) : cls E (a * b) = cls E a * cls E b := map_mul _ _ _
+
 theorem cls_eq_zero_iff (a : bdd E) :
     cls E a = 0 ↔ Tendsto (fun n => ‖a.1 n‖) atTop (𝓝 0) :=
   Ideal.Quotient.eq_zero_iff_mem
