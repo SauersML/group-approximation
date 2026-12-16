@@ -30,6 +30,7 @@ Four rows of this table were first written as "ours" and then corrected by steps
 | Kambites, arXiv:1401.7248v1, p. 11, Questions 5.2 and 5.3 | "Let M be a monoid in which the J-class of the identity is a sofic group. Is M necessarily sofic?" (5.3) | No, no | `sofic-units-do-not-make-a-monoid-sofic` | Kun-Thom, arXiv:2608.06222 |
 | Kambites, p. 11, Question 5.4 | "Let M and N be monoids, and assume that the J-class of the identity in each is a group. Suppose there is a bijection ρ : M → N which restricts to an isomorphism between the groups of units, and such that ρ(st) = ρ(s)ρ(t) whenever t is a unit in M. If M is sofic, must N also be sofic?" | No. The same example answers 5.2 and 5.3 again | `soficity-of-monoids-depends-on-nonunit-products` | nothing recent: Kun, arXiv:1606.04471 |
 | Ceccherini-Silberstein, Coornaert, arXiv:1304.4919v5, p. 22 | Do left and right soficity of monoids coincide? (short form) | No | same claim | the same |
+| Dudko, Medynets, arXiv:2602.16885v1, p. 6 | "We conjecture that the main results of this paper should hold for full groups of minimal almost finite systems" (the list of all extreme characters, and continuity of representations in finite von Neumann algebras) | True | `characters-of-full-groups-of-almost-finite-systems` | nothing from 2026; that the listed characters are extreme is already in the source |
 
 ## 2. Answered by another claim of this repository
 
@@ -73,6 +74,7 @@ Four rows of this table were first written as "ours" and then corrected by steps
 | Fournier-Facio, Willett, arXiv:2603.18456v2, p. 6, Question 1.6 | "Does F2 × F2 have the (L)LP?" No | Ioana; Roydor. See `f2xf2-full-cstar-algebra-fails-llp` |
 | Dogon, Levit, Vigdorovich, arXiv:2407.11608v2, p. 40, Question 12.10 | "is there an explicit (e.g. computable) upper bound on the stability radius growth of the lamplighter group?" Yes | arXiv:2607.20135, whose abstract says so |
 | Dadarlat, arXiv:2007.12655v2, pp. 1, 4, 5 | Is there a group that is not MF? a hyperbolic group that is not residually finite? are one-relator groups hyperlinear? | this repository and arXiv:2608.28772; Sandhu and Thom; Son |
+| Carrión, Dadarlat, Eckhardt, arXiv:1210.4050, p. 14, Question 3.7 | "Are there any non-trivial groups Λ such that C*(Λ) has a unique maximal ideal?" Yes | Known locally finite groups, for example Hall's universal group (theorem of 1976; arXiv:1604.08774, p. 23). Finitely generated and finitely presented examples: `fp-group-with-almost-invariant-vectors-everywhere` |
 | Bowen, Burton, arXiv:2106.09118v3, p. 26, Problem 1 | "Are all unimodular lcsc groups sofic?" | No, by any discrete nonsofic group. The Neretin group, named there: open |
 
 ## 4. Looked at, not answered here
