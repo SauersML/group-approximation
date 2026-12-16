@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#222" role="img" aria-label="Left: a loop of four labelled arrows. Right: lamp groups ordered by divisibility between the sofic groups and the greatest degree">
+<rect x="0" y="0" width="900" height="400" fill="#ffffff"/>
+
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#222"/></marker></defs>
+<line x1="126.0" y1="110.0" x2="272.0" y2="110.0" stroke="#222" stroke-width="1.8" marker-end="url(#ar)"/>
+<line x1="290.0" y1="126.0" x2="290.0" y2="242.0" stroke="#222" stroke-width="1.8" marker-end="url(#ar)"/>
+<line x1="274.0" y1="260.0" x2="128.0" y2="260.0" stroke="#222" stroke-width="1.8" marker-end="url(#ar)"/>
+<line x1="110.0" y1="244.0" x2="110.0" y2="128.0" stroke="#222" stroke-width="1.8" marker-end="url(#ar)"/>
+<circle cx="110" cy="110" r="12" fill="#9ec0de" stroke="#222" stroke-width="1.6"/>
+<circle cx="290" cy="110" r="12" fill="#9ec0de" stroke="#222" stroke-width="1.6"/>
+<circle cx="290" cy="260" r="12" fill="#9ec0de" stroke="#222" stroke-width="1.6"/>
+<circle cx="110" cy="260" r="12" fill="#9ec0de" stroke="#222" stroke-width="1.6"/>
+<text x="200" y="96" text-anchor="middle" >h₁</text>
+<text x="314" y="190" text-anchor="middle" >h₂</text>
+<text x="200" y="286" text-anchor="middle" >h₃</text>
+<text x="86" y="190" text-anchor="middle" >h₄</text>
+<text x="200" y="190" text-anchor="middle" >back to the start?</text>
+<text x="200" y="340" text-anchor="middle" >The loop counts as closed only if the</text>
+<text x="200" y="362" text-anchor="middle" >product of its four labels is 1 in H.</text>
+<line x1="660" y1="330" x2="590" y2="265" stroke="#222" stroke-width="1.6"/>
+<line x1="660" y1="330" x2="730" y2="265" stroke="#222" stroke-width="1.6"/>
+<line x1="590" y1="265" x2="520" y2="195" stroke="#222" stroke-width="1.6"/>
+<line x1="590" y1="265" x2="660" y2="195" stroke="#222" stroke-width="1.6"/>
+<line x1="730" y1="265" x2="660" y2="195" stroke="#222" stroke-width="1.6"/>
+<line x1="520" y1="195" x2="590" y2="125" stroke="#222" stroke-width="1.6"/>
+<line x1="660" y1="195" x2="590" y2="125" stroke="#222" stroke-width="1.6"/>
+<line x1="752" y1="322" x2="838" y2="213" stroke="#222" stroke-width="1.6"/>
+<line x1="590" y1="125" x2="660" y2="45" stroke="#222" stroke-width="1.6" stroke-dasharray="5 5"/>
+<line x1="850" y1="195" x2="660" y2="45" stroke="#222" stroke-width="1.6" stroke-dasharray="5 5"/>
+<rect x="565.0" y="314" width="190" height="32" rx="8" fill="#b0d3aa" stroke="#222" stroke-width="1.6"/>
+<text x="660" y="335" text-anchor="middle" >all sofic groups</text>
+<circle cx="590" cy="265" r="21" fill="#f2a82d" stroke="#222" stroke-width="1.6"/>
+<text x="590" y="270" text-anchor="middle" font-size="14">ℤ/2</text>
+<circle cx="730" cy="265" r="21" fill="#f2a82d" stroke="#222" stroke-width="1.6"/>
+<text x="730" y="270" text-anchor="middle" font-size="14">ℤ/3</text>
+<circle cx="520" cy="195" r="21" fill="#f2a82d" stroke="#222" stroke-width="1.6"/>
+<text x="520" y="200" text-anchor="middle" font-size="14">ℤ/4</text>
+<circle cx="660" cy="195" r="21" fill="#f2a82d" stroke="#222" stroke-width="1.6"/>
+<text x="660" y="200" text-anchor="middle" font-size="14">ℤ/6</text>
+<circle cx="590" cy="125" r="21" fill="#f2a82d" stroke="#222" stroke-width="1.6"/>
+<text x="590" y="130" text-anchor="middle" font-size="14">ℤ/12</text>
+<rect x="575.0" y="29" width="170" height="32" rx="8" fill="#f2b5a0" stroke="#222" stroke-width="1.6"/>
+<text x="660" y="50" text-anchor="middle" >greatest degree</text>
+<circle cx="850" cy="195" r="21" fill="#9ec0de" stroke="#222" stroke-width="1.6"/>
+<text x="850" y="200" text-anchor="middle" font-size="14">D</text>
+<text x="660" y="384" text-anchor="middle" >A line means “below”. There may be more in between.</text>
+</svg>

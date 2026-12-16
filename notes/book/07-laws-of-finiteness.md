@@ -1,0 +1,127 @@
+# Chapter 7. Laws of finiteness
+
+*The question of this chapter: which laws do all finite systems obey, although some infinite ones break them?*
+
+The marks **[published]**, **[preprint]**, **[written here]**, **[Lean]** and **[guess]** are explained in the [preface](README.md). More for experts is on the programme pages [Laws of finiteness](../new-branches/laws-of-finiteness.md) and [How many yes/no questions does infinity need?](../new-branches/small-quantum-games.md)
+
+## 7.1 The hotel
+
+Every guest of a hotel moves to another room, and no two guests take the same one. If the hotel is finite, no room is left over. If it is infinite, there can be one: the guest in room $n$ moves to room $n + 1$, and room 0 is free.
+
+So "no room is left over" is a law of finite systems, like a law of physics. A group whose moves break such a law has no finite imitation, just as a machine that breaks the law of energy cannot be built. In this chapter we collect these laws and ask what they have in common.
+
+**Definition 7.1.** Fix a kind of imitation: exact, which means that for every finite part $F$ of the group there is a one-to-one map from $F$ to a finite group that respects all products inside $F$; by permutations (sofic); by matrices with small average error (hyperlinear); by matrices with small error on every vector (MF). A *law of finiteness* of this kind is a finite implication between equations,
+
+$$ \text{if } r_1 = \dots = r_k = 1, \text{ then } w = 1, $$
+
+that holds for all elements of all groups that can be imitated in this way. A group *breaks* the law if it contains elements with $r_1 = \dots = r_k = 1$ and $w \ne 1$.
+
+**Example.** *If $ba^2b^{-1} = a^3$, then $bab^{-1}$ commutes with $a$.* This is a law for exact imitation. It is enough to check it in finite groups, because it involves only finitely many products. In a finite group $a^2$ and $a^3$ have the same order. It follows that the order of $a$ has no common factor with 2 or 3. So $a$ is a power of $a^2$, and $bab^{-1}$ is a power of $ba^2b^{-1} = a^3$. The group with the generators $a, b$ and this one relation breaks the law **[published]**. But it is sofic **[published]**. So this is not a law for permutations with small errors.
+
+**Theorem 7.2 (there is always a finite reason).** *A countable group can be imitated if and only if it breaks no law of the kind in question.* (A standard fact in the spirit of Malcev **[published]**; see the [page](../../research/nonimitable-groups-break-a-finite-law.md).)
+
+*Proof.* One direction is the definition. For the other, let $G$ break no law. List its relations $r_1, r_2, \dots$, and let $w \ne 1$ in $G$. For each $m$, "if $r_1 = \dots = r_m = 1$ then $w = 1$" is not a law, because $G$ would break it. So there is a group $L_m$ that can be imitated, and in it elements with $r_1 = \dots = r_m = 1$ and $w \ne 1$. As in the proof of Theorem 5.1 we find a limit $L$ of these groups. Limits of groups that can be imitated can be imitated, for each of the four kinds; for MF this needs a short argument, which is on the page. It is a quotient of $G$ in which $w \ne 1$. Do this for every $w$. Then $G$ is a subgroup of a product of groups that can be imitated, and countable subgroups of such products can be imitated. $\square$
+
+So "$G$ cannot be imitated" is never an infinite accident. There are finitely many equations $r_i = 1$ and a word $w$ such that $G$ has a solution with $w \ne 1$, while in finite systems of this kind every solution has $w = 1$. If the kind allows small errors, then every near-solution has $w$ near 1, with a bound that does not depend on the size.
+
+## 7.2 Four instruments
+
+A definition is not yet a method. How does one find a law? This book explains four instruments. They belong to different kinds of error.
+
+| Instrument | Works for | Where in this book |
+|---|---|---|
+| *Compare sizes.* A finite set, or a space of finite dimension, has no copy of itself as a proper part | no errors | 7.1, and the warm-ups of Chapter 2 |
+| *Count calm vectors.* How many directions hardly move? | small error on every vector | 7.3 |
+| *Play a fair game.* Somebody never loses | small error on average | Chapter 2 |
+| *Use rigidity.* Property (T) saves the comparison of sizes | permutations; small error on average | 6.3 |
+
+The last one gives the law of Chapter 6: *if $E(x, y, z) = 1$ and $E(x, y', z') = 1$, then $y = y'$*, although $y$ is not a word in $x$. It holds for permutations and for matrices with small average error.
+
+The second instrument needs an explanation.
+
+## 7.3 Calming machines
+
+Let $S$ be a finite set of moves in a group $G$, and let $A$ be the group that they generate. Suppose that $G$ acts on a Hilbert space by linear maps that keep lengths. For a vector $v$ let $E(v)$ be the square root of $\sum_{s \in S} |sv - v|^2$. If $E(v)$ is small compared with $|v|$, call $v$ *calm*.
+
+**Definition 7.3.** The set $S$ and an element $g$ of $G$ form a *calming machine* if there is a fixed combination $\Lambda$ of elements of $G$, with real coefficients of sum 1, and numbers $K$ and $\theta < 1$, such that in every action as above and for every vector $v$
+
+$$ |\Lambda v - v| \le K\,E(v), \qquad E(g^{-1}\Lambda v) \le \theta\, E(v). $$
+
+In words: correct $v$ a little, apply $g^{-1}$, and the result is calmer than $v$ by a fixed factor.
+
+**Theorem 7.4 (machines run backwards in finite dimension)** **[written here]** ([page](../../research/calming-machines-reverse-in-finite-dimension.md)). *Let $S$ and $g$ form a calming machine in $G$. In every action as above on a space of finite dimension, $g$ maps the vectors that are fixed by $A$ onto the vectors fixed by $A$. For matrices with small error on every vector the same holds for nearly fixed vectors. In infinite dimension it can fail.*
+
+*Proof without errors.* Let $W$ be the space of vectors fixed by $A$. For $v$ in $W$ we have $E(v) = 0$. So $\Lambda v = v$, and $E(g^{-1}v) = 0$. So $g^{-1}$ maps $W$ into $W$. Since $W$ has finite dimension and $g^{-1}$ loses no vector, it maps $W$ onto $W$. $\square$
+
+*Idea with errors.* Now there may be no fixed vector at all. Count calm vectors instead. Let $d(\alpha)$ be the largest dimension of a space in which $E(v) \le \alpha|v|$ for all $v$ in it. If $\alpha$ is below a fixed number $\alpha_0$, then $|\Lambda v - v| \le K\alpha|v| < |v|$. So no vector is lost, and the machine turns such a space into one of the same dimension that is calmer by a fixed factor below 1. So $d(\alpha)$ does not go down if we make $\alpha$ smaller step by step, until we reach the size of the errors. Now $d(\alpha)$ is the number of eigenvalues of $\sum (s-1)^*(s-1)$ up to $\alpha^2$. If $d$ does not change, there are no eigenvalues in between. So there is a gap: a calm vector is close to a vector that is as calm as the errors allow. On these $g^{-1}$ acts nearly as in the exact case.
+
+*From a machine to a law.* Let $x$ commute with $S$, and put $y = gxg^{-1}$. Let $G$ act on matrices $m$ by $m \mapsto hmh^{-1}$. Then $x$ is a fixed vector of $A$. In finite dimension $y$ is fixed too, so $y$ commutes with $A$. In infinite dimension it need not. For example:
+
+**Consequence.** *Let $S$ and $g$ form a calming machine, let $x$ commute with $S$, and let $y = gxg^{-1}$ have odd order. If $hyh^{-1} = y^{-1}$ for some $h$ in $A$, then every homomorphism from $G$ to an MF group sends $y$ to 1* **[written here]** (same page). A second consequence on that page: *if $z = yhy^{-1}h^{-1}$ or $z = y\,(hyh^{-1})\,y^{-1}(hyh^{-1})^{-1}$ commutes with everything and has finite order, then $z$ goes to 1.*
+
+For every machine $gAg^{-1}$ lies in $A$. Call the machine *reversible* if $gAg^{-1} = A$. Then $gxg^{-1}$ commutes with $A$ whenever $x$ does, and we learn nothing.
+
+**Where machines come from.** One source is a group $A$ that is rigid in the sense of Chapter 6, with $gAg^{-1}$ in $A$. The other is *cheap copying*. Let the moves in $S$ have order 2. If $N$ commuting copies of each of them can be made together for fewer than about $\sqrt N$ letters, then $S$, together with a move that zooms into a room, forms a calming machine **[written here]** ([page](../../research/cheap-copies-give-a-calming-machine.md)). The reason was given in Chapter 3: a calm vector is disturbed little by a short word, and the average copy gets only a small part of this. Brin's group $2V$ and the lamp group of Chapter 2 have such machines. For a machine of this sort all hypotheses are finitely many equations and one inequality between numbers. So each such machine gives a law in the sense of 7.1, and in a group with solvable word problem a program can check it.
+
+**Where the instrument is silent.** In amenable groups, in free groups and in Thompson's group $V$ every calming machine is reversible **[written here]** ([page](../../research/a-t-menable-groups-have-no-one-way-machine.md)). So this method can never show that $V$ is not MF. Whether $V$ is MF is open.
+
+**Two different worlds.** There is a sofic group in which the second consequence above fails for homomorphisms to sofic groups: it has a calming machine and an element $z \ne 1$ as described **[written here]** (same page as Theorem 7.4). So it is not MF. Being sofic, it obeys all laws for permutations and all laws for small average errors. So the kinds of imitation have really different laws, and the count of calm vectors has no version for average errors that holds for all groups.
+
+## 7.4 How early does infinity show itself?
+
+Take a group that is not hyperlinear (Chapter 2). By Theorem 7.2 there are words such that $r_1 = \dots = r_k = 1$ and $\tau(w) = 0$ has a solution in some infinite system with a trace $\tau$, and not even nearly one in matrices. How small can such a system be? Here is a version of the question that a physicist would ask.
+
+Two players sit in separate rooms. A referee asks each of them a yes/no question, and pays them according to the answers. They cannot talk, but they may share a quantum system. *Is there a game in which an infinite system beats all finite ones by a clear margin?* Ji, Natarajan, Vidick, Wright and Yuen showed in 2020 that there is, if longer answers are allowed ([MIP* = RE](https://arxiv.org/abs/2001.04383)) **[published]**. With a theorem of Russell this gives yes/no games too. The game is enormous.
+
+We ask that the two players give equal answers to equal questions. Then one list of operators describes both. In mathematical form a *yes/no game* with $n$ questions is a list of real numbers $b_i$ and $r_{ij}$. A strategy is a list of symmetries $X_1, \dots, X_n$, that is, $X_i = X_i^*$ and $X_i^2 = 1$, in an algebra with a trace $\tau$. Here $\tau(1) = 1$, $\tau(ab) = \tau(ba)$ and $\tau(a^*a) \ge 0$, as for the trace of a matrix divided by its size. The strategy earns
+
+$$ \sum_i b_i\,\tau(X_i) + \sum_{i<j} r_{ij}\,\tau(X_iX_j). $$
+
+Let $v_{\mathrm{fin}}$ be the best value that matrices of finite size can approach, and $v_{\mathrm{inf}}$ the best value for all algebras with a trace.
+
+**Theorem 7.5** **[written here]**, from theorems of Russell and Wang ([page](../../research/infinity-needs-4-to-214-yes-no-questions.md)). *Let $N$ be the smallest number of questions of a yes/no game with $v_{\mathrm{fin}} < v_{\mathrm{inf}}$. Then $4 \le N \le 214$.*
+
+The lower bound is a theorem of [Russell](https://arxiv.org/abs/1910.01696). The upper bound is a way to read a theorem of [J. Wang](https://arxiv.org/abs/2611.02604) **[preprint]**. Somewhere between 4 and 214 infinity begins to matter, and nobody knows where.
+
+It also matters which questions are asked together. Draw a dot for each question, and a line between two dots if $r_{ij} \ne 0$ is allowed. Call the drawing *tame* if no game on it has $v_{\mathrm{fin}} < v_{\mathrm{inf}}$.
+
+**Theorem 7.6** **[written here]** ([page](../../research/yes-no-games-tame-graphs-are-minor-closed.md)). *If one removes a line or a dot from a tame drawing, or shrinks a line to a point, the result is tame. If two dots meet all lines, the drawing is tame. Every drawing is tame that contains, in the sense of shrinking and removing, neither the full graph on four dots nor the ring of five.*
+
+![Six drawings of games](pictures/tame.svg)
+
+Not all drawings are tame, by the theorem of Wang **[preprint]**. So by a famous theorem of Robertson and Seymour **[published]** there is a *finite list* of forbidden drawings that decides everything. We do not know a single drawing that is certainly on it.
+
+*Why shrinking is allowed.* Give two questions $i$ and $j$ a very large reward for equal answers. In a good strategy $X_i$ and $X_j$ are then nearly the same, and the two dots act as one. How near depends only on the reward, not on the size of the matrices. If both dots were joined to a third one, give one of the two lines the number 0.
+
+## 7.5 Can the laws be listed?
+
+> **The main question of this chapter.** *Is there a program that prints all laws of finiteness, for example all for permutations with small errors?*
+
+For exact imitation there is none (from a theorem of Slobodskoi, 1981) **[published]**. For algebras with a trace in the place of groups there is none either ([Goldbring and Hart](https://arxiv.org/abs/2006.05629)) **[published]**, by MIP* = RE. For sofic, hyperlinear and MF groups the question is open.
+
+We expect the answer no **[guess]**, because it is no in the two cases that are known. It would mean: for every list of laws that a program can print there is a group that obeys all of them and still has no finite imitation. So there would be no last instrument. Each method whose laws a program can print would leave something undetected.
+
+## Exercises
+
+**7.1.** Show that a finite group obeys the example of 7.1: fill in the step from "$a^2$ and $a^3$ have the same order" to "the order of $a$ has no common factor with 2 or 3".
+
+**7.2.** Let $A$ and $B$ be square matrices with $AB = 1$. Prove $BA = 1$ in the spirit of the hotel. Then find operators on the space of square-summable sequences with $AB = 1$ and $BA \ne 1$.
+
+**7.3.** Prove the first consequence in Section 7.3 for groups of unitary matrices of finite size, without errors.
+
+**7.4.** Show that for a game without lines, $v_{\mathrm{fin}} = v_{\mathrm{inf}}$, and that numbers $\pm 1$ are enough. Show the same for a tree if all $b_i = 0$.
+
+**7.5.** Take three questions, all $b_i = 0$ and all $r_{ij} = -1$. Show that numbers $\pm 1$ earn at most 1, that $2 \times 2$ matrices can earn $3/2$, and that nothing earns more.
+
+**7.6.** Show that some program lists all pairs $(r_1, \dots, r_k; w)$ that are *not* laws for finite groups. Why does this not contradict Section 7.5?
+
+*Hints.* 7.1: the order of $a^k$ is the order of $a$ divided by its greatest common factor with $k$. 7.3: $h$ commutes with $y$, so $y = y^{-1}$. 7.5: three reflections of the plane whose axes are 60 degrees apart; and $\tau\big((X_1 + X_2 + X_3)^2\big) \ge 0$. 7.6: try all finite groups. A set can be listed without its complement being listable.
+
+## What we do not know
+
+- **The main question** of 7.5.
+- **Four questions.** Is $v_{\mathrm{fin}} = v_{\mathrm{inf}}$ for all games with four yes/no questions? By Theorem 7.6 a counterexample would need all six lines ([page](../../research/four-yes-no-questions-do-not-need-infinity.md)).
+- **One forbidden drawing.** Find any drawing that is certainly on the finite list.
+- **A visible gap.** Is there a game with at most 1000 questions in which infinity wins by at least 1/1000, if the numbers $|b_i|$ and $|r_{ij}|$ add up to 1? For the small games known today only an extremely small gap is proved.
+- **The average.** Under which conditions does a calming machine run backwards for matrices with small average error? Cheap copies, a mirror and many rooms are enough (Chapter 3): then the image of $A$ is commutative and finite, so nothing can be one-way.
+- **Two reasons of one kind.** Is there a group that is not hyperlinear and has only reversible machines?

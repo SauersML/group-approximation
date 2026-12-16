@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 290" width="900" height="290" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#222" role="img" aria-label="Six drawings of games. Four are tame. For the full graph on four points and for the five-cycle it is not known">
+<rect x="0" y="0" width="900" height="290" fill="#ffffff"/>
+
+<line x1="90.0" y1="62.0" x2="131.6" y2="134.0" stroke="#222" stroke-width="1.8"/>
+<line x1="131.6" y1="134.0" x2="48.4" y2="134.0" stroke="#222" stroke-width="1.8"/>
+<line x1="48.4" y1="134.0" x2="90.0" y2="62.0" stroke="#222" stroke-width="1.8"/>
+<circle cx="90.0" cy="62.0" r="8" fill="#b0d3aa" stroke="#222" stroke-width="1.6"/>
+<circle cx="131.6" cy="134.0" r="8" fill="#b0d3aa" stroke="#222" stroke-width="1.6"/>
+<circle cx="48.4" cy="134.0" r="8" fill="#b0d3aa" stroke="#222" stroke-width="1.6"/>
+<text x="90" y="195" text-anchor="middle" >triangle</text>
+<text x="90" y="217" text-anchor="middle" font-size="14">tame</text>
+<line x1="201.1" y1="76.1" x2="268.9" y2="76.1" stroke="#222" stroke-width="1.8"/>
+<line x1="268.9" y1="76.1" x2="268.9" y2="143.9" stroke="#222" stroke-width="1.8"/>
+<line x1="268.9" y1="143.9" x2="201.1" y2="143.9" stroke="#222" stroke-width="1.8"/>
+<line x1="201.1" y1="143.9" x2="201.1" y2="76.1" stroke="#222" stroke-width="1.8"/>
+<circle cx="201.1" cy="76.1" r="8" fill="#b0d3aa" stroke="#222" stroke-width="1.6"/>
+<circle cx="268.9" cy="76.1" r="8" fill="#b0d3aa" stroke="#222" stroke-width="1.6"/>
+<circle cx="268.9" cy="143.9" r="8" fill="#b0d3aa" stroke="#222" stroke-width="1.6"/>
+<circle cx="201.1" cy="143.9" r="8" fill="#b0d3aa" stroke="#222" stroke-width="1.6"/>
+<text x="235" y="195" text-anchor="middle" >square</text>
+<text x="235" y="217" text-anchor="middle" font-size="14">tame</text>
+<line x1="360.0" y1="85.0" x2="330.0" y2="60.0" stroke="#222" stroke-width="1.8"/>
+<line x1="360.0" y1="85.0" x2="330.0" y2="125.0" stroke="#222" stroke-width="1.8"/>
+<line x1="360.0" y1="85.0" x2="395.0" y2="120.0" stroke="#222" stroke-width="1.8"/>
+<line x1="395.0" y1="120.0" x2="430.0" y2="85.0" stroke="#222" stroke-width="1.8"/>
+<line x1="395.0" y1="120.0" x2="425.0" y2="155.0" stroke="#222" stroke-width="1.8"/>
+<circle cx="360.0" cy="85.0" r="8" fill="#b0d3aa" stroke="#222" stroke-width="1.6"/>
+<circle cx="330.0" cy="60.0" r="8" fill="#b0d3aa" stroke="#222" stroke-width="1.6"/>
+<circle cx="330.0" cy="125.0" r="8" fill="#b0d3aa" stroke="#222" stroke-width="1.6"/>
+<circle cx="395.0" cy="120.0" r="8" fill="#b0d3aa" stroke="#222" stroke-width="1.6"/>
+<circle cx="430.0" cy="85.0" r="8" fill="#b0d3aa" stroke="#222" stroke-width="1.6"/>
+<circle cx="425.0" cy="155.0" r="8" fill="#b0d3aa" stroke="#222" stroke-width="1.6"/>
+<text x="380" y="195" text-anchor="middle" >any tree</text>
+<text x="380" y="217" text-anchor="middle" font-size="14">tame</text>
+<line x1="485.0" y1="110.0" x2="565.0" y2="110.0" stroke="#222" stroke-width="1.8"/>
+<line x1="485.0" y1="110.0" x2="525.0" y2="62.0" stroke="#222" stroke-width="1.8"/>
+<line x1="485.0" y1="110.0" x2="525.0" y2="138.0" stroke="#222" stroke-width="1.8"/>
+<line x1="485.0" y1="110.0" x2="525.0" y2="168.0" stroke="#222" stroke-width="1.8"/>
+<line x1="565.0" y1="110.0" x2="525.0" y2="62.0" stroke="#222" stroke-width="1.8"/>
+<line x1="565.0" y1="110.0" x2="525.0" y2="138.0" stroke="#222" stroke-width="1.8"/>
+<line x1="565.0" y1="110.0" x2="525.0" y2="168.0" stroke="#222" stroke-width="1.8"/>
+<circle cx="485.0" cy="110.0" r="8" fill="#b0d3aa" stroke="#222" stroke-width="1.6"/>
+<circle cx="565.0" cy="110.0" r="8" fill="#b0d3aa" stroke="#222" stroke-width="1.6"/>
+<circle cx="525.0" cy="62.0" r="8" fill="#b0d3aa" stroke="#222" stroke-width="1.6"/>
+<circle cx="525.0" cy="138.0" r="8" fill="#b0d3aa" stroke="#222" stroke-width="1.6"/>
+<circle cx="525.0" cy="168.0" r="8" fill="#b0d3aa" stroke="#222" stroke-width="1.6"/>
+<text x="525" y="195" text-anchor="middle" >two centres</text>
+<text x="525" y="217" text-anchor="middle" font-size="14">tame</text>
+<line x1="636.1" y1="76.1" x2="703.9" y2="76.1" stroke="#222" stroke-width="1.8"/>
+<line x1="703.9" y1="76.1" x2="703.9" y2="143.9" stroke="#222" stroke-width="1.8"/>
+<line x1="703.9" y1="143.9" x2="636.1" y2="143.9" stroke="#222" stroke-width="1.8"/>
+<line x1="636.1" y1="143.9" x2="636.1" y2="76.1" stroke="#222" stroke-width="1.8"/>
+<line x1="636.1" y1="76.1" x2="703.9" y2="143.9" stroke="#222" stroke-width="1.8"/>
+<line x1="703.9" y1="76.1" x2="636.1" y2="143.9" stroke="#222" stroke-width="1.8"/>
+<circle cx="636.1" cy="76.1" r="8" fill="#f6dfb4" stroke="#222" stroke-width="1.6"/>
+<circle cx="703.9" cy="76.1" r="8" fill="#f6dfb4" stroke="#222" stroke-width="1.6"/>
+<circle cx="703.9" cy="143.9" r="8" fill="#f6dfb4" stroke="#222" stroke-width="1.6"/>
+<circle cx="636.1" cy="143.9" r="8" fill="#f6dfb4" stroke="#222" stroke-width="1.6"/>
+<text x="670" y="195" text-anchor="middle" >all pairs of four</text>
+<text x="670" y="217" text-anchor="middle" font-size="14">not known</text>
+<line x1="815.0" y1="62.0" x2="860.7" y2="95.2" stroke="#222" stroke-width="1.8"/>
+<line x1="860.7" y1="95.2" x2="843.2" y2="148.8" stroke="#222" stroke-width="1.8"/>
+<line x1="843.2" y1="148.8" x2="786.8" y2="148.8" stroke="#222" stroke-width="1.8"/>
+<line x1="786.8" y1="148.8" x2="769.3" y2="95.2" stroke="#222" stroke-width="1.8"/>
+<line x1="769.3" y1="95.2" x2="815.0" y2="62.0" stroke="#222" stroke-width="1.8"/>
+<circle cx="815.0" cy="62.0" r="8" fill="#f6dfb4" stroke="#222" stroke-width="1.6"/>
+<circle cx="860.7" cy="95.2" r="8" fill="#f6dfb4" stroke="#222" stroke-width="1.6"/>
+<circle cx="843.2" cy="148.8" r="8" fill="#f6dfb4" stroke="#222" stroke-width="1.6"/>
+<circle cx="786.8" cy="148.8" r="8" fill="#f6dfb4" stroke="#222" stroke-width="1.6"/>
+<circle cx="769.3" cy="95.2" r="8" fill="#f6dfb4" stroke="#222" stroke-width="1.6"/>
+<text x="815" y="195" text-anchor="middle" >five in a ring</text>
+<text x="815" y="217" text-anchor="middle" font-size="14">not known</text>
+<text x="450" y="262" text-anchor="middle" >A dot is a yes/no question. A line joins two questions that are asked together.</text>
+</svg>

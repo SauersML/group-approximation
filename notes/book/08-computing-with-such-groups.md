@@ -1,0 +1,108 @@
+# Chapter 8. Computing with such groups
+
+*The question of this chapter: what can a program do with a group that no finite system can imitate, and where does it have to give up?*
+
+The marks **[published]**, **[preprint]**, **[written here]**, **[Lean]** and **[guess]** are explained in the [preface](README.md).
+
+## 8.1 A group you can hold in your hand
+
+"No finite system can imitate it" sounds as if one could not compute with the group. The opposite is true. Brin's group $2V$ is one of the easiest groups to write down.
+
+A point of the square is a pair $(x, y)$ of infinite strings of digits 0 and 1. A *brick* is the set of all points with a given beginning of $x$ and a given beginning of $y$. A *move* is a table with finitely many rows. It cuts the square into bricks, and it carries each brick to a brick of another cut by replacing the two beginnings. The rest of the digits is copied.
+
+![A move of 2V as a table](pictures/table-2v.svg)
+
+To multiply two moves, cut the bricks finer until the output rows of the first table fit the input rows of the second. To compare two moves, cut both until the input bricks are the same. A page of code does it. So all questions of the form "is this product of moves equal to 1?" can be answered: the *word problem* of $2V$ is solvable.
+
+How hard is it? A word of length $n$ may need a table with exponentially many rows. But if the word is *not* 1, there is a short proof of that: a point that it moves, given by a number of digits proportional to $n$. Problems in which every answer "no" has a short proof that can be checked quickly are called coNP. If this holds for the answer "yes", they are called NP.
+
+**Theorem 8.1 ([Birget](https://arxiv.org/abs/1902.03852))** **[published]**. *The word problem of $2V$ is coNP-complete.* So it is as hard as the question whether a formula built from yes/no variables with "and", "or", "not" is always true.
+
+## 8.2 A computer inside a move
+
+One question about a single move is beyond every program.
+
+**Theorem 8.2 ([Belk and Bleak](https://arxiv.org/abs/1405.0982))** **[published]**. *No algorithm decides whether a given move of $2V$ has finite order, that is, whether repeating it brings all points back.*
+
+*Why this is plausible.* Think of $x$ as the right half of the tape of a computer and of $y$ as the left half, read outwards from the head. The *baker's move* of Chapter 3 takes the first digit of $x$ and puts it in front of $y$. This moves the head by one step. Other rows of the table can read and change a few digits near the head. The state of the machine is written in front of one of the two strings. So one move of $2V$ can be one step of a machine whose steps can be undone, and repeating the move runs the machine. Kari and Ollinger (2008) had shown that no algorithm decides whether such a machine comes back to its starting position from every starting position **[published]**.
+
+In Thompson's group $V$, with one string in the place of two, a move has only half a tape. There the question can be decided (Higman) **[published]**. So the second string, which made cheap copies possible in Chapter 3, also makes room for a computer.
+
+## 8.3 How to check a proof about such a group
+
+The groups of this book have rules that fit on one page. This makes the proofs easier to check than one might expect. There are three levels.
+
+1. *Try it.* The script [check.py](../short-proof/check.py) takes the moves of the lamp group of Chapter 2 that rearrange places, and tests the rules between them on random places. It also tests the formulas for the score of the game on small matrices. The lamps and the sign are not in it. This proves nothing, but it finds mistakes in seconds.
+2. *Do it by hand.* An identity between tables is a finite check. An identity for infinitely many moves at once, such as "$p_j$ carries the right half onto its room $j$", is checked once for each kind of position.
+3. *Let a proof assistant do it.* The theorem that no unitary matrices imitate $2V$ is proved in **[Lean]**, with the definition of $2V$ and all steps ([page](../../research/brin-2v-trivial-maps-to-matrix-ideal-quotients.md)). Then only the statement and the definitions have to be read by a person. (So far only AI agents have read them.)
+
+There is something that a program cannot do in this way: *search* for finite models and conclude from failure that there are none. For each size there are only finitely many permutations to try. But the next size could work. Theorem 7.2 tells us what a proof needs instead: one finite system of equations with one inequality $w \ne 1$, and an argument that covers all sizes at once.
+
+## 8.4 What no program can recognize
+
+Suppose that somebody gives you generators and finitely many relations. Can the group be imitated?
+
+**Theorem 8.3** **[written here]**. *No algorithm decides, for a finite presentation, whether its group is hyperlinear ([page](../../research/hyperlinear-recognition-undecidable.md)). The same holds for "sofic" ([page](../../research/sofic-recognition-finite-presentations-arithmetical-position.md)) and for "MF" ([page](../../research/mf-recognition-undecidable.md)).*
+
+*Idea of the proof.* By a classical method of Adian and Rabin one can build, from a word $w$ in a finitely presented group with unsolvable word problem (Novikov, Boone), a finite presentation of a group $G_w$ with this property: if $w = 1$, then $G_w$ is trivial, and if $w \ne 1$, then $G_w$ contains $2V$. (This needs that $2V$ has a finite presentation, a theorem of Brin.) In the first case the group can be imitated, in the second it cannot. An algorithm for our question would solve the word problem. $\square$
+
+How far from decidable is the question? "Can be imitated" has the form: *for every* finite piece and every error *there is* a model. For the piece and the error we must try all, one after the other. For each of them we search, and we never know whether a search without success will end. So two unlimited searches are nested. For MF groups this cannot be simplified:
+
+**Theorem 8.4** **[written here]**, using a theorem from a [preprint of Shulman](https://arxiv.org/abs/2603.13564) ([page](../../research/mf-recognition-finite-presentations-is-pi2-complete.md)). *There is a program that turns every question "for all whole numbers $a$ there is a whole number $b$ such that $T(a, b)$", with a test $T$ that a program can do, into a finite presentation whose group is MF exactly if the answer is yes.*
+
+For sofic and for hyperlinear groups we expect the same **[guess]**, because the question has the same form; it is open ([page](../../research/sofic-recognition-finite-presentations-is-pi2-complete.md), [page](../../research/hyperlinear-fp-recognition-is-pi2-complete.md)). It is known if infinitely many relations, listed by a program, are allowed **[written here]** (same pages).
+
+## 8.5 One group for many
+
+A group in which one can compute can also serve as a computer for other groups.
+
+**Theorem 8.5 (OpenAI, September 2026; conjectured by Boone and Higman in 1973)** **[preprint]**. *Every group with finitely many generators and a solvable word problem is contained in a simple group with a finite presentation.* ([page](../../research/boone-higman-conjecture.md))
+
+Being simple makes the word problem easy to understand: if $w \ne 1$, then adding the relation $w = 1$ kills the whole group. So one searches at the same time for a proof of $w = 1$ and for a proof that $w = 1$ would kill the group. One of the two searches ends. The theorem says that every solvable word problem can be explained in this way.
+
+Can one simple group contain a whole class of groups?
+
+**Theorem 8.6 (the list principle)** **[written here]**, from Theorem 8.5 and an idea of Boone and Rogers ([page](../../research/one-simple-host-iff-contained-in-a-decidable-list.md)). *A class of groups with finitely many generators fits into one simple group with a finite presentation if and only if all groups of the class occur in one list for which a single algorithm solves the word problems.*
+
+| Class | One simple group for all? |
+|---|---|
+| hyperbolic groups | yes **[written here]**, from Theorem 8.5 ([page](../../research/all-hyperbolic-groups-lie-in-one-fp-simple-group.md)) |
+| groups of matrices with finitely many generators, over all fields | yes **[written here]**, from Theorem 8.5 ([note](../new-branches/one-group-for-a-whole-class.md)) |
+| residually finite, solvable groups with a finite presentation | no: their word problems can be as hard as one likes (Kharlampovich, Myasnikov and Sapir) **[published]** ([page](../../research/kms-arbitrarily-hard-fp-rf-groups.md)) |
+| groups with a finite presentation in which every word of length $n$ that equals 1 follows from at most $Kn^2$ uses of the relations, for some $K$ | no **[written here]**, given a construction in a [preprint of Wagner](https://arxiv.org/abs/2509.17841) ([page](../../research/no-markov-property-is-decidable-at-quadratic-dehn-function.md)) |
+
+The last row is surprising at first. *It is not the groups that are difficult.* For each single group of that class the word problem is in NP. But no single algorithm solves the word problem for all finite presentations of such groups; in particular $K$ cannot be computed from the presentation. So by Exercise 8.6 there is no common simple group. If fewer than about $n^2$ uses are always enough, the group is hyperbolic, and all is well (Gromov) **[published]**. So, given the same construction, there is a wall exactly at the exponent 2.
+
+The simple groups that the known proof of Theorem 8.5 produces contain $2V$ ([note](../new-branches/one-group-for-a-whole-class.md)). So they cannot be imitated by unitary matrices, and they could never have shown that all hyperbolic groups are sofic. In fact not all are, by [Sandhu and Thom](https://arxiv.org/abs/2610.24836) **[preprint]**. Whether all hyperbolic groups are hyperlinear is open.
+
+## 8.6 Experiments that are worth doing
+
+- *A calculator for $2V$.* Write the multiplication of tables, with a picture of the square after each step. With it, look at the words that make $2^k$ copies of a move (Chapter 3).
+- *A search for cheap copies.* Take a group of tables or of rules on strings. For each short word, compute what it does to a move inside a room, and write down how many separate copies appear. A word with more than about $c^2$ copies for $c$ letters is interesting.
+- *Models that nearly work.* Take the relations of $2V$ or of the group in the example of 7.1, choose a size, and improve permutations or unitary matrices step by step until the relations hold as well as possible. Plot the error of the relations against the distance of the generators from 1 (for the group of 7.1: of $bab^{-1}a\,ba^{-1}b^{-1}a^{-1}$ from 1). For $2V$ there is a law: if the error is small, all generators are near 1 **[Lean]**. The distance is even at most a constant times the error **[written here]** ([page](../../research/brin-2v-tracial-collapse.md)). How large is the constant in practice?
+- *Random groups.* Take two or three generators and many random relations of the same length, and let a program look for finite quotients. When do they disappear? The programme page [What does the typical group do?](../new-branches/typical-groups.md) says what is known and what is open.
+
+An experiment of this kind proves nothing about infinite groups by itself. Its use is to find a pattern, a word, or an equation, that one can then prove.
+
+## Exercises
+
+**8.1.** Let $g$ be the move in the picture. Compute the table of $g^2$. Show that $g$ has infinite order.
+
+**8.2.** Write the baker's move as a table. Compute the table of its square, and of its inverse.
+
+**8.3.** Show that a word of length $n$ in the generators of $2V$, if it is not 1, moves some point that can be described by a number of digits proportional to $n$, followed by zeros or by any other digits.
+
+**8.4.** Let $G$ be a simple group with a finite presentation. Write the algorithm for its word problem in detail. Where does it use that $G$ is simple?
+
+**8.5.** Show that a residually finite group with a finite presentation has a solvable word problem.
+
+**8.6.** Suppose that one simple group with a finite presentation contains all groups of a class $\mathcal C$, and that each group of $\mathcal C$ is given by a finite presentation. Give a single algorithm for all word problems of the class. Its input is a presentation and a word, but not the embedding.
+
+*Hints.* 8.1: $g^2$ has four rows; look at the first one. 8.2: $(0\dots, \dots) \to (\dots, 0\dots)$ and the same with 1. 8.3: count how many digits each letter reads. This gives a row in which the two beginnings change. If one beginning continues the other, choose one more digit, different from the next digit of the longer one. 8.5: list all finite quotients, and at the same time all consequences of the relations. 8.6: search for elements of the big group that satisfy the relations and for which $w$ is not 1.
+
+## What we do not know
+
+- **Is $2V$ already a host?** Does $2V$, or one of its relatives with more strings, contain all hyperbolic groups?
+- **Nonpositive curvature.** Do the groups that act nicely on spaces of nonpositive curvature fit into one simple group? One would have to put them in one list with a single algorithm. To compute $K$ from the presentation would give a single algorithm, but not yet a list.
+- **The level of "sofic" and "hyperlinear".** Prove Theorem 8.4 for these kinds, or show that it is false.
+- **The smallest certificate.** What is the shortest list of equations between moves of $2V$ that unitary matrices can satisfy with small error only if all of them are near 1?
