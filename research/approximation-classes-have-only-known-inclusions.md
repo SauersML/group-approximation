@@ -21,6 +21,8 @@ follow from
 **This is a test statement, not a prediction.** Every clause is the answer "no" to a natural question. If one of the
 missing separations fails, this claim is false, and that failure is a theorem worth having.
 
+**A neighbouring question.** This page compares classes of groups. `minimal-nonsofic-imitation-degree-exists` compares single groups, by asking which group can imitate which. Neither question contains the other.
+
 **State on 2026-12-15.** There are 20 ordered pairs. Four are inclusions (`S` in `H`, `L`, `W`, and `L` in `W`). For the
 other 16:
 
