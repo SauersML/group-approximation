@@ -52,7 +52,7 @@ sources:
       vertices, was not available to us, and neither was Almeida and F. F. Lima, Arch. Math. 116 (2021)
       131-139; Kochloukova, one of the authors of the first, states the present example
       as open in 2020. The 2026 thesis of Escartín-Ferrer (zaguan.unizar.es/record/181056, p. 85),
-      says that a general solution to the conjecture remains open; it is a scan, was searched by words and read only in its parts on Σ¹.
+      says of the conjecture, in all degrees, that a general solution remains open; it is a scan, was searched by words and read only in its parts on Σ¹.
       Almeida and Mendonça (arXiv:2512.16039v1, 17 December 2025, Section 6.2) still speak of "an
       ongoing general conjecture for Artin groups". Hartmann (arXiv:2407.09264v4; J. Algebra 715 (2027) 62-93) gives a general
       procedure that can confirm that a character lies in a Σ-invariant, and names certain Artin
@@ -151,8 +151,9 @@ sources:
     relationship: background
     note: >-
       Defines the invariant Σ¹. The criterion for kernels in all degrees is due to Bieri and Renz, Comment.
-      Math. Helv. 63 (1988), 464-497. Known to us from arXiv:2009.14269, Section 2.1. Used only for the step
-      from the kernel to the conjecture, which is not formalized.
+      Math. Helv. 63 (1988), 464-497. Known to us from arXiv:2009.14269, Section 1, and, for the theorem on
+      kernels, from arXiv:1204.0214v2, Theorem A4.1, Note A4.2 (which names Theorem B1 of this paper) and
+      Corollary A4.3. Used only for the step from the kernel to the conjecture, which is not formalized.
 
   - title: "On the Σ-invariants of Artin groups satisfying the K(π,1)-conjecture"
     authors: [Marcos Escartín-Ferrer, Conchita Martínez-Pérez]
@@ -242,7 +243,7 @@ alignment:
 
 acknowledgements: >-
   The example and the question are Dessislava H. Kochloukova's; so are the first part of the answer,
-  for the largest metabelian quotient, where she observed that the obstruction disappears. That it is not enough that the
+  for the largest metabelian quotient, with the observation that the obstruction disappears there. That it is not enough that the
   halves 2 and 3 have no common divisor is shown by an example of Marcos Escartín-Ferrer and Conchita Martínez-Pérez. The
   conjecture is due to Kisnney Almeida and Dessislava H. Kochloukova and was inspired by results of John Meier, Holger
   Meinert and Leonard VanWyk; one half of it is a theorem of John Meier. The invariant and its criterion for kernels are

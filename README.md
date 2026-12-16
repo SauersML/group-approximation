@@ -46,8 +46,8 @@ The full text of K. Almeida and D. Kochloukova, Comm. Algebra 43 (2015), 702-718
 and neither was K. Almeida and F. F. Lima, Arch. Math. 116 (2021), 131-139
 ([doi:10.1007/s00013-020-01530-8](https://doi.org/10.1007/s00013-020-01530-8)). Both prove the conjecture for the groups
 that they treat, according to arXiv:2501.08692v3, Theorem 2.17(4), and to the abstract of the second, so neither can contain a
-counterexample. The thesis of M. Escartín-Ferrer, Zaragoza 2026 (zaguan.unizar.es/record/181056, p. 85), says that a general solution
-remains open. The thesis is a scan; it was searched by words, and only its
+counterexample. The thesis of M. Escartín-Ferrer, Zaragoza 2026 (zaguan.unizar.es/record/181056, p. 85), says of the
+conjecture for Artin groups, in all degrees, that a general solution remains open. The thesis is a scan; it was searched by words, and only its
 parts on Σ¹ were read.
 
 K. Almeida and L. Mendonça, arXiv:2512.16039v1 (17 December 2025), Section 6.2, still speak of "an ongoing
@@ -136,7 +136,7 @@ subgroups tˡHt⁻ˡ for a finitely generated subgroup H, and here all of them a
 work of its community.
 
 We read the papers of Kochloukova, Escartín-Ferrer, Escartín-Ferrer and Martínez-Pérez, and Suciu,
-Almeida's paper on minimal graphs, and Strebel's notes, in their arXiv versions, in the parts that matter here. Of Meier's
+Almeida's paper on minimal graphs, Almeida and Mendonça, Hartmann, and Strebel's notes, in their arXiv versions, in the parts that matter here. Of Meier's
 paper of 1997, of Almeida's thesis and of the paper of Almeida and Lima we read the abstract. The other works are described as these papers describe them.
 We claim no approval by anybody cited here.
 
