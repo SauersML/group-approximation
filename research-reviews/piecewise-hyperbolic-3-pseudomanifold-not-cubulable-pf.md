@@ -44,3 +44,7 @@ Verdict: correct. I compared the new files with the ones above and read every ch
 
 Part 3 of Theorem 2 is now stronger than in the version reviewed above: every vertex link that is not a 2-sphere has genus at least `k`. This is right. By Step 5 such a link is some `S_w` with `w` in `K`; all vertex links of `K(Q, S)` are isomorphic to `L(Q, S)`, so each `S_w` has genus more than `5m`, and chi(P) is a sum of genera that contains one of them. So the exception named under "Compared with the source" no longer applies.
 The Status paragraph describes my reading correctly. I cannot confirm the sentences on what the author searched (the number of searches, the list of citing papers, MathSciNet, Google Scholar).
+
+## Two additions to the claim page
+Verdict: correct, after repairs that are all in. New claim file: 2555d10822457d984264109ff3b379238ce986d0c5c98ec48bed621885516356; the proof is unchanged. "The construction in short" is true to the proof. "Attempts" claims no result. Checked there: the vertex groups; that (2,15,30) and (15,15,15) are arithmetic (Takeuchi's test); the tree values 0.430, 0.430, 0.499, where the expression is 0.196; the criterion, read in both sources; that the author's program gives 0.476 and is rightly rejected.
+A rough Monte Carlo of my own (angle_mc.c) gives 0.125 for the expression at exponent 7/64 and is slightly too optimistic, so "about 0.1" is reasonable, but it is not a proof. Not checked: that the tetrahedra give a locally CAT(-1) space (the page says "should be"), and the plan as a whole.
