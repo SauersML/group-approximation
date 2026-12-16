@@ -29,6 +29,6 @@ Part 1(c) is their argument, for commuting copies that may share central element
 
 **Open.**
 
-1. Can a nonabelian finitely generated subgroup of an amenable group copy itself for `o(N)` letters by conjugations? In a sofic group this is possible for `O(log N)` letters: `cheap-copying-one-way-in-a-sofic-group`.
-2. In dimension one a place with density `1/N` forces steps of length `N`, and this gives 6. Let `Z^d` act on a Cantor set with a renormalization, as for a self-similar tiling. There the distance between neighbouring points of one place is about `N^(1/d)`. Is `N^(1/d)` the order of the price? For `d >= 3` it would be below `sqrt(N)`.
+1. Can a nonabelian finitely generated subgroup of an amenable group copy itself for `o(N)` letters by conjugations? In a sofic group this is possible for `O(log N)` letters: `cheap-copying-one-way-in-a-sofic-group`. If the subgroup has finite abelianization and the copies are made with one zoom, at least `sqrt(N)` letters are needed: `haagerup-groups-pay-sqrt-n-for-copies`. Between `sqrt(N)` and `N` nothing is known.
+2. In dimension one a place with density `1/N` forces steps of length `N`, and this gives 6. For full groups of `Z^d`-actions the same count gives `N^(1/d)`, and for every `d >= 3` there are actions for which `N^(1/d + epsilon)` is enough: `full-groups-of-zd-copy-for-the-d-th-root-of-n`. What happens for `d = 2`?
 3. What is the growth of `p_K` for Grigorchuk's group? Is the exponent 1?
