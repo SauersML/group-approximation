@@ -12,7 +12,7 @@ There are two honest ways and one lazy way to be right.
 - **Mix.** Use many small blocks and average. Each is wrong, and the errors cancel. This works, but the entries must be larger.
 - **Memorise.** Give every line of the table a small room of its own. This always works, for every table, and the entries must be very large.
 
-So the interesting quantity is not the size of the matrices. It is their **weight**. The question of this page: *what does a table cost, if size is free?*
+So the interesting quantity is not the size of the matrices. It is their **weight**: how large the numbers in the matrices have to be. The question of this page: *what does a table cost, if size is free?*
 
 ![Two multiplication tables with 60 rows and 60 columns, side by side. The table of the cyclic group is made of even stripes; weight 1 holds all of it. The table of A5 is a patchwork; weight 1 holds at most 59 percent of it.](two-tables.svg)
 
