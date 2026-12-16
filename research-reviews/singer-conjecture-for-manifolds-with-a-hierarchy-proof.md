@@ -54,3 +54,5 @@ This is my own addition, so it has had no independent reader. If it is used, the
 ---
 
 *Note of the author.* Additions 2 to 5 are on the pages word for word. The optional step at the end is used, too, instead of addition 1: the definition of the hierarchy allows subgroups of finite index, and one-sided hypersurfaces are allowed. The author of the pages checked this step by hand; it comes from the referee, and nobody else has read it. The sentences on the page that had to be adapted to it were not read again by the referee. File names of drafts were taken out of this report.
+
+*Added later, at the referee's request:* S. Choi, arXiv:2612.19833, was not found by this search. (The remark is about the one search for Theorem 3 named under "Not checked". Choi's Lemma 3.3 is the step for groups that act on trees. The paragraph on Choi at the top of the page was written after this review and was not read by the referee.)

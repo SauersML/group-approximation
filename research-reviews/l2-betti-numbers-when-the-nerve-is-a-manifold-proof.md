@@ -112,3 +112,5 @@ I made about a dozen searches for the first version and one more for the second.
 2. **"The example" in Section 4.** General position alone does not give the handles. Replace the text in brackets by:
 
    > (attach handles; the attaching maps can be moved into the boundary, and the attaching spheres have dimension at most `m - 1` in a boundary of dimension `2m - 1`, so general position makes them disjoint and embedded; choose the framings such that the manifold stays parallelizable, then all normal bundles are trivial)
+
+*Added later, at the referee's request:* the method is also in S. Choi, arXiv:2612.19833, 12 December 2026, two days earlier. I did not know this paper when I wrote the review.
