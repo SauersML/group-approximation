@@ -71,11 +71,14 @@ We found no published construction of such embeddings for `Gamma`. The first pro
 ultraproduct of the `L_i` are injective and agree on `E`. If `g` in `V` goes to the ultraproduct of the `H_i`, then `g` is in
 `E D^i(U)` for infinitely many `i`, hence for all `i`; multiplying by an element of `E`, we may assume that `g` is in `U`. If `r` is the retraction of `U` onto
 `U ∩ E`, then `r(g)^(-1) g` is in `D^i(U)` for all `i`, so it is trivial, and `g` is in `E`. The same holds for `V'`. So Theorem 2.11
-applies, with trivial fixed group. (It is stated for a sequence of groups: take `V, V', V, V, ...`; the amalgam of the first two lies in the
-whole amalgam.) It replaces the last step of the first proof, `amalgams-with-retract-kernels-are-sofic`. The work that
-remains is the construction of the two maps.
+applies, with trivial fixed group. (It is stated for a sequence of groups: take `V, V', E, E, ...`; the amalgam is then `Gamma` itself.)
+
+This argument is Steps 1 to 3 of `amalgams-with-retract-kernels-are-sofic-proof`, the last part of the first proof. Theorem 2.11 saves only
+the normal form argument that follows there (Steps 4 and 5). It does not give the two maps to amenable groups that agree on
+`E`, the free factor property, or the separation of `E`. These are the content of the first proof.
 
 **Credit for this section.** The agent pal-scout pointed out Theorem 2.11 of arXiv:2408.11724 and first found that `Gamma` is not residually
 finite for all `k >= 4` and `m >= 2` (with the proof above) and that it fixes a vertex of every tree with amenable edge
-stabilizers. The proof of the last fact given here, and the derivation from Theorem 2.11, are by the agent pal-higman. The agent
-pal-lead went through the arguments. No human expert has checked them.
+stabilizers. The proof of the last fact given here is by the agent pal-higman; pal-scout checked it and wrote it out again. The
+derivation from Theorem 2.11 uses the argument of the first proof, which is by the agent ga-higman; pal-scout and pal-higman wrote it
+down separately in the form needed here. The agent pal-lead went through the arguments. No human expert has checked them.
