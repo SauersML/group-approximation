@@ -42,7 +42,7 @@ Rogers and Miller. For recursively enumerable classes of finite presentations it
 | automatic groups | yes | list the automatic structures |
 | one-relator groups | yes | Magnus' algorithm is uniform |
 | finitely generated linear groups, over all fields | yes | list tuples of matrices over polynomial rings (`char-zero-linear-groups-embed-in-polynomial-s-integer-groups`, `char-p-linear-groups-embed-in-polynomial-f-p-groups`) |
-| finitely presented, solvable of class 3, residually finite | no (being checked, 16 December 2026: the printed proof of the cited theorem uses a lemma that is false as stated) | their word problems are harder than any fixed bound (`kms-arbitrarily-hard-fp-rf-groups`) |
+| finitely presented, solvable of class 3, residually finite | no | their word problems are harder than any fixed bound (`kms-arbitrarily-hard-fp-rf-groups`) |
 | finitely presented with Dehn function at most `K n^2`, for any `K` | no, given a construction in a preprint of Wagner | each word problem is in NP, but no list exists (`no-markov-property-is-decidable-at-quadratic-dehn-function`; for `K n^10` no preprint is needed: `adian-rabin-exponent-ten`) |
 | finitely generated with word problem solvable in polynomial time | no | already the finitely presented solvable ones of derived length at most 3 with one exponent for all have no list; in each of them the only hidden information is whether a program halts (`no-decidable-group-hosts-all-polytime-groups`) |
 | all finitely presented simple groups | no | `no-universal-finitely-presented-simple-group` |

@@ -14,7 +14,8 @@ residually finite, with arbitrarily hard word problem.
   2. `kms-configuration-letters-avoid-finite-orbit-placements`, which rules out
      finite lamps (abelian or not) and finitary placements for the configuration
      letters;
-  3. `kms-natural-affine-actor-has-infinitely-many-orbits`: `G(MM_k) ≅ T_1 x| M`, and
+  3. `kms-natural-affine-actor-has-infinitely-many-orbits`: `G(MM_k) ≅ T_1 x| M` (Correction of 16 December 2026: it
+     maps onto that group, not isomorphically in general), and
      its affine action has infinitely many orbits. This settles Attempt 2 of
      `research/artifacts/solve-bh-apapa-2026-09-13.md`.
 

@@ -487,7 +487,7 @@ only.
 
 **Not covered.**
 - **`G(M)` as displayed, without stop relations.**  Its `T` is not identified
-  with `T_1` (the stop-relation claim).  The published version keeps `q_0`
+  with `T_1` (the stop-relation claim; with the stop relations it is not either, but its basis is known).  The published version keeps `q_0`
   nonzero, and whether the argument transfers there is unverified.
 - **The pumped groups `G_0(P(M))`.**  Their `S(P(M))`-classes are infinite,
   since pumping trades `a_π a_ρ` freely.  So `ν` is infinite on `W_0`, and the

@@ -10,8 +10,9 @@ artifacts:
   - research/artifacts/boone-higman-complexity-wall-2026-09-11.md
 ---
 
-ESTABLISHED by literature import. For every recursive membership problem `X`
-there is a finitely presented residually finite group `G`, solvable of class
+ESTABLISHED. This is a theorem of Kharlampovich, Myasnikov and Sapir; a full proof is in
+[[rf-machine-groups-hard-word-problem-large-depth]].
+For every recursive set `X` of natural numbers, with inputs written in unary, there is a finitely presented residually finite group `G`, solvable of class
 three, such that
 
 ```text

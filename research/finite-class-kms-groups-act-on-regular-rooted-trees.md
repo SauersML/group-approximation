@@ -7,7 +7,7 @@ distinct_from:
   some-fp-rf-group-acts-on-no-regular-rooted-tree: that is the open hole asking for a finitely presented residually finite group with no faithful regular-tree action; this shows that one family of candidates, the corrected KMS groups of finite-class machines (including universally halting clocked machines), does act faithfully on a regular rooted tree, so it cannot witness the hole.
   pumped-halting-clocked-minsky-group-is-residually-finite: that proves residual finiteness of the pumped groups G_0(P(M)), whose semigroup classes are infinite, with no control on the primes of the finite quotients; this bounds those primes for the finite-class groups G_0(M), imports only that claim's clause 1 as a source of finite classes, and does not cover the pumped groups.
   kms-hard-fp-rf-groups-lie-in-apapa-variety: that imports membership of the hard KMS groups in the variety A_p^2 A, which does not bound the prime divisors of their finite quotients; this bounds them and derives a regular-tree action.
-  kms-group-with-stop-relations-simulates-all-words: that identifies the abelian normal subgroup of G_0(M) with the basis group of the KMS model; this uses that identification to build finite solvable quotients with bounded primes.
+  kms-group-with-stop-relations-simulates-all-words: that gives a basis of the abelian normal subgroup of G_0(M); this uses that basis to build finite solvable quotients with bounded primes.
 artifacts:
   - research/artifacts/kms-groups-bounded-factors-2026-09-16.md
 ---

@@ -19,7 +19,7 @@ Direct proof (2026-09-13, lane `solve-kms-self-similar-affine`). Let `g(n) = 2^n
 This is the diagonal argument of Step 1 of `uniform-wp-bound-excludes-bh-targets-proof`,
 repeated here with `g(n) = 2^n`.
 - Enumerate deterministic machines `M_1, M_2, ...`, and reserve a distinct computably
-  coded input `x_(i,c)` for each pair `(i, c)`.
+  coded natural number `x_(i,c)`, written in unary, for each pair `(i, c)`.
 - Put `x` in `X` iff `x = x_(i,c)` and `M_i`, run for `c*g(c*|x|) + c*|x| + c` steps on
   `x`, does not halt accepting.
 - `X` is recursive, since the clock is computable.

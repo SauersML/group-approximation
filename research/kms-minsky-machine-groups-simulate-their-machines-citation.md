@@ -20,7 +20,7 @@ residually finite groups*, arXiv:1204.6506v5 (22 Mar 2013); Bull. Math. Sci.
   ... * A_K^(al_K) = x_(q_j A_0) * a_1^(n_1) * ... * A_K^(be_K)` where
   `al_i, be_i in {0,1}` is true in `G(M)` if and only if the equality
   `q_i a_1^(m_1) ... A_K^(al_K) = q_j a_1^(n_1) ... A_K^(be_K)` is true in the
-  semigroup `S(M)`."
+  semigroup `S(M)` (in particular, `al_i = be_i` for every `i`)."
 - **Lemma 4.4.** "The subgroup `<H_1 cup H_2>` of `G` is metabelian and a
   semidirect product of the Abelian normal subgroup `H_1^(H_2)` of exponent
   `p`, and `H_2`."
@@ -35,10 +35,12 @@ residually finite groups*, arXiv:1204.6506v5 (22 Mar 2013); Bull. Math. Sci.
   Its proof shows that the images in `T_1` of the `x_(i,w)` with `w` nonzero are
   linearly independent.  For `G(M)` as displayed (G1--G8) this does *not* make
   `T -> T_1` injective: there is no stop relation, and `x_(q_0 A_0)` is
-  nontrivial but maps to `1`.  Injectivity, `T_0 ~= T_1`, holds for the
-  quotient `G_0(M)` by the stop relations `x_(q_0 w) = 1`
-  ([[kms-group-with-stop-relations-simulates-all-words]], review correction by
-  `ex-verify-logic-quantum`, 2026-09-13).
+  nontrivial but maps to `1`.  Even with the stop relations `x_(q_0 w) = 1` the map is not
+  injective, because `x_(i,w)` depends on the word and not only on the element `w`
+  of `S(M)` if a glass `j` with `i_j != 1` is tested for zero, apart from degenerate cases (correction of
+  16 December 2026).  So Lemma 4.14 is not correct as printed in version 5.  The right
+  basis, and the readings in which the lemma is true, are in
+  [[kms-group-with-stop-relations-simulates-all-words]].
 
 Nondeterminism: Section 4 is stated for a Minsky machine with numbered
 commands, and KMS apply it to their nondeterministic pumped machines `M_n` in

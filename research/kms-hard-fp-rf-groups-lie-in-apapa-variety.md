@@ -10,8 +10,9 @@ artifacts:
   - research/artifacts/bh-complex-wp-apapa-reduction-2026-09-13.md
 ---
 
-**ESTABLISHED** by literature import. For every recursive membership problem
-`X` there are a prime `p` and a finitely presented residually finite group `G`
+**ESTABLISHED**. This is a theorem of Kharlampovich, Myasnikov and Sapir; a full proof is in
+[[rf-machine-groups-hard-word-problem-large-depth]].
+For every recursive set `X` of natural numbers, with inputs written in unary, there are a prime `p` and a finitely presented residually finite group `G`
 in the product variety `A_p^2 A` such that
 
 ```text

@@ -4,7 +4,8 @@ id: kms-hard-fp-rf-groups-lie-in-apapa-variety-citation
 kind: route
 title: Import the variety statement for the Minsky-machine groups of Kharlampovich-Myasnikov-Sapir
 target: kms-hard-fp-rf-groups-lie-in-apapa-variety
-requires: []
+requires:
+  - rf-machine-groups-hard-word-problem-large-depth
 artifacts:
   - research/artifacts/bh-complex-wp-apapa-reduction-2026-09-13.md
 ---
@@ -42,6 +43,13 @@ arXiv:1204.6506v5 was read too.
    [≼] T A." That is the relation `(KMS1)` already imported in
    `kms-arbitrarily-hard-fp-rf-groups`, which fixes the constant form used there.
 
-Items 1--3 together give `(KMSV1)`. The recursive membership problem `X` of the
+**The proof (16 December 2026).** The printed proof in arXiv version 5 goes through Theorem 4.17, which uses Lemma
+4.14 of the paper. This lemma is not correct as printed (see [[kms-group-with-stop-relations-simulates-all-words]]).
+So this page no longer rests on the import alone:
+[[rf-machine-groups-hard-word-problem-large-depth]] proves the statement
+with the same kind of groups. Its part 1 contains
+`(KMSV1)`, for every prime `p`.
+
+In the paper, items 1--3 together give `(KMSV1)`. The recursive membership problem `X` of the
 claim is a recursive set of natural numbers, as in Theorem 4.21. The encoding
 convention matches the one `kms-arbitrarily-hard-fp-rf-groups` uses. `∎`

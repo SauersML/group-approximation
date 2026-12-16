@@ -6,6 +6,7 @@ title: Transfer the rational word-problem bound across an embedding and contradi
 target: decidable-fp-groups-need-not-embed-in-rational-group
 requires:
   - rational-homeomorphism-subgroups-have-exponential-wp
+  - kms-arbitrarily-hard-fp-rf-groups
 artifacts:
   - research/artifacts/boone-higman-finite-state-and-shell-germ-limits-2026-09-08.md
 ---
@@ -19,7 +20,8 @@ specifies the needed quantitative meaning: a time-T algorithm for
 the harder problem supplies an algorithm for the other problem in
 time bounded by C*T(C*n)+C*n+C for some constant C. This is a
 word-problem hardness result; a large Dehn function alone would not
-give the conclusion used here.
+give the conclusion used here. (A full proof of the hardness theorem, for sets of
+natural numbers written in unary, is behind [[kms-arbitrarily-hard-fp-rf-groups]].)
 
 Choose a recursive membership problem X with no deterministic
 2^O(n)-time algorithm. Such a recursive problem follows directly by
@@ -29,8 +31,8 @@ pair, simulate its clocked answer and return the opposite answer.
 Every simulation is finite, so this defines a recursive problem;
 any decision procedure satisfying a single-exponential bound has
 a sufficiently large clock in the list and disagrees at its own
-assigned input. One may do this with unary encodings as well, if
-natural numbers are represented in unary.
+assigned input. The inputs are natural numbers
+written in unary.
 
 Apply the cited theorem to X. The resulting G has decidable word
 problem, either by the theorem's reduction to recursive X or by

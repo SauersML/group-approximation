@@ -14,8 +14,9 @@ Fix a recursive non-decreasing `g` and let `F(g)` be as in `(UWB1)`.
 ## Step 1: a recursive problem outside F(g)
 
 Enumerate the deterministic Turing machines `M_1, M_2, ...` and reserve, for
-each pair `(i,c)` of positive integers, a distinct input string `x_(i,c)`,
-computably encoded and decoded. Define a decision problem `X`:
+each pair `(i,c)` of positive integers, a distinct natural number `x_(i,c)`,
+computably encoded and decoded. Inputs are natural numbers written in unary, as in
+`kms-arbitrarily-hard-fp-rf-groups`, so `|x|` is the number itself. Define a decision problem `X`:
 
 * on an input `x` that is not any `x_(i,c)`, put `x` outside `X`;
 * on `x = x_(i,c)`, compute `B = c*g(c*|x|) + c*|x| + c`, simulate `M_i` on `x`

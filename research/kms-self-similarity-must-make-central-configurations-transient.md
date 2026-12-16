@@ -10,6 +10,11 @@ distinct_from:
   every-fp-rf-group-embeds-in-fp-self-similar-group: that asks for a self-similar overgroup of every finitely presented residually finite group; this concerns self-similar actions of the KMS groups themselves.
 ---
 
+> **Note of 16 December 2026: repair in progress.** A referee found a gap in item 4: that the counter-halving
+> maps are defined on all of `T` is not shown, and the relation of a command that adds one coin stands against it.
+> If such a map is defined on all of `T`, item 4 follows from item 3. Items 1, 2, 3 and 5 are true for actions that
+> are transitive on the first level. A corrected version follows.
+
 **ESTABLISHED** by `kms-central-configurations-transient-proof` (lane proof, elementary
 given the KMS lemmas it quotes; not reviewed; no priority claimed).
 

@@ -96,7 +96,9 @@ construction. The proof of Theorem 4.17 (residual finiteness) uses Lemma 4.14. I
 make finite-index subgroups from finite equivalence classes of words. By part 3 the classes that one needs are classes in
 `S(M)` of words with fewer markers, so the argument needs finiteness for words with
 missing markers. The paper wants this finiteness anyway (Lemma 3.5(a)), with the reservation recorded in
-`finite-class-kms-groups-act-on-regular-rooted-trees`. We did not check the other
+`finite-class-kms-groups-act-on-regular-rooted-trees`. The main consequences, Theorems 4.18 and 4.19
+(hard word problems and large depth functions), are true: `rf-machine-groups-hard-word-problem-large-depth`
+proves them with special machines. We did not check the other
 theorems of the paper line by line, and we compared only with version 5 on arXiv, not with the
 printed article, Bull. Math. Sci. 7 (2017) 309--352.
 

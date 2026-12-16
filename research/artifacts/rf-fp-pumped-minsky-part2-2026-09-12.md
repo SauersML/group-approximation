@@ -196,4 +196,6 @@ So that quotient kills such words and does not separate them.  Their
 conclusion is recovered by the single `D`-periodic quotient of B3, which
 handles all cases at once.  The clock supplies the invariant `iota` that makes
 B3 work.  This note records a gap in an intermediate display, not a false
-theorem: Theorems 4.17--4.19 as stated are not affected.
+theorem: Theorems 4.17--4.19 as stated are not affected.  *Correction of 16 December 2026: this last
+sentence said too much.  The proof of Theorem 4.17 uses Lemma 4.14, which is false as printed; the
+statements on hard word problems and on large depth are proved in `rf-machine-groups-hard-word-problem-large-depth`.*

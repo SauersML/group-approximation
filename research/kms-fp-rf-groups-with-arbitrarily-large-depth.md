@@ -9,7 +9,9 @@ artifacts:
   - research/artifacts/sk-wp-host-2026-09-13.md
 ---
 
-**ESTABLISHED by literature import.** Let `G = ⟨X⟩` be finitely generated. Its depth function `ρ_G(n)` is the least
+**ESTABLISHED.** This is a theorem of Kharlampovich, Myasnikov and Sapir; a full proof is in
+[[rf-machine-groups-hard-word-problem-large-depth]].
+Let `G = ⟨X⟩` be finitely generated. Its depth function `ρ_G(n)` is the least
 number such that any two words `w ≠_G w'` of length at most `n` are separated by a homomorphism to a group `H` with
 `|H| ≤ ρ_G(n)` (Bou-Rabee; independent of `X` up to the natural equivalence).
 
