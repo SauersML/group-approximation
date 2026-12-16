@@ -41,7 +41,7 @@ In the first three rows "about" means up to a factor that is as close to 1 as we
 
 **Open.**
 
-1. *The factor 2.* If the growth is exponential, then `log_2 β(2n)` is about twice `log_2 β(n)`, so (a) and (b) leave a factor of 2 in the number of places that must be seen. *Answered:* both ends occur. In hyperbolic groups, for example in free groups, `log_2 β(⌊n/2⌋)` is right, and in suitable lamplighter groups nearly `log_2 β(n)` places are needed ([half-the-distance-suffices-in-hyperbolic-groups](half-the-distance-suffices-in-hyperbolic-groups.md)). What is right for a given group is open in general.
+1. *The factor 2.* If the growth is exponential, then `log_2 β(2n)` is about twice `log_2 β(n)`, so (a) and (b) leave a factor of 2 in the number of places that must be seen. *Answered* for hyperbolic groups, for example for free groups: there `log_2 β(⌊n/2⌋)` is right ([half-the-distance-suffices-in-hyperbolic-groups](half-the-distance-suffices-in-hyperbolic-groups.md)). In suitable lamplighter groups nearly `log_2 β(n)` places are needed ([some-lamplighters-need-nearly-the-whole-distance](some-lamplighters-need-nearly-the-whole-distance.md); the proof there has not yet been read by a second person). What is right for a given group is open in general.
 2. *An explicit painting.* The computable painting in (c) comes from a long search. Is there a simple formula that is good for all `n` at once, already for the line? (Pegden, arXiv:1010.5772, says that none is known there.) For a single `n` the de Bruijn sequences, and in the plane the de Bruijn tori, do it.
 
 We found no earlier statement of (a) and (b) for groups other than `Z` (search of 2026-12-16; MathSciNet was not used).

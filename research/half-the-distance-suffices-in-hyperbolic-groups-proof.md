@@ -2,7 +2,7 @@
 rg: 2
 id: half-the-distance-suffices-in-hyperbolic-groups-proof
 kind: route
-title: "Paint layer by layer; in each layer avoid with the local lemma that too many places in a class still show a given pattern, and that a pair that is still alike stays alike in its decisive layer; count the earlier neighbours of a place with thin triangles; for lamplighter groups count the settings of the lamps in a street"
+title: "Paint layer by layer; in each layer avoid with the local lemma that too many places in a class still show a given pattern, and that a pair that is still alike stays alike in its decisive layer; count the earlier neighbours of a place with thin triangles"
 target: half-the-distance-suffices-in-hyperbolic-groups
 requires: []
 ---
@@ -99,25 +99,3 @@ Let `G` be amenable, `ℓ: G → {0,1,2,...}` any function, and `D ≥ 1`. For `
 *A general remark.* Let `Q` be a finite quotient of `G` such that no element `g ≠ 1` with `|g| ≤ n` becomes trivial in `Q`, and let `|Q| ≤ 2^{(1-ε)β(R)}`, `2R ≤ n`, `R` large. Then `G` has a painting in which any two different places at distance at most `n` have different views of radius `R`. To see this, paint `Q` with independent coins. Two different places of `Q` have the same view with probability at most `2^{-β(R)/2}`, and `2^{-β(R)}` if they have distance more than `2R`; the proof is the same as in the Lemma of [two-colours-tell-all-places-apart](two-colours-tell-all-places-apart.md), because `B(R)` is mapped injectively to `Q`. Each such event has a place in common with at most `4β(R)²β(2R)` events of the first kind and `4β(R)²|Q|` events of the second kind. So by the local lemma all of them can be avoided. Then we give to each place of `G` the colour of its image in `Q`.
 
 *The quotient.* Let `G = Z/2 ≀ Z` with the generators `t` and `at` and their inverses: one step to the right, without or with switching the lamp from which we go, and back. The words of length `n` in `t` and `at` give `2^n` different elements, so `β(n) ≥ 2^n`. Let `Q = (Z/2)^{Z/k} ⋊ Z/3k`, where `Z/3k` acts by rotation of `Z/k`. An element `(f,z) ≠ 1` of `G` is trivial in `Q` if `3k` divides `z` and the values of `f` in each residue class modulo `k` have sum 0. If `z ≠ 0`, its length is at least `3k`. If `z = 0`, then `f ≠ 0`, there are two switched lamps whose places differ by at least `k`, and a way that starts and ends at 0 and passes both has length at least `2k`. So we can take `n = 2k-1`. Then `log|Q| = k + log(3k)`, and `log β(⌊n/2⌋) ≥ k - 1`. So it is enough to have `β(R) ≥ (1-ε)^{-1}(k + log 3k)`, which is slightly more than `log β(⌊n/2⌋)`. ∎
-
-## 6. Proof of Theorem 3
-
-If all places at distance at most `n` have different views of radius `R`, then `2^{β(R)} ≥ |A|` for every set `A` of diameter at most `n`.
-
-Let `L` be a finite group, `s = log|L|`, and let `M ≤ s` be a positive integer. Let `K = L^M` and `G = K ≀ Z`, with the generators `t^{±1}` (one step) and all nontrivial elements of each single one of the `M` factors of `K` (change one of the `M` lamps at the place where you are). We write the elements as `(f,z)`: `f` is the setting of the lamps, `z` the position.
-
-*A large set.* Let `k ≥ 1`, and let `A` be the set of all `(f,0)` such that `f` is trivial outside of the places `0,...,k-1`. Then `log|A| = Mks`. To get from one element of `A` to another one, walk from 0 to `k-1` and back, and change on the way each of the `Mk` lamps at most once. So the diameter of `A` is at most `2(k-1) + Mk`. For given `n` let `k` be the largest integer with `(M+2)k - 2 ≤ n`. Then
-
-`β(R_c(n)) ≥ Mks ≥ (Ms/(M+2))·n - O(1)` for every painting `c`.
-
-*Balls.* Let `(f,z)` have length at most `m`. A shortest way visits an interval of `r` places, which contains 0 and `z`. Let `w` be the number of lamps in it that `f` changes. Then `r - 1 + w ≤ m` and `w ≤ Mr`. For given interval, `z` and `w` the number of possible `f` is at most `C(Mr,w)·2^{sw} ≤ 2^{Mr+sw}`. Let `α = M(1+s)/(M+1)` and `γ = (s-M)/(M+1) ≥ 0`. Then `Mr + sw = α(r+w) - γ(Mr-w) ≤ α(m+1)`. There are only polynomially many choices of the interval, `z` and `w`, so
-
-`log β(m) ≤ αm + O(log m)`.
-
-With `m = ⌊n/2⌋` we get
-
-`β(R_c(n)) / log β(⌊n/2⌋) ≥ 2·(M+1)/(M+2)·s/(1+s) - o(1)`,
-
-and with `m = n` half of this for `log β(n)`. For large `M` and `s ≥ M` this is as close to 2, respectively to 1, as we like. ∎
-
-*The usual lamplighter group.* Let `G = Z/2 ≀ Z` with the generators `t^{±1}` and `a` (switch the lamp where you are). Let `s = ⌊2n/5⌋`, and consider the `2^s` places `(f,0)` with `f` supported in `{0,...,s-1}`. The distance of `(f,0)` and `(f',0)` is at most `2(s-1)` plus the number of places where `f` and `f'` differ. So if all places at distance at most `n` have different views, then the `f` with a given view differ pairwise at `d = n - 2s + 3` places at least. Since `2d - s = 2n - 5s + 6 ≥ 6`, the bound of Plotkin says that there are at most `2d/(2d-s) ≤ n` of them. So `2^s ≤ n·2^{β(R_c(n))}`, and `β(R_c(n)) ≥ ⌊2n/5⌋ - log n`. The growth rate of `G` is the golden ratio, so `log β(⌊n/2⌋) = (0.347... + o(1))n`, and `0.4/0.347... = 1.15...`.

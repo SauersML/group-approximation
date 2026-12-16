@@ -8,7 +8,7 @@ One fresh reader checked the page and sections 1 to 5 of the proof line by line,
 
 **Changed after the report.**
 
-- The former open question 1 ("is there a group in which the lower bound is not right?") was easy: the reader gave the lamplighter examples. They are now Theorem 3 and section 6. The prover wrote this section and checked it by hand, and counted balls exactly in three cases (quotients 1.32, 1.57 and 1.75 for `M = 2, 4, 8` and `s = 2M`); nobody else has read section 6.
+- The former open question 1 ("is there a group in which the lower bound is not right?") was easy: the reader gave lamplighter examples. The prover wrote them out. They are not part of this review; they are a claim of their own, [some-lamplighters-need-nearly-the-whole-distance](../research/some-lamplighters-need-nearly-the-whole-distance.md).
 - "For most `n`" was false for virtually cyclic groups; now restricted.
 - The paper of Dranishnikov and Schroeder was described wrongly; corrected.
 - A factor `β(R)` was missing in a count in section 5; the case `n = 0` in (E1) is now mentioned; three small wordings.
