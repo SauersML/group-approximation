@@ -78,7 +78,7 @@ The score gives a distance: `d(G, H)` is the larger of `-log c(G|H)` and `-log c
 3. **A short list.** For graphs, "not planar" means "contains one of two graphs". Is there a countable list of nonsofic groups such that every nonsofic group is above one of them? A first step: do this for groups whose sofic radical is finite of prime order `p`, such as the `p`-fold covers.
 4. **Which numbers are shares of finitely presented groups?** All fractions `m/k` are. Is there an irrational one? ([Exact question, with a formula to start from](../../research/some-share-of-finitely-presented-groups-is-irrational.md).)
 5. **Does genus matter?** Is the `m`-fold cover in genus `g + 1` below the one in genus `g`?
-6. **Is the degree an invariant of measure equivalence?** Finite index and amenable quotients do not change it.
+6. **Is the degree an invariant of measure equivalence?** Answered on 16 December: no, given Thom's preprint ([page](../../research/imitation-degree-is-a-measure-equivalence-invariant.md)). Finite index and amenable quotients do not change it. For torsion-free groups the question is open.
 7. **Is there a curve of groups?** Can one change a group continuously, in the distance above? By our theorem at least one end of such a curve must have a nontrivial sofic quotient ([exact question](../../research/some-curve-of-groups-exists.md)).
 
 Also open: a version with unitary matrices, and the number of points that good models need.

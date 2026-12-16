@@ -27,7 +27,7 @@ artifacts:
 
 **The same question for the stronger relation.** For "below in one piece", which means `c(G|H) = 1`, a minimal nonsofic group exists if and only if the smallest obstructions to soficity stay bounded below some nonsofic group (`bounded-obstructions-give-minimal-nonsofic-groups`). That proof does not work for the relation `<=` of this claim.
 
-**Sub-questions.** `nonsofic-group-strictly-below-binary-lamps`, `nonsofic-degrees-have-a-countable-base`, `binary-lamp-degree-does-not-depend-on-the-pair`, `some-share-of-finitely-presented-groups-is-irrational`, `imitation-degree-is-a-measure-equivalence-invariant`. Answered: `some-imitation-share-is-irrational`, with yes.
+**Sub-questions.** `nonsofic-group-strictly-below-binary-lamps`, `nonsofic-degrees-have-a-countable-base`, `binary-lamp-degree-does-not-depend-on-the-pair`, `some-share-of-finitely-presented-groups-is-irrational`. Answered: `some-imitation-share-is-irrational`, with yes; `imitation-degree-is-a-measure-equivalence-invariant`, with no.
 
 **A separate question** is `approximation-classes-have-only-known-inclusions`, which compares classes of groups and not single groups.
 

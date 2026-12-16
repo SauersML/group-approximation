@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 400" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Left: a small loop of four steps moves the hand of a clock by one unit. Middle: a clock whose turn is 3 units comes back after 3 loops; a clock whose turn is 1 plus root 3 units never does. Right: a very long circle cut into two halves by two cuts.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<rect width="910" height="400" fill="#ffffff"/>
+<line x1="290" y1="60" x2="290" y2="370" stroke="#d5dbe3"/><line x1="622" y1="60" x2="622" y2="370" stroke="#d5dbe3"/>
+<text x="150.0" y="34.0" font-size="17" fill="#1b2430" text-anchor="middle" font-weight="bold">One small loop</text>
+<line x1="108.0" y1="235.0" x2="198.0" y2="235.0" stroke="#2f6fb2" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="215.0" y1="222.0" x2="215.0" y2="132.0" stroke="#2f6fb2" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="202.0" y1="115.0" x2="112.0" y2="115.0" stroke="#2f6fb2" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="95.0" y1="128.0" x2="95.0" y2="218.0" stroke="#2f6fb2" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="155.0" y="255.0" font-size="15" fill="#2f6fb2" text-anchor="middle" font-weight="normal">x</text>
+<text x="230.0" y="180.0" font-size="15" fill="#2f6fb2" text-anchor="start" font-weight="normal">y</text>
+<text x="155.0" y="105.0" font-size="15" fill="#2f6fb2" text-anchor="middle" font-weight="normal">x back</text>
+<text x="80.0" y="180.0" font-size="15" fill="#2f6fb2" text-anchor="end" font-weight="normal">y back</text>
+<circle cx="95.0" cy="235.0" r="6" fill="#1b2430" stroke="#1b2430" stroke-width="0"/>
+<circle cx="215.0" cy="235.0" r="6" fill="#1b2430" stroke="#1b2430" stroke-width="0"/>
+<circle cx="215.0" cy="115.0" r="6" fill="#1b2430" stroke="#1b2430" stroke-width="0"/>
+<circle cx="95.0" cy="115.0" r="6" fill="#1b2430" stroke="#1b2430" stroke-width="0"/>
+<circle cx="70.0" cy="310.0" r="26" fill="#ffffff" stroke="#1b2430" stroke-width="2"/>
+<line x1="70.0" y1="310.0" x2="70.0" y2="289.2" stroke="#1b2430" stroke-width="3"/>
+<circle cx="70.0" cy="310.0" r="2.2" fill="#1b2430" stroke="#1b2430" stroke-width="0"/>
+<circle cx="170.0" cy="310.0" r="26" fill="#ffffff" stroke="#1b2430" stroke-width="2"/>
+<line x1="170.0" y1="310.0" x2="188.0" y2="320.4" stroke="#c2512f" stroke-width="3"/>
+<circle cx="170.0" cy="310.0" r="2.2" fill="#1b2430" stroke="#1b2430" stroke-width="0"/>
+<line x1="104.0" y1="310.0" x2="134.0" y2="310.0" stroke="#1b2430" stroke-width="2" marker-end="url(#a)"/>
+<text x="70.0" y="354.0" font-size="13" fill="#5b6675" text-anchor="middle" font-weight="normal">before</text>
+<text x="170.0" y="354.0" font-size="13" fill="#5b6675" text-anchor="middle" font-weight="normal">after</text>
+<text x="150.0" y="382.0" font-size="14" fill="#1b2430" text-anchor="middle" font-weight="normal">the hand has moved by one unit</text>
+<text x="450.0" y="34.0" font-size="17" fill="#1b2430" text-anchor="middle" font-weight="bold">Does the hand ever come back?</text>
+<circle cx="370.0" cy="165.0" r="58" fill="#ffffff" stroke="#1b2430" stroke-width="2"/>
+<circle cx="370.0" cy="107.0" r="5" fill="#2f6fb2" stroke="#2f6fb2" stroke-width="0"/>
+<text x="370.0" y="97.0" font-size="13" fill="#5b6675" text-anchor="middle" font-weight="normal">0</text>
+<circle cx="420.2" cy="194.0" r="5" fill="#2f6fb2" stroke="#2f6fb2" stroke-width="0"/>
+<text x="433.2" y="206.5" font-size="13" fill="#5b6675" text-anchor="middle" font-weight="normal">1</text>
+<circle cx="319.8" cy="194.0" r="5" fill="#2f6fb2" stroke="#2f6fb2" stroke-width="0"/>
+<text x="306.8" y="206.5" font-size="13" fill="#5b6675" text-anchor="middle" font-weight="normal">2</text>
+<text x="370.0" y="262.0" font-size="14" fill="#1b2430" text-anchor="middle" font-weight="normal">a turn is 3 units</text>
+<text x="370.0" y="282.0" font-size="14" fill="#2f6fb2" text-anchor="middle" font-weight="normal">after 3 loops: yes</text>
+<circle cx="530.0" cy="165.0" r="58" fill="#ffffff" stroke="#1b2430" stroke-width="2"/>
+<circle cx="530.0" cy="107.0" r="5" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="573.3" cy="203.6" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="472.4" cy="171.5" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="563.5" cy="117.7" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="543.0" cy="221.5" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="479.2" cy="137.0" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="584.7" cy="145.7" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="507.9" cy="218.6" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="504.7" cy="112.8" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="585.8" cy="180.9" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="481.0" cy="196.0" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="539.5" cy="107.8" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="566.3" cy="210.2" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="472.1" cy="162.0" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="570.8" cy="123.8" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="533.5" cy="222.9" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="484.5" cy="129.0" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="587.1" cy="155.0" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="499.4" cy="214.3" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="513.6" cy="109.4" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="582.4" cy="189.9" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="476.6" cy="187.5" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="548.8" cy="110.1" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="558.4" cy="215.6" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="473.4" cy="152.5" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="577.1" cy="131.1" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="523.9" cy="222.7" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="491.0" cy="122.1" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="588.0" cy="164.5" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="491.7" cy="208.6" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="523.0" cy="107.4" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="577.6" cy="198.1" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="473.6" cy="178.4" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="557.6" cy="114.0" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="549.7" cy="219.6" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="476.2" cy="143.3" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="582.0" cy="139.3" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="514.5" cy="220.9" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="498.6" cy="116.2" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<circle cx="587.3" cy="174.1" r="3" fill="#c2512f" stroke="#c2512f" stroke-width="0"/>
+<text x="530.0" y="262.0" font-size="14" fill="#1b2430" text-anchor="middle" font-weight="normal">a turn is 1 + √3 units</text>
+<text x="530.0" y="282.0" font-size="14" fill="#c2512f" text-anchor="middle" font-weight="normal">never</text>
+<line x1="370.0" y1="300.0" x2="370.0" y2="318.0" stroke="#2f6fb2" stroke-width="2" marker-end="url(#a)"/>
+<line x1="530.0" y1="300.0" x2="530.0" y2="318.0" stroke="#c2512f" stroke-width="2" marker-end="url(#a)"/>
+<text x="370.0" y="340.0" font-size="14" fill="#1b2430" text-anchor="middle" font-weight="normal">finite worlds exist,</text>
+<text x="370.0" y="359.0" font-size="14" fill="#1b2430" text-anchor="middle" font-weight="normal">without any mistake</text>
+<text x="530.0" y="340.0" font-size="14" fill="#1b2430" text-anchor="middle" font-weight="normal">every finite world is wrong</text>
+<text x="530.0" y="359.0" font-size="14" fill="#1b2430" text-anchor="middle" font-weight="normal">at a fixed share of places</text>
+<text x="765.0" y="34.0" font-size="17" fill="#1b2430" text-anchor="middle" font-weight="bold">Why not</text>
+<path d="M765.0 87.0 A78 78 0 0 1 765.0 243.0" fill="none" stroke="#2f6fb2" stroke-width="11"/>
+<path d="M765.0 243.0 A78 78 0 0 1 765.0 87.0" fill="none" stroke="#9fb4cc" stroke-width="11"/>
+<line x1="765.0" y1="74.0" x2="765.0" y2="100.0" stroke="#c2512f" stroke-width="3"/>
+<line x1="765.0" y1="230.0" x2="765.0" y2="256.0" stroke="#c2512f" stroke-width="3"/>
+<text x="765.0" y="157.0" font-size="13" fill="#5b6675" text-anchor="middle" font-weight="normal">a very long</text>
+<text x="765.0" y="175.0" font-size="13" fill="#5b6675" text-anchor="middle" font-weight="normal">circle</text>
+<text x="779.0" y="71.0" font-size="13" fill="#c2512f" text-anchor="middle" font-weight="normal">cut</text>
+<text x="779.0" y="271.0" font-size="13" fill="#c2512f" text-anchor="middle" font-weight="normal">cut</text>
+<text x="765.0" y="300.0" font-size="14" fill="#1b2430" text-anchor="middle" font-weight="normal">Right clocks could be unrolled to</text>
+<text x="765.0" y="319.0" font-size="14" fill="#1b2430" text-anchor="middle" font-weight="normal">long circles. A piece that cannot be</text>
+<text x="765.0" y="338.0" font-size="14" fill="#1b2430" text-anchor="middle" font-weight="normal">cut cheaply goes all the way round.</text>
+<text x="765.0" y="357.0" font-size="14" fill="#1b2430" text-anchor="middle" font-weight="normal">But two cheap cuts halve the circle.</text>
+</svg>
