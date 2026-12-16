@@ -8,7 +8,9 @@ distinct_from:
   fpbs-weak-topology-cost-lsc-envelope-is-group-cost: in the weak topology on actions cheap actions are dense everywhere, which is item 1 there; this is the corresponding statement in the space of classes, where it is not automatic because the class map is not continuous.
 ---
 
-**OPEN.** Let Γ be an infinite finitely generated group and s a nontrivial Bernoulli shift.
+**OPEN.** (2026-12-16: this and `fpbs-bernoulli-weak-class-cost-lsc` are not both true. For the rank-100 amalgam of `fpbs-rank-100-amalgam-has-no-fixed-price` the group has cost 1 and the Bernoulli shift has larger cost. If both held, free actions with cost tending to 1 would converge to the Bernoulli class, and lower semicontinuity would give the shift cost 1. At least one of the two fails; which one, or whether both do, is open.)
+
+Let Γ be an infinite finitely generated group and s a nontrivial Bernoulli shift.
 For every ε > 0, s̃ lies in the closure, in F̃R(Γ,X,μ), of {ã : a free, C(a) < C(Γ) + ε}.
 
 Each set {ã : C(a) < r} is open in F̃R (`burton-kechris-cost-usc-and-maximum-action`, item 5),
@@ -44,6 +46,12 @@ for restrictions to finite-index subgroups gives C(s|N) − 1 = [Γ:N](C(s) − 
 to a set of measure 1/[Γ:N] rescales cost − 1 by the same factor. So C(s × Γ/N) = C(s). It dies
 at the index formula: profinite-type long-range structure is invisible to cost. The approximants
 need cheapness that is not a finite-index or stable rescaling of s.
+
+**Correction (2026-12-16).** The paragraph above is wrong. The induction formula of Gaboriau is about the smallest cost of
+a group; for a single action one only has C(s|N) − 1 ≤ [Γ:N](C(s) − 1). So C(s × Γ/N) ≤ C(s), and this can be
+strict: OpenAI's theorem (`fpbs-rank-100-amalgam-has-no-fixed-price`) is such a case, with N the preimage of MZ under the map to Z. But these cheap
+products do not approach the Bernoulli class for that group either. Their cost tends to the group cost only for M → ∞, and
+then half of the heights form an almost invariant set, which `fpbs-bernoulli-class-approximants-are-almost-ergodic` excludes.
 
 Shape of what is left. By the first two attempts, approximants have to be ergodic-dominated and
 not weakly contained in s. They also need cheap generating graphings, so they are closer to

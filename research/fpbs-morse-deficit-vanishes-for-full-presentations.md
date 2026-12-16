@@ -3,6 +3,8 @@ rg: 2
 id: fpbs-morse-deficit-vanishes-for-full-presentations
 kind: claim
 title: Well-founded Morse matchings over short trivial words almost exhaust the cycle dimension of every Bernoulli Cayley graphing
+refuted_by:
+  - usual-cost-rules-fail-together-with-fixed-price
 artifacts:
   - research/artifacts/fpbs/docs/bernoulli-morse-collapse-criterion.md
   - research/artifacts/fpbs/docs/dual-forest-morse-matching-one-relator.md
@@ -12,7 +14,9 @@ distinct_from:
   fpbs-bernoulli-morse-collapse-criterion: that proves the criterion and the limit formula; this is the open assertion that the limit is zero
 ---
 
-**OPEN.** For every infinite group `Gamma` with a finite generating set `S`,
+**REFUTED (2026-12-16)** by `usual-cost-rules-fail-together-with-fixed-price`, item 4: for the rank-100 amalgam the Bernoulli shift has cost above `1 + beta_1^(2)`, so the deficits stay above a positive number. The instances below where the limit is 0 are not touched. The main input is the theorem of OpenAI, *A group without fixed price*, 5 October 2026, not refereed (`fpbs-rank-100-amalgam-has-no-fixed-price`). The text below was written while this was open.
+
+**Statement (false).** For every infinite group `Gamma` with a finite generating set `S`,
 
 ```text
 lim_{L -> infinity} m(P_L) = 0.

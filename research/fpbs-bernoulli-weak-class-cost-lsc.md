@@ -8,7 +8,9 @@ distinct_from:
   fpbs-bernoulli-weak-class-cheap-approximability: that asks whether cheap classes accumulate at s̃; this asks whether cost can jump down in the limit at s̃.
 ---
 
-**OPEN.** Let Γ be an infinite finitely generated group, s a nontrivial Bernoulli shift of Γ,
+**OPEN.** (2026-12-16: this and `fpbs-bernoulli-weak-class-cheap-approximability` are not both true. For the rank-100 amalgam of `fpbs-rank-100-amalgam-has-no-fixed-price` the group has cost 1 and the Bernoulli shift has larger cost. If both held, free actions with cost tending to 1 would converge to the Bernoulli class, and lower semicontinuity would give the shift cost 1. At least one of the two fails; which one, or whether both do, is open.)
+
+Let Γ be an infinite finitely generated group, s a nontrivial Bernoulli shift of Γ,
 and F̃R(Γ,X,μ) the compact metrizable space of free weak-equivalence classes (Abért–Elek
 topology). Then for every sequence of free actions a_n with ã_n → s̃ in F̃R,
 

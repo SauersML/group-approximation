@@ -3,13 +3,17 @@ rg: 2
 id: fpbs-cost-lsc-at-bernoulli-shift-measures
 kind: claim
 title: Cost is lower semicontinuous at the uniform Bernoulli measure along essentially free ergodic shift measures of every infinite finitely generated group
+refuted_by:
+  - usual-cost-rules-fail-together-with-fixed-price
 distinct_from:
   fpbs-fixed-price-iff-cost-lsc-at-bernoulli: that is the drafted equivalence (OPEN pending a full referee pass) of this statement with fixed price for finitely generated groups; this is the open statement itself.
   semicontinuous-invariants-blind-above-rokhlin-supremum: that constrains invariants that are already semicontinuous; this asks whether cost is.
   fpbs-free-action-cost-at-least-bernoulli-cost: that is the direct lower bound C(a) >= C(b) for every free action; this is the equivalent topological statement at the point lambda^G, whose failures have a single-action normal form and which admits no window-local proof.
 ---
 
-**OPEN.** Let `G` be an infinite finitely generated group and `L` a finite set with `|L| >= 2`
+**REFUTED (2026-12-16)** by `usual-cost-rules-fail-together-with-fixed-price`, item 3: for the rank-100 amalgam there are free ergodic measures that converge to the Bernoulli measure and all have the same, smaller cost. The proof uses the models of Seward and does not use `fpbs-fixed-price-iff-cost-lsc-at-bernoulli`. The main input is the theorem of OpenAI, *A group without fixed price*, 5 October 2026, not refereed (`fpbs-rank-100-amalgam-has-no-fixed-price`). The text below was written while this was open.
+
+**Statement (false).** Let `G` be an infinite finitely generated group and `L` a finite set with `|L| >= 2`
 and uniform measure `lambda`. If `nu_n` are essentially free ergodic `G`-invariant measures on
 `L^G` with `nu_n -> lambda^G` weak*, then `liminf_n C(nu_n) >= C(lambda^G)`.
 

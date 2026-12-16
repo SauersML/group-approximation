@@ -3,6 +3,8 @@ rg: 2
 id: fpbs-relative-fixed-price-free-pairs
 kind: claim
 title: For a free action of a finitely generated free group, the relative cost over a nontrivial finitely generated subgroup is at most the positive part of the rank difference
+refuted_by:
+  - usual-cost-rules-fail-together-with-fixed-price
 distinct_from:
   fpbs-relative-fixed-price-fg-pairs: that is the general finitely generated pair statement; this is its free-pair case, which by Gaboriau's fixed price for free groups is stated with ranks and unconditionally implies finite cost for locally free groups.
   fpbs-mal-bernoulli-single-stage-floor: that conjectures a positive floor at the pair (F_2, <a, bab^-2>) for one action; this claim implies the floor fails.
@@ -12,7 +14,9 @@ artifacts:
   - research/artifacts/fpbs-fold-bootstrap-seeding-2026-09-17.md
 ---
 
-**OPEN.** Let `K ≤ L` be nontrivial finitely generated free groups, and let
+**REFUTED (2026-12-16)** by `usual-cost-rules-fail-together-with-fixed-price`, item 5: a free group of rank 100 with a free subgroup of rank 100, acting on the Bernoulli shift of the rank-100 amalgam, has positive relative cost. Other malnormal pairs stay open, among them `<a, bab^{-2}> <= F_2`. The route from this claim to `fpbs-locally-free-free-actions-have-finite-cost` is dead, and that claim stays open. The main input is the theorem of OpenAI, *A group without fixed price*, 5 October 2026, not refereed (`fpbs-rank-100-amalgam-has-no-fixed-price`). The text below was written while this was open.
+
+**Statement (false).** Let `K ≤ L` be nontrivial finitely generated free groups, and let
 `a` be a free p.m.p. action of `L`. Prove
 
 ```text

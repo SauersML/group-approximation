@@ -3,6 +3,8 @@ rg: 2
 id: fpbs-finite-cost-groups-free-actions-have-finite-cost
 kind: claim
 title: If a countable group has a free action of finite cost, then all its free actions have finite cost
+refuted_by:
+  - one-action-has-cost-one-and-bernoulli-has-infinite-cost
 distinct_from:
   fpbs-locally-free-free-actions-have-finite-cost: that is the special case of locally free groups with finite c*, where finite cost of one free action already forces cost c*; this is the statement for every countably infinite group of finite cost.
   fpbs-countable-groups-have-fixed-pseudocost: that compares pseudocosts of free actions; this asks only that no free action has infinite cost when some free action has finite cost. Neither implies the other by any known argument.
@@ -12,7 +14,9 @@ artifacts:
   - research/artifacts/fpbs/docs/fixed-price-countable-passage.md
 ---
 
-**OPEN.** Let `Γ` be a countably infinite group with `C(Γ) < ∞`, that is, with
+**REFUTED (2026-12-16)** by `one-action-has-cost-one-and-bernoulli-has-infinite-cost`: infinitely many copies of the rank-100 amalgam, glued along one infinite cyclic group, have a free action of cost 1, and their Bernoulli shift has infinite cost. For locally free groups the question stays open. The main input is the theorem of OpenAI, *A group without fixed price*, 5 October 2026, not refereed (`fpbs-rank-100-amalgam-has-no-fixed-price`). The text below was written while this was open.
+
+**Statement (false).** Let `Γ` be a countably infinite group with `C(Γ) < ∞`, that is, with
 some free p.m.p. action of finite cost. Prove that every free p.m.p. action of
 `Γ` has finite cost.
 

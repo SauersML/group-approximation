@@ -11,7 +11,9 @@ artifacts:
   - experiments/malnormal-stage-absorption-2026-09-17/results.txt
 ---
 
-**OPEN.** Assume every infinite finitely generated group has fixed price. Prove that every countably infinite group does. The original finite-routing arguments use finitely many generator demands. Section 9 of the conditional-traffic artifact now extends the variational identities to arbitrary countable groups when the base action has finite cost, by explicitly paying a generating graphing's unprocessed tail. It does not produce vanishing defect from the finitely generated Fixed Price hypothesis, or handle a finite-cost source over an infinite-cost base. No route establishes the passage.
+**TRUE, BUT EMPTY (2026-12-16)**, by `fpbs-fixed-price-countable-from-finitely-generated-empty`. The assumption "every infinite finitely generated group has fixed price" is false (OpenAI, 5 October 2026, not refereed; `fpbs-rank-100-amalgam-has-no-fixed-price`). So the implication holds for a trivial reason and says nothing about any group. Do not use it as a result. What is left of the idea, and open: can one pass from the finitely generated subgroups of *one* group to that group? The text below was written while the assumption was open.
+
+**Statement.** Assume every infinite finitely generated group has fixed price. Prove that every countably infinite group does. The original finite-routing arguments use finitely many generator demands. Section 9 of the conditional-traffic artifact now extends the variational identities to arbitrary countable groups when the base action has finite cost, by explicitly paying a generating graphing's unprocessed tail. It does not produce vanishing defect from the finitely generated Fixed Price hypothesis, or handle a finite-cost source over an infinite-cost base. No route establishes the passage.
 
 ## Attempts
 

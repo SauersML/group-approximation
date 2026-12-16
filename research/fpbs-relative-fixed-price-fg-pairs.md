@@ -3,6 +3,8 @@ rg: 2
 id: fpbs-relative-fixed-price-fg-pairs
 kind: claim
 title: For a free action of a finitely generated group, the relative cost over an infinite finitely generated subgroup is at most the positive part of the cost difference
+refuted_by:
+  - usual-cost-rules-fail-together-with-fixed-price
 distinct_from:
   fpbs-relative-fixed-price-free-pairs: that is the special case of free pairs, where the costs are ranks and the statement needs no fixed price hypothesis to be read; this is the general finitely generated statement used against shape (B) of Theorem G.
   fpbs-infinite-contact-zero-relative-cost: that proves relative cost 0 under infinite contacts; this asks for a cost-difference bound for every pair, and its content is in the finite-contact (malnormal) case.
@@ -12,7 +14,9 @@ artifacts:
   - research/artifacts/fpbs-relative-fixed-price-decomposition-2026-09-17.md
 ---
 
-**OPEN.** Let `K ≤ L` be finitely generated groups with `K` infinite, and let
+**REFUTED (2026-12-16)** by `usual-cost-rules-fail-together-with-fixed-price`, item 5: a free group of rank 100 with a free subgroup of rank 100, acting on the Bernoulli shift of the rank-100 amalgam. The main input is the theorem of OpenAI, *A group without fixed price*, 5 October 2026, not refereed (`fpbs-rank-100-amalgam-has-no-fixed-price`). The text below was written while this was open.
+
+**Statement (false).** Let `K ≤ L` be finitely generated groups with `K` infinite, and let
 `a` be a free p.m.p. action of `L`. Prove
 
 ```text
