@@ -6158,6 +6158,16 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.ExtensionAbs
 import GroupApproximation.Manuscript.NonMFNotes.Full.TWWKK.QalgStabMuAux
 import GroupApproximation.Manuscript.NonMFNotes.Full.TWWKK.QalgStabMuCore
 import GroupApproximation.Manuscript.NonMFNotes.Full.TWWKK.QalgStabMuLaws
+import GroupApproximation.NaiveEntropy.Answer
+import GroupApproximation.NaiveEntropy.Countable
+import GroupApproximation.NaiveEntropy.Doubling
+import GroupApproximation.NaiveEntropy.FixedPart
+import GroupApproximation.NaiveEntropy.Growth
+import GroupApproximation.NaiveEntropy.Labels
+import GroupApproximation.NaiveEntropy.Statement
+import GroupApproximation.NaiveEntropy.Topological
+import GroupApproximation.NaiveEntropy.Translate
+import GroupApproximation.NaiveEntropy.Weights
 import GroupApproximation.TwoTapes.Active
 import GroupApproximation.TwoTapes.Bridge
 import GroupApproximation.TwoTapes.Cells
