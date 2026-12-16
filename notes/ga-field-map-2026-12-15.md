@@ -101,7 +101,7 @@ group exists that is not weakly sofic.
 | # | Question | Status today | Here | To finish |
 |---|---|---|---|---|
 | 6.1 | Is every measure-preserving action of a sofic group sofic? (Paunescu) | No. Kun-Thom arXiv:2608.06222v3, Cor. 3.2 | `sofic-groups-in-paunescu-sofic-action-class`: refuted by citation. This repository adds that commuting sofic actions need not combine, `commuting-sofic-actions-need-not-combine`: Lean | Nothing for existence |
-| 6.2 | Does SL_3(Z) have a nonsofic action? | I found no answer | `sl3z-admits-nonsofic-action`: open; the action on unimodular lattices is sofic | A seed action |
+| 6.2 | Does SL_3(Z) have a nonsofic action? | I found no answer. For SL_d(Z), d at least 6: yes, given arXiv:2612.24298 (unrefereed) | `sl3z-admits-nonsofic-action`: open; the action on unimodular lattices is sofic. `sl6z-has-nonsofic-doubles-and-mixing-actions`: established from that preprint. `ga-actions` works on SL_3(Z) | Stability of SL_3(Z) in finite actions would be enough, see the attempts in the claim |
 | 6.3 | How hard is it to recognize soficity from a finite presentation? | I found no paper on it | Upper bound Pi-0-2, and complete for recursive presentations: written. `sofic-recognition-finite-presentations-is-pi2-complete`: open | A compiler that keeps the positive branch sofic |
 | 6.4 | The same for MF and hyperlinear | I found no paper on it | MF: complete for finite presentations, written. Hyperlinear: undecidable, written | Exact level for hyperlinear |
 
