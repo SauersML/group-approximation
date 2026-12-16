@@ -1,7 +1,7 @@
 # Inscribed square problem: what was tried, what died, what is only evidence (2026-12-15)
 
 Root claim: `op-squarepeg-every-jordan-curve` (open). Proved here: `op-squarepeg-mod2-count-lemma`, `op-squarepeg-local-index-of-wild-set`, `op-squarepeg-paired-wild-arcs`,
-`op-squarepeg-symmetric-curves`, `op-squarepeg-locally-monotone`, `op-squarepeg-spiral-loses-odd-count`. *Cyclic* square: the corners appear along the curve in their order round the square.
+`op-squarepeg-cone-cut-points`, `op-squarepeg-symmetric-curves`, `op-squarepeg-locally-monotone`, `op-squarepeg-spiral-loses-odd-count`. *Cyclic* square: the corners appear along the curve in their order round the square.
 
 ## Where continuity costs something
 
@@ -23,8 +23,8 @@ For curves of finite length this is the area swept between the corners (Greene a
 
 ## Ideas not carried out (nothing here is proved)
 
-- *Cone cuts.* If each arm at a wild point has cut points tending to it at which the rest of the arm towards the point stays in a cone of opening less than a right angle, and the two arms have different tangent rays, then cutting there with
-  straight chords should create no small squares, so the germ should lose an even number. This would settle one wild point of this kind.
+- *Two arms with the same tangent ray.* `op-squarepeg-cone-cut-points` needs two different tangent rays. For a cusp whose arms both have cone cuts, squares with corners on both arms are not excluded. If the two arms are far apart compared with their thickness, one
+  can try to show that the index is a sum of one contribution of each arm.
 - *One wild point in general.* A curve without a square and with a single wild point must have index `1` there and swept areas that do not converge. A spiral with infinite swept area and
   index `1` is the simplest germ for which neither method says anything. This is the best next target. Read first the unrefereed papers https://zenodo.org/records/25166552 and https://zenodo.org/records/24790568 (December 2026), which claim squares near the centre of monotone spirals with infinite swept area; we did not check them. If they are right, a
 candidate for a counterexample needs arms that turn back again and again.

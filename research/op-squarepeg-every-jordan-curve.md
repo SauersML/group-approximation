@@ -20,7 +20,8 @@ Zenodo (O. Paloviita, for example https://doi.org/10.5281/zenodo.24785018) lists
 - curves symmetric about a point or about a line: `op-squarepeg-symmetric-curves`;
 - large area compared with the diameter, for finite length: `op-squarepeg-area-forces-rectangles`;
 - two Lipschitz graphs: `op-squarepeg-lipschitz-graph-pairs`;
-- curves whose wild part comes in similar pairs, or has a local symmetry: `op-squarepeg-paired-wild-arcs`.
+- curves whose wild part comes in similar pairs, or has a local symmetry: `op-squarepeg-paired-wild-arcs`;
+- curves with finitely many wild points, each with two different tangent rays and cone cuts: `op-squarepeg-cone-cut-points`.
 
 **What is lost for continuous curves.** Smooth curves approximating `J` carry squares, but these can shrink to a
 point. Two invariants are used to stop this. The first is the number of squares mod 2, made precise in
