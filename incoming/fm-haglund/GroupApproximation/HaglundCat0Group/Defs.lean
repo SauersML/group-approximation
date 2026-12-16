@@ -20,8 +20,8 @@ Haefliger, *Metric Spaces of Non-Positive Curvature*, written from memory.
 
 `HasCAT0Development` stands for "nonpositively curved". Every nonpositively curved complex of groups
 with a complete development has this property; that step is quoted and not proved in Lean. The same
-definitions are in the stand-alone package on the branch `palomar/haglund-cat0-group`, with all
-remarks on their scope in its file `Challenge.lean`.
+definitions are in the stand-alone package `haglund-cat0-group` on the branch `palomar-packages`,
+with all remarks on their scope in its file `HaglundCat0Group/Challenge.lean`.
 -/
 
 @[expose] public section

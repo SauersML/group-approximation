@@ -1,4 +1,4 @@
-# fm-haglund, 2026-12-16 16:09: CAT(0) group, simple complexes of groups: all parts
+# fm-haglund, 2026-12-16 17:41: CAT(0) group, simple complexes of groups: all parts
 GroupApproximation.HaglundCat0Group.Defs
 GroupApproximation.HaglundCat0Group.Comparison
 GroupApproximation.HaglundCat0Group.FixedPoint
