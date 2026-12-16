@@ -11,6 +11,10 @@ artifacts:
   - notes/new-branches/life-after-sofic.md
 ---
 
+**In plain words.** Take a sequence of groups that agree with one fixed group on larger and larger finite pieces. In the limit, do they also agree with it on how much a given matrix sends to zero, even if none of them has finite models?
+
+**What an answer makes possible.** One could still study every group through its neighbours, without any finite model.
+
 **OPEN.** Let `F` be a free group of finite rank, let `N_k` and `N` be normal subgroups such that every finite subset of `F` meets `N_k` and `N` in the same set for all large `k`, and let `A` be a matrix over `Z[F]`. Is it true that
 
     dim ker(A on l^2(F/N_k)^n)  ->  dim ker(A on l^2(F/N)^n) ?
@@ -28,6 +32,8 @@ Here `dim` is von Neumann dimension, which exists for every group.
 - It is equivalent to a uniform statement: for every `A`, the spectral mass of `A^*A` in `(0, delta)` tends to `0` with `delta`, uniformly over all quotients of `F` (item 4 there).
 
 Checked on 2026-12-16: no proof and no counterexample found in this graph or on the web.
+
+**Sub-questions.** `every-group-ring-eigenvalue-is-algebraic`, `torsion-free-integral-matrix-eigenvalue-1-over-p`. A separate main question about groups without finite models is `bernoulli-shift-entropy-classifies-for-every-group`.
 
 ## Attempts
 
