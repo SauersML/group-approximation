@@ -6413,6 +6413,11 @@ import GroupApproximation.TwoTapes.Hotel.Hidden
 import GroupApproximation.TwoTapes.Hotel.LatePatterns
 import GroupApproximation.TwoTapes.Hotel.LateRooms
 import GroupApproximation.TwoTapes.Hotel.Mixtures
+import GroupApproximation.TwoTapes.Hotel.Nine
+import GroupApproximation.TwoTapes.Hotel.NineCount
+import GroupApproximation.TwoTapes.Hotel.NineNumbers
+import GroupApproximation.TwoTapes.Hotel.NineTheorem
+import GroupApproximation.TwoTapes.Hotel.NineWords
 import GroupApproximation.TwoTapes.Hotel.Notice
 import GroupApproximation.TwoTapes.Hotel.Numbers
 import GroupApproximation.TwoTapes.Hotel.OpNorm
@@ -6424,6 +6429,7 @@ import GroupApproximation.TwoTapes.Hotel.Paths
 import GroupApproximation.TwoTapes.Hotel.Patterns
 import GroupApproximation.TwoTapes.Hotel.QuietSpaces
 import GroupApproximation.TwoTapes.Hotel.Rooms
+import GroupApproximation.TwoTapes.Hotel.Six
 import GroupApproximation.TwoTapes.Hotel.Ten
 import GroupApproximation.TwoTapes.Hotel.Thirteen
 import GroupApproximation.TwoTapes.Hotel.Unbeaten
@@ -6452,6 +6458,7 @@ import GroupApproximation.TwoTapes.Lamps.NoLamps
 import GroupApproximation.TwoTapes.Lamps.Programs
 import GroupApproximation.TwoTapes.Lamps.Reflection
 import GroupApproximation.TwoTapes.Lamps.Round
+import GroupApproximation.TwoTapes.Lamps.SelfRun
 import GroupApproximation.TwoTapes.Lamps.Signed
 import GroupApproximation.TwoTapes.Lamps.Smooth
 import GroupApproximation.TwoTapes.Lamps.Text
