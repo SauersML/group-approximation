@@ -10,8 +10,7 @@ distinct_from:
 ---
 
 **SOLVED, positively (checked 2026-12-15).** The factors are even isomorphic,
-by `free-group-factors-are-all-isomorphic` (preprints and a Lean statement, not
-refereed). The text below is the record from before.
+by `free-group-factors-are-all-isomorphic`. The text below is the record from before.
 
 Verbatim, Goldbring–Pi arXiv:2305.08168 (Question `foeequestion`):
 "Is $L(\F_m) \equiv L(\F_n)$ for some (or all) distinct $m, n\geq 2$?"

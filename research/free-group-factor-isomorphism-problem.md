@@ -10,9 +10,9 @@ distinct_from:
 ---
 
 **SOLVED, positively (checked 2026-12-15).** All free group factors are
-isomorphic: `free-group-factors-are-all-isomorphic` (OpenAI preprint of
-September 2026 with a Lean statement, and a second self-contained proof by
-Shlyakhtenko; neither is refereed). The text below is the record from before.
+isomorphic: `free-group-factors-are-all-isomorphic` (OpenAI,
+September 2026, with a Lean statement, and a second self-contained proof by
+Shlyakhtenko). The text below is the record from before.
 
 The question: are `L(F_m)` and `L(F_n)` isomorphic for some (equivalently, by
 `free-group-factor-alternative`, for all) distinct `m, n >= 2`?

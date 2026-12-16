@@ -2,10 +2,11 @@
 rg: 2
 id: first-l2-betti-positive-iff-free-absorption
 kind: claim
-title: For finitely presented sofic ICC groups, L(G) = L(G * Z) holds exactly when the first L2-Betti number of G is positive
+title: For countable sofic ICC groups, L(G) = L(G * Z) holds exactly when the first L2-Betti number of G is positive
 root: true
 distinct_from:
-  kleinian-factor-absorbs-iff-limit-set-not-sphere: that proves the statement for convex cocompact Kleinian groups; this is the general question.
+  three-manifold-factor-absorbs-iff-euler-negative: that proves the statement for torsion-free 3-manifold groups; this is the general question.
+  kleinian-factor-absorbs-iff-limit-set-not-sphere: that is the case of Kleinian groups without cusps.
   decaying-l2-cocycles-give-free-absorption: that proves one direction under a decay assumption on the cocycles.
 ---
 
@@ -19,20 +20,34 @@ von Neumann algebra, by absorption of a free copy of `L(Z)`. ICC (all nontrivial
 conjugacy classes infinite) is needed: `F_2 x Z/2` has positive first L2-Betti number,
 but `L(F_2 x Z/2)` has a centre and `L((F_2 x Z/2) * Z)` is a factor.
 
+A positive answer in the direction "positive implies absorption" would also answer Problem
+1.2 of arXiv:2305.19463 (does positive first L2-Betti number force a free product decomposition of a
+finite index subalgebra?) for sofic ICC groups.
+
+**Where finiteness is used.** The statement makes sense for every countable group, and we
+know no counterexample among infinitely generated ones. The proofs need more. "Zero implies no
+absorption" is proved for *finitely presented* groups: the matrix count uses finitely many generators and finitely
+many relations. "Positive implies absorption" uses finite *generation* only as a convenience: the flow of
+`weighted-l2-cocycles-integrate-to-automorphisms` runs on every countable group, for a cocycle and a weight
+that satisfy its condition (W), and word length is just the easiest weight. An
+infinitely generated test that the statement passes: the union `G` of `G_1 = F_2`, `G_{n+1} = (G_n x Z) * Z`. It has
+first L2-Betti number 0, being the increasing union of the groups `G_n x Z`, and the generators of the
+factors `Z` make a central sequence, so `L(G)` has property Gamma; `L(G * Z)` does not.
+
 **Known.**
 
 - *Absorption implies `beta_1^(2)(G) > 0`* for infinite finitely presented sofic `G`: otherwise
   `L(G)` is strongly 1-bounded and `L(G * Z)` is not
   (`no-free-absorption-when-first-betti-vanishes`).
-- *Conversely* for free products of two infinite groups (Shlyakhtenko, arXiv:2610.19590), for
-  torsion-free convex cocompact Kleinian groups
-  (`kleinian-factor-absorbs-iff-limit-set-not-sphere`), and for torsion-free
+- *Both directions* for finitely generated torsion-free 3-manifold groups
+  (`three-manifold-factor-absorbs-iff-euler-negative`).
+- *Conversely* for free products of two infinite groups (Shlyakhtenko, arXiv:2610.19590), and for torsion-free
   groups with the strong Atiyah property whose exponentially decaying cocycles are
   dense (`decaying-l2-cocycles-give-free-absorption`), for example if
   `H^2(G; l^2(G))` is Hausdorff.
 
-Where I looked (2026-12-15): arXiv:2610.19590v2, the OpenAI preprint, the newest arXiv
-papers on free group factors, and two web searches. No other result on one-ended
+Where I looked (2026-12-15 and 16): arXiv:2610.19590v2, arXiv:2305.19463, the OpenAI paper, the newest arXiv
+papers on free group factors, and web searches, Zenodo included. No other result on one-ended
 groups was found.
 
 **Tests.** The equivalence passes the following ones, all with first L2-Betti number zero
@@ -66,11 +81,12 @@ or have property (T), are.
    a gap, functions of the Laplacian with exponentially decaying kernels only give
    cochains that are nearly closed, and a cochain that is not closed does not define a
    derivation on `CG`.
-3. **Groups with parabolic elements.** With `w(x) = e^{2a d(o, xo)}` and Lipschitz `f`, (W)
+3. **Groups with parabolic elements (now solved).** With `w(x) = e^{2a d(o, xo)}` and Lipschitz `f`, (W)
    fails by a factor `log |h|` for `h` in a rank two parabolic subgroup, since
-   `c_f(h)(j)` is only of size `1/|j-h|` on `Z^2`. *What would revive it:* functions `f` that
-   are flat to second order at all parabolic points, uniformly in the size of the
-   horoballs. Not worked out.
+   `c_f(h)(j)` is only of size `1/|j-h|` on `Z^2`. Lipschitz functions that are flat at all parabolic
+   points do not help: on a circle in the limit set they can be forced to be constant. *What worked:* give up a
+   little regularity. Functions with Hoelder exponent close to 1 can be constant near every cusp
+   (`decaying-cocycles-dense-for-cusped-kleinian-groups`).
 4. **Prove "zero implies no absorption" without soficity, through L2-rigidity.** One would
    like: if `G` is nonamenable and `beta_1^(2)(G) = 0` then `L(G)` is L2-rigid, or at least every
    closable derivation of `L(G)` into multiples of the coarse bimodule vanishes in
@@ -80,3 +96,9 @@ or have property (T), are.
    `G`, and `H^1(G; l^2(G)) = 0` cannot be applied. In the known cases property (T), a
    tensor splitting or property Gamma replaces this restriction. *What would revive it:* a
    way to smooth a derivation of `L(G)` so that it becomes nearly a cocycle on `G`.
+5. **Avoid the Atiyah conjecture and density with one free subgroup.** If a decaying cocycle of `G` satisfies
+   `c(a) = delta_e`, `c(b) = 0` for one free pair `a, b`, the long word argument applies directly, for `G` with torsion
+   too. *Where it breaks:* for a Kleinian group one needs a function on the orbit that is constant on every
+   coset `x<a,b>` except the trivial one. Limit sets of these cosets are not points, and every geodesic passes near boundedly spaced
+   cosets, so the collapsing used for cusps loses a fixed power at each step and the energy
+   becomes infinite. *What would revive it:* a free pair whose cosets are sparse along geodesics.

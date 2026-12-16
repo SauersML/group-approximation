@@ -3,9 +3,9 @@ rg: 2
 id: kleinian-factor-absorbs-iff-limit-set-not-sphere
 kind: claim
 title: For a torsion-free nonelementary convex cocompact Kleinian group G, L(G) = L(G * Z) holds exactly when the limit set is not the whole sphere
-root: true
 distinct_from:
   surface-group-factors-are-free-group-factors: that identifies the factors of Fuchsian groups; this treats Kleinian groups, including one-ended ones that do not split over a cyclic group, and shows absorption, not that the factor is a free group factor.
+  hyperbolic-3-manifold-absorbs-iff-infinite-volume: that is the general form, with cusps allowed; this is the case without cusps, with a shorter proof and in any dimension.
   first-l2-betti-positive-iff-free-absorption: that is the open general question; this answers it for one natural class.
 ---
 
@@ -54,6 +54,9 @@ cocompact discrete group `G` of isometries of `H^n` with critical exponent
 that fibres over the circle is a surface group whose limit set is the whole sphere,
 and its factor does absorb.
 
-**Not proved here.** Whether these `L(G)` are free group factors (known for free groups
-and, by the preprint arXiv:2609.11074, for torsion-free Fuchsian groups), and the
-case of groups with parabolic elements.
+**With cusps** the right condition is infinite volume:
+`hyperbolic-3-manifold-absorbs-iff-infinite-volume`. For all 3-manifold groups it is negative Euler
+characteristic: `three-manifold-factor-absorbs-iff-euler-negative`.
+
+**Open.** Whether these `L(G)` are free group factors. This is known for free groups and
+torsion-free Fuchsian groups (arXiv:2609.11074).
