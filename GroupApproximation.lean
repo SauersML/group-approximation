@@ -5827,6 +5827,15 @@ import GroupApproximation.GGT.VanKampen.GreendlingerLeaf.P01CellJunctionValue.Re
 import GroupApproximation.GGT.VanKampen.GreendlingerLeaf.P07LakeExclusion.LakeFillExterior
 import GroupApproximation.GGT.VanKampen.GreendlingerLeaf.P07LakeExclusion.LakeFillWalk
 import GroupApproximation.GGT.VanKampen.GreendlingerLeaf.P10ChordLift.Refinement
+import GroupApproximation.HalfEigenvalue.Cayley
+import GroupApproximation.HalfEigenvalue.Defs
+import GroupApproximation.HalfEigenvalue.Descent
+import GroupApproximation.HalfEigenvalue.Element
+import GroupApproximation.HalfEigenvalue.Kernel
+import GroupApproximation.HalfEigenvalue.Lamps
+import GroupApproximation.HalfEigenvalue.Main
+import GroupApproximation.HalfEigenvalue.ModelTests
+import GroupApproximation.HalfEigenvalue.Spectral
 import GroupApproximation.Kourovka1012.Count
 import GroupApproximation.Kourovka1012.Degree
 import GroupApproximation.Kourovka1012.FreePair
