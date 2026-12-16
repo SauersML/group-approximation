@@ -13,4 +13,4 @@ title: "A deficiency one group that satisfies the Atiyah conjecture is an ascend
 
 **The question it answers.** Part 1 confirms a conjecture of Bieri for groups that satisfy the Atiyah conjecture. Part 2 generalizes a theorem of Brown on one-relator groups with two generators.
 
-**What it gives us.** A cohomological test for being an ascending HNN extension of a free group that works for torsion-free one-relator groups with any number of generators. An ascending HNN extension of a free group is an extension of a locally free group by `Z`, so it is sofic. So the vanishing in part 2 implies that `G` is sofic.
+**What it gives us.** A cohomological test for being an ascending HNN extension of a free group that works for torsion-free one-relator groups with any number of generators. An ascending HNN extension of a free group is an extension of a locally free group by `Z`, so it is sofic. For one-relator groups soficity is known in general from another preprint (`one-relator-groups-sofic`); for groups of deficiency one as in part 1 this gives soficity whenever `Σ^1(G)` contains a nontrivial homomorphism to `Z`.

@@ -13,4 +13,4 @@ title: "Some infinite Kazhdan group is isomorphic to its own square and so split
 
 **The question it answers.** Popa asked whether for such a group the number of tensor factors in a decomposition of its von Neumann algebra into II_1 factors is bounded. No, and the same for direct products of groups.
 
-**What it gives us.** The group `H` is close to the Leavitt unit group that this repository uses often. A finitely generated infinite group can be isomorphic to its square and still have property (T).
+**What it gives us.** The group `H` is close to the Leavitt unit group that this repository uses often. A finitely generated infinite group can be isomorphic to its square and still have property (T). For finitely presented groups that are isomorphic to their square see `fp-group-isomorphic-to-its-direct-square`.
