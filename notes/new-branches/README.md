@@ -8,6 +8,7 @@ Short invitations to new questions that came out of this project.
 | [life-after-sofic.md](life-after-sofic.md) | How do we study infinite groups that cannot be approximated? |
 | [what-finite-models-were-for.md](what-finite-models-were-for.md) | What were finite models needed for? One table: true for every group, false in general, still open |
 | [typical-groups.md](typical-groups.md) | What does the typical group do? |
+| [twisted-laplacians.md](twisted-laplacians.md) | How much energy does a mistake cost? Matrices that almost obey the laws of a group act on it like a magnetic field, and the lowest energies tell whether they can be repaired |
 | [degrees-of-approximability.md](degrees-of-approximability.md) | If finite things cannot imitate a group, what else is needed? |
 | [laws-of-finiteness.md](laws-of-finiteness.md) | Which laws do finite systems obey that some infinite groups break, and can they be listed? |
 
