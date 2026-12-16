@@ -5,6 +5,11 @@ kind: claim
 title: A two-dimensional CAT(0) group without finite quotients that is not the fundamental group of any nonpositively curved simple complex of finite groups
 ---
 
+**In one sentence.** There is a CAT(0) group, in dimension two, that is not virtually the
+fundamental group of a nonpositively curved simple complex of *finite* groups. This answers
+only the last sentence of Haglund's Problem 20. The first sentence follows from examples of
+Wise and Bridson, and the negatively curved part stays open.
+
 A complex of groups is **simple** if all its twisting elements are trivial. It is
 **nonpositively curved** if it is developable and its development, with the given
 metric, is a complete CAT(0) space. All local groups here are finite, as they are
@@ -94,4 +99,7 @@ had no citation index, so papers that cite the list were not searched systematic
 text was changed along the points of the reader; that reader did not read the changed text.
 Later a second AI agent read sections 1 to 6 of the changed proof, without the paragraphs on
 the negatively curved case, and found no error. A third one pointed out that the first
-sentence follows from print and gave the argument at the end of section 6.
+sentence follows from print and gave the argument at the end of section 6. On 16 December
+2026 another AI agent looked for earlier answers again: the three papers that cite the list
+in Semantic Scholar (by title), the 2026 records of arXiv and Zenodo in the DataCite register,
+and the public list of OpenAI's papers. It found none.

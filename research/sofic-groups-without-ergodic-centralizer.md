@@ -34,6 +34,8 @@ A group is *LEF* if each finite piece of its multiplication table occurs in a fi
 - A group with property (T), a conjugate of it inside it, and elements that commute with the smaller one: this configuration is the one in the recent proofs that some groups are not sofic (OpenAI; Kun and Thom, arXiv:2608.06222). Here all pieces are LEF, the group is sofic, and only the ergodic centralizer is excluded.
 - LEF groups, and more generally initially subamenable groups, do have sofic embeddings with an ergodic centralizer (Păunescu, arXiv:1112.2195, after Kerr and Li). So the group `G` of Theorem 2 is not initially subamenable. So for ascending HNN extensions of finitely generated groups with property (T), Theorem 1 gives: such an embedding exists if and only if the group is LEF.
 
+- Another recent use of ascending HNN extensions of groups with property (T): J. Pinke, arXiv:2610.35841 (October 2026), shows that `Z[1/2]^3 x| (SL_3(Z) x Z)` is residually finite but not stable in finite actions, which answers a question of Gohla and Thom. It says nothing about ergodic centralizers.
+
 **Does it follow in a few lines from known theorems?** From Theorem 3.1 of Alekseev and Thom it follows in about one page. We found no text that says it.
 
 **Searched on 2026-12-16.** This graph; the titles of the 61 papers that cite Kerr and Li, of the 4 that cite Hayes and Kunnawalkam Elayavalli, of the 6 that cite Alekseev and Thom and of the 21 entries that cite the two papers of Păunescu, as listed by Semantic Scholar; three searches on Zenodo and two on the web. No answer was found. Of the citing papers, only arXiv:2608.05362, 2107.01236 and 2612.15138 were opened.

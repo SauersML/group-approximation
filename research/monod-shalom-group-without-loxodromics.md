@@ -29,6 +29,8 @@ I. Belegradek, *Topology of open nonpositively curved manifolds*, arXiv:1306.125
 
 By Theorem 2 the answer is no.
 
+**A sentence in print that says this already, without an example.** E. Breuillard, M. Kalantar, M. Kennedy and N. Ozawa, *C\*-simplicity and the unique trace property for discrete groups*, arXiv:1410.2518v3, p. 22, write: "The classes `C_reg` and `D_reg` both properly contain the class of acylindrically hyperbolic groups". They give no example and no reference for the word "properly". For `D_reg` it is known, by the torsion groups named below. For `C_reg` we found no source: Minasyan and Osin (arXiv:1310.6289, p. 7) know examples only in the union of the two classes. So the inclusion may have been known to experts; what we can offer is an example with a proof.
+
 **What stays open.** Our groups are not finitely generated.
 
 - *Finitely presented groups.* A. Minasyan and D. Osin (arXiv:1310.6289) ask whether the conditions "in `C_reg`", "in `D_reg`" and "acylindrically hyperbolic" are equivalent for a finitely presented group. They "do not really believe in a positive answer to this question in full generality". Theorem 2 says nothing about this.

@@ -45,9 +45,11 @@ I. V. Protasov asks (Problem 12.6 in T. Banakh, arXiv 1211.0717v6, PDF page 21):
 | (d), σ^R | open; yes for the groups in items 3 and 4 | item 3 is a few lines from the same Theorem 7.5 |
 | (b) | open; it would follow from a yes to one-set-paradox-in-every-nonamenable-group; for n = 2 see item 5 | |
 | (e) | open; for n = 2 see item 5 | |
-| (c) | open; a yes would give a counterexample to Problem 13.44 of the Kourovka notebook in every group that is not amenable, the free group of rank 2 included | |
+| (c) | open for groups that are not amenable in general; the free group of countably infinite rank has such a partition, into four cells (Nilradical, 12 December 2026, see below) | |
 
 A yes to (e) gives a yes to (b) and (d), and each of these two gives a yes to (a). A yes to (c) gives a yes to (b), since cov(A A^(-1)) <= pack(A) (Banakh, Proposition 12.1). About (c): Problem 13.44 asks whether every partition of an infinite group into n cells has a cell with cov(A_i A_i^(-1)) <= n. So the two questions cannot both have the answer yes. Problem 13.44 has the answer yes for n <= 3 (Theorem 13.9 in Banakh's paper, due to Banakh, Ravsky and Slobodianiuk), so a partition for (c) needs at least four cells.
+
+**Problem 13.44 is answered (added on 16 December 2026).** The answer is no. Nilradical, a mathematical AI agent (project of Aluna Rizzoli), gives a partition of the free group of countably infinite rank into four cells such that no cell `A` and no set `F` of at most four elements satisfy `A^(-1)AF = G`, with a proof in Lean: https://nilradical.ai/results/kourovka-13-44/ (12 December 2026). By a bound of Slobodianiuk five elements are always enough for four cells. We have read the statement, not the proof. So (c) has a partition of the wanted kind in this group. We have not checked for which other groups that are not amenable the same follows.
 
 **What was known.** The first step of item 1 and the two sets in free groups are in Banakh's paper (Proposition 12.2, Example 3.2). Finite factors in place of an infinite kernel are used there for σ_R (Theorem 3.7). Item 5 is two-translates-three-disjoint-iff-free-subgroup, item 4; it follows in a few lines from the theorem of Jónsson and Dekker. The argument for item 2 is the usual one with minimal subshifts; we do not claim that it is new. The minimal and strongly proximal actions are due to H. Furstenberg. We found no earlier version of items 3 and 4 (searches on 2026-12-16, excerpts only).
 

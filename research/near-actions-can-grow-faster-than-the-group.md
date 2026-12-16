@@ -13,6 +13,8 @@ distinct_from:
 
 **Question** (Question 8.B.1 there). Is the growth of a near action of finite type asymptotically bounded above by the growth of the group, that is, is `b_X(r) <= C b_G(Cr) + C` for some `C`?
 
+**The answer contradicts a sentence in the paper.** The second statement of Proposition 8.B.2 there (p. 105) says that a bound `exp(n^alpha)` for the growth of the group passes to every near Schreier graph. For Grigorchuk's group this is false for some exponents below 1. The gap is in Lemma 8.B.3, where one constant serves all radii; see "What this says about the paper" below.
+
 For actions this is clear, and for groups of exponential growth too. For virtually abelian groups the paper proves that the answer is yes (Theorem 9.D.1). It is yes for all groups of polynomial growth: `near-actions-of-nilpotent-groups`.
 
 **Theorem.**
