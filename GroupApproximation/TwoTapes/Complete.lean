@@ -153,9 +153,23 @@ theorem mnorm_gramR_sub_le {X Y : ι → Mat d} (hX : Bdd X) (hY : Bdd Y) :
   refine (h3 _ _).trans ?_
   rw [msq_conjTranspose]; linarith
 
-/-- Completion of a symmetric bounded list to a symmetric full one. -/
-theorem exists_completion {Z : ι → Mat d} (hB : Bdd Z) (hs : LSym Z) {η : ℝ} (h0 : 0 < η) (h1 : η ≤ 1) :
-    ∃ P : Mat d, Full (Sum.elim (√(1 - η) • Z) fun _ : Unit => P) ∧ LSym (Sum.elim (√(1 - η) • Z) fun _ : Unit => P)
+/-- The matrix that completes a bounded list. -/
+theorem exists_root {Z : ι → Mat d} (hB : Bdd Z) {η : ℝ} (h0 : 0 ≤ η) (h1 : η ≤ 1) :
+    ∃ P : Mat d, Pᴴ = P ∧ P * P = 1 - (1 - η) • gramR Z ∧ (P - ((√η : ℝ) : ℂ) • 1).PosSemidef := by
+  have hη1 : 0 ≤ 1 - η := by linarith
+  set N : Mat d := 1 - (1 - η) • gramR Z with hN
+  have hNη : N - (η : ℂ) • 1 = (1 - η) • (1 - gramR Z) := by
+    rw [hN, ← rsmul_eq, smul_sub, sub_smul (1 : ℝ) η (1 : Mat d), one_smul]; abel
+  have hpos : (N - (η : ℂ) • 1).PosSemidef := by rw [hNη]; exact posSemidef_rsmul hB.1 hη1
+  have hNh : N.IsHermitian := by
+    have h2 : (gramR Z)ᴴ = gramR Z := by simp [gramR, conjTranspose_sum]
+    rw [IsHermitian, hN, conjTranspose_sub, conjTranspose_one, conjTranspose_smul, star_trivial, h2]
+  exact exists_sqrt hNh h0 hpos
+
+/-- Completion of a symmetric bounded list to a symmetric full one, by the matrix `P` of `exists_root`. -/
+theorem completion_spec {Z : ι → Mat d} (hB : Bdd Z) (hs : LSym Z) {η : ℝ} (h0 : 0 < η) (h1 : η ≤ 1) {P : Mat d}
+    (hP : Pᴴ = P) (hPM : P * P = 1 - (1 - η) • gramR Z) (hPη : (P - ((√η : ℝ) : ℂ) • 1).PosSemidef) :
+    Full (Sum.elim (√(1 - η) • Z) fun _ : Unit => P) ∧ LSym (Sum.elim (√(1 - η) • Z) fun _ : Unit => P)
       ∧ lsq (Sum.elim (√(1 - η) • Z) (fun _ : Unit => P) - Sum.elim Z 0) ≤ 1 - lsq Z + 2 * η
       ∧ ∀ u : UMat d, lsq (lconj u (Sum.elim (√(1 - η) • Z) fun _ : Unit => P) - Sum.elim (√(1 - η) • Z) fun _ : Unit => P)
           ≤ η⁻¹ * lsq (lconj u Z - Z) := by
@@ -165,16 +179,10 @@ theorem exists_completion {Z : ι → Mat d} (hB : Bdd Z) (hs : LSym Z) {η : �
   have hr0 : 0 ≤ r := Real.sqrt_nonneg _
   have hrη : 1 - η ≤ r := by nlinarith
   set N : Mat d := 1 - (1 - η) • gramR Z with hN
-  have hNη : N - (η : ℂ) • 1 = (1 - η) • (1 - gramR Z) := by
-    rw [hN, ← rsmul_eq, smul_sub, sub_smul (1 : ℝ) η (1 : Mat d), one_smul]; abel
-  have hpos : (N - (η : ℂ) • 1).PosSemidef := by rw [hNη]; exact posSemidef_rsmul hB.1 hη1
-  have hNh : N.IsHermitian := by
-    have h2 : (gramR Z)ᴴ = gramR Z := by simp [gramR, conjTranspose_sum]
-    rw [IsHermitian, hN, conjTranspose_sub, conjTranspose_one, conjTranspose_smul, star_trivial, h2]
-  obtain ⟨P, hP, hPN, hPη⟩ := exists_sqrt hNh h0.le hpos
+  have hPN : P * P = N := hPM
   have hgP : gramR (fun _ : Unit => P) = N := by simp [gramR, hP, hPN]
   have hgP' : gramL (fun _ : Unit => P) = N := by simp [gramL, hP, hPN]
-  refine ⟨P, ⟨?_, ?_⟩, (hs.rsmul r).sum (LSym.herm hP), ?_, fun u => ?_⟩
+  refine ⟨⟨?_, ?_⟩, (hs.rsmul r).sum (LSym.herm hP), ?_, fun u => ?_⟩
   · rw [gramR_sum, gramR_rsmul, hr2, hgP, hN]; abel
   · rw [gramL_sum, gramL_rsmul, hr2, hgP', hs.gram_eq, hN]; abel
   · have e : Sum.elim (r • Z) (fun _ : Unit => P) - Sum.elim Z 0 = Sum.elim ((r - 1) • Z) fun _ : Unit => P := by
@@ -223,6 +231,15 @@ theorem exists_completion {Z : ι → Mat d} (hB : Bdd Z) (hs : LSym Z) {η : �
       _ = (1 - η) * (η⁻¹ * L) := by field_simp; ring
       _ ≤ 1 * (η⁻¹ * L) := by gcongr; linarith
       _ = η⁻¹ * L := one_mul _
+
+/-- Completion of a symmetric bounded list to a symmetric full one. -/
+theorem exists_completion {Z : ι → Mat d} (hB : Bdd Z) (hs : LSym Z) {η : ℝ} (h0 : 0 < η) (h1 : η ≤ 1) :
+    ∃ P : Mat d, Full (Sum.elim (√(1 - η) • Z) fun _ : Unit => P) ∧ LSym (Sum.elim (√(1 - η) • Z) fun _ : Unit => P)
+      ∧ lsq (Sum.elim (√(1 - η) • Z) (fun _ : Unit => P) - Sum.elim Z 0) ≤ 1 - lsq Z + 2 * η
+      ∧ ∀ u : UMat d, lsq (lconj u (Sum.elim (√(1 - η) • Z) fun _ : Unit => P) - Sum.elim (√(1 - η) • Z) fun _ : Unit => P)
+          ≤ η⁻¹ * lsq (lconj u Z - Z) := by
+  obtain ⟨P, hP, hPM, hPη⟩ := exists_root hB h0.le h1
+  exact ⟨P, completion_spec hB hs h0 h1 hP hPM hPη⟩
 
 end
 

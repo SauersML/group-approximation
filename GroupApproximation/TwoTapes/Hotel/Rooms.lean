@@ -8,7 +8,7 @@ import Mathlib.Algebra.Group.Commute.Basic
 by the finitely many programs `s t`; the mirror `σ` and the swaps `p k` carry a program `b` to its copy
 `copy k b = p k * (σ * b * σ) * p k` in the room `k`; the program `inf t` does in every room what `s t` does.
 
-These are conditions.  That the group of the text satisfies them is not proved in Lean yet (16 December 2026).
+These are conditions.  `Thirteen.lean` and `Words.lean` prove that the group of the text satisfies them.
 
 The rest of the file has the consequences that the text calls (1) to (5): copies in different rooms commute,
 `rest t k` (all rooms but room `k`) has square `1` and commutes with everything in room `k`, and the check
@@ -31,6 +31,7 @@ structure Hotel (S G : Type) [Group G] where
   c_sq : c * c = 1
   c_comm : ∀ g, Commute c g
   z : G
+  z_sq : z * z = 1
   z_mem : z ∈ Subgroup.closure (Set.range s)
   inf : S → G
   inf_mem : ∀ t, inf t ∈ Subgroup.closure (Set.range s)
@@ -142,6 +143,9 @@ def sw (k : ℕ) : G := D.p k * D.x * D.p k
 def check (k : ℕ) : G := D.copy k D.z
 
 theorem check_mem (k : ℕ) : D.check k ∈ D.A := D.copy_mem' k D.z_mem
+
+theorem check_sq (k : ℕ) : D.check k * D.check k = 1 := by
+  rw [check, ← copy_mul, D.z_sq, copy_one]
 
 theorem sw_sq (k : ℕ) : D.sw k * D.sw k = 1 := by
   have h1 : D.x * (D.x * D.p k) = D.p k := by rw [← mul_assoc, D.x_sq, one_mul]

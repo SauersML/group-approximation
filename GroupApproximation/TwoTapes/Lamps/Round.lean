@@ -11,7 +11,8 @@ If `x* x` is close to `1`, then `x` is close to a unitary matrix, with the error
 Frobenius norm and without any condition on `x`.
 
 * `exists_diag`: a Hermitian matrix is diagonal in a unitary basis;
-* `round_det`: for invertible `x` there is a unitary `w` with `|w - x| ≤ |x* x - 1|`;
+* `round_det_mul`, `round_det`: for invertible `x` there is a unitary `w` with `|w - x| ≤ |x* x - 1|`, also after
+  multiplying both sides by any matrix; so the same holds for the operator norm;
 * `exists_round`: for every `x`, with an arbitrarily small additional error.
 -/
 
@@ -51,9 +52,9 @@ theorem fsq_diag_mul_le {h : Type*} [Fintype h] {a b : n → ℂ} (hab : ∀ i, 
   exact pow_le_pow_left₀ (mul_nonneg (norm_nonneg _) (norm_nonneg _))
     (mul_le_mul_of_nonneg_right (hab i) (norm_nonneg _)) 2
 
-/-- An invertible matrix is as close to a unitary as `x* x` is to `1`. -/
-theorem round_det (x : Matrix n n ℂ) (hx : x.det ≠ 0) :
-    ∃ w : unitaryGroup n ℂ, fsq ((w : Matrix n n ℂ) - x) ≤ fsq (xᴴ * x - 1) := by
+/-- An invertible matrix is as close to a unitary as `x* x` is to `1`, on every matrix `Y`. -/
+theorem round_det_mul (x : Matrix n n ℂ) (hx : x.det ≠ 0) : ∃ w : unitaryGroup n ℂ,
+    ∀ {h : Type} [Fintype h] (Y : Matrix n h ℂ), fsq (((w : Matrix n n ℂ) - x) * Y) ≤ fsq ((xᴴ * x - 1) * Y) := by
   obtain ⟨W, μ, hW⟩ := exists_diag (isHermitian_conjTranspose_mul_self x)
   obtain ⟨y, hy⟩ : ∃ y : Matrix n n ℂ, y = x * (W : Matrix n n ℂ) := ⟨_, rfl⟩
   have hyy : yᴴ * y = diagonal fun i => (μ i : ℂ) := by
@@ -116,19 +117,34 @@ theorem round_det (x : Matrix n n ℂ) (hx : x.det ≠ 0) :
       rw [Complex.ofReal_sub, Complex.ofReal_one]
     rw [Matrix.mul_assoc, Matrix.sub_mul, hW, Matrix.one_mul, Matrix.mul_sub, ← Matrix.mul_assoc, unit_left,
       Matrix.one_mul, h3]
-  rw [← fsq_mul_coiso (unit_right W) (_ - x), h1, fsq_iso_mul hvv, ← fsq_mul_coiso (unit_right W) (xᴴ * x - 1),
-    ← fsq_iso_mul (L := (W : Matrix n n ℂ)ᴴ) (by rw [conjTranspose_conjTranspose]; exact unit_right W)
-      ((xᴴ * x - 1) * (W : Matrix n n ℂ)), ← Matrix.mul_assoc, h4]
-  have h5 := fsq_diag_mul_le (a := fun i => ((1 - √(μ i) : ℝ) : ℂ)) (b := fun i => ((μ i - 1 : ℝ) : ℂ))
-    (fun i => by
-      rw [Complex.norm_real, Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs]
-      have h6 : 0 ≤ √(μ i) := Real.sqrt_nonneg _
-      have h7 : μ i - 1 = (√(μ i) - 1) * (√(μ i) + 1) := by
-        have := Real.mul_self_sqrt (hμ i).le
-        linarith
-      rw [h7, abs_mul, abs_sub_comm, abs_of_nonneg (by linarith : 0 ≤ √(μ i) + 1)]
-      exact le_mul_of_one_le_right (abs_nonneg _) (by linarith)) (1 : Matrix n n ℂ)
-  rwa [Matrix.mul_one, Matrix.mul_one] at h5
+  have h5 : ∀ i, ‖((1 - √(μ i) : ℝ) : ℂ)‖ ≤ ‖((μ i - 1 : ℝ) : ℂ)‖ := fun i => by
+    rw [Complex.norm_real, Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs]
+    have h6 : 0 ≤ √(μ i) := Real.sqrt_nonneg _
+    have h7 : μ i - 1 = (√(μ i) - 1) * (√(μ i) + 1) := by
+      have := Real.mul_self_sqrt (hμ i).le
+      linarith
+    rw [h7, abs_mul, abs_sub_comm, abs_of_nonneg (by linarith : 0 ≤ √(μ i) + 1)]
+    exact le_mul_of_one_le_right (abs_nonneg _) (by linarith)
+  intro h _ Y
+  have hY : Y = (W : Matrix n n ℂ) * ((W : Matrix n n ℂ)ᴴ * Y) := by
+    rw [← Matrix.mul_assoc, unit_right, Matrix.one_mul]
+  have h6 : (((⟨v, mem_unitaryGroup_iff'.2 hvv⟩ * W⁻¹ : unitaryGroup n ℂ) : Matrix n n ℂ) - x) * Y
+      = v * ((diagonal fun i => ((1 - √(μ i) : ℝ) : ℂ)) * ((W : Matrix n n ℂ)ᴴ * Y)) := by
+    rw [← Matrix.mul_assoc v, ← h1, Matrix.mul_assoc _ (W : Matrix n n ℂ), ← hY]
+  have h7 : (W : Matrix n n ℂ)ᴴ * ((xᴴ * x - 1) * Y)
+      = (diagonal fun i => ((μ i - 1 : ℝ) : ℂ)) * ((W : Matrix n n ℂ)ᴴ * Y) := by
+    rw [← h4, Matrix.mul_assoc _ (W : Matrix n n ℂ), ← hY, Matrix.mul_assoc]
+  rw [h6, fsq_iso_mul hvv, ← fsq_iso_mul (L := (W : Matrix n n ℂ)ᴴ)
+    (by rw [conjTranspose_conjTranspose]; exact unit_right W) ((xᴴ * x - 1) * Y), h7]
+  exact fsq_diag_mul_le h5 _
+
+/-- An invertible matrix is as close to a unitary as `x* x` is to `1`. -/
+theorem round_det (x : Matrix n n ℂ) (hx : x.det ≠ 0) :
+    ∃ w : unitaryGroup n ℂ, fsq ((w : Matrix n n ℂ) - x) ≤ fsq (xᴴ * x - 1) := by
+  obtain ⟨w, hw⟩ := round_det_mul x hx
+  have h := hw (1 : Matrix n n ℂ)
+  rw [Matrix.mul_one, Matrix.mul_one] at h
+  exact ⟨w, h⟩
 
 omit [DecidableEq n] in
 theorem continuous_fsq : Continuous fun M : Matrix n n ℂ => fsq M := by
