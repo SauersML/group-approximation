@@ -14,6 +14,10 @@ distinct_from:
   The notebook adds: "The same question where G is assumed to be abelian or nilpotent is equivalent to Kaplansky's direct finiteness conjecture". So the answer is immediate once that conjecture fails.
 - H. Bradford and F. Fournier-Facio, *Hopfian wreath products and the stable finiteness conjecture*, arXiv:2211.01510v2, p. 5, Question 1.14: "Do there exist finitely generated Hopfian groups Δ, Γ such that Δ ≀ Γ is non-Hopfian?" Yes.
 
+**An earlier answer (correction, 2026-12-15).** The first version of this file said that we had found no place where the answer is written down. There is one: A. Kriebel, *Two consequences of group-algebra and planar Fourier certificates: wreath products and triangle bounds*, version 1.0.0, 6 October 2026, https://doi.org/10.5281/zenodo.23203143, Theorem 1. It derives from OpenAI's torsion-free counterexample to
+direct finiteness over `F_2`, and from the theorem that every finitely generated group embeds in a finitely generated Hopfian group, a finitely generated Hopfian group `H` such that `C_2 ≀ H` is not Hopfian, and it names Problem 21.22 and Question 1.14. So both questions were answered there first, as far as we know. What this file adds is every prime `p` in place of 2, and a finitely presented hyperbolic group `G`,
+from the later preprint of Mghirbi and Douglas.
+
 **Credit.** This is a corollary of other people's theorems. Bradford and Fournier-Facio proved that `A ≀ Γ` is Hopfian for all finitely generated abelian `A` and all finitely generated Hopfian `Γ` if and only if Kaplansky's direct finiteness conjecture holds
 (their Theorem 1.3; Theorem 4.2 is the precise version for `(Z/n)^d ≀ Γ`). The conjecture fails: OpenAI, September and October 2026, and for torsion-free hyperbolic groups in every positive characteristic N. Mghirbi and S. Douglas, arXiv:2611.04599. The statement here is Theorem 4.2 of
 Bradford and Fournier-Facio with `n = p`, `d = 1`, applied to these groups, and the endomorphism in `wreath-of-hopfian-groups-can-be-non-hopfian-proof` is theirs. The text of the *Kourovka Notebook* that we read (arXiv:1401.0300, December 2026) lists 21.22 without an answer.

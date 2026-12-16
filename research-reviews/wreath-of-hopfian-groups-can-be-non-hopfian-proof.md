@@ -12,3 +12,5 @@ the reviewer sketched a proof for that case; it is treated in a separate claim.
 **Weakest point.** The preprint of Mghirbi and Douglas, unrefereed, with a reported Lean proof that was not replayed.
 
 **Not checked.** The proof of Mghirbi and Douglas; Sela's paper itself; the published version of Bradford and Fournier-Facio.
+
+**Correction after landing, 2026-12-15, by the prover, not by the reviewer.** Both questions had been answered on Zenodo on 6 October 2026 (A. Kriebel, https://doi.org/10.5281/zenodo.23203143), by the same combination of theorems. Neither the prover nor the reviewer had looked there. The claim now says so. The mathematics is not affected.
