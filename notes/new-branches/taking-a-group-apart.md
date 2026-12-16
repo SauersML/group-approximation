@@ -38,7 +38,7 @@ With infinitely many primes this arithmetic breaks down. There is a finitely pre
 
 ## What it is good for
 
-Many questions about imitation by finite objects can be asked at the atoms only. A group is sofic (imitated by permutations of finite sets) if and only if all its atoms are sofic. The same is true for hyperlinear (imitated by unitary matrices, with errors measured on average), MF (the same with the largest error), LEF (finite pieces of the multiplication table are found in finite groups), torsion-free and left-orderable. So whoever looks for a new group without finite models can look among the atoms, and does not need more generators for this.
+Many questions about imitation by finite objects can be asked at the atoms only. A group is sofic (imitated by permutations of finite sets) if and only if all its atoms are sofic. The same is true for hyperlinear (imitated by unitary matrices, with errors measured on average), MF (the same, but the error is measured in the worst direction and not on average), LEF (finite pieces of the multiplication table are found in finite groups), torsion-free and left-orderable. So whoever looks for a new group without finite models can look among the atoms, and does not need more generators for this.
 
 The known examples can be tested in this way. The hyperbolic group of Sandhu and Thom that is not sofic is not an atom: it is a free product of a free group and a smaller group that is not sofic (`sandhu-thom-groups-contain-kazhdan-free-factors`; the argument is due to S. Douglas and N. Mghirbi, who found it for an earlier group).
 
