@@ -78,6 +78,8 @@ A *reason* is here a theorem that produces phantoms. This is a list of three pro
 
 **Which reason can stand alone?** Reason 2 without 1: the dyadic de Cornulier--Thom group. Reason 3 without 1 and without the expander-matching form of 2: the torsion-free hyperbolic groups of the last two rows. Reason 1 without 2: we do not know. 2V does not show it, because it has property (T). The lamp group is the candidate: we do not know whether it has an infinite subgroup with property (T).
 
+**Can one reason be turned into another?** Programme D, [degrees of approximability](degrees-of-approximability.md), compares nonsofic groups directly: `G` is *below* `H` if `G` can be imitated by permutations with labels in `H`. The lamp groups of Kun and Thom (reason 2) and a torsion-free hyperbolic group `D` without sofic quotients (reason 3) are not comparable: neither is below the other (`copies-of-a-hyperbolic-group-are-logarithmically-apart`). The table is also coarser than this order. Inside reason 2, a lamp group and a nonsofic central extension of a sofic group, such as Deligne's extensions of `Sp(2g,Z)` for `g >= 5`, are never comparable (`below-lamp-groups-the-radical-has-no-finite-classes`).
+
 **Not decided:** Thompson's group F and the Lodha--Moore group; Higman's group; Deligne's extensions in genus 2 to 4; Radu's lattice in a product of two trees (`radu-bmw-lattice-nonsofic`). For V there is a preprint that says it is sofic (`thompson-v-is-sofic`).
 
 ## A question to attack

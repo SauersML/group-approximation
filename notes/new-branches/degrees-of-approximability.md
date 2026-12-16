@@ -48,6 +48,8 @@ So the order is **a web and not a ladder**: every group `H` gives a notion of ap
 | Is the radical the only obstacle? | No. For a sofic group `Q` that acts on a countable set `X`, the lamp group `D wr_X Q` is below a sum of copies of `D` exactly if the action is sofic. |
 | Is there a greatest degree? | Yes, a finitely presented group has it. But no group with solvable word problem has it. |
 
+The table also separates known [reasons for a group not to be sofic](only-two-reasons.md). Lamp groups fail by rigidity, `D` by counting dimensions, and neither is below the other. Lamp groups and the covers above both fail by rigidity, and they are not comparable either.
+
 These results rest on preprints: [Kun and Thom](https://arxiv.org/abs/2608.06222) for the lamps, [Sandhu and Thom](https://arxiv.org/abs/2610.24836) for `D`, [Thom](https://arxiv.org/abs/2612.24298) for the covers. The greatest degree needs some nonsofic group.
 
 ## Open problems

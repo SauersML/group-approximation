@@ -15,12 +15,12 @@ Notation as in `imitation-order-carries-the-sofic-radical`. For a group `Q` that
 
 So `G` is not below any such lamp group if `Rad(G)` contains a finite normal subgroup other than `1` of `G`, or a central element other than `1`.
 
-**Theorem 2 (closure).** Let `C` be the class of all groups `H` with this property: if maps `phi_k : G -> H wr Sym(n_k)` have defect tending to `0` on all pairs, and `r` in `Rad(G)` has finitely many conjugates in `G`, then `d(phi_k(r), 1) -> 0`. Then:
+**Theorem 2 (closure).** Let `C` be the class of all groups `H` with this property: for every countable group `G`, all maps `phi_k : G -> H wr Sym(n_k)`, `k = 1, 2, ...`, with defect tending to `0` on all pairs, and every `r` in `Rad(G)` with finitely many conjugates in `G`, `d(phi_k(r), 1) -> 0`. Then:
 1. sofic groups are in `C`, and if `A` and `Q` are in `C` and `Q` acts on a countable set `X`, then `A wr_X Q` is in `C`;
 2. if `K <= H` and `H` is in `C`, then `K` is in `C`;
 3. if `G <= H` and `H` is in `C`, then every element other than `1` of `Rad(G)` has infinitely many conjugates in `G`.
 
-So the Theorem holds for all iterated generalized wreath products of sofic groups, and for everything below them. (Found by the referee `ga-inclusions-ref-8`.)
+So the Theorem holds for all groups obtained from sofic groups by finitely many steps `A wr_X Q`, and for everything below them. We do not know whether `C` is closed under unions of ascending chains. (Theorem 2 was found by the referee `ga-inclusions-ref-8` and read by an independent second referee.)
 
 **Corollary** (given the theorems of Kun and Thom). Let `W_A` be a lamp group as in `lamp-degrees-are-ordered-by-divisibility`, with a nontrivial countable abelian group `A`, and let `E` be a central extension of a sofic group that is not sofic. Then neither of `W_A` and `E` is below the other. For example, given Thom's preprint (see `symplectic-covers-are-ordered-by-divisibility`), no `W_A` can be compared with an `m`-fold cover of `Sp(2g,Z)`, for `g >= 5` and `m >= 3`.
 

@@ -84,3 +84,89 @@ The nearest results are the positive ones for sofic actions (arXiv:2401.04945, a
 ## Weakest point
 
 None in the proof. Theorem 2 has had no reader who took no part in it. The Corollary rests on the theorems of Kun and Thom, and its example on Thom's preprint, as the claim says.
+
+## Independent reading of Theorem 2 (closure), 2026-12-16
+
+Theorem 2 was proposed by the first referee, so it was given to a second one, `ga-inclusions-ref-10`, who had not seen the work before. Verdict of this reading: correct. The text follows unchanged.
+
+Subject: only "Theorem 2 (closure)", parts 1 to 3, and the sentence after it on iterated generalized wreath products. The Corollary, the "Consequence" and "What is known" were not reviewed.
+
+### Files read (first 8 characters of shasum)
+
+- T13-claim.md: f80bf74b
+- T13-proof.md: 492daf8e
+- T1-claim.md: b13437ec (taken as correct)
+- T1-proof.md: 66b152e5 (taken as correct)
+
+### What was checked and how
+
+All of this was checked by hand, line by line. Two steps were also tested by a small computation, described below.
+
+**Section 1 under the weaker assumptions.** It uses only that `r` is in `Rad(G)` and has finitely many conjugates. It does not use the maps, the share, or `H`. The induced map from `G` to `K wr Sym(G/G_0)` keeps `r` alive, because `r` lies in `G_0` and so fixes the point `G_0`. The case `r = 1` also does no harm. So `r` is in `Rad(G_0)`, and it is central in `G_0`.
+
+**Each use of the share c in Sections 2 to 4.** There are two.
+1. `|U_k| >= (c - o(1)) |Y_k|`. This needs the bound only for `r`.
+2. "all but `o(|Y_k|)`, so all but `o(|U_k|)`". This follows from the first use.
+No lower bound for any other element of `G_0` is used. So `d(phi_k(r), 1) >= c` along a subsequence is enough.
+
+**Each use of the Lemma.** There are two.
+1. Section 2, labels in `Q`. The map `A wr_X Q -> Q` is a homomorphism, so the new maps `G_0 -> Q wr Sym(Y_k)` have defect tending to 0. The element `r` is in `Rad(G_0)` and has one conjugate in `G_0`. So the definition of `C` applies to `Q`, the group `G_0` and `r`.
+2. Section 4, labels in `A`. The maps `psi_k : G_0 -> A wr Sym(Z_k)` have defect tending to 0 on all pairs. Again `r` is in `Rad(G_0)` with one conjugate. So the definition applies to `A`, `G_0` and `r`.
+In both cases the conclusion of the Lemma is needed only for `r`, and this is what `C` gives. A subsequence, numbered again, is an allowed sequence in the definition.
+
+**Sections 2 and 3 themselves.** I recomputed these points with the convention "label of `uv` at `i` is `h_(t(i)) k_i`".
+- `h_j(r) = h_i(g) h_i(r) h_i(g)^(-1)` with `j = s_k(g) i`.
+- `(a,p)(v,1)(a,p)^(-1) = (a . pv . a^(-1), 1)`, and its support is `p` times the support of `v`.
+- `L` is a homomorphism.
+- `psi_k(g)` maps the points over a good `i` bijectively to the points over `s_k(g) i`, because `|V_j| = |V_i|`.
+- The extension to a permutation exists, because `Z_k` is finite.
+- In the defect, the `i` for which `s_k(g') i` is not good for `g` are few, because `s_k(g')` is injective.
+- All points of `U_k` have the same weight `M_k`, so shares in `U_k` and in `Z_k` agree.
+
+**Why C is defined with arbitrary maps.** The maps `psi_k` may kill elements other than `r`. So the conclusion of part 3 alone would not be a good induction hypothesis: it speaks only of groups `G` with `G <= H`. The definition of `C` asks nothing about other elements. This is the right choice. It is also needed that the definition ranges over all groups `G`, since the proof passes from `G` to `G_0`. It does.
+
+**Part 2, quantifiers.** Fix a pair `g, g'` and let `k` be so large that `g, g', r` are among the first `k` elements.
+- The set of labels of `phi_k` on the first `k` elements is finite, so a model `K -> H wr Sym(m_k)` for it exists, with error `1/k`.
+- The composed maps have defect at most `1/k + d(phi_k(g) phi_k(g'), phi_k(gg'))` at this pair. This tends to 0.
+- At the points where `phi_k(r)` is not trivial, either the whole block moves, or a share at least `b - 1/k` of the block is not trivial. So the distance is at least `c (b - 1/k)` along the subsequence.
+- The group `G` and the element `r` do not change. So `H` is not in `C`.
+Only labels of the first `k` elements are needed. The labels of products do no harm.
+
+**Part 3.** Take finite sets that exhaust `G`, and errors `1/k`. This gives one sequence of maps with defect tending to 0 on all pairs and `d(phi_k(r), 1) >= c - o(1)` for each `r != 1`. If such an `r` in `Rad(G)` had finitely many conjugates, `C` would give `c <= 0`. The definition of `C` is exactly what is needed.
+
+**Trivial and small cases.**
+- `A = 1` or `X` empty: then `H = Q`. All `V_i` are empty, and `|U_k| >= (c - o(1)) |Y_k|` is already the contradiction.
+- `H = 1`: it is sofic, so it is in `C`.
+- `X` one point: `A wr_X Q = A x Q`, and `Z_k` is `U_k`. So `C` is closed under finite direct products.
+- `X` finite, `A` and `Q` sofic: `H` has a sofic subgroup `A^X x ker` of finite index, so it is sofic. This agrees with part 1.
+- `U_k` empty for some first values of `k`: these `k` can be dropped.
+- `n_k` bounded, or all `n_k = 1`: "almost all `i`" then means all `i` for large `k`. Nothing breaks.
+
+**Candidate counterexample.** Let `E` be a central extension of a sofic group `Q` by `Z`, with `E` not sofic. Then `E` embeds in the wreath product of `Z` and `Q` with functions of arbitrary support. Its central elements become constant functions. So the statement is false without finite supports, if such an `E` exists. The proof uses finite supports exactly where it should, in the numbers `|V_i|` and `M_k`. For infinite `Q` a constant function other than 1 is not finitely supported, so this embedding gives no counterexample to Theorem 2.
+
+**Computation (under one second, nothing saved).**
+- Section 3: `A = Sym(3)`, `X` with 5 points, `Q = Sym(5)`, 40 points in `Y`, 150 random trials with supports of different sizes, with and without random errors in `phi(g)`, `phi(g')`, `phi(gg')`, `phi(r)`. At all 2744 lit points that satisfy the three conditions of the proof, `psi(g) psi(g')` and `psi(gg')` agreed at every point above. `psi(r)` fixed all points above good points with a label other than 1.
+- Part 2: the two inequalities for the composition held in 300 random trials with labels in `Z/6` and `Sym(3)`.
+
+**The sentence on iterated wreath products.** It follows for finitely many steps, by induction with part 1, in both places `A` and `Q`. "Everything below them" follows from part 2 and then part 3.
+
+### Required changes
+
+None.
+
+### Recommended changes
+
+1. Say "finitely iterated", or "all groups obtained from sofic groups by finitely many steps `A wr_X Q`". The proof gives no closure of `C` under increasing unions, and I did not decide whether this holds.
+2. Write out the quantifiers in the definition of `C`: "for every countable group `G`, every sequence `n_k >= 1`, all maps `phi_k` ... and every `r` ...". The proof changes `G` to `G_0`, so the reader should see that `G` is not fixed.
+3. In the proof of part 1, after "They use the share `c` only for the element `r`", add: "namely for `|U_k| >= (c - o(1)) |Y_k|`; and they use the Lemma only for `r`". Then the reader need not search.
+4. In part 2, `K` is the group below `H`, and in Section 1 the same letter is a sofic group. Use another letter in Section 1. Also say "for the labels of the first `k` elements of `G`"; the products are not needed.
+5. The Theorem is the case of sofic `A` and `Q` of Theorem 2, parts 1 and 3. One could prove Theorem 2 directly and get the Theorem as a corollary. This would remove the words "now repeat Sections 2 to 4".
+6. Optional remark: by part 2 and Theorem 1, part 4, of `imitation-order-carries-the-sofic-radical`, `C` is also closed under groups with a co-amenable subgroup in `C`. With `X` a point it is closed under finite direct products.
+
+### Weakest point
+
+Part 1 is proved by reference ("repeat Sections 2 to 4"), not written out. I repeated these sections in full under the weaker assumptions, and every step holds. This is a matter of presentation, not a gap.
+
+## Note by the author, 2026-12-16
+
+The recommended changes 1 to 4 of the independent reading were made: "finitely many steps", the quantifiers in the definition of `C`, where the proof of part 1 uses the share and the Lemma, and another letter in Section 1. The files as landed have the shasums `b9c45678` (claim) and `904c2ec1` (proof). Nothing else was changed. (`ga-inclusions`)
