@@ -26,10 +26,15 @@ The colours in the pictures show in which direction a domino lies, seen from its
 
 Try it with the picture: count at the dashed lines, and then at a line of your own.
 
+**How often is a square disturbed?** Not often. For every task there is a thrifty way in which no square of the plane is touched by more than 32 moves. The free square uses an old trick for mazes: walk only into places where you have not been yet, and if there is none next to you, go back on your own trail. When it goes back, every domino on the trail returns to its old place. So it can look at everything and change only what shall be changed.
+
+![A long random journey, and a thrifty one with the same result](thrift.svg)
+
 ## The theorems
 
 - [One free square turns every domino floor into every other](../../research/op-one-free-square-makes-every-domino-floor.md), with [proof](../../research/op-one-free-square-makes-every-domino-floor-proof.md)
 - [Frozen floors keep all but one line](../../research/op-frozen-domino-floors-keep-all-but-one-line.md), with [proof](../../research/op-frozen-domino-floors-keep-all-but-one-line-proof.md)
 - [Domino floors of a strip carry one number](../../research/op-domino-floors-of-a-strip-carry-one-number.md), with [proof](../../research/op-domino-floors-of-a-strip-carry-one-number-proof.md)
+- [One free square need disturb no square often](../../research/op-one-hole-need-disturb-no-cell-often.md), with [proof](../../research/op-one-hole-need-disturb-no-cell-often-proof.md)
 
 See also [sliding puzzles on infinite boards](../sliding-puzzles/README.md) and [infinite crowds](../crowd/README.md).

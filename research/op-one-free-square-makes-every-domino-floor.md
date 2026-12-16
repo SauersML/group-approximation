@@ -56,7 +56,7 @@ The floor in which all dominoes are parallel and lie in straight columns is liqu
 
 ## Open questions
 
-1. *How often?* In a passage every cell is touched finitely often. Between which floors is there a passage in which every cell is touched at most `n` times, for some `n`? This should give an invariant that is finer than nothing and coarser than equality.
+1. *How often?* In a passage every cell is touched finitely often. Between which floors is there a passage in which every cell is touched at most `n` times, for some `n`? *Answered:* between all of them, in the plane already with `n = 32`, in `Z^d` with `n = 16d`; see op-one-hole-need-disturb-no-cell-often. What is the smallest `n` that is enough for all floors of the plane?
 2. *Boards with several ways to infinity.* For strips of finite width op-domino-floors-of-a-strip-carry-one-number gives the exact number of passages that are necessary, and a lower bound for all boards with finitely many ways to infinity. For which boards is this bound the exact number?
 3. *Other bricks.* What can one hole do in floors of other tiles, for example of 3×1 bricks with one free cell?
 

@@ -58,7 +58,7 @@ passages are needed to get from `M` to `M'`. For the strips, for `Z^d` with `d �
 ## Open questions
 
 1. For which boards is the bound of Theorem 3 the exact number?
-2. How large must `c(k)` be?
+2. How large must `c(k)` be? By op-one-hole-need-disturb-no-cell-often each single passage can be chosen such that no cell is touched more than 32 times, whatever the width. So `c(k) = 32k` is enough for all passages together.
 3. The board `Z × {1, …, k}` has two ends, `Z²` has one. What happens in space, on `Z × {1, …, k} × {1, …, l}`?
 
 ## Priority
