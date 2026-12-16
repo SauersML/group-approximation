@@ -17,6 +17,8 @@ namespace GroupApproximation.Aspherical
 open Topology
 open scoped unitInterval
 
+noncomputable section
+
 /-! ## Paths -/
 
 theorem Retract.pathConnectedSpace {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
@@ -292,5 +294,7 @@ noncomputable def depthRetract (G : SimpleGraph V) : Retract (XX G ∅) (Realiza
   H_i t ξ := Subtype.ext (funext fun y ↦ Prod.ext rfl (spin_self _))
 
 end Depths
+
+end
 
 end GroupApproximation.Aspherical

@@ -25,6 +25,8 @@ namespace GroupApproximation.Aspherical
 open Topology
 open scoped unitInterval
 
+noncomputable section
+
 /-! ## The circle without a point -/
 
 section Circle
@@ -706,5 +708,7 @@ theorem isAsph_QQ [Finite V] (K M : Set V) : IsAsph (QQ G K M) :=
   (killRetract G K M).isAsph (isAsph_QQ_univ _ _ le_rfl)
 
 end Aspherical
+
+end
 
 end GroupApproximation.Aspherical

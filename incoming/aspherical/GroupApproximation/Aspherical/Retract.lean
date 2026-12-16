@@ -18,6 +18,8 @@ namespace GroupApproximation.Aspherical
 open Topology CategoryTheory
 open scoped unitInterval
 
+noncomputable section
+
 /-- `Z` is a strong deformation retract of `Y`. -/
 structure Retract (Y Z : Type*) [TopologicalSpace Y] [TopologicalSpace Z] where
   i : C(Z, Y)
@@ -154,5 +156,7 @@ theorem full {T : Transport X G} {T₀ : Transport w.rest G₀} {ι : G₀ →* 
   group
 
 end Wall
+
+end
 
 end GroupApproximation.Aspherical

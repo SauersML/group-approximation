@@ -28,6 +28,8 @@ open scoped unitInterval
 open GroupApproximation.HopfDegreeOne (Homology homologyMap isIso_homologyMap_of_homotopic
   homotopic_of_eq isZero_homology_union isZero_homology_congr isIso_homologyMap_val)
 
+noncomputable section
+
 /-! ## Maps that are injective on loops -/
 
 section Injective
@@ -314,5 +316,7 @@ theorem asphericalOverWall : AsphericalOverWall := by
   exact z2.of_iso (asIso (homologyMap (k + 1 + 1)
     (⟨Subtype.val, continuous_subtype_val⟩ :
       C(↥(q ⁻¹' w.rest ∪ q ⁻¹' w.slab Set.univ), E)))).symm
+
+end
 
 end GroupApproximation.Aspherical

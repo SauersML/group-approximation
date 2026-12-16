@@ -555,7 +555,8 @@ theorem homotopic_refl_of_conj {x y : X} (u : Path y x) (p : Path x x)
 
 /-- The transport with values in the loops at `b` that belongs to the choice of a path from `b` to
 every point. -/
-def loopTransport {b : X} (k : ∀ x, Path b x) : Transport X (FundamentalGroup X b)ᵐᵒᵖ where
+noncomputable def loopTransport {b : X} (k : ∀ x, Path b x) :
+    Transport X (FundamentalGroup X b)ᵐᵒᵖ where
   hol {x y} p := MulOpposite.op (FundamentalGroup.fromPath
     (((Path.Homotopic.Quotient.mk (k x)).trans (Path.Homotopic.Quotient.mk p)).trans
       (Path.Homotopic.Quotient.mk (k y)).symm))
@@ -649,22 +650,22 @@ theorem faithfulOverWall.{u, v} : FaithfulOverWall.{u, v} := by
     rw [h2] at e
     exact e
   -- the homomorphism on the group of the complement
-  choose σ hσ using fun g ↦ hfull (w.after v₀) (w.after v₀) g
+  choose ρ hρ using fun g ↦ hfull (w.after v₀) (w.after v₀) g
   have hsame : ∀ {x y : w.rest} (p q : Path x y), T₀.hol p = T₀.hol q →
       ((loopTransport k).comap w.incl).hol p = ((loopTransport k).comap w.incl).hol q :=
     fun p q h ↦ ((loopTransport k).comap w.incl).hol_congr (hfaith.homotopic h)
   obtain ⟨f, hf⟩ : ∃ f : G₀ →* (FundamentalGroup X (w.incl (w.after v₀)))ᵐᵒᵖ,
-      ∀ g, f g = ((loopTransport k).comap w.incl).hol (σ g) :=
-    ⟨MonoidHom.mk' (fun g ↦ ((loopTransport k).comap w.incl).hol (σ g)) fun g h ↦
-      (hsame (σ (g * h)) ((σ g).trans (σ h)) (by rw [hσ, T₀.hol_trans, hσ, hσ])).trans
+      ∀ g, f g = ((loopTransport k).comap w.incl).hol (ρ g) :=
+    ⟨MonoidHom.mk' (fun g ↦ ((loopTransport k).comap w.incl).hol (ρ g)) fun g h ↦
+      (hsame (ρ (g * h)) ((ρ g).trans (ρ h)) (by rw [hρ, T₀.hol_trans, hρ, hρ])).trans
         (((loopTransport k).comap w.incl).hol_trans _ _), fun _ ↦ rfl⟩
   have hA : ∀ {x y : w.rest} (p : Path x y),
       ((loopTransport k).comap w.incl).hol p = f (T₀.hol p) := by
     intro x y p
     obtain ⟨kx, h1, h2⟩ := base x
     obtain ⟨ky, h3, h4⟩ := base y
-    have e := hsame ((kx.trans p).trans ky.symm) (σ (T₀.hol p)) (by
-      rw [T₀.hol_trans, T₀.hol_trans, T₀.hol_symm, h1, h3, hσ, one_mul, inv_one, mul_one])
+    have e := hsame ((kx.trans p).trans ky.symm) (ρ (T₀.hol p)) (by
+      rw [T₀.hol_trans, T₀.hol_trans, T₀.hol_symm, h1, h3, hρ, one_mul, inv_one, mul_one])
     rw [((loopTransport k).comap w.incl).hol_trans, ((loopTransport k).comap w.incl).hol_trans,
       ((loopTransport k).comap w.incl).hol_symm, h2, h4, one_mul, inv_one, mul_one] at e
     rw [hf]

@@ -24,6 +24,8 @@ namespace GroupApproximation.Aspherical
 open Topology Filter
 open scoped unitInterval
 
+noncomputable section
+
 /-- An open cover with functions to a group whose quotients are locally constant. -/
 structure GaugeAtlas (X G ι : Type*) [TopologicalSpace X] [Group G] where
   U : ι → Set X
@@ -330,5 +332,7 @@ theorem isZero_homology_total {X G : Type} {ι : Type*} [TopologicalSpace X] [Gr
   hX A.Total A.proj A.isQuotientCoveringMap.isCoveringMap (A.loopsContract h) i
 
 end GaugeAtlas
+
+end
 
 end GroupApproximation.Aspherical
