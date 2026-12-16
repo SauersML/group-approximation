@@ -1,0 +1,68 @@
+# smoothcat, 2026-12-16 16:30: SmoothCAT: all parts, group statement, repairs after the first log; SmoothCAT: M2, the metric on complexes of spherical simplices; SmoothCAT: the link condition (M3) and CAT(1) for all nearby Gram matrices (M6); SmoothCAT: special subdivision of a complex of dimension 3, first build; SmoothCAT: a closed Riemannian manifold is a geodesic space; the universal cover is a Hadamard space (PART 10 from its halves); SmoothCAT: links after the subdivision, the body, the thickening; SmoothCAT: the theorem of Cartan and Hadamard (PART 4); SmoothCAT: small balls of a manifold of nonpositive curvature are Hadamard spaces (PART 10A)
+GroupApproximation.SmoothCAT.Statement SmoothCAT.question_of_fullAnswer
+GroupApproximation.SmoothCAT.Assumed SmoothCAT.question_of_mainTheorem
+GroupApproximation.SmoothCAT.Hadamard SmoothCAT.IsHadamard.exists_barycentre SmoothCAT.IsHadamard.of_isCAT
+GroupApproximation.SmoothCAT.Tangent SmoothCAT.IsHadamard.exists_tangent_vectors
+GroupApproximation.SmoothCAT.FixedPoint SmoothCAT.TriangleSystem.exists_fixedPoint
+GroupApproximation.SmoothCAT.AffineLines SmoothCAT.AffineLines.gap
+GroupApproximation.SmoothCAT.RiemannianTangent SmoothCAT.hasEuclideanTangent
+GroupApproximation.SmoothCAT.ExplicitComplex SmoothCAT.ExplicitComplex.exists_potential SmoothCAT.ExplicitComplex.not_exists_potential
+GroupApproximation.SmoothCAT.Parts SmoothCAT.mainTheorem_of_parts SmoothCAT.construction_of_parts
+GroupApproximation.SmoothCAT.Comparison SmoothCAT.catMinusOneIsCATZero SmoothCAT.isCAT_iff
+GroupApproximation.SmoothCAT.ExplicitLinks SmoothCAT.explicitGirth SmoothCAT.explicitConnected
+GroupApproximation.SmoothCAT.Coverings SmoothCAT.exists_cocycle SmoothCAT.exists_potential_of_lift
+GroupApproximation.SmoothCAT.NoMetric SmoothCAT.not_free_action SmoothCAT.groupForbids
+GroupApproximation.SmoothCAT.MetricParts SmoothCAT.bodyMetric_of_parts
+GroupApproximation.SmoothCAT.Geodesics SmoothCAT.isGeodesicSpace_of_seg
+GroupApproximation.SmoothCAT.ChainMetric SmoothCAT.exists_chainMetric SmoothCAT.exists_cutChainMetric
+GroupApproximation.SmoothCAT.BodyMetric SmoothCAT.bodyMetricExists
+GroupApproximation.SmoothCAT.ConeChart SmoothCAT.IsConeChart.dist_eq
+GroupApproximation.SmoothCAT.HypLaw SmoothCAT.isLaw_hypLaw
+GroupApproximation.SmoothCAT.LocalIsometry SmoothCAT.IsNearChainMetric.isHyperbolic_ball
+GroupApproximation.SmoothCAT.Gram SmoothCAT.gramForm_threeValues SmoothCAT.isGram_linkGram
+GroupApproximation.SmoothCAT.CornerChart SmoothCAT.isConeChart_corner
+GroupApproximation.SmoothCAT.Boost SmoothCAT.boostMap_near SmoothCAT.boostMap_inv SmoothCAT.boostMap_cell
+GroupApproximation.SmoothCAT.BodyLink SmoothCAT.bodyLinkCondition
+GroupApproximation.SmoothCAT.GroupStatement SmoothCAT.HasGroupExample.hasExample
+GroupApproximation.SmoothCAT.Main SmoothCAT.groupTheorem SmoothCAT.mainTheorem
+GroupApproximation.SmoothCAT.SphericalComplex SmoothCAT.linkMetricExists
+GroupApproximation.SmoothCAT.SphereTriangles SmoothCAT.susp_tri SmoothCAT.susp_split SmoothCAT.susp_pole SmoothCAT.arccos_sq_mul_le
+GroupApproximation.SmoothCAT.GramForm SmoothCAT.IsGram.exists_good SmoothCAT.Good.coord_le SmoothCAT.Good.exists_coord
+GroupApproximation.SmoothCAT.VertexStar SmoothCAT.Pt.ang_le_of_chain SmoothCAT.Pt.exists_chain SmoothCAT.Pt.exists_between
+GroupApproximation.SmoothCAT.LinkCondition SmoothCAT.isSpherical_ball SmoothCAT.linkCondition
+GroupApproximation.SmoothCAT.CircleLimit SmoothCAT.exists_circle_of_frequently
+GroupApproximation.SmoothCAT.SphericalNearby SmoothCAT.sphericalNearby
+GroupApproximation.SmoothCAT.RegularSubdivision SmoothCAT.Regular.Cert.exists_simplex SmoothCAT.Regular.Cert.unique
+GroupApproximation.SmoothCAT.SubdivisionTable SmoothCAT.Sub.convex_ok SmoothCAT.Sub.walls_ok SmoothCAT.Sub.cliques_ok
+GroupApproximation.SmoothCAT.SubdivisionModel SmoothCAT.Sub.cert SmoothCAT.Sub.exists_row SmoothCAT.Sub.exists_vec SmoothCAT.Sub.vec_injective
+GroupApproximation.SmoothCAT.Subdivision SmoothCAT.subdivisionExists
+GroupApproximation.SmoothCAT.GeodesicOfCompact SmoothCAT.isGeodesicSpace_of_isRiemannianManifold SmoothCAT.exists_riemannian_metricSpace SmoothCAT.locallyHadamard_of_smallBalls
+GroupApproximation.SmoothCAT.HadamardCover SmoothCAT.isometry_of_comp_eq SmoothCAT.HasEuclideanTangent.of_covering SmoothCAT.hadamardCover_of_locallyHadamard
+GroupApproximation.SmoothCAT.CircleReal SmoothCAT.exists_interval SmoothCAT.add_eq_of_min
+GroupApproximation.SmoothCAT.CircleClass SmoothCAT.IsGoodPair.link SmoothCAT.IsGoodPair.isGram SmoothCAT.isGoodPair_linkGram
+GroupApproximation.SmoothCAT.CircleStar SmoothCAT.star_of SmoothCAT.IsGoodPair.equation
+GroupApproximation.SmoothCAT.NoCircles SmoothCAT.goodLinksHaveNoCircles
+GroupApproximation.SmoothCAT.PiecewiseAffine SmoothCAT.IsPiecewiseAffineOn.comp SmoothCAT.IsPiecewiseAffineOn.exists_finset
+GroupApproximation.SmoothCAT.Body SmoothCAT.bodyTopology SmoothCAT.bodyIsManifold
+GroupApproximation.SmoothCAT.Links SmoothCAT.linksAfterSubdivision
+GroupApproximation.SmoothCAT.ThickeningCone SmoothCAT.Thicken.exists_isPLHomeo_of_linear SmoothCAT.Thicken.IsSlice.injOn SmoothCAT.Thicken.IsSlice.exists_preimage
+GroupApproximation.SmoothCAT.ThickeningCircle SmoothCAT.Thicken.circle_inj SmoothCAT.Thicken.circle_surj
+GroupApproximation.SmoothCAT.Thickening SmoothCAT.thickeningExists
+GroupApproximation.SmoothCAT.Spherical SmoothCAT.IsHyperbolic.of_cone SmoothCAT.IsSpherical.exists_add SmoothCAT.isGeodesicSpace_of_points
+GroupApproximation.SmoothCAT.LocalConvexity SmoothCAT.max_principle SmoothCAT.SmallTriangles.convex SmoothCAT.SmallTriangles.mid_sq_le
+GroupApproximation.SmoothCAT.SphericalCone SmoothCAT.smallTriangles_cone
+GroupApproximation.SmoothCAT.SphericalGlobal SmoothCAT.sphericalOfLocal
+GroupApproximation.SmoothCAT.LocalGeodesic SmoothCAT.Loc.exists_near
+GroupApproximation.SmoothCAT.Development SmoothCAT.Lifts.isCoveringMap SmoothCAT.Loc.unique_LG
+GroupApproximation.SmoothCAT.UniversalCover SmoothCAT.exists_universalCover SmoothCAT.exists_loc
+GroupApproximation.SmoothCAT.LocalToGlobal SmoothCAT.LocHyp.stewart_global
+GroupApproximation.SmoothCAT.CartanHadamard SmoothCAT.cartanHadamardZero SmoothCAT.cartanHadamard
+GroupApproximation.SmoothCAT.ChartData SmoothCAT.exists_sharp
+GroupApproximation.SmoothCAT.SmoothFlow SmoothCAT.exists_isSmoothFlow SmoothCAT.IsSmoothFlow.eq_of_hasDerivAt SmoothCAT.IsSmoothFlow.conj
+GroupApproximation.SmoothCAT.ChartGeodesic SmoothCAT.IsGeodesicFlow.jacobi SmoothCAT.ChartData.exists_isChartExp
+GroupApproximation.SmoothCAT.LocalHadamard SmoothCAT.HasExpMaps.isHadamard_ball
+GroupApproximation.SmoothCAT.LeviCivitaExists SmoothCAT.exists_leviCivita
+GroupApproximation.SmoothCAT.Christoffel SmoothCAT.chartData_of_curv
+GroupApproximation.SmoothCAT.ChartOfMetric SmoothCAT.chartData_chartMetric
+GroupApproximation.SmoothCAT.RiemannianLocal SmoothCAT.exists_hasExpMaps
+GroupApproximation.SmoothCAT.SmallBalls SmoothCAT.smallBallsHadamard SmoothCAT.locallyHadamard
