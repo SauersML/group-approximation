@@ -4,6 +4,7 @@ d8a83e95f2784780115951f4e26343f0de305676,
 file lean/OAI/RingTheory/DirectFiniteness/SlabAvoidance.lean. Apache License 2.0, see the file LICENSE.
 Changed here: this comment, the line `module`, `public` before each import, the paths of the
 imported files, and the line `@[expose] public section`.
+Changed for Mathlib 4.37.0: the uniform distribution is `Measure.uniformOfFinset`, no longer a `PMF`; its value on a set is computed by `Measure.uniformOfFinset_apply`; that it is a probability measure is proved as an instance.
 Nothing else was changed.
 -/
 module
@@ -481,11 +482,15 @@ lemma planesThrough_ratio [Nonempty (Plane Q E)] {x : E} (hx : x ≠ 0) :
 theorem probability_mem_plane [Nonempty (Plane Q E)]
     [MeasurableSpace (Plane Q E)] [MeasurableSingletonClass (Plane Q E)]
     {x : E} (hx : x ≠ 0) :
-    (PMF.uniformOfFintype (Plane Q E)).toMeasure.real {P | x ∈ P.val} =
+    (Measure.uniformOfFinset (Finset.univ : Finset (Plane Q E))).real {P | x ∈ P.val} =
       ((Fintype.card Q : ℝ) ^ 2 - 1) /
         ((Fintype.card Q : ℝ) ^ finrank Q E - 1) := by
-  rw [Measure.real, PMF.toMeasure_uniformOfFintype_apply (α := Plane Q E) {P | x ∈ P.val}
-    ((Set.toFinite _).countable.measurableSet)]
+  have hc : ∀ d : DecidablePred (fun P : Plane Q E => P ∈ {P : Plane Q E | x ∈ P.val}),
+      (@Finset.filter _ (fun P : Plane Q E => P ∈ {P : Plane Q E | x ∈ P.val}) d
+        Finset.univ).card = Fintype.card {P : Plane Q E // x ∈ P.val} := fun d =>
+    Eq.trans (congrArg Finset.card (Finset.ext fun P => by simp))
+      (Fintype.card_subtype fun P : Plane Q E => x ∈ P.val).symm
+  rw [measureReal_def, Measure.uniformOfFinset_apply, hc, Finset.card_univ]
   simp only [ENNReal.toReal_div, ENNReal.toReal_natCast]
   change (Fintype.card {P : Plane Q E // x ∈ P.val} : ℝ) / Fintype.card (Plane Q E) = _
   rw [planesThrough_ratio (Q := Q) hx]
@@ -509,9 +514,22 @@ def inclusionProbability (Q : Type u_16) (E : Type u_17) [Field Q] [AddCommGroup
     [Fintype Q] : ℝ :=
   ((Fintype.card Q : ℝ) ^ 2 - 1) / ((Fintype.card Q : ℝ) ^ finrank Q E - 1)
 
+/-- The uniform distribution on the planes is a probability measure. -/
+instance uniformPlane_isProbabilityMeasure :
+    IsProbabilityMeasure (Measure.uniformOfFinset (Finset.univ : Finset (Plane Q E))) := by
+  have hc : ∀ d : DecidablePred (fun P : Plane Q E => P ∈ (Set.univ : Set (Plane Q E))),
+      (@Finset.filter _ (fun P : Plane Q E => P ∈ (Set.univ : Set (Plane Q E))) d
+        Finset.univ).card = (Finset.univ : Finset (Plane Q E)).card := fun d =>
+    congrArg Finset.card (Finset.ext fun P => by simp)
+  constructor
+  rw [Measure.uniformOfFinset_apply, hc]
+  exact ENNReal.div_self
+    (Nat.cast_ne_zero.mpr (Finset.card_ne_zero.mpr Finset.univ_nonempty))
+    (ENNReal.natCast_ne_top _)
+
 /-- Independent choices of uniformly distributed slab direction planes. -/
 def slabMeasure : Measure (κ → Plane Q E) :=
-  Measure.pi fun _ => (PMF.uniformOfFintype (Plane Q E)).toMeasure
+  Measure.pi fun _ => Measure.uniformOfFinset (Finset.univ : Finset (Plane Q E))
 
 instance : IsProbabilityMeasure (slabMeasure (Q := Q) (E := E) (κ := κ)) := by
   unfold slabMeasure
@@ -526,7 +544,7 @@ lemma probability_includesAll (s : Finset κ) (w : κ → E)
     (hw : ∀ v ∈ s, w v ≠ 0) :
     (slabMeasure (Q := Q) (E := E) (κ := κ)).real (includesAll s w) =
       inclusionProbability Q E ^ s.card := by
-  change (Measure.pi (fun _ : κ => (PMF.uniformOfFintype (Plane Q E)).toMeasure)).real
+  change (Measure.pi (fun _ : κ => Measure.uniformOfFinset (Finset.univ : Finset (Plane Q E)))).real
     ((s : Set κ).pi fun v => {P | w v ∈ P.val}) = _
   rw [Measure.real, Measure.pi_pi_finset, ENNReal.toReal_prod]
   calc

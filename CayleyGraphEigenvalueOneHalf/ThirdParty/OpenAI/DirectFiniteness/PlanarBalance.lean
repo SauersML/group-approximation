@@ -4,6 +4,7 @@ d8a83e95f2784780115951f4e26343f0de305676,
 file lean/OAI/RingTheory/DirectFiniteness/PlanarBalance.lean. Apache License 2.0, see the file LICENSE.
 Changed here: this comment, the line `module`, `public` before each import, the paths of the
 imported files, and the line `@[expose] public section`.
+Changed for Mathlib 4.37.0: the support of a permutation is called `supportFinset`.
 Nothing else was changed.
 -/
 module
@@ -128,10 +129,10 @@ lemma cycleSet_card_pow (p : Perm α) (a : α) :
   classical
   by_cases h : p a = a
   · rw [cycleSet_singleton_of_fixed p a h, Finset.card_singleton, pow_one, h]
-  · have heq : cycleSet p (cycleClass p a) = (p.cycleOf a).support := by
+  · have heq : cycleSet p (cycleClass p a) = (p.cycleOf a).supportFinset := by
       ext b
-      rw [mem_cycleSet, cycleClass_eq, mem_support_cycleOf_iff' h, sameCycle_comm]
-    rw [heq, ← p.pow_mod_card_support_cycleOf_self_apply]
+      rw [mem_cycleSet, cycleClass_eq, mem_supportFinset_cycleOf_iff' h, sameCycle_comm]
+    rw [heq, ← p.pow_mod_card_supportFinset_cycleOf_self_apply]
     simp
 
 /-- The bipartite incidence graph; its extended girth is infinite for a forest. -/

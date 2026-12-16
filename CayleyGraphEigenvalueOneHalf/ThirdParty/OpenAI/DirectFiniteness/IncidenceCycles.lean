@@ -4,6 +4,7 @@ d8a83e95f2784780115951f4e26343f0de305676,
 file lean/OAI/RingTheory/DirectFiniteness/IncidenceCycles.lean. Apache License 2.0, see the file LICENSE.
 Changed here: this comment, the line `module`, `public` before each import, the paths of the
 imported files, and the line `@[expose] public section`.
+Changed for Mathlib 4.37.0: `IsCycle.getVert_injOn'` is stated for the indices below the length.
 Nothing else was changed.
 -/
 module
@@ -82,13 +83,13 @@ lemma cycle_polygon_left {v : V} (w : (incidenceGraph Inc).Walk (.inl v) (.inl v
   refine ⟨point,line,?_,?_,?_,?_⟩
   · intro i j hij
     apply Fin.ext
-    have he := hw.getVert_injOn' (show 2*i.val ≤ w.length-1 by omega)
-      (show 2*j.val ≤ w.length-1 by omega) ((hpoint i).trans ((congrArg Sum.inl hij).trans (hpoint j).symm))
+    have he := hw.getVert_injOn' (Set.mem_Iio.mpr (by omega : 2*i.val < w.length))
+      (Set.mem_Iio.mpr (by omega : 2*j.val < w.length)) ((hpoint i).trans ((congrArg Sum.inl hij).trans (hpoint j).symm))
     omega
   · intro i j hij
     apply Fin.ext
-    have he := hw.getVert_injOn' (show 2*i.val+1 ≤ w.length-1 by omega)
-      (show 2*j.val+1 ≤ w.length-1 by omega) ((hline i).trans ((congrArg Sum.inr hij).trans (hline j).symm))
+    have he := hw.getVert_injOn' (Set.mem_Iio.mpr (by omega : 2*i.val+1 < w.length))
+      (Set.mem_Iio.mpr (by omega : 2*j.val+1 < w.length)) ((hline i).trans ((congrArg Sum.inr hij).trans (hline j).symm))
     omega
   · intro i
     have ha := w.adj_getVert_succ (by omega : 2*i.val < w.length)

@@ -2,7 +2,9 @@
 
 The adjacency operator of a graph sends a function on the vertices to the function whose value at `v` is the sum over the neighbours of `v`. For a finite graph all eigenvalues of this operator are algebraic integers, so `1/2` is never one of them. Bordenave and Salez ask whether the same holds for infinite graphs in which all vertices look alike, in particular for Cayley graphs of finitely generated groups. The answer is no: some connected Cayley graph of a finitely generated group has the eigenvalue `1/2` on the square-summable functions, and its spectral measure has an atom at `1/2`.
 
-**This is not about trees.** For unimodular random trees Salez proved that all atoms are totally real algebraic integers. The graph here is not a tree, and the Lean statement says that it has a cycle.
+**This is not about trees.** For unimodular random trees Salez proved that every atom of the average spectral measure is a totally real algebraic integer. For a Cayley graph the atoms are exactly the eigenvalues. For Cayley graphs that are not trees the statement can fail: `1/2` can be an eigenvalue.
+
+**What the Lean covers.** The number `1/2` and one graph that has a cycle. It does not cover every totally real algebraic number, and it says nothing about trees.
 
 ## The question
 
@@ -40,6 +42,8 @@ The hard input is a theorem of OpenAI: for some finite field `K` of characterist
 5. The spectral measure comes from the continuous functional calculus and the theorem of Riesz, Markov and Kakutani. An eigenvector that is not zero at the identity gives an atom.
 
 ## What is not ours
+
+The result is a corollary of papers of OpenAI and others.
 
 * The failure of `a b = 1 ⇒ b a = 1` in characteristic 2: OpenAI, *A Counterexample to Kaplansky's Direct-Finiteness Conjecture in Characteristic Two*, 23 September 2026, https://github.com/openai/math. The folder [`CayleyGraphEigenvalueOneHalf/ThirdParty/OpenAI`](CayleyGraphEigenvalueOneHalf/ThirdParty/OpenAI) holds the 121 Lean files that their theorem needs, at commit `d8a83e95f2784780115951f4e26343f0de305676`, under the Apache License 2.0. Every file says at its top what was changed: the comment itself, the module header, the import lines, and in a few files a line that Mathlib 4.37.0 needs. For other proofs of such failures see A. Jaikin-Zapirain, https://arxiv.org/abs/2611.08268, and N. Mghirbi and S. Douglas, https://arxiv.org/abs/2611.04599.
 * The projection with the larger trace and its factorization modulo a prime: OpenAI, *A Counterexample to the Group-Ring Determinant Conjecture*, 23 September 2026, same repository. The form used here is shorter and works modulo 2 only.

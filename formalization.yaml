@@ -17,7 +17,8 @@ project:
     ring over a finite field of characteristic 2 has elements with a b = 1 and
     b a not equal to 1. A lamp group turns them into an element of an integral
     group ring with the eigenvalue 1/2, and a finite group of signs turns this
-    element into a Cayley graph. Nothing is assumed; the axioms are propext,
+    element into a Cayley graph. The result is a corollary of papers of OpenAI
+    and others. Nothing is assumed; the axioms are propext,
     Classical.choice and Quot.sound. This text was written by Claude
     (Anthropic).
   authors: [Sauers]
@@ -145,10 +146,11 @@ fidelity:
     integers, Salez for totally real algebraic integers; 1/2 is neither.
 
 review:
-  status: unchecked
+  status: agent-reviewed
   notes: >-
-    No separate review of the statement has taken place yet. No human expert
-    has reviewed this work.
+    A separate agent compared the statement with both printed questions on 16
+    December 2026 and found it the same as print; it did not check the proof.
+    No human expert has reviewed this work.
 
 alignment:
   namespace: CayleyGraphEigenvalueOneHalf

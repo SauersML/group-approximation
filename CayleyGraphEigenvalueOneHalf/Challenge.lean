@@ -30,9 +30,10 @@ network is concentrated on trees, verbatim (with the misprint "Caylay"):
 **The answer is no, already for Cayley graphs.** Some connected Cayley graph of a finitely
 generated group has an atom at `1/2`, which is not an algebraic integer.
 
-**Not for trees.** For unimodular random *trees* Salez proved that all atoms are totally real
-algebraic integers. So the graph below cannot be a tree, and the statement says that it has a
-cycle.
+**Not for trees.** For unimodular random *trees* Salez proved that every atom of the average
+spectral measure is a totally real algebraic integer. For a Cayley graph the atoms are exactly
+the eigenvalues. For Cayley graphs that are not trees the statement can fail: `1/2` can be an
+eigenvalue. The graph below is not a tree, and the statement says that it has a cycle.
 
 ## Definitions
 
