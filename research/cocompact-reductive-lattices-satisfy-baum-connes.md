@@ -14,3 +14,5 @@ title: "The Baum-Connes conjecture holds for cocompact lattices in reductive Lie
 **The question it answers.** The Baum–Connes conjecture for these lattices, for instance for cocompact lattices in `SL_n(R)` for every `n`. For `SL_3(R)` and `SL_3(C)` rapid decay was known by work of Lafforgue. Part 3 is weaker than rapid decay, and the authors show that it is enough.
 
 **What it gives us.** For general groups the conjecture is false (`baum-connes-counterexample-group-exists`), so this shows which geometric groups are safe. A counterexample cannot be a group that acts properly and cocompactly on a proper CAT(0) space of finite asymptotic Assouad–Nagata dimension.
+
+**Two neighbours.** For finitely generated torsion-free groups in general even injectivity of the reduced assembly map fails, also rationally, by a theorem of OpenAI (`assembly-map-of-a-torsion-free-group-not-injective`). With `l^1(G; A)` in place of the reduced crossed product, an isomorphism is reported for every discrete group and all coefficients (`bost-conjecture-holds-for-discrete-groups`, not established here and not used here).
