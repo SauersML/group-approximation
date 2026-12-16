@@ -8,7 +8,13 @@ artifacts:
   - research/artifacts/gq-bh-bh-free-42-al-scaffolding-reading.md
 ---
 
-**OPEN.**
+**ANSWERED: yes. Reported, not refereed (2026-12-16).** This is a theorem of the authors named here and not a result of this repository: Wei Ji, Zhiqi Xie and Jiang Yang, [*A finitely presented simple group of cohomological dimension three*](https://arxiv.org/abs/2612.22552), arXiv 2612.22552v1, 14 December 2026, Theorem 1.1.
+
+**Statement.** There is a torsion-free infinite simple group that has a finite three-dimensional classifying space and contains a copy of `Z^3`. In particular it is finitely presented, and its cohomological dimension over `Z` is 3.
+
+**How it is built.** An amalgam `S *_H L` of two groups acting on the same 6-regular tree: `S` is Radu's simple group, a lattice in a product of two trees, and `L` is a subgroup of an arithmetic lattice in a product of three trees, constructed by Rungtanapirom, Stix and Vdovina. The group `H` is free of rank five and has infinite index in both. Simplicity comes from the normal subgroup theorem of Creutz and Shalom.
+
+**What it gives us.** Finitely presented simple groups can be torsion-free, of finite dimension above 2, and can contain `Z^3`. The new group is an amalgam over a subgroup of infinite index; our attempts below looked for lattices. Everything below was written while the question was open and is kept as a record.
 
 ## Source
 
