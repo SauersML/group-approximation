@@ -6403,6 +6403,7 @@ import GroupApproximation.TwoTapes.Hotel.CountQuiet
 import GroupApproximation.TwoTapes.Hotel.Counting
 import GroupApproximation.TwoTapes.Hotel.Double
 import GroupApproximation.TwoTapes.Hotel.End
+import GroupApproximation.TwoTapes.Hotel.EveryBijection
 import GroupApproximation.TwoTapes.Hotel.Fade
 import GroupApproximation.TwoTapes.Hotel.FairGame
 import GroupApproximation.TwoTapes.Hotel.Fill
