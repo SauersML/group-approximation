@@ -64,7 +64,36 @@ theorem inr_mul_eq (d : Unitization ℂ E) (z : E) :
   · rw [Unitization.snd_mul, Unitization.snd_inr ℂ z, Unitization.fst_inr ℂ z, zero_smul ℂ,
       zero_add, Unitization.snd_inr]
 
+/-- If the range of `g : F → E` is a two-sided ideal of `E`, then its image is a two-sided ideal
+of the unitization of `E`. -/
+theorem exists_inr_eq_mul {F : Type*} [NonUnitalCStarAlgebra F] (g : F →⋆ₙₐ[ℂ] E)
+    (hg : ∀ (s : E) (y : F), s * g y ∈ Set.range g ∧ g y * s ∈ Set.range g)
+    (d : Unitization ℂ E) (w : F) :
+    (∃ v, ((g v : E) : Unitization ℂ E) = d * ((g w : E) : Unitization ℂ E)) ∧
+      ∃ v, ((g v : E) : Unitization ℂ E) = ((g w : E) : Unitization ℂ E) * d := by
+  obtain ⟨⟨v₁, hv₁⟩, v₂, hv₂⟩ := hg d.snd w
+  refine ⟨⟨d.fst • w + v₁, ?_⟩, ⟨d.fst • w + v₂, ?_⟩⟩
+  · rw [mul_inr_eq, map_add, map_smul, hv₁]
+  · rw [inr_mul_eq, map_add, map_smul, hv₂]
+
 end Unitization
+
+section Subalgebra
+
+variable {D : Type*} [CStarAlgebra D] (J : NonUnitalStarSubalgebra ℂ D)
+
+/-- The ring structure of a `⋆`-subalgebra `J` of `D`.  Found here once for an arbitrary `D`:
+for the ideal `StabFunctor.J` below, the search runs into its limit. -/
+abbrev subalgebraRing : NonUnitalNonAssocSemiring J :=
+  inferInstance
+
+/-- The scalar action on a `⋆`-subalgebra `J` of `D`, over the addition of `subalgebraRing`. -/
+abbrev subalgebraAction : @DistribMulAction ℂ J _
+    (@AddCommMonoid.toAddMonoid _
+      (@NonUnitalNonAssocSemiring.toAddCommMonoid _ (subalgebraRing J))) :=
+  inferInstance
+
+end Subalgebra
 
 namespace StabFunctor
 
@@ -109,20 +138,22 @@ abbrev J : NonUnitalStarSubalgebra ℂ (Unitization ℂ (Stab (FreeUnital B))) :
 theorem isClosed_J : IsClosed (S.J B : Set (Unitization ℂ (Stab (FreeUnital B)))) :=
   isClosed_range_hom (S.emb B) (S.emb_injective B)
 
+/-- `𝒦 ⊗ qB` is a two-sided ideal of `𝒦 ⊗ (B * B)`. -/
+theorem mapJq_mul_mem (s : Stab (FreeUnital B)) (y : Stab (Qalg B)) :
+    s * S.map (jq B) y ∈ Set.range (S.map (jq B)) ∧
+      S.map (jq B) y * s ∈ Set.range (S.map (jq B)) :=
+  mul_mem_range (jq B) (S.map (jq B)) (S.map_single (jq B))
+    (isClosed_range_hom _ (S.mapJq_injective B))
+    (fun a b => ⟨⟨a * (b : FreeUnital B), Qalg.mul_mem_left b.2 a⟩, rfl⟩)
+    (fun a b => ⟨⟨(b : FreeUnital B) * a, Qalg.mul_mem_right b.2 a⟩, rfl⟩) s y
+
 /-- `𝒦 ⊗ qB` is a two-sided ideal of `(𝒦 ⊗ (B * B))^+`. -/
 theorem J_ideal (d x : Unitization ℂ (Stab (FreeUnital B))) (hx : x ∈ S.J B) :
     d * x ∈ S.J B ∧ x * d ∈ S.J B := by
   obtain ⟨w, rfl⟩ := (NonUnitalStarAlgHom.mem_range (S.emb B)).mp hx
-  have hG := mul_mem_range (jq B) (S.map (jq B)) (S.map_single (jq B))
-    (isClosed_range_hom _ (S.mapJq_injective B))
-    (fun a b => ⟨⟨a * (b : FreeUnital B), Qalg.mul_mem_left b.2 a⟩, rfl⟩)
-    (fun a b => ⟨⟨(b : FreeUnital B) * a, Qalg.mul_mem_right b.2 a⟩, rfl⟩) d.snd w
-  obtain ⟨w₁, hw₁⟩ := hG.1
-  obtain ⟨w₂, hw₂⟩ := hG.2
-  refine ⟨(NonUnitalStarAlgHom.mem_range (S.emb B)).mpr ⟨d.fst • w + w₁, ?_⟩,
-    (NonUnitalStarAlgHom.mem_range (S.emb B)).mpr ⟨d.fst • w + w₂, ?_⟩⟩
-  · rw [S.emb_apply, S.emb_apply, mul_inr_eq, map_add, map_smul, hw₁]
-  · rw [S.emb_apply, S.emb_apply, inr_mul_eq, map_add, map_smul, hw₂]
+  obtain ⟨⟨w₁, hw₁⟩, w₂, hw₂⟩ := exists_inr_eq_mul (S.map (jq B)) (S.mapJq_mul_mem B) d w
+  exact ⟨(NonUnitalStarAlgHom.mem_range (S.emb B)).mpr ⟨w₁, hw₁⟩,
+    (NonUnitalStarAlgHom.mem_range (S.emb B)).mpr ⟨w₂, hw₂⟩⟩
 
 /-- `𝒦 ⊗ B → (𝒦 ⊗ (B * B))^+` induced by the first inclusion `ι`. -/
 def emb₁ : Stab B →⋆ₙₐ[ℂ] Unitization ℂ (Stab (FreeUnital B)) :=
@@ -167,6 +198,28 @@ theorem pre_ι₂ (a : Stab B) :
     S.pre B (ι₂ (Stab B) a) =
       ((S.map (ι₂ B) a : Stab (FreeUnital B)) : Unitization ℂ (Stab (FreeUnital B))) :=
   FreeProd.lift_ι₂ _ (S.emb₁ B) (S.emb₂ B) a
+
+/-- The ring structure of `J`. -/
+local instance ringJ : NonUnitalNonAssocSemiring (S.J B) :=
+  subalgebraRing (S.J B)
+
+/-- The scalar action on `J`. -/
+local instance actionJ : @DistribMulAction ℂ (S.J B) _
+    (@AddCommMonoid.toAddMonoid _
+      (@NonUnitalNonAssocSemiring.toAddCommMonoid _ (S.ringJ B))) :=
+  subalgebraAction (S.J B)
+
+/-- The addition of `J`, from `ringJ`. -/
+local instance addJ : Add (S.J B) :=
+  @Distrib.toAdd _ (@NonUnitalNonAssocSemiring.toDistrib _ (S.ringJ B))
+
+/-- The multiplication of `J`, from `ringJ`. -/
+local instance mulJ : Mul (S.J B) :=
+  @Distrib.toMul _ (@NonUnitalNonAssocSemiring.toDistrib _ (S.ringJ B))
+
+/-- The scalar multiplication of `J`, from `actionJ`. -/
+local instance smulJ : SMul ℂ (S.J B) :=
+  (S.actionJ B).toSMul
 
 /-- The lift `q(𝒦 ⊗ B) → 𝒦 ⊗ qB` (as the ideal `J`) of the quasihomomorphism. -/
 def liftJ : Qalg (Stab B) →⋆ₙₐ[ℂ] S.J B :=
