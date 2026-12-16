@@ -18,6 +18,8 @@ There is a closed smooth 4-manifold `P` with the following properties.
 
 Route: `smooth-cat-minus-one-4-manifold-not-riemannian-proof`.
 
+**Easier input** (2026-12-16). The complex of triangles used in the proof can be replaced by the explicit one in `explicit-triangle-complex-with-fixed-points`. Then Weil's bound for a character sum is not needed; everything else stays. An example cannot have links that are all orthogonal joins of circles and a round sphere: `orthogonal-cone-angles-smooth-to-riemannian`.
+
 **The question.** M. Davis, T. Januszkiewicz and J.-F. Lafont, *4-dimensional locally CAT(0)-manifolds with no Riemannian smoothings*, Duke Math. J. 161 (2012),
 1--28, arXiv:1002.4235, end with: "Can one construct examples of smooth, locally CAT(-1)-manifolds `M^n` with the property that `d^infty M~` is homeomorphic to
 `S^(n-1)`, but which do not support any Riemannian metric of nonpositive sectional curvature?" B. Sathaye repeats it in arXiv:1707.03433. Their own obstruction

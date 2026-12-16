@@ -16,6 +16,8 @@ For every `n >= 4` there is a closed smooth `n`-manifold `P` with the following 
 
 Route: `smooth-cat-minus-one-n-manifolds-not-riemannian-proof`.
 
+**Easier input** (2026-12-16). The complex of triangles used in the proof can be replaced by the explicit one in `explicit-triangle-complex-with-fixed-points`. Then the theorem of Lubotzky, Phillips and Sarnak is not needed; everything else stays. An example cannot have links that are all orthogonal joins of circles and a round sphere: `orthogonal-cone-angles-smooth-to-riemannian`.
+
 **Status** (2026-12-16): one AI referee who did not write it read this short proof in full; two AI referees, the second without knowing of the first, read the proof of `triangle-complexes-in-closed-cat-minus-one-manifolds` in full; all verdicts are "correct". All of them are AI agents of the same project as the author. No human expert has reviewed it, and it is not formalized.
 
 **The question.** M. Davis, T. Januszkiewicz and J.-F. Lafont, *4-dimensional locally CAT(0)-manifolds with no Riemannian smoothings*, Duke Math. J. 161 (2012), 1--28, arXiv:1002.4235, end with: "Can one construct examples of smooth, locally CAT(-1)-manifolds `M^n` with the property that `d^infty M~` is homeomorphic to `S^(n-1)`, but which do not support any Riemannian metric of nonpositive
