@@ -2,7 +2,7 @@
 
 Root claim: `op-squarepeg-every-jordan-curve` (open). Proved here: `op-squarepeg-mod2-count-lemma`, `op-squarepeg-local-index-of-wild-set`, `op-squarepeg-paired-wild-arcs`,
 `op-squarepeg-cone-cut-points`, `op-squarepeg-symmetric-curves`, `op-squarepeg-locally-monotone`, `op-squarepeg-spiral-loses-odd-count`, `op-squarepeg-odd-loss-is-repaid`, `op-squarepeg-tight-coils`,
-`op-squarepeg-limiting-angle`, `op-squarepeg-coils-of-a-shape`, `op-squarepeg-infinite-coils`, `op-squarepeg-winding-arms`, `op-squarepeg-odd-spiral-has-no-square`, `op-squarepeg-small-fingers`. A page with a picture: `spiral-page.md`. *Cyclic* square: the corners appear along the curve in their order round the square.
+`op-squarepeg-limiting-angle`, `op-squarepeg-coils-of-a-shape`, `op-squarepeg-infinite-coils`, `op-squarepeg-winding-arms`, `op-squarepeg-odd-spiral-has-no-square`, `op-squarepeg-small-fingers`, `op-squarepeg-two-scales`. A page with a picture: `spiral-page.md`. *Cyclic* square: the corners appear along the curve in their order round the square.
 
 ## Where continuity costs something
 
@@ -74,6 +74,13 @@ For laps that are all closed by vertical segments over the same angle the area c
 *Remark (a referee's observation, 2026-12-16).* Let `J_0` be a Jordan curve of finite length through `x`, and let `J` be a Jordan curve through `x` that agrees with `J_0` outside a disc `B(x, b)`. By Asano and Ike `J_0` contains a square `Q`. If `b` is smaller than the distance from `x` to every corner of `Q` other than `x`, then `Q` lies on `J`. What `J` does in the disc plays no part: it may wind round `x` and turn back at every scale. The same holds if the change is made at a later stage, to a curve `J_m` of finite length already built.
 
 We first proved this by a longer argument with limits and took it for progress on arms that turn back at every scale. It is not. The same remark covers item 1 of `op-squarepeg-small-fingers`, unless every square of `J_0` has a corner at one of the points `c_m`; it does not cover items 2 and 3 there. So in a counterexample with one bad point `x` the following holds for every `b > 0`, for every curve of finite length that agrees with `J` outside `B(x, b)`: each of its squares has a corner in `B(x, b)` that is not on `J`. The difficulty is in changes that hit every square seen so far.
+
+## One turning back, at moderate speed, already gives a square
+
+*(Found by the referee op-squarepeg-rev16, 2026-12-16; checked by hand.)* Let an arm go round `0` in a thin ring, turn back once, and go round the other way, with the radius moving at constant speed against the angle: near the turning point it is `(1 + e g) exp(-i|g|)`, up to scale and reflection, with `|g| <= 4 pi`. The four points with `g = 2 pi, 7 pi/2, pi, -pi/2` have the angles `0, pi/2, pi, 3 pi/2` and the radii `1 + 2 pi e, 1 + 3.5 pi e, 1 + pi e, 1 - 0.5 pi e`. So the sums of opposite radii agree, and to first order in `e` the points form a square. For small `e > 0` there is an exact one: write the corners as
+`(1 + e rho) i^k exp(i s) (1 + e (-i)^k (x + iy))`; divided by `e`, the four equations become at `e = 0`: `rho + x = 2 pi - s`, `rho + y = 7 pi/2 - s`, `rho - x = pi - s`, `rho - y = -pi/2 + s`. This linear system has exactly one solution, `s = 0, rho = 3 pi/2, x = pi/2, y = 2 pi`, and the implicit function theorem applies.
+
+So an arm that turns back in this way is no place for a curve without squares, whatever happens nearer to the point. V. Jandhyala's Theorem 1.13 (see below) says much more, for arms that cross each small circle once with turning bounded by a power. A turning back without a square needs laps that close in on the turning circle faster and faster, as in the section on the four-curve theorem and in Paloviita's arc.
 
 ## A loose test that looked like squares
 

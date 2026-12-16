@@ -4,7 +4,7 @@ id: op-squarepeg-small-fingers
 kind: claim
 title: Near a self-similar point without squares, fingers of a fixed relative size leave a square, whatever the rest of the curve
 ---
-**Rests on** the theorem of Asano and Ike that every Jordan curve of finite length contains a square (`op-squarepeg-liouville-regular`, a preprint). A second preprint, by O. Paloviita, is only quoted in the remarks; no proof here uses it.
+**True but nearly trivial**, see the second paragraph. **Rests on** the theorem of Asano and Ike that every Jordan curve of finite length contains a square (`op-squarepeg-liouville-regular`, a preprint). A second preprint, by O. Paloviita, is only quoted in the remarks; no proof here uses it.
 
 **How much this says (corrected 2026-12-16).** Less than we first thought. `J_0` itself contains a square. If none of its corners is one of the points `c_m` below, this square stays on the curve as soon as the fingers are small enough, for a trivial reason, however they wind. So item 1 has content only if every square of `J_0` has a corner at some `c_m`. What is left is in item 2: the size of the fingers, relative to their distance from `x`, can be fixed without knowing the rest of the curve.
 
