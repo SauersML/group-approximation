@@ -69,14 +69,14 @@ project who had not written it, and by no human expert. For each we searched for
 but the searches were limited; the linked pages say what was searched. The
 [overview](notes/ga-overview.md#new-theorems) explains them in plain words.
 
-- **Branch groups** (Kourovka Notebook 21.116): their bounded cohomology need [not vanish](research/branch-groups-need-not-be-boundedly-acyclic.md), and neither need their stable commutator length.
+- **Branch groups** (Kourovka Notebook 21.116): their bounded cohomology need [not vanish](research/branch-groups-need-not-be-boundedly-acyclic.md), and neither need their stable commutator length, also with finitely many generators.
 - **Sofic groups:** some have [no imitation with an ergodic centralizer](research/sofic-groups-without-ergodic-centralizer.md) (Kerr and Li, Question 5.14), and their space of imitations [has no corner points](research/sofic-group-without-extreme-sofic-embeddings.md).
 - **Simplicial volume** (Löh, Question 1.2): in each dimension from 4 up, closed spaces with one fixed group of loops can have [arbitrarily small positive volume](research/simplicial-volumes-of-one-group-accumulate-at-zero.md). The same construction answers a question of Frigerio and Sisto.
 - **Closed manifolds** (two questions of Belegradek): in each dimension from 4 up, the group of loops of some closed aspherical manifold [acts trivially on every Hadamard manifold](research/closed-aspherical-n-manifold-generated-by-copies.md), and some [bound nothing](research/aspherical-manifold-bounding-no-hadamard-quotient.md) whose inside has a complete metric of nonpositive curvature.
 - **Tiles:** in a group of matrices, m elements lie in a tile with [at most m + C elements, or some need at least a constant times m²](research/tile-cost-gap-for-linear-groups.md); nothing lies in between.
 - **L²-Betti numbers:** each number from 0 up to, but not including, d − 1 is the first one of an infinite [simple group with d generators](research/simple-torsion-groups-have-every-l2-betti-number.md) in which every element has finite order.
 - **Two ways to add up errors:** one solvable group can be imitated by matrices [in the Schatten p-norm for every p > 1, and not for p = 1](research/solvable-group-imitated-in-p-norm-only-above-one.md).
-- **Contracting groups** (Kourovka Notebook 16.73(b)) [need not be amenable](research/contracting-group-that-is-not-amenable.md).
+- **Contracting groups** (Kourovka Notebook 16.73(b), Nekrashevych) [need not be amenable](research/contracting-group-that-is-not-amenable.md). For the groups of rational functions the question stays open in general.
 - **Matrices of whole numbers:** for some finite lists [no program can tell](research/f2xf2-subgroup-with-uncomputable-finite-quotients.md) which choices of elements of finite groups respect all products.
 - **Ordered groups:** some groups with an order that multiplication from one side respects are [not hyperlinear](research/left-orderable-group-that-is-not-hyperlinear.md), hence not sofic. That there is one with finitely many generators is also proved [in Lean](GroupApproximation/TwoTapes/FirstGroup/Main.lean).
 
