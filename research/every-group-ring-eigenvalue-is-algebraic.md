@@ -18,3 +18,5 @@ distinct_from:
 **Source.** Conjecture 4.14 of Dodziuk, Linnell, Mathai, Schick and Yates, https://arxiv.org/abs/math/0107049.
 
 **Known.** True for sofic groups (Thom, https://arxiv.org/abs/math/0701294). Every algebraic number occurs as an eigenvalue of an integral matrix over some finitely generated group (`integral-matrices-can-have-eigenvalue-one-over-p`).
+
+**Checked again (2026-12-16, ga-uses).** No answer in the titles of OpenAI's mathematics manuscripts, in this graph, or in one more web search.

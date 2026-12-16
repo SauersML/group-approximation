@@ -45,6 +45,7 @@ Necessary conditions on a counterexample group are recorded in
 
 ## Attempts
 
+- **Checked again (2026-12-16, ga-uses).** No answer in the titles of OpenAI's mathematics manuscripts or in one more web search. The hypothesis of the route through positive Rokhlin entropy is refuted (`tester-host-has-zero-rokhlin-entropy`): over one finitely presented group every Bernoulli shift has Rokhlin entropy 0. So this route cannot prove the claim for all groups. The claim itself stays open, also for that group.
 - **Origin and wiring.** The strategy lane `opportunity-mapper` opened this
   claim (item 2 of `research/artifacts/opportunity-map-2026-09-12.md`). Lane
   `bernoulli-entropy-classification` read the per-group statements of Seward
