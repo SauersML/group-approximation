@@ -18,7 +18,7 @@ W. Lück, *Survey on the Farrell-Jones Conjecture*, [2507.11337](https://arxiv.o
 W. Lück and T. Schick, *Perspectives concerning the conjectures of Bost, Baum-Connes, Farrell-Jones, and Novikov, and the Stable
 Gromov-Lawson-Rosenberg Conjecture*, [2612.09636](https://arxiv.org/abs/2612.09636), Sections 4, 6, 7 and 8.
 A. Bartels, W. Lück and H. Reich, [math/0703548](https://arxiv.org/abs/math/0703548), Theorem 0.3.
-Our page `farrell-jones-groups-inheritance` has the closure rules.
+Our page `farrell-jones-groups-inheritance` has the closure rules. The status of the Novikov conjecture itself is on `novikov-conjecture-for-all-groups`.
 
 ## In short
 
