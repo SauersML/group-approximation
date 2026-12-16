@@ -2,7 +2,7 @@
 rg: 2
 id: imitation-by-matrices-is-perfect-or-guessing-proof
 kind: route
-title: Compare an imitation of the lamplighter group with its weak limit along random far elements; the limit is an honest representation and does not see the kernel, so the product rule can hold only to the extent of the trace error
+title: Two proofs of part 1. With finite matrices, cut the matrix of all quotients along its spectrum, which gives an almost honest representation that sees every element the imitation moves. With limits, compare an imitation of the lamplighter group with its weak limit along random far elements
 target: imitation-by-matrices-is-perfect-or-guessing
 requires:
   - powers-amplify-the-error-of-matrix-imitation
@@ -13,7 +13,86 @@ We write [L] for the proof of `fixed-quality-suffices-for-lamplighter-groups` an
 
 *Guessing.* In the limit of large sizes independent random unitary matrices `w_x`, their products `w_y w_z` (also for `y = z`) and their inverses have trace 0, and so has `w_(yz)* w_y w_z`. So `tr(u_y* u_z)` tends to `t`, and `||u_y u_z - u_(yz)||_2^2` to at most `2(1 - t)`. This is the line `t + D^2/2 = 1`.
 
-## Part 1
+## Part 1, first proof (finite matrices only)
+
+This proof builds good models of `G` directly from imitations of the powers. It uses finite sums and finite matrices, no limit objects.
+
+Suppose that all `G^n` are imitated with errors `(D, t)`, and that `t + D^2/2 < 1`. Let `delta = 1 - D^2/2`, so `delta > t`. If `G` is trivial, there is nothing to prove. Otherwise `t >= 0`, by the definition. We write `tr` for the normalized trace of `d x d` matrices.
+
+**0. What has to be built.** `G` is hyperlinear if there is one number `kappa > 0` such that for every finite `F` in `G` and every `eps > 0` there are unitary matrices `rho(g)`, for `g` in `F` and for the products `g` of two elements of `F`, with `||rho(g)rho(h) - rho(gh)||_2 <= eps` for `g, h` in `F` and `||rho(g) - rho(h)||_2 >= kappa` for different `g, h` in `F`. (Add an identity block of the same size, then take tensor powers of `rho` with its conjugate.) Here `kappa` will depend only on `delta - t`.
+
+**1. The matrix.** Let `E` be a finite subset of `G` with 1 in `E`, `q = |E|`, `N >= 1` and `W = E^N`, a finite subset of `G^N`. Let `u` be an imitation of `G^N` by `d x d` matrices on the finite set of 1 and all elements of `W`, `W^(-1)` and `W^(-1) W`, with errors `D + 1/N` and `t + 1/N`. Let `U` be the block matrix with rows `x` and columns `z` in `W` and with the blocks `U_(xz) = u(x^(-1) z) / |W|`. So `||U|| <= 1`.
+
+For a coordinate `k` and `a, b` in `E` let `(X_(ab) f)(x) = q f(x with x_k := b)` if `x_k = a`, and 0 otherwise. Let `M_a = X_(aa)`. So `X_(ab)* = X_(ba)` and `||X_(ab)|| = q`. Further `X_(ab) = S_a* S_b`, where `(S_a f)(x) = f(x with x_k := a)`.
+
+*(A) Translation, exact.* If `h, h', gh, gh'` are in `E`, then `M_(gh) U X_(gh',h') = X_(gh,h) U M_(h')`, and the same holds for `U*`. For `U`, both sides have the blocks `q^2 u(x^(-1) z') / |W|` with the entry `h^(-1) h'` in coordinate `k`.
+
+*(B) One coordinate is not felt.* The mean over `k` of `||U* M_a U - U* U||_2^2` is at most `q/N`, where `||Y||_2^2` is the sum of the squares of all entries, divided by `d`; the same holds for `U M_a U* - U U*`. The `N` functions `x -> q 1(x_k = a) - 1` on `W` are orthogonal with mean square `q - 1`. The block `(z,w)` of the difference is `1/|W|` times the mean over `x` of such a function times `u(x^(-1)z)* u(x^(-1)w)`. Use Bessel's inequality.
+
+From now on we take the direct sum over all `k`. So the size is multiplied by `N`, and `||Y||_2^2` is the sum of the squares of all entries divided by `dN`. In particular `||U||_2 = 1`, and by (B) `||U* M_a U - U* U||_2 <= (q/N)^(1/2)`.
+
+*The cut.* Let `A = U* U`. So `0 <= A <= 1`, and its eigenvalues `s_i^2`, `s_i >= 0`, have the sum `dN`. Let `0 < r_0 < 1` and let `L >= 1` be an integer. At most `r_0^(-2) dN` of the `s_i` are above `r_0`. So one of the `L` disjoint intervals `(r_0 + (j-1)r_0/L, r_0 + j r_0/L]`, `j = 1, ..., L`, contains at most `dN/(L r_0^2)` of them. Let `r` be its upper end and `e = r_0/L`. So
+
+(1) `r_0 < r <= 2 r_0`, and at most `dN/(L r_0^2)` of the `s_i` are in `(r - e, r]`.
+
+Let `P` be the spectral projection of `A` for the `s_i > r`, and `A^-` the inverse of `A` on the range of `P`, 0 on the complement. So `P` has rank at most `r_0^(-2) dN`, `||A^-|| <= r_0^(-2)`, and `P = A A^- = U* U A^-`.
+
+*Two kinds of small.* `Y ~ Y'` means `||Y - Y'||_2 <= C N^(-1/2)`, where `C` depends only on `q` and `r_0`, not on `N`, `u`, `L` or `r`. `Y =~ Y'` means `||Y - Y'||_2^2 <= C'/N + C/L`, where `C` depends only on `q` and `r_0`, and `C'` only on `q`, `r_0` and `L`. As all matrices below have norms bounded in terms of `q` and `r_0`, both relations may be multiplied by them from both sides. Both may be added, a fixed number of times, and both pass to adjoints; and `~` implies `=~`. By (B), `U* M_a U ~ U* U` and `U M_a U* ~ U U*`.
+
+**2. An almost honest representation.** For fixed `g` write `X^h = X_(gh,h)`, for `h` with `h, gh` in `E`.
+
+1. `U M_a P ~ U P`, as `P = U* U A^-`. So `P M_a P ~ P`, as `P = A^- U* U`.
+2. `A X^(h') P ~ U* X^h U P`: multiply (A) by `U*` and `P`, and use (B) and 1.
+3. `U U* X^(h') U P ~ U X^h A P`: the same with (A) for `U*`, multiplied by `U` and `U P`.
+4. By 2 and 3, for all `h', h''`
+
+   (2) `U (A X^(h') - X^(h'') A) P ~ 0`.
+
+   Multiply by `A^- U*`: `P(A X^(h') - X^(h'') A)P ~ 0`. With `h' = h''` this says that `P X^h P` commutes with `A` up to a small error. So then, for all `h', h''`, `A (P X^(h') P - P X^(h'') P) ~ 0`, and `P X^(h') P ~ P X^(h'') P`. For `g` in `E` let `rho(g) = P X_(g,1) P`.
+5. If `g', gg'` are in `E`, then `P X_(gg',g') A X_(g',1) P ~ P A X_(gg',1) P`. Insert `M_(g')` between `U*` and `U`. By (A), `M_(g') U X_(g',1) = X_(g',1) U M_1`, and in the same way `X_(gg',g') U* X_(g',1) = M_(gg') U* X_(gg',1)`. So the left side is, up to a small error, `P M_(gg') U* X_(gg',1) U M_1 P`. Use 1 twice, then 2.
+6. *Nothing crosses the cut:* `(1 - P) A X_(g,1) P =~ 0`. Use a basis of eigenvectors of `A`, and let `x_(ij)` be the entries of `X_(g,1)`. By (2) with `h' = h'' = 1`, the matrix with the entries `s_i (s_i^2 - s_j^2) x_(ij)`, `s_j > r`, is `~ 0`. (Here it is important to use (2) and not the formula after it, which says nothing about the rows with `s_i <= r`.) In the rows with `s_i <= r - e` we have `s_j^2 - s_i^2 >= r^2 - (r-e)^2 >= r e` and `s_i^2 <= r s_i`. So there `|s_i^2 x_(ij)| <= e^(-1) |s_i (s_i^2 - s_j^2) x_(ij)|`, and these rows contribute at most `C'/N` to the squared norm. By (1) there are at most `dN/(L r_0^2)` rows with `r - e < s_i <= r`. In each of them the sum of the squares `|s_i^2 x_(ij)|^2` is at most `r^4 q^2 <= 16 r_0^4 q^2`. So they contribute at most `16 q^2 r_0^2 / L`.
+7. If `g, g', gg'` are in `E`, then `rho(g) rho(g') =~ rho(gg')`. By 6 we may put a `P` in front of `A X_(g',1) P` in 5, and by 4 move `A` to the right on both sides: `P X_(gg',g') P X_(g',1) P A =~ P X_(gg',1) P A`. Multiply by `A^-`, and use `P X_(gg',g') P ~ rho(g)` from 4. In the same way, `rho(g)* rho(g) = P X_(1,g) P X_(g,1) P =~ P M_1 P ~ P` for every `g` in `E`: this is 5 for the pair `g^(-1), g`, where only `g` and 1 must be in `E`.
+
+On the range of `P` let `rho(g) = w(g) |rho(g)|` with `w(g)` unitary. As `|y - 1| <= |y^2 - 1|` for real `y >= 0`, `||rho(g) - w(g)||_2 <= ||rho(g)* rho(g) - P||_2`. So we may replace `rho(g)` by the unitary `w(g)`.
+
+**3. If `rho(c)` is near `P`, then `c` moves nothing.** Let `c` in `E` be different from 1. Let `v` be the direct sum, over all `k`, of `N` copies of the column with the blocks `v_x = u(x^(-1)) / |W|^(1/2)`. So `v* v = 1`. Let `<Y, Z> = Tr(Y* Z)/(dN)`, with the sum `Tr` of the diagonal entries. Then `||v v*||_2 = 1`, so for every `Y`
+
+(3) `|<v, Y v>| = |Tr(Y v v*)|/(dN) <= ||Y||_2`, and `|<U* v, Y U* v>| = |<v, U Y U* v>| <= ||Y||_2`.
+
+So these numbers are small if `Y` is. The row `v* U` has the blocks `B(z) / |W|^(1/2)`, where `B(z)` is the mean over `x` of `u(x^(-1))* u(x^(-1) z)`. Let `T` be the mean over `k` and `z` of `||B(z with z_k := c) - B(z with z_k := 1)||_2^2`. Then
+
+`T = ||(S_c - S_1) U* v||_2^2`.
+
+*For large `N`, `T <= 4 ||rho(c) - P||_2 + 33 r_0^2`.* Write `U* v = P U* v + (1-P) U* v`. So `T` is at most twice the sum of the squares for the two parts.
+
+- For `a = c` and `a = 1`: `||S_a (1-P) U* v||_2^2 = <v, U (1-P) M_a (1-P) U* v>` is, up to a small error, `<v, U (1-P) U* v>`, because `U (1-P) M_a (1-P) U* ~ U (1-P) U*` by 1 and (B), and by (3). This is at most `||(1-P) A|| <= r^2 <= 4 r_0^2`. So the second part contributes at most `2 (2 * 4 r_0^2 + 2 * 4 r_0^2) = 32 r_0^2`, up to a small error.
+- `||(S_c - S_1) P U* v||_2^2 = <U* v, P (M_c + M_1 - X_(c,1) - X_(1,c)) P U* v>` is, up to a small error, `2 Re <U* v, (P - rho(c)) U* v>`, by 1, and this is at most `2 ||rho(c) - P||_2` by (3). So the first part contributes at most `4 ||rho(c) - P||_2`, up to a small error.
+
+**4. But something moves.** Let `delta_N = 1 - (D + 1/N)^2/2` and `t_N = t + 1/N`, and let `N` be so large that `t_N <= 1`. `Av[...]` is the mean over `z` in `W`. For `z` in `W` and `z_k = 1` let `c_k z` be `z` with `z_k := c`. Let `a(z) = q |{k : z_k = 1}| / N`, a function with mean 1 and values at most `q`. Let
+
+`V(z) = (q/N) sum_k u(c_k z)` and `B'(z) = (q/N) sum_k B(c_k z)`, sums over the `k` with `z_k = 1`.
+
+- *Sums over different elements are short.* The elements `c_k z` are different for different `k`. So `||V(z)||_2^2 <= t_N a(z)^2 + q^2/N`, and `||V(z)||_2 <= t_N^(1/2) a(z) + q N^(-1/2)`. The same holds for `B'(z)`, which is the mean over `x` of the unitary `u(x^(-1))*` times `(q/N) sum_k u(x^(-1) c_k z)`.
+- *`B(c_k z)` is close to `B(z)`.* If `z` is uniform in `W`, then `z` with `z_k := 1` is uniform among the points with `z_k = 1`. So `Av[(q/N) sum_k ||B(c_k z) - B(z)||_2] <= T^(1/2)`, the sum over `z_k = 1`, by the inequality of Cauchy and Schwarz. In particular `Av[||B'(z) - a(z)B(z)||_2] <= T^(1/2)`.
+- *The product rule* for `x^(-1)` and `c_k z` gives `delta_N <= Re tr(u(c_k z)* B(c_k z))`.
+
+Take the mean of the last inequality over `z` and `k` with the weights `q/N` for `z_k = 1`; they have the sum `a(z)`, and `Av[a(z)] = 1`. Replace `B(c_k z)` by `B(z)`. As `||B(z)||_2 <= 1`,
+
+`delta_N <= Av[Re tr(V(z)* B(z))] + T^(1/2) <= t_N^(1/2) Av[a(z) ||B(z)||_2] + q N^(-1/2) + T^(1/2)`,
+
+and `Av[a(z) ||B(z)||_2] <= Av[||B'(z)||_2] + T^(1/2) <= t_N^(1/2) + q N^(-1/2) + T^(1/2)`. As `t_N <= 1`, together
+
+(4) `delta_N <= t_N + 2 T^(1/2) + 2 q N^(-1/2)`.
+
+**5. The end.** Let `r_0 = (delta - t)/26`. By (4), `T >= (delta - t)^2/4`, up to an error that is small for large `N`. By 3, `||rho(c) - P||_2 >= (delta - t)^2/16 - (33/4) r_0^2`, up to small errors. As `r_0^2 < (delta - t)^2/660`, for large `L` and `N`
+
+`||rho(c) - P||_2 >= (delta - t)^2 / 20` for all `c` in `E` other than 1.
+
+Now let `F` be a finite subset of `G` and `eps > 0`. Let `E` consist of 1, the elements of `F` and `F^(-1)`, and the products of two of these. Then choose `L` large, and after that `N` large. For different `g, h` in `F` let `c = g^(-1) h`, an element of `E` other than 1. By 7 for the pair `g, c`, `w(h) =~ w(g) w(c)`. As `w(g)` is unitary, `||w(g) - w(h)||_2` is, up to a small error, `||P - w(c)||_2`, and so `||P - rho(c)||_2`. So the unitary matrices `w(g)`, together with an identity block of size `dN`, are as required in 0. Their size is at most `(1 + r_0^(-2)) dN` and at least `dN`. So, in the norm normalized by the size, the errors in the product rule are at most `eps`, and different elements of `F` have distance at least `kappa = (delta - t)^2 / (40 (1 + r_0^(-2))^(1/2))`. This proves part 1.
+
+## Part 1, second proof (points at infinity)
+
+This was the first proof on this page. It is independent of the one above, and its sections and formulas are numbered anew; other pages cite them by these numbers.
 
 Suppose that all `G^n` are imitated with errors `(D, t)`, that `t + D^2/2 < 1`, and that `G` is not hyperlinear. We derive a contradiction. Let `delta = 1 - D^2/2`, so `delta > t >= 0`.
 
