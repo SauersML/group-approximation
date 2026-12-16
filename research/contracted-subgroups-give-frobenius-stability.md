@@ -37,6 +37,6 @@ unitary representations it fails, and there `H^2(Gamma; V)` can be nonzero:
 `rf-frobenius-stable-group-not-virtually-t2` is an example.
 
 **Limits.** The assumption that `H` is stable is a real one. For `Gamma = SL_3(Z[1/p])` this theorem would need
-the stability of `SL_3(Z)`, which is not known. Hypothesis 6 is not necessary: it fails for `Sp_2g(Z[1/p])` with
-`g >= 3`, where one can expect stability by passing to the preimage in the universal cover first. We found no earlier statement of this kind
+the stability of `SL_3(Z)`, which is not known. Hypothesis 6 is probably not necessary: it fails for `Sp_2g(Z[1/p])` with
+`g >= 3`, where one can expect stability by passing to the preimage in the universal cover first; this is not proved here. We found no earlier statement of this kind
 in arXiv and web searches on 2026-12-15.

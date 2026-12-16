@@ -2,6 +2,9 @@ VERDICT: correct
 REVIEWER: ga-frobenius-ref-3
 PROVER: ga-frobenius
 
+**Later change (2026-12-16).** After this review one sentence in the Limits of the statement was weakened, as the reviewer
+had asked: "Hypothesis 6 is not necessary" became "probably not necessary; this is not proved here".
+
 Third reading. Files (sha256, first 16 digits): statement d1ded27c69d0001e, proof 3eb34ea00a4c3db6. The proof is byte for byte the text I re-read completely in the second reading; the statement was re-read completely now.
 By hand; no web search, no source opened. The standard facts used (Kazhdan pairs, Mirsky, Hopf) I know and agree with.
 

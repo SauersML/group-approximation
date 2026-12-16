@@ -21,6 +21,11 @@ distinct_from:
 does not give Frobenius stability, even for residually finite groups. One needs at least a bound that
 is uniform over all of them (`frobenius-stability-forces-degree-two-gap`).
 
+**No conflict with `contracted-subgroups-give-frobenius-stability`.** In `B` the letter `t^(-1)` contracts `Z[1/2]`, but
+that theorem does not apply. It needs a subgroup `H` with property (T) (hypothesis 1) whose conjugates generate the group
+(hypothesis 5). `B` is amenable and torsion-free, so its only subgroup with property (T) is trivial. The same holds for
+every `BS(1,m)` with `m` not 0.
+
 **Limits.** The proof given here is not explicit: the matrices in 2 come from the general theorem. A referee found
 explicit ones; they are in section C of the review of the route. For the operator norm, M. Dadarlat,
 arXiv:2007.12655 (2020), lists the stability of the remaining Baumslag--Solitar groups, `BS(1,2)` among them, as

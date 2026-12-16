@@ -2,6 +2,12 @@ VERDICT: correct
 REVIEWER: ga-frobenius-ref-6
 PROVER: ga-frobenius
 
+**Status of section C (2026-12-16).** The explicit matrices in section C were found and written by this reviewer. Nobody
+else has checked that section yet. The route does not use it.
+
+**Later change.** After this review the paragraph "No conflict with `contracted-subgroups-give-frobenius-stability`" was added to
+the statement file. The hashes below are those of the texts before that addition.
+
 This review describes the final text of 2026-12-15, 23:36, which I re-read completely after the prover applied corrections:
 statement `bs12-has-no-fd-h2-but-is-not-frobenius-stable.md` (sha256 begins `17a696f9685d`) and
 proof `bs12-has-no-fd-h2-but-is-not-frobenius-stable-proof.md` (sha256 begins `2c2e86cd340a`).
