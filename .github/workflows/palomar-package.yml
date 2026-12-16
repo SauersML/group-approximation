@@ -1,0 +1,148 @@
+name: Palomar package
+
+# One branch, one folder per package. The commit message names the one package
+# to work on:
+#   [build-only NAME]  compile the package in folder NAME, print the axioms of
+#                      every compared theorem, check every proof again in the kernel
+#   [preflight NAME]   the same, and then the registry's own complete workflow,
+#                      pinned to one commit, on this exact commit
+# Without one of the two nothing runs.
+# The options of the preflight say "I am a responsible author or maintainer",
+# and only the person named as maintainer can agree to that sentence.
+# The workflow files inside the package folders are those of the old branches.
+# GitHub does not run them.
+
+on:
+  push:
+    branches: ["palomar-packages"]
+
+permissions:
+  contents: read
+
+jobs:
+  pick:
+    if: ${{ contains(github.event.head_commit.message, '[build-only ') || contains(github.event.head_commit.message, '[preflight ') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      name: ${{ steps.pick.outputs.name }}
+      config: ${{ steps.pick.outputs.config }}
+      options: ${{ steps.pick.outputs.options }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Read the name of the package from the commit message
+        id: pick
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json, os, pathlib, re, sys
+          found = re.findall(r"\[(build-only|preflight) ([a-z0-9]+(?:-[a-z0-9]+)*)\]", os.environ["MESSAGE"])
+          if len(found) != 1:
+              sys.exit(f"the message must name exactly one package, found {found}")
+          name = found[0][1]
+          configs = sorted(pathlib.Path(name).glob("comparator-*.json"))
+          if len(configs) != 1:
+              sys.exit(f"{name}: expected one comparator-*.json, found {len(configs)}")
+          options = {
+              "project_path": name,
+              "comparator_config_path": configs[0].as_posix(),
+              "authorization_relationship": "I am a responsible author or maintainer",
+          }
+          print(f"name={name}")
+          print(f"config={configs[0].name}")
+          print("options=" + json.dumps(options, separators=(",", ":")))
+          PY
+
+  build:
+    needs: pick
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: ${{ needs.pick.outputs.name }}
+    env:
+      CONFIG: ${{ needs.pick.outputs.config }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Lean
+        run: |
+          curl --fail --location --retry 3 --proto '=https' --tlsv1.2 --output "$RUNNER_TEMP/elan.tar.gz" \
+            https://github.com/leanprover/elan/releases/download/v4.2.3/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "df0b2b3a439961ffcbb3985214365ffe40f49bc871df04dff268c7d8e21ca8b2  $RUNNER_TEMP/elan.tar.gz" | sha256sum --check
+          mkdir "$RUNNER_TEMP/elan"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP/elan"
+          "$RUNNER_TEMP/elan/elan-init" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch the Mathlib files the package imports
+        run: |
+          mapfile -t modules < <(git ls-files '*.lean' | grep / | sed 's|/|.|g; s|\.lean$||')
+          test "${#modules[@]}" -gt 0
+          lake exe cache get "${modules[@]}"
+
+      - name: Build
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee "$RUNNER_TEMP/build.log"
+          git diff --exit-code -- lake-manifest.json
+          if grep -E 'declaration uses' "$RUNNER_TEMP/build.log" | grep -v '/Challenge\.lean'; then
+            echo "::error::an unproved statement outside the Challenge"; exit 1
+          fi
+
+      - name: Print and check the axioms of every compared declaration
+        run: |
+          set -o pipefail
+          python3 - "$CONFIG" > "$RUNNER_TEMP/Axioms.lean" <<'PY'
+          import json, sys
+          config = json.load(open(sys.argv[1]))
+          print("import " + config["solution_module"])
+          for name in config["theorem_names"] + config.get("definition_names", []):
+              print("#print axioms " + name)
+          PY
+          lake env lean "$RUNNER_TEMP/Axioms.lean" 2>&1 | tee "$RUNNER_TEMP/axioms.txt"
+          python3 - "$CONFIG" "$RUNNER_TEMP/axioms.txt" <<'PY'
+          import json, re, sys
+          config = json.load(open(sys.argv[1]))
+          text = " ".join(open(sys.argv[2]).read().split())
+          for name in config["theorem_names"] + config.get("definition_names", []):
+              if f"'{name}' does not depend on any axioms" in text:
+                  continue
+              found = re.search(re.escape(f"'{name}' depends on axioms: [") + r"([^\]]*)\]", text)
+              if not found:
+                  sys.exit(f"no axiom report for {name}")
+              extra = set(found[1].replace(" ", "").split(",")) - {"propext", "Classical.choice", "Quot.sound"}
+              if extra:
+                  sys.exit(f"{name} uses {sorted(extra)}")
+          print("only the three standard axioms")
+          PY
+
+      - name: Check every proof again in Lean's kernel
+        run: |
+          mapfile -t modules < <(git ls-files '*.lean' | grep / | grep -v '/Challenge\.lean$' | sed 's|/|.|g; s|\.lean$||')
+          test "${#modules[@]}" -gt 0
+          for m in "${modules[@]}"; do
+            echo "leanchecker $m"
+            lake env leanchecker "$m"
+          done
+          echo "leanchecker accepted ${#modules[@]} modules; Mathlib was not checked again"
+
+  preflight:
+    needs: [pick, build]
+    if: ${{ contains(github.event.head_commit.message, '[preflight ') && !contains(github.event.head_commit.message, '[build-only') }}
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
+      request_id: preflight001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: ${{ needs.pick.outputs.options }}
