@@ -12,6 +12,7 @@ If the entries of the matrices `φ g` are small at all `(a, b)` for which `h a` 
 approximate representation; and its trace is the weighted trace `∑ a, h a * (φ g) a a`.
 
 * `leak`: what a unitary moves out of a part, and the errors of a compression in terms of it;
+* `exists_pressed`: unitary matrices near the compressions, for any part from which little leaks;
 * `spill`: a bound for `leak` in the case described above (`fsq_leak_le`);
 * `spill_le`: this is small if the `h a` depend slowly on the eigenvalues of a diagonal matrix that nearly commutes with `φ g`;
 * `exists_weighted`: the new approximate representation.
@@ -53,18 +54,20 @@ theorem press_mul (J : Matrix p q ℂ) (V V' : Matrix p p ℂ) :
 /-- The standard basis vectors with the names `f y`. -/
 def cols (f : q → p) : Matrix p q ℂ := (1 : Matrix p p ℂ).submatrix id f
 
+theorem mul_cols (f : q → p) (V : Matrix p p ℂ) : V * cols f = V.submatrix id f := by
+  ext i j
+  rw [Matrix.mul_apply]
+  have h2 : ∀ k, V i k * cols f k j = if k = f j then V i k else 0 := fun k => by
+    show V i k * (1 : Matrix p p ℂ) k (f j) = _
+    rw [Matrix.one_apply]
+    split_ifs
+    · rw [mul_one]
+    · rw [mul_zero]
+  exact (Finset.sum_congr rfl fun k _ => h2 k).trans
+    ((Finset.sum_ite_eq' _ _ _).trans (if_pos (Finset.mem_univ _)))
+
 theorem cols_press (f : q → p) (V : Matrix p p ℂ) : (cols f)ᴴ * (V * cols f) = V.submatrix f f := by
-  have h1 : V * cols f = V.submatrix id f := by
-    ext i j
-    rw [Matrix.mul_apply]
-    have h2 : ∀ k, V i k * cols f k j = if k = f j then V i k else 0 := fun k => by
-      show V i k * (1 : Matrix p p ℂ) k (f j) = _
-      rw [Matrix.one_apply]
-      split_ifs
-      · rw [mul_one]
-      · rw [mul_zero]
-    exact (Finset.sum_congr rfl fun k _ => h2 k).trans
-      ((Finset.sum_ite_eq' _ _ _).trans (if_pos (Finset.mem_univ _)))
+  have h1 := mul_cols f V
   have h2 : (cols f)ᴴ = (1 : Matrix p p ℂ).submatrix f id := by
     rw [cols, conjTranspose_submatrix, conjTranspose_one]
   rw [h1, h2]
@@ -88,13 +91,14 @@ variable {J : Matrix p q ℂ} (hJ : Jᴴ * J = 1) {V : Matrix p p ℂ}
 
 include hJ
 
+theorem fsq_of_iso : fsq J = Fintype.card q := by
+  have h3 := fsq_iso_mul hJ (1 : Matrix q q ℂ)
+  rwa [Matrix.mul_one, fsq_id] at h3
+
 theorem fsq_leak (hV : Vᴴ * V = 1) : fsq (leak J V) = Fintype.card q - fsq (Jᴴ * (V * J)) := by
   have h1 : ip (V * J) (J * (Jᴴ * (V * J))) = fsq (Jᴴ * (V * J)) := by
     rw [ip_comm, ip_mul_left, ← fsq_eq_ip]
-  have h2 : fsq J = Fintype.card q := by
-    have h3 := fsq_iso_mul hJ (1 : Matrix q q ℂ)
-    rwa [Matrix.mul_one, fsq_id] at h3
-  rw [leak, fsq_sub, h1, fsq_iso_mul hV, h2, fsq_iso_mul hJ]
+  rw [leak, fsq_sub, h1, fsq_iso_mul hV, fsq_of_iso hJ, fsq_iso_mul hJ]
   ring
 
 /-- The compression is nearly unitary. -/
@@ -116,6 +120,52 @@ theorem fsq_mul_press_le (hV' : V * Vᴴ = 1) (M : Matrix q q ℂ) : fsq (M * (J
   rw [h1]
   refine (fsq_mul_iso_le hJ _).trans_eq ?_
   rw [fsq_mul_coiso hV', fsq_mul_coiso (by rw [conjTranspose_conjTranspose]; exact hJ)]
+
+/-- **Rounding.**  If little leaks out of the part, then there are unitary matrices of the part near the compressions, and they are
+nearly multiplicative. -/
+theorem exists_pressed {G : Type} [Group G] {V : G → Matrix p p ℂ} (hV : ∀ g, (V g)ᴴ * V g = 1) (hV' : ∀ g, V g * (V g)ᴴ = 1)
+    {t : ℝ} (ht : 0 < t) : ∃ ψ : G → unitaryGroup q ℂ,
+      (∀ g, fsq (leak J (V g)) ≤ t → fsq ((ψ g : Matrix q q ℂ) - Jᴴ * (V g * J)) ≤ 3 * t) ∧
+      ∀ g g', fsq (leak J (V g)) ≤ t → fsq (leak J (V g')) ≤ t → fsq (leak J (V (g * g'))) ≤ t →
+        fsq ((V (g * g') - V g * V g') * J) ≤ t → fsq (err ψ g g') ≤ 52 * t := by
+  obtain ⟨P, hP⟩ : ∃ P : G → Matrix q q ℂ, P = fun g => Jᴴ * (V g * J) := ⟨_, rfl⟩
+  have hPg : ∀ g, P g = Jᴴ * (V g * J) := fun g => by rw [hP]
+  choose ψ hψ using fun g => exists_round (P g) ht
+  have hround : ∀ g, fsq (leak J (V g)) ≤ t → fsq ((ψ g : Matrix q q ℂ) - P g) ≤ 3 * t := fun g hg => by
+    have h1 := hψ g
+    have h2 : fsq ((P g)ᴴ * P g - 1) ≤ fsq (leak J (V g)) := by
+      rw [hPg]
+      exact fsq_gram_le hJ (hV g) (hV' g)
+    linarith
+  refine ⟨ψ, fun g hg => by rw [← hPg]; exact hround g hg, fun g g' h1 h2 h3 h4 => ?_⟩
+  -- the compression is nearly multiplicative
+  have e1 : P (g * g') - P g * P g' = Jᴴ * ((V (g * g') - V g * V g') * J) + Jᴴ * (V g * leak J (V g')) := by
+    rw [← press_mul, hPg, hPg, hPg, Matrix.sub_mul, Matrix.mul_sub]
+    abel
+  have b1 : fsq (P (g * g') - P g * P g') ≤ 4 * t := by
+    rw [e1]
+    refine (fsq_add_le _ _).trans ?_
+    have h5 := (fsq_iso_star_mul_le hJ ((V (g * g') - V g * V g') * J)).trans h4
+    have h6 : fsq (Jᴴ * (V g * leak J (V g'))) ≤ t := by
+      refine (fsq_iso_star_mul_le hJ _).trans ?_
+      rw [fsq_iso_mul (hV g)]
+      exact h2
+    linarith
+  -- and rounding adds little
+  have e2 : err ψ g g' = ((ψ (g * g') : Matrix q q ℂ) - P (g * g') + (P (g * g') - P g * P g'))
+      - (((ψ g : Matrix q q ℂ) - P g) * P g' + (ψ g : Matrix q q ℂ) * ((ψ g' : Matrix q q ℂ) - P g')) := by
+    rw [err, Matrix.sub_mul, Matrix.mul_sub]
+    abel
+  have b2 := fsq_add_le ((ψ (g * g') : Matrix q q ℂ) - P (g * g')) (P (g * g') - P g * P g')
+  have b3 := fsq_add_le (((ψ g : Matrix q q ℂ) - P g) * P g') ((ψ g : Matrix q q ℂ) * ((ψ g' : Matrix q q ℂ) - P g'))
+  have b4 : fsq (((ψ g : Matrix q q ℂ) - P g) * P g') ≤ fsq ((ψ g : Matrix q q ℂ) - P g) := by
+    have h5 := fsq_mul_press_le hJ (hV' g') ((ψ g : Matrix q q ℂ) - P g)
+    rw [hPg g']
+    exact h5
+  rw [fsq_unit_mul] at b3
+  rw [e2]
+  refine (fsq_sub_le _ _).trans ?_
+  linarith [hround g h1, hround g' h2, hround (g * g') h3]
 
 end compress
 
@@ -313,64 +363,19 @@ theorem exists_weighted (φ : G → unitaryGroup n ℂ) {h : n → ℕ} {H : ℕ
         - (amp H (φ g : Matrix n n ℂ)).submatrix (lev hH) (lev hH)) ≤ 3 * t) ∧
       ∀ g g', spill h (φ g : Matrix n n ℂ) ≤ t → spill h (φ g' : Matrix n n ℂ) ≤ t →
         spill h (φ (g * g') : Matrix n n ℂ) ≤ t → H * fsq (err φ g g') ≤ t → fsq (err ψ g g') ≤ 52 * t := by
-  obtain ⟨J, hJe⟩ : ∃ J, J = cols (lev hH) := ⟨_, rfl⟩
-  have hJ : Jᴴ * J = 1 := by rw [hJe]; exact cols_iso (lev_inj hH)
-  obtain ⟨P, hP⟩ : ∃ P : G → Matrix (Lev h) (Lev h) ℂ, P = fun g => Jᴴ * (amp H (φ g : Matrix n n ℂ) * J) :=
-    ⟨_, rfl⟩
-  have hPg : ∀ g, P g = Jᴴ * (amp H (φ g : Matrix n n ℂ) * J) := fun g => by rw [hP]
-  have hPs : ∀ g, (amp H (φ g : Matrix n n ℂ)).submatrix (lev hH) (lev hH) = P g := fun g => by
-    rw [hPg, hJe]
-    exact (cols_press _ _).symm
-  have hleak : ∀ g, fsq (leak J (amp H (φ g : Matrix n n ℂ))) ≤ spill h (φ g : Matrix n n ℂ) := fun g => by
-    rw [hJe]
-    exact fsq_leak_le hH (φ g)
-  choose ψ hψ using fun g => exists_round (P g) ht
-  have hround : ∀ g, spill h (φ g : Matrix n n ℂ) ≤ t →
-      fsq ((ψ g : Matrix (Lev h) (Lev h) ℂ) - P g) ≤ 3 * t := fun g hg => by
-    have h1 := hψ g
-    have h2 : fsq ((P g)ᴴ * P g - 1) ≤ fsq (leak J (amp H (φ g : Matrix n n ℂ))) := by
-      rw [hPg]
-      exact fsq_gram_le hJ (amp_left _) (amp_right _)
-    linarith [hleak g]
-  refine ⟨ψ, fun g hg => by rw [hPs]; exact hround g hg, fun g g' h1 h2 h3 h4 => ?_⟩
-  -- the compression is nearly multiplicative
-  have e0 : amp H (φ (g * g') : Matrix n n ℂ) = amp H (err φ g g')
-      + amp H (φ g : Matrix n n ℂ) * amp H (φ g' : Matrix n n ℂ) := by
-    rw [err, amp_sub, amp_mul, sub_add_cancel]
-  have e1 : P (g * g') - P g * P g' = Jᴴ * (amp H (err φ g g') * J)
-      + Jᴴ * (amp H (φ g : Matrix n n ℂ) * leak J (amp H (φ g' : Matrix n n ℂ))) := by
-    rw [← press_mul, hPg, hPg, hPg, e0, Matrix.add_mul, Matrix.mul_add]
-    abel
-  have b1 : fsq (P (g * g') - P g * P g') ≤ 4 * t := by
-    rw [e1]
-    refine (fsq_add_le _ _).trans ?_
-    have h5 : fsq (Jᴴ * (amp H (err φ g g') * J)) ≤ t := by
-      refine (fsq_iso_star_mul_le hJ _).trans ((fsq_mul_iso_le hJ _).trans ?_)
-      rw [fsq_amp]
-      exact h4
-    have h6 : fsq (Jᴴ * (amp H (φ g : Matrix n n ℂ) * leak J (amp H (φ g' : Matrix n n ℂ)))) ≤ t := by
-      refine (fsq_iso_star_mul_le hJ _).trans ?_
-      rw [fsq_iso_mul (amp_left (φ g))]
-      exact (hleak g').trans h2
-    linarith
-  -- and rounding adds little
-  have e2 : err ψ g g' = ((ψ (g * g') : Matrix (Lev h) (Lev h) ℂ) - P (g * g') + (P (g * g') - P g * P g'))
-      - (((ψ g : Matrix (Lev h) (Lev h) ℂ) - P g) * P g'
-        + (ψ g : Matrix (Lev h) (Lev h) ℂ) * ((ψ g' : Matrix (Lev h) (Lev h) ℂ) - P g')) := by
-    rw [err, Matrix.sub_mul, Matrix.mul_sub]
-    abel
-  have b2 := fsq_add_le ((ψ (g * g') : Matrix (Lev h) (Lev h) ℂ) - P (g * g')) (P (g * g') - P g * P g')
-  have b3 := fsq_add_le (((ψ g : Matrix (Lev h) (Lev h) ℂ) - P g) * P g')
-    ((ψ g : Matrix (Lev h) (Lev h) ℂ) * ((ψ g' : Matrix (Lev h) (Lev h) ℂ) - P g'))
-  have b4 : fsq (((ψ g : Matrix (Lev h) (Lev h) ℂ) - P g) * P g')
-      ≤ fsq ((ψ g : Matrix (Lev h) (Lev h) ℂ) - P g) := by
-    have h5 := fsq_mul_press_le hJ (amp_right (φ g')) ((ψ g : Matrix (Lev h) (Lev h) ℂ) - P g)
-    rw [hPg g']
-    exact h5
-  rw [fsq_unit_mul] at b3
-  rw [e2]
-  refine (fsq_sub_le _ _).trans ?_
-  linarith [hround g h1, hround g' h2, hround (g * g') h3]
+  have hJ := cols_iso (lev_inj hH)
+  obtain ⟨ψ, h1, h2⟩ := exists_pressed hJ (V := fun g => amp H (φ g : Matrix n n ℂ)) (fun g => amp_left (φ g))
+    (fun g => amp_right (φ g)) ht
+  refine ⟨ψ, fun g hg => ?_, fun g g' hg hg' hgg h => ?_⟩
+  · rw [← cols_press]
+    exact h1 g ((fsq_leak_le hH (φ g)).trans hg)
+  · refine h2 g g' ((fsq_leak_le hH (φ g)).trans hg) ((fsq_leak_le hH (φ g')).trans hg') ((fsq_leak_le hH _).trans hgg) ?_
+    have e : amp H (φ (g * g') : Matrix n n ℂ) - amp H (φ g : Matrix n n ℂ) * amp H (φ g' : Matrix n n ℂ)
+        = amp H (err φ g g') := by
+      rw [err, amp_sub, amp_mul]
+    refine (le_of_eq (congrArg (fun M : Matrix (n × Fin H) (n × Fin H) ℂ => fsq (M * cols (lev hH))) e)).trans ((fsq_mul_iso_le hJ _).trans ?_)
+    rw [fsq_amp]
+    exact h
 
 end
 

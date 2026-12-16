@@ -1,6 +1,7 @@
 import GroupApproximation.TwoTapes.Orders.Tame
 import Mathlib.Algebra.Group.Commute.Basic
 import Mathlib.Algebra.Group.Commute.Hom
+import Mathlib.Algebra.Group.Pi.Lemmas
 import Mathlib.Algebra.Order.Group.Int
 import Mathlib.GroupTheory.Coset.Defs
 import Mathlib.GroupTheory.SemidirectProduct
@@ -17,6 +18,10 @@ translation. The central element `c` is the constant function `1`. For `x` we ne
 when its argument is multiplied from the left by `w l`, and that becomes smaller by `1` when it is multiplied by `z`
 (`exists_height`). On each right coset of the group of all `w l * z ^ n` choose a point `r`, and let
 `φ (w l * z ^ n * r) = -n`.
+
+The same works with functions to any tame commutative group `M` in place of the integers, for instance to the rational numbers
+(`exists_switch_over`).  Then the constant functions are a group of central elements that is isomorphic to `M`, and each automorphism
+of `M` acts on the values of all functions, so it extends to an automorphism of the whole group.
 -/
 
 set_option autoImplicit false
@@ -83,7 +88,7 @@ theorem exists_height (w : L →* Γ) (z : Γ) (hz : ∀ l, Commute (w l) z) (hf
 end Height
 
 /-- The group acts on the functions by translation. -/
-def shift (Γ : Type) [Group Γ] : Γ →* MulAut (Γ → Multiplicative ℤ) where
+def shift (Γ M : Type) [Group Γ] [Group M] : Γ →* MulAut (Γ → M) where
   toFun γ :=
     { toFun := fun f y => f (γ⁻¹ * y)
       invFun := fun f y => f (γ * y)
@@ -99,60 +104,79 @@ theorem leftOrderable_int : LeftOrderable (Multiplicative ℤ) :=
     show Multiplicative.toAdd a + Multiplicative.toAdd b ≤ Multiplicative.toAdd a + Multiplicative.toAdd c from
       Int.add_le_add_left h _⟩
 
-/-- Extensions of tame groups, in the form of a semidirect product with functions to the integers. -/
-theorem tame_shift {Γ : Type} [Group Γ] (hΓ : Tame Γ) :
-    Tame ((Γ → Multiplicative ℤ) ⋊[shift Γ] Γ) := by
-  have h1 : Tame (Γ → Multiplicative ℤ) := (show Tame (Multiplicative ℤ) from ⟨leftOrderable_int, locallyIndicable_int⟩).pi
-  refine h1.of_range (f := (inl : (Γ → Multiplicative ℤ) →* (Γ → Multiplicative ℤ) ⋊[shift Γ] Γ)) inl_injective ?_
+theorem tame_int : Tame (Multiplicative ℤ) := ⟨leftOrderable_int, locallyIndicable_int⟩
+
+section Functions
+
+variable {Γ M : Type} [Group Γ]
+
+theorem relTame_inl [Group M] (hΓ : Tame Γ) : RelTame (inl : (Γ → M) →* (Γ → M) ⋊[shift Γ M] Γ).range := by
   rw [range_inl_eq_ker_rightHom]
   exact relTame_ker hΓ _
+
+/-- Extensions of tame groups, in the form of a semidirect product with functions. -/
+theorem tame_shift [Group M] (hΓ : Tame Γ) (hM : Tame M) : Tame ((Γ → M) ⋊[shift Γ M] Γ) :=
+  hM.pi.of_range (f := (inl : (Γ → M) →* (Γ → M) ⋊[shift Γ M] Γ)) inl_injective (relTame_inl hΓ)
+
+/-- An automorphism of `M` acts on the values of the functions, and this commutes with the translations. -/
+def onValues [Group M] (θ : M ≃* M) : (Γ → M) ⋊[shift Γ M] Γ ≃* (Γ → M) ⋊[shift Γ M] Γ :=
+  SemidirectProduct.congr (MulEquiv.piCongrRight fun _ : Γ => θ) (MulEquiv.refl Γ) fun _ => MulEquiv.ext fun _ => rfl
+
+end Functions
+
+/-- **The switch, with values in a tame commutative group `M`.**  The group `G` contains `M` as a group of central elements, the
+commutator of `z` and `x` is a given element `e` of `M`, and each automorphism of `M` extends to `G`. -/
+theorem exists_switch_over {Γ L M : Type} [Group Γ] [Group L] [CommGroup M] (hΓ : Tame Γ) (hM : Tame M) (e : M) (w : L →* Γ)
+    (z : Γ) (hz : ∀ l, Commute (w l) z) (hfree : ∀ (l : L) (n : ℤ), w l = z ^ n → n = 0) :
+    ∃ (G : Type) (_ : Group G) (i : Γ →* G) (k : M →* G) (x : G), Function.Injective i ∧ Function.Injective k ∧ Tame G ∧
+      (∀ θ : M ≃* M, ∃ Θ : G ≃* G, ∀ m, Θ (k m) = k (θ m)) ∧ (∀ m g, Commute (k m) g) ∧ (∀ l, Commute (i (w l)) x) ∧
+        i z * x = k e * x * i z := by
+  obtain ⟨φ, hφw, hφz⟩ := exists_height w z hz hfree
+  -- a function moves past an element of `Γ`
+  have hact : ∀ (γ : Γ) (v : Γ → M), (inr γ * inl v : (Γ → M) ⋊[shift Γ M] Γ) = inl (shift Γ M γ v) * inr γ := by
+    intro γ v
+    rw [inl_aut, map_inv, inv_mul_cancel_right]
+  obtain ⟨f, hf⟩ : ∃ f : Γ → M, f = fun y => e ^ φ y := ⟨_, rfl⟩
+  have hfw : ∀ l, shift Γ M (w l) f = f := by
+    intro l
+    rw [hf]
+    funext y
+    have h1 := hφw l ((w l)⁻¹ * y)
+    rw [mul_inv_cancel_left] at h1
+    exact congrArg (fun n : ℤ => e ^ n) h1.symm
+  have hfz : shift Γ M z f = Pi.constMonoidHom Γ M e * f := by
+    rw [hf]
+    funext y
+    have h1 := hφz (z⁻¹ * y)
+    rw [mul_inv_cancel_left] at h1
+    have h2 : φ (z⁻¹ * y) = 1 + φ y := by omega
+    exact (congrArg (fun n : ℤ => e ^ n) h2).trans (zpow_one_add e (φ y))
+  have hconst : ∀ γ m, shift Γ M γ (Pi.constMonoidHom Γ M m) = Pi.constMonoidHom Γ M m := fun _ _ => rfl
+  refine ⟨(Γ → M) ⋊[shift Γ M] Γ, inferInstance, inr, (inl : (Γ → M) →* (Γ → M) ⋊[shift Γ M] Γ).comp (Pi.constMonoidHom Γ M),
+    inl f, inr_injective, ?_, tame_shift hΓ hM, ?_, ?_, ?_, ?_⟩
+  · intro a b h
+    have h1 : (inl (Pi.constMonoidHom Γ M a) : (Γ → M) ⋊[shift Γ M] Γ) = inl (Pi.constMonoidHom Γ M b) := h
+    exact congrFun (inl_injective h1) 1
+  · exact fun θ => ⟨onValues θ, fun _ => rfl⟩
+  · intro m g
+    rw [← inl_left_mul_inr_right g]
+    refine Commute.mul_right ((Commute.all (Pi.constMonoidHom Γ M m) g.left).map inl) ?_
+    show inl (Pi.constMonoidHom Γ M m) * inr g.right = inr g.right * inl (Pi.constMonoidHom Γ M m)
+    rw [hact, hconst]
+  · intro l
+    show inr (w l) * inl f = inl f * inr (w l)
+    rw [hact, hfw]
+  · show inr z * inl f = inl (Pi.constMonoidHom Γ M e) * inl f * inr z
+    rw [hact, hfz, map_mul]
 
 /-- **The switch.** -/
 theorem exists_switch {Γ L : Type} [Group Γ] [Group L] (hΓ : Tame Γ) (w : L →* Γ) (z : Γ)
     (hz : ∀ l, Commute (w l) z) (hfree : ∀ (l : L) (n : ℤ), w l = z ^ n → n = 0) :
     ∃ (G : Type) (_ : Group G) (i : Γ →* G) (x c : G), Function.Injective i ∧ Tame G ∧ c ≠ 1 ∧
       (∀ g, Commute c g) ∧ (∀ l, Commute (i (w l)) x) ∧ i z * x = c * x * i z := by
-  obtain ⟨φ, hφw, hφz⟩ := exists_height w z hz hfree
-  -- a function moves past an element of `Γ`
-  have hact : ∀ (γ : Γ) (v : Γ → Multiplicative ℤ),
-      (inr γ * inl v : (Γ → Multiplicative ℤ) ⋊[shift Γ] Γ) = inl (shift Γ γ v) * inr γ := by
-    intro γ v
-    rw [inl_aut, map_inv, inv_mul_cancel_right]
-  obtain ⟨f, hf⟩ : ∃ f : Γ → Multiplicative ℤ, f = fun y => Multiplicative.ofAdd (φ y) := ⟨_, rfl⟩
-  obtain ⟨u, hu⟩ : ∃ u : Γ → Multiplicative ℤ, u = fun _ => Multiplicative.ofAdd 1 := ⟨_, rfl⟩
-  have hfw : ∀ l, shift Γ (w l) f = f := by
-    intro l
-    rw [hf]
-    funext y
-    have h1 := hφw l ((w l)⁻¹ * y)
-    rw [mul_inv_cancel_left] at h1
-    exact congrArg Multiplicative.ofAdd h1.symm
-  have hfz : shift Γ z f = u * f := by
-    rw [hf, hu]
-    funext y
-    have h1 := hφz (z⁻¹ * y)
-    rw [mul_inv_cancel_left] at h1
-    have h2 : φ (z⁻¹ * y) = 1 + φ y := by omega
-    exact congrArg Multiplicative.ofAdd h2
-  have huγ : ∀ γ, shift Γ γ u = u := by
-    intro γ
-    rw [hu]
-    rfl
-  refine ⟨(Γ → Multiplicative ℤ) ⋊[shift Γ] Γ, inferInstance, inr, inl f, inl u, inr_injective, tame_shift hΓ,
-    ?_, ?_, ?_, ?_⟩
-  · intro h
-    have h1 : u = 1 := inl_injective (h.trans (map_one inl).symm)
-    rw [hu] at h1
-    have h2 : (1 : ℤ) = 0 := congrArg Multiplicative.toAdd (congrFun h1 1)
-    exact one_ne_zero h2
-  · intro g
-    rw [← inl_left_mul_inr_right g]
-    refine Commute.mul_right ((Commute.all u g.left).map inl) ?_
-    show inl u * inr g.right = inr g.right * inl u
-    rw [hact, huγ]
-  · intro l
-    show inr (w l) * inl f = inl f * inr (w l)
-    rw [hact, hfw]
-  · rw [hact, hfz, map_mul]
+  obtain ⟨G, _, i, k, x, hi, hk, hG, _, hcen, hx, hzx⟩ := exists_switch_over hΓ tame_int (Multiplicative.ofAdd 1) w z hz hfree
+  refine ⟨G, inferInstance, i, x, k (Multiplicative.ofAdd 1), hi, hG, fun h => ?_, hcen _, hx, hzx⟩
+  have h1 : (1 : ℤ) = 0 := congrArg Multiplicative.toAdd (hk (h.trans (map_one k).symm))
+  exact one_ne_zero h1
 
 end GroupApproximation.TwoTapes.Orders

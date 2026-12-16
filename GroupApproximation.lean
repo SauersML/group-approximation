@@ -6247,6 +6247,7 @@ import GroupApproximation.TwoTapes.Extend
 import GroupApproximation.TwoTapes.FirstGroup.Carry
 import GroupApproximation.TwoTapes.FirstGroup.Copies
 import GroupApproximation.TwoTapes.FirstGroup.Data
+import GroupApproximation.TwoTapes.FirstGroup.Double
 import GroupApproximation.TwoTapes.FirstGroup.Main
 import GroupApproximation.TwoTapes.FirstGroup.Slots
 import GroupApproximation.TwoTapes.Frob
@@ -6332,6 +6333,7 @@ import GroupApproximation.TwoTapes.Orders.HNN
 import GroupApproximation.TwoTapes.Orders.Indicable
 import GroupApproximation.TwoTapes.Orders.Letters
 import GroupApproximation.TwoTapes.Orders.Local
+import GroupApproximation.TwoTapes.Orders.Rat
 import GroupApproximation.TwoTapes.Orders.Switch
 import GroupApproximation.TwoTapes.Orders.Tame
 import GroupApproximation.TwoTapes.Orders.Tower
@@ -6345,6 +6347,7 @@ import GroupApproximation.TwoTapes.Perfect.Copies
 import GroupApproximation.TwoTapes.Perfect.Criterion
 import GroupApproximation.TwoTapes.Perfect.Cut
 import GroupApproximation.TwoTapes.Perfect.Double
+import GroupApproximation.TwoTapes.Perfect.Doubling
 import GroupApproximation.TwoTapes.Perfect.Fading
 import GroupApproximation.TwoTapes.Perfect.Group
 import GroupApproximation.TwoTapes.Perfect.Late
@@ -6352,6 +6355,7 @@ import GroupApproximation.TwoTapes.Perfect.Painting
 import GroupApproximation.TwoTapes.Perfect.Phase
 import GroupApproximation.TwoTapes.Perfect.Restrict
 import GroupApproximation.TwoTapes.Perfect.Rival
+import GroupApproximation.TwoTapes.Perfect.Slice
 import GroupApproximation.TwoTapes.Perfect.Vary
 import GroupApproximation.TwoTapes.Perfect.Weight
 import GroupApproximation.TwoTapes.Perfect.Winner
