@@ -13,7 +13,7 @@ the structure without an order: it may build sets, sets of sets and so on, and c
 
 **The question it answers.** A conjecture of Blass, Gurevich and Shelah. The paper reports that early work of Shelah claimed such a result for extensions with counting, that later authors went on to state the question as open, and that its own proof does not use this claim.
 
-**What it gives us.** Gaussian elimination makes choices, and in general they cannot be avoided by building all possibilities at once within polynomial bounds. So for groups and graphs too there is a difference between a procedure that is canonical in every single step and one that may use a list of the elements on the way, even if the final
+**What it gives us.** Gaussian elimination makes choices, and in general they cannot be avoided by building all possibilities at once within polynomial bounds. So on finite structures, for example on graphs, there is a difference between a procedure that is canonical in every single step and one that may use a list of the elements on the way, even if the final
 answer of the second one does not depend on the list.
 
 **What it leaves open.** Whether some logic captures polynomial time at all. By the paper the property `Q` is expressible in two known logics with linear algebra built in.
