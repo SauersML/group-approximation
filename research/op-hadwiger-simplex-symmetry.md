@@ -10,4 +10,4 @@ Here `I(K)` is the illumination number: the least number of nonzero `u in V` suc
 
 The exceptional case is real: in `R^3` the cube has all symmetries of the regular tetrahedron inscribed in it.
 
-No convexity beyond that of `K`, no smoothness and no central symmetry is assumed. For strictly convex `K` the value is `d+1` (Schramm 1988). Checked 2026-12-15: no earlier result for this class was found for `d >= 4`.
+No convexity beyond that of `K`, no smoothness and no central symmetry is assumed. For strictly convex `K` the value is `d+1` (Schramm 1988). For `d = 3` the bound `8` was known, because these bodies are symmetric about a plane (Dekster 2000; Theorem 2.5 in the survey https://arxiv.org/abs/1602.06040). Checked 2026-12-15 and 2026-12-16: no earlier result for this class was found for `d >= 4`, and none for the equality case in `d = 3`.

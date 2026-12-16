@@ -127,7 +127,7 @@ where `n_i <= c` off `A`. As before `g > 0` and `|n_i-c| <= (|y_m|/|y_i|) g` for
 
 So assume now: `|A|` odd, `|A| <= k-1`, `m = μ(A) in B`, `N in A ∪ M`, `|B^c| >= k+1`. In particular `|M| = |B^c|-|A| >= 2`.
 
-**(5.5)** *If `N in A` and `|A| >= 3`, then `x` is served.* Choose `m' in M`, `m' != d`, and let `C = A ∪ {m'}`. Then `N in C`, `4 <= |C| <= k`, `|C|` is even, so `C in 𝓔`, and no index off `C` is free. Use (1.3): `A ⊆ C`, `B ⊆ [N]\C`, and `|y_C|(A)+|y_C|(B) > 1` iff `|y_C|(m') < |y_C|(B)`. The right side is at least `1/N` (equal weights off `C`). If (E1) applies, `m' != N`, so the entry at `m'` is free or of weight about `κ`. If (E2) applies, the same holds since `m' != d` and `m' != N`. In all cases it is at most `max(η,κ) < 1/N`. ∎
+**(5.5)** *If `N in A` and `|A| >= 3`, then `x` is served.* Choose `m' in M`, `m' != d`, and let `C = A ∪ {m'}`. Then `N in C`, `4 <= |C| <= k`, `|C|` is even, so `C in 𝓔`, and no index off `C` is free. Use (1.3): `A ⊆ C`, `B ⊆ [N]\C`, and `|y_C|(A)+|y_C|(B) > 1` iff `|y_C|(m') < |y_C|(B)`. The right side is at least `1/N` (equal weights off `C`). If (E1) applies, `m' != N`, so the entry at `m'` is free or of weight at most `κ`. If (E2) applies, the same holds since `m' != d` and `m' != N`. In all cases it is at most `max(η,κ) < 1/N`. ∎
 
 (Here and below the scaling by the factor `1-η²` or `1-η`, needed for normalisation, only decreases the nonfree entries of `C`; off `C` there is no scaling when no index off `C` is free.)
 

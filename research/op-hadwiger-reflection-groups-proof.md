@@ -5,7 +5,7 @@ kind: route
 title: The classification reduces every irreducible type to simplex, demicube, unconditional or planar symmetry, and E6 to a finite certificate
 target: op-hadwiger-reflection-groups
 requires: [op-hadwiger-simplex-symmetry, op-hadwiger-demicube-symmetry, op-hadwiger-unconditional-dims-3-4, op-hadwiger-planar-levi, op-illumination-equals-covering]
-artifacts: [research/artifacts/op-convex/e6_illumination_certificate.py]
+artifacts: [research/artifacts/op-convex/e6_illumination_certificate.py, research/artifacts/op-convex/e6_check_independent.py]
 ---
 **Parallelotopes.** A parallelotope in `R^d` has illumination number `2^d`: it is an affine image of `[-1,1]^d`; a direction `u` illuminates the vertex `v` iff `u_iv_i < 0` for all `i`, so distinct vertices need distinct directions, and the `2^d` directions `-v` suffice (a boundary point is illuminated by `-v` for any vertex `v` of the smallest face containing it). It remains to show `I(K) <= 2^d - 1` when `K` is not a parallelotope.
 
@@ -24,5 +24,7 @@ artifacts: [research/artifacts/op-convex/e6_illumination_certificate.py]
 Let `Ω` be the union of the `W`-orbits of the six fundamental coweights (`|Ω| = 27+72+216+720+216+27 = 1278`). Let `x != 0`. It lies in a closed Weyl chamber, so `x = Σc_kω_k` with `ω_k in Ω` the generators of the chamber and `c_k >= 0`, not all `0`. Take `k` with `c_k > 0`. A root `r` with `r·ω_k > 0` is nonnegative on the chamber, so `r·x > 0`. Hence `C_x ⊆ C_{ω_k}`. The set `C_{ω_k}` is an intersection of closed half-spaces bounded by root hyperplanes, so it is a union of closed chambers and every element is a nonnegative combination of elements of `C_{ω_k} ∩ Ω`. (It contains the chamber of `x`. A point of `C_{ω_k}` lies in a closed chamber inside `C_{ω_k}`: `C_{ω_k}` is a cone with nonempty interior, so the point is a limit of points of its interior off all root hyperplanes, each lying in an open chamber contained in `C_{ω_k}`, and there are finitely many chambers.) So if `y·n > 0` for all `n in C_{ω_k} ∩ Ω`, then `y·n > 0` for all `n in N(x)`, and `-y` illuminates `x`.
 
 The artifact `e6_illumination_certificate.py` lists 54 vectors `y` by their integer coefficients in the basis of simple roots, and checks, in integer arithmetic, that for each `ω in Ω` one of them satisfies `y·n > 0` for all `n in C_ω ∩ Ω`. It constructs the 72 roots and the 1278 coweights from the Cartan matrix and runs in about a second. So `I(K) <= 54`. ∎
+
+**Checks of the certificate.** `e6_check_independent.py` was written by an agent that had only the finite statement and the 54 vectors, not the program above. It confirms the statement in another model of `E_6`, and again by going through all 51840 chambers and all their faces. No shorter list satisfies this criterion: if `x != x'` lie in the union of the two orbits of size 27, all roots take values in `{-1,0,1}` on both, so `x-x' in C_x` and `x'-x in C_{x'}`, and one `y` cannot be positive on both. This is a limit of the criterion, not a lower bound for `I(K)`.
 
 The covering form of the statement follows from [[op-illumination-equals-covering]].
