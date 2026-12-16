@@ -2,7 +2,7 @@
 \documentclass[10pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[margin=1.05in,top=.85in,bottom=.9in]{geometry}
+\usepackage[margin=1.05in,top=.85in,bottom=.8in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,tikz}
 \usepackage{microtype}
 \usepackage[hyphens]{url}
@@ -121,7 +121,7 @@ to new places. So $G$ is not amenable.
 finite rational function is one \cite[p.~8]{Nek}. The usual reason for not being amenable is a free subgroup, and
 contracting groups have no non-abelian one \cite[Theorem 4.2]{Nek}. Whether all are amenable was asked again in
 \cite[p.~2]{Nek}, \cite[p.~1]{BKN}, \cite[Problem 11.4]{Bar}; that they are was called a conjecture of Nekrashevych
-\cite[p.~22 of the file]{BS}. For rational functions it stays open in general (Section~\ref{sec:open}).
+\cite[p.~22 of the file]{BS}. For rational functions we know no answer in general (Section~\ref{sec:open}).
 
 \section{Definitions and the theorem}
 
@@ -373,7 +373,7 @@ $|sv-v|$, and construct the $v_k$ as above. They converge to a vector $v_*$, and
 $|q_{u_k}v_*-v_*|\le2|v_*-v_k|\to0$. But $\langle q_{u_k}v_*,v_*\rangle\to0$, so $|q_{u_k}v_*-v_*|^2\to2|v_*|^2$. Hence
 $v_*=0$, and (\ref{eq:near}) gives $|v|\le\bigl(1+\frac{2C}{1-r}\bigr)\delta$.
 
-\section{Where the border is, and what stays open}\label{sec:open}
+\section{Where the border is, and what we do not know}\label{sec:open}
 
 \begin{figure}[ht]
 \centering
@@ -387,7 +387,7 @@ $v_*=0$, and (\ref{eq:near}) gives $|v|\le\bigl(1+\frac{2C}{1-r}\bigr)\delta$.
 \node[below] at (3,-.75) {number $a$ of \am\ letters};
 \node[left,align=right] at (-.5,2) {number $b$\\ of \bl\ letters};
 \end{tikzpicture}
-\caption{Is $G$ amenable, for $Q=\Alt(X)$ and $|X|\ge5$? Only the case $a=b=2$ is open.}
+\caption{Is $G$ amenable, for $Q=\Alt(X)$ and $|X|\ge5$? We do not know the case $a=b=2$.}
 \label{fig:border}
 \end{figure}
 
@@ -400,18 +400,18 @@ enough for a group that is not amenable. The case
 $a=b=2$ lies exactly on the border. There the dimension is $2$, the proof above gains nothing, and we do not know the
 answer.
 
-\hd{For rational functions} the question stays open in general. The iterated monodromy group of a post-critically finite
+\hd{For rational functions} our theorem says nothing. The iterated monodromy group of a post-critically finite
 rational function is amenable if the Julia set is not the whole sphere \cite[Corollary 1.2]{MNZ}. If it is the whole
-sphere, we know no general answer; \cite[p.~1]{MNZ} calls the amenability of iterated monodromy groups ``a well-known open
-question''. Our groups say nothing about it. Our $G$, with this action, is not the iterated monodromy group of an expanding
+sphere, we know no answer in general; \cite[p.~1]{MNZ} calls the amenability of iterated monodromy groups ``a well-known open
+question''. Our $G$, with this action, is not the iterated monodromy group of an expanding
 covering map of a space: for $q\ne1$ and $y\in Y$ the element $m(q)$ fixes the infinite word $yyy\ldots$
 and does $m(q)\ne1$ behind each of its beginnings, which cannot happen for such maps \cite[Definition 2.18 and Theorem
 2.19]{NekC}. A relative of $G$ that does come from
 an expanding covering of a compact metric space is in
 \cite[\nolinkurl{expanding-covering-with-nonamenable-monodromy-group}]{Repo}.
 
-\hd{A question.} Is every contracting group amenable whose limit space has conformal dimension exactly $2$? The answer ``yes'' would
-settle the case $a=b=2$ and the rational functions whose Julia set is the whole sphere.
+\hd{A question.} Is every contracting group amenable whose limit space has conformal dimension exactly $2$? ``Yes'' would settle the
+case $a=b=2$ and the rational functions with the whole sphere as Julia set.
 
 \section{What a computer has checked}\label{sec:lean}
 
@@ -425,8 +425,8 @@ $(0,t),\dots,(4,t)$ by an even permutation, separately for each $t$. The rule fo
 \hd{The theorems.} {\urlstyle{tt}\nolinkurl{exists_contracting_with_gap}}, for $|B|=82$: the group is finitely generated, contracting in both
 senses and not amenable; it does not have the Haagerup property, and it has the spectral gap from the end of Section~\ref{sec:end}.
 {\urlstyle{tt}\nolinkurl{exists_contracting_not_isAmenable}}, for $|B|=18432$: the group is finitely generated, contracting in both senses and not
-amenable. For the second one the statement and all its definitions stand in one short file, and an AI agent that had no part in
-the proof compared them with the printed question.
+amenable. For the second one the statement and all its definitions stand in one short file; an AI agent with no part in
+the proof compared it with the printed question.
 
 \hd{The proof for $82$: nine generators do the work at $82$ places.} Every even permutation of five things is a commutator.
 So the element that does the work of a generator $s$ behind all $82$ \am\ letters at once is a commutator of two shuffled
@@ -439,16 +439,15 @@ needs no deeper levels for this, but more places.
 \hd{Runs.} All in \cite{Repo}. For $82$: commit \texttt{924ccce39}, run \texttt{49820255103}, file
 \nolinkurl{GroupApproximation/Contracting/Gap.lean}. For $18432$: commit \texttt{3a106ea25}, run \texttt{49856114432}, branch
 \nolinkurl{palomar/contracting-group}. In both runs the theorem was found to depend only on the three standard axioms of Lean,
-and the project's files that were built in these runs ($285$ and $10$ modules) were checked a second time by Lean's kernel;
-Mathlib was not.
+and Lean's kernel checked the project's files built there ($285$ and $10$ modules) a second time, but not Mathlib.
 
-\hd{Not checked by a computer:} Theorem~\ref{thm:main} for the groups of this text, so everything in Sections 2 to 7 as it
-stands here.
+\hd{Not checked by a computer:} Theorem~\ref{thm:main} for the groups of this text, and all of Sections 2 to 7.
 
 \section{What this builds on}
 
-\hd{The question} and both definitions of ``contracting'' are V.~V.~Nekrashevych's \cite{Kou,Nek}, and so is the theorem
-that contracting groups have no non-abelian free subgroup.
+\hd{The question} is V.~V.~Nekrashevych's, and so is the theorem that contracting groups have no non-abelian free subgroup.
+The definitions of ``contracting'' are taken from \cite{Kou} and \cite[p.~8]{Nek}; contraction itself was discovered by
+R.~I.~Grigorchuk \cite[p.~21]{MS}.
 
 \hd{The groups} are of a known kind. With one marked letter: L.~Bartholdi \cite[p.~1]{BarW}, who calls his method
 similar to J.~S.~Wilson's; in general L.~Bartholdi and P.~de la Harpe \cite[Section 7]{BH}, after P.~M.~Neumann \cite{Neu},
@@ -460,7 +459,9 @@ not is shown in \cite[\nolinkurl{multispinal-groups-need-not-be-amenable}]{Repo}
 
 \hd{The steps.} \emph{Contracting:} Bartholdi states it with the same constants for one marked letter \cite[p.~4]{BarW};
 Steinberg and Szak\'acs prove it for multispinal groups \cite[Proposition 7.1]{SS}. \emph{Lemma~\ref{lem:copy}:} commutators
-of conjugates that meet behind one letter only are the usual tool for such groups \cite[p.~4]{BarW}, \cite[p.~27]{BH}.
+of two marked elements that meet behind one letter only are the usual tool for such groups. Bartholdi first
+conjugates one of the two \cite[p.~4]{BarW}, as we do; without this it is ``in essence the argument given by Neumann''
+\cite[p.~27]{BH}.
 \emph{Perpendicular places:} E.~Rozenman, A.~Shalev and A.~Wigderson split functions on a power of a group in a similar way
 \cite[Observation 2.6]{RSW}. \emph{Repeating a small gain} until a limit is reached: B.~Kleiner \cite[Theorem A.1]{Kle}, who
 refers to D.~Fisher and G.~A.~Margulis and to M.~Gromov. There the group stays the same; here it is replaced by its copy
