@@ -12,7 +12,7 @@ The answer is mixed, and it has a pattern. Statements about size and room surviv
 
 ## The three columns
 
-Each statement in the table is a theorem for sofic groups, and those marked (h) for all hyperlinear groups.
+Each statement in the table is a theorem for sofic groups, and those marked (h) for all hyperlinear groups. One exception: the statement about coverings [13] is known only for residually finite groups.
 
 | | True for every group, by another proof | False in general | Still open |
 |---|---|---|---|
@@ -65,7 +65,7 @@ The second question of this kind is the one in [life-after-sofic.md](life-after-
 10. `determinant-one-does-not-force-integral-inverse`. Question: https://arxiv.org/abs/0905.0604, Question 26. Sofic case: Hayes, https://arxiv.org/abs/1502.03858.
 11. Lück, https://arxiv.org/abs/1901.00827, Remark 4.3, and his book *L^2-Invariants*, Chapter 3. Both would also follow from the Farrell–Jones conjecture, so finite models may not be the point here.
 12. `kernel-dimensions-pass-to-limits-of-groups` and `kernel-dims-converge-at-free-and-typical-groups`; Jaikin-Zapirain and López-Álvarez, https://arxiv.org/abs/1810.12135, Theorem 1.5.
-13. `vanishing-homology-in-all-covers-positive-l2-betti`.
+13. `vanishing-homology-in-all-covers-positive-l2-betti`. Known for residually finite groups: Lück's approximation theorem. We know no proof for all sofic groups.
 14. `strong-atiyah-base-change-algebraic-to-complex`. Sofic case: Jaikin-Zapirain (2019).
 15. Seward, https://arxiv.org/abs/1805.08279.
 16. `gottschalk-surjunctivity-conjecture`, `some-group-is-not-dual-surjunctive`. Sofic case: Gromov, Weiss; for the dual statement Capobianco, Kari and Taati.

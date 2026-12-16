@@ -34,7 +34,7 @@ A finite model supplies four different things. For each "theorem for sofic group
 | `ab = 1` implies `ba = 1` in characteristic `p` | dimension over `F_p` | **False.** OpenAI; Jaikin-Zapirain; Mghirbi–Douglas: `direct-finiteness-fails-in-every-positive-char` |
 | Determinants of integral matrices are at least 1 (Lück) | arithmetic | **False.** OpenAI, 23 September 2026: `determinant-conjecture-counterexample-exists` |
 | Eigenvalues of integral matrices are algebraic integers (Thom) | arithmetic | **False.** `integral-matrices-can-have-eigenvalue-one-over-p` |
-| `L^2`-Betti numbers are seen by the homology of coverings | arithmetic, uniformity | **False** as a general rule: `vanishing-homology-in-all-covers-positive-l2-betti` |
+| `L^2`-Betti numbers are seen by the homology of coverings (known for residually finite groups only, by Lück) | arithmetic, uniformity | **False** as a general rule: `vanishing-homology-in-all-covers-positive-l2-betti` |
 | Injective cellular automata are surjective (Gottschalk) | counting | **False**, because direct finiteness fails in characteristic `p`. Not pursued further here |
 | Bernoulli shifts have Rokhlin entropy equal to base entropy | counting | **False.** `tester-host-has-zero-rokhlin-entropy` |
 | Bernoulli shifts of different base entropy differ | counting | **Open.** `bernoulli-shift-entropy-classifies-for-every-group` |
