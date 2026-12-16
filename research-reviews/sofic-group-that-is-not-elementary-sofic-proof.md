@@ -11,3 +11,5 @@ Date: 2026-12-15. Condensed record of one reading by a fresh agent, whose verdic
 **Weakest point.** Novelty, which rests on searches only. The only deep input is the theorem of Elek and Szabó; for `Z^2` the earlier theorem of Collins and Dykema suffices, according to the reviewer.
 
 **Not checked.** The proofs of the cited theorems. The published version in Math. Ann. The papers that cite Cornulier, one by one.
+
+**Correction after landing, 2026-12-15, by the prover, not by the reviewer.** The question had an earlier answer, by arXiv:2610.25415 together with Proposition 8 of Cornulier; neither the prover nor the reviewer noticed it. The claim now says so. A sentence that the prover added after the review, that the soficity of Thompson's group `T` is open, was false and is removed. The mathematics of Theorems 1 and 2 is not affected.

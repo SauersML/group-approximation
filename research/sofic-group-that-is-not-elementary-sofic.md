@@ -22,6 +22,9 @@ quotient. So `G` is a sofic group that is not elementary sofic.
 
 **The question it answers.** Y. Cornulier, *A sofic group away from amenable groups*, arXiv:0906.3374v2 (Math. Ann. 350 (2011), 269–275), p. 2, Question 5: "Is there any sofic group that is not elementary sofic?" Yes. Cornulier adds (p. 3) that "it is very reasonable to conjecture a positive answer".
 
+**An earlier answer (correction, 2026-12-15).** The first version of this file did not mention that the question already had an answer. M. Chaudkhari, K. Juschenko and K. Muliarchyk, *Thompson's groups are sofic*, arXiv:2610.25415, prove that Thompson's groups `T` and `V` are sofic. Both are finitely presented, simple and not amenable, so by Cornulier's Proposition 8 they are not elementary sofic. That paper does not mention the
+question, but the answer follows at once from the two results. The present claim gives a second answer, which does not depend on a preprint of 2026: soficity of `G` follows from a theorem of 2010. It also gives an example that is far from simple, and the obstruction in Theorem 1, which covers all groups that contain a nontrivial quotient of `H`.
+
 **Consequence.** The class of elementary sofic groups is not closed under amalgams over `Z^2`, because `K` is residually finite and `V` is solvable. Cornulier proved that it is closed under free products.
 
-**What it does not say.** Soficity of `G` is not new: it is the theorem of Elek and Szabó, and independently of Păunescu, on amalgams over amenable subgroups. For non-amenable finitely presented simple groups, such as Thompson's group `T` and the Burger-Mozes groups, Theorem 1 only recovers Cornulier's result that they are not elementary sofic; whether they are sofic stays open.
+**What it does not say.** Soficity of `G` is not new: it is the theorem of Elek and Szabó, and independently of Păunescu, on amalgams over amenable subgroups. For non-amenable finitely presented simple groups Theorem 1 only recovers Cornulier's Proposition 8. Nothing is said about the soficity of the Burger-Mozes groups.
