@@ -2,9 +2,9 @@ VERDICT: correct
 REVIEWER: ref-19
 PROVER: ga-inclusions
 
-Read: statement `perfect-groups-block-commutator-contractive-models` (SHA-256 begins 53c73df1ed8db1c0), proof `small-elements-are-nilpotent-and-perfect-words-die` (SHA-256 begins 895f6b09eceb3517).
+Read: statement `perfect-groups-block-commutator-contractive-models` (SHA-256 begins 8a95b9fd848e3750), proof `small-elements-are-nilpotent-and-perfect-words-die` (SHA-256 begins 895f6b09eceb3517).
 
-This is the third version of the statement and the second of the proof. The full check below was made on the first version (statement 26719594f432348d, proof 1d2030167e043cc4). I then compared each later version (statement 148cbd0ab22c7db5, then the present one) line by line with the one before and checked every changed passage (sections 8 and 9).
+This is the fourth version of the statement and the second of the proof. The full check below was made on the first version (statement 26719594f432348d, proof 1d2030167e043cc4). I then compared each later version (statement 148cbd0ab22c7db5, then 53c73df1ed8db1c0, then the present one) line by line with the one before and checked every changed passage (sections 8 to 10).
 
 I started from the assumption that there is an error, because the result contradicts a published proposition. I found no error in the mathematics. Two sentences of the first statement page needed a correction; neither affected the proof, and both are corrected.
 
@@ -73,10 +73,14 @@ Added by the prover and checked: the sentence on `Q` in the proof of consequence
 
 - *"A short way to `H_3`"* is a correct proof. Take homomorphisms from a free group on finitely many generators of `H_3`, as in Thom's Proposition 1.7. The finitely many relators get length at most `1/8`, so they lie in `K`, and `H_3` maps to the finite group `C/K`. The infinite simple group `B` dies there, so the images of a copy of `Alt(5)` in `B` lie in `K`. The length of `C` restricted to `K` is an invariant length function on `K`. The errors on `Alt(5)` tend to 0 and the lower bounds are uniform, so `Alt(5)` is approximable by finite nilpotent, hence solvable, groups in the sense of Definition 1 of Nikolov, Schneider and Thom. Their Theorem 1 forbids this.
 - *"Attribution"* is fair and exact in what it says about the mathematics: the two answers and the conflict do follow quickly from Thom's Proposition 2.6 and that Theorem 1. The general theorem follows from the same two results as well (section 2, second route), so the new content there is the formulation and the direct proof. I cannot confirm the search among titles of citing papers, which was done by another reader.
-- *Holt and Rees:* the sentence that the journal version was not seen and may differ is right. It holds for me too.
+- *Holt and Rees:* this version said that the journal version had not been seen. That is no longer so, see section 10.
+
+## 10. Change from the third to the fourth version of the statement
+
+One sentence was replaced. It now says that Proposition 5.2 and the text before it are the same in the last arXiv version and in the journal, and that the definition there is Thom's. I compared the published version (Pacific J. Math. 287, pages 393 to 409, from the repository of the University of Warwick, which calls it the version of record) with arXiv version 5. The sentence is right: Proposition 5.2 and the two paragraphs before it are on page 408 and agree with the arXiv text, up to punctuation. Definition 1.1 is on page 394, and the class `F_C` is on page 395, both as in the arXiv version. In Section 5 (pages 405 to 408) I saw only small differences of wording and layout. So section 4 of this review applies to the published version too.
 
 No further change is needed.
 
 ## Not checked
 
-The printed versions of Thom's paper and of Holt and Rees; the search among citing papers that the statement page mentions; the full texts found in the searches; the theorems of Brown and of Tikuisis, White and Winter, which I took as known; the pages on needles beyond the citation of parts 5 and 6.
+The printed version of Thom's paper; the search among citing papers that the statement page mentions; the full texts found in the searches; the theorems of Brown and of Tikuisis, White and Winter, which I took as known; the pages on needles beyond the citation of parts 5 and 6.
