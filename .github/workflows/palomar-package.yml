@@ -6,7 +6,8 @@ name: Palomar package
 #                      every compared theorem, check every proof again in the kernel
 #   [preflight NAME]   the same, and then the registry's own complete workflow,
 #                      pinned to one commit, on this exact commit
-# Without one of the two nothing runs.
+#   [library NAME]     only compile the files of an unfinished package
+# Without one of the three nothing runs.
 # The options of the preflight say "I am a responsible author or maintainer",
 # and only the person named as maintainer can agree to that sentence.
 # The workflow files inside the package folders are those of the old branches.
@@ -21,11 +22,12 @@ permissions:
 
 jobs:
   pick:
-    if: ${{ contains(github.event.head_commit.message, '[build-only ') || contains(github.event.head_commit.message, '[preflight ') }}
+    if: ${{ contains(github.event.head_commit.message, '[build-only ') || contains(github.event.head_commit.message, '[preflight ') || contains(github.event.head_commit.message, '[library ') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
       name: ${{ steps.pick.outputs.name }}
+      mode: ${{ steps.pick.outputs.mode }}
       config: ${{ steps.pick.outputs.config }}
       options: ${{ steps.pick.outputs.options }}
     steps:
@@ -40,10 +42,14 @@ jobs:
         run: |
           python3 - >> "$GITHUB_OUTPUT" <<'PY'
           import json, os, pathlib, re, sys
-          found = re.findall(r"\[(build-only|preflight) ([a-z0-9]+(?:-[a-z0-9]+)*)\]", os.environ["MESSAGE"])
+          found = re.findall(r"\[(build-only|preflight|library) ([a-z0-9]+(?:-[a-z0-9]+)*)\]", os.environ["MESSAGE"])
           if len(found) != 1:
               sys.exit(f"the message must name exactly one package, found {found}")
-          name = found[0][1]
+          mode, name = found[0]
+          print(f"name={name}")
+          print(f"mode={mode}")
+          if mode == "library":
+              sys.exit()
           configs = sorted(pathlib.Path(name).glob("comparator-*.json"))
           if len(configs) != 1:
               sys.exit(f"{name}: expected one comparator-*.json, found {len(configs)}")
@@ -52,7 +58,6 @@ jobs:
               "comparator_config_path": configs[0].as_posix(),
               "authorization_relationship": "I am a responsible author or maintainer",
           }
-          print(f"name={name}")
           print(f"config={configs[0].name}")
           print("options=" + json.dumps(options, separators=(",", ":")))
           PY
@@ -102,6 +107,7 @@ jobs:
           fi
 
       - name: Print and check the axioms of every compared declaration
+        if: ${{ needs.pick.outputs.mode != 'library' }}
         run: |
           set -o pipefail
           python3 - "$CONFIG" > "$RUNNER_TEMP/Axioms.lean" <<'PY'
@@ -131,9 +137,11 @@ jobs:
       # The registry compares the two copies of every definition, with all lemmas behind them, letter by letter.
       # This is the same tool, without its sandbox: on this machine it judges only our own files.
       - name: Compare the Challenge with the Solution as the registry does
+        if: ${{ needs.pick.outputs.mode != 'library' }}
         run: lake comparator --config "$CONFIG" --inadvisably-no-sandbox
 
       - name: Check every proof again in Lean's kernel
+        if: ${{ needs.pick.outputs.mode != 'library' }}
         run: |
           mapfile -t modules < <(git ls-files '*.lean' | grep / | grep -v '/Challenge\.lean$' | sed 's|/|.|g; s|\.lean$||')
           test "${#modules[@]}" -gt 0
