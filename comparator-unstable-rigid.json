@@ -1,0 +1,6 @@
+{
+  "challenge_module": "UnstableRigid.Challenge",
+  "solution_module": "UnstableRigid.Solution",
+  "theorem_names": ["UnstableRigid.becker_lubotzky_mosheiff_problem_7", "UnstableRigid.bradford_question_5_3"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

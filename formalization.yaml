@@ -1,0 +1,139 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A Finitely Presented Group That Is Testable by Local Statistics but Not Stable"
+  description: >-
+    Becker, Lubotzky and Mosheiff study how to test, from a few random points, whether given permutations
+    are close to a solution of a system of equations. They call the system fixed radius BS-rigid if one
+    finite set of words is enough to separate solutions from tuples that are far from all solutions, for
+    every distance. Every finite system whose group is stable has this property, and they asked whether there
+    is a finitely generated group that has it and is not stable (arXiv:2204.04539, Problem 7). Bradford asked whether a
+    finitely generated or finitely presented group that is not stable can be polynomially testable
+    (arXiv:2604.14903v1, Question 5.3). We prove that the answer to both questions is yes. Both proofs use
+    Baumslag's one-relator group
+    < a, b | (b a b^-1) a (b a b^-1)^-1 = a^2 >. Its finite quotients are cyclic, and this is why it can be
+    tested. The second theorem is about the Local Statistics Matcher of the first paper, with O(1/epsilon)
+    queries. The example is not residually finite. The definitions are stated over Mathlib alone. The text
+    of this submission, this abstract included, was written by Claude (Anthropic).
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.GR]
+  msc2020: ["20F05", "20B30", "20F69", "68Q87"]
+
+sources:
+  - title: A finitely presented group that is testable by local statistics but not stable
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: Claude (Anthropic)
+        role: >-
+          found the argument, wrote the Lean proof, the metadata and all text, under the author's direction
+    note: >-
+      An answer with the same group was first committed to the repository SauersML/group-approximation on
+      16 December 2026 (commit 32a96ff14, 04:30 UTC). The simpler almost solutions used here were found
+      later on the same day. A search of arXiv and of the web on 15 December 2026 found no earlier answer;
+      MathSciNet, zbMATH, Google Scholar and MathOverflow were not searched. This is not a certification of
+      priority.
+
+  - title: Testability in group theory
+    authors: [Oren Becker, Alexander Lubotzky, Jonathan Mosheiff]
+    year: 2023
+    type: paper
+    id: https://arxiv.org/abs/2204.04539
+    location: >-
+      Problem 7 (Section 2.4, p. 14 of the arXiv version); formula (1), Definitions 1.1, 1.4 and 2.1,
+      Proposition 1.3 and Algorithm 2
+    relationship: background
+    note: >-
+      Asks the first question answered here, "Is there an instable FR-BS-rigid finitely-generated group?",
+      and defines the notions used in the statements, except that it does not define "FR-BS-rigid" for a
+      group and does not use "polynomially testable". Published in Israel J. Math. 256 (2023).
+
+  - title: Groups with arbitrarily poor permutation stability
+    authors: [Henry Bradford]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2604.14903
+    location: Version 1, Question 5.3 (p. 28)
+    relationship: background
+    note: >-
+      Asks the second question answered here, "Does there exist a finitely generated group which is not
+      stable but which is polynomially testable? Does there exist a finitely presented example?"
+
+  - title: A non-cyclic one-relator group all of whose finite quotients are cyclic
+    authors: [Gilbert Baumslag]
+    year: 1969
+    type: paper
+    location: J. Austral. Math. Soc. 10 (1969), 497-498
+    relationship: background
+    note: >-
+      Introduces the group used here and proves that its finite quotients are cyclic. The Lean proof
+      contains its own proof of this fact.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    UnstableRigid/Challenge.lean states both answers with their definitions, and
+    UnstableRigid/Solution.lean proves them. The reading of Question 5.3 with the most efficient algorithm
+    is not formalized separately. That the group is not residually finite is not stated as a theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: UnstableRigid.becker_lubotzky_mosheiff_problem_7
+      file: UnstableRigid/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-unstable-rigid.json
+    - declaration: UnstableRigid.bradford_question_5_3
+      file: UnstableRigid/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-unstable-rigid.json
+
+automation:
+  methods:
+    - method: agent
+      models: [Claude (Anthropic)]
+      framework: Claude Code
+      tool_setup: Claude Code agents; Lean was compiled on GitHub Actions
+  notes: >-
+    Claude found the mathematical argument and wrote the Lean proof, the metadata and all text, under the
+    author's direction.
+
+fidelity:
+  divergences: >-
+    "FR-BS-rigid group" is read in the strongest way: every set of defining relators on every finite
+    generating tuple is FR-BS-rigid. "Polynomially testable" is read for the Local Statistics Matcher, with
+    the number of queries bounded by one query for each letter of each word and each sample point, for
+    epsilon at most 1. Only queries are counted, not running time. The matcher is considered for n > 0, since there is no random point for n = 0.
+    Stability is stated with sequences of maps from the group, which is Condition 3 of Proposition 1.3 of
+    the first paper.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    An AI agent compared the formal statements with the papers. No human expert has reviewed this work.
+
+alignment:
+  namespace: UnstableRigid
+  statements:
+    - source: Becker, Lubotzky and Mosheiff, arXiv:2204.04539, Problem 7 (p. 14)
+      lean: UnstableRigid.becker_lubotzky_mosheiff_problem_7
+      module: UnstableRigid.Challenge
+      status: proved
+      note: The question asks whether such a group exists; the theorem gives a finitely presented one.
+    - source: Bradford, arXiv:2604.14903v1, Question 5.3 (p. 28)
+      lean: UnstableRigid.bradford_question_5_3
+      module: UnstableRigid.Challenge
+      status: proved
+      note: >-
+        The reading with the Local Statistics Matcher. The theorem gives a finitely presented group, which
+        answers both parts of the question.
+
+acknowledgements: Built on Lean 4 and Mathlib.
