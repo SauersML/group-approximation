@@ -19,6 +19,13 @@ One round, 2026-12-16, by an AI agent that did not write the proof. No human ref
 
 *Web queries by the author for rows 11 to 14, excerpts only.* "quotient of a hyperlinear group by a central subgroup is hyperlinear; quotient of sofic group by central or amenable normal subgroup not sofic"; "largest sofic quotient or sofic radical of amalgamated free product or HNN extension over finite subgroups, graph of groups with finite edge groups".
 
+*Third review, 2026-12-16, for the new row 15 and the paragraph on which groups cannot occur in rows 14 and 15.* Reader: aed78e0cb6790f6f1, a fresh AI reader. Author: ga-nonsofic. Verdict: correct after small repairs; no gap in the mathematics.
+- Checked by the reader's own derivation: the map from `(Z/2) wr A` onto `W` and its kernel; residual finiteness of `(Z/2) wr A`; every step of paragraphs (a) and (b), for both classes.
+- Repaired as the reader asked: one sentence could be read as allowing a cyclic central `N` for hyperlinear groups, which row 13 excludes; the preprints are named where they are used; a proof that `A` is residually finite is added; the reason why `2V` is not sofic is added.
+- Not checked by the reader: the proof that `W` is not sofic, the cited pages, and the Lean files. The author compared the Lean definitions `Ambient`, `Peripheral` and `CosetWreath` with `A`, `Gamma` and `W`: they agree, with `EL_3(Z)` written for `SL_3(Z)`, which is the same group. The theorem `cosetWreath_not_isSofic` has no hypotheses. The message of commit 5c346f091 records a strict build of files that use it, with only the axioms propext, Classical.choice and Quot.sound.
+- Changed after the reading: the wording of the status column and of the status paragraph, and "a preprint of Liu and one of Thom" for "preprints of Liu and Thom".
+- Web queries of the reader, excerpts only: "Kun Thom non-sofic wreath product group property (T) residually finite arXiv"; "Hill Non-residually finite extensions of arithmetic groups SL_n(Z) central extension order 2 non-sofic"; "Kun Thom Nonsofic wreath products of residually finite groups infranormal EL_3 Laurent polynomial ring F_2 SL_3(Z) monomial substitutions polynomial subring". No priority is claimed for the examples.
+
 The numbered list that follows belongs to the first review.
 
 1. Every row was checked by hand from the three closure facts (C1) to (C3).

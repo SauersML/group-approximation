@@ -30,8 +30,8 @@ homomorphism `f : G -> G'`.
 | 11 | amalgams, HNN extensions and graphs of groups with *finite* edge groups | `S(A *_F B) = S(A) *_F S(B)` if `F` meets neither `R(A)` nor `R(B)`; in general the same construction from quotients of the pieces (precise form below) | proved |
 | 12 | quotient by a finite normal subgroup `N`, or by a union of such | `R(G/N) = R(G)N/N` | proved |
 | 13 | quotient by a central subgroup `N`, hyperlinear groups | `R(G/N) = R(G)N/N` | proved; the main step is due to Thom |
-| 14 | quotient by a central subgroup `N`, sofic groups | the formula of row 13 fails | counterexample, given a preprint |
-| 15 | `1 -> N -> G -> Q -> 1` with `N` amenable, sofic groups | `R(G) = 1` does not give `R(Q) = 1`, and `R(Q) = 1` does not give `R(G) = 1` | counterexamples, given preprints |
+| 14 | quotient by a central subgroup `N`, sofic groups | the formula of row 13 fails | counterexample, given a preprint; every counterexample gives a hyperlinear group that is not sofic |
+| 15 | `1 -> N -> G -> Q -> 1` with `N` amenable | `R(G) = 1` does not give `R(Q) = 1`, and `R(Q) = 1` does not give `R(G) = 1` | counterexamples; for sofic groups by a theorem of Kun and Thom that is proved in Lean here, for hyperlinear groups given preprints |
 
 *Row 4 in words.* If something is invisible, finitely many relations are the reason. Let `w` be a word that is invisible in `G = <X | r_1, r_2, ...>`. Then it is already invisible in `<X | r_1, ..., r_m>` for some `m`.
 
@@ -60,9 +60,16 @@ homomorphism `f : G -> G'`.
 
 *Row 14 in words.* A matrix model can turn the central elements into numbers and then forget the numbers. A permutation has no numbers to forget.
 
-*Row 15, precise form.* For the first half take row 14. For the second half `N` can even be central of order 2 (`hill-extensions-over-sl6z-are-nonsofic`, which depends on another preprint). For amenable `Q` row 3 gives `R(G) = R(N)`. For hyperlinear groups `R(Q) = 1` does not give `R(G) = 1` either (`hyperlinear-rf-gluing-permanence-fails`); the other half of row 15 is not treated here for hyperlinear groups.
+*Row 15, precise form.* Let `A = EL_3(F_2[x_1^(+-1), x_2^(+-1), x_3^(+-1)]) x| SL_3(Z)` and `Gamma = EL_3(F_2[x_1, x_2, x_3])`, the smallest pair of Kun and Thom. The group `A` is residually finite. The wreath product `W = (Z/2) wr_(A/Gamma) A` over the cosets of `Gamma` is not sofic.
+- *The kernel and the quotient are visible, the group is not:* `G = W`, with `N` the sum of the groups of order 2 and `Q = A`.
+- *The group is visible, the quotient is not:* `G = (Z/2) wr A`, which is residually finite, and `Q = W`. The map `G -> W` adds up the lamps in each coset of `Gamma`, and `N` is its kernel.
 
-*Status.* "Proved" means a written proof by AI agents that one AI reader has checked. No human expert and no proof assistant has checked the table.
+So in both halves `N` can be an elementary abelian 2-group, and the visible groups can be residually finite. That `W` is not sofic is proved by Kun and Thom in a preprint (https://arxiv.org/abs/2608.06222, `kun-thom-nonsofic-wreath`). For this pair it is proved in this repository in Lean without hypotheses: `cosetWreath_not_isSofic` in `GroupApproximation/SurjunctiveNonsofic/WreathWitnessEndpoint.lean`. By `hyperlinear-rf-gluing-permanence-fails`, which depends on a preprint of Liu and one of Thom, `W` is not hyperlinear either, and then the same two examples serve for hyperlinear groups.
+For sofic groups `N` can even be cyclic: infinite and central in the half where `G` is visible (row 14, given the preprint of Burton and Juschenko), and central of order 2 in the other half (`hill-extensions-over-sl6z-are-nonsofic`, given the preprint named there). For hyperlinear groups row 13 excludes central `N` in the first of these halves. For amenable `Q` row 3 gives `R(G) = R(N)`.
+
+*Why Brin's group `2V` does not free row 14.* `2V` is not hyperlinear (`brin-2v-trivial-maps-to-matrix-ideal-quotients`), and it is simple and not amenable. For sofic groups, every counterexample to `R(G/N) = R(G)N/N` with central `N` gives a hyperlinear group that is not sofic, and such a group does not contain `2V`. In row 15, if `N` is amenable and `G/N` is in `C`, then `G` does not contain `2V`. We do not know whether `2V` lies in a quotient of a sofic group by an amenable normal subgroup.
+
+*Status.* "Proved" means a written proof by AI agents that one AI reader has checked. No human expert and no proof assistant has checked the table. In row 15 two facts are in Lean, that `A` is residually finite and that `W` is not sofic, and not the rest of the row.
 
 **What is not determined.** For an extension `1 -> N -> G -> Q -> 1` one has only `R(N) <= R(G)` and `R(G)N/N <= R(Q)`. For which `N` the part `N ∩ R(G)` is trivial in every `G`, for the class of sofic groups, is answered in `when-a-normal-subgroup-can-be-hidden`: exactly when `N` has trivial centre and all finitely generated groups of automorphisms of `N` are sofic. Both can be trivial when `R(G)` is not: in the wreath products of Kun and Thom (`kun-thom-nonsofic-wreath` for the sofic class, `hyperlinear-rf-gluing-permanence-fails` for the hyperlinear class) `N` is a sum of groups of order 2 and `Q` is residually finite. In row 5, `R(G_n)` may be nontrivial for all `n` when `R(G)` is trivial. Let `Q` be a group outside `C` with distinct nontrivial generators `a_1, ..., a_k`, and mark `Q * <t>`, with `t` of infinite order, by `t, a_1 t^n, a_2 t^(2n), ..., a_k t^(kn)`. By the normal form in free products there is no relation of length less than `n`, so these marked groups converge to a free group.
 
