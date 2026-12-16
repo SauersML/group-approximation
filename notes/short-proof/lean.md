@@ -1,6 +1,8 @@
 # The paper and the Lean proof, statement by statement
 
-This page says which statements of [lamps.tex](lamps.tex) are proved in Lean 4 with Mathlib, under which name, and where the Lean proof goes another way than the paper.
+This page says which statements of the paper are proved in Lean 4 with Mathlib, under which name, and where the Lean proof goes another way than the paper.
+
+**This page follows the earlier version of the paper** ([commit 78e3865458](https://github.com/SauersML/group-approximation/blob/78e3865458/notes/short-proof/lamps.tex)), also in its names and numbers. The present [lamps.tex](lamps.tex) is version 10, which proves the main step in another way. Of that new proof, only the lemma that copies are free is on main in Lean (`Hotel.late_copies_free` in [Hotel/Copies.lean](../../GroupApproximation/TwoTapes/Hotel/Copies.lean)), for every group with the properties listed there.
 
 **In short.** Lean proves the main theorem as a statement about existence: there is a group with two generators that is not sofic, not hyperlinear and not MF. It does not prove that the paper's group `G`, with its given generators, is such a group. It has the same plan as the paper, but not the same proof: the hidden sign (Section 4) is done with another list and other estimates, so **the numbers 1/300 and 1/400 of Proposition 4 and the 10^8 rooms are not checked by Lean.**
 
