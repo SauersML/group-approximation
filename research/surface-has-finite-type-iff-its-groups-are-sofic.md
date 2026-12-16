@@ -18,6 +18,8 @@ Conventions: surfaces are connected and oriented, with empty boundary or finitel
 
 If `S` has infinite type, then `Map(S)` contains even a finitely generated simple left-orderable group that is not hyperlinear. If `S` has infinite genus, it can be chosen in the closure of the classes with compact support; for finite genus this is impossible.
 
+*MF groups.* The same holds with "MF" in the place of "sofic": countable residually finite groups are MF, and there is a countable left-orderable group that is not MF (`left-orderable-group-that-is-not-mf`). (Added after the readings.)
+
 **Theorem 2 (where the border runs).** Let `S` be a surface and `G` a countable subgroup of `Map(S)`.
 
 1. *Finite support.* Let `G_f = G n Map_f(S)`, and call `G/G_f` the image of `G` *at infinity*. If this image is trivial, amenable or free, or if it has a free normal subgroup with amenable quotient, then `G` is sofic. If it is free, every finitely generated subgroup of `G` is even a limit of residually finite groups (in the space of marked groups). For the last case this stronger statement is false in general: if `S` has infinite type, the Baumslag-Solitar group `BS(2,3)` is a subgroup of `Map(S)` with `G_f` trivial, since it is left-orderable; it has a free normal subgroup with amenable quotient, but it is finitely presented and not residually finite.
