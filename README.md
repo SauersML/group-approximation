@@ -23,3 +23,4 @@ AI agents, directed by Sauers, wrote the proofs and texts. No human expert has r
 | [`kourovka-17-31`](kourovka-17-31/README.md) | A nontrivial soluble right-orderable group has infinite abelianization, finitely generated or not |
 | [`locally-indicable-nonsofic`](locally-indicable-nonsofic/README.md) | A locally indicable group that is not sofic, and not even hyperlinear |
 | [`naive-entropy`](naive-entropy/README.md) | Positive measure naive entropy forces finite stabilizers |
+| [`never-bounded-retreat-depth`](never-bounded-retreat-depth/README.md) | A group in which no finite generating set has bounded retreat depth |
