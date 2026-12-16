@@ -177,6 +177,11 @@ this package small. A second Lean proof in the repository,
 4.32.0), treats the same construction with only 82 elements in `A`, that is 410 letters, and also shows that the group
 does not have the Haagerup property. It is not part of this package.
 
+The sister package `multispinal-group` (branch
+[`palomar/multispinal-group`](https://github.com/SauersML/group-approximation/tree/palomar/multispinal-group) of the
+same repository) uses the group of this package to show that multispinal groups, in the sense of Miller and Steinberg
+(arXiv:2409.02359v4, Section 3.2), need not be amenable.
+
 ## Checking it
 
 The Challenge is not imported by any other file, because its theorem is not proved there. `ContractingGroup/Defs.lean`

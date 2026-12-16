@@ -155,7 +155,10 @@ status:
     Bartholdi's form of the question. A second Lean proof in the repository,
     GroupApproximation/Contracting/Gap.lean (Lean 4.32.0), treats the same construction with 410
     letters instead of 92160 and also shows that the group does not have the Haagerup property; it
-    is not part of this package.
+    is not part of this package. The sister package multispinal-group (branch
+    palomar/multispinal-group of the same repository) uses the group of this package to show that
+    multispinal groups, in the sense of Miller and Steinberg (arXiv:2409.02359v4, Section 3.2), need
+    not be amenable.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
