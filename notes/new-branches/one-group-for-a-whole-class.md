@@ -6,6 +6,15 @@ group. This stops at the first possible place. Hyperbolic groups are the groups 
 the length. The next groups are those with quadratic area, and there is nothing between. For them there is no such group
 (given a construction of Wagner).
 
+**What is old and what is new.** Higman's embedding theorem (1961) already gives one finitely presented group that contains
+every finitely presented group. Its word problem is unsolvable, and it has to be. If one wants a solvable word problem, one
+uses the theorem of Clapham (1967): a finitely generated group with solvable word problem embeds in a finitely presented
+group with solvable word problem. From it one gets one such group for every decidable list
+(`common-decidable-hosts-iff-uniform-word-problem`). A simple host is old too, if it need not be finitely presented: by
+Thompson (1980), a finitely generated group with solvable word problem embeds in a finitely generated simple group with
+solvable word problem. New in the list principle below is only that the one group can be simple and finitely presented at the
+same time. This comes from OpenAI's proof of the Boone--Higman conjecture.
+
 What decides it is not how hard the groups are, but whether they can be listed. A class can consist of groups that are each
 harmless, and still not fit.
 
@@ -23,8 +32,9 @@ them, given the index.
 groups occur in one decidable list.*
 
 The theorem rests on OpenAI's proof of the Boone--Higman conjecture (`boone-higman-conjecture`), which gives a host for each
-single group with solvable word problem. The step from one group to a class is short, and its older part goes back to Boone
-and Rogers.
+single group with solvable word problem. The step from one group to a class is short, and its older part goes back to Boone,
+Rogers and Miller. For recursively enumerable classes of finite presentations it is in
+`common-decidable-hosts-iff-uniform-word-problem`.
 
 | Class | Host? | Why |
 |---|---|---|
@@ -67,8 +77,9 @@ symmetric as Hall's universal group for finite groups.
 
 ## Open problems
 
-1. **Nonpositive curvature.** Groups that act properly and cocompactly on CAT(0) spaces have quadratic Dehn functions, and
-   much more structure. Are they hostable? One needs a way to list them, or to compute the constant `K` from a presentation.
+1. **Nonpositive curvature.** Do all CAT(0) groups have a common host? By the list principle this asks whether they all occur
+   in one decidable list. The problem behind it is stated in full on the page
+   [The wall at exponent two](the-wall-at-exponent-two.md), as problem 1, with what we know.
 2. **Easy word problem.** Is the class of all finitely generated groups with word problem solvable in polynomial time
    hostable? For NP the answer is no, by the table.
 3. **A small host.** Is Brin's group `2V`, or some `nV`, already a host for all hyperbolic groups? For `nV` this is close to
@@ -92,7 +103,10 @@ symmetric as Hall's universal group for finite groups.
 ## What was known
 
 For each single hyperbolic group a host was found by Belk, Bleak, Matucci and Zaremsky,
-[arXiv:2309.06224](https://arxiv.org/abs/2309.06224). That no group with solvable word problem contains all finitely
-presented groups with solvable word problem is due to Boone and Rogers (1966). For quadratic Dehn functions we use the
-construction of Wagner, [arXiv:2509.17841](https://arxiv.org/abs/2509.17841). On 2026-12-16 we searched the web and found no
-earlier statement of one group containing all hyperbolic groups. We claim no priority.
+[arXiv:2309.06224](https://arxiv.org/abs/2309.06224). Boone and Rogers (1966) proved that no single algorithm solves the word
+problem in all finitely presented groups with solvable word problem, and Miller (1971) deduced that no group with solvable
+word problem contains all these groups. We took these two statements, and those of Higman and Clapham, from C. F. Miller's
+survey *Decision problems for groups* (Theorems 2.8, 3.13, Corollaries 2.6, 3.14), and Thompson's theorem from the survey
+[arXiv:2306.16356](https://arxiv.org/abs/2306.16356) (Theorem 3.8), not from the original papers. For quadratic Dehn
+functions we use the construction of Wagner, [arXiv:2509.17841](https://arxiv.org/abs/2509.17841). On 2026-12-16 we searched
+the web and found no earlier statement of one group containing all hyperbolic groups. We claim no priority.

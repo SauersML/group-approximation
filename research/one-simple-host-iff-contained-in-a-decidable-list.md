@@ -10,8 +10,9 @@ distinct_from:
 
 **ESTABLISHED (2026-12-16)** by `one-simple-host-iff-contained-in-a-decidable-list-proof`, from OpenAI's proof of the
 Boone--Higman conjecture (`boone-higman-conjecture`). Once that theorem is known the argument is short. Part 1 is the
-unrestricted form of `common-decidable-hosts-iff-uniform-word-problem` and goes back to Boone and Rogers. We claim no
-priority.
+unrestricted form of `common-decidable-hosts-iff-uniform-word-problem` and goes back to Boone, Rogers and Miller. With
+"finitely presented with solvable word problem" in place of "finitely presented simple" it needs only Clapham's embedding
+theorem (`clapham-fp-embedding-preserves-word-problem`). We claim no priority.
 
 A **decidable list** is a sequence `G_1, G_2, …` of groups with finite generating tuples of computable lengths, and one
 algorithm that decides, for an index `i` and a word `w`, whether `w = 1` in `G_i`.
@@ -24,9 +25,9 @@ algorithm that decides, for an index `i` and a word `w`, whether `w = 1` in `G_i
 
 The list in (c) may contain other groups too, and nobody has to know which members belong to `𝒞`.
 
-**2. The order.** For finitely presented simple groups write `S ≤ T` if `S` embeds in `T`; this is a preorder. Every decidable list of finitely
-presented simple groups has an upper bound. In particular any two such groups have one. For every `S` there is a `T` with
-`S ≤ T` and not `T ≤ S`. So there is no maximal element.
+**2. The order.** For finitely presented simple groups write `S ≤ T` if `S` embeds in `T`; this is a preorder. Every
+decidable list of finitely presented simple groups has an upper bound. In particular any two such groups have one. For every
+`S` there is a `T` with `S ≤ T` and not `T ≤ S`. So there is no maximal element.
 
 **3. The limit.** There is a chain `S_1 ≤ S_2 ≤ …` of finitely presented simple groups such that every finitely presented
 simple group embeds in some `S_n`. Its union `S_∞`, along chosen embeddings, is a countable simple group. The finitely

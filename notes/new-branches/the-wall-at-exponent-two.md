@@ -13,6 +13,37 @@ This is strange at first, because each single group behind the wall is tame. Its
 with "area at most `K n^2`" would make everything about the word problem computable. But this number is hidden. It cannot be
 computed from the presentation.
 
+## Two questions
+
+1. **Does nonpositive curvature help?** A *CAT(0) group* acts properly and cocompactly by isometries on a CAT(0) space. Its
+   Dehn function is at most quadratic. So it lies behind the wall if one knows only the area, but there is much more
+   geometry. *Is there one algorithm that solves the word problem for all CAT(0) groups, if only a finite presentation is
+   given and it is promised that the group is CAT(0)?* Then it would also be decidable whether such a group is trivial.
+
+   M. Bridson and H. Wilton write that the word problem is uniformly solvable in the class of CAT(0) groups
+   ([arXiv:1003.5117](https://arxiv.org/abs/1003.5117), note after Corollary C). They give no proof and no reference there,
+   and we have not found the argument. Two obvious attempts fail. Tables of approximate distances on balls lead to constants
+   that have to work for all radii, so the constants stay as hidden as `K`. Shortening a loop at one fixed scale, with a
+   bounded error, does not notice a large circle in a flat plane.
+
+   For one large subclass we see an argument (a sketch, read by one AI agent): the fundamental groups of finite complexes of
+   Euclidean simplices with nonpositive curvature. One can list these complexes. The edge lengths can be changed to algebraic
+   numbers: for all shapes near a given one, closed geodesics of length less than `2π` in the links cross a bounded number of
+   cells, so there nonpositive curvature is a condition by polynomials with rational coefficients, and by Tarski it has an
+   algebraic solution nearby. Nonpositive curvature can be checked by an algorithm (M. Elder and J. McCammond, *CAT(0) is an
+   algorithmic property*, [arXiv:math/0301056](https://arxiv.org/abs/math/0301056)). In such a complex a loop is nontrivial
+   if and only if it can be deformed, with fixed base point, to a local geodesic of positive length, and a search finds it.
+   Given only a presentation, one first searches for a complex in the list and an isomorphism. So these groups form one
+   decidable list, and one finitely presented simple group contains them all.
+
+   A general CAT(0) space is not given by finitely many numbers. So the question is: *what is a finite certificate for
+   nonpositive curvature?*
+2. **How hidden is `K`?** Let `K(N)` be the largest constant needed for the groups with quadratic Dehn function and a
+   presentation of length at most `N`, with a suitable normalisation. No computable function bounds it. Does it grow as fast
+   as the busy beaver function, or faster? And how hard is it to recognise a quadratic Dehn function? The set of finite
+   presentations with Dehn function at most `K n^2` for some `K` is `Σ^0_2`: there is a `K` such that every van Kampen
+   diagram can be replaced by one with the same boundary word `w` and at most `K |w|^2` faces. Is it complete for this level?
+
 ## Definition
 
 Let `𝒞` be a class of finitely presented groups. A problem is **solvable on `𝒞`** if some algorithm gives the right answer
@@ -42,20 +73,11 @@ contains the first one. We take a machine with two doors. The first lets one fix
 generator through, but only if a given computer program halts. If the program does not halt, the second door has no effect,
 and the Dehn function is quadratic. If it halts, the generator dies, and then everything does.
 
-## Open problems
+## One more problem
 
-1. **CAT(0) groups.** These groups act properly and cocompactly on nonpositively curved spaces, and they have quadratic Dehn
-   functions. Is the word problem solvable for all of them by one algorithm, from the presentation alone? Is triviality? We
-   do not expect that our groups are of this kind. For automatic groups the answer is yes, by a search for an automatic
-   structure.
-2. **How hidden is `K`?** Let `K(N)` be the largest constant needed for the groups with quadratic Dehn function and a
-   presentation of length at most `N`, with a suitable normalisation. No computable function bounds it. Does it grow as fast
-   as the busy beaver function, or faster? Deciding whether a finite presentation has quadratic Dehn function at all is
-   another question of this kind. What is its place in the arithmetical hierarchy?
-3. **Other walls.** Take another scale of finiteness or geometry: conjugator length, filling length, growth of the
-   homological Dehn function, distortion. Where is the wall for each? Is there a natural class with solvable word problem by
-   one algorithm that is not closed under relative hyperbolicity, and with some decidable and some undecidable Markov
-   properties?
+**Other walls.** Take another scale of finiteness or geometry: conjugator length, filling length, growth of the homological
+Dehn function, distortion. Where is the wall for each? Is there a natural class with solvable word problem by one algorithm
+that is not closed under relative hyperbolicity, and with some decidable and some undecidable Markov properties?
 
 ## Who can use it
 
