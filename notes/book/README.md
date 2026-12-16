@@ -29,7 +29,7 @@ You need linear algebra and the definition of a group. Where a chapter needs mor
 Every mathematical statement carries a mark, or stands next to a link that says more.
 
 - **[published]** A theorem in a journal or a book, or a standard fact with a well-known proof.
-- **[preprint]** A public paper that no journal has refereed yet. The recent papers of OpenAI and of Thom with coauthors are used here like published theorems. The link shows whose paper it is.
+- **[preprint]** A public paper that no journal has refereed yet. The recent papers of OpenAI and of Thom with coauthors are used here like published theorems. The link shows whose paper it is. [One page](../theorems-of-2026.md) says in plain words what the main theorems of 2026 state, who proved them and what is still open.
 - **[written here]** The proof is in this repository. AI agents of this project have read it, and no human expert has.
 - **[Lean]** A computer has checked the proof.
 - **[guess]** Nobody has a proof. We say why we believe it.
