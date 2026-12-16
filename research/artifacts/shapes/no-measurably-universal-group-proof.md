@@ -1,12 +1,12 @@
 # No countable group measurably contains every finitely generated group: proof
 
-Proof of the claim `no-group-measurably-contains-every-fg-group`. Written out in full, waiting for a second reader; it becomes a route when it has been read.
+Proof of the claim `no-group-measurably-contains-every-fg-group`. Read once by a second AI agent; the paragraph "No dead ends" in section 4 repairs the gap that was found and has not been read yet.
 
 The method of counting finite graphs against Osajda's labelling theorem is that of R. Tucker-Drob, https://arxiv.org/abs/2607.00963. All logarithms have base 2.
 
 **External inputs.**
 
-(O) Osajda, *Small cancellation labellings of some infinite graphs and applications*, Acta Math. 225 (2020), Theorem 2.7 and Lemma 3.1 (the lemma is due to Gromov, with proofs by Ollivier and Gruber). Let `Theta_1, Theta_2, ...` be finite connected graphs of degree at most `D`, with girth going to infinity and `diam Theta_i <= A girth Theta_i` for a constant `A`, and such that the integers `floor(girth(Theta_i)/6)` are larger than 1 and strictly increasing. Then there is a finitely generated group `K` with a finite generating set `S` such that every `Theta_i` is isometrically embedded in the Cayley graph of `K`.
+(O) Osajda, *Small cancellation labellings of some infinite graphs and applications*, Acta Math. 225 (2020), Theorem 2.7 and Lemma 3.1 (the lemma is due to Gromov, with proofs by Ollivier, https://arxiv.org/abs/math/0310022, Theorem 1, and Gruber). Let `Theta_1, Theta_2, ...` be finite connected graphs in which every vertex has degree at least 2 and at most `D`, with girth going to infinity and `diam Theta_i <= A girth Theta_i` for a constant `A`, and such that the integers `floor(girth(Theta_i)/6)` are larger than 1 and strictly increasing. Then there is a finitely generated group `K` with a finite generating set `S` such that every `Theta_i` is isometrically embedded in the Cayley graph of `K`.
 
 (S) Every countable group is a subgroup of a simple group with two generators (P. Hall; Goryushkin; Schupp).
 
@@ -51,11 +51,11 @@ Together there are at most `n^(4r) * C^n` such matchings, with `C = 4b(mb + 1)`.
 
 *Proof.* Let `b` be the largest number of points in a ball of radius `L` in `X`; it is finite. Going from the root through the tree `T`, one sees that there are at most `b^n` maps that send the root to `x` and neighbours in `T` to distance at most `L`. Given `f`, each leaf has at most `mb` possible partners, or none. So at most `b^n (mb + 1)^n` matchings have such a map. For large `k` this is smaller than `|F_k|`. QED
 
-## 3. Measured subgroups give good maps
+## 3. Measure subgroups give good maps
 
 Let `K` be a group with finite generating set `S`. We use the Cayley graph with edges between `k` and `sk`, for `s` in `S`. The map `k -> k^-1` identifies it with the graph with edges between `k` and `ks`.
 
-**Lemma 4.** Let `K` be a measured subgroup of `G`. For each `delta > 0` there are `L`, `m` such that every finite subgraph `Theta` of degree at most 3 of the Cayley graph of `K` has a `(delta, L, m)`-good map to `G`.
+**Lemma 4.** Let `K` be a measure subgroup of `G`. For each `delta > 0` there are `L`, `m` such that every finite subgraph `Theta` of degree at most 3 of the Cayley graph of `K` has a `(delta, L, m)`-good map to `G`.
 
 *Proof.* Let `Omega` with measure `mu` be the space with the two actions, `Y` a fundamental domain of `G`, `Z` one of `K`. We may assume `mu(Y) = 1`. For `k` in `K` and almost every `y` in `Y` there are unique `a(k,y)` in `G` and `k.y` in `Y` with
 
@@ -79,23 +79,25 @@ Let `k` be in `V_0` and `g = f_y(k)`. If `f_y(k') = g`, then `k' y` is in `gY`, 
 
 Make a list of all *tasks* of the following two kinds; there are countably many. Kind 1: a triple `(G_j, L, m)`. Kind 2: a quadruple `(X_j, x, L, m)` with a vertex `x` of `X_j`. Here `L`, `m` are positive integers. For each `G_j` fix a proper length function.
 
-For the `i`-th task choose `k_i` and `M_i` in `F_(k_i)` as follows, and put `Theta_i = T_(k_i) u M_i`. For kind 1, `Theta_i` has no `(1/64, L, m)`-good map to `G_j` (Lemma 2). For kind 2, `Theta_i` has no map to `X_j` as in Lemma 3. In both cases `k_i` can be taken as large as we like, so we can arrange that the integers `floor(girth(Theta_i)/6)` are larger than 1 and strictly increasing. By Lemma 1 the degrees are at most 3 and `diam <= 8 girth`. So (O) gives a finitely generated group `K` whose Cayley graph contains all `Theta_i`.
+For the `i`-th task choose `k_i` and `M_i` in `F_(k_i)` as follows, and put `Theta_i = T_(k_i) u M_i`. For kind 1, `Theta_i` has no `(1/64, L, m)`-good map to `G_j` (Lemma 2). For kind 2, `Theta_i` has no map to `X_j` as in Lemma 3. In both cases `k_i` can be taken as large as we like, so we can arrange that the integers `floor(ceil(k_i/4)/6)` are larger than 1 and strictly increasing.
 
-1. If `K` is a measured subgroup of `G_j`, take `L`, `m` from Lemma 4 for `delta = 1/64`, and let `i` be the number of the task `(G_j, L, m)`. By Lemma 4 the graph `Theta_i` has a good map to `G_j`. Contradiction.
+*No dead ends.* (O) needs graphs without vertices of degree 1, but `Theta_i` has leaves of the tree that are not matched. Put `c_i = ceil(k_i/4)`. To each such leaf glue a new cycle of length `c_i` at one vertex, and call the result `Theta_i^+`. It is connected, and all degrees are 2 or 3. A simple cycle in it is one of `Theta_i` or a new one, so its girth is `c_i`, by the proof of Lemma 1. Its diameter is at most `2k_i + c_i <= 9 c_i`. And `Theta_i` is isometrically embedded in it, because each new cycle is attached at one vertex. So (O) applies to the graphs `Theta_i^+` and gives a finitely generated group `K` whose Cayley graph contains all `Theta_i^+`, and with them all `Theta_i`.
+
+1. If `K` is a measure subgroup of `G_j`, take `L`, `m` from Lemma 4 for `delta = 1/64`, and let `i` be the number of the task `(G_j, L, m)`. By Lemma 4 the graph `Theta_i` has a good map to `G_j`. Contradiction.
 
 2. Let `f` be a regular map from `K` to `X_j` with constants `L`, `m`. Let `x = f(1)`, and let `i` be the number of the task `(X_j, x, L, m)`. The Cayley graph of `K` is homogeneous. So we can move `Theta_i` in it such that the root of `T_(k_i)` becomes the identity. Then `f` restricted to `Theta_i` is a map as in Lemma 3. Contradiction.
 
-*Simple groups with two generators.* Let `K < K'`. If `K'` is a measured subgroup of `G`, so is `K`: if `Z'` is a fundamental domain for `K'` and `R` a set of representatives of the cosets `Kc`, then the union of the sets `cZ'`, `c` in `R`, is one for `K`. If `K'` is finitely generated and has a regular map to `X`, so has `K`: the inclusion of `K` in `K'` is injective and Lipschitz. So by (S) we may replace `K` by a simple group with two generators that contains it. QED
+*Simple groups with two generators.* Let `K < K'`. If `K'` is a measure subgroup of `G`, so is `K`: if `Z'` is a fundamental domain for `K'` and `R` a set of representatives of the cosets `Kc`, then the union of the sets `cZ'`, `c` in `R`, is one for `K`. If `K'` is finitely generated and has a regular map to `X`, so has `K`: the inclusion of `K` in `K'` is injective and Lipschitz. So by (S) we may replace `K` by a simple group with two generators that contains it. QED
 
-## 5. The examples of measured subgroups, and the first consequences
+## 5. The examples of measure subgroups, and the first consequences
 
-*Subgroups of measure equivalent groups.* Let `H` be measure equivalent to `G` and `K < H`. The space of the equivalence, with the action of `K x G`, shows that `K` is a measured subgroup of `G`; the fundamental domain of `K` is made from that of `H` as above. So by the theorem no `G`, and no countable family of groups `G`, is me-universal.
+*Subgroups of measure equivalent groups.* Let `H` be measure equivalent to `G` and `K < H`. The space of the equivalence, with the action of `K x G`, shows that `K` is a measure subgroup of `G`; the fundamental domain of `K` is made from that of `H` as above. So by the theorem no `G`, and no countable family of groups `G`, is me-universal.
 
 *Orbits inside orbits.* Let `K` and `G` act freely on a probability space `Y` and preserve the measure, and let the `K`-orbits be contained in the `G`-orbits. Write `k y = c(k,y) y` with `c(k,y)` in `G`. On `Y x G` let `G` act by `h (y,g) = (y, g h^-1)`, and `K` by `k (y,g) = (k y, c(k,y) g)`. The actions commute, are free and preserve the measure. `Y x {1}` is a fundamental domain for `G`, of measure 1. Each orbit of `K` meets each set `Y x {h}` at most once: `c(k,y) g = h` determines `c(k,y)`, so `k y`, so `k`. Number the elements of `G`, and choose in each orbit of `K` the point with the smallest number in the second coordinate. This is a measurable fundamental domain for `K`.
 
 *Coarse embeddings.* A coarse embedding of a connected graph of bounded degree is regular: neighbours go to bounded distance, and points with the same image have bounded distance, so there is a bounded number of them. So no graph of bounded degree with countably many points contains all finitely generated groups coarsely.
 
-*The tower.* Let `b` be a countable ordinal and let `G_a` be chosen for all `a < b`. Take `K` from the theorem for the list of the groups `G_a` and their Cayley graphs. By (S) there is a group `G_b` with two generators that contains the free product of `K` and all `G_a`, `a < b`. If `G_b` were a measured subgroup of `G_a`, or had a regular map to it, the same would hold for `K`.
+*The tower.* Let `b` be a countable ordinal and let `G_a` be chosen for all `a < b`. Take `K` from the theorem for the list of the groups `G_a` and their Cayley graphs. By (S) there is a group `G_b` with two generators that contains the free product of `K` and all `G_a`, `a < b`. If `G_b` were a measure subgroup of `G_a`, or had a regular map to it, the same would hold for `K`.
 
 ## 6. Numbers do not see size
 
@@ -103,4 +105,4 @@ Let `psi` be a Borel function on the space of marked finitely generated groups, 
 
 (2) every finitely generated group is a subgroup of a finitely generated group `H` with `psi(H) = r`.
 
-This is Thomas's argument for his Theorem 1.3. Now suppose that the set `{psi = r}` were covered by the measure equivalence classes of `G_1, G_2, ...` and the quasi-isometry classes of `G'_1, G'_2, ...`. Take `K` from the theorem for the groups `G_j` and the Cayley graphs of the `G'_j`, and `H` from (2). If `H` is measure equivalent to `G_j`, then `K` is a measured subgroup of `G_j`. If `H` is quasi-isometric to `G'_j`, then the inclusion of `K` in `H` followed by a quasi-isometry is a coarse embedding of `K` in `G'_j`, so a regular map. Both are impossible.
+This is Thomas's argument for his Theorem 1.3. Now suppose that the set `{psi = r}` were covered by the measure equivalence classes of `G_1, G_2, ...` and the quasi-isometry classes of `G'_1, G'_2, ...`. Take `K` from the theorem for the groups `G_j` and the Cayley graphs of the `G'_j`, and `H` from (2). If `H` is measure equivalent to `G_j`, then `K` is a measure subgroup of `G_j`. If `H` is quasi-isometric to `G'_j`, then the inclusion of `K` in `H` followed by a quasi-isometry is a coarse embedding of `K` in `G'_j`, so a regular map. Both are impossible.

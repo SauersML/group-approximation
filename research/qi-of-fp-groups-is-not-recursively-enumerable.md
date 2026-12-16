@@ -10,6 +10,8 @@ artifacts:
   - research/artifacts/shapes/qi-of-fp-groups-not-enumerable-proof.md
 ---
 
+*Written, not yet read by a second person.*
+
 **In plain words.** If two finitely presented groups are isomorphic, one can find it out: search through all possible dictionaries between the generators until one works. The same is true if they become isomorphic after passing to subgroups of finite index and dividing by finite subgroups. If two groups have the same large-scale shape, no search will tell you in general. There is no list of constructions, however clever, from which all pairs of finitely presented groups of the same shape arise.
 
 **Theorem.** There is an algorithm that turns each word `w` in the generators of a certain finitely presented group `U` with unsolvable word problem into two finite presentations, of groups `A_w` and `B_w`, such that
