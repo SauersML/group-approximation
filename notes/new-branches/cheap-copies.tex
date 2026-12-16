@@ -12,6 +12,9 @@
 \newcommand{\hd}[1]{\par\medskip\noindent\textbf{#1}\ }
 \newcommand{\page}[1]{\href{https://github.com/SauersML/group-approximation/blob/main/research/#1.md}{\nolinkurl{#1.md}}}
 \setlength{\emergencystretch}{2em}
+\makeatletter % this heading stays on the page of the list
+\newcommand{\refhead}[1]{\par\medskip\noindent\textbf{\normalsize #1}\par\nobreak\@afterheading}
+\makeatother
 \begin{document}
 \begin{center}
 {\Large\textbf{Whoever can copy too cheaply cannot be imitated}}\\[4pt]
@@ -113,7 +116,7 @@ If not, then $R=\sum r^*r\in J$ has an average eigenvalue of at least $\kappa^2$
 \hd{What may be weakened.} \emph{No common zoom is needed.} Each room brings its own, $\sigma p_i$, and $\sigma$ inverts it, because $p_i^2=1$. An earlier theorem \cite[e]{R} asks for one zoom for all copies, also inverted by $\sigma$, and for as many rooms as one likes; then one single way to make $N$ copies for fewer than $\sqrt N$ moves is enough. Here nothing connects the $p_i$ for different $N$, but we need cheap copies for arbitrarily large $N$. As stated, neither theorem contains the other. \emph{Finite order is enough for the elements of $S$ and for the $s_*$}, with $s_*b_is_*^{-1}=s_ib_is_i^{-1}$. In ``Copies are free'' take $\frac14(2+r+r^{-1})$ for $\frac12(1+r)$, with $r=s_*s_i^{-1}$ and $r=s_k$; as $r$ has finite order, $\abs{(1-r)v}$ is at least a constant times the distance of $v$ from what $r$ fixes. If $g$ has order $L$, hide $m=\frac12\big(m_0-\av_{j\le L}\hat g^jm_0\hat g^{-j}\big)$, where $m_0$ is the real or the imaginary part of $\hat k$. Conjugated by all powers of $\hat g$ it has the average $0$. So in the proof of Proposition \ref{partial} the projection $P_\alpha$ of \cite{P} becomes the average over the conjugations by all powers of $w_\alpha$. In the second part of the proof, a commutative group with finitely many generators of finite order is finite.
 
 {\footnotesize
-\renewcommand{\section}[2]{\par\medskip\noindent\textbf{\normalsize #2}\par}
+\renewcommand{\section}[2]{\refhead{#2}}
 \begin{thebibliography}{9}\setlength{\itemsep}{0pt}\raggedright
 \bibitem{Brin} M. G. Brin, \emph{Higher dimensional Thompson groups}, Geom. Dedicata \textbf{108} (2004), 163--192, arXiv:math/0406046.
 \bibitem{CJM} M. Chaudkhari, K. Juschenko and K. Muliarchyk, \emph{Thompson's groups are sofic}, preprint, 2026, arXiv:2610.25415.
