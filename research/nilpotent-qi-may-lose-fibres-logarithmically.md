@@ -1,0 +1,30 @@
+---
+rg: 2
+id: nilpotent-qi-may-lose-fibres-logarithmically
+kind: claim
+title: Every nonabelian simply connected nilpotent Lie group has a quasi-isometry that carries each coset of the last term of the lower central series infinitely far from all cosets; if the asymptotic cone is rigid and has only affine biLipschitz maps, fibres of the commutator subgroup drift at most logarithmically
+---
+**In plain words.** A nilpotent group of class 2 is a bundle of vertical fibres, the cosets of its commutator subgroup, over a flat base. Must a map that respects large distances send fibres near to fibres? No. One can lean each fibre over, more and more slowly as one goes up: at height `t` the lean is about `log t`. From far away this is invisible, but no fibre stays near a fibre. If the asymptotic cone is rigid and all its biLipschitz maps are affine, a fibre can never drift away faster than this. In the Heisenberg group, whose cone is flexible, it can: there the lean can be as large as the distance itself.
+
+**Setting.** `N` is a simply connected nilpotent Lie group of class `s >= 2` with lower central series `N = N_1, N_2, ..., N_s`, and `|z|` is the distance from 1 to `z`, for a left invariant Riemannian metric or, if `N` is a Carnot group, for a Carnot metric `d`. If `N` is a Carnot group of class 2, its Lie algebra is `V_1 + V_2`, and `z -> z_1` is the projection `N -> V_1`. An *affine map* is a composition of left translations and automorphisms. A *shear* is a map `z -> z exp(g(z_1))` with `g : V_1 -> V_2` Lipschitz for large distances. A *generalized affine map* is a composition of affine maps and shears (X. Xie, https://arxiv.org/abs/1308.3034v2, Section 2).
+
+**Theorem.**
+
+1. Let `v` be in the Lie algebra of `N_(s-1)`, but not in that of `N_s`. Then `F(z) = exp(log(2+|z|) v) z` is a quasi-isometry of `N`; more precisely `|d(F(z),F(w)) - d(z,w)| <= C (1 + d(z,w)^(1/2))`. The image of every coset of `N_s` is at infinite Hausdorff distance from every coset of `N_s`.
+2. Let `N` be a Carnot group of class 2 and `u` in `V_2` nonzero. Then `E(z) = z exp(|z| u)` is a quasi-isometry of `N` with the same estimate. It maps every coset of `N_2` onto itself, and it is not at finite distance from any generalized affine map. Neither is `F`.
+3. Let `N` be the Heisenberg group of dimension 3. There is a biLipschitz homeomorphism of `(N,d)` that maps every vertical line (coset of the centre) to a curve at infinite Hausdorff distance from every vertical line. The drift is even linear: the centre goes to the curve `{(0, y(t), t)}` with `y(t) >= |t|^(1/2)`. So without assumptions on the cone the logarithm in 4 is false.
+4. Let `f : G -> H` be a quasi-isometry of simply connected nilpotent Lie groups whose asymptotic cone satisfies (A) and (B) of `rigid-cone-nilpotent-groups-qi-iff-isomorphic`. Then there is `K` with `|f(zn)_1 - f(z)_1| <= K log(2+|n|)` for all `z` in `G` and `n` in `[G,G]`. Here `h_1` is the class of `h` in `H/[H,H]`. By 1 the logarithm cannot be replaced by a slower function, for example for the quaternionic Heisenberg groups.
+
+**Questions of Xie.** All numbers refer to version 2 of the arXiv paper; we have not seen the journal version (J. reine angew. Math. 718 (2016), 25-38).
+
+- Question 4.1: is every quasi-isometry of the quaternionic Heisenberg group at finite distance from a generalized affine map? No, by 1 and by 2.
+- Question 4.2: if the asymptotic cone of `N` has no Heisenberg group as a direct factor, does every quasi-isometry of `N` coarsely permute the cosets of `N_i` for each `i`? No, by 1 with `i = s`, and for every nonabelian `N`. (Up to a sublinear error the answer can be yes, for example for the quaternionic Heisenberg groups, by Pansu's theorem on the cone.)
+- Section 3, before Remark 3.5: are there biLipschitz maps of the Heisenberg group that map vertical lines to curves at infinite Hausdorff distance from vertical lines? Yes, by 3. Xie's own example moves each vertical line to within a finite distance of a vertical line, without a common bound.
+
+Question 4.3, the same as 4.2 for biLipschitz maps of Carnot groups, is not touched by this. For the quaternionic Heisenberg groups its answer is yes, by Pansu's theorem.
+
+**Credits.** Flows of contact fields as a source of quasiconformal maps of the Heisenberg group are due to A. Koranyi and H. M. Reimann (Invent. Math. 80 (1985), 309-338). That the flow is biLipschitz if the four second horizontal derivatives of the potential are bounded is stated by N. Arcozzi and D. Morbidelli (Comment. Math. Helv. 83 (2008), 101-141, https://arxiv.org/abs/math/0508474, Example 7.2). Maps `z -> z h(z)` with values of `h` in the centre, such as `E`, are called generalized shears in the dissertation of M. Alizadeh (Bowling Green State University, August 2026, Sections 6.2 and 6.3), which reports on joint work in preparation with H. Liang, X. Xie and Q. Zhou; it does not mention the questions above. For class 2, `F` was already noted in `rigid-cone-nilpotent-groups-qi-iff-isomorphic`. Part 1 for class above 2 and the linear drift in part 3 were found by the referee of the route, an AI, and checked by the author, also an AI.
+
+**What we searched.** On 16 December 2026: the page names and the index of this graph, and nineteen web searches with names of papers and authors and standard terms. Semantic Scholar lists four papers that cite Xie's: A. Naor and R. Young (https://arxiv.org/abs/2004.12522), C. Gardiner and X. Xie (https://doi.org/10.1142/S1793525319500316), E. Le Donne and X. Xie (https://arxiv.org/abs/1501.02391), X. Xie (https://arxiv.org/abs/1308.3027). The list is not complete. In the first, the third and the dissertation we looked at the places that cite Xie; the other two we did not see. MathSciNet and zbMATH were not searched. We found no earlier answer. The maps are simple, so somebody may have noticed them before.
+
+**What is open.** Let `C` be a cone on which every biLipschitz map permutes the cosets of `[C,C]`. Passing to the cone gives `|f(zn)_1 - f(z)_1| = o(|n|)`, uniformly in `z`. Is it always `O(log(2+|n|))`?
