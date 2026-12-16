@@ -78,3 +78,5 @@ By part 1 of Theorem 1, no sofic embedding of `G` has an ergodic centralizer. If
 ## 3. Computer check of the example
 
 The script `research/artifacts/ga-harvest/ergodic-centralizer-example.py` works with all 122 words of length 121 in `X` and in exact arithmetic. It confirms the formulas for `ψ` on 16000 pairs of a random product of generators and a word, that `E_ij(1-e)` commutes with `φ` of the generators (90 pairs), and that the words of `z_k^∞` of length `L` occur in `X`, for `N_k` = 34, 55, 89, 144, 233, 377 and `L` = 20, 55, 55, 144, 144, 144. It checks no step of Theorem 1.
+
+**Remark (added later on 16 December 2026).** Part 1 of Theorem 1 has a shorter proof, without Steps 2 and 3. With a sofic group of Y. Jeong (arXiv:2611.41739v1, 30 November 2026, Section 5) it answers the question of Kerr and Li without the example of Section 2. Both are on the page of the claim, under "A shorter way, with a group of Jeong".
