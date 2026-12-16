@@ -109,12 +109,12 @@ theorem exists_evenHom {o : ι} (ho : L.inv o = o) [Nontrivial {i : ι // i ≠ 
   have h1 : ∀ i, ∃ h : L.g o * L.g i ∈ evenGroup L, η ⟨L.g o * L.g i, h⟩ = R o * R i := by
     intro i
     by_cases hi : i = o
-    · subst hi
-      have h : L.g i * L.g i ∈ evenGroup L := by
+    · rw [hi]
+      have h : L.g o * L.g o ∈ evenGroup L := by
         rw [hg]
         exact Subgroup.one_mem _
       refine ⟨h, ?_⟩
-      have h' : (⟨L.g i * L.g i, h⟩ : evenGroup L) = 1 := Subtype.ext hg
+      have h' : (⟨L.g o * L.g o, h⟩ : evenGroup L) = 1 := Subtype.ext hg
       rw [h', map_one, hr]
     · exact ⟨pair_mem ⟨i, hi⟩, hη ⟨i, hi⟩⟩
   -- any two letters

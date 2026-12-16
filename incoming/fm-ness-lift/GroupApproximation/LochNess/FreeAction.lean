@@ -200,9 +200,8 @@ theorem row_bound {c d u v R B : ℝ} (hR : 1 ≤ R) (hB : 0 ≤ B) (hu : |u| �
   have h6 : |c * u| ≤ R * B * R := by
     rw [abs_mul]
     exact mul_le_mul h3 hu (abs_nonneg u) (mul_nonneg (by linarith) hB)
-  have h7 : d = c * u + d - c * u := by ring
-  rw [h7]
-  exact (abs_sub _ _).trans (add_le_add h2 h6)
+  rw [abs_le] at h2 h6 ⊢
+  constructor <;> linarith [h2.1, h2.2, h6.1, h6.2]
 
 theorem entries_bound {γ : Plane ≃ₜ Plane} {a b c d R : ℝ} (h : IsMob γ a b c d) (hR : 1 ≤ R)
     {z : Plane} (hz : |z.1.1| ≤ R ∧ z.1.2 ≤ R ∧ 1 ≤ R * z.1.2)
@@ -244,7 +243,10 @@ instance : ProperlyDiscontinuousSMul surfaceGroup Plane where
   finite_disjoint_inter_image := by
     intro K L hK hL
     obtain ⟨R, hR, hb⟩ := exists_bound (hK.union hL)
-    choose a b c d h using fun γ : surfaceGroup => isIntegral_of_mem γ.2
+    have hi : ∀ γ : surfaceGroup, ∃ a b c d : ℤ,
+        IsMob γ.1 (a - c / 2) (b + (a - d) / 2 - c / 4) c (d + c / 2) :=
+      fun γ => isIntegral_of_mem γ.2
+    choose a b c d h using hi
     obtain ⟨N, hN⟩ : ∃ N : ℤ, 16 * R ^ 4 ≤ (N : ℝ) := ⟨⌈16 * R ^ 4⌉, Int.le_ceil _⟩
     let p : surfaceGroup → ℤ × ℤ × ℤ × ℤ := fun γ => (a γ, b γ, c γ, d γ)
     have hp : Function.Injective p := by
@@ -256,7 +258,7 @@ instance : ProperlyDiscontinuousSMul surfaceGroup Plane where
       exact Subtype.ext ((h γ).unique h')
     have hbox : (Icc (-N) N ×ˢ Icc (-N) N ×ˢ Icc (-N) N ×ˢ Icc (-N) N).Finite :=
       (finite_Icc _ _).prod ((finite_Icc _ _).prod ((finite_Icc _ _).prod (finite_Icc _ _)))
-    refine (Finite.preimage hp.injOn hbox).subset ?_
+    refine (hbox.preimage hp.injOn).subset ?_
     intro γ hγ
     obtain ⟨w, ⟨z, hz, rfl⟩, hw⟩ := hγ
     obtain ⟨T, hT, t1, t2, t3, t4⟩ :=
@@ -267,8 +269,8 @@ instance : ProperlyDiscontinuousSMul surfaceGroup Plane where
       obtain ⟨h2, h3⟩ := abs_le.1 h1
       exact ⟨by exact_mod_cast h2, by exact_mod_cast h3⟩
     rw [abs_le] at t1 t2 t3 t4
-    refine ⟨key _ (abs_le.2 ⟨?_, ?_⟩), key _ (abs_le.2 ⟨?_, ?_⟩), key _ (abs_le.2 ⟨?_, ?_⟩),
-      key _ (abs_le.2 ⟨?_, ?_⟩)⟩ <;>
+    refine ⟨key (a γ) (abs_le.2 ⟨?_, ?_⟩), key (b γ) (abs_le.2 ⟨?_, ?_⟩),
+      key (c γ) (abs_le.2 ⟨?_, ?_⟩), key (d γ) (abs_le.2 ⟨?_, ?_⟩)⟩ <;>
       linarith [t1.1, t1.2, t2.1, t2.2, t3.1, t3.2, t4.1, t4.2]
 
 /-- The entries of a product of `n` letters. -/

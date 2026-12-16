@@ -124,10 +124,12 @@ theorem exists_small {N : Set Surface} (hN : N ∈ 𝓝 basePoint) :
     refine max_lt ?_ ?_
     · rw [Real.dist_eq]
       change |d.1.1.1 - 0| < ε
-      rwa [sub_zero]
+      rw [sub_zero]
+      exact hu
     · rw [Real.dist_eq]
       change |d.1.1.2 - 0| < ε
-      rwa [sub_zero]
+      rw [sub_zero]
+      exact hv
   have h4 : coeLift d.1.1 ∈ V := hb h3
   rw [← coe_lift] at h4
   have h5 : toDom d ∈ (fun z : Dom => ((z.1 : ℍ) : ℂ)) ⁻¹' V := h4

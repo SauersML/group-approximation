@@ -935,8 +935,8 @@ instance locallyPathConnectedSpace_plane : LocallyPathConnectedSpace Plane :=
 def planeHomeo : Plane ≃ₜ ℍ where
   toFun := shift'
   invFun w := ⟨(w.re - 1 / 2, w.im), w.im_pos⟩
-  left_inv z := Subtype.ext (Prod.ext (add_sub_cancel_right _ _) rfl)
-  right_inv w := UpperHalfPlane.ext_re_im (sub_add_cancel _ _) rfl
+  left_inv _ := Subtype.ext (Prod.ext (add_sub_cancel_right _ _) rfl)
+  right_inv _ := UpperHalfPlane.ext_re_im (sub_add_cancel _ _) rfl
   continuous_toFun := continuous_shift'
   continuous_invFun := ((UpperHalfPlane.continuous_re.sub continuous_const).prodMk
     UpperHalfPlane.continuous_im).subtype_mk _

@@ -15,7 +15,7 @@ namespace GroupApproximation.LochNess.PingPong
 open Set
 
 /-- The class of a list of even length. -/
-def evenElt (l : List Letter) (h : Even l.length) : surfaceGroup :=
+noncomputable def evenElt (l : List Letter) (h : Even l.length) : surfaceGroup :=
   ⟨wordProd letters l, wordProd_mem h⟩
 
 /-- Homomorphisms on the surface group. -/
