@@ -122,3 +122,15 @@ Let E in R^d be measurable, 0 < |E| < infinity, with perimeter P(E) = sum_i P_i(
 Let m(η) be the first mean. By Markov's inequality |E_η Δ E| > sqrt(m(η)) has probability at most sqrt(m(η)) -> 0, while P(E_η) <= (1+κ)P(E) has probability at least κ/(1+κ) for each κ > 0. So for small η one shift has both properties, and letting κ -> 0 slowly we get shifts with |E_η Δ E| -> 0 and limsup P(E_η) <= P(E). Up to scaling, E_η is a finite subset of Z^d with |∂S| in place of the perimeter, so Theorem 1 gives cubes C_η with |E_η Δ C_η| <= 8d sqrt(ε_η)|E_η| and limsup ε_η <= ε. If 8d sqrt(ε) >= 1, a small cube that lies in E for more than half of its volume proves the claim. Otherwise the volumes of the C_η stay between two positive constants and |C_η ∩ E| stays bounded below, so the cubes stay in a bounded region, and a subsequence converges to a cube C with |E Δ C| <= 8d sqrt(ε)|E|.
 
 Let C' be the cube of volume |E| with the same centre as C. Then |C Δ C'| = ||C| - |E|| <= |E Δ C|, so |E Δ C'| <= 16 d sqrt(ε)|E|. ∎
+
+## 6. Remark: what Corollary 3 gives without Section 1
+
+This remark was added after the review and is not used above. K denotes absolute constants. Let δ = 72 d³ ε and suppose that dδ is smaller than a suitable absolute constant.
+
+As in Section 4, Corollary 3 (with its constant 36 d³) gives a box B = B_1 x ... x B_d of finite sets with |S Δ B| <= δN. The Loomis-Whitney inequality (sum s_i >= 0) and (1) give (5) as before, so sum |s_i| <= sqrt(3) d sqrt(ε). Put r_i = p_i |B_i|/N. Since |S∩B| <= p_i |B_i|, each r_i >= 1 - δ; and prod r_i = |B| prod p_i / N^d <= (1+δ) exp(dε). Hence sum |ln r_i| <= K dδ, that is ln(|B_i|/a) = -s_i + κ_i with sum |κ_i| <= K dδ.
+
+The B_i are almost intervals. The marginals satisfy TV(μ_i,U_{B_i}) <= Kδ, and r_i is close to 1, so f_i >= 3p_i/4 on B_i outside at most Kδ|B_i| points. The variation argument of Section 2 gives an interval J_i with f_i >= 0.49 p_i on J_i that contains all points with f_i >= 3p_i/4. Every point of J_i outside B_i costs at least 0.4/|B_i| in TV(μ_i,U_{B_i}), so |J_i Δ B_i| <= Kδ|B_i|. Comparing the box of the J_i with a cube as in Section 2,
+
+    |S Δ C| <= K (d sqrt(ε) + dδ) |S| <= K (d sqrt(ε) + d^4 ε) |S|.
+
+For ε <= d^(-6) the second term is at most the first. For all ε, the trivial bound |S Δ C| <= |S| covers the case that d^4 ε is not small, and in both cases |S Δ C| <= K d² sqrt(ε) |S|. The errors κ_i are added up over d coordinates here; Section 1 avoids this by (4).

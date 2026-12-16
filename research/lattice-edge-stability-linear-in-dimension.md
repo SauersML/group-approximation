@@ -24,6 +24,8 @@ Theorems 1 and 2 are proved from scratch (Shannon entropy and Pinsker's inequali
 
 What this answers. Ellis, Friedgut, Kindler and Yehudayoff (Geometric stability via information theory, Discrete Analysis 2016:10, https://arxiv.org/abs/1510.00258v4) prove |S Δ C| <= 72 d^(5/2) sqrt(ε) |S| (Theorem 8). They conjecture that the factor can be improved to c' sqrt(d) with an absolute constant c' (Conjecture 21), which would be sharp for the boxes [a]^(d-1) x [b]. This conjecture is false for every large d, whatever c' is: Theorem 2 contradicts it for every even d > 2c'², and the sets S_m of Theorem 3 for every d > 1 + c'²/2, odd or even, with ε as small as one likes. The reason: for the same excess, a box with half of its sides stretched is about sqrt(d) times further from every cube than a box with one side stretched. By Theorem 1 the right factor is of order d.
 
+A fair comparison. The printed factor 72 d^(5/2) is not the best that their own Corollary 3 can give. Together with the inequality between the means it gives |S Δ C| <= K (d sqrt(ε) + d^4 ε) |S| with an absolute constant K (Section 6 of the proof page): so order d for ε <= d^(-6), and order d² for all ε. What Theorem 1 adds is order d for every ε, with one explicit constant and a proof that does not need Corollary 3.
+
 Continuous form. Let E be a measurable set in R^d with 0 < |E| < infinity whose perimeter for the l^1 norm of the normal is (1+ε) 2d |E|^((d-1)/d). Then some axis-parallel cube C satisfies |E Δ C| <= 8 d sqrt(ε) |E|, and some cube of volume |E| satisfies it with 16 in place of 8. So in the anisotropic isoperimetric inequality whose extremal shape is the cube, the deficit is at least A(E)²/(256 d²), A(E) being the usual asymmetry index, for all sets and not only convex ones.
 
 Earlier work.
@@ -33,7 +35,7 @@ Earlier work.
 - B. Barber, J. Erde, P. Keevash and A. Roberts (Isoperimetric stability in lattices, https://arxiv.org/abs/2007.14457v2) prove stability for general generating sets of Z^d, with a new proof for the present case. Their concluding remarks repeat the conjecture O(sqrt d) and ask for the dependence on d; they give no evidence for or against it.
 - E. Mainini and B. Schmidt (https://arxiv.org/abs/2003.01679) study sets with exactly minimal boundary for their size.
 - A. Figalli, F. Maggi and A. Pratelli (Invent. Math. 182, 2010) prove the inequality for all extremal shapes and all sets, with a constant that is a larger power of the dimension.
-We found no earlier proof of the order d, and no paper that says that Conjecture 21 is false. Searched on 2026-12-16: the open web, for stability of the edge boundary in Z^d, for the Wulff inequality with a cube, for Loomis-Whitney stability, and for the names above; and the 34 citing papers that are on arXiv, by text search, not read in full. Citing papers without an arXiv version were not seen.
+We found no earlier proof of the order d, and no paper that says that Conjecture 21 is false. Searched on 2026-12-16: the open web, for stability of the edge boundary in Z^d, for the Wulff inequality with a cube, for Loomis-Whitney stability, and for the names above; the citation lists of arXiv 1510.00258, 1604.04302 and 2007.14457 (27, 9 and 9 entries); and the 34 citing papers that are on arXiv, by text search, not read in full. Citing papers without an arXiv version were not seen.
 
 ## Open
 
