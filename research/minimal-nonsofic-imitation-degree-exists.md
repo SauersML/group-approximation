@@ -23,7 +23,9 @@ artifacts:
 
 **Known, so not asked.** There is a greatest degree (`top-imitation-degree-is-never-decidable`), and there are groups of which neither is below the other (`lamp-degrees-are-ordered-by-divisibility`).
 
-**Other claims that belong here.** `imitation-order-carries-the-sofic-radical`, `copies-of-a-hyperbolic-group-are-logarithmically-apart`, `sofic-radical-does-not-determine-the-imitation-degree`, `imitation-degree-detects-sofic-actions`.
+**Other claims that belong here.** `imitation-order-carries-the-sofic-radical`, `copies-of-a-hyperbolic-group-are-logarithmically-apart`, `sofic-radical-does-not-determine-the-imitation-degree`, `imitation-degree-detects-sofic-actions`, `lamps-in-the-radical-keep-the-full-degree`.
+
+**The same question for the stronger relation.** For "below in one piece", which means `c(G|H) = 1`, a minimal nonsofic group exists if and only if the smallest obstructions to soficity stay bounded below some nonsofic group (`bounded-obstructions-give-minimal-nonsofic-groups`). That proof does not work for the relation `<=` of this claim.
 
 **Sub-questions.** `nonsofic-group-strictly-below-binary-lamps`, `nonsofic-degrees-have-a-countable-base`, `binary-lamp-degree-does-not-depend-on-the-pair`, `some-imitation-share-is-irrational`, `imitation-degree-is-a-measure-equivalence-invariant`.
 
