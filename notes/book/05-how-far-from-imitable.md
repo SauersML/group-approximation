@@ -8,6 +8,14 @@ The marks **[published]**, **[preprint]**, **[written here]**, **[Lean]** and **
 
 For a long time there was one question about a group: can it be imitated or not? Now that both answers occur, it is a poor question. "Not sofic" says as little about a group as "not solvable by a program" says about a problem.
 
+**Perfect or guessing.** Why not simply measure how small the errors can be made? Let us try it with matrices. Give each element $x$ of a finite piece of the group a unitary matrix $u_x$, with $u_1 = 1$, and let two things be wrong by at most a number $q$: the distance between $u_xu_y$ and $u_{xy}$, on average over the coordinates, and, for $x \ne y$, the average of the numbers on the diagonal of $u_x^*u_y$, which should be 0, so that one can tell $x$ from $y$. There is a cheap way to do this without knowing anything about the group. For each $x \ne 1$ let $u_x$ be the identity on a part $t$ of the coordinates, and a random matrix on the rest. If the matrices are large, then the second error is about $t$, and the square of the first is about $2(1 - t)$. The two errors are equal for $t = \sqrt 3 - 1 = 0.732\dots$ We call this *guessing*.
+
+**Theorem (perfect or guessing)** **[written here]** ([page](../../research/imitation-by-matrices-is-perfect-or-guessing.md)). *Let a countable group $G \ne 1$ contain a copy of $G \times G$. Suppose that for some number $q < \sqrt 3 - 1$ all finite pieces of $G$ can be imitated by matrices with both errors at most $q$. Then $G$ is hyperlinear, so the errors can be made as small as we like.*
+
+For example, Brin's group $2V$ contains its own square, since it can act in two halves separately. It is not hyperlinear. So matrices can do nothing better for all its finite pieces than guess. The reason is that a group with its own square contains any number of independent copies of itself. If all copies are imitated a little better than by guessing, one can compare each element with elements that are very far away, and in the limit something without errors remains.
+
+For such groups this measure says yes or no once more, and nothing in between. For other groups there may be a middle. A certain central extension of the group of symplectic $4 \times 4$ matrices of whole numbers (Deligne 1978) can be imitated with $q = 0.36$ **[written here]** ([page](../../research/small-central-extensions-have-a-fixed-quality.md)), and nobody knows whether it is hyperlinear. In this chapter we take another way.
+
 Turing had a better idea for problems. Give the machine an *oracle*, a black box that answers one unsolvable problem, and ask what else can be solved. This puts all unsolvable problems in order. We shall do the same with groups. But first there is a simpler measure: how much of the group can be seen?
 
 ## 5.2 The visible part

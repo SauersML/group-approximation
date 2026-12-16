@@ -28,6 +28,16 @@ One question about a single move is beyond every program.
 
 In Thompson's group $V$, with one string in the place of two, a move has only half a tape. There the question can be decided (Higman) **[published]**. So the second string, which made cheap copies possible in Chapter 3, also makes room for a computer.
 
+**How many robots?** A distance can also be a memory. A robot with a finite memory walks on the map of an infinite group. In each step it follows one of the generators or waits. It sees another robot only if both stand on the same place. How many robots, each with its own program, must work together to visit every place?
+
+![Robots on infinite groups](pictures/robots.svg)
+
+**Theorem (two, three or never)** **[written here]** ([page](../../research/finite-robot-teams-on-infinite-groups.md)). *Let $G$ be an infinite group with finitely many generators. If $G$ has a cyclic subgroup of finite index, the least number of robots is two. If it has no such subgroup, but an element of infinite order, the number is three. If every element has finite order (a torsion group), no finite number of robots is enough.*
+
+That a finite team exists exactly if some element has infinite order was known ([Gusev, Ivanov-Pogodaev and Kanel-Belov](https://arxiv.org/abs/1812.00716)) **[published]**, and so was the number three for the grids $\mathbb Z^d$, $d \ge 2$ (Emek and coauthors 2015 for $d = 2$ **[published]**; [Brandt, Portmann and Uitto](https://arxiv.org/abs/2005.12623)).
+
+*Why three.* Let $g$ have infinite order. Two robots on the line $y, yg, yg^2, \dots$ store a number as their distance. A third one helps them to calculate with it and to carry it to another line. This is a computer again, and it can be told to walk along all words, one after the other. If every element has finite order, there are no straight lines. A robot repeats a word $w$ sooner or later, some power of $w$ is 1, and so it walks in a circle. If the robots may flip coins, they can leave the circle. But then the team falls apart, and with probability 1 infinitely many places are never visited **[written here]** (same page).
+
 ## 8.3 How to check a proof about such a group
 
 The groups of this book have rules that fit on one page. This makes the proofs easier to check than one might expect. There are three levels.
