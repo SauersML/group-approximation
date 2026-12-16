@@ -30,7 +30,8 @@ groups*, J. Ec. polytech. Math. 5 (2018), 239--258, arXiv:1703.06092, end of Sec
 locally finite-solvable groups cannot be non-abelian simple [...], but it seems to be an open problem if
 there exist Sol-approximable simple groups." The same sentence, with "Sol-approximated", is in Section 2.2 of
 A. Thom's ICM survey, arXiv:1712.01052, and J. Schneider's thesis (TU Dresden, Section 2.3) has it for "non-abelian
-simple groups". The answer is that they exist. We found no earlier answer in arXiv
+simple groups". The answer is that they exist. Their Definition 1 allows every invariant length function, and the
+normalized Hamming length on a group of permutations is one. So groups in `S_p` are approximable in their sense. We found no earlier answer in arXiv
 and web searches on 2026-12-15.
 
 **Limits.** Nikolov, Schneider and Thom prove that a nontrivial finitely generated perfect group is not

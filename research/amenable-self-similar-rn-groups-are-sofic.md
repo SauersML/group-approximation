@@ -33,7 +33,7 @@ of the *tokens* in the cell by an approximately equivariant map. Such maps exist
 
 **Where it stops.** If `G` is not amenable, then for some finite subset of `G` and some error bound no such map exists, however many tokens there are: the image of the uniform measure would be an almost
 invariant probability measure on `G`. So nothing is said here about, for example, self-similar free groups or groups such as `SL_n(Z)`, `n >= 2`. Amenability of the groupoid of germs does not make a full
-group sofic in general: Brin's `nV` is the full group of an amenable groupoid, a product of `n` groupoids of shifts of finite type (H. Matui, arXiv:1512.01724), and it is not sofic for large `n` (arXiv:2610.09524, Theorem 1.4). This does not decide the case of `V_d(G)` with `G` not amenable and an amenable groupoid of germs.
+group sofic in general: Brin's `nV` is the full group of an amenable groupoid, a product of `n` groupoids of shifts of finite type (H. Matui, arXiv:1512.01724), and it is not sofic for large `n` (arXiv:2610.09524, Theorem 1.4, a preprint). This does not decide the case of `V_d(G)` with `G` not amenable and an amenable groupoid of germs.
 
 Literature checked 2026-12-15 (web search, excerpts only): no statement on soficity of `V_d(G)` for an infinite group `G`
 was found.

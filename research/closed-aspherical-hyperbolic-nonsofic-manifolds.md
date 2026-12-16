@@ -12,7 +12,7 @@ distinct_from:
 1. For every `n >= 4` there is a closed aspherical `n`-manifold `M` whose fundamental group is word-hyperbolic and not
    sofic. In particular `pi_1(M)` is not residually finite.
 2. For every `n >= 4` and every prime `p` there is a closed aspherical `n`-manifold `M` with word-hyperbolic fundamental
-   group and elements `a, b` of `F_p[pi_1(M)]` with `ab = 1` and `ba != 1`.
+   group and elements `a, b` of `F_p[pi_1(M)]` with `ab = 1` and `ba != 1`. For odd `p` this rests on a preprint, see Credit.
 3. Dimension 4 is the least possible. The fundamental group of every closed manifold of dimension at most 3 is residually
    finite. Hence it is sofic, and its group algebra over every field is directly finite.
 
@@ -42,5 +42,7 @@ Math. Soc. 110 (1990), 1145--1146); hyperbolicity is what is added.
   `closed-negatively-curved-manifold-group-not-rf`.
 - It does not claim a smooth or PL structure on `M`.
 - It does not say that `M` has no finite covers. By construction `pi_1(M)` maps onto the commutator
-  subgroup of a right-angled Coxeter group on the triangulated boundary, which is infinite, finitely generated and linear.
+  subgroup of a right-angled Coxeter group on the triangulated boundary, which is infinite, finitely generated and linear. Reason: `M` is built from
+  copies of `N` by reflections in the group `(Z/2)^S`. The group of all lifts of these reflections to the universal cover maps onto the
+  Coxeter group, and `pi_1(M)` is the kernel of its map to `(Z/2)^S`, so it is the preimage of the commutator subgroup.
 - Nothing is said about hyperlinearity.

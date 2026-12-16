@@ -27,7 +27,7 @@ We found no earlier answer in arXiv and web searches on 2026-12-15.
 **What it says about their discussion.** They show that in an amenable P-stable group every almost normal subgroup is
 a limit of subgroups of finite index, in the space of subgroups, and they ask in effect whether the converse holds. In
 a LERF group every subgroup is such a limit. So the converse fails. This does not
-touch their question (*), whether a finitely presented amenable group is P-stable if and only if every normal subgroup
+touch the question (*) printed after it, which goes back to Arzhantseva and Paunescu, whether a finitely presented amenable group is P-stable if and only if every normal subgroup
 is closed in the profinite topology: `G` is not finitely presented, and `N` is not closed.
 
 **Limits.** `G` is not finitely presented: a finitely presented group that is locally finite by `Z` is finite by `Z`

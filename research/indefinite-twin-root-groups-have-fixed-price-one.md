@@ -2,7 +2,7 @@
 rg: 2
 id: indefinite-twin-root-groups-have-fixed-price-one
 kind: claim
-title: Countable groups with a twin root datum of finite rank, amenable root groups and irreducible Weyl group neither finite nor affine have fixed price one, for example Kac-Moody groups of indefinite type and size at least 3 over every finite field
+title: Countable groups with a twin root datum of finite rank, amenable root groups and irreducible Weyl group neither finite nor affine have fixed price one, for example split Kac-Moody groups of indefinite type and size at least 3 over every finite field
 distinct_from:
   fpbs-kazhdan-groups-have-fixed-price-one: that is the open question for all infinite groups with property (T); this covers one family, some of whose members have (T).
   infinite-twin-root-groups-have-fixed-price-one: that has a shorter proof and covers every infinite Weyl group; this page came first and keeps Theorem 2, on infinite amenable groups in the torus.

@@ -7,8 +7,10 @@ distinct_from:
   thom-sl-and-sp-over-z-flexibly-p-stable: that is the flexible stability alone; this combines it with published theorems on strict stability and testability.
   flexibly-but-not-strictly-hs-stable-group-exists: that is the same comparison for unitary matrices in the normalized Hilbert--Schmidt norm; this is about permutations.
 ---
-**Trust.** Everything here rests on A. Thom, arXiv:2612.24298v1 (15 December 2026), a preprint that is not
-refereed. The other inputs are published.
+**Trust.** The positive half, flexible stability and flexible testability, rests on Theorem A of A. Thom,
+arXiv:2612.24298v1 (15 December 2026). The negative half rests on published theorems and does not need it: that `SL(n,Z)`,
+`n >= 3`, is not permutation stable is due to Becker and Lubotzky, arXiv:1809.00632. *Testable* and *flexibly testable* are
+meant as in Definitions 1.6 and 2.5 of arXiv:2011.05234v4.
 
 **Statement.** Let `d >= 6`. Then `SL(d,Z)` is flexibly permutation stable and flexibly testable, but it is
 neither permutation stable nor testable. The same holds for `Sp(2g,Z)` with `g >= 5`.
