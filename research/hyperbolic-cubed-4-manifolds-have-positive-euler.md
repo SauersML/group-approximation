@@ -25,7 +25,8 @@ Hyperbolic groups of this kind have very many finite quotients (Agol; Haglund an
 
 `every-pd3-group-is-a-3-manifold-group` lists a test in dimension four: a hyperbolic Poincare duality group of dimension 4 with Euler characteristic zero and enough finite quotients would lead to a negative answer to Wall's question on 3-dimensional duality groups. By Theorems 1 and 2 such a group is not the group of a closed cubed 4-manifold with nonpositive curvature, and it is not commensurable to a Coxeter group as in Theorem 2.
 
-**What stays open.** Hyperbolic duality groups of dimension 4 without two crossing walls of this kind, for example groups that act on a cube complex which is not itself a 4-manifold.
+**What stays open.** Hyperbolic duality groups of dimension 4 that are not virtually RFRS. The method of this page needs two crossing walls. A hyperbolic group that acts properly and cocompactly on a CAT(0) cube complex is virtually special (Agol), so it has positive Euler
+characteristic by `hyperbolic-rfrs-pd4-groups-have-positive-euler`, also if the complex is not a 4-manifold. That page uses the Singer theorem in dimension four, this one does not.
 
 ## What was known
 

@@ -20,7 +20,7 @@ integral Poincare complex of formal dimension four, orientable or not. Then `b_p
   `fp-groups-as-aspherical-manifold-groups-mod-copies` and `closed-aspherical-n-manifold-generated-by-copies`, in dimension four.
 - `no-free-absorption-when-first-betti-vanishes` applies to those of them that are sofic: `L(G)` and `L(G * Z)` are then not
   isomorphic.
-- `virtually-rfrs-pd3-groups-are-3-manifold-groups` uses the method of this paper one dimension lower.
+- `hyperbolic-rfrs-pd4-groups-have-positive-euler`: for these groups the inequality in 1 is strict.
 
 **Not said.** Dimension four only. In odd dimensions the conjecture asks for vanishing in all degrees, in other even dimensions
 outside the middle one.
