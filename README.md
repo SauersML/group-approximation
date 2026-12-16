@@ -14,6 +14,7 @@ AI agents, directed by Sauers, wrote the proofs and texts. No human expert has r
 |---|---|
 | [`belegradek-question-8-2`](belegradek-question-8-2/README.md) | A group in the class of Monod and Shalom that is not acylindrically hyperbolic |
 | [`blt-question-8-6`](blt-question-8-6/README.md) | An amenable LERF group that is not permutation stable |
+| [`brin-2v-kazhdan`](brin-2v-kazhdan/README.md) | The Brin–Thompson group 2V has Kazhdan's property (T) |
 | [`burton-kechris-3-24`](burton-kechris-3-24/README.md) | An action that its co-induced action does not weakly contain |
 | [`cayley-graph-eigenvalue-one-half`](cayley-graph-eigenvalue-one-half/README.md) | One half is an eigenvalue of a Cayley graph |
 | [`computable-finite-quotients`](computable-finite-quotients/README.md) | Finite quotients that no program can compute, in a product of two free groups |
