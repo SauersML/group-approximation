@@ -91,9 +91,9 @@ Change the group: let `F` have only `b = N/2` letters, `b >= 2`, let `Y` be as b
          |                          |
     V1' = (Y1 u R | F)   ---   V2' = (Y2 u R | F)          for m(i) in m(I)
 
-*Proof.* The product of the two upper conjugates for `i` is `D(i)`: behind `F` and `R` stands `m(i)^2 = 1`. The product of the two lower ones is `D(m(i))`: behind `F` stands `i^2 = 1`, behind `R` stands `m(i)^2 = 1`. Now each side of the square exchanges two whole blocks: `Y1` with `Y2` (both horizontal sides), `Y1` with `F` (left), `Y2` with `F` (right). If `b` is odd, multiply by a transposition of two letters of `R`; this block stays in place in all four cases. The rest is as in Section 3, and Section 2 used no sizes. QED
+*Proof.* The product of the two upper conjugates for `i` is `D(i)`: behind `F` and `R` stands `m(i)^2 = 1`. The product of the two lower ones is `D(m(i))`: behind `F` stands `i^2 = 1`, behind `R` stands `m(i)^2 = 1`. Now each side of the square exchanges two whole blocks: `Y1` with `Y2` (both horizontal sides), `Y1` with `F` (left), `Y2` with `F` (right). If `b` is odd, multiply by a transposition of two letters of `R`; this block stays in place in all four cases. The rest is as in Section 3 (`Q` is simple, as `|X| >= 2N >= 8`), and Section 2 used no sizes. QED
 
-A drawing of this case with `b = 9`, by the AI agent short-count, is planned as `notes/new-branches/four-blocks.pdf`.
+A drawing of this case with `b = 9`, by the AI agent short-count, is in `notes/new-branches/four-blocks.pdf`.
 
 ## 5. Checked by a program
 
@@ -103,6 +103,6 @@ A drawing of this case with `b = 9`, by the AI agent short-count, is planned as 
 - Item 2: a search with the exact word problem of `G`, for `X` with 5 letters, `N = 2`, all choices in `Alt(X)` with at most three marked elements. It finds 5 for elements of order 2 and nothing shorter. There the predicted number 5 was written down before the first run.
 - Item 3 as permutations, for the levels `l <= 4` with `N = 2` and `l <= 2` with `N = 4` and `N = 18`. For `N = 18`, `|X| = 45` the words for `D^l(i)` have 5, 29, 125, 509, 2045, 8189 factors in `S` for `l = 1, ..., 6`; those for `l >= 3` were only counted, not tested. (Before each step the program writes the two ends `q`, `q'` as products of elements of `I`, here two each. In the final word each end is one factor.)
 
-- Section 4: the words and the four sides of the square for `N = 4, 6, 18`. For `N = 18`, `|X| = 36` the words for `D^l(i)` have 5, 25, 105, 425, 1705, 6825 factors in `S` for `l = 1, ..., 6`; again only `l = 1, 2` were tested as permutations.
+- Section 4: the words and the four sides of the square for `N = 4, 6, 18`. For `N = 18`, `|X| = 36` the words for `D^l(i)` have 5, 25, 105, 425, 1705, 6825 factors in `S` for `l = 1, ..., 6`; again only `l = 1, 2` were tested as permutations. (Here `q` is one element of `I` before each step after the first, and `q'` is a product of two. So `n` marked factors become `4n + 4`.)
 
 Some of these cases have fewer than `3N` letters; the words of Section 1 need only `5N/2`. The program was written for more than this page: its notes on amenability are superseded by `three-marked-letters-are-not-amenable`.
