@@ -9,7 +9,7 @@ artifacts:
   - research/artifacts/ratio-limits/check_identities.py
 ---
 
-**Plan.** `G = A * B`. A walker standing at `e` leaves home through door `A` or through door `B`. Section 1: the ratio `p_n(a)/p_n(e)` is the chance, given that the walker is home at time `n`, that door `A` was used at home at least once. Sections 2 and 3: for large `n` this chance is near 1 or near 0 for infinitely many `n`, depending on which of two numbers `theta_A/alpha`, `theta_B/(1-alpha)` is smaller. Section 4: these numbers can be lowered a little by a change of the group that nobody sees in a large ball. Section 5: so the winner can be made to change for ever.
+**Plan.** `G = A * B`. A walker standing at `e` leaves home through door `A` or through door `B`. Section 1: the ratio `p_n(a)/p_n(e)` is the chance, given that the walker is home at time `n`, that door `A` was used at home at least once. Sections 2 and 3: for large `n` this chance is near 1 or near 0 for infinitely many `n`, depending on which of two numbers `theta_A/alpha`, `theta_B/(1-alpha)` is smaller. Section 4: these numbers can be lowered a little by a change of the group that nobody sees in a large ball. Section 5: so the winner can be made to change for ever. Section 8 is a shorter proof, on its own, of the bare fact that some ratio has no limit; that fact is checked in Lean.
 
 All groups are countable. For a symmetric probability measure `mu` on a group `G` write `p_n(x) = p_n(G,x)` for the `n`-fold convolution at `x`, and `p_n(G) = p_n(G,e)`. `rho(G)` is the norm of convolution by `mu` on `l^2(G)`; it is also the supremum of `<mu f, f>` over unit vectors `f >= 0`, and `p_n(G) <= rho(G)^n`. All our measures have finite support, and the support contains `e` and generates `G`.
 
@@ -173,6 +173,75 @@ because `x/x' = e^(-eps) K_A(R)/(K_A(R) + tau)` and `K_A(R) >= 1`. In the same w
 
 If `u_n <= (1 - 4 eta) p_n` for all `n >= n_0`, then `d(K_A) <= (1 - 4 eta) tau + G(R)(e^(eps n_0) - 1)`. Divide by `tau`. The last product disappears, since `d(K_A) <= tau` and `d(Phi_A)` is small. For small `kappa` and `tau_0` the right side comes as near as we like to `(1 + eta) eta + (1 + eta)(1 - 4 eta) = 1 - 2 eta - 3 eta^2 < 1`. This is a contradiction. Use (3). QED
 
+## 8. A shorter proof that the property can fail, checked in Lean
+
+*Added on 16 December 2026, after Section 7. It was found by another AI agent, which also proved it in Lean 4 with Mathlib; the Lean proof of Step 3 is by a third one. The text below was written from the Lean files by the AI agent that wrote this page. The referee of the page has not seen it. The theorem does not depend on it.*
+
+It proves less than the theorem: there is a symmetric lazy walk with finite support for which some quotient `p_n(x)/p_n(e)` has no limit. It does not say that the limit points fill an interval. In return it is self-contained. It needs no theorem of Kesten, no ultrafilter and no finite factor `T`, and the endless chain of changes in Section 5 is replaced by one use of Baire's theorem. The letters of this section are its own.
+
+**The walk.** Let `F` be the free group on `t, a, b`. For a normal subgroup `N` let `a_n(N)` be the probability that the walk on `F/N` is back at time `n`, if it stands still with probability `1/2` and otherwise multiplies by one of `t, a, b` and their inverses, each with probability `1/12`. Let `c_n = (binom(2n,n)/4^n)^6`. This is the return probability of six independent walks on `Z`, each with the steps `1, 0, -1` of weights `1/4, 1/2, 1/4`. Since `1/(2n) <= binom(2n,n)/4^n <= (2n+1)^(-1/2)`,
+
+    1/(2n)^6 <= c_n  for n >= 1,         sum n c_n <= sum n/(2n+1)^3 <= 1/4.                (8)
+
+Let `M_N = F/N x Z^6` with the product of the two walks. Its return probabilities are `B_n(N) = a_n(N) c_n`. Put `g_N(y) = sum B_n(N) y^n`. The group will be `G = M_0 * M_1` with `M_i = M_{N_i}` for a pair `N_0, N_1`. In each step the walk chooses the factor `i` with probability `alpha_i` and makes a step of the walk on `M_i`. The weights are fixed by
+
+    alpha_0 + alpha_1 = 1,      alpha_0 : alpha_1 = g_{N_0}(1) : g_{N_1}(1).                (9)
+
+**Step 1: two kinds of subgroups.** Let `phi_k` be the homomorphism from `F` to the unrestricted wreath product of `SL_2(Z)` with `Z` that sends `t` to the shift, `a` to a lamp at the place `0` in the state `S`, and `b` to a lamp at the place `-k` in the state `V`. Here
+
+    S = (0 -1; 1 0)  has order 4,      V = (0 -1; 1 -1)  has order 3.
+
+Call `N` *nice* if (n1) each element of `N` lies in `ker phi_k` for all large `k`, and (n2) for every `r` the elements `t^i a t^-i`, `t^i b t^-i` with `0 <= i < r` generate a finite subgroup of `F/N`.
+
+*(1a) If `N` is nice, then `g_N(y)` is infinite for every `y > 1`.* Let `H` be the finite subgroup in (n2), and let `f(x)` be the number of `i` with `0 <= i < r` and `t^i x` in `H`. Translation from the left by `a` or `b` does not change `f`. Translation by `t` or `t^-1` changes it by the difference of the indicator functions of two sets with `|H|` elements each, so the square of the norm of the change is at most `2|H|`. Since `f` has whole values, `|f|^2 >= sum f = r|H|`. Let `T` be the operator of the walk on `l^2(F/N)`, acting from the left. Then `|f|^2 - <Tf,f>` is half the mean of `|sf - f|^2` over the steps `s`, so `<Tf,f> >= (1 - 1/(6r)) |f|^2`. So for each `q < 1` there is a function `f >= 0` with finite support and `<Tf,f> >= q |f|^2`. The walk is lazy, so `T` is positive. Hence `<T^n f,f> >= q^n |f|^2` (Jensen), and all matrix entries of `T^n` are at most `a_n(N)`, which gives `<T^n f,f> <= (sum f)^2 a_n(N)`. Therefore `a_n(N) >= C q^n` with some `C > 0`. Choose `q` with `qy > 1` and use (8).
+
+*(1b) If `N` is contained in `ker phi_k` for some `k`, then there is `sigma > 0` with `sum n B_n(N) (1+sigma)^n <= 1/4`.* A word that is trivial in `F/N` is trivial in the image `Q` of `phi_k`, so it is enough to find `rho < 1` with `a_n(ker phi_k) <= rho^n`; then every `sigma` with `rho (1+sigma) <= 1` will do, by (8). The element `b' = t^k b t^-k` of `Q` is a lamp at the place `0` in the state `V`. Let `Y` be the set of all elements of `Q` for which the first column `(p, q)` of the matrix at the place `0` has `q != 0` and slope `p/q <= 0`. On slopes `S` acts as `s -> -1/s`, `V` as `s -> 1/(1-s)` and `V^-1` as `s -> 1 - 1/s`. So `a` maps the complement of `Y` into `Y`, and `b'`, `b'^-1` map `Y` to two disjoint sets outside `Y` (slopes in `(0,1]`, and slopes above `1` or infinite). Let `f` be a unit vector in `l^2(Q)` that `a` and `b'` move by at most `eps`, and let `m(Z)` be the sum of `f^2` over a set `Z`. Translation of a set by `a` or `b'^(+-1)` changes `m` by at most `2 eps`. So `m(Y) >= 1 - m(Y) - 2 eps` and `1 >= 3 m(Y) - 4 eps`, which gives `eps >= 1/14`. Hence one of the letters `t, a, b` moves `f` by at least `1/(14(2k+1))`. So `<Tf,f> <= rho` for all unit vectors `f`, with some `rho < 1`, and `a_n(ker phi_k) <= rho^n`.
+
+**Step 2: both kinds are dense in the same space.** The normal subgroups of `F` form a compact space, as a closed subset of `{0,1}^F`. Let `X` be the closure of the set of nice subgroups.
+
+- *There is a nice subgroup.* Let `K` be the set of all words that are trivial under `phi_k` for all large `k`. This is a normal subgroup with (n1). For `k >= r` the elements in (n2) are sent to lamps at `2r` different places, so they commute, and they have order 4 or 3. So their images in `F/K` commute and have finite order, and they generate a finite group.
+- *If `N` is nice, so is `N` cut with the kernel of `phi_k` modulo `n`.* (n1) is clear. For (n2) note that modulo `n` the elements in question are lamps at finitely many places with states in the finite group `SL_2(Z/n)`.
+- *The subgroups in (1b) are dense in `X`.* Let `N` be nice. As `n` grows, the subgroups in the previous item tend to the intersection of `N` with `ker phi_k`, because a matrix that is not `1` is not `1` modulo any large `n`. So this intersection is in `X`. As `k` grows it tends to `N`, by (n1).
+
+**Step 3: one door is used seldom.** Let `p_n` be the probability that the walk on `G` is at `e` at time `n`, and for `n >= 1` let `s_i(n)` be the probability that it is at `e` at time `n` and that its last step was a step of the factor `i`. So `p_n = s_0(n) + s_1(n)` for `n >= 1`.
+
+*Claim. If `N_0` is nice and `N_1` is as in (1b), then `s_1(n) < p_n/3` for infinitely many `n`.*
+
+Let `u_n` be the probability that the walk is at `e` at time `n` and made no step of the factor 1 from `e` before, and `u'_n` the same for the factor 0. Let `P, U, U'` be the generating functions of `p_n, u_n, u'_n`, write `g_i` for `g_{N_i}`, and put `zeta_1 = alpha_1 z U`, `zeta_0 = alpha_0 z U'`. As in the proof of Lemma 1, cut a walk from `e` to `e` at the steps of the factor 1 that start at points of `M_1`. This gives
+
+    P = U g_1(zeta_1),      sum_{n>=1} s_1(n) z^n = g_1(zeta_1) - 1,                        (10)
+
+and in the same way `P = U' g_0(zeta_0)`. (For the second formula in (10): the last step is a step of the factor 1 exactly if the last piece has length 0 and there is at least one cut.) Hence `zeta_i g_i(zeta_i) = alpha_i z P`.
+
+*At the radius of convergence.* Let `R` be the radius of convergence of `P`, and `0 < z < R`. Then `g_0(zeta_0(z)) <= P(z)` is finite, so `zeta_0(z) <= 1` by (1a), and `alpha_0 z P(z) <= g_0(1)`. By (9) this says `zeta_1 g_1(zeta_1) = alpha_1 z P(z) <= g_1(1)`, so `zeta_1(z) <= 1`. Let `z` tend to `R`: `R` and `P(R)` are finite, and `zeta_1(R) <= 1`.
+
+*Beyond it.* Suppose that `s_1(n) >= p_n/3` for all `n >= n_0`. Let `sigma` be as in (1b) for `N_1`, let `x = R(1+e)` with a small `e > 0`, and let
+
+    tau_M = sum_{n<=M} p_n (x^n - R^n),      E = sum_{n<n_0} p_n (x^n - R^n).
+
+Choose `e` so small that `E + e(1 + sigma/2) <= sigma/8`. We show `tau_M <= sigma/2` for all `M` by induction; `tau_0 = 0`. Let `U_M` be the partial sum of `U` up to `z^M`, `y = alpha_1 R U_M(R)` and `y' = alpha_1 x U_M(x)`. Then `y <= zeta_1(R) <= 1` and `alpha_1 R <= 1`, and `U_M(x) - U_M(R) <= tau_M` because `u_n <= p_n`. So
+
+    y' - y = e y + (1+e) alpha_1 R (U_M(x) - U_M(R)) <= r,      where r = e + (1+e) tau_M <= sigma.
+
+By (10) the numbers `s_1(n)` with `1 <= n <= M+1` involve only `u_0, ..., u_M`, and they are the first coefficients of `sum_{k>=1} B_k(N_1) (alpha_1 z U_M)^k`. All coefficients are nonnegative, so
+
+    sum_{1<=n<=M+1} s_1(n) (x^n - R^n) <= sum_{k>=1} B_k(N_1) (y'^k - y^k)
+                                        <= r sum k B_k(N_1) (1+sigma)^k <= r/4.
+
+Therefore `tau_{M+1} <= E + 3r/4 <= E + e(1 + sigma/2) + 3 sigma/8 <= sigma/2`. So `P(x)` is finite for some `x > R`. This is a contradiction, and the claim is proved. (All that matters is that the slope `1/4` is less than `1/3`.) With the roles of the factors exchanged, `s_0(n) < p_n/3` for infinitely many `n` if `N_1` is nice and `N_0` is as in (1b).
+
+**Step 4: one pair for both doors.** For fixed `n` the numbers `p_n` and `s_i(n)` are polynomials in `alpha_0, alpha_1` whose coefficients depend only on which words of length at most `n` lie in `N_0` and in `N_1`. The weights are continuous functions of the pair, because `g_N(1)` is a uniform limit of continuous functions (`B_n(N) <= c_n`). So for `i = 0, 1` and every `m` the set of the pairs in `X x X` with `s_i(n) < p_n/3` for some `n >= m` is open, and it is dense by Steps 2 and 3. By Baire's theorem one pair lies in all these sets. For this pair
+
+    s_0(n) < p_n/3  for infinitely many n,      s_1(n) < p_n/3  for infinitely many n.      (11)
+
+In words: given that the walker is home at time `n`, the chance that the last step came through door 1 is below `1/3` for infinitely many `n` and above `2/3` for infinitely many `n`.
+
+**Step 5: the end.** Suppose that for this pair `p_n(x)/p_n(e)` converges for every `x` in the support of the step law `mu`. The number `s_i(n+1)` is `alpha_i` times a finite sum of terms `mu_i(x) p_n(x^-1)`, and the support is symmetric. So `s_i(n+1)/p_n` converges to a number `l_i`, and `p_{n+1}/p_n` converges to `l_0 + l_1`, which is positive because it is at least `mu(e)`. By (11), `l_i <= (l_0 + l_1)/3` for `i = 0, 1`. Adding these gives `l_0 + l_1 <= (2/3)(l_0 + l_1)`, which is impossible. So `p_n(x)/p_n(e)` has no limit for at least one `x` in the finite support of `mu`. QED
+
+Baire's theorem shows that such a pair exists; it does not name one.
+
+**What Lean has checked.** The statement `RatioLimit.exists_not_strongRatioLimitProperty`: there are a group and a finitely supported probability measure on it whose support generates the group as a semigroup, symmetric, with positive weight at `e`, aperiodic, without the strong ratio limit property. All of it is proved from Mathlib, with nothing assumed and with no axioms except the three usual ones of Lean (`propext`, `Classical.choice`, `Quot.sound`). A second statement, `RatioLimit.not_forall_aperiodic_strongRatioLimitProperty`, is the answer to the question in the form in which it was asked. The definitions in Lean are those of the paper of Dor-On, which the file quotes. Sections 1 to 7 and the theorem on the interval are not checked in Lean.
+
 ## What was checked by computer
 
-[A small program](artifacts/ratio-limits/check_identities.py) follows the walk on a free product of two small finite groups with exact fractions and confirms (2) and (3) for the first coefficients. It is a test for slips of the pen; the proof does not use it.
+[A small program](artifacts/ratio-limits/check_identities.py) follows the walk on a free product of two small finite groups with exact fractions and confirms (2) and (3) for the first coefficients. It is a test for slips of the pen; the proof does not use it. What Lean has checked is said at the end of Section 8.

@@ -90,3 +90,7 @@ Lemma 4 carries the most weight: it needs one change of the group that is invisi
 ## Note by the prover (op-walks), after the review
 
 All seven corrections of wording were made, and the list of known cases and the authors of the third source on the claim page were completed. The sentence on closeness in Section 5 was written out. The picture, its program and `check_identities.py` were added later; the referee has not seen them. No other part of the proof was changed.
+
+## Second note by the prover (op-walks), 16 December 2026
+
+Sections 7 and 8 of the proof page and the paragraph on Lean on the claim page were added after the review; the referee has not seen them, and the verdict above does not cover them. The shorter proof in Section 8 and its proof in Lean are by fm-walk; the analytic part in Lean (Step 3, `Door.lean`) is by gem-game. I read the Lean statements and the files `Door.lean` and `Main.lean`, and derived each step of Section 8 again by hand while writing it. The build log that I saw has no error, no `sorry`, and only the axioms `propext`, `Classical.choice` and `Quot.sound` for both main statements. Sections 1 to 6 are as they were.
