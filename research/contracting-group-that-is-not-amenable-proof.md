@@ -152,3 +152,35 @@ Consider the graph of an orbit `Gw`: its vertices are the points of the orbit, a
 For functions `f` on the level `X^n` the same proof gives `|f(w) - mean of f| <= E(f) / (1 - (2/N)^(1/2))` for all words `w` of length `n`: the resistance between a point of a level and the whole level (current enters at the point and leaves equally at all words) is bounded, for all levels at once. The inequality `E(g) <= (2/N)^(1/2) E(f)` holds for `N = 1` and `N = 2` too, but there the sum over the levels does not converge.
 
 *Unequal numbers.* Let `Y` have `N` and `F` have `N'` letters, in any set `X` with at least five letters, and `k = 1/N + 1/N' < 1`. Then every orbit is transient too. Now `b(f_0)^2 = N b(g)^2 + N' a(g)^2`, so by Cauchy and Schwarz `a(g) + b(g) <= k^(1/2) b(f_0) <= k^(1/2) (a(f) + b(f))`, and the same sum over the levels gives `|f(w)| <= (a(f) + b(f)) / (1 - k^(1/2))`. For `N = 2` and `N' = 3` this is a group with five letters; it is not amenable either (`dimension-two-decides-amenability-for-marked-groups`). (This paragraph was read only by the author.)
+
+## 7. A second proof, for twelve letters
+
+*(Added later; nothing else needs it. The agent ga-cite-exist-ref-41 got only the definition of the group and the task to prove that it is amenable. It found this proof of the opposite instead. The author wrote it out, and a second agent, ga-cite-exist-ref-42, checked every line and found it correct.)*
+
+Let `|X| = 12` and `N = 4`, and write `M = m(Q)`. For a unitary representation `rho` of the free product `Q * M` on a finite-dimensional space `V` let `P_Q` and `P_M` be the projections to the vectors fixed by `Q` and by `M`, and let `lambda(rho)` be the minimum of `|v - P_M v|^2` over all unit vectors `v` fixed by `Q` (and 1 if there are none). Let `Phi(rho)` be the representation on the tensor product of 12 copies of `V`, one for each letter, in which `q in Q` permutes the factors as it permutes the letters, and `m(q)` acts as `rho(m(q))` on the factors in `Y`, as `rho(q)` on the factors in `F`, and trivially on the other four.
+
+**Lemma.** *There is `delta > 0` such that `lambda(Phi(rho)) >= min(lambda(rho), delta)` for all `rho`.*
+
+*Proof.* Put `lambda = lambda(rho)`. For a letter `x` let `a_x` be the operator `(1 - P_Q) + (1 - P_M)` on the factor `x`. As `|P_M P_Q|^2 = 1 - lambda`, we have `a_x >= 1 - (1 - lambda)^(1/2) >= lambda/2`. Let `n_x` be `1 - P_M` on the factor `x` if `x in Y`, and `1 - P_Q` if `x in F`. These are eight commuting projections with `n_x <= a_x`; let `n` be their sum. If `w` and `w'` are fixed by `Q` (which permutes the factors), all letters are alike, so
+
+    <n w, w'>  =  4 <a_x w, w'>  =  (1/3) sum over all letters x of <a_x w, w'>.                                  (7.1)
+
+From now on `P_M` is the projection for `Phi(rho)`, and `E(w) = |w - P_M w|^2`. The operators `n_x` commute with `M`. Where all `n_x` are 0, `M` acts trivially. Where exactly one of them is 1, `M` acts on this one factor only, and without fixed vectors. So `R = n - (1 - P_M)` is 0 where `n <= 1`, and `0 <= R <= 8` where `n >= 2`; and `R <= n` everywhere. Hence
+
+    0  <=  R  <=  4 (sum of n_x n_y over all ordered pairs x != y).                                                 (7.2)
+
+*The bound `E(w) >= c <n w, w>` with `c = 1/3200`, for `w` fixed by `Q`.* Let `x` be a letter. There are three images of `Y u F` under elements `g_1, g_2, g_3` of `Q` that have only `x` in common (their complements have four letters each and can cover the other eleven), and we can choose the `g_i` so that `x` is the image of a letter of `Y` each time, or of a letter of `F` each time. Every `p in Q` is `[[a, b], c]` with `a, b, c in Q`. Then `[[g_1 m(a) g_1^-1, g_2 m(b) g_2^-1], g_3 m(c) g_3^-1]` acts as `m(p)` (or as `p`) on the factor `x`, and trivially on all others. It is a product of 10 conjugates of elements of `M` by elements of `Q`, and each of them moves `w` by at most `2 E(w)^(1/2)`. Averaging over `p` gives `|n_x w| <= 20 E(w)^(1/2)` for each of the eight letters `x` in `Y u F`, and `8 . 400 = 3200`.
+
+*The end of the proof.* Let `0 < t < 1`, let `v` be a unit vector fixed by `Q`, let `g` be its part on which all twelve `a_x` are at most `t` (the spectral projections of the `a_x` commute, and `Q` permutes them), and `b = v - g`. Both are fixed by `Q`, and by (7.1) `<n g, b> = 0`. If `x != y`, then `<n_x n_y g, g> <= <a_y n_x g, n_x g> <= t |n_x g|^2`, so (7.2) gives `<R g, g> <= 28 t <n g, g>`. By the bound above `<R b, b> = <n b, b> - E(b) <= (1 - c) <n b, b>`. As `R >= 0`,
+
+    <R v, v>  <=  (1 + 2/c) <R g, g> + (1 + c/2) <R b, b>  <=  28 t (1 + 2/c) <n g, g> + (1 - c/2) <n b, b>.
+
+Choose `t` such that `28 t (1 + 2/c) = 1/2`. Then `E(v) = <n v, v> - <R v, v> >= (1/2) <n g, g> + (c/2) <n b, b>`. By (7.1) `<n g, g> >= (1/3) . 12 . (lambda/2) |g|^2 = 2 lambda |g|^2`, and `<n b, b> >= (t/3) |b|^2`. So `E(v) >= lambda |g|^2 + (c t/6) |b|^2`, and the lemma holds with `delta = c t/6`. QED
+
+**The group is not amenable.** Let `rho_0` be the representation in which `Q` acts trivially and `M` by the irreducible representation of `Alt(12)` of dimension 11. Then `lambda(rho_0) = 1`. Put `rho_n = Phi^n(rho_0)`. By the lemma `lambda(rho_n) >= delta` for all `n`. So `|P_M P_Q| <= (1 - delta)^(1/2)`, and in all `rho_n` the operator `A = (P_Q + P_M)/2` has norm at most `(1 + (1 - delta)^(1/2))/2 < 1`.
+
+Let `w in Q * M`, and let `g` be its image in `G`. In `rho_n` it permutes the `12^n` factors as `g` permutes the words of length `n`, and acts on the single factors through its sections (computed in `Q * M`, by the same rules). If `g = 1`, then for large `n` the sections of `w` have length at most 1 (Section 2), so they are elements of `Q` or of `M` that are trivial in `G`; so they are trivial, and `rho_n(w) = 1`. If `g` is not 1, it moves a word of some length `k`, so it moves at least `12^(n-k)` words of length `n`. The trace of `rho_n(w)`, divided by the dimension, has absolute value at most `11^(-j/2)`, where `j` is the number of factors that are moved, because each cycle contributes at most a factor 11 to the trace. So it tends to 0.
+
+So the normalized traces of the `rho_n` tend to the trace of the regular representation of `G`. Therefore the norm of `A` in `l^2(G)` is at most the upper limit of its norms in the `rho_n` (it is the limit of the `2k`-th roots of the traces of `A^(2k)`), so it is less than 1. But `A` is the convolution with a symmetric probability measure whose support is the finite generating set `S`. By Kesten's theorem `G` is not amenable. QED
+
+*What it gives in addition.* The gap can be seen in explicit finite-dimensional representations of `Q * M` (not of `G`), whose normalized traces tend to the regular trace of `G`. The same proof works, with other constants, for every `N >= 3` and `|X| >= 3N`: then the lower bound for `<n g, g>` is `(N/2) lambda |g|^2`, and one chooses `t` such that at most a third of `<n g, g>` is lost. For `N = 2` nothing may be lost, and the proof stops.
