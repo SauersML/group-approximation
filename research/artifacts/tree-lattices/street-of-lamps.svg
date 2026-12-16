@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" font-family="Helvetica, Arial, sans-serif">
+<rect width="800" height="470" fill="#ffffff"/>
+<text x="400" y="34" text-anchor="middle" font-size="18" fill="#222">A street with nine lamps, and a walker with ten steps</text>
+<line x1="180" y1="78" x2="620" y2="78" stroke="#c9d1da" stroke-width="3"/>
+<circle cx="200" cy="78" r="15" fill="#ffffff" stroke="#8a94a0" stroke-width="2.5"/>
+<circle cx="250" cy="78" r="15" fill="#ffffff" stroke="#8a94a0" stroke-width="2.5"/>
+<circle cx="300" cy="78" r="15" fill="#ffffff" stroke="#8a94a0" stroke-width="2.5"/>
+<circle cx="350" cy="78" r="15" fill="#ffffff" stroke="#8a94a0" stroke-width="2.5"/>
+<circle cx="400" cy="78" r="15" fill="#ffffff" stroke="#8a94a0" stroke-width="2.5"/>
+<circle cx="450" cy="78" r="15" fill="#ffffff" stroke="#8a94a0" stroke-width="2.5"/>
+<circle cx="500" cy="78" r="15" fill="#ffffff" stroke="#8a94a0" stroke-width="2.5"/>
+<circle cx="550" cy="78" r="15" fill="#ffffff" stroke="#8a94a0" stroke-width="2.5"/>
+<circle cx="600" cy="78" r="15" fill="#ffffff" stroke="#8a94a0" stroke-width="2.5"/>
+<text x="150" y="83" text-anchor="end" font-size="14" fill="#555">centre 1</text>
+<line x1="180" y1="124" x2="620" y2="124" stroke="#c9d1da" stroke-width="3"/>
+<circle cx="200" cy="124" r="15" fill="#ffffff" stroke="#8a94a0" stroke-width="2.5"/>
+<circle cx="250" cy="124" r="15" fill="#ffffff" stroke="#8a94a0" stroke-width="2.5"/>
+<circle cx="300" cy="124" r="15" fill="#ffffff" stroke="#8a94a0" stroke-width="2.5"/>
+<circle cx="350" cy="124" r="15" fill="#ffffff" stroke="#8a94a0" stroke-width="2.5"/>
+<circle cx="400" cy="124" r="15" fill="#f2b134" stroke="#b9801a" stroke-width="2.5"/>
+<circle cx="450" cy="124" r="15" fill="#f2b134" stroke="#b9801a" stroke-width="2.5"/>
+<circle cx="500" cy="124" r="15" fill="#f2b134" stroke="#b9801a" stroke-width="2.5"/>
+<circle cx="550" cy="124" r="15" fill="#f2b134" stroke="#b9801a" stroke-width="2.5"/>
+<circle cx="600" cy="124" r="15" fill="#f2b134" stroke="#b9801a" stroke-width="2.5"/>
+<text x="150" y="129" text-anchor="end" font-size="14" fill="#555">centre 2</text>
+<line x1="180" y1="170" x2="620" y2="170" stroke="#c9d1da" stroke-width="3"/>
+<circle cx="200" cy="170" r="15" fill="#ffffff" stroke="#8a94a0" stroke-width="2.5"/>
+<circle cx="250" cy="170" r="15" fill="#f2b134" stroke="#b9801a" stroke-width="2.5"/>
+<circle cx="300" cy="170" r="15" fill="#f2b134" stroke="#b9801a" stroke-width="2.5"/>
+<circle cx="350" cy="170" r="15" fill="#f2b134" stroke="#b9801a" stroke-width="2.5"/>
+<circle cx="400" cy="170" r="15" fill="#ffffff" stroke="#8a94a0" stroke-width="2.5"/>
+<circle cx="450" cy="170" r="15" fill="#ffffff" stroke="#8a94a0" stroke-width="2.5"/>
+<circle cx="500" cy="170" r="15" fill="#ffffff" stroke="#8a94a0" stroke-width="2.5"/>
+<circle cx="550" cy="170" r="15" fill="#f2b134" stroke="#b9801a" stroke-width="2.5"/>
+<circle cx="600" cy="170" r="15" fill="#f2b134" stroke="#b9801a" stroke-width="2.5"/>
+<text x="150" y="175" text-anchor="end" font-size="14" fill="#555">centre 3</text>
+<line x1="180" y1="216" x2="620" y2="216" stroke="#c9d1da" stroke-width="3"/>
+<circle cx="200" cy="216" r="15" fill="#f2b134" stroke="#b9801a" stroke-width="2.5"/>
+<circle cx="250" cy="216" r="15" fill="#ffffff" stroke="#8a94a0" stroke-width="2.5"/>
+<circle cx="300" cy="216" r="15" fill="#f2b134" stroke="#b9801a" stroke-width="2.5"/>
+<circle cx="350" cy="216" r="15" fill="#f2b134" stroke="#b9801a" stroke-width="2.5"/>
+<circle cx="400" cy="216" r="15" fill="#ffffff" stroke="#8a94a0" stroke-width="2.5"/>
+<circle cx="450" cy="216" r="15" fill="#f2b134" stroke="#b9801a" stroke-width="2.5"/>
+<circle cx="500" cy="216" r="15" fill="#f2b134" stroke="#b9801a" stroke-width="2.5"/>
+<circle cx="550" cy="216" r="15" fill="#ffffff" stroke="#8a94a0" stroke-width="2.5"/>
+<circle cx="600" cy="216" r="15" fill="#ffffff" stroke="#8a94a0" stroke-width="2.5"/>
+<text x="150" y="221" text-anchor="end" font-size="14" fill="#555">centre 4</text>
+<line x1="180" y1="262" x2="620" y2="262" stroke="#c9d1da" stroke-width="3"/>
+<circle cx="200" cy="262" r="15" fill="#f2b134" stroke="#b9801a" stroke-width="2.5"/>
+<circle cx="250" cy="262" r="15" fill="#f2b134" stroke="#b9801a" stroke-width="2.5"/>
+<circle cx="300" cy="262" r="15" fill="#ffffff" stroke="#8a94a0" stroke-width="2.5"/>
+<circle cx="350" cy="262" r="15" fill="#f2b134" stroke="#b9801a" stroke-width="2.5"/>
+<circle cx="400" cy="262" r="15" fill="#f2b134" stroke="#b9801a" stroke-width="2.5"/>
+<circle cx="450" cy="262" r="15" fill="#ffffff" stroke="#8a94a0" stroke-width="2.5"/>
+<circle cx="500" cy="262" r="15" fill="#f2b134" stroke="#b9801a" stroke-width="2.5"/>
+<circle cx="550" cy="262" r="15" fill="#ffffff" stroke="#8a94a0" stroke-width="2.5"/>
+<circle cx="600" cy="262" r="15" fill="#f2b134" stroke="#b9801a" stroke-width="2.5"/>
+<text x="150" y="267" text-anchor="end" font-size="14" fill="#555">centre 5</text>
+<line x1="180" y1="308" x2="620" y2="308" stroke="#c9d1da" stroke-width="3"/>
+<circle cx="200" cy="308" r="15" fill="#f2b134" stroke="#b9801a" stroke-width="2.5"/>
+<circle cx="250" cy="308" r="15" fill="#f2b134" stroke="#b9801a" stroke-width="2.5"/>
+<circle cx="300" cy="308" r="15" fill="#f2b134" stroke="#b9801a" stroke-width="2.5"/>
+<circle cx="350" cy="308" r="15" fill="#ffffff" stroke="#8a94a0" stroke-width="2.5"/>
+<circle cx="400" cy="308" r="15" fill="#f2b134" stroke="#b9801a" stroke-width="2.5"/>
+<circle cx="450" cy="308" r="15" fill="#f2b134" stroke="#b9801a" stroke-width="2.5"/>
+<circle cx="500" cy="308" r="15" fill="#ffffff" stroke="#8a94a0" stroke-width="2.5"/>
+<circle cx="550" cy="308" r="15" fill="#f2b134" stroke="#b9801a" stroke-width="2.5"/>
+<circle cx="600" cy="308" r="15" fill="#ffffff" stroke="#8a94a0" stroke-width="2.5"/>
+<text x="150" y="313" text-anchor="end" font-size="14" fill="#555">centre 6</text>
+<text x="400" y="368" text-anchor="middle" font-size="15" fill="#222">A tile that contains everything within ten steps of its centre (a step or a switch)</text>
+<text x="400" y="393" text-anchor="middle" font-size="15" fill="#222">needs centres that are far apart: any two of these rows differ in at least five lamps.</text>
+<text x="400" y="418" text-anchor="middle" font-size="15" fill="#222">Of the 512 patterns of this street at most six can be centres. For longer streets the share</text>
+<text x="400" y="443" text-anchor="middle" font-size="15" fill="#222">shrinks so fast that the tile outgrows the ball. In a free group the ball itself is a tile.</text>
+</svg>
