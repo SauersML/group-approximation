@@ -21,4 +21,7 @@ Numerical work of White and Huse gives a gap of about `0.41` for the chain treat
 
 **What it gives us.** No page here depends on it yet.
 
-**Not said.** The lower bounds are far below the numerical value. Rings of odd length and open chains are not treated in this paper. By OpenAI's list, a companion paper of the same day has a gap for open chains of odd length with a certain field at the ends; we have not read it.
+**Not said.** The lower bounds are far below the numerical value. Rings of odd length and open chains are not treated in this paper.
+
+**Open chains with a field at the ends.** OpenAI, [*A boundary-field gap for the spin-one Heisenberg chain*](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/A-boundary-field-gap-for-the-spin-one-Heisenberg-chain-September-24-2026/paper.pdf), 24 September 2026, Theorem 1.1: take `2L + 1` spins in a row, with the same interaction between neighbours, no bond between the two ends, and the extra term `-(3/5) S^z` at each of the two ends.
+Then the difference of the two smallest eigenvalues, counted with multiplicity, is larger than `log(10)/392` for every `L >= 960`. According to the paper this confirms an assumption in work of Tasaki on the topological index of the chain. The proof was not read here, and OpenAI's list names no Lean proof of it.
