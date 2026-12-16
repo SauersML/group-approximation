@@ -41,7 +41,7 @@ The last sentence of the theorem is useful: *one* copying map with fewer than $\
 | Brin's group $2V$, moves in one room | about $\log N$ | same page |
 | Shuffles, and the lamp group (3.4) | at most a constant | [page](../../research/one-mirrored-cheap-copy-excludes-matrix-models.md) |
 
-*Why does $V$ pay?* A move of $V$ cuts its line into finitely many pieces, and each letter adds only a fixed number of cuts. Let $a$ have a fixed point towards which it pulls all nearby points. Then $N$ copies of $a$ have $N$ such points, and no piece holds two. So $N$ copies need about $N$ pieces. In $2V$ the number of pieces can *multiply* when one letter is added, so this count allows $\log N$.
+*Why does $V$ pay?* A move of $V$ cuts its line into finitely many pieces, and each letter adds only a fixed number of cuts. Let $a$ have a fixed point towards which it pulls all nearby points. Then $N$ copies of $a$ have $N$ such points, and no piece holds two. So $N$ copies need about $N$ pieces. If the copies stand in $N$ separate rooms, there is an exact count, and it works for every move other than 1: when each letter cuts the line into at most $R$ pieces, $N$ copies cost at least $(2N - 1)/(R - 1)$ letters ([short proof](../ribbon-and-square.md), Theorem 5). In $2V$ the number of pieces can *multiply* when one letter is added, so this count allows $\log N$.
 
 A related question asks for the price of one single element in separate places, without a copying map. There the exponents $\log m/\log d$, for whole numbers $1 \le m \le d$ with $d \ge 2$, all occur, so they come as close as one likes to every number between 0 and 1 ([page](../../research/copying-prices-log-m-over-log-d-occur.md)) **[written here]**.
 

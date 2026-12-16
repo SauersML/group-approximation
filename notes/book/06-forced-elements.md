@@ -108,7 +108,7 @@ So in finite dimension $x$ determines $y$, with an error bound that does not dep
 
 **6.3.** Let $\mathcal C$ be the class of all residually finite groups. Let $G$ be in $\mathcal C$, and suppose that $H$ and $G$ have the same image in every finite quotient of $G$. Show that $H$ forces all of $G$.
 
-**6.4.** In the group of Section 6.1, show that $H = \lbrace a^k\rbrace $ forces every element $t^{-j}at^{j}$ in the class of Exercise 6.3. Find permutations $a, u, u'$ of a finite set with $u^2 = u'^2 = a$ and $u \ne u'$ at every point, where $a$ has no short cycles. Show that you can choose them so that $u$ and $u'$ each differ from a conjugate of $a$ at no more than two points. So each gives a $t$ with $tat^{-1}$ nearly $a^2$ and $t^{-1}at$ nearly $u$, or nearly $u'$.
+**6.4.** In the group of Section 6.1, show that $H = \lbrace a^k\rbrace$ forces every element $t^{-j}at^{j}$ in the class of Exercise 6.3. Find permutations $a, u, u'$ of a finite set with $u^2 = u'^2 = a$ and $u \ne u'$ at every point, where $a$ has no short cycles. Show that you can choose them so that $u$ and $u'$ each differ from a conjugate of $a$ at no more than two points. So each gives a $t$ with $tat^{-1}$ nearly $a^2$ and $t^{-1}at$ nearly $u$, or nearly $u'$.
 
 **6.5.** Prove the claim in Section 6.4: whoever knows a homomorphism on $H$ knows it on $G$.
 
