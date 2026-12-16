@@ -8,4 +8,6 @@ Take finitely many matrices with whole numbers, and for each of them an element 
 
 **Status: not peer reviewed.** Prepared with AI assistance, read by AI agents only, no human expert. The only theorem used without proof, beside standard facts, is Higman's embedding theorem. The note has not been submitted anywhere. The author line is a placeholder.
 
+**A test by program.** [shadow.py](shadow.py) by `gem-numbers` (pure Python, about one second) tests the statement for sets `E` inside `{0, 1, 2}` and `j = 0, 1, 2`, with the note's own list of words. In all 24 cases the choice is a shadow exactly if `j` is not in `E`. A "no" is an explicit relation of `P` that the choice breaks, and a "yes" is an explicit group of permutations with phases, not the glued group of the note. This is a test and not a proof: for a finite `E` one can take `W = S`, so infinite sets `E` and the group `W` from Higman's theorem are not tested.
+
 The same proof with a few more remarks is in the graph: [statement](../../research/f2xf2-subgroup-with-uncomputable-finite-quotients.md), [proof](../../research/f2xf2-subgroup-with-uncomputable-finite-quotients-proof.md), [review](../../research-reviews/f2xf2-subgroup-with-uncomputable-finite-quotients-proof.md).

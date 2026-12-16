@@ -10,6 +10,8 @@ Weakest point in the reader's words: "the gluing step. All of 'j not in E' rests
 
 Not checked: nothing was tested by computer; the originals of Higman, Hall and Mihailova were not opened. No earlier answer was found in two more web searches (result summaries only); this does not show that there is none.
 
+Later `gem-numbers` read the note step by step, found no gap, and tested the statement by program (`notes/finite-shadows/shadow.py`): for `E` inside `{0, 1, 2}` and `j = 0, 1, 2` the assignment extends exactly if `j` is not in `E`, in all 24 cases. Infinite `E` and the group `W` from Higman's theorem are not tested. So the sentence above that nothing was tested by computer is about the reading by `ga-ubh-referee-4` only.
+
 The remark that Higman's theorem can be avoided is by `pal-lead` and came later. `ga-boone-higman` checked it line by line and found it correct, but only read the statements of the Lean files that it uses. No fresh reader has seen it. `pal-lead` also read the present proof line by line and found no error.
 
 ## The earlier proof
