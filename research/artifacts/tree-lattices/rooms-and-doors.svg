@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" font-family="Helvetica, Arial, sans-serif">
+<rect width="860" height="470" fill="#ffffff"/>
+<text x="430" y="34" text-anchor="middle" font-size="19" fill="#222" font-weight="normal">Three rooms, each with two doors</text>
+<rect x="40" y="90" width="254" height="46" fill="#d6e6f2" stroke="#1b6ca8" stroke-width="1.5"/>
+<text x="167.0" y="76" text-anchor="middle" font-size="15" fill="#1b6ca8" font-weight="bold">room 1</text>
+<rect x="100" y="90" width="30" height="46" fill="#c9d1da" />
+<rect x="190" y="90" width="30" height="46" fill="#c9d1da" />
+<rect x="300" y="90" width="254" height="46" fill="#d5efeb" stroke="#2a9d8f" stroke-width="1.5"/>
+<text x="427.0" y="76" text-anchor="middle" font-size="15" fill="#2a9d8f" font-weight="bold">room 2</text>
+<rect x="360" y="90" width="30" height="46" fill="#d1495b" />
+<rect x="450" y="90" width="30" height="46" fill="#c9d1da" />
+<rect x="560" y="90" width="254" height="46" fill="#e8ddee" stroke="#8e5ea2" stroke-width="1.5"/>
+<text x="687.0" y="76" text-anchor="middle" font-size="15" fill="#8e5ea2" font-weight="bold">room 3</text>
+<rect x="620" y="90" width="30" height="46" fill="#c9d1da" />
+<rect x="710" y="90" width="30" height="46" fill="#c9d1da" />
+<text x="375" y="156" text-anchor="middle" font-size="14" fill="#d1495b" font-weight="bold">door of z</text>
+<rect x="40" y="270" width="774" height="46" fill="#f7dfe2" stroke="#d1495b" stroke-width="1.5"/>
+<rect x="205" y="270" width="22" height="46" fill="#1b6ca8" />
+<text x="216" y="340" text-anchor="middle" font-size="14" fill="#1b6ca8" font-weight="bold">near y₁</text>
+<rect x="470" y="270" width="22" height="46" fill="#2a9d8f" />
+<text x="481" y="340" text-anchor="middle" font-size="14" fill="#2a9d8f" font-weight="bold">near y₂</text>
+<rect x="700" y="270" width="22" height="46" fill="#8e5ea2" />
+<text x="711" y="340" text-anchor="middle" font-size="14" fill="#8e5ea2" font-weight="bold">near y₃</text>
+<path d="M44,140 L205,265 L227,265 L290,140 Z" fill="#1b6ca8" fill-opacity="0.10"/>
+<path d="M304,140 L470,265 L492,265 L550,140 Z" fill="#2a9d8f" fill-opacity="0.10"/>
+<path d="M564,140 L700,265 L722,265 L810,140 Z" fill="#8e5ea2" fill-opacity="0.10"/>
+<text x="120" y="298" text-anchor="middle" font-size="13" fill="#d1495b" font-weight="normal">the door, stretched</text>
+<text x="836" y="215" text-anchor="middle" font-size="20" fill="#222" font-weight="bold">z</text>
+<line x1="836" y1="110" x2="836" y2="195" stroke="#222" stroke-width="1.5"/>
+<line x1="836" y1="222" x2="836" y2="282" stroke="#222" stroke-width="1.5"/>
+<path d="M831,280 L841,280 L836,291 Z" fill="#222"/>
+<text x="430" y="378" text-anchor="middle" font-size="14.5" fill="#222" font-weight="normal">The added element z presses each room into a tiny spot. Only its door is stretched over the rest.</text>
+<text x="430" y="402" text-anchor="middle" font-size="14.5" fill="#222" font-weight="normal">A group element x may use z if, seen from x, the door of z weighs less than the rest of every room.</text>
+<text x="430" y="426" text-anchor="middle" font-size="14.5" fill="#222" font-weight="normal">There is always such a door: take the lightest room, and in it the lighter door.</text>
+</svg>

@@ -18,7 +18,7 @@ A finite subset `T` of a group is a *tile* if translates of `T` cover the group 
 >
 > **`A` infinite: proved, with one possible exception.** The cost is at least `κ m^2`, unless `A` has bounded exponent (there is `n` with `x^n = 1` for all `x ∈ A`), has only finite abelian subgroups, and is not locally finite. We know no such group. If one exists, there is also an infinite, finitely generated, simple, amenable group of bounded exponent (`wreath-products-with-free-groups-have-cheap-tiles`).
 >
-> **`A` finite: proved for these groups, open in general.** All linear groups over all fields (`tile-cost-gap-for-linear-groups`); products and direct sums of nonabelian free groups and of acylindrically hyperbolic groups without nontrivial finite normal subgroups (`tile-cost-counts-the-factors`); `F_2 ≀ L` for every group `L` (`wreath-products-with-free-groups-have-cheap-tiles`). A proof for all groups would show that every group with finite `A` is monotileable. First tests: Thompson's groups `T` and `V`.
+> **`A` finite: proved for these groups, open in general.** All linear groups over all fields (`tile-cost-gap-for-linear-groups`); products and direct sums of nonabelian free groups and of acylindrically hyperbolic groups without nontrivial finite normal subgroups (`tile-cost-counts-the-factors`); `F_2 ≀ L` for every group `L` (`wreath-products-with-free-groups-have-cheap-tiles`); all groups of homeomorphisms of the Cantor set that contain Thompson's group `V` (`groups-containing-v-have-linear-tile-cost`). A proof for all groups would show that every group with finite `A` is monotileable. First test: Thompson's group `T`.
 
 **A surprise.** The simplest infinite group is among the most expensive ones. In a free group of rank at least 2, one extra element is always enough. In the integers each new element can double the size of the tile (proved up to five elements, and for any number given a conjecture on tiles of the integers).
 
@@ -38,6 +38,7 @@ A positive answer would show that every group is monotileable, an open question 
 | products of `n` such groups, for instance `F_2 × F_2` with `n = 2` | exactly `m + n` for `m ≥ 4n^2 + n + 1` | `tile-cost-counts-the-factors` |
 | direct sum of infinitely many free groups of rank 2 | at most `2m − 1`, at least `m + m^{2/3}/4` for large `m` | `tile-cost-counts-the-factors` |
 | wreath products `F_2 ≀ L`, for every group `L` whatsoever | at most `2m`; exactly `m + |L|` for large `m` if `L` is finite | `wreath-products-with-free-groups-have-cheap-tiles` |
+| Thompson's group `V`, and every group of homeomorphisms of the Cantor set that contains it | at most `3m − 2`; exactly 3 for `m = 2` | `groups-containing-v-have-linear-tile-cost`, `op-small-tiles-in-groups-containing-v` |
 | infinite amenable groups with elements of unbounded order or an infinite abelian subgroup (we know no others) | at least `κ m^2` | `wreath-products-with-free-groups-have-cheap-tiles` |
 | all linear groups, over any field | at most `m + C` if the largest amenable normal subgroup is finite, for instance `m + 3` for `SL_3(Z)`; at least `κ m^2` if it is infinite; nothing in between | `tile-cost-gap-for-linear-groups` |
 | right-angled Artin groups | `m + n` for large `m` if the centre is trivial, where `n` is the number of irreducible factors; at least `κ m^2` otherwise | `tile-cost-counts-the-factors` |
