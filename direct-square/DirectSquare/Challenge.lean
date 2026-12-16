@@ -41,7 +41,8 @@ Every notion is Mathlib's; this file makes no definition.
   some nontrivial `H`: take `H = G`. Problem 2 of D. Kołodziejczyk
   (arXiv:1411.1032) asks for a finitely presented group that is not weakly
   Hopfian, that is, `G = K ⋊ H` with `H` isomorphic to `G` and `K` not trivial:
-  take the two factors of `G × G`. Problem 3 there, which also asks for a finite
+  take the two factors of `G × G`. That question was answered before, by another
+  group; see `README.md`. Problem 3 there, which also asks for a finite
   aspherical presentation, is not answered, and a group isomorphic to its square
   cannot answer it.
 * This file makes no claim to be first. `README.md` names the nearest earlier

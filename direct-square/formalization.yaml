@@ -26,7 +26,8 @@ project:
     the Steinberg groups, and St_5 of a finitely presented ring is finitely presented; both facts are
     proved here. With known theorems of Cornulier and of Krstic and McCool the written argument is
     about a dozen lines long. The formal proof uses Mathlib and Lean's three standard axioms only.
-    The text of this submission, this abstract included, was written by Claude (Anthropic).
+    AI agents, directed by Sauers, found the argument and wrote the Lean proof and all text, this
+    abstract included. No human expert has reviewed this work.
   # People only. Never list an AI model, agent or tool in these two fields.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
@@ -41,10 +42,9 @@ sources:
     type: original-proof
     relationship: other
     contributors:
-      - name: Claude (Anthropic)
+      - name: AI agents
         role: >-
-          AI system that found the argument, wrote the Lean proof, the metadata and all text, under
-          the author's direction
+          found the argument and wrote the Lean proof, the metadata and all text, directed by Sauers
     note: >-
       The written proof is in the public repository SauersML/group-approximation, file
       research/fp-group-isomorphic-to-its-direct-square-proof.md (commit 729f7a5c6, 16 December 2026,
@@ -134,7 +134,10 @@ sources:
     relationship: background
     note: >-
       "Does there exist a finitely presented group which is not weakly Hopfian?" This weaker
-      question follows from the theorem as well. Problem 3 of the paper,
+      question follows from the theorem as well. It was answered earlier, by another group: a proof in
+      Lean by bufoproover, sent in by deetilya, merged on Left to Solve on 9 December 2026
+      (https://github.com/lefttosolve2/open-math-agents/pull/235154, for MathOverflow 283336). An AI
+      agent read its statement and the end of the proof and did not run it. Problem 3 of the paper,
       which also asks for a finite aspherical presentation, is not answered, and a group isomorphic to
       its square cannot answer it.
 
@@ -195,13 +198,13 @@ status:
 automation:
   methods:
     - method: agent
-      models: [Claude (Anthropic)]
-      framework: Claude Code
+      models: []
       tool_setup: >-
-        Claude Code agents working in a shared repository; Lean was compiled on GitHub Actions
+        AI agents, directed by the author; Lean is compiled on GitHub Actions; the first build of this
+        package is pending
   notes: >-
-    The author directed the work. Claude found the argument and wrote the Lean development, the
-    metadata and all text.
+    Sauers directed the work. AI agents found the argument and wrote the Lean development, the
+    metadata and all text. The AI systems used are not named here.
 
 fidelity:
   divergences: >-
@@ -226,6 +229,10 @@ alignment:
         The theorem gives the full answer yes to the printed question.
 
 acknowledgements: >-
-  Built on Lean 4 and Mathlib. The passage from a ring isomorphic to its square to a group isomorphic
+  The question is from the list of Gilbert Baumslag, Alexei G. Myasnikov and Vladimir Shpilrain. Wei Ji and
+  Jiang Yang answered it first. Francesco Fournier-Facio and Danuta Kołodziejczyk posed the two weaker
+  questions; R. Hirshon, J. M. Tyrer Jones, D. Meier, G. Baumslag and C. F. Miller did the earlier work on
+  such groups. Finite presentation of Steinberg groups is due to S. Krstić and J. McCool. The passage from a ring isomorphic to its square to a group isomorphic
   to its square is in the work of Ionut Chifan, Daniel Drimbe and Adrian Ioana; the triangular groups
-  behind the ring go back to Herbert Abels and Yves de Cornulier.
+  behind the ring go back to Herbert Abels and Yves de Cornulier. Built on Lean 4 and Mathlib, with the work
+  of all their contributors. We claim no approval by anybody cited here.

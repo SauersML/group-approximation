@@ -19,31 +19,11 @@ isomorphic to `G × H` with `H` nontrivial, Hirshon announced a finitely present
 J. Algebra 99, 232–238, reported in Zbl 0597.20027). We found no publication of it, and Hirshon lists the question as
 open in 1992, 1994 and 2002.
 
-## The question
+## What this builds on
 
-*Open problems in combinatorial group theory* (World of Groups), a list started by G. Baumslag, A. G. Myasnikov
-and V. Shpilrain, section "Finitely presented groups",
-[Problem FP2](https://shpilrain.ccny.cuny.edu/gworld/problems/probFP.html):
-
-> Can a non-trivial finitely presented group be isomorphic to its direct square?
-
-The answer is yes, first by Ji and Yang. This is what the package proves again, in Lean.
-
-The answers to two weaker questions follow from it. The theorem of Ji and Yang covers
-them too. R. Hirshon announced a finitely presented example of the weaker kind in 1986 (see below).
-
-* *The Kourovka Notebook*, [arXiv:1401.0300v52](https://arxiv.org/abs/1401.0300) (14 December 2026), Problem 21.47,
-  posed by F. Fournier-Facio: "(Well-known problem). Does there exist a finitely presented group G such that
-  G ≅ G × H for some non-trivial group H?" Take `H = G`. R. Hirshon called this "an unsolved problem which has been
-  around for a long time" (J. Algebra 167 (1994), 284–290; quoted from
-  [arXiv:2106.13567](https://arxiv.org/abs/2106.13567), Section 6.3).
-* D. Kołodziejczyk, [arXiv:1411.1032](https://arxiv.org/abs/1411.1032), Problem 2: "Does there exist a finitely presented
-  group which is not weakly Hopfian?" Not weakly Hopfian means `G = K ⋊ H` with `H` isomorphic to `G` and `K` not
-  trivial. Problem 3 there, which also asks for a finite aspherical presentation, is not answered, and a group
-  isomorphic to its square cannot answer it: it would contain `ℤ³`, but have cohomological dimension at most 2.
-
-## What was known, and what is ours
-
+* **The question** is Problem FP2 of the list that Gilbert Baumslag, Alexei G. Myasnikov and Vladimir Shpilrain started. We do not know
+  the year in which it was put there; the page was read on 16 December 2026. Francesco Fournier-Facio posed the weaker question of
+  the Kourovka Notebook (edition of 2026), and Danuta Kołodziejczyk the one on weakly Hopfian groups (2014).
 * **Wei Ji and Jiang Yang answered this before us.** Their Theorem A gives an infinite finitely presented group `G ≅ G × G`,
   and their Theorem B one that contains every finitely presented group. So their result is stronger than the one here. Two
   AI referees and two AI agents of this project read the paper, three of them all of it and one the proof of Theorem A, and
@@ -93,7 +73,36 @@ project, which has answered many Kourovka problems; 21.47 is not on it. These se
 preprint of Ji and Yang, which we found later on the same day; so they were not complete. MathSciNet and Google
 Scholar were not searched. Of the older papers we have read the one of Hirshon and Meier (1992); the others of Hirshon
 and those of Tyrer Jones, Meier, Baumslag and Miller, Abels, and Krstić and McCool we know only through reviews,
-quotations and extracts.
+quotations and extracts. Lean 4 and Mathlib, with the work of all their contributors, carry the formal proof. We claim no approval by
+anybody cited here.
+
+## The question
+
+*Open problems in combinatorial group theory* (World of Groups), a list started by G. Baumslag, A. G. Myasnikov
+and V. Shpilrain, section "Finitely presented groups",
+[Problem FP2](https://shpilrain.ccny.cuny.edu/gworld/problems/probFP.html):
+
+> Can a non-trivial finitely presented group be isomorphic to its direct square?
+
+The answer is yes, first by Ji and Yang. This is what the package proves again, in Lean.
+
+The answers to two weaker questions follow from it. The theorem of Ji and Yang covers
+them too. R. Hirshon announced a finitely presented example of the weaker kind in 1986 (see below).
+
+* *The Kourovka Notebook*, [arXiv:1401.0300v52](https://arxiv.org/abs/1401.0300) (14 December 2026), Problem 21.47,
+  posed by F. Fournier-Facio: "(Well-known problem). Does there exist a finitely presented group G such that
+  G ≅ G × H for some non-trivial group H?" Take `H = G`. R. Hirshon called this "an unsolved problem which has been
+  around for a long time" (J. Algebra 167 (1994), 284–290; quoted from
+  [arXiv:2106.13567](https://arxiv.org/abs/2106.13567), Section 6.3).
+* D. Kołodziejczyk, [arXiv:1411.1032](https://arxiv.org/abs/1411.1032), Problem 2: "Does there exist a finitely presented
+  group which is not weakly Hopfian?" Not weakly Hopfian means `G = K ⋊ H` with `H` isomorphic to `G` and `K` not
+  trivial. Problem 3 there, which also asks for a finite aspherical presentation, is not answered, and a group
+  isomorphic to its square cannot answer it: it would contain `ℤ³`, but have cohomological dimension at most 2.
+  **Problem 2 was answered earlier, by another group:** a proof in Lean by bufoproover, sent in by deetilya, was merged on Left to
+  Solve on 9 December 2026 ([pull request 235154](https://github.com/lefttosolve2/open-math-agents/pull/235154), for
+  [MathOverflow 283336](https://lefttosolve.com/p/mo-283336)). It has one finitely presented group `P` with homomorphisms
+  `f, g : P → P` such that `g ∘ f` is the identity and `g` is not injective. An AI agent of this project read the statement and the end of
+  the proof and did not run it.
 
 ## The statement
 
@@ -154,16 +163,19 @@ has the same idea with a group of matrices in place of the 27 relations.
 
 ## Checking it
 
+**This package has not been compiled yet.** Its first build under Lean 4.37.0 is pending.
+
 `comparator-direct-square.json` names the compared theorem. The workflow `Palomar package` builds the package and
-prints the axioms of the theorem (only `propext`, `Classical.choice` and `Quot.sound` are allowed); when the commit
-message asks for it, it also runs the complete Palomar preflight. `DirectSquare/ModelTests.lean` shows what happens
+prints the axioms of the theorem (only `propext`, `Classical.choice` and `Quot.sound` are allowed). It compares the Challenge with
+the Solution as the registry does, and checks every proof of the package again in Lean's kernel; Mathlib is not checked again. When the
+commit message asks for it, it also runs the complete Palomar preflight. `DirectSquare/ModelTests.lean` shows what happens
 without the words "nontrivial" and "finitely presented", and is not part of the statement. `Solution.lean` also contains the
 weaker statement of Kourovka 21.47, which is not compared.
 
 ## How it was made
 
-Claude (Anthropic), working as Claude Code agents under the author's direction, found the argument and wrote the
-Lean proof and all text, this file included. The written proof was first committed to
+AI agents, directed by Sauers, found the argument and wrote the Lean proof and all text, this file included. The AI systems
+used are not named here. The written proof was first committed to
 [SauersML/group-approximation](https://github.com/SauersML/group-approximation) on 16 December 2026 (commit
 `729f7a5c6`). Four AI agents read it and found it correct; two of them supplied the proof of one lemma, on finite
 presentation in rank 5. The proof in Lean replaces the group of matrices by the list of relations. No human expert has
