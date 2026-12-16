@@ -2,7 +2,7 @@
 
 Root claim: `op-squarepeg-every-jordan-curve` (open). Proved here: `op-squarepeg-mod2-count-lemma`, `op-squarepeg-local-index-of-wild-set`, `op-squarepeg-paired-wild-arcs`,
 `op-squarepeg-cone-cut-points`, `op-squarepeg-symmetric-curves`, `op-squarepeg-locally-monotone`, `op-squarepeg-spiral-loses-odd-count`, `op-squarepeg-odd-loss-is-repaid`, `op-squarepeg-tight-coils`,
-`op-squarepeg-limiting-angle`, `op-squarepeg-coils-of-a-shape`, `op-squarepeg-infinite-coils`, `op-squarepeg-winding-arms`. A page with a picture: `spiral-page.md`. *Cyclic* square: the corners appear along the curve in their order round the square.
+`op-squarepeg-limiting-angle`, `op-squarepeg-coils-of-a-shape`, `op-squarepeg-infinite-coils`, `op-squarepeg-winding-arms`, `op-squarepeg-odd-spiral-has-no-square`, `op-squarepeg-small-fingers`. A page with a picture: `spiral-page.md`. *Cyclic* square: the corners appear along the curve in their order round the square.
 
 ## Where continuity costs something
 
@@ -29,7 +29,7 @@ For curves of finite length this is the area swept between the corners (Greene a
   can try to show that the index is a sum of one contribution of each arm.
 - *One wild point in general.* A curve without a square and with a single wild point must have index `1` there and swept areas that do not converge. If the curve has locally finite length away from that point, then by `op-squarepeg-limiting-angle` and Asano and Ike
   some arm has infinite length and its angle to the radius has no limit. By `op-squarepeg-winding-arms` that arm is not a controlled coil either. This settles the coils near a shape with a fourfold symmetry, which looked like the hardest case: a small rectangle with three corners on neighbouring turns keeps moving forward whatever the shape of the
-  turns, and its action, constant up to the area of one turn, does not allow the turns to come close together and stay close or separate again. The next test case is an arm that turns back round the point again and again, or whose slope is unbounded.
+  turns, and its action, constant up to the area of one turn, does not allow the turns to come close together and stay close or separate again. The next test case is an arm that turns back round the point again and again, or whose slope is unbounded. Small fingers away from the point are settled by `op-squarepeg-small-fingers`; fingers that go round the point are not.
 
 ## What the unrefereed papers of December 2026 say about one wild point
 
@@ -39,6 +39,14 @@ Read on 2026-12-15; proofs not checked.
 - O. Paloviita, https://doi.org/10.5281/zenodo.24790568, version 2, and companion papers. Squares near the centre of monotone spirals with infinite swept area, and of asymptotically round ones; logarithmic spirals of pitch at least `1/4` have no square (computer-assisted). The companion report
   https://doi.org/10.5281/zenodo.24785073 lists routes that failed, among them a bound for the size of a square by its action.
 So spirals with infinite swept area and monotone radius are no candidates for a counterexample, if these papers are right; for arms that become tangential to the circles this is proved here (`op-squarepeg-tight-coils`).
+
+- O. Paloviita, *A non-regular arc with no inscribed square*, https://doi.org/10.5281/zenodo.24785004, read 2026-12-16: an arc, `C^1` off one point, with infinitely many tightly wound beads, not Liouville regular, without squares near the point (computer-assisted). Remark 22: closed curves that leave the point along the axis of the beads have a square. Question 3 of Section 6: does every Jordan curve
+  through such a point have one?
+
+## A loose test that looked like squares
+
+First version of the check for `op-squarepeg-odd-spiral-has-no-square`: the case of one corner near the centre was tested with interval bounds, one condition at a time, and 56 of 77064 cases stayed undecided. In the cases looked at the two edges next to that corner are nearly perpendicular, so their conditions determine the square badly and the bounds are useless; the candidate points lie far
+outside the edges. A short argument with angles replaced this part of the check.
 
 ## Numerical check of the coil theorem
 
