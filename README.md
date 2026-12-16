@@ -47,13 +47,12 @@ registry's preflight has not been run. No further work on the package is planned
   non-soficity of p-adic Deligne extensions: on a theorem of Gohla and Thom*,
   [arXiv:2410.02913](https://arxiv.org/abs/2410.02913), Section 4, with a claim and a corollary that
   they owe to C. Bodart: central extensions of the lamplighter group by a group of order two, in
-  which the commutator of two lamps depends only on their distance. As they say, this family was used
-  before by F. Fournier-Facio and A. Genevois, *No quasi-isometric rigidity for proper actions on CAT(0)
-  cube complexes*, Proc. Amer. Math. Soc. 151 (2023), which we did not open. They show that one of them,
- 
-  which is solvable and so amenable, is not residually finite and not stable. So it is not LERF and
-  does not answer the question. The group here puts together infinitely many patterns of distances,
-  each of them periodic.
+  which the commutator of two lamps depends only on their distance. As they say, this family was
+  used before by F. Fournier-Facio and A. Genevois, *No quasi-isometric rigidity for proper actions
+  on CAT(0) cube complexes*, Proc. Amer. Math. Soc. 151 (2023), which we did not open. They show
+  that one of them, which is solvable and so amenable, is not residually finite and not stable. So
+  it is not LERF and does not answer the question. The group here puts together infinitely many
+  patterns of distances, each of them periodic.
 * *Not P-stable.* The pattern is that of Glebsky and Rivera (Theorem 2) and of Arzhantseva and
   Paunescu (Theorem 7.2), who show that a sofic P-stable group is residually finite: almost actions
   see an element that true actions cannot see. Becker, Lubotzky and Thom extend this to almost
