@@ -1,4 +1,4 @@
-import GroupApproximation.Sigma1.Basic
+import GroupApproximation.Sigma1.Artin
 import GroupApproximation.Sigma1.Kernel
 import Mathlib.Tactic.DeriveFintype
 
@@ -18,82 +18,11 @@ and is not connected (`not_connected_living`). But the kernel of `χ` is finitel
 (`example_ker_fg`), so `[χ]` and `[-χ]` lie in `Σ¹`.
 
 * `exists_mem_sigma1_not_connected`: the example, for every odd `q ≥ 3`.
+* `sigma1_ne_conjecturedSigma1`: each of these groups is a counterexample to the conjecture.
 * `not_sigma1Conjecture`: the conjecture is false.
 -/
 
 namespace Sigma1Artin
-
-/-! ### Artin relations -/
-
-theorem map_alternating {M N : Type*} [Monoid M] [Monoid N] (f : M →* N) :
-    ∀ (n : ℕ) (x y : M), f (alternating n x y) = alternating n (f x) (f y)
-  | 0, _, _ => map_one f
-  | n + 1, x, y => by
-    change f (x * alternating n y x) = f x * alternating n (f y) (f x)
-    rw [map_mul, map_alternating f n y x]
-
-theorem alternating_two_mul {M : Type*} [Monoid M] (x y : M) :
-    ∀ n : ℕ, alternating (2 * n) x y = (x * y) ^ n
-  | 0 => (pow_zero _).symm
-  | n + 1 => by
-    have h : 2 * (n + 1) = 2 * n + 1 + 1 := by omega
-    rw [h]
-    change x * (y * alternating (2 * n) x y) = (x * y) ^ (n + 1)
-    rw [alternating_two_mul x y n, pow_succ', mul_assoc]
-
-namespace LabelledGraph
-
-variable {V : Type*} (Γ : LabelledGraph V)
-
-theorem living_adj {χ : Γ.ArtinGroup →* Multiplicative ℝ} {u v : V} :
-    (Γ.living χ).Adj u v ↔ Γ.graph.Adj u v ∧ Γ.vertexValue χ u ≠ 0 ∧ Γ.vertexValue χ v ≠ 0 ∧
-      ¬ Γ.IsDeadEdge χ u v :=
-  Iff.rfl
-
-/-- The relation of an edge holds in the Artin group. -/
-theorem artin_relation {u v : V} (h : Γ.graph.Adj u v) :
-    alternating (Γ.label s(u, v)) (PresentedGroup.of u : Γ.ArtinGroup) (PresentedGroup.of v) =
-      alternating (Γ.label s(u, v)) (PresentedGroup.of v) (PresentedGroup.of u) := by
-  have hmem : alternating (Γ.label s(u, v)) (FreeGroup.of u) (FreeGroup.of v) *
-      (alternating (Γ.label s(u, v)) (FreeGroup.of v) (FreeGroup.of u))⁻¹ ∈ Γ.relators :=
-    ⟨u, v, h, rfl⟩
-  have h1 := PresentedGroup.one_of_mem hmem
-  rw [map_mul, map_inv, map_alternating, map_alternating, mul_inv_eq_one] at h1
-  exact h1
-
-/-- The relation of an edge with the label `2 * n`. -/
-theorem artin_relation_even {u v : V} (h : Γ.graph.Adj u v) {n : ℕ}
-    (hn : Γ.label s(u, v) = 2 * n) :
-    (PresentedGroup.of u * PresentedGroup.of v : Γ.ArtinGroup) ^ n =
-      (PresentedGroup.of v * PresentedGroup.of u : Γ.ArtinGroup) ^ n := by
-  have h1 := Γ.artin_relation h
-  rwa [hn, alternating_two_mul, alternating_two_mul] at h1
-
-/-- An Artin group of a finite graph is finitely generated. -/
-theorem fg_artinGroup [Finite V] : Group.FG Γ.ArtinGroup := by
-  rw [Group.fg_iff]
-  exact ⟨_, PresentedGroup.closure_range_of Γ.relators, Set.finite_range _⟩
-
-/-- A subgroup that contains all vertices is the whole Artin group. -/
-theorem eq_top_of_vertices (K : Subgroup Γ.ArtinGroup)
-    (h : ∀ v : V, (PresentedGroup.of v : Γ.ArtinGroup) ∈ K) : K = ⊤ := by
-  rw [eq_top_iff, ← PresentedGroup.closure_range_of Γ.relators, Subgroup.closure_le]
-  rintro _ ⟨v, rfl⟩
-  exact h v
-
-/-- If all labels are even, then there is a character with any given values on the vertices. -/
-theorem exists_character (heven : ∀ u v, Γ.graph.Adj u v → Even (Γ.label s(u, v))) (f : V → ℝ) :
-    ∃ χ : Γ.ArtinGroup →* Multiplicative ℝ,
-      ∀ v, χ (PresentedGroup.of v) = Multiplicative.ofAdd (f v) := by
-  have hrel : ∀ r ∈ Γ.relators, FreeGroup.lift (fun v => Multiplicative.ofAdd (f v)) r = 1 := by
-    rintro r ⟨u, v, h, rfl⟩
-    obtain ⟨n, hn⟩ := heven u v h
-    rw [← two_mul] at hn
-    rw [map_mul, map_inv, map_alternating, map_alternating, hn, alternating_two_mul,
-      alternating_two_mul, mul_inv_eq_one, mul_comm]
-  exact ⟨PresentedGroup.toGroup hrel, fun _ => PresentedGroup.toGroup.of hrel⟩
-
-end LabelledGraph
 
 /-! ### The example -/
 
@@ -118,14 +47,14 @@ def exampleLabel (q : ℕ) : Vertex → Vertex → ℕ
 theorem exampleLabel_comm (q : ℕ) (x y : Vertex) : exampleLabel q x y = exampleLabel q y x := by
   cases x <;> cases y <;> rfl
 
-theorem two_le_exampleLabel {q : ℕ} (hq : 1 ≤ q) (x y : Vertex) : 2 ≤ exampleLabel q x y := by
+theorem two_le_exampleLabel {q : ℕ} (hq : 3 ≤ q) (x y : Vertex) : 2 ≤ exampleLabel q x y := by
   have h : 2 ≤ 2 * q := by omega
   have h2 : 2 ≤ 2 := le_rfl
   have h4 : 2 ≤ 4 := by decide
   cases x <;> cases y <;> first | exact h | exact h2 | exact h4
 
 /-- The complete graph on the four vertices with the labels of the example. -/
-def exampleGraph (q : ℕ) (hq : 1 ≤ q) : LabelledGraph Vertex where
+def exampleGraph (q : ℕ) (hq : 3 ≤ q) : LabelledGraph Vertex where
   graph := ⊤
   label := Sym2.lift ⟨exampleLabel q, exampleLabel_comm q⟩
   two_le_label := by
@@ -167,7 +96,7 @@ theorem dead_of_weight_ne {q : ℕ} (hq : 3 ≤ q) {x y : Vertex} (h : weight x 
 
 /-- The living subgraph of the example is not connected. The character `ψ` may be any character
 whose values on the vertices are a positive multiple of the weights. -/
-theorem not_connected_living {q : ℕ} (hq : 3 ≤ q) (hq' : 1 ≤ q)
+theorem not_connected_living {q : ℕ} (hq' : 3 ≤ q)
     (ψ : (exampleGraph q hq').ArtinGroup →* Multiplicative ℝ) {t : ℝ} (ht : 0 < t)
     (hψ : ∀ x, weight x = t * (exampleGraph q hq').vertexValue ψ x) :
     ¬ ((exampleGraph q hq').living ψ).Connected := by
@@ -179,7 +108,7 @@ theorem not_connected_living {q : ℕ} (hq : 3 ≤ q) (hq' : 1 ≤ q)
   have hadj : ∀ x y, ((exampleGraph q hq').living ψ).Adj x y → weight x = weight y := by
     intro x y hxy
     by_contra hw
-    obtain ⟨h1, h2⟩ := dead_of_weight_ne hq hw
+    obtain ⟨h1, h2⟩ := dead_of_weight_ne hq' hw
     apply ((exampleGraph q hq').living_adj.mp hxy).2.2.2
     refine ⟨?_, even_exampleLabel q x y, h2⟩
     rw [hψ x, hψ y, ← mul_add] at h1
@@ -197,7 +126,7 @@ theorem not_connected_living {q : ℕ} (hq : 3 ≤ q) (hq' : 1 ≤ q)
   linarith
 
 /-- **The kernel in Kochloukova's example is finitely generated**, for every odd `q`. -/
-theorem example_ker_fg {q : ℕ} (hq : Odd q) (hq' : 1 ≤ q)
+theorem example_ker_fg {q : ℕ} (hq : Odd q) (hq' : 3 ≤ q)
     (χ : (exampleGraph q hq').ArtinGroup →* Multiplicative ℝ)
     (hχ : ∀ x, χ (PresentedGroup.of x) = Multiplicative.ofAdd (weight x)) : χ.ker.FG := by
   have rel : ∀ (x y : Vertex) (n : ℕ), x ≠ y → exampleLabel q x y = 2 * n →
@@ -229,7 +158,7 @@ theorem example_ker_fg {q : ℕ} (hq : Odd q) (hq' : 1 ≤ q)
 /-- **The example.** For every odd `q ≥ 3` the Artin group of the example has a nonzero character
 `χ` with the values `1, 1, -1, -1` on `v, s, u, w`. Both `[χ]` and `[-χ]` lie in `Σ¹`, the living
 subgraph dominates (no vertex is dead), but the living subgraph is not connected. -/
-theorem exists_mem_sigma1_not_connected {q : ℕ} (hq : Odd q) (hq3 : 3 ≤ q) (hq' : 1 ≤ q) :
+theorem exists_mem_sigma1_not_connected {q : ℕ} (hq : Odd q) (hq' : 3 ≤ q) :
     ∃ (χ : (exampleGraph q hq').ArtinGroup →* Multiplicative ℝ) (hχ : χ ≠ 1),
       (∀ x, (exampleGraph q hq').vertexValue χ x = weight x) ∧
       characterClass χ hχ ∈ Sigma1 (exampleGraph q hq').ArtinGroup ∧
@@ -250,20 +179,24 @@ theorem exists_mem_sigma1_not_connected {q : ℕ} (hq : Odd q) (hq3 : 3 ≤ q) (
   refine ⟨χ, hχ, hval', h1, h2, fun x hx => ?_, ?_⟩
   · rw [hval'] at hx
     exact absurd hx (weight_ne_zero x)
-  · refine not_connected_living hq3 hq' χ one_pos fun x => ?_
+  · refine not_connected_living hq' χ one_pos fun x => ?_
     rw [one_mul, hval']
 
-/-- **The `Σ¹`-conjecture for Artin groups is false.** -/
-theorem not_sigma1Conjecture : ¬ Sigma1Conjecture := by
+/-- **Each of these groups is a counterexample**: for every odd `q ≥ 3`, the set `Σ¹` of the Artin
+group is different from the set in the conjecture. -/
+theorem sigma1_ne_conjecturedSigma1 (q : ℕ) (hq' : 3 ≤ q) (hq : Odd q) :
+    Sigma1 (exampleGraph q hq').ArtinGroup ≠ (exampleGraph q hq').conjecturedSigma1 := by
   intro hconj
-  have hq : 1 ≤ 3 := by decide
-  obtain ⟨χ, hχ, hval, hmem, -, -, -⟩ :=
-    exists_mem_sigma1_not_connected (q := 3) ⟨1, rfl⟩ le_rfl hq
-  rw [hconj Vertex (exampleGraph 3 hq)] at hmem
+  obtain ⟨χ, hχ, hval, hmem, -, -, -⟩ := exists_mem_sigma1_not_connected hq hq'
+  rw [hconj] at hmem
   obtain ⟨ψ, hψ, heq, hcon, -⟩ := hmem
   obtain ⟨t, ht, hmul⟩ := exists_pos_mul_of_characterClass_eq heq
-  refine not_connected_living le_rfl hq ψ ht (fun x => ?_) hcon
+  refine not_connected_living hq' ψ ht (fun x => ?_) hcon
   rw [← hval x]
   exact hmul _
+
+/-- **The `Σ¹`-conjecture for Artin groups is false.** -/
+theorem not_sigma1Conjecture : ¬ Sigma1Conjecture := fun hconj =>
+  sigma1_ne_conjecturedSigma1 3 le_rfl ⟨1, rfl⟩ (hconj Vertex (exampleGraph 3 le_rfl))
 
 end Sigma1Artin

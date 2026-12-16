@@ -153,6 +153,12 @@ with `χ(w) ≠ 0`. -/
 def LivingDominates (χ : Γ.ArtinGroup →* Multiplicative ℝ) : Prop :=
   ∀ v, Γ.vertexValue χ v = 0 → ∃ w, Γ.graph.Adj v w ∧ Γ.vertexValue χ w ≠ 0
 
+/-- The right side of the conjecture: all classes `[χ]` for which the living subgraph of `χ` is
+connected and dominating. -/
+def conjecturedSigma1 : Set (CharacterSphere Γ.ArtinGroup) :=
+  {c | ∃ (χ : Γ.ArtinGroup →* Multiplicative ℝ) (h : χ ≠ 1),
+    c = characterClass χ h ∧ (Γ.living χ).Connected ∧ Γ.LivingDominates χ}
+
 end LabelledGraph
 
 /-! ### The conjecture -/
@@ -161,9 +167,6 @@ end LabelledGraph
 finite graph `Γ` with labels, `Σ¹(A_Γ)` is the set of all classes `[χ]` for which the living
 subgraph of `χ` is connected and dominating. -/
 def Sigma1Conjecture : Prop :=
-  ∀ (V : Type) [Finite V] (Γ : LabelledGraph V),
-    Sigma1 Γ.ArtinGroup =
-      {c | ∃ (χ : Γ.ArtinGroup →* Multiplicative ℝ) (h : χ ≠ 1),
-        c = characterClass χ h ∧ (Γ.living χ).Connected ∧ Γ.LivingDominates χ}
+  ∀ (V : Type) [Finite V] (Γ : LabelledGraph V), Sigma1 Γ.ArtinGroup = Γ.conjecturedSigma1
 
 end Sigma1Artin
