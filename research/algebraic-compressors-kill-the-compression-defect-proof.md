@@ -7,7 +7,7 @@ target: algebraic-compressors-kill-the-compression-defect
 requires: []
 ---
 
-**Step 1. One algebraic compressor.** Let `W` be the `F`-linear span of `ρ(L)` in `A`. Let `s` be a compressor with `a = ρ(s)` algebraic over `F`, and let `c(x) = a x a^{-1}` for `x` in `A`. This is an `F`-linear map, and
+**Step 1. One algebraic compressor.** (A standard fact, applied to conjugation; for sources see the claim page.) Let `W` be the `F`-linear span of `ρ(L)` in `A`. Let `s` be a compressor with `a = ρ(s)` algebraic over `F`, and let `c(x) = a x a^{-1}` for `x` in `A`. This is an `F`-linear map, and
 `c(W) ⊆ W` because `s L s^{-1} <= L`. We show `c^{-1}(W) ⊆ W`.
 
 The element `a` is invertible and algebraic, so its minimal polynomial has a nonzero constant term (otherwise one could cancel `a` and get a smaller degree). Hence `a^{-1}` is a polynomial in `a`, and it is algebraic too.

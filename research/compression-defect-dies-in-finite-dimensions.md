@@ -36,6 +36,13 @@ definitions (`compressionSet`, `compressionGroup`,
 `compressionCentralizerDefectSet`, `compressionCentralizerDefect`) that match
 the display above verbatim, including the generator shape.
 
+**Known before.** For algebraic groups the step behind this is standard. If `Y` is a finitely presented subscheme of a
+group scheme `G` and `g Y g^{-1}` lies in `Y`, then `g` normalizes `Y`: B. Conrad,
+[*Reductive group schemes*](https://math.stanford.edu/~conrad/papers/luminysga3.pdf), start of Section 2.1, with
+reference to EGA IV_4, 17.9.6. Apply it to the Zariski closure of `pi(L)` in `GL_n`. For a compressor `s` the matrix
+`pi(s)` normalizes this closure, hence also its centralizer, and that is the centralizer of `pi(L)`.
+So `pi(g z g^{-1})` commutes with `pi(L)` for all `g` in `G_comp(L)` and `z` in `C_H(L)`, which is the claim.
+
 ## Where the hypothesis is spent
 
 Exactly once, and it is worth knowing where.  Conjugation by `pi(s)` carries
