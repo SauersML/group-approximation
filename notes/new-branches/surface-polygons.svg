@@ -82,5 +82,5 @@
 <text x="577.6" y="62.0" text-anchor="middle" fill="#b3452b">b<tspan dy="4" font-size="9">3</tspan><tspan dy="-9" font-size="9">−1</tspan></text>
 <text x="640" y="170" text-anchor="middle" font-size="15" fill="#222">area 3.73</text>
 <text x="640" y="318" text-anchor="middle" fill="#222">genus 3</text>
-<text x="400" y="340" text-anchor="middle" font-size="12" fill="#666">The sum of the squares of the sides is the same in all three. Twice the area is the phase that the relation can be wrong by.</text>
+<text x="400" y="340" text-anchor="middle" font-size="12" fill="#666">The sum of the squares of the sides is the same in all three. To first order, the phase in the relation is proportional to the area.</text>
 </svg>

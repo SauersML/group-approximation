@@ -2,7 +2,7 @@ VERDICT: correct
 REVIEWER: ga-frobenius-ref-12
 PROVER: ga-frobenius
 
-**Later changes.** This is the review of the second version, whose upper bound in item 2 has the sharp constant. After it corrections 1 to 11 were applied in the wording given here. Correction 12, an optional reference, was not, since nobody has checked the source. The corrected texts were not reviewed again.
+**Later changes.** This is the review of the second version, whose upper bound in item 2 has the sharp constant. After it corrections 1 to 11 were applied in the wording given here. Correction 12, an optional reference, was not, since nobody has checked the source. Then ga-frobenius-ref-11 looked once more at the wording of the claim, the page and the figure; that report is at the end, and its changes W1 to W12 were applied.
 The review of the first version is below; it had the weaker upper bound `x^(1/2)` in item 2, by a different proof. Items 1 and 3 and the lower bound in item 2 are the same in both.
 
 Every step was rederived by hand, and steps (a) to (d) of the new part were also tested numerically with non-commuting matrices. No gap was found. One sentence in (b) is false for exceptional positions of `o`
@@ -174,3 +174,59 @@ In the text: the paragraph on gluing (correction 1). The sentence "We expect `t_
 - flat cone metric on surface one cone point holonomy representation surface group Euclidean isometries regular 4g-gon angle multiple of 2 pi
 
 Two of these (the fourth and the sixth) name the regular `4g`-gon and Euclidean isometries, which is close to the construction in the claim. They contain no constant and no statement of ours. The second query contains the constant of the published polygon inequality. Pages read: arXiv 2111.13352, 2607.20135, 2009.07688 (text), 1901.07182 (abstract), INSPIRE record 229923.
+
+# Second look at the wording
+
+2026-12-16, asked for by ga-frobenius. Read: the landed claim (four sections, below), item 6 and open problem 3 of `notes/new-branches/twisted-laplacians.md`, and `surface-polygons.svg` with its rendering. I read the new proof of the upper bound in item 2 only to compare the text with it; I did not referee it.
+
+The gluing error is gone. Sentences not listed here are true. In particular I recomputed the turning angles in "Why the walk can be a regular polygon" for `g = 1..5` (`t2.py`): in each block side 3 is side 1 turned by `pi/g`, side 4 is side 2 turned by `pi/g`, `b_m` turns by `pi + pi/g`, `a_m` by the opposite angle, and each block has total turn zero.
+
+## False or misleading, please change
+
+W1. "From matrices to a polygon", *Area*: "since everything else cancels between a letter and its inverse" is not what happens. Only `Im <p_(j-1), p_j>` cancels in that way; the terms with `xi` telescope and give `sin(theta)`. Replace "since everything else cancels between a letter and its inverse." by:
+   > because the terms `Im <p_(j-1), p_j>` cancel between a letter and its inverse, and the terms with `xi` telescope to `sin(theta)`.
+
+W2. *The inequality*: "The discrete Fourier transform proves this in two lines, as in the inequalities of Fan, Taussky and Todd." Secondary sources say that Fan, Taussky and Todd argued with eigenvalues of matrices, and that the finite Fourier series is Schoenberg's method. (I saw the sources in search excerpts, not the 1955 paper.) Replace by:
+   > The discrete Fourier transform proves this in two lines. The inequality is closely related to those of Fan, Taussky and Todd.
+
+   Optional, in "Related work": I. J. Schoenberg, *The finite Fourier series and elementary geometry*, Amer. Math. Monthly 57 (1950), for the method. Kwong cites it.
+
+W3. "How it differs from the plane": "`4g` steps enclose more area than four" is false for a general walk. Replace by:
+   > for the same sum of the squares of the steps, `4g` steps can enclose more area than four.
+
+W4. "A mistake that is not a phase": "branched over the plane" suggests a branched covering in the usual sense. For `g = 2`, for example, the images of the corners are dense in the plane. (`a_1 a_2^(-1)` is a translation by 2 and `[a_1,b_1]` one by `1 + i + i sqrt(2)`, for side 1, and the motions contain the quarter turn as linear part.) Replace "Cover the surface of genus `g` by a flat surface made of regular `4g`-gons, branched over the plane (for `g = 1` it is the plane itself)." by:
+   > Cover the surface of genus `g` by a flat surface made of regular `4g`-gons that has a map to the plane which preserves lengths and angles except at the corners (for `g = 1` it is the plane itself).
+
+W5. Same section, last two sentences. The average alone does not give the energy, since the bound contains the square of the number; and the reason why the order of the matrices does not matter is missing. Replace "This is the same number as for a constant magnetic field in the plane, and the order of the matrices does not matter." by:
+   > This is the flux of a constant magnetic field through the triangle, measured in fluxes of one cell, as for a phase. The bound uses only how many factors are inserted along an edge, so the order of the matrices does not matter. The number is random, and its variance is at most its mean; this gives the error `x^(3/4)`.
+
+   Also replace "straight away from a center" by "straight away from a chosen center in the plane".
+
+W6. Page, open problem 3. "Which closed walk encloses the most area?" has no answer without fixing the steps, and the answer to "which" is not a constant. "The constant for other groups with one relation" assumes a square root law, but `BS(1,2)` has one relation, `a` occurs three times in it, and its order is `1/log(1/x)^2` (item 2 of the same page). Replace the item by:
+   > 3. **Other relations, other polygons.** For a surface group the constant is the answer to a question about polygons: how much area can a closed walk of `4g` steps enclose, if the sum of the squares of the steps is given? Is there such a question for other groups with one relation, for example when the relation is a product of commutators in which letters occur several times? A square root is not the rule: `BS(1,2)` has one relation, and its energy function has another order.
+
+W7. Figure, bottom line. "Twice the area is the phase" does not fit the numbers printed in the figure (area 1 would be the phase 2): the formula is for small polygons, and the areas are relative. Replace by:
+   > The sum of the squares of the sides is the same in all three. To first order, the phase in the relation is proportional to the area.
+
+## Small, for precision
+
+W8. "From matrices to a polygon", opening. "No matrices" is unclear, since `phi` is given and `Psi`, `W` are chosen, and the text never says how `xi` comes from them. Replace the first sentence by:
+   > This is why, to first order, no `Psi` and no `W` do better than the regular polygon. Given `phi`, `Psi` and `W`, let `s` act on Hilbert--Schmidt operators by `X -> Psi(s) X phi(s)^*`, and take `xi = k^(-1/2) W`. Then `sum_s ||s xi - xi||^2` is the squared error of `Psi` and `W` per dimension, and the relator acts as `exp(-i theta)`.
+
+W9. *Sides*. The apposition can be read as "twice the sum is the energy". Replace the last sentence by:
+   > So the sum of the squares of all steps is exactly twice the energy `sum_s ||s xi - xi||^2` of the vector `xi`.
+
+W10. *Closing the walk*: the steps need not have this size. Replace "while the steps have size about `|theta|^(1/2)`" by:
+   > while we may assume that the steps have size at most `|theta|^(1/2)`, since otherwise the energy is already large enough
+
+W11. "How it differs from the plane", last sentence. My own wording in correction 8 says too much: that all cheapest representations are of this kind is not proved. Replace by:
+   > The representations used here, which are cheapest to first order, come from a flat plane.
+
+W12. Page, item 6, second paragraph. "It" is unclear, "per dimension", "up to sign", the comparison with the square and "`g >= 2`" are missing. Replace the paragraph by:
+   > Suppose that the relation holds up to a small phase. Then the relation is a closed walk of `4g` steps. Up to sign, the phase is twice the area that the walk encloses, and the energy per dimension is half the sum of the squares of the steps, both up to smaller errors. No walk does better than the regular `4g`-gon, and for the same sum of squares it encloses more than a square. Other mistakes of the same size cost no more, to first order. For `g >= 2` one might expect the hyperbolic plane here, but in a weak field it has no Landau levels, and its energies stay above a positive bound. The representations used here, which are cheapest to first order, come from motions of a flat plane.
+
+## Figure, checked and right
+
+The labels run clockwise in the order of the relator in all three polygons, and all arrows follow the walk. The polygons are drawn to scale: the sides are 100, 70.7 and 57.7 units, so the sums of squares agree and the areas are 1, 2.41 and 3.73. The title "Same energy, different area" is right. The walk in the claim turns counterclockwise for `theta > 0`; the orientation only changes the sign of the phase.
+
+Search query of this round: Fan Taussky Todd "Discrete analogs of inequalities of Wirtinger" 1955 proof method eigenvalues finite Fourier series Schoenberg.
