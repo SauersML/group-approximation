@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">One relation is always worth less than the whole next level</title>
+<desc id="d">Logarithmic chart over eight levels. The blue line, all relations of the next level together, stays above the orange line, one relation of this level. Black dots, the distance to the target that is left, start high and fall below the orange line as soon as a relation is rejected.</desc>
+<rect width="900" height="500" fill="#ffffff"/>
+<text x="40" y="38" font-size="18" fill="#222222" text-anchor="start" font-weight="bold">One relation is always worth less than the whole next level</text>
+<line x1="120" x2="640" y1="400.0" y2="400.0" stroke="#e6e6e6"/>
+<text x="110" y="405" font-size="12" fill="#777777" text-anchor="end" font-weight="normal">0.000001</text>
+<line x1="120" x2="640" y1="350.8" y2="350.8" stroke="#e6e6e6"/>
+<text x="110" y="356" font-size="12" fill="#777777" text-anchor="end" font-weight="normal">0.00001</text>
+<line x1="120" x2="640" y1="301.5" y2="301.5" stroke="#e6e6e6"/>
+<text x="110" y="307" font-size="12" fill="#777777" text-anchor="end" font-weight="normal">0.0001</text>
+<line x1="120" x2="640" y1="252.3" y2="252.3" stroke="#e6e6e6"/>
+<text x="110" y="257" font-size="12" fill="#777777" text-anchor="end" font-weight="normal">0.001</text>
+<line x1="120" x2="640" y1="203.1" y2="203.1" stroke="#e6e6e6"/>
+<text x="110" y="208" font-size="12" fill="#777777" text-anchor="end" font-weight="normal">0.01</text>
+<line x1="120" x2="640" y1="153.8" y2="153.8" stroke="#e6e6e6"/>
+<text x="110" y="159" font-size="12" fill="#777777" text-anchor="end" font-weight="normal">0.1</text>
+<line x1="120" x2="640" y1="104.6" y2="104.6" stroke="#e6e6e6"/>
+<text x="110" y="110" font-size="12" fill="#777777" text-anchor="end" font-weight="normal">1</text>
+<path d="M150.0 119.2 L215.7 122.2 L281.4 125.2 L347.1 128.2 L412.9 131.1 L478.6 134.1 L544.3 137.1 L610.0 140.1" fill="none" stroke="#2468a8" stroke-width="2.5"/>
+<path d="M150.0 131.1 L215.7 157.5 L281.4 184.0 L347.1 210.5 L412.9 236.9 L478.6 263.4 L544.3 289.9 L610.0 316.3" fill="none" stroke="#c8681e" stroke-width="2.5"/>
+<circle cx="150.0" cy="99.5" r="5.5" fill="#222222" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="215.7" cy="110.3" r="5.5" fill="#222222" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="281.4" cy="128.4" r="5.5" fill="#222222" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="347.1" cy="226.6" r="5.5" fill="#222222" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="412.9" cy="247.1" r="5.5" fill="#222222" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="478.6" cy="305.4" r="5.5" fill="#222222" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="544.3" cy="305.4" r="5.5" fill="#222222" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="610.0" cy="325.0" r="5.5" fill="#222222" stroke="#ffffff" stroke-width="1.5"/>
+<text x="150" y="424" font-size="13" fill="#777777" text-anchor="middle" font-weight="normal">1</text>
+<text x="216" y="424" font-size="13" fill="#777777" text-anchor="middle" font-weight="normal">2</text>
+<text x="281" y="424" font-size="13" fill="#777777" text-anchor="middle" font-weight="normal">3</text>
+<text x="347" y="424" font-size="13" fill="#777777" text-anchor="middle" font-weight="normal">4</text>
+<text x="413" y="424" font-size="13" fill="#777777" text-anchor="middle" font-weight="normal">5</text>
+<text x="479" y="424" font-size="13" fill="#777777" text-anchor="middle" font-weight="normal">6</text>
+<text x="544" y="424" font-size="13" fill="#777777" text-anchor="middle" font-weight="normal">7</text>
+<text x="610" y="424" font-size="13" fill="#777777" text-anchor="middle" font-weight="normal">8</text>
+<text x="380" y="446" font-size="13" fill="#777777" text-anchor="middle" font-weight="normal">level (length of the relation)</text>
+<text x="648" y="145" font-size="14" fill="#2468a8" text-anchor="start" font-weight="bold">all relations of the next level</text>
+<text x="648" y="314" font-size="14" fill="#c8681e" text-anchor="start" font-weight="bold">one relation of this level</text>
+<text x="648" y="339" font-size="14" fill="#222222" text-anchor="start" font-weight="bold">what is left to the target</text>
+<text x="40" y="482" font-size="13" fill="#777777" text-anchor="start" font-weight="normal">A toy with invented numbers. Accept each relation unless it goes past the target: then what is left tends to 0.</text>
+</svg>
