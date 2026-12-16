@@ -6,13 +6,13 @@ This page compares **version 13** of the paper (commit `6fc2bc270`) with the Lea
 
 | In version 14 | In Lean, as in version 13 |
 |---|---|
-| Lemma 4 (i), that `Λ_i` forgets the other rooms, is stated on its own, and the small errors are added up in a slightly different order | It is a step inside the proof |
+| Lemma 4 (i), that `Λ_i` forgets the other rooms, is stated on its own, and the small errors are added up in a slightly different order | It is a step inside the proof (`fade`). Version 13 carries the errors along; Lean proves the case without errors and then takes a limit |
 | Section 4: the switch is in any room other than `i`. The two halves of the doubled space are almost perpendicular by Lemma 4 (i). `n > 12K` and the bound `λ/3` | The switch is in one more room, and the projection `P` makes the halves perpendicular. `n ≥ 6K` and 7/10 |
 | Lemma 6 (ii) comes from one inner product, for `0 < η < 1` | Two lengths are compared, for `η ≤ 1/4` |
 | A symmetric list contains `m*` with each member `m` | It is enough that these `m*` form a rotation of the list |
 | Property (d) of the score: the bound is 6 times the square root of the distance of `Z` and `Z'`, and Detail D has no derivative | The bound is 2 times the distance, by many short steps |
 | Proposition 7: five checks tell 32 products of switches apart. The bound is `4/7 - 30 √ε` | A hundred checks tell a hundred single switches apart. The bound is `5/8 - 2/N - 16 N ε` |
-| Lemma 8: a game between finitely many lists (Detail E), then compactness | A sum of squares over all quiet lists is made as small as possible |
+| Lemma 8: a game between finitely many lists (Detail E), then compactness | Compactness first: finitely many quiet lists are enough to beat every quiet list. Then a quiet list is chosen for which the sum of the squares of its losses against these is as small as possible |
 | Section 8: only the average view is filled up. `η = 10⁻¹⁰`, and `n = 8 · 10²²` rooms | The list is filled up in every room. `η = 10⁻⁶`, and `n = 1.5 · 10¹¹` rooms |
 
 In the rest of this page "the paper" is version 13.
