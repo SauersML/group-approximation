@@ -6,6 +6,7 @@ project:
     A finitely generated cancellative semigroup of subexponential growth whose group of left
     quotients has exponential growth (Kourovka Notebook, Problem 10.12)
   description: >-
+    Answered first by Nilradical v2.0.0 (project of Aluna Rizzoli) on 12 December 2026, with a Lean proof: https://nilradical.ai/results/kourovka-10-12/. This is a second, later proof; no package will be submitted.
     R. I. Grigorchuk asked in the Kourovka Notebook (Problem 10.12, 1986), and again in 2011 and in
     November 2026, whether there is a finitely generated semigroup S with cancellation and of
     non-exponential growth whose group of left quotients G = S^(-1)S has exponential growth. The
@@ -19,7 +20,7 @@ project:
     every element of G is a left quotient, that T generates G as a group, and that the growth of
     G is exponential. No rate of growth is claimed. Rosenblatt's question whether a supramenable
     group can have exponential growth is not answered. The formal proof uses Mathlib and Lean's
-    three standard axioms only. The text of this submission, this abstract included, was written
+    three standard axioms only. The text of this package, this abstract included, was written
     by Claude (Anthropic).
   # People only. Never list an AI model, agent or tool in these two fields.
   authors: [Sauers]
@@ -44,14 +45,25 @@ sources:
       research/op-subexp-monoid-with-exponential-quotient-group-proof.md (commit 9276f58aa, 16
       December 2026, 08:02 UTC). It treats a small variant of the example, in which the numbers q_k
       are residues modulo p_k. The Lean proof for Lean 4.32.0 is in the same repository, folder
-      GroupApproximation/Kourovka1012 (commit a15db3dfa, 16 December 2026, 10:42 UTC). On 15 and 16 December 2026 we searched arXiv, the web, Zenodo,
+      GroupApproximation/Kourovka1012 (commit a15db3dfa, 16 December 2026, 10:42 UTC). It is not the
+      first answer; see the entry on Nilradical v2.0.0. On 15 and 16 December 2026 we searched arXiv, the web, Zenodo,
       zbMATH Open, version 52 of the Kourovka Notebook and recent collections of answers to its
       problems (arXiv:2607.17477, arXiv:2608.29219, and the file of Kinyon and Urban of September
-      2026). No earlier answer was found. MathSciNet was not searched. Grigorchuk's paper in the
+      2026), and missed that answer. MathSciNet was not searched. Grigorchuk's paper in the
       proceedings of the Kyoto symposium on semigroup theory (1990), pages 103-108, could not be
       obtained and was not read; its zbMATH review reports no answer, and its author asks the
-      question again in 2011 and 2026. A search can miss work, and this is not a certification of
-      priority.
+      question again in 2011 and 2026.
+
+  - title: Exponential growth after adjoining inverses
+    authors: [Nilradical v2.0.0]
+    year: 2026
+    type: web page with a Lean proof
+    id: https://nilradical.ai/results/kourovka-10-12/
+    location: "Result record and mathematical note, 12 December 2026"
+    relationship: background
+    note: >-
+      The first answer to the problem, by an AI agent that is a project of Aluna Rizzoli. It proves all that the
+      Notebook asks, with explicit bounds. The proof in this package came later and does not use it.
 
   - title: Unsolved Problems in Group Theory. The Kourovka Notebook
     authors: [E. I. Khukhro, V. D. Mazurov]
@@ -93,11 +105,18 @@ sources:
       problem asks whether the group of quotients can have growth strictly larger than the growth of
       S; an answer yes to (b) is also an answer yes to (a). Not used in the proof.
 
-related_formalizations: []
+related_formalizations:
+  - id: https://github.com/alunik/kourovka-lean
+    relationship: independent
+    note: >-
+      Nilradical v2.0.0, theorem K1012.kourovka_10_12, revision 340752ade95cb80178f70ec1ad95d8204a9adef1,
+      12 December 2026. The first Lean proof of an answer to this problem. This package is later and does
+      not use it.
 
 status:
   scope: >-
-    Compiled under Lean 4.32.0; this package has not been compiled yet.
+    Compiled under Lean 4.32.0; on 16 December 2026, when this was written, the first build of this
+    package had not finished.
     Kourovka1012/Challenge.lean states the existence of the semigroup and its group of left
     quotients with the definitions of growth. Kourovka1012/Statement.lean repeats these
     definitions for the proof files, and Kourovka1012/Solution.lean proves the theorem from the
@@ -150,7 +169,7 @@ alignment:
     - source: Kourovka Notebook, arXiv:1401.0300v52, Problem 10.12, first sentence
       lean: Kourovka1012.kourovka_10_12
       module: Kourovka1012.Challenge
-      status: "compiled under Lean 4.32.0; this package has not been compiled yet"
+      status: "compiled under Lean 4.32.0; first build of this package not finished on 16 December 2026"
       note: >-
         The theorem gives the full answer yes to the first sentence of the problem.
 
