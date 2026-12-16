@@ -1,0 +1,156 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    A multispinal group that is not amenable
+  description: >-
+    Multispinal groups, introduced by B. Steinberg and N. Szakács, are contracting self-similar groups
+    that are made by a short recipe from two finite groups. A. Miller and B. Steinberg
+    (arXiv:2409.02359, page 9) write that they are not known to be amenable when non-spinal. The
+    theorem says that some of them are not amenable. The compared statement gives two finite groups A
+    and B and data as in Section 3.2 of that paper, with at least two different automorphisms among
+    them, such that the multispinal group, as a group of permutations of the finite words over A, is
+    finitely generated, contracting, and has no left-invariant finitely additive probability measure.
+    Idea of the proof: a contracting group that is not amenable is known from the sister package
+    contracting-group in the same repository, but its elements permute the letters neither freely nor
+    transitively. Take a larger alphabet, the finite group of all permutations of the old letters,
+    every one of them twice, which acts on itself by multiplication. A map from the new words onto the
+    old words turns generators of a subgroup of the multispinal group into the generators of the old
+    group. So the old group is a quotient of a subgroup of the new one, and the new one is not
+    amenable. The theorem does not say which multispinal groups are amenable. The formal proof uses
+    Mathlib and Lean's three standard axioms only. The text of this submission, this abstract
+    included, was written by Claude (Anthropic).
+  # People only. Never list an AI model, agent or tool in these two fields.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.GR]
+  msc2020: ["20E08", "43A07", "20F65"]
+
+sources:
+  - title: Multispinal groups need not be amenable
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: Claude (Anthropic)
+        role: >-
+          AI system that found the argument, wrote the Lean proof, the metadata and all text, under
+          the author's direction
+    note: >-
+      The public repository SauersML/group-approximation has a different proof on paper, for a group
+      with 60 letters, in the file research/multispinal-groups-need-not-be-amenable-proof.md. The Lean
+      proof uses a larger alphabet and a shorter argument. On 16 December 2026 we made three web
+      searches for multispinal groups together with amenability and read the excerpts, not the full
+      papers. No earlier answer was found. MathSciNet and zbMATH were not searched. A search can miss
+      work, and this is not a certification of priority.
+
+  - title: Homology and K-theory for self-similar actions of groups and groupoids
+    authors: [Alistair Miller, Benjamin Steinberg]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2409.02359
+    location: "arXiv version 4, page 9 (the remark) and Section 3.2, page 33 (the definition)"
+    relationship: background
+    note: >-
+      "Multispinal groups [SS23, §7] (see Section 3.2) are easy-to-construct examples of contracting
+      self-similar groups which are not known to be amenable when non-spinal." This is a remark, not a
+      numbered question. The definition of the statement is the one of Section 3.2.
+
+  - title: On the simplicity of Nekrashevych algebras of contracting self-similar groups
+    authors: [Benjamin Steinberg, Nóra Szakács]
+    year: 2021
+    type: paper
+    id: https://arxiv.org/abs/2008.04220
+    location: "arXiv version 3, Section 7.1, Proposition 7.1"
+    relationship: background
+    note: >-
+      Introduces multispinal groups, for alphabets on which A acts freely, and proves that they are
+      contracting. The formal proof contains its own proof of this.
+
+  - title: Free subgroups in groups acting on rooted trees
+    authors: [Volodymyr Nekrashevych]
+    year: 2008
+    type: paper
+    id: https://arxiv.org/abs/0802.2554
+    location: "arXiv version 1, Definitions 4.1 and 4.2, page 8"
+    relationship: background
+    note: >-
+      Source of the definition of contracting with a finite set. Not used in the proof.
+
+  - title: Unsolved Problems in Group Theory. The Kourovka Notebook
+    authors: [E. I. Khukhro, V. D. Mazurov]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/1401.0300
+    location: "arXiv version 52 (14 December 2026), page 109, Problem 16.73"
+    relationship: background
+    note: >-
+      Source of the definition of contracting with the word length. Problem 16.73 b), by V. V.
+      Nekrashevych, asks for contracting groups that are not amenable. It is the subject of the sister
+      package contracting-group.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proof written, not yet compiled. MultispinalGroup/Challenge.lean states that a multispinal group
+    exists that is not spinal and not amenable. MultispinalGroup/Defs.lean repeats its definitions for
+    the proof files, and MultispinalGroup/Solution.lean proves the theorem. The files Tree, Sections,
+    Average, Places, Calm, Folner, Regular and Base are copies from the sister package
+    contracting-group. The statement does not name the group. Not in this package: the proof on paper
+    for a group with 60 letters, and what it says about the C*-algebra of that group.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: MultispinalGroup.exists_multispinal_not_isAmenable
+      file: MultispinalGroup/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-multispinal-group.json
+
+automation:
+  methods:
+    - method: agent
+      models: [Claude (Anthropic)]
+      framework: Claude Code
+      tool_setup: >-
+        Claude Code agents working in a shared repository; Lean is compiled on GitHub Actions
+  notes: >-
+    The author directed the work. Claude found the argument and wrote the Lean development, the
+    metadata and all text.
+
+fidelity:
+  divergences: >-
+    The union of Aut(B) and Hom(B, A) is read as a disjoint union: every letter says of which kind its
+    section is. The faithful group of the action is written as a group of permutations of the words.
+    The statement asks for more than the remark: at least two different automorphisms occur, so that
+    the group is not spinal in the sense of Steinberg and Szakács either, and that the group is
+    contracting is part of the statement. Amenable is von Neumann's notion, written out, because
+    Mathlib 4.37.0 has no definition of amenable groups.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    A separate AI agent checked the step from the group of the sister package to the multispinal group
+    and found no error. Another AI agent, who had not read the proof, compared the formal statement with
+    Section 3.2 of arXiv:2409.02359v4 and Section 7.1 of arXiv:2008.04220v3 and found that it matches.
+    No human expert has reviewed this work.
+
+alignment:
+  namespace: MultispinalGroup
+  statements:
+    - source: arXiv:2409.02359v4, page 9 (remark) and Section 3.2, page 33 (definition)
+      lean: MultispinalGroup.exists_multispinal_not_isAmenable
+      module: MultispinalGroup.Challenge
+      status: "proof written, not yet compiled"
+      note: >-
+        The remark says that non-spinal multispinal groups are not known to be amenable. The theorem
+        gives one that is not.
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib. Multispinal groups are due to B. Steinberg and N. Szakács, and the
+  remark is by A. Miller and B. Steinberg.

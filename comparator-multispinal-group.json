@@ -1,0 +1,6 @@
+{
+  "challenge_module": "MultispinalGroup.Challenge",
+  "solution_module": "MultispinalGroup.Solution",
+  "theorem_names": ["MultispinalGroup.exists_multispinal_not_isAmenable"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
