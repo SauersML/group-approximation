@@ -12,20 +12,19 @@ public import NaiveEntropy.Topological
 public import Mathlib.Dynamics.Ergodic.Action.Basic
 
 /-!
-# Bowen's Question 9
+# Infinite stabilizers force naive entropy zero
 
-The question is on page 59 of L. Bowen, *Examples in the entropy theory of countable group actions*,
-arXiv:1704.06349v3.  The definitions are in the file `Defs`.
+The three compared theorems.  Their definitions are in the file `Defs`, and the statements are those of the Challenge.
 
-`question_9`: the measure version is true, and the topological version is false.
+* `naiveEntropy_eq_zero_of_infinite_stabilizers` is the general theorem.  Its proof is in the files before this one.
+* `finite_stabilizers_of_naiveEntropy_pos` answers Bowen's Question 9 (arXiv:1704.06349v3, page 59) for measure naive
+  entropy.  The points with finite stabilizer form a measurable invariant set.  For an ergodic action this set or its
+  complement has measure `0`, and in the first case the naive entropy is `0` by the general theorem.
+* `not_topologicalVersion` answers it for topological naive entropy, by the example in the file `Topological`.
 
-The points with finite stabilizer form a measurable invariant set.  For an ergodic action it has measure `0` or
-its complement has measure `0`.  In the first case the measure naive entropy is `0` by `naiveEntropy_eq_zero`.
-
-Two proofs of the measure version are written out in this repository.  The first one is on the page
-`positive-naive-entropy-forces-finite-stabilizers-proof`.  The files here follow the shorter one, on the page
-`positive-naive-entropy-finite-stabilizers-one-doubling`, with two changes: slow growth is proved by counting
-words, without amenability, and the sets of fixed points may overlap.
+The proof of the general theorem is written out in this repository on the page
+`positive-naive-entropy-finite-stabilizers-one-doubling`.  The files here follow it with two changes: slow growth is
+proved by counting words, without amenability, and the sets of fixed points may overlap.
 -/
 
 @[expose] public section
@@ -35,6 +34,16 @@ set_option autoImplicit false
 namespace NaiveEntropy
 
 open MeasureTheory Filter
+
+/-- **Infinite stabilizers force naive entropy zero.** Let a countable group `Γ` act on a standard
+probability space `(X, μ)` and preserve `μ`. If the stabilizer of almost every point is infinite,
+then the measure naive entropy of the action is `0`. The action need not be ergodic, and there is no
+other condition on the group. -/
+theorem naiveEntropy_eq_zero_of_infinite_stabilizers {Γ X : Type} [Group Γ] [Countable Γ]
+    [MeasurableSpace X] [StandardBorelSpace X] [MulAction Γ X] [MeasurableConstSMul Γ X]
+    (μ : Measure X) [IsProbabilityMeasure μ] [SMulInvariantMeasure Γ X μ]
+    (h : ∀ᵐ x ∂μ, (MulAction.stabilizer Γ x : Set Γ).Infinite) : naiveEntropy Γ μ = 0 :=
+  naiveEntropy_eq_zero μ (h.mono fun _ hx => Set.not_finite.2 hx)
 
 section Stabilizers
 
@@ -70,10 +79,12 @@ theorem measurableSet_finite_stabilizer [Countable Γ] [MeasurableSpace X] [Stan
 
 end Stabilizers
 
-/-- **The measure version is true.** If an ergodic action of a countable group has positive measure naive entropy,
-then almost every point has a finite stabilizer. -/
-theorem measureVersion : MeasureVersion := by
-  intro Γ X _ _ _ _ _ _ μ _ _ hpos
+/-- **Bowen's Question 9 for measure naive entropy: yes.** If an ergodic action of a countable group
+has positive measure naive entropy, then almost every point has a finite stabilizer. -/
+theorem finite_stabilizers_of_naiveEntropy_pos {Γ X : Type} [Group Γ] [Countable Γ]
+    [MeasurableSpace X] [StandardBorelSpace X] [MulAction Γ X] [MeasurableConstSMul Γ X]
+    (μ : Measure X) [IsProbabilityMeasure μ] [ErgodicSMul Γ X μ] (h : 0 < naiveEntropy Γ μ) :
+    ∀ᵐ x ∂μ, (MulAction.stabilizer Γ x : Set Γ).Finite := by
   have hinv : ∀ g : Γ, (fun x : X => g • x) ⁻¹' {x : X | (MulAction.stabilizer Γ x : Set Γ).Finite}
       = {x : X | (MulAction.stabilizer Γ x : Set Γ).Finite} := fun g => Set.ext fun x => by
     show (MulAction.stabilizer Γ (g • x) : Set Γ).Finite ↔ (MulAction.stabilizer Γ x : Set Γ).Finite
@@ -82,13 +93,17 @@ theorem measureVersion : MeasureVersion := by
     rwa [inv_smul_smul] at h1
   have hconst := ErgodicSMul.aeconst_of_forall_preimage_smul_ae_eq (G := Γ) (μ := μ)
     measurableSet_finite_stabilizer fun g => EventuallyEqSet.of_eq (hinv g)
-  rcases eventuallyEmptyOrUniv_iff.1 hconst with h | h
-  · exact h
-  · rw [naiveEntropy_eq_zero (Γ := Γ) μ h] at hpos
-    exact absurd hpos (lt_irrefl 0)
+  rcases eventuallyEmptyOrUniv_iff.1 hconst with h1 | h1
+  · exact h1
+  · rw [naiveEntropy_eq_zero (Γ := Γ) μ h1] at h
+    exact absurd h (lt_irrefl 0)
 
-/-- **Bowen's Question 9** (version 3 of the article). The measure version is true. The topological version is
-false as printed, by a trivial example: the point mass at a fixed point of the shift. -/
-theorem question_9 : MeasureVersion ∧ ¬ TopologicalVersion := ⟨measureVersion, not_topologicalVersion⟩
+/-- **Bowen's Question 9 for topological naive entropy: no.** -/
+theorem not_topologicalVersion : ¬ TopologicalVersion := by
+  intro h
+  have h1 := h Z Seqs (Measure.dirac still) topologicalNaiveEntropy_pos
+  rw [ae_dirac_eq, eventually_pure] at h1
+  refine Set.infinite_univ (α := Z) (h1.subset fun g _ => ?_)
+  exact MulAction.mem_stabilizer_iff.2 (smul_still g)
 
 end NaiveEntropy

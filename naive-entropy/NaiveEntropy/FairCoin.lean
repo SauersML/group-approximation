@@ -18,9 +18,10 @@ import Mathlib.Topology.Algebra.InfiniteSum.Order
 /-!
 # An example: the fair-coin shift
 
-This file is not used in the answer to Question 9. It shows that the hypotheses of `measureVersion` hold for an infinite
-group: the integers act on the sequences of coin tosses by the shift, the action is ergodic, and its measure naive entropy
-is at least `log 2` (`exists_ergodic_pos_naiveEntropy`).
+This file is not used in the proofs of the theorems. It shows that the hypotheses of
+`finite_stabilizers_of_naiveEntropy_pos` hold for an infinite group: the integers act on the sequences of coin tosses
+by the shift, the action is ergodic, and its measure naive entropy is at least `log 2`
+(`exists_ergodic_pos_naiveEntropy`).
 
 * *Entropy.* For the partition by the coin at one place, the refinement along `W` has `2 ^ |W|` sets of the same measure.
   So its entropy is `|W| log 2`.
@@ -357,7 +358,7 @@ theorem log_two_le_naiveEntropy : ENNReal.ofReal (Real.log 2) ≤ naiveEntropy Z
   exact h.trans (le_iSup_of_le tossPartition (le_iSup_of_le isMeasurablePartition_toss
     (le_iSup_of_le shannonEntropy_toss le_rfl)))
 
-/-- **The hypotheses of the measure version can hold for an infinite group.** The integers have an ergodic action with
+/-- **The hypotheses of `finite_stabilizers_of_naiveEntropy_pos` can hold for an infinite group.** The integers have an ergodic action with
 positive measure naive entropy. -/
 theorem exists_ergodic_pos_naiveEntropy :
     ∃ (Γ X : Type) (_ : Group Γ) (_ : Countable Γ) (_ : Infinite Γ) (_ : MeasurableSpace X) (_ : StandardBorelSpace X)

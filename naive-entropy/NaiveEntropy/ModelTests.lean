@@ -137,15 +137,14 @@ example (Γ X : Type) [Group Γ] [MulAction Γ X] [TopologicalSpace X] [Unique X
     Real.log_nonpos (Nat.cast_nonneg _) (by exact_mod_cast hc)
   rw [ENNReal.ofReal_eq_zero.2 hl, ENNReal.zero_div]
 
-/-! ### The two versions of the question -/
+/-! ### The theorems -/
 
-/-- The first holds, and its hypotheses can hold for an infinite group. -/
-example : MeasureVersion ∧ ∃ (Γ X : Type) (_ : Group Γ) (_ : Countable Γ) (_ : Infinite Γ) (_ : MeasurableSpace X)
-    (_ : StandardBorelSpace X) (_ : MulAction Γ X) (_ : MeasurableConstSMul Γ X) (μ : Measure X)
-    (_ : IsProbabilityMeasure μ) (_ : ErgodicSMul Γ X μ), 0 < naiveEntropy Γ μ :=
-  ⟨measureVersion, exists_ergodic_pos_naiveEntropy⟩
+/-- The ergodic form applies to the shift with independent fair coins. Its hypotheses hold there. -/
+example : ∀ᵐ F ∂fair, (MulAction.stabilizer Z F : Set Z).Finite :=
+  finite_stabilizers_of_naiveEntropy_pos fair
+    (lt_of_lt_of_le (ENNReal.ofReal_pos.2 (Real.log_pos one_lt_two)) log_two_le_naiveEntropy)
 
-/-- The second fails. -/
+/-- The topological version of Question 9 fails. -/
 example : ¬TopologicalVersion := not_topologicalVersion
 
 end NaiveEntropy

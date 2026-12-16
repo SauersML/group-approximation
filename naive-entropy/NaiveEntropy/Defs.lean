@@ -73,16 +73,9 @@ noncomputable def topologicalNaiveEntropy (Γ X : Type) [SMul Γ X] [Topological
   ⨆ (n : ℕ) (U : Fin n → Set X) (_ : ∀ i, IsOpen (U i)) (_ : (⋃ i, U i) = Set.univ),
     topologicalNaiveEntropyOf Γ U
 
-/-- The measure version of the question: if the action is ergodic and has positive measure naive
-entropy, then almost every point has a finite stabilizer. -/
-def MeasureVersion : Prop :=
-  ∀ (Γ X : Type) [Group Γ] [Countable Γ] [MeasurableSpace X] [StandardBorelSpace X]
-    [MulAction Γ X] [MeasurableConstSMul Γ X] (μ : Measure X) [IsProbabilityMeasure μ]
-    [ErgodicSMul Γ X μ],
-    0 < naiveEntropy Γ μ → ∀ᵐ x ∂μ, (MulAction.stabilizer Γ x : Set Γ).Finite
-
-/-- The topological version of the question: the same for a continuous action on a compact
-metrizable space with an ergodic measure, and with positive topological naive entropy. -/
+/-- Question 9 for topological naive entropy, as a proposition: whenever a countable group acts
+continuously on a compact metrizable space with positive topological naive entropy, and `μ` is an
+ergodic probability measure for this action, almost every point has a finite stabilizer. -/
 def TopologicalVersion : Prop :=
   ∀ (Γ X : Type) [Group Γ] [Countable Γ] [TopologicalSpace X] [CompactSpace X]
     [TopologicalSpace.MetrizableSpace X] [MeasurableSpace X] [BorelSpace X]

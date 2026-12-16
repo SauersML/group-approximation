@@ -1,6 +1,10 @@
 {
   "challenge_module": "NaiveEntropy.Challenge",
   "solution_module": "NaiveEntropy.Solution",
-  "theorem_names": ["NaiveEntropy.question_9"],
+  "theorem_names": [
+    "NaiveEntropy.naiveEntropy_eq_zero_of_infinite_stabilizers",
+    "NaiveEntropy.finite_stabilizers_of_naiveEntropy_pos",
+    "NaiveEntropy.not_topologicalVersion"
+  ],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }

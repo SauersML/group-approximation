@@ -11,7 +11,7 @@ public import Mathlib.MeasureTheory.Measure.Real
 public import Mathlib.Topology.Metrizable.Basic
 
 /-!
-# Naive entropy and finite stabilizers
+# Infinite stabilizers force naive entropy zero
 
 L. Bowen, *Examples in the entropy theory of countable group actions*, arXiv:1704.06349v3,
 page 59, Question 9:
@@ -19,13 +19,16 @@ page 59, Question 9:
 > If `Γ ↷^T (X, µ)` is ergodic and has positive naive entropy (topological or measure) then is
 > `Stab_T(x)` finite for a.e. `x`?
 
-This is the text of version 3 (December 2018). Versions 1 and 2 (April 2017) have another
-Question 9: they ask it for Rokhlin entropy, and add that the same question makes sense with naive
-entropy. Version 3 gives a counterexample for Rokhlin entropy and keeps naive entropy.
+This is the text of version 3 (December 2018). Versions 1 and 2 (April 2017) ask it for Rokhlin
+entropy and add that the same question makes sense with naive entropy. Version 3 gives a
+counterexample for Rokhlin entropy and keeps naive entropy.
 
-The question has two versions. `question_9` says that the answer is yes for *measure* naive
-entropy, for every countable group, and no for *topological* naive entropy. The second answer
-rests on a trivial example; see the remark below.
+* `naiveEntropy_eq_zero_of_infinite_stabilizers`: for every probability-measure-preserving action of
+  every countable group, ergodic or not, infinite stabilizers at almost every point force the measure
+  naive entropy to be `0`.
+* `finite_stabilizers_of_naiveEntropy_pos`: so the answer to the question is yes for measure naive
+  entropy.
+* `not_topologicalVersion`: for topological naive entropy the answer is no.
 
 ## How the words of the question are read
 
@@ -52,13 +55,12 @@ rests on a trivial example; see the remark below.
   supremum over all finite open covers. Here `X` is a compact metrizable space, the action is by
   homeomorphisms, and `µ` is a Borel measure.
 
-## Remark
+## The topological half
 
-The negative answer in the topological version rests on an easy example, in which `µ` is the measure
-of a single fixed point. It shows only that the topological naive entropy of `X` says nothing about
-the points that `µ` sees. The answer stays no if `µ` has to be positive on every nonempty open set.
-An example is in Section 6 of the page `positive-naive-entropy-forces-finite-stabilizers-proof` of the
-repository. It is not formalised here.
+The example behind `not_topologicalVersion` is the shift of the integers on two symbols with the
+measure of a single fixed point. It shows that the topological naive entropy of `X` says nothing
+about the points that `µ` sees. A stronger example follows from a theorem of C. Liu,
+arXiv:2607.20735v2, Theorem 1.4.
 -/
 
 @[expose] public section
@@ -117,16 +119,9 @@ noncomputable def topologicalNaiveEntropy (Γ X : Type) [SMul Γ X] [Topological
   ⨆ (n : ℕ) (U : Fin n → Set X) (_ : ∀ i, IsOpen (U i)) (_ : (⋃ i, U i) = Set.univ),
     topologicalNaiveEntropyOf Γ U
 
-/-- The measure version of the question: if the action is ergodic and has positive measure naive
-entropy, then almost every point has a finite stabilizer. -/
-def MeasureVersion : Prop :=
-  ∀ (Γ X : Type) [Group Γ] [Countable Γ] [MeasurableSpace X] [StandardBorelSpace X]
-    [MulAction Γ X] [MeasurableConstSMul Γ X] (μ : Measure X) [IsProbabilityMeasure μ]
-    [ErgodicSMul Γ X μ],
-    0 < naiveEntropy Γ μ → ∀ᵐ x ∂μ, (MulAction.stabilizer Γ x : Set Γ).Finite
-
-/-- The topological version of the question: the same for a continuous action on a compact
-metrizable space with an ergodic measure, and with positive topological naive entropy. -/
+/-- Question 9 for topological naive entropy, as a proposition: whenever a countable group acts
+continuously on a compact metrizable space with positive topological naive entropy, and `μ` is an
+ergodic probability measure for this action, almost every point has a finite stabilizer. -/
 def TopologicalVersion : Prop :=
   ∀ (Γ X : Type) [Group Γ] [Countable Γ] [TopologicalSpace X] [CompactSpace X]
     [TopologicalSpace.MetrizableSpace X] [MeasurableSpace X] [BorelSpace X]
@@ -136,9 +131,26 @@ def TopologicalVersion : Prop :=
 
 -- END SHARED BLOCK
 
-/-- **Bowen, Question 9.** The answer is yes for measure naive entropy, and no for topological naive
-entropy. -/
-theorem question_9 : MeasureVersion ∧ ¬ TopologicalVersion := by
+/-- **Infinite stabilizers force naive entropy zero.** Let a countable group `Γ` act on a standard
+probability space `(X, μ)` and preserve `μ`. If the stabilizer of almost every point is infinite,
+then the measure naive entropy of the action is `0`. The action need not be ergodic, and there is no
+other condition on the group. -/
+theorem naiveEntropy_eq_zero_of_infinite_stabilizers {Γ X : Type} [Group Γ] [Countable Γ]
+    [MeasurableSpace X] [StandardBorelSpace X] [MulAction Γ X] [MeasurableConstSMul Γ X]
+    (μ : Measure X) [IsProbabilityMeasure μ] [SMulInvariantMeasure Γ X μ]
+    (h : ∀ᵐ x ∂μ, (MulAction.stabilizer Γ x : Set Γ).Infinite) : naiveEntropy Γ μ = 0 := by
+  sorry
+
+/-- **Bowen's Question 9 for measure naive entropy: yes.** If an ergodic action of a countable group
+has positive measure naive entropy, then almost every point has a finite stabilizer. -/
+theorem finite_stabilizers_of_naiveEntropy_pos {Γ X : Type} [Group Γ] [Countable Γ]
+    [MeasurableSpace X] [StandardBorelSpace X] [MulAction Γ X] [MeasurableConstSMul Γ X]
+    (μ : Measure X) [IsProbabilityMeasure μ] [ErgodicSMul Γ X μ] (h : 0 < naiveEntropy Γ μ) :
+    ∀ᵐ x ∂μ, (MulAction.stabilizer Γ x : Set Γ).Finite := by
+  sorry
+
+/-- **Bowen's Question 9 for topological naive entropy: no.** -/
+theorem not_topologicalVersion : ¬ TopologicalVersion := by
   sorry
 
 end NaiveEntropy

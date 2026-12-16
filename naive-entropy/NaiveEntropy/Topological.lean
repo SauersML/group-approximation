@@ -15,7 +15,7 @@ public import Mathlib.MeasureTheory.Measure.Dirac.Basic
 public import Mathlib.Topology.Metrizable.Basic
 
 /-!
-# The topological version is false
+# A shift with a fixed point and positive topological naive entropy
 
 The group `ℤ`, written multiplicatively, acts on the sequences `ℤ → Bool` by the shift, with positive topological
 naive entropy: the refinement along `W` of the cover by the two values at one place consists of `2 ^ |W|` disjoint
@@ -153,13 +153,5 @@ theorem topologicalNaiveEntropy_pos : 0 < topologicalNaiveEntropy Z Seqs := by
   refine lt_of_lt_of_le (lt_of_lt_of_le (ENNReal.ofReal_pos.2 hlog) h1) ?_
   rw [topologicalNaiveEntropy]
   exact le_iSup_of_le 2 (le_iSup_of_le twoSets (le_iSup_of_le isOpen_twoSets (le_iSup_of_le iUnion_twoSets le_rfl)))
-
-/-- **The topological version is false.** -/
-theorem not_topologicalVersion : ¬TopologicalVersion := by
-  intro h
-  have h1 := h Z Seqs (Measure.dirac still) topologicalNaiveEntropy_pos
-  rw [ae_dirac_eq, eventually_pure] at h1
-  refine Set.infinite_univ (α := Z) (h1.subset fun g _ => ?_)
-  exact MulAction.mem_stabilizer_iff.2 (smul_still g)
 
 end NaiveEntropy
