@@ -2,7 +2,7 @@
 
 This page compares **version 13** of the paper (commit `6fc2bc270`) with the Lean proof. It says which statements are proved in Lean 4 with Mathlib, under which name, and where Lean goes another way.
 
-**The present text, [version 14](lamps.tex), is newer than the Lean proof.** Its theorems, its group and the plan of both proofs are the same, and Theorem 1 is proved in Lean as before. But version 14 was rewritten to be easier to read, and it does some steps in another way. Lean has not checked these steps in their new form:
+**The present text, [version 14](lamps.tex), is newer than the Lean proof.** Its theorems, its group and the plan of both proofs are the same, and Theorem 1 is proved in Lean as before. But version 14 was rewritten to be easier to read, and it does some steps in another way. Lean has not checked these steps in their new form, except for five parts named below the table:
 
 | In version 14 | In Lean, as in version 13 |
 |---|---|
@@ -14,6 +14,14 @@ This page compares **version 13** of the paper (commit `6fc2bc270`) with the Lea
 | Proposition 7: five checks tell 32 products of switches apart. The bound is `4/7 - 30 √ε` | A hundred checks tell a hundred single switches apart. The bound is `5/8 - 2/N - 16 N ε` |
 | Lemma 8: a game between finitely many lists (Detail E), then compactness | Compactness first: finitely many quiet lists are enough to beat every quiet list. Then a quiet list is chosen for which the sum of the squares of its losses against these is as small as possible |
 | Section 8: only the average view is filled up. `η = 10⁻¹⁰`, and `n = 8 · 10²²` rooms | The list is filled up in every room. `η = 10⁻⁶`, and `n = 1.5 · 10¹¹` rooms |
+
+**Five parts of version 14 are proved in Lean in their new form too**, with the printed proofs, on main since the commits `e4e449d86` and `a911ea9cb`. They are in files of their own. The Lean proof of Theorem 1 does not use them; it still goes the way of version 13.
+
+- **Lemma 6 (ii)**, for `0 < η ≤ 1`: `Hotel.lnorm_fill_sub_le_two_sqrt` in [Hotel/FillClose](../../GroupApproximation/TwoTapes/Hotel/FillClose.lean). The list `Z` need not be symmetric for this.
+- **Property (d) with Detail D**: `Hotel.abs_sc_sub_le` in [Hotel/Calm](../../GroupApproximation/TwoTapes/Hotel/Calm.lean), for lists `X` given by their pieces. The bound of version 13 is stronger, so only the proof is new here.
+- **Proposition 7**, five checks and 32 patterns: `Hotel.notice_patterns` in [Hotel/Patterns](../../GroupApproximation/TwoTapes/Hotel/Patterns.lean), with the bound `4/7 - 30 √ε`. The list `Y` is given by its pieces, and the score is multiplied by `d`, as in the tables below.
+- **Detail E**: `Hotel.exists_fair` in [Hotel/FairGame](../../GroupApproximation/TwoTapes/Hotel/FairGame.lean).
+- **Lemma 8**, by a game between finitely many lists and then compactness: `Hotel.exists_mixture` (Step 2) and `Hotel.exists_quiet_unbeaten` (the lemma) in [Hotel/Unbeaten](../../GroupApproximation/TwoTapes/Hotel/Unbeaten.lean). It uses Detail E and property (d) in the forms above. The statement is the same as that of `Hotel.exists_quiet_winner`. Mixtures are taken as convex combinations of covariances, that is, of lists up to rotation.
 
 In the rest of this page "the paper" is version 13.
 
