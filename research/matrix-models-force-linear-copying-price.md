@@ -27,11 +27,12 @@ artifacts:
 - The rooms are needed: without condition (2) for all `n`, a sofic group can copy for `O(log N)` letters (`cheap-copying-one-way-in-a-sofic-group`).
 - Prices of order `N^a` for a dense set of `a` between 0 and 1 occur in finitely generated groups, for copies of an element of infinite order (`copying-prices-log-m-over-log-d-occur`). We do not know which of those groups are hyperlinear.
 - For copies of a whole group every rational exponent in `[0,1]` occurs (`every-rational-copying-exponent-in-0-1-occurs`). The groups found for the exponents strictly between 0 and 1 contain 2V, so they are not hyperlinear and do not answer the question.
+- A finite price can also grow faster than `N`: the exponent `log_2 3` occurs, and every rational number above 1 (`some-copying-price-has-exponent-above-one`, by `copying-exponents-above-one-occur`).
 
 **What would settle it.** For "no": one hyperlinear group with rooms, a mirror and, for some `N`, a mirrored copying map with `N` copies that costs less than `N`. For "yes": an argument that uses that the `N` copies are nearly orthogonal. The proof of `sqrt(N)` uses only the Cauchy-Schwarz inequality.
 
 **What is not asked.** We do not ask whether every group without matrix models copies cheaply. The conditions see only elements of finite order, so a group could fail to have matrix models for a reason that they do not see. See `nonhyperlinear-group-without-one-way-machine`.
 
-**Sub-questions.** `sofic-groups-with-rooms-pay-n-letters-for-n-copies`, `every-exponent-is-a-copying-exponent`, `some-copying-price-has-exponent-above-one`.
+**Sub-questions.** `sofic-groups-with-rooms-pay-n-letters-for-n-copies`, `every-exponent-is-a-copying-exponent`.
 
 **Who can use it.** People who want to show that a concrete group has no matrix models: one cheap copying map is a finite computation with words.
