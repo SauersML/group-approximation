@@ -16,7 +16,8 @@ distinct_from:
 - `|tr u(g)| < eps` for `g` in `F`, `g != 1`, where `tr` is the normalized trace.
 
 Equivalently, the canonical trace of the full group C*-algebra `C*(G)` is an MF trace. An MF group with traces is hyperlinear, and it is MF in the
-weak norm-corona sense. The converse of the second statement fails (`sofic-weak-mf-group-that-is-not-mf-with-traces`).
+weak norm-corona sense. The converse of the second statement fails (`sofic-weak-mf-group-that-is-not-mf-with-traces`). The same groups are called *matricially regular* in `hnn-over-infinite-cyclic-subgroups-preserves-mf`.
+Closure properties are in `mf-with-traces-closed-under-cyclic-hnn-and-free-products`.
 
 **Theorem.** Let `E` be a countable group in which every finitely generated subgroup is residually finite. Let `N` be a normal subgroup of `E` such
 that every element of `N` has only finitely many conjugates in `E`. Then `E/N` is MF with traces.

@@ -16,7 +16,7 @@ following answer, convention by convention.
 | MF convention | against soficity |
 | --- | --- |
 | operator MF (every equivalent weak norm-corona form) | **separates**: `weak-mf-does-not-imply-sofic` |
-| MF with traces: operator-norm models whose normalized traces tend to the regular character | **separates**: `finitely-presented-kazhdan-mf-with-traces-nonsofic-group`, given the preprint arXiv:2612.02968 |
+| MF with traces: operator-norm models whose normalized traces tend to the regular character | **separates**: `finitely-presented-kazhdan-mf-with-traces-nonsofic-group`, given the preprint arXiv:2612.02968; also by a countable simple group, `mf-with-traces-groups-embed-in-countable-simple-ones` |
 | PMatF, trace-free PPermF, trace-PMF, PFF, PPF | **cannot separate**: each forces soficity, `pure-mf-conventions-imply-sofic` |
 | MF embedding of the full group C-star algebra | **cannot separate through the known mechanism**: a strict Kazhdan compressor makes the full algebra infinite, `maximal-group-cstar-infinite-under-strict-compression` |
 | MF reduced group C-star algebra | **a separation is at least a Q3.4 answer**: visibility off `R_a(G)`, hyperlinearity for finite `R_a(G)`, and the dichotomy `reduced-mf-nonsofic-group-dichotomy` |

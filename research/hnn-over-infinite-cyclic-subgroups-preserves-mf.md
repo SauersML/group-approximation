@@ -32,6 +32,8 @@ same applies to `< F_2, q | q^-1 a q = b >` for any two infinite-order
 elements of a free group, and to every HNN extension of an amenable group
 over an infinite cyclic subgroup.
 
+**Stronger form.** `H` is again matricially regular, by `mf-with-traces-closed-under-cyclic-hnn-and-free-products`, so the construction can be repeated.
+
 ## Proof
 
 *Spectral equidistribution.*  For `g` of infinite order, `g^k != 1` for `k

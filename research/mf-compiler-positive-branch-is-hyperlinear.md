@@ -31,7 +31,11 @@ additional completely-positive approximation hypotheses. The residually finite i
 traces (limits of normalized traces of finite quotients), and the tensor
 synchronization step takes ultralimits of `tr tensor` matrix traces, so
 the question is whether Shulman's central-HNN and compatible-corona
-closures preserve approximability of the regular trace.
+closures preserve approximability of the regular trace.  In general they do not: for the
+residually finite group `V` of `finitely-presented-sofic-mf-group-without-traces`, the
+double `V *_Gamma V` is regularly operator-MF realized, and its regular trace is not a
+limit of traces of operator-norm matrix models.  That double is still hyperlinear, so
+the question for `R_e` stays open.
 
 **Sufficient condition.**  It suffices that at every stage the regular
 realization can be chosen with `tr` an ultralimit of normalized matrix
