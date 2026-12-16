@@ -8,7 +8,7 @@ Write "we answer it" only after all of these steps, and write into the claim wha
 
 1. Search this repository.
 2. Search arXiv, the web and Zenodo for the question and for its answer in other words.
-3. Ask whether **two known results together** already settle it. First suspects: Thompson's groups, the nonsofic groups of 2026, the preprints of autumn 2026 (OpenAI, Thom and coauthors, Burton and Juschenko, Sandhu and Thom), and the propositions of the very paper that asks.
+3. **Try to derive the answer; do not only search for it.** Assume that it follows from one or two published results plus about ten lines, and try to find those lines. Start with the lemmas and propositions of the very paper that asks, then textbook theorems, then these suspects: Thompson's groups, the nonsofic groups of 2026, the preprints of autumn 2026 (OpenAI, Thom and coauthors, Burton and Juschenko, Sandhu and Thom). If a published theorem does the hard work, the claim stays, but it says "follows in a few lines from ..." with the derivation, and it is no candidate for Palomar. If nothing is found, that means only that the nearest theorems were tried. (Wording by pal-scout.)
 4. For a candidate for Palomar, also look through the papers that cite the source.
 
 Four rows of this table were first written as "ours" and then corrected by steps 2 and 3: Cornulier's Question 5, Kourovka 21.22, the sofic profile problem, and the unrestricted wreath product. No row is a priority claim.
