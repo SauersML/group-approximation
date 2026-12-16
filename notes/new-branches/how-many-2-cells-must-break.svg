@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 0 800 400" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<rect x="-30" width="800" height="400" fill="#ffffff"/>
+<line x1="40" y1="330" x2="40" y2="90" stroke="#9aa5b1" stroke-width="2" stroke-linecap="round" />
+<line x1="88" y1="330" x2="88" y2="90" stroke="#9aa5b1" stroke-width="2" stroke-linecap="round" />
+<line x1="136" y1="330" x2="136" y2="90" stroke="#9aa5b1" stroke-width="2" stroke-linecap="round" />
+<line x1="184" y1="330" x2="184" y2="90" stroke="#9aa5b1" stroke-width="2" stroke-linecap="round" />
+<line x1="232" y1="330" x2="232" y2="90" stroke="#9aa5b1" stroke-width="2" stroke-linecap="round" />
+<line x1="280" y1="330" x2="280" y2="90" stroke="#9aa5b1" stroke-width="2" stroke-linecap="round" />
+<line x1="328" y1="330" x2="328" y2="90" stroke="#9aa5b1" stroke-width="2" stroke-linecap="round" />
+<line x1="40" y1="330" x2="88" y2="330" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<line x1="88" y1="330" x2="136" y2="330" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<line x1="136" y1="330" x2="184" y2="330" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<line x1="184" y1="330" x2="232" y2="330" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<line x1="232" y1="330" x2="280" y2="330" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<line x1="280" y1="330" x2="328" y2="330" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<line x1="40" y1="282" x2="88" y2="282" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<line x1="88" y1="282" x2="136" y2="282" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<line x1="136" y1="282" x2="184" y2="282" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<line x1="184" y1="282" x2="232" y2="282" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<line x1="232" y1="282" x2="280" y2="282" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<line x1="280" y1="282" x2="328" y2="282" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<line x1="40" y1="234" x2="88" y2="234" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<line x1="88" y1="234" x2="136" y2="234" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<line x1="136" y1="234" x2="184" y2="234" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<line x1="184" y1="234" x2="232" y2="234" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<line x1="232" y1="234" x2="280" y2="234" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<line x1="280" y1="234" x2="328" y2="234" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<line x1="40" y1="186" x2="88" y2="186" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<line x1="88" y1="186" x2="136" y2="186" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<line x1="136" y1="186" x2="184" y2="186" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<line x1="184" y1="186" x2="232" y2="186" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<line x1="232" y1="186" x2="280" y2="186" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<line x1="280" y1="186" x2="328" y2="186" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<line x1="40" y1="138" x2="88" y2="138" stroke="#1f5fa8" stroke-width="5" stroke-linecap="round" />
+<line x1="88" y1="138" x2="136" y2="138" stroke="#1f5fa8" stroke-width="5" stroke-linecap="round" />
+<line x1="136" y1="138" x2="184" y2="138" stroke="#1f5fa8" stroke-width="5" stroke-linecap="round" />
+<line x1="184" y1="138" x2="232" y2="138" stroke="#1f5fa8" stroke-width="5" stroke-linecap="round" />
+<line x1="232" y1="138" x2="280" y2="138" stroke="#1f5fa8" stroke-width="5" stroke-linecap="round" />
+<line x1="280" y1="138" x2="328" y2="138" stroke="#1f5fa8" stroke-width="5" stroke-linecap="round" />
+<line x1="40" y1="90" x2="88" y2="90" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<line x1="88" y1="90" x2="136" y2="90" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<line x1="136" y1="90" x2="184" y2="90" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<line x1="184" y1="90" x2="232" y2="90" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<line x1="232" y1="90" x2="280" y2="90" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<line x1="280" y1="90" x2="328" y2="90" stroke="#c9d1d9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+<line x1="136" y1="282" x2="184" y2="282" stroke="#c0392b" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="136" y1="282" x2="136" y2="138" stroke="#c0392b" stroke-width="4" stroke-linecap="round" />
+<line x1="136" y1="138" x2="184" y2="138" stroke="#c0392b" stroke-width="4" stroke-linecap="round" />
+<line x1="184" y1="138" x2="184" y2="282" stroke="#c0392b" stroke-width="4" stroke-linecap="round" />
+<circle cx="136" cy="282" r="6" fill="#c0392b"/>
+<circle cx="184" cy="282" r="6" fill="#c0392b"/>
+<text x="184" y="30" fill="#222222" text-anchor="middle" font-size="16">The plane: almost all squares can be saved</text>
+<text x="184" y="362" fill="#222222" text-anchor="middle" font-size="14">Every horizontal edge takes the detour up to the marked line.</text>
+<text x="184" y="382" fill="#222222" text-anchor="middle" font-size="14">Between the lines, every square then runs back along itself.</text>
+<line x1="470" y1="110" x2="470" y2="270" stroke="#1f5fa8" stroke-width="5" stroke-linecap="round" />
+<line x1="470" y1="110" x2="650" y2="270" stroke="#1f5fa8" stroke-width="5" stroke-linecap="round" />
+<line x1="650" y1="110" x2="470" y2="270" stroke="#1f5fa8" stroke-width="5" stroke-linecap="round" />
+<line x1="650" y1="110" x2="650" y2="270" stroke="#c0392b" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 7"/>
+<circle cx="470" cy="110" r="19" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="470" y="115" fill="#222222" text-anchor="middle" font-size="14">a1</text>
+<circle cx="650" cy="110" r="19" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="650" y="115" fill="#222222" text-anchor="middle" font-size="14">a2</text>
+<circle cx="470" cy="270" r="19" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="470" y="275" fill="#222222" text-anchor="middle" font-size="14">b1</text>
+<circle cx="650" cy="270" r="19" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text x="650" y="275" fill="#222222" text-anchor="middle" font-size="14">b2</text>
+<text x="560" y="30" fill="#222222" text-anchor="middle" font-size="16">Two free groups: one square in four must break</text>
+<text x="560" y="330" fill="#222222" text-anchor="middle" font-size="14">Points: generators. Lines: the four commuting squares.</text>
+<text x="560" y="350" fill="#222222" text-anchor="middle" font-size="14">A tree of squares can be saved (blue).</text>
+<text x="560" y="370" fill="#222222" text-anchor="middle" font-size="14">The square that closes the circle breaks (red).</text>
+</svg>
