@@ -17,10 +17,8 @@ Let `G` be a connected semisimple Lie group with finite centre and no compact fa
 
 **Example.** Torsion-free cocompact lattices in `SL_5(R)` qualify, with `dim Y = 14`.
 
-**With the lower bound (conditional, not proved by the route of this node).** Those lattices also satisfy the hypotheses of
-`higher-rank-lattices-are-schatten-p-stable` (rank 4, not Hermitian), which rests on an announced theorem. Fix a tolerance `η ≤ ε_0`. Given that node, for
-every finite `p > 1` there is `c = c(p, η) > 0` such that every map with defect below `c k^(-1/p)` is within `η` of a representation, while for `k = k_j`
-some map of defect at most `C (log k)^(-2)` is not within `η` of any representation. Where the threshold lies in between is open.
+**Trust.** This node is unconditional. A comparison with a lower bound for such defects, which is conditional, is in
+`higher-rank-lattices-are-schatten-p-stable`.
 
 **Sources.** The construction is Gromov's: pull back a Bott bundle to a finite cover with large injectivity radius and push it forward.
 Dadarlat, arXiv:2007.12655v2, Section 6, credits him with almost flat classes for a class of groups that contains these. Injectivity radius growing like the logarithm of the index
