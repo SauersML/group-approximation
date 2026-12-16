@@ -2,13 +2,13 @@ VERDICT: correct
 REVIEWER: slow-ref-1
 PROVER: op-fluids
 
-Checksums (sha256) of the third version, which this review is about:
+Checksums (sha256) of the fourth version, which this review is about:
 
-- claim `op-slow-generators-from-equations-or-topology.md`: 0f532d3db09ef4770b1920407421d3b8e731569b398caeb7eb4460196188278a
-- proof `op-slow-generators-from-equations-or-topology-proof.md`: 1020aa72d459a9f58c040634e61bf9707df9b2d9999dfaecf4117be732a2dd7a (the same file as in the second round)
-- page of the question `op-countable-groups-have-slow-generating-sets.md` (remarks at the end): 2c7a38049c75ee73569b1587aad36e5d752f1ef5d41e5f876f1cb3d20a1ba7c4
+- claim `op-slow-generators-from-equations-or-topology.md`: c3ada9422737c8ff7108bfcf3e45ab5dbb2779affbe8aefe37123d6a75223ffc
+- proof `op-slow-generators-from-equations-or-topology-proof.md`: 1020aa72d459a9f58c040634e61bf9707df9b2d9999dfaecf4117be732a2dd7a (unchanged since the second round)
+- page of the question `op-countable-groups-have-slow-generating-sets.md` (remarks at the end): 8cea254fe40d83411919dc46a89574ba7be05bf191ddd9cac8b13fae1ce6dd3f
 
-All three parts and their proofs are correct. I verified every step myself. In the second and third round I compared all three files with their earlier versions and checked every changed sentence and quotation. They are correct, and all corrections that I required are settled.
+All three parts and their proofs are correct. I verified every step myself. In three further rounds I compared all three files with their earlier versions and checked every changed sentence and quotation. They are correct, and all corrections that I required are settled.
 
 ## The proof, step by step
 
@@ -65,7 +65,6 @@ None, neither for the claim and its proof nor for the page of the question.
 
 ## Optional remarks
 
-- Claim, "Priority": a comma is missing between "arXiv:math/0411466" and "arXiv:2206.10712".
 - Claim, part 3: the finite set `E` is not needed, because finitely many terms may be put in front of a sequence that converges to 1.
 
 ## Quotations
@@ -101,8 +100,6 @@ Required corrections: none.
 
 Optional:
 
-- First paragraph, "Settled for: …" reads like a complete list, but Khelif's cases (subgroups of compact groups, solvable-by-finite groups) are missing. Add them, or write "Settled for, among others".
-- "What is known", item on equations: "the result just named" stands five items after the result. Better: "the result of arXiv:2206.10712".
 - "What is known": Khelif also announces the result for infinite ω-stable groups of finite Morley rank (Corollaire 12).
 
 ## Sources and earlier work

@@ -27,4 +27,4 @@ To build a slow generating set one adds given elements `h` one after the other, 
 
 ## Priority
 
-Searched on 2026-12-16: this repository, the web and arXiv for slow generating sets, Cayley bounded groups and the Bergman property, with countable groups, linear groups and mixed identities; the texts of arXiv:1510.01689, arXiv:1811.12154, arXiv:math/0411466 arXiv:2206.10712 and of Khelif's note (C. R. Acad. Sci. Paris 342 (2006) 377–380). For mixed-identity-free groups the result is known. We found no earlier statement of part 1, or of part 2 for arbitrary countable linear groups. MathSciNet was not checked.
+Searched on 2026-12-16: this repository, the web and arXiv for slow generating sets, Cayley bounded groups and the Bergman property, with countable groups, linear groups and mixed identities; the texts of arXiv:1510.01689, arXiv:1811.12154, arXiv:math/0411466, arXiv:2206.10712 and of Khelif's note (C. R. Acad. Sci. Paris 342 (2006) 377–380). For mixed-identity-free groups the result is known. We found no earlier statement of part 1, or of part 2 for arbitrary countable linear groups. MathSciNet was not checked.
