@@ -4,7 +4,7 @@
 \usepackage{amsmath,amssymb,tikz}
 \newcommand{\hd}[1]{\par\vspace{2pt}\noindent\textbf{#1}\ }
 \newcommand{\pic}{\par\vspace{0pt}\begingroup\centering}\newcommand{\epic}{\par\endgroup\vspace{0pt}}
-\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}\setlength{\emergencystretch}{2em}\pagestyle{empty}
+\setlength{\parindent}{0pt}\setlength{\parskip}{2pt}\setlength{\emergencystretch}{2em}\pagestyle{empty}
 \definecolor{lamp}{RGB}{242,168,45}\definecolor{prog}{RGB}{158,192,222}\definecolor{list}{RGB}{176,211,170}
 \definecolor{lampt}{RGB}{176,102,0}\definecolor{progt}{RGB}{28,84,140}
 \newcommand{\X}{{\color{lampt}X}}\newcommand{\Z}{{\color{progt}z}}\newcommand{\B}{{\color{progt}b}}
@@ -22,7 +22,7 @@ Why finite tables of numbers cannot imitate the moves in a certain infinite hote
 \textbf{3.} $\Z_k$ and $\X_k$ disagree: the check counts one lit lamp more or less, so the two orders give \emph{opposite} arrows.\\
 \textbf{4.} One can \emph{look from room $k$}. This carries each arrow to a new one of the same length, and sums to sums. The programs change the new arrow as much as their copies in room $k$ change the old one.
 
-\hd{First without errors.} Call an arrow \emph{quiet} if no program changes it. The quiet arrows form a space $U$. Let $D$ be its dimension; by fact 1 it is at least 1. Now use the switch in room 2. It carries $U$ to a space $\X_2U$, again of dimension $D$. Take an arrow $a$ in $U$ and an arrow $b$ in $\X_2U$. The check $\Z_2$ leaves $a$ as it is, and by fact 3 it turns $b$ into $-b$. So it carries $a+b$ to $a-b$, and these two are equally long. They are the diagonals of the parallelogram with the sides $a$ and $b$, and a parallelogram with equal diagonals is a rectangle:
+\hd{First without errors.} Call an arrow \emph{quiet} if no program changes it. The quiet arrows form a space $U$. Let $D$ be its dimension; by fact 1 it is at least 1. Now use the switch in room 2. It carries $U$ to a space $\X_2U$, again of dimension $D$. Take an arrow $a$ in $U$ and a switched arrow $b$ in $\X_2U$. The check $\Z_2$ leaves $a$ as it is, and by fact 3 it turns $b$ into $-b$. So it carries $a+b$ to $a-b$, and these two are equally long. They are the diagonals of the parallelogram with the sides $a$ and $b$, and a parallelogram with equal diagonals is a rectangle:
 \pic
 \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
 \draw[densely dashed] (0,1.1)--(2.4,1.1)--(2.4,0);
@@ -38,20 +38,20 @@ The copies in room 1 change nothing in $U$, as they are programs. They change no
 
 What can go wrong? A copy in room 1 is made from the ten in many steps, so it may be louder. Then our $2D$ dimensions are a little less quiet than $U$, and this is no contradiction. \emph{We need a room with quieter copies.}
 
-\hd{Copies are free.} Each of the ten undoes itself. Run one of them in all rooms at once. This is a single program, made from the ten in at most 12 steps, so it changes a quiet arrow only a little. How is this change shared by the rooms? For each room $k$ we first \emph{smooth} the arrow: we mix it with what programs in the other rooms make of it, until they hardly change it any more. (A quiet arrow stays almost the same.) Then the copy in room $k$ makes its change. It turns this change into the opposite, and the copies in other rooms leave it alone. So the changes for different rooms are almost perpendicular, like $a$ and $b$ above, and they are parts of the one change made in all rooms at once. By Pythagoras their squares fit side by side into one bar of fixed length:
+\hd{Copies are free.} Each of the ten undoes itself. Run one of them in all rooms at once. This is a single program, made from the ten in at most 12 steps, so it changes a quiet arrow only a little. How is this change shared by the rooms? For each room $k$ we first \emph{smooth} the arrow: we mix it with what programs in the other rooms make of it, until they hardly change it any more. (A quiet arrow stays almost the same.) Then the copy in room $k$ makes its change. It turns this change into the opposite, and the copies in other rooms leave it alone. So the changes for different rooms are almost perpendicular, like $a$ and $b$ above. What all rooms change at once is what room $k$ changes and what the other rooms add, and this too is perpendicular to the change for room $k$. So all these changes are perpendicular parts of one, and by Pythagoras their squares fit side by side into one fixed bar:
 \pic
 \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
 \foreach \a/\b in {0/1.1,1.1/1.8,1.8/3,3/3.8,3.8/4.8,4.8/5.3,5.3/6.5,6.5/7.2,7.2/8,8/8.5,8.5/9.5,9.5/10.2,10.2/10.8,10.8/11.8} \draw[fill=prog] (\a,0) rectangle (\b,.4);
 \draw[thick] (0,0) rectangle (13,.4); \node[left] at (0,.2) {many rooms}; \node at (12.4,.2) {\footnotesize unused};
 \end{tikzpicture}\epic
-\hd{The end.} \emph{With very many rooms, the average room gets almost nothing.} Do this with $D$ perpendicular arrows of length 1 in $U$: in some room $k$ the copies change the smoothed arrows very little on average. Take out arrows that stay loud there, each perpendicular to the ones before, as long as there are any: fewer than $\frac14D$. What is perpendicular to them in $U$ is a space of dimension more than $\frac34D$. Smoothed, it is much quieter in room $k$ than it needs to be. Now use the switch in one more room. The rectangles are now a little crooked, but $a$ and $b$ still cannot cancel, so the dimension doubles:
+\hd{The end.} \emph{With very many rooms, the average room gets almost nothing.} Do this with $D$ perpendicular arrows of length 1 in $U$: in some room $k$ the copies change the smoothed arrows very little on average. Take out arrows that the copies in room $k$ still change too much, each perpendicular to the ones before, as long as there are any: fewer than $\frac14D$. What is perpendicular to them in $U$ is a space of dimension more than $\frac34D$. Smoothed, it is much quieter in room $k$ than it needs to be. Now use the switch in one more room. The rectangles are now a little crooked, but $a$ and $b$ still cannot cancel. So the dimension doubles, and $a+b$ is not much shorter than $a$ and $b$ and still quiet enough:
 \pic
 \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
 \draw[fill=list] (0,.58) rectangle (6,.98); \node at (3,.78) {a largest quiet space: $D$};
 \draw[fill=list] (0,0) rectangle (4.5,.4); \draw[fill=lamp] (4.5,0) rectangle (9,.4); \node at (2.25,.2) {more than $\frac34D$}; \node at (7.5,.2) {the same, switched}; \node[right] at (9.1,.2) {quiet, seen from room $k$};
 \draw[densely dashed] (6,-.1)--(6,1.1);
 \end{tikzpicture}\epic
-Look from room $k$: a quiet space of dimension more than $\frac32D$. \emph{But the largest had dimension $D$: no such tables exist.}
+Look from room $k$: a quiet space of dimension more than $\frac32D$. \emph{But $D$ was the largest: no such tables exist.}
 
 {\small Left out: how the ten programs are found; that the arrows are the tables themselves; why it does not matter which $D$ perpendicular arrows we take; and how small ``almost'' is. If errors are small only on average, this counting is not enough, and \texttt{lamps.pdf} goes on. The theorem is also proved in Lean, along the lines of \texttt{lamps.pdf}; this page is not.}
 \end{document}
