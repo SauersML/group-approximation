@@ -190,9 +190,11 @@ sources:
     note: >-
       15 December 2026. The earliest source we know for a self-adjoint element of
       an integral group ring with an atom at 1/2. It starts from the same theorem
-      of OpenAI. Remark 9.2 is close to the middle steps of the proof here. It
-      does not speak of Cayley graphs. Found when the proof here was already
-      written; not used, and its proofs were not checked by us.
+      of OpenAI. Remark 9.2 proves the same for matrices, with a small mass, given
+      Proposition 2.2 of OpenAI's determinant paper; the middle steps of the proof
+      here are close to it. The record does not speak of Cayley graphs. Found when the proof here was already
+      written; not used. AI agents checked Remark 9.2 and the main steps of the
+      proof of Theorem A (i) and found no error. The other proofs were not checked.
 
   - title: "A Note on the OpenAI Construction of Counterexamples to the Kaplansky Direct-Finiteness Conjecture"
     authors: ["Andrei Jaikin-Zapirain"]
