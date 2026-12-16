@@ -41,7 +41,8 @@ inner automorphism. That gives a `Z^2` in `D`, which is impossible. For such `D`
 Euler characteristic is zero. There is a partial converse. If a hyperbolic Poincare duality group `D` of dimension 4 is RFRS and has Euler
 characteristic zero, then all its L2-Betti numbers vanish by OpenAI's Singer theorem in dimension four, and by Theorem 5.9 of
 arXiv:2506.14666 a subgroup of finite index maps onto `Z` with kernel a Poincare duality group of dimension 3. We do not know whether a
-hyperbolic Poincare duality group of dimension 4 can have Euler characteristic zero.
+hyperbolic Poincare duality group of dimension 4 can have Euler characteristic zero. For RFRS groups this road closes itself, see Attempt 4: `K` is RFRS too. Such a `K` can
+only be a counterexample if it is not finitely presented.
 
 ## Attempts
 
@@ -76,3 +77,29 @@ cross, and nothing makes the family finite-dimensional. *What would revive it:* 
 minimal, for the action of a duality group on a 3-dimensional complex; or a proof that the stabilizer of a wall in the resulting space with
 measured walls is infinite. Kapovich and Kleiner avoid the crossings in CAT(0) spaces: they choose flats whose boundary
 circles do not cross, and get a small action on an R-tree.
+
+**4. The test in dimension four, for RFRS groups (big-hyp and, independently, ga-tarski, 2026-12-16).** *Tried:* find a hyperbolic, virtually RFRS duality group `D`
+of dimension 4 with Euler characteristic zero, for example a reflection group. *Where it breaks:* the kernel `K` is a subgroup of an RFRS group, so it is RFRS
+too. If it is finitely presented, it is a 3-manifold group by `virtually-rfrs-pd3-groups-are-3-manifold-groups` (under the condition named there), and
+then `D` contains a `Z^2`, as shown above. So `D` has positive Euler characteristic, or `K` is of type FP but not finitely presented. *Right-angled reflection groups, directly:* let `L` be a
+flag triangulation of a homology 3-sphere without induced 4-cycles. Then `16 chi(W_L) = g(L)` with `g(L) = f_1 - 5 f_0 + 16`. The link of an edge is an induced cycle with
+`m >= 5` vertices. Contracting the edge gives a flag triangulation `L'` of the same manifold, and `g(L) = g(L') + m - 4`. By Davis and Okun (*Vanishing theorems and
+conjectures for the l^2-homology of right-angled Coxeter groups*, Geom. Topol. 5 (2001), Theorem 11.2.1) `g(L') >= 0`, so `chi(W_L) >= 1/16`. *What would revive it:* a hyperbolic group
+`D` of this kind that is not virtually RFRS; or a kernel `K` that is not finitely presented. Vanishing of the first L2-Betti number for all duality groups of
+dimension 3, without finite presentation, would exclude the second case.
+
+**5. A 3-manifold of smallest volume (big-hyp; stopped by ga-tarski, 2026-12-16).** *Tried:* for finitely presented orientable `G` there is a closed 3-manifold `M` with a map
+of degree one to `K(G,1)`. Let `V(G)` be the smallest possible sum of the volumes of the hyperbolic pieces of `M`. It is attained, because these volumes are
+well ordered. Every surgery on a knot of `M` that is trivial in `G` gives another such manifold. The hope was that for `G` without `Z^2` a smallest `M` has a summand that
+maps isomorphically to `G`. *What survives:* `V(G) > 0` if `G` is a duality group without `Z^2`, since Seifert pieces have degree zero. *Where it breaks:* nothing in the plan uses duality, and without
+duality the aim is false. Let `N` be a closed hyperbolic 3-manifold and glue a disc to `N` along a long small cancellation word that is not a proper power. The resulting space is
+aspherical (small cancellation, cited from memory), its group is torsion-free and hyperbolic and contains no `Z^2`, its third homology is `Z`, and `N` maps to it with degree one. But its Euler characteristic is 1, so
+the group is not the group of a closed 3-manifold. With `Z^2` volume alone is the wrong measure: `F_3 x S^1 -> F_2 x S^1` (surfaces of genus 3 and 2) has degree one,
+both volumes are zero, and the kernel is large. *What would revive it:* a step in which duality turns an element of the kernel into a surgery that lowers
+the volume. In dimension 2 the simple loop theorem does this. **A test for other plans:** an argument that would also work for the group of `N` with the disc cannot be right.
+
+**6. Known boundaries (ga-limit-space, 2026-12-16).** *Tried:* get the convergence action from a boundary that exists without hyperbolicity. *Where it breaks* (from search excerpts and
+memory, the papers were not read): the Floyd boundary may be a single point, and whether a nontrivial one forces relative hyperbolicity is a problem of Olshanskii,
+Osin and Sapir; two laminations on a circle need an action on a circle first; the Martin boundary with the Green metric is hyperbolic only if the group is; Morse
+boundaries need Morse directions first. Also, a convergence action alone is not enough: subgroups of hyperbolic groups that are not hyperbolic have one. So the condition on the
+cohomology of `B` has to come from duality. *What would revive it:* a construction in which duality produces a direction at infinity.
