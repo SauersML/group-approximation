@@ -210,7 +210,7 @@ theorem exists_dip (hgen : Subgroup.closure Y = ⊤) (χ : G →* Multiplicative
     refine Relation.ReflTransGen.single ⟨by linarith, ?_, y, hy, Or.inl rfl⟩
     rw [value_mul]
     linarith
-  | one => exact ⟨0, le_rfl, fun c g _ => joined_of_eq (mul_one g).symm⟩
+  | one => exact ⟨0, le_rfl, fun _ g _ => joined_of_eq (mul_one g).symm⟩
   | mul x y _ _ hx hy =>
     obtain ⟨D, h0, hD⟩ := hx
     obtain ⟨E, h0', hE⟩ := hy
@@ -241,7 +241,7 @@ theorem exists_replace (hX : X.Finite) (hgen : Subgroup.closure Y = ⊤)
   have hstep : ∀ x ∈ X, ∀ k, c + B ≤ value χ k → Joined Y χ c k (k * x) := by
     intro x hx k hk
     have h1 : D x ≤ B := hB (Set.mem_image_of_mem D hx)
-    exact (hD x c k (by linarith)).2
+    exact (hD x).2 c k (by linarith)
   induction hj with
   | refl => exact Relation.ReflTransGen.refl
   | @tail b d _ hs ih =>
@@ -368,7 +368,7 @@ def Rises (X : Set G) (χ : G →* Multiplicative ℝ) (P : G) : Prop :=
   0 ≤ value χ P ∧ ∀ (c : ℝ) (k : G), c ≤ value χ k → Joined X χ c k (k * P)
 
 theorem rises_one (X : Set G) (χ : G →* Multiplicative ℝ) : Rises X χ 1 :=
-  ⟨(value_one χ).ge, fun c k _ => joined_of_eq (mul_one k).symm⟩
+  ⟨(value_one χ).ge, fun _ k _ => joined_of_eq (mul_one k).symm⟩
 
 theorem Rises.mul {P Q : G} (hP : Rises X χ P) (hQ : Rises X χ Q) : Rises X χ (P * Q) := by
   refine ⟨?_, fun c k hk => ?_⟩

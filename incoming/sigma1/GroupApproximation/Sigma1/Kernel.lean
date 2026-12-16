@@ -139,7 +139,7 @@ theorem conj_down_mem (hq : Odd q) (hab : a * b = b * a) (hce : c * e = e * c)
     calc (a * e)⁻¹ * (a * c) * (e * a) = e⁻¹ * (c * e) * a := by simp [mul_assoc]
       _ = c * a := by
         rw [hce]
-        simp [mul_assoc]
+        simp
   have key : ∀ h : G, h * a * (a * b⁻¹)⁻¹ = h * b := by
     intro h
     calc h * a * (a * b⁻¹)⁻¹ = h * (a * b) * a⁻¹ := by simp [mul_assoc]
@@ -182,13 +182,8 @@ theorem conj_mem_of_closure {G : Type*} [Group G] {S : Set G} {H : Subgroup G} {
     rw [Subgroup.closure_le]
     intro y hy
     rw [SetLike.mem_coe, Subgroup.mem_comap]
-    first
-      | exact h y hy
-      | simpa using h y hy
-  have h2 := Subgroup.mem_comap.mp (hle hx)
-  first
-    | exact h2
-    | simpa using h2
+    exact h y hy
+  exact Subgroup.mem_comap.mp (hle hx)
 
 /-- The elements `g` for which conjugation by `g` and by `g⁻¹` maps `H` into `H`. -/
 def conjStab {G : Type*} [Group G] (H : Subgroup G) : Subgroup G where
@@ -250,7 +245,7 @@ theorem ker_eq_closure {G : Type*} [Group G] {a b c e : G} {q : ℕ} (hq : Odd q
         calc a * (a * b⁻¹) * a⁻¹ = a * (a * (a * b)⁻¹) := by simp [mul_assoc]
           _ = a * b⁻¹ := by
             rw [hab]
-            simp [mul_assoc]
+            simp
       rw [e0]
       exact hp
     · exact hup.1
@@ -263,13 +258,13 @@ theorem ker_eq_closure {G : Type*} [Group G] {a b c e : G} {q : ℕ} (hq : Odd q
         calc a⁻¹ * (a * b⁻¹) * a⁻¹⁻¹ = b⁻¹ * (a * b) * b⁻¹ := by simp [mul_assoc]
           _ = a * b⁻¹ := by
             rw [hab]
-            simp [mul_assoc]
+            simp
       rw [e0]
       exact hp
-    · have e0 : a⁻¹ * (a * e) * a⁻¹⁻¹ = e * a := by simp [mul_assoc]
+    · have e0 : a⁻¹ * (a * e) * a⁻¹⁻¹ = e * a := by simp
       rw [e0]
       exact hdown.1
-    · have e0 : a⁻¹ * (a * c) * a⁻¹⁻¹ = c * a := by simp [mul_assoc]
+    · have e0 : a⁻¹ * (a * c) * a⁻¹⁻¹ = c * a := by simp
       rw [e0]
       exact hdown.2
   generalize Subgroup.closure {a * b⁻¹, a * e, a * c} = H at hle hp hx hy up down ⊢

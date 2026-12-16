@@ -25,12 +25,14 @@ This file has only definitions. It ends with the `Σ¹`-conjecture as a proposit
   > Conjecture 1.1. Let `A_Γ` be an Artin group, then:
   > `Σ¹(A_Γ) = {[χ] ∈ S(A_Γ) | Liv^χ is connected and dominant}`.
 
-* D. H. Kochloukova, arXiv:2009.14269v1, Introduction:
+* D. H. Kochloukova, arXiv:2009.14269v1, Section 2.1:
 
   > By definition `[χ] ∈ Σ¹(G)` if and only if for a Cayley graph `Γ` of `G`, that corresponds to a
   > finite generating set of `G`, the subgraph `Γ_χ` spanned by all vertices in `G_χ` is connected.
 
   Here `G_χ = {g ∈ G | χ(g) ≥ 0}`.
+
+The conjecture was suggested by K. Almeida and D. H. Kochloukova, after results of J. Meier.
 
 ## Conventions
 
