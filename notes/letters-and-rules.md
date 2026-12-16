@@ -43,7 +43,7 @@ So *if one permutation of a set is chosen for each letter, and the rules hold fo
 
 **A warning.** Rules can have consequences that one did not want. Let `G` be a group and `g` an element of it. Add a letter `t` and the rule `t g t^(-1) = 1`. Then `g = 1` in the new group. ("Add to a group `G`" means: the letters are all elements of `G` and `t`, and the rules are all products `g h = k` that hold in `G` and the new rules.) So one always has to ask whether `G` is still inside. For one important kind of rules it is: [Rooms and doors](rooms-and-doors.md).
 
-**Every group is of this kind.** Take letters for some elements that generate it, and as rules all words that are 1 in the group. Mostly much shorter lists do. But a short list does not make a group easy: for some finite lists no program can tell which words are 1 (Novikov, Boone). This we only quote.
+**Every group is of this kind.** Take letters for some elements that generate it, and as rules all words that are 1 in the group. Mostly much shorter lists do. But a short list does not make a group easy: for some finite lists no program can tell which words are 1 (Novikov, Boone). A later page proves this: [Groups that run programs](groups-that-run-programs.md).
 
 ## Two places where free groups hide
 
