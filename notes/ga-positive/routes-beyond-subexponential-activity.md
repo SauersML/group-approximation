@@ -50,12 +50,10 @@ conjugate over the rationals, so modulo a coprime number the orbit is a graph an
   residually finite, approximate actions are needed. Not written down.
 - *Letterwise groups* `V_d(H)`, `H <= Sym(d)` finite, are settled in the literature: they embed in `V` (Bodart, D'Angeli, Perego and Rodaro, arXiv:2608.02111, Theorem B), so they are sofic.
 
-## 2V embeds in no V_d(G) (sketch by a referee agent, not reviewed)
+## 2V embeds in no V_d(G)
 
-Found while looking for a contradiction to the amenable theorem; `G` is any self-similar group. Let `nu(g)` be the number of classes of maps `u -> pu`, modulo `G`, that `g` moves out of or into this set, and `tau(g) = lim nu(g^n)/n`, which is invariant under conjugation.
+Now proved in a shorter way, for all groups of almost automorphisms of regular trees: `brin-2v-maps-trivially-to-almost-tree-automorphisms`. The first sketch, with translation numbers, is described in the section on attempts there.
 
-1. A finitely generated subgroup of `V_d(G)` either contains an element with `tau > 0`, or has a finite-index subgroup that embeds in some `G^n` and so is residually finite.
-2. For a clopen set `S` in the first coordinate let `a_S` in `2V` act as `a` in `V` on the second coordinate over `S`. For proper nonempty `S` all `a_S` are conjugate, so `tau(a_S)` is a constant `t`. For disjoint `S_1,...,S_n` the products of the `a_(S_i)` over
-   nonempty subsets all have this same value.
-3. On `Z^n` the function `tau` is a finite sum of `w_j |phi_j|` with integer-valued homomorphisms `phi_j` and `w_j >= 1`. Averaging over random subsets gives `t >= c sqrt(n)` for all `n`, if `t > 0`. So `t = 0`.
-4. The copy `{a_S : a in V}` of `V` is not residually finite, which contradicts 1.
+## Non-amenable G
+
+The general question is the open claim `self-similar-rn-groups-are-sofic`. Its section on attempts lists what was tried for non-amenable `G`, where it breaks and what would revive it.
