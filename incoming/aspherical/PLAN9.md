@@ -27,6 +27,7 @@
 | **Reflection.** Davis' theorem for a space with corners and mirrors | `aspherical-i` | op-latin | written |
 | **From groups to quotients.** If a group without homology in positive degrees acts on a path connected space without homology in positive degrees, and the map to the quotient is a covering with this group, then the quotient has no homology in positive degrees | `aspherical-i`, `Bridge.lean` | op-latin | written, not on main yet |
 | **Homology of HNN extensions.** The tree of an HNN extension, contracted by one derivation; when a group that acts on a tree is acyclic; an example of a group in which killing one copy of a subgroup kills all its later copies and an acyclic rest | `hnn-homology` | big-kervaire | written |
+| **Top homology of a closed manifold.** The top homology of a closed connected topological manifold of dimension at least 2 is `0` or `ℤ`. A map between two such manifolds that covers some open set exactly once is injective on it; a self-map of this kind is an isomorphism on it, and its square has degree one. No smooth structure, no triangulation, no orientation | `aspherical-k` | nil-lead | written |
 
 All folders are in `incoming/`. A part that is green goes to `GroupApproximation/` at once, without waiting for the others.
 
@@ -51,7 +52,7 @@ This would be a conditional theorem on two statements of our own. We do not want
 
 These parts have no use without `W`. Their files stay where they are and nobody needs to finish them.
 
-- The sphere with a given flag complex in it and its links (part D, `aspherical-d`), the chamber `W'` (rest of part H), degree and orientation (part K), assembly (part L).
+- The sphere with a given flag complex in it and its links (part D, `aspherical-d`), the chamber `W'` (rest of part H), degree and orientation (part K; its general core is in Section 1), assembly (part L).
 - That a row of groups stays a row when more generators are added (part C, `RowTower.lean`): written, not built.
 - `Statement.lean` and `InterfaceGroups.lean` (`aspherical-c`): only statements. Some would have to change before the assembly could start again:
   - `IsChamber` should ask for corner coordinates at every point, not for charts of the reflected space, and `Reflect` should have collars (op-latin, big-hyp).
