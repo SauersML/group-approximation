@@ -41,14 +41,18 @@ factors `Z` make a central sequence, so `L(G)` has property Gamma; `L(G * Z)` do
   (`no-free-absorption-when-first-betti-vanishes`).
 - *Both directions* for finitely generated torsion-free 3-manifold groups
   (`three-manifold-factor-absorbs-iff-euler-negative`).
+- *Absorption* for closed surface groups with negative Euler characteristic (Shlyakhtenko, arXiv:2609.11074v1,
+  Corollary 1 and Theorem 4), and for the amalgam of `F_n`, `n >= 2`, with any countable group `Gamma` along
+  `g = h`, if `g` is not a proper power in `F_n` and `h` has infinite order in `Gamma`: its algebra is
+  `L(F_2) * L(Gamma)` (arXiv:2610.19590v2, Proposition 7.1). Many of these groups are one-ended.
 - *Conversely* for free products of two infinite groups (Shlyakhtenko, arXiv:2610.19590), and for torsion-free
   groups with the strong Atiyah property whose exponentially decaying cocycles are
   dense (`decaying-l2-cocycles-give-free-absorption`), for example if
   `H^2(G; l^2(G))` is Hausdorff.
 
 Where I looked (2026-12-15 and 16): arXiv:2610.19590v2, arXiv:2305.19463, the OpenAI paper, the newest arXiv
-papers on free group factors, and web searches, Zenodo included. No other result on one-ended
-groups was found.
+papers on free group factors, and web searches, Zenodo included. Apart from the results listed
+above we found none on one-ended groups.
 
 **Tests.** The equivalence passes the following ones, all with first L2-Betti number zero
 and no absorption, and without any use of soficity: groups with property (T), products

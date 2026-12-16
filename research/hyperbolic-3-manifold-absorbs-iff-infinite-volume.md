@@ -22,6 +22,11 @@ Think of a manifold of infinite volume as one with room at infinity: it has an e
 says that this room is exactly what lets the operator algebra swallow a free factor.
 In a manifold of finite volume every end, if there is one, is a cusp, and the algebra does not absorb.
 
+**Known before.** For free groups absorption is the isomorphism of all free group factors
+(`free-group-factors-are-all-isomorphic`). For closed surface groups and for some amalgams over a cyclic
+subgroup it follows from work of Shlyakhtenko (arXiv:2609.11074 and arXiv:2610.19590). The
+exact statements are in `three-manifold-factor-absorbs-iff-euler-negative`.
+
 **The two assumptions.** Abelian groups (`1`, `Z`, `Z^2`) have quotients of infinite volume and do
 not absorb, since `L(G)` is abelian. Finite generation is used to have a compact core; for infinitely generated `G`,
 whose quotient always has infinite volume, the question is open here.

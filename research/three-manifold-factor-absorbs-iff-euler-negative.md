@@ -33,16 +33,30 @@ Closed aspherical manifolds and knot complements have `chi = 0` and do not absor
 arXiv:2305.19463 asks: if a group has positive first L2-Betti number, does its von Neumann algebra
 have a finite index subalgebra that is a free product? For the groups of the
 theorem the answer is yes, without passing to finite index, and one free factor can be
-`L(Z)`. In general the question stays open. (Searched 2026-12-16: our graph, arXiv, the web
-including Zenodo, for this question and for absorption by one-ended groups. We found no
-earlier answer.)
+`L(Z)`. In general the question stays open.
+
+Part of this was known. Free products need no proof. For the groups of closed surfaces
+with negative Euler characteristic, and for many amalgams of a free group with another group over a
+cyclic subgroup, the answer is yes by earlier work of Shlyakhtenko, listed below. The new cases are the other
+one-ended groups. Examples are the groups of compact hyperbolic manifolds with nonempty totally geodesic
+boundary: they do not split over any cyclic subgroup, so they are neither surface groups nor such
+amalgams. (Searched 2026-12-16: our graph, arXiv, the web including Zenodo, for this question and
+for absorption by one-ended groups. We found no earlier answer for these other groups.)
 
 **Where each part comes from.**
 
 - *Free products:* Shlyakhtenko, arXiv:2610.19590.
-- *One-ended groups with `chi < 0`:* a hyperbolic piece of the torus decomposition carries the
+- *Some one-ended groups, before this page and by another method:* Shlyakhtenko. If `S` is a
+  closed surface with `chi(S) < 0`, then `L(pi_1(S)) = L(F_r)` with `r = 1 - chi(S)` (arXiv:2609.11074v1,
+  Corollary 1 and Theorem 4). An orientable interval bundle over `S` makes this a case of the theorem. If
+  `g` in `F_n`, `n >= 2`, is not a proper power and `h` in `Gamma` has infinite order, then the amalgam of
+  `F_n` and `Gamma` along `g = h` has the von Neumann algebra `L(F_2) * L(Gamma)`
+  (arXiv:2610.19590v2, Proposition 7.1). This covers the doubles of `F_n` along `g`, and it
+  can be iterated. Such an amalgam is a case of the theorem when it is a torsion-free 3-manifold group.
+  In both cases absorption follows because all free group factors are isomorphic.
+- *All one-ended groups with `chi < 0`:* a hyperbolic piece of the torus decomposition carries the
   cocycles, `decaying-cocycles-dense-for-cusped-kleinian-groups`; they extend to `G`, and
   `free-absorption-from-cocycles-seen-by-a-subgroup` applies.
 - *`chi >= 0`:* strong 1-boundedness, `no-free-absorption-when-first-betti-vanishes`.
 
-The theorem that all free group factors are isomorphic is not used for one-ended groups.
+Our proof for one-ended groups does not use the theorem that all free group factors are isomorphic.
