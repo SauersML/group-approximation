@@ -1,238 +1,275 @@
-import GroupApproximation.HomotopyDomination.Retract
+import GroupApproximation.HopfDegreeOne.ConvexUnion
 
 /-!
-# Finite complexes as polyhedra in `ℝⁿ`
+# A finite complex as a polyhedron in Euclidean space
 
-`L.space` consists of functions on the vertices with largest value `1`.  Mathlib's
-`Geometry.SimplicialComplex` is a set of simplices in a vector space.  Here the vertices of `L` go
-to the standard basis of `ℝⁿ`, where `n` is the number of vertices, and a face goes to the convex
-hull of its vertices.  Division by the sum of all values takes `L.space` homeomorphically to the
-union of these simplices (`exists_geometric`).
+`FinComplex.space` realizes a finite simplicial complex in `V → ℝ`, normalized by largest value `1`.
+`PolyhedraAnswer` speaks of Mathlib's `Geometry.SimplicialComplex` in `ℝⁿ`.  This file goes from one
+to the other.
+
+* `geometric L`: the complex in `ℝⁿ`, with `n` the number of vertices, whose vertices are the
+  standard basis vectors.
+* `mem_space_geometric`: its points are the points with nonnegative coordinates and sum `1` whose
+  coordinates vanish outside a face.
+* `homeomorphGeometric`: `L.space` is homeomorphic to it.  One map divides by the sum of the
+  coordinates, the other by the largest coordinate.
+* `exists_geometric`: the statement in the form in which it is used.
 -/
 
 namespace GroupApproximation.HomotopyDomination
 
-open Topology HopfDegreeOne
-
-namespace Geom
-
-/-- The space `ℝⁿ`, where `n` is the number of elements of `V`. -/
-abbrev Eu (V : Type) [Fintype V] : Type := EuclideanSpace ℝ (Fin (Fintype.card V))
+open HopfDegreeOne
 
 variable {V : Type} [Fintype V]
 
-/-! ## Vertices and coordinates -/
+/-! ## The vertices -/
 
-/-- The vertex `v` as a vector of the standard basis. -/
-noncomputable def vertex : V ↪ Eu V where
-  toFun v := EuclideanSpace.basisFun (Fin (Fintype.card V)) ℝ (Fintype.equivFin V v)
-  inj' := by
-    have h := (EuclideanSpace.basisFun (Fin (Fintype.card V)) ℝ).orthonormal.linearIndependent
-    exact h.injective.comp (Fintype.equivFin V).injective
+/-- The standard basis vector of the vertex `v`. -/
+noncomputable def vertex (v : V) : EuclideanSpace ℝ (Fin (Fintype.card V)) :=
+  EuclideanSpace.single (Fintype.equivFin V v) (1 : ℝ)
 
-/-- The coordinate that belongs to the vertex `v`. -/
-noncomputable def coord (v : V) : Eu V →L[ℝ] ℝ := EuclideanSpace.proj (Fintype.equivFin V v)
+theorem vertex_self (v : V) : vertex v (Fintype.equivFin V v) = 1 := by
+  unfold vertex
+  rw [PiLp.single_apply, if_pos rfl]
 
-theorem coord_apply (v : V) (y : Eu V) : coord v y = y (Fintype.equivFin V v) := rfl
+theorem vertex_ne {u v : V} (h : u ≠ v) : vertex v (Fintype.equivFin V u) = 0 := by
+  unfold vertex
+  rw [PiLp.single_apply, if_neg fun h' ↦ h ((Fintype.equivFin V).injective h')]
 
-theorem coord_vertex [DecidableEq V] (v w : V) :
-    coord v (vertex w) = if v = w then (1 : ℝ) else 0 := by
-  change EuclideanSpace.basisFun (Fin (Fintype.card V)) ℝ (Fintype.equivFin V w)
-    (Fintype.equivFin V v) = _
-  rw [EuclideanSpace.basisFun_apply, EuclideanSpace.single_apply]
-  by_cases h : v = w
-  · rw [if_pos h, if_pos (congrArg _ h)]
-  · rw [if_neg h, if_neg fun h' ↦ h ((Fintype.equivFin V).injective h')]
+/-- The coordinates of a combination of the vertices are its coefficients. -/
+theorem sum_smul_vertex_apply (c : V → ℝ) (u : V) :
+    (∑ v, c v • vertex v) (Fintype.equivFin V u) = c u := by
+  rw [WithLp.ofLp_sum, Finset.sum_apply, Finset.sum_eq_single u]
+  · rw [PiLp.smul_apply, vertex_self, smul_eq_mul, mul_one]
+  · intro v _ hvu
+    rw [PiLp.smul_apply, vertex_ne hvu.symm, smul_eq_mul, mul_zero]
+  · exact fun h ↦ absurd (Finset.mem_univ u) h
 
-theorem ext_coord {y z : Eu V} (h : ∀ v, coord v y = coord v z) : y = z := by
-  refine PiLp.ext fun j ↦ ?_
-  have h1 := h ((Fintype.equivFin V).symm j)
-  rwa [coord_apply, coord_apply, Equiv.apply_symm_apply] at h1
+/-- Every point is the combination of the vertices with its own coordinates. -/
+theorem sum_coord_smul_vertex (p : EuclideanSpace ℝ (Fin (Fintype.card V))) :
+    ∑ v : V, p (Fintype.equivFin V v) • vertex v = p := by
+  refine PiLp.ext fun i ↦ ?_
+  obtain ⟨u, rfl⟩ := (Fintype.equivFin V).surjective i
+  exact sum_smul_vertex_apply (fun v ↦ p (Fintype.equivFin V v)) u
 
-theorem coord_sum (s : Finset V) (a : V → ℝ) (w : V) (hw : w ∉ s → a w = 0) :
-    coord w (∑ v ∈ s, a v • vertex v) = a w := by
-  classical
-  have h1 : ∀ v, coord w (a v • vertex v) = if w = v then a v else 0 := by
-    intro v
-    rw [map_smul, coord_vertex, smul_eq_mul, mul_ite, mul_one, mul_zero]
-  rw [map_sum, Finset.sum_congr rfl fun v _ ↦ h1 v, Finset.sum_ite_eq]
-  by_cases h : w ∈ s
-  · rw [if_pos h]
-  · rw [if_neg h, hw h]
+theorem linearIndependent_vertex : LinearIndependent ℝ (vertex (V := V)) := by
+  refine Fintype.linearIndependent_iff.2 fun c hc u ↦ ?_
+  exact (sum_smul_vertex_apply c u).symm.trans
+    (congrArg (fun p : EuclideanSpace ℝ (Fin (Fintype.card V)) ↦ p (Fintype.equivFin V u)) hc)
 
-theorem affineIndependent_map (t : Finset V) :
-    AffineIndependent ℝ ((↑) : (t.map vertex : Finset (Eu V)) → Eu V) := by
-  have h1 : AffineIndependent ℝ (vertex : V → Eu V) :=
-    ((EuclideanSpace.basisFun (Fin (Fintype.card V)) ℝ).orthonormal.linearIndependent.comp
-      (Fintype.equivFin V) (Fintype.equivFin V).injective).affineIndependent
-  have h2 : ((t.map vertex : Finset (Eu V)) : Set (Eu V)) ⊆ Set.range (vertex : V → Eu V) := by
-    intro x hx
-    obtain ⟨v, -, rfl⟩ := Finset.mem_map.mp (Finset.mem_coe.mp hx)
-    exact ⟨v, rfl⟩
-  have h3 : AffineIndependent ℝ
-      (fun x ↦ x : ((t.map vertex : Finset (Eu V)) : Set (Eu V)) → Eu V) := h1.range.mono h2
-  exact h3
+/-! ## The complex -/
 
-/-! ## The simplex of a set of vertices -/
-
-/-- The points of the simplex with vertices `s`, by their coordinates. -/
-theorem mem_simplex (s : Finset V) (y : Eu V) :
-    y ∈ convexHull ℝ ((s.map vertex : Finset (Eu V)) : Set (Eu V)) ↔
-      (∀ v, 0 ≤ coord v y) ∧ ∑ v, coord v y = 1 ∧ ∀ v, v ∉ s → coord v y = 0 := by
-  classical
-  constructor
-  · intro hy
-    have hC : Convex ℝ {y : Eu V | (∀ v, 0 ≤ coord v y) ∧ ∑ v, coord v y = 1 ∧
-        ∀ v, v ∉ s → coord v y = 0} := by
-      intro y hy z hz a b ha hb hab
-      have h : ∀ v, coord v (a • y + b • z) = a * coord v y + b * coord v z := by
-        intro v
-        rw [map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul]
-      refine ⟨fun v ↦ ?_, ?_, fun v hv ↦ ?_⟩
-      · rw [h]
-        exact add_nonneg (mul_nonneg ha (hy.1 v)) (mul_nonneg hb (hz.1 v))
-      · rw [Finset.sum_congr rfl fun v _ ↦ h v, Finset.sum_add_distrib, ← Finset.mul_sum,
-          ← Finset.mul_sum, hy.2.1, hz.2.1, mul_one, mul_one, hab]
-      · rw [h, hy.2.2 v hv, hz.2.2 v hv, mul_zero, mul_zero, add_zero]
-    refine convexHull_min ?_ hC hy
-    intro x hx
-    obtain ⟨w, hw, rfl⟩ := Finset.mem_map.mp (Finset.mem_coe.mp hx)
-    refine ⟨fun v ↦ ?_, ?_, fun v hv ↦ ?_⟩
-    · rw [coord_vertex]
-      split_ifs
-      · exact zero_le_one
-      · exact le_rfl
-    · rw [Finset.sum_congr rfl fun v _ ↦ coord_vertex v w, Finset.sum_ite_eq',
-        if_pos (Finset.mem_univ w)]
-    · rw [coord_vertex, if_neg fun h ↦ hv (h ▸ hw)]
-  · rintro ⟨h0, h1, h2⟩
-    have h3 : ∑ v ∈ s, coord v y • vertex v = y :=
-      ext_coord fun w ↦ coord_sum s (fun v ↦ coord v y) w (h2 w)
-    have h4 : ∑ v ∈ s, coord v y = 1 :=
-      (Finset.sum_subset (Finset.subset_univ s) fun v _ hv ↦ h2 v hv).trans h1
-    have h5 := (convex_convexHull ℝ ((s.map vertex : Finset (Eu V)) : Set (Eu V))).sum_mem
-      (t := s) (w := fun v ↦ coord v y) (z := fun v ↦ vertex v) (fun v _ ↦ h0 v) h4
-      fun v hv ↦ subset_convexHull ℝ _ (Finset.mem_coe.mpr (Finset.mem_map_of_mem vertex hv))
-    rwa [h3] at h5
-
-variable (L : FinComplex V)
-
-/-- The simplices of the faces of `L`. -/
-noncomputable def complex : Geometry.SimplicialComplex ℝ (Eu V) where
-  faces := {t | t.Nonempty ∧ ∃ s ∈ L.faces, t = s.map vertex}
+/-- The nonempty faces of `L`, as one of Mathlib's abstract complexes. -/
+def abstractComplex (L : FinComplex V) : PreAbstractSimplicialComplex V where
+  faces := {s | s ∈ L.faces ∧ s.Nonempty}
   isRelLowerSet_faces := by
-    rintro t ⟨ht, s, hs, rfl⟩
-    refine ⟨ht, fun t' ht' hne ↦ ⟨hne, ?_⟩⟩
-    obtain ⟨u, hu, rfl⟩ := Finset.subset_map_iff.mp ht'
-    exact ⟨u, L.down_closed hs hu, rfl⟩
-  indep := @fun t ht ↦ by
-    obtain ⟨-, s, -, rfl⟩ := ht
-    exact affineIndependent_map s
-  inter_subset_convexHull := @fun t t' ht ht' ↦ by
-    obtain ⟨-, s, -, rfl⟩ := ht
-    obtain ⟨-, s', -, rfl⟩ := ht'
-    exact ((affineIndependent_map (Finset.univ : Finset V)).convexHull_inter
-      (Finset.map_subset_map.mpr (Finset.subset_univ s))
-      (Finset.map_subset_map.mpr (Finset.subset_univ s'))).symm.subset
+    intro s hs
+    exact ⟨hs.2, fun t hts ht ↦ ⟨L.down_closed hs.1 hts, ht⟩⟩
 
-theorem finite_faces : (complex L).faces.Finite := by
-  refine ((Set.toFinite L.faces).image fun s ↦ s.map vertex).subset ?_
-  rintro _ ⟨-, s, hs, rfl⟩
-  exact ⟨s, hs, rfl⟩
+open Classical in
+/-- The complex `L` on the standard basis vectors of `ℝⁿ`. -/
+noncomputable def geometric (L : FinComplex V) :
+    Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin (Fintype.card V))) :=
+  Geometry.SimplicialComplex.ofAffineIndependent ((abstractComplex L).map vertex) (by
+    refine linearIndependent_vertex.affineIndependent.range.mono fun x hx ↦ ?_
+    obtain ⟨s, hs, hxs⟩ := Set.mem_iUnion₂.1 hx
+    obtain ⟨t, _, rfl⟩ := hs
+    obtain ⟨v, _, rfl⟩ := Finset.mem_image.1 (Finset.mem_coe.1 hxs)
+    exact Set.mem_range_self v)
+
+theorem finite_faces_geometric (L : FinComplex V) : (geometric L).faces.Finite :=
+  (Set.toFinite (abstractComplex L).faces).image _
+
+theorem exists_of_mem_faces_geometric {L : FinComplex V}
+    {s : Finset (EuclideanSpace ℝ (Fin (Fintype.card V)))} (hs : s ∈ (geometric L).faces) :
+    ∃ t ∈ L.faces, (s : Set (EuclideanSpace ℝ (Fin (Fintype.card V)))) = vertex '' (t : Set V) := by
+  classical
+  obtain ⟨t, ht, rfl⟩ := hs
+  exact ⟨t, ht.1, Finset.coe_image⟩
+
+theorem exists_mem_faces_geometric {L : FinComplex V} {t : Finset V} (ht : t ∈ L.faces)
+    (hne : t.Nonempty) : ∃ s ∈ (geometric L).faces,
+      (s : Set (EuclideanSpace ℝ (Fin (Fintype.card V)))) = vertex '' (t : Set V) := by
+  classical
+  exact ⟨_, ⟨t, ⟨ht, hne⟩, rfl⟩, Finset.coe_image⟩
+
+/-! ## Its points -/
+
+/-- The points of the simplex spanned by the vertices in `t`. -/
+def simplexPoints (t : Finset V) : Set (EuclideanSpace ℝ (Fin (Fintype.card V))) :=
+  {p | (∀ v, 0 ≤ p (Fintype.equivFin V v)) ∧ ∑ v, p (Fintype.equivFin V v) = 1 ∧
+    ∀ v, v ∉ t → p (Fintype.equivFin V v) = 0}
+
+theorem convex_simplexPoints (t : Finset V) : Convex ℝ (simplexPoints t) := by
+  intro p hp q hq a c ha hc hac
+  have hval : ∀ v, (a • p + c • q) (Fintype.equivFin V v) =
+      a * p (Fintype.equivFin V v) + c * q (Fintype.equivFin V v) := fun _ ↦ rfl
+  refine ⟨fun v ↦ ?_, ?_, fun v hv ↦ ?_⟩
+  · rw [hval]
+    exact add_nonneg (mul_nonneg ha (hp.1 v)) (mul_nonneg hc (hq.1 v))
+  · rw [Finset.sum_congr rfl fun v _ ↦ hval v, Finset.sum_add_distrib, ← Finset.mul_sum,
+      ← Finset.mul_sum, hp.2.1, hq.2.1, mul_one, mul_one, hac]
+  · rw [hval, hp.2.2 v hv, hq.2.2 v hv, mul_zero, mul_zero, add_zero]
+
+theorem vertex_mem_simplexPoints {t : Finset V} {v : V} (hv : v ∈ t) :
+    vertex v ∈ simplexPoints t := by
+  refine ⟨fun u ↦ ?_, ?_, fun u hu ↦ vertex_ne fun h ↦ hu (h ▸ hv)⟩
+  · by_cases h : u = v
+    · rw [h, vertex_self]
+      exact zero_le_one
+    · exact (vertex_ne h).ge
+  · rw [Finset.sum_eq_single v (fun u _ hu ↦ vertex_ne hu)
+      fun h ↦ absurd (Finset.mem_univ v) h, vertex_self]
+
+theorem convexHull_vertex_image {t : Finset V} (ht : t.Nonempty) :
+    convexHull ℝ (vertex '' (t : Set V)) = simplexPoints t := by
+  classical
+  refine Set.Subset.antisymm (convexHull_min ?_ (convex_simplexPoints t)) fun p hp ↦ ?_
+  · rintro _ ⟨v, hv, rfl⟩
+    exact vertex_mem_simplexPoints (Finset.mem_coe.1 hv)
+  · obtain ⟨u, hu⟩ := ht
+    have hsum : p = ∑ v : V, p (Fintype.equivFin V v) • vertex (if v ∈ t then v else u) := by
+      refine (sum_coord_smul_vertex p).symm.trans (Finset.sum_congr rfl fun v _ ↦ ?_)
+      split_ifs with hv
+      · rfl
+      · rw [hp.2.2 v hv, zero_smul, zero_smul]
+    rw [hsum]
+    refine (convex_convexHull ℝ _).sum_mem (fun v _ ↦ hp.1 v) hp.2.1 fun v _ ↦
+      subset_convexHull ℝ _ (Set.mem_image_of_mem _ ?_)
+    split_ifs with hv
+    · exact Finset.mem_coe.2 hv
+    · exact Finset.mem_coe.2 hu
+
+/-- The points of `geometric L`. -/
+theorem mem_space_geometric {L : FinComplex V} {p : EuclideanSpace ℝ (Fin (Fintype.card V))} :
+    p ∈ (geometric L).space ↔ ∃ t ∈ L.faces, p ∈ simplexPoints t := by
+  constructor
+  · intro hp
+    obtain ⟨s, hs, hps⟩ := Geometry.SimplicialComplex.mem_space_iff.1 hp
+    have hne := Geometry.SimplicialComplex.nonempty_of_mem_faces hs
+    obtain ⟨t, ht, hst⟩ := exists_of_mem_faces_geometric hs
+    have htne : t.Nonempty := by
+      obtain ⟨x, hx⟩ := hne
+      have hx' : x ∈ vertex '' (t : Set V) := by
+        rw [← hst]
+        exact Finset.mem_coe.2 hx
+      obtain ⟨v, hv, _⟩ := hx'
+      exact ⟨v, Finset.mem_coe.1 hv⟩
+    rw [hst, convexHull_vertex_image htne] at hps
+    exact ⟨t, ht, hps⟩
+  · rintro ⟨t, ht, hp⟩
+    have htne : t.Nonempty := by
+      by_contra hcon
+      have h0 : ∑ v, p (Fintype.equivFin V v) = 0 :=
+        Finset.sum_eq_zero fun v _ ↦ hp.2.2 v fun hv ↦ hcon ⟨v, hv⟩
+      exact one_ne_zero (hp.2.1.symm.trans h0)
+    obtain ⟨s, hs, hst⟩ := exists_mem_faces_geometric ht htne
+    refine Geometry.SimplicialComplex.mem_space_iff.2 ⟨s, hs, ?_⟩
+    rw [hst, convexHull_vertex_image htne]
+    exact hp
 
 /-! ## The homeomorphism -/
 
-theorem total_pos {x : V → ℝ} (hx : x ∈ L.space) : 0 < ∑ v, x v := by
-  obtain ⟨h0, ⟨v, hv⟩, -⟩ := hx
-  exact Finset.sum_pos' (fun w _ ↦ (h0 w).1) ⟨v, Finset.mem_univ v, by rw [hv]; exact one_pos⟩
+theorem sum_pos_of_mem_space {L : FinComplex V} {x : V → ℝ} (hx : x ∈ L.space) :
+    0 < ∑ v, x v := by
+  obtain ⟨v, hv⟩ := hx.2.1
+  exact Finset.sum_pos' (fun w _ ↦ (hx.1 w).1) ⟨v, Finset.mem_univ v, by rw [hv]; exact one_pos⟩
 
-/-- Division by the sum of all values. -/
-noncomputable def toEu (x : L.space) : Eu V := ∑ v, (x.1 v / ∑ w, x.1 w) • vertex v
+/-- Divide by the sum of the coordinates. -/
+noncomputable def toGeometric (x : V → ℝ) : EuclideanSpace ℝ (Fin (Fintype.card V)) :=
+  ∑ v, ((∑ w, x w)⁻¹ * x v) • vertex v
 
-theorem coord_toEu (x : L.space) (v : V) : coord v (toEu L x) = x.1 v / ∑ w, x.1 w :=
-  coord_sum Finset.univ (fun v ↦ x.1 v / ∑ w, x.1 w) v fun h ↦ absurd (Finset.mem_univ v) h
+theorem toGeometric_apply (x : V → ℝ) (v : V) :
+    toGeometric x (Fintype.equivFin V v) = (∑ w, x w)⁻¹ * x v :=
+  sum_smul_vertex_apply (fun v ↦ (∑ w, x w)⁻¹ * x v) v
 
-theorem continuous_toEu : Continuous (toEu L) := by
-  have h : ∀ v, Continuous fun x : L.space ↦ x.1 v := fun v ↦
-    (continuous_apply v).comp continuous_subtype_val
-  exact continuous_finset_sum _ fun v _ ↦ ((h v).div (continuous_finset_sum _ fun w _ ↦ h w)
-    fun x ↦ (total_pos L x.2).ne').smul continuous_const
+theorem toGeometric_mem {L : FinComplex V} {x : V → ℝ} (hx : x ∈ L.space) :
+    toGeometric x ∈ (geometric L).space := by
+  have hpos := sum_pos_of_mem_space hx
+  obtain ⟨t, ht, hxt⟩ := hx.2.2
+  refine mem_space_geometric.2 ⟨t, ht, fun v ↦ ?_, ?_, fun v hv ↦ ?_⟩
+  · rw [toGeometric_apply]
+    exact mul_nonneg (inv_nonneg.2 hpos.le) (hx.1 v).1
+  · rw [Finset.sum_congr rfl fun v _ ↦ toGeometric_apply x v, ← Finset.mul_sum,
+      inv_mul_cancel₀ hpos.ne']
+  · have h0 : x v = 0 := le_antisymm (not_lt.1 fun h ↦ hv (hxt v h)) (hx.1 v).1
+    rw [toGeometric_apply, h0, mul_zero]
 
-theorem injective_toEu : Function.Injective (toEu L) := by
-  intro x y hxy
-  have hx := total_pos L x.2
-  have hy := total_pos L y.2
-  have h : ∀ v, x.1 v / ∑ w, x.1 w = y.1 v / ∑ w, y.1 w := fun v ↦ by
-    rw [← coord_toEu, ← coord_toEu, hxy]
-  have hT : ∑ w, x.1 w = ∑ w, y.1 w := by
-    obtain ⟨v, hv⟩ := x.2.2.1
-    obtain ⟨w, hw⟩ := y.2.2.1
-    have h1 := h v
-    have h2 := h w
-    rw [hv] at h1
-    rw [hw] at h2
-    have h3 : 1 / ∑ w, x.1 w ≤ 1 / ∑ w, y.1 w := by
-      rw [h1]
-      exact (div_le_div_iff_of_pos_right hy).mpr (y.2.1 v).2
-    have h4 : 1 / ∑ w, y.1 w ≤ 1 / ∑ w, x.1 w := by
-      rw [← h2]
-      exact (div_le_div_iff_of_pos_right hx).mpr (x.2.1 w).2
-    exact le_antisymm ((one_div_le_one_div hy hx).mp h4) ((one_div_le_one_div hx hy).mp h3)
-  refine Subtype.ext (funext fun v ↦ ?_)
-  have h1 := h v
-  rw [hT] at h1
-  exact (div_left_inj' hy.ne').mp h1
+/-- The coordinates of a point, as a function on the vertices. -/
+noncomputable def coords (p : EuclideanSpace ℝ (Fin (Fintype.card V))) : V → ℝ :=
+  fun v ↦ p (Fintype.equivFin V v)
 
-theorem range_toEu : Set.range (toEu L) = (complex L).space := by
-  ext y
-  rw [Geometry.SimplicialComplex.mem_space_iff]
-  constructor
-  · rintro ⟨x, rfl⟩
-    have hT := total_pos L x.2
-    obtain ⟨v, hv⟩ := x.2.2.1
-    obtain ⟨s, hs, hsx⟩ := x.2.2.2
-    have hvs : v ∈ s := hsx v (by rw [hv]; exact one_pos)
-    refine ⟨s.map vertex, ⟨⟨vertex v, Finset.mem_map_of_mem vertex hvs⟩, s, hs, rfl⟩,
-      (mem_simplex s _).mpr ⟨fun w ↦ ?_, ?_, fun w hw ↦ ?_⟩⟩
-    · rw [coord_toEu]
-      exact div_nonneg (x.2.1 w).1 hT.le
-    · rw [Finset.sum_congr rfl fun w _ ↦ coord_toEu L x w, ← Finset.sum_div]
-      exact div_self hT.ne'
-    · have h1 : x.1 w = 0 := le_antisymm (not_lt.mp fun h ↦ hw (hsx w h)) (x.2.1 w).1
-      rw [coord_toEu, h1, zero_div]
-  · rintro ⟨_, ⟨-, s, hs, rfl⟩, hy⟩
-    obtain ⟨h0, h1, h2⟩ := (mem_simplex s y).mp hy
-    have hne : (Finset.univ : Finset V).Nonempty :=
-      Finset.nonempty_of_sum_ne_zero (f := fun v ↦ coord v y) (by rw [h1]; exact one_ne_zero)
-    obtain ⟨m, -, hm⟩ := Finset.exists_max_image Finset.univ (fun v ↦ coord v y) hne
-    have hpos : 0 < coord m y := by
-      by_contra h
-      have h3 : ∑ v, coord v y ≤ 0 := Finset.sum_nonpos fun v hv ↦ (hm v hv).trans (not_lt.mp h)
-      rw [h1] at h3
-      exact absurd h3 (not_le.mpr one_pos)
-    have hx : (fun v ↦ coord v y / coord m y) ∈ L.space := by
-      change (∀ v, 0 ≤ coord v y / coord m y ∧ coord v y / coord m y ≤ 1) ∧
-        (∃ v, coord v y / coord m y = 1) ∧ ∃ s ∈ L.faces, ∀ v, 0 < coord v y / coord m y → v ∈ s
-      refine ⟨fun v ↦ ⟨div_nonneg (h0 v) hpos.le, (div_le_one hpos).mpr (hm v (Finset.mem_univ v))⟩,
-        ⟨m, div_self hpos.ne'⟩, s, hs, fun v hv ↦ ?_⟩
-      by_contra hvs
-      rw [h2 v hvs, zero_div] at hv
-      exact lt_irrefl _ hv
-    refine ⟨⟨_, hx⟩, ext_coord fun v ↦ ?_⟩
-    rw [coord_toEu]
-    change coord v y / coord m y / ∑ w, coord w y / coord m y = coord v y
-    rw [← Finset.sum_div, h1, div_div_div_cancel_right₀ hpos.ne', div_one]
+theorem coords_ne_zero {L : FinComplex V} {p : EuclideanSpace ℝ (Fin (Fintype.card V))}
+    (hp : p ∈ (geometric L).space) : coords p ≠ 0 := by
+  obtain ⟨_, _, _, h1, _⟩ := mem_space_geometric.1 hp
+  intro h
+  have h0 : ∑ v : V, p (Fintype.equivFin V v) = 0 := Finset.sum_eq_zero fun v _ ↦ congrFun h v
+  exact one_ne_zero (h1.symm.trans h0)
 
-end Geom
+theorem normalize_coords_mem {L : FinComplex V} {p : EuclideanSpace ℝ (Fin (Fintype.card V))}
+    (hp : p ∈ (geometric L).space) : ‖coords p‖⁻¹ • coords p ∈ L.space := by
+  obtain ⟨t, ht, h0, _, h⟩ := mem_space_geometric.1 hp
+  refine normalize_mem_space ht h0 (coords_ne_zero hp) fun v hv ↦ ?_
+  by_contra hvt
+  exact hv.ne' (h v hvt)
 
-open Geom in
-/-- **A finite complex is homeomorphic to a finite polyhedron in some `ℝⁿ`.** -/
-theorem exists_geometric {V : Type} [Fintype V] (L : FinComplex V) :
-    ∃ (n : ℕ) (K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin n))),
-      K.faces.Finite ∧ Nonempty (L.space ≃ₜ K.space) := by
-  have : CompactSpace L.space := isCompact_iff_compactSpace.mp (FinRetract.isCompact_space L)
-  exact ⟨Fintype.card V, complex L, finite_faces L,
-    ⟨((continuous_toEu L).isClosedEmbedding (injective_toEu L)).isEmbedding.toHomeomorph.trans
-      (Homeomorph.setCongr (range_toEu L))⟩⟩
+theorem normalize_coords_toGeometric {L : FinComplex V} {x : V → ℝ} (hx : x ∈ L.space) :
+    ‖coords (toGeometric x)‖⁻¹ • coords (toGeometric x) = x := by
+  have hpos : 0 < (∑ w, x w)⁻¹ := inv_pos.2 (sum_pos_of_mem_space hx)
+  have hc : coords (toGeometric x) = (∑ w, x w)⁻¹ • x := funext fun v ↦ toGeometric_apply x v
+  rw [hc, norm_smul_of_nonneg hpos.le, norm_eq_one_of_mem_space hx, mul_one,
+    inv_smul_smul₀ hpos.ne']
+
+theorem toGeometric_normalize_coords {L : FinComplex V}
+    {p : EuclideanSpace ℝ (Fin (Fintype.card V))} (hp : p ∈ (geometric L).space) :
+    toGeometric (‖coords p‖⁻¹ • coords p) = p := by
+  obtain ⟨_, _, _, h1, _⟩ := mem_space_geometric.1 hp
+  have hc : ‖coords p‖⁻¹ ≠ 0 := inv_ne_zero (norm_ne_zero_iff.2 (coords_ne_zero hp))
+  have hsum : ∑ w, (‖coords p‖⁻¹ • coords p) w = ‖coords p‖⁻¹ := by
+    have h : ∑ w, ‖coords p‖⁻¹ * coords p w = ‖coords p‖⁻¹ := by
+      rw [← Finset.mul_sum]
+      exact (congrArg (fun r ↦ ‖coords p‖⁻¹ * r) h1).trans (mul_one _)
+    exact h
+  refine Eq.trans ?_ (sum_coord_smul_vertex p)
+  unfold toGeometric
+  rw [hsum]
+  refine Finset.sum_congr rfl fun v _ ↦ ?_
+  exact congrArg (fun r : ℝ ↦ r • vertex v) (inv_mul_cancel_left₀ hc (coords p v))
+
+theorem continuous_coords : Continuous (coords (V := V)) := by
+  unfold coords
+  fun_prop
+
+variable (L : FinComplex V)
+
+/-- **The two realizations of a finite complex are homeomorphic.** -/
+noncomputable def homeomorphGeometric : L.space ≃ₜ (geometric L).space where
+  toFun x := ⟨toGeometric x, toGeometric_mem x.2⟩
+  invFun p := ⟨‖coords (p : EuclideanSpace ℝ (Fin (Fintype.card V)))‖⁻¹ • coords p,
+    normalize_coords_mem p.2⟩
+  left_inv x := Subtype.ext (normalize_coords_toGeometric x.2)
+  right_inv p := Subtype.ext (toGeometric_normalize_coords p.2)
+  continuous_toFun := by
+    have hval : ∀ v : V, Continuous fun x : L.space ↦ (x : V → ℝ) v := fun v ↦
+      (continuous_apply v).comp continuous_subtype_val
+    have hsum : Continuous fun x : L.space ↦ ∑ w, (x : V → ℝ) w :=
+      continuous_finset_sum _ fun w _ ↦ hval w
+    have hne : ∀ x : L.space, ∑ w, (x : V → ℝ) w ≠ 0 := fun x ↦ (sum_pos_of_mem_space x.2).ne'
+    have h : Continuous fun x : L.space ↦ toGeometric (x : V → ℝ) :=
+      continuous_finset_sum _ fun v _ ↦ ((hsum.inv₀ hne).mul (hval v)).smul continuous_const
+    exact h.subtype_mk _
+  continuous_invFun := by
+    have hc : Continuous fun p : (geometric L).space ↦
+        coords (p : EuclideanSpace ℝ (Fin (Fintype.card V))) :=
+      continuous_coords.comp continuous_subtype_val
+    have hne : ∀ p : (geometric L).space,
+        ‖coords (p : EuclideanSpace ℝ (Fin (Fintype.card V)))‖ ≠ 0 := fun p ↦
+      norm_ne_zero_iff.2 (coords_ne_zero p.2)
+    exact ((hc.norm.inv₀ hne).smul hc).subtype_mk _
+
+/-- A finite complex is homeomorphic to a finite polyhedron in some `ℝⁿ`. -/
+theorem exists_geometric : ∃ (n : ℕ) (K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin n))),
+    K.faces.Finite ∧ Nonempty (L.space ≃ₜ K.space) :=
+  ⟨_, geometric L, finite_faces_geometric L, ⟨homeomorphGeometric L⟩⟩
 
 end GroupApproximation.HomotopyDomination
