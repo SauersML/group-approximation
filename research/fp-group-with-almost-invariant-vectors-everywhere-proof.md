@@ -37,11 +37,13 @@ By `characters-of-full-groups-of-almost-finite-systems` the extreme characters o
 
 By `free-minimal-z2-action-with-fp-derived-full-group` there is a free minimal action of `Z^2` on a Cantor set such that the commutator subgroup `Λ` of its topological full group is infinite, simple, amenable and finitely presented. The action is almost finite by Kerr and Naryshkin. So part 2 applies to `Λ`. ∎
 
-(For some free minimal actions of `Z^2` the full group contains a free group, by G. Elek and N. Monod, arXiv:1201.0257, Theorem 1. So amenability is a real assumption in part 2.)
+(For some free minimal actions of `Z^2` the full group contains a non-abelian free group, and hence so does its commutator subgroup, by G. Elek and N. Monod, arXiv:1201.0257, Theorem 1. So amenability is a real assumption in part 2.)
 
 ## 5. The easy example that is not finitely generated
 
 Let `Λ = Alt(∞)` be the group of the even permutations of `{1, 2, ...}` that move only finitely many points. Let `n >= 5`, and `N >= n²`. An irreducible representation of `Sym(N)` belongs to a Young diagram with `N` boxes. Its first row or its first column has at least `n` boxes. By the branching rule the restriction to `Sym(n)` contains the trivial representation or the sign: remove boxes until only `n` boxes of this row or column are left. So every irreducible representation of `Alt(N)` contains a nonzero vector that is fixed by `Alt(n)`: let `ρ` be contained in the restriction of `ρ'` from `Sym(N)`; this restriction is `ρ`, or the sum of `ρ` and its conjugate by a transposition, which can be chosen in `Sym(n)` and preserves the vectors fixed by `Alt(n)`. Hence every representation of `Λ` on a nonzero space contains a nonzero vector that is fixed by `Alt(n)`, for every `n`. These vectors are almost invariant.
+
+The criterion in part 1 does not cover this group. The restriction of Thoma's character of `Sym(∞)` with `α = (1/7, 1/7, 1/7, 1/7, 1/7)` and `β = (2/7)` has the value `(5/49 - 4/49)(5/2401 - 16/2401) < 0` at `(1234)(56)`. By the theorem of Krein and Milman some extreme character then has a negative real part there.
 
 ## 6. An infinite simple amenable group without the property
 

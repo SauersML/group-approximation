@@ -12,6 +12,6 @@ PROVER: ga-harvest
 
 **Repairs.** The words "countable" and "infinite" in the statement, the credit to Brix, Bruce, Li and Scarparo, and the precise forms of the sentences on Følner sets and Kesten's theorem.
 
-**Changed after the review and not read again.** The text of Section 6, written out by the prover from the reviewer's sketch.
+**Second reading.** The same reviewer read Section 6 and all changed sentences again: "correct". Four small additions in the reviewer's words followed, among them the character with a negative value at the end of Section 5.
 
 **Not checked.** The proof of the list of characters, the OpenAI preprint, the step from it to the action of `Z^2`, and the proofs of the other quoted theorems.

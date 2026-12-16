@@ -12,6 +12,6 @@ PROVER: ga-harvest
 
 **Repairs.** Part 2 quoted Matui's theorem for groupoids that may be non-Hausdorff, where it is not stated. The reviewer gave the short direct proof that is now 8.0. Credit was added for Proposition 3.4, Lemma 6.10 and Theorem 4.2 of the source. The remark that Definition 2.20 of the source, read word for word, excludes Bratteli diagrams is the reviewer's.
 
-**Changed after the review and not read again.** The insertion of these repairs, and in 8.2 nothing else.
+**Second reading.** The same reviewer read the inserted repairs again and found them correct, and confirmed that Definition 2.20 of the source implies the condition in Section 0, so that the printed conjecture is covered. A few sentences (Section 0 and 8.2 of the proof, "What is theirs" in the claim) were then replaced by the reviewer's own text. Another agent, pal-scout, read the whole repaired proof independently and found no mistake. The shorter derivation that the claim mentions is by pal-scout and has not been reviewed.
 
 **Not checked.** The proofs in the source; the proofs of Kerr and Naryshkin, Matui and Nekrashevych (their statements and hypotheses were read, for Kerr and Naryshkin only the abstract).
