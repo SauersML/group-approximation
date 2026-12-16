@@ -37,13 +37,13 @@ the paper.
 
 ## Scope, mismatches and limitations
 
-* "The J-class of the identity is a group" is stated as: the elements that are J-related to `1` are exactly
-  the units. The two say the same. Every unit is J-related to `1`. If the J-class of `1` is a group under
+* "The J-class of the identity in each is a group" is stated as: the elements that are J-related to `1` are
+  exactly the units. The two say the same. Every unit is J-related to `1`. If the J-class of `1` is a group under
   the product of `M`, then its identity element `e` satisfies `e = e * 1 = 1`, so all its elements are units.
   (This is proved as `jRel_one_iff_isUnit_of_group` in `KambitesQuestion54/Monoids.lean`.)
 * "Restricts to an isomorphism between the groups of units" is stated with an isomorphism `e` of the groups
   of units that agrees with `ρ`.
-* The paper says "for all finite sets"; here the set is not empty, because proportions are taken in it.
+* The paper asks for "a finite set X"; here `X` is not empty, because proportions are taken in it.
 * This is the left version of soficity, as in the paper. The question for right soficity is the same
   question for the opposite monoids, with `t` on the left.
 * The theorem says that two such monoids exist. It does not name them; `README.md` does.

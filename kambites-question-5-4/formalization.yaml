@@ -18,7 +18,9 @@ project:
     G is residually finite and the lamps on P form a locally finite group. In a finite model of N the
     fibres of the map that belongs to one point of X would grow along both shears at most points. This is
     impossible, because the shears are products of a matrix of order 4 and a matrix of order 3. The formal
-    proof uses Mathlib and Lean's three standard axioms only. No earlier answer was found.
+    proof uses Mathlib and Lean's three standard axioms only. No earlier answer was found. But since
+    groups that are not sofic are known (OpenAI, August 2026), the bare answer also follows from any of
+    them in about half a page; README.md has this route. The example here needs no such group.
     AI agents, directed by Sauers, found the example and the arguments and wrote the Lean proof and all
     text, this abstract included. No human expert has reviewed this work.
   # People only. Never list an AI model, agent or tool in these two fields.
@@ -44,11 +46,14 @@ sources:
       December 2026, 07:24 UTC (commit 9b69eafde), as the page
       research/soficity-of-monoids-depends-on-nonunit-products.md, with a proof that uses a theorem of G.
       Kun and the group SL(3, Z). A Lean proof of it followed at 08:20 UTC (commit 6f779caf6). The proof in
-      this package is a later and shorter one, with SL(2, Z), and does not use that theorem. Literature
-      search of 16 December 2026: five web searches; the texts of arXiv:1508.02034, 2310.04235,
-      2410.17688 and 2510.21349, which cite the paper of Kambites, and of arXiv:2608.06222. The papers
-      that cite arXiv:1304.4919 could not be listed and were not checked. Zenodo was not searched. No
-      earlier answer was found. A search can miss work, and this is not a claim of priority.
+      this package is a later and shorter one, with SL(2, Z), and does not use that theorem. Two literature
+      searches by different AI agents on 16 December 2026: arXiv, zbMATH, GitHub, MathOverflow (one of the
+      two) and the DataCite register, which contains Zenodo; the texts of the arXiv papers known to cite the
+      paper of Kambites (1508.02034, 2410.17688, 2510.21349) or On sofic monoids (also 1409.1340), and of
+      arXiv:2608.06222. The journal version of arXiv:2310.04235 (Semigroup Forum, 2024) also cites the paper of
+      Kambites, according to Crossref; the arXiv text does not. Some other citing works were seen by title
+      only. MathSciNet and Google Scholar were not searched, and nobody was asked. No earlier answer was found. A search
+      can miss work, and this is not a claim of priority.
 
   - title: A large class of sofic monoids
     authors: [Mark Kambites]
@@ -67,7 +72,22 @@ sources:
       (Greek letter spelled out here.) The arXiv version is of 2014, the printed one of 2015. The
       definition of a sofic monoid is the one of Section 2. The paper credits sofic groups to Mikhail
       Gromov (1999) and Benjamin Weiss (2000), and sofic monoids to Tullio Ceccherini-Silberstein and
-      Michel Coornaert.
+      Michel Coornaert. The second monoid also answers Questions 5.2 and 5.3 of the paper with no; README.md
+      has the reason, which is not part of the Lean statement.
+
+  - title: Nonsofic groups exist
+    authors: [OpenAI]
+    year: 2026
+    type: paper
+    id: https://cdn.openai.com/pdf/ten-proofs-oai.pdf
+    location: "Chapter 3 of Ten Advances in Mathematics and Theoretical Computer Science, August 2026"
+    relationship: background
+    note: >-
+      The first group that is not sofic. From any such group the bare answers to Questions 5.4 and 5.3 of
+      Kambites follow in about half a page: map a free group F onto a finitely generated group Q that is not
+      sofic, and compare two products on the disjoint union of F and Q. README.md has this route. An AI
+      agent of this project found it when the package was finished; we did not find it in print. It does
+      not answer Question 5.2. Not used in the proof.
 
   - title: On sofic monoids
     authors: [Tullio Ceccherini-Silberstein, Michel Coornaert]
@@ -77,9 +97,9 @@ sources:
     location: "arXiv 2013; Semigroup Forum 89 (2014), no. 3, 546-570"
     relationship: background
     note: >-
-      Introduced sofic monoids and proved that the bicyclic monoid is not sofic. Only the abstract was
-      opened. One of the tests in KambitesQuestion54/ModelTests.lean, which are not part of the statement,
-      also follows from this theorem.
+      Introduced sofic monoids and proved that the bicyclic monoid is not sofic (Theorem 5.1). One of the
+      tests in KambitesQuestion54/ModelTests.lean, which are not part of the statement, also follows from
+      this theorem.
 
   - title: Residual properties of infinite soluble groups
     authors: [Karl W. Gruenberg]
@@ -112,7 +132,7 @@ sources:
       the partial order that the six elementary matrices generate. SL(2, Z) and monoids do not occur
       there, and finite models of this order are not treated. Andrei Alpeev, arXiv:2206.14177 (2022), shows
       that every countable group that is not amenable has an invariant random partial order that no
-      invariant random total order extends (stated here after quotations in other texts). For the same
+      invariant random total order extends (stated here after the abstract). For the same
       example with SL(3, Z) in place of SL(2, Z) Proposition 3.9 implies in about ten lines that the second
       monoid is not sofic, so what is new is mainly the example. Not used in the proof.
 
@@ -125,7 +145,9 @@ sources:
     relationship: background
     note: >-
       Used in the first proof of the answer in this project, not in this package. Gabor Kun and Andreas
-      Thom, arXiv:2608.06222 (2026), Lemma 4.4, is close to the step in which that proof used it.
+      Thom, arXiv:2608.06222 (2026), Lemma 4.4, is close to the step in which that proof used it. Page 2
+      of that paper has a residually finite group with an action that is not sofic. It bears on Questions
+      5.2 and 5.3 of the paper of Kambites; monoids do not occur there.
 
   - title: Soficity for group actions on sets and applications
     authors: [David Gao, Srivatsav Kunnawalkam Elayavalli, Gregory Patchell]
@@ -161,16 +183,16 @@ automation:
     - method: agent
       models: []
       tool_setup: >-
-        AI agents, directed by the author; Lean is compiled on GitHub Actions; the first complete build of
-        this package is pending
+        AI agents, directed by the author; Lean compiled on GitHub Actions (green build: run 49895731021,
+        commit 81b496029dfb, 16 December 2026)
   notes: >-
     Sauers directed the work. AI agents found the example and the arguments and wrote the Lean
     development, the metadata and all text. The AI systems used are not named here.
 
 fidelity:
   divergences: >-
-    "The J-class of the identity is a group" is stated as: the elements that are J-related to 1 are
-    exactly the units. The two say the same, which is proved in KambitesQuestion54/Monoids.lean
+    "The J-class of the identity in each is a group" is stated as: the elements that are J-related to 1
+    are exactly the units. The two say the same, which is proved in KambitesQuestion54/Monoids.lean
     (jRel_one_iff_isUnit_of_group). The finite sets in the definition of a sofic monoid are not empty,
     because proportions are taken in them. The theorem also says that both monoids are finitely generated
     and that the group of units is residually finite, which the question does not ask.
@@ -181,8 +203,9 @@ review:
     For the first Lean proof in the repository a second AI agent compared the statement with the printed
     question and the definition of a sofic monoid with the paper. Another AI agent read the written form
     of the new proof and its Lean text and found no wrong step, and compared the statement and the
-    definitions here with the first Lean proof and with the arXiv source of the paper. No human expert
-    has reviewed this work.
+    definitions here with the first Lean proof and with the arXiv source of the paper. An AI agent with
+    no part in the package compared the statement with the printed question: it matches; one wrong
+    quotation in a comment was found and corrected. No human expert has reviewed this work.
 
 alignment:
   namespace: KambitesQuestion54
@@ -190,7 +213,7 @@ alignment:
     - source: M. Kambites, A large class of sofic monoids, Question 5.4, page 11
       lean: KambitesQuestion54.exists_sofic_nonsofic_same_unit_action
       module: KambitesQuestion54.Challenge
-      status: "proof written; this package has not been compiled completely yet"
+      status: "proved; compiled in run 49895731021 at commit 81b496029dfb"
       note: >-
         The theorem gives the full answer no to the printed question, with the additions named under
         fidelity.
@@ -201,5 +224,6 @@ acknowledgements: >-
   Michel Coornaert, and the relation J to James Alexander Green. Residual finiteness of wreath products is a
   theorem of Karl W. Gruenberg. Nearest to the steps of the proof are results of David Gao, Srivatsav
   Kunnawalkam Elayavalli and Gregory Patchell; of Gabor Kun and Andreas Thom; of Yair Glasner, Yuqing Frank
-  Lin and Tom Meyerovitch; and of Andrei Alpeev. Built on Lean 4 and Mathlib, with the work of all their
+  Lin and Tom Meyerovitch; and of Andrei Alpeev. That groups can fail to be sofic, which gives the short route
+  in README.md, is a discovery of OpenAI (August 2026). Built on Lean 4 and Mathlib, with the work of all their
   contributors. We claim no approval by anybody cited here.

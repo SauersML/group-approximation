@@ -8,6 +8,9 @@ role.
 The answer is no. There are two finitely generated monoids `M` and `N` with the same elements, the same units and the same
 products `s · t` for every unit `t`, such that `M` is sofic and `N` is not.
 
+Since August 2026 groups are known that are not sofic. From any of them the bare answer follows in about half a page; see
+[A short route](#a-short-route-from-a-group-that-is-not-sofic). The example of this package needs no such group.
+
 ## What this builds on
 
 * **The question.** Mark Kambites asked it in 2014. The definition of a sofic monoid is used here in the form of Section 2 of
@@ -31,9 +34,9 @@ products `s · t` for every unit `t`, such that `M` is sofic and `N` is not.
 * **`SL(2, ℤ)`.** That two matrices generate the group is a theorem of Mathlib, `SpecialLinearGroup.SL2Z_generators`.
 * **Lean 4 and Mathlib,** with the work of all their contributors.
 
-The works of Gromov, Weiss, Green, Gruenberg and Alpeev were not opened for this text, and *On sofic monoids* only as an abstract. Gromov,
-Weiss, Ceccherini-Silberstein and Coornaert are credited here after Kambites's paper, and Gruenberg after later papers that quote the
-theorem, for example [arXiv:2211.01510](https://arxiv.org/abs/2211.01510). We claim no approval by anybody cited here.
+The works of Gromov, Weiss, Green and Gruenberg were not opened for this text, and Alpeev's only as an abstract. Gromov and Weiss are
+credited here after Kambites's paper, and Gruenberg after later papers that quote the theorem, for example
+[arXiv:2211.01510](https://arxiv.org/abs/2211.01510). We claim no approval by anybody cited here.
 
 ## The question
 
@@ -46,9 +49,20 @@ Section 5, page 11, Question 5.4 (Semigroup Forum 91 (2015), 282–294):
 
 By Theorem 3.1 of the same paper no such pair exists with an amenable group of units.
 
-**No earlier answer was found.** On 16 December 2026 AI agents made five web searches and read the texts of arXiv:1508.02034,
-2310.04235, 2410.17688 and 2510.21349, which cite the paper, and of arXiv:2608.06222. The papers that cite *On sofic monoids*
-(arXiv:1304.4919) could not be listed and were not checked, and Zenodo was not searched. This is not a claim of priority.
+**Questions 5.2 and 5.3 of the same paper.** Both ask whether a monoid is sofic if the J-class of its identity is a sofic group.
+Question 5.2 assumes in addition that the quotients of this group by the pointwise stabilizers of its orbits, for the action by
+multiplication from the right, are sofic. The monoid `N` answers both with no. Its group of units `G` is residually finite, so it
+is sofic. The quotients are `G` or trivial: no configuration of lamps except the empty one has all its translates in `P` (for the
+notation see "The proof"). The paper notes "that a positive answer to Question 5.2 would also entail a positive answer to Question
+5.4" (page 11). We do not use this: the quotients for a sofic monoid need not be sofic, as the monoid `M` of the short route below
+shows. This paragraph is not part of the Lean statement.
+
+**No earlier answer was found** in two searches by different AI agents on 16 December 2026: arXiv, zbMATH, GitHub, MathOverflow (one
+of the two) and the DataCite register, which contains Zenodo. The texts of the arXiv papers known to cite Kambites's paper
+(1508.02034, 2410.17688, 2510.21349) or *On sofic monoids* (also 1409.1340) were searched, and the text of arXiv:2608.06222. The
+arXiv text of 2310.04235 does not cite Kambites's paper, but its journal version (Semigroup Forum, 2024) does, according to
+Crossref. Some other works that cite it were seen by title only. MathSciNet and Google Scholar were not searched, and nobody
+was asked. A search can miss work, and this is not a claim of priority.
 
 **The nearest results.**
 
@@ -60,16 +74,47 @@ By Theorem 3.1 of the same paper no such pair exists with an amenable group of u
   lines; a second AI agent checked them by hand). So what is new is mainly the example. The proof here is a different one and
   needs no theorem of this kind.
 * A. Alpeev, [arXiv:2206.14177](https://arxiv.org/abs/2206.14177): every countable group that is not amenable, so also `SL(2, ℤ)`, has an invariant
-  random partial order that no invariant random total order extends. This is background only, and it is stated here after
-  quotations in other texts.
+  random partial order that no invariant random total order extends. This is background only, and it is stated here after the
+  abstract.
 * G. Kun, *On sofic approximations of Property (T) groups*, [arXiv:1606.04471](https://arxiv.org/abs/1606.04471), and G. Kun and
   A. Thom, [arXiv:2608.06222](https://arxiv.org/abs/2608.06222), Lemma 4.4, on quantities that almost never decrease along the
   generators of a group. The first proof of the answer in this project used Kun's theorem. The proof here does not need it.
+* The same paper of G. Kun and A. Thom, page 2: a residually finite group with an action on a countable set that is not sofic.
+  Monoids do not occur there. The action gives [another
+  example](https://github.com/SauersML/group-approximation/blob/main/research/sofic-units-do-not-make-a-monoid-sofic.md) for
+  Questions 5.2 and 5.3. For Question 5.4 one also needs a sofic monoid with the same products by units.
 * D. Gao, S. Kunnawalkam Elayavalli and G. Patchell, [arXiv:2401.04945](https://arxiv.org/abs/2401.04945), Theorem 2.14, on sofic actions
   with locally finite stabilizers. It gives another proof that `M` is sofic.
 * Two pages of this project have the argument of step 2 below in another form:
   [no one-way streets for SL(2, ℤ)](https://github.com/SauersML/group-approximation/blob/main/research/no-one-way-streets-for-sl2z.md)
   and [the climbing number of moves without U-turns](https://github.com/SauersML/group-approximation/blob/main/research/climbing-number-of-no-u-turn-moves.md).
+
+## A short route from a group that is not sofic
+
+**The bare answers to Questions 5.4 and 5.3 are a short step from print.** The first group that is not sofic was found in August 2026
+(OpenAI, *Nonsofic groups exist*, Chapter 3 of [*Ten Advances in Mathematics and Theoretical Computer Science*](https://cdn.openai.com/pdf/ten-proofs-oai.pdf)).
+Such a group has a finitely generated subgroup that is not sofic. So let `Q` be finitely generated and not sofic, and let `π : F → Q` be a homomorphism
+from a finitely generated free group onto `Q`. Both monoids are the disjoint union of `F` and `Q`, with the products of `F` and, for `g` in `F` and `q, q'` in `Q`,
+
+              g · q        q · g        q · q'
+    in N      π(g)q        qπ(g)        qq'
+    in M      q            qπ(g)        q'
+
+In both, the units are the elements of `F`, and they form the J-class of 1, because `Q` is an ideal. The products with a unit on the right are the same. `F` is residually finite.
+
+* *`M` is sofic.* Take a finite part `E` of `Q` that contains all elements in question. Extend the partial maps `q ↦ qπ(s)`, for the free generators `s`,
+  to permutations of `E`. They give an action `q ↦ q.g` of `F` on `E` from the right. The points of the model are the pairs `(a, θ)` of an element `a` of a large finite quotient of
+  `F` and a bijection `θ : E → E`, and one more point for each element of `E`. Let `g` move `(a, θ)` to `(ga, q ↦ θ(q.g))`, let `q` move it to the point `θ(q)`, and let both fix the
+  additional points. Then the products in question are exact, and different elements differ at all points except the few additional ones.
+* *`N` is not sofic.* In a finite model of `N` let `A` be the map of the identity `e` of `Q`, and let the weight of a point be the number of points that `A` sends to it. We have
+  `ge = eg = π(g)`. So the map of `g` preserves the weights, and at `A(y)`, for most `y`, it depends only on `π(g)`; there these maps multiply as in `Q`, and they differ for different elements of
+  `Q`. All this holds with few exceptions. Replace every point by as many copies as its weight says, and move the copies by their numbers. This is a finite model of `Q`, and `Q` would be sofic.
+
+An AI agent of this project found this route on 16 December 2026, when the package was finished, and two others checked it by hand. We did not find it in print.
+It is not part of the Lean files.
+
+**What the package adds to it.** Its example needs no group that is not sofic, and no result of 2026. The monoid `N` of the package also answers Question 5.2. The short route does not: there the
+pointwise stabilizer of the orbit `Q` is the kernel of `π`, so the quotient is `Q` itself, which is not sofic. And the proof is complete in Lean.
 
 ## The statement
 
@@ -85,9 +130,10 @@ their groups of units with
 
 Part 1 is more than the question asks. The differences from the printed text are small:
 
-* "The J-class of the identity is a group" is stated as part 2. The two say the same; this is proved as
+* "The J-class of the identity in each is a group" is stated as part 2. The two say the same; this is proved as
   `jRel_one_iff_isUnit_of_group` in `Monoids.lean`.
-* In the paper the finite sets may be any finite sets. Here they are not empty, because proportions are taken in them.
+* The paper asks for "a finite set X" and does not say whether it may be empty. Here it is not empty, because proportions are
+  taken in it.
 * "Sofic" is the left version, as in the paper.
 
 `Solution.lean` also proves the negation of the question in its printed form,
@@ -140,15 +186,19 @@ contradiction needs fewer than one seventh.
 
 ## Checking it
 
-**This package has not been compiled completely yet.** The first build under Lean 4.37.0, on 16 December 2026, stopped at an
-error in `Lamps.lean`. The error is repaired, and the next build is pending.
+**State of the build.** The package builds under Lean 4.37.0. On 16 December 2026, in [run
+49895731021](https://github.com/SauersML/group-approximation/actions/runs/49895731021) (commit `81b496029dfb`), all files compiled, the
+compared theorem was found to depend only on Lean's three standard axioms, and `leanchecker` accepted the 11 modules other
+than the Challenge. After that the package moved unchanged from a branch of its own into this folder, and only the comment at the
+top of `Challenge.lean`, this file and `formalization.yaml` were changed.
 
 `comparator-kambites-question-5-4.json` names the compared theorem. The workflow `Palomar package` builds the package, prints
-the axioms of the compared theorem (only `propext`, `Classical.choice` and `Quot.sound` are allowed), checks every proof of the package
-again in Lean's kernel and, when the commit message asks for it, runs the complete Palomar preflight.
+the axioms of the compared theorem (only `propext`, `Classical.choice` and `Quot.sound` are allowed), compares the Challenge with
+the Solution as the registry does, and checks every proof of the package again in Lean's kernel; Mathlib is not checked again. When the
+commit message asks for it, it also runs the complete Palomar preflight.
 `KambitesQuestion54/ModelTests.lean` tries every definition on known examples and is not part of the statement. For instance, it
 shows that the monoid of all maps from the natural numbers to themselves is not sofic. This also follows from the theorem of
-Ceccherini-Silberstein and Coornaert that the bicyclic monoid is not sofic.
+Ceccherini-Silberstein and Coornaert that the bicyclic monoid is not sofic (*On sofic monoids*, Theorem 5.1).
 
 ## How it was made
 
@@ -158,7 +208,8 @@ The AI systems used are not named here. The answer was first committed to
 [a page](https://github.com/SauersML/group-approximation/blob/main/research/soficity-of-monoids-depends-on-nonunit-products.md) with a proof that
 uses Kun's theorem and `SL(3, ℤ)`. A Lean proof of it followed at 08:20 UTC (commit `6f779caf6`). The proof in this package is a later
 and shorter one. A second AI agent read its written form and found no wrong step, and one missing sentence, which has been added.
-The same agent compared the statement and the definitions with the first Lean proof and with the arXiv source of the paper. No
-human expert has reviewed this work.
+The same agent compared the statement and the definitions with the first Lean proof and with the arXiv source of the paper. A
+third AI agent, with no part in the package, compared the statement with the printed question. It matches; one wrong quotation in a
+comment was found and corrected. No human expert has reviewed this work.
 
 Released under the Apache License 2.0; see [`LICENSE`](LICENSE).
