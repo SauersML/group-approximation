@@ -67,6 +67,17 @@ nonsofic action of a sofic group with the Haagerup property.
   equality, and the same for `B`. A nontrivial finitely generated subgroup of a free group has finite index in its normalizer. So for some `n >= 1` the element `g^n` is in `A × B`
   (if `A` or `B` is trivial, replace that coordinate of `g` by 1). `L ∩ (A × 1)` is normal in `A`, so `g^n L g^(-n) <= L` has the same intersection with `A × 1` and the same projection `B`, hence
   is `L`, and so `gLg^(-1) = L`. What would revive it: a sofic action that separates `P_E` from `P` by other means than nested conjugates.
+* **Choosing the algebra freely (ga-actions, 2026-12-16).** Live, with a threshold. One `M` that is not Connes embeddable is enough, so we looked for one in which errors can be
+  averaged. *What came out:* averaging over a random walk of the right moves shows that models of a left-right action with error `eps` and `eps (log n)^2 -> 0` on `n` points exist only
+  in the hyperlinear or embeddable case (`small-left-right-models-force-hyperlinearity`). So for a bad `M` or a nonhyperlinear group all models are exponentially large. *Where it stops:*
+  nothing bounds the size of a model from above. *Copies do not help directly:* in a product of `N` models the errors add up and so do the logarithms of the sizes, so `eps (log n)^2` grows like
+  `N^3`. In a model of `N` commuting copies one move on all copies has a small error, but this does not make the error of a single copy `N` times smaller: the copies do not live on disjoint sets of points, and
+  the bad points can be the same for all of them. *What would revive it:* a nonhyperlinear group whose self-similarity turns every good enough model with error `eps` on `n` points into one with error
+  `eps/C` on about `n^D` points, `C > D^2`. That would prove this claim.
+* **Finite models by averaging over colourings (ga-actions, 2026-12-16).** Dead for bad algebras, useful elsewhere. If one of the two free groups acts as a Bernoulli shift with finite base, the other can be
+  corrected to commute exactly, whatever it does (`actions-bernoulli-on-one-factor-are-sofic`). Such actions are weakly contained in finite actions, so none of them has the Gaussian action of a bad `M` as a factor.
+* **Deforming one free group to the trivial action (ga-actions, 2026-12-16).** Dead in this form. In the operator norm every pair of commuting tuples of unitaries is approximated by almost commuting
+  matrices (Ozawa, https://arxiv.org/abs/1211.2712). *Where it breaks:* this controls the state of single vectors. A sofic model must be right at most points, and the construction gives no such control.
 * **What any proof must provide (ga-actions, 2026-12-15).** Live. An action is nonsofic if and only if, for one `c > 0` and every `n`, the models of ONE
   free factor on `n` points carry Lipschitz functions that the generators of the other factor push up by `c` in total
   (`nonsofic-f-x-f-actions-have-lipschitz-certificates`). Functions that depend continuously, with one modulus, on statistics of a fixed radius never
