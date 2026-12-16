@@ -23,6 +23,10 @@ nonsofic action of a sofic group with the Haagerup property.
   `f2xf2-nonsofic-action-from-radu-lattice-nonsofic`. Any nonsofic cocompact
   lattice in `Aut(T_p) × Aut(T_q)` works, by
   `product-tree-lattices-in-paunescu-class-iff-f2xf2`.
+* **From two square complexes without almost common covers (2026-12-16).** Live and conditional. If two finite square complexes over the same product of two regular trees of degrees at least 3
+  have no almost common finite covers, this claim is true, by `leighton-with-few-mistakes-from-f2xf2` read backwards. The groups of both complexes can be residually finite, so this does not need a nonsofic lattice.
+  *Where it stops:* no pair is known for which the answer is proved to be no, and a search that finds nothing does not count. The positive side is the open claim `leighton-with-few-mistakes-for-square-complexes`.
+  *A caution (not reviewed):* a yes for `X` and `Y` gives finite models for some invariant measure on the space of coverings, perhaps not for the Haar measure. So it proves soficity of the Haar action only if the invariant measure is unique.
 * **From any group measure equivalent to `F_2 × F_2` outside `𝒮`.** By
   `paunescu-class-is-measure-equivalence-invariant` one such group suffices, sofic
   or not, with the explicit transfer recorded there.
