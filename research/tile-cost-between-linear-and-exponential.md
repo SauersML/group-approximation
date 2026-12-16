@@ -9,6 +9,8 @@ distinct_from:
 
 For a group `G` let `f_G(m)` be the smallest `N` such that any `m` elements of `G` lie in a tile of `G` with at most `N` elements (`∞` if there is none, and `f_G(m) = |G|` if `m > |G|`).
 
+**Sharper since 2026-12-16:** for `Z/2 ≀ F_2` the cost is quadratic, between `κ m^2` and `2m^2`, and statement 2 holds with `κ m^2` (`groups-with-hyperbolic-quotients-have-cheap-tiles`). Statement 1 is used there and elsewhere as it stands.
+
 ## Statement
 
 1. **Extensions.** If `K` is a normal subgroup of `G`, then

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 580" font-family="Helvetica, Arial, sans-serif">
+<rect width="860" height="580" fill="#ffffff"/>
+<text x="430" y="32" text-anchor="middle" font-size="19" fill="#222">How one tile copes with any kernel</text>
+<line x1="421" y1="130" x2="159" y2="70" stroke="#1b6ca8" stroke-width="2" stroke-opacity="0.55"/>
+<line x1="439" y1="154" x2="701" y2="94" stroke="#d1495b" stroke-width="2" stroke-opacity="0.55"/>
+<line x1="421" y1="178" x2="159" y2="338" stroke="#2a9d8f" stroke-width="2" stroke-opacity="0.55"/>
+<line x1="439" y1="202" x2="701" y2="362" stroke="#e9a03b" stroke-width="2" stroke-opacity="0.55"/>
+<line x1="421" y1="226" x2="159" y2="166" stroke="#1b6ca8" stroke-width="2" stroke-opacity="0.55"/>
+<line x1="439" y1="250" x2="701" y2="190" stroke="#d1495b" stroke-width="2" stroke-opacity="0.55"/>
+<line x1="421" y1="274" x2="159" y2="434" stroke="#2a9d8f" stroke-width="2" stroke-opacity="0.55"/>
+<line x1="439" y1="298" x2="701" y2="458" stroke="#e9a03b" stroke-width="2" stroke-opacity="0.55"/>
+<rect x="413" y="113" width="34" height="202" rx="17" fill="#f4f6f8" stroke="#c9d1da" stroke-width="2"/>
+<rect x="133" y="53" width="34" height="202" rx="17" fill="#f4f6f8" stroke="#c9d1da" stroke-width="2"/>
+<rect x="693" y="53" width="34" height="202" rx="17" fill="#f4f6f8" stroke="#c9d1da" stroke-width="2"/>
+<rect x="133" y="273" width="34" height="202" rx="17" fill="#f4f6f8" stroke="#c9d1da" stroke-width="2"/>
+<rect x="693" y="273" width="34" height="202" rx="17" fill="#f4f6f8" stroke="#c9d1da" stroke-width="2"/>
+<circle cx="430" cy="130" r="8.5" fill="#1b6ca8"/>
+<circle cx="430" cy="154" r="8.5" fill="#d1495b"/>
+<circle cx="430" cy="178" r="8.5" fill="#2a9d8f"/>
+<circle cx="430" cy="202" r="8.5" fill="#e9a03b"/>
+<circle cx="430" cy="226" r="8.5" fill="#1b6ca8"/>
+<circle cx="430" cy="250" r="8.5" fill="#d1495b"/>
+<circle cx="430" cy="274" r="8.5" fill="#2a9d8f"/>
+<circle cx="430" cy="298" r="8.5" fill="#e9a03b"/>
+<circle cx="150" cy="70" r="4" fill="#b9c2cc"/>
+<circle cx="150" cy="94" r="4" fill="#b9c2cc"/>
+<circle cx="150" cy="118" r="4" fill="#b9c2cc"/>
+<circle cx="150" cy="142" r="4" fill="#b9c2cc"/>
+<circle cx="150" cy="166" r="4" fill="#b9c2cc"/>
+<circle cx="150" cy="190" r="4" fill="#b9c2cc"/>
+<circle cx="150" cy="214" r="4" fill="#b9c2cc"/>
+<circle cx="150" cy="238" r="4" fill="#b9c2cc"/>
+<circle cx="150" cy="70" r="8.5" fill="#1b6ca8" fill-opacity="1"/>
+<circle cx="150" cy="94" r="8.5" fill="#1b6ca8" fill-opacity="0.45"/>
+<circle cx="150" cy="142" r="8.5" fill="#1b6ca8" fill-opacity="0.45"/>
+<circle cx="150" cy="166" r="8.5" fill="#1b6ca8" fill-opacity="1"/>
+<circle cx="150" cy="190" r="8.5" fill="#1b6ca8" fill-opacity="0.45"/>
+<circle cx="150" cy="238" r="8.5" fill="#1b6ca8" fill-opacity="0.45"/>
+<circle cx="710" cy="70" r="4" fill="#b9c2cc"/>
+<circle cx="710" cy="94" r="4" fill="#b9c2cc"/>
+<circle cx="710" cy="118" r="4" fill="#b9c2cc"/>
+<circle cx="710" cy="142" r="4" fill="#b9c2cc"/>
+<circle cx="710" cy="166" r="4" fill="#b9c2cc"/>
+<circle cx="710" cy="190" r="4" fill="#b9c2cc"/>
+<circle cx="710" cy="214" r="4" fill="#b9c2cc"/>
+<circle cx="710" cy="238" r="4" fill="#b9c2cc"/>
+<circle cx="710" cy="94" r="8.5" fill="#d1495b" fill-opacity="1"/>
+<circle cx="710" cy="118" r="8.5" fill="#d1495b" fill-opacity="0.45"/>
+<circle cx="710" cy="166" r="8.5" fill="#d1495b" fill-opacity="0.45"/>
+<circle cx="710" cy="190" r="8.5" fill="#d1495b" fill-opacity="1"/>
+<circle cx="710" cy="214" r="8.5" fill="#d1495b" fill-opacity="0.45"/>
+<circle cx="150" cy="290" r="4" fill="#b9c2cc"/>
+<circle cx="150" cy="314" r="4" fill="#b9c2cc"/>
+<circle cx="150" cy="338" r="4" fill="#b9c2cc"/>
+<circle cx="150" cy="362" r="4" fill="#b9c2cc"/>
+<circle cx="150" cy="386" r="4" fill="#b9c2cc"/>
+<circle cx="150" cy="410" r="4" fill="#b9c2cc"/>
+<circle cx="150" cy="434" r="4" fill="#b9c2cc"/>
+<circle cx="150" cy="458" r="4" fill="#b9c2cc"/>
+<circle cx="150" cy="338" r="8.5" fill="#2a9d8f" fill-opacity="1"/>
+<circle cx="150" cy="362" r="8.5" fill="#2a9d8f" fill-opacity="0.45"/>
+<circle cx="150" cy="410" r="8.5" fill="#2a9d8f" fill-opacity="0.45"/>
+<circle cx="150" cy="434" r="8.5" fill="#2a9d8f" fill-opacity="1"/>
+<circle cx="150" cy="458" r="8.5" fill="#2a9d8f" fill-opacity="0.45"/>
+<circle cx="710" cy="290" r="4" fill="#b9c2cc"/>
+<circle cx="710" cy="314" r="4" fill="#b9c2cc"/>
+<circle cx="710" cy="338" r="4" fill="#b9c2cc"/>
+<circle cx="710" cy="362" r="4" fill="#b9c2cc"/>
+<circle cx="710" cy="386" r="4" fill="#b9c2cc"/>
+<circle cx="710" cy="410" r="4" fill="#b9c2cc"/>
+<circle cx="710" cy="434" r="4" fill="#b9c2cc"/>
+<circle cx="710" cy="458" r="4" fill="#b9c2cc"/>
+<circle cx="710" cy="362" r="8.5" fill="#e9a03b" fill-opacity="1"/>
+<circle cx="710" cy="386" r="8.5" fill="#e9a03b" fill-opacity="0.45"/>
+<circle cx="710" cy="434" r="8.5" fill="#e9a03b" fill-opacity="0.45"/>
+<circle cx="710" cy="458" r="8.5" fill="#e9a03b" fill-opacity="1"/>
+<text x="430" y="92" text-anchor="middle" font-size="13" fill="#555">uncovered elements</text>
+<text x="430" y="107" text-anchor="middle" font-size="13" fill="#555">in one coset</text>
+<text x="430" y="512" text-anchor="middle" font-size="15" fill="#222">Copies of the given set, placed side by side in one coset, would overlap. So the uncovered</text>
+<text x="430" y="536" text-anchor="middle" font-size="15" fill="#222">elements get colours, and each colour sends its copies into another coset, further out.</text>
+<text x="430" y="560" text-anchor="middle" font-size="15" fill="#222">There is always a way out in a free quotient, and about 2 m x m colours are enough.</text>
+</svg>

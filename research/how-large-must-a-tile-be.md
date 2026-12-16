@@ -27,20 +27,22 @@ A positive answer would show that every group is monotileable, an open question 
 | Groups | Size of a tile around `m` elements | Page |
 |---|---|---|
 | groups of general type on a hyperbolic space in which every nontrivial element moves generic limit points, for instance free groups of rank at least 2 | at most `m + 2` | `general-type-hyperbolic-actions-are-monotileable`, from its proof |
+| groups with an acylindrically hyperbolic quotient, for instance `K × F_2` for any group `K` whatsoever | at most `2m^2`; at least `κ m^2` if the kernel is infinite and abelian | `groups-with-hyperbolic-quotients-have-cheap-tiles` |
 | groups acting faithfully on a rooted tree with at most `q` children per vertex; all finitely generated linear groups | at most `q^{m−1}` | `tiles-of-bounded-size-in-rooted-tree-groups` |
 | the integers | at most `2^{m−1}`; sharp for `m ≤ 5`, and for all `m` given the Coven–Meyerowitz conjecture, which a preprint of September 2026 claims to prove | `integers-need-exponentially-large-tiles` |
 | Prüfer group `Z(p^∞)` | exactly `p^{m−1}` | `tile-sizes-in-abelian-groups` |
-| the lamplighter group over a free group, `Z/2 ≀ F_2` (finitely generated) | faster than linear, at most cubic: between `κ m^{1.23}/log m` and about `m^3/2` | `tile-cost-between-linear-and-exponential` |
-| the lamplighter group `Z/2 ≀ Z` | at most `2^{m−1}`, at least `κ m^{1.23}/log m`; for large balls more than `m^{1.15}` | `tiles-of-bounded-size-in-rooted-tree-groups`, `tile-cost-between-linear-and-exponential`, `lamplighter-tiles-are-much-larger-than-balls` |
-| vector spaces over the field with `p` elements | at most `1 + (p−1)m(m−1)/2` | `lamplighter-tiles-are-much-larger-than-balls` |
+| the lamplighter group over a free group, `Z/2 ≀ F_2` (finitely generated) | quadratic: between `κ m^2` and `2m^2` | `groups-with-hyperbolic-quotients-have-cheap-tiles` |
+| the lamplighter group `Z/2 ≀ Z` | at most `2^{m−1}`, at least `κ m^2`; for large balls more than `m^{1.15}` | `tiles-of-bounded-size-in-rooted-tree-groups`, `groups-with-hyperbolic-quotients-have-cheap-tiles`, `lamplighter-tiles-are-much-larger-than-balls` |
+| vector spaces over the field with `p` elements | quadratic: at least `κ m^2`, at most `1 + (p−1)m(m−1)/2` | `tile-cost-gap-for-torsion-abelian-groups` |
+| infinite torsion abelian groups | polynomial (at least quadratic), exponential or infinite, and nothing in between; which one is read off from the orders of the elements | `tile-cost-gap-for-torsion-abelian-groups` |
 | direct sum of `Z/q` over all primes `q` (not finitely generated) | no bound, already for `m = 2` | `tile-sizes-in-abelian-groups` |
 
-So very different kinds of behaviour occur: almost no cost, polynomial cost, exponential cost (in the integers given the conjecture), and no bound at all.
+So very different kinds of behaviour occur: linear, quadratic, exponential (in the integers given the conjecture), and no bound at all. Free directions make tiles cheap: the integers cost `2^{m−1}`, given the conjecture, but `Z × F_2` costs at most `2m^2`.
 
 ## Questions
 
 1. Is there a finitely generated group with `f_G(2) = ∞`? In abelian groups this happens exactly if elements of infinitely many prime orders exist, but those groups are not finitely generated.
-2. Which groups have `f_G(m) ≤ m + C`? Is there a group whose cost lies between all polynomials and all exponential functions?
+2. We know linear, quadratic and exponential cost. Does any other growth occur, for instance `m^{3/2}` or `m^3`? Which groups have `f_G(m) ≤ m + C`? Is there a group whose cost lies between all polynomials and all exponential functions? No torsion abelian group is of this kind (`tile-cost-gap-for-torsion-abelian-groups`).
 3. Balls instead of arbitrary sets: in which groups is the smallest tile around the ball of radius `n` at most a constant times larger than the ball? True in free groups. False in the lamplighter group `Z/2 ≀ Z`, where every such tile is exponentially larger (`lamplighter-tiles-are-much-larger-than-balls`). What about the other groups of exponential growth?
 
 ## Attempts
