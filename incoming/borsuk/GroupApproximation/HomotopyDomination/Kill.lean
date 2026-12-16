@@ -88,7 +88,7 @@ theorem exists_commuting_sphere_of_homotopic (G : C(Y, Z)) (hy : G y = z) {g : P
 
 /-- Going back along `P` and forth again changes nothing. -/
 theorem symm_trans_trans_homotopic {W : Type*} [TopologicalSpace W] {a b c : W} (P : Path a b)
-    (Q : Path a c) : (P.symm.trans (P.trans Q)).Homotopic Q := by
+    (Q : Path b c) : (P.symm.trans (P.trans Q)).Homotopic Q := by
   refine Path.Homotopic.Quotient.eq.mp ?_
   rw [Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_trans,
     Path.Homotopic.Quotient.mk_symm, ← Path.Homotopic.Quotient.trans_assoc,

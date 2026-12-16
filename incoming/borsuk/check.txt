@@ -1,2 +1,8 @@
-# borsuk, 2026-12-16 15:33: Borsuk 1967, part A: finite polyhedra are compact ANRs (first build); Borsuk 1967: drafts of the other parts, not checked yet
+# borsuk, 2026-12-16 17:23: Borsuk 1967, part A: finite polyhedra are compact ANRs (first build); Borsuk 1967: two finite polyhedra that dominate each other and are not homotopy equivalent (first full build)
 GroupApproximation.HomotopyDomination.FinitePolyhedron GroupApproximation.HomotopyDomination.isCompactANR_space GroupApproximation.HomotopyDomination.IsCompactANR.of_homeomorph GroupApproximation.HomotopyDomination.not_borsukQuestion_of_polyhedraAnswer
+GroupApproximation.HomotopyDomination.Kill GroupApproximation.HomotopyDomination.dominates_killPres
+GroupApproximation.HomotopyDomination.Groups GroupApproximation.HomotopyDomination.exists_two_steps
+GroupApproximation.HomotopyDomination.Assembly GroupApproximation.HomotopyDomination.exists_pair
+GroupApproximation.HomotopyDomination.Invariance GroupApproximation.HomotopyDomination.mulEquiv_of_homotopyEquiv
+GroupApproximation.HomotopyDomination.Answer GroupApproximation.HomotopyDomination.polyhedraAnswer GroupApproximation.HomotopyDomination.not_borsukQuestion
+GroupApproximation.HomotopyDomination.Geometric GroupApproximation.HomotopyDomination.exists_geometric

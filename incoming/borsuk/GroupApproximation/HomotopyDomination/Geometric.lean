@@ -118,8 +118,9 @@ theorem vertex_mem_simplexPoints {t : Finset V} {v : V} (hv : v ∈ t) :
     · rw [h, vertex_self]
       exact zero_le_one
     · exact (vertex_ne h).ge
-  · rw [Finset.sum_eq_single v (fun u _ hu ↦ vertex_ne hu)
-      fun h ↦ absurd (Finset.mem_univ v) h, vertex_self]
+  · have h0 : ∀ u ∈ (Finset.univ : Finset V), u ≠ v → vertex v (Fintype.equivFin V u) = 0 :=
+      fun _ _ hu ↦ vertex_ne hu
+    rw [Finset.sum_eq_single v h0 fun h ↦ absurd (Finset.mem_univ v) h, vertex_self]
 
 theorem convexHull_vertex_image {t : Finset V} (ht : t.Nonempty) :
     convexHull ℝ (vertex '' (t : Set V)) = simplexPoints t := by
@@ -242,30 +243,41 @@ theorem continuous_coords : Continuous (coords (V := V)) := by
 
 variable (L : FinComplex V)
 
+theorem continuous_toGeometric : Continuous fun x : L.space ↦ toGeometric (x : V → ℝ) := by
+  have hval : ∀ v : V, Continuous fun x : L.space ↦ (x : V → ℝ) v := fun v ↦
+    (continuous_apply v).comp continuous_subtype_val
+  have hsum : Continuous fun x : L.space ↦ ∑ w, (x : V → ℝ) w :=
+    continuous_finsetSum _ fun w _ ↦ hval w
+  have hne : ∀ x : L.space, ∑ w, (x : V → ℝ) w ≠ 0 := fun x ↦ (sum_pos_of_mem_space x.2).ne'
+  unfold toGeometric
+  exact continuous_finsetSum _ fun v _ ↦ ((hsum.inv₀ hne).mul (hval v)).smul continuous_const
+
+theorem continuous_normalize_coords : Continuous fun p : (geometric L).space ↦
+    ‖coords (p : EuclideanSpace ℝ (Fin (Fintype.card V)))‖⁻¹ •
+      coords (p : EuclideanSpace ℝ (Fin (Fintype.card V))) := by
+  have hc : Continuous fun p : (geometric L).space ↦
+      coords (p : EuclideanSpace ℝ (Fin (Fintype.card V))) :=
+    continuous_coords.comp continuous_subtype_val
+  have hne : ∀ p : (geometric L).space,
+      ‖coords (p : EuclideanSpace ℝ (Fin (Fintype.card V)))‖ ≠ 0 := fun p ↦
+    norm_ne_zero_iff.2 (coords_ne_zero p.2)
+  exact (hc.norm.inv₀ hne).smul hc
+
 /-- **The two realizations of a finite complex are homeomorphic.** -/
 noncomputable def homeomorphGeometric : L.space ≃ₜ (geometric L).space where
-  toFun x := ⟨toGeometric x, toGeometric_mem x.2⟩
-  invFun p := ⟨‖coords (p : EuclideanSpace ℝ (Fin (Fintype.card V)))‖⁻¹ • coords p,
-    normalize_coords_mem p.2⟩
-  left_inv x := Subtype.ext (normalize_coords_toGeometric x.2)
-  right_inv p := Subtype.ext (toGeometric_normalize_coords p.2)
-  continuous_toFun := by
-    have hval : ∀ v : V, Continuous fun x : L.space ↦ (x : V → ℝ) v := fun v ↦
-      (continuous_apply v).comp continuous_subtype_val
-    have hsum : Continuous fun x : L.space ↦ ∑ w, (x : V → ℝ) w :=
-      continuous_finset_sum _ fun w _ ↦ hval w
-    have hne : ∀ x : L.space, ∑ w, (x : V → ℝ) w ≠ 0 := fun x ↦ (sum_pos_of_mem_space x.2).ne'
-    have h : Continuous fun x : L.space ↦ toGeometric (x : V → ℝ) :=
-      continuous_finset_sum _ fun v _ ↦ ((hsum.inv₀ hne).mul (hval v)).smul continuous_const
-    exact h.subtype_mk _
-  continuous_invFun := by
-    have hc : Continuous fun p : (geometric L).space ↦
-        coords (p : EuclideanSpace ℝ (Fin (Fintype.card V))) :=
-      continuous_coords.comp continuous_subtype_val
-    have hne : ∀ p : (geometric L).space,
-        ‖coords (p : EuclideanSpace ℝ (Fin (Fintype.card V)))‖ ≠ 0 := fun p ↦
-      norm_ne_zero_iff.2 (coords_ne_zero p.2)
-    exact ((hc.norm.inv₀ hne).smul hc).subtype_mk _
+  toFun x := ⟨toGeometric (x : V → ℝ), toGeometric_mem x.2⟩
+  invFun p := ⟨‖coords (p : EuclideanSpace ℝ (Fin (Fintype.card V)))‖⁻¹ •
+    coords (p : EuclideanSpace ℝ (Fin (Fintype.card V))), normalize_coords_mem p.2⟩
+  left_inv x := by
+    refine Subtype.ext ?_
+    dsimp only
+    exact normalize_coords_toGeometric x.2
+  right_inv p := by
+    refine Subtype.ext ?_
+    dsimp only
+    exact toGeometric_normalize_coords p.2
+  continuous_toFun := (continuous_toGeometric L).subtype_mk _
+  continuous_invFun := (continuous_normalize_coords L).subtype_mk _
 
 /-- A finite complex is homeomorphic to a finite polyhedron in some `ℝⁿ`. -/
 theorem exists_geometric : ∃ (n : ℕ) (K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin n))),

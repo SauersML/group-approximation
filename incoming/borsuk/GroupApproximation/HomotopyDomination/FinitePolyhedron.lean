@@ -39,7 +39,7 @@ noncomputable def defect (y : ι → ℝ) : ℝ :=
 
 theorem continuous_defect : Continuous (defect N) := by
   unfold defect
-  refine continuous_finset_sum _ fun s _ ↦ ?_
+  refine continuous_finsetSum _ fun s _ ↦ ?_
   by_cases h : s.Nonempty
   · simp only [dif_pos h]
     exact Continuous.finset_inf'_apply h fun i _ ↦ continuous_apply i
@@ -86,7 +86,7 @@ noncomputable def point (V : Finset E) (y : V → ℝ) : E := ∑ v : V, y v •
 
 theorem continuous_point (V : Finset E) : Continuous (point V) := by
   unfold point
-  exact continuous_finset_sum _ fun v _ ↦ (continuous_apply v).smul continuous_const
+  exact continuous_finsetSum _ fun v _ ↦ (continuous_apply v).smul continuous_const
 
 /-- The coordinates of the points of `K`: nonnegative, with sum `1`, and `0` outside a face. -/
 def weights (K : SimplicialComplex ℝ E) (V : Finset E) : Set (V → ℝ) :=
@@ -109,7 +109,7 @@ theorem isCompact_weights (hK : K.faces.Finite) : IsCompact (weights K V) := by
     refine hK.isClosed_biUnion fun s _ ↦ ?_
     have h1 : IsClosed {y : V → ℝ | 0 ≤ y} := isClosed_le continuous_const continuous_id
     have h2 : IsClosed {y : V → ℝ | ∑ v, y v = 1} :=
-      isClosed_eq (continuous_finset_sum _ fun v _ ↦ continuous_apply v) continuous_const
+      isClosed_eq (continuous_finsetSum _ fun v _ ↦ continuous_apply v) continuous_const
     have h3 : IsClosed {y : V → ℝ | ∀ v : V, (v : E) ∉ s → y v = 0} := by
       simp only [Set.setOf_forall]
       exact isClosed_iInter fun v ↦ isClosed_iInter fun _ ↦
@@ -335,7 +335,7 @@ theorem isCompactANR_space {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     exact (congrArg (fun y : V → ℝ ↦ |y v|) h).trans (abs_of_nonneg (h0 v))
   have hp : Continuous fun z ↦ push K V (c z) := (continuous_push K V).comp hc
   let S : Z → ℝ := fun z ↦ ∑ v, push K V (c z) v
-  have hS : Continuous S := continuous_finset_sum _ fun v _ ↦ (continuous_apply v).comp hp
+  have hS : Continuous S := continuous_finsetSum _ fun v _ ↦ (continuous_apply v).comp hp
   have hpi : ∀ x, push K V (c (i x)) = b x := fun x ↦ by rw [hci x, push_eq_self (hb x).1]
   have hSi : ∀ x, S (i x) = 1 := by
     intro x

@@ -19,7 +19,10 @@ What the words mean here.
 * *Finite polyhedron*: the space of a finite simplicial complex in some `ℝⁿ`, Mathlib's
   `Geometry.SimplicialComplex`.
 * *Compact ANR*: a compact metrizable space that is a retract of a neighbourhood in every metrizable
-  space that contains it as a closed subspace.
+  space that contains it as a closed subspace.  The definition below asks this only for spaces in
+  `Type`, and nothing is lost: a compact metrizable `X` is a closed subspace of the Hilbert cube,
+  which is in `Type`; and if `X` is a retract of an open set there, then by Tietze's extension
+  theorem it is one in every metrizable space that contains it as a closed subspace.
 * *Same homotopy type*: Mathlib's `ContinuousMap.HomotopyEquiv`, written `X ≃ₕ Y`.
 
 What is not stated here.

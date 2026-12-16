@@ -122,10 +122,8 @@ theorem homotopic_disc {y : Cls Q} {p q : Path y y} (P P' : Path p q) {f : StepF
     { toFun := fun t ↦ proj (cut (x.1 : ℝ) (K' (t, x.2)) (K (t, x.2)))
       continuous_toFun := hc.comp (continuous_const.prodMk continuous_id)
       source' := by
-        change proj (cut (x.1 : ℝ) (K' (0, x.2)) (K (0, x.2))) = y
         rw [h4', h4, cut_self, hf]
       target' := by
-        change proj (cut (x.1 : ℝ) (K' (1, x.2)) (K (1, x.2))) = y
         rw [h5', h5, e0, cut_self, h2]
         exact p.target }
   have hΦ : Continuous Φ := Path.continuous_uncurry_iff.mp hc
@@ -387,7 +385,6 @@ def pushCls : C(Cls Q', Cls Q) where
   toFun := Quotient.lift (fun g ↦ proj (push ψ f g)) (by
     intro g g' h
     obtain ⟨q, hq⟩ := MulAction.mem_orbit_iff.mp (MulAction.orbitRel_apply.mp h)
-    change proj (push ψ f g) = proj (push ψ f g')
     rw [← hq, push_smul, proj_smul])
   continuous_toFun :=
     (isCoveringMap_proj.continuous.comp (continuous_push ψ f)).quotient_lift _
