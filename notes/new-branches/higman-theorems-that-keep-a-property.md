@@ -37,11 +37,11 @@ Most other rows of the table show one of two ways in which this can go wrong.
 | no condition | yes | Higman 1961 |
 | torsion-free; the same orders of torsion elements | yes | Chiodo, [1107.1489v4](https://arxiv.org/abs/1107.1489v4), Theorem 2.2; Leary, [1610.05813v5](https://arxiv.org/abs/1610.05813v5), Theorem 3.4: every element of finite order is conjugate into the given group |
 | finite cohomological dimension | yes | Leary, [1610.05813v5](https://arxiv.org/abs/1610.05813v5), Theorem 3.4: the dimension grows by at most 2. By our theorem from `n` to at most `max(3, n+1)` |
-| finite asymptotic dimension; property A (exactness); coarsely embeddable into Hilbert space; finite decomposition complexity; Baum-Connes with coefficients | yes | our theorem, with known results on amalgamated products. We found these rows nowhere in print |
+| finite asymptotic dimension; property A (exactness); coarsely embeddable into Hilbert space; finite decomposition complexity; Baum-Connes with coefficients | yes | our theorem, with known results on amalgamated products. We found these rows nowhere in print; they are probably known to experts |
 | **It survives in layers** | | |
 | left-orderable | yes | Bludov and Glass, Proc. London Math. Soc. 99 (2009), Theorem D; they can also keep a solvable word problem (as quoted by Darbinyan, [1909.05720v2](https://arxiv.org/abs/1909.05720v2)) |
 | locally indicable; unique products | yes | [`ga-higman`](../../research/higman-theorem-for-classes-closed-under-extension.md); not found in print |
-| (torsion-free, property A, finite decomposition complexity and finite dimension survive in both ways; for finite dimension this is a remark of `ga-higman`) | | |
+| (torsion-free, property A, finite decomposition complexity and finite dimension survive in both ways; for finite dimension the [theorem in layers](../../research/higman-theorem-for-classes-closed-under-extension.md) is used in its sharper form, with the groups `Z[1/m]` instead of directed unions) | | |
 | **It survives if the gluing is chosen well** | | |
 | solvable word problem | yes | Clapham 1967 |
 | word problem in NP | yes, even with a polynomial Dehn function | Birget, Olshanskii, Rips and Sapir, Annals of Math. 156 (2002) |
