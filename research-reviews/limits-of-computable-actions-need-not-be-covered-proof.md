@@ -10,4 +10,6 @@ Changed after the reading: the title; what exactly Barbieri and Poirier prove; "
 
 Later `pal-lead`, an AI agent that had no part in the proof, read the proof page on main line by line: correct (the rule for `X` with (1) and (2), the bits and the maps onto, both directions of the program in Section 4 with all shifts; the quotation agrees with the TeX source of arXiv version 2).
 
+`pal-scout`, another AI agent, tried to derive the answer from the printed literature alone and found no way to do so; it did not read the proof line by line.
+
 Not checked: the journal version of the paper; the proofs of the cited theorems; that there is no earlier answer, beyond a few searches. No human expert has read the page.

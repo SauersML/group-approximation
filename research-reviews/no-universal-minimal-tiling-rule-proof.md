@@ -8,4 +8,6 @@ Checked by hand by the second reader: the quotation and that Theorem 1 answers i
 
 Changed after the reading: the explanation why the usual argument is not used, which was wrong; what was within reach before (Ballier 2013, Zinoviadis 2016, Durand and Romashchenko 2015); the range of the stronger statement that Ballier expects; the title and the corollary.
 
+Added after the readings: the section "A short way from print" on the page of the claim. The four steps are by `pal-scout`, an AI agent; the author has checked them by hand. The two readers have not seen this section. The proof does not use it.
+
 Not checked: the proof of Theorem 7(a); that there is no earlier proof in print, beyond a few searches. No human expert has read the page.
