@@ -300,7 +300,7 @@ theorem inH_mem_dead_iff [Countable H] (hK : K ≤ χ.ker) (hχ : ∃ s, χ s = 
       | inv a ha =>
         intro w
         have e := ha (act a⁻¹ w)
-        rw [map_inv, Equiv.Perm.apply_inv_self] at e
+        rw [map_inv, perm_apply_inv] at e
         rw [map_inv, map_inv, e, inv_mul_cancel_left]
     let R : Subgroup (Ext P) :=
       { carrier := {g | ∀ w : Cos χ K × ℕ, lev χ K w.1 = 1 → chi χ P g = 1 ∧ act g w = w}
@@ -337,7 +337,7 @@ theorem inH_mem_dead_iff [Countable H] (hK : K ≤ χ.ker) (hχ : ∃ s, χ s = 
         refine ⟨?_, ?_⟩
         · rw [map_mul, map_mul, map_inv, hn, (hd' w hw).1, one_mul, one_mul, inv_one]
         · rw [map_mul, map_mul, Equiv.Perm.mul_apply, Equiv.Perm.mul_apply, (hd' _ h0).2, map_inv,
-            Equiv.Perm.apply_inv_self]
+            perm_apply_inv]
     intro hh
     have h1 := (hR hh : ∀ w : Cos χ K × ℕ, lev χ K w.1 = 1 →
       chi χ P (inH P h) = 1 ∧ act (inH P h) w = w) (QuotientGroup.mk 1, 0) (map_one χ)

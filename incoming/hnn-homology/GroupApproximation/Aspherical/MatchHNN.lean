@@ -42,7 +42,7 @@ theorem isZero_trivial_of_pt {Q : Type} [Group Q] (n : ℕ) (h : IsZero (groupHo
     rfl
   · refine Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext_ring ?_))
     change (augment Q Pt).hom (single Pt.pt 1 : Pt →₀ ℤ) = (1 : ℤ)
-    rw [augment, permLin_single, one_smul]
+    rw [augment, permLin_single]
 
 /-- **A group that embeds in `ℤ` has no homology in degree two or more.** -/
 theorem isZero_of_injective_int {Q : Type} [Group Q] (f : Q →* Multiplicative ℤ)
@@ -262,8 +262,8 @@ def resMap {m : ℕ} (h1 : θ (p : G) = Multiplicative.ofAdd 1) (hp : ∀ a : A,
         (single (low φ θ p g m) 1 - single (low φ θ p g 0) 1 : Cov φ θ →₀ ℤ) := by
       rw [map_sum, ← Finset.sum_range_sub fun i ↦ (single (low φ θ p g i) 1 : Cov φ θ →₀ ℤ)]
       exact Finset.sum_congr rfl fun i _ ↦ by rw [hf, covT_low]
-    rw [permLin_single, one_smul, he, map_sub, permLin_single, permLin_single, one_smul, one_smul,
-      firstFun, map_sub, hf, hsum, secondFun, secondFun, low_eq φ h1 hm, h0]
+    rw [permLin_single, he, map_sub, permLin_single, permLin_single, firstFun,
+      map_sub, hf, hsum, secondFun, secondFun, low_eq φ h1 hm, h0]
     change _ = (single (QuotientGroup.mk (g * ofA φ p ^ (1 : ℤ))) 1 - single (low φ θ p g m) 1) -
       (single (QuotientGroup.mk g) 1 - single (low φ θ p g 0) 1 : Cov φ θ →₀ ℤ)
     change (single (QuotientGroup.mk (g * ofA φ p ^ (1 : ℤ))) 1 - single (QuotientGroup.mk g) 1) -
@@ -280,7 +280,7 @@ def resMap {m : ℕ} (h1 : θ (p : G) = Multiplicative.ofAdd 1) (hp : ∀ a : A,
     have he : (edgeRes φ Q h1 hp).g.hom (single g 1 : _ →₀ ℤ) =
         (single (QuotientGroup.mk g) 1 : Edge φ →₀ ℤ) :=
       coverComplex_g_single (Q := Q) (edgeCover φ h1 hp) _ _ g
-    rw [permLin_single, one_smul, he, secondFun, map_sub, hf, hf, edgeMap, permLin_single, one_smul]
+    rw [permLin_single, he, secondFun, map_sub, hf, hf, edgeMap, permLin_single]
     rfl
 
 end Map
@@ -413,18 +413,22 @@ theorem mono_edgeMap_top {m : ℕ} (h1 : θ (p : G) = Multiplicative.ofAdd 1)
   have hU' : orbit (⊤ : Subgroup (HNNExtension G A B φ)) (QuotientGroup.mk 1 : Cov φ θ) =
       Set.univ := Set.eq_univ_of_forall fun c ↦ Quotient.inductionOn' c fun x ↦
     ⟨⟨x, Subgroup.mem_top x⟩, congrArg (QuotientGroup.mk : _ → Cov φ θ) (mul_one x)⟩
-  have e : cnt (Set.univ : Set (Cov φ θ)) ∘ₗ Finsupp.linearCombination ℤ (firstFun φ θ p m) =
-      (1 - (m : ℤ)) • cnt (Set.univ : Set (HNNExtension G A B φ)) := Finsupp.lhom_ext fun x n ↦ by
-    rw [LinearMap.comp_apply, Finsupp.linearCombination_single, map_smul, firstFun, map_sub,
-      map_sum, cnt_single_mem (Set.mem_univ _), LinearMap.smul_apply, cnt_single_mem (Set.mem_univ _),
-      Finset.sum_congr rfl fun i _ ↦ cnt_single_mem (Set.mem_univ (low φ θ p x i)) 1]
-    simp [mul_comm]
+  have e : ∀ b : HNNExtension G A B φ →₀ ℤ,
+      cnt (Set.univ : Set (Cov φ θ)) (Finsupp.linearCombination ℤ (firstFun φ θ p m) b) =
+        (1 - (m : ℤ)) * cnt (Set.univ : Set (HNNExtension G A B φ)) b := fun b ↦ by
+    refine Finsupp.induction_linear b ?_ (fun f g hf hg ↦ ?_) fun x n ↦ ?_
+    · rw [map_zero, map_zero, map_zero, mul_zero]
+    · rw [map_add, map_add, map_add, hf, hg, mul_add]
+    · rw [Finsupp.linearCombination_single, map_smul, firstFun, map_sub, map_sum,
+        cnt_single_mem (Set.mem_univ _), cnt_single_mem (Set.mem_univ _),
+        Finset.sum_congr rfl fun i _ ↦ cnt_single_mem (Set.mem_univ (low φ θ p x i)) 1]
+      simp [mul_comm]
   refine (H0π_eq_zero_iff (Q := (⊤ : Subgroup (HNNExtension G A B φ))) a).2 fun g ↦ ?_
   have h2 := (H0π_eq_zero_iff (Q := (⊤ : Subgroup (HNNExtension G A B φ))) _).1 hb'
     (QuotientGroup.mk 1)
-  have h3 := LinearMap.congr_fun e a
+  have h3 := e a
   rw [hU'] at h2
-  rw [LinearMap.comp_apply, h2, LinearMap.smul_apply, smul_eq_mul] at h3
+  rw [h2] at h3
   rw [hU]
   refine (mul_eq_zero.1 h3.symm).resolve_left fun h ↦ hm1 ?_
   omega

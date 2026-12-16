@@ -33,7 +33,8 @@ def cnt (U : Set X) : (X →₀ ℤ) →ₗ[ℤ] ℤ :=
   Finsupp.linearCombination ℤ fun x ↦ if x ∈ U then (1 : ℤ) else 0
 
 theorem cnt_single_mem {U : Set X} {x : X} (h : x ∈ U) (n : ℤ) : cnt U (single x n) = n := by
-  rw [cnt, Finsupp.linearCombination_single, if_pos h, smul_eq_mul, mul_one]
+  rw [cnt, Finsupp.linearCombination_single, if_pos h]
+  simp
 
 theorem cnt_single_not_mem {U : Set X} {x : X} (h : x ∉ U) (n : ℤ) : cnt U (single x n) = 0 := by
   rw [cnt, Finsupp.linearCombination_single, if_neg h, smul_zero]
@@ -70,11 +71,12 @@ theorem smul_mem_orbit (g : Q) {x y : X} (h : y ∈ orbit Q x) : g • y ∈ orb
   obtain ⟨k, rfl⟩ := h
   exact ⟨g * k, mul_smul g k x⟩
 
-theorem H0π_apply (M : Rep.{0} ℤ Q) (a : M) :
+theorem H0π_apply {k : Type} [CommRing k] (M : Rep.{0} k Q) (a : M) :
     H0π M a = (H0Iso M).inv (Representation.Coinvariants.mk M.ρ a) :=
   (ConcreteCategory.congr_hom (coinvariantsMk_comp_H0Iso_inv M) a).symm
 
-theorem H0π_smul (M : Rep.{0} ℤ Q) (g : Q) (a : M) : H0π M (M.ρ g a) = H0π M a := by
+theorem H0π_smul {k : Type} [CommRing k] (M : Rep.{0} k Q) (g : Q) (a : M) :
+    H0π M (M.ρ g a) = H0π M a := by
   rw [H0π_apply, H0π_apply, Representation.Coinvariants.mk_self_apply]
 
 /-- **A class in `H₀(Q, ℤ[X])` is zero if and only if the count is zero on every orbit.** -/
@@ -112,11 +114,12 @@ theorem H0π_eq_zero_iff (a : X →₀ ℤ) :
       · intro hxy
         exact congrArg Quotient.out (Quotient.sound (s := orbitRel Q X)
           ((orbitRel_apply (G := Q)).2 hxy))
-    have e : (H0π (perm Q X)).hom ∘ₗ Finsupp.lmapDomain ℤ ℤ s = (H0π (perm Q X)).hom :=
-      Finsupp.lhom_ext fun x n ↦ by
+    let K : (X →₀ ℤ) →+ H0 (perm Q X) := (H0π (perm Q X)).hom.toAddMonoidHom
+    have e : K.comp (Finsupp.lmapDomain ℤ ℤ s).toAddMonoidHom = K :=
+      Finsupp.addHom_ext fun x n ↦ by
         obtain ⟨g, hg⟩ := hs x
-        rw [LinearMap.comp_apply, Finsupp.lmapDomain_apply, Finsupp.mapDomain_single, ← hg,
-          ← permRho_single]
+        change K (Finsupp.lmapDomain ℤ ℤ s (single x n)) = K (single x n)
+        rw [Finsupp.lmapDomain_apply, Finsupp.mapDomain_single, ← hg, ← permRho_single g x n]
         exact H0π_smul (perm Q X) g (single x n : X →₀ ℤ)
     have h0 : Finsupp.lmapDomain ℤ ℤ s a = 0 := by
       refine Finsupp.ext fun y ↦ ?_
@@ -129,8 +132,8 @@ theorem H0π_eq_zero_iff (a : X →₀ ℤ) :
       · by_contra hne
         obtain ⟨x, -, hx⟩ := exists_mem_support hne
         exact hy ⟨x, hx⟩
-    have h1 := LinearMap.congr_fun e a
-    rw [LinearMap.comp_apply, h0, map_zero] at h1
+    have h1 : K (Finsupp.lmapDomain ℤ ℤ s a) = K a := DFunLike.congr_fun e a
+    rw [h0, map_zero] at h1
     exact h1.symm
 
 end Count
@@ -139,23 +142,23 @@ end Count
 
 section Snake
 
-variable {Q : Type} [Group Q]
+variable {k Q : Type} [CommRing k] [Group Q]
 
-theorem H0π_surjective (M : Rep.{0} ℤ Q) : Function.Surjective (H0π M) :=
+theorem H0π_surjective (M : Rep.{0} k Q) : Function.Surjective (H0π M) :=
   (ModuleCat.epi_iff_surjective _).1 inferInstance
 
-theorem map_H0π {M N : Rep.{0} ℤ Q} (f : M ⟶ N) (a : M) :
-    (groupHomology.functor ℤ Q 0).map f (H0π M a) = H0π N (f.hom a) :=
+theorem map_H0π {M N : Rep.{0} k Q} (f : M ⟶ N) (a : M) :
+    (groupHomology.functor k Q 0).map f (H0π M a) = H0π N (f.hom a) :=
   ConcreteCategory.congr_hom (H0π_comp_map (MonoidHom.id Q) f) a
 
 /-- Injectivity on `H₁` of the third term from a statement on `H₀` of the first. -/
-theorem mono_third {S₁ S₂ : ShortComplex (Rep.{0} ℤ Q)} (h₁ : S₁.ShortExact) (h₂ : S₂.ShortExact)
+theorem mono_third {S₁ S₂ : ShortComplex (Rep.{0} k Q)} (h₁ : S₁.ShortExact) (h₂ : S₂.ShortExact)
     (f : S₁ ⟶ S₂) (hz : IsZero (groupHomology S₁.X₂ 1))
     (h0 : ∀ a : S₁.X₁, H0π S₁.X₂ (S₁.f.hom a) = 0 → H0π S₂.X₁ (f.τ₁.hom a) = 0 →
       H0π S₁.X₁ a = 0) :
-    Mono ((groupHomology.functor ℤ Q 1).map f.τ₃) := by
+    Mono ((groupHomology.functor k Q 1).map f.τ₃) := by
   rw [ModuleCat.mono_iff_injective]
-  refine (injective_iff_map_eq_zero ((groupHomology.functor ℤ Q 1).map f.τ₃).hom).2 fun z hz0 ↦ ?_
+  refine (injective_iff_map_eq_zero ((groupHomology.functor k Q 1).map f.τ₃).hom).2 fun z hz0 ↦ ?_
   have hδ := (ModuleCat.mono_iff_injective _).1 (mono_δ_of_isZero h₁ 0 hz)
   refine hδ (Eq.trans ?_ (map_zero (δ h₁ 1 0 rfl).hom).symm)
   obtain ⟨a, ha⟩ := H0π_surjective S₁.X₁ (δ h₁ 1 0 rfl z)
@@ -164,12 +167,12 @@ theorem mono_third {S₁ S₂ : ShortComplex (Rep.{0} ℤ Q)} (h₁ : S₁.Short
     rw [← map_H0π, ha]
     exact this
   · have := ConcreteCategory.congr_hom (HomologicalComplex.HomologySequence.δ_naturality
-      ((chainsFunctor ℤ Q).mapShortComplex.map f) (map_chainsFunctor_shortExact h₁)
+      ((chainsFunctor k Q).mapShortComplex.map f) (map_chainsFunctor_shortExact h₁)
       (map_chainsFunctor_shortExact h₂) 1 0 rfl) z
     rw [← map_H0π, ha]
     refine this.trans ?_
-    change δ h₂ 1 0 rfl ((groupHomology.functor ℤ Q 1).map f.τ₃ z) = 0
-    have hz1 : (groupHomology.functor ℤ Q 1).map f.τ₃ z = 0 := hz0
+    change δ h₂ 1 0 rfl ((groupHomology.functor k Q 1).map f.τ₃ z) = 0
+    have hz1 : (groupHomology.functor k Q 1).map f.τ₃ z = 0 := hz0
     rw [hz1, map_zero]
 
 end Snake
@@ -287,41 +290,35 @@ def coverComplex (h : IsCyclicCover T q) (hT : ∀ (g : Q) n x, T n (g • x) = 
       change (permLin (M := perm Q X) (fun x ↦ (single (q x) 1 : X →₀ ℤ)) _).hom
         ((permLin (M := perm Q X') (fun x ↦ (single (T 1 x) 1 - single x 1 : X' →₀ ℤ)) _).hom
           (single x 1 : X' →₀ ℤ)) = 0
-      rw [permLin_single, one_smul, map_sub, permLin_single, permLin_single, h.inv, sub_self])
+      rw [permLin_single, map_sub, permLin_single, permLin_single, h.inv, sub_self])
 
 theorem coverComplex_f_single (h : IsCyclicCover T q)
     (hT : ∀ (g : Q) n x, T n (g • x) = g • T n x) (hq : ∀ (g : Q) x, q (g • x) = g • q x) (x : X') :
     (coverComplex h hT hq).f.hom (single x 1 : X' →₀ ℤ) =
       (single (T 1 x) 1 - single x 1 : X' →₀ ℤ) :=
-  (permLin_single _ _ x 1).trans (one_smul ℤ _)
+  permLin_single _ _ x
 
 theorem coverComplex_g_single (h : IsCyclicCover T q)
     (hT : ∀ (g : Q) n x, T n (g • x) = g • T n x) (hq : ∀ (g : Q) x, q (g • x) = g • q x) (x : X') :
     (coverComplex h hT hq).g.hom (single x 1 : X' →₀ ℤ) = (single (q x) 1 : X →₀ ℤ) :=
-  (permLin_single _ _ x 1).trans (one_smul ℤ _)
+  permLin_single _ _ x
 
 theorem coverComplex_shortExact (h : IsCyclicCover T q)
     (hT : ∀ (g : Q) n x, T n (g • x) = g • T n x) (hq : ∀ (g : Q) x, q (g • x) = g • q x) :
-    (coverComplex h hT hq).ShortExact where
-  exact := by
-    rw [← ShortComplex.exact_map_iff_of_faithful (S := coverComplex h hT hq)
-      (F := forget₂ (Rep.{0} ℤ Q) (ModuleCat.{0} ℤ)), ShortComplex.moduleCat_exact_iff]
-    intro b hb
-    refine h.exact b (Eq.trans ?_ hb)
-    have e : Finsupp.lmapDomain ℤ ℤ q =
-        Finsupp.linearCombination ℤ fun x ↦ (single (q x) 1 : X →₀ ℤ) :=
-      Finsupp.lhom_ext fun x n ↦ by simp
-    exact LinearMap.congr_fun e b
-  mono_f := (Rep.mono_iff_injective _).2 h.injective
-  epi_g := (Rep.epi_iff_surjective _).2 fun b ↦ by
-    obtain ⟨s, hs⟩ := h.surj.hasRightInverse
-    refine ⟨Finsupp.lmapDomain ℤ ℤ s b, ?_⟩
-    have e : Finsupp.linearCombination ℤ (fun x ↦ (single (q x) 1 : X →₀ ℤ)) ∘ₗ
-        Finsupp.lmapDomain ℤ ℤ s = LinearMap.id := Finsupp.lhom_ext fun x n ↦ by
-      rw [LinearMap.comp_apply, Finsupp.lmapDomain_apply, Finsupp.mapDomain_single,
-        Finsupp.linearCombination_single, hs x]
-      simp
-    exact LinearMap.congr_fun e b
+    (coverComplex h hT hq).ShortExact := by
+  have e : Finsupp.linearCombination ℤ (fun x ↦ (single (q x) 1 : X →₀ ℤ)) =
+      Finsupp.lmapDomain ℤ ℤ q := Finsupp.lhom_ext fun x n ↦ by simp
+  refine shortExact_of_elements (k := ℤ) (S := coverComplex h hT hq)
+    (fun _ _ hab ↦ h.injective hab) (fun b hb ↦ ?_) fun b ↦ ?_
+  · obtain ⟨a, ha⟩ := h.exact b ((LinearMap.congr_fun e b).symm.trans hb)
+    exact ⟨a, ha⟩
+  · obtain ⟨s, hs⟩ := h.surj.hasRightInverse
+    have e2 : Finsupp.lmapDomain ℤ ℤ q ∘ₗ Finsupp.lmapDomain ℤ ℤ s = LinearMap.id :=
+      Finsupp.lhom_ext fun x n ↦ by
+        rw [LinearMap.comp_apply, Finsupp.lmapDomain_apply, Finsupp.mapDomain_single,
+          Finsupp.lmapDomain_apply, Finsupp.mapDomain_single, hs x, LinearMap.id_apply]
+    exact ⟨Finsupp.lmapDomain ℤ ℤ s b,
+      (LinearMap.congr_fun e _).trans (LinearMap.congr_fun e2 b)⟩
 
 end Cover
 

@@ -1,4 +1,4 @@
-# hnn-homology, 2026-12-16 17:20: Homology of a group that acts on a tree, the tree of an HNN extension by one derivation, acyclic HNN extensions, and a group in which killing one copy of a subgroup kills all later copies
+# hnn-homology, 2026-12-16 17:35: Homology of a group that acts on a tree, the tree of an HNN extension by one derivation, acyclic HNN extensions, and a group in which killing one copy of a subgroup kills all later copies
 GroupApproximation.Aspherical.PermHomology GroupApproximation.Aspherical.PermHomology.isZero_perm GroupApproximation.Aspherical.PermHomology.isZero_of_tree GroupApproximation.Aspherical.PermHomology.isZero_of_perfect_of_tree
 GroupApproximation.Aspherical.HNNTree GroupApproximation.Aspherical.HNNTree.isTree GroupApproximation.Aspherical.HNNTree.isZero_of_hnn GroupApproximation.Aspherical.HNNTree.isZero_of_hnn_of_perfect
 GroupApproximation.Aspherical.Match GroupApproximation.Aspherical.Match.H0π_eq_zero_iff GroupApproximation.Aspherical.Match.mono_third GroupApproximation.Aspherical.Match.coverComplex_shortExact

@@ -427,7 +427,7 @@ theorem act_level (g : Gam) : ∀ w, (act g w).1 = w.1 - Multiplicative.toAdd (l
   | inv a ha =>
     intro w
     have h := ha (act a⁻¹ w)
-    rw [map_inv, Equiv.Perm.apply_inv_self] at h
+    rw [map_inv, perm_apply_inv] at h
     rw [map_inv, map_inv, toAdd_inv, h]
     ring
 
@@ -578,7 +578,7 @@ theorem dead_fixes {d : Gam} (hd : d ∈ dead) (w : A × ℕ) : act d (0, w) = (
       have he' : ∀ w : A × ℕ, act e (0, w) = (0, w) := he
       change act (n * e * n⁻¹) (0, w) = (0, w)
       rw [map_mul, map_mul, Equiv.Perm.mul_apply, Equiv.Perm.mul_apply, h1, he', ← h1, map_inv,
-        Equiv.Perm.apply_inv_self]
+        perm_apply_inv]
   exact h hd w
 
 /-- If a conjugate of `a` dies, then `a` acts trivially on the level that belongs to the height. -/
@@ -588,7 +588,7 @@ theorem rho_eq_one {g : Gam} {a : A} (h : g * inA a * g⁻¹ ∈ dead) :
   rw [map_mul, map_mul, Equiv.Perm.mul_apply, Equiv.Perm.mul_apply] at h1
   have h2 : act (inA a) (act g⁻¹ (0, (1, 0))) = act g⁻¹ (0, (1, 0)) := by
     apply (act g).injective
-    rw [h1, map_inv, Equiv.Perm.apply_inv_self]
+    rw [h1, map_inv, perm_apply_inv]
   have h3 : (act g⁻¹ (0, (1, 0))).1 = Multiplicative.toAdd (l g) := by
     rw [act_level, map_inv, toAdd_inv]
     simp

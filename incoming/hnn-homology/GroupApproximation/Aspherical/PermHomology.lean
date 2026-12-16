@@ -21,7 +21,118 @@ open CategoryTheory CategoryTheory.Limits Finsupp groupHomology MulAction
 
 noncomputable section
 
-/-! ## 1. Permutation representations -/
+/-! ## 1. Maps out of a representation on `k[X]`
+
+Over an arbitrary commutative ring, so that there is only one module structure in sight. -/
+
+section Ring
+
+variable {k G : Type} [CommRing k] [Group G]
+
+section
+
+variable {X : Type} {ρ : Representation k G (X →₀ k)} {M : Rep.{0} k G}
+
+/-- A map out of a representation on `k[X]` that permutes the points: an equivariant function. -/
+def linHom (v : X → M)
+    (hv : ∀ (g : G) (x : X), ∃ y, ρ g (single x 1) = single y 1 ∧ v y = M.ρ g (v x)) :
+    Rep.of ρ ⟶ M :=
+  Rep.ofHom (ρ := ρ) (σ := M.ρ) ⟨Finsupp.linearCombination k v, fun g ↦
+    Finsupp.lhom_ext' fun x ↦ LinearMap.ext_ring (by
+      obtain ⟨y, h1, h2⟩ := hv g x
+      change Finsupp.linearCombination k v (ρ g (single x 1)) =
+        M.ρ g (Finsupp.linearCombination k v (single x 1))
+      rw [h1, Finsupp.linearCombination_single, Finsupp.linearCombination_single, one_smul,
+        one_smul, h2])⟩
+
+theorem linHom_single (v : X → M)
+    (hv : ∀ (g : G) (x : X), ∃ y, ρ g (single x 1) = single y 1 ∧ v y = M.ρ g (v x)) (x : X) :
+    (linHom v hv).hom (single x 1 : X →₀ k) = v x := by
+  change Finsupp.linearCombination k v (single x 1) = v x
+  rw [Finsupp.linearCombination_single, one_smul]
+
+/-- Two maps that agree on the points are equal. -/
+theorem hom_ext_single {f g : Rep.of ρ ⟶ M}
+    (h : ∀ x, f.hom (single x 1 : X →₀ k) = g.hom (single x 1 : X →₀ k)) : f = g :=
+  Rep.hom_ext (Representation.IntertwiningMap.ext
+    (Finsupp.lhom_ext' fun x ↦ LinearMap.ext_ring (h x)))
+
+end
+
+/-! ## 2. Homology is additive; classes, retracts, exactness -/
+
+instance functor_additive (n : ℕ) : (groupHomology.functor k G n).Additive where
+  map_add {A B f g} := by
+    have h : (chainsFunctor k G).map (f + g) =
+        (chainsFunctor k G).map f + (chainsFunctor k G).map g := by
+      refine HomologicalComplex.hom_ext _ _ fun i ↦ ModuleCat.hom_ext ?_
+      rw [HomologicalComplex.add_f_apply, ModuleCat.hom_add]
+      change ((chainsMap (MonoidHom.id G) (f + g)).f i).hom =
+        ((chainsMap (MonoidHom.id G) f).f i).hom + ((chainsMap (MonoidHom.id G) g).f i).hom
+      rw [chainsMap_id_f_hom_eq_mapRange, chainsMap_id_f_hom_eq_mapRange,
+        chainsMap_id_f_hom_eq_mapRange]
+      have e : ∀ b : (Fin i → G) →₀ A, mapRange.linearMap (f + g).hom.toLinearMap b =
+          mapRange.linearMap f.hom.toLinearMap b + mapRange.linearMap g.hom.toLinearMap b :=
+        fun b ↦ Finsupp.ext fun x ↦ rfl
+      exact LinearMap.ext e
+    change (HomologicalComplex.homologyFunctor (ModuleCat k) (ComplexShape.down ℕ) n).map
+      ((chainsFunctor k G).map (f + g)) = _
+    rw [h, Functor.map_add]
+    rfl
+
+/-- A map of coefficients that fixes the coefficients of a cycle fixes the class of the cycle. -/
+theorem map_π_eq {A : Rep.{0} k G} (e : A ⟶ A) (n : ℕ) (c : cycles A n) (a : (Fin n → G) →₀ A)
+    (ha : iCycles A n c = a) (h : ∀ t, e.hom (a t) = a t) :
+    (groupHomology.functor k G n).map e (π A n c) = π A n c := by
+  have h0 : mapRange.linearMap e.hom.toLinearMap a = a := Finsupp.ext fun t ↦ h t
+  have h1 : (chainsMap (MonoidHom.id G) e).f n (iCycles A n c) = iCycles A n c := by
+    rw [ha]
+    exact (LinearMap.congr_fun (chainsMap_id_f_hom_eq_mapRange n e) a).trans h0
+  have h2 : iCycles A n (cyclesMap (MonoidHom.id G) e n c) =
+      (chainsMap (MonoidHom.id G) e).f n (iCycles A n c) :=
+    ConcreteCategory.congr_hom
+      (HomologicalComplex.cyclesMap_i (chainsMap (MonoidHom.id G) e) n) c
+  have h3 : cyclesMap (MonoidHom.id G) e n c = c :=
+    (ModuleCat.mono_iff_injective (iCycles A n)).1 inferInstance (h2.trans h1)
+  have h4 : (groupHomology.functor k G n).map e (π A n c) =
+      π A n (cyclesMap (MonoidHom.id G) e n c) :=
+    ConcreteCategory.congr_hom (π_map (MonoidHom.id G) e n) c
+  exact h4.trans (by rw [h3])
+
+theorem isZero_of_retract {A B : Rep.{0} k G} (n : ℕ) (i : A ⟶ B) (r : B ⟶ A) (h : i ≫ r = 𝟙 A)
+    (hB : IsZero (groupHomology B n)) : IsZero (groupHomology A n) := by
+  have h1 : (groupHomology.functor k G n).map i ≫ (groupHomology.functor k G n).map r =
+      𝟙 ((groupHomology.functor k G n).obj A) := by
+    rw [← Functor.map_comp, h, CategoryTheory.Functor.map_id]
+  have h2 : (groupHomology.functor k G n).map i = 0 := IsZero.eq_zero_of_tgt hB _
+  rw [h2, zero_comp] at h1
+  exact (IsZero.iff_id_eq_zero _).2 h1.symm
+
+/-- Short exactness of coefficients, read off from elements. -/
+theorem shortExact_of_elements {S : ShortComplex (Rep.{0} k G)} (h1 : Function.Injective S.f.hom)
+    (h2 : ∀ b : S.X₂, S.g.hom b = 0 → ∃ a : S.X₁, S.f.hom a = b)
+    (h3 : Function.Surjective S.g.hom) : S.ShortExact where
+  exact := (forget₂ (Rep.{0} k G) (ModuleCat k)).reflects_exact_of_faithful _ <|
+    (ShortComplex.moduleCat_exact_iff _).2 h2
+  mono_f := (Rep.mono_iff_injective _).2 h1
+  epi_g := (Rep.epi_iff_surjective _).2 h3
+
+/-- In a short exact sequence of coefficients the third homology vanishes when the second does and
+the first injects one degree lower. -/
+theorem isZero_third {S : ShortComplex (Rep.{0} k G)} (hS : S.ShortExact) (n : ℕ)
+    (h2 : IsZero (groupHomology S.X₂ (n + 1)))
+    (h1 : Mono ((groupHomology.functor k G n).map S.f)) :
+    IsZero (groupHomology S.X₃ (n + 1)) := by
+  haveI := mono_δ_of_isZero hS n h2
+  have hz : δ hS (n + 1) n rfl ≫ (groupHomology.functor k G n).map S.f = 0 :=
+    (map_chainsFunctor_shortExact hS).δ_comp (n + 1) n rfl
+  have h0 : δ hS (n + 1) n rfl = 0 :=
+    zero_of_comp_mono ((groupHomology.functor k G n).map S.f) hz
+  exact IsZero.of_mono_eq_zero _ h0
+
+end Ring
+
+/-! ## 3. Permutation representations -/
 
 /-- The permutation representation `ℤ[X]` of a group that acts on `X`. -/
 def permRho (G X : Type) [Group G] [MulAction G X] : Representation ℤ G (X →₀ ℤ) where
@@ -44,23 +155,16 @@ theorem permRho_single (g : G) (x : X) (n : ℤ) :
 
 /-- A map out of `ℤ[X]` is an equivariant function on `X`. -/
 def permLin (v : X → M) (hv : ∀ (g : G) (x : X), v (g • x) = M.ρ g (v x)) : perm G X ⟶ M :=
-  Rep.ofHom ⟨Finsupp.linearCombination ℤ v, fun g ↦ Finsupp.lhom_ext fun x n ↦ by simp [hv]⟩
+  linHom (k := ℤ) (ρ := permRho G X) v fun g x ↦ ⟨g • x, permRho_single g x 1, hv g x⟩
 
-@[simp]
-theorem permLin_single (v : X → M) (hv : ∀ (g : G) (x : X), v (g • x) = M.ρ g (v x)) (x : X)
-    (n : ℤ) : (permLin v hv).hom (single x n : X →₀ ℤ) = n • v x := by
-  change Finsupp.linearCombination ℤ v (single x n) = _
-  simp
-
-theorem permLin_apply (v : X → M) (hv : ∀ (g : G) (x : X), v (g • x) = M.ρ g (v x))
-    (b : X →₀ ℤ) : (permLin v hv).hom b = Finsupp.linearCombination ℤ v b := rfl
+theorem permLin_single (v : X → M) (hv : ∀ (g : G) (x : X), v (g • x) = M.ρ g (v x)) (x : X) :
+    (permLin v hv).hom (single x 1 : X →₀ ℤ) = v x :=
+  linHom_single (k := ℤ) (ρ := permRho G X) v
+    (fun g x ↦ ⟨g • x, permRho_single g x 1, hv g x⟩) x
 
 theorem perm_hom_ext {f g : perm G X ⟶ M}
-    (h : ∀ x, f.hom (single x 1 : X →₀ ℤ) = g.hom (single x 1 : X →₀ ℤ)) : f = g := by
-  refine Rep.hom_ext (Representation.IntertwiningMap.ext (Finsupp.lhom_ext fun x n ↦ ?_))
-  have e : (single x n : X →₀ ℤ) = n • single x 1 := by simp
-  rw [e, map_smul, map_smul]
-  exact congrArg (n • ·) (h x)
+    (h : ∀ x, f.hom (single x 1 : X →₀ ℤ) = g.hom (single x 1 : X →₀ ℤ)) : f = g :=
+  hom_ext_single (k := ℤ) (ρ := permRho G X) h
 
 /-- A map that fixes the points in the support of `b` fixes `b`. -/
 theorem hom_eq_self {f : perm G X ⟶ perm G X} (b : X →₀ ℤ)
@@ -78,35 +182,7 @@ theorem hom_eq_self {f : perm G X ⟶ perm G X} (b : X →₀ ℤ)
   rw [← e] at h2
   exact h2
 
-/-! ## 2. Homology is additive; retracts -/
-
-instance functor_additive (n : ℕ) : (groupHomology.functor ℤ G n).Additive where
-  map_add {A B f g} := by
-    have h : (chainsFunctor ℤ G).map (f + g) =
-        (chainsFunctor ℤ G).map f + (chainsFunctor ℤ G).map g := by
-      refine HomologicalComplex.hom_ext _ _ fun i ↦ ModuleCat.hom_ext ?_
-      rw [HomologicalComplex.add_f_apply, ModuleCat.hom_add]
-      change ((chainsMap (MonoidHom.id G) (f + g)).f i).hom =
-        ((chainsMap (MonoidHom.id G) f).f i).hom + ((chainsMap (MonoidHom.id G) g).f i).hom
-      rw [chainsMap_id_f_hom_eq_mapRange, chainsMap_id_f_hom_eq_mapRange,
-        chainsMap_id_f_hom_eq_mapRange]
-      refine Finsupp.lhom_ext fun x a ↦ ?_
-      simp [Rep.add_hom, Representation.IntertwiningMap.add_toLinearMap]
-    change (HomologicalComplex.homologyFunctor (ModuleCat ℤ) (ComplexShape.down ℕ) n).map
-      ((chainsFunctor ℤ G).map (f + g)) = _
-    rw [h, Functor.map_add]
-    rfl
-
-theorem isZero_of_retract {A B : Rep.{0} ℤ G} (n : ℕ) (i : A ⟶ B) (r : B ⟶ A) (h : i ≫ r = 𝟙 A)
-    (hB : IsZero (groupHomology B n)) : IsZero (groupHomology A n) := by
-  have h1 : (groupHomology.functor ℤ G n).map i ≫ (groupHomology.functor ℤ G n).map r =
-      𝟙 ((groupHomology.functor ℤ G n).obj A) := by
-    rw [← Functor.map_comp, h, Functor.map_id]
-  have h2 : (groupHomology.functor ℤ G n).map i = 0 := IsZero.eq_zero_of_tgt hB _
-  rw [h2, zero_comp] at h1
-  exact (IsZero.iff_id_eq_zero _).2 h1.symm
-
-/-! ## 3. One orbit: Shapiro's lemma -/
+/-! ## 4. One orbit: Shapiro's lemma -/
 
 section Shapiro
 
@@ -161,7 +237,7 @@ theorem fromInd_mk (h : G) (a : ℤ) :
 theorem toInd_fromInd : toInd S ≫ fromInd S = 𝟙 _ := by
   refine perm_hom_ext fun c ↦ ?_
   change (fromInd S).hom ((toInd S).hom (single c 1 : (G ⧸ S) →₀ ℤ)) = (single c 1 : (G ⧸ S) →₀ ℤ)
-  rw [toInd, permLin_single, one_smul, fromInd_mk, inv_inv, QuotientGroup.out_eq']
+  rw [toInd, permLin_single, fromInd_mk, inv_inv, QuotientGroup.out_eq']
 
 theorem isZero_perm_quotient (n : ℕ) (h : IsZero (groupHomology (Rep.trivial ℤ S ℤ) n)) :
     IsZero (groupHomology (perm G (G ⧸ S)) n) := by
@@ -171,7 +247,7 @@ theorem isZero_perm_quotient (n : ℕ) (h : IsZero (groupHomology (Rep.trivial �
 
 end Shapiro
 
-/-! ## 4. All orbits -/
+/-! ## 5. All orbits -/
 
 section Orbits
 
@@ -223,13 +299,13 @@ variable {G}
 theorem proj_smul (x : X) (g : G) :
     (proj G x).hom (single (g • x) 1 : X →₀ ℤ) = (single (g • x) 1 : X →₀ ℤ) := by
   change (fromOrbit G x).hom ((toOrbit G x).hom (single (g • x) 1 : X →₀ ℤ)) = _
-  rw [toOrbit, permLin_single, one_smul, orbitFun_smul, fromOrbit, permLin_single, one_smul,
+  rw [toOrbit, permLin_single, orbitFun_smul, fromOrbit, permLin_single,
     ofQuotientStabilizer_mk]
 
 theorem proj_of_not {x y : X} (h : ¬∃ g : G, g • x = y) :
     (proj G x).hom (single y 1 : X →₀ ℤ) = 0 := by
   change (fromOrbit G x).hom ((toOrbit G x).hom (single y 1 : X →₀ ℤ)) = _
-  rw [toOrbit, permLin_single, one_smul, orbitFun_of_not h]
+  rw [toOrbit, permLin_single, orbitFun_of_not h]
   exact map_zero _
 
 /-- The sum of the projections to finitely many orbits fixes the points of these orbits. -/
@@ -255,45 +331,47 @@ theorem sum_proj (T : Finset (orbitRel.Quotient G X)) (y : X)
     exact (orbitRel_apply (G := G)).2 ⟨g, hg⟩
   · exact fun h ↦ absurd hy h
 
+theorem map_proj_eq_zero (n : ℕ) (x : X)
+    (h : IsZero (groupHomology (Rep.trivial ℤ (stabilizer G x) ℤ) n)) :
+    (groupHomology.functor ℤ G n).map (proj G x) = 0 := by
+  have h0 : (groupHomology.functor ℤ G n).map (toOrbit G x) = 0 :=
+    IsZero.eq_zero_of_tgt (isZero_perm_quotient _ n h) _
+  have h1 : (groupHomology.functor ℤ G n).map (proj G x) =
+      (groupHomology.functor ℤ G n).map (toOrbit G x) ≫
+        (groupHomology.functor ℤ G n).map (fromOrbit G x) := Functor.map_comp _ _ _
+  exact h1.trans ((congrArg (fun f ↦ f ≫ (groupHomology.functor ℤ G n).map (fromOrbit G x))
+    h0).trans zero_comp)
+
+/-- Finitely many elements of `ℤ[X]` meet finitely many orbits, so a map that is zero in homology
+fixes them all. -/
+theorem exists_fix (n : ℕ)
+    (h : ∀ x : X, IsZero (groupHomology (Rep.trivial ℤ (stabilizer G x) ℤ) n))
+    {ι : Type} (a : ι →₀ (X →₀ ℤ)) :
+    ∃ e : perm G X ⟶ perm G X, (groupHomology.functor ℤ G n).map e = 0 ∧
+      ∀ t, e.hom (a t) = a t := by
+  classical
+  let T : Finset (orbitRel.Quotient G X) :=
+    a.support.biUnion fun t ↦ (a t).support.image (Quotient.mk (orbitRel G X))
+  refine ⟨∑ o ∈ T, proj G (Quotient.out o), ?_, fun t ↦ ?_⟩
+  · rw [Functor.map_sum]
+    exact Finset.sum_eq_zero fun o _ ↦ map_proj_eq_zero n _ (h _)
+  · refine hom_eq_self (a t) fun y hy ↦ sum_proj T y (Finset.mem_biUnion.2 ⟨t, ?_, ?_⟩)
+    · refine Finsupp.mem_support_iff.2 fun h0 ↦ ?_
+      rw [h0] at hy
+      simp at hy
+    · exact Finset.mem_image_of_mem _ hy
+
 /-- **Homology with coefficients in `ℤ[X]` vanishes when that of the stabilizers does.** -/
 theorem isZero_perm (n : ℕ)
     (h : ∀ x : X, IsZero (groupHomology (Rep.trivial ℤ (stabilizer G x) ℤ) n)) :
     IsZero (groupHomology (perm G X) n) := by
-  classical
-  have hp : ∀ x : X, (groupHomology.functor ℤ G n).map (proj G x) = 0 := fun x ↦ by
-    rw [proj, Functor.map_comp, IsZero.eq_zero_of_tgt (isZero_perm_quotient _ n (h x))
-      ((groupHomology.functor ℤ G n).map (toOrbit G x)), zero_comp]
   have H : ∀ z : groupHomology (perm G X) n, z = 0 := fun z ↦ by
     refine groupHomology_induction_on z fun c ↦ ?_
-    let a : (Fin n → G) →₀ (X →₀ ℤ) := iCycles (perm G X) n c
-    let T : Finset (orbitRel.Quotient G X) :=
-      a.support.biUnion fun t ↦ (a t).support.image (Quotient.mk (orbitRel G X))
-    let e : perm G X ⟶ perm G X := ∑ o ∈ T, proj G (Quotient.out o)
-    have he0 : (groupHomology.functor ℤ G n).map e = 0 := by
-      rw [Functor.map_sum]
-      exact Finset.sum_eq_zero fun o _ ↦ hp _
-    have hchain : mapRange.linearMap e.hom.toLinearMap a = a := by
-      refine Finsupp.ext fun t ↦ ?_
-      rw [Finsupp.mapRange.linearMap_apply, Finsupp.mapRange_apply]
-      refine hom_eq_self (a t) fun y hy ↦ sum_proj T y (Finset.mem_biUnion.2 ⟨t, ?_, ?_⟩)
-      · refine Finsupp.mem_support_iff.2 fun h0 ↦ ?_
-        rw [h0] at hy
-        simp at hy
-      · exact Finset.mem_image_of_mem _ hy
-    have hf : (chainsMap (MonoidHom.id G) e).f n (iCycles (perm G X) n c) =
-        iCycles (perm G X) n c := by
-      change ((chainsMap (MonoidHom.id G) e).f n).hom a = a
-      rw [chainsMap_id_f_hom_eq_mapRange]
-      exact hchain
-    have hcyc : cyclesMap (MonoidHom.id G) e n c = c := by
-      apply (ModuleCat.mono_iff_injective (iCycles (perm G X) n)).1 inferInstance
-      exact (ConcreteCategory.congr_hom
-        (HomologicalComplex.cyclesMap_i (chainsMap (MonoidHom.id G) e) n) c).trans hf
-    have hπ : (groupHomology.functor ℤ G n).map e (π (perm G X) n c) = π (perm G X) n c :=
-      (ConcreteCategory.congr_hom (π_map (MonoidHom.id G) e n) c).trans
-        (congrArg (π (perm G X) n) hcyc)
-    rw [← hπ, he0]
-    rfl
+    obtain ⟨e, he, hfix⟩ := exists_fix (G := G) (X := X) n h (ι := Fin n → G)
+      (iCycles (perm G X) n c)
+    have h1 := map_π_eq (k := ℤ) e n c (iCycles (perm G X) n c) rfl hfix
+    rw [he] at h1
+    exact h1.symm
   haveI : Subsingleton (groupHomology (perm G X) n) := ⟨fun a b ↦ by rw [H a, H b]⟩
   exact ModuleCat.isZero_of_subsingleton _
 
@@ -301,7 +379,7 @@ end Orbits
 
 end
 
-/-! ## 5. Trees -/
+/-! ## 6. Trees -/
 
 section Trees
 
@@ -354,45 +432,29 @@ def edgeMap (hs : ∀ (g : G) e, src (g • e) = g • src e) (ht : ∀ (g : G) 
     change _ = permRho G V g (single (tgt e) 1 - single (src e) 1)
     rw [map_sub, permRho_single, permRho_single, hs, ht]
 
-variable (G V) in
 /-- `ℤ[V] → ℤ`. -/
-def augment : perm G V ⟶ Rep.trivial ℤ G ℤ := permLin (fun _ ↦ (1 : ℤ)) fun _ _ ↦ rfl
+def augment (G V : Type) [Group G] [MulAction G V] : perm G V ⟶ Rep.trivial ℤ G ℤ :=
+  permLin (fun _ ↦ (1 : ℤ)) fun _ _ ↦ rfl
 
 /-- `0 → ℤ[E] → ℤ[V] → ℤ → 0`. -/
 def treeComplex (hs : ∀ (g : G) e, src (g • e) = g • src e)
     (ht : ∀ (g : G) e, tgt (g • e) = g • tgt e) : ShortComplex (Rep.{0} ℤ G) :=
   ShortComplex.mk (edgeMap hs ht) (augment G V) (perm_hom_ext fun e ↦ by
     change (augment G V).hom ((edgeMap hs ht).hom (single e 1 : E →₀ ℤ)) = 0
-    rw [edgeMap, permLin_single, one_smul]
+    rw [edgeMap, permLin_single]
     change Finsupp.linearCombination ℤ (fun _ : V ↦ (1 : ℤ)) (single (tgt e) 1 - single (src e) 1) = 0
     simp)
 
 theorem treeComplex_shortExact (h : IsTree src tgt) (hs : ∀ (g : G) e, src (g • e) = g • src e)
-    (ht : ∀ (g : G) e, tgt (g • e) = g • tgt e) : (treeComplex hs ht).ShortExact where
-  exact := by
-    rw [← ShortComplex.exact_map_iff_of_faithful (S := treeComplex hs ht)
-      (F := forget₂ (Rep.{0} ℤ G) (ModuleCat.{0} ℤ)),
-      ShortComplex.moduleCat_exact_iff]
-    exact fun b hb ↦ h.exact b hb
-  mono_f := (Rep.mono_iff_injective _).2 h.injective
-  epi_g := (Rep.epi_iff_surjective _).2 fun n ↦ by
-    obtain ⟨v₀, -⟩ := h
-    refine ⟨(single v₀ n : V →₀ ℤ), ?_⟩
-    change Finsupp.linearCombination ℤ (fun _ : V ↦ (1 : ℤ)) (single v₀ n) = n
-    simp
-
-/-- In a short exact sequence of coefficients the third homology vanishes when the second does and
-the first injects one degree lower. -/
-theorem isZero_third {S : ShortComplex (Rep.{0} ℤ G)} (hS : S.ShortExact) (n : ℕ)
-    (h2 : IsZero (groupHomology S.X₂ (n + 1)))
-    (h1 : Mono ((groupHomology.functor ℤ G n).map S.f)) :
-    IsZero (groupHomology S.X₃ (n + 1)) := by
-  haveI := mono_δ_of_isZero hS n h2
-  have hz : δ hS (n + 1) n rfl ≫ (groupHomology.functor ℤ G n).map S.f = 0 :=
-    (map_chainsFunctor_shortExact hS).δ_comp (n + 1) n rfl
-  have h0 : δ hS (n + 1) n rfl = 0 := by
-    rw [← cancel_mono ((groupHomology.functor ℤ G n).map S.f), hz, zero_comp]
-  exact IsZero.of_mono_eq_zero _ h0
+    (ht : ∀ (g : G) e, tgt (g • e) = g • tgt e) : (treeComplex hs ht).ShortExact :=
+  shortExact_of_elements (k := ℤ) (S := treeComplex hs ht) (fun _ _ hab ↦ h.injective hab)
+    (fun b hb ↦ by
+      obtain ⟨a, ha⟩ := h.exact b hb
+      exact ⟨a, ha⟩)
+    fun (n : ℤ) ↦ by
+      obtain ⟨v₀, -⟩ := h
+      have e : Finsupp.linearCombination ℤ (fun _ : V ↦ (1 : ℤ)) (single v₀ n) = n := by simp
+      exact ⟨(single v₀ n : V →₀ ℤ), e⟩
 
 /-- **Homology of a group that acts on a tree**, one degree at a time. -/
 theorem isZero_of_tree (h : IsTree src tgt) (hs : ∀ (g : G) e, src (g • e) = g • src e)
@@ -412,7 +474,7 @@ theorem isZero_of_tree' (h : IsTree src tgt) (hs : ∀ (g : G) e, src (g • e) 
 
 end Trees
 
-/-! ## 6. Perfect groups -/
+/-! ## 7. Perfect groups -/
 
 /-- A perfect group has no first homology. -/
 theorem isZero_one_of_perfect {G : Type} [Group G] (h : commutator G = ⊤) :

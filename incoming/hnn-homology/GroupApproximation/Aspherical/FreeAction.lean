@@ -15,6 +15,10 @@ Actions are written as homomorphisms to permutations, since one set carries seve
 
 namespace GroupApproximation.Aspherical.FreeAction
 
+theorem perm_inv_apply {X : Type} (f : Equiv.Perm X) (x : X) : f⁻¹ (f x) = x := f.symm_apply_apply x
+
+theorem perm_apply_inv {X : Type} (f : Equiv.Perm X) (x : X) : f (f⁻¹ x) = x := f.apply_symm_apply x
+
 variable {P : Type} [Group P]
 
 /-- Only `1` has fixed points. -/
@@ -25,7 +29,7 @@ def orbits {X : Type} (α : P →* Equiv.Perm X) : Setoid X where
   r x y := ∃ p, α p x = y
   iseqv :=
     { refl := fun x ↦ ⟨1, by rw [map_one, Equiv.Perm.one_apply]⟩
-      symm := fun {x y} ⟨p, hp⟩ ↦ ⟨p⁻¹, by rw [← hp, map_inv, Equiv.Perm.inv_apply_self]⟩
+      symm := fun {x y} ⟨p, hp⟩ ↦ ⟨p⁻¹, by rw [← hp, map_inv, perm_inv_apply]⟩
       trans := fun {x y z} ⟨p, hp⟩ ⟨q, hq⟩ ↦ ⟨q * p, by
         rw [map_mul, Equiv.Perm.mul_apply, hp, hq]⟩ }
 
@@ -43,7 +47,7 @@ theorem exists_model {X : Type} [Countable X] [Nonempty X] (α : P →* Equiv.Pe
     · rintro ⟨p, o⟩ ⟨q, u⟩ h
       have h1 : α p (s o) = α q (s u) := h
       have h2 : α (q⁻¹ * p) (s o) = s u := by
-        rw [map_mul, Equiv.Perm.mul_apply, h1, map_inv, Equiv.Perm.inv_apply_self]
+        rw [map_mul, Equiv.Perm.mul_apply, h1, map_inv, perm_inv_apply]
       have h3 : o = u := by
         rw [← Quotient.out_eq o, ← Quotient.out_eq u]
         exact Quotient.sound (s := orbits α) ⟨q⁻¹ * p, h2⟩
@@ -135,7 +139,7 @@ theorem exists_model_over {B X : Type} [Countable X] (β : P →* Equiv.Perm B) 
     · rintro ⟨p, o⟩ ⟨q, u⟩ h
       have h1 : α p (s o) = α q (s u) := h
       have h2 : α (q⁻¹ * p) (s o) = s u := by
-        rw [map_mul, Equiv.Perm.mul_apply, h1, map_inv, Equiv.Perm.inv_apply_self]
+        rw [map_mul, Equiv.Perm.mul_apply, h1, map_inv, perm_inv_apply]
       have h3 : o = u := by
         rw [← hs1 o, ← hs1 u]
         exact Quotient.sound (s := orbits α) ⟨q⁻¹ * p, h2⟩

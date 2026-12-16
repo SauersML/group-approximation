@@ -184,7 +184,8 @@ theorem aff_apply (g : HNNExtension G A B φ) :
         permRho (HNNExtension G A B φ) (Edge φ) x⁻¹ (b - der φ x) := fun b ↦ by
       apply (aff φ x).injective
       rw [hx (permRho (HNNExtension G A B φ) (Edge φ) x⁻¹ (b - der φ x)), map_inv (aff φ) x,
-        Equiv.Perm.apply_inv_self, ← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one,
+        Equiv.Perm.coe_inv, Equiv.apply_symm_apply, ← Module.End.mul_apply, ← map_mul,
+        mul_inv_cancel, map_one,
         Module.End.one_apply, sub_add_cancel]
     intro b
     rw [der, key, key, map_sub, map_sub, map_zero, zero_sub, sub_eq_add_neg]
