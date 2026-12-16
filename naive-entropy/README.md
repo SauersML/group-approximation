@@ -84,6 +84,8 @@ proof. We found no earlier answer for measure naive entropy.
   conjugates. Then there is one `s` such that `E s` and `E s g` are disjoint for all `g ∈ G₀`.
 * `cent_le_of_factor`, `cent_prod_le`. For labellings with countably many labels and entropy in `[0, ∞]`: a labelling that is
   determined by another has no more entropy, and a pair has at most the sum of the two entropies.
+* `exists_ergodic_pos_naiveEntropy`. There is an ergodic action of an infinite countable group with positive naive entropy.
+  It is the shift of ℤ on sequences of independent fair coins, and its naive entropy is at least `log 2`.
 
 ## Scope
 
