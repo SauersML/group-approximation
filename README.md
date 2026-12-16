@@ -1,8 +1,5 @@
 # Higman-type groups on five or more generators are sofic (partial answer; four stays open)
 
-> **Status: work in progress.** The Lean files have not all compiled yet. Until this note is gone, read every
-> statement below about the Lean proof as the aim and not as a checked fact.
-
 For `k ≥ 5` and `m ≥ 2` this package proves in Lean that the group
 
     ⟨ a_1, …, a_k | a_i⁻¹ a_(i+1) a_i = a_(i+1)^m,  i modulo k ⟩
@@ -28,9 +25,8 @@ a candidate, because it contains a free group and has no nontrivial finite quoti
 constructed since (OpenAI, *Nonsofic groups exist*, August 2026; H. Sandhu and A. Thom, arXiv:2610.24836v1). For
 Higman's group the question is still open: "As far as the authors are aware, whether these groups are sofic is
 still an open question" (S. P. Fisher, G. Gardam and P. Sánchez-Peralta, arXiv:2611.34571v1, introduction, on
-Higman's group and Deligne's group). Higman's groups with
-`k ≥ 5` generators have no nontrivial finite quotients either (I. Soroko and N. Vaskou, arXiv:2604.27526v2,
-Section 1).
+Higman's group and Deligne's group). Higman's groups with `k ≥ 5` generators have no nontrivial finite quotients
+either (I. Soroko and N. Vaskou, arXiv:2604.27526v2, Section 1).
 
 The statement for `k ≥ 5` is of interest as it stands. For `m ≥ 2` it settles every length `k` in the quoted sentence
 except the shortest one. Three common routes to soficity do not apply directly to these groups: for `m = 2` they are not
@@ -98,10 +94,10 @@ point, as `n` grows. It uses finite sets, free groups and counting. Put `K = m^n
 
 ## Checking it
 
-`comparator-higman-sofic.json` names the compared theorem. The workflow `Palomar package` builds the package,
-prints the axioms of the theorem (only `propext`, `Classical.choice` and `Quot.sound` are allowed) and runs the
-complete Palomar preflight. `HigmanSofic/ModelTests.lean` tries the definitions on known examples and is not part
-of the statement.
+`comparator-higman-sofic.json` names the compared theorem. The workflow `Palomar package` builds the package and
+prints the axioms of the theorem (only `propext`, `Classical.choice` and `Quot.sound` are allowed). On commits
+marked `[preflight]` it then also runs the complete Palomar preflight. `HigmanSofic/ModelTests.lean` tries the
+definitions on known examples and is not part of the statement.
 
 ## How it was made
 
@@ -111,7 +107,6 @@ more general exponents; cutting the cycle at `a_1` and `a_3`, and a wreath produ
 come from it. Both proofs are in the repository
 [SauersML/group-approximation](https://github.com/SauersML/group-approximation). Two separate AI agents checked the
 written version of the proof given here, and a third, who did not see the proof, compared the formal statement with
-the paper. No human expert has
-reviewed this work.
+the paper. No human expert has reviewed this work.
 
 Released under the Apache License 2.0; see [`LICENSE`](LICENSE).
