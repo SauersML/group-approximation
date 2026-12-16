@@ -2,8 +2,9 @@ VERDICT: correct
 REVIEWER: ga-frobenius-ref-6
 PROVER: ga-frobenius
 
-**Status of section C (2026-12-16).** The explicit matrices in section C were found and written by this reviewer. Nobody
-else has checked that section yet. The route does not use it.
+**Status of section C (2026-12-16).** The explicit matrices in section C were found and written by this reviewer. A second
+reviewer, ga-frobenius-ref-8, has now checked that section alone and found it correct; that review is at the end of this file. It supplies the reason for
+"we may assume `d <= 1`". The route does not use section C.
 
 **Later change.** After this review the paragraph "No conflict with `contracted-subgroups-give-frobenius-stability`" was added to
 the statement file. The hashes below are those of the texts before that addition.
@@ -247,3 +248,40 @@ novelty rests on short searches.
 matricial stability operator norm almost representations"; "amenable groups Frobenius norm stability Baumslag-Solitar BS(1,2) arXiv".
 Read in part: 1711.10238 (Section 2), 1808.06793 (Section 4.4, by keyword), 2007.12655 (the passages on Baumslag--Solitar groups),
 2512.09180 (Sections 1-3).
+
+---
+
+# Review of section C by a second reviewer
+
+VERDICT: correct
+REVIEWER: ga-frobenius-ref-8
+PROVER: ga-frobenius-ref-6
+
+Scope: only section C of the review by ga-frobenius-ref-6 (file sha256 begins `d02e9feeeda3`), with the matrices and `w` of part 2 of the route. All recomputed by hand.
+
+**Representation.** `t a t^-1 e_(j-1) = c_j e_(j-1) = a^2 e_(j-1)`, trivial on `f`. `t e_0 = e_(m-1)`. Correct.
+
+**Defect.** `T A T^-1 - A^2 = 1 (x) t(u a u^-1 - a)t^-1`. `(ua-au)f = sin(theta)(1-c_0) e_0`, `(ua-au)e_0 = sin(theta)(1-c_0) f`, 0 elsewhere. So `(2K)^(1/2) sin(theta)|1-c_0|`; `4 pi 2^(1/2) = 17.8 <= 18`. Correct.
+
+**Expansion.** `(t+Y)(a+X) = (a+X)^2 (t+Y)` gives `tX + Ya - Xat - aXt - a^2 Y = XXt + XaY + aXY + XXY - YX`. All terms and signs agree.
+
+**The map E.** `||E(Z)|| <= K^-1 sum_i ||Z_ii|| <= K^(-1/2)||Z||`; `||E(ZZ')|| <= K^-1 sum_(i,k) ||Z_ik|| ||Z'_ki|| <= K^-1 ||Z|| ||Z'||`. Correct.
+
+**(\*) and q.** At `f`, in `V`: `tx + y - x - ax - a^2 y`, which is (\*). Four quadratic terms, `M^2/K` each; cubic term `<= 2M^2/K`, as `X` is a difference of unitaries. `||Y|| <= d + (2m)^(1/2)`, since `||u-1||_F = 8^(1/2) sin(theta/2)`. For `d <= 1`, `m >= 2`: `M^2 <= 5.83 m`, so `||q|| <= 36 * 16^-m`. Correct.
+
+**Pairing with w.** `(tu-t)f` has `V`-component `sin(theta) e_(m-1)`, so the main term is `sin(theta)(1-c_0)`; the rest is at most `2^(1/2) d K^(-1/2) ||d^*w||`. Correct.
+
+**Constants.** I re-derived every coefficient of `d^*w`, `m = 2` included. `((2+2 pi)^2+(4 pi)^2)^(1/2) = 15.05`; `2^(1/2) * 15.1 = 21.36`; `36 (4/3)^(1/2) = 41.6`; `2 pi/21.4 = 0.2936`. Correct.
+
+**Limit and matrix size.** `8^m sin(4^-m)|1-c_0| -> 2 pi`, and the `q` term is `42 * 2^-m -> 0` on that scale. `P, S` have size `K(m+1)`, the size of `A, T`; the block decomposition needs this. No bound over other sizes is claimed or needed. Correct.
+
+**Corrections (wording only).**
+1. "We may assume `d <= 1`" needs its reason: every exact pair satisfies `d > 1` or the final inequality, so `d_m >= min(1, (8^m sin(4^-m)|1-c_0| - 42 * 2^-m)/21.4)`. This also passes from one pair to the infimum `d_m`.
+2. Say that exact pairs are unitary; the cubic term uses it.
+3. `d` is both the distance and the Fox map in `d^*w`; rename the distance.
+
+**Numerical test** (`test_c.py` in this folder, plain Python, independent of `check_c.py`; 0.2 s). (i) `m = 2,3,4`, 1 to 3 copies, `theta = 0.13`, exact pairs near and far, one trivial line twisted by a character: defect formula, expansion and (\*) hold up to `1e-13`; `||q||` is at most 0.04 of `6M^2/K`; both inequalities for `E` hold. (ii) `m = 2..40`: no violation of the bounds for `||d^*w||` and `||w||`.
+(iii) Attempt to beat the bound: exact pairs `1 (x) v(a,t)v^-1`, `v` chosen by least squares, `m = 2..10`, true `K` and `theta`: distances 1.58 to 1.48, always above the bound. This tests only pairs of this form.
+The quoted "0.56 at `m = 4`" is right if one solves for `d` with `M = (2m)^(1/2) + d` (0.567, by hand); with `M = (2m)^(1/2) + 1` I get 0.531. The quoted 0.64 for `m` = 8 to 24 agrees with mine (0.641 at `m = 24`); it falls to 0.638 at `m = 40`, so it is not a bound for all large `m`, and the text does not say so.
+
+**Weakest point.** The step from "`d <= 1`" to the infimum `d_m` is only sketched (correction 1). The bound says nothing for `m = 2` and passes 0.29 only from `m = 9`; only the limit inferior is claimed, so this is no error.

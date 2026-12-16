@@ -56,3 +56,18 @@ presented groups that theorem follows from the case of trivial coefficients of 2
 **Limits.** The conditions 1 and 2 are necessary. We do not claim that they are sufficient, and we
 expect that they are not. We found no earlier statement of 1 or of 2 with nontrivial coefficients in
 arXiv and web searches on 2026-12-15.
+
+## Attempts
+
+**Are the two conditions sufficient?** For finitely generated groups they are not:
+`fd-cohomology-does-not-decide-frobenius-stability`. For finitely presented groups we tried to find a counterexample and
+failed.
+
+1. *Groups without nontrivial finite-dimensional unitary representations.* Both conditions hold trivially. So one such finitely
+   presented group with almost representations that stay away from the trivial one would do. We tried central quotients `E/Z` of residually finite groups `E`, with
+   irreducible representations `sigma` of `E` whose central character tends to 1. This breaks at once: `sigma (x) conj(sigma)` is a true
+   representation of `E/Z`, and it is not trivial when `dim sigma > 1`. *To revive it:* almost representations that do not come from a central extension.
+2. *Groups with property (T).* The second condition holds trivially. Almost representations from a central extension need dimension `k` and
+   central character at distance `e` from 1 with `k e^2 -> 0`. For the Heisenberg extension of `Z^(2g) x| Sp_2g(Z)` the natural ones have `k = n^g` and `e`
+   about `1/n`, so this needs `g < 2`, where property (T) fails. For the Schatten norm with `p > g` the same matrices do have small defect. *To revive it:* a group with property (T) and
+   projective representations of dimension `o(n^2)` with central character at distance about `1/n` from 1.
