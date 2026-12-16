@@ -192,6 +192,8 @@ Let $n < 0$. The inverse of $(x,1)$ is $(x/|n|, -1)$. If some $(x,1) > 1$, then 
 
 For $n = 2$ all this is due to Rivas ([arXiv:0907.4340](https://arxiv.org/abs/0907.4340)), who says that it extends to many similar groups; groups with finitely many orders were classified by Tararin **[published]**. This proof is **[written here]**; the [longer version](../orders-you-can-see.md) has the details.
 
+*With weak eyes.* Suppose that one may ask "is $g > 1$?" only for elements $g$ of length at most $r$. How many orders can one still tell apart? For $\mathbb Z^2$ about $r^2$, because each question cuts the circle at a fraction, and so many fractions can be seen. *Now take any group with a left order that is built from finitely many cyclic groups, one on top of the other (a polycyclic group). Then the number is bounded, or it lies between $c\,r^2$ and a power of $r$, or it grows exponentially.* So growth like $r$ does not occur **[written here]** ([note with a picture](../orders-you-can-tell-apart.md)).
+
 ## Exercises
 
 **4.1.** Let $G$ be finite with $n$ elements. Show that the weight of a subspace as in 4.2 is its dimension divided by $n$. Find all weights for the group with 3 elements. Find a finite group for which some multiple of $1/n$ between 0 and 1 is not a weight.
