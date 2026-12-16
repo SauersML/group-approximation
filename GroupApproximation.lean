@@ -6306,6 +6306,7 @@ import GroupApproximation.TwoTapes.Hide
 import GroupApproximation.TwoTapes.Hotel.Approx
 import GroupApproximation.TwoTapes.Hotel.AvgLin
 import GroupApproximation.TwoTapes.Hotel.Brouwer
+import GroupApproximation.TwoTapes.Hotel.Calm
 import GroupApproximation.TwoTapes.Hotel.Copies
 import GroupApproximation.TwoTapes.Hotel.CopiesModels
 import GroupApproximation.TwoTapes.Hotel.CountDouble
@@ -6315,7 +6316,9 @@ import GroupApproximation.TwoTapes.Hotel.Counting
 import GroupApproximation.TwoTapes.Hotel.Double
 import GroupApproximation.TwoTapes.Hotel.End
 import GroupApproximation.TwoTapes.Hotel.Fade
+import GroupApproximation.TwoTapes.Hotel.FairGame
 import GroupApproximation.TwoTapes.Hotel.Fill
+import GroupApproximation.TwoTapes.Hotel.FillClose
 import GroupApproximation.TwoTapes.Hotel.Hidden
 import GroupApproximation.TwoTapes.Hotel.LateRooms
 import GroupApproximation.TwoTapes.Hotel.Notice
