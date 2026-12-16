@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 400" font-family="Helvetica, Arial, sans-serif"><title>Counted, but not heard</title><defs><marker id="1f6fb5" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f6fb5"/></marker><marker id="c2410c" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker><marker id="57606a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect width="1260" height="400" fill="#ffffff"/>
+<text x="150" y="30" font-size="18" fill="#1f6fb5" text-anchor="middle" font-weight="bold">The letters: one piece</text>
+<line x1="141.5" y1="94.7224" x2="68.5673" y2="221.046" stroke="#1f6fb5" stroke-width="2.4" marker-end="url(#1f6fb5)"/>
+<line x1="150" y1="97" x2="150" y2="120" stroke="#1f6fb5" stroke-width="2.4" stroke-dasharray="6 5"/>
+<line x1="76.0673" y1="237.5" x2="221.933" y2="237.5" stroke="#1f6fb5" stroke-width="2.4" marker-end="url(#1f6fb5)"/>
+<line x1="73.7898" y1="229" x2="93.7083" y2="217.5" stroke="#1f6fb5" stroke-width="2.4" stroke-dasharray="6 5"/>
+<line x1="232.433" y1="222.778" x2="159.5" y2="96.4545" stroke="#1f6fb5" stroke-width="2.4" marker-end="url(#1f6fb5)"/>
+<line x1="226.21" y1="229" x2="206.292" y2="217.5" stroke="#1f6fb5" stroke-width="2.4" stroke-dasharray="6 5"/>
+<line x1="158.5" y1="151.722" x2="182.069" y2="192.546" stroke="#1f6fb5" stroke-width="2.4" marker-end="url(#1f6fb5)"/>
+<line x1="174.569" y1="209" x2="127.431" y2="209" stroke="#1f6fb5" stroke-width="2.4" marker-end="url(#1f6fb5)"/>
+<line x1="116.931" y1="194.278" x2="140.5" y2="153.454" stroke="#1f6fb5" stroke-width="2.4" marker-end="url(#1f6fb5)"/>
+<circle cx="150" cy="80" r="15" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+<text x="150" y="84.5" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold">1</text>
+<circle cx="59.0673" cy="237.5" r="15" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+<text x="59.0673" y="242" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold">b</text>
+<circle cx="240.933" cy="237.5" r="15" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+<text x="240.933" y="242" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold">bb</text>
+<circle cx="150" cy="137" r="15" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+<text x="150" y="141.5" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold">a</text>
+<circle cx="191.569" cy="209" r="15" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+<text x="191.569" y="213.5" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold">ba</text>
+<circle cx="108.431" cy="209" r="15" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+<text x="108.431" y="213.5" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold">bba</text>
+<text x="450" y="30" font-size="18" fill="#c2410c" text-anchor="middle" font-weight="bold">Their doubles: one piece</text>
+<line x1="458.5" y1="94.7224" x2="531.433" y2="221.046" stroke="#c2410c" stroke-width="2.4" marker-end="url(#c2410c)"/>
+<line x1="450" y1="97" x2="450" y2="120" stroke="#c2410c" stroke-width="2.4" stroke-dasharray="6 5"/>
+<line x1="367.567" y1="222.778" x2="440.5" y2="96.4545" stroke="#c2410c" stroke-width="2.4" marker-end="url(#c2410c)"/>
+<line x1="375.687" y1="233.925" x2="474.949" y2="212.575" stroke="#c2410c" stroke-width="2.4" stroke-dasharray="6 5"/>
+<line x1="523.933" y1="237.5" x2="378.067" y2="237.5" stroke="#c2410c" stroke-width="2.4" marker-end="url(#c2410c)"/>
+<line x1="524.313" y1="233.925" x2="425.051" y2="212.575" stroke="#c2410c" stroke-width="2.4" stroke-dasharray="6 5"/>
+<line x1="458.5" y1="151.722" x2="482.069" y2="192.546" stroke="#c2410c" stroke-width="2.4" marker-end="url(#c2410c)"/>
+<line x1="474.569" y1="209" x2="427.431" y2="209" stroke="#c2410c" stroke-width="2.4" marker-end="url(#c2410c)"/>
+<line x1="416.931" y1="194.278" x2="440.5" y2="153.454" stroke="#c2410c" stroke-width="2.4" marker-end="url(#c2410c)"/>
+<circle cx="450" cy="80" r="15" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+<text x="450" y="84.5" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold">1</text>
+<circle cx="359.067" cy="237.5" r="15" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+<text x="359.067" y="242" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold">b</text>
+<circle cx="540.933" cy="237.5" r="15" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+<text x="540.933" y="242" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold">bb</text>
+<circle cx="450" cy="137" r="15" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+<text x="450" y="141.5" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold">a</text>
+<circle cx="491.569" cy="209" r="15" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+<text x="491.569" y="213.5" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold">ba</text>
+<circle cx="408.431" cy="209" r="15" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+<text x="408.431" y="213.5" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold">bba</text>
+<text x="750" y="30" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold">Both at once: three pieces</text>
+<line x1="676.067" y1="237.5" x2="823.933" y2="237.5" stroke="#57606a" stroke-width="2.4" stroke-dasharray="6 5"/>
+<line x1="741.5" y1="151.722" x2="717.931" y2="192.546" stroke="#57606a" stroke-width="2.4" marker-end="url(#57606a)"/>
+<line x1="783.069" y1="194.278" x2="759.5" y2="153.454" stroke="#57606a" stroke-width="2.4" marker-end="url(#57606a)"/>
+<line x1="774.569" y1="217" x2="725.431" y2="217" stroke="#57606a" stroke-width="2.4" stroke-dasharray="6 5"/>
+<line x1="725.431" y1="209" x2="772.569" y2="209" stroke="#57606a" stroke-width="2.4" marker-end="url(#57606a)"/>
+<circle cx="750" cy="80" r="15" fill="#e5e7eb" stroke="#1f2328" stroke-width="1.5"/>
+<text x="750" y="84.5" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold">1</text>
+<circle cx="659.067" cy="237.5" r="15" fill="#bbf7d0" stroke="#1f2328" stroke-width="1.5"/>
+<text x="659.067" y="242" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold">b</text>
+<circle cx="840.933" cy="237.5" r="15" fill="#bbf7d0" stroke="#1f2328" stroke-width="1.5"/>
+<text x="840.933" y="242" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold">bb</text>
+<circle cx="750" cy="137" r="15" fill="#fed7aa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="750" y="141.5" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold">a</text>
+<circle cx="791.569" cy="209" r="15" fill="#fed7aa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="791.569" y="213.5" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold">ba</text>
+<circle cx="708.431" cy="209" r="15" fill="#fed7aa" stroke="#1f2328" stroke-width="1.5"/>
+<text x="708.431" y="213.5" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="bold">bba</text>
+<text x="150" y="330" font-size="15" fill="#1f2328" text-anchor="middle">a and b multiply</text>
+<text x="150" y="351" font-size="15" fill="#1f2328" text-anchor="middle">from the left</text>
+<text x="450" y="330" font-size="15" fill="#1f2328" text-anchor="middle">a and b multiply</text>
+<text x="450" y="351" font-size="15" fill="#1f2328" text-anchor="middle">from the right</text>
+<text x="750" y="330" font-size="15" fill="#1f2328" text-anchor="middle">a and b conjugate: 1 point,</text>
+<text x="750" y="351" font-size="15" fill="#1f2328" text-anchor="middle">2 points and 3 points</text>
+<text x="1090" y="30" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold">The tones</text>
+<text x="960" y="70" font-size="15" fill="#1f2328" text-anchor="start" font-weight="bold">letters</text>
+<rect x="960" y="80" width="150" height="20" fill="#1f6fb5"/>
+<text x="970" y="95" font-size="14" fill="#ffffff" text-anchor="start" font-weight="bold">0.75</text>
+<line x1="1133.21" y1="74" x2="1133.21" y2="120" stroke="#15803d" stroke-width="2.5"/>
+<text x="1127.21" y="119" font-size="13" fill="#15803d" text-anchor="end">allowed: 0.87</text>
+<text x="960" y="170" font-size="15" fill="#1f2328" text-anchor="start" font-weight="bold">both at once</text>
+<rect x="960" y="180" width="200" height="20" fill="#57606a"/>
+<text x="970" y="195" font-size="14" fill="#ffffff" text-anchor="start" font-weight="bold">1.00</text>
+<line x1="1133.21" y1="174" x2="1133.21" y2="220" stroke="#15803d" stroke-width="2.5"/>
+<text x="1127.21" y="219" font-size="13" fill="#15803d" text-anchor="end">allowed: 0.87</text>
+<text x="1090" y="330" font-size="15" fill="#1f2328" text-anchor="middle">More than one piece gives</text>
+<text x="1090" y="351" font-size="15" fill="#1f2328" text-anchor="middle">the tone 1. This is too loud.</text>
+<line x1="910" y1="50" x2="910" y2="350" stroke="#d0d7de"/>
+<text x="630" y="388" font-size="14" fill="#57606a" text-anchor="middle">Arrows: b.  Broken lines: a.  The swap t takes each point to its inverse and exchanges the first two pictures.</text>
+</svg>
