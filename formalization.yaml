@@ -34,8 +34,11 @@ sources:
         role: wrote the Lean development, the metadata and all text, under the author's direction
     note: >-
       First presented in the repository SauersML/group-approximation in September 2026. Searches of
-      arXiv, of papers citing the question and of the Palomar registry, last repeated on 15 December
-      2026, found no earlier answer; this is not a certification of priority.
+      arXiv, Zenodo, papers citing the question, the web and the Palomar registry, last repeated on 16
+      December 2026, found no earlier answer; this is not a certification of priority. One item could
+      not be read: T. Nishinaka, Properties of the elements of the group algebra of Thompson's group F,
+      conference paper of 24 January 2026, doi:10.5281/zenodo.18362633, whose files are restricted. The
+      step from Guba's Theorem 3.18 to the answer is short.
 
   - title: "Amenability problem for Thompson's group F: state of the art"
     authors: [Victor Guba]

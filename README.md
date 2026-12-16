@@ -52,15 +52,21 @@ multiple of the elements 1 − t⁻¹x₁t with t in the support of b, then bv l
   the two.
 - Theorem 3.18 is Guba's. It is reproved here so that nothing is assumed.
 - For b = 0 the printed question is trivial.
+- The distance from Guba's own results is short. The proof of his Corollary 3.21 already goes up a chain of
+  the same kind, for x₀, …, x_m. New here are that all conjugates of x₁ can be treated in this way, because
+  the conjugates of H are nested, and the identity that absorbs the support of b.
 - The answer was first committed to this repository in September 2026, before the preprint on
-  nonamenability. Searches of arXiv, of papers citing the question and of the Palomar registry, repeated
-  on 15 December 2026, found no earlier answer. A search can miss things.
+  nonamenability. Searches of arXiv, Zenodo, papers citing the question, the web and the Palomar registry,
+  repeated on 15 and 16 December 2026, found no earlier answer, and no known results that give one when
+  they are put together. A search can miss things. One item could not be read: T. Nishinaka, *Properties of
+  the elements of the group algebra of Thompson's group F*, conference paper, 24 January 2026,
+  [doi:10.5281/zenodo.18362633](https://doi.org/10.5281/zenodo.18362633), whose files are restricted.
 
 ## Checking it
 
 `comparator-guba-thompson.json` names the compared theorems. The workflow `Palomar package` builds the
 package, prints the axioms of both theorems (only `propext`, `Classical.choice` and `Quot.sound` are
-allowed) and runs the complete Palomar preflight.
+allowed) and, when the commit message asks for it, runs the complete Palomar preflight.
 
 ## How it was made
 
