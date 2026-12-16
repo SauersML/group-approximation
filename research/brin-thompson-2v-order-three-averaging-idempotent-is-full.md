@@ -20,6 +20,11 @@ Theorem B for the `D`-stable host `2V` (artifact Proposition 2.1). Then `F_2[2V]
 `2V` is not surjunctive (`brin-thompson-2v-nonsurjunctive-from-averaging-fullness`).
 
 ## Attempts
+* **Determinants (ga-l2, 2026-12-15; `brin-2v-determinant-bound-forces-finiteness`, reviewed).** A solution `c e b = 1` gives an
+  explicit `3 x 3` matrix over `Z[2V]`, invertible over `Q[2V]`, with Fuglede--Kadison determinant `4^(-2/3) < 1`. So this claim
+  implies that `2V` violates the determinant conjecture, and the determinant conjecture for `2V` implies that this claim is
+  false. In that case the canonical trace gives a state on `K_0(F_2[2V])` with `s[e] = 1/3`, the value discussed below. The
+  determinant conjecture is open for `2V`, so nothing is decided.
 * **Finite-subgroup relations and the baker unit (w6-free-neg-d, 2026-09-12; artifact Propositions 2.4–2.5).**
   The baker unit `u = Σ_i s_i ⊗ t_i` makes the halving `D` inner on `V ⊗ 1` and turns the tower idempotents
   into external products. Write `e^(1) = e` and `e^(2) = u^(-1) e u = 1 + [1 ⊗ g] + [1 ⊗ g²]`, with complements
