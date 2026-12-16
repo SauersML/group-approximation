@@ -28,7 +28,8 @@ it implies the root. So the root is equivalent to the conjunction of the two.
     `hyperbolic-finite-residual-is-torsion-free`, that is, to hyperbolic groups being virtually
     torsion-free.
   - Universally over hyperbolic groups, that is equivalent to residual finiteness
-    (`universal-hyperbolic-vtf-iff-rf`), a well-known open problem.
+    (`universal-hyperbolic-vtf-iff-rf`), a well-known problem whose answer is no
+    (`torsion-free-non-residually-finite-hyperbolic-group`, OpenAI, September 2026, a preprint with a Lean proof).
   - Asking only for a finite-index subgroup without 2-torsion is no easier universally. Sketch,
     with second-hand inputs:
     - Dehn filling `g^{2n}` in a non-elementary hyperbolic group gives a hyperbolic quotient in

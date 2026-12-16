@@ -24,5 +24,6 @@ cannot support a nontrivial image of z. No perfectness assumption on
 Q is needed for this conclusion.
 
 The exact initial index and finite-family screen do not decide whether
-the central orders are bounded over ALL finite images. That question,
-and hyperbolic residual finiteness, remain open.
+the central orders are bounded over ALL finite images. That question
+remains open. Not every hyperbolic group is residually finite
+(`torsion-free-non-residually-finite-hyperbolic-group`, OpenAI, September 2026, a preprint with a Lean proof).

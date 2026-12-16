@@ -38,7 +38,8 @@ integral calculation and quantitative bound are the content of this node.
 **Boundary.** Approximately scalar relators do not meet this hypothesis.
 The positive-b_2 congruence kernel does not meet the finite-multiplier
 hypothesis. Its induced models can have nonscalar block defects.
-GHB7 flexible HS stability and hyperbolic residual finiteness remain open.
+GHB7 flexible HS stability remains open. Not every hyperbolic group is residually finite
+(`torsion-free-non-residually-finite-hyperbolic-group`, OpenAI, September 2026, a preprint with a Lean proof).
 
 DERIVATION
 hrf-ghb7-scalar-relator-rounding-proof

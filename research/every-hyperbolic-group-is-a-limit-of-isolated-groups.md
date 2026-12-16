@@ -29,9 +29,9 @@ avoiding `F`.
   question (item 2). This covers every hyperbolic group known to be residually finite, e.g.
   cubulated hyperbolic groups (virtually special by Agol, hence linear); recalled, not re-read
   at source.
-- So a negative answer would produce a hyperbolic group that is not residually finite, which is
-  itself a famous open problem. A positive answer is implied by residual finiteness of all
-  hyperbolic groups and is strictly weaker.
+- So a negative answer needs a hyperbolic group that is not residually finite. Such groups exist
+  (`torsion-free-non-residually-finite-hyperbolic-group`, OpenAI, September 2026, a preprint with a Lean proof),
+  so a positive answer does not follow from residual finiteness of all hyperbolic groups.
 
 **Open.** A proof that avoids residual finiteness: for every hyperbolic `G` and finite
 `F`, an infinite finitely presented finitely discriminable quotient avoiding `F` (for example

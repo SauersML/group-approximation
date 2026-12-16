@@ -28,7 +28,7 @@ is not settled by Pinke's group and stays open.
 
 * **Hyperbolic groups.** Alekseev--Thom Corollary C: "There exists a hyperbolic group that cannot be stable
   in finite actions, provided it is residually finite." Dies at residual finiteness of hyperbolic groups,
-  which is open.
+  which is false in general (`torsion-free-non-residually-finite-hyperbolic-group`, OpenAI, September 2026, a preprint with a Lean proof).
 * **Sofic non-residually-finite groups.** Sofic plus stable forces residual finiteness
   (`sofic-stable-implies-residually-finite`). This yields unstable groups only among non-residually-finite
   ones (`literal-group-not-stable-in-finite-actions`). Dies at residual finiteness.

@@ -26,7 +26,8 @@ detect a twist center. Removing the solvability hypothesis here uses
 the classical Burnside theorem for finite groups of order `3^a5^b`.
 
 Other primes and arbitrary nonsolvable refinements remain uncontrolled.
-Integral perfectness and hyperbolic residual finiteness remain open.
+Integral perfectness remains open. Not every hyperbolic group is residually finite
+(`torsion-free-non-residually-finite-hyperbolic-group`, OpenAI, September 2026, a preprint with a Lean proof).
 
 **Status:** complete exact computation and independent mathematical/source
 review PASS on2026-09-20. The generator, full largest tensor and module

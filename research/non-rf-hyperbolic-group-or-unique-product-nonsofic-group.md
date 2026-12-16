@@ -4,7 +4,7 @@ id: non-rf-hyperbolic-group-or-unique-product-nonsofic-group
 kind: claim
 title: Either some hyperbolic group is not residually finite, or some nonsofic group has unique products
 distinct_from:
-  non-residually-finite-hyperbolic-group: that is Gromov's open question; this is an unconditional disjunction whose other branch is a nonsofic group with unique products.
+  non-residually-finite-hyperbolic-group: that is Gromov's question, answered by a counterexample (OpenAI, September 2026, a preprint with a Lean proof); this is an unconditional disjunction whose other branch is a nonsofic group with unique products.
   unique-product-non-sofic-group: that is the open existence question; this says it follows from a positive answer to Gromov's question for one explicit host.
 ---
 

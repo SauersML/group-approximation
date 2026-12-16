@@ -9,7 +9,7 @@ distinct_from:
   kazhdan-torsion-free-tarski-monster-satisfies-kk: that constructs the same monsters and proves only trivial projections; this adds the local embedding into finite groups, which needs residually finite stages.
   torsion-free-kazhdan-alternating-mother-limit-gate: that asks for a torsion-free simple limit of alternating quotients of a Kazhdan mother; this gets a torsion-free quotientless LEF Kazhdan group from hyperbolic stages instead, conditionally.
   exact-kazhdan-radical-kernel-cannot-be-lef: that is the mapping-torus statement EKL1; this shows only that the torsion-free repair of its refuted statement EKL2 cannot be proved without answering Gromov's residual finiteness question.
-  torsion-free-non-residually-finite-hyperbolic-group: that is the open existence question; this is an implication towards it and settles nothing in either direction.
+  torsion-free-non-residually-finite-hyperbolic-group: that is the existence question, answered by an example (OpenAI, September 2026, a preprint with a Lean proof); this is an implication towards it and settles nothing in either direction.
 ---
 
 **ESTABLISHED** by `hyperbolic-rf-gives-torsion-free-lef-quotientless-kazhdan-proof`, which uses

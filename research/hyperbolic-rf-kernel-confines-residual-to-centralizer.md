@@ -54,8 +54,9 @@ centralizer of `N`.
 - **Calibration.** In the Rips central pullback `P` of
   [[non-rf-hyperbolic-via-central-rips-pullback]], the invisible central
   element lies in `C_P(N)`, as item 3 requires. The infiniteness
-  hypothesis on `N` cannot be dropped without the conclusion becoming the
-  open question itself. Outside the hyperbolic class, a perfect central
+  hypothesis on `N` cannot be dropped without the conclusion becoming
+  Gromov's question itself, whose answer is no
+  (`torsion-free-non-residually-finite-hyperbolic-group`, OpenAI, September 2026, a preprint with a Lean proof). Outside the hyperbolic class, a perfect central
   extension `1 -> C_p -> E -> Q -> 1` of a quotientless perfect `Q` has
   `R(E) = E` with `N = C_p` residually finite; see the proof, Step 5.
 

@@ -38,8 +38,9 @@ flexibly P-stable. Since `Q` is sofic,
   C-star-algebra stability.
 - Property `(T)` is not used in Theorem 2.6 or Corollary B.
 - Corollary B is unconditional. It must not be merged with conditional
-  Corollary C, which concerns stability in finite actions and the open
-  residual-finiteness problem for hyperbolic groups.
+  Corollary C, which concerns stability in finite actions and the
+  residual-finiteness problem for hyperbolic groups. (Not all of them are residually finite:
+  `torsion-free-non-residually-finite-hyperbolic-group`, OpenAI, September 2026, a preprint with a Lean proof.)
 
 Source status: arXiv preprint v1, submitted 2025-12-17. The theorem,
 Corollaries 2.7 and B, and Wise-construction proof were checked from the
