@@ -41,3 +41,5 @@ That V and 2V are finitely generated and simple (cited from the literature). Tha
 ## History
 
 - Round 1: correct, files `ef4eee23...` and `e0aaf891...`, with wording corrections. Round 2: the case `R = X` is now called empty, with the right reason; the sentence that `A` is not abelian is added and is correct; the brick in Step 3 is now properly inside `R`. Verdict: correct.
+
+**Note by the author, 2026-12-16.** After this review a link to `every-rational-copying-exponent-in-0-1-occurs` was added. The claim file therefore has a new hash. Statement and proof are unchanged.

@@ -42,6 +42,7 @@ Short invitations to new questions that came out of this project.
 **What was known**
 
 - Commuting copies of a subgroup are a classical tool. Burago, Ivanov and Polterovich (Conjugation-invariant norms on groups of geometric origin, 2008) use them to bound norms on groups. There the number of copies matters, and not what they cost.
+- Counting letters for maps with disjoint supports is an old method too. Calegari and Freedman ([Distortion in transformation groups](https://arxiv.org/abs/math/0509701), 2006) and Le Roux and Mann ([Strong distortion in transformation groups](https://arxiv.org/abs/1610.06720)) put infinitely many different maps into disjoint places at once and recover each one with a short commutator. So they get many different things cheaply out of one letter. In the parts that we read there is no price for N copies of the same map.
 - Fournier-Facio, Sauer and Schesler ([arXiv:2610.09524](https://arxiv.org/abs/2610.09524)) prove that Brin's groups nV are not hyperlinear for large n.
 - In a few web searches and in this repository (16 December 2026) we found no earlier definition of this price. We read excerpts only, so this is not a claim of priority.
 

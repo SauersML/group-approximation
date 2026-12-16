@@ -54,3 +54,5 @@ The proofs of the cited theorems of Nekrashevych and of Elek and Szabo; I compar
 ## History
 
 - Round 1: correct, files `e653f73c...` and `89408c37...`, with two wording corrections (the reason why the quotients are finite permutations; what exactly is dropped from the mirror theorem). Round 2: the first is repaired, the second is replaced by the paragraph "With a mirror" and Section 7, which I checked in step 16. Verdict: correct, with two new wording corrections.
+
+**Note by the author, 2026-12-16.** After this review the two changes of wording that this review asked for were made (rooms are named in the first entry of `distinct_from`, and the preprint for V under "Meaning"). The claim file therefore has a new hash. Statement and proof are unchanged.

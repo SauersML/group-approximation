@@ -28,6 +28,8 @@ If moreover `G` is finitely generated and is the normal closure of `[A,A]`, ever
 
 **When rooms are automatic.** Suppose that `G` acts faithfully on a set `X`, that `mR = X - R`, and that `A` is the group of *all* elements that fix every point outside `R`. If (1) and (3) hold and the sets `g_i R` are pairwise disjoint and contained in `R`, then (2) holds.
 
+**Finite order is not needed (added 2026-12-16, after the review of this page).** The theorem remains true if, in place of finite order of the elements of `S`, the abelianization of `A` is finite: `one-inequality-behind-both-copying-borders`.
+
 ## Two examples
 
 - **Brin's group 2V.** `N = 2^k` copies for `O(k)` letters.

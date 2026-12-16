@@ -47,3 +47,5 @@ The standard facts that `A` embeds in an HNN extension and that centralizers in 
 ## History
 
 - Round 1: correct, claim file `2ca214de...`. Round 2: the claim now says "For each `N` it is the least price over all groups `G`", which is what the HNN argument gives. The proof file is unchanged. Verdict: correct.
+
+**Note by the author, 2026-12-16.** After this review two links and a credit to Myasnikov and Shumyatsky were added. The claim file therefore has a new hash. Statement and proof are unchanged.

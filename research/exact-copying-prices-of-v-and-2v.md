@@ -17,4 +17,4 @@ This applies to the groups `V_R` of elements of V supported in `R`, and to the g
 
 **2. V.** For `A = V_R` as a subgroup of `V` with `R != X`, `N <= p(N) <= c N`. So the exponent of V is 1.
 
-**3. 2V.** For the group `A` of elements of 2V supported in a brick `R != X`, as a subgroup of 2V, there are `c, c' > 0` with `c log N <= p(N) <= c' log N` for `N >= 2`. So the exponent of 2V is 0. The lower bound holds also for places given by arbitrary homeomorphisms.
+**3. 2V.** For the group `A` of elements of 2V supported in a brick `R != X`, as a subgroup of 2V, there are `c, c' > 0` with `c log N <= p(N) <= c' log N` for `N >= 2`. So the exponent of 2V is 0. The lower bound holds also for places given by arbitrary homeomorphisms. (For places given by elements of 2V the same bound is in `every-rational-copying-exponent-in-0-1-occurs`, which also has all rational exponents between 0 and 1.)

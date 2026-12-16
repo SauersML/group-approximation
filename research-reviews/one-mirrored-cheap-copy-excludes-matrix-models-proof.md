@@ -61,3 +61,5 @@ The proof of `leaving-one-room-out-forces-commuting` and of `total-collapse-hold
 ## History
 
 - Round 1: gap, files `1830f4b9...` and `5d4786f6...`. "When rooms are automatic" lacked hypothesis (1), with the counterexample of order 8 in step 10, and the last paragraph of the proof said wrongly that all `p_j` are needed as generators. Round 2: both repaired; new and checked are the general zoom formula, the finite generation of the second example and the section "Two ingredients, each harmless alone". Verdict: correct.
+
+**Note by the author, 2026-12-16.** After this review a paragraph was added that points to `one-inequality-behind-both-copying-borders`. The claim file therefore has a new hash. Statement and proof are unchanged.
