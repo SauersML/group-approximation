@@ -1,4 +1,4 @@
-# tt-gen, 2026-12-16 15:07: Lamp paper, version 14: both proofs as in the text for the group of the paper, and a second group with nine generators
+# tt-gen, 2026-12-16 16:47: Lamp paper, version 14: Theorem 1 with both proofs as in the text and for every bijection of Detail A; the group with nine generators
 GroupApproximation.TwoTapes.Lamps.SelfRun GroupApproximation.TwoTapes.Lamps.Letters.selfRun_eq GroupApproximation.TwoTapes.Lamps.Letters.selfRun_of_not_leaves
 GroupApproximation.TwoTapes.Hotel.Six GroupApproximation.TwoTapes.Nine.h_eq GroupApproximation.TwoTapes.Nine.part_first_eq GroupApproximation.TwoTapes.Nine.allRooms_eq GroupApproximation.TwoTapes.Nine.room_mem GroupApproximation.TwoTapes.Nine.all_mem GroupApproximation.TwoTapes.Nine.carry_mem
 GroupApproximation.TwoTapes.Hotel.Nine GroupApproximation.TwoTapes.Nine.hotel GroupApproximation.TwoTapes.Nine.hotel_c_ne_one GroupApproximation.TwoTapes.Nine.closure_nine GroupApproximation.TwoTapes.Nine.nine_sq
@@ -11,3 +11,7 @@ GroupApproximation.TwoTapes.Hotel.NineCount GroupApproximation.TwoTapes.Nine.nin
 GroupApproximation.Kourovka639.Main Kourovka639.strongAnswer Kourovka639.firstQuestion
 GroupApproximation.TwoTapes.Hotel.PaperCount GroupApproximation.TwoTapes.Thirteen.paperGroup_copies_forget GroupApproximation.TwoTapes.Thirteen.paperGroup_not_mf_as_in_text
 GroupApproximation.TwoTapes.Hotel.Mixtures GroupApproximation.TwoTapes.Hotel.avg_le_sc_mixture GroupApproximation.TwoTapes.Hotel.sc_mixture_le_avg GroupApproximation.TwoTapes.Hotel.lsq_mixture GroupApproximation.TwoTapes.Hotel.esq_mixture
+GroupApproximation.TwoTapes.Hotel.Weighing GroupApproximation.TwoTapes.Hotel.PatternRooms.good_filled GroupApproximation.TwoTapes.Hotel.PatternRooms.lnorm_filled_sub_le GroupApproximation.TwoTapes.Hotel.PatternRooms.switches_noticed GroupApproximation.TwoTapes.Hotel.PatternRooms.no_rooms
+GroupApproximation.TwoTapes.Hotel.LatePatterns GroupApproximation.TwoTapes.Hotel.exists_patternRooms GroupApproximation.TwoTapes.Hotel.away_of_patterns
+GroupApproximation.TwoTapes.Hotel.PaperWeigh GroupApproximation.TwoTapes.Thirteen.paperGroup_switches_commute GroupApproximation.TwoTapes.Thirteen.paperGroup_thirteen_moves GroupApproximation.TwoTapes.Thirteen.paperGroup_away_as_in_text GroupApproximation.TwoTapes.Thirteen.paperGroup_theorem_as_in_text GroupApproximation.TwoTapes.Thirteen.paperGroup_usual_as_in_text
+GroupApproximation.TwoTapes.Hotel.EveryBijection GroupApproximation.TwoTapes.Thirteen.hotelGroup_theorem GroupApproximation.TwoTapes.Thirteen.hotelGroup_usual GroupApproximation.TwoTapes.Thirteen.theorem_one
