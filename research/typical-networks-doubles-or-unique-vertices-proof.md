@@ -41,7 +41,7 @@ Let the pieces `A, B` belong to `y, z`. If `y = z`, they are equal or disjoint. 
 
 The pieces that contain `x` form a chain. Suppose that there is a largest one, `A`, with the vertex `y`. As shown, `y` is in a piece `B`, with a vertex `z`. By the last case `z` is not in `A`. So `A` and `y` are in one component of `G` without `z`, and this is `B`. So `B` is larger than `A`, a contradiction. So there is an infinite increasing sequence of pieces. If a vertex `y` outside its union has a neighbour in the union, then all pieces of the sequence from some point on are components of `G` without this same `y`. They contain `x`, so they are equal, a contradiction. This is (F2).
 
-Now the law is hyperfinite as before, with pieces in place of finite sides.
+Now the law is hyperfinite as before, with pieces in place of finite sides. (Every finite side `A` is a piece: the edge that leaves `A` ends at a vertex `b` outside `A`, and `A` is a component of `G` without `b`. So the first part of the theorem is a special case of the second.)
 
 ## Theorem 3
 
