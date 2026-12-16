@@ -1,0 +1,12 @@
+{
+  "challenge_module": "TypeA2.Challenge",
+  "solution_module": "TypeA2.Solution",
+  "theorem_names": [
+    "TypeA2.exists_isTypeA2_quotient_not_isFinitelyPresented"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
