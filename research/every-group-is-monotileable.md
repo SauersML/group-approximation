@@ -17,6 +17,8 @@ title: Every finite subset of every group lies in a finite set whose left transl
 
 `general-type-hyperbolic-actions-are-monotileable`: true for every group acting on a hyperbolic space with two independent loxodromic elements, if the kernel on the limit set is monotileable. This covers all amalgams A *_C B (C ≠ A, B) in which C contains no nontrivial common normal subgroup, and so the simple lattices of Burger and Mozes in products of two trees. (For these lattices the method of MacManus and Mineh is enough after a small change, as pal-scout pointed out.)
 
+`groups-with-hyperbolic-quotients-have-cheap-tiles` (by ga-trees): true for every group with an acylindrically hyperbolic quotient, whatever the kernel is, for example K × F_2 for every group K. Any m elements lie in a tile with at most 2m² − m + 1 elements.
+
 `all-euclidean-building-groups-are-monotileable`: true for every group acting properly and cocompactly by isometries on a Euclidean building, thick or not. The case of thick buildings, with a simpler proof, is `euclidean-building-lattices-are-monotileable`. `groups-on-products-of-trees-are-monotileable` (by pal-scout): true for every group acting by automorphisms, with finite vertex stabilizers, on a finite product of trees. The first of these answers Question 6.2 of MacManus and Mineh for Euclidean buildings; for symmetric spaces of nonpositive curvature the answer is yes by residual finiteness.
 
 ## Attempts
