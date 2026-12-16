@@ -10,7 +10,7 @@ artifacts:
   - research/artifacts/shadow/forcing_constant_check.py
 ---
 
-The proof is that of `notes/short-proof/lamps.tex` (as it stood in commit 4837c7273), for a variant of its group, with a number in the place of every `o(1)`. From that text we use only the following, which hold for matrices of every size without any error term: the properties (a), (b), (c), (d) of the score; Proposition "a hidden sign is noticed"; Lemma "the winner"; and the energy estimate for the added matrix `y_0` in Detail H. The smoothing lemma is proved again below, in a form that uses few relations.
+The proof is that of `notes/short-proof/lamps.tex` (as it stood in commit `78e3865458`), for a variant of its group, with a number in the place of every `o(1)`. From that text we use only the following, which hold for matrices of every size without any error term: the properties (a), (b), (c), (d) of the score; Proposition "a hidden sign is noticed"; Lemma "the winner"; and the energy estimate for the added matrix `y_0` in Detail H. The smoothing lemma is proved again below, in a form that uses few relations.
 
 **Constants.** `|S| <= 36`, `l = 7`, `n = 2^37`, `K = 305`, `q = 36 n K^2 < 4.7 * 10^17`, `α = 10^-25`, `η = 10^-6`, `ε = 8 * 10^-60`, `R = 1300`. The main inequalities between them were checked in exact arithmetic by the artifact, and all of them again by the reader.
 

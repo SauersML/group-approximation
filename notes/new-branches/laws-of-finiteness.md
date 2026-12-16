@@ -58,7 +58,7 @@ Let `S` be a finite set in a group `G`, `A = ⟨S⟩` and `g ∈ G`. In a unitar
 
 There is a sofic group with a one-way machine that breaks a law from the corollary. Being sofic, it obeys every sofic and every hyperlinear law in the table. So one principle can fail while the others hold. The reason is that they belong to different kinds of finite systems. **Within one kind** we have only a weak separation: there are two hyperlinear laws and a group that obeys the first and breaks the second, because the first is about an element of order two and the group has no torsion.
 
-The same example shows that Theorem 2 fails in the average norm. There the [short proof](../short-proof/README.md) (version 10) uses something else: Brouwer's fixed point theorem, applied to lists of matrices of one finite size. An earlier version played a fair game instead, in which a finite system always has a player who never loses. So there are three instruments: compare sizes (no errors), count slow vectors (small error on every vector), find a fixed point or play a fair game (small average error).
+The same example shows that Theorem 2 fails in the average norm. There the [short proof](../short-proof/README.md) uses something else: a fair game between lists of matrices of one finite size, in which some quiet list is beaten by no quiet list. Version 10 used Brouwer's fixed point theorem instead. So there are three instruments: compare sizes (no errors), count slow vectors (small error on every vector), find a fixed point or play a fair game (small average error).
 
 ## The main question
 

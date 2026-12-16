@@ -9,7 +9,7 @@ requires:
   - two-tapes-linear-diagonal
 ---
 
-This is Lemma 4 (with Detail B) of `notes/short-proof/lamps.tex`, written for exact unitary representations, where no error terms occur, and with a simpler average. Example 2 uses the construction of the group there (Lemma 2 and equation (2)), not the theorem that it has no imitation.
+This is Lemma 4 (with Detail B) of `notes/short-proof/lamps.tex` as it stood in commit `c32d05113`, written for exact unitary representations, where no error terms occur, and with a simpler average. Example 2 uses the construction of the group there (Lemma 2 and equation (2)), not the theorem that it has no imitation.
 
 **Proof of the theorem.** Fix a unitary representation of `G` and a vector `v`. Write `E = E_S(v)`. A product `a` of `m` elements of `S` satisfies `|av - v| ≤ mE`.
 
@@ -43,7 +43,7 @@ Let `t ∈ 2V` replace the prefixes `0, 10, 11` of the first coordinate by `00, 
 
 Let `y ∈ A` be the element of order 3 that permutes the prefixes `01 -> 10 -> 11 -> 01` cyclically. It commutes with `gAg^(-1)`, whose elements are supported in the prefix `0^m`, `m ≥ 2`. So `x = g^(-1)yg` commutes with `A`. And `hyh^(-1) = y^(-1)`. By part 2 of the corollary of `calming-machines-reverse-in-finite-dimension`, every homomorphism to an MF group kills `y`, and as `2V` is simple, it is trivial.
 
-**Example 2.** We use the notation of `notes/short-proof/lamps.tex`. By Lemma 2 there, `S` is a finite set of involutions, and for `s ∈ S` the copies `s_j` and `s_(P)`, `P ⊆ {0, 1, 2, ...}` finite or cofinite, are in `A = ⟨S⟩`; so are the swaps `W_j`. For any `N` put `r_s = s_({N, N+1, ...})`. Then 1, 2 and 3 hold, and `s_0 ... s_(N-1) r_s = s_ℕ`, whose length is at most a number `k` that does not depend on `N`. (`r_s = s_ℕ s_0 ... s_(N-1)` is in `A`.)
+**Example 2.** We use the notation of `notes/short-proof/lamps.tex` in the same commit. By Lemma 2 there, `S` is a finite set of involutions, and for `s ∈ S` the copies `s_j` and `s_(P)`, `P ⊆ {0, 1, 2, ...}` finite or cofinite, are in `A = ⟨S⟩`; so are the swaps `W_j`. For any `N` put `r_s = s_({N, N+1, ...})`. Then 1, 2 and 3 hold, and `s_0 ... s_(N-1) r_s = s_ℕ`, whose length is at most a number `k` that does not depend on `N`. (`r_s = s_ℕ s_0 ... s_(N-1)` is in `A`.)
 Let `i ≠ j` be two of the numbers `0, 1, 2`, and `g_(ij) = p_j^(-1) p_i σ`. By equation (2) there, `g_(ij) b g_(ij)^(-1) = (b_i)_0` for `b ∈ A`. If `s_i` is a product of at most `ℓ` elements of `S`, then `(s_i)_0` is a product of at most `ℓ` elements `s'_0`. So 5 holds with `ℓ` independent of `N`, and for large `N` each `(S, g_(ij))` is a calming machine.
 
 Suppose that a homomorphism from the group to an MF group does not kill `c`. As in the proof of part 1 of the corollary we get unitary matrices `u_n(h)` of size `k_n`, asymptotically multiplicative in operator norm, with `‖u_n(c) + 1‖ -> 0`. Let `𝒲` be the set of all sequences of matrices `m_n` with `Tr(m_n^*m_n) = k_n` that asymptotically commute with `A` in the norm `|m|/√k_n`. The group acts on sequences by conjugation.

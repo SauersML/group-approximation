@@ -10,3 +10,5 @@ This is a review of version 11 of the paper by an AI agent of the same project t
 - It did not check the statements about Lean, the dates and theorem numbers in "Earlier work", the companion text, and one page of a cited paper (the embedding stated there it proved itself).
 
 A second agent (icl-persona) read the same state as a student and found no false step. Both reports are in `notes/short-proof/referee-report.md`. The reviews of the earlier proofs are in the history of this file.
+
+**Note of 2026-12-16, not by the reviewer.** The file `notes/short-proof/lamps.tex` now holds version 13 (commit `ad14b5c60`). The theorems, lemmas and the proposition are those of version 11, with the same numbers. Steps 1 to 3 of Section 4 are new and shorter, and 8700 rooms are enough there instead of 145000; some wording elsewhere changed too. The review above does not cover these changes; `notes/short-proof/README.md` says who read them.

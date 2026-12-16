@@ -6,12 +6,15 @@ Needs only numpy.  Run: python3 check_numbers.py [rounds]    (10 rounds by defau
 Section 1 and Detail A are tested by letting the moves act on random states of the hotel; there is no rounding there.
 Everything else uses random d x d matrices with small d, and floating point numbers.
 Not tested: what is said about every model of G (there is none), so neither Lemma 4 in general nor the theorems.
+Inside the repository it also looks whether the pages that quote these numbers have the present ones (letter P).
 In the table at the end each line is one statement:
   '='   worst = the largest difference between the two sides that was found; it must be below 1e-7
   '<='  worst = the largest value of (left side)/(right side) that was found; it must be at most 1
 """
 import random
+import re
 import sys
+from pathlib import Path
 
 import numpy as np
 
@@ -621,8 +624,32 @@ def test_constants():
     le('N  Section 8: 1/2 < 0.6 - 0.04', .5, .6 - .04)
 
 
+# ==================================================================== the pages that quote the numbers
+def test_pages():
+    here = Path(__file__).resolve().parent
+    root, version = here.parent.parent, re.search(r'\(version (\d+)\)', __doc__).group(1)
+    proof = 'research/lamp-rooms-group-has-no-matrix-imitation-proof.md'
+    if not (root / proof).is_file():
+        print('The pages were not looked at: this copy of the script stands outside the repository.')
+        return
+    K = (12**2 + 1) * 10
+    n = 6 * K
+    for page, words in [('notes/short-proof/lamps.tex', ['Let $n\\ge6K$', '$K=%d$' % K, '$n=%d$' % n]),
+                        ('notes/short-proof/README.md', ['The paper, version %s:' % version]),
+                        (proof, ['(version %s,' % version, '`n >= 6K`', '`K = %d`' % K, '%d rooms' % n])]:
+        text = (root / page).read_text()
+        for w in words:
+            note('P  %s has: %s' % (page.split('/')[-1][:40], w), '=', w not in text)
+    # 145000 was the number of rooms up to version 12: it may stand only next to the present number or an old version
+    old, right = re.compile(r'(?<!\d)145[ ,]?000(?!\d)'), re.compile(r'(?<!\d)8,?700(?!\d)|[Vv]ersion 1[12]\b')
+    for page in [proof, 'README.md', 'notes/ga-overview.md', 'notes/short-proof/README.md', 'notes/short-proof/lean.md']:
+        lines = (root / page).read_text().splitlines()
+        note('P  no 145000 as the present number: ' + page[-40:], '=', any(old.search(x) and not right.search(x) for x in lines))
+
+
 test_hotel()
 test_constants()
+test_pages()
 for _ in range(ROUNDS):
     for d in (1, 2, 3, 4, 5):
         test_lists(d)
