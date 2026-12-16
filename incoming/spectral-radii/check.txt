@@ -1,0 +1,6 @@
+# spectral-radii, 2026-12-16 17:46: Every number in (0,1] is the spectral radius of a finitely generated group (parts)
+GroupApproximation.RandomWalk.SpectralRadii.Rad SpectralRadii.IsRad.pow
+GroupApproximation.RandomWalk.SpectralRadii.Converse
+GroupApproximation.RandomWalk.SpectralRadii.Cert SpectralRadii.cert SpectralRadii.compare
+GroupApproximation.RandomWalk.SpectralRadii.Words SpectralRadii.tsum_words_one
+GroupApproximation.RandomWalk.SpectralRadii.Big SpectralRadii.exists_split SpectralRadii.ev_cw
