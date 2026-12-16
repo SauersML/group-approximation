@@ -6,7 +6,7 @@ title: "Pestov Question 4.10: every one-relator group is sofic"
 root: true
 distinct_from:
   nonsofic-one-relator-group: that is the negative answer to the same question and asks for a witness; this is the affirmative answer and asks for a proof covering all relators. They cannot both be established, and no route to either is a route to the other.
-  residually-rationally-solvable-one-relator-sofic: that is this statement restricted to the residually rationally solvable subclass, and it is closed; this is the full question and is open.
+  residually-rationally-solvable-one-relator-sofic: that is this statement restricted to the residually rationally solvable subclass, and it is closed; this is the full question.
   hyperlinear-implies-sofic: that is Pestov's Question 3.4 in the affirmative and concerns hyperlinear groups; this is his Question 4.10 and concerns one-relator presentations. Neither is known to bear on the other.
   pestov-question-5-3-negative: that is Pestov's Question 5.3, about essentially free near actions, and it is closed negatively by this development; this is his Question 4.10 and is untouched by it.
   q3-4-resolved: that is the program goal — Pestov's Question 3.4, resolved either way, about hyperlinear groups — and admits exactly two answer routes by construction; this is his Question 4.10, a single directional statement about one-relator groups, with ordinary routes and a separate negation claim. Neither question is known to bear on the other.
@@ -16,11 +16,14 @@ artifacts:
   - research/artifacts/approximation-cs-root-audit-2026-08-31.md
 ---
 
-OPEN.  Pestov, *Hyperlinear and sofic groups: a brief guide* (arXiv:0804.3968),
+**ESTABLISHED by citation (2026-12-15)**, route `one-relator-sofic-via-son`: Son, arXiv:2610.02213v3, Theorem 1.1, a
+preprint. The text below predates that paper and is kept as history.
+
+The question: Pestov, *Hyperlinear and sofic groups: a brief guide* (arXiv:0804.3968),
 Open Question 4.10: is every one-relator group `G = <X | w>` sofic?
 
 Live reductions and failed approaches are recorded below. As of the
-2026-09-07 update, this repository has no resolution in either direction;
+2026-09-07 update, this repository had no resolution in either direction;
 the negative answer is the separate
 claim [[nonsofic-one-relator-group]].
 

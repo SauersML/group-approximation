@@ -3,10 +3,14 @@ rg: 2
 id: hyperlinear-implies-sofic
 kind: claim
 title: "Every hyperlinear group is sofic (affirmative answer to Question 3.4)"
+refuted_by:
+  - hyperlinear-nonsofic-group
 distinct_from:
   sofic-implies-hyperlinear: that is the converse implication, formalized and established; this is the open direction
   hyperlinear-nonsofic-group: that is the literal negation of this claim — the separation answer to Q3.4; establishing either forecloses the other
 ---
+
+**REFUTED (2026-12-15)** by `hyperlinear-nonsofic-group`. The text below predates this and is kept as history.
 
 The affirmative answer to Pestov's Question 3.4: hyperlinearity implies
 soficity for groups, i.e. the two approximation classes coincide (the converse,

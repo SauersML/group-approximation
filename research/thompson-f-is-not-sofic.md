@@ -11,7 +11,9 @@ distinct_from:
   thompson-f-relator-system-stable-in-permutations: that is the finitary permutation form posed by Arzhantseva and Paunescu; this is the group statement, equivalent to it.
 ---
 
-**OPEN.** Thompson's group `F` admits no sofic approximation.
+**REFUTED (2026-12-15)** by `thompson-f-is-sofic` (arXiv:2610.25415). The statement and notes below are kept as history.
+
+Thompson's group `F` admits no sofic approximation.
 
 **Equivalent forms** (`thompson-f-sofic-iff-relator-system-unstable`):
 - the two relators of `F` are stable in permutations;

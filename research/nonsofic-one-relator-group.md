@@ -3,6 +3,8 @@ rg: 2
 id: nonsofic-one-relator-group
 kind: claim
 title: A one-relator group that is not sofic
+refuted_by:
+  - one-relator-groups-sofic
 root: true
 distinct_from:
   one-relator-groups-sofic: that is the affirmative answer to the same question of Pestov; this is the witness demanded by the negative answer. They cannot both be established.
@@ -22,6 +24,8 @@ artifacts:
   - research/artifacts/one-relator-soficity-audit-2026-08-17.md
   - research/artifacts/approximation-cs-root-audit-2026-08-31.md
 ---
+
+**REFUTED (2026-12-15)** by `one-relator-groups-sofic`. The text below predates this and is kept as history.
 
 OPEN.  Exhibit a group `G = <X | w>` with a single defining relation that is
 **not sofic** — the negative answer to Pestov's Open Question 4.10, whose

@@ -12,7 +12,10 @@ artifacts:
   - research/artifacts/thompson-v-linear-counterexample-targets-2026-09-12.md
 ---
 
-**OPEN.** Thompson's group `V = G_(2,1)` embeds in the universal sofic group.
+**ESTABLISHED by citation (2026-12-15)**, route `thompson-v-sofic-via-chaudkhari-et-al`: Chaudkhari--Juschenko--Muliarchyk,
+arXiv:2610.25415, Theorem 1.1, a preprint. The attempts below predate that paper and are kept as history.
+
+Thompson's group `V = G_(2,1)` embeds in the universal sofic group.
 
 Consequences:
 - `V` is surjunctive (`thompson-v-surjunctive-from-soficity`);

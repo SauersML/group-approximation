@@ -7,11 +7,15 @@ distinct_from:
   non-hyperlinear-group: that claim denies hyperlinearity outright; this one demands a group that IS hyperlinear yet fails soficity — the Q3.4 separation
 ---
 
+**ESTABLISHED by citation (2026-12-15)**, route `hyperlinear-nonsofic-via-burton-juschenko`: the dyadic de
+Cornulier--Thom group is hyperlinear (Thom 2010) and nonsofic (Burton--Juschenko, arXiv:2612.02968, a preprint). So the
+answer to Pestov's Question 3.4 is no. Everything below was written before that paper and is kept as history.
+
 The negative (separation) answer to Question 3.4 — one of the two admissible
 routes into the program goal `q3-4-resolved`, alongside its negation
 hyperlinear-implies-sofic. Soficity implies hyperlinearity
 (sofic-implies-hyperlinear, formalized); the converse is Question 3.4
-and is open.
+and was open when this was written.
 
 Logical caution (notes/OBSTRUCTIONS.md §5): evidence that a candidate is
 *not* hyperlinear does not push Q3.4 toward "yes" — only the flexible side
