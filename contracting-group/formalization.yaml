@@ -1,0 +1,352 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A contracting group that is not amenable (Kourovka Notebook, Problem 16.73 b)"
+  description: >-
+    V. V. Nekrashevych asked in the 16th issue of the Kourovka Notebook (2006,
+    Problem 16.73 b) whether there are contracting groups that are not amenable.
+    A group that acts faithfully on the finite words over a finite alphabet is
+    contracting if behind every letter a long element acts like a much shorter
+    one. Such groups encode expanding maps, and by a theorem of Nekrashevych they
+    have no free subgroup of rank two. This package proves that the answer is
+    yes. The first compared theorem gives a finitely generated group that is
+    contracting in both printed senses and not amenable. The second says that
+    such a group can also be chosen without the Haagerup property and with a
+    spectral gap: in every unitary representation whose coefficients tend to 0,
+    some generator moves every vector by a fixed part of its length. The group
+    acts on words over 410 letters. A product of nine generators does the work of
+    any one generator in 82 commuting copies of the group at once. In an action by
+    affine isometries the copies see orthogonal parts of a displacement, and 9
+    squared is less than 82, so one of the copies moves some point less than the
+    group does. Repeating this gives infinitely many elements that do little,
+    which a proper action does not allow. The proof is a general theorem about
+    groups with many cheap copies of themselves. AI agents, directed by Sauers,
+    found the argument and wrote the Lean proof and this text. No human expert
+    has reviewed this work.
+  # People only. Never list an AI model, agent or tool in these two fields.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.GR]
+  msc2020: ["20E08", "43A07", "20F65", "22D10"]
+
+sources:
+  - title: A contracting self-similar group that is not amenable
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: AI agents
+        role: >-
+          found the argument, wrote the Lean statement, the Lean proof and all text,
+          under the author's direction
+    note: >-
+      The written proof was first committed to SauersML/group-approximation on
+      2026-12-16 (48e75682a,
+      research/contracting-group-that-is-not-amenable-proof.md). It treats a
+      slightly larger group, with all even permutations of the letters, and has
+      both theorems. Lean proofs for Lean 4.32.0 are in the same repository, folder
+      GroupApproximation/Contracting (first commit b8648414d; the stronger form is
+      in Gap.lean). Two literature searches on 2026-12-16, the second by an AI
+      agent that had not searched for this question before, found no earlier
+      answer. Covered: arXiv, zbMATH Open, the papers that cite arXiv:0802.2554,
+      1705.04091, 2305.14545, 2008.04220, 2409.02359 and 2607.13776, version 52 of
+      the Kourovka Notebook, two papers of 2026 with solutions of its problems
+      (arXiv:2607.17477, 2608.29219), DataCite, Zenodo, MathOverflow,
+      Nekrashevych's list of publications, the Palomar registry, public lists of
+      problems and results found with AI, and general web searches. Not searched:
+      MathSciNet, Google Scholar, unpublished work; Nekrashevych's books of 2005
+      and 2022 were not opened; not everything was read in full; nobody was asked.
+      The newest paper seen that calls the question open is arXiv:2409.02359v4 of
+      2026-12-08. For the stronger form only a few general web searches were made,
+      on 2026-12-16. The self-similar groups without the Haagerup property that
+      they found (arXiv:2312.05427, Theorem 7.5) contain free subgroups, so they
+      are not contracting.
+
+  - title: Unsolved Problems in Group Theory. The Kourovka Notebook
+    authors: [E. I. Khukhro, V. D. Mazurov]
+    year: "2026"
+    type: paper
+    id: https://arxiv.org/abs/1401.0300
+    location: "No. 21, arXiv version 52 (14 December 2026), page 109, Problem 16.73 b), 16th issue (2006)"
+    relationship: background
+    contributors:
+      - name: V. V. Nekrashevych
+        role: problem-proposer
+    note: >-
+      The problem is quoted in full in the Challenge. Version 52 gives no solution
+      of part b). Part a), on free subgroups, was answered by Nekrashevych.
+
+  - title: Free subgroups in groups acting on rooted trees
+    authors: [Volodymyr Nekrashevych]
+    year: "2010"
+    type: paper
+    id: https://arxiv.org/abs/0802.2554
+    location: "arXiv version 1, page 2; Definitions 4.1 and 4.2, page 8; Theorem 4.2"
+    relationship: background
+    note: >-
+      "It is an interesting open question if all contracting groups are amenable."
+      The second definition of contracting in the statement is the one of this
+      paper. Contracting groups have no free subgroup of rank two. Not used in the
+      proof. Groups Geom. Dynam. 4 (2010), 847-862; read on arXiv.
+
+  - title: Amenability of groups and G-sets
+    authors: [Laurent Bartholdi]
+    year: "2017"
+    type: paper
+    id: https://arxiv.org/abs/1705.04091
+    location: "arXiv version 1, page 110, Problem 11.4"
+    relationship: background
+    note: >-
+      "Are all contracting self-similar groups amenable?", attributed there to
+      Nekrashevych. The survey also has the criteria for amenability used here.
+
+  - title: On amenability of automata groups
+    authors: [Laurent Bartholdi, Vadim A. Kaimanovich, Volodymyr V. Nekrashevych]
+    year: "2010"
+    type: paper
+    id: https://arxiv.org/abs/0802.2837
+    location: "arXiv version 1, pages 1 and 7"
+    relationship: background
+    note: >-
+      Groups generated by bounded automata are amenable. Page 1 prints the question
+      again. Page 7 explains Kaimanovich's "Münchhausen trick", after L. Bartholdi
+      and B. Virág: a self-similar group improves an estimate when it passes to its
+      copies.
+
+  - title: Liouville property for groups and conformal dimension
+    authors: [Nicolás Matte Bon, Volodymyr Nekrashevych, Tianyi Zheng]
+    year: "2023"
+    type: paper
+    id: https://arxiv.org/abs/2305.14545
+    location: "arXiv version 4, Theorem 1.1 and Corollary 1.2, page 2"
+    relationship: background
+    note: >-
+      A finitely generated contracting group is amenable if its limit space has
+      Ahlfors-regular conformal dimension less than 2. Not used in the proof.
+
+  - title: Homology and K-theory for self-similar actions of groups and groupoids
+    authors: [Alistair Miller, Benjamin Steinberg]
+    year: "2026"
+    type: paper
+    id: https://arxiv.org/abs/2409.02359
+    location: "arXiv version 4 (8 December 2026), pages 9, 21 and 33"
+    relationship: background
+    note: >-
+      Prints the question again, for all contracting groups and for the multispinal
+      groups that are not spinal. Not used in the proof.
+
+  - title: On the simplicity of Nekrashevych algebras of contracting self-similar groups
+    authors: [Benjamin Steinberg, Nóra Szakács]
+    year: "2023"
+    type: paper
+    id: https://arxiv.org/abs/2008.04220
+    location: "Section 7.1, Proposition 7.1, pages 22 and 23"
+    relationship: background
+    note: >-
+      Multispinal groups: a marked element may go on behind several letters. The
+      group of the proof follows this rule, but is not literally multispinal,
+      because the finite group that acts on the first letter does not act freely.
+      The argument of Proposition 7.1 is that of step 2 in the README.
+
+  - title: A Wilson group of non-uniformly exponential growth
+    authors: [Laurent Bartholdi]
+    year: "2002"
+    type: paper
+    id: https://arxiv.org/abs/math/0210471
+    location: "Pages 1 and 4"
+    relationship: background
+    note: >-
+      The group with one marked letter, the commutator trick, and the contraction
+      with the same constants, after J. S. Wilson.
+
+  - title: Representation zeta functions of wreath products with finite groups
+    authors: [Laurent Bartholdi, Pierre de la Harpe]
+    year: "2010"
+    type: paper
+    id: https://arxiv.org/abs/0809.0131
+    location: "arXiv version 2, Section 7, pages 26 and 27"
+    relationship: background
+    note: >-
+      The same groups in general form, after P. M. Neumann, Illinois J. Math. 30
+      (1986), 301-316, and D. Segal, Proc. London Math. Soc. 82 (2001), 597-613.
+
+  - title: Iterative construction of Cayley expander graphs
+    authors: [Eyal Rozenman, Aner Shalev, Avi Wigderson]
+    year: "2006"
+    type: paper
+    id: https://theoryofcomputing.org/articles/v002a005/
+    location: "Theory of Computing 2 (2006), 91-120; Observations 2.6 and 5.3, Theorem 4.6, Section 8"
+    relationship: background
+    note: >-
+      The nearest earlier work that we know: a finitely generated group on a rooted
+      tree of very large degree, also built with commutators, whose quotients on the
+      levels give expander graphs; functions on a power of a group are split into
+      orthogonal parts. With that action the group is not contracting, because its
+      orbits on the infinite words grow exponentially (our remark).
+
+  - title: A new proof of Gromov's theorem on groups of polynomial growth
+    authors: [Bruce Kleiner]
+    year: "2007"
+    type: paper
+    id: https://arxiv.org/abs/0710.4593
+    location: "arXiv version 4, Theorem A.1, pages 12 and 13"
+    relationship: background
+    note: >-
+      The iteration: a point near by with a fixed part of the displacement, again
+      and again. See also D. Fisher and G. A. Margulis (arXiv:math/0312386, Theorem
+      2.1 and page 9) and Y. Stalder (arXiv:0803.2592, Lemma 3.3), after Y. Shalom,
+      Invent. Math. 141 (2000), and M. Gromov. There the group stays the same; here
+      it is replaced by one of its copies in each round.
+
+  - title: "Groups with the Haagerup Property: Gromov's a-T-menability"
+    authors: [Pierre-Alain Cherix, Michael Cowling, Paul Jolissaint, Pierre Julg, Alain Valette]
+    year: "2001"
+    type: book
+    location: "Theorem 2.1.1"
+    relationship: background
+    note: >-
+      The Haagerup property and its equivalent forms, by proper affine isometric
+      actions and by representations with coefficients tending to 0. Only the
+      publisher's excerpt was read. That amenable groups have the property is due to
+      M. E. B. Bekka, P.-A. Cherix and A. Valette, Proper affine isometric actions
+      of amenable groups (1995), which we did not open. Neither result is used in
+      the proof.
+
+  - title: Amenability and paradoxical decompositions for pseudogroups and for discrete metric spaces
+    authors: [Tullio Ceccherini-Silberstein, Rostislav I. Grigorchuk, Pierre de la Harpe]
+    year: "2016"
+    type: paper
+    id: https://arxiv.org/abs/1603.04212
+    location: "Theorem 32 and items 34 to 36, pages 19 to 21"
+    relationship: background
+    note: >-
+      The proof of Følner's theorem that is used here, with growing finite sets and
+      P. Hall's marriage theorem, after W. A. Deuber, M. Simonovits and V. T. Sós.
+      The theorem is in E. Følner, Math. Scand. 3 (1955), 243-254.
+
+  - title: A branch group with Kazhdan's property (T)
+    authors: [Adam Henriksson]
+    year: "2026"
+    type: paper
+    id: https://doi.org/10.5281/zenodo.24958696
+    location: "Version of 8 December 2026, Theorems 1.1 and 5.5"
+    relationship: background
+    note: >-
+      A draft written with AI on Problem 15.12 of the Notebook, which says that it
+      needs independent review. If it is right, its self-similar groups are not
+      amenable, but they are not contracting, because a contracting group with property (T) is finite
+      (our remark). Not used in the proof.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    ContractingGroup/Challenge.lean states, and ContractingGroup/Solution.lean
+    proves, two theorems on the existence of a contracting group. The statements do
+    not name the group. The general theorem behind them, on groups with many cheap
+    copies of themselves, is in ContractingGroup/ManyCopies.lean. This form of the
+    proof has not been compiled yet. An earlier form, for the first theorem only and
+    with 92160 letters, was compiled under Lean 4.37.0 and checked with leanchecker
+    (commit 3a106ea25 of the branch palomar/contracting-group, GitHub run
+    49856114432). Not formalized: other properties of the group, and the remark that
+    the word length is a metric as in Bartholdi's form of the question.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: ContractingGroup.exists_contracting_not_isAmenable
+      file: ContractingGroup/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-contracting-group.json
+    - declaration: ContractingGroup.exists_contracting_not_hasHaagerupProperty
+      file: ContractingGroup/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-contracting-group.json
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
+  notes: >-
+    AI agents found the argument and wrote the Lean statement, the Lean proof and
+    all text, this file included. The idea of cheap copies came from earlier pages
+    of the same repository on the price of copying a group inside itself (among them
+    commit ba919218c, 2026-12-16). One model was Brin's group 2V, for which Sauers
+    had suggested the use of inexpensive replication. The AI systems used are not
+    named here.
+
+fidelity:
+  divergences: >-
+    The faithful action of the printed question is a group of permutations of the
+    words, which is the same up to isomorphism. The constant lambda is called r. The
+    statement asks for more than the question: one group satisfies the Notebook's
+    definition and the one of arXiv:0802.2554 at the same time. Amenable is von
+    Neumann's notion, written out, because Mathlib 4.37.0 has no definition of
+    amenable groups. The word length is written out too; it is Mathlib's
+    Group.Generators.wordLength for a group that comes with a generating family. The
+    Haagerup property is stated with proper actions by affine isometries on real
+    Hilbert spaces, the spectral gap with complex ones; both range over Lean's
+    universe Type, which is enough for countable groups. The second theorem does not
+    come from a paper.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Separate AI agents read the written proof line by line and found it correct; it
+    treats a slightly larger group. Another AI agent, which took no part in the
+    proof, unfolded the first statement down to Mathlib, compared it with the printed
+    questions and found that it says what they ask. The second statement and the
+    general theorem in this form were not part of these reviews. No human expert has
+    reviewed this work. By the rule of the Notebook (page 4) a problem with a
+    solution by an AI system counts as unsolved until mathematicians have confirmed
+    the solution.
+
+alignment:
+  namespace: ContractingGroup
+  statements:
+    - source: "Kourovka Notebook, arXiv:1401.0300v52, Problem 16.73 b), page 109"
+      lean: ContractingGroup.exists_contracting_not_isAmenable
+      module: ContractingGroup.Challenge
+      status: "proof written; an earlier proof of the same statement was compiled, this one not yet"
+      note: >-
+        The full answer to part b): there are contracting groups that are not
+        amenable.
+    - source: "The stronger form; it does not come from a paper"
+      lean: ContractingGroup.exists_contracting_not_hasHaagerupProperty
+      module: ContractingGroup.Challenge
+      status: "proof written; not yet compiled in this form"
+      note: >-
+        Adds to the first statement that the group does not have the Haagerup
+        property and has a spectral gap in its mixing unitary representations.
+
+acknowledgements: >-
+  The question and the theorem that excludes free subgroups are V. V.
+  Nekrashevych's, and both definitions of contracting are taken from Nekrashevych's
+  texts. Contraction goes back to R. I. Grigorchuk. L. Bartholdi, V. A. Kaimanovich,
+  P. V. Silva, A. Miller and B. Steinberg printed the question again. Groups of this
+  kind, with one marked letter, are due to J. S. Wilson, L. Bartholdi, P. M. Neumann
+  and D. Segal, and, with several marked letters, to B. Steinberg and N. Szakács.
+  The commutator trick is known from the first of these and rests on a theorem of O.
+  Ore (Proc. Amer. Math. Soc. 2 (1951), 307-314). E. Rozenman, A. Shalev and A.
+  Wigderson split functions into orthogonal parts in a similar way. The iteration is
+  known from D. Fisher, G. A. Margulis, B. Kleiner, M. Gromov, Y. Shalom and Y.
+  Stalder. That a self-similar group can improve an estimate in its copies is an idea
+  of L. Bartholdi, B. Virág and V. A. Kaimanovich. The Haagerup property is due to U.
+  Haagerup and M. Gromov, its theory to M. E. B. Bekka, P.-A. Cherix, M. Cowling, P.
+  Jolissaint, P. Julg and A. Valette. Amenable groups and their criteria are due to
+  J. von Neumann, S. Banach, A. Tarski, E. Følner, P. Hall and H. Reiter, and the
+  proof of Følner's theorem used here to W. A. Deuber, M. Simonovits, V. T. Sós, T.
+  Ceccherini-Silberstein, R. I. Grigorchuk and P. de la Harpe. L. Bartholdi, V. A.
+  Kaimanovich, V. V. Nekrashevych, N. Matte Bon, T. Zheng, K. Juschenko and M. de la
+  Salle proved theorems that show where an example cannot be. The works of Neumann,
+  Segal, Wilson, Ore, Kaimanovich, Bartholdi and Virág, Følner, Hall, Reiter, Banach
+  and Tarski, von Neumann, Shalom, Gromov, Haagerup, Bekka, Cherix and Valette, and
+  Deuber, Simonovits and Sós were not opened; they are cited as other papers quote
+  them. Built on Lean 4 and Mathlib, with the work of all their contributors. We
+  claim no approval by anybody cited here.

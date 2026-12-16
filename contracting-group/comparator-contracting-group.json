@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ContractingGroup.Challenge",
+  "solution_module": "ContractingGroup.Solution",
+  "theorem_names": [
+    "ContractingGroup.exists_contracting_not_isAmenable",
+    "ContractingGroup.exists_contracting_not_hasHaagerupProperty"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
