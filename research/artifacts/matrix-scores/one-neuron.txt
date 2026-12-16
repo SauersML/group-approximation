@@ -1,0 +1,15 @@
+Z_60       n=  60 D=1 real    starts= 40 best=1.0169 reached by   2; theorem: at most 1.0169; energy of the best neuron:
+Z_60       n=  60 D=1 complex starts= 40 best=1.0169 reached by  40; theorem: at most 1.0169; energy of the best neuron:
+shares of a random function add to 1.000000
+A_5        n=  60 D=3 real    starts=300 best=0.5241 reached by  31; theorem: at most 0.5871; energy of the best neuron: 3+3': 1.000
+A_5        n=  60 D=3 complex starts=300 best=0.5505 reached by  42; theorem: at most 0.5871; energy of the best neuron: 3+3': 1.000
+shares of a random function add to 1.000000
+PSL_2(7)   n= 168 D=3 real    starts=150 best=0.3892 reached by  24; theorem: at most 0.5808; energy of the best neuron: 6: 0.997
+PSL_2(7)   n= 168 D=3 complex starts=150 best=0.5336 reached by  12; theorem: at most 0.5808; energy of the best neuron: 3+3bar: 0.976 7: 0.024 8: 0.001
+shares of a random function add to 1.000000
+A_6        n= 360 D=5 real    starts= 60 best=0.4222 reached by   8; theorem: at most 0.4485; energy of the best neuron: 5+5': 1.000
+A_6        n= 360 D=5 complex starts= 60 best=0.4326 reached by   5; theorem: at most 0.4485; energy of the best neuron: 5+5': 1.000
+shares of a random function add to 1.000000
+PSL_2(11)  n= 660 D=5 real    starts= 24 best=0.2903 reached by   4; theorem: at most 0.4479; energy of the best neuron: 10b: 0.998
+PSL_2(11)  n= 660 D=5 complex starts= 24 best=0.4088 reached by   4; theorem: at most 0.4479; energy of the best neuron: 5+5bar: 0.952 10b: 0.026 11: 0.001 12+12': 0.020
+16.1 s
