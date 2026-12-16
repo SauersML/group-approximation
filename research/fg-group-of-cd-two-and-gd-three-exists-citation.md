@@ -11,7 +11,9 @@ requires: []
 2026, 25 pages,
 https://raw.githubusercontent.com/openai/math/main/preprints/A-finitely-generated-counterexample-to-the-Eilenberg-Ganea-conjecture-September-23-2026/paper.pdf
 (SHA-256 `bbc781ac6f1739388fb537680e6597ddcfdce94978578b2e413666e592d1875d`). This is an **unrefereed
-preprint**. The proof is theirs; nothing here is new.
+preprint**. The repository says that its manuscripts were produced by an unnamed
+internal OpenAI model; it names no human author for this one. The
+proof is theirs; nothing here is new.
 
 **Statement used.** Theorem 1.1 is the target claim, including the choice of `G` and the sentence on
 classifying spaces of any size.

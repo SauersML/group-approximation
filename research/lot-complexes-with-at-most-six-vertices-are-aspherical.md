@@ -4,7 +4,7 @@ id: lot-complexes-with-at-most-six-vertices-are-aspherical
 kind: claim
 title: Every labelled oriented tree complex with at most six vertices is aspherical, by an exhaustive census certified with injectivity and the one-cycle criterion
 distinct_from:
-  contractible-2-complex-minus-a-cell-is-aspherical: that is the open finite one-cell case of Whitehead's conjecture, which contains every LOT complex; this settles only LOT complexes with at most six vertices.
+  contractible-2-complex-minus-a-cell-is-aspherical: that is the finite one-cell case of Whitehead's conjecture, which contains every LOT complex; this settles only LOT complexes with at most six vertices.
   lot-complexes-with-vanishing-first-l2-betti-are-aspherical: that derives asphericity of a LOT complex from an L²-Betti hypothesis on its group; this needs no hypothesis but covers only trees with at most six vertices.
 artifacts:
   - research/artifacts/hl-whitehead-lot-certify-2026-09-14.md

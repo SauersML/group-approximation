@@ -7,7 +7,7 @@ refuted_by:
   - kervaire-killing-form-holds-over-nonnegative-deficiency-groups
 distinct_from:
   kervaire-laudenbach-nonsingular-conjecture: that is the injectivity conjecture for all groups and all nonzero degrees; this is the existence of one killing failure over a deficiency-zero presentation, which would refute it.
-  deficiency-zero-kervaire-failure-yields-whitehead-counterexample: that is the established theorem about what such a failure would give; this is the open existence statement.
+  deficiency-zero-kervaire-failure-yields-whitehead-counterexample: that is the established theorem about what such a failure would give; this is the existence statement.
   kl-counterexample-can-be-finitely-presented: that says any failure can be taken finitely presented, with no control on the number of relators; this asks for a failure whose presentation is balanced.
 artifacts:
   - research/artifacts/ideas-bridges-2026-09-13.md

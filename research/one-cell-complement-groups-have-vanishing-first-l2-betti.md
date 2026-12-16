@@ -21,6 +21,9 @@ b₁^(2)(π₁(L − e)) = 0.
   through the route `kervaire-killing-form-via-one-cell-whitehead`.
 - So it is at least as hard as the balanced killing form of Kervaire--Laudenbach.
 
+The two statements named first are known by now without this claim, given unrefereed preprints; see their pages. This
+claim itself is not settled by them.
+
 **Relation to Osin--Thom.** A one-cell complement group is the normal closure of one
 element. For torsion-free one-cell complement groups, this claim is the finitely presented
 case of the Osin--Thom inequality β₁^(2) ≤ nrk − 1 (arXiv:1108.2411, Conjecture 1.3, as

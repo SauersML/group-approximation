@@ -9,7 +9,9 @@ requires: []
 
 **Source.** OpenAI, *Nonsingular systems of equations over arbitrary groups*, 5 October 2026, 16 pages,
 https://raw.githubusercontent.com/openai/math/main/preprints/Nonsingular-systems-of-equations-over-arbitrary-groups-October-5-2026/nonsingular-systems-over-arbitrary-groups.pdf
-This is an **unrefereed preprint**. The proof is theirs; nothing here is new.
+This is an **unrefereed preprint**. The repository says that its manuscripts were produced by an unnamed
+internal OpenAI model; it names no human author for this one. The
+proof is theirs; nothing here is new.
 
 **Statement used.** Theorem 1: let `G` be any group, `1 <= m <= n`, and `w_1, ..., w_m` in `G * F_n`. If the
 exponent-sum matrix has row rank `m` over `Q`, then `G -> (G * F_n)/<<w_1, ..., w_m>>` is injective.
@@ -44,7 +46,8 @@ independent over `Q`. Together they are the target claim, with the same hypothes
    innermost outwards extends the loop of `g` over a disk in a space with fundamental group `G`, so `g = 1`.
 
 **Formal checks (reported, not rerun).** Bartholdi, Ionin, Kuzminskiy and Mikhailov (arXiv:2612.22493,
-14 December 2026) report a Lean 4 verification of their result that includes this theorem. OpenAI's
+14 December 2026) report a Lean 4 proof of their result. By its README it includes only the case they need, as many equations as
+unknowns with exponent matrix the identity. OpenAI's
 own Lean statement (https://github.com/openai/math/blob/main/lean/docs/256.md) belongs to its earlier
 preprint *The Kervaire theorem for groups* and covers only one unknown and one equation with exponent
 sum 1 or -1.

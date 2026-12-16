@@ -16,6 +16,11 @@ artifacts:
 ε-map, then K is homotopy equivalent to L with 1- and 2-cells attached. This conjecture implies
 that the geometric dimension of H_L is 3."
 
+**What has changed (2026-12-16).** The conclusion that Bestvina and Brady drew from it, geometric dimension 3 for
+`H_L`, is now known without it: `bestvina-brady-poincare-kernel-has-geometric-dimension-three`, given two
+unrefereed preprints. The conjecture itself is not decided by this. One web search on 2026-12-16 found no proof and
+no counterexample.
+
 ## Status in the literature
 
 T. Tâm Nguyên-Phan, *A remark on ε-maps in dimension 1*, arXiv:1907.12063v1 (2019), read from

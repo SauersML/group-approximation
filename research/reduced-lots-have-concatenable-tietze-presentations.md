@@ -23,6 +23,8 @@ exponent `0`.
 `lot-groups-are-torsion-free` (route `lot-torsion-free-via-concatenable-tietze-presentations`) and
 asphericity of every LOT complex (`locally-indicable-2-complex-with-h2-zero-is-aspherical`).
 Barreto--Minian say local indicability of LOT groups is open.
+It has been proved since, given two unrefereed preprints: `lot-groups-torsion-free-via-class-s`. So all
+these consequences are known without this claim. The claim itself is not settled by those preprints.
 
 **Evidence, not proof.**
 - With no elimination, it holds when `T(Γ)` or `I(Γ)` has at most one cycle (Barreto--Minian,

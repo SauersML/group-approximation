@@ -9,7 +9,9 @@ requires: []
 
 **Source.** L. Bartholdi, M. R. Bridson, R. Mikhailov, J. Nicholson, *Two-generator presentations with a
 relation gap*, arXiv:2610.23637v1, 16 October 2026, 3 pages, https://arxiv.org/abs/2610.23637 (PDF SHA-256
-`767b733f5a771028b887c41bccdcd8a7d2e75445b4e9fd5cc9ec70f76f0e24bc`). This is an **unrefereed preprint**. The proof is theirs; nothing here is new.
+`767b733f5a771028b887c41bccdcd8a7d2e75445b4e9fd5cc9ec70f76f0e24bc`). This is an **unrefereed preprint**. The authors state that ChatGPT 6 Astra assisted with the discovery of the groups,
+the proof of Theorem A and the first draft, and that Claude Fable 5.1 was consulted in editing. The proof is theirs;
+nothing here is new.
 
 **Statement used.** Theorem A is the target claim, word for word up to notation.
 

@@ -22,6 +22,7 @@ different from 2, so it is a counterexample to `eilenberg-ganea-conjecture`,
 or some connected subcomplex of a contractible 2-complex is not aspherical, so
 `whitehead-asphericity-conjecture` fails.
 
-Which alternative holds is open:
-`bestvina-brady-poincare-kernel-has-geometric-dimension-three` versus
-`bestvina-brady-poincare-kernel-has-geometric-dimension-two`.
+**Which alternative holds (2026-12-15).** The first: `H_L` has geometric dimension 3
+(`bestvina-brady-poincare-kernel-has-geometric-dimension-three`). By two unrefereed preprints the Whitehead
+conjecture is true (`whitehead-asphericity-conjecture`) and the Eilenberg--Ganea conjecture is false
+(`eilenberg-ganea-conjecture`).

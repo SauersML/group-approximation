@@ -4,7 +4,7 @@ id: crossing-pair-two-cycle-lot-groups-are-locally-indicable
 kind: claim
 title: A reduced LOT whose left graph has cyclomatic number two and a separated crossing pair has a locally indicable, torsion-free group and an aspherical complex
 distinct_from:
-  lot-groups-are-torsion-free: that is the open statement for every LOT group; this proves local indicability, hence torsion-freeness, for an infinite class not covered by the one-cycle criterion.
+  lot-groups-are-torsion-free: that is the statement for every LOT group; this proves local indicability, hence torsion-freeness, for an infinite class not covered by the one-cycle criterion.
   barreto-minian-concatenable-minima-give-local-indicability: that is the presentation criterion; this is the LOT class on which it holds after one Tietze elimination, with the minima computed exactly.
   lot-complexes-with-at-most-seven-vertices-are-aspherical: that is a finite census on at most seven vertices; this is an infinite class with no bound on the number of vertices.
   injective-labeled-oriented-trees-are-aspherical: that covers LOTs in which each vertex labels at most one edge; this imposes a condition on the left graph instead.

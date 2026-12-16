@@ -5,7 +5,7 @@ kind: claim
 title: If a LOT group splits as a free product H * Z with H nontrivial, then H is perfect and has torsion
 distinct_from:
   balanced-kervaire-failure-refutes-stable-ac-or-lot-torsion-free: that shows a free splitting H * Z of a LOT group is a Kervaire killing failure over H; this adds Klyachko's theorem to conclude that H must have torsion, so torsion-freeness of LOT groups already forbids free splittings.
-  lot-groups-are-torsion-free: that is the open statement that no LOT group has torsion; this shows that it implies free indecomposability of LOT groups other than Z.
+  lot-groups-are-torsion-free: that is the statement that no LOT group has torsion; this shows that it implies free indecomposability of LOT groups other than Z.
 artifacts:
   - research/artifacts/hl-lot-torsion-2026-09-14.md
 ---
@@ -19,6 +19,7 @@ nontrivial element of finite order. In particular `G(Γ)` has torsion, it is not
 `K(Γ)` is not aspherical.
 
 **Consequences.**
+- By `lot-groups-are-torsion-free`, which rests on two unrefereed preprints, no LOT group splits this way.
 - In item (iv) of the consequence list of
   `balanced-kervaire-failure-refutes-stable-ac-or-lot-torsion-free` ("no LOT group is a free product
   `H * Z` with `H != 1`"), (iv) follows from (i) (`lot-groups-are-torsion-free`).

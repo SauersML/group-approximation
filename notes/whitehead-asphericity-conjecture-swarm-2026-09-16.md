@@ -1,5 +1,8 @@
 # Whitehead asphericity conjecture: swarm attack, 2026-09-16
 
+**Later news (2026-12-16).** The conjecture is true, given two unrefereed preprints of October and December 2026;
+see `whitehead-asphericity-conjecture`. The note below is the state of September 2026 and is kept unchanged.
+
 Target: `whitehead-asphericity-conjecture` (root, OPEN). Lock taken by
 `swarm-whitehead-asphericity-conjectu`. Notes only: no `research/` node was
 written, for the reasons in section 6.

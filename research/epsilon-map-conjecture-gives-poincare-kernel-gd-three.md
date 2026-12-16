@@ -13,7 +13,8 @@ artifacts:
 ---
 
 Bestvina--Brady assert this implication (Remark, p. 470) without proof. This route supplies a
-proof. It is a reduction: `bestvina-brady-epsilon-map-conjecture` is OPEN.
+proof. It is a reduction: `bestvina-brady-epsilon-map-conjecture` is OPEN. The target has been
+proved since without it, through `bb-poincare-kernel-gd-three-via-criterion`.
 
 Let `L` be a flag triangulation of a spine of the Poincaré homology sphere, `G = π_1(L)` (the
 binary icosahedral group, order 120), and `X`, `f`, `X_t` as in Bestvina--Brady §5 and §8.

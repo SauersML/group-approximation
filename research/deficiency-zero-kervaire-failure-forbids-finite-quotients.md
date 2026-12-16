@@ -5,7 +5,7 @@ kind: claim
 title: A Kervaire killing failure over a deficiency-zero presentation needs an acyclic presentation complex, a superperfect coefficient group, and no nontrivial finite quotient
 distinct_from:
   deficiency-zero-kervaire-failure-yields-whitehead-counterexample: that turns one deficiency-zero killing failure into a Whitehead counterexample and a non-hyperlinear group; this lists necessary conditions on the coefficient presentation, usable as a search filter.
-  kervaire-killing-failure-over-deficiency-zero-group-exists: that is the OPEN existence claim; this constrains its witnesses and asserts none exists.
+  kervaire-killing-failure-over-deficiency-zero-group-exists: that is the existence claim, refuted since; this constrains its witnesses and asserts none exists.
   kervaire-laudenbach-holds-for-hyperlinear: that is injectivity over hyperlinear coefficient groups; this uses it on finite quotients of the coefficient group.
 ---
 

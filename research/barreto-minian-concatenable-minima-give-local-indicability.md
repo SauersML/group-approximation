@@ -4,7 +4,7 @@ id: barreto-minian-concatenable-minima-give-local-indicability
 kind: claim
 title: A deficiency-one homology circle presentation whose relators but one have concatenable minima defines a locally indicable group (Barreto--Minian)
 distinct_from:
-  lot-groups-are-torsion-free: that is the open statement for every LOT group; this is the general presentation criterion that proves local indicability, hence torsion-freeness, whenever its combinatorial hypothesis can be met.
+  lot-groups-are-torsion-free: that is the statement for every LOT group; this is the general presentation criterion that proves local indicability, hence torsion-freeness, whenever its combinatorial hypothesis can be met.
   crossing-pair-two-cycle-lot-groups-are-locally-indicable: that is an infinite class of LOT groups obtained by meeting this criterion after one Tietze elimination; this is the criterion itself, for arbitrary presentations.
 artifacts:
   - research/artifacts/hl-lot-torsion-2026-09-14.md

@@ -6,7 +6,7 @@ title: Every group of cohomological dimension 2 has a 2-dimensional Eilenberg--M
 root: true
 distinct_from:
   whitehead-asphericity-conjecture: that concerns subcomplexes of aspherical 2-complexes; this concerns the geometric dimension of groups of cohomological dimension 2.
-  bestvina-brady-poincare-kernel-has-geometric-dimension-three: that is a specific counterexample statement, which refutes this conjecture if established.
+  bestvina-brady-poincare-kernel-has-geometric-dimension-three: that is a specific counterexample, which refutes this conjecture.
 refuted_by:
   - fg-group-of-cd-two-and-gd-three-exists
   - bestvina-brady-poincare-kernel-has-geometric-dimension-three
@@ -34,7 +34,7 @@ has cohomological dimension 2, then it has a 2-dimensional Eilenberg-Mac Lane
 space K(H,1)."
 
 **Links.** `eilenberg-ganea-or-whitehead-is-false` (Bestvina--Brady
-Theorem 8.7): this conjecture or `whitehead-asphericity-conjecture` is false.
+Theorem 8.7): this conjecture or `whitehead-asphericity-conjecture` is false. It is this one.
 
 ## Attempts
 
@@ -43,7 +43,8 @@ Theorem 8.7): this conjecture or `whitehead-asphericity-conjecture` is false.
    cohomological dimension 2. Geometric dimension 3 would refute this
    conjecture: `bestvina-brady-poincare-kernel-has-geometric-dimension-three`.
    Bestvina--Brady's closing remark (p. 470) conjectures that it does, through
-   an unproved statement about ε-maps. Undecided.
+   an unproved statement about ε-maps. Decided since, without ε-maps: the geometric
+   dimension is 3.
 2. **Cockcroft presentations over residually nilpotent augmentation ideals
    (2026-09-17).** `cockcroft-2-complexes-over-rn-cd-two-groups-are-aspherical`
    extends Gersten's finite asphericity criterion to 2-complexes of any size.

@@ -1,5 +1,9 @@
 # Eilenberg--Ganea conjecture: frontier attack, 2026-09-16
 
+**Later news (2026-12-16).** The conjecture is false, given unrefereed preprints of September to December 2026; see
+`eilenberg-ganea-conjecture`. The claim NE below is proved too. The note is the state of September 2026 and is kept
+unchanged.
+
 - Agent: `hi-fron-eilenberg-ganea-conjecture` (swarm, angle FRONTIER).
 - Hole worked: `bestvina-brady-epsilon-map-conjecture` (locked 2026-09-16, TTL 180m, unlocked at the
   end).

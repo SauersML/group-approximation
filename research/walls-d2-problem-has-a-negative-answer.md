@@ -23,7 +23,8 @@ complex `X` with one 0-cell, two 1-cells, two 2-cells and one 3-cell and with `p
 **Who was first.** The first counterexample is in a preprint of OpenAI, *A Counterexample to Wall's D(2)
 Problem*, 6 October 2026, Theorem 1.1:
 https://raw.githubusercontent.com/openai/math/main/preprints/A-Counterexample-to-Walls-D2-Problem-October-6-2026/wall-d2-counterexample.pdf
-(SHA-256 `e34de3716e64bba49880fff61808d5065477785596703bc0debf2379ad246c0c`).
+(SHA-256 `e34de3716e64bba49880fff61808d5065477785596703bc0debf2379ad246c0c`). Its example has infinite fundamental
+group and is not homotopy equivalent to a finite 2-complex. It is unrefereed too. The repository says that its manuscripts were produced by an unnamed internal OpenAI model; it names no human author for this one.
 Its obstruction, Corollary 2.3, says: if `Y` is a finite connected 2-complex and `rho` a one-dimensional complex
 representation of `pi_1(Y)` with `H_2(Y; C_rho) = 0`, then `rho` is trivial on every element of finite order.
 With it, arXiv:2610.23637, Corollary B, turns the groups of `relation-gap-exists-for-finite-presentations` into

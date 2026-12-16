@@ -16,6 +16,10 @@ artifacts:
 Unreviewed. No novelty is claimed: the argument is elementary and may be
 folklore. No literature search was done beyond main.
 
+**Known since: no such failure exists.** By `kervaire-killing-form-holds-over-nonnegative-deficiency-groups`,
+which follows from OpenAI's theorem on nonsingular systems (an unrefereed preprint), the hypothesis of item 2 is
+never met. The implications below stay true, but there is nothing left to search for.
+
 Let `G` have a finite presentation `<x_1, ..., x_n | r_1, ..., r_m>` with
 presentation 2-complex `K`. For `w in G * <t>` write
 `G_w = (G * <t>)/<<w>>` and `deg_t(w)` for the exponent sum of `t`.

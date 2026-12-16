@@ -15,7 +15,7 @@ artifacts:
 Let `L` be a flag triangulation of a spine of the Poincaré homology
 sphere and `H_L` the Bestvina--Brady kernel. `H_L` has cohomological dimension
 2 (`eilenberg-ganea-or-whitehead-bestvina-brady-citation`) and geometric
-dimension 3. If established, it refutes `eilenberg-ganea-conjecture`.
+dimension 3. So it refutes `eilenberg-ganea-conjecture`.
 
 ## Attempts
 

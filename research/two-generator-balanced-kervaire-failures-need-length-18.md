@@ -5,7 +5,7 @@ kind: claim
 title: No two-generator balanced presentation of total relator length at most 17 carries a Kervaire killing failure, because each one with trivial abelianization is trivial or has a verified finite quotient
 distinct_from:
   two-generator-balanced-kervaire-failures-need-length-16: that certifies total relator length at most 15; this extends the exhaustive certificate to total lengths 16 and 17.
-  kervaire-killing-failure-over-deficiency-zero-group-exists: that is the OPEN existence claim for any balanced presentation; this certifies that its two-generator witnesses need total relator length above 17.
+  kervaire-killing-failure-over-deficiency-zero-group-exists: that is the existence claim for any balanced presentation, refuted since; this certifies that its two-generator witnesses need total relator length above 17.
   deficiency-zero-kervaire-failure-forbids-finite-quotients: that is the necessary-condition filter; this applies it exhaustively to every two-generator balanced presentation of total length at most 17.
 artifacts:
   - research/artifacts/balanced-kervaire-census-16-2026-09-14.md

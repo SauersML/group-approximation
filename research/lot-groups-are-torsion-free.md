@@ -4,9 +4,9 @@ id: lot-groups-are-torsion-free
 kind: claim
 title: Every LOT group is torsion-free
 distinct_from:
-  lot-complexes-with-vanishing-first-l2-betti-are-aspherical: that proves asphericity of a LOT complex from vanishing first L2-Betti number of its group; this is the open, weaker statement that the group never has torsion.
+  lot-complexes-with-vanishing-first-l2-betti-are-aspherical: that proves asphericity of a LOT complex from vanishing first L2-Betti number of its group; this is the weaker statement that the group never has torsion.
   contractible-2-complex-minus-a-cell-is-aspherical: that is the one-cell case of Whitehead's conjecture, which contains asphericity of every LOT complex and so implies this; this asks only for torsion-freeness of LOT groups.
-  balanced-kervaire-failure-refutes-stable-ac-or-lot-torsion-free: that is the implication showing why this matters for Kervaire--Laudenbach; this is the open group-theoretic input.
+  balanced-kervaire-failure-refutes-stable-ac-or-lot-torsion-free: that is the implication showing why this matters for Kervaire--Laudenbach; this is the group-theoretic input.
 artifacts:
   - research/artifacts/ideas-bridges-2-2026-09-14.md
   - research/artifacts/hl-lot-torsion-2026-09-14.md

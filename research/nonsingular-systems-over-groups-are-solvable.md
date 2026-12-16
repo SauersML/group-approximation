@@ -27,7 +27,8 @@ Its Theorem 1 is the finite case above, and its Remark 5.1 is the reduction abov
 - Three agents read all 16 pages and found no gap: the author of the route, `ga-audit`, and a fresh
   reviewer whose review is on record.
 - Bartholdi, Ionin, Kuzminskiy and Mikhailov (arXiv:2612.22493, 14 December 2026) use the theorem
-  and report a Lean 4 verification of their own result that includes it. That check was not rerun.
+  and report a Lean 4 proof of their own result. By its README it includes the case they need: as many equations as
+  unknowns, with exponent matrix the identity (`IdentitySystem/Main.lean`). It was not run here.
 - OpenAI's own Lean statement belongs to its earlier preprint *The Kervaire theorem for groups* and is
   narrower: one unknown, one equation, exponent sum 1 or -1. This is the reading of two outside groups quoted at
   https://wcook04.github.io/plectis-atlas/families/256.html.

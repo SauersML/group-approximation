@@ -5,7 +5,7 @@ kind: claim
 title: No nontrivial group with a finite presentation of nonnegative deficiency is killed by adjoining one generator and one relator
 distinct_from:
   kervaire-laudenbach-nonsingular-conjecture: that is the injectivity conjecture for every group and every nonzero degree; this is only the killing (nontriviality) form, only over groups with a finite presentation having no more relators than generators.
-  kervaire-killing-failure-over-deficiency-zero-group-exists: that is the open existence of a balanced failure; this is its negation, strengthened to cover positive deficiency, which item 1 of the bridge theorem already settles unconditionally.
+  kervaire-killing-failure-over-deficiency-zero-group-exists: that is the existence of a balanced failure; this is its negation, strengthened to cover positive deficiency, which item 1 of the bridge theorem already settles unconditionally.
 artifacts:
   - research/artifacts/ideas-bridges-2026-09-13.md
 ---

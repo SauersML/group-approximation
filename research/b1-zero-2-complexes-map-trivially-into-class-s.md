@@ -19,10 +19,16 @@ contractible 2-complexes, finite or not.
 
 **Source.** L. Bartholdi, V. Ionin, A. Kuzminskiy, R. Mikhailov, *On the Whitehead asphericity
 conjecture*, arXiv:2612.22493v1, 14 December 2026 (https://arxiv.org/abs/2612.22493): part 1 is
-Theorem A and part 2 is Corollary B. It is an unrefereed preprint. The authors report a Lean 4
-verification (https://github.com/madoka-wizard/whitehead-conjecture), which was not rerun here.
+Theorem A and part 2 is Corollary B. It is an unrefereed preprint. The paper states that ChatGPT
+6.3 Astra was used "to assist with the proof of the main results" and with the first draft.
+
+**Formal check (reported, not run here).** The authors' Lean 4 proof is at
+https://github.com/madoka-wizard/whitehead-conjecture. By its README and its statement files, read here at commit
+`16729266c77c`, it covers both parts, also for infinite `Y`, and it proves the case of OpenAI's theorem that is needed
+(exponent matrix the identity, any number of unknowns).
 
 **Status here.** The paper's proof was read in full on 2026-12-15 and is reproduced in
 `b1-zero-2-complexes-map-trivially-via-systems`. Its one outside input is
 `nonsingular-systems-over-groups-are-solvable`, which this graph cites from another unrefereed
-preprint. So the claim rests on two preprints, both read in full here and neither refereed.
+preprint. So the written proof rests on two preprints, both read in full here and neither refereed.
+The Lean proof does not depend on the second one.

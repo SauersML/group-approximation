@@ -4,7 +4,7 @@ id: pasku-whitehead-proof-gap-relative-exactness-lemma
 kind: claim
 title: Pasku's claimed one-relator-deletion proof of Whitehead fails at its key relative exactness lemma, which alone already implies the theorem
 distinct_from:
-  contractible-2-complex-minus-a-cell-is-aspherical: that is the open type-(a) statement itself; this only shows that one claimed proof of it (arXiv:2107.12293v1) does not establish it, and locates the exact failing inference.
+  contractible-2-complex-minus-a-cell-is-aspherical: that is the type-(a) statement itself, proved since in another way; this only shows that one claimed proof of it (arXiv:2107.12293v1) does not establish it, and locates the exact failing inference.
   kawauchi-weak-kervaire-rests-on-unresolved-inputs: that audits a different claimed chain (Kawauchi, four-dimensional inputs); this audits Pasku's Squier-complex argument at source level.
 ---
 
@@ -47,6 +47,7 @@ be the paper's 3-complexes.
 
 **Consequence.** The crossed-module machinery (Props `quasi`, `free`, the
 infinite-cyclic argument at l.1162–1185) cannot close the gap, since the gap
-lemma by itself already implies the theorem. The type-(a) case, and the
-Ivanov route to the full conjecture, stay open. The paper is not an input to
+lemma by itself already implies the theorem. This audit decides neither the
+type-(a) case nor the full conjecture. Both have been proved since in another way, given two
+unrefereed preprints (`whitehead-asphericity-conjecture`). The paper is not an input to
 `whitehead-asphericity-conjecture` or `contractible-2-complex-minus-a-cell-is-aspherical`.

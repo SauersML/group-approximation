@@ -7,7 +7,7 @@ distinct_from:
   acyclic-subcomplex-of-contractible-2-complex-pi1-nonhyperlinear: that says a finite acyclic subcomplex has trivial or non-hyperlinear fundamental group; this is stronger in two ways. For acyclic K, every hyperlinear quotient of π_1(K) is trivial, even when π_1(K) is not hyperlinear. For K with H_1(K) ≠ 0, the kernel of π_1 into any H_1-injective finite enlargement dies in every hyperlinear group.
   kervaire-laudenbach-holds-for-hyperlinear: that is the Nitsche--Thom solvability theorem for systems over hyperlinear groups; this is its consequence for subcomplexes of contractible 2-complexes.
   whitehead-asphericity-conjecture: that asserts asphericity of subcomplexes; this constrains only homomorphisms from their fundamental groups to hyperlinear groups, and holds unconditionally.
-  contractible-2-complex-subcomplexes-have-torsion-free-pi1: that says finite subcomplexes of contractible 2-complexes have torsion-free fundamental groups, which is open; this is an unconditional statement about hyperlinear quotients and does not exclude torsion.
+  contractible-2-complex-subcomplexes-have-torsion-free-pi1: that says finite subcomplexes of contractible 2-complexes have torsion-free fundamental groups, which is known by now from two unrefereed preprints; this is an unconditional statement about hyperlinear quotients and does not exclude torsion.
 artifacts:
   - research/artifacts/eilenberg-ganea-frontier-2026-09-16.md
 ---

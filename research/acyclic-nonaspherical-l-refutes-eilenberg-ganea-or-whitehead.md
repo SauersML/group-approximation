@@ -13,6 +13,10 @@ artifacts:
 Unreviewed. No novelty is claimed: this is Bestvina--Brady's argument with
 the hypothesis on `L` made explicit.
 
+**Which case occurs (2026-12-15).** Always case 2: case 3 would contradict `whitehead-asphericity-conjecture`,
+which is a theorem of two unrefereed preprints. So every such `H_L` has geometric dimension 3 and is a
+counterexample to `eilenberg-ganea-conjecture`; see `raag-height-kernel-gd-three-criterion`.
+
 Let `L` be a finite flag simplicial complex of dimension at most 2 with
 `H~_*(L; Z) = 0` and `pi_2(L) != 0`. Let `G_L` be the right-angled Artin group
 of the 1-skeleton of `L`, and `H_L` the kernel of the homomorphism `G_L -> Z`
@@ -35,4 +39,4 @@ is one such complex.
 
 **Does not cover.** Acyclic aspherical `L`, such as triangulated presentation
 complexes of acyclic groups of geometric dimension 2. There the shadow argument
-yields no spherical class.
+yields no spherical class. If `L` is not contractible, `raag-height-kernel-gd-three-criterion` covers this case.

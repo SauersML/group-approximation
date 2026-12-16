@@ -1,5 +1,8 @@
 # Eilenberg--Ganea conjecture: special-case lane (swarm, 2026-09-16)
 
+**Later news (2026-12-16).** The conjecture is false in general, given unrefereed preprints of September to December
+2026; see `eilenberg-ganea-conjecture`. The note below is the state of September 2026 and is kept unchanged.
+
 Agent: `hi-spec-eilenberg-ganea-conjecture`. Angle: special case / strengthening.
 Target root: `eilenberg-ganea-conjecture`. This lane locked nothing: every node it
 touches is new. Nothing was committed.

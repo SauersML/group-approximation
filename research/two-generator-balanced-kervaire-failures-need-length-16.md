@@ -4,7 +4,7 @@ id: two-generator-balanced-kervaire-failures-need-length-16
 kind: claim
 title: No two-generator balanced presentation of total relator length at most 15 carries a Kervaire killing failure, because each one with trivial abelianization is trivial, finite, or has a finite quotient of index at most 8
 distinct_from:
-  kervaire-killing-failure-over-deficiency-zero-group-exists: that is the OPEN existence claim for any balanced presentation; this certifies that its two-generator witnesses need total relator length above 15.
+  kervaire-killing-failure-over-deficiency-zero-group-exists: that is the existence claim for any balanced presentation, refuted since; this certifies that its two-generator witnesses need total relator length above 15.
   deficiency-zero-kervaire-failure-forbids-finite-quotients: that is the necessary-condition filter; this applies it exhaustively to every short two-generator balanced presentation.
   short-balanced-trivial-presentations-are-trivial-or-ak3: that sorts balanced presentations of the trivial group up to Andrews--Curtis moves; this is about which groups short balanced presentations present, and asserts nothing about Andrews--Curtis equivalence.
 artifacts:

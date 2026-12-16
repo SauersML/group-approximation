@@ -9,7 +9,8 @@ requires: []
 
 **Source.** S. V. Ivanov, *A six-cell counterexample to Wall's D(2) problem and its covers*, arXiv:2612.00660v1,
 1 December 2026, https://arxiv.org/abs/2612.00660 (PDF SHA-256 `e252ad23f64c1148a1a7db8982ae915e23da3e09882ec330e7fe78ce5dd175f4`).
-This is an **unrefereed preprint**. The proof is his; nothing here is new.
+This is an **unrefereed preprint**. The author acknowledges substantial help from the AI models Claude and ChatGPT,
+also in drafting and verifying proofs. The proof is from the paper; nothing here is new.
 
 **Statement used.** Theorem A, parts (a) and (b), for the complex `X` with group `Gamma`.
 

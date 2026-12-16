@@ -5,7 +5,7 @@ kind: claim
 title: A cd-2 group with residually nilpotent augmentation ideal has geometric dimension 2 iff some presentation has relators Z-independent in N/[F,N]
 distinct_from:
   cockcroft-2-complexes-over-rn-cd-two-groups-are-aspherical: that is the asphericity criterion for a single 2-complex; this is the resulting equivalence for the group, the translation into presentations, and the consequences for H_L.
-  bestvina-brady-poincare-kernel-has-geometric-dimension-two: that is the open alternative itself; this proves it is equivalent to H_L having a Cockcroft presentation, which must have infinitely many generators.
+  bestvina-brady-poincare-kernel-has-geometric-dimension-two: that is the alternative itself, refuted since; this proves it is equivalent to H_L having a Cockcroft presentation, which must have infinitely many generators.
   eilenberg-ganea-or-whitehead-is-false: that is the Bestvina--Brady dichotomy; this is an equivalence for one side of it, in terms of relators modulo [F,N].
 artifacts:
   - research/artifacts/hl-whitehead-bestvina-brady-2026-09-13.md
@@ -55,7 +55,10 @@ question is only whether some presentation of `H_L` has no integral relation
 among its relators modulo [F,N].
 
 **Honest scope.**
-- This does not decide gd `H_L`. It changes the object the problem is about.
+- This does not by itself decide gd `H_L`. It changes the object the problem is about.
+- Since then gd `H_L` = 3 has been proved for every such L, given two unrefereed preprints
+  (`raag-height-kernel-gd-three-criterion`). So by (a) no presentation of `H_L` has relators that are
+  Z-linearly independent in N/[F,N].
 - The translation (ii) ⟺ (iii) for a single presentation complex is classical:
   for any presentation, the Hurewicz image of π₂ is the kernel of
   Z^(R) → N/[F,N]. The new input is Theorem A, which turns "Cockcroft" into
