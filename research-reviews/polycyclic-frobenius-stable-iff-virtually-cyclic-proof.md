@@ -2,6 +2,8 @@ VERDICT: correct
 REVIEWER: ga-frobenius-ref-7
 PROVER: ga-frobenius
 
+**Later change.** After this review the section "Open question, not continued" was added to the statement file. It was not reviewed. The hash of the statement file below is that of the text before the addition.
+
 This review describes the final text, read again completely on 2026-12-16. It replaces my review of the first version
 (polycyclic-frobenius-stable-iff-virtually-cyclic.md in this folder).
 

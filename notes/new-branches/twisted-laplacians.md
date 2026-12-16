@@ -43,7 +43,7 @@ Let `D(phi)` be the sum of `||phi(r) - 1||^2` over the relators, with `||x||^2 =
 2. **Is linear the same as stable?** If `e(x) <= C x`, the group is Frobenius stable. Is the converse true? A yes would be strong: it would imply that the stable groups constructed by De Chiffre, Glebsky, Lubotzky and Thom, which are not residually finite, are not hyperlinear (our sketch, not refereed).
 3. **Surface groups.** The hyperbolic plane has Landau levels too. Is `e(x)` about `x^(1/2)` for surface groups of genus at least two?
 4. **`SL_3(Z)`.** Is it Frobenius stable ([open claim](../../research/sl3z-is-frobenius-stable.md))? Compute lower energies in the representations of `SL_3(Z/m)`.
-5. **Two sizes of mistake at once.** Suppose that all second cohomology with unitary coefficients vanishes, and that `phi(r)` tends to 1 in the operator norm for each relator. Does the energy per dimension tend to zero? This is a weak form of a conjecture of Bachner, Dogon and Lubotzky (Conjecture 1.8 in [arXiv:2508.17392](https://arxiv.org/abs/2508.17392)), who ask for true representations of the same size.
+5. **Two sizes of mistake at once.** Suppose that all second cohomology with unitary coefficients vanishes, and that `phi(r)` tends to 1 in the operator norm for each relator. Does the energy per dimension tend to zero? This is a weak form of a conjecture of Bachner, Dogon and Lubotzky (Conjecture 1.8 in [arXiv:2508.17392](https://arxiv.org/abs/2508.17392)), who ask for true representations of the same size. We are not continuing this problem.
 
 ## Who could use it
 
@@ -57,5 +57,5 @@ That `Z^2` is not stable: Voiculescu, and in this norm De Chiffre, Glebsky, Lubo
 
 ## Attempts
 
-- *Repair in two norms (problem 5).* One can correct `phi` by a cochain that is small in the norm `(tr x^* x)^(1/2)`. Its operator norm is not controlled, so the next defect is not either. Cutting off the part with large operator norm costs few dimensions, but it makes a new defect at the cut, of the same total size. To revive it: a cut that is almost invariant under the group.
+- *Repair in two norms (problem 5), not continued, not refereed.* One can correct `phi` by a cochain that is small in the norm `(tr x^* x)^(1/2)`. Its operator norm is not controlled, so the next defect is not either. Cutting off the part with large operator norm costs few dimensions, but it makes a new defect at the cut, of the same total size. To revive it: a cut that is almost invariant under the group.
 - *Finitely presented groups and finite-dimensional cohomology.* See the Attempts on [this page](../../research/frobenius-stability-forces-degree-two-gap.md).

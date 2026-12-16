@@ -28,3 +28,13 @@ from it at both ends, then the bound fails.
 **Limits.** Only the Frobenius norm is treated, since the uniform bound is proved only there. Nothing is
 claimed for other amenable groups. The proof is not explicit about the bad matrices.
 We found no earlier statement of the full theorem in arXiv and web searches on 2026-12-15.
+
+## Open question, not continued
+
+Is every infinite, finitely presented, residually finite amenable group that is Frobenius stable virtually cyclic? This page answers it for virtually
+polycyclic groups, and `bs12-has-no-fd-h2-but-is-not-frobenius-stable` for `BS(1,2)`. We are not working on it further.
+
+*Sketch of a first step, not refereed.* Let `G` be such a group. The regular representation of an amenable group weakly contains every unitary representation, and for residually finite `G` it is weakly contained in the
+representations of the finite quotients. So finite-dimensional representations determine the norm of the full group C*-algebra. The first coboundary map `d : C^1 -> C^2` gives an element `d^* d` of a matrix algebra over it. By
+`frobenius-stability-forces-degree-two-gap` its spectrum in finite-dimensional representations lies in 0 together with an interval `[c, infinity)`, `c > 0`. So the same holds in every unitary representation, and `H^2(G; V)` is Hausdorff for every unitary `V`. What is missing is
+a proof that this fails when `G` is not virtually cyclic. We have none, not even for solvable groups.
