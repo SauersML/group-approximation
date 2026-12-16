@@ -24,7 +24,7 @@ A group is a collection of moves that can be undone and done one after another. 
 **The three gaps.** We know no group whose best price is proved to lie in one of them.
 
 1. **Between bounded and the powers of N.** 2V may be here, and so may its part that keeps all areas: both pay at most about log N, and for neither is it proved that the best price is unbounded.
-2. **Between √N and N.** Whether the red line could stand at N is open ([page](../../research/matrix-models-force-linear-copying-price.md)), and so is the same for the blue line; we do not continue either. Smaller holes of the same kind lie between √N and N^(1/3), and so on: we know only the exponents 1, 1/2, 1/3, ...
+2. **Between √N and N.** Open: is the true price nearer to sqrt(N) or to N? We do not continue this question. (It concerns the red line, see this [page](../../research/matrix-models-force-linear-copying-price.md), and the blue line in the same way.) Smaller holes of the same kind lie between √N and N^(1/3), and so on: we know only the exponents 1, 1/2, 1/3, ...
 3. **Above N, but finite.** Can copying be possible and cost more than doing the thing N times one after the other, whatever the surroundings are?
 
 **The small strip.** If the surroundings are fixed, the ruler fills up: every fraction from 0 to 1 is an exponent ([page](../../research/every-rational-copying-exponent-in-0-1-occurs.md)), and so is every fraction above 1 ([page](../../research/copying-exponents-above-one-occur.md)). In better surroundings the same groups are copied for at most about log N. The one exception is Thompson's group V, our example for the exponent 1: it pays N everywhere. So the gaps are about the group, not about where it lives.
