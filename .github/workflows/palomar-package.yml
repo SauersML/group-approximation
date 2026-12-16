@@ -65,7 +65,7 @@ jobs:
   build:
     needs: pick
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 240
     # A newer build of the same package cancels the older one. Other packages go on.
     concurrency:
       group: palomar-build-${{ needs.pick.outputs.name }}
