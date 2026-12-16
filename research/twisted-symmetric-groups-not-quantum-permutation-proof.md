@@ -144,3 +144,29 @@ So (H2) holds for `S_N`. For `G = A_N` the conjugates of `A` under `A_N` are all
 The group `K = Sym(A_1) × A_2` acts on the set `A_1 × A_2 = A` and contains `A`. Restriction of functions is a surjective Hopf algebra map `C(S_N)^σ -> C(K)^σ`, because the cocycle is defined through the restriction to `A ⊂ K`. And `C(K)^σ = C(Sym(A_1))^{σ_1} ⊗ C(A_2)`, since a twist of `C(A_2)` along `A_2` itself changes nothing. The counit of the second factor gives a surjection onto `C(S_{p²})^{σ_1}`. If `C(S_N)^σ` were a quotient of `A_s(m)`, then `C(S_{p²})^{σ_1}` would be one too. By (a) its generators would lie in the copy of `C(Z/2)` that belongs to the sign, as in section 3, part 1, and `(p²)! > 2`. ∎
 
 Not covered: `n > 2` and `A` without a direct summand `Z/p`, `p` odd, for example `A = (Z/2)^4`, `(Z/4)²`, `(Z/9)²`.
+
+## 6. A second proof for finite sets (the one in Lean)
+
+This proof gives the answer to the question and uses neither (H1) nor the classification of the finite subgroups of `SO(3)`. Let `Ω` be a finite set with `|Ω| >= 7`, `G = Sym(Ω)`, and let `x, y` generate the four-group `A` that is regular on four points of `Ω` and fixes the others. Put `F = ½(1⊗1 + x⊗1 + 1⊗y - x⊗y)`; then `F² = 1`. An action of the twisted `G` on a finite set `X` is a representation `V` of the ordinary group `G` on `D = C^X` with `V_g 1 = 1` and `V_g m = m F (V_g ⊗ V_g) F`, where `m` is the pointwise product and `F` acts through `V ⊗ V`.
+
+**Proposition 7.** *Every even permutation acts trivially: `V_g = 1` for `g ∈ Alt(Ω)`.*
+
+*Preparation.* If `g` commutes with `x` and `y`, then `F` commutes with `V_g ⊗ V_g`, so `V_g` is multiplicative and comes from a permutation of `X`. In particular `x` and `y` give commuting involutions `ξ, η` of `X`. Put `u ∘ v = m F (u ⊗ v)`, that is,
+
+`(u ∘ v)(i) = ½( u(i)v(i) + u(ξi)v(i) + u(i)v(ηi) - u(ξi)v(ηi) )`.
+
+By `F² = 1`, every `V_g` is an automorphism of `(D, ∘)`. If `u` and `v` are eigenvectors of `x` and `y`, then `u ∘ v = -uv` when `xu = -u` and `yv = -v`, and `u ∘ v = uv` otherwise. So `u ∘ v = -v ∘ u` if the sign pairs of `u` and `v` are nontrivial and different, and `u ∘ v = v ∘ u` otherwise.
+
+*Step 1: characters.* Let `L` be a linear functional with `L(u ∘ v) = L(u)L(v)`. By the last remark `L` cannot be nonzero on two eigenvectors with different nontrivial sign pairs. So at most one nontrivial sign pair occurs, and `L` is fixed by an element of `A` other than 1. The same holds for the character `L V_g` for every `g`, so the stabiliser of `L` in `G` meets every conjugate of `A` nontrivially. By Lemma 3 it contains `Alt(Ω)`.
+
+*Step 2: every orbit of `⟨ξ, η⟩` has one or four points.* If `ξi = i` or `ηi = i`, then `u ↦ u(i)` is a character by the formula for `∘`. By Step 1 it is fixed by `x` and `y`, so `ξi = ηi = i`. If `ξi = ηi = j ≠ i`, let `d` be the function with `d(i) = 1`, `d(j) = -1`, and 0 elsewhere. Then `d ∘ d = -d²`, and the functional `L` with `L(u) = (u(i) + u(j))/2 + √-1 (u(i) - u(j))/2` is a character. But `xd = -d` and `L(d) ≠ 0`, against Step 1.
+
+*Step 3: there is no orbit with four points.* Suppose that `O` is one, and let `τ(u) = Σ_{j ∈ O} u(j)`. This is a trace: `τ(u ∘ v) = τ(v ∘ u)`, because `τ(uv) = 0` for eigenvectors with different sign pairs. Every trace `L` of `(D, ∘)` is fixed by `x` and `y`: on a four-point orbit each function with a nontrivial sign pair is a product `u ∘ v = -v ∘ u`, so `L` vanishes on it, and on the fixed points there is nothing to show. The same holds for `L V_g`, so all conjugates of `A` fix `L`, and they generate `Alt(Ω)`. Hence `Alt(Ω)` fixes `τ`.
+
+Let `h` be a 3-cycle on three points of `Ω` that `A` fixes; here `|Ω| >= 7` is used again. It commutes with `x` and `y`, so it acts by a permutation `γ` of `X` that commutes with `ξ` and `η`. Since `h` fixes `τ`, `γ` maps `O` to itself. A permutation of `O` that commutes with the regular four-group `⟨ξ, η⟩` belongs to it, so `γ² = 1` on `O`; with `γ³ = 1` this gives `γ = 1` on `O`.
+
+The functions that vanish on `O` are the `u` with `τ(u ∘ v) = 0` for all `v`. So `Alt(Ω)` maps this space to itself and acts on the quotient, the functions on `O`. The kernel of this action is a normal subgroup of `Alt(Ω)` that contains the 3-cycle `h`, so it is all of `Alt(Ω)`. But `x` lies in `Alt(Ω)` and moves the points of `O`, a contradiction.
+
+*Step 4.* So `ξ = η = 1` and `V_x = V_y = 1`. The kernel of `V` is normal in `G` and contains `A`, so it contains `Alt(Ω)`. ∎
+
+**The answer to the question.** A homomorphism of Hopf algebras `A_s(m) → C(G)^σ` gives an action of the twisted `G` on `m` points, whose matrix entries are the images of the generators. By Proposition 7 these entries are constant on the cosets of `Alt(Ω)`. The functions with this property are closed under the twisted product, so the image contains no other functions, and the homomorphism is not surjective.
