@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="Helvetica, Arial, sans-serif" font-size="17">
+<rect width="760" height="440" fill="#ffffff"/>
+<text x="190" y="32" text-anchor="middle" font-weight="bold" fill="#222222">A. The new corner is far from b and c</text>
+<text x="565" y="32" text-anchor="middle" font-weight="bold" fill="#222222">B. The new corner is close</text>
+<g stroke-linejoin="round" stroke-linecap="round">
+<polygon points="185,180 130,340 240,340" fill="#dbe9f6"/>
+<path d="M185 70 L130 340 M185 70 L240 340" stroke="#9a9a9a" stroke-width="2.5" fill="none"/>
+<path d="M185 70 L185 180" stroke="#c4c4c4" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+<path d="M185 180 L130 340 M185 180 L240 340" stroke="#1f5fa8" stroke-width="3.5" fill="none"/>
+<path d="M130 340 L240 340" stroke="#c0392b" stroke-width="5" fill="none"/>
+<polygon points="545,265 465,340 665,340" fill="#dbe9f6"/>
+<path d="M600 70 L465 340 M600 70 L665 340" stroke="#9a9a9a" stroke-width="2.5" fill="none"/>
+<path d="M600 70 L545 265" stroke="#c4c4c4" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+<path d="M545 265 L665 340 M465 340 L665 340" stroke="#1f5fa8" stroke-width="3.5" fill="none"/>
+<path d="M465 340 L545 265" stroke="#c0392b" stroke-width="5" fill="none"/>
+</g>
+<g fill="#222222">
+<circle cx="185" cy="70" r="4.5"/><circle cx="130" cy="340" r="4.5"/><circle cx="240" cy="340" r="4.5"/><circle cx="185" cy="180" r="4.5"/>
+<circle cx="600" cy="70" r="4.5"/><circle cx="465" cy="340" r="4.5"/><circle cx="665" cy="340" r="4.5"/><circle cx="545" cy="265" r="4.5"/>
+</g>
+<g font-style="italic" fill="#222222">
+<text x="196" y="68">x</text><text x="112" y="346">b</text><text x="250" y="346">c</text><text x="196" y="176">y</text>
+<text x="611" y="68">x</text><text x="446" y="346">b</text><text x="675" y="346">c</text><text x="541" y="250" text-anchor="end">y</text>
+</g>
+<g text-anchor="middle" fill="#222222" font-size="15">
+<text x="190" y="382">The shortest side stays the same (red),</text><text x="190" y="402">both other sides become shorter (blue).</text>
+<text x="565" y="382">The shortest side becomes shorter (red),</text><text x="565" y="402">the old one is now among the others (blue).</text>
+</g>
+</svg>
