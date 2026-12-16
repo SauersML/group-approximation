@@ -17,7 +17,7 @@ or prove that there is none. The claim is stated in the direction that the resul
 
 - There is no example in dimension at most 3 (Hempel, Perelman), and none among locally symmetric spaces (Malcev).
 - In the metric sense the answer is known here: a closed 4-manifold with a locally CAT(-1) metric and nonsofic group,
-  `closed-cat-minus-one-4-manifold-group-not-sofic`. That rests on a preprint of Sandhu and Thom.
+  `closed-cat-minus-one-4-manifold-group-not-sofic`. The same in every dimension `n >= 4`, by closed smooth manifolds with a sphere at infinity: `closed-cat-minus-one-n-manifold-group-not-sofic`. That rests on a preprint of Sandhu and Thom.
 - Strict hyperbolization cannot give an example. The manifolds of Charney and Davis, and Ontaneda's Riemannian version of them (curvature pinched near `-1`), have virtually special groups, which are linear over the integers and residually finite:
   J.-F. Lafont and L. Ruffoni, arXiv:2206.03620. In the relative version the group is residually finite if the groups of the boundary components are: Lafont and Ruffoni, arXiv:2304.14946, Theorem B. So this method can carry an example
   along but not create one.
