@@ -12,6 +12,8 @@ artifacts:
   - research/artifacts/fpbs/docs/normal-subgroup-fixed-price.md
 ---
 
+**CLOSED (2026-12-16).** The first premise, `fpbs-normal-subgroup-bounded-cost-fixed-price-one`, is false in general. The case of a finitely generated torsion quotient is still open and is used in `fpbs-burnside-upper-cost-one-via-fg-torsion-quotient`. The text below was written before.
+
 Consequence 3.2 of the linked note.
 
 1. Fix odd `n` in the common range of the three premises and `m >= 3`. By

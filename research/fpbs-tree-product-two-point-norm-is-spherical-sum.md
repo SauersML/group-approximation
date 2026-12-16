@@ -8,7 +8,7 @@ distinct_from:
   fpbs-integrated-sensitivity-universal: that is right-continuity of the walk rate lambda(p) at p_c on every Cayley graph; this is an identity for the operator norm, i.e. for p_{2->2}, on tree products.
 ---
 
-**ESTABLISHED.**
+**ESTABLISHED**, by the proof below (route `fpbs-tree-product-two-point-norm-is-spherical-sum-proof`).
 
 **Setting.** Fix `r >= 1` and `a_1, ..., a_r >= 3`. Let `X` be the Cartesian
 product `T_{a_1} □ ... □ T_{a_r}`, with vertex set `V`. This is the Cayley
@@ -58,7 +58,7 @@ sphere-sum operator `(A_m h)(u) = Σ_{d(u,w)=m} h(w)`. Then:
 
 - `A_0 = I` and `A_1 = A`;
 - `A A_1 = A_2 + a I`;
-- `A A_m = A_{m+1} + (a-1) A_{m-1}` for `m >= 1`.
+- `A A_m = A_{m+1} + (a-1) A_{m-1}` for `m >= 2`.
 
 So `A_m = P_m(A)` for a real polynomial `P_m` that does not depend on the
 root.
@@ -138,8 +138,7 @@ On `T_3 □ T_10`, along the diagonal type `(k,k)`:
   no faster than `18^{-1/2} ≈ 0.2357`.
 
 What the diagonal edge-disjoint 2-path blocks give (the live-bus lemma
-`fpbs-pointwise-critical-growth-decay-fails` of wave swarm-0917, which is
-not in this graph snapshot):
+`fpbs-pointwise-critical-growth-decay-fails` of wave swarm-0917):
 
 - they give `τ_pc(k,k) >= (2 p_c^2 - p_c^4)^k`;
 - `1/12 <= p_c <= p_c(T_10) = 1/9` gives per-step factors in
@@ -148,7 +147,7 @@ not in this graph snapshot):
 
 The pointwise-failure bounds therefore give no counterexample to
 `p_c < p_{2->2}` on `T_3 □ T_10`. Whether true `τ_pc` reaches the threshold
-is exactly the open scalar question of the Corollary.
+was the open scalar question of the Corollary. *Update 2026-12-16:* it does not. `p_c < p_{2->2}` holds on every nonamenable Cayley graph (OpenAI, `fpbs-operator-threshold-exceeds-pc`), so the series converges for some `p > p_c`.
 
 Independently, `p_c < p_u` is already known on every product with a tree
 factor through its nonunimodular transitive subgroups

@@ -19,8 +19,9 @@ anchor, such as a product or nonunimodular generating set, to the uniform point
 * **It dies at closedness.** Closedness needs `inf phi > 0` along the path.
   That floor already implies the conclusion at the endpoint, and on monotone
   paths it is equivalent to it
-  (`fpbs-weighted-surface-continuity-reduces-to-uniform-floor`, OPEN after
-  referees refuted the "every path" form on 2026-09-17).
+  (by monotonicity of `||T_q||`). The form for every path,
+  `fpbs-weighted-surface-continuity-reduces-to-uniform-floor`, is false
+  (`fpbs-weight-path-with-zero-floor-and-critical-l2`, 2026-12-16).
 * **What survives** is a one-step certificate. It needs an explicit anchor norm
   above the sprinkling cost, and qualitative anchor theorems supply none.
 * **Calibration.** The explicit tree anchor certifies `T_{2k} x Z` for `k >= 4`.

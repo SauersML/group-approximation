@@ -16,13 +16,13 @@ Worker swarm-0917-w5-bs-wq-normal, 2026-09-17.
   By `fpbs-hp-relative-sharpness`, for
   `p < p_c(N;G)`, `X` has an exponential tail, so `E_p X^r < infinity` for every
   `r >= 1`.
-* For a nonnegative function `f` on `Q`, `r*(f) = inf{r >= 1 : sum_q f(q)^r < infinity}`
-  (`infinity` if there is none), and `r*(p) = r*(sigma_p)`.
+* For a nonnegative function `f` on `Q`, `r*(f) = inf{r > 0 : sum_q f(q)^r < infinity}`
+  (`infinity` if there is none), and `r*(p) = r*(sigma_p)`. (Corrected 2026-12-16: this said `r >= 1`, and then Corollary 2.1 fails when `r*(p') = 1`.)
 
 Two imported inputs:
 
 * **(G) Thinning inequality.** Grimmett, *Percolation*, 2nd ed., Theorem 2.38,
-  used in this form by Hutchcroft--Pan arXiv:2412.15895, Section 3. If `A` is
+  used in this form by Hutchcroft--Pan arXiv:2412.15895, Lemma 2.3. If `A` is
   increasing, then `P_{p^theta}(A) >= P_p(A)^theta` for all `p, theta in [0,1]`.
   The theorem is stated for events depending on finitely many edges.
   `A_q = {o <-> Gamma_q}` is the increasing union of the events
@@ -56,6 +56,7 @@ with Hölder's inequality in place of Cauchy--Schwarz.
 3. Put `a = E[Z^r; B_n]` and `b = E[Y^r; A_n]`, both finite. Hölder with exponents
    `r/(r-1)` and `r` gives `a <= M^(1-1/r) b^(1/r)` and `b <= M^(1-1/r) a^(1/r)`.
    So `a <= M^(1-1/r^2) a^(1/r^2)`, and therefore `a <= M`. Likewise `b <= M`.
+   This needs `r > 1`. (Added 2026-12-16: for `r = 1` see `fpbs-normal-coset-fibre-mass-power-improvement-proof`.)
 4. Monotone convergence as `n -> infinity` gives `E Y_q^r <= M`.
 
 The exponential-moment bound follows by expanding over integer `r`. The tail
@@ -107,7 +108,7 @@ Equivalently, `p -> r*(p) log(1/p)` is nondecreasing on `(0, p_c(N;G))`.
 `r*(p) <= r/s`. Now let `r` decrease to `r*(p')` and `s` increase to `s_0`. ∎
 
 This is the fibre-summed form of Hutchcroft--Pan's step
-`beta*_{p^theta} <= theta beta*_p` (arXiv:2412.15895, Section 3). It holds over every
+`beta*_{p^theta} <= theta beta*_p` (arXiv:2412.15895, Lemma 2.3). It holds over every
 normal subgroup, with no tree structure and no nonunimodularity. The only extra
 input is Theorem 1, which replaces their slab bound `E_p(n) <= C P_p(n) log(e/P_p(n))`.
 
@@ -250,7 +251,7 @@ p_{2->2}(G) >= sup_(p' < p_u) (p')^(max(r*(p'), 2)/2).
 
 ## 5. Where backscattering stops on (TP) graphs
 
-The natural proof of (b) follows Hutchcroft--Pan Section 4. Suppose (b) fails at
+The natural proof of (b) follows Hutchcroft--Pan Section 2.3. Suppose (b) fails at
 some `p < p_u`, so `r*(p) > 2`. By Corollary 2.1, `r*(p'') >= r*(p) log p / log p'' > r*(p)` for every
 `p'' in (p, p_u)`, so the failure persists at larger parameters with a margin. Lemma 4.1, with exponent `r` in place of 2,
 makes `sum_(|q|=R) sigma_p(q)^r` submultiplicative, and for some `r > 2` its

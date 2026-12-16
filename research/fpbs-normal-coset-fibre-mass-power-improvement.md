@@ -24,14 +24,16 @@ artifacts:
    ```text
    sigma_p(q) <= C sigma_(p')(q)^s        for every q in Q.
    ```
-4. **Exponent monotonicity.** Let `r*(p) = inf{r : sigma_p ∈ l^r(Q)}`. Then
+4. **Exponent monotonicity.** Let `r*(p) = inf{r > 0 : sigma_p ∈ l^r(Q)}`. Then
    `p -> r*(p) log(1/p)` is nondecreasing on `(0, p_c(N;G))`.
 
 No amenability, tree structure or nonunimodularity is used. Item 4 is the
 fibre-summed form of Hutchcroft--Pan's `beta*_{p^theta} <= theta beta*_p`
-(arXiv:2412.15895, Section 3), which they prove only on nonunimodular slab geometries.
+(arXiv:2412.15895, Lemma 2.3), which they prove only on nonunimodular slab geometries.
 
-Proof: artifact Theorems 1 and 2 and Corollaries 1.1 and 2.1.
+The uniform exponential tail in item 1 was known: it follows from Lemma 5.5 of Hutchcroft--Pan (arXiv:2409.12283). The bound for each moment, with constant 1, is proved here.
+
+Proof: `fpbs-normal-coset-fibre-mass-power-improvement-proof`, that is, artifact Theorems 1 and 2 and Corollaries 1.1 and 2.1, and the case `r = 1`.
 * The proof of item 1 is the mass transport of
   `fpbs-normal-fibre-second-moment-maximal-proof`, with Hölder's inequality in
   place of Cauchy--Schwarz.

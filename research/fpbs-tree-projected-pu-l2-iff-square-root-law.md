@@ -21,7 +21,7 @@ equivalent:
 * **(a)** `p_{2->2}(G) = p_u(G)`;
 * **(b)** for every `p < p_u` and every `r > 2`,
   `sum_(q in Q) P_p(o <-> Gamma_q)^r < infinity`;
-* **(c)** `liminf_(p -> p_u^-) r*(p) <= 2`, where `r*(p) = inf{r : sigma_p ∈ l^r(Q)}`.
+* **(c)** `liminf_(p -> p_u^-) r*(p) <= 2`, where `r*(p) = inf{r > 0 : sigma_p ∈ l^r(Q)}`.
 
 Moreover, unconditionally,
 
@@ -41,11 +41,12 @@ p_{2->2}(G) >= sup_(p' < p_u) (p')^(max(r*(p'),2)/2).
 So Question Q of `research/artifacts/fpbs-amenable-normal-fibre-mass-bound-2026-09-16.md`
 §5.2 is, on these graphs, the fibre-summed square-root law. This is the
 backscattering statement `beta* >= 1/2` of Hutchcroft--Pan arXiv:2412.15895, and
-their strictness step is no longer needed. Assuming (b), the hole
+their strictness step (Lemma 2.3) is replaced by item 4 of `fpbs-normal-coset-fibre-mass-power-improvement`. Assuming (b), the hole
 `fpbs-amenable-wq-normal-relative-subcriticality` on these graphs is equivalent to
-critical L2, and hence to a critical sphere bubble below one.
+critical L2, and hence to a critical sphere bubble below one. *Update 2026-12-16:* `p_c < p_{2->2}` is now known on every nonamenable Cayley graph
+(OpenAI, `fpbs-operator-threshold-exceeds-pc`). So the hole and critical L2 hold on all graphs of this page, and by step 4 of the proof `b_R(p_c) < 1` for some `R`. The law (b) stays open.
 
-Proof: artifact Lemmas 3.1, 3.2, 4.1, 4.2 and Theorem 3.
+Proof: `fpbs-tree-projected-pu-l2-iff-square-root-law-proof`, that is, artifact Lemmas 3.1, 3.2, 4.1, 4.2 and Theorem 3.
 
 ## Attempts
 

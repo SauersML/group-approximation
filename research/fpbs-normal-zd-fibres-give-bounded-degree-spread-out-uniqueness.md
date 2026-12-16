@@ -9,7 +9,7 @@ distinct_from:
 ---
 
 **ESTABLISHED (agent-verified, not refereed).** Proof in
-`fpbs-normal-zd-fibres-give-bounded-degree-spread-out-uniqueness-proof`.
+`fpbs-normal-zd-fibre-merging-proof`. (Until 2026-12-16 this page named a proof page that was not on main. The proof was written anew.)
 
 **Setting.**
 - `Gamma` is a finitely generated group with finite symmetric generating set
@@ -44,8 +44,9 @@ infinite cluster, then:
   `gA`) lie in one open cluster `U` of `Cay(Gamma,T)`. `U` is a
   `Gamma`-equivariant factor of the iid labels;
 - the FIID spine bound of Theorem A holds with `U` in place of the unique
-  cluster, so `Cay(Gamma,S')` carries an FIID connected infinite subgraph of
-  density at most `p + p^2 |T| (L'-1)`, where `T ⊂ B_(S')(L')`. This does not use
+  cluster, so for every finite symmetric generating set `S'` of `Gamma` and every `L'` with
+  `T ⊂ B_(S')(L')`, `Cay(Gamma,S')` carries an FIID connected infinite subgraph of
+  density at most `p + p^2 |T| (L'-1)`. This does not use
   uniqueness in `Gamma`;
 - `U` is the only infinite cluster (indistinguishability, Step 5 of the
   route).
@@ -69,9 +70,10 @@ uniqueness threshold.
 - If `C*(Gamma) > 1`, then `M(T) >= c (|T|/L)^(1/2)` for every `T ⊂ B_S(L)`
   (Corollary C there).
 
-(Q) asks where a periodic hard-core group sits in this range. On such a
-group, the rigorous range of possible profiles is now the whole interval
-from `O(1)` up to the square root.
+(Q) asks where a periodic hard-core group sits in this range. Nothing here bounds
+`M(T)` on such a group. The two items show only that `O(1)` occurs on some
+nonamenable groups, and that `C* > 1` forces at least the square-root order.
+(Corrected 2026-12-16; this said more than is proved.)
 
 **Proposition 5 (where fibre merging dies).**
 - **(D1) Linear fibres.** For `A ≅ Z` and every finite range, site
@@ -82,7 +84,7 @@ from `O(1)` up to the square root.
   Corollary B remains untested.
 - **(D2) Periodic hard core.**
   - In a Tarski monster, every proper subgroup is finite, so Theorem 2 has no
-    admissible fibre.
+    admissible fibre except the whole group.
   - In a group all of whose infinite normal subgroups are nonamenable (for
     example a free Burnside group of large odd exponent, whose infinite
     subgroups are nonamenable), Theorem 2 needs fibre uniqueness on a

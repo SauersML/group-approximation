@@ -11,8 +11,8 @@ distinct_from:
   thompson-f-not-amenable-iff-thompson-t-cstar-simple: that is another statement about T equivalent to or implying non-amenability of F; this one goes through random walks on T/R_D rather than reduced C*-algebras.
 ---
 
-**ESTABLISHED** through `jz-question-5-for-thompson-t-implies-f-nonamenable-proof`. The root
-`thompson-f-is-amenable` stays OPEN.
+**ESTABLISHED** through `jz-question-5-for-thompson-t-implies-f-nonamenable-proof`. When this was written,
+`thompson-f-is-amenable` was open. *Update 2026-12-16:* `F` is not amenable, by the theorem of OpenAI of 23 September 2026 (`thompson-f-is-not-amenable`). So the assumption of item 3 is false, and items 3 and 4 no longer say anything about `F` or about Question 5.
 
 **Notation.** `T` acts on `S¹ = R/Z`; `D/Z` is the set of dyadic points; `F = Stab_T(0)`; for `θ ∈ D/Z`,
 `ρ_θ(t) = t + θ`; `R_D = {ρ_θ : θ ∈ D/Z} ≅ Z[1/2]/Z`, the Prüfer 2-group (abelian, locally finite).
@@ -42,7 +42,7 @@ Question 5 (Q5) is as quoted in `juschenko-zheng-liouville-actions`.
   "Liouville + amenable stabilizers ⟹ amenable" for finitely generated groups would itself make `F`
   nonamenable.
 
-**Belief change.** `thompson-f-is-amenable` now implies that Q5 fails for finitely generated groups, which
+**Belief change** (written while the question on `F` was open). `thompson-f-is-amenable` now implies that Q5 fails for finitely generated groups, which
 Juschenko and Zheng expect ("these questions should have a negative answer"). So amenability of `F` is
 consistent with their expectation, and a positive answer to their Question 5 for `T` would settle the root
 negatively. Any proof of `thompson-f-is-amenable` must also produce a finitely presented Q5 counterexample.

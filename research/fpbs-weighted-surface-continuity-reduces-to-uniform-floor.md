@@ -3,6 +3,7 @@ rg: 2
 id: fpbs-weighted-surface-continuity-reduces-to-uniform-floor
 kind: claim
 title: Continuity along per-generator weights has free openness, dies at a uniform floor equivalent to the endpoint, and one-step tree anchors certify T_2k x Z unconditionally for k >= 4
+refuted_by: [fpbs-weight-path-with-zero-floor-and-critical-l2]
 invalidates:
   - fpbs-dead-weighted-surface-continuity-l2
 distinct_from:
@@ -14,7 +15,7 @@ artifacts:
   - experiments/fpbs-sprinkling-anchor-2026-09-17/output.txt
 ---
 
-**FALSE AS STATED** (status line added 2026-12-16). Item 1 fails for paths that leave the subcritical region; the counterexample on `F_4 x Z` is under Attempts, 1 (17 September 2026). The repaired form, for monotone paths, is `fpbs-uniform-floor-equivalence-restricted-to-monotone-paths`; it is open. It is no longer needed for `p_c < p_u`, which is settled (`fpbs-benjamini-schramm-universal`).
+**REFUTED as stated (2026-12-16)** by `fpbs-weight-path-with-zero-floor-and-critical-l2`. Item 1 fails for some paths that leave the subcritical region; the first counterexample, on `F_4 x Z`, is under Attempts, 1 (17 September 2026). The counterexample does not concern item 2, but item 2 is not established either: the anchors `{a,t}` and `{b,t}` were not treated, and the sprinkling lemma it uses is still marked open. The repaired form, for monotone paths, is `fpbs-uniform-floor-equivalence-restricted-to-monotone-paths`. That claim is open because of the `Z^2` anchors; the equivalence for monotone paths follows from monotonicity (Attempts, 1). It is no longer needed for `p_c < p_u`, which is settled (`fpbs-benjamini-schramm-universal`).
 
 **Statement.** Let `Gamma` be finitely generated and `U` finite symmetric.
 Write `phi(q) = 1/||T_q||_{2->2}` for per-generator weights `q in [0,1)^U`.

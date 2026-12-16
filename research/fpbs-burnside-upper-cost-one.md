@@ -44,9 +44,11 @@ OPEN. Prove c_n=1 throughout the stated exponent range. The common-upper-cost re
   exactly the kernel-action cost, so selecting one phase restores the cost
   that finite-sheet normalization suppressed; the phase kernels have cost
   `c_n` and supply nothing unless `c_n` was already one.
-* **Read it off the literature.** Donoso-Echenique and Silva prove infimal
-  group cost one for sufficiently large odd free Burnside groups. **Where it
-  dies:** their article explicitly distinguishes that from fixed price one,
+* **Read it off the literature.** (Exact statement added 2026-12-16.)
+  Donoso-Echenique and Silva ([arXiv:2608.20472](https://arxiv.org/abs/2608.20472), version 2 of 21 September 2026, Theorem 1.2): `cost(B(m,n)) = 1` for every `m >= 2` and every odd `n >= 665`, where the cost of a group is the infimum over its free p.m.p. actions. So some
+  free actions have cost close to one. **Where it dies:** the claim here is about the largest cost `c_n`, not the smallest. They write that
+  it "remains open whether free Burnside groups of sufficiently large odd
+  exponent have fixed price 1". For the exponents in both ranges, `c_n = 1` is the same as fixed price one,
   and Bernoulli cost one is what Abert--Weiss would need in order to transfer
   the value to every free action.
 * **Use the normal closure of one generator of `B(m,n)`, `m >= 3`.**
@@ -59,4 +61,9 @@ OPEN. Prove c_n=1 throughout the stated exponent range. The common-upper-cost re
   action of `B(m,n)` with a free finite-cost quotient factor. **Where it
   dies:** the Bernoulli shift has no such factor, and
   `fpbs-quotient-split-not-bernoulli-contained` shows that weak containment
-  cannot supply one. The per-action statement is open.
+  cannot supply one. *Update 2026-12-16:* the per-action statement
+  `fpbs-normal-subgroup-bounded-cost-fixed-price-one` is false in general,
+  because of the group without fixed price of OpenAI, so this route is closed.
+  The route `fpbs-burnside-upper-cost-one-via-fg-torsion-quotient` needs only
+  the case of a finitely generated torsion quotient. The counterexample has
+  quotient `Z` and does not touch it.

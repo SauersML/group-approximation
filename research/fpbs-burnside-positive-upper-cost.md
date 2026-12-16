@@ -10,6 +10,8 @@ distinct_from:
 
 OPEN. Prove c_n>1 for some exponent in the scope of the algebraic inputs. Together with fpbs-burnside-explicit-action-pair this would give a Fixed Price counterexample. No strict lower bound beyond one is established here.
 
+**What is known (added 2026-12-16).** Donoso-Echenique and Silva ([arXiv:2608.20472](https://arxiv.org/abs/2608.20472), version 2 of 21 September 2026, Theorem 1.2): `cost(B(m,n)) = 1` for every `m >= 2` and every odd `n >= 665`, where the cost of a group is the infimum over its free p.m.p. actions. So for the exponents in both ranges `c_n > 1` says exactly that `B(m,n)` does not have fixed price. The theorem does not decide it: the authors write that fixed price one remains open.
+
 ## Attempts
 
 * **Turn the spectral phase-disagreement bound into a cost lower bound.**
@@ -65,4 +67,6 @@ OPEN. Prove c_n>1 for some exponent in the scope of the algebraic inputs. Togeth
   - **Where it stops:** the L2 route to `c_n > 1` is equivalent to exhibiting
     an infinite simple subgroup of a large odd Burnside group with positive
     first L2-Betti number. No such subgroup is constructed or excluded here.
-    `B(2,n)` itself is not covered.
+    `B(2,n)` itself is not covered. *Update 2026-12-16:* by the paper of
+    Donoso-Echenique and Silva named above, `beta_1(B(m,n)) = 0` for every
+    `m >= 2` and odd `n >= 665`, so `B(2,n)` is covered, too.
