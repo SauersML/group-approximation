@@ -11,6 +11,8 @@ OpenAI, [*Integral and fractional expectation thresholds are equivalent*](https:
 **Statement.** Let `X` be a finite nonempty set and `F` a nonempty family of subsets of `X`, not all of them, that contains with each set all larger ones. Let `q(F)` be the largest `p` in `[0, 1]` for which there is a family `G` of subsets such that each member of `F` contains a member of `G` and the sum of `p^{|S|}` over `S` in `G` is at most 1/2.
 Let `q_f(F)` be the largest `p` for which there are weights `g(S)` in `[0, 1]` for all subsets `S` such that for each `H` in `F` the weights of the subsets of `H` add up to at least 1, and the sum of `g(S) p^{|S|}` is at most 1/2. Then `q(F) <= q_f(F) <= 25 · 512^4 · q(F)`.
 
+In the words of `talagrand-discrete-convexity-conjecture-holds`, `q(F)` is the largest `p` for which `F` is `p`-small.
+
 **The question it answers.** A conjecture of Talagrand. Let `ℓ` be the largest size of a minimal member of `F`, or 2 if that is larger. Let `p_c(F)` be the `p` for which a random subset, which contains each element independently with probability `p`, lies in `F` with probability 1/2. It satisfies `q(F) <= q_f(F) <= p_c(F)`, and it is at most a constant times `q_f(F) log ℓ` (Frankston, Kahn, Narayanan and Park) and also at most a constant times `q(F) log ℓ`
 (Park and Pham).
 
