@@ -5799,12 +5799,15 @@ import GroupApproximation.Manuscript.NonMF.Full.GL03BPinch.LakeArc
 import GroupApproximation.GGT.VanKampen.GreendlingerLeaf.P07LakeExclusion.LakeFillExterior
 import GroupApproximation.GGT.VanKampen.GreendlingerLeaf.P07LakeExclusion.LakeFillWalk
 import GroupApproximation.Kourovka1012.Count
+import GroupApproximation.Kourovka1012.Degree
 import GroupApproximation.Kourovka1012.FreePair
 import GroupApproximation.Kourovka1012.Main
 import GroupApproximation.Kourovka1012.ModelTests
 import GroupApproximation.Kourovka1012.Quotients
 import GroupApproximation.Kourovka1012.Shrink
 import GroupApproximation.Kourovka1012.Statement
+import GroupApproximation.Kourovka1012.Supramenable
+import GroupApproximation.Kourovka1012.SupramenableAnswer
 import GroupApproximation.Kourovka1012.Tree
 import GroupApproximation.Kourovka1012.Words
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.Full.StepanovMatui.MatuiLocal
