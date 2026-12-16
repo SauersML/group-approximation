@@ -33,8 +33,13 @@ Magee--de la Salle Theorem 1.1, which is the case of genuine representations.
 * **Small Frobenius defect.**  Done: `sl4z-block-sl2-norm-four-at-frobenius-small-defect`.
   - Norm four holds when the relator defects tend to zero in the unnormalized Frobenius
     norm, for example when the operator-norm defect is `o(k^(-1/2))`.
-  - Slower defects are open.  The correction to a genuine representation used there is not
-    available for them: `SL_4(Z)` is not stable in operator norm.
+  - Extended to defects `O(k^(-a))` for any fixed `a > 0`:
+    `sl4z-block-sl2-norm-four-at-power-small-defect`, from Schatten `p`-stability for every
+    finite `p`.  It rests on a cohomology theorem that is announced with a sketch.
+  - Slower defects are open.  `SL_4(Z)` is not stable in operator norm, so a correction to
+    a genuine representation cannot work for all of them.  For some cocompact lattices it
+    already fails at defect `C (log k)^(-2)`
+    (`cocompact-lattice-almost-reps-far-at-log-squared-defect`).
 
 * **Limit traces.**  Done: `sln-z-corona-traces-are-finite-dimensional-or-regular`.
   - In a counterexample every normalized limit trace vanishes off the centre, for the whole
