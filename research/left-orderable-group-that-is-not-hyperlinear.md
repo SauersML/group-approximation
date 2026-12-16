@@ -10,7 +10,7 @@ distinct_from:
 
 **Theorem.** There is a countable left-orderable group that is not hyperlinear. In particular it is not sofic.
 
-**In plain words.** A countable group is left-orderable exactly if it acts faithfully on the real line by homeomorphisms that never turn the line around. In such a group nothing ever comes back to where it was: there is no torsion. And still no finite system can imitate this one, neither permutations nor matrices.
+**In plain words.** A countable group is left-orderable exactly if it acts faithfully on the real line by homeomorphisms that never turn the line around. If an element of such a group moves a point, then repeating this element never brings the point back; so there is no torsion. And still this group cannot be imitated by permutations or by unitary matrices of finite size, if errors are measured on average.
 
 **The generic left-orderable group is not hyperlinear.** This follows (see 3. below), and it decides, for left-orderable groups and for groups with unique products, the alternative stated in Corollary 1.3.7 of Goldbring, Kunnawalkam Elayavalli and Lodha, [arXiv:2006.14048](https://arxiv.org/abs/2006.14048): either all groups with the property are sofic, or the generic one is not. For torsion-free groups the alternative was already decided by Fournier-Facio's torsion-free group that is not sofic, [arXiv:2608.02025](https://arxiv.org/abs/2608.02025).
 
