@@ -24,3 +24,12 @@ Here `K` is residually solvable if the intersection of its derived series is tri
 Glebsky, Rev. Mat. Iberoam. 39 (2023), 1097--1104, Theorem 1.1, has the roles exchanged: there the kernel is weakly sofic and the quotient is residually finite. For soficity the case of a finite cyclic kernel and a sofic quotient is Question 4.1 of Arzhantseva--Berlai--Finn-Sell--Glebsky, arXiv:1802.04688; this page treats only the weakly sofic analogue.
 
 **Not decided here.** Whether weak soficity passes to extensions with arbitrary weakly sofic kernel and quotient. Glebsky (2023), Section 7, asks this for a sofic quotient.
+
+## Attempts
+
+**Arbitrary weakly sofic kernel and quotient, 2026-12-16 (not settled, not continued).** By Krasner--Kaloujnine an extension of `N` by `Q` embeds in the unrestricted wreath product `N^Q x| Q`, so this is the case to decide. The first test is a finite nonabelian simple group `N` and a weakly sofic `Q` that is not known to be sofic.
+
+- *What was tried.* Take a finite group `K` with an invariant length that approximates `Q`, and map a function `f : Q -> N` to a function on `K` that agrees with `f` near the identity and is cut off gradually further away, in a power of `N` with the normalized Hamming length. For residually finite `Q` this works, because the relations of `Q` hold exactly in `K`.
+- *Where it breaks.* For other `Q` some relator of `Q` goes to an element `r != 1` of `K` of small length, and no invariant length `L` on `N^K x| K` allows that without being small on all of `N^K`. Let `E` be a subset of `K` with `rE` disjoint from `E`, and let `b, c in N^E`. Then `[r, b] = (r.b) b^-1` has length at most `2 L(r)` and
+  equals `b^-1` on `E`. So `[[r, b], c] = [b^-1, c]`, and its length is at most `4 L(r)`. Every element of `N` is a product of at most `s` commutators, where `s` depends only on `N`, and `K` is a union of three such sets `E`. So `L <= 12 s L(r)` on `N^K`. The same holds for powers of `N`, with the same `s`.
+- *What would revive it.* Finite groups in which lamps at different places commute only approximately, so that the lamps do not generate a full direct power on which `K` acts freely. For abelian `N` the commutators vanish and the obstruction disappears, in agreement with the statement above.
