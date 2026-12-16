@@ -10,6 +10,8 @@ Weakest point in the reader's words: "the gluing step. All of 'j not in E' rests
 
 Not checked: nothing was tested by computer; the originals of Higman, Hall and Mihailova were not opened. No earlier answer was found in two more web searches (result summaries only); this does not show that there is none.
 
+The remark that Higman's theorem can be avoided is by `pal-lead` and came later. `ga-boone-higman` checked it line by line and found it correct, but only read the statements of the Lean files that it uses. No fresh reader has seen it. `pal-lead` also read the present proof line by line and found no error.
+
 ## The earlier proof
 
 A longer proof, through the second cohomology of a finitely presented group, stood here before (commit `a3688705e`). It used an embedding theorem of Baumslag, Dyer and Miller, which the present proof does not need.
