@@ -51,7 +51,7 @@ theorem exists_invariant_near_unitary {G : Type*} [Group G] {σ : Type*} [Fintyp
         ∃ w : E, ‖w - v‖ ≤ D * ε ∧ ∀ h, ρ h w = w := by
   obtain ⟨D, hD, h⟩ := exists_invariant_near hk hq hgen
   refine ⟨D, hD, fun E _ _ _ ρ v ε hv ↦ ?_⟩
-  letI : InnerProductSpace ℝ E := InnerProductSpace.complexToReal
+  let : InnerProductSpace ℝ E := InnerProductSpace.complexToReal
   let τ : G →* (E ≃ₗᵢ[ℝ] E) :=
     { toFun := fun x ↦
         { toFun := ρ x

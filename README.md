@@ -66,8 +66,8 @@ in place of projections; everything takes place in real Hilbert spaces, and the 
 
 `comparator-brin-2v-kazhdan.json` names the compared theorem. The workflow
 `Palomar package` builds the package, prints the axioms of the compared theorem
-(only `propext`, `Classical.choice` and `Quot.sound` are allowed) and runs the
-complete Palomar preflight. `Brin2vKazhdan/ModelTests.lean` tries every definition on
+(only `propext`, `Classical.choice` and `Quot.sound` are allowed) and, when asked
+to, runs the complete Palomar preflight. `Brin2vKazhdan/ModelTests.lean` tries every definition on
 known examples and is not part of the statement.
 
 ## How it was made

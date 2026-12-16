@@ -143,7 +143,7 @@ theorem sum_norm_sq_eq [Nonempty κ] (w : H) :
     ← Finset.mul_sum, ← h3, inner_sub_left, real_inner_self_eq_norm_sq]
   ring
 
-theorem norm_cesaro_sub_sq_le [Nonempty κ] (ha : ∀ i, a i * a i = 1) {p : ℕ} (hp : 0 < p) (i : κ)
+theorem norm_cesaro_sub_sq_le [Nonempty κ] {p : ℕ} (hp : 0 < p) (i : κ)
     (x : H) : ‖ρ (a i) (cesaro ρ a p x) - cesaro ρ a p x‖ ^ 2 ≤
       4 * (Finset.univ : Finset κ).card / p * ‖x‖ ^ 2 := by
   have hp' : (0 : ℝ) < p := Nat.cast_pos.2 hp
@@ -232,7 +232,7 @@ theorem exists_smoother [Nonempty κ] {ι : Type*} {gen : ι → G} {a : κ → 
     fun g hg x ↦ rep_cesaro hg p x, fun i x ↦ ?_, fun k v x hx ↦ cesaro_mem_hull hc hp1 hx⟩⟩
   have h1 : ‖ρ (a i) (cesaro ρ a p x) - cesaro ρ a p x‖ ^ 2 ≤ (η * ‖x‖) ^ 2 := by
     rw [mul_pow]
-    exact (norm_cesaro_sub_sq_le ha hp1 i x).trans (mul_le_mul_of_nonneg_right hp2 (sq_nonneg _))
+    exact (norm_cesaro_sub_sq_le hp1 i x).trans (mul_le_mul_of_nonneg_right hp2 (sq_nonneg _))
   exact (le_abs_self _).trans (abs_le_of_sq_le_sq h1 (mul_nonneg hη.le (norm_nonneg _)))
 
 end Brin2vKazhdan

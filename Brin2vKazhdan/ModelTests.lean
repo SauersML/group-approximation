@@ -148,7 +148,7 @@ theorem not_hasPropertyT_int : ¬ HasPropertyT (Multiplicative ℤ) := by
   have h3 : Real.sin θ = 0 := by
     rw [phase, Int.cast_one, mul_one, mul_comm] at h2
     rw [← Complex.exp_ofReal_mul_I_im, h2, Complex.one_im]
-  have h4 := Real.sin_pos_of_pos_of_lt_pi hθ0 (lt_of_le_of_lt hθ1 (by linarith [Real.pi_gt_three]))
+  have h4 := Real.sin_pos_of_pos_of_lt_pi hθ0 (lt_of_le_of_lt hθ1 (by linarith [Real.two_le_pi]))
   exact h4.ne' h3
 
 end Brin2vKazhdan
