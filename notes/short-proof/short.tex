@@ -1,0 +1,343 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,tikz}
+\usetikzlibrary{decorations.pathreplacing}
+\usepackage[font=small,skip=6pt]{caption}
+\usepackage[hidelinks,pdftitle={A group that finite matrices cannot imitate}]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\abs}[1]{\lvert #1\rvert}\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[1]{\langle #1\rangle}\newcommand{\ZZ}{\mathbb Z}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\hd}[1]{\paragraph*{#1}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.6ex plus -.8ex minus -.2ex}{1.2ex plus .2ex}{\normalfont\Large\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.4ex plus .5ex minus .2ex}{-.8em}{\normalfont\bfseries}}
+\makeatother
+\definecolor{sky}{RGB}{200,220,238}
+\setlength{\emergencystretch}{2em}
+\usepackage{enumitem}\setlist{itemsep=1.5pt plus 1pt,topsep=4pt plus 2pt minus 1pt,parsep=0pt}
+% The cat. It stands for a matrix; upside down it is the negative of this matrix.
+% \cat[OPTIONS]{x}{y}{scale}   down: upside down.  lamp: with a lamp on the tail.
+% (x,y) is its middle; at scale 1 it is 1.39 cm wide and .88 cm high, with the lamp 1.14 cm.
+% \lamp{x}{y}   the same lamp alone, in the size of a cat of scale 1.  Needs only tikz.
+\newif\ifcatlamp
+\pgfkeys{/cat/down/.code={\def\catturn{-1}},/cat/lamp/.code={\catlamptrue}}
+\newcommand{\lamp}[2]{\begin{scope}[shift={(#1,#2)},line cap=round,line join=round]
+\foreach \a in {-15,30,75,120,165} \draw[line width=.5pt] (\a:.14)--(\a:.195);
+\draw[line width=.5pt,fill=yellow!75!orange] (-.03,-.095) .. controls (-.034,-.079) and (-.041,-.064) .. (-.05,-.05) .. controls (-.065,-.027) and (-.087,-.007) .. (-.09,.02) .. controls (-.096,.068) and (-.052,.105) .. (0,.105) .. controls (.052,.105) and (.096,.068) .. (.09,.02)
+  .. controls (.087,-.007) and (.065,-.027) .. (.05,-.05) .. controls (.041,-.064) and (.034,-.079) .. (.03,-.095)--cycle;
+\draw[line width=1.1pt] (-.027,-.1)--(.027,-.1);
+\end{scope}}
+\newcommand{\cat}[4][]{\begingroup\catlampfalse\def\catturn{1}\pgfkeys{/cat/.cd,#1}%
+\begin{scope}[shift={(#2,#3)},x=1cm,y=1cm,scale=#4,yscale=\catturn,line width=.6pt,line cap=round,line join=round]
+\fill[black!25] (-.2,-.1) .. controls (-.197,-.159) and (-.219,-.217) .. (-.26,-.26) .. controls (-.293,-.294) and (-.338,-.318) .. (-.36,-.36) .. controls (-.373,-.385) and (-.376,-.413) .. (-.37,-.44)--(-.22,-.44)--(-.08,-.18)--cycle (.2,-.16)
+  .. controls (.241,-.185) and (.254,-.238) .. (.23,-.28) .. controls (.211,-.313) and (.171,-.328) .. (.15,-.36) .. controls (.134,-.384) and (.131,-.413) .. (.14,-.44)--(.3,-.44)--(.38,-.2)--cycle;
+\fill (.36,.07) .. controls (.421,.049) and (.489,.06) .. (.54,.1) .. controls (.58,.132) and (.606,.18) .. (.6,.23) .. controls (.594,.275) and (.563,.314) .. (.565,.36) .. controls (.566,.383) and (.579,.405) .. (.6,.405) .. controls (.619,.405) and (.631,.388) .. (.64,.37)
+  .. controls (.664,.32) and (.681,.266) .. (.68,.21) .. controls (.679,.131) and (.644,.056) .. (.58,.01) .. controls (.534,-.023) and (.476,-.038) .. (.42,-.03)--cycle;
+\draw[fill=white] (-.34,.04) .. controls (-.297,.084) and (-.241,.112) .. (-.18,.12) .. controls (-.11,.129) and (-.04,.111) .. (.03,.11) .. controls (.107,.109) and (.183,.129) .. (.26,.13) .. controls (.29,.131) and (.321,.128) .. (.35,.12)
+  .. controls (.435,.096) and (.501,.026) .. (.5,-.06) .. controls (.5,-.116) and (.469,-.165) .. (.46,-.22) .. controls (.454,-.26) and (.459,-.3) .. (.465,-.34) .. controls (.472,-.389) and (.46,-.44) .. (.42,-.44)--(.31,-.44) .. controls (.282,-.44) and (.27,-.4) .. (.295,-.37)
+  .. controls (.314,-.347) and (.344,-.335) .. (.36,-.31) .. controls (.401,-.246) and (.344,-.164) .. (.27,-.18) .. controls (.224,-.205) and (.173,-.219) .. (.12,-.22) .. controls (.064,-.221) and (.009,-.207) .. (-.04,-.18) .. controls (-.066,-.222) and (-.077,-.271) .. (-.07,-.32)
+  .. controls (-.062,-.377) and (-.063,-.44) .. (-.11,-.44)--(-.21,-.44) .. controls (-.238,-.44) and (-.249,-.401) .. (-.225,-.37) .. controls (-.207,-.348) and (-.18,-.334) .. (-.165,-.31) .. controls (-.131,-.257) and (-.163,-.193) .. (-.2,-.14)
+  .. controls (-.243,-.078) and (-.29,-.018) .. (-.34,.04)--cycle;
+\fill (.03,.11) .. controls (.022,.066) and (.037,.02) .. (.07,-.01) .. controls (.097,-.035) and (.134,-.047) .. (.17,-.04) .. controls (.204,-.033) and (.233,-.011) .. (.25,.02) .. controls (.269,.054) and (.272,.094) .. (.26,.13)
+  .. controls (.183,.129) and (.107,.109) .. (.03,.11)--cycle (.35,.12) .. controls (.337,.077) and (.34,.031) .. (.36,-.01) .. controls (.373,-.036) and (.393,-.06) .. (.42,-.07) .. controls (.447,-.08) and (.477,-.076) .. (.5,-.06) .. controls (.501,.026) and (.435,.096) .. (.35,.12)--cycle;
+\draw[line width=.5pt] (.27,-.18) .. controls (.236,-.167) and (.213,-.136) .. (.21,-.1) .. controls (.207,-.063) and (.227,-.027) .. (.26,-.01) (-.04,-.18) .. controls (-.039,-.152) and (-.046,-.124) .. (-.06,-.1) .. controls (-.072,-.079) and (-.089,-.062) .. (-.11,-.05);
+\draw[fill=white] (-.34,.31) .. controls (-.327,.343) and (-.306,.372) .. (-.28,.395) .. controls (-.257,.415) and (-.23,.431) .. (-.2,.44) .. controls (-.197,.366) and (-.189,.293) .. (-.175,.22) .. controls (-.167,.18) and (-.158,.14) .. (-.165,.1)
+  .. controls (-.174,.049) and (-.206,.006) .. (-.25,-.02) .. controls (-.295,-.047) and (-.348,-.055) .. (-.4,-.055) .. controls (-.452,-.055) and (-.505,-.047) .. (-.55,-.02) .. controls (-.594,.006) and (-.626,.049) .. (-.635,.1) .. controls (-.642,.14) and (-.633,.18) .. (-.625,.22)
+  .. controls (-.611,.293) and (-.603,.366) .. (-.6,.44) .. controls (-.57,.431) and (-.543,.415) .. (-.52,.395) .. controls (-.494,.372) and (-.473,.343) .. (-.46,.31) .. controls (-.442,.32) and (-.421,.325) .. (-.4,.325) .. controls (-.379,.325) and (-.358,.32) .. (-.34,.31)--cycle;
+\fill (-.34,.31) .. controls (-.327,.343) and (-.306,.372) .. (-.28,.395) .. controls (-.257,.415) and (-.23,.431) .. (-.2,.44) .. controls (-.197,.366) and (-.189,.293) .. (-.175,.22) .. controls (-.207,.193) and (-.253,.189) .. (-.29,.21)
+  .. controls (-.325,.23) and (-.345,.27) .. (-.34,.31)--cycle;
+\draw[line width=.9pt] (-.25,-.02) .. controls (-.295,-.047) and (-.348,-.055) .. (-.4,-.055) .. controls (-.452,-.055) and (-.505,-.047) .. (-.55,-.02);
+\fill (-.495,.115) ellipse [x radius=.032,y radius=.044] (-.305,.115) ellipse [x radius=.032,y radius=.044] (-.425,.062)--(-.375,.062)--(-.4,.036)--cycle; \fill[white] (-.502,.13) circle [radius=.011] (-.312,.13) circle [radius=.011];
+\draw[line width=.4pt] (-.44,.002)--(-.42,-.004) .. controls (-.404,-.001) and (-.395,.015) .. (-.4,.03) (-.4,.03) .. controls (-.405,.015) and (-.396,-.001) .. (-.38,-.004)--(-.36,.002) (-.54,.06)--(-.71,.08) (-.54,.03)--(-.7,.0) (-.26,.06)--(-.09,.08) (-.26,.03)--(-.1,.0);
+\ifcatlamp\lamp{.6}{.515}\fi
+\end{scope}\endgroup}
+\begin{document}
+\title{\vspace{-3em}A group that finite matrices cannot imitate}
+\author{[author]}
+\date{\vspace{-2.5em}}
+\maketitle
+
+{\small\noindent\textbf{Abstract.} Many infinite groups can be imitated by finite matrices: every finite part of the multiplication table, as closely as one likes, while different elements stay different. We construct a group, generated by eleven moves in an infinite hotel, for which this is impossible, whether errors are measured in the worst case or on average. So the group is not MF, not hyperlinear and not sofic. The proof is a fair game between lists of matrices, in which the list that is cut more finely wins.\par
+\smallskip\noindent Not peer reviewed. This text was prepared with AI assistance and has not been checked by a human expert.\par}
+
+\hd{Why matrices fail.} Our group moves the things in an infinite hotel, in which one room is as large as all the others together. Cut what lives in one room into small pieces. Matrices have a finite size, so there is a best way to cut, one that no other way beats. Now hang a copy of it into each of very many rooms, and hide light switches in four more. What one room sees of all the others fits into a single room again. But the switches have cut it into smaller pieces. So it beats the best, and this is impossible. With infinite matrices there need not be a best way to cut, just as nobody wins the game ``name the larger number''.
+
+\hd{The theorem.} A group is a collection of moves that can be undone and done one after the other; $gk$ means: first $k$, then $g$. To \emph{imitate} a countable group $G$ is to give every $g\in G$ a unitary matrix $\hat g$ such that products are almost right and different moves stay different. In detail, there is a sequence of maps $g\mapsto\hat g$ into the unitary $d\times d$ matrices, where $d$ may change along the sequence, such that
+\[ \hat g\hat k-\widehat{gk}\to0\quad\text{for all }g,k\in G,\qquad\qquad \hat g-1\not\to0\quad\text{for all }g\ne1 . \]
+If a matrix $m$ is measured on the worst vector, by the operator norm $\norm m$, then $G$ is called \emph{MF}. If it is measured on average, by $\abs m=(\frac1d\sum_{i,j}\abs{m_{ij}}^2)^{1/2}$, then $G$ is called \emph{hyperlinear}, and \emph{sofic} if moreover every $\hat g$ only permutes the coordinates. The usual definitions \cite{CDE,Pestov} imply these conditions.
+
+\begin{theorem}\label{main}
+There is a group, generated by eleven elements, that is not MF, not hyperlinear and not sofic.
+\end{theorem}
+
+Groups without these properties have been known since 2026. The first one that is not sofic is due to OpenAI \cite{OpenAI}, and the first one that is not hyperlinear to Liu \cite{Liu}; see also \cite{ALT}. The first group that is not MF is in \cite{Sauers}, of 24 August 2026. Eckhardt \cite{Eckhardt} gave examples later, on 28 August; that paper refers to the earlier ones. New are the group and the proof. For a similar group with thirteen moves, the theorem has been checked in Lean, by a longer proof (\url{https://github.com/SauersML/group-approximation}).
+
+\section{The hotel}
+\hd{Lamps and rooms.} Let $T$ be the set of all infinite sequences of integers. For $t\in T$ and $k\in\ZZ$ let $kt$ be the sequence $t$ with $k$ written in front. There is one lamp for every $t\in T$, and one more lamp $*t$ for every $t\in T$. \emph{Room} $k$ consists of the lamps $kt$, and room $*$ of the lamps $*t$. So the rooms $k\in\ZZ$ together are $T$, and \emph{room $*$ is as large as all of them together}. A \emph{state} is a finite set of lit lamps, together with a sign $+$ or $-$.
+
+\hd{Moves} permute the states. When lamps change places, the lit ones stay lit.
+\begin{itemize}
+\item $\sigma$ swaps room $*$ with all other rooms together: $*t\leftrightarrow t$.
+\item $p_k$ swaps room $*$ with room $k$: $*t\leftrightarrow kt$.
+\item $x$ switches one lamp of room $*$ on or off, the lamp $*000\cdots$. And $c$ flips the sign.
+\item A \emph{program} first rearranges the lamps in $T$ in some way. Then it flips the sign if the number of lit lamps in some fixed set $J\subset T$ is odd. Products of programs are programs. The \emph{check} $z$ is the program that rearranges nothing and has $J=T$.
+\end{itemize}
+
+\hd{Copies.} Let $b$ be a program. Its copy $b_k$ runs $b$ in room $k$ alone: it moves and counts $kt$ as $b$ moves and counts $t$. So $z_k$ flips the sign if the number of lit lamps in room $k$ is odd. We write $b_+$ and $b_-$ for the programs that run $b$ in all rooms $k\ge0$ at once and in all rooms $k<0$ at once, and $b_\infty$ for the program that runs $b$ in all rooms $k\in\ZZ$ at once. In the picture the hotel is drawn once in each row, and the move on the right works in the shaded part.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node at (1.6,.75) {room $*$};
+\foreach \k/\x in {-1/5.05,0/6.35,1/7.65,2/8.95} \node at (\x,.75) {$\k$};
+\foreach \x in {4.05,9.95} \node at (\x,.75) {$\cdots$};
+\shade[left color=blue!55!black!60,right color=sky!40] (3.7,0) rectangle (10.3,.45);
+\shade[left color=blue!55!black!60,right color=sky!40] (0,-1) rectangle (3.2,-.55);
+\shade[left color=blue!55!black!60,right color=sky!40] (7,-2) rectangle (8.3,-1.55);
+\foreach \x in {4.4,5.7,7,8.3} \shade[left color=blue!55!black!60,right color=sky!40] (\x,-3) rectangle (\x+1.3,-2.55);
+\fill[sky!70] (3.7,-3) rectangle (4.4,-2.55) (9.6,-3) rectangle (10.3,-2.55);
+\foreach \y in {0,-1,-2,-3} {\draw (0,\y) rectangle (3.2,\y+.45); \draw (3.7,\y) rectangle (10.3,\y+.45);
+  \foreach \x in {4.4,5.7,7,8.3,9.6} \draw (\x,\y)--(\x,\y+.45);}
+\draw[->] (6.3,-.05) -- node[above,pos=.55] {$\sigma$} (2.2,-.5);
+\draw[->] (2.2,-1.05) -- node[above,pos=.55] {$p_1$} (7.4,-1.5);
+\node[right] at (10.5,.22) {$b$}; \node[right] at (10.5,-.78) {$\sigma b\sigma$};
+\node[right] at (10.5,-1.78) {$b_1=p_1\,\sigma b\sigma\,p_1$}; \node[right] at (10.5,-2.78) {$b_\infty$};
+\end{tikzpicture}
+\end{center}
+The swap $\sigma$ brings $b$ into room $*$, and $p_k$ brings it from there into room $k$:
+\[ b_k=p_k\,\sigma b\sigma\,p_k . \]
+But all the copies together are \emph{one} program, $b_\infty$.
+
+\hd{The group.} Let $f$ swap room $k$ with room $-1-k$, and let $f'$ swap room $k$ with room $-k$, for all $k\in\ZZ$. Choose a bijection $\beta$ from the pairs of integers $k,l\ge0$ to the negative integers, and let $\iota$ swap the lamps $klt\leftrightarrow\beta(k,l)t$ for all $k,l\ge0$ and $t\in T$. These three programs, like $z$, undo themselves. Let
+\[ S=\{z,\,f,\,f',\,\iota,\,z_+,\,f_+,\,f'_+,\,\iota_+\},\qquad A=\text{all products of elements of }S . \]
+\emph{The group $G$ consists of all products of the eleven moves in $S$ and $\sigma$, $p_0$, $x$.} Each of the eleven undoes itself.
+
+\begin{lemma}[Eight programs are enough]\label{fg}
+If $b\in A$ and $k\in\ZZ$, then $b_k\in A$. If $s\in S$, then $s_\infty\in A$. All $p_k$, all $x_k:=p_kxp_k$, and $c$ lie in $G$.
+\end{lemma}
+\begin{proof}
+The program $e=f'f$ carries room $k$ to room $k+1$. Let $b$ be a program with $b^2=1$ and $b_+\in A$. Since $f$ carries the rooms $k\ge0$ to the rooms $k<0$, and since running $b$ twice does nothing, the programs
+\[ b_-=f\,b_+\,f,\qquad b_\infty=b_+b_-,\qquad b_0=b_+\cdot e\,b_+\,e^{-1},\qquad b_k=e^k\,b_0\,e^{-k} \]
+are in $A$. So we want $s_+\in A$ for all $s\in S$. For $s=z,f,f',\iota$ these are in $S$. For the other four it says $(s_+)_+\in A$ with $s=z,f,f',\iota$. The program $(s_+)_+$ runs $s$ on the lamps $klt$ with $k,l\ge0$, for each $k,l$ separately. As $\iota$ carries these to the rooms $k<0$, we have $(s_+)_+=\iota\,s_-\,\iota\in A$. Finally, if $b$ is a product of elements $s$ of $S$, then $b_k$ is the product of the $s_k$.
+
+In $G$ we have $p_k=e^kp_0e^{-k}$, as $e$ does nothing in room $*$. And $c=z_0x_0z_0x_0$: the two checks $z_0$ see numbers of lit lamps that differ by one.
+\end{proof}
+
+\noindent Moves that work in different rooms commute. So a copy $b_k$ commutes with everything that is done in other rooms: with $p_j$, $x_j$ and $b'_j$ for $j\ne k$. All programs commute with $x$, and $x_jx_k=x_kx_j$. But a check notices the switch in its own room, since $x_k$ changes the number that $z_k$ counts by one:
+\[ z_kx_k=c\,x_kz_k . \]
+The flip $c$ commutes with all of $G$, and $c\ne1=c^2$.
+
+\section{From the group to matrices}
+For $d\times d$ matrices let $\tau(m)$ be the average of the diagonal entries of $m$, and $\ip{u,v}=\tau(u^*v)$. So $\abs v^2=\ip{v,v}$: a matrix is a vector with $d^2$ coordinates, and $\abs v$ is its length. If $w$ is unitary, then $\abs{wv}=\abs v=\abs{vw}$. Also $\tau(uv)=\tau(vu)$, $\abs{v^*}=\abs v$ and $\abs v\le\norm v$.
+
+A \emph{model} of $G$ is a sequence of maps $g\mapsto\hat g$ from $G$ to unitary $d\times d$ matrices, where $d$ may change along the sequence, such that
+\[ \abs{\hat g\hat k-\widehat{gk}}\to0\ \text{ for all }g,k\in G,\qquad \hat c=-1,\qquad \hat g=\hat g^*\ \text{ if }g^2=1 . \]
+\begin{lemma}
+If $G$ were MF, hyperlinear or sofic, then $G$ would have a model.
+\end{lemma}
+\begin{proof}
+Take maps as in the definition of the property. In this proof all errors are measured in the norm $\norm\cdot$ if $G$ is MF, and in $\abs\cdot$ otherwise; ``$\approx$'' means that the difference tends to $0$. We pass to a subsequence along which the size of $\hat c-1$ stays above some $\delta>0$.
+
+\emph{Squares.} From $\hat1\hat1\approx\hat1$ we get $\hat1\approx1$. So if $g^2=1$, then $\hat g^2\approx1$. We replace each eigenvalue $t$ of the unitary matrix $\hat g$ by the nearer one of $1$ and $-1$. The other one has distance at least $1$ from $t$. So this moves $t$ by at most $\abs{t-1}\abs{t+1}=\abs{t^2-1}$, and $\hat g$ by at most the size of $\hat g^2-1$. Now $\hat g=\hat g^*$.
+
+\emph{Cutting.} Let $\pi=\frac12(1-\hat c)$, the projection to the space where $\hat c$ is $-1$. It is not $0$. As $c$ commutes with all $g$, $\pi\hat g\approx\hat g\pi$. So the matrices $u_g=\pi\hat g\pi$ satisfy $u_gu_k\approx u_{gk}$ and $u_g^*u_g\approx\pi$. We regard them as matrices on the space of $\pi$. This does not change $\norm\cdot$, and it multiplies $\abs\cdot$ by $1/\abs\pi$, which stays bounded since $2\abs\pi=\abs{\hat c-1}$. Every matrix is a product $u=wq$ with $w$ unitary and $q=(u^*u)^{1/2}$, and $u-w$ is at most as large as $q-1$, hence as $q^2-1=u^*u-1$. So we may replace each $u_g$ by a unitary matrix near it. Here $u_c=-1$ stays. We repeat the first step, and use $\abs\cdot\le\norm\cdot$.
+\end{proof}
+
+\noindent\emph{So it is enough to show that $G$ has no model. We fix a model and look for a contradiction.} A quantity is $o(1)$ if it tends to $0$ along the model. It may depend on finitely many elements of $G$ and on numbers fixed before, \emph{but one bound must serve for all matrices and lists}. ``At late terms'' means: from some term of the model on.
+
+\section{Copies are free}
+\hd{Lists.} A list $Z=(u_1,\dots,u_m)$ of $d\times d$ matrices is one long vector: $\abs Z^2=\sum\abs{u_i}^2$, and $\ip{Z,Z'}=\sum\ip{u_i,u'_i}$. For a matrix $r$ let $rZ$ and $Zr$ be the lists of all $ru_i$ and of all $u_ir$. We call $Z$ \emph{full} if
+\[ \abs{rZ}=\abs r=\abs{Zr}\quad\text{for all matrices }r, \]
+that is, if $\sum u_iu_i^*=1=\sum u_i^*u_i$. We call $Z$ \emph{bounded} if ``$\le$'' holds in place of both ``$=$'', that is, if all eigenvalues of the two sums are at most $1$. One unitary matrix alone is a full list.
+
+The product $YZ$ is the list of all $uv$ with $u\in Y$, $v\in Z$. The \emph{mixture} of lists $Z_1,\dots,Z_k$ consists of all members of $k^{-1/2}Z_1,\dots,k^{-1/2}Z_k$; so $\abs\cdot^2$ of the mixture is the average of the $\abs{Z_i}^2$. Products and mixtures of full lists are full, and the same holds for ``bounded''. Averages of bounded lists of equal length are bounded. For bounded lists $\abs{YZ-Y'Z'}\le\abs{Y-Y'}+\abs{Z-Z'}$.
+
+\hd{Moves act on lists,} member by member: $gZ$ is the list of all $gu:=\hat gu\hat g^{-1}$. This changes no lengths, and $g(YZ)=(gY)(gZ)$. For unitary $w,w'$ and bounded $Z$
+\[ \abs{wZw^*-w'Zw'^*}\le\abs{(w-w')Zw^*}+\abs{w'Z(w-w')^*}\le2\abs{w-w'},\]
+however long $Z$ is. For $w=\hat g\hat k$ and $w'=\widehat{gk}$ this says: \emph{an identity between moves may be used on bounded lists, up to $o(1)$.}
+
+If $g^2=1$, then $\hat g=\hat g^*$, so $Z\mapsto gZ$ is self-adjoint with square $1$. Hence $\frac12(1+g)$ and $\frac12(1-g)$ are the projections to what $g$ leaves alone and to what $g$ turns into its negative. In particular $(1-g)^2=2(1-g)$.
+
+\hd{Energy.} We measure how much the programs in $S$, and their copies in room $i$, disturb a list:
+\[ E(Z)^2=\sum_{s\in S}\abs{sZ-Z}^2,\qquad E_i(Z)^2=\sum_{s\in S}\abs{s_iZ-Z}^2 . \]
+A product of $C$ elements of $S$ moves a bounded list $Z$ by at most $C\,E(Z)+o(1)$.
+
+\hd{Two rooms.} Let $s\in S$, and suppose for a moment that the matrices of its two copies $s_1$ and $s_2$ commute. Then $Z$ is a sum of four perpendicular parts, and $s$, run in room~$1$ or in room~$2$, either leaves a part alone or turns it into its negative. A cat is a part, and a cat upside down is its negative. The first sign belongs to room~$1$, the second to room~$2$, and $-$ means that the part is turned over.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[sky!60] (7.0,-3.98) rectangle (11.5,-2.92); \draw[line width=1.2pt] (7.0,-3.98) rectangle (11.5,-2.92);
+\foreach \x/\t in {5.2/++,7.9/-+,10.6/+-,13.3/--} \node at (\x,.75) {$Z_{\t}$};
+\node[left] at (4.3,0) {$Z={}$};
+\node[left] at (4.3,-1.15) {after $s$ in room~$1$:};
+\node[left] at (4.3,-2.3) {after $s$ in room~$2$:};
+\node[left] at (4.3,-3.45) {after $s$ in both at once:};
+\foreach \y in {0,-1.15,-2.3,-3.45} \foreach \x in {6.55,9.25,11.95} \node at (\x,\y) {$+$};
+\cat{5.2}{0}{1} \cat{7.9}{0}{1} \cat{10.6}{0}{1} \cat{13.3}{0}{1}
+\cat{5.2}{-1.15}{1} \cat[down]{7.9}{-1.15}{1} \cat{10.6}{-1.15}{1} \cat[down]{13.3}{-1.15}{1}
+\cat{5.2}{-2.3}{1} \cat{7.9}{-2.3}{1} \cat[down]{10.6}{-2.3}{1} \cat[down]{13.3}{-2.3}{1}
+\cat{5.2}{-3.45}{1} \cat[down]{7.9}{-3.45}{1} \cat[down]{10.6}{-3.45}{1} \cat{13.3}{-3.45}{1}
+\end{tikzpicture}
+\end{center}
+Let $\Lambda_1$ forget what room~$2$ turns over. Then room $1$ turns over only $Z_{-+}$. Let $\Lambda_2$ forget what room~$1$ turns over. Then room $2$ turns over only $Z_{+-}$. These are the two parts in the frame, which the \emph{single} move ``$s$ in both rooms'' turns over. By Pythagoras this one disturbance pays for both. With $n$ rooms and small errors it is the same:
+
+\begin{lemma}[Copies are free]
+There is a number $K$ that depends only on $G$, such that for every $n$ there are maps $\Lambda_1,\dots,\Lambda_n$ on lists, each an average of finitely many products of moves in $A$ (every factor acts through its own matrix), with
+\[ \sum_{i=1}^nE_i(\Lambda_iZ)^2\le K\,E(Z)^2+o(1)\qquad\text{for all bounded lists }Z . \]
+\end{lemma}
+\begin{proof}
+For $i\le n$ let $O_i$ be the set of all $s_k$ with $1\le k\le n$, $k\ne i$, and of all $s_\infty s_i$, for $s\in S$. These moves are in $A$, have square $1$ and do nothing in room $i$. So they commute with $s'_i$ for all $s'\in S$. Let $M_i$ be the average of the projections $\frac12(1+g)$, $g\in O_i$, and let $\Lambda_i=M_i^q$ with a number $q$ that we choose at the end of the proof. The eigenvalues of $M_i$ lie in $[0,1]$.
+
+\emph{$\Lambda_i$ forgets the other rooms.} Let $g\in O_i$, let $N$ be the number of moves in $O_i$, let $v$ be a list and $w=\Lambda_iv$. As $1-M_i$ is the average of the $N$ projections $\frac12(1-h)$, $h\in O_i$,
+\[ \abs{(1-g)w}^2=2\ip{w,(1-g)w}\le4N\ip{w,(1-M_i)w}=4N\ip{v,M_i^{2q}(1-M_i)v}\le\tfrac{4N}{2q+1}\abs v^2, \]
+since $(2q+1)t^{2q}(1-t)\le1$ for $0\le t\le1$. So for every $\epsilon>0$ we can choose $q$ such that
+\begin{equation}\label{forget}
+\abs{(1-g)\Lambda_iv}\le\epsilon\abs v\qquad\text{for all }i\le n,\ g\in O_i\text{ and all lists }v .
+\end{equation}
+
+\emph{The disturbances are nearly perpendicular.} Fix $s\in S$ and a bounded list $Z$, and write $E=E(Z)$. Let
+\[ v_\infty=(1-s_\infty)Z,\qquad v_i=(1-s_i)Z,\qquad y_i=\Lambda_iv_i=(1-s_i)\Lambda_iZ+o(1) . \]
+Let $\ell$ be so large that each $s_\infty$, $s\in S$, is a product of at most $\ell$ elements of $S$, and let $\gamma\ge\ell$ be such a number for the $s_i$ with $i\le n$. Then $\abs{v_\infty}\le\ell E+o(1)$ and $\abs{y_i}\le\abs{v_i}\le\gamma E+o(1)$. For $g\in O_i$ and every list $w$ we get from $(1-g)^2=2(1-g)$ and \eqref{forget}
+\[ 2\abs{\ip{y_i,(1-g)w}}=\abs{\ip{(1-g)y_i,(1-g)w}}\le\epsilon\,\abs{v_i}\,\abs{(1-g)w} . \]
+First take $g=s_k$ and $w=\Lambda_kZ$; then $(1-g)w$ is $y_k$, up to $o(1)$. Then take $g=s_\infty s_i$ and $w=s_iZ$; then $(1-g)w$ is $s_iZ-s_\infty Z=v_\infty-v_i$, up to $o(1)$. So
+\[ \abs{\ip{y_i,y_k}}\le\epsilon\gamma^2E^2+o(1)\quad(k\ne i),\qquad\abs{\ip{y_i,v_\infty-v_i}}\le\epsilon\gamma^2E^2+o(1) . \]
+Moreover $\ip{y_i,v_i}=\ip{\Lambda_iv_i,v_i}\ge\abs{y_i}^2$, as $t\ge t^2$ for the eigenvalues $t$ of $\Lambda_i$. Now we multiply out. The products $\ip{y_i,y_k}$ come $n^2-n$ times and the $\ip{y_i,v_\infty-v_i}$ come $2n$ times, together at most $2n^2$ times:
+\[ 0\le\Big|v_\infty-\sum_iy_i\Big|^2\le\abs{v_\infty}^2-\sum_i\abs{y_i}^2+2n^2\epsilon\gamma^2E^2+o(1) . \]
+Choose $\epsilon=1/(2n^2\gamma^2)$, and then $q$. We get $\sum_i\abs{y_i}^2\le(\ell^2+1)E^2+o(1)$. Adding this up over the eight $s\in S$ proves the lemma, with $K=8(\ell^2+1)$.
+\end{proof}
+
+\hd{The numbers.} We fix them now, for the rest of the proof. Let $n\ge10^9$ and $n\ge10^4K$, and take the maps $\Lambda_1,\dots,\Lambda_n$ of the lemma. Choose $C$ such that, up to $o(1)$ on bounded lists, each $\Lambda_i$ and each of the four checks $z_{n+1},\dots,z_{n+4}$ is an average of products of at most $C$ elements of $S$. Let $\lambda=(10^5C)^{-2}$. If $X$ is bounded and $E(X)^2\le\lambda$, then each $s\in S$ moves $X$ by at most $\sqrt\lambda$, and so
+\[
+\text{each $\Lambda_i$ and each of the four checks moves $X$ by at most }10^{-5}+o(1) .
+\]
+
+\section{An unbeaten list}
+\hd{Labels.} At a given term of the model, that is, for a given size $d$, let $L$ be a number with $2^L\ge1000\,d^2$. We give every member $u$ of a list a \emph{label} $j(u)$, an integer from $-7$ to $L$. The labels are \emph{honest} if
+\[ \sum_{u}2^{j(u)}\abs{\ip{u,r}}^2\le\abs r^2\qquad\text{for all matrices }r . \]
+So a high label promises a finely cut list: not much of it lies in any one direction $r$. A list of $2^j$ perpendicular matrices, each of length $2^{-j/2}$, may carry the label $j$ everywhere. The matrix $1$ alone may carry the label $0$.
+
+Moves, mixtures and averages of lists with the same labels keep the labels, and they stay honest. For averages this is the triangle inequality for the numbers $2^{j(u)/2}\ip{u,r}$.
+
+A list is \emph{symmetric} if it contains with $u$ also $u^*$, equally often and with the same label. A list is \emph{quiet} if it is full, symmetric and honest, and $E(Z)^2\le\lambda$. The matrix $1$ alone is a quiet list, as no move changes it.
+
+\hd{The game.} Two players hold quiet lists $X$ and $Z$. A pair $v\in X$, $u\in Z$ is drawn with probability $\abs{(\sigma u)\,v}^2$; as the lists are full, these numbers add up to $1$. The higher label wins. So $Z$ gains on average
+\[ \Phi(X,Z)=\sum_{v\in X}\ \sum_{u\in Z}\ \sgn\big(j(u)-j(v)\big)\,\abs{(\sigma u)\,v}^2 . \]
+
+\begin{lemma}[An unbeaten list]
+There is a quiet list $X$ with $\Phi(X,Z)\le0$ for all quiet lists $Z$.
+\end{lemma}
+\begin{proof}
+\emph{The game is fair:} $\Phi(Z,X)=-\Phi(X,Z)$. For $\hat\sigma^2=1$, so $\abs{(\sigma v)u}=\abs{v\,(\sigma u)}=\abs{(\sigma u^*)\,v^*}$, and with $u,v$ also $u^*,v^*$ run through the two lists, with the same labels.
+
+\emph{The quiet lists form a compact convex set.} For a list $X$ and a label $j$ let $Q_j(r)=\sum\abs{\ip{u,r}}^2$, where $u$ runs through the members with label $j$. These are $L+8$ nonnegative quadratic forms on the $d^2$-dimensional space of matrices. Take an expression that is linear in $u$ and in $u^*$, such as $uu^*$, $\abs{su-u}^2$ or $\abs{(\sigma u)\,v}^2$. Its sum over the members with label $j$ is a linear function of $Q_j$. So $\Phi$ is linear in the forms of $X$ and in those of $Z$, and the conditions for ``full'', ``honest'' and $E(X)^2\le\lambda$ are linear, too. ``Symmetric'' becomes $Q_j(r^*)=Q_j(r)$. Conversely, let nonnegative forms satisfy these conditions. They are the forms of some list (diagonalize them), and also of the mixture of this list with the list of all $u^*$, which is symmetric. So the forms of quiet lists make up a set that is given by linear conditions in a space of finite dimension. It is bounded since $\abs X=1$.
+
+\emph{A fair game has an unbeaten strategy.} By von Neumann's minimax theorem \cite{Sion}
+\[ \min_X\max_Z\Phi(X,Z)=\max_Z\min_X\Phi(X,Z)=-\min_Z\max_X\Phi(Z,X) . \]
+So this number is its own negative. It is $0$, and an $X$ for which the minimum on the left is reached is as claimed.
+\end{proof}
+
+\section{Hidden switches win}
+We hide switches in the four rooms $n+1,\dots,n+4$. For $I\subset\{1,2,3,4\}$ let $x_I$ be the product of the $x_{n+\alpha}$ with $\alpha\in I$. As $x_I^2=1$, $\hat x_I=\hat x_I^*$. There are $16$ such \emph{patterns}. For a list $Y$ with labels let $H(Y)$ be the mixture of the $16$ lists $YYY\,\hat x_I\,YYY$. Its members are
+\[ u=\tfrac14\,v_1v_2v_3\,\hat x_I\,v_4v_5v_6\quad(v_1,\dots,v_6\in Y),\qquad\text{with the label }\ j(u)=\min\big(L,\,1+\max_aj(v_a)\big) . \]
+\emph{So each label is one higher than the best of six labels of $Y$.} If $Y$ is full and symmetric, so is $H(Y)$.
+
+\begin{lemma}[One higher than the best of six wins]
+Let $Y$ be full, symmetric and honest, and $H=H(Y)$. Then
+\[ \sum_{v\in Y}\,\sum_{u\in H}\sgn\big(j(u)-j(v)\big)\abs{uv}^2\ \ge\ \tfrac14-\tfrac1{500} . \]
+\end{lemma}
+\begin{proof}
+As $Y$ is full and $\hat x_I$ unitary, the weights $\abs{uv}^2$ with the same $v_4,v_5,v_6,v$ add up to $\abs{v_4v_5v_6v}^2$. So we draw a row $a_1,a_2,a_3,a_4$ of members of $Y$ with probability $\abs{a_1a_2a_3a_4}^2$, and $v=a_4$. If one of $a_1,a_2,a_3$ has a label at least as high as $a_4$, then $j(u)>j(a_4)$, unless $j(a_4)=L$.
+
+\emph{The label $L$ is rare.} The labels of $Y$ are honest. We add up the inequality that says this over an orthonormal basis of matrices $r$, and get $2^L\sum\abs v^2\le d^2$, where $v$ runs through the members with label $L$. So $j(a_4)=L$ has probability at most $\frac1{1000}$.
+
+\emph{Bad rows.} Call a row bad if $a_4$ has a higher label than each of the other three, and let $\mu$ be the probability of this. We show $\mu\le\frac38$. Then $u$ wins with probability at least $\frac58-\frac1{1000}$, and the sum in the lemma is at least $2\big(\frac58-\frac1{1000}\big)-1=\frac14-\frac1{500}$.
+
+Read the row backwards: $a_4^*,a_3^*,a_2^*,a_1^*$ has the same probability. So with probability $\mu$ the first member $a_1$ has a higher label than each of the others. This excludes that the row is bad, and both exclude the event
+\[ F:\quad j(a_2)\ge j(a_1)\ \text{ and }\ j(a_3)\ge j(a_4) . \]
+So $2\mu$ and the probability of $F$ add up to at most $1$, and it remains to show that $F$ has probability at least $\frac14$. Let $R=\sum abb^*a^*$, where $a,b$ run through the pairs of members of $Y$ with $j(a)\ge j(b)$. Then $\tau(R)=\sum\abs{ab}^2$. All pairs have total weight $1$, the pairs $a,b$ and $b^*,a^*$ have the same weight, and at least one of them counts. So $\tau(R)\ge\frac12$. The probability of $F$ is
+\[ \sum_F\tau\big(a_2^*a_1^*a_1a_2\cdot a_3a_4a_4^*a_3^*\big)=\tau(R\cdot R)=\abs R^2\ge\ip{1,R}^2=\tau(R)^2\ge\tfrac14 . \]
+Here the first factor adds up to $R$, too: put $a=a_2^*$ and $b=a_1^*$, as $Y$ is symmetric.
+\end{proof}
+
+\section{The rooms beat every list}
+At every term of the model let $X$ be an unbeaten quiet list. We build a quiet list $V^+$ that beats it.
+
+\hd{What room $i$ sees.} The swap $p_j$ carries $X$ into room $j$. Let $Y$ be the mixture of $p_1X,\dots,p_nX$. For $i\le n$ let $Y_i$ be the mixture of the $n-1$ lists $p_j\Lambda_iX$ with $1\le j\le n$, $j\ne i$. In the place of $p_iX$ we put zeros, with the labels of $p_iX$. \emph{So $Y_i$ leaves out room $i$, and still its members correspond to those of $Y$ one by one, with the same labels.} The switches hang in the next four rooms:
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw (0,0) rectangle (2.6,1); \node at (1.3,1.25) {room $*$};
+\draw (3.4,0) rectangle (13.1,1);
+\foreach \x in {4.6,5.8,6.5,7.7,8.4,9.6,10.3,11,11.7,12.4} \draw (\x,0)--(\x,1);
+\foreach \x in {6.15,8.05,12.75} \node at (\x,.5) {$\cdots$};
+\foreach \x/\t in {4/1,5.2/2,7.1/i,9/n} \node at (\x,1.25) {$\t$};
+\draw[decorate,decoration={brace,amplitude=4pt}] (9.65,1.1)--(12.35,1.1); \node at (11,1.5) {four switches};
+\cat{4}{.48}{.75} \cat{5.2}{.48}{.75} \cat{9}{.48}{.75}
+\foreach \x in {9.95,10.65,11.35,12.05} \lamp{\x}{.5}
+\draw[line width=1.4pt] (6.5,0) rectangle (7.7,1); \node at (7.1,.5) {empty};
+\draw[->] (8.2,-.1) .. controls (7.6,-.75) and (2.2,-.75) .. node[below] {$\sigma p_i$ carries all this into room $*$} (1.3,-.1);
+\end{tikzpicture}
+\end{center}
+Room $i$ sees products of the copies and the switches, that is, the list $H(Y_i)$.
+
+\hd{The checks make the labels honest.} Let $w_\alpha=\hat z_{n+\alpha}$. For a pattern $I$ let $\theta_\alpha=-1$ if $\alpha\in I$, and $\theta_\alpha=1$ if not. As $z_kx_k=c\,x_kz_k$ and $\hat c=-1$,
+\[ w_\alpha\,\hat x_I\,w_\alpha=\theta_\alpha\,\hat x_I+o(1). \]
+So the four checks tell the $16$ patterns apart. In the picture $\alpha\in I$, and $v$ is a matrix that the check leaves alone:
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\cat{0}{0}{1} \cat[lamp]{2.4}{0}{1} \draw[->] (4,0) -- node[above] {the check $w_\alpha$} (6.4,0); \cat{8}{0}{1} \cat[down,lamp]{10.4}{0}{1}
+\node at (0,-.8) {$v$}; \node at (2.4,-.8) {$\hat x_Iv$}; \node at (8,-.8) {$v$}; \node at (10.4,-.8) {$-\hat x_Iv$};
+\end{tikzpicture}
+\end{center}
+For a matrix $m$ let $P_\alpha m=\frac12(m+\theta_\alpha\,w_\alpha mw_\alpha)$. This is the projection to the matrices that answer the check $w_\alpha$ as the pattern $I$ does. Let $H_i$ be the list of all
+\[ u=P_1P_2P_3P_4\big(\tfrac14\,v_1v_2v_3\,\hat x_I\,v_4v_5v_6\big)\quad(v_1,\dots,v_6\in Y_i),\qquad\text{with the labels of }H(Y_i) . \]
+This list is bounded, since $P_\alpha Z$ is the average of $Z$ and $\theta_\alpha w_\alpha Zw_\alpha$. It is symmetric, since $P_\alpha(m^*)=(P_\alpha m)^*$, and since $*$ only reverses the order of the seven factors.
+
+\emph{$H_i$ is honest.} Let $r$ be a matrix and $r_I=P_4P_3P_2P_1r$. Each check splits every matrix into two perpendicular parts, so $\sum_I\abs{r_I}^2=\abs r^2$. And $\ip{P_1P_2P_3P_4m,r}=\ip{m,r_I}$. Fix $I$ and one of the six places $a$. Then
+\[ \sum_{v_1,\dots,v_6}2^{j(v_a)}\abs{\ip{v_1v_2v_3\hat x_Iv_4v_5v_6,\,r_I}}^2\le\abs{r_I}^2 . \]
+For $a=5$ the inner product is $\ip{v_5,\,(v_1v_2v_3\hat x_Iv_4)^*\,r_I\,v_6^*}$; we add up over $v_5$ first, as $Y_i$ is honest, and then over the others, as $Y_i$ is bounded. The other places are the same. Now $2^{j(u)}\le2\sum_a2^{j(v_a)}$. So
+\[ \sum_{u\in H_i}2^{j(u)}\abs{\ip{u,r}}^2\le\tfrac1{16}\cdot2\cdot6\cdot\sum_I\abs{r_I}^2\le\abs r^2 . \]
+\emph{Six factors cost less than $16$ patterns bring.}
+
+\hd{$H_i$ is close to $H=H(Y)$.} We go from $H$ to $H(Y_i)$, and from there to $H_i$, and compare corresponding members.
+\begin{itemize}
+\item Leaving $p_iX$ out of the mixture $Y$ changes it by at most $\sqrt{2/n}\le5\cdot10^{-5}$, and replacing $X$ by $\Lambda_iX$ by at most $10^{-5}+o(1)$. So $\abs{Y_i-Y}\le10^{-4}$ at late terms. There are six factors, so $\abs{H(Y_i)-H}\le10^{-3}$.
+\item The check $z_{n+\alpha}$ moves $X$ by at most $10^{-5}+o(1)$, hence $\Lambda_iX$ by at most $3\cdot10^{-5}+o(1)$, and $Y_i$ too, since $z_{n+\alpha}$ commutes with $p_j$ for $j\le n$. So the seven factors of $Y_iY_iY_i\,\hat x_I\,Y_iY_iY_i$ answer $w_\alpha$ as they should, up to $10^{-3}$ in all. Hence each of the four projections changes this list by at most $10^{-3}$, and projections make nothing longer.
+\end{itemize}
+Together, $\abs{H_i-H}\le\frac1{100}$ at late terms.
+
+\hd{The average view is quiet.} We carry $H_i$ into room $*$, first by $p_i$ and then by $\sigma$, each through its own matrix, and take the average over the rooms: let $V$ be the mixture of $\sigma p_1H_1,\dots,\sigma p_nH_n$. It is bounded, symmetric and honest.
+
+Let $s\in S$. As $s_i=p_i\,\sigma s\sigma\,p_i$, we have $s\,\sigma p_i=\sigma p_i\,s_i$. So $s$ moves $\sigma p_iH_i$ as much as $s_i$ moves $H_i$, up to $o(1)$. Now $s_i$ works in room $i$. So it commutes with the four checks, with the switches, and with $p_j$ for $j\ne i$. Only the six factors $\Lambda_iX$ feel it:
+\[ \abs{s_iH_i-H_i}\le6\,\abs{s_i\Lambda_iX-\Lambda_iX}+o(1) . \]
+We square, add up over $s$ and take the average over $i$. As copies are free,
+\[ E(V)^2\le\frac{36}n\sum_{i=1}^nE_i(\Lambda_iX)^2+o(1)\le\frac{36K}n\lambda+o(1)\le\frac\lambda{250}\quad\text{at late terms.} \]
+
+\hd{Filling up.} One more matrix makes $V$ full. Let $D=\sum uu^*$, where $u$ runs through $V$; as $V$ is symmetric, this is also $\sum u^*u$. Let $\eta=2^{-7}$, and let $V^+$ consist of $\sqrt{1-\eta}\,V$ and the matrix
+\[ y=\sqrt{1-(1-\eta)D}\qquad\text{with the label }{-7}. \]
+Then $V^+$ is full and symmetric. It is honest, since $(1-\eta)\abs r^2+\eta\abs{\ip{y,r}}^2\le\abs r^2$.
+
+It is also quiet. For let a unitary matrix $w$ move $V$ by $\nu$, let $u'=wuw^*$, and let $D'$, $y'$ belong to $wVw^*$. For every matrix $r$, by Cauchy--Schwarz and as $V$ is bounded,
+\[ \abs{\ip{r,D'-D}}=\Big|\sum_u\ip{r,\,u'(u'-u)^*+(u'-u)u^*}\Big|\le2\nu\abs r . \]
+So $\abs{D'-D}\le2\nu$. The eigenvalues of $D$ lie in $[0,1]$, as $V$ is bounded. On $[\eta,1]$ the square root changes at most $\frac1{2\sqrt\eta}$ times as much as its argument, and this passes to $\abs{y'-y}$ (write both matrices in their eigenbases). So $w$ moves $y$ by at most $\nu/\sqrt\eta$. Hence $E(V^+)^2\le(1+2^7)E(V)^2\le\lambda$.
+
+\hd{$V^+$ beats $X$.} As $\hat\sigma^2=1$, $\sigma$ carries $\sigma p_iH_i$ back to $p_iH_i$. And $\abs{(p_iu)\,v}=\abs{u\,(p_iv)}$, as $\hat p_i^2=1$. So
+\begin{align*}
+\Phi(X,V)&=\frac1n\sum_{i=1}^n\ \sum_{v\in p_iX}\ \sum_{u\in H_i}\sgn\big(j(u)-j(v)\big)\abs{uv}^2\\
+&\ge\sum_{v\in Y}\ \sum_{u\in H}\sgn\big(j(u)-j(v)\big)\abs{uv}^2-\tfrac2{100}\ \ge\ \tfrac14-\tfrac1{500}-\tfrac1{50}\ >\ \tfrac15 .
+\end{align*}
+In the second line we first replaced $H_i$ by $H$. The labels are the same, and each sum over $u$ and $v$ changes by at most $\abs{H_i-H}\,(\abs{H_i}+\abs H)\le\frac2{100}$, by Cauchy--Schwarz and as $p_iX$ is full. Then we used that $Y$ is the mixture of the $p_iX$, and that one higher than the best of six wins.
+
+From $V$ to $V^+$, the factor $1-\eta$ and the matrix $y$ together cost at most $\eta+\abs y^2<\frac1{25}$, since $\abs y^2=1-(1-\eta)\abs V^2$ and $\abs V\ge1-\frac1{100}$. Hence $\Phi(X,V^+)>\frac15-\frac1{25}>0$. But no quiet list beats $X$. This contradiction proves the theorem.\qed
+
+\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{ALT} V. Alekseev, J. Liu and A. Thom, \emph{Spectral gap, internality of relative commutants, and non-hyperlinear groups}, arXiv:2609.37761.
+\bibitem{CDE} J. R. Carri\'on, M. Dadarlat and C. Eckhardt, \emph{On groups with quasidiagonal $C^*$-algebras}, J. Funct. Anal. \textbf{265} (2013), 135--152.
+\bibitem{Eckhardt} C. Eckhardt, \emph{Non-MF groups and non-finite full group $C^*$-algebras}, arXiv:2608.28772.
+\bibitem{Liu} J. Liu, \emph{Nonhyperlinear groups exist}, manuscript, 2026, \url{https://jihaoliu.org/ai-results/nonhyperlinear-groups-exist-2026-09-20.pdf}.
+\bibitem{OpenAI} OpenAI, \emph{Nonsofic groups exist}, Chapter 3 of \emph{Ten Advances in Mathematics and Theoretical Computer Science}, 2026, \url{https://cdn.openai.com/pdf/ten-proofs-oai.pdf}.
+\bibitem{Pestov} V. G. Pestov, \emph{Hyperlinear and sofic groups: a brief guide}, Bull. Symbolic Logic \textbf{14} (2008), 449--480.
+\bibitem{Sauers} Sauers, \emph{Non-MF groups}, manuscript, 2026. Lean proof in the Palomar registry, PALOMAR-2026-08-24-000006.
+\bibitem{Sion} M. Sion, \emph{On general minimax theorems}, Pacific J. Math. \textbf{8} (1958), 171--176.
+\end{thebibliography}
+\end{document}
