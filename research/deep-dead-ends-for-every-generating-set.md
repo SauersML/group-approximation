@@ -61,7 +61,7 @@ Then almost every group in the closure of the class has the property for all its
 
 ## What it is not
 
-The groups `Γ` of item 2 are not finitely presented. Otherwise the direct limit would stop, and `Γ` would be one of the hyperbolic groups on the way, in which the depth of dead ends is bounded. For finitely presented groups the question is open, even for a single generating set as far as we know. (Brieussel and Gournay knew no example in 2016.)
+The groups `Γ` of item 2 are not finitely presented. Otherwise the direct limit would stop, and `Γ` would be one of the hyperbolic groups on the way, in which the depth of dead ends is bounded. For finitely presented groups the question is open. For a *single* generating set there are finitely presented examples: [Diestel–Leader groups](finitely-presented-with-unbounded-retreat-depth.md). (Brieussel and Gournay knew none in 2016.)
 
 ## Attempts
 
@@ -72,5 +72,5 @@ The groups `Γ` of item 2 are not finitely presented. Otherwise the direct limit
 ## Open problems
 
 1. Is there one group that never has connected spheres and never has bounded retreat depth?
-2. Is there a finitely presented group with unbounded retreat depth, for one or for all generating sets?
+2. Is there a finitely presented group with unbounded retreat depth for all finite generating sets? For one generating set the answer is yes: [Diestel–Leader groups](finitely-presented-with-unbounded-retreat-depth.md).
 3. Which other properties of Cayley graphs, known to depend on the generators, hold for all generating sets of almost every limit of hyperbolic groups?

@@ -45,7 +45,7 @@ tidy-walks-through-one-ended-groups-proof
 
 ## Open problems
 
-1. Is there a finitely presented group with one end, and a generating set, for which no spiral exists? This is the question whether its retreat depth can be unbounded.
+1. *(Answered.)* Is there a finitely presented group with one end, and a generating set, for which no spiral exists? This is the question whether its retreat depth can be unbounded. Yes: [Diestel–Leader groups](finitely-presented-with-unbounded-retreat-depth.md). Open: the same for every finite generating set of one group.
 2. Is the factor 2 needed? The product of two lamplighter groups is a first test, since item 1 applies to it. Brieussel and Gournay ask whether the ratio of retreat depth and length can come close to `1/2`.
 3. Can steps at most 2 give the same tidiness?
 4. The same questions for two-way walks.
