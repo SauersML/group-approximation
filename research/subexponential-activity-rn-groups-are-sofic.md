@@ -51,7 +51,8 @@ enough, then with positive probability the truncated `k` still changes infinitel
 from `k` lies on two different cycles, so `{w : k|_w != 1}` contains a subdivided binary tree, which survives rare marks. The proof
 needs rare marks, so it does not apply. Soficity of `V_d(G)` is then not decided here in general, though it can
 hold for other reasons. For `Z^r` with an expanding integer matrix, which has exponential activity already for `r = 2` and the
-matrix `2I`, it is proved by a different model in `expanding-matrix-rn-groups-are-sofic`. As a simpler example let `d = 2` and let `k` flip every letter, so `theta_k(m) = 2^m`. The
+matrix `2I`, it is proved by a different model in `expanding-matrix-rn-groups-are-sofic`, and for every countable amenable `G`
+in `amenable-self-similar-rn-groups-are-sofic`. As a simpler example let `d = 2` and let `k` flip every letter, so `theta_k(m) = 2^m`. The
 homeomorphism `y_1 = x_1`, `y_(i+1) = x_i + x_(i+1)` mod 2 turns `k` into the flip of the first letter and turns
 prefix replacements followed by powers of `k` into prefix replacements one letter deeper, so `V_2(<k>)` embeds in
 `V_2` and is sofic. (Bleak, Donoven and Jonusas, arXiv:1410.8726, show that such letterwise groups `V_n(G)`,

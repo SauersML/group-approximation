@@ -32,6 +32,8 @@ represent `Z^2/2^m Z^2`, so they meet at least `2^m` horizontal lines, and the s
 For `X = {0,1}^2` the number is exactly `2^m`. So subexponential activity is not the boundary of soficity
 for these groups.
 
+**More general.** `amenable-self-similar-rn-groups-are-sofic` proves this for every countable amenable self-similar group. The proof here is separate and simpler.
+
 **What is new in the proof.** The random pointer model of Chaudkhari, Juschenko and Muliarchyk (arXiv:2610.25415) moves
 whole cells. Here each cell is a finite torus `L/A^M L` of frames. When a group element cuts a cell into pieces, whatever
 is attached to that cell is moved frame by frame, by the honest action of the group on pairs (point, scale). Dividing a
