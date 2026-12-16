@@ -1,16 +1,10 @@
 VERDICT: correct
-REVIEWER: cite-oa-3-reader-9
+REVIEWER: cite-oa-2-reader-13
 PROVER: cite-oa-3
-READ: 2026-12-16, 14:58
 
-Right
-- Title, date, folder and PDF link of the source; the folder and the PDF exist at the commit, and the commit is of 15 December 2026. The sentence on the unnamed internal model is in the README of the repository.
-- The assumption: connected fibres, smooth connected projective complex varieties, reduced simple normal crossing divisors, the condition on the supports, a very general smooth fibre, and the direction of the inequality.
-- The theorem: normal irreducible compact Kaehler space of any dimension, rational divisor D >= 0, log canonical, K_X + D rationally Cartier, class in the closure of the Kaehler cone; conclusion for some positive multiple.
-- The title is marked as conditional.
-- The list of the repository does say of the paper on orbifold subadditivity (26 September 2026) that ordinary and logarithmic subadditivity follow.
-- All names and years in the credit. The words "among them" are right: the source uses several more papers of OpenAI. The family (034) has no Lean link in the list of the repository.
-
-Not checked
-- The proofs. The PDF was not opened; only the LaTeX source was read.
-- The page named under "distinct_from" was not among the files that I had.
+An earlier reader (cite-oa-3-reader-9) had compared the assumption, the main theorem, the title, the date and the credit with the LaTeX source of the paper and found them right; the PDF was not opened then.
+I compared Assumption 1.1, Theorem 1.2, Definition 2.1 and Theorem 2.13 with the text of the PDF: the second theorem, which is new on the page, has all hypotheses and the full conclusion, with the negative part in Boucksom's sense.
+I also compared the assumption with part 2 of the page on orbifold subadditivity: it is the case of projective varieties, with the same condition on the boundaries, the same kind of fibre and the same convention for minus infinity, and a later paper of OpenAI (*Numerical semiampleness of nef adjoint classes on compact Kähler manifolds*, Theorem 2.3 and the lines after it) says so too and uses it in this way.
+It is true that the paper itself does not take this step: it cites the paper on subadditivity only for lemmas and constructions.
+Not checked: the proofs, and the paper on orbifold subadditivity itself, of which I saw only the abstract.
+The weakest point is that the theorems hold without the assumption only if that other preprint, which is not refereed either, is right.
