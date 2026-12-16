@@ -1,0 +1,37 @@
+---
+rg: 2
+id: type-f-infinity-group-with-centre-z-one-over-p
+kind: claim
+title: "For every prime p there is a torsion-free group of type F_∞ whose centre is Z[1/p]; so a group of type FP_∞ need not have a finitely generated centre, which answers a question of Bieri (1980)"
+distinct_from:
+  centre-fg-if-one-even-betti-of-quotient-vanishes: that gives conditions under which the centre is finitely generated; here the centre is not finitely generated, for a group of infinite cohomological dimension
+---
+
+A group is of type `F_∞` if it has a classifying space with finitely many cells in every dimension. This implies type `FP_∞`.
+
+**Theorem.** Let `p` be a prime. There is a torsion-free group `𝒯_p` of type `F_∞` whose centre is isomorphic to `Z[1/p]`. The quotient of `𝒯_p` by the central subgroup `Z` of `Z[1/p]` is of type `F_∞` too, and its centre is the Prüfer group `Z[1/p]/Z`.
+
+Route: `type-f-infinity-group-with-centre-z-one-over-p-pf`.
+
+**The question.** R. Bieri, *A connection between the integral homology and the centre of a rational linear group*, Math. Z. 170 (1980), 263--266, proves that every `Q`-linear group of type `(FP)_∞` has a finitely generated centre, and writes on page 264:
+
+> It would be highly interesting to know whether in fact every group of type (FP)_∞ has finitely generated centre.
+
+The answer is no.
+
+**The group.** Let `G_n` be the group of upper triangular matrices over `Z[1/p]` with rows and columns `0, 1, ..., n+1`, whose diagonal entries are powers of `p`, the first and the last one being 1. This is, up to finite index, a group of H. Abels. Its centre `Z[1/p]` sits in the upper right corner. It is of type `F_n` but not `F_{n+1}`.
+S. Witzel and M. Zaremsky (*Thompson groups for systems of groups, and their finiteness properties*, Groups Geom. Dyn. 12 (2018), arXiv:1405.5491) glue such groups along the splittings of an interval into one group of Thompson type: an element is a triple `[T, A, U]` of two binary trees with `n` leaves and a matrix `A`, and splitting a leaf doubles the corresponding index of the matrix. They show that this can give a group of type `F_∞` although no single matrix group is.
+In their group for the Abels groups the first and the last index are split as well. Then the corner entry moves, and the centre is lost. The only new idea here is to let the two outer indices alone: the trees have one leaf for each of the *inner* indices `1, ..., n`. Then the corner entry never moves, and `Z[1/p]` stays central in the whole group.
+
+**Why this is possible although each piece fails.** `𝒯_p` contains all the groups `G_n`, with the same centre. It acts on a contractible complex with stabilizers `G_n`, and in Brown's criterion the stabilizers `G_n` for small `n` can be ignored.
+
+**What is not claimed.** `𝒯_p` contains Thompson's group `F`, so it has infinite cohomological dimension. The questions whether a group of type F, or the group of a closed aspherical manifold, can have a centre that is not finitely generated stay open (see `centre-fg-if-one-even-betti-of-quotient-vanishes`). By Theorem 1 there, all groups `H_{2k}(𝒯_p/Z[1/p]; Q)`, `k >= 1`, are non-zero.
+
+**Can it be put together from known results?** Mostly yes. The finiteness properties of the groups `G_n` are a theorem of Abels and Brown (1987). The group of Thompson type, the complex and the criterion are those of Witzel and Zaremsky. Our complexes are, up to the choice of the units, complexes that already occur in their Section 8, with all edges except the first and the last one, and the number we get is the one in their Proposition 8.3; we give a separate proof by linear algebra.
+That a central element which all splitting maps respect stays central in the whole group was used before: J. Bashwinger and M. Zaremsky, arXiv:2104.04826, Proposition 3.8 (direct powers of a group with a centre) and Section 4 (scalar matrices). There the centre of the result is the centre of the first group or the group of units, so this gives no answer to the question. New, as far as we know, are the choice of the inner indices for the Abels groups and the answer to the question.
+
+## Status
+
+The proof was written by an AI and read by one AI referee who did not write it; see `research-reviews/type-f-infinity-group-with-centre-z-one-over-p-pf.md`. The verdict was "correct after small repairs". The referee derived all lemmas again, tested the splitting maps and the complexes by small computer calculations, and found one wrong formula and one quoted lemma that is false as printed. Both are repaired in the text, in the way the referee proposed. The same referee then read the repaired text and found nothing more to change in the proof. No human expert has reviewed it, and it is not formalized. The finiteness properties of the Abels groups, Brown's criterion and the construction of the complex by Witzel and Zaremsky are quoted and were not proved again.
+
+**Searched** on 2026-12-16: this graph (titles and file names), and by web search: Bieri's question, groups of type `F_∞` or `FP_∞` with infinitely generated, divisible or quasi-cyclic centre, centres of Thompson groups from cloning systems, Zenodo and arXiv records on the subject. We found no earlier answer. We did not have a full list of the papers that cite Bieri's. For the group of Witzel and Zaremsky built from the Abels groups with all indices split, Proposition 4.6 of arXiv:2104.04826 says that all conjugacy classes except that of 1 are infinite, so its centre is trivial. Recent theorems embed all countable, or all recursively presented, groups into groups of type `FP_n`, `F_n` and `FP_∞` (L. Bartholdi and R. Mikhailov, arXiv:2609.37562, and work cited there). They do not speak about the centre of the large group.
