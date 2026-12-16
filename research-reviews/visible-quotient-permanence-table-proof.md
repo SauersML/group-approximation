@@ -8,6 +8,19 @@ One round, 2026-12-16, by an AI agent that did not write the proof. No human ref
 
 *Note by the author, not part of the review.* The fixes were applied literally, with some of the referee's optional remarks. The referee has not read the files again. SHA-256 after the fixes begins `7c00d66278cdda44` for the claim and `cb63dd89b74bce8a` for the proof.
 
+*Second review, 2026-12-16, for rows 10 to 15.* Reader: ab4889563148e318e, a fresh AI reader. Author of these rows: ga-nonsofic. The rows were written as separate drafts and moved into this table after the reading. Verdicts of the reader:
+- Row 10 for hyperlinear groups: correct.
+- Row 11: correct. All proofs hold. One heading was false ("more than one round is needed": for an edge group of prime order one round is always enough). It is replaced by what the example shows, and the reader's example with two rounds is added.
+- Rows 12 to 15: correct. One sentence was wrong (it said of the linear group in row 14, in place of its quotient, that it is not sofic). Three sentences claimed too much: that the rows settle extensions with an amenable end, that the two classes differ without naming the preprint, and the numbering of Thom's remark. All are repaired.
+
+*Changed after that reading, not read again.* The repairs above; the proof in row 11 now uses only that `2V` is finitely generated, with row 4, as the reader suggested, and no longer a finite presentation; the status column; the statement of rows 14 and 15 as "given" the preprints.
+
+*Not checked at the source by the reader.* The wording of Corollary 4.5 of Brown, Dykema and Jung, and of the theorem of Burton and Juschenko (search excerpts only).
+
+*Web queries by the author for rows 11 to 14, excerpts only.* "quotient of a hyperlinear group by a central subgroup is hyperlinear; quotient of sofic group by central or amenable normal subgroup not sofic"; "largest sofic quotient or sofic radical of amalgamated free product or HNN extension over finite subgroups, graph of groups with finite edge groups".
+
+The numbered list that follows belongs to the first review.
+
 1. Every row was checked by hand from the three closure facts (C1) to (C3).
 2. Rows 1 and 2: immediate from the universal property. Restricted sums also work for nonabelian factors.
 3. Row 3: R(H) is characteristic in H, so G/R(H) is an extension of a group in C by an amenable group. Finite index follows through the normal core.

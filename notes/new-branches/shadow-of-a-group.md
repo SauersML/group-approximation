@@ -52,6 +52,8 @@ The full table, by ga-reduced, is `visible-quotient-permanence-table`: products,
 
 - *Amenable quotients hide nothing.* If `N` is normal in `G` and `G/N` is amenable, then `G` and `N` have the same hidden part. (The hidden part `H` of `N` is normal in `G`, and `G/H` is sofic-by-amenable.)
 - *Products.* The shadow of `G x H` is the product of the shadows, and the shadow of `G * H` is their free product.
+- *Gluing along finite groups (row 11).* The shadow of an amalgam or an HNN extension over a finite group is again an amalgam or an HNN extension, of quotients of the pieces. If `F` meets neither hidden part, the shadow of `A *_F B` is the amalgam of the two shadows over `F`. In general the two sides first have to agree on what is left of `F`, and this can hide more than the two hidden parts.
+- *Dividing by small normal subgroups (rows 12 to 14).* Finite normal subgroups can be divided out without any other change of the hidden part. For central subgroups this is true for hyperlinear groups and, given the theorem of Burton and Juschenko, false for sofic groups.
 - *Safe subgroups.* If `N` is as in Theorem 1 and `G/N` is sofic, then `G` is sofic.
 - *Hidden stays hidden nearby.* If `w` is hidden in a finitely generated group `G`, then finitely many relations of `G` already hide it. So `w` is hidden or trivial in every group with the same generators in which these relations hold, in particular in all groups near `G` in the space of marked groups. (This is the compactness argument behind `sofic-radical-linear-action-criterion`.)
 - *No algorithm.* No algorithm decides from a finite presentation whether something is hidden: "sofic" passes to subgroups and fails for some finitely presented group, so the Adian--Rabin theorem applies.
