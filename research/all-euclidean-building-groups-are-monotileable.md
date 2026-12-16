@@ -1,0 +1,15 @@
+---
+rg: 2
+id: all-euclidean-building-groups-are-monotileable
+kind: claim
+title: Every group acting properly and cocompactly by isometries on a Euclidean building is monotileable
+---
+**Definitions.** A group G is *monotileable* if every finite subset lies in a finite set T such that G is a disjoint union of left translates cT. A *Euclidean building* is here a building whose apartments are Euclidean spaces tiled by the chambers of a discrete affine Weyl group, with its CAT(0) metric and its complete system of apartments. It may be reducible, and it need not be thick; thin buildings (Euclidean spaces) and products with flat factors are allowed.
+
+**Statement.** Let X be a Euclidean building and let G act on X by isometries, properly and cocompactly. Then G is monotileable. (Such an action exists only if X is locally finite. The isometries need not preserve the cells.)
+
+**A printed question.** MacManus and Mineh ([arXiv 2401.09545](https://arxiv.org/abs/2401.09545), Question 6.2) ask: "If G is a group acting geometrically on a (higher rank) symmetric space or (Euclidean) building, is G monotileable?" The theorem answers this with yes for Euclidean buildings. For symmetric spaces of nonpositive curvature the answer is yes for a known reason: modulo a finite kernel such a group is finitely generated and linear, hence residually finite (Malcev), hence monotileable, and finite kernels do no harm. So Question 6.2 is answered for symmetric spaces and Euclidean buildings, which is what the sentence before it in the paper speaks of. Buildings of other types are not treated here. Question 6.1, on all CAT(0) groups, stays open.
+
+**Relation to other pages.** `euclidean-building-lattices-are-monotileable` is the case of thick buildings, `groups-on-products-of-trees-are-monotileable` contains the case in which X is a product of trees. What this page adds is small and serves completeness. Write X as a product of a flat and a thick building Y. If the image of G in Aut(Y) acts properly on Y, the theorem follows from the thick case by an extension. If Y is a product of trees, it follows from the page on trees; this includes the groups of Leary and Minasyan ([arXiv 1907.03515](https://arxiv.org/abs/1907.03515)) on the product of a tree and a plane, where one element rotates the plane by an angle of infinite order. New is only the case in which the image has infinite stabilizers and Y has a factor that is not a tree. We know no example that does not come from the known cases by products, and did not search for one.
+
+**Idea.** By Kleiner and Leeb X is a product of a flat ℝᵏ and a thick building Y. The group acts on Y, but with infinite stabilizers: each of them is a crystallographic group of ℝᵏ, up to a finite kernel. Two places in the proof for thick buildings used finite stabilizers. In the first, on recurrence, the number 1/|stabilizer| is replaced by the volume of ℝᵏ modulo the stabilizer. In the second, on generic chambers, the translation length on ℝᵏ takes over: it does not change under conjugation, and a crystallographic group has only finitely many conjugacy classes with a given translation length.
