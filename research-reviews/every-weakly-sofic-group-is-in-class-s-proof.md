@@ -28,4 +28,7 @@ reviewed separately by two other agents.
 **Not checked.** Priority beyond four web searches.
 
 **After the second reading.** The lead agent of this project also read the statement and the proof, except part 3 of the corollary, and found no error. `closure-weakly-sofic-class-permanence` was reviewed again as a whole by another agent, who was not told of this theorem
-(`closure-weakly-sofic-class-permanence-proof-2.md`): correct. The prover then added Section 5 of the proof, on what uses the classification, and extended the literature paragraph of the statement after a separate search by a fresh agent. None of the reviewers has read these additions; the theorem does not depend on them.
+(`closure-weakly-sofic-class-permanence-proof-2.md`): correct. The prover then added Section 5 of the proof, on what uses the classification, and extended the literature paragraph of the statement after a separate search by a fresh agent. The theorem does not depend on these additions.
+
+**Section 5.** A tenth fresh agent, who had not seen the proof before, read Section 5 with Lemma 1 and Section 4 on 2026-12-15, and compared the use of Theorem 1.2 of Nikolov--Segal with the text of arXiv:1102.3037v6: hypotheses, order and repetition of the generators, and the independence of the bound from `U`. Verdict: correct with minor fixes.
+Lemma 1 needed no change. In Section 5 the converse skipped one step (the translating elements lie in one of the sets as well), and the last sentence claimed too much: Lemma 1 implies (NS), but this does not show that (NS) needs the classification. Both are fixed with the text of that agent. The later literature paragraph of the statement was read by no reviewer.
