@@ -102,3 +102,6 @@ and the search bound are in
   a new deterministic mechanism.
 * **Approximate operator-norm models.**  No construction and no obstruction
   recorded.
+* **Permanence results, exact form (ga-reduced, 2026-12-15).** `mf-permanence-never-creates-kazhdan-subgroups` proves the remark above for extensions, graphs of groups and graph products, and also for strongly convergent marked limits.
+* **A further family of candidates (ga-reduced, 2026-12-15).** Not attempted. The free factors `H` in `sandhu-thom-groups-contain-kazhdan-free-factors` are torsion-free hyperbolic Kazhdan groups for almost every choice of the bijections. They are not sofic, so not residually finite, and no
+  approximation by matrices is known for them.
