@@ -15,7 +15,7 @@ A group is *Hopfian* if each of its surjective endomorphisms is injective. `Δ �
 `i = 1, ..., c`, then `Δ ≀ Γ` is Hopfian.
 
 **The question it answers.** H. Bradford and F. Fournier-Facio, *Hopfian wreath products and the stable finiteness conjecture*, arXiv:2211.01510v2, p. 5, Question 1.15: "Let F be a non-abelian free group of finite rank, and let Γ be a finitely generated Hopfian group. Is F ≀ Γ Hopfian?"
-Yes, by Theorem 1.
+Yes, by Theorem 1. For a free base the answer also follows in a few lines from two statements in the same paper and the Remak-Kurosh theorem on direct decompositions; see the last section.
 
 **What it says about the wider question.** Question 1.14 of the same paper and Problem 21.22 of the *Kourovka Notebook* ask whether wreath products of finitely generated Hopfian groups are Hopfian. The answer is no with base `Z/p`, if the cited preprints on direct finiteness are right (`wreath-of-hopfian-groups-can-be-non-hopfian`). By Theorem 1 every
 counterexample has a base with nontrivial centre. Theorem 2 with their Corollary 1.6(2) for the abelian layers gives: if `Γ` is Hopfian, finitely generated and sofic, has more than two elements, all `Z_i/Z_{i-1}` are finitely generated, and `Δ/Z_c` is Hopfian and nontrivial, then `Δ ≀ Γ` is Hopfian.

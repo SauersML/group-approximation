@@ -17,6 +17,9 @@ which include the planted positive arXiv:2405.18354, plus arXiv metadata and web
 Definition 3.17, that the germ shifting map is always injective, and: "We see no reason why it should always be the
 case, but we do not know of an example where it is not."
 
+**How hard it is.** The answer is an exercise once the question is read in the right way: away from a finite set, "deleting an arrow" is conjugation by the shift (step 1 below). So the question asks for a group of germs that the shift conjugates into a
+proper subgroup of itself, and sparse transpositions give one. The version for finitely generated groups, which is what the source needs, is open: `fg-infinite-shift-similar-groups-are-strongly-shift-similar`.
+
 **Setting (the source's conventions).** `N = {1, 2, ...}`.
 - `psi_j(g) = s_(g(j))^-1 ∘ g|_(N\{j}) ∘ s_j` (Definition 3.1).
 - `G` is shift-similar if `psi_j(G) ⊆ G` for all `j`.
