@@ -86,6 +86,21 @@ contains a free subsemigroup on two generators or is virtually nilpotent."
      that are rigid in the sense of `crossing-wire-fixed-point-tile-sets-are-quantum-rigid`, with
      cell count `D_n^{1+δ}` for small `δ`, together with a contraction estimate at the mirrors.
 
+6. **Contracting groups and the dimension of the limit space** (2026-12-16).
+   - `contracting-branch-groups-not-fp-above-limit-dim`: a contracting weakly regular branch
+     group with limit space of dimension `m` is not of type `FP_(m+1)` over `Q`. The classical examples have `m = 1`.
+   - *Where it stops.* For `m >= 2` this says nothing about finite presentation. Whether a finitely presented, faithful,
+     contracting group must be virtually nilpotent is open. Nekrashevych conjectures it (slides, Durham, 19 August 2013,
+     p. 22) and proves it for `m = 1` (arXiv:2304.11232).
+   - *A reduction, by ga-boone-higman, not reviewed.* Let `G` be faithful, contracting and self-replicating, and `G_0` its
+     standard contracting cover (Benli, Grigorchuk, de la Harpe, arXiv:1206.2072, Definition 2.8). Then `G` has a finitely
+     presented cover of subexponential growth if and only if `G_0` has subexponential growth.
+7. **A machine inside the group** (2026-12-16). Embeddings in the style of Novikov, Boone and Higman use stable letters
+   with proper associated subgroups. By `non-automorphic-hnn-extensions-contain-free-subsemigroups` each of them gives a
+   free subsemigroup, so exponential growth. Only extensions by automorphisms are left.
+8. **Two directions left open** (2026-12-16, not worked out and not continued): self-similar groups with a
+   two-dimensional limit space made from triangle reflections, and `H x| Z` with `H` of intermediate growth.
+
 ## Exact gap
 
 Exhibit a finitely generated group `Q` of intermediate growth and `n` such that the finitely
