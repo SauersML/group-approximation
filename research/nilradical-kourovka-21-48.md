@@ -33,5 +33,5 @@ Start with `F_2 × ⟨z⟩` and a counting function, extended so that `z` has va
 ## What it means for us
 
 - **More than asked.** The quasimorphism does not even vanish on the centre, in the written argument.
-- **Our pages.** No page of ours treats this question. `one-automorphism-flips-infinitely-many-quasimorphisms` answers another question of Fournier-Facio, with Wade, about quasimorphisms.
+- **Our pages.** `torsion-free-tarski-monsters-with-many-quasimorphisms` (16 December 2026, later and with another proof) gives a simple group with cyclic proper subgroups in which quasimorphisms see every nontrivial element. `torsion-groups-need-not-be-ulam-stable` treats the question on Ulam stability of torsion groups from the same paper of Fournier-Facio and Rangarajan. `one-automorphism-flips-infinitely-many-quasimorphisms` answers another question of Fournier-Facio, with Wade, about quasimorphisms.
 - **Next question.** Can such a group be finitely presented? The group here is a limit of infinitely many steps.
