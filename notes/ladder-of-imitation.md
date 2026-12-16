@@ -2,7 +2,7 @@
 
 *State of 16 December 2026. One table, one drawing, three open steps.*
 
-An infinite group can be imitated by finite objects in many ways. Each way gives a class of groups. This page puts the classes in order and asks at every step: is it a real step? If yes, one group shows it. What the words mean is in [chapter 1 of the book](book/01-what-imitation-means.md). Which operations and which kinds of groups are safe is another question, and not treated here.
+An infinite group can be imitated by finite objects in many ways. Each way gives a class of groups. This page puts the classes in order and asks at every step: is it a real step? If yes, one group shows it. What the words mean is in [chapter 1 of the book](book/01-what-imitation-means.md). Which kinds of groups are safe is another question; there is a [table](which-classes-are-safe.md) for it.
 
 ![The kinds of imitation](ladder-of-imitation.svg)
 
@@ -48,6 +48,8 @@ Is this always so? Can every imitation over fields of growing characteristic be 
 Is every hyperlinear group weakly sofic? Is every MF group? These are the two dotted lines. Unitary matrices know what a small angle is. A large finite simple group does not. What is small there is a share: a small rank, or a small number of points that move. So the question is whether small angles can always be turned into small shares.
 
 ## A first idea for the third step
+
+*Status: written on 16 December 2026 and left as it stands; not continued. The lemma and the conclusion about Σ were read by one AI reader, the last two questions were not.*
 
 **One group may decide it.** K is made of the 8 × 8 matrices over Z[1/2] that are block triangular with blocks of size 1, 3, 3, 1 and determinant 1 in each block. Then the corner entry is read modulo 1. The element j with 1/2 in the corner is not 1, but j² = 1.
 
