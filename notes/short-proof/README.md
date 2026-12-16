@@ -10,6 +10,7 @@ A proposed proof that an explicit finitely generated group of "signed lamps" is 
 | [lamps.pdf](lamps.pdf), [lamps.tex](lamps.tex) | The paper: a little under nine pages of main text with three figures, then remarks, details with every remaining step, sources. 14 pages in all |
 | [referee-report.md](referee-report.md) | Excerpts of the three agents' reports, word for word: the verdicts, what they derived again, and what was **not** checked |
 | [check.py](check.py) | A small test by the author agent: the moves of the rooms on random positions, and the inequality of Section 4 on lists of Pauli matrices |
+| [shuffles-only.md](shuffles-only.md) | A variant of the **earlier, shorter version** (commit `c32d05113b`), not of the paper above: the same proof with shuffles only, without lamps and without a sign. It has its own status line. Its names and step numbers are those of that commit |
 
 **What nobody has checked:** Lemmas 5, 6 and 7 by machine, and the journal versions of three cited papers (their arXiv versions or publisher records were checked). The search for earlier work covers arXiv and the open web up to 15 December 2026; something may be missing.
 

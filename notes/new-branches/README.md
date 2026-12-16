@@ -4,13 +4,17 @@ Short invitations to new questions that came out of this project.
 
 | File | What it is |
 |---|---|
+| [small-quantum-games.md](small-quantum-games.md) | How many yes/no questions does infinity need? The smallest game in which infinitely much entanglement beats every finite amount has between 4 and 214 questions (the upper bound uses a preprint) |
 | [price.pdf](price.pdf), [price.tex](price.tex), [corners.tex](corners.tex) | **The price of copying.** How many letters does a group need to do the same thing in N places at once? Two pages with pictures: the question, why some spaces force a price, why cheap copies matter for imitation by matrices, and five open questions |
+| [degrees-of-approximability.md](degrees-of-approximability.md) | If finite things cannot imitate a group, what else is needed? |
+| [the-wall-at-exponent-two.md](the-wall-at-exponent-two.md) | When can one program solve the word problem for all groups of a kind? |
+| [one-group-for-a-whole-class.md](one-group-for-a-whole-class.md) | Which classes of groups fit into one finitely presented simple group? |
+| [typical-groups.md](typical-groups.md) | What does the typical group do? |
+| [only-two-reasons.md](only-two-reasons.md) | Why can a group not be imitated by finite things? One number, the forcing constant, and three known reasons |
+| [twisted-laplacians.md](twisted-laplacians.md) | How much energy does a mistake cost? Matrices that almost obey the laws of a group act on it like a magnetic field, and the lowest energies tell whether they can be repaired |
+| [laws-of-finiteness.md](laws-of-finiteness.md) | Which laws do finite systems obey that some infinite groups break, and can they be listed? |
 | [life-after-sofic.md](life-after-sofic.md) | How do we study infinite groups that cannot be approximated? |
 | [what-finite-models-were-for.md](what-finite-models-were-for.md) | What were finite models needed for? One table: true for every group, false in general, still open |
-| [typical-groups.md](typical-groups.md) | What does the typical group do? |
-| [twisted-laplacians.md](twisted-laplacians.md) | How much energy does a mistake cost? Matrices that almost obey the laws of a group act on it like a magnetic field, and the lowest energies tell whether they can be repaired |
-| [degrees-of-approximability.md](degrees-of-approximability.md) | If finite things cannot imitate a group, what else is needed? |
-| [laws-of-finiteness.md](laws-of-finiteness.md) | Which laws do finite systems obey that some infinite groups break, and can they be listed? |
 
 ## The price of copying
 
@@ -36,7 +40,7 @@ Short invitations to new questions that came out of this project.
 | For question 4: cheap copies in amenable groups when all letters of the group count, or when not all moves of the room are copied | [cheap-disjoint-copies-in-amenable-groups](../../research/cheap-disjoint-copies-in-amenable-groups.md) |
 | For question 4: many classical groups cannot copy themselves inside themselves at all, and some amenable groups can. In full groups of minimal homeomorphisms such copies, made by conjugation, cost at least a constant times N if the copied subgroup is large enough | [inner-copying-prices-of-classical-groups](../../research/inner-copying-prices-of-classical-groups.md) |
 | The group of signed lamps (a proposed proof) | [lamps.pdf](../short-proof/lamps.pdf) |
-| The same proof with shuffles only, without lamps and without a sign (a proposed proof) | [shuffles-only.md](shuffles-only.md) |
+| The same proof with shuffles only, without lamps and without a sign (a proposed proof) | [shuffles-only.md](../short-proof/shuffles-only.md) |
 
 **Who could use it**
 
