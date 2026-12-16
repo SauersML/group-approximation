@@ -5,9 +5,11 @@ kind: claim
 title: "For some infinite finitely generated group, the weight that a matrix network needs to get every product in a large ball exactly right is at least a fixed positive power of the number of elements of the ball"
 distinct_from:
   memorising-price-tends-to-infinity-for-some-group: "That asks only that the price is unbounded. This asks for growth like a power."
+artifacts:
+  - notes/new-branches/tables-that-matrices-cannot-learn.md
 ---
 
-**OPEN.** Sub-question of `matrix-networks-have-an-error-floor`. Posed on 2026-12-16; the literature has not been searched yet.
+**OPEN.** Sub-question of `matrix-networks-have-an-error-floor`. Posed on 2026-12-16; a web search on that day found no earlier definition of this price.
 
 **In plain words.** Is there a group for which a network can do nothing essentially better than to store the multiplication table entry by entry?
 
