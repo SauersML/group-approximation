@@ -12,7 +12,7 @@ distinct_from:
 
 **The question it answers.** V. G. Pestov, *Hyperlinear and sofic groups: a brief guide*, arXiv:0804.3968v8, p. 22, Open question 9.6: "Is every group amenable at infinity (= exact group) hyperlinear (sofic)?" No, for both words.
 
-**Other answers for one of the two words.** Hyperbolic groups are exact, so every nonsofic hyperbolic group (`nonsofic-hyperbolic-group`, Sandhu and Thom, arXiv:2610.24836) is an exact group that is not sofic. For "hyperlinear" we use the wreath products.
+**Other answers for one of the two words.** For the word "sofic" the answer is in substance not ours. Hyperbolic groups are exact, as Pestov writes in the same paragraph, and hyperbolic groups that are not sofic were found in October 2026: by S. Douglas and N. Mghirbi (OpenAI's torsion-free hyperbolic group, https://doi.org/10.5281/zenodo.23202474, 7 October) and independently by H. Sandhu and A. Thom (arXiv:2610.24836, 17 October); see `nonsofic-hyperbolic-group`. We saw no remark on exactness in the paper of Sandhu and Thom. Ours is only the word "hyperlinear", with the wreath products, and it is short from what is in print.
 
 **Trust.** Same as for the two inputs on approximation: unrefereed preprints of 2026. Exactness uses only published theorems. Proof: `exact-groups-need-not-be-hyperlinear-proof`.
 
