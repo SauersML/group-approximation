@@ -101,6 +101,7 @@ group exists that is not weakly sofic.
 | 5.5 | Is V, or F, permutation stable? | No. arXiv:2610.25415 | Equivalent to soficity by claims here, so settled by 4.1 | Nothing |
 | 5.6 | Are fundamental groups of closed orientable surfaces flexibly stable in the normalized Hilbert-Schmidt norm? | I found no answer. For permutations: yes, Lazarovich-Levit-Minsky | Yes: `surface-groups-are-flexibly-hs-stable`, proved here on 2026-12-15 from published theorems, reviewed by agents | A check by an outside expert |
 | 5.7 | Is there a finitely generated, or finitely presented, group that is not permutation stable but polynomially testable? (Bradford arXiv:2604.14903, Question 5.3) | I found no earlier answer | Yes, both: `unstable-group-with-linear-query-tester`, a one-relator group of Baumslag. Proved here on 2026-12-15, reviewed by agents. The reason is simple: the relation has very few exact solutions | The same for residually finite groups |
+| 5.8 | Is there a stable group that is not polynomially stable? (Becker-Lubotzky-Mosheiff arXiv:2204.04539, Problem 3; second half of Problem 2.16 in arXiv:2011.05234) | I found no earlier answer for finite systems of relations | Yes: `bs1m-is-stable-but-not-polynomially-stable`, the groups BS(1,m). Proved here on 2026-12-16, reviewed by agents. Not answered: Question 5.1 of Bradford arXiv:2604.14903, with similar words and another measure | The exact rate for BS(1,2) |
 
 ## 6. Actions and recognition
 
@@ -118,7 +119,7 @@ Ranked by value times closeness. The ranking is my judgment.
 1. **2V has (T) and is not hyperlinear (4.3).** Both are proved in Lean, the second on main and (T) on the branch `palomar/brin-2v-kazhdan`; the written proofs were reviewed by AI agents of this program. No human expert has read them.
 2. **Lattices in products of trees (4.9).** What is left: the virtually simple ones, Radu's lattice and Wise's lattice.
 3. **A finitely presented linear sofic group that is not sofic (2.2).** The example in row 2.2, `EL_3(Z[N])` for an explicit sofic group `N`
-   (`linear-sofic-nonsofic-in-every-characteristic`), is finitely generated and has property (T). No finitely presented example is recorded here.
+   (`linear-sofic-nonsofic-in-every-characteristic`), is finitely generated and has property (T). A finitely presented example in every positive characteristic: `fp-linear-sofic-nonsofic-group`. Over the complex numbers that is open here.
 4. **Recognizing soficity is Pi-0-2 complete for finite presentations (6.3).** Only the finite-presentation compiler
    is missing. Several gadget families are already ruled out here.
 5. **Hyperlinear or linear sofic groups and surjunctivity (3.4, 3.5).** Groups that are not surjunctive now exist (3.1). Linear sofic nonsofic groups are the first real test
