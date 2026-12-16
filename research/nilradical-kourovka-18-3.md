@@ -23,14 +23,16 @@ In the written sketch only: `B` is abelian, the centre of `A` has index at most 
 
 ## The question
 
-Kourovka Notebook 18.3, B. Amberg, 2014: let `G = AB` with `A` and `B` central-by-finite. By a theorem of N. Chernikov `G` is soluble-by-finite. Is it metabelian-by-finite? **Answer: no**, even when one factor is abelian. The question is answered as printed. By a theorem of Itô, `G` is metabelian if both factors are abelian.
+Kourovka Notebook 18.3, B. Amberg, 2014: let `G = AB` with `A` and `B` central-by-finite. By a theorem of N. Chernikov `G` is soluble-by-finite. Is it metabelian-by-finite? **Answer: no**, and by the written sketch not even when one factor is abelian. The question is answered as printed. By a theorem of Itô, `G` is metabelian if both factors are abelian.
+
+**Earlier work, by their record.** Y. P. Sysak and J. S. Wilson have positive answers for linear and for residually finite groups `G`, and D. I. Zaitsev has results on products with one abelian factor. S. Eberhard and P. Shumyatsky are named for a tool: they used a related tensor construction for a question on nilpotency class.
 
 ## The idea
 
-On an infinite tensor product `T = U ⊗ V` over the field with five elements take two alternating forms: `P`, which depends only on a two-dimensional image of `T`, and `D`, which is `P` with the two inputs from `V` exchanged. The group is made so that inside `A` the commutator is given by `P`. So the centre of `A` has index at most 25. The commutators of `U` with `V`, on the other hand, land in a copy of `T` on which the commutator is given by `D`, and this form does not become small on subgroups of finite index. Given such a subgroup `H`, two different basis vectors lie in the same cosets of `H`. Their difference gives three elements `x, y, z` of `H` such that `[x,y]` and `[x,z]` do not commute.
+On an infinite-dimensional tensor product `T = U ⊗ V` over the field with five elements take two alternating forms: `P`, which depends only on a two-dimensional image of `T`, and `D`, which is `P` with the two inputs from `V` exchanged. The group is made so that inside `A` the commutator is given by `P`. So the centre of `A` has index at most 25. The commutators of `U` with `V`, on the other hand, land in a copy of `T` on which the commutator is given by `D`, and this form does not become small on subgroups of finite index. Given such a subgroup `H`, two different basis vectors lie in the same cosets of `H`. Their difference gives three elements `x, y, z` of `H` such that `[x,y]` and `[x,z]` do not commute.
 
 ## What it means for us
 
-- **More than asked:** one factor can be abelian. The obstruction works in every subgroup of finite index, not only in normal ones.
+- **More than asked:** one factor can be abelian (in the sketch). The obstruction works in every subgroup of finite index, not only in normal ones.
 - **Our pages:** none on products of two subgroups. The group is soluble-by-finite, so it is amenable and hence sofic.
 - **Next question:** none that we would take up.

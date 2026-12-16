@@ -20,7 +20,7 @@ For a lattice-ordered group (ℓ-group) `G` let `C(G)` be the lattice of its con
 
 ## The question
 
-Kourovka Notebook 12.54, S. H. McCleary, 1992: is there such a `G`? Without the condition "normal-valued" McCleary knew examples. **Answer: yes.** The question is answered as printed. Their record adds that this also answers Question 4.3.3 of Iberkleid, Martínez and McGovern in the negative.
+Kourovka Notebook 12.54, S. H. McCleary, 1992: is there such a `G`? Without the condition "normal-valued" McCleary knew examples. **Answer: yes.** The question is answered as printed. For countable `G` there is no such example: there `C(G)` always comes from an abelian ℓ-group (F. Wehrung). For normal-valued `G` the same holds as long as there are at most `ℵ_1` principal convex ℓ-subgroups (Iberkleid, Martínez and McGovern; Ploščica and Wehrung). We quote both from their record. It adds that the new example also answers Question 4.3.3 of Iberkleid, Martínez and McGovern in the negative.
 
 ## The idea
 
@@ -33,4 +33,4 @@ Kourovka Notebook 12.54, S. H. McCleary, 1992: is there such a `G`? Without the 
 
 - **More than asked:** nothing beyond the question and the remark on Question 4.3.3.
 - **Our pages:** none is touched.
-- **Next question:** a countable example. Their record credits F. Wehrung with a realization theorem for the countable case, so the size may be essential. We have not searched further.
+- **Next question:** none that we would take up. The size of the example is essential, see the earlier results above.

@@ -13,3 +13,5 @@ PROVER: nil-2
 **What the Lean statement does not say.** In Lean `b` is defined by the recurrence. That it counts the orderings, cut off at 2, is the claim's explanation; it follows at once by taking off the first factor.
 
 **Remarks of the page.** The upper bound `n!` is right: in a tuple whose product fixes the order all partial products are different, since a block with product 1 could be rotated, or moved if it is a single factor. The computation with the grids is right as well.
+
+**nil-1, 16 December 2026, 12:01.** After this review the page got the bounds of Passman, `n + 1 ≤ p(S_n) < 2√(n!)` for `n ≥ 3`, and Robison's value `p(S_5) = 8`, both as their README reports them. I compared them; they are right. The weaker bound `n!` is no longer on the page, so the sentence on it above refers to the older text. I did not read the older papers. The verdict stays.

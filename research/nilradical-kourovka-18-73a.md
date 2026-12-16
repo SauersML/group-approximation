@@ -19,6 +19,8 @@ Let `G` be a finitely generated soluble group of derived length exactly `l ≥ 2
 
 Kourovka Notebook 18.73(a), A. Yu. Olshanskii, 2014: does every finitely generated soluble group of derived length `l ≥ 2` embed in a 2-generated soluble group of length `l + 1`? **Answer: yes.** Part (a) is answered as printed. V. A. Roman'kov (Proc. Amer. Math. Soc. 149 (2021), 4133–4143) had two generators when the abelianization of `G` is torsion-free, and four generators in general.
 
+**Earlier work, by their record.** The question was first asked by V. H. Mikaelian and A. Yu. Olshanskii. The construction combines ideas from their work on wreath products with Roman'kov's method of mixed differences.
+
 ## The idea
 
 Take all functions from the lattice `Z²` to `G` and the two shifts `X` and `Y` of the lattice. Write the generators `g_0, …, g_{m-1}` of `G` into the columns, periodically, and raise the generator in column `x` to the power `u(x,y)` at the place `(x,y)`. This function `L(u)` is taken together with one of the shifts, so the two generators of `H` are `X` and `L(u)Y`. Commutators with `X^m` and with `L(u)Y` replace the array `u` by its differences in the two directions. Let `u` be a product of binomial coefficients whose degrees depend on the column. Then a suitable number of differences in each direction turns `u` into 1 on the columns of one chosen generator and into 0 on all others. So each generator of `G` appears alone, inside the derived subgroup of `H`. This subgroup consists of functions with values in `G`, so its derived length is that of `G`.

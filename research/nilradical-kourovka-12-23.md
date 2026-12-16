@@ -24,7 +24,7 @@ By point 3 the index grows faster than every polynomial in `n`, at least like `2
 
 ## The question
 
-Kourovka Notebook 12.23, M. Gutsan, 1992: *determine* `p(S_n)`. The answer is an algorithm and a lower bound, not a formula. The table in point 1 has `n!·2^{n!}` entries, so it is of no practical use beyond very small `n`. So we would call the question answered only in part.
+Kourovka Notebook 12.23, M. Gutsan, 1992: *determine* `p(S_n)`. Known before, as their record reports: `n + 1 ≤ p(S_n) < 2√(n!)` for `n ≥ 3` (Passman) and `p(S_5) = 8` (Robison, 1990). The answer is an algorithm and a lower bound, not a formula. The table in point 1 has `n!·2^{n!}` entries, so it is of no practical use beyond very small `n`. So we would call the question answered only in part.
 
 ## The idea
 
@@ -34,6 +34,6 @@ Kourovka Notebook 12.23, M. Gutsan, 1992: *determine* `p(S_n)`. The answer is an
 
 ## What it means for us
 
-- **More than asked:** the growth is faster than polynomial; before, Passman had `p(S_n) ≥ n + 1`.
+- **More than asked:** the growth is faster than polynomial; the lower bound known before was `n + 1`.
 - **Our pages:** none is touched.
-- **Next question:** the true growth of `log p(S_n)`. From above there is an easy bound `p(S_n) ≤ n!` for `n ≥ 3` (our remark): in a tuple whose product determines the order the partial products are pairwise different, because a block with product 1 could be rotated or moved. We have not searched for a better one.
+- **Next question:** none that we would take up. The true growth lies between the lower bound above and Passman's upper bound.

@@ -23,6 +23,8 @@ A subgroup `A` of `G` is abnormal if `g ∈ ⟨A, gAg^{-1}⟩` for every `g ∈ 
 
 Kourovka Notebook 18.29, A. F. Vasil'ev, 2014: is such a class `𝔉` a formation? **Answer: yes.** The question is answered as printed.
 
+**Earlier work, by their record.** A. F. Vasil'ev (1999) had the blocks of primes for classes that are known to be formations. The other names stand for tools: B. Hartley, F. P. Lockett, R. A. Bryce and J. Cossey for results on Fitting classes, A. Henriksson for a related argument on Problem 14.29.
+
 ## The idea
 
 Vasil'ev had described these classes under the assumption that they are formations. So the point is to get closure under quotients from closure under two kinds of products. The main trick is doubling: to cut one factor `B` off a semidirect product `(Q × B) ⋊ U` in the class, take a second copy of `Q`. The larger group is a product of two abnormal subgroups that are already in the class, so it is in the class, and an argument with normal products then splits off `Q ⋊ U`. In the same way one member that is a nontrivial `q`-group extended by a group of order `p` acting without fixed points shows that `p` and `q` are related. So the primes fall into blocks, and inside a block everything soluble is allowed. A smallest counterexample to point 3 is then excluded with a maximal subgroup that is not normal, because such a subgroup is abnormal.
