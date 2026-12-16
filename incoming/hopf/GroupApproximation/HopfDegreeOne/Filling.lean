@@ -197,10 +197,8 @@ theorem isTriv_there_and_back {p q r r' : Path y y} (d : Path p q) (hp : p = Pat
           continuous_toFun := (d a.2).continuous.comp
             (continuous_between continuous_const thereAndBack.continuous continuous_const)
           source' := by
-            change d a.2 (between 0 (thereAndBack 0) a.1) = y
             rw [thereAndBack.source, between_self, (d a.2).source]
           target' := by
-            change d a.2 (between 0 (thereAndBack 1) a.1) = y
             rw [thereAndBack.target, between_self, (d a.2).source] }
       continuous_toFun := Path.continuous_uncurry_iff.mp
         ((continuous_uncurry_path d.continuous).comp

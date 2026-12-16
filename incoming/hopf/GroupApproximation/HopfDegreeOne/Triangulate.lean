@@ -254,8 +254,14 @@ def triLoop (s : S) : Path (0 : S → ℝ × ℝ) 0 where
 theorem triLoop_apply (s : S) (t : I) : triLoop s t = Pi.single s (planeX t, planeY t) := rfl
 
 theorem single_affine (s : S) {t : ℝ} {p a b : ℝ × ℝ} (h : p = t • a + b) :
-    (Pi.single s p : S → ℝ × ℝ) = t • Pi.single s a + Pi.single s b := by
-  rw [h, Pi.single_add, Pi.single_smul]
+    (Pi.single s p : S → ℝ × ℝ) =
+      t • (Pi.single s a : S → ℝ × ℝ) + (Pi.single s b : S → ℝ × ℝ) := by
+  have h1 : (Pi.single s (t • a + b) : S → ℝ × ℝ) =
+      (Pi.single s (t • a) : S → ℝ × ℝ) + (Pi.single s b : S → ℝ × ℝ) :=
+    map_add (LinearMap.single ℝ (fun _ : S ↦ ℝ × ℝ) s) (t • a) b
+  have h2 : (Pi.single s (t • a) : S → ℝ × ℝ) = t • (Pi.single s a : S → ℝ × ℝ) :=
+    map_smul (LinearMap.single ℝ (fun _ : S ↦ ℝ × ℝ) s) t a
+  rw [h, h1, h2]
 
 theorem piecewiseAffine_triLoop (s : S) : PiecewiseAffine (triLoop s) := by
   refine ⟨{Set.Iic (1 / 2), Set.Icc (1 / 2) (3 / 4), Set.Ici (3 / 4)}, Set.toFinite _, ?_,
@@ -270,18 +276,21 @@ theorem piecewiseAffine_triLoop (s : S) : PiecewiseAffine (triLoop s) := by
       · exact ⟨_, Or.inr (Or.inl rfl), h, h'⟩
       · exact ⟨_, Or.inr (Or.inr rfl), h'⟩
   · rintro C (rfl | rfl | rfl)
-    · refine ⟨Pi.single s (1, 0), Pi.single s (0, 0), fun t ht ↦
+    · refine ⟨(Pi.single s ((1, 0) : ℝ × ℝ) : S → ℝ × ℝ),
+        (Pi.single s ((0, 0) : ℝ × ℝ) : S → ℝ × ℝ), fun t ht ↦
         (triLoop_apply s t).trans (single_affine s ?_)⟩
       have h : (t : ℝ) ≤ 1 / 2 := ht
       rw [planeX_low h, planeY_low h]
       exact Prod.ext (by change (t : ℝ) = t * 1 + 0; ring) (by change (0 : ℝ) = t * 0 + 0; ring)
-    · refine ⟨Pi.single s (-1, 2), Pi.single s (1, -1), fun t ht ↦
+    · refine ⟨(Pi.single s ((-1, 2) : ℝ × ℝ) : S → ℝ × ℝ),
+        (Pi.single s ((1, -1) : ℝ × ℝ) : S → ℝ × ℝ), fun t ht ↦
         (triLoop_apply s t).trans (single_affine s ?_)⟩
       have h : 1 / 2 ≤ (t : ℝ) ∧ (t : ℝ) ≤ 3 / 4 := ht
       rw [planeX_high h.1, planeY_mid h.1 h.2]
       exact Prod.ext (by change 1 - (t : ℝ) = t * (-1) + 1; ring)
         (by change 2 * (t : ℝ) - 1 = t * 2 + (-1); ring)
-    · refine ⟨Pi.single s (-1, -2), Pi.single s (1, 2), fun t ht ↦
+    · refine ⟨(Pi.single s ((-1, -2) : ℝ × ℝ) : S → ℝ × ℝ),
+        (Pi.single s ((1, 2) : ℝ × ℝ) : S → ℝ × ℝ), fun t ht ↦
         (triLoop_apply s t).trans (single_affine s ?_)⟩
       have h : 3 / 4 ≤ (t : ℝ) := ht
       rw [planeX_high (by linarith), planeY_high h t.2.2]
@@ -434,11 +443,11 @@ abbrev Ambient (S R : Type) : Type := (S → ℝ × ℝ) × (R → ℝ × (ℝ �
 variable [DecidableEq R]
 
 theorem single_same (r : R) (k : ℝ × (ℝ × ℝ)) : (Pi.single r k : R → ℝ × (ℝ × ℝ)) r = k :=
-  Pi.single_eq_same r k
+  Pi.single_eq_same (M := fun _ : R ↦ ℝ × (ℝ × ℝ)) r k
 
 theorem single_ne {r r' : R} (h : r' ≠ r) (k : ℝ × (ℝ × ℝ)) :
     (Pi.single r k : R → ℝ × (ℝ × ℝ)) r' = 0 :=
-  Pi.single_eq_of_ne h k
+  Pi.single_eq_of_ne (M := fun _ : R ↦ ℝ × (ℝ × ℝ)) h k
 
 /-- The point that divides the segment from `(1, p)` at the place `r` to `x` in the ratio `s`. -/
 def join (r : R) (s : ℝ) (x : S → ℝ × ℝ) (p : ℝ × ℝ) : Ambient S R :=
@@ -459,10 +468,13 @@ theorem join_eq (r : R) (s : ℝ) (x : S → ℝ × ℝ) (p : ℝ × ℝ) :
   · change s • x = s • x + (1 - s) • (0 : S → ℝ × ℝ)
     rw [smul_zero, add_zero]
   · change (Pi.single r (1 - s, (1 - s) • p) : R → ℝ × (ℝ × ℝ)) =
-      s • (0 : R → ℝ × (ℝ × ℝ)) + (1 - s) • Pi.single r (1, p)
-    rw [smul_zero, zero_add, ← Pi.single_smul]
-    exact congrArg (fun k ↦ (Pi.single r k : R → ℝ × (ℝ × ℝ)))
-      (Prod.ext (mul_one (1 - s)).symm rfl)
+      s • (0 : R → ℝ × (ℝ × ℝ)) + (1 - s) • (Pi.single r ((1 : ℝ), p) : R → ℝ × (ℝ × ℝ))
+    have h1 : (Pi.single r ((1 - s) • ((1 : ℝ), p)) : R → ℝ × (ℝ × ℝ)) =
+        (1 - s) • (Pi.single r ((1 : ℝ), p) : R → ℝ × (ℝ × ℝ)) :=
+      map_smul (LinearMap.single ℝ (fun _ : R ↦ ℝ × (ℝ × ℝ)) r) (1 - s) ((1 : ℝ), p)
+    have h2 : (1 - s, (1 - s) • p) = (1 - s) • ((1 : ℝ), p) :=
+      Prod.ext (mul_one (1 - s)).symm rfl
+    rw [smul_zero, zero_add, ← h1, ← h2]
 
 /-- For fixed `x` and `p` the point `join r s x p` is affine in `s`. -/
 theorem join_segment (r : R) (s s' τ : ℝ) (x : S → ℝ × ℝ) (p : ℝ × ℝ) :
@@ -800,7 +812,8 @@ theorem retr_join_low (r : R) {s : ℝ} (h1 : s ≤ 1 / 2) (x : S → ℝ × ℝ
   rw [join, retr_single, dirPt_join (by linarith)]
   change (((1 - cut (1 - s)) / max (1 - (1 - s)) (1 / 2)) • s • x +
       (min 1 (2 - 2 * (1 - s)) * cut (1 - s)) • bdry rel r p,
-    Pi.single r (max 0 (2 * (1 - s) - 1), max 0 (2 * (1 - s) - 1) • p)) = _
+    (Pi.single r (max 0 (2 * (1 - s) - 1), max 0 (2 * (1 - s) - 1) • p) :
+      R → ℝ × (ℝ × ℝ))) = join r (2 * s) (bdry rel r p) p
   rw [hc, hm, hn, sub_self, zero_div, zero_smul, zero_add, mul_one, join]
 
 /-- Near the wedge the retraction ends on the wedge. -/
@@ -821,8 +834,9 @@ theorem retr_join_high (r : R) {s : ℝ} (h0 : 1 / 2 ≤ s) (x : S → ℝ × �
   rw [join, retr_single]
   change (((1 - cut (1 - s)) / max (1 - (1 - s)) (1 / 2)) • s • x +
       (min 1 (2 - 2 * (1 - s)) * cut (1 - s)) • bdry rel r (dirPt (1 - s, (1 - s) • p)),
-    Pi.single r (max 0 (2 * (1 - s) - 1), max 0 (2 * (1 - s) - 1) • dirPt (1 - s, (1 - s) • p))) =
-    ((1 - cut (1 - s)) • x + cut (1 - s) • bdry rel r p, 0)
+    (Pi.single r (max 0 (2 * (1 - s) - 1),
+      max 0 (2 * (1 - s) - 1) • dirPt (1 - s, (1 - s) • p)) : R → ℝ × (ℝ × ℝ))) =
+    (((1 - cut (1 - s)) • x + cut (1 - s) • bdry rel r p, 0) : Ambient S R)
   rw [hm, hn, hq, one_mul, hd, smul_smul, div_mul_cancel₀ _ hs, zero_smul]
   exact Prod.ext rfl (Pi.single_zero r)
 
@@ -972,7 +986,8 @@ def plate (S : Type) (r : R) (D : Set (ℝ × ℝ)) : Set (Ambient S R) :=
     ((fun k ↦ (Pi.single r k : R → ℝ × (ℝ × ℝ))) '' (({1} : Set ℝ) ×ˢ D))
 
 theorem isCompact_plate (r : R) {D : Set (ℝ × ℝ)} (hD : IsCompact D) : IsCompact (plate S r D) :=
-  isCompact_singleton.prod ((isCompact_singleton.prod hD).image (continuous_single r))
+  isCompact_singleton.prod ((isCompact_singleton.prod hD).image
+    (continuous_single (A := fun _ : R ↦ ℝ × (ℝ × ℝ)) r))
 
 theorem convex_plate (r : R) {D : Set (ℝ × ℝ)} (hD : Convex ℝ D) : Convex ℝ (plate S r D) :=
   (convex_singleton _).prod (((convex_singleton _).prod hD).linear_image
