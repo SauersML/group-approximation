@@ -27,7 +27,7 @@ set_option autoImplicit false
 namespace StwX1
 
 open Filter Topology
-open scoped ComplexOrder InnerProductSpace
+open scoped ComplexOrder InnerProductSpace Pointwise
 
 /-! ### Almost invariant windows -/
 
@@ -142,7 +142,7 @@ end Windows
 
 section Operators
 
-variable {Ω : Type*} {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+variable {Ω : Type*} {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
 /-- The linear isometry of `H` that permutes the vectors of a Hilbert basis. -/
 noncomputable def permIso (b : HilbertBasis Ω ℂ H) (σ : Equiv.Perm Ω) : H ≃ₗᵢ[ℂ] H :=
@@ -174,12 +174,10 @@ theorem permIso_basis (b : HilbertBasis Ω ℂ H) (σ : Equiv.Perm Ω) (i : Ω) 
   classical
   have h1 : b i = b.reindex σ (σ i) := by
     rw [HilbertBasis.reindex_apply, Equiv.symm_apply_apply]
-  have h2 : (b.reindex σ).repr (b i) = lp.single 2 (σ i) (1 : ℂ) := by
+  have h2 : (b.reindex σ).repr (b i) = lp.single (E := fun _ : Ω => ℂ) 2 (σ i) (1 : ℂ) := by
     rw [h1, HilbertBasis.repr_self]
   have h3 : permIso b σ (b i) = b.repr.symm ((b.reindex σ).repr (b i)) := rfl
   rw [h3, h2, HilbertBasis.repr_symm_single]
-
-variable [CompleteSpace H]
 
 /-- Permutation operators, as a homomorphism into the bounded operators. -/
 noncomputable def permHom (b : HilbertBasis Ω ℂ H) : Equiv.Perm Ω →* (H →L[ℂ] H) where

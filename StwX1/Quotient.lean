@@ -344,11 +344,19 @@ theorem pos_gap (hA : ∀ g, cls E (a g) = A g) (hs : ∀ g, cls E (star (a g)) 
   have e4 : (((1 + q) * q * 2)⁻¹ : ℝ) * ((1 + q) * q * 2) = 1 := inv_mul_cancel₀ hpos.ne'
   have e5 : ((((1 + q) * q * 2)⁻¹ : ℝ) : ℂ) * ((1 + (q : ℂ)) * q * 2) = 1 := by
     exact_mod_cast e4
-  rw [smul_smul, smul_smul, ← mul_assoc, e5, one_smul] at e3
+  have e5' : ((((1 + q) * q * 2)⁻¹ : ℝ) : ℂ) * ((1 + (q : ℂ)) * q) * 2 = 1 := by
+    rw [mul_assoc]
+    exact e5
+  rw [smul_smul, smul_smul, e5', one_smul] at e3
   have e6 : (((1 - ((m : ℝ) - 1) * q : ℝ)) : ℂ) = 1 - ((m : ℂ) - 1) * q := by push_cast <;> ring
   rw [e6]
   exact e3
 
+omit [∀ n, FiniteDimensional ℂ (E n)] in
+theorem bdd_combination (x y b : bdd E) (c : ℂ) (n : ℕ) :
+    (x * x - c • y - b).1 n = x.1 n * x.1 n - c • y.1 n - b.1 n := rfl
+
+set_option maxHeartbeats 800000 in
 /-- **The projection onto the fixed vectors**, as an element of the quotient ring. -/
 theorem exists_projection (hA : ∀ g, cls E (a g) = A g) (hs : ∀ g, cls E (star (a g)) = A g⁻¹)
     {p m : ℕ} (hp : p.Prime) (hm : ((m : ℝ) - 1) ^ 2 < p) (h : Fin m → G)
@@ -379,7 +387,9 @@ theorem exists_projection (hA : ∀ g, cls E (a g) = A g) (hs : ∀ g, cls E (st
   have hD : Tendsto (fun n => ‖S.1 n * S.1 n - (c : ℂ) • S.1 n - b.1 n‖) atTop (𝓝 0) := by
     have e1 : cls E (S * S - (c : ℂ) • S - b) = 0 := by
       rw [map_sub, map_sub, map_mul, map_smul, hSc, hbc, sub_self]
-    exact (cls_eq_zero_iff _).mp e1
+    have e2 := (cls_eq_zero_iff (S * S - (c : ℂ) • S - b)).mp e1
+    refine e2.congr fun n => ?_
+    rw [bdd_combination]
   have lvl : ∀ n, ∃ P F : E n →L[ℂ] E n, ‖P‖ ≤ 1 ∧ ‖F‖ ≤ 2 / c ∧ F * S.1 n = 1 - P ∧
       ‖S.1 n * P‖ ≤ 2 / c * ‖S.1 n * S.1 n - (c : ℂ) • S.1 n - b.1 n‖ := by
     intro n
@@ -419,6 +429,7 @@ theorem exists_projection (hA : ∀ g, cls E (a g) = A g) (hs : ∀ g, cls E (st
     refine Ideal.mul_mem_left _ _ (Ideal.sum_mem _ fun i _ => ?_)
     exact one_sub_avg_mem _ hp.ne_zero (Ideal.subset_span ⟨i, rfl⟩)
 
+set_option maxHeartbeats 800000 in
 /-- **Rank lemma.** Suppose in addition that `t` conjugates every `h i` into the subgroup generated
 by the `h i`. A bounded sequence of vectors that is asymptotically fixed by the `h i` is
 asymptotically fixed by every `g` for which `t g t⁻¹` lies in that subgroup. -/
