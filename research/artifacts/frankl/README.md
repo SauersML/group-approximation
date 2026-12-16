@@ -18,3 +18,9 @@ These programs are evidence only; the theorem does not use them.
 - stability_q5.c, stability_q5.txt: all subsets of the 5-cube of size 4, 8, 16. For each value x of the number of points outside the best subcube of the same size: the least loss e(k) - e(A).
 - subcube_correlation_q5.c, subcube_correlation_q5.txt: all subsets of the 5-cube with at most 16 points. The largest part M_r of A in an r-dimensional subcube (2^r >= |A|) against 2^(average inner degree), and the table of least boundaries for each size and largest imbalance.
 - subcube_correlation_anneal.c, subcube_correlation_anneal.txt: short random searches in dimensions 6 and 7. In each output line best = 0 (mode 1) or best = 1 (mode 0) means equality; smaller values would be counterexamples, and none was found.
+
+## Notes for sets of at most a quarter of the cube (cube-max-bias-edge-isoperimetry-quarter)
+
+Not reviewed, not continued.
+
+- max_bias_quarter_check.py, max_bias_quarter_table.txt, max_bias_quarter_check.txt: the finite check of the conditions (M), (F), (P), (Q), (R) stated on that page, the table it reads, and its output. Run: python3 max_bias_quarter_check.py max_bias_quarter_table.txt 100

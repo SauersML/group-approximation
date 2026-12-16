@@ -1,0 +1,1 @@
+all conditions hold; 152 table values, 28 vertices per unit cube, 24010 tests of (R), 77 decided exactly, least other difference 0.004091
