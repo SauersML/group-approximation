@@ -29,7 +29,7 @@ For curves of finite length this is the area swept between the corners (Greene a
   can try to show that the index is a sum of one contribution of each arm.
 - *One wild point in general.* A curve without a square and with a single wild point must have index `1` there and swept areas that do not converge. If the curve has locally finite length away from that point, then by `op-squarepeg-limiting-angle` and Asano and Ike
   some arm has infinite length and its angle to the radius has no limit. By `op-squarepeg-winding-arms` that arm is not a controlled coil either. This settles the coils near a shape with a fourfold symmetry, which looked like the hardest case: a small rectangle with three corners on neighbouring turns keeps moving forward whatever the shape of the
-  turns, and its action, constant up to the area of one turn, does not allow the turns to come close together and stay close or separate again. The next test case is an arm that turns back round the point again and again, or whose slope is unbounded. Small fingers away from the point are settled by `op-squarepeg-small-fingers`; fingers that go round the point are not.
+  turns, and its action, constant up to the area of one turn, does not allow the turns to come close together and stay close or separate again. The next test case is an arm that turns back round the point again and again, or whose slope is unbounded. Changes near the point that are small compared with a square already present are harmless, see the remark below; the question is about changes that are not.
 
 ## What the unrefereed papers of December 2026 say about one wild point
 
@@ -42,6 +42,38 @@ So spirals with infinite swept area and monotone radius are no candidates for a 
 
 - O. Paloviita, *A non-regular arc with no inscribed square*, https://doi.org/10.5281/zenodo.24785004, read 2026-12-16: an arc, `C^1` off one point, with infinitely many tightly wound beads, not Liouville regular, without squares near the point (computer-assisted). Remark 22: closed curves that leave the point along the axis of the beads have a square. Question 3 of Section 6: does every Jordan curve
   through such a point have one?
+
+## The four-curve theorem on the smallest arm that turns back once
+
+**The theorem.** L. Valerio, arXiv:2610.21076v2, Theorem 1.2: four simple closed polygons `sigma_1, ..., sigma_4` in the flat cylinder `(R/Z) x R`, each isotopic to the circle `y = 0`, with areas `A_1 - A_2 + A_3 - A_4 = 0`, `A_j` the integral of `y dx`, jointly inscribe a square: there are `x, y, a, b` with `(x, y)` on `sigma_1`, `(x+a, y+b)` on `sigma_2`, `(x+a-b, y+a+b)` on `sigma_3`, `(x-b, y+a)` on `sigma_4`. The square may be a point, `a = b = 0`.
+
+**The hope.** Near a bad point an arm that goes round the point in a thin ring looks like an arm in this cylinder, `x` the angle and `y` the height. Cut out four laps, close them, and apply the theorem. It needs no common direction of the laps.
+
+**The smallest arm.** Let `N >= 2` and let `h, l: [0, N] -> (0, oo)` be `C^1`. The arm goes in along `U = {(p, h(p))}`, turns back near `p = N` by some piece that is not specified here, and goes out along `L = {(p, -l(p))}`, `p` taken mod `1`. Let `d < 1/16` be the largest height. For `k = 0, 1, ...` put `s_{2k}(p) = h(p + k)` and `s_{2k+1}(p) = l(p + k)`, defined for `0 <= p + k <= N`, so that `p` may be negative. Suppose
+
+(S) `|h'|, |l'| < 1`, and `3 s_j(p'') < s_i(p) |s_i'(p')|` for all `i < j` and all `p, p', p''` at distance at most `4d` from each other at which these are defined.
+
+An example is `h(p) = exp(-5 * 16^p)`, `l(p) = exp(-5 * 16^(p + 1/2))`, with `d = e^(-5)`.
+
+**1. `U u L` contains no square.** The four heights of a square satisfy `y_0 + y_2 = y_1 + y_3`. They are at most `d` in modulus, so `|a|, |b| <= 2d`, and the angles of the corners differ by at most `4d`. Lift the angles so that they all lie in `(-4d, 1)`. Lift the angles so that they all lie in `(-4d, 1)`. So each corner lies on one of the strands `s_0, -s_1, s_2, -s_3, ...` over a short interval. By (S) a later strand has less than a third of the height of an earlier one. Let `s` be the earliest strand that carries a corner, say corner `0`.
+
+- *Neither neighbour is on `s`.* Then `|y_1 + y_3| < (2/3)|y_0|`. If corner `2` is on `s`, `y_2` has the sign of `y_0`; otherwise `|y_2| < |y_0|/3`. In both cases `|y_0 + y_2| > (2/3)|y_0|`. Contradiction.
+- *At least three corners are on `s`.* They form a right angle, but `s` is a graph with slope less than `1` in modulus. Contradiction.
+- *Exactly two neighbouring corners are on `s`*, say `0` and `1`; put `(p, q)` for their difference. The other two corners differ from them by `(q, -p)` or `(-q, p)`. So `|p| = |y_0 - y_3| > (2/3)|y_0|`, and `|q| = |p| |s'(xi)|` for some `xi` between them. But `|q| = |y_1 - y_0| = |y_2 - y_3| <= |y_2| + |y_3|`, which is less than `(2/3)|y_0||s'(xi)|` by (S). Contradiction.
+
+**2. What the theorem gives.** Take four closed curves that satisfy its hypotheses and have no point common to all four, each made of a piece of `U u L` and a closing piece. (Curves that are not polygons are approximated by polygons that also satisfy the area condition.) The square of the theorem is then not a point, and by 1 *it has a corner off `U u L`, that is, on a closing piece*. This holds for every way of closing the laps.
+
+For laps that are all closed by vertical segments over the same angle the area condition is already a strong restriction. The area of a later lap has less than a third of the modulus of the area of an earlier one. So, as in the first case of 1, the earliest lap must occur equally often on both sides, and then the other two laps are equal: two laps, each used twice, in neighbouring places.
+
+**The step where it breaks** is the first one: a lap of the arm is not closed. Along a step as long as the side of the square the earliest strand drops by more than the later strands can make up; this is the third case in 1. A closed curve has to climb back somewhere, and here only the closing piece does. A version of the theorem for arcs would need a hypothesis that excludes this arm. (Statements 1 and 2 were checked by a second AI agent, op-squarepeg-rev15.)
+
+**A second loss, not examined further.** In the plane the ring is not flat. Polar coordinates carry small squares only approximately to squares, and the theorem is about exact ones.
+
+## Small changes near the point are harmless, for a trivial reason
+
+*Remark (a referee's observation, 2026-12-16).* Let `J_0` be a Jordan curve of finite length through `x`, and let `J` be a Jordan curve through `x` that agrees with `J_0` outside a disc `B(x, b)`. By Asano and Ike `J_0` contains a square `Q`. If `b` is smaller than the distance from `x` to every corner of `Q` other than `x`, then `Q` lies on `J`. What `J` does in the disc plays no part: it may wind round `x` and turn back at every scale. The same holds if the change is made at a later stage, to a curve `J_m` of finite length already built.
+
+We first proved this by a longer argument with limits and took it for progress on arms that turn back at every scale. It is not. The same remark covers item 1 of `op-squarepeg-small-fingers`, unless every square of `J_0` has a corner at one of the points `c_m`; it does not cover items 2 and 3 there. So in a counterexample with one bad point `x` the following holds for every `b > 0`, for every curve of finite length that agrees with `J` outside `B(x, b)`: each of its squares has a corner in `B(x, b)` that is not on `J`. The difficulty is in changes that hit every square seen so far.
 
 ## A loose test that looked like squares
 

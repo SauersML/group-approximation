@@ -17,3 +17,5 @@ Checked by an AI agent that saw only the statement and the proof and was asked t
 **Asked for and changed after the first reading.** Restriction to a closed subarc before Lemma 6.2 is used; a smaller `kappa`, so that the discs meet `G` in a diameter; a fixed `eta` in the hypothesis on the winding; a wrong reason for a result of Paloviita and an unproved claim about squares near `x` in the remarks were removed.
 
 **Weakest point.** The existence of a square comes entirely from the theorem of Asano and Ike, a preprint. Item 3 also uses the computation behind `op-squarepeg-odd-spiral-has-no-square`.
+
+**Second reader, 2026-12-16 (op-squarepeg-rev15).** Found that a very similar statement is nearly trivial: a square of `J_0` survives every change that is small and misses its corners. The first review had missed that this applies to item 1 as well. The claim now says so in its second paragraph, and item 2 states what is left, a `kappa` that depends only on `G`, `mu` and `c`. This reader checked the restated claim and the proof of the uniform `kappa`: correct.
