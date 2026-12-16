@@ -10,7 +10,10 @@ project:
     group), and P. Burton and A. S. Kechris asked again in their survey (Problem 3.24): let Gamma
     be a subgroup of a countable group Delta such that the action of Delta on Delta/Gamma is
     amenable; is every probability measure preserving action of Delta weakly contained in the
-    action that is co-induced from its restriction to Gamma? The theorem says no. The printed
+    action that is co-induced from its restriction to Gamma? True for Gaussian actions, and, if
+    Gamma is normal of infinite index, for ergodic actions that are not strongly ergodic (Bowen and
+    Tucker-Drob, arXiv:1105.0648, Theorem 1.3 and Corollary 5.3); false in general: this is the
+    theorem. The printed
     question also allows subgroups of finite index, and there the answer no takes a few lines. The
     theorem treats the case that needs work: Gamma is a normal subgroup of infinite index, and the
     containment fails for every choice of representatives of the cosets. In the example Delta is
@@ -78,21 +81,23 @@ sources:
       - name: Alexander S. Kechris
         role: problem-proposer
     note: >-
-      The question was first asked here. It was read in the author's copy; the wording is the same
-      as in the survey, and finite index is not excluded. Not used in the proof.
+      The question was first asked here. According to the page of the result on the main branch of
+      the repository, it was read in the author's copy, with the same wording as in the survey;
+      finite index is not excluded. Not used in the proof.
 
   - title: On a co-induction question of Kechris
     authors: [Lewis Bowen, Robin Tucker-Drob]
     year: 2011
     type: paper
     id: https://arxiv.org/abs/1105.0648
-    location: "arXiv version 3 (2 August 2011)"
+    location: "arXiv version 3 (2 August 2011), Theorems 1.1, 1.2 and 1.3, Corollary 5.3"
     relationship: background
     note: >-
-      Proves the containment in special cases: for Gaussian actions whenever the action on the
-      cosets is amenable, and for normal subgroups of infinite index with amenable quotient if the
-      action is ergodic but not strongly ergodic, or if it or its restriction is universal. Not
-      used in the proof.
+      Proves the containment in special cases: for every Gaussian action whenever the action on the
+      cosets is amenable (Theorem 1.3), and for normal subgroups of infinite index with amenable quotient if the
+      action is ergodic but not strongly ergodic, or if it or its restriction is universal. The
+      theorem of this package does not contradict Theorem 1.3; together they show that the action of
+      the example is not isomorphic to a Gaussian action. Not used in the proof.
 
   - title: High-dimensional expansion and soficity of groups
     authors: [Lukas Gohla, Andreas Thom]

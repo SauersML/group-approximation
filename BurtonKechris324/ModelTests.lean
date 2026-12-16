@@ -79,8 +79,8 @@ example {σ : Δ ⧸ Γ → Δ} (hσ : IsSection Γ σ) :
   have hx0 : x ≠ 0 := by
     intro h
     rw [h] at hx
-    exact zero_ne_one (α := ZMod 2) hx
-  obtain ⟨c⟩ : Nonempty (Δ ⧸ Γ) := inferInstance
+    exact absurd (show (0 : ZMod 2) = 1 from hx) (by decide)
+  obtain ⟨c⟩ : Nonempty (Δ ⧸ Γ) := ⟨QuotientGroup.mk 1⟩
   have hne : shift • c ≠ c := by
     intro h
     have h1 := congrArg level h

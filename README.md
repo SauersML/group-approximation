@@ -8,7 +8,10 @@ and then build an action of `Δ` again, with one copy of `X` for each coset of `
 the product space `X^(Δ/Γ)`. An action is *weakly contained* in another one if finitely many measurable sets, together
 with their translates by finitely many group elements, can be imitated in the other space with an arbitrarily small error.
 If `Δ` moves the cosets of `Γ` in an amenable way, does the co-induced action always weakly contain the action one began with?
-The answer is no. In the example `Γ` is a normal subgroup, and the quotient `Δ/Γ` is the group of integers.
+True for Gaussian actions, and, if `Γ` is normal of infinite index, for ergodic actions that are not strongly ergodic (Bowen and
+Tucker-Drob, arXiv:1105.0648, Theorem 1.3 and Corollary 5.3); false in general. In the example of this package `Γ` is a normal
+subgroup, and the quotient `Δ/Γ` is the group of integers. The containment also fails for a free group `F₂` inside `F₂ × ℤ`; that
+example is proved on the page of the result (linked below), not in this package.
 
 ## The question
 
@@ -19,7 +22,8 @@ Problem 3.24:
 > a ≼ CIND^Δ_Γ(a|Γ)?
 
 The question was first asked by A. S. Kechris, *Weak containment in the space of actions of a free group*, Israel J. Math.
-189 (2012), 461–507, Problem A.4. We read it in the author's copy; the wording is the same.
+189 (2012), 461–507, Problem A.4. According to the page of the result on the main branch, it was read in the author's copy, with
+the same wording.
 
 **Finite index.** The printed question also allows subgroups of finite index, and there the answer "no" takes a few lines. Let
 `Γ` be a countable group that is not amenable, let `Δ = Γ × ℤ/2`, and let `Δ` act on `Y × {0, 1}`, where `Γ` acts on `Y` by the
@@ -36,10 +40,17 @@ positive answer "a relative version of the Rohlin lemma". For `Γ = {1}` it is t
 ## Earlier work
 
 * L. Bowen and R. Tucker-Drob, *On a co-induction question of Kechris*, arXiv:1105.0648v3 (2011), prove the containment in
-  special cases: for Gaussian actions whenever `Δ/Γ` is amenable; and, for normal `Γ` of infinite index with amenable
-  quotient, for an action `a` that is ergodic but not strongly ergodic, or for which `a` or `a|Γ` is universal. They also prove
+  special cases: for every Gaussian action, whenever `Δ` acts amenably on `Δ/Γ` (Theorem 1.3); and, for normal `Γ` of infinite
+  index with amenable quotient, for an action `a` that is ergodic but not strongly ergodic, or for which `a` or `a|Γ` is universal
+  (Corollary 5.3). They also prove
   that `a` is weakly contained in the product of the co-induced action with any free action of the quotient. The example here shows
   that this extra factor cannot be left out in general.
+
+  *Why the Gaussian case does not contradict the example.* In a Gaussian space one can average with small weights. If `F` is a set
+  of `n` cosets, then `n^(-1/2) Σ_(c ∈ F) σ(c) y(c)` has the same distribution as one point `x`, and if `Δ` hardly moves `F`, this map from
+  the co-induced space almost commutes with `Δ`. The points of the space in our example are additive maps to `ℤ/2`. They can be added, but
+  there are no small weights, and the sum over a finite nonempty set of cosets is changed by the shift. By Theorem 1.3 and the theorem of
+  this package, the action of the example is not isomorphic to a Gaussian action.
 * L. Gohla and A. Thom, *High-dimensional expansion and soficity of groups*, arXiv:2403.09582, page 16, write that Bowen and
   Tucker-Drob solved Problem A.4. The theorems printed in arXiv:1105.0648 give the special cases listed above only, and the later survey
   of Burton and Kechris still lists the problem as open.

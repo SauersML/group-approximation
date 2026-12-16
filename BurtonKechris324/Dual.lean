@@ -98,8 +98,11 @@ theorem isClosed_twoDual (A : Type) [AddCommGroup A] :
     exact ⟨fun hx v => Set.mem_iInter.mpr fun w => hx v w,
       fun hx v w => Set.mem_iInter.mp (hx v) w⟩
   rw [h]
-  exact isClosed_iInter fun v => isClosed_iInter fun w =>
-    isClosed_eq (continuous_apply (v + w)) ((continuous_apply v).add (continuous_apply w))
+  have hadd : Continuous fun p : ZMod 2 × ZMod 2 => p.1 + p.2 := continuous_of_discreteTopology
+  have happ : ∀ v : A, Continuous fun x : A → ZMod 2 => x v := fun v => continuous_apply v
+  have hsum : ∀ v w : A, Continuous fun x : A → ZMod 2 => x v + x w := fun v w =>
+    hadd.comp ((happ v).prodMk (happ w))
+  exact isClosed_iInter fun v => isClosed_iInter fun w => isClosed_eq (happ (v + w)) (hsum v w)
 
 instance : CompactSpace (TwoDual A) := isCompact_iff_compactSpace.mp (isClosed_twoDual A).isCompact
 
