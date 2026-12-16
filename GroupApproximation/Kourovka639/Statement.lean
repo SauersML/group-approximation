@@ -19,7 +19,9 @@ formulae of NPC". The classes in Bergman's letter are not known to us.
 The problem continues: "In particular, does there exist a radical class of groups which is closed
 under taking Cartesian products, contains an infinite cyclic group, and is different from the class
 of all groups?" Nothing here answers this second question: `StrongAnswer` does not say that the
-class contains an infinite cyclic group.
+class contains an infinite cyclic group, and the class in `Main` contains none. The second question
+was answered first by Nilradical v2.0.0, on 12 December 2026, with a proof in Lean:
+https://nilradical.ai/results/kourovka-6-39/.
 -/
 
 universe u
@@ -85,7 +87,7 @@ def StrongAnswer : Prop :=
     ∃ (G : Type u) (_ : Group G), ¬ Defined {φ} G
 
 /-
-To be proved, with these exact types:
+Proved in the file `Main`, with these exact types:
 
 theorem strongAnswer : StrongAnswer.{u}
 theorem firstQuestion_of_strongAnswer : StrongAnswer.{u} → FirstQuestion.{u}
