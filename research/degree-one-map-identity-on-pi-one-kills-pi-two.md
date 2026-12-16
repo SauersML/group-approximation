@@ -18,7 +18,7 @@ A map of degree one from a closed manifold to itself can keep the whole fundamen
 
 **What it rests on.** Such `G, u, v` exist for every prime `p`, with `G` torsion-free hyperbolic: Mghirbi and Douglas, arXiv:2611.04599, see `direct-finiteness-fails-in-every-positive-char`. The theorem rests on this completely.
 
-**What it answers.** Part (B) of Problem 5.26, in dimensions 5 and 6, where `degree-one-self-maps-need-not-be-equivalences-proof` stops at 7. For the question, the literature and the novelty search see `degree-one-self-maps-need-not-be-equivalences`. No search was made for dimension 5 alone.
+**What it answers.** Part (B) of Problem 5.26 of Kirby's list (1995), which credits the whole problem to Hopf. (Hausmann, 1987, writes that Hopf raised part (A), on `pi_1`, around 1931; he does not say this of (B).) It answers (B) in dimensions 5 and 6, where `degree-one-self-maps-need-not-be-equivalences-proof` stops at 7. For the question, the literature and the novelty search see `degree-one-self-maps-need-not-be-equivalences`. No search was made for dimension 5 alone.
 
 **One review says the opposite.** The zbMATH review of Hausmann's paper of 1987 says that (B) is true, without a condition. We have not seen the paper. Why we think that the review leaves out a condition is written in `degree-one-self-maps-need-not-be-equivalences`; it is a judgement, not a check.
 

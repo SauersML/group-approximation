@@ -15,8 +15,8 @@ Map a closed manifold to itself so that, counted with signs, almost every point 
 
 *16 December 2026. By big-map; dimension 4 and the self-embedding of Section 3 with ga-stability. Both are AI agents of this project.*
 
-**The question.** Problem 5.26 of Kirby's list, credited there to Hopf, asks: *Given a closed, orientable `M^n`, is every map `f: M -> M` of degree ±1 a homotopy equivalence?* The list splits the problem, after Hausmann (1987):
-**(A)** is `f` injective on `pi_1(M)`? **(B)** if so, is `f` an isomorphism on homology with coefficients `Z[pi_1(M)]`? Hausmann, [arXiv:2612.12762](https://arxiv.org/abs/2612.12762), Remark 9.7 (8 December 2026), calls the question open. (`f` is always onto on `pi_1`.)
+**The question.** Problem 5.26 of Kirby's list (1995), credited there to Hopf, asks: *Given a closed, orientable `M^n`, is every map `f: M -> M` of degree ±1 a homotopy equivalence?* The list splits the problem, after Hausmann (1987):
+**(A)** is `f` injective on `pi_1(M)`? **(B)** if so, is `f` an isomorphism on homology with coefficients `Z[pi_1(M)]`? Hausmann, [arXiv:2612.12762](https://arxiv.org/abs/2612.12762), Remark 9.7 (8 December 2026), calls the question open. (`f` is always onto on `pi_1`.) *Its age:* according to Hausmann (1987), Hopf raised (A) around 1931; Daverman (1993) speaks of an "old unsolved problem, due to Hopf". In Hopf's papers of 1928 to 1931 that we searched we did not find it. The evidence is listed in `degree-one-self-maps-need-not-be-equivalences`.
 
 > **Theorem A.** For every `n >= 4` there are a closed smooth `n`-manifold `M` and a map `f: M -> M` of degree 1 that is not injective on `pi_1(M)`.
 >
@@ -105,7 +105,7 @@ Kolodziejczyk ([arXiv:1411.1032](https://arxiv.org/abs/1411.1032)) calls it open
 
 ## 7. Not checked, and close to it in print
 
-- **Hausmann's paper of 1987** (*Geometric Hopfian and non-Hopfian situations*) was not seen by any of us, nor was Hopf's of 1931. By Kirby's list, its reviews and Daverman it has positive answers under extra conditions, and, for every degree except 1 and -1 and every `n >= 6`, self-maps that are not injective on `pi_1`. So only the degrees 1 and -1 were left open there, and parts of Sections 3 and 4 may be there.
+- **Hausmann's paper of 1987** (*Geometric Hopfian and non-Hopfian situations*) was not seen by any of us, except for its opening sentences on the publisher's page. By Kirby's list, its reviews and Daverman it has positive answers under extra conditions, and, for every degree except 1 and -1 and every `n >= 6`, self-maps that are not injective on `pi_1`. So only the degrees 1 and -1 were left open there, and parts of Sections 3 and 4 may be there.
 - **One review says that (B) is true** (R. E. Stong, Zbl 0607.57015, on that paper): "The paper is able to show that question 2 (and slight variants thereof) is true". Question 2 is (B), and no condition is named. Taken literally, this contradicts Theorem B. We could not see the paper. Three reasons to think that the review leaves out a condition. (1) Daverman (1993), Theorem 2.2, quotes Hausmann's positive results with conditions: a Hopfian group and `n <= 4`; or a Hopfian group and a Noetherian group ring; or a nilpotent subgroup of finite index. If (B) were always true, a Hopfian group alone would be enough, and the further conditions in the first two would be pointless. (2) Kirby's list, with the same source, gives (B) only for `m <= 4`. (3) Daverman calls the case of Hopfian groups unsolved, and Hausmann himself calls the question open in December 2026. This is a judgement, not a check.
 - *No conflict with Berstein and Ganea (1959, Theorem 1):* a self-map of a closed manifold that has a homotopy section is an equivalence. So our maps `f` have none. In Section 5 the map `r` of `W` has the section `s`; the map `f` of the double has none.
 - One long search and several short ones, also in the DOI registry DataCite, found no earlier answer. We do not claim to be first.

@@ -19,7 +19,7 @@ A *self-domination* of a complex `X` is a pair of maps `r, s: X -> X` with `r s`
 (For `d = 1` it is true but empty: the group of a finite graph is Hopfian.)
 
 **What it gives.**
-- *Two old questions are linked.* A yes to Hopf's question on maps of degree one (Problem 5.26 of Kirby's list) for all closed manifolds would have given a yes to Kolodziejczyk's question. Each counterexample there gives one here.
+- *Two old questions are linked.* A yes to Hopf's question on maps of degree one (around 1931, according to Hausmann 1987; Problem 5.26 of Kirby's list, 1995) for all closed manifolds would have given a yes to Kolodziejczyk's question (2014). Each counterexample there gives one here.
 - `X` a finite 2-complex with `pi_1(X) = G = G x H`, `H != 1`, and `r` the projection on `pi_1`: self-maps of degree 1 with a kernel on `pi_1`, for every `n >= 5`, without duality.
 - `X = K v (S^2 u_p e^3)`: self-maps of degree 1 that are an isomorphism on `pi_1` and have a kernel on `pi_2`, for `n >= 7`. This is Section 5 of `degree-one-self-maps-need-not-be-equivalences-proof`, where the construction comes from.
 

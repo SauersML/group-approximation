@@ -13,10 +13,18 @@ Map a closed manifold to itself so that, counted with signs, almost every point 
 
 **AI proof, read by AI agents only; no human expert; no Lean of the topology. Hausmann's paper of 1987 is unread, and parts of the construction may be in it. We do not claim to be first.**
 
-**The question.** This is Problem 5.26 of Kirby's list, credited there to Hopf: *Given a closed, orientable `M^n`, is every map `f: M -> M` of degree ±1 a homotopy equivalence?* The list splits it, after Hausmann (1987):
+**The question,** raised by H. Hopf around 1931, according to Hausmann (1987). It is Problem 5.26 of Kirby's list (1995), credited there to Hopf: *Given a closed, orientable `M^n`, is every map `f: M -> M` of degree ±1 a homotopy equivalence?* The list splits it, after Hausmann (1987):
 
 - **(A)** Is `f` injective on `pi_1(M)`?
 - **(B)** If so, is `f` an isomorphism on homology with coefficients `Z[pi_1(M)]`?
+
+**How old is it?** This is the evidence that we see; most of it is second-hand.
+
+- Hausmann (1987) writes that (A) "was raised by H. Hopf around 1931". He says this of (A) only, not of (B). We know the opening of his paper from the publisher's page, not the rest.
+- Magnus (Math. Ann. 111, 1935, p. 276) credits Hopf with the question on groups that is behind (A): can a finitely generated group be isomorphic to one of its proper quotients?
+- Daverman (1993) calls the whole problem "a significant, old unsolved problem, due to Hopf".
+- Kirby's list (1995) prints the whole question with Hopf's name and without a year.
+- In Hopf's own papers of 1928 to 1931 that we searched we did not find it. The one of 1931 (J. reine angew. Math. 165, 225-236) was read in full and treats only maps between surfaces; the others were read in part and searched as machine-read text.
 
 **Theorem A.** For every `n >= 4` there are a closed smooth `n`-manifold `M` and a map `f: M -> M` of degree 1 that is not injective on `pi_1(M)`.
 
