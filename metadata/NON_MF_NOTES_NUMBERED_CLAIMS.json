@@ -902,19 +902,24 @@
       "environment": "theorem",
       "title": "the exact MF residual",
       "statement_sha256": "97e3e895c912f5e5c512ce1b41b5201b36da50912b0b2dcc8080ae5271aa6620",
-      "status": "paper-proof",
-      "object_identity": "The complete proof is given in the manuscript; its external inputs are listed explicitly.",
+      "status": "exact",
+      "object_identity": "The printed environment and the named declaration use the same literal objects and outer proposition.",
       "dependencies": [
         "thm:signfree",
         "cor:pullback",
         "cor:exactradical"
       ],
       "extra_assumptions": [],
-      "external_inputs": [
-        "Malcev residual-finiteness theorem; Shulman, Theorem 10; normal forms for amalgamated free products"
-      ],
+      "external_inputs": [],
       "coverage_gap": "",
-      "lean": []
+      "lean": [
+        {
+          "role": "exact",
+          "module": "Manuscript/NonMFNotes/Full/ExactResidualMF/Endpoint",
+          "declaration": "GroupApproximation.Full.NN01b.notesExactMFResidual",
+          "covers": "the complete printed proposition"
+        }
+      ]
     },
     {
       "id": "thm:notes-spectral-motion",

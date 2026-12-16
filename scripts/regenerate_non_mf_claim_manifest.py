@@ -496,6 +496,9 @@ NOTES_EXACT_TARGETS: dict[str, tuple[str, str]] = {
     "thm:notes-abelian-boundary": (
         "Manuscript/NonMFNotes/Full/AbelianBoundary/Boundary",
         "GroupApproximation.Full.NN06.notesAbelianBoundary"),
+    "thm:exact-mf-residual": (
+        "Manuscript/NonMFNotes/Full/ExactResidualMF/Endpoint",
+        "GroupApproximation.Full.NN01b.notesExactMFResidual"),
     "cor:undecidable": (
         "Computability/BooneWordProblemUndecidable",
         "GroupApproximation.Computability.not_computablePred_wordProblemPred"),
@@ -512,10 +515,6 @@ NOTES_PAPER_PROOFS: dict[str, tuple[str, ...]] = {
     "thm:fixed-radical-membership": (
         "Kharlampovich's finitely presented solvable group with undecidable "
         "word problem",
-    ),
-    "thm:exact-mf-residual": (
-        "Malcev residual-finiteness theorem; Shulman, Theorem 10; normal "
-        "forms for amalgamated free products",
     ),
     "thm:notes-visible-quotient": (
         "Mal'cev residual-finiteness theorem; Peter--Weyl point separation",
