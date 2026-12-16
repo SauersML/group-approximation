@@ -29,6 +29,14 @@ On the infinite chessboard one single hole is enough for every order. On boards 
 
 You can also play with it: open [onehole.html](onehole.html) in a browser and slide the hole yourself. Whatever you do, it still finishes the heart.
 
+## How often must the hole come back?
+
+![Three rearrangements and their traffic](traffic.svg)
+
+One hole can make every order. But how often must it come back to the same square? Imagine that the tiles could walk freely to their new places, also through each other. Count how many of them walk over each square. If the paths can be chosen such that this traffic stays below some number everywhere, then the hole can do its work with a bounded number of visits to each square. If not, then not.
+
+So one hole can move the whole plane one step to the right with few visits everywhere. It can also exchange pairs of tiles that lie farther and farther apart. But for a quarter turn of the whole plane no number of visits is enough for all squares.
+
 ## Tame or wild
 
 ![Three corridors give a tame group, one open field gives a wild one](alternative.svg)
@@ -41,3 +49,4 @@ If all ways to infinity are corridors, the possible orders form a small, well un
 - [What the group knows about the board](../../research/op-infinite-puzzle-boards-told-apart-by-ends.md), with [proof](../../research/op-infinite-puzzle-boards-told-apart-by-ends-proof.md)
 - [Tame or wild](../../research/op-infinite-puzzle-groups-houghton-or-huge.md), with [proof](../../research/op-infinite-puzzle-groups-houghton-or-huge-proof.md)
 - [One hole is enough on the infinite chessboard](../../research/op-one-hole-is-enough-on-the-infinite-chessboard.md), with [proof](../../research/op-one-hole-is-enough-on-the-infinite-chessboard-proof.md)
+- [Few touches mean bounded traffic](../../research/op-few-touches-means-bounded-traffic.md), with [proof](../../research/op-few-touches-means-bounded-traffic-proof.md) and a [program](../../research/artifacts/op-few-touches-means-bounded-traffic-check.py) that tests the construction on finite windows of the plane

@@ -50,7 +50,7 @@ A *board* is a connected graph `G` with white and black vertices, called cells, 
 
 1. What is the smallest number that can stand in place of 32 in the plane?
 2. Is there a similar theorem for boards that are not bipartite? For finite graphs the linear bound of the paper above is true there too.
-3. For sliding puzzles with numbered tiles going back on the own trail also restores everything. But the change that is wanted is a permutation of the tiles, and it does not split into disjoint round trips that the free square makes once each. How often must a cell be touched there?
+3. For sliding puzzles with numbered tiles going back on the own trail also restores everything. But the change that is wanted is a permutation of the tiles, and it does not split into disjoint round trips that the free square makes once each. How often must a cell be touched there? *Answered in op-few-touches-means-bounded-traffic: up to a constant factor as often as the traffic demands, if all tiles walk to their places on the best paths. For some permutations no bound is enough.*
 
 ## Priority
 

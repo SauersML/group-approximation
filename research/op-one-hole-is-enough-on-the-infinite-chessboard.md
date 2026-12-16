@@ -41,6 +41,8 @@ where `z(π)` is the number of ends `e` with `φ_e(π) = 0` that `π` disturbs.
 
 The hole comes in on a straight way. Then it puts the right tiles on a small square in the middle, and goes away from this square for ever. Next it puts the right tiles on the ring around the square, and so on. For each ring it has to fetch finitely many tiles, wherever they are. By Wilson's theorem it can do this up to one exchange of two tiles, and this error is moved to a ring farther out, again and again. After infinitely many steps every tile is at its place, and the error is nowhere.
 
+In this way some cells may be touched very often. For which orders a bounded number of touches at each cell is enough is answered in op-few-touches-means-bounded-traffic: exactly for those for which the tiles can walk to their places with bounded traffic.
+
 ## Priority
 
 Searched on 2026-12-16 together with the other pages on infinite sliding puzzles: the web, for sliding puzzles on infinite boards with infinitely many moves. We found nothing on this question. MathSciNet was not checked.
