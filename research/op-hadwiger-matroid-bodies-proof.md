@@ -107,32 +107,48 @@ If `E` contains `{a,a'}`, it does not contain `{b,b'}`. First fix the values on 
 
 (The graph `K_4` shows why the pairs must depend on `t`: for no division of its six edges into three pairs all choices of one edge from each pair are spanning trees.)
 
+**Lemma 5 (two disjoint bases, rank 4; the proof uses a computer).** *Let `X ⊆ V` have rank 4 in `Q`, and let `X` contain two disjoint bases of `Q|X`. Then `X` has a strong order map.*
+
+*Proof.* As in Lemma 4 we may assume that `X` is the union of two disjoint bases `T_0`, `T_1`, so `|X| = 8`.
+
+*Splitting.* Suppose that some nonempty `Y ⊆ X` of rank `b <= 3` has at least `2b` elements. As `|Y ∩ T_i| <= b`, the sets `Y ∩ T_0` and `Y ∩ T_1` are disjoint bases of `Q|Y`, and `|Y| = 2b`. So `T_0\Y` and `T_1\Y` are disjoint bases of the restriction of `Q/Y` to `X\Y`, which has rank `4-b <= 3` (and `b >= 1`). By Lemma 4 there are strong order maps for `Y` and for `X\Y` in `Q/Y`. Put `Y` above `X\Y`, and order both parts by these maps. This is a strong order map for `X`. For this we note: the condition in the definition holds for all sets `E`, not only for independent ones. Indeed, take a maximal independent `E' ⊆ E` and an `s` for `E'` with the values prescribed on `X\E` and arbitrary ones on `E\E'`. For `j in E'` the condition for `E'` implies the one for `E`, and for `j in E\E'` we have `j in cl(E') ⊆ cl(E\{j})`. Now let `E ⊆ X` be independent. For `j in E ∩ Y` use the map for `Y`. For `j in E\Y` the map for `X\Y` and the set `E\Y` give `j in cl(Y ∪ U_j ∪ (E\{j}))`, and `Y ⊆ U_j`.
+
+So we may assume:
+
+(c) *every `Y ⊆ X` of rank `b in {1,2,3}` has at most `2b-1` elements, and `X` has no loops.*
+
+*The rule for four pairs.* Suppose that `X` can be divided into four pairs `{e_i,f_i}`, `i in Z_4`, such that all 16 sets with one element from each pair are bases. For `s in {0,1}^X` let `x_i = 2s_{e_i} + s_{f_i} in {0,1,2,3}`. Let `t_i = e_i` if `s_{e_i} = s_{f_i}`, and `t_i = f_i` otherwise. The four highest elements are `t_0,...,t_3`, in the following order. Let `i` be the sum of the `x_k` modulo 4. The lowest of the four is `t_i`. The second lowest is `t_{i+1}` if `x_i in {0,1}`, and `t_{i+2}` if `x_i in {2,3}`. The other two are above, in any order.
+
+Let `E` be independent, `|E| <= 4`, with values on `X\E` prescribed. Let `I` be the set of all `i` with `{e_i,f_i} ⊆ E`; so `|I| <= 2`. For `i not in I` we can fix the values such that `t_i not in E`. Then `x_i` is fixed for `i not in I` and free for `i in I`. We can choose these values such that the `t_i`, `i in I`, are the lowest ones of the four. For `|I| = 1` choose `x_i` such that the sum is `i`. For `|I| = 2` we have `I = {i,i+1}` or `I = {i,i+2}` for some `i`; put `x_i = 0` or `x_i = 2`, and choose the other free value such that the sum is `i`. Now let `j in E`. If `j` is none of the `t_k`, then `U_j` contains the basis of all `t_k`. If `j = t_i`, then `i in I`, the `t_k` with `k not in I` are above `j`, and the other `t_k` are in `E`. So `U_j ∪ (E\{j})` contains all `t_k`, `k != i`, and the other element of the pair `{e_i,f_i}`. These four elements are a basis.
+
+*The other matroids.* This is the part by computer. The program `research/artifacts/op-convex/rank4_enum.py` lists all matroids of rank 4 on 8 elements with (c), by adding one element at a time, and tests all 105 divisions into pairs. Up to isomorphism there are 44 matroids with (c) that have no division as above. (The reviewer confirmed this by another method, Burnside's lemma: there are 617 simple matroids of rank 4 on 8 elements, 515 of them satisfy (c), and 44 of these have no such division. These 44 give 213450 different matroids on `{0,...,7}`.) For each of them the file `research/artifacts/op-convex/strong_rank4_orders.txt` contains a strong order map, that is, 256 orders. The program `research/artifacts/op-convex/strong_rank4_check.py` tests the definition for each of them, for every independent `E` and all values on `X\E`. (The orders were found by a random search; only the test matters.) ∎
+
 **Irreducible matroids.** We call `M` *irreducible* if it has no loops and no parallel elements and no nonempty `X ⊆ V` has a strong order map. By induction on the number of elements, Lemmas 1 and 2 give:
 
 **(2)** *If every irreducible matroid of corank at most `r` has a full scheme, so has every matroid of corank at most `r` without loops.*
 
 **(3)** *An irreducible matroid of corank `r` with `V != ∅` has fewer than `r(r+1)` elements.* Let `X ⊆ V` be a set for which `|V\X| + (r+1) rk_Q(X)` is smallest. For `Y ⊆ X`, comparison of `Y` with `X` gives `|X\Y| >= (r+1)(rk_Q(X) - rk_Q(Y))`. By Edmonds' theorem on disjoint bases, `X` contains `r+1` pairwise disjoint bases of `Q|X`, and `r+1 >= rk_Q(X)+1`. So `X` has a strong order map by Lemma 3, and `X = ∅`. As this holds for every `X` with the smallest value, `V` does not have the smallest value, and comparison of `∅` with `V` gives `d < (r+1)r`.
 
-Put `κ(0) = 0`, `κ(a) = 2a - 1` for `a = 1, 2, 3`, and `κ(a) = a^2 + a - 1` for `a >= 4`.
+Put `κ(0) = 0`, `κ(a) = 2a - 1` for `a = 1, 2, 3, 4`, and `κ(a) = a^2 + a - 1` for `a >= 5`.
 
-**(4)** *Let `M` be irreducible, `Y ⊆ V` and `a = rk_Q(Y)`. Then `|Y| <= κ(a)`.* We may assume `Y != ∅`. For `a >= 4` repeat the proof of (3) with `Y` in place of `V` and `a` in place of `r`. Let `a <= 3`. Let `X ⊆ Y` be a set for which `|Y\X| + 2 rk_Q(X)` is smallest. As in (3), `X` contains two disjoint bases of `Q|X`. By Lemma 4, `X = ∅`. As this holds for every `X` with the smallest value, comparison of `∅` with `Y` gives `|Y| < 2a`.
+**(4)** *Let `M` be irreducible, `Y ⊆ V` and `a = rk_Q(Y)`. Then `|Y| <= κ(a)`.* We may assume `Y != ∅`. For `a >= 5` repeat the proof of (3) with `Y` in place of `V` and `a` in place of `r`. Let `a <= 4`. Let `X ⊆ Y` be a set for which `|Y\X| + 2 rk_Q(X)` is smallest. As in (3), `X` contains two disjoint bases of `Q|X`. By Lemmas 4 and 5, `X = ∅`. As this holds for every `X` with the smallest value, comparison of `∅` with `Y` gives `|Y| < 2a`.
 
-**Lemma 5.** *Let `M` be irreducible of corank `r`, `B` a basis, `D = V\B`, and `c_j = |C(j,B)| - 1` for `j in D`. Then `c_j >= 2`, and*
+**Lemma 6.** *Let `M` be irreducible of corank `r`, `B` a basis, `D = V\B`, and `c_j = |C(j,B)| - 1` for `j in D`. Then `c_j >= 2`, and*
 
 * (i) *`d <= κ(|J|) + Σ_{j in D\J} (c_j + 1)` for every `J ⊆ D`;*
 * (ii) *`Σ_{j in D} c_j >= 2(d-r)`.*
 
 *Proof.* `c_j >= 2`, as `M` has no loops and no parallel elements. (i) By (4), `cl(J)` has at most `κ(|J|)` elements. As `D` is a basis of `Q`, `cl(J)` is the intersection of the sets `cl(D\{j})`, `j in D\J`. So an element of `V` outside `cl(J)` is in `D\J`, or it is an element `v` of `B` with `v not in cl(D\{j})` for some `j in D\J`, that is, `v in C(j,B)`. (ii) Let `v in B`. If `v in C(j,B)` for at most one `j in D`, then `v` is a loop of `Q` or parallel to `j` in `Q`, by the same description. This is impossible. So each of the `d-r` elements of `B` is counted at least twice. ∎
 
-## Part 2: rank at most 3, and corank at most 3
+## Part 2: rank at most 3, and corank at most 4
 
 **Rank at most 3.** *If the rank `n` of `M` is at most 3, `M` has a full scheme.* We use parts 3 and 4 of the scheme lemma. Let `N_0` be a basis. For `Y ⊆ V\N_0`, `|Y| = k <= n`, take `g_Y(z) = Σ_{i in N_0} z_iφ_i` with vectors `φ_i in F_2^Y` as follows: all `φ_i = 1` for `k = 1`; a basis of `F_2^Y` for `k = n`; the three nonzero vectors of `F_2^2` for `k = 2`, `n = 3`. If `F` is a basis with `F\N_0 = Y`, then `|N_0\F| = k`, and in each case the `φ_i`, `i in N_0\F`, span `F_2^Y`. The scheme in part 3 of the lemma has one order for each `s in {0,1}^V`.
 
-**Corank at most 3.** By (2) it is enough to treat an irreducible `M` with `r <= 3` and `V != ∅`. By (4) for `Y = V`, `d <= 2r - 1`. So the rank `d - r` is at most `r - 1 <= 2`, and `M` has a full scheme. ∎
+**Corank at most 4.** By (2) it is enough to treat an irreducible `M` with `r <= 4` and `V != ∅`. By (4) for `Y = V`, `r >= 1` and `d <= 2r - 1`. So the rank `d - r` is at most `r - 1 <= 3`, and `M` has a full scheme. For `r <= 3` this uses only Lemma 4 and no computer. ∎
 
 ## Part 3: paving matroids
 
-Let `M` be paving. If the rank or the corank is at most 3, use part 2. If not, the proof of part 1 of [[op-hadwiger-zero-one-skeleton-gap]] attaches one order to each `s in {0,1}^V`, so it gives a full scheme. ∎
+Let `M` be paving. If the rank is at most 3, use part 2. If the corank is 0, every map is a full scheme. In all other cases the proof of part 1 of [[op-hadwiger-zero-one-skeleton-gap]] attaches one order to each `s in {0,1}^V`, so it gives a full scheme. ∎
 
 ## Part 4: almost all matroids
 
@@ -140,7 +156,7 @@ By Section 1.1 of R. Pendavingh and J. van der Pol, *On the number of bases of a
 
 ## Part 5: the finite problem
 
-By (2) it is enough to treat an irreducible `M` with `V != ∅`; let `r` be its corank and `n = d-r` its rank. If `r <= 3` or `n <= 3`, use part 2. So let `r >= 4` and `n >= 4`. We have `d < r(r+1)` by (3).
+By (2) it is enough to treat an irreducible `M` with `V != ∅`; let `r` be its corank and `n = d-r` its rank. If `r <= 4` or `n <= 3`, use part 2. So let `r >= 5` and `n >= 4`. We have `d < r(r+1)` by (3).
 
 **Three lower bounds for `p_B`.** Let `B` be a basis, and `C_j`, `c_j`, `m_j` as in part 1.
 
@@ -166,23 +182,23 @@ as `Σ_v S_v = q` and the logarithm is concave.
 
 **(6)** *If `r >= 11`, then (5) holds.* Let `J = {j in D : c_j >= 3}` and `a = |J|`. By (H), `L(B) >= (4/3)^{r-a} (3/2)^a = (4/3)^r (9/8)^a`.
 
-*`a = 0`.* By Lemma 5 (ii), `n <= r`. By (D) with `x = y = √2-1`, the right side of (5) is at most `1 + 1.763 r`.
+*`a = 0`.* By Lemma 6 (ii), `n <= r`. By (D) with `x = y = √2-1`, the right side of (5) is at most `1 + 1.763 r`.
 
-*`a >= 1`.* By Lemma 5 (i), `n <= 2r + κ(a) - 3a`. We use (D) with `x = √5 - 2`, `y = (√5-1)/2`; here `x + y + xy = 1`, `ln(1/x) < 1.4437` and `ln(1/y) < 0.4813`. So the right side of (5) is at most `R_a(r) = 1 + 2.4063 r + 0.4813 (κ(a) - 3a)`.
+*`a >= 1`.* By Lemma 6 (i), `n <= 2r + κ(a) - 3a`. We use (D) with `x = √5 - 2`, `y = (√5-1)/2`; here `x + y + xy = 1`, `ln(1/x) < 1.4437` and `ln(1/y) < 0.4813`. So the right side of (5) is at most `R_a(r) = 1 + 2.4063 r + 0.4813 (κ(a) - 3a)`.
 
 For `r = 11` (the second row is rounded down, the third one up):
 
 | `a` | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `(4/3)^11 (9/8)^a` | 23.67 | 26.63 | 29.96 | 33.71 | 37.92 | 42.66 | 48 | 54 | 60.75 | 68.34 | 76.88 | 86.49 |
-| bound for the right side | 20.40 | 26.51 | 26.03 | 25.55 | 30.84 | 34.21 | 38.54 | 43.84 | 50.10 | 57.31 | 65.50 | 74.64 |
+| bound for the right side | 20.40 | 26.51 | 26.03 | 25.55 | 25.07 | 34.21 | 38.54 | 43.84 | 50.10 | 57.31 | 65.50 | 74.64 |
 
 Let `r` grow by one. For fixed `a` the left side grows by at least one third of its value, so by more than `7`, and the right side by less than `3`. For `a = r` the left side is `(3/2)^r`; from `(r,r)` to `(r+1,r+1)` it grows by `(3/2)^r/2`, which is more than `43` for `r = 11`, and the right side grows by `2.4063 + 0.4813(2r-1)`, which is less than `13` for `r = 11`. When `r` grows, the first number is multiplied by `3/2` and the second grows by less than 1. ∎
 
-**(7)** *The case `4 <= r <= 10`.* Lemma 5 restricts the numbers `c_j`, `j in D`. If they are ordered, `c_1 <= ... <= c_r`, then `2 <= c_1`, `c_1 + ... + c_r >= 2n`, and `d <= κ(k) + Σ_{i <= r-k} (c_i+1)` for `k = 0,...,r`. For each `r` and each `d` with `r + 4 <= d < r(r+1)` the program `research/artifacts/op-convex/matroid_list.py` computes the smallest value of `L(B)` that these conditions and `c_r <= n` allow, and compares it with the right side of (5). For `n > r` it uses only the bound (H'), which can only make the value smaller.
+**(7)** *The case `5 <= r <= 10`.* Lemma 6 restricts the numbers `c_j`, `j in D`. If they are ordered, `c_1 <= ... <= c_r`, then `2 <= c_1`, `c_1 + ... + c_r >= 2n`, and `d <= κ(k) + Σ_{i <= r-k} (c_i+1)` for `k = 0,...,r`. For each `r` and each `d` with `r + 4 <= d < r(r+1)` the program `research/artifacts/op-convex/matroid_list.py` computes the smallest value of `L(B)` that these conditions and `c_r <= n` allow, and compares it with the right side of (5). For `n > r` it uses only the bound (H'), which can only make the value smaller.
 
-The result: (5) holds for each `B` if `r = 9` or `r = 10`, and also for `4 <= r <= 8`, except possibly for the sizes in the table of the claim. The smallest difference of the two sides, over all sizes with `4 <= r <= 10`, is more than `0.04`. So rounding is not a problem.
+The result: (5) holds for each `B` if `r = 9` or `r = 10`, and also for `5 <= r <= 8`, except possibly for the sizes in the table of the claim. The smallest difference of the two sides, over all sizes with `5 <= r <= 10`, is more than `0.2`. So rounding is not a problem.
 
 By (6) and (7), `M` has a full scheme, or its size is in the table. If it is paving, use part 3. In all other cases `M` is in the finite list: it is irreducible, so it has no loops and no parallel elements, and (4) holds. So `M` has a full scheme by assumption. ∎
 
-**Checks by program.** `research/artifacts/op-convex/strong_rank3_check.py` builds the orders of Lemma 4 and tests the definition of a strong order map. `research/artifacts/op-convex/matroid_num_check.py` checks the numbers in (6), the two simpler conditions of case 1 for `r < 60` and sample values of `d < 3000`, the bounds (H') and (G) against exact values of `p_B` in 120 random cases, and the formula for `N` for uniform matroids with `d <= 8`. `research/artifacts/op-convex/matroid_recursion.py` belongs to an earlier version of part 2, which treated the four-point line and the irreducible matroids of corank 3 one by one; its full schemes were tested without a failure. These are tests of the text, not part of the proof. The program in (7) is part of the proof.
+**Checks by program.** `research/artifacts/op-convex/strong_rank3_check.py` builds the orders of Lemma 4 and tests the definition of a strong order map. `research/artifacts/op-convex/matroid_num_check.py` checks the numbers in (6), the two simpler conditions of case 1 for `r < 60` and sample values of `d < 3000`, the bounds (H') and (G) against exact values of `p_B` in 120 random cases, and the formula for `N` for uniform matroids with `d <= 8`. `research/artifacts/op-convex/matroid_recursion.py` belongs to an earlier version of part 2, which treated the four-point line and the irreducible matroids of corank 3 one by one; its full schemes were tested without a failure. These are tests of the text, not part of the proof. The program in (7), and the programs and the table named in the proof of Lemma 5, are part of the proof.

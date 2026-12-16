@@ -4,7 +4,7 @@ For corank r and d elements, n = d - r, the proof gives a full scheme if for
 each basis B
         L(c) >= 1 + ln D(r, n),        D = Delannoy number,
 where c = (c_1 <= ... <= c_r), c_j = |C(j,B)| - 1, and L(c) is a lower bound
-for 2^r p_B.  The numbers c_j satisfy (Lemma 5)
+for 2^r p_B.  The numbers c_j satisfy (Lemma 6)
     c_j >= 2,
     c_1 + ... + c_r >= 2n,
     d <= kappa(k) + sum of the r-k smallest (c_j + 1),   k = 0..r.
@@ -19,7 +19,7 @@ from math import comb, exp, inf, log
 
 
 def kappa(a):
-    return (0, 1, 3, 5)[a] if a <= 3 else a * a + a - 1
+    return (0, 1, 3, 5, 7)[a] if a <= 4 else a * a + a - 1
 
 
 def delannoy(r, n):
