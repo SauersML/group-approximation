@@ -28,4 +28,7 @@ Landed as `nonhyperlinear-groups-with-few-relators`. Not verified: whether the t
 
 - Is there a finitely presented residually finite Kazhdan group that contains its square? It would make both vertex groups of the amalgam finitely presented and residually finite.
 - Does the tracial criterion hold with one-sided inclusions for `x_1, x_2, x_1^(-1)x_2` and two-sided ones for `y`?
-- Is there a version with finitely many relations and explicit constants, as small cancellation would need?
+- Is there a version with explicit constants, as small cancellation would need? A version with finitely many relations and no constants is immediate by compactness. Let `(A,D)` be a branching pair of Kazhdan groups in
+  `G = <A, D, x_1, x_2, y>`, let `r_1, r_2, ...` be all words in a finite generating set `S` that are trivial in `G`, and let `w = [a,a']` with `a, a' in A`. For every `ε > 0` there are `n` and `δ > 0` such that for
+  every `d` and all unitaries `u_s in U(d)`, `s in S`, with `‖r_i(u) - 1‖_2 ≤ δ` for `i ≤ n`, one has `‖w(u) - 1‖_2 < ε`. Otherwise counterexamples for `n = 1, 2, ...` and `δ = 1/n` would define a homomorphism from
+  `G` to the unitary group of a tracial matrix ultraproduct that does not kill `w`. What is missing is `n` and `δ` as explicit functions of `ε`. This needs the internality of commutants with explicit constants.
