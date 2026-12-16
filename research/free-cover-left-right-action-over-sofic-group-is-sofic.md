@@ -56,6 +56,8 @@ global `Q`-valued coordinate, so the amenability no-go (MLQ3) of
    has full projections needs a **nonsofic** Goursat quotient. In the compiler,
    `(MLF1)` is sofic whenever the Higman host is sofic. On the branches where
    the host contains a nonsofic seed, the question stays open.
-2. **What is not claimed.** The converse, that soficity of `(LR)` forces `Q`
-   sofic, is not known. The one-sided restriction `F ↷ Q` is sofic for every
+2. **The converse.** Soficity of `(LR)` does not force `Q` to be sofic: by
+   [[hyperlinear-groups-are-left-right-sofic]] `(LR)` is sofic for every hyperlinear `Q`,
+   and there are hyperlinear groups that are not sofic
+   ([[dyadic-de-cornulier-thom-group-is-nonsofic]], a preprint result). Whether it forces `Q` to be hyperlinear is not known to us. The one-sided restriction `F ↷ Q` is sofic for every
    `Q` (GKP Theorem 2.19), so any converse must use the commuting right factor.

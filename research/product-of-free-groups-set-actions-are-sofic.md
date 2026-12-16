@@ -95,3 +95,5 @@ finitely presented group. That is
   *Sharpened (lane ex3-pfg-positive):* one may take full projections and `Q`
   finitely presented. `Q` must then not be left-right sofic. In particular it
   is not LEA and has no co-amenable left-right sofic subgroup.
+- **Hyperlinear Goursat quotients (ga-reduced, 2026-12-15).** Done: the action on `(F x F')/L` is sofic whenever the Goursat quotient of `L` is hyperlinear
+  (`hyperlinear-groups-are-left-right-sofic`, consequence 1). This replaces "sofic" by "hyperlinear" in what was known, and a counterexample needs a quotient that is not hyperlinear.

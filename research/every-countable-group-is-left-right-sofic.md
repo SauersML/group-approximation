@@ -50,3 +50,7 @@ equivalent to [[product-of-free-groups-set-actions-are-sofic]].
   `INF` is left-right sofic, e.g. the kernel of a homomorphism onto an amenable
   group, if it is LEA. The Higman construction has not been analyzed for such
   a subgroup.
+- **Hyperlinear groups (ga-reduced, 2026-12-15).** Done: every countable hyperlinear group is left-right sofic (`hyperlinear-groups-are-left-right-sofic`). So a
+  counterexample `Q` is not hyperlinear, which sharpens the fence above, and left-right soficity does not force soficity. The models there are honest actions of `F x F'`, and
+  such models exist only over hyperlinear `Q`. So for the nonhyperlinear groups recorded in this graph, for example the binary Leavitt unit group, only models that are not close to
+  homomorphisms can work.

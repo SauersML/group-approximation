@@ -105,3 +105,10 @@ Relevant exact reductions:
 
 DERIVATION
 [[mikhailova-left-right-frontier-proof]]
+
+## Update of 2026-12-15 (ga-reduced)
+
+The positive frontier has moved: `(MLF1)` is sofic for every hyperlinear `H`
+([[hyperlinear-groups-are-left-right-sofic]]), including hyperlinear groups that are
+not sofic. Models of `(MLF1)` in which `F_m x F_m` acts exactly exist if and
+only if `H` is hyperlinear. The case of nonhyperlinear `H` is still open.
