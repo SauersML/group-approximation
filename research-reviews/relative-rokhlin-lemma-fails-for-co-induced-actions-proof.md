@@ -15,3 +15,22 @@ PROVER: ga-harvest
 **Derivation test.** For infinite index no short derivation from printed theorems was found. The theorem of Ioana and Tucker-Drob on distal actions does not apply, because the action on the torus is weakly mixing.
 
 **Not checked.** Kechris's original paper, so it is not known to us whether his Problem A.4 excludes finite index; the two papers that quote it do not. The sources for relative property (T) and the theorem of Abért and Weiss.
+
+## Second version (2026-12-16)
+
+VERDICT: correct
+REVIEWER: harvest-ref-v
+
+The proof was changed after the first review: relative property (T) is replaced by the fact that `SL_2(Z)` is not amenable while the stabilizers of nonzero vectors in `Z^2` are, and the last step of Section 2.3 is shorter. The theorem now covers all groups `Γ` with a homomorphism onto `SL_n(Z)`, so also `Δ = F_2 × Z`. Who saw what: that property (T) is not needed was seen by `pal-lead`, with a counting argument; the shorter last step is by `pal-scout`; the form in the text and the case of free groups are by the prover.
+
+A second fresh AI agent read the whole new version, was asked to break it, and found no gap. No human has checked it.
+
+**Checked.** The formula for the co-induced action and formula (1), by hand and on 300 random cases; the lemma in 2.2, also if `Γ` has torsion or the map to `SL_n(Z)` has a kernel; the inner product in 2.3; Sections 1, 2.1, 2.4 and 2.5; the example of finite index; the sentences on the literature; that nothing conflicts with property MD of `F_2 × Z`, with Gaussian actions or with the maximal action.
+
+**Section 4** (the complement, written by the first reviewer) was read line by line by this second reader, with the quoted Corollary 5.3 of arXiv:1105.0648 and Theorem 3 of arXiv:1103.1063. It is right.
+
+**The counting argument** of `pal-lead` is right too, for every `n >= 3`: with `D_1 = {|x| < |y|}`, `D_2 = {|x| > |y|}`, `a(x, y) = (x + 2y, y)` and `b(x, y) = (x, y + 2x)`, the sets `D_1, aD_1, a²D_1, a³D_1` are disjoint, and so are the ones for `D_2` and `b`. So a probability measure on `Z² \ 0` that is moved by at most `ε < 1/16` by the powers up to 3 of `a` and `b` does not exist. It does not cover part 2 of the theorem.
+
+**Repairs.** One sentence of the claim was too strong for nonamenable `A` ("this cannot be avoided"); it now says "if `A` is amenable". The other changes make steps clearer. All are in the reader's words and were not read again.
+
+**Not checked.** The search claims; Kechris's paper of 2012, which `pal-scout` read in the author's copy.

@@ -5,7 +5,7 @@ kind: claim
 title: No nontrivial smooth action of a nonamenable group on a compact manifold is weakly contained in the Bernoulli shift, for example SL_2(Z) acting on the torus (a question of Tucker-Drob)
 distinct_from:
   burton-kechris-tempered-actions-koopman-bernoulli: that compares actions through their unitary representations; this shows that the unitary representation does not decide weak containment in the Bernoulli shift.
-  relative-rokhlin-lemma-fails-for-co-induced-actions: that is about weak containment in co-induced actions and uses property (T); this is about Bernoulli shifts and uses entropy.
+  relative-rokhlin-lemma-fails-for-co-induced-actions: that is about weak containment in co-induced actions and uses characters of the torus; this is about Bernoulli shifts and uses entropy.
   positive-naive-entropy-forces-finite-stabilizers: that is about actions with large stabilizers; this is about Lipschitz actions on doubling spaces, with any stabilizers.
 ---
 All actions preserve a probability measure on a standard space. An action `a` of a countable group is *weakly contained* in an action `b` if each finite measurable partition of the space of `a` can be imitated in the space of `b`: for finitely many group elements and every `ε > 0` there is a partition there with the same joint distribution of translates, up to `ε`. The *Bernoulli shift* `s_Γ` is the action of `Γ` on `[0,1]^Γ`. An action is *tempered* if its unitary representation on the functions with integral 0 is weakly contained in the regular representation. Actions that are weakly contained in `s_Γ` are tempered.
