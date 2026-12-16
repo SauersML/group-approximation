@@ -6210,6 +6210,11 @@ import GroupApproximation.TwoTapes.ExactTwoV
 import GroupApproximation.TwoTapes.Exchange
 import GroupApproximation.TwoTapes.ExchangeSplit
 import GroupApproximation.TwoTapes.Extend
+import GroupApproximation.TwoTapes.FirstGroup.Carry
+import GroupApproximation.TwoTapes.FirstGroup.Copies
+import GroupApproximation.TwoTapes.FirstGroup.Data
+import GroupApproximation.TwoTapes.FirstGroup.Main
+import GroupApproximation.TwoTapes.FirstGroup.Slots
 import GroupApproximation.TwoTapes.Frob
 import GroupApproximation.TwoTapes.Generate
 import GroupApproximation.TwoTapes.Half
@@ -6288,7 +6293,12 @@ import GroupApproximation.TwoTapes.Normal
 import GroupApproximation.TwoTapes.Null
 import GroupApproximation.TwoTapes.Ops
 import GroupApproximation.TwoTapes.Orders.Cone
+import GroupApproximation.TwoTapes.Orders.Edges
 import GroupApproximation.TwoTapes.Orders.HNN
+import GroupApproximation.TwoTapes.Orders.Letters
+import GroupApproximation.TwoTapes.Orders.Local
+import GroupApproximation.TwoTapes.Orders.Switch
+import GroupApproximation.TwoTapes.Orders.Tower
 import GroupApproximation.TwoTapes.OrthRep
 import GroupApproximation.TwoTapes.Penalty
 import GroupApproximation.TwoTapes.Perfect.Both

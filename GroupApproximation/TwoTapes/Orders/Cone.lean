@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Group.Subgroup.Ker
 import Mathlib.Algebra.Group.Pi.Basic
+import Mathlib.Algebra.Group.Prod
 import Mathlib.Order.WellFounded
 import Mathlib.SetTheory.Cardinal.Order
 
@@ -13,7 +14,8 @@ left relatively convex).  For `H = ⊥` this is left-orderability (`leftOrderabl
 
 * `RelConvex.comap`: preimages; so the kernel of a homomorphism to a left-orderable group is relatively convex;
 * `RelConvex.map`: towers of subgroups;
-* `LeftOrderable.of_injective`, `LeftOrderable.of_ker`, `LeftOrderable.pi`: subgroups, extensions and products.
+* `LeftOrderable.of_injective`, `LeftOrderable.of_ker`, `LeftOrderable.pi`: subgroups, extensions and products;
+* `LeftOrderable.of_labels`: groups whose elements have labels at the places of a well-ordered set.
 -/
 
 namespace GroupApproximation.TwoTapes.Orders
@@ -190,38 +192,73 @@ theorem LeftOrderable.of_ker {f : M →* L} (h : LeftOrderable L) (hk : LeftOrde
   rw [Subgroup.range_subtype]
   exact relConvex_ker h f
 
-/-- Products of left-orderable groups are left-orderable: look at the first coordinate that is not `1`, in a well-order. -/
-theorem LeftOrderable.pi {I : Type*} (h : LeftOrderable L) : LeftOrderable (I → L) := by
+/-- **Labels.**  Each element of `M` has labels in a left-orderable group, at the places of a well-ordered set `I`, and only `1`
+has all labels `1`.  If the first labels that are not `1` multiply, then `M` is left-orderable. -/
+theorem LeftOrderable.of_labels {I : Type*} [LinearOrder I] [WellFoundedLT I] (h : LeftOrderable L) (lab : M → I → L)
+    (hlab : ∀ a, (∀ i, lab a i = 1) ↔ a = 1)
+    (hmul : ∀ a b i, (∀ j < i, lab a j = 1) → (∀ j < i, lab b j = 1) → lab (a * b) i = lab a i * lab b i) :
+    LeftOrderable M := by
   rw [leftOrderable_iff] at h ⊢
   obtain ⟨C, h⟩ := h
   have h1C : (1 : L) ∉ C := fun h1 => h.not_mem h1 (Subgroup.one_mem _)
-  obtain ⟨r, hr⟩ := exists_wellFoundedLT I
-  refine ⟨{a | ∃ i, a i ∈ C ∧ ∀ j < i, a j = 1}, ⟨?_, ?_, ?_, ?_, ?_⟩⟩
+  refine ⟨{a | ∃ i, lab a i ∈ C ∧ ∀ j < i, lab a j = 1}, ⟨?_, ?_, ?_, ?_, ?_⟩⟩
   · rintro a b ⟨i, hi, hi'⟩ ⟨j, hj, hj'⟩
+    have key : ∀ l, l ≤ i → l ≤ j → lab (a * b) l = lab a l * lab b l := fun l h1 h2 =>
+      hmul a b l (fun m hm => hi' m (hm.trans_le h1)) fun m hm => hj' m (hm.trans_le h2)
     rcases lt_trichotomy i j with h1 | rfl | h1
     · refine ⟨i, ?_, fun l hl => ?_⟩
-      · rw [Pi.mul_apply, hj' i h1, mul_one]; exact hi
-      · rw [Pi.mul_apply, hi' l hl, hj' l (hl.trans h1), mul_one]
-    · refine ⟨i, h.mul hi hj, fun l hl => ?_⟩
-      rw [Pi.mul_apply, hi' l hl, hj' l hl, mul_one]
+      · rw [key i le_rfl h1.le, hj' i h1, mul_one]; exact hi
+      · rw [key l hl.le (hl.trans h1).le, hi' l hl, hj' l (hl.trans h1), mul_one]
+    · refine ⟨i, ?_, fun l hl => ?_⟩
+      · rw [key i le_rfl le_rfl]; exact h.mul hi hj
+      · rw [key l hl.le hl.le, hi' l hl, hj' l hl, mul_one]
     · refine ⟨j, ?_, fun l hl => ?_⟩
-      · rw [Pi.mul_apply, hi' j h1, one_mul]; exact hj
-      · rw [Pi.mul_apply, hj' l hl, hi' l (hl.trans h1), mul_one]
+      · rw [key j h1.le le_rfl, hi' j h1, one_mul]; exact hj
+      · rw [key l (hl.trans h1).le hl.le, hi' l (hl.trans h1), hj' l hl, mul_one]
   · intro x a hx ha
     rw [Subgroup.mem_bot.1 hx, one_mul]; exact ha
   · intro a x ha hx
     rw [Subgroup.mem_bot.1 hx, mul_one]; exact ha
   · rintro a ⟨i, hi, _⟩ ha
-    rw [Subgroup.mem_bot.1 ha] at hi
+    rw [(hlab a).2 (Subgroup.mem_bot.1 ha) i] at hi
     exact h1C hi
   · intro a ha
-    have h1 : ∃ i, a i ≠ 1 := by
+    have h1 : ∃ i, lab a i ≠ 1 := by
       by_contra hno
-      exact ha (Subgroup.mem_bot.2 (funext fun i => not_not.1 fun hi => hno ⟨i, hi⟩))
-    obtain ⟨i, hi, hmin⟩ := WellFounded.has_min (wellFounded_lt (α := I)) {i | a i ≠ 1} h1
-    have h2 : ∀ j < i, a j = 1 := fun j hj => not_not.1 fun hj' => hmin j hj' hj
-    rcases h.total (a i) fun hb => hi (Subgroup.mem_bot.1 hb) with h3 | h3
-    · exact Or.inl ⟨i, h3, h2⟩
-    · exact Or.inr ⟨i, h3, fun j hj => by rw [Pi.inv_apply, h2 j hj, inv_one]⟩
+      exact ha (Subgroup.mem_bot.2 ((hlab a).1 fun i => not_not.1 fun hi => hno ⟨i, hi⟩))
+    obtain ⟨i, hi, hmin⟩ := WellFounded.has_min (wellFounded_lt (α := I)) {i | lab a i ≠ 1} h1
+    have h2 : ∀ j < i, lab a j = 1 := fun j hj => not_not.1 fun hj' => hmin j hj' hj
+    -- the first labels of the inverse
+    have h3 : ∀ j ≤ i, lab a⁻¹ j = (lab a j)⁻¹ := by
+      intro j
+      induction j using WellFoundedLT.induction with
+      | ind j ih =>
+        intro hj
+        have h4 := hmul a a⁻¹ j (fun l hl => h2 l (hl.trans_le hj)) fun l hl => by
+          rw [ih l hl (hl.le.trans hj), h2 l (hl.trans_le hj), inv_one]
+        rw [mul_inv_cancel, (hlab 1).2 rfl j] at h4
+        exact eq_inv_of_mul_eq_one_right h4.symm
+    rcases h.total (lab a i) fun hb => hi (Subgroup.mem_bot.1 hb) with h4 | h4
+    · exact Or.inl ⟨i, h4, h2⟩
+    · exact Or.inr ⟨i, by rw [h3 i le_rfl]; exact h4, fun j hj => by rw [h3 j hj.le, h2 j hj, inv_one]⟩
+
+/-- Products of left-orderable groups are left-orderable: look at the first coordinate that is not `1`, in a well-order. -/
+theorem LeftOrderable.pi {I : Type*} (h : LeftOrderable L) : LeftOrderable (I → L) := by
+  obtain ⟨r, hr⟩ := exists_wellFoundedLT I
+  exact h.of_labels (fun a => a) (fun a => ⟨fun h1 => funext h1, fun h1 i => by rw [h1]; rfl⟩) fun a b i _ _ => rfl
+
+theorem LeftOrderable.prod (h : LeftOrderable L) (k : LeftOrderable M) : LeftOrderable (L × M) := by
+  refine LeftOrderable.of_ker (f := MonoidHom.fst L M) h ?_
+  refine k.of_injective (f := (MonoidHom.snd L M).comp (MonoidHom.fst L M).ker.subtype) ?_
+  rintro ⟨⟨a, b⟩, h1⟩ ⟨⟨a', b'⟩, h2⟩ e
+  have h3 : a = 1 := h1
+  have h4 : a' = 1 := h2
+  have h5 : b = b' := e
+  subst h3 h4 h5
+  rfl
+
+theorem leftOrderable_of_subsingleton [Subsingleton L] : LeftOrderable L := by
+  rw [leftOrderable_iff, Subsingleton.elim (⊥ : Subgroup L) ⊤]
+  exact relConvex_top
 
 end GroupApproximation.TwoTapes.Orders
