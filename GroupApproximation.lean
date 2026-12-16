@@ -6330,9 +6330,11 @@ import GroupApproximation.TwoTapes.Hotel.OpNorm
 import GroupApproximation.TwoTapes.Hotel.Painting
 import GroupApproximation.TwoTapes.Hotel.PaperGroup
 import GroupApproximation.TwoTapes.Hotel.Paths
+import GroupApproximation.TwoTapes.Hotel.Patterns
 import GroupApproximation.TwoTapes.Hotel.Rooms
 import GroupApproximation.TwoTapes.Hotel.Ten
 import GroupApproximation.TwoTapes.Hotel.Thirteen
+import GroupApproximation.TwoTapes.Hotel.Unbeaten
 import GroupApproximation.TwoTapes.Hotel.Usual
 import GroupApproximation.TwoTapes.Hotel.View
 import GroupApproximation.TwoTapes.Hotel.WarmUp
