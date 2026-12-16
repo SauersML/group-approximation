@@ -1,0 +1,2 @@
+# ga-harvest, 2026-12-16 17:38: Sofic entropy after Austin and Meyerovitch: the definitions
+GroupApproximation.SoficEntropy.Defs SoficEntropy.soficEntropy SoficEntropy.itinerary_smul
