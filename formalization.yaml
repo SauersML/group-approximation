@@ -399,8 +399,9 @@ status:
     4.37.0. On 16 December 2026 all files compiled, the theorem was found to
     depend only on the three standard axioms, and leanchecker accepted the 24
     modules other than the Challenge; Mathlib was not checked again (commit
-    3bffdd466, GitHub run 49864275249). Later commits change only README.md and
-    this file. No explicit pair is given.
+    3bffdd466, GitHub run 49864275249). Later commits change the texts and the
+    proofs of three small lemmas that stand in both Challenge.lean and Defs.lean;
+    no definition and no statement was changed. No explicit pair is given.
     Nothing is proved about nV for other n, nor about actions on median graphs,
     nor that 2V is not hyperlinear and not sofic.
   sorry_count: 0

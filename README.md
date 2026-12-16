@@ -10,7 +10,9 @@ that `2V` has property (T).
 **State of the build.** The package builds under Lean 4.37.0. On 16 December 2026, in [run
 49864275249](https://github.com/SauersML/group-approximation/actions/runs/49864275249) (commit `3bffdd466`), all files
 compiled, the theorem was found to depend only on Lean's three standard axioms, and `leanchecker` accepted the 24 modules
-other than the Challenge. Later commits change only this file and `formalization.yaml`.
+other than the Challenge. Later commits change the texts and the proofs of three small lemmas that stand in both
+`Challenge.lean` and `Defs.lean` (`prepend_append`, `exists_prepend`, `IsLocalReplacement.mul`). No definition and no
+statement was changed.
 
 ## The question
 

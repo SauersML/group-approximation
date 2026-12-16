@@ -63,18 +63,25 @@ theorem prepend_append (a b : List Bool) (x : Tape) :
   funext n
   have hl : (a ++ b).length = a.length + b.length := List.length_append
   by_cases hn : n < a.length
-  · have h1 : n < (a ++ b).length := by omega
+  · have h1 : n < (a ++ b).length := by
+      rw [hl]
+      exact Nat.lt_of_lt_of_le hn (Nat.le_add_right _ _)
     rw [prepend_of_lt _ _ h1, prepend_of_lt _ _ hn]
     exact List.getElem_append_left hn
-  · rw [prepend_of_not_lt _ _ hn]
+  · have h0 : a.length ≤ n := Nat.not_lt.mp hn
+    rw [prepend_of_not_lt _ _ hn]
     by_cases hm : n - a.length < b.length
-    · have h1 : n < (a ++ b).length := by omega
+    · have h1 : n < (a ++ b).length := by
+        have h2 := Nat.add_lt_add_left hm a.length
+        rw [Nat.add_sub_of_le h0, ← hl] at h2
+        exact h2
       rw [prepend_of_lt _ _ h1, prepend_of_lt _ _ hm]
-      exact List.getElem_append_right (by omega)
-    · have h1 : ¬ n < (a ++ b).length := by omega
-      rw [prepend_of_not_lt _ _ h1, prepend_of_not_lt _ _ hm]
-      congr 1
-      omega
+      exact List.getElem_append_right h0
+    · have h1 : ¬ n < (a ++ b).length := by
+        have h2 := Nat.add_le_add_left (Nat.not_lt.mp hm) a.length
+        rw [Nat.add_sub_of_le h0, ← hl] at h2
+        exact Nat.not_lt.mpr h2
+      rw [prepend_of_not_lt _ _ h1, prepend_of_not_lt _ _ hm, hl, Nat.sub_add_eq]
 
 /-- If one sequence begins with `c` and with the longer word `w`, then `w` begins with `c`. -/
 theorem prefix_of_prepend_eq {c w : List Bool} {x y : Tape} (h : prepend c x = prepend w y)
@@ -90,10 +97,12 @@ theorem exists_prepend (n : ℕ) (x : Tape) :
   refine ⟨List.ofFn fun i : Fin n ↦ x i, fun k ↦ x (k + n), hl, funext fun k ↦ ?_⟩
   by_cases hk : k < (List.ofFn fun i : Fin n ↦ x i).length
   · rw [prepend_of_lt _ _ hk, List.getElem_ofFn]
-  · rw [prepend_of_not_lt _ _ hk]
+  · have hkn : n ≤ k := by
+      rw [hl] at hk
+      exact Nat.not_lt.mp hk
+    rw [prepend_of_not_lt _ _ hk]
     show x k = x (k - (List.ofFn fun i : Fin n ↦ x i).length + n)
-    congr 1
-    omega
+    rw [hl, Nat.sub_add_cancel hkn]
 
 theorem IsLocalReplacement.mul {f g : Equiv.Perm Square} (hf : IsLocalReplacement f)
     (hg : IsLocalReplacement g) : IsLocalReplacement (f * g) := by
@@ -104,8 +113,10 @@ theorem IsLocalReplacement.mul {f g : Equiv.Perm Square} (hf : IsLocalReplacemen
   obtain ⟨t, v, ht, rfl⟩ := exists_prepend d.length v
   rw [hg' _ _, ← prepend_append a s u, ← prepend_append b t v] at hy
   obtain ⟨h1, h2⟩ := Prod.mk.inj hy
-  obtain ⟨k, hk⟩ := prefix_of_prepend_eq h1.symm (by rw [List.length_append]; omega)
-  obtain ⟨l, hl⟩ := prefix_of_prepend_eq h2.symm (by rw [List.length_append]; omega)
+  obtain ⟨k, hk⟩ := prefix_of_prepend_eq h1.symm (by
+    rw [List.length_append, hs]; exact Nat.le_add_left _ _)
+  obtain ⟨l, hl⟩ := prefix_of_prepend_eq h2.symm (by
+    rw [List.length_append, ht]; exact Nat.le_add_left _ _)
   refine ⟨p ++ s, q ++ t, c' ++ k, d' ++ l, u, v, ?_, fun y z ↦ ?_⟩
   · rw [prepend_append, prepend_append]
   · rw [Equiv.Perm.mul_apply, prepend_append p s y, prepend_append q t z, hg' _ _,
