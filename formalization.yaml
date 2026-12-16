@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    A finitely generated amenable LERF group that is not permutation stable
+  description: >-
+    A finitely generated group is permutation stable (P-stable) if permutations that almost satisfy
+    its relations are close to permutations that satisfy them. Becker, Lubotzky and Thom asked
+    (Stability and invariant random subgroups, Question 8.6) whether every amenable LERF group is
+    P-stable. The answer is no. The group is an explicit central extension of a lamplighter group
+    with lamps in F_2 x F_2, with three generators; its centre is the group of eventually constant
+    sequences over F_2. Maps to finite groups that are multiplicative on any given finite set kill a
+    generator e but not a central element g, while in every action on a finite set g moves at most
+    twice as many points as e; so the group is not P-stable. It is LERF because a finitely generated
+    subgroup meets the centre in a finite group or contains almost all of it, which reduces the claim
+    to finite extensions of subgroups of a lamplighter group. The compared theorem states that a
+    finitely generated, amenable, LERF group that is not permutation stable exists. It uses Mathlib
+    and Lean's three standard axioms only. No claim of priority is made. The text of this submission,
+    this abstract included, was written by Claude (Anthropic).
+  # People only. Never list an AI model, agent or tool in these two fields.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.GR]
+  msc2020: ["20E26", "20F69", "43A07"]
+
+sources:
+  - title: A finitely generated amenable LERF group that is not permutation stable
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: Claude (Anthropic)
+        role: >-
+          AI system that found the argument, wrote the Lean files, the metadata and all text, under the
+          author's direction
+    note: >-
+      Committed to the public repository SauersML/group-approximation on 16 December 2026: a proof that
+      cites a criterion of Becker, Lubotzky and Thom (commit fae3f7c35d, 05:32 UTC) and a direct proof
+      (628ddedf05, 07:35 UTC). Searches of arXiv and the web on 15 and 16 December 2026 found no earlier
+      answer. MathSciNet, zbMATH and Google Scholar were not searched. No claim of priority is made.
+
+  - title: Stability and invariant random subgroups
+    authors: [Oren Becker, Alexander Lubotzky, Andreas Thom]
+    year: 2019
+    type: paper
+    id: https://arxiv.org/abs/1801.08381
+    location: >-
+      Duke Mathematical Journal 168 (2019), 2207-2234; arXiv version 2, Question 8.6, p. 22; section 3
+      for P-stability, section 5 for LERF
+    relationship: background
+    note: >-
+      Question 8.6: "Is every amenable LERF group P-stable?" No theorem of the paper is used in the
+      formal proof.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    BltQuestion86/Challenge.lean states the existence of the group with the definitions of permutation
+    stability, LERF and amenability, and BltQuestion86/Solution.lean proves it from the other modules of
+    the package. No other result of the paper is formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: BltQuestion86.exists_amenable_lerf_not_permutationStable
+      file: BltQuestion86/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-blt-question-8-6.json
+
+automation:
+  methods:
+    - method: agent
+      models: [Claude (Anthropic)]
+      framework: Claude Code
+      tool_setup: Claude Code agents; Lean was compiled on GitHub Actions
+  notes: >-
+    The author directed the work. Claude found the argument and wrote the Lean files, the metadata and
+    all text.
+
+fidelity:
+  divergences: >-
+    Finite generation, which the paper assumes throughout, is written into the statement. Amenability is
+    Foelner's condition; the paper gives no definition. P-stability is stated with tuples of permutations
+    of Fin n for one presentation, so its negation says that every presentation fails. The case n = 0 is
+    allowed, which changes nothing.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    A separate AI agent compared the formal statement with the paper and found it faithful, with the
+    remarks listed under divergences. Other AI agents read the written argument. No human expert has
+    reviewed this work.
+
+alignment:
+  namespace: BltQuestion86
+  statements:
+    - source: Becker-Lubotzky-Thom, arXiv:1801.08381v2, Question 8.6, p. 22
+      lean: BltQuestion86.exists_amenable_lerf_not_permutationStable
+      module: BltQuestion86.Challenge
+      status: proved
+      note: The question is a yes/no question; the theorem gives a counterexample, so the answer is no.
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib. The question and the notion of P-stability are taken from the work of
+  Oren Becker, Alexander Lubotzky and Andreas Thom.
