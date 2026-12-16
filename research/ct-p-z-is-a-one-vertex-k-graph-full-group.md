@@ -10,9 +10,15 @@ artifacts:
 **ESTABLISHED** (lane proof by bh-kourovka; referee PASS on 2026-09-18, conditional on the cited published theorems; see Referee). It rests on four cited theorems, all read
 at source (TeX in the swarm scratchpad `gq/src/kep/` and `gq/src/kourovka/`), plus
 two standard facts about k-graph groupoids that were not re-read (marked below).
-No priority is claimed. An arXiv search (class transpositions, CT(Z)) found no paper
-treating Kourovka 17.59–17.61, and the 21st issue (2026) of the Kourovka Notebook
-still lists all three as unsolved.
+No priority is claimed. The substance is in the cited theorems, above all those of X. Li and
+H. Matui; what is added here is the identification of `CT_P(Z)` with a group they treat.
+
+**Credit.** A. Henriksson, *The class transposition groups CT_P(Z) are of type F∞: an answer to
+Kourovka Notebook Problem 17.61*, Zenodo, doi 10.5281/zenodo.24911235 (7 December 2026), proves
+independently that `CT_P(Z)` is of type `F_∞` for every finite `P`, by the same route: the group is
+the topological full group of the groupoid of a one-vertex higher-rank graph, and Li's theorem
+applies. There the identification is proved by an elementary "table lemma" and not through
+perfectness and simplicity. This page was first committed on 18 September 2026.
 
 ## Statement
 

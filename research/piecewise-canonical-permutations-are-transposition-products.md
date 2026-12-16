@@ -14,6 +14,13 @@ artifacts:
 **ESTABLISHED** (lane proof, not reviewed). It is elementary: it uses only the Chinese
 remainder theorem and the cocycle identity for canonical maps. No priority is claimed.
 
+**Credit.** A. Henriksson proves the same statement independently, also by elementary rewriting, in
+two preprints of 7 December 2026: Zenodo, doi 10.5281/zenodo.24911235 (Section 2, the "table lemma",
+and Remark 4.1(2)) and doi 10.5281/zenodo.24911186 (Proposition 2.2). The statement also follows,
+less directly, from published theorems of X. Li and H. Matui; see
+`ct-z-is-the-rcwa-group-fixing-the-nonnegative-integers`, section Credit. This page was first
+committed in September 2026.
+
 ## Statement
 
 A *box* is a class `r(m) = {r + tm : t ∈ Z}` with `0 ≤ r < m`. For boxes `A = r(m)` and
