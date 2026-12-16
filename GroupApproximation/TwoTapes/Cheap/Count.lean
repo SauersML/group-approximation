@@ -81,8 +81,8 @@ theorem counting {n : ℕ} (hn : 0 < n) {s : σ → UMat d} {r : Fin n → σ �
       exact absurd (hhigh v (funext fun k => isEmptyElim k)) (not_le.2 hv)
     · exact h0
   -- a room in which most of `U` has little energy
-  obtain ⟨i, U₁, hle, hdim₁, hq⟩ := exists_room hpos hn r Λ (l := 12 * (l / 100000)) (c := c) (by positivity)
-    (hc.trans_eq (by ring)) fun v hv => hsum v (by linarith [hlow v hv, msq_nonneg (P * v)])
+  obtain ⟨i, U₁, hle, hdim₁, hq⟩ := exists_room hpos hn r Λ (t := l / 400000) (c := c) (by positivity) hc
+    fun v hv => hsum v (by linarith [hlow v hv, msq_nonneg (P * v)])
   have hcard : 2 * Fintype.card κ < 3 * finrank ℂ U₁ := by
     rw [hdim] at hdim₁ hpos
     omega

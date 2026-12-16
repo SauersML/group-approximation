@@ -64,7 +64,7 @@ room `k + 1` of the text has the number `k` in Lean.
 | First proof: counting quiet matrices | `Hotel.awayOp` | `Hotel/Counting` |
 | its count, from the four steps | `Hotel.counting` | `Hotel/Counting` |
 | its Step 1 | `Hotel.exists_room` | `Hotel/Counting` |
-| its Step 2 | `Hotel.op_double` | `Hotel/CountDouble` |
+| its Step 2 | `Hotel.op_perp`, `Hotel.op_double` | `Hotel/CountDouble` |
 | its Steps 3 and 4 | `Hotel.op_doubled_quiet`, `Hotel.op_look` | `Hotel/CountQuiet` |
 | `G` is not MF, by this proof | `Thirteen.paperGroup_not_mf_by_counting` | here |
 | Pieces, Detail C, for full symmetric lists | `exists_orth` | `OrthRep` |

@@ -1,10 +1,10 @@
 import GroupApproximation.TwoTapes.Hotel.PaperGroup
 
 /-!
-# The numbers of the text: `12`, `1450`, `145000` and `1.5 · 10¹¹`
+# The numbers of the text: `12`, `1450`, `8700` and `1.5 · 10¹¹`
 
 At the end of Detail A the text says: every `s_∞` with `s ∈ S` is a product of at most `5 + 1 + 5 + 1 = 12`
-elements of `S`.  So `K = 1450` will do in the lemma "Copies are free", with `n = 145000` in the first proof and
+elements of `S`.  So `K = 1450` will do in the lemma "Copies are free", with `n = 8700` in the first proof and
 `n = 1.5 · 10¹¹` in the second one.  This file proves it.  The other files only say that some `K` and some `n` do.
 The two values of `n` stand in the proofs of the last two theorems, not in their statements.
 
@@ -14,12 +14,12 @@ The two values of `n` stand in the proofs of the last two theorems, not in their
 | "Copies are free" with `K = (ℓ² + 1) |S|`, for every group as in `Hotel` | `Hotel.copies_free_number` |
 | the same for `G` with `K = 1450`, written out | `Thirteen.paperGroup_copies_free` |
 | the `Λ_i` are averages of finitely many elements of `A` | `Hotel.isAverage_Lam` |
-| the first proof works if `n ≥ 100 K` and `n > 0` | `Hotel.awayOp_of_free` |
-| the first proof, carried out for `G` with `n = 145000` | `Thirteen.paperGroup_not_mf_with_numbers` |
+| the first proof works if `n ≥ 6 K` and `n > 0` | `Hotel.awayOp_of_free` in `Counting` |
+| the first proof, carried out for `G` with `n = 8700` | `Thirteen.paperGroup_not_mf_with_numbers` |
 | the second proof works if `n ≥ 100 K / η` and `n ≥ 10⁶`, where `η = 10⁻⁶` | `Hotel.away_of_free` |
 | the second proof, carried out for `G` with `n = 1.5 · 10¹¹` | `Thirteen.paperGroup_away_with_numbers` |
 
-The proofs are those of `Copies`, `CopiesModels`, `Counting`, `LateRooms` and `End`.  There the numbers are chosen
+The proofs are those of `Copies`, `CopiesModels`, `LateRooms` and `End`.  There the numbers are chosen
 inside the proofs; here they are given from outside.  As in the other files, the room `k + 1` of the text has the
 number `k`.
 -/
@@ -208,12 +208,6 @@ def FreeLists (K : ℝ) (n q : ℕ) : Prop :=
     ∑ i : Fin n, esq (Lamps.fam M fun t => D.copy i (D.s t)) (act M.2 Z (D.Lam q i))
       ≤ K * esq (Lamps.fam M D.s) Z + ε
 
-/-- The same for all matrices `v` in every model that is good enough in operator norm, up to `ε |v| ^ 2`. -/
-def FreeOne (K : ℝ) (n q : ℕ) : Prop :=
-  ∀ ε : ℝ, 0 < ε → ∀ᶠ M in lateOp G, ∀ v : Mat M.1,
-    ∑ i : Fin n, esqOne (Lamps.fam M fun t => D.copy i (D.s t)) (avgLin M.2 (D.Lam q i) v)
-      ≤ K * esqOne (Lamps.fam M D.s) v + ε * msq v
-
 /-- The proof of `copies_free`, with the number `K` in the statement. -/
 theorem exists_freeExact {l : ℕ} (hl : ∀ t, ∃ w : List S, w.length ≤ l ∧ D.inf t = (w.map D.s).prod) (n : ℕ) :
     ∃ q : ℕ, D.FreeExact (((l : ℝ) ^ 2 + 1) * Fintype.card S) n q := by
@@ -331,31 +325,6 @@ theorem copies_free_number (hS : Nonempty S) {l : ℕ}
   obtain ⟨q, hq⟩ := D.exists_freeExact hl n
   have hK : 0 ≤ ((l : ℝ) ^ 2 + 1) * Fintype.card S := by positivity
   exact ⟨q, fun ε hε => (boundedLists G).free_of_exact D hS hK hq hε, D.freeOne_of_exact hS hK hq⟩
-
-/-! ### The first proof, with `n` rooms -/
-
-/-- **The first proof works with every `n ≥ 100 K`.**  If copies are free for `n` rooms with the number `K`, then in
-no model that is good in operator norm the matrix of `c` is near `-1`.  The condition `0 < n` follows from the other one
-if `K > 0`.  This is the proof of `awayOp`. -/
-theorem awayOp_of_free (hS : Nonempty S) {K : ℝ} (hK : 0 ≤ K) {n q : ℕ} (h : D.FreeOne K n q)
-    (hn : 100 * K ≤ n) (hn0 : 0 < n) : Lamps.AwayOp D.c := by
-  obtain ⟨l, hl, h2⟩ := op_double D hS n q n
-  have hl100 : 0 < l / 100 := by positivity
-  have hl4 : 0 < l / 4 := by positivity
-  -- the switch is hidden in the next room
-  have hk : ∀ i : Fin n, n ≠ (i : ℕ) := fun i => i.2.ne'
-  refine awayOp_of_lateOp D.c_sq (fun g => (D.c_comm g).eq) (ε := 1 / 20) (by norm_num) ?_
-  filter_upwards [h (l / 100) hl100, h2, op_turn D n, op_doubled_quiet D hS n q n hk hl, op_look D n hl4]
-    with M m1 m2 m3 m4 m5 hd hc
-  have hnl : 100 * K * l ≤ n * l := mul_le_mul_of_nonneg_right hn hl.le
-  have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hn0
-  have hnl1 : 1 * l ≤ n * l := mul_le_mul_of_nonneg_right hn1 hl.le
-  refine counting (s := Lamps.fam M D.s) (r := fun i => Lamps.fam M fun t => D.copy i (D.s t))
-    (Λ := fun i => avgLin M.2 (D.Lam q i)) (x := M.2 (D.sw n)) (y := fun i => M.2 (D.σ * D.p i))
-    (c := K * l + l / 100) hd hn0 hl (by linarith) (fun v hv => ?_) (m2 (m3 hc)) m4 m5
-  refine (m1 v).trans ?_
-  have h3 := mul_le_mul_of_nonneg_left hv hK
-  linarith
 
 /-! ### The second proof, with `n` rooms -/
 
@@ -487,9 +456,9 @@ theorem paperGroup_copies_free (n : ℕ) : ∃ Λ : Fin n → MonoidAlgebra ℝ 
   exact ⟨fun i => paperHotel.Lam q i, fun i => paperHotel.isAverage_Lam ⟨(false, Five.z)⟩ q i,
     fun ε hε => ⟨h1 ε hε, h2 ε hε⟩⟩
 
-/-- **`n = 145000` rooms will do in the first proof** (the number is in the proof), which shows that `G` is not MF. -/
+/-- **`n = 8700` rooms will do in the first proof** (the number is in the proof), which shows that `G` is not MF. -/
 theorem paperGroup_not_mf_with_numbers : ¬ Text.MF PaperGroup := by
-  obtain ⟨q, _, h⟩ := exists_free 145000
+  obtain ⟨q, _, h⟩ := exists_free 8700
   exact Text.not_mf (paperHotel.awayOp_of_free ⟨(false, Five.z)⟩ (by norm_num) h (by norm_num) (by norm_num))
     paperHotel_c_ne_one
 
