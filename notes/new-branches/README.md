@@ -15,6 +15,8 @@ Short invitations to new questions that came out of this project.
 | [only-two-reasons.md](only-two-reasons.md) | Why can a group not be imitated by finite things? One number, the forcing constant, and three known reasons |
 | [twisted-laplacians.md](twisted-laplacians.md) | How much energy does a mistake cost? Matrices that almost obey the laws of a group act on it like a magnetic field, and the lowest energies tell whether they can be repaired |
 | [laws-of-finiteness.md](laws-of-finiteness.md) | Which laws do finite systems obey that some infinite groups break, and can they be listed? |
+| [the-smallest-table.md](the-smallest-table.md) | How large is the smallest multiplication table that needs a group which finite things cannot imitate? Between 13 and 144 cells |
+| [ten-questions.md](ten-questions.md) | Ten questions a stranger could start on tomorrow, each with a first step |
 | [few-questions-few-equations.md](few-questions-few-equations.md) | How short is a list of equations that only infinity can solve? 232 equations are enough, and three and four questions are enough for a game |
 | [life-after-sofic.md](life-after-sofic.md) | How do we study infinite groups that cannot be approximated? |
 | [tables-that-matrices-cannot-learn.md](tables-that-matrices-cannot-learn.md) | What does a multiplication table cost if the size of the matrices is free? Some finite tables need large blocks, however many small ones are used, and some infinite groups have a list of questions with an error at every size |
