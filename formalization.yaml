@@ -20,10 +20,12 @@ project:
     element without fixed points, where it is 0. The proof is self-contained: no theorem from the
     literature is assumed. It uses the axioms propext, Classical.choice and Quot.sound only.
 
-    A first answer, with a different group, was committed to this repository on 31 August 2026.
-    Ozawa's preprint arXiv:2609.08892 of 8 September 2026 shows that the hyperfinite II_1 factor is
-    not quasidiagonal, which settles Problem X(2) and, as we read it, also gives a negative answer
-    to X(1). The present proof is shorter than our first one. No human expert has reviewed it. This
+    An earlier counterexample, with a different group, was committed to this repository on 30 August
+    2026 as a written proof and on 31 August 2026 as a Lean proof. Ozawa's preprint arXiv:2609.08892,
+    submitted on 8 September 2026, answers Problem X(2) in the negative by a different construction.
+    This also answers X(1), because the trace of the hyperfinite II_1 factor is amenable and, as
+    Schafhauser, Tikuisis and White note, X(2) asks exactly whether that trace is quasidiagonal. The
+    present proof was found in December 2026 and is shorter than our earlier one. No human expert has reviewed it. This
     text was written by Claude (Anthropic).
   authors: [Sauers]
   responsible_maintainers: [SauersML]
@@ -43,16 +45,17 @@ sources:
           found the shorter argument used here, wrote its Lean proof and all prose
       - name: Astra
         role: >-
-          found the first counterexample in this repository, with a different group, using a custom
+          found the earlier counterexample in this repository, with a different group, using a custom
           proof tool
       - name: Codex (OpenAI)
-        role: worked on the Lean proof of that first counterexample
+        role: worked on the Lean proof of that earlier counterexample
     note: >-
-      The first counterexample was committed to the repository SauersML/group-approximation on
-      31 August 2026 (commit 4830b808c, 06:19 UTC). The shorter argument used here was found in
+      The earlier counterexample was committed to the repository SauersML/group-approximation on
+      30 August 2026 as a written proof (commit 94a2c111e) and on 31 August 2026 as a Lean proof
+      (commit 4830b808c, 06:19 UTC). The shorter argument used here was found in
       December 2026. Literature search on 16 December 2026: web searches for amenable traces that are
       not quasidiagonal and for Brown's question; Problem X in arXiv:2506.10902v2; the introduction
-      of arXiv:2609.08892v1; the abstract of arXiv:2609.18793v1. No answer earlier than 31 August 2026
+      of arXiv:2609.08892v1; the abstract of arXiv:2609.18793v1. No answer earlier than 30 August 2026
       was found. MathSciNet and zbMATH were not searched.
 
   - title: "Nuclear C*-algebras: 99 problems"
@@ -87,8 +90,9 @@ sources:
     location: The Theorem in the introduction
     relationship: background
     note: >-
-      Dated 8 September 2026, after our first commit and before the present proof. It settles Problem
-      X(2) and, as we read it, also gives a negative answer to X(1), by a different construction.
+      Submitted on 8 September 2026, after our earlier counterexample and before the present proof. It
+      answers Problem X(2) in the negative by a different construction. This also answers X(1), as the
+      trace of the hyperfinite II_1 factor is amenable.
 
   - title: Quasidiagonal traces need not form a face
     authors: [Mehdi Moradi]

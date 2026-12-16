@@ -46,15 +46,17 @@ Theorem 3.1.6(2)) agrees with Brown's Definition 3.1.1 is not formalized.
 
 ## Priority and related work
 
-A first counterexample, with a different group and a much longer Lean proof, was committed to this
-repository on 31 August 2026 (commit 4830b808c). N. Ozawa, *The hyperfinite II₁ factor is not
-quasidiagonal* ([arXiv:2609.08892](https://arxiv.org/abs/2609.08892), 8 September 2026) settles
-Problem X(2) and, as we read it, also answers X(1), by a different construction. The proof in this
-package was found in December 2026. No answer earlier than 31 August 2026 was found.
+An earlier counterexample, with a different group, was committed to this repository on 30 August 2026
+as a written proof (commit 94a2c111e) and on 31 August 2026 as a Lean proof (commit 4830b808c).
+N. Ozawa, *The hyperfinite II₁ factor is not quasidiagonal*
+([arXiv:2609.08892](https://arxiv.org/abs/2609.08892), submitted 8 September 2026), answers Problem X(2)
+in the negative by a different construction. This also answers X(1), because the trace of the
+hyperfinite II₁ factor is amenable and, as Schafhauser, Tikuisis and White note, X(2) asks exactly
+whether that trace is quasidiagonal. The proof in this package was found in December 2026.
 
 ## How it was made
 
-The first counterexample was found by Astra with a custom proof tool; its Lean proof was written by
+The earlier counterexample was found by Astra with a custom proof tool; its Lean proof was written by
 Codex (OpenAI) and Claude (Anthropic). The shorter argument, the Lean proof and the prose of this
 package were written by Claude (Anthropic) under the direction of Sauers. No human expert has reviewed
 this work. License: Apache-2.0.
