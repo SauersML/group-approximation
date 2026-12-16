@@ -5,7 +5,7 @@ kind: claim
 title: In a linear group, tiles around m elements cost either at most m plus a constant, or at least a constant times m^2, and nothing in between
 distinct_from:
   tile-cost-gap-for-torsion-abelian-groups: that is a gap between polynomial and exponential cost in torsion abelian groups; this is a gap between linear and quadratic cost in all linear groups.
-  wreath-products-with-free-groups-have-cheap-tiles: that asks whether cost is linear exactly if the largest amenable normal subgroup is finite; this answers it for linear groups.
+  wreath-products-with-free-groups-have-cheap-tiles: that asked whether cost is linear exactly if the largest amenable normal subgroup is finite; this answers it for linear groups.
   tiles-of-bounded-size-in-rooted-tree-groups: that gives an exponential bound for finitely generated linear groups; this decides for all linear groups whether the cost is at most m plus a constant or at least quadratic.
 artifacts:
   - research/artifacts/tree-lattices/one-of-three-is-free.svg
@@ -33,7 +33,7 @@ So there is a gap: in linear groups no cost lies between `m + C` and `κ m^2`, f
 
 **Idea.** In a free group one extra element is enough, since a long word leads back inside in only one direction. For matrices replace the ends of the tree by a projective space. Take `d` very contracting elements `z_1, …, z_d` of `SL_d(Z)`. Each of them has a direction, a point in a projective space of dimension `d − 1`. An element `x` can spoil only those directions that lie near one hyperplane, and a hyperplane contains at most `d − 1` of `d` points in general position. So for every `x` one of the `z_i` leads outside. The rest is as for free groups: cover the group from the inside to the outside.
 
-**What it answers.** `wreath-products-with-free-groups-have-cheap-tiles` asks whether an infinite group has linear cost exactly if its largest amenable normal subgroup is finite. For linear groups the answer is yes. Even the stronger form with `m + C` is true for them, which is false in general: `F_2 ≀ Z` has a trivial largest amenable normal subgroup, and no bound `m + C` (`tile-cost-counts-the-factors`).
+**What it answers.** `wreath-products-with-free-groups-have-cheap-tiles` asked whether an infinite group has linear cost exactly if its largest amenable normal subgroup is finite. For linear groups the answer is yes. In general it is no (`amenable-confined-subgroups-make-tiles-expensive`). Even the stronger form with `m + C` is true for them, which is false in general: `F_2 ≀ Z` has a trivial largest amenable normal subgroup, and no bound `m + C` (`tile-cost-counts-the-factors`).
 
 **A more general criterion.** Part 1 follows from a criterion for groups that need not be linear, Theorem A on the proof page: finitely many projective representations over local fields, each strongly irreducible and with contracting elements, and with a finite common kernel. The constant is explicit: the sum of the numbers `d_j − 1` for the dimensions `d_j`, plus 1 if the common kernel is trivial.
 

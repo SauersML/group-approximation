@@ -27,7 +27,7 @@ Let `X` be the Cantor set and `G` a group of homeomorphisms of `X`. Suppose that
 
 ![Rooms and doors](artifacts/tree-lattices/rooms-and-doors.svg)
 
-**Why it matters.** `how-large-must-a-tile-be` asks whether the cost `f_G(m)` is linear in `m` whenever the largest amenable normal subgroup of `G` is finite. Thompson's groups `T` and `V` were named there as the first tests. For `V` the answer is yes. For `T` it is open.
+**Why it matters.** `how-large-must-a-tile-be` asks whether the cost `f_G(m)` is linear in `m` for every countable C*-simple group. Countable groups that contain `V` are C*-simple by a theorem of Le Boudec and Matte Bon (`nonamenable-rigid-stabilizers-give-cstar-simplicity`), and for them the answer is yes. For Thompson's group `T` on the circle a linear bound would have a surprising consequence: Thompson's group `F` would not be amenable (`amenable-confined-subgroups-make-tiles-expensive`).
 
 **Idea.** In a free group one long element sends almost everything towards one end of the tree, and this end shows which copy of the tile an element belongs to. In `V` one point cannot show this, since different elements of `F` may agree near any given point. So take several points `y_1, …, y_s` that tell the elements of `F` apart together, and cut the Cantor set into `s` rooms. An added element `z` presses each room into a tiny spot near its own point. Only a small set `R`, the door, is left over, and `z` stretches it over all the rest.
 
@@ -40,4 +40,4 @@ An element `x` of the group sees the Cantor set in a distorted way. It may see a
 ## Questions
 
 1. Is the completion number `k(V)` finite, that is, is there a constant `C` with `f_V(m) ≤ m + C`? It is infinite for Thompson's groups `F` and `T` (`completing-finite-sets-counts-direct-factors`).
-2. Is `f_T(m)` linear for Thompson's group `T` on the circle?
+2. Is `f_T(m)` linear for Thompson's group `T` on the circle? If Thompson's group `F` is amenable, the answer is no (`amenable-confined-subgroups-make-tiles-expensive`).
