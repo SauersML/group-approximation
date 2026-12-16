@@ -27,9 +27,12 @@ groups are sofic. The case `k = 4`, the length of Higman's own group, stays open
 
 ## Why these groups
 
-No group is known to be non-sofic. The source calls Higman's group (`k = 4`,
-`m = 2`) a candidate, because it contains a free group and has no nontrivial
-finite quotients. Higman's groups with `k ≥ 5` generators (`m = 2`) have no
+In 2019, when no non-sofic group was known, the source called Higman's group
+(`k = 4`, `m = 2`) a candidate, because it contains a free group and has no
+nontrivial finite quotients. Non-sofic groups have been constructed since (OpenAI,
+"Nonsofic groups exist", August 2026; H. Sandhu and A. Thom, arXiv:2610.24836v1).
+For Higman's group the question is still open (S. P. Fisher, G. Gardam and
+P. Sánchez-Peralta, arXiv:2611.34571v1, introduction). Higman's groups with `k ≥ 5` generators (`m = 2`) have no
 nontrivial finite quotients either (I. Soroko and N. Vaskou, arXiv:2604.27526v2,
 Section 1). The source splits the groups with `k ≥ 4` as amalgams over a free
 group of rank two. That subgroup is not amenable, so the theorem that amalgams of

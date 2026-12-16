@@ -1,5 +1,8 @@
 # Higman-type groups on five or more generators are sofic (partial answer; four stays open)
 
+> **Status: work in progress.** The Lean files have not all compiled yet. Until this note is gone, read every
+> statement below about the Lean proof as the aim and not as a checked fact.
+
 For `k ≥ 5` and `m ≥ 2` this package proves in Lean that the group
 
     ⟨ a_1, …, a_k | a_i⁻¹ a_(i+1) a_i = a_(i+1)^m,  i modulo k ⟩
@@ -20,8 +23,12 @@ This package gives a **partial answer**: the groups are sofic for all `k ≥ 5` 
 `k = 4`, which contains Higman's own group, stays open.** The sentence is a remark in the paper, not a
 numbered problem.
 
-Why these groups: no group is known to be non-sofic, and the paper calls Higman's group (`k = 4`, `m = 2`) a
-candidate, because it contains a free group and has no nontrivial finite quotients. Higman's groups with
+Why these groups: in 2019, when no non-sofic group was known, the paper called Higman's group (`k = 4`, `m = 2`)
+a candidate, because it contains a free group and has no nontrivial finite quotients. Non-sofic groups have been
+constructed since (OpenAI, *Nonsofic groups exist*, August 2026; H. Sandhu and A. Thom, arXiv:2610.24836v1). For
+Higman's group the question is still open: "As far as the authors are aware, whether these groups are sofic is
+still an open question" (S. P. Fisher, G. Gardam and P. Sánchez-Peralta, arXiv:2611.34571v1, introduction, on
+Higman's group and Deligne's group). Higman's groups with
 `k ≥ 5` generators have no nontrivial finite quotients either (I. Soroko and N. Vaskou, arXiv:2604.27526v2,
 Section 1).
 
@@ -29,8 +36,10 @@ Section 1).
 
 On 15 December 2026 we searched arXiv (abstracts on Higman groups, and on sofic groups together with
 amalgams, HNN extensions, Baumslag–Solitar groups or one-relator groups), the papers that cite the source
-according to Semantic Scholar and OpenAlex, and the web. We found no earlier proof. Searches can miss work, and
-no claim of priority is made. The nearest results we found do not cover these groups in an evident way:
+according to Semantic Scholar and OpenAlex, and the web. A separate search on 16 December 2026 covered zbMATH
+Open, OpenAlex full text from 2024 on, Zenodo, MathOverflow and the Kourovka Notebook. We found no earlier proof
+and no disproof. MathSciNet and Google Scholar were not searched. Searches can miss work, and no claim of
+priority is made. The nearest results we found do not cover these groups in an evident way:
 
 * Amalgams, and more generally graphs of groups, are sofic if the vertex groups are sofic and the edge groups
   are amenable (Elek–Szabó, Păunescu; Ciobanu–Holt–Rees, arXiv:1212.2739, Theorem 1.2). The groups here split
@@ -89,7 +98,7 @@ Lean proof and all text, this file included. A first proof, by a theorem on amal
 more general exponents; cutting the cycle at `a_1` and `a_3`, and a wreath product with `a_3` as its lamps,
 come from it. Both proofs are in the repository
 [SauersML/group-approximation](https://github.com/SauersML/group-approximation). Two separate AI agents checked the
-written version of the proof given here, and a third compared the formal statement with the paper. No human expert has
+written version of the proof given here. No human expert has
 reviewed this work.
 
 Released under the Apache License 2.0; see [`LICENSE`](LICENSE).

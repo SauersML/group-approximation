@@ -11,9 +11,10 @@ project:
     rotation a_i -> a_(i+1). For m = 2 these are Higman's groups with k generators. Kassabov,
     Kuperberg and Riley (2019) write, in a remark, that they do not know whether these groups are
     sofic for k >= 4. The theorem is a partial answer: it settles k >= 5. The case k = 4, which
-    contains Higman's own group, stays open. No group is known to be non-sofic, and Higman's group
-    is a candidate because it has no nontrivial finite quotients; for m = 2 the groups with k >= 5
-    have none either.
+    contains Higman's own group, stays open. In 2019, when no non-sofic group was
+    known, that paper called Higman's group a candidate; it has no nontrivial finite quotients, and
+    for m = 2 the groups with k >= 5 have none either. Non-sofic groups have been constructed since
+    (OpenAI, August 2026; Sandhu and Thom, arXiv:2610.24836).
     The proof writes down finite sets with permutations on which the relations hold at almost
     every point and every nontrivial word moves almost every point. Odometers on a circle of
     digits model BS(1,m); they are stacked along common generators; an extra coordinate with
@@ -50,7 +51,9 @@ sources:
       product with a_3 as its lamps are taken from it. On 15 December 2026 we searched arXiv
       abstracts (Higman groups; sofic groups with amalgams, HNN extensions, Baumslag-Solitar or
       one-relator groups), the papers citing the source below according to Semantic Scholar and
-      OpenAlex, and the web, and found no earlier proof. A search can miss work, and this is not a
+      OpenAlex, and the web. A separate search on 16 December 2026 covered zbMATH Open, OpenAlex full
+      text from 2024 on, Zenodo, MathOverflow and the Kourovka Notebook. We found no earlier proof;
+      MathSciNet and Google Scholar were not searched. A search can miss work, and this is not a
       certification of priority. README.md lists the nearest results.
 
   - title: Soficity and variations on Higman's group
@@ -113,9 +116,8 @@ fidelity:
 review:
   status: agent-reviewed
   notes: >-
-    Two separate AI agents checked the written proof and found it correct up to wording, and a third
-    compared the formal statement with the paper and found it faithful. No human expert has reviewed
-    this work.
+    Two separate AI agents checked the written proof and found it correct up to wording. No human
+    expert has reviewed this work.
 
 alignment:
   namespace: HigmanSofic
