@@ -13,3 +13,5 @@ groups; each entry in the list. The first referee also checked by a script that 
 
 Weakest point: part 4 and the paragraph on hyperbolic groups are the most compressed. The outside facts are standard: cyclic
 centralizers in torsion-free hyperbolic groups, finite generation of Kazhdan groups, `cd Z^n = n`.
+
+Added later on 2026-12-15: the paragraph "Relation to compression defects" in the claim was written after this review. Another fresh AI referee (ga-nonsofic-referee-10) tried to break its short proof and found it correct. They tested by hand that it fails without `D^(x_1^(-1) x_2) ≤ A` and without `A^y ≤ D`, and checked explicit elements of Thompson's `V` by a script.
