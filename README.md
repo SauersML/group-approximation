@@ -6,9 +6,6 @@ generated subgroup is an intersection of subgroups of finite index. O. Becker, A
 A. Thom asked whether every amenable LERF group is P-stable. This package contains a Lean proof that
 the answer is no, by an explicit group with three generators.
 
-**Status: the Lean files have not passed a complete build yet.** This line will be replaced when they
-have.
-
 ## The question
 
 O. Becker, A. Lubotzky, A. Thom, *Stability and invariant random subgroups*, Duke Math. J. 168 (2019),

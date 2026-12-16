@@ -99,7 +99,8 @@ theorem firstLetter_mul (i : Fin 2) (x : FreeGroup (Fin 2)) (hx : firstLetter x 
       obtain ⟨j, b⟩ := a
       cases b
       · rfl
-      · exact absurd h2 (by decide)
+      · change true = false at h2
+        cases h2
     change List.head? (if i = a.1 ∧ true = !a.2 then l else (i, true) :: a :: l) = _
     rw [ite_eq_right h1]
     rfl
