@@ -70,10 +70,9 @@ related_formalizations: []
 
 status:
   scope: >-
-    In the build of commit 7cd80f17d Lean accepted all files of the proof, including Solution.lean, and
-    reported one error in the test file ModelTests.lean, which was then repaired. This commit is the
-    first one that is built with the repair; the run of the workflow for this commit shows whether the
-    build is complete and prints the axioms. No further work is planned (16 December 2026).
+    The build is complete (16 December 2026): commit 52a2b3bcc, Lean 4.37.0, workflow run 49849062718.
+    Lean accepted every file, and the theorem depends only on the three standard axioms. Later commits
+    changed only text. The registry's preflight has not been run.
     BltQuestion86/Challenge.lean states the existence of the group with the definitions of permutation
     stability, LERF and amenability, and BltQuestion86/Solution.lean proves it from the other modules of
     the package. No other result of the paper is formalized.
@@ -117,7 +116,7 @@ alignment:
     - source: Becker-Lubotzky-Thom, arXiv:1801.08381v2, Question 8.6, p. 22
       lean: BltQuestion86.exists_amenable_lerf_not_permutationStable
       module: BltQuestion86.Challenge
-      status: proof files accepted by Lean in the build of 7cd80f17d; complete build, see the run of this commit
+      status: proved
       note: The question is a yes/no question; the theorem gives a counterexample, so the answer is no.
 
 acknowledgements: >-

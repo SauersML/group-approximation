@@ -6,11 +6,10 @@ generated subgroup is an intersection of subgroups of finite index. O. Becker, A
 A. Thom asked whether every amenable LERF group is P-stable. This package contains a Lean proof that
 the answer is no, by an explicit group with three generators.
 
-**Status (16 December 2026).** In the build of commit 7cd80f17d (Lean 4.37.0) Lean accepted all files
-of the proof, including `Solution.lean`, and reported one error in the test file `ModelTests.lean`.
-That test was then repaired. This commit is the first one that is built with the repair: the run of
-the workflow `Palomar package` for this commit shows whether the build is complete, and prints the
-axioms of the theorem. No further work on the package is planned.
+**Status (16 December 2026).** The build is complete: commit 52a2b3bcc, Lean 4.37.0, run 49849062718 of
+the workflow `Palomar package`. Lean accepted every file, and the theorem depends only on `propext`,
+`Classical.choice` and `Quot.sound`. Later commits changed only this text and `formalization.yaml`. The
+registry's preflight has not been run. No further work on the package is planned.
 
 ## The question
 
