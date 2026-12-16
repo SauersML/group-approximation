@@ -14,6 +14,9 @@ Let `H = L_(F_2)(1,2)^x`. Then `H` is not linear sofic over `C`, nor over any ot
 `H` is finitely presented, infinite, simple and has property (T) (`binary-leavitt-is-fp-simple-kazhdan-nonhyperlinear`). It is not
 sofic (`openai-leavitt-unit-nonsofic`) and not hyperlinear (`binary-leavitt-unit-group-is-not-hyperlinear`).
 
+**What it rests on.** Besides the step named under Attribution, whose proof is written out in this graph, the proof uses that commutants of Kazhdan groups are
+internal (Liu, manuscript of September 2026; Alekseev--Liu--Thom, arXiv:2609.37761). These are 2026 preprints, not refereed as far as we know.
+
 **What stays open for `H`.** Rank models over finite fields: in each fixed characteristic `p` (for `p = 2` see
 `binary-leavitt-unit-group-is-f2-linear-sofic`), and in characteristic tending to infinity. If all of these are excluded,
 `H` is not weakly sofic (`fp-simple-weak-soficity-is-finite-field-linear-soficity`).

@@ -10,7 +10,10 @@ distinct_from:
   linear-sofic-group-algebra-is-stably-finite: that gives stable finiteness from linear soficity over one field; this is the existence of a group escaping every positive characteristic, for which non-stable-finiteness of every F_p[G] is one sufficient certificate.
 ---
 
-**OPEN.** Some countable `G` is not `F_p`-linear sofic for any prime `p`.
+**SETTLED (2026-12-15), given a preprint.** `not-linear-sofic-in-any-char-p-via-direct-finiteness` proves it from the theorem of Mghirbi and Douglas,
+arXiv:2611.04599, which is not refereed as far as we know. The text below was written while this was open.
+
+Some countable `G` is not `F_p`-linear sofic for any prime `p`.
 - Equivalently, for every prime `p` some `G_p` is not `F_p`-linear sofic. The free product of the `G_p` is a single
   witness, and it can be taken two-generator simple.
 - Definitions are on `root-splits-into-large-and-fixed-characteristic-witnesses`.

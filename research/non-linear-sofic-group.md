@@ -14,6 +14,8 @@ distinct_from:
   of Gabor Elek", 14 December 2026, not refereed): `non-linear-sofic-group-via-elek`.
 - Finitely presented simple witness: the unit group of the binary Leavitt algebra, `non-linear-sofic-group-via-binary-leavitt`.
 - Both routes share one step, `char-two-elementary-rank-models-give-unitary-models`, whose proof is written out in this graph.
+- Both also need that a certain group has no faithful, or no nontrivial, unitary matrix models. That rests on the theorem that commutants of Kazhdan groups are
+  internal (Liu, manuscript of September 2026; Alekseev--Liu--Thom, arXiv:2609.37761), which no journal has refereed as far as we know.
 
 The text below and the comparison lines above were written while this was open.
 

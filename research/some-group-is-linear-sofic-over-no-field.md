@@ -13,6 +13,10 @@ distinct_from:
 There is a countable group `W` such that for every field `K`, `W` does not embed in any metric ultraproduct of the groups `GL_n(K)` with the normalized rank
 distance.
 
+**What it rests on.** Two theorems from 2026 preprints that are not refereed as far as we know. In characteristic zero: commutants of Kazhdan groups are internal
+(Liu; Alekseev--Liu--Thom, arXiv:2609.37761), through `binary-leavitt-units-not-char-zero-linear-sofic`. In positive characteristic: direct finiteness fails for some
+group algebra in every positive characteristic (Mghirbi--Douglas, arXiv:2611.04599).
+
 **What it does not say.** The field is fixed along the ultraproduct. The group `W` may still have rank models over finite fields whose characteristic tends to infinity. That is the only
 way left for `W` to be weakly sofic through rank models, and excluding it for some group is
 `non-large-characteristic-linear-sofic-group-exists`, which is open.
