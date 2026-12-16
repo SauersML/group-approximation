@@ -2,7 +2,7 @@
 rg: 2
 id: end-shift-codings-of-q-inputs-need-fp-rf-semilocal-vertex-groups
 kind: claim
-title: The end shift of a cocompact locally finite tree with finitely generated vertex stabilizers is an SFT over the acting group; if that group and the edge stabilizers are finitely presented, and it contains (Q,+) and acts topologically freely on the ends, some vertex stabilizer is a finitely presented residually finite group containing a semilocalization Z_(S) of Z
+title: The end shift of a cocompact locally finite tree with finitely generated vertex stabilizers is an SFT over the acting group; if that group and the edge stabilizers are finitely presented, and it contains (Q,+) and acts topologically freely on a nonempty space of ends, some vertex stabilizer is a finitely presented residually finite group containing a semilocalization Z_(S) of Z
 distinct_from:
   free-group-boundary-shifts-are-quantum-rigid: that codes the end shift over a group whose Cayley graph is the tree (finite stabilizers); this codes it over any finitely generated group acting cocompactly on a locally finite tree with finitely generated vertex stabilizers, which is what an input containing (Q,+) needs, since its vertex stabilizers are necessarily infinite.
   z-localized-embeds-in-fp-rf-group: that is the OPEN question whether some Z_(l) lies in a finitely presented residually finite group, needed by three gq host routes; this shows that the boundary route to (★′), with finitely presented edge stabilizers, needs the weaker semilocal form for every input containing (Q,+), so a refutation of the semilocal form kills four routes, the boundary route only in that case.
@@ -15,7 +15,7 @@ reviewed; no priority claimed).
 
 **Correction (2026-12-16).** Parts 2 and 6 assumed only finitely generated edge stabilizers. Finite presentation of the vertex
 groups follows from that of the whole group only if the edge groups are finitely *presented*
-(`self-similar-wreath-amalgams-are-fp`). The hypothesis is now stated. Part 5 had it already. The proof of part 2 and the sentences below that used the false version were repaired on the same day, after a second reading. Without the hypothesis we do not know whether they hold.
+(`self-similar-wreath-amalgams-are-fp`). The hypothesis is now stated. Part 5 had it already. The proof of part 2 and the sentences below that used the false version were repaired on the same day, after a second reading. Without the hypothesis we do not know whether they hold. A third reader then found that parts 2 and 4 are false for a finite tree, which has no ends (example: one vertex, and `Λ` a finitely presented group containing `(Q,+)`). Part 2 now assumes that `T` is infinite, and some sentences in the last three sections that said more than is proved were corrected.
 
 **Correction (same day, lane bh-gln-tracka).**
 - Part 1 duplicates item 1 of `locally-finite-tree-end-shifts-are-quantum-rigid-sfts` (bh-star-a, f2bfa4b84), landed
@@ -45,7 +45,7 @@ groups follows from that of the whole group only if the edge groups are finitely
    action on `∂T` is.
 2. **Vertex groups.** Suppose in addition that:
    - `Λ` and the edge stabilizers are finitely presented;
-   - `Λ` acts topologically freely on `∂T`;
+   - `T` is infinite, so that `∂T` is not empty, and `Λ` acts topologically freely on `∂T`;
    - `Λ` contains a nonzero subgroup `A_0` of `(Q,+)` that is `ℓ`-divisible for every prime `ℓ > d`.
 
    Then some vertex stabilizer `Λ_v` is a finitely presented residually finite group containing a copy of `Z_(S)`,
@@ -58,13 +58,13 @@ groups follows from that of the whole group only if the edge groups are finitely
    stabilizers (the hypotheses of BLIW Theorem A), and let `Λ` contain `A_0` as in 2. Then some vertex stabilizer is
    a finitely presented residually finite group containing `Z_(S)`, `S` the primes `≤ d`. So the BLIW method applied
    to `GL_n(Q)`, `Aff(Q)`, `U_3(Q)` or `(Q,+)` presupposes (SL) below, whatever the tree.
-6. **Splittings cannot create (SL).** Let `Λ = π_1(𝕐)` for a finite graph of groups with all edge groups of finite
+6. **Splittings with finitely presented edge groups of finite index cannot create (SL).** Let `Λ = π_1(𝕐)` for a finite graph of groups with all edge groups of finite
    index in the adjacent vertex groups, and suppose `Λ` is residually finite and contains `Z_(S)` for a finite set
    `S`. Then some vertex group, which is residually finite and is finitely presented if `Λ` and the edge groups
    are, contains `Z_(S')` with `S' = S ∪ {primes ≤ d}`. So a finitely presented (SL) witness built as such a
-   graph of groups with finitely presented edge groups already has one among its vertex groups. Only splittings with edge groups of infinite index,
-   where `Z_(S)` can be an ascending union of edge groups along a ray (`z-localized-fixes-a-vertex-or-end-of-every-tree`),
-   can produce new divisibility.
+   graph of groups with finitely presented edge groups already has one among its vertex groups. Splittings with edge groups of finite index can add divisibility only at
+   primes `<= d`, as `BS(1,m)` does. New divisibility at primes above `d` needs edge groups of infinite index,
+   where `Z_(S)` can be an ascending union of edge groups along a ray (`z-localized-fixes-a-vertex-or-end-of-every-tree`).
 
 ## Proof
 
@@ -101,11 +101,11 @@ its image, which is `X_T`.
   groups are finitely presented by hypothesis, and a group that contains a finitely presented subgroup of finite
   index is finitely presented.
 
-So every `Λ_v` that contains an edge group is finitely presented. If the quotient graph has no edge, then `T` is a
-single vertex and `Λ_v = Λ`.
+In part 2 the tree is infinite and connected, so every vertex lies on an edge, and every `Λ_v` is finitely presented.
+(In part 6 the quotient graph may have no edge. Then the only vertex group is `Λ` itself.)
 
 **2, residual finiteness.**
-- If `γ ≠ 1` acted trivially on `T`, then `Fix(γ) = ∂T` would be open, contradicting topological freeness. So `Λ`
+- If `γ ≠ 1` acted trivially on `T`, then `Fix(γ) = ∂T` would be open and not empty, contradicting topological freeness. So `Λ`
   acts faithfully on `T`.
 - Hence `Λ_v` embeds in `Aut(T)_v`, which is profinite because `T` is locally finite: it is the inverse limit of its
   actions on the balls around `v`.
@@ -152,7 +152,8 @@ quotient: it is generated by divisible root subgroups
 - *An acting group.* An fp group `Λ` acting cocompactly on a locally finite tree with finitely generated vertex
   stabilizers and finitely presented edge stabilizers, and containing `PGL_2(Q)` or `GL_n(Q)`. It cannot contain `St_10(R_L)`, so it is not the explicit
   overgroup of Problem 2.7.
-- *Its vertex groups.* They are fp residually finite groups containing `Z_(S)`. So the alternative implies the
+- *Its vertex groups.* They are fp and residually finite, and one of them contains `Z_(S)`. So the alternative, with
+  finitely presented edge stabilizers, implies the
   **semilocal form** of `z-localized-embeds-in-fp-rf-group`:
 
   > **(SL)** some finitely presented residually finite group contains `Z_(S)` for some finite set `S` of primes.
@@ -167,21 +168,21 @@ quotient: it is generated by divisible root subgroups
 
 **Consequences, either way.**
 - *If (SL) is false:* no locally finite tree boundary with finitely presented edge stabilizers carries any input containing `(Q,+)`, which with
-  `gl-n-q-fixes-a-vertex-in-free-splittings` leaves the (IE) emitter gate or programmable (gate 3) rigidity as the
-  only sources of (★′) for 5.3(5).
+  `gl-n-q-fixes-a-vertex-in-free-splittings` leaves the (IE) emitter gate, programmable (gate 3) rigidity, and trees whose edge
+  stabilizers are not finitely presented as the sources of (★′) for 5.3(5) that are still considered here.
 - *If (SL) holds* with enough structure to contain `PGL_2(Z_(p))` compatibly with its action on the rooted tree:
   5.3(5) for `n = 2` reduces to rigidity of one tree end shift plus E3′.
 
 ## Lesson for general BH
 
-A tree boundary is minimal and topologically free for free, and it is an SFT exactly when vertex stabilizers are
-finitely generated. For inputs that fix points of trees (Kazhdan inputs) or divide by infinitely many primes
+The end shift of a tree is minimal, or topologically free, when the action on the ends is, and it is an SFT if the
+vertex stabilizers are finitely generated. For inputs that fix points of trees (Kazhdan inputs) or divide by infinitely many primes
 (divisible inputs), the boundary route therefore moves the whole input problem into the vertex groups. They must be
 residually finite, and finitely presented if the group and the edge stabilizers are, and must carry the input's divisibility or its (FA) part. Residual
 finiteness is forced by topological freeness on the boundary. So a boundary SFT turns BH for such an input into an
 RF Higman-embedding problem for its vertex part:
 - impossible for Kazhdan inputs without finite quotients (part 4);
-- equal to (SL) for divisible inputs, if the edge stabilizers are finitely presented.
+- at least as hard as (SL) for divisible inputs, if the edge stabilizers are finitely presented.
 
-This is the precise sense in which compression codings "need an infinite emitter": finite valence plus finite
-generation forces residually finite vertex groups.
+This is the precise sense in which compression codings "need an infinite emitter": finite valence plus a
+faithful action forces residually finite vertex groups.

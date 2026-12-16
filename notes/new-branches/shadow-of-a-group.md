@@ -41,6 +41,7 @@ The full table, by ga-reduced, is `visible-quotient-permanence-table`: products,
 - *Safe subgroups.* If `N` is as in Theorem 1 and `G/N` is sofic, then `G` is sofic.
 - *Hidden stays hidden nearby.* If `w` is hidden in a finitely generated group `G`, then finitely many relations of `G` already hide it. So `w` is hidden or trivial in every group with the same generators in which these relations hold, in particular in all groups near `G` in the space of marked groups. (This is the compactness argument behind `sofic-radical-linear-action-criterion`.)
 - *No algorithm.* No algorithm decides from a finite presentation whether something is hidden: "sofic" passes to subgroups and fails for some finitely presented group, so the Adian--Rabin theorem applies.
+- *A shadow for subgroups.* The dominion of a subgroup `H` of `G` (Isbell) is the set of elements of `G` at which two homomorphisms from `G` to groups in `P` agree whenever they agree on `H`. For all groups it is `H` itself. For sofic and for hyperlinear groups it can be larger, even all of `G` (`sofic-groups-have-nonsurjective-epimorphisms`): then finite copies of `H` decide what happens outside `H`.
 - *Everything can be hidden.* The typical countable group is simple and has trivial shadow (`typical-countable-group-has-no-shadow`, programme F).
 
 ### How strongly is it hidden?

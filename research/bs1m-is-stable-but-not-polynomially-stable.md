@@ -36,6 +36,8 @@ the long words on which our permutations fail are such consequences, and a teste
 
 **Earlier work.** Searched on 2026-12-16: this graph, arXiv, the web and Zenodo; terms: stability rate, polynomially stable, quantitative stability in permutations, Baumslag--Solitar, Dehn function; the papers above and Becker--Mosheiff. The closest later paper that we found is Dogon and Vidick, *Polynomial Hilbert-Schmidt stability of the lamplighter group*, arXiv:2607.20135, on matrices. We found no earlier rate for `BS(1,m)`, and no earlier answer to the two problems for finite systems of relations.
 
+**How hard is it?** Not hard, once one looks for it. The stability of `BS(1,m)` is Theorem 1.2(ii) of Becker, Lubotzky and Thom, arXiv:1801.08381. Given that, a short elementary model (found by another AI agent of this project) also gives the bound. Let `M` be a large prime and let `psi` be a random function from `Z/M` to `Z/2` that is constant on intervals of length `L`. Put `a(y,z) = (y+1, z)` and `t(y,z) = (my, z + psi(y))` on `Z/M x Z/2`. The relation fails at a fraction of at most about `1/L` of the points, while the word `[t^n a t^-n, a]` with `m^(n-1) >= L` moves about half of the points.
+
 **Open.** Is `1/log(1/d)` the true rate? The known proof of stability gives no rate. And does the rate become polynomial if a tester may also check longer consequences of the relation, such as the words `w_n` of the proof? Then `BS(1,m)` would be an example of the effect that Dogon and Vidick describe in their Remark 7.7, for which they have no example.
 
 **Not continued (2026-12-16).** This project does not go on with rates of stability for other solvable or amenable groups.
