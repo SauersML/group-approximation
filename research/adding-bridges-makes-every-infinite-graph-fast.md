@@ -17,11 +17,11 @@ artifacts:
 
 ## Statement
 
-**1. (Few bridges are enough.)** Let `G` be an infinite connected graph of bounded degree, and let `E` be a set of vertices that is spread evenly. Then there is a matching `B` with all ends in `E` such that `G + B` is fast.
+**1. (Few bridges are enough.)** Let `G` be an infinite connected graph of bounded degree, and let `E` be a set of vertices that is spread evenly. Then there is a matching `B` with all ends in `E` such that `G + B` is fast. The matching is constructed, not random: the statement is that good bridges exist, not that most choices are good.
 
 **2. (Holes cannot be repaired.)** Let `G` be transitive, and let `E` be a set of vertices that is not spread evenly. Let `B` be any set of bridges with all ends in `E`, also many at one vertex, such that all degrees of `G + B` are finite. Then `ρ(G + B) ≥ ρ(G)`. In particular, if `G` is amenable, then `ρ(G + B) = 1`.
 
-**3. (As fast as possible.)** Let `G` be transitive. The *tree of copies* `Ĝ` consists of infinitely many copies of `G` and of bridges between them, one at each vertex, such that the copies are connected like the vertices of a tree. (If `G` is a Cayley graph of a group `Γ`, this is the Cayley graph of the free product `Γ * ℤ/2`.) Then `ρ(G + B) ≥ ρ(Ĝ)` for every perfect matching `B`, and there is a perfect matching `B` with
+**3. (As fast as possible.)** Let `G` be transitive. The *tree of copies* `Ĝ` consists of infinitely many copies of `G` and of bridges between them, one at each vertex, such that the copies are connected like the vertices of a tree. (If `G` is a Cayley graph of a group `Γ`, this is the Cayley graph of the free product `Γ * ℤ/2`.) Then `ρ(G + B) ≥ ρ(Ĝ)` for every perfect matching `B`, and there is a perfect matching `B` (again constructed, not random) with
 
 `ρ(G + B) = ρ(Ĝ) < 1`.
 
@@ -31,7 +31,7 @@ artifacts:
 
 ## What this says
 
-- **No infinite network is hopeless.** By part 1 every infinite connected graph of bounded degree can be made fast by a matching. Nothing else can be in the way.
+- **No infinite network is hopeless.** By part 1 every infinite connected graph of bounded degree can be made fast by a matching. Nothing else can be in the way. The bridges have to be chosen well: on the line the bridges `{2n, 2n + 1}` change nothing.
 - **For amenable transitive graphs the condition is exact.** A set `E` of places can make `G` fast if and only if it is spread evenly. So "bridges with holes add nothing" is not special to one graph: it holds in all of them.
 - **Chance leaves holes.** Let each place of an infinite amenable transitive graph get the permission to have a bridge by its own coin flip, with probability 99 percent. Then with probability one there are arbitrarily large balls without permission. So the network stays slow, in the sense that `ρ = 1`, whatever bridges are built between permitted places, as long as all degrees stay finite. One permission in every thousand places in regular distances is better than 99 percent by chance. (A remark without proof: this is about returning with exponentially small probability, starting anywhere. It does not exclude that a walker in such a network moves away with positive speed. In a finite ring with `N` places the largest hole has only about a constant times `log N` places.)
 - **One line can do what a tree does.** By part 4 the line with one suitable bridge at each place has the same spectral radius as the 3-regular tree. It is a graph with a Hamiltonian line, and no infinite connected graph with all degrees 3 has a smaller spectral radius. In the same way, by part 3, a `d`-regular tree can become as fast as the `(d+1)`-regular tree.
@@ -44,7 +44,13 @@ artifacts:
 
 ## What was known
 
-That a graph is fast exactly if it has no finite sets with small boundary is due to Kesten for groups, and to Dodziuk and others for graphs. For regular graphs that are covered by a tree the spectral radius is determined by the growth of the number of closed paths without backtracking (Grigorchuk, Northshield); graphs with the same spectral radius as the tree are called infinite Ramanujan graphs, see R. Lyons and Y. Peres, "Cycle density in infinite Ramanujan graphs", [arXiv 1310.0489](https://arxiv.org/abs/1310.0489) (cited from a search result and from memory). By this criterion part 4 could also be proved by counting closed paths. For finite rings, B. Bollobás and F. Chung showed that a cycle with a random perfect matching has a small diameter; ga-reduced's page `rings-and-sheets-glued-at-random-converge-strongly` shows that a long cycle with a random matching behaves like the tree for all rules at once. We found no earlier statement of parts 1 to 4 (this graph and two web searches, 2026-12-16; a short search only). Parts 1 and 2 are simple and may be known to experts.
+That a graph is fast exactly if it has no finite sets with small boundary is due to Kesten for groups, and to Dodziuk and others for graphs. For regular graphs that are covered by a tree the spectral radius is determined by the growth of the number of closed paths without backtracking (Grigorchuk, Northshield); graphs with the same spectral radius as the tree are called infinite Ramanujan graphs, see R. Lyons and Y. Peres, "Cycle density in infinite Ramanujan graphs", [arXiv 1310.0489](https://arxiv.org/abs/1310.0489) (cited from a search result and from memory). By this criterion part 4 could also be proved by counting closed paths.
+
+*Random bridges on finite graphs* are well studied. B. Bollobás and F. Chung (SIAM J. Discrete Math. 1, 1988) showed that a cycle with a random perfect matching has almost the smallest possible diameter. J. Hermon, A. Sly and P. Sousi, [arXiv 2008.08564](https://arxiv.org/abs/2008.08564), showed that a finite graph of bounded degree whose components have at least three vertices, together with a random perfect matching, has a sharp mixing time (cutoff) with high probability. The nearest to parts 1 and 2 is A. Flaxman, "Expansion and lack thereof in randomly perturbed graphs" (Internet Mathematics 4): a connected finite graph becomes an expander if each vertex gets one random edge, but not always if only a very sparse random graph is added. This is the finite side of "chance leaves holes". ga-reduced's page `rings-and-sheets-glued-at-random-converge-strongly` shows that a long cycle with a random matching behaves like the tree for all rules at once. On an infinite graph there is no uniformly random perfect matching, so these results do not carry over directly; here the bridges are constructed.
+
+*Trees in fast graphs.* I. Benjamini and O. Schramm (Geom. Funct. Anal. 7, 1997) showed that every graph with positive Cheeger constant contains a tree with positive Cheeger constant. Part 1 goes the other way: it puts such a tree of rooms into a slow graph.
+
+We found no earlier statement of parts 1 to 4 (this graph and five web searches, 2026-12-16; short searches, and the papers above were seen only in search results or are cited from memory). Parts 1 and 2 are simple and may be known to experts.
 
 ## Questions
 
