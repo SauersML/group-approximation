@@ -38,6 +38,8 @@ Such a `K` is easy to find: take a group whose centre contains the plane `Z[1/2]
 
 One page for students, with a picture: [two copies of itself](../notes/new-branches/two-copies-of-itself.md).
 
+**Probably answered by others first.** Wei Ji and Jiang Yang registered a preprint with the title "A universal finitely presented Kazhdan group isomorphic to its direct square" on 14 December 2026 ([DOI 10.13140/RG.2.2.26320.14080](https://doi.org/10.13140/RG.2.2.26320.14080), ResearchGate). This page came to main on 16 December. If the paper proves what its title says, it answers all the questions below, and with a stronger group. We know only the title, the authors and the date; nobody here has been able to read the text. So we do not claim to be first.
+
 **The question.** It is printed in these places:
 
 - Kourovka Notebook, Problem 21.47 (F. Fournier-Facio), from the source of the version of December 2026 ([arXiv:1401.0300](https://arxiv.org/abs/1401.0300)): "(Well-known problem). Does there exist a finitely presented group $G$ such that $G \cong G \times H$ for some non-trivial group $H$?" No solution and no comment is given there.
@@ -49,6 +51,7 @@ The theorem answers these four questions with yes. (Kolodziejczyk's second probl
 
 **Known before, and credit.**
 
+- A finitely presented group isomorphic to its direct square: announced in the title of the preprint of Ji and Yang (14 December 2026), see above. Not read by us.
 - Finitely generated groups isomorphic to their direct square: J. M. Tyrer Jones, *Direct products and the Hopf property*, J. Austral. Math. Soc. 17 (1974), 174-196; another one is due to D. Meier (1982).
 - A finitely presented group that maps onto its direct square: G. Baumslag and C. F. Miller, *Some odd finitely presented groups*, Bull. London Math. Soc. 20 (1988), 239-244.
 - The step "a ring isomorphic to its square, then a group of matrices over it": I. Chifan, D. Drimbe and A. Ioana, [arXiv:2612.06551](https://arxiv.org/abs/2612.06551), Section 5 (3 December 2026), for a finitely generated ring and 3 by 3 elementary matrices. They do not discuss finite presentation.
