@@ -26,3 +26,8 @@ and no nontrivial quotient with the Haagerup property. We know no proof of sofic
 
 **3. The other standard permanence steps (2026-12-15). Excluded for odd `n`.** Limits, extensions, graph products, doubles, and graphs of groups with amenable edge groups, starting from amenable and residually finite groups, never lead to `G_n` for odd `n`. For even `n` the only possible exception is an amenable edge group that receives a nontrivial map from `Hig_(n/2)`.
 See the corollary in `monod-groups-avoid-graphs-of-amenable-groups`.
+
+**4. Quotients by finite normal subgroups, or by central subgroups for hyperlinearity (2026-12-16). Excluded in the same way.**
+- *What was tried.* These two steps are not covered by attempt 3. They could lead to `G_n` through a perfect central extension of it that is easier to handle.
+- *Where it breaks.* The universal central extension `U_n` of `G_n` has the finite kernel `(Z/3)^n`, and it has only trivial homomorphisms to the same groups as in attempt 3, with the same possible exception for even `n`: `quotients-do-not-lead-to-monod-groups`.
+- *What is left.* `G_n` is sofic if `U_n` is. We know no way to use this.
