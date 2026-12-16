@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Three rings around a point with one, two and three patterns, and the bits of an odd symmetry">
+  <rect width="900" height="380" fill="#ffffff"/>
+  <g transform="translate(215,190)">
+    <circle r="172" fill="#dce9f7" stroke="#1f3a5f" stroke-width="2"/>
+    <circle r="132" fill="#ffffff" stroke="#1f3a5f" stroke-width="2"/>
+    <circle r="112" fill="#dce9f7" stroke="#1f3a5f" stroke-width="2"/>
+    <circle r="76" fill="#ffffff" stroke="#1f3a5f" stroke-width="2"/>
+    <circle r="58" fill="#dce9f7" stroke="#1f3a5f" stroke-width="2"/>
+    <circle r="24" fill="#ffffff" stroke="#1f3a5f" stroke-width="2"/>
+    <circle r="4.5" fill="#c0392b"/>
+    <g fill="#c0392b" stroke="none">
+      <circle cx="0" cy="-41" r="7"/>
+    </g>
+    <g fill="#c0392b">
+      <circle cx="-66.5" cy="-66.5" r="7"/>
+      <rect x="59.5" y="-73.5" width="14" height="14"/>
+    </g>
+    <g fill="#c0392b">
+      <circle cx="-131.6" cy="-76" r="7"/>
+      <rect x="-7" y="-159" width="14" height="14"/>
+      <path d="M131.6,-85 l8.5,15 l-17,0 z"/>
+    </g>
+  </g>
+  <g font-size="17" fill="#111">
+    <text x="450" y="78" font-size="18" font-weight="bold">Is each pattern met an odd number of times?</text>
+    <text x="450" y="126">ring 1</text><text x="540" y="126" fill="#c0392b" font-family="Menlo, monospace">1</text>
+    <text x="450" y="156">ring 2</text><text x="540" y="156" fill="#c0392b" font-family="Menlo, monospace">1 1</text>
+    <text x="450" y="186">ring 3</text><text x="540" y="186" fill="#c0392b" font-family="Menlo, monospace">1 1 1</text>
+    <text x="450" y="216">...</text>
+    <text x="450" y="264">In a product of two symmetries at most</text>
+    <text x="450" y="288">six bits of each ring are not the sum.</text>
+    <text x="450" y="322">Forget a bounded number of bits in every ring:</text>
+    <text x="450" y="346">what remains is a homomorphism.</text>
+  </g>
+</svg>

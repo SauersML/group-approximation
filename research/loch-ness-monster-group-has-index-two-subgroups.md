@@ -1,0 +1,37 @@
+---
+rg: 2
+id: loch-ness-monster-group-has-index-two-subgroups
+kind: claim
+title: "The mapping class group of the surface of infinite genus with one end has subgroups of index 2, as many as it has subsets"
+artifacts:
+  - research/artifacts/infinite-surfaces/rings.svg
+---
+
+![Rings around a point of the surface. The k-th ring carries k different patterns, and the homomorphism asks how many of them occur an odd number of times](artifacts/infinite-surfaces/rings.svg)
+
+Let `L` be the surface of infinite genus with one end and without boundary (the Loch Ness monster), and `Map(L)` the group of its orientation-preserving homeomorphisms up to isotopy.
+
+**Theorem.** `Map(L)` has a subgroup of index 2. More precisely, there are `2^(2^(aleph_0))` homomorphisms from `Map(L)` onto the group with two elements. All those that we construct are trivial on the mapping classes with compact support, so their kernels are dense and not open. The same holds for `L` with one puncture.
+
+**Consequence.** The abelianization of `Map(L)` is not divisible. Domat and Dickmann had shown that it is a direct sum of a rational vector space of dimension `2^(aleph_0)` and a group `B` whose divisible subgroups are all torsion; so `B` is not zero.
+
+**In plain words.** The symmetries of a surface with infinitely many handles can be divided into even and odd ones, such that even times odd is odd. No odd one can be found by looking at a bounded part of the surface: there every symmetry looks even. The sign is not given by a formula. It exists by the axiom of choice, like a sign for infinite sums.
+
+**The idea.** Take infinitely many rings around a point, one behind the other. In the `k`-th ring choose `k` patterns (pieces of axes of pseudo-Anosov maps). For a symmetry `h` ask for each pattern whether it occurs an even or odd number of times on the way from a base point to its image under `h`. This gives `k` bits for the `k`-th ring. For a product of two symmetries the bits almost add up: on the triangle of the three ways only the places near its middle are wrong, and these are at most six, for every `k`. So if we neglect any bounded number of wrong bits, we have a homomorphism. And there is a symmetry for which all `k` bits in every ring are 1.
+
+**The question.** Chandran, Patel and Vlamis, [Infinite-type surfaces and mapping class groups: open problems](https://www.patelp.com/uploads/2/5/7/9/25792573/inftypeproblems.pdf), Question 2.4: "Does the mapping class group of the Loch Ness monster surface have any proper finite-index subgroups? Does the abelianization have any torsion?" The theorem answers the first half with yes. The second half stays open here.
+
+**What was known.**
+
+- Domat, with an appendix by Domat and Dickmann, *Big pure mapping class groups are never perfect*, [arXiv:2007.14929](https://arxiv.org/abs/2007.14929), Theorem A.1: `Map(L)` has the abelianization described above. In particular it has many homomorphisms to the rational numbers. These give subgroups of countably infinite index, but none of finite index.
+- Patel and Vlamis, [arXiv:1703.02665](https://arxiv.org/abs/1703.02665), Proposition 4.6: the group of mapping classes with compact support has no finite quotients. This fits: our homomorphisms are trivial there.
+- Discontinuous homomorphisms to finite groups were known for other surfaces: examples of Mann, and for surfaces with infinitely many ends of infinite genus see Dickmann, [arXiv:2306.02599](https://arxiv.org/abs/2306.02599). There, Corollary 1.1 says that for discs with handles, which have noncompact boundary, there are no proper subgroups of finite index. On half-planes with handles in `L` our homomorphisms are therefore trivial.
+- Palmer and Wu, *Big mapping class groups with uncountable integral homology*, [arXiv:2212.11942](https://arxiv.org/abs/2212.11942), find torsion in the abelianization for genus 2.
+- The tools are not new: the projection axioms of Bestvina, Bromberg and Fujiwara, in the exact form of [arXiv:1711.08722](https://arxiv.org/abs/1711.08722), and counting of patterns as for quasimorphisms. A quasimorphism to the integers is only known up to a bounded error, which destroys parity. With many patterns in each ring the error is a bounded number of wrong bits instead, and parity survives.
+
+**What stays open.**
+
+- Does the abelianization of `Map(L)` have torsion?
+- Is every finite quotient of `Map(L)` abelian? We expect that the same proof with signs gives a quotient of order `p` for every prime `p`; this is not carried out.
+
+**Status.** Proved in `loch-ness-monster-group-has-index-two-subgroups-proof`. Read by one fresh AI agent of the project, verdict "correct"; no human expert has read it. The reader found that one reference (finiteness of large projections) had a constant that depends on the surface, which is not enough. This is repaired with a direct argument that the reader proposed, and so are its smaller points; it has not read the repaired text. The review, with attempts to contradict the theorem, is in `research-reviews/loch-ness-monster-group-has-index-two-subgroups-proof.md`. Searched on 16 December 2026 with WebSearch (finite-index subgroups, finite quotients, abelianization and torsion for big mapping class groups and the Loch Ness monster surface) and in the papers named above: we found no earlier answer. The problem list of the American Institute of Mathematics on surfaces of infinite type could not be opened.
