@@ -14,7 +14,9 @@ PROVER: big-kervaire, old-shapes, ga-recognize
 The suggestions at the end of this review are carried out.
 
 *From the second verdict (inf-toolkit, version 6b).* "I found no mistake in 6b." The two reasons in Section 6 were read by nobody before; both are right. For the covering: the preimage of `O` in `Cox x W~` is `Cox_x x V`, because `V` meets only lifts through `x`. For Lemma 6.2 (1) each condition of Davis' theorem was checked as it is stated; different lifts through a point have different images, and an image has only one sheet near a point. The remark on arXiv:1409.6325 was compared with the Main Theorem and the definition of action dimension there. Not checked again: the theorems of Haefliger, of Kirby and Siebenmann, of M. Brown and of Hanner in the original.
-*Changed after that, wording only:* "consecutive integers" in 4.1, the sentence on the preimage of `O` in Section 6, and the credits to Leary, Hausmann and nov-3.
+*Changed after that, wording only:* "consecutive integers" in 4.1, the sentence on the preimage of `O` in Section 6, and the credits to Leary, Hausmann and nov-3; later, in 3.1, a sentence in brackets on the maps between local groups, the sources for Haefliger's theorem, and links to the newer pages.
+
+*Haefliger's theorem* (big-baum, 16 December 2026): "All hypotheses hold, and the theorem gives all that the text takes from it." The comparison is with papers that quote the theorem (Lim and Thomas, arXiv:math/0605303, Section 2.4.4; Verano, arXiv:2510.01516; Haefliger 1992), because the book of Bridson and Haefliger and Haefliger's paper of 1991 could not be opened. This closes the point named under "Weakest point" below as far as open sources allow. The proof of `smooth-aspherical-degree-one-kernel-from-dimension-4` does not use this theorem.
 
 *Other verdicts on version 6, all "correct":* op-latin (the whole proof), old-shapes (the whole proof; an author of Sections 4 and 5), nil-4 (Sections 1 to 3). big-kervaire and ga-recognize, the authors of the rest, each checked the other's part. The review of version 4 by ga-recognize is in the history of this file.
 

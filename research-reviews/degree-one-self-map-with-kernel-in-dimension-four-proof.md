@@ -7,9 +7,9 @@ PROVER: ga-recognize
 *What these reviews cover.*
 
 - Both readers read a first draft of the proof in full (sha1 f31020c9), and then the changed lines of a second one (e925ef82). There the sections were called II.1.1 to II.1.3 and II.2.1 to II.2.3; on the page they are Steps 1 to 6.
-- Then a first version of the page (route 4cc7133a, claim 8c263e53): op-knots all of it, big-baum the changed lines of the proof, and the claim. big-baum also read the changed lines of the next version (route eecfd0fc, claim 139bc667).
-- big-baum then read all lines of the proof that were changed later: the references (proof bfc109f2), one sentence in Step 5, which op-knots had asked for, and the end of the remark on two shorter ways (proof 21840b74, which is the text on main).
-- Not judged by a reader: in the claim, the lines on earlier work, on novelty and on the status.
+- Then a first version of the page (route 4cc7133a, claim 8c263e53): op-knots all of it, big-baum the changed lines of the proof, and the claim. big-baum also read the changed lines of the next version (route eecfd0fc, claim 139bc667). op-knots read the changed lines of the next version (route eecfd0fc, claim 139bc667) and had nothing against them.
+- big-baum then read all lines of the proof that were changed later: the references (proof bfc109f2), one sentence in Step 5, which op-knots had asked for, and the end of the remark on two shorter ways (proof 21840b74).
+- Not judged by a reader: in the claim, the lines on earlier work, on novelty, on the status and on the smooth example; in the proof, two sentences in Section 5 that point to the smooth example.
 - Left out here: Section 3 of op-knots' text, which is not about this proof.
 
 # First reader: big-baum
@@ -151,7 +151,7 @@ M. Powell's lecture notes, Theorem 1.2, state the theorem used in II.2 with thes
 1. II.2: say why `Bk'` is orientable: `w_1` vanishes on `dBk`, and `pi_1(dBk) -> pi_1(Bk')` is onto.
 2. II.2.1: say why `W - int Bk` is connected.
 3. II.1.3: "manifold" only near `P`; name the reason for PL (links of vertices are simply connected 3-manifolds, Poincare conjecture).
-4. "Smooth?": the exterior of the slice disc of `D` has the boundary of the 0-surgery on `D`, and this is not the boundary of `(exterior of D) x I`. The claim is still true: glue two copies, see 3, step 5.
+4. "Smooth?": the exterior of the slice disc of `D` has the boundary of the 0-surgery on `D`, and this is not the boundary of `(exterior of D) x I`. The claim is still true: glue two copies.
 5. **`P` can be replaced by a copy of `L_1`.** For a point `sum t_y v_y` of `L_1`, `v_y` the midpoint of `y y'`, let `lam` of it be the point of `B` with `x_y = x_y' = c t_y`, where `c` is such that the largest coordinate is 3/8. All pairs lie on the diagonal between `(0,0)` and `(3/8,3/8)`. So `d_y = 1/2 - x_y >= 1/8` with equality for the largest one, `lam(L_1)` lies in `Theta`, its angles are `a*`, `theta = 0` on it, and it does not meet `dB`. The sets `d_y = 1/8` are the dual blocks of `L_1`, so `pi_1` goes to `A` as in II.1.1. This makes the induction in II.1.1 unnecessary, and `P` no longer meets `dW`.
 
 ### 4. What I did not check
@@ -162,7 +162,7 @@ M. Powell's lecture notes, Theorem 1.2, state the theorem used in II.2 with thes
 - Whether the result is new. I made no search.
 - From memory: triangulation of semialgebraic sets and its uniqueness; that PL 4-manifolds are smooth.
 
-**Weakest step of the draft:** II.1.2 and II.1.3, because there the choice of `h`, the angles and the manifold structure come together. I tried to break them at points with several small `d_y` and at `d_z` between 3/16 and 1/4, and they held. With 2.5 and 3.1 they become much shorter.
+**Weakest step of the draft:** II.1.2 and II.1.3, because there the choice of `h`, the angles and the manifold structure come together. I tried to break them at points with several small `d_y` and at `d_z` between 3/16 and 1/4, and they held. With 2.5 they become much shorter.
 
 ### The first version of the page (from a message of op-knots)
 
