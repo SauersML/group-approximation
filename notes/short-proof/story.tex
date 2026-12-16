@@ -1,11 +1,11 @@
-% Companion to lamps.tex (version 10). Pages 1-2 prove that there is no exact imitation (taking Lemma 2 of lamps.tex for granted). Page 3 is a story in pictures.
+% Companion to the short proof, version 11. Pages 1-2 prove that there is no exact imitation (taking Lemma 2 of the paper for granted). Page 3 tells the counting proof for small errors.
 \documentclass[11pt]{article}
-\usepackage[margin=.9in,top=.7in,bottom=.65in]{geometry}
+\usepackage[margin=.9in,top=.6in,bottom=.55in]{geometry}
 \usepackage{amsmath,amssymb,tikz}
 \usetikzlibrary{decorations.pathreplacing}
 \usepackage[hidelinks]{hyperref}
-\newcommand{\hd}[1]{\par\vspace{5pt}\noindent\textbf{#1}\ }
-\newcommand{\pic}{\par\vspace{4pt}\begingroup\centering}\newcommand{\epic}{\par\endgroup\vspace{4pt}}
+\newcommand{\hd}[1]{\par\vspace{3pt}\noindent\textbf{#1}\ }
+\newcommand{\pic}{\par\vspace{2pt}\begingroup\centering}\newcommand{\epic}{\par\endgroup\vspace{2pt}}
 \setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\setlength{\emergencystretch}{2em}\pagestyle{empty}
 % three colours: lamp and switch; programs, also the check; the list X
 \definecolor{lamp}{RGB}{242,168,45}\definecolor{prog}{RGB}{158,192,222}\definecolor{list}{RGB}{176,211,170}
@@ -14,8 +14,10 @@
 \begin{document}
 \begin{center}
 {\LARGE\textbf{Why no matrices can imitate this group}}\\[4pt]
-{\small The story behind \texttt{lamps.pdf}, a \emph{proposed} proof.\\ AI agents of this project have checked that proof, no human expert has.}
+{\small The story behind \texttt{lamps.pdf}. The theorem is also proved in Lean, along the lines of that paper.\\ Not peer reviewed; no human expert has checked the paper or read the formal statements.}
 \end{center}
+{\small\textbf{Who showed it first?} Groups without an \emph{exact} imitation are long known. If small errors are allowed, the first examples that we know of are from 2026: by OpenAI (``not sofic''), by Eckhardt and, concurrently, in this repository (``not MF''), and by Liu (``not hyperlinear''), on whose proof Alekseev, Liu and Thom built. New are this group and its two proofs.}
+
 \hd{Moves and tables.} A \emph{group} is a collection of moves. Each can be undone, and two of them done one after the other are again one of them. We write $gk$ for ``first $k$, then $g$'' (read from right to left). A \emph{matrix} is a square table of numbers. It is a move too: with 2 rows it moves the arrows in a plane, with 3 rows those in space, and so on. The product of two tables does both moves, one after the other. To \emph{imitate} a group is to give every move $g$ a table $\hat g$ that can also be undone, all with the same number of rows, so that the table of $gk$ is $\hat g$ times $\hat k$, and different moves get different tables. The rotations of a cube, for example, are imitated by tables with 3 rows. Our group cannot be imitated.
 
 \hd{The hotel.} A hotel has rooms $0,1,2,\dots$ without end, and lamps in them. \emph{Each room is as large as all the rooms $1,2,3,\dots$ together}, and it looks like them: it is divided into small rooms $1,2,3,\dots$, each of these into smaller ones, and so on for ever. A \emph{state} tells which lamps are lit (only finitely many) and has a sign, $+$ or $-$. One lamp in room 0 is special.
@@ -33,7 +35,7 @@
 \end{tikzpicture}\epic
 \textbullet\ The \emph{swap} $p_k$ exchanges room $0$ with room $k$. The big swap $\sigma$ exchanges room $0$ with everything outside. The lamps are carried along, and lit ones stay lit.\\
 \textbullet\ The \emph{switch} $\X$ turns the special lamp on or off. The move $c$ always flips the sign.\\
-\textbullet\ A \emph{program} works outside room $0$. It may rearrange the lamps there, and it may flip the sign if the number of lit lamps in a certain region is odd. The \emph{check} $\Z$ only counts, namely all lamps outside.
+\textbullet\ A \emph{program} works outside room $0$. It may rearrange the lamps there, and it may flip the sign if the number of lit lamps in a certain region is odd. The \emph{check} $\Z$ only counts, namely all lit lamps outside.
 
 \hd{The same in one room, or in all.} Carried into room $0$ by $\sigma$, and from there into room $k$ by $p_k$, a program $\B$ does inside room $k$ what it did in the whole outside. This is its \emph{copy} $\B_k$. The program $\B_\infty$ runs a copy in \emph{every} room $1,2,3,\dots$ at the same time. The copy $\Z_k$ checks room $k$ alone. And $p_k$ alone carries $\X$ to a switch $\X_k$ in room $k$.
 \pic
@@ -57,14 +59,14 @@ One can choose ten programs, the check $\Z$ among them, so that everything made 
 \fill[lamp,draw=black] (2.4,0) circle [radius=3.5pt]; \node at (2.85,0) {$+$}; \fill[lamp,draw=black] (5,0) circle [radius=3.5pt]; \node at (5.45,0) {$\mathbf-$}; \node[right] at (6,0) {the check counts one lit lamp: the sign flips};
 \draw (2.4,-1) circle [radius=3.5pt]; \node at (2.85,-1) {$+$}; \fill[lamp,draw=black] (5,-1) circle [radius=3.5pt]; \node at (5.45,-1) {$\mathbf+$}; \node[right] at (6,-1) {the check counts none: the sign stays};
 \end{tikzpicture}\epic
-From every state the two orders give the same lamps and opposite signs, as the check counts one lamp more or less. \emph{An imitation must keep this, and keep $c$ different from ``do nothing''. That will fail.}
+From every state, the two orders give the same lamps and opposite signs. \emph{An imitation must keep this, and keep $c$ different from ``do nothing''. That will fail.}
 
 \hd{No exact imitation.} Suppose there is one, by tables with $d$ rows. We say that a table $m$ \emph{does not feel} a move $g$ if $\hat gm=m\hat g$. Otherwise $g$ \emph{changes} it, into $\hat gm\hat g^{-1}$, where $\hat g^{-1}$ undoes $\hat g$. Let $C$ be the collection of all tables that feel none of the programs, and $C_1$ the collection of all tables that feel none of the copies in room 1.
 
 \textbullet\ \emph{$C$ is a part of $C_1$}, because the copies in room 1 are programs, by fact 1.\\
 \textbullet\ \emph{$C$ and $C_1$ are equally large.} Sums and multiples of tables in $C$ are again in $C$. So $C$ is like a line, a plane or a space and has a \emph{dimension}: the smallest number of tables from which all others in it can be built by stretching and adding. This number is finite, as a table with $d$ rows has only $d^2$ entries. The same is true for $C_1$. And the copies in room 1 are the programs, carried to another place: $\B_1=r\B r^{-1}$ for the move $r=p_1\sigma$. ($r^{-1}$ undoes $r$: it brings room 1 to the whole outside, $\B$ works there, and $r$ brings all back.) In the same way $r$ carries $C$ to $C_1$: if $m$ runs through $C$, then $\hat rm\hat r^{-1}$ runs through $C_1$. So the dimensions are equal.
 
-A plane that lies inside a plane is that whole plane. In the same way $C=C_1$: \emph{a table that does not feel room 1 feels no room at all.}
+A plane that lies inside a plane is that whole plane. In the same way $C=C_1$: \emph{a table that does not feel room 1 feels no program at all.}
 \pic
 \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
 \draw[fill=prog!45] (2.9,0) ellipse (3.5 and 1.05); \draw[fill=prog] (1.2,0) ellipse (1.35 and .68);
@@ -76,59 +78,51 @@ But $\hat x_2$ does not feel room 1, by fact 2. So it feels no program, also not
 
 The group itself is fine: an infinite collection can be a part and a perfect copy of another and not equal to it, like the even numbers among all whole numbers. \emph{Finite tables have no room for this.} (Left out here: how the ten programs are found, and that they can swap room 1 with room $k$, so that $p_k$ and $\X_k$ are in our group too. See Lemma 2 of \texttt{lamps.pdf}.)
 
-\hd{Now allow small errors.} Perhaps tables that keep all lengths can \emph{almost} imitate the group: every product is only nearly right, while $\hat c$ stays clearly different from ``do nothing''. (You name finitely many moves and a size of error, and tables that good must exist.) Then we may take $\hat c$ to be ``multiply by $-1$''. Dimensions say nothing about \emph{almost}, since a tiny change of the tables can change them completely. In their place we ask \emph{how finely a list of tables is cut}:
-\pic
-\begin{tikzpicture}[x=.24cm,y=.24cm,font=\small]
-\newcommand{\diag}[3]{\draw (#1,0) rectangle (#1+4,4); \foreach \k in {#2,...,#3} \fill[list,draw=black] (#1+\k,3-\k) rectangle (#1+\k+1,4-\k);}
-\diag{0}{0}{3} \diag{16}{0}{1} \diag{21}{2}{3} \diag{37}{0}{0} \diag{42}{1}{1} \diag{47}{2}{2} \diag{52}{3}{3}
-\node at (10,2) {is coarser than}; \node at (31,2) {is coarser than};
-\end{tikzpicture}\epic
-(Green entries are 1, the others 0.) Every list can be rewritten so that its members are perpendicular to each other, if we read each table as one long arrow of numbers. These are its \emph{pieces}; the smaller they are, the finer the list. A number, the \emph{score}, compares two lists. More than $\frac12$ means that the second list is finer than the first. A list compared with itself has the score $\frac12$.
+\hd{Now allow small errors.} Perhaps tables that keep all lengths can \emph{almost} imitate the group: every product is only nearly right, while $\hat c$ stays clearly different from ``do nothing''. (You name finitely many moves and a size of error, and tables that good must exist.) Then we may take $\hat c$ to be ``multiply by $-1$''. Here the errors are small \emph{for every arrow}; part 5 is about errors that are small only on average.
 
-Two tools are needed. \textbf{Right angles.} A table that keeps lengths keeps angles too. So if it turns one arrow into its opposite and leaves another one as it is, the angle between these two must be a right angle. \textbf{Brouwer's theorem.} If a region of finite size, with its edge and without holes or dents, in a space of finite dimension, is moved into itself without tearing, then some point ends where it was. For example, lay a map of your town on the ground there: one point of the map lies exactly on the place it shows.
+Read a table $m$ with $d$ rows as one long arrow of $d^2$ numbers. So tables have lengths and angles, and there is the theorem of Pythagoras. A move $g$ changes $m$ into $\hat gm\hat g^{-1}$. This keeps lengths and carries sums to sums, and \emph{for every $m$ the errors in our rules are a tiny part of the length of $m$}.
 
-The next page is a story in pictures. There ``equal'', ``zero'' and ``perpendicular'' mean \emph{almost}, in a suitable sense. For exact statements and all calculations see \texttt{lamps.pdf}; there $\Li$ is called $X$.
+The proof above breaks down, since perhaps only a few tables feel no program at all. So call $m$ \emph{quiet} if each of the ten programs changes it by at most a certain small part of its length. The sum of two quiet tables can be loud for its length. Therefore we take \emph{a space $U$ of tables in which all tables are quiet, of the largest possible dimension $D$.} There is one, as $D$ is at most $d^2$. And $D$ is at least 1, since no move changes the table of ``do nothing'' or its multiples. \emph{The rooms will show a larger one.}
 
-\newpage
-\hd{1. A painting of the hotel.} Take a list $\Li$ of tables, and think of it as living in room 0, like $\X$. The swaps $p_k$ carry copies of it into very many rooms. Hide a switch in each of a hundred more. \emph{What does room 2 see of all the others?} To look, exchange it with room 0: its own copy fills room 0, and all else is outside. Then $\sigma$ carries all this into room 0, where $\Li$ lives. This is the \emph{view} from room 2.
+\hd{1. A switch doubles.} Hide the switch $\X_2$ in room 2, and multiply all tables in $U$ by $\hat x_2$ from the left. This gives a second space $\hat x_2U$, again of dimension $D$. Take $a$ in $U$ and $b$ in $\hat x_2U$. The check $\Z_2$ is a program, so it hardly changes $a$. But it turns $b$ almost into $-b$, by fact 3. So it carries $a+b$ almost to $a-b$, and these two are almost equally long. They are the diagonals of the parallelogram with the sides $a$ and $b$, and if the diagonals are equal, it is a rectangle:
 \pic
 \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
-\newcommand{\pb}[4]{\draw[fill=list,line width=.6pt] (#1,#2) rectangle +(#3,#4); \foreach \q in {.23,.46,.69,.79,.89} \draw[line width=.3pt] (#1+\q*#3,#2)--+(0,#4);
- \foreach \q in {.035,.265,.495} \draw[line width=.3pt] (#1+\q*#3,#2+.25*#4) rectangle +(.16*#3,.5*#4);}
-\newcommand{\rooms}[2]{\foreach \k in {1.55,3.1,4.65,5.2,5.8,6.4,6.95} \draw (#1+\k,#2)--+(0,1.2); \node at (#1+4.925,#2+.6) {$\cdots$}; \node at (#1+6.675,#2+.6) {$\cdots$};
- \foreach \k in {5.5,6.1,7.22} \fill[lamp,draw=black] (#1+\k,#2+.6) circle [radius=2.6pt];}
-\draw[line width=.8pt] (0,2.35) rectangle (7.5,3.55) (8.1,2.35) rectangle (15.6,3.55); \rooms{8.1}{2.35} \foreach \k in {.1,1.65,3.2} {\pb{8.1+\k}{2.55}{1.35}{.8}}
-\node at (3.75,2.95) {empty}; \node[above] at (3.75,3.55) {room 0}; \foreach \t/\k in {1/.775,2/2.325,3/3.875} \node[above] at (8.1+\k,3.55) {room \t}; \node[above] at (14.4,3.55) {100 switches};
-\draw[line width=1.6pt] (9.65,2.35) rectangle (11.2,3.55);
-\draw[<->,thick] (10.42,2.27) .. controls (9.4,1.75) and (4.8,1.75) .. (3.75,2.27); \node[fill=white,inner sep=2pt] at (7.1,1.87) {$p_2$};
-\fill[list] (0,.2) rectangle (7.5,1.4); \rooms{0}{.2} \foreach \k in {.1,1.65,3.2} {\pb{\k}{.4}{1.35}{.8}} \draw[line width=1.6pt] (0,.2) rectangle (7.5,1.4);
-\draw[line width=.8pt] (8.1,.2) rectangle (15.6,1.4); \rooms{8.1}{.2} \foreach \k in {.1,3.2} {\pb{8.1+\k}{.4}{1.35}{.8}} \node at (10.42,.8) {empty};
-\node[below] at (3.75,.15) {the list $\Li$ from room 2}; \node[below] at (11.85,.15) {what room 2 sees; now $\sigma$ carries it into room 0};
+\draw[densely dashed] (0,1.1)--(2.4,1.1)--(2.4,0);
+\draw[->] (0,0)--(2.36,1.08); \draw[->] (0,1.1)--(2.36,.02);
+\draw[->,line width=1.6pt,listt] (0,0)--(2.4,0); \draw[->,line width=1.6pt,lamp] (0,0)--(0,1.1);
+\node[below] at (1.2,0) {$a$}; \node[left] at (0,.55) {$b$}; \node[right] at (2.4,1) {$a+b$}; \node[right] at (2.4,.1) {$a-b$};
+\draw[fill=list] (5,.3) rectangle (9.2,.85); \draw[fill=lamp] (9.2,.3) rectangle (13.4,.85); \node at (7.1,.57) {$U$: dimension $D$}; \node at (11.3,.57) {$\hat x_2U$: dimension $D$};
+\node[below] at (9.2,.3) {almost perpendicular, so together $2D$};
 \end{tikzpicture}\epic
-A view is again a list: all products of three copies and one switch. Mixed together, the views from all these rooms make the \emph{average view} of $\Li$. It changes only a little if $\Li$ changes a little. So by Brouwer's theorem \emph{some list $\Li$ is equal to its own average view, like a painting of the hotel that hangs in every room of this hotel.} Only here do we need that the tables have finite size. We take this $\Li$.
+If it is a little crooked, $a$ and $b$ still cannot cancel. So $U$ and $\hat x_2U$ together have the dimension $2D$. \emph{And the copies in room 1 do not feel the switch}: by fact 2 they change $\hat x_2m$ as much as $m$.
 
-\hd{2. The painting is quiet.} The \emph{noise} of a list is how much the ten programs change it. What a program does to the view from room $k$, its copy in room $k$ does to the things before we look at them. So how much do programs change $\Li$ if they run in one room only?
+\hd{2. Look from a room.} The swap $p_k$ and then $\sigma$ bring room $k$ to the whole outside. If they carry a table $m$ to $m'$, then a program changes $m'$ as much as its copy in room $k$ changed $m$. So if the copies in room 1 change the tables in our $2D$ dimensions as little as we ask of quiet ones, then $\sigma p_1$ carries these to a quiet space of dimension $2D$. But the largest one has dimension $D$!
+
+It is not so easy: a copy in room 1 is made from the ten in many steps, so it may be louder than they are. Then the new space is a little less quiet than $U$, and this is no contradiction. \emph{We need a room with quieter copies.}
+
+\hd{3. Copies are free.} Each of the ten undoes itself. Run in all rooms at once, it is again one program, made in at most 12 steps from the ten. So it changes a quiet table only a little. How do the rooms share this change? For each room $k$ we first \emph{smooth} the table: we mix it with what programs in the other rooms make of it, until they hardly change it any more. (A quiet table stays almost the same.) Now let the copy in room $k$ make its change. It turns this change into the opposite, and the copies in the other rooms leave it alone. So the changes for different rooms are almost perpendicular, like $a$ and $b$, and they are parts of the one change made in all rooms at once. By Pythagoras their squares fit side by side into one bar of fixed length:
 \pic
 \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
-\node at (6.7,1.52) {the square of what \emph{one} program in all rooms changes, shared by the rooms (white: unused)};
-\foreach \a/\b in {0/3.4,3.4/5.9,5.9/9.2,9.2/11.5} \draw[fill=prog] (\a,.8) rectangle (\b,1.22);
-\draw[thick] (0,.8) rectangle (13.4,1.22); \node[left] at (0,1.01) {4 rooms};
-\foreach \a/\b in {0/1,1/1.6,1.6/2.7,2.7/3.4,3.4/4.3,4.3/4.8,4.8/5.9,5.9/6.5,6.5/7.3,7.3/7.7,7.7/8.6,8.6/9.3,9.3/9.8,9.8/10.8,10.8/11.4,11.4/12.1} \draw[fill=prog] (\a,.2) rectangle (\b,.62);
-\draw[thick] (0,.2) rectangle (13.4,.62); \node[left] at (0,.41) {16 rooms};
+\node at (6.7,1.5) {the square of what \emph{one} program in all rooms changes, shared by the rooms (white: unused)};
+\foreach \a/\b in {0/3.4,3.4/5.9,5.9/9.2,9.2/11.5} \draw[fill=prog] (\a,.8) rectangle (\b,1.2);
+\draw[thick] (0,.8) rectangle (13.4,1.2); \node[left] at (0,1) {4 rooms};
+\foreach \a/\b in {0/1,1/1.6,1.6/2.7,2.7/3.4,3.4/4.3,4.3/4.8,4.8/5.9,5.9/6.5,6.5/7.3,7.3/7.7,7.7/8.6,8.6/9.3,9.3/9.8,9.8/10.8,10.8/11.4,11.4/12.1} \draw[fill=prog] (\a,.2) rectangle (\b,.6);
+\draw[thick] (0,.2) rectangle (13.4,.6); \node[left] at (0,.4) {16 rooms};
 \end{tikzpicture}\epic
-Each of the ten, run in all rooms at once, is again one program, made in at most 12 steps from the ten. So it changes $\Li$ by at most 12 times the noise of $\Li$. For the view from room $k$ we first \emph{smooth} $\Li$: we keep what programs in the other rooms leave alone. Then the changes in room 1, in room 2, and so on are perpendicular: each of the ten, run in room 1, turns its own change into the opposite and leaves the other changes as they are. So by Pythagoras their squares add up, to at most one fixed amount, and the average room gets almost nothing. The average view is much quieter than $\Li$, and it is $\Li$. \emph{So $\Li$ is much quieter than $\Li$. That is only possible if its noise is zero.}
-
-\hd{3. The hidden switches cut the view.} The check $\Z_k$ is a program. So $\Li$ and its copies do not feel it, nor do the switches in other rooms. Only the switch $\X_k$ does: by fact 3 the sign changes.
+\hd{4. The end.} \emph{With very many rooms, the average room gets almost nothing.} Do this with $D$ perpendicular tables of length 1 in $U$: in some room $k$ the copies change the smoothed tables very little on average. Take out tables that stay loud there, each perpendicular to the ones before, as long as there are any: fewer than $\frac14D$. What is perpendicular to them in $U$ is a space of dimension more than $\frac34D$. Smoothed, it is much quieter in room $k$ than it needs to be. Double it by a switch in another room:
 \pic
-\begin{tikzpicture}[x=1cm,y=.46cm,font=\small]
-\foreach \c/\t in {0/\X_1,1/\X_2,2/\X_3,4/\X_{100}} \node at (2.1*\c+1.05,.5) {with $\t$};
-\foreach \r/\t in {0/\Z_1,1/\Z_2,2/\Z_3} {\node[left] at (-.1,-\r-.5) {$\t$ makes of it}; \foreach \c in {0,1,2,3,4} {\ifnum\r=\c \fill[lamp] (2.1*\c,-\r-1) rectangle +(2.1,1); \node at (2.1*\c+1.05,-\r-.5) {$-$};\else \fill[list] (2.1*\c,-\r-1) rectangle +(2.1,1); \node at (2.1*\c+1.05,-\r-.5) {$+$};\fi}}
-\node at (7.35,.5) {$\cdots$}; \node[left] at (-.1,.5) {part of the view}; \draw[xstep=2.1,ystep=1] (0,-3) grid (10.5,0);
-\node[right,align=left] at (10.8,-1.5) {(switches and their\\checks, numbered\\from 1 to 100)};
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[fill=list] (0,.58) rectangle (6,.98); \node at (3,.78) {a largest quiet space: $D$};
+\draw[fill=list] (0,0) rectangle (4.6,.4); \draw[fill=lamp] (4.6,0) rectangle (9.2,.4); \node at (2.3,.2) {more than $\frac34D$}; \node at (7.65,.2) {the same, switched}; \node[right] at (9.3,.2) {quiet, seen from room $k$};
+\draw[densely dashed] (6,-.1)--(6,1.1);
 \end{tikzpicture}\epic
-\emph{So the hundred parts are perpendicular, and the view is cut much finer.} (Could the products of copies be so coarse that they spoil this? That is why each product has three copies in it: a fourth piece of $\Li$ is smaller than both the first and the last of three in at most 3 of 8 cases, less than half.)
+Look from room $k$: a quiet space of dimension more than $\frac32D$. \emph{But the largest one has dimension $D$. So no such tables exist.}
 
-\hd{4. The end.} Compared with $\Li$, the views have a score of at least $0.53$ on average, and mixing them does not make them coarser. But their mixture \emph{is} $\Li$, and $\Li$ compared with itself has the score $\frac12$. \emph{A list is not finer than itself. So no such tables exist.}
+\hd{5. If the errors are small only on average,} they may be large in a small corner, and very many quiet tables may crowd there. Then counting says nothing, and we must \emph{weigh}. In the place of a space we take a list of tables, cut into perpendicular pieces. One list \emph{beats} another if its pieces are smaller in more than $\frac12$ of all cases (roughly, and counted with weights). No list beats itself.
 
-{\small Left out: how to smooth, how small ``almost'' is, and that the scores are taken before $\sigma$ acts (no harm: $\Li$ moved by $\sigma$ still has the score $\frac12$ against $\Li$). If \texttt{lamps.pdf} has a mistake, this page may fall with it.}
+Take a quiet list $\Li$ that no quiet list beats. Hang copies of it into very many rooms, and hide a switch in each of a hundred more. A room sees all products of \emph{three copies, one switch and three copies} from other rooms. What all the rooms see, mixed together, is again a quiet list, since copies are free. And the checks tell the hundred switches apart, so these cut it into pieces a hundred times smaller.
+
+\emph{Why three copies?} A product of pieces is hardly larger than the smallest of them, and we compare it with one more piece $v$ of $\Li$. If all of them are much larger than $v$, a hundred switches do not help. So how often is one of them at most as large as $v$? With one copy we can be sure of only $\frac12$ of all cases, and we need more than $\frac12$. With three copies we can be sure of $\frac58$. So what the rooms see beats $\Li$. But no quiet list does. \emph{Take a largest quiet space, and the rooms show a larger one. Take an unbeaten quiet list, and the rooms show one that beats it.}
+
+{\small Left out: why it does not matter which $D$ perpendicular tables we take, how small ``almost'' is, and nearly everything about lists. All this is in \texttt{lamps.pdf}. Lean has checked the theorem, not this story.}
 \end{document}
