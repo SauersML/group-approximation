@@ -59,8 +59,22 @@ Let `e` be a program for the group `G`. If `G` has `A`, the machine stops. If it
 
 Suppose that `A_1, A_2, ...` are finite sets of words such that a finite group has `A` exactly if for some `i` no word in `A_i` is 1 in it. The group `Q` has `A`. So there is an `i` such that no word in `A_i` is 1 in `Q`. By the lemma there is a number `N` such that for all `n >= N` no word in `A_i` is 1 in `B_n`. So `B_n` has `A`, and `n` is in `S`, for all `n >= N`. But infinitely many numbers are not in `S`. ∎
 
+## 6. What is true instead
+
+**Proposition** (a case of Lemma 3.1 and Theorem 3.2 of Hoyrup and Rojas, https://arxiv.org/abs/1409.6977v1; the idea of the proof is theirs, and the count `k + 1` comes from using only the programs `e <= k`). A property `A` of groups with three named generators is confirmed by a machine if and only if a program lists, for every `k`, finite sets of words such that every group `G` with a program `e <= k` satisfies: `G` has `A` exactly if for one of the sets for `k` no word in it is 1 in `G`. One can take at most `k + 1` sets for each `k`.
+
+*Proof.* If there are such sets, the machine gets `e`, lists the sets for `k = e`, and stops when `φ_e` has stopped on all words of one of them.
+
+Conversely, let `M` be a machine that confirms `A`. For numbers `e` and `f` let `q = q(e, f)` be the number of the following program. It runs `φ_e` on all words and at the same time `M` on its own number `q`. (A program can use its own number, by Kleene's recursion theorem, and `q(e, f)` can be computed from `e` and `f`.) As long as `M` has not stopped, it stops on the words on which `φ_e` has stopped. If `M` stops on `q`, let `W(e, f)` be the finite set of the words on which `φ_e` has stopped so far; from then on the program stops on the words in `W(e, f)` and on those on which `φ_f` stops.
+
+For given `k` and every `e <= k` do this: run `M` on all `q(e, f)` with `f <= k`; if it stops on all of them, list the finite set `W_e`, the union of the `W(e, f)` with `f <= k`. These are at most `k + 1` sets.
+
+- *Let `G` have `A`, and let `e <= k` be a program for `G`.* If `M` did not stop on `q(e, f)`, then `q(e, f)` would be a program for `G`, and `M` would have to stop on it. So `W_e` is listed, and no word in it is 1 in `G`, since `φ_e` stops on all of them.
+- *Let `f <= k` be a program for `G`, and suppose that no word of a listed set `W_e` is 1 in `G`.* `M` stops on `q(e, f)`. This program stops on the words in `W(e, f)`, which are not 1 in `G`, and on the words that are not 1 in `G`. So it is a program for `G`, and `G` has `A`. ∎
+
 ## Remarks
 
 - *Quotients.* If a quotient of `G`, with the images of the named generators, has `A`, then `G` has `A`, because `A` only says that certain words are different from 1. Rauzy proves this for every property that a machine confirms in this way (Proposition 36 of the paper).
 - *Lists instead of programs.* Suppose that the machine gets only a list of the words that are not 1, in any order, and not the program. The list may have pauses, and the machine is not told when it has ended. Then the answer to the question is yes. Let `A_1, A_2, ...` be all finite sets of words after which the machine stops when it reads them, in some order, as the beginning of a list; if there are none, take the set with the empty word only. A program can list these sets: it runs the machine on all finite beginnings at the same time. If a group has the property, the machine stops on its list after finitely many words. If no word of `A_i` is 1 in a group, then the group has a list with this beginning, so the machine stops, and the group has the property.
+- *A test.* A small program (pure Python) computed `B_0`, `B_1`, `B_2` on all their states and found (3), and for every `n <= 8` and every length `1 <= l <= n/2` it drew 3000 random words and tried those with an odd number of letters `c` in `B_n`: none of them was 1, as the lemma says. Nobody has reviewed this program, and the proof does not use it.
 - *Two generators.* The first version of this page (commit `648fd3b62`) has a proof with two generators, in which the groups are infinite and residually finite. It was read by another reader and found correct.
