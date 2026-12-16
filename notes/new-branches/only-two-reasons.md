@@ -32,6 +32,8 @@ A *reason* is a theorem that produces forced words.
 
 **Theorem 2: what the constant measures** (`forcing-constant-is-area-in-dimension-two`). If `w` is trivial in `G`, then `A_R(w)` is at most the area of `w`, the number of relators needed to fill the loop `w`. For `Z^2`, `BS(1,m)`, surface groups and other groups of dimension two with little homology in finite covers there is a lower bound by the cells of the filling: for `[a^m,b^n]` in `Z^2` the constant is exactly `mn`, and in `BS(1,m)` it grows exponentially. So these loops cost finite models as much as they cost the group. A phantom is a loop that finite models fill and the group does not.
 
+**Theorem 3: finite models can fill loops at a lower price** (`finite-models-fill-loops-below-the-dehn-function`). Let `A(n)` be the largest constant for trivial words of length at most `n`; it is at most the Dehn function. For `L x Z`, with `L` an infinite, residually finite hyperbolic group with property (T), `A(n)` is linear and the Dehn function is quadratic. The reason is that errors of commutation do not add up along a word: an almost commuting map can be repaired, and the error that is left does not depend on the length of the word (`kazhdan-almost-commutants-repair-linearly`). So the force that produces phantoms in reason 2 is already at work in residually finite groups, where it only lowers the price.
+
 ### The known examples
 
 "T" means property (T), used as a tool. All results are from 2026 unless a year is given, and most are preprints.
@@ -69,12 +71,12 @@ The Haagerup property excludes infinite subgroups with T, the engine of reason 2
 ## Three open problems
 
 1. **A fourth reason.** Is there a nonsofic group with the Haagerup property?
-2. **Can finite models fill loops more cheaply than the group?** Let `A(n)` be the largest constant for trivial words of length at most `n`. It is at most the Dehn function. Is there a residually finite group in which it grows more slowly? For `SL(n,Z)`, `n >= 3`, is `A(n)` linear? This would follow from stability with a linear rate, and it fails for `Z^2`.
+2. **How much more cheaply than the group can finite models fill loops?** By Theorem 3 `A(n)` can be linear when the Dehn function is quadratic. Is there a residually finite group with linear `A(n)` and exponential Dehn function? For `SL(n,Z)`, `n >= 3`, is `A(n)` linear? This would follow from stability with a linear rate, and it fails for `Z^2`.
 3. **Does 2V have an infinite subgroup with property (T)?** If not, cheap copying is a reason of its own. (Zaremsky's Problem 2.19 asks for more.)
 
 ## Who can use this
 
-- *People who test programs and codes:* `A_R(w)` is the factor by which a local test loses. "Check the rules `R` on a random card" controls the check of `w` with the factor `A_R(w)`. Theorem 2 says that for commuting permutations the loss for `[a^m,b^n]` is exactly `mn`, so no analysis can do better.
+- *People who test programs and codes:* `A_R(w)` is the factor by which a local test loses. "Check the rules `R` on a random card" controls the check of `w` with the factor `A_R(w)`. Theorem 2 says that for commuting permutations the loss for `[a^m,b^n]` is exactly `mn`, so no analysis can do better. Theorem 3 says when the loss is small: if one of the two commuting systems has property (T), the loss for a commutator of two long words grows with the sum of the two lengths and not with their product.
 - *Quantum information:* for unitary matrices the same constant says how strongly a set of approximately satisfied relations forces another one. Each phantom of reason 1 is a relation that all finite-dimensional systems must nearly satisfy and an infinite system can violate (programme C).
 - *Geometric group theorists:* a filling function that sees more than the area, and is finite for loops that have no filling.
 
@@ -86,4 +88,5 @@ Forced words are the elements of the sofic radical; the linear form is `sofic-ra
 
 - *Two reasons only:* refuted by Theorem 1.
 - *Rigidity defined as "stable but not residually finite":* too weak as a definition. An infinite simple group is flexibly stable in permutations exactly when it is not sofic (`infinite-simple-group-permutation-stable-iff-nonsofic`), so this "reason" would explain every simple example by restating it. The table therefore asks for a subgroup `B` with expanding pieces.
+- *"Finite models never fill a loop more cheaply than the group"*, the first form of Theorem 2: false already for `[a,b]^k` in `Z^2`. Theorem 3 shows that it is false for the growth of `A(n)` too.
 - *An attempt to widen reason 2* was stopped by a safety filter on 2026-12-16 and is not continued.
