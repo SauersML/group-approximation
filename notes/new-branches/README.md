@@ -54,6 +54,7 @@ Short invitations to new questions that came out of this project.
 | [one-house-for-glued-groups.md](one-house-for-glued-groups.md) | **One house.** Glue groups together in the pattern of a graph. When can the result be imitated by finite matrices or permutations, if every piece can? |
 | [graph-products-and-their-price.md](graph-products-and-their-price.md) | A graph with a group at every vertex: joined groups commute, nothing else is required. If finite models imitate each piece, they imitate the whole. How large do the models get? One table |
 | [which-hyperbolic-groups-have-finite-pictures.md](which-hyperbolic-groups-have-finite-pictures.md) | **Which hyperbolic groups have finite pictures?** Not all of them, as we know since 2026. So the question is now which. A map of ten families: yes, no, open |
+| [you-may-speak-once.md](you-may-speak-once.md), [picture](one-guess.svg) | **You may speak once.** What can somebody learn about an infinite group by walking in it? You walk in a hidden quotient of a known group as long as you like, and then you may name it once. The best chance of being right is 1/(1 + number of indivisible infinite pieces): 1/(d+1) for `Z^d`, and 1/2, 1/3 or 1/4 for crystals. This number behaves like a dimension |
 | [dead-ends.md](dead-ends.md), [picture](dead-ends.svg) | **Dead ends.** Places in an infinite group from which every step leads nearer to home. One page for a student |
 
 ## The price of copying

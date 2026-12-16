@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 490" font-family="Helvetica, Arial, sans-serif">
+<title>Three crystals and the chance of the one guess</title>
+<rect width="900" height="490" fill="#fff"/>
+<polygon points="156.1,292.0 253.5,258.4 253.5,146.4 156.1,180.0" fill="#f4efe6" fill-opacity="1.00" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="156.1,292.0 66.5,251.7 66.5,139.7 156.1,180.0" fill="#e6dfd2" fill-opacity="1.00" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="156.1,180.0 253.5,146.4 163.9,106.1 66.5,139.7" fill="#fbf8f2" fill-opacity="1.00" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="156.1" y1="292.0" x2="253.5" y2="258.4" stroke="#d9822b" stroke-width="5" stroke-linecap="round"/>
+<line x1="156.1" y1="292.0" x2="66.5" y2="251.7" stroke="#d9822b" stroke-width="5" stroke-linecap="round"/>
+<line x1="156.1" y1="292.0" x2="156.1" y2="180.0" stroke="#d9822b" stroke-width="5" stroke-linecap="round"/>
+<polygon points="446.8,292.0 526.8,264.4 526.8,116.4 446.8,144.0" fill="#f4efe6" fill-opacity="1.00" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="446.8,292.0 373.2,258.9 373.2,110.9 446.8,144.0" fill="#e6dfd2" fill-opacity="1.00" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="446.8,144.0 526.8,116.4 453.2,83.3 373.2,110.9" fill="#fbf8f2" fill-opacity="1.00" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="446.8" y1="292.0" x2="526.8" y2="264.4" stroke="#d9822b" stroke-width="5" stroke-linecap="round"/>
+<line x1="446.8" y1="292.0" x2="373.2" y2="258.9" stroke="#d9822b" stroke-width="5" stroke-linecap="round"/>
+<line x1="446.8" y1="292.0" x2="446.8" y2="144.0" stroke="#3a76b0" stroke-width="5" stroke-linecap="round"/>
+<polygon points="716.5,292.0 822.7,255.4 822.7,113.4 716.5,150.0" fill="#f4efe6" fill-opacity="1.00" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="716.5,292.0 657.3,265.4 657.3,123.4 716.5,150.0" fill="#e6dfd2" fill-opacity="1.00" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="716.5,150.0 822.7,113.4 763.5,86.8 657.3,123.4" fill="#fbf8f2" fill-opacity="1.00" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="716.5" y1="292.0" x2="822.7" y2="255.4" stroke="#d9822b" stroke-width="5" stroke-linecap="round"/>
+<line x1="716.5" y1="292.0" x2="657.3" y2="265.4" stroke="#4f9a55" stroke-width="5" stroke-linecap="round"/>
+<line x1="716.5" y1="292.0" x2="716.5" y2="150.0" stroke="#3a76b0" stroke-width="5" stroke-linecap="round"/>
+<text x="160.0" y="34.0" text-anchor="middle" font-size="21" fill="#222" font-weight="bold">cubic</text>
+<text x="160.0" y="57.0" text-anchor="middle" font-size="14" fill="#777">salt, diamond</text>
+<text x="160.0" y="334.0" text-anchor="middle" font-size="16" fill="#222">one kind of direction</text>
+<text x="160.0" y="357.0" text-anchor="middle" font-size="16" fill="#222">1 indivisible piece</text>
+<text x="160.0" y="412.0" text-anchor="middle" font-size="40" fill="#222" font-weight="bold">1/2</text>
+<text x="450.0" y="34.0" text-anchor="middle" font-size="21" fill="#222" font-weight="bold">tetragonal</text>
+<text x="450.0" y="57.0" text-anchor="middle" font-size="14" fill="#777">zircon, rutile</text>
+<text x="450.0" y="334.0" text-anchor="middle" font-size="16" fill="#222">two kinds</text>
+<text x="450.0" y="357.0" text-anchor="middle" font-size="16" fill="#222">2 indivisible pieces</text>
+<text x="450.0" y="412.0" text-anchor="middle" font-size="40" fill="#222" font-weight="bold">1/3</text>
+<text x="740.0" y="34.0" text-anchor="middle" font-size="21" fill="#222" font-weight="bold">orthorhombic</text>
+<text x="740.0" y="57.0" text-anchor="middle" font-size="14" fill="#777">olivine, topaz</text>
+<text x="740.0" y="334.0" text-anchor="middle" font-size="16" fill="#222">three kinds</text>
+<text x="740.0" y="357.0" text-anchor="middle" font-size="16" fill="#222">3 indivisible pieces</text>
+<text x="740.0" y="412.0" text-anchor="middle" font-size="40" fill="#222" font-weight="bold">1/4</text>
+<text x="450.0" y="452.0" text-anchor="middle" font-size="17" fill="#222">the best chance of naming the hidden group, if you may speak only once</text>
+<text x="450.0" y="476.0" text-anchor="middle" font-size="14" fill="#777">(the group is any quotient of the group of motions of the crystal)</text>
+</svg>
