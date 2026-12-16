@@ -32,7 +32,7 @@ So the smallest change of the dial decides. With a third kind of clock, whose ha
 
 ## Open problems
 
-1. Is there a *connected* group of this kind, one in which you can walk continuously to every place? (Problem 4 of Bowen and Burton asks something close.)
+1. Is there a *connected group of matrices* of this kind? A connected group, in which you can walk continuously to every place, exists: it has two clocks, and the second runs `alpha` times as fast as the first. For rational `alpha` there are finite pictures, for irrational `alpha` there are none ([page](../../research/connected-lie-group-that-is-not-sofic.md)). This answers Problem 4 of Bowen and Burton. But it is not a group of matrices.
 2. Which cities without rigidity have the same property? For a flat city, and for the city of a surface with at least two holes, finite cities exist with every dial.
 3. Allow small errors on the clocks. Does the scattering of random points in the group then decide whether finite pictures exist, as Bowen and Burton hoped?
 
