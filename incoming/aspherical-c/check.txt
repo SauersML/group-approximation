@@ -1,0 +1,3 @@
+# aspherical-c, 2026-12-16 16:40: The final statement of the aspherical degree-one theorem, and the second page of exact statements: groups, the exchange, reflection
+GroupApproximation.Aspherical.Statement GroupApproximation.Aspherical.not_asphericalHopfQuestion
+GroupApproximation.Aspherical.InterfaceGroups
