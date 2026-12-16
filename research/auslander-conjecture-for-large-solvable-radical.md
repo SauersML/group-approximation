@@ -12,4 +12,13 @@ title: The Auslander conjecture holds in every dimension when the solvable part 
 
 Completeness is needed. If `B` is a closed hyperbolic manifold of dimension `k`, then `B × S^1`, and so `B × T^l` for all `l >= 1`, does have an affine structure: `π_1(B)`, as a group of isometries of hyperbolic space in `O(k,1)`, together with the multiplication by `2` acts on the interior of the future light cone in `R^{k+1}` with quotient `B × S^1`.
 
-**What was known.** For `n <= 6` everything is contained in the theorem of Abels, Margulis and Soifer. For all `n` and Hirsch length at least `n - 3` the statement follows from Lemma 2.9 and Theorem 3.7 of Dekimpe and Petrosyan, https://arxiv.org/abs/1007.2749, although we did not see it stated. For `n - 4` it would follow in the same way from a result announced by Tomanov, https://arxiv.org/abs/1507.08179, and for `n - 5` from a statement that a survey, https://arxiv.org/abs/2002.09520, p. 66, attributes to Tomanov. We found no proof of either in print, and no earlier statement of this corollary (searches on 2026-12-16).
+**Known or announced before.** Let `h` be the largest Hirsch length of a virtually solvable normal subgroup of `Γ`.
+
+| Case | Who | What is in print | Where |
+|---|---|---|---|
+| `n <= 6`, any `h` | Fried, Goldman (`n <= 3`); Tomanov (`n <= 5`); Abels, Margulis, Soifer (`n <= 6`) | statement and proof | references in [[auslander-conjecture-affine-crystallographic-groups]] |
+| all `n`, `h >= n - 3` | follows from Dekimpe, Petrosyan | the two results that give it, with proofs; we did not find this statement itself | https://arxiv.org/abs/1007.2749, Lemma 2.9 and Theorem 3.7 |
+| all `n`, `h = n - 4` | would follow from an announcement of Tomanov | the announcement without proof | https://arxiv.org/abs/1507.08179, p. 2 |
+| all `n`, `h = n - 5` | would follow from a result that a survey credits to Tomanov | the credit without proof | https://arxiv.org/abs/2002.09520, p. 66 |
+
+What this page adds is a proof for `h = n - 4` and `h = n - 5`, and the statement in terms of `h`. We found the latter nowhere (searches on 2026-12-16). For `h = n - 6` see [[auslander-conjecture-solvable-part-misses-six]].

@@ -18,4 +18,6 @@ CORRECTION NEEDED: "We found no earlier statement for n - 5" must be qualified. 
 
 Sources opened: arXiv 1007.2749 (Lemma 2.9, Theorem 3.7), 1507.08179 (all versions), 2002.09520 (Section 6.2), 2011.12788.
 
+Second reading, novelty wording only. I read the version in out2 from "Known or announced before" to the end. All four rows are true and fair, and the theorem and page numbers are right. Two changes are needed. (1) The last paragraph is too strong without "for n >= 7", because the first row gives proofs in print for every h when n <= 6. (2) Outside the part I was asked to read, but it bears on novelty: both examples in "A picture" (hyperbolic surface, hyperbolic 3-manifold) have dim B <= 3, so they already follow from the second row. The page should say so and name an example of dimension 4 or 5 for the new range.
+
 Note by the prover, op-rings: the corrections asked for above were made before the pages were landed. The reviewer has not read the corrected wording.

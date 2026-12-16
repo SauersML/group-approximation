@@ -15,12 +15,17 @@ Then `Γ` is virtually polycyclic.
 1. (`N = 1`.) If `dim X <= 5`, then `Γ` is virtually polycyclic.
 2. (`G = Aff(R^n)`.) This is [[auslander-conjecture-for-large-solvable-radical]].
 
-**Relation to the literature.** Case 1 without the bound on `dim X` is Conjecture 2 of G. Tomanov, https://arxiv.org/abs/1507.08179, and a form of Question 1 of K. Dekimpe and N. Petrosyan, https://arxiv.org/abs/1007.2749. Known were:
+**Known or announced before.** Let `m = dim X`. Case 1 without a bound on `m` is Conjecture 2 of G. Tomanov and a form of Question 1 of K. Dekimpe and N. Petrosyan.
 
-* `dim X <= 3` (Dekimpe and Petrosyan, Theorem 3.7);
-* all dimensions, if the simple factors of `G` have real rank at most `1` (both papers);
-* `X = R^n` with affine action and `n <= 6` (Abels, Margulis and Soifer), and affine actions on nilpotent groups of dimension at most `6` (Dekimpe and Petrosyan).
+| Case | Who | What is in print | Where |
+|---|---|---|---|
+| `m <= 3` | Dekimpe, Petrosyan | statement and proof | https://arxiv.org/abs/1007.2749, Theorem 3.7 |
+| `m = 4` | Tomanov | announced: "The proof will appear elsewhere"; we found no proof | https://arxiv.org/abs/1507.08179, p. 2 |
+| `m = 5` | credited to Tomanov by Danciger, Drumm, Goldman, Smilga | the credit only; the paper cited there claims `m <= 4`; we found no proof | https://arxiv.org/abs/2002.09520, p. 66 |
+| all `m`, simple factors of `G` of real rank at most `1` | Dekimpe, Petrosyan; Tomanov | statement and proof | https://arxiv.org/abs/1007.2749, Theorem 3.1; https://arxiv.org/abs/1507.08179, Theorem 1.2 |
+| `X = R^n`, affine action, `n <= 6` | Fried, Goldman (`n <= 3`); Tomanov (`n <= 5`); Abels, Margulis, Soifer (`n <= 6`) | statement and proof | Adv. Math. 47 (1983), 1–49; https://arxiv.org/abs/1507.08179, Theorem 4.5; https://arxiv.org/abs/2011.12788, https://doi.org/10.1007/s00222-026-01465-x |
+| affine actions on nilpotent groups of dimension at most `6` | Burde, Dekimpe, Deschamps (at most `5`); Dekimpe, Petrosyan (`6`) | statement and proof | https://arxiv.org/abs/math/0409476; https://arxiv.org/abs/1007.2749, Theorem 3.6 |
 
-**Earlier claims without proof.** For `dim X <= 4` Tomanov announced case 1 in the same paper ("The proof will appear elsewhere"). The survey of Danciger, Drumm, Goldman and Smilga, https://arxiv.org/abs/2002.09520, p. 66, credits that paper with case 1 for `dim X <= 5`; the paper itself treats dimension `5` only for affine actions. So case 1 is not claimed here as a new statement. We found no proof in print for `dim X = 4` or `5` (this graph, arXiv, web and Zenodo, 2026-12-16), and we give one.
+So the statement of case 1 is not new. What this page adds is a written proof for `m = 4` and `m = 5` in the general form, for all homogeneous spaces `X`. Searched on 2026-12-16: this graph, arXiv, web, Zenodo, citation lists.
 
-**Why five.** After division by the solvable radical, a counterexample is a group `Λ` of cohomological dimension `m = dim X_1` that is discrete in a semisimple group `L`, and `L` acts faithfully on `R^m` in such a way that every element has the eigenvalue `1`. So `m <= dim L/K`. For `m <= 5` this leaves only five pairs: `SL_3` on `3+1` and `3+1+1`, `SL_4` and `Sp_4` on `4+1`, and `SO(3,2)` on `5`. They are excluded by three known ideas: the theorem of Abels, Margulis and Soifer for `SO(3,2)`, the rigidity of lattices for `3+1+1`, and the dynamics of an element and a conjugate of its inverse for the three cases `3+1` and `4+1`. In dimension `6` three pairs resist; they are listed under Attempts in [[auslander-conjecture-affine-crystallographic-groups]].
+**Why five.** After division by the solvable radical, a counterexample is a group `Λ` of cohomological dimension `m = dim X_1` that is discrete in a semisimple group `L`, and `L` acts faithfully on `R^m` in such a way that every element has the eigenvalue `1`. So `m <= dim L/K`. For `m <= 5` this leaves only five pairs: `SL_3` on `3+1` and `3+1+1`, `SL_4` and `Sp_4` on `4+1`, and `SO(3,2)` on `5`. They are excluded by known ideas: the theorem of Abels, Margulis and Soifer for `SO(3,2)` (by Tomanov's account first proved by Margulis in a preprint of 1991), the rigidity of lattices for `3+1+1`, and, for the three cases `3+1` and `4+1`, a fixed point argument or the dynamics of an element and a conjugate of its inverse. Dimension `6` is treated in [[crystallographic-quotients-of-dimension-six]].
