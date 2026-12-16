@@ -24,9 +24,9 @@ that holds for all elements of all groups that can be imitated in this way. A gr
 
 So "$G$ cannot be imitated" is never an infinite accident. There are finitely many equations $r_i = 1$ and a word $w$ such that $G$ has a solution with $w \ne 1$, while in finite systems of this kind every solution has $w = 1$. If the kind allows small errors, then every near-solution has $w$ near 1, with a bound that does not depend on the size.
 
-## 7.2 Four instruments
+## 7.2 Five instruments
 
-A definition is not yet a method. How does one find a law? This book explains four instruments. They belong to different kinds of error.
+A definition is not yet a method. How does one find a law? This book mentions five instruments. They belong to different kinds of error.
 
 | Instrument | Works for | Where in this book |
 |---|---|---|
@@ -34,8 +34,11 @@ A definition is not yet a method. How does one find a law? This book explains fo
 | *Count calm vectors.* How many directions hardly move? | small error on every vector | 7.3 |
 | *Play a fair game.* Somebody never loses | small error on average | Chapter 2 |
 | *Use rigidity.* Property (T) saves the comparison of sizes | permutations; small error on average | 6.3 |
+| *Count dimensions over a finite field.* Permutations act on lists of numbers modulo $p$ | permutations | Chapters 1 and 4: $ab = 1$ implies $ba = 1$ |
 
-The last one gives the law of Chapter 6: *if $E(x, y, z) = 1$ and $E(x, y', z') = 1$, then $y = y'$*, although $y$ is not a word in $x$. It holds for permutations and for matrices with small average error.
+The page [One inequality, three known reasons](../new-branches/only-two-reasons.md) asks why known groups are not sofic, and finds three reasons: cheap copying (its proof is the fair game), rigidity, and counting dimensions over a finite field.
+
+Rigidity gives the law of Chapter 6: *if $E(x, y, z) = 1$ and $E(x, y', z') = 1$, then $y = y'$*, although $y$ is not a word in $x$. It holds for permutations and for matrices with small average error.
 
 The second instrument needs an explanation.
 
@@ -79,17 +82,19 @@ $$ \sum_i b_i\,\tau(X_i) + \sum_{i<j} r_{ij}\,\tau(X_iX_j). $$
 
 Let $v_{\mathrm{fin}}$ be the best value that matrices of finite size can approach, and $v_{\mathrm{inf}}$ the best value for all algebras with a trace.
 
-**Theorem 7.5** **[written here]**, from theorems of Russell and Wang ([page](../../research/infinity-needs-4-to-214-yes-no-questions.md)). *Let $N$ be the smallest number of questions of a yes/no game with $v_{\mathrm{fin}} < v_{\mathrm{inf}}$. Then $4 \le N \le 214$.*
+**Theorem 7.5** ([Gao, Yu and Zhi](https://arxiv.org/abs/2612.09484)) **[preprint]**. *Let $N$ be the smallest number of questions of a yes/no game with $v_{\mathrm{fin}} < v_{\mathrm{inf}}$. Then $5 \le N \le 8$.*
 
-The lower bound is a theorem of [Russell](https://arxiv.org/abs/1910.01696). The upper bound is a way to read a theorem of [J. Wang](https://arxiv.org/abs/2611.02604) **[preprint]**. Somewhere between 4 and 214 infinity begins to matter, and nobody knows where.
+So four questions are never enough, and eight are. The authors write that they have also checked both halves in Lean, and they mention an argument for six questions that they have not yet checked. A few weeks earlier the bounds were still 4 ([Russell](https://arxiv.org/abs/1910.01696)) and 214 (from a theorem of [J. Wang](https://arxiv.org/abs/2611.02604) **[preprint]**; [page](../../research/infinity-needs-4-to-214-yes-no-questions.md)).
 
 It also matters which questions are asked together. Draw a dot for each question, and a line between two dots if $r_{ij} \ne 0$ is allowed. Call the drawing *tame* if no game on it has $v_{\mathrm{fin}} < v_{\mathrm{inf}}$.
 
-**Theorem 7.6** **[written here]** ([page](../../research/yes-no-games-tame-graphs-are-minor-closed.md)). *If one removes a line or a dot from a tame drawing, or shrinks a line to a point, the result is tame. If two dots meet all lines, the drawing is tame. Every drawing is tame that contains, in the sense of shrinking and removing, neither the full graph on four dots nor the ring of five.*
+**Theorem 7.6** **[written here]** ([first page](../../research/yes-no-games-tame-graphs-are-minor-closed.md), [second page](../../research/yes-no-games-without-k4-gem-domino-minor-are-tame.md)). *If one removes a line or a dot from a tame drawing, or shrinks a line to a point, the result is tame. If two dots meet all lines, the drawing is tame. All rings are tame. And a drawing is tame if one cannot get any of these three from it by removing and shrinking: the full graph on four dots, the* gem *(a ring of five with two more lines from one dot), and the* domino *(a ring of six with one line across the middle).*
+
+One step in the proof of the last part is an exact computation with whole numbers by a program. By Theorem 7.5 the full graph on four dots is tame, too.
 
 ![Six drawings of games](pictures/tame.svg)
 
-Not all drawings are tame, by the theorem of Wang **[preprint]**. So by a famous theorem of Robertson and Seymour **[published]** there is a *finite list* of forbidden drawings that decides everything. We do not know a single drawing that is certainly on it.
+Not all drawings are tame: by Theorem 7.5 the full graph on eight dots is not. So by a famous theorem of Robertson and Seymour **[published]** there is a *finite list* of forbidden drawings that decides everything. We do not know a single drawing that is certainly on it. We only know that each of them has at least five dots, and that one gets one of the three drawings of Theorem 7.6 from it.
 
 *Why shrinking is allowed.* Give two questions $i$ and $j$ a very large reward for equal answers. In a good strategy $X_i$ and $X_j$ are then nearly the same, and the two dots act as one. How near depends only on the reward, not on the size of the matrices. If both dots were joined to a third one, give one of the two lines the number 0.
 
@@ -120,8 +125,9 @@ We expect the answer no **[guess]**, because it is no in the two cases that are 
 ## What we do not know
 
 - **The main question** of 7.5.
-- **Four questions.** Is $v_{\mathrm{fin}} = v_{\mathrm{inf}}$ for all games with four yes/no questions? By Theorem 7.6 a counterexample would need all six lines ([page](../../research/four-yes-no-questions-do-not-need-infinity.md)).
+- **Five, six, seven or eight?** Which of these numbers is $N$?
+- **The gem and the domino.** Are they tame? The gem has only five dots.
 - **One forbidden drawing.** Find any drawing that is certainly on the finite list.
-- **A visible gap.** Is there a game with at most 1000 questions in which infinity wins by at least 1/1000, if the numbers $|b_i|$ and $|r_{ij}|$ add up to 1? For the small games known today only an extremely small gap is proved.
+- **A visible gap.** Is there a game with at most 1000 questions in which infinity wins by at least 1/1000, if the numbers $|b_i|$ and $|r_{ij}|$ add up to 1? For the small games known today no gap of a useful size is proved.
 - **The average.** Under which conditions does a calming machine run backwards for matrices with small average error? Cheap copies, a mirror and many rooms are enough (Chapter 3): then the image of $A$ is commutative and finite, so nothing can be one-way.
 - **Two reasons of one kind.** Is there a group that is not hyperlinear and has only reversible machines?

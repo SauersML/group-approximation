@@ -4,7 +4,7 @@
 
 A group is a collection of moves that can be combined and undone. For a long time the best way to study an infinite group was to replace it by something finite: shuffles of a finite list, or matrices of finite size, that are right about any finitely many moves up to a small error. In 2026 it turned out that this is not always possible. Some groups cannot be imitated by permutations, and not by matrices either.
 
-(The title is a little bolder than the truth. For the widest notion, imitation by arbitrary finite groups with arbitrary even distances, it is still open whether some group cannot be imitated. Chapter 1 has the exact list.)
+(The title is a little bolder than the truth. For the widest notion, imitation by arbitrary finite groups with arbitrary distances that do not change under multiplication from the left or the right, it is still open whether some group cannot be imitated. Chapter 1 has the exact list.)
 
 So how do we study them? This book tries to answer that question. It is a guide and not a list of results. Each chapter asks one question in plain words, shows one picture, explains two or three theorems with the idea of the proof, gives exercises, and says what nobody knows.
 

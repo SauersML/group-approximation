@@ -125,7 +125,9 @@ So every group in which we can compute misses something that another such group 
 
 **5.6.** Show with Theorem 5.5 that $W_4$ is not below $W_2$, and that the free product $W_2 * W_2$ is not below $W_2$.
 
-*Hints.* 5.3: a block that moves counts fully. 5.4: number the cosets; if $g$ fixes a coset, its label is a conjugate of $g$. 5.5: choose $m$ factors at random; each of the $m$ coordinates sees at most one factor. 5.6: in $R(W_2)$ all squares are 1; $R(W_2 * W_2)$ contains a free group.
+**5.7.** Let $D$ be as in Theorem 5.7. (a) Show that $D^2 * D$ is not below $D^m$ for any $m$: take $x, y \ne 1$ in $D$ and $a \ne 1$ in the last factor, and look at the commutator of $(x, 1)$ and $a\,(1, y)\,a^{-1}$. (b) Conclude that $D$ and $D^2$ have the same degree, that $D * D$ is below $D$, but that $D^2 * D^2$ is not below $D^2$. So free products cannot be defined for degrees. (c) Take a finite graph, one copy of $D$ for each point, and let two copies commute if their points are joined. For which graphs is this group below $D$ (that is, has a share greater than 0), and what is the share?
+
+*Hints.* 5.3: a block that moves counts fully. 5.4: number the cosets; if $g$ fixes a coset, its label is a conjugate of $g$. 5.5: choose $m$ factors at random; each of the $m$ coordinates sees at most one factor. 5.6: in $R(W_2)$ all squares are 1; $R(W_2 * W_2)$ contains a free group. 5.7: every homomorphism $D^2 \to D$ is trivial on one factor; for $D * D$ use $c(D * D|D) = 1$ from the page of Theorem 5.7; a free product of finitely many copies of $D$ lies in $D * D$; (c) if some three points have exactly one line, the share is 0; if not, the points fall into $k$ classes such that exactly the points of different classes are joined, and the share is $1/k$.
 
 ## What we do not know
 
@@ -133,4 +135,4 @@ So every group in which we can compute misses something that another such group 
 - **A short list.** A graph can be drawn in the plane unless it contains one of two graphs. Is there a finite or countable list of groups that are not sofic such that each group that is not sofic lies above one of them?
 - **The size of the reason.** By Theorem 1.3 each group that is not sofic has a finite set whose multiplication table alone rules out permutations. If $G$ is below $H$, then a group of the degree of $H$ contains the table of $G$, so higher degrees never need larger tables. Are there degrees whose smallest table is as large as we like?
 - **Which numbers are shares?** We know 0, 1 and all fractions $m/k$. Can $c(G|H)$ be irrational?
-- **Matrices with labels.** Replace permutations by unitary matrices with entries in the algebra of $H$. Does Theorem 5.5 survive?
+- **Matrices with labels.** Replace permutations by unitary matrices with entries in the algebra of $H$. Then Theorem 5.5 cannot hold word for word. Let $c$ be the hidden element of order 2 in $W_2$, take the $2 \times 2$ matrix with $c$ and 1 on the diagonal, and conjugate it by the matrix with rows $(1, 1)$ and $(1, -1)$, divided by $\sqrt 2$. In a group of matrices that also contains $W_2$ in the upper left corner both are hidden, and they do not commute. What is true instead? Do the hidden elements of $G$ at least disappear when those of $H$ are set to 1?

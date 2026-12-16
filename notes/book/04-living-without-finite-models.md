@@ -2,7 +2,7 @@
 
 *The question of this chapter: how do we study an infinite group if nothing finite can imitate it?*
 
-The marks **[published]**, **[preprint]**, **[written here]**, **[Lean]** and **[guess]** are explained in the [preface](README.md). The chapter follows the programme page [Life after sofic](../new-branches/life-after-sofic.md), which has more for experts.
+The marks **[published]**, **[preprint]**, **[written here]**, **[Lean]** and **[guess]** are explained in the [preface](README.md). The chapter follows the programme page [Life after sofic](../new-branches/life-after-sofic.md), which has more for experts. A longer list of theorems that needed finite models, with sources, is on the page [What were finite models needed for?](../new-branches/what-finite-models-were-for.md)
 
 ## 4.1 The short answer
 

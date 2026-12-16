@@ -78,7 +78,6 @@ The simple groups that the known proof of Theorem 8.5 produces contain $2V$ ([no
 ## 8.6 Experiments that are worth doing
 
 - *A calculator for $2V$.* Write the multiplication of tables, with a picture of the square after each step. With it, look at the words that make $2^k$ copies of a move (Chapter 3).
-- *A search for cheap copies.* Take a group of tables or of rules on strings. For each short word, compute what it does to a move inside a room, and write down how many separate copies appear. A word with more than about $c^2$ copies for $c$ letters is interesting.
 - *Models that nearly work.* Take the relations of $2V$ or of the group in the example of 7.1, choose a size, and improve permutations or unitary matrices step by step until the relations hold as well as possible. Plot the error of the relations against the distance of the generators from 1 (for the group of 7.1: of $bab^{-1}a\,ba^{-1}b^{-1}a^{-1}$ from 1). For $2V$ there is a law: if the error is small, all generators are near 1 **[Lean]**. The distance is even at most a constant times the error **[written here]** ([page](../../research/brin-2v-tracial-collapse.md)). How large is the constant in practice?
 - *Random groups.* Take two or three generators and many random relations of the same length, and let a program look for finite quotients. When do they disappear? The programme page [What does the typical group do?](../new-branches/typical-groups.md) says what is known and what is open.
 
@@ -103,6 +102,6 @@ An experiment of this kind proves nothing about infinite groups by itself. Its u
 ## What we do not know
 
 - **Is $2V$ already a host?** Does $2V$, or one of its relatives with more strings, contain all hyperbolic groups?
-- **Nonpositive curvature.** Do the groups that act nicely on spaces of nonpositive curvature fit into one simple group? One would have to put them in one list with a single algorithm. To compute $K$ from the presentation would give a single algorithm, but not yet a list.
+- **Nonpositive curvature.** Do the groups that act nicely on spaces of nonpositive curvature fit into one simple group? One would have to put them in one list with a single algorithm. To compute $K$ from the presentation would give a single algorithm, but not yet a list. What is a finite certificate for nonpositive curvature? ([programme page](../new-branches/the-wall-at-exponent-two.md))
 - **The level of "sofic" and "hyperlinear".** Prove Theorem 8.4 for these kinds, or show that it is false.
 - **The smallest certificate.** What is the shortest list of equations between moves of $2V$ that unitary matrices can satisfy with small error only if all of them are near 1?
