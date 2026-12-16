@@ -69,9 +69,11 @@ surjunctive        trivial or Sigma^0_1-hard   Pi^0_2 (hardness OPEN)        tri
 Legend.  `[S]` = [[sofic-safe-finite-presentation-compiler]];
 `[MF]` = [[mf-recognition-finite-presentations-is-pi2-complete]];
 `[H]` = [[approximation-property-recognition-dichotomy]], side (B), which
-holds because a non-hyperlinear group exists ([[non-hyperlinear-group]]; for
-an explicit family see [[kun-thom-wreath-family-is-not-hyperlinear]]; both
-rest on unrefereed 2026 sources);
+holds by [[hyperlinear-recognition-side-b-holds]].  The non-hyperlinear group
+there is Brin's `2V`; the proof is written out in this repository, uses no
+2026 preprint, and has been refereed by an AI agent but not by an outside
+expert.  The family [[kun-thom-wreath-family-is-not-hyperlinear]] rests on
+unrefereed 2026 sources;
 `[A]` = [[amenability-of-finite-presentations-is-pi2-complete]];
 `[PT]` = [[polycyclic-type-classes-of-fp-groups-are-sigma1-complete]]
 (the abelian `fp` cell was previously listed only as `Pi^0_2`; finitely many

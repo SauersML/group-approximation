@@ -14,10 +14,13 @@ artifacts:
 distinct_from:
   nonhyperlinear-presentation-codes-have-a-sigma2-upper-bound: that is the upper bound alone and says so; this adds the matching lower bound conditional on exactly one thing, the existence of a non-hyperlinear group, and shows nothing in between can happen.
   non-hyperlinear-group: that asks for a group; this is a theorem about decision problems whose two sides are the two possible answers to that question, and it is established whichever answer is true.
-  second-level-rice-theorem-for-local-approximation-properties: that is the general engine; this is its consequence for the properties whose universality is open, stated as a dichotomy so that a decidability proof and a counterexample are seen to be the same discovery.
+  second-level-rice-theorem-for-local-approximation-properties: that is the general engine; this is its consequence for properties whose universality was open when it was written, stated as a dichotomy so that a decidability proof and a counterexample are seen to be the same discovery.
 ---
 
-ESTABLISHED (as a dichotomy; which side holds is exactly the open question).
+ESTABLISHED (as a dichotomy).  Side (B) holds: see [[hyperlinear-recognition-side-b-holds]], with
+Brin's group `2V` as the nonhyperlinear group.  When this node was written, which side holds was the
+open question.
+
 Let `HYP_rec2`, `HYP_fp` and `HYP_V` be hyperlinearity on two-generator
 recursive presentations, on finite presentation codes, and on pairs of words
 in Higman's universal group `V`.  Exactly one of the following holds.
@@ -102,7 +105,7 @@ completeness dichotomy) and for **linear soficity** over any fixed field,
 and for every local approximation property that contains the residually
 finite groups, with "`Pi^0_2`-complete" read as "`Pi^0_2`-hard" where the
 corresponding upper bound is not yet recorded.  For
-soficity and operator-MF side (B) is known to hold.
+soficity, operator-MF and hyperlinearity side (B) is known to hold.
 
 **Why this matters for the goal.**  (D2) turns [[non-hyperlinear-group]] into
 a statement about a decision problem.  This is the same shape as the proof
@@ -112,7 +115,8 @@ arithmetical hierarchy produce the counterexample.  A reduction from the
 halting problem (or from `INF`) to `HYP_fp` would prove (iii), hence (i),
 without constructing a group; the route
 [[non-hyperlinear-from-hyperlinear-recognition-undecidable]] records this,
-and [[hyperlinear-recognition-undecidable]] is the open claim that any such
-reduction would establish.  Conversely every candidate non-hyperlinear group
+and [[hyperlinear-recognition-undecidable]] is the claim that any such
+reduction would establish.  (It has since been established the other way round, from explicit
+nonhyperlinear groups.)  Conversely every candidate non-hyperlinear group
 is, by (D1), simultaneously a proof that hyperlinearity is
 `Pi^0_2`-complete on recursive presentations.

@@ -12,7 +12,8 @@ distinct_from:
   mf-recognition-undecidable: that concerns operator-norm approximation; this concerns normalized Hilbert--Schmidt approximation and uses the separately proved nonhyperlinear seed.
 ---
 
-ESTABLISHED via `hyperlinear-undecidable-from-leavitt-negative-seed`. The set `HYP_fp` of finite presentation codes whose group is
+ESTABLISHED via `hyperlinear-undecidable-from-leavitt-negative-seed`, and, with an independent seed that uses no 2026 preprint, via
+`hyperlinear-undecidable-from-brin-2v`. The set `HYP_fp` of finite presentation codes whose group is
 hyperlinear is not computable.
 
 The new negative seed uses Jihao Liu's [Theorem 1.2/6.7](https://jihaoliu.org/ai-results/nonhyperlinear-groups-exist-2026-09-20.pdf), through the credited Cairn Leavitt application (and Andreas Thom's conditional normalization theorem on that route), with Huynh Viet Khanh's finite-presentation import kept separate. This is a consequence of the existing Rice theorem, not new compiler machinery. Pi^0_2-completeness on **finite** presentations remains a separate open assertion; the positive branch has not been supplied.
