@@ -52,7 +52,7 @@ theorem continuous_bot : Continuous fun a : s → ℝ => bot a :=
 
 omit [Nonempty s] in
 theorem continuous_avg : Continuous fun a : s → ℝ => avg a :=
-  (continuous_finset_sum _ fun i _ => continuous_apply i).div_const _
+  (continuous_finsetSum _ fun i _ => continuous_apply i).div_const _
 
 theorem card_pos : (0 : ℝ) < Fintype.card s := Nat.cast_pos.2 Fintype.card_pos
 
