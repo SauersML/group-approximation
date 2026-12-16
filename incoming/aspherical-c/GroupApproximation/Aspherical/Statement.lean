@@ -3,6 +3,11 @@ import GroupApproximation.HopfDegreeOne.Statement
 /-!
 # Self-maps of degree one of closed aspherical manifolds: the statement
 
+**Conditional.**  The final theorem of this plan takes `StatementWCover` (in `Interface.lean`) as a
+hypothesis: the covering of `W`, the lifts of its mirrors and the lifts of `beta`.  It is not proved
+in Lean, and nobody works on it at present.  Do not call the final theorem proved without naming
+this hypothesis.
+
 Hopf's question for aspherical manifolds: is every self-map of degree `±1` of a closed orientable
 aspherical manifold a homotopy equivalence?  S. Ivanov (MathOverflow 20827, 2010) asks whether the
 fundamental groups of these manifolds are Hopfian; C. Neofytidis (arXiv:2211.06803, Problems 2.11

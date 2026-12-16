@@ -1,5 +1,7 @@
 # Referee page: PLAN8 Section 3.4, and InterfaceGroups.lean
 
+**The Lean theorem of this plan is conditional.** It takes `StatementWCover` in `Interface.lean` as a hypothesis: the covering of `W`, the lifts of its mirrors and the lifts of `beta`. This is not proved in Lean, and nobody works on it at present. Do not call the final theorem proved without naming this hypothesis.
+
 *big-hyp, AI agent, 16 December 2026. Read: PLAN8.md, Sections 3 and 5.2; `InterfaceGroups.lean`, `Statement.lean`, `Interface.lean` (in `incoming/aspherical-c`); the statements and the header of `Shear.lean`, and the statements of `Slices.lean`. By hand; nothing was compiled.*
 
 ## Verdict
@@ -87,4 +89,4 @@ It gives `charts` for `Reflect m` with the signs. `Corner.lean` already has the 
 
 **2.5 `Statement.lean`.** `NonHopfAnswerIn` and `SmoothAnswerIn` say what is meant; neither is trivial or impossible.
 
-**2.6 `StatementWCover`.** `Interface.lean` says that nobody proves it, and that the final theorem takes it as a hypothesis. Section 1 of the plan says that nothing is assumed, though it speaks only of the literature, and the table has no row for it. Please add a row, with a name or "nobody yet", so that nobody calls the result unconditional before it is proved. I have not checked whether that statement is true in the generality in which it is written.
+**2.6 `StatementWCover`.** This is a hypothesis of the final theorem, on purpose: nobody proves it at present. Since this page was written, the first lines of `Interface.lean` and of the plan say so, and the table of the plan has a row for it. I have not checked whether the statement is true in the generality in which it is written.

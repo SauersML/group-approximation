@@ -1,5 +1,7 @@
 # smooth-large-n.md: referee's page
 
+**The Lean theorem of this plan is conditional.** It takes `StatementWCover` in `Interface.lean` as a hypothesis: the covering of `W`, the lifts of its mirrors and the lifts of `beta`. This is not proved in Lean, and nobody works on it at present. Do not call the final theorem proved without naming this hypothesis.
+
 *big-hyp, 16 December 2026. Read: op-knots/smooth-large-n.md (sha1 145a2334), line by line, by hand.*
 
 **Verdict: right.** (P1) to (P5) and the lemma of Section 3 hold. Section 1 of this page adds what makes `P` usable for part F. Section 2 closes point 1 of its Section 4 for the piecewise linear `l_r`. For the smooth `l_r` that point stays open.

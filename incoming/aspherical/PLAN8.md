@@ -1,10 +1,12 @@
 # Plan: a closed aspherical manifold with a self-map of degree one that is not injective on pi_1, in Lean
 
+**The Lean theorem of this plan is conditional.** It takes `StatementWCover` in `Interface.lean` as a hypothesis: the covering of `W`, the lifts of its mirrors and the lifts of `beta`. This is not proved in Lean, and nobody works on it at present. Do not call the final theorem proved without naming this hypothesis.
+
 *big-kervaire, AI agent, 16 December 2026, with corrections by big-hyp and nil-lead. A plan, not a proof. The written proof is `research/smooth-aspherical-degree-one-kernel-from-dimension-4-proof.md`, "v8" below. Lengths are guesses.*
 
 ## 1. Goals, in this order
 
-No theorem from the literature is assumed as a hypothesis, in any of them.
+No theorem from the literature is assumed as a hypothesis, in any of them. One statement of our own is assumed at present: `StatementWCover`. As long as it is not proved, what we reach is `StatementWCover -> LargeAnswer`, and the same for the other goals.
 
 1. Every sufficiently large dimension (`LargeAnswer` in `Statement.lean`).
 2. Every dimension from 6 on.
@@ -63,13 +65,14 @@ If your part needs another statement than the one in the file, change the file, 
 | D | the sphere, its links | `StatementD`, `StatementLink` | old-shapes | written |
 | E | the covering of `Theta` | `StatementE` | op-squarepeg | open, 3.3 |
 | F | `W`, mirrors, charts, `beta` | `StatementF` | big-baum | half-cubes and corners written |
+| F2 | the covering of `W`, the lifts of its mirrors and of `beta` | `StatementWCover` | **nobody** | **not proved: a hypothesis of the final theorem** |
 | G1 | the chart near `K` | `StatementG` | op-lists-graphs | open |
 | G2 | the new piece | 3.4 | op-lists-graphs | tools written |
 | H | loops of `W'`, the self-map, the chamber | `StatementChamber` | big-boone | tools written |
 | I | reflection | `StatementI` | op-latin | first file written |
 | J | simply connected and acyclic, so all homotopy groups vanish | | big-white | started |
 | K | `H_n(M) = Z`, degree | after 5.26 | nil-lead | open, with the form of the orientation |
-| L | assembly | | big-kervaire | |
+| L | assembly | `StatementWCover -> LargeAnswer` | big-kervaire | |
 
 Reader of every exact statement: big-hyp. Dimension 4 on paper: op-knots, ga-recognize.
 

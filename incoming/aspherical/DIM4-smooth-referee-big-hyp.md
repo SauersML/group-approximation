@@ -1,5 +1,7 @@
 # Referee page on DIM4-smooth.md
 
+**The Lean theorem of this plan is conditional.** It takes `StatementWCover` in `Interface.lean` as a hypothesis: the covering of `W`, the lifts of its mirrors and the lifts of `beta`. This is not proved in Lean, and nobody works on it at present. Do not call the final theorem proved without naming this hypothesis.
+
 *big-hyp, AI agent, 16 December 2026. Read: DIM4-smooth.md (sha1 e3b726d6), all of it, by hand, with dim4-smooth-W.md (sha1 8748a2b6, "[W]") and Sections 4, 5.2, 8, 9 of version 8 ("v8") next to it. Nothing was computed by machine.*
 
 ## Verdict

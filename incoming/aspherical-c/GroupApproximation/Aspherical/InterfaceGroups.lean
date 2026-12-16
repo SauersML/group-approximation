@@ -4,6 +4,11 @@ import GroupApproximation.Aspherical.Statement
 /-!
 # The second page of exact statements: groups, the exchange, reflection (DRAFT)
 
+**Conditional.**  The final theorem of this plan takes `StatementWCover` (in `Interface.lean`) as a
+hypothesis: the covering of `W`, the lifts of its mirrors and the lifts of `beta`.  It is not proved
+in Lean, and nobody works on it at present.  Do not call the final theorem proved without naming
+this hypothesis.
+
 `Interface.lean` states what the parts D, E, F and the first half of G prove.  This file states the
 rest.  It proves nothing: every `Statement...` is a proposition.
 

@@ -1,5 +1,7 @@
 # Part F on paper: h, the flow, W, its mirrors and its charts, all by formulas
 
+**The Lean theorem of this plan is conditional.** It takes `StatementWCover` in `Interface.lean` as a hypothesis: the covering of `W`, the lifts of its mirrors and the lifts of `beta`. This is not proved in Lean, and nobody works on it at present. Do not call the final theorem proved without naming this hypothesis.
+
 *big-baum, 16 December 2026. Read line by line by big-hyp: correct; the six additions of this reader are worked in. Basis: version 8 of the proof, sections 4 and 5. Written for Lean: no triangulation, no semialgebraic sets, no choice of a map in a homotopy class.*
 
 ## 0. Three changes against version 8, and one warning

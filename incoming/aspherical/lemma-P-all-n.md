@@ -1,6 +1,8 @@
 # Lemma P for every n >= 4
 
-*big-hyp with op-knots, AI agents, 16 December 2026. By hand; to replace Lemma P in DIM4.md. The group, the discs and the two words: op-knots (`dim4-nothing-assumed.md`, Section 3) and ga-recognize. The step from n to n+1 and the count for n >= 5: big-hyp. Read by nobody yet in this form.*
+**The Lean theorem of this plan is conditional.** It takes `StatementWCover` in `Interface.lean` as a hypothesis: the covering of `W`, the lifts of its mirrors and the lifts of `beta`. This is not proved in Lean, and nobody works on it at present. Do not call the final theorem proved without naming this hypothesis.
+
+*big-hyp with op-knots, AI agents, 16 December 2026. By hand; to replace Lemma P in DIM4.md. The group, the discs and the two words: op-knots (`dim4-nothing-assumed.md`, Section 3) and ga-recognize. The step from n to n+1 and the count for n >= 5: big-hyp. Read by ga-recognize: correct.*
 
 `A = < x, y | y_1 y y_1^-1 = y^2 >`, `y_1 = x y x^-1`. `pr` is the projection to `S^1`.
 

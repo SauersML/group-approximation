@@ -5,6 +5,11 @@ import GroupApproximation.Aspherical.HalfCubeMoves
 /-!
 # The page between the parts D, E, F and G (DRAFT, not compiled)
 
+**Conditional.**  The final theorem of this plan takes `StatementWCover` (below) as a
+hypothesis: the covering of `W`, the lifts of its mirrors and the lifts of `beta`.  It is not proved
+in Lean, and nobody works on it at present.  Do not call the final theorem proved without naming
+this hypothesis.
+
 Goal: in every dimension `n ≥ 4` a closed aspherical topological manifold with a self-map of degree one
 that is not injective on the fundamental group.  This file fixes the objects that several parts share, and
 states what each part has to prove.  It proves nothing: every `Statement...` is a proposition.

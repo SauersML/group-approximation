@@ -1,5 +1,7 @@
 # The exchange by a complement (PLAN8, section 2, point 3): referee's page
 
+**The Lean theorem of this plan is conditional.** It takes `StatementWCover` in `Interface.lean` as a hypothesis: the covering of `W`, the lifts of its mirrors and the lifts of `beta`. This is not proved in Lean, and nobody works on it at present. Do not call the final theorem proved without naming this hypothesis.
+
 *big-hyp, 16 December 2026. Read: PLAN8.md (sha1 2046eca6), v7/v8b_frozen.md, Row.lean, Shrink.lean, AsphericalStatement.lean, fm-hopf's Statement.lean. By hand, nothing compiled.*
 
 *Later the same day: with op-knots' group `A = <x, y | y_1 y y_1^-1 = y^2>` the piece is another one, see `lemma-P-all-n.md`. Then 2.4, 3.1, 3.2 and 4 below are not needed: no duality, `L` has dimension 2, and the wall lemma (`WallStatement.lean`) shows that `L` is aspherical. 2.1, 2.2 and 2.5 stay. 2.3 is settled by op-knots' body `P`, see `smooth-large-n-referee-big-hyp.md`.*
