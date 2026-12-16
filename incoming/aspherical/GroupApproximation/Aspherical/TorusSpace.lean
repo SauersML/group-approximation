@@ -220,6 +220,12 @@ theorem update_eq_of [DecidableEq V] {f : V → ℝ × ℂ} {y : V} {p : ℝ × 
     Function.update f y p = f := by
   rw [← h, Function.update_eq_self]
 
+theorem continuous_depth {A : Set (V → ℝ × ℂ)} (y : V) : Continuous fun f : A ↦ (f.1 y).1 :=
+  continuous_fst.comp ((continuous_apply y).comp continuous_subtype_val)
+
+theorem continuous_at_vertex {A : Set (V → ℝ × ℂ)} (y : V) : Continuous fun f : A ↦ (f.1 y).2 :=
+  continuous_snd.comp ((continuous_apply y).comp continuous_subtype_val)
+
 /-- A subset of a subset is a subset. -/
 def nested {P : Type*} [TopologicalSpace P] {A B : Set P} {S : Set A}
     (h₁ : ∀ x : A, x ∈ S → x.1 ∈ B) (h₂ : ∀ x ∈ B, ∃ hA : x ∈ A, (⟨x, hA⟩ : A) ∈ S) :
@@ -257,9 +263,6 @@ structure Turnable (A : Set (V → ℝ × ℂ)) (y : V) : Prop where
 
 /-- The points with `-1` at `y`. -/
 abbrev AtWall (A : Set (V → ℝ × ℂ)) (y : V) : Type := {f : A // (f.1 y).2 = -1}
-
-theorem continuous_at_vertex (y : V) : Continuous fun f : A ↦ (f.1 y).2 :=
-  continuous_snd.comp ((continuous_apply y).comp continuous_subtype_val)
 
 /-- The strip around the wall, as a homeomorphism to the points with a point different from `1` at
 `y`. -/
