@@ -24,6 +24,7 @@ title: Every finite subset of every group lies in a finite set whose left transl
 3. **The same box, cut by a rule taken from ergodic theory.** Any rule that reads finitely many independent colours of a group element cuts the box into the pieces of one exact tile. An almost equivariant rule gives an almost invariant tile: `micro-supported-amenable-groups-folner-tiles`.
 
 4. **Two long loxodromics that every element of the finite set turns away.** Works for actions on hyperbolic spaces that are topologically free on the limit set; when they are not, attempt 2 applies. Together: `general-type-hyperbolic-actions-are-monotileable`.
+5. **Only the dynamics on a boundary, no metric.** `ping-pong-tile-lemma` gives a tile from any ping-pong configuration, also with more than two players. With two players it covers every extremely proximal minimal action: `extreme-boundary-actions-are-monotileable`.
 
 *Not covered:* finitely generated infinite groups that have neither small supports nor two independent loxodromics on any hyperbolic space, and are not residually finite. Tarski monsters are of this kind: they are torsion groups, so they contain no loxodromics, and commuting elements lie in one cyclic subgroup. The free Burnside groups of large exponent are also open here, and so are lattices on exotic buildings of higher rank that are not known to be residually finite. (Cocompact lattices on symmetric spaces of noncompact type are covered: modulo a finite kernel they are finitely generated linear groups, hence residually finite.)
 
