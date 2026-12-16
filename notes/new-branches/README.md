@@ -27,4 +27,17 @@ Short invitations to new questions that came out of this project.
 | The group of signed lamps (a proposed proof) | [lamps.pdf](../short-proof/lamps.pdf) |
 | The same proof with shuffles only, without lamps and without a sign (a proposed proof) | [shuffles-only.md](shuffles-only.md) |
 
+**Who could use it**
+
+- *Group theory:* a test for groups that finite tables cannot imitate. It asks for one formula, not for a new proof. The paradox comes for free if the copied group consists of all moves inside the room and the copies are made in disjoint parts of it.
+- *Operator algebras:* the von Neumann algebra of a countable group embeds in an ultrapower of the hyperfinite II₁ factor, respecting the trace, exactly when the group is hyperlinear (Kirchberg, Rădulescu, Ozawa; see [Pestov's guide](https://arxiv.org/abs/0804.3968), Theorem 8.5). So every group with both the paradox and cheap copies gives an algebra that does not embed.
+- *Quantum information:* 2V has a finite presentation. So there is a finite list of equations between unitary operators with a faithful solution in infinite dimension, while in every finite dimension even near-solutions are close to trivial, on average over the space. The [exact statement](../../research/brin-2v-trivial-maps-to-matrix-ideal-quotients.md) is also proved in Lean.
+- *Parallel computing:* the price compares one shared instruction with N separate ones. So far this is a way to think, not an application.
+
+**What was known**
+
+- Commuting copies of a subgroup are a classical tool. Burago, Ivanov and Polterovich (Conjugation-invariant norms on groups of geometric origin, 2008) use them to bound norms on groups. There the number of copies matters, and not what they cost.
+- Fournier-Facio, Sauer and Schesler ([arXiv:2610.09524](https://arxiv.org/abs/2610.09524)) prove that Brin's groups nV are not hyperlinear for large n.
+- In a few web searches and in this repository (16 December 2026) we found no earlier definition of this price. We read excerpts only, so this is not a claim of priority.
+
 Groups of matrices can be imitated by a classical theorem of Malcev: a finitely generated group of matrices over a field has enough finite quotients. More prices are in the [table for classical groups](../../research/artifacts/copying-price-table-2026-12-16.md).
