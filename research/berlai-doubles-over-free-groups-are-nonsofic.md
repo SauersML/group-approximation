@@ -28,5 +28,5 @@ sends it to permutations whose distance from the identity tends to 0.
 - *Hyperlinearity.* That half of the question is not decided here. For what an answer would imply, see `berlai-doubles-nonhyperlinear-if-sln-z-flexibly-hs-stable`.
 - *Berlai's group over all of `<a,b>`* (his Theorem 4.1, not part of the question). There the edge group is a congruence subgroup of the block `SL_2(Z)`, hence closed in `SL_n(Z)`, and the argument for `SL_n(Z)` says nothing. It would apply if `SL_n(Z[1/p])` were known to be flexibly stable.
 
-**Literature.** Checked on 2026-12-16: web searches by two agents found no answer to Question 4.4. The later papers that came up (among them arXiv:2502.05064 and 2604.19174) were seen only in search extracts. This is not a priority claim. The method is that of Bowen and Burton. The unconditional nonsofic doubles of Kun and Thom (arXiv:2608.06222) need property (T)
+**Literature.** Checked on 2026-12-15: web searches by two agents found no answer to Question 4.4. The later papers that came up (among them arXiv:2502.05064 and 2604.19174) were seen only in search extracts. This is not a priority claim. The method is that of Bowen and Burton. The unconditional nonsofic doubles of Kun and Thom (arXiv:2608.06222) need property (T)
 for the edge group, so they do not cover free edge groups.
