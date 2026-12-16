@@ -4,7 +4,7 @@
 
 **The question** (Davis, Januszkiewicz, Lafont, arXiv:1002.4235, last lines): are there smooth, locally CAT(-1) manifolds `M^n` whose universal cover has the sphere `S^(n-1)` as boundary at infinity, but which support no Riemannian metric of nonpositive sectional curvature?
 
-**The claim.** Yes: closed ones exist in every dimension `n >= 4`. The question asks for examples, so dimension 4 alone answers it as printed. Its proof is separate and needs less from outside. Start there.
+**The claim.** Yes, and the obstruction is the fundamental group: for every `n >= 4` there is a closed smooth `n`-manifold `P` as in the question such that `pi_1(P)` is not a subgroup of the fundamental group of any complete Riemannian manifold of nonpositive sectional curvature. The proof in dimension 4 is separate and needs less from outside. Start there. (Read for one given smooth structure, the question has another answer in dimension 4, from OpenAI and Verjovsky: see `smooth-cat-minus-one-4-manifold-not-riemannian`, "Two readings".)
 
 ## Dimension 4 in five steps
 Pages: `smooth-cat-minus-one-4-manifold-not-riemannian`, `explicit-triangle-complex-with-fixed-points`, `two-complex-cat-minus-one-closed-4-manifold-retract`, each with its proof page.
