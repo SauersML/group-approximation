@@ -67,7 +67,7 @@ isomorphic.** -/
 theorem exists_pair : ∃ P P' : PresData, Dominates (PC P.rel) (PC P'.rel) ∧
     Dominates (PC P'.rel) (PC P.rel) ∧ IsEmpty (P.group ≃* P'.group) := by
   obtain ⟨D, g, ⟨eK⟩, hne⟩ := exists_two_steps
-  obtain ⟨M, hM⟩ : ∃ M, M = killPres (over D D.L) g := ⟨_, rfl⟩
+  obtain ⟨M, hM⟩ : ∃ M, M = killPres (withA D D.L) g := ⟨_, rfl⟩
   have hcard : Fintype.card ((D.K ⊕ (D.A.S × D.T)) ⊕
       ((D.K ⊕ (((D.T ⊕ D.T) ⊕ D.T) × D.T)) ⊕ (D.A.R ⊕ M.S))) = Fintype.card (M.R ⊕ D.A.S) := by
     subst hM
@@ -81,7 +81,7 @@ theorem exists_pair : ∃ P P' : PresData, Dominates (PC P.rel) (PC P'.rel) ∧
   have h1 : Dominates (PC (PC.sph M.rel (D.A.R ⊕ M.S))) (PC (PC.sph D.L.rel
       ((D.K ⊕ (((D.T ⊕ D.T) ⊕ D.T) × D.T)) ⊕ (D.A.R ⊕ M.S)))) := by
     subst hM
-    exact dominates_killPres (over D D.L) g _
+    exact dominates_killPres (withA D D.L) g _
   -- `L` dominates `A`
   have h2 : Dominates (PC (PC.sph D.L.rel
       ((D.K ⊕ (((D.T ⊕ D.T) ⊕ D.T) × D.T)) ⊕ (D.A.R ⊕ M.S)))) (PC (PC.sph D.A.rel

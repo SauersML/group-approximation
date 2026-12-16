@@ -133,9 +133,11 @@ theorem val_inr (t : D.T) :
 
 theorem val_inr_inv (t : D.T) :
     val D α β (FreeGroup.mk [(Sum.inr t, false)]) = (β (D.H.letter t))⁻¹ := by
-  have h : (FreeGroup.mk [(Sum.inr t, false)] : FreeGroup (D.A.S ⊕ D.T)) =
-      (FreeGroup.mk [(Sum.inr t, true)])⁻¹ := FreeGroup.inv_mk.symm
-  rw [h, map_inv, val_inr]
+  have h : (FreeGroup.mk [(Sum.inr t, true)] : FreeGroup (D.A.S ⊕ D.T))⁻¹ =
+      FreeGroup.mk (FreeGroup.invRev [(Sum.inr t, true)]) := FreeGroup.inv_mk
+  have h' : (FreeGroup.mk [(Sum.inr t, false)] : FreeGroup (D.A.S ⊕ D.T)) =
+      (FreeGroup.mk [(Sum.inr t, true)])⁻¹ := h.symm
+  rw [h', map_inv, val_inr]
 
 theorem val_commRel (w : List ((D.A.S ⊕ D.T) × Bool)) (i : D.T) :
     val D α β (FreeGroup.mk (commRel w i)) =
@@ -164,7 +166,7 @@ theorem ofA_letter (s : D.A.S) :
 
 theorem ofH_letter (t : D.T) :
     ofH D g (D.H.letter t) = (killPres D g).letter (Sum.inr t) :=
-  PresData.toGroup_letter _ _ t
+  PresData.toGroup_letter (P := D.H) _ _ t
 
 /-- Two homomorphisms from the group of `killPres` that agree on both parts are equal. -/
 theorem hom_ext {f f' : (killPres D g).group →* Γ} (hA : f.comp (ofA D g) = f'.comp (ofA D g))
@@ -458,8 +460,8 @@ theorem exists_words {G : Type} [Group G] (D : ProductData) (eA : D.A.group ≃*
 
 /-! ## The data -/
 
-/-- The same words `Q_i` and `R_k` over another presentation. -/
-abbrev over (D : ProductData) (A : PresData) : ProductData := { D with A := A }
+/-- The same words `Q_i` and `R_k`, with another presentation `A`. -/
+abbrev withA (D : ProductData) (A : PresData) : ProductData := { D with A := A }
 
 /-- For a finitely presented group `H` that is perfect and superperfect there are words `Q_i` and
 `R_k` as in `ProductData` that present `H`. -/
@@ -504,8 +506,8 @@ theorem exists_steinberg_not_commute (A : Type) [Ring A] [Nontrivial A] :
 
 /-- **The two steps.**  There are data `D` and words `g` such that the second presentation has the
 group of `D.A` again, and the first presentation `D.L` has not. -/
-theorem exists_two_steps : ∃ (D : ProductData) (g : Words (over D D.L)),
-    Nonempty ((killPres (over D D.L) g).group ≃* D.A.group) ∧
+theorem exists_two_steps : ∃ (D : ProductData) (g : Words (withA D D.L)),
+    Nonempty ((killPres (withA D D.L) g).group ≃* D.A.group) ∧
       IsEmpty (D.A.group ≃* D.L.group) := by
   obtain ⟨A₀, _, hA, _, ⟨e⟩⟩ := DirectSquare.exists_ring_iso_square
   obtain ⟨hfp, _, ⟨E⟩⟩ := DirectSquare.steinberg_iso_square hA e
@@ -515,10 +517,10 @@ theorem exists_two_steps : ∃ (D : ProductData) (g : Words (over D D.L)),
   have hne := exists_steinberg_not_commute A₀
   obtain ⟨P, ⟨eP⟩⟩ := PresData.exists_mulEquiv (U (SteinbergGroup (Fin 5) A₀))
   obtain ⟨D₀, ⟨eH⟩⟩ := exists_data hfp hp (isSuperperfect_steinberg le_rfl)
-  let D : ProductData := over D₀ P
+  let D : ProductData := withA D₀ P
   let eL : D.L.group ≃* U (SteinbergGroup (Fin 5) A₀) × SteinbergGroup (Fin 5) A₀ :=
     D.prodEquiv.trans (MulEquiv.prodCongr eP eH)
-  obtain ⟨g, ⟨eK⟩⟩ := exists_words (over D D.L) eL eH
+  obtain ⟨g, ⟨eK⟩⟩ := exists_words (withA D D.L) eL eH
   exact ⟨D, g, ⟨eK.trans ((U.congr E.symm).trans eP.symm)⟩, ⟨fun e' ↦
     (U.isEmpty_mulEquiv_prod hne (U.exists_not_commute hne) hne).false
       (eP.symm.trans (e'.trans eL))⟩⟩
