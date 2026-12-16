@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 772" width="980" height="772" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="One marked move works at six places; three shuffles of it; one place where the vector is calmer">
+<rect width="980" height="772" fill="#ffffff"/>
+<text x="30" y="36" fill="#222" font-size="18" text-anchor="start" font-weight="bold">1. One move works at six places at once</text>
+<line x1="338" y1="62" x2="68" y2="118" stroke="#222" stroke-width="1.3"/>
+<rect x="40" y="118" width="56" height="36" fill="#f2a82d" stroke="#222" stroke-width="1.2"/>
+<text x="68" y="142" fill="#222" font-size="17" text-anchor="middle" font-weight="normal"><tspan font-style="italic">m</tspan></text>
+<line x1="338" y1="62" x2="132" y2="118" stroke="#222" stroke-width="1.3"/>
+<rect x="104" y="118" width="56" height="36" fill="#f2a82d" stroke="#222" stroke-width="1.2"/>
+<text x="132" y="142" fill="#222" font-size="17" text-anchor="middle" font-weight="normal"><tspan font-style="italic">m</tspan></text>
+<line x1="338" y1="62" x2="196" y2="118" stroke="#222" stroke-width="1.3"/>
+<rect x="168" y="118" width="56" height="36" fill="#f2a82d" stroke="#222" stroke-width="1.2"/>
+<text x="196" y="142" fill="#222" font-size="17" text-anchor="middle" font-weight="normal"><tspan font-style="italic">m</tspan></text>
+<line x1="338" y1="62" x2="274" y2="118" stroke="#222" stroke-width="1.3"/>
+<rect x="246" y="118" width="56" height="36" fill="#9ec0de" stroke="#222" stroke-width="1.2"/>
+<text x="274" y="142" fill="#222" font-size="17" text-anchor="middle" font-weight="normal"><tspan font-style="italic">q</tspan></text>
+<line x1="338" y1="62" x2="338" y2="118" stroke="#222" stroke-width="1.3"/>
+<rect x="310" y="118" width="56" height="36" fill="#9ec0de" stroke="#222" stroke-width="1.2"/>
+<text x="338" y="142" fill="#222" font-size="17" text-anchor="middle" font-weight="normal"><tspan font-style="italic">q</tspan></text>
+<line x1="338" y1="62" x2="402" y2="118" stroke="#222" stroke-width="1.3"/>
+<rect x="374" y="118" width="56" height="36" fill="#9ec0de" stroke="#222" stroke-width="1.2"/>
+<text x="402" y="142" fill="#222" font-size="17" text-anchor="middle" font-weight="normal"><tspan font-style="italic">q</tspan></text>
+<line x1="338" y1="62" x2="480" y2="118" stroke="#222" stroke-width="1.3"/>
+<rect x="452" y="118" width="56" height="36" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<line x1="338" y1="62" x2="544" y2="118" stroke="#222" stroke-width="1.3"/>
+<rect x="516" y="118" width="56" height="36" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<line x1="338" y1="62" x2="608" y2="118" stroke="#222" stroke-width="1.3"/>
+<rect x="580" y="118" width="56" height="36" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<circle cx="338" cy="62" r="4" fill="#222"/>
+<text x="132" y="176" fill="#222" font-size="15" text-anchor="middle" font-weight="bold">the move <tspan font-style="italic">m(q)</tspan> again</text>
+<text x="132" y="197" fill="#555" font-size="13" text-anchor="middle" font-weight="normal">square of the distance to</text>
+<text x="338" y="176" fill="#222" font-size="15" text-anchor="middle" font-weight="bold">the plain work <tspan font-style="italic">q</tspan></text>
+<text x="338" y="197" fill="#555" font-size="13" text-anchor="middle" font-weight="normal">square of the distance to</text>
+<text x="544" y="176" fill="#222" font-size="15" text-anchor="middle" font-weight="bold">nothing</text>
+<text x="132" y="214" fill="#555" font-size="13" text-anchor="middle" font-weight="normal">what <tspan font-style="italic">m(Q)</tspan> fixes at this place</text>
+<text x="338" y="214" fill="#555" font-size="13" text-anchor="middle" font-weight="normal">what <tspan font-style="italic">Q</tspan> fixes at this place</text>
+<text x="672" y="84" fill="#222" font-size="15" text-anchor="start" font-weight="normal">The vector <tspan font-style="italic">v</tspan> is fixed by <tspan font-style="italic">Q</tspan>. Its distance</text>
+<text x="672" y="105" fill="#222" font-size="15" text-anchor="start" font-weight="normal">to the vectors fixed by <tspan font-style="italic">m(Q)</tspan> is <tspan font-style="italic">b</tspan>.</text>
+<text x="672" y="126" fill="#222" font-size="15" text-anchor="start" font-weight="normal"></text>
+<text x="672" y="147" fill="#222" font-size="15" text-anchor="start" font-weight="normal">Different places see perpendicular</text>
+<text x="672" y="168" fill="#222" font-size="15" text-anchor="start" font-weight="normal">parts of <tspan font-style="italic">v</tspan>. So the six squares together</text>
+<text x="672" y="189" fill="#222" font-size="15" text-anchor="start" font-weight="normal">are at most <tspan font-style="italic">b</tspan>².</text>
+<line x1="30" y1="238" x2="950" y2="238" stroke="#bbb" stroke-width="1"/>
+<text x="30" y="268" fill="#222" font-size="18" text-anchor="start" font-weight="bold">2. Carry it around: one good place</text>
+<text x="108" y="342" fill="#222" font-size="14" text-anchor="end" font-weight="normal">as it is</text>
+<rect x="118" y="318" width="38" height="38" fill="#f2a82d" stroke="#222" stroke-width="1.2"/>
+<text x="137" y="343" fill="#222" font-size="17" text-anchor="middle" font-weight="normal"><tspan font-style="italic">m</tspan></text>
+<rect x="156" y="318" width="38" height="38" fill="#f2a82d" stroke="#222" stroke-width="1.2"/>
+<text x="175" y="343" fill="#222" font-size="17" text-anchor="middle" font-weight="normal"><tspan font-style="italic">m</tspan></text>
+<rect x="194" y="318" width="38" height="38" fill="#f2a82d" stroke="#222" stroke-width="1.2"/>
+<text x="213" y="343" fill="#222" font-size="17" text-anchor="middle" font-weight="normal"><tspan font-style="italic">m</tspan></text>
+<rect x="232" y="318" width="38" height="38" fill="#9ec0de" stroke="#222" stroke-width="1.2"/>
+<text x="251" y="343" fill="#222" font-size="17" text-anchor="middle" font-weight="normal"><tspan font-style="italic">q</tspan></text>
+<rect x="270" y="318" width="38" height="38" fill="#9ec0de" stroke="#222" stroke-width="1.2"/>
+<text x="289" y="343" fill="#222" font-size="17" text-anchor="middle" font-weight="normal"><tspan font-style="italic">q</tspan></text>
+<rect x="308" y="318" width="38" height="38" fill="#9ec0de" stroke="#222" stroke-width="1.2"/>
+<text x="327" y="343" fill="#222" font-size="17" text-anchor="middle" font-weight="normal"><tspan font-style="italic">q</tspan></text>
+<rect x="346" y="318" width="38" height="38" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<rect x="384" y="318" width="38" height="38" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<rect x="422" y="318" width="38" height="38" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="470" y="343" fill="#222" font-size="15" text-anchor="start" font-weight="normal">≤ <tspan font-style="italic">b</tspan>²</text>
+<text x="108" y="380" fill="#222" font-size="14" text-anchor="end" font-weight="normal">carried once</text>
+<rect x="118" y="356" width="38" height="38" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<rect x="156" y="356" width="38" height="38" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<rect x="194" y="356" width="38" height="38" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<rect x="232" y="356" width="38" height="38" fill="#f2a82d" stroke="#222" stroke-width="1.2"/>
+<text x="251" y="381" fill="#222" font-size="17" text-anchor="middle" font-weight="normal"><tspan font-style="italic">m</tspan></text>
+<rect x="270" y="356" width="38" height="38" fill="#f2a82d" stroke="#222" stroke-width="1.2"/>
+<text x="289" y="381" fill="#222" font-size="17" text-anchor="middle" font-weight="normal"><tspan font-style="italic">m</tspan></text>
+<rect x="308" y="356" width="38" height="38" fill="#f2a82d" stroke="#222" stroke-width="1.2"/>
+<text x="327" y="381" fill="#222" font-size="17" text-anchor="middle" font-weight="normal"><tspan font-style="italic">m</tspan></text>
+<rect x="346" y="356" width="38" height="38" fill="#9ec0de" stroke="#222" stroke-width="1.2"/>
+<text x="365" y="381" fill="#222" font-size="17" text-anchor="middle" font-weight="normal"><tspan font-style="italic">q</tspan></text>
+<rect x="384" y="356" width="38" height="38" fill="#9ec0de" stroke="#222" stroke-width="1.2"/>
+<text x="403" y="381" fill="#222" font-size="17" text-anchor="middle" font-weight="normal"><tspan font-style="italic">q</tspan></text>
+<rect x="422" y="356" width="38" height="38" fill="#9ec0de" stroke="#222" stroke-width="1.2"/>
+<text x="441" y="381" fill="#222" font-size="17" text-anchor="middle" font-weight="normal"><tspan font-style="italic">q</tspan></text>
+<text x="470" y="381" fill="#222" font-size="15" text-anchor="start" font-weight="normal">≤ <tspan font-style="italic">b</tspan>²</text>
+<text x="108" y="418" fill="#222" font-size="14" text-anchor="end" font-weight="normal">carried twice</text>
+<rect x="118" y="394" width="38" height="38" fill="#9ec0de" stroke="#222" stroke-width="1.2"/>
+<text x="137" y="419" fill="#222" font-size="17" text-anchor="middle" font-weight="normal"><tspan font-style="italic">q</tspan></text>
+<rect x="156" y="394" width="38" height="38" fill="#9ec0de" stroke="#222" stroke-width="1.2"/>
+<text x="175" y="419" fill="#222" font-size="17" text-anchor="middle" font-weight="normal"><tspan font-style="italic">q</tspan></text>
+<rect x="194" y="394" width="38" height="38" fill="#9ec0de" stroke="#222" stroke-width="1.2"/>
+<text x="213" y="419" fill="#222" font-size="17" text-anchor="middle" font-weight="normal"><tspan font-style="italic">q</tspan></text>
+<rect x="232" y="394" width="38" height="38" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<rect x="270" y="394" width="38" height="38" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<rect x="308" y="394" width="38" height="38" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<rect x="346" y="394" width="38" height="38" fill="#f2a82d" stroke="#222" stroke-width="1.2"/>
+<text x="365" y="419" fill="#222" font-size="17" text-anchor="middle" font-weight="normal"><tspan font-style="italic">m</tspan></text>
+<rect x="384" y="394" width="38" height="38" fill="#f2a82d" stroke="#222" stroke-width="1.2"/>
+<text x="403" y="419" fill="#222" font-size="17" text-anchor="middle" font-weight="normal"><tspan font-style="italic">m</tspan></text>
+<rect x="422" y="394" width="38" height="38" fill="#f2a82d" stroke="#222" stroke-width="1.2"/>
+<text x="441" y="419" fill="#222" font-size="17" text-anchor="middle" font-weight="normal"><tspan font-style="italic">m</tspan></text>
+<text x="470" y="419" fill="#222" font-size="15" text-anchor="start" font-weight="normal">≤ <tspan font-style="italic">b</tspan>²</text>
+<rect x="267" y="313" width="44" height="124" fill="none" stroke="#222" stroke-width="3.5"/>
+<text x="289" y="304" fill="#222" font-size="14" text-anchor="middle" font-weight="bold">a good place</text>
+<text x="30" y="468" fill="#222" font-size="15" text-anchor="start" font-weight="normal">“Carried” means: a shuffle in <tspan font-style="italic">Q</tspan> moves all places on by three.</text>
+<text x="30" y="489" fill="#222" font-size="15" text-anchor="start" font-weight="normal">It does not change <tspan font-style="italic">v</tspan>. So in each row the squares add up to at most <tspan font-style="italic">b</tspan>²,</text>
+<text x="30" y="510" fill="#222" font-size="15" text-anchor="start" font-weight="normal">in the whole table to at most 3<tspan font-style="italic">b</tspan>², and there are nine columns.</text>
+<text x="30" y="531" fill="#222" font-size="15" text-anchor="start" font-weight="normal">Each column has one <tspan font-style="italic">m</tspan>, one <tspan font-style="italic">q</tspan> and one empty field.</text>
+<text x="30" y="560" fill="#222" font-size="15" text-anchor="start" font-weight="bold">So in some column <tspan font-style="italic">A</tspan>² + <tspan font-style="italic">B</tspan>² ≤ <tspan font-style="italic">b</tspan>²/3:</text>
+<text x="30" y="581" fill="#222" font-size="15" text-anchor="start" font-weight="normal"><tspan font-style="italic">A</tspan> at the field <tspan font-style="italic">q</tspan> (distance to what <tspan font-style="italic">Q</tspan> fixes there),</text>
+<text x="30" y="602" fill="#222" font-size="15" text-anchor="start" font-weight="normal"><tspan font-style="italic">B</tspan> at the field <tspan font-style="italic">m</tspan> (distance to what <tspan font-style="italic">m(Q)</tspan> fixes there).</text>
+<line x1="520" y1="256" x2="520" y2="640" stroke="#bbb" stroke-width="1"/>
+<text x="548" y="268" fill="#222" font-size="18" text-anchor="start" font-weight="bold">3. At this place it is calmer</text>
+<path d="M 582 524 L 714.8 524 A 132.8 132.8 0 0 0 582 391.2 Z" fill="#e4e4e4" stroke="#222" stroke-width="1.4"/>
+<line x1="582" y1="524" x2="846" y2="524" stroke="#222" stroke-width="1.4"/>
+<line x1="582" y1="524" x2="582" y2="302" stroke="#222" stroke-width="1.4"/>
+<line x1="573" y1="327.206" x2="778.794" y2="533" stroke="#222" stroke-width="2.2"/>
+<circle cx="675.9" cy="430.1" r="5" fill="#222"/>
+<text x="852" y="529" fill="#222" font-size="16" text-anchor="start" font-weight="normal"><tspan font-style="italic">A</tspan></text>
+<text x="577" y="296" fill="#222" font-size="16" text-anchor="middle" font-weight="normal"><tspan font-style="italic">B</tspan></text>
+<text x="596" y="490" fill="#222" font-size="14" text-anchor="start" font-weight="normal"><tspan font-style="italic">A</tspan>² + <tspan font-style="italic">B</tspan>² ≤ <tspan font-style="italic">b</tspan>²/3</text>
+<text x="687.897" y="422.103" fill="#222" font-size="15" text-anchor="start" font-weight="bold"><tspan font-style="italic">A</tspan> + <tspan font-style="italic">B</tspan> = √(2/3) <tspan font-style="italic">b</tspan></text>
+<line x1="769.794" y1="519" x2="769.794" y2="529" stroke="#222" stroke-width="1.6"/>
+<line x1="812" y1="519" x2="812" y2="529" stroke="#222" stroke-width="1.6"/>
+<text x="765.794" y="549" fill="#222" font-size="14" text-anchor="middle" font-weight="normal">0.82 <tspan font-style="italic">b</tspan></text>
+<text x="812" y="549" fill="#222" font-size="14" text-anchor="middle" font-weight="normal"><tspan font-style="italic">b</tspan></text>
+<text x="548" y="582" fill="#222" font-size="15" text-anchor="start" font-weight="normal">Now move <tspan font-style="italic">v</tspan> to the nearest vector that is fixed by <tspan font-style="italic">Q</tspan></text>
+<text x="548" y="603" fill="#222" font-size="15" text-anchor="start" font-weight="normal">at this place. Its distance to the vectors fixed by <tspan font-style="italic">m(Q)</tspan></text>
+<text x="548" y="624" fill="#222" font-size="15" text-anchor="start" font-weight="normal">at this place is then at most <tspan font-style="italic">A</tspan> + <tspan font-style="italic">B</tspan>, so less than 0.82 <tspan font-style="italic">b</tspan>.</text>
+<line x1="30" y1="652" x2="950" y2="652" stroke="#bbb" stroke-width="1"/>
+<text x="30" y="684" fill="#222" font-size="18" text-anchor="start" font-weight="bold">And so on.</text>
+<text x="136" y="684" fill="#222" font-size="15" text-anchor="start" font-weight="normal">Behind this place <tspan font-style="italic">Q</tspan> and <tspan font-style="italic">m(Q)</tspan> work again in the same way. Take the new vector and start again at 1:</text>
+<text x="296" y="724" fill="#222" font-size="15" text-anchor="end" font-weight="normal">distance at most</text>
+<text x="330" y="724" fill="#222" font-size="17" text-anchor="middle" font-weight="normal"><tspan font-style="italic">b</tspan></text>
+<text x="440" y="724" fill="#222" font-size="17" text-anchor="middle" font-weight="normal">0.82 <tspan font-style="italic">b</tspan></text>
+<line x1="364" y1="718" x2="398" y2="718" stroke="#222" stroke-width="1.6"/>
+<path d="M 404 718 l -9 -5 l 0 10 Z" fill="#222"/>
+<text x="560" y="724" fill="#222" font-size="17" text-anchor="middle" font-weight="normal">0.67 <tspan font-style="italic">b</tspan></text>
+<line x1="474" y1="718" x2="518" y2="718" stroke="#222" stroke-width="1.6"/>
+<path d="M 524 718 l -9 -5 l 0 10 Z" fill="#222"/>
+<text x="680" y="724" fill="#222" font-size="17" text-anchor="middle" font-weight="normal">0.55 <tspan font-style="italic">b</tspan></text>
+<line x1="594" y1="718" x2="638" y2="718" stroke="#222" stroke-width="1.6"/>
+<path d="M 644 718 l -9 -5 l 0 10 Z" fill="#222"/>
+<text x="735" y="724" fill="#222" font-size="17" text-anchor="start" font-weight="normal">. . .</text>
+<text x="30" y="754" fill="#555" font-size="13" text-anchor="start" font-weight="normal">Small errors are left out here. They come from separating the places, and one can make them as small as one likes.</text>
+</svg>
