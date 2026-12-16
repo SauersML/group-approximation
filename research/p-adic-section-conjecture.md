@@ -2,7 +2,7 @@
 rg: 2
 id: p-adic-section-conjecture
 kind: claim
-title: "Over p-adic fields the rational points of a curve of genus at least two are the splittings of its fundamental group (OpenAI)"
+title: "Over p-adic fields the rational points of a curve of genus at least two correspond exactly to the conjugacy classes of splittings of its fundamental exact sequence (OpenAI)"
 ---
 **ESTABLISHED (literature import)** by `p-adic-section-conjecture-via-openai`. The theorem is due to
 OpenAI, [*The p-adic section conjecture*](https://github.com/openai/math/tree/main/preprints/The-p-adic-section-conjecture-October-6-2026), 6 October 2026.
@@ -29,6 +29,7 @@ Tsujimura on resolution of nonsingularities, which extends results of Tamagawa a
 
 **What it gives us.** No page here depends on it yet. For group theory (our translation): the extension of
 `G_k` by a profinite surface group that comes from a curve of genus at least two splits exactly if the curve has a rational point. Then
-the classes of splittings are the points of the curve over `k`.
+the classes of splittings are the points of the curve over `k`. The extension remembers the set of points exactly, for every prime `p`; that it
+determines the curve itself is a different statement and is not claimed here.
 
-**Not said.** The conjecture over number fields is not proved in general. Curves with points removed are not treated.
+**Not said.** The conjecture over number fields is not proved in general. Curves with points removed are not treated. An edition of 24 September 2026 has the same theorem.

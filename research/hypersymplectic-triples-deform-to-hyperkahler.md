@@ -2,7 +2,7 @@
 rg: 2
 id: hypersymplectic-triples-deform-to-hyperkahler
 kind: claim
-title: Every hypersymplectic triple on a closed four-manifold deforms to a hyperkähler triple with the same cohomology classes (OpenAI)
+title: Every normalized hypersymplectic triple on a closed connected oriented four-manifold deforms to a hyperkähler triple with the same cohomology classes (OpenAI)
 distinct_from:
   taming-implies-compatible-on-four-manifolds: that is about one symplectic form and an almost complex structure; this is about three closed forms.
 ---
@@ -23,7 +23,9 @@ The condition on the integrals can always be reached by a constant linear change
 **What it gives us.**
 
 *The fundamental group of a closed connected four-manifold with a hypersymplectic structure is trivial or `Z^4`* (from the corollary). So such structures do not lead to new groups,
-in contrast to symplectic structures: by Gompf every finitely presented group is the fundamental group of a closed symplectic four-manifold.
+in contrast to symplectic structures: by Gompf
+([Annals of Mathematics 142 (1995)](https://annals.math.princeton.edu/1995/142-3/p04)) every finitely presented group is the fundamental group of a closed symplectic
+four-manifold.
 
 **What it does not say.** Nothing on the convergence of the hypersymplectic flow of Fine and Yao; the path is made in another way. Nothing in higher dimensions.
 

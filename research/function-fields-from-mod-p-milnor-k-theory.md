@@ -20,8 +20,8 @@ isomorphism carries `k` to `k'`.
 **What it gives us.**
 
 These data see more than the absolute Galois group does. That group does not change under purely inseparable extensions, so it cannot
-tell `K` from another function field with the same perfect closure, and such fields exist (known; examples of this kind are due to
-Shioda, whose paper we did not read). For `p >= 3` take the surface `a^p b + a b^p = c^p + c`, which is the Fermat surface of degree
+tell `K` from another function field with the same perfect closure, and such fields exist. The example below shows again
+that the Fermat surface of degree `p + 1` is unirational; this was first proved by Shioda, according to [arXiv:1211.0138](https://arxiv.org/abs/1211.0138). For `p >= 3` take the surface `a^p b + a b^p = c^p + c`, which is the Fermat surface of degree
 `p + 1` in other coordinates, and let `K` be its function field. Put `t^p = c/a` and `r = (t - b)/a`. The equation becomes
 `a (r + r^p) = t - t^(p^2)`. So `a`, `b = t - a r` and `c = a t^p` lie in `k(r, t)`, while `t^p` and `r^p` lie in `K`. Hence `K` has the same
 absolute Galois group as the rational function field `k(r, t)`. But `K` is not rational, because a smooth surface of degree at least

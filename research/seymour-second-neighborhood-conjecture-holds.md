@@ -2,7 +2,7 @@
 rg: 2
 id: seymour-second-neighborhood-conjecture-holds
 kind: claim
-title: Every finite oriented graph has a vertex with at least as many second out-neighbours as first ones (OpenAI)
+title: Every nonempty finite oriented graph has a vertex with at least as many second out-neighbours as first ones (OpenAI)
 ---
 
 **ESTABLISHED (literature import)** by `seymour-second-neighborhood-conjecture-holds-citation`. The result is OpenAI's, not ours.

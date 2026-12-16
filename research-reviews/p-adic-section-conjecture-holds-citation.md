@@ -2,9 +2,7 @@ VERDICT: correct
 REVIEWER: oa-reader-r1
 PROVER: ga-cite-rings
 
-Second reading, after repairs. Repaired before: the credit to Grothendieck (his letter is about fields finitely generated over the prime field, and the p-adic statement is the local analogue), a sentence that could be read as if the extension determined the curve, and the title, which left out "up to conjugation".
-Read: the claim page, the route, the introduction of the paper in both editions (6 October and 24 September 2026), and the abstract in OpenAI's list of manuscripts.
-Agrees: the theorem has the same hypotheses as the first theorem of the introduction (every prime p, every finite extension of Q_p, smooth proper geometrically connected curves of genus at least two, continuous splittings up to conjugation by the geometric group). "Statement used" is true. The paragraph on number fields matches the abstract. The two editions have identical introductions. The list shows no Lean file for this family. Title, date and PDF name agree with the list.
-Consequences: "X has a point if and only if the sequence splits" and the count of points both follow at once from the bijection. The page now says that it does not claim that the extension determines the curve.
-Credit: agrees with the introduction.
-Not checked: the proof, the sections after the introduction, the cited papers, and the commit number.
+Read: this route and its target in the new short form, the page `p-adic-section-conjecture`, and the introduction of OpenAI's paper (editions of 6 October and 24 September 2026).
+The target and `p-adic-section-conjecture` state the same theorem with the same hypotheses: k a finite extension of Q_p for any prime p, X a smooth proper geometrically connected curve over k of genus at least two, continuous splittings, conjugation by the geometric fundamental group. "The map" on the target is the one that sends a rational point to the splitting it induces, as the main page says. So the step from one page to the other is only a repetition.
+Both statements agree with the first theorem of the introduction of the paper.
+Not checked: the proof in the paper, and the route `p-adic-section-conjecture-via-openai`, which carries the citation and was not among the files given to me.
