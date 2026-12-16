@@ -6,7 +6,10 @@ root: true
 title: There is a finitely generated cancellative monoid of subexponential growth whose group of left quotients has exponential growth
 ---
 
-This answers Problem 10.12 of the Kourovka Notebook as it is printed: the answer is yes. The Notebook adds a separate remark, that a yes would also settle a problem in Wagon's book. The reason given for that remark does not hold for the `S` and `G` below, and Rosenblatt's question, whether a supramenable group can have exponential growth, stays open. The answer to the printed question is proved in Lean, for a small variant of the construction, and so is that `S` is supramenable and `G` is not. AI referees found the whole written proof correct. No human expert has confirmed it (see "Who has read what").
+**Answered first by others.** Nilradical v2.0.0, an AI project of Aluna Rizzoli, answered this problem on 12 December 2026, with a proof in Lean: [Exponential growth after adjoining inverses](https://nilradical.ai/results/kourovka-10-12/). It proves all that the Notebook asks. It also gives explicit bounds, and finds a free subsemigroup on two generators in the group of left quotients. This page is of 16 December 2026 and gives a second construction. We have not compared the two constructions in detail.
+
+
+The construction below also answers Problem 10.12 of the Kourovka Notebook as it is printed: the answer is yes. The Notebook adds a separate remark, that a yes would also settle a problem in Wagon's book. The reason given for that remark does not hold for the `S` and `G` below, and Rosenblatt's question, whether a supramenable group can have exponential growth, stays open. The answer to the printed question is proved in Lean, for a small variant of the construction, and so is that `S` is supramenable and `G` is not. AI referees found the whole written proof correct. No human expert has confirmed it (see "Who has read what").
 
 ## Statement
 
@@ -94,10 +97,14 @@ As of 16 December 2026:
 
 ## Priority
 
-Searched on 2026-12-15 and 2026-12-16: this repository, arXiv, the web, Zenodo, zbMATH Open, the Kourovka Notebook v52, and recent collections of answers to Kourovka problems (arXiv:2607.17477, arXiv:2608.29219, and the file of Kinyon and Urban of September 2026). We found no earlier answer. MathSciNet was not checked. arXiv:1603.04212 gives the number of the problem as 16.11; in the current edition 16.11 is a different question, on finite `p`-groups.
+Searched on 2026-12-15 and 2026-12-16: this repository, arXiv, the web, Zenodo, zbMATH Open, the Kourovka Notebook v52, and recent collections of answers to Kourovka problems (arXiv:2607.17477, arXiv:2608.29219, and the file of Kinyon and Urban of September 2026). These searches missed the answer of Nilradical, which had been online since 12 December 2026. MathSciNet was not checked. arXiv:1603.04212 gives the number of the problem as 16.11; in the current edition 16.11 is a different question, on finite `p`-groups.
 
 Related work:
 
 - R. I. Grigorchuk, *Cancellative semigroups of power growth*, Mat. Zametki 43:3 (1988), 305–319 (Russian; English translation Math. Notes 43 (1988), 175–183): a cancellative semigroup of non-exponential growth has a group of left quotients, and polynomial growth passes to this group with the same degree.
 - R. I. Grigorchuk, *Growth and amenability of a semigroup and its group of quotients*, Proc. Int. Symp. Semigroup Theory, Kyoto 1990, 103–108. We could not get the text. Its zbMATH review reports no answer, and the author asks the question again in 2011 and in November 2026.
 - S. V. Ivanov and A. M. Storozhev, Proc. AMS 133 (2005), 1873–1879, constructed a finitely generated cancellative semigroup with a nontrivial identity whose group of quotients contains a free group of rank 2. That group is not amenable, so their semigroup has exponential growth and does not answer the question.
+
+## Attempts
+
+- The first versions of this page (16 December 2026) began with "This answers Problem 10.12 of the Kourovka Notebook as it is printed: the answer is yes" and did not name Nilradical. Our searches had not found their page.
