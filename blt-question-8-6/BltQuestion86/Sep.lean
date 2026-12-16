@@ -165,8 +165,6 @@ section Adj
 
 variable {D : Subgroup Γ} {s : Γ} {h1 : ∀ d ∈ D, s * d * s⁻¹ ∈ D} {h2 : ∀ d ∈ D, s⁻¹ * d * s ∈ D}
 
-theorem mem_adj {g : Γ} : g ∈ adj D s h1 h2 ↔ ∃ n : ℤ, g * s ^ (-n) ∈ D := Iff.rfl
-
 theorem le_adj {d : Γ} (hd : d ∈ D) : d ∈ adj D s h1 h2 := ⟨0, by simpa using hd⟩
 
 theorem self_mem_adj : s ∈ adj D s h1 h2 := ⟨1, by simp⟩
