@@ -20,6 +20,8 @@ in `𝒢_n` is in `Π^0_2`. We conjecture that this set is indeed `Π^0_2`-compl
 easily show that this set is not in `Σ^0_1` or `Π^0_1`". The paper appeared in Expositiones Mathematicae 40 (2022),
 1116--1134. The wording and the page are those of the arXiv version.
 
+**The other properties in their question** (p. 15) are settled in `amenable-hopfian-cohopfian-groups-are-borel-pi2-complete`.
+
 **Credit.** The substance is in A. Minasyan, D. Osin and S. Witzel, *Quasi-isometric diversity of marked groups*, J. Topology
 14 (2021), 488--503, [arXiv:1911.01137v3](https://arxiv.org/abs/1911.01137v3), Proposition 1.3: simplicity is generic in the
 closure of the hyperbolic groups with trivial finite radical. The deduction is a few lines, and it may be known to experts.

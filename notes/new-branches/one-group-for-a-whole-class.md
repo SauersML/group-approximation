@@ -1,0 +1,98 @@
+# One group for a whole class
+
+**The picture.** There is one finitely presented simple group that contains every hyperbolic group. So a single finite list
+of rules knows them all, and one program for the word problem of that one group solves the word problem of every hyperbolic
+group. This stops at the first possible place. Hyperbolic groups are the groups in which area grows slower than the square of
+the length. The next groups are those with quadratic area, and there is nothing between. For them there is no such group
+(given a construction of Wagner).
+
+What decides it is not how hard the groups are, but whether they can be listed. A class can consist of groups that are each
+harmless, and still not fit.
+
+## Definition
+
+A **host** for a class of finitely generated groups is one finitely presented simple group that contains a copy of every
+group in the class. The class is **hostable** if it has a host.
+
+A **decidable list** is a sequence of finitely generated groups with one algorithm that solves the word problem in all of
+them, given the index.
+
+## First theorem
+
+**The list principle** (`one-simple-host-iff-contained-in-a-decidable-list`). *A class is hostable if and only if all its
+groups occur in one decidable list.*
+
+The theorem rests on OpenAI's proof of the Boone--Higman conjecture (`boone-higman-conjecture`), which gives a host for each
+single group with solvable word problem. The step from one group to a class is short, and its older part goes back to Boone
+and Rogers.
+
+| Class | Host? | Why |
+|---|---|---|
+| hyperbolic groups | yes | they can be listed, and Dehn's algorithm is uniform (`all-hyperbolic-groups-lie-in-one-fp-simple-group`) |
+| automatic groups | yes | list the automatic structures |
+| one-relator groups | yes | Magnus' algorithm is uniform |
+| finitely generated linear groups, over all fields | yes | list tuples of matrices over polynomial rings (`char-zero-linear-groups-embed-in-polynomial-s-integer-groups`, `char-p-linear-groups-embed-in-polynomial-f-p-groups`) |
+| finitely presented, solvable of class 3, residually finite | no | their word problems are harder than any fixed bound (`kms-arbitrarily-hard-fp-rf-groups`) |
+| finitely presented with Dehn function at most `K n^2`, for any `K` | no, given a construction in a preprint of Wagner | each word problem is in NP, but no list exists (`no-markov-property-is-decidable-at-quadratic-dehn-function`; for `K n^10` no preprint is needed: `adian-rabin-exponent-ten`) |
+| all finitely presented simple groups | no | `no-universal-finitely-presented-simple-group` |
+
+For the automatic and the one-relator groups we rely on textbook algorithms, which we did not read again.
+
+We know several ways to have no host. The difficulty in the class can be unbounded. Or every word problem is in NP, but a
+number such as the constant `K` cannot be computed from the presentation. Or the good presentations have one algorithm, but
+nobody can list them: this happens for the groups that have a presentation with Dehn function at most `n^3`, with constant
+`1` (same page).
+
+**The order.** Write `S ≤ T` if the finitely presented simple group `S` embeds in `T`. For example, `T ≤ V ≤ 2V` for the
+groups of Thompson and Brin. Any two such groups have an upper bound, and none is maximal. This is like the Turing degrees,
+but for simple groups. At the end of the order there is a countable simple group `S_∞`. Its finitely generated subgroups are
+exactly the finitely generated groups with solvable word problem.
+
+**Gluing fails** (`thompsons-v-cannot-always-be-glued-to-itself`). Two groups with hosts have a common host. But they cannot
+always be glued along a common subgroup. There are two embeddings of one finitely generated group `A` in Thompson's group `V`
+such that no group with solvable word problem contains two copies of `V` that agree on `A`. So `S_∞` can never be as
+symmetric as Hall's universal group for finite groups.
+
+## What one learns about all hyperbolic groups from the one
+
+- A property that passes to subgroups and holds for the host holds for every hyperbolic group. So a host with a good property
+  is a theorem about all of them at once.
+- For approximation by finite permutations, or by unitary matrices in the normalised Hilbert--Schmidt distance, this cannot
+  work with the known hosts. They contain Brin's group `2V`, and `2V` has no such approximations. This is proved in Lean
+  (`brinTwoV_not_isHyperlinear` in `GroupApproximation/TwoTapes/Main.lean`; see
+  `brin-2v-is-fp-simple-with-trivial-tracial-models`). A host that proves something about finite models has to be of a new
+  kind, or not simple.
+- A finite system of equations and inequations without constants that has a solution in some hyperbolic group has one in the
+  host.
+
+## Open problems
+
+1. **Nonpositive curvature.** Groups that act properly and cocompactly on CAT(0) spaces have quadratic Dehn functions, and
+   much more structure. Are they hostable? One needs a way to list them, or to compute the constant `K` from a presentation.
+2. **Easy word problem.** Is the class of all finitely generated groups with word problem solvable in polynomial time
+   hostable? For NP the answer is no, by the table.
+3. **A small host.** Is Brin's group `2V`, or some `nV`, already a host for all hyperbolic groups? For `nV` this is close to
+   a question of Zaremsky (`every-hyperbolic-group-embeds-in-some-brin-thompson-group`). In `2V` one finds all groups that
+   are virtually special (`virtually-special-groups-embed-in-brin-thompson-group-2v`).
+4. **When can one glue?** Two finitely presented simple groups with a common finitely generated subgroup `A` fit into a third
+   one that respects `A`, if membership in `A` is decidable in both. Is there a weaker condition that is also necessary? Is
+   there a best choice of `S_∞`, with as many symmetries as decidability allows?
+5. **The shape of the order.** Is there a minimal group among the infinite finitely presented simple groups? Are there
+   infinitely many such that none embeds in another? For the second question, Kac--Moody groups over different finite fields
+   are natural candidates.
+
+## Who can use it
+
+- *Computability and complexity.* The class with quadratic Dehn function is a natural example in which every member is in NP
+  and the family has no algorithm. Hosts turn "is there one decidable list" into "is there a group".
+- *Low-dimensional topology.* If a class of manifolds has fundamental groups in one decidable list, then one simple group
+  contains all of these groups. Properties of that group speak about the whole class.
+- *Computer algebra.* A host is one fixed rewriting problem for a whole class of inputs.
+
+## What was known
+
+For each single hyperbolic group a host was found by Belk, Bleak, Matucci and Zaremsky,
+[arXiv:2309.06224](https://arxiv.org/abs/2309.06224). That no group with solvable word problem contains all finitely
+presented groups with solvable word problem is due to Boone and Rogers (1966). For quadratic Dehn functions we use the
+construction of Wagner, [arXiv:2509.17841](https://arxiv.org/abs/2509.17841). On 2026-12-16 we searched the web and found no
+earlier statement of one group containing all hyperbolic groups. We claim no priority.

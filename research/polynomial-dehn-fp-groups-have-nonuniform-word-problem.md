@@ -35,5 +35,9 @@ In each class every member has a word problem of fixed, low complexity.  What
 is missing is the non-uniform finite information: the halting time of
 `phi_e(0)`, which here is a constant in the running time.
 
+**Smaller exponents (added 2026-12-16).** The same holds for exponent `10` (`adian-rabin-exponent-ten`), and for the optimal
+exponent `2` given a preprint of Wagner (`no-markov-property-is-decidable-at-quadratic-dehn-function`). There even being trivial is
+undecidable.
+
 DERIVATION
 polynomial-dehn-fp-groups-have-nonuniform-word-problem-proof
