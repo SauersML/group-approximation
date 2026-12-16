@@ -8,13 +8,17 @@ import Mathlib.GroupTheory.Finiteness
 /-!
 # Contracting self-similar groups: the statement
 
-The question is printed in two places, with two definitions of "contracting".
+The question is printed in several places, with different definitions of "contracting". It goes back to one author.
 
+* The Kourovka Notebook, Question 16.73 b), since the 16th issue (2006), by V. V. Nekrashevich (so the name is spelled
+  there): "Do there exist non-amenable contracting groups?" Contracting is defined there with the word length.
 * V. Nekrashevych, *Free subgroups in groups acting on rooted trees*, arXiv:0802.2554v1, page 2: "It is an
   interesting open question if all contracting groups are amenable." Contracting is defined there with a finite set
   that contains the sections at all long words (Definitions 4.1 and 4.2).
-* The Kourovka Notebook, Question 16.73 b), by the same author: "Do there exist non-amenable contracting groups?"
-  Contracting is defined there with the word length.
+* L. Bartholdi, *Amenability of groups and G-sets*, arXiv:1705.04091v1, page 110, Problem 11.4 (Nekrashevych): "Are all
+  contracting self-similar groups amenable?" Contracting is defined there with a proper metric on the group. The word
+  length of a finite generating set gives such a metric, so a group that is contracting in the sense of the Notebook is
+  contracting in this sense too.
 
 This file only says what the words mean. The answer is the subject of `Answer.lean`; its main theorem is written out at
 the end of this file.

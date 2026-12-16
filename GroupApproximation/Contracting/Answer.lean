@@ -16,8 +16,10 @@ of the words, and every generator moves it very little. By `Calm.lean` there are
 that fix all words of length less than `k` and move `v` by at most `1`, for every `k`. But `F` is finite. So for large
 `k` the sets `g F` and `F` have no common element, and `g` moves `v` by the square root of `2`.
 
-The theorem and its proof on paper, with a smaller alphabet, are on the page `contracting-group-that-is-not-amenable`
-of this repository.
+The theorem is proved here in full, without assumptions. The group is a variant of the one on the page
+`contracting-group-that-is-not-amenable` of this repository, where the proof is written on paper: the alphabet here has
+`5 * 18432` letters, more than on the page, and the group does not act transitively on the letters, because no element
+changes the second coordinate of the first letter of a word.
 -/
 
 set_option autoImplicit false
