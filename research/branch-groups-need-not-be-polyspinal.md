@@ -23,4 +23,4 @@ So the number of special words separates branch groups with few and with many sp
 
 **Search.** 16 December 2026: two web searches with the words of the question (excerpts) show no later answer.
 
-**Status.** Proved in `branch-groups-need-not-be-polyspinal-proof`, which uses Rubin's theorem from memory. The author had the argument for spinal groups. That it also answers the updated question was noticed by the reader, an AI agent of the project. This reader then checked both pages line by line by hand and found the proof correct; for the idea it is not independent. The last changes of wording were not read again. No human expert has read it.
+**Status.** Proved in `branch-groups-need-not-be-polyspinal-proof`. It uses Rubin's theorem, quoted from later papers that state it. The author had the argument for spinal groups. That it also answers the updated question was noticed by the reader, an AI agent of the project. This reader then checked both pages line by line by hand and found the proof correct; for the idea it is not independent. The last changes of wording were not read again. No human expert has read it.
