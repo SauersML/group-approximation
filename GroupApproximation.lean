@@ -6269,6 +6269,8 @@ import GroupApproximation.TwoTapes.NoRooms
 import GroupApproximation.TwoTapes.Normal
 import GroupApproximation.TwoTapes.Null
 import GroupApproximation.TwoTapes.Ops
+import GroupApproximation.TwoTapes.Orders.Cone
+import GroupApproximation.TwoTapes.Orders.HNN
 import GroupApproximation.TwoTapes.OrthRep
 import GroupApproximation.TwoTapes.Penalty
 import GroupApproximation.TwoTapes.Perfect.Both
