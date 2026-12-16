@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Three infinite surfaces with one end and the groups that live on them">
+  <rect width="960" height="330" fill="#ffffff"/>
+  <defs>
+    <g id="handle">
+      <path d="M-19,-3 Q0,13 19,-3" fill="none" stroke="#1f3a5f" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M-12,2 Q0,-9 12,2" fill="none" stroke="#1f3a5f" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    <g id="monster">
+      <path d="M268,-52 C200,-62 120,-60 70,-56 C15,-50 0,-25 0,0 C0,25 15,50 70,56 C120,60 200,62 268,52" fill="#dce9f7" stroke="#1f3a5f" stroke-width="2.5" stroke-linecap="round"/>
+      <use href="#handle" x="98" y="-24"/>
+      <use href="#handle" x="142" y="22"/>
+      <use href="#handle" x="186" y="-24"/>
+      <use href="#handle" x="230" y="22"/>
+      <text x="276" y="7" font-size="24" fill="#1f3a5f">...</text>
+    </g>
+  </defs>
+  <g transform="translate(14,110)">
+    <use href="#monster"/>
+    <text x="140" y="-78" text-anchor="middle" font-size="17" fill="#111">no mark</text>
+    <text x="140" y="112" text-anchor="middle" font-size="17" fill="#111">all countable groups</text>
+    <text x="140" y="188" text-anchor="middle" font-size="13" fill="#555">Aougab, Patel, Vlamis 2020</text>
+  </g>
+  <g transform="translate(334,110)">
+    <use href="#monster"/>
+    <circle cx="42" cy="0" r="5.5" fill="#c0392b"/>
+    <text x="140" y="-78" text-anchor="middle" font-size="17" fill="#111">one puncture</text>
+    <text x="140" y="112" text-anchor="middle" font-size="17" fill="#111">the groups that act on the circle</text>
+    <circle cx="140" cy="148" r="20" fill="none" stroke="#c0392b" stroke-width="3"/>
+  </g>
+  <g transform="translate(654,110)">
+    <use href="#monster"/>
+    <circle cx="42" cy="0" r="16" fill="#ffffff" stroke="#c0392b" stroke-width="3"/>
+    <text x="140" y="-78" text-anchor="middle" font-size="17" fill="#111">one hole</text>
+    <text x="140" y="112" text-anchor="middle" font-size="17" fill="#111">the groups that act on the line</text>
+    <line x1="70" y1="148" x2="210" y2="148" stroke="#c0392b" stroke-width="3"/>
+    <text x="140" y="188" text-anchor="middle" font-size="13" fill="#555">the same for every infinite surface with a hole</text>
+  </g>
+</svg>
