@@ -2,18 +2,18 @@
 rg: 2
 id: monod-problem-a-gives-every-finite-bounded-dimension
 kind: claim
-title: "If bounded and ordinary continuous cohomology agree for all products of copies of SL_2(R) and SL_2(C), then every number m >= 2 is the bounded cohomological dimension of a countable group SL_2(K), K a number field"
+title: "If bounded and ordinary continuous cohomology agree for SL_2(R) and for SL_2(C), then every number m >= 2 is the bounded cohomological dimension of a countable group SL_2(K), K a number field"
 distinct_from:
   rational-and-real-points-share-bounded-cohomology: "That is the unconditional comparison with the real points. This is a conditional consequence for a printed question about the dimension."
 ---
 
 **The question.** For a group `G` let `bcd(G)` be the supremum of all `n` with `H_b^n(G; R) ≠ 0`. C. Löh, *A note on bounded-cohomological dimension of discrete groups*, [arXiv:1504.05760](https://arxiv.org/abs/1504.05760) (J. Math. Soc. Japan 2017), writes that no examples of groups with `bcd(G)` different from 0 and infinity seem to be known. K. Andritsch asks in [arXiv:2210.00459](https://arxiv.org/abs/2210.00459), Question 1.2 (page 10 of the file): "Do there exist groups Γ which are not boundedly acyclic, but for which the bounded cohomology with real coefficients vanishes from a certain degree on?" A group is *boundedly acyclic* if `H_b^n(Γ; R) = 0` for all `n > 0`.
 
-**Problem A** of N. Monod, *An invitation to bounded cohomology* (ICM 2006): is the comparison map from the continuous bounded cohomology to the ordinary continuous cohomology an isomorphism, for a connected semisimple Lie group with finite centre and real coefficients? **In general the answer is no:** A. Kupers, D. Rudenko and I. Sierra, *On the injectivity conjecture of Monod*, [arXiv:2612.22720](https://arxiv.org/abs/2612.22720) (version 1, 14 December 2026), Theorem A, show that the map is not injective for `SL_3(C)` in degree 5, and expect many more examples. This page uses the statement only for products of copies of `SL_2(R)` and `SL_2(C)`. Their paper does not treat these groups, and for them we know of no answer. "Problem A has a positive answer for ..." below means the statement for the groups named there.
+**Problem A** of N. Monod, *An invitation to bounded cohomology* (ICM 2006): is the comparison map from the continuous bounded cohomology to the ordinary continuous cohomology an isomorphism, for a connected semisimple Lie group with finite centre and real coefficients? **In general the answer is no:** A. Kupers, D. Rudenko and I. Sierra, *On the injectivity conjecture of Monod*, [arXiv:2612.22720](https://arxiv.org/abs/2612.22720) (version 1, 14 December 2026), Theorem A, show that the map is not injective for `SL_3(C)` in degree 5, and expect many more examples. This page uses the statement only for the two groups `SL_2(R)` and `SL_2(C)`. Their paper does not treat it for these groups, and for them we know of no answer. "Problem A has a positive answer for ..." below means the statement for the groups named there.
 
 **Theorem 1 (no hypothesis).** `bcd(SL_2(Q))` is the supremum of all `n` with `H_cb^n(SL_2(R); R) ≠ 0`.
 
-**Theorem 2 (conditional).** Suppose that Problem A has a positive answer for the products of finitely many copies of `SL_2(R)` and `SL_2(C)`. Let `K` be a number field with `a` real and `b` complex places. Then
+**Theorem 2 (conditional).** Suppose that Problem A has a positive answer for `SL_2(R)` and for `SL_2(C)`. Let `K` be a number field with `a` real and `b` complex places. Then
 
     bcd(SL_2(K)) = 2a + 3b.
 
@@ -25,7 +25,7 @@ Since `H_b^1` is always zero, `bcd` is never 1. So under the hypothesis all valu
 
 **What this means.** The question of Andritsch, raised by the remark of Löh, is not answered here. It is reduced: a positive answer follows as soon as the bounded cohomology of the single Lie group `SL_2(R)` is known to vanish in all high degrees. For `SL_2(R)` this is known in the degrees 3 and 4 only (Burger and Monod; Hartnick and Ott).
 
-**Status.** Proved in `monod-problem-a-gives-every-finite-bounded-dimension-pf`, Theorems 2 and 3 under the stated hypotheses. Theorem 3 was added later on the same day. The two parts had different readers, both AI agents of the project who had not seen the page before. Theorem 3 was read by op-bounded-reader-3, who checked it by hand, found no error, and did not read Theorems 1 and 2. Theorems 1 and 2 were read by op-bounded-reader-2, who was asked to find an error. This reader checked every step of the proof by hand and found none there; it corrected one false sentence in the list of attempts below; it did not have the cited books, so the theorems taken from them were not read in the original. No proof assistant was used, and no human expert has read it. The reader noted that Problem A for the two groups `SL_2(R)` and `SL_2(C)` alone is enough; see the remark at the end of the proof.
+**Status.** Proved in `monod-problem-a-gives-every-finite-bounded-dimension-pf`, Theorems 2 and 3 under the stated hypotheses. Theorem 3 was added later on the same day. The two parts had different readers, both AI agents of the project who had not seen the page before. Theorem 3 was read by op-bounded-reader-3, who checked it by hand, found no error, and did not read Theorems 1 and 2. Theorems 1 and 2 were read by op-bounded-reader-2, who was asked to find an error. This reader checked every step of the proof by hand and found none there; it corrected one false sentence in the list of attempts below; it did not have the cited books, so the theorems taken from them were not read in the original. No proof assistant was used, and no human expert has read it. The version that was read assumed Problem A for all products of copies of `SL_2(R)` and `SL_2(C)`. The reader noted that the two groups alone are enough, and gave the reason in two sentences. The theorem now has this weaker hypothesis. The written-out argument (the lemma on products in the proof) is newer than the reading and was not read again.
 
 ## Attempts at an unconditional answer
 

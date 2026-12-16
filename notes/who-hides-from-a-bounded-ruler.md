@@ -71,8 +71,8 @@ We say that `G` *hides in degree n* if `H_b^n(G) = 0`, and that `G` *hides* if t
 ## What the table does not say
 
 - *Hiding is not smallness.* Every group lies in a hidden one: `G` lies in `G wr Z`. So hiding does not pass to subgroups.
-- *Hiding depends on the coefficients.* The rational quaternions of norm one hide for the coefficients `R`, but not for certain unitary representations: [page of this repository](../research/rational-quaternions-separate-two-acyclicity-notions.md).
-- *Partly hidden groups with few degrees.* We know no group for which it is proved that `H_b^n` is nonzero for some `n`, but only for finitely many. If a question of Monod on `SL_2(R)` has the expected answer, then `SL_2(Q)` is one: [page of this repository](../research/monod-problem-a-gives-every-finite-bounded-dimension.md).
+- *Hiding depends on the coefficients.* Some groups of Le Boudec that act on trees hide for the coefficients `R`, but not for the square-summable functions on pairs of half-trees. This follows from two papers together ([arXiv:2412.15463](https://arxiv.org/abs/2412.15463) and [arXiv:1212.1585](https://arxiv.org/abs/1212.1585)). The rational quaternions of norm one are another example: [page of this repository](../research/rational-quaternions-separate-two-acyclicity-notions.md).
+- *Partly hidden groups with few degrees.* We know no group for which it is proved that `H_b^n` is nonzero for some `n`, but only for finitely many. If Monod's Problem A has the answer yes for the group `SL_2(R)`, then `SL_2(Q)` is one (for `SL_3(C)` the answer is no, [arXiv:2612.22720](https://arxiv.org/abs/2612.22720)): [page of this repository](../research/monod-problem-a-gives-every-finite-bounded-dimension.md).
 
 ## The empty cells
 
