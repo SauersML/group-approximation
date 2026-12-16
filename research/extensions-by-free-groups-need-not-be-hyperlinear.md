@@ -26,7 +26,7 @@ A group is *locally residually finite* if each of its finitely generated subgrou
 
 **Weak soficity behaves differently.** By a theorem of Glebsky (*Extensions of a residually finite group by a weakly sofic group are weakly sofic*, Rev. Mat. Iberoam. 39 (2023), 1097-1104, Theorem 1.1) a group with a weakly sofic normal subgroup and residually finite quotient is weakly sofic. So `G` and `N x| F_2` are weakly sofic: finite groups imitate them if every bi-invariant distance is allowed. They cannot be imitated with the Hamming distance on permutations or the average distance on matrices. That weakly sofic groups need not be sofic is on main already (`weakly-sofic-not-sofic`).
 
-**MF is lost too.** By `branching-kazhdan-pairs-are-not-mf` every homomorphism from `G` to the unitary group of a norm corona of matrix algebras is trivial on `N` as well. A faithful one on `N x| F_2` would induce a faithful one on `G`, because the index is 6. So `N x| F_2` and the groups `N x| Q` of Corollary 2 are not MF, although `N` is. In the first part of Corollary 2 the group `N x| F_2` is finitely generated, as a subgroup of finite index in `G`.
+**MF is lost too.** By `branching-kazhdan-pairs-are-not-mf` every homomorphism from `G` to the unitary group of a norm corona of matrix algebras is trivial on `N` as well. A faithful one on `N x| F_2` would induce a faithful one on `G`, because the index is 6. So `N x| F_2` and the groups `N x| Q` of Corollary 2 are not MF, although `N` is. (For the group of the second proof page no index is needed: there the branching pair lies in `N x| F_2` itself.) In the first part of Corollary 2 the group `N x| F_2` is finitely generated, as a subgroup of finite index in `G`.
 
 **Two extra facts.**
 
@@ -43,7 +43,7 @@ The kernel `N` contains all these copies of `Γ`, but not the moves. In `N` alon
 
 - `branching-kazhdan-pairs-are-not-hyperlinear`, which has a route from `no-rooms-in-matrix-algebras` (proved in Lean).
 - Property (T) of `EL_3(R)` for finitely generated associative rings `R`: Ershov and Jaikin-Zapirain, *Property (T) for noncommutative universal lattices*, Invent. Math. 179 (2010), 303-347.
-- Bass-Serre theory. The rest is elementary.
+- Bass-Serre theory, in the first proof page only. The rest is elementary.
 
 **The question it belongs to, and what was known.** V. Alekseev and H. Bradford, *Sofic actions, halo products, and metric approximations of groups*, arXiv:2601.18742v1 (26 January 2026), Section 1, page 2, write (a sentence, not a numbered question): "It even remains unknown whether the semidirect product Δ ⋊_β Γ of two sofic groups Γ and Δ is sofic."
 
@@ -52,6 +52,8 @@ The kernel `N` contains all these copies of `Γ`, but not the moves. In `N` alon
 - With a free acting group such simple kernels do not work: every action of a free group on a set is sofic (D. Gao, S. Kunnawalkam Elayavalli and G. Patchell, arXiv:2401.04945, Theorem 2.19), so permutational wreath products of a sofic group by a free group are sofic.
 
 What is added here is that the acting group can be free. In the language of Alekseev and Bradford (Definition 4.23 and Theorem 1.1) the action of `F_2` on `N` by automorphisms is not sofic, although all actions of `F_2` on sets are. We found no earlier example with a free acting group, and no source that asks for one. Searched on 16 December 2026: the web, arXiv, DataCite with Zenodo, the Palomar registry, the titles of OpenAI's and Hexagon's results, and Nilradical's list. Not searched: MathSciNet, MathOverflow itself, and Left to Solve. No priority is claimed.
+
+**Two proofs.** `extensions-by-free-groups-need-not-be-hyperlinear-proof` builds `G` as a subgroup of an amalgam. `extensions-by-free-groups-via-moving-coordinates` is simpler and gives the same statements for a quotient of that group: `N` consists of functions on a set with values in one locally finite group, and `Q` only moves the coordinates.
 
 **Status.** One AI agent of the project who had not seen the proof before read it by hand, line by line, and found it correct (see the review of the route). The sentences on MF and the remark that `N` is not finitely generated come from that reader and were checked by the author. No human expert has read it, and it is not in Lean.
 
