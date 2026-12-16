@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 400" width="1020" height="400" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="A star with three corridors before, during and after a hole passes from one corridor to another">
+<rect width="1020" height="400" fill="#f7f9fb"/>
+<text x="510.0" y="34.0" font-size="22" text-anchor="middle" fill="#1f2933" opacity="1.00" font-weight="bold">One hole passes through a star with three corridors</text>
+<rect x="10" y="58" width="324" height="288" rx="10" fill="#ffffff" stroke="#d5dbe1"/>
+<text x="172.0" y="88.0" font-size="16" text-anchor="middle" fill="#1f2933" opacity="1.00" font-weight="bold">Before: every square is full</text>
+<line x1="172.0" y1="256.0" x2="141.7" y2="273.5" stroke="#7b8794" stroke-width="2" opacity="1"/>
+<line x1="141.7" y1="273.5" x2="111.4" y2="291.0" stroke="#7b8794" stroke-width="2" opacity="1"/>
+<line x1="111.4" y1="291.0" x2="81.1" y2="308.5" stroke="#7b8794" stroke-width="2" opacity="0.65"/>
+<line x1="81.1" y1="308.5" x2="50.8" y2="326.0" stroke="#7b8794" stroke-width="2" opacity="0.3"/>
+<line x1="172.0" y1="256.0" x2="202.3" y2="273.5" stroke="#7b8794" stroke-width="2" opacity="1"/>
+<line x1="202.3" y1="273.5" x2="232.6" y2="291.0" stroke="#7b8794" stroke-width="2" opacity="1"/>
+<line x1="232.6" y1="291.0" x2="262.9" y2="308.5" stroke="#7b8794" stroke-width="2" opacity="0.65"/>
+<line x1="262.9" y1="308.5" x2="293.2" y2="326.0" stroke="#7b8794" stroke-width="2" opacity="0.3"/>
+<line x1="172.0" y1="256.0" x2="172.0" y2="221.0" stroke="#7b8794" stroke-width="2" opacity="1"/>
+<line x1="172.0" y1="221.0" x2="172.0" y2="186.0" stroke="#7b8794" stroke-width="2" opacity="1"/>
+<line x1="172.0" y1="186.0" x2="172.0" y2="151.0" stroke="#7b8794" stroke-width="2" opacity="0.65"/>
+<line x1="172.0" y1="151.0" x2="172.0" y2="116.0" stroke="#7b8794" stroke-width="2" opacity="0.3"/>
+<rect x="159.0" y="243.0" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="159.0" y="243.0" width="26" height="26" rx="5" fill="#f2b36b" stroke="#1f2933" stroke-width="1.2" opacity="1.0"/>
+<text x="172.0" y="260.5" font-size="12" text-anchor="middle" fill="#1f2933" opacity="1.00" font-weight="normal">0</text>
+<rect x="128.7" y="260.5" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="128.7" y="260.5" width="26" height="26" rx="5" fill="#8fb8de" stroke="#1f2933" stroke-width="1.2" opacity="1"/>
+<text x="141.7" y="278.0" font-size="12" text-anchor="middle" fill="#1f2933" opacity="1.00" font-weight="normal">A1</text>
+<rect x="98.4" y="278.0" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="98.4" y="278.0" width="26" height="26" rx="5" fill="#8fb8de" stroke="#1f2933" stroke-width="1.2" opacity="1"/>
+<text x="111.4" y="295.5" font-size="12" text-anchor="middle" fill="#1f2933" opacity="1.00" font-weight="normal">A2</text>
+<rect x="68.1" y="295.5" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="68.1" y="295.5" width="26" height="26" rx="5" fill="#8fb8de" stroke="#1f2933" stroke-width="1.2" opacity="0.65"/>
+<text x="81.1" y="313.0" font-size="12" text-anchor="middle" fill="#1f2933" opacity="0.65" font-weight="normal">A3</text>
+<rect x="37.8" y="313.0" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="37.8" y="313.0" width="26" height="26" rx="5" fill="#8fb8de" stroke="#1f2933" stroke-width="1.2" opacity="0.3"/>
+<text x="50.8" y="330.5" font-size="12" text-anchor="middle" fill="#1f2933" opacity="0.30" font-weight="normal">A4</text>
+<rect x="189.3" y="260.5" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="189.3" y="260.5" width="26" height="26" rx="5" fill="#a5d6a7" stroke="#1f2933" stroke-width="1.2" opacity="1"/>
+<text x="202.3" y="278.0" font-size="12" text-anchor="middle" fill="#1f2933" opacity="1.00" font-weight="normal">B1</text>
+<rect x="219.6" y="278.0" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="219.6" y="278.0" width="26" height="26" rx="5" fill="#a5d6a7" stroke="#1f2933" stroke-width="1.2" opacity="1"/>
+<text x="232.6" y="295.5" font-size="12" text-anchor="middle" fill="#1f2933" opacity="1.00" font-weight="normal">B2</text>
+<rect x="249.9" y="295.5" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="249.9" y="295.5" width="26" height="26" rx="5" fill="#a5d6a7" stroke="#1f2933" stroke-width="1.2" opacity="0.65"/>
+<text x="262.9" y="313.0" font-size="12" text-anchor="middle" fill="#1f2933" opacity="0.65" font-weight="normal">B3</text>
+<rect x="280.2" y="313.0" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="280.2" y="313.0" width="26" height="26" rx="5" fill="#a5d6a7" stroke="#1f2933" stroke-width="1.2" opacity="0.3"/>
+<text x="293.2" y="330.5" font-size="12" text-anchor="middle" fill="#1f2933" opacity="0.30" font-weight="normal">B4</text>
+<rect x="159.0" y="208.0" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="159.0" y="208.0" width="26" height="26" rx="5" fill="#d7b5e8" stroke="#1f2933" stroke-width="1.2" opacity="1"/>
+<text x="172.0" y="225.5" font-size="12" text-anchor="middle" fill="#1f2933" opacity="1.00" font-weight="normal">C1</text>
+<rect x="159.0" y="173.0" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="159.0" y="173.0" width="26" height="26" rx="5" fill="#d7b5e8" stroke="#1f2933" stroke-width="1.2" opacity="1"/>
+<text x="172.0" y="190.5" font-size="12" text-anchor="middle" fill="#1f2933" opacity="1.00" font-weight="normal">C2</text>
+<rect x="159.0" y="138.0" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="159.0" y="138.0" width="26" height="26" rx="5" fill="#d7b5e8" stroke="#1f2933" stroke-width="1.2" opacity="0.65"/>
+<text x="172.0" y="155.5" font-size="12" text-anchor="middle" fill="#1f2933" opacity="0.65" font-weight="normal">C3</text>
+<rect x="159.0" y="103.0" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="159.0" y="103.0" width="26" height="26" rx="5" fill="#d7b5e8" stroke="#1f2933" stroke-width="1.2" opacity="0.3"/>
+<text x="172.0" y="120.5" font-size="12" text-anchor="middle" fill="#1f2933" opacity="0.30" font-weight="normal">C4</text>
+<rect x="348" y="58" width="324" height="288" rx="10" fill="#ffffff" stroke="#d5dbe1"/>
+<text x="510.0" y="88.0" font-size="16" text-anchor="middle" fill="#1f2933" opacity="1.00" font-weight="bold">A hole has come in through corridor A</text>
+<line x1="510.0" y1="256.0" x2="479.7" y2="273.5" stroke="#7b8794" stroke-width="2" opacity="1"/>
+<line x1="479.7" y1="273.5" x2="449.4" y2="291.0" stroke="#7b8794" stroke-width="2" opacity="1"/>
+<line x1="449.4" y1="291.0" x2="419.1" y2="308.5" stroke="#7b8794" stroke-width="2" opacity="0.65"/>
+<line x1="419.1" y1="308.5" x2="388.8" y2="326.0" stroke="#7b8794" stroke-width="2" opacity="0.3"/>
+<line x1="510.0" y1="256.0" x2="540.3" y2="273.5" stroke="#7b8794" stroke-width="2" opacity="1"/>
+<line x1="540.3" y1="273.5" x2="570.6" y2="291.0" stroke="#7b8794" stroke-width="2" opacity="1"/>
+<line x1="570.6" y1="291.0" x2="600.9" y2="308.5" stroke="#7b8794" stroke-width="2" opacity="0.65"/>
+<line x1="600.9" y1="308.5" x2="631.2" y2="326.0" stroke="#7b8794" stroke-width="2" opacity="0.3"/>
+<line x1="510.0" y1="256.0" x2="510.0" y2="221.0" stroke="#7b8794" stroke-width="2" opacity="1"/>
+<line x1="510.0" y1="221.0" x2="510.0" y2="186.0" stroke="#7b8794" stroke-width="2" opacity="1"/>
+<line x1="510.0" y1="186.0" x2="510.0" y2="151.0" stroke="#7b8794" stroke-width="2" opacity="0.65"/>
+<line x1="510.0" y1="151.0" x2="510.0" y2="116.0" stroke="#7b8794" stroke-width="2" opacity="0.3"/>
+<rect x="497.0" y="243.0" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="497.0" y="243.0" width="26" height="26" rx="5" fill="#ffffff" stroke="#1f2933" stroke-dasharray="3 3"/>
+<rect x="466.7" y="260.5" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="466.7" y="260.5" width="26" height="26" rx="5" fill="#f2b36b" stroke="#1f2933" stroke-width="1.2" opacity="1"/>
+<text x="479.7" y="278.0" font-size="12" text-anchor="middle" fill="#1f2933" opacity="1.00" font-weight="normal">0</text>
+<rect x="436.4" y="278.0" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="436.4" y="278.0" width="26" height="26" rx="5" fill="#8fb8de" stroke="#1f2933" stroke-width="1.2" opacity="1"/>
+<text x="449.4" y="295.5" font-size="12" text-anchor="middle" fill="#1f2933" opacity="1.00" font-weight="normal">A1</text>
+<rect x="406.1" y="295.5" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="406.1" y="295.5" width="26" height="26" rx="5" fill="#8fb8de" stroke="#1f2933" stroke-width="1.2" opacity="0.65"/>
+<text x="419.1" y="313.0" font-size="12" text-anchor="middle" fill="#1f2933" opacity="0.65" font-weight="normal">A2</text>
+<rect x="375.8" y="313.0" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="375.8" y="313.0" width="26" height="26" rx="5" fill="#8fb8de" stroke="#1f2933" stroke-width="1.2" opacity="0.3"/>
+<text x="388.8" y="330.5" font-size="12" text-anchor="middle" fill="#1f2933" opacity="0.30" font-weight="normal">A3</text>
+<rect x="527.3" y="260.5" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="527.3" y="260.5" width="26" height="26" rx="5" fill="#a5d6a7" stroke="#1f2933" stroke-width="1.2" opacity="1"/>
+<text x="540.3" y="278.0" font-size="12" text-anchor="middle" fill="#1f2933" opacity="1.00" font-weight="normal">B1</text>
+<rect x="557.6" y="278.0" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="557.6" y="278.0" width="26" height="26" rx="5" fill="#a5d6a7" stroke="#1f2933" stroke-width="1.2" opacity="1"/>
+<text x="570.6" y="295.5" font-size="12" text-anchor="middle" fill="#1f2933" opacity="1.00" font-weight="normal">B2</text>
+<rect x="587.9" y="295.5" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="587.9" y="295.5" width="26" height="26" rx="5" fill="#a5d6a7" stroke="#1f2933" stroke-width="1.2" opacity="0.65"/>
+<text x="600.9" y="313.0" font-size="12" text-anchor="middle" fill="#1f2933" opacity="0.65" font-weight="normal">B3</text>
+<rect x="618.2" y="313.0" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="618.2" y="313.0" width="26" height="26" rx="5" fill="#a5d6a7" stroke="#1f2933" stroke-width="1.2" opacity="0.3"/>
+<text x="631.2" y="330.5" font-size="12" text-anchor="middle" fill="#1f2933" opacity="0.30" font-weight="normal">B4</text>
+<rect x="497.0" y="208.0" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="497.0" y="208.0" width="26" height="26" rx="5" fill="#d7b5e8" stroke="#1f2933" stroke-width="1.2" opacity="1"/>
+<text x="510.0" y="225.5" font-size="12" text-anchor="middle" fill="#1f2933" opacity="1.00" font-weight="normal">C1</text>
+<rect x="497.0" y="173.0" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="497.0" y="173.0" width="26" height="26" rx="5" fill="#d7b5e8" stroke="#1f2933" stroke-width="1.2" opacity="1"/>
+<text x="510.0" y="190.5" font-size="12" text-anchor="middle" fill="#1f2933" opacity="1.00" font-weight="normal">C2</text>
+<rect x="497.0" y="138.0" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="497.0" y="138.0" width="26" height="26" rx="5" fill="#d7b5e8" stroke="#1f2933" stroke-width="1.2" opacity="0.65"/>
+<text x="510.0" y="155.5" font-size="12" text-anchor="middle" fill="#1f2933" opacity="0.65" font-weight="normal">C3</text>
+<rect x="497.0" y="103.0" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="497.0" y="103.0" width="26" height="26" rx="5" fill="#d7b5e8" stroke="#1f2933" stroke-width="1.2" opacity="0.3"/>
+<text x="510.0" y="120.5" font-size="12" text-anchor="middle" fill="#1f2933" opacity="0.30" font-weight="normal">C4</text>
+<rect x="686" y="58" width="324" height="288" rx="10" fill="#ffffff" stroke="#d5dbe1"/>
+<text x="848.0" y="88.0" font-size="16" text-anchor="middle" fill="#1f2933" opacity="1.00" font-weight="bold">It has left through corridor B: full again</text>
+<line x1="848.0" y1="256.0" x2="817.7" y2="273.5" stroke="#7b8794" stroke-width="2" opacity="1"/>
+<line x1="817.7" y1="273.5" x2="787.4" y2="291.0" stroke="#7b8794" stroke-width="2" opacity="1"/>
+<line x1="787.4" y1="291.0" x2="757.1" y2="308.5" stroke="#7b8794" stroke-width="2" opacity="0.65"/>
+<line x1="757.1" y1="308.5" x2="726.8" y2="326.0" stroke="#7b8794" stroke-width="2" opacity="0.3"/>
+<line x1="848.0" y1="256.0" x2="878.3" y2="273.5" stroke="#7b8794" stroke-width="2" opacity="1"/>
+<line x1="878.3" y1="273.5" x2="908.6" y2="291.0" stroke="#7b8794" stroke-width="2" opacity="1"/>
+<line x1="908.6" y1="291.0" x2="938.9" y2="308.5" stroke="#7b8794" stroke-width="2" opacity="0.65"/>
+<line x1="938.9" y1="308.5" x2="969.2" y2="326.0" stroke="#7b8794" stroke-width="2" opacity="0.3"/>
+<line x1="848.0" y1="256.0" x2="848.0" y2="221.0" stroke="#7b8794" stroke-width="2" opacity="1"/>
+<line x1="848.0" y1="221.0" x2="848.0" y2="186.0" stroke="#7b8794" stroke-width="2" opacity="1"/>
+<line x1="848.0" y1="186.0" x2="848.0" y2="151.0" stroke="#7b8794" stroke-width="2" opacity="0.65"/>
+<line x1="848.0" y1="151.0" x2="848.0" y2="116.0" stroke="#7b8794" stroke-width="2" opacity="0.3"/>
+<rect x="835.0" y="243.0" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="835.0" y="243.0" width="26" height="26" rx="5" fill="#a5d6a7" stroke="#1f2933" stroke-width="1.2" opacity="1.0"/>
+<text x="848.0" y="260.5" font-size="12" text-anchor="middle" fill="#1f2933" opacity="1.00" font-weight="normal">B1</text>
+<rect x="804.7" y="260.5" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="804.7" y="260.5" width="26" height="26" rx="5" fill="#f2b36b" stroke="#1f2933" stroke-width="1.2" opacity="1"/>
+<text x="817.7" y="278.0" font-size="12" text-anchor="middle" fill="#1f2933" opacity="1.00" font-weight="normal">0</text>
+<rect x="774.4" y="278.0" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="774.4" y="278.0" width="26" height="26" rx="5" fill="#8fb8de" stroke="#1f2933" stroke-width="1.2" opacity="1"/>
+<text x="787.4" y="295.5" font-size="12" text-anchor="middle" fill="#1f2933" opacity="1.00" font-weight="normal">A1</text>
+<rect x="744.1" y="295.5" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="744.1" y="295.5" width="26" height="26" rx="5" fill="#8fb8de" stroke="#1f2933" stroke-width="1.2" opacity="0.65"/>
+<text x="757.1" y="313.0" font-size="12" text-anchor="middle" fill="#1f2933" opacity="0.65" font-weight="normal">A2</text>
+<rect x="713.8" y="313.0" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="713.8" y="313.0" width="26" height="26" rx="5" fill="#8fb8de" stroke="#1f2933" stroke-width="1.2" opacity="0.3"/>
+<text x="726.8" y="330.5" font-size="12" text-anchor="middle" fill="#1f2933" opacity="0.30" font-weight="normal">A3</text>
+<rect x="865.3" y="260.5" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="865.3" y="260.5" width="26" height="26" rx="5" fill="#a5d6a7" stroke="#1f2933" stroke-width="1.2" opacity="1"/>
+<text x="878.3" y="278.0" font-size="12" text-anchor="middle" fill="#1f2933" opacity="1.00" font-weight="normal">B2</text>
+<rect x="895.6" y="278.0" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="895.6" y="278.0" width="26" height="26" rx="5" fill="#a5d6a7" stroke="#1f2933" stroke-width="1.2" opacity="1"/>
+<text x="908.6" y="295.5" font-size="12" text-anchor="middle" fill="#1f2933" opacity="1.00" font-weight="normal">B3</text>
+<rect x="925.9" y="295.5" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="925.9" y="295.5" width="26" height="26" rx="5" fill="#a5d6a7" stroke="#1f2933" stroke-width="1.2" opacity="0.65"/>
+<text x="938.9" y="313.0" font-size="12" text-anchor="middle" fill="#1f2933" opacity="0.65" font-weight="normal">B4</text>
+<rect x="956.2" y="313.0" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="956.2" y="313.0" width="26" height="26" rx="5" fill="#a5d6a7" stroke="#1f2933" stroke-width="1.2" opacity="0.3"/>
+<text x="969.2" y="330.5" font-size="12" text-anchor="middle" fill="#1f2933" opacity="0.30" font-weight="normal">B5</text>
+<rect x="835.0" y="208.0" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="835.0" y="208.0" width="26" height="26" rx="5" fill="#d7b5e8" stroke="#1f2933" stroke-width="1.2" opacity="1"/>
+<text x="848.0" y="225.5" font-size="12" text-anchor="middle" fill="#1f2933" opacity="1.00" font-weight="normal">C1</text>
+<rect x="835.0" y="173.0" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="835.0" y="173.0" width="26" height="26" rx="5" fill="#d7b5e8" stroke="#1f2933" stroke-width="1.2" opacity="1"/>
+<text x="848.0" y="190.5" font-size="12" text-anchor="middle" fill="#1f2933" opacity="1.00" font-weight="normal">C2</text>
+<rect x="835.0" y="138.0" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="835.0" y="138.0" width="26" height="26" rx="5" fill="#d7b5e8" stroke="#1f2933" stroke-width="1.2" opacity="0.65"/>
+<text x="848.0" y="155.5" font-size="12" text-anchor="middle" fill="#1f2933" opacity="0.65" font-weight="normal">C3</text>
+<rect x="835.0" y="103.0" width="26" height="26" rx="5" fill="#ffffff"/>
+<rect x="835.0" y="103.0" width="26" height="26" rx="5" fill="#d7b5e8" stroke="#1f2933" stroke-width="1.2" opacity="0.3"/>
+<text x="848.0" y="120.5" font-size="12" text-anchor="middle" fill="#1f2933" opacity="0.30" font-weight="normal">C4</text>
+<text x="510.0" y="376.0" font-size="15" text-anchor="middle" fill="#1f2933" opacity="1.00" font-weight="normal">All tiles of A moved one step outwards, all tiles of B one step inwards, and C did not move. Such moves generate Houghton’s group H₃.</text>
+</svg>

@@ -1,0 +1,27 @@
+# Sliding puzzles without end
+
+![One hole passes through a star with three corridors](star.svg)
+
+## For readers from school
+
+The fifteen puzzle has 15 numbered tiles and one hole. A tile next to the hole can slide into it. Now take a board without end, put a tile on every square, and leave no hole. Can anything move?
+
+Yes. Think of Hilbert's hotel, which is full and still finds a room: every guest moves one room further. In an infinite row every tile moves one step outwards, and of two tiles the one farther out always moves first: tile 1 after 1/2 minute, tile 2 after 1/3 minute, tile 3 after 1/4 minute, and so on. No tile is the very first to move, but after half a minute all have moved, and the first square is empty. A hole has come in from infinity. It can walk around, and it can leave again to infinity, and then the board is full again, but the tiles stand in a new order. Many holes may do this, even infinitely many. There are two rules: every square is used only finitely often, and every tile moves only finitely often.
+
+Which orders can be reached?
+
+- On the infinite chessboard: **every order whatsoever.** In the finite puzzle, with the hole back at its place, half of all orders are impossible. Here several holes can come in at once, and if two holes change places, nobody sees it.
+- On an infinite ladder, infinitely many tiles cannot change from the left side to the right side, because all of them would have to use the same few squares in the middle. This is the only obstacle.
+- In a corridor, where the squares form a single row, tiles cannot pass each other. If three corridors meet in one square, tiles can be exchanged there, but far out in each corridor the old order remains, only shifted. The possible orders form a famous group, found by Houghton in 1978 for quite different reasons.
+- On a line that is infinite in both directions one can only shift. In a row that begins somewhere and never ends nothing can change at all. On a square with one corridor there are only 6 orders.
+
+Apart from a row that is infinite on one or both sides, and finite boards with one corridor, the possible orders depend only on the ways to infinity, and on which of them are corridors. And if somebody tells you only how the orders are combined with each other, but not what the board looks like, you can find out exactly this: how many ways to infinity there are, how they lie together, and which are corridors.
+
+## Six boards
+
+![Six infinite boards and what can be reached on them](boards.svg)
+
+## The theorems
+
+- [What can be reached](../../research/op-infinite-sliding-puzzles-reach-what-ends-allow.md), with [proof](../../research/op-infinite-sliding-puzzles-reach-what-ends-allow-proof.md)
+- [What the group knows about the board](../../research/op-infinite-puzzle-boards-told-apart-by-ends.md), with [proof](../../research/op-infinite-puzzle-boards-told-apart-by-ends-proof.md)
