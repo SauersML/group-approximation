@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="404" viewBox="0 0 760 404" role="img" aria-labelledby="t d" font-family="sans-serif" fill="#2b2f4a">
+  <title id="t">The agent meets a copy of itself</title>
+  <desc id="d">Two agents face each other. One says: you look familiar. The other: funny, I was about to say the same. The one at strip one has the note 1 0 1, the one at strip two has 0 1 1. The first says its note and the other adds it to its own, which becomes 1 1 0. The other says 1 1 0, and the note of the first becomes 0 1 1. The first says 0 1 1, and the note of the other becomes 1 0 1. The two notes have changed places.</desc>
+  <defs>
+    <g id="agent" stroke="#2b2f4a" stroke-width="2" stroke-linecap="round">
+      <path d="M0,-20V-30M-10,20V26H-15M10,20V26H15" fill="none"/>
+      <circle cx="0" cy="-33" r="3.5" fill="#f08c2e"/>
+      <rect x="-24" y="-20" width="48" height="40" rx="9" fill="#ffd76a"/>
+      <circle cx="-9" cy="-5" r="6.5" fill="#fff"/>
+      <circle cx="9" cy="-5" r="6.5" fill="#fff"/>
+    </g>
+  </defs>
+  <rect width="760" height="404" fill="#fff"/>
+  <g transform="translate(150,78) scale(1.5)"><use xlink:href="#agent"/><circle cx="-5" cy="-5" r="2.8"/><circle cx="13" cy="-5" r="2.8"/><circle cx="0" cy="10" r="3" fill="#fff" stroke="#2b2f4a" stroke-width="2" stroke-linecap="round"/></g>
+  <g transform="translate(610,78) scale(1.5)"><use xlink:href="#agent"/><circle cx="-13" cy="-5" r="2.8"/><circle cx="5" cy="-5" r="2.8"/><circle cx="0" cy="10" r="3" fill="#fff" stroke="#2b2f4a" stroke-width="2" stroke-linecap="round"/></g>
+  <path d="M211,18H367a7,7 0 0 1 7,7V43a7,7 0 0 1 -7,7H211a7,7 0 0 1 -7,-7V42L190,48L204,34V25a7,7 0 0 1 7,-7Z" fill="#fff" stroke="#2b2f4a" stroke-width="1.5"/><text x="289" y="39.04" font-size="14" text-anchor="middle">You look familiar.</text>
+  <path d="M383,64H549a7,7 0 0 1 7,7V82L570,80L556,90V105a7,7 0 0 1 -7,7H383a7,7 0 0 1 -7,-7V71a7,7 0 0 1 7,-7Z" fill="#fff" stroke="#2b2f4a" stroke-width="1.5"/><text x="466" y="84.04" font-size="14" text-anchor="middle">Funny. I was about</text><text x="466" y="102.04" font-size="14" text-anchor="middle">to say the same.</text>
+  <text x="150" y="143" font-size="13" text-anchor="middle">strip one</text><text x="610" y="143" font-size="13" text-anchor="middle">strip two</text>
+  <text x="380" y="172" font-size="13" text-anchor="middle" fill="#5d6280">at the start</text>
+  <g stroke="#2b2f4a" stroke-width="1.2" fill="#d3e4f5"><rect x="99" y="152" width="34" height="30"/><rect x="133" y="152" width="34" height="30"/><rect x="167" y="152" width="34" height="30"/></g><g font-size="17" text-anchor="middle" font-weight="bold"><text x="116" y="173.12">1</text><text x="150" y="173.12">0</text><text x="184" y="173.12">1</text></g><text x="217" y="170" font-size="17" text-anchor="middle">…</text><g stroke="#2b2f4a" stroke-width="1.2" fill="#f9c98b"><rect x="559" y="152" width="34" height="30"/><rect x="593" y="152" width="34" height="30"/><rect x="627" y="152" width="34" height="30"/></g><g font-size="17" text-anchor="middle" font-weight="bold"><text x="576" y="173.12">0</text><text x="610" y="173.12">1</text><text x="644" y="173.12">1</text></g><text x="677" y="170" font-size="17" text-anchor="middle">…</text>
+  <g stroke="#2b2f4a" stroke-width="1.2" fill="#d3e4f5"><rect x="99" y="210" width="34" height="30"/><rect x="133" y="210" width="34" height="30"/><rect x="167" y="210" width="34" height="30"/></g><g font-size="17" text-anchor="middle" font-weight="bold"><text x="116" y="231.12">1</text><text x="150" y="231.12">0</text><text x="184" y="231.12">1</text></g><text x="217" y="228" font-size="17" text-anchor="middle">…</text><g stroke="#2b2f4a" stroke-width="1.2" fill="#fff"><rect x="559" y="210" width="34" height="30"/><rect x="593" y="210" width="34" height="30"/><rect x="627" y="210" width="34" height="30"/></g><g font-size="17" text-anchor="middle" font-weight="bold"><text x="576" y="231.12">1</text><text x="610" y="231.12">1</text><text x="644" y="231.12">0</text></g><text x="677" y="228" font-size="17" text-anchor="middle">…</text>
+  <rect x="556" y="207" width="108" height="36" rx="5" fill="none" stroke="#f08c2e" stroke-width="3"/>
+  <path d="M240,225H530" stroke="#2b2f4a" stroke-width="2"/><path d="M544,225L530,219V231Z"/>
+  <text x="387" y="218" font-size="15" text-anchor="middle" font-weight="bold">1. “1 0 1”</text>
+  <text x="387" y="242" font-size="12" text-anchor="middle" fill="#5d6280">0 1 1  +  1 0 1  =  1 1 0</text>
+  <g stroke="#2b2f4a" stroke-width="1.2" fill="#f9c98b"><rect x="99" y="268" width="34" height="30"/><rect x="133" y="268" width="34" height="30"/><rect x="167" y="268" width="34" height="30"/></g><g font-size="17" text-anchor="middle" font-weight="bold"><text x="116" y="289.12">0</text><text x="150" y="289.12">1</text><text x="184" y="289.12">1</text></g><text x="217" y="286" font-size="17" text-anchor="middle">…</text><g stroke="#2b2f4a" stroke-width="1.2" fill="#fff"><rect x="559" y="268" width="34" height="30"/><rect x="593" y="268" width="34" height="30"/><rect x="627" y="268" width="34" height="30"/></g><g font-size="17" text-anchor="middle" font-weight="bold"><text x="576" y="289.12">1</text><text x="610" y="289.12">1</text><text x="644" y="289.12">0</text></g><text x="677" y="286" font-size="17" text-anchor="middle">…</text>
+  <rect x="96" y="265" width="108" height="36" rx="5" fill="none" stroke="#f08c2e" stroke-width="3"/>
+  <path d="M530,283H254" stroke="#2b2f4a" stroke-width="2"/><path d="M240,283L254,277V289Z"/>
+  <text x="387" y="276" font-size="15" text-anchor="middle" font-weight="bold">2. “1 1 0”</text>
+  <text x="387" y="300" font-size="12" text-anchor="middle" fill="#5d6280">1 0 1  +  1 1 0  =  0 1 1</text>
+  <g stroke="#2b2f4a" stroke-width="1.2" fill="#f9c98b"><rect x="99" y="326" width="34" height="30"/><rect x="133" y="326" width="34" height="30"/><rect x="167" y="326" width="34" height="30"/></g><g font-size="17" text-anchor="middle" font-weight="bold"><text x="116" y="347.12">0</text><text x="150" y="347.12">1</text><text x="184" y="347.12">1</text></g><text x="217" y="344" font-size="17" text-anchor="middle">…</text><g stroke="#2b2f4a" stroke-width="1.2" fill="#d3e4f5"><rect x="559" y="326" width="34" height="30"/><rect x="593" y="326" width="34" height="30"/><rect x="627" y="326" width="34" height="30"/></g><g font-size="17" text-anchor="middle" font-weight="bold"><text x="576" y="347.12">1</text><text x="610" y="347.12">0</text><text x="644" y="347.12">1</text></g><text x="677" y="344" font-size="17" text-anchor="middle">…</text>
+  <rect x="556" y="323" width="108" height="36" rx="5" fill="none" stroke="#f08c2e" stroke-width="3"/>
+  <path d="M240,341H530" stroke="#2b2f4a" stroke-width="2"/><path d="M544,341L530,335V347Z"/>
+  <text x="387" y="334" font-size="15" text-anchor="middle" font-weight="bold">3. “0 1 1”</text>
+  <text x="387" y="358" font-size="12" text-anchor="middle" fill="#5d6280">1 1 0  +  0 1 1  =  1 0 1</text>
+  <text x="380" y="386" font-size="15" text-anchor="middle" font-weight="bold">After three sentences the notes have changed places.</text>
+</svg>

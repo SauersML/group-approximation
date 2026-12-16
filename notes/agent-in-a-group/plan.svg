@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="256" viewBox="0 0 760 256" role="img" aria-labelledby="t d" font-family="sans-serif" fill="#2b2f4a">
+  <title id="t">The agent makes a plan</title>
+  <desc id="d">Four switches work the same lamp; the paper says 1 1 0 1, so three of them have been pressed. First the agent writes 1 0 0 1 on spare paper: after each switch, is the lamp on? Then it adds the last of these digits to the answer, which becomes 1. Then it takes the scribbles back, in reverse order. The spare paper is blank again, and the answer stays.</desc>
+  <defs>
+    <g id="agent" stroke="#2b2f4a" stroke-width="2" stroke-linecap="round">
+      <path d="M0,-20V-30M-10,20V26H-15M10,20V26H15" fill="none"/>
+      <circle cx="0" cy="-33" r="3.5" fill="#f08c2e"/>
+      <rect x="-24" y="-20" width="48" height="40" rx="9" fill="#ffd76a"/>
+      <circle cx="-9" cy="-5" r="6.5" fill="#fff"/>
+      <circle cx="9" cy="-5" r="6.5" fill="#fff"/>
+    </g>
+  </defs>
+  <rect width="760" height="256" fill="#fff"/>
+  <g transform="translate(40,32)">
+  <text x="0" y="0" font-size="14" font-weight="bold">1. Prepare.</text><text x="0" y="19" font-size="13" fill="#5d6280">scribble on spare paper</text>
+  <g stroke="#2b2f4a" stroke-width="1.2" fill="#fff"><rect x="0" y="36" width="22" height="24"/><rect x="22" y="36" width="22" height="24"/><rect x="44" y="36" width="22" height="24"/><rect x="66" y="36" width="22" height="24"/></g><g font-size="14" text-anchor="middle"><text x="11" y="53.04">1</text><text x="33" y="53.04">1</text><text x="55" y="53.04">0</text><text x="77" y="53.04">1</text></g>
+  <text x="96" y="52" font-size="12" fill="#5d6280">switches pressed</text>
+  <g stroke="#2b2f4a" stroke-width="1.2" fill="#f9c98b"><rect x="0" y="128" width="22" height="24"/><rect x="22" y="128" width="22" height="24"/><rect x="44" y="128" width="22" height="24"/><rect x="66" y="128" width="22" height="24"/></g><g font-size="14" text-anchor="middle" font-weight="bold"><text x="11" y="145.04">1</text><text x="33" y="145.04">0</text><text x="55" y="145.04">0</text><text x="77" y="145.04">1</text></g><g stroke="#2b2f4a" stroke-width="1.2" fill="#fff"><rect x="150" y="128" width="22" height="24"/></g><g font-size="14" text-anchor="middle"><text x="161" y="145.04">0</text></g>
+  <path d="M97,104Q80,102 78,115" fill="none" stroke="#2b2f4a" stroke-width="2" stroke-linecap="round"/><path d="M78,115L77,126" stroke="#f08c2e" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(116,101) scale(0.78)"><use xlink:href="#agent"/><circle cx="-12" cy="-3" r="2.8"/><circle cx="6" cy="-3" r="2.8"/><path d="M-6,10H6" stroke="#2b2f4a" stroke-width="2" stroke-linecap="round"/></g>
+  <path d="M157,68H219a7,7 0 0 1 7,7V103a7,7 0 0 1 -7,7H157a7,7 0 0 1 -7,-7V96L139,97L150,88V75a7,7 0 0 1 7,-7Z" fill="#fff" stroke="#2b2f4a" stroke-width="1.5"/><text x="188" y="85.82" font-size="12" text-anchor="middle">On, off,</text><text x="188" y="100.82" font-size="12" text-anchor="middle">off, on …</text>
+  <text x="44" y="168" font-size="12" text-anchor="middle" fill="#5d6280">spare paper</text><text x="161" y="168" font-size="12" text-anchor="middle" fill="#5d6280">answer</text>
+  <text x="0" y="194" font-size="13">After each switch: is the</text><text x="0" y="210" font-size="13">lamp on (1) or off (0)?</text>
+  </g>
+  <g transform="translate(290,32)">
+  <text x="0" y="0" font-size="14" font-weight="bold">2. Act.</text><text x="0" y="19" font-size="13" fill="#5d6280">write down the answer</text>
+  <g stroke="#2b2f4a" stroke-width="1.2" fill="#fff"><rect x="0" y="36" width="22" height="24"/><rect x="22" y="36" width="22" height="24"/><rect x="44" y="36" width="22" height="24"/><rect x="66" y="36" width="22" height="24"/></g><g font-size="14" text-anchor="middle"><text x="11" y="53.04">1</text><text x="33" y="53.04">1</text><text x="55" y="53.04">0</text><text x="77" y="53.04">1</text></g>
+  <text x="96" y="52" font-size="12" fill="#5d6280">switches pressed</text>
+  <g stroke="#2b2f4a" stroke-width="1.2" fill="#fff"><rect x="0" y="128" width="22" height="24"/><rect x="22" y="128" width="22" height="24"/><rect x="44" y="128" width="22" height="24"/><rect x="66" y="128" width="22" height="24"/></g><g font-size="14" text-anchor="middle"><text x="11" y="145.04">1</text><text x="33" y="145.04">0</text><text x="55" y="145.04">0</text><text x="77" y="145.04">1</text></g><g stroke="#2b2f4a" stroke-width="1.2" fill="#f9c98b"><rect x="150" y="128" width="22" height="24"/></g><g font-size="14" text-anchor="middle" font-weight="bold"><text x="161" y="145.04">1</text></g>
+  <path d="M135,104Q156,102 160,115" fill="none" stroke="#2b2f4a" stroke-width="2" stroke-linecap="round"/><path d="M160,115L161,126" stroke="#f08c2e" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(116,101) scale(0.78)"><use xlink:href="#agent"/><circle cx="-6" cy="-3" r="2.8"/><circle cx="12" cy="-3" r="2.8"/><path d="M-8,8Q0,16 8,8" fill="none" stroke="#2b2f4a" stroke-width="2" stroke-linecap="round"/></g>
+  <path d="M11,76H75a7,7 0 0 1 7,7V87L93,95L82,95V97a7,7 0 0 1 -7,7H11a7,7 0 0 1 -7,-7V83a7,7 0 0 1 7,-7Z" fill="#fff" stroke="#2b2f4a" stroke-width="1.5"/><text x="43" y="94.32" font-size="12" text-anchor="middle">It is on!</text>
+  <text x="44" y="168" font-size="12" text-anchor="middle" fill="#5d6280">spare paper</text><text x="161" y="168" font-size="12" text-anchor="middle" fill="#5d6280">answer</text>
+  <text x="0" y="194" font-size="13">The last scribble is added</text><text x="0" y="210" font-size="13">to the answer: 0 + 1 = 1.</text>
+  </g>
+  <g transform="translate(540,32)">
+  <text x="0" y="0" font-size="14" font-weight="bold">3. Undo the preparation.</text><text x="0" y="19" font-size="13" fill="#5d6280">take the scribbles back</text>
+  <g stroke="#2b2f4a" stroke-width="1.2" fill="#fff"><rect x="0" y="36" width="22" height="24"/><rect x="22" y="36" width="22" height="24"/><rect x="44" y="36" width="22" height="24"/><rect x="66" y="36" width="22" height="24"/></g><g font-size="14" text-anchor="middle"><text x="11" y="53.04">1</text><text x="33" y="53.04">1</text><text x="55" y="53.04">0</text><text x="77" y="53.04">1</text></g>
+  <text x="96" y="52" font-size="12" fill="#5d6280">switches pressed</text>
+  <g stroke="#2b2f4a" stroke-width="1.2" fill="#fff"><rect x="0" y="128" width="22" height="24"/><rect x="22" y="128" width="22" height="24"/><rect x="44" y="128" width="22" height="24"/><rect x="66" y="128" width="22" height="24"/></g><g font-size="14" text-anchor="middle"><text x="11" y="145.04">0</text><text x="33" y="145.04">0</text><text x="55" y="145.04">0</text><text x="77" y="145.04">0</text></g><g stroke="#2b2f4a" stroke-width="1.2" fill="#f9c98b"><rect x="150" y="128" width="22" height="24"/></g><g font-size="14" text-anchor="middle" font-weight="bold"><text x="161" y="145.04">1</text></g>
+  <path d="M97,104Q80,102 78,115" fill="none" stroke="#2b2f4a" stroke-width="2" stroke-linecap="round"/><path d="M78,115L77,126" stroke="#f08c2e" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(116,101) scale(0.78)"><use xlink:href="#agent"/><circle cx="-6" cy="-7" r="2.8"/><circle cx="12" cy="-7" r="2.8"/><path d="M-6,10Q3,14 9,7" fill="none" stroke="#2b2f4a" stroke-width="2" stroke-linecap="round"/></g>
+  <path d="M157,68H205a7,7 0 0 1 7,7V103a7,7 0 0 1 -7,7H157a7,7 0 0 1 -7,-7V96L139,97L150,88V75a7,7 0 0 1 7,-7Z" fill="#fff" stroke="#2b2f4a" stroke-width="1.5"/><text x="181" y="85.82" font-size="12" text-anchor="middle">What</text><text x="181" y="100.82" font-size="12" text-anchor="middle">plan?</text>
+  <text x="44" y="168" font-size="12" text-anchor="middle" fill="#5d6280">spare paper</text><text x="161" y="168" font-size="12" text-anchor="middle" fill="#5d6280">answer</text>
+  <text x="0" y="194" font-size="13">The same four additions,</text><text x="0" y="210" font-size="13">the last one first.</text>
+  </g>
+</svg>

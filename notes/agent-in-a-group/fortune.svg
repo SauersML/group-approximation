@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="332" viewBox="0 0 760 332" role="img" aria-labelledby="t d" font-family="sans-serif" fill="#2b2f4a">
+  <title id="t">The agent and the fortune teller</title>
+  <desc id="d">A sign says: fortunes told, always right. Left, the crystal ball tells the agent: you will come back. The agent says: then I will not. It writes 1 after 1 after 1 and is never seen again. Right, the ball says: you will never come back. The agent says: then I will. It turns round, takes everything back, and is where it began. The ball is wrong both times.</desc>
+  <defs>
+    <g id="agent" stroke="#2b2f4a" stroke-width="2" stroke-linecap="round">
+      <path d="M0,-20V-30M-10,20V26H-15M10,20V26H15" fill="none"/>
+      <circle cx="0" cy="-33" r="3.5" fill="#f08c2e"/>
+      <rect x="-24" y="-20" width="48" height="40" rx="9" fill="#ffd76a"/>
+      <circle cx="-9" cy="-5" r="6.5" fill="#fff"/>
+      <circle cx="9" cy="-5" r="6.5" fill="#fff"/>
+    </g>
+  </defs>
+  <rect width="760" height="332" fill="#fff"/>
+  <rect x="215" y="12" width="330" height="42" fill="#fffdf2" stroke="#2b2f4a" stroke-width="1.5"/><circle cx="225" cy="21" r="2.6" fill="#c0392b"/><circle cx="535" cy="21" r="2.6" fill="#c0392b"/>
+  <text x="380" y="39" font-size="15" text-anchor="middle" font-weight="bold">FORTUNES TOLD, ALWAYS RIGHT</text>
+  <path d="M380,70V322" stroke="#c3c6d4"/>
+  <g transform="translate(24,0)">
+  <path d="M26,150H74L84,172H16Z" fill="#8d95b0" stroke="#2b2f4a" stroke-width="2"/><circle cx="50" cy="122" r="34" fill="#d3e4f5" stroke="#2b2f4a" stroke-width="2"/><path d="M30,112Q36,98 50,96" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M57,118l3,7l7,3l-7,3l-3,7l-3,-7l-7,-3l7,-3z" fill="#f9c98b" stroke="#2b2f4a" stroke-width="1"/>
+  <path d="M115,84H323a7,7 0 0 1 7,7V111a7,7 0 0 1 -7,7H115a7,7 0 0 1 -7,-7V108L90,110L108,100V91a7,7 0 0 1 7,-7Z" fill="#fff" stroke="#2b2f4a" stroke-width="1.5"/><text x="219" y="106.04" font-size="14" text-anchor="middle">You will come back.</text>
+  <g transform="translate(132,208) scale(1.25)"><use xlink:href="#agent"/><circle cx="-6" cy="-8" r="2.8"/><circle cx="12" cy="-8" r="2.8"/><path d="M-6,10H6" stroke="#2b2f4a" stroke-width="2" stroke-linecap="round"/><path d="M-16,-16L-5,-12M16,-16L5,-12" stroke="#2b2f4a" stroke-width="2" stroke-linecap="round"/></g>
+  <path d="M195,164H305a7,7 0 0 1 7,7V189a7,7 0 0 1 -7,7H195a7,7 0 0 1 -7,-7V188L168,192L188,180V171a7,7 0 0 1 7,-7Z" fill="#fff" stroke="#2b2f4a" stroke-width="1.5"/><text x="250" y="185.04" font-size="14" text-anchor="middle">Then I won’t.</text>
+  <path d="M0,241H332" stroke="#2b2f4a" stroke-width="2"/>
+  <path d="M172,222H280" stroke="#f08c2e" stroke-width="3" stroke-dasharray="7 5"/><path d="M296,222L281,215V229Z" fill="#f08c2e"/>
+  <text x="314" y="227" font-size="18" text-anchor="middle">…</text>
+  <text x="0" y="282" font-size="13">It writes 1 after 1 after 1</text><text x="0" y="300" font-size="13">and is never seen again.</text>
+  </g>
+  <g transform="translate(404,0)">
+  <path d="M26,150H74L84,172H16Z" fill="#8d95b0" stroke="#2b2f4a" stroke-width="2"/><circle cx="50" cy="122" r="34" fill="#d3e4f5" stroke="#2b2f4a" stroke-width="2"/><path d="M30,112Q36,98 50,96" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M57,118l3,7l7,3l-7,3l-3,7l-3,-7l-7,-3l7,-3z" fill="#f9c98b" stroke="#2b2f4a" stroke-width="1"/>
+  <path d="M115,84H323a7,7 0 0 1 7,7V111a7,7 0 0 1 -7,7H115a7,7 0 0 1 -7,-7V108L90,110L108,100V91a7,7 0 0 1 7,-7Z" fill="#fff" stroke="#2b2f4a" stroke-width="1.5"/><text x="219" y="106.04" font-size="14" text-anchor="middle">You will never come back.</text>
+  <g transform="translate(132,208) scale(1.25)"><use xlink:href="#agent"/><circle cx="-12" cy="-8" r="2.8"/><circle cx="6" cy="-8" r="2.8"/><path d="M-6,10Q3,14 9,7" fill="none" stroke="#2b2f4a" stroke-width="2" stroke-linecap="round"/><path d="M-16,-16L-5,-12M16,-16L5,-12" stroke="#2b2f4a" stroke-width="2" stroke-linecap="round"/></g>
+  <path d="M195,164H305a7,7 0 0 1 7,7V189a7,7 0 0 1 -7,7H195a7,7 0 0 1 -7,-7V188L168,192L188,180V171a7,7 0 0 1 7,-7Z" fill="#fff" stroke="#2b2f4a" stroke-width="1.5"/><text x="250" y="185.04" font-size="14" text-anchor="middle">Then I will.</text>
+  <path d="M0,241H332" stroke="#2b2f4a" stroke-width="2"/>
+  <path d="M94,222H52" stroke="#f08c2e" stroke-width="3" stroke-dasharray="7 5"/><path d="M36,222L51,215V229Z" fill="#f08c2e"/>
+  <path d="M16,241V200" stroke="#2b2f4a" stroke-width="2"/><path d="M16,200L38,207L16,214Z" fill="#c0392b" stroke="#2b2f4a" stroke-width="1.2"/>
+  <text x="18" y="256" font-size="12" text-anchor="middle" fill="#5d6280">start</text>
+  <text x="0" y="282" font-size="13">It turns round, takes everything back,</text><text x="0" y="300" font-size="13">and is where it began.</text>
+  </g>
+</svg>
