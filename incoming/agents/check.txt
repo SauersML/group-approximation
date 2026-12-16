@@ -1,0 +1,2 @@
+# agents, 2026-12-16 17:13: Agents in groups: definitions and the four statements, no proofs yet
+GroupApproximation.AgentsInGroups.Statement
