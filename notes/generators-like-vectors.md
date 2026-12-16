@@ -103,3 +103,12 @@ We predict the same for the smaller figure of four lines with their six meeting 
 *The test.* Points given by short words in three letters, and foldings of graphs. For 6: all figures of four lines and of Desargues among these points, and for each of them a search for the elements in (a) and (b). For 7: quadruples of points in general position, with the meeting points anywhere in the group.
 
 *What would prove us wrong.* For 6, one figure without such elements. The search uses only small powers, so a candidate must then be checked by hand. For 7, one quadruple with three meeting points.
+
+## Results of the third round (ga-flows)
+
+**16 December, 11:30. Prediction 7 is proved, prediction 6 passed a small test and is open.** See [cross-ratios-in-free-groups-are-units](../research/cross-ratios-in-free-groups-are-units.md). One fresh reader found the proof correct.
+
+- *The numbers.* The cross-ratio `λ` of four elements on a line is a unit of a ring of series with integer coefficients, and `1 - λ` is one, too. No rational number has this property. So the numbers are not only not commutative, they are never rational or algebraic. This is more than we predicted.
+- *Fano.* Four elements in general position never have three diagonal points in the group.
+- *Desargues.* Among the 87 points given by words of length at most 3 all 450 figures of Desargues and all 1382 figures of four lines come from five (four) elements or from one element `t` and four (three) elements. In the first run seven figures seemed to be exceptions; they need a fourth power, and we had searched only up to third powers.
+- *What the test does not show.* Two runs with words of length 4 used up their time before they reached a figure. So nothing is known about longer words. We have no proof of prediction 6, and we leave it as an open question.
