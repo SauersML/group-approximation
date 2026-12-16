@@ -44,6 +44,7 @@ So the order is **a web and not a ladder**: every group `H` gives a notion of ap
 | Are lamps and covers related? | No. A lamp group and a cover as above are never comparable, and the same holds for every nonsofic central extension of a sofic group. |
 | Can we make a lamp group simpler? | Keeping only the lamps in the radical does not lower the degree. |
 | Do copies count? | `m` copies of `D` imitate `k >= m` copies with share exactly `m/k`. |
+| Which numbers are shares? | Every real number from `0` to `1`, already for finitely generated groups. The proof combines infinitely many hyperbolic groups between which there are no homomorphisms. |
 | And free products? | `D * D` is below `D` in one piece. But `D^2 * D^2` is not below `D^2`. So the degree of `G` does not determine the degree of `G * G`. All graph products of copies of `D` are computed. |
 | Is the radical the only obstacle? | No. For a sofic group `Q` that acts on a countable set `X`, the lamp group `D wr_X Q` is below a sum of copies of `D` exactly if the action is sofic. |
 | Is there a greatest degree? | Yes, a finitely presented group has it. But no group with solvable word problem has it. |
@@ -57,7 +58,7 @@ These results rest on preprints: [Kun and Thom](https://arxiv.org/abs/2608.06222
 1. **Minimal degrees (the main question).** Is there a nonsofic group with nothing but sofic groups strictly below it? A first case: is anything nonsofic strictly below `W_(Z/2)`? A list of candidates, with what happened to each, is in [this page](../../research/nonsofic-group-strictly-below-binary-lamps.md). The group `W_(Z/2)` has parameters: a field, the size of matrices and a number of variables. If the degree changes with the size or the number of variables, the answer is yes for some choice ([proof](../../research/binary-lamp-degrees-of-all-pairs-are-directed.md)).
 2. **How small are obstructions?** Is there a number `K` such that every nonsofic group contains, or can imitate in one piece, a group with a bad table of at most `K` elements? If yes, minimal groups for imitation in one piece exist. (One can also count the cells of the table, as for Latin squares. The numbers change, but not whether they are bounded.)
 3. **A short list.** For graphs, "not planar" means "contains one of two graphs". Is there a countable list of nonsofic groups such that every nonsofic group is above one of them? A first step: do this for groups whose sofic radical is finite of prime order `p`, such as the `p`-fold covers.
-4. **Which numbers are shares?** We know `0`, `1` and all fractions `m/k`. Is there a pair of finitely generated groups with an irrational `c(G|H)`?
+4. **Which numbers are shares of finitely presented groups?** All fractions `m/k` are. Is there an irrational one? ([Exact question, with a formula to start from](../../research/some-share-of-finitely-presented-groups-is-irrational.md).)
 5. **Does genus matter?** Is the `m`-fold cover in genus `g + 1` below the one in genus `g`?
 6. **Is the degree an invariant of measure equivalence?** Finite index and amenable quotients do not change it.
 
@@ -78,6 +79,7 @@ Also open: a version with unitary matrices, and the number of points that good m
 | Covers of `Sp(2g,Z)` | [symplectic-covers-are-ordered-by-divisibility](../../research/symplectic-covers-are-ordered-by-divisibility.md) |
 | Lamps | [lamp-degrees-are-ordered-by-divisibility](../../research/lamp-degrees-are-ordered-by-divisibility.md), [lamps-in-the-radical-keep-the-full-degree](../../research/lamps-in-the-radical-keep-the-full-degree.md), [lamp-groups-are-not-below-groups-with-central-radical](../../research/lamp-groups-are-not-below-groups-with-central-radical.md), [below-lamp-groups-the-radical-has-no-finite-classes](../../research/below-lamp-groups-the-radical-has-no-finite-classes.md) |
 | Copies and products of `D` | [copies-of-a-hyperbolic-group-are-logarithmically-apart](../../research/copies-of-a-hyperbolic-group-are-logarithmically-apart.md), [graph-products-of-d-have-shares-zero-or-one-over-k](../../research/graph-products-of-d-have-shares-zero-or-one-over-k.md) |
+| All numbers as shares | [every-number-from-0-to-1-is-an-imitation-share](../../research/every-number-from-0-to-1-is-an-imitation-share.md) |
 | Radical not enough, actions | [sofic-radical-does-not-determine-the-imitation-degree](../../research/sofic-radical-does-not-determine-the-imitation-degree.md), [imitation-degree-detects-sofic-actions](../../research/imitation-degree-detects-sofic-actions.md) |
 | Greatest degree | [top-imitation-degree-is-never-decidable](../../research/top-imitation-degree-is-never-decidable.md) |
 | The main question | [minimal-nonsofic-imitation-degree-exists](../../research/minimal-nonsofic-imitation-degree-exists.md) |
