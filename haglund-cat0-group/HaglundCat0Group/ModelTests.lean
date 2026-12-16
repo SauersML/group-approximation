@@ -258,27 +258,29 @@ theorem pointGen_rel : ∀ r ∈ {r : FreeGroup (pointComplex Q).Gen | (pointCom
   | comp a _ => exact PEmpty.elim a
 
 /-- Over one point the fundamental group is the local group. -/
-theorem pointComplex_fundamentalGroup :
-    Nonempty (Q ≃* (pointComplex Q).fundamentalGroup PUnit.unit) := by
-  have hp : ∀ x : (pointComplex Q).grp PUnit.unit, (pointComplex Q).grpHom PUnit.unit x ∈
-      (pointComplex Q).fundamentalGroup PUnit.unit := by
+theorem pointComplex_fundamentalGroup (σ₀ : pointScwol.V) :
+    Nonempty (Q ≃* (pointComplex Q).fundamentalGroup σ₀) := by
+  have hp : ∀ x : (pointComplex Q).grp σ₀,
+      (pointComplex Q).grpHom σ₀ x ∈ (pointComplex Q).fundamentalGroup σ₀ := by
     intro x
-    have h : (pointComplex Q).IsPath PUnit.unit PUnit.unit
-        (1 * (pointComplex Q).ofGrp PUnit.unit x) := ComplexOfGroups.IsPath.nil.grp x
+    have h : (pointComplex Q).IsPath σ₀ σ₀ (1 * (pointComplex Q).ofGrp σ₀ x) :=
+      ComplexOfGroups.IsPath.nil.grp x
     rw [one_mul] at h
     exact h
-  have back : ∀ x : (pointComplex Q).grp PUnit.unit,
-      PresentedGroup.toGroup (pointGen_rel Q) ((pointComplex Q).ofGrp PUnit.unit x) = x :=
-    fun x => PresentedGroup.toGroup.of (pointGen_rel Q) (x := Sum.inl ⟨PUnit.unit, x⟩)
-  refine ⟨MulEquiv.ofBijective
-    (((pointComplex Q).grpHom PUnit.unit).codRestrict _ hp) ⟨?_, ?_⟩⟩
-  · intro x y hxy
-    have h := congrArg (fun c : (pointComplex Q).fundamentalGroup PUnit.unit =>
-      PresentedGroup.toGroup (pointGen_rel Q) (c : (pointComplex Q).PathGroup)) hxy
-    exact (back x).symm.trans (h.trans (back y))
-  · rintro ⟨c, hc⟩
-    obtain ⟨q, rfl⟩ := pointComplex_path Q hc
-    exact ⟨q, rfl⟩
+  have back : ∀ x : (pointComplex Q).grp σ₀,
+      PresentedGroup.toGroup (pointGen_rel Q) ((pointComplex Q).ofGrp σ₀ x) = x :=
+    fun x => PresentedGroup.toGroup.of (pointGen_rel Q) (x := Sum.inl ⟨σ₀, x⟩)
+  have e : (pointComplex Q).grp σ₀ ≃* (pointComplex Q).fundamentalGroup σ₀ := by
+    refine MulEquiv.ofBijective (((pointComplex Q).grpHom σ₀).codRestrict _ hp) ⟨?_, ?_⟩
+    · intro x y hxy
+      have h := congrArg (fun c : (pointComplex Q).fundamentalGroup σ₀ =>
+        PresentedGroup.toGroup (pointGen_rel Q) (c : (pointComplex Q).PathGroup)) hxy
+      exact (back x).symm.trans (h.trans (back y))
+    · rintro ⟨c, hc⟩
+      have hc' : (pointComplex Q).IsPath σ₀ σ₀ c := hc
+      obtain ⟨q, rfl⟩ := pointComplex_path Q hc'
+      exact ⟨q, rfl⟩
+  exact ⟨e⟩
 
 /-- The complex over one point has a CAT(0) development: a point. -/
 theorem pointComplex_hasCAT0Development :
@@ -298,7 +300,8 @@ example (Q : Type) [Group Q] [Finite Q] : IsCAT0Group Q ∧
       (∀ σ, Finite (G.grp σ)) ∧ G.HasCAT0Development.{0, 0, w} σ₀ ∧
         Nonempty (Q ≃* G.fundamentalGroup σ₀) :=
   ⟨isCAT0Group_of_finite Q, pointScwol, pointComplex Q, PUnit.unit, pointComplex_isSimple Q,
-    fun _ => ‹Finite Q›, pointComplex_hasCAT0Development Q, pointComplex_fundamentalGroup Q⟩
+    fun _ => ‹Finite Q›, pointComplex_hasCAT0Development Q,
+    pointComplex_fundamentalGroup Q PUnit.unit⟩
 
 /-! ### A complex of groups that is not simple -/
 
@@ -375,7 +378,9 @@ def projectivePlane : Scwol.{0} where
   V := Cell
   E := Arrow
   comp := Arrow.comp
-  assoc a b c := by cases a <;> cases b <;> cases c
+  assoc a b c := by
+    cases a <;> cases b
+    cases c
   noLoops σ := ⟨fun a => by cases a⟩
 
 /-- The projective plane with trivial local groups. -/
@@ -422,18 +427,21 @@ theorem planeGen_rel : ∀ r ∈ {r : FreeGroup trivialGroups.Gen | trivialGroup
     simp only [map_mul, map_inv, h1, h2, one_mul]
     exact mul_inv_eq_one.mpr (Arrow.val_comp a b)
 
+theorem trivialGroups_ofGrp (σ : projectivePlane.V) (x : trivialGroups.grp σ) :
+    trivialGroups.ofGrp σ x = 1 := (trivialGroups.grpHom σ).map_one
+
+theorem trivialGroups_ofEdge_mul {ρ σ τ : projectivePlane.V} (a : projectivePlane.E σ τ)
+    (b : projectivePlane.E ρ σ) : trivialGroups.ofEdge a * trivialGroups.ofEdge b =
+      trivialGroups.ofEdge (projectivePlane.comp a b) := by
+  rw [ComplexOfGroups.ofEdge_mul, trivialGroups_ofGrp, one_mul]
+
 /-- An arrow of the projective plane as an element of `FG(Y)`. -/
 def planeEdge {σ τ : Cell} (a : Arrow σ τ) : trivialGroups.PathGroup :=
   trivialGroups.ofEdge (Y := projectivePlane) a
 
 theorem planeEdge_mul {ρ σ τ : Cell} (a : Arrow σ τ) (b : Arrow ρ σ) :
-    planeEdge a * planeEdge b = planeEdge (Arrow.comp a b) := by
-  have h := ComplexOfGroups.ofEdge_mul (G := trivialGroups) (Y := projectivePlane) a b
-  have h1 : trivialGroups.ofGrp (Y := projectivePlane) τ 1 = 1 :=
-    (trivialGroups.grpHom (Y := projectivePlane) τ).map_one
-  refine h.trans ?_
-  change trivialGroups.ofGrp (Y := projectivePlane) τ 1 * planeEdge (Arrow.comp a b) = _
-  rw [h1, one_mul]
+    planeEdge a * planeEdge b = planeEdge (Arrow.comp a b) :=
+  trivialGroups_ofEdge_mul a b
 
 /-- The projective plane with trivial local groups has no CAT(0) development: its fundamental group
 has an element of order 2, which would fix a point. -/
@@ -485,7 +493,6 @@ example : ¬ trivialGroups.HasCAT0Development.{0, 0, w} Cell.vertex := by
   obtain ⟨σ, p, -, hstab'⟩ := hstab x
   obtain ⟨g, hg⟩ := hstab' c hx
   apply hne
-  have h1 : trivialGroups.ofGrp σ g = 1 := (trivialGroups.grpHom σ).map_one
-  rw [← hc, hg, h1, mul_one, mul_inv_cancel]
+  rw [← hc, hg, trivialGroups_ofGrp σ g, mul_one, mul_inv_cancel]
 
 end HaglundCat0Group

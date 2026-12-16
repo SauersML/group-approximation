@@ -10,8 +10,9 @@ project:
     the question: "Is there a CAT(0) group which is not virtually the fundamental group of any
     (nonpositively curved) simple complex of groups?" A complex of groups is simple if all its
     twisting elements are trivial. The answer is yes, if the local groups are finite, as they are for
-    proper actions, and the developments are complete. Without either condition the question has a
-    trivial answer. Only this last sentence of the problem is answered. The group is an HNN extension
+    proper actions, and the developments are complete. If infinite local groups are allowed, the question
+    has a trivial answer; without completeness it has one if nonpositive curvature is only asked near
+    each point. Only this last sentence of the problem is answered. The group is an HNN extension
     of a central extension of the Gaussian integers by the group of order 5; modulo its centre of
     order 5 it is one of the groups of Leary and Minasyan. It acts properly and cocompactly on the
     product of a tree and the Euclidean plane. All its elements of finite order are powers of one
@@ -287,8 +288,9 @@ fidelity:
     complex of groups satisfies if its development is a complete geodesic space, in particular if
     there are finitely many isometry types of cells. The theorem excludes all complexes with this
     property. It says nothing about nonpositively curved complexes whose development is not complete;
-    without completeness the question has a trivial answer, since every finitely presented group is the
-    fundamental group of an open subset of five-dimensional Euclidean space. (2) The local groups are
+    if nonpositive curvature is only asked near each point, then without completeness the question has a
+    trivial answer, since every finitely presented group is the fundamental group of an open subset of
+    five-dimensional Euclidean space. The problem list asks that whole stars are CAT(0). (2) The local groups are
     assumed to be finite. This is our reading: the printed question does not say so, but without it the
     question has a trivial answer. Points (1) and (2) make the theorem weaker than a literal "yes". (3) Y is any small
     category without loops, not only that of a polyhedral complex; it need not be finite or

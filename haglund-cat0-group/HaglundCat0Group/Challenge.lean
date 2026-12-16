@@ -55,10 +55,11 @@ isometries of `X` onto itself are Mathlib's. Defined here:
   perhaps for others. The theorem excludes all of them. The step from the printed condition to
   `HasCAT0Development` is quoted here and not proved in Lean.
 * **Complete developments.** The theorem says nothing about nonpositively curved complexes of groups
-  whose development is not complete. This makes it weaker than a literal "yes", but without
-  completeness the question has a trivial answer: every finitely presented group is the fundamental
-  group of an open subset of `ℝ⁵`, which is flat and can be triangulated by infinitely many straight
-  simplices.
+  whose development is not complete. This makes it weaker than a literal "yes". But if nonpositive
+  curvature is only asked near each point, then without completeness the question has a trivial answer:
+  every finitely presented group is the fundamental group of an open subset of `ℝ⁵`, which is flat and
+  can be triangulated by infinitely many straight simplices. [FHT] asks that whole stars are CAT(0). We
+  do not know whether these subsets have triangulations of that kind.
 * **Polyhedral complexes.** `Y` enters only through its cells and their inclusions. So `Y` is any
   small category without loops, as in [BH]. For a polyhedral complex it has one object for each
   cell and one arrow for each proper face of the cell, counted before gluing. `Y` need not be finite

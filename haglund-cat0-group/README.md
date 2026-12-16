@@ -2,7 +2,8 @@
 
 **In short.** This package answers only the last sentence of Haglund's Problem 20, for complexes of
 *finite* groups with *complete* developments. The printed question names neither condition; that the
-local groups are finite is our reading. Without either condition the question has a trivial answer. The
+local groups are finite is our reading. If infinite local groups are allowed, the question has a trivial
+answer; without completeness it has one if nonpositive curvature is only asked near each point. The
 step from "nonpositively curved" to the property used in the Lean statement is quoted, not proved. No
 earlier answer was found in print, but the answer follows from a theorem of Raghunathan of 1984, and
 also from one of Bridson of 1998, by an easy splitting argument (see "An answer was close at hand since
@@ -14,9 +15,9 @@ quotient, the stabilizers of the cells, the inclusions between them, and certain
 that measure how far the inclusions are from being compatible. It is *simple* if all twisting elements
 are trivial. Frédéric Haglund asked, in a list of problems printed in 2008, whether every CAT(0) group
 is, up to finite index, the fundamental group of a simple complex of groups that is nonpositively
-curved. The answer is no, for complexes of finite groups with complete developments; without these two
-conditions the question has a trivial answer. This package gives an explicit group and proves the Lean
-statement completely: it has no hypothesis taken from the literature.
+curved. The answer is no, for complexes of finite groups with complete developments. This package gives
+an explicit group and proves the Lean statement completely: it has no hypothesis taken from the
+literature.
 
 ## What this builds on
 
@@ -129,10 +130,12 @@ Differences from the printed question:
   has finitely many isometry types of cells. This step is quoted and not proved in Lean. Among the
   complexes with complete developments the theorem excludes at least all that the question asks for.
 * **Complete developments.** The theorem says nothing about nonpositively curved complexes whose
-  development is not complete. This makes it weaker than a literal "yes". Without completeness the
-  question has a trivial answer: every finitely presented group is the fundamental group of an open
-  subset of five-dimensional Euclidean space, which can be triangulated by infinitely many straight
-  simplices.
+  development is not complete. This makes it weaker than a literal "yes". But if nonpositive curvature
+  is only asked near each point, then without completeness the question has a trivial answer: every
+  finitely presented group is the fundamental group of an open subset of five-dimensional Euclidean
+  space, which is flat and can be triangulated by infinitely many straight simplices. The problem list
+  asks that whole stars are CAT(0). We do not know whether these subsets have triangulations of that
+  kind.
 * **The local groups are finite: this is our reading.** They are finite for proper actions, but the
   printed question does not say it, so this too makes the theorem weaker than a literal "yes". Without
   it the question has a
