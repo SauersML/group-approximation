@@ -10,7 +10,7 @@ distinct_from:
   amenability-of-finite-presentations-is-pi1-hard: that is the open amenable analogue of Pi^0_1-hardness; the gadgets here do not transfer to it, because amalgams over Z are not amenable (see the calibration below).
 ---
 
-**ESTABLISHED (proposed; unreviewed).**  Derivation: `sofic-fp-hard-for-every-finite-difference-level-proof`.
+**The proof is written but not reviewed.**  Derivation: `sofic-fp-hard-for-every-finite-difference-level-proof`.
 
 **Theorem.**  Uniformly in `n >= 1`, every `n`-c.e. set (level `D_n` of the Ershov difference hierarchy)
 many-one reduces to `NONSOFIC_fp`.  The same holds for every omega-c.e. set with a computable change bound.
@@ -18,8 +18,7 @@ many-one reduces to `NONSOFIC_fp`.  The same holds for every omega-c.e. set with
 **Corollaries.**
 - `SOFIC_fp` is `Pi^0_1`-hard.  So the sofic finite presentations are **not recursively enumerable**, which
   complements the kernel-checked fact that they are not co-r.e.
-- `SOFIC_fp` is in no `D_n` and in no co-`D_n`.  So it is not a Boolean combination of r.e. sets, and a
-  "finitely many mind changes" certificate for soficity cannot exist.
+- `SOFIC_fp` is in no `D_n` and in no co-`D_n`.  So it is not a Boolean combination of r.e. sets.
 - Together with (SP1): `SOFIC_fp in Pi^0_2 \ BC(Sigma^0_1)`.
 
 **Method: amenable-edge kill and collapse gadgets.**
@@ -46,10 +45,8 @@ of groups with amenable edge groups (Elek-Szabo, Paunescu, Ciobanu-Holt-Rees).
   carries only a Sigma^0_1 bit, so finitely many gadgets reach exactly the finite difference levels.
 - *First falsifiable step.*  `B_D/<<z>> = D * F(Y)` with `z` of infinite order in the residually finite
   group `B_D`.  This is checked by a direct presentation computation.
-- *Calibration.*
-  - The collapse gadget alone, `C(D, w_n)`, reproduces the Adian-Rabin Sigma^0_1-hardness of `NONSOFIC_fp`.
-  - For amenability the kill gadget fails, since `B_D *_Z V_U` is never amenable.  This is consistent with
-    [[amenability-of-finite-presentations-is-pi1-hard]] being open.
+- *Calibration.*  For amenability the kill gadget fails, since `B_D *_Z V_U` is never amenable.  This is
+  consistent with [[amenability-of-finite-presentations-is-pi1-hard]] being open.
 
 **Limit.**  Finite nests stay inside `Delta^0_2`, so `Pi^0_2`-completeness of
 [[sofic-recognition-finite-presentations-is-pi2-complete]] needs infinitely many gadgets.  The obvious pumping,
