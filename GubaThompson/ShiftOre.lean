@@ -205,8 +205,13 @@ theorem exists_oneSubMul_of_bounds (b : MonoidAlgebra K G) (g : G) (kf : G → �
   have hcoeff : ∀ y, (∑ i, ∑ s ∈ b.coeff.support, single (u s i) (b.coeff s * r i)).coeff y =
       ∑ i, ∑ s ∈ b.coeff.support, (if u s i = y then b.coeff s else 0) * r i := by
     intro y
-    simp only [coeff_sum, Finsupp.finsetSum_apply, coeff_single, Finsupp.single_apply, ite_mul,
-      zero_mul]
+    simp only [coeff_sum, Finsupp.finsetSum_apply, coeff_single]
+    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun s _ => ?_
+    by_cases h : u s i = y
+    · rw [← h]
+      simp
+    · have h' : y ≠ u s i := fun e => h e.symm
+      simp [Finsupp.single_apply, h, h']
   have hΦ : ∑ i, ∑ s ∈ b.coeff.support, single (u s i) (b.coeff s * r i) =
       (0 : MonoidAlgebra K G) := by
     ext y

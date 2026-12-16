@@ -224,7 +224,7 @@ theorem brownF_le_geoF : brownF m ≤ geoF m := by
   induction g using PresentedGroup.induction_on with
   | H w =>
     induction w using FreeGroup.induction_on with
-    | C1 => simp
+    | one => simp
     | of x =>
         rw [brownX_of_fin, brownEval_X]
         exact xg_mem_geoF m x.val
