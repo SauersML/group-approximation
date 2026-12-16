@@ -7,8 +7,8 @@ The remote `verified` branch is automatically fast-forwarded after every complet
 A group is a collection of moves that can be combined and undone. Can every group
 be imitated, as exactly as we like, by something finite: by shuffles of a finite
 list, or by matrices? **No.** A [short proposed proof](notes/short-proof/lamps.pdf)
-([source](notes/short-proof/lamps.tex), [exact statement](research/lamp-rooms-group-has-no-matrix-imitation.md)) describes a group with two generators that
-fails all three usual tests at once:
+([source](notes/short-proof/lamps.tex), [exact statement](research/lamp-rooms-group-has-no-matrix-imitation.md)) describes an explicit,
+finitely generated group that fails all three usual tests at once:
 
 - it is not *sofic*: shuffles of a finite list cannot imitate it;
 - it is not *hyperlinear*: matrices cannot, even if errors are only measured on average;
@@ -26,9 +26,9 @@ a player. The player does not notice it, and so cannot tell *x* from *−x*. But
 another move of the group can. That is a contradiction, so no imitation exists.
 
 **NOT PEER REVIEWED.** A proposed proof, prepared with AI assistance. An AI agent
-of the same project re-derived the full proof step by step and, afterwards, read the
-last small changes; it found no gap in the proof. No human expert has checked it,
-and it is not formally verified. Here is [the agent's report](notes/short-proof/referee-report.md).
+of the same project re-derived the full proof step by step; it found no gap in the
+proof. The last few edits were not read again. No human expert has checked it, and it
+is not formally verified. Here are [excerpts from the reports](notes/short-proof/referee-report.md).
 
 Others found groups that are not sofic, and groups that are not hyperlinear, earlier
 in 2026. The [overview](notes/ga-overview.md) names them and explains what else is known.
