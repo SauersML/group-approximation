@@ -68,7 +68,7 @@ Two other papers also give the answer.
   X(2) asks exactly whether that trace is quasidiagonal.
 
 The proof in this package was found in December 2026, after all of these. It uses none of these
-theorems, and no property (T).
+theorems.
 
 ## How it was made
 
