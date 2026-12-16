@@ -13,7 +13,7 @@ This is Conjecture A in G. Kalai, *The number of faces of centrally-symmetric po
 
 | class | dimension | source |
 |---|---|---|
-| all | `d <= 4` | Sanyal–Werner–Ziegler, https://arxiv.org/abs/0708.3661 (Discrete Comput. Geom. 41, 2009) |
+| all | `d <= 4` | Sanyal–Werner–Ziegler, https://arxiv.org/abs/0708.3661 (Discrete Comput. Geom. 41, 2009); a proof by hand is in [[op-kalai-up-to-dimension-four]] |
 | all | `d = 5` | claimed: K. Kitamura, manuscript of October 2026 with a Lean proof, https://github.com/KitaKen1/kalai-three-pow-five; by its own words not yet independently audited, and not checked by us |
 | simplicial, and by polarity simple | all | Stanley, Graphs Combin. 3 (1987), 55–66, as cited by Chambers–Portnoy |
 | Hansen polytopes of split graphs | all | Freij–Henze–Schmitt–Ziegler, https://arxiv.org/abs/1201.5790 |
