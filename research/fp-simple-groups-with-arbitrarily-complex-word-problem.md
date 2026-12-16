@@ -6,12 +6,18 @@ root: true
 title: For every recursive time bound some finitely presented simple group has a harder word problem
 distinct_from:
   simple-envelope-forces-solvable-word-problem: that says every finitely presented simple group has solvable word problem; this asks that those solvable word problems are not uniformly bounded by any recursive time function.
-  complexity-bounded-host-classes-are-not-universal: that is the established non-universality theorem for bounded host classes; this is the open existence statement for the specific class of all finitely presented simple groups, which the conjecture would force.
+  complexity-bounded-host-classes-are-not-universal: that is the established non-universality theorem for bounded host classes; this is the existence statement for the specific class of all finitely presented simple groups, which the Boone-Higman theorem forces.
 artifacts:
   - research/artifacts/boone-higman-self-similar-and-complexity-2026-09-11.md
 ---
 
-**OPEN.** For every recursive `T: N -> N` there is a finitely presented simple
+**ESTABLISHED (2026-12-15)** through `complex-fp-simple-groups-from-boone-higman`. It rests on the authors' proof in an
+unrefereed OpenAI preprint of 23 September 2026 (see
+`boone-higman-conjecture`). That proof is not ours. It was checked here by AI referees only, and we have not built the
+authors' Lean proof.
+The sections below were written while the claim was open.
+
+For every recursive `T: N -> N` there is a finitely presented simple
 group `S` whose word problem has no algorithm running in time
 `C*T(C*l) + C*l + C` for any constant `C`.
 
@@ -216,6 +222,6 @@ the retired duplicate root `bh-forces-unbounded-fp-simple-wp-complexity`.)
     - *The cap.* Towers over `PSPACE` actors stay in `PSPACE`, since
       `coNP^PSPACE = PSPACE`, and infinite towers are not finitely presented. So this
       closes the whole twisted-BT-iteration family below `PSPACE`, from both sides.
-    - *Status.* The root stays OPEN. The first open rung is now a single finitely
+    - *Status when written (before 2026-12-15).* The root was still open. The first open rung was a single finitely
       presented simple group with `PSPACE`-hard word problem, which needs unbounded
       alternation inside one finitely presented group.

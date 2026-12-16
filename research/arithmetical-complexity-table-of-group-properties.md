@@ -57,6 +57,8 @@ amenable           Pi^0_2 \ Pi^0_1, complete   Pi^0_2-complete               Pi^
 metabelian         Pi^0_2, Sigma^0_1-hard;     Pi^0_2-complete               Pi^0_2-complete
                    exact level OPEN [MB]
 contains F_2       Sigma^0_2 (lower: Pi^0_1-h) Sigma^0_2-complete            Sigma^0_2-complete
+simple             Pi^0_2-complete [SI]        Pi^0_2-complete (rec) [SI]    complete for intersections of a
+                                                                          Sigma^0_2 and a Pi^0_2 set [SI]
 residually finite  Pi^0_2-complete [RF]        Pi^0_3-complete               Pi^0_3-complete
 residually p       Pi^0_2 \ Pi^0_1 (as RF)     Pi^0_3-complete               Pi^0_3-complete
 residually p for   --                          Sigma^0_4-complete            Sigma^0_4-complete
@@ -89,6 +91,18 @@ group fails the property);
 conjecture fails, with membership from
 [[surjunctivity-recognition-has-a-pi2-upper-bound]];
 `[FP]` = [[finite-presentability-two-generator-recursive-is-sigma2-hard]];
+`[SI]` = [[simplicity-of-fp-groups-is-pi2-complete]] for `fp`. That cell rests on the authors' proof of the
+Boone--Higman conjecture in an unrefereed OpenAI preprint of 23 September 2026. That proof is not ours. It was checked
+here by
+AI referees only, and we have not built the authors' Lean proof. The other two cells are elementary and do not rest on it.
+"Every `h ≠ 1` has normal closure `G`" is `Π^0_2` for all syntaxes. For `rec` nontriviality is `Π^0_1`, so simplicity is
+`Π^0_2`, and `P ↦ V × G_P` reduces triviality to it. For `enum` nontriviality is `Σ^0_2`. Hardness there: enumerate the
+c.e. sets so that at most finitely many elements enter at each stage. Let `H_n` have
+generators `y_s` (`s >= 0`) and relations `y_s^2 = 1`, and `y_s = 1` if `s > 0` and no new element enters the c.e. set `W_n`
+at stage `s`, or if some new element enters at a later stage. Then `H_n` has order 2 if `W_n` is finite, and is trivial
+otherwise. If `K_m` is trivial exactly for `m` in a given `Π^0_2` set, then `H_n × K_m × K_m` is simple iff `W_n` is finite
+and `K_m = 1`. (`Π^0_2`-hardness for `enum` alone is already in Bilanovic, Chubb and Roven, *Detecting properties from
+descriptions of groups*, since simplicity is a Markov property);
 `[TF]` = [[torsion-freeness-of-finite-presentations-is-pi2-complete]], via
 [[finite-presentation-rice-criterion-via-the-fixed-positive-rope]];
 `[RF]` = [[residual-finiteness-of-finite-presentations-is-pi2-complete]]

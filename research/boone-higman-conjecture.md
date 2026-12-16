@@ -55,9 +55,18 @@ envelopes and the Boone–Higman conjecture* of 23 September 2026 ([paper](https
   `boone-higman-via-permutational-boone-higman`. The full proof is written out in the first claim's route and in the nodes that
   route requires. The last step uses Zaremsky's theorem on type (A) actions, which is cited.
 - **How far it is checked.** The source is a preprint without journal review, and we found no published line-by-line check by an
-  outside expert (search of 2026-12-15). Its authors publish a Lean proof, which we have not built or audited.
+  outside expert (search of 2026-12-15). Its authors publish a Lean proof, which we have not built or audited. An
+  outside rerun of that Lean proof is public:
+  a [certificate](https://github.com/carlostoledo1891/cert-machine/blob/9814e4c06281e34a113ce853d7d99ccce160b750/certs/openai-math-kernel.json) in Carlos Toledo's public repository [cert-machine](https://github.com/carlostoledo1891/cert-machine)
+  (run of 10 October 2026, entry `BooneHigman`) reports that the Lean kernel and the independent kernel nanoda both
+  accept the proof of
+  the authors' formal statement. It says itself that this does not compare the formal statement with the paper. So this
+  checks the machine proof.
+  It is not a reading of the paper by an expert.
   Here, independent AI referees read every step of the written-out proof, one compared it with the source, and the machine part was
   also tested on small cases by computer. They found no gap.
+- **Uniform form.** The envelope can be computed from an index of the word problem algorithm:
+  `boone-higman-compiler-never-runs-the-decider`.
 - **What the older sections are.** Everything below was written while the conjecture was open in this graph. The routes,
   obstructions and restricted theorems keep their own value: explicit hosts, smaller hosts, and limits on particular methods.
   Where a sentence below calls the conjecture itself or its universal hypothesis open, read it as of its date.

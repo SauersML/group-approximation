@@ -72,10 +72,10 @@ and a word `w` in the generators of `P`, decides whether `w = 1` in `G_P`.
   - **one-relator groups** (Magnus; the algorithm is uniform in the relator).
 
   Citations are textbook-level and were not read at source for this node.
-- **Conditional universal simple hosts.** Under Boone--Higman, there is one
+- **Universal simple hosts (given the preprint's proof of Boone--Higman).** There is one
   finitely presented simple group containing every hyperbolic group, and one
-  containing every one-relator group. Unconditionally this is OPEN. Belk--Bleak--
-  Matucci--Zaremsky embed each hyperbolic group separately, and no universal host
+  containing every one-relator group. From refereed results alone it was open when this was written.
+  Belk--Bleak--Matucci--Zaremsky embed each hyperbolic group separately, and no universal host
   is recorded on main. Finite subgroups do not obstruct it: a finitely presented
   simple group can contain every finite group, since `V` does.
 
@@ -89,5 +89,5 @@ and a word `w` in the generators of `P`, decides whether `w = 1` in `G_P`.
   word problems are not uniformly solvable. There the envelope must consume the
   decision procedure or equivalent finite data, as in
   `fp-simple-envelopes-not-computable-from-presentations`. Whether it can always be
-  computed from a decision procedure is `boone-higman-uniform-in-word-problem-algorithms`
-  (OPEN).
+  computed from a decision procedure is `boone-higman-uniform-in-word-problem-algorithms`. Since 2026-12-15 the answer is
+  yes (with the same dependence on the unrefereed preprint as in the status note above).

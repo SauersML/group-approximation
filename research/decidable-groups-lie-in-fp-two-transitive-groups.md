@@ -27,7 +27,14 @@ injective, but it kills the Steinberg kernel (`split-coefficient-maps-kill-stein
 ([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026)),
 read 2026-12-15. As of that date it is a preprint without journal review, and we found no published check by an outside
 expert. Its authors report a Lean formalization of their Theorem 1.1 (the Boone–Higman conjecture). Their public Lean sources also
-contain a theorem `envelope`, labelled as Theorem 1.2, which is the statement here (without the addendum). We have not built or audited that code. The
+contain a theorem `envelope`, labelled as Theorem 1.2, which is the statement here (without the addendum). We have not
+built or audited that code. An outside rerun of that Lean proof is public:
+a [certificate](https://github.com/carlostoledo1891/cert-machine/blob/9814e4c06281e34a113ce853d7d99ccce160b750/certs/openai-math-kernel.json) in Carlos Toledo's public repository [cert-machine](https://github.com/carlostoledo1891/cert-machine)
+(run of 10 October 2026, entry `BooneHigman`) reports that the Lean kernel and the independent kernel nanoda both accept
+the authors' proof of their
+formal version of Theorem 1.1. It says itself that this does not compare the formal statement with the paper. So this
+checks the machine proof.
+It is not a reading of the paper by an expert. The
 graph therefore carries the full proof,
 in `decidable-groups-lie-in-fp-two-transitive-groups-proof` and the nodes it requires. The mathematical credit belongs to
 the source.
