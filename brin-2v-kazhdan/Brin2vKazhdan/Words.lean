@@ -11,7 +11,7 @@ public import Mathlib.Tactic.Linarith
 /-!
 # Words in a family of elements
 
-`WordLE gen n g`, defined in `Defs.lean`, says that `g` is a product of at most `n` of the elements `gen i`. Here are its
+`WordLE gen n g` says that `g` is a product of at most `n` of the elements `gen i`. Here are its
 simple properties, and the fact that a family which is closed under inverses and generates the group reaches every element
 by such words (`exists_wordLE_of_closure`).
 -/

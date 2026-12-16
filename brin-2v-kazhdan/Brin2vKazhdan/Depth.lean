@@ -18,7 +18,7 @@ public import Mathlib.Order.Bounds.Basic
 * `IsStreamPrefix w x` says that the sequence `x` begins with the finite word `w`;
 * `ReplacesPrefixes.append`, `.inv`, `.comp`: the calculus of prefix replacements on two tapes;
 * `HasDepth f N` says that every cell of the `2^N` by `2^N` grid is moved by one prefix replacement. That the elements
-  of `2V` are the permutations with a depth is `mem_brinTwoV_iff_exists_hasDepth` in `Rect.lean`.
+  of `2V` are the permutations with a depth is `mem_brinTwoV_iff_exists_hasDepth`.
 -/
 
 @[expose] public section

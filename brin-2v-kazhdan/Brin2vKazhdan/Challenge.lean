@@ -24,7 +24,7 @@ so it does not decide the case `n = 2`. The second theorem below, `hasPropertyT_
 
 The first theorem, `hasPropertyT_of_cheapCopies`, is the criterion behind the answer. It is about any group and can be used
 for others. Its two hypotheses are about words in the generators only; no representation occurs in them. The proof of the
-second theorem consists of checking them for `2V`. Both are proved in `Brin2vKazhdan/Solution.lean`.
+second theorem consists of checking them for `2V`.
 
 ## Vocabulary
 
@@ -52,8 +52,8 @@ them has to be trusted.
   mapped by one prefix replacement onto a dyadic rectangle. In dimension two every such partition is a pattern.
   All of this gives the group defined here: a finite partition yields the local condition at once, and in the
   other direction the square is compact, so finitely many rectangles suffice, and they can be refined to a
-  grid of `2^N` by `2^N` cells. The equivalence of the local condition with a table on such a grid is proved in
-  `Brin2vKazhdan/ModelTests.lean`; the comparison with patterns and arbitrary partitions is the argument given here.
+  grid of `2^N` by `2^N` cells. That the local condition is equivalent to a table on such a grid is proved in the
+  model tests; the comparison with patterns and arbitrary partitions is the argument given here.
 * The elements are taken as permutations of the square, not as homeomorphisms. Nothing changes: a
   permutation that is locally a prefix replacement is continuous, and so is its inverse.
 * The groups carry the discrete topology, as is implicit in the question. Its compact subsets are the finite ones, so the

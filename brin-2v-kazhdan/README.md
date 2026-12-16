@@ -87,8 +87,7 @@ subspaces are the method of J. Dymara and T. Januszkiewicz (2002), M. Ershov and
 ([2004](https://arxiv.org/abs/math/0312386)), B. Kleiner ([2007](https://arxiv.org/abs/0710.4593)) and Y. Stalder
 ([2010](https://arxiv.org/abs/0803.2592)), after Y. Shalom (2000) and N. J. Korevaar and R. M. Schoen (1997).
 
-**Added here** are the criterion, cheap copies for every element of `2V`, the spreading family, and so the answer. The papers
-of Kazhdan, Farley, Dymara–Januszkiewicz and Shalom were not opened. We claim no approval by anybody cited here.
+**Added here** are the criterion, cheap copies for every element of `2V`, the spreading family, and so the answer.
 
 ## For use elsewhere
 
@@ -104,7 +103,7 @@ The second theorem is about two sequences only. The proof gives no explicit pair
 ## How it was made and checked
 
 AI agents, directed by Sauers, found the proof and wrote the Lean code and this text. Sauers posed the question to them and
-suggested the use of inexpensive replication. The AI systems used are not named here. Lean checks both theorems from its three
+suggested the use of inexpensive replication. Lean checks both theorems from its three
 standard axioms, with nothing else assumed. Every definition is tested on examples and counterexamples. AI agents that had
 no part in the proof read it and compared the statement on `2V` with the sources. No human expert has reviewed this work.
 

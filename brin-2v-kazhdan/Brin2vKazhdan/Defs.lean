@@ -14,7 +14,7 @@ public import Mathlib.Data.Fintype.Pi
 /-!
 # The definitions of the statement
 
-The shared block repeats the definitions of `Brin2vKazhdan/Challenge.lean` byte for byte: the group `2V` as the
+The shared block repeats the definitions of the Challenge byte for byte: the group `2V` as the
 permutations of the square of the Cantor set that are locally prefix replacements, Kazhdan's property (T), and the two
 hypotheses of the criterion, `CheapCopies` and `SpreadingFamily`. It stands in a file of its own because the whole proof
 uses it.

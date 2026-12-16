@@ -12,13 +12,13 @@ import Mathlib.Tactic.Linarith
 /-!
 # Local contraction from cheap simultaneous copies
 
-Let `k : σ → G` be finitely many elements of a group which have cheap copies (`CheapCopies` in `Defs.lean`): running `k s`
+Let `k : σ → G` be finitely many elements of a group which have cheap copies (`CheapCopies`): running `k s`
 in `2 ^ m` places at once costs only `C * (m + 1)` letters. Then there is one length `J` such that in every orthogonal
 representation each vector `v` can be replaced by a vector of `hull ρ gen J v` which the elements `k s` move at most half
 as far (`exists_local_contraction`).
 
 The new vector is the average over the addresses `i` of `T i (S i (S i v))`, where `S i` smooths over the copies at all
-other addresses. The Bessel inequality of `Bessel.lean` bounds the sum of the `2 ^ m` squared displacements by one
+other addresses. The Bessel inequality `sum_norm_sq_smoothed_le` bounds the sum of the `2 ^ m` squared displacements by one
 displacement of length `C * (m + 1)`, and the average divides by `2 ^ m`.
 -/
 
