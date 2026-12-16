@@ -30,7 +30,7 @@ if a[0] in ("start", "wait"):
         if len(c) > 60000: sys.exit(f"{len(c)} characters packed, GitHub takes at most 65535: fewer files in one run, or put the text on main first")
         x += ["-f", "files=" + c]
     if a[0] == "wait": json.dump({**table(WAIT), a[1]: a[2:]}, open(WAIT, "w")); print("waiting:", a[1]); sys.exit()
-    w = registry()
+    w = [] if os.environ.get("NOW") else registry()   # NOW=1: somebody who keeps the order of the machines has said yes
     if w is None or w: sys.exit("nothing started, these go first: " + (", ".join(w) if w else "not known, GitHub did not answer"))
     gh("workflow", "run", "typeset.yml", *REPO, "-f", f"paper={a[1]}", *x)
     json.dump({**table(OPEN), a[1]: time.strftime("%F %T")}, open(OPEN, "w")); print("started", a[1], len(m), "texts of main,", len(f), "local files,", sum(map(len, x)), "characters")

@@ -65,7 +65,7 @@ def gh(*a):
 def take(lane, text, run):
     """A fetched log. The state it belongs to becomes a local commit, main plus these files at their places, so that the tools for reading and landing work as before."""
     B, t = text.split("\n", 1)[0][4:], re.search(rf"\nfolder incoming/{lane}, state (\w+)\n", text)[1]
-    if git("cat-file", "-e", B + "^{commit}", ok=True).returncode: git("fetch", "-q", "--depth", "1", "origin", B)   # a clone without history
+    if git("cat-file", "-e", B + "^{commit}", ok=True, env={"GIT_NO_LAZY_FETCH": "1"}).returncode: git("fetch", "-q", "--depth", "1", "origin", B)   # a clone without history
     if git("rev-parse", f"{B}:incoming/{lane}") != t: print("state does not match", lane); return
     ls = [l.split("\t") for l in git("ls-tree", "-r", B, "--", f"incoming/{lane}/").split("\n")]; n = len(f"incoming/{lane}/")
     e = {"GIT_INDEX_FILE": D + "/index"}; git("read-tree", B, env=e); when = git("log", "-1", "--format=%cI", B)
