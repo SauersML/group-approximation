@@ -60,6 +60,11 @@ Then:
 - **No new permutational Boone--Higman inputs.** Every group here already lies
   in the permutational Boone--Higman class.
 
-**Novelty: not checked beyond the source.** The FFWZ text poses the question and
-says no explicit example is known. No later literature search was possible this
-session.
+**Lean.** The answer is proved in Lean by a different example: Thompson's group `F` on the positive dyadic
+rationals, extended by a free group of rank two that acts through a copy of `Z wr Z` repeated on every interval
+`[n, n+1]` (`GroupApproximation/TypeA2/Answer.lean`, `Palomar/TypeA2Solution.lean`, 13 September 2026). The
+example on this page, with `V` and twisted Brin--Thompson groups, and item 3 are not formalized.
+
+**Novelty.** The FFWZ text poses the question and says no explicit example is known. Searches on 15 December 2026
+(arXiv, the web, papers citing FFWZ, the Palomar registry) found no other answer. MathSciNet and zbMATH were not
+searched.
