@@ -94,6 +94,18 @@ Every vertex has 8 neighbours: its parent, 2 children, its grandparent and 4 gra
 
 *Growth.* One step moves at most 2 in the tree. So each vertex of `B_R` is reached from the centre by going `a` levels up and then `b` levels down, `a + b <= 2R`. For given `a` and `b` there are at most `2^b` such vertices, so `|B_R| <= sum_a 2^(2R-a+1) <= 4 * 4^R`. So `delta(X) <= v(X) <= log 4`. ∎
 
+## The same rate with permutations
+
+In `finite-worlds-fool-nearly-all-or-exponentially-few` a *world* is a finite set with one permutation for each `s` in `S`, and a point `x` is *`r`-right* if for all words `u`, `w` of length at most `r` in the letters and their inverses `u x = w x` exactly if `u = w` in the group. Let `a(r)` be the supremum of the shares of `r`-right points. (There the group acts from the left. This reverses the direction of all arrows and changes nothing.) We show, for `a_R = a_R(Gamma,S)`,
+
+    a(R+1) <= a_R        and        a_(R+1) <= a(R).
+
+So both have the same exponential rate.
+
+*First inequality.* A world is a labelled network, with an edge `s` from `x` to `s x`. Let `x` be `(R+1)`-right. Send `u x`, for a word `u` of length at most `R`, to the element `u`. This is a bijection from the ball of radius `R` around `x` to that of the Cayley diagram. If `s u x = w x` for words `u`, `w` of length at most `R`, then `s u = w` in the group, and conversely. So the bijection respects all labelled edges, and `x` is `R`-deceived.
+
+*Second inequality.* Let `H` be a finite labelled network. Keep an edge with the label `s` from `x` to `y` only if it is the only edge `s` that starts at `x` and the only edge `s` that ends at `y`. For each `s` the edges that are left form a bijection between two subsets of the vertices, and we extend it to a permutation. Now let `v` be `(R+1)`-deceived in `H`. All edges at a vertex with distance at most `R` from `v` lie in the ball of radius `R+1`. So at such a vertex exactly one edge `s` starts and exactly one ends, for each `s`. So every edge between two such vertices was kept. A walk of at most `R` steps from `v` stays at such vertices and is the same as in the Cayley diagram. So `v` is `R`-right.
+
 ## Examples
 
 - For the Cayley graph with the eigenvalue `1/p`, Theorem 3 on the page `cayley-graphs-can-have-the-eigenvalue-one-half` says that in every finite simple graph at least the share `theta/2` of the vertices is not `R`-deceived, for the `R` given there.
