@@ -44,6 +44,8 @@ The proof is half a page from known facts; the examples are the harder part. For
 
 **Theorem 5: what can never vanish completely** (`fg-hidden-parts-have-only-abelian-finite-quotients`). If a finitely generated group is the whole hidden part of some group, then all its finite quotients are abelian. So a finitely generated solvable group is a whole hidden part if and only if it is abelian. In Theorem 2 only a part is hidden.
 
+**Theorem 6: finite quotients do not decide it** (`groups-with-amenable-outer-automorphisms-never-hide`). A sofic group with trivial center and amenable outer automorphism group is never hidden, not even partly. An example is the derived subgroup of the topological full group of a Sturmian shift. It is finitely generated, infinite, simple and amenable. Brin's group `2V` is also finitely generated, infinite and simple, and it is its own hidden part. The group of Theorem 4 is even sofic, and it can vanish completely. All three have no finite quotients. For an infinite simple group the symmetries decide: it can vanish in a larger group if and only if its automorphism group contains a finitely generated group that is not sofic.
+
 ### How the shadow behaves (sofic case)
 
 The full table, by ga-reduced, is `visible-quotient-permanence-table`: products, free and graph products, wreath products, amalgams, finite index, limits, for sofic and for hyperlinear groups. The lines that we use most:
@@ -62,7 +64,7 @@ If `w` is hidden, there is a constant `C` such that in every finite copy the par
 
 ## Open problems
 
-1. **Which groups are whole hidden parts?** This is the main question of the programme. For a group with trivial center: is it enough that it is hidden inside some countable group of its own automorphisms? It is necessary. It is enough if the outer part of that group is sofic. The exact statement and the attempts are on `sofic-radicals-are-read-off-automorphisms`.
+1. **Which groups are whole hidden parts?** This is the main question of the programme. For a group with trivial center: is it enough that it is hidden inside some countable group of its own automorphisms? It is necessary. It is enough if the outer part of that group is sofic. Finite quotients alone do not decide it (Theorem 6). The exact statement and the attempts are on `sofic-radicals-are-read-off-automorphisms`.
 2. **Finitely generated amenable groups.** Can a finitely generated amenable group without center be the whole hidden part of a group? A solvable one cannot (Theorem 5), and a simple sofic one can (Theorem 4). We do not know whether the group constructed there is amenable.
 3. **The same for matrices.** The criterion of Theorem 1 for groups without center holds for hyperlinear groups, too, but Theorem 2 and the examples with center are for sofic groups. Is there a finitely generated amenable group whose automorphism group is not hyperlinear? Which orders can a central element have that is hidden from all matrix models?
 4. **A small number.** *First answer (2026-12-16):* in a lamp group the word `(σzσx)^2` of 8 letters is not 1, but unitary matrices of any size that satisfy all relations of length at most 1300 up to `e` move it by at most `10^64 e` (`explicit-forcing-constant-for-one-hidden-word`). This is a proven gap and not yet a test: the number is far from sharp, and the list of relations is far too long to write down. Find a short list of relations with a constant that one could check in practice.

@@ -23,6 +23,6 @@ The *hidden part* `R(G)` of a group `G` is the set of elements that every homomo
 - The finitely generated simple group of `fg-simple-sofic-group-is-a-whole-hidden-part` has no nontrivial finite quotient, so it satisfies 1 for a trivial reason.
 - *The main question in another form.* Let `R` be a countable group with trivial center. By 3, `R` is the whole hidden part of some countable group if and only if there are a countable group `Q` with `Inn(R) <= Q <= Aut(R)` and a surjection from a countable group `G` to `Q` that carries `R(G)` onto `Inn(R)`. In `sofic-radicals-are-read-off-automorphisms` the question is whether it is enough that `Inn(R) <= R(Q)`.
 
-**Earlier work.** The web could not be searched when this was written, so nothing is said about earlier results. The steps are standard.
+**Earlier work.** One web search on 2026-12-16 (the query is in the review) found no earlier statement of this kind. Only excerpts were read, and no priority is claimed. The steps are standard. Finitely generated groups whose derived subgroup is the intersection of all subgroups of finite index are called residually abelianised by J. O. Button, https://arxiv.org/abs/0710.1586.
 
 The same is true, with the same proofs, for the class of hyperlinear groups in place of sofic groups in 1 and 3, and in the "only if" part of 2.

@@ -34,6 +34,7 @@ Condition (b) speaks only about `R` and its automorphisms.
 6. *Finitely generated groups with trivial centre.* Some finitely generated infinite simple sofic group is a sofic radical, of a finitely generated group with residually finite quotient (`fg-simple-sofic-group-is-a-whole-hidden-part`, given a preprint). This was the first test of this page.
 7. *A necessary condition.* If a finitely generated group is a sofic radical, all its finite quotients are abelian. So a finitely generated solvable group is a sofic radical if and only if it is abelian (`fg-hidden-parts-have-only-abelian-finite-quotients`).
 8. *Another form of (a).* `R` is a sofic radical if and only if some countable group `G` has a surjection onto a countable group `Q` with `Inn(R) <= Q <= Aut(R)` that carries `R(G)` onto `Inn(R)` (`fg-hidden-parts-have-only-abelian-finite-quotients`, part 3). In (b) only `G = Q` is allowed, but `R(Q)` may be larger than `Inn(R)`.
+9. *Finite quotients do not decide it.* If `R` is sofic with trivial centre and `Out(R)` is amenable, no element of `R` other than 1 is ever invisible. This holds for a certain finitely generated infinite simple amenable group. Brin's group `2V` is finitely generated, infinite and simple, too, and is its own sofic radical (`groups-with-amenable-outer-automorphisms-never-hide`). So the condition in item 7 is not sufficient for groups with trivial centre, not even for simple ones.
 
 So what is open is (b) when `Q/Inn(R)` is not sofic.
 

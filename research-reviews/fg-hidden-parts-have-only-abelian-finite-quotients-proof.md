@@ -10,4 +10,4 @@ A fresh AI reader, who had no part in the proof, read claim and proof on 2026-12
 
 **Weakest point.** Only the "if" part of 2 rests on a preprint.
 
-**Web queries.** None: the search tools were not available.
+**Web queries.** By the author of the page, after the review, 2026-12-16, excerpts only: "finite residual of a group: which groups occur as finite residual, finitely generated normal subgroup contained in finite residual has abelian finite quotients". No earlier statement of this kind was found.
