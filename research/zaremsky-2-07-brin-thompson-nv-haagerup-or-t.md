@@ -6,6 +6,8 @@ title: "Zaremsky Problem 2.7 resolved: do the Brin-Thompson groups nV (n >= 2) h
 root: true
 ---
 
+**Status (2026-12-15): written proof, reviewed by AI agents only; no human expert and no proof assistant has checked it; large n is due to Sauer and Schesler (preprint).** The answer is property (T) yes, Haagerup no, for every `n ≥ 2`.
+
 M. C. B. Zaremsky, *Some open problems* (version of July 12, 2026,
 https://zaremsky.github.io/open_problems.pdf), Section 2, Problem 7, verbatim:
 "Do the Brin–Thompson groups nV (n ≥ 2) have the Haagerup property? Or
@@ -14,12 +16,13 @@ Property (T)?"
 This claim is the question. It has two parts, Haagerup and (T), and is
 established only through an answer route that decides both:
 
+- **For all `n ≥ 2` at once:** `zaremsky-2-07-by-all-kazhdan`, from the written proof `brin-all-finite-tapes-kazhdan`.
 - **By ranges of `n`** (added 2026-12-15): `zaremsky-2-07-by-ranges`. The answer there is (T) yes and Haagerup no for every `n ≥ 2`.
   - *Large `n`:* `brin-groups-nv-are-kazhdan-for-large-n`, Theorem 1.1 of Sauer--Schesler, arXiv:2610.09524v2 (preprint, not refereed). No bound on `n` is given there.
-  - *`n = 2`:* `brin-2v-has-kazhdan-t`, a result of this repository. Written proof, checked by several AI agents, one of them blind; no human expert and no proof assistant has checked it yet. It would settle the Haagerup half for every `n ≥ 2`, since `2V ≤ nV`.
-  - *The finitely many `n ≥ 3` that are not large:* `brin-groups-nv-are-kazhdan-from-three-tapes`. The written proof `brin-all-finite-tapes-kazhdan` would cover them. Three reviews by AI agents found no gap in it; no human expert and no proof assistant has checked it.
+  - *`n = 2`:* `brin-2v-has-kazhdan-t`, a result of this repository. Written proof, checked by several AI agents, one of them blind; no human expert and no proof assistant has checked it yet. It settles the Haagerup half for every `n ≥ 2`, since `2V ≤ nV`.
+  - *The finitely many `n ≥ 3` that are not large:* `brin-groups-nv-are-kazhdan-from-three-tapes`. The written proof `brin-all-finite-tapes-kazhdan` covers them. AI reviewers found no gap in it; no human expert and no proof assistant has checked it.
 
-The two routes below need a claim that fails for large `n` by Sauer--Schesler, so they are dead:
+The two answers below need a claim that fails for large `n` by Sauer--Schesler, so they are dead:
 
 - **Haagerup yes**: `zaremsky-2-07-by-haagerup` requires
   `brin-thompson-groups-nv-are-a-t-menable` and

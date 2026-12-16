@@ -8,14 +8,16 @@ distinct_from:
   brin-all-finite-tapes-kazhdan: "That includes n = 2 and has a written proof; this leaves out n = 2, so that the root problem can be answered range by range."
 ---
 
-**Status (2026-12-15).** A written proof exists (below), but the route from it is left out here on purpose. With it, this graph would show the printed Problem 2.7 of Zaremsky as
-solved through `zaremsky-2-07-by-ranges`, on proofs that no human expert and no proof assistant has checked. The route is one line and can be added when that step is wanted.
+**Status (2026-12-15): written proof, reviewed by AI agents only; no human expert and no proof assistant has checked it; large n is due to Sauer and Schesler (preprint).** It is the case `n ≥ 3` of `brin-all-finite-tapes-kazhdan`, by the route
+`brin-nv-kazhdan-from-three-via-all-tapes`.
 
-For all large `n` this is Theorem 1.1 of Sauer--Schesler, arXiv:2610.09524v2 (`brin-groups-nv-are-kazhdan-for-large-n`). So only finitely many `n` are in question, but their number is not known, because the proof there is by contradiction and gives no bound.
+For all large `n` this is Theorem 1.1 of Sauer--Schesler, arXiv:2610.09524v2 (`brin-groups-nv-are-kazhdan-for-large-n`). The proof there is by contradiction and gives no bound, so
+the number of remaining `n` is not known from it.
 
-**Two ways to settle it.**
-- The written proof `brin-all-finite-tapes-kazhdan` covers every `n ≥ 2`, so this claim is a special case of it. Three independent reviews by AI agents found no gap (2026-12-15); no human expert and
-  no proof assistant has checked it.
-- An effective version of the argument of Sauer--Schesler would leave an explicit finite list of `n`.
+**Reviews of the written proof.** Three independent reviews by AI agents of `brin-all-finite-tapes-kazhdan` found no gap. A fourth AI reviewer, who had seen no other review or note, read the write-up in
+`research/artifacts/problem-papers/rigidity.tex` with its section "More coordinates", which covers `dV` for every `d ≥ 2`, and found no gap (`research-reviews/two-tapes-standalone-rigidity.md`).
+One sentence for `d ≥ 3` was added to that text afterwards and was not reviewed again.
+
+**Another way.** An effective version of the argument of Sauer--Schesler would leave an explicit finite list of `n`.
 
 Property (T) of `2V` alone does not give it in any known way: property (T) does not pass to overgroups.

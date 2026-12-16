@@ -22,4 +22,7 @@ Attempts to contradict the result, none successful: a sofic action of `EL_3(F_p[
 
 Not checked: the proof of Theorem B of arXiv:2609.37761v2 (see `notes/branching-pairs/open-steps.md` for its readings), and the proof of the theorem of Ershov--Jaikin-Zapirain.
 
-Weakest point: non-soficity rests on preprints of 2026.
+Weakest point: non-soficity rests on a preprint of 2026.
+
+Later change (2026-12-15): when these reviews were made, the route also contained the statement that `G` is not hyperlinear. That sentence is now the route `group-ring-elementary-groups-nonhyperlinear-proof`. Nothing else
+in the route was changed.

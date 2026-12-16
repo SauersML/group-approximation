@@ -8,7 +8,7 @@ distinct_from:
 ---
 
 **ESTABLISHED, given Corollary D of arXiv:2609.37761v2 (preprint; 2026-12-15)**, by `c-linear-sofic-nonhyperlinear-via-group-rings`: the group `EL_3(Z[N])` of
-`linear-sofic-nonsofic-in-every-characteristic`.
+`linear-sofic-nonsofic-in-every-characteristic`, which is not hyperlinear by `group-ring-elementary-groups-nonhyperlinear`.
 
 There is a countable group that is linear sofic over `C` (normalized rank metric) and not hyperlinear
 (normalized Hilbert--Schmidt metric).

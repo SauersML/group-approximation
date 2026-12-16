@@ -12,8 +12,9 @@ distinct_from:
 Let `N` be the sofic group of `linear-sofic-nonsofic-in-every-characteristic`, let `q = 2^20`, and let `F_q[N]` be generated as an `F_q`-algebra by `d` elements, one of which is
 `1`. For `m >= 8d` the group `G = EL_m(F_q[N])` is linear sofic over `F_2`, and over no field of characteristic zero.
 
-So linear soficity over `F_2` does not imply linear soficity over `C`. The converse for a fixed finite field is Question 8.6 of Arzhantseva--Paunescu (arXiv:1212.6780), and is
-not touched here.
+So linear soficity over `F_2` does not imply linear soficity over `C`. Stolz (arXiv:1309.7830) shows that linear soficity over a field depends only on its characteristic, and after his Corollary 4.13 leaves open
+whether a group that is linear sofic in a prime characteristic is linear sofic over `Q`. For the prime `2` the answer is no, given the two inputs below. The converse for a fixed finite field is Question 8.6 of
+Arzhantseva--Paunescu (arXiv:1212.6780), and is not touched here.
 
 **What it rests on.** The step from rank models in characteristic zero to unitary models is due to the manuscript *A group which is not linearly sofic* (GPT-6.3 Astra with Gabor
 Elek, 14 December 2026); a proof is written out at `char-two-elementary-rank-models-give-unitary-models`. The other deep input is Corollary D of Alekseev--Liu--Thom,

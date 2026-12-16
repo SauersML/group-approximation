@@ -22,5 +22,5 @@ requires:
 3. **Linear sofic over `F_2`.** By `sofic-lamplighter-bernoulli-crossed-products-have-rank-models`, `R` embeds unitally in a rank ultraproduct `M_omega` of matrix algebras over
    `F_2`. As in the last step of `elementary-groups-over-sofic-group-rings-proof`, `GL_3(M_omega)` is the ultraproduct of the groups `GL_(3 n_k)(F_2)` with the rank distance. It
    contains `S`.
-4. **Not sofic, not hyperlinear.** `F_2[N]` is a unital subring of `R`, spanned by the canonical units of `N <= L`. So `EL_3(F_2[N]) <= S`. Soficity and hyperlinearity pass to
-   subgroups, and `EL_3(F_2[N])` has neither.
+4. **Not sofic.** `F_2[N]` is a unital subring of `R`, spanned by the canonical units of `N <= L`. So `EL_3(F_2[N]) <= S`. Soficity passes to
+   subgroups, and `EL_3(F_2[N])` is not sofic.

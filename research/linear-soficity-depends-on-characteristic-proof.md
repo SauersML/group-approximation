@@ -23,6 +23,6 @@ homomorphism `pi` from `G` to the unitary group of a tracial matrix ultraproduct
 `pi(Gamma)` is infranormal in `pi(G)`, because the image of a compressor of `Gamma` is a compressor of `pi(Gamma)`. By
 `hyperlinear-infranormal-pair-centralizer-is-normal`, the centralizer of `pi(Gamma)` in `pi(G)` is normal.
 
-By item 2 of `elementary-groups-over-sofic-group-rings-nonsofic` and its proof, there are `g in G`, `z in C_G(Gamma)` and `gamma in Gamma` with
+By item 2 of `elementary-groups-over-sofic-group-rings-nonsofic`, there are `g in G`, `z in C_G(Gamma)` and `gamma in Gamma` with
 `h = [g z g^-1, gamma] = e_12(r)` for some `r != 0` in `R`. As `pi(z)` centralizes `pi(Gamma)`, so does `pi(g z g^-1)`, and `pi(h) = 1`. But `h^2 = e_12(2r) = 1` and `h != 1`, so
 `h` has order two and `pi(h) != 1`. This is a contradiction.

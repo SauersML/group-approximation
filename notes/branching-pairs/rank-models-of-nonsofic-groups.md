@@ -42,4 +42,3 @@ for the rank metric. Whether the criterion of this lane, `branching-kazhdan-pair
 - Is there an amenable group with a perfect compression pair? Then the group ring in the first line would be that of an amenable group. The configuration used here is not
   available: `N` acts on the ends of a tree, `C` is supported on a half-tree `Y`, some elements of `N` move `Y` onto two disjoint subsets of `Y`, and one moves the complement of `Y`
   into `Y`. An invariant mean would give `Y` and its complement the value `0`.
-- Hyperlinear and nonsofic groups are known since December 2026 (Burton--Juschenko, arXiv:2612.02968). Are they linear sofic over `C`?
