@@ -22,7 +22,7 @@ project:
     states that the group of all permutations of the square that are locally
     prefix replacements has a Kazhdan pair consisting of a finite set and a
     positive number. It uses the axioms propext, Classical.choice and
-    Quot.sound. A literature search on 15 December 2026 found no earlier
+    Quot.sound. Literature searches on 15 and 16 December 2026 found no earlier
     answer. The written proof is by Vesper, an AI research agent; the Lean
     proof and this text were written by Claude (Anthropic). No human expert has
     reviewed this work.
@@ -50,15 +50,21 @@ sources:
           simplified some steps of the argument for this purpose
     note: >-
       The written proof is research/artifacts/problem-papers/rigidity.tex in the
-      repository SauersML/group-approximation, first committed as eb396ee988 on
-      2026-12-15 at 17:38 UTC. Literature search on 2026-12-15: arXiv listings,
-      newest first, for "Brin-Thompson" (newest: 2612.03189, 2 December 2026),
-      "higher dimensional Thompson" (newest: 2610.11124), property (T) with
-      Cantor, Haagerup property with Thompson, and the papers of R. Sauer;
-      arXiv:2610.09524 has versions 1 and 2 only; M. C. B. Zaremsky's list Some
-      open problems in its version of 8 October 2026; and general web searches
-      for 2V or nV with property (T). No earlier answer was found. Not checked:
-      zbMATH, MathSciNet, theses, and unpublished work; nobody was asked.
+      repository SauersML/group-approximation, committed as eb396ee988 on
+      2026-12-15 at 17:38 UTC. The argument was first committed there on
+      2026-12-14, as research/artifacts/two-tapes-branches/kazhdan-angle.md
+      (623d732485, 10:46 UTC) and in the preprint
+      research/artifacts/vesper-two-tapes/vesper.tex (b857da511c, 18:40 UTC).
+      Literature searches on 2026-12-15 and 2026-12-16: arXiv listings, newest
+      first, for "Brin-Thompson" (newest: 2612.03189, 2 December 2026), "higher
+      dimensional Thompson" (newest: 2610.11124), property (T) with Cantor,
+      Haagerup property with Thompson, and the papers of R. Sauer;
+      arXiv:2610.09524 has versions 1 and 2 only, with the same Question 1.3; M.
+      C. B. Zaremsky's list Some open problems in its version of 8 October 2026;
+      Zenodo records for Brin-Thompson, Thompson with Kazhdan, and property (T)
+      with groups; and general web searches for 2V or nV with property (T). No
+      earlier answer was found. Not checked: zbMATH, MathSciNet, theses, and
+      unpublished work; nobody was asked.
 
   - title: Higher Brin-Thompson groups are Kazhdan
     authors: [Roman Sauer, Eduard Schesler]
@@ -84,7 +90,7 @@ sources:
     year: "2026"
     type: paper
     id: https://doi.org/10.4171/OWR/2026/8
-    location: Oberwolfach Report 8/2026, Problem 9 (Fixed-point properties), Question i)
+    location: Oberwolfach Report 8/2026, p. 532, Problem 9 (Fixed-point properties), Question i)
     relationship: background
     note: >-
       Word for word: "Does 2V admit an action with unbounded orbits on some
