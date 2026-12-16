@@ -8,6 +8,7 @@ distinct_from:
   whitehead-asphericity-conjecture: that concerns subcomplexes of aspherical 2-complexes; this concerns the geometric dimension of groups of cohomological dimension 2.
   bestvina-brady-poincare-kernel-has-geometric-dimension-three: that is a specific counterexample statement, which refutes this conjecture if established.
 refuted_by:
+  - fg-group-of-cd-two-and-gd-three-exists
   - bestvina-brady-poincare-kernel-has-geometric-dimension-three
   - raag-height-kernel-gd-three-criterion
 artifacts:
@@ -15,12 +16,14 @@ artifacts:
 ---
 
 **FALSE, with finitely generated counterexamples, by unrefereed preprints (2026-12-15).**
-- OpenAI, *A finitely generated counterexample to the Eilenberg--Ganea conjecture*, 23 September 2026,
-  claims a finitely generated Bestvina--Brady kernel with cohomological dimension 2 and geometric
-  dimension 3, with a Lean formalization. Its proof was not read here.
+- `fg-group-of-cd-two-and-gd-three-exists`: OpenAI, *A finitely generated counterexample to the
+  Eilenberg--Ganea conjecture*, 23 September 2026. It gives a finitely generated Bestvina--Brady kernel with
+  cohomological dimension 2 and geometric dimension 3. The proof was read in full here and reviewed. A Lean
+  proof is released with it and was not rerun.
 - `raag-height-kernel-gd-three-criterion` gives such a kernel for every acyclic non-contractible finite
   flag 2-complex. It rests on two preprints that were read in full here, through
   `b1-zero-2-complexes-map-trivially-into-class-s` and `nonsingular-systems-over-groups-are-solvable`.
+  The first proof does not use these two, so the two refutations are independent.
 - These groups are not finitely presented. No finitely presented counterexample was found in the
   searches of 2026-12-15.
 

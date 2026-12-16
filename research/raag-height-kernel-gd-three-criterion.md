@@ -31,8 +31,8 @@ every standard generator to 1.
 (arXiv:2612.22493), which rests on a second one, cited in `nonsingular-systems-over-groups-are-solvable`.
 Parts 1 and 2 use neither.
 
-**What is new.** A counterexample to Eilenberg--Ganea was already claimed: OpenAI, *A finitely
-generated counterexample to the Eilenberg--Ganea conjecture*, 23 September 2026, for one acyclic `L`
+**What is new.** A counterexample to Eilenberg--Ganea was already known from a preprint, cited in
+`fg-group-of-cd-two-and-gd-three-exists`: OpenAI, 23 September 2026, for one acyclic `L`
 with a nontrivial representation of `pi_1(L)` in SU(2). arXiv:2612.22493 notes that the Whitehead
 conjecture together with Bestvina--Brady Theorem 8.7 refutes Eilenberg--Ganea; the version for every
 non-aspherical acyclic `L` is `acyclic-nonaspherical-l-refutes-eilenberg-ganea-or-whitehead`. Part 4
