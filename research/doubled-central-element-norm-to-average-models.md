@@ -19,6 +19,6 @@ A *strict model* of a countable group is a sequence of maps `g -> g^` into unita
 
 **Without the letter `t`: only huge matrices could work.** Let `c` be central in `G`, and suppose that `|c^ - 1| -> 0` in every average model of `G`. For each `delta` in `(0,1]` there are a finite subset `F` of `G` and `kappa, eps_0 > 0` such that unitary `d x d` matrices with operator-norm errors at most `eps <= eps_0` on `F` and `||c^ - 1|| >= delta` have `d >= exp(kappa/eps)`.
 
-**Status.** By hand, by two AI agents. The present proof was read by one fresh AI agent of the project (see `research-reviews/`), by no human expert so far. A Lean proof of the theorem is not on main yet; the part without the letter `t` is not formalized.
+**Status.** By hand, by two AI agents. The present proof was read by one fresh AI agent of the project (see `research-reviews/`), by no human expert so far. The corollary, in the finite form given with the proof, has a Lean proof that is not on main yet. The theorem with its constant `1/4`, the sentence on HNN extensions and the part without the letter `t` are not formalized.
 
 **Use.** `left-orderable-group-that-is-not-mf`, `locally-indicable-group-that-is-not-mf`.
