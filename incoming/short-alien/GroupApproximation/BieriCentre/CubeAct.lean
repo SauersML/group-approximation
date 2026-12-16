@@ -205,7 +205,8 @@ lemma mvC_mul (g g' : Amb ι R) (b b' : F) (c : Cell ι R H) :
       group
     rw [h1]
   · change L.map (b * b').1 = (L.map b'.1).map b.1
-    exact (List.map_map ..).symm
+    exact Eq.trans (b := L.map (⇑b.1 ∘ ⇑b'.1)) (List.map_congr_left fun _ _ => rfl)
+      List.map_map.symm
 
 variable {K}
 

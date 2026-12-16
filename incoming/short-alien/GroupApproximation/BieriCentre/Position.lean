@@ -55,7 +55,7 @@ lemma Nice.gap (hN : Nice F Ω) {S : Finset ι} (hS : ∀ x ∈ S, x ∈ Ω) {y 
   let g : {x // x ∈ insert y S} → ι := fun x => if x.1 = y then z else x.1
   have hgy : ∀ x (hx : x ∈ insert y S), x = y → g ⟨x, hx⟩ = z := fun x hx h => if_pos h
   have hgS : ∀ x (hx : x ∈ insert y S), x ∈ S → g ⟨x, hx⟩ = x := fun x hx h =>
-    if_neg fun h' => hyS (h' ▸ h)
+    if_neg fun h' : x = y => hyS (h' ▸ h)
   have hf : StrictMono f := fun x x' h => b.lt_iff_lt.2 h
   have hg : StrictMono g := by
     rintro ⟨x, hx⟩ ⟨x', hx'⟩ h
@@ -124,10 +124,10 @@ lemma goodCol_sublist : ∀ (l l' : List (ι →₀ R)), l'.Sublist l → GoodCo
     trivial
   | v :: l, l', h, hl => by
     obtain ⟨h1, h0, i, h2, h3, h4⟩ := hl
-    rcases List.sublist_cons_iff.1 h with h | ⟨r, rfl, h⟩
-    · exact goodCol_sublist l l' h h1
-    · exact ⟨goodCol_sublist l r h h1, h0, i, h2, fun w hw => h3 w (h.subset hw),
-        fun w hw w' hw' => h4 w (h.subset hw) w' (h.subset hw')⟩
+    rcases List.sublist_cons_iff.1 h with h5 | ⟨r, rfl, h5⟩
+    · exact goodCol_sublist l l' h5 h1
+    · exact ⟨goodCol_sublist l r h5 h1, h0, i, h2, fun w hw => h3 w (h5.subset hw),
+        fun w hw w' hw' => h4 w (h5.subset hw) w' (h5.subset hw')⟩
 
 lemma goodCol_orb : ∀ (l : List (ι →₀ R)), GoodCol P Ω C Q c l → ∀ y ∈ l, y ∈ Orb Ω C c
   | [], _, y, hy => absurd hy List.not_mem_nil
