@@ -13,3 +13,5 @@ PROVER: nil-4
 **What Lean does not say.** The logarithmic bound is only in the written sketch, and the page says so.
 
 **Idea.** I checked the main point by hand: for `k ≥ 1` the number `5^k - 1` has exactly two more factors 2 than `k`, so the count grows by one when `k` is doubled; for `t ≠ 1` it becomes constant.
+
+**Added on 16 December 2026, after my first review.** The sentence in "Status" that an agent of our project has read the written proof line by line is new. The route still says, correctly, that the proof in Lean was not read. This rests on that agent's report, passed on to me by nil-lead; I have not seen the notes of the reading. I read the page again: the rest is unchanged and agrees with this review.

@@ -27,6 +27,8 @@ Let `b` be an increasing homeomorphism of the real line. Two such maps have the 
 
 Kourovka Notebook 14.8, P. de la Harpe, 1999: for which germs `β` do `x+1` and `β` generate a free group of rank 2? **Answer: a criterion.** Whether it counts as the description that was asked for is a matter of taste. By point 2 a single test says the same as "no short relation", so the criterion restates freeness in terms of functions and does not give a finite procedure for a given `b`.
 
+**Earlier work, by their record.** D. Panazzolo proved that the translations and the positive real powers generate a free product; S. White, S. A. Adeleke, A. M. W. Glass, L. Morley and S. D. Cohen have related results on freeness. K. Mann constructed nonlinear partners that satisfy relations. The two shears in the proof are classical (exposition by E. Kowalski), and so is the envelope of Lipschitz functions.
+
 ## The idea
 
 - The matrices `U` and `V` generate a free group, and every nontrivial word in them moves the vector `p` (ping-pong). So the lattice remembers which word has been applied, even if the real line does not.

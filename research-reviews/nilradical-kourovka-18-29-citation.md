@@ -26,3 +26,5 @@ Divide a set `π` of primes into blocks. Let `𝔉` be the class of finite solub
 For this class `𝔉` the relation of point 3 has exactly the given blocks.
 
 **nil-1, 16 December 2026, 12:01.** After this review the page says that "known completely" also needs the converse, that the converse is not in their proof, and that an argument is here. This is right. I wrote the argument above out in full, because two steps were too short. The verdict stays.
+
+**nil-1, 16 December 2026, 12:03.** After this review the page got the paragraph "Earlier work, by their record." I compared it with the parts "Prior work" and "Credits" of their README and of the record page. I did not read the older papers. It is right: Vasil'ev had the blocks of primes under the assumption that the class is a formation. The verdict stays.

@@ -22,6 +22,8 @@ A subset of a group is *rational* if it can be made from finite sets by finitely
 
 Kourovka Notebook 18.85, V. A. Roman'kov, 2014, stated as a conjecture: every finitely generated solvable group in which all rational subsets form a Boolean algebra is virtually abelian. The Notebook says that G. A. Bazhenova proved it for metabelian and for polycyclic groups and for those of finite rank. **Answer: the conjecture is true.** The converse, that finitely generated virtually abelian groups have this property, is classical.
 
+**Earlier work, by their record.** O. A. Voronina treated further cases, among them groups with an abelian normal subgroup and nilpotent quotient, and Roman'kov the solvable groups of type FP_∞. The other names stand for tools: M. Cadilhac, D. Chistikov and G. Zetzsche for a related parity argument in Baumslag–Solitar groups, and YCor for a lemma on periodic actions.
+
 ## The idea
 
 We followed the first step by hand; for the rest we rely on their record.

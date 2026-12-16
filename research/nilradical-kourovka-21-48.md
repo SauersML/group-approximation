@@ -9,7 +9,7 @@ title: A group without nonabelian free subgroups can have an unbounded homogeneo
 [Lean theorem `K2148.kourovka_21_48`](https://github.com/alunik/kourovka-lean/blob/cddd1590dcb0baae8061bdd512e913a94aab054f/Kourovka/Problem2148/K2148/Solution.lean#L51),
 [proof sketch](https://github.com/alunik/kourovka-lean/blob/164b795ca63cd80551f366f3241d5007f036fe4d/docs/walkthroughs/21.48.md).
 
-**Status.** Lean proof recorded by them, not run by us. We read the final Lean statement and compared it with the statement below. Not refereed. Their record says that a human in their project accepted the formal statement; it names no outside mathematician who has read the proof.
+**Status.** Lean proof recorded by them, not run by us. We read the final Lean statement and compared it with the statement below. One AI agent of our project has read the written proof and 28 of the 85 Lean files in full and found no gap (16 December 2026). The geometric part, which the written proof only sketches, was read only by its definitions and statements. For that part we rely on their record of the Lean check, which we have not run. Not refereed. Their record says that a human in their project accepted the formal statement; it names no outside mathematician who has read the proof.
 
 ## Statement
 

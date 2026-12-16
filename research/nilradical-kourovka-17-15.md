@@ -26,6 +26,8 @@ For every `n` and every `f ∈ Z[x_1,…,x_n]` there are a sequence of automorph
 
 Kourovka Notebook 17.15, V. G. Bardakov, 2010: construct an algorithm which for a given polynomial `f ∈ Z[x_1,…,x_n]` finds, explicitly in terms of generators, the largest group of automorphisms that leaves `f` fixed. **Answer: such an algorithm exists, if a program that lists an infinite family counts as an answer.** More cannot be expected in general: already for `f = x` in `Z[x,y]` the group is not finitely generated. The algorithm does not decide whether `G_f` is finitely generated or trivial.
 
+**Earlier work, by their record.** No earlier algorithm for all integer polynomials is named. S. Gao, S. Jackson and B. Seward had the unique finite products along a residual chain. The other names stand for tools: M. Anders and P. Schweitzer for sifting in finite permutation groups, G. Cooperman and S. H. Murray for chains of subgroups, R. Gilmer for polynomials in one variable.
+
 ## The idea
 
 List all pairs of polynomial maps that are inverse to each other and fix `f`. An automorphism acts on the points modulo 2, modulo 3, and so on, and only the identity acts trivially for every modulus. Give each automorphism the first modulus where it does something as its level, and what it does there as its label; for each level there are only finitely many labels. Keep one automorphism per label and divide each new one by those already kept. What remains is the list. This is the sifting procedure known from permutation groups.

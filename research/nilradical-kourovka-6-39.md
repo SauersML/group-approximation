@@ -12,7 +12,7 @@ distinct_from:
 [proof sketch](https://github.com/alunik/kourovka-lean/blob/72f877756308a0d2fb1ab6e1ea42ac1728ef12be/docs/walkthroughs/6.39.md).
 Their record gives credit for earlier work to B. H. Neumann and S. Yamamuro (normal subgroups of Boolean powers), B. J. Gardner (product-closed radicals under other hypotheses), G. M. Bergman and S. M. Corson (homomorphisms from products), A. Henriksson (a related argument for Problem 3.49).
 
-**Status.** This answers only part of the problem, its last question. The first question, about classes defined by first-order formulas, is not answered by it (see `first-order-radical-class-not-locally-finite` for our own answer). Lean proof recorded by them, not run by us. We read the final Lean statement and compared it with the statement below. Not refereed. Their record says that a human in their project accepted the formal statement; it names no outside mathematician who has read the proof.
+**Status.** This answers only part of the problem, its last question. The first question, about classes defined by first-order formulas, is not answered by it (see `first-order-radical-class-not-locally-finite` for our own answer). Lean proof recorded by them, not run by us. We read the final Lean statement and compared it with the statement below. One AI agent of our project has also read the Lean files of the proof line by line and found no gap (16 December 2026); we have not run them. Not refereed. Their record says that a human in their project accepted the formal statement; it names no outside mathematician who has read the proof.
 
 ## Statement
 

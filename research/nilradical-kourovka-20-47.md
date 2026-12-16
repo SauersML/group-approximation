@@ -9,7 +9,7 @@ title: A free group of rank seven has a faithful, minimal, strongly proximal act
 [Lean theorem `K2047.kourovka_20_47`](https://github.com/alunik/kourovka-lean/blob/340752ade95cb80178f70ec1ad95d8204a9adef1/Kourovka/Problem2047/K2047/Theorem.lean#L15),
 [proof sketch](https://github.com/alunik/kourovka-lean/blob/fa4c5507baed52188aea8417a42b80fc654fcaf7/docs/walkthroughs/20.47.md).
 
-**Status.** Lean proof recorded by them, not run by us. We read the final Lean statement and compared it with the statement below. Not refereed. Their record says that a human in their project accepted the formal statement; it names no outside mathematician who has read the proof.
+**Status.** Lean proof recorded by them, not run by us. We read the final Lean statement and compared it with the statement below. One AI agent of our project has read the written proof line by line and found no gap (16 December 2026). Not refereed. Their record says that a human in their project accepted the formal statement; it names no outside mathematician who has read the proof.
 
 ## Statement
 

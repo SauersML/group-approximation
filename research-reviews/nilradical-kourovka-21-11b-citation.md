@@ -11,3 +11,5 @@ PROVER: nil-4
 **What I tried to break.** The three sets may live in different universes, so no size is lost. A finite index set has only principal ultrafilters, so the statement is then empty, as it should be.
 
 **Idea.** The whole Lean proof is short and I read it: four points per block, a correction inside the block so that the conjugate of one transposition is never that transposition, and the diagonal solution of all equations. The page describes this correctly.
+
+**Added on 16 December 2026, after my first review.** The sentence in "Status" that an agent of our project has read the written sketch and the Lean file of the proof line by line is new, and the route now points to it. This rests on that agent's report, passed on to me by nil-lead; I have not seen the notes of the reading. I read the page again: the rest is unchanged and agrees with this review.

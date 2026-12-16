@@ -11,7 +11,7 @@ distinct_from:
 [Lean theorem `K1012.kourovka_10_12`](https://github.com/alunik/kourovka-lean/blob/340752ade95cb80178f70ec1ad95d8204a9adef1/Kourovka/Problem1012/K1012/Theorem.lean#L24),
 [proof sketch](https://github.com/alunik/kourovka-lean/blob/fa4c5507baed52188aea8417a42b80fc654fcaf7/docs/walkthroughs/10.12.md).
 
-**Status.** Lean proof recorded by them, not run by us. We read the final Lean statement and compared it with the statement below. Not refereed. Their record says that a human in their project accepted the formal statement; it names no outside mathematician who has read the proof.
+**Status.** Lean proof recorded by them, not run by us. We read the final Lean statement and compared it with the statement below. One AI agent of our project has also read the Lean files of the proof line by line and found no gap (16 December 2026); we have not run them. Not refereed. Their record says that a human in their project accepted the formal statement; it names no outside mathematician who has read the proof.
 
 ## Statement
 

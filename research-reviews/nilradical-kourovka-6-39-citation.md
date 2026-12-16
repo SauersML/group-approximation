@@ -11,3 +11,5 @@ PROVER: nil-1
 **The statement.** Lean gives a class, in any fixed universe, that is closed under quotients, normal subgroups, generation by normal members and Cartesian products, contains every abelian group and omits some group. The claim says the same.
 
 **What the Lean statement does not say.** The omitted group is named only in the comment and the proof; the page says so. The first question of the problem, on classes defined by formulas, is not touched, and title and status line say so.
+
+**Read again on 16 December 2026, after a change of one sentence each on the claim page and the route page.** They now say that one AI agent of our project has read the Lean files of the proof line by line and found no gap, and that we have not run them. That reading was done by another agent and was reported to me; I did not repeat it. Nothing else on the two pages changed, and the verdict still concerns the import only.

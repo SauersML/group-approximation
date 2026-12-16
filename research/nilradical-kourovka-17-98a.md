@@ -21,6 +21,8 @@ In the written sketch only (two lines from here): every finitely generated group
 
 Kourovka Notebook 17.98, P. M. Neumann, 2010. A variety of groups is *small* if it contains only countably many finitely generated groups up to isomorphism. a) If `G` is finitely generated and generates a small variety, does `G` have the maximal condition on normal subgroups? b) Is a variety small if and only if all its finitely generated groups are Hopfian? **Answer to (a): yes.** This gives one direction of (b). The other direction of (b) is not treated.
 
+**Earlier work, by their record.** P. M. Neumann and J. R. J. Groves had related results for metanilpotent varieties, under the assumption that the groups are Hopfian. The other names stand for tools: B. Boyer for abelian groups with countably many subgroups, Y. Fong and K. Kaarli for commutator methods with polynomial functions.
+
 ## The idea
 
 - It is not enough to count the normal subgroups of `G`: there are finitely generated groups with countably many normal subgroups and an infinite ascending chain. But the variety also contains other finitely generated groups made from `G`, and they must have few normal subgroups too.

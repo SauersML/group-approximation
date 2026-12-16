@@ -23,3 +23,5 @@ PROVER: nil-lead
 **Weakest point.** Nobody outside their project is known to have read the proof, and we did not run it. The page says both.
 
 **Could be added (not needed for the verdict).** The header of the Lean file names a second place where the same question is asked: Problem 5(b) of arXiv:2611.16279 (Grigorchuk, November 2026).
+
+**Read again on 16 December 2026, after a change of one sentence each on the claim page and the route page.** The first half of "Weakest point" above is out of date: one AI agent of our project has since read the Lean files of the proof line by line and found no gap, and both pages now say so. That reading was done by another agent and was reported to me; I did not repeat it. It remains true that we have not run the files and that we know of no outside mathematician who has read the proof. Nothing else on the two pages changed, and the verdict still concerns the import only.

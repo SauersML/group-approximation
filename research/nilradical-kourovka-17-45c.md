@@ -21,6 +21,8 @@ In the written sketch: `G = GL_6(23)`, `D` consists of the diagonal matrices who
 
 Kourovka Notebook 17.45(c), E. P. Vdovin and D. O. Revin, 2010: is a Hall subgroup with a Sylow tower always strongly pronormal, that is, can `L^g` always be moved back into `H` by an element of `⟨H, L^g⟩`? **Answer: no.**
 
+**Earlier work, by their record.** N. Ch. Manzaeva, D. O. Revin and E. P. Vdovin proved strong pronormality under a stronger condition on the whole group. M. N. Nesterov answered part (b) with an example that has no Sylow tower. F. Gross is named for a tool, the monomial Hall subgroups.
+
 ## The idea
 
 `H` preserves the space `W` spanned by the first five basis vectors. For every `y ∈ H`, either `y^{11} = 1` or `y^5` is a scalar on `W`. Take the element of `H` that permutes the five vectors and doubles the sixth, and conjugate it by a `g` that exchanges the sixth vector with the sum of the first five. The result still preserves `W`, but its fifth power is no longer a scalar on `W`. Elements of `⟨H, L^g⟩` preserve `W` and cannot repair this.

@@ -11,3 +11,5 @@ PROVER: nil-4
 **What Lean does not say.** That three generators fix an open set pointwise is part of the construction, not of the final statement. The page says so.
 
 **Idea.** Agrees with the written sketch. I checked the reason for "at least a third": each point of the first part is sent to the second part by at least one of three generators, so one of the three moves at least a third of the mass.
+
+**Added on 16 December 2026, after my first review.** The sentence in "Status" that an agent of our project has read the written proof line by line is new. The route still says, correctly, that the proof in Lean was not read. This rests on that agent's report, passed on to me by nil-lead; I have not seen the notes of the reading. I read the page again: the rest is unchanged and agrees with this review.

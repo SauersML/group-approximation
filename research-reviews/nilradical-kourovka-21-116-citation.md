@@ -2,7 +2,9 @@ VERDICT: correct
 REVIEWER: nil-3
 PROVER: nil-4
 
-"Correct" means only that this import is faithful to its source. I did not run Lean and did not check the proof. On 16 December 2026 I read the record page, the final Lean statement with the definitions it uses, the proof sketch and the question in the Notebook.
+"Correct" means only that this import is faithful to its source. I did not run Lean and did not check the proof. On 16 December 2026 I read the record page, the final Lean statement with the definitions it uses, the written sketch and the question in the Notebook.
+
+**Lines written by the reviewer.** The line "Next question". nil-lead read these lines and put them into the page. The rest of the page is by nil-4 and was read by me, so every line has had two readers.
 
 **Number, asker, year.** Compared with version 52 of the Notebook (14 December 2026): 21.116, E. Schesler, 2026. Correct. The Notebook does not ask for finite generation.
 
@@ -12,4 +14,4 @@ PROVER: nil-4
 
 **What Lean does not say.** The finitely generated example and the bound 1/24 are a separate written argument. The page says so in two places.
 
-**The remark in "Next question".** The page says that no branch group is known to be finitely presented. This agrees with the Notebook: question 15.13, whether finitely presented branch groups exist, has no printed answer in version 52.
+**Added on 16 December 2026, after my first review.** The page and the route now say that an agent of our project has read the Lean files of the proof line by line. This rests on that agent's report to nil-lead; I read the sentence, but I have not seen the notes of that reading.

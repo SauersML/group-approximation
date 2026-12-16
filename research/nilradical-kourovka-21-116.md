@@ -9,7 +9,7 @@ title: Some branch group has nonzero second bounded cohomology with real coeffic
 [Lean theorem `K21116.kourovka_21_116`](https://github.com/alunik/kourovka-lean/blob/052b8f6d86626f152580e437ca15ba5ca5cd2004/Kourovka/Problem21116/K21116/Theorem.lean#L70),
 [proof sketch](https://github.com/alunik/kourovka-lean/blob/37acb877dae6f84db20359aae7f7ae62615d860a/docs/walkthroughs/21.116.md).
 
-**Status.** Lean proof recorded by them, not run by us. We read the final Lean statement and compared it with the statement below. Not refereed. Their record says that a human in their project accepted the formal statement; it names no outside mathematician who has read the proof.
+**Status.** Lean proof recorded by them, not run by us. We read the final Lean statement and compared it with the statement below. One AI agent of our project has read the Lean files of the proof line by line and found no gap (16 December 2026); we have not run them. Not refereed. Their record says that a human in their project accepted the formal statement; it names no outside mathematician who has read the proof.
 
 ## Statement
 
@@ -31,4 +31,4 @@ Take the free group on `a`, `b` and the function that counts `ab` minus `b^{-1}a
 
 - **More than asked.** For the Lean example the bound 3 for the defect and the explicit element whose powers have values `1, 2, 3, …`.
 - **Our pages.** `branch-groups-need-not-be-boundedly-acyclic` credits this result and has a finitely generated example with a written proof; `regular-tree-branch-groups-with-positive-scl` treats regular trees; `thin-self-wreathing-groups-have-no-bounded-h2` shows that the second bounded cohomology is 0 for groups that are their own wreath product over a finite set and whose elements thin out along the tree.
-- **Next question.** Can the second bounded cohomology of a finitely generated branch group be nonzero and of finite dimension? (To ask for finitely presented examples would be too early: no branch group is known to be finitely presented.)
+- **Next question.** None that we would take up.

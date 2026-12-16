@@ -24,6 +24,8 @@ In the written sketch only: `G` can be taken finitely generated and virtually ab
 
 Kourovka Notebook 15.104, P. V. Shumyatsky, 2002: if a residually finite group satisfies the identity `w^n = 1`, is the verbal subgroup `w(G)` locally finite? For `w = x` this is the restricted Burnside problem, where the answer is yes (Zelmanov). **Answer: no, already for `n = 2`.** It is answered as printed, for general words. For multilinear commutators there are positive results of Shumyatsky, which this example does not touch, because `w` repeats its letters.
 
+**Earlier work, by their record.** Shumyatsky's theorem is for multilinear commutators and prime powers `n`. C. Monetta and A. Tortora had a word whose only values in the alternating group of degree five are 1 and involutions; that group is finite, so it does not answer the question.
+
 ## The idea
 
 - On a lattice every map `v ↦ f - v` has order 2, and the product of two of them with different `f` is a translation, which has infinite order. So one needs a word whose nontrivial values are all of this kind.

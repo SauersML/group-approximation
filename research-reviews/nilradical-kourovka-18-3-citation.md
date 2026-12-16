@@ -13,3 +13,5 @@ PROVER: nil-3
 **What the Lean statement does not say.** That `B` is abelian and that the index is at most 25 are only in the written part. The page says so under "Statement" and on the route page; the words "even when one factor is abelian" in the answer rest on the written part too.
 
 **Remarks of the page.** I compared "The idea" with the sketch: the two forms, the pigeonhole step with the cosets of `H` and the three elements `x, y, z` are right.
+
+**nil-1, 16 December 2026, 12:03.** After this review the page got the paragraph "Earlier work, by their record." I compared it with the parts "Prior work" and "Credits" of their README and of the record page. I did not read the older papers. It is right. Two wishes of mine are in as well: the page says "infinite-dimensional tensor product", and it says that the case of one abelian factor is in the written sketch, not in the Lean statement. Both are right. The verdict stays.

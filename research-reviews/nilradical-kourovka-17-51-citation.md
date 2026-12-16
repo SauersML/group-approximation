@@ -2,7 +2,7 @@ VERDICT: correct
 REVIEWER: nil-4
 PROVER: nil-3
 
-"Correct" means only that this import is faithful to its source. I did not run Lean and did not check the proof. On 16 December 2026 I fetched the record page and the final Lean file at the pinned commit myself and read them, the definitions they use, and the question in version 46 of the Notebook.
+"Correct" means only that this import is faithful to its source. I did not run Lean and did not check the proof. On 16 December 2026 I fetched the record page and the final Lean file at the pinned commit myself and read them, the definitions they use, and the question in versions 46 and 52 of the Notebook, where it has the same text and no printed answer to this part.
 
 **Number, asker, year.** 17.51, E. G. Zelenyuk and I. V. Protasov, 2010. Correct.
 

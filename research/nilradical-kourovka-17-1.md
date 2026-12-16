@@ -21,6 +21,8 @@ In the written sketch only: for every odd prime `p` there is such a group of ord
 
 Kourovka Notebook 17.1, I. M. Isaacs (communicated by A. Abdollahi), 2010: does there exist a finite group partitioned by subgroups of equal order not all of which are abelian? **Answer: yes.**
 
+**Earlier work, by their record.** Isaacs had non-abelian groups that are partitioned into abelian subgroups of equal order. V. Pannone studied restrictions on such partitions. By G. Cat's answer to Problem 15.26 at least one of the subgroups must be abelian, which agrees with this example.
+
 ## The idea
 
 Let `K` be the field with `p³` elements. Start with a group on `K^6` whose product is twisted by a bilinear form, so that all lines over `K` are abelian subgroups; they partition the group. Rearrange these parts so that some of them together make up a set of rank one tensors `h ⊗ t`, sorted by `h`. The same set can be sorted by `t` instead, into subgroups of the same order. On these the twist does not vanish, and `p²` of them are not abelian.

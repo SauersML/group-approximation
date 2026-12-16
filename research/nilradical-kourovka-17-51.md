@@ -17,7 +17,9 @@ Let `G` be a non-discrete Hausdorff topological group in which no countable open
 
 ## The question
 
-Kourovka Notebook 17.51, E. G. Zelenyuk and I. V. Protasov, 2010: can every non-discrete topological group that contains no countable open subgroup of exponent 2 be partitioned into two (infinitely many) dense subsets? For abelian and for countable groups the answer yes was known. **Answer: yes for both.** The Notebook does not say "Hausdorff"; their record says that this is the convention of the authors of the question.
+Kourovka Notebook 17.51, E. G. Zelenyuk and I. V. Protasov, 2010: can every non-discrete topological group that contains no countable open subgroup of exponent 2 be partitioned into two (infinitely many) dense subsets? **Answer: yes for both.** The Notebook does not say "Hausdorff"; their record says that this is the convention of the authors of the question.
+
+**Earlier work, by their record.** The countable case is due to E. G. Zelenyuk, the abelian case to I. V. Protasov. Nilradical's own answer to Problem 13.24 is the case where only finitely many ultrafilters converge to 1. A. Illanes and E. K. van Douwen are named for a tool: the step from any finite number of dense pieces to infinitely many.
 
 ## The idea
 

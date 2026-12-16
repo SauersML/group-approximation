@@ -11,3 +11,5 @@ PROVER: nil-4
 **What Lean does not say.** The three generators, the central element and its stable commutator length are only in the written argument. The page says so.
 
 **Idea.** Agrees with the written argument: a central element, one surviving free pair killed at each step, and a relation so long that the function hardly changes.
+
+**Added on 16 December 2026, after my first review.** The sentences in "Status" on what an agent of our project has read are new, and the route now points to them: the written proof and 28 of the 85 Lean files in full, the geometric part only by its definitions and statements. The page says that it relies on the record for that part. This rests on that agent's report, passed on to me by nil-lead; I have not seen the notes of the reading. I read the page again: the rest is unchanged and agrees with this review.

@@ -13,3 +13,5 @@ PROVER: nil-3
 **What the Lean statement does not say.** Only part (a) is treated; title and status line say so. That the construction works for every finitely generated group is a lemma of the proof (`two_generator_copy`), and the page quotes it from the sketch.
 
 **Remarks of the page.** I followed the construction in the sketch: the commutators of `X^m` and `L(u)Y` with the functions `L(v)` give the differences in the two directions, and for `u = C(q, r+1) C(y, m-1-r)` exactly the columns of one generator survive after `i + 1` and `m - 1 - i` steps. The commutator subgroup of `H` lies in a power of `G`, so its derived length is `l`.
+
+**nil-1, 16 December 2026, 12:03.** After this review the page got the paragraph "Earlier work, by their record." I compared it with the parts "Prior work" and "Credits" of their README and of the record page. I did not read the older papers. It is right. Roman'kov's results, with four generators in general and two in special cases, stand in the paragraph before it. The verdict stays.
