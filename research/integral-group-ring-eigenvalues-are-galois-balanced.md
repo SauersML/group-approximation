@@ -7,11 +7,19 @@ distinct_from:
   galois-invariance-forces-totally-real-atoms: that derives total reality and balance from invariance of kernel dimensions for all algebraic matrices over a given group; this asserts the balanced integral shape for integral self-adjoint matrices over every group, with no invariance hypothesis
   heavy-eigenvalue-gives-determinant-counterexample: that shows the determinant conjecture forces algebraic eigenvalues of multiplicity at most n over the degree; this asks for integrality and exact balance, which the conjecture does not force one measure at a time
   vn-rank-galois-invariant-for-torsion-free-groups: that is invariance under automorphisms of C fixing Qbar, over torsion-free groups; this concerns the action of Gal(Qbar/Q) on eigenvalues of integral matrices, over all groups
+refuted_by:
+  - integral-matrices-can-have-eigenvalue-one-over-p
 artifacts:
   - research/artifacts/determinant-integer-root-limits-2026-09-12.md
 ---
 
-**OPEN.** For every group `G`, every self-adjoint `A in M_n(Z[G])` and every
+**REFUTED (2026-12-16)** by `integral-matrices-can-have-eigenvalue-one-over-p`: some group has a self-adjoint matrix over
+`Z[G]` with the eigenvalue `1/p`, which is not an algebraic integer. This refutes the first bullet as stated. **Still open**
+for general groups: whether all eigenvalues are algebraic numbers (Conjecture 4.14 of Dodziuk--Linnell--Mathai--Schick--Yates),
+and whether conjugate eigenvalues have equal multiplicity (the second bullet). The text below was written while the whole
+statement was open.
+
+For every group `G`, every self-adjoint `A in M_n(Z[G])` and every
 eigenvalue `lambda` of `r_A` on `l^2(G)^n`:
 - `lambda` is a totally real algebraic integer;
 - `dim_(N(G)) ker(r_A - sigma lambda) = dim_(N(G)) ker(r_A - lambda)` for every
