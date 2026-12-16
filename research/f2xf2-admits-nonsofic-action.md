@@ -52,10 +52,21 @@ nonsofic action of a sofic group with the Haagerup property.
   Only stabilizers of left-right type remain, by `product-free-set-actions-reduce-to-left-right-actions`.
 * **A Kazhdan group acting through a quotient (ga-actions, 2026-12-15).** Live. For Hill's central extensions `E` of finite-index subgroups
   of `SL_d(Z)`, `E` is left-right sofic if and only if one explicit `Z/n`-valued equation has a solution on some sofic action of `F × F'`
-  (`central-extension-left-right-sofic-iff-char-splits`). For `d >= 6` these `E` are not sofic, given Thom. If `E` is hyperlinear, the equation has a solution, so this
-  can only give a nonsofic action if `E` is not hyperlinear, and it is not known whether `E` is hyperlinear. Thom's rigidity does not apply as it
+  (`central-extension-left-right-sofic-iff-char-splits`). For `d >= 6` these `E` are not sofic, given Thom. The equation has a solution on an action that finite
+  actions approximate if and only if `E` is hyperlinear, which is not known for these `E`. For a quotient of Deligne's extension of `Sp(16,Z)` a result announced by
+  Dogon, with a theorem of Dogon and Vigdorovich, says that it is not. So for that `E` either there is no solution at all, which proves this claim, or `F × F'` is not stable in finite actions. The finite form is
+  `central-extension-commuting-permutation-test`: `E` is hyperlinear if a finite system has approximate solutions in two commuting tuples of permutations, and
+  left-right sofic if almost commuting tuples suffice. Thom's rigidity does not apply as it
   stands: it corrects models in which relators fix most points, and here the relators only have to preserve the function. What is missing
   is a reason why relators must fix most points in models of the two commuting free groups.
+* **Solving the equation as in Pinke's unstable group (ga-actions, 2026-12-16).** Dead in this form. For an `E` that is not hyperlinear, a solution needs a sofic action
+  that finite actions do not approximate. Pinke, https://arxiv.org/abs/2610.35841, has such an action for a residually finite group. There a finitely generated subgroup
+  `H` is conjugate to a proper subgroup of itself, and a set is invariant under `H` but not under its normal closure. We need a function that is invariant under
+  `P_E = {(u,u') : q(u) = q'(u')}` but not under `P`, which looks alike. The step that breaks: no finitely generated `L <= F × F'` is conjugate to a proper subgroup of itself.
+  Proof: let `gLg^(-1) <= L`, and let `A`, `B` be the projections of `L`. They are finitely generated subgroups of free groups, which are subgroup separable, so `g_1 A g_1^(-1) <= A` gives
+  equality, and the same for `B`. A nontrivial finitely generated subgroup of a free group has finite index in its normalizer. So for some `n >= 1` the element `g^n` is in `A × B`
+  (if `A` or `B` is trivial, replace that coordinate of `g` by 1). `L ∩ (A × 1)` is normal in `A`, so `g^n L g^(-n) <= L` has the same intersection with `A × 1` and the same projection `B`, hence
+  is `L`, and so `gLg^(-1) = L`. What would revive it: a sofic action that separates `P_E` from `P` by other means than nested conjugates.
 * **What any proof must provide (ga-actions, 2026-12-15).** Live. An action is nonsofic if and only if, for one `c > 0` and every `n`, the models of ONE
   free factor on `n` points carry Lipschitz functions that the generators of the other factor push up by `c` in total
   (`nonsofic-f-x-f-actions-have-lipschitz-certificates`). Functions that depend continuously, with one modulus, on statistics of a fixed radius never

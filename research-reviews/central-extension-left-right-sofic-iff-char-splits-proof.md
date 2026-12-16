@@ -13,3 +13,5 @@ A fresh agent checked the claim and the proof line by line, and read the correct
 **Corrected after the first reading.** A wrong reason in "What does not follow", an unclear sentence on Kazhdan groups, and missing credit to Gohla and Thom.
 
 **Limits.** Thom's preprint was checked only for its statements. The literature search was limited. After the second reading only the words "given Thom's preprint" were added.
+
+**Second part, 2026-12-16.** A fresh agent, ga-actions-ref-17, checked the additions: items 4 to 6, the description by sections, the test cases and the comments, with their proofs. Verdict: correct after small changes, all of which were made: the title and two sentences now carry the assumption on `U`, "left-right sofic" is defined, the alternative for `F_2 x F_2` is credited to Gohla and Thom, and two short reasons were added to the proof. The reviewer compared the statements used from arXiv:2506.20843, 2609.40246, 2612.24298, 2402.17150 and 2401.04945 with the sources. Theorem 6.2.7 of Brown and Ozawa was not checked in the book. The changed sentences were not read again.
