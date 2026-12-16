@@ -6,6 +6,7 @@ title: The reduced norm is lower semicontinuous on marked groups, so it is conti
 distinct_from:
   mf-reduced-passes-to-uniformly-exact-limits: that needs a common modulus of uniform exactness and then treats every limit; this needs nothing and treats almost every limit.
   kk-witness-counterexample-locus-is-marked-closed: that proves the semicontinuity and uses it for projections in the reduced algebra; this uses it for norm convergence and for properties that pass to strong limits.
+  kernel-dims-converge-at-free-and-typical-groups: that is the same principle for kernel dimensions, with the case of free limits and a criterion for all limits; this adds norms, the transfer from dense sets, and examples.
   generic-limit-of-subshift-sl-models-is-simple-kazhdan: that is about one family of limits of finite simple groups; this is a principle for all spaces of marked groups.
 ---
 
@@ -20,6 +21,8 @@ distinct_from:
 2. `dim_(G_n) ker f -> dim_G ker f` for all matrices `f` over a fixed countable subfield of `C`, for example over the algebraic numbers.
 
 No hypothesis on the groups is needed: no exactness, no approximation property.
+
+*One principle, two pages.* Item 2 is also item 3 of `kernel-dims-converge-at-free-and-typical-groups`, found independently on the same night. The reason is the same for norms and for kernels: the moments of a spectral measure are locally constant, so the top of the spectrum and the mass at 0 are semicontinuous, and a semicontinuous function is continuous at almost every point. Theorem 2 adds a dense set of groups at which something is known.
 
 **Theorem 2 (transfer).** Fix a countable subfield `K` of `C`. Let `P` be a property such that if `G_n -> G` in `X`, all `G_n` have `P`, and 1 and 2 (over `K`) hold for this sequence, then `G` has `P`. If the groups with `P` are dense in `X`, then almost every group in `X` has `P`. Examples of such `P`:
 

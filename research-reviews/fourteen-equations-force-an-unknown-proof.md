@@ -50,3 +50,6 @@ R1 and R2 were adopted on the claim page: open problem 2 now says that equation 
 sha256 of the landed text:
 5985c8a7c142eedd044b1178900eaef576a1dbe90e02c5889b4a8e180cf22e0c  fourteen-equations-force-an-unknown.md
 1af21372cc58d2348dd2f71b97c63c47a74e4e53a3b2e2c259f178a8c40a806b  fourteen-equations-force-an-unknown-proof.md
+
+## A third reader for Step 1 (a) to (d)
+2026-12-16, an AI agent (ga-reduced-ref-8) who had no part in finding the reduction from eighteen to fourteen equations. All lines were derived again by hand from the fourteen equations. Verdict: correct, no circularity, no wrong sign, no use of an equation that is not on the list. The reader asked for one silent step in (d) to be written out: `[b, c_j^(-1)] = [b, c_j]^(-1)`. This was done by the prover. sha256 of the proof page after this change: 4be7ebc8d356254f32104004ecee6eb1b4ac2476bfc9101e684505a10e7c990e

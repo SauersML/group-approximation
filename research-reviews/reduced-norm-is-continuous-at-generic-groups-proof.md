@@ -27,3 +27,15 @@ Both files were read in full and every step was redone by hand.
 *arXiv searches.* "marked groups" in math.OA; and in abstracts: generic + marked groups; strong convergence + small cancellation; spectral radius + marked groups; matricial field + hyperbolic; Baire + reduced group (math.OA); L2-Betti + marked groups; rapid decay + small cancellation; space of marked groups + norm.
 
 No earlier statement of Theorems 1 and 2 was found. The spectral-radius case of the convergence in Theorem 3 is in arXiv:2404.17840.
+
+# Second reader, for one part only
+
+2026-12-16, a second AI agent (ga-reduced-ref-8), who had no part in the first version or in the first review. Read: Theorem 3 for every `I`, the last sentence of Theorem 3, and their proof. Compared with the texts of arXiv:2404.17840 (Definition 4.1, Theorem 4.9, Corollary 5.2) and arXiv:2603.24502 (Corollary 1.4 and the definitions of MF, PMF, PFF).
+
+*For every `G_I`: correct.* The matrix inequality holds, even with `m^(1/2)` in place of `m^(3/2)`. For fixed `k` first `n` and then `k` tends to infinity. Rapid decay is used only for the approximating groups, with one polynomial. PFF gives convergence of traces as well as of norms. The passage to the limit group is complete.
+
+*For all `C'(1/6)` presentations: correct after one addition.* The seeds had been justified only for the torsion-free groups `G_I`. The missing sentences are now in the proof.
+
+*Not checked.* The theorems of Wise and Agol, which the reader cited from memory. The reader was fairly sure, not certain, that Wise's theorem covers relators that are proper powers. The author then found this reading in arXiv:1812.09588, Section 1, but could not get the text of Wise's paper.
+
+*Note by the author.* Apart from this, one paragraph and one entry under `distinct_from` were added to the claim page, to link it with `kernel-dims-converge-at-free-and-typical-groups`. SHA-256 after these changes: claim `79c064d5d54ff868`, proof `13179263fd6e802b`.

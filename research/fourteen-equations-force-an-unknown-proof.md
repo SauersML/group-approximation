@@ -32,7 +32,7 @@ Put `c_j = D^j c D^(-j)`, `j` modulo 4. By 8, `d = c_3^(-1)`. Write `x ~ y` for 
 
 Conjugate `c ~ d = c_3^(-1)` and `c ~ c_2` with powers of `D`: the group `V = <c_0, c_1, c_2, c_3>` is abelian, and its elements have order 1 or 5. Also `k c_j k = D^(-j) d D^j = c_(3-j)^(-1)`, so `k` normalizes `V`.
 
-*(d) Commutators.* `kap = [a, c_0]` commutes with `a` and `V`, by 10-13 and (c). Conjugate with powers of `D`: `[a, c_j]` commutes with `a` and `V` for all `j`. Conjugate with `k`: `[b, c_j]` commutes with `b` and `V`. By 9 and its conjugate with `k`, `[a, b]` commutes with `a` and `b`.
+*(d) Commutators.* `kap = [a, c_0]` commutes with `a` and `V`, by 10-13 and (c). Conjugate with powers of `D`: `[a, c_j]` commutes with `a` and `V` for all `j`. Conjugate with `k`: `[b, c_j^(-1)]` commutes with `b` and `V` for all `j`, hence it is `[b, c_j]^(-1)`, and `[b, c_j]` commutes with `b` and `V`. By 9 and its conjugate with `k`, `[a, b]` commutes with `a` and `b`.
 
 *(e) Two groups.* Put `Gamma = <a, b, c, d>` and `N = <a, b, V>`. Then `Gamma <= N`.
 
