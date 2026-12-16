@@ -17,7 +17,7 @@ requires: [fp-group-isomorphic-to-its-direct-square]
 >
 > **Such groups.** Let `G` be a finitely presented group, not trivial, with `G = G x G` (`fp-group-isomorphic-to-its-direct-square`). Let a second copy `G^` of `G` act on the free product `G * <t>`: on `G` by conjugation, on `t` trivially. Put `U = (G * <t>) x| G^`. Then `B = U` and `A = U x G` satisfy all conditions.
 
-**What this rests on.** The group `G`: its construction is written out and also checked in Lean. (The first finitely presented `G = G x G` that we know is due to Wei Ji and Jiang Yang, preprint of 14 December 2026, [doi:10.13140/RG.2.2.26320.14080](https://doi.org/10.13140/RG.2.2.26320.14080); ours came two days later, found without knowing theirs. Either will do here.) The proof below that `U` and `U x G` are as claimed, and the topology, are by hand and not in Lean. An AI agent, op-lists-graphs, has read both and found them correct; no human expert has read them.
+**What this rests on.** The group `G`: its construction is written out and also checked in Lean. (The first finitely presented `G = G x G` that we know is due to Wei Ji and Jiang Yang, preprint of 14 December 2026, [doi:10.13140/RG.2.2.26320.14080](https://doi.org/10.13140/RG.2.2.26320.14080); ours came two days later, found without knowing theirs. Either will do here.) That `U` and `U x G` are finitely presented, retracts of each other and not isomorphic is in Lean as well (`GroupApproximation.MutualRetracts.exists_retracts_of_each_other`). Not in Lean, and proved by hand below: that the kernels have no homology in degrees 1 and 2, and the topology. An AI agent, op-lists-graphs, has read both and found them correct; no human expert has read them.
 
 ## Lemma
 
