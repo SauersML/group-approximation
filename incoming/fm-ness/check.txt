@@ -1,0 +1,2 @@
+# fm-ness, 2026-12-16 17:08: Loch Ness monster surface, mapping class group with a subgroup of index 2, nothing assumed: the whole chain
+GroupApproximation.LochNess.MainCover GroupApproximation.LochNess.mappingClassGroup_exists_index_two
