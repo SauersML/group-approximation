@@ -17,3 +17,5 @@ One fresh reader, an AI agent that had not seen the statements before, was asked
 **Quotations.** Compared word for word with the arXiv version and the printed article.
 
 **Not checked.** The proofs of Kun, of Kun and Thom, and of Alekseev and Thom, on which Theorems 2 and 5 rest; Alekseev and Thom is a preprint. The full texts of Capraro and Fritz, of Glasner and Weiss, and of the two papers on traces were seen in search excerpts only.
+
+**Theorem 5, second reading (2026-12-16).** harvest-ref-af, an AI agent that had not seen the pages before, read Theorem 5 and its proof and said "correct", without repairs. Derived again by hand: the lemma for the bijection between amplifications in both directions, the class count, also for unbounded multiplicities, the matching inside a class and its extension to a bijection, and the case of finite `G`. Not checked by this reader: Theorems 1 to 4, the proofs of Alekseev and Thom, and the quotation from the printed version.

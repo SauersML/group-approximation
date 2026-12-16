@@ -78,6 +78,9 @@ Four rows of this table were first written as "ours" and then corrected by steps
 
 | Source | Question | Answered by |
 |---|---|---|
+| Osin, arXiv:2004.07479v6, p. 38, Question 7.1 | "Does there exist a finitely presented condensed group?" Yes | D. Osin, arXiv:2305.08007. The group of `fp-group-isomorphic-to-its-direct-square` is another example, by Corollary 6.4 of the paper with the question |
+| Osin, arXiv:2004.07479v6, p. 40, Question 7.10 | "Does there exist a non-zero, finitely generated, associative ring R such that R ≅ R × R?" Yes | I. Chifan, D. Drimbe, A. Ioana, arXiv:2612.06551, Lemma 5.2. A finitely presented one is in `fp-group-isomorphic-to-its-direct-square` |
+| Elekes, Gehér, Kanalas, Kátay, Keleti, arXiv:2110.15902v1, p. 24 | "Is it true that for the generic G ∈ 𝒢 the group algebra Q[G] is semiprimitive?" Yes | The generic group is algebraically closed, by Theorem 6.1 of the same paper. Group algebras of algebraically closed groups are primitive, hence semiprimitive, by K. Bonvallet, B. Hartley, D. S. Passman, M. K. Smith, *Group rings with simple augmentation ideals*, Proc. Amer. Math. Soc. 56 (1976), 79-82. We know this article only from search excerpts, not from its text |
 | Kourovka 21.22 = arXiv:2211.01510v2, Question 1.14 | Is a wreath product of Hopfian groups Hopfian? No | A. Kriebel, 6 Oct 2026, https://doi.org/10.5281/zenodo.23203143. Later also `wreath-of-hopfian-groups-can-be-non-hopfian` |
 | Cornulier, arXiv:0906.3374v2, p. 2, Question 5 | Is every sofic group elementary sofic? No | soficity of Thompson's `T` and `V`, arXiv:2610.25415, with Cornulier's own Proposition 8. Later, with another group, `sofic-group-that-is-not-elementary-sofic` |
 | Cornulier, arXiv:1305.0993v1, p. 12, Problem 3.18 | sofic profile | Slofstra, arXiv:1806.05267; arXiv:2610.04271 |
