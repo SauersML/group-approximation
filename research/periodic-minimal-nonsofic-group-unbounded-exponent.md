@@ -5,6 +5,7 @@ kind: claim
 title: There is a finitely generated infinite simple periodic nonsofic group of unbounded exponent all of whose proper subgroups are finite
 distinct_from:
   ersoy-nonsofic-tarski-monsters: the periodic minimal nonsofic groups there have finite exponent p or p^m; this one has unbounded exponent. The periodic nonsofic group of unbounded exponent in Ersoy's paper (Corollary 4.3) is not minimal.
+  periodic-minimal-nonsofic-unbounded-exponent: that is a second and stronger answer to the same printed question, found independently; this is the first one, a direct quotient of a torsion-free hyperbolic group.
   kazhdan-hyperbolic-group-with-no-sofic-quotient: that is a hyperbolic group and it is torsion-free; this is a periodic quotient of such a group.
 ---
 **Statement.** Let `H` be a nontrivial torsion-free hyperbolic group without nontrivial sofic

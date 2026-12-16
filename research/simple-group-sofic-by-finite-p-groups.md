@@ -25,14 +25,28 @@ So `G` is sofic, and the finite permutation groups that approximate it are `p`-g
 In particular `T` is a non-abelian simple group that is approximated by finite `p`-groups, hence by finite
 nilpotent and by finite solvable groups, with the normalized Hamming metric.
 
+**It is a short corollary of two papers.** Grigorchuk, Kravchenko and Olshanskii (L'Enseignement Math. 61 (2015), 321--342,
+arXiv:1405.7605v2, Theorem 3.4 and Corollary 3.5, p. 7) constructed a countable orderable elementary amenable simple group from the trivial
+group by extensions, restricted wreath products and directed unions. Holt and Rees (Pacific J. Math. 287 (2017), 393--409,
+arXiv:1601.01836, Theorem 5.1 and the remark before Proposition 5.2) proved that approximability passes to extensions by amenable
+groups, and for the quotient `Z` they use wreath products with finite cyclic groups. With moduli `p^k` the same argument works in the class of finite `p`-groups. Together this shows that this simple group is in `S_p` for every `p`. That such simple
+groups exist was known, and so were closure properties of this kind for sofic groups (Elek--Szabo, Hayes--Sale). What the page adds is the
+connection. The same proof gives more:
+
+**Every group in the smallest class that contains `Z` and is closed under extensions and countable directed unions is in `S_p` for every prime
+`p`.**
+
 **The question it answers.** N. Nikolov, J. Schneider, A. Thom, *Some remarks on finitarily approximable
-groups*, J. Ec. polytech. Math. 5 (2018), 239--258, arXiv:1703.06092, end of Section 3: "It is known that
-locally finite-solvable groups cannot be non-abelian simple [...], but it seems to be an open problem if
+groups*, J. Ec. polytech. Math. 5 (2018), 239--258, arXiv:1703.06092v2, end of Section 3 (p. 11): "It is known that
+locally finite-solvable groups cannot be non-abelian simple [21, p. 154], but it seems to be an open problem if
 there exist Sol-approximable simple groups." The same sentence, with "Sol-approximated", is in Section 2.2 of
-A. Thom's ICM survey, arXiv:1712.01052, and J. Schneider's thesis (TU Dresden, Section 2.3) has it for "non-abelian
+A. Thom's ICM survey, arXiv:1712.01052 (p. 6), and J. Schneider's thesis (TU Dresden, Section 2.3) has it for "non-abelian
 simple groups". The answer is that they exist. Their Definition 1 allows every invariant length function, and the
-normalized Hamming length on a group of permutations is one. So groups in `S_p` are approximable in their sense. We found no earlier answer in arXiv
-and web searches on 2026-12-15.
+normalized Hamming length on a group of permutations is one. So groups in `S_p` are approximable in their sense. Neither source asks for
+a finitely generated group, and the theorem of the first paper excludes one.
+
+**Search.** We found no earlier answer on 2026-12-15 and 2026-12-16 in arXiv listings, Semantic Scholar's list of papers citing the two sources
+and web searches. MathSciNet, zbMATH and Google Scholar were not searched.
 
 **Limits.** Nikolov, Schneider and Thom prove that a nontrivial finitely generated perfect group is not
 Sol-approximable. So `T` is not finitely generated. Every nontrivial finitely generated subgroup of `T` has a

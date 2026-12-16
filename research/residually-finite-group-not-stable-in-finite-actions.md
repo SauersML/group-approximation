@@ -10,12 +10,21 @@ distinct_from:
   f2xf2-not-stable-in-finite-actions: that fixes the group F2 x F2; this is existential over residually finite groups
 ---
 
-**OPEN.** There is a residually finite group that is not stable in finite actions (Gohla--Thom
-Definition 3.7). This is Gohla--Thom Question 3.12 (arXiv:2403.09582v2), quoted in
-`research/artifacts/f2xf2-finite-action-stability-dichotomy-2026-09-16.md` §0.2. Alekseev--Thom
-(arXiv:2512.15494v1, introduction) record it as open.
+There is a residually finite group that is not stable in finite actions (Gohla--Thom
+Definition 3.7). A group is *stable in finite actions* if the limit action of every sofic approximation of it is
+weakly contained in the family of its finite actions.
 
-## Attempts
+**Answered by J. Pinke**, *arXiv:2610.35841*, Theorem 1.1, given that preprint
+(`pinke-group-not-stable-in-finite-actions`): the finitely presented residually finite group
+`Z[1/2]^3 x| (SL_3(Z) x Z)`, where `(B,k)` acts by `v -> 2^k B v`, is not stable in finite actions.
+
+This was Question 3.12 of Gohla--Thom (arXiv:2403.09582v2): "Is there a residually finite group, which is not stable in
+finite actions?" It is quoted in
+`research/artifacts/f2xf2-finite-action-stability-dichotomy-2026-09-16.md` §0.2. Alekseev--Thom
+(arXiv:2512.15494v1, introduction) record it as open. The case of `F_2 x F_2` (`f2xf2-not-stable-in-finite-actions`)
+is not settled by Pinke's group and stays open.
+
+## Attempts before the answer
 
 * **Hyperbolic groups.** Alekseev--Thom Corollary C: "There exists a hyperbolic group that cannot be stable
   in finite actions, provided it is residually finite." Dies at residual finiteness of hyperbolic groups,

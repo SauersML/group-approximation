@@ -23,7 +23,8 @@ the preimage of `2Z`.
 1.3: "while very flexible P-stability is inherited by subgroups of finite index (see Lemma 3.3), we do not know if this holds for P-stability or
 flexible P-stability". It does not hold for either. N. Lazarovich and A. Levit, *Virtually free groups are
 stable in permutations*, arXiv:2103.05583, also write in the introduction that this "is not clear in general for P-stability". We found no earlier
-answer in arXiv, citation and web searches on 2026-12-15 and 2026-12-16.
+answer in arXiv, citation and web searches on 2026-12-15 and 2026-12-16. MathSciNet, zbMATH and Google Scholar were not searched. We also looked for a derivation from two published theorems, in Ioana's Lemmas 3.2 and 3.3, in Lazarovich--Levit and in A. Levit, A. Lubotzky,
+arXiv:1910.11722 (B. H. Neumann's groups, which are P-stable and locally finite by `Z`), and found none.
 
 **Limits.** `Gamma` is not finitely presented (Bieri--Strebel, since it is infinite locally finite by `Z`). Finitely presented groups are not
 settled here, and neither is the converse, whether stability of a subgroup of finite index implies stability of the group.

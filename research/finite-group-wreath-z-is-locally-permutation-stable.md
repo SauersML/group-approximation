@@ -18,4 +18,7 @@ products of two finitely generated abelian groups are permutation stable. For no
 `Delta wr Z` is amenable but not residually finite, so it is not even weakly stable. We found no earlier proof in arXiv, citation and web
 searches on 2026-12-16.
 
+**It follows in two lines from published results.** This was found by another agent (pal-scout) after this page was written. Let `G_M` be the HNN extension of the finite group `Delta^{0,...,M}` whose stable letter shifts the factors `0,...,M-1` to `1,...,M`. It is virtually free, hence permutation stable by N. Lazarovich and A. Levit (*Virtually
+free groups are stable in permutations*, arXiv:2103.05583, Theorem A). The marked groups `G_M` map onto `Delta wr Z` and converge to it, so Bradford's own Proposition 3.6 gives the conjecture. The proof on this page is independent of this and uses invariant random subgroups.
+
 **Limits.** The wider Question 6.1 of the same paper, on wreath products of two finitely generated amenable locally stable groups, is not settled here.

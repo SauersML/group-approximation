@@ -80,13 +80,24 @@ so `g_(>=k) = [d, d_q]` acts trivially. So `g` acts as `g g_(>=k)^(-1)`, which b
 `l < k`. All commutators in `L` are central, so this product is `[y,e]` with `y` the product of the `d_(r_l)`, `l < k`. And
 `[y,e] = (y e y^(-1)) e^(-1)` is a product of two elements that move the proportion `mov(e)` each. QED
 
-**Conclusion.** If `nu` is an invariant random subgroup of `G` supported on subgroups of finite index, then `nu` is a
+**Almost actions.** `G` is solvable, so `G/N` is amenable. Let `F_n` be finite subsets of `G/N` such that
+`|xF_n \ F_n| / |F_n|` tends to 0 for every `x` in `G`. For `x` in `G` let `psi_n(x)` be a permutation of `F_n` that maps `y` to `xy` whenever
+`y` and `xy` are in `F_n`. For fixed `x, x'` the permutations `psi_n(x)psi_n(x')` and `psi_n(xx')` agree on a proportion of points of `F_n` that tends
+to 1. So the `psi_n` are an almost homomorphism. Since `e` is in the normal subgroup `N`, it acts trivially on `G/N`, and `psi_n(e) = 1`. Since `g` is
+not in `N`, it has no fixed point on `G/N`, so `psi_n(g)` moves a proportion of points that tends to 1.
+
+**Conclusion.** Suppose that `G` is flexibly permutation stable. Then there are finite `G`-sets `Y_n` that contain `F_n` as sets, with
+`|Y_n|/|F_n| -> 1`, such that for every `x` in `G` the action of `x` on `Y_n` agrees with `psi_n(x)` on a proportion of points of `F_n` that tends to 1. So in
+`Y_n` we have `mov(e) -> 0` and `mov(g) -> 1`. This contradicts (2). So `G` is not flexibly permutation stable, and in particular it is not permutation
+stable. This argument uses no theorem on stability.
+
+**In terms of invariant random subgroups.** If `nu` is an invariant random subgroup of `G` supported on subgroups of finite index, then `nu` is a
 convex combination of uniform measures on finite conjugacy classes, that is, of the stabilizer distributions of finite
 transitive `G`-sets. So (2) gives `nu(H does not contain g) <= 2 nu(H does not contain e)`. Both events are open and
 closed in the space of subgroups, so the inequality passes to weak-* limits. But `delta_N` gives 1 on the left and 0
-on the right. So `delta_N` is not a limit of such measures. By Becker--Lubotzky--Thom (Duke Math. J. 168 (2019),
-Theorem 7.10(ii) in the arXiv version, stated for all finitely generated groups; Theorem 1.3(ii) in the introduction), a finitely generated amenable group is P-stable if and only if every invariant random
-subgroup is such a limit. So `G` is not P-stable.
+on the right. So `delta_N` is not a limit of such measures. By the criterion of Becker, Lubotzky and Thom (Duke Math. J. 168 (2019),
+Theorem 7.10(ii) in the arXiv version, for finitely generated amenable groups) this shows again that `G` is not permutation stable. The direct
+argument above was suggested by another agent (pal-lead).
 
 ## 3. G is LERF
 

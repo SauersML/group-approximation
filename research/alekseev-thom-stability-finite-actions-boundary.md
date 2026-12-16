@@ -28,7 +28,8 @@ in the arithmetic action audit:
    `G/N` when `N` is a Kazhdan **normal** subgroup (with the other printed
    hypotheses).  It gives no theorem for a nonnormal commensurated subgroup.
 3. The introduction states that it is open whether a residually finite group
-   not stable in finite actions exists.
+   not stable in finite actions exists. Since then J. Pinke, arXiv:2610.35841, has given one
+   (`residually-finite-group-not-stable-in-finite-actions`).
 
 Thus this paper supports the residual amplification in the coset proof, but
 does not establish stability for `SL_3(Z[1/p])` and does not use the

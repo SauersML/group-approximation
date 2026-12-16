@@ -10,6 +10,7 @@ distinct_from:
 A group is *LERF* if every finitely generated subgroup is closed in the profinite topology, that is, is an
 intersection of subgroups of finite index. *Permutation stable* (P-stable) means that every almost homomorphism to
 finite symmetric groups with the normalized Hamming metric is close to a homomorphism to the same symmetric groups.
+*Flexibly P-stable* is weaker: the homomorphism may act on a slightly larger set, with a ratio of sizes that tends to 1.
 
 **Statement.** For every prime `p` there is a group `G` with three generators such that
 
@@ -17,17 +18,29 @@ finite symmetric groups with the normalized Hamming metric is close to a homomor
    `G` is solvable, hence amenable.
 2. `G` is LERF.
 3. `G` has a normal subgroup `N` such that the invariant random subgroup `delta_N` is not a limit of
-   invariant random subgroups supported on subgroups of finite index. So `G` is not permutation stable.
+   invariant random subgroups supported on subgroups of finite index.
+4. `G` is not permutation stable, and not even flexibly permutation stable.
 
 **The question it answers.** O. Becker, A. Lubotzky, A. Thom, *Stability and invariant random subgroups*, Duke Math.
-J. 168 (2019), 2207--2234, arXiv:1801.08381, Question 8.6 (p. 2231 in the journal): "Is every amenable LERF group
-P-stable?" The answer is no. In that paper the groups are finitely generated, as `G` is.
-We found no earlier answer in arXiv and web searches on 2026-12-15.
+J. 168 (2019), 2207--2234, arXiv:1801.08381, Question 8.6 (p. 22 of the arXiv version): "Is every amenable LERF group
+P-stable?" The answer is no. In that paper the groups are finitely generated, as `G` is. A. Levit and A. Lubotzky,
+arXiv:1909.11842v2, p. 4, repeat the question and give a partial positive answer: wreath products of two finitely generated
+abelian groups, which are LERF, are permutation stable.
+
+**Search.** We found no earlier answer on 2026-12-15 and 2026-12-16 in arXiv listings, Semantic Scholar's list of papers citing the source
+and web searches. MathSciNet, zbMATH and Google Scholar were not searched. We also asked whether known examples
+together settle it. C. Eckhardt, arXiv:2501.07791v2, Theorems A and B, and C. Eckhardt, T. Shulman, arXiv:2207.01089v2, Theorem 5.23, have
+residually finite amenable groups that are not stable, but those groups contain `Z[1/p]`. The subgroup `Z` of `Z[1/p]` is not closed in the profinite
+topology, so they are not LERF.
+
+**Related obstruction.** Eckhardt uses a normal subgroup whose trace is not a limit of finite-dimensional traces. The subgroup `N` here plays the
+same role for permutations.
 
 **What it says about their discussion.** They show that in an amenable P-stable group every almost normal subgroup is
-a limit of subgroups of finite index, in the space of subgroups, and they ask in effect whether the converse holds. In
-a LERF group every subgroup is such a limit. So the converse fails. This does not
-touch the question (*) printed after it, which goes back to Arzhantseva and Paunescu, whether a finitely presented amenable group is P-stable if and only if every normal subgroup
+a limit of subgroups of finite index, in the space of subgroups, and they note that the converse would give a positive answer to
+Question 8.6. In a LERF group every subgroup is such a limit. So the converse fails. This does not
+touch the related question (*) of Arzhantseva and Paunescu quoted there (their Conjecture 1.2, in an equivalent form for amenable groups), whether a
+finitely presented amenable group is P-stable if and only if every normal subgroup
 is closed in the profinite topology: `G` is not finitely presented, and `N` is not closed.
 
 **Limits.** `G` is not finitely presented: a finitely presented group that is locally finite by `Z` is finite by `Z`

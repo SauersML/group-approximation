@@ -13,3 +13,7 @@ the definitions for groups that are not finitely presented. It text-searched abo
 Google Scholar were not searched.
 
 Weakest point: the criterion of Becker--Lubotzky--Thom is cited; it was checked for statement and scope only. Inside the proof everything rests on (3).
+
+Added 2026-12-16 by ga-questions-ref-19, for the new part of Section 2 ("Almost actions" and "Conclusion"): correct. The inequality (2) was checked again step by step, and by
+script at low levels; in an explicit `G`-set with 98304 points (`p = 2`) it is an equality. The Folner sets give an almost homomorphism, `e` acts trivially on `G/N`
+because `N` is normal, `g` has no fixed point there, and the added points of `Y_n` have proportion tending to 0, so flexible stability fails as well. This part uses no theorem on stability.

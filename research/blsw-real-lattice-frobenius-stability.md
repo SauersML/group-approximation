@@ -24,10 +24,11 @@ presented group this is the uniform `epsilon`--`delta` statement on the relators
 1. (Theorem 1.1(F), from De Chiffre--Glebsky--Lubotzky--Thom.) A finitely
    generated group with `H^2(Gamma, V) = 0` for every unitary representation `V`
    (property `[T_2]`) is Frobenius stable.
-2. (Theorem 2.10.) Let `G` be semisimple with finite center and no compact
-   factors, `Gamma < G` a lattice, and `Gamma~` its preimage in the universal
-   cover. If every simple factor has real rank at least 3, then `Gamma~` has
-   property `[T_2]`. It is therefore Frobenius stable by item 1.
+2. (Theorem 2.10.) Let `G` be a *connected* semisimple Lie group with finite center and
+   no compact factors, `Gamma < G` a lattice, and `Gamma~` its preimage in the universal
+   cover. If every simple factor has real rank at least 3, then `G` and `Gamma` have
+   property `(T_2)`, and `Gamma~` has property `[T_2]`. It is therefore Frobenius stable by
+   item 1.
 3. (Corollary 2.14.) Let `N` be normal in a finitely generated `Gamma`, with
    `Gamma/N` finitely presented and `N cap PR(Gamma)` of finite index in `N`.
    If `Gamma` is Frobenius stable, so is `Gamma/N`. Here `PR` is the profinite
@@ -42,6 +43,15 @@ presented group this is the uniform `epsilon`--`delta` statement on the relators
 6. (Corollary 1.4.) For `G = Sp(2g, R)` with `g >= 3`, the preimage in the
    universal central extension of every lattice, in particular of `Sp_(2g)(Z)`,
    is not Frobenius approximated.
+
+**Connected groups.** The printed Theorem 2.10 says "semisimple Lie group with finite
+center and no compact factors", without "connected". Its proof uses Proposition 2.9, which
+assumes that `G` is connected, and Bader--Sauer. Without this assumption the part on `(T_2)`
+is false: for `g >= 3` the group `GSp_2g(Z)` is a lattice in the group of real `A` with
+`A^T J A = J` or `-J`, which has two components, and it does not have `(T_2)`
+(`rf-frobenius-stable-kazhdan-group-without-t2`). Items 4 and 5 speak of `pi_1(G)` and of the universal
+cover, and are to be read for connected `G` as well. All uses of items 2, 4 and 5 on main that we
+found (2026-12-16) are for `Sp_2g(R)`, `SL_n(R)` or other connected groups.
 
 **Scope fence for this graph.** `Sp_4(R)` has real rank 2. So Deligne's triple
 cover `E_3` of `Sp_4(Z)`, the witness in `deligne-central-mark-hs-collapse`, lies
