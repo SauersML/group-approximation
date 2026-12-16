@@ -6179,6 +6179,7 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.TWWKK.QalgStabMuLaws
 import GroupApproximation.NaiveEntropy.Answer
 import GroupApproximation.NaiveEntropy.Countable
 import GroupApproximation.NaiveEntropy.Doubling
+import GroupApproximation.NaiveEntropy.FairCoin
 import GroupApproximation.NaiveEntropy.FixedPart
 import GroupApproximation.NaiveEntropy.Growth
 import GroupApproximation.NaiveEntropy.Labels
