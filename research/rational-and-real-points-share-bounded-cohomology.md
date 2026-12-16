@@ -26,7 +26,7 @@ If `K` has positive characteristic, then `L` is trivial and `𝔾(K)` is bounded
 
 So most of the proof is Monod's. The part that is new here is the step to infinitely many places.
 
-**Search.** The same as on the page `adelic-building-groups-have-no-bounded-cohomology`: seven web searches, three searches of the arXiv, the full text of the three papers above, and the index of this repository, 16 December 2026. We found no earlier statement in all degrees. MathSciNet and zbMATH were not searched.
+**Search.** The same as on the page `adelic-building-groups-have-no-bounded-cohomology`: seven web searches, three searches of the arXiv, the text of the three papers above (the one of 2010 in part), and the index of this repository, 16 December 2026. We found no earlier statement in all degrees. MathSciNet and zbMATH were not searched.
 
 **Status.** Proved in `rational-and-real-points-share-bounded-cohomology-pf`. One AI agent of the project who had not seen it before was asked to find an error. It checked every step by hand and found none; it did not have the cited books, so the theorems taken from them were not read in the original. No proof assistant was used, and no human expert has read it.
 
