@@ -7,7 +7,7 @@ distinct_from:
   multispinal-groups-need-not-be-amenable: "That is about amenability of contracting groups. The group here is not contracting, it contains free groups, and the question is about bounded cohomology."
 ---
 
-**Answered first by others.** Nilradical v2.0.0, an AI project of Aluna Rizzoli, answered Problem 21.116 on 13 December 2026: [A branch group with nonzero bounded cohomology](https://nilradical.ai/results/kourovka-21-116/). The printed question has a proof in Lean. A written proof there also gives a *finitely generated* branch group, with an element of stable commutator length at least 1/24. So both questions below were answered there first. This page is of 16 December 2026 and gives another construction.
+**Answered first by others.** Nilradical v2.0.0, an AI project of Aluna Rizzoli, answered Problem 21.116 on 13 December 2026: [A branch group with nonzero bounded cohomology](https://nilradical.ai/results/kourovka-21-116/). The printed question has a proof in Lean. A written outline there also gives a *finitely generated* branch group, with an element of stable commutator length at least 1/24. So both questions below were answered there first. This page is of 16 December 2026 and gives another construction.
 
 
 **The question.** Kourovka Notebook No. 21 ([arXiv:1401.0300v52](https://arxiv.org/abs/1401.0300), 14 December 2026), Problem 21.116, E. Schesler: "A group is boundedly acyclic if its bounded cohomology with trivial real coefficients vanishes in all positive degrees. Is every branch group boundedly acyclic?" It stands among the unsolved problems.
