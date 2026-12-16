@@ -6,7 +6,7 @@ title: The recorded permanence operations for sofic actions reach, among right-a
 distinct_from:
   sofic-action-permanence-stops-at-higher-l2-betti: that is the general bound on the recorded operations; this works out which groups of three families they reach.
   hyperbolic-3-manifold-groups-in-paunescu-class: that says that lattices in PSL(2,C) have only sofic actions; this gives the exact reach of the operations in three families.
-  chordal-abelian-graph-products-hs-stable: that is about Hilbert-Schmidt stability of graph products; this is about soficity of actions.
+  chordal-abelian-graph-products-hs-stable: that is about Hilbert-Schmidt stability of graph products of abelian groups over chordal graphs, proved by Spaas, https://arxiv.org/abs/2603.02058, Corollary 10; this is about soficity of actions.
 ---
 
 `S` and `S_0` are as in `sofic-action-permanence-stops-at-higher-l2-betti`: `S` is the class of countable groups all of whose p.m.p. actions are sofic, and `S_0`, contained in `S`, is the class that the recorded permanence operations reach.
