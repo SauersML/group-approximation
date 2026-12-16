@@ -9,7 +9,9 @@ artifacts:
   - research/artifacts/tree-lattices/aperiodic_tiles_with_torus.py
 ---
 
-**OPEN, in both directions.** Let `X` be a finite 2-complex with a piecewise Euclidean metric that is locally CAT(0), and suppose that its universal cover contains a flat plane. Must `pi_1(X)` contain `Z^2`?
+**OPEN, in both directions. Not continued here since 2026-12-16.** The theorems linked below are reviewed; the attempts are a record.
+
+Let `X` be a finite 2-complex with a piecewise Euclidean metric that is locally CAT(0), and suppose that its universal cover contains a flat plane. Must `pi_1(X)` contain `Z^2`?
 
 If the universal cover has no flat plane, `pi_1(X)` is hyperbolic (Bridson--Haefliger, III.H.1.5), so this is flat closing in dimension two for free actions. It is open even for square complexes: Janzen and Wise (Groups Geom. Dyn. 7 (2013), Introduction) and Bondarenko and Kivva (Groups Geom. Dyn. 16 (2022), Problem 3.2)
 ask it. (Problem 3.2 only says that the *group* of the square complex is CAT(0). Every finitely presented group is the group of a finite square complex, so Martelli's example answers the literal wording; the locally CAT(0) case is meant.) Azuelos and Hagen (https://arxiv.org/abs/2608.01513, August 2026) call flat closing unknown for cubulated groups. Searched on 2026-12-15 (arXiv and the web): no solution in dimension two found.

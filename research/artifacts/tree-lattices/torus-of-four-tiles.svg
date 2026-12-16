@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" font-family="Helvetica, Arial, sans-serif">
+<rect width="720" height="520" fill="#ffffff"/>
+<rect x="70" y="70" width="170" height="170" fill="#eef3f8"/>
+<g transform="translate(155.0,155.0) scale(1,1)"><text text-anchor="middle" y="18" font-size="54" fill="#444">S</text></g>
+<rect x="240" y="70" width="170" height="170" fill="#fbf1ea"/>
+<g transform="translate(325.0,155.0) scale(-1,1)"><text text-anchor="middle" y="18" font-size="54" fill="#444">S'</text></g>
+<rect x="70" y="240" width="170" height="170" fill="#eef3f8"/>
+<g transform="translate(155.0,325.0) scale(1,1)"><text text-anchor="middle" y="18" font-size="54" fill="#444">T</text></g>
+<rect x="240" y="240" width="170" height="170" fill="#fbf1ea"/>
+<g transform="translate(325.0,325.0) scale(-1,1)"><text text-anchor="middle" y="18" font-size="54" fill="#444">T'</text></g>
+<line x1="70" y1="82" x2="70" y2="228" stroke="#2a9d8f" stroke-width="9" stroke-linecap="round"/>
+<line x1="410" y1="82" x2="410" y2="228" stroke="#2a9d8f" stroke-width="9" stroke-linecap="round"/>
+<line x1="240" y1="82" x2="240" y2="228" stroke="#e9a03b" stroke-width="9" stroke-linecap="round"/>
+<line x1="70" y1="252" x2="70" y2="398" stroke="#1b6ca8" stroke-width="9" stroke-linecap="round"/>
+<line x1="410" y1="252" x2="410" y2="398" stroke="#1b6ca8" stroke-width="9" stroke-linecap="round"/>
+<line x1="240" y1="252" x2="240" y2="398" stroke="#d1495b" stroke-width="9" stroke-linecap="round"/>
+<line x1="82" y1="70" x2="228" y2="70" stroke="#6a4c93" stroke-width="9" stroke-linecap="round"/>
+<line x1="82" y1="410" x2="228" y2="410" stroke="#6a4c93" stroke-width="9" stroke-linecap="round"/>
+<line x1="82" y1="240" x2="228" y2="240" stroke="#8d6e63" stroke-width="9" stroke-linecap="round"/>
+<line x1="252" y1="70" x2="398" y2="70" stroke="#111111" stroke-width="9" stroke-linecap="round"/>
+<line x1="252" y1="410" x2="398" y2="410" stroke="#111111" stroke-width="9" stroke-linecap="round"/>
+<line x1="252" y1="240" x2="398" y2="240" stroke="#9aa0a6" stroke-width="9" stroke-linecap="round"/>
+<text x="440" y="110" font-size="14.5" fill="#333">Four of the 408 tiles.</text>
+<text x="440" y="136" font-size="14.5" fill="#333">The right column is mirrored:</text>
+<text x="440" y="162" font-size="14.5" fill="#333">T and T' have the same left side</text>
+<text x="440" y="188" font-size="14.5" fill="#333">and the same right side,</text>
+<text x="440" y="214" font-size="14.5" fill="#333">and so have S and S'.</text>
+<text x="440" y="240" font-size="14.5" fill="#333"></text>
+<text x="440" y="266" font-size="14.5" fill="#333">Left edge = right edge,</text>
+<text x="440" y="292" font-size="14.5" fill="#333">top edge = bottom edge:</text>
+<text x="440" y="318" font-size="14.5" fill="#333">the square closes up to a torus.</text>
+<text x="70" y="458" font-size="14.5" fill="#333">No tiling by the unmirrored tiles is periodic. Edges of the same colour are the same edge.</text></svg>
