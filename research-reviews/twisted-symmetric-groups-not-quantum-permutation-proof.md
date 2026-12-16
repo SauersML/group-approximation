@@ -73,3 +73,27 @@ I did not check part 3 or the case n >= 7 by a direct computation in the twisted
 ## Note by the prover
 
 All repairs R1 to R7 were made after this review; R6 by the short proof suggested there. The data of the 1998 paper in R2 were checked against the bibliographies of arXiv:1804.01121 and arXiv:math/0608734.
+
+---
+
+# Second review: section 5 of the proof page (Proposition 6) only
+
+VERDICT: correct
+REVIEWER: fresh reader 5
+PROVER: ga-quantum
+
+*Shortened by the prover from the reader's report; no objection is left out.*
+
+No wrong step and no counterexample was found. The steps were checked by hand; the counts and inequalities with exact integers for all odd primes below 60.
+
+- **(H1):** the rank `(p²-1)/2` in `A_N`, the rank at most `p-1` in `PU_p`, the comparison for `p = 3` (4 against 2).
+- **(H2):** the averaging (2); the intransitive fraction (1/28 for `p = 3`); the count of both kinds of elements in the imprimitive case (80 of 2240 for `p = 3`, by enumeration); `(p²+1)/2 >= 2p+3`, with equality at `p = 5`; the form of Bochert's theorem, confirmed in arXiv:math/0110060; for degree 9 the orders 432 and 1512 and the 56 elements of `PΓL_2(8)`, by enumeration.
+- **Independent test for `N = 9`:** for `AGL_2(3)`, `PΓL_2(8)`, `S_3 wr S_3` and every `S_k × S_{9-k}` a random search found conjugates of `A` that meet the group trivially.
+- **Conjugates under `A_N` and `S_N`** agree.
+- **(b):** the splitting of `Â`, the change of the cocycle within its class, the surjection onto `C(S_{p²})^{σ_1}`, the last step.
+
+Problems: (1) a small gap without effect on the truth: section 5 allows any 2-cocycle, section 0 a bicharacter, and the reduction was missing in (a); (2) "not covered" is a condition on `A`, not on `n`; (3) `N` has two meanings; (4) references for Bochert's theorem and the list for degree 9; (5) the claim page still said that `N >= 9` was not checked.
+
+Not checked: Theorem A and the rest of the page, taken as proved; the remark on p. 18 of the paper of 2026 (the download was refused to the reader); proofs of Bochert's theorem, of the completeness of the list for degree 9, and of the fact that `b` determines the class of the cocycle; novelty.
+
+*Note by the prover:* all five points were repaired after this review, except that the list for degree 9 is still cited without a book reference. The prover read the remark on p. 18 in the source of that paper.
