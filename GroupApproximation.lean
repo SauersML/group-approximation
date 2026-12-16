@@ -6211,6 +6211,17 @@ import GroupApproximation.TuckerDrob.Windows
 import GroupApproximation.TwoTapes.Active
 import GroupApproximation.TwoTapes.Bridge
 import GroupApproximation.TwoTapes.Cells
+import GroupApproximation.TwoTapes.Cheap.Copies
+import GroupApproximation.TwoTapes.Cheap.Count
+import GroupApproximation.TwoTapes.Cheap.Good
+import GroupApproximation.TwoTapes.Cheap.Levels
+import GroupApproximation.TwoTapes.Cheap.Low
+import GroupApproximation.TwoTapes.Cheap.Main
+import GroupApproximation.TwoTapes.Cheap.Place
+import GroupApproximation.TwoTapes.Cheap.Ramps
+import GroupApproximation.TwoTapes.Cheap.Rooms
+import GroupApproximation.TwoTapes.Cheap.Statement
+import GroupApproximation.TwoTapes.Cheap.Triple
 import GroupApproximation.TwoTapes.Collapse
 import GroupApproximation.TwoTapes.Comb
 import GroupApproximation.TwoTapes.Complete
