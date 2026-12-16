@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" width="760" height="520" font-family="Helvetica, Arial, sans-serif">
+<title>Integral classes near a line of irrational slope</title>
+<rect width="760" height="520" fill="#ffffff"/>
+<line x1="709.9" y1="495.5" x2="132.4" y2="36.7" stroke="#b3471d" stroke-width="2.5"/>
+<circle cx="48" cy="440" r="3.6" fill="#9aa3ad"/>
+<circle cx="122" cy="440" r="3.6" fill="#9aa3ad"/>
+<circle cx="196" cy="440" r="3.6" fill="#9aa3ad"/>
+<circle cx="270" cy="440" r="3.6" fill="#9aa3ad"/>
+<circle cx="344" cy="440" r="3.6" fill="#9aa3ad"/>
+<circle cx="418" cy="440" r="3.6" fill="#9aa3ad"/>
+<circle cx="492" cy="440" r="3.6" fill="#9aa3ad"/>
+<circle cx="566" cy="440" r="3.6" fill="#9aa3ad"/>
+<circle cx="640" cy="440" r="6" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<circle cx="714" cy="440" r="3.6" fill="#9aa3ad"/>
+<circle cx="48" cy="366" r="3.6" fill="#9aa3ad"/>
+<circle cx="122" cy="366" r="3.6" fill="#9aa3ad"/>
+<circle cx="196" cy="366" r="3.6" fill="#9aa3ad"/>
+<circle cx="270" cy="366" r="3.6" fill="#9aa3ad"/>
+<circle cx="344" cy="366" r="3.6" fill="#9aa3ad"/>
+<circle cx="418" cy="366" r="3.6" fill="#9aa3ad"/>
+<circle cx="492" cy="366" r="3.6" fill="#9aa3ad"/>
+<circle cx="566" cy="366" r="7" fill="#1f5fa8"/>
+<circle cx="640" cy="366" r="3.6" fill="#9aa3ad"/>
+<circle cx="714" cy="366" r="3.6" fill="#9aa3ad"/>
+<circle cx="48" cy="292" r="3.6" fill="#9aa3ad"/>
+<circle cx="122" cy="292" r="3.6" fill="#9aa3ad"/>
+<circle cx="196" cy="292" r="3.6" fill="#9aa3ad"/>
+<circle cx="270" cy="292" r="3.6" fill="#9aa3ad"/>
+<circle cx="344" cy="292" r="3.6" fill="#9aa3ad"/>
+<circle cx="418" cy="292" r="3.6" fill="#9aa3ad"/>
+<circle cx="492" cy="292" r="3.6" fill="#9aa3ad"/>
+<circle cx="566" cy="292" r="3.6" fill="#9aa3ad"/>
+<circle cx="640" cy="292" r="3.6" fill="#9aa3ad"/>
+<circle cx="714" cy="292" r="3.6" fill="#9aa3ad"/>
+<circle cx="48" cy="218" r="3.6" fill="#9aa3ad"/>
+<circle cx="122" cy="218" r="3.6" fill="#9aa3ad"/>
+<circle cx="196" cy="218" r="3.6" fill="#9aa3ad"/>
+<circle cx="270" cy="218" r="3.6" fill="#9aa3ad"/>
+<circle cx="344" cy="218" r="3.6" fill="#9aa3ad"/>
+<circle cx="418" cy="218" r="3.6" fill="#9aa3ad"/>
+<circle cx="492" cy="218" r="3.6" fill="#9aa3ad"/>
+<circle cx="566" cy="218" r="3.6" fill="#9aa3ad"/>
+<circle cx="640" cy="218" r="3.6" fill="#9aa3ad"/>
+<circle cx="714" cy="218" r="3.6" fill="#9aa3ad"/>
+<circle cx="48" cy="144" r="3.6" fill="#9aa3ad"/>
+<circle cx="122" cy="144" r="3.6" fill="#9aa3ad"/>
+<circle cx="196" cy="144" r="3.6" fill="#9aa3ad"/>
+<circle cx="270" cy="144" r="7" fill="#1f5fa8"/>
+<circle cx="344" cy="144" r="3.6" fill="#9aa3ad"/>
+<circle cx="418" cy="144" r="3.6" fill="#9aa3ad"/>
+<circle cx="492" cy="144" r="3.6" fill="#9aa3ad"/>
+<circle cx="566" cy="144" r="3.6" fill="#9aa3ad"/>
+<circle cx="640" cy="144" r="3.6" fill="#9aa3ad"/>
+<circle cx="714" cy="144" r="3.6" fill="#9aa3ad"/>
+<circle cx="48" cy="70" r="3.6" fill="#9aa3ad"/>
+<circle cx="122" cy="70" r="3.6" fill="#9aa3ad"/>
+<circle cx="196" cy="70" r="3.6" fill="#9aa3ad"/>
+<circle cx="270" cy="70" r="3.6" fill="#9aa3ad"/>
+<circle cx="344" cy="70" r="3.6" fill="#9aa3ad"/>
+<circle cx="418" cy="70" r="3.6" fill="#9aa3ad"/>
+<circle cx="492" cy="70" r="3.6" fill="#9aa3ad"/>
+<circle cx="566" cy="70" r="3.6" fill="#9aa3ad"/>
+<circle cx="640" cy="70" r="3.6" fill="#9aa3ad"/>
+<circle cx="714" cy="70" r="3.6" fill="#9aa3ad"/>
+<text x="552" y="396" font-size="16" fill="#1f5fa8" text-anchor="end">0.259</text>
+<text x="284" y="132" font-size="16" fill="#1f5fa8" text-anchor="start">0.035</text>
+<text x="618" y="462" font-size="16" fill="#222222">0</text>
+<text x="24" y="30" font-size="16" fill="#b3471d">red line: seminorm 0, irrational slope</text>
+<text x="24" y="502" font-size="16" fill="#444444">each dot: a surface class; numbers: a + 1.2587 b in absolute value</text>
+</svg>
