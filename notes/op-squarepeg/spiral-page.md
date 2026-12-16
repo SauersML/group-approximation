@@ -26,6 +26,8 @@ like `r = 1/sqrt(theta)`. For them the same action, followed along a rotating re
 
 Coils whose late turns look like some other closed curve, not a circle, are easier when that curve has only finitely many squares: these squares survive on the coil (`op-squarepeg-coils-of-a-shape`).
 
+![A coil whose turns have four petals, with six squares on it, one further in than the other](coil.svg)
+
 **Coils of any shape.** The turns need not be round. Take a coil whose late turns look like a flower with four petals: each turn is close to a curve that has a whole family of squares turning round with it, and this looked like the place where a curve without a square could hide. It cannot. Slide a small square along the coil with three corners on three neighbouring turns. If the coil
 had no square, the fourth corner would stay between the same two turns as long as the chosen turns are close together, and during that time the action of the square would be constant up to the area of one turn. But turns that begin to crowd together, and then stay close or separate again, do not allow that. So
 
@@ -35,4 +37,4 @@ Large parts of the first statement were known before, from unrefereed preprints:
 
 **What is left.** Arms of infinite length that turn back round the point again and again, come arbitrarily close to the radial direction, have infinitely many corners, or change direction faster and faster; and curves with infinitely many bad points. In general the question is open for these. Special cases are known: finite `p`-variation with `p < 2` (Asano and Ike, arXiv:2609.11598), and arms that cross each small circle once, with a bound for the turning (V. Jandhyala, Theorem 1.13, unrefereed).
 
-*Figure:* `research/artifacts/op-squarepeg/draw_spiral.py`. *Attempts and dead ends:* section Attempts of `op-squarepeg-every-jordan-curve`, and `square-peg.md` in this folder.
+*Figures:* `research/artifacts/op-squarepeg/draw_spiral.py` and `draw_coil.py` in the same folder; the squares on the coil are computed in floating point, with corners on the coil up to `1e-15`. *Attempts and dead ends:* section Attempts of `op-squarepeg-every-jordan-curve`, and `square-peg.md` in this folder.
