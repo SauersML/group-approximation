@@ -5,6 +5,11 @@ replacing a finite prefix on each of the two binary sequences. A discrete group 
 unitary representation with almost invariant unit vectors has a nonzero invariant vector. This package proves in Lean
 that `2V` has property (T).
 
+**State of the build.** The package builds under Lean 4.37.0. On 16 December 2026, in [run
+49864275249](https://github.com/SauersML/group-approximation/actions/runs/49864275249) (commit `3bffdd466`), all files
+compiled, the theorem was found to depend only on Lean's three standard axioms, and `leanchecker` accepted the 24 modules
+other than the Challenge. Later commits change only this file and `formalization.yaml`.
+
 ## The question
 
 R. Sauer and E. Schesler, with an appendix by F. Fournier-Facio, *Higher Brin–Thompson groups are Kazhdan*,

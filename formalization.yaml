@@ -167,7 +167,12 @@ related_formalizations: []
 status:
   scope: >-
     Brin2vKazhdan/Challenge.lean states, and Brin2vKazhdan/Solution.lean proves,
-    that 2V has a Kazhdan pair with a finite set. No explicit pair is given.
+    that 2V has a Kazhdan pair with a finite set. The package builds under Lean
+    4.37.0. On 16 December 2026 all files compiled, the theorem was found to
+    depend only on the three standard axioms, and leanchecker accepted the 24
+    modules other than the Challenge; Mathlib was not checked again (commit
+    3bffdd466, GitHub run 49864275249). Later commits change only README.md and
+    this file. No explicit pair is given.
     Nothing is proved about nV for other n, nor about actions on median graphs,
     nor that 2V is not hyperlinear and not sofic.
   sorry_count: 0
@@ -221,7 +226,7 @@ alignment:
     - source: "arXiv:2610.09524v2, Section 1, Question 1.3"
       lean: Brin2vKazhdan.hasPropertyT_brinTwoV
       module: Brin2vKazhdan.Challenge
-      status: proved
+      status: "proved and compiled under Lean 4.37.0 (commit 3bffdd466)"
       note: >-
         The question asks whether 2V has property (T); the theorem says that it
         does. brinTwoV is 2V and HasPropertyT is property (T) for a discrete
