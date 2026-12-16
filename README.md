@@ -121,6 +121,7 @@ Theorem 2.11 of arXiv:2408.11724), covers more general exponents; cutting the cy
 come from it. Both proofs are in the repository
 [SauersML/group-approximation](https://github.com/SauersML/group-approximation). Two separate AI agents checked the
 written version of the proof given here, and a third, who did not see the proof, compared the formal statement with
-the paper. No human expert has reviewed this work.
+the paper. A fourth agent pointed out the nearest theorem named above and first found which common routes are closed. No
+human expert has reviewed this work.
 
 Released under the Apache License 2.0; see [`LICENSE`](LICENSE).
