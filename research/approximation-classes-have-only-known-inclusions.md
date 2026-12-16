@@ -29,7 +29,7 @@ other 16:
 | `H` not in `S` | established by citation | `hyperlinear-nonsofic-group` |
 | `W` not in `H`, hence `W` not in `S` | established | `weakly-sofic-not-hyperlinear` |
 | `L` not in `H`, hence `L` not in `S` if it holds | open | `c-linear-sofic-nonhyperlinear-group` |
-| `W` not in `L` | open | `weakly-sofic-not-c-linear-sofic` |
+| `W` not in `L` | open here until Elek's theorem is imported; the other half is `residually-p-by-rf-group-ring-units-weakly-sofic` | `weakly-sofic-not-c-linear-sofic` |
 | `H` not in `W`, hence `H` not in `L` if it holds | open | `hyperlinear-non-weakly-sofic-group` |
 | `M` not in `W`, hence `M` not in `L` if it holds | open | `mf-non-weakly-sofic-group` |
 
@@ -41,3 +41,15 @@ So nine separations are established and seven are open. The four open claims in 
 **At least one of the first two open rows holds.** Let `K` be a group in `W` and not in `H`. If `K` is in `L`, then `L` is
 not in `H`; otherwise `W` is not in `L`. For `F = C` this sharpens `sofic-linear-weakly-sofic-chain-has-a-strict-link`, where
 the first alternative is only that `L` is not in `S`.
+
+## Attempts
+
+- **An MF group that is not linear sofic over `C`, from elementary groups over a double: dead (2026-12-15).** Such a group would settle
+  "`M` not in `L`". Take a Kun--Thom pair `H < G` of Theorem E over a field of characteristic 2 and `D = G *_H G`. The elementary group
+  `EL_m(k[D])` with `k` of characteristic 2 contains the wreath product `(direct sum over G/H of C_2) x| G`, which is not MF by
+  `nonsofic-mechanism-mf-classification`. So `EL_m(k[D])` is not MF.
+  - *Embedding.* Write `g_1`, `g_2` for the two copies of `g` in `D`. For `y` in `G` put `s_y = y_2 y_1^-1`. It depends only on `yH`,
+    and different cosets give different elements, because the two copies of `G` meet in `H`. Also `g_2 s_y g_1^-1 = s_(gy)`.
+  - So `g -> diag(g_2, g_1, 1, ..., 1)` permutes the commuting involutions `e_12(s_y)` as `G` permutes `G/H`. These diagonal matrices
+    lie in `EL_m(k[D])` for `m >= 3`, because `D` is perfect.
+  - *What survives.* An MF group whose failure of linear soficity does not come from a Kazhdan compression with torsion lamps.
