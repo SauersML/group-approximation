@@ -1,6 +1,6 @@
 # Which multiplication tables can matrices learn?
 
-2026-12-16. An invitation to a new question. The two theorems are proved in this project; one fresh AI agent has read each proof, and no human expert has. Names in `code` are pages in `research/`.
+2026-12-16. An invitation to a new question. The three theorems are proved in this project; one fresh AI agent has read each proof, and no human expert has. Names in `code` are pages in `research/`.
 
 ## The picture
 
@@ -38,6 +38,8 @@ Exact answers cost at least about `(D/k)^(1/2)`. Mixing the irreducible represen
 
 **Both together.** For a finite group the floor disappears when the blocks reach the size of the representations. A group without matrix imitation is the case in which no block size is ever enough. Then only weight helps.
 
+**3. The floor has an absolute height** (`fixed-quality-suffices-for-lamplighter-groups`). Let `G` be a group that matrices cannot imitate. Put a copy of `G` into each of infinitely many rooms in a row, and add the shift that moves every room to the next one: the *lamplighter group* over `G`. This group has a finite list of questions on which weight 1 leaves an error above `10^(-9)`, at every size. The number is the same for all `G`. The reason is a statement about groups alone: for lamplighter groups, unitary matrices that multiply correctly up to the fixed error `1/13`, with traces at most `1/13`, are as good as a perfect imitation. *Either everything can be imitated in the limit, or some finite piece not even roughly.*
+
 ## The floor can be seen
 
 For blocks of size 1 the best average over any number of blocks is as good as the best single block, because the table is symmetric. So the floor for *every* width can be found by a small search over three functions on `G`. The number `q` is the part of the table that weight 1 can capture; the rest is the floor, in the mean over all questions.
@@ -56,11 +58,12 @@ Real numbers do worse where the smallest representations are not real. In `PSL_2
 
 The search climbs from random starts, so the numbers are what was found, not proved maxima. Program and output: `research/artifacts/matrix-scores/`.
 
-## Three open problems
+## Four open problems
 
-1. **A number.** Find an explicit group and a list of at most 1000 elements for which weight 1 leaves an error of at least 1/100 at every size (`matrix-networks-have-an-error-floor`). *What we have:* a list without a number. Take the 134 elements of Brin's group `2V` that occur in a certain table with 144 cells (`smallest-table-only-nonsofic-groups-fill`), their inverses and 1 included. They have an error floor (`list-of-134-elements-has-an-error-floor`), but the proof is by contradiction and does not say how high it is.
+1. **A number.** Find an explicit group and a list of at most 1000 elements for which weight 1 leaves an error of at least 1/100 at every size (`matrix-networks-have-an-error-floor`). *What we have:* a list without a number. Take the 134 elements of Brin's group `2V` that occur in a certain table with 144 cells (`smallest-table-only-nonsofic-groups-fill`), their inverses and 1 included. They have an error floor (`list-of-134-elements-has-an-error-floor`), but the proof is by contradiction and does not say how high it is. And theorem 3 is a number without a list: `10^(-9)`, for lists whose length we cannot bound. Wanted is both at once.
 2. **Can the price be unbounded?** Is there a finitely generated group for which `w` tends to infinity along the balls (`memorising-price-tends-to-infinity-for-some-group`)? *A way in:* tensor products show `w(S x S') <= w(S) w(S')`. If for one finite set `S` in one group `G` the prices of `S, S x S, S x S x S, ...` are unbounded, the answer is yes, because all powers of `G` lie together in one finitely generated group. For a group that is not hyperlinear, some `S` has `w(S) > 1`. Does repeating the question multiply the price?
 3. **Is memorising ever the best way?** Is there a group for which the price of balls grows like a power of the number of elements (`memorising-price-grows-like-a-power-for-some-group`)?
+4. **Is a fixed quality enough for every group?** Is there a number `c > 0` such that a group is hyperlinear as soon as each of its finite subsets has unitary matrices with products and traces right up to `c`? For lamplighter groups `c = 1/13` works (theorem 3). *A way in:* the proof needs random points at infinity for which the relations become exact, and a mixing motion that forgets the point. Which other groups have both?
 
 ## Who could use it
 
