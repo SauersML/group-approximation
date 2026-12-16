@@ -49,4 +49,5 @@ stable.
 This is the mechanism behind `bs14-strict-hs-dehn-separation`: the parabolic
 skeleton `BS(1,4) = <u, h>` of `SL_2(Z[1/2])` is HS-stable but has exponential
 Dehn function, so its trivial words have linear-in-length HS control despite
-exponential area.
+exponential area.  The rate `eps(t)` matters: for this group it is at least
+`c/log(1/t)` (`bs1m-is-stable-but-not-polynomially-stable`).

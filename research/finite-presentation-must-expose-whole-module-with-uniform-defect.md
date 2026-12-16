@@ -151,9 +151,10 @@ The commutator route refutes `(FME1)` exactly if
 `limsup_(t->0) C(t)>0`.  Statement `(FME4)` says only that the coefficients
 on the right side of `(FME6)` are unbounded; it gives no lower bound on
 `C(t)`.  In particular there is no formal converse to the van Kampen
-telescope.  The established `bs14-strict-hs-dehn-separation` is a concrete
-warning that filling area and normalized-HS response can have radically
-different growth, while
+telescope.  An earlier version cited `bs14-strict-hs-dehn-separation` as an example in
+which filling area and normalized-HS response have radically different growth;
+that was wrong (corrected 2026-12-16, see the correction there), so we have no
+such example here, while
 `centralized-cyclic-distortion-hs-dehn-tracks-area` succeeds only because it
 constructs an additional coherent phase ladder.
 
