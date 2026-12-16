@@ -9,7 +9,7 @@ artifacts:
   - notes/new-branches/tables-that-matrices-cannot-learn.md
 ---
 
-**OPEN.** Sub-question of `matrix-networks-have-an-error-floor`. Posed on 2026-12-16; a web search on that day found no earlier definition of this price.
+**OPEN.** Sub-question of `matrix-networks-have-an-error-floor`. Posed on 2026-12-16; a short search on that day found no earlier version.
 
 **In plain words.** Is there a group for which a network can do nothing essentially better than to store the multiplication table entry by entry?
 

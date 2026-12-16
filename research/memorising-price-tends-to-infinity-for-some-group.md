@@ -9,7 +9,7 @@ artifacts:
   - notes/new-branches/tables-that-matrices-cannot-learn.md
 ---
 
-**OPEN.** Sub-question of `matrix-networks-have-an-error-floor`. Posed on 2026-12-16; a web search on that day found no earlier definition of this price.
+**OPEN.** Sub-question of `matrix-networks-have-an-error-floor`. Posed on 2026-12-16; a short search on that day found no earlier version.
 
 **In plain words.** A network that cannot represent a group can still store its multiplication table. Is there a group for which this becomes more and more expensive as the table grows?
 
@@ -23,5 +23,9 @@ artifacts:
 - An error floor gives a price above 1: if every network with the cube bound has error at least `e` on `W`, with `e < 1`, then `w(W) >= (1 - e)^(-1/3)`. To see this, divide all matrices of an exact network by the largest weight. So in every countable group that is not hyperlinear some finite list has a price above 1 (`matrix-scores-fit-a-group-iff-hyperlinear`).
 
 **A way in.** Tensor products give `w(W x W') <= w(W) w(W')`. Suppose that for one list `W` in one group the prices of `W`, `W x W`, `W x W x W`, ... are unbounded. Then the answer is yes: all finite powers of a countable group lie together in one finitely generated group, and each of these lists lies in some ball of it. So the question is whether repeating a table can multiply its price.
+
+**Neighbours in the literature.** (Seen only in excerpts. As far as these show, neither treats tables of groups with the cube bound.)
+- Briët and Palazuelos, https://arxiv.org/abs/1812.09726: Grothendieck's theorem fails for forms in three variables. So prices of tables in three variables need not stay below a constant.
+- Palazuelos and Vidick, https://arxiv.org/abs/1512.00419: a survey on norms of games with three players and on what they say about repetition.
 
 **What it would mean.** For such a group no fixed amount of weight is enough for all tables, whatever the width.
