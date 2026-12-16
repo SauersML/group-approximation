@@ -43,7 +43,7 @@ Both are about the compact manifold `W` of the written proof, and both are in `I
 
 This would be a conditional theorem on two statements of our own. We do not want to publish that as the result, so the assembly waits.
 
-**Is there a way around `W`?** We looked at the level of the plan and know of none. A self-map of degree one that is not injective needs a closed aspherical manifold whose group is not Hopfian. Every way to such a manifold that we know starts with a compact aspherical manifold with boundary and a self-map that respects the parts of the boundary, and then closes it up by reflections. This manifold with boundary is `W` again, perhaps in another shape, with the same two things to prove about it.
+**Is there a way around `W`?** We looked at the level of the plan and know of none. A self-map of degree one that is not injective needs a closed aspherical manifold whose group is not Hopfian. Every way to such a manifold that we know starts with a compact aspherical manifold with boundary and a self-map that respects the parts of the boundary, and then closes it up by reflections. This manifold with boundary is `W` again, perhaps in another shape, with the same two things to prove about it. So the assembly rests for good, and nobody needs to look for another way.
 
 ## 3. What rests with the assembly
 
@@ -61,4 +61,4 @@ These parts have no use without `W`. Their files stay where they are and nobody 
 
 - One group for all dimensions: `A = < x, y | y_1 y y_1^-1 = y^2 >`, `y_1 = x y x^-1`, and `Γ = < A, s | s x s^-1 = y >`. In Lean: `RowGroup.D`, `RowGroup.A`, `RowGroup.Gam`, each an `HNNExtension` over infinite cyclic groups.
 - Topological manifolds first, every dimension from 4 on; smooth ones later.
-- A paper version without knots and slice discs, by explicit pieces, is `full-proof-explicit-pieces.md`. It still needs a reader for the whole text.
+- There is a second written proof, without knots and slice discs, by explicit pieces, smooth in every dimension from 4 on (ga-recognize). **The text of it in this folder, `full-proof-explicit-pieces.md`, is an older version and is replaced.** The revised text is with a referee (gem-general) and is not on main yet. Please do not read or cite the older one.
