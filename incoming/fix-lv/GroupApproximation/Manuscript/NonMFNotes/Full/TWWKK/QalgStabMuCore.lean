@@ -78,6 +78,23 @@ theorem exists_inr_eq_mul {F : Type*} [NonUnitalCStarAlgebra F] (g : F →⋆ₙ
 
 end Unitization
 
+section Subalgebra
+
+variable {D : Type*} [CStarAlgebra D] (J : NonUnitalStarSubalgebra ℂ D)
+
+/-- The ring structure of a `⋆`-subalgebra `J` of `D`.  Found here once for an arbitrary `D`:
+for the ideal `StabFunctor.J` below, the search runs into its limit. -/
+abbrev subalgebraRing : NonUnitalNonAssocSemiring J :=
+  inferInstance
+
+/-- The scalar action on a `⋆`-subalgebra `J` of `D`, over the addition of `subalgebraRing`. -/
+abbrev subalgebraAction : @DistribMulAction ℂ J _
+    (@AddCommMonoid.toAddMonoid _
+      (@NonUnitalNonAssocSemiring.toAddCommMonoid _ (subalgebraRing J))) :=
+  inferInstance
+
+end Subalgebra
+
 namespace StabFunctor
 
 variable (S : StabFunctor.{u})
@@ -182,23 +199,31 @@ theorem pre_ι₂ (a : Stab B) :
       ((S.map (ι₂ B) a : Stab (FreeUnital B)) : Unitization ℂ (Stab (FreeUnital B))) :=
   FreeProd.lift_ι₂ _ (S.emb₁ B) (S.emb₂ B) a
 
+/-- The ring structure of `J`. -/
+local instance ringJ : NonUnitalNonAssocSemiring (S.J B) :=
+  subalgebraRing (S.J B)
+
+/-- The scalar action on `J`. -/
+local instance actionJ : @DistribMulAction ℂ (S.J B) _
+    (@AddCommMonoid.toAddMonoid _
+      (@NonUnitalNonAssocSemiring.toAddCommMonoid _ (S.ringJ B))) :=
+  subalgebraAction (S.J B)
+
+/-- The addition of `J`, from `ringJ`. -/
+local instance addJ : Add (S.J B) :=
+  @Distrib.toAdd _ (@NonUnitalNonAssocSemiring.toDistrib _ (S.ringJ B))
+
+/-- The multiplication of `J`, from `ringJ`. -/
+local instance mulJ : Mul (S.J B) :=
+  @Distrib.toMul _ (@NonUnitalNonAssocSemiring.toDistrib _ (S.ringJ B))
+
+/-- The scalar multiplication of `J`, from `actionJ`. -/
+local instance smulJ : SMul ℂ (S.J B) :=
+  (S.actionJ B).toSMul
+
 /-- The lift `q(𝒦 ⊗ B) → 𝒦 ⊗ qB` (as the ideal `J`) of the quasihomomorphism. -/
 def liftJ : Qalg (Stab B) →⋆ₙₐ[ℂ] S.J B :=
   Qalg.lift (S.emb₁ B) (S.emb₂ B) (S.J B) (S.isClosed_J B) (S.J_ideal B) (S.sub_mem_J B)
-
-/-- The addition of `J`, taken from its ring structure.  Named, like the next two, because
-the search for `Add (S.J B)` alone runs into its limit. -/
-local instance addJ : Add (S.J B) :=
-  (inferInstance : NonUnitalNonAssocSemiring (S.J B)).toDistrib.toAdd
-
-/-- The multiplication of `J`, taken from its ring structure. -/
-local instance mulJ : Mul (S.J B) :=
-  (inferInstance : NonUnitalNonAssocSemiring (S.J B)).toDistrib.toMul
-
-/-- The scalar multiplication of `J`, taken from its module structure over the same addition. -/
-local instance smulJ : SMul ℂ (S.J B) :=
-  (inferInstance : @DistribMulAction ℂ (S.J B) _
-    (inferInstance : NonUnitalNonAssocSemiring (S.J B)).toAddCommMonoid.toAddMonoid).toSMul
 
 /-- `𝒦 ⊗ qB ≅ J`. -/
 def equivJ : Stab (Qalg B) ≃⋆ₐ[ℂ] S.J B :=
