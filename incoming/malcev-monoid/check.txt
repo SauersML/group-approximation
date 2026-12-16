@@ -1,2 +1,0 @@
-# malcev-monoid, 2026-12-16 17:09: Malcev's monoid is strongly sofic: Question 1 of arXiv:2410.17688, distance renamed
-GroupApproximation.Sofic.MalcevMonoid GroupApproximation.exists_cancellative_stronglySofic_not_embeddable GroupApproximation.MalcevMonoid.exists_finite_model
