@@ -33,3 +33,9 @@ nonsofic wreath products have abelian kernel and residually finite quotient.
 
 **ESTABLISHED 2026-08-31** by
 [[brude-sasyk-amenable-quotient-permanence]].
+
+**Source of the linear clause (note of 2026-12-15).** For linear soficity Brude and Sasyk use a uniform
+constant from Arzhantseva--Paunescu, arXiv:1212.6780, Proposition 5.13. That proposition is proved over
+`C` only, so for other fields the cited proof has a gap in its sources. Stolz, arXiv:1309.7830, states both
+the uniform constant (Theorem 3.13) and the extension theorem (Theorem 5.3) for every field. A direct proof
+for every field is being prepared for this graph. The other three clauses are not affected.
