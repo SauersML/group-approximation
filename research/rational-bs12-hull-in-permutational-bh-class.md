@@ -9,7 +9,13 @@ distinct_from:
   gl-n-q-in-permutational-boone-higman-class: that is the B_A form of the root for GL_n(Q); it implies this claim (route rational-bs12-hull-from-gl-2-q-permutational-class), and this is the smallest test case carrying both O1 and O4.
 ---
 
-**OPEN.** `D_2 = Q x|_2 Z = <Q, s | s q s^-1 = 2q>` embeds in a finitely
+**ESTABLISHED (2026-12-16)** by `rational-bs12-hull-in-permutational-bh-class-via-bh`, from OpenAI's proof of the
+Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+`D_2 = Q x|_2 Z = <Q, s | s q s^-1 = 2q>` embeds in a finitely
 presented group with an action of type (A)
 (`type-a-action-gives-boone-higman-for-subgroups`). Equivalently, by
 `permutational-host-forms-agree-for-countable-inputs`, it embeds in a finitely

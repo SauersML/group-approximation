@@ -11,7 +11,13 @@ artifacts:
   - research/artifacts/gq-bh-bh-graphical-sc-hard-test-case.md
 ---
 
-**OPEN.** Let `Γ` be a graph with finite connected components, possibly infinitely many,
+**ESTABLISHED (2026-12-16)** by `graphical-small-cancellation-inputs-satisfy-boone-h-via-bh`, from OpenAI's proof of
+the Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+Let `Γ` be a graph with finite connected components, possibly infinitely many,
 labelled over a finite alphabet `S` so that the labelling satisfies the graphical
 `Gr'(1/6)` condition. Let `G(Γ) = <S | labels of closed paths of Γ>`. If `G(Γ)` has
 solvable word problem, then `G(Γ)` embeds in a finitely presented simple group.

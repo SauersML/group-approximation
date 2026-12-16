@@ -8,7 +8,13 @@ distinct_from:
   relative-permutational-boone-higman-conjecture: that is the conjecture for all decidable inputs; this is its closed-MCG instance.
 ---
 
-**OPEN** (posed by lane bh-invent-02, 2026-09-19).
+**ESTABLISHED (2026-12-16)** by `closed-mapping-class-groups-satisfy-relative-pbh-via-bh`, from OpenAI's proof of the
+Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+Posed by lane bh-invent-02, 2026-09-19.
 
 It is implied by Boone–Higman for `Mod(S_g)` (FFWZ Theorem C,
 `boone-higman-implies-relative-permutational-bh`), and hence by R1.

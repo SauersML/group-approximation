@@ -12,7 +12,13 @@ artifacts:
   - research/artifacts/gq-bh-bh-testcases-ranking.md
 ---
 
-**OPEN.** Let `G` be the finitely generated, residually finite, non-exact group
+**ESTABLISHED (2026-12-16)** by `osajda-decidable-nonexact-group-satisfies-boone-hig-via-bh`, from OpenAI's proof of
+the Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+Let `G` be the finitely generated, residually finite, non-exact group
 with solvable word problem of `decidable-residually-finite-non-exact-group-exists`,
 item 1 (Osajda's graphical small cancellation group on a recursive input
 sequence). Then `G` embeds in a finitely presented simple group.

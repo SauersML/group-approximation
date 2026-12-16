@@ -11,7 +11,13 @@ artifacts:
   - research/artifacts/gq-bh-bh-testcases-ranking.md
 ---
 
-**OPEN.** Let `m >= 2`, and let `n` be an exponent for which the free Burnside
+**ESTABLISHED (2026-12-16)** by `free-burnside-groups-satisfy-boone-higman-via-bh`, from OpenAI's proof of the
+Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+Let `m >= 2`, and let `n` be an exponent for which the free Burnside
 group `B(m,n) = F_m / <<w^n : w in F_m>>` is infinite with solvable word problem.
 Then `B(m,n)` embeds in a finitely presented simple group.
 

@@ -26,6 +26,11 @@ generators, such that for every valid pair
 The computation of `Φ(k,e)` does not run the algorithm `e`. For pairs that are not valid, `𝒫(k,e)` is still a finite
 presentation, but nothing is claimed about its group.
 
+**Addendum.** The program also writes down a finite presentation of a group `Γ` and words for the generators of `G` in it. For
+every valid pair these words define an embedding of `G` in `Γ`, and `Γ` acts faithfully and two-transitively on a countable
+set, with finitely generated point stabilizers. The simple group above is the twisted Brin--Thompson group `SV_Γ` of this
+action.
+
 **No conflict with Boone--Rogers.** The program `e` enters only as a text: its machine table is written into the relations of
 a finitely presented monoid. The list of all `𝒫(k,e)` with `(k,e)` valid is not computably enumerable. Otherwise, by
 Kuznetsov's uniform algorithm for simple groups and part 2 of `common-decidable-hosts-iff-uniform-word-problem`, one finitely

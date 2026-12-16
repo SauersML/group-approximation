@@ -8,7 +8,13 @@ distinct_from:
   char-two-leavitt-path-unit-groups-satisfy-pbh: that covers every Leavitt path unit group over finite fields of characteristic two; this asks for the analogue in odd characteristic, through its one-vertex binary member.
 ---
 
-**OPEN for odd `p`.** The case `p = 2` is `binary-leavitt-unit-group-satisfies-pbh`.
+**ESTABLISHED (2026-12-16)** by `prime-field-leavitt-unit-groups-satisfy-pbh-via-bh`, from OpenAI's proof of the
+Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+The case `p = 2` is `binary-leavitt-unit-group-satisfies-pbh`.
 
 For a prime `p`, `L_(F_p)(1,2)^x` embeds in a finitely presented group with an action of type
 (A).

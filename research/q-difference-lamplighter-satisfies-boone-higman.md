@@ -12,7 +12,13 @@ artifacts:
   - research/artifacts/polynomial-germ-unitriangular-manuscript-2026-09-20.md
 ---
 
-**OPEN.** Let `q >= 2` and let `K_q = V ⋊ ⟨X, T⟩` be as in
+**ESTABLISHED (2026-12-16)** by `q-difference-lamplighter-satisfies-boone-higman-via-bh`, from OpenAI's proof of the
+Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+Let `q >= 2` and let `K_q = V ⋊ ⟨X, T⟩` be as in
 `q-difference-lamplighter-is-not-quasi-linear`. Then `K_q` embeds in a finitely
 presented simple group.
 
@@ -27,7 +33,7 @@ conditional implication. Affine RN rational marked stabilizers, the
 punctured BHM induction, clopen actor stabilizers, and the explicit
 embedding remain substantive OPEN proof gates. The finite arithmetic
 replay is not a finiteness proof, and no novelty or Lean certification
-is asserted. This node remains OPEN.
+is asserted. This node was open when this was written.
 
 ## Why it is a sharp test case
 

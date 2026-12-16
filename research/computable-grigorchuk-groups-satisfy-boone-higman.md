@@ -8,7 +8,13 @@ distinct_from:
   decidable-minimal-subshift-full-groups-satisfy-boone-higman: that is the Juschenko-Monod class; this is the intermediate-growth family that embeds in it.
 ---
 
-**OPEN.** For every computable `ω ∈ {0,1,2}^N`, the group `G_ω` embeds in a finitely presented
+**ESTABLISHED (2026-12-16)** by `computable-grigorchuk-groups-satisfy-boone-higman-via-bh`, from OpenAI's proof of the
+Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+For every computable `ω ∈ {0,1,2}^N`, the group `G_ω` embeds in a finitely presented
 simple group. (`G_ω` has solvable word problem exactly when `ω` is computable, Grigorchuk 1984.)
 
 ## Known cases

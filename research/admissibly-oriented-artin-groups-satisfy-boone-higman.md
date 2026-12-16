@@ -5,14 +5,20 @@ kind: claim
 root: true
 title: Every Artin group whose defining graph admits an admissible partial orientation embeds in a finitely presented simple group
 distinct_from:
-  admissibly-oriented-artin-groups-split-over-free-groups: that is the established splitting theorem over finite-rank free groups; this is the open Boone--Higman statement for the same class, reduced through that splitting.
-  artin-groups-satisfy-boone-higman: that is the open named problem over all Artin groups; this is the 2-dimensional class covered by Jankiewicz's splitting theorem, including all large-type 3-generator Artin groups.
-  bh-embeddability-survives-decidable-edge-hnn: that is the open permanence of Boone--Higman embeddability under HNN extensions over decidable finitely generated edges; this is one class of groups that permanence would settle.
+  admissibly-oriented-artin-groups-split-over-free-groups: that is the established splitting theorem over finite-rank free groups; this is the Boone--Higman statement for the same class, reduced through that splitting.
+  artin-groups-satisfy-boone-higman: that is the named problem over all Artin groups; this is the 2-dimensional class covered by Jankiewicz's splitting theorem, including all large-type 3-generator Artin groups.
+  bh-embeddability-survives-decidable-edge-hnn: that is the permanence of Boone--Higman embeddability under HNN extensions over decidable finitely generated edges; this is one class of groups that this permanence settles.
 artifacts:
   - research/artifacts/bh-artin-groups-2026-09-12.md
 ---
 
-**OPEN.** Let Γ be a labelled simple graph admitting an admissible partial
+**ESTABLISHED (2026-12-16)** by `admissibly-oriented-artin-groups-satisfy-boone-higm-via-bh`, from OpenAI's proof of
+the Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+Let Γ be a labelled simple graph admitting an admissible partial
 orientation in the sense of Jankiewicz, arXiv:2006.04717v2, Definition 4.2. Then
 the Artin group `Art_Γ` embeds in a finitely presented simple group.
 

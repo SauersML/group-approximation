@@ -8,7 +8,12 @@ distinct_from:
   hard-half-finite-permutations-have-fp-shift-envelopes: that is a sufficient condition inside the strongly shift-similar family, for every recursive bound; an explicit instance of it at a bound dominating all primitive recursive functions would give this claim.
 ---
 
-**OPEN.** There is an explicitly described finitely presented group `G` with a faithful action on a set `S` of
+**ESTABLISHED (2026-12-16)** by `explicit-type-a-actor-with-non-pr-orbit-problem-via-bh`, from OpenAI's proof of the
+Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open.
+
+There is an explicitly described finitely presented group `G` with a faithful action on a set `S` of
 type (A) (`type-a-action-gives-boone-higman-for-subgroups`) such that the orbit problem `OP(G,S)` of
 `twisted-brin-thompson-wp-equals-actor-orbit-problem` is not primitive recursive. The orbit problem is the word
 problem of `G` together with membership in point stabilizers of orbit representatives.

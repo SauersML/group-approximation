@@ -6,11 +6,19 @@ title: The chain BS(1,2) *_Z BS(1,2), the common vertex group of Higman's group 
 distinct_from:
   higman-chain-group-pbh-iff-chain-configuration: that reduces the question to finding a chain configuration in some B_A group, and names the twisted lamplighter M_1 as the canonical candidate without placing it; this places M_1, and so decides the question.
   bs12-base-generator-is-a-centralizer-in-b-a: that puts the untwisted coset lamplighters Λ wr_(A/<b>) A in B_A; this observes that the twisted one embeds in the untwisted one with the larger lamp group BS(1,2).
-  higman-group-satisfies-boone-higman: that is the open question for Higman's group; this settles its vertex group, and leaves the cyclic closing-up of four chains as the whole remaining difficulty.
+  higman-group-satisfies-boone-higman: that is the question for Higman's group; this settles its vertex group, and leaves the cyclic closing-up of four chains as the whole remaining difficulty.
   baumslag-gersten-group-satisfies-boone-higman: that is the open question for BG; this settles its base K, and leaves the shift HNN step.
 ---
 
 Inputs this claim recorded under the older schema (not a proof; they do not establish it): `higman-chain-group-pbh-iff-chain-configuration`, `bs12-base-generator-is-a-centralizer-in-b-a`, `pbh-amalgams-over-centralizer-separated-edges`, `char-zero-linear-groups-satisfy-permutational-boone-higman`, `type-a-action-gives-boone-higman-for-subgroups`.
+
+**What is settled (2026-12-16), by OpenAI's proof of the Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`):** items 2 and 3. `G_1` is the chain `T_3` of
+`baumslag-solitar-chains-of-every-length-lie-in-b-a`. `M_1 = (⊕_(A/C) Z[1/2]) ⋊ A` is finitely generated with solvable
+word problem, because membership in `C = ⟨b⟩` is decidable in `A`. So both lie in `B_A` by
+`countable-decidable-groups-lie-in-b-a`. Item 1 fails as stated (see the Referee section), so this page as a whole is
+not established.
 
 **OPEN**: referee FAIL of the proof, 2026-09-18, bh-ref-bs12; see the Referee section. The lane proof was marked established and not reviewed; no priority claimed.
 

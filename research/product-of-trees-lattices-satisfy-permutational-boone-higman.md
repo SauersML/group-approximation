@@ -9,7 +9,13 @@ distinct_from:
   cat0-groups-satisfy-boone-higman: that is survey item (10) for all CAT(0) groups; this is the product-of-trees subclass.
 ---
 
-**OPEN.** Setting and notation (`Gamma`, `Gamma_0`, `pr_i`, `K_i`) as in
+**ESTABLISHED (2026-12-16)** by `product-of-trees-lattices-satisfy-permutational-boo-via-bh`, from OpenAI's proof of
+the Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+Setting and notation (`Gamma`, `Gamma_0`, `pr_i`, `K_i`) as in
 `product-of-trees-lattices-with-faithful-factor-satisfy-pbh`, with any
 `n >= 1`. Then `Gamma ∈ B_A`.
 

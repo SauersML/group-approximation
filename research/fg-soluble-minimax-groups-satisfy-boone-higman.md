@@ -10,7 +10,13 @@ artifacts:
   - research/artifacts/gq-bh-bh-solvable-status.md
 ---
 
-**OPEN.** Let `G` be a finitely generated soluble group of finite Prüfer rank
+**ESTABLISHED (2026-12-16)** by `fg-soluble-minimax-groups-satisfy-boone-higman-via-bh`, from OpenAI's proof of the
+Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+Let `G` be a finitely generated soluble group of finite Prüfer rank
 (equivalently minimax, by the facts recalled in Pyber--Segal, arXiv:0711.0687, §3).
 If `G` has solvable word problem, then `G` embeds in a finitely presented simple group.
 

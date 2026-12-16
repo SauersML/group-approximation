@@ -5,14 +5,20 @@ kind: claim
 root: true
 title: Every Out(F_n) with n at least three embeds in a finitely presented simple group
 distinct_from:
-  aut-free-groups-satisfy-permutational-boone-higman: that is the known theorem for Aut(F_n); this is the open outer case, where the inner automorphisms are quotiented out and the BFFHZ action no longer applies.
-  boone-higman-conjecture: that quantifies over all finitely generated groups with solvable word problem; this is the special case Out(F_n), the part of item (3) of the survey's Problem 5.3 still open after BFFHZ.
+  aut-free-groups-satisfy-permutational-boone-higman: that is the known theorem for Aut(F_n); this is the outer case, where the inner automorphisms are quotiented out and the BFFHZ action no longer applies.
+  boone-higman-conjecture: that quantifies over all finitely generated groups with solvable word problem; this is the special case Out(F_n), the part of item (3) of the survey's Problem 5.3 that BFFHZ left open.
   closed-surface-mapping-class-groups-satisfy-boone-higman: that is the closed-surface mapping class group case, item (2); this is Out(F_n), item (3). BFFHZ expect a method for this case to also give that one.
 artifacts:
   - research/artifacts/bh-out-fn-closed-mcg-2026-09-12.md
 ---
 
-**OPEN.** For every `n ≥ 3`, `Out(F_n)` embeds in a finitely presented simple
+**ESTABLISHED (2026-12-16)** by `out-free-groups-satisfy-boone-higman-via-bh`, from OpenAI's proof of the
+Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+For every `n ≥ 3`, `Out(F_n)` embeds in a finitely presented simple
 group.
 
 This is the open part of a named problem.

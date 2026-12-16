@@ -9,7 +9,13 @@ distinct_from:
   simple-envelope-forces-solvable-word-problem: that proves decidability for subgroups of finitely presented simple groups; this asks for the converse embedding only on infinite computably presented simple inputs.
 ---
 
-**OPEN.** Let `S` be an infinite, finitely generated, computably presented
+**ESTABLISHED (2026-12-16)** by `infinite-simple-input-boone-higman-via-bh`, from OpenAI's proof of the Boone--Higman
+conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+Let `S` be an infinite, finitely generated, computably presented
 simple group. Then there is a finitely presented simple group `H` and an
 embedding `S <= H`.
 

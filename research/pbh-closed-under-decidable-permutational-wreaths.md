@@ -9,7 +9,13 @@ distinct_from:
   free-permutational-products-preserve-pbh: that is the free-product analog, established for finite stabilizers; by that node, this claim implies the free-product analog for the same G-sets.
 ---
 
-**OPEN.** Let `A, G ∈ B_A` with `G` finitely generated, and let `X` be a `G`-set
+**ESTABLISHED (2026-12-16)** by `pbh-closed-under-decidable-permutational-wreaths-via-bh`, from OpenAI's proof of the
+Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+Let `A, G ∈ B_A` with `G` finitely generated, and let `X` be a `G`-set
 with finitely many orbits `G/C_1, ..., G/C_n`. Suppose each `C_i` has decidable
 membership in `G`. Then `A wr_X G = A^(X) ⋊ G` lies in `B_A`.
 

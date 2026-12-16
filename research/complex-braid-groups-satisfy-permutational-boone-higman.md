@@ -2,15 +2,22 @@
 rg: 2
 id: complex-braid-groups-satisfy-permutational-boone-higman
 kind: claim
-title: The braid group of every finite complex reflection group lies in B_A (open only for G_24, G_27, G_29, G_33, G_34)
+title: The braid group of every finite complex reflection group lies in B_A
 distinct_from:
-  complex-braid-groups-in-pbh-except-g24-g27-g29-g33-g34: that is the established part, every type but five; this is the full statement, open exactly at those five.
+  complex-braid-groups-in-pbh-except-g24-g27-g29-g33-g34: that is the established part, every type but five; this is the full statement.
   artin-groups-satisfy-boone-higman: that is the real, infinite-type-allowed Artin problem; this is the finite complex reflection problem, whose real part is the spherical Artin groups.
 artifacts:
   - research/artifacts/gq-bh-bh-verify-artin-euclidean-toric.md
 ---
 
-**OPEN.** For every finite complex reflection group `W`, the braid group
+**ESTABLISHED (2026-12-16)** by `complex-braid-groups-satisfy-permutational-boone-hi-via-bh`, from OpenAI's proof of
+the Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest. It also uses `complex-braid-groups-in-pbh-except-g24-g27-g29-g33-g34`, a result of this graph without a
+separate review.
+
+For every finite complex reflection group `W`, the braid group
 `B(W) = π_1(W\V^reg)` lies in `B_A`, and so embeds in a finitely presented simple
 group.
 

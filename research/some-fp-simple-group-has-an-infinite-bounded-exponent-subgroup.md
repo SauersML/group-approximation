@@ -6,15 +6,21 @@ title: Some finitely presented simple group contains an infinite finitely genera
 distinct_from:
   free-burnside-groups-satisfy-boone-higman: that asks for an embedding of the free Burnside group B(m,n) itself (BBMZ Problem 5.3(6)); this asks only for SOME infinite f.g. bounded-exponent subgroup of SOME finitely presented simple group, which is strictly weaker and is exactly what a bounded-exponent separator of Boone--Higman would deny.
   fp-simple-groups-with-arbitrarily-complex-word-problem: that is the complexity consequence of Boone--Higman, the only surviving decision-problem separator; this is a consequence of a different kind, a hereditary group-theoretic property that is not a decision problem.
-  bh-separators-must-omit-nested-decidable-hosts: that classifies decision-problem separators and proves host transfer for every separator; this names one separator outside its tables and the single open statement it turns on.
-  circle-and-tree-product-periodic-subgroups-are-finite: that is an established lemma excluding circle groups and tree-product lattices as witnesses; this is the open existence statement.
+  bh-separators-must-omit-nested-decidable-hosts: that classifies decision-problem separators and proves host transfer for every separator; this names one separator outside its tables and the single statement it turns on.
+  circle-and-tree-product-periodic-subgroups-are-finite: that is an established lemma excluding circle groups and tree-product lattices as witnesses; this is the existence statement.
 artifacts:
   - research/artifacts/gq-bh-bh-free-06-one-stack-pumping.md
 ---
 
 Inputs this claim recorded under the older schema (not a proof; they do not establish it): `circle-and-tree-product-periodic-subgroups-are-finite`, `brin-thompson-2v-is-torsion-locally-finite`, `bh-separators-must-omit-nested-decidable-hosts`, `hereditary-approximation-disproofs-of-boone-higman`.
 
-**OPEN.** There are an integer `n >= 1` and a finitely presented simple group `S`
+**ESTABLISHED (2026-12-16)** by `some-fp-simple-group-has-an-infinite-bounded-expone-via-bh`, from OpenAI's proof of
+the Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+There are an integer `n >= 1` and a finitely presented simple group `S`
 containing an infinite finitely generated subgroup `B` with `b^n = 1` for all
 `b ∈ B`.
 

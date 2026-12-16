@@ -8,7 +8,13 @@ distinct_from:
   one-fp-simple-group-contains-every-brin-thompson-subgroup: that is an unconditional common host for the groups in some nV, which covers the cubulated hyperbolic groups; this is the whole hyperbolic class.
 ---
 
-**OPEN.** There is a finitely presented simple group containing a copy of every
+**ESTABLISHED (2026-12-16)** by `all-hyperbolic-groups-lie-in-one-fp-simple-group-via-bh`, from OpenAI's proof of the
+Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+There is a finitely presented simple group containing a copy of every
 word-hyperbolic group.
 
 - **Known part.** Every hyperbolic group acting properly and cocompactly on a CAT(0)

@@ -9,7 +9,12 @@ distinct_from:
   brin-thompson-torsion-orders-escape-every-recursive-bound: that is the weaker finite-subgroup and torsion growth, established for 2V; this asks for expander growth.
 ---
 
-**OPEN.** There are a finitely presented simple group `P`, a finite generating
+**ESTABLISHED (2026-12-16)** by `fp-simple-short-expander-profiles-escape-recursive-via-bh`, from OpenAI's proof of
+the Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open.
+
+There are a finitely presented simple group `P`, a finite generating
 set, and a rational `δ > 0` such that `X^δ_P` is not recursively bounded. Here
 `X^δ` is the profile of
 `finiteness-decidable-iff-finite-subgroup-profile-recursive`.

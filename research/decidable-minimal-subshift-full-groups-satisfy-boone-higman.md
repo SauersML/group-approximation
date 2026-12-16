@@ -8,7 +8,13 @@ distinct_from:
   boone-higman-conjecture: that is all finitely generated groups with solvable word problem; this is the amenable, Juschenko-Monod part of it.
 ---
 
-**OPEN.** For every infinite minimal subshift `(X,T)` with decidable language, `[[T]]` (and so
+**ESTABLISHED (2026-12-16)** by `decidable-minimal-subshift-full-groups-satisfy-boon-via-bh`, from OpenAI's proof of
+the Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+For every infinite minimal subshift `(X,T)` with decidable language, `[[T]]` (and so
 `[[T]]'`) embeds in a finitely presented simple group.
 
 ## Known cases

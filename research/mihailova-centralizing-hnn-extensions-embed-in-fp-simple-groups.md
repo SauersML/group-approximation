@@ -9,7 +9,13 @@ distinct_from:
   fp-simple-groups-with-arbitrarily-complex-word-problem: that asks for finitely presented simple groups with word problems beyond every recursive time bound; this claim implies it, so it is at least as hard.
 ---
 
-**OPEN (MH).** Let `Q = ⟨X | R⟩` be a finite presentation with `|X| = m ≥ 2` and
+**ESTABLISHED (2026-12-16)** by `mihailova-centralizing-hnn-extensions-embed-in-fp-s-via-bh`, from OpenAI's proof of
+the Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+Let `Q = ⟨X | R⟩` be a finite presentation with `|X| = m ≥ 2` and
 solvable word problem. Let `M(Q) = {(u,v) ∈ F_X × F_X : u =_Q v}`. Then
 `H(Q) = ⟨F_X × F_X, s | [s, c] = 1 (c ∈ M(Q))⟩` embeds in a finitely presented
 simple group.

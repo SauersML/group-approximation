@@ -4,7 +4,7 @@ id: bh-embeddability-survives-decidable-edge-hnn
 kind: claim
 title: HNN extensions over finitely generated edges with decidable membership preserve embeddability into finitely presented simple groups
 distinct_from:
-  bh-embeddability-forces-decidable-edge-membership: that proves decidable edge membership is NECESSARY and that the unrestricted closure fails; this asserts that with that hypothesis the closure holds, which is open.
+  bh-embeddability-forces-decidable-edge-membership: that proves decidable edge membership is NECESSARY and that the unrestricted closure fails; this asserts that with that hypothesis the closure holds.
   boone-higman-type-a-class-closed-under-finite-extensions: that is a permanence of the type (A) class under finite extensions; this is a permanence of embeddability into finitely presented simple groups under HNN extensions with infinite, finitely generated associated subgroups.
 ---
 
@@ -14,7 +14,13 @@ membership problems in `A`, and let `phi : C_1 -> C_2` be an isomorphism given
 on generators. Then the HNN extension `A*_phi` embeds in a finitely presented
 simple group.
 
-**OPEN.** By `bh-embeddability-forces-decidable-edge-membership`, the
+**ESTABLISHED (2026-12-16)** by `bh-embeddability-survives-decidable-edge-hnn-via-bh`, from OpenAI's proof of the
+Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+By `bh-embeddability-forces-decidable-edge-membership`, the
 decidability hypothesis is necessary, and without it the statement is false.
 With it, `A*_phi` has solvable word problem by Britton's reduction, so no
 decidability obstruction remains. So the claim is a special case of

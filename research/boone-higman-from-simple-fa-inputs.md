@@ -7,6 +7,9 @@ target: boone-higman-conjecture
 requires: [decidable-groups-embed-in-decidable-simple-fa-groups, simple-fa-input-boone-higman]
 ---
 
+**Status. NOT INDEPENDENT (2026-12-16).** In this graph `simple-fa-input-boone-higman` is now derived from the Boone--Higman conjecture itself. So this route does
+not support the conjecture. It would do so again if a proof without the conjecture were found.
+
 Let `G` be a finitely generated group with solvable word problem.
 
 1. By `decidable-groups-embed-in-decidable-simple-fa-groups`, `G` embeds in a

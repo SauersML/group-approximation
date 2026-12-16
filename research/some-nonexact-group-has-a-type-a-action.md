@@ -9,7 +9,13 @@ distinct_from:
   osajda-decidable-nonexact-group-satisfies-boone-higman: that is Boone–Higman for Osajda's non-exact group; the permutational version for that group implies this.
 ---
 
-**OPEN.** There is a non-exact group `G` with an action on a set `S` of type (A) in the sense of
+**ESTABLISHED (2026-12-16)** by `some-nonexact-group-has-a-type-a-action-via-bh`, from OpenAI's proof of the
+Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+There is a non-exact group `G` with an action on a set `S` of type (A) in the sense of
 `type-a-action-gives-boone-higman-for-subgroups`: faithful, `G` finitely presented, point stabilizers finitely
 generated, and finitely many orbits on two-element subsets.
 

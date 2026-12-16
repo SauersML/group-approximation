@@ -9,7 +9,13 @@ distinct_from:
   rational-bs12-hull-embeds-in-a-fg-solvable-group: that constructs the group and proves its basic properties; this asks for its membership in B_A.
 ---
 
-**OPEN.** The group `Ĥ = (N x| <T, Σ>)/C` of
+**ESTABLISHED (2026-12-16)** by `rational-bs12-hall-overgroup-in-permutational-bh-cl-via-bh`, from OpenAI's proof of
+the Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+The group `Ĥ = (N x| <T, Σ>)/C` of
 `rational-bs12-hull-embeds-in-a-fg-solvable-group` embeds in a finitely presented
 group with an action of type (A).
 

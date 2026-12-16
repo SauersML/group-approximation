@@ -5,14 +5,20 @@ kind: claim
 root: true
 title: The mapping class group of every closed surface of genus at least three embeds in a finitely presented simple group
 distinct_from:
-  boone-higman-conjecture: that quantifies over all finitely generated groups with solvable word problem; this is the special case of closed-surface mapping class groups, the part of item (2) of the survey's Problem 5.3 still open after BFFHZ.
+  boone-higman-conjecture: that quantifies over all finitely generated groups with solvable word problem; this is the special case of closed-surface mapping class groups, the part of item (2) of the survey's Problem 5.3 that BFFHZ left open.
   punctured-surface-mcgs-satisfy-permutational-boone-higman: that is the known case, surfaces with a puncture or boundary and closed surfaces of genus at most two; this is the remaining case, closed surfaces of genus at least three.
-  fp-residually-finite-boone-higman: that is item (12), all finitely presented residually finite groups; this is the open part of item (2), a single family of such groups.
+  fp-residually-finite-boone-higman: that is item (12), all finitely presented residually finite groups; this is a part of item (2), a single family of such groups.
 artifacts:
   - research/artifacts/bh-out-fn-closed-mcg-2026-09-12.md
 ---
 
-**OPEN.** For every closed orientable surface `Σ` of genus `g ≥ 3`, `Mod(Σ)`
+**ESTABLISHED (2026-12-16)** by `closed-surface-mapping-class-groups-satisfy-boone-h-via-bh`, from OpenAI's proof of
+the Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+For every closed orientable surface `Σ` of genus `g ≥ 3`, `Mod(Σ)`
 embeds in a finitely presented simple group.
 
 This is the open part of a named problem.

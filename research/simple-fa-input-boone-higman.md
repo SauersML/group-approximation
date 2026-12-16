@@ -8,7 +8,13 @@ distinct_from:
   boone-higman-conjecture: that quantifies over all finitely generated groups with solvable word problem; this restricts to simple inputs with property FA, and it is equivalent to the conjecture only if decidable-groups-embed-in-decidable-simple-fa-groups holds.
 ---
 
-**OPEN.** Let `S` be a finitely generated simple group with property FA and
+**ESTABLISHED (2026-12-16)** by `simple-fa-input-boone-higman-via-bh`, from OpenAI's proof of the Boone--Higman
+conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+Let `S` be a finitely generated simple group with property FA and
 solvable word problem. Then there is a finitely presented simple group `H` and
 an embedding `S <= H`.
 

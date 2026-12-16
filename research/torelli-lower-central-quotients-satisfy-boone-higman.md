@@ -13,7 +13,13 @@ artifacts:
 
 Inputs this claim recorded under the older schema (not a proof; they do not establish it): `torelli-lower-central-quotients-are-not-residually-finite`, `torelli-lower-central-quotients-have-solvable-word-problem`.
 
-**OPEN.** Let `g >= 3` and `c >= 2`. The question is whether
+**ESTABLISHED (2026-12-16)** by `torelli-lower-central-quotients-satisfy-boone-higma-via-bh`, from OpenAI's proof of
+the Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+Let `g >= 3` and `c >= 2`. The question is whether
 `Q_{g,c} = Mod(S_g)/T_g[c+1]` embeds in a finitely presented simple group.
 Nowak (arXiv:2609.12196, Sept 2026) proved property (T) and non-linearity;
 bh-preprints flagged these groups as new hard test cases (7405a25d0).

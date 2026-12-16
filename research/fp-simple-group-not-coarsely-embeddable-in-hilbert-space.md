@@ -8,7 +8,13 @@ distinct_from:
   baum-connes-counterexample-group-exists: that asks for a failure with trivial coefficients in any countable group, and is a different and harder question; this asks only for coefficients, but in a finitely presented simple group.
 ---
 
-**OPEN.** There is a finitely presented simple group `S` whose Cayley graph does not
+**ESTABLISHED (2026-12-16)** by `fp-simple-group-not-coarsely-embeddable-in-hilbert-via-bh`, from OpenAI's proof of
+the Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest. It also uses `decidable-graphical-non-exact-groups-exist`, a result of this graph without a separate review.
+
+There is a finitely presented simple group `S` whose Cayley graph does not
 coarsely embed into Hilbert space. Then `S` also fails the Baum--Connes conjecture with
 coefficients, as explained below.
 

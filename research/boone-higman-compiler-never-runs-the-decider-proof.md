@@ -100,6 +100,8 @@ This is a finite presentation. Let `Y_0` be the set of all `y_ij(u)` and `t`.
   (Belk--Zaremsky, arXiv:2001.04579v2, Theorem 3.4; see `twisted-brin-thompson-finite-presentation-criterion`). It is
   infinite, since it contains `T ⊇ 2V`.
 
+The addendum in the claim is steps 6, 7 and 8(b).
+
 **Totality.** The parts (a) are manipulations of finite texts: composing programs, the recursion theorem, the compiler, and
 writing down words and relations. Each is defined for all inputs, and none evaluates `e`, `ê` or `f_η`. So `Φ` is total
 computable. ∎

@@ -18,7 +18,11 @@ For every finitely generated group `G` with solvable word problem there are:
 
 such that `G <= K_n`.
 
-**OPEN.**
+**ESTABLISHED (2026-12-16)** by `decidable-groups-embed-in-decidable-edge-towers-via-bh`, from OpenAI's proof of the
+Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
 
 ## Attempts
 

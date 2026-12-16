@@ -5,7 +5,7 @@ kind: claim
 root: true
 title: Every automatic group embeds in a finitely presented simple group
 distinct_from:
-  boone-higman-conjecture: that quantifies over every finitely generated group with solvable word problem; this only over automatic groups, a strictly weaker open problem that the conjecture implies.
+  boone-higman-conjecture: that quantifies over every finitely generated group with solvable word problem; this only over automatic groups, a special case of it.
   cat0-groups-satisfy-boone-higman: that is item (10) of the survey list, CAT(0) groups; this is item (11), automatic groups, which the survey lists separately.
   closed-surface-mapping-class-groups-satisfy-boone-higman: that is item (2) for closed surfaces of genus at least 3; this asks for every automatic group, a class that the survey-status artifact records as containing those mapping class groups.
 artifacts:
@@ -13,7 +13,13 @@ artifacts:
   - research/artifacts/gq-bh-bh-free-21-automatic-germ-extensions.md
 ---
 
-**OPEN.** Every automatic group embeds in a finitely presented simple group.
+**ESTABLISHED (2026-12-16)** by `automatic-groups-satisfy-boone-higman-via-bh`, from OpenAI's proof of the
+Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+Every automatic group embeds in a finitely presented simple group.
 
 ## Where it is asked
 

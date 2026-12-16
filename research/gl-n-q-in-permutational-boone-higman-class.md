@@ -7,10 +7,16 @@ distinct_from:
   gl-n-q-embeds-in-fp-simple-group: that asks only for a finitely presented simple overgroup; this asks for the permutational form, which implies it and is implied by it whenever the simple host itself lies in B_A.
   char-zero-linear-groups-satisfy-permutational-boone-higman: that puts every finitely generated linear group in characteristic zero into B_A; this is the countable group GL_n(Q), which lies in no finitely generated linear group and is not reached by any local-to-global step.
   permutational-boone-higman-conjecture: that is the universal statement for finitely generated groups with solvable word problem; this is one named countable input.
-  permutational-host-forms-agree-for-countable-inputs: that gives the equivalent host forms for any input; this is the open membership question for GL_n(Q).
+  permutational-host-forms-agree-for-countable-inputs: that gives the equivalent host forms for any input; this is the membership question for GL_n(Q).
 ---
 
-**OPEN.** For every `n >= 2` there are:
+**ESTABLISHED (2026-12-16)** by `gl-n-q-in-permutational-boone-higman-class-via-bh`, from OpenAI's proof of the
+Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+For every `n >= 2` there are:
 - a finitely presented group `Γ`;
 - a faithful action of `Γ` on a set `S` with finitely generated point
   stabilizers and finitely many orbits of two-element subsets;

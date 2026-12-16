@@ -11,7 +11,13 @@ artifacts:
   - research/artifacts/gq-bh-bh-relhyp-attack.md
 ---
 
-**OPEN.** Let `G` be a finitely generated group with solvable word problem,
+**ESTABLISHED (2026-12-16)** by `rel-hyperbolic-groups-with-bh-peripherals-satisfy-b-via-bh`, from OpenAI's proof of
+the Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+Let `G` be a finitely generated group with solvable word problem,
 hyperbolic relative to finitely generated subgroups `P_1, ..., P_m`, each of which
 embeds in a finitely presented simple group. Then `G` embeds in a finitely presented
 simple group.

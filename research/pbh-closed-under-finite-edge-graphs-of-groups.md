@@ -4,12 +4,18 @@ id: pbh-closed-under-finite-edge-graphs-of-groups
 kind: claim
 title: The permutational Boone--Higman class is closed under fundamental groups of finite graphs of groups with finite edge groups
 distinct_from:
-  pbh-finite-edge-closure-equivalences: that proves this closure is equivalent to four other forms (finite amalgams, finite HNN, conjugacy realization, the involutive swap of A x A); this is the closure itself, open.
+  pbh-finite-edge-closure-equivalences: that proves this closure is equivalent to four other forms (finite amalgams, finite HNN, conjugacy realization, the involutive swap of A x A); this is the closure itself.
   finite-edge-graphs-of-full-cantor-subgroups-lie-in-b-a: that is the case where the vertex groups sit in one full Cantor host with matching edge strata; this asks for all vertex groups in B_A.
   aut-free-groups-satisfy-permutational-boone-higman: that imports closure under free products (trivial edge groups); this asks for finite edge groups.
 ---
 
-**OPEN.** For every finite graph of groups with vertex groups in `B_A` and finite edge
+**ESTABLISHED (2026-12-16)** by `pbh-closed-under-finite-edge-graphs-of-groups-via-bh`, from OpenAI's proof of the
+Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+For every finite graph of groups with vertex groups in `B_A` and finite edge
 groups, the fundamental group lies in `B_A`.
 
 **Equivalent forms** (`pbh-finite-edge-closure-equivalences`):

@@ -11,7 +11,13 @@ artifacts:
   - research/artifacts/solve-bh-3manifold-2026-09-13.md
 ---
 
-**OPEN.** Let `N` be a closed orientable graph manifold with non-trivial JSJ
+**ESTABLISHED (2026-12-16)** by `nonfibered-closed-graph-manifold-groups-satisfy-pbh-via-bh`, from OpenAI's proof of
+the Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+Let `N` be a closed orientable graph manifold with non-trivial JSJ
 decomposition that has no finite cover fibering over the circle. Then `pi_1(N)`
 is in `B_A`, the class of `boone-higman-type-a-class-closed-under-finite-extensions`.
 

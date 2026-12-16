@@ -4,11 +4,16 @@ id: lodha-moore-groups-with-quadratic-breakpoints-satisfy-bh
 kind: claim
 title: Every finitely generated group of piecewise PGL_2(Z[1/2]) homeomorphisms of the circle embeds in a finitely presented simple group
 distinct_from:
-  quadratic-breakpoint-psl2z-groups-satisfy-boone-higman: that is pieces in PSL_2(Z), established through the periodic-germ hosts over V; this allows pieces with determinant a power of 2, as in the Lodha--Moore groups, and is open.
+  quadratic-breakpoint-psl2z-groups-satisfy-boone-higman: that is pieces in PSL_2(Z), established through the periodic-germ hosts over V; this allows pieces with determinant a power of 2, as in the Lodha--Moore groups.
   lodha-moore-groups-embed-in-lodha-circle-group: that settles the Lodha--Moore groups, all of whose breakpoints are rational; this adds breakpoints at quadratic irrationals.
 ---
 
-**OPEN.**
+**ESTABLISHED (2026-12-16)** by `lodha-moore-groups-with-quadratic-breakpoints-satis-via-bh`, from OpenAI's proof of
+the Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
 - Let `Λ` be the image in `PGL_2(R)` of `{A ∈ GL_2(Z[1/2]) : det A > 0}`.
 - Let `PPΛ` be the group of homeomorphisms of `P^1(R)` that are piecewise in `Λ`, with finitely
   many pieces.

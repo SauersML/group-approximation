@@ -8,7 +8,14 @@ distinct_from:
   type-a-actors-with-arbitrarily-hard-word-problem: that is the hard-actor claim for all recursive bounds; this needs one explicit actor whose orbit problem is not primitive recursive, recorded as the premise `explicit-type-a-actor-with-non-pr-orbit-problem`.
 ---
 
-**OPEN.**
+**ESTABLISHED (2026-12-16)** by `kourovka-7-19-via-total-compiler`, from OpenAI's proof of the Boone--Higman
+conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The group is explicit in this sense: a fixed program writes down its finite presentation,
+without a search of unknown length. We have not printed the presentation. That Boone--Higman gives finitely presented
+simple groups with arbitrarily hard word problem was known: J.-C. Birget, arXiv:math/0310335, and E. Rauzy,
+arXiv:2111.01179, Section 8.1. What is added here is that the presentation can be computed. We searched this graph,
+the web, arXiv and Zenodo on 2026-12-15 and found no earlier answer. The text below was written while this was open.
 
 **The printed question.** Kourovka Notebook, 21st issue (2026), Problem 7.19, read from the TeX source
 (`21tkt.tex`, lines 1759–1762), verbatim: "Construct an explicit example of a finitely presented simple group

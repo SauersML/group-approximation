@@ -5,13 +5,19 @@ kind: claim
 root: true
 title: Every CAT(0) group embeds in a finitely presented simple group
 distinct_from:
-  boone-higman-conjecture: that quantifies over every finitely generated group with solvable word problem; this only over groups acting properly and cocompactly by isometries on CAT(0) spaces, a strictly weaker open problem that the conjecture implies.
+  boone-higman-conjecture: that quantifies over every finitely generated group with solvable word problem; this only over groups acting properly and cocompactly by isometries on CAT(0) spaces, a special case of it.
   hyperbolic-groups-satisfy-boone-higman: that covers hyperbolic inputs; this asks for all CAT(0) groups, most of which contain Euclidean planes.
   product-of-two-trees-lattices-satisfy-permutational-boone-higman: that settles the subclass of lattices in products of two trees; this asks for every CAT(0) group.
   one-relator-groups-satisfy-boone-higman: that is item (9) of the same survey list; this is item (10).
 ---
 
-**OPEN.** Every group acting properly and cocompactly by isometries on a CAT(0)
+**ESTABLISHED (2026-12-16)** by `cat0-groups-satisfy-boone-higman-via-bh`, from OpenAI's proof of the Boone--Higman
+conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+Every group acting properly and cocompactly by isometries on a CAT(0)
 space embeds in a finitely presented simple group.
 
 ## Where it is asked

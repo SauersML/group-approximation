@@ -5,14 +5,20 @@ kind: claim
 title: Higman's four-generator group embeds in a finitely presented simple group
 distinct_from:
   boone-higman-conjecture: that is the conjecture for every finitely generated group with solvable word problem; this is its test case at Higman's group, which is neither residually finite nor linear.
-  baumslag-gersten-group-satisfies-boone-higman: that is the open case of the Baumslag--Gersten group; this is the open case of Higman's four-generator group.
-  higman-group-embeds-in-no-almost-automorphism-group: that rules out every host inside an almost-automorphism group; this is the open embedding question itself.
+  baumslag-gersten-group-satisfies-boone-higman: that is the open case of the Baumslag--Gersten group; this is the case of Higman's four-generator group.
+  higman-group-embeds-in-no-almost-automorphism-group: that rules out every host inside an almost-automorphism group; this is the embedding question itself.
 artifacts:
   - research/artifacts/ideas-2026-09-13/bh/bh-ec-groups.md
   - research/artifacts/higman-group-gottschalk-host-2026-09-12.md
 ---
 
-**OPEN.** Let `H4 = < g_0, g_1, g_2, g_3 | g_i g_(i+1) g_i^-1 = g_(i+1)^2, i ∈ Z/4 >`. The question is whether some finitely presented simple group contains `H4`.
+**ESTABLISHED (2026-12-16)** by `higman-group-satisfies-boone-higman-via-bh`, from OpenAI's proof of the Boone--Higman
+conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+Let `H4 = < g_0, g_1, g_2, g_3 | g_i g_(i+1) g_i^-1 = g_(i+1)^2, i ∈ Z/4 >`. The question is whether some finitely presented simple group contains `H4`.
 
 **Known inputs.**
 - **Word problem.** The word problem of Higman's group is decidable in polynomial time (Diekert--Laun--Ushakov, arXiv:1103.1232; abstract checked on 2026-09-13). So `H4` is a genuine Boone--Higman input.

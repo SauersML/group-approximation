@@ -10,7 +10,12 @@ artifacts:
   - research/artifacts/gq-bh-bh-lit-survey.md
 ---
 
-**OPEN — DUPLICATE.** This is the same statement as `some-fp-simple-group-has-an-infinite-bounded-exponent-subgroup`
+**DUPLICATE. ESTABLISHED (2026-12-16)** by `fp-simple-groups-can-contain-infinite-finite-expone-via-bh`, from OpenAI's
+proof of the Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`).
+
+This is the same statement as `some-fp-simple-group-has-an-infinite-bounded-exponent-subgroup`
 (bh-free-06, 05463330a, landed 09:10:25), which is canonical. This node (bh-free-12, d23442a62, landed 09:10:51) was
 opened independently. It is kept only as a pointer, because other nodes cite its id. Add new work to the canonical
 node, not here.

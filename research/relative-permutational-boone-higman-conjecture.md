@@ -9,7 +9,13 @@ distinct_from:
   decidable-groups-embed-in-abelian-cofinite-hosts: that is a sufficient embedding statement, via cofinite-abelian-subgroups-give-relative-pbh; this is the conclusion.
 ---
 
-**OPEN.** This node records FFWZ's conjecture (added by lane bh-invent-02, 2026-09-18).
+**ESTABLISHED (2026-12-16)** by `relative-permutational-boone-higman-conjecture-via-bh`, from OpenAI's proof of the
+Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+This node records FFWZ's conjecture (added by lane bh-invent-02, 2026-09-18).
 
 **Statement.** Fournier-Facio--Wu--Zaremsky, arXiv:2603.24687v2, Conjecture 1.8, as recorded
 in `boone-higman-implies-relative-permutational-bh`. For `Γ` finitely generated with solvable

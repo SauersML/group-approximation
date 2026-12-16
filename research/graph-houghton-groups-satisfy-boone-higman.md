@@ -10,6 +10,12 @@ artifacts:
   - research/artifacts/gq-bh-openq-lists.md
 ---
 
+**What is settled (2026-12-16), by OpenAI's proof of the Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`):** the case `r >= 3`. There the group is finitely presented with solvable word problem, as
+quoted below, so `countable-decidable-groups-lie-in-b-a` applies. We have not checked the word problem for `r <= 2` or
+for the other Houghton-type groups, so the page stays open.
+
 **OPEN.** T. Hill, S. Kwak, B. Udall and J. West, *Asymptotically rigid mapping class
 groups of infinite graphs*, arXiv:2508.21264v1 (28 Aug 2025), "Open questions",
 TeX l.297:

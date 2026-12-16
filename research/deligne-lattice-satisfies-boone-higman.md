@@ -5,11 +5,17 @@ kind: claim
 title: Deligne's non-residually-finite lattice in the universal cover of Sp_4(R) embeds in a finitely presented simple group
 distinct_from:
   boone-higman-conjecture: that is the conjecture for every finitely generated group with solvable word problem; this is its test case at Deligne's lattice, a finitely presented Kazhdan group with infinite center that is not residually finite.
-  higman-group-satisfies-boone-higman: that is the open case of Higman's four-generator group, which has no finite quotients and no property (T); this is the open case of a non-residually-finite Kazhdan lattice.
-  deligne-lattice-embeds-in-no-rover-nekrashevych-group: that rules out every Rover--Nekrashevych host; this is the open embedding question itself.
+  higman-group-satisfies-boone-higman: that is the case of Higman's four-generator group, which has no finite quotients and no property (T); this is the case of a non-residually-finite Kazhdan lattice.
+  deligne-lattice-embeds-in-no-rover-nekrashevych-group: that rules out every Rover--Nekrashevych host; this is the embedding question itself.
 ---
 
-**OPEN.** Let `Gamma~` be the preimage of `Sp_4(Z)` in the universal cover of
+**ESTABLISHED (2026-12-16)** by `deligne-lattice-satisfies-boone-higman-via-bh`, from OpenAI's proof of the
+Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+Let `Gamma~` be the preimage of `Sp_4(Z)` in the universal cover of
 `Sp_4(R)` (`deligne-universal-cover-lattice-is-non-rf-kazhdan` with `n = 2`; any
 `n >= 2` behaves the same). The question is whether some finitely presented
 simple group contains `Gamma~`.

@@ -5,12 +5,18 @@ kind: claim
 title: The rational affine group Aff(Q) = Q x| Q^x embeds in a finitely presented simple group
 distinct_from:
   gl-n-q-embeds-in-fp-simple-group: that is the root for GL_n(Q), n >= 2; this is its stepping stone Aff(Q) = {[[a,b],[0,1]]} <= GL_2(Q), which the root implies and which is necessary for it.
-  borel-two-q-is-units-times-aff-q: that proves B_2(Q) = Q^x x Aff(Q) and reduces B_2(Q) to Aff(Q) inside B_A; this is the open embedding question for Aff(Q) itself.
+  borel-two-q-is-units-times-aff-q: that proves B_2(Q) = Q^x x Aff(Q) and reduces B_2(Q) to Aff(Q) inside B_A; this is the embedding question for Aff(Q) itself.
   rational-linear-groups-satisfy-boone-higman: that covers the finitely generated subgroups, which here all lie in some Aff(Z[1/m]); this is the whole countable group.
   aff-q-does-not-embed-in-aut-thompson-f: that excludes two specific hosts, T-bar and Aut(F); this asks for some finitely presented simple host.
 ---
 
-**OPEN.** There are a finitely presented simple group `S` and an injective
+**ESTABLISHED (2026-12-16)** by `aff-q-embeds-in-fp-simple-group-via-bh`, from OpenAI's proof of the Boone--Higman
+conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+There are a finitely presented simple group `S` and an injective
 homomorphism `Aff(Q) -> S`, where `Aff(Q) = {x ↦ a x + b : a ∈ Q^x, b ∈ Q} ≅ Q ⋊ Q^x`.
 
 **Status as a target.** This is a stepping stone of the swarm, not a printed question.

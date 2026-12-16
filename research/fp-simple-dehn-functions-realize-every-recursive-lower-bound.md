@@ -16,7 +16,7 @@ still matters for explicit or smaller hosts and for limits on particular methods
 
 For every recursive `f: N -> N` there is a finitely presented simple
 group `S` with `f ≼ delta_S`, that is, some `K > 0` has
-`f(n) <= K delta_S(Kn) + Kn` for all `n`.
+`f(n) <= K delta_S(Kn) + Kn` for all `n >= 1`. The value at 0 is not compared.
 
 This is the affirmative answer to
 `zaremsky-1-16-fp-simple-groups-with-large-dehn-functions` under its adopted

@@ -10,7 +10,13 @@ artifacts:
   - research/artifacts/gq-bh-bh-permanence-closure-reductions.md
 ---
 
-**OPEN.** (JE): for finitely presented simple `S` and `T` there is a finitely
+**ESTABLISHED (2026-12-16)** by `fp-simple-groups-have-the-joint-embedding-property-via-bh`, from OpenAI's proof of
+the Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+**Statement (JE)**: for finitely presented simple `S` and `T` there is a finitely
 presented simple `U` with `S <= U` and `T <= U`. Equivalently, the class `𝓑` of
 groups embedding in finitely presented simple groups is directed: any two members
 embed in one finitely presented simple group.

@@ -10,7 +10,13 @@ artifacts:
   - research/artifacts/solve-bh-3manifold-2026-09-13.md
 ---
 
-**OPEN.** For every connected compact 3-manifold `N`, `pi_1(N)` is in `B_A`,
+**ESTABLISHED (2026-12-16)** by `compact-3-manifold-groups-satisfy-pbh-via-bh`, from OpenAI's proof of the
+Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+For every connected compact 3-manifold `N`, `pi_1(N)` is in `B_A`,
 the class of `boone-higman-type-a-class-closed-under-finite-extensions`. In
 particular it embeds in a finitely presented simple group.
 

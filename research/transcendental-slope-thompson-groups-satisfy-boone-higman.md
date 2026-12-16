@@ -4,13 +4,19 @@ id: transcendental-slope-thompson-groups-satisfy-boone-higman
 kind: claim
 title: For computable transcendental λ in (0,1), the derived irrational-slope Thompson group D(V_λ), a 2-generated simple group with solvable word problem that is not finitely presented, embeds in a finitely presented simple group
 distinct_from:
-  stein-derived-groups-need-computable-modules: that shows D(V_λ) embeds in no finitely presented simple group when λ is noncomputable; this is the complementary open case, where the word problem is solvable.
+  stein-derived-groups-need-computable-modules: that shows D(V_λ) embeds in no finitely presented simple group when λ is noncomputable; this is the complementary case, where the word problem is solvable.
   norm-minus-one-sturmian-jm-groups-satisfy-boone-higman: that treats algebraic slopes of degree 2, where the derived group is itself finitely presented; for transcendental slopes it is not, so a genuinely new host is needed.
 artifacts:
   - research/artifacts/gq-bh-bh-near-actions-stein-slopes-reading.md
 ---
 
-**OPEN.** A Boone--Higman test case.
+**ESTABLISHED (2026-12-16)** by `transcendental-slope-thompson-groups-satisfy-boone-via-bh`, from OpenAI's proof of
+the Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+A Boone--Higman test case.
 
 `V_λ = V(Z[λ,λ^{-1}], ⟨λ⟩, 1)` with `λ ∈ (0,1)` computable and transcendental, for example `λ = 1/e` or
 `λ = π − 3`.

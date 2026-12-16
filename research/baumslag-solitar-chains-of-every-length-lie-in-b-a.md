@@ -11,7 +11,13 @@ distinct_from:
 
 Inputs this claim recorded under the older schema (not a proof; they do not establish it): `higman-chain-group-lies-in-b-a`, `bs12-base-generator-is-a-centralizer-in-b-a`, `pbh-coset-wreaths-iff-identity-edge-hnns`, `type-a-action-gives-boone-higman-for-subgroups`.
 
-**OPEN**: referee FAIL by inheritance, 2026-09-18, bh-ref-bs12; see the Referee section. The lane proof was marked established and not reviewed; no priority claimed. It inherits the status of
+**ESTABLISHED (2026-12-16)** by `baumslag-solitar-chains-of-every-length-lie-in-b-a-via-bh`, from OpenAI's proof of
+the Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The same argument realizes every subgroup with decidable membership of a finitely
+generated group in `B_A`. The proof further down on this page is a different one, and it does fail:
+
+Referee FAIL by inheritance, 2026-09-18, bh-ref-bs12; see the Referee section. The lane proof was marked established and not reviewed; no priority claimed. It inherits the status of
 `higman-chain-group-lies-in-b-a` and its lane chain.
 
 A subgroup `D ≤ G` is **realized** if some `L ∈ B_A` contains `G` and an element `m` with `C_G(m) = D`.

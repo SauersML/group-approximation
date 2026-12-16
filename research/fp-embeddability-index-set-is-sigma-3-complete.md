@@ -9,7 +9,14 @@ distinct_from:
   bh-embeddability-survives-decidable-edge-hnn: that is general HNN permanence; one special case of it (MH below) already implies this claim.
 ---
 
-**OPEN.** `EMB_fp = {P finite presentation : G_P` embeds in a finitely presented
+**ESTABLISHED (2026-12-16)** by `fp-embeddability-index-set-is-sigma-3-complete-via-bh`, from OpenAI's proof of the
+Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest. It also uses `boone-higman-is-equality-of-two-sigma-3-index-sets`, a result of this graph without a separate
+review.
+
+`EMB_fp = {P finite presentation : G_P` embeds in a finitely presented
 simple group`}` is `Σ_3`-complete.
 
 ## What is proved (lane proofs, not reviewed; route `fp-embeddability-index-set-sigma-3-from-mihailova-hnn`)

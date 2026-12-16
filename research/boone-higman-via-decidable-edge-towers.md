@@ -7,6 +7,9 @@ target: boone-higman-conjecture
 requires: [decidable-groups-embed-in-decidable-edge-towers, bh-embeddability-survives-decidable-edge-hnn]
 ---
 
+**Status. NOT INDEPENDENT (2026-12-16).** In this graph `decidable-groups-embed-in-decidable-edge-towers` and `bh-embeddability-survives-decidable-edge-hnn` are now derived from the Boone--Higman conjecture itself. So this route does
+not support the conjecture. It would do so again if a proof without the conjecture were found.
+
 Let `G` be finitely generated with solvable word problem. By
 `decidable-groups-embed-in-decidable-edge-towers`, choose
 `B = K_0 <= ... <= K_n` containing `G`, with `B` embedding in a finitely

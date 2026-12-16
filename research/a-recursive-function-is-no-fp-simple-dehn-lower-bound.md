@@ -3,11 +3,19 @@ rg: 2
 id: a-recursive-function-is-no-fp-simple-dehn-lower-bound
 kind: claim
 title: Some recursive function is a lower bound for the Dehn function of no finitely presented simple group
+refuted_by:
+  - fp-simple-dehn-functions-realize-every-recursive-lower-bound
 distinct_from:
   fp-simple-dehn-functions-realize-every-recursive-lower-bound: that is the affirmative answer to Zaremsky Problem 1.16 under its strong reading; this is its negation, the negative answer.
 ---
 
-**OPEN.** There is a recursive `f: N -> N` such that `f ⋠ delta_S` for every
+**REFUTED (2026-12-16)** by its negation `fp-simple-dehn-functions-realize-every-recursive-lower-bound`, from OpenAI's
+proof of the Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). Here `f ≼ g` means that some `K > 0` has `f(n) <= K g(Kn) + Kn` for all `n >= 1`; the
+value at 0 is not compared. The text below was written while this was open.
+
+There is a recursive `f: N -> N` such that `f ⋠ delta_S` for every
 finitely presented simple group `S`.
 
 This is the negative answer to

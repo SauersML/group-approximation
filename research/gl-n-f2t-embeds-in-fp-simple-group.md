@@ -9,7 +9,13 @@ distinct_from:
   char-two-laurent-linear-groups-satisfy-boone-higman: that embeds every subgroup of GL_n(F_q[t,t^-1]) in the Leavitt unit group; this needs all of F_2(t), that is, inverses of every nonzero polynomial.
 ---
 
-**OPEN.** For every `n >= 2` there is a finitely presented simple group `S` and
+**ESTABLISHED (2026-12-16)** by `gl-n-f2t-embeds-in-fp-simple-group-via-bh`, from OpenAI's proof of the Boone--Higman
+conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+For every `n >= 2` there is a finitely presented simple group `S` and
 an injective homomorphism `GL_n(F_2(t)) -> S`.
 
 **Status as a question.** This is a stepping stone for

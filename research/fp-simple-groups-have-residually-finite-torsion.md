@@ -2,17 +2,28 @@
 rg: 2
 id: fp-simple-groups-have-residually-finite-torsion
 kind: claim
-title: (RT) In every finitely presented simple group, every finitely generated torsion subgroup is residually finite; this uniform torsion separator refutes Boone–Higman if true, and holds on every finitely presented simple family where it has been checked
+title: (RT) In every finitely presented simple group, every finitely generated torsion subgroup is residually finite; this would refute Boone–Higman, but it is false
 distinct_from:
   some-fp-simple-group-has-an-infinite-bounded-exponent-subgroup: that is the bounded-exponent separator P_n for a single exponent n; (RT) implies P_n for every n at once (Zelmanov), and it also covers unbounded-exponent torsion. So (RT) is the stronger, uniform statement, and it is the one the host-class proofs on main actually establish.
   brin-thompson-2v-is-torsion-locally-finite: that is the question for the single host 2V, in its strongest (locally finite) form; this is the claim for all finitely presented simple groups, in the residually finite form that the Röver–Nekrashevych hosts force.
   bh-separators-must-omit-nested-decidable-hosts: that classifies decision-problem separators and shows which die; (RT) is a hereditary group-theoretic separator, not a decision problem, so it is outside those tables.
-refuted_by: [golden-mean-periodic-group-lies-in-a-contracting-rsg]
+refuted_by: [golden-mean-periodic-group-lies-in-a-contracting-rsg, some-fp-simple-group-has-an-infinite-bounded-exponent-subgroup]
 artifacts:
   - research/artifacts/gq-bh-bh-lit-survey.md
 ---
 
-**OPEN**, stated in the refutation direction. Define
+**REFUTED** by `golden-mean-periodic-group-lies-in-a-contracting-rsg` (2026-09-17). It gives a finitely presented
+simple group with a finitely generated infinite simple periodic subgroup. This does not rest on the Boone--Higman
+conjecture. The status line here had not been updated.
+
+A second refutation, from OpenAI's proof of the Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`), is `some-fp-simple-group-has-an-infinite-bounded-exponent-subgroup`: by Zelmanov
+(`restricted-burnside-finiteness`) an infinite finitely generated group of bounded exponent is not residually finite.
+
+The text below was written while this was open. It was stated in the direction that would refute Boone--Higman.
+
+Define
 
 > **(RT)** Every finitely generated torsion subgroup of `S` is residually finite.
 

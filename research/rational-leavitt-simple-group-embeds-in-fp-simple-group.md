@@ -9,7 +9,13 @@ distinct_from:
   odd-leavitt-unit-groups-mod-scalars-are-fp-simple: that is the finite prime fields, where the scalar quotient is itself finitely presented; over Q it is not even finitely generated.
 ---
 
-**OPEN.** Let `Λ = L_Q(1,2)^x / Q^x`. There is a finitely presented simple group `S` and
+**ESTABLISHED (2026-12-16)** by `rational-leavitt-simple-group-embeds-in-fp-simple-g-via-bh`, from OpenAI's proof of
+the Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+Let `Λ = L_Q(1,2)^x / Q^x`. There is a finitely presented simple group `S` and
 an injective homomorphism `Λ -> S`.
 
 **Why it is a natural target.**

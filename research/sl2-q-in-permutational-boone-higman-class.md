@@ -9,7 +9,13 @@ distinct_from:
   adelic-median-graph-automorphisms-are-restricted-products: that rules out envelopes acting on the development of the adelic complex of groups; this is the envelope problem itself.
 ---
 
-**OPEN.** There are a finitely presented group `Γ` with a type (A) action
+**ESTABLISHED (2026-12-16)** by `sl2-q-in-permutational-boone-higman-class-via-bh`, from OpenAI's proof of the
+Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+There are a finitely presented group `Γ` with a type (A) action
 (faithful, finitely generated point stabilizers, finitely many orbits of
 two-element subsets) and an injective homomorphism `SL_2(Q) -> Γ`.
 

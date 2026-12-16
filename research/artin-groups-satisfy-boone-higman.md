@@ -7,13 +7,19 @@ title: Every Artin group with solvable word problem embeds in a finitely present
 distinct_from:
   boone-higman-conjecture: that quantifies over every finitely generated group with solvable word problem; this only over Artin groups with solvable word problem, a named special case that the conjecture implies.
   fp-residually-finite-boone-higman: that is item (12) of the same survey problem, over finitely presented residually finite groups; this is item (13), over Artin groups, which are finitely presented but are not known to be residually finite in general.
-  spherical-artin-boone-higman-reduces-to-e6-e7-e8: that is an established conditional reduction of the permutational form for spherical types to three exceptional types; this is the open problem over all Artin groups.
-  aut-free-groups-satisfy-permutational-boone-higman: that imports the Aut(F_n) theorem and the Artin types it reaches (A, B = C, D, I_2(m), Ã); this is the open problem over all Artin groups.
+  spherical-artin-boone-higman-reduces-to-e6-e7-e8: that is an established conditional reduction of the permutational form for spherical types to three exceptional types; this is the problem over all Artin groups.
+  aut-free-groups-satisfy-permutational-boone-higman: that imports the Aut(F_n) theorem and the Artin types it reaches (A, B = C, D, I_2(m), Ã); this is the problem over all Artin groups.
 artifacts:
   - research/artifacts/bh-artin-groups-2026-09-12.md
 ---
 
-**OPEN.** Every Artin group with solvable word problem embeds in a finitely
+**ESTABLISHED (2026-12-16)** by `artin-groups-satisfy-boone-higman-via-bh`, from OpenAI's proof of the Boone--Higman
+conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit or smaller hosts are still of
+interest.
+
+Every Artin group with solvable word problem embeds in a finitely
 presented simple group.
 
 This is item (13) of Problem 5.3 in Belk--Bleak--Matucci--Zaremsky,
