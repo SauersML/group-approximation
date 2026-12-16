@@ -41,6 +41,11 @@ Magee--de la Salle Theorem 1.1, which is the case of genuine representations.
     already fails at defect `C (log k)^(-2)`
     (`cocompact-lattice-almost-reps-far-at-log-squared-defect`).
 
+* **Stability of the affine subgroup only.**  Dead: `zn-semidirect-sln-z-not-matricially-stable`.
+  - `Z^3 x| SL_3(Z)` carries Steps 2 and 3 of Magee--de la Salle, but it is not stable in operator
+    norm either, even after adding genuine representations.
+  - Not excluded: that restrictions from almost representations of `SL_4(Z)` can be corrected there.
+
 * **Limit traces.**  Done: `sln-z-corona-traces-are-finite-dimensional-or-regular`.
   - In a counterexample every normalized limit trace vanishes off the centre, for the whole
     space and for every almost invariant corner, and such corners have unbounded rank.
