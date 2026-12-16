@@ -1,0 +1,103 @@
+name: Build eleven proofs of Nilradical (by hand, no permissions)
+
+# Builds public Lean files of github.com/alunik/kourovka-lean at one fixed commit and prints,
+# for eleven theorems, the statement and the axioms. Nothing of theirs is copied into this repository.
+# No permissions, no secrets, no shared cache, no checkout of this repository, no actions.
+#
+# A Lean build runs the code that is built. A run on the default branch could write to the build cache
+# that other workflows restore. So everything of theirs runs as the user `guest`, who has no sudo and
+# cannot read the processes or the environment of the runner.
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      REV: 65eafd745000fab01a7d73759f66fc9b88544efb
+    steps:
+      - name: A user without rights
+        run: |
+          sudo useradd --create-home --shell /bin/bash guest
+          sudo mkdir /srv/check
+          sudo chown guest: /srv/check
+          if sudo -u guest sudo -n true 2>/dev/null; then echo "guest has sudo"; exit 1; fi
+          df -h /srv/check
+      - name: Fetch their files at the fixed commit, install elan, search for words that would weaken a proof
+        run: |
+          cat > /tmp/fetch.sh <<'EOF'
+          cd /srv/check
+          mkdir out theirs
+          curl -sSfL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          cd theirs
+          git init -q .
+          git fetch -q --depth 1 https://github.com/alunik/kourovka-lean.git "$REV"
+          git checkout -q FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$REV"
+          cd Kourovka
+          for d in Problem1012 Problem21116 Problem639 Problem1344 Problem1883 Problem2044 Problem2047 Problem2111b Problem2148 Problem21118 Problems/P21_44; do
+            echo "== $d: $(find "$d" -name '*.lean' | wc -l) files"
+            grep -rnwE 'sorry|admit|axiom|native_decide|unsafe|implemented_by|extern|opaque|csimp|ofReduceBool|skipKernelTC' --include='*.lean' "$d" || echo "none"
+          done
+          EOF
+          sudo -u guest -H env REV="$REV" bash -e /tmp/fetch.sh < /dev/null
+      - name: Ten problems on Lean 4.36.0-rc1
+        run: |
+          cat > /tmp/ten.sh <<'EOF'
+          export PATH="$HOME/.elan/bin:$PATH"
+          base=/srv/check/theirs/Kourovka
+          first=$base/Problem2111b
+          (cd "$first" && lake exe cache get)
+          run() { # folder, module to import, theorem, further definitions to print
+            local d=$1 m=$2 t=$3; shift 3
+            cd "$base/$d"
+            if [ "$PWD" != "$first" ]; then
+              cmp lean-toolchain "$first/lean-toolchain"
+              mkdir -p .lake && ln -s "$first/.lake/packages" .lake/packages
+            fi
+            { echo "import $m"; for x in "$@"; do echo "#print $x"; done
+              echo "#check @$t"; echo "#print axioms $t"; } > /srv/check/Check.lean
+            { echo "######## $d"; date -u; lake build && lake env lean /srv/check/Check.lean && echo "BUILT $d" || echo "FAILED $d"; } 2>&1 | tee "/srv/check/out/$d.txt"
+          }
+          run Problem2111b Bergman Bergman.kourovka_21_11b
+          run Problem1344 Protasov Protasov.kourovka_13_44
+          run Problem21118 K21118 K21118.kourovka_21_118
+          run Problem639 Cartesian Cartesian.kourovka_6_39_cartesian Cartesian.Radical Cartesian.Products
+          run Problem1883 Poizat Poizat.kourovka_18_83
+          run Problem1012 K1012 K1012.kourovka_10_12
+          run Problem21116 K21116 K21116.kourovka_21_116
+          run Problem2044 Kohl Kohl.kourovka_20_44 Kohl.IsCT Kohl.Related
+          run Problem2047 K2047 K2047.kourovka_20_47
+          run Problem2148 K2148 K2148.kourovka_21_48 K2148.Counterexample
+          df -h /srv/check
+          EOF
+          sudo -u guest -H timeout -k 1m 240m bash -e /tmp/ten.sh < /dev/null
+      - name: Kourovka 21.44 on Lean 4.34.0-rc2
+        if: always()
+        run: |
+          cat > /tmp/one.sh <<'EOF'
+          export PATH="$HOME/.elan/bin:$PATH"
+          # The first Mathlib is not needed any more; make room for the second one.
+          python3 -c 'import shutil; shutil.rmtree("/srv/check/theirs/Kourovka/Problem2111b/.lake/packages", ignore_errors=True)'
+          cd /srv/check/theirs
+          { echo "import Kourovka.Problems.P21_44.Solution"
+            echo "#print Kourovka.P21_44.HasSubexponentialGrowth"
+            echo "#print Kourovka.P21_44.NotebookStatement"
+            echo "#check @Kourovka.P21_44.notebookStatement"
+            echo "#print axioms Kourovka.P21_44.notebookStatement"; } > /srv/check/Check2144.lean
+          { echo "######## P21_44"; date -u; lake exe cache get && lake build Kourovka.Problems.P21_44.Solution && lake env lean /srv/check/Check2144.lean && echo "BUILT P21_44" || echo "FAILED P21_44"; } 2>&1 | tee /srv/check/out/P21_44.txt
+          df -h /srv/check
+          EOF
+          sudo -u guest -H timeout -k 1m 70m bash -e /tmp/one.sh < /dev/null
+      - name: All results in one place
+        if: always()
+        run: |
+          cd /srv/check/out
+          grep -hE '^(BUILT|FAILED) ' *.txt | tee -a "$GITHUB_STEP_SUMMARY"
+          grep -hA3 'depends on axioms' *.txt | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$(cat *.txt | grep -c '^BUILT ')" = 11
