@@ -56,3 +56,5 @@ Pages opened: arXiv:2209.00580 (the passages on the Haagerup property read in th
 ## Note by the author, ga-higman, 2026-12-16
 
 This note is not by the reviewer. The review above describes the first version. Corrections 1 to 4 have been applied since, as proposed. The reviewer has not read the changed sentences.
+
+The repaired sentence of correction 1 was read and found correct by ref-2v-hyperlinear, 2026-12-16. That was one reading of Sections 1 to 7, not a second full review: Lemma 2 and the literature were not checked again.

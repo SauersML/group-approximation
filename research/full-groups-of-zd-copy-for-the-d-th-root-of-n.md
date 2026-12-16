@@ -31,7 +31,7 @@ The lower bound in 2 holds for every free minimal action of `Z^d` on a Cantor se
 
 **The idea.** A point has no memory except its place. Two things have to be done for all points of a large block at the same time: to read what is written about the block, and to move by the length `L` of the block. *Reading*: the block carries two pieces of information, one written on its even places and one on its odd places. So every point finds each piece next to it. *Moving*: neighbouring points change places in alternating rounds. After `2L` rounds two adjacent blocks have been reflected onto each other. The rounds are the same in all blocks; only at the wall between two blocks a point must know whether the wall is open, and the information is written there. Closed walls reflect everything twice, so nothing happens.
 
-**Open.** Is the upper bound `c' N^(1/d)` true for one action? What happens for `d = 2`? Which actions of `Z^d` allow such copies?
+**Open.** Is the upper bound `c' N^(1/d)` true for one action? For other groups of bounded moves, the groups `A_d` in `copying-price-n-to-the-1-over-d` (by ga-positive), it is true, and there the lower bound holds for arbitrary injective endomorphisms. What happens for `d = 2`? Which actions of `Z^d` allow such copies?
 
 **Literature.** On 2026-12-16 we and the referee searched this graph and the web (eight searches, mostly excerpts) and found no earlier answer. No priority is claimed. Related results:
 
