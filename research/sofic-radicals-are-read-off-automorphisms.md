@@ -4,6 +4,8 @@ id: sofic-radicals-are-read-off-automorphisms
 kind: claim
 root: true
 title: "A countable group with trivial centre is the sofic radical of some countable group if and only if it is invisible inside some countable group of its own automorphisms"
+artifacts:
+  - notes/new-branches/shadow-of-a-group.md
 distinct_from:
   visible-quotient-permanence-table: "That computes the invisible part of groups built from other groups. This asks which groups can be the invisible part."
   approximation-radical-calculus: "That is a calculus for the radical of the class MF. This is a question about sofic groups and about the radical as an abstract group."
@@ -22,15 +24,25 @@ distinct_from:
 
 Condition (b) speaks only about `R` and its automorphisms.
 
-**What is easy** (short arguments, not reviewed).
-- *(a) implies (b).* Let `R = R(G)` and let `C` be its centralizer in `G`. Since `R` has trivial centre, it embeds in `Q = G/C`, which acts faithfully on `R` by conjugation. A homomorphism from `Q` to a sofic group gives one from `G`, so it kills `R`.
-- *(b) implies (a) if `Q/Inn(R)` is sofic.* Then `R(Q)` is contained in `Inn(R)`, so it is equal to it, and `G = Q` works.
-- *A consequence of the first point.* A finitely generated residually finite group `R` with trivial centre is never a sofic radical, unless it is trivial. For then `Aut(R)` is residually finite (Baumslag), so every countable subgroup of it is sofic. For example, the symmetric group on three letters is always visible.
+**What is proved.** Items 3 and 4 are in `when-a-normal-subgroup-can-be-hidden` and `rf-groups-that-are-whole-hidden-parts`, each checked by one AI reviewer; the others are short and not reviewed.
+1. *(a) implies (b).* Let `R = R(G)` and let `C` be its centralizer in `G`. Since `R` has trivial centre, it embeds in `Q = G/C`, which acts faithfully on `R` by conjugation. A homomorphism from `Q` to a sofic group gives one from `G`, so it kills `R`.
+2. *(b) implies (a) if `Q/Inn(R)` is sofic.* Then `R(Q)` is contained in `Inn(R)`, so it is equal to it, and `G = Q` works.
+3. *A weaker question has a complete answer.* Some nontrivial element of `R` is invisible in some countable group in which `R` is normal if and only if some finitely generated group of automorphisms of `R` is not sofic.
+4. *Finitely generated residually finite groups, with or without centre.* Such a group is the sofic radical of a countable group if and only if it is abelian. Then every finitely generated group of its automorphisms can occur as the action, for example `SL(d,Z)` on `Z^d`. So the symmetric group on three letters is always visible.
+5. *Simple groups.* For an infinite simple group `R` condition (b) says that `Aut(R)` contains a finitely generated group that is not sofic. By the proof of item 3, `Inn(R)` meets `R(Q)` for some countable `Q` between `Inn(R)` and `Aut(R)`, and since it is simple it is contained in `R(Q)`. An example is the finitary alternating group of a countably infinite set. It is a sofic radical (`finitary-alternating-group-is-a-whole-hidden-part`).
 
 So what is open is (b) when `Q/Inn(R)` is not sofic.
 
-**The centre matters.** Every finite cyclic group is a sofic radical: `Z/n` is the invisible part of a central extension of a finite-index subgroup of `SL(6,Z)` (`hill-extensions-over-sl6z-are-nonsofic`, which depends on a preprint). Its automorphism group is finite. For groups with centre we have no candidate for the answer.
+**The centre matters.** Every finite cyclic group is a sofic radical (`hill-extensions-over-sl6z-are-nonsofic`, which depends on a preprint), and its automorphism group is finite. For groups with centre that are not finitely generated and residually finite we have no candidate for the answer.
+
+**A first test.** Is there a finitely generated sofic group with trivial centre that is a sofic radical?
 
 **Related.** Which part of a given group is invisible: `kun-thom-wreath-sofic-radical-is-fibre-parity-kernel`, `free-lamp-radical-is-free`. Every invisible element has a finite reason: `hyperlinear-radical-is-finitely-witnessed`.
 
 **Who can use it.** Whoever studies an extension and wants to know which kernels can be hidden from finite models.
+
+## Attempts
+
+- **Pull back to a sofic quotient (2026-12-16).** *Idea.* Let `Q` be as in (b) and `O = Q/Inn(R)`, not sofic. Choose a sofic group `P` with a surjection to `O`, and let `G` be the group of pairs in `Q x P` with the same image in `O`. Then `G/R = P` is sofic, so `R(G) <= R`, and only `R <= R(G)` has to be shown.
+  *Where it breaks.* `R` can become visible in `G`, and it does if `P` is chosen badly. Let `O_1` be an infinite simple group that is not sofic, `B` a nontrivial finite group, `Q = B * O_1`, and `R` the kernel of `Q -> B x O_1`, a free group of infinite rank. Its centralizer in `Q` is trivial, so `Q <= Aut(R)`. Every homomorphism from `Q` to a sofic group kills `O_1` and therefore `R`, so (b) holds for `Q`. Let `F` be a free group with a surjection to `O_1`, and `P = B x F`. Then `G` is the free wreath product of `B` and `F` over the action of `F` on the set `O_1`. All actions of free groups on sets are sofic (D. Gao, https://arxiv.org/abs/2402.17150), so `G` is sofic by `gkp-free-wreath-permanence`, and `R(G) = 1`. (This `R` is a sofic radical for another reason, see `free-lamp-radical-is-free`, so it is not a counterexample to the claim.)
+  *What would revive it.* A sofic group `P` with a normal subgroup `K` such that the action of `P` on the set `P/K` is not sofic. We do not know one. In the known nonsofic actions of sofic groups the stabilizer is not normal.

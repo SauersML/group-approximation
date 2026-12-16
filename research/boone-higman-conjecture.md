@@ -301,8 +301,8 @@ The August audit and the September correction artifacts carry the arguments.
 
      Denying all three at once gives the following scheme. Take an amalgam
      `A *_C B` of finitely presented groups over a finitely generated `C`. It is
-     finitely presented for free. Tits' property (P) on its Bass--Serre tree, for all paths,
-     gives simplicity when `C` normally generates `A` and `B`, and the word problem is
+     finitely presented for free. Independence at every edge of its Bass--Serre tree (this is what
+     "(P)" means below) gives simplicity when `[C,C]` normally generates `A` and `B`, and the word problem is
      only as hard as membership of `C` in `A` and `B`.
    - *Where the geometric version dies.* By
      `tits-independence-amalgams-force-self-product-edge-groups`, a faithful
@@ -410,7 +410,7 @@ The August audit and the September correction artifacts carry the arguments.
          nonzero `a`- or `c`-exponent sum.
      - *What is left.* Decide `b_1(R) ∈ {0, 1, 2}`, or equivalently whether `K` kills
        `χ_a` or `χ_c`. If it is `2`, `R` is not finitely presented.
-   - *What is left.* A finitely presented Tits-(P) host needs infinite valence, or edge
+   - *What is left.* A finitely presented host with independence at every edge needs infinite valence, or edge
      stabilizers that are not finitely presented, or a positive answer to the finitely
      presented branch-group question. The second case occurs on locally finite trees: every finitely
      generated contracting `R` as above has a finitely presented host. This is no progress on the
@@ -418,7 +418,7 @@ The August audit and the September correction artifacts carry the arguments.
      presented group `V_R`. Open are:
      - which non-contracting `R` have finitely presented hosts;
      - whether some finitely presented group acts faithfully and minimally, with no fixed end,
-       on a tree of infinite valence with (P) and a nontrivial finitely generated
+       on a tree of infinite valence with independence at every edge and a nontrivial finitely generated
        edge group. There the ball fixator only contains the restricted product of
        rigid stabilizers, and the branch-type conclusion lapses.
 9. **A universal host from rewriting-system dynamics** (reframer lane sw-010,
@@ -758,7 +758,7 @@ In the bouquet case the rooted Nielsen move `s ↦ A s B` puts both root permuta
   and not contracting, and no current obstruction decides their finite presentability.
 
 *Open*: 364 recursions (20 commuting survivors, 212 non-commuting with `H` infinite,
-132 undecided). No finitely presented member, so no Boone–Higman certificate from this family yet.
+132 undecided). No finitely presented member.
 
 **September 19: the linear bouquet recursions split over a finite group, so none is finitely
 presented.** See `linear-m11-bouquet-recursions-are-not-finitely-presented`.
@@ -776,7 +776,7 @@ presented.** See `linear-m11-bouquet-recursions-are-not-finitely-presented`.
   remaining 344 open cases. All 472 linear bouquets are therefore not finitely presented.
 - The whole 62,500-member M_11 family now has no finitely presented member.
 
-*Design rule*: a finitely presented self-similar Boone–Higman host needs one of three
+*Design rule*: a finitely presented group `R` of this kind needs one of three
 things: three or more state letters, a section of weight at least 2, or a two-letter section
 cycle. In each case the aim is that no finite-order loop has a section-closed letter block.
 
@@ -809,7 +809,7 @@ recursions with any number of letters.** See
   loop with a section-closed letter block") does not describe the obstruction.
 
 *Design rule (replaces the September 19 bouquet rule)*: a finitely presented unit-weight
-polynomial host needs a loop-graph component with `rank π_1 ≥ 2`, or a cycle of lower
+polynomial group `R` needs a loop-graph component with `rank π_1 ≥ 2`, or a cycle of lower
 loops, that contains a top-degree letter and whose loops generate all of `G`. The other
 ways out are leaving (U), with a section of weight at least 2, or leaving (Poly), with
 exponential activity.
@@ -842,7 +842,7 @@ See `m11-loop-star-survivors-are-not-finitely-presented`.
   Tits hosts.
 
 *Design rule (adds to the September 19 loop-star rule)*: a finitely presented unit-weight
-polynomial host needs `Λ_S = 0`. Every exponent-sum functional must be killed by closed
+polynomial group `R` needs `Λ_S = 0`. Every exponent-sum functional must be killed by closed
 loop-graph walks whose letter sums are fixed by `M^p`. This is on top of escaping the
 loop-star obstruction. Screen with `descent.py` first; it is cheap.
 

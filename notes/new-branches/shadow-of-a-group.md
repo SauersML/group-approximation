@@ -12,7 +12,7 @@ A group with a hidden part used to be called a failure: "it is not sofic". We as
 
 ## For an expert
 
-**Definition.** Let `P` be a class of groups (finite, sofic, hyperlinear, ...). The *hidden part* `Rad_P(G)` is the set of elements that every homomorphism from `G` to a group in `P` kills. The *shadow* is `G / Rad_P(G)`. For `P` = sofic groups the shadow is the largest sofic quotient, and `G` is sofic exactly when nothing is hidden (`sofic-radical-soficization`).
+**Definition.** Let `P` be a class of groups (finite, sofic, hyperlinear, ...). The *hidden part* `R_P(G)` is the set of elements that every homomorphism from `G` to a group in `P` kills. The *shadow* is `S_P(G) = G / R_P(G)`. Other pages say *radical* or *invisible part* for `R(G)`, and *largest visible quotient* for `S(G)`; it is the same thing. For `P` = sofic groups the shadow is the largest sofic quotient, and `G` is sofic exactly when nothing is hidden (`sofic-radical-soficization`).
 
 **Theorem 1: who can hide** (`when-a-normal-subgroup-can-be-hidden`). Let `N` be a countable group. No element of `N` except 1 is hidden, in any group in which `N` is normal, if and only if
 
@@ -34,7 +34,7 @@ A group with a hidden part used to be called a failure: "it is not sofic". We as
 
 ### How the shadow behaves (sofic case)
 
-Each line is short from known theorems (Elek and Szabó: extensions of sofic groups by amenable groups, free products and limits of sofic groups are sofic).
+The full table, by ga-reduced, is `visible-quotient-permanence-table`: products, free and graph products, wreath products, amalgams, finite index, limits, for sofic and for hyperlinear groups. The lines that we use most:
 
 - *Amenable quotients hide nothing.* If `N` is normal in `G` and `G/N` is amenable, then `G` and `N` have the same hidden part. (The hidden part `H` of `N` is normal in `G`, and `G/H` is sofic-by-amenable.)
 - *Products.* The shadow of `G x H` is the product of the shadows, and the shadow of `G * H` is their free product.
@@ -49,7 +49,7 @@ If `w` is hidden, there is a constant `C` such that in every finite copy the par
 
 ## Open problems
 
-1. **Which groups are whole hidden parts?** Theorem 3 answers this for finitely generated residually finite groups. A group with trivial shadow is its own hidden part. What about the rest: is there an intrinsic description of all countable groups `N` with `N = Rad_sof(G)` for some `G`?
+1. **Which groups are whole hidden parts?** This is the main question of the programme, `sofic-radicals-are-read-off-automorphisms`. Theorem 3 answers it for finitely generated residually finite groups. A group with trivial shadow is its own hidden part. For a group `N` with trivial center the claim to decide is: `N` is the whole hidden part of some countable group if and only if it is hidden inside some countable group of its own automorphisms. "Only if" is easy. "If" is proved when the outer part of that group is sofic, and open otherwise.
 2. **The first test case.** Can a finitely generated sofic group without center be the whole hidden part of a group? By Theorem 1 its automorphism group cannot be sofic. In the example of Theorem 2 we only know that a part is hidden. Without "finitely generated" the answer is yes, by the finitary alternating group. *Attempt.* It would be enough to have a finitely generated simple sofic group `S` with a sofic group `Q` of automorphisms such that `S x| Q` is not sofic (the lemma in `finitary-alternating-group-is-a-whole-hidden-part`). A natural candidate is the alternating full group (Nekrashevych) of a minimal action of the solvable group `M` of Theorem 2 on the Cantor set. If the action is normalized by the nonsofic group and faithful for it, all is well except finite generation, for which the action of `M` must be expansive. Frisch, Seward and Zucker, https://arxiv.org/abs/2203.04875, find free flows of a countable group on which a given infinite normal subgroup acts minimally; expansiveness for the normal subgroup is what is missing.
 3. **The same for matrices.** The criterion of Theorem 1 for groups without center holds for every class `P`, but Theorem 2 and the examples with center are for sofic groups. Is there a finitely generated amenable group whose automorphism group is not hyperlinear? Which orders can a central element have that is hidden from all matrix models?
 4. **One number.** Compute the constant `C`, or any explicit upper bound, for one hidden word in one finitely presented group. We have no such number yet. It would give a concrete test with a proven gap.

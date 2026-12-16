@@ -24,7 +24,7 @@ So `N` is safe for sofic groups if and only if its center is trivial and every f
 (For sofic groups the word "countable" can be dropped for `G`; see the proof.)
 
 **Corollaries.** In the first item let `P` contain all finite groups, for example `P` = finite, sofic or hyperlinear groups.
-- *Finitely generated residually finite groups.* Let `N` be one, normal in `G`. Then `N ∩ Rad_P(G)` lies in the center of `N`. If the center of `N` is trivial, for example if `N` is free of finite rank at least 2 or the group of a closed surface of negative Euler characteristic, then `N` is safe. If the whole hidden part of a group is finitely generated and residually finite, then it is abelian. In particular a finite hidden part is abelian.
+- *Finitely generated residually finite groups.* Let `N` be one, normal in `G`. Then `N ∩ Rad_P(G)` lies in the center of `N`. If the center of `N` is trivial, for example if `N` is free of finite rank at least 2 or the group of a closed surface of negative Euler characteristic, then `N` is safe. If the whole hidden part of a countable group is finitely generated and residually finite, then it is abelian. In particular a finite hidden part is abelian.
 - *Extensions.* If `N` is safe for sofic groups and `G/N` is sofic, then `G` is sofic.
 - *Contrast, for sofic groups.* Infinite cyclic groups and all finite cyclic groups do occur as hidden parts (Deligne's and Hill's extensions, by Thom's theorem), and so does a free group of infinite rank (`free-lamp-radical-is-free`). A free group of finite rank at least 2 does not.
 

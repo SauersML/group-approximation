@@ -52,8 +52,10 @@ basis vectors of `H_*(R; k)`, with the unit class `1 ∈ H_0` included in the ba
    `P` with `H_1 = H_2 = H_3 = 0`.
 5. **Tits hosts.** Item 3 is a condition on `R`, not on the Tits host
    `(R ≀ F) *_{R×R} (R ≀ F)`. An earlier version said that it is necessary for a finitely presented
-   host too. That used a false lemma and is not proved
-   (`tree-amalgams-of-self-replicating-groups`).
+   host too. That used a false lemma, and it is not true
+   (`tree-amalgams-of-self-replicating-groups`, item 4): for `P = Alt(5)` on five points, `α = (0 1 2 3 4)` and
+   `β = (0 1)(2 3)` the host of `R = ⟨P, b⟩` is finitely presented while `H_1(R) = Z/10`. That this `R` is fully
+   self-replicating was found by a reader of this page with a small computation, which nobody has repeated.
 
 **What it kills on the Tits route of `boone-higman-conjecture`.** Every fully
 self-replicating candidate `R` with `b_1 ≥ 1` or with 2-torsion in `H_1` is not finitely

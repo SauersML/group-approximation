@@ -5,6 +5,7 @@ kind: route
 title: Proof that exponent-sum functionals certified by the linear descent test survive every relation of a unit-weight polynomial recursion, that the loops of the chain (a,a,e) survivor generate G, and that every loop-star survivor has b_1 >= 1 and is not finitely presented
 target: m11-loop-star-survivors-are-not-finitely-presented
 requires:
+  - tree-amalgams-of-self-replicating-groups
   - unit-weight-polynomial-recursions-split-over-loop-edges
   - fully-self-replicating-fp2-groups-have-odd-cyclic-h1
   - fully-self-replicating-fp-infinity-groups-are-acyclic

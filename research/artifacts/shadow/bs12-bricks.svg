@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 718 520" width="718" height="520" font-family="Helvetica, Arial, sans-serif">
+<rect width="718" height="520" fill="#ffffff"/>
+<rect x="70" y="98" width="544" height="38" fill="#e8f0f7" stroke="#8fa3b5" stroke-width="1.2"/>
+<rect x="70" y="136" width="272" height="38" fill="#e8f0f7" stroke="#8fa3b5" stroke-width="1.2"/>
+<rect x="342" y="136" width="272" height="38" fill="#e8f0f7" stroke="#8fa3b5" stroke-width="1.2"/>
+<rect x="70" y="174" width="136" height="38" fill="#e8f0f7" stroke="#8fa3b5" stroke-width="1.2"/>
+<rect x="206" y="174" width="136" height="38" fill="#e8f0f7" stroke="#8fa3b5" stroke-width="1.2"/>
+<rect x="342" y="174" width="136" height="38" fill="#e8f0f7" stroke="#8fa3b5" stroke-width="1.2"/>
+<rect x="478" y="174" width="136" height="38" fill="#e8f0f7" stroke="#8fa3b5" stroke-width="1.2"/>
+<rect x="70" y="212" width="68" height="38" fill="#e8f0f7" stroke="#8fa3b5" stroke-width="1.2"/>
+<rect x="138" y="212" width="68" height="38" fill="#e8f0f7" stroke="#8fa3b5" stroke-width="1.2"/>
+<rect x="206" y="212" width="68" height="38" fill="#e8f0f7" stroke="#8fa3b5" stroke-width="1.2"/>
+<rect x="274" y="212" width="68" height="38" fill="#e8f0f7" stroke="#8fa3b5" stroke-width="1.2"/>
+<rect x="342" y="212" width="68" height="38" fill="#e8f0f7" stroke="#8fa3b5" stroke-width="1.2"/>
+<rect x="410" y="212" width="68" height="38" fill="#d1495b" stroke="#8fa3b5" stroke-width="1.2"/>
+<rect x="478" y="212" width="68" height="38" fill="#e8f0f7" stroke="#8fa3b5" stroke-width="1.2"/>
+<rect x="546" y="212" width="68" height="38" fill="#e8f0f7" stroke="#8fa3b5" stroke-width="1.2"/>
+<rect x="104" y="364" width="544" height="38" fill="#f3efe2" stroke="#8fa3b5" stroke-width="1.2"/>
+<rect x="104" y="326" width="272" height="38" fill="#f3efe2" stroke="#8fa3b5" stroke-width="1.2"/>
+<rect x="376" y="326" width="272" height="38" fill="#f3efe2" stroke="#8fa3b5" stroke-width="1.2"/>
+<rect x="104" y="288" width="136" height="38" fill="#f3efe2" stroke="#8fa3b5" stroke-width="1.2"/>
+<rect x="240" y="288" width="136" height="38" fill="#d1495b" stroke="#8fa3b5" stroke-width="1.2"/>
+<rect x="376" y="288" width="136" height="38" fill="#f3efe2" stroke="#8fa3b5" stroke-width="1.2"/>
+<rect x="512" y="288" width="136" height="38" fill="#f3efe2" stroke="#8fa3b5" stroke-width="1.2"/>
+<rect x="104" y="250" width="68" height="38" fill="#f3efe2" stroke="#8fa3b5" stroke-width="1.2"/>
+<rect x="172" y="250" width="68" height="38" fill="#f3efe2" stroke="#8fa3b5" stroke-width="1.2"/>
+<rect x="240" y="250" width="68" height="38" fill="#d1495b" stroke="#8fa3b5" stroke-width="1.2"/>
+<rect x="308" y="250" width="68" height="38" fill="#f3efe2" stroke="#8fa3b5" stroke-width="1.2"/>
+<rect x="376" y="250" width="68" height="38" fill="#f3efe2" stroke="#8fa3b5" stroke-width="1.2"/>
+<rect x="444" y="250" width="68" height="38" fill="#f3efe2" stroke="#8fa3b5" stroke-width="1.2"/>
+<rect x="512" y="250" width="68" height="38" fill="#f3efe2" stroke="#8fa3b5" stroke-width="1.2"/>
+<rect x="580" y="250" width="68" height="38" fill="#f3efe2" stroke="#8fa3b5" stroke-width="1.2"/>
+<path d="M70 250 L70 98 L614 98 L614 250 L648 250 L648 402 L104 402 L104 250 L70 250 Z" fill="none" stroke="#14213d" stroke-width="4.5" stroke-linejoin="round"/>
+<circle cx="70" cy="250" r="6.5" fill="#14213d"/>
+<text x="54" y="237.0" text-anchor="middle" font-size="17" fill="#14213d" font-style="italic">t</text>
+<text x="601" y="237.0" text-anchor="middle" font-size="17" fill="#14213d" font-style="italic">t</text>
+<text x="117" y="275.0" text-anchor="middle" font-size="17" fill="#14213d" font-style="italic">t</text>
+<text x="664" y="275.0" text-anchor="middle" font-size="17" fill="#14213d" font-style="italic">t</text>
+<text x="54" y="199.0" text-anchor="middle" font-size="17" fill="#14213d" font-style="italic">t</text>
+<text x="601" y="199.0" text-anchor="middle" font-size="17" fill="#14213d" font-style="italic">t</text>
+<text x="117" y="313.0" text-anchor="middle" font-size="17" fill="#14213d" font-style="italic">t</text>
+<text x="664" y="313.0" text-anchor="middle" font-size="17" fill="#14213d" font-style="italic">t</text>
+<text x="54" y="161.0" text-anchor="middle" font-size="17" fill="#14213d" font-style="italic">t</text>
+<text x="601" y="161.0" text-anchor="middle" font-size="17" fill="#14213d" font-style="italic">t</text>
+<text x="117" y="351.0" text-anchor="middle" font-size="17" fill="#14213d" font-style="italic">t</text>
+<text x="664" y="351.0" text-anchor="middle" font-size="17" fill="#14213d" font-style="italic">t</text>
+<text x="54" y="123.0" text-anchor="middle" font-size="17" fill="#14213d" font-style="italic">t</text>
+<text x="601" y="123.0" text-anchor="middle" font-size="17" fill="#14213d" font-style="italic">t</text>
+<text x="117" y="389.0" text-anchor="middle" font-size="17" fill="#14213d" font-style="italic">t</text>
+<text x="664" y="389.0" text-anchor="middle" font-size="17" fill="#14213d" font-style="italic">t</text>
+<text x="342.0" y="88" text-anchor="middle" font-size="17" fill="#14213d" font-style="italic">a</text>
+<text x="376.0" y="424" text-anchor="middle" font-size="17" fill="#14213d" font-style="italic">a</text>
+<text x="631.0" y="241" text-anchor="middle" font-size="17" fill="#14213d" font-style="italic">a</text>
+<text x="87.0" y="270" text-anchor="middle" font-size="17" fill="#14213d" font-style="italic">a</text>
+<text x="359.0" y="40" text-anchor="middle" font-size="20" fill="#14213d" font-weight="bold">20 letters on the outside, 30 bricks inside</text>
+<text x="359.0" y="470" text-anchor="middle" font-size="15" fill="#14213d">Each brick is one use of the relation. Red bricks are the few places where it fails.</text>
+<text x="359.0" y="494" text-anchor="middle" font-size="15" fill="#14213d">With 4n+4 letters the loop encloses 2(2^n - 1) bricks, so rare red bricks lie inside almost every long loop.</text>
+</svg>
