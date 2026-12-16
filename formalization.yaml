@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    FILL: title of the result, at most 300 characters; this is the public entry title
+  description: >-
+    FILL: the public abstract, at most 10,000 characters. Who asked the question
+    and where it is printed; the answer; the idea of the proof in two or three
+    sentences; what the compared theorem states; the axioms it uses. End with who
+    wrote this text. Claim to be first only if the search is recorded below.
+  # People only. Never list an AI model, agent or tool in these two fields.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: ["FILL: one to eight codes such as math.GR"]
+  msc2020: ["FILL: up to eight codes such as 20F65, or make the list empty"]
+
+# This list is for a question answered here for the first time: one entry with
+# `type: original-proof` and `relationship: other`, every other entry
+# `background` or `other`. If the result was published before, delete the
+# original-proof entry and give the source `formalizes`, `adapts` or
+# `independently-proves` instead. The two forms cannot be mixed.
+sources:
+  - title: "FILL: the result, as a title"
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: "FILL: the AI system, for example Claude (Anthropic)"
+        role: >-
+          FILL: what it did, truthfully: found the argument, wrote the Lean
+          proof, wrote the prose
+    note: >-
+      FILL: where and when the argument was first committed (commit and UTC
+      time); the literature search: what was opened, which search terms, the
+      date, the newest paper checked; what was not checked. Say "no earlier
+      answer was found", never "this is the first".
+
+  - title: "FILL: the paper or problem list that prints the question"
+    authors: ["FILL: its authors"]
+    year: "FILL: year"
+    type: paper
+    id: "FILL: https://arxiv.org/abs/... or https://doi.org/..."
+    location: "FILL: section, question number, page, arXiv version"
+    relationship: background
+    note: >-
+      FILL: the question word for word. If somebody else posed it, add them here
+      under `contributors` with the role problem-proposer.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    FILL: what GkpCommuting/Challenge.lean states and GkpCommuting/Solution.lean proves,
+    and what is not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: GkpCommuting.main_result
+      file: GkpCommuting/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-gkp-commuting.json
+
+automation:
+  methods:
+    - method: agent
+      models: ["FILL: the models used"]
+      framework: Claude Code
+      tool_setup: >-
+        FILL: tools used, for example Claude Code agents with the Cairn proof
+        tool, Lean compiled on GitHub Actions
+  notes: >-
+    FILL: who directed the work, what the agents did, what a person did.
+
+fidelity:
+  divergences: >-
+    FILL: every difference between the printed question and the Lean statement,
+    or "None known." These must agree with the Scope section of
+    GkpCommuting/Challenge.lean.
+
+review:
+  status: "FILL: agent-reviewed if a separate agent compared the statement with the question, otherwise unchecked"
+  notes: >-
+    FILL: which reviews took place, by whom, of what. No human expert has
+    reviewed this work.
+
+alignment:
+  namespace: GkpCommuting
+  statements:
+    - source: "FILL: the question, with its number and page"
+      lean: GkpCommuting.main_result
+      module: GkpCommuting.Challenge
+      status: proved
+      note: "FILL: how the two correspond, and any qualification"
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib. FILL: people whose ideas are used, or delete this
+  sentence.
