@@ -41,15 +41,21 @@ g(pu) = p' k(u)   for all u in X^omega,   with p' in X* and k in S(X) depending 
    Juschenko and Muliarchyk, arXiv:2610.25415, Theorem 6.1 and Corollary 6.4 (18 October 2026). The proof here reproves it and uses
    their random pointer model.
 
-**What is new.** The pointer model alone does not carry `G`: an element of `G` changes the pointer
+**What is new.** The pointer model alone does not carry `G`: an element of `G` can change the pointer
 structure at infinitely many places. The new ingredient is a random stopping mark on the cells. Every
 element is applied only down to the first mark on each path. On states without marks near the root this
 truncation is exactly multiplicative, and subexponential activity is what guarantees that only finitely many changes are left.
 
-**Where it stops.** For finite automata of exponential activity, once the marks are rare enough, which
-the proof needs, the truncated element still changes infinitely many places with positive
-probability. There the proof says nothing, and soficity of `V_d(G)` is open here. What the proof uses of `k` is only that the tree `{w : k|_w != 1}` is almost surely
-cut to a finite one by independent marks of any positive density. Subexponential growth is sufficient
-for this, not necessary.
+**Where it stops.** If `k` is a state of exponential activity in a finite automaton and the marks are rare
+enough, then with positive probability the truncated `k` still changes infinitely many places. The proof
+needs rare marks, so it does not apply. Soficity of `V_d(G)` is then not decided here in general, though it can
+hold for other reasons. For example let `d = 2` and let `k` flip every letter, so `theta_k(m) = 2^m`. The
+homeomorphism `y_1 = x_1`, `y_(i+1) = x_i + x_(i+1)` mod 2 turns `k` into the flip of the first letter and turns
+prefix replacements followed by powers of `k` into prefix replacements one letter deeper, so `V_2(<k>)` embeds in
+`V_2` and is sofic. (Bleak, Donoven and Jonusas, arXiv:1410.8726, show that such letterwise groups `V_n(G)`,
+`G <= S_n`, are isomorphic to `V_n` exactly when `G` acts freely on the letters.)
+
+What the proof needs of `k` is only that independent marks of any positive density almost surely cut the tree
+`{w : k|_w != 1}` to a finite one. Subexponential growth is sufficient for this, not necessary.
 
 Literature checked 2026-12-15: no statement on soficity of Röver–Nekrashevych groups was found.

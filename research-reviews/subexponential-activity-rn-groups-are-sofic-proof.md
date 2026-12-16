@@ -27,6 +27,13 @@ The corollary was corrected, and the verdict above is for the corrected text. Af
 the second referee was changed: the paragraph "Where it stops", the words "groupoid action" in the claim, two
 definitions made explicit in Section 0, and theorem and section numbers in the credits.
 
+**Correction after landing (2026-12-15).** The first referee compared the corrected files with the draft, confirmed that
+Sections 0 to 4 of the proof are unchanged, and found the examples, activity bounds and credits correct. It also found a
+false sentence in the claim's paragraph "Where it stops", which called soficity open for all finite automata of
+exponential activity. The letterwise flip on two letters is a counterexample. The second referee had not caught this.
+The paragraph was replaced along the lines the first referee proposed. The theorem, its corollaries and the proof file
+were not affected.
+
 A third checker tested Lemmas 1 and 2 by exact computation but was cut off by a usage limit before it reported. Its
 logs contain three lines marked as counterexamples. They came from a computing budget that ran out inside the
 test: the later version of the program separates that case, and on the same seeds all checks hold. A further run by

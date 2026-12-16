@@ -1,8 +1,9 @@
 # Soficity of V_d(G) beyond subexponential activity: what was tried (2026-12-15)
 
 Lane ga-positive. Nothing here is reviewed; these are working notes, not claims. The established case is
-`subexponential-activity-rn-groups-are-sofic`. Open: `V_d(G)` for a self-similar `G` of exponential activity, for
-example `Z^2` with an expanding integer matrix, the lamplighter group, free groups, or a Kazhdan group.
+`subexponential-activity-rn-groups-are-sofic`. Not decided there: `V_d(G)` for a self-similar `G` of exponential activity, for
+example `Z^2` with an expanding integer matrix, the lamplighter group, free groups, or a Kazhdan group. Some groups of
+exponential activity are sofic for other reasons, for example the group flipping every letter; see the claim.
 
 Notation: `k^(v)` is the element acting as `k` in `G` on the cylinder of `v`. The basic relation is
 `k^(v) = pi * prod_x (k|_x)^(vx)`, with `pi` in `V_d` permuting the children of `v` as `k` does.
