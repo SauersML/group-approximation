@@ -1,13 +1,13 @@
 VERDICT: correct
-REVIEWER: struct-ref-floor-a
+REVIEWER: struct-ref-floor-h
 PROVER: survey-structure
 
-One fresh AI referee, started by the prover, saw only the statement and the proof and was asked to break them. No human expert has read this.
+Second version of part 1 (16 December 2026): `S` need only be symmetric and contain 1, the products of its elements need not lie in it, and different elements are separated directly. A fresh AI referee, started by the prover, saw only the statement and the proof of this version and was asked to break them. No human expert has read this.
 
-First verdict: a gap at the endpoint `e = 0` of part 1 only; for `0 < e <= 1/100`, and for parts 2 and 3, correct. Part 1 is now stated for `0 < e <= 1/100`, which is the repair the referee proposed. So the verdict above is for the repaired text; the referee was not asked to read it again.
+Checked by hand: every triple that is used lies in `S^3`; steps 0 to 4 with all constants (at `e = 1/100` the referee finds 12.94, 5.15, 11.96 and 18.8 where the proof has 14, 5.3, 12 and 19); order of factors and adjoints in step 3; `u_1 = 1`; the passage to one matrix size; both directions of part 2; part 3.
 
-Checked by hand: the exponents and Hölder's inequality on both edges of the strip; the Poisson density (value 0.1312 at the ends); the triples used and that they lie in `S`; the order of factors; all constants (the referee finds 9.1 where the proof has 17 in step 3); the identity and inequality for spectral projections; the passage to one matrix size; both directions of part 2; part 3; the trivial group and the group of order 2.
+Repaired after the report, by the referee's own proposal and not read again: in the converse of part 2, a remark on passing from distances to traces was not enough (making traces real does not make them small); it now uses tensor powers of the direct sum with the identity. The case `q > 3` is mentioned in part 3.
 
-Wording changed after the report: the range where the bound says something, existence of groups that are not hyperlinear, "least possible weight", the link to Pestov's definition.
+Not checked: the original texts of the inequalities of Powers and Størmer, Birman, Koplienko and Solomyak, Ando, and Ball, Carlen and Lieb; the numbering in Pestov's paper; the search for earlier versions.
 
-Not checked: the original texts of the inequalities of Powers and Størmer, Birman, Koplienko and Solomyak, Ando, Connes, and Ball, Carlen and Lieb; the search for earlier versions.
+The first version, for `S = F F`, was read by another fresh AI referee (struct-ref-floor-a), who found a gap at `e = 0` only, which was repaired.

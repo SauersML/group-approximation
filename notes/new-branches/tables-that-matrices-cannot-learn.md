@@ -8,11 +8,11 @@ Take a multiplication table and hide it. Somebody hands you three elements `x, y
 
 There are two honest ways and one lazy way to be right.
 
-- **Represent.** Find matrices that multiply like the group. This costs nothing extra, but needs large blocks.
+- **Represent.** Find matrices that multiply like the group. If the group has them, this costs nothing extra, but the blocks may have to be large.
 - **Mix.** Use many small blocks and average. Each is wrong, and the errors cancel. This works, but the entries must be larger.
 - **Memorise.** Give every line of the table a small room of its own. This always works, for every table, and the entries must be very large.
 
-So the interesting quantity is not the size of the matrices. It is their **weight**: how large the numbers in the matrices have to be. The question of this page: *what does a table cost, if size is free?*
+So the interesting quantity here is not the size of the matrices. It is their **weight**: how large the numbers in the matrices have to be. The question of this page: *what does a table cost, if size is free?*
 
 ![Two multiplication tables with 60 rows and 60 columns, side by side. The table of the cyclic group is made of even stripes; weight 1 holds all of it. The table of A5 is a patchwork; weight 1 holds at most 59 percent of it.](two-tables.svg)
 
@@ -28,7 +28,7 @@ Why the third power? Three matrices are multiplied. For every power below 3 memo
 
 ## What we can prove
 
-**1. Weight 1 means imitation** (`matrix-scores-fit-a-group-iff-hyperlinear`). If matrices of weight 1 answer all questions with an error at most `e`, then unitary matrices that imitate the group can be read off from them, with an error of about `e^(1/8)`. The size does not enter. So a countable group can be answered at weight 1, as well as we like on every finite set, exactly if it is *hyperlinear*. We know since 2026 that some groups are not. For such a group some finite list of questions has an **error floor**: no size of the matrices gets below it.
+**1. Weight 1 means imitation** (`matrix-scores-fit-a-group-iff-hyperlinear`). If matrices of weight 1 answer all questions with an error at most `e`, then unitary matrices that imitate the group can be read off from them, with an error of at most `25 e^(1/8)`. (So the bound speaks only about very good answers, with `e` below about `6.5e-12`.) The size does not enter. So a countable group can be answered at weight 1, as well as we like on every finite set, exactly if it is *hyperlinear*. We know since 2026 that some groups are not. For such a group some finite list of questions has an **error floor**: no size of the matrices gets below it.
 
 **2. Small blocks cannot be replaced by many blocks** (`quasirandom-groups-need-large-matrix-blocks`). Let `G` be a finite group with `n` elements, and let `D` be the smallest dimension of a nontrivial irreducible representation. Average over as many blocks of size `k` as you like, with weight `w`. Then some answer is wrong by at least
 
@@ -58,7 +58,7 @@ The search climbs from random starts, so the numbers are what was found, not pro
 
 ## Three open problems
 
-1. **A number.** Find an explicit group and a list of at most 1000 elements for which weight 1 leaves an error of at least 1/100 at every size (`matrix-networks-have-an-error-floor`).
+1. **A number.** Find an explicit group and a list of at most 1000 elements for which weight 1 leaves an error of at least 1/100 at every size (`matrix-networks-have-an-error-floor`). *What we have:* a list without a number. Take the 134 elements of Brin's group `2V` that occur in a certain table with 144 cells (`smallest-table-only-nonsofic-groups-fill`), their inverses and 1 included. They have an error floor (`list-of-134-elements-has-an-error-floor`), but the proof is by contradiction and does not say how high it is.
 2. **Can the price be unbounded?** Is there a finitely generated group for which `w` tends to infinity along the balls (`memorising-price-tends-to-infinity-for-some-group`)? *A way in:* tensor products show `w(S x S') <= w(S) w(S')`. If for one finite set `S` in one group `G` the prices of `S, S x S, S x S x S, ...` are unbounded, the answer is yes, because all powers of `G` lie together in one finitely generated group. For a group that is not hyperlinear, some `S` has `w(S) > 1`. Does repeating the question multiply the price?
 3. **Is memorising ever the best way?** Is there a group for which the price of balls grows like a power of the number of elements (`memorising-price-grows-like-a-power-for-some-group`)?
 
