@@ -260,3 +260,10 @@ The move list is the one printed in Shehper et al., arXiv:2408.15332v2,
       1, with all `r_i(h)` very close to 1, may bound the number of moves from below. This
       would not separate classes.
     - Checked by hand by a second agent (`big-white`); no human expert has read it.
+
+12. **Field theories of 2-complexes (ga-cite-exist, 2026-12-16). Dead end, proved. Not continued.** See `field-theories-of-2-complexes-see-simple-homotopy`.
+    - *Idea (Quinn, 1992).* A topological field theory of 2-complexes that vanishes on the 2-sphere could give
+      different numbers to simple homotopy equivalent complexes.
+    - *Why it is blind.* With values in vector spaces, super vector spaces, or one of the known well-behaved symmetric
+      tensor categories, such a theory sees the relators only modulo `[N, N]`, where `N` is their normal closure. Simple
+      homotopy equivalent complexes have, after moves, relators that agree modulo `[N, N]`.
