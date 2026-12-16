@@ -32,6 +32,7 @@ abstract and introduction only; the proof was not read here.)
 ## The construction
 
 Shuoxing Zhou (ENS), *ICC Property (T) Groups without W\*-Superrigidity*,
+[arXiv:2608.02327](https://arxiv.org/abs/2608.02327),
 manuscript read 2026-08-19; obtained with assistance from GPT-5.6 Sol,
 independently of and concurrently with an OpenAI Astra construction announced
 2026-08-01, cited there as chapter 4 of the same release whose nonsoficity
