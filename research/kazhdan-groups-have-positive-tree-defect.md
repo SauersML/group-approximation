@@ -27,6 +27,6 @@ its orbits into finite classes, and an infinite group with (T) cannot do that.
 subrelations (arXiv:1509.00247, Proposition 3.3(1)). With Adams--Spatzier this excludes increasing sequences of forests. Approximately treeable groups have defect zero. Added here: the statement for reroutings, which need not come from
 forests. We found no earlier source (searches of 2026-12-16, not exhaustive).
 
-**Open.** Is `td` positive for the semidirect product of `Z^2` with `SL_2(Z)`? By Gaboriau and Tucker-Drob its free actions with ergodic `Z^2` cannot be approximated by smaller relations.
+**Relative property (T) is not enough.** The semidirect product of `Z^2` with `SL_2(Z)` has defect zero, although it is not approximately treeable: see `amenable-kernels-keep-tree-defect-zero` and `defect-zero-does-not-imply-approximately-treeable`. An earlier version of this page asked this as an open question.
 
 **Status.** Proved in `kazhdan-groups-have-positive-tree-defect-proof`.

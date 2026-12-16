@@ -32,6 +32,8 @@ of free groups of ranks `m, n >= 1` the tree defect is `(m-1)(n-1)`: of the `mn`
 3. If `G` is approximately treeable, then `td(P) = 0`. This includes amenable groups, and groups with an approximately treeable normal subgroup and amenable quotient.
 4. If `G` has a finite reducible presentation without proper powers, or one relator, then `td(P) = 0` (Son, Proposition 8.1 and Section 7).
 
+Groups with defect zero are closed under extensions by amenable groups on both sides: see `amenable-kernels-keep-tree-defect-zero`.
+
 **What it means.**
 - `F_2 x F_2` is residually finite, so sofic, and still one of its four squares must be broken. So a small defect is a reason to be sofic, not the only one.
 - Let `G` be infinite with property (T) and a finite 2-dimensional `K(G,1)`. Then `b_2^(2)(G) = 1 + b_2(G)`, so at least one 2-cell per vertex is broken.
@@ -41,7 +43,7 @@ of free groups of ranks `m, n >= 1` the tree defect is `(m-1)(n-1)`: of the `mn`
 
 **What is known and what is added.** Approximately (or almost) treeable groups were introduced by R. Lyons; that their `b_n^(2)` vanish for `n >= 2` is due to Gaboriau
 (arXiv:math/0405458, Theorem 0.8). Amenable extensions: Goldbring--Seward--Tucker-Drob, arXiv:2507.03195, Lemma 7.2. Statements 1 and 4 are Son's. Added here: the count of broken 2-cells as
-an invariant of the presentation, the lower bound for each presentation, and the exact values. We found no earlier source for these (searches of 2026-12-16, not exhaustive). Whether defect zero implies
-approximately treeable is not known to us.
+an invariant of the presentation, the lower bound for each presentation, and the exact values. We found no earlier source for these (searches of 2026-12-16, not exhaustive). Defect zero does not imply
+approximately treeable: see `defect-zero-does-not-imply-approximately-treeable`.
 
 **Status.** Proved in `broken-2-cells-at-least-second-l2-betti-number-proof`.

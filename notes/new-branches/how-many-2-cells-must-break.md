@@ -1,6 +1,6 @@
 # How many 2-cells must break before a group looks like a tree?
 
-Two pages by op-twodim, 16 December 2026. Every statement marked with a page name is proved there, and each of these proofs has been read by one fresh reader.
+Two pages by op-twodim, 16 December 2026. Every statement marked with a page name is proved there, and each of these proofs has been read by one fresh reader. One exception: the short proof that approximately treeable groups have the Haagerup property (item 6) was proposed by its only reader.
 
 ## The picture
 
@@ -26,15 +26,17 @@ Examples. In the plane (the group `Z^2`) all squares can be saved except a share
 3. *Upper bound by pivots.* If the relators have leading edges in an order, with different generators, all their 2-cells can be saved at once (`leading-edges-save-2-cells`). This contains one relator, reducible presentations, mapping tori and trees of commuting generators.
 4. *Coherence.* For virtually RFRS groups of dimension at most two, `td = 0` means the same as coherent (`coherent-rfrs-2-groups-are-approximately-treeable`; the main part is a theorem of S. Fisher and P. Sanchez-Peralta).
 5. *Hyperbolic examples with an exact positive value* (`mapping-torus-presentations-have-sharp-tree-defect`).
-6. *Limits.* For infinite groups with property (T) the defect is positive, also when all L2-Betti numbers vanish, as for `SL_3(Z)` (`kazhdan-groups-have-positive-tree-defect`).
+6. *Extensions.* If `N` is an amenable normal subgroup and `G/N` has defect zero, then `G` has defect zero, so it is sofic (`amenable-kernels-keep-tree-defect-zero`). For sofic quotients in general this fails: Kun and Thom have groups that are not sofic, with abelian kernel and residually finite quotient. So defect zero
+   is a stronger kind of soficity that survives such extensions. It is weaker than being close to a tree in the usual sense: the semidirect product of `Z^2` with `SL_2(Z)` has defect zero and is not approximately treeable (`defect-zero-does-not-imply-approximately-treeable`).
+7. *Limits.* For infinite groups with property (T) the defect is positive, also when all L2-Betti numbers vanish, as for `SL_3(Z)` (`kazhdan-groups-have-positive-tree-defect`).
 
 ## Three open problems
 
 1. **Dimension two.** Is `td = b_2^(2)` for every finite aspherical 2-complex? If yes, all groups with such a complex and `b_2^(2) = 0` are sofic, and Gaboriau's question on cost has the answer yes for all these groups. A smaller step: a group with a finite
    aspherical 2-complex, `b_2^(2) = 0`, and no presentation with pivots (`tree-defect-equals-second-l2-betti-in-dimension-two`).
 2. **A number for `SL_3(Z)`.** The proof for property (T) gives a positive bound but no useful value. How large is `td` for a standard presentation?
-3. **Between the two reasons.** Is `td` positive for the semidirect product of `Z^2` with `SL_2(Z)`? All its L2-Betti numbers vanish, its cost is 1, and it does not have property (T). So none of the statements above gives a positive bound. What is known: its free actions with ergodic `Z^2`
-   cannot be approximated by smaller relations (Gaboriau--Tucker-Drob, arXiv:1509.00247). Detours need not come from smaller relations, so this does not settle it. Our proof for property (T) makes all detours shorter at once; here the same step works only in the directions of `Z^2`.
+3. **Which quotients are safe?** Let `Q` be a group such that every group with amenable kernel and quotient `Q` is sofic. Does `Q` have defect zero? The first case that we cannot decide is the product of two free groups of rank two: it has defect 1 in the standard presentation, and we do not know
+   if all groups with amenable kernel and this quotient are sofic.
 
 ## Who else could use it
 
@@ -43,6 +45,6 @@ People who compute cost and L2-Betti numbers (an upper and a lower bound in one 
 ## What was known before
 
 Treeable and almost treeable groups (Adams, Pemantle--Peres, Lyons, Gaboriau; Goldbring--Seward--Tucker-Drob); that almost treeable groups have `b_n^(2) = 0` for `n >= 2` (Gaboriau); that infinite groups with property (T) are not treeable (Adams--Spatzier); the cutting method (Poulin--Wrobel) and its use for
-soficity (Son). The number `td` itself, and statements 1 to 3, 5 and 6 in this form, we did not find in print (searches of 16 December 2026, not exhaustive).
+soficity (Son). The number `td` itself, and statements 1 to 3 and 5 to 7 in this form, we did not find in print (searches of 16 December 2026, not exhaustive).
 
 A caution: `td` depends on the presentation. Whether it is zero depends only on the group.
