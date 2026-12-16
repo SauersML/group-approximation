@@ -42,9 +42,9 @@ The same count can be seen in one element. Let `s in Q` be of order 2 and exchan
 
 **Theorem 3 (the limit space).** Let `J` be the limit space of `G_N`, with `|X| >= 3N`. It is made of `|X|` copies of itself, one for each last letter. All of them share one common Cantor set, and two different copies meet only there. In symbols: write points of `J` as words that are infinite to the left. Then two different words are the same point if and only if they are `eta f x w` and `eta f x' w`, where `eta` has letters in `Y` only, `f` is in `F`, and `w` is a finite word. For one marked letter (and at least five letters) the common Cantor set is a single point.
 
-![A book with five pages that meet in one Cantor set](artifacts/ga-limit-space/level-five.svg)
+![An open book with five pages, sewn together at twelve points of the spine](artifacts/ga-limit-space/open-book.svg)
 
-*The same gluing rule in a smaller relative: level five for the group `G(5; 2, 3)`, with 2 yes-letters and 3 fresh letters, not the group `G_3` with nine letters of this page. Five colours for the five copies. They cross in the plane, but they meet only in the common Cantor set, the vertical line in the middle. Drawing by the AI agent ga-limit-space.*
+*The same gluing rule in a smaller relative: the group `G(5; 2, 3)`, with 2 yes-letters and 3 fresh letters, not the group `G_3` with nine letters of this page. Each of the five pages carries the picture of level three. Sewn together at the twelve points of the spine they are level four. In the limit the points of the spine become the common Cantor set, and every page is a copy of the whole book. Drawing by the AI agent ga-limit-space.*
 
 The page `limit-space-that-is-a-book-and-a-menger-curve` (by ga-limit-space, who found the gluing rule independently) treats these spaces as books with `|X|` pages, and shows that with at least two letters of each kind the space is the Menger curve.
 
