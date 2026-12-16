@@ -70,13 +70,13 @@ There is a price to pay. The list of 232 equations gives a game with 232 and 191
 | this page | 232 | 191 | infinite from finite | `10^-440` |
 | this page, three unknowns in each equation as in the line before last | 414 | 379 | infinite from finite | `10^-440` |
 
-The last two margins are errors in the equations. The margin in a game is another number. In the game where one player gets an equation and the other an unknown in it, all pairs equally likely, finite strategies lose with probability at least `10^-1771` (`matrix-gap-of-a-linear-system-bounds-its-game`). As a game with single yes/no answers and payments `1` and `-1` the second list has 2035 questions (`linear-systems-as-yes-no-games-with-unit-payments`). For the game with three and four questions we have no number.
+The last two margins are errors in the equations. The margin in a game is another number. In the game where one player gets an equation and the other an unknown in it, all pairs equally likely, finite strategies lose with probability at least `10^-1771` (`matrix-gap-of-a-linear-system-bounds-its-game`). As a game with single yes/no answers and payments `1` and `-1` the second list has 2035 questions (`linear-systems-as-yes-no-games-with-unit-payments`). In the game with three and four questions, all twelve pairs equally likely, finite strategies lose with probability at least `10^-1880` (`explicit-gap-for-the-three-by-four-game-from-2v`).
 
 ## Open problems
 
 1. **A list with fewer than 100 equations.** We made no serious effort to save equations. A first step: two of the seven pictures, 60 equations, only carry names from the first square to the second. One conjugation does the same and costs about four equations. We have not written this down.
 2. **Three questions for each player.** The magic square is such a game, and it needs only 4 x 4 matrices. Is there a `3 x 3` game that needs infinity? If the rules are linear equations modulo 2, there is none: each such game that can be won at all is won with fixed answers or with the 4 x 4 matrices of the magic square, however long the answers are. So one has to look among rules that are not linear.
-3. **A number for the margin** of the list of 232 equations. *Answered on the day this page was written:* `10^-440`, by a proof that counts how often each equation is used (`explicit-gap-for-linear-systems-from-2v`). A number for the game with three and four questions is still missing.
+3. **A number for the margin** of the list of 232 equations. *Answered on the day this page was written:* `10^-440`, by a proof that counts how often each equation is used (`explicit-gap-for-linear-systems-from-2v`). The two games made from the list have numbers too, `10^-1771` and `10^-1880`. All of them are far too small to see.
 4. **A short list with a margin that one can see,** say 1000 equations and 1/1000.
 5. **Can six equations need infinity?** The lower bound comes from a complete list of the systems with at most five equations.
 

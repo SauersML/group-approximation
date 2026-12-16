@@ -27,7 +27,7 @@ If `𝒮` has `m` variables and `n` contexts, all with exactly two variables, le
 
 **Corollaries.**
 
-1. *(Separation.)* There is a game with three questions for Alice and four for Bob that has a perfect commuting-operator strategy, while all finite-dimensional strategies win with probability at most `1 - epsilon`, for one `epsilon > 0`.
+1. *(Separation.)* There is a game with three questions for Alice and four for Bob that has a perfect commuting-operator strategy, while all finite-dimensional strategies win with probability at most `1 - epsilon`, for one `epsilon > 0`. For the game made from 232 equations, `epsilon = 10^-1880` will do (`explicit-gap-for-the-three-by-four-game-from-2v`).
 2. *(Limits.)* There is a game of this shape with a perfect strategy in `C_qa` and none in finite dimension.
 3. *(Undecidability.)* For games of this shape there is no algorithm that decides whether a perfect strategy exists; this holds for each of the three models.
 4. *(Size.)* For each `h` there is a game of this shape that has perfect finite-dimensional strategies, and in each of them both local dimensions are at least `64^h`.
