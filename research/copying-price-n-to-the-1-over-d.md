@@ -43,7 +43,7 @@ So an element moves every point by a bounded number of lattice steps, and the ru
 - Anyone who compares groups by embeddings: if `B` embeds in `A` and the prices have different orders, then `A` does not embed in `B`.
 
 **Open.**
-- Is `A_2` amenable, or does it have the Haagerup property? Then `sqrt(N)` in the theorem on proper actions would be attained up to a constant.
+- Open, not continued: is `A_2` amenable, or does it have the Haagerup property? Then `sqrt(N)` in the theorem on proper actions would be attained up to a constant.
 - Does `A_d`, `d >= 3`, contain a free group? Does it have a proper affine isometric action on `L^p` for some `p >= d`?
 - Which other exponents occur? Orbits that grow like `l^D` suggest `1/D`, for example `1/4` for a pattern on the Heisenberg group, and other real numbers for fractal orbits. Is there an exponent above 1?
 

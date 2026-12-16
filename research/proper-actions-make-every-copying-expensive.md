@@ -41,4 +41,6 @@ The bounds have no constant and hold for every finite generating set.
 
 **Who can use this.** Anyone who wants to show that a group is not amenable or does not have the Haagerup property: look for a short word that does one thing in many commuting copies of the group inside itself.
 
-**Open.** Is `sqrt(N)` attained, up to a constant, by a group with the Haagerup property? The candidate is `A_2` in `copying-price-n-to-the-1-over-d`. Is finite abelianization needed? For proper actions on CAT(0) cube complexes the bound is `N`, if there is an element of infinite order (`intrinsic-copying-price-of-a-group`). What holds for torsion groups?
+**Open, not continued.** Is `sqrt(N)` attained, up to a constant, by a group with the Haagerup property? The candidate is `A_2` in `copying-price-n-to-the-1-over-d`.
+
+**Open.** Is finite abelianization needed? For proper actions on CAT(0) cube complexes the bound is `N`, if there is an element of infinite order (`intrinsic-copying-price-of-a-group`). What holds for torsion groups?
