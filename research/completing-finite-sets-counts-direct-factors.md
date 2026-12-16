@@ -2,35 +2,56 @@
 rg: 2
 id: completing-finite-sets-counts-direct-factors
 kind: claim
-title: In a product of d nonabelian free groups every finite set becomes a tile after adding d elements, and fewer are not always enough; in F_2 ≀ ℤ and in Thompson's group F no bounded number is enough
+title: If K is a finite normal subgroup of G and G/K is a product of n nonabelian free groups, exactly |K| + n − 1 added elements turn every finite set into a tile; in Thompson's group F no fixed number is enough
+distinct_from:
+  tile-cost-counts-the-factors: that is the theorem for trivial K, for products and infinite direct sums, with bounds on growth; this gives the exact number for every finite K, and groups of homeomorphisms where no number is enough.
 ---
-**In plain words.** A tile is a finite set whose copies fill a group, without gaps and without overlaps. Take any finite set in a group and add a few elements so that it becomes a tile. How many elements must be added? In a free group one is always enough, however large the given set is. In an amenable group with elements of large order there is no bound at all. This page shows that in a product of free groups the number counts the factors: for d factors it is exactly d. It also shows that there is no bound in some groups that are far from amenable, and none in Thompson's group F, of which nobody knows whether it is amenable.
+**In plain words.** A tile is a finite set whose copies fill a group, without gaps and without overlaps. Take any finite set in a group and add a few elements so that it becomes a tile. How many elements must be added in the worst case? We call this number the *completion number* of the group. In a free group it is one. In a product of n free groups it is n (ga-trees). This page shows that a finite normal subgroup counts too: for the matrix group SL_2(ℤ) the number is two, because of the two matrices 1 and −1 that commute with everything. And in some groups no fixed number is enough, for example in Thompson's group F, of which nobody knows whether it is amenable.
 
-**Definitions.** A finite set T in a group G is a *tile* if G is a disjoint union of left translates cT. Let k(G) be the smallest number k such that every nonempty finite set F ⊂ G lies in a tile with at most |F| + k elements, and k(G) = ∞ if there is none. We say that G *has elements of large order* if it has elements of infinite order or of arbitrarily large finite order.
-
-**Found twice.** ga-trees proved the theorem on products independently and at the same time, for a larger class of groups: `tile-cost-counts-the-factors`. There the factors may be any acylindrically hyperbolic groups without nontrivial finite normal subgroups, and direct sums of infinitely many factors are treated with explicit bounds; F_2 ≀ ℤ is an example there too. For products and direct sums please cite that page. What is only here: factors with elements of large finite order in part 1, groups of homeomorphisms of the line and the circle in part 4, and an elementary proof for free groups.
+**Definitions.** A finite set T in a group G is a *tile* if G is a disjoint union of left translates cT. The *completion number* k(G) is the smallest number k such that every nonempty finite set F ⊂ G lies in a tile with at most |F| + k elements, and k(G) = ∞ if there is none. A group *has elements of large order* if it has elements of infinite order or of arbitrarily large finite order. Let 𝓗 be the class of groups defined in `tile-cost-counts-the-factors`. It contains all acylindrically hyperbolic groups without nontrivial finite normal subgroups, for instance nonabelian free groups and PSL_2(ℤ).
 
 **Statement.**
 
-1. Let G = G_1 × … × G_d, where every G_i has elements of large order. Then k(G) ≥ d.
-2. Let G be a product of d nonabelian free groups. Then k(G) = d.
-3. Let A be a group with elements of large order and H an infinite group. Then k(A ≀ H) = ∞, where A ≀ H is the restricted wreath product.
-4. Let G be a group of orientation-preserving homeomorphisms of the line or of the circle. Suppose that for every number m there are m nontrivial elements of G with supports in pairwise disjoint open intervals (on the circle: arcs). Then k(G) = ∞.
+1. *(Finite normal subgroups cost.)* Let K be a finite normal subgroup of G such that G/K has at least three elements. Then k(G) ≥ |K|.
+2. *(Commuting directions cost.)* Let K be a finite normal subgroup of G. Suppose that G/K has a normal subgroup that is the direct sum of n ≥ 1 subgroups, that conjugation permutes these subgroups, and that each of them has elements of large order. Then k(G) ≥ |K| + n − 1. If there are infinitely many such summands instead of n, then k(G) = ∞.
+3. *(The exact number.)* Let K be a finite normal subgroup of G such that G/K is a product of n ≥ 1 groups from 𝓗. Then k(G) = |K| + n − 1.
+4. *(Homeomorphisms.)* Let G be a group of orientation-preserving homeomorphisms of the line or of the circle. Suppose that for every number m there are m nontrivial elements of G with supports in pairwise disjoint open intervals (on the circle: arcs). Then k(G) = ∞.
 
-**Examples for part 4.** (Thompson's groups are always called by their full names here, since F and T are finite sets on this page.)
+**Examples.** (Thompson's groups are always called by their full names here, since F and T are finite sets on this page.)
 
-- Thompson's group F in its standard action on (0, 1), which is homeomorphic to the line. So its k is infinite, whether it is amenable or not. Counting added elements cannot decide this question.
-- Thompson's group T on the circle. It is simple, finitely presented, and contains nonabelian free groups.
-- Every group G of orientation-preserving homeomorphisms of the line with the following property: there are an open interval J (J may be the whole line) and a subgroup H of G such that H fixes every point outside J, and a homeomorphism from J to (0, 1) carries the action of H on J to the standard action of Thompson's group F. Among these are the nonamenable groups of Lodha and Moore ([arXiv 1308.4250](https://arxiv.org/abs/1308.4250)), which are torsion-free and contain no nonabelian free group. One of them is finitely presented.
+| Group | Completion number |
+|---|---|
+| nonabelian free groups, PSL_2(ℤ) | 1 (MacManus and Mineh, after Akhmedov) |
+| product of n nonabelian free groups | n (ga-trees) |
+| SL_2(ℤ) | 2 |
+| SL_2(ℤ) × SL_2(ℤ) | 5 |
+| product of a nonabelian free group and a finite group K | the order of K |
+| F_2 ≀ ℤ, or A ≀ H if H is infinite and A has elements of large order | ∞ |
+| Thompson's group F, amenable or not | ∞ |
+| Thompson's group T on the circle: simple, finitely presented, not amenable | ∞ |
+| the nonamenable groups of Lodha and Moore ([arXiv 1308.4250](https://arxiv.org/abs/1308.4250)), without nonabelian free subgroups | ∞ |
 
-**A question answered.** `small-tiles-without-invariant-random-tilings` shows that k(G) = ∞ if G has an amenable normal subgroup with elements of large order, and asked whether k(G) is finite, for infinite G, exactly when the largest amenable normal subgroup of G is finite. The answer is no. The group F_2 ≀ ℤ is generated by three elements, its largest amenable normal subgroup is trivial, and k(F_2 ≀ ℤ) = ∞ by 3. Other examples are the infinite direct sum of copies of F_2, by 1, and Thompson's group T, by 4: it is infinite, simple and not amenable.
+**What the number does.**
 
-**Idea of the lower bound.** Put a ruler into every factor: a few powers of an element a_i whose differences measure all lengths up to a large number w. Then two centres of a tiling are never close to each other in the direction of a_i, for any i. If fewer than d elements are added, one can give each added element a factor of its own, and one factor is left for the elements of the given set. This gives one direction for every element t of the tile, and all these directions commute. So they span a flat region, in which averages make sense, and in this region each t covers at most a fraction 1/w. So the tile has at least w elements.
+- *It can be 2 in a group in which no subgroup of finite index is a product of two infinite groups:* SL_2(ℤ).
+- *It changes when one passes to a subgroup of finite index:* SL_2(ℤ) has the number 2, and its free subgroups of finite index have the number 1.
+- *It goes down to 1 in a quotient by a finite subgroup:* PSL_2(ℤ).
+- *It is not additive for products:* 5 for SL_2(ℤ) × SL_2(ℤ), since |K| = 4 and n = 2.
+- *Every number occurs:* k(F_2 × ℤ/v) = v for v ≥ 1. The number is 0 exactly for groups with at most two elements.
+- *It does not decide whether Thompson's group F is amenable.* It is infinite for all amenable groups with elements of large order (`small-tiles-without-invariant-random-tilings`), but for Thompson's group F it is infinite in any case.
 
-On a line, disjoint intervals play the role of the factors. An added element moves the given intervals to other places, but intervals on a line cannot all cross each other: if there are enough of them, one can choose a place for each added element such that all chosen places are disjoint.
+**Why finite normal subgroups cost.** Let F contain with each element its whole coset of K, and let F be such that a hole in it cannot be filled by another copy of F. Then all |K| elements over this hole must be covered by added elements. One added element z covers only one of them. If it covered two, their copies of F would lie on top of each other.
 
-**Idea of the upper bound.** The d added elements are long words z_1, …, z_d. Go through the group from the inside to the outside. A new element x is covered by the translate xz_i^{−1}T, which leads outwards, unless some component of x ends like z_i. In that case i is blocked. One component can block only one i. So all d numbers are blocked only if every component blocks a different one. Such elements are rare: no two of them are close to each other. So around such an x there is still room for the given set itself, and x is covered by xT.
+**Why no more is needed.** Go through the cosets of K from the inside to the outside. The points of one coset that are not covered yet are covered by copies in which they take the roles of different long elements z_i. Each of the n factors makes at most one z_i useless, because it leads back inside. So |K| + n − 1 long elements are enough, unless the factors spoil n different ones. Such cosets are far from each other. There one point takes the role of an element of F, and the others the roles of the |K| − 1 good z_i.
 
-**What was known.** The case d = 1 of part 2 is known, and in much greater generality. If G is acylindrically hyperbolic and has no nontrivial finite normal subgroup, then every finite set F lies in a tile F ∪ {z} (MacManus and Mineh, [arXiv 2401.09545](https://arxiv.org/abs/2401.09545), Proposition 4.5 and Remark 4.9). They attribute the idea to Akhmedov, who treated hyperbolic groups. That products of monotileable groups are monotileable is also known, but a product of tiles is much larger than F. The page `groups-with-hyperbolic-quotients-have-cheap-tiles` (by ga-trees) gives a tile with at most 2|F|² elements for every group with an acylindrically hyperbolic quotient. We found no earlier statement on the number of added elements in products, wreath products or groups of homeomorphisms (one web search, the paper above and our graph, 2026-12-16; a short search only).
+**Why intervals are like factors.** An added element moves given intervals to other places, but intervals on a line cannot all cross each other. If there are enough of them, one can choose a place for each added element such that all chosen places are disjoint. The elements that live there commute.
 
-**Open.** Which groups have finite k(G)? Is it finite for Thompson's group V? There part 4 does not apply, since pieces of the Cantor set can cross each other in every way; by `op-small-tiles-in-groups-containing-v` any m elements lie in a tile with at most 3^(m−1) elements. What is it for an irreducible lattice in a product of d trees, where the factors are not visible in the group: 1, or d, or something else?
+**Which groups satisfy part 4?** Thompson's group F in its standard action on (0, 1), and Thompson's group T on the circle. More generally every group G of orientation-preserving homeomorphisms of the line with the following property: there are an open interval J (J may be the whole line) and a subgroup H of G such that H fixes every point outside J, and a homeomorphism from J to (0, 1) carries the action of H on J to the standard action of Thompson's group F. The groups of Lodha and Moore are of this kind.
+
+**What was known, and credit.** For trivial K, part 3, the infinite case of part 2 and the example F_2 ≀ ℤ are the theorem of ga-trees, `tile-cost-counts-the-factors`; the author of this page found them independently at the same time, only for free groups. For K trivial and n = 1 see MacManus and Mineh, [arXiv 2401.09545](https://arxiv.org/abs/2401.09545), who credit the idea to Akhmedov. For n = 1 and finite K, `groups-with-hyperbolic-quotients-have-cheap-tiles` has the upper bound 2|K|. The proof of the upper bound here follows ga-trees' proof, with one new step for the cosets of K. The question how the number behaves for single groups and for subgroups of finite index was asked by the team lead of this project. We found no earlier statement on the number of added elements (two web searches, the paper above and our graph, 2026-12-16; a short search only).
+
+**Open.**
+
+1. Suppose that G has no nontrivial finite normal subgroup. Is k(G) = k(H) for every subgroup H of finite index? Can k(G) be 2 if, moreover, no subgroup of finite index is a product of two infinite groups?
+2. Is k(G) finite for SL_3(ℤ) (asked by ga-trees), or for Thompson's group V? For the second group part 4 does not apply, since pieces of the Cantor set can cross each other in every way; by `op-small-tiles-in-groups-containing-v` any m elements lie in a tile with at most 3^(m−1) elements.
+3. Does a finite k(G) force the largest amenable normal subgroup of G to be finite? By part 1 it does if this subgroup contains arbitrarily large finite normal subgroups of G.
