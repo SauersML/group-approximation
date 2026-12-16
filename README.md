@@ -76,7 +76,8 @@ It is also Problem 2.32 of V. V. Bludov, A. M. W. Glass, V. M. Kopytov and N. Ya
 problems in ordered and orderable groups*, arXiv:0906.2621, page 12.
 
 **Year of the question: 2009 or earlier.** The Notebook has Problem 17.31 under the heading "Problems from the
-17th Issue (2010)". The number of the arXiv list shows that it was posted in June 2009.
+17th Issue (2010)". The arXiv list, posted on 15 June 2009, has it under the heading
+"New problems". No older source was found; the Russian list that it continues was not opened.
 
 **The answer is no, apart from the trivial group.**
 
