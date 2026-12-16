@@ -26,6 +26,7 @@ Short invitations to new questions that came out of this project.
 | Prices multiply; groups of matrices cannot copy a room many times | [copying-prices-multiply](../../research/copying-prices-multiply.md) |
 | The theorem: the paradox, and one time fewer than the square root of N | [one-mirrored-cheap-copy-excludes-matrix-models](../../research/one-mirrored-cheap-copy-excludes-matrix-models.md) |
 | Area-preserving moves from 2V, with a map that doubles all areas, copy cheaply and can be imitated | [cheap-copying-one-way-in-a-sofic-group](../../research/cheap-copying-one-way-in-a-sofic-group.md) |
+| For question 4: cheap copies in amenable groups when all letters of the group count, or when not all moves of the room are copied | [cheap-disjoint-copies-in-amenable-groups](../../research/cheap-disjoint-copies-in-amenable-groups.md) |
 | The group of signed lamps (a proposed proof) | [lamps.pdf](../short-proof/lamps.pdf) |
 | The same proof with shuffles only, without lamps and without a sign (a proposed proof) | [shuffles-only.md](shuffles-only.md) |
 
@@ -42,4 +43,6 @@ Short invitations to new questions that came out of this project.
 - Fournier-Facio, Sauer and Schesler ([arXiv:2610.09524](https://arxiv.org/abs/2610.09524)) prove that Brin's groups nV are not hyperlinear for large n.
 - In a few web searches and in this repository (16 December 2026) we found no earlier definition of this price. We read excerpts only, so this is not a claim of priority.
 
-Groups of matrices can be imitated by a classical theorem of Malcev: a finitely generated group of matrices over a field has enough finite quotients. More prices are in the [table for classical groups](../../research/artifacts/copying-price-table-2026-12-16.md).
+Groups of matrices can be imitated by a classical theorem of Malcev: a finitely generated group of matrices over a field has enough finite quotients. More prices are in the [table for classical groups](../../research/artifacts/copying-price-table-2026-12-16.md), with proofs in [copying-prices-of-some-classical-groups](../../research/copying-prices-of-some-classical-groups.md).
+
+**Earlier work.** Making many copies at once with few letters is a classical trick for homeomorphisms and permutations. F. Le Roux and K. Mann ([Strong distortion in transformation groups](https://arxiv.org/abs/1610.06720), Bull. London Math. Soc. 50, 2018, Construction 2.3) trace it to G. M. Fisher (1960), F. Galvin (1995), and D. Calegari and M. H. Freedman ([Distortion in transformation groups](https://arxiv.org/abs/math/0509701), Geom. Topol. 10, 2006). There infinitely many copies are put in place, and one of them is then recovered as a commutator. We found no earlier study of the price of N copies as a function of N.
