@@ -113,7 +113,7 @@ If `R|_V` is sofic, then `R` is sofic.
    distances by `1/(1 − δ_n)`. Fix finite `F ⊆ [[R]]` and `ε > 0`, choose `n` with
    `δ_n < ε/20`, and let `F_n` be the finite set of all `c_n(φ)`, `c_n(φ)c_n(ψ)`,
    `c_n(φψ)` and their idempotents and inverses for `φ, ψ ∈ F`. An almost morphism
-   `π_n` of `R|_{P_n}` that is `ε/20`-multiplicative and `ε/20`-trace-accurate on
+   `π_n` of `R|_{P_n}` that is `ε/100`-multiplicative and `ε/100`-trace-accurate on
    the words of length at most four in `F_n` is `ε/4`-isometric on `F_n`, by the
    trace formula for `d` in Theorem 2.2. Then `π = π_n ∘ c_n` is `ε`-multiplicative
    and `ε`-trace-accurate on `F`. So `R` is sofic. ∎
@@ -217,8 +217,12 @@ Its nonsoficity could not come from a Kazhdan subgroup.
 **4.3 SL_3(Z).** By 4.1, `SL_3(Z) ∈ 𝒮` iff every lattice of `SL_3(R)` is in 𝒮,
 cocompact lattices included. Remark (statement-level, not re-verified): by Furman's
 measure equivalence rigidity every group measure equivalent to `SL_3(Z)` is, up to
-finite index and finite kernels, a lattice in `SL_3(R)`, hence linear and sofic. So
-no transfer from a nonsofic group can reach `SL_3(Z)`.
+finite index and finite kernels, a lattice in `SL_3(R)`.
+*Correction (2026-12-15, from the review of the claim).* An earlier version concluded that all these groups are linear and sofic, so that
+no transfer from a nonsofic group can reach `SL_3(Z)`. That does not follow, because of the finite kernels: by Hill, arXiv:1807.11449,
+Theorem 2, some subgroup of finite index in `SL_3(Z)` has, for every `n >= 2`, a central extension by `Z/n` in which every subgroup of
+finite index contains `Z/n`. Such extensions are not residually finite, and we know no proof that they are sofic. If one of them is
+nonsofic, then `SL_3(Z)` is outside 𝒮, by Theorem 3.2.
 
 **4.4 Kun--Thom groups.** Every group measure equivalent to a group containing an
 infranormal non-normal Kazhdan pair lies outside 𝒮
@@ -235,5 +239,5 @@ infranormal non-normal Kazhdan pair lies outside 𝒮
   is known. Products of two tree groups are not Howe--Moore; their factorwise version is
   `product-tree-mixing-transfer-2026-09-12.md`, which needs a nonsofic seed lattice.
 * `sl3z-admits-nonsofic-action`. A property of `SL_3(R)`; transfer from a nonsofic
-  group is excluded by 4.3.
+  group with a finite normal subgroup is possible in principle, see the correction in 4.3.
 * `hyperlinear-nonsofic-free-action`. Separating examples transfer along SOE.

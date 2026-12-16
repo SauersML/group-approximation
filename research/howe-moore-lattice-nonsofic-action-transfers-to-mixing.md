@@ -12,7 +12,7 @@ artifacts:
   - research/artifacts/nonsofic-action-mixing-transfer-part2-2026-09-12.md
 ---
 
-**ESTABLISHED (unreviewed).** Let `H` be a second countable locally compact group with the
+**ESTABLISHED** (reviewed 2026-12-15). Let `H` be a second countable locally compact group with the
 Howe--Moore property and `Γ <= H` a lattice. Suppose `Γ ↷ (Z,ζ)` is an ergodic p.m.p. action that is
 not sofic (Păunescu Definition 1.4). Put `Z' = Z × ({0,1},fair)^Γ` and let `W = H ×_Γ Z'` be the induced
 `H`-space. Then the restriction
@@ -29,8 +29,8 @@ p.m.p. action.
 
 **Instances.** `H` can be any group in `howe-moore-property-for-simple-lie-and-p-adic-groups`: for
 example `SL_3(Z) <= SL_3(R)`, uniform lattices in `Sp(n,1)`, `SL_3(F_q[t]) <= SL_3(F_q((1/t)))`.
-Their finitely generated lattices are linear, hence residually finite and sofic. So a nonsofic action
-of any one of them answers `mixing-free-nonsofic-action-of-sofic-group`; see
+If `H` is linear, its finitely generated lattices are residually finite and sofic. So a nonsofic action
+of any one of these examples answers `mixing-free-nonsofic-action-of-sofic-group`; see
 `mixing-nonsofic-action-from-sl3z-nonsofic-action`.
 
 **Mechanism.** `Ω = H × Z'` is a self-coupling of `Γ` with index `1`. The `Γ`-action on `Ω/Γ = W`
@@ -38,8 +38,10 @@ and the `Γ`-action on `Γ\Ω = Γ\H × Z'` are free and orbit equivalent; the l
 so it is nonsofic. Păunescu Theorem 1.5 moves nonsoficity to `W`, and Howe--Moore makes `W` mixing.
 No fixed-point algebra of a Kazhdan subgroup is used, so the blindness theorem does not apply.
 
-**What it does not give.** No lattice of a Howe--Moore group outside `𝒮` is recorded, so no
-unconditional mixing example follows. For a *different* lattice of `H`:
+(*Corrected 2026-12-15:* linearity of `H` was missing. For finite covers of `Sp_4(R)` of degree at least 3 the inverse image of `Sp_4(Z)` is not residually finite.)
+
+**What it does not give.** It gives no seed. Given Thom's unrefereed preprint arXiv:2612.24298, `SL(d,Z)` for `d >= 6` is outside `𝒮`
+(`sl6z-has-nonsofic-doubles-and-mixing-actions`). For a *different* lattice of `H`:
 `paunescu-class-is-measure-equivalence-invariant` puts all lattices of one lcsc group inside or
 outside `𝒮` together, and the dichotomy above then gives each of them a free mixing nonsofic action.
 So in a Howe--Moore group, one lattice outside `𝒮` gives every lattice a mixing witness.

@@ -96,6 +96,10 @@ The same argument gives, for every lattice `Λ` in a group covered by Ciobotaru 
 implies that `Λ` has a free mixing nonsofic action. Finitely generated lattices in the first two
 families are linear, hence residually finite and sofic.
 
+*Correction (2026-12-15, from the review of the claim).* The last sentence needs the ambient group to be linear. It fails for
+finite covers: the inverse image of `Sp_4(Z)` in a cover of `Sp_4(R)` of degree at least 3 is not residually finite (Deligne).
+The argument above for `Λ ∉ 𝒮` is not affected.
+
 ## 7. Scope
 
 * **Conditional.** No lattice of a Howe--Moore group outside `𝒮` is recorded in the graph or in the
