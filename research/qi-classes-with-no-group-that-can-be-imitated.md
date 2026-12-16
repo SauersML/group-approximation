@@ -27,6 +27,8 @@ distinct_from:
 
 **A rule behind it.** Let `Prop` be a property of countable groups that passes to subgroups, to groups in which a group with the property has finite index, and to quotients by finite normal subgroups. If a finitely generated group `K` of finite asymptotic dimension does not have `Prop`, then `K` is contained in a finitely generated group `G` such that no group quasi-isometric to `G` has `Prop`. Residual finiteness, soficity and hyperlinearity are such properties.
 
+**Stronger.** Every finitely generated group `K` can be forced into all groups that look like some `G`, and `G` can be chosen finitely presented if `K` is: `every-fg-group-can-be-forced-into-a-qi-class`. This gives part 2 with a finitely presented group, and the rule for every property that passes to subgroups.
+
 **What we do not know.** Are there two quasi-isometric groups of which only one is MF, or only one is hyperlinear? For hyperlinear groups, Thom's preprint https://arxiv.org/abs/2612.24298 announces work of A. Dogon on `Sp(16,Z)` that would give such a pair; one web search on 16 December 2026 did not find that paper. Are there two quasi-isometric *hyperbolic* groups of which only one is sofic?
 
 **Status.** Written proof by an AI agent, checked by one AI reader; a few missing words named in the review were added afterwards. No human expert and no proof assistant has checked it. Part 1 uses the preprint of Sandhu and Thom, https://arxiv.org/abs/2610.24836; part 2 uses results of this repository. No priority is claimed; what we searched is written in `finite-asdim-groups-embed-in-qi-rigid-groups`.

@@ -18,7 +18,7 @@ title: "Every finitely generated group of finite asymptotic dimension is a subgr
 
 **The construction in one line.** Take uniform lattices `P` and `Q` in the isometry group of a quaternionic hyperbolic space of large dimension, and let `Q` hold hands with `P` and with its translates `k_1 P, ..., k_r P`, where `k_1, ..., k_r` generate `K`: `G = (K * P) *_F Q` with a free group `F`. The lattices are seen from far away, each of them is stiff (Pansu), and two neighbours share so much that a map which fixes one of them fixes the other.
 
-**What it does not say.** Nothing about groups of infinite asymptotic dimension: there the lattice `P` might also look like a piece of `K`, and the proof stops.
+**Overtaken.** The hypothesis on the asymptotic dimension is not needed: `every-fg-group-embeds-in-a-qi-rigid-group`. In this first version it keeps the lattice `P` from looking like a piece of `K`.
 
 **What was known.** Rigidity of quasi-isometries of quaternionic hyperbolic spaces: P. Pansu, Ann. of Math. 129 (1989). Quasi-isometries of graphs of groups that respect the pieces: P. Papasoglu; L. Mosher, M. Sageev and K. Whyte, *Quasi-actions on trees II*, https://arxiv.org/abs/math/0405237. Rigid amalgams of closed hyperbolic manifold groups: A. Margolis, S. Shepherd, E. Stark and D. Woodhouse, https://arxiv.org/abs/2303.04843. Every countable group is the quasi-isometry group of some geodesic space: P. Heim, J. MacManus and L. Mineh, https://arxiv.org/abs/2601.06261. We searched this repository and made four short web searches on 16 December 2026 and found no embedding theorem of this kind; only excerpts were read, and no priority is claimed.
 
