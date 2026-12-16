@@ -118,6 +118,8 @@ This is enough. For `ξ ∈ L²(𝒟)` put `ξ_j(d, h) = ξ(d)ω_j(d)(h)^{1/2}`.
 
 *Problem 10.23.* `s_Γ` is tempered, so it is weakly contained in the largest tempered action. By Theorem B the largest tempered action is not weakly contained in `s_Γ`. So it is strictly larger.
 
+*The Corollary, and Problem 3.18.* Let `b` be the action from Theorem B. The product `b × s_Γ` is free. It is tempered, since the tensor product of any representation with the regular one is a multiple of the regular one. It is not weakly contained in `s_Γ`, since `b` is a factor of it. `Γ` is not amenable, so the regular representation, and with it the representation of `b × s_Γ` on the functions with integral 0, has no almost invariant unit vectors. If `B_n` were almost invariant sets with measures `t_n` that stay away from 0 and 1, then the functions `1_{B_n} - t_n`, normalized, would be such vectors. So the action is strongly ergodic.
+
 ## 7. Tests
 
 - *`Γ` amenable.* Then no nonamenable group acts freely inside the orbits, and Theorem A is empty.

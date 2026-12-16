@@ -21,3 +21,5 @@ One fresh reader, who had not seen the statement before, was asked to break it. 
 **Neighbours.** M. Frączyk, arXiv:2512.09301, Theorem 1.12, contains the statement on ergodic components, and his paper uses seeds in random order together with exactness. The reader sees, only in outline, a second derivation of Theorem B from that paper in about ten lines, with a different action: Poisson suspensions of an infinite measure space on which the group acts temperedly but not amenably, for example a lattice in `SO(3,1)` acting on `SO(3,1)/SO(2,1)`. No short derivation from rigidity theorems was found. No paper was found that states Theorem A for a nontrivial factor, Theorem B, or an answer to Problem 10.23.
 
 **Not checked.** The proofs in the cited papers; Hjorth's theorem, quoted from memory; the details of the second derivation; the papers that cite arXiv:2512.09301, beyond two searches; whether any particular group without free subgroups is exact.
+
+**Added after the review.** The Corollary on strongly ergodic actions and the answer to Problem 3.18, with a proof of a few lines at the end of Section 6. Only the author has checked it.
