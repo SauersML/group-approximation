@@ -1,9 +1,8 @@
 import GroupApproximation.Aspherical.NullToPaths
-import GroupApproximation.Aspherical.Shear
-import GroupApproximation.Aspherical.Slices
+import GroupApproximation.Aspherical.Splitting
 
 /-!
-# The complement of a compact set whose double cone is contractible
+# The double cone of a compact set
 
 Let `K` be a compact subset of a finite dimensional real vector space `E`, and `a ∈ K`.  The double
 cone of `K` in `E × ℝ` consists of the points `(a + (1 - |s|) (k - a), s)` with `k ∈ K` and
@@ -11,13 +10,10 @@ cone of `K` in `E × ℝ` consists of the points `(a + (1 - |s|) (k - a), s)` wi
 
 * `contractibleSpace_doubleCone`: if every map from `K` to a space of paths is homotopic to a
   constant map, the double cone is contractible.
-* `inclIso_compl_compact`: **in this case the inclusion `E ∖ K → E ∖ {a}` is an isomorphism on
-  homology in every positive degree.**
+* `IsSplit.of_nullToPaths`: so in this case `K` is split, and `Splitting.lean` gives the homology of
+  the complement of `K`.
 
-The two halves of the double cone are star-shaped, and they meet in `K × {0}`.  The theorem of
-`Shear.lean` applies to both halves and to the whole, and Mayer-Vietoris gives the homology of the
-complement of `K × {0} × {(a, 0)}` in `(E × ℝ) × (E × ℝ)`.  The desuspension of `Slices.lean` leads
-back to `E`.
+The two halves of the double cone are star-shaped, and they meet in `K × {0}`.
 -/
 
 set_option backward.defeqAttrib.useBackward true
@@ -125,29 +121,32 @@ theorem cone_inter (K : Set E) (a : E) :
       ⟨p, ⟨h₁, h₃ (-1)⟩, coneMap_of_height_zero a h₂'⟩⟩
 
 /-- Each half is star-shaped around its apex. -/
+theorem starConvex_cone_arm (K : Set E) (a : E) {ε : ℝ} (hε : |ε| = 1) :
+    StarConvex ℝ ((a, ε) : E × ℝ) (cone K a (arm ε)) := by
+  rintro _ ⟨⟨k, t⟩, ⟨hk, ht, ht₁⟩, rfl⟩ μ ν hμ hν hμν
+  have ht' : ε * |t| = t := ht
+  have ht₁' : |t| ≤ 1 := ht₁
+  have h₁ : μ * ε + ν * t = ε * (μ + ν * |t|) := by linear_combination (-ν) * ht'
+  have h₀ : 0 ≤ μ + ν * |t| := add_nonneg hμ (mul_nonneg hν (abs_nonneg t))
+  have h₂ : |μ * ε + ν * t| = μ + ν * |t| := by
+    rw [h₁, abs_mul, hε, one_mul, abs_of_nonneg h₀]
+  refine ⟨(k, μ * ε + ν * t), ⟨hk, ?_, ?_⟩, ?_⟩
+  · show ε * |μ * ε + ν * t| = μ * ε + ν * t
+    rw [h₂, h₁]
+  · show |μ * ε + ν * t| ≤ 1
+    have h := mul_le_mul_of_nonneg_left ht₁' hν
+    rw [h₂]
+    linarith
+  · refine Prod.ext ?_ rfl
+    show a + (1 - |μ * ε + ν * t|) • (k - a) = μ • a + ν • (a + (1 - |t|) • (k - a))
+    have h₃ : 1 - (μ + ν * |t|) = ν * (1 - |t|) := by linear_combination -hμν
+    rw [h₂, h₃, smul_add, smul_smul, ← add_assoc, ← add_smul, hμν, one_smul]
+
 theorem contractibleSpace_cone_arm {K : Set E} (hne : K.Nonempty) (a : E) {ε : ℝ}
     (hε : |ε| = 1) : ContractibleSpace (cone K a (arm ε)) := by
-  have hstar : StarConvex ℝ ((a, ε) : E × ℝ) (cone K a (arm ε)) := by
-    rintro _ ⟨⟨k, t⟩, ⟨hk, ht, ht₁⟩, rfl⟩ μ ν hμ hν hμν
-    have ht' : ε * |t| = t := ht
-    have ht₁' : |t| ≤ 1 := ht₁
-    have h₁ : μ * ε + ν * t = ε * (μ + ν * |t|) := by linear_combination (-ν) * ht'
-    have h₀ : 0 ≤ μ + ν * |t| := add_nonneg hμ (mul_nonneg hν (abs_nonneg t))
-    have h₂ : |μ * ε + ν * t| = μ + ν * |t| := by
-      rw [h₁, abs_mul, hε, one_mul, abs_of_nonneg h₀]
-    refine ⟨(k, μ * ε + ν * t), ⟨hk, ?_, ?_⟩, ?_⟩
-    · show ε * |μ * ε + ν * t| = μ * ε + ν * t
-      rw [h₂, h₁]
-    · show |μ * ε + ν * t| ≤ 1
-      have h := mul_le_mul_of_nonneg_left ht₁' hν
-      rw [h₂]
-      linarith
-    · refine Prod.ext ?_ rfl
-      show a + (1 - |μ * ε + ν * t|) • (k - a) = μ • a + ν • (a + (1 - |t|) • (k - a))
-      have h₃ : 1 - (μ + ν * |t|) = ν * (1 - |t|) := by linear_combination -hμν
-      rw [h₂, h₃, smul_add, smul_smul, ← add_assoc, ← add_smul, hμν, one_smul]
   obtain ⟨k, hk⟩ := hne
-  refine hstar.contractibleSpace ⟨coneMap a (k, ε), ⟨(k, ε), ⟨hk, ?_, ?_⟩, rfl⟩⟩
+  refine (starConvex_cone_arm K a hε).contractibleSpace
+    ⟨coneMap a (k, ε), ⟨(k, ε), ⟨hk, ?_, ?_⟩, rfl⟩⟩
   · show ε * |ε| = ε
     rw [hε, mul_one]
   · exact hε.le
@@ -268,85 +267,34 @@ theorem contractibleSpace_doubleCone {K : Set E} (hK : IsCompact K) {a : E} (ha 
       rw [sub_self, zero_mul, clamp_of_nonpos le_rfl, p₁.source] }
   exact (contractible_iff_id_nullhomotopic _).2 ⟨S, h₁.trans h₂⟩
 
-/-! ## 3. The complement of `K` -/
+/-! ## 3. `K` is split -/
 
-/-- `(x, (s, (y, u))) ↦ ((x, s), (y + a, u))`. -/
-def regroup (a : E) : E × (ℝ × (E × ℝ)) ≃ₜ (E × ℝ) × (E × ℝ) where
-  toFun p := ((p.1, p.2.1), (p.2.2.1 + a, p.2.2.2))
-  invFun q := (q.1.1, (q.1.2, (q.2.1 - a, q.2.2)))
-  left_inv _ := Prod.ext rfl (Prod.ext rfl (Prod.ext (add_sub_cancel_right _ _) rfl))
-  right_inv _ := Prod.ext rfl (Prod.ext (sub_add_cancel _ _) rfl)
-  continuous_toFun := by fun_prop
-  continuous_invFun := by fun_prop
+theorem isSplit_of_isCompact [FiniteDimensional ℝ E] {K : Set E} (hK : IsCompact K)
+    (hne : K.Nonempty) (hn : NullToPaths K) : IsSplit K := by
+  obtain ⟨a, ha⟩ := hne
+  refine ⟨E × ℝ, inferInstance, inferInstance, inferInstance, cone K a (arm 1), cone K a (arm (-1)),
+    isCompact_cone hK a (isCompact_arm 1), isCompact_cone hK a (isCompact_arm (-1)),
+    contractibleSpace_cone_arm ⟨a, ha⟩ a abs_one,
+    contractibleSpace_cone_arm ⟨a, ha⟩ a (by rw [abs_neg, abs_one]), ?_, ?_⟩
+  · rw [cone_union]
+    exact contractibleSpace_doubleCone hK ha hn
+  · rw [cone_inter]
+    exact ⟨{
+      toFun := fun p => ⟨(p : E × ℝ).1, p.2.1⟩
+      invFun := fun k => ⟨((k : E), 0), k.2, rfl⟩
+      left_inv := fun p => Subtype.ext (Prod.ext rfl (show (0 : ℝ) = (p : E × ℝ).2 from p.2.2.symm))
+      right_inv := fun _ => rfl
+      continuous_toFun := (continuous_fst.comp continuous_subtype_val).subtype_mk _
+      continuous_invFun := (continuous_subtype_val.prodMk continuous_const).subtype_mk _ }⟩
 
-theorem mem_regroup (a : E) (B : Set E) (p : E × (ℝ × (E × ℝ))) :
-    p ∈ (B ×ˢ ({0} : Set (ℝ × (E × ℝ))))ᶜ ↔
-      regroup a p ∈ ((B ×ˢ ({0} : Set ℝ)) ×ˢ ({(a, 0)} : Set (E × ℝ)))ᶜ := by
-  refine not_congr ⟨fun h => ?_, fun h => ?_⟩
-  · have h₂ : p.2 = 0 := h.2
-    refine ⟨⟨h.1, ?_⟩, ?_⟩
-    · show p.2.1 = 0
-      rw [h₂]
-      rfl
-    · show (p.2.2.1 + a, p.2.2.2) = (a, (0 : ℝ))
-      rw [h₂]
-      exact Prod.ext (zero_add a) rfl
-  · have h₁ : p.2.1 = 0 := h.1.2
-    have h₂ : (p.2.2.1 + a, p.2.2.2) = (a, (0 : ℝ)) := h.2
-    have h₃ : p.2.2.1 = 0 := add_eq_right.1 (congrArg Prod.fst h₂)
-    exact ⟨h.1.1, Prod.ext h₁ (Prod.ext h₃ (congrArg Prod.snd h₂))⟩
-
-variable [FiniteDimensional ℝ E]
-
-/-- The complement of `K × {0} × {(a, 0)}`, by Mayer-Vietoris for the two halves of the double
-cone. -/
-theorem inclIso_compl_doubled {K : Set E} (hK : IsCompact K) {a : E} (ha : a ∈ K)
-    (hn : NullToPaths K) (j : ℕ) :
-    InclIso (j + 1) (((K ×ˢ ({0} : Set ℝ)) ×ˢ ({(a, 0)} : Set (E × ℝ)))ᶜ : Set ((E × ℝ) × (E × ℝ)))
-      ((({a} : Set E) ×ˢ ({0} : Set ℝ)) ×ˢ ({(a, 0)} : Set (E × ℝ)))ᶜ := by
-  have hP : ((({(a, 0)} : Set (E × ℝ)) ×ˢ ({(a, 0)} : Set (E × ℝ)))ᶜ : Set ((E × ℝ) × (E × ℝ)))
-      = ((({a} : Set E) ×ˢ ({0} : Set ℝ)) ×ˢ ({(a, 0)} : Set (E × ℝ)))ᶜ :=
-    congrArg (fun T : Set (E × ℝ) => (T ×ˢ ({(a, 0)} : Set (E × ℝ)))ᶜ)
-      Set.singleton_prod_singleton.symm
-  haveI := contractibleSpace_cone_arm ⟨a, ha⟩ a (ε := 1) abs_one
-  haveI := contractibleSpace_cone_arm ⟨a, ha⟩ a (ε := -1) (by rw [abs_neg, abs_one])
-  haveI := contractibleSpace_doubleCone hK ha hn
-  have c₁ := isCompact_cone hK a (isCompact_arm 1)
-  have c₂ := isCompact_cone hK a (isCompact_arm (-1))
-  have c₃ := isCompact_cone hK a isCompact_arms
-  have m₁ := base_mem_cone ha (zero_mem_arm 1)
-  have m₂ := base_mem_cone ha (zero_mem_arm (-1))
-  have m₃ : ((a, 0) : E × ℝ) ∈ cone K a arms :=
-    base_mem_cone ha (show |(0 : ℝ)| ≤ 1 by rw [abs_zero]; exact zero_le_one)
-  have hinter : ((cone K a (arm 1) ×ˢ ({(a, 0)} : Set (E × ℝ)))ᶜ ∩
-      (cone K a (arm (-1)) ×ˢ ({(a, 0)} : Set (E × ℝ)))ᶜ : Set ((E × ℝ) × (E × ℝ)))
-      = (cone K a arms ×ˢ ({(a, 0)} : Set (E × ℝ)))ᶜ := by
-    rw [← Set.compl_union, ← Set.union_prod, cone_union]
-  have hunion : ((cone K a (arm 1) ×ˢ ({(a, 0)} : Set (E × ℝ)))ᶜ ∪
-      (cone K a (arm (-1)) ×ˢ ({(a, 0)} : Set (E × ℝ)))ᶜ : Set ((E × ℝ) × (E × ℝ)))
-      = ((K ×ˢ ({0} : Set ℝ)) ×ˢ ({(a, 0)} : Set (E × ℝ)))ᶜ := by
-    rw [← Set.compl_inter, ← Set.inter_prod, cone_inter]
-  have h := InclIso.union (i := j) (c₁.isClosed.prod isClosed_singleton).isOpen_compl
-    (c₂.isClosed.prod isClosed_singleton).isOpen_compl
-    (isClosed_singleton.prod isClosed_singleton).isOpen_compl
-    (inclIso_compl_prod_singleton (j + 1) c₁ m₁) (inclIso_compl_prod_singleton (j + 1) c₂ m₂)
-    (by rw [hinter]; exact inclIso_compl_prod_singleton (j + 1) c₃ m₃)
-    (by rw [hinter]; exact inclIso_compl_prod_singleton j c₃ m₃)
-  rw [hunion, hP] at h
-  exact h
-
-/-- **The complement of a compact set.**  Let `K` be a compact subset of a finite dimensional space
-`E` such that all maps from `K` to spaces of paths are homotopic to constant maps, and `a ∈ K`.
-Then `E ∖ K → E ∖ {a}` is an isomorphism on homology in every positive degree. -/
-theorem inclIso_compl_compact {K : Set E} (hK : IsCompact K) {a : E} (ha : a ∈ K)
-    (hn : NullToPaths K) {i : ℕ} (hi : 1 ≤ i) : InclIso i Kᶜ ({a} : Set E)ᶜ := by
-  refine InclIso.of_slice (V := ℝ × (E × ℝ)) hK.isClosed isClosed_singleton
-    (Set.singleton_subset_iff.2 ha) hi ?_
-  obtain ⟨j, hj⟩ : ∃ j, i + Module.finrank ℝ (ℝ × (E × ℝ)) = j + 1 :=
-    ⟨i + Module.finrank ℝ (ℝ × (E × ℝ)) - 1, by omega⟩
-  rw [hj]
-  exact InclIso.of_homeo (regroup a) (mem_regroup a K) (mem_regroup a {a})
-    (inclIso_compl_doubled hK ha hn j)
+/-- **A compact set `K` is split if all maps from `K` to spaces of paths are homotopic to constant
+maps.**  Here `K` lies in a space `X` that embeds into a finite dimensional space. -/
+theorem IsSplit.of_nullToPaths [FiniteDimensional ℝ E] {X : Type} [TopologicalSpace X] {f : X → E}
+    (hf : IsEmbedding f) {K : Set X} (hK : IsCompact K) (hne : K.Nonempty) (hn : NullToPaths K) :
+    IsSplit K :=
+  (isSplit_of_isCompact (hK.image hf.continuous) (hne.image f)
+    (hn.of_homotopyEquiv (hf.homeomorphImage K).symm.toHomotopyEquiv)).of_homeomorph
+      (hf.homeomorphImage K).symm
 
 end
 

@@ -1,4 +1,5 @@
 import GroupApproximation.HopfDegreeOne.LoopSpace
+import GroupApproximation.Aspherical.DoubleCone
 import GroupApproximation.Aspherical.SphereComplement
 
 /-!
@@ -166,7 +167,8 @@ theorem compl_complex_sphere {V : Type} [NormedAddCommGroup V] [InnerProductSpac
   have x := e.invFun (PC.pt rel)
   exact ⟨isSimplyConnected_compl_sphere hK f g u v hfu hfv hgu hgv hKf hKg hyf hyg hy,
     fun j hj => isZero_homology_compl_sphere hK ⟨x, x.2⟩ ⟨y, hy⟩
-      ((nullToPaths_complex hrel).of_homotopyEquiv e) hj⟩
+      (IsSplit.of_nullToPaths IsEmbedding.subtypeVal hK.isCompact ⟨x, x.2⟩
+        ((nullToPaths_complex hrel).of_homotopyEquiv e)) hj⟩
 
 end
 

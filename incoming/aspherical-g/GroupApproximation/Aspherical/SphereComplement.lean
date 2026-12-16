@@ -1,4 +1,4 @@
-import GroupApproximation.Aspherical.DoubleCone
+import GroupApproximation.Aspherical.Splitting
 
 /-!
 # The complement in a sphere
@@ -6,16 +6,15 @@ import GroupApproximation.Aspherical.DoubleCone
 Let `K` be a closed subset of the unit sphere `S` of a real vector space `V`, neither empty nor the
 whole sphere.
 
-* `isZero_homology_compl_sphere`: if `V` is a finite dimensional inner product space and every map
-  from `K` to a space of paths is homotopic to a constant map, then `S ∖ K` has no homology in
-  positive degrees.
+* `isZero_homology_compl_sphere`: if `V` is a finite dimensional inner product space and `K` is
+  split, then `S ∖ K` has no homology in positive degrees.
 * `isSimplyConnected_compl_sphere`: if `K` lies in the common kernel of two independent linear
   functionals, and is not all of its unit sphere, then `S ∖ K` is simply connected.
 
-`BalancedComplex.lean` applies both to the complex of a balanced presentation, for example of
-Higman's group.
+`BalancedComplex.lean` applies both statements to the complex of a balanced presentation, for
+example of Higman's group.
 
-The first is transported from `DoubleCone.lean` by stereographic projection and excision.  For the
+The first is transported from `Splitting.lean` by stereographic projection and excision.  For the
 second, `S ∖ K` is homotopy equivalent to the complement in `V` of the cone over `K` with apex `0`,
 to which `Slices.lean` applies.
 -/
@@ -65,13 +64,12 @@ end Embedding
 /-! ## 2. Spaces that are vector spaces outside of a point -/
 
 /-- Let `M` be a space with a point `v` such that `M ∖ {v}` is homeomorphic to a finite dimensional
-space `E`, and let `K` be compact with `v ∉ K`.  If all maps from `K` to spaces of paths are
-homotopic to constant maps, and `M ∖ {a}` is contractible for a point `a ∈ K`, then `M ∖ K` has no
-homology in positive degrees. -/
+space `E`, and let `K` be compact and split with `v ∉ K`.  If `M ∖ {a}` is contractible for a point
+`a ∈ K`, then `M ∖ K` has no homology in positive degrees. -/
 theorem isZero_homology_compl_of_chart {M : Type} [TopologicalSpace M] [T2Space M] {E : Type}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {v a : M}
     (φ : ↥({v}ᶜ : Set M) ≃ₜ E) [ContractibleSpace ↥({a}ᶜ : Set M)] {K : Set M}
-    (hK : IsCompact K) (ha : a ∈ K) (hv : v ∉ K) (hn : NullToPaths K) {j : ℕ} (hj : 1 ≤ j) :
+    (hK : IsCompact K) (ha : a ∈ K) (hv : v ∉ K) (hs : IsSplit K) {j : ℕ} (hj : 1 ≤ j) :
     IsZero (Homology j ↥(Kᶜ)) := by
   let f : C(E, M) := ⟨fun x => (φ.symm x : M), continuous_subtype_val.comp φ.symm.continuous⟩
   have hf : IsEmbedding f := IsEmbedding.subtypeVal.comp φ.symm.isEmbedding
@@ -82,15 +80,14 @@ theorem isZero_homology_compl_of_chart {M : Type} [TopologicalSpace M] [T2Space 
   -- `K` in the chart
   let L : Set E := f ⁻¹' K
   have hfL : f '' L = K := Set.image_preimage_eq_of_subset hKr
-  have hL : IsCompact L := (hf.isInducing.isCompact_preimage_iff hKr).2 hK
-  have hnL : NullToPaths L :=
-    hn.of_homotopyEquiv ((hf.homeomorphImage L).trans (Homeomorph.setCongr hfL)).toHomotopyEquiv
+  have hsL : IsSplit L :=
+    hs.of_homeomorph ((hf.homeomorphImage L).trans (Homeomorph.setCongr hfL)).symm
   obtain ⟨b, hb⟩ := hKr ha
   have hbL : b ∈ L := by
     show f b ∈ K
     rw [hb]
     exact ha
-  have hi := (inclIso_compl_compact hL hbL hnL hj).image f hf
+  have hi := (inclIso_compl_of_isSplit hsL hbL hj).image f hf
   have e₁ : f '' Lᶜ = Kᶜ ∩ {v}ᶜ := by
     ext y
     constructor
@@ -137,13 +134,13 @@ def sphereChart (v : Metric.sphere (0 : V) 1) :
 
 /-- **The complement of `K` in the sphere has no homology in positive degrees.** -/
 theorem isZero_homology_compl_sphere [FiniteDimensional ℝ V] {K : Set (Metric.sphere (0 : V) 1)}
-    (hK : IsClosed K) (hne : K.Nonempty) (hne' : (Kᶜ).Nonempty) (hn : NullToPaths K) {j : ℕ}
+    (hK : IsClosed K) (hne : K.Nonempty) (hne' : (Kᶜ).Nonempty) (hs : IsSplit K) {j : ℕ}
     (hj : 1 ≤ j) : IsZero (Homology j ↥(Kᶜ)) := by
   obtain ⟨a, ha⟩ := hne
   obtain ⟨v, hv⟩ := hne'
   haveI : ContractibleSpace ↥({a}ᶜ : Set (Metric.sphere (0 : V) 1)) :=
     (sphereChart a).contractibleSpace
-  exact isZero_homology_compl_of_chart (sphereChart v) hK.isCompact ha hv hn hj
+  exact isZero_homology_compl_of_chart (sphereChart v) hK.isCompact ha hv hs hj
 
 end Sphere
 
