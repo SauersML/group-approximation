@@ -50,7 +50,8 @@ Int. Math. Res. Not. 2023, no. 3, 2698–2700), so it does not have property (T)
 **A consequence, not formalized here.** Corollary A.5 of the same paper, in the appendix by F. Fournier-Facio, says: "If nV
 has property (T), then it is not hyperlinear (in particular not sofic)." With the theorem of this package it follows that
 `2V` is not hyperlinear and not sofic. That step is Fournier-Facio's. It uses Theorem A.4 there, which is Corollary D of
-V. Alekseev, J. Liu and A. Thom, [arXiv:2609.37761](https://arxiv.org/abs/2609.37761).
+V. Alekseev, J. Liu and A. Thom, [arXiv:2609.37761](https://arxiv.org/abs/2609.37761). For soficity Sauer and Schesler note the same
+step themselves, on page 4, from a criterion of OpenAI.
 
 Searches on 15 and 16 December 2026 found no earlier answer. The first covered arXiv (all listings for "Brin-Thompson", "higher
 dimensional Thompson", property (T) with Cantor sets, the Haagerup property with Thompson groups, and the papers of
@@ -78,9 +79,10 @@ printed, and whether the argument here is the same or only similar. The written 
 name the nearest printed arguments for its steps; they were looked up afterwards, for this section. All papers named here
 were opened, except where it says otherwise.
 
-**The question.** It is due to R. Sauer and E. Schesler (Question 1.3), and was also asked by A. Genevois (Problem 9(i)) and in
-M. C. B. Zaremsky's list (Problem 7). The question about the Haagerup property is in Zaremsky's list and in O. Tanner's thesis. All
-are quoted above.
+**The question.** It is answered here as R. Sauer and E. Schesler print it (Question 1.3), but it is older. On page 3 they name the
+places where property (T) of these groups was open before: A. Genevois's own list of questions (not opened), M. C. B. Zaremsky's
+list (Problem 7), the Oberwolfach report (Problem 9, Genevois), and the paper of Fournier-Facio, Wu and Zaremsky. The question
+about the Haagerup property is in Zaremsky's list and in O. Tanner's thesis.
 
 **The group.** `2V` was introduced by M. G. Brin, *Higher dimensional Thompson groups*, Geom. Dedicata 108 (2004), 163–192,
 [arXiv:math/0406046](https://arxiv.org/abs/math/0406046), Section 2. The same paper proves that `2V` is simple (Theorem 1) and
@@ -117,9 +119,10 @@ was not opened).
    [arXiv:0810.3926](https://arxiv.org/abs/0810.3926), proof of Theorem 5.1. They conjugate one element by the `n`-th power of the
    baker's map and get an element with about `2 ^ n` pieces and length at most `2n + 1`. It is the same idea, for one element that
    changes only one tape, and with another aim, distortion. Here it is needed for every element, also for those that
-   change both tapes. The view of elements of `2V` as programs with two tapes is also in J. Belk and C. Bleak, *Some
-   undecidability results for asynchronous transducers and the Brin–Thompson group 2V*,
-   [arXiv:1405.0982](https://arxiv.org/abs/1405.0982) (only the abstract was opened).
+   change both tapes. That the baker's map moves one symbol from one sequence to the other is Lemma 8.1 of Brin's paper of
+   2004, which calls it well known. J. Belk and C. Bleak, *Some undecidability results for asynchronous transducers and the
+   Brin–Thompson group 2V*, [arXiv:1405.0982](https://arxiv.org/abs/1405.0982), Theorem 4.2, use the two sequences as the two halves
+   of the tape of a Turing machine.
    That many commuting elements can be had at the price of a few was used for property (T) before, in similar ways: M. Kassabov,
    *Kazhdan constants for SL_n(Z)*, [arXiv:math/0311487](https://arxiv.org/abs/math/0311487), Corollary 5.6 and Section 6, for whole
    blocks of commuting elementary matrices, and Sauer and Schesler, Definition 2.3, where a product of two generators is conjugate
@@ -166,14 +169,14 @@ quoted in the appendix, Theorem A.4).
 (commit `9b94f8744e`, 14 December 2026, 08:49 UTC). The first note on property (T) (`623d732485`, 10:46 UTC) takes its first half,
 the smoothing of a vector in many cheap copies, from a second note on matrix models (`870d8b61d1`, 10:14 UTC). Sauers had suggested
 the use of inexpensive replication. Cheap commuting copies are also the idea of a proof in this repository that a contracting group
-need not be amenable (Kourovka Notebook, Problem 16.73 b); first committed on 16 December 2026 at 12:00 UTC, `48e75682a`). The agent
+need not be amenable (Kourovka Notebook, Problem 16.73(b); first committed on 16 December 2026 at 12:00 UTC, `48e75682a`). The agent
 that found it had read pages of this repository on the price of copying a group inside itself, which have `2V` as an example. There
 the copies are made in another way, with commutators.
 
 **Lean.** The proof is written in Lean 4 and uses the library Mathlib, the work of many contributors, above all for groups,
 inner product spaces, convex sets and compact spaces.
 
-Nobody named here has seen or approved this package.
+As far as we know, nobody named here has seen or approved this package.
 
 ## The statement
 
