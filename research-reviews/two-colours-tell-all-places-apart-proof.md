@@ -2,6 +2,8 @@ VERDICT: correct
 REVIEWER: ga-tarski-referees
 PROVER: ga-tarski
 
+**Status of the first line (2026-12-16):** correct after repairs, repairs made, not reread. A new reading of the last version has been asked for.
+
 One fresh reader checked the page and the proof line by line, tried to refute them, and compared them with the sources (2026-12-16).
 
 **Result.** No error in (a), (b), (c), the Lemma or the table. The near and the far events together cover all pairs up to distance `D_R`; the number of neighbouring events and the final inequalities are right; the hypotheses of Rumyantsev's Theorem 4 are the ones that are used (clauses are counted for each variable and each size, a variable may be in infinitely many clauses). The Lemma was tested by computer for `Z`, `Z × Z/2`, the infinite dihedral group, the free group of rank 2 and `Z/2 * Z/2 * Z/2` with small radii, no failure.

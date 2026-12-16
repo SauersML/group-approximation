@@ -65,7 +65,7 @@ Let `g` and `g'` be two of our elements whose points lie in the same small cube.
 
 has norm at most `C_4`. As `Γ` is discrete, there are at most `C_5` such elements `g^{-1}g'`. So each small cube belongs to at most `C_5` elements `g`, and `D(r,h) ≤ C_3C_5(r+1)^{n-1}`.
 
-By Lemma 1 `m(r+2C_1) ≥ c'β(r+2C_1)/(r+1)^{n-1}` for `r ≥ C_1`. This is the inequality of part 1 for all large radii, and for the others one makes `c` smaller, since `m(r) ≥ 1`. So `γ = v`. As `γ` is the supremum of the numbers `m(r)^{1/r}`, we have `m(r) ≤ v^r`, and so `β(r) ≤ c^{-1}(r+1)^{n-1}v^r`. On the other hand `β(r+s) ≤ β(r)β(s)`, so `β(r) ≥ v^r`. `SL_n(Z)` is discrete, finitely generated, and Zariski dense by the theorem of Borel. ∎
+By Lemma 1 `m(r+2C_1) ≥ c'β(r+2C_1)/(r+1)^{n-1}` for `r ≥ C_1`. This is part 1 for all large radii, and for the others one makes `c` smaller, since `m(r) ≥ 1`. `SL_n(Z)` is discrete, finitely generated, and Zariski dense by the theorem of Borel. ∎
 
 ## 3. Part 2: reduction to semisimple groups
 

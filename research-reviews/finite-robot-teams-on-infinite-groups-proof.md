@@ -2,6 +2,8 @@ VERDICT: correct
 REVIEWER: ga-tarski-referees
 PROVER: ga-tarski
 
+**Status of the first line (2026-12-16):** correct after repairs, repairs made, not reread. A new reading of the last version has been asked for.
+
 One fresh reader, who had not seen the work before, checked the page and sections 1 to 4 of the proof line by line, tried to refute them, and compared the page with the sources (2026-12-16).
 
 **Result.** No error in the proofs of Theorems 1 and 2. All attempts to refute them failed: drifting pairs, a waiting robot with a random walker, heavy-tailed return times, two robots without coins on groups that are not virtually cyclic. The induction is not circular: `(M_k)` uses `(S_j)`, `(M_j)` with `j < k`, and `(S_k)` uses `(M_k)` and `(S_j)` with `j < k`. Lemma 1 needs no symmetry of the walk, and periodicity does no harm.

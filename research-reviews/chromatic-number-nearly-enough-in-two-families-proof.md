@@ -2,6 +2,8 @@ VERDICT: correct
 REVIEWER: ga-tarski-referees
 PROVER: ga-tarski
 
+**Status of the first line (2026-12-16):** correct after repairs, repairs made, not reread. A new reading of the last version has been asked for.
+
 One new reader, who had not seen the work before, checked the page and the proof line by line, tried to refute them, and searched for earlier work (2026-12-16).
 
 **Result.** Correct after repairs. The Proposition on quotients, the Lemma on the random homomorphism and Theorem B hold as they were written, except for one missing reason. Theorem A was stated for more generating sets than its proof covers.

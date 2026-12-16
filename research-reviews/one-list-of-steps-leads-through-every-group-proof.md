@@ -2,6 +2,8 @@ VERDICT: correct
 REVIEWER: ga-tarski-referees
 PROVER: ga-tarski
 
+**Status of the first line (2026-12-16):** correct after repairs, repairs made, not reread. A new reading of the last version has been asked for.
+
 Two readers, who had not seen the work before, checked it one after the other (2026-12-16).
 
 **Who read what.** The first reader checked the first version line by line: sections 1 to 5 as they stand now, the union bound, and part 1 of the theorem. The second reader checked sections 6 to 9 and the page in a second version, and read sections 1 to 5 for the statements that are used later. *Not covered by this verdict:* section 10 (countable families), which is the second reader's own remark and has been checked only by the prover. The final wording after the second report has not been read again.

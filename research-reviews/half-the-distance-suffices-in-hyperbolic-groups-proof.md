@@ -2,6 +2,8 @@ VERDICT: correct
 REVIEWER: ga-tarski-referees
 PROVER: ga-tarski
 
+**Status of the first line (2026-12-16):** correct after repairs, repairs made, not reread. A new reading of the last version has been asked for.
+
 One fresh reader checked the page and sections 1 to 5 of the proof line by line, tried to refute them, and compared them with the sources (2026-12-16).
 
 **Result.** No error in Theorems 1 and 2, the amenable statement or the example with the finite quotient. In particular: all quantities are constant on the classes; (3) follows from (2) and bounds the partners that are alive in both roles; the probabilities of (E1), (E2), (E3) are right also if one of the two places is already painted, if a place occurs twice, or if the translation has finite order; the exponents are right; the sums over all radii converge, uniformly in the layer. The counting was tested by computer in the free group of rank 2 (the quotient of `N(D,R)` and `3^R β(D/2)` is between 1 and 1.003 for `D` from 10 to 80) and in the product of two such groups.

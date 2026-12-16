@@ -16,7 +16,7 @@ distinct_from:
 
    `m(r) ≥ c·β(r)/(r+1)^{n-1}` for all `r ≥ 0`.
 
-   So `γ = v`. It follows that the balls grow very regularly: `v^r ≤ β(r) ≤ c^{-1}(r+1)^{n-1}·v^r`.
+   So `γ = v`.
 
 2. Let `Γ` be an infinite, finitely generated subgroup of `GL_n(K)`, where `K` is a number field, and let `N` be the largest amenable normal subgroup of `Γ`. For every finite generating set the rate `γ` of `Γ` is the growth rate of the quotient `Γ/N` with the images of the generators. In particular `γ = v` if `N` is trivial.
 
@@ -31,13 +31,13 @@ So for linear groups over number fields the rate is known: divide by the largest
 
 So everybody can get at least the share `1/r^{n-1}` of all coins in reach, up to a constant. This does not change the rate.
 
-**Status.** One reader, who had not seen the work before, checked the theorem and its proof line by line and wrote "correct after repairs"; the repairs concerned this page, not the proof. The repaired version, with the inequality for `β(r)` in part 1, has not been read again.
+**Status: not continued.** One reader, who had not seen the work before, checked the theorem and its proof line by line and wrote "correct after repairs"; the repairs concerned this page, not the proof. This is the version that was read, with the repairs and the wording from that report. A later version has no verdict.
 
 **Open.**
 
-1. Is `γ = v` for every infinite, finitely generated linear group over *any* field, if it has no nontrivial amenable normal subgroup? The proof uses finitely many absolute values such that only finitely many elements of the group are bounded for all of them. For `SL_3(Z[x])` there are no such absolute values. The reader of this page believes to have a proof that the answer is yes all the same. It has not been written out or checked, and we do not continue it here.
+1. Is `γ = v` for every infinite, finitely generated linear group over *any* field, if it has no nontrivial amenable normal subgroup? The proof uses finitely many absolute values such that only finitely many elements of the group are bounded for all of them. For `SL_3(Z[x])` there are no such absolute values. The reader of this page believes to have a proof that the answer is yes all the same. It has not been checked and is not part of this page.
 2. Let `n ≥ 3`. Is the factor `(r+1)^{n-1}` in part 1 necessary? Does everybody get a fixed share of all coins in reach in `SL_3(Z)`? For `n = 2` this is so, because the groups in part 1 are then hyperbolic. In part 2 some factor of this kind is necessary: `F_2 × F_2` has `m(r) = 3^r`, but its balls have about `(8/3)·r·3^r` elements.
 
 **Where it comes from.** Most of part 1 is in the literature in other words. Abels, Margulis and Soifer (*Semigroups containing proximal linear maps*, Israel J. Math. 91 (1995)) found that finitely many connecting elements are enough. Quint (*Divergence exponentielle des sous-groupes discrets en rang supérieur*, Comment. Math. Helv. 77 (2002), Propositions II.3.1, II.3.4 and II.3.7) proved, for discrete Zariski dense subgroups over one local field, that `g` and `b` can be found again from the product `g·u·b`, up to finitely many choices, if one knows their sizes. Together with the counting Lemma 1 this gives part 1. New here are the connection with `m(r)`, a short proof with minors for `SL_n(R)`, and the use of several absolute values at once in part 2.
 
-That these ideas give `γ = v` for `SL_3(Z)` was found by the third reader of the page on coins (reader a506f3a). The remark on the regular growth of the balls is due to the reader of this page. We found no earlier work on the rate `γ` (search of 2026-12-16; MathSciNet was not used).
+That these ideas give `γ = v` for `SL_3(Z)` was found by the third reader of the page on coins (reader a506f3a). We found no earlier work on the rate `γ` (search of 2026-12-16; MathSciNet was not used).

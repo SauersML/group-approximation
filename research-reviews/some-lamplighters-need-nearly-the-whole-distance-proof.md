@@ -2,6 +2,8 @@ VERDICT: correct
 REVIEWER: ga-tarski-referees
 PROVER: ga-tarski
 
+**Status of the first line (2026-12-16):** correct; one example repaired after the report, not reread. A new reading of the last version has been asked for.
+
 A new reader, who had not seen the work before and is not the reader from whom the idea came, checked the statement and the proof line by line (2026-12-16).
 
 **Result.** The theorem and its proof are correct as they stood. Checked in particular: word lengths, the diameter of the set of all settings of a street, the count of the balls, both quotients and their limits, and the order of the quantifiers (`K` and the generators depend only on `η`).
