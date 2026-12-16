@@ -64,6 +64,10 @@ The full table, by ga-reduced, is `visible-quotient-permanence-table`: products,
 
 If an element of a finitely presented group is hidden, finitely many relations and one number are the reason. But no algorithm decides whether an element is hidden, and no program lists the elements that are visible. Whether a program can list the hidden ones is open, and not continued by us. It can if and only if some computable list of laws "if these words are 1, then that word is 1" describes exactly the sofic groups. One group with two generators is as hard as all others (`hidden-elements-and-laws-of-sofic-groups`).
 
+### What can be divided out?
+
+Divide a group with good finite models by an amenable normal subgroup. The models can be lost: there is a residually finite group whose quotient by an abelian normal subgroup is not sofic. Which groups arise in this way? For abelian kernels there is one test: write the group as `F/N` with `F` free, and ask whether `F/N'` is sofic (`sofic-mod-abelian-iff-free-mod-n-prime-is-sofic`). We do not know a group that fails the test. For matrix models nothing is lost if the kernel has a mean that is invariant under the whole group (`dividing-by-kernels-with-invariant-mean`).
+
 ### How strongly is it hidden?
 
 If `w` is hidden, there is a constant `C` such that in every finite copy the part of the cards moved by `w` is at most `C` times the part for which a relation fails. For one word we have an explicit number: `10^128` for permutations (`explicit-forcing-constant-for-one-hidden-word`). Programme G studies this constant (`forcing-constant-is-area-in-dimension-two`, [only-two-reasons.md](only-two-reasons.md)). For words that are trivial in `G` it is at most the area of `w`. For amenable groups with an aspherical finite presentation there is a lower bound at every density of failures (`finite-models-see-area-in-amenable-groups`). It gives a group in which every nearly correct copy is close to a correct one, but only at a very slow rate: `BS(1,m)` is stable and not polynomially stable (`bs1m-is-stable-but-not-polynomially-stable`). This answers Problem 3 of Becker, Lubotzky and Mosheiff, *Testability in group theory*.
