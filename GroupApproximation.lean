@@ -6135,6 +6135,8 @@ import GroupApproximation.TwoTapes.Diagonal
 import GroupApproximation.TwoTapes.Domination
 import GroupApproximation.TwoTapes.DropRoom
 import GroupApproximation.TwoTapes.Energy
+import GroupApproximation.TwoTapes.Exact
+import GroupApproximation.TwoTapes.ExactTwoV
 import GroupApproximation.TwoTapes.Exchange
 import GroupApproximation.TwoTapes.ExchangeSplit
 import GroupApproximation.TwoTapes.Extend
@@ -6153,6 +6155,7 @@ import GroupApproximation.TwoTapes.Interface
 import GroupApproximation.TwoTapes.Lamps.Control
 import GroupApproximation.TwoTapes.Lamps.Corner
 import GroupApproximation.TwoTapes.Lamps.Data
+import GroupApproximation.TwoTapes.Lamps.Exact
 import GroupApproximation.TwoTapes.Lamps.Exchange
 import GroupApproximation.TwoTapes.Lamps.FinitePart
 import GroupApproximation.TwoTapes.Lamps.Generate
