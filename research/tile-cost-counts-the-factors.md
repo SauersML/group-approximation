@@ -41,5 +41,5 @@ Let `𝓗` be the class of all groups `H = Γ/K` of the following kind: `Γ` act
 
 ## Questions
 
-1. Is `k(G)` finite for `SL_3(Z)`? This group has no infinite amenable normal subgroup and is not a product.
+1. Is `k(G)` finite for `SL_3(Z)`? This group has no infinite amenable normal subgroup and is not a product. *Answered since:* yes, `k` is 1, 2 or 3, and `k(G)` is finite for all linear groups whose largest amenable normal subgroup is finite, see `tile-cost-gap-for-linear-groups`. The exact value for `SL_3(Z)` is open.
 2. How fast does `f_G(m) − m` grow for the direct sum of infinitely many free groups of rank 2? It lies between `m^{2/3}/4` and `m − 1`.
