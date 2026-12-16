@@ -11,6 +11,8 @@ distinct_from:
 
 **Question.** For which groups does the two-tape argument for Brin's group 2V work?
 
+**A stronger form (added 2026-12-16, after the review of this page).** `one-mirrored-cheap-copy-excludes-matrix-models` needs only one copying map with `N` copies and cost below `sqrt(N)`, instead of cheap copies for every `e`, and it allows a subgroup in the place of `G_R`. So it also covers groups in which infinitely many copies are one move. It separates two ingredients, a paradox and cheap copying, each of which is harmless alone. The price of copying is defined and studied in `copying-prices-multiply`.
+
 ## The hypothesis
 
 Let a group `G` act faithfully on a set `X`. For a subset `R` of `X` let `G_R` be the subgroup of elements that fix every point outside `R`.
@@ -32,7 +34,7 @@ There is no bound on the lengths of `u` and `w_i`. For small `e` the number `N` 
 
 **The group 2V satisfies (H)**, with `N = 2^k` copies at a cost of `O(k)` letters.
 
-**Copying tax.** Read backwards: let `G` be a hyperlinear group with a room `R`, a mirror and a set `S` as in (H), so that only the existence of cheap copies is left open. Then there is `c > 0` such that `N` simultaneous copies, made with any zoom that the mirror inverts, cost at least `c sqrt(N)` letters for some `s` in `S`.
+**Copying tax.** Read backwards: let `G` be a hyperlinear group with a room `R`, a mirror and a set `S` as in (H), so that only the existence of cheap copies is left open. Then there is `c > 0` such that `N` simultaneous copies, made with any zoom that the mirror inverts, cost at least `c sqrt(N)` letters for some `s` in `S`. (By the stronger form one can take `c = 1`.)
 
 **Why `G_R` must not be abelian.** The group PSL(2,Z) acts faithfully on the circle. Let `R = [0,infinity)`, `m(x) = -1/x` and `u^{-1}(x) = (2x+1)/(x+1)`. Here `G_R` is trivial, so with `S` empty and `N = 1` all other conditions of (H) hold, at no cost. But PSL(2,Z) is residually finite. (This example, and the remark that cheap copies already give many rooms, are due to a referee.)
 

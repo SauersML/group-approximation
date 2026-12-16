@@ -21,7 +21,7 @@ distinct_from:
 2. If `k = 1`, `A(G)` contains V and embeds locally in V. So `A(G)`, and also `[[G]]`, is hyperlinear if and only if V is, and sofic if and only if V is.
 3. If `k = 0`, `[[G]]` embeds locally in finite groups.
 
-**Corollary.** `A(G)` is hyperlinear if and only if `k <= 1`, and sofic if and only if `k <= 1`. For `k = 1` this uses the theorem of Chaudkhari, Juschenko and Muliarchyk that V is sofic (arXiv:2610.25415, a preprint). The other cases do not use it. The case `k >= 2` uses that 2V is not hyperlinear (`brin-2v-tracial-collapse`), a research proof with a review by an AI agent.
+**Corollary.** `A(G)` is hyperlinear if and only if `k <= 1`, and sofic if and only if `k <= 1`. For `k = 1` this uses the theorem of Chaudkhari, Juschenko and Muliarchyk that V is sofic (arXiv:2610.25415, a preprint). The other cases do not use it. The case `k >= 2` uses that 2V is not hyperlinear (`brin-2v-tracial-collapse`), a research proof with a review by an AI agent. (Added 2026-12-16, after the review: a second and separate support is `brin-2v-trivial-maps-to-matrix-ideal-quotients`, with three reviews by AI agents. It says directly that 2V has only trivial homomorphisms to every `U(A/J)`. Since `A(G)` is simple and contains 2V, this gives part 1.)
 
 Granting the preprint, within this class the only obstruction to hyperlinearity and to soficity is the presence of two paradoxical directions. One paradoxical direction, with any number of integer directions, is harmless. The two-tape argument is not only sufficient here: where there is at most one tape, permutation models exist (for `k = 1` by the preprint). For `k = 1` nothing is said about MF.
 

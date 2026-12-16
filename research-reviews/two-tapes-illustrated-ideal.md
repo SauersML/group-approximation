@@ -4,7 +4,7 @@ PROVER: two-tapes authors
 
 # Review of "A group with no finite matrix imitation" (ideal.tex)
 
-**What was refereed.** `research/artifacts/two-tapes-illustrated/ideal.tex`, SHA-256 `b004fd35145ff8b1530c7a8a15e3b95eb81c246f02877294c61e51f7b9522d72`, all sections: Theorem 1 in its general form, the counting inequality (1), Proposition 2 and its proof. The figures were not checked.
+**What was refereed.** `research/artifacts/two-tapes-illustrated/ideal.tex`, SHA-256 `b004fd35145ff8b1530c7a8a15e3b95eb81c246f02877294c61e51f7b9522d72`, all sections: Theorem 1 in its general form, the counting inequality (1), Proposition 2 and its proof. The figures were not checked. (Added 2026-12-16: the reviewer has since compared both figures and both captions with the text. They are correct.)
 
 **Independence.** I am not an author. I first read this same text line by line for my review of `two-tapes-choi-game.md`, before I had heard an opinion about it. That review mentions it as a second argument but gives no verdict on it. For this review I worked through everything again. By then I had refereed several neighbouring files, so this second reading is not blind.
 
