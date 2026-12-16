@@ -2,14 +2,16 @@
 rg: 2
 id: grigorchuk-schreier-tip-seeds-a-non-free-orbit
 kind: claim
-title: SFT compactifications are one-defect SFTs; the Grigorchuk group has a non-metric seed from its branch structure (the tip of the Schreier ray of 1^∞ is locally detectable, so G/Stab(1^∞) has a compactification with an isolated dense orbit), but free orbits and finite type stay open, and the growth argument against Cannon seeds does not close
+title: SFT compactifications are one-defect SFTs; the Grigorchuk group has a non-metric seed from its branch structure (the tip of the Schreier ray of 1^∞ is locally detectable, so G/Stab(1^∞) has a compactification with an isolated dense orbit), but free orbits stay open, that compactification is not of finite type by a later node, and the growth argument against Cannon seeds does not close
 distinct_from:
   finite-type-branch-blow-ups-are-sft-compactifications: that seeds free orbits metrically (Cannon cones) for hyperbolic groups; this reformulates the seed condition as a one-defect condition, and gives a seed of branch type for the Grigorchuk group whose orbit is not free.
   grigorchuk-envelope-emitter-reduces-to-ie-prime-for-grigorchuk: that reduces the envelope's blow-up to (IE′) for G with free orbits; this supplies the branch-type seed for the parabolic homogeneous space G/Stab(1^∞), and states exactly what is still missing for free orbits.
 ---
 
-**ESTABLISHED** for items 1 and 3 (lane proof, bh-e3prime, 2026-09-18; elementary; not reviewed).
-Item 2 records why the requested growth obstruction was **not** obtained. Item 4 is **OPEN**.
+**ESTABLISHED** for items 1 and 3 (lane proof, bh-e3prime, 2026-09-18; elementary; checked by
+an independent AI referee on 2026-12-15).
+Item 2 records why the requested growth obstruction was **not** obtained. In item 4 the first question is
+answered (no, `grigorchuk-tip-subshift-is-not-of-finite-type`), and the second is **OPEN**.
 
 ## Statement
 
@@ -45,12 +47,12 @@ Item 2 records why the requested growth obstruction was **not** obtained. Item 4
    So the homogeneous space `G/P` (the Schreier ray of `1^∞`) has a `G`-compactification with an
    isolated dense orbit. It is pinned by a pattern read off from the branch structure, not from a
    metric.
-4. **Open.** Two things are open.
-   - Is `Y` a subshift of finite type over `G`? Along each Schreier line the labels form a
+4. **What items 1 and 3 leave.**
+   - Is `Y` a subshift of finite type over `G`? *Answered later: no* (`grigorchuk-tip-subshift-is-not-of-finite-type`). Along each Schreier line the labels form a
      substitutive (Lysionok) sequence, which is not of finite type as a Z-subshift (recalled:
      Vorobets; Grigorchuk–Lenz–Nagnibeda). But `G`-rules can
      use the relations of `G`, so this does not decide the question.
-   - Free orbits: pinning the identity needs distinguishing elements of `P`. Each finite set of
+   - Free orbits (open): pinning the identity needs distinguishing elements of `P`. Each finite set of
      boundary points has infinite pointwise stabilizer in a branch group, so no finite family of tips
      pins `1`. A free seed would need a hierarchical, level-by-level, finite-alphabet code of all tips,
      using `St_G(1) ↪ G × G`.
@@ -77,12 +79,12 @@ Item 2 records why the requested growth obstruction was **not** obtained. Item 4
 
 ## Consequences
 
-- **The seed exists; the free seed and finite type are the gap.** For the Grigorchuk envelope
-  (`grigorchuk-envelope-emitter-reduces-to-ie-prime-for-grigorchuk`), the branch set is free
-  `G`-orbits. Item 3 does not reach it: it seeds `G/P`, not `G`.
+- **The seed exists; the free seed is the gap, and finite type fails.** For the Grigorchuk envelope
+  (`grigorchuk-envelope-emitter-reduces-to-ie-prime-for-grigorchuk`), the branch set is two free orbits of a
+  finite-index subgroup `B`, one through each level-one section. Item 3 does not reach it: it seeds `G/P`, not `B`.
 - **A parabolic envelope.** An emitter whose branch set is `G/P`, for instance from a splitting over
-  the parabolic subgroup `P`, would take item 3 as its natural blow-up. Then (IE′) would reduce to
-  finite type of `Y`. The obstacle is that `P` is not known to be finitely generated, and the usual
+  the parabolic subgroup `P`, would take item 3 as its natural blow-up. Then (IE′) through `Y` would need
+  finite type of `Y`, which fails. A second obstacle is that `P` is not known to be finitely generated, and the usual
   finitely presented splittings need finitely generated edge groups.
 - **Where the seed comes from.** Metric seeds pin a point with distance functions (hyperbolic groups).
   Branch seeds pin the tip of a Schreier ray by its fixed-generator label, which is a local
@@ -101,5 +103,5 @@ points never have trivial common stabilizer in a branch group. Free orbits would
 code of tips at all levels.
 
 Metric seeds cannot be ruled out by growth alone: finitely many cone types constrain geodesic
-growth, not element growth. The live branch question is whether the tip subshift `Y` is of finite
-type over `G`, together with a finitely generated parabolic splitting to put `G/P` at an emitter.
+growth, not element growth. The tip subshift `Y` is not of finite type over `G`
+(`grigorchuk-tip-subshift-is-not-of-finite-type`), so the live branch question is a different seed.

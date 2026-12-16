@@ -2,10 +2,11 @@
 rg: 2
 id: stabilizer-engines-embed-in-every-branch-compactification
 kind: claim
-title: The stabilizer engine F_S is the bottom of a monotone family of engines indexed by S-compactifications of the branch set; the one-point (emitter) member is never of finite type, and for one-ended S it is the only member with finite remainder
+title: The stabilizer engine F_S is the bottom of a monotone family of engines indexed by S-compactifications of the branch set; the one-point (emitter) member is never of finite type, and for one-ended S without proper finite-index subgroups it is the only member with finite remainder
 ---
 
-**ESTABLISHED** (lane proof, bh-invent-13, 2026-09-18; elementary; not reviewed): parts 1–3.
+**ESTABLISHED** (lane proof, bh-invent-13, 2026-09-18; elementary; checked by an independent AI referee on 2026-12-15, who found
+the earlier title too strong; see the remark after part 2): parts 1–3.
 Part 4 is a dictionary, and all of it is proved (4(c) revised 09-18: the classifiability remark is withdrawn).
 
 **Notation.** `S` is a countable infinite group, `D = Z/2 * S`, and `T` is the Bass–Serre tree
@@ -33,6 +34,9 @@ Its vertex point `∞_v` is an infinite emitter with isotropy `S`.
    finite-index subgroup. Then `S⁺` is the only S-compactification of `S` with finite remainder.
    This covers every infinite Kazhdan group without finite quotients, and every infinite fg simple
    group with one end.
+   *The hypothesis on finite-index subgroups is needed.* For `S = Z²` and a proper subgroup `N` of finite index,
+   `K = S ⊔ S/N`, where a neighbourhood of `gN` is `gN` (the point) with all but finitely many elements of the coset, is an
+   S-compactification with finite remainder of more than one point.
 3. **Finite type.** Call `K` of finite type if it is conjugate to the orbit closure `\overline{Sx} ⊆ A^S`
    of a point `x`, with `A` finite, such that `Sx` is open and discrete, `s ↦ sx` is injective, and
    `\overline{Sx}` is a subshift of finite type. In other words, `x` is an isolated point of an S-SFT
@@ -126,8 +130,7 @@ pointwise.
   contains `c_0(S)` because the points of `S` are isolated.
 - *(b)* `Stab_D(ξ_v)` fixes `v` (the only S-vertex whose remainder copy contains `ξ_v`), so it is
   `g Stab_S(ξ) g^{-1}`. Elliptic torsion fixes no end.
-- *(c)* This is the expected analogue of relative exactness for tree compactifications; it is not
-  proved here. If `S` is non-amenable, the non-amenable isotropy `S` at `∞_v` rules out amenability
+- *(c)* Amenability pulls back along the continuous equivariant map `ρ_v`. If `S` is non-amenable, the non-amenable isotropy `S` at `∞_v` rules out amenability
   of the one-point engine.
 
 ## Consequences for the gates (SYNTHESIS v5)
@@ -146,11 +149,13 @@ pointwise.
   compactification is `S⁺`, which is never an SFT (part 3a). The finite-type repair is a blow-up to
   an SFT compactification.
 - **One-ended inputs pay with a boundary.**
-  - For one-ended `S`, which includes every Kazhdan input, the only finite-remainder compactification
-    is the emitter (part 2).
+  - For one-ended `S`, no compactification with finite remainder is of finite type (two-defect argument in
+    `grigorchuk-envelope-emitter-reduces-to-ie-prime-for-grigorchuk`). If `S` also has no proper finite-index
+    subgroup, the emitter is the only one with finite remainder (part 2).
   - So a finite-type repair needs an **isolated dense orbit in an S-SFT** whose remainder carries a
     nontrivial S-action. Call this gate **(IE′)**.
-  - `Z` and `Z²` have one. For one-ended groups without product structure it is open.
+  - `Z` and `Z²` have one. Infinite hyperbolic groups have one (`hyperbolic-groups-have-sft-horofunction-compactifications`). For
+    one-ended groups in general it is open.
 - **Ring route.**
   - A blow-up whose remainder has torsion-free stabilizers removes `S` from isotropy (4b), which
     lifts the v5 (K′) warning about inputs in isotropy.
@@ -166,5 +171,5 @@ pointwise.
 - So Track C and Track A′ are two ends of one family. The design variable is the branch
   compactification `K`, not the emitter itself, and "is Reid's group finitely presented?" is only the
   bottom test.
-- For one-ended inputs, the cheapest nontrivial `K` must carry a genuine S-boundary. The real gate is
+- For one-ended inputs, a `K` of finite type must carry a genuine S-boundary. The real gate is
   an SFT over `S` with an isolated dense orbit, (IE′).

@@ -5,12 +5,14 @@ kind: claim
 title: Finite-type branch blow-ups are exactly the SFT compactifications of the tree-gluing node, their engines are its tree gluing over Z/2 * S, and for hyperbolic S (Kazhdan ones included) the distance-gradient SFT has a unique seed, reducing (IE′) to one horofunction lemma
 ---
 
-**ESTABLISHED** (lane proof, bh-invent-13, 2026-09-18; elementary; not reviewed):
+**ESTABLISHED** (lane proof, bh-invent-13, 2026-09-18; elementary; checked by an
+independent AI referee on 2026-12-15, with a correction in part 4(c)):
 - parts 1–3;
 - part 4(a), the unique seed;
 - part 4(b), the reduction.
 
-**OPEN:** the lemma (HL) of part 4(c) in general.
+**The lemma (HL) of part 4(c)** is not part of what is proved here. It was open when this was written. It is now proved for
+every hyperbolic Cayley graph and all large `R` in `hyperbolic-groups-have-sft-horofunction-compactifications`.
 
 **PROVED for `F_n` (free basis) and for closed surface groups `Γ_g` (standard generators)** in
 `horofunction-lemma-holds-for-free-and-surface-groups`. So for these groups the seed orbit is dense in `Y_R`, and
@@ -87,7 +89,8 @@ Let `S` be one-ended and `K` any S-compactification. Then:
 - Every neighbourhood of a point of `∂` meets `S` in an infinite set. So `W` finite gives `C ∩ ∂ = ∅`, and
   `W` cofinite gives `C ⊇ ∂`.
 
-A one-ended input therefore needs a remainder that is infinite and clopen-indecomposable. The remainder of the
+For `K` of finite type over a one-ended `S` the remainder is therefore infinite (two-defect argument in
+`grigorchuk-envelope-emitter-reduces-to-ie-prime-for-grigorchuk`) and clopen-indecomposable (by (a)). The remainder of the
 `Z²` corner compactification (parent, 3c) is such a remainder.
 
 ## 4. Hyperbolic groups: a unique seed from Cannon's cone types
@@ -134,8 +137,13 @@ exists: a point that is not a local minimum has a descending neighbour, and a lo
 - If equality holds, pick `m` with `d(·,γ_m) − m = b_γ` on `B_n(1)`. Then `f|_{B_n} = d(·,γ_m)|_{B_n} + c`
   for every `n`, so `f ∈ K_h`.
 
-**(c) (HL), OPEN.** For every `f ∈ Y_R` and some f-descending ray `γ`, `f − f(1) = b_γ`. Equivalently,
-`Y_R = K_h`, i.e. (C2).
+**(c) (HL).** The lemma (HL) is the statement `Y_R = K_h`, i.e. (C2). By (b) it holds if every `f ∈ Y_R` outside the seed orbit
+satisfies `f − f(1) = b_γ` for some f-descending ray `γ`.
+- *This condition is sufficient, not necessary* (corrected 2026-12-15; an earlier version called the two equivalent). Take the
+  free group `⟨s, s', c, c' | s c s^(-1) = s' c' s'^(-1)⟩` of rank 3 with these four generators, and `t = s c s^(-1)`. Let `f` be
+  the limit of `d(·,t^n) − (n+2)`, so `f ∈ K_h`. Then `f(t^i s) = f(t^i s') = −i−1` and `f(t^i) = −i` for `i ≥ 0`. The only
+  descending rays from `1` are `1, s, ts, t²s, …` and `1, s', ts', t²s', …`. For the first one `b_γ(s') = 1`, but `f(s') = −1`, and
+  the second is symmetric. The nodes that use (HL) use it in the form `Y_R = K_h`.
 - By (b), (HL) makes `(Y_R, π)` an SFT compactification, so `K_h` is of finite type and (IE′) holds for `S`.
 - **Checked at source (09-18): Coornaert–Papadopoulos do NOT prove (HL).** The paper is M. Coornaert and
   A. Papadopoulos, "Horofunctions and symbolic dynamics on Gromov hyperbolic groups", Glasgow Math. J. 43
@@ -161,9 +169,8 @@ exists: a point that is not a local minimum has a descending neighbour, and a lo
     `h ≤ b_r` for a CP horofunction `h` and its gradient ray `r`, the same inequality as in (b). So
     `Φ_0 = ∂_h` is itself open.
   - (HL) is PROVED for free groups and closed surface groups (`horofunction-lemma-holds-for-free-and-surface-groups`:
-    wall orientations, Helly in `H²`, and a descent lemma bounding minimal pointing-away wall pairs). In general
-    it is OPEN. bh-g2-buildings, which needs the same lemma for its hyperbolic compactification, is
-    proving it directly (notes exchanged on the boards).
+    wall orientations, Helly in `H²`, and a descent lemma bounding minimal pointing-away wall pairs), and for all hyperbolic
+    groups in `hyperbolic-groups-have-sft-horofunction-compactifications`.
 - Calibration: for `Z²` with the standard generators, `Σ`-tails also determine cones, part (a) goes through,
   and `K_h` is the ℓ¹ horofunction compactification. That one is of finite type (quadrant sign patterns).
 
@@ -174,8 +181,8 @@ exists: a point that is not a local minimum has a descending neighbour, and a lo
   - For them `Y_R` is an SFT with an isolated seed of trivial stabilizer (4a).
   - `K_h` is a non-finite-remainder compactification with a dense seed orbit, as part 3 demands of
     one-ended groups.
-  - Modulo (HL) it is of finite type.
-- **It does not reach the hard inputs.** Hyperbolic groups are never simple, and the simple Kazhdan inputs
+  - It is of finite type, because (HL) holds.
+- **It does not reach the hard inputs.** Infinite hyperbolic groups are never simple, and the simple Kazhdan inputs
   `H_Γ` of `decidable-host-classes-reduce-to-canonical-kazhdan-groups` are not hyperbolic.
   - The proof of 4(a) uses only one property, (TP): cones with respect to every base point are determined
     by bounded tails.
@@ -194,8 +201,7 @@ exists: a point that is not a local minimum has a descending neighbour, and a lo
 - So Kazhdan-ness blocks only finite remainders. For one-ended inputs the remainder must be an infinite,
   clopen-indecomposable horofunction-type boundary.
 - The live question moves from "can an emitter be finitely presented?" to "does the input have a Cayley
-  graph whose cones are locally determined?", i.e. (TP) + (HL). That fails for the known non-hyperbolic
-  simple Kazhdan inputs, which points the remaining work at overgroups with (TP).
+  graph whose cones are locally determined?", i.e. (TP) + (HL). That is not known for the known non-hyperbolic simple Kazhdan inputs, which points the remaining work at overgroups with (TP).
 - Checked at source: Coornaert–Papadopoulos's symbolic coding is one-sided, for the single map `α`, and
   its local-to-global step lives on a tube around one gradient ray. The two-sided group SFT with a seed
   needs a different local-to-global statement, (HL). The citation that was "expected" to close it does not.

@@ -5,15 +5,23 @@ kind: claim
 title: Every finitely generated group with solvable word problem embeds in a finitely presented group with a type (A) action
 root: true
 distinct_from:
-  boone-higman-conjecture: that asks for an embedding in some finitely presented simple group; this asks for an embedding in a finitely presented group with a faithful type (A) action, which is formally stronger by Zaremsky's Corollary B, and equivalence of the two is open.
-  type-a-action-gives-boone-higman-for-subgroups: that is the theorem turning one type (A) actor into simple envelopes for its subgroups; this is the open conjecture that every decidable group sits inside some such actor.
+  boone-higman-conjecture: that asks for an embedding in some finitely presented simple group; this asks for an embedding in a finitely presented group with a faithful type (A) action, which is formally stronger by Zaremsky's Corollary B. Both are now established.
+  type-a-action-gives-boone-higman-for-subgroups: that is the theorem turning one type (A) actor into simple envelopes for its subgroups; this is the statement that every decidable group sits inside some such actor.
   boone-higman-type-a-class-closed-under-finite-extensions: that records permanence of the class this conjecture quantifies over; this asserts that the class contains every decidable finitely generated group.
 artifacts:
   - research/artifacts/bh-type-a-permanence-2026-09-12.md
 ---
 
-**OPEN.** This is the universality target of the twisted Brin--Thompson route to
-`boone-higman-conjecture`.
+**ESTABLISHED (entered here on 2026-12-15) through `pbh-via-fp-two-transitive-groups`. The proof is not ours.** The OpenAI
+preprint *Finite algebraic envelopes and the Boone–Higman conjecture* of 23 September 2026
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026))
+puts every finitely generated group with solvable word problem in a finitely presented group with a faithful two-transitive action and
+finitely generated point stabilizers (`decidable-groups-lie-in-fp-two-transitive-groups`). Such an action is of type (A). The preprint
+has no journal review yet. The proof is written out in this graph and was read by independent AI referees; see
+`boone-higman-conjecture` for the exact state of checking.
+
+This is the universality target of the twisted Brin--Thompson route to `boone-higman-conjecture`. The sections below were written
+while it was open.
 
 **Statement** (Belk--Fournier-Facio--Hyde--Zaremsky, arXiv:2503.21882v2, read
 through a summarizing fetch): "Every finitely generated group with solvable word
@@ -30,7 +38,7 @@ Here an action of Gamma on S is of type (A) when:
   (`type-a-action-gives-boone-higman-for-subgroups`), the twisted Brin--Thompson
   group of such an actor is finitely presented and simple. Route:
   `boone-higman-via-permutational-boone-higman`.
-- **The converse is open.** BFFHZ call it "a fundamental question" whether BH
+- **The converse.** It holds now, since both statements are established. Before that it was open. BFFHZ call it "a fundamental question" whether BH
   and PBH are equivalent. Fournier-Facio--Wu--Zaremsky, arXiv:2603.24687v2, call
   it "a major question whether (PBH)⇔(BH), or equivalently whether twisted
   Brin--Thompson groups are universal among finitely presented simple groups".

@@ -46,12 +46,26 @@ artifacts:
 For every finitely generated group `G` with solvable word problem there is a
 finitely presented simple group `H` and an embedding `G <= H`.
 
-Open since the 1970s.  Belk--Bleak--Matucci--Zaremsky, arXiv:2306.16356,
+**ESTABLISHED (entered here on 2026-12-15). The proof is not ours.** It is due to the OpenAI preprint *Finite algebraic
+envelopes and the Boone–Higman conjecture* of 23 September 2026 ([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026)).
+
+- **Chain in this graph.** `decidable-groups-lie-in-fp-two-transitive-groups`, then `pbh-via-fp-two-transitive-groups`, then
+  `boone-higman-via-permutational-boone-higman`. The full proof is written out in the first claim's route and in the nodes that
+  route requires. The last step uses Zaremsky's theorem on type (A) actions, which is cited.
+- **How far it is checked.** The source is a preprint without journal review, and we found no published line-by-line check by an
+  outside expert (search of 2026-12-15). Its authors report a complete Lean formalization, which we have not built or audited.
+  Here, independent AI referees read every step of the written-out proof, one compared it with the source, and the machine part was
+  also tested on small cases by computer. They found no gap.
+- **What the older sections are.** Everything below was written while the conjecture was open in this graph. The routes,
+  obstructions and restricted theorems keep their own value: explicit hosts, smaller hosts, and limits on particular methods.
+  Where a sentence below calls the conjecture itself or its universal hypothesis open, read it as of its date.
+
+Open from the 1970s until 2026.  Belk--Bleak--Matucci--Zaremsky, arXiv:2306.16356,
 state the two-directional form: "A conjecture of Boone and Higman from the
 1970's asserts that a finitely generated group `G` has solvable word problem
 if and only if `G` can be embedded into a finitely presented simple group."
 
-Only the direction above is open.  The converse is a theorem and is carried
+Only the direction above was open.  The converse is a theorem and is carried
 separately as `simple-envelope-forces-solvable-word-problem`.
 
 ## September 20 manuscript integration
@@ -78,7 +92,7 @@ These strengthen restricted targets, not the universal BH conclusion here.
 
 ## Why it is a root of this graph
 
-It is an explicit program goal, and remains open. Its existing embedding
+It is an explicit program goal. It was open here until 2026-12-15. Its older embedding
 routes originated when an external resolution attempt was audited against
 this repository on 2026-08-17 and turned out to land squarely on machinery this repository
 already owns: the missing hypothesis of its near-solution is finite normal

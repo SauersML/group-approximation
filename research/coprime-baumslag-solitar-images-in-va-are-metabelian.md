@@ -8,10 +8,10 @@ distinct_from:
   every-decidable-group-is-a-limit-of-isolated-groups: that is Cornulier--Guyot--Pitsch Question 1; this excludes one natural family of isolated quotients (finitely presented subgroups of V with a locally moving simple subgroup) for its test case BS(2,3).
 ---
 
-**ESTABLISHED** (lane proof below, elementary modulo the cited theorem, not reviewed; no priority
-claimed). It rests on Burillo--Felipe, arXiv:2605.09763v1, Theorem 1, as quoted in obstruction O4 of
-`gl-n-q-embeds-in-fp-simple-group`: "Let f in VA have infinite order. Then ⟨f⟩ is undistorted in VA"
-(unrefereed preprint; not re-read here).
+**ESTABLISHED** (lane proof below, elementary modulo the cited theorem; no priority claimed; checked by an independent AI referee
+on 2026-12-15). Item 1 rests on Burillo--Felipe, arXiv:2605.09763v1, Theorem 1, recorded as
+`cyclic-subgroups-of-va-are-undistorted`: "Let f in VA have infinite order. Then ⟨f⟩ is undistorted in VA" (unrefereed
+preprint).
 
 **Statement.** Let `G = BS(m,n) = ⟨a, t | t a^m t^{-1} = a^n⟩` with `gcd(m,n) = 1`, and let
 `ψ: G → VA` be a homomorphism with image `Γ = ⟨α, τ⟩`, `α = ψ(a)`, `τ = ψ(t)`.
