@@ -14,9 +14,16 @@ answer to both is no, for every free ultrafilter. The definitions are in `Defs.l
 
 The proof rests on the ideas of V. Alekseev and A. Thom, *Centralizers of sofic approximations of
 Kazhdan groups*, arXiv:2608.05362v1 (August 2026), Theorems 3.1 and A, which are about groups with
-property (T). `central_of_ergodicCentralizer` is a form of Theorem A for a group that only contains
-such a group. What is needed from their paper is proved in `KazhdanCentralizer.lean` and
-`FreeModels.lean`, after the work of Kun and of Kun and Thom; nothing is assumed.
+property (T). `central_of_ergodicCentralizer` uses the same ideas for a group that only contains
+such a group; its conclusion is about commuting elements, not that the group is LEF. What is needed
+from their paper is proved in `KazhdanCentralizer.lean` and `FreeModels.lean`, after the work of Kun
+and of Kun and Thom; nothing is assumed. Alekseev and Thom also draw a consequence of Conjecture 1
+for groups with property (T), and note that it does not contradict the conjecture.
+
+There is a shorter way from print, which is not used here: a sofic group of Y. Jeong, *On the
+Ergodic Connes Embedding Problem*, arXiv:2611.41739v1 (30 November 2026), Section 5, together with
+Theorem 3.1 of Alekseev and Thom, gives the negative answer in about ten lines. This was seen only
+after the proof in this folder was written.
 -/
 
 open Filter GroupApproximation

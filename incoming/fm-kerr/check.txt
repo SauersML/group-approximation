@@ -1,4 +1,4 @@
-# fm-kerr, 2026-12-16 16:49: KerrLi: Main; KerrLi P4: finite groups are uniformly flexibly stable; KerrLi: exact free models from an ergodic centralizer; KerrLi: the centralizer of a Kazhdan group with sequences
+# fm-kerr, 2026-12-16 17:04: KerrLi: Main; KerrLi P4: finite groups are uniformly flexibly stable; KerrLi: exact free models from an ergodic centralizer; KerrLi: the centralizer of a Kazhdan group with sequences
 GroupApproximation.KerrLi.Main KerrLi.existsUnique_isLoebMeasure KerrLi.central_of_ergodicCentralizer KerrLi.exists_sofic_without_ergodicCentralizer KerrLi.kerr_li_question_5_14 KerrLi.hayes_kunnawalkam_elayavalli_conjecture_1
 GroupApproximation.KerrLi.FlexibleStability KerrLi.flexiblyStable_of_finite KerrLi.FlexibleStability.exists_action
 GroupApproximation.KerrLi.FreeModels KerrLi.exists_freeModel
