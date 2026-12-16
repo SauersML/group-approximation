@@ -5,7 +5,7 @@ kind: claim
 title: Every covariant model of an essentially free action contains the crossed product, so CE covariant models for all actions of a group are the same as CE crossed products for all its actions
 distinct_from:
   support-covariant-models-carry-fixed-point-trace: that computes the trace of support-covariant models of non-free actions and lands in the relation factor; this uses covariance alone for essentially free actions and lands in the crossed product, then pads arbitrary actions by a Bernoulli shift to make them free.
-  hyperlinear-group-actions-have-ce-covariant-models: that is the open permanence statement Q1; this proves Q1 is equivalent to Connes embeddability of every crossed product of every action of a hyperlinear group, refuting the recorded belief that Q1 is logically weaker.
+  hyperlinear-group-actions-have-ce-covariant-models: that is the permanence statement Q1 (recorded as refuted on 2026-12-15); this proves Q1 is equivalent to Connes embeddability of every crossed product of every action of a hyperlinear group, refuting the recorded belief that Q1 is logically weaker.
   f2xf2-crossed-products-are-connes-embeddable: that is the open crossed-product statement for the one group F2 x F2; this is the group-by-group equivalence between covariant models and crossed products, which makes that node a special case of Q1.
 ---
 
