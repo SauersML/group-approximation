@@ -7,9 +7,11 @@ distinct_from:
   ct-z-torsion-problem-and-the-brin-thompson-transplant: that is about deciding whether an arbitrary element of CT(Z) has finite order; this determines the possible finite orders of a product of two class transpositions when all moduli are powers of one integer.
 ---
 
+**Kourovka 18.48 is answered by others: yes.** A. Iskra, *Finite Orders of Products of Two Class Transpositions Divide 840*, [arXiv:2610.01793](https://arxiv.org/abs/2610.01793), 1 October 2026, proves that if the product of two class transpositions has finite order, then the order divides 840, and that 840 occurs. The Kourovka Notebook now marks the problem as solved. (We have read the abstract, not the proof.) This page is of September 2026. It is a partial result: it has the exact list of orders when the four moduli are powers of one integer.
+
 **ESTABLISHED** (lane proof, elementary; **Referee PASS** bh-ref-c 2026-09-19, 6a7953752c: problem text
-verbatim, proof and the six examples checked, no prior statement found). Kourovka 18.48 itself stays
-**OPEN** for pairs whose moduli are not powers of a common integer. No priority is claimed.
+verbatim, proof and the six examples checked, no prior statement found).
+No priority is claimed.
 
 ## The problem
 
@@ -227,10 +229,14 @@ about finite orders.
 
   and all of these divide 840. So Lemma 1 fails for mixed moduli: longer finite paths and cycles occur.
   The tree theorem above is exactly the part where it survives.
-- **Open question (Kourovka 18.48 proper).** Is the set of finite orders exactly the divisors of 840
-  that occur above, or some other finite set, or is it unbounded? A proof would have to replace the
+- **The general case (Kourovka 18.48 proper).** All finite orders divide 840, by Iskra. In September 2026 we asked here: is the set of finite orders exactly the divisors of 840
+  that occur above, or some other finite set, or is it unbounded? With our method a proof would have to replace the
   prefix comparisons of Lemma 1 by comparisons of paths of incomparable degree in the one-vertex
   k-graph of `ct-p-z-is-a-one-vertex-k-graph-full-group`.
 - **Correction (09-19).** An earlier version of this node conjectured that the general set is
   `{1, 2, 3, 4, 6, 12}`. That is false by Kohl's data above; referee bh-ref-c pointed this out
   (6a7953752c).
+
+## Attempts
+
+- Until 16 December 2026 this page said that Kourovka 18.48 stays "**OPEN** for pairs whose moduli are not powers of a common integer". That was out of date since 1 October 2026.

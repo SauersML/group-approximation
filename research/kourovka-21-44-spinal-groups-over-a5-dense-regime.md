@@ -11,7 +11,9 @@ artifacts:
   - research/artifacts/gq-bh-k2144-kourovka-21-44-state.md
 ---
 
-**OPEN (Kourovka 21.44 itself).**
+**Kourovka 21.44 is answered by others: yes.** Nilradical v0, an AI project of Aluna Rizzoli, gave on 16 September 2026 two explicit automorphisms of the 5-ary tree that generate a dense subgroup of subexponential growth. The construction adapts a method of J. Brieussel ([record](https://nilradical.ai/results/kourovka-21-44/), with a Lean proof that we have not run). This page is of 19 September 2026, and we did not know then that the question was settled. It has partial results on one family, the spinal groups. The test groups `H` and `P` below have exponential growth, by `kourovka-21-44-neumann-a5-group-has-exponential-growth`, so they are not examples.
+
+**What is proved here:**
 - **Propositions N and S(a)–(c):** lane proof, referee PASS (bh-ref-t0, d69136082d).
 - **Proposition G:** a result of Eberhard–Maini–Sabatini–Tracey, stated by them; pure
   attribution.
@@ -156,7 +158,7 @@ whose sections are supported on coordinate 5.
 - So the spinal route to a YES answer is not closed. It moves entirely outside the proved
   regime.
 
-## The smallest test object (open)
+## The smallest test object (settled: exponential growth)
 
 Let `P := G_ω` with `G_B = A_5 × A_5` and `ω = (p_1 p_2)^∞`, the two coordinate projections
 alternating. Then `K_1 = 1 × A_5` and `K_2 = A_5 × 1`, so `P` is dense by (c).
@@ -167,7 +169,7 @@ alternating. Then `K_1 = 1 × A_5` and `K_2 = A_5 × 1`, so `P` is dense by (c).
 - **Mixed letters:** the letters `(s, t)` with `s, t ≠ 1` are exactly the letters that never
   vanish.
 
-**Question.** Does `P` have subexponential growth? If it does, Kourovka 21.44 has answer YES.
+**Question (answered: no).** Does `P` have subexponential growth? If it did, that would answer Kourovka 21.44 with yes.
 If it has exponential growth, then so does every dense spinal group over `A_5` with periodic
 `ω`, and the spinal route is closed. The second claim is a conjecture, not proved here.
 
@@ -214,8 +216,8 @@ claimed.
 - `P`'s growth is at least `H`'s. So if `H` has exponential growth, so does `P`, and if `P` is
   subexponential, so is `H`.
 - `H`, a 4-generated dense subgroup with **no vanishing letters at all**, is therefore the
-  minimal spinal test object for 21.44. Kourovka 21.44 is YES if `H` has subexponential growth.
-- **Status: the growth of `H` and of `P` is not decided here.**
+  minimal spinal test object for 21.44.
+- **Status: the growth of `H` and of `P` is not decided on this page.** It is exponential, see the top.
   - The known intermediate-growth proofs for directed letters that never vanish are all on the
     ternary tree with cyclic rooted group ℤ/3. They are Fabrykowski–Gupta, Bartholdi–Pochon,
     and Francoeur (arXiv:1702.08047, whose abstract restricts to the ternary tree).
@@ -289,10 +291,12 @@ alternates rooted and directed letters, `w = r_0 d_{s_1} r_1 ⋯ d_{s_k} r_k`.
   - find forced merges at depth ≥ 3 (the finite computation above), or
   - use relations of `H` beyond merges, i.e. show that the merge-free words are far from
     geodesic.
-- Neither is done. **The growth of `H` stays open.**
+- Neither can be done: `H` has exponential growth, see the top.
 
 ## Attempts
 
+- Until 16 December 2026 this page said that Kourovka 21.44 is open. The record of Nilradical is dated 16 September 2026, three days before this page.
+- It also said "**The growth of `H` stays open.**" That was settled by `kourovka-21-44-neumann-a5-group-has-exponential-growth`.
 - **Reading EMST for a stated 21.44 corollary.** The HTML of v1 has no occurrence of
   "Kourovka" or "dense". The referee found the statement in v2, p. 33, with `β = 1/40`.
 - **Bartholdi–Šunić with `G_A = A_5`.** It is excluded twice over:

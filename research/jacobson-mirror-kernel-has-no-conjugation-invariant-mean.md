@@ -83,3 +83,4 @@ infinite conjugacy class in `E_-`. Hence:
 - **Consequence for Kourovka 21.118.** Any general theorem "residually finite, or LEF, modulo amenable is sofic
   (or hyperlinear)" that is strong enough to settle `EL_n(J)` cannot be proved by kernel averaging. It must work
   for pairs `(G, N)` in which `N` injects, with infinite classes, into a Kazhdan quotient of `G`.
+  The question itself, whether every group is the quotient of a residually finite group by an amenable normal subgroup, is answered with no by Nilradical v2.0.0, an AI project of Aluna Rizzoli (12 December 2026, [record](https://nilradical.ai/results/kourovka-21-118/), with a Lean proof that we have not run). The example is uncountable; the record says nothing about countable groups.

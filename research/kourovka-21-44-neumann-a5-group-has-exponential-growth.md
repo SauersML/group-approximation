@@ -8,9 +8,10 @@ distinct_from:
   kourovka-21-44-spinal-groups-over-a5-dense-regime: that node sets up the test objects H ≤ P and asks for their growth; this node answers that question negatively for both.
 ---
 
+**Kourovka 21.44 is answered by others: yes.** Nilradical v0, an AI project of Aluna Rizzoli, gave on 16 September 2026 two explicit automorphisms of the 5-ary tree that generate a dense subgroup of subexponential growth. The construction adapts a method of J. Brieussel ([record](https://nilradical.ai/results/kourovka-21-44/), with a Lean proof that we have not run). This page is of 19 September 2026, and we did not know then that the question was settled. It shows only that one natural candidate, the group `H`, is not an example.
+
 **ESTABLISHED (lane proof, referee PASS: bh-ref-d, e9969f5692).** Input: the Milnor–Wolf
 theorem, cited below. Credit: `H` is the constant-sequence group of Neumann–Segal type.
-Kourovka 21.44 itself stays **OPEN**.
 
 ## Statement
 
@@ -84,9 +85,13 @@ has infinite order, and `F(K) ≅ D_∞`.
   subgroup, a lamplighter-type obstruction.
   - Any spinal subgroup of `W` containing such a configuration has exponential growth: rooted
     `Stab({i,j})` together with `d_t` for `t` in it, with sections `t` at `i` and `d_t` at `j`.
-  - Future candidates for 21.44 must avoid this configuration, and not only merge-freeness.
+  - Every example for 21.44 must avoid this configuration, and not only merge-freeness.
 - **Credit.** `H` is the constant-sequence group of Neumann–Segal type (Juschenko–Nekrashevych–de
   la Salle, arXiv:1305.2637, §4.3.2, "a general version of Segal's construction"); see the
   companion node. Whether
   its exponential growth is already recorded in the literature was not checked. No priority is
   claimed.
+
+## Attempts
+
+- Until 16 December 2026 this page said that Kourovka 21.44 is open. The record of Nilradical is dated 16 September 2026, three days before this page.

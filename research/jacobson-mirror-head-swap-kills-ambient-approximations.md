@@ -37,7 +37,7 @@ distinct_from:
 - The equivalence recorded on `agent-leavitt-not-bcs-negative-root-corner` makes the Toeplitz survivor class dead iff `EL_20(J)` is hyperlinear. A kill of that class would therefore have to come from approximations of `P`.
 - (HS) shows those approximations must be **wall-rigid**: not asymptotically invariant under the single finitary swap `s` across the `V_+/V_-` wall.
 - Every approximation of `P` currently in the graph is inherited from `H_bi`. That covers the periodic models and every representation of their finite groups, and all of these are killed.
-- So a proof that `EL_20(J)` is hyperlinear must build approximations of `P` that see the wall. A general "LEF modulo locally finite" permanence theorem (Kourovka 21.118 analogue) cannot go through an ambient group where the kernel's normal closure grows.
+- So a proof that `EL_20(J)` is hyperlinear must build approximations of `P` that see the wall. A general "LEF modulo locally finite" permanence theorem (Kourovka 21.118 analogue) cannot go through an ambient group where the kernel's normal closure grows. The question itself, whether every group is the quotient of a residually finite group by an amenable normal subgroup, is answered with no by Nilradical v2.0.0, an AI project of Aluna Rizzoli (12 December 2026, [record](https://nilradical.ai/results/kourovka-21-118/), with a Lean proof that we have not run). The example is uncountable; the record says nothing about countable groups.
 - The negative direction is unaffected. `non-hyperlinear-group` stays OPEN.
 
 DERIVATION

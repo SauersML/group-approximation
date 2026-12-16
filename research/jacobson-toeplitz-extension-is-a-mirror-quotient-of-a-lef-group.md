@@ -87,3 +87,4 @@ subgroup of `L_-` is normalized by a generating set of `P`.
   the Jacobson branch positively. It would also refute
   `binary-jacobson-el3-rank-radical-is-the-finitary-kernel`. That permanence
   is not known.
+  The question itself, whether every group is the quotient of a residually finite group by an amenable normal subgroup, is answered with no by Nilradical v2.0.0, an AI project of Aluna Rizzoli (12 December 2026, [record](https://nilradical.ai/results/kourovka-21-118/), with a Lean proof that we have not run). The example is uncountable; the record says nothing about countable groups.

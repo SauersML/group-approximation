@@ -7,9 +7,11 @@ distinct_from:
   artin-deligne-boundary-actions-are-topologically-free: that node proves topological freeness of specific boundary actions of Artin/Deligne groups; this one is a general statement for all actions of groups with cyclic centralizers, aimed at Kourovka 20.47.
 ---
 
+**Kourovka 20.47 is answered by others: no.** Nilradical v2.0.0, an AI project of Aluna Rizzoli, gave on 12 December 2026 a faithful, minimal, strongly proximal action of the free group `F_7` on a Cantor space that is not topologically free ([record](https://nilradical.ai/results/kourovka-20-47/), with a Lean proof that we have not run; see `nilradical-kourovka-20-47`). The record credits our partial result. This page is of September 2026. It shows that the answer is yes if the action is even extremely proximal, so the action of Nilradical is not.
+
 **ESTABLISHED (partial answer to Kourovka 20.47; Referee PASS bh-ref-q11 2026-09-19; for minimal actions Theorem 2 is attribution to Le Boudec, arXiv:1802.04736 Lemma 4.3).** Theorems 1 and 2 and Corollary 3 are lane
 proofs and have not been independently reviewed. Corollary 4 depends on a structure theorem for
-circle actions that I recalled but did not re-read. Kourovka 20.47 itself stays **OPEN**.
+circle actions that I recalled but did not re-read.
 
 **Attribution.** For minimal actions, Theorem 2 follows at once from A. Le Boudec,
 *Amenable uniformly recurrent subgroups and lattice embeddings*, arXiv:1802.04736v4, Lemma 4.3,
@@ -154,6 +156,7 @@ V on the Cantor set and T on S¹. Both groups contain Z², which is consistent w
 
 ## Attempts
 
+- Until 16 December 2026 this page said at the top that Kourovka 20.47 "stays **OPEN**". That was out of date since 12 December 2026.
 - **Literature check** (09-19): searched for Kourovka 20.47 and for strongly proximal, topologically
   free actions of free groups. Checked Ma–Wang–Yang arXiv:2510.05669 (CAT(0) boundaries), Alam–
   Gondek–Kalantar–Pham arXiv:2602.15009 (growth conditions), Le Boudec–Matte Bon arXiv:1906.05744,
@@ -170,7 +173,7 @@ V on the Cantor set and T on S¹. Both groups contain Z², which is consistent w
     sets, any two of which have intersecting supports (Theorem 1).
 
   A candidate needs a Cantor-type space built for the purpose, with no commuting pair of disjointly
-  supported elements. No such construction is known to me.
+  supported elements. No such construction was known to me in September 2026. Nilradical has built one.
 
 ## Referee (bh-ref-q11, 2026-09-19): PASS; priority graded as attribution for the minimal case
 
@@ -194,4 +197,4 @@ V on the Cantor set and T on S¹. Both groups contain Z², which is consistent w
 - **Corollaries 4 and 4′** are correctly marked conditional, on Ghys–Margulis and on Duchesne–Monod respectively. In Corollary 4 the cover step (kernel `↪ Z/d`) is right.
 - **Proposition 5 (a)–(d)** checks, and so does the convergence-group remark.
 
-20.47 stays OPEN.
+20.47 stays OPEN. (Written on 19 September 2026; answered on 12 December 2026, see the top.)

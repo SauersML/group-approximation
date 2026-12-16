@@ -7,8 +7,9 @@ distinct_from:
   kourovka-21-44-spinal-groups-over-a5-dense-regime: that node shows merge-counting length reduction fails at depths 1 and 2 (in the a = 2 regime) and leaves depth 3 as an unrun finite computation; this node settles every depth at once with an explicit family (the a = 1 regime), identifies H as Neumann's group, and explains why Fabrykowski–Gupta escapes.
 ---
 
-**ESTABLISHED as stated (lane proof, not independently reviewed).** Kourovka 21.44 itself and the
-growth of `H` stay **OPEN**.
+**Kourovka 21.44 is answered by others: yes.** Nilradical v0, an AI project of Aluna Rizzoli, gave on 16 September 2026 two explicit automorphisms of the 5-ary tree that generate a dense subgroup of subexponential growth. The construction adapts a method of J. Brieussel ([record](https://nilradical.ai/results/kourovka-21-44/), with a Lean proof that we have not run). This page is of 19 September 2026, and we did not know then that the question was settled. It is about one method for one candidate, the group `H`. This group has exponential growth, by `kourovka-21-44-neumann-a5-group-has-exponential-growth`, so it is not an example.
+
+**ESTABLISHED as stated (lane proof, not independently reviewed).**
 
 ## Setting
 
@@ -102,3 +103,7 @@ word is reduced, and distinct letter sequences are distinct reduced words. ∎
   rooted `A_d`, is amenable for `d ≥ 5`.
 
 No priority is claimed for anything here beyond the explicit family and the principle above.
+
+## Attempts
+
+- Until 16 December 2026 this page said that Kourovka 21.44 and the growth of `H` are open. The record of Nilradical is dated 16 September 2026, three days before this page.
