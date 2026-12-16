@@ -6,7 +6,11 @@ title: "Every subgroup of a Brin-Thompson group nV with property (T) has only fi
 distinct_from:
   kazhdan-subgroups-of-brin-thompson-groups-are-finite: that asks for finiteness of the group; this asks only for finiteness of orbits, with no control of germs. The two are equivalent by finitely-generated-subgroups-of-nv-are-finite-iff-germ-finite, and this form is recorded because it is purely a statement about Schreier dynamics.
   brin-thompson-groups-nv-lack-property-t: that concerns nV itself; nV has infinite orbits, so this claim implies it, but not conversely.
+refuted_by:
+  - brin-groups-nv-are-kazhdan-for-large-n
 ---
+
+**REFUTED (2026-12-15)** by `brin-groups-nv-are-kazhdan-for-large-n`. Sauer and Schesler, arXiv:2610.09524, Theorem 1.1, prove property (T) for `nV` when `n` is large. Take `K = nV`: its orbits are infinite. The statement and notes below are kept as history.
 
 For every `n ≥ 1`, every subgroup `K ≤ nV` with property (T), and every
 `x ∈ C^n`, the orbit `Kx` is finite.

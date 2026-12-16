@@ -13,7 +13,9 @@ artifacts:
   - research/artifacts/one-relator-soficity-audit-2026-08-17.md
 ---
 
-OPEN.  Let `G = <a, t | w>` be a two-generator one-relator group with an
+**ESTABLISHED (2026-12-15)** through `magnus-staggered-chain-sofic-via-son`. Every one-relator group is sofic, by Son, arXiv:2610.02213, Theorem 1.1, a preprint.
+
+Let `G = <a, t | w>` be a two-generator one-relator group with an
 epimorphism `χ : G ↠ Z` arranged (after Nielsen moves) so that the exponent sum
 of `t` in `w` is zero.  Put `a_i = t^{-i} a t^i`, write the relator as
 `W_0 = W_0(a_m, …, a_n)` with `m` and `n` the extreme indices occurring, and let

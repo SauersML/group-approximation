@@ -8,9 +8,13 @@ distinct_from:
   jones-subgroup-coamenable-if-dyadic-action-extensively-amenable: that is the implication from extensive amenability of the dyadic action; this is the unconditional statement.
 artifacts:
   - research/artifacts/ideas-wildcards-2026-09-14.md
+refuted_by:
+  - thompson-f-is-not-amenable
 ---
 
-**OPEN.** The homogeneous space `F/\vec F` of Jones' oriented subgroup (`\vec F ≅ F_3`, the vacuum stabilizer
+**REFUTED (2026-12-15)** by `thompson-f-is-not-amenable`. By `jones-subgroup-coamenable-iff-thompson-f-amenable` the claim is equivalent to amenability of `F`. So the answer to the question in Remark 4.7 of Aiello, Brothier and Conti is no. The statement and notes below are kept as history.
+
+The homogeneous space `F/\vec F` of Jones' oriented subgroup (`\vec F ≅ F_3`, the vacuum stabilizer
 of Jones' chromatic representation at `Q = 2`) carries an `F`-invariant mean. Equivalently, `1_F ≺ λ_(F/\vec F)`.
 
 **Source of the question.** Aiello–Brothier–Conti, *Jones representations of Thompson's group F arising

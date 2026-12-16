@@ -8,9 +8,13 @@ distinct_from:
   leavitt-units-carry-injective-invariant-output-automaton: that asks for a possibly nonlinear automaton over the binary Leavitt units whose output is invariant under a finite subgroup; this is the linear V-internal equation, whose solutions are corner compressions inside F_2[V].
 artifacts:
   - research/artifacts/thompson-v-linear-counterexample-targets-2026-09-12.md
+refuted_by:
+  - thompson-v-modular-group-algebras-are-stably-finite
 ---
 
-**OPEN.** Let `h` in `V` be the element with prefix codes `(00, 01, 1) -> (01, 1, 00)`, of
+**REFUTED (2026-12-15)** by `thompson-v-modular-group-algebras-are-stably-finite`. The claim would make `F_2[V]` not directly finite, as said below, and that algebra is stably finite because `V` is sofic. The statement and notes below are kept as history.
+
+Let `h` in `V` be the element with prefix codes `(00, 01, 1) -> (01, 1, 00)`, of
 order three, and `e_h = 1 + h + h^2` in `F_2[V]`. There are `b, c` in `F_2[V]` with
 `c e_h b = 1`.
 

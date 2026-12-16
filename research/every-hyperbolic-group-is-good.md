@@ -6,7 +6,11 @@ title: Every word-hyperbolic group is good in Serre's sense
 distinct_from:
   hyperbolic-finite-residual-is-torsion-free: that is the universal torsion-free-residual assertion, equivalent to universal residual finiteness; this is a profinite-cohomological assertion that implies it, with no converse known
   good-groups-have-no-persistent-finite-cohomology: that is a proved consequence of goodness for one group; this is the open assertion that every hyperbolic group is good
+refuted_by:
+  - non-virtually-torsion-free-hyperbolic-group
 ---
+
+**REFUTED (2026-12-15)** by `non-virtually-torsion-free-hyperbolic-group`. A good hyperbolic group is virtually torsion-free (`good-cocompact-proper-groups-are-virtually-torsion-free`), and some hyperbolic group is not. The statement and notes below are kept as history.
 
 For every word-hyperbolic group `G`, every finite `G`-module `A` and every `q >= 0`, the
 inflation map `H^q(G_hat;A) -> H^q(G;A)` is an isomorphism.

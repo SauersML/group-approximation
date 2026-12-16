@@ -7,9 +7,13 @@ root: true
 distinct_from:
   thompson-f-is-not-amenable: that is the opposite answer to the same named problem; this is the amenable answer, which would force the Følner function of F to outgrow every fixed tower of exponentials.
   thompson-v-hyperlinear: that asks whether V embeds into a tracial matrix ultraproduct; this asks whether the subgroup F of V admits Følner sets, a strictly stronger approximation property for F.
+refuted_by:
+  - thompson-f-is-not-amenable
 ---
 
-**OPEN.** Richard Thompson's group `F` is amenable. `F` is the group of
+**REFUTED (2026-12-15)** by `thompson-f-is-not-amenable`. This is a theorem of OpenAI, *Thompson's group F is nonamenable*, 23 September 2026, Theorem 1.1, a preprint with a Lean proof. The statement and notes below are kept as history.
+
+Richard Thompson's group `F` is amenable. `F` is the group of
 orientation-preserving piecewise-linear homeomorphisms of `[0,1]` with finitely
 many breakpoints, all at dyadic rationals, and slopes powers of 2.
 

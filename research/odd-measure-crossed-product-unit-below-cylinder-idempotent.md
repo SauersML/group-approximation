@@ -12,7 +12,9 @@ artifacts:
   - research/artifacts/ternary-lift-signed-thompson-crossed-product-2026-09-12.md
 ---
 
-**OPEN.** Let `B = F_3[H] eps_- ~= C(M_-, F_3) ⋊_alg V`, the signed Thompson crossed product over
+**REFUTED (2026-12-15)** by `thompson-v-carries-ternary-nonaugmentation-rank-function`. `V` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415. The statement and notes below are kept as history.
+
+Let `B = F_3[H] eps_- ~= C(M_-, F_3) ⋊_alg V`, the signed Thompson crossed product over
 odd `F_2`-measures (`signed-thompson-algebra-is-odd-measure-crossed-product`). Let `q_[0]` be the
 indicator of `{mu([0]) = 1}`. Exhibit `b', c' in B` with
 

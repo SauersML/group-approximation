@@ -9,9 +9,13 @@ distinct_from:
   projective-ternary-klein-idempotent-is-full: that is the Klein-idempotent form over the scalar quotient of the ternary Leavitt unit group; this is the swap idempotent over V, a subgroup of that quotient.
 artifacts:
   - research/artifacts/thompson-v-linear-counterexample-targets-2026-09-12.md
+refuted_by:
+  - thompson-v-modular-group-algebras-are-stably-finite
 ---
 
-**OPEN.** Let `w` in `V` be the first-letter swap, with codes `(0, 1) -> (1, 0)`, and let
+**REFUTED (2026-12-15)** by `thompson-v-modular-group-algebras-are-stably-finite`. The claim would make `F_3[V]` not directly finite, as said below, and that algebra is stably finite because `V` is sofic. The statement and notes below are kept as history.
+
+Let `w` in `V` be the first-letter swap, with codes `(0, 1) -> (1, 0)`, and let
 `e = 2(1+w)` in `F_3[V]`. There are `b, c` in `F_3[V]` with `c e b = 1`.
 
 Equivalently, some left-invertible `a` in `F_3[V]` satisfies `w a = a` (Proposition 2.3 of the

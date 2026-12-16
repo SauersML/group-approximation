@@ -10,6 +10,8 @@ distinct_from:
 root: true
 ---
 
+**ESTABLISHED (2026-12-15)** through `nonsofic-hyperbolic-from-torsion-free-nonsofic`. The group is due to Sandhu and Thom, arXiv:2610.24836, Theorem A, a preprint. It extends the rank argument of OpenAI for finite quotients (`torsion-free-nonrf-hyperbolic-via-openai`) to approximate permutation actions, and uses no property (T) and no commuting subgroups. A second proof, by another argument, is `nonsofic-hyperbolic-from-direct-finiteness-failure`: a hyperbolic group of OpenAI and of Mghirbi and Douglas has a one-sided inverse in its group algebra over a finite field. The attempts below predate that paper and are kept as history.
+
 Produce a hyperbolic group that is not sofic. This would in particular
 produce a non-residually-finite hyperbolic group, since every residually
 finite group is sofic. The implication is one-way: a non-residually-finite

@@ -12,6 +12,8 @@ artifacts:
   - research/artifacts/high-impact-literature-roots-audit-2026-08-31.md
 ---
 
+**ESTABLISHED (2026-12-15)** through `hyperbolic-vtf-decided-by-counterexample`. The answer is no: `non-virtually-torsion-free-hyperbolic-group` holds, because some hyperbolic group is not residually finite.
+
 Decide whether every word-hyperbolic group has a torsion-free subgroup of
 finite index.  This is Problem 11.1(i) in Lück's 2008 survey and remains open.
 

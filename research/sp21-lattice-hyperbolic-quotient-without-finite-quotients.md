@@ -8,6 +8,8 @@ distinct_from:
   torsion-free-hyperbolic-kazhdan-partner-exists: that is the established existence of the lattice, which is linear and residually finite; this asks for a quotient of it without any finite quotient
 ---
 
+**ESTABLISHED (2026-12-15)** through `sp21-lattice-quotientless-quotient-via-host`. The input `non-residually-finite-hyperbolic-group` now holds by citation.
+
 Let `Γ` be a torsion-free cocompact lattice in `Sp(2,1)`.  Exhibit a normal
 subgroup `M` of `Γ` such that `Γ/M` is infinite, word-hyperbolic, and has no
 nontrivial finite quotient.

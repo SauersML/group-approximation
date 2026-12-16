@@ -8,7 +8,9 @@ distinct_from:
   leavitt-hyperlinear-branch-implies-thompson-v-hyperlinear: that is the stakes lemma saying the Leavitt hyperlinear branch forces this claim; this is the claim itself, a named open problem.
 ---
 
-**OPEN.** Thompson's group `V = G_(2,1)` embeds into a tracial matrix
+**ESTABLISHED (2026-12-15)** through `thompson-v-hyperlinear-from-soficity`. `V` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415.
+
+Thompson's group `V = G_(2,1)` embeds into a tracial matrix
 ultraproduct `prod_omega (M_n, tr_n)`.
 
 By `thompson-v-ce-one-word-trace-face-is-binary`, this holds exactly when one

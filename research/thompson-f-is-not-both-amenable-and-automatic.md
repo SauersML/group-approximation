@@ -8,7 +8,9 @@ distinct_from:
   thompson-f-is-not-automatic: that is the other disjunct alone; this is the disjunction, the consequence Zaremsky attaches to Problem 4.1
 ---
 
-**OPEN.** Richard Thompson's group `F` is non-amenable, or `F` has no automatic
+**ESTABLISHED (2026-12-15)** through `thompson-f-not-amenable-and-automatic-if-nonamenable`. `F` is not amenable. Whether `F` is automatic stays open.
+
+Richard Thompson's group `F` is non-amenable, or `F` has no automatic
 structure (or both).
 
 This is the consequence named in the parenthetical of Zaremsky Problem 4.1

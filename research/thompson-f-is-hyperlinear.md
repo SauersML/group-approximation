@@ -10,7 +10,9 @@ distinct_from:
   thompson-v-hyperlinear: that is hyperlinearity of V, which implies this claim because F <= V.
 ---
 
-**OPEN.** Thompson's group `F` embeds in a tracial matrix ultraproduct `prod_omega (M_n, tr_n)`.
+**ESTABLISHED (2026-12-15)** through `thompson-f-hyperlinear-from-soficity`. `F` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415.
+
+Thompson's group `F` embeds in a tracial matrix ultraproduct `prod_omega (M_n, tr_n)`.
 
 **Equivalent form** (`thompson-f-hyperlinear-iff-relator-system-hs-unstable`): there are `epsilon > 0`
 and unitaries `(U_n, W_n)` satisfying both relators of `F` up to `delta_n -> 0` in normalized

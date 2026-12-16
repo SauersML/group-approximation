@@ -8,7 +8,9 @@ distinct_from:
   thompson-f-is-amenable: that is the amenable answer to the same named problem; this is the non-amenable answer, which would make F a finitely presented non-amenable group without free subgroups.
 ---
 
-**OPEN.** Richard Thompson's group `F` is not amenable.
+**ESTABLISHED (2026-12-15)** through `thompson-f-not-amenable-via-openai`. This is a theorem of OpenAI, *Thompson's group F is nonamenable*, 23 September 2026, Theorem 1.1, a preprint with a Lean proof; Kim and Lodha, arXiv:2610.18360, give a human exposition. The attempts below predate it and are kept as history. The proof colours finite sets of dyadic points by a Lipschitz map of the Hilbert ball that moves every point by a fixed amount.
+
+Richard Thompson's group `F` is not amenable.
 
 *Marked `root` because it answers a named open problem.* A proof would give a
 finitely presented, torsion-free, left-orderable non-amenable group with no free

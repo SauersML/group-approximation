@@ -8,7 +8,11 @@ distinct_from:
   finite-torsion-carrier-virtual-torsionfree-criterion: that is a proved abstract equivalence for groups whose torsion is carried by finitely many finite subgroups; this is the remaining open assertion after applying it to hyperbolic groups
 artifacts:
   - research/artifacts/luck-2008-section-11-status-and-finite-torsion-test-2026-08-30.md
+refuted_by:
+  - non-virtually-torsion-free-hyperbolic-group
 ---
+
+**REFUTED (2026-12-15)** by `non-virtually-torsion-free-hyperbolic-group`. By the equivalence below, the finite residual of a hyperbolic group that is not virtually torsion-free contains an element of prime order. The statement and notes below are kept as history.
 
 For every word-hyperbolic group `G`, prove that
 

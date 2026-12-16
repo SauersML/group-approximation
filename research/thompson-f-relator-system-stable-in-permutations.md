@@ -7,9 +7,13 @@ root: true
 distinct_from:
   almost-commuting-permutations-are-near-commuting: that is the proved stability of the commutator system; this is the Thompson two-relator system, whose stability is open.
   thompson-f-is-not-sofic: that is the group-level statement; this is the finitary permutation statement Arzhantseva and Paunescu posed, equivalent to it by thompson-f-sofic-iff-relator-system-unstable.
+refuted_by:
+  - thompson-f-is-sofic
 ---
 
-**OPEN.** The system `R = {[ab^-1, a^-1ba], [ab^-1, a^-2ba^2]}` is stable in permutations with the
+**REFUTED (2026-12-15)** by `thompson-f-is-sofic`. By `thompson-f-sofic-iff-relator-system-unstable` the claim holds exactly when `F` is not sofic, and `F` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415. So the open problem of Arzhantseva and Păunescu has the answer no, for the weak version too (`thompson-f-t-v-are-not-permutation-stable`). The statement and notes below are kept as history.
+
+The system `R = {[ab^-1, a^-1ba], [ab^-1, a^-2ba^2]}` is stable in permutations with the
 normalized Hamming distance (Arzhantseva--Păunescu, arXiv:1410.2626v2, Definition 3.2). Equivalently, by
 `almost-commuting-permutations-are-near-commuting`, every `delta`-solution `(A, B)` in `Sym(n)` has
 `d(AB, BA) < epsilon(delta)` with `epsilon(delta) -> 0` uniformly in `n`.

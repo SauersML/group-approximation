@@ -10,9 +10,13 @@ distinct_from:
   nonhyperlinear-hyperbolic-group: That imposes hyperbolicity, not a one-relator presentation; neither restriction is being inferred from the other.
 artifacts:
   - research/artifacts/liu-new-frontiers-2026-09-20.md
+refuted_by:
+  - one-relator-groups-sofic
 ---
 
-OPEN. Exhibit a finitely generated one-relator group that is not
+**REFUTED (2026-12-15)** by `one-relator-groups-sofic`. Every one-relator group is sofic, by Son, arXiv:2610.02213, Theorem 1.1, a preprint, and sofic groups are hyperlinear. The statement and notes below are kept as history.
+
+Exhibit a finitely generated one-relator group that is not
 hyperlinear. A short many-relator presentation does not meet this target.
 
 ## Attempts

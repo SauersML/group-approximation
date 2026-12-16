@@ -9,9 +9,13 @@ distinct_from:
   thompson-v-not-sofic: that is nonsoficity of V; a strict automaton over V proves it by Gromov--Weiss, while a nonsofic V need not be nonsurjunctive.
 artifacts:
   - research/artifacts/thompson-v-linear-counterexample-targets-2026-09-12.md
+refuted_by:
+  - thompson-v-surjunctive
 ---
 
-**OPEN.** For some finite alphabet `A` there is a cellular automaton `A^V -> A^V` over
+**REFUTED (2026-12-15)** by `thompson-v-surjunctive`. `V` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415, and sofic groups are surjunctive. The statement and notes below are kept as history.
+
+For some finite alphabet `A` there is a cellular automaton `A^V -> A^V` over
 Thompson's group `V = G_(2,1)` that is injective and not surjective.
 
 Consequences:

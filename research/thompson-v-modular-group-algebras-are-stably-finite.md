@@ -12,7 +12,9 @@ artifacts:
   - research/artifacts/thompson-v-linear-counterexample-targets-2026-09-12.md
 ---
 
-**OPEN.** For every field `k` of positive characteristic and every `n >= 1`, `B A = I_n` in
+**ESTABLISHED (2026-12-15)** through `thompson-v-stable-finiteness-from-soficity`. `V` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415.
+
+For every field `k` of positive characteristic and every `n >= 1`, `B A = I_n` in
 `M_n(k[V])` implies `A B = I_n`.
 
 ## Attempts

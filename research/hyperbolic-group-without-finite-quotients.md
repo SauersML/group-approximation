@@ -9,6 +9,8 @@ distinct_from:
   kazhdan-hyperbolic-group-without-finite-quotients: that additionally demands property (T), which is what makes the group non-MF; this is the plain Kapovich--Wise target
 ---
 
+**ESTABLISHED (2026-12-15)** through `quotientless-hyperbolic-via-kapovich-wise`. A stronger example, with no nontrivial sofic quotient, is `kazhdan-hyperbolic-group-with-no-sofic-quotient`.
+
 Exhibit an infinite word-hyperbolic group `G` every homomorphism of which to a
 finite group is trivial.
 

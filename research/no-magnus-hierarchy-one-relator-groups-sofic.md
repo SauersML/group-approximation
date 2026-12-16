@@ -11,7 +11,9 @@ artifacts:
   - research/artifacts/hnn-fold-free-coset-wreath-2026-09-11.md
 ---
 
-OPEN. Let `G = <a,t | w>` be torsion-free. Suppose that for every zero-exponent
+**ESTABLISHED (2026-12-15)** through `no-magnus-hierarchy-sofic-via-son`. Every one-relator group is sofic, by Son, arXiv:2610.02213, Theorem 1.1, a preprint.
+
+Let `G = <a,t | w>` be torsion-free. Suppose that for every zero-exponent
 basis, neither `(B_0, F_-)` nor `(B_0, F_+)` has a relative amenable hierarchy.
 Claim: `G` is sofic.
 

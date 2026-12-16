@@ -8,7 +8,9 @@ distinct_from:
   thompson-t-disjoint-pair-cstar-simple-subgroup-criterion: that is the established implication from this claim to non-amenability of F; this is the open existence statement.
 ---
 
-**OPEN.** There is a subgroup `H ≤ T` with nontrivial `a, b ∈ H`, `supp(a) ∩ supp(b) = ∅` on
+**ESTABLISHED (2026-12-15)** through `thompson-t-disjoint-pair-subgroup-from-t-cstar-simple`. `T` itself is such a subgroup.
+
+There is a subgroup `H ≤ T` with nontrivial `a, b ∈ H`, `supp(a) ∩ supp(b) = ∅` on
 the circle, such that `C*_r(H)` is simple.
 
 By `thompson-t-disjoint-pair-cstar-simple-subgroup-criterion` this implies that `F` is

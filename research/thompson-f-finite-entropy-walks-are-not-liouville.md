@@ -9,7 +9,9 @@ distinct_from:
   thompson-f-is-not-amenable: that is non-amenability, which forbids Liouville measures of every kind; this only forbids finite-entropy ones, and it would not decide amenability, since some amenable groups admit no finite-entropy Liouville measure (Erschler 2004).
 ---
 
-**OPEN.** Let `µ` be a probability measure on `F` with `H(µ) < ∞` and `sgr supp µ = F`. Then `(F, µ)` has a
+**ESTABLISHED (2026-12-15)** through `thompson-f-not-liouville-from-nonamenability`. No nondegenerate measure on `F` is Liouville, with finite entropy or not.
+
+Let `µ` be a probability measure on `F` with `H(µ) < ∞` and `sgr supp µ = F`. Then `(F, µ)` has a
 nonconstant bounded harmonic function.
 
 Kaimanovich (arXiv:1602.02971v2, §7.A) asks for the analogous statement on lamplighters, verbatim: "Apparently, it

@@ -12,7 +12,9 @@ artifacts:
   - research/artifacts/thompson-v-rank-models-cantor-covariance-2026-09-12.md
 ---
 
-**OPEN.** There is an injective homomorphism
+**ESTABLISHED (2026-12-15)** through `thompson-v-f2-linear-sofic-from-soficity`. `V` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415.
+
+There is an injective homomorphism
 
 ```text
 V -> prod_(k->omega) GL_(n_k)(F_2) / d_omega,     d(a,b) = rank(a - b) / n_k.

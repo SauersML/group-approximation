@@ -11,7 +11,9 @@ distinct_from:
   simple-group-classical-width-finite-field-linear-soficity: that is relator width in finite classical groups; this is width in the compact groups U(d) with U(d)-conjugators.
 ---
 
-**OPEN.** Let `V = <S | R>` be a finite presentation of Thompson's group `V`, and let `a in F(S)`
+**ESTABLISHED (2026-12-15)** through `thompson-v-unbounded-unitary-width-from-hyperlinearity`. `V` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415, hence hyperlinear.
+
+Let `V = <S | R>` be a finite presentation of Thompson's group `V`, and let `a in F(S)`
 represent a nontrivial element. Then for every finite `R_0 <= R` and every `K >= 0` there are some `d` and some
 `U in U(d)^S` such that `a(U)` is not a product of at most `K` `U(d)`-conjugates of the elements
 `r(U)^(+-1)`, `r in R_0`.

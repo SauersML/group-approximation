@@ -11,7 +11,11 @@ artifacts:
   - research/artifacts/kazhdan-nv-measure-criterion-2026-09-17.md
   - research/artifacts/kazhdan-nv-displacement-gap-2026-09-17.md
   - research/artifacts/kazhdan-nv-slope-distortion-and-tail-gate-2026-09-17.md
+refuted_by:
+  - brin-groups-nv-are-kazhdan-for-large-n
 ---
+
+**REFUTED (2026-12-15)** by `brin-groups-nv-are-kazhdan-for-large-n`. Sauer and Schesler, arXiv:2610.09524, Theorem 1.1, prove property (T) for `nV` when `n` is large. Take `K = nV`: the whole cube is a minimal set, and it carries no invariant probability measure, because `nV` maps the brick `0` of the first coordinate onto each of its halves `00` and `01`, so all three would have mass zero, and likewise every proper brick. The statement and notes below are kept as history.
 
 Let `C = {0,1}^ω`, `n >= 1`, and `K <= nV` with property (T). Then every minimal
 closed `K`-invariant subset of `C^n` carries a `K`-invariant Borel probability measure.

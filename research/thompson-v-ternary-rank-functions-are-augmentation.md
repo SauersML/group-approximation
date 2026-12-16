@@ -14,7 +14,9 @@ artifacts:
   - research/artifacts/signed-thompson-minus-one-gate-is-v-rank-gate-2026-09-12.md
 ---
 
-**OPEN.** Every Sylvester matrix rank function on `F_3[V]` has `rk(1 - [g]) = 0` for all `g in V`, so it is
+**REFUTED (2026-12-15)** by `thompson-v-is-sofic`. `V` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415. The statement and notes below are kept as history.
+
+Every Sylvester matrix rank function on `F_3[V]` has `rk(1 - [g]) = 0` for all `g in V`, so it is
 the augmentation rank.
 
 **Why it matters.**

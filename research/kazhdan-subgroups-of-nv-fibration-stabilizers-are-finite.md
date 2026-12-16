@@ -9,9 +9,13 @@ distinct_from:
   fw-subgroups-of-eventually-similar-groups-virtually-embed: that virtually embeds FW subgroups of one-shift similarity groups through commensurated cones; this uses no commensurated set, only the product structure of a preserved fibration.
 artifacts:
   - research/artifacts/kazhdan-nv-displacement-gap-2026-09-17.md
+refuted_by:
+  - brin-groups-nv-are-kazhdan-for-large-n
 ---
 
-**OPEN** for `n >= 3` (demoted 2026-09-18; see Attempts). The route
+**REFUTED (2026-12-15)** by `brin-groups-nv-are-kazhdan-for-large-n`. Sauer and Schesler, arXiv:2610.09524, Theorem 1.1, prove property (T) for `nV` when `n` is large. Let `K = nV` act on the first `n` coordinates of the cube of dimension `n+1`. It preserves the fibres of the projection to these coordinates, and it is infinite. By `brin-all-finite-tapes-kazhdan` this happens in every dimension at least 3; dimension 2 is not affected. The statement and notes below are kept as history.
+
+for `n >= 3` (demoted 2026-09-18; see Attempts). The route
 `nv-fibration-stabilizer-kazhdan-finite-proof` is complete only for `n = 2`, where the induction
 bottoms out at `thompson-v-has-haagerup-property`. For `n >= 3` its induction invokes the
 strictly stronger `kazhdan-subgroups-of-brin-thompson-groups-are-finite` for `m = |I|, |J| < n`,

@@ -9,7 +9,9 @@ distinct_from:
   residually-rationally-solvable-one-relator-sofic: that is a settled structural subclass; this includes the unresolved non-residually-rationally-solvable two-generator core.
 ---
 
-**OPEN.** Every group with a presentation
+**ESTABLISHED (2026-12-15)** through `tf-two-generator-one-relator-sofic-via-son`. Every one-relator group is sofic, by Son, arXiv:2610.02213, Theorem 1.1, a preprint.
+
+Every group with a presentation
 
 ```text
 <a,b | r>

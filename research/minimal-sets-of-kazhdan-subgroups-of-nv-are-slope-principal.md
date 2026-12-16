@@ -7,7 +7,11 @@ distinct_from:
   minimal-sets-of-kazhdan-subgroups-of-nv-carry-invariant-measures: that asks for invariant measures on minimal sets; this asks only that fixed points in minimal sets have zero slope, a pointwise germ condition that finite Kazhdan subgroups satisfy automatically.
   nv-point-germ-groups-embed-in-zn-by-slope: that proves slope zero for fixed points of Kazhdan stabilizers (finite-index or otherwise with (T)); this asks it for every element of K fixing a point of a minimal set, where the stabilizer has infinite index.
   some-hyperbolic-group-does-not-embed-in-thompson-v: that excludes Kazhdan hyperbolic groups from V through the Haagerup property; this is the germ-level statement for nV that a Kazhdan boundary-type action would violate.
+refuted_by:
+  - brin-groups-nv-are-kazhdan-for-large-n
 ---
+
+**REFUTED (2026-12-15)** by `brin-groups-nv-are-kazhdan-for-large-n`. Sauer and Schesler, arXiv:2610.09524, Theorem 1.1, prove property (T) for `nV` when `n` is large. Take `K = nV`, the whole cube as minimal set, and an element that acts near a fixed point by `x -> 0x` on the first coordinate; its slope there is not zero. The statement and notes below are kept as history.
 
 Let `n >= 1` and `K <= nV` have property (T). Let `Z ⊆ C^n` be a minimal closed
 `K`-invariant set, `g ∈ K` and `z ∈ Z` with `gz = z`. Then `s(g,z) = 0`.

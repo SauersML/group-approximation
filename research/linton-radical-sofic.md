@@ -14,7 +14,9 @@ artifacts:
   - research/artifacts/one-relator-soficity-audit-2026-08-17.md
 ---
 
-OPEN.  For every one-relator group `G = F/<<w>>`, is the maximal rationally
+**ESTABLISHED (2026-12-15)** through `linton-radical-sofic-via-son`. Every one-relator group is sofic, by Son, arXiv:2610.02213, Theorem 1.1, a preprint.
+
+For every one-relator group `G = F/<<w>>`, is the maximal rationally
 perfect normal subgroup
 
     R = G_Q^(ω) = <<r>>_G      (Linton, arXiv:2407.09272, Theorem 1.1)

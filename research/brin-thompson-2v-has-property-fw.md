@@ -8,6 +8,8 @@ distinct_from:
   brin-thompson-nv-no-cubical-action-proper-mod-triangular: that kills properness modulo T_n for every commensurating action; this asks whether every such action is bounded outright
 ---
 
+**ESTABLISHED (2026-12-15)** through `brin-thompson-2v-property-fw-from-kazhdan`. It follows from property (T) for `2V`, a claim of this repository that has been read by a fresh referee but is not refereed outside.
+
 **Statement.** For every action of `2V` on a set `X` and every commensurated `A ⊆ X`
 (`|gA Δ A| < ∞` for all `g`), the function `ℓ(g) = |gA Δ A|` is bounded on `2V`.
 Equivalently, every action of `2V` on a CAT(0) cube complex has a fixed point.

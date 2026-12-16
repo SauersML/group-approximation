@@ -26,6 +26,8 @@ artifacts:
   - notes/HYPERBOLIC_FINITE_RESIDUAL_REDUCTION_2026-09-07.md
 ---
 
+**ESTABLISHED (2026-12-15)** through `non-rf-hyperbolic-from-torsion-free-non-rf`. Gromov's question has the answer no: not every hyperbolic group is residually finite. First proved by OpenAI, 23 September 2026, a preprint with a Lean proof. See `torsion-free-non-residually-finite-hyperbolic-group`. What is said below about open status predates it.
+
 Produce a word-hyperbolic group that is not residually finite, or prove that
 none exists.
 

@@ -13,7 +13,9 @@ artifacts:
   - research/artifacts/one-relator-soficity-audit-2026-08-17.md
 ---
 
-OPEN.  Let `G = F/<<w>>` be a one-relator group, `R = G_Q^(ω)` its Linton
+**ESTABLISHED (2026-12-15)** through `linton-shell-sofic-via-son`. Every one-relator group is sofic, by Son, arXiv:2610.02213, Theorem 1.1, a preprint.
+
+Let `G = F/<<w>>` be a one-relator group, `R = G_Q^(ω)` its Linton
 radical, and `E = G_Q^(n)` the finite rational-derived shell of
 [[one-relator-soficity-localizes-at-rational-derived-stage]], so `n <= |w|` and
 

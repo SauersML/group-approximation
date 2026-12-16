@@ -8,9 +8,13 @@ distinct_from:
   thompson-f-end-rigid-schreier-graphs-are-amenable: that is amenability of certain Schreier graphs; extensive amenability of an action is strictly stronger than amenability of its Schreier graph in general.
 artifacts:
   - research/artifacts/ideas-wildcards-2026-09-14.md
+refuted_by:
+  - thompson-f-is-not-amenable
 ---
 
-**OPEN.** The action of `F` on the dyadic rationals `D ⊂ (0,1)` is extensively amenable. That is, some
+**REFUTED (2026-12-15)** by `thompson-f-is-not-amenable`. By `thompson-f-amenable-iff-dyadic-action-extensively-amenable` the claim is equivalent to amenability of `F`. OpenAI's proof refutes it directly. The statement and notes below are kept as history.
+
+The action of `F` on the dyadic rationals `D ⊂ (0,1)` is extensively amenable. That is, some
 `F`-invariant mean on the finite subsets of `D` gives full weight to the subsets containing any given
 finite set.
 

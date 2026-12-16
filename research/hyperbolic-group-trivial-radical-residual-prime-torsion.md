@@ -9,6 +9,8 @@ distinct_from:
   non-residually-finite-hyperbolic-group: that asks for any failure of residual finiteness; this fixes the most rigid shape a failure can be given, and the two are equivalent
 ---
 
+**ESTABLISHED (2026-12-15)** through `residual-prime-torsion-via-free-factor`. The input `non-virtually-torsion-free-hyperbolic-group` now holds.
+
 Exhibit a word-hyperbolic group `H` whose maximal finite normal subgroup is
 trivial and whose finite residual contains an element `x` of prime order.
 

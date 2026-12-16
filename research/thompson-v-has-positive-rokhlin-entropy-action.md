@@ -13,7 +13,9 @@ artifacts:
   - research/artifacts/rokhlin-co-amenable-ascent-and-thompson-v-2026-09-12.md
 ---
 
-**OPEN.** Some free ergodic p.m.p. action of Thompson's group `V = G_(2,1)` on a standard probability space has positive Rokhlin entropy.
+**ESTABLISHED (2026-12-15)** through `thompson-v-positive-rokhlin-entropy-from-soficity`. `V` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415.
+
+Some free ergodic p.m.p. action of Thompson's group `V = G_(2,1)` on a standard probability space has positive Rokhlin entropy.
 
 **Equivalent forms.** `V` contains `V_[0] x V_[1] ~= V x V` and the cylinder permutation groups `Sym(2^n)`. By `rokhlin-supremum-dichotomy-with-centralized-self-copies`, `h^Rok_sup(V)` is `0` or `infinity`. So this claim is equivalent to each of:
 - `h^Rok_sup(V) = infinity`;

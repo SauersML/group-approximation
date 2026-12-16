@@ -14,7 +14,9 @@ artifacts:
   - research/artifacts/or-length15-residue-2026-09-13.md
 ---
 
-OPEN. Let `G = <a,t | w>` be torsion-free, and suppose that for every free
+**ESTABLISHED (2026-12-15)** through `unpeelable-extreme-sofic-via-son`. Every one-relator group is sofic, by Son, arXiv:2610.02213, Theorem 1.1, a preprint.
+
+Let `G = <a,t | w>` be torsion-free, and suppose that for every free
 basis `(a,t)` of `F_2` in which `t` has exponent sum zero in `w`, both extreme
 letters of the Magnus rewriting are unpeelable. Such an extreme letter forms
 at least three syllables, or two syllables with different absolute exponents.

@@ -10,7 +10,9 @@ distinct_from:
   simple-group-relator-width-in-finite-simple-targets: that is uniform relator width in finite simple targets for nonsofic groups; this is width over the compact groups U(d) with U(d)-conjugators.
 ---
 
-**OPEN.** Let `V = <S | R>` be a finite presentation. There are `1 != a in V` and `K >= 0` such that for every
+**REFUTED (2026-12-15)** by `thompson-v-has-unbounded-compact-unitary-relator-width`. `V` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415, hence hyperlinear. The statement and notes below are kept as history.
+
+Let `V = <S | R>` be a finite presentation. There are `1 != a in V` and `K >= 0` such that for every
 `d >= 1` and every tuple `U in U(d)^S`,
 
 ```text

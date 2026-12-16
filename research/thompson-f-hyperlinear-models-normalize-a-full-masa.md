@@ -9,7 +9,9 @@ distinct_from:
   thompson-f-is-not-sofic: that is nonsoficity of F; this is the implication from hyperlinearity of F to soficity of F, which holds vacuously if F is not hyperlinear and says nothing about whether F is sofic.
 ---
 
-**OPEN.** Suppose Thompson's group `F` is hyperlinear. Then for every finite
+**ESTABLISHED (2026-12-15)** through `thompson-f-masa-models-from-soficity`. `F` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415, so permutation matrices do it.
+
+Suppose Thompson's group `F` is hyperlinear. Then for every finite
 window `W ⊂ F` and every `ε > 0` there are `n`, unitaries `U_g ∈ U(n)`
 (`g ∈ W`) and an orthonormal basis of `C^n` with diagonal masa `D_n` such that
 

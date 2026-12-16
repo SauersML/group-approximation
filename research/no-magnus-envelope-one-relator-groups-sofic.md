@@ -11,7 +11,9 @@ artifacts:
   - research/artifacts/amenable-envelope-magnus-piece-sofic-2026-09-11.md
 ---
 
-OPEN. Let `G = <a,t | w>` be torsion-free. Suppose that for every free basis
+**ESTABLISHED (2026-12-15)** through `no-magnus-envelope-sofic-via-son`. Every one-relator group is sofic, by Son, arXiv:2610.02213, Theorem 1.1, a preprint.
+
+Let `G = <a,t | w>` be torsion-free. Suppose that for every free basis
 in which `t` has exponent sum zero in `w`, neither `(B_0, F_-)` nor
 `(B_0, F_+)` has an amenable envelope. Claim: `G` is sofic.
 

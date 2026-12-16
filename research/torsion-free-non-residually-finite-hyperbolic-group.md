@@ -8,6 +8,8 @@ distinct_from:
   nonrf-hyperbolic-group-with-torsion-free-residual: that allows torsion outside the residual; this demands a torsion-free group, and the two are equivalent by passing to a torsion-free finite-index subgroup
 ---
 
+**ESTABLISHED (2026-12-15)** through `torsion-free-nonrf-from-torsion-free-nonsofic`. First proved by OpenAI, 23 September 2026, a preprint with a Lean proof (`torsion-free-nonrf-hyperbolic-via-openai`). That proof shows existence only; the group of Sandhu and Thom is explicit. The nonsofic group of Sandhu and Thom, arXiv:2610.24836, Theorem A, a preprint, gives a second proof, and `torsion-free-nonrf-from-direct-finiteness-failure` a third. The attempts below predate them.
+
 Exhibit a torsion-free word-hyperbolic group that is not residually finite.
 
 It settles `non-residually-finite-hyperbolic-group`.  It is equivalent to

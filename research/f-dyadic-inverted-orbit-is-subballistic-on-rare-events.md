@@ -13,9 +13,13 @@ artifacts:
   - experiments/f-dyadic-rare-confinement-2026-09-17/lambda_long.py
   - experiments/f-dyadic-rare-confinement-2026-09-17/psl_return.py
   - experiments/f-dyadic-wobbling-calibrator-2026-09-17/wobbling_tree.py
+refuted_by:
+  - thompson-f-is-not-amenable
 ---
 
-**OPEN.** Let `μ` be a non-degenerate symmetric finitely supported probability measure on `F` with
+**REFUTED (2026-12-15)** by `thompson-f-is-not-amenable`. By `f-dyadic-ea-iff-inverted-orbit-confinement` the claim is equivalent to extensive amenability of the action on the dyadic points, hence to amenability of `F`. The statement and notes below are kept as history.
+
+Let `μ` be a non-degenerate symmetric finitely supported probability measure on `F` with
 generating support, `x_0 ∈ D`, `g_n = h_n⋯h_1` the left random walk, and
 `O_n = {x_0, g_1⁻¹x_0, …, g_n⁻¹x_0}` the inverted orbit. Then for every `ε > 0`,
 

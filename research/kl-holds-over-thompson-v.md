@@ -11,7 +11,9 @@ distinct_from:
   kervaire-laudenbach-holds-for-hyperlinear: that is the theorem for hyperlinear coefficient groups; V is not known to be hyperlinear.
 ---
 
-**OPEN.** For Thompson's group `V`, every `w in V * <t>` with
+**ESTABLISHED (2026-12-15)** through `thompson-v-kl-from-hyperlinearity`. `V` is sofic by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415, hence hyperlinear, and the Kervaire--Laudenbach statement holds over hyperlinear groups. The remark above that `V` is not known to be hyperlinear predates this.
+
+For Thompson's group `V`, every `w in V * <t>` with
 `deg_t(w) != 0` gives an injective coefficient map
 `V -> (V * <t>)/<<w>>`.
 

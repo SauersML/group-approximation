@@ -9,7 +9,9 @@ distinct_from:
   thompson-f-ramsey-amplification-needs-unbounded-tower-overhead: that concerns Ramsey-function amplification; this concerns the Følner function itself.
 ---
 
-**OPEN.** For the generating set `Γ = {x0^±1, x1^±1}`, and hence for every finite generating
+**ESTABLISHED (2026-12-15)** through `thompson-f-folner-ackermann-from-nonamenability`. This is the trivial case below: `F` is not amenable, so the function is infinite from some point on.
+
+For the generating set `Γ = {x0^±1, x1^±1}`, and hence for every finite generating
 set, the function
 `Føl_{F,Γ}(N) = min{ |A| : A ⊆ F is 1/N-Følner with respect to Γ }`
 eventually dominates every primitive recursive function. Here `min ∅ = ∞`.
