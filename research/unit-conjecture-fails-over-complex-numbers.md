@@ -33,7 +33,7 @@ conjecture is still open over `Q`, over `R` and over `Z`
 Consequences for this graph:
 - The unit conjecture is refuted in every positive characteristic. In
   characteristic zero it is refuted only over fields containing `zeta_8`.
-  This says nothing about the idempotent and zero-divisor conjectures. In characteristic zero the idempotent conjecture is a theorem of OpenAI (*The Bass trace conjecture and the characteristic-zero Kaplansky idempotent conjecture*, 24 September 2026, preprint; only the entry in their list was read here), and we know of no answer for zero divisors. In positive characteristic both have counterexamples (`kaplansky-zero-divisor-conjecture`, `direct-finiteness-fails-in-every-positive-char`).
+  This says nothing about the idempotent and zero-divisor conjectures. In characteristic zero the idempotent conjecture is a theorem of OpenAI (*The Bass trace conjecture and the characteristic-zero Kaplansky idempotent conjecture*, 24 September 2026, preprint; entered here as `kaplansky-idempotent-conjecture-characteristic-zero`), and we know of no answer for zero divisors. In positive characteristic both have counterexamples (`kaplansky-zero-divisor-conjecture`, `direct-finiteness-fails-in-every-positive-char`).
 - `P` is virtually `Z^3`, hence elementary amenable. By
   Kropholler--Linnell--Moody, `k[P]` is a domain for every field `k`. So the
   unit counterexample says nothing about zero divisors
