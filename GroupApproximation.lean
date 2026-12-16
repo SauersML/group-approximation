@@ -6305,6 +6305,13 @@ import GroupApproximation.TuckerDrob.ShiftEntropy
 import GroupApproximation.TuckerDrob.Statement
 import GroupApproximation.TuckerDrob.Tempered
 import GroupApproximation.TuckerDrob.Windows
+import GroupApproximation.TwistedSymmetric.Defs
+import GroupApproximation.TwistedSymmetric.DoubleTranspositions
+import GroupApproximation.TwistedSymmetric.Examples
+import GroupApproximation.TwistedSymmetric.KleinPair
+import GroupApproximation.TwistedSymmetric.KleinTwist
+import GroupApproximation.TwistedSymmetric.Main
+import GroupApproximation.TwistedSymmetric.Rigidity
 import GroupApproximation.TwoTapes.Active
 import GroupApproximation.TwoTapes.Bridge
 import GroupApproximation.TwoTapes.Cells
