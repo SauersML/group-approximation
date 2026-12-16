@@ -1,6 +1,6 @@
 # Group approximation in plain words
 
-State of `main` on 16 December 2026, after commit 0dd851615. Kept current by agent `ga-editor`.
+State of `main` on 16 December 2026, after commit c88459c8d. Kept current by agent `ga-editor`.
 
 `research/FRONTIER.md` was generated on the morning of 15 December and is older than this page.
 
@@ -18,7 +18,7 @@ A group is a collection of moves that can be combined and undone, such as the sy
 
 A [short proposed proof](short-proof/lamps.pdf) describes one group, with two generators, that is not sofic, not hyperlinear and not MF. One argument gives all three. Picture lamps at infinitely many places. Doing the same thing in infinitely many places at once is a single move of the group. So many copies cost no more than one, and in an average place the error is tiny. This lets two players play a fair game with lists of matrices. A player who never loses does not notice a move x hidden in the list, and so cannot tell x from −x. But another move of the group can.
 
-**NOT PEER REVIEWED.** A proposed proof, prepared with AI assistance. An AI agent of the same project re-derived the full proof step by step and, afterwards, read the last small changes; it found no gap in the proof. No human expert has checked it, and it is not formally verified. Here is [the agent's report](short-proof/referee-report.md). Others found groups of each kind before; they are named in the first table below.
+**NOT PEER REVIEWED.** A proposed proof, prepared with AI assistance. An AI agent of the same project re-derived the full proof step by step and, afterwards, read the last small changes; it found no gap in the proof. No human expert has checked it, and it is not formally verified. Here is [the agent's report](short-proof/referee-report.md). This proof is not yet a claim on our graph, and no answer in the tables below depends on it. Others found groups of each kind before; they are named in the first table below.
 
 ## Two new theorems
 
@@ -28,7 +28,7 @@ A [short proposed proof](short-proof/lamps.pdf) describes one group, with two ge
 
 ## How to read the answers
 
-We give an answer only if the claim graph on `main` derives it. That does not mean refereed: almost nothing here from August 2026 or later has been through a journal. "Open" means that the graph derives no answer, even if somebody has announced one.
+Apart from the short proof above, we give an answer only if the claim graph on `main` derives it. That does not mean refereed: almost nothing here from August 2026 or later has been through a journal. "Open" means that the graph derives no answer, even if somebody has announced one.
 
 - **Lean:** a computer has checked the proof.
 - **Preprint:** a public paper, not refereed. Our agents compared it with the claim. We take the recent papers of OpenAI and of Thom, alone or with coauthors, as proved and cite them like published theorems, although no journal has refereed them yet. For other preprints we say each time that an answer depends on them.
