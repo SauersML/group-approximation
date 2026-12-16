@@ -57,7 +57,7 @@ theorem isPreconnected_boundary [Nontrivial N] : IsPreconnected (Cube.boundary N
   obtain ⟨j, hj⟩ := exists_ne i
   have h0 : (0 : N → I) ∈ {z : N → I | z j = 0} := (rfl : (0 : N → I) j = 0)
   have hy : y ∈ {z : N → I | z i = y i} := (rfl : y i = y i)
-  have e1 : Function.update (0 : N → I) i (y i) i = y i := Function.update_self i (y i) _
+  have e1 : Function.update (0 : N → I) i (y i) i = y i := by rw [Function.update_self]
   have e2 : Function.update (0 : N → I) i (y i) j = 0 := Function.update_of_ne hj (y i) _
   have h1 : Function.update (0 : N → I) i (y i) ∈ {z : N → I | z i = y i} := e1
   have h2 : Function.update (0 : N → I) i (y i) ∈ {z : N → I | z j = 0} := e2
