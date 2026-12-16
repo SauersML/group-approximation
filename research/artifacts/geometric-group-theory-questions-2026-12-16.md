@@ -129,7 +129,8 @@ had no citation index, so "no answer found" means only that our web searches fou
 
 41. **[Sa], "can be probably attributed to Gromov".** "Is there a finitely presented group
     with continuum asymptotic cones (assuming CH)?" Yes, and CH is not needed:
-    `finitely-presented-group-with-continuum-many-cones`, read by one AI reader and by no
+    `finitely-presented-group-with-continuum-many-cones`, and a stronger form in
+    `one-group-shows-all-profinite-abelian-groups`, both read by one AI reader and by no
     human expert. For a stranger: one group with finitely many rules can look, from
     infinitely far away, like as many different spaces as there are real numbers.
 

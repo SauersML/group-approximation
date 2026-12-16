@@ -13,6 +13,9 @@ numbers, a sequence of scales `d_S`, such that for every non-principal ultrafilt
 `Con(Γ, d_S)` are pairwise non-homeomorphic. So `Γ` has at least continuum many asymptotic
 cones up to homeomorphism. The continuum hypothesis is not used.
 
+A stronger form is in `one-group-shows-all-profinite-abelian-groups`: one finitely presented group has a
+different cone for every second countable profinite abelian group.
+
 **The question.** In Sapir's survey *Some group theory problems*: "Is there a finitely
 presented group with continuum asymptotic cones (assuming CH)?" The survey says that it can
 probably be attributed to Gromov. The answer is yes. If CH holds, no finitely generated group has
