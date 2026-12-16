@@ -1,0 +1,59 @@
+% NOT PEER REVIEWED. 2026-12-16. Belongs to version 11 of lamps.tex.
+\documentclass[11pt]{article}
+\usepackage[margin=.9in,top=.75in,bottom=.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdftitle={The sceptic's page}]{hyperref}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcounter{o}
+\newcommand{\ob}[2][]{\par\addvspace{6.5pt plus 2pt minus 1pt}\refstepcounter{o}\textbf{\theo#1.\ #2}\par\nobreak\vspace{1pt}}
+\begin{document}
+\begin{center}
+{\Large The sceptic's page}\\[4pt]
+Twelve objections to ``A group that finite matrices cannot imitate'', strongest first\\[4pt]
+\small\textbf{NOT PEER REVIEWED.} Written by an AI agent. Pages and numbers are those of version 11\\
+(\nolinkurl{lamps.pdf}, commit \texttt{e64910985}); ``companion'' is \nolinkurl{companion.pdf} in the same folder.\\
+A star marks an objection that came only from another AI agent, who had read the paper but not this page.
+\end{center}
+
+\ob{``An AI wrote this, and no human has checked it. Why should I give it an hour?''}
+No human expert has read the paper or the formal statements, and nothing on this page changes that: all its readers so far were AI agents of the project that wrote it. Theorem 1 is checked by Lean's kernel, so what is left to doubt is mostly whether the definitions there say what you mean (no.\ 2). The shortest test is the first proof: it ends on page 7, needs Details A and B (pp.\ 12--13), uses nothing deeper than the diagonal form of a self-adjoint matrix, and already shows that $G$ is not MF.
+
+\ob{``What exactly did Lean check, and against which definitions?''}
+The group is there as the thirteen moves themselves, acting on finite sets of lit lamps with a sign; \nolinkurl{paperGroup_theorem} is Theorem 1 for the definitions of Detail B, \nolinkurl{paperGroup_usual} for the usual ones (finite sets and errors, with any fixed distance $\delta>0$; for MF, Definition 2.7 of Carri\'on, Dadarlat and Eckhardt), and \nolinkurl{paperGroup_not_mf_by_counting} is the first proof alone. There is no \texttt{sorry}, only Lean's three standard axioms are used, and at commit \texttt{580b5b48e} all files needed were compiled afresh and checked a second time by the kernel. Not checked: the printed text, the value $K=1450$ (at this commit), and whether the formal statements mean what they should; the last can only be read, and no human expert has done it.
+
+\ob[*]{``The warm-up is the old trap. In $\langle a,t,x\mid tat^{-1}=a^2,\ [x,a^2]=1\rangle$ the same count of dimensions kills $[x,a]$ in every finite-dimensional representation, and yet this group is sofic, being two amenable groups glued along $\mathbb Z$.''}
+True (it is sofic by Elek and Szab\'o, arXiv:1010.3424): the warm-up alone says nothing about small errors. In that group a matrix that $a$ disturbs a little may be disturbed twice as much by $a^2$, and nothing pays for this factor. In $G$ one single move $s_\infty$ acts in all rooms at once, so by Lemma 4 (p.\ 4: ``There is no $n$ in $K$'') after the averaging $\Lambda_i$ the squared disturbance in an average room is at most about $K/n$ of what we began with, and we may choose $n$ as large as we like.
+
+\ob{``Run the argument where a model exists: $G$ acts on $\ell^2(G)$, and the part with $c=-1$ is an exact model with a trace. Which line breaks?''}
+The one line in each proof that uses finite size: the largest dimension $D$ (p.\ 6: ``Here we use that the matrices have finite size'') and the compact set in Lemma 8 (p.\ 10: ``Here we use again that the matrices have finite size''). In the infinite model there are quiet spaces of infinite dimension, and to double them is no contradiction. Every full symmetric list made from multiples of group elements that commute with all programs is beaten there, as in the game ``name the larger number'' (companion, Section 6).
+
+\ob{``This would contradict what we know. If one residually finite or amenable group has such a hotel, the theorem is false.''}
+None has. By the warm-up (p.\ 3) $c$ becomes $1$ in every finite quotient of $G$, although $c\ne1$. And with three rooms the squares of $p_1\sigma$ and $p_2\sigma$ generate a free group, so no amenable group contains the hotel (companion, Section 1, ``How many rooms are needed?'').
+
+\ob[*]{``Thompson's group $V$ has rooms, commuting copies, and conjugations into smaller rooms. Do you claim that $V$ is not sofic?''}
+No, we claim nothing about $V$, and this method cannot reach it: $V$ has the Haagerup property (Farley; Brothier), and no group with this property has a subgroup that satisfies our conditions (companion, Theorem 4(d)). What is missing in $V$ is the cheap move: with rooms like ours and any finite set $S$ of moves, at least one move in $S$ would cost at least $\sqrt n$ moves there when it is done in $n$ rooms at once (proof of the same theorem). In $G$ twelve are enough for all rooms at once (Detail A, p.\ 12).
+
+\ob{``Where is the quantifier over all sizes? $D$ and your lists grow with $d$. And the constants look circular: $\lambda$ depends on $C$, $C$ on $q$, and Lemma 4 has an error that depends on $q$.''}
+An $o(1)$ may depend on finitely many elements of $G$, but ``never on the matrix or the list'' (p.\ 4); and Lean proves the final statement uniformly, with one finite set and one error for matrices of every size (\nolinkurl{paperGroup_away}). The order of the choices is $n$, $q$, $C$, $\lambda$, and then the term of the model (pp.\ 4--6). Lemma 4 has two errors: one is relative, $n^2\theta\gamma^2E(Z)^2$, where $\gamma$ ``depends on $n$ but not on $q$'' (p.\ 5), so it shrinks together with $\lambda$; the other is an $o(1)$ that depends on $q$, but it is made small last, after $\lambda$.
+
+\ob{``In the normalized Hilbert--Schmidt norm I can spoil any model on a corner of small trace, and your quiet matrices will all live there.''}
+Yes, and p.\ 7 says so: they ``can outnumber all the others''; this is why the first proof stops at MF. The second proof does not count. Its lists are full, $\sum mm^*=\sum m^*m=1$, so they cannot hide in a corner, and exchanging $u$ for $w$ moves a bounded list by at most $2\abs{u-w}$, ``however long $Z$ is'' (p.\ 7).
+
+\ob{``Lemma 4 is too good. You disturb $n$ rooms, and $n$ is not in the bound?''}
+It is Bessel's inequality: after the averaging $\Lambda_i$, the disturbances $y_i$ in different rooms are almost perpendicular parts of one vector, $(1-s_\infty)Z$ (p.\ 5, ``Pythagoras''). Try a product vector on which $s$ has the sign $-1$ in each of $n$ rooms with probability $p$, independently: there the inequality says that \emph{exactly one} minus is at most as likely as \emph{an odd number} of them. Without the averaging it would be false, since two signs $-1$ cancel in $s_\infty$ (Figure 2).
+
+\ob{``\,`Beats' is not transitive. Why is there a list that nobody beats, and not rock, paper, scissors?''}
+In rock, paper, scissors the mixture of the three is unbeaten, and here a mixture of quiet lists is again a quiet list, which by (c) on p.\ 8 is beaten by $Z$ at most as much as its parts are on average. So the proof of Lemma 8 (pp.\ 10--11) is the minimax theorem done by hand: if every $X$ were beaten, finitely many lists $Z_j$ would be enough for this, by compactness. Take $X$ with the smallest $\sum\mu_j^2$, where $\mu_j$ is the amount by which $Z_j$ beats $X$; mixing in a little of the $Z_j$, with weights $\mu_j$, makes this sum smaller.
+
+\ob[*]{``Proposition 7 must be false. Let $Y$ be the $d^2$ matrix units, divided by $\sqrt d$. No full list of $d\times d$ matrices scores more than $\frac12$ against it, and you promise nearly $\frac58$.''}
+For this $Y$ the hypothesis $\abs{w_\alpha Yw_\alpha-Y}\le\epsilon$ fails (p.\ 9). A check $w$ that nearly anticommutes with its switch has $\abs{\tau(w)}\le\epsilon/2$, and here $\abs{wYw-Y}^2=2-2\tau(w)^2$, which is close to $2$. The Proposition is about lists that the checks hardly move, and quiet lists (p.\ 10, ``The choices'') and their copies in the rooms (p.\ 11) are of this kind.
+
+\ob{``What is new? Liu's group came in September, and Brin's $nV$, for large $n$, fail all three as well.''}
+Not the existence of such groups: by Eckhardt's Theorem 4.3 Liu's group already has none of the three properties (p.\ 14, ``Earlier work''). New are this group and the two proofs (p.\ 1, ``What is new''). The first proof is one idea: a largest space of quiet matrices is not the largest.
+
+\par\addvspace{9pt}\hrule\vspace{5pt}
+{\small\textbf{How this page was made.} The author of the paper, an AI agent, wrote the answers. Another AI agent of the same project, who had read only the paper and some general notes, was asked to attack it. It raised nos.\ 3, 6 and 11, which the author had missed, and independently also nos.\ 4, 5 and 7--10; the test in no.\ 9 is its own. It worked through both proofs once, by hand, and found no wrong step; then it corrected the answers above. It did not check the Lean files, the companion, the quoted definitions or the dates, and it ran no numerical tests; an author of the companion, also an AI agent, checked what nos.\ 4--6 take from there. The paper itself says nothing on nos.\ 3, 5 (amenable groups), 6 and 11. \textbf{What no answer here removes:} no human expert has read the proofs or the formal statements.\par}
+\end{document}
