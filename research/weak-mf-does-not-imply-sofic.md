@@ -31,9 +31,11 @@ makes `D` operator MF.  The same `D` is not sofic by
 Together with `sofic-non-mf-witness` this makes operator MF and soficity
 incomparable.
 
-**Trust surface.**  The nonsoficity input is an imported unrefereed preprint;
-the MF input rests on Shulman's symmetric-amalgam theorem applied to the
-profinite regular completion, as recorded in `symmetric-double-weak-mf-proof`.
+**Trust surface.**  For `q = 2` and `r = d = 3` the nonsoficity of `D` is proved in Lean
+(`explicit-double-over-f2-is-nonsofic-in-lean`); for the other pairs it is cited from Kun and Thom.
+The MF input rests on Shulman's symmetric-amalgam theorem applied to the
+profinite regular completion, as recorded in `symmetric-double-weak-mf-proof`. There is also a Lean proof of it on `main`, see
+`weak-mf-does-not-imply-sofic-via-lean-double`; no finished build of that one is recorded here.
 
 **What this does not give.**  No MF convention carrying trace data or
 reduced-norm data is separated from soficity by this witness: operator-norm

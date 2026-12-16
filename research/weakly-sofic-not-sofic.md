@@ -12,6 +12,8 @@ The class of weakly sofic groups strictly contains the class of sofic
 groups.  A witness is the Kun--Thom wreath product
 `W=(directSum_(G/Gamma) Z/2Z) semidirect G` for the explicit residually
 finite Kazhdan pair of `kun-thom-nonsofic-wreath` Theorem E.
+A second witness is the explicit double of `explicit-double-over-f2-is-nonsofic-in-lean`.
+Its nonsoficity is proved in Lean, so with this witness the answer rests only on Glebsky's published theorem.
 
 This answers the inclusion question that Glebsky recorded as open in 2023:
 "It is an easy fact that all sofic groups are weakly sofic.  The other
