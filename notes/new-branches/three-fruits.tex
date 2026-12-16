@@ -1,6 +1,6 @@
 % One page: what the marked copies give.  Three groups, three questions.
 \documentclass[10pt]{article}
-\usepackage[margin=.75in,top=.6in,bottom=.5in]{geometry}
+\usepackage[margin=.75in,top=.5in,bottom=.45in]{geometry}
 \usepackage{amsmath,amssymb,tikz}
 \usepackage[hidelinks]{hyperref}\def\UrlBreaks{\do\-}\urlstyle{tt}
 \setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\setlength{\emergencystretch}{3em}\pagestyle{empty}
@@ -11,20 +11,20 @@
 {\small Written by AI agents, not peer reviewed. No human expert has read the proofs. Who has read them is said below.}
 \end{center}
 
-\textbf{The idea.} Take a finite group $Q$ that permutes the lowest branches of an infinite tree. For $q\in Q$ let $m(q)$ be the move that does $q$ behind some branches (blue), and does \emph{its own work again} behind some others (amber). So one move works at many places at once. If a vector is hardly moved by the group, then the places see perpendicular parts of it, and by Pythagoras at one of the places it is moved even less. Behind this place there is a copy of the whole group, and one can go on for ever.
+\textbf{The idea.} Take a finite group $Q$ that permutes the branches at the root of an infinite tree. For $q\in Q$ let $m(q)$ be the move that does $q$ behind some branches (blue), and does \emph{its own work again} behind some others (amber). So one move works at many places at once. Let the group act by unitary operators, and let its generators hardly move a vector. The places see perpendicular parts of this motion, so by Pythagoras, behind one of them a nearby vector is moved even less. There a copy of the whole group acts, and one can go on for ever: elements farther and farther out move some nearby vector less and less. In $\ell^2$ of the group this is impossible, so it is not amenable.
 
 \begin{center}
-\begin{tikzpicture}[font=\small]
+\begin{tikzpicture}[scale=.74,transform shape,font=\normalsize]
 \tikzset{fruit/.style={circle,draw,thick,minimum size=3.9cm,fill=white}}
 % root picture
-\begin{scope}[shift={(0,0)}]
- \foreach \x/\c in {-1.5/lamp,-1.0/lamp,-.5/lamp,0/prog,.5/prog,1.0/prog,1.5/white} {\draw (0,1.1)--(\x,.25); \draw[fill=\c] (\x-.2,-.1) rectangle (\x+.2,.25);}
+\begin{scope}[shift={(0,.75)}]
+ \foreach \x/\c in {-2/lamp,-1.5/lamp,-1/lamp,-.5/prog,0/prog,.5/prog,1/white,1.5/white,2/white} {\draw (0,1.1)--(\x,.25); \draw[fill=\c] (\x-.2,-.1) rectangle (\x+.2,.25);}
  \fill (0,1.1) circle (1.6pt);
- \node at (-1.0,-.35) {\footnotesize $m(q)$ again}; \node at (.5,-.35) {\footnotesize $q$}; \node at (1.75,-.35) {\footnotesize nothing};
+ \node at (-1.5,-.35) {\footnotesize $m(q)$ again}; \node at (0,-.35) {\footnotesize $q$}; \node at (1.5,-.35) {\footnotesize nothing};
 \end{scope}
-\draw[line width=2pt,black!55] (0,1.2) .. controls (-.6,2.4) and (-4.6,1.9) .. (-5.3,3.0);
-\draw[line width=2pt,black!55] (0,1.2) -- (0,3.0);
-\draw[line width=2pt,black!55] (0,1.2) .. controls (.6,2.4) and (4.6,1.9) .. (5.3,3.0);
+\draw[line width=2pt,black!55] (0,1.95) .. controls (-.6,2.7) and (-4.6,2.3) .. (-5.3,3.0);
+\draw[line width=2pt,black!55] (0,1.95) -- (0,3.0);
+\draw[line width=2pt,black!55] (0,1.95) .. controls (.6,2.7) and (4.6,2.3) .. (5.3,3.0);
 \node[fruit] at (-5.6,4.9) {}; \node[fruit] at (0,4.95) {}; \node[fruit] at (5.6,4.9) {};
 % fruit 1: calmer and calmer
 \begin{scope}[shift={(-5.6,4.8)}]
@@ -42,6 +42,7 @@
  \draw[thick] (0,-1.05) ellipse (.95 and .28);
  \draw[thick] plot[domain=0:720,samples=160,smooth,variable=\t] ({.95*cos(\t)},{.26*sin(\t)+.33*sin(\t/2)+.75});
  \draw[->,thick] (0,-.05)--(0,-.7) node[midway,right] {$f$};
+ \node at (0,-1.55) {\footnotesize sketch: $z^2$};
 \end{scope}
 % fruit 3: two halves of a tree, glued at an edge
 \begin{scope}[shift={(5.6,4.9)}]
@@ -52,42 +53,41 @@
    \foreach \b in {-22,0,22} \draw (p)--++({\s*.42*cos(\a+\b)},{.42*sin(\a+\b)});
    \fill (p) circle (1.1pt);}
   \fill (.45*\s,0) circle (1.8pt);}
- \draw[<->,densely dashed] (-.35,-.95) .. controls (-.1,-1.25) and (.1,-1.25) .. (.35,-.95);
 \end{scope}
 \node at (-5.6,7.15) {\textbf{1. A contracting group}}; \node at (0,7.2) {\textbf{2. A map that stretches}}; \node at (5.6,7.15) {\textbf{3. A group on a tree}};
 \end{tikzpicture}
 \end{center}
 \vspace{-2pt}
 \begin{minipage}[t]{.315\textwidth}\small\raggedright\setlength{\parskip}{5pt}
-\textbf{The group is not amenable}, although deep in the tree each move looks like one of finitely many. Three amber branches are enough, among at least nine; for one the group is amenable, for two we do not know.
+\textbf{The group is not amenable}, although deep in the tree each move looks like one of finitely many. Two amber and three blue branches are enough, five in all. With only one amber or only one blue branch the group is amenable; for two and two we do not know.
 
-\textbf{Printed question.} ``Are all contracting self-similar groups amenable?'' (Problem 11.4, Nekrashevych, in Bartholdi, arXiv:1705.04091v1, p.~110; also arXiv:0802.2554v1, p.~2). \emph{Answer: no.}
+\textbf{Printed question.} ``Do there exist non-amenable contracting groups?'' (V.~V. Nekrashevich, Kourovka Notebook, Problem 16.73(b); No.~21, arXiv:1401.0300v52, p.~109. Problem 11.4 in Bartholdi, arXiv:1705.04091v1, p.~110, asks if all are amenable.) \emph{Answer: yes, they exist.}
 
-\textbf{Read by} three fresh AI agents (82 amber branches), one (three or more), one (two-page proof for ten branches).
+\textbf{Read by} three fresh AI agents (82 amber branches), one (three or more), one (five branches in all), one (two-page proof for ten branches). A close relative with 410 branches is proved in Lean.
 
-{\footnotesize\nolinkurl{contracting-group-that-is-not-amenable}, \nolinkurl{three-marked-letters-are-not-amenable}, \nolinkurl{notes/new-branches/ten-letters.pdf}}
+{\footnotesize\nolinkurl{contracting-group-that-is-not-amenable}, \nolinkurl{dimension-two-decides-amenability-for-marked-groups}, \nolinkurl{notes/new-branches/ten-letters.pdf}}
 \end{minipage}\hfill
 \begin{minipage}[t]{.315\textwidth}\small\raggedright\setlength{\parskip}{5pt}
-\textbf{A compact connected space $M$ and a covering $f:M\to M$ that stretches small distances}, each point with $1500$ preimages. Going around loops in $M$ permutes the preimages; the group that one gets is not amenable. $M$ has dimension 1 and is not a manifold.
+\textbf{A compact connected space $M$ and a covering $f:M\to M$ that stretches small distances}, each point with $1500$ preimages. Going around loops in $M$ permutes the preimages of a point under $f,f^2,f^3,\dots$; the group of all these permutations is not amenable. (Here $m(q)$ also moves the branches.) As a space $M$ is the Menger curve: its dimension is 1, but its conformal dimension is at least 2.
 
 \textbf{Printed remark.} ``no example of a non-amenable iterated monodromy group of an expanding self-covering of a compact space is known'' (Nekrashevych, Pilgrim, Thurston, \emph{On amenable iterated monodromy groups}, p.~1). \emph{Here is one.}
 
-\textbf{Read by} one fresh AI agent; an earlier, larger example by three.
+\textbf{Read by} one fresh AI agent; the part on the group by one more; an earlier, larger example by three; the Menger curve by one.
 
-{\footnotesize\nolinkurl{expanding-covering-with-nonamenable-monodromy-group}}
+{\footnotesize\nolinkurl{expanding-covering-with-nonamenable-monodromy-group}, \nolinkurl{limit-space-that-is-a-book-and-a-menger-curve}}
 \end{minipage}\hfill
 \begin{minipage}[t]{.315\textwidth}\small\raggedright\setlength{\parskip}{5pt}
-\textbf{A finitely presented simple group that finite matrices cannot imitate} (it is not hyperlinear, so not sofic), although it acts on a tree with finitely many branches at each point, and all that it does near one point can be seen in finite groups. It is made of two mirror halves. Here we need 82 amber branches: nine moves do the work at 82 places, and $9\cdot9<82$.
+\textbf{A finitely presented simple group that finite matrices cannot imitate} (it is not hyperlinear, so not sofic), although it acts faithfully on a tree with finitely many branches at each point, and all that it does near one point can be seen in finite groups. It is made of two mirror halves. Three amber branches are enough; then the tree has degree 10.
 
 \textbf{Printed question.} We know of none. The question would be: is every group that acts faithfully on such a tree sofic? \emph{Answer: no.}
 
-\textbf{Read by} one fresh AI agent.
+\textbf{Read by} one fresh AI agent (82 amber branches), and one (three or more).
 
-{\footnotesize\nolinkurl{tree-group-that-is-not-hyperlinear}}
+{\footnotesize\nolinkurl{tree-group-that-is-not-hyperlinear}, \nolinkurl{tree-group-of-degree-ten-is-not-hyperlinear}}
 \end{minipage}
 
-\vspace{7pt}
-\textbf{What stays open.} Are the iterated monodromy groups of post-critically finite rational functions amenable when the Julia set is the whole sphere? Some are; in general it is not known, and nothing here speaks for or against it. If the limit space has conformal dimension less than 2, the group is amenable (Matte Bon, Nekrashevych, Zheng, arXiv:2305.14545v4, Corollary 5.10). What happens at 2?
+\vspace{4pt}
+\textbf{What stays open.} Are the iterated monodromy groups of post-critically finite rational functions amenable when the Julia set is the whole sphere? In general this is not known, and nothing here speaks for or against it. A contracting group has a limit space (the Julia set, or $M$). If its Ahlfors-regular conformal dimension is less than 2, the group is amenable (Matte Bon, Nekrashevych, Zheng, arXiv:2305.14545v4, Corollary 5.10). Is it always amenable at exactly 2? The group with two amber and two blue branches is such a case.
 
-{\small The names in typewriter are files, in the folder \texttt{research} if no other is given, of \href{https://github.com/SauersML/group-approximation}{github.com/SauersML/group-approximation}, each with a proof next to it. We found no earlier answers (searches of 16 December 2026, not everything read in full). The average that brings 82 down to 3 is due to agent gem-ladder; that $M$ has dimension 1 was found by the reader of the second proof.}
+{\small The names in typewriter are files, in the folder \texttt{research} if no other is given, of \href{https://github.com/SauersML/group-approximation}{github.com/SauersML/group-approximation}, each with a proof next to it. We found no earlier answers (searches of 16 December 2026, not everything read in full). The first proof needed 82 amber branches; the average that brings this down to 3, and the tree of degree 10, are due to agent gem-ladder, the five branches and the Menger curve to agent ga-limit-space. The step from the second group to $M$ uses published theorems whose proofs we did not check. The Lean file is \nolinkurl{GroupApproximation/Contracting/Gap.lean}.}
 \end{document}
