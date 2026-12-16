@@ -31,6 +31,7 @@ By `sofic-group-without-extreme-sofic-embeddings` the closed convex hull of the 
 ## The printed questions
 
 All are from R. B. Munteanu and L. Păunescu, *On Krein-Milman theorem for the space of sofic representations*, arXiv:2107.01236v1, and from the printed version, Groups Geom. Dyn. 20 (2026), 381-401.
+Of the four numbered open problems in this list, three are answered: 7.11 of the arXiv version, and 2.4 and 6.11 of the printed version. The fourth, 5.1 of the printed version, is answered only for groups with property (T).
 
 - arXiv p. 1: "Question Do Hom(N, R^ω) and Sof(G, P^ω) satisfy a Krein-Milman result?" **For `Sof(G, P^ω)` it depends on the group:** yes for all free products as in Theorem 1, no for infinite sofic groups with property (T).
 - arXiv p. 1, on their Theorem 7.10 (6.10 in print): "Finally we construct a strangely looking sofic representation in Sof(F_2) that we believe it is outside of the closure of the convex hull of extreme points." **It is inside**, since the extreme points are dense. The printed version has this sentence in its abstract, and p. 400 gives the reason for the belief.
