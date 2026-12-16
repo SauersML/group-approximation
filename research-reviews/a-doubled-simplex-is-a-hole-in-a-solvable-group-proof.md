@@ -10,4 +10,6 @@ Repaired after the first reading: the simplices are flat in the cone of `R^n x| 
 
 Accepted as known: the theorems of Pansu, Hurewicz and Kronecker, the extension theorem in dimension theory, and the required statement. Not verified by the referee: the remarks on the literature, and the Dehn functions named in the comments.
 
+Added later: part 5 (not even pairs), with its proof. The same referee was asked to break it and found it correct.
+
 No human expert has read this.

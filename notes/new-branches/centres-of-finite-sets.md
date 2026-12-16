@@ -67,7 +67,12 @@ the analogue of the octahedron in dimension `j + 1`.
 So there are only two cases. Either nothing is stretched, and the group is nilpotent up to finite index. Or there is such a
 hole, seen from infinitely far away the group is not contractible, and its finite sets have no centres.
 
-## Three questions
+**Not even pairs.** In the second case the group does not even have a midpoint for every pair of points that moves only a little when
+the two points do. The reason is short. Midpoints would turn two copies of the hole into one: a map `f(p,q) = f(q,p)` on the
+sphere with `f(p,p) = p`. Going once around with both points is going once around with each of them, so `1 = 2e` for a whole
+number `e`.
+
+## Four questions
 
 1. Does every group that acts properly and cocompactly on a CAT(0) space have centres?
 2. If a group has centres, can they be chosen so that they move along with the group, `c(gA)` close to `g c(A)`? For hyperbolic
@@ -75,6 +80,8 @@ hole, seen from infinitely far away the group is not contractible, and its finit
    finitely many finite subgroups up to conjugation.
 3. Is every polycyclic group with centres abelian up to finite index? The octahedron needs that the points moved in the
    different directions commute.
+4. Does the integer Heisenberg group have midpoints for pairs? It has no centres for all finite sets together. So it may be a group
+   in which two points have a middle, but large sets have none.
 
 **Known before.** With the best constant, 1, these are the coarsely injective groups, and for them most of part 3 and part 4 are known.
 For mapping class groups Durham, Minsky and Sisto constructed centres for sets of at most `k` points, for every `k`.

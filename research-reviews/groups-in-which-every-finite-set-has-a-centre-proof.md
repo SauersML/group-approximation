@@ -8,7 +8,7 @@ Checked line by line: the inequality for balls; part 1 in full, with the closure
 
 Repaired after the first reading: `BS(0,n)` had not been excluded (it is virtually free and has centres); "neighbours" in a grid had not been defined; one citation was given in the wrong direction; four sentences outside the proofs claimed too much (on lattices, on the constant 1, on the picture, on surfaces of infinite type). The remark on conjugacy classes of finite subgroups is due to the referee.
 
-Added later: the last two paragraphs of the proof (centres that move with the group) and the passage on Durham, Minsky and Sisto. The same referee read the two paragraphs and found them correct; the passage on the literature was not checked by the referee.
+Added later: the last two paragraphs of the proof (centres that move with the group) and the passage on Durham, Minsky and Sisto. The same referee read the two paragraphs and found them correct; the passage on the literature was not checked by the referee. In particular the referee did not check the numbers in Lang (Propositions 3.1 and 3.7), nor Definition 6.2 and Theorem 6.3 of Durham, Minsky and Sisto; the prover looked these up in the papers.
 
 Accepted as known: the theorems of Pansu, Brown, Lang, Pavlovic and Schroeder, Haettel, Hoda and Petyt, Drutu and Sapir, Gersten, Thurston, Bridson and Vogtmann, the injectivity of the maximum metric on cube complexes, and the quadratic Dehn functions named in the comments.
 
