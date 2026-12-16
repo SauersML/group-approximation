@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 500" font-family="Helvetica, Arial, sans-serif">
+<title>The cross, and the way around a peak</title>
+<rect width="1100" height="500" fill="#ffffff"/>
+<defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f6fb5"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f8f5f"/></marker>
+</defs>
+<text x="255.0" y="30.0" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">The cross</text>
+<rect x="220.0" y="87.0" width="32.0" height="32.0" fill="#cfe2f3" stroke="#1f2328" stroke-width="1.3" rx="3"/>
+<rect x="257.0" y="87.0" width="32.0" height="32.0" fill="#fbdccb" stroke="#1f2328" stroke-width="1.3" rx="3"/>
+<rect x="220.0" y="50.0" width="32.0" height="32.0" fill="#d9efdf" stroke="#1f2328" stroke-width="1.3" rx="3"/>
+<rect x="257.0" y="50.0" width="32.0" height="32.0" fill="#efe3f7" stroke="#1f2328" stroke-width="1.3" rx="3"/>
+<text x="236.0" y="108.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">a</text>
+<text x="273.0" y="108.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">b</text>
+<text x="236.0" y="71.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">c</text>
+<text x="273.0" y="71.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">d</text>
+<rect x="70.0" y="187.0" width="69.0" height="32.0" fill="#f3f4f6" stroke="#1f2328" stroke-width="1.3" rx="3"/>
+<rect x="70.0" y="150.0" width="32.0" height="32.0" fill="#d9efdf" stroke="#1f2328" stroke-width="1.3" rx="3"/>
+<rect x="107.0" y="150.0" width="32.0" height="32.0" fill="#efe3f7" stroke="#1f2328" stroke-width="1.3" rx="3"/>
+<text x="86.0" y="208.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">a</text>
+<text x="123.0" y="208.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">b</text>
+<text x="86.0" y="171.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">c</text>
+<text x="123.0" y="171.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">d</text>
+<rect x="70.0" y="302.0" width="69.0" height="32.0" fill="#f3f4f6" stroke="#1f2328" stroke-width="1.3" rx="3"/>
+<rect x="70.0" y="265.0" width="69.0" height="32.0" fill="#f3f4f6" stroke="#1f2328" stroke-width="1.3" rx="3"/>
+<text x="86.0" y="323.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">a</text>
+<text x="123.0" y="323.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">b</text>
+<text x="86.0" y="286.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">c</text>
+<text x="123.0" y="286.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">d</text>
+<rect x="220.0" y="370.0" width="69.0" height="69.0" fill="#f3f4f6" stroke="#1f2328" stroke-width="1.3" rx="3"/>
+<text x="236.0" y="428.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">a</text>
+<text x="273.0" y="428.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">b</text>
+<text x="236.0" y="391.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">c</text>
+<text x="273.0" y="391.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">d</text>
+<rect x="370.0" y="265.0" width="32.0" height="69.0" fill="#f3f4f6" stroke="#1f2328" stroke-width="1.3" rx="3"/>
+<rect x="407.0" y="265.0" width="32.0" height="69.0" fill="#f3f4f6" stroke="#1f2328" stroke-width="1.3" rx="3"/>
+<text x="386.0" y="323.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">a</text>
+<text x="423.0" y="323.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">b</text>
+<text x="386.0" y="286.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">c</text>
+<text x="423.0" y="286.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">d</text>
+<rect x="370.0" y="150.0" width="32.0" height="69.0" fill="#f3f4f6" stroke="#1f2328" stroke-width="1.3" rx="3"/>
+<rect x="407.0" y="187.0" width="32.0" height="32.0" fill="#fbdccb" stroke="#1f2328" stroke-width="1.3" rx="3"/>
+<rect x="407.0" y="150.0" width="32.0" height="32.0" fill="#efe3f7" stroke="#1f2328" stroke-width="1.3" rx="3"/>
+<text x="386.0" y="208.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">a</text>
+<text x="423.0" y="208.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">b</text>
+<text x="386.0" y="171.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">c</text>
+<text x="423.0" y="171.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">d</text>
+<line x1="214.0" y1="105.0" x2="148.0" y2="144.0" stroke="#1f6fb5" stroke-width="2.5" marker-end="url(#b)"/>
+<line x1="104.0" y1="224.0" x2="104.0" y2="258.0" stroke="#1f6fb5" stroke-width="2.5" marker-end="url(#b)"/>
+<line x1="146.0" y1="334.0" x2="212.0" y2="374.0" stroke="#1f6fb5" stroke-width="2.5" marker-end="url(#b)"/>
+<line x1="295.0" y1="105.0" x2="362.0" y2="144.0" stroke="#c2410c" stroke-width="2.5" marker-end="url(#o)"/>
+<line x1="404.0" y1="224.0" x2="404.0" y2="258.0" stroke="#c2410c" stroke-width="2.5" marker-end="url(#o)"/>
+<line x1="364.0" y1="334.0" x2="298.0" y2="374.0" stroke="#c2410c" stroke-width="2.5" marker-end="url(#o)"/>
+<text x="150.0" y="112.0" font-size="14" fill="#1f6fb5" text-anchor="end">side by side</text>
+<text x="362.0" y="112.0" font-size="14" fill="#c2410c" text-anchor="start">one on the other</text>
+<text x="60.0" y="200.0" font-size="14" fill="#57606a" text-anchor="end">3</text>
+<text x="60.0" y="312.0" font-size="14" fill="#57606a" text-anchor="end">2</text>
+<text x="212.0" y="64.0" font-size="14" fill="#57606a" text-anchor="end">4 sheets</text>
+<text x="300.0" y="432.0" font-size="14" fill="#57606a" text-anchor="start">1</text>
+<text x="255.0" y="474.0" font-size="15" fill="#1f2328" text-anchor="middle">Two ways to join four quarters: the same sheet.</text>
+<text x="815.0" y="30.0" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">Around a peak with n sheets</text>
+<path d="M630 130.0L630 250.0L710 360.0L710 240.0z" fill="#e8f1fa" stroke="none" stroke-width="0"/>
+<path d="M630 250.0L770 310L850 420L710 360.0z" fill="#e8f1fa" stroke="none" stroke-width="0"/>
+<path d="M770 310L910 250.0L990 360.0L850 420z" fill="#e8f1fa" stroke="none" stroke-width="0"/>
+<path d="M910 250.0L910 130.0L990 240.0L990 360.0z" fill="#e8f1fa" stroke="none" stroke-width="0"/>
+<line x1="770.0" y1="70.0" x2="630.0" y2="130.0" stroke="#57606a" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="850.0" y1="180.0" x2="710.0" y2="240.0" stroke="#3f8f5f" stroke-width="2.5"/>
+<line x1="630.0" y1="130.0" x2="630.0" y2="250.0" stroke="#1f2328" stroke-width="2"/>
+<line x1="710.0" y1="240.0" x2="710.0" y2="360.0" stroke="#3f8f5f" stroke-width="2.5"/>
+<line x1="630.0" y1="250.0" x2="770.0" y2="310.0" stroke="#1f2328" stroke-width="2"/>
+<line x1="710.0" y1="360.0" x2="850.0" y2="420.0" stroke="#3f8f5f" stroke-width="2.5"/>
+<line x1="770.0" y1="310.0" x2="910.0" y2="250.0" stroke="#1f2328" stroke-width="2"/>
+<line x1="850.0" y1="420.0" x2="990.0" y2="360.0" stroke="#3f8f5f" stroke-width="2.5"/>
+<line x1="910.0" y1="250.0" x2="910.0" y2="130.0" stroke="#1f2328" stroke-width="2"/>
+<line x1="990.0" y1="360.0" x2="990.0" y2="240.0" stroke="#3f8f5f" stroke-width="2.5"/>
+<line x1="910.0" y1="130.0" x2="770.0" y2="70.0" stroke="#57606a" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="990.0" y1="240.0" x2="850.0" y2="180.0" stroke="#3f8f5f" stroke-width="2.5"/>
+<line x1="770.0" y1="70.0" x2="850.0" y2="180.0" stroke="#57606a" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="630.0" y1="130.0" x2="710.0" y2="240.0" stroke="#1f6fb5" stroke-width="1.5"/>
+<line x1="630.0" y1="250.0" x2="710.0" y2="360.0" stroke="#1f6fb5" stroke-width="1.5"/>
+<line x1="770.0" y1="310.0" x2="850.0" y2="420.0" stroke="#1f6fb5" stroke-width="1.5"/>
+<line x1="910.0" y1="250.0" x2="990.0" y2="360.0" stroke="#1f6fb5" stroke-width="1.5"/>
+<line x1="910.0" y1="130.0" x2="990.0" y2="240.0" stroke="#1f6fb5" stroke-width="1.5"/>
+<circle cx="770.0" cy="70.0" r="5" fill="#57606a" stroke="none"/>
+<circle cx="850.0" cy="180.0" r="5" fill="#3f8f5f" stroke="none"/>
+<circle cx="630.0" cy="130.0" r="5" fill="#1f2328" stroke="none"/>
+<circle cx="710.0" cy="240.0" r="5" fill="#3f8f5f" stroke="none"/>
+<circle cx="630.0" cy="250.0" r="5" fill="#1f2328" stroke="none"/>
+<circle cx="710.0" cy="360.0" r="5" fill="#3f8f5f" stroke="none"/>
+<circle cx="770.0" cy="310.0" r="5" fill="#1f2328" stroke="none"/>
+<circle cx="850.0" cy="420.0" r="5" fill="#3f8f5f" stroke="none"/>
+<circle cx="910.0" cy="250.0" r="5" fill="#1f2328" stroke="none"/>
+<circle cx="990.0" cy="360.0" r="5" fill="#3f8f5f" stroke="none"/>
+<circle cx="910.0" cy="130.0" r="5" fill="#1f2328" stroke="none"/>
+<circle cx="990.0" cy="240.0" r="5" fill="#3f8f5f" stroke="none"/>
+<text x="770.0" y="59.0" font-size="16" fill="#57606a" text-anchor="middle" font-weight="bold">X</text>
+<text x="620.0" y="130.0" font-size="14" fill="#1f2328" text-anchor="end">X/p</text>
+<text x="620.0" y="258.0" font-size="14" fill="#1f2328" text-anchor="end">X/pp'</text>
+<text x="758.0" y="324.0" font-size="14" fill="#1f2328" text-anchor="end">Z</text>
+<text x="918.0" y="121.0" font-size="14" fill="#1f2328" text-anchor="start">X/q</text>
+<text x="901.0" y="255.0" font-size="14" fill="#1f2328" text-anchor="end">X/qq'</text>
+<text x="860.0" y="173.0" font-size="14" fill="#3f8f5f" text-anchor="start" font-weight="bold">X/r</text>
+<text x="850.0" y="440.0" font-size="14" fill="#3f8f5f" text-anchor="middle" font-weight="bold">Z/r</text>
+<text x="815.0" y="474.0" font-size="15" fill="#1f2328" text-anchor="middle">Four squares (blue) push the cross down to the green one.</text>
+</svg>

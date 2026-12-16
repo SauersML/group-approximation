@@ -19,3 +19,4 @@ For every `n >= 1` the Brin group `nV` is finitely presented, infinite and simpl
   https://arxiv.org/abs/1105.3714. They also reprove that `nV` is simple.
 - Stronger: M. G. Fluch, M. Marschler, S. Witzel and M. C. B. Zaremsky, *The Brin--Thompson groups sV are of type F_infinity*, Pacific J. Math. 266 (2013), 283--295,
   https://arxiv.org/abs/1207.4832.
+- For `n = 2` an elementary proof of finite presentation is written out in [The rules of the square](../notes/rules-of-the-square.md); one AI agent read it.

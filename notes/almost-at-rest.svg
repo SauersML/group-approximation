@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 330" font-family="Helvetica, Arial, sans-serif">
+<title>Two lines and a point close to both</title>
+<rect width="1100" height="330" fill="#ffffff"/>
+<defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f6fb5"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f8f5f"/></marker>
+</defs>
+<text x="275.0" y="30.0" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">A small angle</text>
+<line x1="42.3" y1="197.7" x2="507.7" y2="132.3" stroke="#1f6fb5" stroke-width="2.5"/>
+<line x1="42.3" y1="132.3" x2="507.7" y2="197.7" stroke="#c2410c" stroke-width="2.5"/>
+<circle cx="275.0" cy="165.0" r="5" fill="#1f2328" stroke="none"/>
+<text x="275.0" y="191.0" font-size="16" fill="#1f2328" text-anchor="middle" font-weight="bold">0</text>
+<text x="275.0" y="312.0" font-size="15" fill="#1f2328" text-anchor="middle">The point v is near both lines, but far from 0.</text>
+<circle cx="465.0" cy="165.0" r="6" fill="#3f8f5f" stroke="none"/>
+<text x="465.0" y="130.0" font-size="17" fill="#3f8f5f" text-anchor="middle" font-weight="bold">v</text>
+<text x="825.0" y="30.0" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">A large angle</text>
+<line x1="697.4" y1="243.8" x2="952.6" y2="86.2" stroke="#1f6fb5" stroke-width="2.5"/>
+<line x1="697.4" y1="86.2" x2="952.6" y2="243.8" stroke="#c2410c" stroke-width="2.5"/>
+<circle cx="825.0" cy="165.0" r="5" fill="#1f2328" stroke="none"/>
+<text x="825.0" y="191.0" font-size="16" fill="#1f2328" text-anchor="middle" font-weight="bold">0</text>
+<text x="825.0" y="312.0" font-size="15" fill="#1f2328" text-anchor="middle">A point near both lines is near 0.</text>
+<circle cx="847.0" cy="165.0" r="6" fill="#3f8f5f" stroke="none"/>
+<text x="865.0" y="170.0" font-size="17" fill="#3f8f5f" text-anchor="start" font-weight="bold">v</text>
+<text x="967.0" y="81.0" font-size="14" fill="#1f6fb5" text-anchor="start">at rest under a</text>
+<text x="967.0" y="257.0" font-size="14" fill="#c2410c" text-anchor="start">at rest under b</text>
+</svg>

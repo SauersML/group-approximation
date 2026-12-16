@@ -21,7 +21,7 @@ All papers here are preprints: public, but not yet refereed by a journal, as far
 | Every group with one rule is sofic | Son, [arXiv:2610.02213](https://arxiv.org/abs/2610.02213) ([page](../research/one-relator-groups-sofic.md)) | steps 0 and 6 | row 4.4 of [the map](ga-field-map-2026-12-15.md) |
 | Let `d ≥ 6`. If permutations of a finite set respect the products of `SL_d(Z)` with few errors, then one can add a few points and change the permutations at a few places so that no errors are left | Thom, [arXiv:2612.24298](https://arxiv.org/abs/2612.24298) ([page](../research/thom-sl-and-sp-over-z-flexibly-p-stable.md)) | step 6 | the natural example in [Section 6.4](book/06-forced-elements.md) |
 
-*Property (T).* A group has it if there are a finite set `S` in the group and a number `ε > 0` such that the following holds. Whenever the group acts on a Hilbert space by unitary operators, and some vector of length 1 is moved by less than `ε` by each element of `S`, then some vector other than 0 is not moved by any element of the group. In short: if somebody is almost at rest, then somebody is completely at rest. No proof in the steps of the reading order uses it.
+*Property (T).* A group has it if there are a finite set `S` in the group and a number `ε > 0` such that the following holds. Whenever the group acts on a Hilbert space by unitary operators, and some vector of length 1 is moved by less than `ε` by each element of `S`, then some vector other than 0 is not moved by any element of the group. In short: if somebody is almost at rest, then somebody is completely at rest. No proof in the steps of the reading order uses it. [Almost at rest](almost-at-rest.md) proves it for one infinite group.
 
 ## What goes wrong in a group ring, and what does not
 
