@@ -1,11 +1,10 @@
 # A contracting self-similar group that is not amenable
 
-**State of the build.** The package uses Lean 4.37.0. On 16 December 2026 the statement and all files of the proof
-compiled under it (commit `88bb82e2f`, [run
-49845891457](https://github.com/SauersML/group-approximation/actions/runs/49845891457)); the test file `ModelTests.lean`
-had errors in that run and was repaired afterwards. For every later commit the run of the workflow `Palomar package`
-shows whether it builds, which axioms the theorem uses, and the result of the kernel check. An earlier form of the proof
-was compiled under Lean 4.32.0 in the repository. Two files here are new, `Folner.lean` and `Regular.lean`; they
+**State of the build.** The package builds under Lean 4.37.0. On 16 December 2026, in [run
+49856114432](https://github.com/SauersML/group-approximation/actions/runs/49856114432) (commit `3a106ea25`), all files
+compiled, the theorem was found to depend only on Lean's three standard axioms, and `leanchecker` accepted the ten
+modules other than the Challenge. Later commits change only this file and `formalization.yaml`. An earlier form of the
+proof was compiled under Lean 4.32.0 in the repository. Two files here are new, `Folner.lean` and `Regular.lean`; they
 replace library files of the repository, and the main proof in `Solution.lean` was rewritten to use them.
 
 V. V. Nekrashevych asked in 2006 whether there are contracting groups that are not amenable. The theorem of this
@@ -66,8 +65,12 @@ On 16 December 2026 we searched arXiv and the web, and the text of the arXiv pap
 and zbMATH were not searched, Nekrashevych's book of 2022 was not opened, and not everything was read in full. Miller
 and Steinberg, arXiv:2409.02359v4 (8 December 2026), page 9, still call "the amenability of an arbitrary contracting
 self-similar group" an open problem. On the same day we searched Zenodo, where no title or description names contracting
-groups together with amenability, or Problem 16.73, and read the public list of results at nilradical.ai (109 results),
-which does not contain the problem. A search can miss work, and no claim of priority is made.
+groups together with amenability, or Problem 16.73, and read the public list of results at nilradical.ai (109 results at
+16:42 UTC), which does not contain the problem. We also searched the DataCite registry for self-similar and contracting
+groups together with amenability (29 records), a list of 248 of its records of 2026 collected for the Kourovka Notebook,
+and two papers of 2026 with solutions of several problems of the Notebook (arXiv:2607.17477 and 2608.29219). The titles
+and abstracts of these records and the text of the two papers do not treat this problem. A search can miss work, and no
+claim of priority is made.
 
 The nearest work that we know:
 
@@ -79,6 +82,14 @@ The nearest work that we know:
   that the group is not amenable; the paper does not say this. With this action the group is not contracting: the orbits
   of a finitely generated contracting group on the infinite words grow polynomially (arXiv:0802.2554v1, page 8), and
   expander graphs on all levels force exponential growth. (This comparison is ours.)
+* A. Henriksson, *A branch group with Kazhdan's property (T)*, Zenodo 24958696 (8 December 2026), a draft written with AI
+  on Problem 15.12 of the Notebook. It says that it needs independent review; one of our AI agents followed its proof of
+  property (T) and found no error. It gives an infinite self-similar group whose generators have finitely many states,
+  with property (T), so this group is not amenable. With its action it is not contracting: the orbits of a finitely
+  generated contracting group on the infinite words grow polynomially (arXiv:0802.2554v1, page 8), so the action on each
+  orbit is amenable, and every amenable action of a group with property (T) has a finite orbit (arXiv:1705.04091v1, page
+  27). But this group is transitive on every level of the tree (Theorem 5.5 of the draft), so its orbits on the infinite
+  words are infinite. (This comparison is ours.)
 
 Other work on the question and on the method:
 
