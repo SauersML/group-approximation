@@ -23,3 +23,5 @@ One reader, an AI agent that had not seen the pages before, was asked to break t
 **Added after this reading (2026-12-16).** The corollary on the test by random points, with its two-line proof, was added to the claim page later. It was read by another reader, harvest-ref-ag, an AI agent, who said "correct".
 
 **Added after this reading (2026-12-16).** The bound `C ≤ 10^33` for the group with seven generators was read by another reader, harvest-ref-ah, an AI agent, who derived it independently, said "correct after the listed repairs", and whose repairs are made.
+
+**Added after this reading (2026-12-16).** The paragraph on the number of points in the test and the items on the two papers in computer science were read by harvest-ref-af: the lower bound by hand against Section 4, the two items against the cited passages. Four changes of wording were asked for and made. The section "Attempts" was not read by a reader.
