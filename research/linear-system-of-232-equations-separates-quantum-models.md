@@ -6,7 +6,7 @@ title: "232 linear equations over F_2 have a solution in infinite dimension and 
 distinct_from:
   binary-lcs-perfect-qc-strict-qa-gap-exists: "that says that some finite system of this kind exists; this writes one down, with 232 equations in 191 variables, and proves that its 227 equations without a sign present Brin's group 2V"
   three-by-four-questions-capture-synchronous-games: "that bounds the number of questions, with very many answers; this bounds the number of equations, with at most eight answers"
-  explicit-exact-support-lcs-witness: "that asks for a system with certified numerical constants; this system has no numerical gap attached"
+  explicit-exact-support-lcs-witness: "that asks for a system with certified numerical constants; the constant for this system is in explicit-gap-for-linear-systems-from-2v, and this page only says that it is positive"
   lcs-with-at-most-five-equations-has-no-ru-gap: "that is the lower bound, six equations; this is an upper bound"
 artifacts:
   - experiments/brin-2v-linear-system-2026-12-16/brin_2v_linear_system.py
@@ -49,11 +49,11 @@ linear-system-of-232-equations-from-2v-proof
 **What it rests on.** That `2V` has only trivial homomorphisms to tracial ultraproducts of matrix algebras is `brin-2v-is-fp-simple-with-trivial-tracial-models` (proved in this project, also in Lean 4; no outside expert has checked it). That one picture gives the symmetric group on six points is checked by a coset enumeration in the script. All
 other steps are written by hand and use Quick's presentation of `2V` by all swaps (arXiv:1901.04409, Theorem 1.1).
 
-**What it does not give.** There is no value for `epsilon`: the proof for `2V` is by contradiction. We did not try to find the smallest system, and we state the symmetric list of 232 equations although seven of them are superfluous.
+**What it does not give.** The proof here gives no value for `epsilon`, because the proof for `2V` that it uses is by contradiction. Two later pages give numbers. No symmetries in matrices of any size solve either list up to an error of `10^-440` (`explicit-gap-for-linear-systems-from-2v`). In the game of item 3, with all pairs equally likely, finite-dimensional strategies win with probability at most `1 - 10^-1772` (`matrix-gap-of-a-linear-system-bounds-its-game`). For the game of item 5 there is no number. We did not try to find the smallest system, and we state the symmetric list of 232 equations although seven of them are superfluous.
 
 ## What was known
 
-* Gao, Yu and Zhi, arXiv:2610.10248, gave an explicit linear system with this property, the only earlier one that we found, with 1,417,152 equations in 1,889,684 variables, three in each equation. Their result has an explicit bound for the gap and a proof in Lean. Ours has neither. It is smaller by a factor of about 3400 in equations and 5000 in variables (item 4).
+* Gao, Yu and Zhi, arXiv:2610.10248, gave an explicit linear system with this property, the only earlier one that we found, with 1,417,152 equations in 1,889,684 variables, three in each equation. Their result has an explicit bound for the gap and a proof in Lean. For ours a bound was added later (see above), read by one AI referee, and there is no proof in Lean except for the theorem on `2V`. It is smaller by a factor of about 3400 in equations and 5000 in variables (item 4).
 * Slofstra, arXiv:1703.08618, has a system with 184 equations in 235 variables with a perfect strategy in the closure of the finite-dimensional ones and none in finite dimension. That is another separation.
 * Quick, arXiv:1901.04409, presents `2V` with 3 generators and 25 relations. The general translation from presentations to linear systems (Slofstra, arXiv:1606.03140) can be applied to it. We did not compute the size.
 
@@ -64,4 +64,4 @@ We searched this repository, the web and arXiv on 16 December 2026 for smaller e
 ## Attempts
 
 *Fewer equations.* (a) In one picture any one of the 15 equations "swap = product of triple swaps" can be left out, and the group still has order 720; this gives 225. With two left out the order is 1440 (coset enumerations). (b) The fourth and fifth picture only serve to carry the names of the
-halves from cell 1 to cell 2. One conjugation by a triple swap costs about four equations, so a system with about 140 equations seems possible. We did not write it down. (c) Equations may be long, and only their number counts in `E`; we made no use of that.
+halves from cell 1 to cell 2. One conjugation by a triple swap costs about four equations, so a system with clearly fewer than 225 equations seems possible. We did not write it down. (An earlier version said about 140, without a count.) (c) Equations may be long, and only their number counts in `E`; we made no use of that.

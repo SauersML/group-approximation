@@ -73,7 +73,7 @@ Brin's group `2V` swaps pieces of Cantor squares, and matrices cannot imitate it
 
 - *Size:* one player gets one of 232 equations and answers with one of at most 8 assignments, the other gets one of 191 variables and answers yes or no. This is not a yes/no game in the sense of this page, because the first player's answers are longer.
 - *Infinite strategy:* perfect, in the group von Neumann algebra of `2V`.
-- *Gap:* explicit. Matrices of any size solve the equations at best up to an error of `10^-440` (`explicit-gap-for-linear-systems-from-2v`).
+- *Gap:* explicit. Matrices of any size solve the equations at best up to an error of `10^-440` (`explicit-gap-for-linear-systems-from-2v`). In the game, with all question pairs equally likely, finite strategies lose with probability at least `10^-1772` (`matrix-gap-of-a-linear-system-bounds-its-game`).
 - *Fewer questions:* the same equations give a game with three and four questions and about 17 million possible answers.
 
 Exact statements are in `linear-system-of-232-equations-separates-quantum-models`. The page for general readers is [few-questions-few-equations.md](few-questions-few-equations.md).
