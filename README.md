@@ -8,6 +8,63 @@ package proves that the quotient of a nontrivial soluble right-orderable group b
 is infinite. New is only the case of groups that are not finitely generated. For finitely generated
 groups the answer follows at once from Chiswell and Kropholler (1993).
 
+## What this builds on
+
+**The question.** It was asked by V. V. Bludov and A. H. Rhemtulla in the *Kourovka Notebook*, edited by
+E. I. Khukhro and V. D. Mazurov, and again in the list of V. V. Bludov, A. M. W. Glass, V. M. Kopytov and
+N. Ya. Medvedev.
+
+**The notions.**
+
+- Right-ordered groups are defined here as in Chiswell and Kropholler, page 22, and in Linnell, page 1. They
+  were studied by P. Conrad, *Right-ordered groups*, Michigan Math. J. 6 (1959), 267-275.
+- The total left-invariant preorders of the second part are the *relative orders* of Y. Antolín and
+  C. Rivas, *The space of relative orders and a generalization of Morris indicability theorem*,
+  [arXiv:1802.05217](https://arxiv.org/abs/1802.05217), Definition 1.3, which they call folklore.
+
+**Finitely generated groups.** That nontrivial finitely generated soluble right-orderable groups map onto
+the integers is Theorem A of I. M. Chiswell and P. H. Kropholler, *Soluble right orderable groups are locally
+indicable*, Canad. Math. Bull. 36 (1993), 22-29. It generalises a result of A. H. Rhemtulla on polycyclic
+groups (*Polycyclic right ordered groups*, Lecture Notes in Math. 848 (1981), 230-234). D. Witte Morris
+proved it for all amenable groups, with an idea of É. Ghys. So the *statement* of the second part below,
+`hasHom_of_preorder`, is not new: the group acts on the ordered set of classes of the preorder, and
+Theorem A applies to the quotient that acts faithfully. Only its proof is written out here from the
+definitions, and most of its steps have forerunners:
+
+- *The coarser preorder* corresponds to the convex hull of a normal subgroup and the order on its cosets:
+  Chiswell and Kropholler, Lemmas 3 and 4.
+- *Comparing the intervals spanned by the powers of an element* is similar to the comparison of convex hulls
+  inside an abelian normal subgroup in Section 4 of Chiswell and Kropholler. It is also similar to the invariant
+  families of intervals, any two of them nested or disjoint, which J. Brum, N. Matte Bon, C. Rivas and
+  M. Triestino obtain from an abelian normal subgroup (*Solvable groups and affine actions on the line*,
+  [arXiv:2209.00091](https://arxiv.org/abs/2209.00091), Section 5.2).
+- *The limit along an ultrafilter* is a compactness argument. Lemma 8 of Chiswell and Kropholler is one, too.
+  The space of all left orders of a group is compact by A. S. Sikora, *Topology on the spaces of orderings of
+  groups*, Bull. London Math. Soc. 36 (2004), 519-526, and by an observation of Ghys that Witte Morris
+  reports; for relative orders see Theorem 1.4 of Antolín and Rivas.
+- *Counting powers of one element* goes back to O. Hölder's theorem on Archimedean orders (1901). Chiswell and
+  Kropholler do it for a central element in a group that need not be commutative, and note that the count is
+  additive up to an error of 0 or 1 (page 23, and the proof of Theorem B(iv)).
+- *That conjugation multiplies the map `t` by a positive number, and that these numbers give a map to the
+  reals*, is the idea of J. F. Plante, *Solvable groups acting on the line*, Trans. Amer. Math. Soc. 278 (1983),
+  401-414, there for measures. B. Farb and J. Franks explain it in *Group actions on one-manifolds, II:
+  Extensions of Hölder's Theorem*, [arXiv:math/0102025](https://arxiv.org/abs/math/0102025), Section 3.
+- *That `t` vanishes on commutators*, because a commutator with a power grows while the count stays bounded, is
+  close to the proof of Theorem B(ii) of Chiswell and Kropholler.
+
+**Groups that are not finitely generated.** The nearest earlier theorem that was found is V. M. Tararin's, see
+the next section. That a soluble group with finite abelianization is generated, as a normal subgroup, by
+representatives of the abelianization is standard. For the main step of the first part, `catch_conjugates`, no
+earlier source was found.
+
+**Lean 4 and Mathlib,** with the work of all their contributors.
+
+*What was opened:* the paper of Chiswell and Kropholler; the introduction and Section 1 of Witte Morris; the
+introduction of Antolín and Rivas; in Brum et al. and in Farb and Franks the passages named above; page 1 of
+Linnell; and the two problem lists. The works of Conrad, Hölder, Plante, Rhemtulla, Sikora and Tararin were not
+opened; they are cited from these papers or, for Hölder, from general knowledge. Nobody named here has seen or
+approved this package.
+
 ## The question
 
 *Unsolved Problems in Group Theory. The Kourovka Notebook*, No. 21, arXiv:1401.0300v52
@@ -24,13 +81,14 @@ What was known before: for finitely generated groups the result is due to I. M. 
 P. H. Kropholler (Canad. Math. Bull. 36 (1993), 22-29). D. Witte Morris, *Amenable groups that act on
 the line* (Algebr. Geom. Topol. 6 (2006), 2509-2518), gives the same for all finitely generated
 amenable groups. Both prove that the group is locally indicable, which says nothing about the
-abelianization of a group that is not finitely generated. The nearest earlier result that we know for other groups
-is a theorem of V. M. Tararin on extensions of an abelian group by a finitely generated soluble group
-(Siberian Math. J. 35 (1994), 1036-1039, Theorem 3). We have not seen that paper itself; we know the
-theorem only as it is quoted by P. A. Linnell, arXiv:math/0007087, page 1.
+abelianization of a group that is not finitely generated. The nearest earlier result that was found for other
+groups is a theorem of V. M. Tararin on extensions of an abelian group by a finitely generated soluble group
+(*On convex subgroups of right-ordered groups*, Siberian Math. J. 35 (1994), 1036-1039, Theorem 3). That paper
+was not opened; the theorem is cited as P. A. Linnell quotes it, *Left ordered groups with no
+nonabelian free subgroups*, [arXiv:math/0007087](https://arxiv.org/abs/math/0007087), page 1.
 
 No earlier answer was found in a search on 16 December 2026. `formalization.yaml` says what was
-searched and what we could not see.
+searched and what could not be seen.
 
 ## The statement
 
@@ -80,14 +138,15 @@ a nonzero additive map to the real numbers, a contradiction.
 
 `comparator-kourovka-17-31.json` names the compared theorem. The workflow
 `Palomar package` builds the package, prints the axioms of the compared theorem
-(only `propext`, `Classical.choice` and `Quot.sound` are allowed) and, when the commit message asks for it, runs the
-complete Palomar preflight. `Kourovka1731/ModelTests.lean` tries the definition on
+(only `propext`, `Classical.choice` and `Quot.sound` are allowed), checks every proof of the package once more in
+Lean's kernel (Mathlib is not checked again) and, when the commit message asks for it, runs the complete Palomar
+preflight. `Kourovka1731/ModelTests.lean` tries the definition on
 known examples and is not part of the statement.
 
 ## How it was made
 
-The author directed the work. Claude (Anthropic), working as several agents in Claude Code, found the
-argument, checked it and wrote the Lean files and all text. One of the agents that read the proof found
-the short form of the last step of the first part. No human expert has reviewed this work.
+AI agents, directed by Sauers, found the argument, checked it and wrote the Lean files and all text. One of
+the agents that read the proof found the short form of the last step of the first part. The AI systems used are
+not named here. No human expert has reviewed this work.
 
 Released under the Apache License 2.0; see [`LICENSE`](LICENSE).

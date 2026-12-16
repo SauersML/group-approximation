@@ -18,8 +18,9 @@ project:
     conjugates of a set of normal generators catch the matching conjugates of any finite set. Second,
     a nontrivial finitely generated soluble right-orderable group has such a map; this part of the
     theorem of Chiswell and Kropholler is proved here from the definitions. No theorem from the
-    literature is assumed. The proof uses the axioms propext, Classical.choice and Quot.sound. This
-    text was written by Claude (Anthropic).
+    literature is assumed. The proof uses the axioms propext, Classical.choice and Quot.sound. AI
+    agents, directed by Sauers, found the argument and wrote the Lean proof and this text. No human
+    expert has reviewed it.
   # People only. Never list an AI model, agent or tool in these two fields.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
@@ -34,9 +35,9 @@ sources:
     type: original-proof
     relationship: other
     contributors:
-      - name: "Claude (Anthropic)"
+      - name: "AI agents"
         role: >-
-          found the argument, wrote the Lean proof and wrote the prose, working as several agents
+          found the argument, wrote the Lean proof and wrote the prose
     note: >-
       First committed with a complete proof in SauersML/group-approximation, commit
       8240678b02c2761b8083d7c582c6247d2e26e831, 2026-12-16 12:32 UTC. Literature search on 16 December
@@ -84,8 +85,11 @@ sources:
     location: "Canad. Math. Bull. 36 (1993), 22-29"
     relationship: background
     note: >-
-      The result for finitely generated groups. The part that is needed is proved here from the
-      definitions, not assumed.
+      The result for finitely generated groups (Theorem A). The part that is needed is proved here from
+      the definitions, not assumed. Several steps of that proof are similar to steps in this paper: the
+      convex hull of a normal subgroup (Lemmas 3 and 4), comparing convex hulls (Section 4), counting
+      powers of one element with a bounded error (page 23), and the argument on commutators
+      (Theorem B(ii)).
 
   - title: "Left ordered groups with no nonabelian free subgroups"
     authors: ["P. A. Linnell"]
@@ -96,6 +100,108 @@ sources:
     relationship: background
     note: >-
       Source of the definition of a right-ordered group, and of our knowledge of Tararin's theorem.
+
+  - title: "Amenable groups that act on the line"
+    authors: ["D. Witte Morris"]
+    year: "2006"
+    type: paper
+    id: "https://arxiv.org/abs/math/0606232"
+    location: "Algebr. Geom. Topol. 6 (2006), 2509-2518; Theorem B"
+    relationship: background
+    note: >-
+      The result for all finitely generated amenable groups, with an idea of É. Ghys.
+
+  - title: "The space of relative orders and a generalization of Morris indicability theorem"
+    authors: ["Y. Antolín", "C. Rivas"]
+    year: "2021"
+    type: paper
+    id: "https://arxiv.org/abs/1802.05217"
+    location: "Definition 1.3 and Theorem 1.4 of the preprint"
+    relationship: background
+    note: >-
+      Relative orders are the total left-invariant preorders of the second part of the proof. Their
+      space is compact for a finitely generated group; the limit along an ultrafilter used here is a
+      similar argument.
+
+  - title: "Solvable groups and affine actions on the line"
+    authors: ["J. Brum", "N. Matte Bon", "C. Rivas", "M. Triestino"]
+    year: "2025"
+    type: paper
+    id: "https://arxiv.org/abs/2209.00091"
+    location: "Section 5.2 of version 2 of the preprint"
+    relationship: background
+    note: >-
+      Invariant families of intervals, any two nested or disjoint, from an abelian normal subgroup;
+      similar to the comparison of intervals in the second part of the proof.
+
+  - title: "Solvable groups acting on the line"
+    authors: ["J. F. Plante"]
+    year: "1983"
+    type: paper
+    location: "Trans. Amer. Math. Soc. 278 (1983), 401-414"
+    relationship: background
+    note: >-
+      The idea that conjugation multiplies a translation number by a positive constant, and that
+      these constants give a homomorphism; there for measures. Not opened; cited from Farb and
+      Franks.
+
+  - title: "Group actions on one-manifolds, II: Extensions of Hölder's Theorem"
+    authors: ["B. Farb", "J. Franks"]
+    year: "2001"
+    type: paper
+    id: "https://arxiv.org/abs/math/0102025"
+    location: "Section 3"
+    relationship: background
+    note: >-
+      Explains Plante's idea.
+
+  - title: "Topology on the spaces of orderings of groups"
+    authors: ["A. S. Sikora"]
+    year: "2004"
+    type: paper
+    location: "Bull. London Math. Soc. 36 (2004), 519-526"
+    relationship: background
+    note: >-
+      Compactness of the space of left orders. Not opened; cited from Witte Morris.
+
+  - title: "Right-ordered groups"
+    authors: ["P. Conrad"]
+    year: "1959"
+    type: paper
+    location: "Michigan Math. J. 6 (1959), 267-275"
+    relationship: background
+    note: >-
+      An early study of right-ordered groups. Not opened; cited from Chiswell and Kropholler.
+
+  - title: "Polycyclic right ordered groups"
+    authors: ["A. H. Rhemtulla"]
+    year: "1981"
+    type: paper
+    location: "Lecture Notes in Math. 848 (1981), 230-234"
+    relationship: background
+    note: >-
+      The case of polycyclic groups. Not opened; cited from Chiswell and Kropholler.
+
+  - title: "Die Axiome der Quantität und die Lehre vom Mass"
+    authors: ["O. Hölder"]
+    year: "1901"
+    type: paper
+    location: "the theorem on Archimedean orders"
+    relationship: background
+    note: >-
+      Counting powers of one element to get a map to the reals goes back to this theorem. Not
+      opened; cited from general knowledge.
+
+  - title: "On convex subgroups of right-ordered groups"
+    authors: ["V. M. Tararin"]
+    year: "1994"
+    type: paper
+    location: "Siberian Math. J. 35 (1994), 1036-1039, Theorem 3"
+    relationship: background
+    note: >-
+      The nearest earlier theorem that was found for groups that are not finitely
+      generated: extensions of an abelian group by a finitely generated soluble group. Not opened;
+      cited from Linnell.
 
 related_formalizations: []
 
@@ -119,13 +225,12 @@ status:
 automation:
   methods:
     - method: agent
-      models: [Claude (Anthropic)]
-      framework: Claude Code
-      tool_setup: Claude Code agents; Lean was compiled on GitHub Actions
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
   notes: >-
-    The author directed the work. Claude found the argument and wrote the Lean files, the metadata and
+    Sauers directed the work. AI agents found the argument and wrote the Lean files, the metadata and
     all text. One of the agents that read the proof found the short form of the last step of the first
-    part.
+    part. The AI systems used are not named here.
 
 fidelity:
   divergences: >-
@@ -150,9 +255,17 @@ alignment:
     - source: "Kourovka Notebook, Problem 17.31, page 115"
       lean: Kourovka1731.kourovka_17_31
       module: Kourovka1731.Challenge
-      status: "proof written, not yet compiled"
+      status: proved
       note: >-
         The theorem is the negative answer to the question, for nontrivial groups.
 
 acknowledgements: >-
-  Built on Lean 4 and Mathlib.
+  The question is due to V. V. Bludov and A. H. Rhemtulla, in the Kourovka Notebook edited by
+  E. I. Khukhro and V. D. Mazurov; it was repeated by V. V. Bludov, A. M. W. Glass, V. M. Kopytov and
+  N. Ya. Medvedev. The case of finitely generated groups is due to I. M. Chiswell and P. H. Kropholler,
+  after A. H. Rhemtulla for polycyclic groups, and in greater generality to D. Witte Morris with an idea
+  of É. Ghys. Steps of the proof are similar to work of these authors and of O. Hölder, P. Conrad,
+  J. F. Plante (as explained by B. Farb and J. Franks), A. S. Sikora, Y. Antolín and C. Rivas, and
+  J. Brum, N. Matte Bon, C. Rivas and M. Triestino. The nearest earlier theorem for other groups is due
+  to V. M. Tararin, quoted by P. A. Linnell. Built on Lean 4 and Mathlib, with the work of all their
+  contributors. Nobody named here has seen or approved this package.
