@@ -6234,6 +6234,11 @@ import GroupApproximation.ThreeSteps.Semigroup
 import GroupApproximation.ThreeSteps.Statement
 import GroupApproximation.ThreeSteps.Words
 import GroupApproximation.Tiles.Answer
+import GroupApproximation.Tiles.CompletionAnswer
+import GroupApproximation.Tiles.CompletionStatement
+import GroupApproximation.Tiles.Fibres
+import GroupApproximation.Tiles.FiniteKernel
+import GroupApproximation.Tiles.ModularGroup
 import GroupApproximation.Tiles.PingPong
 import GroupApproximation.Tiles.Roots
 import GroupApproximation.Tiles.Statement
