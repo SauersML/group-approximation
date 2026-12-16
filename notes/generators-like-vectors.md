@@ -53,3 +53,19 @@ The number `κ` depends on `b` only, not on the generators. For example: three w
 **What was less new than we thought.** For free groups the number `2R - κ` is in work of Puder (arXiv:1212.5216), as a growth rate of words. Becker and Breuillard (arXiv:2512.15364) have a uniform gap of the same shape for linear groups.
 
 **What failed.** We hoped for a classification of the groups with a uniform matroid. Prediction 3 shows that there is nothing to classify. And the method says nothing about more than `b + 1` random elements.
+
+## Predictions of the second round, written on 16 December 2026, 11:00 (ga-flows)
+
+The geometry of the whole group is on [free-group-elements-are-points-of-a-geometry](../research/free-group-elements-are-points-of-a-geometry.md): all elements are points, the lines of a free group are its maximal subgroups of rank 2, and finite sets obey the theorem of Sylvester and Gallai. A projective plane over a skew field satisfies the theorem of Pappus if and only if the skew field is commutative. The skew field of a free group is not commutative. But only few points of its plane are elements of the group.
+
+**4. In a free group the theorem of Pappus holds for elements.** Let `L ≠ M` be two lines in one plane. Let `a_1, a_2, a_3` be points of `L` and `b_1, b_2, b_3` points of `M`, all different and none on both lines. Suppose that for `{i, j} = {1, 2}, {1, 3}, {2, 3}` the lines `a_ib_j` and `a_jb_i` meet in an element of the group. Then these three elements lie on one line.
+
+**5. It fails as soon as a point is not commutative.** Suppose that some point of the geometry of a group contains two elements `p, q` with `pq ≠ qp`, and that the rank of `{p, x, y}` is 3 for some `x, y`. Then there are nine elements for which eight of the nine lines of the figure of Pappus exist, and the ninth does not. (The idea to look at such groups, for example `H * F` with a nilpotent group `H`, is due to ga-l2.)
+
+So we expect: *the theorem of Pappus holds for the elements of a group if and only if its points are commutative subgroups.*
+
+*Why we believe it.* The coordinates that one finds in a plane of a free group with elements `x, y` and `t` are powers of `t`, because each point is a cyclic subgroup. Prediction 5 has a proof on paper that nobody has read. Prediction 4 has no proof.
+
+*The test for 4.* All hexagons whose six corners are among the 87 points given by words of length at most 3 in three letters. The three meeting points may be any elements of the group. They are computed with foldings of graphs, without any skew field.
+
+*What would prove us wrong.* One hexagon in a free group whose three meeting points are elements and do not lie on one line. Prediction 4 would also be empty if no such hexagons existed; we know a few on paper.
