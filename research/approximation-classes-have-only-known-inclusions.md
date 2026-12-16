@@ -38,6 +38,9 @@ other 16:
 In this table, `H` not in `S`, `M` not in `H`, `W` not in `H`, `L` not in `H` and `W` not in `L`, and what follows from them, rest on unrefereed 2026 papers, which are named in
 those claims.
 
+In the line on `L`, "`L` not in `H`" rests on Corollary D of arXiv:2609.37761v2 (Alekseev, Liu and Thom), while "`L` not in `S`" needs only Theorem B of arXiv:2608.06222 (Kun and Thom).
+The part derived in this graph was read by AI referees only.
+
 So twelve separations are established and four are open: `H` and `M` are not known to be outside `W`, nor outside `L`. The two open claims in the table settle all four.
 Each of them needs a group that is not weakly sofic, and none is known. For `L` alone a group in `H` or `M` that is not linear sofic over `C` would be enough.
 

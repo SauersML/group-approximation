@@ -39,7 +39,7 @@ Rows are groups, columns are properties. The entries come from claims in this gr
 | 9 | no | yes ° | yes † ° | yes ° |
 | 10 | no † | open | yes † | no |
 | 11 | no † | open | yes † | no |
-| 12 | no | open | open | yes |
+| 12 | no | yes for the groups of Theorem B †, otherwise open | open | yes |
 | 13 | no | yes † | yes | yes |
 | 14 | no | no | no | no |
 | 15 | no ° | open | yes ° | no ° |
@@ -65,11 +65,18 @@ Rows are groups, columns are properties. The entries come from claims in this gr
 11. `torsion-free-nonsofic-hyperbolic-group`. For rows 10 and 11: hyperbolic groups are finitely presented, and a nonelementary hyperbolic group is not simple (Gromov; Olshanskii).
 12. `ersoy-nonsofic-tarski-monsters`. Simple: for exponent `p`, a nontrivial proper normal subgroup has order `p`, so its centralizer has finite index and is the whole group; with a further
     element it would generate a subgroup of order `p^2`, which does not exist. In the torsion-free case the groups of Theorem B of the paper are meant.
+    Property (T): the groups of Theorem B are quotients of every non-cyclic torsion-free hyperbolic group, and some of those have property (T); see
+    `nonsofic-kazhdan-torsion-free-tarski-monster`, which also gives such a monster without Theorem B. Finitely presented: a Tarski monster built as the limit of an infinite sequence of
+    proper quotients of hyperbolic groups is not finitely presented, since it would equal one of those hyperbolic groups, and no infinite hyperbolic group is a Tarski monster. Whether the
+    groups that Ersoy cites are built that way was not checked, so the entry stays open.
 13. `large-brin-groups-have-only-trivial-matrix-models`, `brin-groups-nv-are-kazhdan-for-large-n`. Simple: Brin, Publ. Mat. 54 (2010). Finitely presented: Hennig--Matucci, Pacific J. Math. 257 (2012).
 14. Contains the groups of rows 9 and 10.
 15. `finitely-presented-sofic-non-mf`, `sofic-implies-linear-sofic-over-every-field`.
 
 In rows 8, 9, 12 and 13 "not residually finite" holds because the group is infinite and simple. In rows 3 to 7, 10 and 11 it follows from "not sofic".
+
+**Checking.** A second agent (`ga-audit`, 2026-12-15) checked the entries of rows 1, 2, 3, 5 and 12 that are argued above and looked through the rest of the second table; it found no wrong
+entry. Cited from memory and not opened for this table: the 2006 paper of de Cornulier in row 3, the two papers in row 13, and the nonsimplicity of hyperbolic groups in rows 10 and 11.
 
 **Left out.** Brin's group 2V: the arguments in this graph are recorded there as research proofs that await independent checking.
 
