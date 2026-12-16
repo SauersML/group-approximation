@@ -23,7 +23,9 @@ What was known: Theorem 1.1 of that paper gives property (T) for `nV` for all su
 for `n`. The same question for `2V` is printed in Oberwolfach Report 8/2026, *Median Geometry and Applications*,
 [doi:10.4171/OWR/2026/8](https://doi.org/10.4171/OWR/2026/8), p. 532, Problem 9 (Genevois), Question i): "Does 2V admit an action
 with unbounded orbits on some median graph? Does it satisfy Kazhdan's property (T)?". M. C. B. Zaremsky's list *Some open
-problems* (version of 8 October 2026), Section 2, Problem 7, asks about the Haagerup property and property (T) for `nV`, `n ≥ 2`.
+problems* (version of 8 October 2026, [archived copy](https://web.archive.org/web/20261130033414/https://zaremsky.github.io/open_problems.pdf)),
+Section 2, Problem 7, asks about the Haagerup property and property (T) for `nV`, `n ≥ 2`. The update there says: "They have
+property (T) (and are non-sofic!) for large enough n", and names arXiv:2610.09524. So it leaves the case `n = 2` open.
 F. Fournier-Facio, X. Wu and M. C. B. Zaremsky, [arXiv:2603.24687v2](https://arxiv.org/abs/2603.24687v2) (2 April 2026),
 p. 31, write: "as far as we know, the Haagerup and Kazhdan properties are open for 2V".
 On 16 December 2026 version 2 was still the current version of arXiv:2610.09524, and Question 1.3 is printed there as a
@@ -45,9 +47,10 @@ Searches on 15 and 16 December 2026 found no earlier answer. They covered arXiv 
 dimensional Thompson", property (T) with Cantor sets, the Haagerup property with Thompson groups, and the papers of
 R. Sauer), the versions of arXiv:2610.09524 and the papers that Semantic Scholar lists as citing it, zbMATH Open, Zenodo
 and other records with a DOI, MathOverflow, several public lists of results found with AI, and general web searches. Of
-the longer lists of hits only the newest were read. Zaremsky's list was read in its version of 8 October; on 16 December
-it could not be opened. MathSciNet, Google Scholar and theses were not searched, and nobody was asked. A search can miss
-work.
+the longer lists of hits only the newest were read. The newest arXiv papers of Sauer, Schesler, Fournier-Facio, Zaremsky,
+Genevois, Matte Bon, Nekrashevych, Wu and Salo were looked at too, some of them only by title. Zaremsky's list was read in
+its version of 8 October 2026, in an archived copy of 30 November 2026. MathSciNet, Google Scholar, OpenAlex and theses
+were not searched, and nobody was asked. A search can miss work.
 
 ## The statement
 

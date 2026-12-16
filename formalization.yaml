@@ -65,14 +65,17 @@ sources:
       dimensional Thompson" (newest: 2610.11124), property (T) with Cantor,
       Haagerup property with Thompson, and the papers of R. Sauer;
       arXiv:2610.09524 has versions 1 and 2 only, with the same Question 1.3; M.
-      C. B. Zaremsky's list Some open problems in its version of 8 October 2026
-      (on 16 December it could not be opened); the papers that Semantic Scholar
+      C. B. Zaremsky's list Some open problems in its version of 8 October 2026,
+      in an archived copy of 30 November 2026; the newest arXiv papers of Sauer,
+      Schesler, Fournier-Facio, Zaremsky, Genevois, Matte Bon, Nekrashevych, Wu
+      and Salo, some of them only by title; the papers that Semantic Scholar
       lists as citing arXiv:2610.09524; zbMATH Open; Zenodo and other DOI records
       for Brin-Thompson, Thompson with Kazhdan, and property (T) with groups;
       MathOverflow; several public lists of results found with AI; and general
       web searches for 2V or nV with property (T). Of the longer lists of hits
       only the newest were read. No earlier answer was found. Not checked:
-      MathSciNet, Google Scholar, theses, and unpublished work; nobody was asked.
+      MathSciNet, Google Scholar, OpenAlex, theses, and unpublished work; nobody
+      was asked.
 
   - title: Higher Brin-Thompson groups are Kazhdan
     authors: [Roman Sauer, Eduard Schesler]
@@ -139,11 +142,14 @@ sources:
     authors: [Matthew C. B. Zaremsky]
     year: "2026"
     type: other
-    location: Section 2, Problem 7, version of 8 October 2026
+    id: https://web.archive.org/web/20261130033414/https://zaremsky.github.io/open_problems.pdf
+    location: Section 2, Problem 7 (page 3), version of 8 October 2026
     relationship: background
     note: >-
-      Asks about the Haagerup property and property (T) for nV, n at least 2;
-      that version records the answer for large n only.
+      Asks about the Haagerup property and property (T) for nV, n at least 2. The
+      update there says: "They have property (T) (and are non-sofic!) for large
+      enough n", and names arXiv:2610.09524. So it leaves the case n = 2 open.
+      The address is an archived copy of 30 November 2026.
 
   - title: Higher dimensional Thompson groups
     authors: [Matthew G. Brin]
