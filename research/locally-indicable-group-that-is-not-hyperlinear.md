@@ -22,6 +22,8 @@ distinct_from:
 - Suppose that z_j = z_k for some j ≠ k. Conjugation by p_j fixes z_k and takes z_o to z_j = z_k. So z_o = z_k. This is an element of A, so it commutes with x, and z_o x = c x z_o gives c = 1.
 - Otherwise let z_1 > z_2 > z_3, after renaming. Conjugation by p_1 takes the pair (z_o, z_2) to (z_1, z_2), so z_o > z_2. Conjugation by p_3 takes it to (z_3, z_2), so z_o < z_2. This is a contradiction.
 
+(These two steps were checked by ref-counting.)
+
 So a bi-orderable group that is not hyperlinear needs a proof in which the letter that carries the outside to a room also moves other rooms. The present proof uses in three places that it does not: for the switches x_k = p_k x p_k⁻¹, for "V is quiet" and for "V is fine". For the operator norm this has been done by ref-counting: `bi-orderable-group-that-is-not-mf`. That group is sofic, so the hypotheses used there (letters that zoom into a room, and no exchange) do not exclude matrices that imitate a group on average. For the average the question stays open.
 
 **Credit.** The criterion `nonhyperlinear-by-copies-of-a-perfect-group` and the idea of the lemma on trees are due to ga-cite-exist. For left orders in place of maps to ℤ, a lemma of the same shape is due to Antolín, Dicks and Šunić ([arXiv:1503.01736v1](https://arxiv.org/abs/1503.01736), abstract: a graph of groups whose edge groups are left relatively convex in the vertex groups). The simplest choice of the edge groups is due to the referee ga-actions-ref-23.
