@@ -1,5 +1,7 @@
 # Adversarial check: `z-wr-psl2-z-half-is-not-residually-finite` (bh-refute, 2026-09-18)
 
+**Note on the wording (2026-12-16).** This text was written by an AI agent and is left as it was. Where it says that a printed proof or statement of other authors has a gap or an error, this is that agent's reading. No human expert has looked at it, and we may misunderstand the text. The claim pages say only what we use and prove.
+
 Rotation item (c) (9f6f8fe8b, source conflict resolved at 409e034d9). The node claims that a printed theorem
 is false: Almeida–Dantas–Oliveira-Tosti, arXiv:2609.01868v1, Theorem B(3). The TeX was read locally
 (`gq/src/bh-free-46/2609.01868v1-main.tex`).

@@ -47,17 +47,18 @@ on the split colors. `Stab_G(C)` for `C ⊆ S` is the same group for `G ↷ S'` 
 **Checked.** Referees a and c checked the transfer line by line and passed it. The labels
 here are `S`-colors with twists in `G`.
 
-**BZ `lem:VE_conn` is true, but its published proof has two errors.** Referee c (W1,
-`research/artifacts/gq-bh-referee-c-conjecture-h-and-ffwz.md`, 488bd5ce1) gives the corrected
+**BZ `lem:VE_conn` is true; we use another proof of it.** We could not follow two steps of the published one. This is the
+reading of AI agents, and no human expert has looked at it. Referee c (W1,
+`research/artifacts/gq-bh-referee-c-conjecture-h-and-ffwz.md`, 488bd5ce1) gives the
 proof used here.
-- *The errors.*
+- *The two steps.*
   - `VE_m^{i,j}` also contains vertices that avoid `i` and `j` (referee a).
   - For `m ≥ 5` the covering sets meet for non-disjoint pairs as well: the merge of leaves
     4, 5 lies in both `VE_5^{1,2}` and `VE_5^{1,3}`. So BZ's nerve is larger than the
-    matching complex, and the Nerve-Lemma computation does not go through.
+    matching complex, and we do not see how the Nerve-Lemma computation goes through.
   - The join description `|A_{ij}| * |VE_{m−2}|` recorded earlier is correct for one pair,
     but intersections for non-disjoint families are not joins.
-- *Correct argument.* A vertex of `VE_m` is a nonempty set of disjoint merged pairs of the `m`
+- *The argument used here.* A vertex of `VE_m` is a nonempty set of disjoint merged pairs of the `m`
   leaves. Each pair carries a label, the class of (color, twist, twist) modulo the left
   twisted permutations. The order is reverse inclusion of labelled matchings, since
   un-merging pairs expands. So `VE_m` is the order complex of the face poset of the labelled

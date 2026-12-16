@@ -24,7 +24,7 @@ distinct_from:
   withdrawn ("a flaw in one of the proofs"), so no result is imported from it.
 - Kojima–Sheng, arXiv:2603.18410v3 (current, 23 May 2026), Theorem 1.1, claims the negative answer:
   "nV is torsion locally finite for n ≥ 1". Its proof rests on the two-generator criterion
-  `Cor:TwoGenerator`, which is false already in `V`
+  `Cor:TwoGenerator`, which we could not reconcile with an example in `V`
   (`kojima-sheng-two-generator-torsion-criterion-fails-in-v`). So nothing is imported from it and the
   question stays OPEN (lane bh-free-50, 2026-09-18).
 

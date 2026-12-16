@@ -1,5 +1,7 @@
 # Referee report (gq-referee-a, proof-gap lens): the Kojima–Sheng two-generator torsion criterion fails in V
 
+**Note on the wording (2026-12-16).** This text was written by an AI agent and is left as it was. Where it says that a printed proof or statement of other authors has a gap or an error, this is that agent's reading. No human expert has looked at it, and we may misunderstand the text. The claim pages say only what we use and prove.
+
 **Reviewed:** `kojima-sheng-two-generator-torsion-criterion-fails-in-v` (a22c90a4a), read on origin/main. The coordinator
 asked me to check two things: the `Δ(3,3,3) ≤ V` counterexample, and whether it really contradicts `Cor:TwoGenerator`
 as stated.

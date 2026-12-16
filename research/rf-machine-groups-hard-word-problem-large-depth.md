@@ -4,7 +4,7 @@ id: rf-machine-groups-hard-word-problem-large-depth
 kind: claim
 title: Groups of clocked machines that restart their computation in every round are residually finite, with word problem as hard as any given recursive set and depth function above any given recursive function
 distinct_from:
-  kms-arbitrarily-hard-fp-rf-groups: that states the hardness theorem of Kharlampovich, Myasnikov and Sapir and its use for complexity classes; this is a full proof of it, together with the depth theorem, that does not use the lemma of the paper that is not correct as printed.
+  kms-arbitrarily-hard-fp-rf-groups: that states the hardness theorem of Kharlampovich, Myasnikov and Sapir and its use for complexity classes; this is a full proof of it, together with the depth theorem, that does not use one lemma of the paper which we could not follow in full.
   kms-fp-rf-groups-with-arbitrarily-large-depth: that states the depth theorem of the same paper; this proves it.
   pumped-halting-clocked-minsky-group-is-residually-finite: that proves residual finiteness for the pumped groups; this uses it for the depth function, and proves the simpler case without pumps.
   no-decidable-group-hosts-all-polytime-groups: that builds groups with an easy word problem from machines that restart their computation; this builds residually finite groups with a hard word problem.
@@ -33,8 +33,8 @@ word, but it is a rational function with poles only at `0, 1` and infinity. Writ
 
 **Credit, and why there is a new proof.** Both theorems are due to Kharlampovich, Myasnikov and Sapir (arXiv:1204.6506v5, Theorems 4.18 and
 4.19; printed article, Bull. Math. Sci. 7 (2017), Theorems 4.21 and 4.22). Hardness is the second sentence of Theorem 4.18; the first one is about Dehn functions,
-which we do not treat. The proof in arXiv version 5 goes through Theorem 4.17. This uses Lemma 4.14, which is not correct as printed
-(see [[kms-group-with-stop-relations-simulates-all-words]]), and the finiteness of certain classes of words, which fails for some of the
+which we do not treat. The proof in arXiv version 5 goes through Theorem 4.17. This uses Lemma 4.14, which we could not follow in full
+(see [[kms-group-with-stop-relations-simulates-all-words]]), and the finiteness of certain classes of words, which, as we compute, does not hold for some of the
 machines that the theorem allows (see [[finite-class-kms-groups-act-on-regular-rooted-trees]], on Lemma 3.5(a)). The proof here uses the same groups, with the corrected basis and with special machines.
 We do not decide whether Theorem 4.17 holds for all machines that it names. We compared with arXiv version 5 only.
 

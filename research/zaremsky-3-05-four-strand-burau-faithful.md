@@ -43,14 +43,14 @@ whether this homomorphism is injective for `n = 4`.
   J. S. Birman, T. E. Brendle; posted July 6, 2026; 26 pages; unrefereed; no
   later version or withdrawal as of September 13, 2026) claims the Yes
   answer.
-- **2026-09-13, line-by-line check: GAP.** Details in
+- **2026-09-13, line-by-line check: one step we could not follow.** Details in
   `research/artifacts/zp-burau-n4-verification-2026-09-13-part1.md` and
   `-part2.md`.
   - Verified: the reduction to the Brunnian subgroup, Moody's criterion,
     parity implying no cancellation, and the new proof for `n = 3`.
   - Not verified: the `n = 4` core.
     - Lemmas 6.2–6.3 are supported by figures only.
-    - Proposition 6.4's last step asserts, without proof, that the modified
+    - Proposition 6.4's last step says, without a proof that we could find, that the modified
       push map still satisfies parity and strictly increases the
       intersection count. Together those facts amount to the theorem for the
       braid in question.
@@ -81,17 +81,17 @@ whether this homomorphism is injective for `n = 4`.
   `research/artifacts/burau-cyclotomic-blindness-2026-09-17.md`). Surviving classes: evaluation
   points that depend on the braid with unbounded 2-power order, and invariants that are not
   cyclotomic residues of `𝕄` (full no-cancellation, extreme exponents, weighted counts).
-- **2026-09-19, v2 audited from the PDF: still broken (lane swarm-0917-w16-w16-z-break,
+- **2026-09-19, v2 read from the PDF: the same step is open for us (lane swarm-0917-w16-w16-z-break,
   calibration).**
   - arXiv:2607.05283v2 was posted 2026-09-14 (28 pp., "Minor corrections and improved
     exposition"). It has the same mechanism, renumbered: Proposition 6.7, Corollary 6.8 and
     Theorem 6.9.
   - Its definitions, read verbatim, match the ones behind the `t = −1` obstruction. Parity-clean
     arcs realize `ι`.
-  - So `burau-preprint-v2-parity-push-fails-for-a-brunnian-four-braid` holds: Proposition 6.7
-    fails at every proper-product conjugate of `Φ_0`, or the conjugation step of Theorem 6.9
-    fails.
-  - The v2 proof checks parity only for its first loop. It never checks parity for the
-    modified loop `Γ′`, which is where v1's gap G1 sat.
+  - By `burau-preprint-v2-parity-push-fails-for-a-brunnian-four-braid` we could not follow Proposition 6.7
+    at the proper-product conjugates of `Φ_0`, or, if there are none, the conjugation step of Theorem 6.9. No human
+    expert has looked at this.
+  - In the v2 proof we found a check of parity for the first loop, and none for the
+    modified loop `Γ′`. This is our question G1 on v1.
   - The preprint's own Section 7 example agrees with `parity ⟺ |M(−1)| = m`. Artifact:
     `research/artifacts/zp-burau-v2-audit-2026-09-19.md`.

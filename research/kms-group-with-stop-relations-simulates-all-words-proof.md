@@ -40,7 +40,7 @@ Page numbers refer to KMS arXiv:1204.6506v5, read from the PDF.
   `Ḡ`-equality forces `S(M)`-equality.  This is the argument of pp. 24--25, now with the zero
   element included.
 
-**Clause 3** (corrected 16 December 2026; the earlier proof used Lemma 4.14 of KMS, which is false as printed).
+**Clause 3** (corrected 16 December 2026; the earlier proof used Lemma 4.14 of KMS in a reading that does not hold; see the claim page).
 
 *Notation.* `H = <L_1 cup L_2>`. Each of the relations G5--G8 and each stop relation contains a letter `x`, so `G_0(M)` is the semidirect product of `T_0` and `H`, and `H` has the presentation given by G1--G4 without `x`. `T_0` is abelian of exponent `p` (KMS, Lemma 4.5; proved again in Step 0). From Step 1 on we write it additively, as a right module over `F_p[H]`; so `x_u h` is the conjugate `h^(-1) x_u h`. For `j = 1, ..., K` put
 

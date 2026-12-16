@@ -2,7 +2,7 @@
 rg: 2
 id: higman-theorem-three-reduces-to-enumerated-range
 kind: claim
-title: Higman's Section 2 reduces to one closure property -- that the range of a total computable enumeration is generated -- and his Lemma 2.8 as printed is false at the empty set
+title: Higman's Section 2 reduces to one closure property -- that the range of a total computable enumeration is generated -- with his Lemma 2.8 used for nonempty sets
 distinct_from:
   torsion-free-higman-embedding: that is the embedding theorem for recursively presented groups, the output of Higman's paper; this is one of the four inputs that theorem is currently assembled from, and it is about the sequence-space combinatorics of his Section 2.
 artifacts:
@@ -32,14 +32,12 @@ nonempty recursively enumerable set into exactly such a range.  What is left is
 only the passage from finite unions to unions indexed by a total computable
 enumeration.
 
-## The source correction
+## The empty set
 
-Higman's Lemma 2.8 as printed (1961, p. 463) carries **no hypothesis on `X`**.
-It is false at `X = empty`: there is no total function enumerating an empty
-range.  The formalization restores `B.Nonempty`, and the empty case is handled
-separately by `higmanGenerated_empty`.  This is a small correction and it is
-load-bearing: without it the reduction above would be unsound at one point, and
-the missing case is exactly the one a reader skips.
+Higman's Lemma 2.8 (1961, p. 463) is printed without a hypothesis on `X`.  We
+read it for nonempty `X`, since no total function enumerates an empty range.
+The formalization states `B.Nonempty`, and the empty case is handled
+separately by `higmanGenerated_empty`.  The reduction above needs both cases.
 
 ## Honest accounting of the gain
 

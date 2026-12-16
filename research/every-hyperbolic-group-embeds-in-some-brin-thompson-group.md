@@ -139,9 +139,9 @@ Problem 2.7.
     an amenable graph, and they need not be amenable.
   - **Side remark on host classes (unrefereed import).** Kojima–Sheng,
     arXiv:2603.18410, abstract: "We prove that the Brin-Thompson group $nV$ is
-    torsion locally finite for $ n \geq 1$". For `n >= 2` this is a claimed theorem
-    whose proof is invalid: its two-generator criterion fails already in `V`
-    (`kojima-sheng-two-generator-torsion-criterion-fails-in-v`, a22c90a4a), and the
+    torsion locally finite for $ n \geq 1$". For `n >= 2` we could not follow
+    the proof: we could not reconcile its two-generator criterion with an example in `V`
+    (`kojima-sheng-two-generator-torsion-criterion-fails-in-v`, a22c90a4a). So here the
     statement is open (`brin-thompson-2v-is-torsion-locally-finite`, `brin-thompson-groups-contain-infinite-periodic-groups`). If the statement is true, no host group
     containing a finitely generated infinite torsion group embeds in any `nV`.
     So a route "hyperbolic group -> universal host class -> nV" must use the

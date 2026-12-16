@@ -2,14 +2,15 @@
 rg: 2
 id: lamp-wreath-representation-of-2609-01868-is-not-faithful
 kind: claim
-title: In the self-similar representation that arXiv:2609.01868 builds for Z wr_X PSL_2(Z[1/2]), every lamp acts as the same tree automorphism, so the representation is not faithful; the error is in the faithfulness step of their Theorem A, not in condition (Ω)
+title: In the self-similar representation that arXiv:2609.01868 builds for Z wr_X PSL_2(Z[1/2]), every lamp acts as the same tree automorphism, as we compute it, so we could not follow why the representation is faithful
 distinct_from:
-  z-wr-psl2-z-half-is-not-residually-finite: that proves no faithful self-similar representation of the group exists (it is not residually finite) and guesses that the source's error lies in condition (Ω) or in faithfulness; this reads the source's proofs, shows their verification of (Ω) for PSL_2(Z) is correct, and exhibits the kernel of their representation explicitly.
-  z-wr-psl2-z-half-embeds-in-fp-self-similar-group: that is the printed question, refuted; this corrects the positive theorem printed alongside it.
+  z-wr-psl2-z-half-is-not-residually-finite: that proves no faithful self-similar representation of the group exists (it is not residually finite) ; this reads the source's construction, checks (Ω) for PSL_2(Z), and gives the kernel of the representation as we compute it.
+  z-wr-psl2-z-half-embeds-in-fp-self-similar-group: that is the printed question, answered with no; this is about the construction printed alongside it.
 ---
 
 **ESTABLISHED** (lane proof below, elementary; source read at arXiv:2609.01868v1 main.tex; no priority
-claimed).
+claimed). The comparison with the source is the reading of AI agents. No human expert has looked at it, and we may
+misunderstand the construction.
 
 ## The source's construction
 
@@ -34,17 +35,17 @@ self-similar.
    nontrivial normal subgroup inside the kernel. Equivalently, it is invariant under `ρ_1` (lamps are
    transported bijectively, `ρ_1` never kills one) and under `ρ` (a zero-sum element goes to `x^0 = 1`), so the
    `f`-core is nontrivial.
-4. **Where the source's proof breaks.** In the faithfulness step (l.511–532), a minimal-support element
+4. **The step we could not follow.** In the faithfulness step (l.511–532), a minimal-support element
    `y = a^{n_1 K + n_2 K h_2 + ⋯}` of an invariant `N` is shown to keep its support under every
-   `ρ_{i_1}⋯ρ_{i_k}`, and the proof concludes `h_2, …, h_r in K H_ω`. That conclusion does not follow: here
+   `ρ_{i_1}⋯ρ_{i_k}`, and the proof concludes `h_2, …, h_r in K H_ω`. We do not see how this follows: here
    every product of `ρ_1`'s keeps every support, since `KH = G`, while `h_i ∉ K`. The general mechanism: if
    `KH_i = G` for every `i`, the `ρ_i` never kill a lamp, and all lamps act as the same automorphism.
 
 ## Consequences
 
-- Theorem B(3) of the source is false for `A = Z`, and indeed for every nontrivial `A`, by
-  `z-wr-psl2-z-half-is-not-residually-finite`. This node locates the error for the `Z`-lamp construction.
-  The finite-lamp construction (Theorem A(1), l.540–571) uses different formulas; its error here is not
-  located, but its conclusion fails for the same group by the same residual-finiteness argument.
-- Any use of Theorem A needs `K` to act non-transitively on some `G/H_i`, or some other way for different
+- We could not reconcile Theorem B(3) of the source, for nontrivial `A`, with
+  `z-wr-psl2-z-half-is-not-residually-finite`. This node names the step for the `Z`-lamp construction.
+  The finite-lamp construction (Theorem A(1), l.540–571) uses different formulas, and we did not study its steps; the
+  residual-finiteness argument is the same there.
+- Where we use Theorem A, we ask in addition for `K` to act non-transitively on some `G/H_i`, or for some other way for different
   lamps to be separated by their survival along the tree.

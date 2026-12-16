@@ -28,7 +28,7 @@ surrounding definitions, and the inverses are recomputed here rather than copied
 - `gamma` maps `H` onto `M`, and `gamma(T) <= T_1`. Since `gamma` is surjective,
   `gamma(T) = T_1`. The map `T -> T_1` is equivariant for `H -> M`.
 - Lemma 4.13 (the `x(i, w)` form a basis of `T`) was used here before. The corresponding
-  Lemma 4.14 of the arXiv version 5 is false as stated. No such lemma is needed here.
+  Lemma 4.14 of the arXiv version 5 we could not follow in this generality. No such lemma is needed here.
 
 **Step 2: the shapes of the letter automorphisms.** Write `T_1` additively.
 - Fix a letter index `j`. For a basis word `w` and a vector `i`, write

@@ -1,5 +1,7 @@
 # Parity-clean arcs only see Burau modulo t+1: an explicit Brunnian obstruction
 
+**Note on the wording (2026-12-16).** This text was written by an AI agent and is left as it was. Where it says that a printed proof or statement of other authors has a gap or an error, this is that agent's reading. No human expert has looked at it, and we may misunderstand the text. The claim pages say only what we use and prove.
+
 Swarm frontier lane `hi-fron-zaremsky-3-05-four-strand-bura`, 2026-09-16.
 Root: `zaremsky-3-05-four-strand-burau-faithful`.
 

@@ -23,6 +23,6 @@ it, with Belk--Zaremsky, [arXiv:2001.04579v2](https://arxiv.org/abs/2001.04579v2
    join is given by a forest with at most 2 colors, so it is not `w`. So each step attaches a contractible complex along a
    simply connected one, and the fundamental group does not change.
 
-**Repair.** Lemma 7.2 of Belk--Zaremsky says that the complex `VE_m` of very elementary merges is `(ν(m)-1)`-connected. Its
-published proof has two errors. `twisted-bt-type-fn-interval-filtration-proof`, Step 1, gives a corrected proof with the same
-bound.
+**The connectivity that is used.** Lemma 7.2 of Belk--Zaremsky says that the complex `VE_m` of very elementary merges is `(ν(m)-1)`-connected. We
+could not follow two steps of the published proof; `twisted-bt-type-fn-interval-filtration-proof`, Step 1, gives another
+proof with the same bound.

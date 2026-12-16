@@ -1,5 +1,7 @@
 # Verification of arXiv:2607.05283v1 (Burau representation of B_4), part 1
 
+**Note on the wording (2026-12-16).** This text was written by an AI agent and is left as it was. Where it says that a printed proof or statement of other authors has a gap or an error, this is that agent's reading. No human expert has looked at it, and we may misunderstand the text. The claim pages say only what we use and prove.
+
 Lane z3-05-burau-search, 2026-09-13. Problem: Zaremsky 3.5, root
 `zaremsky-3-05-four-strand-burau-faithful`. Part 2 has the n = 4 argument,
 the gaps and the verdict.

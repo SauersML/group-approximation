@@ -61,7 +61,8 @@ d(p)    = max pi(p).
      sym-universally halting. In `S(M)` the element
      `q_1` is nonzero and equals `q_1 a_1^x` for every `x >= 0`. So `q_1` has
      infinitely many representatives in `Š` and infinitely many divisors
-     `a_1^x`, and KMS v5 Lemma 3.5(a) (`l:fd`) is false as stated.
+     `a_1^x`, and we could not reconcile this with KMS v5 Lemma 3.5(a) (`l:fd`) as we
+     read it. We do not use that lemma; no human expert has looked at this.
 
 | p | n_0(p) | pi(p) | d(p) |
 |---|---|---|---|

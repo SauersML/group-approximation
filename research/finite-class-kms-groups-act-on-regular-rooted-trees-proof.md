@@ -126,11 +126,11 @@ With this, Steps 5 and 6 are unchanged, with `T_0/E_n` in place of `T_1/E_n`. Cl
     on nonzero `q`-free words, and they preserve `a`-exponents. So the `a_1^x`
     are pairwise distinct divisors of `q_1`, and the `q_1 a_1^x` are pairwise
     distinct in `Š`.
-- This refutes KMS v5 Lemma 3.5(a) as stated. Its proof applies Lemma 3.3
+- We could not reconcile this with KMS v5 Lemma 3.5(a) as we read it. Its proof applies Lemma 3.3
   (`l:l9`). That proof bounds both the forward and the backward part of a
   computation on a partial word by property (c) of Theorem 2.6. Property (c)
   is stated only for the machines `MM_2`, `MM_3`, and says that computations
-  empty each glass. It gives nothing for a general sym-universally halting
+  empty each glass. We do not see what it gives for a general sym-universally halting
   machine, and the backward chain `q_1 <- q_1 a_1 <- q_1 a_1^2 <- ...` above
   never tests a glass.
 

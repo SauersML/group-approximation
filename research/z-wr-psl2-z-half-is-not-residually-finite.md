@@ -5,7 +5,7 @@ kind: claim
 title: The permutational wreath product A wr_X PSL_2(Z[1/n]) over the cosets of PSL_2(Z) is not residually finite, so it lies in no self-similar group
 distinct_from:
   z-wr-psl2-z-half-embeds-in-fp-self-similar-group: that is the printed question (arXiv:2609.01868, Question 1.1) asking for a finitely presented self-similar overgroup; this proves no self-similar overgroup of any kind exists, which refutes it.
-  lamp-wreath-representation-of-2609-01868-is-not-faithful: that pins the source's error inside its own construction (every lamp acts as the same tree automorphism, and (Ω) holds); this proves that no faithful self-similar representation exists at all.
+  lamp-wreath-representation-of-2609-01868-is-not-faithful: that computes the source's construction for this group (every lamp acts as the same tree automorphism, and (Ω) holds); this proves that no faithful self-similar representation exists at all.
   double-of-psl2-z-half-along-psl2-z-lies-in-b-a: that uses the same profinite density of PSL_2(Z) in PSL_2(Z[1/2]), via Serre's congruence subgroup theorem (cited), to show the double is not residually finite; this proves the density elementarily and applies it to the wreath product.
   lamp-wreaths-over-psl2-tree-vertices-lie-in-b-a: that proves the same wreath product embeds in a finitely presented simple group; this is compatible with it (finitely presented simple groups need not be residually finite) and says the host can never be residually finite.
 ---
@@ -62,22 +62,22 @@ stabilizers, whose intersection is trivial.
 
 ## Remarks
 
-- **Conflict with the source, resolved at source** (TeX of arXiv:2609.01868v1, fetched
+- **Comparison with the source** (by AI agents; no human expert has looked at it, and we may misunderstand the text; TeX of arXiv:2609.01868v1, fetched
   2026-09-18 via MSI, lines cited from `main.tex`).
   - **Same X.** Theorem B item (3) (l.149–150), the Cornulier remark (l.154–157) and
     Question 1.1 (l.227) all use `X = PSL_2(Z)\PSL_2(Z[1/2])`, the right cosets of `PSL_2(Z)`.
     It is not a Borel-coset set, so this node answers the question actually printed.
-  - **Their B(3) is false.** It claims `A ≀_X PSL_2(Z[1/2])` is self-similar for every f.g.
-    abelian `A`. By item (3) above, no such group with `A ≠ 1` is self-similar, since the
+  - **Their B(3).** It says that `A ≀_X PSL_2(Z[1/2])` is self-similar for every f.g.
+    abelian `A`. We could not reconcile this with item (3) above: no such group with `A ≠ 1` is self-similar, since the
     paper's self-similar groups are faithful state-closed groups on finite-degree regular
     trees (l.275, l.293), which are residually finite.
-  - **Failing step.** B(3) is deduced from their Theorem A (l.131), after checking condition
-    `(Ω)` for `K = PSL_2(Z)` (l.841–895). The error is in the faithfulness part of Theorem A's
+  - **The step we could not follow.** B(3) is deduced from their Theorem A (l.131), after checking condition
+    `(Ω)` for `K = PSL_2(Z)` (l.841–895). The step is in the faithfulness part of Theorem A's
     proof (l.501–532). From the fact that iterating the virtual endomorphisms `ρ_i` preserves
-    the support size of a lamp element `y`, they conclude "`h_2, …, h_r ∈ KH_ω`". That does not
-    follow: support preservation is exactly the injectivity of their maps `λ_i` (their Lemma
-    at l.378) and says nothing about the `h_j`.
-  - **Explicit kernel.** Whenever `KH_i = G` for every `i`, their construction is not
+    the support size of a lamp element `y`, they conclude "`h_2, …, h_r ∈ KH_ω`". We do not see
+    how this follows: support preservation is exactly the injectivity of their maps `λ_i` (their Lemma
+    at l.378), and as far as we see it says nothing about the `h_j`.
+  - **The kernel, as we compute it.** Whenever `KH_i = G` for every `i`, the construction as we read it is not
     faithful. Let `N` be the subgroup of lamp elements with total exponent sum `0`. Then:
     - `N` is normal in `𝒢 = A ≀_{K\G} G`, and lies in `𝒢 ∩ ⋂ 𝒢_i` because every `𝒢_i`
       contains the whole lamp group;
@@ -87,19 +87,18 @@ stabilizers, whose intersection is trivial.
     So `N ≠ 1` lies in the `f`-core, the kernel of their tree action. For `K = PSL_2(Z)`, the
     density in item (1) gives `KH_i = G` for every finite-index `H_i`. The same `N` is exactly
     the obstruction of item (2).
-  - **Theorem A is false as stated.** `lamp-wreath-representation-of-2609-01868-is-not-faithful`
+  - **Theorem A.** `lamp-wreath-representation-of-2609-01868-is-not-faithful`
     (bh-self-similar) checks that their `(Ω)` verification for `PSL_2(Z)` is correct, and that
-    in their representation every lamp acts as the same tree automorphism. So
-    `(PSL_2(Z[1/2]), PSL_2(Z))` satisfies Theorem A's hypotheses but not its conclusion, and B(3)
-    is false. Their lower-triangular example
+    in their representation every lamp acts as the same tree automorphism. So in our reading
+    `(PSL_2(Z[1/2]), PSL_2(Z))` satisfies the hypotheses of Theorem A, and we do not get its conclusion. Their lower-triangular example
     (Corollary near l.831, `K = ` lower-triangular in `PSL_2(Z[1/p])`) is not touched, since
     there `KH_i ≠ G` and lamps outside `KH_i` are killed.
-  - **The Cornulier citation is a misreading.** Cornulier (arXiv:math/0509090v2, TeX read on
+  - **The remark on Cornulier.** Cornulier (arXiv:math/0509090v2, TeX read on
     MSI, just before Appendix A) asks whether a *residually finite group* can act almost
     2-transitively and faithfully on an infinite set with f.g. stabilizers. He then notes the
     answer is yes for "primitively", via the action of `PSL_2(Z[1/p])` on
     `PSL_2(Z[1/p])/PSL_2(Z)`. The residually finite group there is `PSL_2(Z[1/p])`, not the
-    wreath product. So the source's l.154–157 attributes to Cornulier a claim he does not make.
+    wreath product. So we could not find the statement of the source's l.154–157 there.
 - **Boone–Higman is unaffected.** `lamp-wreaths-over-psl2-tree-vertices-lie-in-b-a` already
   embeds the group in a finitely presented simple group, which need not be residually finite.
   Item (2) says every host must be non-residually-finite.

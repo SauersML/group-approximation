@@ -1,5 +1,7 @@
 # Audit of arXiv:2607.05283v2 against the t = −1 obstruction
 
+**Note on the wording (2026-12-16).** This text was written by an AI agent and is left as it was. Where it says that a printed proof or statement of other authors has a gap or an error, this is that agent's reading. No human expert has looked at it, and we may misunderstand the text. The claim pages say only what we use and prove.
+
 Lane `swarm-0917-w16-w16-z-break` (calibration), 2026-09-19.
 Root: `zaremsky-3-05-four-strand-burau-faithful`.
 Claim: `burau-preprint-v2-parity-push-fails-for-a-brunnian-four-braid`.

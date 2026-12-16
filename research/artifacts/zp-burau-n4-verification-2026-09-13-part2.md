@@ -1,5 +1,7 @@
 # Verification of arXiv:2607.05283v1 (Burau representation of B_4), part 2
 
+**Note on the wording (2026-12-16).** This text was written by an AI agent and is left as it was. Where it says that a printed proof or statement of other authors has a gap or an error, this is that agent's reading. No human expert has looked at it, and we may misunderstand the text. The claim pages say only what we use and prove.
+
 Continues part 1, which has the source, the skeleton S1–S11, and checks of
 S1–S7. This part checks the n = 4 argument (Section 6 of the preprint) and
 gives the verdict.

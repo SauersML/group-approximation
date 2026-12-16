@@ -26,8 +26,8 @@ not only for `Γ ∈ K_5`.
 
 This refutes `brunnian-four-braids-admit-parity-correcting-push`. Consequences:
 - the route `five-strand-moody-witness-via-parity-correction` is invalidated;
-- the mechanism of Section 6 of arXiv:2607.05283v1 cannot work for `Φ_0`, whatever step fails
-  (artifact §10.1).
+- we could not follow how the mechanism of Section 6 of arXiv:2607.05283v1 works for `Φ_0`
+  (artifact §10.1); no human expert has looked at this comparison.
 
 The witness claim `brunnian-four-braids-have-five-strand-moody-witness` stays open.
 

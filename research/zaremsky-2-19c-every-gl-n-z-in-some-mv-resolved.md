@@ -42,8 +42,8 @@ and `some-gl-n-z-embeds-in-no-brin-thompson-group`. Never write a
 
 - 2026-09-13 (lane z2-19-hyperbolic-nv): recorded the reading and the couplings
   above. The attack belongs to lane z2-19-glnz-q-2v. Torsion local finiteness of
-  mV, claimed by Kojima–Sheng (arXiv:2603.18410) but with an invalid proof for
-  m >= 2 (`kojima-sheng-two-generator-torsion-criterion-fails-in-v`, a22c90a4a; the
+  mV, stated by Kojima–Sheng (arXiv:2603.18410), with a step that we could not follow for
+  m >= 2 (`kojima-sheng-two-generator-torsion-criterion-fails-in-v`, a22c90a4a; here the
   statement is open, `brin-thompson-2v-is-torsion-locally-finite`, `brin-thompson-groups-contain-infinite-periodic-groups`), would not
   obstruct GL_n(Z) even if true, since the finitely generated torsion subgroups of
   GL_n(Z) are finite.
