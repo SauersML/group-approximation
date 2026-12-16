@@ -40,7 +40,10 @@ variable (Γ) in
 structure IsTreeAction (Adj : V → V → Prop) : Prop where
   symm : ∀ {x y}, Adj x y → Adj y x
   smul : ∀ (g : Γ) {x y}, Adj x y → Adj (g • x) (g • y)
-  /-- no cycles -/
+  /-- No cycles, in the form in which we use it.  Give each directed edge `(x, y)` the number `W x y - W y x`, so that the opposite
+  direction has the opposite number.  Then these numbers are the differences of a function `φ` on the vertices.  In a tree, add the
+  numbers along the path from a fixed vertex.  If there were a cycle, then the number `1` on one of its edges and `0` on all others
+  would have no such `φ`.  (A loop at a vertex is excluded by `no_inversion` for `g = 1`.) -/
   potential : ∀ W : V → V → ℤ, ∃ φ : V → ℤ, ∀ x y, Adj x y → φ y - φ x = W x y - W y x
   connected : ∀ x y, ReflTransGen Adj x y
   no_inversion : ∀ (g : Γ) {x y}, Adj x y → g • x = y → g • y ≠ x

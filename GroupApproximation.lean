@@ -6349,6 +6349,7 @@ import GroupApproximation.TwoTapes.Perfect.Group
 import GroupApproximation.TwoTapes.Perfect.Late
 import GroupApproximation.TwoTapes.Perfect.Painting
 import GroupApproximation.TwoTapes.Perfect.Phase
+import GroupApproximation.TwoTapes.Perfect.Restrict
 import GroupApproximation.TwoTapes.Perfect.Rival
 import GroupApproximation.TwoTapes.Perfect.Vary
 import GroupApproximation.TwoTapes.Perfect.Weight
