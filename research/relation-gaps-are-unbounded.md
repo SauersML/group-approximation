@@ -13,7 +13,7 @@ least number of generators of the relation module `R/[R,R]`.
 
 **OPEN.** For every `g` there is a finite presentation with `d_F(R) - d(R_ab) >= g`.
 
-**Status (2026-12-15).** Searches of the graph, arXiv and the web found no proof and no refutation, and no
+**Status (2026-12-16).** Nobody in this project is working on this now. The failed attempts are recorded below. Searches of the graph (2026-12-15), arXiv and the web found no proof and no refutation, and no
 finite presentation with a proven gap of 2. They were not exhaustive. For finitely generated groups that are
 not finitely presented the gap can be infinite (Bestvina--Brady).
 
