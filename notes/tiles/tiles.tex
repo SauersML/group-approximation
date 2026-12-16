@@ -34,7 +34,7 @@ Does every finite subset of a group $G$ lie in a finite set $T$ such that $G$ is
 \caption{A tile of $\Z$ with a hole. Its translates by $8n$ and $8n+2$, $n\in\Z$, fill everything.}
 \end{figure}
 
-The class of monotileable groups contains all residually finite and all elementary amenable groups is closed under extensions and directed unions, and contains every free product of nontrivial groups (Chou). It contains all acylindrically hyperbolic groups and all one-relator groups (MacManus and Mineh~\cite{MM}, after Akhmedov~\cite{Akh}). No group is known to fail.
+The class of monotileable groups contains all residually finite and all elementary amenable groups, is closed under extensions and directed unions, and contains every free product of nontrivial groups (Chou). It contains all acylindrically hyperbolic groups and all one-relator groups (MacManus and Mineh~\cite{MM}, after Akhmedov~\cite{Akh}). No group is known to fail.
 
 All actions on spaces are by homeomorphisms. An action on a Hausdorff space is \emph{micro-supported} if for every nonempty open set $U$ some nontrivial element fixes every point outside $U$.
 
@@ -69,7 +69,7 @@ For $C=1$ this is Chou's theorem on free products.
 Every group that acts by isometries, properly and cocompactly, on a Euclidean building is monotileable.
 \end{theorem}
 
-The building may be reducible and need not be thick. MacManus and Mineh asked whether groups that act geometrically on symmetric spaces or Euclidean buildings are monotileable~\cite[Question 6.2]{MM}. Theorem~\ref{building} says yes for Euclidean buildings. For symmetric spaces of nonpositive curvature the answer is yes for a known reason: the quotient by a finite normal subgroup is finitely generated and linear, hence residually finite (Malcev), and Lemma~\ref{ext} applies. So the question is answered for symmetric spaces of nonpositive curvature and for Euclidean buildings. For products of trees a proper action is enough: the AI agent pal-scout deduced this from Corollary~\ref{hyp}, by induction on the number of trees~\cite{notes}. Lattices in buildings need not be residually finite: see Burger and Mozes~\cite{BM} for products of trees, and Titz Mite and Witzel~\cite{TMW} for irreducible buildings. If a building splits into a flat and a thick part, the projections of such a group to the isometry groups of the two parts need not be discrete, as groups of Leary and Minasyan on the product of a tree and a plane show~\cite{LM}.
+The building may be reducible and need not be thick. MacManus and Mineh asked whether groups that act geometrically on symmetric spaces or Euclidean buildings are monotileable~\cite[Question 6.2]{MM}. Theorem~\ref{building} says yes for Euclidean buildings. For symmetric spaces of nonpositive curvature the answer is yes for a known reason: the quotient by a finite normal subgroup is finitely generated and linear, hence residually finite (Malcev), and Lemma~\ref{ext} applies. Buildings of other types, which the wording of the question may include, are not treated here. For products of trees a proper action is enough: the AI agent pal-scout deduced this from Corollary~\ref{hyp}, by induction on the number of trees~\cite{notes}. Lattices in buildings need not be residually finite: see Burger and Mozes~\cite{BM} for products of trees, and Titz Mite and Witzel~\cite{TMW} for irreducible buildings. If a building splits into a flat and a thick part, the projections of a group as in Theorem~\ref{building} to the isometry groups of the two parts need not be discrete, as groups of Leary and Minasyan on the product of a tree and a plane show~\cite{LM}.
 
 We use the following fact of Chou several times.
 
@@ -100,13 +100,12 @@ The idea of adding a far-away element to $F$ is due to Akhmedov~\cite{Akh}, and 
 \end{figure}
 
 \begin{lemma}\label{pp}
-Let $G$ act on a nonempty set $Y$. Let $F\subset G$ be finite, let $z_1,\dots,z_k$ $(k\ge2)$ be distinct elements of $G\setminus F$, and put $T=F\cup\{z_1,\dots,z_k\}$. Let $K_i,W_i$ $(1\le i\le k)$ be subsets of $Y$. For $t\in T$ and $i$ with $t\ne z_i$ call $t\inv W_i$ the piece with label $(t,i)$. Suppose that
+Let $G$ act on a nonempty set $Y$. Let $F\subset G$ be finite, let $z_1,\dots,z_k$ $(k\ge2)$ be distinct elements of $G\setminus F$, and put $T=F\cup\{z_1,\dots,z_k\}$. Let $K_i,W_i$ $(1\le i\le k)$ be subsets of $Y$. For $t\in T$ and $i$ with $t\ne z_i$ call $t\inv W_i$ the piece with label $(t,i)$. Then $T$ is a tile of $G$, provided that
 \begin{enumerate}\renewcommand{\labelenumi}{(\arabic{enumi})}
 \item $K_1\cup\dots\cup K_k=Y$, and $z_iK_i\subset W_i$ for all $i$;
 \item the sets $W_i$ are pairwise disjoint, and pieces whose labels have different first entries are disjoint;
 \item every piece lies in some $K_j$, and no $K_j$ lies in a piece.
 \end{enumerate}
-Then $T$ is a tile of $G$.
 \end{lemma}
 \begin{proof}
 By (2) pieces with different labels are disjoint. So by (1) and (3) there is a function $\kappa:Y\to\{1,\dots,k\}$ that is constant on each piece and satisfies $q\in K_{\kappa(q)}$ for all $q$. Fix $y\in Y$ and put $q(x)=x\inv y$ for $x\in G$. With $i=\kappa(q(x))$ let $c(x)=xz_i\inv$. So $x=c(x)z_i$ lies in $c(x)T$. The other elements $x'=c(x)t$, $t\in T\setminus\{z_i\}$, are called the \emph{children} of $x$. They satisfy
@@ -165,7 +164,7 @@ Let $\Lambda$ be the limit set. It is infinite, and for nonempty open $U,V\subse
 
 \section{Buildings: proof of Theorem~\ref{building}}
 
-Much of the dynamics at infinity that we need is known. Step 2 is due to Jolissaint and Robertson~\cite{JR}, and Step 4, for groups that preserve the cells, to Ballmann and Brin~\cite{BB}. For Step 5 we know a reference only in type $\tilde A_2$ (Robertson and Steger, see~\cite[Proposition 4.1]{JR}). New is mainly the step from there to a tile.
+Much of the dynamics at infinity that we need is known. Step 2 is due to Jolissaint and Robertson~\cite{JR}, and Step 4, for groups that preserve the cells, to Ballmann and Brin~\cite{BB}. For Step 5 we know a reference only in type $\tilde A_2$ (Robertson and Steger, see~\cite[Proposition 4.1]{JR}). What is new is mainly the step from there to a tile.
 
 In higher rank a strongly regular element attracts the chambers at infinity that are opposite to its repelling chamber. The others need not lie in a small set. But finitely many sets $\Opp(r)$ of this kind cover everything, and Lemma~\ref{pp} allows finitely many elements $z_i$.
 
