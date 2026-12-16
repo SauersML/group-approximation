@@ -42,6 +42,8 @@ For trees the conclusion holds, by the corollary of Salez. (It also follows from
 
 **Where we looked.** On 2026-12-16, in this graph, on the web and on arXiv, for eigenvalues or atoms of Cayley graphs and of unimodular networks that are not algebraic integers. No earlier answer was found. This is not a priority claim.
 
+**Checked in Lean, for the number 1/2 only, given OpenAI's theorem.** The folder `GroupApproximation/HalfEigenvalue` proves: if `K` is a finite field of characteristic 2, `G` is a group, and `ab = 1`, `ba != 1` for two elements of `K[G]`, then there are a group `Gamma` and a finite symmetric generating set `S`, `1` not in `S`, such that `Cay(Gamma,S)` is connected, has a cycle (so it is not a tree), has the eigenvalue 1/2, and has positive mass at 1/2 in its spectral measure (`isCayleyAtom_half`). So, with OpenAI's theorem, not all atoms of Cayley graphs are algebraic integers (`not_cayleyAtoms_of_isCayleyAtom_half`). That such `K`, `G`, `a`, `b` exist is the theorem of OpenAI; here it is a hypothesis that can be seen in the statement. The proof is a shorter one than on the page of the proof: no matrices, and no von Neumann dimension. The other totally real numbers, the subring, Theorems 2 and 3 and Remark 4 are not in Lean. An AI agent other than the author compared the statement for 1/2 with the two printed questions; no human expert has read it.
+
 **What does not follow.**
 - No explicit `S` and no value of `theta`: they depend on the elements `a, b` with `ab = 1 != ba`.
 - Nothing for groups without elements of finite order; the group here has many.
