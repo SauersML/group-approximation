@@ -29,7 +29,7 @@ the `S`-rank at least two supplies property (T;FD) via Lubotzky--Zimmer.
 **The instance that matters here.**  `SL_2(Z[1/p])` is an `S`-arithmetic
 lattice in `SL_2(R) x SL_2(Q_p)` satisfying these hypotheses, and by
 Serre's tree decomposition it is the amalgamated free product
-`SL_2(Z) *_B SL_2(Z)` over an Iwahori subgroup `B` of index three.  So the
+`SL_2(Z) *_B SL_2(Z)` over an Iwahori subgroup `B` of index `p + 1`, which is three for `p = 2`.  So the
 target of the whole lane is an amalgam of virtually free groups over a finite
 index subgroup -- the source calls this "surprisingly simple", and it is the
 reason the `iwahori-*` lane is stated in terms of two modular vertex

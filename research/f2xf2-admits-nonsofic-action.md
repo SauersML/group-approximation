@@ -67,6 +67,10 @@ nonsofic action of a sofic group with the Haagerup property.
   equality, and the same for `B`. A nontrivial finitely generated subgroup of a free group has finite index in its normalizer. So for some `n >= 1` the element `g^n` is in `A × B`
   (if `A` or `B` is trivial, replace that coordinate of `g` by 1). `L ∩ (A × 1)` is normal in `A`, so `g^n L g^(-n) <= L` has the same intersection with `A × 1` and the same projection `B`, hence
   is `L`, and so `gLg^(-1) = L`. What would revive it: a sofic action that separates `P_E` from `P` by other means than nested conjugates.
+* **A test case with no third outcome (ga-actions, 2026-12-16).** Live. Let `E_N` be the central extension of `PSL_2(Z[1/2])` by `Z/N` with the presentation
+  `< x, y | x^2 y x^2 = y x^2 y, x y^2 x = y^2 x y^2, (x^2 y)^(3N) = 1 >`. If some `E_N` is not hyperlinear, this claim is true, because `PSL_2(Z[1/2])` is measure equivalent to `F_2 × F_2`
+  (`psl2-half-triple-cover-nine-condition-test`). Here the alternative "or `F_2 × F_2` is not stable in finite actions" is not needed. *Where it stops:* it is not known whether `E_3` is hyperlinear.
+  Nine conditions on four permutations decide it (`psl2-half-triple-cover-has-commuting-models`). Flexible Hilbert-Schmidt stability of `SL_2(Z[1/2])` would give a nonhyperlinear `E_N`.
 * **Choosing the algebra freely (ga-actions, 2026-12-16).** Live, with a threshold. One `M` that is not Connes embeddable is enough, so we looked for one in which errors can be
   averaged. *What came out:* averaging over a random walk of the right moves shows that models of a left-right action with error `eps` and `eps (log n)^2 -> 0` on `n` points exist only
   in the hyperlinear or embeddable case (`small-left-right-models-force-hyperlinearity`). So for a bad `M` or a nonhyperlinear group all models are exponentially large. *Where it stops:*

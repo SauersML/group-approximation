@@ -28,7 +28,7 @@ Both assumptions on `U` hold if `U` is residually finite.
 
 **A threshold.** If `U` is hyperlinear and there are almost commuting solutions for which `eps (log(|V|+2))^2` is arbitrarily small, then `E` is hyperlinear (`small-left-right-models-force-hyperlinearity`). So for an `E` that is not hyperlinear, almost commuting solutions have at least `exp(c eps^(-1/2)) - 2` points for some `c > 0`.
 
-**What is open.** We do not know an `E` for which the two conditions differ, or one with `U` left-right sofic for which the condition in item 1 fails. Test cases, listed in `central-extension-left-right-sofic-iff-char-splits`, are Hill's extensions over finite-index subgroups of `SL_d(Z)` and the quotients of Deligne's extension of `Sp(16,Z)`.
+**What is open.** We do not know an `E` for which the two conditions differ, or one with `U` left-right sofic for which the condition in item 1 fails. The smallest test case known to us has nine conditions on four permutations (`psl2-half-triple-cover-nine-condition-test`). Others, listed in `central-extension-left-right-sofic-iff-char-splits`, are Hill's extensions over finite-index subgroups of `SL_d(Z)` and the quotients of Deligne's extension of `Sp(16,Z)`.
 
 **Remark.** Conditions (A) to (C) do not ask that `r_m(a)` is close to the identity. Under (C) with `z_m` not 1 it moves almost every point.
 
