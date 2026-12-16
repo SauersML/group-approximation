@@ -2,7 +2,7 @@
 rg: 2
 id: condensed-is-not-an-elementary-property
 kind: claim
-title: "There are two finitely generated groups with the same first-order theory, one condensed and the other not (first half of a question of Osin)"
+title: "Open: is it true that there are two finitely generated groups with the same first-order theory, one condensed and the other not? (first half of a question of Osin)"
 distinct_from:
   condensed-is-not-a-quasi-isometry-invariant: "That is the half about quasi-isometry, which is answered."
 ---
