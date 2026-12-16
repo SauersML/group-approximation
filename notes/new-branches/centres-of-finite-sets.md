@@ -7,7 +7,7 @@ around it. If the points move a little, so does the centre. In which infinite gr
 number `K` for all sets, small or huge. The centre need not lie in the set, and it need not respect the multiplication.
 
 **In one line: who can always meet in the middle?** *All finite sets can:* the plane, free groups, all hyperbolic groups. *Not even
-two points can:* the Heisenberg group and every other nilpotent group that is not abelian up to finite index. *All pairs can, but large
+two points can:* the lamplighter group, `BS(1,2)`, the Heisenberg group, and every nilpotent group that is not abelian up to finite index. *All pairs can, but large
 sets cannot:* we know no such group. Groups that act properly and cocompactly on CAT(0) spaces can do it for pairs; for large sets we do not know. (Always with a middle that moves only a little when the points do.)
 
 ![Left: a closed path in the plane, one piece of it with the smallest upright box around it and the middle of the box. Right: the middles for all pieces of all lengths form a net that fills the closed path and ends in one point](centres-sweep-out-a-disc.svg)
@@ -75,6 +75,24 @@ hole, seen from infinitely far away the group is not contractible, and its finit
 the two points do. The reason is short. Midpoints would turn two copies of the hole into one: a map `f(p,q) = f(q,p)` on the
 sphere with `f(p,p) = p`. Going once around with both points is going once around with each of them, so `1 = 2e` for a whole
 number `e`.
+
+## Two points and a Moebius band
+
+([statement](../../research/a-stable-midpoint-fills-loops-by-moebius-bands.md),
+[proof](../../research/a-stable-midpoint-fills-loops-by-moebius-bands-proof.md))
+
+![Left: a closed path with two points on it and their middle. Right: a Moebius band covered by a net. Each point of the band is a pair of points of the path, and the edge of the band, where both points are equal, is the path itself](pairs-of-points-form-a-moebius-band.svg)
+
+Suppose that only pairs of points have a stable middle. Let two points run along a closed path. The pairs of points of a circle,
+without order, form a Moebius band, and its edge is the circle itself. So the middles fill the closed path by a Moebius band, and `n`
+steps need about `n^2/2` small pieces.
+
+The **lamplighter group** does not allow this. The lamplighter switches on the lamp at 0, walks to `n`, switches on the lamp there,
+walks back, switches the lamp at 0 off, walks to `n`, switches that lamp off, and goes home. Count how often the lamp at `n` is
+switched while the lamp at 0 is off. Here it is once. In a short closed walk it is an even number of times, because such a walk does
+not come to both lamps. So this walk is not made of short ones. The same is true for every wreath product over an infinite group.
+In **`BS(1,2)`** there are closed paths of length `4n+4` that need `2(2^n-1)` copies of the relation, far more than `n^2`. So in these
+groups not even two points have a stable middle, and a student can check it.
 
 ## Two points in a Heisenberg group
 
