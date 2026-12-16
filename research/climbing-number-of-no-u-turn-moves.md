@@ -54,7 +54,7 @@ In particular `falls(h) <= 23 rises(h) + C eps` in every `eps`-action of `SL_2(Z
 
 **Open problems.**
 
-1. Is `kappa(G, P) = 0` only for the reason in Theorem 1, item 4? By item 5 this is the first open problem of `no-one-way-streets-for-sl2z` in other words.
+1. *Answered.* Is `kappa(G, P) = 0` only for the reason in Theorem 1, item 4? No: `climbing-number-zero-without-amenable-quotient` has a finitely generated simple group that is not amenable, with moves for which the number is 0. What remains is whether an action with amenable orbits is always behind it; see there.
 2. For which `(G, P)` is `kappa` rational, and is there an algorithm that computes it for free products of finite groups?
 3. The value for `SL_3(Z)` with the moves `e_ij(1)`.
 
