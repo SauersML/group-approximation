@@ -25,5 +25,6 @@ Elayavalli--Patchell, arXiv:2408.15470, Theorem 1.7). So the permutational wreat
 (same authors, arXiv:2401.04945, Theorem 3.8). `C` is central in it, with quotient `A wr (G/C)`, and central quotients of
 hyperlinear groups are hyperlinear (`central-quotients-preserve-hyperlinearity`). The proof given here is direct.
 
-**What stays open.** Whether `A wr H` is hyperlinear for all hyperlinear `A` and `H`. A counterexample cannot have an acting
-group that is a central quotient of a sofic group.
+**Superseded.** `A wr H` is hyperlinear for all countable hyperlinear groups `A` and `H`:
+`wreath-products-of-hyperlinear-are-hyperlinear`, by a different and shorter proof. This node stays for its direct proof, which
+starts from a sofic model of `G`.

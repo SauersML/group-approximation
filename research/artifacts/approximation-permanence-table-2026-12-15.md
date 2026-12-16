@@ -14,7 +14,8 @@ source and have no node of their own.
 | Graph product | yes: `graph-products-preserve-sofic-and-hyperlinear` | yes: same claim |
 | Regular wreath product, sofic acting group | yes: `regular-wreath-over-sofic-group-permanence` | yes: same claim |
 | Regular wreath product, acting group a central quotient of a sofic group | not in general, the acting group can be nonsofic: `central-cyclic-quotient-can-destroy-soficity` | yes: `wreath-over-central-quotient-is-hyperlinear` |
-| Regular wreath product, any hyperlinear acting group | no, the acting group is a subgroup | OPEN |
+| Regular wreath product, any hyperlinear acting group | no, the acting group is a subgroup | yes: `wreath-products-of-hyperlinear-are-hyperlinear` |
+| Generalized wreath product, amenable stabilizers | yes for a sofic acting group: `gkp-wreath-permanence-theorem` with arXiv:2408.15470, Theorem 1.7 | yes for every hyperlinear acting group: same claim |
 | Generalized wreath product over a sofic action | yes: `gkp-wreath-permanence-theorem` | yes: `gkp-connes-embeddable-generalized-wreath-permanence` |
 | Generalized wreath product over an arbitrary action, residually finite acting group | no: `kun-thom-nonsofic-wreath` | no: `kun-thom-wreath-family-is-not-hyperlinear` |
 | Extension with amenable quotient | yes: `amenable-quotient-preserves-metric-approximability` | yes: same claim |
@@ -28,6 +29,6 @@ source and have no node of their own.
 | Quotient by a central subgroup | no, already for an infinite cyclic one: `central-cyclic-quotient-can-destroy-soficity` | yes: `central-quotients-preserve-hyperlinearity` |
 | Quotient by a normal subgroup with property (T) | OPEN: `sofic-quotients-by-kazhdan-normal-subgroups-are-sofic` | not checked |
 
-**The two open hyperlinear entries.** In both, the known obstruction to soficity gives nothing, because the examples behind it
-are hyperlinear. For the wreath product row, `wreath-over-central-quotient-is-hyperlinear` shows more: with the nonsofic acting
-groups of Burton--Juschenko (Theorems A and C of arXiv:2612.02968) the wreath product is hyperlinear for every hyperlinear lamp group.
+**The open hyperlinear entry for semidirect products.** The known obstruction to soficity gives nothing here, because the examples
+behind it are hyperlinear. The wreath product row was open in the first version of this table. It is now settled:
+`wreath-products-of-hyperlinear-are-hyperlinear` needs no soficity of the acting group.

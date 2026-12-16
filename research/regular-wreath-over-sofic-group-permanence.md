@@ -19,6 +19,6 @@ of the direct sum of copies of `G` indexed by `H` with `H`.
 Theorem 1.3 (Theorem 3 in https://arxiv.org/abs/1608.02610).
 
 **What it does not cover.** The acting group must be sofic, also in part 2. Since hyperlinear nonsofic groups exist
-(`hyperlinear-nonsofic-group`), whether `G wr H` is hyperlinear for all hyperlinear `G` and `H` is a separate question. No
-answer was found in a search on 2026-12-15. A partial answer is `wreath-over-central-quotient-is-hyperlinear`. The paragraph before
+(`hyperlinear-nonsofic-group`), whether `G wr H` is hyperlinear for all hyperlinear `G` and `H` is a separate question. The
+answer is yes: `wreath-products-of-hyperlinear-are-hyperlinear`. The paragraph before
 Theorem 6.11 of arXiv:2601.18742 describes Hayes--Sale as covering two hyperlinear groups; the theorem itself requires `H` sofic.
