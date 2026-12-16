@@ -11,7 +11,7 @@ distinct_from:
   overgroup-room-does-not-supply-a-root: that shows the room in an overgroup does not produce a root; this names one overgroup, U(O_2^omega), and asks whether it has the root, which is a statement about equations and not about room.
 ---
 
-**OPEN.**
+**OPEN.** Note of 2026-12-16: the goal behind this, `kl-holds-over-thompson-v`, is established by other means. The question on this page stays open.
 
 **Setting.** Let `U : V -> U(O_2)` be the canonical copy of Thompson's `V`: the element that maps the cone `u_i` onto the
 cone `v_i` goes to `U_g = sum_i s_(v_i) s_(u_i)^*`.

@@ -7,6 +7,8 @@ distinct_from:
   free-of-infinity-artin-groups-satisfy-k-pi-1: that is the K(π,1) conjecture for diagrams with finite labels; this is a pair of combinatorial-topological properties of Artin complexes for triangle-free diagrams, which implies the conjecture through the Huang–Przytycki reduction.
 ---
 
+**OPEN (part 1 only).** Note of 2026-12-16: part 2 holds, for all diagrams with infinite Coxeter group (`artin-complex-contractible-when-coxeter-group-infinite`). Part 1, about the girth, stays open. The K(π,1) conjecture, for which both parts were wanted, is a theorem of OpenAI, [*Harmonic heights and the Artin K(π,1) conjecture*](https://github.com/openai/math/tree/main/preprints/Harmonic-heights-and-the-Artin-K-pi-1-conjecture-September-23-2026), 23 September 2026.
+
 For every Coxeter diagram `Λ` (labels `3, …, ∞` on edges) with no embedded 3-cycle:
 
 1. for each edge `st` of `Λ`, the relative Artin complex `Δ_{Λ,st}` has girth at least 6;

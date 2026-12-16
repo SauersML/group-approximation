@@ -9,6 +9,8 @@ distinct_from:
   free-group-factor-alternative: that is the isomorphism dichotomy; this is the elementary-equivalence trichotomy with the extra discrete-subgroup case.
 ---
 
+**Note, 2026-12-16.** Case 1 holds: all interpolated free group factors are even isomorphic (`free-group-factors-are-all-isomorphic`, OpenAI).
+
 Exactly one holds:
 
 1. all `L(F_r)`, `1 < r <= s < infinity`, are elementarily equivalent, and every

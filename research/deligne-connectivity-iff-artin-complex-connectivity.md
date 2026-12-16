@@ -42,7 +42,8 @@ homotopy equivalent to the universal cover of the Salvetti complex. Therefore:
   complex is simply connected. Item 2 then reproves, without the Charney–Davis equivalence,
   that `Φ(A)` is simply connected for every Artin group.
 
-This answers how much connectivity of these complexes is known in general: simple
-connectivity only. The next step, `k = 2`, is equivalent to the open conjecturette. Any
+**Recorded 2026-12-16.** By the K(π,1) theorem of OpenAI (`artin-group-k-pi-1-conjecture`) both sides hold for `k = ∞`:
+`Φ(A)` is contractible for every Artin group, and `Δ(A)` for every one with infinite `W`
+(`artin-complex-contractible-when-coxeter-group-infinite`). Without that theorem, simple connectivity was all that was known in general, and the next step, `k = 2`, was equivalent to the conjecturette. Any
 general theorem on Artin complexes transfers to Deligne complexes and conversely. Proof
 route: `deligne-connectivity-iff-artin-complex-connectivity-proof`.

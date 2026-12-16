@@ -8,6 +8,8 @@ distinct_from:
   artin-complex-of-5-3-3-11-is-contractible: that is the branched tree, which reduces to H_4 upward flagness; this is the path with an end label 3, where no order-based Haettel criterion is known to apply.
 ---
 
+**ESTABLISHED (2026-12-16)** by `artin-complex-of-5333-via-k-pi-1`. It follows from the K(π,1) theorem of OpenAI, [*Harmonic heights and the Artin K(π,1) conjecture*](https://github.com/openai/math/tree/main/preprints/Harmonic-heights-and-the-Artin-K-pi-1-conjecture-September-23-2026), 23 September 2026, through `artin-complex-contractible-when-coxeter-group-infinite`. A direct proof is not known here. What follows was written before we knew this.
+
 Let `Λ = [5,3,3,3]`, the path `s_1 −5− s_2 −3− s_3 −3− s_4 −3− s_5`. Then the Artin complex `Δ_Λ`
 is contractible.
 

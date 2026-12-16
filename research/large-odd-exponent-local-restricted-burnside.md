@@ -9,7 +9,9 @@ distinct_from:
   restricted-burnside-finiteness: that bounds finite groups satisfying the law on every element; this asks for the same bound from the law on short words only
 ---
 
-**OPEN.** For some `m >= 2` and some odd `N >= n_1(F_m)`, `LRB(m,N)` of
+**OPEN.** Note of 2026-12-16: the goal behind this, a hyperbolic group that is not residually finite, is reached by a group of OpenAI (`torsion-free-non-residually-finite-hyperbolic-group`). The question on this page stays open.
+
+For some `m >= 2` and some odd `N >= n_1(F_m)`, `LRB(m,N)` of
 `local-restricted-burnside-iff-partial-burnside-finite-quotients` holds.
 Equivalently (clause 3 there), for some radius `R*`, every finite quotient of the
 partial Burnside group `Π_{R*}(m,N)` has exponent dividing `N`.

@@ -20,7 +20,11 @@ Exactly one of the following holds.
 **Corollary (real rank zero form of the root).** The following are equivalent.
 - (a) Some countable torsion-free group has a `K_0` trace image that is not discrete, for example one
   containing an irrational number.
-- (b) Some countable torsion-free group has a reduced C\*-algebra of real rank zero.
+- (b) Some nontrivial countable torsion-free group has a reduced C\*-algebra of real rank zero.
+
+**Added 2026-12-16.** Both hold (`real-rank-zero-torsion-free-from-kk-counterexample`), and both are equivalent to the failure of
+`kadison-kaplansky-torsion-free`: an arithmetic counterexample `G` becomes a dense one when `G` is replaced by an infinite direct sum of
+copies of `G` (take tensor powers of a `K_0` class of trace `1/m`; their traces `1/m^k` tend to 0).
 
 Both refute `kadison-kaplansky-torsion-free`. So a counterexample to the root is either **arithmetic**
 (bounded denominators) or **real rank zero**.

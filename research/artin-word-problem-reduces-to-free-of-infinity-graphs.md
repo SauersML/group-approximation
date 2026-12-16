@@ -7,7 +7,7 @@ distinct_from:
   artin-type-f-n-reduces-to-free-of-infinity-graphs: that transfers the finiteness property F_n from free-of-infinity graphs to all graphs; this transfers solvability of the word problem, an algorithmic property, using normal forms in amalgams and membership algorithms for parabolic subgroups.
   artin-k-pi-1-reduces-to-free-of-infinity-parabolics: that transfers asphericity of the Salvetti complex through cube complexes; this transfers the word problem through amalgamated products, and neither statement implies the other.
   artin-k-pi-1-from-maximal-free-of-infinity-subsets: that is the K(π,1) conjecture assembled from maximal free-of-infinity subsets; this is the word problem assembled from the same subsets, and type F does not force a solvable word problem.
-  every-artin-group-has-solvable-word-problem: that is the open statement for every Artin group; this only moves the word problem from the maximal free-of-infinity parabolic subgroups to the whole group.
+  every-artin-group-has-solvable-word-problem: that is the statement for every Artin group, since proved by OpenAI; this only moves the word problem from the maximal free-of-infinity parabolic subgroups to the whole group.
 ---
 
 Let `Γ` be a Coxeter graph on a finite set `S`, with labels `m_st ∈ {2, 3, …, ∞}`. For
@@ -28,5 +28,5 @@ with the Godelle–Paris algorithm that decides membership in a standard parabol
 subgroup and rewrites a member in its own generators.
 
 So for the word problem, the Artin groups with infinite labels add nothing beyond their
-free-of-infinity parabolic subgroups. The remaining question is
-`every-free-of-infinity-artin-group-has-solvable-wp`.
+free-of-infinity parabolic subgroups. The remaining question,
+`every-free-of-infinity-artin-group-has-solvable-wp`, has since been answered yes by OpenAI.

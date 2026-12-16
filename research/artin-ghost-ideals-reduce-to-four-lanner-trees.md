@@ -9,6 +9,8 @@ distinct_from:
   deligne-connectivity-iff-artin-complex-connectivity: that transfers connectivity between Deligne and Artin complexes degree by degree; this reduces the top degree across diagrams, which has no analogue in lower degrees.
 ---
 
+**Note, 2026-12-16.** Both sides of the equivalence hold, by the K(π,1) theorem of OpenAI (`artin-group-k-pi-1-conjecture`); see `artin-complex-contractible-when-coxeter-group-infinite`. So this question is settled for the four groups. The text below was written before.
+
 For an Artin group `A = A_Λ` on a finite set `S` let `G(A) = ⋂_{s ∈ S} ZA·(1 − s)`, the top
 homology `H_{|S|−1}(Δ(A); Z)` of the Artin complex
 (`artin-complex-top-homology-is-intersection-of-ideals`). Call `M ⊆ S` **minimal

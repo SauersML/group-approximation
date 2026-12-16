@@ -11,6 +11,8 @@ artifacts:
   - notes/HYPERBOLIC_FINITE_RESIDUAL_REDUCTION_2026-09-07.md
 ---
 
+**OPEN.** Note of 2026-12-16: the goal behind this, a hyperbolic group that is not residually finite, is reached by a group of OpenAI (`torsion-free-non-residually-finite-hyperbolic-group`). The question on this page stays open.
+
 Produce a residually finite word-hyperbolic group `H`, a prime `p`, and a
 class
 

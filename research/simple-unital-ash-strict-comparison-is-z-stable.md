@@ -11,7 +11,9 @@ artifacts:
   - research/artifacts/toms-winter-rank-density-firewall-2026-09-11.md
 ---
 
-**OPEN.** Let `A` be a unital simple separable infinite-dimensional ASH
+**ESTABLISHED (2026-12-16)** by `ash-strict-comparison-z-stable-via-rank-density`, whose last open premise is now proved (`ash-ranks-dense-via-thiel`). It is also directly a special case of the Toms–Winter theorem of OpenAI, [*Cuntz comparison and Jiang–Su absorption*](https://github.com/openai/math/tree/main/preprints/Cuntz-comparison-and-Jiang-Su-absorption-September-23-2026), 23 September 2026, Theorem 1.1 (`stw18-unital-toms-winter`). What follows was written before we knew this.
+
+Let `A` be a unital simple separable infinite-dimensional ASH
 algebra, meaning an inductive limit of recursive subhomogeneous algebras over
 finite-dimensional compact metrizable spaces, with no dimension-growth
 hypothesis.  If `A` has strict comparison of positive elements, then

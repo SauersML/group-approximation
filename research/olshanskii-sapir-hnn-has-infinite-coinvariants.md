@@ -7,7 +7,9 @@ distinct_from:
   olshanskii-sapir-fp-ascending-hnn-of-exponent-n-group: that imports the finitely presented extension and its data; this asserts that one of its coinvariant groups is infinite, which would give a finitely presented infinite torsion group.
 ---
 
-**OPEN.** For some sufficiently large odd `n`, with the Ol'shanskii–Sapir data
+**OPEN.** Note of 2026-12-16: one goal behind this, an infinite finitely presented torsion group, is reached by OpenAI (`fp-residually-finite-infinite-2-group-exists`). The orders of its elements are not bounded, so the question on this page, which would give bounded exponent, stays open.
+
+For some sufficiently large odd `n`, with the Ol'shanskii–Sapir data
 `𝒢 = H̄*_phi`, `phi(c_i) = w_i(c)`
 (`olshanskii-sapir-fp-ascending-hnn-of-exponent-n-group`), some `m >= 1` makes
 the coinvariant group

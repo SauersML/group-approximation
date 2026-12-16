@@ -9,6 +9,8 @@ distinct_from:
   sp21-lattice-hyperbolic-quotient-without-finite-quotients: that asks directly for a finite-quotient-free hyperbolic quotient; this is a hypothesis on the finite simple images of the lattice that produces one
 ---
 
+**OPEN.** Note of 2026-12-16: the goal behind this, an infinite hyperbolic group without finite quotients, is reached (`kazhdan-hyperbolic-group-without-finite-quotients`). The question on this page stays open.
+
 Let `Γ` be a torsion-free cocompact arithmetic lattice in `Sp(2,1)`, set up as in
 `sp21-bounded-rank-simple-quotients-almost-all-congruence`. Assert that for
 some `r >= 1`, only finitely many normal subgroups `N ⊴ Γ` have `Γ/N`

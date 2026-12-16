@@ -10,7 +10,7 @@ refuted_by:
   - non-virtually-torsion-free-hyperbolic-group
 ---
 
-**REFUTED (2026-12-15)** by `non-virtually-torsion-free-hyperbolic-group`. A good hyperbolic group is virtually torsion-free (`good-cocompact-proper-groups-are-virtually-torsion-free`), and some hyperbolic group is not. This rests on a preprint of OpenAI, 23 September 2026, which has a Lean proof. The statement and notes below are kept as history.
+**REFUTED (2026-12-15)** by `non-virtually-torsion-free-hyperbolic-group`. A good hyperbolic group is virtually torsion-free (`good-cocompact-proper-groups-are-virtually-torsion-free`), and some hyperbolic group is not. This rests on a preprint of OpenAI, 23 September 2026, which has a Lean proof. Torsion is not the only obstacle: some torsion-free hyperbolic group is not good either (`lasting-degree-3-class-on-torsion-free-hyperbolic-group`). The statement and notes below are kept as history.
 
 For every word-hyperbolic group `G`, every finite `G`-module `A` and every `q >= 0`, the
 inflation map `H^q(G_hat;A) -> H^q(G;A)` is an isomorphism.

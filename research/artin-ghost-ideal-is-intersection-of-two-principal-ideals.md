@@ -8,6 +8,8 @@ distinct_from:
   artin-complex-top-homology-is-intersection-of-ideals: that identifies top homology with the intersection of the ideals ZA(1 − s); this computes that module for spherical groups (free of rank one) and uses it to replace the |S| ideals by two principal ones.
 ---
 
+**Note, 2026-12-16.** By the K(π,1) theorem of OpenAI (`artin-group-k-pi-1-conjecture`) the ideal is zero for each of the four diagrams, so the elements below have no nonzero common left multiple (`artin-complex-contractible-when-coxeter-group-infinite`). The equivalences below stay correct.
+
 For an Artin group `A` on a finite set `S` let `G(A) = ⋂_{s ∈ S} ZA·(1 − s)`, the top
 homology of the Artin complex (`artin-complex-top-homology-is-intersection-of-ideals`).
 

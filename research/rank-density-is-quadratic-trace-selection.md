@@ -31,5 +31,5 @@ irreducible-fibre trace of that later stage**. Matrix amplification uses
 `tau tensor Tr_m`, not a trace normalized again by `m`.
 
 The exact fibre formulas, compactness proof removing nonextendible stage
-traces, and quantified negation are in Sections 2--3 of the artifact. In
-particular, the global universal ASH selection assertion remains open.
+traces, and quantified negation are in Sections 2--3 of the artifact. The
+global ASH selection assertion is now established (`ash-fibre-quadratic-selection`).

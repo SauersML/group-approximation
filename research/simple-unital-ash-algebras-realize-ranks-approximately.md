@@ -12,7 +12,9 @@ artifacts:
   - research/artifacts/toms-winter-rank-density-firewall-2026-09-11.md
 ---
 
-**OPEN.** Let `A` be a unital simple separable infinite-dimensional ASH
+**ESTABLISHED (2026-12-16)** by `ash-ranks-dense-via-thiel`. It is a special case of a theorem of Thiel (`ranks-are-dense-on-traces-of-simple-algebras`). What follows was written before we knew this.
+
+Let `A` be a unital simple separable infinite-dimensional ASH
 algebra, meaning an inductive limit of recursive subhomogeneous algebras over
 finite-dimensional compact metrizable spaces, with no dimension-growth
 hypothesis.  For every continuous strictly positive affine `f` on `T(A)` and

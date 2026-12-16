@@ -11,7 +11,9 @@ artifacts:
   - research/artifacts/tw-projection-starved-bundle-faces-part2-2026-09-12.md
 ---
 
-**OPEN.** There are compact metrizable spaces `Y_k` and complex vector bundles
+**OPEN.** Note of 2026-12-16: the goal behind this, Question 3.14 of Bosa, Brown, Sato, Tikuisis, White and Winter, is answered by the twisted form below (`nontrivial-w-star-bundle-with-r-fibres-exists`). The question on this page, for genuine vector bundles, stays open.
+
+There are compact metrizable spaces `Y_k` and complex vector bundles
 `W_k → Y_k` such that, for some `n` and `ε > 0`, no tail
 `U_{n,m} = ⊠_{n<k≤m} W_k` (pulled back to `Π_{k≤m} Y_k`), for any `m > n`, admits a positive
 contraction `h` with `tr(h − h²) ≤ ε` and `|tr h − 1/2| ≤ ε` at every point.

@@ -5,7 +5,7 @@ kind: claim
 title: A finite congruence kernel makes every finite-index subgroup of a cocompact arithmetic Sp(2,1) lattice fail p-goodness in degree 9, for every prime p
 distinct_from:
   sp21-lattice-has-congruence-subgroup-property: that is the open assertion that the congruence kernel is finite; this is the established implication from a finite kernel to nonzero profinite mod-p cohomology in degree 9, which the discrete group cannot carry
-  every-hyperbolic-group-is-good: that is the open universal goodness assertion; this proves that a lattice with the congruence subgroup property, if one exists, is a residually finite hyperbolic group that is not good
+  every-hyperbolic-group-is-good: that is the universal goodness assertion, refuted since by a group that is not virtually torsion-free; this proves that a lattice with the congruence subgroup property, if one exists, is a residually finite hyperbolic group that is not good
   good-groups-have-no-persistent-finite-cohomology: that is a discrete-side consequence of goodness, killing classes in finite covers; this is a profinite-side excess above the virtual cohomological dimension, forced by a finite congruence kernel
   sp21-pro-p-finite-rank-iff-finite-pro-p-congruence-kernel: that is the equivalence of finite rank with a finite pro-p congruence kernel; this extracts a nonzero degree-9 mod-p class of the pro-p completion from a finite pro-p kernel
   hs-stable-hyperlinear-kazhdan-hyperbolic-forces-persistent-class: that obtains non-goodness from a persistent degree-two class produced by stability; this obtains it from profinite cohomological dimension in degree 9, with no stability input

@@ -5,7 +5,7 @@ kind: claim
 title: An infinite word-hyperbolic Kazhdan group with no nontrivial finite quotient
 distinct_from:
   hyperbolic-group-without-finite-quotients: that is the plain Kapovich--Wise target without property (T); this adds (T), and the extra clause is free by Olshanskii's common quotients
-  torsion-free-hyperbolic-kazhdan-partner-exists: that is an established existence theorem for a hyperbolic Kazhdan group, which is residually finite; this demands a hyperbolic Kazhdan group with no finite quotients at all, which is open
+  torsion-free-hyperbolic-kazhdan-partner-exists: that is an established existence theorem for a hyperbolic Kazhdan group, which is residually finite; this demands a hyperbolic Kazhdan group with no finite quotients at all
   simple-kazhdan-groups-have-full-mf-radical: that proves full MF radical for simple Kazhdan groups, none of which is known to be hyperbolic; this asks for a hyperbolic Kazhdan group without finite quotients, which is non-MF by Ozawa--Thom (premise refuted 2026-09-12, see body)
 ---
 

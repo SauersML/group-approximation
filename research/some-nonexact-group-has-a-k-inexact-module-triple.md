@@ -8,7 +8,9 @@ distinct_from:
   baum-connes-counterexample-group-exists: that is the root; this is a sufficient condition for it that lives entirely in crossed products by one group G with coefficients dual to Z[G]-modules.
 ---
 
-**OPEN.** There are a countable group `G`, a countable `Z[G]`-module `V` and a submodule `W`
+**OPEN.** Note of 2026-12-16: the goal behind this, a counterexample to the Baum–Connes conjecture with trivial coefficients, is reached by groups of OpenAI (`baum-connes-counterexample-group-exists`). The question on this page stays open.
+
+There are a countable group `G`, a countable `Z[G]`-module `V` and a submodule `W`
 such that, with `X = V^`, `Z = W^perp` and `U = X \ Z`, the sequence
 
 ```text

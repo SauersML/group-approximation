@@ -25,8 +25,8 @@ Theorem 3.10; R. Charney and M. W. Davis 1995; M. Salvetti 1994). So:
   `π_k(Sal(A))` is a finitely generated `ZA`-module.
 
 The K(π,1) conjecture (`artin-group-k-pi-1-conjecture`) asks for `π_k(Sal(A)) = 0` for
-all `k ≥ 2`. Its first step, the "K(π,1) conjecturette" `π_2(Sal(A)) = 0`, is open in
-general: R. Boyd, *An introduction to the geometric and combinatorial group theory of
+all `k ≥ 2`. Its first step, the "K(π,1) conjecturette" `π_2(Sal(A)) = 0`, was open in
+general until OpenAI proved the whole conjecture (`artin-group-k-pi-1-conjecture`, 23 September 2026). Before that, R. Boyd, *An introduction to the geometric and combinatorial group theory of
 Artin groups*, arXiv:2601.08658v1, §2.3.7, records that the claimed proof was retracted
 by Elias and Williamson. Type `F_3`, and inductively type `F_∞`, only needs finite
 generation of the first nonvanishing homotopy module, not its vanishing.

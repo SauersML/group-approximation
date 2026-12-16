@@ -32,9 +32,9 @@ distinct_from:
 ## Consequence: the real barrier
 
 By 3, every self-similar route of this kind needs `Γ` inside a **finitely presented residually finite group**. No
-such group is recorded on main, and none is known to this lane. Neither a finitely presented residually finite
-group with an infinite finitely generated torsion subgroup, nor one containing the Grigorchuk group, is known
-here. `rf-hosts-cannot-realize-branch-substitutions` shows the known finite presentation mechanism cannot be used.
+such group is recorded on main, and none is known to this lane. No finitely presented residually finite group containing the
+Grigorchuk group is known here. (One with an infinite finitely generated torsion subgroup exists: the infinite 2-group of OpenAI,
+`fp-residually-finite-infinite-2-group-exists`, is itself finitely presented and residually finite.) `rf-hosts-cannot-realize-branch-substitutions` shows the known finite presentation mechanism cannot be used.
 The open input is sharpened to `grigorchuk-group-embeds-in-fp-residually-finite-group`, together with its
 automaton-embedded form in 2.
 

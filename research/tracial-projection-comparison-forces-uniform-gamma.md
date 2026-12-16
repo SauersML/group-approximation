@@ -12,7 +12,9 @@ artifacts:
   - research/artifacts/toms-winter-tracial-ultrapower-comparison-2026-09-12.md
 ---
 
-**OPEN.** Let `A` be a unital, simple, separable, nuclear, non-elementary
+**OPEN.** Note of 2026-12-16: the goal behind this, the Toms–Winter conjecture, is a theorem of OpenAI (`stw18-unital-toms-winter`). The question on this page stays open.
+
+Let `A` be a unital, simple, separable, nuclear, non-elementary
 C*-algebra with nonempty trace space.  Suppose that for every `k`, projections
 `p, q in M_k(A^omega)` with `sigma(p) <= sigma(q)` for all limit traces `sigma`
 satisfy `p <~ q`.  Then `A` has uniform property Gamma.

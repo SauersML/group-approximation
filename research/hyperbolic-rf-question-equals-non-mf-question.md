@@ -10,6 +10,8 @@ artifacts:
   - research/artifacts/hyperbolic-four-statements-audit-2026-09-11.md
 ---
 
+**OPEN.** Note of 2026-12-16: statements 1 to 3 hold (`torsion-free-non-residually-finite-hyperbolic-group`, `non-virtually-torsion-free-hyperbolic-group`, `kazhdan-hyperbolic-group-without-finite-quotients`). So the equivalence below is true exactly when statement 4 is, and that is the open claim `non-mf-hyperbolic-group`. What follows was written before.
+
 The following four-way equivalence is the **open target**, not an established
 result under the operator-MF convention.
 

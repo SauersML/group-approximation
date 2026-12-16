@@ -11,7 +11,9 @@ artifacts:
   - research/artifacts/tw-invisible-gamma-support-gap-2026-09-12.md
 ---
 
-**OPEN.** Let `A` be a unital, simple, separable, nuclear, non-elementary
+**OPEN.** Note of 2026-12-16: the goal behind this, the Toms–Winter conjecture, is a theorem of OpenAI (`stw18-unital-toms-winter`). The question on this page stays open.
+
+Let `A` be a unital, simple, separable, nuclear, non-elementary
 C*-algebra with `T(A) ≠ ∅`. Suppose `A` has these three properties:
 - tracially locally finite nuclear dimension;
 - bounded rank density (RD_b, as in `ultrapower-comparison-with-rank-density-divides-projections`);

@@ -9,6 +9,8 @@ distinct_from:
   normal-subgroups-of-arithmetic-lattices-are-congruence-open: that is the established arithmetic fact for congruence quotients, whose kernels meet any nontrivial normal subgroup in only finitely many ways; this is the open analogue for the complementary, non-congruence simple quotients
 ---
 
+**OPEN.** Note of 2026-12-16: the goal behind this, an infinite hyperbolic group without finite quotients, is reached (`kazhdan-hyperbolic-group-without-finite-quotients`). The question on this page stays open.
+
 Let `Γ` be a torsion-free cocompact arithmetic lattice in `Sp(2,1)`, set up as in
 `sp21-bounded-rank-simple-quotients-almost-all-congruence`. Assert that for some
 `r >= 1` the following holds. Every `g ∈ Γ \ {1}` lies in only finitely many

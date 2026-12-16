@@ -25,4 +25,5 @@ strict comparison.
    With `m = m-bar = 0`, `A = A tensor Z`.
 
 This is the same chain as `ah-strict-comparison-z-stable-via-rank-density`,
-with the homogeneous rank-density input replaced by the open ASH input.
+with the homogeneous rank-density input replaced by the ASH input. That
+input is now established, by a theorem of Thiel of October 2026 (`ash-ranks-dense-via-thiel`).

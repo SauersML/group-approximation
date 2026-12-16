@@ -7,6 +7,8 @@ distinct_from:
   artin-complexes-of-4335-and-5335-are-contractible: that is the two paths with end labels at least 4, reduced to H_4 flagness; this is the path with an end label 3 and the branched tree, where Haettel's criterion does not apply.
 ---
 
+**ESTABLISHED (2026-12-16)** by `artin-complexes-5333-and-533-11-via-k-pi-1`. It follows from the K(π,1) theorem of OpenAI, [*Harmonic heights and the Artin K(π,1) conjecture*](https://github.com/openai/math/tree/main/preprints/Harmonic-heights-and-the-Artin-K-pi-1-conjecture-September-23-2026), 23 September 2026, through `artin-complex-contractible-when-coxeter-group-infinite`. A direct proof is not known here. What follows was written before we knew this.
+
 For `Λ = [5,3,3,3]` (path `s_1 −5− s_2 −3− s_3 −3− s_4 −3− s_5`) and `Λ = [5,3,3^{1,1}]` (path
 `s_1 −5− s_2 −3− s_3` with `s_4, s_5` joined to `s_3` by label 3), the Artin complex `Δ_Λ` is
 contractible.

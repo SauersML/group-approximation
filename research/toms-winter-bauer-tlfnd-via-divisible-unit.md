@@ -12,9 +12,12 @@ artifacts:
 Let `A` be unital, simple, separable, nuclear and non-elementary, with Bauer
 `T(A)`, tlfnd and strict comparison.
 
-1. `strict-comparison-forces-tracially-divisible-unit` (open) gives tracially
+1. `strict-comparison-forces-tracially-divisible-unit` gives tracially
    large order zero maps `M_N → A` for every `N`. That is condition (e) of
    `toms-winter-bauer-tlfnd-iff-tracially-divisible-unit`.
 2. That theorem turns (e) into `A ≅ A ⊗ Z`.
 
-Step 1 is the only open input, and on this locus it is also necessary.
+When this route was written, step 1 was the only open input. It is now established by
+`tracially-divisible-unit-from-unital-toms-winter`. It also follows from a theorem of Thiel without the Toms–Winter
+theorem (`tracially-divisible-unit-from-rank-density`). With that input, this route proves the target independently of
+`stw18-unital-toms-winter`.

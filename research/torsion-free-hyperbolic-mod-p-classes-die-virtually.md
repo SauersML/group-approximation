@@ -7,11 +7,15 @@ distinct_from:
   every-hyperbolic-group-is-good: that is goodness of every hyperbolic group, all degrees and all finite modules, and it contains Gromov's question; this is only degrees at least three, trivial F_p coefficients, torsion-free groups, and it says nothing about residual finiteness or torsion
   good-groups-have-no-persistent-finite-cohomology: that proves effacement for groups already known to be good; this asks for effacement on torsion-free hyperbolic groups that are not known to be good, such as Kazhdan ones
   persistent-degree-two-class-on-hyperbolic-group: that asks for a persistent degree-two class, which is equivalent to a non-residually-finite finite-kernel extension; this concerns only degrees at least three, where no extension-theoretic or residual-finiteness reformulation is known
+refuted_by:
+  - lasting-degree-3-class-on-torsion-free-hyperbolic-group
 artifacts:
   - research/artifacts/hyperbolic-goodness-rf-plus-high-degree-reduction-2026-09-16.md
 ---
 
-**OPEN.** For every torsion-free word-hyperbolic group `H`, every prime `p`, every
+**REFUTED (2026-12-16)** by `lasting-degree-3-class-on-torsion-free-hyperbolic-group`, for every prime `p` in degree three. The example is glued from a hyperbolic 3-manifold group and a torsion-free hyperbolic group that is not residually finite, which exists by a theorem of OpenAI (`torsion-free-non-residually-finite-hyperbolic-group`). For residually finite hyperbolic groups the question is not answered by this. What follows was written before we knew this.
+
+For every torsion-free word-hyperbolic group `H`, every prime `p`, every
 `q >= 3` and every class `x in H^q(H;F_p)` with trivial action, prove that there is a
 finite-index subgroup `W <= H` with `res^H_W(x) = 0`.
 

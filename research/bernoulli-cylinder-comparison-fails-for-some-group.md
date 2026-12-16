@@ -8,7 +8,9 @@ distinct_from:
   some-nonexact-group-has-a-k-inexact-module-triple: that asks for a K-theory exactness defect of a module triple; this asks for a non-surjective comparison at a single coefficient, with no triple.
 ---
 
-**OPEN.** There are a countable group `G`, a prime `p` and a `G`-set `Z` with finite point stabilizers such that the
+**OPEN.** Note of 2026-12-16: the goal behind this, a counterexample to the Baum–Connes conjecture with trivial coefficients, is reached by groups of OpenAI (`baum-connes-counterexample-group-exists`). The question on this page stays open.
+
+There are a countable group `G`, a prime `p` and a `G`-set `Z` with finite point stabilizers such that the
 cylinder comparison
 
 ```text

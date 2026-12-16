@@ -8,6 +8,8 @@ distinct_from:
   hyperbolic-triangle-of-finite-groups-not-virtually-torsion-free: that asks for torsion invisible in every finite quotient; this asks for a degree-two class on a triangle colimit that never dies in a finite cover, which kills residual finiteness of a central extension even when the colimit itself is virtually torsion-free
 ---
 
+**OPEN.** Note of 2026-12-16: the goal behind this, a hyperbolic group that is not residually finite, is reached by a group of OpenAI (`torsion-free-non-residually-finite-hyperbolic-group`). The question on this page stays open.
+
 Exhibit a hyperbolic, virtually torsion-free colimit `Λ` of a triangle of finite groups
 with trivial face group, and a prime `p`, such that the moment space `I_∞ <= F_p^3` of
 `edge-twist-extensions-of-triangle-colimits-moment-test` is nonzero. Equivalently, some

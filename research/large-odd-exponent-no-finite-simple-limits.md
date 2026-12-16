@@ -11,7 +11,9 @@ artifacts:
   - research/artifacts/hl-lef-burnside-literature-2026-09-13.md
 ---
 
-**OPEN.** For some `m >= 2` and some odd `N >= n_1(F_m)`, no infinite finitely
+**OPEN.** Note of 2026-12-16: the goal behind this, a hyperbolic group that is not residually finite, is reached by a group of OpenAI (`torsion-free-non-residually-finite-hyperbolic-group`). The question on this page stays open.
+
+For some `m >= 2` and some odd `N >= n_1(F_m)`, no infinite finitely
 generated group of exponent dividing `N` is the limit, in the space of marked
 groups, of a sequence of nonabelian finite simple groups.
 

@@ -12,7 +12,9 @@ artifacts:
   - research/artifacts/chapman-peled-2509-21566-verified-2026-09-11.md
 ---
 
-**OPEN, conjectural.** For some `0 < η < 1/2`, with `p = n^(-1+η)` and
+**OPEN, conjectural.** Note of 2026-12-16: the goals behind this, hyperbolic groups that are not residually finite and not sofic, are reached (`torsion-free-non-residually-finite-hyperbolic-group`, `nonsofic-hyperbolic-group`). The question on this page stays open.
+
+For some `0 < η < 1/2`, with `p = n^(-1+η)` and
 `Y ~ Y(n,p)`, a.a.s.
 
 ```text

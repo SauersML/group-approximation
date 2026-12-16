@@ -10,6 +10,8 @@ artifacts:
   - research/artifacts/ex-tw-c-space-unit-division-part2-2026-09-13.md
 ---
 
+**Note, 2026-12-16.** By a theorem of Thiel (`ranks-are-dense-on-traces-of-simple-algebras`) and `bauer-strict-comparison-pure-iff-divisible-unit`, the unit of every such `A` is tracially `N`-divisible for every `N`. So the local hypothesis is not needed. The theorem stays correct.
+
 **Theorem.** Let `A` be a unital, simple, separable, exact, non-elementary
 C*-algebra with strict comparison and nonempty Bauer simplex, `K = ∂_e T(A)`.
 - Say the unit *divides over* a closed `Y ⊆ K` if for every `N` and `δ > 0` some

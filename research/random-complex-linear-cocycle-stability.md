@@ -8,6 +8,8 @@ distinct_from:
   leavitt-steinberg-hs-unstable: that selects a branch of a group stability dichotomy; this is a probabilistic estimate about random complexes
 ---
 
+**OPEN.** Note of 2026-12-16: the goal behind this, a hyperbolic group that is not sofic, is reached by a group of Sandhu and Thom (`nonsofic-hyperbolic-group`). The question on this page stays open.
+
 Show that in a middle triangle-density range, random 2-dimensional
 Linial--Meshulam complexes typically have a **linear cocycle stability
 rate** in permutations.

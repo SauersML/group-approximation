@@ -11,6 +11,8 @@ artifacts:
   - research/artifacts/ex-tw-c-space-unit-division-part4-2026-09-13.md
 ---
 
+**Note, 2026-12-16.** By a theorem of Thiel (`ranks-are-dense-on-traces-of-simple-algebras`) and `bauer-strict-comparison-pure-iff-divisible-unit`, the unit of every such `A` is tracially `N`-divisible for every `N`. So the condition of the first theorem always holds. The theorem stays correct.
+
 **Setting.** `A` is unital, simple, separable, exact and non-elementary, with strict
 comparison and a nonempty Bauer simplex with extreme boundary `K`.
 

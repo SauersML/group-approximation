@@ -8,6 +8,8 @@ distinct_from:
   artin-complexes-of-4335-and-5335-are-contractible: that is the two paths with end labels at least 4; this is the branched tree, which needs a subdivision instead of a path order.
 ---
 
+**ESTABLISHED (2026-12-16)** by `artin-complex-of-533-11-via-k-pi-1`. It follows from the K(π,1) theorem of OpenAI, [*Harmonic heights and the Artin K(π,1) conjecture*](https://github.com/openai/math/tree/main/preprints/Harmonic-heights-and-the-Artin-K-pi-1-conjecture-September-23-2026), 23 September 2026, through `artin-complex-contractible-when-coxeter-group-infinite`. A direct proof is not known here. What follows was written before we knew this.
+
 Let `Λ = [5,3,3^{1,1}]`: the path `s_1 −5− s_2 −3− s_3`, with two more vertices `s_4, s_5` each
 joined to `s_3` by an edge labelled 3. Then the Artin complex `Δ_Λ` is contractible.
 

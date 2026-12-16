@@ -4,8 +4,10 @@ id: compact-hyperbolic-4-simplex-artin-groups-satisfy-k-pi-1
 kind: claim
 title: "The Artin groups of the compact hyperbolic Coxeter 4-simplex groups [5,3,3,3], [4,3,3,5], [5,3,3,5] and [5,3,3^{1,1}] satisfy the K(π,1) conjecture"
 distinct_from:
-  artin-groups-of-rank-at-most-four-satisfy-k-pi-1: that covers every Artin group on at most 4 generators; this is about four specific groups on 5 generators, where no known theorem applies.
+  artin-groups-of-rank-at-most-four-satisfy-k-pi-1: that covers every Artin group on at most 4 generators; this is about four specific groups on 5 generators, where no theorem applied before OpenAI's.
 ---
+
+**ESTABLISHED (2026-12-16)** by `compact-hyperbolic-4-simplex-k-pi-1-via-openai`. It is a special case of a theorem of OpenAI, [*Harmonic heights and the Artin K(π,1) conjecture*](https://github.com/openai/math/tree/main/preprints/Harmonic-heights-and-the-Artin-K-pi-1-conjecture-September-23-2026), 23 September 2026 (`artin-group-k-pi-1-conjecture`). What follows was written before we knew this.
 
 Let `Λ` be one of the four Coxeter diagrams on 5 vertices:
 

@@ -52,8 +52,7 @@ so it answers Problem 1.21 negatively (`zaremsky-1-21-by-no`).
   Kan–Thurston theorem, not re-read), then `σ(T) = 0`, so no such `T` is finitely
   dominated over an `X` with `σ(X) ≠ 0`.
 - **Screening groups outside the Farrell–Jones classes.** Candidates of finite `cd`
-  and type `F_∞` to screen: Artin groups whose `K(π,1)` conjecture is open (their
-  `cd` is not even known to be finite; see the Problem 1.5 lanes), torsion-free
+  and type `F_∞` to screen: torsion-free
   finitely presented groups from Higman-type embeddings, finite-`cd`
   small-cancellation constructions. Blocker: no method computes `K̃_0(ZG)` outside
   the Farrell–Jones classes, so no candidate has a known nonzero class.

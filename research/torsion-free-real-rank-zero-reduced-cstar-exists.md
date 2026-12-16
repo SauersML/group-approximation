@@ -2,13 +2,15 @@
 rg: 2
 id: torsion-free-real-rank-zero-reduced-cstar-exists
 kind: claim
-title: Some countable torsion-free group has a reduced group C*-algebra of real rank zero
+title: Some nontrivial countable torsion-free group has a reduced group C*-algebra of real rank zero
 distinct_from:
   kadison-kaplansky-counterexample-exists: that asks for one nontrivial projection; this asks for real rank zero, the dense case of the trichotomy, which forces projections of all traces in a dense set.
   torsion-free-matrix-trace-defect-exists: that asks for any non-integer K_0 trace; this is equivalent to a non-discrete K_0 trace image, excluding the bounded-denominator case.
 ---
 
-**OPEN.** There is a countable torsion-free group `Λ` with `RR(C*_r Λ) = 0`: invertible self-adjoint
+**ESTABLISHED (2026-12-16)** by `real-rank-zero-torsion-free-from-kk-counterexample`. The input is the torsion-free group of OpenAI with a nontrivial projection in its reduced C\*-algebra (`kadison-kaplansky-counterexample-exists`). So it is no longer a way to refute the conjecture of Kadison and Kaplansky: the existence of such a group is equivalent to the failure of that conjecture. (The word "nontrivial" was added to the statement on the same day. The trivial group does not count.) What follows was written before we knew this.
+
+There is a nontrivial countable torsion-free group `Λ` with `RR(C*_r Λ) = 0`: invertible self-adjoint
 elements are dense among self-adjoint elements of `C*_r(Λ)`.
 
 **Equivalent form.** By `torsion-free-trace-defects-are-discrete-or-real-rank-zero`, this holds iff some

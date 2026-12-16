@@ -14,6 +14,8 @@ artifacts:
   - research/artifacts/ex-toms-winter-unit-divisibility-equivalences-2026-09-12.md
 ---
 
+**Note, 2026-12-16.** All of (a) to (g) now hold for every such `A`, because (a) is a case of the unital Toms–Winter theorem of OpenAI (`stw18-unital-toms-winter`). The equivalences stay correct.
+
 **Theorem.** Let `A` be a unital, simple, separable, nuclear, non-elementary
 C*-algebra whose trace simplex is a nonempty Bauer simplex. Suppose `A` has
 tracially locally finite nuclear dimension (Vaccaro, arXiv:2604.24682,

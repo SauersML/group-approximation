@@ -13,6 +13,8 @@ artifacts:
   - research/artifacts/ex-toms-winter-bauer-divisible-unit-2026-09-12.md
 ---
 
+**Note, 2026-12-16.** All of (a) to (f) now hold for every such `A`, because (b) is a theorem of Thiel (`ranks-are-dense-on-traces-of-simple-algebras`). The equivalences stay correct.
+
 **Theorem.** Let `A` be a unital, simple, separable, exact, non-elementary
 C*-algebra whose trace simplex is a nonempty Bauer simplex, with strict comparison
 of positive elements. These are equivalent:

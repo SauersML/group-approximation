@@ -4,7 +4,7 @@ id: known-artin-classes-have-solvable-word-problem
 kind: claim
 title: Right-angled, spherical, euclidean, FC-type, large-type, 2-dimensional and rank-three Artin groups have solvable word problem
 distinct_from:
-  every-artin-group-has-solvable-word-problem: that is the open statement for every Artin group; this imports the classes where an algorithm is known.
+  every-artin-group-has-solvable-word-problem: that is the statement for every Artin group, since proved by OpenAI; this imports the classes where an algorithm is known.
   artin-groups-satisfy-boone-higman: that asks for finitely presented simple envelopes of Artin groups with solvable word problem; this only records which Artin groups are known to have solvable word problem.
 artifacts:
   - research/artifacts/zp-z3-08-twisted-bt-artin-2026-09-13.md

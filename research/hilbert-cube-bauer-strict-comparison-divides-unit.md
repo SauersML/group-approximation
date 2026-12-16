@@ -13,7 +13,9 @@ artifacts:
   - research/artifacts/ex-tw-c-space-unit-division-part4-2026-09-13.md
 ---
 
-**OPEN.** Let `A` be a unital, simple, separable, exact, non-elementary C*-algebra
+**ESTABLISHED (2026-12-16)** by `hilbert-cube-unit-division-from-rank-density`. It follows from a theorem of Thiel (`ranks-are-dense-on-traces-of-simple-algebras`). What follows was written before we knew this.
+
+Let `A` be a unital, simple, separable, exact, non-elementary C*-algebra
 with strict comparison of positive elements. Suppose `T(A)` is a Bauer simplex
 whose extreme boundary `K` is homeomorphic to the Hilbert cube `Q = [0,1]^ℕ`. Then
 for every `N` and `ε > 0` there is a c.p.c. order zero map `φ: M_N → A` with

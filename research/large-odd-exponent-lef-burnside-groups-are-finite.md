@@ -9,7 +9,9 @@ distinct_from:
   restricted-burnside-finiteness: that is Zelmanov's finiteness for residually finite groups of bounded exponent; this asks the same of the weaker LEF property
 ---
 
-**OPEN.** For some `m >= 2` and some odd `N >= n_1(F_m)`, every `m`-generated LEF
+**OPEN.** Note of 2026-12-16: the goal behind this, a hyperbolic group that is not residually finite, is reached by a group of OpenAI (`torsion-free-non-residually-finite-hyperbolic-group`). The question on this page stays open.
+
+For some `m >= 2` and some odd `N >= n_1(F_m)`, every `m`-generated LEF
 group of exponent dividing `N` is finite.
 
 By clause 1 of `local-restricted-burnside-iff-lef-burnside-groups-are-finite`

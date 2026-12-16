@@ -7,7 +7,9 @@ distinct_from:
   bernoulli-cylinder-comparison-fails-for-some-group: that asks for a surjectivity failure of the full-shift comparison; this asks for surjectivity of the comparison restricted to configurations whose support induces a forest.
 ---
 
-**OPEN.** Let `G` be torsion-free with finite symmetric generating set `S`, and let
+**OPEN.** Note of 2026-12-16: this page tests one way to a counterexample to the Baum–Connes conjecture with trivial coefficients. Such counterexamples now exist by other means (`baum-connes-counterexample-group-exists`, OpenAI). The question on this page stays open.
+
+Let `G` be torsion-free with finite symmetric generating set `S`, and let
 `T = {x ∈ (Z/p)^G : supp x induces a forest in Cay(G, S)}`. The claim is that the forest comparison
 `T_r^T : ⊕_([s] forest pattern) Z -> K_0(C_0(T \ {0}) ⋊_r G)`, `[s] ↦ [1_(C_s ∩ T)]`, is surjective and that
 `K_1(C_0(T \ {0}) ⋊_r G) = 0`.

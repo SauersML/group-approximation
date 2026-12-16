@@ -5,7 +5,7 @@ kind: claim
 title: Winter's tracial divisibility property forces uniform property Gamma (STW Problem XXVIII)
 root: true
 distinct_from:
-  stw99-problem-xix-uniform-gamma-stably-finite-nuclear: that universal assertion is refuted by Toms's AH counterexample; this asks for uniform Gamma given Winter's tracial divisibility property, exactly step (2) of Winter's Z-stability theorem with the locally-finite-nuclear-dimension hypothesis removed, and it remains open.
+  stw99-problem-xix-uniform-gamma-stably-finite-nuclear: that universal assertion is refuted by Toms's AH counterexample; this asks for uniform Gamma given Winter's tracial divisibility property, exactly step (2) of Winter's Z-stability theorem with the locally-finite-nuclear-dimension hypothesis removed.
   stw99-problem-xxi-tracial-rr0-implies-gamma: that supplies approximately central projections via real rank zero of the tracial ultrapower; this supplies non-central order zero divisibility in the algebra itself, and the missing step is centralization rather than selection.
 artifacts:
   - research/artifacts/stw99-ranks-divisibility-cluster-2026-08-30.md

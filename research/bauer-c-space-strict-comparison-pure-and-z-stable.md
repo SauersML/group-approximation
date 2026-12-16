@@ -4,7 +4,7 @@ id: bauer-c-space-strict-comparison-pure-and-z-stable
 kind: claim
 title: Strict comparison gives purity over Bauer simplices with C-space boundary, and Z-stability there under tracially locally finite nuclear dimension
 distinct_from:
-  toms-winter-holds-on-bauer-tlfnd-locus: that is the open Toms–Winter statement on every compact Bauer boundary; this proves its case where the boundary has property C.
+  toms-winter-holds-on-bauer-tlfnd-locus: that is the Toms–Winter statement on every compact Bauer boundary, since established; this proves its case where the boundary has property C.
   stw18-finite-trace-boundary-toms-winter: that proves Z-stability for nuclear algebras with compact finite-dimensional boundary without tlfnd; this needs tlfnd for Z-stability but reaches every C-space boundary, and gives purity for exact algebras.
   bauer-strict-comparison-pure-iff-divisible-unit: that is the equivalence between purity and a divisible unit on every Bauer simplex; this applies it where the unit is proved to divide.
 artifacts:

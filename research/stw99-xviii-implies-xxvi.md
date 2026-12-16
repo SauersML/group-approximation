@@ -5,6 +5,8 @@ kind: claim
 title: A positive Toms-Winter theorem implies Winter's Cuntz semigroup conjecture
 ---
 
+**Note, 2026-12-16.** Both problems now have a positive answer, by OpenAI (`stw99-problem-xviii-toms-winter-conjecture`, `stw99-problem-xxvi-cu-regularity-z-stability`). The implication stays correct.
+
 If STW Problem XVIII has a positive answer, then STW Problem XXVI has a
 positive answer.
 

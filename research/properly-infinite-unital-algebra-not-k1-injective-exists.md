@@ -9,6 +9,8 @@ refuted_by:
   - stw99-problem-lxi-properly-infinite-k1-injective
 ---
 
+**ESTABLISHED (2026-12-16)** by `non-k1-injective-algebra-from-o-infinity-free-product`. The claim is the same as `some-properly-infinite-algebra-is-not-k1-injective`, a theorem of Ravnanger, Rørdam and Toyota. What follows was written before we knew this.
+
 There is a unital properly infinite C\*-algebra `A` and a unitary `u ∈ U(A)` with `[u] = 0` in `K_1(A)`
 and `u ∉ U_0(A)`. By Blanchard--Rohde--Rordam Theorem 5.5 this happens iff the full free product
 `O_∞ * O_∞` is not K1-injective.

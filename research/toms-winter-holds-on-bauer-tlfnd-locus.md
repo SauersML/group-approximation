@@ -10,7 +10,9 @@ distinct_from:
   nontrivial-w-star-bundle-with-r-fibres-exists: that asks for a nontrivial hyperfinite W*-bundle with no comparison hypothesis; this is the positive Toms--Winter statement on Bauer simplices, where every counterexample yields such a bundle.
 ---
 
-**OPEN.** Let `A` be a unital, simple, separable, nuclear, non-elementary
+**ESTABLISHED (2026-12-16)** by `toms-winter-bauer-tlfnd-via-divisible-unit`, whose last open premise is now proved. It is also a special case of the Toms–Winter theorem of OpenAI, [*Cuntz comparison and Jiang–Su absorption*](https://github.com/openai/math/tree/main/preprints/Cuntz-comparison-and-Jiang-Su-absorption-September-23-2026), 23 September 2026, Theorem 1.1 (`stw18-unital-toms-winter`). What follows was written before we knew this.
+
+Let `A` be a unital, simple, separable, nuclear, non-elementary
 C*-algebra whose trace simplex is a nonempty Bauer simplex, with tracially locally
 finite nuclear dimension. If `A` has strict comparison of positive elements, then
 `A ≅ A ⊗ Z`.

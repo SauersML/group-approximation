@@ -9,6 +9,8 @@ distinct_from:
   free-group-factor-first-order-trichotomy: that is the first-order (elementary equivalence) analogue, which has a third possible case; this is the isomorphism dichotomy.
 ---
 
+**Note, 2026-12-16.** Case 1 holds: all interpolated free group factors are isomorphic (`free-group-factors-are-all-isomorphic`, OpenAI).
+
 Exactly one holds:
 
 1. `L(F_r) = L(F_s)` for all `1 < r <= s <= infinity`, and the fundamental group

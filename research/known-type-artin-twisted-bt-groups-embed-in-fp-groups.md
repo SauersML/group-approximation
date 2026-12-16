@@ -4,7 +4,7 @@ id: known-type-artin-twisted-bt-groups-embed-in-fp-groups
 kind: claim
 title: For right-angled, spherical, euclidean, FC-type, large-type, 2-dimensional and rank-three Artin groups A, AV_A embeds in a finitely presented group
 distinct_from:
-  every-artin-twisted-brin-thompson-group-embeds-in-fp-group: that is the open affirmative answer to Zaremsky Problem 3.8 for every Artin group; this is the established answer for the Artin groups whose word problem is known to be solvable.
+  every-artin-twisted-brin-thompson-group-embeds-in-fp-group: that is the affirmative answer to Zaremsky Problem 3.8 for every Artin group, since established; this is the established answer for the Artin groups whose word problem is known to be solvable.
   artin-groups-satisfy-boone-higman: that asks for finitely presented SIMPLE envelopes of the Artin groups themselves; this gives finitely presented hosts, not necessarily simple, of the larger groups AV_A.
 artifacts:
   - research/artifacts/zp-z3-08-twisted-bt-artin-2026-09-13.md

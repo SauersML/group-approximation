@@ -9,7 +9,9 @@ distinct_from:
   window-controlled-finite-dimensional-root-theorem: that seeks finite-dimensional roots inside a multiplicativity window for an arbitrary group; this places the root in an arbitrary tracial extension and needs no finite-dimensional model of the coefficients.
 ---
 
-**OPEN.**  For every separable tracial von Neumann algebra `(M, tau)`, every
+**OPEN.** Note of 2026-12-16: the goal behind this, the Kervaire–Laudenbach conjecture, is a theorem of OpenAI (`kervaire-laudenbach-nonsingular-conjecture`). The question on this page stays open.
+
+For every separable tracial von Neumann algebra `(M, tau)`, every
 `k >= 1`, every tuple `u_1, ..., u_k in U(M)` and every word
 `w in F_k * <t>` with `deg_t(w) = m != 0`, there are a tracial von Neumann
 algebra `(N, sigma)`, a unital trace-preserving `*`-embedding

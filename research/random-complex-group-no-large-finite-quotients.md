@@ -9,7 +9,9 @@ distinct_from:
   kazhdan-hyperbolic-group-without-finite-quotients: that is the existence target for any hyperbolic Kazhdan group without finite quotients; this is one specific random family's large-quotient regime, which feeds that target through kazhdan-quotientless-hyperbolic-via-random-complex
 ---
 
-**OPEN, conjectural.** For some `0 < η < 1/2` and some fixed `c > 0`, with
+**OPEN, conjectural.** Note of 2026-12-16: the goal behind this, an infinite hyperbolic group without finite quotients, is reached (`kazhdan-hyperbolic-group-without-finite-quotients`). The question on this page stays open.
+
+For some `0 < η < 1/2` and some fixed `c > 0`, with
 `p = n^(-1+η)`, a.a.s. `π_1(Y(n,p))` has no nontrivial finite quotient of order
 greater than `n^c`.
 

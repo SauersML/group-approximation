@@ -12,6 +12,8 @@ artifacts:
   - research/artifacts/ex-tw-c-space-unit-division-part2-2026-09-13.md
 ---
 
+**Note, 2026-12-16.** By a theorem of Thiel (`ranks-are-dense-on-traces-of-simple-algebras`) and `bauer-strict-comparison-pure-iff-divisible-unit`, the unit of every such `A` is tracially `N`-divisible for every `N`. So `K` is always summably divisible and `Z_sum(A)` is always empty. The theorem stays correct.
+
 **Setting.** `A` is unital, simple, separable, exact and non-elementary, with strict
 comparison. `T(A)` is a nonempty Bauer simplex with extreme boundary `K`.
 

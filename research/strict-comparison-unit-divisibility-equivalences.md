@@ -11,6 +11,8 @@ artifacts:
   - research/artifacts/ex-toms-winter-unit-divisibility-equivalences-2026-09-12.md
 ---
 
+**Note, 2026-12-16.** All six statements now hold for every such `A`: by Thiel (`ranks-are-dense-on-traces-of-simple-algebras`, Corollary B of his paper) `A` is pure, so `[1_A]` is almost divisible, which is item 3. The equivalences stay correct.
+
 Let `A` be a unital, simple, separable, exact, non-elementary C*-algebra with
 `T(A) ≠ ∅` and strict comparison of positive elements. These are equivalent:
 1. for every `N` and `ε > 0` there is a c.p.c. order zero map `φ: M_N → A` with

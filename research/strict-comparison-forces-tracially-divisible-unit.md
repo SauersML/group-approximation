@@ -15,7 +15,9 @@ artifacts:
   - research/artifacts/ex-tw-c-space-unit-division-part2-2026-09-13.md
 ---
 
-**OPEN.** Let `A` be a unital, simple, separable, nuclear, non-elementary, stably
+**ESTABLISHED (2026-12-16)** by `tracially-divisible-unit-from-unital-toms-winter`, and without the Toms–Winter theorem by `tracially-divisible-unit-from-rank-density`, from a theorem of Thiel. The first route uses the theorem of OpenAI, [*Cuntz comparison and Jiang–Su absorption*](https://github.com/openai/math/tree/main/preprints/Cuntz-comparison-and-Jiang-Su-absorption-September-23-2026), 23 September 2026, Theorem 1.1 (`stw18-unital-toms-winter`). What follows was written before we knew this.
+
+Let `A` be a unital, simple, separable, nuclear, non-elementary, stably
 finite C*-algebra with strict comparison of positive elements. Then for every `N`
 and `ε > 0` there is a c.p.c. order zero map `φ: M_N → A` with `τ(φ(1)) > 1 − ε`
 for every `τ ∈ T(A)`.

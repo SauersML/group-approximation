@@ -10,7 +10,9 @@ artifacts:
   - research/artifacts/Cairn_Baum_Connes_General_Attempt.md
 ---
 
-**OPEN.** There exist a countable group G, a countable abelian G-module V,
+**OPEN.** Note of 2026-12-16: the goal behind this, a counterexample to the Baum–Connes conjecture with trivial coefficients, is reached by groups of OpenAI (`baum-connes-counterexample-group-exists`). The question on this page stays open.
+
+There exist a countable group G, a countable abelian G-module V,
 an invariant W≤V and j=0 or 1 such that, for X=V̂, Z=W^⊥,
 C=C(X)⋊_rG, J=C_0(X\Z)⋊_rG, B=C(Z)⋊_rG, p:C→D=C/J and q̄:D→B,
 

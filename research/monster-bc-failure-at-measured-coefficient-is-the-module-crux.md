@@ -9,7 +9,9 @@ distinct_from:
   module-dual-actions-have-no-wandering-open-sets: that excludes the proper-orbit (ghost) detector; this records what detector remains after that exclusion and the tracial one.
 ---
 
-**OPEN.** Fix an expander-monster host `G` failing Baum--Connes with coefficients
+**OPEN.** Note of 2026-12-16: the goal behind this, a counterexample to the Baum–Connes conjecture with trivial coefficients, is reached by groups of OpenAI (`baum-connes-counterexample-group-exists`). The question on this page stays open.
+
+Fix an expander-monster host `G` failing Baum--Connes with coefficients
 (`osajda-monster-hosts-for-bc-module-route`, items (1),(2); item (4) is not a verified host, see
 `osajda-rf-relator-covers-are-not-expanders`); by
 `module-defect-needs-non-k-exact-host` this is forced. The module route

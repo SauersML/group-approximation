@@ -9,6 +9,8 @@ artifacts:
   - research/artifacts/kervaire-laudenbach-audit-2026-08-17.md
 ---
 
+**OPEN.** Note of 2026-12-16: the goal behind this, the Kervaire–Laudenbach conjecture, is a theorem of OpenAI (`kervaire-laudenbach-nonsingular-conjecture`). The question on this page stays open.
+
 The statement that would extend the hyperlinear proof to all groups.  For
 every group `G`, every finite `F <= G \ {1}`, every nonsingular
 `w in G * <t>` and every `eps > 0` there are `n`, a map `rho` from a finite

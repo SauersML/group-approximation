@@ -11,7 +11,9 @@ artifacts:
   - research/artifacts/toms-winter-tracial-ultrapower-comparison-2026-09-12.md
 ---
 
-**OPEN.** There is a unital, simple, separable, nuclear, non-elementary
+**OPEN.** Note of 2026-12-16: the Toms–Winter conjecture is a theorem of OpenAI (`stw18-unital-toms-winter`). So such an algebra cannot come from a counterexample to it, and it must fail strict comparison. The question on this page stays open.
+
+There is a unital, simple, separable, nuclear, non-elementary
 C*-algebra `A` with nonempty trace space with two properties.  First, for every
 `k`, projections `p, q in M_k(A^omega)` with `sigma(p) <= sigma(q)` for all
 limit traces are Murray--von Neumann subequivalent.  Second, `A` does not have
