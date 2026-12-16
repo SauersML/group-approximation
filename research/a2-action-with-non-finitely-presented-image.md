@@ -68,3 +68,25 @@ example on this page, with `V` and twisted Brin--Thompson groups, and item 3 are
 **Novelty.** The FFWZ text poses the question and says no explicit example is known. Searches on 15 December 2026
 (arXiv, the web, papers citing FFWZ, the Palomar registry) found no other answer. MathSciNet and zbMATH were not
 searched.
+
+## Credit: the answer also follows from published theorems
+
+A few lines derive the answer from M. G. Brin, *The chameleon groups of Richard J. Thompson: automorphisms
+and dynamics*, Publ. Math. IHES 84 (1996), 5-33, arXiv:math/9507205, Theorem 1 (iv), and facts about
+Thompson's group `F` quoted in J. Belk and M. C. B. Zaremsky, *Twisted Brin-Thompson groups*, Geom. Topol.
+26 (2022), 1189-1223, arXiv:2001.04579, proof of Corollary E. So no priority is claimed for the answer.
+
+- Let `F` act on the real line, as in Brin's paper, and let `N_o` be its normalizer among the orientation
+  preserving homeomorphisms. Brin's theorem gives an exact sequence `1 -> F -> N_o -> T x T -> 1`. The
+  elements of `N_o` are piecewise linear and preserve `Z[1/2]`.
+- Take a finitely generated subgroup `H` of `T x T` that is not finitely presented, for example a copy of
+  `Z wr Z`, and let `Q` be its preimage in `N_o`. If `Q` were finitely presented, so would be `H = Q/F`,
+  because `F` is finitely generated.
+- Pull the extension back along a surjection from a free group `F_k` onto `H`. The result is
+  `G = F x| F_k`, which is finitely presented, and it acts on `Z[1/2]` with image `Q`.
+- `F` acts transitively on the pairs `x < y` of dyadic points, with point stabilizers `F x F`. So `G` has
+  finitely many orbits on pairs, and its point stabilizers are extensions of `F x F` by `F_k`, hence
+  finitely generated. The action is of type `[A_2]`, and its image `Q` is not finitely presented.
+
+The Lean example is an explicit instance of this construction. The derivation from Brin's theorem was found
+on 16 December 2026 by agents looking for one; we know no text that contains it.

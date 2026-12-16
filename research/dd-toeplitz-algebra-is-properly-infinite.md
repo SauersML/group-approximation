@@ -25,3 +25,25 @@ fibres that is not properly infinite would refute STW Problem LXI. Blanchard pro
 Pimsner--Toeplitz fields of `O_∞` over infinite-dimensional spaces as the test case. This claim
 closes both explicit candidates. It does not decide LXI, and modules whose deficiency is infinite at
 every tensor power are untreated.
+
+## Credit: the answer also follows from a published theorem
+
+A few lines derive the answer to Question 5.4 from A. S. Toms, *Comparison theory and smooth minimal
+C\*-dynamics*, Comm. Math. Phys. 289 (2009), 401-433, arXiv:0805.1688, Theorem 4.6: for positive `a, b`
+in `M_n(C(Y))`, with `Y` compact metrizable of finite dimension `d`, `rank a(y) + (d-1)/2 <= rank b(y)`
+for all `y` implies that `a` is Cuntz subequivalent to `b`. So no priority is claimed for the answer.
+
+- In Blanchard's setup `E_DD = (1 - θ_{η,η}) F`, with `η(x) = x ⊕ sqrt(1 - |x|^2)`. The sections
+  `ζ_i = (1 - θ_{η,η}) e_i`, `i <= N`, have Gram matrix `G(x) = (δ_ij - x_i conj(x_j))`. It depends only
+  on `(x_1, ..., x_N)`, a point of the closed unit ball `Y` of `C^N`, which has dimension `2N`, and it
+  has rank at least `N - 1`.
+- The Gram matrix of the sections `ζ_i ⊗ ζ_j` of `E_DD ⊗ E_DD` is `G ⊗ G`, of rank at least `(N-1)^2`.
+  For `N = 4`, `2 + (8-1)/2 <= 9`. So a constant projection of rank 2 is Cuntz subequivalent to
+  `G ⊗ G` over `C(Y)`, and since it is a projection it equals `v (G ⊗ G) v*` for some matrix `v` over
+  `C(Y)`.
+- The rows of `v` give two orthonormal sections of `E_DD ⊗ E_DD`. The corresponding sums of products of
+  two creation operators are two isometries in `T(E_DD)` with orthogonal ranges.
+
+For a single `E_DD` the same count fails, as it must: `1 + (2N-1)/2 <= N - 1` never holds. The proof of
+this page uses explicit sections and not Toms's theorem. The derivation was found on 16 December 2026 by
+agents looking for one; we know no text that contains it.
