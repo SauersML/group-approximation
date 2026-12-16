@@ -2,12 +2,19 @@
 rg: 2
 id: five-yes-no-questions-do-not-need-infinity
 kind: claim
+root: true
 title: With five yes/no questions infinite entanglement is never better than finite entanglement
-artifacts: [notes/small-quantum-games/hilbert-series.c]
+artifacts: [notes/small-quantum-games/hilbert-series.c, notes/new-branches/small-quantum-games.md]
 distinct_from:
   four-yes-no-questions-do-not-need-infinity: that is the case of four questions, proved by Gao, Yu and Zhi.
   infinity-needs-5-to-8-yes-no-questions: that gives the bounds 5 and 8 for the smallest number; this would raise the 5 to 6.
 ---
+
+**In plain words.** Two players in separate rooms are asked yes/no questions and may share entangled particles. If there are only five different questions, can infinitely much entanglement ever beat every finite amount by a clear margin?
+
+**What an answer makes possible.** It would narrow down where infinity begins to matter, which is known to be at 5, 6, 7 or 8 questions (`infinity-needs-5-to-8-yes-no-questions`): a yes means that the number is 5, a no means that it is at least 6.
+
+**Sub-questions.** `pair-laws-of-three-symmetries-have-matrix-models`, `yes-no-game-with-few-questions-and-visible-gap`.
 
 **Open.** We do not know which answer to expect. The question is stated as open by M. Gao, T. Yu and L. Zhi, arXiv:2612.09484, in the introduction after Theorem 1.1; see also Section 5.
 
