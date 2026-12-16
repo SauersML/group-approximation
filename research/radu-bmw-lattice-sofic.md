@@ -36,6 +36,10 @@ finite residual.
 
 ## Attempts
 
+* **Almost common covers with a product of two graphs (live; ga-boone-higman, 2026-12-16).** It is enough to compare one complex
+  with 4 vertices and 9 squares with the product of two graphs, up to an arbitrarily small share of mistakes:
+  `radu-bmw-lattice-sofic-from-few-mistakes`. For another complex with 9 squares this works, with explicit formulas:
+  `nine-square-complexes-almost-share-a-finite-cover`. That recipe needs a map onto `Z^2`, which this group does not have.
 * **Through the Titz--Witzel kernel.**  `radu-bmw-lattice-sofic-from-titz-witzel-kernel`
   derives this claim from `titz-witzel-kernel-sofic`, which is harder.
 * **Pull back the horizontal tree group.**  Dead:
