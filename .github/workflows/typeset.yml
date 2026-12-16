@@ -1,9 +1,8 @@
-# Compiles papers/NAME/NAME.tex as it stands on main, or a draft that is handed over
-# with the start of the run, the way arXiv does: pdfLaTeX
-# from the pinned TeX Live image of the other PDF workflows, in a container without
-# network or shell escape. SVG pictures in the same folder become PNG. It writes
-# nothing back; the results are kept as an artifact of the run for three days.
-# Started by hand, one paper at a time.
+# Typesets papers the way arXiv does: pdfLaTeX from the pinned TeX Live image of the
+# other PDF workflows, in a container without network or shell escape. The texts are
+# paths on main, or drafts that are handed over with the start of the run. SVG pictures
+# become PNG, and every page of a PDF is kept as PNG too. It writes nothing back; the
+# results are kept as an artifact of the run for one day. Started by hand.
 name: Typeset a paper
 run-name: Typeset ${{ inputs.paper }}
 
@@ -11,11 +10,16 @@ on:
   workflow_dispatch:
     inputs:
       paper:
-        description: Name of the folder under papers/
+        description: A name for this run
         required: true
         type: string
+      texts:
+        description: Paths of .tex files on main, separated by blanks
+        required: false
+        default: ''
+        type: string
       files:
-        description: Instead of the folder on main, a tar.gz of the files in base64
+        description: Drafts (.tex and what they need, .svg) as a tar.xz in base64
         required: false
         default: ''
         type: string
@@ -33,49 +37,64 @@ env:
 jobs:
   typeset:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
+          ref: main
           persist-credentials: false
-          sparse-checkout: papers
+          sparse-checkout: |
+            papers
+            notes
 
       - name: Compile
         env:
-          PAPER: ${{ inputs.paper }}
+          TEXTS: ${{ inputs.texts }}
           FILES: ${{ inputs.files }}
         run: |
           set +e -uo pipefail
-          n="$PAPER"
-          [[ $n =~ ^[a-z0-9-]+$ ]] || { echo "not a name"; exit 1; }
-          w="$RUNNER_TEMP/work" o="$RUNNER_TEMP/out"; mkdir -p "$w" "$o"
-          if [[ -n $FILES ]]; then base64 -d <<< "$FILES" | tar -xz -C "$w" || exit 1
-          else cp -r "papers/$n/." "$w" || exit 1; fi
-          unset FILES; mv "$w/$n.pdf" "$RUNNER_TEMP/old.pdf" 2> /dev/null
-          code=0
-          if compgen -G "$w/*.svg" > /dev/null; then
-            sudo apt-get install -qq -y librsvg2-bin fonts-dejavu-core > /dev/null 2>&1
-            for f in "$w"/*.svg; do rsvg-convert -w 1520 "$f" -o "$o/$(basename "$f" .svg).png" || code=1; done
-          fi
-          if [[ ! -f $w/$n.tex ]]; then { echo "commit $GITHUB_SHA"; echo "exit $code"; } > "$o/log.txt"; ls -l "$o"; exit "$code"; fi
-          docker run --rm --network none -e SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" \
-            -v "$w:/work" -w /work "$TEXLIVE_IMAGE" \
-            latexmk -norc -pdf -interaction=nonstopmode -halt-on-error -file-line-error \
-            -pdflatex='pdflatex -no-shell-escape %O %S' "$n.tex" > "$RUNNER_TEMP/tex.out" 2>&1 || code=$?
-          log="$w/$n.log"; bad='LaTeX Warning: .*(undefined|multiply defined)|Rerun to get|Missing character'
-          if ((code == 0)) && grep -Eq "$bad" "$log"; then code=3; fi
-          { echo "commit $GITHUB_SHA"; echo "exit $code"; (cd "$w" && sha256sum "$n.tex")
-            grep -E '^Output written' "$log"
-            echo "--- unresolved references, missing characters"; grep -E "$bad" "$log"
-            echo "--- lines that do not fit"; grep -E '^(Over|Under)full' "$log"
-            echo "--- the end of the TeX output"; tail -40 "$RUNNER_TEMP/tex.out"; } > "$o/log.txt" 2> /dev/null
-          if [[ -f $w/$n.pdf ]]; then cp "$w/$n.pdf" "$o/$n.pdf"; fi
-          cat "$o/log.txt"
-          exit "$code"
+          w="$RUNNER_TEMP/work" d="$RUNNER_TEMP/drafts" o="$RUNNER_TEMP/out"; mkdir -p "$w" "$d" "$o"
+          commit=$(git rev-parse HEAD); epoch=$(git log -1 --format=%ct); worst=0
+          # One folder for each text, with everything that lies beside it.
+          for t in $TEXTS; do
+            [[ $t =~ ^(papers|notes)/[A-Za-z0-9_/-]+\.tex$ && -f $t ]] || { echo "not a text on main: $t"; exit 1; }
+            n=$(basename "$t" .tex); mkdir -p "$w/$n"; cp -r "$(dirname "$t")/." "$w/$n"
+          done
+          if [[ -n $FILES ]]; then base64 -d <<< "$FILES" | tar -xJ -C "$d" || exit 1; fi
+          unset FILES
+          for t in "$d"/*.tex; do
+            [[ -f $t ]] || continue
+            n=$(basename "$t" .tex); mkdir -p "$w/$n"; cp -r "$d/." "$w/$n"
+          done
+          sudo apt-get install -qq -y poppler-utils librsvg2-bin fonts-dejavu-core > /dev/null 2>&1
+          for f in "$d"/*.svg; do
+            [[ -f $f ]] || continue
+            rsvg-convert -w 1520 "$f" -o "$o/$(basename "$f" .svg).png" || worst=1
+          done
+          bad='LaTeX Warning: .*(undefined|multiply defined)|Rerun to get|Missing character'
+          for dir in "$w"/*/; do
+            [[ -d $dir ]] || continue
+            n=$(basename "$dir"); [[ $n =~ ^[A-Za-z0-9_-]+$ ]] || continue
+            dir=${dir%/}; [[ -f $dir/$n.pdf ]] && mv "$dir/$n.pdf" "$RUNNER_TEMP/old-$n.pdf"
+            code=0; log="$dir/$n.log"
+            timeout 400 docker run --rm --network none -e SOURCE_DATE_EPOCH="$epoch" -v "$dir:/work" -w /work "$TEXLIVE_IMAGE" \
+              latexmk -norc -pdf -interaction=nonstopmode -halt-on-error -file-line-error \
+              -pdflatex='pdflatex -no-shell-escape %O %S' "$n.tex" > "$RUNNER_TEMP/tex.out" 2>&1 || code=$?
+            if ((code == 0)) && grep -Eq "$bad" "$log"; then code=3; fi
+            { echo "commit $commit"; echo "exit $code"; (cd "$dir" && sha256sum "$n.tex")
+              grep -aE '^Output written' "$log"
+              echo "--- unresolved references, missing characters"; grep -aE "$bad" "$log"
+              echo "--- lines that do not fit"; grep -aE '^(Over|Under)full' "$log"
+              if ((code)); then echo "--- the end of the TeX output"; tail -40 "$RUNNER_TEMP/tex.out"; fi; } > "$o/$n.txt" 2> /dev/null
+            [[ -f $log ]] && cp "$log" "$o/$n.log"
+            if [[ -f $dir/$n.pdf ]]; then cp "$dir/$n.pdf" "$o/$n.pdf"; pdftoppm -r 110 -png "$o/$n.pdf" "$o/$n-page"; fi
+            echo "== $n"; head -c 6000 "$o/$n.txt"; ((code > worst)) && worst=$code
+          done
+          exit "$worst"
 
       - uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4
         if: always()
         with:
           name: paper
           path: ${{ runner.temp }}/out
-          retention-days: 3
+          retention-days: 1

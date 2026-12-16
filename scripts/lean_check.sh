@@ -6,6 +6,9 @@
 # settings of main, and taken away again. Nothing is written to the repository: the
 # logs go to $OUT/LANE.txt, and $STATE lists the folders that have been built as they
 # are, so each state is built once. Small lanes come first.
+# Warnings are errors, as on main. If a lane fails, its unfinished files are built once
+# more with warnings allowed, only to show what lies behind them; the exit code, the
+# axioms and everything that a landing needs come from the first, strict build.
 set -uo pipefail
 OUT=${OUT:?} STATE=${STATE:?} LIMIT=${LIMIT:-5400} ROUND=${ROUND:-2700}
 mkdir -p "$OUT" "$(dirname "$STATE")"; touch "$STATE"
@@ -56,6 +59,24 @@ axioms() { # EXIT-CODE
   done
 }
 
+# The unfinished files of the lane once more, with warnings allowed. Runs after the
+# axioms were printed, and before the checkout goes back to main.
+second() { # LANE SECONDS
+  local lane=$1 bad f n=0
+  bad=$(unfinished)
+  for f in "${files[@]}"; do
+    grep -qxF "$(sed 's/\.lean$//; s#/#.#g' <<< "$f")" <<< "$bad" || continue
+    # On the line of the last import, so that the line numbers stay as they are.
+    awk '{l[NR] = $0} /^(public )?(meta )?import [A-Za-z0-9_.]+[ \t]*$/ {k = NR} END {for (i = 1; i <= NR; i++) print l[i] (i == k ? " set_option warningAsError false" : "")}' "incoming/$lane/$f" > "$f"
+    n=$((n + 1))
+  done
+  ((n)) || return
+  mv "$tmp/full.log" "$tmp/strict.log"
+  timeout -k 30 "$2" lake build "${mods[@]}" > "$tmp/full.log" 2>&1 < /dev/null
+  echo "--- the $n unfinished files once more, with warnings allowed (exit $?)"; messages | head -c 300000
+  mv "$tmp/strict.log" "$tmp/full.log"
+}
+
 # The build log without the lines on finished or older modules and without the axiom
 # reports that passed.
 messages() {
@@ -87,6 +108,7 @@ build() { # LANE TREE SECONDS
     if [[ -s $tmp/axioms.log ]]; then echo "--- axioms"; cat "$tmp/axioms.log"; fi
     grep -HnwE 'sorry|admit|native_decide|unsafe|axiom|implemented_by|warningAsError|maxHeartbeats|maxRecDepth' "${files[@]}" > "$tmp/source.log" /dev/null
     if [[ -s $tmp/source.log ]]; then echo "--- lines that the source check of main looks at"; cat "$tmp/source.log"; fi
+    if ((code == 1)) && [[ -z $bad ]]; then second "$lane" 1800; fi
     if ((code)); then echo "--- modules that failed"; sed -nE 's/^✖ \[[0-9/]+\] [A-Za-z]+ ([^ :]+).*/\1/p' "$tmp/full.log" | sort -u; fi
   } > "$OUT/$lane.txt"
   echo "$lane $tree" >> "$STATE"
