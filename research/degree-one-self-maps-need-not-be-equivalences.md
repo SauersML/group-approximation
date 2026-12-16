@@ -35,7 +35,7 @@ In words, for a map of degree 1 from a closed oriented `n`-manifold to itself:
 
 The column "yes" was known; the proof page says from where.
 
-**The proofs.** Theorem A, and Theorem B for `n >= 7`, two pages: `degree-one-self-maps-need-not-be-equivalences-proof`. Theorem B from dimension 5 on, two separate proofs: `degree-one-map-identity-on-pi-one-kills-pi-two-proof`, and by handle slides `degree-one-map-kills-pi-two-by-handle-slides-proof`. Dimension 4 in Theorem A rests on the immersion argument of Section 3 of the first of these pages, which both readers checked.
+**The proofs.** Theorem A, and Theorem B for `n >= 7`, two pages: `degree-one-self-maps-need-not-be-equivalences-proof`. Theorem B from dimension 5 on, two separate proofs: by handle slides `degree-one-map-kills-pi-two-by-handle-slides-proof`, the easier one, and by a calculation in `pi_4` `degree-one-map-identity-on-pi-one-kills-pi-two-proof`, the earlier one. Dimension 4 in Theorem A rests on the immersion argument of Section 3 of `degree-one-self-maps-need-not-be-equivalences-proof`, which both readers checked.
 
 **What it rests on.** Theorem A needs a finitely presented group `G = G x H` with `H != 1`. Such groups come from older print, and stronger ones from Wei Ji and Jiang Yang (preprint, 14 December 2026) and from `fp-group-isomorphic-to-its-direct-square`, which has a Lean proof. Theorem B rests completely on the theorem of Mghirbi and Douglas (arXiv:2611.04599) that `F_p[G]` need not be directly finite; Theorem A does not use it.
 
