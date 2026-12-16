@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" font-family="Helvetica, Arial, sans-serif" fill="#222">
+<title>Six words are the edges of a graph; in the free group only four of them are independent</title>
+<rect width="1000" height="430" fill="#ffffff"/>
+<path d="M120 290 L460 70" stroke="#c9ced6" stroke-width="3" stroke-dasharray="7 6"/>
+<path d="M120 290 L460 350" stroke="#c9ced6" stroke-width="3" stroke-dasharray="7 6"/>
+<path d="M120 130 L460 70" stroke="#2b7bba" stroke-width="5" />
+<path d="M120 130 L460 210" stroke="#2b7bba" stroke-width="5" />
+<path d="M120 130 L460 350" stroke="#2b7bba" stroke-width="5" />
+<path d="M120 290 L460 210" stroke="#2b7bba" stroke-width="5" />
+<circle cx="120" cy="130" r="9" fill="#222"/>
+<text x="100" y="137" font-size="22" text-anchor="end" style="fill:#222" font-weight="bold">ac</text>
+<circle cx="120" cy="290" r="9" fill="#222"/>
+<text x="100" y="297" font-size="22" text-anchor="end" style="fill:#222" font-weight="bold">bc</text>
+<circle cx="460" cy="70" r="9" fill="#222"/>
+<text x="480" y="77" font-size="22" text-anchor="start" style="fill:#222" font-weight="bold">da</text>
+<circle cx="460" cy="210" r="9" fill="#222"/>
+<text x="480" y="217" font-size="22" text-anchor="start" style="fill:#222" font-weight="bold">ea</text>
+<circle cx="460" cy="350" r="9" fill="#222"/>
+<text x="480" y="357" font-size="22" text-anchor="start" style="fill:#222" font-weight="bold">fa</text>
+<text x="590" y="78" font-size="20" text-anchor="start" style="fill:#222" font-weight="bold">Six words, but only rank four</text>
+<text x="590" y="116" font-size="16.5" text-anchor="start" style="fill:#222">Each edge is a word: acda, acea, acfa,</text>
+<text x="590" y="142" font-size="16.5" text-anchor="start" style="fill:#222">bcda, bcea, bcfa. They generate all common</text>
+<text x="590" y="168" font-size="16.5" text-anchor="start" style="fill:#222">words of two languages with five words each.</text>
+<text x="590" y="220" font-size="16.5" text-anchor="start" style="fill:#2b7bba">Blue: a tree with four edges. In the free</text>
+<text x="590" y="246" font-size="16.5" text-anchor="start" style="fill:#2b7bba">group these four words give the two others:</text>
+<text x="590" y="272" font-size="16.5" text-anchor="start" style="fill:#2b7bba">bcda = bcea (acea)&#8315;&#185; acda.</text>
+<text x="590" y="324" font-size="16.5" text-anchor="start" style="fill:#222">As words six are needed. As group elements</text>
+<text x="590" y="350" font-size="16.5" text-anchor="start" style="fill:#222">four are enough, one less than five.</text>
+</svg>
