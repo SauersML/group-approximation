@@ -4,11 +4,13 @@ There is a group `G`, not trivial, with finitely many generators and finitely ma
 isomorphic to `G × G`. One can take the Steinberg group `G = St_5(R)` of a certain ring `R`, which has finitely
 many generators and relations and is itself isomorphic to `R × R`.
 
-**Wei Ji and Jiang Yang announced and, as far as we can see, proved this before us** (preprint, 14 December 2026): *A
+**Answered by Wei Ji and Jiang Yang (preprint, 14 December 2026). We found another proof two days later, without
+knowing theirs.** So the statement of this package is not new. Their paper is *A
 universal finitely presented Kazhdan group isomorphic to its direct square*,
-[DOI 10.13140/RG.2.2.26320.14080](https://doi.org/10.13140/RG.2.2.26320.14080). We found their paper only after our proof was committed on 16 December 2026. Both proofs use the
-Steinberg group of a finitely presented ring isomorphic to its square, but the rings are different. This package adds a
-second such ring and a proof checked by Lean.
+[DOI 10.13140/RG.2.2.26320.14080](https://doi.org/10.13140/RG.2.2.26320.14080). Their theorem is stronger: their second group
+contains every finitely presented group. Both proofs use the Steinberg group of a finitely presented ring isomorphic to
+its square, but the rings are different. This package adds a second proof, with a different ring, and the
+formalization in Lean.
 
 Finitely generated groups isomorphic to their direct square are old: Tyrer Jones 1974, Meier 1982. For
 finitely generated groups the step from the ring to the group is due to Chifan, Drimbe and Ioana,
@@ -25,7 +27,7 @@ and V. Shpilrain, section "Finitely presented groups",
 
 > Can a non-trivial finitely presented group be isomorphic to its direct square?
 
-The theorem answers it: yes. This is what the package proves.
+The answer is yes, first by Ji and Yang. This is what the package proves again, in Lean.
 
 The answers to two weaker questions follow from it. The theorem of Ji and Yang covers
 them too. R. Hirshon announced a finitely presented example of the weaker kind in 1986 (see below).
@@ -42,9 +44,11 @@ them too. R. Hirshon announced a finitely presented example of the weaker kind i
 
 ## What was known, and what is ours
 
-* **Wei Ji and Jiang Yang announced and, as far as we can see, proved this before us.** Their Theorem A gives an infinite finitely presented group `G ≅ G × G`,
-  and their Theorem B one that contains every finitely presented group. Two AI agents of this project read the proof of
-  Theorem A, one of them the whole paper, and found no gap. Two more readings are not finished yet. The proof uses published theorems, among them the one of Krstić and McCool below.
+* **Wei Ji and Jiang Yang answered this before us.** Their Theorem A gives an infinite finitely presented group `G ≅ G × G`,
+  and their Theorem B one that contains every finitely presented group. So their result is stronger than the one here. Two
+  AI referees and two AI agents of this project read the paper, three of them all of it and one the proof of Theorem A, and
+  found no gap. No human expert has checked it for us. It cites a theorem of Krstić and McCool (see below) that we know only
+  through quotations. The answer does not depend on it: for rank at least 5 what is needed is proved here.
 * **The two proofs side by side.** Both take a finitely presented ring `R ≅ R × R`, not zero, and then its Steinberg group:
   `St_4(R)` there, `St_5(R)` here. In both, a central element cuts `R` into two halves, and substitutions show that each
   half is `R` again. The rings are not isomorphic. Theirs is an algebra over the field with two elements, made from three
@@ -60,7 +64,8 @@ them too. R. Hirshon announced a finitely presented example of the weaker kind i
 * **From a ring to a group:** I. Chifan, D. Drimbe and A. Ioana, [arXiv:2612.06551](https://arxiv.org/abs/2612.06551)
   (3 December 2026), Section 5, take a finitely generated ring isomorphic to its square and pass to 3 by 3 elementary
   matrices. They do not discuss finite presentation. The same step is used here, with Steinberg groups.
-* **What this package adds** is a second finitely presented ring `R ≅ R × R`, and the proof in Lean. The idea for the ring is
+* **What is ours** is a second finitely presented ring `R ≅ R × R`, a written-out proof that the group is finitely
+  presented for rank at least 5, and the proof in Lean. The idea for the ring is
   short: put one central element of order 2 of a group ring equal to -1, and another one splits the ring into two copies
   of itself.
 * **The Steinberg group of a finitely presented ring is finitely presented.** In print this is due to S. Krstić and J.

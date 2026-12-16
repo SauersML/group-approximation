@@ -7,12 +7,12 @@ project:
     Problem FP2)
   description: >-
     The World of Groups list of open problems asks (Problem FP2): "Can a non-trivial finitely
-    presented group be isomorphic to its direct square?" The theorem says yes. Wei Ji and
-    Jiang Yang announced and, as far as we can see, proved this before us
-    (preprint, 14 December 2026). We found their paper
-    only after our proof was committed on 16 December 2026. Both proofs use the Steinberg group of a
+    presented group be isomorphic to its direct square?" The theorem says yes. Answered
+    by Wei Ji and Jiang Yang (preprint, 14 December 2026). We found another proof two days later, without
+    knowing theirs. So the statement is not new, and their theorem is stronger: their second group
+    contains every finitely presented group. Both proofs use the Steinberg group of a
     finitely presented ring isomorphic to its square, but the rings are different. This package adds a
-    second such ring and a proof checked by Lean. Finitely generated groups isomorphic to their direct square are
+    second proof, with a different ring, and the formalization in Lean. Finitely generated groups isomorphic to their direct square are
     old: Tyrer Jones 1974, Meier 1982. For finitely generated groups the step from the ring to the
     group is due to Chifan, Drimbe and Ioana, arXiv:2612.06551. The weaker form, G isomorphic to G x H with H nontrivial (Kourovka Notebook,
     Problem 21.47), follows. For it Hirshon announced a finitely presented example in 1986 (a note
@@ -73,14 +73,16 @@ sources:
     location: "Preprint, ResearchGate, 14 December 2026; Theorem A and Proposition 3.1"
     relationship: background
     note: >-
-      Announces and, as far as we can see, proves the answer to Problem FP2, and with it to Kourovka
-      21.47, before us. Theorem A gives an infinite finitely
+      Answered Problem FP2, and with it Kourovka 21.47, before us. Theorem A gives an infinite finitely
       presented group isomorphic to its direct square, Theorem B one that contains every finitely
       presented group. The proof takes the Steinberg group St_4 of a finitely presented algebra over
       the field with two elements that is isomorphic to its square (Proposition 3.1). The ring here is
       a different one, because 2 is invertible in it. We found the paper after our proof was
-      committed; nothing in this package is taken from it. Two AI agents read the proof of Theorem
-      A, one of them the whole paper, and found no gap. Two more readings are not finished yet.
+      committed; nothing in this package is taken from it. Two AI referees and two AI agents
+      read the paper, three of them all of it and one the proof of Theorem A, and found no gap. No
+      human expert has checked it for us. It cites a theorem of Krstic and McCool (last entry) that we
+      know only through quotations; the answer does not depend on it, because for rank at least 5 what is
+      needed is proved here.
 
   - title: Direct products and the Hopf property
     authors: [J. M. Tyrer Jones]
