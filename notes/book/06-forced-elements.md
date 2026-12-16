@@ -22,7 +22,7 @@ Let $\mathcal C$ be a class of groups, for example all sofic groups. Let $G$ be 
 
 **Theorem 6.2 (Schreier 1927)** **[published]**. *In the class of all groups nothing outside $H$ is forced: $\mathrm{dom}(H) = H$.*
 
-*Proof.* Take two copies of $G$ and glue them along $H$. In the resulting group $G *_H G$ the two copies meet exactly in $H$ ([proof with a picture](../rooms-and-doors.md)). The two inclusions of $G$ agree on $H$ and differ at every other element. $\square$
+*Proof.* Take two copies of $G$ and glue them along $H$. (The [rules](../letters-and-rules.md) are those of both copies, and that each $h$ in $H$ is the same in both.) In the resulting group $G *_H G$ the two copies meet exactly in $H$ ([proof with a picture](../rooms-and-doors.md)). The two inclusions of $G$ agree on $H$ and differ at every other element. $\square$
 
 This proof tells us when to expect forced elements. *If $g$ is forced by $H$ but not in $H$, then the glued group $G *_H G$ is not in the class.* So forced elements in the class of sofic groups can exist only because some groups are not sofic. And they are the friendliest form of that fact, because everything in sight, $G$, $H$ and all targets, can be imitated perfectly well.
 

@@ -66,7 +66,7 @@ For sofic and for hyperlinear groups we expect the same **[guess]**, because the
 
 **Theorem (shadows that no program can compute)** **[written here]**. *$F_2 \times F_2$ has a subgroup $P$ with finitely many generators for which no program answers this question for all finite groups and all choices.*
 
-The matrices $\begin{pmatrix}1&2\\0&1\end{pmatrix}$ and $\begin{pmatrix}1&0\\2&1\end{pmatrix}$ generate a copy of $F_2$ in $SL_2(\mathbb Z)$ **[published]**. So finitely many matrices in $SL_4(\mathbb Z)$ generate $P$. This answers questions of Rauzy ([Problem 19](https://arxiv.org/abs/2002.02541v2)) and of Dong and Rauzy ([Problem 6](https://arxiv.org/abs/2609.15378v1)). We found no earlier answer.
+The matrices $\begin{pmatrix}1&2\\0&1\end{pmatrix}$ and $\begin{pmatrix}1&0\\2&1\end{pmatrix}$ generate a copy of $F_2$ in $SL_2(\mathbb Z)$ **[published]** ([proof](../letters-and-rules.md)). So finitely many matrices in $SL_4(\mathbb Z)$ generate $P$. This answers questions of Rauzy ([Problem 19](https://arxiv.org/abs/2002.02541v2)) and of Dong and Rauzy ([Problem 6](https://arxiv.org/abs/2609.15378v1)). We found no earlier answer.
 
 ![Cards on a circle](pictures/finite-shadows.svg)
 
