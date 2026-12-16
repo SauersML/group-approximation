@@ -47,6 +47,19 @@ See [same-primes-different-neighbours](../../research/same-primes-different-neig
 - **Whether a group is amenable, if the spectrum is uncountable.** We do not know whether a group with only amenable primes is amenable. For full groups with minimal orbit closures this is the question whether the word "countably" can be left out in Test 2.
 - **Rates and algorithms.** Residual finiteness and finite presentation do not pass from a group to its primes, and a solvable word problem passes in neither direction: see [the table of properties](../../research/properties-decided-prime-by-prime.md).
 
+## Why this is not a branch
+
+We asked five things of a new branch: an object that can be defined in one sentence, a theorem about it that surprises, an answer to a question that somebody asked without knowing the object, a second use in an unrelated place, and an exact prediction that comes true. The space of primes does not pass all five. So the pages stay, and we do not call it a new branch of group theory. It is a tool for groups that are built over infinitely many places, not a new view of all groups.
+
+- **No clean second use.** For linear groups, hyperbolic groups and groups with NIP theory the primes are the finite list of direct factors. In Test 2 the primes gave the plan, but the proof runs without them.
+- **Much of the frame is old.** The Boolean algebra of direct factors is due to Fell and Tarski (1952), the sections over a space to Comer (1971, after Pierce), and uniqueness, for varieties, to Bigelow and Burris (1990). See the credits in [spectrum-of-a-group](../../research/spectrum-of-a-group.md).
+- **The best case is an outside question, and it was answered before.** Dey and Hanna Neumann asked in 1970 whether the direct product of two finitely generated Hopf groups is Hopf. (A group is *Hopf* if every surjective homomorphism from the group to itself is injective.) Tyrer Jones answered no in 1974; we think that the proof there has a mistake. We give a [proof with other groups](../../research/hopf-factors-with-a-product-that-is-not-hopf.md), and show that the product of two finitely generated Hopf groups with trivial centre is Hopf if one of them has only finitely many primes. (One AI reader; the repairs were not read again.) Here the topology decides something that the list of simple quotients does not. But the topology in the proof is that of the space of maximal normal subgroups, and the proof does not use our theorem on primes.
+- **No prediction that counts.** Two predictions about powers of branch groups were written down first and came true ([here](../../research/branch-group-isomorphisms-take-small-balls-to-balls.md)). They are about the boundary of a tree, not about the space of primes, and for one of them there was already a sketch of a proof.
+
+What would change this verdict: a question from outside whose answer needs the space of primes itself, with no shorter proof that avoids it.
+
+(This section was written after the AI reader had checked the page.)
+
 ## Who can use it
 
 People who work with topological full groups (Test 2 gives a class of systems beyond the minimal ones), people who study how far finite quotients determine a group (Test 3), and people who build groups as diagonal products of finite groups: the spectrum tells them what the limits are and that there are no other factors.
