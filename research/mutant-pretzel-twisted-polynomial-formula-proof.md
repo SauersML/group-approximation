@@ -41,11 +41,14 @@ them in the review of this route.
    be the successive differences. Put `α_0 = diag(-1, -1, 1, ..., 1)`, so `y = α_0 x α_0` and
    `(xy)^k x = y (xy)^k = τ α_0` with `τ = t^(m/p)`. Twist regions act by affine maps.
 2. Columns 2 and 4 each contribute `det(1 + τ^±1 α_0) det(1-y) / det(1-xy)`, which is `h` up to units.
-3. What remains is `det(D) det(X(x) - Y(y))` up to units, where
+3. What remains is `det(X(x) - Y(y)) / det(D)` up to units, where `D = X(x) - Y(x)`, that is
    `D = x^(2n) (1+x)^2 / ((1 - x^(2n)) (1 + x^(2n+1)) (x-1))`,
    `X(x) = (x + x^(2n)) / ((1 - x^(2n))(x-1))` and `Y(y) = (y - y^(2n+1)) / ((1 + y^(2n+1))(y-1))`.
-4. As `1 - α_0` has rank 2, this product is a `4 x 4` determinant with entries polynomial in `p` and `a` over
-   `Q(t)[T^±1]`. It equals `± T^-2 f g` in the four cases `a >= 3` odd, `a >= 3` even, `a = 1`, `a = 2`.
+4. As `1 - α_0` has rank 2, `X(x) - Y(y)` is `D` plus a matrix of rank at most 4. So this quotient is a
+   `4 x 4` determinant, with entries polynomial in `p` and `a` over `Q(t)[T^±1]`. It equals `± T^-2 f g` in the four cases `a >= 3` odd, `a >= 3` even, `a = 1`, `a = 2`.
+
+Correction, 2026-12-16: step 3 first said `det(D) det(X(x) - Y(y))`. That was the prover's slip in an edit
+made after the review; section 4 of the review has the quotient.
 
 **Check of the formula, evidence only.** `twisted.py` starts from the knot diagram, not from the
 presentation above. It computes the determinant modulo `1000003` at four values of `t` and compares

@@ -14,6 +14,8 @@ The converse is immediate. This is Fox's question, Problem 1.33 on Kirby's list.
 
 - Special cases do not imply this claim, so they are not routes into it. Settled in this graph:
   `slice-ribbon-for-three-strand-pretzel-knots`.
+- Four-strand pretzel knots: only `P(2n, m, -(2n±1), -m)` are left. Infinitely many of them are shown
+  not slice in `even-order-primes-obstruct-mutant-pretzel-sliceness`; the rest are undecided there.
 - Two-bridge knots: P. Lisca, as cited in arXiv:0706.3398, Section 1.
 - Candidate counterexample: T. Oliveira-Smith, arXiv:2603.23717 (24 March 2026), abstract: the
   knot `18_nh00000601` "is not known to be ribbon, is slice in the standard 4-ball", and it

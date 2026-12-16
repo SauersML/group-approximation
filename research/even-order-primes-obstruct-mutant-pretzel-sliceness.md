@@ -22,14 +22,16 @@ Indeed some prime `p | m` is `±3 (mod 8)`. Then `2` is a non-residue mod `p`, s
 
 **What is new.** Miller (arXiv:1502.05077, Theorem 1.4) proves this when `2` is a primitive root mod
 `p`. The first primes covered here and not there are `17, 41, 43, 97, 109, 113`; for example
-`P(18, 17, -19, -17)`. For `s = 1` her twisted polynomial is used unchanged; for `s = -1`, where she
-states an analogous result, the formula is derived in the proof. What is added is that every invariant
+`P(18, 17, -19, -17)`. For `s = 1` Miller's twisted polynomial is used unchanged; for `s = -1`,
+where the source states an analogous result, the formula is derived in the proof. What is added is that every invariant
 metabolizer is killed by all `Z/2` characters under the weaker condition.
-- Her footnote 7 says: "when 2 is not primitive mod p, this is not enough to obstruct sliceness for K".
-  Her example there has `p = 7`, where `2` has odd order `3`. When `2` has even order, one
+- Miller's footnote 7 says: "when 2 is not primitive mod p, this is not enough to obstruct sliceness for K".
+  The example there has `p = 7`, where `2` has odd order `3`. When `2` has even order, one
   polynomial that is not a norm is enough, by Step 2 of the proof.
-- No earlier proof was found in arXiv titles and abstracts on 2026-12-15. That is not a full literature
-  search, and the journal version of Miller's paper was not compared.
+- We found no earlier proof. Searched on 2026-12-15 and 16: arXiv titles and abstracts, and the web.
+  arXiv has only version 1 of Miller's paper. The journal version (J. Knot Theory Ramifications 26
+  (2017), no. 7, 1750041) and Miller's thesis (University of Texas, 2018) could not be read freely, so
+  neither was compared; the journal abstract only says that "many" of these knots are not slice.
 
 **What this theorem does not decide.** By Lecuona and Long (Miller, Theorem 1.3), every smoothly slice
 four-strand pretzel knot has parameters `{2n, -(2n±1), m, -m}` up to order, so the knots
