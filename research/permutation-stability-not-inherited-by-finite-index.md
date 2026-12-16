@@ -28,3 +28,5 @@ arXiv:1910.11722 (B. H. Neumann's groups, which are P-stable and locally finite 
 
 **Limits.** `Gamma` is not finitely presented (Bieri--Strebel, since it is infinite locally finite by `Z`). Finitely presented groups are not
 settled here, and neither is the converse, whether stability of a subgroup of finite index implies stability of the group.
+
+*Added on 16 December 2026.* For groups with property (T) and flexible P-stability both directions hold: `flexible-p-stability-is-virtual-for-kazhdan-groups`. Without property (T) the converse stays open here.

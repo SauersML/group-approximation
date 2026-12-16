@@ -50,6 +50,15 @@ Let `C(X)` be made from `X` in the same way. It is simply connected, and `G` act
 
 *Two warnings.* Without filling, `b_1(Y_n)/|Y_n|` tends to half the degree minus 1 and says nothing about the group. For finite covers of a fixed finite complex nothing has to be filled: this is Lück's theorem.
 
+## What the pictures do show: how they are made
+
+The table is about the group. One can also ask what the pictures themselves look like. Here there is a positive answer (added on 16 December 2026).
+
+- **When only finitely many symmetries of `X` fix a point,** all sufficiently good finite pictures of `X` are nearly unions of finite quotients of `X` if and only if every sofic approximation of `Aut(X)` can be corrected to true actions (`bare-pictures-near-quotients-iff-models-correctable`). This is so for free groups and surface groups, and it is false for `F_2 x Z`. When it is so, a bounded number of random looks tests whether a finite graph of any size is nearly such a union.
+- **The pictures of `SL(d,Z)`, `d >= 6`, and `Sp(2g,Z)`, `g >= 5`, are arithmetic,** given Thom's preprint: for each finite generating set, after blocks of a fixed finite size are merged, they are nearly unions of quotients by congruence subgroups (`finite-pictures-of-sl6z-are-arithmetic`). This includes the pictures that a nonsofic group of the table shares with a residually finite one.
+- **The blocks cannot be avoided:** for some generators of `SL(d,Z)`, `d >= 4` even, there are arbitrarily good pictures that stay far from all unions of quotients of the graph itself (`blocks-in-pictures-of-sl4z-can-be-twisted`; no preprint is used).
+- **The group up to finite mistakes:** if a group is graphically discrete, as `SL(d,Z)` is for `d >= 3`, then every finitely generated group with the same bare pictures is virtually isomorphic to it (Margolis, Shepherd, Stark, Woodhouse, arXiv:2303.04843v3, Proposition 3.9).
+
 ## What decides whether a graph is blind
 
 A group `G` has many Cayley graphs, and they differ very much in what they show.
@@ -65,6 +74,6 @@ The groups `Sp(2g,Z) x Z/m` and Deligne's extension of `Sp(2g,Z)` by `Z/m` have 
 
 ## Questions that remain
 
-1. Is there a finitely generated group none of whose Cayley graphs is a limit of finite graphs? A nonsofic group has at least one Cayley graph that is not such a limit. If a group has a finite normal subgroup with sofic quotient, some Cayley graph is a limit. By part 4 of `rigid-cayley-graph-is-approximable-iff-group-is-sofic` the answer is yes as soon as there is a finitely generated nonsofic group that has no finite normal subgroup other than 1 and is *graphically discrete* in the sense of Margolis, Shepherd, Stark and Woodhouse, arXiv:2303.04843: whenever it acts geometrically on a connected locally finite graph, the automorphism group of the graph is compact-by-discrete. We did not look for such a group.
+1. *(Answered; corrected on 16 December 2026.)* Is there a finitely generated group none of whose Cayley graphs is a limit of finite graphs? Yes, given the preprint of Sandhu and Thom, arXiv:2610.24836: the torsion-free hyperbolic group in the corollary of `blurred-finite-models-of-rigid-groups-are-exact`, a page by `ga-qi`. There even no connected graph of bounded degree that is quasi-isometric to the group is such a limit. An earlier version of this note called the question open. In general a nonsofic group has at least one Cayley graph that is not a limit of finite graphs, and a group with a finite normal subgroup and sofic quotient has at least one that is.
 2. Is surjunctivity visible in bare pictures? For hyperlinearity the answer is no if Dogon's announced theorem holds.
 3. Suppose that a unimodular locally compact group has one residually finite uniform lattice. Which conditions on the group make all uniform lattices sofic? A compact open normal subgroup, as in our example, is not enough.

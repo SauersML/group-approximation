@@ -26,3 +26,5 @@ index-two amalgams are nonsofic (Corollary B).
 
 **Not covered.** `SL(d,Z)` for `d = 3, 4, 5` and `Sp(2g,Z)` for `g = 2, 3, 4`. The section "Work in preparation" announces `d ≥ 4` and `g ≥ 3`,
 without proof. The cases `SL(3,Z)` and `Sp(4,Z)` are not announced.
+
+**Consequences for commensurable groups and for pictures without labels.** The theorem passes to all groups commensurable with these groups (`flexible-p-stability-is-virtual-for-kazhdan-groups`). It describes the finite graphs that look like a Cayley graph of such a group at almost all places, without labels: `finite-pictures-of-sl6z-are-arithmetic`.
