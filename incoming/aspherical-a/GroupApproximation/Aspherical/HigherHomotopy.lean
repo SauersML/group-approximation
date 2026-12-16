@@ -12,9 +12,10 @@ space is aspherical if it is connected and has this property.
 * `HigherHomotopyTrivial.of_contractible`, `HigherHomotopyTrivial.of_dominated`,
   `HigherHomotopyTrivial.of_homotopyEquiv`: contractible spaces have the property, and it passes
   along homotopy equivalences.
-* `connectedSpace_and_higherHomotopyTrivial`: a space with a contractible covering space is
-  aspherical.  `connectedSpace_and_higherHomotopyTrivial_of_action` is the case of the quotient by
-  a group action.
+* `connectedSpace_and_higherHomotopyTrivial`: if a connected covering space of `X` has the property,
+  then `X` is aspherical.  `connectedSpace_and_higherHomotopyTrivial_of_action` is the case of the
+  quotient by a group action, and `connectedSpace_and_higherHomotopyTrivial_of_contractible` that of
+  a contractible covering space.
 
 Mathlib defines the homotopy groups by maps of the cube `N → I` that send the boundary to the base
 point.  Two facts about the cube carry the proofs: its boundary is connected if `N` has at least two
@@ -56,10 +57,10 @@ theorem isPreconnected_boundary [Nontrivial N] : IsPreconnected (Cube.boundary N
   obtain ⟨j, hj⟩ := exists_ne i
   have h0 : (0 : N → I) ∈ {z : N → I | z j = 0} := (rfl : (0 : N → I) j = 0)
   have hy : y ∈ {z : N → I | z i = y i} := (rfl : y i = y i)
-  have h1 : Function.update (0 : N → I) i (y i) ∈ {z : N → I | z i = y i} :=
-    Function.update_self i (y i) (0 : N → I)
-  have h2 : Function.update (0 : N → I) i (y i) ∈ {z : N → I | z j = 0} :=
-    Function.update_of_ne hj (y i) (0 : N → I)
+  have e1 : Function.update (0 : N → I) i (y i) i = y i := Function.update_self i (y i) _
+  have e2 : Function.update (0 : N → I) i (y i) j = 0 := Function.update_of_ne hj (y i) _
+  have h1 : Function.update (0 : N → I) i (y i) ∈ {z : N → I | z i = y i} := e1
+  have h2 : Function.update (0 : N → I) i (y i) ∈ {z : N → I | z j = 0} := e2
   refine ⟨{z : N → I | z i = y i} ∪ {z : N → I | z j = 0}, ?_, Or.inr h0, Or.inl hy,
     IsPreconnected.union _ h1 h2 (isPreconnected_face i (y i)) (isPreconnected_face j 0)⟩
   rintro z (hz | hz)
@@ -422,20 +423,25 @@ theorem of_contractible [ContractibleSpace X] : HigherHomotopyTrivial X := by
 
 end HigherHomotopyTrivial
 
-/-- A space with a contractible covering space is aspherical: it is connected, and its homotopy
-groups in degree at least two vanish. -/
-theorem connectedSpace_and_higherHomotopyTrivial [ContractibleSpace E] {p : E → X}
+/-- Let `E` be connected, with vanishing homotopy groups in degree at least two.  If `E` is a
+covering space of `X`, then `X` is aspherical: it is connected and its homotopy groups in degree at
+least two vanish. -/
+theorem connectedSpace_and_higherHomotopyTrivial [ConnectedSpace E] (h : HigherHomotopyTrivial E)
+    {p : E → X} (hp : IsCoveringMap p) (hs : Function.Surjective p) :
+    ConnectedSpace X ∧ HigherHomotopyTrivial X :=
+  ⟨hs.connectedSpace hp.continuous, HigherHomotopyTrivial.of_isCoveringMap hp hs h⟩
+
+/-- The same for the quotient by a group action whose translates of small open sets are disjoint. -/
+theorem connectedSpace_and_higherHomotopyTrivial_of_action [ConnectedSpace E]
+    (h : HigherHomotopyTrivial E) {G : Type*} [Group G] [MulAction G E] {p : E → X}
+    (hp : IsQuotientCoveringMap p G) : ConnectedSpace X ∧ HigherHomotopyTrivial X :=
+  connectedSpace_and_higherHomotopyTrivial h hp.isCoveringMap hp.surjective
+
+/-- A space with a contractible covering space is aspherical. -/
+theorem connectedSpace_and_higherHomotopyTrivial_of_contractible [ContractibleSpace E] {p : E → X}
     (hp : IsCoveringMap p) (hs : Function.Surjective p) :
     ConnectedSpace X ∧ HigherHomotopyTrivial X :=
-  ⟨hs.connectedSpace hp.continuous, HigherHomotopyTrivial.of_isCoveringMap hp hs
-    (HigherHomotopyTrivial.of_contractible E)⟩
-
-/-- The quotient of a contractible space by a group action whose translates of small open sets are
-disjoint is aspherical. -/
-theorem connectedSpace_and_higherHomotopyTrivial_of_action [ContractibleSpace E] {G : Type*}
-    [Group G] [MulAction G E] {p : E → X} (hp : IsQuotientCoveringMap p G) :
-    ConnectedSpace X ∧ HigherHomotopyTrivial X :=
-  connectedSpace_and_higherHomotopyTrivial hp.isCoveringMap hp.surjective
+  connectedSpace_and_higherHomotopyTrivial (HigherHomotopyTrivial.of_contractible E) hp hs
 
 end
 
