@@ -60,6 +60,6 @@ The main ingredient of part 2 is Theorem 3.12 of A. Jaikin-Zapirain, "Free group
 
 ## Questions
 
-1. Which finite geometries occur among the elements of free groups? In particular, does the theorem of Pappus hold for them? In a projective plane over a skew field it holds only if the skew field is commutative.
+1. Which finite geometries occur among the elements of free groups? (Answered in part: the theorem of Pappus fails for nine short words, so elements of free groups are not vectors over a commutative field; see `pappus-fails-for-elements-of-free-groups`.)
 2. What is the smallest number that plays the role of `r(A)` in a surface group? Is it the smallest value of `1 + b(H)` over the nontrivial finitely generated subgroups `H` that contain `A`, where `b` is the first L²-Betti number? (Compare Conjecture 4 in the paper of Jaikin-Zapirain, on locally indicable groups.)
 3. Is there a proof of the theorem of Sylvester and Gallai for free groups with graphs only?

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" font-family="Helvetica, Arial, sans-serif" fill="#222">
+<title>The figure of Pappus for nine words of a free group: the ninth line is broken</title>
+<rect width="1000" height="520" fill="#ffffff"/>
+<path d="M70.0 105.0 L600.0 44.0" stroke="#6b7280" stroke-width="3" fill="none"/>
+<path d="M70.0 420.0 L600.0 478.0" stroke="#6b7280" stroke-width="3" fill="none"/>
+<path d="M70.0 105.0 L300.0 445.0" stroke="#2b7bba" stroke-width="2.4" fill="none"/>
+<path d="M330.0 75.0 L70.0 420.0" stroke="#2b7bba" stroke-width="2.4" fill="none"/>
+<path d="M70.0 105.0 L600.0 478.0" stroke="#2b7bba" stroke-width="2.4" fill="none"/>
+<path d="M600.0 44.0 L70.0 420.0" stroke="#2b7bba" stroke-width="2.4" fill="none"/>
+<path d="M330 75 Q440.2 141.6 600 478" stroke="#2b7bba" stroke-width="2.4" fill="none"/>
+<path d="M600 44 Q455.2 173.6 300 445" stroke="#2b7bba" stroke-width="2.4" fill="none"/>
+<path d="M182.3 271.0 L292.9 261.9" stroke="#c23b4a" stroke-width="3" fill="none" stroke-dasharray="7 6"/>
+<path d="M292.9 261.9 L506.6 244.2" stroke="#c23b4a" stroke-width="3" fill="none" stroke-dasharray="7 6"/>
+<circle cx="70" cy="105" r="7" fill="#222"/>
+<circle cx="330" cy="75" r="7" fill="#222"/>
+<circle cx="600" cy="44" r="7" fill="#222"/>
+<circle cx="70" cy="420" r="7" fill="#222"/>
+<circle cx="300" cy="445" r="7" fill="#222"/>
+<circle cx="600" cy="478" r="7" fill="#222"/>
+<circle cx="182.3" cy="271.0" r="8" fill="#c23b4a"/>
+<circle cx="292.9" cy="261.9" r="8" fill="#c23b4a"/>
+<circle cx="452.6" cy="209.0" r="8" fill="#c23b4a"/>
+<text x="70.0" y="87.0" font-size="20" text-anchor="middle" style="fill:#222" font-style="italic" font-weight="bold">x</text>
+<text x="330.0" y="57.0" font-size="20" text-anchor="middle" style="fill:#222" font-style="italic" font-weight="bold">zy</text>
+<text x="594.0" y="30.0" font-size="20" text-anchor="middle" style="fill:#222" font-style="italic" font-weight="bold">(zy)<tspan dy="-7" font-size="13">&#8722;1</tspan><tspan dy="7">x</tspan></text>
+<text x="70.0" y="454.0" font-size="20" text-anchor="middle" style="fill:#222" font-style="italic" font-weight="bold">y</text>
+<text x="300.0" y="479.0" font-size="20" text-anchor="middle" style="fill:#222" font-style="italic" font-weight="bold">x(yz)<tspan dy="-7" font-size="13">&#8722;1</tspan><tspan dy="7"></tspan></text>
+<text x="592.0" y="512.0" font-size="20" text-anchor="middle" style="fill:#222" font-style="italic" font-weight="bold">xz<tspan dy="-7" font-size="13">&#8722;1</tspan><tspan dy="7"></tspan></text>
+<text x="164.3" y="278.0" font-size="20" text-anchor="end" style="fill:#c23b4a" font-style="italic" font-weight="bold">yz</text>
+<text x="292.9" y="295.9" font-size="20" text-anchor="middle" style="fill:#c23b4a" font-style="italic" font-weight="bold">z<tspan dy="-7" font-size="13">&#8722;1</tspan><tspan dy="7">x</tspan></text>
+<text x="470.6" y="210.0" font-size="20" text-anchor="start" style="fill:#c23b4a" font-style="italic" font-weight="bold">c</text>
+<text x="668.0" y="120.0" font-size="20" text-anchor="start" style="fill:#222" font-weight="bold">Pappus fails for words</text>
+<text x="668.0" y="154.0" font-size="16.5" text-anchor="start" style="fill:#222">Nine elements of a free group. Three of</text>
+<text x="668.0" y="179.0" font-size="16.5" text-anchor="start" style="fill:#222">them are on a line if they lie in a</text>
+<text x="668.0" y="204.0" font-size="16.5" text-anchor="start" style="fill:#222">subgroup with two generators.</text>
+<text x="668.0" y="242.0" font-size="16.5" text-anchor="start" style="fill:#2b7bba">Eight lines of the figure exist. The</text>
+<text x="668.0" y="267.0" font-size="16.5" text-anchor="start" style="fill:#c23b4a">last three points (red) should be on</text>
+<text x="668.0" y="292.0" font-size="16.5" text-anchor="start" style="fill:#c23b4a">a line, but they are not:</text>
+<text x="668.0" y="330.0" font-size="16.5" text-anchor="start" style="fill:#c23b4a">c = z [(yz)<tspan dy="-7" font-size="13">&#8722;1</tspan><tspan dy="7">, z</tspan><tspan dy="-7" font-size="13">&#8722;1</tspan><tspan dy="7">x] z</tspan><tspan dy="-7" font-size="13">&#8722;1</tspan><tspan dy="7"></tspan></text>
+<text x="668.0" y="368.0" font-size="16.5" text-anchor="start" style="fill:#222">is a conjugate of the commutator</text>
+<text x="668.0" y="393.0" font-size="16.5" text-anchor="start" style="fill:#222">of the two other red points.</text>
+</svg>

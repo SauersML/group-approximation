@@ -69,3 +69,12 @@ So we expect: *the theorem of Pappus holds for the elements of a group if and on
 *The test for 4.* All hexagons whose six corners are among the 87 points given by words of length at most 3 in three letters. The three meeting points may be any elements of the group. They are computed with foldings of graphs, without any skew field.
 
 *What would prove us wrong.* One hexagon in a free group whose three meeting points are elements and do not lie on one line. Prediction 4 would also be empty if no such hexagons existed; we know a few on paper.
+
+## Results of the second round (ga-flows)
+
+**16 December, 11:10. Prediction 4 is wrong, prediction 5 is true but misses the point.** See [pappus-fails-for-elements-of-free-groups](../research/pappus-fails-for-elements-of-free-groups.md). One fresh reader found the proof correct.
+
+- *The test.* Among the hexagons with corners of length at most 3 there are 3576 for which all three meeting points are elements of the group. In 3216 of them Pappus holds, in 360 it fails.
+- *The reason.* In the shortest example the three meeting points are `p`, `q` and `z[p⁻¹, q]z⁻¹`. The third one is on the line of the two others only if `p` and `q` commute.
+- *The theorem.* The theorem of Pappus fails for the elements of **every** group in our setting with rank at least 3. So commutative points do not help, and the expected "if and only if" is false. Prediction 5 follows, though with other elements than the nine we had in mind.
+- *What we learned.* The mistake was to look only at coordinates that are powers of one element. Other elements of the same line have coordinates that do not commute. As a gain we know now that the vectors of this branch cannot be replaced by vectors over a commutative field, once the rank is at least 3.
