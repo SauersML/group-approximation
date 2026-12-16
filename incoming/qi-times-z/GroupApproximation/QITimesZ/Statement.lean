@@ -3,12 +3,13 @@ import Mathlib
 /-!
 # A finitely generated group quasi-isometric to its product with the integers: the statement
 
-M. Bestvina, *Questions in Geometric Group Theory* (version of July 2004), Question 11.6, due to
-M. Bridson: "Is `G × Z` quasi-isometric to `G` for `G` = Thompson's group? Any f.g. group?"
+M. Bestvina, *Questions in Geometric Group Theory* (version of July 2004), Question 11.6, attributed
+there to M. Bridson: "Is `G × Z` quasi-isometric to `G` for `G` = Thompson's group? Any f.g. group?"
 
 We read the second part as: is there any finitely generated group `G` that is quasi-isometric to
-`G × ℤ`?  The answer is yes (`Main.lean`).  Nothing is said about the first part, Thompson's
-group `F`.
+`G × ℤ`?  Read as "for every finitely generated group", the answer is no, already for the trivial
+group.  The answer to our reading is yes (`Main.lean`).  Nothing is said about the first part, on
+Thompson's group (usually `F`).
 
 This file fixes the words and states the theorem.  It proves nothing.
 
@@ -16,8 +17,10 @@ This file fixes the words and states the theorem.  It proves nothing.
   value `g`, and `wordDist S g h = wordLength S (g⁻¹ h)` is the word metric.
 * `IsQuasiIsometry` is the usual definition: distances are kept up to a factor and a constant, and
   every point of the target is near the image.
-* `QuasiIsometric G H`: for word metrics of finite generating sets there is a quasi-isometry.
-* `BridsonQuestion` is the question.
+* `QuasiIsometric G H`: for word metrics of finite generating sets there is a quasi-isometry.  It
+  does not matter which finite generating sets one takes, because two word metrics of one group
+  differ at most by a constant factor.
+* `BridsonQuestion` is the question, in our reading.
 * `StrongAnswer` says more: for *all* finite generating sets there is a *bijection* that changes
   distances at most by a constant factor.
 -/
@@ -47,8 +50,8 @@ def QuasiIsometric (G H : Type*) [Group G] [Group H] : Prop :=
     Subgroup.closure (T : Set H) = ⊤ ∧
       ∃ f : G → H, IsQuasiIsometry (wordDist (S : Set G)) (wordDist (T : Set H)) f
 
-/-- **Bridson's question**, second part: is some finitely generated group quasi-isometric to its
-product with the integers? -/
+/-- **Bridson's question**, second part, in our reading: is some finitely generated group
+quasi-isometric to its product with the integers? -/
 def BridsonQuestion : Prop :=
   ∃ (G : Type) (_ : Group G), Group.FG G ∧ QuasiIsometric G (G × Multiplicative ℤ)
 
