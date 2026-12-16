@@ -26,12 +26,13 @@ and Collins asked whether every finite quantum group that is obtained from a sym
   stable under twisting, with a twist of another Hopf algebra. In December 2026 Zixuan He showed that Nikshych's Hopf
   algebras of dimension `4p²` are not quantum permutation algebras (https://doi.org/10.5281/zenodo.24802647); they are
   not twists of finite groups.
-* **An earlier remark in the same direction.** *On the maximality conjecture for quantum permutation groups* (1 November
-  2026, https://doi.org/10.5281/zenodo.23858973, by T. Banica and an AI system), Remark 4.2, says that the twist of
-  `S_N`, `N = n²`, by an abelian group that is regular on all `N` points, with a nondegenerate cocycle, is not a quantum
-  permutation group. The reason given is that this twist acts on a matrix algebra in place of the `N` points; actions on
-  other finite sets are not discussed, and for `N = 4` the twist is an ordinary group. The twists here are different
-  ones: the four-group moves only four points.
+* **A statement of 1 November 2026.** *On the maximality conjecture for quantum permutation groups* (T. Banica and an
+  AI system, https://doi.org/10.5281/zenodo.23858973), Section 4.1, says that a twist of `S_N` by an abelian subgroup
+  can be a quantum permutation group only if the twisted algebra of functions on the `N` points is commutative. Read
+  literally, this includes the twists used here. No argument is given for actions on other finite sets, and that is
+  what is proved here for `n ≥ 7`. Remark 4.2 there is the case of an abelian group that is regular on all `N = n²`
+  points, with a nondegenerate cocycle. For `N = 4` that twist is an ordinary group (Theorem 3.3 of the paper of 30
+  November 2026).
 * **The steps of the proof.** Turning an action of the twisted group back into an action of the ordinary group on a
   noncommutative algebra is the usual correspondence between a Hopf algebra and its twist. That a group of
   permutations with enough short cycles contains the alternating group goes back to Camille Jordan; the special case
@@ -51,7 +52,7 @@ T. Banica, J. Bichon, B. Collins, *Quantum permutation groups: a survey*, [arXiv
 For `n ≤ 4` the answer is yes by print: for `n ≤ 3` by Remark 7.5 of
 [arXiv:1104.1400](https://arxiv.org/abs/1104.1400), for `n = 4` by the list of quantum groups that act on four points in
 Section 16 of the survey. No earlier proof for larger `n` was found (searched on 16 December 2026); the closest text is
-the remark of 1 November 2026 described above.
+the statement of 1 November 2026 described above, for which no proof is given.
 
 ## The statement
 

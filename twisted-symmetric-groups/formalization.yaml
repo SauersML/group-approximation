@@ -20,9 +20,11 @@ project:
     contains all even permutations. It follows that the even permutations act
     trivially. The closest earlier results are the finite quantum groups of
     Banica, Bichon and Natale (2011) that are not quantum permutation groups;
-    they are not twists of S_n. A remark of 1 November 2026 (zenodo.23858973,
-    Remark 4.2) says of other twists of S_N that they are not quantum
-    permutation groups, with a reason that covers one action only. For n at most
+    they are not twists of S_n. A paper of 1 November 2026 (zenodo.23858973,
+    Section 4.1) says, without an argument for actions on other finite sets,
+    that a twist of S_N by an abelian subgroup can be a quantum permutation
+    group only if the twisted algebra of functions on the N points is
+    commutative; read literally, this includes the twists used here. For n at most
     4 the answer is yes by print;
     nothing is said here about n = 5 and 6 or about twists by other subgroups.
     Nothing is assumed; the axioms are propext, Classical.choice and Quot.sound.
@@ -54,7 +56,7 @@ sources:
       quantum permutation groups, trivial quantum permutation envelopes and
       actions of discrete quantum groups on classical spaces, and the texts
       listed below as opened were read. No earlier proof was found; the closest
-      text is the remark of 1 November 2026 listed below. Not
+      text is the statement of 1 November 2026 listed below, given without proof. Not
       opened: the journal version of arXiv:1104.1400 (Adv. Math. 229), J.
       Bichon's paper of 2000 on twists of S_n by disjoint transpositions, and
       the paper of Nikshych. This is not a priority claim. The authors were not
@@ -119,14 +121,17 @@ sources:
     year: "2026"
     type: paper
     id: "https://doi.org/10.5281/zenodo.23858973"
-    location: "Remark 4.2, p. 18 (1 November 2026)"
+    location: "Section 4.1 and Remark 4.2, p. 18 (1 November 2026)"
     relationship: background
     note: >-
-      Opened. An AI system is a co-author there. The remark says that the twist
-      of S_N, N = n^2, by an abelian group that is regular on all N points, with
-      a nondegenerate cocycle, is not a quantum permutation group. The reason
-      given is about one action only; for N = 4 the twist is an ordinary group.
-      The twists here are different ones.
+      Opened. An AI system is a co-author there. Section 4.1 says that a twist
+      of S_N by an abelian subgroup can be a quantum permutation group only if
+      the twisted algebra of functions on the N points is commutative. Read
+      literally, this includes the twists used here. No argument is given for
+      actions on other finite sets. Remark 4.2 is the case of an abelian group
+      that is regular on all N = n^2 points, with a nondegenerate cocycle; for N
+      = 4 that twist is an ordinary group, by Theorem 3.3 of the paper of 30
+      November 2026.
 
   - title: "The quantum permutation envelope of Nikshych's H_p"
     authors: ["Zixuan He"]
@@ -194,7 +199,7 @@ alignment:
     - source: "Banica, Bichon, Collins 2006, Section 15, question (2), p. 15"
       lean: TwistedSymmetricGroups.main_result
       module: TwistedSymmetricGroups.Challenge
-      status: "proof written, not yet compiled"
+      status: proved
       note: >-
         The first part is the negation of the question for all n together. The
         second part gives a counterexample for every n at least 7.
