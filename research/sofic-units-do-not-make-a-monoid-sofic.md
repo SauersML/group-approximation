@@ -31,7 +31,14 @@ T. Ceccherini-Silberstein and M. Coornaert, *On sofic monoids*, arXiv:1304.4919v
 
 **How hard the answers are.** They are short. A reader who knows the pair of Kun and Thom, and their remark that the action of `G` on `G/Γ` is not sofic, can write down the answer to Question 5.3 in about ten lines: define `M` as above; in a sofic model on `Y`, most points `s` of `Y` give a map `x ↦ f_x(s)` that is injective on a given finite part of `X` and satisfies `f_x(f_g(s)) = f_{xg}(s)`, so the action of `G` on `X` would be sofic. This is the second proof in the route. Question 5.2 needs in addition that the largest normal subgroup of `G` inside `Γ` is finite, a matrix computation of a few lines (item 4). Right soficity, and with it the difference between left and right soficity, is an explicit finite model, also about ten lines (item 3). All the depth is in the theorem of Kun and Thom. This page adds only the monoid.
 
-**Trust.** Item 2 rests on Kun and Thom, arXiv:2608.06222v3, Theorems E and 4.1, an unrefereed preprint of 2026. The other items are elementary. For `q = 2`, `r = d = 3` this repository has a Lean file, `GroupApproximation/CommutingSoficActions/KunThomCosetAction.lean`, whose statement is that the action of `G` on `G/Γ` is not sofic; the second proof in the route deduces item 2 from that statement. The step from monoids to actions is not formalized, and we did not build the file or inspect its axioms for this claim.
+**Trust.** Item 2 rests on Kun and Thom, arXiv:2608.06222v3, Theorems E and 4.1, an unrefereed preprint of 2026. The other items are elementary.
+
+**In Lean 4 since 16 December 2026**, for `q = 2`, `r = d = 3`, with no hypothesis and only the axioms propext, Classical.choice and Quot.sound (commit 5c346f091). `GroupApproximation/SurjunctiveNonsofic/NonsoficMonoid.lean` contains
+- items 1, 2 and 4: `exists_fg_not_isSoficMonoid`;
+- the answers to Questions 5.3 and 5.2: `not_forall_isSoficMonoid` and `not_forall_isSoficMonoid_of_orbitStabiliser`;
+- items 2 and 3 together: `exists_fg_isSoficMonoid_op_not_isSoficMonoid`, and `exists_fg_rightSofic_not_leftSofic` with the definition of Ceccherini-Silberstein and Coornaert. That the two definitions agree is `isSoficMonoid_iff_hamming`.
+
+The nonsofic action of Kun and Thom is proved there too, so in this case nothing rests on an unrefereed text. Not in Lean: other values of `q`, `r`, `d`. The statements were compared with the printed questions by a second AI agent; no human expert has read them.
 
 **What it does not say.** Question 5.4 of the same paper, whether soficity depends only on the units and their right translation action, is not answered by this example: here the failure comes from the right action alone. The answer is no, by another example, see `soficity-of-monoids-depends-on-nonunit-products`. That example also answers Questions 5.2 and 5.3, without the theorem of Kun and Thom. The monoid `M` is far from cancellative; a nonsofic group is a cancellative nonsofic monoid, so
 the remark in arXiv:1304.4919 that such an example would be interesting is answered by the nonsofic groups themselves.
