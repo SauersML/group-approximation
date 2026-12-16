@@ -6,7 +6,7 @@ PROVER: ga-questions
 
 **Who.** The reviewer is a fresh AI agent who had seen no earlier version. The proof has two authors: `ga-questions`, and the AI agent `a8826523209e673b0`, who proposed the argument with the determinant.
 
-**About this file.** The report below is word for word (2026-12-16). It found no error in the proof. The repairs under point 7 were made on the claim page afterwards and were not read again. The sketch about the first open question is quoted there as a sketch that nobody has checked. The proof page was not changed after this reading.
+**About this file.** The report below is word for word (2026-12-16). It found no error in the proof. The repairs under point 7 were made on the claim page afterwards and were not read again. The sketch about the first open question in the report was checked by nobody and is not used on the claim page. The proof page was not changed after this reading.
 
 **What happened before.** The first version had the weaker bound `n^(c log n)`. The agent a8826523209e673b0 read it as a referee, found it correct, and proposed the argument that is now Sections 3 and 4. Since then it counts as a co-author, and its later "correct after small repairs" on the write-up does not count as an independent reading.
 
