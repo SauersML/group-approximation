@@ -4,6 +4,8 @@ A field guide, 16 December 2026. For readers who know what a group is.
 
 For a long time there was one method for almost everything: replace the infinite group by something finite that is right about any finitely many products, up to a small error; count there; carry the answer back. In 2026 groups were found for which this is impossible. So how can we study them at all?
 
+*In a hurry? [At the crossroads](crossroads-for-infinite-groups.md) is one page with ten questions, and what an answer to each of them buys.*
+
 **Short answer: the way one studies an animal that does not fit into a cage. Watch what it does.** Let it order things, walk on trees, fill space with tiles, carry robots, solve puzzles. None of this needs a finite model. This page goes through thirteen tools. For each: what it sees, what it cannot see, one theorem, and one group without finite models on which it still works.
 
 **Words.** *Finite models* are here permutations of finite sets, or unitary matrices of finite size, that multiply almost like the group and keep different elements apart, with errors measured on average. A group is *sofic* if permutations can do this, and *hyperlinear* if matrices can. Sofic groups are hyperlinear. (For a much wider notion, all finite groups with all reasonable distances, nobody knows a group without models. So the title is a little bold.) *Amenable* means that one can take fair averages over the group. Amenable groups are sofic.
