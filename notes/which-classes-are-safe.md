@@ -4,7 +4,7 @@ Since the summer of 2026 we know groups that are not sofic, not hyperlinear, not
 
 *Sofic*: every finite piece of the group can be imitated by permutations of a finite set, up to a small share of errors. *Hyperlinear*: the same with unitary matrices and errors measured on average. *MF*: the same with unitary matrices and errors measured in the operator norm. Sofic groups are hyperlinear ([Pestov's guide](https://arxiv.org/abs/0804.3968)). MF neither follows from the other two nor implies them ([all combinations](../research/sofic-hyperlinear-mf-and-mf-with-traces-have-eight-regions.md)).
 
-Checked on 16 December 2026.
+Checked on 16 December 2026. A second page sorts the properties by the reason for the answer and says where an obstacle is known: [what else can a group be that finite systems cannot imitate?](which-properties-can-a-bad-group-have.md)
 
 ## How to read the table
 
@@ -53,7 +53,7 @@ Links go to pages of this repository, which name the original authors, or to arX
 | Property (T) | some are not: same group | some are not: same group | some are not: same group |
 | Free-by-(residually finite) | [some are not](../research/fg-nonhyperlinear-free-abelian-by-rf-kazhdan.md) | [some are not](../research/fg-nonhyperlinear-free-abelian-by-rf-kazhdan.md): Zeng, preprint | *not checked* in general; all, if the group acts on a tree and the free kernel acts freely ([here](../research/free-generalized-wreath-over-residually-finite-group-is-mf.md)) |
 | Finite exponent | [some are not](../research/ersoy-nonsofic-tarski-monsters.md): Ersoy, preprint | [**open**](../research/hyperlinear-fg-bounded-exponent-groups-are-finite.md), even whether every infinite finitely generated one fails | [**open**](../research/infinite-fg-bounded-exponent-groups-are-non-mf.md), same |
-| No nonabelian free subgroup | [some are not](../research/ersoy-nonsofic-tarski-monsters.md): Ersoy, preprint; groups of finite exponent contain no free subgroup | *not checked* | [some are not](../research/nested-group-nonamenable-without-free-subgroups.md) †, even a bi-orderable sofic one |
+| No nonabelian free subgroup | [some are not](../research/ersoy-nonsofic-tarski-monsters.md): Ersoy, preprint; groups of finite exponent contain no free subgroup | *no answer found*; the copying criteria of this repository [cannot give one](../research/three-rooms-contain-a-free-group.md) | [some are not](../research/nested-group-nonamenable-without-free-subgroups.md) †, even a bi-orderable sofic one |
 | Torsion-free | some are not: Fournier-Facio, [arXiv:2608.02025](https://arxiv.org/abs/2608.02025), preprint | [some are not](../research/fp-torsion-free-nonhyperlinear-group-of-cd-at-most-three.md) | [some are not](../research/torsion-free-finitely-presented-non-mf.md) |
 | Unique products | [some are not](../research/unique-product-non-sofic-group.md) † | [some are not](../research/left-orderable-group-that-is-not-hyperlinear.md) †: left-orderable groups have unique products | [some are not](../research/left-orderable-group-that-is-not-mf.md) †: same reason |
 | Left-orderable; also finitely presented | [some are not](../research/fp-left-orderable-group-that-is-not-hyperlinear.md) † | [some are not](../research/fp-left-orderable-group-that-is-not-hyperlinear.md) † | [some are not](../research/left-orderable-group-that-is-not-mf.md) †‡ |

@@ -44,6 +44,8 @@ If moreover `G` is finitely generated and is the normal closure of `[A,A]`, ever
   Neither the lamps nor the central element are used here: the moves of places alone generate a group that satisfies (1), (2) and (3). The central element is used in the short proof to exclude MF groups as well.
 - **A form that is easy to check (added 2026-12-16).** Let `p_1^2 = 1`, let `w_1 = 1, w_2, w_3, ...` be elements of `A`, and put `p_k = w_k p_1 w_k^{-1}` and `b_k = p_k (m b m) p_k` for `b` in `A`. Suppose that `b_k` lies in `A` and commutes with `p_j` for all `j != k`. Then (2) holds with `q_j = p_j m`, the zoom `u = m p_1` is inverted by `m`, and `g_k = (u w_k^{-1})^{-1} = w_k p_1 m` satisfies `g_k b g_k^{-1} = b_k`, because `w_k` commutes with `m A m`. So for groups of this kind only the price of the copies has to be checked.
 
+**Where it never applies (added 2026-12-16).** `three-rooms-contain-a-free-group`: every group with a mirror and three rooms contains a free group of rank 2 and is not hyperbolic. So this criterion never gives a torsion group, a group with a law or a hyperbolic group.
+
 ## Two ingredients, each harmless alone
 
 Condition (2) is a paradox: for each `i`, the inverse of `q_i` blows the contents of room `i` up to a whole half, while the contents of all other rooms fit into the other half. Condition (3) is cheap copying.

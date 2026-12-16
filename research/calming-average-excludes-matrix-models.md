@@ -30,6 +30,8 @@ If moreover `G` is finitely generated and is the normal closure of `[A,A]`, ever
 
 (3) speaks about honest unitary representations of `G` only. No matrices and no errors occur in it.
 
+**Where it never applies (added 2026-12-16).** `three-rooms-contain-a-free-group`: every group with a mirror and three rooms contains a free group of rank 2 and is not hyperbolic. So this criterion never gives a torsion group, a group with a law or a hyperbolic group.
+
 **Amenable groups are safe.** If (1), (2) and (3) hold, then `A` does not have the Haagerup property; in particular `A` is not amenable. This is a direct consequence of the hypotheses, without matrix models; the proof is at the end of the route. The reader of this page found it, as a test of the criterion.
 
 **Status.** Proved in `calming-average-excludes-matrix-models-proof`. One AI agent of the project who had not seen it before redid every step by hand and found it correct after small repairs; these are included and were not read again. No human expert has read it.
