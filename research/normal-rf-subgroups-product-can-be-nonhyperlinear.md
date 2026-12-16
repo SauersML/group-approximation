@@ -22,6 +22,10 @@ Consequently `P` has no largest normal sofic subgroup and no largest normal hype
 if N1, N2 ⊳ G are two normal sofic (respecively hyperlinear) subgroups of G, then the group N1N2 is sofic (resp., hyperlinear)."
 The permanence property fails, already for residually finite `N_1`, `N_2`.
 
+**How hard the answer is.** It is short: a reader who knows the group of Kun and Thom can write it down in about ten lines. Let `Γ < G` be their pair, let `G × G` act on the cosets of the diagonal copy
+of `Γ`, and let `P` be the permutational wreath product with lamps `Z/2`. Each factor of `G × G` acts freely, so each `N_i` is an ordinary wreath product of an elementary abelian 2-group by `G`, which is residually finite because `G` is (Gruenberg, 1957).
+The diagonal copy of `G` has an orbit isomorphic to `G/Γ`, so `P` contains the group of Kun and Thom. All the depth is in the theorem that this group is not sofic, and in the later theorem that it is not hyperlinear. This page adds only the choice of the action.
+
 **Trust.** The nonsofic half rests on Kun and Thom, arXiv:2608.06222v3, Theorems A and E. The nonhyperlinear half rests on
 `kun-thom-wreath-family-is-not-hyperlinear`, hence on the theorem of Liu and the normalization theorem of Thom. These are unrefereed preprints of 2026. The step from them to this statement is short and
 is proved in full in `normal-rf-subgroups-product-can-be-nonhyperlinear-proof`.
