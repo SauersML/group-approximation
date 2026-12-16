@@ -16,6 +16,8 @@ distinct_from:
 
 - Yes if the Julia set is not the whole sphere: Matte Bon, Nekrashevych and Zheng ([arXiv:2305.14545v4](https://arxiv.org/abs/2305.14545v4), p. 2), more generally for sub-hyperbolic functions. Polynomials were done before by Bartholdi, Kaimanovich and Nekrashevych ([arXiv:0802.2837v1](https://arxiv.org/abs/0802.2837v1), p. 3).
 - Yes for some functions whose Julia set is the whole sphere: if `f` comes from multiplication by a number on a torus, divided by the symmetry `v -> -v`, the group contains `Z^2` with index 2 (Proposition 5.7 of the paper that asks the question). Other quotients of a torus give other finite extensions of `Z^2`, for example with index 4 for `(z^2-2)/z^2` (p. 31 there).
-- For all other functions with the whole sphere as Julia set we know no answer.
+- For all other functions with the whole sphere as Julia set we know no answer. The graphs of the action on infinite backward orbits are recurrent for them too (Nekrashevych, Pilgrim and Thurston, *On amenable iterated monodromy groups*, Theorem 7.1, a preprint on Nekrashevych's web page).
 
 **Why it is still a question.** The theorem of Matte Bon, Nekrashevych and Zheng needs a limit space of conformal dimension less than 2, and the sphere has dimension 2. The contracting groups that are not amenable show that no argument can work for all contracting groups. `three-marked-letters-are-not-amenable` has groups that are not amenable with critical exponent as close to 2 as one likes. `multispinal-groups-need-not-be-amenable` has one with critical exponent less than 1.585. The exponent is only a lower bound for the dimension, so this does not decide what happens in dimension exactly 2.
+
+**Our prediction.** Yes. `rational-monodromy-kernels-are-ergodic` gives a stronger statement on groups of motions of the hyperbolic plane that would imply it, the reasons for and against, and the smallest function on which one can test it.
