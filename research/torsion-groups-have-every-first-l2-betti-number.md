@@ -22,7 +22,7 @@ A group with `d` generators has `β ≤ d - 1`, with equality only for the free 
 
 **What it says.** For a torsion-free group that satisfies the strong Atiyah conjecture `β` is an integer or infinite. With torsion there is no restriction at all. The proof shows why: a relation `v^n = 1` lowers `β` by at most about `1/n`, and enough of them bring it down to zero. So `β` moves in arbitrarily small steps, and it stops wherever we want.
 
-**What was known.** Osin (arXiv:0812.2093) constructed torsion groups with `d` generators and `β ≥ d - 1 - ε`; Lück and Osin (arXiv:1011.4739) residually finite ones with `β > 0`; Osin and Thom (arXiv:1108.2411) simple ones with `β ≥ d - 1 - ε`. These are lower bounds.
+**What was known.** Osin (arXiv:0812.2093) constructed torsion groups with `d` generators and `β ≥ d - 1 - ε`; Lück and Osin (arXiv:1011.4739, Theorem 4.1) residually finite `p`-groups with the same bound, for every prime `p`; Osin and Thom (arXiv:1108.2411) simple ones with `β ≥ d - 1 - ε`. These are lower bounds.
 Gaboriau (*Coût des relations d'équivalence et des groupes*, Invent. Math. 139, 2000, Proposition VI.16) constructed, for every real `c ≥ 1`, a finitely generated group of fixed price `c`. These groups are amalgams over amenable groups. That `β = c - 1` is written out for irrational `c` in `(1, 1 + 1/8)` by Ioana--Tucker-Drob (arXiv:2512.04531, proof of Proposition 5.1).
 So it was known, at least implicitly, that every number in `[0, ∞)` is the first L2-Betti number of a finitely generated group. His groups contain nonabelian free subgroups when `c > 1`, and nothing is said about the least number of generators. New here, as far as we found, are the exact range for `d` generators, and torsion groups.
 For the second L2-Betti number every positive real is realized by simple lacunary hyperbolic groups in arXiv:2601.00074.
@@ -31,6 +31,8 @@ That the groups `H/H^n`, `H` torsion-free hyperbolic and `n` large and odd, have
 
 **Simple groups.** `T` can also be chosen simple, with the same exact value: `simple-torsion-groups-have-every-l2-betti-number`.
 
-**Not decided here.** Whether `T` can be residually finite with exactly prescribed `β`. Whether its cost is `1 + x`.
+**Residually finite groups.** `T` can also be chosen residually finite, with the same exact value: `residually-finite-torsion-groups-take-every-value`.
+
+**Not decided here.** Whether the cost of `T` is `1 + x`.
 
 Route: `torsion-groups-have-every-first-l2-betti-number-proof`.

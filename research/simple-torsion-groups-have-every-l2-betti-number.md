@@ -29,11 +29,15 @@ The step must keep the group residually finite. Otherwise we do not know that th
 
 **What was known, and what is new.**
 - *Every real value, no other condition.* That every number in `[0, ∞)` is the first L2-Betti number of some finitely generated group was known, at least implicitly, from Gaboriau's groups of prescribed cost `c` (Invent. Math. 139, 2000); that `β = c - 1` is written out for some `c` in arXiv:2512.04531. They are amalgams over amenable groups, and those with `β > 0` contain nonabelian free subgroups. Details are on the page about torsion groups.
-- *Torsion.* Osin (arXiv:0812.2093) has torsion groups with `d` generators and `β ≥ d - 1 - ε`; Lück and Osin (arXiv:1011.4739) have residually finite ones with `β > 0`, and arXiv:2401.04542 has hereditarily just infinite ones with `β > 0`. The exact value for torsion groups is `torsion-groups-have-every-first-l2-betti-number` in this graph.
+- *Torsion.* Osin (arXiv:0812.2093) has torsion groups with `d` generators and `β ≥ d - 1 - ε`; Lück and Osin (arXiv:1011.4739, Theorem 4.1) have residually finite `p`-groups with the same bound, for every prime `p`, and Kionke and Schesler (arXiv:2401.04542) have hereditarily just infinite residually finite ones with `β ≥ (d - 1)(1 - ε)`. The exact value for torsion groups is `torsion-groups-have-every-first-l2-betti-number` in this graph.
 - *Simple.* Osin and Thom (arXiv:1108.2411) have, for every `ε > 0`, an infinite simple group with `d` generators and `β ≥ d - 1 - ε`. The step that makes the limit simple (`h` in the coset `s⟨⟨g⟩⟩` with `E(h) = ⟨h⟩`, and `h^m = 1` with `m` prime to the order of `s`) is theirs. New are the condition on hyperplanes, which keeps the groups residually finite for every large `m`, and the steering to the exact value. For simple torsion groups the values were known to be dense (`first-l2-betti-numbers-of-simple-groups-are-dense`, in this graph).
 - *New here, as far as we found:* the exact value for simple groups, for every real number and with the exact range for `d` generators; and simple, torsion and exact value all together.
 
 For the second L2-Betti number every positive real number is realized by simple lacunary hyperbolic groups with property (T) in arXiv:2601.00074. Searched on 2026-12-16, by topic: this graph, the web and arXiv. This is not a priority claim.
+
+**The opposite extreme.** An infinite simple group has no nontrivial finite quotients. The same values occur for torsion groups in which finite quotients separate the elements: `residually-finite-torsion-groups-take-every-value`.
+
+**In plain words,** with a drawing: `notes/a-dial-between-0-and-free.md`.
 
 **Not decided here.** Whether the cost of `T` is `1 + x`. Whether a finitely generated torsion-free simple group can have `β > 0`; a conjecture of Osin and Thom (arXiv:1108.2411, Conjecture 1.3) would exclude it. As stated the conjecture is false (Fisher and Lodha, arXiv:2608.25988), but their counterexamples are not finitely generated.
 
