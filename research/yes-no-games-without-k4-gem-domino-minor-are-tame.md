@@ -5,6 +5,7 @@ kind: claim
 title: If the graph of questions has no K_4, gem or domino as a minor, infinite entanglement never helps, and on each block of the graph 2x2 and Clifford matrices are enough
 artifacts: [notes/small-quantum-games/chain-cone.py]
 distinct_from:
+  yes-no-games-tame-without-gem-domino-split-k4: that also allows K_4, by the theorem of Gao, Yu and Zhi.
   yes-no-games-tame-graphs-are-minor-closed: that has closure under minors and graphs without K_4 and C_5 minors; this allows long cycles.
   yes-no-games-on-cycles-do-not-need-infinity: that has a simpler formula for cycles and a proof without a computer; this treats a larger class of graphs.
 ---
@@ -23,7 +24,7 @@ The *gem* is the 5-cycle with two chords that share a vertex. The *domino* is th
 
    Then `v_fin = v_inf = max( v_cl, max_c [g(c) + E(c)], max_c [g(c) + h_0] )`, where `v_cl` is the best value with signs and `h_0` is the best value of `Σ_{0<i<ℓ} b_i τ(X_i) + Σ_i r_i τ(X_{i-1}X_i)` (the path with the biases of its inner questions) when some inner question `j` gets a constant answer, the questions before `j` get answers that are functions of `X_u`, those after `j` functions of `X_v`, and `X_u, X_v` have trace 0. The number `h_0` is a maximum over finitely many choices.
 
-**First open cases.** `K_4`, the gem and the domino, with 4, 5 and 6 questions. By part 1 every graph on the list of forbidden minors for tameness has one of these three as a minor.
+**First open cases.** `K_4` is tame by a theorem of Gao, Yu and Zhi. Together with part 1 this leaves the gem, the domino and `K_4` with one subdivided edge: see `yes-no-games-tame-without-gem-domino-split-k4`.
 
 **Computer part.** One lemma, on four symmetries in a row, is a statement about two polyhedral cones in dimension 10. It is proved by an exact computation with integers (`notes/small-quantum-games/chain-cone.py`, a few seconds). The rest of the proof is by hand.
 

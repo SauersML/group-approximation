@@ -28,7 +28,7 @@ Yes/no games, tame graphs, `v_fin` and `v_inf` are defined in `yes-no-games-tame
 ## Remarks
 
 - For `n = 4` this contains a fact about the "tilted" Bell inequality of Clauser, Horne, Shimony and Holt: with a maximally entangled state the best value of `a<A_0> + <A_0B_0> + <A_0B_1> + <A_1B_0> - <A_1B_1>` is `max(2 + |a|, 2√2)`. So the extra term does not help at all for `|a| ≤ 2√2 - 2`, and beyond that entanglement of this kind does not help. For `0 < |a| < 2` states that are not maximally entangled do better, namely `(8 + 2a^2)^{1/2}`; they are not allowed in this setting.
-- The proof uses a conservation law that holds on every graph: for a best strategy the operators `K_ij = r_ij (X_iX_j - X_jX_i)` satisfy `Σ_j K_ij = 0` at every vertex `i`, like currents in an electrical network, and `K_ij` anticommutes with `X_i` and `X_j`. On a cycle there is only one current.
+- The proof uses a conservation law that holds on every graph: for a best strategy the operators `K_ij = r_ij (X_iX_j - X_jX_i)` satisfy `Σ_j K_ij = 0` at every vertex `i`, like currents in an electrical network, and `K_ij` anticommutes with `X_i` and `X_j`. On a cycle there is only one current. The first part of this law is known: it is the relation `[P_i, Σ_j r_ijP_j] = 0` of Dykema, Paulsen and Prakash and of T. B. Russell (arXiv:1910.01696, Proposition 4.4).
 
 **More graphs.** Part 2 is proved here by hand. With one computer-checked lemma the same method also covers the 5-cycle with a chord and more: see `yes-no-games-without-k4-gem-domino-minor-are-tame`, which also lists the first open cases.
 

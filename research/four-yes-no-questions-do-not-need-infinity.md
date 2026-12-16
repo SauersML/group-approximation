@@ -4,11 +4,11 @@ id: four-yes-no-questions-do-not-need-infinity
 kind: claim
 title: With four yes/no questions infinite entanglement is never better than finite entanglement
 distinct_from:
-  infinity-needs-4-to-214-yes-no-questions: that gives the bounds 4 and 214 for the smallest number of questions; this would raise the 4 to 5.
-  tree-coupled-yes-no-games-do-not-need-infinity: that settles the four-question games in which a coupling is zero or two of three products agree; this is about all of them.
+  infinity-needs-4-to-214-yes-no-questions: that gives the bounds 4 and 214 for the smallest number of questions; this raises the 4 to 5.
+  tree-coupled-yes-no-games-do-not-need-infinity: that settles the four-question games with nonzero couplings in which two of three products agree; this is about all of them.
 ---
 
-**Open.** We do not know which answer to expect. T. B. Russell, arXiv:1910.01696, lists four questions with two answers as open for the correlation sets without the word synchronous (equality there would imply the statement below). J. Wang, arXiv:2611.02604, Section 8, asks the question for contractions.
+**Proved** by M. Gao, T. Yu and L. Zhi, *Separating quantum models in the synchronous Tsirelson problem*, arXiv:2612.09484 (6 December 2026), Theorem 3.1. An earlier version of this page called the question open; the searches for it had missed the paper. The first open case is now `five-yes-no-questions-do-not-need-infinity`. For correlation sets without the word synchronous, four questions with two answers are still open (Section 5 of the paper).
 
 ## Statement
 
@@ -18,6 +18,6 @@ For all real numbers `b_1, ..., b_4` and `r_ij` (`1 ≤ i < j ≤ 4`), all symme
 
 In the words of `yes-no-games-tame-graphs-are-minor-closed`: the complete graph `K_4` is tame.
 
-## What is left
+## A special case with a different proof
 
-By `tree-coupled-yes-no-games-do-not-need-infinity` only the games with six nonzero couplings and three different products `r_12r_34`, `r_13r_24`, `r_14r_23` are open. If all `b_i` are 0, the statement is true (Tsirelson).
+If a coupling is 0, or if two of the products `r_12r_34`, `r_13r_24`, `r_14r_23` are equal, the statement also follows from `yes-no-games-tame-graphs-are-minor-closed` and `tree-coupled-yes-no-games-do-not-need-infinity`. The first of these gives a formula for the value.

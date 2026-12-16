@@ -22,7 +22,7 @@ This stays true if any number of further questions `q` is added, each with a bia
 ## Special cases
 
 1. **All pairs alike.** If all `r_ij` are equal, then `v_fin = v_inf`, for every number of questions and all biases. (Take one inner vertex.) Such games were used to show that sets of quantum correlations need not be closed (Dykema, Paulsen and Prakash, five questions). So their best value may be out of reach of every single finite strategy, but finite strategies come as close as one likes.
-2. **Four questions.** If all six couplings are nonzero and two of the three products `r_12 r_34`, `r_13 r_24`, `r_14 r_23` are equal, then `v_fin = v_inf`. If one coupling is 0, the same holds by `yes-no-games-tame-graphs-are-minor-closed`. So a four-question game that is still open must have six nonzero couplings, three different products and at least one nonzero bias.
+2. **Four questions.** If all six couplings are nonzero and two of the three products `r_12 r_34`, `r_13 r_24`, `r_14 r_23` are equal, then `v_fin = v_inf`. If one coupling is 0, the same holds by `yes-no-games-tame-graphs-are-minor-closed`. All other four-question games are settled by a theorem of Gao, Yu and Zhi (`four-yes-no-questions-do-not-need-infinity`).
 
 **Known before.** For three questions this is the method of J. Wang, arXiv:2611.02604, Section 3, which also rests on the theorem of Bercovici, Collins, Dykema, Li and Timotin. The new part is that the theorem can be applied along a tree.
 

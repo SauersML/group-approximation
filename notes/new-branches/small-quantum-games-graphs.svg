@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 370" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<rect width="600" height="370" fill="#ffffff"/>
+<text x="16" y="26" font-weight="bold" fill="#1b6b3a">Tame: infinite entanglement never helps</text>
+<text x="16" y="206" font-weight="bold" fill="#a03c14">Open: nobody knows</text>
+<line x1="72.0" y1="57.0" x2="148.0" y2="57.0" stroke="#444" stroke-width="2"/>
+<line x1="148.0" y1="57.0" x2="148.0" y2="133.0" stroke="#444" stroke-width="2"/>
+<line x1="148.0" y1="133.0" x2="72.0" y2="133.0" stroke="#444" stroke-width="2"/>
+<line x1="72.0" y1="133.0" x2="72.0" y2="57.0" stroke="#444" stroke-width="2"/>
+<line x1="72.0" y1="57.0" x2="148.0" y2="133.0" stroke="#444" stroke-width="2"/>
+<line x1="148.0" y1="57.0" x2="72.0" y2="133.0" stroke="#444" stroke-width="2"/>
+<circle cx="72.0" cy="57.0" r="6" fill="#1b6b3a"/>
+<circle cx="148.0" cy="57.0" r="6" fill="#1b6b3a"/>
+<circle cx="148.0" cy="133.0" r="6" fill="#1b6b3a"/>
+<circle cx="72.0" cy="133.0" r="6" fill="#1b6b3a"/>
+<text x="110" y="168" text-anchor="middle" fill="#222">K4</text>
+<line x1="300.0" y1="51.0" x2="343.7" y2="82.8" stroke="#444" stroke-width="2"/>
+<line x1="343.7" y1="82.8" x2="327.0" y2="134.2" stroke="#444" stroke-width="2"/>
+<line x1="327.0" y1="134.2" x2="273.0" y2="134.2" stroke="#444" stroke-width="2"/>
+<line x1="273.0" y1="134.2" x2="256.3" y2="82.8" stroke="#444" stroke-width="2"/>
+<line x1="256.3" y1="82.8" x2="300.0" y2="51.0" stroke="#444" stroke-width="2"/>
+<circle cx="300.0" cy="51.0" r="6" fill="#1b6b3a"/>
+<circle cx="343.7" cy="82.8" r="6" fill="#1b6b3a"/>
+<circle cx="327.0" cy="134.2" r="6" fill="#1b6b3a"/>
+<circle cx="273.0" cy="134.2" r="6" fill="#1b6b3a"/>
+<circle cx="256.3" cy="82.8" r="6" fill="#1b6b3a"/>
+<text x="300" y="168" text-anchor="middle" fill="#222">5-cycle</text>
+<line x1="490.0" y1="51.0" x2="533.7" y2="82.8" stroke="#444" stroke-width="2"/>
+<line x1="533.7" y1="82.8" x2="517.0" y2="134.2" stroke="#444" stroke-width="2"/>
+<line x1="517.0" y1="134.2" x2="463.0" y2="134.2" stroke="#444" stroke-width="2"/>
+<line x1="463.0" y1="134.2" x2="446.3" y2="82.8" stroke="#444" stroke-width="2"/>
+<line x1="446.3" y1="82.8" x2="490.0" y2="51.0" stroke="#444" stroke-width="2"/>
+<line x1="533.7" y1="82.8" x2="446.3" y2="82.8" stroke="#444" stroke-width="2"/>
+<circle cx="490.0" cy="51.0" r="6" fill="#1b6b3a"/>
+<circle cx="533.7" cy="82.8" r="6" fill="#1b6b3a"/>
+<circle cx="517.0" cy="134.2" r="6" fill="#1b6b3a"/>
+<circle cx="463.0" cy="134.2" r="6" fill="#1b6b3a"/>
+<circle cx="446.3" cy="82.8" r="6" fill="#1b6b3a"/>
+<text x="490" y="168" text-anchor="middle" fill="#222">5-cycle with a chord</text>
+<line x1="110.0" y1="231.0" x2="153.7" y2="262.8" stroke="#444" stroke-width="2"/>
+<line x1="153.7" y1="262.8" x2="137.0" y2="314.2" stroke="#444" stroke-width="2"/>
+<line x1="137.0" y1="314.2" x2="83.0" y2="314.2" stroke="#444" stroke-width="2"/>
+<line x1="83.0" y1="314.2" x2="66.3" y2="262.8" stroke="#444" stroke-width="2"/>
+<line x1="66.3" y1="262.8" x2="110.0" y2="231.0" stroke="#444" stroke-width="2"/>
+<line x1="110.0" y1="231.0" x2="137.0" y2="314.2" stroke="#444" stroke-width="2"/>
+<line x1="110.0" y1="231.0" x2="83.0" y2="314.2" stroke="#444" stroke-width="2"/>
+<circle cx="110.0" cy="231.0" r="6" fill="#a03c14"/>
+<circle cx="153.7" cy="262.8" r="6" fill="#a03c14"/>
+<circle cx="137.0" cy="314.2" r="6" fill="#a03c14"/>
+<circle cx="83.0" cy="314.2" r="6" fill="#a03c14"/>
+<circle cx="66.3" cy="262.8" r="6" fill="#a03c14"/>
+<text x="110" y="350" text-anchor="middle" fill="#222">gem</text>
+<line x1="262.0" y1="237.0" x2="300.0" y2="237.0" stroke="#444" stroke-width="2"/>
+<line x1="300.0" y1="237.0" x2="338.0" y2="237.0" stroke="#444" stroke-width="2"/>
+<line x1="338.0" y1="237.0" x2="338.0" y2="313.0" stroke="#444" stroke-width="2"/>
+<line x1="338.0" y1="313.0" x2="262.0" y2="313.0" stroke="#444" stroke-width="2"/>
+<line x1="262.0" y1="313.0" x2="262.0" y2="237.0" stroke="#444" stroke-width="2"/>
+<line x1="262.0" y1="237.0" x2="338.0" y2="313.0" stroke="#444" stroke-width="2"/>
+<line x1="338.0" y1="237.0" x2="262.0" y2="313.0" stroke="#444" stroke-width="2"/>
+<circle cx="262.0" cy="237.0" r="6" fill="#a03c14"/>
+<circle cx="338.0" cy="237.0" r="6" fill="#a03c14"/>
+<circle cx="338.0" cy="313.0" r="6" fill="#a03c14"/>
+<circle cx="262.0" cy="313.0" r="6" fill="#a03c14"/>
+<circle cx="300.0" cy="237.0" r="6" fill="#a03c14"/>
+<text x="300" y="350" text-anchor="middle" fill="#222">K4, one edge subdivided</text>
+<line x1="440.0" y1="247.0" x2="490.0" y2="247.0" stroke="#444" stroke-width="2"/>
+<line x1="490.0" y1="247.0" x2="540.0" y2="247.0" stroke="#444" stroke-width="2"/>
+<line x1="540.0" y1="247.0" x2="540.0" y2="303.0" stroke="#444" stroke-width="2"/>
+<line x1="540.0" y1="303.0" x2="490.0" y2="303.0" stroke="#444" stroke-width="2"/>
+<line x1="490.0" y1="303.0" x2="440.0" y2="303.0" stroke="#444" stroke-width="2"/>
+<line x1="440.0" y1="303.0" x2="440.0" y2="247.0" stroke="#444" stroke-width="2"/>
+<line x1="490.0" y1="247.0" x2="490.0" y2="303.0" stroke="#444" stroke-width="2"/>
+<circle cx="440.0" cy="247.0" r="6" fill="#a03c14"/>
+<circle cx="490.0" cy="247.0" r="6" fill="#a03c14"/>
+<circle cx="540.0" cy="247.0" r="6" fill="#a03c14"/>
+<circle cx="540.0" cy="303.0" r="6" fill="#a03c14"/>
+<circle cx="490.0" cy="303.0" r="6" fill="#a03c14"/>
+<circle cx="440.0" cy="303.0" r="6" fill="#a03c14"/>
+<text x="490" y="350" text-anchor="middle" fill="#222">domino</text>
+</svg>

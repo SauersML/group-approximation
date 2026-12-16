@@ -33,14 +33,14 @@ This is the synchronous two-player game in which the referee asks a pair of ques
 
 Part 4 uses the theorem of Robertson and Seymour and an example of J. Wang (`infinity-needs-4-to-214-yes-no-questions`).
 
-**More tame graphs.** All cycles are tame (`yes-no-games-on-cycles-do-not-need-infinity`), and so is every graph without a `K_4`, gem or domino minor (`yes-no-games-without-k4-gem-domino-minor-are-tame`). So every graph on the list in 4 has one of these three as a minor. Whether they are tame themselves is open.
+**More tame graphs.** All cycles are tame (`yes-no-games-on-cycles-do-not-need-infinity`), and so is every graph without a `K_4`, gem or domino minor (`yes-no-games-without-k4-gem-domino-minor-are-tame`). `K_4` itself is tame by a theorem of Gao, Yu and Zhi (`four-yes-no-questions-do-not-need-infinity`). So every graph on the list in 4 has the gem, the domino or `K_4` with one subdivided edge as a minor (`yes-no-games-tame-without-gem-domino-split-k4`). Whether these three are tame is open.
 
 **Consequence.** On a tame graph the value of a yes/no game with rational coefficients can be computed to any precision: finite strategies give lower bounds, and the hierarchy of Navascués, Pironio and Acín, with the synchronous condition added, gives upper bounds that converge to `v_inf`. For all graphs together no algorithm computes `v_fin`, not even up to one fixed, small enough error for games with `Σ|b_i| + Σ|r_ij| ≤ 1` (Cleve, Culf, Taller, arXiv:2607.06876, Corollary 6.15).
 
 ## Known before
 
 - For `b = 0` no game needs infinity, on any graph (Tsirelson). So the biases matter. Cleve, Culf and Taller show how much: they pin one symmetry to be `1`, which is the same as biases, and get games whose value is undecidable up to a constant.
-- Three questions, that is `H = K_3`: T. B. Russell, *Two-outcome synchronous correlation sets and Connes' embedding problem*, arXiv:1910.01696, Theorem 4.8; again J. Wang, arXiv:2611.02604, Theorem 3.1, for all contractions. Russell's paper lists four questions with two answers among the open cases, for the correlation sets without the word synchronous.
+- Three questions, that is `H = K_3`: T. B. Russell, *Two-outcome synchronous correlation sets and Connes' embedding problem*, arXiv:1910.01696, Theorem 4.8; again J. Wang, arXiv:2611.02604, Theorem 3.1, for all contractions. Four questions, that is `H = K_4`: M. Gao, T. Yu and L. Zhi, arXiv:2612.09484, Theorem 3.1. They also show that `K_8` is not tame.
 - Minors already occur in this subject in a different place: Paddock, Russo, Silverthorne and Slofstra, *Arkhipov's theorem, graph minors, and linear system nonlocal games*, arXiv:2205.04645.
 
 **Status of novelty.** Searches on 2026-12-16 (web and arXiv, and the graph of this repository) found no earlier version of 1, of 2 for more than three questions, or of 3. MathSciNet and zbMATH were not checked.
