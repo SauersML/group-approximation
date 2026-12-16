@@ -4,7 +4,8 @@ id: hnn-over-noncongruence-kernel-is-nonsofic-proof
 kind: route
 title: In every finite action an element outside the kernel acts like an element of the kernel, and property (T) makes this uniform
 target: hnn-over-noncongruence-kernel-is-nonsofic
-requires: []
+requires:
+  - thom-sl-and-sp-over-z-flexibly-p-stable
 ---
 
 ## 1. The criterion
@@ -45,4 +46,4 @@ As `G` is dense in `P` and `U`, `V` are open, `M` is dense in `V` and `M_0` is d
 **`M` is closed in the profinite topology of `Q`.** Let `q` be in `Q` outside `M`. If `q` is not in `G`, then `q` does not commute with multiplication by some element of `O`, or it does and its determinant over `O` is not `1`. Extend this determinant to all integer 6x6 matrices by taking the determinant of the 3x3 matrix over `O` formed by the images of the standard basis vectors of `O^3`; its two coordinates are integer polynomials in the entries. So these are failures of polynomial equations with integer coefficients in the entries of `q`, which hold on `G`; so they persist modulo some `k`, and the image of `q` in `SL_6(Z/k)` is outside the image of `G`. If `q` is in `G`, let `k` be such that `M` contains all elements of `G` congruent to `1` modulo
 `kO`. If `q` were congruent to some `m` in `M` modulo `k`, then `m^(-1) q` would be in `M`, and so would `q`.
 
-**Conclusion.** `Q` is flexibly stable by Thom, https://arxiv.org/abs/2612.24298, Theorem A(i). `M_0` has finite index in `G`, so it has property (T). By Section 1, `E` is nonsofic and `E/A` is residually finite. `Q` is finitely presented and `M` is finitely generated, so `E` is finitely presented: the relations for generators of `M` and of `A` suffice. QED
+**Conclusion.** `Q` is flexibly stable by Thom, https://arxiv.org/abs/2612.24298, Theorem A(i), recorded as `thom-sl-and-sp-over-z-flexibly-p-stable`. This is the only use of that claim; Section 1 does not need it. `M_0` has finite index in `G`, so it has property (T). By Section 1, `E` is nonsofic and `E/A` is residually finite. `Q` is finitely presented and `M` is finitely generated, so `E` is finitely presented: the relations for generators of `M` and of `A` suffice. QED

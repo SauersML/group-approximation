@@ -6,9 +6,10 @@ title: Forget the central extension in Thom's nonsofic quotients of Deligne's gr
 target: soficity-not-visible-in-unlabelled-cayley-graphs
 requires:
   - unlabelled-cayley-soficity-gives-finite-by-sofic
+  - thom-deligne-extensions-nonsofic-in-genus-at-least-5
 ---
 
-**The input.** Thom, https://arxiv.org/abs/2612.24298, Remark after Corollary C: *for `g >= 5` and every `m >= 3`, the quotient `E_g/mZ` is also non-sofic*, where `Z` is the infinite cyclic kernel of `E_g -> Sp(2g,Z)`. Section 5.2 there also shows that `E_g/mZ` is finitely presented and has property (T).
+**The input** is item 2 of `thom-deligne-extensions-nonsofic-in-genus-at-least-5`. Thom, https://arxiv.org/abs/2612.24298, Remark after Corollary C: *for `g >= 5` and every `m >= 3`, the quotient `E_g/mZ` is also non-sofic*, where `Z` is the infinite cyclic kernel of `E_g -> Sp(2g,Z)`. Section 5.2 there also shows that `E_g/mZ` is finitely presented and has property (T).
 
 **Item 1.** The image of the kernel in `G = E_g/mC` is a central subgroup `N` of order `m`, and `G/N = Sp(2g,Z)`. By the statement of `unlabelled-cayley-soficity-gives-finite-by-sofic`, `G` and `Sp(2g,Z) x N` have isomorphic unlabelled Cayley graphs for suitable finite generating sets. `G' = Sp(2g,Z) x Z/m` is residually finite, finitely presented, and has property (T), since `Sp(2g,Z)` has these properties and `Z/m` is finite.
 

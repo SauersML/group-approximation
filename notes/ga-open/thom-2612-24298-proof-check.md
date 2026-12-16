@@ -27,10 +27,10 @@ For part 2 there was also an exact computation, evidence only: with one random c
 
 ## One step in a cited source that we could not verify
 
-The paper uses the expander decomposition of sofic approximations of Kazhdan groups with permutation labels: Kun, https://arxiv.org/abs/1606.04471, through Theorem 2.5 of Alekseev and Thom, https://arxiv.org/abs/2608.05362. In the arXiv version of Kun's paper we could not verify one step, in the last lemma before "(4) to (1)". Choosing the removed edges far from the boundary set, with correct Cayley balls around them, supplies the argument we needed. This has not been confirmed by a second reader, and the journal
-version was not compared.
+The paper uses the expander decomposition of sofic approximations of Kazhdan groups with permutation labels: Kun, https://arxiv.org/abs/1606.04471, through Theorem 2.5 of Alekseev and Thom, https://arxiv.org/abs/2608.05362. In the arXiv version 5 of Kun's paper, the latest one, we could not verify one step in the last lemma before "(4) to (1)", as it is written. A second reader, who saw only that passage, came to the same view and to the same kind of supplement: choose the removed edges far from the boundary set, with correct Cayley balls around them. The argument, with
+labels, is written out in `expanding-pieces-close-up-with-labels`. We found no journal version to compare. The theorem is not in question.
 
-The decomposition does not depend on this here: main has a Lean proof (`kun-expander-decomposition-formalized`), and `kt-component-family-from-expander-decomposition` produces components with genuine permutations as labels and a uniform Cheeger constant. The Lean files were not rebuilt for this check; only the definitions of the two structures were read.
+Independently of this, main has a Lean proof of the decomposition (`kun-expander-decomposition-formalized`), and `kt-component-family-from-expander-decomposition` produces components with genuine permutations as labels and a uniform Cheeger constant. The Lean files were not rebuilt for this check; only the definitions of the two structures were read.
 
 ## Cited results
 
@@ -54,6 +54,7 @@ Not opened: Stuck--Zimmer; Bekka--de la Harpe--Valette; Borel--Serre; Putman; Be
 
 ## Weakest points, for a second look
 
-1. Lemma 2.2 of the paper (uniform uniqueness of lifts) is used in Section 3 for a map that is not injective and for sets of uncontrolled size. The agent for part 1 checked that neither matters in its proof.
+1. Lemma 2.2 of the paper (uniform uniqueness of lifts), on which all of Section 3 rests. A fourth fresh agent rewrote its proof with explicit error terms and found no gap: with `theta_n` the error of the intertwining identities divided by the expansion constant and `w_n` the discarded weight, the final bound is `2 theta_n + w_n`, uniform in the exponent and independent of the size of the target set. It also checked the uses in Section 3 and in display (4.3), where the map is not injective and the sets have uncontrolled size. For `SL(3,Z) x Z`, which does not have
+   property (T), the conclusion fails, so property (T) is really used. The agent took the facts of Section 2.1 on the groups `H_C` as given.
 2. The finite groups `H_C` rest on the repair statement in Alekseev--Thom and on Lemma 4.2 of Kun--Thom, both unrefereed. The agents read these proofs and found no error.
 3. The theorem of Becker and Chapman carries the last step and was taken as stated.

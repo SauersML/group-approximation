@@ -7,9 +7,10 @@ target: sp10z-overgroups-have-mixing-nonsofic-actions
 requires:
   - nonsofic-finite-extension-gives-mixing-action
   - op-finite-extension-sofic-iff-section-action-sofic
+  - thom-deligne-extensions-nonsofic-in-genus-at-least-5
 ---
 
-**The input.** Thom, https://arxiv.org/abs/2612.24298, Remark after Corollary C: *for `g >= 5` and every `m >= 3`, the quotient `E_g/mZ` is also non-sofic*, where `Z` is the infinite cyclic kernel of `E_g -> Sp(2g,Z)`. So `W = E_g/mC` is a countably infinite nonsofic group with the central subgroup `N = C/mC` of order `m >= 3`, and `W/N = Q = Sp(2g,Z)`.
+**The input** is item 2 of `thom-deligne-extensions-nonsofic-in-genus-at-least-5`. Thom, https://arxiv.org/abs/2612.24298, Remark after Corollary C: *for `g >= 5` and every `m >= 3`, the quotient `E_g/mZ` is also non-sofic*, where `Z` is the infinite cyclic kernel of `E_g -> Sp(2g,Z)`. So `W = E_g/mC` is a countably infinite nonsofic group with the central subgroup `N = C/mC` of order `m >= 3`, and `W/N = Q = Sp(2g,Z)`.
 
 **Item 1.** For groups containing `Sp(2g,Z)` apply `nonsofic-finite-extension-gives-mixing-action`, items 3 and 4, to `W` and `N`. For groups containing `PSp(2g,Z)` apply it to `W` and the inverse image of the centre `{1,-1}` of `Sp(2g,Z)`, a normal subgroup of order `2m` with quotient `PSp(2g,Z)`. `Sp(10,Z)` is a subgroup of `SL(10,Z)`, which is a subgroup of `SL(d,Z)` for `d >= 10` through the first ten coordinates.
 
