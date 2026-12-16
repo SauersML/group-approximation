@@ -33,6 +33,9 @@ and attribute it to Hayes and Sale, whose theorem needs a sofic acting group. A 
 abstracts and excerpts, found no proof. The proof here was refereed by two AI agents, one line by line and one looking for
 contradictions with known results and for prior work, not by an outside expert.
 
+**A second proof for the regular action.** For `A wr H` the free product `H * Z` is not needed: `wreath-products-of-hyperlinear-via-flat-matrices`
+takes the small projection to be an explicit diagonal matrix, in a basis in which every matrix of the model of `H` has constant diagonal. That proof was refereed by one AI agent.
+
 **Limits.** Amenability of the stabilizers cannot be dropped in general: there are residually finite `H` with a Kazhdan subgroup `K` for
 which `Z/2 wr_(H/K) H` is not hyperlinear (`kun-thom-wreath-family-is-not-hyperlinear`, which rests on unrefereed 2026 sources). In that
 case the amalgam in the general statement is not hyperlinear either.
