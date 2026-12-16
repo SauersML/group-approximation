@@ -238,10 +238,8 @@ noncomputable def edgeInsertion {a b : M.Dart} (hab : a ≠ b) :
     obtain ⟨m, hm, hmz, hmmid⟩ := EdgeInsertion.exists_sigma_step_lift hab z
     refine ⟨m, hm, hmz, fun t ht htm w hw => ?_⟩
     rcases hmmid t ht htm with h | h
-    · rw [h] at hw
-      simp [EdgeInsertion.embed] at hw
-    · rw [h] at hw
-      simp [EdgeInsertion.embed] at hw
+    · exact Option.some_ne_none _ (hw.symm.trans h)
+    · exact Option.some_ne_none w (Option.some.inj (hw.symm.trans h))
 
 end RotationRefinement
 

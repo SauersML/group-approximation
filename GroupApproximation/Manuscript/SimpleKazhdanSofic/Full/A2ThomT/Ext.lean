@@ -213,7 +213,7 @@ theorem hasKazhdanPropertyT_of_relative {G : Type u} [Group G] (N : Subgroup G) 
     show ρ n (w : E) = (w : E)
     exact (mem_fixedSubspace_iff ρ N (w : E)).mp w.2 n hn
   let σ : G ⧸ N →* (F ≃ₗᵢ[ℝ] F) := QuotientGroup.lift N τ hker
-  have hσ : ∀ g : G, σ (g : G ⧸ N) = τ g := fun g ↦ QuotientGroup.lift_mk hker g
+  have hσ : ∀ g : G, σ (g : G ⧸ N) = τ g := fun g ↦ QuotientGroup.lift_mk N hker g
   let yU : F := fixedProjection ρ N x
   have hyhalf' : 1 / 2 < ‖yU‖ := hyhalf
   have hypos : 0 < ‖yU‖ := lt_trans (by norm_num) hyhalf'

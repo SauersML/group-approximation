@@ -77,7 +77,7 @@ theorem mem_of_boundaryStep {D : RelGenSet G Lambda} {eps : ℕ} {X : DiscDiagra
     (hH : HoleRegion X f (cell X j).face E) (a : RegionCandidate D eps X)
     {d e : X.toCombMap.Dart} (hstep : BoundaryStep X a.1 d e)
     (hd : X.toCombMap.faceOf d ∈ E) : X.toCombMap.faceOf e ∈ E := by
-  obtain ⟨_, _, hrt⟩ := hstep
+  obtain ⟨-, -, hrt⟩ := hstep
   have hfp : X.toCombMap.faceOf (X.toCombMap.facePerm d) ∈ E := by
     rw [X.toCombMap.faceOf_facePerm]
     exact hd

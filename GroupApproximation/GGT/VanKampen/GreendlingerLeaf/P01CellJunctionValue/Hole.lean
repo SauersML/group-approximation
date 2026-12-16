@@ -208,7 +208,7 @@ theorem exists_holeRegion (X : DiscDiagram.{u, w, v} W) (hNo : NoCellInside X)
     ((X.faceBoundary (cell X j).face).mem_iff y).mpr (hcface y hy)
   have hlen := ((hole_nodup hn hnleast).subperm hsub).length_le
   rw [length_seg] at hlen
-  obtain ⟨A, hA⟩ := CyclicArc.exists_darts_eq_map_pow X j (hsub _ hbmem) hlen
+  obtain ⟨A, hA⟩ := CyclicArc.exists_darts_eq_map_pow X j (hsub hbmem) hlen
   have hcells := hNo _ _ hE j hCnot A hA
   have hf : X.toCombMap.faceOf (X.toCombMap.alpha b) ∈
       enclosedFaces X.toCombMap (seg X.toCombMap b (n + 1)) :=

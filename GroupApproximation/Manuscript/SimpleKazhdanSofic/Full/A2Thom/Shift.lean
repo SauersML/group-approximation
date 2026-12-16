@@ -193,7 +193,7 @@ section Quotient
 variable (K : Type*) [CommRing K]
 
 /-- The unit `t ∈ K[t,t⁻¹]`. -/
-def laurentT : (LaurentPolynomial K)ˣ where
+noncomputable def laurentT : (LaurentPolynomial K)ˣ where
   val := LaurentPolynomial.T 1
   inv := LaurentPolynomial.T (-1)
   val_inv := by rw [← LaurentPolynomial.T_add, add_neg_cancel, LaurentPolynomial.T_zero]
@@ -204,7 +204,7 @@ theorem laurentT_val : ((laurentT K : (LaurentPolynomial K)ˣ) : LaurentPolynomi
   rfl
 
 /-- Thom's shift on `G_0(K[t,t⁻¹])`. -/
-def thomShiftG0 : thomG0 (LaurentPolynomial K) →* thomG0 (LaurentPolynomial K) :=
+noncomputable def thomShiftG0 : thomG0 (LaurentPolynomial K) →* thomG0 (LaurentPolynomial K) :=
   shiftG0 (LaurentPolynomial K) (laurentT K)
 
 theorem thomShiftG0_central (a : LaurentPolynomial K) :
@@ -220,16 +220,14 @@ theorem thomC_le_comap : thomC K ≤ (thomC K).comap (thomShiftG0 K) := by
   obtain ⟨x, rfl⟩ := MonoidHom.mem_range.1 hg
   rw [Subgroup.mem_comap]
   refine MonoidHom.mem_range.2 ⟨Multiplicative.ofAdd (Polynomial.X * Multiplicative.toAdd x), ?_⟩
-  apply Subtype.ext
-  apply Subtype.ext
-  change Matrix.transvection (0 : Fin 5) 4
-      (Polynomial.toLaurent (Polynomial.X * Multiplicative.toAdd x)) =
-    shiftMat (laurentT K)
-      (Matrix.transvection (0 : Fin 5) 4 (Polynomial.toLaurent (Multiplicative.toAdd x)))
-  rw [shiftMat_transvection, laurentT_val, map_mul, Polynomial.toLaurent_X]
+  have h := thomShiftG0_central K (Polynomial.toLaurent (Multiplicative.toAdd x))
+  refine Eq.trans ?_ h.symm
+  exact congrArg (fun a => thomCentral (LaurentPolynomial K) (Multiplicative.ofAdd a))
+    ((map_mul Polynomial.toLaurent _ _).trans
+      (congrArg (· * Polynomial.toLaurent (Multiplicative.toAdd x)) Polynomial.toLaurent_X))
 
 /-- Thom's shift endomorphism of `G = G_0(K[t,t⁻¹])/C` (Thom, §2.1). -/
-def thomShift : ThomGroup K →* ThomGroup K :=
+noncomputable def thomShift : ThomGroup K →* ThomGroup K :=
   QuotientGroup.map (thomC K) (thomC K) (thomShiftG0 K) (thomC_le_comap K)
 
 /-- Thom, §2.1: the shift is surjective (it is induced by a bijection of `G_0`). -/

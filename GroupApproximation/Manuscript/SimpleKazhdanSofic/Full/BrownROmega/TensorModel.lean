@@ -169,7 +169,8 @@ theorem ultratrace_pauliSoficModel (hpos : ∀ n, 0 < Fintype.card (S.model n))
 
 end Model
 
-/-- The twisted von Neumann algebra of `(P × G, pauliCocycle ⊕ 0)` embeds in `𝓡^ω`. -/
+/-- For a countable sofic group `G` and a free ultrafilter `ω`, the twisted von Neumann algebra of
+`(P × G, pauliCocycle ⊕ 0)` embeds in `𝓡^ω`. -/
 theorem exists_twisted_sofic_embedding {G : Type} [Group G] [Countable G] (hG : IsSofic G)
     (ω : Ultrafilter ℕ) (hω : (ω : Filter ℕ) ≤ Filter.cofinite) :
     ∃ Φ : ↥(twistedVonNeumannAlgebra (TwistedProduct.prodCocycle pauliCocycle

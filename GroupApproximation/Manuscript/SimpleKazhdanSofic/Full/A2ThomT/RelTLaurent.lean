@@ -38,6 +38,7 @@ set_option linter.unnecessarySimpa false
 namespace GroupApproximation.Full.A2ThomT
 
 open GroupApproximation
+open scoped Matrix
 
 noncomputable section
 

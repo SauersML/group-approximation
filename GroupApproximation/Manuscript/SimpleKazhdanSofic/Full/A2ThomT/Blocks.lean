@@ -209,7 +209,9 @@ theorem eq_thomElem_of_mem_ker {k : thomG0 R} (hk : k ∈ (thomBlockHom R).ker) 
     k = thomElem (fun b => k.1.1 0 (thomIdx b)) 1 (fun a => k.1.1 (thomIdx a) 4) (k.1.1 0 4)
       Matrix.det_one := by
   have hM : IsThomShape k.1.1 := (mem_thomG0 R).1 k.2
-  have hB : thomBlock k.1.1 = 1 := congrArg Subtype.val (MonoidHom.mem_ker.1 hk)
+  have hB : thomBlock k.1.1 = 1 :=
+    congrArg (fun A : Matrix.SpecialLinearGroup (Fin 3) R => (A : Matrix (Fin 3) (Fin 3) R))
+      (MonoidHom.mem_ker.1 hk)
   apply Subtype.ext
   apply Subtype.ext
   show k.1.1 = thomMat (fun b => k.1.1 0 (thomIdx b)) 1 (fun a => k.1.1 (thomIdx a) 4) (k.1.1 0 4)

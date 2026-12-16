@@ -27,17 +27,18 @@ clause "`E/D` is MF"**, i.e. to `IsOperatorMF TerminalAmalgam`:
 * `notesExactMFResidual_iff`: the whole printed theorem, bundled as
   `NotesExactMFResidual`, is equivalent to that one clause.
 
-## The remaining gap, stated honestly
+## The clause that is not proved in this file
 
-`IsOperatorMF TerminalAmalgam` is **not** proved in this repository. The printed
-proof uses Shulman's symmetric amalgam theorem (arXiv:2603.13564, Theorem 10)
+`IsOperatorMF TerminalAmalgam` is proved in `Full/ExactResidualMF/Endpoint.lean`
+(`NN01b.terminalAmalgam_isOperatorMF`), and with it the whole printed theorem
+(`NN01b.notesExactMFResidual`). The printed proof uses Shulman's symmetric amalgam theorem (arXiv:2603.13564, Theorem 10)
 together with a conditional-expectation argument in the GNS von Neumann
 algebra. A bespoke finite route is ruled out (`exactResidualObstruction`): in
 every finite quotient of `Σ` the edge group `B` swallows the escape element,
 so `Σ *_B (B × C₂)` is neither residually finite nor LEF, and any matrix model
-has to be approximate in operator norm. The theorems here are therefore
+has to be approximate in operator norm. The theorems in this file are only the
 equivalences. `NotesExactMFResidual` is a definition of the printed statement,
-not a hypothesis of any theorem, and it is not claimed to hold.
+not a hypothesis of any theorem.
 -/
 
 namespace GroupApproximation.Full.NN01
@@ -102,8 +103,8 @@ as a proposition:
 `Res_MF(E) = D = N_conj`, `E/D ≅ Σ *_B (B × C₂)`, `E/D` MF,
 `Res_MF(E/⟨w⟩) = D_coll = D/⟨w⟩`, and `Res_MF(E) = q⁻¹(D_coll)`.
 
-This is a definition only. It is **not** proved: its MF clause is the open
-analytic input described in the module docstring. -/
+This is a definition only. It is proved in `Full/ExactResidualMF/Endpoint.lean`
+(`NN01b.notesExactMFResidual`). -/
 def NotesExactMFResidual : Prop :=
   signFreeCollapseDefect = signFreePrintedDefect ∧
     actualCoronaMFResidual SignFreeQuotient = signFreePrintedDefect ∧
