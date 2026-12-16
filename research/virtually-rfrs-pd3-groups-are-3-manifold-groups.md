@@ -9,10 +9,28 @@ Let `G` be a finitely presented Poincare duality group of dimension 3 over `Z` w
 finite rationally solvable), for example a virtually special one. Then `G` is the fundamental group of a closed aspherical
 3-manifold, and this manifold is virtually fibred over the circle.
 
-**Condition.** The proof uses that the first L2-Betti number of a finitely presented Poincare duality group of dimension 3 is zero. This is
-Theorem B of the preprint hexagon:2611.01043 (25 November 2026), which runs the argument of OpenAI's *The Singer conjecture in
-dimension four* in every dimension at least 3. That preprint was written by AI systems and is not refereed.
+**The one step that rests on a new preprint.** The proof uses that the first L2-Betti number of a finitely presented Poincare duality
+group of dimension 3 is zero. OpenAI's *The Singer conjecture in dimension four* (25 September 2026) states the vanishing in formal
+dimension four only. The preprint hexagon:2611.01043 (25 November 2026, written by AI systems, not refereed) proves in its Theorem B,
+given OpenAI's argument, that the vanishing holds in every formal dimension at least 3. It credits the observation to a public comment
+of 10 October 2026. The point is that Sections 3 to 10 of OpenAI's paper use the dimension only
+through five properties of the group: it is finitely presented, torsion-free and one-ended, `H^2(G; F_2 G) = 0`, and it does not split over a
+finite or two-ended subgroup. All five hold for finitely presented Poincare duality groups of dimension 3. We went through those sections for references to
+the complex, to duality and to dimension four, and found only one more: the last paragraph of Section 10 uses
+duality to pass from degree one to the other degrees, which is not needed here. We did not re-read every proof with dimension 3 in mind.
+
+**What remains without that step.**
+- *RFRS groups whose first L2-Betti number is known to vanish.* This is Theorem 5.8 of Fisher--Italiano--Kielak itself.
+- *Hyperbolic groups.* No fibring is needed: use `torsion-free-cannon-conjecture-holds` and Bestvina--Mess.
+- *Groups without `Z^2` that act properly and cocompactly on a CAT(0) space*, and groups with a finite-index subgroup of
+  this kind, in particular virtually compact special groups without `Z^2`. They are hyperbolic by M. Kapovich and B. Kleiner, *The weak hyperbolization conjecture for 3-dimensional CAT(0) groups*, Groups Geom. Dyn. 1
+  (2007), Theorem 2. So they are closed hyperbolic 3-manifold groups.
+- In the last two cases, that the manifold is virtually fibred is Agol's theorem.
+- *What needs the step*, as far as we know: RFRS groups that contain `Z^2` and have no nontrivial cyclic normal subgroup
+  (with one, Bowditch's theorem applies), and RFRS groups without a known CAT(0) or hyperbolic structure.
 
 **Status.** This is two known results put together, in `virtually-rfrs-pd3-groups-are-3-manifold-groups-proof`. The main one is Theorem 5.8 of
-Fisher--Italiano--Kielak, arXiv:2506.14666. We did not find the combination stated elsewhere (searches of 2026-12-16, not
-exhaustive).
+Fisher--Italiano--Kielak, arXiv:2506.14666. We did not find the combination stated elsewhere. We read the nearest places on
+2026-12-16: Theorem 5.8 of arXiv:2506.14666, Section 4 of Kielak's survey arXiv:2510.01805, Theorem 2 of Bridson--Kielak--Kudlinska
+(arXiv:2307.10725), the section on duality groups in Hughes--Kielak (arXiv:2206.11347), and the remarks on Problem 3.38 of the 2026 problem list
+*K3*. The search was not exhaustive.

@@ -21,8 +21,10 @@ Leary.
 
 **What was known.** Brown and Leary write about their related groups `G(S)` that for most nonempty `S` they were
 unable to construct a 2-dimensional classifying space (arXiv:2004.04550, Section 8). According to search
-excerpts, the thesis of T. M. Brown (Southampton, 2022) treats the empty set, single integers and `{0, 1}`. The thesis could not be opened, so the case of three integers may be there as well. No claim of
-novelty is made.
+excerpts, Section 3.7 of the thesis of T. M. Brown (*Uncountably many quasi-isometry classes of groups of type FP via graphical
+small cancellation theory*, University of Southampton, January 2022, eprints.soton.ac.uk/456817) gives dimension 2 when `S` is empty, a
+single integer or `{0, 1}`. We looked for it again by title and author on 2026-12-16. The repository did not deliver the PDF, so we have not
+read it, and the case of three integers may be there as well. The result is therefore **not claimed to be new**.
 
 **Why it matters.** For every finite `S` the group `G_L(S)` is finitely presented, of type FH, and of cohomological
 dimension at most 2, with Euler characteristic `1 - E + 2F`. If `0` is in `S` and `w` edge loops normally generate

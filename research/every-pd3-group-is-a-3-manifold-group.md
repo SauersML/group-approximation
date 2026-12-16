@@ -17,11 +17,26 @@ counterexample on this graph, in OpenAI's list or on the web. The searches were 
 - Groups with a nontrivial cyclic normal subgroup: yes (Bowditch).
 - It is enough to find a finite-index subgroup that is a 3-manifold group (geometrization).
 - Finitely presented virtually RFRS groups: yes, under the condition named in `virtually-rfrs-pd3-groups-are-3-manifold-groups`.
+- Groups without `Z^2` that act properly and cocompactly on a CAT(0) space: yes, by Kapovich--Kleiner (Groups Geom. Dyn. 1 (2007),
+  Theorem 2) and Cannon's conjecture.
+- No Poincare duality group of dimension 3 has property (T): `no-pd3-group-has-property-t`.
 - Groups that act on `S^2` as convergence groups: yes, `pd3-group-is-hyperbolic-iff-convergence-group-on-s2`.
 
 **What is left in the atoroidal case.** Let `Gamma` have no subgroup `Z^2`. By `pd3-group-is-hyperbolic-iff-convergence-group-on-s2` it is enough to
 construct a minimal convergence action on a continuum `B` with `H^i(B; F_2) = 0` for `i` not in `{0, 2}` and with a nonzero fixed class in
 `H^2(B; F_2)`. Conversely, a positive answer gives such an action.
+
+The other form of the question is whether every such `Gamma` is hyperbolic. By `pd-groups-hyperbolic-iff-bounded-flows-bound` this asks
+whether every bounded flow on `Gamma` is a boundary.
+
+**A test in dimension four.** Suppose that a hyperbolic Poincare duality group `D` of dimension 4 maps onto `Z` with kernel `K` a finitely
+presented Poincare duality group of dimension 3. Then `K` answers Wall's question in the negative. Indeed `K` contains no `Z^2`. If it were a 3-manifold group, the
+manifold would be hyperbolic by geometrization, and by Mostow rigidity some power of the element that generates `D` over `K` would act on `K` as an
+inner automorphism. That gives a `Z^2` in `D`, which is impossible. For such `D` all L2-Betti numbers vanish (Lueck's mapping torus theorem), so its
+Euler characteristic is zero. There is a partial converse. If a hyperbolic Poincare duality group `D` of dimension 4 is RFRS and has Euler
+characteristic zero, then all its L2-Betti numbers vanish by OpenAI's Singer theorem in dimension four, and by Theorem 5.9 of
+arXiv:2506.14666 a subgroup of finite index maps onto `Z` with kernel a Poincare duality group of dimension 3. We do not know whether a
+hyperbolic Poincare duality group of dimension 4 can have Euler characteristic zero.
 
 ## Attempts
 
@@ -40,3 +55,15 @@ take up half of that paper, would not be needed.
 **2. Finite covers (op-twodim, 2026-12-16).** *Tried:* vanishing of the first L2-Betti number and Kielak's fibring theorem. *Where it breaks:* it needs many finite
 quotients. Whether a Poincare duality group of dimension 3 can be simple is an open question in Hillman's list (arXiv:1608.01407, question 15). *What would revive it:* a proof that
 atoroidal Poincare duality groups of dimension 3 act properly and cocompactly on CAT(0) cube complexes.
+
+**3. What would a non-hyperbolic group without `Z^2` look like? (op-twodim, 2026-12-16).** *Tried:* find a property that every Poincare duality group
+of dimension 3 has and that such a group would break. *What came out:* `non-hyperbolic-pd3-groups-act-unboundedly-on-l1`. The best fillings of
+loops, rescaled, converge to a cycle `S` with coefficients in an `L^1`-space, calibrated by a bounded cocycle, and `S` is dual to an action
+with unbounded orbits. This excludes property (T), but a non-hyperbolic group passes the test instead of breaking it. *Where it stops:* geometrically
+`S` is a measured family of area-minimizing surfaces with relatively small boundary, so one expects amenable planes. In a 3-manifold,
+if the surfaces were disjoint, they would form a measured lamination carried by a finite branched surface, whose finitely many weight equations
+have rational solutions, and a closed surface of Euler characteristic zero would appear. Here different surfaces of the family may
+cross, and nothing makes the family finite-dimensional. *What would revive it:* a way to cut and reglue crossing surfaces that keeps them
+minimal, for the action of a duality group on a 3-dimensional complex; or a proof that the stabilizer of a wall in the resulting space with
+measured walls is infinite. Kapovich and Kleiner avoid the crossings in CAT(0) spaces: they choose flats whose boundary
+circles do not cross, and get a small action on an R-tree.
