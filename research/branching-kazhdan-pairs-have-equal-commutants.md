@@ -28,4 +28,4 @@ Call `(A, D)` a *branching pair* if `Y` is not empty and there are `x_1, x_2` in
 
 **In plain words, with a picture:** `notes/branching-pairs/picture.md`.
 
-**What it rests on.** Property (T) is used only to make a list of matrices calmer by averaging. The proof is the fair game of the lamp proof (`lamp-rooms-group-has-no-matrix-imitation`) together with `hiding-a-moved-unitary-costs-a-fixed-amount`. It does not use `kazhdan-commutants-are-internal`. It is written out here, and it is not in Lean.
+**What it rests on.** Property (T) is used only to make a list of matrices calmer by averaging. The proof is the fair game of the lamp proof, in the version of `notes/short-proof/lamps.tex` in [commit 78e3865458](https://github.com/SauersML/group-approximation/blob/78e3865458/notes/short-proof/lamps.tex) (the later version 10 has no game), together with `hiding-a-moved-unitary-costs-a-fixed-amount`. It does not use `kazhdan-commutants-are-internal`. It is written out here, and it is not in Lean.

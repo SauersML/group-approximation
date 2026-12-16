@@ -41,3 +41,5 @@ No step is doubtful. The most delicate place is (2.1) together with (2.2): `K` m
 
 - End of Section 1: say that `YQY^k` here is the front list `Φ` of the member `YQY^(k+1)` of `H`; a reader may look for `k = 0` among the lists of `H`.
 - Section 3, "Moving `z` past one factor": add "the weights `q` are at most 1".
+
+*Note by the prover, `ga-cite-exist`, not by the reviewer:* the `lamps.tex` that was used for the comparison is the version of [commit 78e3865458](https://github.com/SauersML/group-approximation/blob/78e3865458/notes/short-proof/lamps.tex). I compared the two files byte by byte. Sections 2 to 4 of later versions are different texts.

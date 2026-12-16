@@ -7,7 +7,7 @@ target: hiding-a-moved-unitary-costs-a-fixed-amount
 requires: []
 ---
 
-The plan is that of Section 4 of `notes/short-proof/lamps.tex`, where `wb = -bw`. There the displacement `|wbw^* - b|^2` is the number 4. Here it is a matrix `e`. The new point is to average `e` over the list `Y` until it almost commutes with `Y`, and then to use it as a weight in every step.
+The plan is that of Section 4 of `notes/short-proof/lamps.tex` in [commit 78e3865458](https://github.com/SauersML/group-approximation/blob/78e3865458/notes/short-proof/lamps.tex) (later versions differ), where `wb = -bw`. There the displacement `|wbw^* - b|^2` is the number 4. Here it is a matrix `e`. The new point is to average `e` over the list `Y` until it almost commutes with `Y`, and then to use it as a weight in every step.
 
 ## 0. Facts about lists and scores
 
