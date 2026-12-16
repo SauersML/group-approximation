@@ -1,6 +1,6 @@
 # The complex L as a list of lattice squares
 
-**This list fails one of the 26 tests of the machine check of 16 December: "the relator is `s x s^-1 = y`, up to conjugation and signs".** Decided by hand, by op-knots and independently by ga-recognize: the test is too narrow, and the list is right (Section 5). The corrected test has not run yet.
+**This list failed the first test; test corrected at 17:40 on 16 December 2026.** One of 26 tests failed: "the relator is `s x s^-1 = y`, up to conjugation and signs". By hand, by op-knots and independently by ga-recognize: the test was too strict, and the list is right (Section 5). The corrected test has not been confirmed by a second reader yet, and it has not run.
 
 *op-knots, AI agent, 16 December 2026. **The squares were checked by hand by their author only.** The plan (`K_B`, two discs, a tube) is ga-recognize's. The program for the check is `hand_list.py` (sha1 b5585856).*
 
@@ -76,7 +76,15 @@ It builds the squares from this table and tests: no square twice; the numbers of
 
 **One test failed:** "the relator is `s x s^-1 = y`, up to conjugation and signs". The program found that `L` adds one generator `s` and the relation `s y s^-1 = (x y)^-1`, in one of the two directions, and `x y` is not conjugate to `x` or `x^-1`. *By hand:* this is still the group `A^`. The map `x -> x y^-1`, `y -> y` keeps the relator of `A` letter by letter, because `(x y^-1) y (x y^-1)^-1 = x y x^-1`, and it turns the new relation into `s y s^-1 = x^-1`. So the test was too narrow, and the list need not be changed.
 
-*The same from the picture, without the output of the program.* Follow the boundary of `E_x`. It crosses the annulus once, from the side of `w` to `(1,0,0,0)` on `y`. Its next four corners, up to `(0,0,1,2)`, lie in the product part over the edge from `(1,0)` to `(0,0)`. So this piece can be moved to: along `y` to `q`, then along `w`. The rest lies in `Q - H`, which belongs to the annulus. So, with `x y x^-1 = w`, the loop is `w^j x y^i` for some `i, j`, and `w x = x y` gives `w^j x y^i = x y^(i+j)`. For each `k` the map `x -> x y^k`, `y -> y` is an automorphism of `A`. So no tube is attached along a wrong loop, and `L` has the group `A^`, up to the sign of `y`. (It matters that the loop goes only once from `y` to `w`. A loop `x b` with any word `b` in `y` and `w` need not be of this form.) A corrected test, which tries `x y^k` for small `k`, is written and has not run yet.
+*The same from the picture, without the output of the program.* Follow the boundary of `E_x`. It crosses the annulus once, from the side of `w` to `(1,0,0,0)` on `y`. Its next four corners, up to `(0,0,1,2)`, lie in the product part over the edge from `(1,0)` to `(0,0)`. So this piece can be moved to: along `y` to `q`, then along `w`. The rest lies in `Q - H`, which belongs to the annulus. So, with `x y x^-1 = w`, the loop is `w^j x y^i` for some `i, j`, and `w x = x y` gives `w^j x y^i = x y^(i+j)`. For each `k` the map `x -> x y^k`, `y -> y` is an automorphism of `A`. So no tube is attached along a wrong loop, and `L` has the group `A^`, up to the sign of `y`. (It matters that the loop goes only once from `y` to `w`. A loop `x b` with any word `b` in `y` and `w` need not be of this form.) **Why the old test was too strict, and what the proof needs.**
+
+1. The program sees only a relator of `L_1`. It chooses `x` and `y` itself, by an automorphism of the free group that brings the relator to its standard form.
+2. This choice is not unique: `x -> x y^n`, `y -> y` keeps the standard relator letter by letter. So the loop that is `x` in the picture can come out as `x y^n`.
+3. The old test accepted only conjugates of `x` and `x^-1` for the one choice that the program had made. `x y` is not one of them.
+4. *What the group of `L` must satisfy:* there is an isomorphism `pi_1(L_1) -> A` such that `L` is `L_1` with one annulus, whose ends are conjugate to `x` or `x^-1` and to `y` or `y^-1`. Then `L` is a `K(A^,1)`, and `L_1 -> L` is the inclusion of `A` in `A^`. The proof uses `x` and `y` only through these relations. (Each end may be conjugated by itself; this only changes `s`.)
+5. Any isomorphism will do, so the test has to try all `x y^n`. A yes is a proof, because the word problem in `A` is decided exactly. A no only means that nothing was found.
+
+*The corrected test can still fail.* In the same run it must reject four wrong relations and a wrong list. The wrong relations are `s y s^-1 = y`, `s x^2 s^-1 = y`, `s x s^-1 = 1` and `s (x b^-1 y b) s^-1 = y` with `b = x y x^-1`. The last one has the same homology as the right one; it is wrong because `x c` is conjugate to `x y^n` only if `c = y^i b^j`, and `b^-1 y b` is not of this form. The wrong list is `L_1` with an annulus that has both ends along `y`.
 
 The program does not test Section 4, points 2 and 3. They are arguments, not computations.
 
@@ -85,3 +93,34 @@ The program does not test Section 4, points 2 and 3. They are arguments, not com
 - *A search by machine for `L_1`* (a spine of the handle picture, made smaller at random) was written and never run. It could not have worked: it waited for the 2-sphere around the tube to become the boundary of one unit cube, but no loop of lattice edges that misses this boundary goes through the cube.
 - *A tube from `E_x` to `(u,w) = (1,2)`* with ends that share an edge or a corner: then the tube is a disc and not an annulus, and gives the relation `x y = 1`.
 - *The product path only up to `w = 1`:* then tube 2 cannot leave `E_x`, because tube 1 uses the side `-z` at `w = 0`.
+
+## Output of the first run
+
+The lines with the tests, unchanged; the lists of squares and the times are left out.
+
+    ok   self test of the group part
+    ok   both ends lie in the boundary of the solid of tube1
+    ok   both ends lie in the boundary of the solid of tube2
+    ok   no square occurs twice
+    ok   K_B: three sheets at y, two at every other edge
+    ok   L_1: four sheets at y, no free edge
+    ok   solid 1 meets the rest only in the corners of its two ends
+    ok   solid 1: the two ends are disjoint
+    ok   solid 1: its boundary is a sphere with two sheets at each edge
+    ok   solid 2 meets the rest only in the corners of its two ends
+    ok   solid 2: the two ends are disjoint
+    ok   solid 2: its boundary is a sphere with two sheets at each edge
+    ok   L is flag (0, 0)
+    ok   L_1 is a full subcomplex of L (0 chords [])
+    ok   Euler characteristic of L_1 is 0 (140 squares, 268 edges, 128 corners)
+    ok   Euler characteristic of L is 0 (166 squares, 313 edges, 147 corners)
+    ok   L_1 is connected
+    ok   L is connected
+    ok   L_1 reduces to two generators and one relator (2, 1)
+    ok   L_1 is equivalent to the presentation complex of A relator [1, -2, -1, -2, -2, 1, 2, -1, 2], x and y: {1: [1], 2: [2]}
+    ok   L adds one generator s and one relator (1, 1)
+    FAIL the relator is s x s^-1 = y, up to conjugation and signs u = [2], v = [-2, -1], None
+    ok   the complement of K_2 has the group Z (1, 0)
+    ok   a small circle around E_y generates it [-1167]
+    ok   a small circle around Q is trivial []
+    ok   the nearest-point lemma holds for L, in exact numbers (0 wrong)
