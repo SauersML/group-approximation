@@ -4,6 +4,8 @@
 49883854101](https://github.com/SauersML/group-approximation/actions/runs/49883854101) (commit `1a106a809`), all files
 compiled, the theorem was found to depend only on Lean's three standard axioms, and `leanchecker` accepted the 12 modules
 other than the Challenge. Later commits change only this file and `formalization.yaml`.
+The build was made when the package had a branch of its own. It has been moved into this folder since, and no Lean file was
+changed.
 
 A countable group acts on a probability space and preserves the measure. The *naive entropy* of the action measures how
 much information the labels of the points `w x` give for each element `w` of a finite set `W`, if `W` is chosen as well
@@ -174,7 +176,7 @@ its definitions word for word, and the proof files use this copy. `Solution.lean
 `comparator-naive-entropy.json` names the compared theorem. The workflow `Palomar package` builds the package and prints
 the axioms of the theorem (only `propext`, `Classical.choice` and `Quot.sound` are allowed). It then checks every
 module except the Challenge again in Lean's kernel with `leanchecker`; Mathlib is not checked again. On commits marked
-`[preflight]` it also runs the complete Palomar preflight.
+`[preflight naive-entropy]` it also runs the complete Palomar preflight.
 
 `NaiveEntropy/ModelTests.lean` tries each definition on examples where the answer is known. `NaiveEntropy/FairCoin.lean`
 shows that the hypotheses of the first half can hold for an infinite group: the shift of the integers with independent
