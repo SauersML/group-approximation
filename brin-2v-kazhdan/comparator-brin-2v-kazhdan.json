@@ -1,6 +1,6 @@
 {
   "challenge_module": "Brin2vKazhdan.Challenge",
   "solution_module": "Brin2vKazhdan.Solution",
-  "theorem_names": ["Brin2vKazhdan.hasPropertyT_brinTwoV", "Brin2vKazhdan.hasPropertyT_of_cheapCopies"],
+  "theorem_names": ["Brin2vKazhdan.hasPropertyT_of_cheapCopies", "Brin2vKazhdan.hasPropertyT_brinTwoV"],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }
