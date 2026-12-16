@@ -9,7 +9,9 @@ distinct_from:
   labbe-shift-derived-full-group-is-finitely-presented: That is finite presentation of one candidate; this is the class question, of which that candidate is the only live instance recorded.
 ---
 
-**OPEN.** There are a countable amenable group `Lambda`, an essentially free
+**ESTABLISHED on 2026-12-15** through `fp-simple-amenable-orbit-via-amenable-group`, given the OpenAI preprint cited in `fp-simple-amenable-polygon-exchange-groups`. The attempts below are older.
+
+There are a countable amenable group `Lambda`, an essentially free
 measure-preserving action of `Lambda` on a standard probability space `(X, mu)`,
 a finitely presented infinite simple group `S`, and a homomorphism
 `rho : S -> W(Lambda ~ X)` that is nontrivial on a set of positive measure.

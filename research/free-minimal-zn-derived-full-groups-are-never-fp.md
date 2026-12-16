@@ -4,6 +4,7 @@ id: free-minimal-zn-derived-full-groups-are-never-fp
 kind: claim
 title: For no free minimal action of Z^N on a Cantor set is the derived subgroup of its topological full group finitely presented
 refuted_by:
+  - free-minimal-z2-action-with-fp-derived-full-group
   - labbe-shift-derived-full-group-is-finitely-presented
 distinct_from:
   zd-derived-full-group-fp-forces-finite-type: that proves finite presentation of D([[Z^d ~ X]]) forces X to be of finite type; with it this claim, for free minimal subshifts, reduces to shifts of finite type.
@@ -13,8 +14,11 @@ artifacts:
   - research/artifacts/gq-bh-openq-papers-list.md
 ---
 
-**OPEN** (stated in the expected negative direction; the printed source asks whether
-finite presentation can occur). H. Matui, *Topological full groups of étale
+**REFUTED on 2026-12-15 for `N = 2`** by `free-minimal-z2-action-with-fp-derived-full-group`: polygon exchanges of `m` unit squares, from an OpenAI preprint of 23 September 2026, are the full group of a free
+minimal `Z^2`-action. So the answer to Matui's question is yes. The text below is older. Labbé's shift is still undecided, and `N >= 3` is not treated.
+
+The claim was stated in the expected negative direction; the printed source asks whether
+finite presentation can occur. H. Matui, *Topological full groups of étale
 groupoids*, arXiv:1602.00383v2 (TeX main.tex l.1402–1406): after recalling that
 Grigorchuk–Medynets proved `[[G_φ]]` locally embeddable into finite groups for
 minimal `Z`-actions, "which implies that D([[G_φ]]) never be finitely presented",
@@ -46,6 +50,8 @@ Accessed 2026-09-18; recorded in `research/artifacts/gq-bh-openq-lists.md`.
 
 ## Attempts
 
+0. **Why the negative direction could not work (2026-12-15).** Every obstruction below needs finite models of the action, or an action that is not of finite type. The example has neither: since its derived
+   full group is finitely presented, infinite and simple, the results quoted below say that the action is of finite type and not residually finite. Attempt 2 had isolated exactly this case.
 1. **The residually finite case is settled; the rest is isolated (2026-09-18, lane `bh-free-12`).**
    - **Settled.** `rf-free-minimal-zn-actions-have-non-fp-derived-full-groups`: if `φ` is residually finite in the
      Kerr–Nowak sense, then `[[φ]]` is LEF (Ma, arXiv:2209.00580, Thm 5.5, read at source). So `D([[φ]])`, being simple

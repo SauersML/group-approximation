@@ -36,7 +36,7 @@ Let `N ≥ 1` and let `φ` be a free minimal action of `Z^N` on a Cantor space `
 - **What remains, exactly.** Minimal free `Z^N`-SFTs. They are strongly aperiodic, and none is residually finite. The
   first test case is Labbé's `Omega_U` (`labbe-shift-derived-full-group-is-finitely-presented`, OPEN in both
   directions).
-- **Status of the printed question.** It is still OPEN. It is now a single, sharply posed question about aperiodic SFTs.
+- **Status of the printed question.** Answered on 2026-12-15 for `N = 2`: `free-minimal-z2-action-with-fp-derived-full-group`. By item 2 that action is a free minimal SFT. The first test case, Labbé's shift, is still open.
 
 ## Lesson for general BH
 

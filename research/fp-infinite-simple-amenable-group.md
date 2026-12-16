@@ -10,7 +10,12 @@ artifacts:
   - research/artifacts/fp-simple-amenable-full-groups-2026-09-12.md
 ---
 
-**OPEN.** There is a finitely presented, infinite, simple, amenable group.
+**ESTABLISHED on 2026-12-15 by citation** through `fp-infinite-simple-amenable-via-polygon-exchanges`. There is a finitely presented, infinite, simple, amenable group.
+
+The source is an OpenAI preprint of 23 September 2026, Theorem 1.1. It is not refereed. Its authors publish a Lean proof, which we have not built. The example is the commutator subgroup of a group of
+polygon exchanges of many unit squares (`fp-simple-amenable-polygon-exchange-groups`). It is not a result of this repository. Whether some example is of type `F_infinity` is not answered there.
+
+The status notes and attempts below were written before we knew of that preprint.
 
 **Status.** The sources were read from arXiv TeX on MSI; see the artifact,
 Section 1.
@@ -34,6 +39,8 @@ presented infinite simple group with no free subgroups.
 
 ## Attempts
 
+- **Where the answer was (2026-12-15).** It is a full group of a free minimal `Z^2`-action (`free-minimal-z2-action-with-fp-derived-full-group`), so it lies in the class called "Survivors (S1)" below. The
+  candidate named there, Labbé's shift, is still undecided.
 - **Compressible or Thompson-like hosts.** Dead.
   `amenable-full-group-forces-invariant-measure`: if a group realizing the
   moving bisections of a minimal groupoid is amenable, the groupoid carries an

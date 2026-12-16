@@ -13,9 +13,9 @@ artifacts:
   - research/artifacts/zp-fp-simple-amenable-obstructions-2026-09-13-part2.md
 ---
 
-**OPEN.** No finitely presented infinite simple group is amenable.
+**REFUTED on 2026-12-15** by `fp-infinite-simple-amenable-group`, through an OpenAI preprint of 23 September 2026. The claim was: no finitely presented infinite simple group is amenable.
 
-This is the negation of `fp-infinite-simple-amenable-group`. It would answer
+This is the negation of `fp-infinite-simple-amenable-group`. It would have answered
 Zaremsky Problem 1.10 negatively, through `zaremsky-1-10-by-nonexistence`.
 
 ## Attempts
