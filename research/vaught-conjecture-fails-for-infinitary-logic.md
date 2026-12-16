@@ -19,7 +19,7 @@ There are a countable relational language and a sentence `φ` of the logic `L_(�
 
 This disproves Vaught's conjecture in the form for `L_(ω1,ω)`. No assumption about the continuum hypothesis is made.
 
-**Not decided.** The conjecture for theories in ordinary first-order logic. The registry entry says so in these words: "This is not a counterexample to the first-order Vaught conjecture."
+**Ordinary first-order logic.** This claim does not decide the conjecture for first-order theories; the registry entry says: "This is not a counterexample to the first-order Vaught conjecture." Two later papers of December 2026 report counterexamples in first-order logic, see `first-order-vaught-conjecture-is-false`. The first carries this example over; the second combines ideas from the first with a simpler infinitary example.
 
 ## What it gives us
 
