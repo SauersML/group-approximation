@@ -11,7 +11,7 @@ Write "we answer it" only after all of these steps, and write into the claim wha
 3. Ask whether **two known results together** already settle it. First suspects: Thompson's groups, the nonsofic groups of 2026, the preprints of autumn 2026 (OpenAI, Thom and coauthors, Burton and Juschenko, Sandhu and Thom), and the propositions of the very paper that asks.
 4. For a candidate for Palomar, also look through the papers that cite the source.
 
-Three rows of this table were first written as "ours" and then corrected by steps 2 and 3: Cornulier's Question 5, Kourovka 21.22, and the sofic profile problem. No row is a priority claim.
+Four rows of this table were first written as "ours" and then corrected by steps 2 and 3: Cornulier's Question 5, Kourovka 21.22, the sofic profile problem, and the unrestricted wreath product. No row is a priority claim.
 
 ## 1. Answered by a claim that came out of this comparison
 
@@ -24,7 +24,7 @@ Three rows of this table were first written as "ours" and then corrected by step
 | Mallahi-Karai, Mohammadi Yekta, arXiv:2112.10111v3, p. 19, Remark 5.2 | "It would be interesting to see if the method can be generalized to fields of positive characteristic." | It can | the first of these two | nothing recent |
 | Pestov, arXiv:0804.3968v8, p. 23, 11.1 | Does every group have a largest normal sofic (hyperlinear) subgroup? (short form) | No | `normal-rf-subgroups-product-can-be-nonhyperlinear` | see the claim |
 | Pestov, p. 22, 9.6 | Are exact groups hyperlinear? (short form) | No | `exact-groups-need-not-be-hyperlinear` | see the claim |
-| Brude, Sasyk, arXiv:2004.05735v4, p. 9 | Are unrestricted wreath products of sofic groups sofic? (short form) | No | `unrestricted-wreath-of-sofic-groups-can-be-nonsofic` | see the claim |
+| Brude, Sasyk, arXiv:2004.05735v4, p. 9 | Are unrestricted wreath products of sofic groups sofic? (short form) | No. For large lamp groups this follows at once from two known results, Kun-Thom and the embedding theorem of Kaloujnine and Krasner; the claim adds every nontrivial lamp group | `unrestricted-wreath-of-sofic-groups-can-be-nonsofic` | Kun-Thom and others, see the claim |
 | Bradford, arXiv:2211.15249v2, p. 33, 6.7 (Lubotzky) | Locally stable groups with property (T) | They exist; the idea is Fournier-Facio's | `locally-stable-kazhdan-groups-exist-without-sofic` | see the claim |
 | Kambites, arXiv:1401.7248v1, p. 11, Questions 5.2 and 5.3 | "Let M be a monoid in which the J-class of the identity is a sofic group. Is M necessarily sofic?" (5.3) | No, no | `sofic-units-do-not-make-a-monoid-sofic` | Kun-Thom, arXiv:2608.06222 |
 | Ceccherini-Silberstein, Coornaert, arXiv:1304.4919v5, p. 22 | Do left and right soficity of monoids coincide? (short form) | No | same claim | the same |

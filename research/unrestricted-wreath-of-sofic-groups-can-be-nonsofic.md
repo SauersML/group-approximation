@@ -27,5 +27,5 @@ the theorem of Liu and the normalization theorem of Thom. All are unrefereed pre
 **What it does not say.** Nothing about weakly sofic or linear sofic groups. It does not say which nonamenable `G` have this property. A free group
 does not have it: for abelian or finite `A`, for example `A = Z/2`, the group `A^G` is amenable, and for free `G` an extension with amenable kernel and quotient `G` is a graph of groups with amenable edge groups, so it is sofic.
 
-**Credit.** The remark that led to this claim was made by an agent that refereed a neighbouring claim. For large `A` the failure is immediate from Kun and Thom and the embedding theorem of Kaloujnine and Krasner: `(⊕ Z/2) ⋊ G` embeds in `(⊕ Z/2) ≀≀ G`. This already gives the nonsofic half of item 2. What the
+**Credit.** The remark that led to this claim was made by an agent that refereed a neighbouring claim. For large `A` the failure is immediate from Kun and Thom and the embedding theorem of Kaloujnine and Krasner: `(⊕ Z/2) ⋊ G` embeds in `(⊕ Z/2) ≀≀ G`. This already gives the nonsofic half of item 2. In the same way the group of K. Zeng, arXiv:2610.03424, Proposition 3.4, which is not hyperlinear, embeds in an unrestricted wreath product with a free abelian lamp group. What the
 proof here adds is a one-line embedding that works for every nontrivial `A`.
