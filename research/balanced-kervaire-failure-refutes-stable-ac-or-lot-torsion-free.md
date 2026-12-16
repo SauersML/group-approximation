@@ -5,8 +5,8 @@ kind: claim
 title: A Kervaire killing failure over a deficiency-zero group refutes the stable Andrews--Curtis conjecture or produces a LOT group with torsion that is neither hyperlinear nor MF
 distinct_from:
   deficiency-zero-kervaire-failure-yields-whitehead-counterexample: that turns a balanced killing failure into a finite Whitehead counterexample of no particular shape; this uses Howie's 3-deformation theorem to force that counterexample, whenever its contractible complex is stably AC-trivial, into a LOT complex whose group carries the torsion.
-  contractible-2-complex-minus-a-cell-is-aspherical: that is the open one-cell case of Whitehead's conjecture; this is an implication from a balanced killing failure to the failure of stable AC or of torsion-freeness of LOT groups, and asserts neither.
-  lot-groups-are-torsion-free: that is the open statement that every LOT group is torsion-free; this shows that it, together with stable AC, forbids balanced killing failures.
+  contractible-2-complex-minus-a-cell-is-aspherical: that is the one-cell case of Whitehead's conjecture (settled in December 2026); this is an implication from a balanced killing failure to the failure of stable AC or of torsion-freeness of LOT groups, and asserts neither.
+  lot-groups-are-torsion-free: that is the statement that every LOT group is torsion-free (settled in December 2026); this shows that it, together with stable AC, forbids balanced killing failures.
   stable-andrews-curtis-conjecture: that is the stable Andrews--Curtis conjecture itself; this only says what a balanced Kervaire failure would do to it.
 artifacts:
   - research/artifacts/ideas-bridges-2-2026-09-14.md
@@ -48,8 +48,8 @@ following implies `kervaire-killing-form-holds-over-nonnegative-deficiency-group
 - (iv) no LOT group is a free product `H * Z` with `H != 1`.
 
 Each of (i)--(iii) is implied by asphericity of all LOT complexes, and (i) also
-by local indicability of all LOT groups. Both of those are open. By
-Barreto--Minian (quoted in `lot-groups-are-torsion-free`), even (i) is open.
+by local indicability of all LOT groups. Both were open when this was written. They are settled
+since December 2026 by Corollary B of arXiv:2612.22493v1, an unrefereed preprint (for asphericity see `labeled-oriented-trees-are-aspherical`). So (i) is settled too (`lot-groups-are-torsion-free`).
 
 **Why it matters.** A certified balanced killing failure would already refute
 Kervaire--Laudenbach and finite Whitehead, and give a finitely presented
