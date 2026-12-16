@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 268" width="900" height="268" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#222" role="img" aria-label="Left: a place with the number 6 whose neighbours 1, 4 and minus 2 add up to 3. Right: whole numbers that obey the rule must be even again after every halving, which is impossible">
+<rect x="0" y="0" width="900" height="268" fill="#ffffff"/>
+<text x="24" y="28" text-anchor="start" font-weight="bold">The rule at one place</text>
+<text x="430" y="28" text-anchor="start" font-weight="bold">Why no finite network can do it</text>
+<line x1="170" y1="132" x2="60" y2="82" stroke="#222" stroke-width="2"/>
+<circle cx="60" cy="82" r="20" fill="#9ec0de" stroke="#222" stroke-width="1.8"/>
+<text x="60" y="88" text-anchor="middle">1</text>
+<line x1="170" y1="132" x2="284" y2="92" stroke="#222" stroke-width="2"/>
+<circle cx="284" cy="92" r="20" fill="#9ec0de" stroke="#222" stroke-width="1.8"/>
+<text x="284" y="98" text-anchor="middle">4</text>
+<line x1="170" y1="132" x2="150" y2="216" stroke="#222" stroke-width="2"/>
+<circle cx="150" cy="216" r="20" fill="#9ec0de" stroke="#222" stroke-width="1.8"/>
+<text x="150" y="222" text-anchor="middle">−2</text>
+<circle cx="170" cy="132" r="25" fill="#f2a82d" stroke="#222" stroke-width="1.8"/>
+<text x="170" y="138" text-anchor="middle" font-weight="bold">6</text>
+<text x="216" y="212" text-anchor="start">1 + 4 − 2 = 3,</text>
+<text x="216" y="236" text-anchor="start">half of 6</text>
+<circle cx="456" cy="76" r="21" fill="#9ec0de" stroke="#222" stroke-width="1.8"/>
+<text x="456" y="82" text-anchor="middle">12</text>
+<circle cx="514" cy="76" r="21" fill="#9ec0de" stroke="#222" stroke-width="1.8"/>
+<text x="514" y="82" text-anchor="middle">−8</text>
+<circle cx="572" cy="76" r="21" fill="#9ec0de" stroke="#222" stroke-width="1.8"/>
+<text x="572" y="82" text-anchor="middle">20</text>
+<text x="610" y="82" text-anchor="start">all must be even: halve them</text>
+<circle cx="456" cy="138" r="21" fill="#9ec0de" stroke="#222" stroke-width="1.8"/>
+<text x="456" y="144" text-anchor="middle">6</text>
+<circle cx="514" cy="138" r="21" fill="#9ec0de" stroke="#222" stroke-width="1.8"/>
+<text x="514" y="144" text-anchor="middle">−4</text>
+<circle cx="572" cy="138" r="21" fill="#9ec0de" stroke="#222" stroke-width="1.8"/>
+<text x="572" y="144" text-anchor="middle">10</text>
+<text x="610" y="144" text-anchor="start">the rule still holds: halve again</text>
+<circle cx="456" cy="200" r="21" fill="#f2a82d" stroke="#222" stroke-width="1.8"/>
+<text x="456" y="206" text-anchor="middle">3</text>
+<circle cx="514" cy="200" r="21" fill="#9ec0de" stroke="#222" stroke-width="1.8"/>
+<text x="514" y="206" text-anchor="middle">−2</text>
+<circle cx="572" cy="200" r="21" fill="#f2a82d" stroke="#222" stroke-width="1.8"/>
+<text x="572" y="206" text-anchor="middle">5</text>
+<text x="610" y="206" text-anchor="start">3 and 5 are odd: the rule is broken</text>
+<text x="430" y="250" text-anchor="start">Only 0 can be halved for ever and stay a whole number.</text>
+</svg>
