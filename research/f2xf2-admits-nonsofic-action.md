@@ -30,3 +30,9 @@ nonsofic action of a sofic group with the Haagerup property.
   implies this claim (`f2xf2-nonsofic-action-from-mixing-nonsofic-action`). It follows from
   `nonsofic-infinitely-transitive-tree-lattice`, but not from Radu's lattice as an induced
   action (`radu-lattice-induced-actions-are-never-mixing`).
+* **From one group that is not left-right sofic (ga-actions, 2026-12-15).** Live. If a countable group `Q` is not left-right sofic, the
+  generalized Bernoulli shift of `F × F'` over `Q` is not sofic, by `sofic-bernoulli-shift-forces-sofic-set-action`, and co-induction gives
+  a nonsofic action of `F_2 × F_2`. No such `Q` is known; candidates are in `every-countable-group-is-left-right-sofic`.
+* **The Lean counterexample for commuting actions.** Does not apply. `commuting-sofic-actions-need-not-combine` uses a Kazhdan group, and
+  its action becomes sofic when it is pulled back to a product of free groups (see the attempts of
+  `product-of-free-groups-set-actions-are-sofic`).

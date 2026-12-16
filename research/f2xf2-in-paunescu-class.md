@@ -38,3 +38,11 @@ and it implies soficity of all of them, including Radu's lattice
 * **Bounded literature check.** No statement of this question or its answer was
   found in Păunescu (2011), Alpeev (2017), Cordeiro (2016), Bowen--Burton (2021),
   or in four web searches.
+* **All recorded permanence operations together (ga-actions, 2026-12-15).** Dead, also in combination. Every group obtained from amenable
+  and treeable groups by subgroups, measure equivalence, amalgams and HNN extensions over amenable subgroups, amenable quotients and
+  increasing unions has vanishing `ℓ²`-Betti numbers in degrees at least `2`
+  (`sofic-action-permanence-stops-at-higher-l2-betti`), and `F_2 × F_2` has `b_2 = 1`.
+* **Property MD.** Dead. It would make all actions sofic, but `F_2 × F_2` fails it, by the negative solution of the Connes embedding
+  problem (Fournier-Facio and Willett, arXiv:2603.18456, after Question 1.6).
+* **What a proof would also give (ga-actions, 2026-12-15).** Every action of a product of two free groups on a countable set would be
+  sofic, so every countable group, sofic or not, would be left-right sofic (`product-free-set-actions-via-f2xf2-paunescu-class`).

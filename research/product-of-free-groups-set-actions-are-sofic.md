@@ -4,7 +4,7 @@ id: product-of-free-groups-set-actions-are-sofic
 kind: claim
 title: Every action of a product of two free groups on a countable set is sofic
 distinct_from:
-  f2xf2-in-paunescu-class: that asks whether every p.m.p. action of F2 x F2 is sofic in Paunescu's sense; this asks it for actions on countable sets in the GKP sense, and the only recorded link between the two notions is GKP Proposition 4.1 for generalized Bernoulli shifts.
+  f2xf2-in-paunescu-class: that asks whether every p.m.p. action of F2 x F2 is sofic in Paunescu's sense; this asks it for actions on countable sets in the GKP sense, and the two notions are linked by GKP Proposition 4.1 for generalized Bernoulli shifts and its converse, sofic-bernoulli-shift-forces-sofic-set-action.
   gkp-free-group-actions-are-sofic: that is GKP Theorem 2.19 for a single free group; this asks whether two commuting free factors can always be modelled together.
   compiler-rope-is-coset-wreath-of-an-a-t-menable-base: that conjectures in prose that coset actions of residually finite a-T-menable groups are sofic; this is the product-of-free-groups case, which is all the compiler rope needs.
 ---
