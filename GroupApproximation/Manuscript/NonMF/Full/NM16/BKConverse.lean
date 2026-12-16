@@ -107,6 +107,219 @@ theorem hasLocalNFApproximation_of_subsingleton
     simp only [LinearMap.zero_apply, mul_zero, sub_zero, norm_zero]
     exact hε.le
 
+/-- A tolerance `δ ≤ 1/2` whose defect bound `4 (1 + C)² δ` stays below `ε`. -/
+theorem exists_tolerance_of_bound {C ε : ℝ} (hC : 0 ≤ C) (hε : 0 < ε) :
+    ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 / 2 ∧ 4 * (1 + C) ^ 2 * δ < ε := by
+  have h1C : 0 < 1 + C := by linarith
+  have hK : 0 < 8 * (1 + C) ^ 2 := mul_pos (by norm_num) (pow_pos h1C 2)
+  have hpos : 0 < min (1 / 2 : ℝ) (ε / (8 * (1 + C) ^ 2)) :=
+    lt_min (by norm_num) (div_pos hε hK)
+  have hle : min (1 / 2 : ℝ) (ε / (8 * (1 + C) ^ 2)) * (8 * (1 + C) ^ 2) ≤ ε :=
+    (le_div_iff₀ hK).1 (min_le_right _ _)
+  refine ⟨min (1 / 2 : ℝ) (ε / (8 * (1 + C) ^ 2)), hpos, min_le_left _ _, ?_⟩
+  linarith [mul_pos hpos (pow_pos h1C 2)]
+
+/-- Step 1: a unital nuclear approximation of `F`, together with its multiplicative
+defect on `F`. -/
+theorem exists_nuclear_approximation_with_defect
+    {A : Type u} [CStarAlgebra A] [Nontrivial A]
+    (hnuc : IsNuclearCStarAlgebra A) (F : Finset A) {ε : ℝ} (hε : 0 < ε) :
+    ∃ (C δ : ℝ) (D : FinDimCStarAlgebra) (_hD : Nontrivial D)
+      (α : A →ₗ[ℂ] D) (β : D →ₗ[ℂ] A),
+      0 ≤ C ∧ 0 < δ ∧ 4 * (1 + C) ^ 2 * δ < ε ∧
+        IsCompletelyPositive α ∧ α 1 = 1 ∧
+        IsCompletelyPositive β ∧ (∀ d : D, ‖β d‖ ≤ ‖d‖) ∧
+        (∀ a ∈ F, ‖β (α a) - a‖ ≤ δ * (1 + C)) ∧
+        ∀ a ∈ F, ∀ b ∈ F, ‖β (α (a * b)) - β (α a) * β (α b)‖ < ε := by
+  classical
+  obtain ⟨C, hC, hFC⟩ : ∃ C : ℝ, 0 ≤ C ∧ ∀ a ∈ F, ‖a‖ ≤ C :=
+    ⟨∑ b ∈ F, ‖b‖, Finset.sum_nonneg (fun b _ ↦ norm_nonneg b),
+      fun a ha ↦ Finset.single_le_sum (f := fun b : A ↦ ‖b‖)
+        (fun b _ ↦ norm_nonneg b) ha⟩
+  obtain ⟨δ, hδ, hδhalf, hδε⟩ := exists_tolerance_of_bound hC hε
+  obtain ⟨S, hFS, hprodS⟩ : ∃ S : Finset A,
+      (∀ a ∈ F, a ∈ S) ∧ ∀ a ∈ F, ∀ b ∈ F, a * b ∈ S :=
+    ⟨F ∪ (F ×ˢ F).image (fun p : A × A ↦ p.1 * p.2),
+      fun a ha ↦ Finset.mem_union_left _ ha,
+      fun a ha b hb ↦ Finset.mem_union_right _
+        (Finset.mem_image.mpr ⟨(a, b), Finset.mem_product.mpr ⟨ha, hb⟩, rfl⟩)⟩
+  obtain ⟨D, hD, α, β, hαCP, hαOne, hβCP, hβ, hαβ⟩ :=
+    exists_ucp_cpc_finiteDimensional_approximation hnuc S hδ (by linarith)
+  have happrox : ∀ a ∈ F, ‖β (α a) - a‖ ≤ δ * (1 + C) := fun a ha ↦
+    (hαβ a (hFS a ha)).trans
+      (mul_le_mul_of_nonneg_left (by linarith [hFC a ha]) hδ.le)
+  refine ⟨C, δ, D, hD, α, β, hC, hδ, hδε, hαCP, hαOne, hβCP, hβ, happrox, ?_⟩
+  intro a ha b hb
+  have hab : ‖a * b‖ ≤ C * C :=
+    (norm_mul_le a b).trans (mul_le_mul (hFC a ha) (hFC b hb) (norm_nonneg b) hC)
+  have hw : ‖β (α (a * b)) - a * b‖ ≤ δ * (1 + C * C) :=
+    (hαβ (a * b) (hprodS a ha b hb)).trans
+      (mul_le_mul_of_nonneg_left (by linarith [hab]) hδ.le)
+  exact (norm_mul_defect_le_of_approx a b (β (α a)) (β (α b)) (β (α (a * b)))
+    hδ.le (by linarith) hC (hFC a ha) (hFC b hb) (happrox a ha) (happrox b hb) hw).trans_lt
+      hδε
+
+/-- Step 3: the CPC map `π ∘ β` into the corona lifts to a CPC map into the bounded
+matrix sequences. -/
+theorem exists_cpc_lift_of_coronaHom
+    (X : ℕ → FiniteModel) [∀ n, Nonempty (X n)]
+    {A : Type u} [CStarAlgebra A] {D : Type} [CStarAlgebra D] [Nontrivial D]
+    [FiniteDimensional ℂ D]
+    (π : A →⋆ₐ[ℂ] NormMatrixCStarCorona (fun n ↦ X n)) (β : D →ₗ[ℂ] A)
+    (hβCP : IsCompletelyPositive β) (hβ : ∀ d : D, ‖β d‖ ≤ ‖d‖) :
+    ∃ L : D →ₗ[ℂ] BoundedMatrixSequence (fun n ↦ X n),
+      IsCompletelyPositive L ∧ (∀ d : D, ‖L d‖ ≤ ‖d‖) ∧
+        ∀ d : D, normMatrixCStarCoronaMk (fun n ↦ X n) (L d) = π (β d) := by
+  obtain ⟨φ, hφCP, hφ⟩ : ∃ φ : A →ₗ[ℂ] NormMatrixCStarCorona (fun n ↦ X n),
+      IsCompletelyPositive φ ∧ ∀ a : A, φ a = π a := by
+    refine ⟨{ toFun := π
+              map_add' := fun x y ↦ map_add π x y
+              map_smul' := fun c x ↦ map_smul π c x }, ?_, fun _ ↦ rfl⟩
+    intro n M hM
+    exact (isCompletelyPositive_of_starAlgHom π.toNonUnitalStarAlgHom) n M hM
+  have hφβ : ∀ d : D, ‖(φ.comp β) d‖ ≤ ‖d‖ := by
+    intro d
+    change ‖φ (β d)‖ ≤ ‖d‖
+    rw [hφ]
+    exact (NonUnitalStarAlgHom.norm_apply_le π (β d)).trans (hβ d)
+  obtain ⟨L, hLCP, hL, hLmk⟩ :=
+    BlackadarKirchberg.exists_completelyPositiveContractive_finiteDimensional_lift
+      (X := fun n ↦ X n) (φ.comp β) (hφCP.comp hβCP) hφβ
+  exact ⟨L, hLCP, hL, fun d ↦ (hLmk d).trans (hφ (β d))⟩
+
+/-- Step 4: the corona image of the defect of three lifts is the image of the defect. -/
+theorem norm_corona_defect_lt
+    (X : ℕ → FiniteModel) [∀ n, Nonempty (X n)] {A : Type u} [CStarAlgebra A]
+    (π : A →⋆ₐ[ℂ] NormMatrixCStarCorona (fun n ↦ X n))
+    {x y z : BoundedMatrixSequence (fun n ↦ X n)} {u v w : A} {ε : ℝ}
+    (hx : normMatrixCStarCoronaMk (fun n ↦ X n) x = π u)
+    (hy : normMatrixCStarCoronaMk (fun n ↦ X n) y = π v)
+    (hz : normMatrixCStarCoronaMk (fun n ↦ X n) z = π w) (h : ‖w - u * v‖ < ε) :
+    ‖normMatrixCStarCoronaMk (fun n ↦ X n) (z - x * y)‖ < ε := by
+  have hmk : normMatrixCStarCoronaMk (fun n ↦ X n) (z - x * y) = π (w - u * v) := by
+    rw [map_sub (normMatrixCStarCoronaMk (fun n ↦ X n)),
+      map_mul (normMatrixCStarCoronaMk (fun n ↦ X n)), hx, hy, hz, map_sub π, map_mul π]
+  rw [hmk]
+  exact (NonUnitalStarAlgHom.norm_apply_le π _).trans_lt h
+
+/-- Step 4: a good tail for finitely many corona defects. -/
+theorem exists_tail_defect_lt
+    (X : ℕ → FiniteModel) [∀ n, Nonempty (X n)] {A : Type u} [Mul A] (F : Finset A) {ε : ℝ}
+    (φ : A → BoundedMatrixSequence (fun n ↦ X n))
+    (h : ∀ a ∈ F, ∀ b ∈ F,
+      ‖normMatrixCStarCoronaMk (fun n ↦ X n) (φ (a * b) - φ a * φ b)‖ < ε) :
+    ∃ N : ℕ, ∀ n, N ≤ n → ∀ a ∈ F, ∀ b ∈ F, ‖(φ (a * b) - φ a * φ b) n‖ < ε := by
+  have hev : ∀ᶠ n in Filter.atTop, ∀ a ∈ F, ∀ b ∈ F,
+      ‖(φ (a * b) - φ a * φ b) n‖ < ε :=
+    (Filter.eventually_all_finset F).mpr fun a ha ↦
+      (Filter.eventually_all_finset F).mpr fun b hb ↦
+        BlackadarKirchberg.eventually_coord_norm_lt_of_corona_norm_lt _ (h a ha b hb)
+  exact Filter.eventually_atTop.1 hev
+
+/-- Step 5: the localization theorem, with its star homomorphism read as a multiplicative
+completely positive linear map. -/
+theorem exists_multiplicative_localization
+    (X : ℕ → FiniteModel) [∀ n, Nonempty (X n)]
+    {D : Type} [CStarAlgebra D] [Nontrivial D] [FiniteDimensional ℂ D]
+    (Ext : NormMatrixCStarCorona (fun n ↦ X n) →ₗ[ℂ] D)
+    (hExtCP : IsCompletelyPositive Ext) (hExtOne : Ext 1 = 1)
+    (T : Finset (BoundedMatrixSequence (fun n ↦ X n))) {δ : ℝ} (hδ : 0 < δ) (N : ℕ) :
+    ∃ (Y : FiniteModel) (_hY : Nonempty Y)
+      (ρ : BoundedMatrixSequence (fun n ↦ X n) →ₗ[ℂ] Matrix Y Y ℂ)
+      (θ : Matrix Y Y ℂ →ₗ[ℂ] D),
+      IsCompletelyPositive ρ ∧ (∀ x y, ρ (x * y) = ρ x * ρ y) ∧
+        (∀ (x : BoundedMatrixSequence (fun n ↦ X n)) (c : ℝ),
+          (∀ n, N ≤ n → ‖x n‖ ≤ c) → ‖ρ x‖ ≤ c) ∧
+        IsCompletelyPositive θ ∧ (∀ y : Matrix Y Y ℂ, ‖θ y‖ ≤ ‖y‖) ∧
+        ∀ x ∈ T, ‖θ (ρ x) - Ext (normMatrixCStarCoronaMk (fun n ↦ X n) x)‖ ≤ δ := by
+  obtain ⟨Y, hY, ρ, θ, hρtail, hθCP, hθ, hθρ⟩ :=
+    coronaUCPFiniteCoordinateLocalization X D Ext hExtCP hExtOne T δ hδ N
+  refine ⟨Y, hY,
+    { toFun := ρ
+      map_add' := fun x y ↦ map_add ρ x y
+      map_smul' := fun c x ↦ map_smul ρ c x },
+    θ, ?_, fun x y ↦ map_mul ρ x y, fun x c hx ↦ hρtail x c hx, hθCP, hθ,
+    fun x hx ↦ hθρ x hx⟩
+  intro n M hM
+  exact (isCompletelyPositive_of_starAlgHom ρ) n M hM
+
+/-- Step 6: the recovery error splits into pieces of sizes `δ`, `δ (1 + C)` and
+`δ (1 + C)`. -/
+theorem norm_recovery_le {A : Type u} {D : Type} [CStarAlgebra A] [CStarAlgebra D]
+    (α : A →ₗ[ℂ] D) (β : D →ₗ[ℂ] A)
+    (hα : ∀ a : A, ‖α a‖ ≤ ‖a‖) (hβ : ∀ d : D, ‖β d‖ ≤ ‖d‖)
+    {a : A} {d : D} {δ C ε : ℝ} (hδ : 0 ≤ δ) (hC : 0 ≤ C)
+    (hδε : 4 * (1 + C) ^ 2 * δ < ε) (h1 : ‖d - α (β (α a))‖ ≤ δ)
+    (h2 : ‖β (α a) - a‖ ≤ δ * (1 + C)) : ‖β d - a‖ ≤ ε := by
+  have hsplit : β d - a =
+      β (d - α (β (α a))) + β (α (β (α a) - a)) + (β (α a) - a) := by
+    rw [map_sub β, map_sub α, map_sub β]
+    abel
+  have hb1 : ‖β (d - α (β (α a)))‖ ≤ δ := (hβ _).trans h1
+  have hb2 : ‖β (α (β (α a) - a))‖ ≤ δ * (1 + C) := (hβ _).trans ((hα _).trans h2)
+  have h3 := norm_add_le (β (d - α (β (α a))) + β (α (β (α a) - a))) (β (α a) - a)
+  have h4 := norm_add_le (β (d - α (β (α a)))) (β (α (β (α a) - a)))
+  rw [hsplit]
+  linarith [mul_nonneg hδ hC, mul_nonneg (mul_nonneg hδ hC) hC]
+
+/-- A pair of maps with the six printed properties is a local NF approximation. -/
+theorem hasLocalNFApproximation_of_maps
+    {A : Type u} [CStarAlgebra A] (F : Finset A) {ε : ℝ}
+    (Y : FiniteModel) [hY : Nonempty Y]
+    (down : A →ₗ[ℂ] Matrix Y Y ℂ) (up : Matrix Y Y ℂ →ₗ[ℂ] A)
+    (hdownCP : IsCompletelyPositive down) (hupCP : IsCompletelyPositive up)
+    (hdown : ∀ a : A, ‖down a‖ ≤ ‖a‖) (hup : ∀ d : Matrix Y Y ℂ, ‖up d‖ ≤ ‖d‖)
+    (hrec : ∀ a ∈ F, ‖up (down a) - a‖ ≤ ε)
+    (hmul : ∀ a ∈ F, ∀ b ∈ F, ‖down (a * b) - down a * down b‖ ≤ ε) :
+    HasLocalNFApproximation A F ε := by
+  refine ⟨Y, hY, ?_⟩
+  exact ⟨down, up, hdownCP, hupCP, hdown, hup, hrec, hmul⟩
+
+/-- Steps 3 to 6: a nuclear approximation `β ∘ α` of `F` whose downward map extends over
+the corona embedding `π` gives a local NF approximation. -/
+theorem hasLocalNFApproximation_of_corona_extension
+    {A : Type u} [CStarAlgebra A] {D : Type} [CStarAlgebra D] [Nontrivial D]
+    [FiniteDimensional ℂ D] (X : ℕ → FiniteModel) [∀ n, Nonempty (X n)]
+    (π : A →⋆ₐ[ℂ] NormMatrixCStarCorona (fun n ↦ X n))
+    (Ext : NormMatrixCStarCorona (fun n ↦ X n) →ₗ[ℂ] D)
+    (hExtCP : IsCompletelyPositive Ext) (hExtOne : Ext 1 = 1)
+    (α : A →ₗ[ℂ] D) (β : D →ₗ[ℂ] A)
+    (hαCP : IsCompletelyPositive α) (hα : ∀ a : A, ‖α a‖ ≤ ‖a‖)
+    (hβCP : IsCompletelyPositive β) (hβ : ∀ d : D, ‖β d‖ ≤ ‖d‖)
+    (hExtπ : ∀ a : A, Ext (π a) = α a) {F : Finset A} {δ C ε : ℝ}
+    (hδ : 0 < δ) (hC : 0 ≤ C) (hδε : 4 * (1 + C) ^ 2 * δ < ε)
+    (happrox : ∀ a ∈ F, ‖β (α a) - a‖ ≤ δ * (1 + C))
+    (hdefect : ∀ a ∈ F, ∀ b ∈ F, ‖β (α (a * b)) - β (α a) * β (α b)‖ < ε) :
+    HasLocalNFApproximation A F ε := by
+  classical
+  obtain ⟨L, hLCP, hL, hLmk⟩ := exists_cpc_lift_of_coronaHom X π β hβCP hβ
+  obtain ⟨N, hN⟩ := exists_tail_defect_lt X F (fun a ↦ L (α a)) fun a ha b hb ↦
+    norm_corona_defect_lt X π (hLmk (α a)) (hLmk (α b)) (hLmk (α (a * b)))
+      (hdefect a ha b hb)
+  obtain ⟨Y, hY, ρ, θ, hρCP, hρmul, hρtail, hθCP, hθ, hθρ⟩ :=
+    exists_multiplicative_localization X Ext hExtCP hExtOne
+      (F.image fun a ↦ L (α a)) hδ N
+  refine hasLocalNFApproximation_of_maps F Y (ρ.comp (L.comp α)) (β.comp θ)
+    (hρCP.comp (hLCP.comp hαCP)) (hβCP.comp hθCP) ?_ ?_ ?_ ?_
+  · intro a
+    change ‖ρ (L (α a))‖ ≤ ‖a‖
+    exact (hρtail (L (α a)) ‖L (α a)‖ fun n _ ↦
+      boundedMatrixSequence_coord_norm_le (fun n ↦ X n) (L (α a)) n).trans
+        ((hL (α a)).trans (hα a))
+  · intro d
+    exact (hβ (θ d)).trans (hθ d)
+  · intro a ha
+    change ‖β (θ (ρ (L (α a)))) - a‖ ≤ ε
+    have h := hθρ (L (α a)) (Finset.mem_image.mpr ⟨a, ha, rfl⟩)
+    rw [hLmk, hExtπ] at h
+    exact norm_recovery_le α β hα hβ hδ.le hC hδε h (happrox a ha)
+  · intro a ha b hb
+    change ‖ρ (L (α (a * b))) - ρ (L (α a)) * ρ (L (α b))‖ ≤ ε
+    have h := hρtail (L (α (a * b)) - L (α a) * L (α b)) ε
+      fun n hn ↦ (hN n hn a ha b hb).le
+    rw [map_sub ρ, hρmul] at h
+    exact h
+
 /-- **Nuclear plus MF gives local NF approximations.** This is the nontrivial
 unital case (tex L310--315). -/
 theorem hasLocalNFApproximation_of_nuclear_of_mf
@@ -114,146 +327,15 @@ theorem hasLocalNFApproximation_of_nuclear_of_mf
     (hnuc : IsNuclearCStarAlgebra A) (hMF : IsMFAlgebra A)
     (F : Finset A) {ε : ℝ} (hε : 0 < ε) :
     HasLocalNFApproximation A F ε := by
-  classical
-  -- Constants.
-  obtain ⟨C, hC0, hFC⟩ : ∃ C : ℝ, 0 ≤ C ∧ ∀ a ∈ F, ‖a‖ ≤ C :=
-    ⟨∑ b ∈ F, ‖b‖, Finset.sum_nonneg (fun b _ ↦ norm_nonneg b),
-      fun a ha ↦ Finset.single_le_sum (f := fun b : A ↦ ‖b‖)
-        (fun b _ ↦ norm_nonneg b) ha⟩
-  have h1C : 0 < 1 + C := by linarith
-  have hK : 0 < 8 * (1 + C) ^ 2 := mul_pos (by norm_num) (pow_pos h1C 2)
-  obtain ⟨δ, hδ0, hδhalf, hδε⟩ :
-      ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 / 2 ∧ 4 * (1 + C) ^ 2 * δ < ε := by
-    have hpos : 0 < min (1 / 2 : ℝ) (ε / (8 * (1 + C) ^ 2)) :=
-      lt_min (by norm_num) (div_pos hε hK)
-    have hle : min (1 / 2 : ℝ) (ε / (8 * (1 + C) ^ 2)) * (8 * (1 + C) ^ 2) ≤ ε :=
-      (le_div_iff₀ hK).1 (min_le_right _ _)
-    refine ⟨min (1 / 2 : ℝ) (ε / (8 * (1 + C) ^ 2)), hpos, min_le_left _ _, ?_⟩
-    linarith [mul_pos hpos (pow_pos h1C 2)]
-  have hδ1 : δ ≤ 1 := by linarith
-  obtain ⟨S, hFS, hprodS⟩ : ∃ S : Finset A,
-      (∀ a ∈ F, a ∈ S) ∧ ∀ a ∈ F, ∀ b ∈ F, a * b ∈ S :=
-    ⟨F ∪ (F ×ˢ F).image (fun p : A × A ↦ p.1 * p.2),
-      fun a ha ↦ Finset.mem_union_left _ ha,
-      fun a ha b hb ↦ Finset.mem_union_right _
-        (Finset.mem_image.mpr ⟨(a, b), Finset.mem_product.mpr ⟨ha, hb⟩, rfl⟩)⟩
-  -- Step 1: unital nuclear approximation.
-  obtain ⟨D, hDnt, α, β, hαCP, hαOne, hβCP, hβContract, hαβ⟩ :=
-    exists_ucp_cpc_finiteDimensional_approximation hnuc S hδ0 (by linarith)
-  letI : Nontrivial D := hDnt
-  have hαContract : ∀ a : A, ‖α a‖ ≤ ‖a‖ := fun a ↦
-    BlackadarKirchberg.norm_apply_le_of_ucp_finiteDimensionalTarget
-      α hαCP hαOne a
-  have happrox : ∀ a ∈ F, ‖β (α a) - a‖ ≤ δ * (1 + C) := fun a ha ↦
-    (hαβ a (hFS a ha)).trans
-      (mul_le_mul_of_nonneg_left (by linarith [hFC a ha]) hδ0.le)
+  obtain ⟨C, δ, D, hD, α, β, hC, hδ, hδε, hαCP, hαOne, hβCP, hβ, happrox, hdefect⟩ :=
+    exists_nuclear_approximation_with_defect hnuc F hε
   -- Step 2: MF corona embedding with a UCP extension of `α`.
-  obtain ⟨X, hXne, π, Ext, _hπinj, hExtCP, hExtOne, hExtπ⟩ :=
-    BlackadarKirchberg.exists_unitalMFEmbedding_with_ucp_extension
-      hMF α hαCP hαOne
-  letI : ∀ n, Nonempty (X n) := hXne
-  let πL : A →ₗ[ℂ] NormMatrixCStarCorona (fun n ↦ X n) :=
-    { toFun := π
-      map_add' := fun x y ↦ map_add π x y
-      map_smul' := fun c x ↦ map_smul π c x }
-  have hπLCP : IsCompletelyPositive πL := by
-    intro n M hM
-    exact (isCompletelyPositive_of_starAlgHom π.toNonUnitalStarAlgHom) n M hM
-  have hπContract : ∀ a : A, ‖π a‖ ≤ ‖a‖ := fun a ↦
-    NonUnitalStarAlgHom.norm_apply_le π a
-  -- Step 3: CPC lift of `π ∘ β`.
-  obtain ⟨L, hLCP, hLContract, hLmk⟩ :=
-    BlackadarKirchberg.exists_completelyPositiveContractive_finiteDimensional_lift
-      (X := fun n ↦ X n) (πL.comp β) (hπLCP.comp hβCP)
-      (fun d ↦ (hπContract (β d)).trans (hβContract d))
-  have hLmk' : ∀ d : D,
-      normMatrixCStarCoronaMk (fun n ↦ X n) (L d) = π (β d) := fun d ↦ hLmk d
-  -- Step 4: the corona multiplicative defect and a good tail.
-  have hdefect : ∀ a ∈ F, ∀ b ∈ F,
-      ‖normMatrixCStarCoronaMk (fun n ↦ X n)
-          (L (α (a * b)) - L (α a) * L (α b))‖ < ε := by
-    intro a ha b hb
-    have hmk : normMatrixCStarCoronaMk (fun n ↦ X n)
-        (L (α (a * b)) - L (α a) * L (α b)) =
-          π (β (α (a * b)) - β (α a) * β (α b)) := by
-      rw [map_sub (normMatrixCStarCoronaMk (fun n ↦ X n)),
-        map_mul (normMatrixCStarCoronaMk (fun n ↦ X n)),
-        hLmk', hLmk', hLmk', map_sub π, map_mul π]
-    have hab : ‖a * b‖ ≤ C * C :=
-      (norm_mul_le a b).trans (mul_le_mul (hFC a ha) (hFC b hb) (norm_nonneg b) hC0)
-    have hw : ‖β (α (a * b)) - a * b‖ ≤ δ * (1 + C * C) :=
-      (hαβ (a * b) (hprodS a ha b hb)).trans
-        (mul_le_mul_of_nonneg_left (by linarith [hab]) hδ0.le)
-    rw [hmk]
-    exact lt_of_le_of_lt ((hπContract _).trans
-      (norm_mul_defect_le_of_approx a b (β (α a)) (β (α b)) (β (α (a * b)))
-        hδ0.le hδ1 hC0 (hFC a ha) (hFC b hb) (happrox a ha) (happrox b hb) hw))
-      hδε
-  have hev : ∀ᶠ n in Filter.atTop, ∀ p ∈ F ×ˢ F,
-      ‖(L (α (p.1 * p.2)) - L (α p.1) * L (α p.2)) n‖ < ε :=
-    (Filter.eventually_all_finset (F ×ˢ F)
-      (p := fun p n ↦ ‖(L (α (p.1 * p.2)) - L (α p.1) * L (α p.2)) n‖ < ε)).2
-      (fun p hp ↦ BlackadarKirchberg.eventually_coord_norm_lt_of_corona_norm_lt _
-        (hdefect p.1 (Finset.mem_product.mp hp).1 p.2 (Finset.mem_product.mp hp).2))
-  obtain ⟨N, hN⟩ := Filter.eventually_atTop.1 hev
-  -- Step 5: localization.
-  obtain ⟨Y, hY, ρ, θ, hρtail, hθCP, hθContract, hθρ⟩ :=
-    coronaUCPFiniteCoordinateLocalization X D Ext hExtCP hExtOne (F.image (fun a ↦ L (α a))) δ hδ0 N
-  letI : Nonempty Y := hY
-  let ρL : BoundedMatrixSequence (fun n ↦ X n) →ₗ[ℂ] Matrix Y Y ℂ :=
-    { toFun := ρ
-      map_add' := fun x y ↦ map_add ρ x y
-      map_smul' := fun c x ↦ map_smul ρ c x }
-  have hρLCP : IsCompletelyPositive ρL := by
-    intro n M hM
-    exact (isCompletelyPositive_of_starAlgHom ρ) n M hM
-  have hρContract : ∀ x : BoundedMatrixSequence (fun n ↦ X n), ‖ρ x‖ ≤ ‖x‖ :=
-    fun x ↦ hρtail x ‖x‖
-      (fun n _ ↦ boundedMatrixSequence_coord_norm_le (fun n ↦ X n) x n)
-  -- Step 6: assemble.
-  refine ⟨Y, hY, ?_⟩
-  refine ⟨ρL.comp (L.comp α), β.comp θ, hρLCP.comp (hLCP.comp hαCP),
-    hβCP.comp hθCP, ?_, ?_, ?_, ?_⟩
-  · intro a
-    exact (hρContract _).trans ((hLContract _).trans (hαContract a))
-  · intro d
-    exact (hβContract _).trans (hθContract d)
-  · intro a ha
-    change ‖β (θ (ρ (L (α a)))) - a‖ ≤ ε
-    have hT : L (α a) ∈ F.image (fun a ↦ L (α a)) :=
-      Finset.mem_image.mpr ⟨a, ha, rfl⟩
-    have hExtmk : Ext (normMatrixCStarCoronaMk (fun n ↦ X n) (L (α a))) =
-        α (β (α a)) := by
-      rw [hLmk' (α a)]
-      exact hExtπ (β (α a))
-    have hloc1 : ‖θ (ρ (L (α a))) - α (β (α a))‖ ≤ δ := by
-      calc
-        ‖θ (ρ (L (α a))) - α (β (α a))‖ =
-            ‖θ (ρ (L (α a))) -
-              Ext (normMatrixCStarCoronaMk (fun n ↦ X n) (L (α a)))‖ := by
-          rw [hExtmk]
-        _ ≤ δ := hθρ _ hT
-    have hsplit : β (θ (ρ (L (α a)))) - a =
-        β (θ (ρ (L (α a))) - α (β (α a))) + β (α (β (α a) - a)) +
-          (β (α a) - a) := by
-      rw [map_sub β, map_sub α, map_sub β]
-      abel
-    have hb1 : ‖β (θ (ρ (L (α a))) - α (β (α a)))‖ ≤ δ :=
-      (hβContract _).trans hloc1
-    have hb2 : ‖β (α (β (α a) - a))‖ ≤ δ * (1 + C) :=
-      (hβContract _).trans ((hαContract _).trans (happrox a ha))
-    have h3 := norm_add_le
-      (β (θ (ρ (L (α a))) - α (β (α a))) + β (α (β (α a) - a))) (β (α a) - a)
-    have h4 := norm_add_le
-      (β (θ (ρ (L (α a))) - α (β (α a)))) (β (α (β (α a) - a)))
-    rw [hsplit]
-    linarith [happrox a ha, mul_nonneg hδ0.le hC0,
-      mul_nonneg (mul_nonneg hδ0.le hC0) hC0]
-  · intro a ha b hb
-    change ‖ρ (L (α (a * b))) - ρ (L (α a)) * ρ (L (α b))‖ ≤ ε
-    rw [← map_mul ρ, ← map_sub ρ]
-    exact hρtail _ ε
-      (fun n hn ↦ (hN n hn (a, b) (Finset.mem_product.mpr ⟨ha, hb⟩)).le)
+  obtain ⟨X, hX, π, Ext, _hπ, hExtCP, hExtOne, hExtπ⟩ :=
+    BlackadarKirchberg.exists_unitalMFEmbedding_with_ucp_extension hMF α hαCP hαOne
+  exact hasLocalNFApproximation_of_corona_extension X π Ext hExtCP hExtOne α β hαCP
+    (fun a ↦ BlackadarKirchberg.norm_apply_le_of_ucp_finiteDimensionalTarget
+      α hαCP hαOne a)
+    hβCP hβ hExtπ hδ hC hδε happrox hdefect
 
 /-- **Nuclear and MF implies NF** (tex L310--315). This covers unital C-star
 algebras. The separability part of NF is the separability part of MF. -/
@@ -273,5 +355,6 @@ end GroupApproximation.Full.NM16
 open GroupApproximation.Full.NM16
 
 #audit_axioms hasLocalNFApproximation_of_subsingleton
+#audit_axioms hasLocalNFApproximation_of_corona_extension
 #audit_axioms hasLocalNFApproximation_of_nuclear_of_mf
 #audit_axioms isNFAlgebra_of_isNuclearCStarAlgebra_of_isMFAlgebra

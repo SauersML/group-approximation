@@ -19,6 +19,8 @@ namespace GroupApproximation.Full.TWWUCT
 
 noncomputable section
 
+open scoped BoundedContinuousFunction
+
 universe v w
 
 open Filter Topology
@@ -70,7 +72,7 @@ theorem DecaysRadially.star {F : ℝ × H →ᵇ C} (hF : DecaysRadially F) :
   intro ε hε
   obtain ⟨R, hR⟩ := hF ε hε
   refine ⟨R, fun t y hty => ?_⟩
-  show ‖star (F (t, y))‖ ≤ ε
+  show ‖Star.star (F (t, y))‖ ≤ ε
   rw [norm_star]
   exact hR t y hty
 

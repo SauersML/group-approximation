@@ -26,6 +26,8 @@ namespace GroupApproximation.Full.TWWUCT
 
 noncomputable section
 
+open scoped BoundedContinuousFunction
+
 universe u v w
 
 namespace DiscreteAction
@@ -67,7 +69,13 @@ theorem isInvariantSet_saturation (U : Set Z) : α.IsInvariantSet (α.saturation
 /-- `G · U = ⋃_g g⁻¹ U` (`thm:fixed-radical-membership`, UCT input). -/
 theorem saturation_eq_iUnion (U : Set Z) : α.saturation U = ⋃ g : G, α.act g ⁻¹' U := by
   ext z
-  exact Set.mem_iUnion.symm
+  constructor
+  · intro hz
+    obtain ⟨g, hg⟩ := hz
+    exact Set.mem_iUnion.2 ⟨g, Set.mem_preimage.2 hg⟩
+  · intro hz
+    obtain ⟨g, hg⟩ := Set.mem_iUnion.1 hz
+    exact ⟨g, Set.mem_preimage.1 hg⟩
 
 /-- The saturation of an open set is open (`thm:fixed-radical-membership`, UCT input). -/
 theorem isOpen_saturation {U : Set Z} (hU : IsOpen U) : IsOpen (α.saturation U) := by

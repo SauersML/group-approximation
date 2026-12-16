@@ -1,4 +1,5 @@
 import GroupApproximation.Manuscript.NonMFNotes.Full.TWWUCT.CrossedProductCovariant
+import Mathlib.Analysis.CStarAlgebra.CStarMatrix
 
 /-!
 # Matrix units on `ℓ²(G, H)` and the amplification of a representation
@@ -34,12 +35,12 @@ def matEntry (s t : G) : (H →L[ℂ] H) →ₗ[ℂ] (L2 G H →L[ℂ] L2 G H) w
   map_add' T T' := by
     refine ContinuousLinearMap.ext fun ξ => ?_
     change (lp.single 2 s ((T + T') (ξ t)) : L2 G H) =
-      lp.single 2 s (T (ξ t)) + lp.single 2 s (T' (ξ t))
-    rw [ContinuousLinearMap.add_apply, lp.single_add]
+      (lp.single 2 s (T (ξ t)) : L2 G H) + (lp.single 2 s (T' (ξ t)) : L2 G H)
+    exact lp.single_add (E := fun _ : G => H) 2 s (T (ξ t)) (T' (ξ t))
   map_smul' c T := by
     refine ContinuousLinearMap.ext fun ξ => ?_
-    change (lp.single 2 s ((c • T) (ξ t)) : L2 G H) = c • lp.single 2 s (T (ξ t))
-    rw [ContinuousLinearMap.smul_apply, lp.single_smul]
+    change (lp.single 2 s ((c • T) (ξ t)) : L2 G H) = c • (lp.single 2 s (T (ξ t)) : L2 G H)
+    exact lp.single_smul (E := fun _ : G => H) 2 s c (T (ξ t))
 
 theorem matEntry_apply (s t : G) (T : H →L[ℂ] H) (ξ : L2 G H) :
     matEntry s t T ξ = (lp.single 2 s (T (ξ t)) : L2 G H) :=
@@ -86,7 +87,7 @@ theorem tendsto_trunc (ξ : L2 G H) :
     Filter.Tendsto (fun F : Finset G => trunc F ξ) Filter.atTop (𝓝 ξ) := by
   have h : Filter.Tendsto (fun F : Finset G => ∑ i ∈ F, (lp.single 2 i (ξ i) : L2 G H))
       Filter.atTop (𝓝 ξ) :=
-    lp.hasSum_single (E := fun _ : G => H) (p := 2) ENNReal.two_ne_top ξ
+    lp.hasSum_single (E := fun _ : G => H) (p := 2) ENNReal.ofNat_ne_top ξ
   have hfun : (fun F : Finset G => trunc F ξ) =
       fun F : Finset G => ∑ i ∈ F, (lp.single 2 i (ξ i) : L2 G H) :=
     funext fun F => trunc_apply F ξ
@@ -95,7 +96,7 @@ theorem tendsto_trunc (ξ : L2 G H) :
 
 /-! ## The amplification `M_F(A) → B(ℓ²(G, H))` -/
 
-variable {A : Type v} [NonUnitalCStarAlgebra A]
+variable {A : Type v} [NonUnitalCStarAlgebra A] [CompleteSpace H]
 variable (ρ : A →⋆ₙₐ[ℂ] (H →L[ℂ] H))
 
 /-- The operator `∑_{s,t ∈ F} e_{st} ⊗ ρ(M_{st})` on `ℓ²(G, H)`. -/
@@ -103,7 +104,7 @@ def matOp (F : Finset G) (M : CStarMatrix F F A) : L2 G H →L[ℂ] L2 G H :=
   ∑ s : F, ∑ t : F, matEntry (s : G) (t : G) (ρ (M s t))
 
 theorem matOp_apply_apply (F : Finset G) (M : CStarMatrix F F A) (ξ : L2 G H) (r : G) :
-    matOp ρ F M ξ r = ∑ s : F, ∑ t : F, Pi.single (s : G) (ρ (M s t) (ξ t)) r := by
+    matOp ρ F M ξ r = ∑ s : F, ∑ t : F, (Pi.single (s : G) (ρ (M s t) (ξ t)) : G → H) r := by
   rw [matOp, _root_.sum_apply, lp.coeFn_sum, Finset.sum_apply]
   refine Finset.sum_congr rfl fun s _ => ?_
   rw [_root_.sum_apply, lp.coeFn_sum, Finset.sum_apply]
@@ -111,7 +112,7 @@ theorem matOp_apply_apply (F : Finset G) (M : CStarMatrix F F A) (ξ : L2 G H) (
 
 theorem matOp_apply_of_mem (F : Finset G) (M : CStarMatrix F F A) (ξ : L2 G H) {r : G}
     (hr : r ∈ F) : matOp ρ F M ξ r = ∑ t : F, ρ (M ⟨r, hr⟩ t) (ξ t) := by
-  rw [matOp_apply_apply, Finset.sum_eq_single ⟨r, hr⟩]
+  rw [matOp_apply_apply, Finset.sum_eq_single (⟨r, hr⟩ : F)]
   · exact Finset.sum_congr rfl fun t _ => Pi.single_eq_same r _
   · intro s _ hs
     refine Finset.sum_eq_zero fun t _ => ?_
@@ -130,8 +131,6 @@ theorem matOp_apply_of_notMem (F : Finset G) (M : CStarMatrix F F A) (ξ : L2 G 
   refine Pi.single_eq_of_ne (fun h => hr ?_) _
   rw [h]
   exact s.2
-
-variable [CompleteSpace H]
 
 /-- **The amplification** `M_F(A) → B(ℓ²(G, H))`, `M ↦ ∑_{s,t ∈ F} e_{st} ⊗ ρ(M_{st})`,
 a `⋆`-homomorphism (Brown--Ozawa, proof of Prop. 4.1.5).  `non_mf_group_notes.tex`,
@@ -169,7 +168,7 @@ def matRep (F : Finset G) : CStarMatrix F F A →⋆ₙₐ[ℂ] (L2 G H →L[ℂ
         change ρ (∑ t : F, M ⟨r, hr⟩ t * N t u) (ξ u) = _
         rw [map_sum, _root_.sum_apply]
         refine Finset.sum_congr rfl fun t _ => ?_
-        rw [map_mul, ContinuousLinearMap.mul_apply]
+        rw [map_mul, mul_apply_eq_comp]
       have hR : ∀ t : F, ρ (M ⟨r, hr⟩ t) (matOp ρ F N ξ t) =
           ∑ u : F, ρ (M ⟨r, hr⟩ t) (ρ (N t u) (ξ u)) := fun t => by
         rw [matOp_apply_coe, map_sum]
@@ -201,13 +200,14 @@ theorem matRep_injective {π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)} (hπ : Funct
   have h := congrArg (fun T : L2 G H →L[ℂ] L2 G H => T (lp.single 2 (t : G) v) (s : G)) hM
   change matOp π F M (lp.single 2 (t : G) v) s =
     (0 : L2 G H →L[ℂ] L2 G H) (lp.single 2 (t : G) v) s at h
-  rw [matOp_apply_coe, ContinuousLinearMap.zero_apply, lp.coeFn_zero, Pi.zero_apply,
+  rw [matOp_apply_coe, _root_.zero_apply, lp.coeFn_zero, Pi.zero_apply,
     Finset.sum_eq_single t] at h
-  · rw [lp.single_apply_self] at h
-    rw [ContinuousLinearMap.zero_apply]
-    exact h
+  · rw [_root_.zero_apply]
+    exact (congrArg (π (M s t))
+      (lp.single_apply_self (E := fun _ : G => H) 2 (t : G) v)).symm.trans h
   · intro u _ hu
-    rw [lp.single_apply_ne 2 (t : G) v (fun h => hu (Subtype.ext h)), map_zero]
+    exact (congrArg (π (M s u)) (lp.single_apply_ne (E := fun _ : G => H) 2 (t : G) v
+      (j := (u : G)) (fun h => hu (Subtype.ext h)))).trans (map_zero _)
   · intro h
     exact absurd (Finset.mem_univ t) h
 

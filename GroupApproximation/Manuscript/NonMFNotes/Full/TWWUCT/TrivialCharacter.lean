@@ -59,10 +59,11 @@ noncomputable def multDomain : Subalgebra ℂ (GroupHilbert G →L[ℂ] GroupHil
   algebraMap_mem' := by
     intro c S
     rw [Algebra.algebraMap_eq_smul_one]
-    refine ⟨?_, ?_⟩ <;>
+    refine ⟨?_, ?_⟩
+    all_goals
       simp only [mul_smul_comm, smul_mul_assoc, mul_one, one_mul, map_smul, V.limitState_one,
-        smul_eq_mul] <;>
-      ring
+        smul_eq_mul]
+    ring
 
 theorem mem_multDomain_iff {T : GroupHilbert G →L[ℂ] GroupHilbert G} :
     T ∈ V.multDomain ↔ ∀ S : GroupHilbert G →L[ℂ] GroupHilbert G,

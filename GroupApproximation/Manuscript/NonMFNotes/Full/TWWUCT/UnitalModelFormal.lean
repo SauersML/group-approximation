@@ -79,7 +79,7 @@ namespace UnitalComparison
 variable {S : TWWKK.StableFunctor} {F : KKnFunctor} (Φ : UnitalComparison S F)
 
 include Φ in
-/-- **`KKn`-equivalence of unital algebras gives `KK`-equivalence.**
+/-- **`KKn`-equivalence of unital algebras gives `KK`-equivalence**, given a comparison `Φ`.
 `non_mf_group_notes.tex`, `thm:fixed-radical-membership` (UCT input). -/
 theorem kkEquivalent [∀ A B, AddCommGroup (S.Hom A B)] {A B : KK.SepCStarAlgebra.{0}}
     (h : F.KKnEquivalent (SepNUCStarAlgebra.of A) (SepNUCStarAlgebra.of B)) :
@@ -93,8 +93,8 @@ theorem kkEquivalent [∀ A B, AddCommGroup (S.Hom A B)] {A B : KK.SepCStarAlgeb
 
 include Φ in
 /-- **A unital algebra `KKn`-equivalent to the unital model of a commutative algebra satisfies
-the UCT** (in the form `KasparovTheory.SatisfiesUCT`: `KK`-equivalence to a separable
-commutative C⋆-algebra).  `non_mf_group_notes.tex`, `thm:fixed-radical-membership`
+the UCT**, given a comparison `Φ` (in the form `KasparovTheory.SatisfiesUCT`: `KK`-equivalence
+to a separable commutative C⋆-algebra).  `non_mf_group_notes.tex`, `thm:fixed-radical-membership`
 (UCT input). -/
 theorem satisfiesUCT [∀ A B, AddCommGroup (S.Hom A B)] {A : KK.SepCStarAlgebra.{0}}
     {C : SepNUCStarAlgebra} (hC : C.IsCommutative)

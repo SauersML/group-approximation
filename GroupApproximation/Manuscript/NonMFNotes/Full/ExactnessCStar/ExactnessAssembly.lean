@@ -43,6 +43,101 @@ section Assembly
 
 variable {G : Type u} [Group G]
 
+/-- The tolerance of the property-A witness: `τ = ε / (4 (s + 1))`. -/
+theorem exists_first_tolerance {s ε : ℝ} (hs : 0 ≤ s) (hε : 0 < ε) :
+    ∃ τ : ℝ, 0 < τ ∧ s * (τ / 2) ≤ ε / 8 := by
+  have h : 0 < 4 * (s + 1) := by linarith
+  obtain ⟨τ, hτ⟩ : ∃ τ : ℝ, τ = ε / (4 * (s + 1)) := ⟨_, rfl⟩
+  have h0 : 0 < τ := by
+    rw [hτ]
+    exact div_pos hε h
+  have h1 : τ * (4 * (s + 1)) = ε := by
+    rw [hτ]
+    exact div_mul_cancel₀ ε h.ne'
+  exact ⟨τ, h0, by linarith [h0, h1]⟩
+
+/-- The tolerance of the second approximant: `δ = ε / (8 (3 c + 3))`. -/
+theorem exists_second_tolerance {c ε : ℝ} (hc : 0 ≤ c) (hε : 0 < ε) :
+    ∃ δ : ℝ, 0 < δ ∧ δ * (8 * (3 * c + 3)) = ε := by
+  have h : 0 < 8 * (3 * c + 3) := by linarith
+  exact ⟨ε / (8 * (3 * c + 3)), div_pos hε h, div_mul_cancel₀ ε h.ne'⟩
+
+/-- Step 5, the numbers. -/
+theorem add_lt_of_exactness_bounds {a₁ a₂ p q s m c δ ε : ℝ} (hc : 0 ≤ c) (hδ : 0 < δ)
+    (hδε : δ * (8 * (3 * c + 3)) = ε) (h1 : a₁ < ε / 8) (h2 : a₂ < δ) (hp : p ≤ q + s)
+    (hq : q ≤ m + 2 * (a₁ + a₂)) (hs : s ≤ c * (3 * δ)) (hm : m ≤ ε / 8) :
+    a₂ + p < ε := by
+  linarith [mul_nonneg hc hδ.le]
+
+/-- Step 5, the splitting `z - x (e ⊗ 1) = (z - x) + x ((1 - e) ⊗ 1)`. -/
+theorem sub_minTensorIn_mul_tmul_one_eq {B C : Type*} [CStarAlgebra B] [Nontrivial B]
+    [CStarAlgebra C] [Nontrivial C] (z : MinTensorProduct B C) (x : B ⊗[ℂ] C) (e : B) :
+    z - minTensorIn B C (x * (e ⊗ₜ[ℂ] (1 : C)))
+      = (z - minTensorIn B C x) + minTensorIn B C (x * ((1 - e) ⊗ₜ[ℂ] (1 : C))) := by
+  have hx : x * ((1 - e) ⊗ₜ[ℂ] (1 : C)) = x - x * (e ⊗ₜ[ℂ] (1 : C)) := by
+    rw [TensorProduct.sub_tmul, mul_sub, ← Algebra.TensorProduct.one_def, mul_one]
+  have h : minTensorIn B C (x * ((1 - e) ⊗ₜ[ℂ] (1 : C)))
+      = minTensorIn B C x - minTensorIn B C (x * (e ⊗ₜ[ℂ] (1 : C))) :=
+    (congrArg (fun w ↦ minTensorIn B C w) hx).trans (map_sub (minTensorIn B C) _ _)
+  rw [h]
+  abel
+
+/-- Steps 3 and 4: the coefficients of a translation form near a kernel element are close to
+the ideal, and an element of the ideal absorbs finitely many of them. -/
+theorem exists_absorbing_element {B : Type v} [CStarAlgebra B] [Nontrivial B] (I : Ideal B)
+    [I.IsTwoSided] [IsStarStable I] [IsClosed (I : Set B)] [Nontrivial (B ⧸ I)]
+    {z : MinTensorProduct B (ReducedGroupCStar G)} (hz : quotientMinTensorMap I z = 0)
+    (f : G →₀ B) {δ : ℝ} (hδ : 0 < δ)
+    (hf : ‖z - minTensorIn B (ReducedGroupCStar G) (translationForm G B f)‖ < δ)
+    (S : Finset G) :
+    ∃ e : B, e ∈ I ∧ ‖(1 : B) - e‖ ≤ 1 ∧ ∀ g ∈ S, ‖f g * (1 - e)‖ ≤ 3 * δ := by
+  have hcoef : ∀ g : G, ∃ r : B, f g - r ∈ I ∧ ‖r‖ < 2 * δ := by
+    intro g
+    have hmk : ‖Ideal.Quotient.mk I (f g)‖ < δ := by
+      refine (norm_mk_translationForm_apply_le G B I f g hz).trans_lt ?_
+      rw [norm_sub_rev]
+      exact hf
+    obtain ⟨r, hr, hrn⟩ := quotient_norm_mk_lt I (Ideal.Quotient.mk I (f g)) hδ
+    refine ⟨r, Ideal.Quotient.eq.mp hr.symm, ?_⟩
+    rw [two_mul]
+    exact hrn.trans_le (add_le_add hmk.le le_rfl)
+  choose r hrI hrn using hcoef
+  obtain ⟨e, heI, he1, heabs⟩ :=
+    exists_approxUnit_absorb I S (fun g ↦ f g - r g) (fun g _ ↦ hrI g) hδ
+  refine ⟨e, heI, he1, fun g hg ↦ ?_⟩
+  have hid : f g * (1 - e) = r g * (1 - e) + ((f g - r g) - (f g - r g) * e) := by
+    simp only [mul_sub, sub_mul, mul_one]
+    abel
+  have h1 : ‖r g * (1 - e)‖ ≤ 2 * δ :=
+    (norm_mul_le _ _).trans ((mul_le_of_le_one_right (norm_nonneg _) he1).trans (hrn g).le)
+  have h2 : ‖(f g - r g) - (f g - r g) * e‖ < δ := heabs g hg
+  rw [hid]
+  refine (norm_add_le _ _).trans ?_
+  linarith [h1, h2]
+
+/-- Steps 3 to 5, for a given first approximant `f₁` and a witness at scale `supp f₁`. -/
+theorem exists_idealTensorSpan_near_of_witness {B : Type v} [CStarAlgebra B] [Nontrivial B]
+    (I : Ideal B) [I.IsTwoSided] [IsStarStable I] [IsClosed (I : Set B)] [Nontrivial (B ⧸ I)]
+    {z : MinTensorProduct B (ReducedGroupCStar G)} (hz : quotientMinTensorMap I z = 0)
+    {ε τ : ℝ} (hε : 0 < ε) (f₁ : G →₀ B) (W : PropertyAWitness G f₁.support τ)
+    (hf₁ : ‖z - minTensorIn B (ReducedGroupCStar G) (translationForm G B f₁)‖ < ε / 8)
+    (hS : (∑ g ∈ f₁.support, ‖f₁ g‖) * (τ / 2) ≤ ε / 8) :
+    ∃ w ∈ idealTensorSpan (C := ReducedGroupCStar G) I, ‖z - w‖ < ε := by
+  have hc : 0 ≤ ((diffSet W).card : ℝ) := Nat.cast_nonneg _
+  obtain ⟨δ, hδ, hδε⟩ := exists_second_tolerance hc hε
+  obtain ⟨f₂, hf₂⟩ := exists_translationForm_approx G z hδ
+  obtain ⟨e, heI, he1, hterm⟩ := exists_absorbing_element I hz f₂ hδ hf₂ (diffSet W)
+  refine ⟨minTensorIn B (ReducedGroupCStar G)
+      (translationForm G B f₂ * (e ⊗ₜ[ℂ] (1 : ReducedGroupCStar G))),
+    minTensorIn_mul_tmul_one_mem I _ heI, ?_⟩
+  refine (congrArg norm
+    (sub_minTensorIn_mul_tmul_one_eq z (translationForm G B f₂) e)).trans_lt ?_
+  refine (norm_add_le _ _).trans_lt ?_
+  exact add_lt_of_exactness_bounds hc hδ hδε hf₁ hf₂
+    (norm_lTensor_regInclusion_mul_le W (translationForm G B f₂) he1)
+    (norm_lTensor_schurDefect_le_of_near W f₁ f₂ (Finset.Subset.refl _) z)
+    (norm_lTensor_schurMultiplier_mul_le W f₂ e hterm) hS
+
 /-- **Kernel elements of `q ⊗ id` are approximated by `I ⊙ C*_r(G)`** when `G`
 has property A. -/
 theorem exists_idealTensorSpan_near (hA : HasPropertyA G) {B : Type v} [CStarAlgebra B]
@@ -52,84 +147,11 @@ theorem exists_idealTensorSpan_near (hA : HasPropertyA G) {B : Type v} [CStarAlg
     ∃ w ∈ idealTensorSpan (C := ReducedGroupCStar G) I, ‖z - w‖ < ε := by
   -- Step 1: a first approximant and the scale `R = supp f₁`.
   obtain ⟨f₁, hf₁⟩ := exists_translationForm_approx G z (div_pos hε (by norm_num : (0 : ℝ) < 8))
-  obtain ⟨S₁, hS₁⟩ : ∃ S : ℝ, S = ∑ g ∈ f₁.support, ‖f₁ g‖ := ⟨_, rfl⟩
-  have hS₁0 : 0 ≤ S₁ := by
-    rw [hS₁]
-    exact Finset.sum_nonneg fun g _ ↦ norm_nonneg (f₁ g)
-  have hS₁pos : 0 < 4 * (S₁ + 1) := by linarith [hS₁0]
-  obtain ⟨τ, hτ_def⟩ : ∃ τ : ℝ, τ = ε / (4 * (S₁ + 1)) := ⟨_, rfl⟩
-  have hτ : 0 < τ := by
-    rw [hτ_def]
-    exact div_pos hε hS₁pos
-  have hτeq : τ * (4 * (S₁ + 1)) = ε := by
-    rw [hτ_def]
-    exact div_mul_cancel₀ ε hS₁pos.ne'
   -- Step 2: the property-A witness.
+  obtain ⟨τ, hτ, hS⟩ :=
+    exists_first_tolerance (Finset.sum_nonneg fun g (_ : g ∈ f₁.support) ↦ norm_nonneg (f₁ g)) hε
   obtain ⟨W⟩ := hA f₁.support τ hτ
-  obtain ⟨c, hc⟩ : ∃ c : ℝ, c = ((diffSet W).card : ℝ) := ⟨_, rfl⟩
-  have hc0 : 0 ≤ c := by
-    rw [hc]
-    exact Nat.cast_nonneg _
-  have hδpos : 0 < 8 * (3 * c + 3) := by linarith [hc0]
-  obtain ⟨δ, hδ_def⟩ : ∃ δ : ℝ, δ = ε / (8 * (3 * c + 3)) := ⟨_, rfl⟩
-  have hδ : 0 < δ := by
-    rw [hδ_def]
-    exact div_pos hε hδpos
-  have hδeq : δ * (8 * (3 * c + 3)) = ε := by
-    rw [hδ_def]
-    exact div_mul_cancel₀ ε hδpos.ne'
-  -- Step 3: a second approximant, with coefficients close to the ideal.
-  obtain ⟨f₂, hf₂⟩ := exists_translationForm_approx G z hδ
-  have hcoef : ∀ g : G, ∃ r : B, f₂ g - r ∈ I ∧ ‖r‖ < 2 * δ := by
-    intro g
-    have hmk : ‖Ideal.Quotient.mk I (f₂ g)‖ < δ := by
-      refine (norm_mk_translationForm_apply_le G B I f₂ g hz).trans_lt ?_
-      rw [norm_sub_rev]
-      exact hf₂
-    obtain ⟨r, hr, hrn⟩ := quotient_norm_mk_lt I (Ideal.Quotient.mk I (f₂ g)) hδ
-    refine ⟨r, Ideal.Quotient.eq.mp hr.symm, ?_⟩
-    rw [two_mul]
-    exact hrn.trans_le (add_le_add hmk.le le_rfl)
-  choose r hrI hrn using hcoef
-  -- Step 4: an approximate unit absorbing the ideal parts on the difference set.
-  obtain ⟨e, heI, he1, heabs⟩ :=
-    exists_approxUnit_absorb I (diffSet W) (fun g ↦ f₂ g - r g) (fun g _ ↦ hrI g) hδ
-  have hterm : ∀ g ∈ diffSet W, ‖f₂ g * (1 - e)‖ ≤ 3 * δ := by
-    intro g hg
-    have hid : f₂ g * (1 - e) = r g * (1 - e) + ((f₂ g - r g) - (f₂ g - r g) * e) := by
-      simp only [mul_sub, sub_mul, mul_one]
-      abel
-    have h1 : ‖r g * (1 - e)‖ ≤ 2 * δ :=
-      (norm_mul_le _ _).trans ((mul_le_of_le_one_right (norm_nonneg _) he1).trans (hrn g).le)
-    have h2 : ‖(f₂ g - r g) - (f₂ g - r g) * e‖ < δ := heabs g hg
-    rw [hid]
-    refine (norm_add_le _ _).trans ?_
-    linarith [h1, h2]
-  -- Step 5: the element of `I ⊙ C*_r(G)` and the estimate.
-  refine ⟨minTensorIn B (ReducedGroupCStar G)
-      (translationForm G B f₂ * (e ⊗ₜ[ℂ] (1 : ReducedGroupCStar G))),
-    minTensorIn_mul_tmul_one_mem I _ heI, ?_⟩
-  have hsplit : z - minTensorIn B (ReducedGroupCStar G)
-        (translationForm G B f₂ * (e ⊗ₜ[ℂ] (1 : ReducedGroupCStar G)))
-      = (z - minTensorIn B (ReducedGroupCStar G) (translationForm G B f₂))
-        + minTensorIn B (ReducedGroupCStar G)
-          (translationForm G B f₂ * ((1 - e) ⊗ₜ[ℂ] (1 : ReducedGroupCStar G))) := by
-    rw [TensorProduct.sub_tmul, mul_sub, ← Algebra.TensorProduct.one_def, mul_one,
-      map_sub (minTensorIn B (ReducedGroupCStar G))]
-    abel
-  have hΦ := norm_lTensor_schurMultiplier_mul_le W f₂ e hterm
-  rw [← hc] at hΦ
-  have hΔ := norm_lTensor_schurDefect_le_of_near W f₁ f₂ (Finset.Subset.refl _) z
-  have hE := norm_lTensor_regInclusion_mul_le W (translationForm G B f₂) he1
-  have hS : (∑ g ∈ f₁.support, ‖f₁ g‖) * (τ / 2) ≤ ε / 8 := by
-    rw [← hS₁]
-    linarith [hτeq, hτ]
-  rw [hsplit]
-  calc _ ≤ ‖z - minTensorIn B (ReducedGroupCStar G) (translationForm G B f₂)‖
-        + ‖minTensorIn B (ReducedGroupCStar G)
-          (translationForm G B f₂ * ((1 - e) ⊗ₜ[ℂ] (1 : ReducedGroupCStar G)))‖ :=
-        norm_add_le _ _
-    _ < ε := by linarith [hf₁, hf₂, hE, hΔ, hΦ, hS, hδeq, hc0, hδ, hε]
+  exact exists_idealTensorSpan_near_of_witness I hz hε f₁ W hf₁ hS
 
 /-- **Property A implies exactness of the reduced group C⋆-algebra**
 (Kirchberg--Wassermann, Ozawa).  `non_mf_group_notes.tex`, section

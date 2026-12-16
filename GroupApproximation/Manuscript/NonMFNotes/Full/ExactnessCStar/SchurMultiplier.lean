@@ -36,6 +36,8 @@ universe u
 
 noncomputable section
 
+set_option linter.unusedSectionVars false
+
 section Multiplier
 
 variable {G : Type u} [Group G] {R : Finset G} {ε : ℝ}
@@ -48,9 +50,9 @@ def schurMultiplier (W : PropertyAWitness G R ε) :
   toFun c := (ContinuousLinearMap.adjoint (schurDilation W)).comp
     ((ampRegRep G c).comp (schurDilation W))
   map_add' c d := ContinuousLinearMap.ext fun f ↦ by
-    simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.comp_apply, map_add]
+    simp only [_root_.add_apply, ContinuousLinearMap.comp_apply, map_add]
   map_smul' a c := ContinuousLinearMap.ext fun f ↦ by
-    simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply, map_smul,
+    simp only [_root_.smul_apply, ContinuousLinearMap.comp_apply, map_smul,
       RingHom.id_apply]
 
 theorem schurMultiplier_apply (W : PropertyAWitness G R ε) (c : ReducedGroupCStar G) :

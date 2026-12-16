@@ -18,6 +18,8 @@ namespace GroupApproximation.Full.TWWUCT
 
 noncomputable section
 
+open scoped BoundedContinuousFunction
+
 universe v w
 
 variable {H : Type v} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
@@ -107,7 +109,7 @@ theorem hktIdeal_mono {W W' : Set (ℝ × H)} (hW : W ⊆ W') : hktIdeal C W ≤
 
 /-- `I_{ℝ × H} = A(H)` (`thm:fixed-radical-membership`, UCT input). -/
 theorem hktIdeal_univ : hktIdeal C (Set.univ : Set (ℝ × H)) = ⊤ := by
-  refine eq_top_iff.2 fun f _ => ?_
+  refine NonUnitalStarSubalgebra.ext fun f => ⟨fun _ => NonUnitalStarAlgebra.mem_top, fun _ => ?_⟩
   show VanishesOff Set.univ f
   intro x hx
   exact absurd (Set.mem_univ x) hx
@@ -118,8 +120,8 @@ theorem hktIdeal_inter (W W' : Set (ℝ × H)) :
   refine le_antisymm (le_inf (hktIdeal_mono Set.inter_subset_left)
     (hktIdeal_mono Set.inter_subset_right)) ?_
   intro f hf
-  have h1 : VanishesOff W f := (NonUnitalStarSubalgebra.mem_inf.1 hf).1
-  have h2 : VanishesOff W' f := (NonUnitalStarSubalgebra.mem_inf.1 hf).2
+  have h1 : VanishesOff W f := (NonUnitalStarAlgebra.mem_inf.1 hf).1
+  have h2 : VanishesOff W' f := (NonUnitalStarAlgebra.mem_inf.1 hf).2
   show VanishesOff (W ∩ W') f
   intro x hx
   by_cases hxW : x ∈ W

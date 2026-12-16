@@ -77,6 +77,49 @@ theorem integrate_comp (π : B →⋆ₙₐ[ℂ] (K →L[ℂ] K)) {φ : A →⋆
 
 end Comp
 
+/-! ## Operators bounded through their compressions
+
+Stated for an arbitrary normed space, so that nothing about `ℓ²(G, H)` has to be unfolded. -/
+
+section Compression
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+
+/-- A bound for the operator `P T P` bounds the vectors `P (T (P x))`. -/
+theorem norm_compression_apply_le (P T : E →L[ℂ] E) {c : ℝ} (h : ‖P * T * P‖ ≤ c) (x : E) :
+    ‖P (T (P x))‖ ≤ c * ‖x‖ :=
+  calc ‖P (T (P x))‖ = ‖(P * T * P : E →L[ℂ] E) x‖ := rfl
+    _ ≤ ‖(P * T * P : E →L[ℂ] E)‖ * ‖x‖ := (P * T * P : E →L[ℂ] E).le_opNorm x
+    _ ≤ c * ‖x‖ := mul_le_mul_of_nonneg_right h (norm_nonneg x)
+
+/-- For a contraction `P`, the vectors `P (T x)` and `P (T (P x))` are close when `P x` is
+close to `x`. -/
+theorem dist_compression_le (P T : E →L[ℂ] E) (hP : ∀ x, ‖P x‖ ≤ ‖x‖) (x : E) :
+    dist (P (T x)) (P (T (P x))) ≤ ‖T‖ * ‖P x - x‖ := by
+  rw [dist_eq_norm, ← map_sub P, ← map_sub T]
+  calc ‖P (T (x - P x))‖ ≤ ‖T (x - P x)‖ := hP _
+    _ ≤ ‖T‖ * ‖x - P x‖ := T.le_opNorm _
+    _ = ‖T‖ * ‖P x - x‖ := by rw [norm_sub_rev]
+
+/-- If contractions `P i` tend pointwise to the identity and all compressions `P i * T * P i`
+are bounded by `c`, then `T` is bounded by `c`. -/
+theorem opNorm_le_of_compressions {ι : Type*} {l : Filter ι} [l.NeBot] (P : ι → E →L[ℂ] E)
+    (hP : ∀ i x, ‖P i x‖ ≤ ‖x‖) (hlim : ∀ x, Tendsto (fun i => P i x) l (𝓝 x))
+    (T : E →L[ℂ] E) {c : ℝ} (hc : 0 ≤ c) (h : ∀ i, ‖P i * T * P i‖ ≤ c) : ‖T‖ ≤ c := by
+  refine T.opNorm_le_bound hc fun x => ?_
+  have h1 : Tendsto (fun i => ‖P i x - x‖) l (𝓝 0) :=
+    tendsto_iff_norm_sub_tendsto_zero.1 (hlim x)
+  have h2 : Tendsto (fun i => ‖T‖ * ‖P i x - x‖) l (𝓝 0) := by
+    have h3 := h1.const_mul ‖T‖
+    rwa [mul_zero] at h3
+  have h4 : Tendsto (fun i => P i (T (P i x))) l (𝓝 (T x)) :=
+    (hlim (T x)).congr_dist (squeeze_zero (fun _ => dist_nonneg)
+      (fun i => dist_compression_le (P i) T (hP i) x) h2)
+  exact le_of_tendsto h4.norm
+    (Eventually.of_forall fun i => norm_compression_apply_le (P i) T (h i) x)
+
+end Compression
+
 /-! ## Compressions of `integrate ρ x` -/
 
 section Norm
@@ -103,7 +146,7 @@ theorem matRep_compress_single (ρ : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)) (g : G
           rw [← h, mul_inv_rev, inv_inv, inv_mul_cancel_right]))
         change ρ (GCStarAlgebra.act (A := A) r⁻¹ (Finsupp.single g a (r * (t : G)⁻¹)))
           (ξ t) = 0
-        rw [Finsupp.single_eq_of_ne hne, map_zero, map_zero, ContinuousLinearMap.zero_apply]
+        rw [Finsupp.single_eq_of_ne hne, map_zero, map_zero, _root_.zero_apply]
       · intro h
         exact absurd (Finset.mem_univ _) h
     · rw [if_neg hg, map_zero (ρ (GCStarAlgebra.act (A := A) r⁻¹ a))]
@@ -113,7 +156,7 @@ theorem matRep_compress_single (ρ : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)) (g : G
         exact t.2)
       change ρ (GCStarAlgebra.act (A := A) r⁻¹ (Finsupp.single g a (r * (t : G)⁻¹)))
         (ξ t) = 0
-      rw [Finsupp.single_eq_of_ne hne, map_zero, map_zero, ContinuousLinearMap.zero_apply]
+      rw [Finsupp.single_eq_of_ne hne, map_zero, map_zero, _root_.zero_apply]
   · rw [if_neg hr, matOp_apply_of_notMem ρ F _ ξ hr]
 
 /-- The compression of `integrate ρ x` to `ℓ²(F, H)` is the amplification of the matrix
@@ -130,25 +173,8 @@ omit [Group G] [CompleteSpace H] in
 /-- An operator on `ℓ²(G, H)` whose compressions to all finite sets are bounded by `c`
 is bounded by `c`. -/
 theorem norm_le_of_trunc (T : L2 G H →L[ℂ] L2 G H) {c : ℝ} (hc : 0 ≤ c)
-    (h : ∀ F : Finset G, ‖trunc F * T * trunc F‖ ≤ c) : ‖T‖ ≤ c := by
-  refine ContinuousLinearMap.opNorm_le_bound T hc fun ξ => ?_
-  have h1 : Tendsto (fun F : Finset G => ‖trunc F ξ - ξ‖) atTop (𝓝 0) :=
-    tendsto_iff_norm_sub_tendsto_zero.1 (tendsto_trunc ξ)
-  have h2 : Tendsto (fun F : Finset G => ‖T‖ * ‖trunc F ξ - ξ‖) atTop (𝓝 0) := by
-    have h3 := h1.const_mul ‖T‖
-    rwa [mul_zero] at h3
-  have hlim : Tendsto (fun F : Finset G => trunc F (T (trunc F ξ))) atTop (𝓝 (T ξ)) := by
-    refine (tendsto_trunc (T ξ)).congr_dist
-      (squeeze_zero (fun _ => dist_nonneg) (fun F => ?_) h2)
-    show dist (trunc F (T ξ)) (trunc F (T (trunc F ξ))) ≤ ‖T‖ * ‖trunc F ξ - ξ‖
-    rw [dist_eq_norm, ← map_sub (trunc (H := H) F), ← map_sub T]
-    calc ‖trunc F (T (ξ - trunc F ξ))‖ ≤ ‖T (ξ - trunc F ξ)‖ := norm_trunc_apply_le F _
-      _ ≤ ‖T‖ * ‖ξ - trunc F ξ‖ := T.le_opNorm _
-      _ = ‖T‖ * ‖trunc F ξ - ξ‖ := by rw [norm_sub_rev]
-  refine le_of_tendsto hlim.norm (Eventually.of_forall fun F => ?_)
-  calc ‖trunc F (T (trunc F ξ))‖ = ‖(trunc F * T * trunc F) ξ‖ := rfl
-    _ ≤ ‖trunc F * T * trunc F‖ * ‖ξ‖ := (trunc F * T * trunc F).le_opNorm ξ
-    _ ≤ c * ‖ξ‖ := mul_le_mul_of_nonneg_right (h F) (norm_nonneg ξ)
+    (h : ∀ F : Finset G, ‖trunc F * T * trunc F‖ ≤ c) : ‖T‖ ≤ c :=
+  opNorm_le_of_compressions (trunc (G := G) (H := H)) norm_trunc_apply_le tendsto_trunc T hc h
 
 theorem norm_trunc_mul_integrate_le (ρ : A →⋆ₙₐ[ℂ] (H →L[ℂ] H))
     {π : A →⋆ₙₐ[ℂ] (K →L[ℂ] K)} (hπ : Function.Injective π) (x : G →₀ A) (F : Finset G) :

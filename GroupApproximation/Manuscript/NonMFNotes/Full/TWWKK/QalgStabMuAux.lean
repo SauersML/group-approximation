@@ -66,6 +66,7 @@ theorem tendsto_ofMat_entryMatrix (x : Stab B) :
 
 /-- **Closed induction on `𝒦 ⊗ B`**: a closed additive property of the matrix units
 `e_{ij} ⊗ b` holds everywhere. -/
+@[elab_as_elim]
 theorem induction_single {p : Stab B → Prop} (hp : IsClosed {x | p x})
     (hsingle : ∀ (i j : ℕ) (b : B), p (Stab.single i j b))
     (hadd : ∀ x y, p x → p y → p (x + y)) (x : Stab B) : p x := by
@@ -126,6 +127,51 @@ theorem injective_of_single (f : X →⋆ₙₐ[ℂ] Y) (hf : Function.Injective
     Function.Injective G := fun x y h => ext_entry fun i j => hf <| by
   rw [← entry_map_of_single f G hG, ← entry_map_of_single f G hG, h]
 
+/-- In any ring: if `s z` and `z s` lie in a set closed under addition for `z = x` and for
+`z = y`, then also for `z = x + y`. -/
+theorem mul_mem_and_mul_mem_of_eq_add {R : Type*} [NonUnitalNonAssocSemiring R] {T : Set R}
+    (hadd : ∀ u v : R, u ∈ T → v ∈ T → u + v ∈ T) (s : R) {x y z : R} (hz : z = x + y)
+    (hx : s * x ∈ T ∧ x * s ∈ T) (hy : s * y ∈ T ∧ y * s ∈ T) : s * z ∈ T ∧ z * s ∈ T := by
+  rw [hz, mul_add, add_mul]
+  exact ⟨hadd _ _ hx.1 hy.1, hadd _ _ hx.2 hy.2⟩
+
+/-- The range of a `⋆`-homomorphism `𝒦 ⊗ X → 𝒦 ⊗ Y` is closed under addition. -/
+theorem add_mem_range (G : Stab X →⋆ₙₐ[ℂ] Stab Y) (u v : Stab Y) (hu : u ∈ Set.range G)
+    (hv : v ∈ Set.range G) : u + v ∈ Set.range G := by
+  obtain ⟨a, rfl⟩ := hu
+  obtain ⟨b, rfl⟩ := hv
+  exact ⟨a + b, map_add G a b⟩
+
+/-- The case `s = e_{ij} ⊗ a` of `mul_mem_range`. -/
+theorem single_mul_mem_range (f : X →⋆ₙₐ[ℂ] Y) (G : Stab X →⋆ₙₐ[ℂ] Stab Y)
+    (hG : ∀ (i j : ℕ) (b : X), G (Stab.single i j b) = Stab.single i j (f b))
+    (hR : IsClosed (Set.range G)) (hl : ∀ (a : Y) (b : X), ∃ w, f w = a * f b)
+    (hr : ∀ (a : Y) (b : X), ∃ w, f w = f b * a) (i j : ℕ) (a : Y) (y : Stab X) :
+    Stab.single i j a * G y ∈ Set.range G ∧ G y * Stab.single i j a ∈ Set.range G := by
+  have hzero : (0 : Stab Y) ∈ Set.range G := ⟨0, map_zero G⟩
+  refine induction_single ?_ ?_ ?_ y
+  · have h1 := hR.preimage ((continuous_const_mul (Stab.single i j a)).comp (continuous_hom G))
+    have h2 := hR.preimage ((continuous_mul_const (Stab.single i j a)).comp (continuous_hom G))
+    exact h1.inter h2
+  · intro k l b
+    rw [hG, Stab.single_mul_single, Stab.single_mul_single]
+    obtain ⟨w₁, hw₁⟩ := hl a b
+    obtain ⟨w₂, hw₂⟩ := hr a b
+    constructor
+    · by_cases h : j = k
+      · rw [if_pos h, ← hw₁]
+        exact ⟨Stab.single i l w₁, hG i l w₁⟩
+      · rw [if_neg h]
+        exact hzero
+    · by_cases h : l = i
+      · rw [if_pos h, ← hw₂]
+        exact ⟨Stab.single k j w₂, hG k j w₂⟩
+      · rw [if_neg h]
+        exact hzero
+  · intro u v hu hv
+    exact mul_mem_and_mul_mem_of_eq_add (R := Stab Y) (T := Set.range G) (add_mem_range G)
+      (Stab.single i j a) (map_add G u v) hu hv
+
 /-- **Ideals are preserved**: if the range of `f` is a two-sided ideal of `Y` and the range of
 the entrywise map `G` is closed, then the range of `G` is a two-sided ideal of `𝒦 ⊗ Y`. -/
 theorem mul_mem_range (f : X →⋆ₙₐ[ℂ] Y) (G : Stab X →⋆ₙₐ[ℂ] Stab Y)
@@ -133,35 +179,6 @@ theorem mul_mem_range (f : X →⋆ₙₐ[ℂ] Y) (G : Stab X →⋆ₙₐ[ℂ] 
     (hR : IsClosed (Set.range G)) (hl : ∀ (a : Y) (b : X), ∃ w, f w = a * f b)
     (hr : ∀ (a : Y) (b : X), ∃ w, f w = f b * a) (s : Stab Y) (y : Stab X) :
     s * G y ∈ Set.range G ∧ G y * s ∈ Set.range G := by
-  have hadd : ∀ u v : Stab Y, u ∈ Set.range G → v ∈ Set.range G → u + v ∈ Set.range G := by
-    rintro _ _ ⟨a, rfl⟩ ⟨b, rfl⟩
-    exact ⟨a + b, map_add G a b⟩
-  have hzero : (0 : Stab Y) ∈ Set.range G := ⟨0, map_zero G⟩
-  have hsingle : ∀ (i j : ℕ) (a : Y) (y : Stab X),
-      Stab.single i j a * G y ∈ Set.range G ∧ G y * Stab.single i j a ∈ Set.range G := by
-    intro i j a y
-    refine induction_single ?_ ?_ ?_ y
-    · have h1 := hR.preimage ((continuous_const_mul (Stab.single i j a)).comp (continuous_hom G))
-      have h2 := hR.preimage ((continuous_mul_const (Stab.single i j a)).comp (continuous_hom G))
-      exact h1.inter h2
-    · intro k l b
-      rw [hG, Stab.single_mul_single, Stab.single_mul_single]
-      obtain ⟨w₁, hw₁⟩ := hl a b
-      obtain ⟨w₂, hw₂⟩ := hr a b
-      constructor
-      · by_cases h : j = k
-        · rw [if_pos h, ← hw₁]
-          exact ⟨Stab.single i l w₁, hG i l w₁⟩
-        · rw [if_neg h]
-          exact hzero
-      · by_cases h : l = i
-        · rw [if_pos h, ← hw₂]
-          exact ⟨Stab.single k j w₂, hG k j w₂⟩
-        · rw [if_neg h]
-          exact hzero
-    · intro u v hu hv
-      rw [map_add, mul_add, add_mul]
-      exact ⟨hadd _ _ hu.1 hv.1, hadd _ _ hu.2 hv.2⟩
   have hclosed : IsClosed
       {s : Stab Y | ∀ y : Stab X, s * G y ∈ Set.range G ∧ G y * s ∈ Set.range G} := by
     rw [Set.setOf_forall]
@@ -169,10 +186,10 @@ theorem mul_mem_range (f : X →⋆ₙₐ[ℂ] Y) (G : Stab X →⋆ₙₐ[ℂ] 
       (hR.preimage (continuous_mul_const (G y))).inter (hR.preimage (continuous_const_mul (G y)))
   revert y
   refine induction_single hclosed ?_ ?_ s
-  · exact hsingle
+  · exact single_mul_mem_range f G hG hR hl hr
   · intro u v hu hv y
-    rw [add_mul, mul_add]
-    exact ⟨hadd _ _ (hu y).1 (hv y).1, hadd _ _ (hu y).2 (hv y).2⟩
+    exact (mul_mem_and_mul_mem_of_eq_add (R := Stab Y) (T := Set.range G) (add_mem_range G)
+      (G y) (x := u) (y := v) rfl (hu y).symm (hv y).symm).symm
 
 end Entrywise
 
