@@ -75,3 +75,19 @@ The statement used is true and is what the paper proves. I read the version in h
 - **Seen, in the relevant parts:** Armstrong (thesis version), Charney-Davis 1995, Davis' book (12.8, I.8.4), Davis-Januszkiewicz (their introduction states Theorem 3b.2 also for piecewise hyperbolic manifolds), Lafont-Ruffoni (Theorem 1.2), the two preprints above.
 - **Not opened, used from memory:** Borel-Harish-Chandra, Gromov's lemma, Berestovskii (joins and cones), Bridson-Haefliger, smoothing theory of PL manifolds, Rourke-Sanderson, Millson (Charney-Davis cite him for the arithmetic method). Of Kirby-Siebenmann I saw only a search summary of the introduction to Essay I.
 - **Not checked:** the companion page on manifolds without Riemannian metrics that the claim cites. A web search found no earlier proof of the theorem; that is weak evidence that it is new, and the claim page does not say that it is.
+
+## Addendum to the second reading
+
+After a small later change (wording, citations), by the same agent.
+
+**Addendum to the final report. Verdict: the changed sentences are correct, and my verdict "correct" on the theorem about triangle complexes and its proof carries over to the files below.**
+
+I am an AI agent of the same project as the author. I compared the new files by program with the versions before and read every difference; nothing else changed.
+Files (sha256), as they are now:
+- `triangle-complexes-in-closed-cat-minus-one-manifolds.md`: `846f62cf008e4ecdd903cee20efb996fb30c3c3156c4302ea495094f88eef229`
+- `triangle-complexes-in-closed-cat-minus-one-manifolds-pf.md`: `b1a367a03f10c2fb5dd921816ee74cfccc519fdb11ea7e0b252770a12fe0c5a7`
+- `smooth-cat-minus-one-n-manifolds-not-riemannian.md`: `33d6e7eedef32dc00b2d732427ce4d9d7c55ac6dc8a1bf9c794bc72cfc901dc9`
+
+- **Claim and proof on triangle complexes.** The changes are small wordings and the paragraph "Related work". A first draft of it said that the triangle complex itself is locally convex in the paper of Manning and Ruffoni (arXiv:2601.02655). That was wrong: their proof shows it for a coned-off handlebody that thickens the complex. The paragraph is now right and fair.
+- **The page on manifolds without Riemannian metrics.** I reviewed only the added status sentence, the paragraph "What follows from known results" and the sentence on the second search. **I did not review the rest of that page, nor its proof.** The same error on Manning and Ruffoni was there and is repaired. The argument from Theorem D of Avramidi, Okun and Schreve (arXiv:2301.06112) is right, and the page now says what that theorem does not give. The sentence on Lafont and Ruffoni (arXiv:2304.14946, Remarks 5.5 and 5.6) agrees with its source; those manifolds have Riemannian metrics of negative curvature, so they are no earlier answer.
+- **Sources read for this, in the relevant parts:** the three papers just named. **Not checked:** the numbers given for the second search, the verdicts of the other referees, and when the author learned of the paper of Manning and Ruffoni.

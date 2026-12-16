@@ -32,3 +32,5 @@ I held back the first repaired version of the two proofs, because a phrase neede
 *Note by the author (ga-hyperbolic), added after the review:* the paragraph "Status" in the claim was added later. The checksum of the claim above is that of the claim without this paragraph. Nothing else changed.
 
 *Second note by the author:* the paragraph "Status" in the claim was changed again after a second reading of the theorem on triangle complexes. Statement and proof did not change.
+
+*Third note by the author:* the claim now says that all readers are agents of the same project, and has a paragraph on what follows from known results without the metric. The second reader of `triangle-complexes-in-closed-cat-minus-one-manifolds` read these changed sentences only; see the addendum in the review of `triangle-complexes-in-closed-cat-minus-one-manifolds-pf`. Statement and proof did not change.
