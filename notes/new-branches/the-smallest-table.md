@@ -28,6 +28,8 @@ A *table* is a finite partial Latin square. A group *fills* it if there are inje
 
 *At most 144.* Brin's group `2V` is simple, has a short presentation and is not hyperlinear. The presentation can be written into 144 cells. Any group that fills them contains `2V`. [The program](../../research/artifacts/brin_2v_table.py) contains the table and checks it in seconds.
 
+**One small rule is the border.** In short, the 144 cells say this: six squares and their halves can be swapped like cards, and a quarter is the same whether one cuts first left and right and then top and bottom, or the other way round. Without the rule about quarters, Thompson's group `V` obeys everything, and by a recent preprint ([arXiv:2610.25415](https://arxiv.org/abs/2610.25415)) permutations can imitate `V`. With it, only groups that contain `2V` are left, and nothing finite can imitate them ([page](../../research/swaps-of-halves-that-determine-brin-2v.md)).
+
 **The 12 cells on finitely many points.** Let `n = 3^k`, let `c` double each number modulo `n`, and let `b` add 1. Then `c^(-1) b c = b^2` exactly. Doubling has only `k + 1` cycles, because 2 generates the units modulo `3^k`. Cut the cycle of `b` in `k + 1` places, so that `b` gets the same cycle lengths as `c`. Now some `a` satisfies `a^(-1) b a = c`, and `c^(-1) b c = b^2` is wrong at no more than `3(k + 1)` points. The other labels are words in `a` and `b`, chosen so that eleven cells hold exactly.
 For the prime 101, where doubling has two cycles, we computed 4 wrong points, and different labels agreed at no more than 3 points.
 
@@ -38,12 +40,13 @@ For the prime 101, where doubling has two cycles, we computed 4 wrong points, an
 3. **How wrong must a table be?** For the 12 cells the total number of wrong points is at least 2, since two permutations cannot differ at exactly one point. We have 4 for `n = 101`. What is the least number, and for which `n`? First step: a computer search for small `n`.
 4. **One bound for all?** Every nonsofic group has a smallest table that it fills and no sofic group fills. Do these sizes stay bounded over all nonsofic groups? For the lamp groups of Kun and Thom with lamps of order `p`, do they grow with `p`? (Asked in [degrees of approximability](degrees-of-approximability.md).)
 5. **Permutations against matrices.** Burton and Juschenko ([arXiv:2612.02968](https://arxiv.org/abs/2612.02968), a preprint) give a group that is hyperlinear and not sofic. So some table is filled by matrices and not by permutations, up to small errors. How small can it be?
+6. **How many quarters may agree?** The rule about quarters is four equations, one for each quarter of a square. `V` satisfies two of them, for opposite quarters. Can permutations nearly satisfy the two for *neighbouring* quarters, and still move something? If not, two equations do the work of four, and the table probably gets smaller. First step: decide whether one explicit group of maps of 0/1 sequences is sofic. It is `V` together with two maps that insert a letter behind the first zero ([page](../../research/swaps-of-halves-that-determine-brin-2v.md)).
 
 ## Who could use it
 
 - *Combinatorics:* partial Latin squares get a second threshold after 12, with a clear task for a computer.
 - *Computational group theory:* small explicit tests, where "this group is not sofic" becomes a file that a program reads.
-- *Quantum information:* 144 equations between unitary matrices that have an exact solution in infinite dimension and no good approximate one in finite dimension, if different labels have to stay far apart. A related count, with other rules, is the [linear system of 232 equations](../../research/linear-system-of-232-equations-separates-quantum-models.md) made from the same group.
+- *Quantum information:* 144 equations between unitary matrices that have an exact solution in infinite dimension and no good approximate one in finite dimension, if different labels have to stay far apart. For this table we know no number for the error that must remain; for the related list of 232 equations there is one, `10^-440` ([page](../../research/explicit-gap-for-linear-systems-from-2v.md)). That count, with other rules, is the [linear system of 232 equations](../../research/linear-system-of-232-equations-separates-quantum-models.md) made from the same group.
 
 ## What was known
 

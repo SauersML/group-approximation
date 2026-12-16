@@ -6,7 +6,7 @@ title: Read a table off a presentation of 2V on six cells, and note that the sma
 target: smallest-table-only-nonsofic-groups-fill
 requires:
   - brin-2v-trivial-maps-to-matrix-ideal-quotients
-  - linear-system-of-232-equations-separates-quantum-models
+  - swaps-of-halves-that-determine-brin-2v
 artifacts:
   - research/artifacts/brin_2v_table.py
   - research/artifacts/brin_2v_table_16_cells.py
@@ -54,17 +54,17 @@ All of them hold for the maps with these names in `2V`, where `c = (0 1L)(0 1R)(
 
 **Lemma.** `G` is `2V`.
 
-*Proof.* We use the page `linear-system-of-232-equations-from-2v-proof` and its words (its cells are `1, ..., 6`; only the number of cells matters). Sections 4 and 5 there are written for one group `H`, but they use nothing about it except level 1 and Lemma 3. So they show: if elements `[a b]` of a group are given for all disjoint bricks of depth at most 1, such that *level 1* (rules R1 to R3 of that page) and its *Lemma 3* hold, then there is a homomorphism from `2V` to this group with `(a b) -> [a b]`. So we check these two things in `G`. We write `e, f` for cells.
+*Proof.* We use part 2 of `swaps-of-halves-that-determine-brin-2v`, a test for homomorphisms from `2V` to an arbitrary group. Its rules are called (S0) to (S3), (R3) and (R4) there; here we write *split rule* for its (R3) and *quarter rule* for its (R4), because R1 to R7 are the relations above. So we check these rules in `G`. The elements are the `[x e]` for a half `x`, defined above, and the swaps `(e f)` in `S`. We write `e, f` for cells.
 
 (i) By R2, `[h_k e] = (0 e)^(c^k)` for `e = 3, 4, 5`.
 
-(ii) *Star rules* for bricks of depth at most 1. `[x e]^2 = 1` and `[x e]^(e f) = [x f]` are clear. The equation `(3 4)^(0 3) = (0 4)` in `S`, conjugated by `c^k`, gives `(3 4)^[h_k 3] = [h_k 4]`, and then `(e f)^[x e] = [x f]` for all `x, e, f`.
+(ii) *(S0) to (S3).* `[x e]^2 = 1`, `[x e]^(e f) = [x f]` and (S3) are clear, since `S` permutes the elements `[x e]`. The equation `(3 4)^(0 3) = (0 4)` in `S`, conjugated by `c^k`, gives `(3 4)^[h_k 3] = [h_k 4]`, and then `(e f)^[x e] = [x f]` for all `x, e, f`.
 
 It remains to see that `[x e]` and `[y f]` commute if `x, y, e, f` are pairwise disjoint. If `y` is a cell, `(y f)` is in `S` and fixes `e` and the cell of `x`. Let `x, y` be halves of different cells. By R4 `[3y 5]` commutes with `c`, and it commutes with `(0 4)`. Conjugate by `c^k`: it commutes with `[h_k 4]`. With `S` we get all pairs of halves of different cells. Let `x, y` be the two halves of one cell. `(0 3)` fixes the cells `1` and `4`, so it commutes with `[1L 4] = (0 4)^c`. Conjugate by `c^k` with `k = 1` or `3`: `[h_k 3]` commutes with `[h_(k+1) 4]`. With `S` we get all cases.
 
-(iii) So Lemma 2 of that page defines `[a b]` for all disjoint bricks of depth at most 1, and its section 2 derives the first two rules of level 1 from the star rules and the action of `S`. The third rule, `[i j]` is the product of the `[ix jx]` for the two halves in one direction, is R6 for `i, j = 1, 2`, because `[1x 2x] = [1x 3]^[2x 3]`, and follows for the others with `S`.
+(iii) The split rule says that `(i j)` is the product of the `[ix jx]` for the two halves in one direction. It is R6 for `i, j = 1, 2`, because `[1x 2x] = [1x 3]^[2x 3]`, and follows for the others with `S`.
 
-(iv) Lemma 3 of that page is the equation `[ez f]^[e ix] = [ex f]^[e iz]` for different cells `i, e, f`, `x` in `{L, R}` and `z` in `{B, T}`. For `i = 2`, `e = 3`, `f = 5` it is R5, and the other cases follow with `S`.
+(iv) The quarter rule is the equation `[ez f]^[e ix] = [ex f]^[e iz]` for different cells `i, e, f`, `x` in `{L, R}` and `z` in `{B, T}`. For `i = 2`, `e = 3`, `f = 5` it is R5, and the other cases follow with `S`.
 
 So there is a homomorphism from `2V` to `G`. It is onto, because `S` and, by R7, `c` are products of elements `[a b]`. The map from `G` to `2V` that sends each generator to the map with its name sends `[a b]` to `(a b)`. The composition is the identity of `2V`, so both are isomorphisms. QED
 
