@@ -5,6 +5,7 @@ kind: claim
 title: "There are continuum many finitely generated periodic groups of unbounded exponent that are not sofic while every proper nontrivial subgroup has prime order; this answers Question 6.3 of Ersoy"
 distinct_from:
   ersoy-nonsofic-tarski-monsters: "Ersoy's periodic minimal non-sofic groups have finite exponent; here the orders of elements are infinitely many different primes"
+  periodic-minimal-nonsofic-group-unbounded-exponent: "That answers the same question with one group whose proper subgroups are finite; here the nontrivial proper subgroups have prime order and there are continuum many groups"
 ---
 
 Question 6.3 of K. Ersoy, *Non-sofic Tarski monsters*, arXiv:2610.42140v1 asks: does there exist a periodic minimal non-sofic group of unbounded exponent? (Question 1.6 of his earlier paper arXiv:2604.19174 asks the same in the form: must a periodic minimal non-sofic group have bounded exponent? The answer to that form is no.) *Minimal non-sofic* means: not sofic, and
@@ -24,4 +25,5 @@ sofic" replaced by "not in `𝒫`"; all their proper subgroups are trivial or in
 The rest is a known method, due to Ol'shanskii, applied to that group; see the credit in `hyperbolic-groups-have-prime-order-monsters`. Already his infinite quotients with all proper subgroups finite (1993, Corollary 4), applied to the same group, give periodic minimal non-sofic groups, and his orders can be
 chosen freely above a bound at each step.
 
-We found no earlier answer (checked 2026-12-15: arXiv listings, web search, this graph).
+The question was answered in this graph an hour earlier, by `periodic-minimal-nonsofic-group-unbounded-exponent`, also with a quotient of a hyperbolic group without nontrivial sofic quotients; there the proper subgroups are finite. New here are the prime orders of the subgroups, the continuum of groups, and a proof
+from quoted theorems, where the earlier one uses a published sketch. Outside this graph we found no answer (checked 2026-12-15: arXiv listings, web search).

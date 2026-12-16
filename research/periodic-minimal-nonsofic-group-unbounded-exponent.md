@@ -22,7 +22,8 @@ subgroups are sofic. If `H` has property (T), so has `Q`.
 "Does there exist a periodic minimal non-sofic group of unbounded exponent?" Yes. This is Question 1.6
 of the earlier paper of the same author, arXiv:2604.19174, in the form: "Let G be a periodic minimal
 non-sofic group. Must G have bounded exponent?" So the answer to that form is no. We found no earlier
-answer in arXiv and web searches on 2026-12-15.
+answer in arXiv and web searches on 2026-12-15. A stronger form, with continuum many groups in which every
+nontrivial proper subgroup has prime order, is `periodic-minimal-nonsofic-unbounded-exponent`.
 
 **What it rests on.** The passage from `H` to `Q` is Olshanskii's construction (1993) as modified by Ozawa (2004). That the
 orders are unbounded is not in the statement of Ozawa's Theorem 1; it comes from its proof, which is a
