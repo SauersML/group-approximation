@@ -15,7 +15,8 @@ embeddable into finite groups.
 
 **Credit.** Without property (T) this is Corollary B of Sandhu and Thom, arXiv:2610.24836v1, https://arxiv.org/abs/2610.24836. They deduce it
 from their Theorem A (`torsion-free-nonsofic-hyperbolic-group`) and a theorem of Kapovich and Wise. The route here uses Olshanskii's
-quotient theorem instead, which gives property (T) at no extra cost.
+quotient theorem instead, which gives property (T) at no extra cost. The same argument, with "finite" in place of "sofic" and without the Kazhdan factor, is in
+A. Yu. Olshanskii, *On the Bass--Lubotzky question about quotients of hyperbolic groups*, J. Algebra (2000), Theorem 2, https://doi.org/10.1006/jabr.1999.8170.
 
-By `hyperbolic-soficity-reduces-to-sofically-trivial-quotients`, a finite presentation of `Q` has positive permutation Cheeger constant, and
+By `sofically-trivial-iff-positive-permutation-cheeger`, every finite presentation of `Q` has positive permutation Cheeger constant, and
 `Q` is permutation stable in the strict sense, because its only almost-actions are close to trivial ones.

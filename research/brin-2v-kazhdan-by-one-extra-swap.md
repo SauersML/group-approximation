@@ -9,4 +9,6 @@ artifacts:
   - research/artifacts/two-tapes-branches/fresh-T-check.md
 ---
 
+**Older variant; no independent review file.** The main proof is `two-tapes-standalone-rigidity`, which grew out of this note.
+
 Exact representation variant of tiny-geometry followed by disjoint copies of a proper swap. Freeze the local averaging measure before iterating; a small contraction coefficient alone would not control drift. Separate application only.

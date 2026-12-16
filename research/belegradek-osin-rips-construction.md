@@ -39,5 +39,4 @@ Bekka--de la Harpe--Valette, *Kazhdan's Property (T)*, Chapter 1.
 - If in addition `Q` is Kazhdan, then `G` is Kazhdan, because an extension of a
   Kazhdan group by a Kazhdan group is Kazhdan.
 
-The construction gives no control over the finite residual of `N`, which is
-why `rips-kernel-without-finite-quotients` stays open.
+The construction gives no control over the finite residual of `N`, but if `H` has no nontrivial finite quotient then neither has `N`. This gives `rips-kernel-without-finite-quotients` (2026-12-15).

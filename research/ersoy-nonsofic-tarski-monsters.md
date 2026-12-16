@@ -11,7 +11,8 @@ refereed. No formal proof was found (checked 2026-12-15).
 - **Theorem A.** For every sufficiently large prime `p` there is a non-sofic Tarski monster of exponent `p`: an infinite group in which every
   nontrivial proper subgroup has order `p`. There is also a non-sofic torsion-free Tarski monster: a finitely generated non-cyclic group in which every
   nontrivial proper subgroup is infinite cyclic.
-- **Theorem B.** There are `2^aleph_0` pairwise non-quasi-isometric torsion-free simple non-sofic Tarski monsters.
+- **Theorem B.** There are `2^aleph_0` pairwise non-quasi-isometric torsion-free simple non-sofic Tarski monsters. (They are quotients of every non-cyclic
+  torsion-free hyperbolic group, so they have property (T). The paper does not mention property (T); see `nonsofic-kazhdan-torsion-free-tarski-monster`.)
 - **Theorem C.** There is `p_0` such that for every prime `p > p_0` and every `m >= 1` some non-sofic group `K` of exponent `p^m` has all proper subgroups
   cyclic, centre cyclic of order `p^(m-1)`, and central quotient a non-sofic Tarski monster of exponent `p`.
 

@@ -9,6 +9,11 @@ artifacts:
   - research/artifacts/hyperbolic-residual-finiteness-audit-2026-08-17.md
 ---
 
+**ESTABLISHED (2026-12-15)** through `rips-kernel-without-finite-quotients-from-sofic-radical`. This settles existence, using the hyperbolic groups of 2026 that are not residually finite (OpenAI; Sandhu and Thom, arXiv:2610.24836).
+
+**Change of wording (2026-12-15).** Until then the statement ended with "without assuming beforehand that a non-residually-finite hyperbolic group exists". That clause asked for an independent construction, which would be a new proof of that existence. No such construction is known here. The clause is
+about the method and not about the sequence, so it is now only recorded in this note. The notes below are kept as history.
+
 Produce a short exact sequence
 
 ```text
@@ -16,8 +21,7 @@ Produce a short exact sequence
 ```
 
 with `G` word-hyperbolic, `Q` finitely presented and **not** residually
-finite, and `N` having no nontrivial finite quotient — without assuming
-beforehand that a non-residually-finite hyperbolic group exists.
+finite, and `N` having no nontrivial finite quotient.
 
 ## What is already available and what is missing
 

@@ -80,9 +80,18 @@ exactly the finite residual.
 - A simple infinite group `V` is sofically trivial iff it is not sofic. For
   Thompson's `V`, Theorem B recovers "V is nonsofic iff V is permutation
   stable" (`thompson-v-sofic-iff-not-permutation-stable`).
-- Property (T) together with no finite quotients does **not** force `h > 0`,
-  because sofic simple Kazhdan groups exist
-  (`lef-kazhdan-group-without-finite-quotients-exists`).
+- **Withdrawn on 2026-12-15:** "property (T) together with no finite quotients
+  does not force `h > 0`". The reason given was the LEF group of
+  `lef-kazhdan-group-without-finite-quotients-exists`. That group is not finitely
+  presented, since a finitely presented LEF group is residually finite, and `h` is
+  defined here for finite presentations only.
+- **Open:** does every finitely presented group `Q` with property (T) and no
+  nontrivial finite quotient have `h > 0`? By Theorem B this asks whether such a `Q`
+  can have a nontrivial sofic quotient. A nontrivial LEF quotient is impossible: it
+  is a limit of marked finite groups that eventually satisfy the relators of `Q`, so
+  `Q` would have a nontrivial finite quotient. A finitely presented infinite simple
+  sofic group with property (T) would give the answer no. None is known here; see
+  `hyperlinear-fp-infinite-simple-kazhdan-group` and `km-246-lattice-is-sofic`.
 
 No literature survey for novelty was done. Parts of Lemma C may be folklore.
 Not Lean-verified.

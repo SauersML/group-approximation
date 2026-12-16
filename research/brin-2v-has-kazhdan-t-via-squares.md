@@ -9,4 +9,6 @@ artifacts:
   - research/artifacts/two-tapes-branches/attack-local.md
 ---
 
+**Variant; not reviewed.** The main proof is `two-tapes-standalone-rigidity`.
+
 The spectral theorem excludes spectrum of the positive Laplacian strictly between zero and the proposed positive gap; its kernel is the invariant subspace.

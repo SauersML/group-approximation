@@ -14,4 +14,6 @@ artifacts:
   - research/artifacts/vesper-two-tapes/README.md
 ---
 
+**Older variant; no independent review file.** The main proof is `two-tapes-standalone-rigidity`, which gives the same argument in a shorter paper. The attached check `one-swap-referee.md` was made inside the project.
+
 Sections 2 and 6. One additional switch, simultaneous bit insertion, orthogonality and geometric convergence. This argument does not require the finite-model theorem.

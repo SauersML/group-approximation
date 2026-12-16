@@ -9,6 +9,8 @@ distinct_from:
   rips-kernel-without-finite-quotients: that asks for a specific Rips kernel with no finite quotients; this allows arbitrary finite images of a hyperbolic input as long as their centers omit one fixed prime.
 ---
 
+**ESTABLISHED (2026-12-15)** through `central-prime-free-hyperbolic-from-no-finite-quotients`, trivially, by a hyperbolic group with no nontrivial finite quotient. This gives no new proof that such groups exist. The notes below predate it.
+
 There exist a prime `p` and a non-elementary word-hyperbolic group `H`
 such that for every homomorphism `rho:H -> F` with `F` finite, the center
 `Z(rho(H))` has order prime to `p`.

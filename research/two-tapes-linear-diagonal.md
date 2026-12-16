@@ -4,6 +4,7 @@ id: two-tapes-linear-diagonal
 kind: claim
 title: "Linear cost for the simultaneous action of exponentially many copies of any fixed ordinary 2V element"
 artifacts:
+  - research/artifacts/problem-papers/rigidity.tex
   - research/artifacts/two-tapes-non-mf.md
 ---
 

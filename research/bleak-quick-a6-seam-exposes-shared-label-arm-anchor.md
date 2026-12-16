@@ -8,7 +8,11 @@ distinct_from:
   common-pivot-r2-r3-data-preserve-a6-label-swap: that proves a common pivot and equivariant contextual arms are insufficient; this requires the transported output, or the split parent and complementary child, to be literally shared across the seam.
   depth-three-bq-arm-expansion-is-equivariant-under-label-flip: that expands the canonical exact address words and shows their R2 triangle and first R3 refinement move equivariantly; this asks for an additional asymmetric bounded diagram, not that dead direct expansion.
   thompson-v-r5-uniform-common-pivot-centralizers: that false claim fills two long endpoint-centralizer loops separately; this asks for one bounded local two-occurrence certificate before those gauges are separated.
+refuted_by:
+  - thompson-v-hyperlinear
 ---
+
+**REFUTED (2026-12-15)** by `thompson-v-hyperlinear`, which rests on the preprint arXiv:2610.25415. By `shared-label-arm-anchor-closes-thompson-a6-seam`, whose other input is proved, this claim would give `thompson-v-r5-a6-seam-pointwise-synchronization`, which is refuted. It asks for estimates with constants that do not depend on the dimension, for every approximate matrix model of `V`; since `V` is hyperlinear, such models exist with arbitrarily small defect and keep `V` faithful, and they violate the estimates. The statement and notes below are kept as history.
 
 Fix the Bleak--Quick presentation and a matrix tuple of relator defect
 `delta`.  For every pair of adjacent contextual Carmichael A5 charts and

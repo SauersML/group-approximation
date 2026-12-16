@@ -10,6 +10,8 @@ artifacts:
   - research/artifacts/hyperbolic-residual-finiteness-audit-2026-08-17.md
 ---
 
+**Not independent evidence (2026-12-15).** The input claim is now established, but only from a hyperbolic group that is already known not to be residually finite. This route is a correct implication and adds no new proof of its target.
+
 Suppose `1 → N → G → Q → 1` with `G` hyperbolic, `Q` finitely presented and
 not residually finite, and `N` with no nontrivial finite quotient.  Then `G`
 is not residually finite.

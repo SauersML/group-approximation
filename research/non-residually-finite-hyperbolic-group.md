@@ -174,7 +174,9 @@ A literature pointer on the same passage: Bridson--Wilton, *The triviality
 problem for profinite completions*, Invent. Math. 202 (2015), arXiv:1401.2273,
 the paper's final theorem (label `t:mainHyp` in the arXiv source, read
 2026-09-17). It proves that this root is
-equivalent to the undecidability of `Ĝ ≅ 1` for hyperbolic presentations.
+equivalent to the undecidability of `Ĝ ≅ 1` for hyperbolic presentations (imported as
+`bridson-wilton-hyperbolic-finite-quotient-dichotomy`; the undecidability is now
+`finite-quotients-of-hyperbolic-groups-undecidable`).
 The equivalence holds within the torsion-free class as well. The proof
 feeds a quotientless hyperbolic input into Belegradek--Osin, so it gives no
 transfer from a counterexample with torsion to a torsion-free one.

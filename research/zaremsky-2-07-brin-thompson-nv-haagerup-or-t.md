@@ -16,7 +16,7 @@ established only through an answer route that decides both:
 
 - **By ranges of `n`** (added 2026-12-15): `zaremsky-2-07-by-ranges`. The answer there is (T) yes and Haagerup no for every `n ≥ 2`.
   - *Large `n`:* `brin-groups-nv-are-kazhdan-for-large-n`, Theorem 1.1 of Sauer--Schesler, arXiv:2610.09524v2 (preprint, not refereed). No bound on `n` is given there.
-  - *`n = 2`:* `brin-2v-has-kazhdan-t`, a proposed proof of this repository. It is offered for scrutiny and is not established. It would settle the Haagerup half for every `n ≥ 2`, since `2V ≤ nV`.
+  - *`n = 2`:* `brin-2v-has-kazhdan-t`, a result of this repository. Written proof, checked by several AI agents, one of them blind; no human expert and no proof assistant has checked it yet. It would settle the Haagerup half for every `n ≥ 2`, since `2V ≤ nV`.
   - *The finitely many `n ≥ 3` that are not large:* open as `brin-groups-nv-are-kazhdan-from-three-tapes`. The proposed proof `brin-all-finite-tapes-kazhdan` would cover them.
 
 The two routes below need a claim that fails for large `n` by Sauer--Schesler, so they are dead:

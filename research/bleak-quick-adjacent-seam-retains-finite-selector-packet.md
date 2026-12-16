@@ -8,7 +8,11 @@ distinct_from:
   thompson-v-r5-coherent-alternating-packet: that asks for coherent multiplication tables of unbounded symmetric groups; this uses only the fixed group S6 separately at each adjacent seam.
   finite-mark-centralizer-commutator-area-is-proper: that obstructs a family of individual centralizer loops escaping to unbounded address distance; every word and selector here is obtained by one common conjugation of a fixed depth-three six-letter diagram.
   shared-s5-selector-face-has-multiplicity-rotation-gauge: that exact model shows a common selector S4 or even common S5 face does not automatically glue two S6 extensions; this requires an additional Bleak--Quick occurrence relation which kills that finite multiplicity rotation.
+refuted_by:
+  - thompson-v-hyperlinear
 ---
+
+**REFUTED (2026-12-15)** by `thompson-v-hyperlinear`, which rests on the preprint arXiv:2610.25415. By `finite-selector-packet-closes-thompson-a6-seam`, whose other inputs are proved, this claim would give `thompson-v-r5-a6-seam-pointwise-synchronization`, which is refuted. It asks for estimates with constants that do not depend on the dimension, for every approximate matrix model of `V`; since `V` is hyperlinear, such models exist with arbitrarily small defect and keep `V` faithful, and they violate the estimates. The statement and notes below are kept as history.
 
 For every pair of adjacent contextual Carmichael A5 charts in a
 `delta`-model of the Bleak--Quick presentation, and every shared label `i`,

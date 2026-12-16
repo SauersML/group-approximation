@@ -7,7 +7,11 @@ distinct_from:
   bleak-quick-adjacent-seam-retains-finite-selector-packet: that asks directly for one joint S6 map and three common selector commutators; this permits two private fixed S6 charts and asks only that one R2 triangle use an arm from each chart.
   depth-three-bq-arm-expansion-is-equivariant-under-label-flip: that proves the two canonical within-chart R2 triangles move equivariantly under the label flip; this requires a genuinely mixed triangle, not either of those private triangles.
   shared-s5-selector-face-has-multiplicity-rotation-gauge: that preserves every chart-separable relation over the common S5 face; the mixed triangle here contains one private generator from each S6 extension and is exactly the relation which that gauge violates.
+refuted_by:
+  - thompson-v-hyperlinear
 ---
+
+**REFUTED (2026-12-15)** by `thompson-v-hyperlinear`, which rests on the preprint arXiv:2610.25415. By `mixed-r2-occurrence-builds-finite-selector-packet`, whose other input is proved, this claim would give `bleak-quick-adjacent-seam-retains-finite-selector-packet`, and that claim would give `thompson-v-r5-a6-seam-pointwise-synchronization`, which is refuted. It asks for estimates with constants that do not depend on the dimension, for every approximate matrix model of `V`; since `V` is hyperlinear, such models exist with arbitrarily small defect and keep `V` faithful, and they violate the estimates. The statement and notes below are kept as history.
 
 Fix an adjacent pair of contextual Carmichael charts and one shared label in
 a `delta`-model of the Bleak--Quick R1--R5 presentation.  In the original
