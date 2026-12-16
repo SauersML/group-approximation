@@ -15,9 +15,10 @@ artifacts:
 
 ESTABLISHED by `kms-group-with-stop-relations-simulates-all-words-proof`. Parts 1 and 2 are by the
 reviewer lane `ex-verify-logic-quantum`, 2026-09-13. Part 3 in the present form and part 4 are by
-`ga-higman`, after a referee found the error.
+`ga-higman`, after a referee found the error and proposed the new form of part 3. Two AI readers checked part 3: this
+referee, and one who had seen only the statement and the proof.
 
-Let `M` be a Minsky machine with `K` glasses, deterministic or not.  Let `G(M)` be the
+Let `M` be a Minsky machine with `K` glasses, deterministic or not; the glasses named in one command are different.  Let `G(M)` be the
 Kharlampovich--Myasnikov--Sapir group of arXiv:1204.6506v5 §4.1 (generators `L_0, L_1, L_2`;
 relations G1--G8).  Put
 
@@ -32,7 +33,12 @@ computable from `M`.
 different letters from `A_1, ..., A_K`, the *markers* of `w`. We write `w A_0` for the same word with
 `A_0` added. For `i in {1,2,3}^K` let `w^i` be the word `w` without the markers `A_j` with
 `i_j != 1`. For each `i` and each q-word `w`, with or without `A_0`, there is an element `x_(i,w)`
-of `T_0`, defined in the proof (it is the element of KMS, proof of Lemma 4.11, for this word).
+of `T_0` (it is the element of KMS, proof of Lemma 4.11, for this word). Written additively, with letters acting
+by conjugation from the right, it is
+
+    x_(i,w) = x_q  prod_j [ p_(i_j) s_j^(m_j) (A_j - 1)^(al_j) ],      x_(i,wA_0) = x_(i,w) (A_0 - 1),
+
+where `s_j = -1 + a_j - a_j^(-1) + (a_j')^(-1)`, and `p_1 = 1`, `p_2 = -(a_j')^(-1)`, `p_3 = a_j^(-1)` in the letters with number `j`.
 
 1. `G_0(M)` lies in `A_p^2 A cap ZN_(K+1) A`.  The KMS model `Ḡ = T_1 x| <automorphisms>`
    (v5 pp. 22--24, with `z_(i,0) = 1`) is a quotient of `G_0(M)` through the map of Lemma 4.10.
