@@ -69,7 +69,7 @@ The second question of this kind is the one in [life-after-sofic.md](life-after-
 18. `bernoulli-shift-entropy-classifies-for-every-group`. Sofic case: Bowen; Kerr and Li.
 19. Groups that are not hyperlinear: `fp-surjunctive-nonhyperlinear-group-exists`, and 2V in this repository.
 
-The entries by OpenAI and by the named authors are cited, not checked again here. The entries that point only to our own pages were proved in this project and read by AI agents, not by a human referee.
+The entries by OpenAI and by the named authors are cited, not checked again here. The entries that point only to our own pages were proved in this project; no human referee has read them. The proofs behind 6, 9, 10, 12, 13 and 17 have a review by another AI agent. For 7, for the example in 19 and for `kun-thom-wreath-stably-finite` I found no review file.
 
 ## Attempts
 
