@@ -33,7 +33,8 @@ diagonal matrix with entries `f, 1/f, 1`, where `f` is a continuous function tha
   this is solvable by a degree argument; for more words than letters we have no method. What would revive it: a way to add relations between old generators that keeps the class.
 - **Constant coefficients: they give no simple group for the corollary.** Leave out the diagonal generator with infinitely many values, and suppose that `C` is torsion or finitely generated; for the corollary it is torsion. Then all matrix entries lie over one ring of algebraic numbers in which some prime number `l` is not invertible
   (for the corollary, a ring integral over `Z[1/2]`). Reduction modulo a prime above `l` gives a proper quotient whose kernel is not central. For other `C` this argument can fail: if `chi(C)` contains `a/conj(a)` for a generator `a` of a power of a prime above `p`, in an imaginary quadratic field in which `p` splits, then `p` becomes invertible, and this can happen for all `p` at once.
-- **Finite presentation and torsion-free examples: open.** The construction uses finite matrix groups, so it always has torsion.
+- **Finite presentation: open.**
+- **Torsion-free examples: open, and the question starts earlier (2026-12-16).** The construction uses finite matrix groups, so it always has torsion. Moreover no torsion-free group at all is known to us that is hyperlinear and not sofic: `torsion-free-hyperlinear-nonsofic-group`. The known examples are central quotients of matrix groups, and in their family torsion in the center is necessary: `torsion-free-corner-quotients-are-lef`.
 
 DERIVATION
 fg-simple-mf-with-traces-nonsofic-proof
