@@ -15,8 +15,8 @@ groups there is no hidden flatness: a piece whose `Z^2` subgroups are all on the
 
 **What it uses.** No L2-Betti numbers and no fibring. Cannon's conjecture can be avoided as well: for groups that act properly and cocompactly on CAT(0) cube
 complexes the two places where it enters were known before, by Markovic and Haissinsky without tori, and by Groves and Manning
-(*Specializing cubulated relatively hyperbolic groups*, arXiv:2008.13677, Corollary 6.2) with tori. So `virtually-rfrs-pd3-groups-are-3-manifold-groups` holds for these groups
-without the condition named there. That the manifold is virtually fibred is then Agol's theorem on RFRS groups (arXiv:0707.4522).
+(*Specializing cubulated relatively hyperbolic groups*, arXiv:2008.13677, Corollary 6.2) with tori. These groups are virtually RFRS, so since
+2026-12-16 the statement is also a case of `virtually-rfrs-pd3-groups-are-3-manifold-groups`, which has a different proof. That the manifold is virtually fibred is then Agol's theorem on RFRS groups (arXiv:0707.4522).
 
 **What is known and what is added.** For hyperbolic `G` the statement is due to Markovic, Haissinsky and Agol. The parts of the proof are published. That vertex groups are
 convex cocompact when edge groups are is due to E. Fioravanti (*R-trees and accessibility over arc-stabilisers*, arXiv:2603.11116, Proposition 4.1); the route gives a

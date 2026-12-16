@@ -18,8 +18,8 @@ done here, in `pdn-groups-have-zero-first-l2-betti-number-proof`. Such groups ex
 Duke Math. J. 91 (1998)). In dimension 3 we know of none.
 
 **Consequences.**
-- *Dimension 3.* All L2-Betti numbers of a Poincare duality group of dimension 3 are `0`, by duality. So the fibring theorem of Fisher, Italiano and Kielak applies to every virtually
-  RFRS group of this kind: it is a 3-manifold group, and so it is finitely presented (`virtually-rfrs-pd3-groups-are-3-manifold-groups`).
+- *Dimension 3.* All L2-Betti numbers of a Poincare duality group of dimension 3 are `0`, by duality. With the fibring theorem of Fisher, Italiano and Kielak this gives a second proof
+  that every virtually RFRS group of this kind is a 3-manifold group. The proof in `virtually-rfrs-pd3-groups-are-3-manifold-groups` does not need the theorem here.
 - *Dimension 4.* The L2-Betti numbers of a Poincare duality group of dimension 4 vanish outside degree 2. If the group has a finite
   resolution by finitely generated free modules, then its Euler characteristic is `b_2^(2) >= 0`, with no assumption of finite presentation.
 
