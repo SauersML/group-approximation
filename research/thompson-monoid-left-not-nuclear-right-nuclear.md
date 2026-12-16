@@ -16,7 +16,7 @@ Let `P` be Thompson's monoid, the positive monoid of Thompson's group `F`.
 
 **What each half needs.** The right half, nuclearity of `C*_rho(P)`, uses nothing from outside about `F`. The left half and the statement on embeddings use that `F` is not amenable.
 
-**The questions.** Both are in Section 11 of X. Li, *Semigroup C*-algebras*, arXiv:1707.05940, pp. 100-101, where they carry no numbers. A third question there, whether the boundary quotient of the right algebra is nuclear, is answered by the right half alone, see `thompson-monoid-right-regular-algebra-is-o-infinity`.
+**The questions.** Both are in Section 11 of X. Li, *Semigroup C*-algebras*, arXiv:1707.05940, pp. 100-101, where they carry no numbers. A third question there, whether the boundary quotient of the right algebra is nuclear, is answered by the right half alone, see `thompson-monoid-right-regular-algebra-is-o-infinity`; it follows in a few lines from Katsura's theorem on Toeplitz algebras of C*-correspondences (`thompson-monoid-right-algebra-short-proof`).
 
 - "What other properties do `C*_lambda(P)` and `C*_rho(P)` have in common? For instance, what about nuclearity?" So nuclearity is not such a property.
 - "Find a semigroup `P` which embeds into a group, whose semigroup C*-algebra is nuclear, such that `P` does not embed into an amenable group." The first example is due to Dor-On and Li, arXiv:2609.12187 (September 2026), built with a wreath product. This is another one: the opposite of a monoid on Li's list of examples.
