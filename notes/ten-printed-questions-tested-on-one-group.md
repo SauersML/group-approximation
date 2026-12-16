@@ -29,7 +29,7 @@
 - The limit space has topological dimension 1 all the same (see our page).
 - So `eta_p < theta_p` for all `p` between `log2 3` and 2. That the two can differ was known: the same page names Grigorchuk's group with `p = 1`. New is an example where the gap reaches up to 2: `theta_p < 1` for some `p < 2` forces a contracting group to be amenable, `eta_p < 1` for some `p < 2` does not.
 
-**3. Bounded cohomology: decided by another group.** Kourovka 21.116 (Schesler). For `G` the second bounded cohomology is 0, because its elements do nothing far down along almost every word: `thin-self-wreathing-groups-have-no-bounded-h2`. In higher degrees we do not know. A branch group of another kind, in which a fixed group acts on all levels at once, is not boundedly acyclic: `branch-groups-need-not-be-boundedly-acyclic`.
+**3. Bounded cohomology: decided by another group.** Kourovka 21.116 (Schesler). For `G` the second bounded cohomology is 0, because its elements do nothing far down along almost every word: `thin-self-wreathing-groups-have-no-bounded-h2`. In higher degrees we do not know; `first-bounded-degree-of-thin-groups-not-hausdorff` says what a nonzero class in degree 3 would look like. A branch group of another kind, in which a fixed group acts on all levels at once, is not boundedly acyclic: `branch-groups-need-not-be-boundedly-acyclic`.
 
 **4. Not amenable, no free subgroup: yes, but not first.** Kionke and Schesler ([arXiv:2212.07165](https://arxiv.org/abs/2212.07165), Corollary 1.2) have a finitely generated branch group that is torsion and not amenable. The Notebook marks 15.14(b) as solved by it. What `G` adds: it is contracting, it acts on a regular tree, and it is given by a finite automaton.
 
