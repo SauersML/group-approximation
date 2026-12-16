@@ -120,7 +120,7 @@ A proof of this kind must fail for groups that *can* be imitated. It is a good h
 | Lamps along a line, with the shift | No rooms. A long circle of lamps is a good imitation |
 | Groups in which every move is seen in some finite quotient | By Theorem 2.1 they cannot contain such moves with $c \ne 1$ |
 | Amenable groups | Every set of positions has a share between 0 and 1 that the moves do not change. Everything has share 1, and shares of separate sets add up. In a hotel all rooms have the same share, and there are infinitely many, so this share is 0. But all the other rooms together have the same share as room 0, and then everything has share 0 |
-| Thompson's group $V$ | It has rooms and a mirror. But $N$ copies cost at least $N$ letters, so Lemma 2.3 gives nothing **[written here]**. See Chapter 3 |
+| Thompson's group $V$ | It has rooms and a mirror. But $N$ copies cost at least $N$ letters, so Lemma 2.3 gives nothing **[written here]**. See [Chapter 3](03-paradox-and-cheap-copying.md) |
 | The lamp group acting on its own infinite Hilbert space | Everything works except Theorem 2.4. There are finer and finer paintings, and none that is its own view |
 
 The remarks of the [paper](../short-proof/lamps.pdf) say more about the first row and the last.
