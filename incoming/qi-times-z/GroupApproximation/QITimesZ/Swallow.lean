@@ -23,6 +23,8 @@ keeps the integers: `G` has the shape of `G × ℤ`.
 
 namespace QITimesZ
 
+open scoped commutatorElement
+
 /-! ## Swallowing -/
 
 /-- The condition for swallowing: `h` commutes with all `g^i s g^-i`, `i ≥ 1`, and `[s, h]`

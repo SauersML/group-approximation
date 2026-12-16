@@ -443,8 +443,9 @@ theorem squeeze_pow_mem (n : ℤ) {x : ℝ} (h0 : 4 * n - 1 ≤ x) (h2 : x ≤ 4
     rw [zero_add, pow_one]
     exact squeeze_mem n h0 h2
   | succ i ih =>
+    have h3 : (squeeze ^ (i + 1)) x ≤ 4 * n + 2 := by linarith [ih.2]
     rw [pow_succ']
-    exact squeeze_mem n ih.1 (by linarith [ih.2])
+    exact squeeze_mem n ih.1 h3
 
 /-- Two maps commute if every point is fixed by one of them. -/
 theorem commute_of_disjoint {a b : ℝ ≃o ℝ} (h : ∀ x, a x = x ∨ b x = x) : Commute a b := by

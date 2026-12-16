@@ -22,6 +22,7 @@ generated groups `P'` and `P` that swallow `K` and `K/⟨z⟩`, and `G = P × P'
 namespace QITimesZ
 
 open Line
+open scoped commutatorElement
 
 /-! ## The group -/
 
@@ -94,6 +95,7 @@ theorem coe_conj (i : ℕ) : ((squeezeK ^ i * pushK * (squeezeK ^ i)⁻¹ : line
 
 theorem normalClosure_eq_top : Subgroup.normalClosure {⁅pushK, pushK₁⁆} = ⊤ := by
   let N : Subgroup lineGroup := Subgroup.normalClosure {⁅pushK, pushK₁⁆}
+  have hN : N.Normal := Subgroup.normalClosure_normal
   let π : lineGroup →* lineGroup ⧸ N := QuotientGroup.mk' N
   have hc : Commute (π pushK) (π pushK₁) := by
     have h : π ⁅pushK, pushK₁⁆ = 1 :=
