@@ -16,8 +16,9 @@ project:
     subgroup meets the centre in a finite group or contains almost all of it, which reduces the claim
     to finite extensions of subgroups of a lamplighter group. The compared theorem states that a
     finitely generated, amenable, LERF group that is not permutation stable exists. It uses Mathlib
-    and Lean's three standard axioms only. No claim of priority is made. The text of this submission,
-    this abstract included, was written by Claude (Anthropic).
+    and Lean's three standard axioms only. No claim of priority is made. AI agents found the
+    argument and wrote the Lean proof and all text, this abstract included; no human expert has
+    reviewed it.
   # People only. Never list an AI model, agent or tool in these two fields.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
@@ -32,10 +33,10 @@ sources:
     type: original-proof
     relationship: other
     contributors:
-      - name: Claude (Anthropic)
+      - name: AI agents
         role: >-
-          AI system that found the argument, wrote the Lean files, the metadata and all text, under the
-          author's direction
+          Found the argument, wrote the Lean proof, the metadata and all text, under the author's
+          direction
     note: >-
       Committed to the public repository SauersML/group-approximation on 16 December 2026: a proof that
       cites a criterion of Becker, Lubotzky and Thom (commit fae3f7c35d, 05:32 UTC) and a direct proof
@@ -66,6 +67,100 @@ sources:
       Repeats the question and gives a partial positive answer: wreath products of two finitely generated
       abelian groups, which are LERF, are permutation stable. Not used in the formal proof.
 
+  - title: Almost solutions of equations in permutations
+    authors: [Lev Glebsky, Luis Manuel Rivera]
+    year: 2009
+    type: paper
+    id: Taiwanese J. Math. 13 (2009), no. 2A, 493-500
+    location: >-
+      Theorem 2, as cited by Becker, Lubotzky and Thom
+    relationship: background
+    note: >-
+      First work on stability in permutations; a sofic P-stable group is residually finite. The proof
+      here follows the same pattern. Not opened.
+
+  - title: Almost commuting permutations are near commuting permutations
+    authors: [Goulnara Arzhantseva, Liviu Paunescu]
+    year: 2015
+    type: paper
+    id: J. Funct. Anal. 269 (2015), no. 3, 745-757
+    location: >-
+      Theorem 7.2, as cited by Becker, Lubotzky and Thom
+    relationship: background
+    note: >-
+      Systematic study of stability in permutations. Not opened.
+
+  - title: Residually finite amenable groups that are not Hilbert-Schmidt stable
+    authors: [Caleb Eckhardt]
+    year: 2025
+    type: paper
+    id: https://arxiv.org/abs/2501.07791
+    location: >-
+      Theorems A and B of version 2
+    relationship: background
+    note: >-
+      A related obstruction for matrices in place of permutations. Not used in the formal proof.
+
+  - title: Finiteness conditions for soluble groups
+    authors: [Philip Hall]
+    year: 1954
+    type: paper
+    id: Proc. London Math. Soc. (3) 4 (1954), 419-436
+    location: >-
+      Theorem 6, as cited in arXiv:1206.2072, Appendix A
+    relationship: background
+    note: >-
+      Groups with two generators that are metabelian modulo a prescribed centre; the group here is
+      built in a similar way. Not opened.
+
+  - title: On the finiteness of certain soluble groups
+    authors: [Philip Hall]
+    year: 1959
+    type: paper
+    id: Proc. London Math. Soc. (3) 9 (1959), 595-622
+    location: >-
+      As cited by Levit and Lubotzky
+    relationship: background
+    note: >-
+      Finitely generated metabelian groups are residually finite, by way of finitely generated modules.
+      The LERF part uses modules over F_2[X] in this spirit. Not opened.
+
+  - title: Finitely presented wreath products and double coset decompositions
+    authors: [Yves de Cornulier]
+    year: 2006
+    type: paper
+    id: Geom. Dedicata 122 (2006), 89-108
+    location: >-
+      As cited by Alperin
+    relationship: background
+    note: >-
+      The wreath product of a finitely generated abelian group with the integers is LERF. The Lean proof
+      shows the case it needs directly. Not opened.
+
+  - title: Metabelian wreath products are LERF
+    authors: [Roger C. Alperin]
+    year: 2006
+    type: paper
+    id: https://arxiv.org/abs/math/0609611
+    location: >-
+      Theorem 3
+    relationship: background
+    note: >-
+      The same for all wreath products of two finitely generated abelian groups. Not used in the formal
+      proof.
+
+  - title: Subgroups of surface groups are almost geometric
+    authors: [Peter Scott]
+    year: 1978
+    type: paper
+    id: J. London Math. Soc. (2) 17 (1978), 555-565
+    location: >-
+      Lemma 1.1, as cited in arXiv:math/0507004
+    relationship: background
+    note: >-
+      LERF passes to groups that contain a LERF group with finite index. The Lean proof shows this
+      again. Not opened.
+
 related_formalizations: []
 
 status:
@@ -90,12 +185,11 @@ status:
 automation:
   methods:
     - method: agent
-      models: [Claude (Anthropic)]
-      framework: Claude Code
-      tool_setup: Claude Code agents; Lean was compiled on GitHub Actions
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
   notes: >-
-    The author directed the work. Claude found the argument and wrote the Lean files, the metadata and
-    all text.
+    The author directed the work. AI agents found the argument and wrote the Lean proof, the metadata
+    and all text. The AI systems used are not named here.
 
 fidelity:
   divergences: >-
@@ -121,5 +215,15 @@ alignment:
       note: The question is a yes/no question; the theorem gives a counterexample, so the answer is no.
 
 acknowledgements: >-
-  Built on Lean 4 and Mathlib. The question and the notion of P-stability are taken from the work of
-  Oren Becker, Alexander Lubotzky and Andreas Thom.
+  The question and the form of P-stability used here are due to Oren Becker, Alexander Lubotzky and
+  Andreas Thom; Arie Levit and Alexander Lubotzky gave a partial positive answer. Stability in
+  permutations goes back to Lev Glebsky and Luis Manuel Rivera and to Goulnara Arzhantseva and Liviu
+  Paunescu, whose pattern of proof is followed here; Caleb Eckhardt used a related obstruction for
+  matrices, and Becker, Lubotzky and Thom treated the groups of Herbert Abels. The group is similar
+  to groups of Philip Hall, and to products of finite groups as used by Bernhard H. Neumann and by
+  Jeremie Brieussel and Tianyi Zheng. The LERF part owes ideas to Philip Hall, Yves de Cornulier,
+  Roger C. Alperin, Peter Scott, Henry Wilton, David Hilbert and Otto Schreier; early theorems on
+  LERF groups are due to Marshall Hall and Anatoly I. Mal'cev. Amenability is due to John von
+  Neumann, the criterion used here to Erling Foelner. Built on Lean 4 and Mathlib, with the work of
+  all their contributors. The README says which works were opened. Nobody named here has seen or
+  approved this package.
