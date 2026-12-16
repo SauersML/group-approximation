@@ -19,7 +19,8 @@ if len(a) != 1 or not msg or not reader: sys.exit(__doc__)
 lane = a[0]; T, L = f"refs/remotes/origin/lean-next/{lane}", f"refs/remotes/origin/lean-next-log/{lane}"
 def stop(*x): sys.exit("not landed: " + " ".join(map(str, x)))
 NEW = os.path.exists(f"{CHECKS}/logs/{lane}.txt")   # the lane lies on main in incoming/, its commit was made here by tt/incoming.py
-git("fetch", "-q", "origin", *([] if NEW else [f"+refs/heads/lean-next/{lane}:{T}", f"+refs/heads/lean-next-log/{lane}:{L}"]), f"+refs/heads/main:{M}", cwd=G)
+if not NEW: git("fetch", "-q", "--depth", "1", "origin", f"+refs/heads/lean-next/{lane}:{T}", f"+refs/heads/lean-next-log/{lane}:{L}", cwd=G)   # without --depth the whole history comes along
+git("fetch", "-q", "origin", f"+refs/heads/main:{M}", cwd=G)
 C = git("rev-parse", (C or T) + "^{commit}", cwd=G).strip()
 logs = [git("rev-parse", L, cwd=G).strip()] + git("log", "-g", "--format=%H", L, cwd=G).split()   # the reflog keeps the logs of earlier builds
 log = next((t for t in (git("show", f"{h}:log.txt", cwd=G) for h in dict.fromkeys(logs)) if t.startswith(f"sha {C}\n")), None)
@@ -30,7 +31,8 @@ if "not checked" in flat or "depend" not in flat: stop("the log has no list of a
 odd = {x.strip() for l in re.findall(r"depends on axioms: \[([^\]]*)\]", flat) for x in l.split(",")} - {"propext", "Classical.choice", "Quot.sound"}
 if odd: stop("other axioms:", odd)
 if "--- lines that the source check" in log and not lines_read: stop("read these lines first, then use --lines-read\n" + log.split("--- lines that the source check", 1)[1])
-B = git("rev-parse", C + "^", cwd=G).strip()
+B = re.search(r"^parent (\w+)", git("cat-file", "commit", C, cwd=G), re.M)[1]   # not C^: a commit fetched with --depth 1 has no parent for git
+if git("cat-file", "-e", B + "^{tree}", ok=True, cwd=G).returncode: git("fetch", "-q", "--depth", "1", "origin", B, cwd=G)
 built = [f for f in git("diff", "--name-only", "--no-renames", B, C, cwd=G).split("\n") if f and f not in TOOL]
 files = sorted(only.split(",")) if only else sorted(built)
 if not files or [f for f in files if f not in built or not re.fullmatch(r"GroupApproximation(/[A-Za-z0-9_]+)+\.lean", f)]: stop("not files of this build:", files, "it has", built)

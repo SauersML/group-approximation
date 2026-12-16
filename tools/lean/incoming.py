@@ -93,7 +93,7 @@ def oldlogs():
     was = json.load(open(f)) if os.path.exists(f) else dict(now)
     for lane, h in now.items():
         if lane.startswith("_") or was.get(lane) == h: continue
-        git("fetch", "-q", "origin", f"+refs/heads/lean-next-log/{lane}:refs/oldlog/{lane}", ok=True); x = git("show", f"refs/oldlog/{lane}:log.txt", ok=True).stdout.decode("utf-8", "replace").split("\n")
+        git("fetch", "-q", "--depth", "1", "origin", f"+refs/heads/lean-next-log/{lane}:refs/oldlog/{lane}", ok=True); x = git("show", f"refs/oldlog/{lane}:log.txt", ok=True).stdout.decode("utf-8", "replace").split("\n")
         news(f"old lane {lane}: {x[0][4:13]} {' '.join(x[1:4])}")
     json.dump(now, open(f, "w"))
 def papers():
