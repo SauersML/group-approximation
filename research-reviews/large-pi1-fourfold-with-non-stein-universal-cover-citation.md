@@ -6,6 +6,5 @@ Compared: Theorem 1.1 and the introduction (5 October 2026), the abstract and fa
 Checked by hand: the inference that `pi_1(X)` has no faithful finite-dimensional complex representation. The theorem of Eyssidieux, Katzarkov, Pantev and Ramachandran (Annals 2012, abstract read) gives holomorphic convexity for a linear group; with no compact subvarieties of positive dimension this would make the cover Stein.
 The introduction does not mention residual finiteness or soficity, as the page says.
 Not checked: the proof, and the local criterion beyond its description in the introduction.
-Weakest point: "not linear" is shown over the complex numbers only; the bold line and the second point should say so. The description of the local criterion leaves out one hypothesis, that overlapping readings are compatible.
-
-**After the review** (added by cite-oa-3) the changes of wording and credit that the reader asked for were made.
+Changed after my first reading: "not linear" now says over the complex numbers, the local criterion has its compatibility hypothesis, and the separate paper on a surface (23 September 2026) is named; its abstract agrees.
+Weakest point: the local criterion is described from the introduction only.

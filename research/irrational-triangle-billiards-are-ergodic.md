@@ -24,4 +24,6 @@ set of polygons with any given number of sides. Numerical studies had raised dou
 **What it gives us.** No page here depends on it yet. If all angles are rational, the flow is not ergodic, since every path has only
 finitely many directions; so for triangles ergodicity is now completely decided.
 
+**Stronger, in a later paper.** Under the same hypothesis the flow is even weakly mixing: `irrational-triangle-billiards-are-weakly-mixing` (OpenAI, 5 October 2026).
+
 **Not said.** Nothing about mixing, unique ergodicity or periodic paths. Other polygons are not treated in the theorem.
