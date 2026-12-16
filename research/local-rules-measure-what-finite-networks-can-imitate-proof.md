@@ -7,6 +7,7 @@ target: local-rules-measure-what-finite-networks-can-imitate
 requires:
   - typical-infinite-networks-have-no-finite-models
   - a-local-rule-can-tell-infinite-from-finite
+  - what-a-typical-infinite-network-looks-like
 ---
 
 **Rules are functions.** Let `X` be the compact space of rooted connected graphs with degrees at most `d`. Average the answer of a local rule of radius `R` over the random numbers. What remains is the function `phi : X -> [0,1]`, "the probability of the answer `mu`, given the ball of radius `R`". It depends only on this ball. Conversely each such function comes from a rule. There are only finitely many balls of radius `R`, so `phi` is continuous. Let `Phi_R` be the set of these functions, and `Phi` the union of all `Phi_R`. For a law `nu` write `nu(phi)` for the integral. Then
@@ -67,7 +68,7 @@ Suppose that `c_R = 1` for all `R`. Choose `nu_R` in `S` with `nu_R(P_R) = 1`, a
 
 *Finitely many kinds of places.* Let almost every graph drawn from `mu` be the same graph `X` up to the root, with finitely many orbits of vertices. By mass transport every orbit has positive probability at the root. For large `R` the balls of radius `R` show the orbit. A rooted graph in the support of `mu` has every ball in common with `(X, x)` for some `x` in a fixed finite set of vertices, so it is `(X, x)` for one of them. A law in `S` on the support is therefore a unimodular law on the graph `X`, and there is only one such law, `mu`: mass transport between two orbits fixes the ratio of their probabilities. So if `mu` is not in `S`, we are in part 1.
 
-*Typical laws.* Take `eps(R) = 1/R` in Theorem 3. Then `e_R(mu)` does not fall exponentially, so by part 1 some law in `S` lives on the support of `mu`. ∎
+*Part 4 (proof by `ga-radical`).* By Theorem 1, point 1, of `what-a-typical-infinite-network-looks-like`, for a typical law in `U_i` every ball that occurs in some infinite connected graph with degrees at most `d` has positive probability at the root. So every infinite rooted graph with degrees at most `d` is in the support. A finite one is not: the ball that shows the whole graph has probability 0, because `mu` is in `U_i`. So every law in `S ∩ U_i`, for example that of the infinite path, lives on the support of `mu`, and part 2 applies. ∎
 
 ## Finite networks with larger degrees
 
