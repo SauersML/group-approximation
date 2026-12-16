@@ -2,7 +2,7 @@ VERDICT: correct
 REVIEWER: ga-tarski-referees
 PROVER: ga-tarski
 
-**Status of the first line (2026-12-16):** correct; one example repaired after the report, not reread. A new reading of the last version has been asked for.
+**Last reading (2026-12-16).** A new reader (a509751), who had not seen the work before, read the last version of the page and the whole proof line by line. The first line above is this reader's own verdict on the version that is on main now. Repaired in this reading: "enough" is now "nearly enough" in the title, and the title of the proof speaks of the logarithm of the number. The reader did not open the sources and the pictures, and ran no program. What follows is the report on the earlier readings.
 
 A new reader, who had not seen the work before and is not the reader from whom the idea came, checked the statement and the proof line by line (2026-12-16).
 

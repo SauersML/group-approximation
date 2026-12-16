@@ -2,7 +2,7 @@ VERDICT: correct
 REVIEWER: ga-tarski-referees
 PROVER: ga-tarski
 
-**Status of the first line (2026-12-16):** correct after repairs, repairs made, not reread. A new reading of the last version has been asked for.
+**Last reading (2026-12-16).** A new reader (a509751), who had not seen the work before, read the last version of the page and the whole proof line by line. The first line above is this reader's own verdict on the version that is on main now. Repaired in this reading: the last sentence of open question 2 now speaks of single groups and finite families only. The reader also read section 10 (countable families) and found it correct. The reader did not open the sources and the pictures, and ran no program. What follows is the report on the earlier readings.
 
 Two readers, who had not seen the work before, checked it one after the other (2026-12-16).
 

@@ -41,8 +41,8 @@ So here the question is open only by a factor of 1.0143, or 1.012 with a better 
 
 **What this does not say.**
 
-- For `q = 2` and many lamps at each place the bounds of Theorem B are far apart: for `M = 64` their quotient is about 3.7. With the lower bound `log_2 χ_n ≥ log_2 β(⌊n/2⌋)` it is still about 1.66. The exact value of `χ_n` is a problem about codes. That does not decide the question in either direction.
-- In a free group the second method would need a quotient without short relations in which a ball of radius `n` has only `β(n/2)^{1+o(1)}` places. If the quotient is finite, its graph nearly attains the Moore bound for graphs with girth larger than `n`. The best known graphs have about `β(n/2)^{3/2}` vertices (Lubotzky, Phillips and Sarnak 1988; Margulis 1988; for suitable degrees). The painting of Theorem A, which is made sphere by sphere, does not need them.
+- For `q = 2` and many lamps at each place the bounds of Theorem B are far apart: for `M = 64` their quotient is about 3.7. With the lower bound `log_2 χ_n ≥ log_2 β(⌊n/2⌋)` it is still about 1.66 (the growth rate is `1/y` with `y(1+y)^{64} = 1`). The exact value of `χ_n` is a problem about codes. That does not decide the question in either direction.
+- In a free group the second method would need a quotient without short relations in which a ball of radius `n` has only `β(n/2)^{1+o(1)}` places. If the quotient is finite and hardly larger than this ball, its graph nearly attains the Moore bound for graphs with girth larger than `n`. The best known graphs have about `β(n/2)^{3/2}` vertices (Lubotzky, Phillips and Sarnak 1988; Margulis 1988; for suitable degrees). The painting of Theorem A, which is made sphere by sphere, does not need them.
 
 **Open.** Is slightly more than `log_2 χ_n` enough in every infinite finitely generated group? Is there at least one painting of the usual lamplighter group that needs only `(0.4057+ε)·n` places for all large `n` at once?
 

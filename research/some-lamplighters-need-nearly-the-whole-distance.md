@@ -2,7 +2,7 @@
 rg: 2
 id: some-lamplighters-need-nearly-the-whole-distance
 kind: claim
-title: "In suitable lamplighter groups every painting with two colours needs nearly log_2 |B(n)| places in view to tell any two places at distance at most n apart, which is nearly twice the number log_2 |B(n/2)| that is enough in hyperbolic groups"
+title: "In suitable lamplighter groups every painting with two colours needs nearly log_2 |B(n)| places in view to tell any two places at distance at most n apart, which is nearly twice the number log_2 |B(n/2)| that is nearly enough in hyperbolic groups"
 ---
 
 **The question.** Paint the places of an infinite group `G` with two colours. `β(R)` is the number of places in the ball `B(R)`, and `R_c(n)` is the smallest radius `R` such that any two different places at distance at most `n` have different views of radius `R` in the painting `c`. Every painting needs at least `log_2 β(⌊n/2⌋)` places in view, and slightly more than `log_2 β(n)` are enough for a suitable painting ([two-colours-tell-all-places-apart](two-colours-tell-all-places-apart.md)). In hyperbolic groups the first number is right. Here is the other end.
@@ -17,6 +17,6 @@ So no bound `(1-δ) log_2 β(n)` with a fixed `δ > 0` is enough for all groups.
 
 **The usual lamplighter group.** For `Z/2 ≀ Z` with the generators "one step" and "switch the lamp", every painting needs at least `2n/5 - log_2 n` places in view, which is about 1.15 times `log_2 β(⌊n/2⌋)`.
 
-**What is the right number?** For these groups the logarithm of the chromatic number of the `n`-th power of the Cayley graph is nearly enough: see [chromatic-number-nearly-enough-in-two-families](chromatic-number-nearly-enough-in-two-families.md).
+**What is the right number?** For these groups the logarithm of the chromatic number of the `n`-th power of the Cayley graph is nearly enough, for each `n` with its own painting and for lamps with a prime power number of settings: see [chromatic-number-nearly-enough-in-two-families](chromatic-number-nearly-enough-in-two-families.md).
 
 The idea and the main estimates came from the reader of [half-the-distance-suffices-in-hyperbolic-groups](half-the-distance-suffices-in-hyperbolic-groups.md). We found no earlier statement (search of 2026-12-16; MathSciNet was not used).

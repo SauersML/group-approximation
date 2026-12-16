@@ -2,7 +2,7 @@
 rg: 2
 id: some-lamplighters-need-nearly-the-whole-distance-proof
 kind: route
-title: "All settings of the lamps in a street of suitable length have distance at most n from each other, and they are nearly as many as the places of a ball of radius n"
+title: "All settings of the lamps in a street of suitable length have distance at most n from each other, and the logarithm of their number is nearly that of a ball of radius n, if the lamps are chosen suitably"
 target: some-lamplighters-need-nearly-the-whole-distance
 requires: []
 ---

@@ -35,7 +35,7 @@ A constant times `log N` such pieces lead to any given place of `B(n)`, with a p
 **Open.**
 
 1. *Is a power always enough?* Let `d ≥ 2`. Is there a number `C`, which depends only on `d`, and a list that visits `B(n)` in every group after at most `C·β(n)^C` steps?
-2. *Is the price ever a power?* Let `d ≥ 2`. Is there an `ε > 0` such that for every list there are groups `G` and radii `n` with `β(n)` as large as one likes for which it needs at least `β(n)^{1+ε}` steps? Here `G` must change with `n`, because for one finitely presented group the price is a constant factor.
+2. *Is the price ever a power?* Let `d ≥ 2`. Is there an `ε > 0` such that for every list there are groups `G` and radii `n` with `β(n)` as large as one likes for which it needs at least `β(n)^{1+ε}` steps? Here no single group that is fixed before the list will do, and no finite family of groups: for these there is a list with which the price is only a constant factor.
 
 At least one of the two answers is yes. If the second one is no, then for `ε = 1` there is a list that needs fewer than `β(n)^2` steps as soon as `β(n)` is large; put a finite part of the easy list in front of it for the small balls, and the first answer is yes.
 

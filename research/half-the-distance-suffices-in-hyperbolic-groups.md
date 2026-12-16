@@ -15,9 +15,9 @@ So the counting bound is right: for all large `n`
 
 `β(R_c(n) - 1) < (1-ε)^{-1} log_2 β(⌊n/2⌋)`,   and   `β(R_c(n)) ≥ log_2 β(⌊n/2⌋)` for every painting `c`.
 
-If one factor is not virtually cyclic, this gives the exact value for most `n`: if `L = log_2 β(⌊n/2⌋)` satisfies `β(R-1) < L ≤ (1-ε)β(R)`, then `R_c(n) = R`, and no painting does better. (The other large `n` form a set of upper density `O(ε)`.)
+This even gives the exact value whenever `L = log_2 β(⌊n/2⌋)` satisfies `β(R-1) < L ≤ (1-ε)β(R)` for some `R ≥ R_0`: then `R_c(n) = R`, and no painting does better.
 
-**Why it is so.** Paint the places in the order of their distance from the start. When a place `w` gets its surroundings, it must avoid to look like the places that are there already. In a tree there are few of them: a place at distance at most `n` from `w` that is not farther from the start than `w` is reached by going some steps back towards the start and then at most as many steps away from it. So it is at distance at most about `n/2` from one of the `n` places through which one goes back, and there are only about `β(n/2)` such places, not `β(n)`. In the picture these are 17 of 161. The other places come later, and *they* have to take care not to look like `w`.
+**Why it is so.** Paint the places in the order of their distance from the start. When a place `w` gets its surroundings, it must avoid to look like the places that are there already. In a tree there are few of them: a place at distance at most `n` from `w` that is not farther from the start than `w` is reached by going some steps back towards the start and then at most as many steps away from it. So it is at distance at most about `n/2` from one of the `n` places through which one goes back, and there are only about `β(n/2)` such places, not `β(n)`. In the picture, where `w` has distance at least 4 from the start, these are 17 of 161. The other places come later, and *they* have to take care not to look like `w`.
 
 The difficulty is that the coins of one step matter for very many pairs `(w, u)`: a place `u` near the start has very many places `w` behind it. But most of these pairs have already been told apart by earlier colours. The proof counts the pairs that are still alike after each step.
 

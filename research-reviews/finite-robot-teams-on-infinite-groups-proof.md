@@ -2,7 +2,7 @@ VERDICT: correct
 REVIEWER: ga-tarski-referees
 PROVER: ga-tarski
 
-**Status of the first line (2026-12-16):** correct after repairs, repairs made, not reread. A new reading of the last version has been asked for.
+**Last reading (2026-12-16).** A new reader (a509751), who had not seen the work before, read the last version of the page and the whole proof line by line. The first line above is this reader's own verdict on the version that is on main now. The reader had no repairs and no proposals. The reader did not open the sources and the pictures, and ran no program. What follows is the report on the earlier readings.
 
 One fresh reader, who had not seen the work before, checked the page and sections 1 to 4 of the proof line by line, tried to refute them, and compared the page with the sources (2026-12-16).
 
