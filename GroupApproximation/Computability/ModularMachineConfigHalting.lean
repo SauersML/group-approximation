@@ -5,18 +5,16 @@ import GroupApproximation.Computability.UniversalCode
 /-!
 # A modular machine whose halting problem on configurations is undecidable
 
-`exists_modularMachine_halting_not_computablePred` gives a machine together with
-a map `f : ℕ → ℕ × ℕ` along which halting is undecidable, and that is not the
+The construction in `ModularMachineUndecidable` gives a machine together with a
+map `f : ℕ → ℕ × ℕ` along which halting is undecidable, and that is not the
 statement the Adian--Rabin lane can consume: the words of `G_M` are attached to
 *configurations*, so what is needed is undecidability of `mm.Halts` itself, with
 no indexing map.  The two are not interchangeable — composing a computable
 predicate with an arbitrary `f` need not be computable — and the gap is exactly
 `Computable f`.
 
-This module closes it.  The construction is the one in
-`ModularMachineUndecidable`, repeated here rather than edited there so that the
-existing statement keeps its users, with the single addition that the index map
-is handed back together with its computability, supplied by
+This module closes it: the index map is handed back together with its
+computability, supplied by
 `IndexMapComputable.computable_index_map`.
 
 The reason that computability is available at all is that the map only ever
@@ -71,9 +69,9 @@ theorem exists_modularMachine_universal_control (n : ℕ) :
       TMData.tmHalts_iff_eval_dom]
   exact hmachine.trans ((tm0_eval_dom_iff c [m]).trans (hc m))
 
-/-- **The indexed statement, with the index map's computability.**  Identical to
-`exists_modularMachine_halting_not_computablePred` except for the extra
-conjunct, which is what the configuration form needs. -/
+/-- **The indexed statement, with the index map's computability.**  Without
+`Computable f` it would say no more than that some configuration halts and some
+other one does not. -/
 theorem exists_modularMachine_halting_computable_index (n : ℕ) :
     ∃ (mm : BooneGroup.ModularMachine) (f : ℕ → ℕ × ℕ), Computable f ∧
       ¬ ComputablePred fun m : ℕ => mm.Halts (f m) := by

@@ -75,7 +75,7 @@ premise:
   load-bearing and must not be omitted from the ledger.
 
 **(b) is done as of 2026-08-16**, unconditionally and with no literature
-input: `Computability.NovikovBoone.exists_finitelyPresented_wordProblem_not_computablePred`.
+input: `Computability.NovikovBoone.exists_finitelyPresented_wordProblem_undecidable`.
 **(a) is half done as of 2026-08-17**: its correctness clause is
 `AdianRabinVariantTransform.correct`, hypothesis-free, and what remains of it is
 `Computable transform` alone.  (c) has its mathematical half proved in
@@ -333,7 +333,7 @@ the assembly consumes; D5 is (a).
   **DONE (2026-08-16; the statement was corrected on 2026-12-16).**  S8 --- that
   `G_M` is finitely presented --- is
   `BooneGroupFinitePresentation.finalGroup_isFinitelyPresented`.  The theorem is
-  `NovikovBoone.exists_finitelyPresented_wordProblem_not_computablePred`: a
+  `NovikovBoone.exists_finitelyPresented_wordProblem_undecidable`: a
   finitely presented group such that for every finite list of generators no
   algorithm decides which words in them are trivial.  It needs D4' below, because
   the input is a word.  The first version spoke of a sequence of elements that
@@ -418,7 +418,7 @@ the assembly consumes; D5 is (a).
       `∃ mm, ¬ComputablePred fun p : ℕ × ℕ => mm.Halts p`, axiom-clean.  Note
       this is on the machine's own *configurations*, with no indexing map, which
       is what lets the words be attached to `(i, j)` directly.  It needed the
-      index map of `exists_modularMachine_halting_not_computablePred` to be
+      index map, from inputs of the universal machine to configurations, to be
       computable, and that turned out **not** to require `Primrec` through
       `PartrecToTM2 → TM2to1 → TM1to0`: the map only ever builds an *initial*
       configuration, so `encCfg` of it is a constant beside a Horner fold, and

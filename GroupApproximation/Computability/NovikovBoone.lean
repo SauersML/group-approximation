@@ -17,7 +17,7 @@ its presentation are fixed.
 * `exists_code_wordProblem_not_computablePred`: there is one presentation code
   `c`, that is, a number of generators and a finite list of relators, such that
   no algorithm decides which words are trivial in the group of `c`.
-* `exists_finitelyPresented_wordProblem_not_computablePred`: the same without
+* `exists_finitelyPresented_wordProblem_undecidable`: the same without
   codes.  There is a finitely presented group `G` such that for **every** finite
   list of generators `x 0, …, x (n - 1)` of `G` no algorithm decides which words
   in them are trivial.  (A finitely presented group has such lists, so this is
@@ -121,7 +121,7 @@ is undecidable: for every finite list `x` of generators, no algorithm decides
 which words in them are trivial.
 
 Unconditional: no hypothesis, and no literature input. -/
-theorem exists_finitelyPresented_wordProblem_not_computablePred :
+theorem exists_finitelyPresented_wordProblem_undecidable :
     ∃ (G : Type) (_ : Group G), Group.IsFinitelyPresented G ∧
       ∀ (n : ℕ) (x : Fin n → G), Subgroup.closure (Set.range x) = ⊤ →
         ¬ ComputablePred fun w : List (Fin n × Bool) =>
@@ -129,14 +129,6 @@ theorem exists_finitelyPresented_wordProblem_not_computablePred :
   obtain ⟨c, hc⟩ := exists_code_wordProblem_not_computablePred
   exact ⟨Carrier c, inferInstance, inferInstance, fun _ x hx h =>
     hc (computablePred_wordProblem_of_generators c x hx h)⟩
-
-/-- The same statement under the name that the lists for the manuscript use. -/
-theorem exists_finitelyPresented_wordProblem_undecidable :
-    ∃ (G : Type) (_ : Group G), Group.IsFinitelyPresented G ∧
-      ∀ (n : ℕ) (x : Fin n → G), Subgroup.closure (Set.range x) = ⊤ →
-        ¬ ComputablePred fun w : List (Fin n × Bool) =>
-          FreeGroup.lift x (FreeGroup.mk w) = 1 :=
-  exists_finitelyPresented_wordProblem_not_computablePred
 
 end BooneGroup
 end GroupApproximation

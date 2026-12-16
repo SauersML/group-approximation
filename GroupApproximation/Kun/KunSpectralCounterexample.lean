@@ -633,7 +633,11 @@ Rayleigh quotient is already below `-1 + c`.
 So no implication of the shape "Cheeger constant at least `h` implies least
 Markov eigenvalue at least `-1 + c(h)`" is available, with or without a
 non-bipartiteness hypothesis.  That implication is what the published proof of
-`(4) → (1)` uses; see the module header for what remains prose. -/
+`(4) → (1)` uses; see the module header for what remains prose.
+
+The degree of `switched m` is `m + 2`, so it grows with `m`, and the Cheeger
+constant here counts edges per vertex, not divided by the degree.  This theorem
+alone says nothing about families of bounded degree. -/
 theorem no_uniform_spectral_gap (c : ℝ) (hc : 0 < c) :
     ∃ m : ℕ, 4 ≤ m ∧ (switched m).HasCheegerLowerBound 1 ∧
       ¬ IsBipartite (switched m) ∧

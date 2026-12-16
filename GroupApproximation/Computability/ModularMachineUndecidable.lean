@@ -3,10 +3,10 @@ import GroupApproximation.Computability.UniversalMachineUndecidable
 import GroupApproximation.Computability.MarkovPost
 
 /-!
-# S9: a modular machine whose halting set is not computable
+# S9: Post--Turing machines inside modular machines
 
-This is Simpson's Theorem 4, the one input his write-up leaves to the reader.
-Everything it needs is now in place:
+The steps towards Simpson's Theorem 4, the one input his write-up leaves to the
+reader: some modular machine has a halting set that is not computable.
 
 * `Computability.QuadMachine` reads a modular machine as a machine on two stacks
   of digits and shows that such a machine's halting --- *reaching* `(0,0)`,
@@ -15,8 +15,13 @@ Everything it needs is now in place:
 * `Computability.UniversalMachineUndecidable` supplies a `TM0` machine whose
   halting on an encoded input is not decidable in that input.
 
-Chaining the three gives a single modular machine and a map `ℕ → ℕ²` along
-which halting is undecidable.  There is no hypothesis and no literature input:
+This file joins the first two (`TMData.modular_halts_iff_eval_dom`) and restricts
+a machine to finitely many states (`TM0Restrict`).  The theorem itself is
+`exists_modularMachine_config_halting_not_computablePred` in
+`Computability.ModularMachineConfigHalting`, on the configurations of the machine.
+Until 2026-12-16 this file ended with a statement about some map `ℕ → ℕ²` along
+which halting is undecidable; it did not ask for the map to be computable, so it
+said almost nothing, and it was taken out.  There is no hypothesis and no literature input:
 the undecidable source is Mathlib's `ComputablePred.halting_problem`, reached
 through Mathlib's own `PartrecToTM2` compiler.
 -/
@@ -226,56 +231,6 @@ theorem tmHalts_iff (M : TM0.Machine Γ Λ)
     exact ⟨Y', hY', (step_eq_none_iff M hsup Y').2 hnone⟩
 
 end TM0Restrict
-
-/-- There is a modular machine and a map `f` from `ℕ` to configurations along which
-halting is not decidable.
-
-**This is not yet Simpson's Theorem 4 (S9)**, although this comment said so until
-2026-12-16.  Nothing in the statement asks for `f`
-to be computable, so it says no more than that some configuration of `mm` halts and
-some other one does not.  The `f` of the proof is computable, and the full statements
-are in `Computability.ModularMachineConfigHalting`:
-`exists_modularMachine_halting_computable_index`, with a computable `f`, and
-`exists_modularMachine_config_halting_not_computablePred`, on configurations and
-without `f`.  Use those. -/
-theorem exists_modularMachine_halting_not_computablePred (n : ℕ) :
-    ∃ (mm : BooneGroup.ModularMachine) (f : ℕ → ℕ × ℕ),
-      ¬ ComputablePred fun m : ℕ => mm.Halts (f m) := by
-  classical
-  obtain ⟨c, hc⟩ := tm0_halting_not_computablePred n
-  letI : Inhabited Λ' := ⟨trNormal c Cont'.halt⟩
-  letI : Fintype (TM2to1.Γ' K' (fun _ : K' => Γ')) := TM2to1.Γ'.fintype
-  -- Mathlib's support chain: TM2, then TM1, then TM0
-  have hs2 : TM2.Supports tr (codeSupp c Cont'.halt) := tr_supports c Cont'.halt
-  have hs1 := TM2to1.tr_supports tr hs2
-  have hs0 := TM1to0.tr_supports (TM2to1.tr tr) hs1
-  set M₀ := TM1to0.tr (TM2to1.tr tr) with hM₀
-  set S₀ := TM1to0.trStmts (TM2to1.tr tr) (TM2to1.trSupp tr (codeSupp c Cont'.halt))
-    with hS₀
-  have hdef : (default : TM1to0.Λ' (TM2to1.tr tr)) ∈ S₀ := hs0.1
-  letI : Inhabited {q // q ∈ S₀} := ⟨⟨default, hdef⟩⟩
-  set M₁ := TM0Restrict.restrict M₀ S₀ with hM₁
-  set D := TMData.ofFintype (TM2to1.Γ' K' (fun _ : K' => Γ')) {q // q ∈ S₀} with hD
-  have hinit : ∀ l : List (TM2to1.Γ' K' (fun _ : K' => Γ')),
-      TM0Restrict.unrestrict (TM0.init l : TM0.Cfg _ {q // q ∈ S₀}) = TM0.init l :=
-    fun _ => rfl
-  refine ⟨(D.toQuad M₁).toModular,
-    fun m => (D.toQuad M₁).encCfg (D.initQCfg (TM2to1.trInit K'.main (trList [m]))), ?_⟩
-  intro hcomp
-  refine hc ?_
-  have hkey : ∀ m : ℕ, ((D.toQuad M₁).toModular.Halts
-      ((D.toQuad M₁).encCfg (D.initQCfg (TM2to1.trInit K'.main (trList [m]))))
-      ↔ (TM0.eval M₀ (TM2to1.trInit K'.main (trList [m]))).Dom) := by
-    intro m
-    rw [QuadMachine.halts_encCfg_iff _ (D.rep_initQCfg M₁ _).wf,
-      D.QHalts_iff_TMHalts (D.rep_initQCfg M₁ _),
-      TM0Restrict.tmHalts_iff M₀ hs0, hinit,
-      TMData.tmHalts_iff_eval_dom]
-  have hEq : (fun m : ℕ => (D.toQuad M₁).toModular.Halts
-        ((D.toQuad M₁).encCfg (D.initQCfg (TM2to1.trInit K'.main (trList [m])))))
-      = fun m : ℕ => (TM0.eval M₀ (TM2to1.trInit K'.main (trList [m]))).Dom :=
-    funext fun m => propext (hkey m)
-  exact hEq ▸ hcomp
 
 end Computability
 end GroupApproximation

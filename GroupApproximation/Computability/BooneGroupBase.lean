@@ -205,8 +205,8 @@ repository, fully proved with no gaps"; every size is new Lean lines.
   Needs S2c, plus "an HNN extension of a finitely presented group along
   finitely generated associated subgroups is finitely presented", which is not
   in Mathlib in any form, plus finite generation of `⟨t⟩'`.
-* **S9 `DONE`** (`Computability.ModularMachineUndecidable`,
-  `exists_modularMachine_halting_not_computablePred`).  Simpson's Theorem 4:
+* **S9 `DONE`** (`Computability.ModularMachineConfigHalting`,
+  `exists_modularMachine_config_halting_not_computablePred`).  Simpson's Theorem 4:
   some modular machine has non-computable halting set.  This was the one input
   Simpson leaves to the reader, and it is no longer a debt.
   * `Computability.QuadMachine` reads a modular machine as what it is: a machine
@@ -249,7 +249,7 @@ mathematical content of Novikov--Boone, and it carries no hypothesis on the
 machine.
 
 **Nothing remains.**  S8 and S9 both closed on 2026-08-16, and the capstone is
-`Computability.NovikovBoone.exists_finitelyPresented_wordProblem_not_computablePred`:
+`Computability.NovikovBoone.exists_finitelyPresented_wordProblem_undecidable`:
 a finitely presented group such that for every finite list of generators no
 algorithm decides which words in them are trivial, with no hypothesis and no
 literature input.  It is put together from S7's biconditional, a presentation code

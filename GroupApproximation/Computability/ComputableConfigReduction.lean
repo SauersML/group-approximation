@@ -4,9 +4,8 @@ import GroupApproximation.Computability.MarkovReductionInterface
 /-!
 # From an indexed halting problem to the halting problem on configurations
 
-`ModularMachineUndecidable.exists_modularMachine_halting_not_computablePred`
-produces a modular machine `mm` together with a map `f : ℕ → ℕ × ℕ` along which
-halting is undecidable.  What the Adian--Rabin lane needs instead is the
+The construction in `ModularMachineUndecidable` gives a modular machine `mm`
+together with a map `f : ℕ → ℕ × ℕ` along which halting is undecidable.  What the Adian--Rabin lane needs instead is the
 undecidability of
 
     fun p : ℕ × ℕ => mm.Halts p
@@ -43,10 +42,10 @@ Exactly the hypothesis of the last theorem: that the map
 
     f m = (D.toQuad M₁).encCfg (D.initQCfg (TM2to1.trInit K'.main (trList [m])))
 
-built inside `exists_modularMachine_halting_not_computablePred` is computable.
+from inputs of the universal machine to configurations is computable.
 That map is more tractable than it looks and does *not* require carrying
-`Primrec` through `PartrecToTM2 → TM2to1 → TM1to0`.  Unfolding the definitions
-in that proof:
+`Primrec` through `PartrecToTM2 → TM2to1 → TM1to0`.  Unfolding the
+definitions:
 
 * `initQCfg l = ⟨[], l.map encodeSym, stIdx default false true, true⟩`, so the
   back stack is empty and the side is fixed;

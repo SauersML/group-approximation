@@ -3,6 +3,12 @@ import GroupApproximation.Manuscript.MFRecognition.MarkedHigmanOutput
 /-!
 # The effective Higman compiler (`lem:mikhailova`, effectivity half)
 
+**The gap described below is closed (note of December 2026).**  The structure
+`EffectiveHigmanCompiler` is inhabited, without any hypothesis:
+`effectiveHigmanCompiler_nonempty` in `RecognitionProofInputs`.  `Higman.REBenign`
+is proved too: `Higman.OmegaSharedProof.reBenign`.  The survey is kept as it was
+written before that.
+
 ## Survey: what the repository already has, and the one arrow it does not
 
 Everything below was located by reading the modules named in the lane brief.
@@ -107,8 +113,9 @@ the single semantic clause that its output is a marked embedding.  The
 Mihailova clause of the printed lemma is not a field, because it is proved
 (`MarkedHigmanOutput.mem_mihailova_iff`).
 
-**Nothing inhabits this structure.**  What the repository has of Higman's
-theorem is `Higman.REBenign` plus the rope trick
+**This structure is inhabited**: `effectiveHigmanCompiler_nonempty` in
+`RecognitionProofInputs`.  When it was written, what the repository had of Higman's
+theorem was `Higman.REBenign` plus the rope trick
 (`Higman.fpOvergroup_of_fgRecursive`), which is existential, unmarked, and not
 uniform in a code; see this module's header. -/
 structure EffectiveHigmanCompiler where

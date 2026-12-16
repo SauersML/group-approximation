@@ -7,7 +7,7 @@ import Mathlib.Tactic.NormNum
 
 The remaining hypothesis of
 `Computability.ComputableConfigReduction.exists_modularMachine_config_halting_not_computablePred_of_computable`
-is that the index map of `exists_modularMachine_halting_not_computablePred` is
+is that the index map, from inputs of the universal machine to configurations, is
 computable.  Unfolding that map leaves a constant first component and, in the
 second, a Horner value over the binary digits of the input with one fixed
 natural per digit value.  This module supplies the digit list and the fact that

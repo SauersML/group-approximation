@@ -15,9 +15,8 @@ This module supplies the missing shape,
 
 and the consequence that matters for `D4'`: for any reading `g : Γ' → ℕ` of the
 alphabet, `(trNat m).map g` is `binDigits (g Γ'.bit0) (g Γ'.bit1) m`, hence
-computable.  That is what turns the index map of
-`exists_modularMachine_halting_not_computablePred` into an arithmetic function
-of its input, with the choice-based symbol encoding entering only as the two
+computable.  That is what turns the index map, from inputs
+of the universal machine to configurations, into an arithmetic function of its input, with the choice-based symbol encoding entering only as the two
 fixed naturals `g Γ'.bit0` and `g Γ'.bit1`.
 
 No induction is needed for the recurrence.  `trPosNum` already recurses on the

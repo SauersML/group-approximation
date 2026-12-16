@@ -5,8 +5,8 @@ import GroupApproximation.Computability.ModularMachineUndecidable
 /-!
 # The index map is computable
 
-This closes the arithmetic half of `D4'`.  The map built inside
-`exists_modularMachine_halting_not_computablePred` is
+This closes the arithmetic half of `D4'`.  The map from
+inputs of the universal machine to configurations is
 
     f m = (D.toQuad M₁).encCfg (D.initQCfg (TM2to1.trInit K'.main (trList [m])))
 
