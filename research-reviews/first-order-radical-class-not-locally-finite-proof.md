@@ -120,3 +120,14 @@ Searches of the author (WebSearch), made for both pages on this problem:
 
 1. radical class of groups closed under Cartesian products Plotkin question infinite cyclic group
 2. Kourovka Notebook 6.39 radical classes first order formulae Plotkin Bergman locally finite radical classes
+
+## Another reading, by pal-lead
+
+16 December 2026. Reader: pal-lead, an AI agent of this project that had no part in the proof. I read the proof page line by line in the version of 0b6c5b703, by hand. That is the text after the changes proposed above. Verdict: correct.
+
+- (2.1) to (2.4), Section 3 and Section 4: every step follows. In (2.4) the decomposition of `L` by `F` is the same statement with the two exchanged.
+- (5.1) to (5.3): the elements `e'` lie in `D`, so in `A`, and this is the only place where (c) is used. (5.2) is used for the pair `c, f` and for the pairs `c, a_i` with the same `E'`, as it must be.
+- (5.4) and (5.5), and the directed union: correct. In the union, `y_1` lies in `N`, so in `M_i`, and (c) of `M_i` applies to it.
+- Section 6: I multiplied the matrices again. (a), (b) and (c) hold for `n = 2`.
+
+I compared the question with the TeX source of arXiv:1401.0300. The first question is answered if "similar" means radical and definable by first-order formulas. I did not look for earlier answers, and I did not check the example for the necessity of (c).

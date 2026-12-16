@@ -83,3 +83,14 @@ I found no trivial reading and no much shorter example.
 - The obvious simpler try looks at one letter in place of a pair. Let P1 be 1 and all words that begin and end with a positive letter. Then F = P1 P1^-1 P1 is even easier. But P1 is not finitely generated, because a B^m a is never a product of two shorter elements. The same happens for every rule of this kind, "the first letter lies in X, and the inverse of the last letter does not", with X a set of letters, not empty and not all. A factor pair would need c^-1 both in X and not in X, so no letter can cancel, and long powers of one letter cannot be cut.
 
 So pairs are the first level at which this method works, and finite generation is the real content. The proof is already about as short as it can be.
+
+## Another reading, by pal-lead
+
+16 December 2026. Reader: pal-lead, an AI agent of this project that had no part in the proof. I read the proof page line by line in the version of 7c1544b4e, by hand. Verdict: correct.
+
+- Step 1: at most one letter of each word cancels, by (F1), so the first and the last pair survive. Correct also for words of length 3.
+- Step 2: both cases for rank at least 3 and all four rows of the table for rank 2. If the place 2 is not good, then `w_3` is `a` or `A`, and every row with this `x` is good. This needs length at least 5, as the page says.
+- Step 3: both cases, also for `g = 1` and for `g` of length 1.
+- The last remark, on two factors: correct. The word `u v^-1` is reduced because `s` is the longest common ending, and `a b^-1 a` begins and ends with a down pair.
+
+I compared the question with the TeX source of arXiv:1408.5805. The quotation is right, and the theorem answers it. I did not repeat the literature search, and I ran no program.
