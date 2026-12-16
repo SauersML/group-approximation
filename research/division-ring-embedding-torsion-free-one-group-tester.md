@@ -28,6 +28,15 @@ theorem, as quoted in `strong-atiyah-torsion-free` from Fisher--Ng
 division closure of `K[E]` in `U(E)` a division ring containing `K[E]`, and the
 tester transfers the embedding to every torsion-free group.
 
+## Positive characteristic: both sides are false
+
+For a field `K` of characteristic `p > 0` both sides are false, because `F_p[G]`,
+and with it `K[G]`, has zero divisors for some torsion-free group `G`
+(`direct-finiteness-fails-in-every-positive-char`). Zero divisors are not the
+only obstacle: by a theorem of Mghirbi and Douglas some torsion-free `G` has
+group algebras without zero divisors that embed in no division ring
+(`group-algebras-that-are-domains-in-no-division-ring`).
+
 Contrast `algebraic-atiyah-and-determinant-one-group-tester`: there the
 analytic conclusion, integral von Neumann ranks for all torsion-free groups,
 needs the determinant conjecture as well.  The algebraic conclusion here needs
