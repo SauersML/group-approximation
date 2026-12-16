@@ -44,7 +44,7 @@ So `t(h)` acts on `A^Q` by `f -> f(h^(-1) . ) + c(h, h^(-1) . )`, and the sectio
 
 ## Step 4. Item 5
 
-Let `W/N = Q'` be a finite-index subgroup of `SL_3(Z)`, with `N` finite. If `N = 1`, then `W` is residually finite, hence sofic. Let `N != 1`. `W` is countably infinite, because `Q'` is. If `W` were not sofic, `nonsofic-finite-extension-gives-mixing-action`, items 3 and 4, would give `SL_3(Z)`, which contains `Q'`, an action that is not sofic in either sense.
+Let `W/N = Q'` be a finite-index subgroup of `SL_3(Z)`, with `N` finite. If `N = 1`, then `W` is residually finite, hence sofic. Let `N != 1`. `W` is countably infinite, because `Q'` is. If `W` were not sofic, `nonsofic-finite-extension-gives-mixing-action`, items 3 and 4, would give `SL_3(Z)`, which contains `Q'`, an essentially free action that is not sofic in either sense.
 
 ## Step 5. Other groups
 

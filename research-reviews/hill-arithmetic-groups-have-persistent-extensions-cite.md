@@ -14,4 +14,8 @@ The reviewer was a fresh agent that opened the source itself. Summary of its rep
 
 **Changes asked for.** Correct the remark about `n = 1` in the route. Optional: name the hypotheses in the title, write "includes" for the table, say that the quotation follows the arXiv text, and add the extra step for the whole of `Z/n`.
 
-**After the review.** The prover made all of these changes. The added step is the reviewer's own argument, rewritten by the prover; it was not reviewed again.
+**After the review.** The prover made all of these changes. The added step is the reviewer's own argument, rewritten by the prover.
+
+**Second reading.** On 2026-12-15 the same reviewer read the text on main again, line by line, and found it correct. This is not an independent check of the added step, because the argument is the reviewer's. After it the prover added, as suggested, that `Upsilon` is residually finite because it is arithmetic.
+
+**Limits.** The reviewer did not check the two neighbouring claims under `distinct_from`. It saw citation sentences for only three of the seven entries in the list of citing papers, so "no paper reporting a gap was found" rests on a partial look.

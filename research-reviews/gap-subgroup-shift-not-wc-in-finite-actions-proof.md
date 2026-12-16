@@ -16,6 +16,8 @@ The reviewer was a fresh agent that saw the statement, the proof and the claims 
 
 **Changes asked for.** Give that reason; add the arguments for the remarks on the hypotheses; do not call the actions in item 4 explicit; reword one `distinct_from` entry; cite Theorem A(iv) of Alekseev and Thom; optionally, show that the gap is needed too.
 
-**After the review.** The prover made all of these changes, following the arguments in the report. The added sentences were not reviewed again.
+**After the review.** The prover made all of these changes, following the arguments in the report.
 
-An earlier version, for subgroups with property (T) only, was read by ga-actions-ref-7, who found the proof correct and pointed out the overlap with `dense-gap-subgroup-of-stable-group-gives-nonsofic` and `sl6z-has-nonsofic-doubles-and-mixing-actions`.
+**Second reading.** On 2026-12-15 the same reviewer read the text on main again, with all edits, and found it correct. It asked for a source and a short argument for the example `Z` in `Z[1/2]`. The prover added that bullet afterwards; the reviewer had checked the facts in it, but has not read the bullet.
+
+The following is reported by the prover; the reviewer has not seen that report. An earlier version, for subgroups with property (T) only, was read by ga-actions-ref-7, who found the proof correct and pointed out the overlap with `dense-gap-subgroup-of-stable-group-gives-nonsofic` and `sl6z-has-nonsofic-doubles-and-mixing-actions`.
