@@ -121,9 +121,9 @@ For a long time there was one method for almost everything: replace the infinite
 ### 13. The view from far away
 
 - *Picture.* Look at a group from so far away that you see only distances, up to the choice of a unit. How much of what you see is the group, and how much is the ruler, that is, the choice of generators? For a road the ruler does not matter. The plane is a diamond with one ruler and a hexagon with another.
-- *Sees* roads: groups in which a copy of the integers has finite index. They have exactly one view.
-- *Theorem* (*here*). [An infinite, finitely generated group that is linear over a field, or hyperbolic, or solvable has exactly one view if it is a road, and infinitely many views otherwise](../../research/one-view-from-far-away-or-infinitely-many.md).
-- *Without finite models.* `2V` has infinitely many views. The same page shows this for every group that grows exponentially and has an element whose powers move away at a steady speed. In `2V` take the baker's move, which makes the whole dough half as wide and twice as high. Its `n`-th power changes the width by the factor `2ⁿ`, and one generator can change it only by a bounded factor.
+- *Sees* roads: groups in which a copy of the integers has finite index. They have exactly one view; this was noted before by [Le Donne, Pallier and Xie](https://arxiv.org/abs/2208.06510).
+- *Theorem* (*here*). [An infinite, finitely generated group that is linear over a field, or hyperbolic, or solvable has exactly one view if it is a road, and infinitely many views otherwise](../../research/one-view-from-far-away-or-infinitely-many.md). And [every infinite, finitely generated group has one view or infinitely many](../../research/every-group-has-one-view-or-infinitely-many.md), because two rulers can be mixed.
+- *Without finite models.* `2V` has infinitely many views. The first of the two pages shows this for every group that grows exponentially and has an element whose powers move away at a steady speed. In `2V` take the baker's move, which makes the whole dough half as wide and twice as high. Its `n`-th power changes the width by the factor `2ⁿ`, and one generator can change it only by a bounded factor.
 - *Cannot see* much else so far: the plane, the free group and `2V` all have infinitely many views.
 
 (A neighbour of this tool: [for which groups can a machine with finite memory recognise the shortest names of the elements, whatever the generators?](../../research/geodesics-regular-for-every-generating-set.md))
@@ -160,7 +160,7 @@ The reason for each cell is on [a page of its own](how-to-study-an-infinite-grou
 
 1. **Orders from both sides against finite models.** Is every group with a two-sided order sofic, or hyperlinear? For errors measured by the worst case [the answer is no](../../research/bi-orderable-group-that-is-not-mf.md) (*here*).
 2. **Best imitation against finite order.** We know no group in which all elements have finite order and which matrices cannot imitate. For permutations [there are such groups](../../research/periodic-minimal-nonsofic-unbounded-exponent.md) (from a preprint). Tool 9 cannot help: such groups have no copies made by conjugation.
-3. **Views against everything.** Is there an infinite, finitely generated group that is not a road and has only one view, or only finitely many? One answer could fill a whole row. Groups in which every element has finite order are the first place to look.
+3. **Views against everything.** Is there an infinite, finitely generated group that is not a road and has only one view? If not, the answer "one view" settles all three questions, and the row is full. Such a group is not linear over a field, not hyperbolic, not solvable, and [not a direct product of two infinite groups](../../research/every-group-has-one-view-or-infinitely-many.md). Groups in which every element has finite order are the first place to look.
 
 Two more questions stand behind cells that are not empty.
 
