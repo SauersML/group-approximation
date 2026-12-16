@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<rect width="860" height="400" fill="#ffffff"/>
+<text x="30" y="30" font-size="16" fill="#222">A block of level m</text>
+<g stroke="#4a6fa5" fill="#dfe8f5" stroke-width="1.5">
+<rect x="30" y="60" width="52" height="100"/><rect x="92" y="60" width="52" height="100"/><rect x="154" y="60" width="52" height="100"/><rect x="216" y="60" width="52" height="100"/>
+<rect x="30" y="220" width="52" height="100"/><rect x="92" y="220" width="52" height="100"/><rect x="154" y="220" width="52" height="100"/><rect x="216" y="220" width="52" height="100"/>
+</g>
+<g stroke="#b9893b" fill="#f8ecd2" stroke-width="1.5">
+<rect x="30" y="178" width="70" height="24"/><rect x="114" y="178" width="70" height="24"/><rect x="198" y="178" width="70" height="24"/>
+</g>
+<text x="284" y="112" fill="#4a6fa5">upper blocks</text><text x="284" y="130" fill="#4a6fa5">of level m-1</text>
+<text x="284" y="195" fill="#9a6b1e">boxes</text>
+<text x="284" y="272" fill="#4a6fa5">lower blocks</text><text x="284" y="290" fill="#4a6fa5">of level m-1</text>
+<text x="30" y="350" fill="#444">The columns are regrouped at each</text>
+<text x="30" y="369" fill="#444">layer, so each box meets many blocks</text>
+<text x="30" y="388" fill="#444">above and many below.</text>
+<line x1="405" y1="20" x2="405" y2="385" stroke="#ccc"/>
+<text x="430" y="30" font-size="16" fill="#222">One excursion</text>
+<g stroke="#4a6fa5" fill="#dfe8f5" stroke-width="1.5">
+<rect x="430" y="60" width="84" height="100"/><rect x="532" y="60" width="84" height="100"/><rect x="634" y="60" width="84" height="100"/>
+<rect x="430" y="220" width="84" height="100"/><rect x="634" y="220" width="84" height="100"/>
+</g>
+<rect x="430" y="178" width="330" height="24" stroke="#b9893b" fill="#f8ecd2" stroke-width="1.5"/>
+<g fill="none" stroke="#c0392b" stroke-width="2.4" stroke-linejoin="round">
+<path d="M452,320 L452,300 L494,300 L494,280 L452,280 L452,258 L472,258 L472,190 L448,190 L448,150 L442,150 L442,72 L456,72 L456,140 L470,140 L470,72 L484,72 L484,140 L498,140 L498,72 L506,72 L506,152 L460,152 L460,184 L560,184 L560,140 L545,140 L545,100 L570,100 L570,60"/>
+</g>
+<g fill="none" stroke="#2e7d5b" stroke-width="2.4" stroke-linejoin="round">
+<path d="M578,60 L578,100 L603,100 L603,140 L588,140 L588,184 L652,184 L652,150 L646,150 L646,72 L660,72 L660,140 L674,140 L674,72 L688,72 L688,140 L702,140 L702,72 L710,72 L710,152 L664,152 L664,190 L690,190 L690,232"/>
+</g>
+<path d="M684,226 L690,236 L696,226" fill="none" stroke="#2e7d5b" stroke-width="2.4"/>
+<circle cx="452" cy="320" r="5" fill="#222"/><circle cx="574" cy="60" r="5" fill="#222"/>
+<text x="426" y="340" fill="#222">old stop e</text><text x="540" y="50" fill="#222">new stop</text>
+<text x="522" y="250" fill="#4a6fa5">start block</text><text x="522" y="268" fill="#4a6fa5">on the left</text>
+<text x="462" y="52" fill="#4a6fa5">u</text><text x="622" y="115" fill="#4a6fa5" text-anchor="middle">v</text><text x="672" y="52" fill="#4a6fa5">u'</text>
+<text x="726" y="265" fill="#4a6fa5">all other</text><text x="726" y="283" fill="#4a6fa5">blocks, along</text><text x="726" y="301" fill="#4a6fa5">a tree</text>
+<text x="430" y="369" fill="#444">Before and after each stop the walk fills a whole</text>
+<text x="430" y="388" fill="#444">neighbouring block (u and u').</text>
+</svg>
