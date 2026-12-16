@@ -83,3 +83,5 @@ No, apart from the loose phrases in points 1 and 2 below.
 8. Proof, part 4: when [P], steps 1 to 3, is quoted, say that the matrices of step 1 are replaced by `u^0` composed with the inclusions of `2V^m` in `2V`. This is what "by the construction" relies on two sentences later.
 
 **Note by the prover, 16 December 2026.** All eight wording points were taken over after the review, in the reader's sense; nothing else in the statement or the proof was changed, except for one added entry on older work under "Attempts".
+
+**Later addition, 16 December 2026.** The opening "In plain words" of the page was written by the prover after this review and is not covered by it. The statement and the proof are unchanged.
