@@ -25,9 +25,17 @@ A group is *LEF* if each finite piece of its multiplication table occurs in a fi
 
 ## The printed questions
 
-- D. Kerr and H. Li, *Combinatorial independence and sofic entropy*, arXiv:1208.2464v2, p. 29, Question 5.14: "Does every countable sofic group G admit a sofic approximation sequence Σ such that the action of G′ on (∏_F {1, . . . , d_i}, B, µ) is ergodic?" **No.**
-- B. Hayes and S. Kunnawalkam Elayavalli, *On sofic approximations of non amenable groups*, arXiv:2306.04713v2, p. 3, Conjecture 1: "Every sofic group G admits an embedding π : G → S whose centralizer acts ergodically on the Loeb measure space." **False.** Here `π` may be any injective homomorphism: if the centralizer is ergodic, then the set of fixed points of `π(g)`, which it preserves, has measure 0 or 1, so `π` is automatically a sofic embedding.
+- D. Kerr and H. Li, *Combinatorial independence and sofic entropy*, arXiv:1208.2464v2 (2012), p. 29, Question 5.14: "Does every countable sofic group G admit a sofic approximation sequence Σ such that the action of G′ on (∏_F {1, . . . , d_i}, B, µ) is ergodic?" **No.**
+- B. Hayes and S. Kunnawalkam Elayavalli, *On sofic approximations of non amenable groups*, arXiv:2306.04713v2 (2023), p. 3, Conjecture 1: "Every sofic group G admits an embedding π : G → S whose centralizer acts ergodically on the Loeb measure space." **False.** Here `π` may be any injective homomorphism: if the centralizer is ergodic, then the set of fixed points of `π(g)`, which it preserves, has measure 0 or 1, so `π` is automatically a sofic embedding.
 - The same conjecture is Conjecture 1.1 in V. Alekseev and A. Thom, *Centralizers of sofic approximations of Kazhdan groups*, arXiv:2608.05362v1, p. 2. Of their result for finitely presented groups with property (T) they write (p. 17) that "it neither contradicts the conjecture above nor proves the existence of a non-sofic group".
+
+## Who has which part
+
+- **The questions.** Kerr and Li asked in 2012 (arXiv:1208.2464, first version August 2012). Hayes and Kunnawalkam Elayavalli conjectured in 2023 (arXiv:2306.04713, first version June 2023); Alekseev and Thom printed the conjecture again in August 2026.
+- **The idea, Step 1 of the proof: Alekseev and Thom.** For a group with property (T), the centralizer of a sofic embedding comes from finite permutation groups (arXiv:2608.05362v1, Theorem 3.1). If it is ergodic, then the finite models themselves come from finite groups (Lemmas 2.4 and 2.8, Proposition 2.7, Theorem A). Our Step 1 is this argument, applied to the subgroup `B`.
+- **Step 2, one expansion constant for all models: Shalom.** A group with property (T) is a quotient of a finitely presented one (Invent. Math. 141 (2000), Theorem 6.7).
+- **Step 3, `B` and its smaller conjugate have finite models of equal size: ours**, as far as we know. It looks at the graph of `t` in a model. To compare a group with property (T) with a smaller conjugate of it is not our idea: OpenAI and, separately, Kun and Thom (arXiv:2608.06222) did so before us, to show that some groups are not sofic.
+- **The example.** Property (T) of `EL_3(R)` is due to Ershov and Jaikin-Zapirain (arXiv:0809.4095). That an extension of a sofic group by an amenable group is sofic is due to Elek and Szabó (J. Group Theory 9 (2006)). The Fibonacci substitution as a source of the endomorphism `φ` is ours, as far as we know.
 
 ## What is known and what is used
 
@@ -40,7 +48,17 @@ A group is *LEF* if each finite piece of its multiplication table occurs in a fi
 
 **Does it follow in a few lines from known theorems?** From Theorem 3.1 of Alekseev and Thom it follows in about one page. We found no text that says it.
 
-**Searched on 2026-12-16.** This graph; the titles of the 61 papers that cite Kerr and Li, of the 4 that cite Hayes and Kunnawalkam Elayavalli, of the 6 that cite Alekseev and Thom and of the 21 entries that cite the two papers of Păunescu, as listed by Semantic Scholar; three searches on Zenodo and two on the web. No answer was found. Of the citing papers, only arXiv:2608.05362, 2107.01236 and 2612.15138 were opened.
+**Searched on 2026-12-16.** This graph; the titles of the 61 papers that cite Kerr and Li, of the 4 that cite Hayes and Kunnawalkam Elayavalli, of the 6 that cite Alekseev and Thom and of the 21 entries that cite the two papers of Păunescu, as listed by Semantic Scholar; three searches on Zenodo and two on the web. We found no earlier answer. This was one search, and most of the citing papers were read by title only. Of the citing papers, only arXiv:2608.05362, 2107.01236 and 2612.15138 were opened.
+
+## Lean
+
+The main part of Theorem 2 and the answers to both printed questions are proved in Lean 4 with Mathlib 4.32.0, in the folder `GroupApproximation/KerrLi/`, on main since commit e6837d0fd (16 December 2026). `Main.lean` holds the final theorems:
+
+- `exists_sofic_without_ergodicCentralizer`: there is a finitely generated sofic group `G` such that no injective homomorphism from `G`, or from a group that contains `G`, to a metric ultraproduct of symmetric groups has an ergodic centralizer. The statement does not say how `G` is built; the proof takes the group above;
+- `kerr_li_question_5_14` and `hayes_kunnawalkam_elayavalli_conjecture_1`: the two answers, for every free ultrafilter on the natural numbers;
+- `central_of_ergodicCentralizer`: part 1 of Theorem 1, for an infinite group `B`. Part 2 of Theorem 1 is not in Lean.
+
+Nothing is assumed: the theorems use only Lean's axioms `propext`, `Classical.choice` and `Quot.sound`. What is needed from Alekseev and Thom is proved there for sequences of finite models. That proof uses results of Kun (arXiv:1606.04471), of Kun and Thom (arXiv:2608.06222) and of Becker and Chapman (arXiv:2005.06652), which are proved in Lean too. AI agents wrote the Lean proof. No human expert has reviewed it.
 
 ## Not decided here
 
