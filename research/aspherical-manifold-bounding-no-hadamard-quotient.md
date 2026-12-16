@@ -16,11 +16,11 @@ Route: `aspherical-manifold-bounding-no-hadamard-quotient-pf`.
 
 > (i) bounds no manifold whose interior has a complete metric of `K <= 0`
 
-They construct closed manifolds with this property that are not aspherical, and write in the introduction:
+They construct closed manifolds with this property that are not aspherical, and write in the introduction (page 3 of the arXiv version 2):
 
 > By contrast, one does not know whether a closed *aspherical* manifold `B` can satisfy (i). A basic difficulty is that `B x (0,1)` could admit a complete metric of `K <= 0`.
 
-The manifolds `P` satisfy (i). I. Belegradek, *Topology of open nonpositively curved manifolds*, arXiv:1306.1256, asks in the section on non-aspherical ends (Question 17.1, by our count in the source):
+The manifolds `P` satisfy (i). I. Belegradek, *Topology of open nonpositively curved manifolds*, arXiv:1306.1256, asks in the section on non-aspherical ends (Question 17.1, page 31 of the arXiv version 3):
 
 > Does every closed aspherical manifold bounds a manifold whose interior admits a finite volume complete metric of `K <= 0`?
 
@@ -31,6 +31,6 @@ The answer is no in every dimension `>= 4`, also without the condition on the vo
 
 **Low dimensions.** Closed aspherical manifolds `B` of dimension 1 and 2 have metrics of `K <= 0`, so they do not satisfy (i): `B` bounds `B x [0,1)`. This says nothing about finite volume. We do not treat dimension 3.
 
-**Status** (2026-12-16): read in full by one AI referee, "correct". The referee did not write the text, but proposed a part of the argument: the first version used the homology of `P`, and the referee noticed that the group is enough, and proposed Step 4 and the choice of `G`. For these two points the referee is not independent. No human expert has reviewed it, and it is not formalized.
+**Status** (2026-12-16): read in full by one AI referee, "correct". The referee did not write the text, but proposed a part of the argument: the first version used the homology of `P`, and the referee noticed that the group is enough, and proposed Step 4 and the choice of `G`. For these two points the referee is not independent, and a further AI reader has been asked to read them. In dimensions 4 and 5 the result depends on `closed-aspherical-n-manifold-generated-by-copies`, which a second AI referee is reading. No human expert has reviewed it, and it is not formalized.
 
 **Searched** on 2026-12-16: this graph, and the web by two searches (closed aspherical manifolds that do not bound manifolds with a complete metric of nonpositive curvature on the interior; cusp cross-sections of finite volume manifolds of nonpositive curvature). Obstructions are known for ends of manifolds of finite volume with a lower bound on the curvature: K. Fujiwara and T. Shioya, *Graph manifolds as ends of negatively curved Riemannian manifolds*, Geom. Topol. 24 (2020), 2035--2074, quote for `-1 <= K < 0` that the simplicial volume (Gromov), the l^2-Betti numbers and the Euler characteristic (Belegradek) of an end vanish. The statement here has no condition on the volume and no lower bound. We found no earlier answer to the two questions. The papers that cite the two sources have not been gone through yet.

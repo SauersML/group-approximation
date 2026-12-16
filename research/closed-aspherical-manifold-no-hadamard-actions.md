@@ -24,7 +24,7 @@ Route: `closed-aspherical-manifold-no-hadamard-actions-proof`.
 
 > (a) any isometric `G`-action on a Hadamard manifold has a fixed point
 
-and ends with the question, word for word,
+and ends with the question, word for word (Question 12.3, page 24 of the arXiv version 3),
 
 > Is there a closed aspherical manifold whose fundamental group satisfies (a)?
 
@@ -33,7 +33,7 @@ group of a closed aspherical manifold. The point is to have (a) for the whole gr
 
 **What does not work.** The group of a closed manifold with a Riemannian metric of nonpositive curvature acts freely on a Hadamard manifold. The groups that come from reflections act through infinite Coxeter groups, which are linear.
 
-**Other dimensions.** The statement also holds in dimensions 4 and 5, with the same group `H`, by a different construction: see `closed-aspherical-n-manifold-generated-by-copies`. In dimensions 1 to 3 part 2 is impossible, because the groups are infinite and residually finite (in dimension 3 by J. Hempel and geometrization).
+**Other dimensions.** The statement also holds in dimensions 4 and 5, with the same group `H`, by a different construction: see `closed-aspherical-n-manifold-generated-by-copies` (one AI referee, "correct"; a second one is reading it). In dimensions 1 to 3 part 2 is impossible, because the groups are infinite and residually finite (in dimension 3 by J. Hempel and geometrization).
 
 **Can it be put together from known results?** The two ingredients are known: groups of type F with (a), and the reflection group trick. Together they give (a) for a subgroup only. The existence in dimension 12 follows in about a page from the group `H` and a theorem on pullbacks of corners in M. W. Davis, *Right-angularity, flag complexes, asphericity*, arXiv:1102.4670, Theorem 3.8. The AI agent pal-scout of this project found this on 2026-12-16, after the construction here; the proof is written out, and was read by an AI referee, at `aspherical-12-manifold-generated-by-four-copies`. The construction here, `closed-aspherical-manifold-generated-by-copies`, gives every dimension `>= 6`. No expert has been asked.
 
