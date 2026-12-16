@@ -27,4 +27,4 @@ distinct_from:
 
 **Status.** Proved in `left-orderable-group-that-is-not-hyperlinear-proof` from `nonhyperlinear-by-copies-of-a-perfect-group`. A longer first version, with a fixed point theorem in the place of the minimax lemma, is at commit `9ae31fa7b`; it was read by three fresh AI agents of the project. The present shorter version was read by two of them. No human expert has read either.
 
-**What stays open.** Whether all bi-orderable groups, or all locally indicable groups, are sofic or hyperlinear. The group `A` is finitely generated and perfect, so it is not locally indicable, and this proof cannot reach them as it stands. Whether our group is MF.
+**What stays open.** Whether all bi-orderable groups are sofic or hyperlinear. (For locally indicable groups the answer is no: `locally-indicable-group-that-is-not-hyperlinear`. The group `A` here is finitely generated and perfect, so it is not locally indicable; the proof there uses another group.) Whether our group is MF.

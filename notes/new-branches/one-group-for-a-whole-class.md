@@ -116,7 +116,9 @@ principle some classes fail at once:
 For groups with an order the answer is yes. There is a finitely presented left-orderable group that contains all finitely presented
 left-orderable groups (Bludov and Glass), and the same holds for locally indicable groups, for groups with unique products, and for
 torsion-free groups (Belegradek, Chiodo). The common reason is that these classes are closed under extensions and have axioms that a
-program can list (`higman-theorem-for-classes-closed-under-extension`). For bi-orderable groups we do not know it.
+program can list (`higman-theorem-for-classes-closed-under-extension`). The groups for the first three classes cannot be imitated by matrices
+(`fp-locally-indicable-group-that-is-not-hyperlinear`). For bi-orderable groups we do not know whether there is
+such a group.
 
 ## Who can use it
 

@@ -48,7 +48,8 @@ quotient of `G` that has `P` (it exists, see the proof).
 
 **Since 16 December 2026** the cell LO is decided: `left-orderable-group-that-is-not-hyperlinear`
 is a left-orderable group that is not sofic.  So by (1) and (2) some forbidden table embeds in a
-left-orderable group, and there is a finitely generated, recursively presented witness.  BO and LI stay open.
+left-orderable group, and there is a finitely generated, recursively presented witness.  LI is decided too:
+`locally-indicable-group-that-is-not-hyperlinear`.  BO stays open.
 
 **What it does not claim.**
 - It does not itself produce a finitely presented witness.  (Corrected on 16 December 2026.)  The right-orderable Higman

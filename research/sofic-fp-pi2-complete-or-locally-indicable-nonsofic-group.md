@@ -12,6 +12,10 @@ distinct_from:
 **ESTABLISHED (proposed; rests on the unreviewed `compiler-rope-is-locally-indicable`).**
 Derivation: `sofic-fp-pi2-complete-or-locally-indicable-nonsofic-group-proof`.
 
+**Since 16 December 2026:** a finitely presented locally indicable group that is not sofic exists,
+`fp-locally-indicable-group-that-is-not-hyperlinear`.  So the alternative in the title is decided in favour of
+its second part.  Whether one of the ropes `R_e` below is such a group, and whether (a) holds, stays open.
+
 At least one of the following holds:
 
 - **(a)** `SOFIC_fp` is `Pi^0_2`-complete, which is [[sofic-recognition-finite-presentations-is-pi2-complete]];

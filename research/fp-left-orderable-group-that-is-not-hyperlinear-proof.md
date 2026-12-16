@@ -39,7 +39,7 @@ This is the group of [LO] with `p = p_0` as the only letter `p_k`. It is generat
 
     p_k a_o p_k^-1 = q (p a_o p^-1) q^-1 = q a_0 q^-1 = a_k      for a in A,
 
-and `p_k` commutes with `q P_0 q^-1 = P_k`, so with `A_j` for all `j != k`. So the elements `sigma, x, c, p_k` of `G` satisfy hypothesis (H3) of `nonhyperlinear-by-copies-of-a-perfect-group`. The hypotheses (H1), (H2) and (H4) do not contain the `p_k`, except that (H4) uses the elements `a_k`; they are verified in [LO]. And `c != 1`. So `G` is not hyperlinear.
+and `p_k` commutes with `q P_0 q^-1 = P_k`, so with `A_j` for all `j != k`. So the elements `sigma, x, c, p_k` of `G` satisfy hypothesis (H3) of `nonhyperlinear-by-copies-of-a-perfect-group`. (We use the criterion in the perfect case, with `A` in the place of the group that is called `P` there.) The other hypotheses do not contain the `p_k`; they are verified in [LO]. And `c != 1`. So `G` is not hyperlinear.
 
 ## 2. The relations can be enumerated
 

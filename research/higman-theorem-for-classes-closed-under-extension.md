@@ -40,6 +40,8 @@ Let `𝒫` be a class of countable groups that is closed under isomorphism, subg
 
 **Why the proof stops at bi-orderable groups.** They are not closed under extensions (the fundamental group of the Klein bottle is an extension of `Z` by `Z`). The machine group in the construction is itself not bi-orderable: it contains `r^-1 x^m r = x^(m^2)` with `r^-1 x r != x^m`, two different `m`-th roots of one element, and in a bi-orderable group roots are unique. A proof for bi-orderable groups needs another way to let a group run a machine.
 
+**Use.** `fp-left-orderable-group-that-is-not-hyperlinear` and `fp-locally-indicable-group-that-is-not-hyperlinear`: finitely presented groups in these classes that cannot be imitated by matrices.
+
 **Open.** Is every finitely generated bi-orderable group with a recursively enumerable set of relations a subgroup of a finitely presented bi-orderable group? Can the finitely presented locally indicable group be chosen with solvable word problem, if the given group has it? (For all groups this is the theorem of Clapham and Valiev. For the tower used here the word problem is treated in `aanderaa-cohen-tower-subgroups-are-decidable`, under a hypothesis on the machine; we did not combine the two.)
 
 **Status.** Proved in `higman-theorem-for-classes-closed-under-extension-proof` from `higman-embedding-by-free-products-and-free-kernels`. Searched for earlier statements on 16 December 2026 (arXiv, web, this repository). Read by one fresh AI reader of the project; no human expert has read it.

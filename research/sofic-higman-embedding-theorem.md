@@ -23,6 +23,7 @@ The same can be asked for hyperlinear groups (matrices, average norm) and MF gro
 |---|---|---|---|
 | all groups | yes | yes | yes (Higman) |
 | torsion-free groups | yes | yes | yes (Belegradek; Chiodo, arXiv:1107.1489, Theorem 3.10) |
+| left-orderable, locally indicable, unique products | yes | yes | yes (`higman-theorem-for-classes-closed-under-extension`; for left-orderable groups Bludov and Glass) |
 | LEF groups (exact finite pictures) | yes | **no** (`no-universal-lef-group-has-listable-rules`) | no |
 | amenable groups | yes | **no** (`no-universal-amenable-group-has-listable-rules`) | no |
 | sofic, hyperlinear, MF groups | yes | open | open |
