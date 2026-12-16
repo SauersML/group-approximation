@@ -441,10 +441,8 @@ theorem singularBoundary_sigma_ι_formula (R : Type) [CommRing R] (X : TopCat.{0
       ≫ (singularChainSimplicialModule R X).δ i
       = Sigma.ι (fun (_ : singularSimplices X n) => ModuleCat.of R R)
         (AlexanderWhitney.faceSimplex X n i σ) := by
-    first
-      | (simp [singularChainSimplicialModule, SimplicialObject.whiskering, Limits.sigmaConst,
-          AlexanderWhitney.faceSimplex, SimplicialObject.δ]; done)
-      | exact (Limits.Sigma.ι_comp_map' _ _ _).trans (Category.id_comp _)
+    simp [singularChainSimplicialModule, SimplicialObject.whiskering, Limits.sigmaConst,
+      AlexanderWhitney.faceSimplex, SimplicialObject.δ]
   exact key
 
 /-- **Singular boundary on a generator.** The differential `∂` of the singular

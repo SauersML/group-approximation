@@ -272,8 +272,10 @@ theorem loopClass_symm (p : Path y y) : loopClass p.symm = (loopClass p)⁻¹ :=
     (Path.Homotopic.Quotient.symm_trans (Path.Homotopic.Quotient.mk p))
 
 theorem homotopic_of_loopClass_eq {p q : Path y y} (h : loopClass p = loopClass q) :
-    p.Homotopic q :=
-  Path.Homotopic.Quotient.exact (MulOpposite.op_injective h)
+    p.Homotopic q := by
+  have h' : Path.Homotopic.Quotient.mk p = Path.Homotopic.Quotient.mk q :=
+    congrArg FundamentalGroup.toPath (MulOpposite.op_injective h)
+  exact Path.Homotopic.Quotient.exact h'
 
 theorem loopClass_eq_of_homotopic {p q : Path y y} (h : p.Homotopic q) :
     loopClass p = loopClass q :=

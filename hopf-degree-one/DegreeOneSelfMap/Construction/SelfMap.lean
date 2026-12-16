@@ -152,8 +152,9 @@ theorem abs_snd_of_neg (D : Domain ι) (p : D.double) (h : D.H p.1.1 < 0) : |p.1
 
 /-! ## From an embedding with a left inverse to a self-map of the double -/
 
-/-- A map of the whole space that takes `{H ≤ c}` into the interior of the domain. -/
-def mapThick (P : Domain ι) (J : C(ι → ℝ, ι → ℝ)) (hJ : ∀ z, P.H z ≤ P.c → P.H (J z) < 0) :
+/-- The restriction to `{H ≤ c}` of a homeomorphism of the whole space that takes this set into the
+interior of the domain. -/
+def mapThick (P : Domain ι) (J : (ι → ℝ) ≃ₜ (ι → ℝ)) (hJ : ∀ z, P.H z ≤ P.c → P.H (J z) < 0) :
     C(P.thick, P.carrier) where
   toFun z := ⟨J z, (hJ z z.2).le⟩
   continuous_toFun := (J.continuous.comp continuous_subtypeVal).subtype_mk _

@@ -348,7 +348,8 @@ theorem exists_finComplex_of_convex {T : Type} [NormedAddCommGroup T] [NormedSpa
     {𝒬 : Set (Set T)} (hfin : 𝒬.Finite) (hc : ∀ q ∈ 𝒬, IsClosed q) (hx : ∀ q ∈ 𝒬, Convex ℝ q) :
     ∃ (V : Type) (_ : Fintype V) (L : FinComplex V), Nonempty ((⋃₀ 𝒬 : Set T) ≃ₕ L.space) := by
   let 𝒬' : Set (Set T) := {q ∈ 𝒬 | q.Nonempty}
-  have : Finite 𝒬' := (hfin.subset fun _ h ↦ h.1).to_subtype
+  have hsub : 𝒬' ⊆ 𝒬 := fun _ h ↦ And.left h
+  have : Finite 𝒬' := (hfin.subset hsub).to_subtype
   have : Fintype 𝒬' := Fintype.ofFinite _
   have hU : ⋃₀ 𝒬 = ⋃ q : 𝒬', q.1 := by
     ext x

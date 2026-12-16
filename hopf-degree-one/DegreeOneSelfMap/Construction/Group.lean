@@ -274,8 +274,9 @@ theorem commute_ofA_ofH (a : D.A.group) (b : D.H.group) : Commute (D.ofA a) (D.o
       refine PresData.hom_ext fun t ↦ ?_
       change D.L.letter (Sum.inl s) * D.ofH (D.H.letter t) * (D.L.letter (Sum.inl s))⁻¹ =
         D.ofH (D.H.letter t)
-      rw [ofH_letter, mul_inv_eq_iff_eq_mul]
-      exact D.letter_mul_comm s t
+      exact (congrArg (fun y ↦ D.L.letter (Sum.inl s) * y * (D.L.letter (Sum.inl s))⁻¹)
+        (D.ofH_letter t)).trans
+          ((mul_inv_eq_iff_eq_mul.mpr (D.letter_mul_comm s t)).trans (D.ofH_letter t).symm)
     exact mul_inv_eq_iff_eq_mul.mp (DFunLike.congr_fun h b)
   have h : (MulAut.conj (D.ofH b)).toMonoidHom.comp D.ofA = D.ofA := by
     refine PresData.hom_ext fun s ↦ ?_

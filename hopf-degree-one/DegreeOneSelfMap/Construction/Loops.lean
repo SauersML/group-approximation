@@ -151,12 +151,12 @@ theorem KillsLoop.exists_not_injective {f : C(X, Y)} (h : KillsLoop f) :
   have h1 : ((around.map g.continuous).map f.continuous).Homotopic (Path.refl (f (g 1))) :=
     homotopic_refl_of_nullhomotopic hfg
   have h2 : FundamentalGroup.map f (g 1) p = 1 := by
-    change Path.Homotopic.Quotient.mk ((around.map g.continuous).map f.continuous) =
-      Path.Homotopic.Quotient.mk (Path.refl (f (g 1)))
-    exact Path.Homotopic.Quotient.eq.mpr h1
+    have h : Path.Homotopic.Quotient.mk ((around.map g.continuous).map f.continuous) =
+        Path.Homotopic.Quotient.mk (Path.refl (f (g 1))) := Path.Homotopic.Quotient.eq.mpr h1
+    exact congrArg FundamentalGroup.fromPath h
   have h3 : p = 1 := hinj (h2.trans (map_one _).symm)
   have h4 : Path.Homotopic.Quotient.mk (around.map g.continuous) =
-      Path.Homotopic.Quotient.mk (Path.refl (g 1)) := h3
+      Path.Homotopic.Quotient.mk (Path.refl (g 1)) := congrArg FundamentalGroup.toPath h3
   exact Path.Homotopic.Quotient.eq.mp h4
 
 /-- A map that kills a based loop kills a loop. -/

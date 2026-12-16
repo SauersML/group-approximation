@@ -41,7 +41,7 @@ complexes are Mathlib's.
   to the usual definition (A. Hatcher, *Algebraic Topology*, Theorem 3.26).
 * *Degree one*: `f` is the identity on `H_n(M; ℤ)`.  *Degree `±1`*: `f` is an isomorphism on it.
 * *Polyhedron*: `X.space`, the union of the simplices of a finite simplicial complex `X` in
-  some `ℝᵈ`.
+  some `ℝᵈ`.  In Kołodziejczyk's paper too, polyhedra are finite and connected.
 
 ## Scope, mismatches and limitations
 
@@ -53,7 +53,8 @@ complexes are Mathlib's.
 * Kirby's list splits the problem, after Hausmann: (A) is `f` injective on the fundamental group;
   (B) if so, is `f` an isomorphism on `H_*(M; ℤ[π₁(M)])`.  The maps here fail (A).  Nothing is said
   about (B).
-* The dimension of the simplicial complex is not stated.
+* The dimension of the simplicial complex is not stated.  So nothing is said about dimension 2, the
+  case that the paper is mostly about.
 * The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 * No human expert has reviewed this work; see `README.md` and `formalization.yaml`.
 -/

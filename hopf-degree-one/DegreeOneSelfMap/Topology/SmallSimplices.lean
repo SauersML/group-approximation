@@ -564,7 +564,7 @@ theorem sum_prefix {n : ℕ} (k : Fin (n + 1)) (f : Fin (n + 1) → ℝ) :
   · intro x _
     exact Finset.mem_Iic.mpr (Fin.le_def.mpr (Nat.le_of_lt_succ x.isLt))
   · intro x _ y _ h
-    exact Fin.ext (congrArg Fin.val h)
+    exact Fin.ext (Fin.mk.inj h)
   · intro i hi
     exact ⟨⟨i.val, Nat.lt_succ_of_le (Fin.le_def.mp (Finset.mem_Iic.mp hi))⟩,
       Finset.mem_univ _, rfl⟩

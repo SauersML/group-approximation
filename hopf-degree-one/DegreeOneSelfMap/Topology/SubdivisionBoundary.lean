@@ -420,9 +420,7 @@ noncomputable def insertLastPerm {n : ℕ} (j : Fin (n + 2)) :
   unfold insertLastPerm
   -- `finRotate` sends `castSucc t` to `t.succ`, and `cycleRange.symm` sends
   -- `t.succ` to `j.succAbove t`.
-  first
-    | (simp; done)
-    | rw [Equiv.trans_apply, finRotate_apply, Fin.coeSucc_eq_succ, Fin.cycleRange_symm_succ]
+  simp
 
 /-- Sign of the insertion permutation. -/
 theorem sign_insertLastPerm {n : ℕ} (j : Fin (n + 2)) :
@@ -634,9 +632,7 @@ theorem toSSetObjEquiv_map_op_naturality (X : TopCat.{0}) (n m : ℕ)
           (SimplexCategory.toTop₀.map g).hom := by
   apply ContinuousMap.ext
   intro x
-  first
-    | rfl
-    | (simp only [TopCat.toSSetObjEquiv, TopCat.toSSet]; rfl)
+  rfl
 
 /-- Applying a map of simplex categories to a singular simplex is the composition with the affine
 map of the standard simplices. -/

@@ -13,8 +13,8 @@ public import DegreeOneSelfMap.Topology.Spheres
 
 Let `E` be a real normed space of dimension `k + 1`, `k ≥ 1`, and `A ⊆ E` a connected union of
 finitely many compact convex sets, for example of closed boxes.  For every `x ∈ A` the inclusion
-`E ∖ A → E ∖ {x}` is an isomorphism on `H_k`, and both groups are infinite cyclic
-(`isIso_setIncl_compl_iUnion`, `nonempty_iso_int_compl_iUnion`).
+`E ∖ A → E ∖ {x}` is an isomorphism on `H_k` (`isIso_setIncl_compl_iUnion`), and `H_k(E ∖ {x})` is
+infinite cyclic (`nonempty_iso_int_compl_singleton`).
 
 This is the case of Hatcher, *Algebraic Topology*, Lemma 3.27, that is needed for the degree, with
 `H_k` of complements in place of `H_{k+1}` of pairs.  The proof is Mayer-Vietoris by induction over
@@ -397,15 +397,6 @@ theorem isIso_setIncl_compl_iUnion (hk : 1 ≤ k) (hE : Module.finrank ℝ E = k
     refine ⟨(setIncl k (Set.compl_subset_compl.2 hρ)).hom c, ?_⟩
     exact (setIncl_setIncl k (Set.compl_subset_compl.2 hρ) (compl_subset_compl_singleton hx)
       c).trans hc
-
-/-- `H_k(E ∖ A) ≅ ℤ` for a connected nonempty `A`. -/
-theorem nonempty_iso_int_compl_iUnion (hk : 1 ≤ k) (hE : Module.finrank ℝ E = k + 1)
-    (hC : ∀ j, IsCompact (C j)) (hV : ∀ j, Convex ℝ (C j)) (hA : _root_.IsConnected (⋃ j, C j)) :
-    Nonempty (Homology k ↥((⋃ j, C j)ᶜ) ≅ ModuleCat.of ℤ ℤ) := by
-  obtain ⟨x, hx⟩ := hA.nonempty
-  obtain ⟨e⟩ := nonempty_iso_int_compl_singleton hk hE x
-  have := isIso_setIncl_compl_iUnion hk hE hC hV hA.isPreconnected hx
-  exact ⟨asIso (setIncl k (compl_subset_compl_singleton hx)) ≪≫ e⟩
 
 end Unions
 

@@ -221,10 +221,7 @@ theorem pushSimplex_continuousMap {X Y : TopCat.{0}} (f : X ⟶ Y) (n : ℕ)
       = (ConcreteCategory.hom f).comp (singularSimplexAsContinuousMap X n σ) := by
   apply ContinuousMap.ext
   intro x
-  first
-    | rfl
-    | (simp only [pushSimplex, singularSimplexAsContinuousMap, TopCat.toSSetObjEquiv,
-        TopCat.toSSet, ContinuousMap.comp_apply]; rfl)
+  rfl
 
 /-! ## 1. `∂∂ = 0` -/
 
@@ -570,9 +567,7 @@ theorem barycentricSubdivisionChainHomotopyHom_succ
     barycentricSubdivisionChainHomotopyHom R X p (p + 1)
       = -(barycentricSubdivisionHomotopyLinearMap R X p) := by
   rw [barycentricSubdivisionChainHomotopyHom, dite_eq_left (show p + 1 = p + 1 from rfl)]
-  first
-    | rw [eqToHom_refl, Category.comp_id]
-    | exact congrArg Neg.neg (Category.comp_id _)
+  rw [eqToHom_refl, Category.comp_id]
 
 /-- **The chain-homotopy identity in Mathlib's sign convention.** For every degree
 `n`, the degree-`n` component of the subdivision chain map equals
@@ -657,11 +652,6 @@ noncomputable def barycentricSubdivisionIterChainMap
 @[simp] theorem barycentricSubdivisionIterChainMap_zero
     (R : Type) [CommRing R] (X : TopCat.{0}) :
     barycentricSubdivisionIterChainMap R X 0 = 𝟙 _ := rfl
-
-theorem barycentricSubdivisionIterChainMap_succ
-    (R : Type) [CommRing R] (X : TopCat.{0}) (N : ℕ) :
-    barycentricSubdivisionIterChainMap R X (N+1)
-      = barycentricSubdivisionChainMap R X ≫ barycentricSubdivisionIterChainMap R X N := rfl
 
 /-- The degree-`n` component of `sd^N` as an `R`-linear map. -/
 noncomputable def barycentricSubdivisionIterLinearMap
