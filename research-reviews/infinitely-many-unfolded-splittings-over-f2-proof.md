@@ -2,6 +2,134 @@ VERDICT: correct
 REVIEWER: gl-reader-2
 PROVER: ga-lists-geom
 
+# Third verdict, on the torsion-free version: correct
+
+After the second verdict the triangle group in Lemma 1 was replaced by a torsion-free
+3-manifold group, so that `G` is torsion-free. The same reader read this change. In the text
+p3.md is the proof and q3.md the claim. All five points under "Problems" were changed
+afterwards along the lines of the reader: the Status text, the places in Thurston's notes,
+two additions in step (a), and the easier example of point 5, which is now section 6 of the
+proof, written out by the author. The reader has not read the changed text.
+
+The new start of Lemma 1 works, `V_1`, `V_2` and `G` are torsion-free, and nothing
+later in the proof used the triangle group. The theorem with "torsion-free" is
+proved, given the cited theorems. Question 7.5 is answered in its own words. One
+sentence of the Status text is broken and should be repaired before it is printed;
+the other points are optional.
+
+## Problems
+
+1. **(Wording, should be fixed.) q3.md, Status.** "The proof uses theorems of Osin on
+   relatively hyperbolic groups, on Thurston's examples ..., and on the theorem
+   that ..." says that Osin's theorems are about Thurston's examples. Write: "The
+   proof uses theorems of Osin on relatively hyperbolic groups, Thurston's examples
+   of closed hyperbolic 3-manifolds without incompressible surfaces, and the theorem
+   of Culler and Shalen that a 3-manifold group which acts on a tree without a fixed
+   point gives such a surface."
+2. **(Optional.) p3.md, Lemma 1, the reference to Thurston.** Chapter 4 is right. The
+   exact places are Theorem 4.7 (all but six of the surgeries are hyperbolic) and
+   the corollary of Theorem 4.11 in section 4.10 (none of the hyperbolic ones is
+   sufficiently large).
+3. **(Optional.) p3.md, step (a), "a closed hyperbolic manifold has infinitely
+   many".** True and well known, but it has no reference or reason. One sentence is
+   enough: the closed orbits of the geodesic flow of `M` are dense in the unit
+   tangent bundle, and finitely many closed orbits form a closed set that is not
+   everything.
+4. **(Optional.) p3.md, step (a), "only one primitive closed geodesic".** Add "up to
+   orientation", since `h` is conjugate to `f` or to `f^{-1}`.
+5. **(Optional.) q3.md, "The older print".** Question 7.5 does not ask for unfolded
+   splittings, and without that word it has a much easier answer. The group
+   `W = V_1 *_N V_2` of the proof is already one. Put `s_n = s (s^{-1} s')^n`. Then
+   `s_n^2 = s^2`, so `N` lies in every `<A, s_n>`, and these are infinitely many
+   distinct free groups of rank 2. Folding gives
+   `W = V_1 *_{<A, s_n>} (<A, s_n> *_N V_2)`. As in section 4, every splitting of `W`
+   is over a group that contains a conjugate of `N`. These splittings are not
+   unfolded, because `W` splits over `N`. I suggest one sentence that says this:
+   `G` answers the older print in a stronger, unfolded form.
+
+## What I checked
+
+*What changed.* `diff` shows changes in p3.md only in the statement of Lemma 1, its
+first paragraph, steps (a) and (b), the torsion sentence in its last paragraph, and
+the torsion sentence in section 2. Against the first version that I read, only
+Lemma 1 and the sentence in section 2 differ. So sections 3 to 5 are the text I
+checked in the first round.
+
+*Thurston.* I read chapter 4 of the notes. Theorem 4.7: every manifold obtained by
+Dehn surgery along the figure-eight knot is hyperbolic, except six. Corollary of
+Theorem 4.11: the surgery manifold is irreducible, and it is Haken only for
+`(0, ±1)` and `(±4, ±1)`. These are among the six exceptions. So the claim "all but
+finitely many" is right.
+
+*Culler and Shalen.* I did not see the paper itself. Garden and Tillmann (arXiv
+2411.06859) restate it as their Proposition 26 with the number 2.3.1: for a compact
+orientable 3-manifold `M`, every non-trivial splitting of `π_1(M)` gives a non-empty
+system of orientable incompressible surfaces, none boundary parallel. They credit
+Stallings, Epstein and Waldhausen, as p3.md does. Boyer and Zhang (Annals 148, 1998)
+also cite Proposition 2.3.1 for splittings along essential surfaces. The volume and
+year in p3.md are right. An action without inversions and without a global fixed
+point is the same as a non-trivial splitting, by Bass–Serre theory. `M` is
+irreducible, so no sphere can occur in the system. Hence `Δ` has FA.
+
+*`Δ` and `E(f)`.* `Δ` is torsion-free, hyperbolic, and acts cocompactly, so every
+`f ≠ 1` translates a unique axis. The stabilizer of the axis acts properly on a line,
+so it is `Z` or infinite dihedral up to a finite kernel; as it is torsion-free, it is
+`Z`.
+
+*Step (a).* Powers of nontrivial elements are nontrivial, so commensurability is an
+equivalence relation. Replacing `f` by a generator of `E(f)` changes neither the axis
+nor the class. From `h^k = g f^m g^{-1}` the axes correspond under `g`, so do their
+stabilizers, and generators go to generators up to sign. Primitive closed geodesics
+correspond to conjugacy classes of the groups `E(h)`. The contradiction is right.
+
+*Step (b).* If `e ≠ 1` is in both groups, then `e^i = f_1^j` and `e^k = f_2^l` with all
+exponents nonzero, so `f_1^{jk} = f_2^{li}` is a common nontrivial power. Correct, and
+simpler than before: disjoint axes are no longer needed.
+
+*Step (c).* It uses only that `Δ` is a hyperbolic group, that it is a free factor of
+`D_1 * Δ`, and that `g f_i^n g^{-1} = f_i^{±n}` makes `g` preserve the axis of `f_i`. All
+of this holds for the new `Δ`.
+
+*Torsion.* In the printed Annals paper the statement is part 5 of Theorem 2.4: every
+element of finite order in the quotient is an image of an element of finite order.
+The source file agrees. `D_1 * Δ` is torsion-free, so `V_1` is. `V_2` is built in the
+same way. In an amalgam or HNN extension an element of finite order is conjugate
+into a vertex group, so `W` and `G` are torsion-free.
+
+*Later parts.* The words "triangle", "rotation" and "finite order" do not occur after
+Lemma 1. Sections 2 to 5 use of `V_i` only: finite presentability, FA, and
+`D_i ∩ w D_i w^{-1} = 1` for `w ∉ D_i`.
+
+*Question 7.5.* The print reads: "Is there a f.p. torsion-free group G that does not
+split over a virtually abelian subgroup, but has infinitely many splittings over
+F_2?" The quotation in q3.md is exact. `G` is finitely presented and torsion-free;
+part 1 gives the second condition; parts 2 and 3 give infinitely many splittings over
+pairwise non-conjugate free groups of rank 2. All of them lie in one orbit of the
+automorphism group, by part 5. The question does not exclude this, and q3.md says it
+openly.
+
+## What I did not check
+
+- The paper of Culler and Shalen itself; only two papers that quote it.
+- The proofs of the theorems of Thurston, Culler–Shalen and Osin.
+- The printed Memoir of Osin (as before).
+- Papers that cite either problem list. One search for the older print is no proof
+  that Question 7.5 was not answered before, and point 5 makes an earlier answer to
+  it more likely.
+
+## New web queries, word for word
+
+1. `Culler Shalen "Varieties of group representations and splittings of 3-manifolds" Annals of Mathematics 117 1983 pdf`
+2. `Bestvina "Questions in Geometric Group Theory" Papasoglu torsion-free finitely presented group infinitely many splittings over F_2 not virtually abelian`
+
+Query 1 is the title of a paper that the proof cites. It does not mention the
+question, but it is not the topic either.
+
+Pages requested by address: chapter 4 of Thurston's notes at library.msri.org (no
+answer) and library.slmath.org, and arXiv 2411.06859, 1410.4295 and math/9811182.
+
+# The two earlier readings, of the version with torsion
+
 The reader is an AI agent that had not seen the work before. It read twice. The first
 verdict was "needs changes", because of one false reason in the proof of Lemma 1. That
 proof was rewritten, and the same reader read it again. The second verdict comes first

@@ -88,8 +88,11 @@ had no citation index, so "no answer found" means only that our web searches fou
 12. **[AIM] 1.2, Papasoglu.** "Can G have infinitely many unfolded splittings over
     distinct subgroups isomorphic to" a free group of rank 2? Yes:
     `infinitely-many-unfolded-splittings-over-f2`, read by one AI reader and by no human
-    expert. The older print, [Be] 7.5, asks for a torsion-free group. Our example has
-    elements of order 2, so it does not answer 7.5. For a stranger: a group can be cut
+    expert. The example is torsion-free, so it also answers the older print, [Be] 7.5: "Is
+    there a f.p. torsion-free group G that does not split over a virtually abelian subgroup,
+    but has infinitely many splittings" over a free group of rank 2? The older print does
+    not ask for unfolded splittings, and then a much easier example is enough.
+    For a stranger: a group can be cut
     along free groups in infinitely many ways that cross each other.
 
 **Sapir's list**
@@ -134,9 +137,7 @@ had no citation index, so "no answer found" means only that our web searches fou
     again always end? "For hyperbolic groups (and for CAT(0) groups) this process always
     terminates." Partial answer: Larsen Louder and Nicholas Touikan, arXiv 1302.5451
     (abstract), for hyperbolic groups that are virtually without 2-torsion.
-22. **[Be] 7.5, Papasoglu.** "Is there a f.p. torsion-free group G that does not split
-    over a virtually abelian subgroup, but has infinitely many splittings" over a free
-    group of rank 2? See entry 12.
+22. **[Be] 7.5, Papasoglu.** Now answered, see entry 12.
 23. **[Be] 11.6, Bridson.** Is the product of G with the integers quasi-isometric to G
     for "Thompson's group? Any f.g. group?" One search.
 24. **[Ka] 17, Ruane.** "That is, does local connectedness imply uniqueness of the
