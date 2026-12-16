@@ -10,9 +10,11 @@ Think of weighing something you cannot take apart. An infinite group cannot be c
 
 What is lost is arithmetic. A finite model consists of whole numbers, and whole numbers obey laws of their own: a whole number that is not zero is at least 1 in size. An infinite group need not obey such laws. Example: a finite square table of whole numbers can never turn a list of numbers, not all zero, into exactly half of itself. Over some infinite groups such a table exists; this is proved on the page `integral-matrices-can-have-eigenvalue-one-over-p`.
 
-**So: whatever only needs weighing should survive. Whatever needs whole numbers can break.** This is a guide, not a theorem, and the main open question is its test.
+**So: an argument that only weighs, and weighs in a way that every infinite group allows, still works for all groups. An argument that needs whole numbers, or needs the group to look like finite tables, can break.**
 
 ## For an expert
+
+**The test.** Every group has a finite von Neumann algebra with a faithful trace. So a theorem holds for all groups if it has a proof that works in *every* finite von Neumann algebra with a faithful trace, and not only in those that embed in an ultraproduct of matrix algebras. This can be checked line by line. It is a sufficient condition: a theorem that fails the test in its known proof may still be true for another reason.
 
 A finite model supplies four different things. For each "theorem for sofic groups" ask which one its proof uses.
 
@@ -41,7 +43,7 @@ A finite model supplies four different things. For each "theorem for sofic group
 
 **Failure does not begin exactly at the sofic groups.** The Kun–Thom wreath products are not sofic (https://arxiv.org/abs/2608.06222). By proofs in this repository their group rings are nevertheless stably finite over every field (`kun-thom-wreath-stably-finite`) and they are surjunctive (`surjunctive-nonsofic-group-exists`). So each false theorem has its own class of groups for which it holds, and none of these classes is understood.
 
-**Limits of the guide.** Not everything about traces survives: matrices of all sizes satisfy trace inequalities that fail in some infinite systems. Finding such laws is programme H.
+**Traces alone are not enough.** Matrices of all sizes satisfy trace inequalities that fail in some finite von Neumann algebras. A proof that uses such an inequality fails the test, although it speaks only about traces.
 
 ### The tools that remain
 
