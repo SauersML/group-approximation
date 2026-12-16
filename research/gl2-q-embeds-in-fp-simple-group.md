@@ -10,7 +10,11 @@ distinct_from:
   gl-n-q-targets-are-cofinal-in-n: that compares the cases for different n; this is the single case n = 2.
 ---
 
-**OPEN.** There is a finitely presented simple group containing `GL_2(Q)`.
+**ESTABLISHED (2026-12-15)** by the route `gl2-q-bh-via-root`. It is a consequence of the Boone--Higman theorem, whose proof is
+not ours (see `boone-higman-conjecture` for the source and the state of checking). The text below was written while this was open. It
+still matters for explicit or smaller hosts and for limits on particular methods.
+
+There is a finitely presented simple group containing `GL_2(Q)`.
 
 This is the `n = 2` case of `gl-n-q-embeds-in-fp-simple-group` (BBMZ
 arXiv:2306.16356v3, Problem 5.3(5); route `gl2-q-bh-via-root`). It implies

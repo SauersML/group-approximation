@@ -11,7 +11,11 @@ artifacts:
   - research/artifacts/gq-gq-transfer-consequences.md
 ---
 
-**OPEN.** For every `n >= 1` and every field `K` of characteristic 0, every
+**ESTABLISHED (2026-12-15)** by the route `countable-char-zero-linear-from-countable-decidable-bh`. It is a consequence of the Boone--Higman theorem, whose proof is
+not ours (see `boone-higman-conjecture` for the source and the state of checking). The text below was written while this was open. It
+still matters for explicit or smaller hosts and for limits on particular methods.
+
+For every `n >= 1` and every field `K` of characteristic 0, every
 countable subgroup of `GL_n(K)` embeds in a finitely presented simple group.
 
 **Equivalent form.** Let `Ω` be an algebraic closure of `Q(t_1, t_2, ...)`. The

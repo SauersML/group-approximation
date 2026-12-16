@@ -14,7 +14,11 @@ artifacts:
   - research/artifacts/bh-simple-products-embed-2026-09-12.md
 ---
 
-**OPEN.** Let `G <= S` and `H <= T` for finitely presented simple groups `S` and
+**ESTABLISHED (2026-12-15)** by the route `bh-direct-products-via-mif-envelopes`. It is a consequence of the Boone--Higman theorem, whose proof is
+not ours (see `boone-higman-conjecture` for the source and the state of checking). The text below was written while this was open. It
+still matters for explicit or smaller hosts and for limits on particular methods.
+
+Let `G <= S` and `H <= T` for finitely presented simple groups `S` and
 `T`. Then `G x H` embeds in a finitely presented simple group.
 
 **Equivalent form.** Because subgroups inherit envelopes, the claim is equivalent to:

@@ -12,7 +12,11 @@ artifacts:
   - research/artifacts/bh-bg-similarity-hosts-2026-09-12.md
 ---
 
-**OPEN.** Let `BG = < a, t | b a b^-1 = a^2 >`, where `b = t a t^-1`. `BG` has
+**ESTABLISHED (2026-12-15)** by the route `baumslag-gersten-bh-via-one-relator-bh`. It is a consequence of the Boone--Higman theorem, whose proof is
+not ours (see `boone-higman-conjecture` for the source and the state of checking). The text below was written while this was open. It
+still matters for explicit or smaller hosts and for limits on particular methods.
+
+Let `BG = < a, t | b a b^-1 = a^2 >`, where `b = t a t^-1`. `BG` has
 solvable word problem. It is not residually finite, contains `BS(1,2)`, and is
 not hyperbolic. By the Boone--Higman theorem it embeds in a simple subgroup of a
 finitely presented group. The question is whether some finitely presented simple

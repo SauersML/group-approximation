@@ -11,7 +11,11 @@ artifacts:
   - research/artifacts/boone-higman-self-similar-and-complexity-2026-09-11.md
 ---
 
-**OPEN.** Every finitely presented residually finite group `G` embeds in a
+**ESTABLISHED (2026-12-15)** by the route `fp-rf-boone-higman-from-boone-higman`. It is a consequence of the Boone--Higman theorem, whose proof is
+not ours (see `boone-higman-conjecture` for the source and the state of checking). The text below was written while this was open. It
+still matters for explicit or smaller hosts and for limits on particular methods.
+
+Every finitely presented residually finite group `G` embeds in a
 finitely presented simple group.
 
 This is item (12) of Problem 5.3 in Belk--Bleak--Matucci--Zaremsky,

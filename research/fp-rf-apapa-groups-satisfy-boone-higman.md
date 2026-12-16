@@ -11,7 +11,11 @@ artifacts:
   - research/artifacts/bh-complex-wp-apapa-reduction-2026-09-13.md
 ---
 
-**OPEN.** Let `p` be a prime and let `A_p^2 A` be the product variety of
+**ESTABLISHED (2026-12-15)** by the route `fp-rf-apapa-bh-from-fp-rf-boone-higman`. It is a consequence of the Boone--Higman theorem, whose proof is
+not ours (see `boone-higman-conjecture` for the source and the state of checking). The text below was written while this was open. It
+still matters for explicit or smaller hosts and for limits on particular methods.
+
+Let `p` be a prime and let `A_p^2 A` be the product variety of
 groups `G` with a normal series `1 <= T <= N <= G` where `T` and `N/T` are
 abelian of exponent `p` and `G/N` is abelian. Every finitely presented
 residually finite group in `A_p^2 A` embeds in a finitely presented simple

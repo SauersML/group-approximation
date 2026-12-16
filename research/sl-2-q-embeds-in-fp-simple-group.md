@@ -10,7 +10,11 @@ distinct_from:
   sl-odd-q-simple-inputs-for-gl-n-q-root: that reduces the root to the simple groups SL_m(Q) with m odd; SL_2(Q) is not simple and does not contain GL_n(Q) for any n >= 2.
 ---
 
-**OPEN.** There is a finitely presented simple group containing `SL_2(Q)`.
+**ESTABLISHED (2026-12-15)** by the route `sl-2-q-via-gl-n-q`. It is a consequence of the Boone--Higman theorem, whose proof is
+not ours (see `boone-higman-conjecture` for the source and the state of checking). The text below was written while this was open. It
+still matters for explicit or smaller hosts and for limits on particular methods.
+
+There is a finitely presented simple group containing `SL_2(Q)`.
 
 **Position.**
 - **Implied by the root.** `SL_2(Q) <= GL_2(Q)`, so

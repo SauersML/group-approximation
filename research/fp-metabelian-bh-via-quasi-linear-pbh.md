@@ -11,7 +11,9 @@ artifacts:
   - research/artifacts/bh-quasi-linear-pbh-2026-09-13.md
 ---
 
-Direct proof (2026-09-13, lane `bh-metabelian`). Not independently reviewed.
+Direct proof (2026-09-13, lane `bh-metabelian`). Independently reviewed on the same day: PASS
+([review](artifacts/review-metabelian-bh-2026-09-13.md)); checked again on 2026-09-18
+([report](artifacts/gq-bh-bh-verify-metabelian-report.md)).
 
 Let `G` be a finitely presented metabelian group. It is finitely generated.
 

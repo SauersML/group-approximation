@@ -9,7 +9,11 @@ distinct_from:
   fp-simple-groups-with-arbitrarily-complex-word-problem: that is the root about finitely presented simple groups in general; this claim implies it and is equivalent to its restriction to finitely presented twisted Brin--Thompson groups.
 ---
 
-**OPEN.** For every recursive `T: N -> N` there is a faithful action of type (A)
+**ESTABLISHED (2026-12-15)** by the route `hard-type-a-actors-from-permutational-boone-higman`. It is a consequence of the Boone--Higman theorem, whose proof is
+not ours (see `boone-higman-conjecture` for the source and the state of checking). The text below was written while this was open. It
+still matters for explicit or smaller hosts and for limits on particular methods.
+
+For every recursive `T: N -> N` there is a faithful action of type (A)
 (`type-a-action-gives-boone-higman-for-subgroups`) of a finitely presented
 group `G` whose word problem has no algorithm in time `C*T(C*l) + C*l + C` for
 any constant `C`.

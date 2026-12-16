@@ -9,7 +9,11 @@ distinct_from:
   rational-heisenberg-fd-radical-is-commutator-and-mf: that computes the finite-dimensional radical and MF property of the same group UT_3(Q); this is an embedding question.
 ---
 
-**OPEN.** The group `U_3(Q)` of upper unitriangular `3 x 3` rational matrices
+**ESTABLISHED (2026-12-15)** by the route `u3-q-via-gl-3-q`. It is a consequence of the Boone--Higman theorem, whose proof is
+not ours (see `boone-higman-conjecture` for the source and the state of checking). The text below was written while this was open. It
+still matters for explicit or smaller hosts and for limits on particular methods.
+
+The group `U_3(Q)` of upper unitriangular `3 x 3` rational matrices
 embeds in a finitely presented simple group.
 
 Stepping stone for `gl-n-q-embeds-in-fp-simple-group`. `U_3(Q) <= GL_3(Q)`, so

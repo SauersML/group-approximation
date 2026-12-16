@@ -10,7 +10,11 @@ distinct_from:
   folner-separators-of-boone-higman: that is the separator theorem, which shows the conjecture implies this statement and kills two proof classes; this is the remaining open statement.
 ---
 
-**OPEN.** Call this statement E. For every recursive non-decreasing
+**ESTABLISHED (2026-12-15)** by the route `fp-simple-amenable-folner-growth-via-boone-higman`. It is a consequence of the Boone--Higman theorem, whose proof is
+not ours (see `boone-higman-conjecture` for the source and the state of checking). The text below was written while this was open. It
+still matters for explicit or smaller hosts and for limits on particular methods.
+
+Call this statement E. For every recursive non-decreasing
 `U: N -> N` there are a finitely presented simple group `S` and a finitely
 generated amenable `H ≤ S` with `F_H ⋠ U`. Here `F_H` is the Følner function
 and `≼` is the order `f(n) <= C U(Cn)`, as in `folner-separators-of-boone-higman`.

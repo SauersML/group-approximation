@@ -10,7 +10,11 @@ artifacts:
   - research/artifacts/gq-gq-transfer-consequences.md
 ---
 
-**OPEN.** For every number field `K` and every `n >= 2`, the countable group
+**ESTABLISHED (2026-12-15)** by the route `number-field-gl-n-via-gl-n-q`. It is a consequence of the Boone--Higman theorem, whose proof is
+not ours (see `boone-higman-conjecture` for the source and the state of checking). The text below was written while this was open. It
+still matters for explicit or smaller hosts and for limits on particular methods.
+
+For every number field `K` and every `n >= 2`, the countable group
 `GL_n(K)` embeds in a finitely presented simple group.
 
 It is equivalent to `gl-n-q-embeds-in-fp-simple-group`.

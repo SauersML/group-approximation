@@ -12,7 +12,11 @@ artifacts:
   - research/artifacts/exactness-boone-higman-separator-2026-09-17.md
 ---
 
-**OPEN.** There is a finitely presented simple group without property A, equivalently one whose reduced C*-algebra is not exact.
+**ESTABLISHED (2026-12-15)** by the route `fp-simple-nonexact-group-via-boone-higman`. It is a consequence of the Boone--Higman theorem, whose proof is
+not ours (see `boone-higman-conjecture` for the source and the state of checking). The text below was written while this was open. It
+still matters for explicit or smaller hosts and for limits on particular methods.
+
+There is a finitely presented simple group without property A, equivalently one whose reduced C*-algebra is not exact.
 
 **Why the graph carries it.** By `exactness-separates-boone-higman-iff-fp-simple-groups-exact`, `boone-higman-conjecture` implies this statement, through route `fp-simple-nonexact-group-via-boone-higman`. So a refutation of this claim refutes the conjecture. A refutation means proving that every finitely presented simple group is exact.
 

@@ -11,7 +11,11 @@ distinct_from:
   sl-2-q-embeds-in-fp-simple-group: that is the same statement under a second id, landed later (39b37d26f) with the Ihara/Hecke/BLIW route; the routes sl2-q-duplicate-ids-agree and sl-2-q-duplicate-ids-agree make the two equivalent.
 ---
 
-**OPEN.** There is a finitely presented simple group containing `SL_2(Q)`.
+**ESTABLISHED (2026-12-15)** by the route `sl2-q-bh-via-gl2`. It is a consequence of the Boone--Higman theorem, whose proof is
+not ours (see `boone-higman-conjecture` for the source and the state of checking). The text below was written while this was open. It
+still matters for explicit or smaller hosts and for limits on particular methods.
+
+There is a finitely presented simple group containing `SL_2(Q)`.
 
 This is the smallest linear case of `gl-n-q-embeds-in-fp-simple-group`
 (BBMZ arXiv:2306.16356v3, Problem 5.3(5)). It follows from

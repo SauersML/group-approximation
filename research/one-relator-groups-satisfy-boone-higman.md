@@ -14,7 +14,11 @@ artifacts:
   - research/artifacts/one-relator-boone-higman-2026-09-12.md
 ---
 
-**OPEN.** Every one-relator group `G = <A | r>` embeds in a finitely presented
+**ESTABLISHED (2026-12-15)** by the route `one-relator-bh-from-boone-higman`. It is a consequence of the Boone--Higman theorem, whose proof is
+not ours (see `boone-higman-conjecture` for the source and the state of checking). The text below was written while this was open. It
+still matters for explicit or smaller hosts and for limits on particular methods.
+
+Every one-relator group `G = <A | r>` embeds in a finitely presented
 simple group.
 
 ## Where it is asked

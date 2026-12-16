@@ -10,7 +10,9 @@ distinct_from:
   linear-and-metabelian-groups-embed-in-isolated-groups: that is this question answered on the finitely generated quasi-linear groups; this is the question for all groups with solvable word problem.
 ---
 
-**OPEN.**
+**ESTABLISHED (2026-12-15)** by the route `isolated-overgroup-via-boone-higman`. It is a consequence of the Boone--Higman theorem, whose proof is
+not ours (see `boone-higman-conjecture` for the source and the state of checking). The text below was written while this was open. It
+still matters for explicit or smaller hosts and for limits on particular methods.
 
 **The printed question.** Cornulier--Guyot--Pitsch, *On the isolated points
 in the space of groups*, arXiv:math/0511714, read on 2026-09-13 from the TeX
