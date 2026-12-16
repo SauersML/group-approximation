@@ -34,3 +34,18 @@ in the sense of Becker--Lubotzky (arXiv:1809.00632).
 3. **Status.** No proof and no refutation are known in the sources read: the
    2019 Bowen--Burton text and the graph's `sl3-z-inverse-3-is-flexibly-p-stable`
    Attempts. No later literature was searched.
+4. **Uniform stability (ga-actions, 2026-12-15).** No shortcut. Becker and Chapman,
+   https://arxiv.org/abs/2005.06652, Theorem 1.3: every map `f : SL_3(Z) -> Sym(n)` is within `C def(f)`
+   of an action on at most `(1 + C def(f))n` points, uniformly over the group. Here `def(f)` is the
+   supremum of `d(f(gh), f(g)f(h))` over ALL `g, h`. They write that the pointwise form, which is this
+   claim, is not known. A sofic approximation `s_n` on `V_n` has small defect only on each fixed finite set.
+   - *Making it uniform is this claim itself.* `s_n` can be corrected to actions if and only if there are
+     `f_n` on `V_n` with `def(f_n) -> 0` and `d(s_n(g), f_n(g)) -> 0` for every `g`. "If" is Theorem 1.3.
+     For "only if", let the actions be on `Y_n` containing `V_n` with `r_n = |Y_n| - |V_n| = o(|V_n|)`.
+     Let `f_n(g)v = gv` when `gv` is in `V_n`, and complete to a permutation of `V_n`. Then
+     `f_n(gh)v = f_n(g)f_n(h)v` unless `hv` or `ghv` is outside `V_n`, so `def(f_n) <= 2r_n/|V_n|`.
+   - *What the theorem does give.* No sofic approximation of the wreath product in
+     `gap-subgroup-shift-not-wc-in-finite-actions` is asymptotically equal on `SL_3(Z)` to such `f_n`,
+     because item 2 there uses stability only for that restriction. This excludes uniform models only.
+   - *Not checked.* Hill's central extensions, whose bases are finite-index subgroups; Theorem 1.3 is stated
+     for `SL_r` over rings of integers. The argument in this item has not been reviewed.
