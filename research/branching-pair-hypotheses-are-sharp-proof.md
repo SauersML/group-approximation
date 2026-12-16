@@ -12,7 +12,7 @@ requires:
 
 `B^g = g B g^(-1)`. A group is LEF if every finite subset `E` has a map to a finite group that is injective on `E` and multiplicative for products of two elements of `E` that lie in `E`. Residually finite groups are LEF. A countable LEF
 group is sofic, so hyperlinear. It is MF, that is, it embeds in the unitary group of `prod_k M_(d_k)/⊕_k M_(d_k)` for some `d_k`: composing with the left regular representations of the finite groups gives unitaries `u_k(g)` with `u_k(g)u_k(h) = u_k(gh)`
-for large `k`, and `‖u_k(g) − 1‖ ≥ √2` for `g ≠ 1` and large `k`, since all cycles of a left translation of order `m > 1` have length `m`, so every `m`-th root of unity is an eigenvalue.
+for large `k`, and `‖u_k(g) − 1‖ ≥ √2` for `g ≠ 1` and large `k`, since all cycles of a left translation of order `m > 1` have length `m`, so every `m`-th root of unity is an eigenvalue, and one of them is at distance at least `√3` from 1.
 
 **1 and 2.** `σ` exchanges the two factors, and `σ = σ^(-1)`. With `c Γ_i c^(-1) = Γ_(i+1)`: `D^c = Γ_2`, `D^(c^-1) = Γ_3`, both in `A`. `Γ^m` is Kazhdan. A group with a residually
 finite subgroup of finite index is residually finite.
@@ -25,7 +25,7 @@ finite subgroup of finite index is residually finite.
 **4.** Conjugation by a signed block permutation matrix, which lies in `EL_(3d)(R)`, permutes the `B_i`. Let `x_1` exchange the blocks 1 and 2, and `x_2` the blocks 1 and 3, and fix the others. Then `D^(x_1^(±1)) = B_2`, `D^(x_2^(±1)) = B_3`,
 `D^(x_1^(-1)x_2) = B_3` and `D^(x_2^(-1)x_1) = B_2`. So `x_1, x_2, x_1^(-1)x_2 in X`. `A` and `D` commute and are Kazhdan and not abelian, and `A^t ≤ tΓt^(-1) = B_1 = D`. So `H` is not MF by the second required claim. The kernel `N` of `H → Z`, `t ↦ 1`, `Γ ↦ 0`, is the increasing union of the groups `t^(-n) Γ t^n ≅ Γ`. So `N` is locally residually
 finite, hence sofic, and `H = N ⋊ Z` is sofic, as an extension of a sofic group by an amenable group (Elek--Szabó, *On sofic groups*,
-J. Group Theory 9 (2006), arXiv:math/0305352, Theorem 1(3)). By `branching-kazhdan-pairs-are-not-hyperlinear`, or directly by Britton's lemma, `A^(t^(-1)) ≤ D` fails.
+J. Group Theory 9 (2006), arXiv:math/0305352, Theorem 1(3)). `A^(t^(-1)) ≤ D` fails: it would give `A ≤ D^t ≤ tΓt^(-1) = B_1 = D`, and `A` would commute with itself.
 
 **5.** A group with property (T) and the Haagerup property is finite, and the Haagerup property passes to subgroups. Let `(A,D)` be a branching pair with `A`, `D`
 finite. `A^y ≤ D` and `D^(x_1) ≤ A` give `|A| = |D|`, so all inclusions of conjugates are equalities: `D^(x_1) = A = D^(x_2)` and

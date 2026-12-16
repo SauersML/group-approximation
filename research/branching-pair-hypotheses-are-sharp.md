@@ -17,12 +17,12 @@ abelian. In each of 1, 2, 3 the subgroups `A` and `D` commute elementwise and ar
 
 Two further facts.
 
-4. **The flip is needed in both directions, and sofic does not give MF.** Let `d ≥ 3` and `Γ = EL_3(F) × EL_(3d)(R)` be the residually finite Kazhdan group of
+4. **The flip is needed in both directions, and sofic does not give MF.** Let `d ≥ 3`, let `k` be a finite field, and let `Γ = EL_3(k) × EL_(3d)(R)` be the residually finite Kazhdan group of
    `residually-finite-kazhdan-group-containing-its-square`, so that `Γ ≅ EL_3(R)`, and let `B_1, …, B_d ≅ Γ` be the block diagonal copies of `EL_3(R)` in it. Let
-   `H = <Γ, t | t g t^(-1) = β(g)>` with an isomorphism `β : Γ → B_1`. In `H` the pair `D = B_1`, `A = B_2 × B_3` with `y = t` and block permutations `x_1, x_2` satisfies every
+   `H = <Γ, t | t g t^(-1) = β(g)>` with an isomorphism `β : Γ → B_1`. In `H` the pair `D = B_1`, `A = B_2 × B_3` with `y = t` and signed block permutations `x_1, x_2` satisfies every
    hypothesis of the criterion, with `x_1, x_2, x_1^(-1)x_2 in X` and `A^y ≤ D`, except `A^(y^(-1)) ≤ D`. The finitely generated group `H` is sofic, and it is not MF.
 5. **Haagerup groups, and Thompson's `V`.** In a group with the Haagerup property every branching pair of Kazhdan subgroups is abelian. So the
    criterion says nothing about such groups. `V` is one of them. It has a branching pair with `A ≅ D ≅ V`, so all hypotheses hold in it except property (T).
 
 In 3 the groups `A`, `D` are not finitely generated. For finitely generated nonabelian `A`, `D` without property (T), an example that is LEF does not exist
-(`nonabelian-branching-pairs-are-far-from-linear`), and a sofic one exists if `V` is sofic. Chaudkhari--Juschenko--Muliarchyk, arXiv:2610.25415, are reported to prove that; the paper was not opened here.
+(`nonabelian-branching-pairs-are-far-from-linear`), and a sofic one exists if `V` is sofic. For soficity of `V`, Chaudkhari--Juschenko--Muliarchyk, arXiv:2610.25415, are reported to prove that; the paper was not opened here.
