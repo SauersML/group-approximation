@@ -10,9 +10,9 @@ Short invitations to new questions that came out of this project.
 
 ## The price of copying
 
-**Status.** The theorems were proved in this project in December 2026. One AI agent has checked each proof; no human expert has. One AI reader compared two drafts of the two pages with the sources. Its corrections are in, and nobody has read the final wording since. That Thompson's group V can be imitated is taken from a [preprint](https://arxiv.org/abs/2610.25415).
+**Status.** The theorems were proved in this project in December 2026. One AI agent has checked each proof; no human expert has. One AI reader compared two drafts of the two pages with the sources, and the AI agent who proved the results on geometry read its own parts. Their corrections are in, and nobody has read the final wording since. That Thompson's group V can be imitated is taken from a [preprint](https://arxiv.org/abs/2610.25415).
 
-**Two meanings of price.** On page 1, in the recipe and in question 3 one move is copied, and all letters of the group count. From "The other half is a paradox" on, and at the marks V and 2V on the ruler, all moves of a room are copied at once, and only the room's own letters count.
+**Two meanings of price.** On page 1 (except its last sentence), in the recipe and in question 3 one move is copied, and all letters of the group count. From "The other half is a paradox" on, and at the marks V and 2V on the ruler, all moves of a room are copied at once, and only the room's own letters count.
 
 | In the story | Page with the exact statement |
 |---|---|
