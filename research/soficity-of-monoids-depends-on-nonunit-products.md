@@ -30,7 +30,7 @@ Kambites asks whether it is "an inherent property of sofic monoids" that "the in
 
 **The reason** is a principle of its own, `monotone-quantities-on-kazhdan-models-are-constant`: on finite models of an infinite group with property (T), a positive quantity that almost never decreases along a generating semigroup does not change at all. In `N` the quantity is the size of the set of points with a given image under one element of `X`. The relation `(1, w)·Γ = Γκ(w)` makes it monotone along `P`.
 
-**How hard the answer is.** For a reader who knows Kun's theorem the whole argument is about a page and a half: the two monoids and the finite model of `M` (half a page), the principle (half a page), the counting of fibres (half a page). We do not see how to get it in ten lines from known theorems. The depth is in Kun's theorem; what is new is the example and the principle.
+**How hard the answer is.** For a reader who knows Kun's theorem the whole argument is about a page and a half: the two monoids and the finite model of `M` (half a page), the principle (half a page), the counting of fibres (half a page). We do not see how to get it in ten lines from known theorems. The depth is in Kun's theorem. The principle is the median step of `one-sided-compression-nonsofic-criterion`, stated for an arbitrary quantity; what is new is the example and its use for fibres of a non-unit.
 
 **What it rests on.** G. Kun, *On sofic approximations of Property (T) groups*, arXiv:1606.04471v5, Theorem 1 (there is a Lean proof in this repository, see `kun-expander-decomposition-formalized`), and property (T) of `SL_3(Z)`. Nothing from 2026 is used.
 
