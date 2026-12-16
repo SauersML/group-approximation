@@ -1,0 +1,194 @@
+/-
+Copyright (c) 2026 Sauers. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+
+Adapted from `GroupApproximation/Algebra/Amenable.lean` in the repository
+SauersML/group-approximation.
+-/
+module
+
+public import MultispinalGroup.Defs
+public import Mathlib.GroupTheory.Coset.Defs
+import Mathlib.Tactic.Common
+
+/-!
+# Amenable groups: subgroups and quotients
+
+A subgroup of an amenable group is amenable (`IsAmenable.subgroup`), and so is a quotient (`isAmenable_of_surjective`).
+Together: if a group of permutations `M` acts on `W`, and `p` maps `W` onto `V` so that the generators of a group on `V`
+come from elements of `M`, then that group is amenable if `M` is (`isAmenable_of_lift`).
+-/
+
+@[expose] public section
+
+set_option autoImplicit false
+
+open Equiv
+
+namespace MultispinalGroup
+
+section Sub
+
+variable {G : Type*} [Group G] (H : Subgroup G)
+
+/-- A chosen representative of the right coset `H g`. -/
+noncomputable def cosetRep (g : G) : G :=
+  (Quotient.mk (QuotientGroup.rightRel H) g).out
+
+theorem cosetRep_spec (g : G) : g * (cosetRep H g)⁻¹ ∈ H := by
+  have h : Quotient.mk (QuotientGroup.rightRel H) (cosetRep H g) =
+      Quotient.mk (QuotientGroup.rightRel H) g := Quotient.out_eq _
+  have h2 : QuotientGroup.rightRel H (cosetRep H g) g := Quotient.exact h
+  exact QuotientGroup.rightRel_apply.mp h2
+
+theorem cosetRep_mul_left (k : H) (g : G) :
+    cosetRep H ((k : G) * g) = cosetRep H g := by
+  refine congrArg Quotient.out (Quotient.sound ?_)
+  show QuotientGroup.rightRel H ((k : G) * g) g
+  refine QuotientGroup.rightRel_apply.mpr ?_
+  have hg : g * ((k : G) * g)⁻¹ = (k : G)⁻¹ := by
+    rw [mul_inv_rev, ← mul_assoc, mul_inv_cancel, one_mul]
+  rw [hg]
+  exact H.inv_mem k.2
+
+/-- The retraction of the ambient group onto the subgroup determined by the
+chosen right transversal. -/
+noncomputable def retract (g : G) : H := ⟨g * (cosetRep H g)⁻¹, cosetRep_spec H g⟩
+
+theorem retract_mul_left (k : H) (g : G) :
+    retract H ((k : G) * g) = k * retract H g := by
+  refine Subtype.ext ?_
+  show (k : G) * g * (cosetRep H ((k : G) * g))⁻¹ =
+    (k : G) * (g * (cosetRep H g)⁻¹)
+  rw [cosetRep_mul_left, mul_assoc]
+
+theorem preimage_image_retract (k : H) (A : Set H) :
+    retract H ⁻¹' ((fun x ↦ k * x) '' A) =
+      (fun x : G ↦ (k : G) * x) '' (retract H ⁻¹' A) := by
+  ext g
+  constructor
+  · rintro ⟨a, ha, hka⟩
+    refine ⟨(k : G)⁻¹ * g, ?_, ?_⟩
+    swap
+    · show (k : G) * ((k : G)⁻¹ * g) = g
+      rw [← mul_assoc, mul_inv_cancel, one_mul]
+    have hret : retract H ((k : G)⁻¹ * g) = k⁻¹ * retract H g := by
+      have := retract_mul_left H k⁻¹ g
+      simpa using this
+    rw [Set.mem_preimage, hret, ← hka]
+    simpa using ha
+  · rintro ⟨x, hx, rfl⟩
+    refine ⟨retract H x, hx, ?_⟩
+    rw [retract_mul_left]
+
+/-- Pulling an invariant measure back along the retraction gives an
+invariant measure on the subgroup. -/
+noncomputable def subgroupMean (m : InvariantMean G) : InvariantMean H where
+  measure A := m.measure (retract H ⁻¹' A)
+  nonneg _ := m.nonneg _
+  measure_univ := by
+    have h : retract H ⁻¹' (Set.univ : Set H) = Set.univ := by simp
+    rw [h, m.measure_univ]
+  additive A B hAB := by
+    rw [Set.preimage_union]
+    exact m.additive _ _ (hAB.preimage _)
+  invariant k A := by
+    rw [preimage_image_retract, m.invariant]
+
+/-- **Amenability passes to subgroups.** -/
+theorem IsAmenable.subgroup (h : IsAmenable G) (H : Subgroup G) :
+    IsAmenable H := by
+  obtain ⟨m⟩ := h
+  exact ⟨subgroupMean H m⟩
+
+end Sub
+
+/-! ### Amenable groups: quotients of subgroups -/
+
+/-- **Amenability passes to quotients.** -/
+theorem isAmenable_of_surjective {G H : Type*} [Group G] [Group H] (π : G →* H) (hπ : Function.Surjective π)
+    (h : IsAmenable G) : IsAmenable H := by
+  obtain ⟨m⟩ := h
+  refine ⟨⟨fun E => m.measure (π ⁻¹' E), fun E => m.nonneg _, ?_, fun E F hEF => ?_, fun g E => ?_⟩⟩
+  · show m.measure (π ⁻¹' Set.univ) = 1
+    rw [Set.preimage_univ, m.measure_univ]
+  · show m.measure (π ⁻¹' (E ∪ F)) = m.measure (π ⁻¹' E) + m.measure (π ⁻¹' F)
+    rw [Set.preimage_union]
+    exact m.additive _ _ (hEF.preimage _)
+  · obtain ⟨k, rfl⟩ := hπ g
+    have h1 : π ⁻¹' ((fun x => π k * x) '' E) = (fun x => k * x) '' (π ⁻¹' E) := by
+      ext x
+      constructor
+      · rintro ⟨y, hy, hx⟩
+        have hx' : π k * y = π x := hx
+        refine ⟨k⁻¹ * x, ?_, mul_inv_cancel_left k x⟩
+        show π (k⁻¹ * x) ∈ E
+        rw [map_mul, map_inv, ← hx', inv_mul_cancel_left]
+        exact hy
+      · rintro ⟨y, hy, rfl⟩
+        exact ⟨π y, hy, (map_mul π k y).symm⟩
+    show m.measure (π ⁻¹' ((fun x => π k * x) '' E)) = m.measure (π ⁻¹' E)
+    rw [h1, m.invariant]
+
+theorem perm_apply_inv {W : Type} (g : Perm W) (w : W) : g (g⁻¹ w) = w := g.apply_symm_apply w
+
+theorem perm_inv_apply {W : Type} (g : Perm W) (w : W) : g⁻¹ (g w) = w := g.symm_apply_apply w
+
+/-- The elements of `M` that come, along `p`, from the group generated by `S`. -/
+def lifts {W V : Type} (M : Subgroup (Perm W)) (p : W → V) (S : Set (Perm V)) : Subgroup M where
+  carrier := {g : M | ∃ h ∈ Subgroup.closure S, ∀ w, p ((g : Perm W) w) = h (p w)}
+  one_mem' := ⟨1, one_mem _, fun _ => rfl⟩
+  mul_mem' {g g'} := by
+    rintro ⟨h, h1, h2⟩ ⟨h', h1', h2'⟩
+    refine ⟨h * h', mul_mem h1 h1', fun w => ?_⟩
+    show p ((g : Perm W) ((g' : Perm W) w)) = h (h' (p w))
+    rw [h2, h2']
+  inv_mem' {g} := by
+    rintro ⟨h, h1, h2⟩
+    refine ⟨h⁻¹, inv_mem h1, fun w => ?_⟩
+    show p ((g : Perm W)⁻¹ w) = h⁻¹ (p w)
+    have h3 := h2 ((g : Perm W)⁻¹ w)
+    rw [perm_apply_inv] at h3
+    rw [h3, perm_inv_apply]
+
+/-- Let `p` map `W` onto `V`, let `M` be an amenable group of permutations of `W`, and let `S` be a set of permutations
+of `V`. If every `s` in `S` comes from an element of `M`, then the group generated by `S` is amenable. -/
+theorem isAmenable_of_lift {W V : Type} {M : Subgroup (Perm W)} (hM : IsAmenable M) {p : W → V}
+    (hp : Function.Surjective p) {S : Set (Perm V)} (hS : ∀ s ∈ S, ∃ g ∈ M, ∀ w, p (g w) = s (p w)) :
+    IsAmenable (Subgroup.closure S) := by
+  have hK : ∀ g : lifts M p S, ∃ h : Subgroup.closure S, ∀ w, p (((g : M) : Perm W) w) = (h : Perm V) (p w) := by
+    rintro ⟨g, h, h1, h2⟩
+    exact ⟨⟨h, h1⟩, h2⟩
+  choose f hf using hK
+  -- an element of `M` comes from at most one element
+  have huniq : ∀ (g : lifts M p S) (h : Subgroup.closure S),
+      (∀ w, p (((g : M) : Perm W) w) = (h : Perm V) (p w)) → f g = h := by
+    intro g h h1
+    refine Subtype.ext (Equiv.ext fun v => ?_)
+    obtain ⟨w, rfl⟩ := hp v
+    exact (hf g w).symm.trans (h1 w)
+  have hmul : ∀ g g' : lifts M p S, f (g * g') = f g * f g' := by
+    intro g g'
+    refine huniq _ _ fun w => ?_
+    show p (((g : M) : Perm W) (((g' : M) : Perm W) w)) = (f g : Perm V) ((f g' : Perm V) (p w))
+    rw [hf g, hf g']
+  refine isAmenable_of_surjective (MonoidHom.mk' f hmul) ?_ (hM.subgroup (lifts M p S))
+  -- every element of the group generated by `S` comes from an element of `M`
+  rintro ⟨h, hh⟩
+  have h1 : ∃ g ∈ M, ∀ w, p (g w) = h (p w) := by
+    refine Subgroup.closure_induction (p := fun h _ => ∃ g ∈ M, ∀ w, p (g w) = h (p w)) ?_ ?_ ?_ ?_ hh
+    · exact fun s hs => hS s hs
+    · exact ⟨1, one_mem _, fun _ => rfl⟩
+    · rintro x y _ _ ⟨g, h1, h2⟩ ⟨g', h1', h2'⟩
+      refine ⟨g * g', mul_mem h1 h1', fun w => ?_⟩
+      show p (g (g' w)) = x (y (p w))
+      rw [h2, h2']
+    · rintro x _ ⟨g, h1, h2⟩
+      refine ⟨g⁻¹, inv_mem h1, fun w => ?_⟩
+      have h3 := h2 (g⁻¹ w)
+      rw [perm_apply_inv] at h3
+      rw [h3, perm_inv_apply]
+  obtain ⟨g, h2, h3⟩ := h1
+  exact ⟨⟨⟨g, h2⟩, h, hh, h3⟩, huniq _ ⟨h, hh⟩ h3⟩
+
+end MultispinalGroup
