@@ -12,3 +12,8 @@ Two agents compared the statements with the printed questions: ga-questions-ref-
 product question of arXiv:2507.14113. Both match. No earlier answer was found; MathSciNet and Google Scholar were not searched.
 
 Weakest point: the consequence on Hilbert--Schmidt stability rests on the cited corollary. Parts 1 to 3 use only textbook facts.
+
+**Added on 16 December 2026.** "No earlier answer was found" above is wrong for Question 1 of arXiv:2206.02268 as it is printed. It
+follows from the example in Section 9 of arXiv:2507.14113 (Yaari, 2025); the claim page has the argument. The reviewers' check of the
+proof is not affected. For part 2 with a compact abelian group, for the consequence on stability and for the product question we still
+know no earlier answer.
