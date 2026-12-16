@@ -5848,6 +5848,12 @@ import GroupApproximation.Kourovka639.Example
 import GroupApproximation.Kourovka639.Main
 import GroupApproximation.Kourovka639.Radical
 import GroupApproximation.Kourovka639.Statement
+import GroupApproximation.LochNess.Chain
+import GroupApproximation.LochNess.Descent
+import GroupApproximation.LochNess.IndexTwo
+import GroupApproximation.LochNess.Lines
+import GroupApproximation.LochNess.Patterns
+import GroupApproximation.LochNess.Projections
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.Full.StepanovMatui.MatuiLocal
 import GroupApproximation.Manuscript.NonMFNotes.Full.TorsionFreeGateVK.LetterDisc
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.Full.LVLowKZeroCore.Clearing
