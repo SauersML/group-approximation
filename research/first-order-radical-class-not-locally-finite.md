@@ -37,6 +37,7 @@ So this part of the theorem is no extra strength of `K`. And a radical class tha
 **In Lean.** The answer to the first question is proved in Lean 4 with Mathlib, in `GroupApproximation/Kourovka639/`. The proof assumes nothing and uses only Lean's three standard axioms.
 
 - `Kourovka639.strongAnswer` says: there is one first-order sentence in the language of groups such that the class of all groups satisfying it is radical in the sense of the problem, is closed under Cartesian products, contains a group that is not locally finite, and is not the class of all groups.
+- `Kourovka639.directFactorAnswer` says in addition: in every group of this class, each element `g` generates a normal subgroup `N` that is a direct factor. Multiplication is an isomorphism from the direct product of `N` and its centralizer to the group.
 - `Kourovka639.firstQuestion` is the first question itself, where a set of sentences is allowed.
 - The class in the proof is the class `K` of this page (`InK`, `defined_iff`).
 - The group that is not locally finite is another one than here. It is not `PSL_2(C)`, but `SL_2` over the field of rational functions in one variable over the field with two elements.
