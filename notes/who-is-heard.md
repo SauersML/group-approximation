@@ -22,6 +22,7 @@ All groups on this page can be *counted* by finite permutations: they are residu
 | `F x K` with `K` finite; `F x Z`; more generally `G` extended by `F` (semidirect product), where `G` is amenable, residually finite and finitely generated; `Z/2 wr F` | **yes** | yes | the section "With finite company" below; for unitaries Gao, Kunnawalkam Elayavalli and Mj, Theorems 1.1 and 1.2 |
 | groups with a normal subgroup `N` that is finitely generated, amenable and residually finite, where the quotient is a free product of finitely many finite groups and copies of `Z`, not amenable; for example the groups with the relation `a^p = b^q`, `p, q >= 2` not both 2, and those with the relation `t a^n t^(-1) = a^n`, `n >= 2` | **yes** | yes | "More groups" in the section "The modular group" |
 | free products of finitely many finite groups, such as `PSL_2(Z)`; free products of finitely many copies of `Z` and `Z/2` | yes | yes | Barbieri and Jezernik, Theorem 1.1 (random permutations); Bordenave and Collins, who also allow random matchings |
+| free products of countably many countable groups that are amenable and residually finite | **yes** | yes | [When is a free product heard?](when-is-a-free-product-heard.md) |
 | `SL_2(Z)`; the braid group on 3 strands; `PSL_2(Z) x K` with `K` finite; `Z^2` extended by `SL_2(Z)`; `Z/2 wr PSL_2(Z)` | **yes** | yes | the section "The modular group" below |
 | other groups with a free subgroup of finite index, such as `GL_2(Z)` | open in general | yes | the step to larger groups of finite index is known for unitaries only |
 | right-angled Artin groups, groups of closed hyperbolic 3-manifolds, all virtually special groups | some yes, some no; for closed hyperbolic manifolds of dimension at least 3 not known in any case | yes | Magee and Thomas; Gao, Kunnawalkam Elayavalli, Manzoor and Patchell (finite images); van Handel's survey, Section 4.2.1 |
@@ -37,6 +38,7 @@ All groups on this page can be *counted* by finite permutations: they are residu
 | mapping class groups of the sphere with 5 punctures and of the torus with 2 or 3 punctures | open | open | we see no swap there |
 | `Out(F_n)` and `Aut(F_n)`, `n >= 3` | **no** | open | the swap |
 | `Aut(F_2)` | open | open | the braid group on 4 strands modulo its center has index 2 in it |
+| residually finite nonamenable groups whose finite quotients are all nilpotent, such as the torsion groups of M. Ershov | **no** | open | [When is a free product heard?](when-is-a-free-product-heard.md) |
 | `SL_3(Z)` | not discussed here | open, asked by Magee and de la Salle | |
 | `SL_n(Z)`, `n >= 4` | no | no | Magee and de la Salle. For permutations alone the swap is enough: two blocks `SL_2(Z)` on the diagonal, exchanged by a permutation matrix |
 
