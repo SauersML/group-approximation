@@ -62,8 +62,7 @@ earlier source was found.
 *What was opened:* the paper of Chiswell and Kropholler; the introduction and Section 1 of Witte Morris; the
 introduction of Antolín and Rivas; in Brum et al. and in Farb and Franks the passages named above; page 1 of
 Linnell; and the two problem lists. The works of Conrad, Hölder, Plante, Rhemtulla, Sikora and Tararin were not
-opened; they are cited from these papers or, for Hölder, from general knowledge. Nobody named here has seen or
-approved this package.
+opened; they are cited from these papers or, for Hölder, from general knowledge. We claim no approval by anybody cited here.
 
 ## The question
 
