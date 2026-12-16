@@ -1,0 +1,158 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    A nontrivial soluble right-orderable group has infinite abelianization, finitely generated or not
+    (Kourovka Notebook, Problem 17.31)
+  description: >-
+    Problem 17.31 of the Kourovka Notebook, posed by V. V. Bludov and A. H. Rhemtulla, asks: "Can a
+    soluble right-orderable group have finite quotient by the derived subgroup?" The same question is
+    Problem 2.32 of the list of Bludov, Glass, Kopytov and Medvedev (arXiv:0906.2621). The answer is
+    no, apart from the trivial group. The compared theorem says: if a group is nontrivial, soluble and
+    right-orderable, then its quotient by the derived subgroup is infinite. New is only the case of
+    groups that are not finitely generated. For finitely generated groups the answer follows at once
+    from Chiswell and Kropholler (1993). The proof has two parts.
+    First, a nontrivial soluble group with finite abelianization has a nontrivial finitely generated
+    subgroup without nonzero additive maps to the real numbers; the key step shows that finitely many
+    conjugates of a set of normal generators catch the matching conjugates of any finite set. Second,
+    a nontrivial finitely generated soluble right-orderable group has such a map; this part of the
+    theorem of Chiswell and Kropholler is proved here from the definitions. No theorem from the
+    literature is assumed. The proof uses the axioms propext, Classical.choice and Quot.sound. This
+    text was written by Claude (Anthropic).
+  # People only. Never list an AI model, agent or tool in these two fields.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.GR]
+  msc2020: ["20F60", "20F16", "06F15"]
+
+sources:
+  - title: "A nontrivial soluble right-orderable group has infinite abelianization"
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: "Claude (Anthropic)"
+        role: >-
+          found the argument, wrote the Lean proof and wrote the prose, working as several agents
+    note: >-
+      First committed with a complete proof in SauersML/group-approximation, commit
+      8240678b02c2761b8083d7c582c6247d2e26e831, 2026-12-16 12:32 UTC. Literature search on 16 December
+      2026: arXiv, the web and GitHub, mostly through search excerpts; titles and abstracts of Zenodo
+      records through the DataCite registry; the list of records at nilradical.ai/results, by problem
+      number; the 21 papers that Semantic Scholar lists as citing
+      Chiswell and Kropholler, by title and a few of them by text; and parts of the Russian text of
+      Bludov, Kopytov and Rhemtulla (Algebra i Logika 48:3 (2009), 291-308). No earlier answer was
+      found. Not seen: V. M. Tararin, On convex subgroups of right-ordered groups (Siberian Math. J. 35
+      (1994), 1036-1039), of which we know only the quotation of its Theorem 3 by Linnell; the book of
+      Kopytov and Medvedev on right-ordered groups (1996); Longobardi and Maj, On some classes of
+      orderable groups (1998). Of Longobardi, Maj and Rhemtulla (Proc. Amer. Math. Soc. 128 (2000),
+      637-641) we know only the abstract.
+
+  - title: "Unsolved Problems in Group Theory. The Kourovka Notebook, No. 21"
+    authors: ["E. I. Khukhro (editor)", "V. D. Mazurov (editor)"]
+    year: "2026"
+    type: paper
+    id: "https://arxiv.org/abs/1401.0300"
+    location: "Problem 17.31, page 115, version 52 of 14 December 2026"
+    contributors:
+      - name: "V. V. Bludov"
+        role: problem-proposer
+      - name: "A. H. Rhemtulla"
+        role: problem-proposer
+    relationship: background
+    note: >-
+      "Can a soluble right-orderable group have finite quotient by the derived subgroup?"
+
+  - title: "Unsolved problems in ordered and orderable groups"
+    authors: ["V. V. Bludov", "A. M. W. Glass", "V. M. Kopytov", "N. Ya. Medvedev"]
+    year: "2009"
+    type: paper
+    id: "https://arxiv.org/abs/0906.2621"
+    location: "Problem 2.32, page 12; also Problem 3.5, page 19"
+    relationship: background
+    note: >-
+      "Let G be a soluble right-orderable group. Can [G : G′] be finite?" The solution of Problem 3.5
+      gives a soluble orderable group whose quotient by the derived subgroup is periodic.
+
+  - title: "Soluble right orderable groups are locally indicable"
+    authors: ["I. M. Chiswell", "P. H. Kropholler"]
+    year: "1993"
+    type: paper
+    location: "Canad. Math. Bull. 36 (1993), 22-29"
+    relationship: background
+    note: >-
+      The result for finitely generated groups. The part that is needed is proved here from the
+      definitions, not assumed.
+
+  - title: "Left ordered groups with no nonabelian free subgroups"
+    authors: ["P. A. Linnell"]
+    year: "2000"
+    type: paper
+    id: "https://arxiv.org/abs/math/0007087"
+    location: "page 1"
+    relationship: background
+    note: >-
+      Source of the definition of a right-ordered group, and of our knowledge of Tararin's theorem.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Kourovka1731/Challenge.lean states, and Kourovka1731/Solution.lean proves, that a nontrivial soluble
+    right-orderable group has infinite quotient by its derived subgroup. Everything that the proof needs
+    beyond Mathlib is proved in Kourovka1731/Conjugates.lean and Kourovka1731/Preorder.lean. The examples
+    that show that the hypotheses are needed are not formalized, except for the trivial group in
+    Kourovka1731/ModelTests.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Kourovka1731.kourovka_17_31
+      file: Kourovka1731/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-kourovka-17-31.json
+
+automation:
+  methods:
+    - method: agent
+      models: [Claude (Anthropic)]
+      framework: Claude Code
+      tool_setup: Claude Code agents; Lean was compiled on GitHub Actions
+  notes: >-
+    The author directed the work. Claude found the argument and wrote the Lean files, the metadata and
+    all text. One of the agents that read the proof found the short form of the last step of the first
+    part.
+
+fidelity:
+  divergences: >-
+    The printed question does not exclude the trivial group, whose quotient by the derived subgroup is
+    finite; the theorem has the hypothesis Nontrivial G. The theorem says that the quotient is infinite,
+    not that the group has an infinite cyclic quotient.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    A fresh agent, who saw only Kourovka1731/Challenge.lean and the texts of the two problem lists,
+    compared the statement with the printed question and found that they match. Its three proposed
+    additions to the comments were made afterwards. Four agents had read the written proof on which the
+    Lean proof is based and found no error in its final form; no single one of them read all sections in
+    that form. One of these four also read the complete Lean proof line by line before it first compiled and
+    found no mathematical error. Another agent compared the statement with the TeX source of the
+    Kourovka Notebook and found that they match. No human expert has reviewed this work.
+
+alignment:
+  namespace: Kourovka1731
+  statements:
+    - source: "Kourovka Notebook, Problem 17.31, page 115"
+      lean: Kourovka1731.kourovka_17_31
+      module: Kourovka1731.Challenge
+      status: "proof written, not yet compiled"
+      note: >-
+        The theorem is the negative answer to the question, for nontrivial groups.
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib.
