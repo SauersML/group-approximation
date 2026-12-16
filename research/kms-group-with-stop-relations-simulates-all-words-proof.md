@@ -10,6 +10,8 @@ artifacts:
   - research/artifacts/ex-review-logic-quantum-2026-09-12-part1.md
 ---
 
+> **Gap found on 16 December 2026, repair in progress.** Part 3 is false as stated, and so is Lemma 4.14 of the paper in the form quoted here: `x_(i,w)` does not depend only on the element `w` of `S(M)` if a glass `j` with `i_j != 1` is tested for zero. Example: for a test `q -> q'` of glass `j`, the elements `x_(i, q A_0 A_j)` and `x_(i, q' A_0 A_j)` with `i_j = 3` are different in `G_0(M)` in general, although `q A_j = q' A_j` in `S(M)`. Parts 1 and 2 are not affected. Pages that use part 3 are being checked.
+
 Page numbers refer to KMS arXiv:1204.6506v5, read from the PDF.
 
 **Clause 1.**

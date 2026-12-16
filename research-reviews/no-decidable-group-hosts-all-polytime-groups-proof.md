@@ -2,6 +2,8 @@ VERDICT: correct
 REVIEWER: ga-higman-ref-poly
 PROVER: ga-higman
 
+> **Gap found on 16 December 2026, repair in progress.** Step (3.2) of the proof uses a basis of the normal subgroup `T` that is not a basis: part 3 of `kms-group-with-stop-relations-simulates-all-words` is false as stated, and the algorithms of (3.3) give wrong answers for some words. A second, independent referee found this. The first review, with the verdict "correct", missed it. The referee proposes a repair that leaves the theorem and both corollaries as they are; until it is written and reviewed, please do not cite this page as proved.
+
 The theorem and both corollaries hold. I found no gap that changes a statement. Repairs 1 to 3 should be made, 4 to 7 are small.
 
 ## Corrections needed

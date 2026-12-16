@@ -9,6 +9,8 @@ requires:
   - kms-group-with-stop-relations-simulates-all-words
 ---
 
+> **Gap found on 16 December 2026, repair in progress.** Step (3.2) of the proof uses a basis of the normal subgroup `T` that is not a basis: part 3 of `kms-group-with-stop-relations-simulates-all-words` is false as stated, and the algorithms of (3.3) give wrong answers for some words. A second, independent referee found this. The first review, with the verdict "correct", missed it. The referee proposes a repair that leaves the theorem and both corollaries as they are; until it is written and reviewed, please do not cite this page as proved.
+
 "KMS" is O. Kharlampovich, A. Myasnikov, M. Sapir, *Algorithmically complex residually finite groups*, arXiv:1204.6506v5. A Minsky machine has finitely many glasses with coins and commands of three kinds, with numbers for the commands: put one coin in each of some glasses; if some glasses are nonempty, take one coin from each of them; if some glasses are empty, go on. Each command names the number of the next one. The number 0 means stop. A machine is *deterministic* if at most one command applies to each configuration. In the machine below each number has either one command of the first kind, or a pair "glass `g` is nonempty, take a coin" and "glass `g` is empty".
 
 ## 1. The machine

@@ -10,6 +10,8 @@ distinct_from:
   complexity-bounded-host-classes-are-not-universal: "That bounds what a host with a bounded word problem can contain. Here the host may have any solvable word problem."
 ---
 
+> **Gap found on 16 December 2026, repair in progress.** Step (3.2) of the proof uses a basis of the normal subgroup `T` that is not a basis: part 3 of `kms-group-with-stop-relations-simulates-all-words` is false as stated, and the algorithms of (3.3) give wrong answers for some words. A second, independent referee found this. The first review, with the verdict "correct", missed it. The referee proposes a repair that leaves the theorem and both corollaries as they are; until it is written and reviewed, please do not cite this page as proved.
+
 **The question.** There is one finitely presented simple group that contains every hyperbolic group (`all-hyperbolic-groups-lie-in-one-fp-simple-group`; it rests on OpenAI's proof of the Boone--Higman conjecture). Is there one that contains every finitely generated group whose word problem is easy, that is, solvable in polynomial time? This was open problem 2 on the page `notes/new-branches/one-group-for-a-whole-class.md`. The answer is no.
 
 **Theorem.** There are a number `d` and a program that turns every program `e` into a finite presentation of a group `G_e` and one of its generators, `w_e`, such that
