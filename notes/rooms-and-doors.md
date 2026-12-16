@@ -14,7 +14,7 @@ The new group is called the *HNN extension* `G*`. Its elements are words `g_0 t^
 
 **Theorem** (Britton's lemma). A word with at least one `t` and without a pinch is not 1 in `G*`. And different elements of `G` stay different in `G*`.
 
-So one can decide whether a word is 1, provided that one can compute in `G`, decide whether an element lies in `A` or in `B`, and compute `a'` from `a` and `a` from `a'`: remove pinches as long as there are any, and look at what is left.
+So one can decide whether a word is 1, provided that one can compute in `G` and see whether an element is 1, decide whether an element lies in `A` or in `B`, and compute `a'` from `a` and `a` from `a'`: remove pinches as long as there are any, and look at what is left.
 
 ## The house
 
@@ -53,7 +53,7 @@ Now let `G*` act on itself by multiplication from the right. This respects rooms
 
 **What the walk still knows.** If two words without a pinch are equal in `G*`, they lead from the same room to the same room, so they are the same walk, because in a tree only one walk that never turns back leads from one room to another. So they have the same number of letters `t`, with the same exponents in the same order.
 
-**Several letters.** For letters `t_1, t_2, ...`, each with its own subgroups and its own isomorphism, each room gets out-doors and in-doors for each letter. Doors are joined only if they belong to the same letter, and doors of different letters count as different. A pinch is now `t_i a t_i^(-1)` with `a` in `A_i`, or `t_i^(-1) b t_i` with `b` in `B_i`. Nothing else changes.
+**Several letters.** For letters `t_1, t_2, ...`, each with its own subgroups `A_i` and `B_i` and its own isomorphism, each room gets out-doors and in-doors for each letter. Doors are joined only if they belong to the same letter, and doors of different letters count as different. A pinch is now `t_i a t_i^(-1)` with `a` in `A_i`, or `t_i^(-1) b t_i` with `b` in `B_i`. Nothing else changes.
 
 ## Two groups with a common subgroup
 
@@ -71,4 +71,4 @@ These references are from memory and from search excerpts; we have not opened th
 
 ## Who has checked this
 
-One AI agent besides the author read the page. The reader found both theorems and their proofs correct, one side remark false (one can decide whether a word is 1 only if one can decide membership in `A` and in `B`), and some reasons missing. These repairs are made, and nobody has reread them. A small program built the house for the group of permutations of four things with two subgroups of order 3: none of about 16,000 random words without a pinch came back to its first room. No human expert has checked the page.
+One AI agent besides the author read the page. The reader found both theorems and their proofs correct, one side remark false without further assumptions (for example, that one can decide membership in `A` and in `B`), and some reasons missing. These repairs are made. The same reader has reread them once and asked for a few last changes, which are made too. A small program built the house for the group of permutations of four things with two subgroups of order 3: none of about 16,000 random words without a pinch came back to its first room. No human expert has checked the page.

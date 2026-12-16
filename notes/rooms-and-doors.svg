@@ -104,6 +104,7 @@
 <rect x="1227" y="176" width="36" height="8" fill="#7c3aed"/>
 <rect x="1337" y="266" width="36" height="8" fill="#7c3aed"/>
 <rect x="1337" y="86" width="36" height="8" fill="#7c3aed"/>
+<rect x="1447" y="266" width="36" height="8" fill="#7c3aed"/>
 <path d="M1190 135L1300 135L1355 180L1404 222" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#g)"/>
 <circle cx="1190" cy="135" r="5" fill="#15803d"/>
 <circle cx="1300" cy="135" r="5" fill="#15803d"/>
