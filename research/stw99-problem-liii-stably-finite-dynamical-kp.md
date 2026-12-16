@@ -8,6 +8,8 @@ artifacts:
   - research/artifacts/stw99-actions-classification-cluster-2026-08-30.md
 ---
 
+**Note, 2026-12-16.** The main case is a theorem (`strongly-outer-actions-classified-by-kk-and-traces`), by Eusebio Gardella, [*A classification theorem for amenable, strongly outer actions*](https://arxiv.org/abs/2612.11494), arXiv 2612.11494, 7 December 2026, Theorem A: actions of amenable groups, and even of groups with the Haagerup property, on algebras with the UCT. The invariant is equivariant KK-theory together with the action on the traces. The paper says that this answers the problem. Our page asks for a little more. Not covered are cocycle actions (see `stw99-problem-lvi-untwisting-cocycle-actions`) and algebras without the UCT. What follows was written before we knew this.
+
 **Problem LIII of Schafhauser--Tikuisis--White, arXiv:2506.10902**
 (their Challenge): classify strongly outer (cocycle) actions of
 countable discrete amenable `G` on unital simple separable nuclear

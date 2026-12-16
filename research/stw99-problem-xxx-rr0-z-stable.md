@@ -12,6 +12,8 @@ artifacts:
   - research/artifacts/stw30-quantum-expander-centralization-firewall-audit-2026-08-30.md
 ---
 
+**Note, 2026-12-16.** Uniform property `Γ` holds for all unital stably finite algebras in question. Real rank zero passes from `A` to `ℓ^∞(A)` and to its quotients, so OpenAI's answer to Problem XXI (`stw99-problem-xxi-tracial-rr0-implies-gamma`) applies. With uniform property `Γ`, `Z`-stability is the same as strict comparison (Castillejos, Evington, Tikuisis and White). Two questions are left: does a unital simple separable nuclear stably finite C\*-algebra of real rank zero have strict comparison, and is every simple nuclear C\*-algebra of real rank zero stably finite or purely infinite (`stw99-problem-xxix-rr0-dichotomy`)? What follows was written before we knew this.
+
 **Problem XXX of Schafhauser--Tikuisis--White, arXiv:2506.10902.**  Is
 every simple separable nuclear non-elementary C\*-algebra with real
 rank zero automatically `Z`-stable?  STW: serious attempts to build a

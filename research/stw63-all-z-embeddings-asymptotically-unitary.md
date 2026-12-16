@@ -6,7 +6,10 @@ title: Any two unital Jiang--Su embeddings into any unital C-star algebra are as
 root: true
 artifacts:
   - research/artifacts/stw63-z-embedding-audit-2026-08-30.md
+refuted_by: [canonical-jiang-su-copies-are-not-conjugate]
 ---
+
+**REFUTED (2026-12-16)** by `canonical-jiang-su-copies-are-not-conjugate`. This is false, by Matteo Pagliero, [*Unital embeddings of the Jiang–Su algebra are not unique*](https://arxiv.org/abs/2610.02174), arXiv 2610.02174, 1 October 2026, Theorem A. What follows was written before we knew this.
 
 For every unital C-star algebra `B` and unital embeddings `phi,psi:Z->B`,
 there is a norm-continuous path `u:[0,infinity)->U(B)` such that

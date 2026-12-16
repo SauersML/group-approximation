@@ -13,6 +13,8 @@ artifacts:
   - research/artifacts/stw99-lxxiii-lxvi-focused-audit-2026-08-31.md
 ---
 
+**Note, 2026-12-16.** For separable nuclear algebras of finite nuclear dimension that have no elementary subquotients the answer is yes. They are `Z`-stable, by OpenAI, [*Nuclear dimension and Jiang–Su stability without elementary subquotients*](https://github.com/openai/math/tree/main/preprints/Nuclear-dimension-and-Jiang-Su-stability-without-elementary-subquotients-September-23-2026), 23 September 2026, Theorem 1.1, and `Z`-stable algebras have the property. In general the question is open; see the survey of Vilalta ([arXiv 2512.13334](https://arxiv.org/abs/2512.13334)). A search on this day found nothing newer. What follows was written before we knew this.
+
 **Problem LXXIII of Schafhauser--Tikuisis--White, arXiv:2506.10902**
 (the Global Glimm Problem).  If `A` has no nonzero finite-dimensional
 representations, must there be, for each `a ∈ A₊` and `ε > 0`, a

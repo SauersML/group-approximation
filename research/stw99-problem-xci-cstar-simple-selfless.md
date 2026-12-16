@@ -21,6 +21,8 @@ artifacts:
   - research/artifacts/stw91-complete-graph-anchor-audit-2026-08-30.md
 ---
 
+**Note, 2026-12-16.** By Leonel Robert, [*Strict comparison and selflessness*](https://arxiv.org/abs/2609.15776), arXiv 2609.15776, 14 September 2026, for infinite-dimensional simple unital C\*-algebras with a unique trace strict comparison implies selflessness; the converse was known. So Problems XC and XCI (second part) are the same question. The answer is yes for linear groups (Itamar Vigdorovich, [*Selfless reduced C\*-algebras of linear groups*](https://arxiv.org/abs/2602.10616), arXiv 2602.10616, February 2026), and the property passes between commensurable groups with infinite conjugacy classes (Jamie Bell, [*Virtual C\*-selflessness*](https://arxiv.org/abs/2612.03516), arXiv 2612.03516, 2 December 2026, Theorem A). For all C\*-simple groups the question is open; the last paper says so too. What follows was written before we knew this.
+
 **Problem XCI of Schafhauser--Tikuisis--White, *Nuclear C\*-algebras: 99 problems*, arXiv:2506.10902 (v2, addenda through April 2026)** (Robert).  Is `C*_r(F₂)` selfless?  If `G` is a
 countable discrete C\*-simple group, is `C*_r(G)` selfless?
 

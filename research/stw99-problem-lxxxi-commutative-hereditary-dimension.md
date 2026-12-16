@@ -15,6 +15,8 @@ artifacts:
   - research/artifacts/stw81-usc-af-fibre-field-audit-2026-08-30.md
 ---
 
+**Note, 2026-12-16.** Yes for separable algebras without elementary subquotients, by OpenAI, [*Nuclear dimension and Jiang–Su stability without elementary subquotients*](https://github.com/openai/math/tree/main/preprints/Nuclear-dimension-and-Jiang-Su-stability-without-elementary-subquotients-September-23-2026), 23 September 2026, Theorem 1.1; for graph algebras in which no isolated cycle has a path to another cycle, by Samuel Evington, Gregory Faurot and Christopher Schafhauser, [*The Nuclear Dimension of Extensions and Graph C\*-Algebras*](https://arxiv.org/abs/2611.03082), arXiv 2611.03082, 2 November 2026, Theorem A; and for uniform Roe algebras (`property-a-gives-roe-nuclear-dimension-at-most-one`). In general the question is open. What follows was written before we knew this.
+
 **Problem LXXXI of Schafhauser--Tikuisis--White.**  Let `A` be a C-star
 algebra such that, for every ideal `I` of `A` and every commutative
 hereditary C-star subalgebra `C` of `A/I`,

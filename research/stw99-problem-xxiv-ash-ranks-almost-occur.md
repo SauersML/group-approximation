@@ -10,6 +10,8 @@ artifacts:
   - research/artifacts/stw99-ranks-divisibility-cluster-2026-08-30.md
 ---
 
+**ESTABLISHED (2026-12-16)** by `stw24-ranks-almost-occur-from-density`. The answer is yes, for every unital simple non-elementary C\*-algebra with traces, by Hannes Thiel, [*Ranks of operators and pureness of C\*-algebras*](https://arxiv.org/abs/2610.06761), arXiv 2610.06761, 5 October 2026, Theorem A. **What this changes for us:** Strict comparison is now enough for `Z`-stability of simple ASH algebras; for all simple nuclear algebras this is the Toms–Winter conjecture, which is a theorem as well (`toms-winter-via-openai`). What follows was written before we knew this.
+
 **Problem XXIV of Schafhauser--Tikuisis--White, arXiv:2506.10902.**  Do
 all ranks almost occur in every unital simple non-elementary ASH
 algebra?  Known for AH algebras (implicit in BPT Crelle Thm 5.3, sans

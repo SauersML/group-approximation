@@ -17,6 +17,8 @@ artifacts:
   - research/artifacts/stw-operator-literature-exact-imports-2026-08-30.md
 ---
 
+**Note, 2026-12-16.** The largest class for which the answer is known seems to be the virtually polycyclic groups, for which the nuclear dimension is finite (Eckhardt and Wu, [arXiv 2408.07223](https://arxiv.org/abs/2408.07223), Theorem A). They conjecture that for finitely generated elementary amenable groups it is finite exactly if the Hirsch length is finite. A search on this day found nothing more general. What follows was written before we knew this.
+
 **Problem LXXXIV of Schafhauser--Tikuisis--White, arXiv:2506.10902.**  Determine for which countable discrete amenable
 groups the group C\*-algebra has finite nuclear dimension; better, compute it.
 

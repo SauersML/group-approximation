@@ -8,6 +8,8 @@ artifacts:
   - research/artifacts/stw99-structural-cu-cluster-2026-08-30.md
 ---
 
+**Note, 2026-12-16.** One half of the difficulty is gone, by OpenAI, [*The trace cone classifies Razak–Jacelon stabilizations*](https://github.com/openai/math/tree/main/preprints/The-trace-cone-classifies-Razak-Jacelon-stabilizations-September-25-2026), 25 September 2026, Theorem 1.1: for separable nuclear `A` the algebra `A ⊗ W ⊗ K` is determined by the cone of traces of `A`. What is left is a question on cones: if `A` can be contracted to zero in a way that preserves ideals, is its cone of traces also the cone of traces of a limit of one-dimensional NCCW complexes? What follows was written before we knew this.
+
 **Problem LXIX of Schafhauser--Tikuisis--White, arXiv:2506.10902.**
 If separable nuclear `A` is homotopic to zero ideal-preservingly, must
 `A ⊗ W ⊗ K` be an inductive limit of one-dimensional NCCW complexes?

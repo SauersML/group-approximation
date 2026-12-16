@@ -8,6 +8,8 @@ artifacts:
   - research/artifacts/stw99-actions-classification-cluster-2026-08-30.md
 ---
 
+**ESTABLISHED (2026-12-16)** by `stw51-unique-actions-via-gardella-gabe-szabo`. The answer is yes. The stably finite case is Eusebio Gardella, [*A classification theorem for amenable, strongly outer actions*](https://arxiv.org/abs/2612.11494), arXiv 2612.11494, 7 December 2026, Corollary C; the purely infinite case was known (Gabe and Szabó). **What this changes for us:** The first open test group that we named, Grigorchuk's group, has torsion, so it was never a test case; torsion-free groups of intermediate growth are covered. What follows was written before we knew this.
+
 **Problem LI of Schafhauser--Tikuisis--White, arXiv:2506.10902**
 (Izumi ICM Conjecture 2; Szabo CMP19 Conjecture A).  For `D` strongly
 self-absorbing and `G` countable discrete torsion-free amenable, are

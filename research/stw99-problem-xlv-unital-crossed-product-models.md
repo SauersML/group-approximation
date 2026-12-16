@@ -8,6 +8,8 @@ artifacts:
   - research/artifacts/stw99-presentations-cartan-cluster-2026-08-30.md
 ---
 
+**Note, 2026-12-16.** The Jiang–Su algebra is `C(X) ⋊ G` for a countable torsion-free amenable group `G` with the homology of a point, by Jakub Curda, Shanshan Hua and Raz Slutsky, [*C\*-algebras constructed using acyclic groups*](https://arxiv.org/abs/2611.21817), arXiv 2611.21817, 16 November 2026, Theorem B. The paper points out what follows: if a minimal free action of an amenable group gives a crossed product with the right K-theory and traces, one can take the product with this model of `Z` and has a classifiable one. So only the invariant is left to realise. With non-amenable `G` and amenable actions, `O_∞` is a commutative crossed product too (Theorem F there). A characterisation is not known. What follows was written before we knew this.
+
 **Problem XLV of Schafhauser--Tikuisis--White, arXiv:2506.10902.**
 When is a unital classifiable C\*-algebra of the form `C(X) ⋊ G`, `G`
 amenable acting on a compact Hausdorff space?

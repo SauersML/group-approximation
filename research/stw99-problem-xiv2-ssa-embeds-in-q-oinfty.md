@@ -11,6 +11,8 @@ artifacts:
   - research/artifacts/ssa-self-kunneth-xiv2-audit-2026-08-31.md
 ---
 
+**Note, 2026-12-16.** For finite `D` the answer is yes. By `stw99-problem-xiv-finite-ssa-quasidiagonal` such a `D` is quasidiagonal, so `Q ≅ Q ⊗ D` for the universal UHF algebra `Q`; tensor with `O_∞`. Open: purely infinite `D` other than `O_2` that are not known to satisfy the UCT. What follows was written before we knew this.
+
 **Problem XIV(2) of Schafhauser--Tikuisis--White, arXiv:2506.10902**
 (Kirchberg, Abel Proceedings Conjecture 4.7; Winter 3.10).  If `D` is
 strongly self-absorbing and `D ≇ O_2`, does `D` embed into

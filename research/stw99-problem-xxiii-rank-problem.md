@@ -10,6 +10,8 @@ artifacts:
   - research/artifacts/stw18-23-26-finite-tracial-boundary-audit-2026-08-30.md
 ---
 
+**Note, 2026-12-16.** Up to a uniform error `ε`, and for traces in place of quasitraces, all ranks occur in every unital simple non-elementary C\*-algebra (`ranks-are-dense-on-traces-of-simple-algebras`), by Hannes Thiel, [*Ranks of operators and pureness of C\*-algebras*](https://arxiv.org/abs/2610.06761), arXiv 2610.06761, 5 October 2026, Theorem A. So for exact algebras with strict comparison all ranks occur. Open: exact realisation in general. By `all-ranks-occur-iff-continuous-ranks-are-dense` it is enough to find approximants with *continuous* rank functions. What follows was written before we knew this.
+
 **Problem XXIII of Schafhauser--Tikuisis--White, arXiv:2506.10902** (the
 Rank Problem, first raised in talks of N. Brown, late 2000s).  For `A`
 unital simple separable stably finite non-elementary and any lower

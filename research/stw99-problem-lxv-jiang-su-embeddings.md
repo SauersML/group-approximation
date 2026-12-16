@@ -9,6 +9,8 @@ artifacts:
   - research/artifacts/ex-toms-winter-bauer-divisible-unit-part2-2026-09-12.md
 ---
 
+**Note, 2026-12-16.** For infinite tensor powers the answer is complete, by OpenAI, [*The Kirchberg–Rørdam character criterion*](https://github.com/openai/math/tree/main/preprints/The-Kirchberg-Rordam-character-criterion-September-25-2026), 25 September 2026, Theorem 1.2: if a unital separable `D` has no character, then the infinite tensor power of `D` is `Z`-stable, so it contains `Z`. For general algebras a characterisation is not known. What follows was written before we knew this.
+
 **Problem LXV of Schafhauser--Tikuisis--White, arXiv:2506.10902.**
 Characterise the unital (simple) C\*-algebras `B` admitting a unital
 embedding `Z ↪ B`.  Verbatim (MSI copy, line 3384): "Characterise those

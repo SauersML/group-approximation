@@ -7,7 +7,10 @@ distinct_from:
   stw99-problem-lxi-properly-infinite-k1-injective: LXI is the qualitative statement; this is the quantitative uniform bound, proved equivalent to it by the two routes between them.
 artifacts:
   - research/artifacts/lxi-uniform-unitary-length-reformulation-2026-09-12.md
+refuted_by: [some-properly-infinite-algebra-is-not-k1-injective]
 ---
+
+**REFUTED (2026-12-16)** by `some-properly-infinite-algebra-is-not-k1-injective`. This statement is equivalent to a positive answer to Problem LXI. The answer is negative, by Alexander G. Ravnanger, Mikael Rørdam and Ryo Toyota, [*Proper infiniteness does not imply K_1-injectivity*](https://arxiv.org/abs/2612.11305), arXiv 2612.11305, 7 December 2026, Theorem 1.1. What follows was written before we knew this.
 
 There is a function `F: [0,∞) -> [0,∞)` with the following property. Let `A` be a unital properly
 infinite C\*-algebra and `u ∈ U(A)`. If `cel_{M_2(A)}(diag(u,1)) ≤ L`, then `cel_A(u) ≤ F(L)`.

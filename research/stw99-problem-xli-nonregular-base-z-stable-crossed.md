@@ -8,6 +8,8 @@ artifacts:
   - research/artifacts/stw99-presentations-cartan-cluster-2026-08-30.md
 ---
 
+**Note, 2026-12-16.** A sufficient condition is in George A. Elliott, Chun Guang Li, Zhuang Niu and Qingyun Wang, [*Weak tracial approximation and a weak Rokhlin property for C\*-dynamical systems*](https://arxiv.org/abs/2610.37558), arXiv 2610.37558, 27 October 2026, Corollary 6.20: for example weak Rokhlin properties of the action together with locally finite nuclear dimension and finite radius of comparison of the algebra. A characterisation is not known. What follows was written before we knew this.
+
 **Problem XLI of Schafhauser--Tikuisis--White, arXiv:2506.10902**
 (a "characterise" challenge): for outer amenable actions
 `G ↷ A` on unital simple separable nuclear NON-`Z`-stable algebras,

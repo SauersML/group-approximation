@@ -21,6 +21,8 @@ artifacts:
   - research/artifacts/stw58-tracial-selfless-k-stability-free-smoothing-2026-09-05.md
 ---
 
+**Note, 2026-12-16.** For simple algebras: pure ones are `K_1`-bijective, and unital ones all of whose quasitraces are traces are `K`-stable, by Samuel Evington, Shanshan Hua, Christopher Schafhauser, Apurva Seth, Aaron Tikuisis and Stuart White, [*Regular simple nuclear C\*-algebras*](https://arxiv.org/abs/2610.09390), arXiv 2610.09390, 7 October 2026, Theorem C, and by Lin's theorem on stable rank one. By Theorem D there `K`-stability also holds without simplicity, if the algebra has strict comparison with respect to bounded traces and an almost divisible unit. Open: general pure algebras that are not simple. What follows was written before we knew this.
+
 **Problem LVIII of Schafhauser--Tikuisis--White, arXiv:2506.10902**
 (Thiel).  Is every pure C\*-algebra `K_1`-bijective, or even
 `K`-stable?  Jiang: `Z`-stable algebras are `K`-stable; STW flag the

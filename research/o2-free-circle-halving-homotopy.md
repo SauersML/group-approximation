@@ -10,6 +10,8 @@ artifacts:
   - research/artifacts/k1-halving-projection-form-2026-09-13.md
 ---
 
+**Note, 2026-12-16.** Problem LXI has a negative answer (`some-properly-infinite-algebra-is-not-k1-injective`). This statement together with `toeplitz-defect-ideal-unitization-k1-injective` would imply a positive one. So at least one of the two is false. We do not know which. What follows was written before we knew this.
+
 In the full unital free product `U = O_2 *_C C(T)`, with Cuntz generators `s_1, s_2` and free unitary `z`,
 the unitaries `z` and `s_1 z s_1^* + s_2 s_2^*` lie in the same path component of `U(U)`.
 

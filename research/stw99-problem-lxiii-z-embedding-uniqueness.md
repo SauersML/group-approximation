@@ -6,9 +6,12 @@ title: Any two unital embeddings of the Jiang--Su algebra into a unital C-star a
 root: true
 refuted_by:
   - stw63-distinct-cu-maps-counterexample
+  - canonical-jiang-su-copies-are-not-conjugate
 artifacts:
   - research/artifacts/stw63-z-embedding-audit-2026-08-30.md
 ---
+
+**REFUTED (2026-12-16)** by `canonical-jiang-su-copies-are-not-conjugate`. The answer is no, by Matteo Pagliero, [*Unital embeddings of the Jiang–Su algebra are not unique*](https://arxiv.org/abs/2610.02174), arXiv 2610.02174, 1 October 2026, Theorem A: the two canonical copies of `Z` in `Z *_C Z` are not approximately unitarily equivalent. **What this changes for us:** The positive results for special target algebras below stand. The second half of the problem, to find the weakest assumption on the target, stays open. What follows was written before we knew this.
 
 For every unital C-star algebra `B` and unital embeddings
 

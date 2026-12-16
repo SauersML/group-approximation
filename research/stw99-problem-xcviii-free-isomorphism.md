@@ -10,6 +10,8 @@ artifacts:
   - research/artifacts/stw99-final-band-cluster-2026-08-30.md
 ---
 
+**ESTABLISHED (2026-12-16)** by `stw98-free-powers-isomorphic-via-shlyakhtenko`. All of them are isomorphic to each other, by D. Shlyakhtenko, [*On the Isomorphism of Semicircular Algebras: Free Complementation in Free Group Factors*](https://arxiv.org/abs/2610.19590), arXiv 2610.19590, 14 October 2026, Corollary 5.4 and Remark 5.7. **What this changes for us:** Free entropy dimension cannot tell these algebras apart. The reduced C\*-algebras of free groups of different rank are still different, by Pimsner and Voiculescu. What follows was written before we knew this.
+
 **Problem XCVIII of Schafhauser--Tikuisis--White, arXiv:2506.10902**
 (their "correct C*-version of the free group factor problem").
 Determine which of `(Z, τ)^{*k}` and `(C([0,1]), τ_Leb)^{*ℓ}`

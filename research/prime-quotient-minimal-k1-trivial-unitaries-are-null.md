@@ -9,6 +9,8 @@ artifacts:
   - research/artifacts/lxi-quotient-minimal-counterexamples-2026-09-16.md
 ---
 
+**Note, 2026-12-16.** Problem LXI has a negative answer (`some-properly-infinite-algebra-is-not-k1-injective`). This statement together with `properly-infinite-unitary-loops-detected-by-k1-suspension` would imply a positive one. So at least one of the two is false. We do not know which. What follows was written before we knew this.
+
 Let `B` be a unital properly infinite C\*-algebra that is prime: any two nonzero closed two-sided ideals
 of `B` have nonzero intersection. Let `v ∈ U(B)` satisfy `[v] = 0` in `K_1(B)`, and suppose
 `q_J(v) ∈ U_0(B/J)` for every nonzero closed two-sided ideal `J`. Then `v ∈ U_0(B)`.

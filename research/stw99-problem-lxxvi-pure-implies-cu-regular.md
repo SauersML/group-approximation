@@ -34,6 +34,8 @@ artifacts:
   - research/artifacts/stw99-lxxvi-dense-cutoff-restriction-and-local-control-2026-09-05.md
 ---
 
+**Note, 2026-12-16.** For simple separable nuclear algebras the answer is yes, because pure ones are `Z`-stable, by Samuel Evington, Shanshan Hua, Christopher Schafhauser, Apurva Seth, Aaron Tikuisis and Stuart White, [*Regular simple nuclear C\*-algebras*](https://arxiv.org/abs/2610.09390), arXiv 2610.09390, 7 October 2026, Theorem B. For separable nuclear algebras that are not simple it is yes under a stronger divisibility, by OpenAI, [*Cuntz comparison and Jiang–Su absorption*](https://github.com/openai/math/tree/main/preprints/Cuntz-comparison-and-Jiang-Su-absorption-September-23-2026), 23 September 2026, Theorem 1.2. Open: pure algebras in general. What follows was written before we knew this.
+
 **Problem LXXVI of Schafhauser--Tikuisis--White, _Nuclear C\*-algebras:
 99 problems_, arXiv:2506.10902v2.**  If `A` is pure, must the first-factor map
 

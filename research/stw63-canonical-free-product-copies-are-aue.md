@@ -3,7 +3,10 @@ rg: 2
 id: stw63-canonical-free-product-copies-are-aue
 kind: claim
 title: The canonical Jiang--Su copies in the full unital free product are approximately unitarily equivalent
+refuted_by: [canonical-jiang-su-copies-are-not-conjugate]
 ---
+
+**REFUTED (2026-12-16)** by `canonical-jiang-su-copies-are-not-conjugate`. This is false, by Matteo Pagliero, [*Unital embeddings of the Jiang–Su algebra are not unique*](https://arxiv.org/abs/2610.02174), arXiv 2610.02174, 1 October 2026, Theorem A. What follows was written before we knew this.
 
 For `F=Z*_(C)Z`, the two canonical unital embeddings
 

@@ -10,6 +10,8 @@ artifacts:
   - research/artifacts/stw99-x2-unitary-subgroup-reduction-2026-08-30.md
 ---
 
+**ESTABLISHED (2026-12-16)** by `stw14-finite-ssa-quasidiagonal-from-lin`. The answer is yes, without the UCT. It follows at once from Huaxin Lin, [*C\*-algebras of Essentially Tracially Rank One*](https://arxiv.org/abs/2610.14711), arXiv 2610.14711, 10 October 2026, Theorem 1.3. **What this changes for us:** The way through the hyperfinite factor is closed since Ozawa showed that this factor is not quasidiagonal, but it is not needed. The UCT for these algebras stays open (`stw99-problem-xiii-ssa-uct`). What follows was written before we knew this.
+
 **Problem XIV(1) of Schafhauser--Tikuisis--White, arXiv:2506.10902**
 (Winter, Abel Proceedings 3.9).  If a strongly self-absorbing C\*-algebra
 `D` is finite, must it be quasidiagonal?  Equivalently (McDuff-type

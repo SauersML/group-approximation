@@ -11,6 +11,8 @@ artifacts:
   - research/artifacts/stw99-ranks-divisibility-cluster-2026-08-30.md
 ---
 
+**ESTABLISHED (2026-12-16)** by `stw28-gamma-from-fu-and-real-rank-zero`. The answer is yes. Two theorems together give it: Xuanlong Fu, [*Divisibility and Real Rank Zero*](https://arxiv.org/abs/2605.21655), arXiv 2605.21655, 20 May 2026, Theorem 1.1, and OpenAI's answer to Problem XXI (`stw99-problem-xxi-tracial-rr0-implies-gamma`). We have not seen the combination written down. **What this changes for us:** Toms's algebra without uniform property Gamma does not have Winter's divisibility property. What follows was written before we knew this.
+
 **Problem XXVIII of Schafhauser--Tikuisis--White, arXiv:2506.10902.**
 Let `A` be unital simple separable nuclear non-elementary stably finite
 with Winter's tracial divisibility property (for all `k, n, ε` and

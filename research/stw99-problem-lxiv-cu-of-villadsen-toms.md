@@ -9,6 +9,8 @@ artifacts:
   - research/artifacts/stw64-supersoft-comparison-gap-2026-09-04.md
 ---
 
+**Note, 2026-12-16.** A first step is Alejandro Cano and Andrew Toms, [*New structure for Villadsen algebras of the first type*](https://arxiv.org/abs/2610.38142), arXiv 2610.38142, 28 October 2026, Theorem 1: for simple Villadsen algebras of the first type a part of the Cuntz semigroup is computed. The paper says that the whole semigroup is not known. Nothing was found on two different maps from `Cu(Z)`. What follows was written before we knew this.
+
 **Problem LXIV of Schafhauser--Tikuisis--White, arXiv:2506.10902**
 (Gardella--Perera Questions 16.1--16.3).  What is `Cu` of the
 Villadsen/Toms classification counterexamples with stable rank one —

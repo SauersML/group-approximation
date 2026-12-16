@@ -8,6 +8,8 @@ artifacts:
   - research/artifacts/stw77-map-oinfty-audit-2026-08-30.md
 ---
 
+**Note, 2026-12-16.** For the identity map the answer is yes: a separable nuclear C\*-algebra whose nonzero positive elements are all properly infinite absorbs `O_∞`, by OpenAI, [*Weak pure infiniteness and O-infinity absorption*](https://github.com/openai/math/tree/main/preprints/Weak-pure-infiniteness-and-O-infinity-absorption-September-25-2026), 25 September 2026, Theorem 1.1. For general maps nothing was found. What follows was written before we knew this.
+
 Let `A,B` be unital C-star algebras, with `A` separable and exact, and let
 `phi:A->B` be a unital homomorphism of finite nuclear dimension.  If every
 nonzero positive element of `phi(A)` is properly infinite in `B`, then there

@@ -9,6 +9,8 @@ artifacts:
   - research/artifacts/stw99-late-band-audit-2026-08-31.md
 ---
 
+**Note, 2026-12-16.** If `A` is nuclear and stably finite, the crossed product is always pure. Indeed `A` is `Z`-stable, by Samuel Evington, Shanshan Hua, Christopher Schafhauser, Apurva Seth, Aaron Tikuisis and Stuart White, [*Regular simple nuclear C\*-algebras*](https://arxiv.org/abs/2610.09390), arXiv 2610.09390, 7 October 2026, Theorem B. By OpenAI, [*Equivariant Jiang–Su stability for amenable actions in the unital stably finite case*](https://github.com/openai/math/tree/main/preprints/Equivariant-Jiang-Su-Stability-for-Amenable-Actions-in-the-Unital-Stably-Finite-Case-October-5-2026), 5 October 2026, Theorem 1.1, every action of a countable amenable group on such an algebra absorbs the trivial action on `Z`. So the crossed product is `Z`-stable. We have not seen this combination written down. For stably finite algebras that are not nuclear one case is known, Jamie Bell, [*Virtual C\*-selflessness*](https://arxiv.org/abs/2612.03516), arXiv 2612.03516, 2 December 2026, Corollary D: strongly outer actions of finite groups on selfless algebras with a trace. Otherwise the question is open for stably finite `A` that is not nuclear. What follows was written before we knew this.
+
 **Problem XCII of Schafhauser--Tikuisis--White, arXiv:2506.10902.**
 For an outer action of a countable discrete amenable group on a unital
 simple separable PURE C\*-algebra, when is `A ⋊ G` pure?

@@ -13,6 +13,8 @@ artifacts:
   - research/artifacts/stw09-ix1-separating-mf-traces-audit-2026-08-30.md
 ---
 
+**Note, 2026-12-16.** For unital simple algebras the answer is yes, without the UCT (`simple-nuclear-algebras-with-trace-are-quasidiagonal`), by Huaxin Lin, [*C\*-algebras of Essentially Tracially Rank One*](https://arxiv.org/abs/2610.14711), arXiv 2610.14711, 10 October 2026, Theorem 1.3. Open: algebras that are not simple. What follows was written before we knew this.
+
 **Problem IX(1) of Schafhauser--Tikuisis--White, *Nuclear C\*-algebras: 99 problems*, arXiv:2506.10902 (v2, addenda through April 2026).**  Let `A` be a separable nuclear C\*-algebra with a
 faithful trace.  Is `A` quasidiagonal?
 

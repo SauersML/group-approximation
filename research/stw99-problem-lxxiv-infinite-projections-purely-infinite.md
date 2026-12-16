@@ -8,7 +8,10 @@ artifacts:
   - research/artifacts/nuclear-99-problems-ingestion-2026-08-27.md
   - research/artifacts/stw74-property-sp-cu-stability-audit-2026-08-30.md
   - research/artifacts/stw74-zero-dimensional-cartan-sp-audit-2026-08-30.md
+refuted_by: [infinite-projections-do-not-force-pure-infiniteness]
 ---
+
+**REFUTED (2026-12-16)** by `infinite-projections-do-not-force-pure-infiniteness`. The answer is no, even for nuclear algebras with the UCT, by Xin Ma and Yuxuan Zheng, [*Infinite projections and failure of pure infiniteness in simple nuclear C\*-algebras*](https://arxiv.org/abs/2611.21234), arXiv 2611.21234, 16 November 2026, Theorem A. **What this changes for us:** The positive results below stand, and they describe the counterexample: it is not `Z`-stable, and it has infinite nuclear dimension. What follows was written before we knew this.
 
 **Problem LXXIV of Schafhauser--Tikuisis--White, *Nuclear C*-algebras:
 99 problems*, arXiv:2506.10902v2.**  Let `A` be a unital simple C*-algebra

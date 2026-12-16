@@ -5,7 +5,10 @@ kind: claim
 title: Finite asymptotic dimension at least two lower-bounds uniform Roe nuclear dimension
 artifacts:
   - research/artifacts/stw87-lxxxvii-uniform-roe-nuclear-dimension-audit-2026-08-30.md
+refuted_by: [property-a-gives-roe-nuclear-dimension-at-most-one]
 ---
+
+**REFUTED (2026-12-16)** by `property-a-gives-roe-nuclear-dimension-at-most-one`. This is false, by Liang Guo, Kang Li, Jiawen Zhang and Jingming Zhu, [*Nuclear dimension of uniform Roe algebras*](https://arxiv.org/abs/2611.18311), arXiv 2611.18311, 13 November 2026, Theorem 1.1: property A gives nuclear dimension at most 1. `Z^2` is a counterexample. What follows was written before we knew this.
 
 For every countable discrete bounded-geometry metric space `X` with
 `2 ≤ asdim(X) < ∞`, prove

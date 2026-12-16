@@ -8,6 +8,8 @@ artifacts:
   - research/artifacts/stw99-presentations-cartan-cluster-2026-08-30.md
 ---
 
+**ESTABLISHED (2026-12-16)** by `stw43-untwisted-models-via-ivanov-raad`. The answer is yes, even with a principal groupoid, by Nikolay A. Ivanov and Ali I. Raad, [*Every classifiable stably finite C\*-algebra has an untwisted étale groupoid model*](https://arxiv.org/abs/2611.16079), arXiv 2611.16079, 11 November 2026, Theorem 1.1, together with Samuel Evington and Philipp Sibbel, [*Every classifiable simple C\*-algebra has a C\*-diagonal*](https://arxiv.org/abs/2611.04648), arXiv 2611.04648, 3 November 2026. **What this changes for us:** The case that we named as missing, torsion in `K_0` together with an arbitrary trace simplex, is covered. What follows was written before we knew this.
+
 **Problem XLIII of Schafhauser--Tikuisis--White, arXiv:2506.10902.**
 Given a classifiable C\*-algebra `A`, is there an étale groupoid `𝒢`
 with `A ≅ C*(𝒢)`?

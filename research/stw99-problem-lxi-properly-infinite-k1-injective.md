@@ -24,7 +24,10 @@ artifacts:
   - research/artifacts/lxi-halving-homotopy-and-extensions-2026-09-12.md
 refuted_by:
   - properly-infinite-unital-algebra-not-k1-injective-exists
+  - some-properly-infinite-algebra-is-not-k1-injective
 ---
+
+**REFUTED (2026-12-16)** by `some-properly-infinite-algebra-is-not-k1-injective`. The answer is no, by Alexander G. Ravnanger, Mikael Rørdam and Ryo Toyota, [*Proper infiniteness does not imply K_1-injectivity*](https://arxiv.org/abs/2612.11305), arXiv 2612.11305, 7 December 2026, Theorem 1.1 and Corollary 3.4: `O_∞ * O_∞` is properly infinite and not `K_1`-injective. **What this changes for us:** The partial results below stand. Blanchard's note of 2016 does not prove this, for the reason given below, but what it announced is true: a counterexample exists. What follows was written before we knew this.
 
 **Problem LXI of Schafhauser--Tikuisis--White, arXiv:2506.10902**
 (Blanchard--Rohde--Rordam; implicitly Rordam's Crelle hypotheses;

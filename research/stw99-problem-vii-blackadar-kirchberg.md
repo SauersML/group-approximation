@@ -13,6 +13,8 @@ artifacts:
   - research/artifacts/nuclear-99-problems-ingestion-2026-08-27.md
 ---
 
+**Note, 2026-12-16.** For unital simple algebras the answer is yes, without the UCT (`simple-nuclear-algebras-with-trace-are-quasidiagonal`), by Huaxin Lin, [*C\*-algebras of Essentially Tracially Rank One*](https://arxiv.org/abs/2610.14711), arXiv 2610.14711, 10 October 2026, Theorem 1.3. The same holds for simple algebras `A` such that `A ⊗ K` contains a nonzero projection. Open: algebras that are not simple, and simple algebras without projections in `A ⊗ K`. What follows was written before we knew this.
+
 **Problem VII of Schafhauser--Tikuisis--White, *Nuclear C\*-algebras: 99 problems*, arXiv:2506.10902 (v2, addenda through April 2026)** (Blackadar--Kirchberg, Math. Ann. 307 (1997),
 Question 7.3.1).  Is every separable nuclear stably finite C\*-algebra
 quasidiagonal?

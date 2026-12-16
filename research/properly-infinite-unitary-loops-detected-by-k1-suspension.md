@@ -9,6 +9,8 @@ artifacts:
   - research/artifacts/lxi-quotient-minimal-counterexamples-2026-09-16.md
 ---
 
+**Note, 2026-12-16.** Problem LXI has a negative answer (`some-properly-infinite-algebra-is-not-k1-injective`). This statement together with `prime-quotient-minimal-k1-trivial-unitaries-are-null` would imply a positive one. So at least one of the two is false. We do not know which. What follows was written before we knew this.
+
 Let `D` be a unital properly infinite C\*-algebra and let `l: [0,1] → U(D)` be continuous with
 `l(0) = l(1) = 1`. Put `SD = C_0((0,1), D)`. If the unitary `1 + (l − 1)` of `(SD)~` has trivial class in
 `K_1(SD)`, then `l` is homotopic to the constant loop 1 relative to `{0, 1}`.

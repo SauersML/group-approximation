@@ -18,6 +18,8 @@ artifacts:
   - research/artifacts/stw82-complemented-multiplier-support-audit-2026-08-30.md
 ---
 
+**Note, 2026-12-16.** By OpenAI, [*Nuclear dimension and Jiang–Su stability without elementary subquotients*](https://github.com/openai/math/tree/main/preprints/Nuclear-dimension-and-Jiang-Su-stability-without-elementary-subquotients-September-23-2026), 23 September 2026, Theorem 1.1 the formula holds if `I` and `D` are separable and have no elementary subquotients: then `E` has none either, and all three dimensions are 0, 1 or infinite. For full extensions with a stable ideal there are bounds in Samuel Evington, Gregory Faurot and Christopher Schafhauser, [*The Nuclear Dimension of Extensions and Graph C\*-Algebras*](https://arxiv.org/abs/2611.03082), arXiv 2611.03082, 2 November 2026, Theorem C. That paper calls the general formula open. What follows was written before we knew this.
+
 **Problem LXXXII of Schafhauser--Tikuisis--White,
 [arXiv:2506.10902v2](https://arxiv.org/abs/2506.10902).**  Given an arbitrary
 extension

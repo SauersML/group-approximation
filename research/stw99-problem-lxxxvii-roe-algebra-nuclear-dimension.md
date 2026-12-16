@@ -11,7 +11,10 @@ artifacts:
   - research/artifacts/stw87-z2-boundary-limit-operator-audit-2026-08-30.md
   - research/artifacts/stw87-minimal-boundary-dimension-collapse-audit-2026-08-30.md
   - research/artifacts/stw87-diagonal-bimodular-localization-no-go-audit-2026-08-30.md
+refuted_by: [property-a-gives-roe-nuclear-dimension-at-most-one]
 ---
+
+**REFUTED (2026-12-16)** by `property-a-gives-roe-nuclear-dimension-at-most-one`. The answer is no, by Liang Guo, Kang Li, Jiawen Zhang and Jingming Zhu, [*Nuclear dimension of uniform Roe algebras*](https://arxiv.org/abs/2611.18311), arXiv 2611.18311, 13 November 2026, Theorem 1.1: with property A the nuclear dimension is at most 1, for example for `Z^2`. **What this changes for us:** Our remarks below on localizing at the diagonal explain the difference: only the diagonal dimension sees the space. What follows was written before we knew this.
 
 **Problem LXXXVII of Schafhauser--Tikuisis--White, arXiv:2506.10902** (Willett--Winter, [449, Question 9.5]).  For a
 countable discrete bounded-geometry metric space `X`, is
