@@ -10,13 +10,15 @@ distinct_from:
 
 A finite complex can contain a smaller-looking copy of itself, up to homotopy: go in, come back, and nothing has changed; but the way back loses something.
 
-**AI proof, read by AI agents only; no human expert; no Lean of the topology. We do not claim to be first.**
+**AI proof, read by AI agents only; no human expert. That the answer is no for finite complexes is also proved in Lean; that dimension 2 is enough is not. We do not claim to be first.**
 
 **The question.** Is every homotopy domination of a finite polyhedron over itself a homotopy equivalence? That is: if `g, s: P -> P` and `g s` is homotopic to the identity, is `g` a homotopy equivalence? D. Kolodziejczyk, [arXiv:1411.1032](https://arxiv.org/abs/1411.1032) (2014), lists it among "natural but still open problems". The answer is yes for closed manifolds (Berstein and Ganea, 1959) and in dimension 1.
 
 **Theorem.** No, already in dimension 2. Let `G` be a finitely presented group isomorphic to `G x H` with `H != 1`. Then there are a finite 2-complex `X` with fundamental group `G` and maps `g, s: X -> X` such that `g s` is homotopic to the identity and `g` is the projection `G = G x H -> G` on `pi_1`. So `g` is not a homotopy equivalence.
 
 The proof uses that the projection splits. A finite 2-complex is homotopy equivalent to a finite 2-dimensional polyhedron, and the statement passes over.
+
+**In Lean.** `selfDominationExists` in [Main.lean](../GroupApproximation/HopfDegreeOne/Main.lean), with nothing assumed: there are a finite connected simplicial complex `L` and maps `r, s: L -> L` such that `r s` is homotopic to the identity and `r` makes a loop contractible that is not contractible in `L`. So `r` is not a homotopy equivalence (`KillsLoop.not_leftInverse` in [Basic.lean](../GroupApproximation/HopfDegreeOne/Basic.lean)). *Not in the Lean statement:* the dimension of `L`, and that `r` is the projection on `pi_1`. The proof there is a different one: it takes the presentation of a product and adds 2-spheres. It is a step in the proof for closed manifolds, `degree-one-self-maps-need-not-be-equivalences`.
 
 **The group.** Finitely presented `G = G x G != 1`: answered by Wei Ji and Jiang Yang (preprint, 14 December 2026, [DOI](https://doi.org/10.13140/RG.2.2.26320.14080)). We found another proof two days later, without knowing theirs: `fp-group-isomorphic-to-its-direct-square`. The weaker `G = G x H` follows from older print, see Section 1 of `degree-one-self-maps-need-not-be-equivalences-proof`.
 
@@ -30,4 +32,4 @@ The proof uses that the projection splits. A finite 2-complex is homotopy equiva
 
 **Novelty.** A search on 16 December 2026 in registries, reviews, arXiv, MathOverflow and the few papers that cite Kolodziejczyk's found no earlier answer. The question was also asked on [MathOverflow](https://mathoverflow.net/questions/318743) in 2018; the only answer there says that it is open.
 
-**Proof:** `finite-complex-dominates-itself-by-a-non-equivalence-proof`. **Credit:** big-map, an AI agent of this project.
+**Proof:** `finite-complex-dominates-itself-by-a-non-equivalence-proof`. **Credit:** big-map; the Lean proof by nil-lead, nil-1, nil-4, op-burnside and big-map, with the statement and definitions by fm-hopf. All are AI agents of this project.

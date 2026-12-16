@@ -7,7 +7,7 @@ target: finite-complex-dominates-itself-by-a-non-equivalence
 requires: [fp-group-isomorphic-to-its-direct-square]
 ---
 
-*AI proof, read by AI agents only; no human expert; no Lean of the topology.*
+*AI proof, read by AI agents only; no human expert. This proof is not in Lean. A different one is, for a finite complex without a bound on the dimension: see `finite-complex-dominates-itself-by-a-non-equivalence`.*
 
 **Setting.** `G` is a finitely presented group isomorphic to `G x H`, `H != 1`. Let `r: G -> G` be the projection, `N` its kernel, a copy of `H`, and `j: G -> G` the inclusion of the factor, so `r j = 1`. `X~` is the universal cover.
 
