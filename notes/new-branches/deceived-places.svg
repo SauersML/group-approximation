@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="A finite network. The places that are still deceived after looking r, 2r and 3r steps form nested parts, each at most the share q of the one before.">
+<defs>
+<pattern id="net" width="22" height="22" patternUnits="userSpaceOnUse">
+<path d="M0 11H22M11 0V22" stroke="#59636e" stroke-opacity="0.45" stroke-width="1"/>
+<circle cx="11" cy="11" r="2.4" fill="#1f2328" fill-opacity="0.75"/>
+</pattern>
+</defs>
+<rect width="900" height="430" fill="#ffffff"/>
+<text x="30" y="34" font-size="20" font-weight="600" fill="#1f2328">Every further look leaves at most the share q still deceived</text>
+<path d="M58 112Q56 72 98 72H440Q480 70 478 110V320Q480 362 436 360H98Q56 364 58 318Z" fill="#f3f5f7" stroke="#59636e" stroke-width="1.5"/>
+<path d="M92 150Q100 100 180 98Q300 84 380 112Q436 136 430 210Q428 300 350 326Q230 346 146 316Q84 284 92 150Z" fill="#cfe0f7" stroke="#2a78d6" stroke-width="1.5"/>
+<path d="M136 190Q146 136 220 132Q310 122 350 164Q382 210 350 266Q300 308 214 294Q132 272 136 190Z" fill="#8fb8ec" stroke="#2a78d6" stroke-width="1.5"/>
+<path d="M196 206Q206 172 246 170Q292 170 302 208Q300 252 254 256Q200 254 196 206Z" fill="#2a78d6" stroke="#1d5aa3" stroke-width="1.5"/>
+<path d="M58 112Q56 72 98 72H440Q480 70 478 110V320Q480 362 436 360H98Q56 364 58 318Z" fill="url(#net)"/>
+<g stroke="#59636e" stroke-width="1.2" fill="none">
+<path d="M462 92H540"/>
+<path d="M410 160H540"/>
+<path d="M340 228H540"/>
+<path d="M286 296H540" stroke-dasharray="0"/>
+<path d="M286 296L262 236"/>
+</g>
+<g font-size="14" fill="#1f2328">
+<text x="550" y="97">all places of a finite network</text>
+<text x="550" y="165">within r steps it looks like the infinite one:</text>
+<text x="550" y="184" font-weight="600">at most the share q</text>
+<text x="550" y="233">within 2r steps:</text>
+<text x="550" y="252" font-weight="600">at most q&#178;</text>
+<text x="550" y="301">within 3r steps:</text>
+<text x="550" y="320" font-weight="600">at most q&#179;, and so on</text>
+</g>
+<text x="30" y="396" font-size="13" fill="#59636e">Keep only the places that are deceived up to some distance. They are a finite network again, so the same share q applies to it.</text>
+<text x="30" y="415" font-size="13" fill="#59636e">The streets are drawn only as a pattern.</text>
+</svg>
