@@ -10,7 +10,8 @@ project:
     group with positive naive entropy, topological or measure, has finite stabilizers at almost every
     point. The result is that for measure naive entropy this holds for every countable group: an
     ergodic action on a standard probability space with positive measure naive entropy has finite
-    stabilizers almost everywhere. It is a small result, new as far as we know. The compared theorem
+    stabilizers almost everywhere. It is a small result, and we found no earlier
+    answer. The compared theorem
     has a second half, included only so that it covers the whole printed question: for topological
     naive entropy the answer is no, by a trivial example. The shift of the integers on two symbols has
     positive topological naive entropy, and the measure of one constant sequence is ergodic and is
@@ -63,15 +64,16 @@ sources:
 
   - title: Examples in the entropy theory of countable group actions
     authors: [Lewis Bowen]
-    year: 2018
+    year: 2017
     type: paper
     id: https://arxiv.org/abs/1704.06349
     location: "arXiv version 3 (December 2018), page 59, Question 9; Definitions 7 and 8"
     relationship: background
     note: >-
       "If Γ ↷^T (X, µ) is ergodic and has positive naive entropy (topological or measure) then is
-      Stab_T(x) finite for a.e. x?" Versions 1 and 2 (April 2017) ask Question 9 for Rokhlin entropy
-      and mention naive entropy in addition. The definitions of the statement are those of version 3.
+      Stab_T(x) finite for a.e. x?" The question is older: versions 1 and 2 (April 2017)
+      ask it for Rokhlin entropy and add that it makes sense with naive entropy too. For Rokhlin
+      entropy the answer is no, by an example of an anonymous reviewer in version 3. The definitions of the statement are those of version 3.
 
   - title: Positive sofic entropy implies finite stabilizer
     authors: [Tom Meyerovitch]
@@ -123,10 +125,10 @@ related_formalizations: []
 
 status:
   scope: >-
-    This package uses Lean 4.37.0 and had not been compiled under it when this text was written; the
-    run of the workflow for a commit shows the build, the axioms and the kernel check. The same proof
-    was compiled under
-    Lean 4.32.0 in the repository. NaiveEntropy/Challenge.lean states both halves of the answer.
+    The package builds under Lean 4.37.0: run 49883854101 of the workflow, commit 1a106a809, 16 December
+    2026. The theorem uses only propext, Classical.choice and Quot.sound, and leanchecker accepted the 12
+    modules other than the Challenge; Mathlib was not checked again.
+    NaiveEntropy/Challenge.lean states both halves of the answer.
     NaiveEntropy/Defs.lean repeats its definitions for the proof files, and NaiveEntropy/Solution.lean
     proves the theorem from the other modules of the package. NaiveEntropy/FairCoin.lean, an example
     in which the hypotheses of the first half hold, is not part of the statement. Not in this package:
@@ -173,7 +175,7 @@ alignment:
     - source: L. Bowen, arXiv:1704.06349v3, Question 9, page 59
       lean: NaiveEntropy.question_9
       module: NaiveEntropy.Challenge
-      status: "proof written, not yet compiled"
+      status: "proved and compiled under Lean 4.37.0 (commit 1a106a809)"
       note: >-
         The first half answers the question for measure naive entropy with yes. The second half
         answers it for topological naive entropy with no, by a trivial example.
@@ -183,5 +185,5 @@ acknowledgements: >-
   topological naive entropy is due to Peter Burton. The theorem is modelled on Tom Meyerovitch's
   theorem for sofic entropy, whose idea of repeating labels is used here; Benjamin Weiss had pointed
   out the case of amenable groups. The proof uses B. H. Neumann's theorem on coset covers, which is in
-  Mathlib. Built on Lean 4 and Mathlib, with the work of all their contributors. Nobody named here has
-  seen or approved this package.
+  Mathlib. Built on Lean 4 and Mathlib, with the work of all their contributors. We claim no approval by
+  anybody cited here.

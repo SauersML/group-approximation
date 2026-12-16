@@ -1,14 +1,15 @@
 # Positive measure naive entropy forces finite stabilizers
 
-**State of the build.** This package uses Lean 4.37.0 and had not been compiled under it when this text was written. The
-run of the workflow `Palomar package` for a commit shows whether it builds, which axioms the theorem uses, and the result
-of the kernel check. The same proof was compiled under Lean 4.32.0 in the repository.
+**State of the build.** The package builds under Lean 4.37.0. On 16 December 2026, in [run
+49883854101](https://github.com/SauersML/group-approximation/actions/runs/49883854101) (commit `1a106a809`), all files
+compiled, the theorem was found to depend only on Lean's three standard axioms, and `leanchecker` accepted the 12 modules
+other than the Challenge. Later commits change only this file and `formalization.yaml`.
 
 A countable group acts on a probability space and preserves the measure. The *naive entropy* of the action measures how
 much information the labels of the points `w x` give for each element `w` of a finite set `W`, if `W` is chosen as well
 as possible. L. Bowen asked whether an ergodic action with positive naive entropy must have finite stabilizers at almost
 every point. The result of this package is that this holds for *measure* naive entropy, for every countable group. It is
-a small result with a short proof, and it is new as far as we know.
+a small result with a short proof, and we found no earlier answer.
 
 The question as printed also names *topological* naive entropy. For that the answer is no, by a trivial example. It has
 no weight of its own and is included only so that the theorem covers the whole printed question.
@@ -20,8 +21,10 @@ Question 9:
 
 > If Γ ↷^T (X, µ) is ergodic and has positive naive entropy (topological or measure) then is Stab_T(x) finite for a.e. x?
 
-This is the text of version 3. Versions 1 and 2 (April 2017) ask Question 9 for Rokhlin entropy and add that the same
-question makes sense with naive entropy. Version 3 gives a counterexample for Rokhlin entropy and keeps naive entropy.
+This is the text of version 3. The question is older: versions 1 (20 April 2017, page 58) and 2 (30 April 2017) ask Question 9
+for Rokhlin entropy and add: "The same question makes sense with naive entropy (topological or measure) in place of Rokhlin
+entropy." For Rokhlin entropy the answer is no, by an example that version 3 gives just before the question and credits to an
+anonymous reviewer. That part is not ours. Version 3 keeps the question for naive entropy.
 The text in the journal was not seen (Ergodic Theory Dynam. Systems 40 (2020), 2593–2680).
 
 ## What this builds on
@@ -46,7 +49,7 @@ it is printed. The papers were opened, except where it says otherwise.
 * **Step 5** was found by the AI agents. The searches below found no earlier use of it for this purpose.
 * **Lean.** The proof is written in Lean 4 and uses the library Mathlib, the work of many contributors.
 
-Nobody named here has seen or approved this package.
+We claim no approval by anybody cited here.
 
 ## Earlier work
 
@@ -59,11 +62,11 @@ results at nilradical.ai (109 results at 16:42 UTC) does not contain the questio
 and zbMATH were not searched, and most of the citing papers were not opened. A search can miss work, and no claim of
 priority is made.
 
-**What was known and what is new.** T. Meyerovitch (*Positive sofic entropy implies finite stabilizer*, Entropy 18
+**What was known and what is added.** T. Meyerovitch (*Positive sofic entropy implies finite stabilizer*, Entropy 18
 (2016), arXiv:1504.08137v3, Theorem 1.1) proved that an ergodic action of a countable sofic group with positive sofic
 entropy has finite stabilizers at almost every point. The proof counts labellings of finite models of the group, where
-large stabilizers force the labels to repeat. New here, as far as we know, are the statement for measure naive entropy,
-for every countable group, and the argument for points fixed by an element with infinitely many conjugates (steps 4 and 5
+large stabilizers force the labels to repeat. We found no earlier source for the statement for measure naive entropy,
+for every countable group, or for the argument for points fixed by an element with infinitely many conjugates (steps 4 and 5
 below), which has no counterpart in that paper. Step 3 uses the same idea of repeating labels, on an almost invariant
 finite set in the group instead of a finite model; step 2, which finds such sets, is not in that paper. Steps 1, 6 and 7
 are standard. The statement is the natural analogue of Meyerovitch's theorem.
