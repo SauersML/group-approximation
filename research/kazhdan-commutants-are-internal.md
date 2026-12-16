@@ -35,3 +35,6 @@ This shared analytic premise feeds compression normalization and sequential Kazh
 ## Attempts
 
 2026-09-20, initial pass: bounded parallel audits inspected §§3–8 and the Leavitt interface, leaving the long analytic imports open. That historical review boundary is superseded here by full written reconstructions of Theorem 3.2, Theorem 4.3, Lemmas 5.2–5.4, and the Section 6 matching/exhaustion implications, plus an independent cross-review of Theorem 5.1 assembly. Proposition 3.1 already had a checked direct proof. The route `kazhdan-internality-from-blocks-and-exhaustion` therefore has a closed derivation. Houdayer–Vaes, Ioana and standard property-(T)/finite-tracial-algebra facts remain explicitly credited background inputs. This does not certify every theorem in Liu's paper; in particular his stronger subgroup-only, one-model normalization statement has a separate review boundary.
+
+2026-12-15: four fresh AI readers, started by `ga-audit`, read arXiv:2609.37761v2 as a whole and Liu's Sections 3 to 6 in three parts. They found no gap. What was read, by whom, and what was not is in
+`research/artifacts/internal-commutants-reading-2026-12-15.md`. Liu's manuscript and that paper are two versions of one approach, so they do not confirm each other independently.

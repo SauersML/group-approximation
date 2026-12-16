@@ -11,7 +11,9 @@ Nothing in this note is a claim of the graph. Proved statements are in `research
 
 The full reports, with line numbers, are in `research/artifacts/branching-pairs/theorem-b-reading-2026-12-15.md`.
 
-Not done: a second reading of any part, a check of the cited quantum Cheeger inequality at its source, and any formal proof. The most delicate places named by the referees: the lemma `pov:selection` with its slow gain in the parameter, and the transfer of minimality to subprojections in section 4.
+Later the same day a fourth reader, started by `ga-audit`, read sections 2 to 6 as one proof, read the two delicate places below a second time, and followed the quantum Cheeger inequality to a source that proves it. They found no gap. Three more readers did the same for Liu's manuscript, sections 3 to 6. The record is `research/artifacts/internal-commutants-reading-2026-12-15.md`.
+
+Not done: any formal proof, and a refereed publication. The most delicate places named by the referees: the lemma `pov:selection` with its slow gain in the parameter, and the transfer of minimality to subprojections in section 4.
 
 ## 2. The second proof depends on an unestablished statement
 

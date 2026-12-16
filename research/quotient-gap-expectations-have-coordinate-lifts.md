@@ -16,10 +16,11 @@ Jihao Liu, [*Nonhyperlinear groups exist*](https://jihaoliu.org/ai-results/nonhy
 
 Fix a nonprincipal ultrafilter omega, dimensions d_n, a fixed finite list of unitaries u_(j,n), and their images u_j in M = prod_omega M_(d_n). Put C = {u_j}' cap M and let T_n be the lazy symmetric conjugation average, so E_n(x) = <(I-T_n)x,x> = (4h)^(-1) sum_j ||[u_(j,n),x]||_2^2. Suppose T has spectral gap a>0 on L^2(C)^perp.
 
-There are integers ell_n ->_omega infinity such that Phi_n = T_n^(ell_n) induces E_C on EVERY operator-norm-bounded sequence. For every sequence of unital finite subalgebras A_n in M_(d_n),
+There are integers ell_n ->_omega infinity such that Phi_n = T_n^(ell_n) induces E_C on EVERY operator-norm-bounded sequence. For every sequence of unital *-subalgebras A_n of M_(d_n),
 ```
 [A_n]_omega = C iff ||Phi_n - E_(A_n)||_(infinity->2) ->_omega 0.
 ```
 More generally the criterion holds for any uniformly operator- and 2-norm-bounded coordinate maps inducing E_C. This is not internality: existence of A_n is a separate question.
 
-Source: Liu, Proposition 3.1. The bounded-sequence witness argument and diagonalization are written in the proof route. For a Kazhdan representation the conjugation representation gives the required quotient gap.
+Source: Liu, Proposition 3.1. The bounded-sequence witness argument and diagonalization are written in the proof route. For a homomorphism of a Kazhdan group the conjugation representation on L^2(M) gives the quotient gap. If max_j ||sigma(s_j)xi-xi|| >= kappa||xi|| for every unitary representation sigma
+without invariant vectors, then <(I-T)xi,xi> = (4h)^(-1) sum_j ||[u_j,xi]||_2^2 >= (kappa^2/(4h)) ||xi||_2^2 for xi orthogonal to L^2(C).

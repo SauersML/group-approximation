@@ -33,7 +33,8 @@ So `pi(H)' cap M = [A_n]_omega`, which is the claim.
 
 **How far I read.** The statements, the definitions, the introduction and Section 6. I did not check Sections 2 to 5, which prove Theorem B. Three fresh AI readers of the lane `ga-radical` read
 them on the same day, one part each and taking the other parts as stated, and found no gap, only repairs of presentation (`research/artifacts/branching-pairs/theorem-b-reading-2026-12-15.md`).
-Nobody has read the proof as a whole, and nothing is formalised. The first proof of
+Later the same day a fourth AI reader read Sections 2 to 6 as one proof and also found no gap
+(`research/artifacts/internal-commutants-reading-2026-12-15.md`). Nothing is formalised. The first proof of
 this claim is due to Jihao Liu (manuscript of 20 September 2026); the graph's own derivation from it is
 `kazhdan-internality-from-blocks-and-exhaustion`. This route rests on the later paper with three authors, whose proof is based on that
 manuscript, so the two are related and not fully independent. The paper says (page 3) that the proof in Liu's manuscript, on which it is based, was obtained with Danus, an automated mathematical
