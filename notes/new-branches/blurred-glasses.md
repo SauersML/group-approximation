@@ -32,8 +32,9 @@ network of steps only knows the quotient and the size of `N`. It does not know h
 **Matrices with small mistakes.** The same happens for imitation by finite matrices whose mistakes are small in the operator norm (*MF groups*), and here no preprint is needed
 ([page](../../research/mf-not-visible-in-unlabelled-cayley-graphs.md)). Take a group `V`, a subgroup `P`, and hang a cluster of 16 points on every coset of `P`.
 In one group, walking with `P` leaves the 16 points where they are. In the other it turns them. The network is the same, because a turn only changes the names of the points.
-Both groups can be imitated by permutations. But matrices see the turn: a smaller copy `tPt^-1` of `P` fixes something that `P` moves, and in a matrix
-algebra a group and its smaller copy have equally many fixed vectors, so what one fixes the other fixes too.
+Both groups can be imitated by permutations. But matrices see the turn: the smaller group `tPt^-1` fixes something that `P` moves. In a matrix algebra `P` and `tPt^-1` have equally many
+fixed vectors, because `t` carries one to the other. So what one fixes the other fixes too. (With small mistakes this still works, because `P` is a very rigid
+group: it has Kazhdan's property (T).) So the group with the turn cannot be imitated in this way. The group without the turn can.
 
 Finite subgroups are not the only reason. There are two groups without elements of finite order and a one-to-one
 correspondence between them that changes distances only by a bounded factor, and only one of them is sofic
@@ -101,7 +102,8 @@ blurred. The points on all maps, glued along these changes, form a finite set, a
 5. Are there two *hyperbolic* groups that look the same, only one of them sofic?
 6. Can a hyperbolic group `K` *with* elements of finite order be forced into all groups that look like some hyperbolic group?
 
-**Where our methods stop.** Problem 3: our proof for MF groups compares dimensions, and this needs mistakes that are small everywhere, not only on average. Problem 4: our bounded correspondence rounds a height down to a whole number, and this changes the network.
+**Where our methods stop.** Problem 3: our proof for MF groups compares dimensions, and this needs mistakes that are small everywhere, not only on average
+([what we tried](../../research/hyperlinearity-not-visible-in-unlabelled-cayley-graphs.md)). Problem 4: our bounded correspondence rounds a height down to a whole number, and this changes the network.
 
 **Status.** The proofs were written by one AI agent, and each was read once by another one. No human expert has read them, and no proof assistant has checked them. What was known
 before, and what we searched on 16 December 2026, is on the pages. No priority is claimed.

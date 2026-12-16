@@ -131,8 +131,9 @@ So `Φ` is injective and `W` is MF.
 
 ## 5. Corollary
 
-Item 1 of `free-kernel-tree-actions-embed-in-free-generalized-wreath` embeds `Γ` in
-`Z ≀^*_(E^±(Y)) (Γ/Λ)`. Replace the tree by the invariant subtree spanned by one orbit of vertices. Then `E^±(Y)` is countable because `Γ` is, and `Γ/Λ` is countable and
+First replace the tree by the invariant subtree spanned by one orbit of vertices. Then item 1 of
+`free-kernel-tree-actions-embed-in-free-generalized-wreath` embeds `Γ` in
+`Z ≀^*_(E^±(Y)) (Γ/Λ)`. Here `E^±(Y)` is countable because `Γ` is, and `Γ/Λ` is countable and
 residually finite. Restrict `Φ`.
 
 ## Remarks
