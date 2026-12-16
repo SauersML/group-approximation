@@ -70,6 +70,22 @@ and in each step the unevenness of the worst crowd is multiplied by `(1 + cos h)
 
 Groups of three are more than 3 times as fast as even spacing here, and more than 5 times as fast as random places. The values for groups are still away from what the limits would give (about 36,000 for groups of three, 19,100 for the mixture of threes and pairs), since neither 240 nor `m = 100` is very large. We computed the eigenvalue from a matrix for the bridge ends only, by the lemma in the proof.
 
+## On a sheet it is the other way round
+
+Take a sheet of squared paper in the place of the ring: each place has four neighbours, and opposite sides are glued. Again we may add `B` bridges. Let there be one bridge end for `m^2` places, so evenly spaced ends have the distance `m`. A walker now takes each edge at its place once per unit of time, on average; this is another clock than the steps above. How fast does the unevenness shrink? A rate `r` means that after the time `1/r` the unevenness of the worst crowd has shrunk to about 37%. `log` is the natural logarithm.
+
+| where the ends are | the unevenness shrinks at the rate, about |
+|---|---|
+| single ends, evenly spaced, random partners | `3.14/(m^2 log m)` |
+| groups of three, evenly spaced, random partners | `2.09/(m^2 log m)` |
+| the best that any placement can reach | `3.14/(m^2 log m)` |
+
+So on a sheet groups of three are a mistake: they are 1.5 times slower than single ends. And no choice of bridges is faster than single ends, evenly spaced, with random partners. This holds in the limit of large `m` and many more bridges than `log m`.
+
+The reason is that walkers on a sheet can walk around an end without noticing it. On a ring nobody gets past an end without stepping on it, so finding an end is easy, and with single ends passing walkers on is the bottleneck. On a sheet finding an end is the bottleneck. Three ends side by side are hardly easier to find than one, and there are only a third as many spots to find. A group passes walkers on better, but this wins back only a factor 2.
+
+The exact statement is in this [claim](../research/in-the-plane-even-spacing-of-few-bridges-is-best.md), with its [proof](../research/in-the-plane-even-spacing-of-few-bridges-is-best-proof.md). The main step of the proof looks at the sheet around the ends as a tree of electrical resistors and shows that ends that are close to each other take current away from each other. One independent AI reader checked it by hand; no human expert has checked it.
+
 ## What is proved, and what is not
 
 The [claim](../research/few-bridges-on-a-ring-best-in-groups-of-three-or-two.md) has the exact statements and the [proof](../research/few-bridges-on-a-ring-best-in-groups-of-three-or-two-proof.md). For all `n` and `B`, no design is faster than a bare ring of `n/(floor(B/2) + 1)` places; for many bridges this is about `4 m`. This bound is due to J. Perez and J. Shen (December 2026), who also show that it is sharp for a *fixed* number of added edges on a growing ring, where many edges may end at one place. The other statements are limits, for `B` growing without bound; those in the first table also need `m` growing without bound. The numbers in the test are computed, not proved.
