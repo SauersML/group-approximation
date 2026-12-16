@@ -2,18 +2,26 @@
 rg: 2
 id: gal-conjecture-holds-for-flag-homology-spheres
 kind: claim
-title: "Reported: the gamma vector of every flag homology sphere over F_2 is nonnegative (Gal's conjecture), and so the Charney-Davis conjecture holds (Gupta)"
+title: "Reported: the gamma vector of every flag homology sphere over F_2 is nonnegative (Gal's conjecture), and so the Charney-Davis conjecture holds (Choi; Gupta)"
 ---
 
-**Source.** Anish Gupta, *Tate squares, Singer vanishing and Gal's conjecture*, Zenodo, 14 December 2026,
-<https://doi.org/10.5281/zenodo.25208164>.
+**Sources.** Two papers, by date:
 
-**Status.** Reported, not established here, so Cairn shows this claim as open. Not refereed. The record says that the work was
-developed "with substantial assistance from AI research systems". It reports an audit by an AI (Claude Opus 5.5; "not human peer
+- Suyoung Choi, *Singer vanishing and Gal's conjecture*, arXiv:2612.19833, 12 December 2026, <https://arxiv.org/abs/2612.19833>;
+- Anish Gupta, *Tate squares, Singer vanishing and Gal's conjecture*, Zenodo, 14 December 2026,
+  <https://doi.org/10.5281/zenodo.25208164>, called "the note" below.
+
+**Status.** Reported, not established here, so Cairn shows this claim as open. Neither is refereed. Choi's paper says that
+its author used AI to develop and check the arguments and to draft and revise the text, and takes full responsibility for it. The
+record of the note says that the work was developed "with substantial assistance from AI research systems". It reports an audit by an AI (Claude Opus 5.5; "not human peer
 review") that found no logical gaps, and 41 theorems in Lean 4, compiled without `sorry` or added axioms, that cover "the
 algebraic/combinatorial core". So, by its own account, Lean does not cover the whole claim.
 
-**What we checked** (16 December 2026). One of us read the whole note. The method up to the vanishing theorem (Theorem 2.2, Lemma 2.3,
+**What we checked** (16 December 2026). *Choi's paper:* one AI reader of this project read the sections on Tor and on Singer vanishing
+and found no gap in the lemma on groups acting on trees. Nobody of us checked the step from there to all `gamma_i`, or the proof for
+`gamma_2 = 0` below.
+
+*The note:* one of us read it whole. The method up to the vanishing theorem (Theorem 2.2, Lemma 2.3,
 Proposition 2.4 and Theorem 3.2) was gone through by hand by four AI readers of this project, without finding a gap. It rests on quoted
 facts about division rings (Hughes; Cohn; Henneke and López-Álvarez, arXiv:2006.08454), which we did not prove again. The later sections, from
 the vanishing theorem to all `gamma_i`, were only read; nobody of us checked them. We have not seen the Lean code or its final statement.
@@ -24,11 +32,22 @@ A simplicial complex is *flag* if every set of vertices that are pairwise joined
 of dimension `d - 1` the `h`-polynomial is symmetric, so it can be written as the sum of `gamma_i t^i (1 + t)^(d - 2i)` over
 `0 <= i <= d/2`. Gal's conjecture says that all `gamma_i` are at least 0 if `L` is flag.
 
-Theorem 1.1 of the note claims this for all finite flag homology spheres over the field with two elements, and so for all flag
-triangulations of spheres. The links of all faces, too, are assumed to have the homology of a sphere over this field. This includes integral homology spheres in the same sense, links included, but not complexes that are homology spheres only over the rationals. For `d = 2e` the number `(-1)^e h(-1)` is `gamma_e`, so the Charney--Davis conjecture follows, as the note says right after
+Theorem 1.2 of Choi and Theorem 1.1 of the note claim this for all finite flag homology spheres over the field with two elements, and
+so for all flag triangulations of spheres. The links of all faces, too, are assumed to have the homology of a sphere over this field. This includes integral homology spheres in the same sense, links included, but not complexes that are homology spheres only over the rationals. For `d = 2e` the number `(-1)^e h(-1)` is `gamma_e`, so the Charney--Davis conjecture follows, as both papers say right after
 the theorem. Here `d` is even, and the sphere `L` itself has odd dimension `d - 1`.
 
-**Input.** Theorem 1.2 of the note is a vanishing theorem of Singer type. Let `P` be a finite connected aspherical Poincaré duality complex over
+**The case `gamma_2 = 0`** (Choi, Theorem 1.3; for flag triangulations of spheres a conjecture of Lutz and Nevo). Let `L` be a flag homology sphere of dimension `d - 1` over the
+field with two elements, with `d >= 4`. Then `gamma_2 = 0` if and only if `L` is *flag-stacked*: edge contractions through flag
+PL spheres reduce it to the boundary of the `d`-dimensional cross-polytope, and the link of each contracted edge is the boundary of the
+`(d - 2)`-dimensional cross-polytope. For this we cite only Choi's paper.
+
+**Input.** Both papers rest on a vanishing theorem of Singer type.
+
+*Choi, Theorem 1.1.* Let `X` be a finite connected aspherical simplicial complex with Poincaré duality of dimension `n` over the field with
+two elements, for all local coefficients. If a subgroup of finite index in its fundamental group embeds in a right-angled Artin group,
+then the `l^2`-Betti numbers of `X`, and also their analogues over the field with two elements, vanish in all degrees except `n/2`.
+
+*The note, Theorem 1.2.* Let `P` be a finite connected aspherical Poincaré duality complex over
 the field with two elements, of formal dimension `r`, with bi-orderable and poly-free fundamental group. Then its Betti numbers over the division
 ring generated by the group algebra in a Malcev--Neumann series ring vanish in all degrees except `r/2`. If the group embeds in a right-angled Artin group on a finite
 graph, these hypotheses hold and the `l^2`-Betti numbers vanish outside degree `r/2` as well; for the latter it is enough that a subgroup of finite index embeds.
@@ -36,9 +55,11 @@ graph, these hypotheses hold and the `l^2`-Betti numbers vanish outside degree `
 ## What it gives us
 
 - *Our pages.* `raag-skew-field-betti-numbers-of-finite-index-subgroups` computes Betti numbers with coefficients in skew fields for
-  subgroups of finite index in a right-angled Artin group. The reported theorem is about Poincaré duality subgroups of any index. No page of ours has to change.
+  subgroups of finite index in a right-angled Artin group. The reported theorems are about Poincaré duality groups, and the subgroups may have any index. No page of ours has to change.
+- *All subgroups of right-angled Artin groups on finite graphs.* Choi's section on Tor states: if `G` is such a subgroup, `k` a field and `D` the Hughes-free
+  division ring of `kG`, then `Tor_j(D, D) = 0` over `kG` for all `j > 0`, and `D` tensored with itself over `kG` is isomorphic to `D`.
 - *Beside the reported counterexample to the Singer conjecture in dimension seven* (X. Peng, <https://hexagonmath.org/abs/2612.02336v1>).
-  As stated the two do not contradict each other: the `l^2` part of this one speaks only of groups that have a subgroup of finite index
-  which embeds in a right-angled Artin group. If both hold, no subgroup of finite index in the fundamental groups of Peng's manifolds embeds in a right-angled Artin group on a finite graph:
-  otherwise all `l^2`-Betti numbers would be zero by Theorem 1.2, since a closed aspherical manifold is, up to homotopy, a finite aspherical
+  As stated the two do not contradict each other: the `l^2` parts here speak only of groups that have a subgroup of finite index
+  which embeds in a right-angled Artin group. If the counterexample and one of the two vanishing theorems hold, no subgroup of finite index in the fundamental groups of Peng's manifolds embeds in a right-angled Artin group on a finite graph:
+  otherwise all `l^2`-Betti numbers would be zero by that theorem, since a closed aspherical manifold is, up to homotopy, a finite aspherical
   Poincaré duality complex over the field with two elements, and seven is odd. We have no independent proof of this.
