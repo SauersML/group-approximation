@@ -8,8 +8,8 @@ distinct_from:
 ---
 
 **ESTABLISHED** (lane proof, bh-g2-buildings, 2026-09-18; elementary; not reviewed). The lemma (HL)
-itself (part 4(c) of `finite-type-branch-blow-ups-are-sft-compactifications`) stays **OPEN**; it is
-reduced below.
+itself (part 4(c) of `finite-type-branch-blow-ups-are-sft-compactifications`) is only reduced here. It was open when this was written,
+and is now proved in `hyperbolic-groups-have-sft-horofunction-compactifications`.
 
 ## Setting
 

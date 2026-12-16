@@ -9,7 +9,8 @@ distinct_from:
 ---
 
 **ESTABLISHED** (lane proof, bh-g2-buildings, 2026-09-18; elementary; not reviewed): parts 1–3.
-**OPEN:** part 4, quantum rigidity of `∂_h` beyond trees of finite groups (surface groups included).
+Part 4, quantum rigidity of `∂_h` beyond trees of finite groups, is not proved here. It was settled on the same day in
+`hyperbolic-groups-lie-in-the-rigid-compactification-class`.
 
 Notation: `Γ` hyperbolic, `S` finite symmetric, `k ≥ 13δ + 4`, and `Y_k` the distance-gradient SFT,
 with seed `y_* = ∇d(·,1)`. By `hyperbolic-groups-have-sft-horofunction-compactifications`, `Y_k` is the

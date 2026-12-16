@@ -9,8 +9,9 @@ distinct_from:
   decidable-inputs-have-fp-shell-envelopes: that asks for a finitely presented full Cantor envelope; this asks for an orbit-finite automorphism group of a countable group with finitely many element orders, and needs no Cantor space.
 ---
 
-**ESTABLISHED (2026-12-15)** by the route `orbit-finite-affine-actors-from-fp-two-transitive-groups`, with exactly two `W`-orbits. The proof is due to the OpenAI
-preprint cited in `decidable-groups-lie-in-fp-two-transitive-groups`. The attempts and tests below were written while this was open.
+**ESTABLISHED (2026-12-15)** by the route `orbit-finite-affine-actors-from-fp-two-transitive-groups`, with exactly two `W`-orbits. It rests on the authors' proof in an unrefereed OpenAI
+preprint of 23 September 2026 (see `boone-higman-conjecture`). That proof is not ours. It was checked here by AI referees only, and
+we have not built the authors' Lean proof. The attempts and tests below were written while this was open.
 
 For every finitely generated group `G` with solvable word problem there
 are a countable group `S` and a finitely generated group `W <= Aut(S)` with:

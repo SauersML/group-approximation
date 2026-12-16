@@ -46,14 +46,16 @@ artifacts:
 For every finitely generated group `G` with solvable word problem there is a
 finitely presented simple group `H` and an embedding `G <= H`.
 
-**ESTABLISHED (entered here on 2026-12-15). The proof is not ours.** It is due to the OpenAI preprint *Finite algebraic
+**ESTABLISHED on 2026-12-15 by the authors' proof from an unrefereed preprint of 23 September 2026. It was checked here by AI
+referees only, and we have not built the authors' Lean proof. It is not a result of this repository.** The source is the OpenAI
+preprint *Finite algebraic
 envelopes and the Boone–Higman conjecture* of 23 September 2026 ([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026)).
 
 - **Chain in this graph.** `decidable-groups-lie-in-fp-two-transitive-groups`, then `pbh-via-fp-two-transitive-groups`, then
   `boone-higman-via-permutational-boone-higman`. The full proof is written out in the first claim's route and in the nodes that
   route requires. The last step uses Zaremsky's theorem on type (A) actions, which is cited.
 - **How far it is checked.** The source is a preprint without journal review, and we found no published line-by-line check by an
-  outside expert (search of 2026-12-15). Its authors report a complete Lean formalization, which we have not built or audited.
+  outside expert (search of 2026-12-15). Its authors publish a Lean proof, which we have not built or audited.
   Here, independent AI referees read every step of the written-out proof, one compared it with the source, and the machine part was
   also tested on small cases by computer. They found no gap.
 - **What the older sections are.** Everything below was written while the conjecture was open in this graph. The routes,

@@ -8,8 +8,10 @@ distinct_from:
   rational-linear-groups-satisfy-boone-higman: that is Zaremsky's theorem for finitely generated subgroups of GL_n(Q), i.e. finite sets of primes; this is the non-finitely-generated group with all primes but one inverted.
 ---
 
-**ESTABLISHED (2026-12-15)** by the route `gl-n-z-localized-via-gl-n-q`. It is a consequence of the Boone--Higman theorem, whose proof is
-not ours (see `boone-higman-conjecture` for the source and the state of checking). The text below was written while this was open. It
+**ESTABLISHED (2026-12-15)** by the route `gl-n-z-localized-via-gl-n-q`. It is a consequence of the Boone--Higman theorem.
+It rests on the authors' proof in an unrefereed OpenAI
+preprint of 23 September 2026 (see `boone-higman-conjecture`). That proof is not ours. It was checked here by AI referees only, and
+we have not built the authors' Lean proof. The text below was written while this was open. It
 still matters for explicit or smaller hosts and for limits on particular methods.
 
 Let `l` be a prime and `n >= 2`. Then `GL_n(Z_(l))`, where

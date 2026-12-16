@@ -12,8 +12,10 @@ artifacts:
   - research/artifacts/bh-bg-similarity-hosts-2026-09-12.md
 ---
 
-**ESTABLISHED (2026-12-15)** by the route `baumslag-gersten-bh-via-one-relator-bh`. It is a consequence of the Boone--Higman theorem, whose proof is
-not ours (see `boone-higman-conjecture` for the source and the state of checking). The text below was written while this was open. It
+**ESTABLISHED (2026-12-15)** by the route `baumslag-gersten-bh-via-one-relator-bh`. It is a consequence of the Boone--Higman theorem.
+It rests on the authors' proof in an unrefereed OpenAI
+preprint of 23 September 2026 (see `boone-higman-conjecture`). That proof is not ours. It was checked here by AI referees only, and
+we have not built the authors' Lean proof. The text below was written while this was open. It
 still matters for explicit or smaller hosts and for limits on particular methods.
 
 Let `BG = < a, t | b a b^-1 = a^2 >`, where `b = t a t^-1`. `BG` has

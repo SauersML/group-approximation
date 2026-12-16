@@ -8,8 +8,10 @@ distinct_from:
   fp-simple-groups-with-arbitrarily-complex-word-problem: that is about word-problem time complexity; this is about the Dehn function, which a hard word problem forces to be large only infinitely often.
 ---
 
-**ESTABLISHED (2026-12-15)** by the route `fp-simple-large-dehn-via-boone-higman`. It is a consequence of the Boone--Higman theorem, whose proof is
-not ours (see `boone-higman-conjecture` for the source and the state of checking). The text below was written while this was open. It
+**ESTABLISHED (2026-12-15)** by the route `fp-simple-large-dehn-via-boone-higman`. It is a consequence of the Boone--Higman theorem.
+It rests on the authors' proof in an unrefereed OpenAI
+preprint of 23 September 2026 (see `boone-higman-conjecture`). That proof is not ours. It was checked here by AI referees only, and
+we have not built the authors' Lean proof. The text below was written while this was open. It
 still matters for explicit or smaller hosts and for limits on particular methods.
 
 For every recursive `f: N -> N` there is a finitely presented simple

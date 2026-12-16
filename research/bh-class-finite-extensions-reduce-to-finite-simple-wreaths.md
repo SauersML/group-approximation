@@ -10,6 +10,12 @@ artifacts:
   - research/artifacts/gq-bh-bh-permanence-closure-reductions.md
 ---
 
+**Status note (2026-12-15).** The theorem below is a set of implications, and its proof does not assume closure under direct
+products. Its route lists that claim only because step 4 quotes Attempt 10 from its text. So the formal status, not the argument, rests
+on the authors' proof of the Boone--Higman conjecture in an unrefereed OpenAI preprint
+of 23 September 2026 (see `boone-higman-conjecture`). That proof is not ours. It was checked here by AI referees only, and we have
+not built the authors' Lean proof.
+
 **ESTABLISHED** by `bh-class-finite-extensions-wreath-proof`
 (lane proof, elementary, not independently reviewed; no priority claimed).
 
@@ -47,5 +53,4 @@ finite direct products and finite extensions
 hence `S ≀ Q ∈ B_A ⊆ 𝓑`. So a failure of (FE) needs a finitely presented simple
 group outside `B_A`, consistent with `bh-implies-pbh-iff-fp-simple-groups-satisfy-pbh`.
 
-**Not claimed.** Any of (FE), (SQ), (FW), (JE) themselves; all four follow from
-`boone-higman-conjecture` and are open.
+**Not claimed.** Any of (FE), (SQ), (FW), (JE) themselves; all four follow from `boone-higman-conjecture`. They were open when this was written.

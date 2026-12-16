@@ -10,6 +10,10 @@ distinct_from:
   boone-higman-conjecture: that asks for one envelope per input; this shows that the apparently stronger universal and uniform forms, over any c.e. class with uniformly solvable word problem, are consequences of it.
 ---
 
+**Status note (2026-12-15).** The part of this claim that assumes Boone--Higman now holds without that assumption. It then rests on the authors' proof of the Boone--Higman conjecture in an unrefereed OpenAI preprint
+of 23 September 2026 (see `boone-higman-conjecture`). That proof is not ours. It was checked here by AI referees only, and we have
+not built the authors' Lean proof.
+
 **ESTABLISHED** (lane proof, not reviewed; route
 `common-decidable-hosts-iff-uniform-word-problem-proof`). Elementary; no priority
 claimed. Part 1 is the classical Boone--Rogers-style semi-decision, and parts 2 and 3
