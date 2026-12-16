@@ -8,7 +8,7 @@ title: The Auslander conjecture holds in every dimension when the solvable part 
 
 **In terms of the group alone.** If `Γ` has a virtually polycyclic normal subgroup `N` such that `Γ/N` is virtually torsion-free of virtual cohomological dimension at most `5`, then `Γ` satisfies the Auslander conjecture in every dimension `n`: either `Γ` is virtually polycyclic, or it has no proper cocompact affine action on any `R^n`.
 
-**A picture.** Let `B` be a closed aspherical manifold of dimension at most `5` whose fundamental group is not virtually solvable, for example a closed hyperbolic surface or a closed hyperbolic 3-manifold. Let `M → B` be a fibre bundle whose fibre is a torus or, more generally, a closed aspherical manifold with virtually polycyclic fundamental group. Then `M` has no complete affine structure, whatever the dimension of the fibre is.
+**A picture.** Let `B` be a closed aspherical manifold of dimension at most `5` whose fundamental group is not virtually solvable, for example a closed hyperbolic surface or a closed hyperbolic 3-manifold. Let `M → B` be a fibre bundle whose fibre is a torus or, more generally, a closed aspherical manifold with virtually polycyclic fundamental group. Then `M` has no complete affine structure, whatever the dimension of the fibre is. For `dim B <= 3`, so for both examples, this already follows from the results of Dekimpe and Petrosyan in the table below. The range for which we found no proof in print is `dim B = 4, 5`, for example closed hyperbolic manifolds of these dimensions.
 
 Completeness is needed. If `B` is a closed hyperbolic manifold of dimension `k`, then `B × S^1`, and so `B × T^l` for all `l >= 1`, does have an affine structure: `π_1(B)`, as a group of isometries of hyperbolic space in `O(k,1)`, together with the multiplication by `2` acts on the interior of the future light cone in `R^{k+1}` with quotient `B × S^1`.
 
@@ -21,4 +21,4 @@ Completeness is needed. If `B` is a closed hyperbolic manifold of dimension `k`,
 | all `n`, `h = n - 4` | would follow from an announcement of Tomanov | the announcement without proof | https://arxiv.org/abs/1507.08179, p. 2 |
 | all `n`, `h = n - 5` | would follow from a result that a survey credits to Tomanov | the credit without proof | https://arxiv.org/abs/2002.09520, p. 66 |
 
-What this page adds is a proof for `h = n - 4` and `h = n - 5`, and the statement in terms of `h`. We found the latter nowhere (searches on 2026-12-16). For `h = n - 6` see [[auslander-conjecture-solvable-part-misses-six]].
+What this page adds is a proof for `h = n - 4` and `h = n - 5` when `n >= 7`, and the statement in terms of `h`. We found the latter nowhere (searches on 2026-12-16). For `h = n - 6` see [[auslander-conjecture-solvable-part-misses-six]].
