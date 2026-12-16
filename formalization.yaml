@@ -25,8 +25,8 @@ project:
     submitted on 8 September 2026, answers Problem X(2) in the negative by a different construction.
     This also answers X(1), because the trace of the hyperfinite II_1 factor is amenable and, as
     Schafhauser, Tikuisis and White note, X(2) asks exactly whether that trace is quasidiagonal. The
-    present proof was found in December 2026 and is shorter than our earlier one. No human expert has reviewed it. This
-    text was written by Claude (Anthropic).
+    present proof was found in December 2026 and is shorter than our earlier one. No human expert has
+    reviewed it. This text was written by Claude (Anthropic).
   authors: [Sauers]
   responsible_maintainers: [SauersML]
   license: Apache-2.0
@@ -52,11 +52,10 @@ sources:
     note: >-
       The earlier counterexample was committed to the repository SauersML/group-approximation on
       30 August 2026 as a written proof (commit 94a2c111e) and on 31 August 2026 as a Lean proof
-      (commit 4830b808c, 06:19 UTC). The shorter argument used here was found in
-      December 2026. Literature search on 16 December 2026: web searches for amenable traces that are
-      not quasidiagonal and for Brown's question; Problem X in arXiv:2506.10902v2; the introduction
-      of arXiv:2609.08892v1; the abstract of arXiv:2609.18793v1. No answer earlier than 30 August 2026
-      was found. MathSciNet and zbMATH were not searched.
+      (commit 4830b808c). The shorter argument used here was found in December 2026. Literature
+      search on 16 December 2026: web searches for amenable traces that are not quasidiagonal and for
+      Brown's question; Problem X in arXiv:2506.10902v2; arXiv:2609.08892v1; the abstract of
+      arXiv:2609.18793v1. No answer earlier than 30 August 2026 was found. MathSciNet and zbMATH were not searched.
 
   - title: "Nuclear C*-algebras: 99 problems"
     authors: [Christopher Schafhauser, Aaron Tikuisis, Stuart White]
