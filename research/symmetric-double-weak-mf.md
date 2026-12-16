@@ -30,6 +30,9 @@ H_K = G *_Gamma (Gamma x K)
 is weak MF, by the Bass--Serre covering whose kernel is an amalgam of `|K|`
 copies of `G` over `Gamma`, plus closure of weak MF under finite extensions.
 
+**Trust.** The proof uses Theorem 10 of Shulman, arXiv:2603.13564, a preprint of 2026: the full amalgam of two copies of a
+separable MF C*-algebra over the same subalgebra is MF. Both statements rest on it.
+
 ## Why this is the load-bearing half of the lamp-type separation
 
 Combined with `kun-thom-nonsofic-wreath` (nonsoficity, via the Kun--Thom

@@ -14,6 +14,9 @@ Let `n >= 4`, `p` prime and `D = SL_n(Z[1/p]) *_(SL_n(Z)) SL_n(Z[1/p])`. Then:
 - for every `0 < q < infinity`, `D` is not approximated in the unnormalized Schatten `q`-norm. For `1 < q < infinity` the
   whole kernel of the fold map `D -> SL_n(Z[1/p])` is invisible, a free group of infinite rank.
 
+**Trust.** That `D` is MF rests on `symmetric-double-weak-mf`, and so on Theorem 10 of Shulman, arXiv:2603.13564, a preprint of
+2026. The second item does not use it.
+
 So the operator norm is not a limit case of the finite Schatten exponents: MF is not contained in the union of the
 Schatten classes with finite exponent.
 
