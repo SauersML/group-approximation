@@ -11,6 +11,8 @@ Let `G` be a torsion-free hyperbolic group, not cyclic, and let `P` be any class
 
 So if `P` misses one element of `G`, it misses everything in the typical quotient near the critical density. The class `P` can be chosen freely, and nothing about finite models is used.
 
+If `G` is residually `P`, for example if `G` is free and `P` is the class of finite groups, the theorem says nothing. For that case there is a second tool, a dimension of the class `P`: see [When does the last map die?](last-map.md).
+
 **How hard is it?** For an expert on random groups this is an exercise once the question is asked: a birthday argument, Ollivier's theorem on random quotients, and the theorem of Arzhantseva and Lysenok on growth. The same is true of the maximum law below. What may be new is the question, and that the answer holds for every class. The hard questions are at the end.
 
 ## The picture behind it
