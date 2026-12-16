@@ -4,7 +4,8 @@ id: special-fourfold-pairs-virtually-abelian-groups-citation
 kind: route
 title: "Citation of OpenAI, A conditional abelianity theorem for special fourfold pairs with a half-weight divisor, the main theorem"
 target: special-fourfold-pairs-virtually-abelian-groups
-requires: []
+requires:
+  - special-kahler-groups-are-virtually-abelian
 ---
 
 **By citation.** OpenAI, [*A conditional abelianity theorem for special fourfold pairs with a half-weight divisor*](https://github.com/openai/math/tree/main/preprints/A-conditional-abelianity-theorem-for-special-fourfold-pairs-with-a-half-weight-divisor-October-5-2026), 5 October 2026, the main theorem.
