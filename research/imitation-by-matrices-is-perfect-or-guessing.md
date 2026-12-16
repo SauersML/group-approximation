@@ -7,6 +7,10 @@ distinct_from:
   powers-amplify-the-error-of-matrix-imitation: that has the same dichotomy with the number 1/13; this has the best possible number, and trace error and product error separately.
   fixed-quality-suffices-for-lamplighter-groups: that also gives an honest representation close to the given imitation when the error is small; this only decides whether the group is hyperlinear, but up to the largest possible error.
   small-central-extensions-have-a-fixed-quality: that gives a group with quality at most 0.36 whose hyperlinearity is open; it does not contain all its powers as far as we know.
+artifacts:
+  - GroupApproximation/PerfectOrGuessing/Guess.lean
+  - GroupApproximation/PerfectOrGuessing/Main.lean
+  - GroupApproximation/PerfectOrGuessing/Quality.lean
 ---
 **Setting.** `tr` is the normalized trace of matrices, `||X||_2 = (tr X*X)^(1/2)`. Let `D, t >= 0`. We say that a countable group `G` is *imitated with errors* `(D, t)` if for every finite subset `S` of `G` that contains 1 and every `eps > 0` there are unitary matrices `u_x`, `x` in `S`, of some size, with `u_1 = 1`,
 
@@ -22,6 +26,8 @@ distinct_from:
 2. *(Powers.)* `sup_n q(G^n)` is `0` if `G` is hyperlinear, and `3^(1/2) - 1` if not.
 3. *(Groups that contain their square.)* If `G` has a subgroup isomorphic to `G x G`, then `q(G) = 0` or `q(G) = 3^(1/2) - 1`. For example `q(2V) = 3^(1/2) - 1` for Brin's group `2V`.
 4. *(The floor for scores.)* If `G` is not hyperlinear, then for some `n` there is a finite subset `S = S^(-1)` of `G^n` that contains 1, such that every fit of `S` with matrices of weight 1, of every size, has an error above `9 * 10^(-6)`. If `G` contains a copy of `G x G`, there is such a set in `G` itself.
+
+**In Lean.** Guessing and parts 1 to 3 are proved in Lean 4 with Mathlib, without assumptions beyond Lean's three standard axioms (commit 71ef2538c, folder `GroupApproximation/PerfectOrGuessing`): `imitated_of_one_le` and `quality_le_guess` in `Guess.lean`; `isHyperlinear_of_imitated_powers` (part 1) in `Main.lean`; `quality_eq_zero_iff`, `iSup_quality_of_isHyperlinear`, `iSup_quality_of_not_isHyperlinear` (part 2), `quality_eq_zero_or` and `quality_brinTwoV` (part 3) in `Quality.lean`. There `G` may be any group, also trivial or uncountable. Part 4 is not in Lean. For part 1 Lean follows the first of the two proofs, with other constants. The text itself is not machine-checked, and the Lean definitions have been read by AI agents only.
 
 **What it says.** Suppose that matrices imitate a group better than guessing by some fixed margin, however small, and that the margin is the same for all its finite pieces and for any number of independent copies of the group. Then the group can be imitated perfectly. For a group that contains its own square the copies come for free. So for such a group there is no middle ground: its finite pieces can be imitated as well as we like, or for every margin, however small, some finite piece cannot be imitated better than guessing by that margin. (A small margin is always possible: for a single finite piece with more than one element one can do slightly better than guessing. The margin goes to 0 as the pieces grow.)
 
