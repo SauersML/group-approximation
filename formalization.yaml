@@ -10,7 +10,9 @@ project:
     that the higher Brin-Thompson groups nV have Kazhdan's property (T) for all
     sufficiently large n, and asked in Question 1.3 of their paper whether 2V
     has property (T). A. Genevois asks the same in Oberwolfach Report 8/2026,
-    Problem 9. This package proves that the answer is yes. The idea: with two
+    Problem 9. This package proves that the answer is yes. It is the smallest
+    case that can have property (T): 1V is Thompson's group V, which is infinite
+    and has the Haagerup property (Farley). The idea: with two
     sequences, an element can be run in 2^m disjoint places at once by a word
     of length O(m+1), because the second sequence can store the address. A
     Bessel inequality for commuting involutions turns this into a bounded
@@ -86,7 +88,24 @@ sources:
     note: >-
       Question 1.3, word for word: "Does the Brin–Thompson group 2V have
       property (T)?" Theorem 1.1 of the paper gives property (T) for nV for all
-      sufficiently large n, without a bound for n.
+      sufficiently large n, without a bound for n. On 16 December 2026 version 2
+      was still the current version. Corollary A.5, in the appendix by F.
+      Fournier-Facio, says: "If nV has property (T), then it is not hyperlinear
+      (in particular not sofic)." With the theorem of this package it follows
+      that 2V is not hyperlinear and not sofic; that step is Fournier-Facio's
+      and is not formalized here.
+
+  - title: Proper isometric actions of Thompson's groups on Hilbert space
+    authors: [Daniel S. Farley]
+    year: "2003"
+    type: paper
+    id: https://doi.org/10.1155/S107379280321014X
+    location: "Int. Math. Res. Not. 2003, no. 45, 2409-2414; corrigendum: 2023, no. 3, 2698-2700"
+    relationship: background
+    note: >-
+      Thompson's group V = 1V has the Haagerup property. It is infinite, so it
+      does not have property (T). Cited as on page 2 of arXiv:2610.09524v2; the
+      paper itself was not opened. Not used in the proof.
 
   - title: Median Geometry and Applications, problem session
     authors: [Anthony Genevois]
@@ -133,7 +152,8 @@ status:
   scope: >-
     Brin2vKazhdan/Challenge.lean states, and Brin2vKazhdan/Solution.lean proves,
     that 2V has a Kazhdan pair with a finite set. No explicit pair is given.
-    Nothing is proved about nV for other n, nor about actions on median graphs.
+    Nothing is proved about nV for other n, nor about actions on median graphs,
+    nor that 2V is not hyperlinear and not sofic.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]

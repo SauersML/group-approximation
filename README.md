@@ -19,6 +19,17 @@ for `n`. The same question for `2V` is printed in Oberwolfach Report 8/2026, *Me
 [doi:10.4171/OWR/2026/8](https://doi.org/10.4171/OWR/2026/8), p. 532, Problem 9 (Genevois), Question i): "Does 2V admit an action
 with unbounded orbits on some median graph? Does it satisfy Kazhdan's property (T)?". M. C. B. Zaremsky's list *Some open
 problems* (version of 8 October 2026), Section 2, Problem 7, asks about the Haagerup property and property (T) for `nV`, `n ≥ 2`.
+On 16 December 2026 version 2 was still the current version of arXiv:2610.09524, and Question 1.3 is printed there as a
+question.
+
+`2V` is the smallest case that can have property (T). The group `1V` is Thompson's group `V`. It is infinite and has the
+Haagerup property (D. S. Farley, *Proper isometric actions of Thompson's groups on Hilbert space*, Int. Math. Res. Not.
+2003, no. 45, 2409–2414, [doi:10.1155/S107379280321014X](https://doi.org/10.1155/S107379280321014X), with a corrigendum in
+Int. Math. Res. Not. 2023, no. 3, 2698–2700), so it does not have property (T).
+
+**A consequence, not formalized here.** Corollary A.5 of the same paper, in the appendix by F. Fournier-Facio, says: "If nV
+has property (T), then it is not hyperlinear (in particular not sofic)." With the theorem of this package it follows that
+`2V` is not hyperlinear and not sofic. That step is Fournier-Facio's.
 
 Searches on 15 and 16 December 2026 found no earlier answer. They covered arXiv (all listings for "Brin-Thompson", "higher
 dimensional Thompson", property (T) with Cantor sets, the Haagerup property with Thompson groups, and the papers of
@@ -70,7 +81,8 @@ in place of projections; everything takes place in real Hilbert spaces, and the 
 
 `comparator-brin-2v-kazhdan.json` names the compared theorem. The workflow
 `Palomar package` builds the package, prints the axioms of the compared theorem
-(only `propext`, `Classical.choice` and `Quot.sound` are allowed) and, when asked
+(only `propext`, `Classical.choice` and `Quot.sound` are allowed), checks every module except the
+Challenge again in Lean's kernel with `leanchecker` (Mathlib is not checked again) and, when asked
 to, runs the complete Palomar preflight. `Brin2vKazhdan/ModelTests.lean` tries every definition on
 known examples and is not part of the statement.
 
