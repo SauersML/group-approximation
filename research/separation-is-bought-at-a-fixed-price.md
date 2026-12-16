@@ -2,7 +2,7 @@
 rg: 2
 id: separation-is-bought-at-a-fixed-price
 kind: claim
-title: The separation that a small error buys is a fixed multiple of the error, and for the sign of the fifteen-move group the best multiple is the square root of 3 in the limit of large finite sets
+title: Where separation is not free, a small error buys a fixed multiple of itself, and for the sign of the fifteen-move group the best multiple is the square root of 3 in the limit of large finite sets
 distinct_from:
   fixed-hs-word-gap-is-linear-domination: that turns one gap into a linear inequality with some constant; this shows that the best constant is the exact slope of the curve at 0 and bounds the curve everywhere, and finds it in the limit of large finite sets for one group.
   hyperlinear-radical-has-linear-word-certificate: that says for which words a linear inequality exists; this is about the best constant in it.
