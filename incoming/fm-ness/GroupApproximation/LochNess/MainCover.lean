@@ -1,6 +1,7 @@
 import GroupApproximation.LochNess.CircleFamily
 import GroupApproximation.LochNess.InterlaceLines
 import GroupApproximation.LochNess.Monster
+import GroupApproximation.LochNess.SwapQuotient
 
 /-!
 # Finite quotients of the mapping class group of the Loch Ness monster surface
@@ -8,7 +9,14 @@ import GroupApproximation.LochNess.Monster
 The question is Question 2.4 in Chandran, Patel and Vlamis, "Infinite-type surfaces and mapping
 class groups: open problems": "Does the mapping class group of the Loch Ness monster surface have
 any proper finite-index subgroups? Does the abelianization have any torsion?" The theorems below
-answer the first sentence: yes. They say nothing about torsion in the abelianization.
+answer the first sentence: yes. They say nothing about torsion in the abelianization. The first
+sentence is also Problem 2.39 (b), proposed by Patel, in the K3 problem list (Baykur, Kirby and
+Ruberman, 2026): "Does the mapping class group of the one-ended infinite-genus surface have any
+proper finite-index subgroups?"
+
+Problem 4.35 in the list "Surfaces of infinite type" of the American Institute of Mathematics asks:
+"Are there any finite non-abelian quotients of PMap(S) or Map(S)?" For this surface there are: all
+finite symmetric groups.
 
 `Surface` is the set of all `(z, w)` in `ℂ × ℂ` with `w ^ 2 = sin (π z)`, and `MappingClassGroup` is
 the group of its orientation-preserving homeomorphisms up to isotopy. There is no assumption.
@@ -24,8 +32,8 @@ the ones that preserve the orientation.
   orientation-preserving homeomorphisms onto `Q`.
 * `mappingClassGroup_exists_hom_perm`: every finite symmetric group is a quotient of the mapping
   class group.
-* `mappingClassGroup_exists_finiteIndex_hom`: every finite group is a quotient of a subgroup of
-  finite index.
+* `mappingClassGroup_exists_index_two_hom`: every finite group is a quotient of a subgroup of index
+  2.
 * `lochNessMonster_exists_index_two`, `lochNessMonster_finite_quotients`: the answer, together with
   the properties of the surface.
 
@@ -123,29 +131,12 @@ theorem mappingClassGroup_exists_hom_perm (α : Type*) [Finite α] :
     (top_unique (h0.symm.le.trans (Subgroup.closure_mono h1)))
   exact ⟨ρ, h2⟩
 
-/-- **Every finite group is a quotient of a subgroup of finite index** of the mapping class
-group. -/
-theorem mappingClassGroup_exists_finiteIndex_hom (F : Type*) [Group F] [Finite F] :
-    ∃ K : Subgroup MappingClassGroup, K.index ≠ 0 ∧ ∃ ρ : K →* F, Function.Surjective ρ := by
-  obtain ⟨ρ, hρ⟩ := mappingClassGroup_exists_hom_perm F
-  let j : F →* Equiv.Perm F := MulAction.toPermHom F F
-  have hj : Function.Injective j := fun a b h => by
-    have h1 : a * 1 = b * 1 := congrArg (fun σ : Equiv.Perm F => σ 1) h
-    rwa [mul_one, mul_one] at h1
-  let e : F ≃* j.range := MonoidHom.ofInjective hj
-  let K : Subgroup MappingClassGroup := j.range.comap ρ
-  have hK : ∀ k : K, (ρ.comp K.subtype) k ∈ j.range := fun k => k.2
-  refine ⟨K, ?_, e.symm.toMonoidHom.comp ((ρ.comp K.subtype).codRestrict j.range hK),
-    fun q => ?_⟩
-  · have h1 : K.index = j.range.index := Subgroup.index_comap_of_surjective j.range hρ
-    rw [h1]
-    exact Subgroup.index_ne_zero_of_finite
-  · obtain ⟨x, hx⟩ := hρ (j q)
-    have hx' : ρ x ∈ j.range := ⟨q, hx.symm⟩
-    refine ⟨⟨x, hx'⟩, ?_⟩
-    change e.symm ⟨ρ x, hx'⟩ = q
-    rw [MulEquiv.symm_apply_eq]
-    exact Subtype.ext hx
+/-- **Every finite group is a quotient of a subgroup of index 2** of the mapping class group. -/
+theorem mappingClassGroup_exists_index_two_hom (F : Type*) [Group F] [Finite F] :
+    ∃ K : Subgroup MappingClassGroup, K.index = 2 ∧ ∃ ρ : K →* F, Function.Surjective ρ :=
+  exists_index_two_hom fun Q _ _ hQ => by
+    obtain ⟨ρ, h, -⟩ := mappingClassGroup_exists_hom hQ
+    exact ⟨ρ, h⟩
 
 /-- **The Loch Ness monster surface.** `Surface` is a connected orientable surface without boundary,
 with one end and infinite genus, and the group of its orientation-preserving homeomorphisms up to
