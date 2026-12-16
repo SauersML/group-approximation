@@ -74,9 +74,6 @@ example :
 example : SeededSelfAwareMFCompiler.HasMarkedMFSeed :=
   SeededSelfAwareMFCompiler.literal_hasMarkedMFSeed
 
-example : SeededSelfAwareMFCompiler.HasLogicalSelfAwareMFCompiler :=
-  SeededSelfAwareMFCompiler.literal_hasLogicalSelfAwareMFCompiler
-
 example :
     Group.IsFinitelyPresented MFRadicalComputer.Carrier ∧
       ¬ IsOperatorMF MFRadicalComputer.Carrier ∧
@@ -514,7 +511,6 @@ def headlineTheorems : List Name :=
    ``ChosenNonMFTheorem.not_every_group_isOperatorMF,
    ``ChosenNonMFTheorem.not_every_finitelyPresented_group_isOperatorMF,
    ``SeededSelfAwareMFCompiler.literal_hasMarkedMFSeed,
-   ``SeededSelfAwareMFCompiler.literal_hasLogicalSelfAwareMFCompiler,
    ``MFRadicalComputer.closed_package,
    ``MFRadicalComputer.promised_word_problem_not_computable,
    ``ChosenMarkedPresentation.chosenFinitelyPresented_markedPackage,
@@ -719,7 +715,6 @@ def zeroInputEndpoints : List Name :=
    ``LiteralNonMFEndpoint.manuscriptTheoremA,
    ``LiteralTheoremAPackage.manuscriptTheoremA_package,
    ``SeededSelfAwareMFCompiler.literal_hasMarkedMFSeed,
-   ``SeededSelfAwareMFCompiler.literal_hasLogicalSelfAwareMFCompiler,
    ``MFRadicalComputer.closed_package,
    ``MFRadicalComputer.promised_word_problem_not_computable,
    ``SimpleSoficEnvelopeUnconditional.manuscript_simpleSoficEnvelope,
@@ -1354,6 +1349,9 @@ def scanTags : List String :=
   -- Lives here rather than in `check.py` because only the environment can see
   -- both the docstring and the type; see `Scan.disclaimerPhrases`.
   , "STALE_DISCLAIMER"
+  -- "There is no algorithm" for a predicate made from a function that nothing
+  -- calls computable: true already for the two-element group.
+  , "UNCOMPUTABLE_WITNESS"
   -- A premise or embedded conclusion mentioning a tagged transcription of an
   -- unproved literature theorem; the roster is `literatureInputNames` above.
   , "LITERATURE_INPUT" ]
@@ -1400,6 +1398,29 @@ and changes nothing about what is checked.  Raising `maxHeartbeats` instead is
 both blocked by `scripts/check.py` and the wrong fix: the cost is real and
 grows, and a bigger budget only moves the cliff. -/
 def declScanChunks : Nat := 6
+
+/-- Why UNCOMPUTABLE_WITNESS is a fault and not a matter of style: every group
+with an element `g ≠ 1` satisfies the statement without `Computable w`. -/
+example (G : Type) [Group G] (g : G) (hg : g ≠ 1) :
+    ∃ w : Nat.Partrec.Code → G, ¬ ComputablePred fun c => w c = 1 := by
+  classical
+  refine ⟨fun c => if (Nat.Partrec.Code.eval c 0).Dom then 1 else g,
+    fun h => ?_⟩
+  have halting : ComputablePred fun c : Nat.Partrec.Code =>
+      (Nat.Partrec.Code.eval c 0).Dom :=
+    h.of_eq fun c => by
+      by_cases hc : (Nat.Partrec.Code.eval c 0).Dom
+      · simp [hc]
+      · simp [hc, hg]
+  exact ComputablePred.halting_problem 0 halting
+
+run_cmd do
+  let env ← getEnv
+  let findings := Audit.uncomputableWitnessScan env
+    (Audit.corpusNames env `GroupApproximation)
+    [``ComputablePred, ``REPred]
+    [``Computable, ``Computable₂, ``Primrec, ``Primrec₂, ``Partrec, ``Partrec₂]
+  reportFindings "witness" findings
 
 run_cmd do
   let env ← getEnv

@@ -169,4 +169,69 @@ packet's constructor field. -/
 theorem plantedLiteraturePacketed (h : PlantedLiteraturePacket) : 0 = 0 :=
   h.input 0
 
+/-! ## Uncomputable-witness plants
+
+The scan is told by its driver which constants mean "there is an algorithm" and
+which mean "this function is computable".  The two definitions below stand in
+for `ComputablePred` and `Computable`, so that no Mathlib is needed. -/
+
+/-- The stand-in for `ComputablePred`. -/
+def PlantedComputablePred (p : Nat → Prop) : Prop := ∀ n, ¬ p n
+
+/-- The stand-in for `Computable`. -/
+def PlantedComputable (w : Nat → Nat) : Prop := ∀ n, w n = w n
+
+/-- UNCOMPUTABLE_WITNESS: the shape itself. -/
+theorem plantedWitness :
+    ∃ w : Nat → Nat, ¬ PlantedComputablePred fun n => w n = 1 :=
+  ⟨fun _ => 1, fun h => h 0 rfl⟩
+
+/-- UNCOMPUTABLE_WITNESS: some other fact about the function does not help. -/
+theorem plantedWitnessWithFact :
+    ∃ (k : Nat) (w : Nat → Nat),
+      w 0 = k ∧ ¬ PlantedComputablePred fun n => w n = k :=
+  ⟨1, fun _ => 1, rfl, fun h => h 0 rfl⟩
+
+/-- UNCOMPUTABLE_WITNESS: here a different function is called computable. -/
+theorem plantedWitnessWrongFunction :
+    ∃ v w : Nat → Nat,
+      PlantedComputable v ∧ ¬ PlantedComputablePred fun n => w n = 1 :=
+  ⟨fun _ => 1, fun _ => 1, fun _ => rfl, fun h => h 0 rfl⟩
+
+/-- UNCOMPUTABLE_WITNESS: the shape behind the name of a proposition. -/
+def PlantedWitnessHidden : Prop :=
+  ∃ w : Nat → Nat, ¬ PlantedComputablePred fun n => w n = 2
+
+/-- Must NOT be UNCOMPUTABLE_WITNESS: the function is computable. -/
+theorem cleanWitness :
+    ∃ w : Nat → Nat,
+      PlantedComputable w ∧ ¬ PlantedComputablePred fun n => w n = 1 :=
+  ⟨fun _ => 1, fun _ => rfl, fun h => h 0 rfl⟩
+
+/-- Must NOT be UNCOMPUTABLE_WITNESS: a number is not a function. -/
+theorem cleanWitnessNumber :
+    ∃ k : Nat, ¬ PlantedComputablePred fun n => n = k :=
+  ⟨0, fun h => h 0 rfl⟩
+
+/-- Must NOT be UNCOMPUTABLE_WITNESS: a function on `Fin 2` is a finite list. -/
+theorem cleanWitnessFinite :
+    ∃ x : Fin 2 → Nat, ¬ PlantedComputablePred fun n => n = x 0 :=
+  ⟨fun _ => 0, fun h => h 0 rfl⟩
+
+/-- UNCOMPUTABLE_WITNESS: a finite list of functions on `Nat` is not finite data. -/
+theorem plantedWitnessList :
+    ∃ x : Fin 2 → Nat → Nat, ¬ PlantedComputablePred fun n => x 0 n = 3 :=
+  ⟨fun _ _ => 3, fun h => h 0 rfl⟩
+
+/-- Must NOT be UNCOMPUTABLE_WITNESS: that some predicate has no algorithm is an
+honest existence statement. -/
+theorem cleanWitnessPredicate :
+    ∃ p : Nat → Prop, ¬ PlantedComputablePred p :=
+  ⟨fun _ => True, fun h => h 0 trivial⟩
+
+/-- Must NOT be UNCOMPUTABLE_WITNESS: the claim does not mention the function. -/
+theorem cleanWitnessOtherClaim :
+    ∃ w : Nat → Nat, w 0 = 1 ∧ ¬ PlantedComputablePred fun n => n = 0 :=
+  ⟨fun _ => 1, rfl, fun h => h 0 rfl⟩
+
 end AuditPlant

@@ -119,6 +119,27 @@ run_cmd do
       failures := failures.push
         s!"false positive: {d} reported under LITERATURE_INPUT"
 
+  -- UNCOMPUTABLE_WITNESS is calibrated separately for the same reason: which
+  -- constants mean "algorithm" and "computable" is driver config.
+  let wit := Audit.uncomputableWitnessScan env (Audit.corpusNames env `Audit)
+    [``AuditPlant.PlantedComputablePred] [``AuditPlant.PlantedComputable]
+  for d in [``AuditPlant.plantedWitness,
+            ``AuditPlant.plantedWitnessWithFact,
+            ``AuditPlant.plantedWitnessWrongFunction,
+            ``AuditPlant.plantedWitnessList,
+            ``AuditPlant.PlantedWitnessHidden] do
+    unless wit.any (fun f ↦ f.tag == "UNCOMPUTABLE_WITNESS" && f.decl == d) do
+      failures := failures.push
+        s!"plant {d} was NOT reported under UNCOMPUTABLE_WITNESS"
+  for d in [``AuditPlant.cleanWitness,
+            ``AuditPlant.cleanWitnessNumber,
+            ``AuditPlant.cleanWitnessFinite,
+            ``AuditPlant.cleanWitnessPredicate,
+            ``AuditPlant.cleanWitnessOtherClaim] do
+    if wit.any (fun f ↦ f.decl == d) then
+      failures := failures.push
+        s!"false positive: {d} reported under UNCOMPUTABLE_WITNESS"
+
   -- The claim-word test must read the LAST COMPONENT, not the full name.
   -- A corpus named after its own headline claim (this one is called
   -- `GroupApproximation`) otherwise matches every declaration in it, and the

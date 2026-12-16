@@ -36,6 +36,10 @@ environment is the only authority.
                    reader.
   EMPTY_PREMISE    a premise of an empty type; the theorem is vacuous.
   TRIVIAL          the conclusion is `True`.
+  UNCOMPUTABLE_WITNESS  "there is no algorithm" for a predicate made from a
+                   function that is only asserted to exist, with nothing that
+                   says the function is computable.  The two-element group
+                   satisfies such a statement.
   UNUSED           a binder occurring in neither the rest of the type nor the
                    accepted proof term.  KNOWN LOWER BOUND: `omega`, `linarith`
                    and `simp_all` splice every hypothesis in scope into the
@@ -499,6 +503,116 @@ corpus does not prove" }
               detail := s!"conclusion embeds `{bad}`, which is or unfolds to a \
 tagged literature transcription, under a connective rather than proving it \
 outright" }
+  return out
+
+/-! ## UNCOMPUTABLE_WITNESS
+
+`∃ w : ℕ → G, ¬ ComputablePred fun n => w n = 1` reads like "the word problem
+of `G` has no algorithm".  It says nothing about `G`: let `w n` be `1` when the
+`n`th program halts and some `g ≠ 1` when it does not.  The two-element group
+satisfies it.  The function has to be computable for the sentence to mean what
+its name says, so a witness of this kind needs `Computable w` beside it.
+
+Seven statements of this corpus had this fault until December 2026, one of them
+a headline theorem.  Every one was proved, with a clean axiom report, and no
+other scan here could see it.
+
+The scan reports a function `w` that is only asserted to exist, when
+
+* some `¬ P q` with `P` on the first roster has a `q` that mentions `w`, and
+* no term whose head is on the second roster mentions `w`.
+
+Both rosters are the driver's, so that this module needs no Mathlib.
+
+KNOWN LOWER BOUND.  A function hidden in a structure, or a claim hidden behind
+a definition of its own, is not seen.  `∃ p : ℕ → Prop, ¬ ComputablePred p` is
+left alone on purpose: that is an honest existence statement. -/
+
+/-- Does some subterm of `e` satisfy `p`?  `p` is told how many binders were
+crossed on the way, so that it can recognise the variable the walk began with. -/
+partial def someSubterm (p : Expr → Nat → Bool) (e : Expr) (k : Nat) : Bool :=
+  p e k ||
+    match e with
+    | .app f a => someSubterm p f k || someSubterm p a k
+    | .lam _ t b _ => someSubterm p t k || someSubterm p b (k + 1)
+    | .forallE _ t b _ => someSubterm p t k || someSubterm p b (k + 1)
+    | .letE _ t v b _ =>
+        someSubterm p t k || someSubterm p v k || someSubterm p b (k + 1)
+    | .mdata _ b => someSubterm p b k
+    | .proj _ _ b => someSubterm p b k
+    | _ => false
+
+/-- Is the head constant of `e` on this roster? -/
+def headIn (roster : List Name) (e : Expr) : Bool :=
+  match headConst? e.consumeMData with
+  | some h => roster.contains h
+  | none => false
+
+/-- A type of functions with values in a type of data: `ℕ → G`, but neither
+`ℕ → Prop` nor a family of types.  Arguments in `Fin n` do not count: a function
+on `Fin n` is a finite list, for example of generators, and hides nothing. -/
+partial def isDataFunction : Expr → Bool
+  | .mdata _ t => isDataFunction t
+  | .forallE _ a b _ =>
+      if headConst? a.consumeMData == some ``Fin then isDataFunction b
+      else !(conclusionOf b).isSort
+  | _ => false
+
+/-- `¬ P q` with `P` on the roster and the variable `k` in `q`. -/
+def deniesAlgorithm (undecided : List Name) (e : Expr) (k : Nat) : Bool :=
+  match e with
+  | .app (.const c _) q =>
+      c == ``Not && headIn undecided q && q.hasLooseBVar k
+  | _ => false
+
+/-- The functions that `e` asserts to exist, uses in a claim that there is no
+algorithm, and nowhere calls computable. -/
+partial def uncomputableWitnesses (undecided effective : List Name) :
+    Expr → Array Name
+  | .app f a =>
+      let here : Array Name :=
+        match f, a with
+        | .app (.const c _) t, .lam w _ b _ =>
+            if c == ``Exists && isDataFunction t
+                && someSubterm (deniesAlgorithm undecided) b 0
+                && !someSubterm
+                  (fun s k => headIn effective s && s.hasLooseBVar k) b 0 then
+              #[w]
+            else #[]
+        | _, _ => #[]
+      here ++ uncomputableWitnesses undecided effective f
+        ++ uncomputableWitnesses undecided effective a
+  | .lam _ t b _ =>
+      uncomputableWitnesses undecided effective t
+        ++ uncomputableWitnesses undecided effective b
+  | .forallE _ t b _ =>
+      uncomputableWitnesses undecided effective t
+        ++ uncomputableWitnesses undecided effective b
+  | .mdata _ b => uncomputableWitnesses undecided effective b
+  | _ => #[]
+
+/-- What a declaration states: the type of a theorem, the body of a definition
+of a proposition.  A definition of anything else states nothing. -/
+def statementOf? : ConstantInfo → Option Expr
+  | .thmInfo v => some v.type
+  | .defnInfo v =>
+      if (conclusionOf v.type).isProp then some v.value else none
+  | _ => none
+
+def uncomputableWitnessScan (env : Environment) (names : Array Name)
+    (undecided effective : List Name) : Array Finding := Id.run do
+  let mut out := #[]
+  for n in names do
+    let some ci := env.find? n | continue
+    let some s := statementOf? ci | continue
+    unless s.getUsedConstants.any undecided.contains do continue
+    let found := uncomputableWitnesses undecided effective s
+    unless found.isEmpty do
+      out := out.push
+        { tag := "UNCOMPUTABLE_WITNESS", decl := n,
+          detail := s!"asserts that there is no algorithm for a predicate made \
+from {found.toList}, and nothing says that this function is computable; a \
+trivial example satisfies such a statement" }
   return out
 
 /-! ## Driver -/
