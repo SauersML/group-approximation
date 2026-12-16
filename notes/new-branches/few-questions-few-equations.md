@@ -41,7 +41,17 @@ In infinite dimension all 232 equations hold together. In finite dimension they 
 | equations in a list that infinity solves and matrices do not, not even nearly | at least 6, at most **225** (seven of the 232 are superfluous; we keep them for symmetry) | `linear-system-of-232-equations-separates-quantum-models` |
 | different questions to the two players in a game that infinity always wins and matrices do not, not even nearly | with 2 for one player: impossible. With **3 and 4**: possible. With 3 and 3: open | `three-by-four-questions-capture-synchronous-games` |
 
-There is a price to pay. The list of 232 equations gives a game with 232 and 191 questions and at most 8 answers. The game with 3 and 4 questions has up to `2^39` answers.
+There is a price to pay. The list of 232 equations gives a game with 232 and 191 questions and at most 8 answers. The game with 3 and 4 questions made from it has about 17 million possible answers to each question (17,627,358 at most), except for one question with four answers.
+
+## The game with three and four questions
+
+How can seven questions ask for 232 equations? Alice and Bob share three dials, `I`, `K` and `L`. Each dial has 256 places. Like a particle, a dial has a *place* and a *motion*: you can read the one or the other, but not both.
+
+![Table with three rows for Alice and four columns for Bob. Row 1 reads places and table entries, row 2 motions, row 3 mixtures. Column 4 holds three signs with product -1](three-by-four-table.svg)
+
+The places say where to look. `I` and `K` name an equation, `L` names an unknown. Three tables hold the values of the unknowns, and every player reads only the entries at the places that they see. So one question, "read your dials and the entries there", asks for all 232 equations at once.
+
+But the players could cheat: they could agree on one place for each dial, and then nearly nothing is tested. The rest of the table forbids this. Rows and columns together say that place and motion exclude each other equally for all three dials. The last column says by one minus sign that they do exclude each other. And a dial whose place and motion exclude each other must be found at every place.
 
 ## Compared with other lists
 

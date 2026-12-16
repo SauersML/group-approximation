@@ -58,6 +58,7 @@ Without biases nothing happens: if all `b_i = 0`, then `v_fin = v_inf` (Tsirelso
 | Gao, Yu, Zhi, arXiv:2610.10248 | linear system: 1,417,152 equations, 1,889,684 variables, three per equation; checked in Lean | infinite value 1; the finite value is below 1 by at least `2^(-2^50003)` |
 | `linear-system-of-232-equations-separates-quantum-models`, from Brin's group `2V` | linear system: 232 equations, 191 variables, three or four per equation; or 414 and 379 with three per equation | infinite value 1, finite value below 1; no number given |
 | `linear-systems-as-yes-no-games-with-unit-payments`, from the same system | a yes/no game with 2035 questions, written down, all payments `±1` | no number given |
+| `linear-system-of-232-equations-separates-quantum-models` | linear system: 232 equations, 191 variables, three or four per equation (or 414 and 379 with three per equation) | infinite value 1; the finite value is below 1, but there is no number |
 | Wang, Zhi, arXiv:2610.01536 | polynomial in 6 variables, 33 monomials, degree 72 | large, but with enormous coefficients |
 | J. Wang, arXiv:2611.02604 | quadratic polynomial in 214 variables, hence a yes/no game | the same |
 | Gao, Yu, Zhi, arXiv:2612.09484 | a yes/no game with eight questions exists; checked in Lean | no number given |
@@ -66,6 +67,17 @@ Without biases nothing happens: if all `b_i = 0`, then `v_fin = v_inf` (Tsirelso
 The two rows from `2V` are results of this project, each read by one AI referee. They rest on our theorem that `2V` has no matrix models, which is proved in Lean but which no outside expert has checked. The sister page [few-questions-few-equations.md](few-questions-few-equations.md) tells how that list of equations works.
 
 So today a game has either few questions or a gap one could see, never both. If the players may give long answers and only perfect play counts, three questions for one player and four for the other are enough (`three-by-four-questions-capture-synchronous-games`). Fu, Miller and Slofstra (arXiv:2101.11087) prove that for some fixed numbers of questions and answers no algorithm decides which correlations are quantum.
+
+## A counted game from 2V
+
+Brin's group `2V` swaps pieces of Cantor squares, and matrices cannot imitate it. It has a presentation by 185 involutions and 227 equations in which each equation is a product of three or four commuting involutions. Five more equations, with one minus sign, say that one of the swaps is not the identity.
+
+- *Size:* one player gets one of 232 equations and answers with one of at most 8 assignments, the other gets one of 191 variables and answers yes or no. This is not a yes/no game in the sense of this page, because the first player's answers are longer.
+- *Infinite strategy:* perfect, in the group von Neumann algebra of `2V`.
+- *Gap:* positive, without a number. The proof for `2V` is by contradiction.
+- *Fewer questions:* the same equations give a game with three and four questions and about 17 million possible answers.
+
+Exact statements are in `linear-system-of-232-equations-separates-quantum-models`. The page for general readers is [few-questions-few-equations.md](few-questions-few-equations.md).
 
 ## Open problems
 

@@ -31,7 +31,8 @@ diagonal matrix with entries `f, 1/f, 1`, where `f` is a continuous function tha
 
 - **From the countable simple envelope: stopped (2026-12-16).** `mf-with-traces-groups-embed-in-countable-simple-ones` adds a new letter `t` at each step. To stay finitely generated, infinitely many letters `t_j` would have to be words `v_j(a,b)` in finitely many letters. In matrix models this asks for unitaries `a, b` with `v_j(a,b) = T_j` for given `T_j`. For at most two words with a nonsingular exponent matrix
   this is solvable by a degree argument; for more words than letters we have no method. What would revive it: a way to add relations between old generators that keeps the class.
-- **Constant coefficients: they give no simple group.** If the diagonal generator with infinitely many values is left out, all matrix entries lie over one ring of algebraic numbers in which some prime number `l` is not invertible (for the corollary, a ring integral over `Z[1/2]`). Reduction modulo a prime above `l` gives a proper quotient whose kernel is not central.
+- **Constant coefficients: they give no simple group for the corollary.** Leave out the diagonal generator with infinitely many values, and suppose that `C` is torsion or finitely generated; for the corollary it is torsion. Then all matrix entries lie over one ring of algebraic numbers in which some prime number `l` is not invertible
+  (for the corollary, a ring integral over `Z[1/2]`). Reduction modulo a prime above `l` gives a proper quotient whose kernel is not central. For other `C` this argument can fail: if `chi(C)` contains `a/conj(a)` for a generator `a` of a power of a prime above `p`, in an imaginary quadratic field in which `p` splits, then `p` becomes invertible, and this can happen for all `p` at once.
 - **Finite presentation and torsion-free examples: open.** The construction uses finite matrix groups, so it always has torsion.
 
 DERIVATION

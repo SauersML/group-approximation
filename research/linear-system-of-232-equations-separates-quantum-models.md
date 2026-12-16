@@ -40,7 +40,7 @@ magic square whose first row is the first of the four equations, and exactly one
 2. The system of 232 equations in 191 variables has a solution in the group von Neumann algebra `L(2V)`, a factor of type II_1, and none in any tracial ultraproduct of matrix algebras.
 3. Its game has 232 questions with at most 8 answers for Alice and 191 questions with 2 answers for Bob. There is a perfect commuting-operator strategy, and there is `epsilon > 0` such that all finite-dimensional strategies win with probability at most `1 - epsilon`.
 4. With exactly three variables in every equation, 414 equations in 379 variables are enough for the same.
-5. There is a game with three questions for Alice, four for Bob and at most `2^39` answers to each question that has the property in 3.
+5. There is a game with three questions for Alice, four for Bob and at most 17,627,358 possible answers to each question that has the property in 3. Bob's fourth question has 4 answers.
 6. Let `E` be the least number of equations of a linear system over `F_2` that has a solution in some von Neumann algebra with a faithful normal tracial state and none in a tracial ultraproduct of matrix algebras. Then **`6 <= E <= 225`**. The lower bound is `lcs-with-at-most-five-equations-has-no-ru-gap`. For the upper bound leave out one equation in each picture.
 
 DERIVATION

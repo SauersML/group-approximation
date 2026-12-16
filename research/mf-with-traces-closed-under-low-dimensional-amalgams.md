@@ -31,6 +31,8 @@ C*-algebra. Gao, Kunnawalkam Elayavalli, Manzoor and Patchell, arXiv:2603.24502,
 
 ## Attempts
 
+**Not continued (16 December 2026).** What follows on edge groups outside `𝒜` stays here as it was written. Nobody in this project works on it.
+
 - **All amenable edge groups, for all groups that are MF with traces: open (2026-12-15). The step that breaks is the comparison of the two restrictions to `A` in operator norm.** The restrictions of two models to `A` have the same traces, but their classes in `Hom(K_0(C*(A)), K_0)` may differ by an infinitesimal amount. Adding the complex conjugate model kills the part in `H_2, H_6, ...`.
   In degree 4 it does nothing. For `A = Z^4` there is one degree-4 class. Sums of models of different accuracy give the values in between, so an amalgam over `Z^4` can be treated if both groups have models with degree-4 class of the same sign, or with class `0`. For an HNN extension the class must be right on `A` and on `f(A)` in the same model.
 - **What would revive it:** a proof that every group that is MF with traces has models that induce exactly the trace on `K_0(C*(A))` for each amenable subgroup `A`; for HNN extensions, on `A` and `f(A)` in the same model. **What would refute it:** a group `G` that is MF with traces and contains `Z^4`, such that every sufficiently good model has positive degree-4 class on `Z^4`.

@@ -11,7 +11,7 @@ distinct_from:
 
 **In plain words.** Two players who cannot talk answer questions of a referee. Physics has two models for what they may share: matrices of finite size and their limits, or commuting operators on one infinite space. Some games are won always in the second model
 and never quite in the first. How many different questions does the referee need for that? With two questions for one player it is impossible, by a known argument of three lines. We show that **three questions for Alice and four for Bob are enough**. The fourth question of Bob has only four
-possible answers. The other questions have many answers.
+possible answers. The other questions have many: in the example that we counted, **about 17 million possible answers each** (at most 17,627,358; `linear-system-of-232-equations-separates-quantum-models`). We made no effort to find a small number.
 
 **Words.** A *constraint system* `𝒮` is a finite set of variables `v`, each with a finite alphabet `A_v`, and a finite list of contexts. A context is a set of variables together with a set of allowed joint values. A *solution* of `𝒮` in a von Neumann algebra `N` with a faithful normal
 tracial state is a projective measurement `(v^a)_{a in A_v}` in `N` for each variable, such that measurements in a common context commute and forbidden joint values have product `0`. It is a *matrix solution* if `N = M_n(C)`, a *limit solution* if `N` is a tracial ultraproduct of matrix

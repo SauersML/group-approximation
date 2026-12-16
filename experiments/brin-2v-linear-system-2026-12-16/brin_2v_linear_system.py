@@ -179,6 +179,17 @@ def order(eqs):
     R = [[ix[v] for v in e] for e, _ in eqs] + [[ix[a], ix[b]] * 2 for e, _ in eqs for a, b in combinations(e, 2)]
     return len(V), len(eqs), cosets(len(V), R)
 
+def three_by_four(S):
+    # numbers of answers in the game with three and four questions (section 7 of the proof, item 5)
+    V = S.variables(); m = len(S.eqs); q = 4
+    while q < max(m, len(V)): q *= 4
+    d = {v: 0 for v in V}
+    for e, _ in S.eqs:
+        for v in e: d[v] += 1
+    full = sum(2 ** (len(e) - 1) for e, _ in S.eqs); occ = sum(d.values())
+    first = q * (full + q - m) + q * q * (q - 1) + sum(x * (x - 1) + 2 * x * (q - x) for x in d.values())
+    return q, (first, q ** 3, q ** 3), (q * (full + q * q - m), q * (q * q + occ), q * (q * q + occ), 4)
+
 def write(S, path, title):
     V = S.variables(); num = {v: i + 1 for i, v in enumerate(V)}
     with open(path, 'w') as f:
@@ -199,4 +210,5 @@ if __name__ == '__main__':
     print('one picture in system A (variables, equations, order):', order(A.eqs[:30]))
     print('the same without its last equation (variables, equations, order):', order(A.eqs[:29]))
     print('one picture in system B (variables, equations, order):', order(B.eqs[:60]))
+    print('three by four questions from system A: q, answers of Alice, answers of Bob:', *three_by_four(A))
     for S, t, path in zip((A, B), ('System A', 'System B'), sys.argv[1:]): write(S, path, t); print('written', path)

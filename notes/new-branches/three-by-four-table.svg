@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" width="980" height="520" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Table of a game with three questions for Alice and four for Bob">
+<rect width="980" height="520" fill="#ffffff"/>
+<text x="550" y="34" fill="#222" font-size="17" text-anchor="middle" font-weight="bold">Bob is asked for one column</text>
+<text x="20" y="68" fill="#222" font-size="17" text-anchor="start" font-weight="bold">Alice is asked</text>
+<text x="20" y="90" fill="#222" font-size="17" text-anchor="start" font-weight="bold">for one row</text>
+<text x="250.0" y="72" fill="#555" font-size="14" text-anchor="middle" font-weight="normal">column 1</text>
+<text x="450.0" y="72" fill="#555" font-size="14" text-anchor="middle" font-weight="normal">column 2</text>
+<text x="650.0" y="72" fill="#555" font-size="14" text-anchor="middle" font-weight="normal">column 3</text>
+<text x="850.0" y="72" fill="#555" font-size="14" text-anchor="middle" font-weight="normal">column 4</text>
+<text x="250.0" y="94" fill="#777" font-size="13" text-anchor="middle" font-weight="normal">dials I and K</text>
+<text x="450.0" y="94" fill="#777" font-size="13" text-anchor="middle" font-weight="normal">dials I and L</text>
+<text x="650.0" y="94" fill="#777" font-size="13" text-anchor="middle" font-weight="normal">dials K and L</text>
+<text x="850.0" y="94" fill="#777" font-size="13" text-anchor="middle" font-weight="normal">three signs</text>
+<text x="20" y="170" fill="#555" font-size="14" text-anchor="start" font-weight="normal">row 1</text>
+<text x="20" y="190" fill="#777" font-size="13" text-anchor="start" font-weight="normal">read the places</text>
+<text x="20" y="280" fill="#555" font-size="14" text-anchor="start" font-weight="normal">row 2</text>
+<text x="20" y="300" fill="#777" font-size="13" text-anchor="start" font-weight="normal">read the motions</text>
+<text x="20" y="390" fill="#555" font-size="14" text-anchor="start" font-weight="normal">row 3</text>
+<text x="20" y="410" fill="#777" font-size="13" text-anchor="start" font-weight="normal">read mixtures</text>
+<rect x="150" y="120" width="200" height="110" fill="#fafafa" stroke="#444" stroke-width="1.2"/>
+<text x="250.0" y="167.0" fill="#1f5fa8" font-size="15" text-anchor="middle" font-weight="normal">place of I, place of K</text>
+<text x="250.0" y="193.0" fill="#2f7d32" font-size="15" text-anchor="middle" font-weight="normal">entry of table 1</text>
+<rect x="350" y="120" width="200" height="110" fill="#fafafa" stroke="#444" stroke-width="1.2"/>
+<text x="450.0" y="167.0" fill="#1f5fa8" font-size="15" text-anchor="middle" font-weight="normal">place of I, place of L</text>
+<text x="450.0" y="193.0" fill="#2f7d32" font-size="15" text-anchor="middle" font-weight="normal">entry of table 2</text>
+<rect x="550" y="120" width="200" height="110" fill="#fafafa" stroke="#444" stroke-width="1.2"/>
+<text x="650.0" y="167.0" fill="#1f5fa8" font-size="15" text-anchor="middle" font-weight="normal">place of K, place of L</text>
+<text x="650.0" y="193.0" fill="#2f7d32" font-size="15" text-anchor="middle" font-weight="normal">entry of table 3</text>
+<rect x="750" y="120" width="200" height="110" fill="#f6f0fb" stroke="#444" stroke-width="1.2"/>
+<text x="850.0" y="180.0" fill="#6b21a8" font-size="15" text-anchor="middle" font-weight="bold">sign 1</text>
+<rect x="150" y="230" width="200" height="110" fill="#fafafa" stroke="#444" stroke-width="1.2"/>
+<text x="250.0" y="290.0" fill="#b4500b" font-size="15" text-anchor="middle" font-weight="normal">motion of L</text>
+<rect x="350" y="230" width="200" height="110" fill="#fafafa" stroke="#444" stroke-width="1.2"/>
+<text x="450.0" y="290.0" fill="#b4500b" font-size="15" text-anchor="middle" font-weight="normal">motion of K</text>
+<rect x="550" y="230" width="200" height="110" fill="#fafafa" stroke="#444" stroke-width="1.2"/>
+<text x="650.0" y="290.0" fill="#b4500b" font-size="15" text-anchor="middle" font-weight="normal">motion of I</text>
+<rect x="750" y="230" width="200" height="110" fill="#f6f0fb" stroke="#444" stroke-width="1.2"/>
+<text x="850.0" y="290.0" fill="#6b21a8" font-size="15" text-anchor="middle" font-weight="bold">sign 2</text>
+<rect x="150" y="340" width="200" height="110" fill="#fafafa" stroke="#444" stroke-width="1.2"/>
+<text x="250.0" y="387.0" fill="#b4500b" font-size="15" text-anchor="middle" font-weight="normal">motion of L</text>
+<text x="250.0" y="413.0" fill="#1f5fa8" font-size="15" text-anchor="middle" font-weight="normal">+ places of K and I</text>
+<rect x="350" y="340" width="200" height="110" fill="#fafafa" stroke="#444" stroke-width="1.2"/>
+<text x="450.0" y="387.0" fill="#b4500b" font-size="15" text-anchor="middle" font-weight="normal">motion of K</text>
+<text x="450.0" y="413.0" fill="#1f5fa8" font-size="15" text-anchor="middle" font-weight="normal">+ places of L and I</text>
+<rect x="550" y="340" width="200" height="110" fill="#fafafa" stroke="#444" stroke-width="1.2"/>
+<text x="650.0" y="387.0" fill="#b4500b" font-size="15" text-anchor="middle" font-weight="normal">motion of I</text>
+<text x="650.0" y="413.0" fill="#1f5fa8" font-size="15" text-anchor="middle" font-weight="normal">+ places of K and L</text>
+<rect x="750" y="340" width="200" height="110" fill="#f6f0fb" stroke="#444" stroke-width="1.2"/>
+<text x="850.0" y="400.0" fill="#6b21a8" font-size="15" text-anchor="middle" font-weight="bold">sign 3</text>
+<text x="850.0" y="474" fill="#6b21a8" font-size="14" text-anchor="middle" font-weight="bold">their product is -1</text>
+<text x="20" y="490" fill="#222" font-size="14" text-anchor="start" font-weight="normal">They win if they agree about the cell where row and column cross.</text>
+<text x="20" y="512" fill="#222" font-size="14" text-anchor="start" font-weight="normal">Place and motion of the same dial cannot be read together. Whatever is in one row or in one column can.</text>
+</svg>
