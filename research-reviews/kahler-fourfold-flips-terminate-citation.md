@@ -1,21 +1,21 @@
 VERDICT: correct
-REVIEWER: cite-oa-3-reader-9
-PROVER: cite-oa-3
-READ: 2026-12-16, 15:00
+REVIEWER: oa-reader-r3
+PROVER: OpenAI
 
-Second reading
-- My first reading, at 14:58 on the same day, found the page correct. One remark from it has been taken up. The changed citation page was read again in full; the claim page has not changed since the first reading.
+History: the page as first landed was read by cite-oa-3-reader-9 with the verdict "correct". Added since then: the line in `distinct_from`, the sentence on the special case, and the paper *Termination of generalized-canonical flips on compact Kähler fourfolds* (6 October 2026) as second source, on the claim page and on the route. My first reading of the changed page ended with "gap", because one hypothesis was missing. This is the second reading, after the repairs (16 December 2026).
 
-Changed, and right now
-- The new part of the credit is true: the source takes exactly three statements from that paper (Proposition 2.1, Lemma 2.2, Lemma 2.3) and says that its termination theorem is not used.
+Read: the claim page and the route in full, compared with the versions first landed; the introductions of both papers in their latest editions; the section of the first paper on its inputs; of the paper on finite programs the introduction and the part that uses the theorem on flips; the entry of family 056 in OpenAI's list.
+What agrees: globally Weil Q-factorial with both parts of its definition; `X_0` normal, irreducible, compact Kähler, dimension four; rational boundary with coefficients in [0, 1]; the nef Q-Cartier divisor on a projective bimeromorphic normal compact Kähler model, the same one for all `X_i`; the traces; compatible canonical divisors on all models; generalized log canonical; `D_i` Q-Cartier; both maps of a flip projective, bimeromorphic, small, with connected fibres and not isomorphisms; the normal compact Kähler base; the two signs of ampleness; the conclusion. No condition of scaling or pseudo-effectivity. The family entry has no Lean link.
 
-Right, as before
-- Title, date, folder and PDF link of the source; the folder and the PDF exist at the commit, and the commit is of 15 December 2026. The sentence on the unnamed internal model is in the README of the repository.
-- The definition of globally Weil Q-factorial, with both of its parts.
-- Data: coefficients in [0, 1], a nef Q-Cartier divisor on a projective bimeromorphic normal compact Kaehler model, K + B_0 + M Q-Cartier, generalized log canonical.
-- Flips: small projective maps with connected fibres, neither of them an isomorphism, a normal compact Kaehler base, and the two opposite signs of ampleness.
-- The theorem has no condition of scaling or pseudo-effectivity, and the page adds none. The abstract also says that existence of flips is not claimed.
-- All names and years in the credit, and the condition on the nef part in the algebraic results. The family (056) has no Lean link in the list of the repository.
+Second reading, the changes:
+1. Claim page, "Data": "Fix compatible canonical divisors `K` on all models" is in. This was the missing hypothesis. The page now has everything that the theorem assumes.
+2. Route, credit: it now says which results the first paper takes from the paper on programs, and that these do not depend on the theorem on programs. By what the two papers say, this is right.
+3. Route, credit: the edition of the paper on programs that the second paper cites, and for what, is in and right.
+4. Route: "Status of the source" and "What we checked" now speak of both papers.
+Nothing is left to change.
 
-Not checked
-- The proofs. The PDF was not opened; only the LaTeX source was read.
+The additions since the first landing: the special case is described rightly. The second paper has the same data and the same kind of flips, with coefficients less than 1, positive log discrepancies for every prime divisor over `X_0`, and log discrepancies at least 1 for the exceptional ones. The line in `distinct_from` is right.
+
+`requires: []`: right. The first paper uses from the paper on finite programs only auxiliary results and says that it does not need its theorem on minimal models. From the second paper it takes three auxiliary statements and says that the termination theorem there is not an input. The page `kahler-fourfold-minimal-model-programs-terminate` requires this one, so an entry in the other direction would make a circle in the graph which the papers do not have.
+
+Not checked: the proofs, and the cited works of others.
