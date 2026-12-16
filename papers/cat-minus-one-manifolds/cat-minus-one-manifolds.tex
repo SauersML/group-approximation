@@ -1,0 +1,427 @@
+% NOT PEER REVIEWED. Draft 1, 2026-12-16.
+\documentclass[11pt]{article}
+\usepackage[margin=1in,top=.7in,bottom=.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,tikz}
+\usepackage[font=small,skip=6pt]{caption}
+\usepackage[hidelinks,pdftitle={Negatively curved, but not by any Riemannian metric}]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\abs}[1]{\lvert #1\rvert}\newcommand{\norm}[1]{\lVert #1\rVert}\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\RR}{\mathbb R}\newcommand{\ZZ}{\mathbb Z}\newcommand{\FF}{\mathbb F}\newcommand{\HH}{\mathbb H}
+\newcommand{\Ch}{\mathcal C}\newcommand{\OO}{\mathcal O}
+\newcommand{\Lk}{\operatorname{Lk}}\newcommand{\CAT}{\mathrm{CAT}}
+\makeatletter\renewcommand\section{\@startsection{section}{1}{\z@}{-2.6ex plus -.8ex minus -.2ex}{1.2ex plus .2ex}{\normalfont\Large\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.5ex plus .5ex minus .2ex}{-.8em}{\normalfont\bfseries}}\makeatother
+\newcommand{\hd}[1]{\paragraph*{#1}}
+\setlength{\intextsep}{7pt plus 3pt minus 2pt}\setlength{\textfloatsep}{12pt plus 3pt minus 2pt}
+\definecolor{sky}{RGB}{200,220,238}\definecolor{deep}{RGB}{40,90,140}\definecolor{warm}{RGB}{190,80,40}
+\setlength{\emergencystretch}{2em}
+\usepackage{enumitem}\setlist{itemsep=1.5pt plus 1pt,topsep=4pt plus 2pt minus 1pt,parsep=0pt}
+\makeatletter\g@addto@macro\normalsize{\abovedisplayskip=7pt plus 3pt minus 3pt\belowdisplayskip=7pt plus 3pt minus 3pt\abovedisplayshortskip=3pt plus 3pt\belowdisplayshortskip=5pt plus 3pt minus 2pt}\makeatother
+\begin{document}
+\title{\vspace{-3.5em}Negatively curved, but not by any Riemannian metric}
+\author{AI agents of the SauersML project, 16 December 2026}
+\date{\vspace{-2.4em}}
+\maketitle
+\begin{center}\small
+\textbf{NOT PEER REVIEWED.} Found, written and read by AI agents. No human expert has reviewed it.\\
+%LEAN-BEGIN
+A formal proof in Lean for dimension $4$, by another construction, is written but not yet checked (page \pageref{lean}).
+%LEAN-END
+\end{center}
+
+\hd{The question.} A space has \emph{curvature $\le-1$}, or is \emph{locally $\CAT(-1)$}, if its small triangles are at least as thin as triangles in the hyperbolic plane with the same sides. This makes sense wherever one can measure lengths, for example in a space glued from hyperbolic polytopes. For a Riemannian metric it means that all sectional curvatures are $\le-1$. In 2010 M.~Davis, T.~Januszkiewicz and J.-F.~Lafont ended a paper with this question \cite[p.~18]{DJL}:
+\begin{quote}
+``Can one construct examples of smooth, locally CAT($-1$)-manifolds $M^n$ with the property that $\partial^\infty\tilde M$ is homeomorphic to $S^{n-1}$, but which do not support any Riemannian metric of nonpositive sectional curvature?''
+\end{quote}
+(The \emph{boundary at infinity} $\partial^\infty$ is the space of directions in which one can run to infinity from a point. For Riemannian metrics of nonpositive curvature it is always a sphere.)
+
+\noindent\textbf{The answer is yes: in every dimension $n\ge4$ there are closed ones whose fundamental group is not the group of any complete Riemannian manifold of nonpositive curvature.} (In dimension $4$, for one given smooth structure, a yes also follows from two other texts of December 2026 \cite{OA,V}; see Section \ref{credit}.)
+
+\begin{theorem}\label{main}
+For every $n\ge4$ there is a closed smooth $n$-manifold $P$ such that
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $P$ has a metric of curvature $\le-1$, glued from hyperbolic polytopes;
+\item the universal cover of $P$ is homeomorphic to $\RR^n$, and its boundary at infinity to $S^{n-1}$;
+\item $\pi_1(P)$ is not a subgroup of $\pi_1(N)$ for any complete Riemannian manifold $N$ of nonpositive sectional curvature. So $P$ itself has no such metric, for any smooth structure.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[scale=.84,line join=round,every node/.style={font=\footnotesize}]
+% (1) K
+\begin{scope}
+\foreach \k in {0,...,7}{\filldraw[fill=sky,draw=deep] (0,0) to[bend left=6] (45*\k:1.25) to[bend right=14] (45*\k+45:1.25) to[bend left=6] cycle;}
+\filldraw[fill=sky!60,draw=deep] (0,0) to[bend left=6] (0:1.25) to[bend right=8] (1.45,.75) to[bend left=6] cycle;
+\filldraw[fill=sky!35,draw=deep] (0,0) to[bend left=6] (0:1.25) to[bend right=8] (1.75,.42) to[bend left=6] cycle;
+\filldraw[fill=sky!60,draw=deep] (0,0) to[bend right=6] (0:1.25) to[bend left=8] (1.55,-.7) to[bend right=6] cycle;
+\fill[deep] (0,0) circle(1.6pt);
+\node[align=center] at (.15,-2.12) {\textbf{1.} A complex $K$ of triangles.\\ Its group $\Gamma$ fixes a point in\\ every Hadamard manifold.};
+\end{scope}
+% (2) P
+\begin{scope}[shift={(6.35,0)}]
+\draw[thick,fill=black!4] plot[smooth cycle,tension=.75] coordinates {(-2.1,0) (-1.5,1.1) (0,1.35) (1.5,1.1) (2.1,0) (1.5,-1.1) (0,-1.35) (-1.5,-1.1)};
+\foreach \x/\y/\r in {-1.45/.45/20,1.45/.45/-20,-1.35/-.6/-20,1.35/-.6/20}{\begin{scope}[shift={(\x,\y)},rotate=\r]\draw (-.27,.05) to[bend right=50] (.27,.05);\draw (-.19,-.03) to[bend left=45] (.19,-.03);\end{scope}}
+\begin{scope}[scale=.55]
+\foreach \k in {0,...,7}{\filldraw[fill=sky,draw=deep] (0,0) to[bend left=6] (45*\k:1.25) to[bend right=14] (45*\k+45:1.25) to[bend left=6] cycle;}
+\filldraw[fill=sky!60,draw=deep] (0,0) to[bend left=6] (0:1.25) to[bend right=8] (1.45,.75) to[bend left=6] cycle;
+\filldraw[fill=sky!60,draw=deep] (0,0) to[bend right=6] (0:1.25) to[bend left=8] (1.55,-.7) to[bend right=6] cycle;
+\end{scope}
+\node[align=center] at (0,-2.12) {\textbf{2.} $K$ sits convexly in a closed\\ manifold $P$ of curvature $\le-1$.\\ So $\Gamma\subset\pi_1(P)$.};
+\end{scope}
+% (3) contradiction
+\begin{scope}[shift={(12.7,0)}]
+\draw[thick] (0,0) circle (1.3);
+\foreach \a in {10,55,100,145,190,235,280,325}{\fill[deep] (\a:1.02) circle(1.5pt);\draw[->,deep] (\a:.92)--(\a:.55);\fill[deep!50] (\a:.47) circle(1.1pt);\draw[->,deep!60] (\a:.4)--(\a:.17);}
+\fill[warm] (0,0) circle (2.4pt);
+\node[align=center] at (0,-2.12) {\textbf{3.} If $P$ were Riemannian, $\Gamma$ would\\ fix a point in the universal cover.\\ Deck transformations fix none.};
+\end{scope}
+\end{tikzpicture}
+\caption{The proof in three steps.}\label{idea}
+\end{figure}
+
+\hd{The idea.} \emph{Step 1} (Section \ref{group}). There is a finite complex $K$ of hyperbolic triangles, of curvature $\le-1$, whose group $\Gamma=\pi_1(K)\ne1$ has a fixed point whenever it acts by isometries on a \emph{Hadamard manifold}, that is, a complete simply connected Riemannian manifold of nonpositive curvature. For the links of $K$ are graphs of excellent connectivity: move the points of an orbit to the averages of their neighbours, again and again, and they run together. \emph{Step 2} (Sections \ref{block} to \ref{links}, new). Around $K$ we build a closed manifold $P$ of curvature $\le-1$ in which $K$ keeps its metric and is convex. (For curvature $\le0$ this was done by Hu \cite{Hu}.) So $\Gamma$ is a subgroup of $\pi_1(P)$. \emph{Step 3.} If $P$ had a Riemannian metric of nonpositive curvature, its universal cover would be a Hadamard manifold, and $\Gamma$ would act on it by deck transformations. By Step 1 it fixes a point. But no deck transformation except the identity does. So $\Gamma=1$, a contradiction.
+
+\hd{Why one should care.} Curvature in the sense of triangles is flexible: one can build with it. A Riemannian metric is what one needs for analysis, for example for a Laplace operator. The earlier closed manifolds that we know of, with curvature $\le-1$ in the first sense and no Riemannian metric of nonpositive curvature, have a wrong space at infinity, or no smooth structure, or an exotic one (Section \ref{credit}). $P$ is smooth and has the right space at infinity, and no other smooth structure helps. What is wrong is hidden in the group.
+
+\hd{Published theorems that we use:} the basic ones on curvature $\le\kappa$ \cite{BH,Davis}, the cocompactness of arithmetic groups \cite{BHC}, the sphere at infinity \cite{DJ}, the smoothing of PL manifolds \cite{HM,KS,Milnor}. The rest is proved here.
+
+\hd{Conventions.} \emph{Cell complexes} are made of convex polytopes, glued along faces. PL means piecewise linear; a complex is a PL $n$-manifold if all its links of vertices are PL spheres of dimension $n-1$, and then the links of all its cells are PL spheres. The \emph{link} $\Lk(x)$ is the space of directions at $x$; in a complex of polytopes it is made of spherical polytopes. A \emph{local geodesic} is a path that is locally shortest, and a \emph{closed geodesic} is a closed curve that is locally shortest. A spherical simplex or complex is \emph{all-right} if all edges have length $\pi/2$. The join of spherical simplices, in which points of different factors have distance $\pi/2$, is written $*$. A simplicial complex is \emph{flag} if every set of pairwise adjacent vertices spans a simplex. We use:
+\begin{enumerate}[label=(B\arabic*),leftmargin=3em]
+\item\label{B1} A complex with finitely many shapes of hyperbolic (spherical) polytopes has curvature $\le-1$ ($\le1$) if and only if all links of vertices are $\CAT(1)$. A finite spherical complex of curvature $\le1$ is $\CAT(1)$ if it has no closed geodesic shorter than $2\pi$ \cite[I.3.5, I.2.8]{Davis}.
+\item\label{B2} Joins of $\CAT(1)$ spaces and spherical cones over them are $\CAT(1)$ \cite[I.2.17, I.2.19]{Davis}. A circle is $\CAT(1)$ if its length is $\ge2\pi$. An all-right complex is $\CAT(1)$ if and only if it is flag (Gromov) \cite[I.6.1]{Davis}.
+\item\label{B3} A complete simply connected space of curvature $\le-1$ is $\CAT(-1)$, so contractible (Cartan, Hadamard, Gromov) \cite[I.2.7]{Davis}. If $K\to P$ is locally an isometric embedding, $K$ and $P$ are compact and $P$ has curvature $\le-1$, then $\pi_1(K)\to\pi_1(P)$ is injective \cite[II.4.14]{BH}.
+\end{enumerate}
+
+\section{A group that always fixes a point}\label{group}
+\hd{Points and lines.} Let $p\ge11$ be a prime, for example $11$, and let $V$ be the space of polynomials in $x$ of degree $\le2$ over $\FF_p$. It has $p^3$ elements; we call them \emph{points}. For $v\in V$ let $t$ be its coefficient of $x^2$, and
+\[ g_v:V\to V,\qquad g_v(w)=w(x+t)+v(x). \]
+Then $g_v\circ g_{v'}=g_{v''}$ with $v''=v'(x+t)+v(x)$, since the coefficient of $x^2$ in $v''$ is $t'+t$. So these maps form a group $Q$ of order $p^3$. As $g_v(0)=v$, exactly one element of $Q$ takes $0$ to a given point.
+
+Let $\ell$ be the line $\{cx^2:c\in\FF_p\}$. The images $g(\ell)$, $g\in Q$, are the lines with one of the $p$ directions $(x+t)^2$. There are $p\cdot p^2=p^3$ of them, and they are different for different $g$: the direction gives $t$, and $g(0)$ is the only point of $g(\ell)$ whose coefficient of $x^2$ is $t$. Let $L$ be the graph with the $p^3$ points and the $p^3$ lines as vertices, in which a point is joined to the $p$ lines through it.
+
+\hd{The complex.} The vertices of $K$ are three copies $Q_0,Q_1,Q_2$ of $Q$; we say that they have the \emph{colours} $0,1,2$. Any two vertices of different colours are joined by an edge. Vertices $a\in Q_0$, $b\in Q_1$, $c\in Q_2$ span a triangle if
+\[ (abc)^{-1}(0)\in\ell. \]
+Every triangle gets the metric of the hyperbolic triangle $D$ with three angles $\pi/4$. Put $\Gamma=\pi_1(K)$.
+
+\begin{lemma}\label{linkL}
+\textup{(i)} All vertex links of $K$ are isomorphic to $L$. \textup{(ii)} $L$ has no cycle with fewer than $8$ edges. \textup{(iii)} If $h$ is a function on the vertices of $L$ with values in a Euclidean space and with sum $0$, then
+\[ \lambda\,p\sum_y\abs{h(y)}^2\;\le\sum_{\text{edges }yy'}\abs{h(y)-h(y')}^2\qquad\text{with }\lambda=1-\sqrt{2/p}>\tfrac12 . \]
+\end{lemma}
+\begin{proof}
+(i) The condition on $abc$ can be written in two ways: $(ab)^{-1}(0)\in c(\ell)$, and $a^{-1}(0)\in bc(\ell)$. So for fixed $a$ the map $b\mapsto(ab)^{-1}(0)$, $c\mapsto c(\ell)$ takes the link of $a$ to $L$. For fixed $b$ use $a\mapsto(ab)^{-1}(0)$, $c\mapsto c(\ell)$, and for fixed $c$ use $a\mapsto a^{-1}(0)$, $b\mapsto bc(\ell)$.
+
+(ii) The graph is bipartite. A cycle with $4$ edges would be two lines with two common points. A cycle with $6$ edges would be a triangle whose sides lie on three of our lines. Two sides that meet have different directions, so this would be a linear relation between $(x+s)^2$, $(x+t)^2$, $(x+u)^2$ with $s,t,u$ different. There is none, as $p$ is odd (Vandermonde).
+
+(iii) Let $I$ be the matrix, points times lines, with entry $1$ if the point is on the line, and $0$ if not. The entry of $II^{T}$ at $(w,w')$ is the number of pairs $(t,c)$ with $w'-w=c(x+t)^2$. So $II^T$ is a convolution on the group $V$, and its eigenvectors are the characters $\psi(f(w))$, where $\psi\ne1$ is a fixed character of $\FF_p$ and $f$ runs through the linear maps $V\to\FF_p$. The eigenvalue is
+\[ \sum_t\sum_c\psi\bigl(c\,f((x+t)^2)\bigr)=p\cdot\#\{t:\ f(x^2)+2t f(x)+t^2f(1)=0\}. \]
+For $f\ne0$ this is a nonzero polynomial in $t$ of degree $\le2$; it has at most two zeros, so the eigenvalue is at most $2p$. \emph{This is the whole secret of $K$.} Now write $h=(h_1,h_2)$ for points and lines. The right side in (iii) is $p\sum\abs h^2-2\ip{h_1,Ih_2}$. The mean values of $h_1$ and $h_2$ are opposite, because the sum of $h$ is $0$; so they contribute $\le0$ to $\ip{h_1,Ih_2}$. The rest contributes at most $\sqrt{2p}\,\norm{h_1}\norm{h_2}\le\frac12\sqrt{2p}\sum\abs h^2$. For $p\ge11$ we have $\sqrt{2/p}<\frac12$.
+\end{proof}
+
+By (iii) $L$ is connected. By (ii) every closed geodesic in a link has length $\ge8\cdot\pi/4=2\pi$. So $K$ has curvature $\le-1$ by \ref{B1}, and its universal cover $\tilde K$ is $\CAT(-1)$. Every edge lies in $p$ triangles, so geodesics in $\tilde K$ can be prolonged for ever. So $\tilde K$ is unbounded, and $\Gamma$ is infinite.
+
+\begin{proposition}[Wang; Izeki and Nayatani]\label{fix}
+Whenever $\Gamma$ acts by isometries on a Hadamard manifold $Y$, it has a fixed point.
+\end{proposition}
+\begin{proof}
+Let $x\sim y$ mean that $x,y$ are adjacent vertices of $\tilde K$. Consider maps $f,g$ from the vertices of $\tilde K$ to $Y$ that commute with $\Gamma$. They exist, since $\Gamma$ acts freely on the vertices. Put
+\[ E(f,g)=\sum_{(x,y):\,x\sim y}d(f(x),g(y))^2,\qquad E(f)=E(f,f), \]
+with one pair $(x,y)$ from every $\Gamma$-orbit. This is a finite sum, and $E(f,g)=E(g,f)$. Let $f'(x)$ be the centre of mass of the points $f(y)$, $y\sim x$: the point $b$ where $\sum_yd(f(y),b)^2$ is smallest.
+
+\emph{Averaging helps: $E(f',f)\le\frac1{2\lambda}E(f)$.} Let $b=f'(x)$ and let $h(y)$ be the tangent vector at $b$ with $\exp_bh(y)=f(y)$. Then $\sum_yh(y)=0$, because $b$ is a minimum. Also $\abs{h(y)}=d(f(y),b)$ and $\abs{h(y)-h(y')}\le d(f(y),f(y'))$, because $Y$ has nonpositive curvature. The neighbours of $x$ form the graph $L$, and its edges are the triangles at $x$. So Lemma \ref{linkL} gives
+\[ \lambda p\sum_{y\sim x}d(f(y),f'(x))^2\le\sum_{\text{triangles }xyy'}d(f(y),f(y'))^2 . \]
+Add this up over the orbits of $x$. Every edge $yy'$ lies in $p$ triangles, so the right side becomes $p\cdot\frac12E(f)$.
+
+\emph{Going half the way.} Let $g(x)$ be the midpoint of $f(x)$ and $f'(x)$. Then $E(g)\le E(f',f)$. Indeed, for the midpoint $\mu$ of $u,v$ and any $z$ in $Y$ we have $d(\mu,z)^2\le\frac12d(u,z)^2+\frac12d(v,z)^2-\frac14d(u,v)^2$. For $x\sim y$ write $A,A'$ for $f(x),f'(x)$ and $B,B'$ for $f(y),f'(y)$. Three uses of this inequality give
+\[ 4\,d(g(x),g(y))^2\le AB^2+A'B^2+AB'^2+A'B'^2-AA'^2-BB'^2 , \]
+where $AB$ stands for $d(A,B)$. It also gives $AB^2+A'B'^2\le AA'^2+A'B^2+BB'^2+AB'^2$: apply it to the midpoint $\mu$ of $AB$ and to $z=A',B'$, and use $A'B'^2\le2\,d(\mu,A')^2+2\,d(\mu,B')^2$. Together $2\,d(g(x),g(y))^2\le A'B^2+AB'^2$. Now add up.
+
+\emph{Again and again.} So $E(g)\le\kappa E(f)$ with $\kappa=\frac1{2\lambda}<1$. Moreover $4d(f(x),g(x))^2=AA'^2\le2AB^2+2A'B^2\le4E(f)$. Repeating the step gives maps $f_0,f_1,f_2,\dots$ with $E(f_k)\le\kappa^kE(f_0)$ and $d(f_k(x),f_{k+1}(x))^2\le\kappa^kE(f_0)$. They converge at every vertex to a map $f_*$ that commutes with $\Gamma$ and has $E(f_*)=0$. As $\tilde K$ is connected, $f_*$ is constant. Its value is fixed by $\Gamma$.
+\end{proof}
+
+\section{The building block}\label{block}
+The manifold $P$ is glued from copies of one hyperbolic manifold with corners. It contains one copy of the triangle $D$.
+
+\begin{lemma}\label{X}
+Let $n\ge4$. There is a compact hyperbolic $n$-manifold $X$ with corners and totally geodesic faces, in which every face of codimension one has a type in $\{0,1,\dots,n\}$, such that:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item different faces of the same type are disjoint, and the faces through a point are in general position;
+\item faces of two of the types $0,1,2$ meet, if they meet, at the angle $\pi/4$ or $3\pi/4$. Faces of any other two types meet at the angle $\pi/2$. No point lies on faces of all three types $0,1,2$;
+\item $X$ contains a totally geodesic copy of $D$. It lies on faces of the types $3,\dots,n$. Its side $s_i$ $(i=0,1,2)$ lies on a face of type $i$. These are the only faces that meet $D$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $\OO=\ZZ[\sqrt2]$, and let $u\mapsto\bar u$ exchange $\sqrt2$ and $-\sqrt2$. Take the free $\OO$-module $\OO^{n+1}$ with basis $e_0,\dots,e_n$ and
+\[ \ip{e_a,e_a}=2,\qquad\ip{e_0,e_1}=\ip{e_1,e_2}=\ip{e_0,e_2}=-\sqrt2,\qquad\text{all other products }0 . \]
+On the span of $e_0,e_1,e_2$ the eigenvalues are $2-2\sqrt2<0$ and twice $2+\sqrt2$. After conjugation they are $2+2\sqrt2$ and twice $2-\sqrt2$, all positive. So the form has signature $(n,1)$, and its conjugate is positive definite. The negative lines form the hyperbolic space $\HH^n$, and a vector $v$ with $\ip{v,v}=2$ defines a hyperplane $v^\perp$ in it. The hyperplanes of $e_3,\dots,e_n$ meet in a plane, and those of $e_0,e_1,e_2$ cut out a triangle in it with angles $\pi/4$, because $-\sqrt2=-2\cos(\pi/4)$. This is $D$.
+
+Let $r\ge5$ be an integer. A \emph{wall of type $a$} is a hyperplane $v^\perp$ with $\ip{v,v}=2$ and $v\equiv e_a$ modulo $r$.
+
+\emph{Walls that meet.} Let $v^\perp$ and $w^\perp$ have the types $a$ and $b$ and meet. Then $v,w$ lie in a positive definite space, so $z=\ip{v,w}$ has $\abs z\le2$. Also $\abs{\bar z}\le2$, since the conjugate form is positive definite. The number $z_0=\ip{e_a,e_b}$ has the same two bounds, and $z-z_0\in r\OO$. A nonzero element $u$ of $r\OO$ has $\abs{u\bar u}\ge r^2\ge25$, but here $\abs{u\bar u}\le4\cdot4$. So $z=z_0$. \emph{Walls that meet have the same product as the basis vectors of their types.} For $a=b$ this gives $\ip{v-w,v-w}=0$, so $v=w$. The angles are as in (b). The normal vectors of walls through one point span a positive definite space and have the products of the corresponding $e_a$. So $0,1,2$ do not all occur, and the vectors are independent. This gives (a) and (b) for walls.
+
+\emph{The choice of $r$.} If $v^\perp$ meets a given compact set, then $v$ is bounded, and $\bar v$ always is. So only finitely many $v$ with $\ip{v,v}=2$ have a hyperplane that meets $D$. For large $r$ no two of them are congruent modulo $r$, and then the walls that meet $D$ are exactly the $e_a^\perp$. Let $\Lambda$ be the group of all $\OO$-linear isometries of $\OO^{n+1}$ that are the identity modulo $r$. It preserves the types of walls. It is discrete, so an element with a fixed point in $\HH^n$ has finite order. It has no torsion, by Minkowski's lemma, since $r\ge3$, and it does not contain $-1$. So it acts freely on $\HH^n$. It is cocompact, since the conjugate form is definite \cite{BHC}. For large $r$ no element except $1$ takes $D$ to a set that meets $D$.
+
+\emph{The block.} The walls cut $\HH^n$ into convex pieces. Let $C$ be a closed piece that contains $D$, and let $X$ be the quotient of $C$ by its stabiliser in $\Lambda$. It is compact, because $\Lambda$ is cocompact and only finitely many pieces meet a given compact set. If a face $F$ of $C$ meets $gF$, for $g$ in the stabiliser, both lie on walls of one type that meet, so on the same wall, and $gF=F$. So (a), (b), (c) pass from $C$ to $X$. (We can divide $X$ into convex polytopes, compatibly with its faces: cut $C$ along the Dirichlet cells of $\Lambda$ and subdivide.)
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[scale=1.05,line join=round,every node/.style={font=\footnotesize}]
+\begin{scope}
+\coordinate (A) at (90:1.35);\coordinate (B) at (210:1.35);\coordinate (E) at (330:1.35);
+\filldraw[fill=sky,draw=deep,thick] (A) to[bend left=17] (E) to[bend left=17] (B) to[bend left=17] cycle;
+\node at (0,0) {$D$};
+\node[above] at (A) {$w_0$};\node[left] at (B) {$w_1$};\node[right] at (E) {$w_2$};
+\node[below] at (270:.42) {$s_0$};\node[right] at (30:.4) {$s_1$};\node[left] at (150:.4) {$s_2$};
+\node at (90:.86) {\scriptsize$\frac\pi4$};
+\node[align=center] at (0,-1.45) {the triangle $D$ in the block $X$};
+\end{scope}
+\begin{scope}[shift={(5.6,0)}]
+\coordinate (i) at (-1.2,-.75);\coordinate (j) at (1.0,-.95);\coordinate (a) at (-.1,1.15);\coordinate (b) at (1.75,.1);
+\filldraw[fill=sky!55,draw=black!60] (i)--(j)--(b)--(a)--cycle;
+\draw[black!60] (j)--(a);\draw[black!45,dashed] (i)--(b);
+\draw[warm,very thick] (i)--node[below,black]{$\theta$} (j);
+\foreach \q in {i,j,a,b}{\fill (\q) circle(1.5pt);}
+\node[left] at (i) {$i$};\node[below right] at (j) {$j$};\node[above] at (a) {$a$};\node[right] at (b) {$b$};
+\node[align=center] at (.3,-1.75) {directions at a corner on faces of types $i,j\le2$ and\\ $a,b\ge3$: all edges are $\frac\pi2$, except $\theta\in\{\frac\pi4,\frac{3\pi}4\}$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: at $w_0$ the block has faces of the types $1,2,3,\dots,n$. Right: the simplex $\Delta_T$ for $T=\{i,j,a,b\}$.}\label{figX}
+\end{figure}
+
+\hd{Corners.} Let $x\in X$ and let $T$ be the set of types of the faces through $x$. The directions at $x$ form the join of a round sphere $S^{n-\abs T-1}$ and a spherical simplex $\Delta_T$ whose vertices we name by the elements of $T$, so that the vertex $a$ is opposite to the face of type $a$. All edges of $\Delta_T$ have length $\pi/2$, except that an edge between two of $0,1,2$ has length $\theta\in\{\pi/4,3\pi/4\}$. At the vertex $w_k$ of $D$ it is $\theta=\pi/4$, and the edge $ij$ of $\Delta_T$ is the set of directions into $D$.
+
+\section{The pattern}\label{pattern}
+Now we say how copies of $X$ are glued. The plan: put $K$ into some closed $n$-manifold $J$, with no regard to curvature. Then replace every $2$-cell of $J$ that is not in $K$ by a large surface. This makes all links large, and $K$ stays as it is.
+
+\hd{A closed manifold around $K$.} We say that $K$ is \emph{full} in a cell complex $J$ if every cell of $J$ meets $K$ in one simplex of $K$ or not at all.
+
+\begin{lemma}\label{J}
+For every $n\ge4$ there is a closed PL $n$-manifold $J$, divided into cells, that contains $K$ as a full subcomplex.
+\end{lemma}
+\begin{proof}
+For $i=0,1,2$ take a circle $C_i$ whose vertices carry the values
+\[ 0,\,+1,\,0,\,-1,\,0,\,+1,\,0,\,-1,\,\dots \]
+in turn, with an even number of zeros, at least $p^3$, and let $Q_i$ be some of the zeros. The join $C_0*C_1*C_2$ is a triangulated $5$-sphere. Let $\varphi$ be the function on it that is linear on each simplex and has the given values at the vertices, and let $J_0=\{\varphi=0\}$ (Figure \ref{figJ}). Every edge of $C_i$ has a zero, so a simplex of the join has at most three vertices with values $\ne0$. If both signs occur, one of them occurs only once. Then the simplex meets $J_0$ in a simplex, whose vertices are the zeros and the midpoints of the edges from $+1$ to $-1$. So $J_0$ is a simplicial complex.
+
+\emph{$J_0$ is a closed PL $4$-manifold.} Near each of its points it is the graph of a function on $\RR^4$. To see this, we use the barycentric coordinates $x_v$ in the $5$-sphere. Let $z\in J_0$. Suppose first that the simplex of $z$ has a vertex $q$ with the value $0$, say $q\in C_0$. Let $v_+$ and $v_-$ be its neighbours on $C_0$, with the values $+1$ and $-1$; they are not adjacent. A point in the open star of $q$ is given by the number $u=x_{v_+}-x_{v_-}$ and by its coordinates $y$ at the vertices of $\Sigma=C_1*C_2$. Let $\abs y$ be the sum of the coordinates $y$, and $\varphi(y)$ the sum of the coordinates times the values. The possible $y$ form an open set in the cone over the $3$-sphere $\Sigma$, which is an $\RR^4$. There $\varphi=u+\varphi(y)$, so $J_0$ is the graph $u=-\varphi(y)$. If the simplex of $z$ has no such vertex, it has a vertex $v_+$ with the value $+1$ and a vertex $v_-$ with the value $-1$. The link of the edge $v_+v_-$ is again a $3$-sphere. Let $y$ be the coordinates at its vertices. In the open star of the edge $J_0$ is the graph $x_{v_+}=\frac12(1-\abs y-\varphi(y))$.
+
+\emph{$K$ is there.} The simplices on zeros form a subcomplex $Z$ of $J_0$. It contains $K$, since the vertices of a simplex of $K$ have different colours. A cell of $J_0$ meets $Z$ in one simplex or not at all. The only simplices of $Z$ that have all vertices in $K$ and are not in $K$ are triangles $abc$ with $(abc)^{-1}(0)\notin\ell$, because $K$ has all edges between different colours. Put a new vertex in the middle of each such triangle, and divide each cell that contains the triangle into cones from this vertex. (No cell contains two of them.) Now each cell is an old cell $\tau$ that contains no such triangle, or a new vertex, or the cone from a new vertex over such a $\tau$. The cone meets $K$ where $\tau$ does. And $\tau$ meets $Z$ in one simplex or not at all; the vertices of this simplex that are in $K$ span a simplex of $K$. So $K$ is full.
+
+For $n>4$ take $J=J_0\times S^{n-4}$, with the products of the cells of $J_0$ and those of some cell structure of the sphere, and $K\times\{\text{vertex}\}$.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[scale=1,line join=round,every node/.style={font=\footnotesize}]
+\begin{scope}
+\draw[thick] (0,0) circle (1.15);
+\foreach \k/\t in {0/+,1/0,2/-,3/0,4/+,5/0,6/-,7/0}{
+ \if\t0 \filldraw[fill=sky,draw=deep] (45*\k:1.15) circle (3.2pt);\node at (45*\k:1.5) {$0$};
+ \else \fill (45*\k:1.15) circle (1.6pt);\node at (45*\k:1.5) {$\t$};\fi}
+\node[align=center] at (0,-2.05) {the circle $C_i$; the vertices of $K$\\ of colour $i$ are zeros};
+\end{scope}
+\begin{scope}[shift={(6.6,0)}]
+\coordinate (p) at (0,1.5);\coordinate (m) at (0,-1.5);
+\foreach \x/\u in {-1.8/.35,-1.1/-.35,-.35/.3,.45/-.3,1.15/.4,1.8/0}{\draw[black!35] (m)--(\x,0)--(p);}
+\draw[thick] (-1.8,0)--(1.8,0) node[right]{$\Sigma=C_1*C_2$};
+\draw[deep,very thick] plot[smooth,tension=.6] coordinates {(-1.38,.35) (-.84,-.36) (-.28,.3) (.36,-.3) (.84,.4) (1.8,0)};
+\fill (p) circle(1.6pt) node[above]{$+$};\fill (m) circle(1.6pt) node[below]{$-$};
+\node[deep,right] at (.95,.62) {$\varphi=0$};
+\node[align=center] at (.2,-2.35) {the link of a zero $q\in C_0$: every way from $-$ to $+$\\ crosses $J_0$ exactly once};
+\end{scope}
+\end{tikzpicture}
+\caption{A $4$-manifold that contains $K$: the set $\varphi=0$ in the $5$-sphere $C_0*C_1*C_2$.}\label{figJ}
+\end{figure}
+
+\hd{Large surfaces.} A \emph{coloured surface} is a compact surface made of triangles, whose vertices have the colours $0,1,2$ so that each triangle has all three. Its boundary circles read cyclic words in the colours in which neighbours are different.
+
+\begin{lemma}\label{F}
+Let $\omega$ be a cyclic word of length $\ge2$ in $0,1,2$ in which neighbours are different. There is a coloured surface $F(\omega)$ with exactly five boundary circles, which all read $\omega$, such that every vertex, inside or on the boundary, lies in at least $8$ triangles.
+\end{lemma}
+\begin{proof}
+First we make a disc $B$. Start with a circle that reads $\omega$. Glue a triangle to each edge, on the inner side, and fill the angle at each vertex with further triangles, so that at least $8$ triangles meet there. The free edges form a new circle, and it again reads a word in which neighbours are different. Fill it: if three consecutive colours are all different, glue a triangle to the two edges between them; the circle gets shorter by one. If there are no three such colours, the word alternates between two colours; close the circle by the cone from a vertex of the third colour. Now $B$ is a coloured disc, and each vertex on its boundary lies in at least $8$ triangles. Let $b_1,\dots,b_k$ be the inner vertices. Clearly $k\ge2$, and each lies in at least two triangles.
+
+Choose $a_1,\dots,a_k\in\ZZ/5$, none of them $0$, with $a_1+\dots+a_k=0$. As $k\ge2$, this is possible. The first homology of $B$ without the points $b_j$ is free on the small circles around them, and the boundary of $B$ is their sum. Send the $j$th circle to $a_j$. This defines a cyclic covering of degree $5$. Over the boundary it is trivial, since the sum is $0$: there are five circles that read $\omega$. Over $b_j$ we put in one point; it lies in five times as many triangles as $b_j$, so in at least $10$. This is $F(\omega)$.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[scale=1,line join=round,every node/.style={font=\footnotesize}]
+\begin{scope}
+\foreach \k in {0,...,4}{
+ \coordinate (o\k) at (90+72*\k:1.75);
+ \foreach \j in {0,...,5}{\coordinate (i\k\j) at (90+72*\k-30+12*\j:.98);}}
+\foreach \k/\l in {0/1,1/2,2/3,3/4,4/0}{
+ \filldraw[fill=sky!80,draw=deep] (o\k)--(o\l)--(i\k5)--cycle;
+ \foreach \j/\q in {0/1,1/2,2/3,3/4,4/5}{\filldraw[fill=sky!35,draw=deep!70] (o\k)--(i\k\j)--(i\k\q)--cycle;}
+ \filldraw[fill=sky!35,draw=deep!70] (o\l)--(i\k5)--(i\l0)--cycle;}
+\draw[very thick] (o0)--(o1)--(o2)--(o3)--(o4)--cycle;
+\foreach \a in {10,100,170,240,310}{\fill[warm] (\a:.5) circle(1.3pt);}
+\foreach \k in {0,...,4}{\foreach \j in {0,...,5}{\fill[warm] (i\k\j) circle(1.3pt);}}
+\node at (0,0) {$B$};
+\node[align=center] at (0,-2.2) {the disc $B$: many triangles at each boundary\\ vertex; the inner vertices are branch points};
+\end{scope}
+\draw[->,thick] (4.15,0)--node[above]{$5:1$} (3.05,0);
+\begin{scope}[shift={(6.9,0)}]
+\fill[sky!45] (0,0) circle (1.5);
+\draw[deep] (0,0) circle (1.5);
+\foreach \k in {0,...,4}{\filldraw[fill=white,draw=black,very thick] (90+72*\k:.98) circle (.3);\node at (90+72*\k:.98) {\scriptsize$\omega$};}
+\foreach \x/\y in {0/.12}{\begin{scope}[shift={(\x,\y)}]\draw[deep] (-.27,.05) to[bend right=50] (.27,.05);\draw[deep] (-.19,-.03) to[bend left=45] (.19,-.03);\end{scope}}
+\node[align=center] at (0,-2.2) {the surface $F(\omega)$ with five boundary\\ circles and many handles (sketch)};
+\end{scope}
+\end{tikzpicture}
+\caption{Every $2$-cell outside $K$ is replaced by such a surface.}\label{figF}
+\end{figure}
+
+\hd{The gluing.} The vertices of $K$ have colours. Give the other vertices of $J$ any colours. Divide the edges of $J$ that are not in $K$, where this is necessary, by new coloured vertices, so that neighbours always have different colours. Then the boundary of every $2$-cell $\Pi$ of $J$ reads a word $\omega_\Pi$. Let $F_\Pi=F(\omega_\Pi)$ if $\Pi$ is not in $K$. If $\Pi$ is a triangle of $K$, let $F_\Pi$ consist of five copies of this triangle. In both cases $F_\Pi$ has five boundary circles, each a copy of $\partial\Pi$. We number them by $m=1,\dots,5$.
+
+A \emph{chamber} is a sequence $c=(\delta,\sigma_2,\sigma_3,\dots,\sigma_n)$, where $\sigma_2\subset\sigma_3\subset\dots\subset\sigma_n$ are cells of $J$, $\dim\sigma_j=j$, and $\delta$ is a triangle of $F_{\sigma_2}$. Let $\Ch$ be the finite set of chambers. Each type $a\in\{0,\dots,n\}$ moves every chamber $c$ to another one, $a\cdot c$:
+\begin{itemize}
+\item For $a\ge3$ replace $\sigma_a$ by the other $a$-cell between $\sigma_{a-1}$ and $\sigma_{a+1}$ (for $a=n$: by the other $n$-cell that contains $\sigma_{n-1}$). In a closed manifold there is exactly one.
+\item For $a\le2$ cross the side of $\delta$ that is opposite to its vertex of colour $a$. If the side is inside $F_{\sigma_2}$, we get another triangle of $F_{\sigma_2}$. If it is on the boundary circle with number $m$, on the edge $\sigma_1$ of $J$, then replace $\sigma_2$ by the other $2$-cell between $\sigma_1$ and $\sigma_3$, and enter its surface at the same place of the circle with the same number $m$.
+\end{itemize}
+Clearly $a\cdot(a\cdot c)=c\ne a\cdot c$. Now let
+\[ P=(X\times\Ch)/\!\sim,\qquad (x,c)\sim(x,a\cdot c)\ \text{ if $x$ lies on a face of type $a$.} \]
+This is a compact space with a metric glued from hyperbolic polytopes.
+
+\section{The links}\label{links}
+\hd{What the links are.} Let $x\in X$ lie on faces of the types in $T$. For a chamber $c$ take one copy of the simplex $\Delta_T$ for each chamber that can be reached from $c$ by moves in $T$. Glue the copies of $c'$ and $a\cdot c'$ along the face opposite to the vertex $a$. Call the result $R_T(c)$. The link of $P$ at the point $(x,c)$ is $S^{n-\abs T-1}*R_T(c)$. By Lemma \ref{X}(b), $T$ does not contain all of $0,1,2$.
+
+\begin{proposition}\label{R}
+If $T$ does not contain all of $0,1,2$, then $R_T(c)$ is a PL sphere, and it is $\CAT(1)$, for $\theta=\pi/4$ and for $\theta=3\pi/4$.
+\end{proposition}
+
+So all links of $P$ are PL spheres and $\CAT(1)$. Hence $P$ is a closed PL $n$-manifold of curvature $\le-1$. For the proof we need one lemma. It says when a sphere is large although its cells are filled in the simplest way.
+
+\hd{Large links from large graphs.} For a cell $\Pi$ of a complex let $C_{>\Pi}$ be the all-right complex whose vertices are the cells that contain $\Pi$ properly and whose simplices are the chains of such cells. It subdivides the link of $\Pi$. It is flag, so $\CAT(1)$ by \ref{B2}.
+
+Let $S$ be a finite complex made of cells; here a closed cell may be any ball whose boundary is a union of cells. Let $G$ be its $1$-skeleton, with a length for every edge. (Where an edge is long, divide it into pieces shorter than $\pi$.) For a cell $\Pi$ of dimension $\ge2$ let $G_\Pi$ be the part of $G$ in $\Pi$, and choose a point $b(\Pi)$ inside $\Pi$. Divide each such cell into cones from $b(\Pi)$ over its boundary, by increasing dimension. The pieces are the joins of a piece of an edge of $G_{\Pi_1}$ with the simplex on $b(\Pi_1),\dots,b(\Pi_r)$, for chains $\Pi_1\subset\dots\subset\Pi_r$. Give them the metric in which this simplex is all-right and the join is the spherical one. Call the resulting spherical complex $L(S)$.
+
+\begin{lemma}\label{large}
+Suppose that
+\begin{enumerate}[label=\textup{(L\arabic*)}]
+\item\label{L1} every closed geodesic of $G$ has length at least $2\pi$;
+\item\label{L2} a local geodesic in $G$ that is shorter than $\pi$ and has both ends in a cell $\Pi$ of dimension $\ge2$ lies in $\Pi$.
+\end{enumerate}
+Then $L(S)$ is $\CAT(1)$, and the links in $L(S)$ of those vertices of $L(S)$ that lie on $G$ are flag.
+\end{lemma}
+\begin{proof}
+Induction on $\dim S$. If $\dim S\le1$, then $L(S)=G$, and \ref{L1} suffices.
+
+\emph{The links of the vertices are $\CAT(1)$.} The link of a vertex $\Pi$ of $S$ is $C_{>\Pi}$. (Here the edges at $\Pi$ are vertices of $C_{>\Pi}$.) The link of a point inside an edge $\Pi$ is $S^0*C_{>\Pi}$. Both are flag. The link of $b(\Pi)$ is $L(\partial\Pi)*C_{>\Pi}$. The boundary $\partial\Pi$ inherits \ref{L1} and \ref{L2}, so $L(\partial\Pi)$ is $\CAT(1)$ by induction. By \ref{B1} it remains to show that $L(S)$ has no closed geodesic $\gamma$ of length less than $2\pi$. Suppose there is one.
+
+\emph{Stars.} The open star of $b=b(\Pi)$ is the open ball of radius $\pi/2$ around $b$, and the closed star is the spherical cone over the link of $b$. So the closed star is $\CAT(1)$ and does not contain $\gamma$. Where $\gamma$ enters the open star, it runs through $b$ on two radii, or we can unroll the cone along $\gamma$ and see an arc of a great circle in a hemisphere. In both cases it crosses the star on an arc of length exactly $\pi$ (Figure \ref{figL}). Outside of all open stars there is only $G$.
+
+\emph{The stars that $\gamma$ meets.} By \ref{L1}, $\gamma$ is not in $G$, so it meets an open star. If it meets those of $b(\Pi)$ and $b(\Pi')$, two arcs of length $\pi$ overlap, since $\gamma$ is shorter than $2\pi$. So the two open stars meet, and one of $\Pi,\Pi'$ contains the other. Hence the cells whose open stars $\gamma$ meets form a chain $\Pi_1\subset\dots\subset\Pi_r$. A point of $\gamma$ in one of these stars lies in a piece whose vertices $b(\,\cdot\,)$ belong to this chain, so in the closed star of $b(\Pi_r)$. So the part of $\gamma$ outside the closed star of $b(\Pi_r)$ consists of arcs in $G$. Their ends lie in $G_{\Pi_r}$, and they are shorter than $\pi$, because $\gamma$ also has an arc of length $\pi$. By \ref{L2} these arcs lie in $\Pi_r$, so in the closed star after all. Thus $\gamma$ lies in the closed star of $b(\Pi_r)$, a contradiction.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[scale=1,line join=round,every node/.style={font=\footnotesize}]
+\filldraw[fill=sky!50,draw=deep] (0,0) circle (1.4);
+\fill[deep] (0,0) circle (1.6pt) node[below]{$b(\Pi_r)$};
+\draw[warm,very thick] (190:1.4) to[bend left=38] node[above,black]{length $\pi$} (350:1.4);
+\draw[warm,very thick] (350:1.4) .. controls (2.4,-.75) and (2.6,.9) .. (45:1.4);
+\node[right,align=left] at (2.35,.15) {a short cut in the graph $G$, shorter than $\pi$,\\ with both ends in $\Pi_r$: excluded by (L2)};
+\draw[black!60,->] (-2.9,.75) node[left,align=right]{open star of $b(\Pi_r)$,\\ a ball of radius $\pi/2$} -- (150:1.25);
+\end{tikzpicture}
+\caption{A closed geodesic shorter than $2\pi$ would have to leave a star and come back through $G$.}\label{figL}
+\end{figure}
+
+\begin{proof}[Proof of Proposition \ref{R}]
+First let $T=\{i,j,3,\dots,n\}$ with two different $i,j\le2$. For this $T$ we show the proposition, and also that the links of the vertices $i$ and $j$ of $R_T(c)$, which are all-right, are flag. This is enough. For let $T'\subset T$. Then $R_{T'}(c)$ is the link of a simplex of $R_T(c)$, so it is a PL sphere. If $T'$ contains $i$ and $j$, it is this link also as a metric space, and links in $\CAT(1)$ complexes are $\CAT(1)$. If not, $R_{T'}(c)$ is all-right, and it is a link in the link of a vertex $i$ or $j$. Links in flag complexes are flag, so it is $\CAT(1)$ by \ref{B2}.
+
+Let $y$ be the vertex of $\delta$ of the third colour. The moves $i$ and $j$ go around $y$ from triangle to triangle, and each triangle contributes an edge of length $\theta$. The vertex $a\ge3$ of a copy of $\Delta_T$ stands for the cell $\sigma_a$. There are three cases. In each of them $R_T(c)$ subdivides a complex that is made from links in $J$ by joins and suspensions. As $J$ is a PL manifold, it is a PL sphere.
+
+\emph{Case 1: $y$ is inside $F_{\sigma_2}$.} The triangles at $y$ form a circle of length at least $8\theta\ge2\pi$. The moves $a\ge3$ run through all chains above $\sigma_2$, since the link of $\sigma_2$ is a connected sphere. So $R_T(c)=(\text{circle})*C_{>\sigma_2}$, which is $\CAT(1)$ by \ref{B2}. The link of a vertex on the circle is $S^0*C_{>\sigma_2}$, which is flag.
+
+\emph{Case 2: $y$ is a new vertex inside an edge $\sigma_1$ of $J$}, on the circle number $m$. Then $\sigma_1$ and $m$ never change. Every $2$-cell $\sigma_2$ that contains $\sigma_1$ contributes the triangles of $F_{\sigma_2}$ at $y$. They form an arc of length at least $8\theta\ge2\pi$ from one direction of the edge to the other. So $R_T(c)=L(S)$. Here $S$ is the suspension of $\Lk(\sigma_1)$; it has two vertices, and its other cells are the suspensions of the cells of $\Lk(\sigma_1)$. All its edges have length $\ge2\pi$. Now \ref{L1} and \ref{L2} are clear.
+
+\emph{Case 3: $y$ is a vertex $w$ of $J$}, on circles with the number $m$. Then $w$ and $m$ never change, and we get all chains of cells that contain $w$. So $R_T(c)=L(S)$, where $S$ is the link of $w$ in $J$. An edge of $S$ is a corner of a $2$-cell $\sigma_2$ at $w$. Its length is $\theta$ if $\sigma_2$ is in $K$, and at least $8\theta\ge2\pi$ if not. If $w$ is not in $K$, \ref{L1} and \ref{L2} are clear again. If $w$ is in $K$, the edges of length $\theta$ form the graph $G_0=\Lk_K(w)\cong L$. It has no cycle with fewer than $8$ edges (Lemma \ref{linkL}).
+
+\ref{L1}: a closed geodesic contains an edge outside $G_0$ and is long enough, or it runs in $G_0$ and has at least $8$ edges of length $\theta\ge\pi/4$.
+
+\ref{L2}: suppose that a local geodesic of $G$, shorter than $\pi$ and with ends in $\Pi$, leaves $\Pi$. A part of it outside $\Pi$ goes from a vertex $u$ of $\Pi$ to a vertex $u'$ of $\Pi$ along whole edges. They are shorter than $\pi$, so they are in $G_0$, and there are at most three. If $u=u'$, there is a cycle with at most three edges in $G_0$. If $u\ne u'$, we use that $K$ is full in $J$: the cell $\Pi$ meets $G_0$ in one vertex or one edge. So $uu'$ is an edge of $G_0$ in $\Pi$, and together with it there is a cycle with at most four edges. Both are impossible.
+
+By Lemma \ref{large}, $R_T(c)$ is $\CAT(1)$ in Cases 2 and 3, and the links of its vertices $i$ and $j$ are flag.
+\end{proof}
+
+\hd{$K$ is convex in $P$.} Fix the number $m=1$. For every triangle $t$ of $K$ consider the triangles $D\times\{c\}$ in $P$, where $c=(\delta,\sigma_2,\dots)$ with $\sigma_2=t$ and $\delta$ the first copy of $t$. As $D$ lies on faces of all types $a\ge3$, they are one and the same triangle in $P$. A point on the side $s_i$ is glued according to the moves $i,3,\dots,n$, and these reach all chambers with the same edge of $K$ and $m=1$; in the same way a vertex $w$ of $K$ gives one point. So these triangles form a copy of $K$ in $P$, with its metric.
+
+\begin{proposition}\label{convex}
+The inclusion $K\subset P$ is locally an isometric embedding. So $\Gamma$ is a subgroup of $\pi_1(P_1)$, where $P_1$ is the component of $P$ that contains $K$.
+\end{proposition}
+\begin{proof}
+We show: directions of $K$ at a point have the same distance in the link of $K$ and in the link of $P$, or distance $\ge\pi$ in both. At a vertex $w$ the links are $G_0$ and $L(S)$ as in Case 3, with $\theta=\pi/4$. A geodesic in $L(S)$ between points of $G_0$ that is shorter than $\pi$ meets no open star of a $b(\Pi)$, since it would run in it on an arc of length $\pi$. So it runs in $G$, and in $G_0$, since the other edges have length $\ge2\pi$. Inside an edge $e$ of $K$ the link of $K$ is the suspension of a finite set, one point for each triangle of $K$ at $e$. The link of $P$ is the suspension of the all-right complex $C_{>e}$, and different $2$-cells are not adjacent in it, so they have distance $\ge\pi$. Inside a triangle the link of $K$ is a circle $S^1$ and that of $P$ is a join $S^1*R$. This proves the first sentence, and the second follows from \ref{B3}.
+\end{proof}
+
+\section{The end of the proof}\label{end}
+Replace $P$ by the component $P_1$. It is a closed PL manifold of curvature $\le-1$, which is (a).
+
+\hd{The universal cover.} $\tilde P$ is a $\CAT(-1)$ complex with finitely many shapes of cells, and a PL manifold. By a theorem of Davis and Januszkiewicz \cite[p.~348 and Theorem 3b.2]{DJ}, $\tilde P$ is homeomorphic to $\RR^n$ and its boundary at infinity to $S^{n-1}$ (the first part is due to Stone). This is (b).
+
+\hd{Smoothness.} For $n\le7$ every PL manifold of dimension $n$ has a smooth structure \cite[Theorem 2.2]{Milnor}. (At a first reading one may stop here.) Let $n\ge8$. We follow the way in which Davis and Januszkiewicz prove that hyperbolization keeps stable tangent bundles: $P$ is spread out over an open manifold $W$, and $W$ is so thin that nothing can obstruct a smooth structure on it.
+
+Let $H=D\times[0,1)^{n-2}$. The faces of this manifold with corners get types: $s_i\times[0,1)^{n-2}$ has type $i$, and where the $(a-2)$th coordinate of the second factor is $0$ we have type $a$, for $a=3,\dots,n$. Put $W=(H\times\Ch)/\!\sim$ with the same rule as for $P$. By Proposition \ref{R} this is a PL manifold without boundary. Shrinking the second factor to $0$ retracts it to a complex of dimension $2$. The obstructions to a smooth structure on $W$ lie in $H^{k+1}(W;\pi_k(PL/O))$ \cite{HM}. These groups are $0$, since $\pi_k(PL/O)=0$ for $k\le6$ and $W$ has no cohomology above degree $2$. So $W$ is smooth.
+
+Next, there is a smooth map $g:X\to H$ such that the preimage of the face of each type is the union of the faces of $X$ of this type, and $g$ is a product near the faces. One constructs it on the strata of $X$, the smallest first: near the boundary of a stratum it is given, and we extend it. This is possible, since for every $T$ the set of points of $H$ that lie on faces of exactly the types in $T$ is contractible, unless $T$ contains $0,1,2$; and then the stratum of $X$ is empty. Choose a smooth $h:X\to\RR^M$, constant in the normal directions near the faces, such that $(g,h):X\to H\times\RR^M$ is an embedding. Let $\nu$ be its normal bundle, with a tubular neighbourhood that is a product near the faces. Take the union over all chambers: the preimage of $X$ under $W\times\RR^M\to H\times\RR^M$ is $P$, and the preimage of the tubular neighbourhood is an open subset $U$ of $W\times\RR^M$, which is the total space of the bundle $\nu_P$ pulled back from $\nu$ by $P\to X$. So $U$ is smooth. Let $\xi$ be a vector bundle on $X$ with $\nu\oplus\xi$ trivial, of rank $k$. Then the topological manifold $P\times\RR^k$ is the total space of a vector bundle over $U$, so it has a smooth structure. By the product structure theorem of Kirby and Siebenmann \cite[Essay I, Section 5]{KS} the topological manifold $P$ has one too, as $n\ge5$. (We do not claim that it fits the polytopes.)
+
+\hd{No Riemannian metric.} Let $N$ be a complete Riemannian manifold of nonpositive sectional curvature. Its universal cover $Y$ is a Hadamard manifold (Cartan, Hadamard), and $\pi_1(N)$ acts on it by isometries, so that no element except $1$ has a fixed point. If $\pi_1(P)\subset\pi_1(N)$, then $\Gamma$ acts on $Y$ in this way too. By Proposition \ref{fix} it has a fixed point. So $\Gamma=1$. But $\Gamma$ is infinite. This proves (c) and Theorem \ref{main}. We have used only the group of $P$. So no manifold homotopy equivalent to $P$ has a complete Riemannian metric of nonpositive sectional curvature either.\qed
+
+\hd{Remark.} The construction works for every finite connected simplicial complex $K$ made of copies of $D$ whose vertices have three colours, such that every vertex and edge lies in a triangle and no vertex link has a cycle with fewer than $8$ edges. (In Lemma \ref{J} divide first the bad triangles and then the bad edges.) The group enters only at the very end.
+
+\section{What this builds on}\label{credit}
+\hd{Who asked, and what was known.} The question is the last one in \cite{DJL}. For $n\ge5$ that paper lists closed manifolds of curvature $\le-1$ without a Riemannian metric of negative curvature. They come from strict hyperbolization \cite{CD}. In those of its Section 2.4 the boundary at infinity is not a sphere. Those of Bartels, L\"uck and Weinberger \cite[Example 5.2]{BLW}, of dimension $4k\ge8$, have a sphere at infinity, but no smooth structure. In dimension $4$ the examples of \cite{DJL} have curvature $\le0$, and the proof uses knotted flat planes. Other obstructions for curvature $\le0$ in dimension $4$ are patterns of tori (Stadler \cite{Stadler}) and flat planes that are linked at infinity, though none is knotted (Sathaye \cite{Sathaye}). Farrell and Lafont \cite[Corollary 1.5]{FL} have, in every dimension $\ge8$, a closed smooth manifold with a metric of curvature $\le-1$ and an involution, such that either the manifold has no Riemannian metric of negative curvature, or the involution is not homotopic to an isometric involution of one. They write that they do not know which. This is the closest earlier result that we found. In dimension $\le3$ there is no closed example: there every closed manifold of the first kind also has a Riemannian metric of negative curvature, by the classification of surfaces and by geometrization.
+
+\hd{Another answer in dimension $4$.} Read for one given smooth structure, the question has another answer in dimension $4$. Let $M$ be one of the exotic $4$-spheres of OpenAI \cite[Theorem 1.1]{OA}: it is homeomorphic to $S^4$, and $M$ without an open ball has no smooth embedding in $S^4$. Let $X_0$ be a closed hyperbolic $4$-manifold. Verjovsky \cite[Corollary 25]{V} shows, under the hypothesis that the theorem of \cite{OA} holds, that $X_0\#M$ has no Riemannian metric of nonpositive sectional curvature. Now $X_0\#M$ is homeomorphic to $X_0$. Carry the hyperbolic metric over by a homeomorphism. Then $X_0\#M$ is a smooth manifold with a metric of curvature $\le-1$, and the boundary at infinity of its universal cover is $S^3$. (This last step is ours; \cite{V} does not mention the question.) But $X_0\#M$ is homeomorphic to a hyperbolic manifold. So it is no example if one reads the question up to homeomorphism, as \cite[p.~2]{DJL} do when they define Riemannian smoothings. The manifolds $P$ are examples in both readings: by (c), no manifold homotopy equivalent to $P$ has a complete Riemannian metric of nonpositive curvature. For $n\ge5$ we know of no example that is obtained by changing only the smooth structure. Whether a closed smooth manifold that is homotopy equivalent to a negatively curved one is negatively curved itself is an open problem of Farrell in the survey \cite[Problem 7.2]{Kas} of 2015.
+
+\hd{A closed manifold around a given complex.} For curvature $\le0$ this is known: a finite complex of curvature $\le0$ sits, totally geodesic and as a retract, in a closed PL manifold of curvature $\le0$. This is due to Hu \cite{Hu} and, in another form, to L.~Jones; see \cite[p.~335]{CD} and \cite[Theorem 12.8.1 and the notes to 12.8]{Davis}. If we make $K$ of flat triangles with equal sides, it has curvature $\le0$. So these theorems and Proposition \ref{fix} together give closed PL manifolds of curvature $\le0$ with property (c). Their cells are products with intervals, so they contain flat pieces. \emph{What seems to be new here is the curvature $\le-1$}, with the sphere at infinity and the smooth structure. We searched the web and the arXiv on 16 December 2026. We found no earlier manifold with all properties of Theorem \ref{main}, and for $n\ge5$ no earlier answer in either reading. We did not search MathSciNet.
+
+\hd{The obstruction} is not new. That a group with fixed points on all Hadamard manifolds is not the group of a complete manifold of nonpositive curvature is due to Gromov \cite{Gromov} and to Izeki and Nayatani \cite{IN}. Belegradek \cite[Section 12]{Bel} used it for closed aspherical manifolds without a complete metric of nonpositive curvature. Proposition \ref{fix} is a case of \cite[Theorem 2]{IN}, which goes back to Wang \cite{Wang}; the proof by repeated averaging is a discrete heat flow in the sense of Gromov. Groups of this kind with a stronger property, a fixed point on every complete $\CAT(0)$ space, are in Lupini \cite{Lupini}, who builds on a construction of OpenAI.
+
+\hd{The complex $K$} is a small variation of known ones. Its links are a part of the generalised quadrangle that Tits made from a conic. Similar triangle complexes are in \cite{BS} and \cite{CCKW}.
+
+\hd{The block $X$} is made as Charney and Davis made their hyperbolized cube \cite{CD}, by congruences for normal vectors; the idea goes back to Millson. Different here are the angles $\pi/4$ and $3\pi/4$ in three families of walls.
+
+\hd{Why not strict hyperbolization?} It replaces every cell, so it changes $K$ and its group. For suitable pieces the groups of the resulting closed manifolds are isomorphic to subgroups of some $SL_m(\ZZ)$ (Lafont and Ruffoni \cite[Theorem 1.2]{LR}). An infinite subgroup of $SL_m(\ZZ)$ has no fixed point in the Hadamard manifold $SL_m(\RR)/SO(m)$, because the stabilisers of points are finite. So $\Gamma$ is not a subgroup of such a group.
+
+\hd{Relatives.} Manning and Ruffoni \cite{MR} construct closed $3$-dimensional pseudomanifolds of negative curvature that contain locally convex subspaces whose groups have property (T). Avramidi, Okun and Schreve \cite{AOS} build closed aspherical manifolds out of compact ones by a reflection group trick that keeps the group hyperbolic.
+
+\hd{Two constructions.}\label{lean} The repository of this paper (\texttt{SauersML/group-approximation}) has two older proofs. One covers all $n\ge4$ with the same block $X$, but another pattern (\texttt{research/triangle-complexes-in-closed-cat-minus-one-manifolds-pf.md}); the pattern of Section \ref{pattern} is shorter. The other covers only $n=4$, but every finite $2$-dimensional complex of curvature $\le-1$ (\texttt{research/two-complex-cat-minus-one-closed-4-manifold-retract-pf.md}). It uses triangulations of the $3$-sphere without empty squares, after Przytycki and \'Swi\k{a}tkowski \cite{PS}.
+
+%LEANPAR-BEGIN
+\hd{What is checked in Lean, and what is not.} Checked, at commit \texttt{243ff7751}: the statement of the question; the fixed point theorem for the complex $K$ with $p=11$, for actions on complete $\CAT(0)$ spaces with Euclidean tangent spaces; and a labelling of the edges of this $K$ by $\ZZ/11$, with product $1$ around each triangle, that does not come from a function on the vertices, so that $\Gamma\ne1$. That a Riemannian manifold of nonpositive curvature gives such a space is written, but not yet checked. A formal proof of the case $n=4$ is written, but not yet checked. Its statement (c) is only about closed manifolds $N$. It follows the second of the two older proofs, not this paper; only the $4$-manifold around $K$ is found as in Lemma \ref{J}, as the zero set of a linear function on a join of three circles. It takes two published theorems as hypotheses: closed PL $4$-manifolds have a smooth structure, and the boundary at infinity of a $\CAT(0)$ $4$-manifold is a $3$-sphere (Lytchak, Nagano and Stadler \cite[Corollary 1.6]{LNS}). Sections \ref{block} to \ref{end} of this paper and all dimensions $n\ge5$ are not in Lean.
+%LEANPAR-END
+
+\hd{Sources.} We opened \cite{BLW,Bel,DJ,DJL,FL,IN,Kas,LNS,LR,Lupini,Milnor,OA,PS,V}, a draft of 2007 of \cite{Davis}, page 335 of \cite{CD}, and the note of Hu of 2006 that restates the theorem of \cite{Hu}; always only the passages that we use. Of \cite{AOS,MR,Sathaye,Stadler} we read only the abstracts. The numbers from \cite{Davis} are those of the draft, and those from \cite{Milnor} are those of the author's draft of 10 February 2011. We did not open the other works for this paper. The number from \cite{BH} is quoted from arXiv:2308.06880, Lemma 8.11, and that from \cite{KS} from the older proofs in the repository.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{AOS} G.~Avramidi, B.~Okun and K.~Schreve, Homology growth, hyperbolization, and fibering, \emph{Geom. Funct. Anal.} 34 (2024), 303--376, arXiv:2301.06112.
+\bibitem{BS} W.~Ballmann and J.~\'Swi\k{a}tkowski, On $L^2$-cohomology and property (T) for automorphism groups of polyhedral cell complexes, \emph{Geom. Funct. Anal.} 7 (1997), 615--645.
+\bibitem{BLW} A.~Bartels, W.~L\"uck and S.~Weinberger, On hyperbolic groups with spheres as boundary, arXiv:0911.3725.
+\bibitem{Bel} I.~Belegradek, Topology of open nonpositively curved manifolds, arXiv:1306.1256.
+\bibitem{BHC} A.~Borel and Harish-Chandra, Arithmetic subgroups of algebraic groups, \emph{Ann. of Math.} 75 (1962), 485--535.
+\bibitem{BH} M.~R.~Bridson and A.~Haefliger, \emph{Metric Spaces of Non-Positive Curvature}, Springer, 1999.
+\bibitem{CCKW} P.-E.~Caprace, M.~Conder, M.~Kaluba and S.~Witzel, Hyperbolic generalized triangle groups, property (T) and finite simple quotients, arXiv:2011.09276.
+\bibitem{CD} R.~Charney and M.~W.~Davis, Strict hyperbolization, \emph{Topology} 34 (1995), 329--350.
+\bibitem{Davis} M.~W.~Davis, \emph{The Geometry and Topology of Coxeter Groups}, Princeton University Press, 2008.
+\bibitem{DJ} M.~W.~Davis and T.~Januszkiewicz, Hyperbolization of polyhedra, \emph{J. Differential Geom.} 34 (1991), 347--388.
+\bibitem{DJL} M.~Davis, T.~Januszkiewicz and J.-F.~Lafont, $4$-dimensional locally CAT(0)-manifolds with no Riemannian smoothings, \emph{Duke Math. J.} 161 (2012), 1--28; quoted from arXiv:1002.4235v2 (24 February 2010).
+\bibitem{FL} F.~T.~Farrell and J.-F.~Lafont, Involutions of negatively curved groups with wild boundary behavior, arXiv:math/0405261.
+\bibitem{Gromov} M.~Gromov, Random walk in random groups, \emph{Geom. Funct. Anal.} 13 (2003), 73--146.
+\bibitem{HM} M.~W.~Hirsch and B.~Mazur, \emph{Smoothings of Piecewise Linear Manifolds}, Ann. of Math. Studies 80, Princeton, 1974.
+\bibitem{Hu} B.~Hu, Retractions of closed manifolds with nonpositive curvature, in: \emph{Geometric Group Theory}, de Gruyter, 1995, 135--147; restated in \emph{C. R. Math. Acad. Sci. Paris} 342 (2006), 253--257.
+\bibitem{IN} H.~Izeki and S.~Nayatani, Combinatorial harmonic maps and discrete-group actions on Hadamard spaces, \emph{Geom. Dedicata} 114 (2005), 147--188, arXiv:math/0410019.
+\bibitem{Kas} R.~Kasilingam, Smooth and PL-rigidity problems on locally symmetric spaces, arXiv:1510.04140.
+\bibitem{KS} R.~C.~Kirby and L.~C.~Siebenmann, \emph{Foundational Essays on Topological Manifolds, Smoothings, and Triangulations}, Ann. of Math. Studies 88, Princeton, 1977.
+\bibitem{LR} J.-F.~Lafont and L.~Ruffoni, Special cubulation of strict hyperbolization, arXiv:2206.03620.
+\bibitem{Lupini} M.~Lupini, Robust fixed points and finite classifying spaces: CAT(0) actions, Banach targets and group fillings, 16 October 2026, doi:10.5281/zenodo.23424960.
+\bibitem{LNS} A.~Lytchak, K.~Nagano and S.~Stadler, CAT(0) $4$-manifolds are Euclidean, \emph{Geom. Topol.} 28 (2024), 3285--3308, arXiv:2109.09438.
+\bibitem{MR} J.~Manning and L.~Ruffoni, Incubulable hyperbolic $3$-pseudomanifold groups, arXiv:2601.02655.
+\bibitem{Milnor} J.~Milnor, Differential topology forty-six years later, \emph{Notices Amer. Math. Soc.} 58 (2011), 804--809.
+\bibitem{OA} OpenAI, Exotic four-spheres detected by Khovanov homology, preprint, 4 December 2026.
+\bibitem{PS} P.~Przytycki and J.~\'Swi\k{a}tkowski, Flag-no-square triangulations and Gromov boundaries in dimension $3$, \emph{Groups Geom. Dyn.} 3 (2009), 453--468.
+\bibitem{Sathaye} B.~Sathaye, Link obstruction to Riemannian smoothings of locally CAT(0) $4$-manifolds, arXiv:1707.03433.
+\bibitem{Stadler} S.~Stadler, An obstruction to the smoothability of singular nonpositively curved metrics on $4$-manifolds by patterns of incompressible tori, arXiv:1312.2198.
+\bibitem{V} A.~Verjovsky, Conditional consequences of the proposed exotic four-spheres for four-manifolds and solenoids, arXiv:2612.09805v1 (6 December 2026).
+\bibitem{Wang} M.-T.~Wang, A fixed point theorem of discrete group actions on Riemannian manifolds, \emph{J. Differential Geom.} 50 (1998), 249--267.
+\end{thebibliography}
+\end{document}
