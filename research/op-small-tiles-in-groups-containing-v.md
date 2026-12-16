@@ -3,7 +3,8 @@ rg: 2
 id: op-small-tiles-in-groups-containing-v
 kind: claim
 title: In a group of homeomorphisms of the Cantor set containing V, any m elements lie in a tile of size at most 3^(m-1)
-distinct_from: [micro-supported-groups-are-monotileable]
+distinct_from:
+  micro-supported-groups-are-monotileable: that shows for a much larger class of groups that every finite set lies in some finite tile; this bounds the size of the tile, only for groups of homeomorphisms of the Cantor set that contain V.
 ---
 
 A finite subset `T` of a group `G` is a *tile* if `G` is a disjoint union of translates `Td`, `d ∈ D`. (With left translates one gets the same statement: pass to inverses.)

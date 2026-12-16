@@ -6,7 +6,7 @@ title: For some residually finite group G with property (T), the unrestricted wr
 distinct_from:
   kun-thom-nonsofic-wreath: that is the restricted wreath product over a coset space; this is the full regular wreath product, all functions on the group.
   regular-wreath-over-sofic-group-permanence: that says that the restricted regular wreath product of sofic groups is sofic; this says that the unrestricted one need not be.
-  brude-sasyk-amenable-quotient-permanence: that is the positive result when the acting group is amenable; this shows that for soficity and hyperlinearity amenable cannot be weakened to residually finite.
+  amenable-quotient-preserves-metric-approximability: that is the positive result for extensions with amenable quotient, so for wreath products whose acting group is amenable; this shows that for soficity and hyperlinearity amenable cannot be weakened to residually finite.
 ---
 **Notation.** `A ≀≀ G = A^G ⋊ G`, where `A^G` is the group of all functions `G -> A` and `(g·f)(x) = f(g^{-1}x)`.
 
