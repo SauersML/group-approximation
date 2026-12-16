@@ -17,4 +17,4 @@ distinct_from:
 
 **What it says.** A finite piece of a group can be out of reach for matrices of weight 1, however large they are, and one can write such a piece down. More weight helps; `tr|M|^3 <= 134` is always enough.
 
-**Limits.** `e_0` is not computed. Everything that is special about `2V`, above all that it is not hyperlinear, is taken from the page on the table. The proofs of that fact pass to a limit and give no number as they stand; made explicit they would give an extremely small one. A number for longer lists in `2V`, `10^(-9)`, is in `brin-2v-has-an-absolute-error-floor`. The number 134 is not optimised.
+**Limits.** `e_0` is not computed. Everything that is special about `2V`, above all that it is not hyperlinear, is taken from the page on the table. The proofs of that fact pass to a limit and give no number as they stand; made explicit they would give an extremely small one. Numbers for longer lists in `2V` are `10^(-1773)` for 374 explicit elements (`list-of-374-elements-has-an-explicit-floor`) and `10^(-9)` for a list that is not constructed (`brin-2v-has-an-absolute-error-floor`). The number 134 is not optimised.

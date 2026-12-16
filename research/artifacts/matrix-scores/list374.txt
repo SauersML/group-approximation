@@ -1,0 +1,3 @@
+equations 414 without sign 409 unknowns there 373 different elements 373 with 1: 374
+lengths {3} magic: [(0, ['p', 'y', 'py']), (0, ['(1 2)', 'p', 'sp']), (0, ['(3 4)', 'y', 'qy']), (0, ['sp', 'qy', 'z']), (1, ['(1 2)(3 4)', 'py', 'z'])]
+same element: []
