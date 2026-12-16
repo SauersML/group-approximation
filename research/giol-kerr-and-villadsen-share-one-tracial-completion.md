@@ -21,3 +21,14 @@ So the answer to Problem XXXV of Schafhauser, Tikuisis and White is yes (`stw99-
 
 **What this means.** The algebras in 1 can have a radius of comparison as large as one likes (Giol and Kerr, Theorem 2.2), those in 4 have radius zero, and the K-theory of the algebras is
 different too. The tracial completion sees nothing of this. For all these algebras it is one single object.
+
+**What was known, and what we add.** Most of this is in print.
+
+- G. A. Elliott and Z. Niu, [*Uniform measure equivalence relations, hyperfiniteness, and Cartan pairs*](https://arxiv.org/abs/2611.40364), arXiv 2611.40364, 30 November 2026, Remark 8.9: for a free minimal system of Giol and Kerr with positive radius of comparison they identify the tracial completion of the crossed product with that of a simple unital
+  AF algebra with the same trace simplex. They use the two theorems that we use too, Vaccaro ([arXiv 2604.24682](https://arxiv.org/abs/2604.24682), Theorem A) and the classification in
+  [arXiv 2310.20594](https://arxiv.org/abs/2310.20594), Theorem C. They do not say which simplex it is.
+- G. A. Elliott, C. G. Li and Z. Niu ([arXiv 2209.10649](https://arxiv.org/abs/2209.10649), Theorem 4.5): for the Villadsen algebras in question it is the Poulsen simplex. In Remark 4.7 they compare the systems of Giol and Kerr with
+  the full shift, whose simplex is the Poulsen simplex.
+
+We add one step: the invariant measures of the systems of Giol and Kerr form the Poulsen simplex (`shifts-with-moving-alphabet-have-poulsen-measures`). We did not know Remark 8.9 when we first
+wrote this page.

@@ -10,7 +10,7 @@ artifacts:
 
 **ESTABLISHED (2026-12-16)** by `stw35-yes-by-the-poulsen-simplex`. **Yes.** The two kinds of algebras even share one and the same tracial completion, `giol-kerr-and-villadsen-share-one-tracial-completion`. Both kinds have uniform property `Γ`,
 by A. Vaccaro ([arXiv 2604.24682](https://arxiv.org/abs/2604.24682), Theorem A). By the classification of tracially complete C\*-algebras ([arXiv 2310.20594](https://arxiv.org/abs/2310.20594), Theorem C) the completions are then
-determined by the simplex of traces. For the Villadsen algebras this is the Poulsen simplex (Elliott, Li and Niu, [arXiv 2209.10649](https://arxiv.org/abs/2209.10649), Theorem 4.5). What we add, and did not find in print, is that it is the
+determined by the simplex of traces. For the Villadsen algebras this is the Poulsen simplex (Elliott, Li and Niu, [arXiv 2209.10649](https://arxiv.org/abs/2209.10649), Theorem 4.5). That the completion of a crossed product of Giol and Kerr is the one of an AF algebra with the same trace simplex is in print: G. A. Elliott and Z. Niu, [*Uniform measure equivalence relations, hyperfiniteness, and Cartan pairs*](https://arxiv.org/abs/2611.40364), arXiv 2611.40364, 30 November 2026, Remark 8.9. They do not say which simplex it is. What we add, and did not find in print, is that it is the
 Poulsen simplex for the subshifts of Giol and Kerr as well: `shifts-with-moving-alphabet-have-poulsen-measures`. The exact words of the problem are: "Let A be a non-Z-stable crossed product from [187]. Is the tracial completion of A the same as the tracial completion of a Villadsen algebra of the first type?" What follows was written before we knew this.
 
 **Problem XXXV of Schafhauser--Tikuisis--White, arXiv:2506.10902.**  Is
