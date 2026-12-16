@@ -30,6 +30,10 @@ artifacts:
 equivalent to `H4` having some nontrivial sofic quotient
 (`base-two-exponential-permutations-iff-sofic-higman-quotient`).
 
+**The longer cycles are settled (2026-12-15).** `higman-groups-on-five-or-more-generators-are-sofic`: the same cyclic
+presentation on `k >= 5` generators gives a sofic group, for `BS(1,2)` and for all Baumslag--Solitar parameters. With
+`k <= 3` trivial, this group (`k = 4`) is the only one in Higman's family whose soficity is open.
+
 ## Attempts
 
 1. **Permutation reformulation (Helfgott--Juschenko; Kassabov--Kuperberg--Riley).**
@@ -158,3 +162,15 @@ equivalent to `H4` having some nontrivial sofic quotient
 6. **Amenable quotients.** *Open.* Helfgott--Juschenko: "It is not known whether
    it has amenable quotients" (l.261–262). Item 2 excludes elementary amenable
    ones.
+7. **Cutting the cycle and passing to derived subgroups (ga-higman, 2026-12-15).** *Settles `k >= 5`; stops here for an
+   exact reason.* The theorem `amalgams-with-retract-kernels-are-sofic` turns a pair of compatible amenable quotients of
+   the two halves into soficity of the whole amalgam, although the edge group is free.
+   - For `k >= 5` the cut `<a_1, a_3>` gets the image `Z wr Z` with `a_3` as the lamp from both halves
+     (`long-cyclic-amalgams-are-sofic`).
+   - For `k = 4` each half is a chain of two. The half `a -> b -> c` maps to an amenable group with edge image `Z wr Z` and
+     lamp `c`; the half `c -> d -> a` does the same with lamp `a`. The two do not match.
+   - No other choice of an elementary amenable edge image can work, by item 5. An amenable edge image that is not
+     elementary amenable would already contain a nontrivial cycle `a, b^m, c, d^m'` with relations of the same type
+     (`non-free-higman-edge-images-contain-bs1n-subgroups`). So for `k = 4` this method needs an amenable group with a
+     nontrivial Higman-type four-cycle as input. Whether one exists is the open question of item 6 in a weaker form.
+   - What is left for this line is a nonamenable edge image, for which no general permanence theorem is known.

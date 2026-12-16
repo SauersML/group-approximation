@@ -328,3 +328,8 @@ construction is currently known; nearby-spectrum mixing is also not covered.
     subgroups.  The natural next transfer, bounded `dim [K^0,K^0]` through
     the adjoint representation, meets unbounded highest weights.
     **Still OPEN.**
+
+**The longer cycles do not collapse (2026-12-15).** `higman-groups-on-five-or-more-generators-are-mf`: for every `k >= 5` the
+`k`-cycle version of `(HMF1)` is operator MF, so the analogue of `(HMF3)` is false for it. Those groups also have no
+nontrivial finite quotient, have generators of infinite order and contain the same copies of `BS(1,2)`. So a proof of
+`(HMF3)` must use that the cycle has length four. This does not decide `(HMF3)`.

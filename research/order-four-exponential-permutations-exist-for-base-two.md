@@ -106,3 +106,6 @@ this holds exactly when Higman's group `H4` has a nontrivial sofic quotient.
    `n = 3..29`. It equals `S_4(n)` at every such `n`, and some minimizer has
    `f^4 = id`. The relaxation enlarges the certificate class but does not lower the
    small-`n` minima.
+10. **Longer orders are settled (2026-12-15).** `order-k-exponential-permutations-for-k-at-least-five`: for base two and
+    every `k >= 5` such permutations with `f^k = id` exist for all large odd `n`. They do not exist for `k <= 3`. So order four
+    is the only open case for base two, and the counting heuristic of Attempt 1 gives the wrong answer for `k >= 5`.
