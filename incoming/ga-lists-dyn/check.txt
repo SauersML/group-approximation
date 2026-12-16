@@ -1,4 +1,0 @@
-# ga-lists-dyn, 2026-12-16 15:31: Two finitely presented groups that are retracts of each other and not isomorphic (draft)
-GroupApproximation.MutualRetracts.FreeProduct GroupApproximation.MutualRetracts.exists_conj_not_commute_coprod
-GroupApproximation.MutualRetracts.Group GroupApproximation.MutualRetracts.U.toProd_comp_ofProd GroupApproximation.MutualRetracts.U.isFinitelyPresented
-GroupApproximation.MutualRetracts.Main GroupApproximation.MutualRetracts.exists_retracts_of_each_other
