@@ -235,6 +235,8 @@ K sofic -> extreme/ergodic-centralizer model           (TKD20)
 
 is precisely the open step, not a consequence of component selection.
 
+**Added on 2026-12-16 (ga-harvest).** The two halves of this step differ. An extreme model exists for every infinite sofic group with property (T), see `sofic-group-without-extreme-sofic-embeddings`; only the ergodic centralizer is missing.
+
 ## 7. Research consequence
 
 The Prüfer tower and the dilation should now be treated as a completed

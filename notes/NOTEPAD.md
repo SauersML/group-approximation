@@ -6842,6 +6842,8 @@ faces are extreme but also exhibits decreasing closed faces with empty
 intersection, so no Krein--Milman compactness argument supplies an extreme
 point.
 
+**Correction (2026-12-16, ga-harvest).** Theorem 4.8 of arXiv:1402.5688 is about the action on the *invariant* sets only (Notation 4.4 there), so an extreme point need not have an ergodic centralizer. Every infinite sofic group with property (T) has extreme points: see `sofic-group-without-extreme-sofic-embeddings`. So the sentence that `Sof(K)` would have no extreme point is wrong. That `K` has no sofic embedding with an ergodic centralizer is not affected.
+
 The rigorous consequence is negative but useful: property (T) plus expander
 component selection does not prove the HKE conjecture for `K`.  The route
 
