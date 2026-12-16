@@ -12,6 +12,7 @@ title: Free Burnside groups of every finite rank are monotileable for every larg
 
 1. There is a number n_0 such that for every odd n ≥ n_0 and every finite m the group B(m, n) is monotileable.
 2. Let G be a torsion-free hyperbolic group that is not cyclic. There is a number n_0(G) such that for every odd n ≥ n_0(G) the group G/Gⁿ is monotileable.
+3. For B(m, n) with m ≥ 2 in part 1, and for all groups in part 2, three added elements are enough: every finite subset F lies in a tile F ∪ {z_1, z_2, z_3}.
 
 For m ≥ 2 these are infinite finitely generated groups in which all elements satisfy xⁿ = 1 (Novikov and Adian; for part 2 Ol'shanskii). They are not amenable (Adian, for free Burnside groups), and B(m, n) is not residually finite (Zelmanov, with the reduction of Hall and Higman). So the tiles do not come from finite quotients or from almost invariant sets. All finite subgroups of these groups are cyclic of order dividing n, so they do not come from large finite subgroups either.
 
@@ -20,6 +21,8 @@ For m ≥ 2 these are infinite finitely generated groups in which all elements s
 In a free group one would now say: a word without high powers is not trivial in B(m, n). But F may generate the whole group, and its elements may contain high powers themselves. The way out is to start later. Delzant and Gromov, and Coulon, obtain B(m, n) as the limit of hyperbolic groups G_0 → G_1 → G_2 → …, where G_j acts on a hyperbolic space X_j, with constants that do not depend on j, and each map X_j → X_{j+1} makes all distances at least 12 times smaller. So for large j the elements of F hardly move the base point of X_j, while the group G_j is still hyperbolic and not virtually cyclic. Seen in X_j, the walk consists of the long segments of z_1, z_2, z_3 only. Coulon's criterion for trivial elements works from the stage X_j on, and it says that a path without high powers is never closed.
 
 **Relation to infinite rank.** `burnside-groups-of-infinite-rank-are-monotileable` has a shorter proof for free products and infinite rank. It also shows that every countable group of exponent n lies in a countable monotileable group of exponent n. Together both pages cover all countable ranks.
+
+**A consequence.** Take F = {1, a, a², a⁶, a⁹} for a free generator a. The tile F ∪ {z_1, z_2, z_3} has at most eight elements, while in an amenable group a tile that contains such a set needs at least ten: `small-tiles-without-invariant-random-tilings`.
 
 **What it does not say.** The number n_0 is not computed. The tile is not explicit. For even exponents and for Tarski monsters nothing is said here.
 
