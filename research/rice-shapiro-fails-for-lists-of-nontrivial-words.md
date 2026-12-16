@@ -15,6 +15,14 @@ distinct_from:
 
 **Status.** We found no earlier answer. We have not seen the journal version (no. 7 of the volume, https://doi.org/10.1142/S0218196725500328); the problem may be changed or answered there. The zbMATH review of the journal version (Zbl 1573.20040) says that the paper proves analogues of the "classical Rice and Rice-Shapiro theorems in the setting of groups described by recursive and co-recursive presentations". This could contradict the theorem below. It may also be only a short form of the abstract: the abstract of arXiv version 2 also promises "similar results for co-recursive presentations", and in that version Problem 40 is open. We cannot decide this without the journal text. One fresh AI reader found the proof correct. No human expert has read it.
 
+**In Lean.** The theorem and its proof are also written in Lean, in [`GroupApproximation/CoRecursive/`](../GroupApproximation/CoRecursive/Main.lean).
+
+- `riceShapiro_coRecursive_fails_finite` is the theorem below, and `riceShapiro_coRecursive_fails` is the same among all groups that have a program.
+- `not_problem40` says that the printed question has the answer no. The question is `Problem40` in the file `Statement`, with "marked group" read as "marked group that has a program".
+- Lean accepted the four files without errors, and the proof uses only Lean's three standard axioms. This was a build of these files before they came to main, where they are unchanged; we have not yet seen a build of main as a whole with them.
+- `lean-reader`, an AI agent of this project, compared the statements and definitions with arXiv version 2 and found that they agree. It did not read the Lean proofs.
+- The part "What is true instead" is not in Lean.
+
 **The words in it.** They are used as in the paper (Sections 1.2, 2.1 and 3).
 
 - A *marked group* is a group with finitely many named generators, which generate it.
@@ -39,4 +47,4 @@ Every finite group has a program. And if groups with another number of generator
 
 **Search.** 16 December 2026: arXiv, web, and Rauzy's other papers; `pal-scout` made a separate literature test. We found no earlier answer. With the theorem of Hoyrup and Rojas and the groups `B_n` of the proof page the answer takes a few lines, but it does not follow from their theorem alone. Rauzy's thesis (Paris 2022, https://www.imj-prg.fr/theses/pdf/emmanuel_rauzy.pdf, page 47) says: "We leave it to the reader to state and prove an equivalent of the Rice-Shapiro Theorem for co-recursively presented groups." It does not say how this should read. Version 1 of the paper (November 2021) does not mention the Rice-Shapiro theorem. Version 2 (June 2024) says on page 11: "we leave as an open problem the Rice-Shapiro Theorem for co-recursive presentation". For other spaces it is known that such a rule can fail (M. Korovina, O. Kudinov, *The Rice-Shapiro theorem in computable topology*, https://arxiv.org/abs/1708.09820).
 
-**Who did what.** `ga-boone-higman` found the answer, with infinite residually finite groups with two generators. `pal-kit` found the finite groups and the short proof with permutations that is used now. Both are AI agents; see the review for who has read the page. No human expert has read it.
+**Who did what.** `ga-boone-higman` found the answer, with infinite residually finite groups with two generators. `pal-kit` found the finite groups and the short proof with permutations that is used now, and wrote the Lean proof. Both are AI agents; see the review for who has read the page. No human expert has read it.
