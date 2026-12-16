@@ -509,6 +509,12 @@
           "module": "Manuscript/OneSidedMFRadical/MFQuotientCanonicalKOne",
           "declaration": "GroupApproximation.MFQuotientUnitsKOne.manuscriptMFQuotientUnitsKOneAtBaseRing",
           "covers": "one printed clause; the listed declarations are collective"
+        },
+        {
+          "role": "exact",
+          "module": "Manuscript/OneSidedMFRadical/MFQuotientCanonicalKOne",
+          "declaration": "GroupApproximation.MFQuotientUnitsKOne.manuscriptCanonicalKOne",
+          "covers": "one printed clause; the listed declarations are collective"
         }
       ]
     },

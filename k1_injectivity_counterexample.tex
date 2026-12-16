@@ -26,6 +26,8 @@
 % verification of the prose or complete sentence-census coverage of the
 % manuscript.
 \newcommand{\leanverified}[2]{\ignorespaces}
+% a proper special case of the printed statement is proved in Lean
+\newcommand{\leanpartial}[2]{\ignorespaces}
 \allowdisplaybreaks
 \raggedbottom
 \emergencystretch=1.5em
@@ -463,7 +465,7 @@ Let $B$ be a trivialising open neighbourhood of $z$ in $N$.  The restriction
   H^{2r}\bigl(E|_B,\,E|_B \setminus 0\bigr)
 \]
 is injective.
-\leanverified{sec:hres}{GroupApproximation.CharClass.injective\_lixRes}
+\leanpartial{sec:hres}{GroupApproximation.CharClass.injective\_lixRes}
 \end{lemma}
 
 \begin{proof}

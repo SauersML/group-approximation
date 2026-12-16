@@ -114,12 +114,15 @@ EXACT_TARGETS: dict[str, tuple[str, str]] = {
     "prop:clifford-locally-rf": (
         "Sofic/CliffordWitnessSoficPrinted",
         "GroupApproximation.AmenableTraceTheorem.manuscriptCliffordLocallyRF"),
-    # `thm:mf-quotient-units` prints two badges: `manuscriptMFQuotientUnitsKOne`
-    # (the universal-property/MF/radical=commutator conjunction, quantified at
-    # R itself) and `manuscriptMFQuotientUnitsKOneAtBaseRing` (the "Equivalently"
-    # radical=commutator/quotient=K_1(R) reformulation, quantified over every
-    # n>=1).  Neither alone covers every clause at every printed n, so this is
-    # collective; see COLLECTIVE_CLAIMS.
+    # `thm:mf-quotient-units` prints three badges: `manuscriptCanonicalKOne`
+    # (every homomorphism from GL_n(R) to an MF group factors uniquely through
+    # the canonical map to K_1(R), whose kernel is the commutator subgroup and
+    # the MF radical, and K_1(R) is MF; for every n>=1),
+    # `manuscriptMFQuotientUnitsKOneAtBaseRing` (the "Equivalently"
+    # radical=commutator/quotient=K_1(R) reformulation, for every n>=1) and
+    # `manuscriptMFQuotientUnitsKOne` (the factorization at R itself, n=1).
+    # The clauses are spread over the badges, so this is collective; see
+    # COLLECTIVE_CLAIMS.
     "thm:mf-quotient-units": (
         "Manuscript/OneSidedMFRadical/MFQuotientUnitsKappaProof",
         "GroupApproximation.MFQuotientUnitsKOne.manuscriptMFQuotientUnitsKOne"),
@@ -265,7 +268,7 @@ COLLECTIVE_CLAIMS: set[str] = {
     # clause, and the unit-group-not-MF clause; no single one is the whole
     # corollary.
     "cor:one-sided-ring-maximal",
-    # `thm:mf-quotient-units` prints two badges as of 2026-09-09: see the
+    # `thm:mf-quotient-units` prints three badges as of 2026-12-16: see the
     # comment at its EXACT_TARGETS entry.
     "thm:mf-quotient-units",
 }
