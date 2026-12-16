@@ -21,7 +21,7 @@ For trees in which every vertex has `p` children, `p` a prime, one can take `g =
 
 That the Hanoi towers group is a regular branch group over its commutator subgroup is due to R. Grigorchuk and Z. Sunik, [arXiv:math/0601592](https://arxiv.org/abs/math/0601592), Theorem 1.1.
 
-**More pegs.** S. Saha, *The Hanoi Towers groups are branch*, [arXiv:2612.22862](https://arxiv.org/abs/2612.22862) (15 December 2026), proves by the abstract that the Hanoi towers group on `d` pegs is a branch group for every `d >= 4` as well. So the theorem applies to it: for a prime `d`, two powers can be commensurable only if `a = b mod d-1`. F. Cavalieri, M. E. Garciarena and M. Noce, [arXiv:2607.17739](https://arxiv.org/abs/2607.17739), study a family of relatives of the group on three pegs, many of them regular branch groups. Of both papers we have read only the abstracts, and neither abstract mentions commensurable powers.
+**More pegs.** S. Saha, *The Hanoi Towers groups are branch*, [arXiv:2612.22862](https://arxiv.org/abs/2612.22862) (version 1, 14 December 2026, a preprint), proves in Theorem 3.9 that the Hanoi towers group on `d` pegs is a branch group for every `d >= 4` as well. So the theorem applies to it: for a prime `d`, two powers can be commensurable only if `a = b mod d-1`. F. Cavalieri, M. E. Garciarena and M. Noce, [arXiv:2607.17739](https://arxiv.org/abs/2607.17739), study a family of relatives of the group on three pegs, many of them regular branch groups. Of the first paper we have read the abstract and Theorem 3.9, of the second only the abstract; neither abstract mentions commensurable powers.
 
 We found no earlier statement about powers of the Hanoi towers group (two web searches on 16 December 2026).
 
