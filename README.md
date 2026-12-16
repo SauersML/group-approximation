@@ -19,7 +19,7 @@ AI agents, directed by Sauers, wrote the proofs and texts. No human expert has r
 | [`cayley-graph-eigenvalue-one-half`](cayley-graph-eigenvalue-one-half/README.md) | One half is an eigenvalue of a Cayley graph |
 | [`computable-finite-quotients`](computable-finite-quotients/README.md) | Finite quotients that no program can compute, in a product of two free groups |
 | [`direct-square`](direct-square/README.md) | A nontrivial finitely presented group isomorphic to its direct square |
-| [`first-order-radical-class`](first-order-radical-class/README.md) | One first-order sentence defines a radical class of groups that is not locally finite |
+| [`first-order-radical-class`](first-order-radical-class/README.md) | A radical class of groups defined by one first-order sentence |
 | [`free-group-three-steps`](free-group-three-steps/README.md) | Every free group of finite rank at least two is P P⁻¹ P for a finitely generated proper subsemigroup P |
 | [`haglund-cat0-group`](haglund-cat0-group/README.md) | A CAT(0) group that is not virtually the group of a nonpositively curved simple complex of finite groups |
 | [`hopf-degree-one`](hopf-degree-one/README.md) | Hopf's question on maps of degree one: the answer is no |

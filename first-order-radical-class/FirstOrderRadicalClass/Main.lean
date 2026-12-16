@@ -18,6 +18,7 @@ The three conditions in `FirstOrderRadicalClass.InK` are written as one first or
 sentence `phi`. The class of groups in which `phi` holds is radical (`isRadical_phi`), closed under
 Cartesian products, contains a group that is not locally finite, namely `SL₂` over the field of
 rational functions over the field with two elements, and does not contain the group of order 2.
+In every group of the class every element generates a direct factor (`splitsOff_of_defined`).
 -/
 
 @[expose] public section
@@ -240,12 +241,24 @@ theorem not_defined_two : ¬ Defined.{u} {phi} (ULift.{u} (Multiplicative (ZMod 
 
 /-! ### The answer -/
 
+/-- In a group of the class every element generates a direct factor. -/
+theorem splitsOff_of_defined (G : Type u) [Group G] (h : Defined.{u} {phi} G) (g : G) :
+    SplitsOff g :=
+  ((defined_iff G).1 h).directProduct g
+
 /-- One first order sentence defines a radical class that is closed under Cartesian products,
-contains a group that is not locally finite, and is not the class of all groups. -/
-theorem strongAnswer : StrongAnswer.{u} :=
+contains a group that is not locally finite, and is not the class of all groups. In every group of
+this class every element generates a direct factor. -/
+theorem directFactorAnswer : DirectFactorAnswer.{u} :=
   ⟨phi, isRadical_phi, fun ι A _ h => defined_pi ι A h,
     ⟨Ex.{u}, inferInstance, defined_ex, not_isLocallyFinite_ex⟩,
-    ⟨ULift.{u} (Multiplicative (ZMod 2)), inferInstance, not_defined_two⟩⟩
+    ⟨ULift.{u} (Multiplicative (ZMod 2)), inferInstance, not_defined_two⟩,
+    fun G _ h g => splitsOff_of_defined G h g⟩
+
+/-- The same without the direct factors. -/
+theorem strongAnswer : StrongAnswer.{u} := by
+  obtain ⟨φ, h₁, h₂, h₃, h₄, _⟩ := directFactorAnswer.{u}
+  exact ⟨φ, h₁, h₂, h₃, h₄⟩
 
 theorem firstQuestion_of_strongAnswer : StrongAnswer.{u} → FirstQuestion.{u} := by
   rintro ⟨φ, h₁, _, h₃, h₄⟩

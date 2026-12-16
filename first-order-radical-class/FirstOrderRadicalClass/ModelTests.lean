@@ -17,6 +17,8 @@ Each definition is tried on a case where it holds and on one where it fails.
 * `Defined`: no sentence at all defines the class of all groups; a false sentence defines the empty class.
 * `IsRadical`: the class of all groups is radical; the class of groups with more than one element is not.
 * `IsLocallyFinite`: finite groups are locally finite; the infinite cyclic group is not.
+* `SplitsOff`: it holds for every element of the group of the example; in a commutative group it fails for
+  every element different from `1`.
 
 This file is not part of the statement.
 -/
@@ -77,5 +79,24 @@ theorem not_isLocallyFinite_int : ¬ IsLocallyFinite (Multiplicative ℤ) := by
     rw [toAdd_pow, toAdd_ofAdd, toAdd_one, nsmul_eq_mul, mul_one] at h1
     exact h1
   omega
+
+/-! ### Direct factors -/
+
+theorem splitsOff_ex (g : Ex.{u}) : SplitsOff g :=
+  splitsOff_of_defined Ex.{u} defined_ex g
+
+theorem not_splitsOff_of_comm {G : Type u} [Group G] (hc : ∀ x y : G, x * y = y * x) {g : G}
+    (hg : g ≠ 1) : ¬ SplitsOff g := by
+  rintro ⟨e, he⟩
+  have h₁ : g ∈ Subgroup.normalClosure ({g} : Set G) :=
+    Subgroup.subset_normalClosure (Set.mem_singleton g)
+  have h₂ : g ∈ Subgroup.centralizer (Subgroup.normalClosure ({g} : Set G) : Set G) :=
+    Subgroup.mem_centralizer_iff.2 fun x _ => hc x g
+  -- both `(g, 1)` and `(1, g)` go to `g`
+  have h₃ : e (⟨g, h₁⟩, 1) = e (1, ⟨g, h₂⟩) := by
+    rw [he, he]
+    exact (mul_one g).trans (one_mul g).symm
+  have h₄ := congrArg Prod.fst (e.injective h₃)
+  exact hg (congrArg Subtype.val h₄)
 
 end FirstOrderRadicalClass
