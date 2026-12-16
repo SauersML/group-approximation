@@ -1,13 +1,20 @@
 # A CAT(0) group that is not virtually the group of a nonpositively curved simple complex of finite groups
 
+**In short.** This package answers only the last sentence of Haglund's Problem 20, for complexes of
+*finite* groups with *complete* developments. The printed question names neither condition; without
+either one it has a trivial answer. The step from "nonpositively curved" to the property used in the
+Lean statement is quoted, not proved. No earlier answer was found in print, but one was close at hand:
+a theorem of Raghunathan of 1984, together with an easy splitting argument, seems to give one (see
+"What is not new"). No human expert has reviewed this work.
+
 A complex of groups is a way to describe a group that acts on a polyhedral complex: it records the
 quotient, the stabilizers of the cells, the inclusions between them, and certain *twisting elements*
 that measure how far the inclusions are from being compatible. It is *simple* if all twisting
 elements are trivial. Frédéric Haglund asked whether every CAT(0) group is, up to finite index, the
 fundamental group of a simple complex of groups that is nonpositively curved. The answer is no, for
 complexes of finite groups with complete developments; without these two conditions the question has a
-trivial answer. This package gives an explicit group and a complete proof in Lean 4, without any
-assumption from the literature.
+trivial answer. This package gives an explicit group and proves the Lean statement completely: it has
+no hypothesis taken from the literature.
 
 ## The question
 
@@ -67,7 +74,8 @@ elements `((2 - i) w, c)` form a subgroup `A`, the elements `((2 + i) w, c)` a s
 `P` with stable letter `t` and `t a t⁻¹ = φ(a)`. The element `z = (0, 1)` is central and has order 5.
 Modulo `z` this is one of the groups of Leary and Minasyan.
 
-1. **`z` lies in every subgroup of finite index.** Let `N` be normal of finite index with `z ∉ N`. If
+1. **`z` lies in every subgroup of finite index.** A subgroup of finite index without `z` contains a
+   normal one of finite index without `z`. So let `N` be normal of finite index with `z ∉ N`. If
    `(v, c) ∈ N`, then all commutators of `(v, c)` with elements of `P` are powers of `z` in `N`, so
    `ω(v, w) = 0` for all `w`, and 5 divides `v`. Conjugation by `t` replaces `v` by
    `v (2 + i)/(2 - i)`. By induction all powers of `2 - i` divide `v`, so `v = 0`. This is impossible,
@@ -98,6 +106,16 @@ to Deligne (1978). CAT(0) groups in which every subgroup of finite index has tor
 before, among others from Wise and from Sam Hughes (arXiv:2105.02847). The splitting in step 4 is
 close to folklore.
 
+**An answer was close at hand since 1984.** M. S. Raghunathan (*Torsion in cocompact lattices in
+coverings of Spin(2,n)*, Math. Ann. 266 (1984), 403-419; corrigendum Math. Ann. 303 (1995), 575-578)
+studied lattices in covering groups of `Spin(2,n)`. As Domingo Toledo quotes the theorem (*Projective
+varieties with non-residually finite fundamental group*, Publ. Math. IHÉS 77 (1993), page 104), every
+lattice in a certain covering contains a fixed infinite cyclic subgroup of the centre. Suitable
+quotients of cocompact lattices of this kind are CAT(0) groups with a nontrivial finite central subgroup inside
+every subgroup of finite index, and by the argument of steps 4 and 5 they seem to answer the question too. The
+agents of this project read Toledo's paper, but not Raghunathan's paper and not the corrigendum. What
+was not found in print is the link to Haglund's question and the example used here.
+
 An earlier proof of the same answer, in the notes of this project, uses the simple groups of Burger
 and Mozes. The proof here needs neither them nor any other deep theorem.
 
@@ -113,8 +131,9 @@ group, and the projective plane with trivial local groups has no CAT(0) developm
 ## How it was made
 
 The project is directed by Sauers. The mathematics, the Lean files and this text were written by AI
-agents (Claude, by Anthropic), running in Claude Code. A separate AI agent that had no part in the
-proof compared the statement with the printed question; its remarks on completeness and on the
-wording were taken over. No human expert has reviewed this work.
+agents (Claude, by Anthropic), running in Claude Code. Two separate AI agents that had no part in the
+proof compared the statement with the printed question and found no wrong definition; both found that
+the remarks had claimed too much for developments that are not complete, and this was corrected. No
+human expert has reviewed this work.
 
 Released under the Apache License 2.0; see [`LICENSE`](LICENSE).

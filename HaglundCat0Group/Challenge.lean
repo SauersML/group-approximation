@@ -63,7 +63,10 @@ isometries of `X` onto itself are Mathlib's. Defined here:
   small category without loops, as in [BH]. For a polyhedral complex it has one object for each
   cell and one arrow for each proper face of the cell, counted before gluing. `Y` need not be finite
   or connected.
-* **Finite local groups.** They are assumed to be finite, as they are for proper actions. This also
+* **Finite local groups.** They are assumed to be finite, as they are for proper actions. [FHT] use
+  this in the sentence before the problem: "if the fundamental group Γ of a complex of groups G(Y) is
+  virtually torsion-free, then G(Y) has a finite cover G(Y′) → G(Y) where all local groups of G(Y′)
+  are trivial", which fails for one point with local group `ℤ`. The assumption also
   makes the theorem weaker than a literal "yes", but without it the question has a trivial answer:
   every CAT(0) group is the fundamental group of the complex of groups over one point with that local
   group. The words in brackets are needed for a similar reason: every finitely presented group, and so

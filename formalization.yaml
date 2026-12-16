@@ -22,7 +22,10 @@ project:
     states the existence of such a group. In place of "nonpositively curved" it uses a property that
     all nonpositively curved complexes of groups with a complete development have, namely an action
     of the fundamental group on a complete CAT(0) space in which the stabilizers of points lie in
-    conjugates of local groups. Nothing is assumed from the literature. The proof uses the axioms
+    conjugates of local groups. That step is quoted and not proved in Lean; the Lean theorem itself has
+    no hypothesis taken from the literature. No earlier answer was found in print, but one was close at
+    hand: a theorem of Raghunathan (1984) on lattices in coverings of Spin(2,n), as quoted by Toledo
+    (1993), together with the splitting argument used here, seems to give one. The proof uses the axioms
     propext, Classical.choice and Quot.sound. This text was written by Claude (Anthropic).
   # People only. Never list an AI model, agent or tool in these two fields.
   authors: [Sauers]
@@ -45,14 +48,17 @@ sources:
       The answer was first written down in the notes of this project
       (research/cat0-group-that-is-never-a-simple-complex-of-groups.md on the main branch of
       SauersML/group-approximation), with a group built from the simple groups of Burger and Mozes.
-      The group used here and its proof date from 16 December 2026 and were first committed with this
-      package. Literature search, all by AI agents: several web searches up to 16 December 2026, with
+      The group used here and a proof on paper are on the main branch of the same repository since
+      commit c29997124 (16 December 2026, 17:31 UTC), in
+      research/finite-extensions-of-cat0-groups-virtually-simple.md; one AI reader redid its
+      calculations. Literature search, all by AI agents: several web searches up to 16 December 2026, with
       words such as "simple complex of groups", "CAT(0) group", "virtually", "twisting elements",
       "not virtually torsion-free", "commensurating HNN extensions", "finite central extension", "not
       residually finite"; the three papers that cite the problem list in Semantic Scholar, by title;
       the arXiv and Zenodo records of 2026 in the DataCite register. No earlier answer to the last
-      sentence of the problem was found. Most hits were judged by title or excerpt, and there was no
-      systematic search through all papers that cite the list.
+      sentence of the problem was found, but the theorem of Raghunathan listed below brings one within
+      easy reach. Most hits were judged by title or excerpt, and there was no systematic search through
+      all papers that cite the list.
 
   - title: "Problems on automorphism groups of nonpositively curved polyhedral complexes and their lattices"
     authors: ["Benson Farb", "Chris Hruska", "Anne Thomas"]
@@ -82,6 +88,20 @@ sources:
       The groups obtained here by dividing out the centre of order 5 belong to the family studied in
       this paper, which also proves that they are CAT(0) groups. The central extension and its use for
       the question are not taken from there.
+
+  - title: "Torsion in cocompact lattices in coverings of Spin(2,n)"
+    authors: ["M. S. Raghunathan"]
+    year: "1984"
+    type: paper
+    id: "https://eudml.org/doc/163865"
+    location: "Mathematische Annalen 266 (1984), 403-419; corrigendum 303 (1995), 575-578"
+    relationship: background
+    note: >-
+      Not read by us; known through Toledo, Projective varieties with non-residually finite fundamental
+      group, Publ. Math. IHES 77 (1993), page 104. As quoted there, every lattice in a certain covering
+      group contains a fixed infinite cyclic subgroup of the centre. Suitable quotients of such cocompact
+      lattices are CAT(0) groups with a finite central subgroup inside every subgroup of finite index, so
+      with the splitting argument of this package they seem to answer the question as well.
 
   - title: "Metric Spaces of Non-Positive Curvature"
     authors: ["Martin R. Bridson", "André Haefliger"]
@@ -139,12 +159,13 @@ fidelity:
 review:
   status: "agent-reviewed"
   notes: >-
-    On 16 December 2026 a separate AI agent compared the statement with the printed question and with
-    the definitions in the paper. Its verdict was "same with the stated limits". It found that the
-    remarks claimed too much for complexes whose development is not complete; the remarks were
-    corrected, and it has not read the corrected text. It did not check the proof, and it could not
-    compare the numbers of the definitions in the book of Bridson and Haefliger with the book. No human
-    expert has reviewed this work.
+    On 16 December 2026 two separate AI agents compared the statement with the printed question and with
+    the definitions in the paper. Their verdicts were "same with the stated limits" and, for complexes
+    of finite groups with a complete development, "stronger". Both found that the remarks claimed too
+    much for complexes whose development is not complete; the remarks were corrected, and neither has
+    read the corrected text. They did not check the proof, and they could not compare the numbers of the
+    definitions in the book of Bridson and Haefliger with the book. No human expert has reviewed this
+    work.
 
 alignment:
   namespace: HaglundCat0Group
