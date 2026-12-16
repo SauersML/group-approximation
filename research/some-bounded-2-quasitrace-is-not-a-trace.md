@@ -18,5 +18,5 @@ refuted. Through the equivalences on this graph, each of these concrete
 algebras carries a 2-quasitrace that is not a trace: the full C*-algebra of
 the free group `F_2`, the full C*-algebra of `PSL_2(Z)`, and the universal
 C*-algebra of three projections. Some AW*-factor of type `II_1` is not a von
-Neumann algebra. For exact C*-algebras Haagerup's theorem stands: there every
+Neumann algebra. Bruce Blackadar and Mikael Rørdam give an exposition of the proof of OpenAI, with background, in [*On the OpenAI resolution of the quasitrace problem for C*-algebras*](https://arxiv.org/abs/2612.08292), arXiv 2612.08292v1, 4 December 2026. Their version has better constants. By their paper neither text exhibits a nonlinear quasitrace. For exact C*-algebras Haagerup's theorem stands: there every
 2-quasitrace is a trace.
