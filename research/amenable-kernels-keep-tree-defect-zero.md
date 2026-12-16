@@ -16,9 +16,10 @@ distinct_from:
 > - one-relator groups, and groups with a reducible presentation without proper powers (Son);
 > - groups with a presentation in which every relator has a leading edge, with different generators (`leading-edges-save-2-cells`);
 > - free-by-cyclic groups, and all coherent finitely generated virtually RFRS groups of rational dimension at most two (`coherent-rfrs-2-groups-are-approximately-treeable`);
+> - all groups that are measure equivalent to such a group, for example all other lattices in the same locally compact group (`defect-zero-is-a-measure-equivalence-invariant`);
 > - subgroups and increasing unions of such groups, and extensions of such groups by amenable groups, on either side (the theorem below).
 >
-> *Known to have positive defect, so this method does not apply:* groups with `b_2^(2) > 0`, such as the product of two free groups of rank two; for some infinite groups with vanishing L2-Betti numbers, such as `SL_3(Z)`, a fixed share of the 2-cells always breaks too (`kazhdan-groups-have-positive-tree-defect`).
+> *Known to have positive defect, so this method does not apply:* groups with `b_2^(2) > 0`, such as the product of two free groups of rank two; every group in which a non-amenable subgroup commutes with another non-amenable subgroup; for some infinite groups with vanishing L2-Betti numbers, such as `SL_3(Z)`, a fixed share of the 2-cells always breaks too (`kazhdan-groups-have-positive-tree-defect`).
 
 *Broken* 2-cells, *reroutings* and the *tree defect* are defined in `broken-2-cells-at-least-second-l2-betti-number`.
 
