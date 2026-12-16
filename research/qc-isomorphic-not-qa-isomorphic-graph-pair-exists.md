@@ -20,6 +20,8 @@ perfect `qc`-strategy but no perfect `qa`-strategy.  Equivalently
 A(Iso(X,Y)) != 0,   and   no unital *-homomorphism A(Iso(X,Y)) -> R^U.
 ```
 
+**Second support (2026-12-16).** `binary-lcs-perfect-qc-strict-qa-gap-exists` now also follows from Brin's group `2V` instead of Liu's theorem, so this claim no longer depends on that theorem alone. That `2V` is not hyperlinear is proved in Lean (`GroupApproximation/TwoTapes/Solution.lean`); the reductions from groups to linear systems and graphs are cited and not in Lean.
+
 **Consequence.**  By `qc-qa-graph-gap-gives-non-ce-quantum-automorphism-group`
 such a pair gives a finite graph whose quantum automorphism group has
 non-Connes-embeddable Haar von Neumann algebra.

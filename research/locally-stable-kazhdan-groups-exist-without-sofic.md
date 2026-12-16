@@ -23,4 +23,6 @@ observed that if a nonsofic (nonhyperlinear) group exists, then the hypothesis "
 this to a specific simple, finitely presented group. Bradford's version 2 records the question as "answered in the negative" by them, and says that no example can be finitely presented. Both remarks need the word "sofic":
 `H` is finitely presented. When these papers were written no nonsofic group was known.
 
+**A second group.** `brin-2v-is-a-locally-stable-kazhdan-group` proves the same for Brin's group `2V`, without the preprints of Liu and Khanh. It rests on results of this repository on `2V`; the main one is proved in Lean.
+
 **Trust.** Nonsoficity of `H` is due to OpenAI. Nonhyperlinearity of `H` is deduced in this graph from a 2026 preprint of J. Liu, and finite presentation is from a 2026 preprint of H. V. Khanh; see `binary-leavitt-is-fp-simple-kazhdan-nonhyperlinear`, also for simplicity and property (T). The group is stable for a degenerate reason: it has no almost homomorphisms except trivial ones.

@@ -12,6 +12,6 @@ There is `n_0` such that for every `n ≥ n_0` every homomorphism from the Brin 
 
 **Not new.** For all large `n`, Theorem 1.4 of Sauer--Schesler, arXiv:2610.09524v2 (proved in the appendix by Fournier-Facio), says that `nV` is neither sofic nor hyperlinear nor MF. Since `nV` is simple, this is equivalent to the statement here. One difference in the proofs: the appendix deduces from property (T) of `nV` that `(n+1)V` is not MF; here it follows for `nV` itself. This node records it with a proof from the branching-pair criterion.
 
-**A stronger statement with another proof (2026-12-15).** `brin-groups-nv-have-only-trivial-matrix-models` gives this for every finite `n ≥ 2`, from results of this repository on `2V` (one theorem is enough), without property (T) and without `kazhdan-commutants-are-internal`.
+**A stronger statement with another proof (2026-12-15).** `brin-groups-nv-have-only-trivial-matrix-models` gives this for every finite `n ≥ 2`, from one theorem on `2V`, which is proved in Lean (`GroupApproximation/TwoTapes/Solution.lean`), without property (T) and without `kazhdan-commutants-are-internal`.
 
 **What the first proof rests on.** Property (T) of `nV` for large `n` (`brin-groups-nv-are-kazhdan-for-large-n`), a preprint whose proof one referee read here without finding a gap. The tracial part also rests on `kazhdan-commutants-are-internal`; the part on norm coronas does not. This proof gives no value of `n_0`, and nothing is said about small `n`.

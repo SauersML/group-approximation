@@ -24,6 +24,8 @@ distinct_from:
 **Trust.** For `A` with an element of order 2, and in item 2, the nonsofic half rests only on Kun and Thom, arXiv:2608.06222v3. The rest uses `kazhdan-compression-pairs-normalize-all-tracial-models`, hence
 the theorem of Liu and the normalization theorem of Thom. All are unrefereed preprints of 2026. The remaining argument is in `unrestricted-wreath-of-sofic-groups-can-be-nonsofic-proof`.
 
+The nonsofic half that needs only Kun and Thom is stated by itself at `unrestricted-wreath-of-sofic-groups-nonsofic-part`.
+
 **What it does not say.** Nothing about weakly sofic or linear sofic groups. It does not say which nonamenable `G` have this property. A free group
 does not have it: for abelian or finite `A`, for example `A = Z/2`, the group `A^G` is amenable, and for free `G` an extension with amenable kernel and quotient `G` is a graph of groups with amenable edge groups, so it is sofic.
 

@@ -20,11 +20,11 @@ over `C` use it. Each also needs a group that has no faithful, or no nontrivial,
 | Witness over `C` | Route | Why the group it needs has no such models |
 |---|---|---|
 | `EL_80(F_(2^20)[D])`, `D` a Kun--Thom double (the group of the manuscript) | `non-linear-sofic-group-via-elek` | commutants of Kazhdan groups are internal: Liu; Alekseev--Liu--Thom, arXiv:2609.37761 (`kazhdan-commutants-are-internal`), with Thom, arXiv:2609.27795 |
-| the unit group of the binary Leavitt algebra `L`, finitely presented and simple | `non-linear-sofic-group-via-binary-leavitt` | the same: the internality theorem with Thom, arXiv:2609.27795 |
-| `EL_m(F_(2^20)[2V])`, `2V` Brin's group, `m` large | `non-linear-sofic-group-via-brin-2v` | all tracial models of `2V` are trivial (`brin-2v-is-fp-simple-with-trivial-tracial-models`): two written proofs in this repository, checked by AI agents of the same program only; no property (T) |
+| the unit group of the binary Leavitt algebra `L`, finitely presented and simple | `non-linear-sofic-group-via-binary-leavitt` | the internality theorem, by an argument of this repository, checked by AI agents only, that does not use Thom's preprint (`leavitt-nonhyperlinear-from-internal-commutants`, then `binary-leavitt-units-not-char-zero-via-nonhyperlinear`) |
+| `EL_m(F_(2^20)[2V])`, `2V` Brin's group, `m` large | `non-linear-sofic-group-via-brin-2v` | all tracial models of `2V` are trivial (`brin-2v-is-fp-simple-with-trivial-tracial-models`), proved in Lean without assumptions |
 | the unit group of `L (x) L`, finitely presented and simple | `non-linear-sofic-group-via-leavitt-square` | it is simple and contains `2V`; the internality theorem gives it as well |
 
-So over `C` the statement stands if Elek's step is right and one of the two theorems on unitary models is right (the internality theorem together with Thom, arXiv:2609.27795, or the theorem on `2V`); the last witness then works in either case. If Elek's step fails, no witness over `C` remains, and the case of positive characteristic is not affected. That the two unit groups are finitely presented, and that the second is simple, is taken from claims that import a further preprint, Khanh, arXiv:2609.08428. Neither is needed for the root.
+So over `C` the statement stands if Elek's step is right and one of the two theorems on unitary models is right (the internality theorem, with the deduction in the second row, or the theorem on `2V`); the last witness then works in either case. Elek's step is not in Lean. If it fails, no witness over `C` remains, and the case of positive characteristic is not affected. That the two unit groups are finitely presented, and that the second is simple, is taken from claims that import a further preprint, Khanh, arXiv:2609.08428. Neither is needed for the root.
 
 The text below and the comparison lines above were written while this was open.
 

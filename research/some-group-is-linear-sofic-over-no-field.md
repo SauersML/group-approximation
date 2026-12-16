@@ -14,8 +14,8 @@ There is a countable group `W` such that for every field `K`, `W` does not embed
 distance.
 
 **What it rests on.** In positive characteristic: direct finiteness fails for some group algebra in every positive characteristic (Mghirbi--Douglas, arXiv:2611.04599, a preprint of 2026). In characteristic zero: the step from rank models to unitary models, from the manuscript *A group which is not linearly sofic*, written
-out in this graph, and one of two theorems on groups without unitary models. The route `some-group-is-linear-sofic-over-no-field-proof` uses `kazhdan-commutants-are-internal` (Liu; Alekseev--Liu--Thom, arXiv:2609.37761) together with Thom, arXiv:2609.27795, all preprints of 2026. The route `some-group-linear-sofic-over-no-field-via-brin-2v` uses
-`brin-2v-is-fp-simple-with-trivial-tracial-models`, a result of this repository with two written proofs, checked by AI agents of the same program only. None of these is refereed by a journal as far as we know.
+out in this graph, and one of two theorems on groups without unitary models. The route `some-group-is-linear-sofic-over-no-field-proof` needs `kazhdan-commutants-are-internal` (Liu; Alekseev--Liu--Thom, arXiv:2609.37761), preprints of 2026, and either the deduction from it, made in this repository, that the binary Leavitt unit group is not hyperlinear, or Thom, arXiv:2609.27795. The route `some-group-linear-sofic-over-no-field-via-brin-2v` uses
+that `2V` is not hyperlinear, which is proved in Lean without assumptions (`GroupApproximation/TwoTapes/Solution.lean`; see `brin-2v-is-fp-simple-with-trivial-tracial-models`). Both routes need the step from that manuscript, which is not in Lean. None of these is refereed by a journal as far as we know.
 
 **What it does not say.** The field is fixed along the ultraproduct. The group `W` may still have rank models over finite fields whose characteristic tends to infinity. That is the only
 way left for `W` to be weakly sofic through rank models, and excluding it for some group is

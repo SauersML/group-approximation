@@ -10,7 +10,11 @@ distinct_from:
   generalized-free-wreath-hyperlinearity-permanence: that proves permanence of hyperlinear duals under Kac free wreath products; this asks for a Kac quantum group whose dual is not hyperlinear.
 ---
 
-**OPEN.**  Find a finite simple graph `Z` such that `L^infinity(Qut(Z))`, the
+**ESTABLISHED (status line corrected on 2026-12-16)** by `non-ce-quantum-automorphism-group-from-qc-qa-graph-gap`, since `qc-isomorphic-not-qa-isomorphic-graph-pair-exists` is established. The text below was written while this was open.
+
+**Second support (2026-12-16).** `binary-lcs-perfect-qc-strict-qa-gap-exists` now also follows from Brin's group `2V` instead of Liu's theorem, so this claim no longer depends on that theorem alone. That `2V` is not hyperlinear is proved in Lean (`GroupApproximation/TwoTapes/Solution.lean`); the reductions from groups to linear systems and graphs are cited and not in Lean.
+
+Find a finite simple graph `Z` such that `L^infinity(Qut(Z))`, the
 von Neumann algebra of the Haar state on `O(Qut Z)`, admits no trace-preserving
 embedding into `R^U`.  Equivalently, the discrete dual of the Kac quantum group
 `Qut(Z)` is not hyperlinear.

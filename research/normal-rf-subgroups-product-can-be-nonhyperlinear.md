@@ -30,6 +30,8 @@ The diagonal copy of `G` has an orbit isomorphic to `G/Γ`, so `P` contains the 
 `kun-thom-wreath-family-is-not-hyperlinear`, hence on the theorem of Liu and the normalization theorem of Thom. These are unrefereed preprints of 2026. The step from them to this statement is short and
 is proved in full in `normal-rf-subgroups-product-can-be-nonhyperlinear-proof`.
 
+The nonsofic half is stated by itself at `normal-rf-subgroups-product-can-be-nonsofic`.
+
 **What it does not say.**
 - The other meaning of "sofic radical", the smallest normal subgroup with sofic quotient, is not affected. It exists for every countable group.
 - In our example `N_1` and `N_2` are not finitely generated: `N_1` maps onto `A/[A, G × 1]`, a direct sum of copies of `Z/2` indexed by the infinite set `G/Γ`. We do not know whether both can be finitely generated in another example.

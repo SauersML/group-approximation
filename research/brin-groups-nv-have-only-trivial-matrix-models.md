@@ -13,6 +13,6 @@ distinct_from:
 
 Let `n >= 2` be finite. Every homomorphism from `nV` to the unitary group of a tracial ultraproduct of matrix algebras, or of `prod_k M_(d_k) / (+)_k M_(d_k)`, is trivial. So `nV` is not hyperlinear, not sofic and not MF.
 
-**What it rests on.** One theorem on `2V`, `brin-2v-trivial-maps-to-matrix-ideal-quotients`, covers both kinds of quotient; three AI agents of the same program refereed it. The other route uses `brin-2v-is-fp-simple-with-trivial-tracial-models`, which also follows from `brin-2v-tracial-collapse` (one review by an AI agent), and `brin-thompson-2v-is-not-mf` (we found no review file for its first route). No outside expert has checked any of these proofs. No property (T) and no internality theorem is used.
+**What it rests on.** One theorem on `2V`, `brin-2v-trivial-maps-to-matrix-ideal-quotients`, covers both kinds of quotient. It is proved in Lean (`GroupApproximation/TwoTapes/Solution.lean`) without assumptions. The step from `2V` to `nV` is not in Lean. The other route uses `brin-2v-is-fp-simple-with-trivial-tracial-models`, which also follows from `brin-2v-tracial-collapse` (one review by an AI agent), and `brin-thompson-2v-is-not-mf` (we found no review file for its first route). No property (T) and no internality theorem is used.
 
 **Earlier work.** For all large `n`, that `nV` is neither sofic nor hyperlinear nor MF is Theorem 1.4 of Sauer--Schesler, arXiv:2610.09524v2, proved in the appendix by Fournier-Facio, from property (T).

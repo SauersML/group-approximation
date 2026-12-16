@@ -29,8 +29,7 @@ uses Jihao Liu's internality theorem; its finite presentation is a separate
 input due to Huynh Viet Khanh. This does not claim a new proof of the
 published group-to-game reduction or literature priority for its application.
 
-**Second support (2026-12-15).** The route `binary-lcs-gap-from-brin-2v` uses Brin's group 2V instead of the Leavitt group. It rests on `brin-2v-is-fp-simple-with-trivial-tracial-models`, a result of this repository with two written proofs, checked by AI agents of the same program only,
-and not on Liu's theorem. Both routes share the reduction of Paddock and Slofstra.
+**Second support (2026-12-15).** The route `binary-lcs-gap-from-brin-2v` uses Brin's group 2V instead of the Leavitt group. It does not rest on Liu's theorem but on `brin-2v-is-fp-simple-with-trivial-tracial-models`. That `2V` has only trivial models of this kind is proved in Lean (`GroupApproximation/TwoTapes/Solution.lean`) without assumptions; the deduction from it here is not in Lean. Both routes share the reduction of Paddock and Slofstra.
 
 ## Constructive boundary
 

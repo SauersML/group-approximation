@@ -33,6 +33,8 @@ discussed below remain separate research tasks. Earlier wording about a
 missing compiler refers to those historical attempts, not to an additional
 obligation for the weak interface after the new negative seed.
 
+**Second support (2026-12-16).** `binary-lcs-perfect-qc-strict-qa-gap-exists` now also follows from Brin's group `2V` instead of Liu's theorem, so this claim no longer depends on that theorem alone. That `2V` is not hyperlinear is proved in Lean (`GroupApproximation/TwoTapes/Solution.lean`); the reductions from groups to linear systems are cited and not in Lean.
+
 By `re-oriented-lcs-compiler-gives-nonhyperlinear-group` this effectively
 yields an explicit nonhyperlinear solution group `Gamma_(M_*)` for a
 proof-search fixed-point machine `M_*`.  Taller--Vidick prove the stronger

@@ -21,7 +21,8 @@ Both proofs are characteristic free.
 - Theorem 7.4 sums scaled tensor powers `Theta^i` of the representation, so
   `rho(Psi(f)) = sum_i 2^-i rho(Theta^i(f))`.  Injectivity then uses only
   `rho(u (x) v) = rho(u) rho(v)` and invertibility of the images of group
-  elements.  The map is unital, since the construction adds an identity block.
+  elements.  The map is unital, although the theorem does not say so: each
+  `Theta^i` is a group homomorphism, so it sends the neutral element to `1`. The identity block has relative size `2^-k` and only fills up the dimension.
 - Proposition 2.8 uses `rk(I - ab) = rk(I - ba)`.  Over any field,
   `v -> bv` maps `ker(I - ab)` injectively onto `ker(I - ba)`, because
   `v = abv`.  It also uses `M_m(prod_omega M_n) = prod_omega M_(mn)`.

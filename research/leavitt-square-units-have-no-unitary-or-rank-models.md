@@ -24,8 +24,8 @@ Let `L = L_(F_2)(1,2)` and `U = (L (x) L)^x`.
 **What it rests on.**
 - Finite presentation, simplicity and acyclicity: `leavitt-square-unit-group-is-fp-simple-and-acyclic`, which imports a preprint of Khanh, arXiv:2609.08428, and a theorem of Ara and Cortinas. Of these, item 3 uses only that `U` is simple, and items 2 and 4 use nothing.
 - Property (T): `GL_4(L (x) L) = EL_4(L (x) L)`, from the same claim, and the theorem of Ershov and Jaikin-Zapirain, `elementary-groups-over-fg-rings-have-property-t`.
-- Item 3: `brin-2v-is-fp-simple-with-trivial-tracial-models`, a result of this repository with two written proofs, checked by AI agents of the same program only.
-- Item 4: that, and Elek's step from rank models to unitary models, `char-two-elementary-rank-models-give-unitary-models`, whose source is an unrefereed manuscript.
+- Item 3: `brin-2v-is-fp-simple-with-trivial-tracial-models`. That `2V` has only trivial models is proved in Lean without assumptions (`GroupApproximation/TwoTapes/Solution.lean`); the step from `2V` to `U` is not.
+- Item 4: that, and Elek's step from rank models to unitary models, `char-two-elementary-rank-models-give-unitary-models`, whose source is an unrefereed manuscript. This is not in Lean.
 
 **Earlier work.** That `2V` embeds in the units of a tensor square of Leavitt algebras is essentially due to W. Dicks and C. Martinez-Perez, *Isomorphisms of Brin--Higman--Thompson groups*, https://arxiv.org/abs/1112.1606. We found no earlier statement of items 3 and 4 (searched 2026-12-15).
 

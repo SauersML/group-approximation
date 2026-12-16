@@ -8,7 +8,9 @@ distinct_from:
   kun-thom-wreath-stably-finite: that proves stable finiteness of the Kun--Thom wreath group algebras without any approximation property; this derives stable finiteness from linear soficity.
 ---
 
-ESTABLISHED.  Let `F` be any field and `G` a countable group.  If `G` is
+ESTABLISHED.  Let `F` be any field and `G` a countable group.  `G` is `F`-linear sofic if it embeds in a metric ultraproduct of groups
+`GL_(n_k)(F)` with the normalized rank distance.  This is the hypothesis of Theorem 7.4 of Arzhantseva and Paunescu, arXiv:1212.6780,
+where the ultrafilter is free on `N` and `n_k -> infinity`; for countable groups this makes no difference.  They call a group linear sofic only for `F = C`.  If `G` is
 `F`-linear sofic, then `F[G]` embeds unitally and injectively in a
 rank-metric ultraproduct `prod_omega M_(m_k)(F) / Ker rho_omega`, and
 `F[G]` is stably finite.
