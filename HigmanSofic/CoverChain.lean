@@ -93,7 +93,8 @@ theorem letters_eq_pair (hC : C ≤ side color false) {L : List (FreeGroup ι)}
     have h2 : FreeGroup.mk [(a, false), (a, true)] = FreeGroup.mk ([] : List _) := by
       have h3 : FreeGroup.mk [(a, false), (a, true)] =
           (FreeGroup.of a)⁻¹ * FreeGroup.of a := rfl
-      rw [h3, inv_mul_cancel, FreeGroup.one_eq_mk]
+      rw [h3, inv_mul_cancel]
+      rfl
     exact hne (eq_of_mk_eq hred FreeGroup.IsReduced.nil (h1.trans h2))
   · refine eq_of_mk_eq hred ?_ h1
     exact FreeGroup.isReduced_cons_cons.2 ⟨fun h2 => absurd h2 hab, FreeGroup.IsReduced.singleton⟩
@@ -121,7 +122,7 @@ variable {ι : Type} {X : ℕ → Type} [∀ n, Finite (X n)] [∀ n, Nonempty (
 theorem cov_respects (hC : C ≤ side color false)
     (hR : ∀ r ∈ R, r ∈ side color false ∨ r ∈ upper color C) (h : Respects φ R) :
     Respects (X := Cov φ C) (cov φ color C) R :=
-  respects_cover (fun n => orb (φ n) C) φ color hC (fun n c hc x => orb_act (φ n) hc x) hR h
+  respects_cover (fun n => orb (φ n) C) φ color hC (fun n _ hc x => orb_act (φ n) hc x) hR h
 
 /-- Almost everywhere all pieces of a shortest product move the orbit. -/
 theorem ae_sep_of_min (hC : C ≤ side color false)
@@ -221,7 +222,6 @@ theorem cov_sep (hC : C ≤ side color false)
     have h3 : orb (φ n) C (φ n (t ^ j) p.1) = orb (φ n) C p.1 := by
       refine eq_of_forall_perm hn fun f => ?_
       have h4 := congrFun h2 f
-      dsimp only at h4
       exact inv_mul_eq_one.1 (mul_eq_right.1 h4.symm)
     have h5 : φ n g p.1 = φ n (s ^ i) (φ n (t ^ j) p.1) := congrArg Prod.fst hij
     rw [he n p.1 j h3] at h5
@@ -242,7 +242,6 @@ theorem cov_sep (hC : C ≤ side color false)
             f (orb (φ n) C p.1) * p.2 f := congrArg Prod.snd hij
       refine hp j (eq_of_forall_perm hn fun f => ?_)
       have h4 := congrFun h2 f
-      dsimp only at h4
       exact inv_injective (mul_right_cancel (mul_right_cancel h4))
     · push Not at hgc
       obtain ⟨c, hc', j, hj⟩ := hgc
@@ -329,8 +328,8 @@ theorem cov_sep (hC : C ≤ side color false)
         have h5 := hp₁
         clear * - h5
         induction M with
-        | nil => exact (h5 : _ ∧ Sep (orb (φ n) C) (φ n) [g₁] x).2
-        | cons g M ih => exact ih (h5 : _ ∧ Sep (orb (φ n) C) (φ n) (M ++ [g₂, g₁]) x).2
+        | nil => exact h5.2
+        | cons g M ih => exact ih h5.2
       apply h4.1
       rw [List.prod_nil, map_one, Equiv.Perm.one_apply]
       exact h6

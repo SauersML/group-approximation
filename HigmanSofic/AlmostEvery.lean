@@ -45,7 +45,9 @@ theorem AE.mono [∀ n, Finite (X n)] {P Q : ∀ n, X n → Prop} (hP : AE P)
   exact Nat.card_le_card_of_injective
     (fun x : {x : X n // ¬ Q n x} =>
       (⟨x.1, fun hx => x.2 (hPQ x.1 hx)⟩ : {x : X n // ¬ P n x}))
-    (fun a b hab => Subtype.ext (congrArg Subtype.val hab))
+    (fun a b hab => by
+      have h1 := congrArg (fun y : {x : X n // ¬ P n x} => y.1) hab
+      exact Subtype.ext h1)
 
 theorem AE.mono' [∀ n, Finite (X n)] {P Q : ∀ n, X n → Prop} (hP : AE P)
     (h : ∀ n x, P n x → Q n x) : AE Q :=
@@ -74,8 +76,8 @@ theorem AE.and [∀ n, Finite (X n)] {P Q : ∀ n, X n → Prop} (hP : AE P) (hQ
         else Sum.inl ⟨x.1, h⟩) ?_
     intro a b hab
     by_cases ha : P n a.1 <;> by_cases hb : P n b.1 <;> simp [ha, hb] at hab
-    · first | exact Subtype.ext hab | exact hab
-    · first | exact Subtype.ext hab | exact hab
+    · exact Subtype.ext hab
+    · exact Subtype.ext hab
   calc N * Nat.card {x : X n // ¬ (P n x ∧ Q n x)}
       ≤ N * (Nat.card {x : X n // ¬ P n x} + Nat.card {x : X n // ¬ Q n x}) :=
         Nat.mul_le_mul_left N key
@@ -114,7 +116,9 @@ theorem Lifts.comp {S T U : Type} {g : T → U} {f : S → T} (hg : Lifts g) (hf
   intro σ
   obtain ⟨e, he⟩ := hg σ
   obtain ⟨d, hd⟩ := hf e
-  exact ⟨d, fun s => by rw [hd, he]⟩
+  refine ⟨d, fun s => ?_⟩
+  change g (f (d s)) = σ (g (f s))
+  rw [hd, he]
 
 theorem lifts_equiv {S T : Type} (g : S ≃ T) : Lifts (fun s => g s) := by
   intro σ
@@ -139,7 +143,7 @@ theorem Lifts.exists_equiv {S T : Type} {f : S → T} (hf : Lifts f) (t₀ : T) 
       simp
     · intro h
       exact (Equiv.swap t t₀).injective (h.trans (Equiv.swap_apply_left t t₀).symm)
-  choose E using fun t => (h t)
+  have E : ∀ t : T, {s : S // f s = t} ≃ {s : S // f s = t₀} := fun t => Classical.choice (h t)
   refine ⟨(Equiv.sigmaFiberEquiv f).symm.trans
     ((Equiv.sigmaCongrRight E).trans (Equiv.sigmaEquivProd _ _)), fun s => rfl⟩
 
@@ -227,6 +231,7 @@ def fixing (φ : ∀ n, FreeGroup ι →* Equiv.Perm (X n)) : Subgroup (FreeGrou
     exact ha'.mono' fun n x hx => by
       rw [map_inv, Equiv.Perm.inv_eq_iff_eq, hx]
 
+omit [∀ (n : ℕ), Nonempty (X n)] in
 theorem mem_fixing {φ : ∀ n, FreeGroup ι →* Equiv.Perm (X n)} {w : FreeGroup ι} :
     w ∈ fixing φ ↔ AE fun n x => φ n w x = x := Iff.rfl
 
@@ -242,7 +247,7 @@ theorem Respects.of_mk_eq_one {φ : ∀ n, FreeGroup ι →* Equiv.Perm (X n)}
     {R : Set (FreeGroup ι)} (h : Respects φ R) {w : FreeGroup ι}
     (hw : PresentedGroup.mk R w = 1) : AE fun n x => φ n w x = x := by
   have hw' : w ∈ Subgroup.normalClosure R := PresentedGroup.mk_eq_one_iff.1 hw
-  haveI := fixing_normal φ
+  have := fixing_normal φ
   exact Subgroup.normalClosure_le_normal (N := fixing φ) (fun r hr => h r hr) hw'
 
 /-- Words that are equal in the presented group act equally almost everywhere. -/

@@ -142,7 +142,7 @@ theorem low_eq_self {w : FreeGroup ℕ} (hw : w ∈ Low p) : low p w = w := by
     refine (Subgroup.closure_le _).2 ?_
     rintro _ ⟨i, hi, rfl⟩
     change low p (of i) = of i
-    rw [low_of, if_pos hi]
+    rw [low_of, ite_eq_left hi]
   exact h hw
 
 /-- Rename `b_i` to `b_(i+p)`. -/
@@ -172,16 +172,15 @@ variable {m p}
 longer chain group. -/
 theorem chainMk_low {q : ℕ} {u v : FreeGroup ℕ} (hu : u ∈ Low p) (hv : v ∈ Low p)
     (h : chainMk m p u = chainMk m p v) : chainMk m (q + p) u = chainMk m (q + p) v := by
-  have hR : ∀ r ∈ chainRel m p, ((chainMk m (q + p)).comp (low p)) r = 1 := by
-    rintro r (⟨i, hi, rfl⟩ | ⟨i, hi, rfl⟩)
+  have h1 := eq_of_mk_eq_mk ((chainMk m (q + p)).comp (low p)) (fun r hr => ?_) h
+  · rwa [MonoidHom.comp_apply, MonoidHom.comp_apply, low_eq_self p hu, low_eq_self p hv] at h1
+  · rcases hr with ⟨i, hi, rfl⟩ | ⟨i, hi, rfl⟩
     · have h2 : low p (bsRel m i) = bsRel m i := by
         simp only [bsRel, map_mul, map_inv, map_pow, low_of,
-          if_pos (by omega : i + 1 ≤ p), if_pos hi.le]
+          ite_eq_left (Nat.succ_le_of_lt hi), ite_eq_left hi.le]
       rw [MonoidHom.comp_apply, h2]
       exact PresentedGroup.one_of_mem (Or.inl ⟨i, by omega, rfl⟩)
-    · rw [MonoidHom.comp_apply, low_of, if_neg (by omega), map_one]
-  have h1 := eq_of_mk_eq_mk _ hR h
-  rwa [MonoidHom.comp_apply, MonoidHom.comp_apply, low_eq_self p hu, low_eq_self p hv] at h1
+    · rw [MonoidHom.comp_apply, low_of, ite_eq_right (by omega), map_one]
 
 /-- Words that are equal in the second group are equal, after renaming, in the
 longer chain group. -/
@@ -212,11 +211,11 @@ def stackAct : FreeGroup ℕ →* Equiv.Perm (A × (S → B)) :=
 
 theorem stackAct_low {i : ℕ} (h : i ≤ p) :
     stackAct p φA φB θ lam (of i) = base (S → B) (φA (of i)) := by
-  rw [stackAct, FreeGroup.lift_apply_of, stackGen, if_pos h]
+  rw [stackAct, FreeGroup.lift_apply_of, stackGen, ite_eq_left h]
 
 theorem stackAct_high {i : ℕ} (h : 0 < i) :
     stackAct p φA φB θ lam (of (i + p)) = lamp (φB (of 0)) θ lam (φB (of i)) := by
-  rw [stackAct, FreeGroup.lift_apply_of, stackGen, if_neg (by omega), Nat.add_sub_cancel]
+  rw [stackAct, FreeGroup.lift_apply_of, stackGen, ite_eq_right (by omega), Nat.add_sub_cancel]
 
 /-- Words in the names of `A` act on the first coordinate only. -/
 theorem stackAct_of_low {w : FreeGroup ℕ} (hw : w ∈ Low p) :

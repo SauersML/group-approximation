@@ -76,8 +76,7 @@ theorem ratio_eq (e : FreeGroup ι) (x : X) (x' : X') (β : (S → Q) → Q) (β
 
 /-- One half of the comparison of stabilizers. -/
 theorem fixed_of_fixed {N : Subgroup (FreeGroup ι)}
-    (hcl : ∀ a x, cl (φ a x) = cl x → a ∈ N) (hN : ∀ a ∈ N, ∀ x, φ a x = x)
-    (hcl' : ∀ a x, cl' (φ' a x) = cl' x → a ∈ N) (hN' : ∀ a ∈ N, ∀ x, φ' a x = x)
+    (hcl : ∀ a x, cl (φ a x) = cl x → a ∈ N) (hN' : ∀ a ∈ N, ∀ x, φ' a x = x)
     {e : FreeGroup ι} {p : X × ((S → Q) → Q)} (hp : coverAct cl color φ e p = p)
     (p' : X' × ((S' → Q) → Q)) : coverAct cl' color φ' e p' = p' := by
   classical
@@ -101,7 +100,7 @@ theorem fixed_of_fixed {N : Subgroup (FreeGroup ι)}
   have hf : ∀ a, f (cl (φ a x)) = h (cl' (φ' a x')) := by
     intro a
     have hs : ∃ b, cl (φ b x) = cl (φ a x) := ⟨a, rfl⟩
-    have h1 : f (cl (φ a x)) = h (cl' (φ' hs.choose x')) := dif_pos hs
+    have h1 : f (cl (φ a x)) = h (cl' (φ' hs.choose x')) := dite_eq_left hs
     rw [h1, same _ _ hs.choose_spec]
   have h1 := ratio_eq cl cl' color φ φ' e x x' β β' f h hf
   rw [hp] at h1
@@ -117,8 +116,8 @@ theorem fixed_iff {N : Subgroup (FreeGroup ι)}
     (hcl' : ∀ a x, cl' (φ' a x) = cl' x → a ∈ N) (hN' : ∀ a ∈ N, ∀ x, φ' a x = x)
     (e : FreeGroup ι) (p : X × ((S → Q) → Q)) (p' : X' × ((S' → Q) → Q)) :
     coverAct cl color φ e p = p ↔ coverAct cl' color φ' e p' = p' :=
-  ⟨fun h => fixed_of_fixed cl cl' color φ φ' hcl hN hcl' hN' h p',
-    fun h => fixed_of_fixed cl' cl color φ' φ hcl' hN' hcl hN h p⟩
+  ⟨fun h => fixed_of_fixed cl cl' color φ φ' hcl hN' h p',
+    fun h => fixed_of_fixed cl' cl color φ' φ hcl' hN h p⟩
 
 end Ratio
 

@@ -127,11 +127,11 @@ def longName : FreeGroup ℕ →* FreeGroup (ZMod (l + 4)) :=
 
 theorem shortName_of {i : ℕ} (hi : i ≤ 2) :
     shortName l (of i) = of (i : ZMod (l + 4)) := by
-  rw [shortName, FreeGroup.lift_apply_of, if_pos hi]
+  rw [shortName, FreeGroup.lift_apply_of, ite_eq_left hi]
 
 theorem longName_of {i : ℕ} (hi : i ≤ l + 2) :
     longName l (of i) = of ((i + 2 : ℕ) : ZMod (l + 4)) := by
-  rw [longName, FreeGroup.lift_apply_of, if_pos hi]
+  rw [longName, FreeGroup.lift_apply_of, ite_eq_left hi]
 
 /-- The common subgroup. -/
 def pairName : FreeGroup Bool →* FreeGroup (ZMod (l + 4)) := (shortName l).comp shortPair
@@ -178,8 +178,10 @@ theorem longPair_mem (e : FreeGroup Bool) : longPair l e ∈ Low (l + 2) := by
 theorem shortName_bsRel (m : ℕ) {i : ℕ} (hi : i < 2) : shortName l (bsRel m i) =
     (of (i : ZMod (l + 4)))⁻¹ * of ((i : ZMod (l + 4)) + 1) * of (i : ZMod (l + 4)) *
       (of ((i : ZMod (l + 4)) + 1) ^ m)⁻¹ := by
-  simp only [bsRel, map_mul, map_inv, map_pow, shortName_of l hi.le,
-    shortName_of l (Nat.succ_le_of_lt hi), Nat.cast_add, Nat.cast_one]
+  have h : ((i + 1 : ℕ) : ZMod (l + 4)) = (i : ZMod (l + 4)) + 1 := Nat.cast_succ i
+  have h2 : shortName l (of (i + 1)) = of ((i : ZMod (l + 4)) + 1) :=
+    (shortName_of l (Nat.succ_le_of_lt hi)).trans (congrArg of h)
+  simp only [bsRel, map_mul, map_inv, map_pow, shortName_of l hi.le, h2]
 
 theorem longName_bsRel (m : ℕ) {i : ℕ} (hi : i < l + 2) : longName l (bsRel m i) =
     (of ((i + 2 : ℕ) : ZMod (l + 4)))⁻¹ * of (((i + 2 : ℕ) : ZMod (l + 4)) + 1) *
@@ -195,14 +197,14 @@ theorem mk_shortName (m : ℕ) : ∀ r ∈ chainRel m 2,
   rintro r (⟨i, hi, rfl⟩ | ⟨i, hi, rfl⟩)
   · rw [MonoidHom.comp_apply, shortName_bsRel l m hi]
     exact PresentedGroup.one_of_mem ⟨_, rfl⟩
-  · rw [MonoidHom.comp_apply, shortName, FreeGroup.lift_apply_of, if_neg (by omega), map_one]
+  · rw [MonoidHom.comp_apply, shortName, FreeGroup.lift_apply_of, ite_eq_right (by omega), map_one]
 
 theorem mk_longName (m : ℕ) : ∀ r ∈ chainRel m (l + 2),
     ((PresentedGroup.mk (cycRel (l + 4) m)).comp (longName l)) r = 1 := by
   rintro r (⟨i, hi, rfl⟩ | ⟨i, hi, rfl⟩)
   · rw [MonoidHom.comp_apply, longName_bsRel l m hi]
     exact PresentedGroup.one_of_mem ⟨_, rfl⟩
-  · rw [MonoidHom.comp_apply, longName, FreeGroup.lift_apply_of, if_neg (by omega), map_one]
+  · rw [MonoidHom.comp_apply, longName, FreeGroup.lift_apply_of, ite_eq_right (by omega), map_one]
 
 /-- Every relator belongs to one of the two sides. -/
 theorem cycRel_cases {m : ℕ} {r : FreeGroup (ZMod (l + 4))} (hr : r ∈ cycRel (l + 4) m) :
@@ -242,11 +244,11 @@ theorem map_short_le : (Low 2).map (shortName l) ≤ side (cycColour l) false :=
   rw [Subgroup.map_le_iff_le_comap]
   refine (Subgroup.closure_le _).2 ?_
   rintro _ ⟨i, hi, rfl⟩
-  change shortName l (of i) ∈ _
+  change shortName l (of i) ∈ side (cycColour l) false
   rw [shortName_of l hi]
   refine of_mem_side _ ?_
   rw [cycColour, ZMod.val_natCast_of_lt (by omega)]
-  simpa using hi
+  exact decide_eq_false (Nat.not_lt.2 hi)
 
 theorem map_long_le : (Low (l + 2)).map (longName l) ≤
     side (cycColour l) true ⊔ (pairName l).range := by
@@ -326,7 +328,7 @@ theorem glueAct_short (n : ℕ) {w : FreeGroup ℕ} (hw : w ∈ Low 2) :
     rintro _ ⟨i, hi, rfl⟩
     change glueAct P P' n (shortName l (of i)) = base _ (P.ψ n (of i))
     rw [shortName_of l hi, glueAct, FreeGroup.lift_apply_of, glueGen,
-      ZMod.val_natCast_of_lt (by omega), if_pos hi]
+      ZMod.val_natCast_of_lt (by omega), ite_eq_left hi]
   exact h hw
 
 /-- Words of the long side act through the bijection. -/
@@ -346,7 +348,7 @@ theorem glueAct_long (n : ℕ) {w : FreeGroup ℕ} (hw : w ∈ Low (l + 2)) :
     rcases hi.eq_or_lt with rfl | hi'
     · simpa only [longPair_false] using pair (of false)
     · rw [longName_of l hi, glueAct, FreeGroup.lift_apply_of, glueGen,
-        ZMod.val_natCast_of_lt (by omega), if_neg (by omega), Nat.add_sub_cancel]
+        ZMod.val_natCast_of_lt (by omega), ite_eq_right (by omega), Nat.add_sub_cancel]
   exact h hw
 
 theorem lifts_flip (n : ℕ) : Lifts fun p : GlueY P P' n => (flip P P' n p).1 :=
@@ -460,7 +462,7 @@ theorem cyclic_model {m l : ℕ} (hm : 2 ≤ m) (hl : 0 < l) :
       (Φ : ∀ n, FreeGroup (ZMod (l + 4)) →* Equiv.Perm (Z n)),
       Respects Φ (cycRel (l + 4) m) ∧
         ∀ w, PresentedGroup.mk (cycRel (l + 4) m) w ≠ 1 → AE fun n z => Φ n w z ≠ z := by
-  haveI : NeZero m := ⟨by omega⟩
+  have : NeZero m := ⟨by omega⟩
   obtain ⟨l, rfl⟩ : ∃ j, l = j + 1 := ⟨l - 1, by omega⟩
   let A : ChainModel m 1 := baseChain m hm
   let V : ChainModel m (1 + 1) := stepChain A A hm Nat.one_pos
@@ -469,8 +471,8 @@ theorem cyclic_model {m l : ℕ} (hm : 2 ≤ m) (hl : 0 < l) :
       lampAct (m ^ n) (of b) (ph n z) := by
     intro n b z
     change shortLamps A A n (stepCov A A n (shortPair (of b)) z).1 = _
-    rw [cov_fst]
-    exact shortLamps_act A A n b z.1
+    have h1 := cov_fst (φ := stepAct A A) (color := above 1) (C := mid) n (shortPair (of b)) z
+    exact (congrArg (shortLamps A A n) h1).trans (shortLamps_act A A n b z.1)
   exact glue_model (shortModel A A hm)
     (longModel V (chain m hm l) ph hm (Nat.succ_pos l) hph)
 

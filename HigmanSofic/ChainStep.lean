@@ -114,9 +114,10 @@ variable [NeZero m]
 
 theorem stepView_act (n : ℕ) (w : FreeGroup ℕ) (x : StepX A B n) :
     stepView A B n (stepAct A B n (shift 1 w) x) = B.φ n w (stepView A B n x) := by
-  haveI : NeZero (m ^ n) := ⟨pow_ne_zero n (NeZero.ne m)⟩
+  have : NeZero (m ^ n) := ⟨pow_ne_zero n (NeZero.ne m)⟩
   exact view_stackAct 1 _ _ _ _ (B.pow_first n) (midClock_step A n) (orb_mid A n) w x
 
+omit [NeZero m] in
 theorem stepAct_junk (n i : ℕ) (hi : l + 1 < i) : stepAct A B n (of i) = 1 := by
   obtain ⟨j, rfl⟩ : ∃ j, i = j + 1 := ⟨i - 1, by omega⟩
   rw [stepAct, stackAct_high 1 _ _ _ _ (by omega), B.junk n j (by omega), map_one]
@@ -129,17 +130,19 @@ theorem step_resp : Respects (X := StepX A B) (stepAct A B) (chainRel m (l + 1))
       rw [stepAct_of_low A B (bsRel_mem (of_mem_low (Nat.zero_le 1)) (of_mem_low le_rfl)), hx]
     · refine ((B.resp _ (Or.inl ⟨i, by omega, rfl⟩)).comp
         (lifts_stepView A B)).mono' fun n x hx => ?_
-      haveI : NeZero (m ^ n) := ⟨pow_ne_zero n (NeZero.ne m)⟩
+      have : NeZero (m ^ n) := ⟨pow_ne_zero n (NeZero.ne m)⟩
       exact stackAct_bsRel_eq_self 1 _ _ _ _ (B.pow_first n) (midClock_step A n)
         (orb_mid A n) hx
   · refine AE.of_eventually (Eventually.of_forall fun n x => ?_)
     rw [stepAct_junk A B n i hi, Equiv.Perm.one_apply]
 
+omit [NeZero m] in
 theorem stepAct_pow_first (n : ℕ) : stepAct A B n (of 0) ^ (m ^ n) = 1 := by
   refine Equiv.ext fun x => ?_
   rw [← map_pow, stepAct_of_low A B (Subgroup.pow_mem _ (of_mem_low (Nat.zero_le 1)) _),
     map_pow, A.pow_first, Equiv.Perm.one_apply, Equiv.Perm.one_apply]
 
+omit [NeZero m] in
 theorem stepAct_pow_last (hl : 0 < l) (n : ℕ) : stepAct A B n (of (l + 1)) ^ (m ^ n) = 1 := by
   rw [stepAct, stackAct_high 1 _ _ _ _ hl, ← map_pow, B.pow_last, map_one]
 
@@ -160,6 +163,7 @@ theorem step_last_eq (hl : 0 < l) (n : ℕ) (x : StepX A B n) (j : ℤ)
   rw [map_zpow, zpow_eq_one_of_dvd (stepAct_pow_last A B hl n) (B.indep_last h2),
     Equiv.Perm.one_apply]
 
+omit [NeZero m] in
 /-- (a) -/
 theorem step_low_mid (hm : 2 ≤ m) (g : FreeGroup ℕ) (hg : g ∈ side (above 1) false)
     (h : ∀ c ∈ mid, chainMk m (l + 1) g ≠ chainMk m (l + 1) c) :
@@ -179,6 +183,7 @@ theorem step_low_mid (hm : 2 ≤ m) (g : FreeGroup ℕ) (hg : g ∈ side (above 
   rw [zpow_neg, map_inv, eq_comm, Equiv.Perm.inv_eq_iff_eq]
   exact h2.symm
 
+omit [NeZero m] in
 /-- (b) -/
 theorem step_low_first (hm : 2 ≤ m) (g : FreeGroup ℕ) (hg : g ∈ side (above 1) false)
     (h : ∀ i : ℤ, chainMk m (l + 1) g ≠ chainMk m (l + 1) (of 0 ^ i)) :

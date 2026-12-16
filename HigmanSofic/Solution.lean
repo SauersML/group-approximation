@@ -74,9 +74,8 @@ open FreeGroup (of)
 
 theorem hammingDistance_eq {n : ℕ} (σ τ : Equiv.Perm (Fin n)) :
     hammingDistance σ τ = (Nat.card {x // σ x ≠ τ x} : ℝ) / n := by
-  have h : Nat.card {x // σ x ≠ τ x} = (Finset.univ.filter fun x => σ x ≠ τ x).card :=
-    Nat.subtype_card _ fun x => by simp
-  rw [hammingDistance, h]
+  rw [hammingDistance, Nat.subtype_card (Finset.univ.filter fun x => σ x ≠ τ x)
+    (fun x => by simp)]
 
 theorem isSofic_of_model {ι : Type} {R : Set (FreeGroup ι)} {Z : ℕ → Type}
     [∀ n, Finite (Z n)] [∀ n, Nonempty (Z n)] (Φ : ∀ n, FreeGroup ι →* Equiv.Perm (Z n))
@@ -106,6 +105,7 @@ def fibre (Y : Type) : (ZMod k → Equiv.Perm Y) →* Equiv.Perm (Y × ZMod k) :
       map_one' := rfl
       map_mul' := fun _ _ => rfl }
 
+omit [NeZero k] in
 theorem fibre_apply (Y : Type) (σ : ZMod k → Equiv.Perm Y) (p : Y × ZMod k) :
     fibre Y σ p = (σ p.2 p.1, p.2) := rfl
 
@@ -128,12 +128,15 @@ def rotAct (Φ : ∀ n, FreeGroup (ZMod k) →* Equiv.Perm (Z n)) (n : ℕ) :
     FreeGroup Gen →* Equiv.Perm (Z n × ZMod k) :=
   FreeGroup.lift (rotGen Φ n)
 
+omit [NeZero k] in
 theorem rotAct_a (Φ : ∀ n, FreeGroup (ZMod k) →* Equiv.Perm (Z n)) (n : ℕ) :
     rotAct Φ n (of Gen.a) = fibre (Z n) fun i => Φ n (of (i + 1)) := FreeGroup.lift_apply_of
 
+omit [NeZero k] in
 theorem rotAct_b (Φ : ∀ n, FreeGroup (ZMod k) →* Equiv.Perm (Z n)) (n : ℕ) :
     rotAct Φ n (of Gen.b) = fibre (Z n) fun i => Φ n (of i) := FreeGroup.lift_apply_of
 
+omit [NeZero k] in
 theorem rotAct_t (Φ : ∀ n, FreeGroup (ZMod k) →* Equiv.Perm (Z n)) (n : ℕ) :
     rotAct Φ n (of Gen.t) = turnCopy (Z n) := FreeGroup.lift_apply_of
 
@@ -176,6 +179,7 @@ theorem turnPow_succ (i : ZMod k) :
 def cycToRot : FreeGroup (ZMod k) →* RotationGroup k m :=
   FreeGroup.lift fun i => (turnPow k m i)⁻¹ * rotMk k m (of Gen.b) * turnPow k m i
 
+omit [NeZero k] in
 theorem cycToRot_of (i : ZMod k) : cycToRot k m (of i) =
     (turnPow k m i)⁻¹ * rotMk k m (of Gen.b) * turnPow k m i := FreeGroup.lift_apply_of
 
@@ -252,6 +256,7 @@ theorem ae_copies {P : ZMod k → ∀ n, Z n → Prop} (h : ∀ i, AE (P i)) :
   exact (h1.comp fun n => lifts_fst (Z n) (ZMod k)).mono' fun n p hp =>
     hp p.2 (Finset.mem_toList.2 (Finset.mem_univ _))
 
+omit [NeZero k] in
 theorem turnCopy_pow (Y : Type) (j : ℕ) (p : Y × ZMod k) :
     (turnCopy Y ^ j) p = (p.1, p.2 + j) := by
   induction j with
@@ -319,8 +324,8 @@ theorem main_result (k m : ℕ) (hk : 5 ≤ k) (hm : 2 ≤ m) :
     IsSofic (RotationGroup k m) ∧ IsSofic (CyclicGroup k m) := by
   obtain ⟨l, rfl⟩ : ∃ l, k = l + 4 := ⟨k - 4, by omega⟩
   obtain ⟨Z, hfin, hne, Φ, hR, hmove⟩ := cyclic_model (m := m) (l := l) hm (by omega)
-  haveI := hfin
-  haveI := hne
+  have := hfin
+  have := hne
   exact ⟨isSofic_of_model (Z := fun n => Z n × ZMod (l + 4)) (rotAct Φ)
       (rot_respects m Φ hR) fun w hw => rot_moves m Φ hmove hw,
     isSofic_of_model Φ hR hmove⟩

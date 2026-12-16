@@ -7,6 +7,7 @@ module
 public import HigmanSofic.Compare
 public import HigmanSofic.CoverMoves
 public import HigmanSofic.Lamplighter
+public import HigmanSofic.Stack
 
 /-!
 # Separating a subgroup with two generators
@@ -44,8 +45,8 @@ theorem lift_filter (keep : S → Prop) [DecidablePred keep] (f : S → Q) (L : 
     rw [FreeGroup.lift_mk, FreeGroup.lift_mk, List.map_cons, List.prod_cons, ih]
     by_cases ha : keep a.1
     · rw [List.filter_cons_of_pos (by simpa using ha), List.map_cons, List.prod_cons,
-        if_pos ha]
-    · rw [List.filter_cons_of_neg (by simpa using ha), if_neg ha]
+        ite_eq_left ha]
+    · rw [List.filter_cons_of_neg (by simpa using ha), ite_eq_right ha]
       cases a.2 <;> simp
 
 theorem side_id_le (b : Bool) : side (fun b : Bool => b) b ≤ Subgroup.zpowers (of b) := by
@@ -224,7 +225,7 @@ theorem cov_sep_pair (hC : C ≤ side color false)
         omega
       · rw [← lift_filter keep f W, hval f, hval]
         refine ratio_eq _ _ _ _ _ e x x β β f _ fun a => ?_
-        exact (if_pos (⟨a, rfl⟩ : keep (orb (φ n) C (φ n (ε a) x)))).symm
+        exact (ite_eq_left (⟨a, rfl⟩ : keep (orb (φ n) C (φ n (ε a) x)))).symm
     -- but the class of the last step is a letter of `W` that is deleted
     have hmem : ∃ a ∈ W, ¬ keep a.1 := by
       have hnot : ¬ keep (orb (φ n) C (φ n g₁ x)) := fun ⟨a, ha⟩ => hp₂ a ha.symm
@@ -258,8 +259,11 @@ theorem cov_pair_moves (hε : ∀ b, ε (of b) ∈ side color b)
     {e : FreeGroup Bool} (he : e ≠ 1) :
     AE (X := Cov φ C) fun n p => cov φ color C n (ε e) p ≠ p := by
   have inj : ∀ {u v : FreeGroup Bool},
-      PresentedGroup.mk (∅ : Set (FreeGroup Bool)) u = PresentedGroup.mk ∅ v → u = v :=
-    fun huv => eq_of_mk_eq_mk (MonoidHom.id _) (fun r hr => absurd hr (Set.notMem_empty r)) huv
+      PresentedGroup.mk (∅ : Set (FreeGroup Bool)) u = PresentedGroup.mk ∅ v → u = v := by
+    intro u v huv
+    have h1 := eq_of_mk_eq_mk (R := (∅ : Set (FreeGroup Bool))) (MonoidHom.id (FreeGroup Bool))
+      (fun r hr => absurd hr (Set.notMem_empty r)) huv
+    exact h1
   have hmove : ∀ g : FreeGroup Bool,
       g ∈ side (fun b : Bool => b) false ∨ g ∈ side (fun b : Bool => b) true ⊔ ⊥ → g ≠ 1 →
       AE fun n x => orb (φ n) C (((φ n).comp ε) g x) ≠ orb (φ n) C x := by
@@ -282,9 +286,8 @@ theorem cov_pair_moves (hε : ∀ b, ε (of b) ∈ side color b)
       fun n x hx hx' => hx (by rw [hx']))
     (w := e) (fun h => he (inj (h.trans (map_one _).symm)))
   refine h1.mono' fun n p hp hp' => hp ?_
-  have h2 := coverAct_comp (Q := Equiv.Perm (Fin (n + 1))) (orb (φ n) C) color
-    (fun b : Bool => b) (φ n) ε hε e
-  exact (DFunLike.congr_fun h2 p).symm.trans hp'
+  rw [← coverAct_comp (orb (φ n) C) color (fun b : Bool => b) (φ n) ε hε e]
+  exact hp'
 
 end Main
 

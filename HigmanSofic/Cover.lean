@@ -134,7 +134,7 @@ theorem coverAct_fst (g : FreeGroup ι) (p : X × ((S → Q) → Q)) :
   | one => simp
   | of i => rw [coverAct, FreeGroup.lift_apply_of]; rfl
   | inv_of i _ =>
-    have h : coverAct cl color φ (FreeGroup.of i) =
+    have h : coverAct (Q := Q) cl color φ (FreeGroup.of i) =
         twist cl (color i) (φ (FreeGroup.of i)) := FreeGroup.lift_apply_of
     rw [map_inv, h, map_inv]
     rfl
@@ -310,6 +310,9 @@ def Orbits (C : Subgroup (FreeGroup ι)) : Type := Quotient (orbitSetoid φ C)
 
 instance (C : Subgroup (FreeGroup ι)) [Finite X] : Finite (Orbits φ C) :=
   inferInstanceAs (Finite (Quotient (orbitSetoid φ C)))
+
+instance (C : Subgroup (FreeGroup ι)) [Nonempty X] : Nonempty (Orbits φ C) :=
+  inferInstanceAs (Nonempty (Quotient (orbitSetoid φ C)))
 
 noncomputable instance (C : Subgroup (FreeGroup ι)) : DecidableEq (Orbits φ C) :=
   Classical.decEq _

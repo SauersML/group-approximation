@@ -77,13 +77,13 @@ theorem addCarry_iterate [NeZero m] {i : I} {f : (I → ZMod m) → (I → ZMod 
         ((d i).val + j) / m + if d i + (j : ZMod m) = -1 then 1 else 0 := by
       rw [← Nat.add_assoc, Nat.succ_div]
       by_cases h : d i + (j : ZMod m) = -1
-      · rw [if_pos (hcarry.2 h), if_pos h]
-      · rw [if_neg (mt hcarry.1 h), if_neg h]
+      · rw [ite_eq_left (hcarry.2 h), ite_eq_left h]
+      · rw [ite_eq_right (mt hcarry.1 h), ite_eq_right h]
     rw [iterate_succ_apply', ih, addCarry, update_self, hdiv, Nat.cast_add, Nat.cast_one,
       ← add_assoc]
     by_cases h : d i + (j : ZMod m) = -1
-    · rw [if_pos h, if_pos h, hf _ _, update_idem, iterate_succ_apply']
-    · rw [if_neg h, if_neg h, update_idem, Nat.add_zero]
+    · rw [ite_eq_left h, ite_eq_left h, hf _ _, update_idem, iterate_succ_apply']
+    · rw [ite_eq_right h, ite_eq_right h, update_idem, Nat.add_zero]
 
 theorem addCarry_iterate_base [NeZero m] {i : I} {f : (I → ZMod m) → (I → ZMod m)}
     (hf : IsLocal i f) : (addCarry i f)^[m] = f := by
@@ -213,6 +213,7 @@ theorem dvd_of_tauPerm_zpow {s q : ℕ} (hs : s ≤ K) (hq : q ≤ s) (i : ZMod 
     rw [pow_succ', Nat.cast_mul]
     exact mul_dvd_mul_left (m : ℤ) h4
 
+omit [NeZero m] in
 /-- Two consecutive odometers differ only where all digits are full. -/
 theorem tau_succ_eq {s : ℕ} (i : ZMod K) (d : ZMod K → ZMod m)
     (h : ∃ t : ℕ, t < s ∧ d (i + t) ≠ -1) : tau m (s + 1) i d = tau m s i d := by
@@ -224,7 +225,7 @@ theorem tau_succ_eq {s : ℕ} (i : ZMod K) (d : ZMod K → ZMod m)
     change addCarry i (tau m (s + 1) (i + 1)) d = addCarry i (tau m s (i + 1)) d
     unfold addCarry
     by_cases h0 : d i = -1
-    · rw [if_pos h0, if_pos h0, ih (i + 1)]
+    · rw [ite_eq_left h0, ite_eq_left h0, ih (i + 1)]
       obtain ⟨t, ht, hd⟩ := h
       cases t with
       | zero => exact absurd (by simpa using h0) hd
@@ -234,7 +235,7 @@ theorem tau_succ_eq {s : ℕ} (i : ZMod K) (d : ZMod K → ZMod m)
           rw [Nat.cast_add, Nat.cast_one]
           ring
         rwa [h6] at hd
-    · rw [if_neg h0, if_neg h0]
+    · rw [ite_eq_right h0, ite_eq_right h0]
 
 end Tau
 

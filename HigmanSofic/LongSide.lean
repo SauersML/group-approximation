@@ -46,8 +46,8 @@ theorem total_turn (d : Lamps K) : total (lampAct K (of true) d) = total d + 1 :
     intro j
     by_cases hj : j = d.2
     · subst hj
-      rw [update_self, if_pos rfl]
-    · rw [update_of_ne hj, if_neg hj, add_zero]
+      rw [update_self, ite_eq_left rfl]
+    · rw [update_of_ne hj, ite_eq_right hj, add_zero]
   rw [Finset.sum_congr rfl fun j _ => h j, Finset.sum_add_distrib]
   simp
 
@@ -191,14 +191,14 @@ variable (hph : ∀ n b z, ph n (V.φ n (shortPair (of b)) z) = lampAct (m ^ n) 
 include hph
 
 theorem heat_zero (n : ℕ) (z : V.X n) : heat V ph n (V.φ n (of 0) z) = heat V ph n z := by
-  haveI : NeZero (m ^ n) := ⟨pow_ne_zero n (NeZero.ne m)⟩
+  have : NeZero (m ^ n) := ⟨pow_ne_zero n (NeZero.ne m)⟩
   have h := hph n false z
   rw [shortPair_false] at h
   unfold heat
   rw [h, total_walk]
 
 theorem heat_two (n : ℕ) (z : V.X n) : heat V ph n (V.φ n (of 2) z) = heat V ph n z + 1 := by
-  haveI : NeZero (m ^ n) := ⟨pow_ne_zero n (NeZero.ne m)⟩
+  have : NeZero (m ^ n) := ⟨pow_ne_zero n (NeZero.ne m)⟩
   have h := hph n true z
   rw [shortPair_true] at h
   unfold heat
@@ -206,15 +206,15 @@ theorem heat_two (n : ℕ) (z : V.X n) : heat V ph n (V.φ n (of 2) z) = heat V 
 
 omit [NeZero m] hph in
 theorem room_zero (n : ℕ) (z : V.X n) : room V n (V.φ n (of 0) z) = room V n z :=
-  orb_act (V.φ n) ⟨of false, shortPair_false⟩ z
+  orb_act (C := shortPair.range) (V.φ n) ⟨of false, shortPair_false⟩ z
 
 omit [NeZero m] hph in
 theorem room_two (n : ℕ) (z : V.X n) : room V n (V.φ n (of 2) z) = room V n z :=
-  orb_act (V.φ n) ⟨of true, shortPair_true⟩ z
+  orb_act (C := shortPair.range) (V.φ n) ⟨of true, shortPair_true⟩ z
 
 theorem longView_act (n : ℕ) (w : FreeGroup ℕ) (y : LongY V B n) :
     longView V B ph n (longStack V B ph n (shift 2 w) y) = B.φ n w (longView V B ph n y) := by
-  haveI : NeZero (m ^ n) := ⟨pow_ne_zero n (NeZero.ne m)⟩
+  have : NeZero (m ^ n) := ⟨pow_ne_zero n (NeZero.ne m)⟩
   exact view_stackAct 2 _ _ _ _ (B.pow_first n) (heat_two V ph hph n) (room_two V n) w y
 
 theorem longView_zero (n : ℕ) (y : LongY V B n) :
@@ -253,7 +253,7 @@ theorem last_pow_zero (hl : 0 < l) (n : ℕ) (p : ℤ) (y : LongY V B n) :
 
 /-- The relators of the long side fix almost every point. -/
 theorem long_resp : Respects (X := LongX V B) (longAct V B ph) (chainRel m (l + 2)) := by
-  haveI : ∀ n, NeZero (m ^ n) := fun n => ⟨pow_ne_zero n (NeZero.ne m)⟩
+  have : ∀ n, NeZero (m ^ n) := fun n => ⟨pow_ne_zero n (NeZero.ne m)⟩
   have hstack : Respects (X := LongY V B) (longStack V B ph) (chainRel m (l + 2)) := by
     rintro r (⟨i, hi, rfl⟩ | ⟨i, hi, rfl⟩)
     · rcases Nat.lt_or_ge i 2 with h | h
@@ -356,7 +356,7 @@ theorem longRel_act (hl : 0 < l) (n : ℕ) (e : FreeGroup Bool) (x : LongX V B n
     · change _ = (longStack V B ph n (of 0) x.1).1
       rw [longStack_fst, zpow_one]
     · change SameCycle _ _ (longView V B ph n (longStack V B ph n (of 0) x.1))
-      exact ⟨0, by rw [longView_zero V B ph hph, zpow_zero, Equiv.Perm.one_apply]⟩
+      rw [longView_zero V B ph hph]
     · ext u
       change (∃ p : ℤ, _ = u) ↔ ∃ p : ℤ, _ = u
       simp only [last_pow_zero V B ph hph hl]
@@ -386,21 +386,21 @@ theorem longClock_step (n : ℕ) (y : LongY V B n) :
   rw [longView_last V B ph hph, B.lastClock_step]
 
 omit hph in
-theorem longStack_last_fst (n : ℕ) (p : ℤ) (y : LongY V B n) :
+theorem longStack_last_fst (hl : 0 < l) (n : ℕ) (p : ℤ) (y : LongY V B n) :
     ((longStack V B ph n (of (l + 2)) ^ p) y).1 = y.1 := by
   rw [← map_zpow, longStack_fst, map_zpow, V.junk n (l + 2) (by omega), one_zpow,
     Equiv.Perm.one_apply]
 
 /-- Different points of a cycle of `b_(l+2)` have different second coordinates. -/
-theorem dvd_of_snd_eq (n : ℕ) (p : ℤ) (y : LongY V B n)
+theorem dvd_of_snd_eq (hl : 0 < l) (n : ℕ) (p : ℤ) (y : LongY V B n)
     (h : ((longStack V B ph n (of (l + 2)) ^ p) y).2 = y.2) : ((m ^ n : ℕ) : ℤ) ∣ p :=
   dvd_of_clock (θ := fun y => B.lastClock n (longView V B ph n y))
-    (longClock_step V B ph hph n) (Prod.ext (longStack_last_fst V B ph n p y) h)
+    (longClock_step V B ph hph n) (Prod.ext (longStack_last_fst V B ph hl n p y) h)
 
 theorem longLamps_act (hl : 0 < l) (n : ℕ) (b : Bool) (x : LongX V B n) :
     longLamps V B ph n (longAct V B ph n (longPair l (of b)) x) =
       lampAct (m ^ n) (of b) (longLamps V B ph n x) := by
-  haveI : NeZero (m ^ n) := ⟨pow_ne_zero n (NeZero.ne m)⟩
+  have : NeZero (m ^ n) := ⟨pow_ne_zero n (NeZero.ne m)⟩
   cases b with
   | false =>
     rw [longAct_false, lampAct_walk]
@@ -421,8 +421,7 @@ theorem longLamps_act (hl : 0 < l) (n : ℕ) (b : Bool) (x : LongX V B n) :
         (longStack V B ph n (of 0) x.1)).2 =
       update (longLamps V B ph n x).1 (B.lastClock n (longView V B ph n x.1))
         ((longLamps V B ph n x).1 (B.lastClock n (longView V B ph n x.1)) + 1) j
-    rw [hview, ← zpow_natCast (longStack V B ph n (of (l + 2))), last_pow_zero V B ph hph hl,
-      zpow_natCast]
+    rw [hview, ← zpow_natCast, last_pow_zero V B ph hph hl, zpow_natCast]
     by_cases hj : j = B.lastClock n (longView V B ph n x.1)
     · subst hj
       rw [update_self]
@@ -432,8 +431,9 @@ theorem longLamps_act (hl : 0 < l) (n : ℕ) (b : Bool) (x : LongX V B n) :
       rw [sub_self, ZMod.val_zero, pow_zero, Equiv.Perm.one_apply, update_self]
     · rw [update_of_ne hj]
       refine update_of_ne (fun h => hj ?_) _ _
-      rw [← zpow_natCast (longStack V B ph n (of (l + 2)))] at h
-      have h1 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ (m ^ n)).2 (dvd_of_snd_eq V B ph hph n _ _ h)
+      rw [← zpow_natCast] at h
+      have h1 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ (m ^ n)).2
+        (dvd_of_snd_eq V B ph hph hl n _ _ h)
       rw [Int.cast_natCast, ZMod.natCast_zmod_val] at h1
       exact sub_eq_zero.1 h1
 
@@ -443,7 +443,7 @@ theorem long_invariant (hl : 0 < l) (n : ℕ) (e : FreeGroup Bool) (x : LongX V 
     V.firstClock n (longAct V B ph n (longPair l e) x).1.1 -
         total (longLamps V B ph n (longAct V B ph n (longPair l e) x)) =
       V.firstClock n x.1.1 - total (longLamps V B ph n x) := by
-  haveI : NeZero (m ^ n) := ⟨pow_ne_zero n (NeZero.ne m)⟩
+  have : NeZero (m ^ n) := ⟨pow_ne_zero n (NeZero.ne m)⟩
   let r : LongX V B n → LongX V B n → Prop := fun x x' =>
     V.firstClock n x'.1.1 - total (longLamps V B ph n x') =
       V.firstClock n x.1.1 - total (longLamps V B ph n x)
@@ -468,10 +468,10 @@ theorem long_invariant (hl : 0 < l) (n : ℕ) (e : FreeGroup Bool) (x : LongX V 
 theorem longLamps_inj (hl : 0 < l) (n : ℕ) (e : FreeGroup Bool) (x : LongX V B n)
     (h : longLamps V B ph n (longAct V B ph n (longPair l e) x) = longLamps V B ph n x) :
     longAct V B ph n (longPair l e) x = x := by
-  haveI : NeZero (m ^ n) := ⟨pow_ne_zero n (NeZero.ne m)⟩
+  have : NeZero (m ^ n) := ⟨pow_ne_zero n (NeZero.ne m)⟩
   obtain ⟨h1, -, h3, h4⟩ := longRel_act V B ph hph hl n e x
   have h0 := long_invariant V B ph hph hl n e x
-  generalize longAct V B ph n (longPair l e) x = x' at h h0 h1 h3 h4 ⊢
+  generalize longAct V B ph n (longPair l e) x = x' at h h0 h1 h3 h4
   rw [h] at h0
   -- the first coordinate
   have hz : x'.1.1 = x.1.1 :=
@@ -482,7 +482,7 @@ theorem longLamps_inj (hl : 0 < l) (n : ℕ) (e : FreeGroup Bool) (x : LongX V B
     exact ⟨0, by rw [zpow_zero, Equiv.Perm.one_apply]⟩
   obtain ⟨p, hp⟩ := hu
   have hx1 : (longStack V B ph n (of (l + 2)) ^ p) x.1 = x'.1 :=
-    Prod.ext ((longStack_last_fst V B ph n p x.1).trans hz.symm) hp
+    Prod.ext ((longStack_last_fst V B ph hl n p x.1).trans hz.symm) hp
   have hy : x'.1 = x.1 :=
     eq_of_clock_eq (θ := fun y => B.lastClock n (longView V B ph n y))
       (longStack_last_pow V B ph hl n) (longClock_step V B ph hph n) ⟨p, hx1⟩
@@ -511,11 +511,11 @@ def below (i : ℕ) : Bool := decide (i < 2)
 theorem side_below_false_le : side below false ≤ (shift 2).range := by
   refine (Subgroup.closure_le _).2 ?_
   rintro _ ⟨i, hi, rfl⟩
-  have hi' : 2 ≤ i := by simpa [below] using hi
+  have hi' : 2 ≤ i := Nat.not_lt.1 (of_decide_eq_false (p := i < 2) hi)
   exact ⟨of (i - 2), by rw [shift_of, Nat.sub_add_cancel hi']⟩
 
 theorem of_mem_side_below {i : ℕ} (hi : 2 ≤ i) : of i ∈ side below false :=
-  of_mem_side below (by simpa [below] using hi)
+  of_mem_side below (decide_eq_false (p := i < 2) (Nat.not_lt.2 hi))
 
 /-- The subgroup generated by `b_2`. -/
 abbrev joint : Subgroup (FreeGroup ℕ) := Subgroup.zpowers (of 2)

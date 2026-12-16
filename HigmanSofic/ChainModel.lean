@@ -89,7 +89,9 @@ theorem clock_pow {σ : Equiv.Perm X} {θ : X → ZMod K} (h : ∀ x, θ (σ x) 
 theorem clock_zpow {σ : Equiv.Perm X} {θ : X → ZMod K} (h : ∀ x, θ (σ x) = θ x + 1) (k : ℤ)
     (x : X) : θ ((σ ^ k) x) = θ x + k := by
   obtain ⟨k, rfl | rfl⟩ := k.eq_nat_or_neg
-  · rw [zpow_natCast, clock_pow h, Int.cast_natCast]
+  · rw [zpow_natCast, clock_pow h]
+    push_cast
+    rfl
   · have h1 := clock_pow h k ((σ ^ (-(k : ℤ))) x)
     rw [← Equiv.Perm.mul_apply, ← zpow_natCast, ← zpow_add, add_neg_cancel, zpow_zero,
       Equiv.Perm.one_apply] at h1

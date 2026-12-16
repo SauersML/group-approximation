@@ -123,7 +123,7 @@ theorem exists_normal_form (w : FreeGroup ℕ) : ∃ (p : ℤ) (q : ℕ) (r : �
   obtain ⟨p, q, r, hw⟩ := h1.nonneg h
   refine ⟨p, q, r, ?_⟩
   rw [hw]
-  simp only [map_mul, map_zpow, zpow_neg]
+  simp only [map_mul, map_zpow, zpow_neg, map_inv, zero_add]
 
 /-- If the root in the normal form is a true power, the element lies in
 `⟨b_0⟩⟨b_1⟩`. -/
@@ -133,7 +133,7 @@ theorem normal_form_of_dvd (p : ℤ) (q : ℕ) (r : ℤ) :
   have h := chainMk_bsRel (m := m) (l := 1) (i := 0) Nat.zero_lt_one
   have h1 := bs_raise h 0 q r
   simp only [zero_add, zpow_zero, one_mul, inv_one, mul_one] at h1
-  simp only [map_mul, map_zpow, zpow_neg]
+  simp only [map_mul, map_zpow, zpow_neg, map_inv]
   rw [h1]
 
 end Group
@@ -145,6 +145,7 @@ variable (m : ℕ) [NeZero m]
 /-- The pairs of a place and a list of digits. -/
 abbrev Odo (n : ℕ) : Type := ZMod (m ^ n) × (ZMod (m ^ n) → ZMod m)
 
+omit [NeZero m] in
 theorem le_pow_self (hm : 2 ≤ m) (n : ℕ) : n ≤ m ^ n :=
   (Nat.lt_pow_self (by omega)).le
 
@@ -178,6 +179,7 @@ theorem odoAct_zero (hm : 2 ≤ m) (n : ℕ) : odoAct m hm n (of 0) = odoShift m
 theorem odoAct_one (hm : 2 ≤ m) (n : ℕ) : odoAct m hm n (of 1) = odoTurn m hm n :=
   FreeGroup.lift_apply_of
 
+omit [NeZero m] in
 theorem odoShift_zpow (n : ℕ) (p : ℤ) (x : Odo m n) :
     (odoShift m n ^ p) x = (x.1 + p, x.2) :=
   Prod.ext (clock_zpow (σ := odoShift m n) (θ := fun x : Odo m n => x.1) (fun _ => rfl) p x)
@@ -205,7 +207,7 @@ theorem ae_digit (hm : 2 ≤ m) :
     AE (X := Odo m) fun n x => ∃ t : ℕ, t < n - 1 ∧ x.2 (x.1 + 1 + t) ≠ -1 := by
   intro N
   filter_upwards [eventually_ge_atTop (N + 1)] with n hn
-  haveI : NeZero (m ^ n) := ⟨pow_ne_zero n (NeZero.ne m)⟩
+  have : NeZero (m ^ n) := ⟨pow_ne_zero n (NeZero.ne m)⟩
   have h01 : (0 : ZMod m) ≠ -1 := by
     intro h
     have h1 : ((1 : ℕ) : ZMod m) = 0 := by
@@ -223,7 +225,8 @@ theorem ae_digit (hm : 2 ≤ m) :
     refine Nat.card_le_card_of_injective
       (fun p => (p.2.1.1, Function.update p.2.1.2 (p.2.1.1 + 1 + (p.1.1 : ℕ)) 0)) ?_
     rintro ⟨k, x⟩ ⟨k', x'⟩ h
-    have hfst : x.1.1 = x'.1.1 := congrArg Prod.fst h
+    have h0 := congrArg Prod.fst h
+    have hfst : x.1.1 = x'.1.1 := h0
     have hsnd : Function.update x.1.2 (x.1.1 + 1 + (k.1 : ℕ)) 0 =
         Function.update x'.1.2 (x'.1.1 + 1 + (k'.1 : ℕ)) 0 := congrArg Prod.snd h
     have hk : k = k' := by
@@ -252,7 +255,7 @@ theorem ae_digit (hm : 2 ≤ m) :
   rwa [Nat.card_prod, hN] at hcard
 
 theorem odo_resp (hm : 2 ≤ m) : Respects (X := Odo m) (odoAct m hm) (chainRel m 1) := by
-  haveI : ∀ n, NeZero (m ^ n) := fun n => ⟨pow_ne_zero n (NeZero.ne m)⟩
+  have : ∀ n, NeZero (m ^ n) := fun n => ⟨pow_ne_zero n (NeZero.ne m)⟩
   rintro r (⟨i, hi, rfl⟩ | ⟨i, hi, rfl⟩)
   · obtain rfl : i = 0 := by omega
     refine ae_bsRel ((ae_digit m hm).mono ?_)
@@ -271,7 +274,7 @@ theorem odo_sep (hm : 2 ≤ m) (w : FreeGroup ℕ)
     (hw : ∀ i j : ℤ, chainMk m 1 w ≠ chainMk m 1 (of 0 ^ i * of 1 ^ j)) :
     AE (X := Odo m) fun n x =>
       ∀ i j : ℤ, odoAct m hm n w x ≠ odoAct m hm n (of 0 ^ i * of 1 ^ j) x := by
-  haveI : ∀ n, NeZero (m ^ n) := fun n => ⟨pow_ne_zero n (NeZero.ne m)⟩
+  have : ∀ n, NeZero (m ^ n) := fun n => ⟨pow_ne_zero n (NeZero.ne m)⟩
   obtain ⟨p, q, r, hpqr⟩ := exists_normal_form (m := m) w
   have hr : ¬ ((m ^ q : ℕ) : ℤ) ∣ r := by
     rintro ⟨r', rfl⟩
@@ -306,7 +309,7 @@ theorem odo_sep (hm : 2 ≤ m) (w : FreeGroup ℕ)
 noncomputable def baseChain (hm : 2 ≤ m) : ChainModel m 1 where
   X := Odo m
   fin n := by
-    haveI : NeZero (m ^ n) := ⟨pow_ne_zero n (NeZero.ne m)⟩
+    have : NeZero (m ^ n) := ⟨pow_ne_zero n (NeZero.ne m)⟩
     infer_instance
   ne n := inferInstance
   φ := odoAct m hm

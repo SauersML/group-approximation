@@ -60,9 +60,9 @@ theorem src_inj {L : List (S × Bool)} (hL : FreeGroup.IsReduced L) (n : ℕ)
   split_ifs at h' with p q q
   · exact Fin.ext (by simpa using h')
   · subst h'
-    exact q ((hred a hb hs).symm.trans p)
+    exact (q ((hred a hb hs).symm.trans p)).elim
   · subst h'
-    exact p ((hred b ha hs.symm).symm.trans q)
+    exact (p ((hred b ha hs.symm).symm.trans q)).elim
   · exact Fin.ext h'
 
 theorem dst_inj {L : List (S × Bool)} (hL : FreeGroup.IsReduced L) (n : ℕ)
@@ -109,10 +109,10 @@ theorem exists_lift_ne_one (L : List (S × Bool)) (hL : FreeGroup.IsReduced L) (
     dsimp only at h
     cases hb : (L[j]'hj).2 with
     | true =>
-      rw [hb, if_pos rfl, if_pos rfl] at h
+      rw [hb, ite_eq_left rfl, ite_eq_left rfl] at h
       exact h
     | false =>
-      rw [hb, if_neg Bool.false_ne_true, if_neg Bool.false_ne_true] at h
+      rw [hb, ite_eq_right Bool.false_ne_true, ite_eq_right Bool.false_ne_true] at h
       exact Equiv.Perm.inv_eq_iff_eq.2 h.symm
   have path : ∀ (d j : ℕ) (hj : j + d = L.length),
       (((L.drop j).map fun x => cond x.2 (f x.1) (f x.1)⁻¹).prod)
@@ -234,7 +234,7 @@ theorem alternating_of_min {F₀ F₁ : Subgroup F} {T : F → Prop} {L : List F
     have h2 : (l₁ ++ a * b :: l₂).prod = (l₁ ++ a :: b :: l₂).prod := by
       simp [mul_assoc]
     have h3 := hmin _ h1 (by rw [h2]; exact hT)
-    simp only [List.length_append, List.length_cons, List.length_nil] at h3
+    simp only [List.length_append, List.length_cons] at h3
     omega
   have ha := hL a (by simp)
   have hb := hL b (by simp)
@@ -267,7 +267,7 @@ theorem not_mem_of_min {F₀ F₁ C : Subgroup F} (hC₀ : C ≤ F₀) (hC₁ : 
     have h2 : q (l₁ ++ g :: b :: l₂).prod = q (l₁ ++ c * b :: l₂).prod := by
       simp [hgc, mul_assoc]
     have h3 := hmin _ h1 (hq _ _ h2 hT)
-    simp only [List.length_append, List.length_cons, List.length_nil] at h3
+    simp only [List.length_append, List.length_cons] at h3
     omega
   | nil =>
     rcases List.eq_nil_or_concat' l₁ with rfl | ⟨l, a, rfl⟩
@@ -281,8 +281,8 @@ theorem not_mem_of_min {F₀ F₁ C : Subgroup F} (hC₀ : C ≤ F₀) (hC₁ : 
         · exact hL x (by simp [hx])
         · exact ha.imp (fun h => F₀.mul_mem h (hC₀ hc)) fun h => F₁.mul_mem h (hC₁ hc)
       have h2 : q (l ++ [a] ++ [g]).prod = q (l ++ [a * c]).prod := by
-        simp [hgc, mul_assoc]
-      have h3 := hmin _ h1 (hq _ _ (by simpa using h2) (by simpa using hT))
+        simp [hgc]
+      have h3 := hmin _ h1 (hq _ _ h2 hT)
       simp only [List.length_append, List.length_cons, List.length_nil] at h3
       omega
 

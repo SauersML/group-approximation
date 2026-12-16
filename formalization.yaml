@@ -10,7 +10,9 @@ project:
     a_i^(-1) a_(i+1) a_i = a_(i+1)^m, with i modulo k, is sofic, and so is its extension by the
     rotation a_i -> a_(i+1). For m = 2 these are Higman's groups with k generators. Kassabov,
     Kuperberg and Riley (2019) write, in a remark, that they do not know whether these groups are
-    sofic for k >= 4. The theorem is a partial answer: it settles k >= 5. The case k = 4, which
+    sofic for k >= 4. The theorem is a partial answer: it settles k >= 5, that is, every length in
+    that sentence except the shortest, for groups that are not amenable and, for m = 2, not
+    residually finite. The case k = 4, which
     contains Higman's own group, stays open. In 2019, when no non-sofic group was
     known, that paper called Higman's group a candidate; it has no nontrivial finite quotients, and
     for m = 2 the groups with k >= 5 have none either. Non-sofic groups have been constructed since

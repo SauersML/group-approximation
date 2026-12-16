@@ -32,6 +32,11 @@ Higman's group and Deligne's group). Higman's groups with
 `k ≥ 5` generators have no nontrivial finite quotients either (I. Soroko and N. Vaskou, arXiv:2604.27526v2,
 Section 1).
 
+The statement for `k ≥ 5` is of interest as it stands. It settles every length `k` in the quoted sentence except the
+shortest one. Three common routes to soficity do not apply directly to these groups: for `m = 2` they are not
+residually finite; they contain a free group of rank two and so are not amenable; and the splitting given in the
+paper is over that free group, so the theorem on amalgams over amenable subgroups does not cover it.
+
 ## Earlier work
 
 On 15 December 2026 we searched arXiv (abstracts on Higman groups, and on sofic groups together with
@@ -47,6 +52,10 @@ priority is made. The nearest results we found do not cover these groups in an e
 * Groups with a reducible presentation without proper powers are sofic (J. Son, arXiv:2610.02213v3). By a
   theorem of Howie such groups are locally indicable. The cyclic groups here are not: they are nontrivial and
   finitely generated, and their abelianization is finite.
+* Group algebras of these groups are stably finite: S. P. Fisher, G. Gardam and P. Sánchez-Peralta
+  (arXiv:2611.34571v1) embed the group algebras of all generalised Higman groups with `k ≥ 4` generators into division
+  rings. Soficity implies stable finiteness (Elek–Szabó). The paper does not claim soficity, and it calls soficity
+  of Higman's own group open.
 * Doubles of a sofic group along a separable subgroup are sofic (Gao, Kunnawalkam Elayavalli and Mj,
   arXiv:2408.11724), and so are certain one-relator groups (F. Berlai, arXiv:2502.05064). Neither paper
   mentions Higman's groups.

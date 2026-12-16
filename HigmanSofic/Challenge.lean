@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib.Data.Fintype.Perm
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.GroupTheory.PresentedGroup
 
@@ -37,6 +37,9 @@ nontrivial finite quotients either (I. Soroko and N. Vaskou, arXiv:2604.27526v2,
 Section 1). The source splits the groups with `k ≥ 4` as amalgams over a free
 group of rank two. That subgroup is not amenable, so the theorem that amalgams of
 sofic groups over amenable subgroups are sofic does not apply to this splitting.
+The statement for `k ≥ 5` is of interest as it stands: it settles every length in
+the quoted sentence except the shortest, for groups that are not amenable and, for
+`m = 2`, not residually finite.
 
 ## Vocabulary
 

@@ -6,8 +6,7 @@ module
 
 public import HigmanSofic.Glue
 public import Mathlib.Algebra.Order.Archimedean.Basic
-public import Mathlib.Data.Real.Basic
-public import Mathlib.SetTheory.Cardinal.NatCard
+public import Mathlib.Basic.Real.Basic
 
 /-!
 # From finite models to approximations of a finite subset
