@@ -16,7 +16,7 @@ Cut a cylinder along a copy of its own end. The two pieces need not be cylinders
 
 In other words: gluing cobordisms from `M` to itself is a multiplication, and in it `uv = 1` does not imply `vu = 1`.
 
-**Relation to Hopf's question** (raised around 1931, according to Hausmann 1987; Problem 5.26 of Kirby's list, 1995). The middle copy of `M` in `M x [0,1] = U V` is mapped to `M` by the projection, with degree 1. So this is Hopf's question for those maps `M -> M` that become embeddings in `M x R`. Even these need not be homotopy equivalences.
+**Relation to Hopf's question** (Problem 5.26 of Kirby's list, 1995; according to Hausmann 1987, Hopf raised the part on `pi_1` around 1931). The middle copy of `M` in `M x [0,1] = U V` is mapped to `M` by the projection, with degree 1. So this is Hopf's question for those maps `M -> M` that become embeddings in `M x R`. Even these need not be homotopy equivalences.
 
 **When it cannot happen.** If `M` is simply connected, `U` and `V` are h-cobordisms. (Both are simply connected. The middle copy of `M` maps onto the homology of the cylinder, so isomorphically, as the groups are finitely generated. By Mayer-Vietoris nothing is left over in `U` or `V`. The other ends follow by duality.)
 
