@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" font-family="Helvetica, Arial, sans-serif">
+<title>Where the groups of 2026 are</title>
+<rect width="1100" height="470" fill="#ffffff"/>
+<defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f6fb5"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f8f5f"/></marker>
+</defs>
+<rect x="20.0" y="20.0" width="1060.0" height="430.0" fill="#fafafa" stroke="#57606a" stroke-width="1.5" rx="14"/>
+<text x="1060.0" y="48.0" font-size="17" fill="#57606a" text-anchor="end" font-weight="bold">all groups</text>
+<rect x="50.0" y="60.0" width="700.0" height="360.0" fill="#e8f1fa" stroke="#1f6fb5" stroke-width="2" rx="14"/>
+<text x="730.0" y="88.0" font-size="17" fill="#1f6fb5" text-anchor="end" font-weight="bold">hyperlinear: matrices imitate it</text>
+<rect x="80.0" y="110.0" width="420.0" height="280.0" fill="#e6f4ea" stroke="#3f8f5f" stroke-width="2" rx="14"/>
+<text x="480.0" y="138.0" font-size="17" fill="#3f8f5f" text-anchor="end" font-weight="bold">sofic: permutations imitate it</text>
+<rect x="110.0" y="200.0" width="200.0" height="160.0" fill="#fdf0c4" stroke="#b7860b" stroke-width="2" rx="14"/>
+<text x="210.0" y="226.0" font-size="15" fill="#8a6508" text-anchor="middle" font-weight="bold">residually finite:</text>
+<text x="210.0" y="246.0" font-size="15" fill="#8a6508" text-anchor="middle">exact finite pictures</text>
+<circle cx="135.0" cy="284.0" r="6" fill="#1f2328" stroke="none"/>
+<text x="148.0" y="289.0" font-size="15" fill="#1f2328" text-anchor="start">free groups</text>
+<circle cx="135.0" cy="322.0" r="6" fill="#1f2328" stroke="none"/>
+<text x="148.0" y="327.0" font-size="15" fill="#1f2328" text-anchor="start">SL_d(Z)</text>
+<circle cx="335.0" cy="220.0" r="6" fill="#3f8f5f" stroke="none"/>
+<text x="348.0" y="225.0" font-size="15" fill="#1f2328" text-anchor="start">Thompson's group V</text>
+<text x="348.0" y="244.0" font-size="15" fill="#1f2328" text-anchor="start">(Chaudkhari,</text>
+<text x="348.0" y="263.0" font-size="15" fill="#1f2328" text-anchor="start">Juschenko,</text>
+<text x="348.0" y="282.0" font-size="15" fill="#1f2328" text-anchor="start">Muliarchyk)</text>
+<circle cx="520.0" cy="180.0" r="6" fill="#1f6fb5" stroke="none"/>
+<text x="533.0" y="185.0" font-size="15" fill="#1f2328" text-anchor="start">a group of</text>
+<text x="533.0" y="204.0" font-size="15" fill="#1f2328" text-anchor="start">de Cornulier and Thom</text>
+<text x="533.0" y="223.0" font-size="15" fill="#1f2328" text-anchor="start">(not sofic: Burton</text>
+<text x="533.0" y="242.0" font-size="15" fill="#1f2328" text-anchor="start">and Juschenko)</text>
+<circle cx="775.0" cy="90.0" r="6" fill="#c2410c" stroke="none"/>
+<text x="788.0" y="95.0" font-size="15" fill="#1f2328" text-anchor="start">the first group that is not sofic</text>
+<text x="788.0" y="114.0" font-size="15" fill="#1f2328" text-anchor="start">(OpenAI; not hyperlinear: Liu)</text>
+<circle cx="775.0" cy="155.0" r="6" fill="#c2410c" stroke="none"/>
+<text x="788.0" y="160.0" font-size="15" fill="#1f2328" text-anchor="start">Brin's group 2V</text>
+<text x="788.0" y="179.0" font-size="15" fill="#1f2328" text-anchor="start">(proved in this repository)</text>
+<circle cx="775.0" cy="220.0" r="6" fill="#c2410c" stroke="none"/>
+<text x="788.0" y="225.0" font-size="15" fill="#1f2328" text-anchor="start">two copies of G, glued along H</text>
+<text x="788.0" y="244.0" font-size="15" fill="#1f2328" text-anchor="start">(Alekseev, Liu and Thom)</text>
+<circle cx="750.0" cy="330.0" r="7" fill="#ffffff" stroke="#c2410c"/>
+<text x="764.0" y="326.0" font-size="15" fill="#1f2328" text-anchor="start">a hyperbolic group, not sofic</text>
+<text x="764.0" y="345.0" font-size="15" fill="#1f2328" text-anchor="start">(Sandhu and Thom). On which side</text>
+<text x="764.0" y="364.0" font-size="15" fill="#1f2328" text-anchor="start">of the blue line? We do not know</text>
+</svg>

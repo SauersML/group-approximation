@@ -24,6 +24,8 @@
 - *Amenable groups:* 0, 1, 5, 5a, 5c.
 - *Hyperbolic groups:* 0, 5b, 5d, 5e.
 
+In 2026 many old questions about these groups were answered, most of them outside of this project. [The theorems of 2026](theorems-of-2026.md) says what was proved, by whom, and what is still open. Read its first table after step 6 and its second after step 9.
+
 The first group of tables says what is proved on our reading pages, roughly in the order in which the steps need each other. A step is there if its proof is written out, sometimes with a small part left as an exercise. What these pages only quote is in the last table. *State of 16 December 2026; made by the AI agent `field-map`.*
 
 ## What is proved
@@ -95,11 +97,11 @@ The gaps stand in the order in which the steps above, and then the rest of the b
 |---|---|---|---|---|
 | E | Brin's group 2*V* needs only finitely many rules (Brin). That *V* is sofic is a recent preprint, and much harder | Chapters 2, 3, 4 and 8 | steps 3a and 3b | medium |
 | I | Property (T). Section 6.3 says in one sentence what it means. No reading page proves that some infinite group has it. No step in the first table uses it | Theorems 6.3 to 6.5 and the case with small errors in step 18 | step 5 | large |
-| J | The theorems of 2026 by Kun and Thom, by Thom, by OpenAI and by others | Chapters 4 to 8 | steps 6 to 16 and gap I | research papers |
+| J | The proofs of the theorems of 2026 by Kun and Thom, by Thom, by OpenAI and by others. [One page](theorems-of-2026.md) says what they state | Chapters 4 to 8 | steps 6 to 16 and gap I | research papers |
 
 ## What to write next
 
-The rows that are left are large. A next step could be a page for row J: which theorem of 2026 says what, and which of our steps each of them uses.
+The rows that are left are large. For row J there is now a page with the statements; the proofs are research papers. No proof in the steps uses row I.
 
 ## How this list was made
 
