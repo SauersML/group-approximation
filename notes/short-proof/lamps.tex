@@ -1,4 +1,4 @@
-% NOT PEER REVIEWED. Version 14, 2026-12-16.
+% NOT PEER REVIEWED. Version 15, 2026-12-16: version 14 with a cat in three pictures.
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
@@ -18,6 +18,32 @@
 \setlength{\emergencystretch}{2em}
 \usepackage{enumitem}\setlist{itemsep=1.5pt plus 1pt,topsep=4pt plus 2pt minus 1pt,parsep=0pt}
 \makeatletter\g@addto@macro\normalsize{\abovedisplayskip=7pt plus 3pt minus 3pt\belowdisplayskip=7pt plus 3pt minus 3pt\abovedisplayshortskip=3pt plus 3pt\belowdisplayshortskip=5pt plus 3pt minus 2pt}\makeatother
+% The cat. It stands for a matrix; upside down it is the negative of this matrix.
+% \cat[OPTIONS]{x}{y}{scale}   down: upside down.  asleep: a quiet matrix.  lamp: multiplied from the left by a switch.
+% (x,y) is its middle; at scale 1 it is 1.36 cm wide and 0.8 cm high, with the lamp 1.05 cm.
+% \lamp{x}{y}   the same lamp alone, in the size of a cat of scale 1.
+\newif\ifcatlamp \newif\ifcatsleep
+\pgfkeys{/cat/down/.code={\def\catturn{-1}},/cat/lamp/.code={\catlamptrue},/cat/asleep/.code={\catsleeptrue}}
+\newcommand{\lamp}[2]{\draw[line width=.6pt,fill=yellow!70] (#1,#2) circle [radius=.085];
+  \foreach \a in {-15,30,75,120,165} \draw[line width=.5pt] (#1,#2) ++(\a:.125) -- ++(\a:.065);}
+\newcommand{\cat}[4][]{\begingroup\catlampfalse\catsleepfalse\def\catturn{1}\pgfkeys{/cat/.cd,#1}%
+\begin{scope}[shift={(#2,#3)},x=1cm,y=1cm,scale=#4,yscale=\catturn,line width=.6pt,line cap=round,line join=round]
+\draw[line width=1pt] (.46,-.02) .. controls (.70,0) and (.50,.26) .. (.64,.36);
+\draw[line width=1pt] (-.16,-.2)--(-.16,-.4) (-.05,-.2)--(-.05,-.4) (.24,-.2)--(.24,-.4) (.35,-.18)--(.35,-.4);
+\draw[fill=white] (.1,-.06) ellipse [x radius=.39,y radius=.2];
+\draw[line width=.5pt] (.04,.12)--(.04,.05) (.14,.12)--(.14,.05) (.24,.1)--(.24,.04);
+\draw[fill=white] (-.55,.14)--(-.54,.4)--(-.43,.3) .. controls (-.39,.315) and (-.35,.315) .. (-.31,.3)--(-.2,.4)--(-.19,.14)
+  .. controls (-.19,-.08) and (-.55,-.08) .. (-.55,.14)--cycle;
+\ifcatsleep
+\draw[line width=.6pt] (-.48,.155) .. controls (-.46,.115) and (-.42,.115) .. (-.4,.155) (-.34,.155) .. controls (-.32,.115) and (-.28,.115) .. (-.26,.155);
+\else
+\fill (-.44,.15) circle [radius=.028] (-.3,.15) circle [radius=.028];
+\fi
+\fill (-.37,.095) circle [radius=.015];
+\draw[line width=.4pt] (-.41,.055) .. controls (-.4,.035) and (-.375,.035) .. (-.37,.065) .. controls (-.365,.035) and (-.34,.035) .. (-.33,.055);
+\draw[line width=.35pt] (-.5,.09)--(-.66,.11) (-.5,.07)--(-.66,.05) (-.24,.09)--(-.08,.11) (-.24,.07)--(-.08,.05);
+\ifcatlamp\lamp{.66}{.45}\fi
+\end{scope}\endgroup}
 \begin{document}
 \title{\vspace{-3.5em}A group that finite matrices cannot imitate}
 \author{[author]}
@@ -68,11 +94,24 @@ Suppose that matrices could imitate $G$, with small errors on every vector. The 
 
 \hd{3. Copies are free.} Doing the same thing in all rooms except room~$0$ is a \emph{single} move of $G$. So it hardly disturbs a quiet matrix. \emph{This one small disturbance pays for all rooms together.}
 
-Here is the reason, for two rooms. Let $s$ be something that undoes itself. We can do it in room~$1$, in room~$2$, or in both at once. Then a matrix $Z$ is a sum of four perpendicular parts:
-\[ Z=Z_{++}+Z_{-+}+Z_{+-}+Z_{--}. \]
-The first sign tells what $s$ does in room~$1$: with $+$ it leaves the part alone, with $-$ it turns the part into its negative. The second sign tells the same for room~$2$. If $s$ is done in both rooms at once, the two signs are multiplied. So this disturbs $Z$ by $2Z_{-+}+2Z_{+-}$.
-
-Now we change $Z$ a little for each room. For room~$1$ we keep only what room~$2$ leaves alone, $Z_{++}+Z_{-+}$. Room~$1$ disturbs this by $2Z_{-+}$. For room~$2$ we keep $Z_{++}+Z_{+-}$, and room~$2$ disturbs this by $2Z_{+-}$. \emph{These are two perpendicular parts of the one small disturbance.} By Pythagoras the squares of their lengths add up to the square of its length.
+Here is the reason, for two rooms. Let $s$ be something that undoes itself. Then every matrix $Z$ is a sum of four perpendicular parts, and $s$ either leaves a part alone or turns it into its negative. We draw each part as a cat, and its negative as the cat upside down. The first sign is for room~$1$, the second for room~$2$, and $-$ means that the cat is turned over.
+\begin{center}
+% Picture 1, for step 3 of "The idea": what s does to the four parts of Z, for two rooms.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[sky!60] (7.05,-3.96) rectangle (11.5,-2.94); \draw[line width=1.2pt] (7.05,-3.96) rectangle (11.5,-2.94);
+\foreach \x/\t in {5.2/++,7.9/-+,10.6/+-,13.3/--} \node at (\x,.75) {$Z_{\t}$};
+\node[left] at (4.3,0) {$Z={}$};
+\node[left] at (4.3,-1.15) {after $s$ in room~$1$:};
+\node[left] at (4.3,-2.3) {after $s$ in room~$2$:};
+\node[left] at (4.3,-3.45) {after $s$ in both at once:};
+\foreach \y in {0,-1.15,-2.3,-3.45} \foreach \x in {6.55,9.25,11.95} \node at (\x,\y) {$+$};
+\cat{5.2}{0}{1} \cat{7.9}{0}{1} \cat{10.6}{0}{1} \cat{13.3}{0}{1}
+\cat{5.2}{-1.15}{1} \cat[down]{7.9}{-1.15}{1} \cat{10.6}{-1.15}{1} \cat[down]{13.3}{-1.15}{1}
+\cat{5.2}{-2.3}{1} \cat{7.9}{-2.3}{1} \cat[down]{10.6}{-2.3}{1} \cat[down]{13.3}{-2.3}{1}
+\cat{5.2}{-3.45}{1} \cat[down]{7.9}{-3.45}{1} \cat[down]{10.6}{-3.45}{1} \cat{13.3}{-3.45}{1}
+\end{tikzpicture}
+\end{center}
+For room~$1$ we first forget what room~$2$ turns over. Then room~$1$ turns over only $Z_{-+}$. For room~$2$ we forget what room~$1$ turns over, and then room~$2$ turns over only $Z_{+-}$. \emph{These are just the two parts that $s$ turns over in both rooms at once} (in the frame). They are perpendicular. So, by Pythagoras, the squares of the two disturbances add up to the square of the one small disturbance.
 
 With more rooms it is the same: the squares add up to something small, \emph{however many rooms there are}. So the average room disturbs the changed matrix almost not at all.
 
@@ -156,7 +195,7 @@ the first since $W_{1k}$ leaves room~$0$ alone, the last by (4), since $z_1^2=x_
 \item \emph{So they are equal.} Their dimension is finite, and a plane that lies in a plane is all of it. In words: \emph{what does not feel room~$1$ feels no program in $A$.}
 \item \emph{But a switch in room~$2$ does not feel room~$1$.} By (2) and (3), $x_2$ commutes with every $b_1$. So $\hat x_2$ is in $\CC_1$, hence in $\CC$, and commutes with $\hat z_2$. Now $z_2x_2=c\,x_2z_2$ by (4), and therefore $\hat c=1$.
 \end{itemize}
-In $G$ itself, $x_2$ does not feel room~$1$ and does feel room~$2$. Finite matrices have no room for this.
+In $G$ itself, $x_2$ does not feel room~$1$ and does feel room~$2$. Finite matrices have no room for this: \emph{they lose the order of a switch and its check.}
 
 \hd{Why this is not yet a proof.} The warm-up alone proves nothing about small errors. Take the group with three generators $g,h,k$ and the two relations $hgh^{-1}=g^2$ and $kg^2=g^2k$. The same argument, with $g$, $g^2$ and $k$ in the place of $b$, $b_1$ and $x_2$, gives $\hat k\hat g=\hat g\hat k$ for matrices without errors, although $kg\ne gk$ in the group. (To see this, let $g,h,k$ move the points $t$ of a line to $t+1$, to $2t$, and to $t+\frac1{10}\sin\pi t$. Then both relations hold, and $kg\ne gk$.) And yet this group is sofic (Elek and Szab\'o, \href{https://arxiv.org/abs/1010.3424v2}{arXiv:1010.3424v2}, Theorem~1): with small errors it can be imitated. \emph{The rest of this paper shows that $G$ cannot, even with small errors.}
 
@@ -184,7 +223,7 @@ The size $d$ may vary along the sequence. The model is \emph{strict} if even $\n
 \item \emph{if $G$ were MF, it would have a strict model with $\hat c=-1$ throughout;}
 \item \emph{if $G$ were hyperlinear or sofic, it would have a model with $\hat c=-1$ throughout.}
 \end{itemize}
-To get such a model, we keep only the vectors that $\hat c$ turns into their negatives, and cut away the rest. There are such vectors, since $c^2=1$ and $c\ne1$, and an imitation keeps the different elements $c$ and $1$ apart. The other matrices hardly mix them with the rest, since $c$ commutes with all of $G$. So on these vectors products are still almost right, and there $\hat c$ is $-1$. Detail~B does this in full, with the exact definitions. So Theorem~\ref{main} follows from
+To get such a model, we keep only the vectors that $\hat c$ turns into their negatives, and cut away the rest. There are such vectors, since $c^2=1$ and the second demand keeps $\hat c$ away from $1$. The other matrices hardly mix them with the rest, since $c$ commutes with all of $G$. So on these vectors products are still almost right, and there $\hat c$ is $-1$. Detail~B does this in full, with the exact definitions. So Theorem~\ref{main} follows from
 \begin{theorem}\label{minus}
 The group $G$ has no model with $\hat c=-1$ throughout.
 \end{theorem}
@@ -339,7 +378,17 @@ The group $G$ is not MF.
 
 \hd{Without errors.} Suppose for a moment that $\hat g\hat h=\widehat{gh}$ holds exactly for all $g,h\in G$, and that $\hat c=-1$. Let $U$ be the space of all $d\times d$ matrices that every program in $A$ leaves alone, and let $D$ be its dimension. The matrix $1$ lies in $U$, so $D\ge1$. Choose two different rooms~$i,k\ge1$. We hide a switch in room~$k$ and look from room~$i$.
 \begin{itemize}
-\item \emph{The switch doubles the space.} Take $v,w\in U$. The check $z_k$ is a program in $A$, so it leaves $v$ and $w$ alone. But it turns $\hat x_kw$ into $-\hat x_kw$, by (4) and $\hat c=-1$. Since $z_k$ keeps inner products, $\ip{v,\hat x_kw}$ is equal to its own negative, and so it is $0$. Hence $v$ and $\hat x_kw$ are always perpendicular, and the sums $v+\hat x_kw$ form a space of dimension $2D$.
+\item \emph{The switch doubles the space.} Take $v,w\in U$. The check $z_k$ is a program in $A$, so it leaves $v$ and $w$ alone. But it turns $\hat x_kw$ into $-\hat x_kw$, by (4) and $\hat c=-1$. In the picture the switch $x_k$ is a lamp on the tail:
+\begin{center}
+% Picture 2, for Section 4, without errors: the check z_k leaves v alone and turns over the cat with the lamp.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\cat[asleep]{0}{0}{1.1} \cat[asleep,lamp]{2.6}{0}{1.1}
+\draw[->,thick] (4.4,0) -- (6.6,0) node[midway,above] {the check $z_k$};
+\cat[asleep]{8.2}{0}{1.1} \cat[down,lamp]{10.8}{0}{1.1}
+\node at (0,-.95) {$v$}; \node at (2.6,-.95) {$\hat x_kw$}; \node at (8.2,-.95) {$v$}; \node at (10.8,-.95) {$-\hat x_kw$};
+\end{tikzpicture}
+\end{center}
+Since $z_k$ keeps inner products, $\ip{v,\hat x_kw}$ is equal to its own negative, and so it is $0$. Hence $v$ and $\hat x_kw$ are always perpendicular, and the sums $v+\hat x_kw$ form a space of dimension $2D$.
 \item \emph{Room~$i$ does not notice.} For every $s\in S$ the copy $s_i$ leaves $v$ and $w$ alone, and it commutes with $x_k$, by (2) and (3). So it leaves $v+\hat x_kw$ alone.
 \item \emph{Look from room~$i$.} By (1), $s_i=p_i\sigma s\sigma p_i$, that is, $s\,\sigma p_i=\sigma p_i\,s_i$. So if $s_i$ leaves $u$ alone, then $s$ leaves $\sigma p_iu$ alone. If this holds for all $s\in S$, then every product of them, that is, every program in $A$, leaves $\sigma p_iu$ alone. Hence $\sigma p_i$ carries the space of all sums $v+\hat x_kw$ into $U$.
 \end{itemize}
@@ -366,28 +415,32 @@ How small must $\lambda$ be? By the rule \eqref{rule}, each $\Lambda_i$ is, up t
 Lemma~\ref{smooth} and the rule \eqref{rule} speak of matrices of length at most $1$. For a matrix $v\ne0$ of any length we use them for $v/\abs v$. So for $v$ itself the errors are $o(1)\abs v$, or $o(1)\abs v^2$ for squares, and this $o(1)$ does not depend on $v$.
 
 \begin{figure}[!ht]\centering
-\begin{tikzpicture}[x=1cm,y=.92cm,font=\small]
-\newcommand{\bx}[4]{\draw[#4] (.8*#1-.61,#3+.1+.44*#2) rectangle +(.62,.36);}
-\newcommand{\dt}[3]{\fill (.8*#1-.3,#3+.28+.44*#2) circle [radius=2pt];}
-\newcommand{\hotel}[1]{\draw[line width=.8pt] (1.7,#1) rectangle (4.9,#1+1) (5.5,#1) rectangle (14.7,#1+1);
- \foreach \k in {6.9,7.6,9.3,11.4,13.4} \draw (\k,#1)--+(0,1); \foreach \k in {7.25,10.35,14.05} \node at (\k,#1+.5) {$\cdots$};}
-\hotel{4} \hotel{2.3} \hotel{0}
-\foreach \t/\k in {0/3.3,1/6.2,i/8.45,k/12.4} \node[anchor=base] at (\k,5.16) {room~$\t$};
-\foreach \c in {3,4,5,6} \foreach \l in {0,1} {\bx{\c}{\l}{4}{fill=sky}}
-\node[left] at (1.65,4.5) {$D$};
-\bx{3}{0}{2.3}{densely dashed} \bx{3}{1}{2.3}{fill=sky}
-\foreach \c in {4,5,6} \foreach \l in {0,1} {\bx{\c}{\l}{2.3}{fill=sky}}
-\node[left] at (1.65,2.8) {$>\frac34D$};
-\draw[line width=1.6pt] (7.6,2.3) rectangle (9.3,3.3); \node at (8.45,2.8) {quieter};
-\fill (12.4,2.8) circle [radius=2.4pt]; \node[right] at (12.45,2.8) {$x_k$};
-\draw[thick,rounded corners=3pt] (12.4,2.2)--(12.4,1.65)--(3.3,1.65); \draw[->,thick] (3.3,2.2)--(3.3,1.1);
-\node[fill=white,inner sep=2pt] at (7.9,1.65) {$\sigma p_i$ carries all that is outside room~$i$ into room~$0$};
-\foreach \c in {0,1,2,3,4,5,6} \foreach \l in {0,1} {\bx{\c}{\l}{0}{fill=sky}}
-\foreach \c in {0,1,2} \foreach \l in {0,1} {\dt{\c}{\l}{0}} \dt{3}{0}{0}
-\draw[line width=1.6pt] (1.7,0) rectangle (4.9,1);
-\node[left] at (-.62,.5) {$>\frac32D$}; \node[below] at (.4,.02) {no place for these};
+% Picture 3, the old Figure 3 with cats: 8 quiet matrices, 7 of them quieter in room i, 14 in the end, 7 of these with the switch x_k.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+% \pc{options}{x}{level}{height of the row}: x = 0, 1.12, 2.24 are outside, 3.6, 4.72, 5.84, 6.96 in room 0
+\newcommand{\pc}[4]{\cat[#1]{#2}{#4+.38+.82*#3}{.72}}
+\newcommand{\hotel}[1]{\draw[line width=.8pt] (3,#1) rectangle (7.62,#1+1.72) (8.05,#1) rectangle (14.85,#1+1.72);
+ \foreach \k in {9.15,9.75,11.25,12.35,13.95} \draw (\k,#1)--+(0,1.72); \foreach \k in {9.45,11.8,14.4} \node at (\k,#1+.86) {$\cdots$};}
+\hotel{4.75} \hotel{2.7} \hotel{0}
+\foreach \t/\k in {0/5.31,1/8.6,i/10.5,k/13.15} \node[anchor=base] at (\k,6.6) {room~$\t$};
+% top: D = 8 quiet matrices
+\foreach \c in {3.6,4.72,5.84,6.96} \foreach \l in {0,1} {\pc{asleep}{\c}{\l}{4.75}}
+\node[left] at (2.9,5.61) {$D$};
+% middle: one is lost, room i hardly disturbs the others, and there is a switch in room k
+\draw[densely dashed] (3.07,2.74) rectangle (4.14,3.43); \pc{}{3.6}{0}{2.7} \pc{asleep}{3.6}{1}{2.7}
+\foreach \c in {4.72,5.84,6.96} \foreach \l in {0,1} {\pc{asleep}{\c}{\l}{2.7}}
+\node[left] at (2.9,3.56) {$>\frac34D$};
+\draw[line width=1.6pt] (9.75,2.7) rectangle (11.25,4.42); \node at (10.5,3.56) {quieter};
+\lamp{12.9}{3.56} \node[right] at (13.05,3.56) {$x_k$};
+\draw[thick,rounded corners=3pt] (13.15,2.6)--(13.15,2.16)--(4.2,2.16); \draw[->,thick] (4.2,2.6)--(4.2,1.8);
+\node[fill=white,inner sep=2pt] at (8.68,2.16) {$\sigma p_i$ carries all that is outside room~$i$ into room~$0$};
+% bottom: 14 quiet matrices, but room for 8
+\foreach \c in {0,1.12,2.24} \foreach \l in {0,1} {\pc{asleep,lamp}{\c}{\l}{0}} \pc{asleep,lamp}{3.6}{0}{0} \pc{asleep}{3.6}{1}{0}
+\foreach \c in {4.72,5.84,6.96} \foreach \l in {0,1} {\pc{asleep}{\c}{\l}{0}}
+\draw[line width=1.6pt] (3,0) rectangle (7.62,1.72);
+\node[left,inner sep=2pt] at (-.55,.86) {$>\frac32D$}; \node[below] at (1.15,.02) {no place for these};
 \end{tikzpicture}
-\caption{Counting with errors, drawn for $D=8$. Top: $D$ perpendicular matrices that span a largest quiet space, drawn in room~$0$ since they hardly feel what is done outside. Middle: after a small change, more than $\frac34D$ of them are disturbed much less than allowed in some room~$i$; the dashed box is one that we lose. Room~$i$ does not disturb the switch $x_k$ in another room~$k$ either. Multiplied by $x_k$, they give as many new matrices (boxes with a dot). Bottom: $\sigma p_i$ has carried all this into room~$0$. Now there are more than $\frac32D$ quiet matrices, but only $D$ places.}\label{figcount}
+\caption{Counting with errors, drawn for $D=8$. A cat is a matrix, and it sleeps as long as it is hardly disturbed. Top: $D$ perpendicular matrices that span a largest quiet space, drawn in room~$0$ since they hardly feel what is done outside. Middle: after a small change, more than $\frac34D$ of them are disturbed much less than allowed in some room~$i$; the one that is awake is lost. Room~$i$ does not disturb the switch $x_k$ in another room~$k$ either. Multiplied by $x_k$, they give as many new matrices (cats with a lamp). Bottom: $\sigma p_i$ has carried all this into room~$0$. Now there are more than $\frac32D$ quiet matrices, but only $D$ places.}\label{figcount}
 \end{figure}
 
 \hd{Step~1. Some room hardly disturbs most of $U$.} \emph{There are a room~$i\le n$ and a space $U_1\subset U$ with}
@@ -892,7 +945,7 @@ late term&last&last&all $o(1)$ are small enough\\\hline
 We write down ten programs and build all other moves of the lemma from them. Two reflections make a step along a line of rooms, and steps lead to every room. The rest is one trick: a program that runs in every second room can be made to run in all rooms, or in one room only. That is why five of the ten programs run in every second room.
 
 \medskip\noindent
-\emph{Products of programs are programs.} Let $b$ and $b'$ rearrange the lamps by $\pi$ and $\pi'$ and count the lit lamps in $J$ and $J'$. Then $bb'$ (first $b'$, then $b$) rearranges them by $\pi\pi'$. (Recall that a program first rearranges, and then counts.) A lamp that $b'$ counts in $J'$ has moved on to $\pi(J')$ at the end. So $bb'$ counts the lit lamps that lie in exactly one of the sets $J$ and $\pi(J')$.
+\emph{Products of programs are programs.} Let $b$ and $b'$ rearrange the lamps by $\pi$ and $\pi'$ and count the lit lamps in $J$ and $J'$. Then $bb'$ (first $b'$, then $b$) rearranges them by $\pi\pi'$. (Recall that a program first rearranges, and then counts.) A lamp that $b'$ counts in $J'$ has moved on to $\pi(J')$ at the end. So $bb'$ counts the lit lamps that lie in exactly one of the sets $J$ and $\pi(J')$. (A lamp in both flips the sign twice.)
 
 \medskip\noindent
 \textbf{The programs.} Put the rooms~$1,2,3,\dots$ on a line, the odd ones to the left and the even ones to the right:
@@ -920,14 +973,14 @@ Call the lamps $ijt$, $t\in T$, ``room~$j$ of room~$i$''. So $\iota$ swaps each 
 \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
 \foreach \r/\o in {2/0,4/6} {\draw[thick] (\o-.1,-.34) rectangle (\o+4.7,.34); \node[above] at (\o+2.3,.36) {room~$\r$};
   \foreach \k/\c in {1/white,2/sky,3/white,4/sky} {\filldraw[fill=\c] (\o+\k-.95,-.24) rectangle (\o+\k-.05,.24); \node at (\o+\k-.5,0) {$\k$};} \node at (\o+4.33,0) {$\cdots$};}
-\foreach \k/\x in {1/1.5,3/4.2,5/6.9,11/9.5} {\filldraw[thick,fill=sky] (\x-.6,-2.04) rectangle (\x+.6,-1.56); \node at (\x,-1.8) {room~$\k$};}
-\node at (8.2,-1.8) {$\cdots$}; \node at (10.6,-1.8) {$\cdots$};
+\foreach \k/\x in {1/1.5,3/4.2,5/6.9,11/9.5} {\filldraw[thick,fill=sky] (\x-.72,-2.04) rectangle (\x+.72,-1.56); \node at (\x,-1.8) {room~$\k$};}
+\node at (8.2,-1.8) {$\cdots$}; \node at (10.7,-1.8) {$\cdots$};
 \foreach \a/\b in {1.5/1.5,3.5/6.9,7.5/4.2,9.5/9.5} \draw[<->] (\a,-.4)--(\b,-1.5);
 \end{tikzpicture}
 \end{center}
 For example $2\circ4=5$, so it swaps room~$4$ of room~$2$ with room~$5$: $2,4,t\leftrightarrow5,t$. It leaves the odd rooms of the even rooms alone.
 
-For a program $b$ let $b_{\mathrm{ev}}$ run one copy of $b$ in each even room, and do nothing in the odd rooms. \emph{The set $S$ consists of the five programs $s$ above and the five programs $s_{\mathrm{ev}}$.} All ten undo themselves, since $(s_{\mathrm{ev}})^2=(s^2)_{\mathrm{ev}}=1$. The second five need copies, too. Must we then add more and more programs? No: this is what $\iota$ is for. We now find the moves of the lemma among the products of elements of $S$, that is, in $A$.
+For a program $b$ let $b_{\mathrm{ev}}$ run one copy of $b$ in each even room, and do nothing in the odd rooms. \emph{The set $S$ consists of the five programs $s$ above and the five programs $s_{\mathrm{ev}}$.} All ten undo themselves, since $(s_{\mathrm{ev}})^2=(s^2)_{\mathrm{ev}}=1$. The lemma asks for copies of the second five, too. Must we then add more and more programs? No: this is what $\iota$ is for. We now find the moves of the lemma among the products of elements of $S$, that is, in $A$.
 
 \medskip\noindent
 \textbf{Step~1. All swaps of rooms are in $A$.} Do first $f'$ and then $f$. This moves every room one step to the right on the line: for example $3\mapsto2\mapsto1$ and $1\mapsto1\mapsto2$. So $(ff')^k\,W_{12}\,(ff')^{-k}$ swaps the two neighbours that lie $k$ steps to the right of the rooms~$1$ and $2$ (to the left, if $k<0$). In this way we get the swaps of all neighbours on the line, and products of these give every $W_{ij}$.
