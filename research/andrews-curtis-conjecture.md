@@ -267,3 +267,18 @@ The move list is the one printed in Shehper et al., arXiv:2408.15332v2,
     - *Why it is blind.* With values in vector spaces, super vector spaces, or one of the known well-behaved symmetric
       tensor categories, such a theory sees the relators only modulo `[N, N]`, where `N` is their normal closure. Simple
       homotopy equivalent complexes have, after moves, relators that agree modulo `[N, N]`.
+
+13. **Modules and matrices over group rings (ga-cite-rings, 2026-12-16). Dead end.** See
+    `derived-layers-are-blind-to-andrews-curtis`.
+    - *Idea.* Take a quotient `Q = F/M` with `M` inside `F'`, and look for a trace of the relators in
+      their Fox derivatives over `Z[Q]`, or in the number of steps needed in `F/M^(j)` as `j` grows.
+      (A step multiplies one relator by any element of the normal closure of the others.)
+    - *Why it is blind.* If the relators become a basis in `Q`, they become one in `F/M^(j)` for every
+      `j`. For two relators at most 3 further steps are enough, for all `j` at once. So neither the
+      matrices nor the number of steps sees more than `Q` itself. For solvable `Q` this was known (Burns and
+      Oancea 2012).
+    - *What it gives.* Two steps carry every pair that normally generates `F_2` to a pair `(r,s)` for which both
+      one-relator groups `<a,b | r>` and `<a,b | s>` have a perfect commutator subgroup. So all Alexander
+      polynomials can be made 1 at the start, and only non-solvable information is left.
+    - Finite quotients are blind too (Borovik--Lubotzky--Myasnikov, arXiv:1103.1295).
+    - Not continued.
