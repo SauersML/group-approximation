@@ -2,7 +2,7 @@
 rg: 2
 id: tachikawa-second-conjecture-fails
 kind: claim
-title: "Some finite-dimensional symmetric algebra has a non-projective module without self-extensions of positive degree"
+title: "Some finite-dimensional symmetric algebra has a non-projective module without self-extensions of positive degree (OpenAI)"
 distinct_from:
   auslander-reiten-conjecture-fails: "that is an explicit example over an algebra that is not self-injective; this one is over a symmetric algebra."
 ---

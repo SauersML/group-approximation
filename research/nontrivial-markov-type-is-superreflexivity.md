@@ -2,7 +2,7 @@
 rg: 2
 id: nontrivial-markov-type-is-superreflexivity
 kind: claim
-title: "A real Banach space has Markov type p for some p > 1 if and only if it has an equivalent uniformly convex norm"
+title: "A real Banach space has Markov type p for some p > 1 if and only if it has an equivalent uniformly convex norm (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

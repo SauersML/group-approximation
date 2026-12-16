@@ -2,7 +2,7 @@
 rg: 2
 id: smooth-elastic-moduli-from-boundary-data
 kind: claim
-title: "On a bounded smooth domain in R^3, smooth isotropic elastic moduli lambda, mu with mu > 0 and 3 lambda + 2 mu > 0 are determined by the displacement-to-traction map"
+title: "On a bounded smooth domain in R^3, smooth isotropic elastic moduli lambda, mu with mu > 0 and 3 lambda + 2 mu > 0 are determined by the displacement-to-traction map (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

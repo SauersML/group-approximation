@@ -2,7 +2,7 @@
 rg: 2
 id: lattice-group-factors-remember-the-group
 kind: claim
-title: "The von Neumann algebra of SL_3(Z), or of any ICC group commensurable with a property (T) lattice over local fields of characteristic zero, determines the group, also after amplification"
+title: "The von Neumann algebra of SL_3(Z), or of any ICC group commensurable with a property (T) lattice over local fields of characteristic zero, determines the group, also after amplification (OpenAI)"
 distinct_from:
   icc-property-t-not-w-star-superrigid: "that gives two other groups with property (T), not lattices of this kind, whose von Neumann algebras are isomorphic; this says that it cannot happen for these lattices."
 ---

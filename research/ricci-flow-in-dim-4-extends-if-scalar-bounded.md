@@ -2,7 +2,7 @@
 rg: 2
 id: ricci-flow-in-dim-4-extends-if-scalar-bounded
 kind: claim
-title: "A smooth Ricci flow on a closed four-manifold whose scalar curvature stays bounded up to a finite time can be continued smoothly beyond that time"
+title: "A smooth Ricci flow on a closed four-manifold whose scalar curvature stays bounded up to a finite time can be continued smoothly beyond that time (OpenAI)"
 distinct_from:
   ricci-flow-singularity-with-bounded-scalar: "that is an example in high dimension where the same statement fails."
 ---

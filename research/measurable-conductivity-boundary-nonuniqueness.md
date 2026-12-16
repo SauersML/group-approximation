@@ -2,7 +2,7 @@
 rg: 2
 id: measurable-conductivity-boundary-nonuniqueness
 kind: claim
-title: "On a ball in R^3 there are two different bounded measurable scalar conductivities with positive lower bound and the same full Dirichlet-to-Neumann map"
+title: "On a ball in R^3 there are two different bounded measurable scalar conductivities with positive lower bound and the same full Dirichlet-to-Neumann map (OpenAI)"
 distinct_from:
   metric-and-connection-from-one-boundary-patch: "there the unknown metric and connection are smooth and are determined up to the natural changes; here the unknown scalar function is only measurable and is not determined"
 ---

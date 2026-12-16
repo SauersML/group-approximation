@@ -2,7 +2,7 @@
 rg: 2
 id: no-percolation-at-criticality-quasi-transitive
 kind: claim
-title: "At the critical probability bond percolation on an infinite quasi-transitive graph has no infinite cluster, unless the critical probability is one"
+title: "At the critical probability bond percolation on an infinite quasi-transitive graph has no infinite cluster, unless the critical probability is one (OpenAI)"
 distinct_from:
   fpbs-critical-no-infinite-cluster: "that is the case of nonamenable graphs, known since 1999 and 2016; this is the statement for all quasi-transitive graphs, amenable ones included."
 ---

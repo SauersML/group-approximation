@@ -2,7 +2,7 @@
 rg: 2
 id: margulis-platonov-holds-over-number-fields
 kind: claim
-title: "For a simply connected absolutely almost simple group over a number field, noncentral normal subgroups of the rational points come from finitely many compact local groups"
+title: "For a simply connected absolutely almost simple group over a number field, noncentral normal subgroups of the rational points come from finitely many compact local groups (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

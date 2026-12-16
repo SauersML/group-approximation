@@ -2,7 +2,7 @@
 rg: 2
 id: kadison-ringrose-cohomology-conjecture-holds
 kind: claim
-title: "The bounded Hochschild cohomology of a von Neumann algebra with coefficients in itself vanishes in every positive degree"
+title: "The bounded Hochschild cohomology of a von Neumann algebra with coefficients in itself vanishes in every positive degree (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

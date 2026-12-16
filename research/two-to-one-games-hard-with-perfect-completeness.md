@@ -2,7 +2,7 @@
 rg: 2
 id: two-to-one-games-hard-with-perfect-completeness
 kind: claim
-title: "For every rational delta in (0, 1) it is NP-hard to tell satisfiable 2-to-1 games from 2-to-1 games of value at most delta, with alphabets that depend only on delta"
+title: "For every rational delta in (0, 1) it is NP-hard to tell satisfiable 2-to-1 games from 2-to-1 games of value at most delta, with alphabets that depend only on delta (OpenAI)"
 distinct_from:
   two-to-two-games-theorem: "that has completeness 1 - eps and linear 2-to-2 constraints; here the good instances are satisfiable and the constraints are 2-to-1 maps."
   rich-2to1-perfect-completeness-conjecture: "that asks in addition that the pairings at each left vertex are uniformly distributed; the theorem here has no such condition."

@@ -2,7 +2,7 @@
 rg: 2
 id: some-artin-group-has-no-geometric-cat0-action
 kind: claim
-title: "Some Artin group on 116 generators acts properly and cocompactly on no proper CAT(0) space"
+title: "Some Artin group on 116 generators acts properly and cocompactly on no proper CAT(0) space (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

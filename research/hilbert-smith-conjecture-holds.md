@@ -2,7 +2,7 @@
 rg: 2
 id: hilbert-smith-conjecture-holds
 kind: claim
-title: "A locally compact group that acts faithfully and continuously on a connected manifold of finite dimension is a Lie group"
+title: "A locally compact group that acts faithfully and continuously on a connected manifold of finite dimension is a Lie group (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

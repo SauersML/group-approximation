@@ -2,7 +2,7 @@
 rg: 2
 id: integer-multiplication-in-n-root-log-n
 kind: claim
-title: "A deterministic multitape Turing machine multiplies two n-bit integers in time n (1 + log n)^(1/2 + o(1)); conditional on the variable-count Weak Exponential Time Hypothesis for 3-SAT, some pairs need c n (log n)^(1/2) steps"
+title: "A deterministic multitape Turing machine multiplies two n-bit integers in time n (1 + log n)^(1/2 + o(1)); conditional on the variable-count Weak Exponential Time Hypothesis for 3-SAT, some pairs need c n (log n)^(1/2) steps (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

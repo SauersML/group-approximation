@@ -2,7 +2,7 @@
 rg: 2
 id: perfect-matchings-can-be-counted-approximately
 kind: claim
-title: "The number of perfect matchings of any finite simple graph can be approximated within a factor 1 +- eps in randomized time polynomial in the input and 1/eps"
+title: "The number of perfect matchings of any finite simple graph can be approximated within a factor 1 +- eps in randomized time polynomial in the input and 1/eps (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

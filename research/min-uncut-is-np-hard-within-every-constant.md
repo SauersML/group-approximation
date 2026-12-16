@@ -2,7 +2,7 @@
 rg: 2
 id: min-uncut-is-np-hard-within-every-constant
 kind: claim
-title: "For every fixed C > 1 it is NP-hard to approximate within the factor C the least number of edges whose deletion makes a simple graph bipartite"
+title: "For every fixed C > 1 it is NP-hard to approximate within the factor C the least number of edges whose deletion makes a simple graph bipartite (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

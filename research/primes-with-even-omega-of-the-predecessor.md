@@ -2,7 +2,7 @@
 rg: 2
 id: primes-with-even-omega-of-the-predecessor
 kind: claim
-title: "There are infinitely many primes p such that p - 1 is squarefree and has an even number of prime factors"
+title: "There are infinitely many primes p such that p - 1 is squarefree and has an even number of prime factors (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

@@ -2,7 +2,7 @@
 rg: 2
 id: distinct-distances-conjecture-from-dimension-3
 kind: claim
-title: "For each d >= 3 every set of n >= 2 points in R^d has at least c_d n^(2/d) different distances, where c_d > 0 depends only on d"
+title: "For each d >= 3 every set of n >= 2 points in R^d has at least c_d n^(2/d) different distances, where c_d > 0 depends only on d (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

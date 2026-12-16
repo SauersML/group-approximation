@@ -2,7 +2,7 @@
 rg: 2
 id: randomized-logspace-equals-logspace
 kind: claim
-title: "Randomness with polynomial running time does not help in logarithmic space: L = RL = BPL"
+title: "Randomness with polynomial running time does not help in logarithmic space: L = RL = BPL (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

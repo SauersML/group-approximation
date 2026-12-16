@@ -2,7 +2,7 @@
 rg: 2
 id: triangular-lattice-is-universally-optimal
 kind: claim
-title: "Among planar point configurations of density one the triangular lattice has the least energy per point for every nonnegative completely monotone function of the squared distance"
+title: "Among planar point configurations of density one the triangular lattice has the least energy per point for every nonnegative completely monotone function of the squared distance (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

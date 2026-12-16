@@ -2,7 +2,7 @@
 rg: 2
 id: hyperkaehler-syz-conjecture-holds
 kind: claim
-title: "Every holomorphic line bundle with nonzero, nef and isotropic first Chern class on a compact irreducible holomorphic symplectic Kaehler manifold is semiample"
+title: "Every holomorphic line bundle with nonzero, nef and isotropic first Chern class on a compact irreducible holomorphic symplectic Kaehler manifold is semiample (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

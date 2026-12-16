@@ -2,7 +2,7 @@
 rg: 2
 id: planar-first-passage-has-no-bigeodesics
 kind: claim
-title: "First-passage percolation on Z^2 with iid edge weights without atoms and E min(X_1, X_2, X_3, X_4)^2 finite almost surely has no two-sided infinite geodesic"
+title: "First-passage percolation on Z^2 with iid edge weights without atoms and E min(X_1, X_2, X_3, X_4)^2 finite almost surely has no two-sided infinite geodesic (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

@@ -2,7 +2,7 @@
 rg: 2
 id: finite-cotype-of-x-and-dual-gives-k-convexity
 kind: claim
-title: "A nonzero real Banach space with the approximation property is K-convex exactly when it and its dual have finite cotype"
+title: "A nonzero real Banach space with the approximation property is K-convex exactly when it and its dual have finite cotype (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

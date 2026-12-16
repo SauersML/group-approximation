@@ -2,7 +2,7 @@
 rg: 2
 id: smooth-map-with-simple-lebesgue-spectrum
 kind: claim
-title: "Some smooth volume-preserving diffeomorphism of the three-torus has an orbit of one function that is an orthonormal basis of all functions of mean zero"
+title: "Some smooth volume-preserving diffeomorphism of the three-torus has an orbit of one function that is an orthonormal basis of all functions of mean zero (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

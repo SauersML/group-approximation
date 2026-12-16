@@ -2,7 +2,7 @@
 rg: 2
 id: expectation-thresholds-are-equivalent
 kind: claim
-title: "Talagrand's conjecture holds: the integral and the fractional expectation threshold of an increasing family differ at most by a universal factor"
+title: "Talagrand's conjecture holds: the integral and the fractional expectation threshold of an increasing family differ at most by a universal factor (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

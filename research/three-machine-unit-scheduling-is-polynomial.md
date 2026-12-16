@@ -2,7 +2,7 @@
 rg: 2
 id: three-machine-unit-scheduling-is-polynomial
 kind: claim
-title: "A shortest schedule for unit-length jobs with precedence constraints on three identical machines can be found in polynomial time"
+title: "A shortest schedule for unit-length jobs with precedence constraints on three identical machines can be found in polynomial time (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

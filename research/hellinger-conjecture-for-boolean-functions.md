@@ -2,7 +2,7 @@
 rg: 2
 id: hellinger-conjecture-for-boolean-functions
 kind: claim
-title: "For Boolean f on the uniform cube with mean m and noise rho: sqrt(1-m^2) - E sqrt(1-(T_rho f)^2) <= 1 - sqrt(1-rho^2), with equality for coordinates"
+title: "For Boolean f on the uniform cube with mean m and noise rho: sqrt(1-m^2) - E sqrt(1-(T_rho f)^2) <= 1 - sqrt(1-rho^2), with equality for coordinates (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

@@ -2,7 +2,7 @@
 rg: 2
 id: hindman-finite-sums-and-products-theorem
 kind: claim
-title: "However the positive integers are coloured with finitely many colours, some m of them have all their sums and all their products in one colour"
+title: "However the positive integers are coloured with finitely many colours, some m of them have all their sums and all their products in one colour (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

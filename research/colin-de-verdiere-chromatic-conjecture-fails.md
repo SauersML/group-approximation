@@ -2,7 +2,7 @@
 rg: 2
 id: colin-de-verdiere-chromatic-conjecture-fails
 kind: claim
-title: "There are graphs of arbitrarily large order whose chromatic number is larger than their Colin de Verdière invariant plus one"
+title: "There are graphs of arbitrarily large order whose chromatic number is larger than their Colin de Verdière invariant plus one (OpenAI)"
 distinct_from:
   hadwiger-conjecture-on-minors-fails: "that compares the chromatic number with the largest complete minor; this compares it with a spectral invariant that is at least as large as the order of that minor minus one."
 ---

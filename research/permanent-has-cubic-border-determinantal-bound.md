@@ -2,7 +2,7 @@
 rg: 2
 id: permanent-has-cubic-border-determinantal-bound
 kind: claim
-title: "For large m the permanent of an m x m matrix is not a limit of determinants of affine-linear matrices of size smaller than c m^3, with an absolute constant c > 0"
+title: "For large m the permanent of an m x m matrix is not a limit of determinants of affine-linear matrices of size smaller than c m^3, with an absolute constant c > 0 (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

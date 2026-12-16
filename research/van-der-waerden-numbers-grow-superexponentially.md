@@ -2,7 +2,7 @@
 rg: 2
 id: van-der-waerden-numbers-grow-superexponentially
 kind: claim
-title: "Van der Waerden numbers grow faster than every exponential: W_r(k) > k^(c k floor(log_2 r)) for all r >= 2 and all large k, with one constant c > 0"
+title: "Van der Waerden numbers grow faster than every exponential: W_r(k) > k^(c k floor(log_2 r)) for all r >= 2 and all large k, with one constant c > 0 (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

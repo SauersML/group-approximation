@@ -2,7 +2,7 @@
 rg: 2
 id: artin-parabolics-intersect-in-parabolics
 kind: claim
-title: "Every intersection of parabolic subgroups of a finitely generated Artin group is a parabolic subgroup"
+title: "Every intersection of parabolic subgroups of a finitely generated Artin group is a parabolic subgroup (OpenAI)"
 distinct_from:
   every-artin-group-has-solvable-word-problem: "that is the algorithmic statement of the same paper; this is the structure of the parabolic subgroups."
 ---

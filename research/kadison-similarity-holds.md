@@ -2,7 +2,7 @@
 rg: 2
 id: kadison-similarity-holds
 kind: claim
-title: "Every bounded unital homomorphism from a C*-algebra to the operators on a Hilbert space is similar to a *-homomorphism"
+title: "Every bounded unital homomorphism from a C*-algebra to the operators on a Hilbert space is similar to a *-homomorphism (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

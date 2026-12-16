@@ -2,7 +2,7 @@
 rg: 2
 id: planar-mumford-shah-interior-regularity
 kind: claim
-title: "Inside the domain, the jump set of a reduced planar Mumford-Shah minimizer with bounded data is near each of its points an arc, the end of an arc, or three arcs that meet at 120 degrees"
+title: "Inside the domain, the jump set of a reduced planar Mumford-Shah minimizer with bounded data is near each of its points an arc, the end of an arc, or three arcs that meet at 120 degrees (Deangelis; OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

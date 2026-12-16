@@ -2,7 +2,7 @@
 rg: 2
 id: catalans-constant-is-irrational
 kind: claim
-title: "Catalan's constant 1 - 1/9 + 1/25 - 1/49 + ... is irrational"
+title: "Catalan's constant 1 - 1/9 + 1/25 - 1/49 + ... is irrational (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

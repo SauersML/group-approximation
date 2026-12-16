@@ -2,7 +2,7 @@
 rg: 2
 id: auslander-reiten-conjecture-fails
 kind: claim
-title: "Some finite-dimensional algebra has a non-projective module M with no extensions of positive degree by M or by the algebra"
+title: "Some finite-dimensional algebra has a non-projective module M with no extensions of positive degree by M or by the algebra (OpenAI)"
 distinct_from:
   tachikawa-second-conjecture-fails: "that is a counterexample over a symmetric algebra, which refutes this conjecture as well; the algebra here is triangular with eight simple modules and is not self-injective."
   auslander-conjecture-affine-crystallographic-groups: "that is a conjecture of Louis Auslander on groups of affine maps; this one is about modules over algebras."

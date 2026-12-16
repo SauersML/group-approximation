@@ -2,7 +2,7 @@
 rg: 2
 id: choiceless-polynomial-time-misses-ptime
 kind: claim
-title: "Choiceless polynomial time with counting does not contain every polynomial-time property of finite structures: solving some linear systems over three elements is missing"
+title: "Choiceless polynomial time with counting does not contain every polynomial-time property of finite structures: solving some linear systems over three elements is missing (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

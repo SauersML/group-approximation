@@ -2,7 +2,7 @@
 rg: 2
 id: positive-scalar-curvature-is-inessential
 kind: claim
-title: "The fundamental class of a closed oriented manifold with positive scalar curvature vanishes rationally in the homology of its fundamental group"
+title: "The fundamental class of a closed oriented manifold with positive scalar curvature vanishes rationally in the homology of its fundamental group (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

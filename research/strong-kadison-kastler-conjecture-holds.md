@@ -2,7 +2,7 @@
 rg: 2
 id: strong-kadison-kastler-conjecture-holds
 kind: claim
-title: "Two von Neumann algebras on one Hilbert space with close unit balls are conjugate by a unitary close to the identity"
+title: "Two von Neumann algebras on one Hilbert space with close unit balls are conjugate by a unitary close to the identity (OpenAI)"
 distinct_from:
   stw99-problem-xcix-z-stability-kadison-kastler: "that asks whether Z-stability of C*-algebras is open for the same distance; this is about von Neumann algebras and does not decide it."
 ---

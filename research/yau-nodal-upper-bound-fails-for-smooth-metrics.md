@@ -2,7 +2,7 @@
 rg: 2
 id: yau-nodal-upper-bound-fails-for-smooth-metrics
 kind: claim
-title: "Every C^infinity neighbourhood of the round metric on S^3 contains a metric with Laplace eigenfunctions whose nodal area over sqrt(eigenvalue) is unbounded"
+title: "Every C^infinity neighbourhood of the round metric on S^3 contains a metric with Laplace eigenfunctions whose nodal area over sqrt(eigenvalue) is unbounded (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

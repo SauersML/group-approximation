@@ -2,7 +2,7 @@
 rg: 2
 id: gigli-characterization-of-alexandrov-spaces
 kind: claim
-title: "For n >= 2 a complete separable metric space is n-dimensional Alexandrov with curvature >= kappa exactly when it is an RCD((n-1) kappa, n) space, with n-dimensional Hausdorff measure of full support, whose distributional sectional curvature is >= kappa"
+title: "For n >= 2 a complete separable metric space is n-dimensional Alexandrov with curvature >= kappa exactly when it is an RCD((n-1) kappa, n) space, with n-dimensional Hausdorff measure of full support, whose distributional sectional curvature is >= kappa (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

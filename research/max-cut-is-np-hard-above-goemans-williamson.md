@@ -2,7 +2,7 @@
 rg: 2
 id: max-cut-is-np-hard-above-goemans-williamson
 kind: claim
-title: "For every fixed factor above the Goemans--Williamson constant 0.878567... it is NP-hard to approximate Max-Cut, also on simple unweighted graphs"
+title: "For every fixed factor above the Goemans--Williamson constant 0.878567... it is NP-hard to approximate Max-Cut, also on simple unweighted graphs (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

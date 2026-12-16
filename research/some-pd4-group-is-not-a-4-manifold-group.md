@@ -2,7 +2,7 @@
 rg: 2
 id: some-pd4-group-is-not-a-4-manifold-group
 kind: claim
-title: "Some finitely presented Poincaré duality group of dimension 4 with a finite classifying space is not the fundamental group of a closed aspherical 4-manifold"
+title: "Some finitely presented Poincaré duality group of dimension 4 with a finite classifying space is not the fundamental group of a closed aspherical 4-manifold (OpenAI)"
 distinct_from:
   every-pd3-group-is-a-3-manifold-group: "that is the same question in dimension three, which this example does not touch."
 ---

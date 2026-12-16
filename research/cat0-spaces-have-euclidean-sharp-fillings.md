@@ -2,7 +2,7 @@
 rg: 2
 id: cat0-spaces-have-euclidean-sharp-fillings
 kind: claim
-title: "In a proper CAT(0) space every compactly supported integral cycle of dimension at least two has a filling no larger than the Euclidean ball whose boundary sphere has the same mass"
+title: "In a proper CAT(0) space every compactly supported integral cycle of dimension at least two has a filling no larger than the Euclidean ball whose boundary sphere has the same mass (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

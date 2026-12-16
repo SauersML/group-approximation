@@ -2,7 +2,7 @@
 rg: 2
 id: every-complex-k3-surface-is-oka
 kind: claim
-title: "Every complex K3 surface is an Oka manifold"
+title: "Every complex K3 surface is an Oka manifold (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

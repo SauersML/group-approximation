@@ -2,7 +2,7 @@
 rg: 2
 id: harary-hill-crossing-number-formula-holds
 kind: claim
-title: "The crossing number of the complete graph K_n is (1/4) floor(n/2) floor((n-1)/2) floor((n-2)/2) floor((n-3)/2)"
+title: "The crossing number of the complete graph K_n is (1/4) floor(n/2) floor((n-1)/2) floor((n-2)/2) floor((n-3)/2) (OpenAI)"
 distinct_from:
   zarankiewicz-crossing-number-formula-holds: "that is the formula for the complete bipartite graphs."
 ---

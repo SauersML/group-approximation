@@ -2,7 +2,7 @@
 rg: 2
 id: falconer-distance-conjecture-holds
 kind: claim
-title: "A compact subset of R^d, d >= 2, of Hausdorff dimension greater than d/2 has a set of distances of positive Lebesgue measure"
+title: "A compact subset of R^d, d >= 2, of Hausdorff dimension greater than d/2 has a set of distances of positive Lebesgue measure (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

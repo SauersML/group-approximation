@@ -2,7 +2,7 @@
 rg: 2
 id: subgroup-intervals-of-finite-groups-undecidable
 kind: claim
-title: "No algorithm decides whether a finite lattice is the lattice of subgroups between two finite groups"
+title: "No algorithm decides whether a finite lattice is the lattice of subgroups between two finite groups (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

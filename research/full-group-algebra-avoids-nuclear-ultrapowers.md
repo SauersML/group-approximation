@@ -2,7 +2,7 @@
 rg: 2
 id: full-group-algebra-avoids-nuclear-ultrapowers
 kind: claim
-title: "The full C*-algebra of a finitely presented residually finite group embeds unitally in no norm ultrapower of a nuclear C*-algebra"
+title: "The full C*-algebra of a finitely presented residually finite group embeds unitally in no norm ultrapower of a nuclear C*-algebra (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

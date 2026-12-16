@@ -2,7 +2,7 @@
 rg: 2
 id: tingley-sphere-isometries-extend-linearly
 kind: claim
-title: "Every isometry from the unit sphere of a real Banach space onto the unit sphere of another one extends to a linear isometry of the spaces"
+title: "Every isometry from the unit sphere of a real Banach space onto the unit sphere of another one extends to a linear isometry of the spaces (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

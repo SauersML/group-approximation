@@ -2,7 +2,7 @@
 rg: 2
 id: one-sample-matroid-prophet-inequality
 kind: claim
-title: "With one sample of each value, an online rule for any known finite matroid gets 2^-310 of the expected best weight, even if the order is chosen by someone who sees everything"
+title: "With one sample of each value, an online rule for any known finite matroid gets 2^-310 of the expected best weight, even if the order is chosen by someone who sees everything (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

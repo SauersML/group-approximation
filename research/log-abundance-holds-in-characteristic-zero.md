@@ -2,7 +2,7 @@
 rg: 2
 id: log-abundance-holds-in-characteristic-zero
 kind: claim
-title: "In characteristic zero, a nef log canonical divisor of a projective log canonical pair with effective rational boundary is semiample"
+title: "In characteristic zero, a nef log canonical divisor of a projective log canonical pair with effective rational boundary is semiample (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

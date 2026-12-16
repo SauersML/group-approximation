@@ -2,7 +2,7 @@
 rg: 2
 id: bruhat-interval-determines-kl-polynomial
 kind: claim
-title: "The Kazhdan-Lusztig polynomial of a Bruhat interval in a Coxeter group depends only on the interval as an ordered set"
+title: "The Kazhdan-Lusztig polynomial of a Bruhat interval in a Coxeter group depends only on the interval as an ordered set (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

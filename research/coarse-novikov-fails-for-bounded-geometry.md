@@ -2,7 +2,7 @@
 rg: 2
 id: coarse-novikov-fails-for-bounded-geometry
 kind: claim
-title: "The coarse assembly map is not rationally injective for some coarse disjoint union of finite graphs of bounded degree"
+title: "The coarse assembly map is not rationally injective for some coarse disjoint union of finite graphs of bounded degree (OpenAI)"
 distinct_from:
   novikov-conjecture-for-all-groups: "that is about closed manifolds and groups; this is about metric spaces, and the space here is not a group."
 ---

@@ -2,7 +2,7 @@
 rg: 2
 id: fujita-freeness-conjecture-holds
 kind: claim
-title: "For an ample line bundle L on a smooth projective complex variety X of dimension n, K_X + mL is globally generated for every m >= n + 1"
+title: "For an ample line bundle L on a smooth projective complex variety X of dimension n, K_X + mL is globally generated for every m >= n + 1 (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

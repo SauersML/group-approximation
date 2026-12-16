@@ -2,7 +2,7 @@
 rg: 2
 id: katok-entropy-rigidity-holds
 kind: claim
-title: "A closed negatively curved manifold of dimension at least three whose Liouville entropy equals its topological entropy is locally symmetric"
+title: "A closed negatively curved manifold of dimension at least three whose Liouville entropy equals its topological entropy is locally symmetric (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

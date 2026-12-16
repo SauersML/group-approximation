@@ -2,7 +2,7 @@
 rg: 2
 id: free-groups-are-not-good-for-disk-embedding
 kind: claim
-title: "The free group on two generators is not good in the sense of Freedman and Quinn, and neither is any group that contains it"
+title: "The free group on two generators is not good in the sense of Freedman and Quinn, and neither is any group that contains it (OpenAI)"
 distinct_from:
   good-groups-have-no-persistent-finite-cohomology: "there good means good in the sense of Serre, a condition on profinite cohomology; here it is the condition of Freedman and Quinn on discs in four-manifolds. The two have nothing to do with each other; free groups are good in the sense of Serre."
 ---

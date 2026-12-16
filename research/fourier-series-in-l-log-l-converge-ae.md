@@ -2,7 +2,7 @@
 rg: 2
 id: fourier-series-in-l-log-l-converge-ae
 kind: claim
-title: "The symmetric Fourier partial sums of every function in L log L on the circle converge to it almost everywhere"
+title: "The symmetric Fourier partial sums of every function in L log L on the circle converge to it almost everywhere (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

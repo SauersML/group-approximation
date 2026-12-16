@@ -2,7 +2,7 @@
 rg: 2
 id: hodge-class-pairings-rational-after-reduction
 kind: claim
-title: "Good reduction of an abelian variety: a rational Hodge class pairs with products of divisors on the reduction in one rational number, the same in every cohomology"
+title: "Good reduction of an abelian variety: a rational Hodge class pairs with products of divisors on the reduction in one rational number, the same in every cohomology (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

@@ -2,7 +2,7 @@
 rg: 2
 id: relative-bicentralizer-conjecture-holds
 kind: claim
-title: "For an expected inclusion N in M of von Neumann algebras with separable preduals, N has an expected amenable subalgebra with the same commutant in the continuous core of M"
+title: "For an expected inclusion N in M of von Neumann algebras with separable preduals, N has an expected amenable subalgebra with the same commutant in the continuous core of M (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

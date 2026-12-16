@@ -2,7 +2,7 @@
 rg: 2
 id: purely-cosmetic-surgery-conjecture-holds
 kind: claim
-title: "Two different surgeries on a nontrivial knot in the three-sphere never give the same oriented manifold"
+title: "Two different surgeries on a nontrivial knot in the three-sphere never give the same oriented manifold (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

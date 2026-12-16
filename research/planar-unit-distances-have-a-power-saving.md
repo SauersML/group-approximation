@@ -2,7 +2,7 @@
 rg: 2
 id: planar-unit-distances-have-a-power-saving
 kind: claim
-title: "There is beta < 4/3 such that every set of n points in the plane has O(n^beta) pairs at distance one"
+title: "There is beta < 4/3 such that every set of n points in the plane has O(n^beta) pairs at distance one (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

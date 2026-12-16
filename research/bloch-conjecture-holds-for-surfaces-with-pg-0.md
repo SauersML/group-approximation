@@ -2,7 +2,7 @@
 rg: 2
 id: bloch-conjecture-holds-for-surfaces-with-pg-0
 kind: claim
-title: "On a smooth connected projective complex surface with p_g = 0 the Albanese map on zero-cycles of degree zero modulo rational equivalence is an isomorphism"
+title: "On a smooth connected projective complex surface with p_g = 0 the Albanese map on zero-cycles of degree zero modulo rational equivalence is an isomorphism (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

@@ -2,7 +2,7 @@
 rg: 2
 id: blockwise-alperin-weight-conjecture-holds
 kind: claim
-title: "In each p-block of a finite group there are as many simple modules as conjugacy classes of weights"
+title: "In each p-block of a finite group there are as many simple modules as conjugacy classes of weights (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

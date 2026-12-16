@@ -2,7 +2,7 @@
 rg: 2
 id: assembly-map-of-a-torsion-free-group-not-injective
 kind: claim
-title: "For some finitely generated torsion-free group that contains Z^2, the reduced assembly map kills the class of the torus, also rationally"
+title: "For some finitely generated torsion-free group that contains Z^2, the reduced assembly map kills the class of the torus, also rationally (OpenAI)"
 distinct_from:
   baum-connes-counterexample-group-exists: "that says that the assembly map of some group is not an isomorphism, shown there by a failure of surjectivity and also by the present theorem; this is a failure of injectivity, for a torsion-free group, with an explicit kind of class."
   novikov-conjecture-for-all-groups: "that is about higher signatures and still open; the class here has degree two, and by Hanke and Schick such classes do not violate it."

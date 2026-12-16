@@ -2,7 +2,7 @@
 rg: 2
 id: one-matrix-point-tests-noncommutative-formulas
 kind: claim
-title: "One explicit tuple of matrices of polynomial size detects every nonzero noncommutative formula of bounded size, over all fields of a given characteristic"
+title: "One explicit tuple of matrices of polynomial size detects every nonzero noncommutative formula of bounded size, over all fields of a given characteristic (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

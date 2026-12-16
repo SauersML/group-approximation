@@ -2,7 +2,7 @@
 rg: 2
 id: directional-transience-implies-ballisticity
 kind: claim
-title: "For a uniformly elliptic nearest-neighbour walk in an iid random environment on Z^d, d >= 2, almost sure transience in a direction implies positive speed in it"
+title: "For a uniformly elliptic nearest-neighbour walk in an iid random environment on Z^d, d >= 2, almost sure transience in a direction implies positive speed in it (OpenAI)"
 distinct_from:
   directional-escape-zero-one-dependent-environment: "that page says that escape in a direction has probability 0 or 1; this one says that escape with probability 1 has positive speed"
 ---

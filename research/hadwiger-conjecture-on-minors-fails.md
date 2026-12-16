@@ -2,7 +2,7 @@
 rg: 2
 id: hadwiger-conjecture-on-minors-fails
 kind: claim
-title: "Some finite graphs without three independent vertices need more colours than the order of their largest complete minor"
+title: "Some finite graphs without three independent vertices need more colours than the order of their largest complete minor (OpenAI)"
 distinct_from:
   op-hadwiger-covering-conjecture: "that is another conjecture of Hadwiger, on covering a convex body by smaller copies; this one is on colouring graphs."
 ---

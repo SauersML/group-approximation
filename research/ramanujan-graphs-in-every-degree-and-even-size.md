@@ -2,7 +2,7 @@
 rg: 2
 id: ramanujan-graphs-in-every-degree-and-even-size
 kind: claim
-title: "For each degree d at least 3 and each large even n a deterministic algorithm builds a non-bipartite d-regular Ramanujan graph on n vertices, in polynomial time"
+title: "For each degree d at least 3 and each large even n a deterministic algorithm builds a non-bipartite d-regular Ramanujan graph on n vertices, in polynomial time (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

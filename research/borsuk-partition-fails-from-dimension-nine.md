@@ -2,7 +2,7 @@
 rg: 2
 id: borsuk-partition-fails-from-dimension-nine
 kind: claim
-title: "In every dimension from nine on some compact set cannot be covered by d+1 sets of smaller diameter; in dimension nine it is the space of lines in four-space"
+title: "In every dimension from nine on some compact set cannot be covered by d+1 sets of smaller diameter; in dimension nine it is the space of lines in four-space (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

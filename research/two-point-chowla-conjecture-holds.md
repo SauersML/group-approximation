@@ -2,7 +2,7 @@
 rg: 2
 id: two-point-chowla-conjecture-holds
 kind: claim
-title: "For each h >= 1 the sum of lambda(n) lambda(n + h) over n <= X, lambda the Liouville function, is O(X / (log X)^c) with an absolute c > 0"
+title: "For each h >= 1 the sum of lambda(n) lambda(n + h) over n <= X, lambda the Liouville function, is O(X / (log X)^c) with an absolute c > 0 (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

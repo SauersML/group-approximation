@@ -2,7 +2,7 @@
 rg: 2
 id: some-finite-lattice-is-no-subgroup-interval
 kind: claim
-title: "Some finite lattice is neither the lattice of subgroups between two finite groups nor the congruence lattice of a finite algebra"
+title: "Some finite lattice is neither the lattice of subgroups between two finite groups nor the congruence lattice of a finite algebra (OpenAI)"
 distinct_from:
   subgroup-intervals-of-finite-groups-undecidable: "that says that no algorithm recognizes these intervals; this says that some finite lattice is not one of them."
 ---

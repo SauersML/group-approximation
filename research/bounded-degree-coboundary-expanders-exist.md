@@ -2,7 +2,7 @@
 rg: 2
 id: bounded-degree-coboundary-expanders-exist
 kind: claim
-title: "In every dimension at least three there are arbitrarily large complexes of bounded degree that are uniform coboundary expanders over the field with two elements"
+title: "In every dimension at least three there are arbitrarily large complexes of bounded degree that are uniform coboundary expanders over the field with two elements (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

@@ -2,7 +2,7 @@
 rg: 2
 id: split-tangent-bundles-of-rationally-connected
 kind: claim
-title: "If the tangent bundle of a smooth rationally connected projective complex manifold is a direct sum of two holomorphic subbundles of positive rank, both are integrable and the manifold is a product with these as tangent bundles of the factors"
+title: "If the tangent bundle of a smooth rationally connected projective complex manifold is a direct sum of two holomorphic subbundles of positive rank, both are integrable and the manifold is a product with these as tangent bundles of the factors (OpenAI)"
 distinct_from:
   integrable-tangent-splitting-lifts-to-product: "that is about compact Kähler manifolds, assumes that both summands are integrable and splits the universal cover; here integrability is proved, for rationally connected manifolds."
 ---

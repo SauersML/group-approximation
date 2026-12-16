@@ -2,7 +2,7 @@
 rg: 2
 id: eventual-categoricity-holds-for-aecs
 kind: claim
-title: "If an abstract elementary class has exactly one model of some large enough size, then it has exactly one model of each larger size"
+title: "If an abstract elementary class has exactly one model of some large enough size, then it has exactly one model of each larger size (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

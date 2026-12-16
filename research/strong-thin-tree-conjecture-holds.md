@@ -2,7 +2,7 @@
 rg: 2
 id: strong-thin-tree-conjecture-holds
 kind: claim
-title: "Every finite k-edge-connected graph has a spanning tree that uses at most a share C/k of the edges of each cut, with one constant C for all graphs"
+title: "Every finite k-edge-connected graph has a spanning tree that uses at most a share C/k of the edges of each cut, with one constant C for all graphs (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

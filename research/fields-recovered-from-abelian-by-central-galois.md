@@ -2,7 +2,7 @@
 rg: 2
 id: fields-recovered-from-abelian-by-central-galois
 kind: claim
-title: "A function field of transcendence degree at least two over an algebraically closed field is determined, up to perfect closure, by a class-two quotient of its Galois group"
+title: "A function field of transcendence degree at least two over an algebraically closed field is determined, up to perfect closure, by a class-two quotient of its Galois group (OpenAI)"
 distinct_from:
   function-fields-from-mod-l-milnor-k-theory: "that starts from the first two Milnor K-groups modulo a prime l different from the characteristic; here the data are pro-ℓ Galois groups."
   function-fields-from-mod-p-milnor-k-theory: "that starts from the Milnor K-groups modulo the characteristic and recovers the field itself; here only the perfect closure is recovered."

@@ -2,7 +2,7 @@
 rg: 2
 id: weak-pinned-distance-conjecture-holds
 kind: claim
-title: "For every eps > 0 all but o(n) points of each set of n points in the plane have at least n^(1 - eps) different distances to the other points"
+title: "For every eps > 0 all but o(n) points of each set of n points in the plane have at least n^(1 - eps) different distances to the other points (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

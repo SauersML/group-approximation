@@ -2,7 +2,7 @@
 rg: 2
 id: hypercube-ramsey-number-is-linear
 kind: claim
-title: "The Ramsey number of the n-dimensional cube graph is at most a constant times its number of vertices"
+title: "The Ramsey number of the n-dimensional cube graph is at most a constant times its number of vertices (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

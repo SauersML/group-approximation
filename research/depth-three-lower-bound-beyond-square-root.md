@@ -2,7 +2,7 @@
 rg: 2
 id: depth-three-lower-bound-beyond-square-root
 kind: claim
-title: "One language in P needs OR-AND-OR circuits with more than 2^(A sqrt n) gates for every A and all n >= N(A)"
+title: "One language in P needs OR-AND-OR circuits with more than 2^(A sqrt n) gates for every A and all n >= N(A) (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

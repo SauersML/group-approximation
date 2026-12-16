@@ -2,7 +2,7 @@
 rg: 2
 id: circulant-hadamard-conjecture-holds
 kind: claim
-title: "A real circulant Hadamard matrix has order 1 or 4"
+title: "A real circulant Hadamard matrix has order 1 or 4 (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

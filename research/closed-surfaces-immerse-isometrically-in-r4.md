@@ -2,7 +2,7 @@
 rg: 2
 id: closed-surfaces-immerse-isometrically-in-r4
 kind: claim
-title: "Every closed smooth Riemannian surface has a smooth isometric immersion into Euclidean four-space"
+title: "Every closed smooth Riemannian surface has a smooth isometric immersion into Euclidean four-space (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

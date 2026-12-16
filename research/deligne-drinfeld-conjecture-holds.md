@@ -2,7 +2,7 @@
 rg: 2
 id: deligne-drinfeld-conjecture-holds
 kind: claim
-title: "The rational Grothendieck--Teichmüller Lie algebra is free on one generator in each odd weight 3, 5, 7, ..."
+title: "The rational Grothendieck--Teichmüller Lie algebra is free on one generator in each odd weight 3, 5, 7, ... (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

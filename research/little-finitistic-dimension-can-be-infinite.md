@@ -2,7 +2,7 @@
 rg: 2
 id: little-finitistic-dimension-can-be-infinite
 kind: claim
-title: "Over some finite-dimensional complex algebra the finite projective dimensions of finite-dimensional modules are unbounded"
+title: "Over some finite-dimensional complex algebra the finite projective dimensions of finite-dimensional modules are unbounded (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

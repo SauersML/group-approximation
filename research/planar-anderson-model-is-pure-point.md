@@ -2,7 +2,7 @@
 rg: 2
 id: planar-anderson-model-is-pure-point
 kind: claim
-title: "The Anderson model on Z^2 with independent site potentials uniform on [-h, h] almost surely has pure point spectrum, for every h > 0"
+title: "The Anderson model on Z^2 with independent site potentials uniform on [-h, h] almost surely has pure point spectrum, for every h > 0 (OpenAI)"
 distinct_from:
   anderson-model-ac-spectrum-weak-disorder: "there the dimension is at least three and the spectrum in one interval is absolutely continuous at weak disorder; here the dimension is two and the whole spectrum is pure point at every disorder"
 ---

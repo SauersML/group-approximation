@@ -2,7 +2,7 @@
 rg: 2
 id: square-difference-free-sets-have-power-saving
 kind: claim
-title: "A subset of {1, ..., N} in which no two elements differ by a positive square has at most C N^(1-c) elements, with absolute constants C and c > 0"
+title: "A subset of {1, ..., N} in which no two elements differ by a positive square has at most C N^(1-c) elements, with absolute constants C and c > 0 (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

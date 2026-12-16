@@ -2,7 +2,7 @@
 rg: 2
 id: unitarizable-groups-are-amenable
 kind: claim
-title: "A discrete group is amenable if and only if each of its uniformly bounded representations on a Hilbert space is similar to a unitary one"
+title: "A discrete group is amenable if and only if each of its uniformly bounded representations on a Hilbert space is similar to a unitary one (OpenAI)"
 distinct_from:
   kadison-similarity-holds: "that is about bounded homomorphisms of C*-algebras, where the answer is always yes; this is about uniformly bounded representations of groups, where the answer is yes only for amenable groups."
 ---

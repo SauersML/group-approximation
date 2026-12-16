@@ -2,7 +2,7 @@
 rg: 2
 id: dense-sets-have-progressions-of-every-length
 kind: claim
-title: "For each k >= 3 a subset of {1, ..., N} without k-term arithmetic progression has at most C N exp(-c (log N)^e) elements, where C, c, e > 0 depend on k; so every set of positive integers with divergent sum of reciprocals has progressions of every finite length"
+title: "For each k >= 3 a subset of {1, ..., N} without k-term arithmetic progression has at most C N exp(-c (log N)^e) elements, where C, c, e > 0 depend on k; so every set of positive integers with divergent sum of reciprocals has progressions of every finite length (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

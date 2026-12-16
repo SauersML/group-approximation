@@ -2,7 +2,7 @@
 rg: 2
 id: chromatic-quasisymmetric-e-positivity-holds
 kind: claim
-title: "The chromatic quasisymmetric function of every natural unit interval graph has coefficients in N[q] in the basis of elementary symmetric functions"
+title: "The chromatic quasisymmetric function of every natural unit interval graph has coefficients in N[q] in the basis of elementary symmetric functions (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

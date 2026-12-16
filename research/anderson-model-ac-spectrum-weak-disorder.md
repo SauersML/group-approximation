@@ -2,7 +2,7 @@
 rg: 2
 id: anderson-model-ac-spectrum-weak-disorder
 kind: claim
-title: "For d >= 3 and weak disorder, the Anderson model on Z^d with uniform site potentials almost surely has purely absolutely continuous spectrum in a fixed energy interval"
+title: "For d >= 3 and weak disorder, the Anderson model on Z^d with uniform site potentials almost surely has purely absolutely continuous spectrum in a fixed energy interval (OpenAI)"
 distinct_from:
   planar-anderson-model-is-pure-point: "there the dimension is two and the whole spectrum is pure point at every disorder; here the dimension is at least three and the spectrum in one interval is absolutely continuous at weak disorder"
 ---

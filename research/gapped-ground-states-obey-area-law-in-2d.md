@@ -2,7 +2,7 @@
 rg: 2
 id: gapped-ground-states-obey-area-law-in-2d
 kind: claim
-title: "On finite pieces of the square lattice, a unique ground state with a spectral gap has entanglement entropy at most a constant times the boundary"
+title: "On finite pieces of the square lattice, a unique ground state with a spectral gap has entanglement entropy at most a constant times the boundary (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

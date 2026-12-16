@@ -2,7 +2,7 @@
 rg: 2
 id: finite-subsets-of-lp-embed-in-low-dimension
 kind: claim
-title: "For fixed 1 < p < infinity and D > 1 every n-point subset of L_p embeds in l_p^d with distortion at most D for some d = n^o(1)"
+title: "For fixed 1 < p < infinity and D > 1 every n-point subset of L_p embeds in l_p^d with distortion at most D for some d = n^o(1) (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

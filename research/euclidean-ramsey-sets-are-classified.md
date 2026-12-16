@@ -2,7 +2,7 @@
 rg: 2
 id: euclidean-ramsey-sets-are-classified
 kind: claim
-title: "A finite set of at least two points is Euclidean Ramsey exactly when a certain system of linear equations for a matrix over F tensor F has a solution, where F is the field of its coordinates in its affine span; every nonempty subset of a finite transitive set is Ramsey"
+title: "A finite set of at least two points is Euclidean Ramsey exactly when a certain system of linear equations for a matrix over F tensor F has a solution, where F is the field of its coordinates in its affine span; every nonempty subset of a finite transitive set is Ramsey (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

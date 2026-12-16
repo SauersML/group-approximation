@@ -2,7 +2,7 @@
 rg: 2
 id: affine-four-space-cancellation-fails-over-c
 kind: claim
-title: "An explicit complex algebra of dimension four is not a polynomial ring, but becomes the polynomial ring in five variables when one variable is added"
+title: "An explicit complex algebra of dimension four is not a polynomial ring, but becomes the polynomial ring in five variables when one variable is added (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

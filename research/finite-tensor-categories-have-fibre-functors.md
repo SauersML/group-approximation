@@ -2,7 +2,7 @@
 rg: 2
 id: finite-tensor-categories-have-fibre-functors
 kind: claim
-title: "In characteristic p every finite symmetric tensor category has an exact tensor functor to a higher Verlinde category"
+title: "In characteristic p every finite symmetric tensor category has an exact tensor functor to a higher Verlinde category (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

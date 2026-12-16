@@ -2,7 +2,7 @@
 rg: 2
 id: euclidean-plane-is-not-five-colourable
 kind: claim
-title: "The plane cannot be coloured with five colours so that points at distance one have different colours"
+title: "The plane cannot be coloured with five colours so that points at distance one have different colours (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

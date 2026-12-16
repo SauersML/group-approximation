@@ -2,7 +2,7 @@
 rg: 2
 id: ricci-flow-singularity-with-bounded-scalar
 kind: claim
-title: "For some q >= 10 a smooth Ricci flow on S^2 x S^(q+1) has bounded scalar curvature up to a finite time at which its full curvature becomes infinite"
+title: "For some q >= 10 a smooth Ricci flow on S^2 x S^(q+1) has bounded scalar curvature up to a finite time at which its full curvature becomes infinite (OpenAI)"
 distinct_from:
   ricci-flow-in-dim-4-extends-if-scalar-bounded: "that says that this cannot happen in dimension four."
 ---

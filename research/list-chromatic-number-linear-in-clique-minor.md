@@ -2,7 +2,7 @@
 rg: 2
 id: list-chromatic-number-linear-in-clique-minor
 kind: claim
-title: "There is a constant C such that every finite nonempty graph whose largest complete minor has order h has list chromatic number at most C h"
+title: "There is a constant C such that every finite nonempty graph whose largest complete minor has order h has list chromatic number at most C h (OpenAI)"
 distinct_from:
   hadwiger-conjecture-on-minors-fails: "that says that the constant cannot be 1 for the chromatic number; this says that some constant is enough."
 ---

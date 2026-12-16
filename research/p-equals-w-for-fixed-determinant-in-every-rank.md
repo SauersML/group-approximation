@@ -2,7 +2,7 @@
 rg: 2
 id: p-equals-w-for-fixed-determinant-in-every-rank
 kind: claim
-title: "P = W holds for the moduli spaces of trace-free Higgs bundles with fixed determinant on a curve of genus g >= 2, in every rank n >= 2 and every degree prime to n"
+title: "P = W holds for the moduli spaces of trace-free Higgs bundles with fixed determinant on a curve of genus g >= 2, in every rank n >= 2 and every degree prime to n (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

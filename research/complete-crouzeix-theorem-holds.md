@@ -2,7 +2,7 @@
 rg: 2
 id: complete-crouzeix-theorem-holds
 kind: claim
-title: "A polynomial with matrix coefficients, evaluated at an operator, is at most twice as large as on the numerical range"
+title: "A polynomial with matrix coefficients, evaluated at an operator, is at most twice as large as on the numerical range (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

@@ -2,7 +2,7 @@
 rg: 2
 id: uniform-sparsest-cut-np-hard-within-constants
 kind: claim
-title: "For every fixed C > 1 it is NP-hard to approximate Uniform Sparsest Cut within the factor C"
+title: "For every fixed C > 1 it is NP-hard to approximate Uniform Sparsest Cut within the factor C (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

@@ -2,7 +2,7 @@
 rg: 2
 id: separable-quotient-problem-is-independent
 kind: claim
-title: "Whether every infinite-dimensional Banach space has an infinite-dimensional separable quotient is independent of ZFC, if a measurable cardinal is consistent"
+title: "Whether every infinite-dimensional Banach space has an infinite-dimensional separable quotient is independent of ZFC, if a measurable cardinal is consistent (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

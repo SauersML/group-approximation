@@ -2,7 +2,7 @@
 rg: 2
 id: sidorenko-conjecture-fails
 kind: claim
-title: "For some bipartite graph with 35 vertices and 66 edges, some graph contains fewer copies than a random graph of the same density"
+title: "For some bipartite graph with 35 vertices and 66 edges, some graph contains fewer copies than a random graph of the same density (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

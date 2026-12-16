@@ -2,7 +2,7 @@
 rg: 2
 id: log-brunn-minkowski-holds-for-symmetric-bodies
 kind: claim
-title: "The logarithmic Brunn--Minkowski inequality holds for all origin-symmetric convex bodies in every dimension"
+title: "The logarithmic Brunn--Minkowski inequality holds for all origin-symmetric convex bodies in every dimension (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

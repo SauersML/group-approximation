@@ -2,7 +2,7 @@
 rg: 2
 id: vertex-cover-is-np-hard-below-factor-two
 kind: claim
-title: "For every fixed factor below 2 it is NP-hard to approximate the minimum vertex cover, also on simple unweighted graphs"
+title: "For every fixed factor below 2 it is NP-hard to approximate the minimum vertex cover, also on simple unweighted graphs (OpenAI)"
 distinct_from:
   k-uniform-hypergraph-vertex-cover-hardness-without-ugc: "that is about k-uniform hypergraphs with k >= 3; this is the case of graphs."
 ---

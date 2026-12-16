@@ -2,7 +2,7 @@
 rg: 2
 id: mixing-implies-mixing-of-all-orders
 kind: claim
-title: "An invertible measure-preserving transformation of a probability space that is mixing is mixing of every order"
+title: "An invertible measure-preserving transformation of a probability space that is mixing is mixing of every order (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

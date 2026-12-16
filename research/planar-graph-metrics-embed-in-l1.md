@@ -2,7 +2,7 @@
 rg: 2
 id: planar-graph-metrics-embed-in-l1
 kind: claim
-title: "The metrics of planar graphs embed in L1 with one bound on the distortion, and so do those of graphs of bounded treewidth"
+title: "The metrics of planar graphs embed in L1 with one bound on the distortion, and so do those of graphs of bounded treewidth (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:

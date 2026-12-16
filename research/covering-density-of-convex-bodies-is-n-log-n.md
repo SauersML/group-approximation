@@ -2,7 +2,7 @@
 rg: 2
 id: covering-density-of-convex-bodies-is-n-log-n
 kind: claim
-title: "The largest covering density of a convex body in dimension n, by translates and also by one lattice, is n log n up to constant factors"
+title: "The largest covering density of a convex body in dimension n, by translates and also by one lattice, is n log n up to constant factors (OpenAI)"
 ---
 
 **ESTABLISHED by citation (2026-12-16).** This is a theorem of OpenAI and not a result of this repository:
