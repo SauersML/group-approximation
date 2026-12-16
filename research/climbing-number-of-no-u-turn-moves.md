@@ -11,6 +11,7 @@ artifacts:
   - experiments/climbing-number-2026-12-16/small_sets.py
   - experiments/climbing-number-2026-12-16/ref_sl2_gluing.py
   - experiments/climbing-number-2026-12-16/ref_sl2_design.py
+  - experiments/climbing-number-2026-12-16/closed_example.py
 ---
 
 **Picture.** On Escher's staircase everybody walks down and comes back to the start. A finite world can nearly do this: on a circle of `m` steps one step up pays for `m - 1` steps down. If there are several moves and they obey the rules of a group, how small can the ratio of rises to falls be?
@@ -68,7 +69,7 @@ For semigroups of positive elements and invariant random orders see Y. Glasner, 
 
 **Searched on 2026-12-16:** this graph; the web for feedback arc sets of non-backtracking line digraphs and of Schreier and Cayley digraphs, for monotone functions along generators, ascents and descents, sofic approximations and invariant random orders, and for the number under the names maximal cycle ratio, ergodic optimization and stable commutator length. We found no earlier statement about groups. A later search on forbidden turns in networks found the paper of 2006. We read its Sections 2, 3 and 7 in part, Appendix B of arXiv:2611.06250 in full, and otherwise excerpts.
 
-**Credit inside the project.** The upper bound `1/23` in Theorem 3 and item 5 of Theorem 1 were found by the AI referee of the first version, which had only `1/23 <= kappa(SL_2(Z), {u,l}) <= 1/11`. The author checked both by hand. No third reader has checked them.
+**Credit inside the project.** The upper bound `1/23` in Theorem 3 and item 5 of Theorem 1 were found by the AI referee of the first version, which had only `1/23 <= kappa(SL_2(Z), {u,l}) <= 1/11`. The author checked both by hand, and then a second reader, who had not seen the pages before, found both correct.
 
 ## Attempts
 

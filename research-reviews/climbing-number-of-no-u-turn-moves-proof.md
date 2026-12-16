@@ -113,6 +113,99 @@ None of the repairs 2 to 8 touches a theorem.
 
 The review above is about the first version of the two pages, and the four hashes belong to it. The second version contains all repairs, and the section "Open problem 1 is solved" as the proof of the upper bound in Theorem 3.
 
-That proof and the argument of repair 3 are the referee's. So for them the author was the reader. Checked by hand: the 24 steps of the crossings (b) and (c); that the streets of a chain are increasing and satisfy the eleven conditions; the twelve inequalities for each splitting in (d), also in the last case `i = L-1`; the order of the numbers `q_i, p_i` and the formulas for `M_i` in (e); that the middles in one chain are disjoint with their margins; the number of chains; the count of free ends in (f); and in repair 3 the bound for `K`, the rises of `H` and the weight of its falls. No gap was found. No third reader has checked these two parts.
+That proof and the argument of repair 3 are the referee's. So for them the author was the reader. Checked by hand: the 24 steps of the crossings (b) and (c); that the streets of a chain are increasing and satisfy the eleven conditions; the twelve inequalities for each splitting in (d), also in the last case `i = L-1`; the order of the numbers `q_i, p_i` and the formulas for `M_i` in (e); that the middles in one chain are disjoint with their margins; the number of chains; the count of free ends in (f); and in repair 3 the bound for `K`, the rises of `H` and the weight of its falls. No gap was found. A second reader checked these two parts later, see below.
 
 The author ran the referee's programs again, with the same results. In `ref_sl2_gluing.py` the default sizes were changed to `N = 384`, `H = 7`, because with the old ones the number of free ends is not divisible by 3.
+
+## Second reading: only the upper bound 1/23 and item 5 of Theorem 1
+
+VERDICT: correct
+READER: ga-reduced-ref-10
+PART: upper bound 1/23, and item 5 of Theorem 1
+
+No step fails. There are four remarks on wording at the end; none of them touches the result.
+
+### Derived by hand
+
+**(a) Actions.** With `s = [0 -1; 1 0]` and `r = s^(-1) u = [0 1; -1 -1]` we have `s^2 = -1`, `r^3 = 1`, `s^(-1) r^(-1) = l`. `SL_2(Z)` has the presentation `s^4 = r^3 = 1`, `s^2 r = r s^2`. A set of free orbits of `<r, z>` (crossings) and of 4-cycles of `s` (streets), glued so that `s^2 = z`, satisfies these relations. Each place `{y, zy}` can be glued to a street end in two ways. Put `y_j = r^j y`. Then
+
+    u y_j = s y_(j+1),    l y_j = s^(-1) y_(j-1),    u z y_j = s^(-1) y_(j+1),    l z y_j = s y_(j-1).
+
+These are the 12 steps in the text.
+
+**(b) Splitting.** The three places are ends of falling streets: `(d1,d4,d3,d2)` is the lower end of `D`, `(e2,e1,e4,e3)` the turned upper end of `E`, `(f3,f2,f1,f4)` the turned lower end of `F`. The steps are
+
+    d1->e1  d1->f4  d3->e3  d3->f2      e2->f2  e2->d2  e4->f4  e4->d4      f3->d4  f3->e3  f1->d2  f1->e1.
+
+By the given order `d1->f4` is a rise and the other 11 are falls.
+
+**(c) Absorbing.** `(b3,b1,b2,b4)` is the turned second end of `b`. The steps are
+
+    a1->b1  a1->c1  a4->b4  a4->c3      b3->c3  b3->a3  b2->c1  b2->a2      c4->a2  c4->b4  c2->a3  c2->b1.
+
+They need 12 inequalities. 11 are listed, and the last one, `a3 < b3`, follows from `a3 < c2 < c3 < b3`.
+
+**Chains.** `a1 < a2` holds because `2t < 2n+1`. `a2 < a3` holds for small `eta`, because `a2 <= q + (2n+1) eta`. `a3 < p <= a4`. With `a = a^t`, `b = a^(t-1)`, `c = c^t`, `1 <= t <= n`:
+
+* `b1 < a1`, `a2 < b2`, `b4 < a4` are the shifts by `eta`;
+* `a3 < c2` and `c3 < b3` say that `a3` of `a^t` is below the middle of `c^t`, and `a3` of `a^(t-1)` above it;
+* `c3 < p <= a4`, `c1 < q <= a1`, `c1 < q < b2`;
+* `b4 < c4`, `a2 < c4`, `b1 < c2` hold for small `eta`.
+
+There are finitely many conditions on `eta`. The first end of `a^t` is used at crossing `t`, the second at crossing `t+1`. So exactly the first end of `a^0` and the second end of `a^n` stay free.
+
+**(d) Trees.** All leaves and all `N_i` are increasing. For `i + 1 < L` the order in (b) reads, term by term,
+
+    q_i - 3delta/2,  q_i - delta,  q_(i+1) - 2delta,  q_(i+1) - 3delta/2,  x - delta - (i+1)delta/(2L),  x - delta - i delta/(2L),
+    p_(i-1) + 3delta/2,  p_(i-1) + 2delta,  p_i + delta,  p_i + 3delta/2,  p_L + (2L-i)delta,  p_L + (2L+1-i)delta.
+
+This is increasing. For `i = 1`, `p_0 = x` gives no problem. For `i = L-1` (the only case if `L = 2`) the values of `F` are those of leaf `L`: `q_L - delta`, `x - 2delta`, `p_(L-1) + 2delta`, `p_L + delta`. The order needs `x - 2delta < x - delta - (L-1)delta/(2L)`, true because `(L-1)/(2L) < 1`, and `p_L + delta < p_L + (L+2)delta`. Ends: the upper ends of `N_1, ..., N_(L-1)` and the lower ends of `N_2, ..., N_L` and of leaves `1, ..., L-1` are used once. Left are the upper ends of the `L` leaves and the lower end of `N_1`.
+
+**(e) Many trees.** The order of the numbers holds, with distances at least 1; the only place where `B > L` is needed is `q_(L-1) < q_L`, that is `L B^(a_1) < B^(a_2)`. The formulas for `M_i` follow by substitution, also for `i = 1` (with `p_0 = x`) and for `L = 2`.
+
+* `i <= L-1`, `j = L-i`: the fixed data determine `p_i`, and `q_i = p_i - B^(a_(j+1))` (`q_1 = -W` for `i = 1`). In one residue class `a'_1 >= a_1 + (a_j - a_1 + 1) > a_j`. The distance between `M'_i` and `M_i` is at least `B^(a_1) >= 1`: for `i <= L-2` it is `B^(a'_1) - B^(a_j) + B^(a_1)`, and for `i = L-1` it is `B^(a'_1) - L B^(a_1)`. The two margins together are `4 delta = 1/(2L) <= 1/4`.
+* `i = L`: the fixed data determine `q_L` and `p_L = W`. The middles are disjoint because `L B^(a_1) < B^(a_1 + 1)`, again with distance at least 1.
+* Count. Let `A = g_1 ... g_(L-1)`, so there are `NA` trees. For `i <= L-1` there are at most `N + L B^max` values of `p_i`; the fixed `a_m` and the fixed differences leave exactly one free parameter with `g_j` values, so they take `A/g_j` values; the modulus is at most `1 + g_1 + ... + g_(j-1)`. This is the bound in the text. For `i = L` the free parameter is `a_1` with `g_1` values.
+* Order of choice: `L`, then `g_1, g_2, ..., g_(L-1)`, then `N`, then `W`, then `eta` for each chain. Each choice depends only on earlier ones. One `W` serves all trees, which is needed, since `q_1` and `p_L` must agree inside a chain.
+
+**(f) Count.** Three copies have `3(T + 2C)` free ends, so `T + 2C` new crossings with at most 12 rises each. Division by `3T` gives `[(L-1) + 4 + 8C/T]/[11(L-1) + 12L]`. For fixed `L`, `C/T -> 0`; then the limit for `L -> infinity` is `1/23`. An exact action with uniform weight is an `eps`-action for every `eps`, so `kappa <= rises/falls`.
+
+**Lower bound of Theorem 3.** I checked the comparison of `(h(x), h(zx))` with `(h(px), h(pzx))`, the sum `2*11*2 + 2 = 46`, and the case `d = 3` of the lemma (`c = 1/11`, `lambda = 6/11`) by going through all `n` and `z`. It is correct.
+
+**Item 5 of Theorem 1.** `kappa = 0` says that `c = 1/n` is not allowed: there is `eta > 0` such that for every `eps` there are an `eps`-action and `h` with `rises(h) < falls(h)/n - eta`. So `falls(h) > n eta` and `K < 1 + 1/(n eta)`. By minimality of `K`, `K falls(h) < 1 + falls(h) <= 1 + |P|` (if `K = 1`, `K falls(h) <= |P|`). `X^K` is a `K eps`-action. A rise of `H` is a rise of `h` at the first coordinate that changes, so the union bound holds. `f >= falls(h)/|P|`, and `g <= falls(h)/n <= falls(h)/|P| <= f` by `n >= |P|`. The coordinates are independent, so the weight of "first change is a fall" is the sum of `f (1-f-g)^(m-1)` over `m = 1, ..., K`, as in the text. The last inequalities use `f/(f+g) >= 1/2` and `(1-f)^K <= exp(-Kf) <= exp(-1/|P|)`. The order of choice is `n`, `eta`, the bound for `K`, `eps`; so `K eps -> 0` is possible. The other direction is immediate.
+
+### Computed
+
+`closed_example.py`, written from the text and not from the programs of the referee.
+
+*Closed sets.* It builds the trees of (e), collects the leaves in chains by exactly the data named in (e), takes three copies and closes them. `s` and `r` are explicit permutations. It checks `s^4 = r^3 = 1`, `s^2 r = r s^2`, that `s^2` and `r` have no fixed points, `u l^(-1) u = l^(-1) u l^(-1) = s^(-1)`, that each street end is used exactly once, and that the numbers in a street are one of the two ends named in the text. All values are integers, without rounding. Rises and falls are counted at the points, through the permutations `u` and `l`.
+
+| L | N | g | points | trees | chains | splittings: rises, falls | absorbing: rises, falls | closing at random: rises, falls, flat |
+|---|---|---|---|---|---|---|---|---|
+| 2 | 40 | 3 | 8736 | 360 | 384 | 360, 3960 | 0, 8640 | 3231, 1271, 10 |
+| 2 | 500 | 5 | 167760 | 7500 | 4440 | 7500, 82500 | 0, 180000 | 49457, 15989, 74 |
+| 3 | 40 | 2, 4 | 41712 | 960 | 2748 | 1920, 21120 | 0, 34560 | 17326, 8498, 0 |
+| 4 | 12 | 2, 2, 3 | 25920 | 432 | 1728 | 1296, 14256 | 0, 20736 | 10258, 5294, 0 |
+
+So each splitting has 1 rise and 11 falls, and each absorbing crossing 12 falls. The total ratio is below the bound of (f) in each case. The best total ratio is `1/6.06`, for `L = 2`, `N = 500`, when each closing crossing is turned in the best way. These sets are small and are not near `1/23`; they test the construction, not the limit.
+
+*Formulas.* For `L = 2, ..., 8` and random parameters: the order of the `q_i, p_i`, the formulas for `M_i`, all splittings of (d), and chains with up to 9 leaves for each `i`, all as claimed.
+
+I also ran the two programs of the referee. They give the numbers in the text: 57084 points, and `1/11.90` for `L = 3`.
+
+### Only read
+
+The construction of one-way streets in item 4, items 1 to 3 of Theorem 1, and Theorem 2 for `d > 3`.
+
+### Not checked
+
+The literature, the pictures, the corollary for `SL_n(Z)`, and the claim that a linear program gives nothing better than `1/23`.
+
+### Remarks on wording (no errors)
+
+1. (e), "For `i = L` take the trees with the same `q_L` and the same `a_m`, `m >= 2`, and any `a_1`." The reason why these middles are disjoint is missing. Repair: add "their middles are disjoint because `L B^(a_1) < B^(a_1 + 1)`".
+2. "`ref_sl2_gluing.py` builds the case `L = 2`". It uses other trees than (e): there `q_2`, `x`, `p_1` come from pairs `(i, i + 2^k)`, not from powers of `B = 3`. It tests (a), (b), (c), (f), but not the family of (e). Repair: "builds a variant of the case `L = 2`, with trees from the pairs `(i, i + 2^k)`". The family of (e) itself is tested with permutations by `closed_example.py`.
+3. Item 5, "The set `X^K` with the product weight and the diagonal moves is a `CK eps`-action." Repair: add "Since `K` is bounded in terms of `n` and `eta`, we can choose `eps` after them so that `K eps < 1/n`."
+4. (e), "`W` very large" and "`B^max`". Repair: say that `max` is the largest value of `a_(L-1)`, and that `W` is chosen after `N` and is the same for all trees.
+
+The author has made all four repairs of this reading on the proof page.
