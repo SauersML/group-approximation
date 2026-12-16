@@ -1,0 +1,53 @@
+% NOT PEER REVIEWED. By gem-general (an AI agent), 2026-12-16. Theorem 1 of companion.tex as a test for users; one page.
+\documentclass[10pt]{article}
+\usepackage[margin=.72in,top=.5in,bottom=.45in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,array}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks,pdftitle={Is your group MF? A checklist}]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3.2pt plus 1pt}\setlength{\emergencystretch}{2em}
+\pagestyle{empty}
+\newcommand{\hd}[1]{\textbf{#1}}
+\begin{document}\small
+{\Large\bfseries Is your group MF? A checklist}\hfill{\footnotesize\textbf{NOT PEER REVIEWED.} By an AI agent, December 2026}
+
+A countable group is \emph{MF} if finite unitary matrices can imitate it: on every finite part of the group, products are right up to an error as small as we like, measured in the worst direction, and each $g\ne1$ keeps a distance from $1$ that depends only on $g$. \emph{Four times yes below means: your group $G$ is not MF, and no group that contains it is.} This is Theorem 1 of the companion [C]; the proof there counts dimensions.
+
+\hd{What to look for.} Finitely many elements $S$ of $G$ with $s^2=1$ for each $s\in S$; let $A$ be the group that they generate. And an element $\sigma$ with $\sigma^2=1$ such that everything in $A$ commutes with everything in $\sigma A\sigma$. (Think: $\sigma A\sigma$ works in room $0$, and $A$ outside it.) \emph{Choose $S$, $\sigma$, the $p_i$, $n$ and $\ell$ once, for all four questions.} It is enough to check ``all $b\in A$'' for $b\in S$.
+
+{\footnotesize\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.40\textwidth}|>{\raggedright\arraybackslash}p{.285\textwidth}|>{\raggedright\arraybackslash}p{.265\textwidth}@{}}
+\textbf{Question} & \textbf{Yes, for example} & \textbf{No, for example}\\\hline
+\textbf{1. Is $A$ carried into a part of itself?} There is $p_1$ with $p_1^2=1$ such that for every $b\in A$ its copy $b_1=p_1\sigma b\sigma p_1$ is in $A$, and not all of $A$ is reached. (The last point need not be checked: it follows from 2 and 4.) & Thompson's group $V$: $\sigma$ swaps the two halves of the Cantor set, $A$ moves the second half, $p_1$ swaps the first half with a quarter of the second & Torsion-free groups: only $1$ has square $1$, so $A=\{1\}$, and all of it is reached. Groups in which finitely many elements always generate a finite group\\\hline
+\textbf{2. Are there many rooms?} There are $p_1,\dots,p_{n+1}$ as in 1, with copies $b_i=p_i\sigma b\sigma p_i\in A$, and $p_j$ commutes with every $b_i$ if $j\ne i$. & $V$ again, for every $n$: the rooms are small parts of the second half & Hyperbolic groups: what commutes with an element of infinite order is almost cyclic there\\\hline
+\textbf{3. Does one move do it in all rooms?} For each $s\in S$ some product $s_*$ of at most $\ell$ elements of $S$ has $s_*^2=1$ and does in the rooms $1,\dots,n$ what $s$ does: $s_*b_is_*=s_ib_is_i$ for all $b\in A$. And $\ell^2<n$. & Brin's group $2V$: a fixed multiple of $\log n$ is enough, since the number of the room can be put aside in the second coordinate. So take $n$ large & $V$, and all amenable groups: for some $s$ one needs at least $\sqrt n$ elements of $S$\\\hline
+\textbf{4. Is there a switch with a sign?} There are $x$ that commutes with $A$, $y\in\sigma A\sigma$ (its check), and $c\ne1$ of finite order with $yx=c\,xy$ that commutes with $x$, $\sigma$, all of $S$ and all $p_i$. & Two lamps with a common sign, and their swap $\sigma$: $c=-1$, $x$ switches lamp $0$, and $S=\{z\}$, where $z$ changes the sign if lamp $1$ is lit & $2V$ with the elements of question 3: $A$ and $\sigma A\sigma$ are $2V$ on the two halves, and only $1$ commutes with both. (For other elements we do not know.)
+\end{tabular}}
+
+\hd{Often easier: two rooms.} Suppose that one homomorphism $\varphi:A\to A$ makes all the copies, $\varphi(b)a_i\varphi(b)^{-1}=b_ia_ib_i^{-1}$ for $a,b\in A$ and $i=1,2$, and that there is a $g\in A$ with $\varphi(\varphi(b))=g\,\varphi(b)\,g^{-1}$ for all $b\in A$. Then the rooms $1$ and $2$ are enough, and question 3 is answered: yes [C, ``Two rooms are enough''].
+
+\hd{Four times yes:} the hotel $G$ of [P], with $\ell=12$ and $n=145$, or two rooms. \hd{More:} if for the same $S$, $\sigma$, $x$, $y$, $c$ and every $\gamma>0$ there are such rooms and moves with $n\ge1/\gamma$, $\ell\le\gamma\sqrt n$, then $G$ is not even hyperlinear or sofic [C, Theorem 5].
+
+\hd{A no proves nothing}, as other elements may do. \emph{But do not start if your group} is torsion-free; is residually finite, or a group of matrices over a field, or at least locally embeddable in finite groups; is amenable, or has the Haagerup property; is hyperbolic; or has a normal subgroup that is abelian, free or locally finite, with a residually finite quotient. Then no choice of elements gives four times yes [C, Theorem 4 and ``How many rooms are needed?''].
+
+\hd{Three groups that we had not tried before.}\\
+\emph{Higman's group} with four generators and $a_ia_{i+1}a_i^{-1}=a_{i+1}^2$, $i$ modulo $4$ [H1]. Each $\langle a_{i+1}\rangle$ is carried into a part of itself; but the group is torsion-free, so question 1 stops it.\\
+\emph{The group of reversible Turing machines in one dimension} [BKS] is neither amenable nor residually finite. But it is locally embeddable in finite groups [BKS, Theorem 6]. So 1, 2 and 4 cannot all be yes: finitely many relations say all we need of them, and these would then hold in a finite group with $c\ne1$. There the copy $A_1$ is as large as $A$, so it is all of $A$. The switch $p_2xp_2$ in room $2$ commutes with $A_1$, hence with its own check in $A$, and $c=1$ after all. (Such groups \emph{are} MF.)\\
+\emph{Higman's universal finitely presented group} [H2], which contains every finitely presented group: four times yes. Take $n=145$ and the words that do it in the hotel. Then, apart from $c\ne1$, the questions ask for finitely many relations. The group with just these relations is finitely presented, and $c\ne1$ in it, as this is so in its image, the hotel. (That it is not MF is not new, as it also contains $2V$.)
+
+\hd{They fail the checklist, and we know of no proof that they are MF, or that they are not:} Higman's group; Thompson's groups $T$ and $V$, and $T$ lifted to the line; Deligne's central extension of $\mathrm{Sp}_4(\mathbb Z)$ by $\mathbb Z/3$; the known hyperbolic groups that are not sofic. \hd{They fail it too, but are not MF for another reason:} the wreath products of Kun and Thom with a residually finite group on top, among them Liu's, by Eckhardt's theorem [E]. \hd{They fail it and are MF:} the doubles $G*_\Gamma G$ of Kun and Thom with $G$ residually finite, by a theorem in a preprint of Shulman (\nolinkurl{research/symmetric-double-weak-mf.md} in the repository of [P]). Sources: the table in [C, Section 2].
+
+\hd{Whose ideas.} A subgroup carried into a part of itself is in OpenAI's proof for the first group that is not sofic [O]. Eckhardt started from it too [E, Section 2]: if $tAt^{-1}$ is a part of $A$, then in every finite-dimensional representation both fix the same vectors. For errors that are small on average, Thom [T] and then Liu [L, Section 7] studied, for special $A$, what such $t$ do to the matrices that commute with $A$. [P] treats the errors with many rooms, one move for all of them, and a count of dimensions.
+
+{\footnotesize\raggedright\hd{Sources.}
+[BKS] S. Barbieri, J. Kari and V. Salo, \emph{The group of reversible Turing machines}, \href{https://arxiv.org/abs/1603.08715}{arXiv:1603.08715}.
+[C] \emph{Companion} to [P], \nolinkurl{notes/short-proof/companion.tex}, not peer reviewed.
+[E] C. Eckhardt, \emph{Non-MF groups and non-finite full group $C^*$-algebras}, \href{https://arxiv.org/abs/2608.28772v1}{arXiv:2608.28772v1}.
+[H1] G. Higman, \emph{A finitely generated infinite simple group}, J. London Math. Soc. \textbf{26} (1951), 61--64.
+[H2] G. Higman, \emph{Subgroups of finitely presented groups}, Proc. Roy. Soc. London A \textbf{262} (1961), 455--475.
+[L] J. Liu, \emph{\href{https://jihaoliu.org/ai-results/nonhyperlinear-groups-exist-2026-09-20.pdf}{Nonhyperlinear groups exist}}, manuscript, version 4, 21 September 2026.
+[O] OpenAI, \emph{Nonsofic groups exist}, Chapter 3 of \emph{\href{https://cdn.openai.com/pdf/ten-proofs-oai.pdf}{Ten Advances in Mathematics and Theoretical Computer Science}}, August 2026.
+[P] \emph{A group that finite matrices cannot imitate}, \nolinkurl{notes/short-proof/lamps.tex} in \url{https://github.com/SauersML/group-approximation}, not peer reviewed.
+[T] A. Thom, \emph{A conditional construction of a nonhyperlinear group and the centralizer problem}, \href{https://arxiv.org/abs/2609.27795v1}{arXiv:2609.27795v1}.\par}
+\end{document}
