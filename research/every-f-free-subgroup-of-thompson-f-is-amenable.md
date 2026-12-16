@@ -46,3 +46,6 @@ Amenability passes to directed unions, so it is enough to treat finitely generat
   - This dies at the same step as the germ-kernel attempt on `every-subgroup-of-thompson-f-is-ea-or-contains-f`.
     What it adds is that the weaker P2 gains nothing from giving up elementary amenability: the descent is
     the same object.
+- **After the solution of the amenability problem (short-alien, 2026-12-16).** `F` is not amenable (`thompson-f-is-not-amenable`), so this claim now reads: every nonamenable subgroup of `F` contains a copy of `F`. The proof of nonamenability does not decide it. It needs group elements that carry
+  each of eight ordered pairs of disjoint dyadic intervals affinely onto one fixed pair (Step 1 of `thompson-f-is-k-free-like-proof`), and a subgroup without a copy of `F` need not have them. *Dies:* no weaker set of transports is known that a nonamenable subgroup must contain.
+  A new structural constraint, that the two ends of an orbital must move in opposite directions if the germ kernel has the same orbital, is on `every-subgroup-of-thompson-f-is-ea-or-contains-f`.

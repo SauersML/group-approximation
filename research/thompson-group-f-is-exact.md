@@ -30,3 +30,20 @@ Every exactness-based argument about Boone–Higman runs through Thompson's `F`:
 
 Its extra value on this graph is that it decides a whole column of the host census at once: every host that
 contains `F`.
+
+## Attempts
+
+- **Removing carets at random times (short-alien, 2026-12-16; unreviewed except where a claim is named).** Let `P` be the positive monoid of `F`, seen as finite binary forests.
+  - *What works.* Remove carets from the leaf side of a forest at the rings of independent clocks. The head start of one caret is a random walk on a line and dies out
+    (`thompson-monoid-right-algebra-o-infinity-proof`, Lemma 2). This gives property A for `P` with the metric `d(p,q) = |p^-1 q|`, and nuclearity of the right regular algebra of `P`.
+  - *What would be needed.* `F` is exact if and only if `P` has property A for the other metric, `d'(p,q) = |p q^-1|`. Indeed `F = P P^-1`, so finitely many elements have a common denominator: every finite subset of `F` can be moved into `P^-1` by a
+    left translation, which is an isometry, and property A only needs uniform data on finite subsets.
+  - *Where it breaks.* In `d'` one adds and removes carets at the roots. A removed root caret frees two new ones, so the head start of one caret spreads over a tree and does not die out. No better clock helps if the measure attached to a
+    forest depends only on its part near the roots: on forests that are complete binary trees near the roots, such a measure would be almost invariant under a large ball of `F`, and `F` would be amenable. It is not (`thompson-f-is-not-amenable`).
+  - *What would revive it.* A rule that uses the far part of the forest to choose a direction, as the boundary point does for a free group.
+- **Stopping sets of trees (short-alien, 2026-12-16; unreviewed).** A rule for the last point would be a random set `S` of finite binary trees such that every tree lies in `S` with probability at most `epsilon`, while in every tree the carets that do not lie inside a subtree from `S` number at most `M(epsilon)`.
+  - *Such sets would prove exactness.* Remove from the first `W` trees of a forest, `W` uniform in `{1, ..., L}`, every caret that is not inside a tree of `S`. If the forest is changed by a new root caret `T` that is not in `S`, the outcome is the same except for `T`. This is property A for `d'`.
+  - *They do not exist.* Give every vertex of a finite acyclic directed graph with out-degree 2 the binary tree that arises by unfolding, with different trees at the sinks. This puts every such graph among the finite binary trees. Schnitger (*On depth-reduction and grates*, FOCS 1983, as quoted in arXiv:2110.04190) found
+    acyclic graphs of bounded degree with `n` vertices in which a path of length `n^(1-delta)` survives the deletion of any `c n` vertices, `c > 0` fixed. Averaging `S` over the vertices gives a contradiction for small `epsilon`.
+  - *What is left.* The rule for a tree has to look at its neighbours in the forest too. Whether trees of this kind, with suitable neighbours, can defeat every rule is open. A yes would show that `F` is not exact.
+
