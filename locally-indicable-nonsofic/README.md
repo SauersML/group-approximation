@@ -93,7 +93,8 @@ to be sofic. We claim no approval by anybody cited here.
   ([2611.04599](https://arxiv.org/abs/2611.04599)) and of W. Lee and A. Miasnikov ([2612.02155](https://arxiv.org/abs/2612.02155)) have
   a group ring with zero divisors. In those of K. Ersoy ([2610.42140](https://arxiv.org/abs/2610.42140)) all proper subgroups are cyclic.
 * *Open.* This is so for two hyperbolic groups: OpenAI's group that is not residually finite (manuscript of 23 September
-  2026; not sofic by Douglas and Mghirbi, version 1.0.0 of 7 October 2026), and the group of Theorem A of Sandhu and Thom (17 October
+  2026; not sofic by [Douglas and Mghirbi](https://github.com/Apsiape/hyperbolic-group-not-sofic), version 1.0.0 of 7 October 2026),
+  and the group of Theorem A of [Sandhu and Thom](https://arxiv.org/abs/2610.24836) (17 October
   2026). For OpenAI's group Douglas and Mghirbi call the question open (version 1.2.1, page 14, and Question (3) on page 15). They also
   show in Section 6.3 that a positive answer would refute a conjecture of A. Jaikin-Zapirain, that every locally indicable group is
   "Hughes-free embeddable" (stated so by S. P. Fisher, G. Gardam and P. Sánchez-Peralta,
@@ -101,12 +102,6 @@ to be sofic. We claim no approval by anybody cited here.
   If one of the two groups is locally indicable, then it is a locally indicable group that is not sofic, and it was there before
   ours. This package would then only add an example with a complete proof in Lean. It is not known to us whether these two groups are
   hyperlinear, so "not hyperlinear" would not follow.
-
-As far as we know, no group was proved before to be locally indicable and not sofic. For the two hyperbolic groups above, which
-were known before not to be sofic, it is open whether they are locally indicable.
-
-The two papers are by [Douglas and Mghirbi](https://github.com/Apsiape/hyperbolic-group-not-sofic) and by
-[H. Sandhu and Thom](https://arxiv.org/abs/2610.24836).
 
 ## What can be reused
 
@@ -121,7 +116,8 @@ The two papers are by [Douglas and Mghirbi](https://github.com/Apsiape/hyperboli
 ## Scope
 
 The theorem gives one group. It does not say that this group is finitely presented, and the step to the generic group is the corollary
-of 2020, not part of the Lean proof.
+of 2020, not part of the Lean proof. We have not decided whether the group is Hughes-free embeddable, so nothing follows here about the
+conjecture of Jaikin-Zapirain named above.
 
 ## How it was made
 
