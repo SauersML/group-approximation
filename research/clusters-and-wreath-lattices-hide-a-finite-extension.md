@@ -2,13 +2,12 @@
 rg: 2
 id: clusters-and-wreath-lattices-hide-a-finite-extension
 kind: route
-title: Take the full preimage of the generators, so that the extension class disappears from the graph; and embed the extension in the full wreath product, where it becomes a uniform lattice next to the direct product
+title: Embed the extension in the full wreath product, where it becomes a uniform lattice next to the direct product; finite index subgroups of the direct product converge to the trivial subgroup, uniformly over the compact part
 target: one-cayley-graph-for-a-sofic-and-a-nonsofic-group
 requires:
   - thom-deligne-extensions-nonsofic-in-genus-at-least-5
-  - rigid-cayley-graph-is-approximable-iff-group-is-sofic
 ---
-Notation of the target.
+Notation of the target. Sections 1 and 2 prove part 4, Section 3 part 1, Section 5 parts 2 and 3. `S` is a finite symmetric generating set of `G` without 1, `p : E -> G` the projection, and `T` the full preimage of `S ∪ {1}` in `E`, without 1.
 
 ## 1. One graph
 
@@ -38,15 +37,11 @@ so `j` is a homomorphism. If `j(e) = 1`, then `p(e) = 1` and `s(x)^-1 e s(x) = 1
 
 ## 4. Deligne's extension
 
-`Sp(2g,Z)` is residually finite (reduce modulo integers), finitely presented and infinite. The kernel of `E -> G` is `Z/mZ`, of order `m`. So parts 1 and 2 give the common Cayley graph and the perfect finite pictures. `E` is finitely presented as an extension of a finitely presented group by a finite group. For `g >= 5` and `m >= 3` it is not sofic by the Remark after Corollary C in Thom's preprint (`thom-deligne-extensions-nonsofic-in-genus-at-least-5`). This is part 4.
-
-*Part 5.* By `rigid-cayley-graph-is-approximable-iff-group-is-sofic`, part 3, the finitely generated group `E`, which is not sofic, has a Cayley graph `X'` of finite degree that is not a limit of finite graphs. The identity of `E` is a biLipschitz map between the vertex sets of `X` and `X'`.
-
-*Part 6* is part 3 for this extension, together with part 4.
+`Sp(2g,Z)` is residually finite (reduce modulo integers), finitely presented and infinite. The kernel of `E -> G` is `Z/mZ`, of order `m`. So Sections 1 and 2 give the common Cayley graph and the perfect finite pictures. `E` is finitely presented as an extension of a finitely presented group by a finite group. For `g >= 5` and `m >= 3` it is not sofic by the Remark after Corollary C in Thom's preprint (`thom-deligne-extensions-nonsofic-in-genus-at-least-5`). The nonsoficity is used only for part 3.
 
 ## 5. Gelander's Conjecture 7.4
 
-Let `H`, `L_0` and `L_1` be as in Section 3 for Deligne's extension. In the conjecture take the uniform lattice `L_1` and `N = 1`. Then `L_1/N` is not sofic. The invariant random subgroup induced from `N = 1` is the random subgroup `h N h^-1`, so it is the point mass `δ` at the trivial subgroup. We show that `δ` is co-sofic, that is, a limit of invariant random subgroups supported on lattices.
+Let `H`, `L_0` and `L_1` be as in Section 3. The proof of part 2 below only uses that `G` is residually finite. For part 3 take Deligne's extension, and in the conjecture the uniform lattice `L_1` and `N = 1`. Then `L_1/N` is not sofic. The invariant random subgroup induced from `N = 1` is the random subgroup `h N h^-1`, so it is the point mass `δ` at the trivial subgroup. We show that `δ` is co-sofic, that is, a limit of invariant random subgroups supported on lattices.
 
 Let `D_n` be the subgroup `G_n` of the factor `G` of `L_0 = G x F`, with `G_n` as in Section 2. It is normal of finite index in `L_0`, so it is a uniform lattice in `H`, and `L_0` normalizes it. Let `μ_n` be the law of `h D_n h^-1`, where `h L_0` is random with respect to the invariant probability measure on `H/L_0`. It is conjugation invariant and supported on lattices. Every `h` can be taken in the compact set `K`, since `H = K L_0`. Let `C` be a compact subset of `H`. The set `L_0 ∩ K^-1 C K` is finite, so for large `n` it meets `D_n` at most in 1. Then `h D_n h^-1 ∩ C` is contained in `{1}` for all `h` in `K`. So `μ_n` converges to `δ` in the Chabauty topology. QED
 

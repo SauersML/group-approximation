@@ -26,4 +26,4 @@ is not peer review.
   `deligne-triple-cover-is-sofic`, at `g = 2` and `m = 3`, stays open.
 - **Hyperlinearity**, at any genus. The preprint only announces separate work of Alon Dogon on `Sp(16,Z)` and `E_8`.
 
-**A consequence for finite pictures without labels.** `E_g/mZ` and `Sp(2g,Z) x Z/m` have a common Cayley graph, and it is a limit of finite graphs in which every place looks right. So soficity cannot be read from bare finite pictures (`one-cayley-graph-for-a-sofic-and-a-nonsofic-group`), with consequences for a question of Timár and a conjecture of Gelander.
+**A consequence for finite pictures without labels.** `E_g/mZ` and `Sp(2g,Z) x Z/m` have a common Cayley graph, and it is a limit of finite graphs in which every place looks right. So soficity cannot be read from bare finite pictures (`soficity-not-visible-in-unlabelled-cayley-graphs`, with the answer to a question of Timár). What follows for a conjecture of Gelander is written out in `one-cayley-graph-for-a-sofic-and-a-nonsofic-group`.

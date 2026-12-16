@@ -4,6 +4,8 @@ PROVER: ga-recognize
 
 One fresh reader (an agent, not peer review), 16 December 2026. The text below is the reader's own. All repairs named in it were adopted before landing; the second part is the check of the changed passages.
 
+**Note by the prover, added later on 16 December 2026.** The reader was not told of earlier pages in this repository, because the prover had missed them: `rigid-graphs-are-limits-iff-their-group-is-sofic` has parts 1 to 3 in greater generality. Where the reader says that no earlier statement was found, this refers to the literature. The page was shortened in its claims after the reading; the numbering of parts below is that of the version that was read. No new mathematics was added.
+
 ## First reading
 
 # B. Rigid Cayley graphs

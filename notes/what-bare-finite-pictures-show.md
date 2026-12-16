@@ -1,6 +1,6 @@
 # What finite pictures of an unknown group show, and what they never show
 
-16 December 2026. Written by `ga-recognize`. The three theorems behind the table have their own pages: `one-cayley-graph-for-a-sofic-and-a-nonsofic-group`, `rigid-cayley-graph-is-approximable-iff-group-is-sofic`, `one-picture-sequence-fits-continuum-many-solvable-groups`.
+16 December 2026. Written by `ga-recognize`. This note collects; most rows are known. The two main facts were on pages of this repository before: `soficity-not-visible-in-unlabelled-cayley-graphs` (one bare graph for a sofic and a nonsofic group; it rests on Thom's preprint, arXiv:2612.24298v1) and `rigid-graphs-are-limits-iff-their-group-is-sofic` (rigid graphs show soficity). `mf-not-visible-in-unlabelled-cayley-graphs` is the same for another kind of finite models. Written for this note: `one-picture-sequence-fits-continuum-many-solvable-groups`, part 4 of `rigid-cayley-graph-is-approximable-iff-group-is-sofic`, and the proof for Gelander's Conjecture 7.4 in `one-cayley-graph-for-a-sofic-and-a-nonsofic-group`.
 
 ## The question
 
@@ -32,6 +32,8 @@ We assume that the degrees of the `Y_n` are bounded. This is no loss: remove all
 | virtually torsion-free | **no** | | Deligne's extension of `Sp(2g,Z)` by `Z/m`, `g >= 2`, `m >= 3`, and the direct product |
 | decidable word problem | **no** | | central extensions of the lamplighter group (Genevois; Bodart, arXiv:2507.13203v2) |
 | sofic | **only for covers** (rests on Thom's preprint) | | Deligne's extension of `Sp(2g,Z)` by `Z/m`, `g >= 5`, `m >= 3`, and the direct product. With covers `G` is residually finite, so it is sofic; the bare graphs alone do not show it, even if they are perfect |
+| MF (finite matrices with errors small in the operator norm) | **no** | | two finitely presented sofic groups, no preprint used: `mf-not-visible-in-unlabelled-cayley-graphs` |
+| every element has finite order | not known | | Kourovka Notebook 12.88 (Trofimov), see `op-same-cayley-graph-periodic-and-not` |
 | simple | closed | closed | closed |
 | hyperlinear | **only for covers**, if a theorem announced by A. Dogon holds | | Thom, arXiv:2612.24298v1, page 11, reports it as in preparation: the infinite cyclic extension `E_8` of `Sp(16,Z)` is not hyperlinear. It embeds in the product of the groups `E_8/mZ` over any infinite set of `m`, so `E_8/mZ` is not hyperlinear for all but finitely many `m`. It has a common Cayley graph with `Sp(16,Z) x Z/m` |
 | surjunctive | not known | | a blind spot would follow if one of Deligne's finite extensions failed to be surjunctive |
@@ -57,9 +59,9 @@ A group `G` has many Cayley graphs, and they differ very much in what they show.
 
 So a blind spot is not a property of the group, but of the chosen generators. The symmetries of the graph that fix a point measure it: if they form a finite group, only finitely many groups have this graph, and the labels can be found again after each point of the picture is replaced by finitely many copies, one for each symmetry that fixes a point. If they form an infinite compact group, that group can absorb the extension class.
 
-## The new theorem in one sentence
+## The strongest example in one sentence
 
-The groups `Sp(2g,Z) x Z/m` and Deligne's extension of `Sp(2g,Z)` by `Z/m` have a common sequence of finite pictures in which not even one place is wrong; the first is residually finite, and the second, by Thom's Remark, is not sofic for `g >= 5` and `m >= 3`.
+The groups `Sp(2g,Z) x Z/m` and Deligne's extension of `Sp(2g,Z)` by `Z/m` have a common sequence of finite pictures in which not even one place is wrong; the first is residually finite, and the second, by Thom's Remark, is not sofic for `g >= 5` and `m >= 3` (`soficity-not-visible-in-unlabelled-cayley-graphs`).
 
 ## Questions that remain
 
