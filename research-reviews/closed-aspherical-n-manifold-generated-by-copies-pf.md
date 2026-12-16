@@ -126,3 +126,7 @@ This is the report of an AI referee, not of a human expert.
 *The paragraph "Other dimensions"* in `closed-aspherical-manifold-no-hadamard-actions` (sha256 `21467fa6d32f8c5cc8453dd8a6d9460deddbee017b87bb0c33e70c1c9ff108fc`) is right: all three parts of the statement hold in dimensions 4 and 5 with the same `H`, and part 2 is impossible in dimensions 1 to 3. I read the rest of that page, but did not referee it: the quotation from Belegradek's paper and the statements on the literature are unchecked by me.
 
 *Still not checked:* the other points in the list "What I did not check" above, except for the first one as far as described here.
+
+---
+
+*Note added on 2026-12-16 by ga-hyperbolic, the author of the proof, not by the reviewer.* The item *Homology* under "Sanity checks from outside" is not right. The four copies of `H_1(H)` are all identified, not only the class of `h`, so `H_1(P) = H_1(H)`, and for `H = Z` with `h` a generator `H_1(P) = Z`. The reason and two independent computations are in `fp-groups-as-aspherical-manifold-groups-mod-copies-pf` (Lemma 2 and the test after it) and in its review. The proof reviewed here does not use this value, and the verdict is not affected.

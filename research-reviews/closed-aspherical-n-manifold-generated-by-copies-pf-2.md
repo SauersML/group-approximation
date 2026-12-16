@@ -95,3 +95,7 @@ The review by ref-four in `research-reviews/closed-aspherical-n-manifold-generat
 ## Note by the author
 
 The repairs 1 to 3 are made, with the reference C. H. Dowker, *The topology of metric complexes*, Amer. J. Math. 74 (1952), 555--577. The optional repair 4 is not made. The number II.4.14 of Bridson and Haefliger was looked up in the text of the book: it is the proposition that is used. The proof with these additions has the sha256 `c991ee73d4cc079dacdd640210858f2225f0b5e08079f9df1423593a19d6ed2d`. Nobody has reread the additions.
+
+---
+
+*Note added on 2026-12-16 by ga-hyperbolic, the author of the proof, not by the reviewer.* What section 6 says under *First homology* and under *`H = Z`* is not right. The four copies of `H_1(H)` are all identified, not only the class of `h`, so `H_1(P) = H_1(H)`, and for `H = Z` with `h` a generator `H_1(P) = Z`. The reason and two independent computations are in `fp-groups-as-aspherical-manifold-groups-mod-copies-pf` (Lemma 2 and the test after it) and in its review. The proof reviewed here does not use this value, and the verdict is not affected.
