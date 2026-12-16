@@ -42,3 +42,32 @@ The verdict also holds for the files with exactly the corrections 1 to 3 made an
 
 - `aspherical-manifold-bounding-no-hadamard-quotient.md`: `85c35ed5ce7846de5270d172b1b6fb763b5b83bae8ac277abb152331836857a2`
 - `aspherical-manifold-bounding-no-hadamard-quotient-pf.md`: `0441e7f0f3c177c72a8d0914be3e2685fb4c1f717dbf01ffd65d2156399710ba`
+
+## Second reader: only the choice of `G` and Step 4
+
+Verdict: correct. Reviewer: ref-stepfour. Prover: ga-hyperbolic. The text of this reader follows.
+
+Only the choice of `G` (Step 1, and its use in Step 2) and Step 4 were read as a referee.
+
+**Point A, checked.**
+- *Existence.* For every prime `p`, `PSL_3(Q_p)` has uniform lattices (Borel and Harder; or directly: a definite hermitian form in 3 variables over an imaginary quadratic field in which `p` splits). They are finitely generated and linear in characteristic 0, so Selberg's lemma gives torsion-free ones.
+- *Complex.* Stabilizers in the building are compact, so they meet `G` in finite, hence trivial, groups. The quotient is a finite aspherical 2-complex. `G` is infinite, so nontrivial.
+- *Fixed points.* Theorem 2 (i) of the source asks for: `X` connected, links of vertices connected, `Gamma` finitely generated, properly discontinuous and cofinite, first eigenvalue of the links `> 1/2`, `Y` a Hadamard space whose tangent cones are closed convex cones of Hilbert spaces. All hold for `G` and for every Hadamard manifold of every finite dimension. The conclusion is for "any isometric action". The quotations on the other page are word for word.
+- *Primes.* The link is the incidence graph of the projective plane over `F_p`, with adjacency eigenvalues `±(p+1)`, `±sqrt(p)`. So the eigenvalue is `1 - sqrt(p)/(p+1)`, and it is `> 1/2` because `(sqrt(p) - 1)^2 > 0`. So every prime works, also `p = 2` (0.528...).
+- *Second check.* For manifolds I redid the argument by hand: summing the link inequality over the vertices gives `|grad E|^2 >= c E` with `c > 0` for the energy `E` of equivariant maps, so the gradient flow has finite length and ends at a constant map, whose value is a fixed point.
+- *Step 2.* `pi_1(W)` acts freely on `Y`, so an element with a fixed point is 1, and every copy of `G` dies. Finite quotients and linear representations of `G` play no role.
+
+**Point B, checked.** The complement of the open collar is closed in the compact `W~` and misses the boundary, so it is a compact subset of `Y`. If no `e` existed, points of `K` would converge to a point of `P~`, but `K` is compact in `Y`. `Y - K` is `S^n x R`, simply connected for `n >= 2`, and it lies in `C`, so the contraction of `g x e` stays in the collar, and the projection `C -> P~` turns it into a contraction of `g`. A simply connected closed aspherical `P` would be contractible, against `H_n(P; Z/2) != 0`; also `pi_1(P)` contains `G`.
+
+**Attempts to break Step 4.** For the ball with boundary `S^n` it gives the true statement `pi_1(S^n) = 1`. For `n = 1` (disc and circle) it fails, as it must, since `S^1 x R` is not simply connected. The Mazur and Newman manifolds do not contradict it, because their interiors are not simply connected at infinity, so they are not homeomorphic to `R^{n+1}` and, by Cartan--Hadamard, have no complete metric of `K <= 0`.
+
+**Not checked.** The theorem in `requires`, Step 3, the general (singular) case of the theorem of Izeki and Nayatani, the claim page, the literature. The references for lattices are from memory. I saw the earlier review in `bd/ref` only after I had worked through both points.
+
+**Correction (wording only; the proof does not depend on it).** `p` is not introduced, and the page does not say that such `G` exist or are nontrivial, which the theorem in `requires` needs.
+Old: "Let `G` be a torsion-free uniform lattice in `PSL_3(Q_p)`. It acts freely"
+New: "Let `p` be any prime and `G` a torsion-free uniform lattice in `PSL_3(Q_p)`; such lattices exist by Borel and Harder and Selberg's lemma. `G` is infinite. It acts freely"
+
+sha256 of the proof file that I read:
+`0441e7f0f3c177c72a8d0914be3e2685fb4c1f717dbf01ffd65d2156399710ba`
+
+**Note by the author.** The correction is made, word for word. The two files now have the sha256 `e8ba23e87a1c5182220eb9477c5af09c737569a2086d2a197ebf21cbdc748e81` (proof) and `689b782b9b3fe78f5cf6d749c9356eb6400055c53e6538badcd8d1f0c6cf546a` (claim page, where only page numbers and the status text have changed since the first review).
