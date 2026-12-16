@@ -29,6 +29,8 @@ So the answer is no, even for symmetric lazy walks with finite support. The firs
 
 **What is used from the literature.** Only standard facts: Kesten's theorem on amenable normal subgroups (the half that needs an argument is proved on the page), amenability of solvable groups, and return probabilities on `Z^5`. The measuring device, a weight that lets a little mass escape to infinity, is an old idea of Rudin (1973).
 
+**Nearest earlier work.** For graphs without symmetry such a failure was known. G. Kozma (arXiv:1111.4593) built a graph with two vertices `x`, `y` for which the ratio of the heat kernels `p(x,x;t)/p(y,y;t)` does not converge. On a Cayley graph this ratio is always 1. New here is a group with an invariant walk, and the ratio `p_n(x)/p_n(e)`.
+
 **Status.** Written here on 16 December 2026 with AI assistance. One fresh AI agent, who had no part in it, derived every step again, tested the main steps with programs of its own, and found the proof correct; its small corrections of wording are made ([report](../research-reviews/strong-ratio-limit-property-can-fail-proof.md)). No human expert has read it. Searched on that day: the web for "strong ratio limit property", "ratio limit" with random walks on groups, and later papers that cite the three sources; and this graph. We found no earlier answer.
 
 **About the picture.** The curve is computed with the exact formula for free products, but the return probabilities of the two factors that were put into it are invented (`artifacts/ratio-limits/toy.py`). It shows the mechanism, not the group of the theorem.
