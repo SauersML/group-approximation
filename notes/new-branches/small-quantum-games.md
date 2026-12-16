@@ -56,10 +56,14 @@ Without biases nothing happens: if all `b_i = 0`, then `v_fin = v_inf` (Tsirelso
 |---|---|---|
 | Ji, Natarajan, Vidick, Wright, Yuen, arXiv:2001.04383 | one game; the authors expect at most `10^20` questions, not proved | 1 against at most 1/2 |
 | Gao, Yu, Zhi, arXiv:2610.10248 | linear system: 1,417,152 equations, 1,889,684 variables, three per equation; checked in Lean | infinite value 1; the finite value is below 1 by at least `2^(-2^50003)` |
+| `linear-system-of-232-equations-separates-quantum-models`, from Brin's group `2V` | linear system: 232 equations, 191 variables, three or four per equation; or 414 and 379 with three per equation | infinite value 1, finite value below 1; no number given |
+| `linear-systems-as-yes-no-games-with-unit-payments`, from the same system | a yes/no game with 2035 questions, written down, all payments `±1` | no number given |
 | Wang, Zhi, arXiv:2610.01536 | polynomial in 6 variables, 33 monomials, degree 72 | large, but with enormous coefficients |
 | J. Wang, arXiv:2611.02604 | quadratic polynomial in 214 variables, hence a yes/no game | the same |
 | Gao, Yu, Zhi, arXiv:2612.09484 | a yes/no game with eight questions exists; checked in Lean | no number given |
 | Cleve, Culf, Taller, arXiv:2607.06876 | yes/no games, not explicit | a fixed constant (our reading of their undecidability theorem) |
+
+The two rows from `2V` are results of this project, each read by one AI referee. They rest on our theorem that `2V` has no matrix models, which is proved in Lean but which no outside expert has checked. The sister page [few-questions-few-equations.md](few-questions-few-equations.md) tells how that list of equations works.
 
 So today a game has either few questions or a gap one could see, never both. If the players may give long answers and only perfect play counts, three questions for one player and four for the other are enough (`three-by-four-questions-capture-synchronous-games`). Fu, Miller and Slofstra (arXiv:2101.11087) prove that for some fixed numbers of questions and answers no algorithm decides which correlations are quantum.
 
