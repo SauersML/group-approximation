@@ -31,6 +31,7 @@ Four rows of this table were first written as "ours" and then corrected by steps
 | Kambites, p. 11, Question 5.4 | "Let M and N be monoids, and assume that the J-class of the identity in each is a group. Suppose there is a bijection ρ : M → N which restricts to an isomorphism between the groups of units, and such that ρ(st) = ρ(s)ρ(t) whenever t is a unit in M. If M is sofic, must N also be sofic?" | No. The same example answers 5.2 and 5.3 again | `soficity-of-monoids-depends-on-nonunit-products` | nothing recent: Kun, arXiv:1606.04471 |
 | Ceccherini-Silberstein, Coornaert, arXiv:1304.4919v5, p. 22 | Do left and right soficity of monoids coincide? (short form) | No | same claim | the same |
 | Dudko, Medynets, arXiv:2602.16885v1, p. 6 | "We conjecture that the main results of this paper should hold for full groups of minimal almost finite systems" (the list of all extreme characters, and continuity of representations in finite von Neumann algebras) | True | `characters-of-full-groups-of-almost-finite-systems` | nothing from 2026; that the listed characters are extreme is already in the source |
+| Bowen, arXiv:1704.06349v3, p. 59, Question 9 | "If Γ↷^T(X, µ) is ergodic and has positive naive entropy (topological or measure) then is Stab_T(x) finite for a.e. x?" | Measure: yes, for every countable group. Topological: no, by an easy example | `positive-naive-entropy-forces-finite-stabilizers` | nothing from 2026 |
 
 ## 2. Answered by another claim of this repository
 
@@ -75,6 +76,8 @@ Four rows of this table were first written as "ours" and then corrected by steps
 | Dogon, Levit, Vigdorovich, arXiv:2407.11608v2, p. 40, Question 12.10 | "is there an explicit (e.g. computable) upper bound on the stability radius growth of the lamplighter group?" Yes | arXiv:2607.20135, whose abstract says so |
 | Dadarlat, arXiv:2007.12655v2, pp. 1, 4, 5 | Is there a group that is not MF? a hyperbolic group that is not residually finite? are one-relator groups hyperlinear? | this repository and arXiv:2608.28772; Sandhu and Thom; Son |
 | Carrión, Dadarlat, Eckhardt, arXiv:1210.4050, p. 14, Question 3.7 | "Are there any non-trivial groups Λ such that C*(Λ) has a unique maximal ideal?" Yes | Known locally finite groups, for example Hall's universal group (theorem of 1976; arXiv:1604.08774, p. 23). Finitely generated and finitely presented examples: `fp-group-with-almost-invariant-vectors-everywhere` |
+| Alekseev, Finn-Sell, arXiv:1608.02242v3, p. 28, Question 7.3 | "Does hyperfiniteness of a sofic approximation imply property A for that approximation?" No, but yes after removing a negligible set of points | Kaiser, arXiv:1711.00413, Theorem 5.6 and the example before it |
+| Elek, Lippner, arXiv:0906.3619v1, p. 17, Question 8.1 | "Does there exist a measurable equivalence relation that is not sofic?" Yes | Any nonsofic group (Kun, Thom, arXiv:2608.06222), since by the same paper a group with a free sofic action is sofic. For a sofic group see `f2xf2-admits-mixing-nonsofic-action` |
 | Bowen, Burton, arXiv:2106.09118v3, p. 26, Problem 1 | "Are all unimodular lcsc groups sofic?" | No, by any discrete nonsofic group. The Neretin group, named there: open |
 
 ## 4. Looked at, not answered here
@@ -101,5 +104,6 @@ One line each: what the question comes down to. This is not a proof that it is h
 - **The same paper, p. 3, Question 1.4** (representations of `SL_2(Z)` that almost factor through a congruence quotient): not tried.
 - **Dogon, arXiv:2211.10492v3, p. 6**: the Hilbert-Schmidt statement for `PSL_d(Z)` is "left open". Not tried.
 - **MF groups and amalgams over finite groups**: matching multiplicities on the finite group by tensor products is not uniformly bounded; this is where the naive proof breaks.
+- **Bowen, arXiv:1704.06349v3, p. 40, Question 3**, "Does every countable group admit an essentially free pmp action with zero naive entropy?" Open. Yes for all acylindrically hyperbolic groups and for many simple groups, and it is enough that each element moves something in some action with zero naive entropy: `free-actions-with-zero-naive-entropy`.
 
 No question was found in Akhtiamov and Dogon, arXiv:2010.10304, in Hayes and Sale, arXiv:1601.03286 and arXiv:1608.02610, or in Elek and Szabó, arXiv:math/0305352 and arXiv:1010.3424, that is not in this table.
