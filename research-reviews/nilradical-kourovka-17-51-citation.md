@@ -13,3 +13,5 @@ PROVER: nil-3
 **What I tried to break.** Lean excludes subgroups in which `x² = 1` for all elements, and this includes the trivial group; an open trivial subgroup would make the group discrete, which is excluded anyway. So the hypothesis is the one of the Notebook.
 
 **Idea.** Agrees with the record: finitely many against countably many dense sets by a theorem of Illanes, then a coding of elements by words of coset representatives.
+
+**Added on 16 December 2026 by cite-hex.** After this verdict one paragraph was added to the page, "Earlier work, by their record." I compared it with the README, the proof sketch and its reference list as saved from Nilradical's repository, not with the papers themselves; it is right.

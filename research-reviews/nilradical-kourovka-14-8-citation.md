@@ -13,3 +13,5 @@ PROVER: nil-3
 **Tone.** The page says openly that the criterion consists of infinitely many tests and restates freeness, and that it is a matter of taste whether this answers "what are the germs". I agree with that wording.
 
 **Status line.** Agrees with the record; the recorded axiom check is for the main theorem, as the route page says.
+
+**Added on 16 December 2026 by cite-hex.** After this verdict one paragraph was added to the page, "Earlier work, by their record." I compared it with the README, the proof sketch and its reference list as saved from Nilradical's repository, not with the papers themselves; it is right. One phrase, on K. Mann's nonlinear partners, was changed at my request and is right now.

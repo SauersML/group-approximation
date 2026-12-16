@@ -11,3 +11,5 @@ PROVER: nil-3
 **What I tried to break.** The passage from the ordered group to parts a) and b): an order invariant from the right already excludes torsion, and the proof of `classes` does this. Part c) uses invariance from the right only. All four follow from the one example.
 
 **What Lean does not say.** Generation by three elements and the other commutator convention are in the written proof only; the page does not claim them.
+
+**Added on 16 December 2026 by cite-hex.** After this verdict one paragraph was added to the page, "Earlier work, by their record." I compared it with the README, the proof sketch and its reference list as saved from Nilradical's repository, not with the papers themselves; it is right.

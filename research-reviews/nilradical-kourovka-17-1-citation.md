@@ -11,3 +11,5 @@ PROVER: nil-3
 **What Lean does not say in the final statement.** The orders `p^18` and `p³` and the number `p²` of nonabelian parts. The page puts them under "in the written sketch only". A general lemma in the same file has the two orders; the number `p²` is only in the text. The page is right that the Lean proof takes `p = 3`.
 
 **Other work.** The preprint of A. Uyar of 15 December 2026 is quoted as their page has it: order 19683, parts of order 27, exactly one nonabelian, both orders minimal.
+
+**Added on 16 December 2026 by cite-hex.** After this verdict one paragraph was added to the page, "Earlier work, by their record." I compared it with the README, the proof sketch and its reference list as saved from Nilradical's repository, not with the papers themselves; it is right.

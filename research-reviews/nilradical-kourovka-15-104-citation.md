@@ -11,3 +11,5 @@ PROVER: nil-3
 **What Lean does not say.** Finite generation, the virtually abelian structure and the finite and profinite versions. The page lists them as written only.
 
 **Idea, checked by hand.** In the group of order 24 the commutator `u` lies in the quaternion group. It is never `-1`: that would make an element of order 3 conjugate to one of order 6. If `u ≠ 1`, then the fourth power of `x` has order 3, so `x` moves the quaternion axes, and `u` anticommutes with its conjugate. So `w = -1`, as the page says.
+
+**Added on 16 December 2026 by cite-hex.** After this verdict one paragraph was added to the page, "Earlier work, by their record." I compared it with the README, the proof sketch and its reference list as saved from Nilradical's repository, not with the papers themselves; what it says is right. It leaves out one partial answer that the README names: J. Caldeira and P. Shumyatsky have a positive result for a special family of words under a bound on products. A sentence with these words would be right too.

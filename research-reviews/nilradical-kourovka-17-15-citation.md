@@ -11,3 +11,5 @@ PROVER: nil-3
 **The weak spot, and how the page handles it.** `bardakov` alone would be an empty answer to a question about an algorithm, because it only says that such functions exist. The content is in `run_spec`, `letter_spec`, `factor_spec` and `generator_spec`, which are about concrete functions on finite lists. The page says this, and also that computability itself is not a theorem in Lean. The page admits that the definitions of these lists were not read; I did not read them either.
 
 **Answered or not?** The page says "if a program that lists an infinite family counts as an answer" and gives the reason why no finite list exists in general. This is fair.
+
+**Added on 16 December 2026 by cite-hex.** After this verdict one paragraph was added to the page, "Earlier work, by their record." I compared it with the README, the proof sketch and its reference list as saved from Nilradical's repository, not with the papers themselves; it is right.

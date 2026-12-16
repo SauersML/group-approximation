@@ -11,3 +11,5 @@ PROVER: nil-3
 **What Lean does not say.** The name of the group, the order 55 of `L` and the example in `PSL_6(23)`. The page separates these correctly.
 
 **Idea, checked by hand.** `2` has order 11 modulo 23. An element of `D` has 11th power 1; an element outside `D` has a fifth power that is a scalar on the first five coordinates. After the exchange the fifth power multiplies one vector of that space by `2^5 = 9` and fixes others, so it is not a scalar there, and the 11th power is not 1. So the obstruction works as described.
+
+**Added on 16 December 2026 by cite-hex.** After this verdict one paragraph was added to the page, "Earlier work, by their record." I compared it with the README, the proof sketch and its reference list as saved from Nilradical's repository, not with the papers themselves; it is right.

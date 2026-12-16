@@ -11,3 +11,5 @@ PROVER: nil-3
 **The one point of interpretation.** The Notebook writes "a single proper normal relatively convex subgroup" and does not say whether 1 counts. The page says that the trivial subgroup is always convex and not counted, and names the later paper as the source. Good.
 
 **Idea.** I checked the sentence that a normal subgroup of a bi-orderable group is convex for some bi-order exactly when the quotient is bi-orderable: one direction is the quotient order, the other the lexicographic order. That there is only one such subgroup follows, since the only bi-orderable quotients of an infinite cyclic group are itself and 1.
+
+**Added on 16 December 2026 by cite-hex.** After this verdict one paragraph was added to the page, "Earlier work, by their record." I compared it with the README, the proof sketch and its reference list as saved from Nilradical's repository, not with the papers themselves; it is right.

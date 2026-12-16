@@ -11,3 +11,5 @@ PROVER: nil-3
 **The two lines that are ours.** I checked the contrapositive with "continuum many": marked groups with `k` generators in a variety form a closed subset of a Cantor space, every isomorphism class in it is countable, and an uncountable closed set has the size of the continuum. So this is right, and it is marked as an addition with its reason.
 
 **Consequence for Hopfian groups.** It applies to every finitely generated group in the variety, since the variety of such a group is contained in the small one. Right, and marked as written only.
+
+**Added on 16 December 2026 by cite-hex.** After this verdict one paragraph was added to the page, "Earlier work, by their record." I compared it with the README, the proof sketch and its reference list as saved from Nilradical's repository, not with the papers themselves; it is right.
