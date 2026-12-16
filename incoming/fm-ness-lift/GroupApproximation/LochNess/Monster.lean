@@ -18,12 +18,13 @@ Hidalgo, S. Quispe, C. Ramírez Maluendas, "Dessins d'enfants and some holomorph
 Loch Ness monster", arXiv:2005.09804v3, Theorem 6.2 and Example 6.2.
 
 * `HasHolomorphicAtlas X`: every point has a chart to an open part of the plane, and the changes of
-  charts are holomorphic. So `X` is a surface without boundary, and it is orientable, because
-  holomorphic changes of charts keep the orientation. Conversely, every orientable surface with a
-  countable basis has such an atlas.
+  charts are holomorphic. So a Hausdorff space `X` with a countable basis is a surface without
+  boundary, and it is orientable, because holomorphic changes of charts keep the orientation.
+  Conversely, every orientable surface with a countable basis has such an atlas.
 * `OneEnd X`: every compact set lies in a compact set whose complement is connected and not empty.
   So `X` is not compact (`OneEnd.noncompactSpace`), and if a compact set divides `X` into two open
-  parts, then one of them lies in a compact set (`OneEnd.subset_isCompact`).
+  parts, then one of them lies in a compact set (`OneEnd.subset_isCompact`). The line, which has
+  two ends, does not have this property (`not_oneEnd_real`).
 * `InfiniteGenus X`: for every `n` there are `n` disjoint simple closed curves in `X` whose union
   does not separate `X`. This is the classical definition: the genus of a connected orientable
   surface is the largest number of such curves.
@@ -44,7 +45,8 @@ open Set Filter Topology
 /-! ### The properties -/
 
 /-- Every point of `X` has a chart to an open part of the plane, and the changes of charts are
-holomorphic. In other words, `X` is an orientable surface without boundary. -/
+holomorphic. For a Hausdorff space with a countable basis this says that `X` is an orientable
+surface without boundary. -/
 def HasHolomorphicAtlas (X : Type*) [TopologicalSpace X] : Prop :=
   ∃ A : Set (OpenPartialHomeomorph X ℂ), (∀ x, ∃ e ∈ A, x ∈ e.source) ∧
     ∀ e ∈ A, ∀ e' ∈ A,
@@ -74,6 +76,21 @@ theorem OneEnd.subset_isCompact {X : Type*} [TopologicalSpace X] (h : OneEnd X) 
     h4 | h4
   · exact Or.inr fun x hx => by_contra fun hx' => Set.disjoint_left.1 hUV (h4 hx') hx
   · exact Or.inl fun x hx => by_contra fun hx' => Set.disjoint_left.1 hUV hx (h4 hx')
+
+/-- The real line has two ends. -/
+theorem not_oneEnd_real : ¬ OneEnd ℝ := by
+  intro h
+  obtain ⟨K', h1, h2⟩ := h.subset_isCompact (K := {0}) (U := Iio 0) (V := Ioi 0)
+    isCompact_singleton isOpen_Iio isOpen_Ioi
+    (Set.disjoint_left.2 fun _ hx hx' => lt_asymm (mem_Iio.1 hx) (mem_Ioi.1 hx'))
+    fun x hx => (lt_or_gt_of_ne (show x ≠ 0 from hx) : x < 0 ∨ x > 0)
+  rcases h2 with h2 | h2
+  · obtain ⟨B, hB⟩ := h1.bddBelow
+    have h3 : min B 0 - 1 ∈ Iio (0 : ℝ) := mem_Iio.2 (by linarith [min_le_right B 0])
+    linarith [hB (h2 h3), min_le_left B 0]
+  · obtain ⟨B, hB⟩ := h1.bddAbove
+    have h3 : max B 0 + 1 ∈ Ioi (0 : ℝ) := mem_Ioi.2 (by linarith [le_max_right B 0])
+    linarith [hB (h2 h3), le_max_left B 0]
 
 /-- For every `n` there are `n` disjoint simple closed curves whose union does not separate `X`. The
 genus of a connected orientable surface is the largest number of such curves. -/
@@ -163,7 +180,6 @@ theorem differentiableAt_goodCharts {e e' : OpenPartialHomeomorph Surface ℂ} (
         exact mul_ne_zero two_ne_zero (h2 _ (e.map_target hv))
       refine differentiableAt_of_comp (ω := fun u => e' (e.symm u)) hs h0
         (hasStrictDerivAt_sine v).hasDerivAt.differentiableAt hc (hev.mono fun u hu => ?_)
-      change e' (e.symm u) ^ 2 = Complex.sin (Real.pi * u)
       rw [h3, wCoord_sq, ← h1, e.right_inv hu]
   · rcases he' with ⟨h3, -⟩ | ⟨h3, -⟩
     · have h0 : Complex.cos (Real.pi * e' (e.symm v)) * Real.pi ≠ 0 := by
@@ -172,7 +188,6 @@ theorem differentiableAt_goodCharts {e e' : OpenPartialHomeomorph Surface ℂ} (
       refine differentiableAt_of_comp (ω := fun u => e' (e.symm u))
         (hasStrictDerivAt_sine (e' (e.symm v))) h0
         (hasStrictDerivAt_pow 2 v).hasDerivAt.differentiableAt hc (hev.mono fun u hu => ?_)
-      change Complex.sin (Real.pi * e' (e.symm u)) = u ^ 2
       rw [h3, ← wCoord_sq, ← h1, e.right_inv hu]
     · refine differentiableAt_id.congr_of_eventuallyEq (hev.mono fun u hu => ?_)
       change e' (e.symm u) = u
@@ -306,7 +321,7 @@ theorem oneEnd_surface : OneEnd Surface := by
   refine ⟨{q | ‖zCoord q‖ ≤ R}, isCompact_disc R, fun q hq => hR q hq, ?_⟩
   have h : {q : Surface | ‖zCoord q‖ ≤ R}ᶜ = {q | R < ‖zCoord q‖} := by
     ext q
-    exact not_le
+    exact (not_le : ¬ ‖zCoord q‖ ≤ R ↔ R < ‖zCoord q‖)
   rw [h]
   exact isConnected_exterior R
 
