@@ -9,6 +9,8 @@ distinct_from:
   approximation-property-recognition-dichotomy: that places hyperlinear recognition for several kinds of presentation; this asks for the exact level for finite presentations.
 ---
 
+> **Note of 16 December 2026: repair in progress.** This statement is open for sofic and hyperlinear groups. A route recorded for it goes through part 3 of `kms-group-with-stop-relations-simulates-all-words`, which rests on a published lemma that is false as stated. A repair is written and is being reviewed.
+
 **Root.** For each of the properties sofic, hyperlinear and MF, the set of codes of finite presentations whose group has the
 property is `Pi^0_2`-complete under computable many-one reductions.
 

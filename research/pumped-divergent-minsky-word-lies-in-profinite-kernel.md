@@ -8,6 +8,8 @@ distinct_from:
   pumped-halting-clocked-minsky-group-is-residually-finite: that is the positive half for universally halting machines; this is the negative half for machines with a divergent configuration.
 ---
 
+> **Note of 16 December 2026: repair in progress.** Part 3 of `kms-group-with-stop-relations-simulates-all-words` is false as stated. This page rests on that claim, but its proof uses only part 2, which is not affected. We expect no change here; the check is part of the review that is running.
+
 ESTABLISHED.  The statement was corrected twice: on 2026-09-12 after review by
 `ex-verify-groups`, and on 2026-09-13 after review by `ex-verify-logic-quantum`.
 

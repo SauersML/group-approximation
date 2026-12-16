@@ -10,6 +10,8 @@ distinct_from:
   sofic-recognition-two-generator-recursive-is-pi2-complete: that is established for recursive presentations; this asks the same for finite presentations.
 ---
 
+> **Note of 16 December 2026: repair in progress.** This statement is open. One of the routes recorded for it goes through part 3 of `kms-group-with-stop-relations-simulates-all-words`, which rests on a published lemma that is false as stated. The other routes do not. A repair is written and is being reviewed.
+
 OPEN.  `SOFIC_fp` is `Pi^0_2`-complete and `NONSOFIC_fp` is
 `Sigma^0_2`-complete under computable many-one reductions.
 

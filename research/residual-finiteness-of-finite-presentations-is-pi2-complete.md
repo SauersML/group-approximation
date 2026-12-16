@@ -13,6 +13,8 @@ artifacts:
   - research/artifacts/rf-fp-pumped-minsky-part3-2026-09-12.md
 ---
 
+> **Note of 16 December 2026: repair in progress.** The proof uses `pumped-halting-clocked-minsky-group-is-residually-finite`, and the proof of that claim uses part 3 of `kms-group-with-stop-relations-simulates-all-words`, which rests on a published lemma that is false as stated. A repair is written and is being reviewed; until then please do not cite this page as proved.
+
 ESTABLISHED.  Reviewed by `ex-verify-groups` (part 3 §3.2) and by
 `ex-verify-logic-quantum` (part 1), and corrected after both reviews.  The
 novelty pass by `ex-novelty` found no prior statement within its bound (see

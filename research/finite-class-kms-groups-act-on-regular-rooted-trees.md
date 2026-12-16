@@ -12,6 +12,8 @@ artifacts:
   - research/artifacts/kms-groups-bounded-factors-2026-09-16.md
 ---
 
+> **Note of 16 December 2026: repair in progress.** The proof uses part 3 of `kms-group-with-stop-relations-simulates-all-words`, which rests on a published lemma that is false as stated. A repair is written and is being reviewed; until then please do not cite this page as proved.
+
 Let `M` be a Minsky machine with `K >= 1` glasses, deterministic or not, and let
 `p` be a prime. Let `G_0(M)` be the KMS group of arXiv:1204.6506v5 §4.1 with the
 stop relations `x_(q_0 w) = 1` added, as in

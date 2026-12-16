@@ -8,6 +8,8 @@ distinct_from:
   pumped-divergent-minsky-word-lies-in-profinite-kernel: that proves one divergent word is profinitely invisible; this adds that all full configuration words are central and all vanish on INF.
 ---
 
+> **Note of 16 December 2026: repair in progress.** One step of the proof (that the subgroup is central) uses part 3 of `kms-group-with-stop-relations-simulates-all-words`, which rests on a published lemma that is false as stated. A repair is written and is being reviewed; until then please do not cite this page as proved.
+
 ESTABLISHED (unreviewed).  Let `G_e = G_0(P(M_e))` (prime `2`) be the pumped
 search-machine group of [[rf-fp-completeness-via-pumped-minsky-groups]], with
 the KMS stop relations `x_(q_0 w) = 1`

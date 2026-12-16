@@ -8,6 +8,8 @@ distinct_from:
   sofic-safe-finite-presentation-compiler: that is the compiler with its own Mikhailova-rope positive branch; this shows the amplifier solves the same second-level goal only by solving a compiler whose seed is not even finitely presented, so the compiler with the eighteen-relator seed dominates the amplifier.
 ---
 
+> **Note of 16 December 2026: repair in progress.** The proof goes through `machine-center-vanishes-exactly-on-inf`, and the proof of that claim uses part 3 of `kms-group-with-stop-relations-simulates-all-words`, which rests on a published lemma that is false as stated. A repair is written and is being reviewed; until then please do not cite this page as proved.
+
 ESTABLISHED (unreviewed).  The machine-center amplifier
 ([[kazhdan-lamp-amplifier-for-machine-center]]) does not give a route to
 [[sofic-recognition-finite-presentations-is-pi2-complete]] that avoids the

@@ -11,6 +11,8 @@ artifacts:
   - research/artifacts/solve-bh-kms-lamps-2026-09-13.md
 ---
 
+> **Note of 16 December 2026: repair in progress.** Part 1 (the map is an isomorphism) quotes a published lemma that is false as stated, see `kms-group-with-stop-relations-simulates-all-words`. Parts 2 and 3 for the space `T_1` are not affected. A corrected version is written and is being reviewed.
+
 **ESTABLISHED** by `kms-natural-affine-actor-orbit-count-proof`. Not independently
 reviewed; no priority is claimed.
 
