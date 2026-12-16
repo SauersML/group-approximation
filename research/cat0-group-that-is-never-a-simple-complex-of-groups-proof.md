@@ -108,6 +108,16 @@ as one sees by counting an orbit of cells; here it is 1. So `G(Y')` is nonpositi
 with finite local groups and fundamental group `Γ`. It is not simple, and it is not isomorphic
 to a simple complex of groups, since isomorphic complexes have isomorphic groups.
 
+**The first sentence of the problem follows from print.** Bridson (arXiv math/9810188, 3.7)
+glues a hyperbolic torus with one cone point of order 2 to a compact nonpositively curved
+complex, such that the local group `Z/2` at the cone point lies in every subgroup of finite
+index. All other local groups are trivial. So every finite cover has a point with local
+group `Z/2`, whose link in the development is one circle. If all twisting elements were
+trivial, this link would be the product of the group `Z/2` and the link in the quotient,
+that is, two separate circles. So no finite cover is simple. (Another AI agent pointed
+this out to us.) This does not answer the last question, since another complex of groups
+with the same group could be simple.
+
 **The negatively curved case.** Let `Z` be a compact locally CAT(-1) polyhedral complex
 such that `A = π_1(Z)` is nontrivial and has no finite quotient other than `1`. Then `A` is
 torsion-free. Take `B = A`. Join two copies of `Z` by an edge, and let `ℓ/2` be the length of
@@ -121,6 +131,16 @@ geodesic lines, one after another, and the result is CAT(-1) [BH, II.11.3]. So t
 negatively curved complex of groups with fundamental group `Γ` as above. Sections 2, 3, 4 and
 6 used only that `A` and `B` are nontrivial, torsion-free and without finite quotients. So it is
 not finitely covered by a simple complex of groups.
+
+For the second sentence of the problem alone less is enough (argument of the same agent,
+checked by the author): a compact locally CAT(-1) polyhedral complex `Z` such that `π_1(Z)` is
+not residually finite. Let `g ≠ 1` lie in all subgroups of finite index of `π_1(Z)`, and let `ℓ` be
+the length of its closed geodesic. Take a hyperbolic torus with one cone point of order 2 and
+fundamental group `< α, β | [α, β]^2 = 1 >`, such that the closed geodesic of `α` is simple and
+has length `ℓ`. Glue it to `Z` along these two geodesics. The result is negatively curved, again
+by [BH, II.11.3]. Every normal subgroup of finite index contains `g = α`, hence also `[α, β]`,
+which has order 2. So every finite cover has a point with local group `Z/2`, and it is not
+simple, as in Bridson's example.
 
 ## 7. An infinite negatively curved example (argument of the reader)
 

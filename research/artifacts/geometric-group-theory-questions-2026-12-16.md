@@ -139,7 +139,10 @@ had no citation index, so "no answer found" means only that our web searches fou
     (abstract), for hyperbolic groups that are virtually without 2-torsion.
 22. **[Be] 7.5, Papasoglu.** Now answered, see entry 12.
 23. **[Be] 11.6, Bridson.** Is the product of G with the integers quasi-isometric to G
-    for "Thompson's group? Any f.g. group?" One search.
+    for "Thompson's group? Any f.g. group?" The second part is answered with yes in
+    `fg-group-bilipschitz-to-its-product-with-integers`. One AI reader read a first draft
+    and gave a shorter proof, which is the one printed; no human expert has read it. The
+    first part, on Thompson's group F, stays open there.
 24. **[Ka] 17, Ruane.** "That is, does local connectedness imply uniqueness of the
     boundary (in the 1-ended case) for CAT(0) groups?" One search.
 25. **[Ka] 18, Wise.** "Suppose that G is a CAT (0) group which does not split over a
@@ -148,9 +151,9 @@ had no citation index, so "no answer found" means only that our web searches fou
     slender groups have a limit splitting, if the group is only finitely generated? One
     search. The printed inclusion of the edge groups seems to point the wrong way.
 27. **[FHT], Haglund.** "Find a nonpositively curved complex of groups" that is "not
-    finitely covered by a simple complex of groups". Our searches found no earlier answer.
-    This sentence of the problem and its last one are answered in
-    `cat0-group-that-is-never-a-simple-complex-of-groups`, read by one AI reader and by no
+    finitely covered by a simple complex of groups". This sentence follows from older
+    examples of Wise and Bridson. The last question of the problem is answered in
+    `cat0-group-that-is-never-a-simple-complex-of-groups`, read by AI agents and by no
     human expert. The negatively curved case with a compact quotient stays open there.
 28. **Papasoglu, last page of arXiv 0911.0186.** "Assume that no subset of asymptotic
     dimension" zero coarsely separates the Cayley graph. "Is it true that no

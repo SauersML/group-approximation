@@ -11,6 +11,15 @@ by the reader. One remark of the reader is out of date: under point 1 it knows o
 answer to the question whether some hyperbolic group is not residually finite. A preprint of
 OpenAI (23 September 2026, with a Lean proof) has such a group; the claim page says so.
 
+**Added later (two more AI agents of the same group).** The first one read sections 1 to 6 of the
+changed proof, without the paragraph on the negatively curved case and without section 7, and
+found no error. It did not open Burger and Mozes or [BH, II.11.18]. It compared the words and the
+number of the problem with the printed list. The second one found that the first sentence of the
+problem already follows from the examples of Wise and Bridson. The author read Bridson's example
+and agrees. So the sentence below, that the first sentence of the problem is answered here, is
+true but gives us too much credit. The page is corrected. The second agent also gave the argument at
+the end of section 6; only the author has checked it.
+
 Queries of the authors: "nonpositively curved complex of groups not finitely covered by simple
 complex of groups Haglund question CAT(0) group not virtually simple complex of groups"; ""simple
 complex of groups" virtually, CAT(0) group not virtually torsion-free, Haglund problem Farb Hruska

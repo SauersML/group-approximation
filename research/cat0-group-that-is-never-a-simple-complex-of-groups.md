@@ -34,14 +34,19 @@ and `b ∈ B` be nontrivial, and
 So no subgroup of finite index of `Γ` is the fundamental group of a nonpositively
 curved simple complex of finite groups.
 
-**The question.** This answers two parts of a problem of Haglund, Problem 20 in Farb,
+**The question.** This answers the last part of a problem of Haglund, Problem 20 in Farb,
 Hruska and Thomas, *Problems on automorphism groups of nonpositively curved
 polyhedral complexes and their lattices* (arXiv 0803.2484): "Find a nonpositively
 curved complex of groups G(Y) which is not finitely covered by a simple complex of
 groups. Do this in the negatively curved setting as well. Is there a CAT(0) group Γ
 which is not virtually the fundamental group of any (nonpositively curved) simple
-complex of groups?" The answer to the last question is yes. The complex of groups
-that belongs to the action in part 1 is an example for the first sentence.
+complex of groups?" The answer to the last question is yes.
+
+**The first sentence follows from print.** Examples of Wise and of Bridson that are older
+than the problem already do what the first sentence asks; see section 6 of the proof for
+the three lines that are needed. An earlier version of this page counted the first
+sentence as answered by us. That was wrong. The complex of groups that belongs to the
+action in part 1 is one more example.
 
 **What stays open here.** The negatively curved case with compact `Y`. The group of any
 such example is a hyperbolic group that is not residually finite: a residually finite
@@ -49,9 +54,8 @@ hyperbolic group is virtually torsion-free, and then some finite cover has only 
 local groups (compare Wise, *Complete square complexes*, Proposition 9.2 and the note
 after it). For a long time no such hyperbolic group was known; now see
 `hyperbolic-group-without-finite-quotients`. What we do not know is a compact locally
-CAT(-1) polyhedral complex with a nontrivial fundamental group that has no finite
-quotient other than `1`. With one, the construction below gives a negatively curved
-example.
+CAT(-1) polyhedral complex whose fundamental group is not residually finite. One such
+complex would be enough; see the end of section 6 of the proof.
 
 **Infinite `Y`.** The printed problem does not say that `Y` is compact. With infinitely
 many shapes of cells there is a negatively curved example, made from the additive group
@@ -69,16 +73,21 @@ infinite local groups would make the question empty: take one vertex with local 
 every finite cover keeps a nontrivial local group are due to Wise (thesis, 1996; see
 *Complete square complexes*, Example 9.7 and Theorem 9.9). Bridson (*Controlled embeddings
 into groups that have no non-trivial finite quotients*, arXiv math/9810188, 3.6 and 3.7)
-has another one and says that it is essentially contained in the work of Wise. That is
-the first obstacle. Theorem 1 is the second one: nontrivial local groups are allowed in a
-simple complex, and one needs a reason why the twisting cannot be removed. The splitting
-in Theorem 1 is close to folklore; the use of it against Haglund's problem seems new.
+has another one and says that it is essentially contained in the work of Wise. These
+examples answer the first sentence of the problem. For the last question they are not
+enough: nontrivial local groups are allowed in a simple complex, and one needs a reason why
+no other complex of groups with the same group is simple. This is what Theorem 1 gives. The
+splitting in Theorem 1 is close to folklore; the use of it against the last question of
+Haglund's problem seems new.
 
 ## Status
 
 Proved in `cat0-group-that-is-never-a-simple-complex-of-groups-proof`, read by one AI
 reader. No human expert has checked it. The proof uses the simple groups of Burger and
 Mozes and a gluing theorem from the book of Bridson and Haefliger. We searched the web
-three times and the reader eight times, and we found no earlier answer. We had no citation
-index, so papers that cite the list were not searched systematically. After the reading the
-text was changed along the points of the reader; the changed text was not read again.
+three times and the reader eight times, and we found no earlier answer to the last question. We
+had no citation index, so papers that cite the list were not searched systematically. After the reading the
+text was changed along the points of the reader; that reader did not read the changed text.
+Later a second AI agent read sections 1 to 6 of the changed proof, without the paragraphs on
+the negatively curved case, and found no error. A third one pointed out that the first
+sentence follows from print and gave the argument at the end of section 6.
