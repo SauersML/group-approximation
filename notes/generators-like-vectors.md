@@ -54,7 +54,7 @@ The number `κ` depends on `b` only, not on the generators. For example: three w
 
 **What failed.** We hoped for a classification of the groups with a uniform matroid. Prediction 3 shows that there is nothing to classify. And the method says nothing about more than `b + 1` random elements.
 
-## Predictions of the second round, written on 16 December 2026, 11:00 (ga-flows)
+## Predictions of the second round, written on 16 December 2026, 10:57 (ga-flows)
 
 The geometry of the whole group is on [free-group-elements-are-points-of-a-geometry](../research/free-group-elements-are-points-of-a-geometry.md): all elements are points, the lines of a free group are its maximal subgroups of rank 2, and finite sets obey the theorem of Sylvester and Gallai. A projective plane over a skew field satisfies the theorem of Pappus if and only if the skew field is commutative. The skew field of a free group is not commutative. But only few points of its plane are elements of the group.
 
@@ -72,7 +72,7 @@ So we expect: *the theorem of Pappus holds for the elements of a group if and on
 
 ## Results of the second round (ga-flows)
 
-**16 December, 11:10. Prediction 4 is wrong, prediction 5 is true but misses the point.** See [pappus-fails-for-elements-of-free-groups](../research/pappus-fails-for-elements-of-free-groups.md). One fresh reader found the proof correct.
+**16 December, 11:05. Prediction 4 is wrong, prediction 5 is true but misses the point.** (The predictions are in commit 67d685fb5, the result is in 0b4082c12. The test was written and run between the two.) See [pappus-fails-for-elements-of-free-groups](../research/pappus-fails-for-elements-of-free-groups.md). One fresh reader found the proof correct.
 
 - *The test.* Among the hexagons with corners of length at most 3 there are 3576 for which all three meeting points are elements of the group. In 3216 of them Pappus holds, in 360 it fails.
 - *The reason.* In the shortest example the three meeting points are `p`, `q` and `z[p⁻¹, q]z⁻¹`. The third one is on the line of the two others only if `p` and `q` commute.
