@@ -5836,6 +5836,12 @@ import GroupApproximation.HalfEigenvalue.Lamps
 import GroupApproximation.HalfEigenvalue.Main
 import GroupApproximation.HalfEigenvalue.ModelTests
 import GroupApproximation.HalfEigenvalue.Spectral
+import GroupApproximation.KassabovPak.Basic
+import GroupApproximation.KassabovPak.Cheeger
+import GroupApproximation.KassabovPak.Free
+import GroupApproximation.KassabovPak.Main
+import GroupApproximation.KassabovPak.Speed
+import GroupApproximation.KassabovPak.Statement
 import GroupApproximation.Kourovka1012.Count
 import GroupApproximation.Kourovka1012.Degree
 import GroupApproximation.Kourovka1012.FreePair
