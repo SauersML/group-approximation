@@ -20,6 +20,8 @@ degrees `k` and `k + 1` follows by pushing them along the field `D.dir` into a u
 open convex sets (`Domain.isZero_openTop`, `Domain.isZero_compl_topCore`).
 -/
 
+set_option backward.isDefEq.respectTransparency false
+
 open CategoryTheory CategoryTheory.Limits Topology
 
 namespace GroupApproximation.HopfDegreeOne
