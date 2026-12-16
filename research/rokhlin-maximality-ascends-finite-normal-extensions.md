@@ -82,6 +82,15 @@ artifacts:
     gives nonsofic `W = E_g/mZ` with `Q = Sp(2g,Z)`, for `g >= 5` and `m >= 3`. `Q` is residually finite, hence maximal. By
     `op-sp2g-z-section-action-free-mixing-nonsofic`, cases (i) and (ii) both fail for this pair. Whether `W` is maximal is
     open.
+- **For the section action, case (iii) is the goal itself (op-dynamics, 2026-12-15; reviewed).** Let `Q` be maximal and `n = |N|`. By
+  `op-section-action-direct-product-entropy`, `W` is maximal exactly when `h_Q(Ω/N × L^Q | B(Ω/N)) = H(L)` for every `L` of finite
+  entropy.
+  - So the direct-product equality for the pairs `(L^Q, Ω/N)`, with `L` of finite entropy, is a reformulation of the maximality of
+    `W`, not a step towards it.
+  - For bases `K^N`, no other action that lifts does better: if the inequality in item 4(c) there holds for one of them, the
+    equality holds for `Ω/N`.
+  - What is left is to show that `h_W(K^W) = (1/n) h_Q(Ω/N × (K^N)^Q | B(Ω/N))` is unbounded as `K` runs over the spaces of finite
+    entropy.
 - **What a counterexample needs** (proved constraints). A pair where ascent fails has all of these:
   - `W` is nonsofic;
   - the extension is non-split over every infinite co-amenable subgroup of `Q`;

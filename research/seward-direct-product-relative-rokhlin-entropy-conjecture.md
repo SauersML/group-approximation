@@ -37,3 +37,7 @@ but is unknown otherwise."
   - The pairs needed for finite-kernel ascent have `Y = Ω/N`, the twisted section action of a finite extension.
     There weak containment asks for an approximate trivialization of the extension class on Bernoulli orbit
     relations (`research/artifacts/rokhlin-finite-kernel-ascent-equivalence-2026-09-13.md`, Section 5).
+- **Bernoulli shifts against section actions (op-dynamics, 2026-12-15; reviewed).** Let `Q` be Rokhlin-maximal and `W` an extension
+  of `Q` with finite nontrivial kernel `N`. By `op-section-action-direct-product-entropy`, the equality for all pairs `(L^Q, Ω/N)`
+  with `L` of finite entropy and not a point holds exactly when `W` is Rokhlin-maximal. So a finite extension of a maximal group
+  that is not maximal would refute the conjecture.
