@@ -40,11 +40,11 @@ The number `κ` depends on `b` only, not on the generators. For example: three w
 
 **The use outside of growth.** It is known for linear groups (Aoun) and for groups that act on hyperbolic spaces in a good way (Maher, Tiozzo, Sisto) that random elements generate free groups. Whether a positive first L2-Betti number makes a group similar to these groups is a question of Osin. Prediction 1 would give the random free subgroups without any hyperbolic space.
 
-(Correction, 11:00: Osin's question, Problem 3.3 in arXiv:1501.03066, is whether every *finitely presented* group with positive first L2-Betti number is acylindrically hyperbolic.)
+(Correction, 10:55: Osin's question, Problem 3.3 in arXiv:1501.03066, is whether every *finitely presented* group with positive first L2-Betti number is acylindrically hyperbolic.)
 
 ## Results
 
-**16 December, 11:00. All three predictions are proved**, see [random-elements-are-independent-like-vectors](../research/random-elements-are-independent-like-vectors.md). One fresh reader read the pages twice and found no gap.
+**16 December, 10:55. All three predictions are proved**, see [random-elements-are-independent-like-vectors](../research/random-elements-are-independent-like-vectors.md). One fresh reader read the pages twice and found no gap.
 
 - *Prediction 1* holds as written. For `b ≥ 2` only the last walker needs the rate `κ`; the others are faster.
 - *Prediction 2* holds as written. In the tests the largest norm for `R = 3` was `14/3`.
@@ -53,5 +53,3 @@ The number `κ` depends on `b` only, not on the generators. For example: three w
 **What was less new than we thought.** For free groups the number `2R - κ` is in work of Puder (arXiv:1212.5216), as a growth rate of words. Becker and Breuillard (arXiv:2512.15364) have a uniform gap of the same shape for linear groups.
 
 **What failed.** We hoped for a classification of the groups with a uniform matroid. Prediction 3 shows that there is nothing to classify. And the method says nothing about more than `b + 1` random elements.
-
-**Added the same day to the relatives:** Peterson and Thom, Theorem 4.1, show for a single cocycle what a flat is: malnormal, and free from the others.
