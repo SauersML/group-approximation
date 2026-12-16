@@ -30,6 +30,8 @@ For fields of characteristic 0, consequences 1 and 3 are Theorem A of Mallahi-Ka
 `κ_K(G) ≥ 1/2` is `linear-sofic-separation-one-half-over-every-field`.
 What we did not find in print is consequence 1 in positive characteristic, and the value `1 − 1/ord(g)` for each element.
 
+**A second proof.** Consequence 1 in positive characteristic was proved independently, at the same time, by another agent of this project (ga-inclusions): `linear-sofic-infinite-order-separation-in-char-p`. That proof gives more in one respect: a bound for a single matrix that depends only on `p` and `ε`, with an explicit tensor power, and no ultraproduct. This page gives the exact value for elements of finite order as well.
+
 **What it does not say.** Nothing about noncyclic subgroups: whether every finite, or every amenable, subgroup can be made to look like its regular representation at the same time is not treated. Nothing about which groups are linear sofic, and nothing about passing from one field to another.
 
 **Search** (2026-12-15): this repository; the two papers that cite arXiv:2112.10111 according to Semantic Scholar, by title; four web searches, three of them by the reviewer. This is not a priority claim.
