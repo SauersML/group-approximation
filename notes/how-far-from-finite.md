@@ -57,7 +57,7 @@ Finite networks with such weights were introduced by G. Elek ([arXiv:1908.10170]
 
 ## What we do not know
 
-- For all finite worlds we know no value of `delta` or `F` that is not 0. For planar worlds, and the other families above, we know `delta` for all hyperbolic groups: it is `v` if the family contains all pieces, and infinite otherwise.
+- For all finite worlds we know no value of `delta` that is not 0 for a group. For `F` there is one: for Deligne's group in genus `g >= 5`, which is not sofic, and for certain walks with infinitely many kinds of steps, `F` is `g + 1` times the sum of the positive Lyapunov exponents ([statement](../research/delignes-group-forgets-the-entropy-of-the-lagrangians.md)). For some homogeneous networks that do not come from groups, both numbers are known: if the symmetries form an amenable group, they can be read off from one step ([statement](../research/amenable-networks-betray-themselves-by-one-step.md)). For planar worlds, and the other families above, we know `delta` for all hyperbolic groups: it is `v` if the family contains all pieces, and infinite otherwise.
 - For families that cannot be cut into small parts we have no formula for the speed in terms of the price for cutting.
 - What is the best constant for planar networks and the tree? Does the best share times `2^r` have a limit?
 
