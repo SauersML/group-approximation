@@ -87,6 +87,9 @@ end Commutators
 
 /-! ### Permutations that preserve a relation -/
 
+theorem perm_apply_inv {W : Type} (g : Equiv.Perm W) (v : W) : g (g⁻¹ v) = v :=
+  Equiv.apply_symm_apply g v
+
 /-- The permutations that preserve the relation `R`. -/
 def stab {W : Type} (R : W → W → Prop) : Subgroup (Equiv.Perm W) where
   carrier := {g | ∀ v v', R (g v) (g v') ↔ R v v'}
@@ -94,7 +97,7 @@ def stab {W : Type} (R : W → W → Prop) : Subgroup (Equiv.Perm W) where
   mul_mem' := fun {g g'} hg hg' v v' => (hg (g' v) (g' v')).trans (hg' v v')
   inv_mem' := fun {g} hg v v' => by
     have h1 := hg (g⁻¹ v) (g⁻¹ v')
-    rw [Equiv.Perm.apply_inv_self, Equiv.Perm.apply_inv_self] at h1
+    rw [perm_apply_inv, perm_apply_inv] at h1
     exact h1.symm
 
 theorem mem_stab {W : Type} {R : W → W → Prop} {g : Equiv.Perm W} :

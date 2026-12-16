@@ -348,7 +348,7 @@ theorem size_act_le [∀ n, Nonempty (A n)] (hφ : AlmostAction φ) (K : Compone
     intro j κ hκ
     obtain ⟨r, hr⟩ := hQ j
     have h1 : 0 < 1 - Real.exp (-κ) :=
-      sub_pos.mpr (Real.exp_lt_one (neg_lt_zero.mpr hκ))
+      sub_pos.mpr (Real.exp_lt_one_iff.mpr (neg_lt_zero.mpr hκ))
     filter_upwards [size_le_size_act Q hr h1] with x hx
     rw [sub_sub_cancel] at hx
     have h2 := Real.log_le_log (mul_pos (Real.exp_pos _) (hpos x)) hx

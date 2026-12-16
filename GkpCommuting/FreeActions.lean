@@ -40,7 +40,7 @@ theorem HasFiniteImages.exists_injOn (hG : HasFiniteImages G) (F : Finset G) :
       exact ⟨K, i1, i2, f, fun _ => hf⟩
   choose K i1 i2 f hf using h1
   refine ⟨∀ q : F × F, K ((q.1 : G)⁻¹ * q.2), inferInstance, inferInstance,
-    Pi.monoidHom fun q => f ((q.1 : G)⁻¹ * q.2), fun x hx y hy hxy => ?_⟩
+    MonoidHom.pi fun q => f ((q.1 : G)⁻¹ * q.2), fun x hx y hy hxy => ?_⟩
   by_contra hne
   have h2 : x⁻¹ * y ≠ 1 := fun h => hne (inv_mul_eq_one.mp h)
   have h3 : f (x⁻¹ * y) x = f (x⁻¹ * y) y := congrFun hxy (⟨x, hx⟩, ⟨y, hy⟩)
@@ -53,7 +53,7 @@ noncomputable def carrierOf (K : Type) [Finite K] : FiniteCarrier :=
 
 /-- Left multiplication by the image in a finite group. -/
 noncomputable def leftModel {K : Type} [Group K] [Finite K] (f : G →* K) :
-    G → Equiv.Perm (carrierOf K) := fun g => Equiv.mulLeft (f g)
+    G → Equiv.Perm (carrierOf K) := fun g => (Equiv.mulLeft (f g) : Equiv.Perm K)
 
 theorem leftModel_apply {K : Type} [Group K] [Finite K] (f : G →* K) (g : G) (a : K) :
     leftModel f g a = f g * a := rfl

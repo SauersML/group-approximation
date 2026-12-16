@@ -459,7 +459,7 @@ theorem compressed_not_mem : compressed ∉ Subgroup.closure (Set.range famH) :=
     show f ((entry i)⁻¹ y) = 0
     refine mem_positiveFns.mp hf _ fun hpos => hy ?_
     have h2 := entry_positive hpos i
-    rw [Equiv.Perm.apply_inv_self] at h2
+    rw [perm_apply_inv] at h2
     exact h2
   obtain ⟨v, hv⟩ : ∃ v : Quad, ∀ r y, v r y = if r = 3 ∧ y = press 0 start then 1 else 0 :=
     ⟨_, fun _ _ => rfl⟩
