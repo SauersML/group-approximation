@@ -5832,6 +5832,11 @@ import GroupApproximation.Kourovka1012.Supramenable
 import GroupApproximation.Kourovka1012.SupramenableAnswer
 import GroupApproximation.Kourovka1012.Tree
 import GroupApproximation.Kourovka1012.Words
+import GroupApproximation.Kourovka639.Class
+import GroupApproximation.Kourovka639.Example
+import GroupApproximation.Kourovka639.Main
+import GroupApproximation.Kourovka639.Radical
+import GroupApproximation.Kourovka639.Statement
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.Full.StepanovMatui.MatuiLocal
 import GroupApproximation.Manuscript.NonMFNotes.Full.TorsionFreeGateVK.LetterDisc
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.Full.LVLowKZeroCore.Clearing
