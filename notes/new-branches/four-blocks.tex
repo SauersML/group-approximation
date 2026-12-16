@@ -1,0 +1,61 @@
+% One page: how cheaply a contracting group can do the same work at many places.
+% Exact statements and proof: research/copying-an-involution-costs-five-generators.md and research/copying-an-involution-costs-five-generators-proof.md (Section 4)
+\documentclass[10pt]{article}
+\usepackage[margin=.85in,top=.5in,bottom=.45in]{geometry}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\hd}[1]{\par\vspace{5pt}\noindent\textbf{#1}\ }
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}\setlength{\emergencystretch}{2em}\pagestyle{empty}
+\definecolor{lamp}{RGB}{242,168,45}\definecolor{prog}{RGB}{158,192,222}
+\definecolor{lampt}{RGB}{176,102,0}\definecolor{progt}{RGB}{28,84,140}
+\newcommand{\am}{{\color{lampt}amber}}\newcommand{\bl}{{\color{progt}blue}}
+% a strip of four blocks: \strip{x}{y}{fill/label,...}
+\newcommand{\strip}[3]{\foreach \f/\t [count=\i from 0] in {#3} {%
+  \draw[fill=\f] (#1+1.55*\i,#2) rectangle (#1+1.55*\i+1.55,#2+.62); \node at (#1+1.55*\i+.775,#2+.31) {\t};}}
+\begin{document}
+\begin{center}
+{\LARGE\textbf{Four blocks of nine}}\\[2pt]
+How cheaply a group can do the same work at many places\\[1pt]
+{\small A companion to \href{https://github.com/SauersML/group-approximation/blob/main/notes/new-branches/nine-letters.pdf}{\emph{Nine letters, eighty-two places}}, which explains the letters and what copying is good for.\\ Exact statements: \href{https://github.com/SauersML/group-approximation/blob/main/research/copying-an-involution-costs-five-generators.md}{\texttt{research/copying-an-involution-costs-five-generators.md}}.\\ The case drawn here is Section 4 of the \href{https://github.com/SauersML/group-approximation/blob/main/research/copying-an-involution-costs-five-generators-proof.md}{proof} (same name, ending in \texttt{-proof.md}).\\ Not peer reviewed. One AI agent that had not worked on it read the claim and the proof and found them correct;\\ it read the case drawn here in an earlier form. No human expert has read it.}
+\end{center}
+\hd{The group.} Every branch of the tree splits into 36 branches: four blocks of nine. Two blocks are \am, one is \bl, one is white. A \emph{shuffle} is an even permutation of the 36 lowest branches. Its \emph{marked} letter does this:
+\par\vspace{4pt}\begingroup\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\foreach \b/\c in {0/lamp,1/lamp,2/prog,3/black!35} \foreach \j in {0,...,8} \draw[\c,line width=1.1pt] (8.2,1.75)--(4.1*\b+.35+.4*\j,.62);
+\fill (8.2,1.75) circle (2pt);
+\foreach \b/\f/\t in {0/lamp!70/{the marked letter again},1/lamp!70/{the marked letter again},2/prog/{the shuffle},3/white/{nothing}} {
+ \draw[fill=\f] (4.1*\b+.1,0) rectangle (4.1*\b+3.85,.55); \node at (4.1*\b+1.975,.275) {\t};}
+\end{tikzpicture}\par\endgroup
+We take only shuffles that undo themselves: doing them twice is nothing. The same is then true for their marked letters. All of this together still spells the whole group.
+
+\hd{One work at all 18 amber places.} Swap the blocks, do a marked letter, swap back: now the colours sit on other blocks. Below are four such arrangements. The colour of a block says what happens behind it: the shuffle, its marked letter, or nothing.
+\par\vspace{5pt}\begingroup\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,>={Stealth[length=5pt]}]
+\strip{0}{0}{prog/shuffle,white/nothing,lamp!70/marked,lamp!70/marked}
+\strip{10}{0}{white/nothing,prog/shuffle,lamp!70/marked,lamp!70/marked}
+\strip{0}{-2.5}{lamp!70/marked,white/nothing,prog/shuffle,lamp!70/marked}
+\strip{10}{-2.5}{white/nothing,lamp!70/marked,prog/shuffle,lamp!70/marked}
+\draw[<->,thick] (6.35,.31)--(9.85,.31) node[midway,above] {swap blocks 1 and 2};
+\draw[<->,thick] (6.35,-2.19)--(9.85,-2.19) node[midway,below] {swap blocks 1 and 2};
+\draw[<->,thick] (3.1,-.1)--(3.1,-1.78) node[midway,right] {swap blocks 1 and 3};
+\draw[<->,thick] (13.1,-.1)--(13.1,-1.78) node[midway,left] {swap blocks 2 and 3};
+\node[above] at (8.1,.85) {\textbf{The two upper ones, one after the other:} the shuffle at blocks 1 and 2, and nothing else.};
+\node[below] at (8.1,-2.75) {\textbf{The two lower ones, one after the other:} the marked letter at blocks 1 and 2, and nothing else.};
+\end{tikzpicture}\par\endgroup\vspace{2pt}
+Why nothing else? In the upper row, blocks 3 and 4 do the marked letter twice. In the lower row, block 3 does the shuffle twice and block 4 the marked letter twice. Twice is nothing. And blocks 1 and 2 are the 18 \am\ places.
+
+\hd{Why it can be repeated so cheaply.} A long word is a chain: marked letter, shuffle, marked letter, shuffle, and so on. To do the word at all 18 places, walk around the square: for a shuffle along the upper side, for a marked letter along the lower side. At each corner stands one marked letter, and each step from corner to corner is one swap. A swap undoes itself, so the new word is again a chain of the same kind. A marked letter and a shuffle, two corners each: \emph{one marked letter becomes four.}
+
+\hd{Eighteen times the places, about four times the letters.} For a shuffle, the words that we found have this many letters:
+\par\vspace{4pt}\begingroup\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lcccc}
+levels of the tree & 1 & 2 & 3 & 4\\ \hline
+places & 18 & 324 & 5832 & 104976\\
+letters & 5 & 25 & 105 & 425
+\end{tabular}\par\endgroup\vspace{3pt}
+Here several shuffles in a row count as one letter, since together they are one shuffle. The first word is: shuffle, marked letter, shuffle, marked letter, shuffle.
+
+{\small\textbf{Small print.} Swapping two blocks of nine is an odd permutation. So one also swaps two branches inside block 4, which never moves. The words for levels 1 and 2 were also checked by a program, branch by branch; for levels 3 and 4 it only counted the letters. \textbf{What this page is about:} the price of copying. If one only wants a group that is not amenable, there is another argument without any copying. It is written for groups with as many \bl\ as \am\ branches, and 3 of each are enough (\href{https://github.com/SauersML/group-approximation/blob/main/research/three-marked-letters-are-not-amenable.md}{\texttt{research/three-marked-letters-are-not-amenable.md}}).}
+\end{document}
