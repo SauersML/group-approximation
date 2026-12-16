@@ -164,7 +164,7 @@ theorem exists_place (ρ' : (A → Q) →* (H ≃ₗᵢ[ℝ] H)) (hA : (18432 : 
     ∃ u, ‖part ρ u v - avg ρ v‖ ≤ ε / 8 ∧ ‖part ρ' u v - avg ρ' v‖ ≤ ε / 8 := by
   have hε : 0 ≤ ε := by linarith [norm_nonneg (v - level ρ v)]
   have h0 : (0 : ℝ) < Fintype.card A := lt_of_lt_of_le (by norm_num) hA
-  haveI : Nonempty A := Fintype.card_pos_iff.1 (Nat.cast_pos.1 h0)
+  have : Nonempty A := Fintype.card_pos_iff.1 (Nat.cast_pos.1 h0)
   by_contra hcon
   have h1 : ∀ u, (ε / 8) ^ 2 < ‖part ρ u v - avg ρ v‖ ^ 2 + ‖part ρ' u v - avg ρ' v‖ ^ 2 := by
     intro u

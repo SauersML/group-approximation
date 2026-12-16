@@ -51,7 +51,10 @@ sources:
       2026 we searched arXiv, the web, version 52 of the Kourovka Notebook, and the text of the
       arXiv papers that cite arXiv:0802.2554, 1705.04091, 2305.14545, 2008.04220, 2409.02359 and
       2607.13776. No earlier answer was found. The newest paper that we saw calling the question
-      open is arXiv:2409.02359v4 of 9 December 2026. MathSciNet and zbMATH were not searched,
+      open is arXiv:2409.02359v4 of 8 December 2026. On the same day we searched Zenodo, where no
+      title or description names contracting groups together with amenability, and read the public
+      list of results at nilradical.ai, which does not contain the problem. MathSciNet and zbMATH were
+      not searched,
       Nekrashevych's book of 2022 was not opened, and not everything was read in full. A search can
       miss work, and this is not a certification of priority.
 
@@ -71,7 +74,9 @@ sources:
       action of G on the set X* of finite words over a finite alphabet X and constants
       0 < lambda < 1 and C > 0 such that for every g in G and x in X there exist h in G and y in X
       such that l(h) < lambda l(g) + C and g(xw) = yh(w) for all w in X*. Do there exist non-amenable
-      contracting groups?"
+      contracting groups?" Version 52 gives no solution of part b) and has no mark at the problem. The
+      mark for an unconfirmed AI solution a little further down belongs to Problem 16.78 (B. Poizat).
+      Part a), on free subgroups, was answered by Nekrashevych.
 
   - title: Free subgroups in groups acting on rooted trees
     authors: [Volodymyr Nekrashevych]
@@ -102,14 +107,21 @@ sources:
     location: "Theory of Computing 2 (2006), 91-120, Section 8"
     relationship: background
     note: >-
-      A finitely generated group on a rooted tree that is not amenable, also built with commutators.
-      Nothing there says that it is contracting. Not used in the proof.
+      A finitely generated group on a rooted tree of very large degree, also built with commutators,
+      with property (tau) for its actions on the levels (Corollary 8.4). It follows that it is not
+      amenable; the paper does not say this. With this action the group is not contracting, because its
+      orbits on the infinite words grow exponentially (our remark). With Theorem 4.2 of arXiv:0802.2554
+      (a contracting group has no free subgroup of rank two) this is the nearest work that we know. Not
+      used in the proof.
 
 related_formalizations: []
 
 status:
   scope: >-
-    Proof written, not yet compiled: this package uses Lean 4.37.0. An earlier form of the proof
+    This package uses Lean 4.37.0. The statement and all files of the proof compiled under it on 16
+    December 2026 (commit 88bb82e2f, GitHub run 49845891457); the test file had errors in that run and
+    was repaired afterwards. The run of the workflow for each commit shows the build, the axioms and
+    the kernel check. An earlier form of the proof
     was compiled under Lean 4.32.0 in the repository; ContractingGroup/Folner.lean and
     ContractingGroup/Regular.lean are new here and replace library files of the repository, and
     the main proof in ContractingGroup/Solution.lean was rewritten to use them.
@@ -157,9 +169,10 @@ fidelity:
 review:
   status: agent-reviewed
   notes: >-
-    Separate AI agents read the written proof line by line and found it correct. Other AI agents, who
-    had not seen the proof, compared the formal statement with the printed questions and found that it
-    matches. The written proof treats a slightly different group; the formal proof stands on its own.
+    Separate AI agents read the written proof line by line and found it correct. Another AI agent, which
+    took no part in the proof, unfolded the formal statement down to Mathlib, compared it with the
+    printed questions and found that it says what they ask. The written proof treats a slightly
+    different group; the formal proof stands on its own.
     No human expert has reviewed this work.
 
 alignment:
@@ -168,7 +181,7 @@ alignment:
     - source: Kourovka Notebook, arXiv:1401.0300v52, Problem 16.73 b), page 109
       lean: ContractingGroup.exists_contracting_not_isAmenable
       module: ContractingGroup.Challenge
-      status: "proof written, not yet compiled"
+      status: "proof compiled under Lean 4.37.0 (commit 88bb82e2f)"
       note: >-
         The theorem gives the full answer yes to part b). Part a), on free subgroups, was answered by
         Nekrashevych (arXiv:0802.2554, Theorem 4.2).

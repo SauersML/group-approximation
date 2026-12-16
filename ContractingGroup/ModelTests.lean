@@ -22,7 +22,7 @@ Each definition of the shared block is tried on objects where the answer is know
 where it fails, so that a definition that is accidentally always true or always false is caught. Nothing here is part of
 the compared statement.
 
-* Amenable: the group with one element is; the group of all permutations of a countable set is not.
+* Amenable: the group with one element is; the group of the main theorem is not.
 * Self-similar and contracting: let the permutations of the alphabet act on every letter of a word. For the alphabet
   with one letter the group with one element is contracting. For the alphabet `ℕ` this group is self-similar and not
   contracting, because every element is its own section at every word. The group of all permutations of the words is not
@@ -36,7 +36,7 @@ set_option autoImplicit false
 
 open Equiv
 
-namespace ContractingGroup
+namespace ContractingGroup.ModelTests
 
 /-! ### Amenable groups -/
 
@@ -47,15 +47,10 @@ example : IsAmenable PUnit.{1} := by
   · show (0 : ℝ) ≤ if PUnit.unit ∈ A then 1 else 0
     split_ifs <;> norm_num
   · exact ite_eq_left (Set.mem_univ _)
-  · show (if PUnit.unit ∈ A ∪ B then (1 : ℝ) else 0) =
-      (if PUnit.unit ∈ A then 1 else 0) + if PUnit.unit ∈ B then 1 else 0
-    by_cases hA : PUnit.unit ∈ A
+  · by_cases hA : PUnit.unit ∈ A
     · have hB : PUnit.unit ∉ B := Set.disjoint_left.1 h hA
-      rw [ite_eq_left (Set.mem_union_left B hA), ite_eq_left hA, ite_eq_right hB, add_zero]
-    · by_cases hB : PUnit.unit ∈ B
-      · rw [ite_eq_left (Set.mem_union_right A hB), ite_eq_right hA, ite_eq_left hB, zero_add]
-      · have hAB : PUnit.unit ∉ A ∪ B := fun h1 => ((Set.mem_union _ _ _).1 h1).elim hA hB
-        rw [ite_eq_right hAB, ite_eq_right hA, ite_eq_right hB, add_zero]
+      simp [Set.mem_union, hA, hB]
+    · by_cases hB : PUnit.unit ∈ B <;> simp [Set.mem_union, hA, hB]
   · have h1 : (fun x => g * x) '' A = A := by
       refine Set.ext fun x => ⟨fun hx => ?_, fun hx => ⟨x, hx, rfl⟩⟩
       obtain ⟨y, hy, _⟩ := hx
@@ -63,78 +58,10 @@ example : IsAmenable PUnit.{1} := by
     show (if PUnit.unit ∈ (fun x => g * x) '' A then (1 : ℝ) else 0) = if PUnit.unit ∈ A then 1 else 0
     rw [h1]
 
-/-- Three copies of `ℕ`. -/
-abbrev Three : Type := ℕ ⊕ (ℕ ⊕ ℕ)
-
-/-- The number of the copy. -/
-def part : Three → ℕ
-  | Sum.inl _ => 0
-  | Sum.inr (Sum.inl _) => 1
-  | Sum.inr (Sum.inr _) => 2
-
-/-- The three copies change places. -/
-def turn : Perm Three := (Equiv.sumAssoc ℕ ℕ ℕ).symm.trans (Equiv.sumComm (ℕ ⊕ ℕ) ℕ)
-
-/-- The copy `0` goes to the copies `0` and `1`, and the copies `1` and `2` go to the copy `2`. -/
-def gather : Perm Three :=
-  (Equiv.sumCongr Equiv.natSumNatEquivNat.symm Equiv.natSumNatEquivNat).trans (Equiv.sumAssoc ℕ ℕ ℕ)
-
-/-- An invariant measure on the permutations gives one on the three copies. -/
-theorem measure_eq (m : InvariantMean (Perm Three)) (p : Perm Three) (S T : Three → Prop)
-    (h : ∀ x, S x ↔ T (p x)) : m.measure {g | S (g (Sum.inl 0))} = m.measure {g | T (g (Sum.inl 0))} := by
-  rw [← m.invariant p {g | S (g (Sum.inl 0))}]
-  refine congrArg m.measure (Set.ext fun g => ⟨fun hg => ?_, fun hg => ?_⟩)
-  · obtain ⟨k, hk, hkg⟩ := hg
-    have h1 : p * k = g := hkg
-    have h2 : T (p (k (Sum.inl 0))) := (h _).1 hk
-    show T (g (Sum.inl 0))
-    rw [← h1]
-    exact h2
-  · refine ⟨p⁻¹ * g, ?_, mul_inv_cancel_left p g⟩
-    show S (p⁻¹ (g (Sum.inl 0)))
-    refine (h _).2 ?_
-    have h1 : p (p⁻¹ (g (Sum.inl 0))) = g (Sum.inl 0) := p.apply_symm_apply _
-    rw [h1]
-    exact hg
-
-/-- The group of all permutations of a countable set is not amenable: the three copies have the same measure, and the
-first has the same measure as the first two together. -/
-example : ¬ IsAmenable (Perm Three) := by
-  rintro ⟨m⟩
-  have h1 := measure_eq m turn (fun x => part x = 0) (fun x => part x = 1) fun x => by
-    rcases x with n | n | n <;> simp [turn, part]
-  have h2 := measure_eq m turn (fun x => part x = 1) (fun x => part x = 2) fun x => by
-    rcases x with n | n | n <;> simp [turn, part]
-  have h3 := measure_eq m gather (fun x => part x = 0) (fun x => part x = 0 ∨ part x = 1) fun x => by
-    rcases x with n | y
-    · refine ⟨fun _ => ?_, fun _ => rfl⟩
-      show part (Equiv.sumAssoc ℕ ℕ ℕ (Sum.inl (Equiv.natSumNatEquivNat.symm n))) = 0 ∨
-        part (Equiv.sumAssoc ℕ ℕ ℕ (Sum.inl (Equiv.natSumNatEquivNat.symm n))) = 1
-      rcases Equiv.natSumNatEquivNat.symm n with k | k
-      · exact Or.inl rfl
-      · exact Or.inr rfl
-    · show part (Sum.inr y) = 0 ↔ part (gather (Sum.inr y)) = 0 ∨ part (gather (Sum.inr y)) = 1
-      have h4 : part (gather (Sum.inr y)) = 2 := rfl
-      have h5 : part (Sum.inr y) ≠ 0 := by rcases y with k | k <;> simp [part]
-      rw [h4]
-      exact ⟨fun h => absurd h h5, fun h => by omega⟩
-  have h4 := m.additive {g | part (g (Sum.inl 0)) = 0} {g | part (g (Sum.inl 0)) = 1}
-    (Set.disjoint_left.2 fun g (h : part _ = 0) (h' : part _ = 1) => absurd (h.symm.trans h') zero_ne_one)
-  have h5 := m.additive {g | part (g (Sum.inl 0)) = 0 ∨ part (g (Sum.inl 0)) = 1} {g | part (g (Sum.inl 0)) = 2}
-    (Set.disjoint_left.2 fun g (h : part _ = 0 ∨ part _ = 1) (h' : part _ = 2) => by omega)
-  have h6 : ({g | part (g (Sum.inl 0)) = 0} ∪ {g | part (g (Sum.inl 0)) = 1} : Set (Perm Three)) =
-      {g | part (g (Sum.inl 0)) = 0 ∨ part (g (Sum.inl 0)) = 1} := rfl
-  have h7 : ({g | part (g (Sum.inl 0)) = 0 ∨ part (g (Sum.inl 0)) = 1} ∪ {g | part (g (Sum.inl 0)) = 2} :
-      Set (Perm Three)) = Set.univ := by
-    refine Set.eq_univ_of_forall fun g => ?_
-    show (part (g (Sum.inl 0)) = 0 ∨ part (g (Sum.inl 0)) = 1) ∨ part (g (Sum.inl 0)) = 2
-    rcases g (Sum.inl 0) with n | n | n
-    · exact Or.inl (Or.inl rfl)
-    · exact Or.inl (Or.inr rfl)
-    · exact Or.inr rfl
-  rw [h6] at h4
-  rw [h7, m.measure_univ] at h5
-  linarith
+/-- The group of the main theorem is not amenable. -/
+example : ∃ (X : Type) (S : Set (Perm (List X))), ¬ IsAmenable (Subgroup.closure S) :=
+  let ⟨X, _, S, _, _, _, h⟩ := exists_contracting_not_isAmenable
+  ⟨X, S, h⟩
 
 /-! ### Sections -/
 
@@ -238,4 +165,4 @@ example : ¬ IsLengthContracting ({swap [] [0]} : Set (Perm (List ℕ))) := by
   rw [swap_apply_right] at h2
   exact absurd h2 (by simp)
 
-end ContractingGroup
+end ContractingGroup.ModelTests

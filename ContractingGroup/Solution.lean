@@ -86,7 +86,7 @@ theorem not_isAmenable_grp [Fintype A] (hA : 18432 ≤ Fintype.card A) : ¬ IsAm
   classical
   intro hG
   have hA' : (18432 : ℝ) ≤ Fintype.card A := by exact_mod_cast hA
-  haveI : Nonempty A := Fintype.card_pos_iff.1 (lt_of_lt_of_le (by norm_num) hA)
+  have : Nonempty A := Fintype.card_pos_iff.1 (lt_of_lt_of_le (by norm_num) hA)
   obtain ⟨C, hC0, hC⟩ := exists_calm_copy (A := A) (Square (Perm (List (Fin 5 × A)))) hA'
   obtain ⟨ε, hε, hCε⟩ : ∃ ε : ℝ, 0 < ε ∧ (1 + 4 * C) * ε = 1 :=
     ⟨(1 + 4 * C)⁻¹, by positivity, mul_inv_cancel₀ (by positivity)⟩
