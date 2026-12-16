@@ -24,6 +24,7 @@
 | **Gluing along a wall.** Van Kampen without base points; the group of a space cut along a wall is an HNN extension; if wall and rest are aspherical, so is the space | `aspherical`, `WallStatement.lean` and four more | op-squarepeg | first build: errors, small |
 | **Finite graphs with group elements on the edges.** Folding, cylinders between closed walks; a finite complex for an HNN extension over an infinite cyclic group | `aspherical-b` | old-shapes | seven steps written |
 | **Reflection.** Davis' theorem for a space with corners and mirrors | `aspherical-i` | op-latin | written |
+| **From groups to quotients.** If a group without homology in positive degrees acts on a path connected space without homology in positive degrees, and the map to the quotient is a covering with this group, then the quotient has no homology in positive degrees | `aspherical-i`, `Bridge.lean` | op-latin | written, not on main yet |
 | **Homology of HNN extensions.** The tree of an HNN extension, contracted by one derivation; when a group that acts on a tree is acyclic; an example of a group in which killing one copy of a subgroup kills all its later copies and an acyclic rest | `hnn-homology` | big-kervaire | written |
 
 All folders are in `incoming/`. A part that is green goes to `GroupApproximation/` at once, without waiting for the others.
