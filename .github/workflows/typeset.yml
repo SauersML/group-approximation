@@ -3,6 +3,7 @@
 # network or shell escape. It writes nothing back; the PDF and the log are kept as
 # an artifact of the run for seven days. Started by hand, one paper at a time.
 name: Typeset a paper
+run-name: Typeset ${{ inputs.paper }}
 
 on:
   workflow_dispatch:
