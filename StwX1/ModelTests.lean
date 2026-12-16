@@ -263,7 +263,8 @@ theorem eventually_nonempty_space {A : Type*} [CStarAlgebra A] {τ : TracialStat
   rw [htr, sub_zero, τ.map_one, norm_one] at hlt
   exact lt_irrefl _ hlt
 
-/-- The two notions of approximation differ: some tracial state is amenable and not quasidiagonal. -/
+/-- The two notions of approximation differ: some tracial state is amenable and not quasidiagonal.
+-/
 example : ∃ (A : Type) (_ : CStarAlgebra A) (τ : TracialState A),
     IsAmenableTrace τ ∧ ¬ IsQuasidiagonalTrace τ := by
   obtain ⟨A, hA, _, τ, h⟩ := exists_separable_amenable_not_quasidiagonal

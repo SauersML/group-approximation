@@ -15,8 +15,8 @@ public import StwX1.Quasidiagonal
 `StwX1/Model.lean` contains a countable group of permutations with almost invariant finite windows.
 By `exists_algebra` the closed algebra that it generates on `ℓ²` carries an amenable trace `τ` that
 vanishes on every group element without fixed points. If `τ` were quasidiagonal, `trace_eq_one`
-would give the value `1` at the commutator of `opX` and `opT⁻¹ * opH 3 * opT`. That commutator has no
-fixed points.
+would give the value `1` at the commutator of `opX` and `opT⁻¹ * opH 3 * opT`. That commutator has
+no fixed points.
 -/
 
 @[expose] public section

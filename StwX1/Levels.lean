@@ -18,7 +18,8 @@ public import Mathlib.Tactic
 * `exists_cut`: a positive operator `S` for which `S ^ 2 - c S` is almost positive has an
   approximate projection onto its almost-kernel, with an explicit error.
 * `norm_mul_le_of_sum`: a summand of `∑ y* y` is controlled by the sum.
-* `norm_flip_le`: if `a b` is close to `1`, then so is `b a`. This is where finite dimension is used.
+* `norm_flip_le`: if `a b` is close to `1`, then so is `b a`. This is where finite dimension is
+  used.
 -/
 
 @[expose] public section

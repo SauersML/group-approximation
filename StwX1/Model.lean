@@ -480,7 +480,8 @@ theorem family_const (i : Fin 4) (hi : i ≠ 3) (k k' : ℤ) : family i k = fami
   | 2, _ => (steps_two _).trans (steps_two _).symm
   | 3, hi => absurd rfl hi
 
-theorem family_word : (fun k => family 3 (k - 1)) = ⁅family 2, ⁅family 0, ⁅family 1, family 3⁆⁆⁆ := by
+theorem family_word :
+    (fun k => family 3 (k - 1)) = ⁅family 2, ⁅family 0, ⁅family 1, family 3⁆⁆⁆ := by
   funext k
   have h1 : (fun l => unit (l + (k - 1))) = fun l => shift (unit (l + k)) := by
     funext l
@@ -521,7 +522,8 @@ noncomputable def opX : Equiv.Perm State := switch lamp
 theorem opH_pow (i : Fin 4) : opH i ^ 11 = 1 := by
   rw [opH, ← map_pow, family_pow, map_one]
 
-theorem opH_central (i j : Fin 4) : CentralPair (opH i) (opH j) := (family_central i j).map levelwise
+theorem opH_central (i j : Fin 4) : CentralPair (opH i) (opH j) :=
+  (family_central i j).map levelwise
 
 theorem opT_conj (i : Fin 4) (hi : i ≠ 3) : opT * opH i * opT⁻¹ = opH i := by
   rw [opT, opH, raise_conj]

@@ -36,16 +36,16 @@ For a tracial state `τ` on a separable unital C⋆-algebra `A`, Brown calls `τ
 
 ## Vocabulary
 
-Mathlib's `CStarAlgebra` is a unital C⋆-algebra over `ℂ`; `Matrix.Norms.L2Operator` puts the operator
-norm of `ℓ²(Y)` on `Matrix Y Y ℂ`, which is its C⋆-norm; `ComplexOrder` makes `0 ≤ z` mean that `z` is
-a nonnegative real number. The definitions made here follow Brown:
+Mathlib's `CStarAlgebra` is a unital C⋆-algebra over `ℂ`; `Matrix.Norms.L2Operator` puts the
+operator norm of `ℓ²(Y)` on `Matrix Y Y ℂ`, which is its C⋆-norm; `ComplexOrder` makes `0 ≤ z` mean
+that `z` is a nonnegative real number. The definitions made here follow Brown:
 
 * `FiniteCarrier` is a finite index set, so `Matrix Y Y ℂ` is a full matrix algebra.
 * `normalizedTrace Y T` is `trace T / |Y|`, and `hilbertSchmidtNorm Y T` is
   `(∑ᵢⱼ |Tᵢⱼ|² / |Y|)^{1/2}`.
-* `IsCompletelyPositive Y φ` asks every form `∑ᵢⱼ ⟨ξᵢ, φ(aᵢ⋆ aⱼ) ξⱼ⟩` to be nonnegative, that is, every
-  block matrix `[φ(aᵢ⋆ aⱼ)]` to be positive semidefinite. Positive elements of `M_m(A)` are sums of
-  matrices `[aᵢ⋆ aⱼ]`, so this is complete positivity.
+* `IsCompletelyPositive Y φ` asks every form `∑ᵢⱼ ⟨ξᵢ, φ(aᵢ⋆ aⱼ) ξⱼ⟩` to be nonnegative, that is,
+  every block matrix `[φ(aᵢ⋆ aⱼ)]` to be positive semidefinite. Positive elements of `M_m(A)` are
+  sums of matrices `[aᵢ⋆ aⱼ]`, so this is complete positivity.
 * `TracialState A` is a linear functional with `τ(1) = 1`, `τ(a⋆ a) ≥ 0` and `τ(ab) = τ(ba)`.
 * `AmenableTraceModel τ` and `QuasidiagonalTraceModel τ` are the sequences of maps above;
   `IsAmenableTrace τ` and `IsQuasidiagonalTrace τ` say that one exists.
@@ -62,7 +62,8 @@ a nonnegative real number. The definitions made here follow Brown:
   the hyperfinite II₁ factor is quasidiagonal.
 * Algebras are quantified over `Type`; the counterexample lives there.
 * The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
-* No human expert has reviewed this work; see `README.md` and `formalization.yaml` for how it was made.
+* No human expert has reviewed this work; see `README.md` and `formalization.yaml` for how it was
+  made.
 -/
 
 @[expose] public section
