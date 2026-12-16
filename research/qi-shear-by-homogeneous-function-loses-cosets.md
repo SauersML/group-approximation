@@ -81,4 +81,14 @@ So `exp(-tau(t)v') exp(-tq) g^-1 h S` stays in a compact subset of `G/S`. (Here 
 
 QED
 
-**Check in the example.** For the model filiform group, `v = Y_1`, `a = X`, `m = s`, `M = 2s-1`, and for `s = 3`: `b = (X^2 F) Y_1 - (X F) Y_2 + F Y_3`, `F = eps x^2 ((x^10 + 1 + |y|^2)^(1/10) - (x^10 + 1)^(1/10)) / 2` for `z = exp(y) exp(xX)`. The three conditions in (2) for `X` are `X F - X F = 0`, `-X^2 F + X^2 F = 0`, and `X^3 F` bounded. In the direction `Y_1`, which is the constant vector `Y_1 + xY_2 + x^2 Y_3/2` in the coordinate `y`, the derivative of `F` is at most `C x^2 (1+x^2) lambda^(-4) <= C`.
+## 7. The case s = 3 by hand
+
+Let `G` be the model filiform group of class 3, `v = Y_1`, `a = X`, so `m = 3`, `M = 5`. Write `z = exp(y) exp(xX)`, `l = (1+|y|^2)^(1/2)`, `lambda = (x^10 + l^2)^(1/10)`, `F = eps x^2 (lambda - (x^10+1)^(1/10))/2` and `b = F_xx Y_1 - F_x Y_2 + F Y_3`. In the coordinates `(x,y)` the left invariant fields are
+
+`X = d/dx`, `Y_1 = d_1 + x d_2 + (x^2/2) d_3`, `Y_2 = d_2 + x d_3`, `Y_3 = d_3`.
+
+*The direction X.* `X b = F_xxx Y_1 - F_xx Y_2 + F_x Y_3` and `[X,b] = F_xx Y_2 - F_x Y_3`. The sum is `F_xxx Y_1`. So `f_* X = X + F_xxx Y_1`. The function `x^2 lambda` is homogeneous of degree 3 for the weights 1 of `x` and 5 of `l`, so its third derivative in `x` has degree 0 and is bounded, for all `l >= 1`. So `|F_xxx| <= C eps`.
+
+*The directions Y_i.* `f_* Y_i = Y_i + (Y_i F_xx) Y_1 - (Y_i F_x) Y_2 + (Y_i F) Y_3`, since the `Y_j` commute. The derivative of `lambda` in `l` is `l/(5 lambda^9)`, at most `1/(5 lambda^4)`, because `l <= lambda^5`. So the derivative of `F` in `l` is at most `eps x^2/(10 lambda^4) <= eps/(10 lambda^2)`; for `F_x` and `F_xx` the same count of degrees gives `C eps/lambda^3` and `C eps/lambda^4`. The coefficients of `Y_i` are at most `1 + |x| + x^2 <= 3 lambda^2`, and `l` has derivatives at most 1. So `|Y_i F|`, `|Y_i F_x|`, `|Y_i F_xx|` are at most `C eps`.
+
+*The values on the sheet x = 0.* There `F = F_x = 0` and `F_xx = eps (l^(1/5) - 1)`. So `f(exp(y)) = exp(y + eps ((1+|y|^2)^(1/10) - 1) Y_1)`. On the line `exp(RY_3)`, the last term of the lower central series, the class in `G/[G,G]` is constant before `f`, and after `f` it is `eps ((1+y_3^2)^(1/10) - 1)` in the direction `Y_1`, which is unbounded. So neither the cosets of `exp(RY_3)` nor those of `[G,G]` are kept.

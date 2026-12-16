@@ -14,6 +14,26 @@ title: In a model filiform group of class at least 3 every quasi-isometry keeps 
 2. (*Normal form.*) `f` is at bounded distance from a map `z -> h phi(z) exp(b(phi(z)))` with `h` in `G`, a graded automorphism `phi` of `G`, and a smooth map `b : G -> V` such that all derivatives `Y_i b` and the combination `X b + N b` are bounded (left invariant fields). Conversely, for every such `b` the map `z -> z exp(b(z))` is Lipschitz for large distances, and it is a quasi-isometry if on each coset of `exp V` it is bijective with a Lipschitz inverse, with one constant for all cosets.
 3. (*Nothing else.*) A closed connected subgroup other than 1 and `G` whose cosets are kept by every quasi-isometry of `G` is equal to `exp V`.
 
+**Three notions that differ.** Let `G_i = <Y_i, ..., Y_s>` for `2 <= i <= s`; these are the terms of the lower central series, and `G_2 = [G,G]`. Which cosets are kept depends on what one asks.
+
+| asked of | `exp V` | `G_2, ..., G_s` | source |
+|---|---|---|---|
+| all automorphisms, exactly | kept | kept | clear |
+| all biLipschitz (even quasiconformal) maps of the cone, exactly | kept | kept | Xie, Theorem 1.1 |
+| all quasi-isometries, up to a bounded error | kept | lost, all by one map | this page |
+
+So neither the automorphisms nor the cone show what a quasi-isometry keeps.
+
+**The map for `s = 3`.** Write `z = exp(y_1 Y_1 + y_2 Y_2 + y_3 Y_3) exp(xX)`, `|y|^2 = y_1^2 + y_2^2 + y_3^2`, and let
+
+`F = eps x^2 ((x^10 + 1 + |y|^2)^(1/10) - (x^10 + 1)^(1/10)) / 2`, `f(z) = z exp(F_xx Y_1 - F_x Y_2 + F Y_3)`,
+
+where `F_x`, `F_xx` are derivatives in `x` with fixed `y`. For small `eps > 0` this is a quasi-isometry; it is checked by hand at the end of `qi-shear-by-homogeneous-function-loses-cosets`. It maps the points of the last term of the series as follows:
+
+`f(exp(yY_3)) = exp(yY_3 + eps ((1+y^2)^(1/10) - 1) Y_1)`.
+
+The point `exp(yY_3)` has distance about `|y|^(1/3)` from 1, and it is moved sideways, out of the coset of `[G,G]`, by about `eps |y|^(1/5)`. This is the power `3/5` of the distance. It is unbounded, and it is invisible on the cone.
+
 **Consequence for the discrete groups.** Let `D` be a finitely generated group that is a lattice in `G`, for example `Z^s` extended by `Z` through a single unipotent Jordan block. Every quasi-isometry of `D` keeps the cosets of `D ∩ exp V`, up to a bounded error. The commutator subgroup of `D` is infinite, contains a finite index subgroup of the second centre and is mapped to itself by all automorphisms, but some quasi-isometry of `D` loses all its cosets.
 
 **Comparison.**
