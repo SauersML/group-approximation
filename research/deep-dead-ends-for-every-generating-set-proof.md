@@ -84,7 +84,7 @@ and `|v| ≥ |y_i|_S ≥ m`.
 
 From now on `G` is a torsion-free hyperbolic group that is not cyclic. We fix a finite generating set `S`.
 
-**A free subgroup.** By [DGO], Theorem 2.24, `G` has a hyperbolically embedded free subgroup `P = <a, b>` of rank 2. (The theorem gives `F_2 × K`, where `K` is the largest finite normal subgroup; here `K = 1`. It applies, since the maximal cyclic subgroups of `G` are hyperbolically embedded, infinite and proper.) By [DGO], Proposition 2.10, `P ∩ gPg^-1` is finite for `g` outside `P`, so it is trivial. By [Si], `P` is quasi-convex in `G`. So there are `λ_0` in `(0, 1]`, `c_0 ≥ 0` with
+**A free subgroup.** By [DGO], Theorem 2.24, `G` has a hyperbolically embedded free subgroup `P = <a, b>` of rank 2. (The theorem gives `F_2 × K`, where `K` is the largest finite normal subgroup; here `K = 1`. It applies, since the maximal cyclic subgroups of `G` are hyperbolically embedded, infinite and proper.) By [DGO], Proposition 2.10, `P ∩ gPg^-1` is finite for `g` outside `P`, so it is trivial. By [Si], Theorem 2, there is a constant `C` such that all geodesics of `G` between points of `P` stay at distance at most `C` from `P`. Hence `P` is undistorted: go along a geodesic of `G` from `1` to `p` in unit steps, and choose for each point on it a point of `P` at distance at most `C`, with `1` and `p` themselves at the ends. Two consecutive choices differ by an element of `P` of length at most `2C + 1` in `G`. There are finitely many such elements, so `|p|_P` is at most a constant times `|p|_S`. So there are `λ_0` in `(0, 1]`, `c_0 ≥ 0` with
 
 `λ_0 |p|_P - c_0 ≤ |p|_S ≤ κ_0 |p|_P`  for `p` in `P`,  `κ_0 := max(|a|_S, |b|_S)`,
 
