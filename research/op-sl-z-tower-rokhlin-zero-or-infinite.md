@@ -5,6 +5,7 @@ kind: claim
 title: For the compatible non-residually-finite extensions E_d of finite-index subgroups of SL(d,Z) constructed in op-sl-z-compatible-persistent-extensions, either every E_d with d >= 3 is Rokhlin-maximal, or their Rokhlin suprema tend to zero and every free ergodic action of the union has zero Rokhlin entropy
 distinct_from:
   op-deligne-tower-rokhlin-zero-or-infinite: that is the same alternative for Deligne's extensions of Sp(2g,Z), whose extensions of order at least 3 are not sofic in genus at least 5, given a preprint; this is for SL(d,Z), where we know of no proved result about soficity for d = 3, 4, 5.
+  sl3z-nonsofic-action-or-fp-sofic-non-rf-kazhdan: that is an alternative about soficity, for one extension at a time; this is an alternative about Rokhlin entropy, for the whole family at once.
   op-sl-z-compatible-persistent-extensions: that constructs the family; this is about its Rokhlin entropy.
   rokhlin-supremum-dichotomy-with-centralized-self-copies: that is the general vanishing theorem for unbounded commuting finite subgroups; this applies the idea to a tower and adds a rate.
   rokhlin-maximality-ascends-finite-normal-extensions: that is the open question whether finite extensions of maximal groups are maximal; this shows what a failure for one of these extensions would force, and proves neither side.

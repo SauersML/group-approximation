@@ -7,6 +7,7 @@ distinct_from:
   hill-arithmetic-groups-have-persistent-extensions: that is Hill's theorem for one group at a time, with every kernel Z/n and a subgroup that he does not name; this gives one family for all d >= 3 at one level, compatible with the block inclusions, for large cyclic p-groups only.
   sl3z-level-three-fails-degree-two-goodness: that finds such extensions over the level-three subgroup of SL_3(Z) by a Betti number count, which does not extend to larger d; this gives a family for all d.
   hill-extensions-over-sl6z-are-nonsofic: that shows, given a preprint, that such extensions are not sofic for d >= 6; this constructs a family and says nothing about soficity.
+  sl3z-nonsofic-action-or-fp-sofic-non-rf-kazhdan: that takes one such extension at a time, over any arithmetic group in Hill's theorem, and proves that it is sofic or gives a nonsofic action; this constructs one family that is compatible for all d.
   deligne-cover-hyperlinearity-is-monotone-in-genus: that uses the compatible family of Deligne's extensions of Sp(2g,Z), which comes from the universal cover of the real group; for SL(d,R) the fundamental group is finite, and the family here comes from the p-adic group.
 ---
 
