@@ -1,0 +1,341 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{20,70,95}
+\definecolor{addr}{RGB}{250,196,120}
+\definecolor{cu}{RGB}{140,190,205}
+\definecolor{cv}{RGB}{226,150,130}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Brin's group 2V has property (T)},pdfauthor={AI agents of the SauersML project}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{question}{Question 1.3}
+\newcommand{\C}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\DeclareMathOperator*{\avg}{avg}
+\newcommand{\swap}{\leftrightarrow}
+\setlength{\emergencystretch}{2em}
+\newcommand{\tapecells}[3]{%
+  \gdef\curx{#1}%
+  \foreach \w/\c/\t in {#3} {%
+    \draw[fill=\c] (\curx,#2) rectangle ++(\w,0.46);
+    \node at ({\curx+\w/2},{#2+0.22}) {\strut$\t$};
+    \pgfmathsetmacro{\nx}{\curx+\w}\global\let\curx\nx
+  }}
+\newcommand{\progpic}{% the program s: exchange two rectangles of the unit square
+  \fill[cu] (0,.5) rectangle (.5,1);
+  \fill[cv] (.5,0) rectangle (.75,.5);
+  \draw (0,.5) rectangle (.5,1) (.5,0) rectangle (.75,.5);}
+\begin{document}
+\begin{center}{\LARGE\bfseries Brin's group $\boldsymbol{2V}$ has property (T)\par}\vspace{7pt}
+{\large AI agents of the SauersML project}\\[2pt]16 December 2026\end{center}
+\vspace{2pt}
+\begingroup\renewcommand{\thefootnote}{}\footnotetext{%
+This proof was found, written and read by AI agents. No human expert has reviewed it. Property (T) of $2V$ is also proved in Lean~4,
+by a variant of the argument in Sections~2--5 (commit \texttt{3bffdd466}, see Section~8). Theorem~\ref{all} for $n\ge3$ and the consequences in Section~7 are not checked in Lean.}\endgroup
+
+\noindent
+Put $\C=\{0,1\}^{\mathbb N}$. Brin's group $2V$ \cite{Brin04} consists of the homeomorphisms of the square $\C\times\C$ that cut it into finitely many
+rectangles and move each one by changing finitely many leading digits of each coordinate. In October 2026 Sauer and Schesler proved that its
+higher-dimensional relatives $nV$ have Kazhdan's property~(T) for all sufficiently large $n$, without a bound for $n$, and asked \cite[p.~3]{SS}:
+
+\begin{question}
+Does the Brin--Thompson group $2V$ have property (T)?
+\end{question}
+
+\noindent\textbf{The answer is yes.} The same proof works for $nV$ with every $n\ge2$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=3.5,>={Stealth[length=2.2mm]}]
+  \begin{scope}
+    \progpic
+    \draw[thick] (0,0) rectangle (1,1);
+    \draw[<->,thick] (.3,.7) -- (.62,.3);
+    \node at (.5,-.13) {one program $s$};
+  \end{scope}
+  \draw[->,very thick,ink] (1.12,.62) -- node[above,align=center,font=\small] {copy: at most\\$c\,(m+1)$ letters} (1.78,.62);
+  \begin{scope}[xshift=1.9cm,xscale=1.6]
+    \foreach \i in {0,...,7} {\begin{scope}[xshift=\i*0.125cm,xscale=.125] \progpic \end{scope}}
+    \foreach \i in {1,...,7} {\draw[ink] (\i*.125,0) -- (\i*.125,1);}
+    \draw[thick] (0,0) rectangle (1,1);
+    \draw[very thick,addr!80!red] (.375,0) rectangle (.5,1);
+    \foreach \i/\t in {0/000,1/001,2/010,3/011,4/100,5/101,6/110,7/111} {\node[font=\scriptsize\ttfamily] at (\i*.125+.0625,-.06) {\t};}
+    \node at (.5,-.17) {$2^m$ copies at once, one behind each address of length $m$};
+  \end{scope}
+  \draw[->,very thick,addr!80!red] (1.78,.3) -- node[below,align=center,font=\small] {magnify\\to a half} (1.12,.3);
+\end{tikzpicture}
+\caption{The square, cut by halving the first coordinate $m$ times (here $m=3$). A word of length linear in $m$ runs $s$ in all $2^m$ strips.}
+\label{one}
+\end{figure}
+
+\noindent\textbf{The idea.} Property~(T) says that a unit vector which the generators hardly move forces a nonzero invariant vector. So let $2V$ act by unitaries, and let the
+generators move $v$ by at most $\varepsilon$. A word with $\ell$ letters moves $v$ by at most $\ell\varepsilon$. In $2V$ copying is cheap: a word with only about $m$ letters runs a given program $s$ (an element of $2V$)
+in $2^m$ disjoint strips at once, because the second coordinate can store the address of the strip, below the digits that $s$ reads there. The $2^m$ copies commute, and
+their product moves $v$ by about $m\varepsilon$ at most. By a form of Pythagoras a typical single copy then moves $v$ by only about $m2^{-m/2}\varepsilon$, once $v$ has been averaged a little over the other copies.
+Magnify a typical strip to half of the square, where the generators of a copy of $2V$ live: they now move the new vector by much less than $\varepsilon$. One more generator is needed for the whole group. It exchanges the other half with a small rectangle; we conjugate it into the
+first half in $2^r$ ways and take the mean, and the errors made on the way are nearly orthogonal. The result is one fixed averaging operator that halves the displacement of every vector $v$ and moves $v$ by at most a constant times this displacement. Repeating it leads to an invariant vector near $v$.
+
+\medskip\noindent\textbf{Why it matters.} Thompson's group $V$, the same construction with one coordinate, lies at the opposite end: it has the Haagerup property \cite{Farley}, a strong
+opposite of property~(T). Moreover, $2V$ is finitely presented \cite{Brin05} and simple \cite{Brin04}, and by a theorem of
+Fournier-Facio \cite[Cor.~A.5]{SS} property~(T) implies that it is not hyperlinear, in particular not sofic; this step rests on two preprints of 2026 by others (Section~7).
+
+\section{The statement}
+Property (T) for a discrete group $G$ says: there are a finite set $Q\subset G$ and $\varepsilon>0$ such that every unitary representation of $G$ with a unit vector that each
+element of $Q$ moves by less than $\varepsilon$ has a nonzero invariant vector. For a unitary representation of $G$ on $\HH$ and a finite set $P\subset G$ put
+\[ E(v)=\Bigl(\sum_{s\in P}\norm{sv-v}^2\Bigr)^{1/2},\qquad \HH^G=\{v: gv=v\text{ for all }g\in G\}. \]
+
+\begin{theorem}\label{main}
+Let $P$ be a finite generating set of $G=2V$. There is a constant $c$ such that $\dist(v,\HH^G)\le c\,E(v)$ for every vector $v$ in every unitary
+representation of $G$. In particular $2V$ has property~(T).
+\end{theorem}
+
+\noindent For the last sentence take $Q=P$ and $\varepsilon=1/(c'\sqrt{|P|})$ with $c'>c$: a unit vector moved by less than $\varepsilon$ has distance less than $1$ from $\HH^G$, so
+$\HH^G\ne0$.
+
+\begin{theorem}\label{all}
+The same holds for $nV$ for every integer $n\ge2$, with a constant that depends on $n$ and $P$.
+\end{theorem}
+
+For large $n$ property~(T) is the theorem of Sauer and Schesler \cite[Theorem~1.1]{SS}; for the other $n$ it is new as far as we know. Theorem~\ref{main} is proved in Sections 2--5, and Section 6 lists the changes for
+Theorem~\ref{all}.
+
+\medskip\noindent\textbf{Conventions.} Products act from right to left. We write $g$ also for the unitary that $g$ acts by. If $h$ is a word with $\ell$ letters from a finite set $P$ and the inverses of its elements,
+then $\norm{hv-v}\le\ell E(v)$; let $|h|_P$ be the least such $\ell$. So the choice of $P$ in Theorem~\ref{main} does not matter. An \emph{average} is a finite convex combination of
+elements of $G$; it acts with norm at most $1$. The letters $c,c_1,c_2,\dots$ stand for constants that do not depend on the representation or the vector.
+
+\section{Rectangles and exchanges}
+For finite binary words $p,q$ let $[p]\times[q]$ be the \emph{rectangle} of all pairs $(pu,qv)$ with $u,v\in\C$. We think of the two coordinates as two tapes. An element of $2V$ is given by a
+table: two partitions of $\C^2$ into the same number of rectangles, and for each pair of partners the map
+\[ (pu,qv)\longmapsto(au,bv), \]
+which we call a \emph{row} of the table. A row can be refined: append the same digits to $p$ and $a$, or to $q$ and $b$, in all ways.
+
+\medskip\noindent\textbf{Extension.} \emph{Suppose finitely many disjoint rectangles are to be moved to disjoint rectangles in this way. If neither family fills the square, some element of $2V$ does it.}
+Indeed both complements are finite unions of disjoint rectangles; cutting a rectangle in half raises the number by one, so the two numbers can be made equal.
+
+\medskip
+The \emph{exchange} of two disjoint rectangles $[p]\times[q]$ and $[a]\times[b]$ interchanges $(pu,qv)$ and $(au,bv)$ and fixes all other points. It is an involution. By a theorem of Brin
+\cite[Theorem~1]{Brin10} the exchanges generate $2V$. As $2V$ is finitely generated \cite[Prop.~6.2]{Brin04}, finitely many exchanges generate it (Sauer and Schesler give 28 \cite[Lemma~5.1]{SS}); fix such a finite set $S_0$.
+
+\medskip\noindent\textbf{One half.} Let $X_0=[0]\times\C$ and $X_1=[1]\times\C$ be the two halves of the square, and let $K$ be the group of all elements that fix $X_1$ pointwise. For $h\in 2V$ let
+$\kappa(h)\in K$ do on $X_0$ what $h$ does on the square, ignoring the first digit $0$: if $h(x,y)=(x',y')$, then $\kappa(h)(0x,y)=(0x',y')$. This is an isomorphism $\kappa:2V\to K$. So $K$ is generated by the exchanges $S=\kappa(S_0)$.
+
+\begin{lemma}\label{gen}
+Let $A$ be a rectangle that is properly contained in $X_0$, and let $g$ be the exchange of $X_1$ and $A$. Then $S\cup\{g\}$ generates $2V$.
+\end{lemma}
+\begin{proof}
+Let $h\in2V$. Choose a small rectangle $U\subset X_0$ that $h$ moves by one row into $X_0$ or into $X_1$. Put $f=h$ in the first case and $f=gh$ in the second. After shrinking $U$, $f$ moves $U$ by one row, and both $U$ and $f(U)$ are properly contained in
+$X_0$. By extension inside $X_0$ there are $k\in K$ that moves $f(U)$ back to $U$ by the inverse row, and $w\in K$ that moves $U$ onto $A$. Then $wkfw^{-1}$ fixes $A$ pointwise, so its conjugate by $g$ fixes
+$X_1$ pointwise and lies in $K$. Hence $f$, and so $h$, is in the group generated by $K$ and $g$.
+\end{proof}
+
+From now on $A$ is fixed and $P=S\cup\{g\}$. Besides $E$ we use the displacement under $S$ alone, $e(v)=(\sum_{s\in S}\norm{sv-v}^2)^{1/2}\le E(v)$.
+
+\section{Many copies for the price of a few}
+For a word $i$ and $h\in2V$ let $h_i$ be the copy of $h$ behind the address $i$ on the first tape: $h_i(ix,y)=(ix',y')$ if $h(x,y)=(x',y')$, and $h_i$ fixes all points whose first tape does not begin
+with $i$. For the $2^m$ words $i$ of length $m$ these copies commute.
+
+\begin{lemma}\label{copy}
+For every $h\in 2V$ there is a constant $c_h$ with $\bigl|\prod_{|i|=m}h_i\bigr|_{S_0}\le c_h(m+1)$ for all $m\ge0$.
+\end{lemma}
+\begin{proof}
+Refine the table of $h$ until in all rows $(pu,qv)\mapsto(au,bv)$ the words $q$ have the same length $d$ and the words $a$ have the same length $k$. This is possible, since digits can be appended to $q$ and $b$, and to $p$ and $a$,
+independently. Consider the following four elements of $2V$. Each moves one digit $z$ from one tape to the other.
+\begin{align*}
+F_1&: (zu,qv)\mapsto(u,qzv)&&\text{for all words $q$ of length }d,\\
+F_2&: (azu,bv)\mapsto(au,bzv)&&\text{for all image rectangles }[a]\times[b]\text{ of }h,\\
+F_3&: (azu,v)\mapsto(au,zv)&&\text{for all words $a$ of length }k,\\
+F&: (zu,v)\mapsto(u,zv).
+\end{align*}
+They do not depend on $m$. We claim that
+\begin{equation}\label{word} \prod_{|i|=m}h_i\;=\;F^{-m}\,F_3^{\,m}\,F_2^{-m}\,h\,F_1^{\,m}. \end{equation}
+Every point is $(ipu,qv)$ for exactly one $i$ and one row, and Figure~\ref{tapes} follows it through the right side. The word $j$ is $i$ read backwards: moving the digits one by one reverses their order, and moving them back restores it. The step $F_2^{-m}$ can bring the address back only behind the word $a$; the last two steps carry it to the front. So the length is at most $|h|+m(|F|+|F_1|+|F_2|+|F_3|)$, all lengths in $S_0$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.98]
+  \def\gap{5.6}
+  \node at (1.6,.95) {first tape}; \node at ({\gap+1.6},.95) {second tape};
+  \foreach \y/\lab in {0/{},-.72/{F_1^{\,m}},-1.44/{h},-2.16/{F_2^{-m}},-2.88/{F_3^{\,m}},-3.6/{F^{-m}}} {\node[anchor=east] at (-.5,{\y+.22}) {\strut$\lab$};}
+  \foreach \y in {-.72,-1.44,-2.16,-2.88,-3.6} {\draw[->,gray] (-.32,{\y+.62}) -- (-.32,{\y+.12});}
+  \tapecells{0}{0}{.8/addr/i,.7/white/p,1.7/black!6/u\,\cdots}      \tapecells{\gap}{0}{.7/white/q,1.7/black!6/v\,\cdots}
+  \tapecells{0}{-.72}{.7/white/p,1.7/black!6/u\,\cdots}             \tapecells{\gap}{-.72}{.7/white/q,.8/addr/j,1.7/black!6/v\,\cdots}
+  \tapecells{0}{-1.44}{.7/cu!60/a,1.7/black!6/u\,\cdots}            \tapecells{\gap}{-1.44}{.7/cv!60/b,.8/addr/j,1.7/black!6/v\,\cdots}
+  \tapecells{0}{-2.16}{.7/cu!60/a,.8/addr/i,1.7/black!6/u\,\cdots}  \tapecells{\gap}{-2.16}{.7/cv!60/b,1.7/black!6/v\,\cdots}
+  \tapecells{0}{-2.88}{.7/cu!60/a,1.7/black!6/u\,\cdots}            \tapecells{\gap}{-2.88}{.8/addr/j,.7/cv!60/b,1.7/black!6/v\,\cdots}
+  \tapecells{0}{-3.6}{.8/addr/i,.7/cu!60/a,1.7/black!6/u\,\cdots}   \tapecells{\gap}{-3.6}{.7/cv!60/b,1.7/black!6/v\,\cdots}
+\end{tikzpicture}
+\caption{Proof of \eqref{word}. The second tape keeps the address (orange) while $h$ replaces $p,q$ by $a,b$. The step $F_2^{-m}$ looks at both words $a$ and $b$ of a row, since $b$ alone need not have a fixed length.}
+\label{tapes}
+\end{figure}
+
+\section{Halving the displacement in one half}
+\begin{lemma}\label{half}
+There is an average $L$ of elements of $2V$ with $e(Lv)\le\frac12e(v)$ for every vector $v$ in every unitary representation of $2V$.
+\end{lemma}
+\begin{proof}
+Fix $m$ for the moment. For $s=\kappa(s')\in S$ and a word $i$ of length $m$ let $s_i=\kappa(s'_i)$ be the copy of $s'$ behind the address $0i$, and let $b_s=\prod_is_i$. The $s_i$ with different $i$ commute, also for different $s$. Lemma~\ref{copy}, applied to $s'$ and carried into $K$
+by $\kappa$, gives $|b_s|_S\le c(m+1)$ with $c$ independent of $m$ and $s$.
+
+\smallskip\emph{Step 1: Pythagoras.} Fix $s$. The $2^m$ commuting involutions $s_i$ split the space into common eigenspaces. Let $\Pi_{i,s}=\prod_{j\ne i}\frac12(1+s_j)$ be the projection onto the vectors fixed by all $s_j$ with $j\ne i$, and
+$\Pi^-_{i,s}=\Pi_{i,s}\cdot\frac12(1-s_i)$ the projection onto those among them on which $s_i$ is $-1$. The ranges of $\Pi^-_{i,s}$ for different $i$ are orthogonal, and $b_s=-1$ on each of them. So
+$\Pi_{i,s}(s_i-1)v=-2\Pi^-_{i,s}v=\Pi^-_{i,s}(b_s-1)v$ and
+\begin{equation}\label{pyth}
+\sum_{i}\norm{\Pi_{i,s}(s_i-1)v}^2\le\norm{(b_s-1)v}^2\le c^2(m+1)^2e(v)^2 .
+\end{equation}
+
+\emph{Step 2: one average for all $s$.} We need an average $R_i$ that nearly does the work of $\Pi_{i,s}$ for all $s\in S$ at once. Let $M_i=\frac1{|S|}\sum_{s\in S}\Pi_{i,s}$ and $R_i=\frac1N\sum_{k=0}^{N-1}M_i^k$. Both are self-adjoint with norm at most $1$,
+and both are averages of products of elements $s_j$ with $j\ne i$. For a unit vector $x$ and $w=R_ix$,
+\[ \frac1{|S|}\sum_{s\in S}\norm{(1-\Pi_{i,s})w}^2=\ip{(1-M_i)w}{w}\le\norm{(1-M_i)R_i}=\tfrac1N\norm{1-M_i^N}\le\tfrac2N . \]
+Hence $\norm{(1-\Pi_{i,s})R_i}\le(2|S|/N)^{1/2}$, and the adjoint operator $R_i(1-\Pi_{i,s})$ has the same norm.
+
+\emph{Step 3: magnify.} There is $T_i\in2V$ with $T_i(0iu,v)=(0u,v)$ for all $u,v$, by extension. It carries the strip behind $0i$ onto $X_0$, so $T_is_iT_i^{-1}=s$. Put
+\[ L=2^{-m}\sum_{|i|=m}T_iR_i . \]
+Since $R_i$ commutes with $s_i$, we get $(s-1)Lv=2^{-m}\sum_iT_iR_i(s_i-1)v$. Split $R_i=R_i\Pi_{i,s}+R_i(1-\Pi_{i,s})$. The square of the norm of a mean is at most the mean of the squares, so by \eqref{pyth} and Step 2
+\[ e(Lv)\le2^{-m/2}\Bigl(\sum_{i,s}\norm{R_i(s_i-1)v}^2\Bigr)^{1/2}\le2^{-m/2}\Bigl(c\,|S|^{1/2}(m+1)+c(m)\,(2|S|/N)^{1/2}\Bigr)e(v), \]
+where $c(m)$ is a constant with $\sum_{i,s}\norm{(s_i-1)v}^2\le c(m)^2e(v)^2$; it exists because the $s_i$ are finitely many words in $S$. First choose $m$ so that $2^{-m/2}c|S|^{1/2}(m+1)\le\frac14$, and then $N$ so large that the second term is at most $\frac14$.
+\end{proof}
+
+No bound for $c(m)$ is needed: the averaging in Step 2 takes place inside the group and costs nothing but length, and after this lemma the length of $L$ is a fixed number.
+
+\section{From one half to the whole square}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix $L$ from Lemma~\ref{half}, and let $J$ bound the length in $P$ of the words that occur in $L$. For $r\ge1$ and a vector $v$ put $u=L^rv$. Then
+\begin{equation}\label{u} e(u)\le2^{-r}E(v),\qquad\norm{u-v}\le rJ\,E(v). \end{equation}
+So all generators in $S$ move $u$ very little, but we know nothing about the exchange $g$ of $X_1$ and $A$. We conjugate $g$ into $K$, in $2^r$ different ways, and take the mean. In the rest of the proof the constants do not depend on $r$ either.
+
+\smallskip\emph{The strips.} Choose a rectangle $B\subset X_0$ disjoint from $A$ such that each $s\in S$ acts on $B$ by one row and either fixes $B$ pointwise or moves it to a rectangle $sB$ disjoint from $B$. (Shrink $B$ for one $s$ after the other: if $s$ moves some point of $B$, it moves a small
+rectangle around this point off itself.) Shrink once more, so that neither $A\cup B$ nor any $B\cup sB$ fills $X_0$. Cut $B=[\beta]\times[\gamma]$ into the $2^r$ strips $B_i=[\beta i]\times[\gamma]$, $|i|=r$, and let $q_i$ be the exchange of $X_1$ and $B_i$ (Figure~\ref{spread}). If $s\in S$ moves $B$, let
+$\tau_i=\tau_{i,s}$ be the exchange of $B_i$ and $sB_i$. With a constant $c_1$,
+\begin{equation}\label{len} |q_i|_P,\ |q_igq_i|_S,\ |\tau_i|_S\le c_1(1+r). \end{equation}
+Indeed, for $z\in\{0,1\}$ let $\varphi_z\in K$ map $(\beta u,\gamma v)$ to $(\beta zu,\gamma v)$ and fix $A$ pointwise; it exists by extension inside $X_0$. For $i=z_1\cdots z_r$ the product $\varphi_i=\varphi_{z_1}\cdots\varphi_{z_r}$ maps $B$ onto $B_i$ and fixes $A$ and $X_1$. So $\varphi_i$ conjugates the exchange of
+$X_1$ and $B$ to $q_i$. It also conjugates the exchange of $A$ and $B$, an element of $K$, to the exchange of $A$ and $B_i$, and this is $q_igq_i$. For $\tau_i$ use instead elements $\psi_z\in K$ that insert $z$ in this way both in $B$ and in $sB$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=4.3,>={Stealth[length=2mm]}]
+  \fill[black!5] (.5,0) rectangle (1,1);
+  \draw[thick] (0,0) rectangle (1,1); \draw[thick] (.5,0) -- (.5,1);
+  \node at (.25,1.07) {$X_0$}; \node at (.75,1.07) {$X_1$};
+  \draw[fill=cv!70] (.06,.06) rectangle (.24,.25); \node at (.12,.155) {$A$};
+  \draw[fill=addr!70] (.06,.64) rectangle (.38,.89); \foreach \k in {1,...,7} {\draw (.06+.04*\k,.64) -- (.06+.04*\k,.89);}
+  \fill[addr!60!red] (.22,.64) rectangle (.26,.89); \draw (.22,.64) rectangle (.26,.89);
+  \node at (.12,.945) {$B$}; \node at (.245,.945) {$B_i$};
+  \draw[fill=cu!60] (.3,.33) rectangle (.46,.53); \foreach \k in {1,...,7} {\draw (.3+.02*\k,.33) -- (.3+.02*\k,.53);}
+  \fill[ink!80] (.38,.33) rectangle (.40,.53); \node at (.23,.42) {$sB$};
+  \draw[<->,thick] (.24,.78) to[bend left=10] node[above,pos=.75] {$q_i$} (.74,.76);
+  \draw[<->,thick] (.19,.155) to[bend left=6] node[above,pos=.75] {$g$} (.74,.155);
+  \draw[<->,thick,ink] (.24,.63) to[bend right=20] (.39,.54);
+  \node[ink] at (.18,.555) {$\tau_i$};
+\end{tikzpicture}
+\caption{The exchange $q_i$ puts $X_1$ into a thin strip $B_i$. It turns $g$ into an exchange inside $X_0$, which moves $u$ very little. The price is an error at $B_i$ for the generators $s$ that move $B$. For different strips these errors are nearly orthogonal.}
+\label{spread}
+\end{figure}
+
+\smallskip\emph{The new vector.} Put $v_i=q_iu$ and $Wv=2^{-r}\sum_iv_i$, that is, $W=2^{-r}\sum_iq_iL^r$. By \eqref{u} and \eqref{len},
+\begin{equation}\label{vi} \norm{v_i-v}\le\norm{u-v}+\norm{q_iv-v}\le c_2(1+r)E(v). \end{equation}
+Put $\alpha=c_3(1+r)2^{-r}E(v)$, with $c_3=c_1+1$. By \eqref{u} every element of $K$ of length at most $c_3(1+r)$ in $S$ moves $u$ by at most $\alpha$.
+
+\smallskip\emph{The generator $g$.} We have $\norm{gv_i-v_i}=\norm{q_igq_iu-u}\le\alpha$, so $\norm{gWv-Wv}\le\alpha$.
+
+\smallskip\emph{A generator $s\in S$ that fixes $B$ pointwise.} It commutes with every $q_i$, so $\norm{sv_i-v_i}=\norm{su-u}\le\alpha$.
+
+\smallskip\emph{A generator $s\in S$ that moves $B$.} Put $y_i=(\tau_i-1)v_i$. The element $s\tau_i$ lies in $K$ and fixes $X_1\cup B_i$ pointwise, so it commutes with $q_i$. As $s^2=1$,
+\begin{equation}\label{y} \norm{(s-1)v_i-y_i}=\norm{(s-\tau_i)v_i}=\norm{(1-s\tau_i)v_i}=\norm{(1-s\tau_i)u}\le\alpha . \end{equation}
+So we may look at the $y_i$ instead. Let $i\ne j$. The sets moved by $\tau_i$ and by $q_j$, $\tau_j$ are disjoint, so $\tau_i$ commutes with both and
+\[ \norm{(1-\tau_i)y_j}=\norm{(\tau_j-1)q_j(1-\tau_i)u}\le2\alpha, \]
+while $\tau_iy_i=-y_i$. In words: $\tau_i$ reverses $y_i$ and hardly moves $y_j$. Hence they are nearly orthogonal,
+\[ 2|\ip{y_i}{y_j}|=|\ip{(1-\tau_i)y_i}{y_j}|=|\ip{y_i}{(1-\tau_i)y_j}|\le2\alpha\norm{y_i} . \]
+By \eqref{len} and \eqref{vi}, $\norm{y_i}\le2\norm{v_i-v}+\norm{(\tau_i-1)v}\le b$ with $b=c_4(1+r)E(v)$. Therefore
+\[ \Bigl\lVert2^{-r}\sum_iy_i\Bigr\rVert^2\le2^{-r}b^2+\alpha b\le c_5(1+r)^22^{-r}E(v)^2 , \]
+and with \eqref{y} we get $\norm{sWv-Wv}\le c_6(1+r)2^{-r/2}E(v)$.
+
+\smallskip\emph{Conclusion.} Altogether $E(Wv)\le c_7(1+r)2^{-r/2}E(v)$ and $\norm{Wv-v}\le c_2(1+r)E(v)$. Now fix $r$ so large that $c_7(1+r)2^{-r/2}\le\frac12$. Then $W$ is one fixed average, and
+\[ E(W^kv)\le2^{-k}E(v),\qquad\norm{W^{k+1}v-W^kv}\le2^{-k}c_2(1+r)E(v). \]
+So $W^kv$ converges to a vector $v_\infty$ with $E(v_\infty)=0$, that is, an invariant one, and $\norm{v_\infty-v}\le2c_2(1+r)E(v)$.
+\end{proof}
+
+\section{More coordinates}
+\begin{proof}[Proof of Theorem~\ref{all}]
+The group $nV$ is defined in the same way with bricks $[p_1]\times\dots\times[p_n]$ in $\C^n$ in place of rectangles. For $n\ge3$ not every partition into bricks arises by halving again and again, as in Brin's definition. But every partition can be refined to one that does: cut
+each brick along the grid of all words of length $\ell$ in every coordinate, $\ell$ at least the length of all the words that occur, first for the source and then for the images. So both descriptions give the same group. The proof in Sections 2--5 then goes through with these remarks.
+
+\emph{Section 2.} Extension holds with the same proof. The exchanges generate $nV$ by the same theorem of Brin \cite[Theorem~1]{Brin10}, and $nV$ is finitely generated \cite[Theorem~1.2]{Quick}; Quick credits finite presentability to Hennig and Matucci. The halves are $X_0=[0]\times\C^{n-1}$ and $X_1=[1]\times\C^{n-1}$.
+
+\emph{Section 3.} Refine the table so that the second words $q$ of the source bricks have equal length, and also the first words $a$ of the image bricks. The four elements $F,F_1,F_2,F_3$ move digits between the first two tapes only. $F_2$ looks at the whole image brick, in all $n$ coordinates, and $F,F_1,F_3$ do not look at
+the other tapes. So on the tapes $3,\dots,n$ the word \eqref{word} does just what $h$ does, and Figure~\ref{tapes} shows the first two.
+
+\emph{Sections 4 and 5.} The addresses $i$, the magnifying elements $T_i$ and the strips $B_i$ concern the first tape only. Nothing else changes.
+\end{proof}
+
+\section{Consequences}
+The first two are standard. The last two use theorems of others from preprints of 2026.
+
+\medskip\noindent\textbf{No Haagerup property.} An infinite group with property~(T) does not have the Haagerup property. So for all $n\ge2$ the answers to Zaremsky's question ``Do the Brin--Thompson groups $nV$ ($n\ge2$) have the Haagerup
+property? Or Property~(T)?'' \cite[Section~2, Problem~7]{Zar} are no and yes. The list already records property~(T) for large $n$. For $2V$ the first half is also asked in Tanner's thesis \cite[Question~4.5.3]{Tanner}.
+
+\medskip\noindent\textbf{Actions on median graphs.} \emph{For $n\ge2$ every action of $nV$ on a connected median graph has bounded orbits.} For $n=2$ this answers Genevois's Problem~9, Question~i) in \cite{OWR}. It is the known step from (T) to property~FW: the distance of two vertices $x,y$ is the number of
+walls that separate them \cite{BC}, so with a base vertex $o$ the maps $f_x$ that send a half-space to $1$ if it contains $x$ and to $0$ otherwise give $F(x)=(f_x-f_o)/\sqrt2\in\ell^2(\text{half-spaces})$ with $\norm{F(x)-F(y)}^2=d(x,y)$, and the group acts on this Hilbert space by affine isometries that extend its action on
+the points $F(x)$. By property~(T) this action has a fixed point (a theorem of Delorme, see \cite{BHV}), so its orbits are bounded. Property FW for all $n\ge2$ was announced before by Sauer and Schesler \cite[p.~3]{SS}, with another proof.
+
+\medskip\noindent\textbf{Not hyperlinear, not sofic.} Fournier-Facio proved in the appendix of \cite{SS}, Corollary~A.5: ``If $nV$ has property~(T), then it is not hyperlinear (in particular not sofic).'' The step rests on a theorem of
+Alekseev, Liu and Thom \cite[Corollary~D]{ALT}. So already $2V$, a finitely presented simple group, is not sofic. Neither is $nV$ for any $n\ge2$: it contains $2V$, acting on two of the coordinates, and subgroups of sofic groups are sofic; the same holds for hyperlinear groups. For large $n$ this is Theorem~1.4 of \cite{SS}.
+
+\medskip\noindent\textbf{Not MF for $n\ge3$.} By \cite[Theorem~A.10]{SS}, also of Fournier-Facio, property~(T) of $nV$ implies that $(n+1)V$ is not MF. So $3V$ is not MF, and neither is $nV$ for any $n\ge3$, since subgroups of MF groups are MF. For large $n$ this is again Theorem~1.4 of \cite{SS}; for $2V$ it gives nothing.
+
+\medskip\noindent These last two consequences use property~(T) only for $2V$, the case that is checked in Lean.
+
+\section{What this builds on, and how it was checked}
+\textbf{The question} is Question~1.3 of Sauer and Schesler. It was open before in several places: in Zaremsky's list, in the Oberwolfach report (Genevois) \cite{OWR}, and in a paper of Fournier-Facio, Wu and Zaremsky, who write that ``as far as we know, the Haagerup and Kazhdan properties are open for $2V$'' \cite[p.~31]{FWZ}.
+Sauer and Schesler were, as far as we know, the first to show that groups of this family can have property~(T). Their proof takes a limit for $n\to\infty$, inspired by Nitsche's proof for $\mathrm{Aut}(F_n)$ \cite{Nitsche}, and is not used here.
+
+\textbf{The steps.} That exchanges generate $nV$ is Brin's theorem \cite{Brin10}. That finitely many are enough is also \cite[Lemma~5.1]{SS}. The argument of Lemma~\ref{gen} is that of Fournier-Facio in the proof of Corollary~A.5 of \cite{SS}, with one exchange in place of two other elements. For Lemma~\ref{copy} the nearest argument in print is by Burillo and
+Cleary \cite[proof of Theorem~5.1]{BC10}: they conjugate one element by the $m$-th power of the baker's map $F$ and get an element with about $2^m$ pieces and length at most $2m+1$. There the element changes one tape only, and the aim is distortion; that $F$ shifts digits from one tape to the other is in
+\cite[Lemma~8.1]{Brin04}. Many commuting elements at a low price were used for property~(T) before, by Kassabov \cite[Cor.~5.6 and the proof of Lemma~7.2]{Kassabov} for blocks of elementary matrices, and commuting pairs of generators by Kaluba, Kielak and Nowak \cite[Lemma~3.6]{KKN} and by Nitsche \cite[p.~5]{Nitsche}. There the number of commuting elements grows with the rank; here the group is fixed and the
+copies inside it grow in number. Step 2 of Lemma~\ref{half} is the proof of the mean ergodic theorem. Near orthogonality of displacements at disjoint places is similar to Lemma~3.4 of \cite{SS} and to Lemma~2 of \cite{Nitsche}; near orthogonality of subspaces, as a source of property~(T), goes back to Dymara and Januszkiewicz \cite{DJ}. The last
+step, a fixed procedure that lowers the energy at a bounded price, is a known criterion; see Kleiner \cite[Theorem~A.1]{Kleiner}, who calls it a very weak version of results of Fisher and Margulis. Searches on 15 and 16 December 2026 found no earlier proof of property~(T) for $2V$, and searches on 16 December none for $nV$ with a stated $n\ge3$; but a search can miss work. On 28 November 2026 Douglas and Mghirbi wrote that ``as far as we know, whether $nV$ is sofic is open for each given $n\ge2$, in particular for $2V$ and $3V$'' \cite[p.~23]{DM}.
+
+\textbf{Not opened} for this text were \cite{Farley}, \cite{DJ}, \cite{Brin05} and \cite{BC}, which we know from quotations, and \cite{Tanner}, which the agents who prepared the Lean package opened. They used the book \cite{BHV} for the definition of property~(T) only; Delorme's theorem is quoted from general knowledge. Numbers of theorems and pages in papers that are on arXiv are those of the arXiv version. No one cited here has approved this paper.
+
+\textbf{How it was found.} The person who directs the project gave the question to the agents and suggested the use of inexpensive replication. The agents found the argument on 14 December 2026. The first versions are in the public record of the repository \cite{Repo}; this text is a shorter version of a preprint there.
+
+\textbf{Lean.} The branch \texttt{palomar/brin-2v-kazhdan} of \cite{Repo} contains a proof in Lean~4 with the library Mathlib that $2V$ has property~(T) as defined in Section~1. There $2V$ is the group of all permutations of $\C\times\C$ that near every point are given by one row $(pu,qv)\mapsto(au,bv)$; as the square is compact, this is the group of Section~2. The proof assumes nothing from the literature. At commit \texttt{3bffdd466} all files compile, the theorem depends only on Lean's three standard axioms,
+and the kernel check \texttt{leanchecker} accepts all modules except the one that only states the theorem, 24 of 25 (\href{https://github.com/SauersML/group-approximation/actions/runs/49864275249}{run 49864275249}, 16 December 2026). The Lean proof follows the plan of Sections 2--5 with some steps changed: it proves itself that finitely many exchanges generate $2V$, it proves Lemma~\ref{gen} by splitting exchanges, it uses averages and an inequality with errors in Lemma~\ref{half} in place of projections, and it works over the
+reals first. The Lean theorem says only that $2V$ has property~(T). The inequality of Theorem~\ref{main} is there only inside the proof, for one generating set and with the largest displacement in place of $E(v)$. So Lean confirms property~(T) of $2V$, not each line printed here. Not in Lean: Theorem~\ref{all} for $n\ge3$, all of Section~7, and that $2V$ is finitely presented and simple.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{ALT} V. Alekseev, J. Liu and A. Thom, \emph{Spectral gap, internality of relative commutants, and non-hyperlinear groups}, \href{https://arxiv.org/abs/2609.37761v2}{arXiv:2609.37761v2} (2026).
+\bibitem{BC} H.-J. Bandelt and V. Chepoi, \emph{Metric graph theory and geometry: a survey}, Contemp. Math. 453 (2008), 49--86.
+\bibitem{BHV} B. Bekka, P. de la Harpe and A. Valette, \emph{Kazhdan's Property (T)}, Cambridge University Press, 2008.
+\bibitem{Brin04} M. G. Brin, \emph{Higher dimensional Thompson groups}, Geom. Dedicata 108 (2004), 163--192, \href{https://arxiv.org/abs/math/0406046}{arXiv:math/0406046}.
+\bibitem{Brin05} M. G. Brin, \emph{Presentations of higher dimensional Thompson groups}, J. Algebra 284 (2005), 520--558.
+\bibitem{Brin10} M. G. Brin, \emph{On the baker's map and the simplicity of the higher dimensional Thompson groups $nV$}, Publ. Mat. 54 (2010), 433--439, \href{https://arxiv.org/abs/0904.2624}{arXiv:0904.2624}.
+\bibitem{BC10} J. Burillo and S. Cleary, \emph{Metric properties of higher-dimensional Thompson's groups}, Pacific J. Math. 248 (2010), 49--62, \href{https://arxiv.org/abs/0810.3926}{arXiv:0810.3926}.
+\bibitem{DM} S. Douglas and N. Mghirbi, \emph{Amenable groups with nearly exponential sofic profile, and quantum channels that need nearly linear memory}, version 1.3.1, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24638226}{doi:10.5281/zenodo.24638226}.
+\bibitem{DJ} J. Dymara and T. Januszkiewicz, \emph{Cohomology of buildings and of their automorphism groups}, Invent. Math. 150 (2002), 579--627.
+\bibitem{Farley} D. S. Farley, \emph{Proper isometric actions of Thompson's groups on Hilbert space}, Int. Math. Res. Not. 2003, no. 45, 2409--2414; corrigendum 2023, no. 3, 2698--2700.
+\bibitem{FWZ} F. Fournier-Facio, X. Wu and M. C. B. Zaremsky, \emph{Abstract twisted Brin--Thompson groups}, \href{https://arxiv.org/abs/2603.24687v2}{arXiv:2603.24687v2} (2026).
+\bibitem{KKN} M. Kaluba, D. Kielak and P. W. Nowak, \emph{On property (T) for $\mathrm{Aut}(F_n)$ and $\mathrm{SL}_n(\mathbb Z)$}, Ann. of Math. 193 (2021), 539--562, \href{https://arxiv.org/abs/1812.03456}{arXiv:1812.03456}.
+\bibitem{Kassabov} M. Kassabov, \emph{Kazhdan constants for $\mathrm{SL}_n(\mathbb Z)$}, Internat. J. Algebra Comput. 15 (2005), 971--995, \href{https://arxiv.org/abs/math/0311487}{arXiv:math/0311487}.
+\bibitem{Kleiner} B. Kleiner, \emph{A new proof of Gromov's theorem on groups of polynomial growth}, J. Amer. Math. Soc. 23 (2010), 815--829, \href{https://arxiv.org/abs/0710.4593}{arXiv:0710.4593}.
+\bibitem{Nitsche} M. Nitsche, \emph{A computer-free property (T) proof for high-rank $\mathrm{Aut}(F_n)$}, Bull. London Math. Soc. 58 (2026), e70334, \href{https://arxiv.org/abs/2312.13917}{arXiv:2312.13917}.
+\bibitem{OWR} \emph{Median Geometry and Applications}, Oberwolfach Report 8/2026, p.~532, Problem 9 (A. Genevois), \href{https://doi.org/10.4171/OWR/2026/8}{doi:10.4171/OWR/2026/8}.
+\bibitem{Quick} M. Quick, \emph{Permutation-based presentations for Brin's higher-dimensional Thompson groups $nV$}, J. Aust. Math. Soc. 116 (2024), 39--67, \href{https://arxiv.org/abs/1901.04409v2}{arXiv:1901.04409v2}.
+\bibitem{Repo} SauersML, \emph{group-approximation}, public repository, \url{https://github.com/SauersML/group-approximation}.
+\bibitem{SS} R. Sauer and E. Schesler, with an appendix by F. Fournier-Facio, \emph{Higher Brin--Thompson groups are Kazhdan}, \href{https://arxiv.org/abs/2610.09524v2}{arXiv:2610.09524v2} (10 October 2026).
+\bibitem{Tanner} O. Tanner, \emph{Topological full groups}, PhD thesis, University of Glasgow, 2024, p.~87, \url{https://theses.gla.ac.uk/84586/}.
+\bibitem{Zar} M. C. B. Zaremsky, \emph{Some open problems}, version of 8 October 2026, \url{https://zaremsky.github.io/open_problems.pdf}, \href{https://web.archive.org/web/20261130033414/https://zaremsky.github.io/open_problems.pdf}{archived copy} of 30 November 2026.
+\end{thebibliography}
+\end{document}
