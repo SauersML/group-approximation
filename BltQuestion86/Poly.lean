@@ -64,7 +64,7 @@ theorem stable_of_submodule (f : A →ₗ[ZMod 2] A) :
     letI := polyModule f; ∀ (P : Submodule (ZMod 2)[X] A), ∀ x ∈ P.toAddSubgroup,
       f x ∈ P.toAddSubgroup := by
   intro P x hx
-  letI := polyModule f
+  let _ := polyModule f
   rw [← X_smul_eq f x]
   exact P.smul_mem X hx
 
@@ -73,7 +73,7 @@ theorem exists_finite_quotient (f : A →ₗ[ZMod 2] A) {S : Set A} (hS : S.Fini
     (hgen : ∀ P : AddSubgroup A, (∀ x ∈ P, f x ∈ P) → S ⊆ P → P = ⊤)
     (N : AddSubgroup A) (hN : ∀ x ∈ N, f x ∈ N) {y : A} (hy : y ∉ N) :
     ∃ N' : AddSubgroup A, N ≤ N' ∧ (∀ x ∈ N', f x ∈ N') ∧ y ∉ N' ∧ Finite (A ⧸ N') := by
-  letI := polyModule f
+  let _ := polyModule f
   have hspan : Submodule.span (ZMod 2)[X] S = ⊤ := by
     have h := hgen (Submodule.span (ZMod 2)[X] S).toAddSubgroup (stable_of_submodule f _)
       Submodule.subset_span
@@ -175,7 +175,7 @@ theorem exists_finite_quotient (f : A →ₗ[ZMod 2] A) {S : Set A} (hS : S.Fini
 theorem finite_of_stable (f : A →ₗ[ZMod 2] A) {S : Set A} (hS : S.Finite) (C : AddSubgroup A)
     (hC : ∀ x ∈ C, f x = 0)
     (hgen : ∀ P : AddSubgroup A, (∀ x ∈ P, f x ∈ P) → S ⊆ P → C ≤ P) : Finite C := by
-  letI := polyModule f
+  let _ := polyModule f
   have hst : ∀ x ∈ C, f x ∈ C := fun x hx => by rw [hC x hx]; exact C.zero_mem
   have hle : toSub f C hst ≤ Submodule.span (ZMod 2)[X] S := fun x hx =>
     hgen (Submodule.span (ZMod 2)[X] S).toAddSubgroup (stable_of_submodule f _)

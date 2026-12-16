@@ -94,7 +94,7 @@ theorem ff_ee (k : ℕ) : ff k ee = 1 := by
 
 theorem ff_gg_ne (k : ℕ) : ff k (E.cz (gg 0)) ≠ 1 := fun h => by
   have h1 : co k (gg 0) = 0 := congrArg E.z h
-  rw [co_gg, if_pos (Nat.zero_le k)] at h1
+  rw [co_gg, ite_eq_left (Nat.zero_le k)] at h1
   exact one_ne_zero h1
 
 /-- On a given word, for large `k`, the maps `ff k` behave like a homomorphism. -/
@@ -126,11 +126,12 @@ theorem action_bound {n : ℕ} (ψ : G →* Equiv.Perm (Fin n)) :
     rw [E.tp_zpow, E.tp_i, smul_eq_mul, mul_one]
   have h2 : ψ (E.cz (gg k)) = 1 := by
     rw [← gg_comm k hu]
-    simp only [map_mul, map_inv, h1, one_mul, inv_one, mul_one, mul_inv_cancel]
+    simp only [map_mul, map_inv, h1, one_mul, inv_one, mul_one, mul_inv_cancel_right,
+      mul_inv_cancel]
   -- `gg 0 - gg k` is a commutator with `e`
   let y : G := ⟨∑ l ∈ Finset.range k, single (rr l : ℤ) (1, 0), 0, 0⟩
   have h3 : y * ee * y⁻¹ * ee⁻¹ = E.cz (gg 0 - gg k) := by
-    rw [E.comm_eq rfl rfl]
+    rw [E.comm_eq (p := y) (q := ee) rfl rfl]
     exact congrArg E.cz (comm_ee k)
   have h4 : (E.cz (gg 0) : G) = y * ee * y⁻¹ * ee⁻¹ * E.cz (gg k) := by
     rw [h3, ← E.cz_add, sub_add_cancel]

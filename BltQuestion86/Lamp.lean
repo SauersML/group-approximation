@@ -69,7 +69,9 @@ theorem exists_lamp_quotient [Module (ZMod 2) V] [Finite V] {m : ℤ} (hm : m �
       induction n with
       | zero =>
         intro a h3 h4 v
-        exact hSP ⟨(a, v), ⟨⟨by omega, by omega⟩, Set.mem_univ _⟩, rfl⟩
+        have h5 : (0 : ℤ) ≤ a := by omega
+        have h6 : a < 2 * m.natAbs := by omega
+        exact hSP ⟨(a, v), ⟨⟨h5, h6⟩, Set.mem_univ _⟩, rfl⟩
       | succ n ih =>
         intro a h3 h4 v
         push_cast at h3 h4
@@ -200,7 +202,7 @@ theorem isLERF_lamp [Module (ZMod 2) V] [Finite V] [Subsingleton M] [Module (ZMo
   have hconj : ∀ u ∈ H, ∀ x ∈ N, sh u.i x ∈ N := by
     intro u hu x hx
     have h := H.mul_mem (H.mul_mem hu hx) (H.inv_mem hu)
-    rw [E.conj_eq u rfl] at h
+    rw [E.conj_eq u (q := (⟨x, 0, 0⟩ : E φ)) rfl] at h
     exact (hmem H (p := ⟨sh u.i x, _, 0⟩) rfl).2 h
   have hyN : (g * s ^ (-j)).x ∉ N := fun h => by
     have h1 := H.mul_mem ((hmem H hj).1 h) (H.zpow_mem hs j)

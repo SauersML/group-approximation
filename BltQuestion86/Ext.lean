@@ -51,10 +51,10 @@ theorem sh_apply (i : I) (x : I →₀ V) (a : I) : sh i x a = x (a - i) := by
   classical
   induction x using Finsupp.induction_linear with
   | zero => rw [map_zero]; rfl
-  | add f g hf hg => rw [map_add, Finsupp.add_apply, Finsupp.add_apply, hf, hg]
+  | add f g hf hg => rw [map_add, add_apply, add_apply, hf, hg]
   | single b v =>
     rw [sh_single, Finsupp.single_apply, Finsupp.single_apply]
-    exact if_congr eq_sub_iff_add_eq'.symm rfl rfl
+    exact if_congr sub_eq_iff_eq_add'.symm rfl rfl
 
 /-- The biadditive form `β x y = ∑ φ (b - a) (x a) (y b)`. -/
 noncomputable def beta (φ : I → V →+ V →+ M) : (I →₀ V) →+ (I →₀ V) →+ M :=
@@ -77,20 +77,36 @@ theorem beta_sh_sh (φ : I → V →+ V →+ M) (i : I) (x y : I →₀ V) :
     | single b w =>
       rw [sh_single, sh_single, beta_single, beta_single, add_sub_add_left_eq_sub]
 
+theorem biadd_eq_sum (B : (I →₀ V) →+ (I →₀ V) →+ M) (x y : I →₀ V) :
+    B x y = ∑ a ∈ x.support, ∑ b ∈ y.support, B (single a (x a)) (single b (y b)) := by
+  have hx : ∑ a ∈ x.support, single a (x a) = x := Finsupp.sum_single x
+  have hy : ∑ b ∈ y.support, single b (y b) = y := Finsupp.sum_single y
+  calc B x y = B (∑ a ∈ x.support, single a (x a)) y := by rw [hx]
+    _ = ∑ a ∈ x.support, B (single a (x a)) y := by
+      rw [map_sum B, AddMonoidHom.finsetSum_apply]
+    _ = _ := Finset.sum_congr rfl fun a _ => by
+      calc B (single a (x a)) y = B (single a (x a)) (∑ b ∈ y.support, single b (y b)) := by
+            rw [hy]
+        _ = _ := map_sum _ _ _
+
 theorem beta_eq_sum (φ : I → V →+ V →+ M) (x y : I →₀ V) :
     beta φ x y = ∑ a ∈ x.support, ∑ b ∈ y.support, φ (b - a) (x a) (y b) := by
-  conv_lhs => rw [← Finsupp.sum_single x, ← Finsupp.sum_single y]
-  simp only [Finsupp.sum, map_sum, AddMonoidHom.finset_sum_apply, beta_single]
+  rw [biadd_eq_sum (beta φ) x y]
+  exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => beta_single φ a b _ _
 
 theorem beta_sh_right (φ : I → V →+ V →+ M) (q : I) (x y : I →₀ V) :
     beta φ x (sh q y) = ∑ a ∈ x.support, ∑ b ∈ y.support, φ (q + b - a) (x a) (y b) := by
-  conv_lhs => rw [← Finsupp.sum_single x, ← Finsupp.sum_single y]
-  simp only [Finsupp.sum, map_sum, AddMonoidHom.finset_sum_apply, sh_single, beta_single]
+  refine (biadd_eq_sum ((beta φ).compl₂ (sh q)) x y).trans
+    (Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_)
+  change beta φ (single a (x a)) (sh q (single b (y b))) = _
+  rw [sh_single, beta_single]
 
 theorem beta_sh_left (φ : I → V →+ V →+ M) (q : I) (x y : I →₀ V) :
     beta φ (sh q x) y = ∑ a ∈ x.support, ∑ b ∈ y.support, φ (b - (q + a)) (x a) (y b) := by
-  conv_lhs => rw [← Finsupp.sum_single x, ← Finsupp.sum_single y]
-  simp only [Finsupp.sum, map_sum, AddMonoidHom.finset_sum_apply, sh_single, beta_single]
+  refine (biadd_eq_sum ((beta φ).comp (sh q)) x y).trans
+    (Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_)
+  change beta φ (sh q (single a (x a))) (single b (y b)) = _
+  rw [sh_single, beta_single]
 
 /-- Push a finitely supported function forward along `f` and apply `g` to its values. -/
 noncomputable def push (f : I →+ J) (g : V →+ V') : (I →₀ V) →+ (J →₀ V') :=

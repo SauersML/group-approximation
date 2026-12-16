@@ -62,10 +62,9 @@ def rr (k : ℕ) : ℕ := (k + 2) * aa k
 theorem four_rr (k : ℕ) : 4 * rr k = aa (k + 1) := by rw [rr, aa_succ]; ring
 
 theorem rr_mono {k l : ℕ} (h : k ≤ l) : rr k ≤ rr l := by
-  have := aa_mono (Nat.succ_le_succ h)
+  have := aa_mono (show k + 1 ≤ l + 1 by omega)
   have h1 := four_rr k
   have h2 := four_rr l
-  simp only [Nat.succ_eq_add_one] at this
   omega
 
 theorem aa_le_rr (k : ℕ) : aa k ≤ rr k := Nat.le_mul_of_pos_left _ (by omega)
@@ -74,10 +73,9 @@ theorem rr_pos (k : ℕ) : 0 < rr k := Nat.mul_pos (by omega) (aa_pos k)
 
 theorem rr_lt {k l : ℕ} (h : k < l) : rr k < rr l := by
   have h1 := four_rr k
-  have h2 := aa_mono (Nat.succ_le_of_lt h)
+  have h2 := aa_mono (show k + 1 ≤ l from h)
   have h3 := rr_pos k
   have h4 := aa_le_rr l
-  simp only [Nat.succ_eq_add_one] at h2
   omega
 
 /-- `y` is one of the positions `(i + 1) aa j + i`, `i ≤ j ≤ k`. -/
@@ -125,19 +123,19 @@ theorem neg_zero_of_small {k : ℕ} {y : ℤ} (h0 : 0 ≤ y) (h1 : 4 * y < 3 * a
   have hp := rr_pos k
   rcases h0.eq_or_lt with rfl | h0
   · constructor
-    · refine if_neg fun h => ?_
+    · refine ite_eq_right fun h => ?_
       rw [neg_zero, Int.zero_emod] at h
       exact lt_irrefl _ h.bound.1
-    · refine if_neg fun h => ?_
+    · refine ite_eq_right fun h => ?_
       rw [neg_zero, Int.zero_emod] at h
       omega
   · have hy : y < aa (k + 1) := by omega
     constructor
-    · refine if_neg fun h => ?_
+    · refine ite_eq_right fun h => ?_
       rw [neg_emod h0 hy] at h
       have := h.bound.2
       omega
-    · refine if_neg fun h => ?_
+    · refine ite_eq_right fun h => ?_
       rw [neg_emod h0 hy] at h
       omega
 
@@ -151,24 +149,24 @@ theorem th_of_ne {k : ℕ} {y : ℤ} (h0 : 0 ≤ y) (h1 : y < aa (k + 1)) (h : y
     th k y = 0 := by
   unfold th
   rw [Int.emod_eq_of_lt h0 h1]
-  exact if_neg h
+  exact ite_eq_right h
 
 theorem th_rr (l k : ℕ) : th l (rr k : ℤ) = if l = k then 1 else 0 := by
   rcases lt_trichotomy l k with h | rfl | h
-  · rw [if_neg h.ne]
-    refine if_neg fun h' => ?_
+  · rw [ite_eq_right h.ne]
+    refine ite_eq_right fun h' => ?_
     have hd : (aa (l + 1) : ℤ) ∣ (rr k : ℤ) :=
       Int.natCast_dvd_natCast.2
         ((aa_dvd (Nat.succ_le_of_lt h) : aa (l + 1) ∣ aa k).trans (Dvd.intro_left (k + 2) rfl))
     rw [Int.emod_eq_zero_of_dvd hd] at h'
     have := rr_pos l
     omega
-  · rw [if_pos rfl]
-    refine if_pos (Int.emod_eq_of_lt (by omega) ?_)
+  · rw [ite_eq_left rfl]
+    refine ite_eq_left (Int.emod_eq_of_lt (by omega) ?_)
     have := four_rr l
     have := rr_pos l
     omega
-  · rw [if_neg h.ne']
+  · rw [ite_eq_right h.ne']
     have h1 := rr_lt h
     have h2 := four_rr l
     exact th_of_ne (by omega) (by omega) (by omega)
@@ -191,7 +189,7 @@ theorem bb_eventually (n : ℤ) : ∃ c, ∀ k, n.natAbs ≤ k → bb k n = c :=
     have h1 := two_mul_lt_aa k
     have h2 := aa_le_rr k
     have h3 := four_rr k
-    rw [bb_of_small h (by omega)]
+    rw [bb_of_small (k := k) h (by omega)]
     have hiff : IsPos k n ↔ IsPos n.natAbs n := by
       constructor
       · rintro ⟨j, -, i, hi, hn⟩
@@ -236,16 +234,15 @@ theorem key_one (hkl : k ≤ l) (hD : D ≤ k) (h1 : δ ≤ D) (h2 : -(D : ℤ) 
   obtain ⟨h3, h4⟩ := key_range (δ := δ) hD (by omega) (by omega)
   have h5 := rr_mono hkl
   have h6 := four_rr l
-  rw [bb_of_small h3.le (by omega)]
+  rw [bb_of_small (k := l) h3.le (by omega)]
   refine if_congr ⟨?_, ?_⟩ rfl rfl
   · rintro ⟨j, -, i, hi, hy⟩
     have hb := pos_bound hi
     have h8 : aa k ≤ (D + 1) * aa k := Nat.le_mul_of_pos_left _ (by omega)
     rcases lt_trichotomy j k with h | rfl | h
     · exfalso
-      have h9 := aa_mono (Nat.succ_le_of_lt h)
+      have h9 := aa_mono (show j + 1 ≤ k from h)
       have h10 := four_rr j
-      simp only [Nat.succ_eq_add_one] at h9
       omega
     · rcases lt_trichotomy i D with h | rfl | h
       · exfalso
@@ -260,10 +257,9 @@ theorem key_one (hkl : k ≤ l) (hD : D ≤ k) (h1 : δ ≤ D) (h2 : -(D : ℤ) 
             _ ≤ (i + 1) * aa j := Nat.mul_le_mul_right _ (by omega)
         omega
     · exfalso
-      have h9 := aa_mono (Nat.succ_le_of_lt h)
+      have h9 := aa_mono (show k + 1 ≤ j from h)
       have h10 := four_rr k
       have h11 : aa j ≤ (i + 1) * aa j := Nat.le_mul_of_pos_left _ (by omega)
-      simp only [Nat.succ_eq_add_one] at h9
       omega
   · rintro rfl
     exact ⟨k, hkl, D, hD, by push_cast; ring⟩

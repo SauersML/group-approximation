@@ -101,7 +101,7 @@ theorem firstLetter_mul (i : Fin 2) (x : FreeGroup (Fin 2)) (hx : firstLetter x 
       · rfl
       · exact absurd h2 (by decide)
     change List.head? (if i = a.1 ∧ true = !a.2 then l else (i, true) :: a :: l) = _
-    rw [if_neg h1]
+    rw [ite_eq_right h1]
     rfl
 
 /-- The free group on two generators is not amenable. -/

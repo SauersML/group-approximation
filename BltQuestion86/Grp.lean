@@ -72,7 +72,7 @@ theorem co_ph (l : ℕ) (n : ℤ) (v w : VV) :
     co l (ph n v w) = v.1 * w.1 * bb l n + v.1 * w.2 * th l (-n) := rfl
 
 /-- The sequence that is `0` below `k` and `1` from `k` on. -/
-def gg (k : ℕ) : evs := ⟨fun l => if k ≤ l then 1 else 0, ⟨1, k, fun _ h => if_pos h⟩⟩
+def gg (k : ℕ) : evs := ⟨fun l => if k ≤ l then 1 else 0, ⟨1, k, fun _ h => ite_eq_left h⟩⟩
 
 theorem co_gg (l k : ℕ) : co l (gg k) = if k ≤ l then 1 else 0 := rfl
 
@@ -115,7 +115,7 @@ theorem core {x : ℤ →₀ VV} {D k : ℕ} {lo hi : ℤ} (hlo : (x lo).1 ≠ 0
           ⟨-c, by linear_combination -hc⟩,
         th_congr (n := -(b - ((((D + 1) * aa k : ℕ) : ℤ) + a))) (n' := -(b - a))
           ⟨c, by linear_combination hc⟩]
-    rw [e1, e2, sub_self, if_neg (by omega)]
+    rw [e1, e2, sub_self, ite_eq_right (by omega)]
   · have e2 : co l (beta ph (sh (((D + 1) * aa k : ℕ) : ℤ) x) x) = 0 := by
       rw [beta_sh_left]
       simp only [map_sum]
@@ -137,11 +137,11 @@ theorem core {x : ℤ →₀ VV} {D k : ℕ} {lo hi : ℤ} (hlo : (x lo).1 ≠ 0
         ring
       rw [co_ph, e, hk.2.2, mul_zero, add_zero]
       by_cases ha0 : (x a).1 = 0
-      · rw [ha0, zero_mul, zero_mul, if_neg]
+      · rw [ha0, zero_mul, zero_mul, ite_eq_right]
         rintro ⟨rfl, -⟩
         exact hlo ha0
       by_cases hb0 : (x b).1 = 0
-      · rw [hb0, mul_zero, zero_mul, if_neg]
+      · rw [hb0, mul_zero, zero_mul, ite_eq_right]
         rintro ⟨-, rfl⟩
         exact hhi hb0
       have h3 := hrange a ha0
@@ -153,13 +153,13 @@ theorem core {x : ℤ →₀ VV} {D k : ℕ} {lo hi : ℤ} (hlo : (x lo).1 ≠ 0
       exact hD
     have hmem : ∀ a, (x a).1 ≠ 0 → a ∈ x.support := fun a ha =>
       Finsupp.mem_support_iff.2 fun e => ha (by rw [e]; rfl)
-    rw [e2, sub_zero, beta_sh_right, if_pos h]
+    rw [e2, sub_zero, beta_sh_right, ite_eq_left h]
     simp only [map_sum]
     rw [Finset.sum_eq_single_of_mem lo (hmem _ hlo) fun a ha hne =>
-        Finset.sum_eq_zero fun b hb => by rw [hterm a ha b hb, if_neg fun h' => hne h'.1],
+        Finset.sum_eq_zero fun b hb => by rw [hterm a ha b hb, ite_eq_right fun h' => hne h'.1],
       Finset.sum_eq_single_of_mem hi (hmem _ hhi) fun b hb hne => by
-        rw [hterm _ (hmem _ hlo) b hb, if_neg fun h' => hne h'.2],
-      hterm _ (hmem _ hlo) _ (hmem _ hhi), if_pos ⟨rfl, rfl⟩]
+        rw [hterm _ (hmem _ hlo) b hb, ite_eq_right fun h' => hne h'.2],
+      hterm _ (hmem _ hlo) _ (hmem _ hhi), ite_eq_left ⟨rfl, rfl⟩]
 
 /-- The group of the main theorem. -/
 abbrev G : Type := E ph
@@ -178,7 +178,7 @@ theorem gg_comm (k : ℕ) {u : G} (hu : u.i = aa k) :
     intro a ha
     by_contra h
     refine ha ?_
-    rw [Finsupp.single_apply, if_neg fun e => h e.symm]
+    rw [Finsupp.single_apply, ite_eq_right h]
     rfl
   have h2 : ((single 0 (1, 0) : ℤ →₀ VV) 0).1 ≠ 0 := by
     rw [Finsupp.single_eq_same]
@@ -191,7 +191,7 @@ theorem gg_comm (k : ℕ) {u : G} (hu : u.i = aa k) :
       rw [h3 a ha, h3 b hb]
       omega
   rw [zero_add, one_mul] at h
-  rw [E.comm_conj rfl, hu]
+  rw [E.comm_conj (p := dd) rfl u, hu]
   exact congrArg E.cz h
 
 theorem beta_dd_ee (k : ℕ) :
@@ -235,13 +235,13 @@ theorem mem_of_steps (P : AddSubgroup evs) {k₀ : ℕ} (hP : ∀ k, k₀ ≤ k 
       intro k hk z h1 h2
       have h3 : z - co k z • (gg k - gg (k + 1)) ∈ P := by
         refine ih (k + 1) (by omega) _ (fun l hl => ?_) fun l hl => ?_
-        · rw [map_sub, co_smul, map_sub, co_gg, co_gg, if_neg (show ¬ k + 1 ≤ l by omega),
+        · rw [map_sub, co_smul, map_sub, co_gg, co_gg, ite_eq_right (show ¬ k + 1 ≤ l by omega),
             sub_zero]
           split_ifs with h
           · rw [show l = k by omega, mul_one, sub_self]
           · rw [mul_zero, sub_zero, h1 l (by omega)]
-        · rw [map_sub, co_smul, map_sub, co_gg, co_gg, if_pos (show k ≤ l by omega),
-            if_pos (show k + 1 ≤ l by omega), sub_self, mul_zero, sub_zero, h2 l (by omega)]
+        · rw [map_sub, co_smul, map_sub, co_gg, co_gg, ite_eq_left (show k ≤ l by omega),
+            ite_eq_left (show k + 1 ≤ l by omega), sub_self, mul_zero, sub_zero, h2 l (by omega)]
       have h4 := P.add_mem h3
         (ZMod.smul_mem (P.sub_mem (hP k hk) (hP (k + 1) (by omega))) (co k z))
       rwa [sub_add_cancel] at h4
@@ -255,7 +255,7 @@ theorem closure_eq_top : Subgroup.closure ({E.tp 1, dd, ee} : Set G) = ⊤ := by
     Subgroup.subset_closure (by simp)
   have he : ee ∈ Subgroup.closure ({E.tp 1, dd, ee} : Set G) :=
     Subgroup.subset_closure (by simp)
-  generalize Subgroup.closure ({E.tp 1, dd, ee} : Set G) = P at ht hd he
+  generalize Subgroup.closure ({E.tp 1, dd, ee} : Set G) = P at ht hd he ⊢
   have htn : ∀ n : ℤ, (E.tp n : G) ∈ P := fun n => by
     have h := P.zpow_mem ht n
     rwa [E.tp_zpow, smul_eq_mul, mul_one] at h
@@ -282,7 +282,7 @@ theorem closure_eq_top : Subgroup.closure ({E.tp 1, dd, ee} : Set G) = ⊤ := by
       (⟨single a v, 0, 0⟩ : G) ∈ P := by
     intro a v h
     have h1 := hconj _ (htn a) _ h
-    rw [E.conj_eq _ rfl] at h1
+    rw [E.conj_eq (E.tp a) (q := (⟨single 0 v, 0, 0⟩ : G)) rfl] at h1
     have e : sh (E.tp a : G).i (⟨single 0 v, 0, 0⟩ : G).x = single a v := by
       change sh a (single 0 v) = single a v
       rw [sh_single, add_zero]
@@ -315,6 +315,6 @@ theorem closure_eq_top : Subgroup.closure ({E.tp 1, dd, ee} : Set G) = ⊤ := by
   exact P.mul_mem (hz _ _ _ (hx p.x)) (htn p.i)
 
 theorem fg_G : Group.FG G :=
-  Group.fg_iff.2 ⟨_, closure_eq_top, by simp⟩
+  Group.fg_iff.2 ⟨_, closure_eq_top, Set.toFinite _⟩
 
 end BltQuestion86
