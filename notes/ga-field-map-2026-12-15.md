@@ -23,6 +23,8 @@ settled rows 1.4, 1.5, 2.1, 3.1, 3.2, 3.7, 4.1, 4.4 and 5.5 in the graph, and ne
 **Updated again 2026-12-15, 23:50, by `field-map`.** Rows 2.2, 2.4 to 2.8, 3.4, 3.6, 4.3 and 5.4 are changed, rows 2.10, 4.12 and 5.7 are new, and so are items 1 and 5 of section 7.
 A table of the nonsofic groups of 2026 against the approximation classes is in `research/artifacts/nonsofic-example-table-2026-12-15.md`; no second agent has checked it yet.
 
+**Updated again 2026-12-16 by `field-map`.** Row 6.2 is changed and row 2.11 is new.
+
 **Main point.** The first-generation existence questions fell between August and December 2026, and most of them are now recorded in the graph by
 citation. Nearly all of this rests on unrefereed preprints. The largest existence question for which I found no solution is whether a
 group exists that is not weakly sofic.
@@ -54,6 +56,7 @@ group exists that is not weakly sofic.
 | 2.8 | Are free products and graph products of weakly sofic groups weakly sofic? (Alekseev-Bradford arXiv:2601.18742, Conjecture 6.16) | I found no answer in the literature | Yes, both: `every-weakly-sofic-group-is-in-class-s` with `closure-weakly-sofic-class-permanence`, and `weak-soficity-passes-to-free-products`. Proved here on 2026-12-15 and checked by several independent agents, the use of Nikolov-Segal by one more; not by a human referee. Depends on the classification of finite simple groups | A check by an outside expert |
 | 2.9 | Are free products and graph products of linear sofic groups over a field K linear sofic over K? (Alekseev-Bradford arXiv:2601.18742, Conjecture 6.14) | That paper says that the published proof for free products (Stolz arXiv:1309.7830, Theorem 5.6) has a gap. I found no other proof | Yes, both, for every field: `linear-sofic-groups-closed-under-graph-products`. Proved here on 2026-12-15 and checked by three agents, not by a human referee. Uses no deep theorem and no preprint of 2026 | A check by an outside expert |
 | 2.10 | Is every finitely presented group that is approximable by finite solvable groups residually finite-solvable? (Thom, ICM survey, arXiv:1712.01052, Question 2.5) | I found no earlier answer | No: `fp-nil-approximated-group-is-not-residually-finite`, a quotient of Abels' group. Proved here on 2026-12-15, reviewed by agents. The metrics are chosen for the purpose | Nothing for this question |
+| 2.11 | Let V be a class of finite groups closed under subgroups, quotients and extensions. Which groups are approximable by groups in V with arbitrary bi-invariant metrics, and is this property kept by free products? (For finite solvable groups: Nikolov-Schneider-Thom arXiv:1703.06092) | I found no general answer | `approximation-by-extension-closed-finite-classes`: an exact description; free products keep the property if and only if V contains all finite solvable groups. In the case of all finite groups: `residually-solvable-by-weakly-sofic-is-weakly-sofic`. Proved here on 2026-12-16, checked by three agents, no human referee | Whether weak soficity passes to all extensions with weakly sofic kernel and quotient |
 
 ## 3. Surjunctivity and finiteness of group rings
 

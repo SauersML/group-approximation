@@ -1,0 +1,26 @@
+---
+rg: 2
+id: residually-solvable-by-weakly-sofic-is-weakly-sofic
+kind: claim
+title: An extension of a weakly sofic group by a residually solvable kernel, or by a finitely generated residually finite kernel, is weakly sofic
+distinct_from:
+  closure-weakly-sofic-class-permanence: that has an arbitrary weakly sofic kernel and a residually finite or amenable quotient; this has an arbitrary weakly sofic quotient and a restricted kernel.
+  every-weakly-sofic-group-is-in-class-s: that describes the weakly sofic groups; this is a closure property, proved from that description.
+---
+
+**Statement.** Let `K` be a normal subgroup of a group `E` such that `E/K` is weakly sofic. If `K` is residually solvable, or if `K` is finitely generated and residually finite, then `E` is weakly sofic.
+
+Here `K` is residually solvable if the intersection of its derived series is trivial. This covers abelian, solvable and free kernels of any rank.
+
+**Examples.**
+
+- *Wreath products over arbitrary actions.* Let `G` be weakly sofic, let `G` act on a set `I`, and let `A` be residually solvable, for example abelian. Then the restricted and the unrestricted generalized wreath products of `A` by `G` over `I`, and the free wreath product (free product of copies of `A` over `I`, extended by `G`), are weakly sofic. No condition on the action is needed. For arbitrary weakly sofic `A`
+  Alekseev--Bradford, arXiv:2601.18742, Theorem 6.17 (a) and (b), assume that the action is sofic, and for the free wreath product also their Conjecture 6.16 (a).
+- *Compare soficity.* For sofic groups the statement is false already for abelian kernels and residually finite quotients: `kun-thom-nonsofic-wreath`, given a preprint of 2026.
+
+**What it rests on.** If `E/K` is a quotient known to be in the class `S`, for example a sofic group, then no deep theorem is used. For an arbitrary weakly sofic `E/K` the proof uses the theorem of Nikolov--Segal, and so the classification of finite simple groups.
+
+**Literature.** The reduction from finitely generated residually finite kernels to finite kernels is Arzhantseva--Gal, arXiv:1312.7682, Theorem 1; with their Lemma 2 it gives the case of split extensions. We found the non-split case and residually solvable kernels in no source (web searches and arXiv listings, 2026-12-15 and 16; MathSciNet was not searched).
+Glebsky, Rev. Mat. Iberoam. 39 (2023), 1097--1104, Theorem 1.1, has the roles exchanged: there the kernel is weakly sofic and the quotient is residually finite. For soficity the case of a finite cyclic kernel and a sofic quotient is Question 4.1 of Arzhantseva--Berlai--Finn-Sell--Glebsky, arXiv:1802.04688; this page treats only the weakly sofic analogue.
+
+**Not decided here.** Whether weak soficity passes to extensions with arbitrary weakly sofic kernel and quotient. Glebsky (2023), Section 7, asks this for a sofic quotient.
