@@ -342,7 +342,8 @@ noncomputable def diag : Equiv.Perm Point →* Equiv.Perm Quad :=
 theorem diag_apply (q : Equiv.Perm Point) (v : Quad) (r : Fin 4) :
     diag q v r = if r = 3 then tr q (v r) else v r := rfl
 
-theorem diag_three (q : Equiv.Perm Point) (v : Quad) : diag q v 3 = tr q (v 3) := if_pos rfl
+theorem diag_three (q : Equiv.Perm Point) (v : Quad) : diag q v 3 = tr q (v 3) :=
+  (diag_apply q v 3).trans (if_pos rfl)
 
 theorem diag_ne (q : Equiv.Perm Point) (v : Quad) {r : Fin 4} (h : r ≠ 3) : diag q v r = v r :=
   if_neg h
@@ -551,7 +552,7 @@ theorem tr_localFns {n : ℕ} {q : Equiv.Perm Point} (hq : q ∈ Subgroup.closur
     ((mem_stab.mp (closure_le_stab_near n (Subgroup.inv_mem _ hq)) y y').mpr h)
 
 /-- The group of the example. -/
-def modelGroup : Subgroup (Equiv.Perm Quad) :=
+noncomputable def modelGroup : Subgroup (Equiv.Perm Quad) :=
   Subgroup.closure (Set.range famH ∪ Set.range famK)
 
 theorem famH_mem_model (i : Fin 6) : famH i ∈ modelGroup :=
@@ -746,10 +747,57 @@ theorem countable_closure {G : Type} [Group G] {S : Set G} (hS : S.Countable) :
   classical
   have h0 : Countable S := hS.to_subtype
   have h1 : Function.Surjective (FreeGroup.mk : List (S × Bool) → FreeGroup S) :=
-    fun x => ⟨x.toWord, FreeGroup.mk_toWord⟩
+    Quot.mk_surjective
   have h2 : Countable (FreeGroup S) := h1.countable
   rw [FreeGroup.closure_eq_range]
   exact (MonoidHom.rangeRestrict_surjective _).countable
+
+/-- The families of the example can be given in a larger group. -/
+theorem exists_example_of {K : Type} [Group K] (H : Subgroup K) (hH : Countable H)
+    (hfin : HasFiniteImages H) {h : Fin 6 → K} {k t : Fin 3 → K} {g : K} (hh : ∀ i, h i ∈ H)
+    (hk : ∀ i, k i ∈ H) (ht : ∀ j, t j ∈ H) (hg : g ∈ H) (ho : ∀ i, h i ^ 29 = 1)
+    (hc : CentralFamily h) (ko : ∀ i, k i ^ 29 = 1) (kc : CentralFamily k)
+    (htk : ∀ j, t j ∈ Subgroup.closure (Set.range k))
+    (hkt : ∀ i, k i ∈ Subgroup.closure (Set.range t))
+    (hth : ∀ j i, t j * h i * (t j)⁻¹ ∈ Subgroup.closure (Set.range h))
+    (htg : t 0 * g * (t 0)⁻¹ ∈ Subgroup.closure (Set.range h))
+    (hn : g ∉ Subgroup.closure (Set.range h)) :
+    ∃ (G : Type) (_ : Group G) (_ : Countable G), HasFiniteImages G ∧
+      ∃ (h : Fin 6 → G) (k t : Fin 3 → G) (g : G),
+        (∀ i, h i ^ 29 = 1) ∧ CentralFamily h ∧ (∀ i, k i ^ 29 = 1) ∧ CentralFamily k ∧
+        (∀ j, t j ∈ Subgroup.closure (Set.range k)) ∧
+        (∀ i, k i ∈ Subgroup.closure (Set.range t)) ∧
+        (∀ j i, t j * h i * (t j)⁻¹ ∈ Subgroup.closure (Set.range h)) ∧
+        t 0 * g * (t 0)⁻¹ ∈ Subgroup.closure (Set.range h) ∧
+        g ∉ Subgroup.closure (Set.range h) := by
+  have lift : ∀ {m : ℕ} {f : Fin m → K} (hf : ∀ i, f i ∈ H),
+      CentralFamily f → CentralFamily fun i => (⟨f i, hf i⟩ : H) := by
+    intro m f hf e i j hij
+    exact ⟨Subtype.ext (e i j hij).1.eq, Subtype.ext (e i j hij).2.eq⟩
+  have pow : ∀ {x : K} (hx : x ∈ H), x ^ 29 = 1 → (⟨x, hx⟩ : H) ^ 29 = 1 := fun hx e =>
+    Subtype.ext ((SubmonoidClass.coe_pow _ 29).trans e)
+  exact ⟨H, inferInstance, hH, hfin, fun i => ⟨h i, hh i⟩, fun i => ⟨k i, hk i⟩,
+    fun j => ⟨t j, ht j⟩, ⟨g, hg⟩, fun i => pow (hh i) (ho i), lift hh hc,
+    fun i => pow (hk i) (ko i), lift hk kc, fun j => mem_closure_of_coe (htk j),
+    fun i => mem_closure_of_coe (hkt i), fun j i => mem_closure_of_coe (hth j i),
+    mem_closure_of_coe htg, fun e => hn (map_mem_closure H.subtype e)⟩
+
+theorem mem_of_conj_mem {K : Type} [Group K] {H : Subgroup K} {t g : K} (ht : t ∈ H)
+    (h : t * g * t⁻¹ ∈ H) : g ∈ H := by
+  have h1 := H.mul_mem (H.mul_mem (H.inv_mem ht) h) ht
+  have h2 : t⁻¹ * (t * g * t⁻¹) * t = g := by group
+  rwa [h2] at h1
+
+theorem model_countable : Countable modelGroup := by
+  unfold modelGroup
+  exact countable_closure ((Set.finite_range _).union (Set.finite_range _)).countable
+
+theorem famT_mem_model (j : Fin 3) : famT j ∈ modelGroup :=
+  Subgroup.closure_mono Set.subset_union_right (famT_mem j)
+
+theorem compressed_mem_model : compressed ∈ modelGroup :=
+  mem_of_conj_mem (famT_mem_model 0)
+    (Subgroup.closure_mono Set.subset_union_left famT_conj_compressed)
 
 /-- **The example.** A countable residually finite group with two families `h` and `k` of elements
 of order 29 with central commutators and elements `t 0, t 1, t 2` that generate the same group as
@@ -763,31 +811,9 @@ theorem exists_example :
         (∀ i, k i ∈ Subgroup.closure (Set.range t)) ∧
         (∀ j i, t j * h i * (t j)⁻¹ ∈ Subgroup.closure (Set.range h)) ∧
         t 0 * g * (t 0)⁻¹ ∈ Subgroup.closure (Set.range h) ∧
-        g ∉ Subgroup.closure (Set.range h) := by
-  have hKle : Subgroup.closure (Set.range famK) ≤ modelGroup :=
-    Subgroup.closure_mono (Set.subset_union_right)
-  have hHle : Subgroup.closure (Set.range famH) ≤ modelGroup :=
-    Subgroup.closure_mono (Set.subset_union_left)
-  have hT : ∀ j, famT j ∈ modelGroup := fun j => hKle (famT_mem j)
-  have hc : compressed ∈ modelGroup := by
-    have h1 := modelGroup.mul_mem (modelGroup.mul_mem (modelGroup.inv_mem (hT 0))
-      (hHle famT_conj_compressed)) (hT 0)
-    have h2 : (famT 0)⁻¹ * (famT 0 * compressed * (famT 0)⁻¹) * famT 0 = compressed := by group
-    rw [h2] at h1
-    exact h1
-  have hcount : Countable modelGroup :=
-    countable_closure ((Set.finite_range _).union (Set.finite_range _)).countable
-  have lift : ∀ {m : ℕ} {f : Fin m → Equiv.Perm Quad} (hf : ∀ i, f i ∈ modelGroup),
-      CentralFamily f → CentralFamily fun i => (⟨f i, hf i⟩ : modelGroup) := by
-    intro m f hf h i j hij
-    exact ⟨Subtype.ext (h i j hij).1.eq, Subtype.ext (h i j hij).2.eq⟩
-  refine ⟨modelGroup, inferInstance, hcount, model_hasFiniteImages,
-    fun i => ⟨famH i, famH_mem_model i⟩, fun i => ⟨famK i, famK_mem_model i⟩,
-    fun j => ⟨famT j, hT j⟩, ⟨compressed, hc⟩, fun i => Subtype.ext (famH_pow i),
-    lift _ famH_central, fun i => Subtype.ext (famK_pow i), lift _ famK_central,
-    fun j => mem_closure_of_coe (famT_mem j), fun i => mem_closure_of_coe (famK_mem i),
-    fun j i => mem_closure_of_coe (famT_conj j i), mem_closure_of_coe famT_conj_compressed,
-    fun h => compressed_not_mem ?_⟩
-  exact map_mem_closure modelGroup.subtype h
+        g ∉ Subgroup.closure (Set.range h) :=
+  exists_example_of modelGroup model_countable model_hasFiniteImages famH_mem_model famK_mem_model
+    famT_mem_model compressed_mem_model famH_pow famH_central famK_pow famK_central famT_mem
+    famK_mem famT_conj famT_conj_compressed compressed_not_mem
 
 end GkpCommuting

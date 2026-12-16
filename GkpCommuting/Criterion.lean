@@ -33,6 +33,17 @@ theorem almost_of_eventually_le {P : (Σ n, A n) → Prop} {u : ℕ → ℝ} (hu
     (h : ∀ᶠ n in atTop, badShare P n ≤ u n) : ∀ᶠ x in almost A, P x :=
   almost_iff.mpr (squeeze_zero' (Eventually.of_forall (badShare_nonneg _)) h hu)
 
+/-- The share of the points at which `φ n` is not multiplicative on `g` and `h`. -/
+theorem badShare_le_hammingDist {G : Type} [Group G] {C : ℕ → FiniteCarrier}
+    (φ : ∀ n, G → Equiv.Perm (C n)) (g h : G) (n : ℕ) :
+    badShare (A := fun n => (C n : Type)) (fun x => act φ g (act φ h x) = act φ (g * h) x) n ≤
+      hammingDist (C n) (φ n (g * h)) (φ n g * φ n h) := by
+  rw [hammingDist]
+  refine badShare_le (A := fun n => (C n : Type)) _ fun a ha => ?_
+  rw [Finset.mem_filter]
+  exact ⟨Finset.mem_univ a, fun he => ha
+    (congrArg (Sigma.mk (β := fun n => (C n : Type)) n) he.symm)⟩
+
 /-- A sofic action of a countable group has a sequence of finite models: an asymptotic action on
 finite sets, with injective labellings of a given finite set `E` of points that are equivariant at
 almost all points. -/
@@ -79,9 +90,7 @@ theorem IsSoficAction.exists_models {G X : Type} [Group G] [Countable G] {α : G
   · intro g h
     refine almost_of_eventually_le hlim ?_
     filter_upwards [hF g, hF h] with n h1 h2
-    refine le_trans ?_ (hmul n g h1 h h2).le
-    exact badShare_le (Finset.univ.filter fun a => φ n (g * h) a ≠ (φ n g * φ n h) a) fun a ha =>
-      Finset.mem_filter.mpr ⟨Finset.mem_univ a, fun he => ha (congrArg (Sigma.mk n) he.symm)⟩
+    exact (badShare_le_hammingDist φ g h n).trans (hmul n g h1 h h2).le
   · filter_upwards [hSa] with x hx e e' h
     exact hinj x.1 x.2 hx (sigma_mk_injective h)
   · have h4 : ∀ᶠ x in almost (fun n => (A n : Type)), g ∈ (Finset.range x.1).image f :=
