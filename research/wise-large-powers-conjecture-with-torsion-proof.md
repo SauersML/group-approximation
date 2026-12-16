@@ -28,7 +28,7 @@ with `2M` syllables. All `c_{j,m}` are nontrivial, and `c_{j,m} ≠ c_{j',m'}^{�
 Let `G_1 = A/⟨⟨R_1,...,R_s⟩⟩`. The factors embed in `G_1` (Lyndon–Schupp, *Combinatorial group theory*, Chapter V, Corollary 9.4), so `f` has order 3 in `G_1`. `G_1` is hyperbolic, because the free factors are (Pankrat'ev; see Theorem 2.2 in the following paper). By Martin–Steenbock, *A combination theorem for cubulation in small cancellation theory over free products* (https://arxiv.org/abs/1409.3678, main theorem), it acts properly and cocompactly on a CAT(0) cube complex. So it is virtually special by Agol's theorem. If `f` is killed, `R_j` becomes `r_j`. So `G_1/⟨⟨f⟩⟩ ≅ Γ`.
 
 **Step 2: the group `G`.** Let `G = ⟨G_1, g | gfg^{-1} = f^{-1}⟩`, an HNN extension with finite associated subgroups `⟨f⟩`, `⟨f⟩`. It is hyperbolic (Bestvina–Feighn). It acts properly and cocompactly on a CAT(0) cube complex: let `G_1` act on `X_1`; the finite group `⟨f⟩` fixes a point of `X_1`, and after a cubical subdivision a vertex `p`. Take the tree of spaces over the Bass–Serre tree of the HNN extension whose vertex spaces are copies of `X_1`, and in which the edge between the vertex groups `γG_1γ^{-1}` and `γg^{-1}G_1gγ^{-1}` is a segment of length 1 that joins `γp` to `γg^{-1}p`, with stabiliser
-`γ⟨f⟩γ^{-1}`. So `G` is virtually special. The element `g` has infinite order.
+`γ⟨f⟩γ^{-1}`. So `G` is virtually special by Agol's theorem, and even virtually compact special, since the action is cocompact. The element `g` has infinite order.
 
 **Step 3: odd powers.** Let `n` be odd. In `G/⟨⟨g^n⟩⟩` we have `f = g^nfg^{-n} = f^{(-1)^n} = f^{-1}`, so `f^2 = 1`, and `f = f^3 · f^{-2} = 1`. Hence
 
