@@ -146,7 +146,19 @@ sources:
     relationship: background
     note: >-
       A torsion-free hyperbolic group that is not sofic. The paper does not discuss local
-      indicability. Not used in the proof.
+      indicability, and we do not know whether the group has this property. Not used in the proof.
+
+  - title: Non-soficity of OpenAI's torsion-free hyperbolic group
+    authors: [Seth Douglas, Nidhal Mghirbi]
+    year: 2026
+    type: paper
+    id: https://github.com/Apsiape/hyperbolic-group-not-sofic
+    location: "version 1.2.1 (November 2026), Theorem 1.1, page 14, and Question (3) in Section 7"
+    relationship: background
+    note: >-
+      Another torsion-free hyperbolic group that is not sofic. The authors ask whether it is locally
+      indicable and call this open. A positive answer would give a locally indicable group that is not
+      sofic and is older than ours. Not used in the proof.
 
   - title: Left relatively convex subgroups
     authors: [Yago Antolín, Warren Dicks, Zoran Šunić]
@@ -162,7 +174,7 @@ related_formalizations: []
 
 status:
   scope: >-
-    The main proof was compiled under Lean 4.32.0; this package has not been compiled yet.
+    The main proof was compiled under Lean 4.32.0; this package has no complete build yet.
     LocallyIndicableNonsofic/Challenge.lean states that there is a finitely generated locally
     indicable group that is not hyperlinear and not sofic. LocallyIndicableNonsofic/Defs.lean repeats
     the definitions for the proof files, and LocallyIndicableNonsofic/Solution.lean proves the theorem
@@ -211,7 +223,7 @@ alignment:
     - source: Kielak and Sun, Math. Ann. 390 (2024), Introduction, after Corollary 1.3
       lean: LocallyIndicableNonsofic.main_result
       module: LocallyIndicableNonsofic.Challenge
-      status: "main proof compiled under Lean 4.32.0; this package has not been compiled yet"
+      status: "main proof compiled under Lean 4.32.0; this package has no complete build yet"
       note: >-
         The theorem answers what the sentence calls unknown: locally indicable groups need not be
         sofic.

@@ -144,7 +144,7 @@ theorem ntr_one_le : ntr (1 : Mat d) ≤ 1 := by
 theorem msq_eq_ntr (x : Mat d) : msq x = ntr (xᴴ * x) := by
   rw [ntr_apply, msq, Finset.sum_comm]
   congr 1
-  simp only [trace, diag_apply, mul_apply, conjTranspose_apply, Complex.re_sum]
+  simp only [trace, diag_apply, Matrix.mul_apply, conjTranspose_apply, Complex.re_sum]
   refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
   rw [Complex.star_def, ← Complex.normSq_eq_conj_mul_self, Complex.ofReal_re, Complex.normSq_eq_norm_sq]
 theorem msq_conjTranspose (x : Mat d) : msq xᴴ = msq x := by

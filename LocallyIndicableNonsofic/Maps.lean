@@ -45,13 +45,13 @@ omit [Fintype ι] in
 theorem Lm_mul_col (z : Mat d) (X : ι → Mat d) :
     Lm z * colMat X = colMat fun i => z * X i := by
   ext p i
-  simp [Lm, Matrix.mul_apply, Fintype.sum_prod_type, one_apply, Finset.sum_ite_eq]
+  simp [Lm, Matrix.mul_apply, Fintype.sum_prod_type, Matrix.one_apply, Finset.sum_ite_eq]
 
 omit [Fintype ι] in
 theorem Rm_mul_col (v : Mat d) (X : ι → Mat d) :
     Rm v * colMat X = colMat fun i => X i * v := by
   ext p i
-  simp [Rm, Matrix.mul_apply, Fintype.sum_prod_type, one_apply, Finset.sum_ite_eq, mul_comm]
+  simp [Rm, Matrix.mul_apply, Fintype.sum_prod_type, Matrix.one_apply, Finset.sum_ite_eq, mul_comm]
 
 theorem Lm_mul (z w : Mat d) : Lm (z * w) = Lm z * Lm w := by
   rw [Lm, Lm, Lm, ← mul_kronecker_mul, Matrix.one_mul]
@@ -114,7 +114,7 @@ theorem sum_fsq_list_mul {z : ι → Mat d} (hz : ∑ i, z i * (z i)ᴴ = 1)
     (x : Mat d) : ∑ i, fsq (x * z i) = fsq x := sum_fsq_mul_right z hz x
 
 theorem fsq_one : fsq (1 : Mat d) = d := by
-  simp [fsq, one_apply, apply_ite, Finset.sum_ite_eq]
+  simp [fsq, Matrix.one_apply, apply_ite, Finset.sum_ite_eq]
 
 theorem msq_eq_fsq (x : Mat d) : msq x = fsq x / d := rfl
 

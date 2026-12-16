@@ -152,10 +152,10 @@ theorem cov_comp_equiv (e : κ ≃ ι) (X : ι → Mat d) : cov (fun k => X (e k
   ext p q; exact e.sum_comp fun i => X i p.1 p.2 * star (X i q.1 q.2)
 
 theorem gramR_eq_cov (Z : ι → Mat d) (a b) : gramR Z a b = ∑ c, cov Z (c, b) (c, a) := by
-  simp only [gramR, cov, Matrix.sum_apply, mul_apply, conjTranspose_apply]
+  simp only [gramR, cov, Matrix.sum_apply, Matrix.mul_apply, conjTranspose_apply]
   rw [Finset.sum_comm]; exact Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun i _ => mul_comm _ _
 theorem gramL_eq_cov (Z : ι → Mat d) (a b) : gramL Z a b = ∑ c, cov Z (a, c) (b, c) := by
-  simp only [gramL, cov, Matrix.sum_apply, mul_apply, conjTranspose_apply]
+  simp only [gramL, cov, Matrix.sum_apply, Matrix.mul_apply, conjTranspose_apply]
   rw [Finset.sum_comm]
 theorem gramR_congr {X : ι → Mat d} {Y : κ → Mat d} (h : cov X = cov Y) : gramR X = gramR Y := by
   ext a b; rw [gramR_eq_cov, gramR_eq_cov, h]
@@ -167,7 +167,7 @@ theorem lsq_congr {X : ι → Mat d} {Y : κ → Mat d} (h : cov X = cov Y) : ls
 /-- Covariance of an independent product. -/
 theorem cov_lmul (X : ι → Mat d) (Y : κ → Mat d) (p q) :
     cov (lmul X Y) p q = ∑ e, ∑ f, cov X (p.1, e) (q.1, f) * cov Y (e, p.2) (f, q.2) := by
-  simp only [cov, lmul, mul_apply, Fintype.sum_prod_type, star_sum, star_mul', Finset.sum_mul_sum]
+  simp only [cov, lmul, Matrix.mul_apply, Fintype.sum_prod_type, star_sum, star_mul', Finset.sum_mul_sum]
   have h1 : ∀ i j, (∑ e, ∑ f, X i p.1 e * Y j e p.2 * (star (X i q.1 f) * star (Y j f q.2)))
       = ∑ e, ∑ f, X i p.1 e * star (X i q.1 f) * (Y j e p.2 * star (Y j f q.2)) := fun i j =>
     Finset.sum_congr rfl fun e _ => Finset.sum_congr rfl fun f _ => by ring

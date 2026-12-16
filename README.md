@@ -1,7 +1,7 @@
 # A locally indicable group that is not sofic, and not even hyperlinear
 
-**State of the build.** The main proof was compiled under Lean 4.32.0. This package, which uses Lean 4.37.0, has not been
-compiled yet.
+**State of the build.** The main proof was compiled under Lean 4.32.0. This package uses Lean 4.37.0. A first
+build stopped at one line, which is repaired here. There is no complete build yet.
 
 A group is *locally indicable* if each of its nontrivial finitely generated subgroups has a homomorphism onto the integers. A
 group is *sofic* if finite pieces of it can be imitated by permutations of finite sets, and *hyperlinear* if they can be
@@ -40,13 +40,18 @@ is no: locally indicable groups need not be sofic. We do not discuss what follow
 * K. Zeng, *QWEP stability under twisted crossed products*, [arXiv:2610.03424v2](https://arxiv.org/abs/2610.03424v2),
   Theorem 1.1(iii), October 2026: finitely generated torsion-free groups that are not hyperlinear.
 * H. Sandhu and A. Thom, *An example of a non-sofic hyperbolic group*, [arXiv:2610.24836](https://arxiv.org/abs/2610.24836),
-  October 2026: a torsion-free hyperbolic group that is not sofic. It builds on a hyperbolic group of OpenAI that is not residually
-  finite. They also cite an independent proof by S. Douglas and N. Mghirbi.
+  October 2026: a torsion-free hyperbolic group that is not sofic. It builds on a torsion-free hyperbolic group of OpenAI that is
+  not residually finite.
+* S. Douglas and N. Mghirbi, [*Non-soficity of OpenAI's torsion-free hyperbolic group*](https://github.com/Apsiape/hyperbolic-group-not-sofic),
+  version 1.2.1, November 2026: that group of OpenAI is not sofic.
 
 A note for experts. Zeng's groups contain an infinite group with property (T). An infinite group with this property is finitely
 generated and has no homomorphism onto the integers, so no group that contains one is locally indicable. The same holds for the
-groups of Theorem A of Kun and Thom, and for the group of Fournier-Facio, which has property (T) itself. Sandhu and Thom do not
-discuss local indicability, and we have not determined whether their group has this property.
+groups of Theorem A of Kun and Thom, and for the group of Fournier-Facio, which has property (T) itself. For the two
+hyperbolic groups we do not know whether they are locally indicable. Douglas and Mghirbi ask this about OpenAI's group (Question (3)
+in their Section 7) and call it open; Sandhu and Thom do not discuss it. If one of these groups is locally indicable, then it is
+a locally indicable group that is not sofic, and it was there before ours. It is not known either whether these two groups are
+hyperlinear, so "not hyperlinear" would not follow.
 
 We searched arXiv and the web on 16 December 2026, and the lists of papers that cite 15 related papers. We found no earlier
 answer to the question. MathOverflow was not covered. A search can miss work, and no claim of priority is made.
@@ -125,7 +130,8 @@ repeats its definitions word for word, and the proof files use this copy. `Solut
 `main_result`.
 
 `comparator-locally-indicable-nonsofic.json` names the compared theorem. The workflow `Palomar package` builds the package and
-prints the axioms of the theorem (only `propext`, `Classical.choice` and `Quot.sound` are allowed). When the commit message asks for
+prints the axioms of the theorem (only `propext`, `Classical.choice` and `Quot.sound` are allowed). Then Lean's kernel checks
+every proof of the package again; Mathlib is not checked again. When the commit message asks for
 it, it also runs the complete Palomar preflight. `LocallyIndicableNonsofic/ModelTests.lean` tries the definitions on known
 examples and is not part of the statement: the integers are locally indicable, the group with two elements is not, and finite
 groups are sofic and hyperlinear.
