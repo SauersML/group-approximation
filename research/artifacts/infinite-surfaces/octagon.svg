@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Octagon with sides a a b b c c d d">
+<rect width="900" height="400" fill="#ffffff"/>
+<polygon points="152.6,61.4 267.4,61.4 348.6,142.6 348.6,257.4 267.4,338.6 152.6,338.6 71.4,257.4 71.4,142.6" fill="#eef3f9"/>
+<line x1="152.6" y1="61.4" x2="267.4" y2="61.4" stroke="#1f5fa8" stroke-width="6" stroke-linecap="round"/>
+<polygon points="223.0,61.4 201.0,72.4 201.0,50.4" fill="#1f5fa8"/>
+<text x="210.0" y="40.4" font-size="22" font-style="italic" fill="#1f5fa8" text-anchor="middle">a</text>
+<line x1="267.4" y1="61.4" x2="348.6" y2="142.6" stroke="#1f5fa8" stroke-width="6" stroke-linecap="round"/>
+<polygon points="317.2,111.2 293.9,103.4 309.4,87.9" fill="#1f5fa8"/>
+<text x="327.8" y="89.2" font-size="22" font-style="italic" fill="#1f5fa8" text-anchor="middle">a</text>
+<line x1="348.6" y1="142.6" x2="348.6" y2="257.4" stroke="#c0392b" stroke-width="6" stroke-linecap="round"/>
+<polygon points="348.6,213.0 337.6,191.0 359.6,191.0" fill="#c0392b"/>
+<text x="376.6" y="207.0" font-size="22" font-style="italic" fill="#c0392b" text-anchor="middle">b</text>
+<line x1="348.6" y1="257.4" x2="267.4" y2="338.6" stroke="#c0392b" stroke-width="6" stroke-linecap="round"/>
+<polygon points="298.8,307.2 306.6,283.9 322.1,299.4" fill="#c0392b"/>
+<text x="327.8" y="324.8" font-size="22" font-style="italic" fill="#c0392b" text-anchor="middle">b</text>
+<line x1="267.4" y1="338.6" x2="152.6" y2="338.6" stroke="#2e7d4f" stroke-width="6" stroke-linecap="round"/>
+<polygon points="197.0,338.6 219.0,327.6 219.0,349.6" fill="#2e7d4f"/>
+<text x="210.0" y="373.6" font-size="22" font-style="italic" fill="#2e7d4f" text-anchor="middle">c</text>
+<line x1="152.6" y1="338.6" x2="71.4" y2="257.4" stroke="#2e7d4f" stroke-width="6" stroke-linecap="round"/>
+<polygon points="102.8,288.8 126.1,296.6 110.6,312.1" fill="#2e7d4f"/>
+<text x="92.2" y="324.8" font-size="22" font-style="italic" fill="#2e7d4f" text-anchor="middle">c</text>
+<line x1="71.4" y1="257.4" x2="71.4" y2="142.6" stroke="#8a5a00" stroke-width="6" stroke-linecap="round"/>
+<polygon points="71.4,187.0 82.4,209.0 60.4,209.0" fill="#8a5a00"/>
+<text x="43.4" y="207.0" font-size="22" font-style="italic" fill="#8a5a00" text-anchor="middle">d</text>
+<line x1="71.4" y1="142.6" x2="152.6" y2="61.4" stroke="#8a5a00" stroke-width="6" stroke-linecap="round"/>
+<polygon points="121.2,92.8 113.4,116.1 97.9,100.6" fill="#8a5a00"/>
+<text x="92.2" y="89.2" font-size="22" font-style="italic" fill="#8a5a00" text-anchor="middle">d</text>
+<text x="440" y="110" font-size="18" font-weight="bold" fill="#111">Glue equal sides: a surface with one side</text>
+<text x="440" y="160" font-size="18" font-weight="normal" fill="#111">aabbccdd = 1, so twice abcd is 0 in homology.</text>
+<text x="440" y="204" font-size="18" font-weight="normal" fill="#111">In the k-th ring: an image of this surface where</text>
+<text x="440" y="228" font-size="18" font-weight="normal" fill="#111">abcd needs more than 145 k commutators.</text>
+<text x="440" y="272" font-size="18" font-weight="normal" fill="#111">All rings together: abcd has order 2.</text>
+</svg>

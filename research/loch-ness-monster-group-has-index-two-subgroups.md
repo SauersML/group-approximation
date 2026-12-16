@@ -19,7 +19,7 @@ Let `L` be the surface of infinite genus with one end and without boundary (the 
 
 **The idea.** Take infinitely many rings around a point, one behind the other. In the `k`-th ring choose `k` patterns (pieces of axes of pseudo-Anosov maps). For a symmetry `h` ask for each pattern whether it occurs an even or odd number of times on the way from a base point to its image under `h`. This gives `k` bits for the `k`-th ring. For a product of two symmetries the bits almost add up: on the triangle of the three ways only the places near its middle are wrong, and these are at most six, for every `k`. So if we neglect any bounded number of wrong bits, we have a homomorphism. And there is a symmetry for which all `k` bits in every ring are 1.
 
-**The question.** Chandran, Patel and Vlamis, [Infinite-type surfaces and mapping class groups: open problems](https://www.patelp.com/uploads/2/5/7/9/25792573/inftypeproblems.pdf), Question 2.4: "Does the mapping class group of the Loch Ness monster surface have any proper finite-index subgroups? Does the abelianization have any torsion?" The theorem answers the first half with yes. The second half stays open here.
+**The question.** Chandran, Patel and Vlamis, [Infinite-type surfaces and mapping class groups: open problems](https://www.patelp.com/uploads/2/5/7/9/25792573/inftypeproblems.pdf), Question 2.4: "Does the mapping class group of the Loch Ness monster surface have any proper finite-index subgroups? Does the abelianization have any torsion?" The theorem answers the first half with yes. The second half is answered, also with yes, in `loch-ness-monster-abelianization-has-torsion`.
 
 **What was known.**
 
@@ -31,8 +31,8 @@ Let `L` be the surface of infinite genus with one end and without boundary (the 
 
 **What stays open.**
 
-- Does the abelianization of `Map(L)` have torsion?
+- Is there torsion of odd order in the abelianization of `Map(L)`?
 
-The first version of this page also asked whether every finite quotient of `Map(L)` is abelian. The answer is no: every finite group is a quotient, see `loch-ness-monster-group-maps-onto-every-finite-group`.
+The first version of this page asked two more questions. Does the abelianization have torsion? Yes, elements of order 2, see `loch-ness-monster-abelianization-has-torsion`. It also asked whether every finite quotient of `Map(L)` is abelian. The answer is no: every finite group is a quotient, see `loch-ness-monster-group-maps-onto-every-finite-group`.
 
 **Status.** Proved in `loch-ness-monster-group-has-index-two-subgroups-proof`. Read by one fresh AI agent of the project, verdict "correct"; no human expert has read it. The reader found that one reference (finiteness of large projections) had a constant that depends on the surface, which is not enough. This is repaired with a direct argument that the reader proposed, and so are its smaller points; it has not read the repaired text. A second AI reader, who checked the theorem on finite quotients, read the repaired argument and found it correct; two clauses were added after that. The review, with attempts to contradict the theorem, is in `research-reviews/loch-ness-monster-group-has-index-two-subgroups-proof.md`. Searched on 16 December 2026 with WebSearch (finite-index subgroups, finite quotients, abelianization and torsion for big mapping class groups and the Loch Ness monster surface) and in the papers named above: we found no earlier answer. The problem list of the American Institute of Mathematics on surfaces of infinite type could not be opened.
