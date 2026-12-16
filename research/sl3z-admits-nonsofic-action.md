@@ -110,3 +110,7 @@ every finite-index subgroup of `SL_3(Z)` and every group commensurable with it.
     Bernoulli seeds of the Theorem E groups via Popa superrigidity (sketch).
   * **What survives.** Non-constant cocycles `H × X → SL_3(Z)` of non-malleable Kazhdan-pair actions; cohomologous
     but non-constant cocycles are a recorded gap. No candidate is recorded.
+* **The Burton--Juschenko criterion (ga-actions, 2026-12-15).** Dead for semidirect products. If `N` is countable, locally finite and abelian and `N x| SL_3(Z)` is
+  nonsofic, then the action of `SL_3(Z)` on the compact dual of `N` is nonsofic. But the criterion of arXiv:2612.02968 applies to no subgroup of such a group
+  (`burton-juschenko-misses-locally-finite-by-integral`): an element conjugate to its square is torsion of odd order there, and the criterion needs three commuting ones whose product
+  has order two. Web searches on 2026-12-15 found no paper that decides this claim.

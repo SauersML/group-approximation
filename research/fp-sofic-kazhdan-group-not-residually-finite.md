@@ -49,3 +49,5 @@ finitely presented sofic groups with Kazhdan's property~\((T)\) that are not res
   cover is such an extension. Glebsky (Rev. Mat. Iberoam. 39 (2023) 1097--1104) proves the weakly
   sofic version. For soficity he records only the hope, going the other way, that such extensions
   give non-sofic groups.
+- **Literature check (ga-actions, 2026-12-15).** No solution found. One of the candidates named above is gone: de Cornulier's group `K_0(Z[1/2])/Z` is hyperlinear but not sofic
+  (Burton--Juschenko, arXiv:2612.02968, a preprint; `dyadic-de-cornulier-thom-group-is-nonsofic`). Their Remark 2.3 says the same for `Z[1/l]` for every prime `l`.

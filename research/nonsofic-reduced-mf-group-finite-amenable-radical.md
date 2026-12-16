@@ -54,3 +54,13 @@ separation `weak-mf-does-not-imply-sofic`.
   application of the known nonsoficity criteria carries one.  An infranormal
   subgroup normalized by all of its compressors is normal.  In the
   expander-matching criterion, a nonstrict `t_1` forces `J <= Gamma cap J = 1`.
+* **The hyperlinear nonsofic examples of December 2026 (ga-actions, 2026-12-15).** Live, and reduced to one linear group.
+  - The dyadic de Cornulier--Thom group `K` (`dyadic-de-cornulier-thom-group-is-nonsofic`) has an infinite amenable radical, so it does
+    not qualify itself. The free product `K * Z` has trivial amenable radical and is nonsofic.
+  - `C*_r(K * Z)` is MF iff `C*_r(K)` is MF iff `C*_r(SL_3(Z[1/2]))` is MF
+    (`de-cornulier-thom-reduced-mf-iff-sl3-reduced-mf`). So this claim follows from `sl3-dyadic-reduced-cstar-is-mf`, by the route
+    `nonsofic-reduced-mf-group-via-sl3-dyadic`.
+  - The condition on the amenable radical costs nothing: it is enough to find a nonsofic group whose reduced algebra is MF with its canonical trace
+    (`reduced-trace-mf-passes-to-free-product-with-z`).
+  - What is left is the Kazhdan gate itself, now for a residually finite linear group. Web searches on 2026-12-15 found no infinite Kazhdan group
+    with MF reduced algebra, and no answer to this claim.
