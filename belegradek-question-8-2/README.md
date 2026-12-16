@@ -10,6 +10,8 @@ generated.
 The Lean files are those of commit `5ee5581fc0cc7e4905ff52c8522fb161bdd63e51`. GitHub Actions run
 49870199598 built them on 16 December 2026 without errors, and Lean's kernel accepted all proofs a second
 time. Later commits change only this file and `formalization.yaml`.
+The build was made when the package had a branch of its own. It has been moved into this folder since, and no Lean file was
+changed.
 
 ## The question
 
@@ -42,11 +44,15 @@ The class is defined there for countable groups. The question has the same words
 - A. Minasyan and D. Osin, *Acylindrical hyperbolicity of groups acting on trees*,
   [arXiv:1310.6289](https://arxiv.org/abs/1310.6289), ask a related question for finitely presented
   groups, and write that they do not really believe in a positive answer in full generality. This package
-  says nothing about finitely presented or finitely generated groups.
+  says nothing about finitely presented or finitely generated groups. On paper only, a stronger statement is
+  proved ([page](https://github.com/SauersML/group-approximation/blob/main/research/finitely-generated-torsion-group-in-monod-shalom-class.md), Theorem 2): every
+  non-elementary hyperbolic group has an infinite torsion quotient in `C_reg`. So there are finitely generated
+  examples too. AI agents found and wrote that proof. It is not part of this Lean package, and no human expert
+  has checked it.
 
 We found no earlier answer with a proof in two searches on 16 December 2026, both made by AI agents. The
 first was a web search, together with the titles of the papers that cite Belegradek, Minasyan and Osin, and
-Bucher et al. The second was independent of it. It covered the papers that cite 13 sources on these classes,
+Bucher et al. The second covered the papers that cite 13 sources on these classes,
 zbMATH and MathOverflow. The full text of 416 citing papers on arXiv was searched; three more on arXiv were
 not. Also not covered: MathSciNet, Google Scholar, and the printed book chapter of Belegradek's survey.
 
