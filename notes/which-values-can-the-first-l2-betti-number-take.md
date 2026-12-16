@@ -32,6 +32,8 @@
 | prime exponent `p` | at most `2p - 2` | Feldkamp and Kionke, arXiv:2202.01688 | Does a number `> 0` occur? |
 | infinite, bounded exponent | `0` for free Burnside groups of odd exponent `≥ 665` | Donoso-Echenique and Silva, arXiv:2608.20472 | Does a number `> 0` occur? They ask this for the cost; `β > 0` would give cost `> 1` |
 
+What follows for a group if its number is positive is a different question; see [What does one number know about an infinite group?](what-does-one-number-know-about-an-infinite-group.md).
+
 ## How to read it
 
 **Finitely generated groups can do a great deal.** Torsion, simplicity and many finite quotients do not restrict the values below `d - 1` at all. Two frequent reasons for a restriction are these. There is a large normal or amenable part, and then only `0` is left. Or the finite subgroups have bounded order, and then the strong Atiyah conjecture predicts a common denominator. There are other reasons, for example in the rows on just infinite groups and on prime exponent.
