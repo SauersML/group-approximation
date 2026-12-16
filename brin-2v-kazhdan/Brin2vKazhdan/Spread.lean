@@ -32,13 +32,15 @@ namespace Brin2vKazhdan
 
 theorem range_withExtra {G σ : Type*} (g : G) (k : σ → G) :
     Set.range (withExtra g k) = insert g (Set.range k) := by
-  refine Set.ext fun x ↦ ⟨?_, ?_⟩
-  · rintro ⟨_ | s, rfl⟩
-    · exact Or.inl rfl
-    · exact Or.inr ⟨s, rfl⟩
-  · rintro (hx | ⟨s, rfl⟩)
-    · exact ⟨none, hx.symm⟩
-    · exact ⟨some s, rfl⟩
+  refine Set.ext fun x ↦ ⟨fun hx ↦ ?_, fun hx ↦ ?_⟩
+  · obtain ⟨o, rfl⟩ := hx
+    cases o with
+    | none => exact Set.mem_insert g _
+    | some s => exact Set.mem_insert_of_mem g (Set.mem_range_self s)
+  · rcases Set.mem_insert_iff.1 hx with hx | ⟨s, rfl⟩
+    · rw [hx]
+      exact Set.mem_range_self (f := withExtra g k) none
+    · exact Set.mem_range_self (f := withExtra g k) (some s)
 
 /-- If `g` and the involutions `k s` generate a group, then every element is a word in `g⁻¹`, `g` and the `k s`. -/
 theorem exists_wordLE_withInverse {G σ : Type*} [Group G] {g : G} {k : σ → G} (hk : ∀ s, k s * k s = 1)
@@ -365,7 +367,7 @@ theorem exists_invariant_near {G : Type*} [Group G] {σ : Type*} [Fintype σ] [N
   have hh : h ∈ Subgroup.closure (insert g (Set.range k)) := by rw [hgen]; exact Subgroup.mem_top h
   induction hh using Subgroup.closure_induction with
   | mem x hx =>
-    rcases hx with hx | ⟨s, rfl⟩
+    rcases Set.mem_insert_iff.1 hx with hx | ⟨s, rfl⟩
     · rw [hx]
       exact hfix none
     · exact hfix (some s)
