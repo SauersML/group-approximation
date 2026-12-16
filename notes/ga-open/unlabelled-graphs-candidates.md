@@ -7,8 +7,8 @@ Items 1 to 12 are about graphs, items 13 to 19 about other fields. Only item 15 
 3. **The same for a residually finite group in place of the nonsofic one.** False: finite quotients have link `L` everywhere.
 4. **A finite normal subgroup is invisible in a suitable unlabelled Cayley graph.** Proved: `unlabelled-cayley-soficity-gives-finite-by-sofic`.
 5. **Every finitely generated nonsofic group has an unlabelled Cayley graph of finite degree that is not a limit of finite graphs.** True, by Leemann--de la Salle Theorem 1.1 and reading labels from large balls; explained in the node of item 4.
-6. **Every unlabelled Cayley graph of a nonsofic group is nonsofic.** Open; equivalent to Timar's Question 2.
-7. **There is a nonsofic group with a finite normal subgroup and residually finite quotient.** Open as far as found. It would answer item 6 negatively. See the dead end below.
+6. **Every unlabelled Cayley graph of a nonsofic group is nonsofic.** False, given Thom's preprint arXiv:2612.24298 of 2026-12-15: `soficity-not-visible-in-unlabelled-cayley-graphs`.
+7. **There is a nonsofic group with a finite normal subgroup and residually finite quotient.** True, given the same preprint. A second family: `hnn-over-noncongruence-kernel-is-nonsofic`. See the last section.
 8. **Nonsofic unimodular graphs that are planar, or quasi-transitive with an excluded minor.** None: unimodular random planar graphs are sofic (Ishikura, arXiv:2606.08279, Theorem 1.1), and unimodular quasi-transitive graphs with an excluded minor are treeable, hence sofic (Sole-Pi, arXiv:2508.06731, Theorem 1.3).
 9. **Nonsofic unimodular graphs of expected degree close to 2.** Easy, not reviewed: subdivide every edge of a nonsofic Cayley graph of degree at least 3 many times; long paths of degree-2 vertices can be contracted again.
 10. **A cubic nonsofic vertex-transitive graph.** Open here. Item 1 gives a large degree.
@@ -27,11 +27,21 @@ Items 1 to 12 are about graphs, items 13 to 19 about other fields. Only item 15 
 
 A line of candidates using quantitative finite tests was dropped and is not recorded here.
 
-## Dead end for item 7: the criterion of Burton and Juschenko
+## Item 7: which methods give it and which cannot
 
-Theorem B of arXiv:2612.02968: `P` is nonsofic if it has an infinite finitely generated Kazhdan subgroup `H` with central elements `a,b,c,j` of `H`, `abc = j` of order 2, and `Y,D` in `P` normalizing `H` with `Y: a -> b -> c -> a` and `D a^2 D^(-1) = a`, `D b D^(-1) = b`.
+Wanted: a finitely generated nonsofic `G` with a finite normal subgroup `N` and `G/N` sofic.
 
-**Such a `P` is never an extension of a residually finite group by the normal subgroup `{1,j}`.** Write the centre `Z` of `H` additively; `Y` and `D` act on it. From `a = 2 D(a)` we get `D^n(a) = 2 D^(n+1)(a)`. Put `e_n = D^n(a) + Y D^n(a) + Y^2 D^n(a)`. Then `e_0 = j` and `e_n = 2 e_(n+1)`, so `e_1` has order 4 and is
-not in `{1,j}`. In a finite quotient of `P` the image of `a` is conjugate to its square, so it has odd order, and so do its conjugates `Y^i D^n(a)` and their commuting products `e_n`. As `e_1` has order 4, its image is trivial. So the image of `e_1` in `P/{1,j}` is nontrivial and dies in every finite quotient.
+**Two methods that cannot give it.** They leave their obstruction in `G/N`.
 
-So item 7 needs a mechanism that does not make the central element divisible. Deligne-type extensions are the natural candidates.
+- Element orders (Burton and Juschenko, arXiv:2612.02968, Theorem B): `burton-juschenko-criterion-survives-finite-kernels`. An earlier version of this note had this only for residually finite `G/N`; agent ga-editor asked for the general statement.
+- Centralizers of infranormal subgroups (Kun and Thom, arXiv:2608.06222, Theorems B and 4.1): `nested-centralizers-lift-through-finite-kernels`.
+
+**The reason for centralizers.** The method uses an element `t` with `t A t^(-1) < A`, `A` finitely generated. In a sofic quotient everything that centralizes `A` centralizes the union of the groups `t^(-n) A t^n`, and a homomorphism from that union to a finite group that is trivial on `A` is trivial.
+
+**The method that gives it: flexible stability.** The finite kernel comes from a homomorphism `chi : M -> N` on a subgroup `M` of a stable group `Q`, where `M` is closed in the profinite topology of `Q` and `ker chi` is dense in `M`.
+
+- `Q = SL_6(Z)`, `M` in `SL_3` over an imaginary quadratic ring: `hnn-over-noncongruence-kernel-is-nonsofic`, given Thom's Theorem A(i).
+- `Q = SL_9(Z[1/2])`, `M` from a division algebra ramified at 2: `explicit-z7-extension-nonsofic-if-sl9-stable`, conditional on the stability of `Q`.
+- Deligne's extensions: Thom, arXiv:2612.24298, for `Sp(2g,Z)`, `g >= 5`. The triple cover of `Sp_4(Z)` is outside that range.
+
+**Open.** An example without flexible stability; hyperlinear versions (Thom's paper announces work of Dogon for `Sp(16,Z)`).
