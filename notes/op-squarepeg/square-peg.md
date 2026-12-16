@@ -1,7 +1,8 @@
-# Inscribed square problem: what was tried, what died, what is only evidence (2026-12-15)
+# Inscribed square problem: what was tried, what died, what is only evidence (2026-12-16)
 
 Root claim: `op-squarepeg-every-jordan-curve` (open). Proved here: `op-squarepeg-mod2-count-lemma`, `op-squarepeg-local-index-of-wild-set`, `op-squarepeg-paired-wild-arcs`,
-`op-squarepeg-cone-cut-points`, `op-squarepeg-symmetric-curves`, `op-squarepeg-locally-monotone`, `op-squarepeg-spiral-loses-odd-count`. *Cyclic* square: the corners appear along the curve in their order round the square.
+`op-squarepeg-cone-cut-points`, `op-squarepeg-symmetric-curves`, `op-squarepeg-locally-monotone`, `op-squarepeg-spiral-loses-odd-count`, `op-squarepeg-odd-loss-is-repaid`, `op-squarepeg-tight-coils`,
+`op-squarepeg-limiting-angle`, `op-squarepeg-coils-of-a-shape`. A page with a picture: `spiral-page.md`. *Cyclic* square: the corners appear along the curve in their order round the square.
 
 ## Where continuity costs something
 
@@ -18,16 +19,30 @@ For curves of finite length this is the area swept between the corners (Greene a
 2. *Every wild germ loses an even number.* Refuted, see above. It is true for germs that come in similar pairs or have a half turn or a reflection symmetry (`op-squarepeg-paired-wild-arcs`).
 3. *Closing the spiral without cyclic squares.* For the closed curves in `op-squarepeg-spiral-loses-odd-count` the number of cyclic squares is even, so it could be `0`. Such a curve would have finite length and would have a square by
    Asano and Ike, but none with corners in cyclic order. We looked for a closing polygon (up to six vertices, random start, then random descent on the number of squares) for about ten
-   pairs `(mu, nu)`. Several hundred descents ended with four or more cyclic squares, none with fewer (two or three were reached in an early series whose cut-off at the tip was too coarse to mean anything). Evidence only, floating point,
-   program `research/artifacts/op-squarepeg/closing_search.c`. We have no proof that four are needed and no reason why. Not continued.
+   pairs `(mu, nu)`. Several hundred descents ended with four or more cyclic squares, none with fewer (two or three were reached in an early series whose cut-off at the tip was too coarse to mean anything). In a later series, which also
+   pulled two squares of opposite sign together, one closing of the spiral `mu = 1 + 8i/15`, `nu = (-5+4i)/6` had exactly two; none had zero. Evidence only, floating point,
+   program `research/artifacts/op-squarepeg/closing_search.c`. For finite length zero is impossible unless there are crossed squares (`op-squarepeg-odd-loss-is-repaid`). Closed.
 
 ## Ideas not carried out (nothing here is proved)
 
 - *Two arms with the same tangent ray.* `op-squarepeg-cone-cut-points` needs two different tangent rays. For a cusp whose arms both have cone cuts, squares with corners on both arms are not excluded. If the two arms are far apart compared with their thickness, one
   can try to show that the index is a sum of one contribution of each arm.
-- *One wild point in general.* A curve without a square and with a single wild point must have index `1` there and swept areas that do not converge. A spiral with infinite swept area and
-  index `1` is the simplest germ for which neither method says anything. This is the best next target. Read first the unrefereed papers https://zenodo.org/records/25166552 and https://zenodo.org/records/24790568 (December 2026), which claim squares near the centre of monotone spirals with infinite swept area; we did not check them. If they are right, a
-candidate for a counterexample needs arms that turn back again and again.
+- *One wild point in general.* A curve without a square and with a single wild point must have index `1` there and swept areas that do not converge. If the curve has locally finite length away from that point, then by `op-squarepeg-limiting-angle` and Asano and Ike
+  some arm has infinite length and its angle to the radius has no limit. The next test case is a coil whose turns are almost parallel but not round. Many almost parallel turns near a closed curve `K` see the squares of `K`; if these are finite in number, the coil has squares (`op-squarepeg-coils-of-a-shape`). If they form a family that rotates with `K`, a first order computation suggests that a square appears on the
+  coil unless all four corners always move with equal speed, which forces `K` to have a fourfold symmetry; and for such `K` the argument of `op-squarepeg-tight-coils` should work. Not carried out.
+
+## What the unrefereed papers of December 2026 say about one wild point
+
+Read on 2026-12-15; proofs not checked.
+- V. Jandhyala, https://doi.org/10.5281/zenodo.25166552, version 2. Corollary 1.11: arms `Phi(r(t) e^{2 pi i t}) + o(r(t))` with `Phi` bi-Lipschitz, `r` non-increasing to `0`, `r(t+1)/r(t) -> 1`, contain every rectangle type in every tail. Theorem 1.13: the same for
+  arms that cross each small circle once, with a bound for the turning, if they are not Liouville regular; the winding may reverse. Theorem 1.1: bounded sums of convex hull areas of disjoint arcs imply Liouville regularity. Open there: arms that return to the same radius many times.
+- O. Paloviita, https://doi.org/10.5281/zenodo.24790568, version 2, and companion papers. Squares near the centre of monotone spirals with infinite swept area, and of asymptotically round ones; logarithmic spirals of pitch at least `1/4` have no square (computer-assisted). The companion report
+  https://doi.org/10.5281/zenodo.24785073 lists routes that failed, among them a bound for the size of a square by its action.
+So spirals with infinite swept area and monotone radius are no candidates for a counterexample, if these papers are right; for arms that become tangential to the circles this is proved here (`op-squarepeg-tight-coils`).
+
+## Numerical check of the coil theorem
+
+`research/artifacts/op-squarepeg/coil_check.py`: for `g = t^(-1/2)` and `g = t^(-1)`, also with oscillating radius, and for two shapes of rectangles, the sign change of `E` was found in every case, and the four corners lie on the arm up to `3e-15`. Evidence only.
 
 ## Literature
 
