@@ -21,7 +21,7 @@ The rule is: stay where you are or go to one of your neighbours, all with the sa
 | two such sheets, each place of one is a random place of the other: 5 tries | 0.7564 to 0.7577 | |
 | best for very large networks of this kind | 0.7581 | 3.6 |
 
-The ring alone needs millions of steps, since a walker must drift around it. With one random bridge at each place 23 steps do the same. For two sheets it is less than 4. (A network with 10,000 places can be slightly better than the value for very large ones, as one sees in the table. This advantage tends to 0 as the networks grow.)
+The ring alone needs millions of steps, since a walker must drift around it. With one random bridge at each place 23 steps do the same. (Where to put them if there are only few bridges: [How few bridges are enough?](how-few-bridges.md)) For two sheets it is less than 4. (A network with 10,000 places can be slightly better than the value for very large ones, as one sees in the table. This advantage tends to 0 as the networks grow.)
 
 *For checking.* The first best value is `(1 + 2 sqrt 2)/4`: far from closed ways, a ring with bridges looks like the tree with three edges at each place. With triangles it is `(1 + v)/5`, where `v = 3.64...` is the smallest value of `sqrt(4 + x^2) + (1 - x + sqrt(x^2 - 2x + 9))/2` for `x > 0`. For two sheets it is `(1 + u)/9`, where `u = 5.82...` is the smallest value of `2x - agm(x, sqrt(x^2 - 16))` for `x > 4`; here `agm` is the arithmetic-geometric mean. The last two formulas come from D. Voiculescu's calculus for free sums.
 
@@ -39,7 +39,7 @@ This works since squared paper can be cut into large squares with few places at 
 
 ## What was known
 
-V. L. Alev and S. Rao (arXiv:2611.13693, November 2026) study the same gluing for fixed graphs of a large girth. They find the limit in the weak sense and the lower bound, and say that they were unable to show strong convergence, which is what one needs for tones. For long rings the theorem here shows it. For random orthogonal or unitary gluing in the place of permutations, B. Collins and C. Male have a general theorem (arXiv:1105.4345). For a ring with random bridges and the one rule "go to a neighbour" the result is older, as far as we remember: it follows from J. Friedman's theorem on random graphs. In four short searches on 16 December 2026 we found no statement of the theorem. It rests on the preprint of M. Barbieri and U. Jezernik (arXiv:2602.11905), whose proof we did not check.
+V. L. Alev and S. Rao (arXiv:2611.13693, November 2026) study the same gluing for fixed graphs of a large girth. They find the limit in the weak sense and the lower bound, and write: "Although we were unable to show strong convergence results for this model, we will show a weak convergence result when the graphs have increasing girth." Strong convergence is what one needs for tones. For long rings the theorem here shows it. For random orthogonal or unitary gluing in the place of permutations, B. Collins and C. Male have a general theorem (arXiv:1105.4345). For a ring with random bridges and the one rule "go to a neighbour" the result is older, as far as we remember: it follows from J. Friedman's theorem on random graphs. In four short searches on 16 December 2026 we found no statement of the theorem. It rests on the preprint of M. Barbieri and U. Jezernik (arXiv:2602.11905), whose proof we did not check.
 
 Statement with all details: [claim](../research/rings-and-sheets-glued-at-random-converge-strongly.md).
 

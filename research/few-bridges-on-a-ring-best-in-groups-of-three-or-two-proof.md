@@ -1,0 +1,51 @@
+---
+rg: 2
+id: few-bridges-on-a-ring-best-in-groups-of-three-or-two-proof
+kind: route
+title: "Solve for the places between the ends: what remains is an exact quadratic form on the ends, a weighted cubic graph"
+target: few-bridges-on-a-ring-best-in-groups-of-three-or-two
+requires: [rings-and-sheets-glued-at-random-converge-strongly, finitely-many-good-norms-can-hide-a-small-network]
+---
+
+Let `L` be the Laplacian of the ring plus the Laplacian of the bridges, both with weights 1. The walk is `1 - L/4`, so its eigenvalue `(1 + cos h)/2` belongs to the eigenvalue `2 - 2 cos h` of `L`. Let `V` be the set of the `2B` ends. The places of the ring between two neighbouring ends form a *gap*; its length `l` is the distance of the two ends.
+
+## The form on the ends
+
+For `0 < t < pi` with `l t < pi` for all gap lengths `l` define for functions `f` on `V`
+
+    Q_t(f) = sum over gaps {u, v} of length l:  (sin t/sin(l t)) (f(u) - f(v))^2 - sin t tan(l t/2) (f(u)^2 + f(v)^2)
+           + sum over bridges {u, v}:           (f(u) - f(v))^2.
+
+**Lemma.** The number of eigenvalues of `L` below `2 - 2 cos t` is the number of negative eigenvalues of `Q_t`. The number `2 - 2 cos t` is an eigenvalue of `L` exactly if `Q_t` has a kernel.
+
+*Proof.* Let `k = 2 - 2 cos t`. In a gap of length `l` from `u` to `v` let `g(i) = (sin((l - i) t) f(u) + sin(i t) f(v))/sin(l t)`. Then `2 g(i) - g(i-1) - g(i+1) = k g(i)` inside. Summation by parts shows that the part of `<(L - k) g, g>` that belongs to the gap, with half of the terms `-k f(u)^2` and `-k f(v)^2`, is `sin t cot(l t) (f(u)^2 + f(v)^2) - 2 (sin t/sin(l t)) f(u) f(v)`. As `cot a = 1/sin a - tan(a/2)`, this is the summand in `Q_t`. Each function on the ring is `g + w`, where `w` is 0 on `V`, and `<(L - k)(g + w), g + w> = Q_t(f) + <(L - k) w, w>`. The last form is positive definite, since the smallest eigenvalue inside a gap with value 0 at its ends is `2 - 2 cos(pi/l) > k`. This gives both statements. QED
+
+## Two bounds from above
+
+**Part 1.** The Laplacian of the bridges is positive and has rank at most `B`. By Weyl's inequalities the second smallest eigenvalue of `L` is at most the `(B + 2)`-nd smallest one of the ring, which is `2 - 2 cos(2 pi j/n)` with `j = floor(B/2) + 1`. QED
+
+**(G)** *If two gaps have length at least `l`, then `h <= pi/l`.* For `l = 1` this is clear. For `l >= 2` take the function `sin(pi i/l)` on `l` steps inside each of the two gaps, with factors such that the sum is 0. No bridge ends inside. So its quotient for `L` is `2 - 2 cos(pi/l)`.
+
+**Part 5.** Let `N = 2B`. The gaps of a uniformly random set of `N` places are a uniformly random way to write `n` as an ordered sum of `N` positive integers. Let `x` be `(1 - e) m log N`, rounded up. The chance that a given gap is at least `x` is `N^(-1 + e + o(1))`, and for two given gaps it is the square of this up to a factor `1 + o(1)`, since `x/n -> 0`, `x^2 N/n^2 -> 0` and `m -> infinity`. So by the second moment there are two such gaps with probability tending to 1. Use (G). QED
+
+## A bound from below
+
+**(H)** Let `K` be the graph on `V` whose edges are the bridges and the gaps of length 1. Suppose that `sum over edges of K (f(u) - f(v))^2 >= c |f|^2` for all `f` on `V` with sum 0. Let `0 < e < 1`, and let `l` be the largest gap length. If `l > 2 pi cot(e/2)/c`, then `h >= (pi - e)/l`.
+
+*Proof.* Let `t = (pi - e)/l`. For a gap of length 1 the first factor in `Q_t` is 1, and for all gaps it is positive. Also `tan(l' t/2) <= tan((pi - e)/2) = cot(e/2)` for all gap lengths `l'`. Each end lies at two gaps. So for `f` with sum 0, `Q_t(f) >= (c - 2 t cot(e/2)) |f|^2 > 0`. So `Q_t` has at most one negative eigenvalue, and by the lemma only the eigenvalue 0 of `L` lies below `2 - 2 cos t`. QED
+
+**Part 3.** Let `q = 2B/3` be the number of groups. Shrink each group to a point: `K` becomes the random cubic graph on `q` points in the pairing model. With probability tending to 1 it is an expander with a fixed constant (B. Bollobas, *The isoperimetric number of random regular graphs*, 1988, whose count is made in the pairing model). `K` arises from it by replacing each point by a path of three points, so the assumption of (H) holds with a fixed `c > 0` (if `c_0` is the constant for the cubic graph, `c = c_0/(9 + c_0)` will do). (One can also use `free-actions-of-free-products-strongly-converge` for `Z/2 * Z/3`: it gives such a constant for the graph in which each group is a triangle, and the sum over a triangle is at most 3 times the sum over a path through its three points.) The long gaps have length `3m - 2` up to 1. By (H) and (G), `(pi - e) m/(3m - 1) <= m h <= pi m/(3m - 3)` for all large `m`. QED
+
+**Part 4.** Let `e' > 0` be small, and let `a` be an even number near `e' B`. Let `P = B - 3a/2`. Take a cubic graph with `a` points that is an expander with a fixed constant, and divide its edges by `P` further pieces, as equally as possible. Each point becomes a group of three ends, and each further piece a pair of ends. Each edge of the cubic graph becomes a path in which bridges and gaps of length 1 alternate; it starts at an end of a group of three that still needs a bridge. This uses `3a + 2P = 2B` ends and gives each of them one bridge. The paths have bounded length for fixed `e'`. So the graph `K` has the property in (H) with a constant `c` that depends only on `e'`. Put the groups on the ring in any order, with equal long gaps up to 1. There are `a + P = B - a/2` groups, so the long gaps have length at most `n/(B - a/2) + 1`. By (H), `h >= (pi - e')/l` if `m` is large. This is at least `(1 - e) pi B/n = (1 - e) pi/(2m)` for suitable `e'`. QED
+
+## Evenly spaced ends
+
+**The tree.** Let `T` be the tree with three edges at each point, one of them a bridge and two of them ring edges. Let `R` be the sum over the ring neighbours and `P` the bridge. *The norm of `R + s P` on `l^2(T)` is `r(s)`.* Let `b(x) = 2 sqrt(1 + x^2) + sqrt(s^2 + x^2) - x`. For real `x` let `y = sqrt(1 + x^2) - x`, and `z` with `s z = sqrt(s^2 + x^2) - x`, `s/z = sqrt(s^2 + x^2) + x` (for `s > 0`). Let `F` be the function on `T` that is 1 at a root and is multiplied by `y` along each ring edge and by `z` along each bridge, on the way from the root. At a point which is reached by a ring edge `(R + sP) F/F` is `1/y + y + s z = b(x)`, at a point which is reached by a bridge it is `s/z + 2y = b(x)`, and at the root it is `2y + s z`, which is at most `b(x)` for `x >= 0`. As `F > 0`, the norm is at most `b(x)`, for each `x >= 0`. Now let `q` be larger than the norm. The function `(q - R - sP)^(-1) 1_root` is positive, and by the symmetry of the tree it is a multiple of a function `F` as above with some factors `y, z > 0`, where `q = 1/y + y + s z = s/z + 2y`. So `1/y - y = s/z - s z`. Call this number `2x`. Then `y` and `z` are as above and `q = b(x)`. As `b(-x) >= b(x)` for `x >= 0`, `q >= r(s)`. For `s = 0` both sides are 2.
+
+*Two facts.* `r(s) - s` does not grow with `s`, as `sqrt(s^2 + x^2) - s` does not. For `s -> infinity` it tends to the smallest value of `2 sqrt(1 + x^2) - x`, which is `sqrt 3`, at `x = 1/sqrt 3`.
+
+**The equation.** Let all gaps have length `m`, let `N = 2B`, and let `R` and `P` now act on the functions on `V`: `R` is the sum over the two neighbours in the cyclic order of the ends, `P` exchanges the two ends of each bridge. With `s = sin(mt)/sin t` the form `s Q_t` belongs to the matrix `2 cos(mt) + s - (R + sP)`. Let `u_N(s)` be the largest eigenvalue of `R + sP` on functions with sum 0. On constants `R + sP` is `2 + s > 2 cos(mt) + s`. So the angle `h`, if it is less than `pi/m`, is the smallest `t` with `2 cos(mt) = u_N(s) - s`. For `0 < t < pi/m` the number `s` does not grow with `t` (for `m = 1` it is 1), since it is a polynomial in `cos t` whose zeros are `cos(pi i/m)`. And `u_N(s) - s` does not grow with `s`, as `P <= 1`. So `2 cos(mt) - (u_N(s) - s)` is strictly decreasing in `t`. Let `N > 4`. It is positive for `t -> 0`, since `u_N(s) - s <= 2 cos(2 pi/N) < 2`. It is negative for `t -> pi/m`: for `m >= 2` we have `s -> 0` and `u_N(0) = 2 cos(2 pi/N) > -2`; for `m = 1` we have `s = 1` and `u_N(1) >= -3/(N - 1) > -1`, since `R + P` has trace 0. So there is exactly one zero. The same holds with `r` in the place of `u_N`, since `r(s) - s > 0` and `r(m) - m <= r(1) - 1 < 2`; there the zero is `h_m`.
+
+**The limit.** *Claim:* for each `e > 0`, with probability tending to 1, `|u_N(s) - r(s)| <= e` for all `s >= 0`; and `u_N(s) >= r(s) - e` for all perfect matchings, if `N` is large. For one `s` the first statement is `rings-and-sheets-glued-at-random-converge-strongly` for `Z * Z/2`, used for `R + sP + 2 + s`. This operator is positive on the functions on `V` and on `l^2(T)`, so its norm is the largest point of its spectrum. The second one is Theorem 3 in `finitely-many-good-norms-can-hide-a-small-network` for the same element. Now use that `u_N(s) - s` and `r(s) - s` do not grow. Choose `0 = s_0 < ... < s_k` such that `r(s) - s` changes by less than `e` between neighbours and is less than `sqrt 3 + e` at `s_k`. Then finitely many `s` are enough for all `s <= s_k`, and for the upper bound also for `s >= s_k`. For the lower bound for `s >= s_k` note that `u_N(s) - s` is at least the largest eigenvalue of the form `<R f, f>` on the functions with sum 0 that are equal at the two ends of each bridge. This is half of the second largest eigenvalue of the graph that arises when each bridge is shrunk to a point. It has `B` points and four edges at each, so by Alon and Boppana this is at least `(2 sqrt 3)/2 - o(1)`.
+
+At the zero `h_m` we have `2 cos(m h_m) = r(s) - s >= sqrt 3`, so `h_m <= m h_m <= pi/6` and `s = sin(m h_m)/sin(h_m) >= 1`. So this number lies between `sqrt 3` and `r(1) - 1 = 2 sqrt 2 - 1`. Hence `m h_m` lies between two positive constants less than `pi/2`, for all `m`. A change of `r` by at most `e` moves the zero by at most a constant times `e/m`, since `2 cos(mt)` has a derivative of the order `m` near `h_m`, and `s - r(s)` does not grow with `t`. This proves the convergence, uniformly in `m`, and the statement on other matchings. For `m -> infinity` we have `s -> infinity`, so `2 cos(m h_m) -> sqrt 3` and `m h_m -> pi/6`. QED
