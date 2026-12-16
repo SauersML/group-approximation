@@ -16,6 +16,6 @@ distinct_from:
 
 **Known before.** Free groups (Bordenave and Collins), limit groups (Louder and Magee) and free products of finitely many finite groups (Barbieri and Jezernik, arXiv:2602.11905) are PPermF; `F x Z` is not a limit group. For unitary matrices with finite images, 2 and 3 are Theorems 1.1 and 1.2 of Gao, Kunnawalkam Elayavalli and Mj (arXiv:2607.29571), for any exact group with this property in place of `F`. We found no earlier statement for permutations (two short searches on 16 December 2026). The theorem is a short consequence of Cassidy's theorem on irreducible representations of `S_N` and of their proofs.
 
-**Not covered.** Larger groups of finite index: for example `SL_2(Z)`, or the braid group on 3 strands, which contains `F x Z` with finite index. Both would follow from the same statement as 1 for `PSL_2(Z)` in place of `F` (see the note).
+**Not covered.** Larger groups of finite index: for example `SL_2(Z)`, or the braid group on 3 strands, which contains `F x Z` with finite index. These two are covered by `amenable-by-modular-has-strong-permutation-models`, which uses this theorem.
 
 **Status.** Proof in `free-times-finite-has-strong-permutation-models-proof`; the same proof in more words, and a table of known and open cases, is in `notes/who-is-heard.md`. The idea for 1 is due to an AI reader of that page. No human expert has checked it.
