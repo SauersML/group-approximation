@@ -32,8 +32,8 @@ Higman's group and Deligne's group). Higman's groups with
 `k ≥ 5` generators have no nontrivial finite quotients either (I. Soroko and N. Vaskou, arXiv:2604.27526v2,
 Section 1).
 
-The statement for `k ≥ 5` is of interest as it stands. It settles every length `k` in the quoted sentence except the
-shortest one. Three common routes to soficity do not apply directly to these groups: for `m = 2` they are not
+The statement for `k ≥ 5` is of interest as it stands. For `m ≥ 2` it settles every length `k` in the quoted sentence
+except the shortest one. Three common routes to soficity do not apply directly to these groups: for `m = 2` they are not
 residually finite; they contain a free group of rank two and so are not amenable; and the splitting given in the
 paper is over that free group, so the theorem on amalgams over amenable subgroups does not cover it.
 
@@ -107,7 +107,8 @@ Lean proof and all text, this file included. A first proof, by a theorem on amal
 more general exponents; cutting the cycle at `a_1` and `a_3`, and a wreath product with `a_3` as its lamps,
 come from it. Both proofs are in the repository
 [SauersML/group-approximation](https://github.com/SauersML/group-approximation). Two separate AI agents checked the
-written version of the proof given here. No human expert has
+written version of the proof given here, and a third, who did not see the proof, compared the formal statement with
+the paper. No human expert has
 reviewed this work.
 
 Released under the Apache License 2.0; see [`LICENSE`](LICENSE).

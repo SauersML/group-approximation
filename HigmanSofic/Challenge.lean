@@ -37,9 +37,9 @@ nontrivial finite quotients either (I. Soroko and N. Vaskou, arXiv:2604.27526v2,
 Section 1). The source splits the groups with `k ≥ 4` as amalgams over a free
 group of rank two. That subgroup is not amenable, so the theorem that amalgams of
 sofic groups over amenable subgroups are sofic does not apply to this splitting.
-The statement for `k ≥ 5` is of interest as it stands: it settles every length in
-the quoted sentence except the shortest, for groups that are not amenable and, for
-`m = 2`, not residually finite.
+The statement for `k ≥ 5` is of interest as it stands: for `m ≥ 2` it settles every
+length in the quoted sentence except the shortest, for groups that are not amenable
+and, for `m = 2`, not residually finite.
 
 ## Vocabulary
 
