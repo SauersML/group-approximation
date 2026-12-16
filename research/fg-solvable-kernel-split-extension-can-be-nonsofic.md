@@ -32,7 +32,7 @@ residually finite by a theorem of P. Hall, and every semidirect product of `N` w
 
 **Hyperlinearity.** The group `G` is hyperlinear, so it says nothing about hyperlinearity. That is not preserved either, with a
 finitely generated solvable kernel of derived length at most 4: `fg-solvable-kernel-split-extension-nonhyperlinear`. For derived
-length 3 it is open here.
+length 3 it is open here; what this case contains is in `dl-three-kernels-over-sp2gz-contain-deligne`, which also gives nonsofic examples with quotient `Sp(2g,Z)`, `g >= 5`, given Thom's preprint arXiv:2612.24298.
 
 **Literature check, 2026-12-15.** No source stating this was found. Remark 7.1.9 of F. Berlai's thesis (Vienna 2016,
 https://doi.org/10.25365/thesis.44537) calls it open whether every extension, split or not, with solvable kernel and sofic

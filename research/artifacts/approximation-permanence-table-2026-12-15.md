@@ -24,7 +24,7 @@ source and have no node of their own.
 | Extension with amenable kernel and virtually free quotient | yes: over a free quotient it is a graph of groups with amenable edge groups; then use the row above | yes: `amenable-by-virtually-free-twisted-crossed-products-are-ce` |
 | Semidirect product, finitely generated residually finite kernel | yes: `fg-rf-kernel-split-extensions-preserve-soficity` | yes: same claim |
 | Semidirect product, finitely generated solvable kernel of derived length at most 2 | yes: same claim, with P. Hall's theorem | yes: same |
-| Semidirect product, finitely generated solvable kernel of derived length 3, residually finite quotient | no: `fg-solvable-kernel-split-extension-can-be-nonsofic` | OPEN |
+| Semidirect product, finitely generated solvable kernel of derived length 3, residually finite quotient | no: `fg-solvable-kernel-split-extension-can-be-nonsofic`, and over `Sp(2g,Z)`, `g >= 5`, `dl-three-kernels-over-sp2gz-contain-deligne` | OPEN; it contains the question whether Deligne's extensions are hyperlinear: `dl-three-kernels-over-sp2gz-contain-deligne` |
 | Semidirect product, finitely generated solvable kernel of derived length at most 4, residually finite quotient | no: `fg-solvable-kernel-split-extension-nonhyperlinear` | no: same claim |
 | Semidirect product, abelian kernel of infinite rank, residually finite quotient | no: `sofic-semidirect-product-closure-fails` | no: `fg-nonhyperlinear-free-abelian-by-rf-kazhdan` |
 | Non-split extension with finite kernel | no, for a cyclic central kernel of any order `n >= 2`, with a residually finite quotient with property (T): `hill-extensions-over-sp10z-are-nonsofic`, given Section 2 of Thom's preprint arXiv:2612.24298 | OPEN |
@@ -33,8 +33,9 @@ source and have no node of their own.
 | Quotient by a normal subgroup with property (T) | OPEN: `sofic-quotients-by-kazhdan-normal-subgroups-are-sofic` | not checked |
 
 **The open hyperlinear entry for semidirect products.** Among finitely generated solvable kernels only derived length 3 is left. The
-known obstruction to soficity gives nothing there, because the examples behind it are hyperlinear, and the known counterexample to
-hyperlinearity has a kernel of derived length 4. The wreath product row was open in the first version of this table. It is now settled:
+obstruction to soficity behind `fg-solvable-kernel-split-extension-can-be-nonsofic` gives nothing there, because its examples are hyperlinear. For the nonsofic examples over `Sp(2g,Z)` hyperlinearity is not known. The kernel in the known counterexample to
+hyperlinearity has derived length 4 (see the review of its proof). A positive answer would be strong: every extension of a group of integer matrices by a countable abelian group embeds in such a semidirect product
+(`abelian-extensions-embed-with-fg-solvable-kernel`), so all of Deligne's central extensions of `Sp(2g,Z)` would be hyperlinear. For `g = 8` the opposite has been announced (A. Dogon, in preparation, as reported in arXiv:2612.24298). The wreath product row was open in the first version of this table. It is now settled:
 `wreath-products-of-hyperlinear-are-hyperlinear` needs no soficity of the acting group.
 
 ## Crossed products of the hyperfinite factor

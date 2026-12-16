@@ -16,7 +16,7 @@ One can take `Q = EL_r(F_q[x_1^(+-1), ..., x_d^(+-1)]) x| SL_d(Z)` for any prime
 So neither soficity nor hyperlinearity is preserved by split extensions with finitely generated amenable kernel, even when the quotient is residually finite.
 
 **Comparison.** If the kernel is finitely generated and residually finite, both properties are preserved (`fg-rf-kernel-split-extensions-preserve-soficity`). By a theorem of P. Hall this covers finitely generated
-solvable kernels of derived length at most 2. For derived length 3 soficity can fail (`fg-solvable-kernel-split-extension-can-be-nonsofic`). For hyperlinearity derived length 3 is open here.
+solvable kernels of derived length at most 2. For derived length 3 soficity can fail (`fg-solvable-kernel-split-extension-can-be-nonsofic`). For hyperlinearity derived length 3 is open here; see `dl-three-kernels-over-sp2gz-contain-deligne`.
 
 **What it rests on.** `kun-thom-wreath-family-is-not-hyperlinear`, which uses unrefereed work of 2026 by Alekseev, Kun, Liu and Thom (arXiv:2608.06222, arXiv:2609.27795,
 arXiv:2609.37761). The rest is elementary. For soficity alone, Theorems A and E of Kun and Thom
