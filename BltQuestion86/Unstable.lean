@@ -155,7 +155,7 @@ theorem not_isPermutationStable_G : ¬ IsPermutationStable G := by
   obtain ⟨δ, hδ, E₀, hE₀, h⟩ := hstab (1 / (Cg + 2 * Ce + 1)) (one_div_pos.2 hpos)
   obtain ⟨k, hk⟩ := ((Filter.eventually_all_finset (insert we (insert wg E₀))).2
     fun w _ => ff_lift π w).exists
-  haveI : Finite (E (psi k)) := E.finite_E
+  have : Finite (E (psi k)) := E.finite_E
   obtain ⟨n, ρ, hρ⟩ := exists_regular (E (psi k))
   let σ : Fin m → Equiv.Perm (Fin n) := fun i => ρ (ff k (π (FreeGroup.of i)))
   have hσ : ∀ w ∈ insert we (insert wg E₀), FreeGroup.lift σ w = ρ (ff k (π w)) := by

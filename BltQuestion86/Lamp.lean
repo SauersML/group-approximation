@@ -114,8 +114,8 @@ theorem exists_lamp_quotient [Module (ZMod 2) V] [Finite V] {m : ℤ} (hm : m �
 theorem separate_exponent {φ : ℤ → V →+ V →+ M} (H : Subgroup (E φ)) {s g : E φ} (hs0 : s.i ≠ 0)
     (hstep : ∀ h ∈ H, ∃ n : ℤ, (h * s ^ (-n)).i = 0) (hg : ¬ ∃ n : ℤ, (g * s ^ (-n)).i = 0) :
     ∃ K : Subgroup (E φ), K.FiniteIndex ∧ H ≤ K ∧ g ∉ K := by
-  haveI : NeZero s.i.natAbs := ⟨Int.natAbs_ne_zero.2 hs0⟩
-  haveI : Finite (Multiplicative (ZMod s.i.natAbs)) :=
+  have : NeZero s.i.natAbs := ⟨Int.natAbs_ne_zero.2 hs0⟩
+  have : Finite (Multiplicative (ZMod s.i.natAbs)) :=
     inferInstanceAs (Finite (ZMod s.i.natAbs))
   refine sep_finite ((AddMonoidHom.toMultiplicative (Int.castAddHom (ZMod s.i.natAbs))).comp
     (E.iHom φ)) H g fun h hh e => hg ?_
@@ -216,7 +216,7 @@ theorem isLERF_lamp [Module (ZMod 2) V] [Finite V] [Subsingleton M] [Module (ZMo
   have hD2 : ∀ d ∈ D, s⁻¹ * d * s ∈ D := fun d hd => by
     have h := E.conj_mem_zeroSub (s := s⁻¹) (fun w hw => h2 w.1 hw) hd
     rwa [inv_inv] at h
-  haveI : NeZero s.i.natAbs := ⟨Int.natAbs_ne_zero.2 hs0⟩
+  have : NeZero s.i.natAbs := ⟨Int.natAbs_ne_zero.2 hs0⟩
   have hdiv : ∀ p : E φ, (p * s ^ (-(p.i / s.i))).i = p.i % s.i := fun p => by
     rw [E.mul_i, E.zpow_i, smul_eq_mul, Int.emod_def]
     ring

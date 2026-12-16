@@ -242,7 +242,8 @@ theorem isLERF_G : IsLERF G := by
         push (AddMonoidHom.id ℤ) (AddMonoidHom.id VV) g.x := congrArg E.x e
     rw [push_id_id, push_id_id] at hx
     have hz : res k h.z = res k g.z := congrArg E.z e
-    have hi : h.i = g.i := congrArg E.i e
+    have hi := congrArg E.i e
+    change h.i = g.i at hi
     refine hk h hh (g.z - h.z) (fun l hl => ?_) ?_
     · rw [map_sub, sub_eq_zero]
       exact (congrFun hz ⟨l, hl⟩).symm

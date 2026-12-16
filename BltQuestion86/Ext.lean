@@ -77,6 +77,7 @@ theorem beta_sh_sh (φ : I → V →+ V →+ M) (i : I) (x y : I →₀ V) :
     | single b w =>
       rw [sh_single, sh_single, beta_single, beta_single, add_sub_add_left_eq_sub]
 
+omit [AddCommGroup I] in
 theorem biadd_eq_sum (B : (I →₀ V) →+ (I →₀ V) →+ M) (x y : I →₀ V) :
     B x y = ∑ a ∈ x.support, ∑ b ∈ y.support, B (single a (x a)) (single b (y b)) := by
   have hx : ∑ a ∈ x.support, single a (x a) = x := Finsupp.sum_single x
@@ -208,8 +209,11 @@ def tp (i : I) : E φ := ⟨0, 0, i⟩
 theorem cz_x (z : M) : (cz z : E φ).x = 0 := rfl
 theorem cz_z (z : M) : (cz z : E φ).z = z := rfl
 theorem cz_i (z : M) : (cz z : E φ).i = 0 := rfl
+omit [AddCommGroup I] in
 theorem tp_x (i : I) : (tp i : E φ).x = 0 := rfl
+omit [AddCommGroup I] in
 theorem tp_z (i : I) : (tp i : E φ).z = 0 := rfl
+omit [AddCommGroup I] in
 theorem tp_i (i : I) : (tp i : E φ).i = i := rfl
 
 theorem mul_of_i {p : E φ} (hp : p.i = 0) (q : E φ) :
@@ -403,6 +407,7 @@ noncomputable def map {φ : I → V →+ V →+ M} {φ' : J → V' →+ V' →+ 
     · simp only [mul_z, map_add, ← push_sh, beta_push φ φ' f g h hyp]
     · simp only [mul_i, map_add]
 
+omit [AddCommGroup I] in
 theorem finite_E [Finite I] [Finite V] [Finite M] : Finite (E φ) :=
   Finite.of_injective (fun p : E φ => ((p.x : I → V), p.z, p.i)) fun p q h => by
     simp only [Prod.mk.injEq] at h

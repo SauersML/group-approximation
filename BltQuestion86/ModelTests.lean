@@ -75,7 +75,7 @@ example : ¬ IsLERF (Multiplicative ℚ) := by
 example (Γ : Type) [Group Γ] [Finite Γ] : IsAmenable Γ := by
   classical
   intro S ε hε
-  haveI := Fintype.ofFinite Γ
+  have := Fintype.ofFinite Γ
   refine ⟨Finset.univ, ⟨1, Finset.mem_univ _⟩, fun g _ => ?_⟩
   rw [Finset.filter_false_of_mem fun x _ h => h (Finset.mem_univ _), Finset.card_empty,
     Nat.cast_zero]
