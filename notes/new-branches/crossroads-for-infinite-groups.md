@@ -1,6 +1,6 @@
 # At the crossroads: you meet an infinite group. What can you ask?
 
-*16 December 2026. No question on this page needs a finite model of the group. The long way, with pictures, is the [field guide](how-to-study-an-infinite-group.md).*
+*16 December 2026. No question on this page needs a finite model of the group. The long way, with pictures, is the [field guide](how-to-study-an-infinite-group.md). To work on a group of your own, take [which tool, when](../which-tool-when.md).*
 
 *Finite models*: permutations or unitary matrices of finite size that multiply almost like the group and keep its elements apart. *Amenable*: one can take fair averages over the group; then finite models exist (P). Two groups show where an answer decides something.
 
