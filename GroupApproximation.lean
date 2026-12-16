@@ -6459,6 +6459,7 @@ import GroupApproximation.TwoTapes.Hotel.QuietSpaces
 import GroupApproximation.TwoTapes.Hotel.Rooms
 import GroupApproximation.TwoTapes.Hotel.Six
 import GroupApproximation.TwoTapes.Hotel.Ten
+import GroupApproximation.TwoTapes.Hotel.TheoremOne
 import GroupApproximation.TwoTapes.Hotel.Thirteen
 import GroupApproximation.TwoTapes.Hotel.Unbeaten
 import GroupApproximation.TwoTapes.Hotel.Usual

@@ -1,2 +1,0 @@
-# tt-gen, 2026-12-16 17:01: Lamp paper, version 14: Theorem 1 for every bijection of Detail A, with both proofs as in the text
-GroupApproximation.TwoTapes.Hotel.TheoremOne GroupApproximation.TwoTapes.Thirteen.hotel_twelve GroupApproximation.TwoTapes.Thirteen.hotelGroup_not_mf_as_in_text GroupApproximation.TwoTapes.Thirteen.hotel_exists_free GroupApproximation.TwoTapes.Thirteen.hotelGroup_away_as_in_text GroupApproximation.TwoTapes.Thirteen.hotelGroup_as_in_text GroupApproximation.TwoTapes.Thirteen.theorem_one_as_in_text
