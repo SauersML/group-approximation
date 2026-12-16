@@ -16,3 +16,8 @@ involution inputs and output, and a return network made of internally
 disjoint paths of length two. Inputs contain the graph and edge-group
 description; expanded words can be supplied in polynomial size.
 Every ordinary input quotient keeps the output nontrivial.
+
+**Approximation (2026-12-16).** The least number of relations is also NP-hard to approximate
+within every fixed factor below 2. The reduction makes it equal to the vertex cover number of
+the given graph, and for vertex cover this is a theorem of OpenAI:
+`vertex-cover-is-np-hard-below-factor-two`.
