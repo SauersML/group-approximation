@@ -32,5 +32,5 @@ So a vector that moves slowly under `S` can be corrected a little, and after app
 
 **Limits.**
 
-- *The operator norm is needed.* The sofic group `W` of `sofic-non-mf-witness` has a calming machine (a compressed Kazhdan subgroup) and an element `z ≠ 1` as in 1. So the corollary fails for approximations in the average norm.
+- *The operator norm is needed.* The sofic group `W` of `sofic-non-mf-witness` has a calming machine (a compressed Kazhdan subgroup) and an element `z ≠ 1` as in 1. So part 1 of the corollary fails for approximations in the average norm.
 - *Some groups have no irreversible machine:* `a-t-menable-groups-have-no-one-way-machine`.
