@@ -38,9 +38,14 @@ it is handed to the program.  The theorem is proved for two ways.
   group*, and it is the form in Rauzy's Section 1.1.
 
 A third way is a finite presentation of the finite group; Rauzy's Definition 1 has this form.  It
-is equivalent, since a program can compute the table from it.  Also, whether `P` has computable
-finite quotients does not depend on the generators (Rauzy, Proposition 4).  Neither fact is proved
-or used in these files.
+is equivalent, since a program can compute the table from a presentation if the group is finite.  No
+program can test whether a presented group is finite.  So in this form a program has to answer only
+on presentations of finite groups, and on all others it may run for ever.  Also, whether `P` has
+computable finite quotients does not depend on the generators (Rauzy, Proposition 4).
+
+`Printed.lean` states the two printed problems in their own form.  It proves what this needs: a
+program for presentations gives one for tables, and for tables the choice of the generators does not
+matter.  The other files do not use this.
 
 In the definitions `DecidableByPermutations` and `DecidableByTables` a program is a computable
 function `f` in Mathlib's sense, with values in `Bool`.  It must be right on every input that is a

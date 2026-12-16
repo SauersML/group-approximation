@@ -5413,6 +5413,7 @@ import GroupApproximation.FiniteShadows.Main
 import GroupApproximation.FiniteShadows.Marking
 import GroupApproximation.FiniteShadows.Matrices
 import GroupApproximation.FiniteShadows.Overgroup
+import GroupApproximation.FiniteShadows.Printed
 import GroupApproximation.FiniteShadows.Program
 import GroupApproximation.FiniteShadows.Shadow
 import GroupApproximation.FiniteShadows.Statement
