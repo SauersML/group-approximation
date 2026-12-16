@@ -109,7 +109,7 @@ theorem transpositions_mem (𝔉 : Ultrafilter ℕ) (h𝔉 : (𝔉 : Filter ℕ)
   exact squeeze_zero (fun _ ↦ proportion_nonneg _) (fun i ↦ proportion_swap_le _ _) h
 
 /-- The transposition of two points in constant degree `2`. -/
-def flip2 : ∀ i, Equiv.Perm (Fin (deg2 i)) := act2 · (Equiv.swap 0 1)
+def flip2 : ∀ i, Equiv.Perm (Fin (deg2 i)) := fun i ↦ act2 i (Equiv.swap 0 1)
 
 /-- In constant degree `2` the transposition is not at distance `0` from the identity. -/
 theorem flip2_notMem (𝔉 : Ultrafilter ℕ) : flip2 ∉ nullSubgroup 𝔉 deg2 := by

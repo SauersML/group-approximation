@@ -1,4 +1,4 @@
-# fm-kerr, 2026-12-16 15:27: KerrLi: Defs, Interfaces, Loeb, UniformErgodicity, Sequence, Ascending, EqualOrders, CornerEndomorphism, FibonacciWord, FibonacciSubshift, Fibonacci, Main, ModelTests, Slice; KerrLi P4: finite groups are uniformly flexibly stable; KerrLi: exact free models from an ergodic centralizer; KerrLi: the centralizer of a Kazhdan group with sequences
+# fm-kerr, 2026-12-16 16:27: KerrLi: Defs, Interfaces, Loeb, UniformErgodicity, Sequence, Ascending, EqualOrders, CornerEndomorphism, FibonacciWord, FibonacciSubshift, Fibonacci, Main, ModelTests; KerrLi P4: finite groups are uniformly flexibly stable; KerrLi: exact free models from an ergodic centralizer; KerrLi: the centralizer of a Kazhdan group with sequences
 GroupApproximation.KerrLi.Interfaces
 GroupApproximation.KerrLi.Loeb KerrLi.existsUnique_loeb KerrLi.measurePreserving_act
 GroupApproximation.KerrLi.UniformErgodicity KerrLi.exists_moved_of_ergodic
@@ -11,7 +11,6 @@ GroupApproximation.KerrLi.FibonacciSubshift KerrLi.Fibonacci.exists_sig KerrLi.F
 GroupApproximation.KerrLi.Fibonacci KerrLi.exists_example
 GroupApproximation.KerrLi.Main KerrLi.exists_sofic_without_ergodicCentralizer KerrLi.kerr_li_question_5_14 KerrLi.hayes_kunnawalkam_elayavalli_conjecture_1
 GroupApproximation.KerrLi.ModelTests
-GroupApproximation.KerrLi.Slice
 GroupApproximation.KerrLi.FlexibleStability KerrLi.flexiblyStable_of_finite KerrLi.FlexibleStability.exists_action
 GroupApproximation.KerrLi.FreeModels KerrLi.exists_freeModel
 GroupApproximation.KerrLi.KazhdanCentralizerCore KerrLi.nonempty_centralizerModel_of_stability
