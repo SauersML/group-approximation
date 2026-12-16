@@ -29,6 +29,6 @@ For the lamplighter group `X_1` is sofic (L. Bartholdi and V. Salo, arXiv:2010.1
 
 **Limits.** `G` is not explicit, not amenable and not finitely presented.
 
-**Status.** Proof written and read by AI agents, see the review of the proof page; no human expert has read it. Searched on 16 December 2026 (web search; the papers above; arXiv:2507.05474 and arXiv:2608.18485, which use the special symbol property): we found no earlier answer. We could not open the printed journal version of the paper that asks the question, and do not know whether it still contains the sentence.
+**Status.** Proof written and read by AI agents, see the review of the proof page; no human expert has read it. Searched on 16 December 2026 (web search; the papers above; arXiv:2507.05474 and arXiv:2608.18485, which use the special symbol property): we found no earlier answer. The paper that asks the question has appeared in Trans. Amer. Math. Soc. 379 (2026), 2255-2306. We could not open the printed version, and do not know whether it still contains the sentence. The most recent related work that we know is S. Barbieri and N. Bitar, *Space-filling groups*, arXiv:2611.36593v1 (26 November 2026), which cites that paper and does not mention the sunny-side up subshift.
 
 **Open.** (a) Is there an amenable group with decidable word problem for which `X_1` is not sofic? (b) Is there a finitely presented one? (c) Which subgroups `H` of `G` can be singled out in the sense of item 3?
