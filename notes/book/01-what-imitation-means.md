@@ -100,6 +100,16 @@ So the last column splits. Some of these theorems are true for all groups for an
 
 The marks here say how the proof that we link is checked. The [overview](../ga-overview.md) has the credits and the fine print.
 
+**The ladder.** How loose may an imitation be before every group has one? The picture shows nine kinds of imitation, the strictest at the bottom. On each side a higher rung allows more. The three fields on the right are one rung, and the picture claims no order among them.
+
+![How loose may an imitation be before every group has one?](pictures/ladder.svg)
+
+In each field stands the smallest group we know that fails there. "Smallest" is measured by a multiplication table in which only some cells are filled, and which only groups that fail can fill (Section 7.1). For Baumslag's group the table has 12 cells, and no smaller one exists **[published]**. Every group that fills the table with 144 cells contains Brin's group $2V$ **[written here]** ([page](../../research/smallest-table-only-nonsofic-groups-fill.md)), so it fails in all four ways that show this table. Two fields are empty: there nobody knows a group that fails.
+
+The field "matrices over one field" is the least certain one. It rests on preprints, and for the complex numbers also on the step that is named in the table above.
+
+In the field "sum" the size of an error is the $p$-norm of its singular values, for a finite $p \ge 1$, and it is not divided by the size of the matrix. The first groups that fail there are due to [De Chiffre, Glebsky, Lubotzky and Thom](https://arxiv.org/abs/1711.10238) for $p = 2$ **[published]**, to [Lubotzky and Oppenheim](https://arxiv.org/abs/1807.06790) for $1 < p < \infty$, and to [Bachner, Dogon and Lubotzky](https://arxiv.org/abs/2508.17392) for $p = 1$. How do the three fields on the right compare? A group that can be imitated with $p = 1$ is MF, and one that can be imitated with $p = 2$ is hyperlinear **[written here]** ([page](../../research/schatten-classes-nest-modulo-nilpotent-kernels.md)). For the other $p$ both questions are open.
+
 ## Exercises
 
 **1.1.** Let $P$ be the square of side $n$ in $\mathbb Z^2$. Let each vector $g$ of length at most 20 act on $P$ by $p \mapsto p + g$, and repair the points that leave $P$ in any way that gives a permutation $\varphi(g)$. Show that for $g, h$ of length at most 10 the permutations $\varphi(g)\varphi(h)$ and $\varphi(g+h)$ differ at no more than $Cn$ of the $n^2$ points. Now repair by wrapping around. What is the error?

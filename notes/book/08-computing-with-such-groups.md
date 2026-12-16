@@ -70,7 +70,7 @@ A group in which one can compute can also serve as a computer for other groups. 
 
 ![A building with two moves](pictures/two-moves.svg)
 
-*Proof* (with the method of B. H. and Hanna Neumann, 1959, told with permutations; we have not opened the papers of 1949 and 1959). Think of a building with a floor for each whole number, also for the negative ones, and on each floor a room for each whole number. In each room stands a copy of $G$. Write $G$ as an endless list $g_1, g_2, g_3, \dots$, with repetitions if necessary. There are two moves. The move $t$ is the lift: everything goes up one floor. The move $s$ depends on the floor. On floor 0 everything goes one room to the right. On floor $2n - 1$, for $n = 1, 2, 3, \dots$, each $x$ in the rooms $0, 1, 2, \dots$ becomes $g_nx$. Everything else stays where it is. Both moves can be undone. In a product the move on the right comes first.
+*Proof* (with the method of B. H. and Hanna Neumann, 1959, told with permutations; we have not opened the papers of 1949 and 1959, and take from later papers whose method it is). Think of a building with a floor for each whole number, also for the negative ones, and on each floor a room for each whole number. In each room stands a copy of $G$. Write $G$ as an endless list $g_1, g_2, g_3, \dots$, with repetitions if necessary. There are two moves. The move $t$ is the lift: everything goes up one floor. The move $s$ depends on the floor. On floor 0 everything goes one room to the right. On floor $2n - 1$, for $n = 1, 2, 3, \dots$, each $x$ in the rooms $0, 1, 2, \dots$ becomes $g_nx$. Everything else stays where it is. Both moves can be undone. In a product the move on the right comes first.
 
 *One room.* On a single floor let $r$ be the step to the right, and let $u$ multiply by $g$ in the rooms $0, 1, 2, \dots$ Then $ru^{-1}r^{-1}$ multiplies by $g^{-1}$ in the rooms $1, 2, 3, \dots$ So $u\,ru^{-1}r^{-1}$ multiplies by $g$ in room 0 and does nothing else.
 
@@ -78,7 +78,7 @@ A group in which one can compute can also serve as a computer for other groups. 
 
 The multiplications by elements of $G$ in this one room form a copy of $G$, and each of them is some $c_n$, a product of $s$, $t$ and their inverses. $\square$
 
-The word for $g_n$ has only $8n$ letters. One generator is not enough, since it gives only cyclic groups. An uncountable group does not fit, since with two letters one can write only countably many words. Exercise 8.7 asks which good properties of $G$ survive.
+The word for $g_n$ has only $8n$ letters. One generator is not enough, since it gives only cyclic groups, and their subgroups are cyclic. An uncountable group does not fit, since with two letters one can write only countably many words. Exercise 8.7 asks which good properties of $G$ survive, and this [page](../two-moves.md) has the answers and more.
 
 Can the large group be simple, and given by finitely many relations?
 

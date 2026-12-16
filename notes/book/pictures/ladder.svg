@@ -1,0 +1,688 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 940" width="900" height="940" font-family="Helvetica, Arial, sans-serif" font-size="15.5" fill="#222" role="img" aria-label="A ladder with nine kinds of imitation, the strictest at the bottom. For seven kinds a group is named that cannot be imitated in this way. The three kinds with unitary matrices are parts of one rung, without an order among them. Two rungs at the top left are empty: no such group is known there.">
+<rect x="0" y="0" width="900" height="940" fill="#ffffff"/>
+<line x1="44" y1="36" x2="44" y2="826" stroke="#222" stroke-width="7" stroke-linecap="butt"/>
+<line x1="856" y1="540" x2="856" y2="826" stroke="#222" stroke-width="7" stroke-linecap="butt"/>
+<line x1="450" y1="36" x2="450" y2="545" stroke="#222" stroke-width="7" stroke-linecap="butt"/>
+<rect x="30" y="706" width="840" height="104" rx="7" fill="#eef3f8" stroke="#222" stroke-width="2"/>
+<text x="44" y="730" font-size="17" font-weight="bold">Finite quotients, no error</text>
+<text x="44" y="752">residually finite</text>
+<text x="44" y="773">Fails: <tspan font-weight="bold">Baumslag’s group</tspan>, two generators a, b and one relation b = [b, bᵃ]</text>
+<text x="44" y="794">G. Baumslag, 1969</text>
+<g fill="#8fb4d6" stroke="#222" stroke-width=".7">
+<rect x="835.2" y="750.2" width="5.2" height="5.2"/>
+<rect x="840.4" y="750.2" width="5.2" height="5.2"/>
+<rect x="845.6" y="750.2" width="5.2" height="5.2"/>
+<rect x="850.8" y="750.2" width="5.2" height="5.2"/>
+<rect x="835.2" y="755.4" width="5.2" height="5.2"/>
+<rect x="840.4" y="755.4" width="5.2" height="5.2"/>
+<rect x="845.6" y="755.4" width="5.2" height="5.2"/>
+<rect x="850.8" y="755.4" width="5.2" height="5.2"/>
+<rect x="835.2" y="760.6" width="5.2" height="5.2"/>
+<rect x="840.4" y="760.6" width="5.2" height="5.2"/>
+<rect x="845.6" y="760.6" width="5.2" height="5.2"/>
+<rect x="850.8" y="760.6" width="5.2" height="5.2"/>
+</g>
+<rect x="30" y="584" width="840" height="104" rx="7" fill="#eef3f8" stroke="#222" stroke-width="2"/>
+<text x="44" y="608" font-size="17" font-weight="bold">Finite groups, no error on any finite part of the group</text>
+<text x="44" y="630">LEF</text>
+<text x="44" y="651">Fails: <tspan font-weight="bold">the same group</tspan>. Its table with 12 cells is the smallest possible</text>
+<text x="44" y="672">Dietrich and Wanless, 2018</text>
+<g fill="#8fb4d6" stroke="#222" stroke-width=".7">
+<rect x="835.2" y="628.2" width="5.2" height="5.2"/>
+<rect x="840.4" y="628.2" width="5.2" height="5.2"/>
+<rect x="845.6" y="628.2" width="5.2" height="5.2"/>
+<rect x="850.8" y="628.2" width="5.2" height="5.2"/>
+<rect x="835.2" y="633.4" width="5.2" height="5.2"/>
+<rect x="840.4" y="633.4" width="5.2" height="5.2"/>
+<rect x="845.6" y="633.4" width="5.2" height="5.2"/>
+<rect x="850.8" y="633.4" width="5.2" height="5.2"/>
+<rect x="835.2" y="638.6" width="5.2" height="5.2"/>
+<rect x="840.4" y="638.6" width="5.2" height="5.2"/>
+<rect x="845.6" y="638.6" width="5.2" height="5.2"/>
+<rect x="850.8" y="638.6" width="5.2" height="5.2"/>
+</g>
+<rect x="30" y="428" width="412" height="104" rx="7" fill="#eef3f8" stroke="#222" stroke-width="2"/>
+<text x="44" y="452" font-size="17" font-weight="bold">Permutations</text>
+<text x="44" y="474">share of wrong points (sofic)</text>
+<text x="44" y="495">Fails: <tspan font-weight="bold">Brin’s group 2V</tspan></text>
+<text x="44" y="516">First such group: OpenAI, Aug. 2026</text>
+<g fill="#8fb4d6" stroke="#222" stroke-width=".7">
+<rect x="365.6" y="448.8" width="5.2" height="5.2"/>
+<rect x="370.8" y="448.8" width="5.2" height="5.2"/>
+<rect x="376.0" y="448.8" width="5.2" height="5.2"/>
+<rect x="381.2" y="448.8" width="5.2" height="5.2"/>
+<rect x="386.4" y="448.8" width="5.2" height="5.2"/>
+<rect x="391.6" y="448.8" width="5.2" height="5.2"/>
+<rect x="396.8" y="448.8" width="5.2" height="5.2"/>
+<rect x="402.0" y="448.8" width="5.2" height="5.2"/>
+<rect x="407.2" y="448.8" width="5.2" height="5.2"/>
+<rect x="412.4" y="448.8" width="5.2" height="5.2"/>
+<rect x="417.6" y="448.8" width="5.2" height="5.2"/>
+<rect x="422.8" y="448.8" width="5.2" height="5.2"/>
+<rect x="365.6" y="454.0" width="5.2" height="5.2"/>
+<rect x="370.8" y="454.0" width="5.2" height="5.2"/>
+<rect x="376.0" y="454.0" width="5.2" height="5.2"/>
+<rect x="381.2" y="454.0" width="5.2" height="5.2"/>
+<rect x="386.4" y="454.0" width="5.2" height="5.2"/>
+<rect x="391.6" y="454.0" width="5.2" height="5.2"/>
+<rect x="396.8" y="454.0" width="5.2" height="5.2"/>
+<rect x="402.0" y="454.0" width="5.2" height="5.2"/>
+<rect x="407.2" y="454.0" width="5.2" height="5.2"/>
+<rect x="412.4" y="454.0" width="5.2" height="5.2"/>
+<rect x="417.6" y="454.0" width="5.2" height="5.2"/>
+<rect x="422.8" y="454.0" width="5.2" height="5.2"/>
+<rect x="365.6" y="459.2" width="5.2" height="5.2"/>
+<rect x="370.8" y="459.2" width="5.2" height="5.2"/>
+<rect x="376.0" y="459.2" width="5.2" height="5.2"/>
+<rect x="381.2" y="459.2" width="5.2" height="5.2"/>
+<rect x="386.4" y="459.2" width="5.2" height="5.2"/>
+<rect x="391.6" y="459.2" width="5.2" height="5.2"/>
+<rect x="396.8" y="459.2" width="5.2" height="5.2"/>
+<rect x="402.0" y="459.2" width="5.2" height="5.2"/>
+<rect x="407.2" y="459.2" width="5.2" height="5.2"/>
+<rect x="412.4" y="459.2" width="5.2" height="5.2"/>
+<rect x="417.6" y="459.2" width="5.2" height="5.2"/>
+<rect x="422.8" y="459.2" width="5.2" height="5.2"/>
+<rect x="365.6" y="464.4" width="5.2" height="5.2"/>
+<rect x="370.8" y="464.4" width="5.2" height="5.2"/>
+<rect x="376.0" y="464.4" width="5.2" height="5.2"/>
+<rect x="381.2" y="464.4" width="5.2" height="5.2"/>
+<rect x="386.4" y="464.4" width="5.2" height="5.2"/>
+<rect x="391.6" y="464.4" width="5.2" height="5.2"/>
+<rect x="396.8" y="464.4" width="5.2" height="5.2"/>
+<rect x="402.0" y="464.4" width="5.2" height="5.2"/>
+<rect x="407.2" y="464.4" width="5.2" height="5.2"/>
+<rect x="412.4" y="464.4" width="5.2" height="5.2"/>
+<rect x="417.6" y="464.4" width="5.2" height="5.2"/>
+<rect x="422.8" y="464.4" width="5.2" height="5.2"/>
+<rect x="365.6" y="469.6" width="5.2" height="5.2"/>
+<rect x="370.8" y="469.6" width="5.2" height="5.2"/>
+<rect x="376.0" y="469.6" width="5.2" height="5.2"/>
+<rect x="381.2" y="469.6" width="5.2" height="5.2"/>
+<rect x="386.4" y="469.6" width="5.2" height="5.2"/>
+<rect x="391.6" y="469.6" width="5.2" height="5.2"/>
+<rect x="396.8" y="469.6" width="5.2" height="5.2"/>
+<rect x="402.0" y="469.6" width="5.2" height="5.2"/>
+<rect x="407.2" y="469.6" width="5.2" height="5.2"/>
+<rect x="412.4" y="469.6" width="5.2" height="5.2"/>
+<rect x="417.6" y="469.6" width="5.2" height="5.2"/>
+<rect x="422.8" y="469.6" width="5.2" height="5.2"/>
+<rect x="365.6" y="474.8" width="5.2" height="5.2"/>
+<rect x="370.8" y="474.8" width="5.2" height="5.2"/>
+<rect x="376.0" y="474.8" width="5.2" height="5.2"/>
+<rect x="381.2" y="474.8" width="5.2" height="5.2"/>
+<rect x="386.4" y="474.8" width="5.2" height="5.2"/>
+<rect x="391.6" y="474.8" width="5.2" height="5.2"/>
+<rect x="396.8" y="474.8" width="5.2" height="5.2"/>
+<rect x="402.0" y="474.8" width="5.2" height="5.2"/>
+<rect x="407.2" y="474.8" width="5.2" height="5.2"/>
+<rect x="412.4" y="474.8" width="5.2" height="5.2"/>
+<rect x="417.6" y="474.8" width="5.2" height="5.2"/>
+<rect x="422.8" y="474.8" width="5.2" height="5.2"/>
+<rect x="365.6" y="480.0" width="5.2" height="5.2"/>
+<rect x="370.8" y="480.0" width="5.2" height="5.2"/>
+<rect x="376.0" y="480.0" width="5.2" height="5.2"/>
+<rect x="381.2" y="480.0" width="5.2" height="5.2"/>
+<rect x="386.4" y="480.0" width="5.2" height="5.2"/>
+<rect x="391.6" y="480.0" width="5.2" height="5.2"/>
+<rect x="396.8" y="480.0" width="5.2" height="5.2"/>
+<rect x="402.0" y="480.0" width="5.2" height="5.2"/>
+<rect x="407.2" y="480.0" width="5.2" height="5.2"/>
+<rect x="412.4" y="480.0" width="5.2" height="5.2"/>
+<rect x="417.6" y="480.0" width="5.2" height="5.2"/>
+<rect x="422.8" y="480.0" width="5.2" height="5.2"/>
+<rect x="365.6" y="485.2" width="5.2" height="5.2"/>
+<rect x="370.8" y="485.2" width="5.2" height="5.2"/>
+<rect x="376.0" y="485.2" width="5.2" height="5.2"/>
+<rect x="381.2" y="485.2" width="5.2" height="5.2"/>
+<rect x="386.4" y="485.2" width="5.2" height="5.2"/>
+<rect x="391.6" y="485.2" width="5.2" height="5.2"/>
+<rect x="396.8" y="485.2" width="5.2" height="5.2"/>
+<rect x="402.0" y="485.2" width="5.2" height="5.2"/>
+<rect x="407.2" y="485.2" width="5.2" height="5.2"/>
+<rect x="412.4" y="485.2" width="5.2" height="5.2"/>
+<rect x="417.6" y="485.2" width="5.2" height="5.2"/>
+<rect x="422.8" y="485.2" width="5.2" height="5.2"/>
+<rect x="365.6" y="490.4" width="5.2" height="5.2"/>
+<rect x="370.8" y="490.4" width="5.2" height="5.2"/>
+<rect x="376.0" y="490.4" width="5.2" height="5.2"/>
+<rect x="381.2" y="490.4" width="5.2" height="5.2"/>
+<rect x="386.4" y="490.4" width="5.2" height="5.2"/>
+<rect x="391.6" y="490.4" width="5.2" height="5.2"/>
+<rect x="396.8" y="490.4" width="5.2" height="5.2"/>
+<rect x="402.0" y="490.4" width="5.2" height="5.2"/>
+<rect x="407.2" y="490.4" width="5.2" height="5.2"/>
+<rect x="412.4" y="490.4" width="5.2" height="5.2"/>
+<rect x="417.6" y="490.4" width="5.2" height="5.2"/>
+<rect x="422.8" y="490.4" width="5.2" height="5.2"/>
+<rect x="365.6" y="495.6" width="5.2" height="5.2"/>
+<rect x="370.8" y="495.6" width="5.2" height="5.2"/>
+<rect x="376.0" y="495.6" width="5.2" height="5.2"/>
+<rect x="381.2" y="495.6" width="5.2" height="5.2"/>
+<rect x="386.4" y="495.6" width="5.2" height="5.2"/>
+<rect x="391.6" y="495.6" width="5.2" height="5.2"/>
+<rect x="396.8" y="495.6" width="5.2" height="5.2"/>
+<rect x="402.0" y="495.6" width="5.2" height="5.2"/>
+<rect x="407.2" y="495.6" width="5.2" height="5.2"/>
+<rect x="412.4" y="495.6" width="5.2" height="5.2"/>
+<rect x="417.6" y="495.6" width="5.2" height="5.2"/>
+<rect x="422.8" y="495.6" width="5.2" height="5.2"/>
+<rect x="365.6" y="500.8" width="5.2" height="5.2"/>
+<rect x="370.8" y="500.8" width="5.2" height="5.2"/>
+<rect x="376.0" y="500.8" width="5.2" height="5.2"/>
+<rect x="381.2" y="500.8" width="5.2" height="5.2"/>
+<rect x="386.4" y="500.8" width="5.2" height="5.2"/>
+<rect x="391.6" y="500.8" width="5.2" height="5.2"/>
+<rect x="396.8" y="500.8" width="5.2" height="5.2"/>
+<rect x="402.0" y="500.8" width="5.2" height="5.2"/>
+<rect x="407.2" y="500.8" width="5.2" height="5.2"/>
+<rect x="412.4" y="500.8" width="5.2" height="5.2"/>
+<rect x="417.6" y="500.8" width="5.2" height="5.2"/>
+<rect x="422.8" y="500.8" width="5.2" height="5.2"/>
+<rect x="365.6" y="506.0" width="5.2" height="5.2"/>
+<rect x="370.8" y="506.0" width="5.2" height="5.2"/>
+<rect x="376.0" y="506.0" width="5.2" height="5.2"/>
+<rect x="381.2" y="506.0" width="5.2" height="5.2"/>
+<rect x="386.4" y="506.0" width="5.2" height="5.2"/>
+<rect x="391.6" y="506.0" width="5.2" height="5.2"/>
+<rect x="396.8" y="506.0" width="5.2" height="5.2"/>
+<rect x="402.0" y="506.0" width="5.2" height="5.2"/>
+<rect x="407.2" y="506.0" width="5.2" height="5.2"/>
+<rect x="412.4" y="506.0" width="5.2" height="5.2"/>
+<rect x="417.6" y="506.0" width="5.2" height="5.2"/>
+<rect x="422.8" y="506.0" width="5.2" height="5.2"/>
+</g>
+<rect x="30" y="306" width="412" height="104" rx="7" fill="#eef3f8" stroke="#222" stroke-width="2"/>
+<text x="44" y="330" font-size="17" font-weight="bold">Matrices over one field</text>
+<text x="44" y="352">share of wrong dimensions (linear sofic)</text>
+<text x="44" y="373">Fails: <tspan font-weight="bold">one group for all fields</tspan>, size not counted</text>
+<text x="44" y="394">Mghirbi, Douglas; GPT-6.3 Astra, Elek; 2026</text>
+<rect x="30" y="184" width="412" height="104" rx="7" fill="#ffffff" stroke="#222" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="44" y="208" font-size="17" font-weight="bold">Matrices over all finite fields</text>
+<text x="44" y="230">share of wrong dimensions</text>
+<text x="44" y="251">Nobody knows a group that fails.</text>
+<text x="44" y="272">If there is one, there is one above too</text>
+<text x="402" y="252" text-anchor="middle" font-size="48" font-weight="bold">?</text>
+<rect x="30" y="62" width="412" height="104" rx="7" fill="#ffffff" stroke="#222" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="44" y="86" font-size="17" font-weight="bold">All finite groups, any even distance</text>
+<text x="44" y="108">weakly sofic</text>
+<text x="44" y="129">Nobody knows a group that fails.</text>
+<text x="44" y="150">Asked by Glebsky and Rivera, 2008</text>
+<text x="402" y="130" text-anchor="middle" font-size="48" font-weight="bold">?</text>
+<rect x="458" y="184" width="412" height="348" rx="7" fill="#eef3f8" stroke="#222" stroke-width="2"/>
+<line x1="472" y1="297" x2="856" y2="297" stroke="#222" stroke-width="1"/>
+<line x1="472" y1="419" x2="856" y2="419" stroke="#222" stroke-width="1"/>
+<text x="472" y="452" font-size="17" font-weight="bold">Unitary matrices, sum</text>
+<text x="472" y="474">all errors added up (p-norms)</text>
+<text x="472" y="495">Fails: <tspan font-weight="bold">Brin’s group 2V</tspan></text>
+<text x="472" y="516">First: De Chiffre et al., 2020</text>
+<g fill="#8fb4d6" stroke="#222" stroke-width=".7">
+<rect x="793.6" y="448.8" width="5.2" height="5.2"/>
+<rect x="798.8" y="448.8" width="5.2" height="5.2"/>
+<rect x="804.0" y="448.8" width="5.2" height="5.2"/>
+<rect x="809.2" y="448.8" width="5.2" height="5.2"/>
+<rect x="814.4" y="448.8" width="5.2" height="5.2"/>
+<rect x="819.6" y="448.8" width="5.2" height="5.2"/>
+<rect x="824.8" y="448.8" width="5.2" height="5.2"/>
+<rect x="830.0" y="448.8" width="5.2" height="5.2"/>
+<rect x="835.2" y="448.8" width="5.2" height="5.2"/>
+<rect x="840.4" y="448.8" width="5.2" height="5.2"/>
+<rect x="845.6" y="448.8" width="5.2" height="5.2"/>
+<rect x="850.8" y="448.8" width="5.2" height="5.2"/>
+<rect x="793.6" y="454.0" width="5.2" height="5.2"/>
+<rect x="798.8" y="454.0" width="5.2" height="5.2"/>
+<rect x="804.0" y="454.0" width="5.2" height="5.2"/>
+<rect x="809.2" y="454.0" width="5.2" height="5.2"/>
+<rect x="814.4" y="454.0" width="5.2" height="5.2"/>
+<rect x="819.6" y="454.0" width="5.2" height="5.2"/>
+<rect x="824.8" y="454.0" width="5.2" height="5.2"/>
+<rect x="830.0" y="454.0" width="5.2" height="5.2"/>
+<rect x="835.2" y="454.0" width="5.2" height="5.2"/>
+<rect x="840.4" y="454.0" width="5.2" height="5.2"/>
+<rect x="845.6" y="454.0" width="5.2" height="5.2"/>
+<rect x="850.8" y="454.0" width="5.2" height="5.2"/>
+<rect x="793.6" y="459.2" width="5.2" height="5.2"/>
+<rect x="798.8" y="459.2" width="5.2" height="5.2"/>
+<rect x="804.0" y="459.2" width="5.2" height="5.2"/>
+<rect x="809.2" y="459.2" width="5.2" height="5.2"/>
+<rect x="814.4" y="459.2" width="5.2" height="5.2"/>
+<rect x="819.6" y="459.2" width="5.2" height="5.2"/>
+<rect x="824.8" y="459.2" width="5.2" height="5.2"/>
+<rect x="830.0" y="459.2" width="5.2" height="5.2"/>
+<rect x="835.2" y="459.2" width="5.2" height="5.2"/>
+<rect x="840.4" y="459.2" width="5.2" height="5.2"/>
+<rect x="845.6" y="459.2" width="5.2" height="5.2"/>
+<rect x="850.8" y="459.2" width="5.2" height="5.2"/>
+<rect x="793.6" y="464.4" width="5.2" height="5.2"/>
+<rect x="798.8" y="464.4" width="5.2" height="5.2"/>
+<rect x="804.0" y="464.4" width="5.2" height="5.2"/>
+<rect x="809.2" y="464.4" width="5.2" height="5.2"/>
+<rect x="814.4" y="464.4" width="5.2" height="5.2"/>
+<rect x="819.6" y="464.4" width="5.2" height="5.2"/>
+<rect x="824.8" y="464.4" width="5.2" height="5.2"/>
+<rect x="830.0" y="464.4" width="5.2" height="5.2"/>
+<rect x="835.2" y="464.4" width="5.2" height="5.2"/>
+<rect x="840.4" y="464.4" width="5.2" height="5.2"/>
+<rect x="845.6" y="464.4" width="5.2" height="5.2"/>
+<rect x="850.8" y="464.4" width="5.2" height="5.2"/>
+<rect x="793.6" y="469.6" width="5.2" height="5.2"/>
+<rect x="798.8" y="469.6" width="5.2" height="5.2"/>
+<rect x="804.0" y="469.6" width="5.2" height="5.2"/>
+<rect x="809.2" y="469.6" width="5.2" height="5.2"/>
+<rect x="814.4" y="469.6" width="5.2" height="5.2"/>
+<rect x="819.6" y="469.6" width="5.2" height="5.2"/>
+<rect x="824.8" y="469.6" width="5.2" height="5.2"/>
+<rect x="830.0" y="469.6" width="5.2" height="5.2"/>
+<rect x="835.2" y="469.6" width="5.2" height="5.2"/>
+<rect x="840.4" y="469.6" width="5.2" height="5.2"/>
+<rect x="845.6" y="469.6" width="5.2" height="5.2"/>
+<rect x="850.8" y="469.6" width="5.2" height="5.2"/>
+<rect x="793.6" y="474.8" width="5.2" height="5.2"/>
+<rect x="798.8" y="474.8" width="5.2" height="5.2"/>
+<rect x="804.0" y="474.8" width="5.2" height="5.2"/>
+<rect x="809.2" y="474.8" width="5.2" height="5.2"/>
+<rect x="814.4" y="474.8" width="5.2" height="5.2"/>
+<rect x="819.6" y="474.8" width="5.2" height="5.2"/>
+<rect x="824.8" y="474.8" width="5.2" height="5.2"/>
+<rect x="830.0" y="474.8" width="5.2" height="5.2"/>
+<rect x="835.2" y="474.8" width="5.2" height="5.2"/>
+<rect x="840.4" y="474.8" width="5.2" height="5.2"/>
+<rect x="845.6" y="474.8" width="5.2" height="5.2"/>
+<rect x="850.8" y="474.8" width="5.2" height="5.2"/>
+<rect x="793.6" y="480.0" width="5.2" height="5.2"/>
+<rect x="798.8" y="480.0" width="5.2" height="5.2"/>
+<rect x="804.0" y="480.0" width="5.2" height="5.2"/>
+<rect x="809.2" y="480.0" width="5.2" height="5.2"/>
+<rect x="814.4" y="480.0" width="5.2" height="5.2"/>
+<rect x="819.6" y="480.0" width="5.2" height="5.2"/>
+<rect x="824.8" y="480.0" width="5.2" height="5.2"/>
+<rect x="830.0" y="480.0" width="5.2" height="5.2"/>
+<rect x="835.2" y="480.0" width="5.2" height="5.2"/>
+<rect x="840.4" y="480.0" width="5.2" height="5.2"/>
+<rect x="845.6" y="480.0" width="5.2" height="5.2"/>
+<rect x="850.8" y="480.0" width="5.2" height="5.2"/>
+<rect x="793.6" y="485.2" width="5.2" height="5.2"/>
+<rect x="798.8" y="485.2" width="5.2" height="5.2"/>
+<rect x="804.0" y="485.2" width="5.2" height="5.2"/>
+<rect x="809.2" y="485.2" width="5.2" height="5.2"/>
+<rect x="814.4" y="485.2" width="5.2" height="5.2"/>
+<rect x="819.6" y="485.2" width="5.2" height="5.2"/>
+<rect x="824.8" y="485.2" width="5.2" height="5.2"/>
+<rect x="830.0" y="485.2" width="5.2" height="5.2"/>
+<rect x="835.2" y="485.2" width="5.2" height="5.2"/>
+<rect x="840.4" y="485.2" width="5.2" height="5.2"/>
+<rect x="845.6" y="485.2" width="5.2" height="5.2"/>
+<rect x="850.8" y="485.2" width="5.2" height="5.2"/>
+<rect x="793.6" y="490.4" width="5.2" height="5.2"/>
+<rect x="798.8" y="490.4" width="5.2" height="5.2"/>
+<rect x="804.0" y="490.4" width="5.2" height="5.2"/>
+<rect x="809.2" y="490.4" width="5.2" height="5.2"/>
+<rect x="814.4" y="490.4" width="5.2" height="5.2"/>
+<rect x="819.6" y="490.4" width="5.2" height="5.2"/>
+<rect x="824.8" y="490.4" width="5.2" height="5.2"/>
+<rect x="830.0" y="490.4" width="5.2" height="5.2"/>
+<rect x="835.2" y="490.4" width="5.2" height="5.2"/>
+<rect x="840.4" y="490.4" width="5.2" height="5.2"/>
+<rect x="845.6" y="490.4" width="5.2" height="5.2"/>
+<rect x="850.8" y="490.4" width="5.2" height="5.2"/>
+<rect x="793.6" y="495.6" width="5.2" height="5.2"/>
+<rect x="798.8" y="495.6" width="5.2" height="5.2"/>
+<rect x="804.0" y="495.6" width="5.2" height="5.2"/>
+<rect x="809.2" y="495.6" width="5.2" height="5.2"/>
+<rect x="814.4" y="495.6" width="5.2" height="5.2"/>
+<rect x="819.6" y="495.6" width="5.2" height="5.2"/>
+<rect x="824.8" y="495.6" width="5.2" height="5.2"/>
+<rect x="830.0" y="495.6" width="5.2" height="5.2"/>
+<rect x="835.2" y="495.6" width="5.2" height="5.2"/>
+<rect x="840.4" y="495.6" width="5.2" height="5.2"/>
+<rect x="845.6" y="495.6" width="5.2" height="5.2"/>
+<rect x="850.8" y="495.6" width="5.2" height="5.2"/>
+<rect x="793.6" y="500.8" width="5.2" height="5.2"/>
+<rect x="798.8" y="500.8" width="5.2" height="5.2"/>
+<rect x="804.0" y="500.8" width="5.2" height="5.2"/>
+<rect x="809.2" y="500.8" width="5.2" height="5.2"/>
+<rect x="814.4" y="500.8" width="5.2" height="5.2"/>
+<rect x="819.6" y="500.8" width="5.2" height="5.2"/>
+<rect x="824.8" y="500.8" width="5.2" height="5.2"/>
+<rect x="830.0" y="500.8" width="5.2" height="5.2"/>
+<rect x="835.2" y="500.8" width="5.2" height="5.2"/>
+<rect x="840.4" y="500.8" width="5.2" height="5.2"/>
+<rect x="845.6" y="500.8" width="5.2" height="5.2"/>
+<rect x="850.8" y="500.8" width="5.2" height="5.2"/>
+<rect x="793.6" y="506.0" width="5.2" height="5.2"/>
+<rect x="798.8" y="506.0" width="5.2" height="5.2"/>
+<rect x="804.0" y="506.0" width="5.2" height="5.2"/>
+<rect x="809.2" y="506.0" width="5.2" height="5.2"/>
+<rect x="814.4" y="506.0" width="5.2" height="5.2"/>
+<rect x="819.6" y="506.0" width="5.2" height="5.2"/>
+<rect x="824.8" y="506.0" width="5.2" height="5.2"/>
+<rect x="830.0" y="506.0" width="5.2" height="5.2"/>
+<rect x="835.2" y="506.0" width="5.2" height="5.2"/>
+<rect x="840.4" y="506.0" width="5.2" height="5.2"/>
+<rect x="845.6" y="506.0" width="5.2" height="5.2"/>
+<rect x="850.8" y="506.0" width="5.2" height="5.2"/>
+</g>
+<text x="472" y="330" font-size="17" font-weight="bold">Unitary matrices, worst case</text>
+<text x="472" y="352">error in the worst direction (MF)</text>
+<text x="472" y="373">Fails: <tspan font-weight="bold">Brin’s group 2V</tspan></text>
+<text x="472" y="394">First: this project; Eckhardt, Aug. 2026</text>
+<g fill="#8fb4d6" stroke="#222" stroke-width=".7">
+<rect x="793.6" y="326.8" width="5.2" height="5.2"/>
+<rect x="798.8" y="326.8" width="5.2" height="5.2"/>
+<rect x="804.0" y="326.8" width="5.2" height="5.2"/>
+<rect x="809.2" y="326.8" width="5.2" height="5.2"/>
+<rect x="814.4" y="326.8" width="5.2" height="5.2"/>
+<rect x="819.6" y="326.8" width="5.2" height="5.2"/>
+<rect x="824.8" y="326.8" width="5.2" height="5.2"/>
+<rect x="830.0" y="326.8" width="5.2" height="5.2"/>
+<rect x="835.2" y="326.8" width="5.2" height="5.2"/>
+<rect x="840.4" y="326.8" width="5.2" height="5.2"/>
+<rect x="845.6" y="326.8" width="5.2" height="5.2"/>
+<rect x="850.8" y="326.8" width="5.2" height="5.2"/>
+<rect x="793.6" y="332.0" width="5.2" height="5.2"/>
+<rect x="798.8" y="332.0" width="5.2" height="5.2"/>
+<rect x="804.0" y="332.0" width="5.2" height="5.2"/>
+<rect x="809.2" y="332.0" width="5.2" height="5.2"/>
+<rect x="814.4" y="332.0" width="5.2" height="5.2"/>
+<rect x="819.6" y="332.0" width="5.2" height="5.2"/>
+<rect x="824.8" y="332.0" width="5.2" height="5.2"/>
+<rect x="830.0" y="332.0" width="5.2" height="5.2"/>
+<rect x="835.2" y="332.0" width="5.2" height="5.2"/>
+<rect x="840.4" y="332.0" width="5.2" height="5.2"/>
+<rect x="845.6" y="332.0" width="5.2" height="5.2"/>
+<rect x="850.8" y="332.0" width="5.2" height="5.2"/>
+<rect x="793.6" y="337.2" width="5.2" height="5.2"/>
+<rect x="798.8" y="337.2" width="5.2" height="5.2"/>
+<rect x="804.0" y="337.2" width="5.2" height="5.2"/>
+<rect x="809.2" y="337.2" width="5.2" height="5.2"/>
+<rect x="814.4" y="337.2" width="5.2" height="5.2"/>
+<rect x="819.6" y="337.2" width="5.2" height="5.2"/>
+<rect x="824.8" y="337.2" width="5.2" height="5.2"/>
+<rect x="830.0" y="337.2" width="5.2" height="5.2"/>
+<rect x="835.2" y="337.2" width="5.2" height="5.2"/>
+<rect x="840.4" y="337.2" width="5.2" height="5.2"/>
+<rect x="845.6" y="337.2" width="5.2" height="5.2"/>
+<rect x="850.8" y="337.2" width="5.2" height="5.2"/>
+<rect x="793.6" y="342.4" width="5.2" height="5.2"/>
+<rect x="798.8" y="342.4" width="5.2" height="5.2"/>
+<rect x="804.0" y="342.4" width="5.2" height="5.2"/>
+<rect x="809.2" y="342.4" width="5.2" height="5.2"/>
+<rect x="814.4" y="342.4" width="5.2" height="5.2"/>
+<rect x="819.6" y="342.4" width="5.2" height="5.2"/>
+<rect x="824.8" y="342.4" width="5.2" height="5.2"/>
+<rect x="830.0" y="342.4" width="5.2" height="5.2"/>
+<rect x="835.2" y="342.4" width="5.2" height="5.2"/>
+<rect x="840.4" y="342.4" width="5.2" height="5.2"/>
+<rect x="845.6" y="342.4" width="5.2" height="5.2"/>
+<rect x="850.8" y="342.4" width="5.2" height="5.2"/>
+<rect x="793.6" y="347.6" width="5.2" height="5.2"/>
+<rect x="798.8" y="347.6" width="5.2" height="5.2"/>
+<rect x="804.0" y="347.6" width="5.2" height="5.2"/>
+<rect x="809.2" y="347.6" width="5.2" height="5.2"/>
+<rect x="814.4" y="347.6" width="5.2" height="5.2"/>
+<rect x="819.6" y="347.6" width="5.2" height="5.2"/>
+<rect x="824.8" y="347.6" width="5.2" height="5.2"/>
+<rect x="830.0" y="347.6" width="5.2" height="5.2"/>
+<rect x="835.2" y="347.6" width="5.2" height="5.2"/>
+<rect x="840.4" y="347.6" width="5.2" height="5.2"/>
+<rect x="845.6" y="347.6" width="5.2" height="5.2"/>
+<rect x="850.8" y="347.6" width="5.2" height="5.2"/>
+<rect x="793.6" y="352.8" width="5.2" height="5.2"/>
+<rect x="798.8" y="352.8" width="5.2" height="5.2"/>
+<rect x="804.0" y="352.8" width="5.2" height="5.2"/>
+<rect x="809.2" y="352.8" width="5.2" height="5.2"/>
+<rect x="814.4" y="352.8" width="5.2" height="5.2"/>
+<rect x="819.6" y="352.8" width="5.2" height="5.2"/>
+<rect x="824.8" y="352.8" width="5.2" height="5.2"/>
+<rect x="830.0" y="352.8" width="5.2" height="5.2"/>
+<rect x="835.2" y="352.8" width="5.2" height="5.2"/>
+<rect x="840.4" y="352.8" width="5.2" height="5.2"/>
+<rect x="845.6" y="352.8" width="5.2" height="5.2"/>
+<rect x="850.8" y="352.8" width="5.2" height="5.2"/>
+<rect x="793.6" y="358.0" width="5.2" height="5.2"/>
+<rect x="798.8" y="358.0" width="5.2" height="5.2"/>
+<rect x="804.0" y="358.0" width="5.2" height="5.2"/>
+<rect x="809.2" y="358.0" width="5.2" height="5.2"/>
+<rect x="814.4" y="358.0" width="5.2" height="5.2"/>
+<rect x="819.6" y="358.0" width="5.2" height="5.2"/>
+<rect x="824.8" y="358.0" width="5.2" height="5.2"/>
+<rect x="830.0" y="358.0" width="5.2" height="5.2"/>
+<rect x="835.2" y="358.0" width="5.2" height="5.2"/>
+<rect x="840.4" y="358.0" width="5.2" height="5.2"/>
+<rect x="845.6" y="358.0" width="5.2" height="5.2"/>
+<rect x="850.8" y="358.0" width="5.2" height="5.2"/>
+<rect x="793.6" y="363.2" width="5.2" height="5.2"/>
+<rect x="798.8" y="363.2" width="5.2" height="5.2"/>
+<rect x="804.0" y="363.2" width="5.2" height="5.2"/>
+<rect x="809.2" y="363.2" width="5.2" height="5.2"/>
+<rect x="814.4" y="363.2" width="5.2" height="5.2"/>
+<rect x="819.6" y="363.2" width="5.2" height="5.2"/>
+<rect x="824.8" y="363.2" width="5.2" height="5.2"/>
+<rect x="830.0" y="363.2" width="5.2" height="5.2"/>
+<rect x="835.2" y="363.2" width="5.2" height="5.2"/>
+<rect x="840.4" y="363.2" width="5.2" height="5.2"/>
+<rect x="845.6" y="363.2" width="5.2" height="5.2"/>
+<rect x="850.8" y="363.2" width="5.2" height="5.2"/>
+<rect x="793.6" y="368.4" width="5.2" height="5.2"/>
+<rect x="798.8" y="368.4" width="5.2" height="5.2"/>
+<rect x="804.0" y="368.4" width="5.2" height="5.2"/>
+<rect x="809.2" y="368.4" width="5.2" height="5.2"/>
+<rect x="814.4" y="368.4" width="5.2" height="5.2"/>
+<rect x="819.6" y="368.4" width="5.2" height="5.2"/>
+<rect x="824.8" y="368.4" width="5.2" height="5.2"/>
+<rect x="830.0" y="368.4" width="5.2" height="5.2"/>
+<rect x="835.2" y="368.4" width="5.2" height="5.2"/>
+<rect x="840.4" y="368.4" width="5.2" height="5.2"/>
+<rect x="845.6" y="368.4" width="5.2" height="5.2"/>
+<rect x="850.8" y="368.4" width="5.2" height="5.2"/>
+<rect x="793.6" y="373.6" width="5.2" height="5.2"/>
+<rect x="798.8" y="373.6" width="5.2" height="5.2"/>
+<rect x="804.0" y="373.6" width="5.2" height="5.2"/>
+<rect x="809.2" y="373.6" width="5.2" height="5.2"/>
+<rect x="814.4" y="373.6" width="5.2" height="5.2"/>
+<rect x="819.6" y="373.6" width="5.2" height="5.2"/>
+<rect x="824.8" y="373.6" width="5.2" height="5.2"/>
+<rect x="830.0" y="373.6" width="5.2" height="5.2"/>
+<rect x="835.2" y="373.6" width="5.2" height="5.2"/>
+<rect x="840.4" y="373.6" width="5.2" height="5.2"/>
+<rect x="845.6" y="373.6" width="5.2" height="5.2"/>
+<rect x="850.8" y="373.6" width="5.2" height="5.2"/>
+<rect x="793.6" y="378.8" width="5.2" height="5.2"/>
+<rect x="798.8" y="378.8" width="5.2" height="5.2"/>
+<rect x="804.0" y="378.8" width="5.2" height="5.2"/>
+<rect x="809.2" y="378.8" width="5.2" height="5.2"/>
+<rect x="814.4" y="378.8" width="5.2" height="5.2"/>
+<rect x="819.6" y="378.8" width="5.2" height="5.2"/>
+<rect x="824.8" y="378.8" width="5.2" height="5.2"/>
+<rect x="830.0" y="378.8" width="5.2" height="5.2"/>
+<rect x="835.2" y="378.8" width="5.2" height="5.2"/>
+<rect x="840.4" y="378.8" width="5.2" height="5.2"/>
+<rect x="845.6" y="378.8" width="5.2" height="5.2"/>
+<rect x="850.8" y="378.8" width="5.2" height="5.2"/>
+<rect x="793.6" y="384.0" width="5.2" height="5.2"/>
+<rect x="798.8" y="384.0" width="5.2" height="5.2"/>
+<rect x="804.0" y="384.0" width="5.2" height="5.2"/>
+<rect x="809.2" y="384.0" width="5.2" height="5.2"/>
+<rect x="814.4" y="384.0" width="5.2" height="5.2"/>
+<rect x="819.6" y="384.0" width="5.2" height="5.2"/>
+<rect x="824.8" y="384.0" width="5.2" height="5.2"/>
+<rect x="830.0" y="384.0" width="5.2" height="5.2"/>
+<rect x="835.2" y="384.0" width="5.2" height="5.2"/>
+<rect x="840.4" y="384.0" width="5.2" height="5.2"/>
+<rect x="845.6" y="384.0" width="5.2" height="5.2"/>
+<rect x="850.8" y="384.0" width="5.2" height="5.2"/>
+</g>
+<text x="472" y="208" font-size="17" font-weight="bold">Unitary matrices, average</text>
+<text x="472" y="230">error on average (hyperlinear)</text>
+<text x="472" y="251">Fails: <tspan font-weight="bold">Brin’s group 2V</tspan></text>
+<text x="472" y="272">First such group: Liu, Sept. 2026</text>
+<g fill="#8fb4d6" stroke="#222" stroke-width=".7">
+<rect x="793.6" y="204.8" width="5.2" height="5.2"/>
+<rect x="798.8" y="204.8" width="5.2" height="5.2"/>
+<rect x="804.0" y="204.8" width="5.2" height="5.2"/>
+<rect x="809.2" y="204.8" width="5.2" height="5.2"/>
+<rect x="814.4" y="204.8" width="5.2" height="5.2"/>
+<rect x="819.6" y="204.8" width="5.2" height="5.2"/>
+<rect x="824.8" y="204.8" width="5.2" height="5.2"/>
+<rect x="830.0" y="204.8" width="5.2" height="5.2"/>
+<rect x="835.2" y="204.8" width="5.2" height="5.2"/>
+<rect x="840.4" y="204.8" width="5.2" height="5.2"/>
+<rect x="845.6" y="204.8" width="5.2" height="5.2"/>
+<rect x="850.8" y="204.8" width="5.2" height="5.2"/>
+<rect x="793.6" y="210.0" width="5.2" height="5.2"/>
+<rect x="798.8" y="210.0" width="5.2" height="5.2"/>
+<rect x="804.0" y="210.0" width="5.2" height="5.2"/>
+<rect x="809.2" y="210.0" width="5.2" height="5.2"/>
+<rect x="814.4" y="210.0" width="5.2" height="5.2"/>
+<rect x="819.6" y="210.0" width="5.2" height="5.2"/>
+<rect x="824.8" y="210.0" width="5.2" height="5.2"/>
+<rect x="830.0" y="210.0" width="5.2" height="5.2"/>
+<rect x="835.2" y="210.0" width="5.2" height="5.2"/>
+<rect x="840.4" y="210.0" width="5.2" height="5.2"/>
+<rect x="845.6" y="210.0" width="5.2" height="5.2"/>
+<rect x="850.8" y="210.0" width="5.2" height="5.2"/>
+<rect x="793.6" y="215.2" width="5.2" height="5.2"/>
+<rect x="798.8" y="215.2" width="5.2" height="5.2"/>
+<rect x="804.0" y="215.2" width="5.2" height="5.2"/>
+<rect x="809.2" y="215.2" width="5.2" height="5.2"/>
+<rect x="814.4" y="215.2" width="5.2" height="5.2"/>
+<rect x="819.6" y="215.2" width="5.2" height="5.2"/>
+<rect x="824.8" y="215.2" width="5.2" height="5.2"/>
+<rect x="830.0" y="215.2" width="5.2" height="5.2"/>
+<rect x="835.2" y="215.2" width="5.2" height="5.2"/>
+<rect x="840.4" y="215.2" width="5.2" height="5.2"/>
+<rect x="845.6" y="215.2" width="5.2" height="5.2"/>
+<rect x="850.8" y="215.2" width="5.2" height="5.2"/>
+<rect x="793.6" y="220.4" width="5.2" height="5.2"/>
+<rect x="798.8" y="220.4" width="5.2" height="5.2"/>
+<rect x="804.0" y="220.4" width="5.2" height="5.2"/>
+<rect x="809.2" y="220.4" width="5.2" height="5.2"/>
+<rect x="814.4" y="220.4" width="5.2" height="5.2"/>
+<rect x="819.6" y="220.4" width="5.2" height="5.2"/>
+<rect x="824.8" y="220.4" width="5.2" height="5.2"/>
+<rect x="830.0" y="220.4" width="5.2" height="5.2"/>
+<rect x="835.2" y="220.4" width="5.2" height="5.2"/>
+<rect x="840.4" y="220.4" width="5.2" height="5.2"/>
+<rect x="845.6" y="220.4" width="5.2" height="5.2"/>
+<rect x="850.8" y="220.4" width="5.2" height="5.2"/>
+<rect x="793.6" y="225.6" width="5.2" height="5.2"/>
+<rect x="798.8" y="225.6" width="5.2" height="5.2"/>
+<rect x="804.0" y="225.6" width="5.2" height="5.2"/>
+<rect x="809.2" y="225.6" width="5.2" height="5.2"/>
+<rect x="814.4" y="225.6" width="5.2" height="5.2"/>
+<rect x="819.6" y="225.6" width="5.2" height="5.2"/>
+<rect x="824.8" y="225.6" width="5.2" height="5.2"/>
+<rect x="830.0" y="225.6" width="5.2" height="5.2"/>
+<rect x="835.2" y="225.6" width="5.2" height="5.2"/>
+<rect x="840.4" y="225.6" width="5.2" height="5.2"/>
+<rect x="845.6" y="225.6" width="5.2" height="5.2"/>
+<rect x="850.8" y="225.6" width="5.2" height="5.2"/>
+<rect x="793.6" y="230.8" width="5.2" height="5.2"/>
+<rect x="798.8" y="230.8" width="5.2" height="5.2"/>
+<rect x="804.0" y="230.8" width="5.2" height="5.2"/>
+<rect x="809.2" y="230.8" width="5.2" height="5.2"/>
+<rect x="814.4" y="230.8" width="5.2" height="5.2"/>
+<rect x="819.6" y="230.8" width="5.2" height="5.2"/>
+<rect x="824.8" y="230.8" width="5.2" height="5.2"/>
+<rect x="830.0" y="230.8" width="5.2" height="5.2"/>
+<rect x="835.2" y="230.8" width="5.2" height="5.2"/>
+<rect x="840.4" y="230.8" width="5.2" height="5.2"/>
+<rect x="845.6" y="230.8" width="5.2" height="5.2"/>
+<rect x="850.8" y="230.8" width="5.2" height="5.2"/>
+<rect x="793.6" y="236.0" width="5.2" height="5.2"/>
+<rect x="798.8" y="236.0" width="5.2" height="5.2"/>
+<rect x="804.0" y="236.0" width="5.2" height="5.2"/>
+<rect x="809.2" y="236.0" width="5.2" height="5.2"/>
+<rect x="814.4" y="236.0" width="5.2" height="5.2"/>
+<rect x="819.6" y="236.0" width="5.2" height="5.2"/>
+<rect x="824.8" y="236.0" width="5.2" height="5.2"/>
+<rect x="830.0" y="236.0" width="5.2" height="5.2"/>
+<rect x="835.2" y="236.0" width="5.2" height="5.2"/>
+<rect x="840.4" y="236.0" width="5.2" height="5.2"/>
+<rect x="845.6" y="236.0" width="5.2" height="5.2"/>
+<rect x="850.8" y="236.0" width="5.2" height="5.2"/>
+<rect x="793.6" y="241.2" width="5.2" height="5.2"/>
+<rect x="798.8" y="241.2" width="5.2" height="5.2"/>
+<rect x="804.0" y="241.2" width="5.2" height="5.2"/>
+<rect x="809.2" y="241.2" width="5.2" height="5.2"/>
+<rect x="814.4" y="241.2" width="5.2" height="5.2"/>
+<rect x="819.6" y="241.2" width="5.2" height="5.2"/>
+<rect x="824.8" y="241.2" width="5.2" height="5.2"/>
+<rect x="830.0" y="241.2" width="5.2" height="5.2"/>
+<rect x="835.2" y="241.2" width="5.2" height="5.2"/>
+<rect x="840.4" y="241.2" width="5.2" height="5.2"/>
+<rect x="845.6" y="241.2" width="5.2" height="5.2"/>
+<rect x="850.8" y="241.2" width="5.2" height="5.2"/>
+<rect x="793.6" y="246.4" width="5.2" height="5.2"/>
+<rect x="798.8" y="246.4" width="5.2" height="5.2"/>
+<rect x="804.0" y="246.4" width="5.2" height="5.2"/>
+<rect x="809.2" y="246.4" width="5.2" height="5.2"/>
+<rect x="814.4" y="246.4" width="5.2" height="5.2"/>
+<rect x="819.6" y="246.4" width="5.2" height="5.2"/>
+<rect x="824.8" y="246.4" width="5.2" height="5.2"/>
+<rect x="830.0" y="246.4" width="5.2" height="5.2"/>
+<rect x="835.2" y="246.4" width="5.2" height="5.2"/>
+<rect x="840.4" y="246.4" width="5.2" height="5.2"/>
+<rect x="845.6" y="246.4" width="5.2" height="5.2"/>
+<rect x="850.8" y="246.4" width="5.2" height="5.2"/>
+<rect x="793.6" y="251.6" width="5.2" height="5.2"/>
+<rect x="798.8" y="251.6" width="5.2" height="5.2"/>
+<rect x="804.0" y="251.6" width="5.2" height="5.2"/>
+<rect x="809.2" y="251.6" width="5.2" height="5.2"/>
+<rect x="814.4" y="251.6" width="5.2" height="5.2"/>
+<rect x="819.6" y="251.6" width="5.2" height="5.2"/>
+<rect x="824.8" y="251.6" width="5.2" height="5.2"/>
+<rect x="830.0" y="251.6" width="5.2" height="5.2"/>
+<rect x="835.2" y="251.6" width="5.2" height="5.2"/>
+<rect x="840.4" y="251.6" width="5.2" height="5.2"/>
+<rect x="845.6" y="251.6" width="5.2" height="5.2"/>
+<rect x="850.8" y="251.6" width="5.2" height="5.2"/>
+<rect x="793.6" y="256.8" width="5.2" height="5.2"/>
+<rect x="798.8" y="256.8" width="5.2" height="5.2"/>
+<rect x="804.0" y="256.8" width="5.2" height="5.2"/>
+<rect x="809.2" y="256.8" width="5.2" height="5.2"/>
+<rect x="814.4" y="256.8" width="5.2" height="5.2"/>
+<rect x="819.6" y="256.8" width="5.2" height="5.2"/>
+<rect x="824.8" y="256.8" width="5.2" height="5.2"/>
+<rect x="830.0" y="256.8" width="5.2" height="5.2"/>
+<rect x="835.2" y="256.8" width="5.2" height="5.2"/>
+<rect x="840.4" y="256.8" width="5.2" height="5.2"/>
+<rect x="845.6" y="256.8" width="5.2" height="5.2"/>
+<rect x="850.8" y="256.8" width="5.2" height="5.2"/>
+<rect x="793.6" y="262.0" width="5.2" height="5.2"/>
+<rect x="798.8" y="262.0" width="5.2" height="5.2"/>
+<rect x="804.0" y="262.0" width="5.2" height="5.2"/>
+<rect x="809.2" y="262.0" width="5.2" height="5.2"/>
+<rect x="814.4" y="262.0" width="5.2" height="5.2"/>
+<rect x="819.6" y="262.0" width="5.2" height="5.2"/>
+<rect x="824.8" y="262.0" width="5.2" height="5.2"/>
+<rect x="830.0" y="262.0" width="5.2" height="5.2"/>
+<rect x="835.2" y="262.0" width="5.2" height="5.2"/>
+<rect x="840.4" y="262.0" width="5.2" height="5.2"/>
+<rect x="845.6" y="262.0" width="5.2" height="5.2"/>
+<rect x="850.8" y="262.0" width="5.2" height="5.2"/>
+</g>
+<text x="236.0" y="564" text-anchor="middle" font-size="17" font-style="italic">an error is a share</text>
+<text x="664.0" y="564" text-anchor="middle" font-size="17" font-style="italic">an error is an angle</text>
+<text x="664.0" y="112" text-anchor="middle" font-size="16">One rung in three parts: we claim no order</text>
+<text x="664.0" y="134" text-anchor="middle" font-size="16">among them. Each part has been climbed.</text>
+<text x="30" y="24" font-size="15">↑ looser: harder to find a group that fails</text>
+<text x="64" y="832" font-size="15">↓ stricter: easier to fail</text>
+<g fill="#8fb4d6" stroke="#222" stroke-width=".7">
+<rect x="30.0" y="850.0" width="5.2" height="5.2"/>
+<rect x="35.2" y="850.0" width="5.2" height="5.2"/>
+<rect x="40.4" y="850.0" width="5.2" height="5.2"/>
+<rect x="45.6" y="850.0" width="5.2" height="5.2"/>
+<rect x="30.0" y="855.2" width="5.2" height="5.2"/>
+<rect x="35.2" y="855.2" width="5.2" height="5.2"/>
+<rect x="40.4" y="855.2" width="5.2" height="5.2"/>
+<rect x="45.6" y="855.2" width="5.2" height="5.2"/>
+<rect x="30.0" y="860.4" width="5.2" height="5.2"/>
+<rect x="35.2" y="860.4" width="5.2" height="5.2"/>
+<rect x="40.4" y="860.4" width="5.2" height="5.2"/>
+<rect x="45.6" y="860.4" width="5.2" height="5.2"/>
+</g>
+<text x="64" y="862">Squares: the size of a multiplication table that only such groups can fill, one square for each filled cell.</text>
+<text x="64" y="884">For 12 cells it is proved that no smaller table exists. For 144 it is not: we only know that 12 are too few for</text>
+<text x="64" y="906">permutations and for unitary matrices on average. Dashed: an empty rung.</text>
+</svg>
