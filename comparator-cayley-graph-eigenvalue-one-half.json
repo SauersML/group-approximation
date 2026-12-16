@@ -1,0 +1,13 @@
+{
+  "challenge_module": "CayleyGraphEigenvalueOneHalf.Challenge",
+  "solution_module": "CayleyGraphEigenvalueOneHalf.Solution",
+  "theorem_names": [
+    "CayleyGraphEigenvalueOneHalf.half_is_an_atom",
+    "CayleyGraphEigenvalueOneHalf.not_cayleyAtomsAreAlgebraicIntegers"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
