@@ -37,7 +37,7 @@ Some groups cannot be imitated by finite matrices (*not hyperlinear*; then also 
 | bi-orderable | open | open | obstacle for the copying method: [the central element becomes 1](../research/locally-indicable-group-that-is-not-hyperlinear.md) |
 | Haagerup property | open | open | obstacle for the first two criteria: [N copies cost at least sqrt(N)](../research/haagerup-groups-pay-sqrt-n-for-copies.md) |
 | orientation-preserving homeomorphisms of the line with finitely many linear or projective pieces | open | open | obstacle for the third criterion: [no infinite hotel](../research/piecewise-projective-groups-have-no-infinite-hotel.md). The first two need an element of order two, and no such homeomorphism has order two |
-| C^1 diffeomorphisms of a closed interval | no page | no page | not tried. The locally indicable examples act on the line by homeomorphisms |
+| C^1 diffeomorphisms of a closed interval | no answer found | no answer found | [restrictions, but no obstacle](../research/smooth-hotels-copy-only-neutral-elements.md): the group that is copied has derivative 1 at all its fixed points, and with rooms in a row not all orbits can be slow |
 
 ## 3. Neither
 

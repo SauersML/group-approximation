@@ -8,6 +8,8 @@ This is the review of `three-rooms-contain-a-free-group-proof`. The reviewer is 
 
 *Second reading* (the present text, except for two sentences added at the wish of the reviewer: that the example with two rooms is finite, and that the conjugates are different): correct, no errors.
 
-*Independence.* The step from three rooms to any number of commuting copies in item 2 is the reviewer's own proposal. The reviewer pointed out that it is therefore not an independent reader of this step. The author checked it by hand; nobody else has.
+*Independence.* The step from three rooms to any number of commuting copies in item 2 is the reviewer's own proposal. The reviewer pointed out that it is therefore not an independent reader of this step. The author checked it by hand.
+
+**Item 2 alone: ref-2v-kazhdan.** "VERDICT: correct", 2026-12-16. This agent had no part in the argument and had not seen it before. It checked line by line, with the preparation: that `A_2` and `A_3` commute, `u` and `v`, the words of equal length (equal length is needed), the last conjugation by `m`, the center of `P`, and `Z^n`. It did not check items 1 and 3, the example with two rooms and the section on the criteria.
 
 *Not checked:* the proofs of the standard facts on hyperbolic groups, and their places in the two books (named from memory); the literature; the theorems of the three criteria themselves.
