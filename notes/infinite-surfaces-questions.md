@@ -16,7 +16,7 @@
 | 6 | CPV 2.6 | "Does the mapping class group of an infinite-genus surface with no planar ends contain every countable group?" | yes | yes for self-similar end space (Aougab, Patel, Vlamis); surfaces with a hole or one puncture: our page; ladder: other agents |
 | 7 | CPV 2.7 | "Does there exist a finite (or countable) group that is not the quotient of a (finite-index subgroup of a) mapping class group of an infinite-genus surface?" | yes | for finite-index subgroups every finite group occurs, by permuting n equal ends; the rest not searched |
 | 8 | CPV 2.8 | "Does there exist a single mapping class group for which every countable (or finite) group is a quotient?" | maybe | not searched |
-| 9 | CPV 2.9 | Bestvina: for the plane minus a Cantor set, has every subgroup an infinite-dimensional space of quasimorphisms, or is it amenable? | no | no: a braided Thompson group, see Fournier-Facio, Lodha, Zaremsky, AGT 24 (2024), seen in a search extract |
+| 9 | CPV 2.9 | Bestvina: for the plane minus a Cantor set, has every subgroup an infinite-dimensional space of quasimorphisms, or is it amenable? | no | answered: no (Fournier-Facio, Lodha, Zaremsky, arXiv:2204.05272, Theorem 1.2, with a braided Thompson group). They remark that Thompson's group T is already an example, by the embedding theorem of Calegari and Chen |
 | 10 | CPV 3.1 | "Classify homeomorphisms of infinite-type surfaces." | no | not searched |
 | 11 | CPV 3.2 | "What is the correct analogue (or analogues) of pseudo-Anosov homeomorphisms in the infinite-type setting?" | no | not searched |
 | 12 | CPV 3.3 | "How does Mod(R) act on Teich(R)?" | no | not searched |
