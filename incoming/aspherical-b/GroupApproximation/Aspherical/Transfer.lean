@@ -1,14 +1,14 @@
 import GroupApproximation.Aspherical.Hang
 
 /-!
-# Full and faithful transports along folds
+# Full and faithful transports along homotopy equivalences
 
 * `injectiveOnLoops_of_homotopy`: if `g ∘ f` is homotopic to the identity, then `f` is injective on
   loops.
-* `IsFold.full`, `IsFold.faithful`: if `H` folds onto `G`, and the transport of `G` is full and
-  faithful, then so is the transport of `H` for the pulled back group elements.
-
-*Not here:* that asphericity carries over along a fold.
+* `Transport.Full.comap`, `Transport.Faithful.comap`: a space `X` deforms to a retract `Y`.  If a
+  transport on `Y` is full and faithful, then so is the transport that it gives on `X`.
+* `Transport.Full.of_gauge`, `Transport.Faithful.of_gauge`: a change of coordinates does not matter.
+* `IsFold.full`, `IsFold.faithful`: the same for a graph that folds onto another one.
 -/
 
 namespace GroupApproximation.Aspherical
@@ -41,59 +41,69 @@ theorem injectiveOnLoops_of_homotopy {X Y : Type*} [TopologicalSpace X] [Topolog
   rw [T.hol_eq_ev]
   exact mul_right_cancel (e.trans (one_mul _).symm)
 
-/-! ## Folds -/
+namespace Transport
 
-theorem Voltage.ext_g {V : Type} {G : SimpleGraph V} {Γ : Type} [Group Γ] {γ γ' : Voltage G Γ}
-    (h : ∀ v w, γ.g v w = γ'.g v w) : γ = γ' := by
-  obtain ⟨g, _, _, _⟩ := γ
-  obtain ⟨g', _, _, _⟩ := γ'
-  obtain rfl : g = g' := funext fun v ↦ funext fun w ↦ h v w
-  rfl
+variable {X Y Γ : Type*} [TopologicalSpace X] [TopologicalSpace Y] [Group Γ]
+
+/-- **Full transports carry over to a space that deforms to a retract.** -/
+theorem Full.comap {T : Transport Y Γ} (hT : T.Full) (f : C(X, Y)) (g : C(Y, X))
+    (hfg : ∀ y, f (g y) = y) (h : (ContinuousMap.id X).Homotopy (g.comp f)) :
+    (T.comap f).Full := by
+  intro x y c
+  let u : Path x (g (f x)) := h.evalAt x
+  let v : Path y (g (f y)) := h.evalAt y
+  obtain ⟨q, hq⟩ := hT (f x) (f y) (((T.comap f).hol u)⁻¹ * c * (T.comap f).hol v)
+  have e : (T.comap f).hol (q.map g.continuous) = T.hol q := by
+    change T.hol ((q.map g.continuous).map f.continuous) = T.hol q
+    rw [T.hol_eq_ev, T.hol_eq_ev q]
+    exact congrArg T.ev (ContinuousMap.ext fun t ↦ hfg (q t))
+  refine ⟨(u.trans (q.map g.continuous)).trans v.symm, ?_⟩
+  rw [Transport.hol_trans, Transport.hol_trans, Transport.hol_symm, e, hq]
+  group
+
+/-- **Faithful transports carry over to a space that deforms to a retract.** -/
+theorem Faithful.comap {T : Transport Y Γ} (hT' : T.Faithful) (hT : T.Full) (f : C(X, Y))
+    (g : C(Y, X)) (hfg : ∀ y, f (g y) = y) (h : (ContinuousMap.id X).Homotopy (g.comp f)) :
+    (T.comap f).Faithful := by
+  intro x p hp
+  have : PathConnectedSpace X :=
+    ⟨⟨x⟩, fun a b ↦ (hT.comap f g hfg h a b 1).elim fun q _ ↦ ⟨q⟩⟩
+  exact injectiveOnLoops_of_homotopy f g h x p (hT' _ _ hp)
+
+theorem Full.of_gauge {T : Transport X Γ} {g : X → Γ} (h : (T.gauge g).Full) : T.Full := by
+  intro x y c
+  obtain ⟨p, hp⟩ := h x y (g x * c * (g y)⁻¹)
+  exact ⟨p, mul_left_cancel (mul_right_cancel hp)⟩
+
+theorem Faithful.of_gauge {T : Transport X Γ} {g : X → Γ} (h : (T.gauge g).Faithful) :
+    T.Faithful := by
+  intro x p hp
+  refine h x p ?_
+  change g x * T.hol p * (g x)⁻¹ = 1
+  rw [hp, mul_one, mul_inv_cancel]
+
+end Transport
+
+/-! ## Folds -/
 
 namespace IsFold
 
 variable {U V : Type} [Fintype U] [Fintype V] [DecidableEq U] [DecidableEq V] {H : SimpleGraph U}
   {G : SimpleGraph V} {ι : V → U} {r : U → V} {Γ : Type} [Group Γ]
 
-omit [Fintype U] [Fintype V] [DecidableEq U] [DecidableEq V] in
-theorem pull_pull (h : IsFold H G ι r) (γ : Voltage G Γ) :
-    (γ.pull h.back).pull h.incl = γ := by
-  refine Voltage.ext_g fun v w ↦ ?_
-  change γ.g (r (ι v)) (r (ι w)) = γ.g v w
-  rw [h.retract, h.retract]
-
 /-- **Full transports carry over along a fold.** -/
 theorem full (h : IsFold H G ι r) {γ : Voltage G Γ} (hγ : γ.transport.Full) :
     (γ.pull h.back).transport.Full := by
-  intro x y c
-  have e := (γ.pull h.back).transport_push h.incl
-  rw [h.pull_pull] at e
-  obtain ⟨q, hq⟩ := hγ (pushMap r h.back x) (pushMap r h.back y)
-    (((γ.pull h.back).shift h.incl (pushMap r h.back x))⁻¹ *
-      ((γ.pull h.back).transport.hol (straight (h.near_push x)))⁻¹ * c *
-      (γ.pull h.back).transport.hol (straight (h.near_push y)) *
-      (γ.pull h.back).shift h.incl (pushMap r h.back y))
-  have e' : (γ.pull h.back).transport.hol (q.map (pushMap ι h.incl).continuous) =
-      (γ.pull h.back).shift h.incl (pushMap r h.back x) * γ.transport.hol q *
-        ((γ.pull h.back).shift h.incl (pushMap r h.back y))⁻¹ :=
-    congrArg (fun T : Transport (Realization G) Γ ↦ T.hol q) e
-  refine ⟨((straight (h.near_push x)).trans (q.map (pushMap ι h.incl).continuous)).trans
-    (straight (h.near_push y)).symm, ?_⟩
-  rw [Transport.hol_trans, Transport.hol_trans, Transport.hol_symm, e', hq]
-  group
+  refine Transport.Full.of_gauge (g := γ.shift h.back) ?_
+  rw [← γ.transport_push h.back]
+  exact hγ.comap (pushMap r h.back) (pushMap ι h.incl) h.push_push h.homotopy
 
 /-- **Full and faithful transports carry over along a fold.** -/
 theorem faithful (h : IsFold H G ι r) {γ : Voltage G Γ} (hγ : γ.transport.Full)
     (hγ' : γ.transport.Faithful) : (γ.pull h.back).transport.Faithful := by
-  intro x p hp
-  have : PathConnectedSpace (Realization H) :=
-    ⟨⟨x⟩, fun a b ↦ (h.full hγ a b 1).elim fun q _ ↦ ⟨q⟩⟩
-  refine injectiveOnLoops_of_homotopy (pushMap r h.back) (pushMap ι h.incl) h.homotopy x p
-    (hγ' _ _ ?_)
-  have e : γ.transport.hol (p.map (pushMap r h.back).continuous) =
-      γ.shift h.back x * (γ.pull h.back).transport.hol p * (γ.shift h.back x)⁻¹ :=
-    congrArg (fun T : Transport (Realization H) Γ ↦ T.hol p) (γ.transport_push h.back)
-  rw [e, hp, mul_one, mul_inv_cancel]
+  refine Transport.Faithful.of_gauge (g := γ.shift h.back) ?_
+  rw [← γ.transport_push h.back]
+  exact hγ'.comap hγ (pushMap r h.back) (pushMap ι h.incl) h.push_push h.homotopy
 
 end IsFold
 

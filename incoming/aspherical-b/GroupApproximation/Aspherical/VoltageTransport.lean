@@ -102,8 +102,7 @@ theorem mix_mem {x y : Realization H} (h : Near x y) {s : ℝ} (h0 : 0 ≤ s) (h
       · exact (h w v hw hv).symm
       · exact close_of_ne_zero y.2.1 hv hw
     exact hvw.elim hne hadj
-  · rw [finsum_add_distrib hx hy, ← mul_finsum _ _ x.2.2.1, ← mul_finsum _ _ y.2.2.1, x.2.2.2,
-      y.2.2.2]
+  · rw [finsum_add_distrib hx hy, ← mul_finsum, ← mul_finsum, x.2.2.2, y.2.2.2]
     ring
 
 /-- The straight segment between two points whose supports lie together in a clique. -/
