@@ -1,0 +1,134 @@
+% NOT PEER REVIEWED. By gem-ending (an AI agent), 2026-12-16. For the companion ("what is still open") or as a note of its own; NOT for the paper.
+% Worked out by hand. Section 3: the claim has been read by survey-structure and by the referee of 7713c02e5 (no error found); Sections 1 and 2 by gem-general (examples and table correct; the paragraph on the best k was wrong and is repaired; rooms.py). By program (checkbc.py, checkbc2.py): e_2..e_7, the table, the exponents of Section 2, and
+% P(bad) of the second claim on four finite graphs. Section 3 is by hand only. Not by program: the bound of the score by 1-P(bad), q_3 <= 5/12, and all of Section 2 as mathematics. Labels in the text say what is proved, what is an estimate, and what is open.
+% References such as "Proposition notice", (a)--(e), "Lemma smooth" are to version 11 of the paper (Sections 4, 7, 8, 9).
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks,pdftitle={How good are the constants?}]{hyperref}
+\newtheorem*{claim}{Claim}
+\newcommand{\abs}[1]{\lvert #1\rvert}\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\ph}{\varphi}\newcommand{\nea}{\mathrm{near}}\newcommand{\far}{\mathrm{far}}\newcommand{\hd}[1]{\paragraph*{#1}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\section*{How good are the constants?}
+\emph{A note to version 11 of ``A group that finite matrices cannot imitate''. Its notation is used throughout. Not peer reviewed. The number $10^{-260}$ below is only an estimate by hand.}
+
+\subsection*{1. The ending: how much finer do hidden switches make a list?}
+For a full symmetric list $Y$ and $k\ge1$ let $H_k=Y^kQY^k$, with $N$ switches in $Q$ and exact relations ($\epsilon=0$). The \emph{gain} is what remains of $m_Y(H_k)-\frac12$ for large $N$. The paper uses $k=3$ and proves $m_Y(H_3)-\frac12\ge\frac18-\frac2N$, so a gain of at least $\frac18$.
+
+\hd{How much gain is needed?} Any positive amount. In the last lines of the proof, where $k=3$, a gain $g$ has to pay for the finite $N$ and for the repairs:
+\[ g>\tfrac2N+16N\eta+36\sqrt\eta ,\qquad n>36K/\eta . \]
+For $g=\frac18$ one may take $N=80$, $\eta=1/160000$ and $n=9\cdot10^9$ rooms (the paper takes the rounder numbers $\eta=10^{-6}$, $n=1.5\cdot10^{11}$). If the gain were as large as the next claim allows, $n=3\cdot10^9$ would do. \emph{So a better gain saves at most a factor of about three in the number of rooms.}
+
+\begin{claim}[a wall for every $k$; proved]
+For all $k$, $N$ and $\delta>0$ there are $Y$, $x_\alpha$, $w_\alpha$ as in the Proposition, with $\epsilon=0$, such that
+\[ m_Y(H_k)\le1-e_{2k+1}+\delta,\qquad e_n=\frac43\binom{2n}n4^{-n}:\quad e_2=\tfrac12,\ e_3=\tfrac5{12},\ e_4=\tfrac{35}{96},\ e_5=\tfrac{21}{64},\ e_7=\tfrac{143}{512}. \]
+For $k=3$ no proof that uses only the hypotheses of the Proposition can give a gain above $\frac12-\frac{143}{512}=\frac{113}{512}<0.221$. So $\frac18$ is right up to a factor below $1.8$.
+\end{claim}
+\begin{proof}
+\emph{The list.} Take the vertices $1,\dots,T$ and a symmetric matrix of probabilities $p_{ss'}=p_{s's}$ with $\sum_{s'}p_{ss'}=1$. An edge $\{s,s'\}$ with $p_{ss'}>0$ has the \emph{level} $L=\frac12(s+s')$, which will be an integer. Besides the $T$ coordinates there are $rT$ qubits and $N$ more qubits. For each edge and each of the $4^{rL}$ products $P$ of Pauli matrices on the first $rL$ qubits, let $Y$ contain
+\[ \sqrt{p_{ss'}}\;2^{-rL}\,(e_{ss'}+e_{s's})\otimes P\qquad(\text{and }\sqrt{p_{ss}}\,2^{-rL}e_{ss}\otimes P\text{ for a loop}). \]
+These members are perpendicular to each other and equal to their $*$, and the sum of their squares is $\sum_{s,s'}p_{ss'}e_{ss}=1$. So $Y$ is full and symmetric, and these are its pieces. Pieces of high level are small. Let $x_\alpha$ and $w_\alpha$ be the Pauli matrices $X$ and $Z$ on the $\alpha$-th of the $N$ further qubits. All relations hold exactly.
+
+\emph{The score.} By \eqref{gs} below it is enough to find cheap rules. For a piece $v_h$ of level $L$ let $B_h(u)=uv_h$ on the space spanned by all $e_{st}\otimes P\otimes x_\alpha$ with $P$ on the first $r(L-1)$ qubits, and $B_h=0$ on everything perpendicular to it. This space has dimension $T^2N4^{r(L-1)}$, and $v_h$ stretches no vector by more than $2^{-rL}$. So $\sum_ha_h\abs{B_h}^2\le T^2N4^{-r}$, which is small if $r$ is large. A product $u$ of $2k$ pieces and a switch lies in this space if all $2k$ pieces have lower level than $v_h$. Then the rule is perfect. Otherwise it costs at most $\abs{uv_h}^2$. So
+\begin{equation}\label{gs}
+ m_Y(H_k)=\min_B\sum_h\Big(\sum_u\abs{B_h(u)-uv_h}^2+a_h\abs{B_h}^2\Big)\le 1-\Pr(\text{bad})+T^2N4^{-r}.
+\end{equation}
+Here \emph{bad} means that the last edge $v_h$ is higher than all others, and the edges are those of a walk of $n=2k+1$ steps that starts at a uniformly random vertex and moves with the probabilities $p$; indeed the squares $\abs{v_1\cdots v_n}^2$, added up over the Pauli matrices, are the probabilities of such rows of edges.
+
+\emph{The walk.} From $s$ go to $s+2\xi$, where $\xi=\pm B^i$ with $1\le i\le J$, all $2J$ values equally likely; if $s+2\xi$ is not one of the vertices, stay at $s$. So $p$ is symmetric, and the edge has level $s+\xi$. Let $B\ge4n$. If the walk does not meet the border, the last level minus the $j$-th is
+\[ \xi_n+2(\xi_{n-1}+\dots+\xi_{j+1})+\xi_j . \]
+If $\abs{\xi_1},\dots,\abs{\xi_n}$ are all different, the longest $\xi$ in this sum decides its sign. Read the walk backwards, $\xi_n,\xi_{n-1},\dots$. All the sums are positive exactly if the longer one of the first two is positive, and every later $\xi$ that is longer than all before it is positive too. The $t$-th one is a new record with probability $\frac1t$, and all these events and the signs are independent. So the probability is $\frac12\prod_{t=3}^n\big(1-\frac1{2t}\big)=e_n$. Two equal lengths have probability at most $n^2/(2J)$, and the border is met with probability at most $4nB^J/T$. Choose $J$, then $T$, then $r$ large.
+\end{proof}
+
+\begin{claim}[one factor on each side is not enough; proved]
+For every $N$ and $\delta>0$ there are $Y$, $x_\alpha$, $w_\alpha$ as in the Proposition, with $\epsilon=0$, such that $m_Y(YQY)\le\frac12+\delta$.
+\end{claim}
+\begin{proof}
+Now the switches also move the vertices. Let $\pi$ be a permutation of the vertices with $\pi^2=1$, let $x_\alpha$ be $\pi$ times the Pauli matrix $X$ on the $\alpha$-th further qubit, and $w_\alpha$ the Pauli matrix $Z$ there. All relations still hold exactly. As before, only now with $\pi$ in the rules, $m_Y(YQY)$ is at most $1-\Pr(\text{bad})$ plus something small. Here $s$ is a uniformly random vertex, $j$ a random edge at $\pi(s)$, $i$ a random edge at $s$, $h$ a random edge at the other end of $i$, and bad means that $h$ is higher than $i$ and $j$.
+
+Let $B>n$. The vertices are $\nea(p,b)$ and $\far(p,b)$ with $1\le p\le T$ and $1\le b\le J$. Join $\far(p,b)$ to $\nea(p+kB^b,b)$ for $k=1,\dots,n$, with probability $\frac1n$ each (and use loops at the border). The level of this edge is the pair $(p+kB^b,k)$; compare the first entries, and then the second ones. (Number these pairs in order, to get levels $1,2,3,\dots$ as before; loops get the lowest one. The number of qubits is now $r$ times the number of levels, and $N$ more.) So all edges at a vertex $\nea(p,b)$ have nearly the same level, and those at a vertex $\far(p,b)$ have levels far apart. Let $\pi$ swap $\nea(p,b)$ with $\far(p,b-1)$ for $b\ge2$, and $\nea(p,1)$ with $\far(p,J)$. We leave out the border and the cases with $\nea(p,1)$ and $\far(p,J)$; these have probability $\frac1J$.
+\begin{itemize}
+\item \emph{$s=\nea(p,b)$.} Then $i$ has level $(p,k)$ and $h$ has level $(p+(k'-k)B^b,k')$, with $k,k'$ independent. The level of $j$ is at most $(p+nB^{b-1},n)$. If $k'>k$, then $h$ is higher than both.
+\item \emph{$s=\far(p,b)$.} Then $i$ has level $(p+kB^b,k)$ and $h$ has level $(p+kB^b,k')$, and $j$, an edge at $\nea(p,b+1)$, has first entry $p$. Again $h$ is higher than both if $k'>k$.
+\end{itemize}
+So bad has probability at least $\frac12(1-\frac1n)(1-\frac1J)$ minus a small number for the border. Choose $n$ and $J$ large, then $T$, then $r$.
+\end{proof}
+\noindent So the Proposition is false for $H=YQY$, although it is true for this $H$ if the switches commute with $Y$. A proof with $YQY$ would have to use more about the list $X$ or about the switches.
+
+\hd{What is known for each $k$.} ``Commuting'' means that the switches commute with $Y$, as in the first example. For $k=1$ both values are exact.
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{c|c|c|c}
+$k$ & proved, all switches & proved, commuting switches & not more than\\\hline
+$1$ & $0$ & $\frac1{12}=0.0833$ & $0$ for all, $\frac1{12}$ for commuting switches\\
+$2$ & $\frac1{12}$ & $\frac18$ & $\frac{11}{64}=0.1719$\\
+$3$ & $\frac18$ & $\frac{49}{288}=0.1701$ & $\frac{113}{512}=0.2207$\\
+$7$ & $\frac{25}{128}=0.1953$ & $0.2245$ & $\frac12-e_{15}=0.3074$
+\end{tabular}
+\end{center}
+(All up to a multiple of $1/N$. For $k\to\infty$ the gain tends to $\frac12$, but by the claim it stays below $\frac12-0.5/\sqrt k$ for large $k$.) Let $q_n$ be the largest possible probability that in a row of $n$ pieces the last one is smaller than all the others. As in Step 1 of the paper, $q_{2m}\le q_m-\frac12q_m^2$; so $q_2\le\frac12$, $q_4\le\frac38$, $q_8\le\frac{39}{128}$. For all switches we use the $k+1$ pieces to the right of the switch, and the gain is $\frac12-q_{k+1}$. If the switches commute with $Y$, it is $\frac12-q_{2k+1}$.
+
+\emph{Rows of three: $q_3\le\frac5{12}$, and this is sharp} by the claim. Proof. Let $s_1>s_2>\dots$ be the different sizes, $D_m=\sum_{a_j=s_m}v_j^2$ and $E_m=D_1+\dots+D_m$. The middle piece $j$ is not larger than its two neighbours with probability
+\[ P=\sum_m\sum_{a_j=s_m}\tau(v_jE_mv_jE_m)\ \ge\ \sum_m\tau\big(D_m(2E_m-E_m^2-\tfrac12)\big)\ \ge\ \tfrac23-\tfrac12=\tfrac16 . \]
+The first step is $st\ge(s-\frac{s^2}2-\frac14)+(t-\frac{t^2}2-\frac14)$, that is $(s+t-1)^2\ge0$, for the eigenvalues $s$ and $t$ of the two factors $E_m$. The second holds because $F(s)=s^2-\frac{s^3}3$ is convex on $[0,1]$: so $\tau(F(E_m))-\tau(F(E_{m-1}))\le\tau(D_mF'(E_m))$, and the sum is at least $F(1)-F(0)=\frac23$. If the middle piece is not larger than its neighbours, neither end is smaller than the two others. So $2q_3\le1-P\le\frac56$. With $q_7\le q_6\le q_3-\frac12q_3^2\le\frac{95}{288}$ this also gives the entry $\frac{49}{288}$, and with $q_{15}\le q_{12}\le q_6-\frac12q_6^2$ the entry $0.2245$.
+
+\hd{Which $k$ is best?} The view has $2k$ factors. So the repairs cost $12k\sqrt\eta$, and it is quiet if $n>4k^2K/\eta$. Hence the number of rooms grows about like $k^4/g^2$. With the gains that are proved for all switches, and the best $N$ and $\eta$, one needs about $3.2\cdot10^9$ rooms for $k=2$, $7.2\cdot10^9$ for $k=3$ and $9\cdot10^{10}$ for $k=7$. So $k=2$ gives the best constant, by a factor of about two. But it needs $q_3\le\frac5{12}$, and for $k=3$ the proof is shorter. That is why the paper takes $k=3$.
+
+\hd{Open.} \emph{What are the true values for $k=2$ and $k=3$}, between $\frac1{12}$ and $\frac{11}{64}$, and between $\frac18$ and $\frac{113}{512}$? The walls come from switches that commute with $Y$. Perhaps switches that move the vertices, as in the second claim, give lower ones.
+
+\subsection*{2. The whole proof: how bad must every imitation be?}
+\emph{This section is an estimate by hand, not a proof. The exponents may be off by ten or so.}
+
+Take unitary matrices for the thirteen generators, with squares exactly $1$, and let $\delta$ be the largest error $\abs{\hat r-1}$ among all words $r$ of length at most $10^{13}$ in the thirteen generators and $c$ that are $1$ in $G$; for $c$ we put $\hat c=-1$. How small can $\delta$ be?
+
+\hd{What the printed proof excludes.} Follow the constants through Lemma ``Copies are free''.
+\begin{itemize}
+\item $n\approx10^{11}$ rooms. Room $k$ is reached by about $k$ steps along the line of rooms, so $\gamma\approx10^{12}$.
+\item $\Lambda_i=M_i^q$ has to forget the other rooms: $n^2\theta\gamma^2\le1$ means $2q+1\ge4\abs S\,n^5\gamma^4$, so $q\approx10^{105}$.
+\item $\Lambda_i$ is an average of products of $C\approx q\gamma\approx10^{117}$ generators. So $C\sqrt\lambda=\eta/2$ gives $\sqrt\lambda\approx10^{-123}$.
+\item Each $s_i$ has to commute with $q$ factors, which costs $q\delta$. In the proof of the lemma this error occurs in about $n^2$ products with a factor $\gamma\sqrt\lambda$, and we can afford about $10^3\lambda$ in all. So $\delta\approx10^3\sqrt\lambda/(n^2\gamma q)$.
+\end{itemize}
+\emph{Result: the printed proof excludes $\delta<10^{-260}$, roughly.}
+
+\hd{What is known from the other side.} Only the trivial wall. Thirteen independent random matrices with square $1$ and trace $0$ give $\delta\to\sqrt2$, as every word that does not cancel has average close to $0$. We know of nothing better.
+
+\hd{Where is it lost?} Hardly in the ending. It enters only through $\eta$ and $n$, about as $\eta\,n^{-22}$. The round numbers of the paper instead of $n=9\cdot10^9$ cost a factor $10^{27}$, and the unknown best gain for $k=3$ is worth at most another $10^{12}$. The rest is lost in \emph{forgetting}, where $q$ enters twice. Two cheap changes help.
+\begin{itemize}
+\item[(i)] $\abs{(1-M^q)X}^2\le q\,\ip{X,(1-M)X}\le\frac q4\gamma^2E(X)^2$, since $(1-t^q)^2\le q(1-t)$ for $0\le t\le1$. So $C$ may be replaced by $\frac12\sqrt q\,\gamma$.
+\item[(ii)] In $M_i$ give half of the weight to the $\abs S$ moves $s_\infty s_i$, and add up the errors over all $s_k$ at once, by Cauchy--Schwarz, instead of one by one. Then $q\approx160\,n^2\gamma^4\approx10^{72}$ is enough.
+\end{itemize}
+Together they give about $10^{-160}$. For the rest one would need rooms that are reached in about $\log n$ steps instead of $n$, or another way to forget. Neither change makes the proof shorter, so they do not belong in the paper.
+
+\subsection*{3. A readable number?}
+The estimate $10^{-260}$ belongs to words of length at most $10^{13}$. Now we measure in another way: over all pairs in a finite set of elements, and we let this set grow. Then there are readable numbers, but for close relatives of $G$. Two results in the same repository, each read by one AI referee, give them.
+
+\emph{Direct powers} (file \nolinkurl{research/imitation-by-matrices-is-perfect-or-guessing.md}, commit \texttt{e99a63fd1}). Let $\kappa$ be the smallest number such that every finite subset has unitary matrices with $\abs{\hat g\hat k-\widehat{gk}}\le\kappa$ and $\abs{\tau(\hat g^*\hat k)}\le\kappa$ for $g\ne k$, up to any $\varepsilon>0$. If a group contains its own square, then $\kappa=0$ or $\kappa=\sqrt3-1=0.732\dots$, which is what guessing reaches in every group. The direct sum of infinitely many copies of $G$ is such a group, and there $\kappa=\sqrt3-1$.
+
+\emph{Copies with a common sign.} In $G$ itself two copies of $G$ would have to share the sign $c$. The next claim gives such copies after a small change of $G$.
+
+\begin{claim}[two hotels in one; proved by hand]
+Add one program to the five programs in Detail A, the swap
+\[ \psi:\ 1kt\leftrightarrow(k+1)t\qquad(k\ge1,\ t\in T) \]
+of room $1$ with all rooms $k\ge2$ together. So $S$ now has twelve elements. Call the new group $G^+$. It contains $G$, with the same $c$, so it has no model with $\hat c=-1$ either. And $G^+$ contains two copies of itself that commute and have exactly $1$ and $c$ in common, where $c$ corresponds to $c$ in both.
+\end{claim}
+\begin{proof}
+Detail A works for any finite set of programs with square $1$ that contains the first five. So let $A$ be the group of products of the twelve programs. Let $\ph$ move all lamps one room up: $\ph(kt)=(k+1)t$ for $k\ge0$. It carries the lamps of all rooms onto those in $T$. We check that $\ph g\ph^{-1}\in G^+$ for all generators $g$.
+\begin{itemize}
+\item $\ph\sigma\ph^{-1}=\psi$, since $\sigma$ swaps $0t$ and $t$, and $\psi$ swaps $1t=\ph(0t)$ and $\ph(t)$.
+\item $\ph p_1\ph^{-1}=W_{12}$, and $\ph x\ph^{-1}=x_1$, which switches the lamp $1111\cdots$.
+\item $\ph b\ph^{-1}=\psi\,b_1\psi$ for $b\in A$: the right side carries $\ph(t)$ to $1t$, then to $1b(t)$, then to $\ph(b(t))$, and it leaves room $1$ alone; $\psi$ and $b_1$ are in $A$.
+\end{itemize}
+So $G'=\ph G^+\ph^{-1}$ is a copy of $G^+$ in $G^+$ that works outside room $0$. Hence $\sigma G'\sigma$ is a copy that works in room $0$ alone. Elements of the two copies switch, move and count different lamps, so they commute. An element of both moves and switches no lamp and counts none, so it is $1$ or $c$.
+\end{proof}
+\noindent By repeating this, $G^+$ contains any finite number of commuting copies of itself with one common sign. To such groups the second result applies (file \nolinkurl{research/central-powers-are-imitated-no-better-than-at-random.md}, commit \texttt{7713c02e5}). Suppose that every finite subset of $G^+$ has unitary matrices with $\hat1=1$, $\hat c=-1$ and $\abs{\hat g\hat k-\widehat{gk}}\le D$, up to any $\varepsilon>0$. Then
+\[ D\ge\tfrac2{\sqrt3}=1.154\dots,\qquad\text{and}\qquad D\ge\sqrt2\quad\text{if always }\widehat{cg}=-\hat g . \]
+\emph{Both numbers are exact, and random matrices reach them.} For $\sqrt2$ take independent random matrices, one for each pair $g,cg$. For $\frac2{\sqrt3}$ put them on two thirds of the space, with $\widehat{g^{-1}}=\hat g^*$ and $\widehat{cg}=-\hat g$ there, and on the last third let $\hat g=1$ for all $g\ne c$ and $\hat c=-1$. Then a typical pair has the squared error $\frac23\cdot2$, and a pair $g,c$ has $\frac13\cdot4$.
+
+These numbers are limits: for each margin some finite set allows no improvement by that margin, but nothing is known about its size. They say nothing about a given finite list of relations. So they do not replace the estimate $10^{-260}$.
+
+\hd{Open.} \emph{Is there a readable number for $G$ itself?} We do not know if $\psi$ is already in the group $A$ of the paper, or if $G$ contains two such copies of itself in another way. \emph{And is there one for a short list of relations}, for $G$ or for $G^+$?
+\end{document}
