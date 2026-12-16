@@ -40,3 +40,5 @@ order. Otherwise the theorem says nothing when each prime `p | m` has `2` of odd
 `7, 23, 31`), or divides `2n(2n+s)`, or is larger than `2n-1`, or is `5` with `n = 3` and `s = 1`.
 Some of these are not topologically slice by other characters. Two reviewers, `op-knots-ref-3` and
 `op-knots-ref-4`, found this for `P(6, 5, -7, -5)` and `P(8, 7, -9, -7)` by separate exact computations.
+For primes with `2` of odd order see `seven-obstructs-mutant-pretzel-sliceness` (all `n`) and
+`small-primes-obstruct-mutant-pretzels-for-large-n` (`p < 100`).
