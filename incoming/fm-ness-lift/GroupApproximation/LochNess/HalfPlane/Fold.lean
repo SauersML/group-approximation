@@ -4,14 +4,14 @@ import GroupApproximation.LochNess.HalfPlane.Turn
 /-!
 # The domain above the half circles, folded onto the plane
 
-`Dom` is the part of the upper half-plane above all half circles over `[n, n + 1]`. The map `foldZ`
+`Dom` is the part of the upper half-plane on or above all half circles over `[n, n + 1]`. The map `foldZ`
 carries it onto the plane: it is injective, except that it folds the `n`-th half circle onto the vertical
 half-line below the integer `n`. The function `rootW` is a continuous square root of `sin (π foldZ)` on
 `Dom`, and it changes its sign under the folding. All formulas are explicit.
 
 * `foldZ_inj`, `exists_foldZ_eq`, `foldZ_turn`: the folding map.
 * `rootW_sq`, `rootW_turn`, `continuous_rootW`, `exists_of_rootW_eq_zero`: the square root.
-* `isCompact_foldZ`: preimages of compact sets are compact.
+* `isCompact_foldZ`: the part of `Dom` over a compact set is compact.
 -/
 
 open scoped UpperHalfPlane
@@ -93,7 +93,8 @@ theorem mul_bounds {u κ : ℝ} (h1 : -(1 / 2) ≤ u) (h2 : u < 1 / 2) (h3 : 0 �
       norm_num
     · nlinarith [mul_pos (sub_pos.mpr h2) h5]
 
-/-- For a point of `Dom` over `[n, n + 1)` the folded point lies over the same interval. -/
+/-- For a point of `Dom` over `[n, n + 1)` the value of `foldRe` lies in the same interval. This is the real
+part of the folded point before the shift by `1/2`. -/
 theorem floor_foldRe {n : ℤ} {z : ℍ} (h1 : (n : ℝ) ≤ z.re) (h2 : z.re < n + 1)
     (h : 1 / 4 ≤ nsq n z) : ⌊foldRe z⌋ = n := by
   obtain ⟨κ, k0, k1, k2, -⟩ := exists_contraction h1 h2.le h
@@ -299,7 +300,7 @@ def rootAbs (z : ℍ) : ℝ := √((zMod z - zRe z) / 2)
 /-- The imaginary part of the square root. -/
 def rootIm (z : ℍ) : ℝ := if 0 ≤ wave z then rootAbs z else -rootAbs z
 
-/-- The square root of `1 - exp (2 π i foldZ)`. -/
+/-- On `Dom` this is a square root of `1 - exp (2 π i foldZ)`, see `root_sq`. -/
 def root (z : ℍ) : ℂ := ⟨rootRe z, rootIm z⟩
 
 theorem sin_shift (n : ℤ) (u : ℝ) :

@@ -9,7 +9,8 @@ to a point of `D`, and if every point of `D` has a neighbourhood that is covered
 images, then `b` extends to a continuous map `extend : P → Y` with `extend (φ g z) = ψ g (extend z)`.
 
 * `continuous_extend`, `extend_map`: the extension is continuous and equivariant.
-* `extend_eq_iff`: its fibres are orbits.
+* `extend_eq_iff`: if the fibres of `b` come from `W`, then the fibres of the extension are the orbits of the
+  group of those elements that act trivially on `Y`.
 * `isQuotientMap_extend`: it is a quotient map, if `b` is closed and `Y` is covered by the image of `b` and
   one translate.
 -/
@@ -35,7 +36,8 @@ theorem map_apply_inv_self (g : W) (z : P) : φ g (φ g⁻¹ z) = z := by
 
 end Action
 
-/-- The map `b` on the closed piece `D` respects the two actions, and the images of `D` cover `P`. -/
+/-- The piece `D` is closed, the map `b` on it is continuous and respects the two actions, and the images of
+`D` cover `P`. Near each of its points `D` and one of its images fill a neighbourhood. -/
 structure Piece (φ : W →* (P ≃ₜ P)) (ψ : W →* (Y ≃ₜ Y)) (D : Set P) (b : D → Y) : Prop where
   isClosed : IsClosed D
   continuous : Continuous b
