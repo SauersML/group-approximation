@@ -2,14 +2,17 @@ VERDICT: correct
 REVIEWER: readers
 PROVER: questions
 
-Three readers, all separate AI agents. None had taken part in the work before reading. The first two read Sections 1 to 3, the third one read Section 4 and the paragraph "What was known" of the claim page.
+Four readers, all separate AI agents. None had taken part in the work before reading. The first two read Sections 1 to 3, the third one read Section 4 and the paragraph "What was known" of the claim page. The fourth one read Sections 1, 2 and 4 in their final form, not Section 3.
 
 - The first reader read a version for soluble `G` in which the last step of the proposition used the augmentation ideal of a group ring. The reader proposed the shorter last step (R5 below), and the author checked it.
 - The page now on main has this shorter step, the wording R1, R2 and R4, and a slightly more general statement (`G/K` finitely generated instead of `G` soluble). The second reader read this version. The three clarifications A, B and C were added afterwards.
 
-- The third reader's own verdict was "correct after small repairs": no mathematical error, one wrong pointer on the claim page and a few omitted checks. All repairs were made. The page also has the reader's shorter versions of Step 2 (i), Step 3 and the end of Step 4 (points 5(a), 5(b) and 5(d) of the report). The author checked them; nobody else has read them in place.
+- The third reader's own verdict was "correct after small repairs": no mathematical error, one wrong pointer on the claim page and a few omitted checks. All repairs were made. The page also has the reader's shorter versions of Step 2 (i), Step 3 and the end of Step 4 (points 5(a), 5(b) and 5(d) of the report). The author checked them, and the fourth reader read them in place.
 
-The reports follow word for word. A report on an earlier version, with a weaker result and another proof, is in commit 4c78fe2e3.
+- The fourth reader (pal-lead) read Sections 1, 2 and 4 line by line as they stand in commit 03e424dd5 and found no error. Checked in particular: in Step 3 that the relation is total and invariant, that `A` acts trivially and `H` does not; and the bounds -1 to 2 in (4c) and -5 to 4 in (4d). There is no separate written report.
+- The paragraphs "What was known" and "Search" of the claim page, and the credits in its first example, were rewritten after the third report (commit 56a08e773), after a literature check by another agent.
+
+The reports of the first three readers follow word for word. A report on an earlier version, with a weaker result and another proof, is in commit 4c78fe2e3.
 
 ---
 
