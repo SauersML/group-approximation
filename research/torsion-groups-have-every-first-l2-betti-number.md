@@ -29,6 +29,6 @@ For the second L2-Betti number every positive real is realized by simple lacunar
 Pappas (arXiv:1207.4650) realizes every positive real number as the `p`-gradient of a finitely generated group, and uses it for torsion groups; this is a different invariant. Grabowski and Pichot--Schick--Żuk realize all nonnegative reals as L2-Betti numbers of coverings, in higher degrees.
 That the groups `H/H^n`, `H` torsion-free hyperbolic and `n` large and odd, have `β = 0` is known (arXiv:2608.20472, and Feldkamp--Kionke for free Burnside groups of large prime exponent); Step 2 of the proof is in the same spirit. Searched on 2026-12-16: this graph, arXiv titles, and the web, with one search restricted to arXiv and Zenodo and one to Zenodo. We found no earlier statement of the theorem. The full texts of all papers that cite Osin (arXiv:0812.2093) were not checked.
 
-**Not decided here.** Whether `T` can be residually finite, or simple, with prescribed `β`. Whether its cost is `1 + x`.
+**Not decided here.** Whether `T` can be residually finite, or simple, with exactly prescribed `β`. (Simple with `β` as close to `x` as one likes: `first-l2-betti-numbers-of-simple-groups-are-dense`.) Whether its cost is `1 + x`.
 
 Route: `torsion-groups-have-every-first-l2-betti-number-proof`.
