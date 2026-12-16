@@ -95,8 +95,8 @@ def ActionsCommute {ι : Type} {G : ι → Type} [∀ i, Group (G i)] {X : Type}
     (α : ∀ i, G i →* Equiv.Perm X) : Prop :=
   Pairwise fun i j => ∀ (g : G i) (h : G j), Commute (α i g) (α j h)
 
-/-- Question 4.2: the action of the direct sum to which commuting actions `α_i : G_i ↷ X` give
-rise. Over a finite index set the direct sum is the product, and `(g_i)_i` acts as the product of the
+/-- Question 4.2: the action of the direct sum to which commuting actions `α_i : G_i ↷ X` give rise.
+Over a finite index set the direct sum is the product, and `(g_i)_i` acts as the product of the
 commuting permutations `α_i(g_i)`. -/
 noncomputable def combinedAction {ι : Type} [Fintype ι] {G : ι → Type} [∀ i, Group (G i)]
     {X : Type} (α : ∀ i, G i →* Equiv.Perm X) (hcomm : ActionsCommute α) :

@@ -23,18 +23,19 @@ applications*, arXiv:2401.04945v3, Question 4.2, p. 14, print
 > $\alpha: \oplus_i G_i \curvearrowright X$. $\alpha$ is sofic iff all $\alpha_i$ are sofic?
 
 The authors note that the forward direction follows from their Proposition 2.15(3), and that by
-Proposition 2.15(4) it suffices to consider two groups. The theorems stated below say that the answer
-is no. This file contains only the statements, with `sorry` in place of the proofs; the proofs are in
-`GkpCommuting/Solution.lean` and the files that it imports.
+Proposition 2.15(4) it suffices to consider two groups. The theorems stated below say that the
+answer is no. This file contains only the statements, with `sorry` in place of the proofs; the
+proofs are in `GkpCommuting/Solution.lean` and the files that it imports.
 
 * `exists_commuting_sofic_actions_not_sofic`: a countable sofic group `G` with two commuting sofic
   actions on a countable set `X` whose combined action of `G × G` is not sofic.
-* `commuting_sofic_actions_need_not_combine`: the equivalence asked for fails over finite index sets.
+* `commuting_sofic_actions_need_not_combine`: the equivalence asked for fails over finite index
+  sets.
 
 ## Vocabulary
 
-An action `α : G ↷ X` is a homomorphism `α : G →* Equiv.Perm X`; `Equiv.Perm A` is the symmetric group
-`Sym(A)`. Definition 2.1 of the paper (p. 3) is followed item by item:
+An action `α : G ↷ X` is a homomorphism `α : G →* Equiv.Perm X`; `Equiv.Perm A` is the symmetric
+group `Sym(A)`. Definition 2.1 of the paper (p. 3) is followed item by item:
 
 * `FiniteCarrier` is a finite set and `hammingDist A` the normalized Hamming distance on `Sym(A)`.
 * `IsUnital`, `IsMultiplicative`, `IsOrbitApproximation`, `IsSoficGroup` and `IsSoficAction` are its
@@ -45,12 +46,13 @@ An action `α : G ↷ X` is a homomorphism `α : G →* Equiv.Perm X`; `Equiv.Pe
 ## Scope, mismatches and limitations
 
 * The question allows a countable index set. The counterexample has two actions, and the negated
-  equivalence below is stated for finite index sets, where the direct sum of groups is their product.
-  A counterexample over a finite index set is one over a countable index set.
+  equivalence below is stated for finite index sets, where the direct sum of groups is their
+  product. A counterexample over a finite index set is one over a countable index set.
 * The paper assumes groups and sets to be countable; the theorems carry this as `Countable`.
 * Groups and sets are taken in `Type`, the lowest universe, where the counterexample lives.
 * The finite set `A` may be empty in the definitions, as in the paper. For an empty `A` the quotient
-  in `hammingDist` is `0`, and `|S| > (1 - ε)|A|` fails, so an orbit approximation has a nonempty `A`.
+  in `hammingDist` is `0`, and `|S| > (1 - ε)|A|` fails, so an orbit approximation has a nonempty
+  `A`.
 * The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 * No human expert has reviewed this work; see `README.md` and `formalization.yaml` for how it was
   made.
@@ -132,8 +134,8 @@ def ActionsCommute {ι : Type} {G : ι → Type} [∀ i, Group (G i)] {X : Type}
     (α : ∀ i, G i →* Equiv.Perm X) : Prop :=
   Pairwise fun i j => ∀ (g : G i) (h : G j), Commute (α i g) (α j h)
 
-/-- Question 4.2: the action of the direct sum to which commuting actions `α_i : G_i ↷ X` give
-rise. Over a finite index set the direct sum is the product, and `(g_i)_i` acts as the product of the
+/-- Question 4.2: the action of the direct sum to which commuting actions `α_i : G_i ↷ X` give rise.
+Over a finite index set the direct sum is the product, and `(g_i)_i` acts as the product of the
 commuting permutations `α_i(g_i)`. -/
 noncomputable def combinedAction {ι : Type} [Fintype ι] {G : ι → Type} [∀ i, Group (G i)]
     {X : Type} (α : ∀ i, G i →* Equiv.Perm X) (hcomm : ActionsCommute α) :
@@ -149,18 +151,18 @@ def combinedActionPair {G₁ G₂ X : Type} [Group G₁] [Group G₂]
 
 -- END SHARED BLOCK
 
-/-- **Question 4.2 has a negative answer.** For commuting actions `α_i` of countable groups `G_i` on a
-countable set `X`, with `i` in a finite index set, it is not true in general that the combined action
-of `⊕_i G_i` is sofic if and only if every `α_i` is sofic. The direction that fails is from the `α_i`
-to the combined action: the restriction of a sofic action to a subgroup is sofic. -/
+/-- **Question 4.2 has a negative answer.** For commuting actions `α_i` of countable groups `G_i` on
+a countable set `X`, with `i` in a finite index set, it is not true in general that the combined
+action of `⊕_i G_i` is sofic if and only if every `α_i` is sofic. The direction that fails is from
+the `α_i` to the combined action: the restriction of a sofic action to a subgroup is sofic. -/
 theorem commuting_sofic_actions_need_not_combine :
     ¬ ∀ (ι : Type) [Fintype ι] (G : ι → Type) [∀ i, Group (G i)] [∀ i, Countable (G i)]
       (X : Type) [Countable X] (α : ∀ i, G i →* Equiv.Perm X) (hcomm : ActionsCommute α),
       (IsSoficAction (combinedAction α hcomm) ↔ ∀ i, IsSoficAction (α i)) := by
   sorry
 
-/-- **Two commuting sofic actions whose combined action is not sofic.** Some countable sofic group `G` has two
-commuting sofic actions `α₁, α₂` on a countable set `X` whose combined action
+/-- **Two commuting sofic actions whose combined action is not sofic.** Some countable sofic group
+`G` has two commuting sofic actions `α₁, α₂` on a countable set `X` whose combined action
 `(g, h) ↦ α₁(g) α₂(h)` of `G × G` is not sofic. -/
 theorem exists_commuting_sofic_actions_not_sofic :
     ∃ (G X : Type) (_ : Group G) (_ : Countable G) (_ : Countable X)

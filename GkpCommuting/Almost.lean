@@ -10,8 +10,9 @@ public import Mathlib.Tactic
 /-!
 # Almost all points of a sequence of finite sets
 
-For finite sets `A n`, a property of the points of the disjoint union `Σ n, A n` holds *for almost all
-points* if the share of the points of `A n` where it fails tends to `0`. This is a filter, `almost A`.
+For finite sets `A n`, a property of the points of the disjoint union `Σ n, A n` holds *for almost
+all points* if the share of the points of `A n` where it fails tends to `0`. This is a filter,
+`almost A`.
 
 A sequence of maps `φ n : G → Sym(A n)` acts by `act φ g` on the disjoint union. If the sequence is
 asymptotically multiplicative, the group elements that leave a labelling invariant at almost all
