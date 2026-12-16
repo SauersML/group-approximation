@@ -257,9 +257,10 @@ theorem reach_command [Finite K] (hS : ∀ l ∈ S, TM2.SupportsStmt S (M l)) (h
       refine TM2.stmts_trans ?_ hq
       rw [TM2.stmts₁, Finset.mem_insert]
       exact Or.inr TM2.stmts₁_self
-    exact Relation.ReflTransGen.head
-      (step_same (p' := (Sum.inl (⟨q, hq'⟩, f v) : Place M S))
-        (fun _ _ ↦ Iff.rfl) 0 L) (ih hq' _ L h)
+    have h1 : Step (Points M S k₀ a₀ l₀ v₀) (bound A)
+        (point (.inl (⟨TM2.Stmt.load f q, hq⟩, v)) 0 L) (point (.inl (⟨q, hq'⟩, f v)) 0 L) :=
+      step_same (fun _ _ ↦ Iff.rfl) 0 L
+    exact Relation.ReflTransGen.head h1 (ih hq' _ L h)
   | branch f q₁ q₂ ih₁ ih₂ =>
     have hq₁ : some q₁ ∈ TM2.stmts M S := by
       refine TM2.stmts_trans ?_ hq
