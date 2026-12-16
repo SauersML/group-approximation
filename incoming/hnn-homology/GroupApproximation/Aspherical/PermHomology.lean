@@ -127,7 +127,7 @@ theorem isZero_third {S : ShortComplex (Rep.{0} k G)} (hS : S.ShortExact) (n : �
   have hz : δ hS (n + 1) n rfl ≫ (groupHomology.functor k G n).map S.f = 0 :=
     (map_chainsFunctor_shortExact hS).δ_comp (n + 1) n rfl
   have h0 : δ hS (n + 1) n rfl = 0 :=
-    zero_of_comp_mono ((groupHomology.functor k G n).map S.f) hz
+    h1.right_cancellation (δ hS (n + 1) n rfl) 0 (hz.trans zero_comp.symm)
   exact IsZero.of_mono_eq_zero _ h0
 
 end Ring
