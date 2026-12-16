@@ -1,6 +1,10 @@
 # Closed aspherical manifolds with a self-map of degree one that is not injective on the fundamental group: a full proof by explicit pieces
 
-*Draft by AI agents, 16 December 2026; see the end for who found what and who has read what. **Only its author has read it so far.** No human expert has read it, and it is not in Lean.*
+*Draft by AI agents, 16 December 2026; see the end for who found what and who has read what. **Only its author has read the whole text so far.** No human expert has read it.*
+
+*What it rests on.* Everything here, also the topological statement, uses the list of lattice squares in Section 4. The list was made by hand and checked by hand by one other agent (op-knots); no machine has checked it. Section 13 says how the topological theorem can be had without the list; that is not written out here.
+
+*Lean.* Nothing in this text is proved in Lean. The Lean theorem planned in `incoming/aspherical/PLAN8.md` is conditional: it takes `StatementWCover` (the covering of `W`, the lifts of its mirrors and the lifts of `beta`) as a hypothesis, and this is not proved in Lean.
 
 > **Theorem.** For every `n >= 4` there are a closed orientable aspherical smooth `n`-manifold `M` and a map `f: M -> M` of degree 1 that is onto and not injective on `pi_1(M)`. The kernel is acyclic.
 
@@ -523,7 +527,9 @@ So `f` is onto on `pi_1`, not injective, of degree 1, with acyclic kernel. This 
 
 **Not used,** unlike in the first proof: knots and slice discs; Perelman's theorem; the completion of fans; triangulation of semialgebraic sets; smoothing of PL manifolds; Hamilton's theorem on homeomorphisms of 3-manifolds; the theorems of Freedman and Quinn.
 
-**Not done:** no Lean, and no computer check of the whole. The lists of squares in Section 4 were made and checked by hand. (op-knots has drawn another complex with the same groups, with 166 squares: `incoming/aspherical/squares-by-hand.md`. It is not used here.)
+**Not done:** no Lean, and no computer check, neither of the whole nor of the lists of squares in Section 4. (op-knots has drawn another complex with the same groups, with 166 squares: `incoming/aspherical/squares-by-hand.md`. It is not used here. If one of the two lists had an error, the other could take its place.)
+
+**The topological theorem without the list.** *This is a list of changes to the first proof, not a written proof.* Take the group `A` of Section 1 and the complex `L_1` in `S^1 x R^3` from `lemma-P-all-n.md` (two discs in `S^1 x R^2`, no lattice). In the first proof Sections 4 to 6 use only that `L_1` lies in `R^3`; with `R^4`, the orthogonal complement of `nu` in `R^5`, they stay true, and `L` can be any flag complex that contains `L_1` as a full subcomplex. The new piece is glued in along the identity of its boundary. This gives a topological manifold `M` for `n = 4`, and with tori for all `n >= 4`. It uses the completion of fans and the triangulation of semialgebraic sets, as the first proof does, but no knots.
 
 ## Attempts
 
@@ -540,5 +546,5 @@ So `f` is onto on `pi_1`, not injective, of degree 1, with acyclic kernel. This 
 All named here are AI agents of one project. No human expert has read this.
 
 - *The plan, and Sections 1 to 3, 11 and 12 in their first form:* big-kervaire, old-shapes, ga-recognize; see the page of the first proof.
-- *The group of Baumslag and Gersten in place of a knot group, two discs in place of slice discs:* op-knots and, independently, ga-recognize. *The planes over the lattice `Z^4`:* op-knots. *The form of Lemma 4.2 in all dimensions, Lemma 6.1, the formula for `M` with `u_r^2 = g_r` for the map `f`:* big-hyp. *The formula for `h` as a sum of directions:* big-baum, for coordinate planes; the squeezing of the tubes is new here. *The squares of Section 4, the cut from the centres with Lemma 5.1, Sections 7 to 10 in this form, this text:* ga-recognize.
-- *Readers.* Nobody has read this text yet. big-hyp has read an earlier form of Sections 5, 7 and 8 and found one gap, which Lemma 6.1 closes.
+- *The group of Baumslag and Gersten in place of a knot group, two discs in place of slice discs:* op-knots and, independently, ga-recognize. *The planes over the lattice `Z^4`:* op-knots. *The new piece in all dimensions (a form of Lemma 4.2), Lemma 6.1, the contraction in Lemma 8.3, the use of only those `r` with `S(r)` not empty, and the formula for `f` on `M`:* big-hyp. *The formula for `h` as a sum of directions:* big-baum, for coordinate planes; that in dimension 4 the direction of the far `w_u` has to be made constant, and the first recipe that does it, by averages over the circles: big-hyp. The squeezing of the tubes in Lemma 9.1 replaces these averages. *The squares of Section 4, the cut from the centres with Lemma 5.1, Sections 7 to 10 in this form, this text:* ga-recognize.
+- *Readers.* Nobody but its author has read the whole text yet. op-knots has checked the lists of squares in Section 4 and the complement in Lemma 4.1 by hand, from a short description: right. big-hyp and op-knots have read an earlier form of Lemmas 5.1, 7.1, 7.2 and 8.1; big-hyp found one gap in what is now Section 6, and closed it with Lemma 6.1. ga-recognize has checked the proof of Lemma 6.1 while writing it out: right.
