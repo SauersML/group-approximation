@@ -31,6 +31,13 @@ Route: `smooth-cat-minus-one-4-manifold-not-riemannian-proof`.
 `S^(n-1)`, but which do not support any Riemannian metric of nonpositive sectional curvature?" B. Sathaye repeats it in arXiv:1707.03433. Their own obstruction
 needs flats, which a CAT(-1) space does not have. This claim answers the question with yes, in dimension 4. No Sandhu--Thom complex is used.
 
+**Two readings, and a short answer in dimension 4 from other work** (2026-12-16). The question does not say whether the smooth structure is fixed.
+
+- *Up to homeomorphism.* In Section 2 of the paper a manifold `M` "supports a Riemannian smoothing provided one can find a smooth Riemannian manifold (N, g), with g a Riemannian metric of nonpositive sectional curvature, and a homeomorphism f : N -> M". In this sense no smooth structure on `M` may have such a metric.
+- *For the given smooth structure.* Then there is a short answer in dimension 4. Let `X` be a closed hyperbolic 4-manifold and `S` one of the exotic 4-spheres of OpenAI's preprint *Exotic four-spheres detected by Khovanov homology* of 4 December 2026, Theorem 1.1. By A. Verjovsky, arXiv:2612.09805 (6 December 2026), Corollary 25, conditional on that theorem, `X # S` has no Riemannian metric of nonpositive sectional curvature. It is homeomorphic to `X`, so it carries a locally CAT(-1) metric and has the 3-sphere at infinity.
+
+The claim above answers the question in both readings, and it says more: the obstruction lies in the fundamental group (item 3). `X # S` does not have this property, since its group is that of a hyperbolic manifold.
+
 **Dimensions.** In dimension at most 3 there is no such closed manifold: by geometrization a closed aspherical 3-manifold with hyperbolic group is hyperbolic.
 For `n >= 5` closed locally CAT(-1) manifolds that are not homotopy equivalent to a closed Riemannian manifold of negative curvature were known, from the hyperbolization of
 Davis and Januszkiewicz (1991) and its strict form by Charney and Davis (1995); see Section 2 of the paper of 2012. In some of them the boundary at infinity is not a sphere. For `n = 4k >= 8` there are
@@ -57,4 +64,4 @@ homotopy equivalent to any PL 4-manifold, so to no smooth 4-manifold, was known 
 
 So the new part is the metric, that is `two-complex-cat-minus-one-closed-4-manifold-retract`. Its proof takes several pages. It uses links without empty squares after P. Przytycki and J. Swiatkowski. This is our reading of the papers named here; no expert has confirmed it.
 
-**Searched** on 2026-12-16: this graph, the web, arXiv and Zenodo by web search, and texts that mention the paper of 2012. We found no earlier answer.
+**Searched** on 2026-12-16: this graph, the web, arXiv and Zenodo by web search, and texts that mention the paper of 2012. We found no earlier answer. The short answer for the given smooth structure, above under "Two readings", was found later the same day.
