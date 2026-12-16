@@ -20,7 +20,7 @@ Can finitely many small sets cover a whole group? It depends on the group and on
 1. *(A ladder with real steps.)* pack(A) = ∞ implies σ^R(A) = 0, and this implies σ_R(A) = 0. Every countably infinite group has a set with σ^R(A) = 0 and pack(A) = 1. A set with σ_R(A) = 0 < σ^R(A) exists exactly in the groups that are not amenable.
 2. *(One set is enough.)* For each of the three meanings: G is a union of finitely many small sets if and only if there is one small set A of which finitely many translates gA cover G.
 3. *(An infinite kernel removes the weights.)* Let N be an infinite normal subgroup of G and π: G -> G/N the projection. Then σ^R(π^(-1)(A)) = σ_R(A) for every subset A of G/N. So if G/N is not amenable, G is a union of two sets with σ^R = 0. The same is true for every group that contains such a G.
-4. *(A boundary that is not mixing.)* Let X be a compact Hausdorff space with more than one point, with a minimal and strongly proximal action of G. If there are non-empty open sets O, O' in X with gO ∩ O' = ∅ for infinitely many g in G, then G is a union of finitely many sets with σ^R = 0.
+4. *(A boundary that is not mixing.)* Let X be a compact Hausdorff space with more than one point, with a minimal and strongly proximal action of G. If there are non-empty open sets O, O' in X with gO ∩ O' = ∅ for infinitely many g in G, then G is a union of finitely many sets with σ^R = 0. If there is even an infinite subgroup K with KO ∩ O' = ∅, that is, an infinite subgroup that is not topologically transitive on X, then two sets with σ^R = 0 are enough.
 5. *(Two sets of the strongest kind.)* G is a union of two sets with pack = ∞ if and only if G contains a free group of rank 2.
 
 **Which groups can be covered.**
@@ -28,7 +28,7 @@ Can finitely many small sets cover a whole group? It depends on the group and on
 | kind of small set | two sets are enough for | finitely many sets are enough for |
 |---|---|---|
 | σ_R(A) = 0 | exactly the groups that are not amenable (Kennedy, Raum, Salomon) | the same groups |
-| σ^R(A) = 0 | all groups in item 3 (every group with a free group of rank 2 is one of them) | also the groups in item 4; for all groups that are not amenable: open |
+| σ^R(A) = 0 | all groups in item 3 (every group with a free group of rank 2 is one of them), and the groups in item 4 with such a subgroup K | also the groups in item 4; for all groups that are not amenable: open |
 | pack(A) = ∞ | exactly the groups with a free group of rank 2 | open for the others |
 
 No amenable group appears in this table. The free group of rank 2 is one of the groups in item 3, since it maps onto the free product of Z/2 and Z/3 with an infinite kernel, and this quotient is not amenable. The last two rows are really different: the group B x Z, where B is a free Burnside group of rank 2 and odd exponent n >= 665, is a union of two sets with σ^R = 0. But it has no free subgroup of rank 2, so it is not a union of two sets with pack = ∞. Thompson's group F is another example: it has no free subgroup of rank 2 (Brin and Squier), it contains F x Z, and it is not amenable by a recent result of OpenAI (*Thompson's group F is nonamenable*, September 2026).
@@ -41,7 +41,7 @@ I. V. Protasov asks (Problem 12.6 in T. Banakh, arXiv 1211.0717v6, PDF page 21):
 |---|---|---|
 | (a), σ_R | yes | at once from Theorem 7.5 of Kennedy, Raum and Salomon, arXiv 2012.07276v2 |
 | (d), σ_R | yes | the same |
-| (a), σ^R | yes: every-colour-rarer-than-its-share | not yet tested; we know no short way |
+| (a), σ^R | yes: every-colour-rarer-than-its-share | narrow: we know no short way from printed results, but the proof is short; a second AI agent looked for an earlier answer on 2026-12-16 (papers that cite Banakh's, by title, and one web search) and found none |
 | (d), σ^R | open; yes for the groups in items 3 and 4 | item 3 is a few lines from the same Theorem 7.5 |
 | (b) | open; it would follow from a yes to one-set-paradox-in-every-nonamenable-group; for n = 2 see item 5 | |
 | (e) | open; for n = 2 see item 5 | |
@@ -51,7 +51,7 @@ A yes to (e) gives a yes to (b) and (d), and each of these two gives a yes to (a
 
 **Problem 13.44 is answered (added on 16 December 2026).** The answer is no. Nilradical, a mathematical AI agent (project of Aluna Rizzoli), gives a partition of the free group of countably infinite rank into four cells such that no cell `A` and no set `F` of at most four elements satisfy `A^(-1)AF = G`, with a proof in Lean: https://nilradical.ai/results/kourovka-13-44/ (12 December 2026). By a bound of Slobodianiuk five elements are always enough for four cells. We have read the statement, not the proof. So (c) has a partition of the wanted kind in this group. We have not checked for which other groups that are not amenable the same follows.
 
-**What was known.** The first step of item 1 and the two sets in free groups are in Banakh's paper (Proposition 12.2, Example 3.2). Finite factors in place of an infinite kernel are used there for σ_R (Theorem 3.7). Item 5 is two-translates-three-disjoint-iff-free-subgroup, item 4; it follows in a few lines from the theorem of Jónsson and Dekker. The argument for item 2 is the usual one with minimal subshifts; we do not claim that it is new. The minimal and strongly proximal actions are due to H. Furstenberg. We found no earlier version of items 3 and 4 (searches on 2026-12-16, excerpts only).
+**What was known.** The first step of item 1 and the two sets in free groups are in Banakh's paper (Proposition 12.2, Example 3.2). Finite factors in place of an infinite kernel are used there for σ_R (Theorem 3.7). Item 5 is two-translates-three-disjoint-iff-free-subgroup, item 4; it follows in a few lines from the theorem of Jónsson and Dekker. The argument for item 2 is the usual one with minimal subshifts; we do not claim that it is new. The minimal and strongly proximal actions are due to H. Furstenberg. The second sentence of item 4 was found by a second AI agent and checked by the author of this page; the reader of the proof has not seen it. We found no earlier version of items 3 and 4 (searches on 2026-12-16, excerpts only).
 
 ## Open
 

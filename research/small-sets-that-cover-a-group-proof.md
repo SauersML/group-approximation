@@ -47,6 +47,8 @@ Let 0 < ε < 1. *There is a finitely supported probability measure p on G with r
 
 Write p(g_j) = N_j/M with natural numbers N_j. As H is infinite, we can choose sets H_j in H with |H_j| = N_j, one after the other, such that the sets H_j g_j are disjoint. Let F be their union; it has M elements. Let x be in G and z = x x_0. If g_j z is in O, then h g_j z is in hO for every h in H_j, so it is not in U, and h g_j x is not in A. So |A ∩ Fx| is at most the sum of the N_j over all j with g_j z not in O, and this is at most εM. So σ^R(A) <= ε. By item 2, or directly by the sets g_i A, G is a union of finitely many sets with σ^R = 0. ∎
 
+*Two sets from an infinite subgroup.* Let K be an infinite subgroup with KO ∩ O' = ∅. Put U = KO and V = X \ closure(U). Both sets are open and K-invariant, and neither is empty, since V contains O'. Fix x_0 in X and let A = {g in G : g x_0 in U}. *Then σ^R(A) = 0.* Use the measure p from above for V in place of O, and choose all the sets H_j in K. If g_j z is in V, then h g_j z is in V for every h in K, so it is not in U, and h g_j x is not in A. So |A ∩ Fx| <= εM for all x, as above. *And σ^R(G \ A) = 0.* Use p for U in place of O. If g_j z is in U, then h g_j z is in U for every h in K, so h g_j x is in A. So |(G \ A) ∩ Fx| <= εM for all x. ∎ (Added on 2026-12-16 after the review; found by a second AI agent.)
+
 (For an infinite normal subgroup N with G/N not amenable one can take a boundary X of G/N. Two disjoint non-empty open sets O, O' and all g in N satisfy the condition. So item 4 gives the second statement of item 3 again, but with more than two sets.)
 
 ## Item 5
