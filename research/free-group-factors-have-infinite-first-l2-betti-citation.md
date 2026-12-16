@@ -7,7 +7,7 @@ target: free-group-factors-have-infinite-first-l2-betti
 requires: []
 ---
 
-**By citation.** Jinghao Huang, Karimbergen Kudaybergenov, Fedor Sukochev and Bing Yan, [*Algebraic derivations and the first L2-cohomology of free group factors*](https://arxiv.org/abs/2611.32121), arXiv 2611.32121v1, 24 November 2026, Theorems 1.1 and 5.1 and Corollary 1.2.
+**By citation.** Jinghao Huang, Karimbergen Kudaybergenov, Fedor Sukochev and Bing Yan, [*Derivations and the first L2-cohomology of free group factors*](https://arxiv.org/abs/2611.32121), arXiv 2611.32121v2, 15 December 2026, Theorems 1.1, 1.3 and 1.4.
 
 **Status.** A preprint, not refereed as of 2026-12-16. We found no statement on the use of AI in the text.
 
