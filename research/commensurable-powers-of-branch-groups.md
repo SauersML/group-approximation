@@ -19,6 +19,8 @@ For trees in which every vertex has `p` children, `p` a prime, one can take `g =
 
 That the Hanoi towers group is a regular branch group over its commutator subgroup is due to R. Grigorchuk and Z. Sunik, [arXiv:math/0601592](https://arxiv.org/abs/math/0601592), Theorem 1.1.
 
+**More pegs.** S. Saha, *The Hanoi Towers groups are branch*, [arXiv:2612.22862](https://arxiv.org/abs/2612.22862) (15 December 2026), proves by the abstract that the Hanoi towers group on `d` pegs is a branch group for every `d >= 4` as well. So the theorem applies to it: for a prime `d`, two powers can be commensurable only if `a = b mod d-1`. F. Cavalieri, M. E. Garciarena and M. Noce, [arXiv:2607.17739](https://arxiv.org/abs/2607.17739), study a family of relatives of the group on three pegs, many of them regular branch groups. Of both papers we have read only the abstracts, and neither abstract mentions commensurable powers.
+
 We found no earlier statement about powers of the Hanoi towers group (two web searches on 16 December 2026).
 
 **Prediction (written on 16 December 2026, before a proof was written down).** The theorem counts orbits, and it is weak if the number `d` of children is not a prime. We expect more: an isomorphism between subgroups of finite index should take small balls of the boundary to balls. Then it changes volumes by powers of `d`, and the volume modulo `d - 1` is the right invariant for every `d`.
