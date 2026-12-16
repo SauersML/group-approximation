@@ -4,7 +4,7 @@ In June 2025 C. Schafhauser, A. Tikuisis and S. White wrote a list of 99 problem
 ([arXiv 2506.10902](https://arxiv.org/abs/2506.10902); second version of May 2026). Since then many of them have been settled. This page
 says for each problem what we know on 16 December 2026.
 
-**In numbers.** 36 problems are settled, 31 are settled in part, and for 32 we found no answer. The rows XXVII(2), XXIX, XXX, LX(1) and LXXVIII rest on a
+**In numbers.** 36 problems are settled, 26 are settled in part, and 37 are open or "open here" (explained below). The rows XXVII(2), XXIX, XXX, LX(1) and LXXVIII rest on a
 preprint of 14 December 2026.
 
 **How to read the table.** The second column is a statement, not a question. "Yes" means that the statement is true, "no" that it is
@@ -13,6 +13,8 @@ the web on 16 December 2026, with one to four searches for each, and found nothi
 settled problems we read the statements of the theorems, not the proofs. Most of the sources are preprints. If you know of an answer
 that is missing here, please tell us.
 
+**"Open here"** stands in the rows for which there is Huaxin Lin, [*C\*-algebras of Essentially Tracially Rank One*](https://arxiv.org/abs/2610.14711), arXiv 2610.14711, 10 October 2026. We could not follow one step of the proof in version 1 (Theorem 10.9, the use of Lemma 10.3), so we do not count this theorem as established here; it may well be true. What the paper states is on the page named in the row.
+
 | No. | Statement | True? | Source |
 |---|---|---|---|
 | I | Every bounded quasitrace on a C\*-algebra is a trace. `stw99-problem-i-quasitraces-are-traces` | no | OpenAI, [A counterexample to Kaplansky's quasitrace conjecture](https://github.com/openai/math/tree/main/preprints/A-counterexample-to-Kaplanskys-quasitrace-conjecture-September-23-2026) |
@@ -20,18 +22,18 @@ that is missing here, please tell us.
 | III | KK into the tracial ultrapower of R is computed by Hom on K_0 for separable nuclear algebras. `stw99-problem-iii-r-omega-uct` | open |  |
 | IV | The Kunneth map is an isomorphism for nuclear A and torsion-free K-theory targets. `stw99-problem-iv-kunneth-tensor-products` | open |  |
 | V | KK(A, B) is Hausdorff for separable nuclear A and separably Q-stable B. `stw99-problem-v-kk-hausdorff-q-stable` | open |  |
-| VI | Quasidiagonal traces force generalised tracial rank one for Q-stable algebras. `stw99-problem-vi-qd-traces-gtr-one` | in part | yes for real rank zero: Lin, [2610.14711](https://arxiv.org/abs/2610.14711) |
-| VII | Every separable nuclear stably finite C\*-algebra is quasidiagonal. `stw99-problem-vii-blackadar-kirchberg` | in part | yes for unital simple algebras: Lin, [2610.14711](https://arxiv.org/abs/2610.14711) |
+| VI | Quasidiagonal traces force generalised tracial rank one for Q-stable algebras. `stw99-problem-vi-qd-traces-gtr-one` | open here | known with the UCT, see our page |
+| VII | Every separable nuclear stably finite C\*-algebra is quasidiagonal. `stw99-problem-vii-blackadar-kirchberg` | open here | known for simple algebras with the UCT: Tikuisis, White and Winter, [1509.08318](https://arxiv.org/abs/1509.08318) |
 | VIII | Every separable exact quasidiagonal C\*-algebra is AF-embeddable. `stw99-problem-viii-exact-quasidiagonal-af-embeddable` | open |  |
-| IX | Every separable nuclear C\*-algebra with a faithful trace is quasidiagonal. `stw99-problem-ix1-nuclear-faithful-trace-quasidiagonal` | in part | yes for unital simple algebras: Lin, [2610.14711](https://arxiv.org/abs/2610.14711) |
+| IX | Every separable nuclear C\*-algebra with a faithful trace is quasidiagonal. `stw99-problem-ix1-nuclear-faithful-trace-quasidiagonal` | open here | known with the UCT: Tikuisis, White and Winter, [1509.08318](https://arxiv.org/abs/1509.08318) |
 | IX | Every separable exact C\*-algebra with a faithful quasidiagonal trace is AF-embeddable. `stw99-problem-ix2-exact-faithful-qd-trace-af-embeddable` | open |  |
 | X | Every amenable trace on a C\*-algebra is quasidiagonal. `stw99-problem-x1-amenable-traces-quasidiagonal` | no | this project, with a proof in Lean (`stw99-problem-x1-fails-on-full-group-algebras`) |
 | X | The hyperfinite II1 factor is quasidiagonal. `stw99-problem-x2-hyperfinite-factor-quasidiagonal` | no | Ozawa, [2609.08892](https://arxiv.org/abs/2609.08892) |
 | XI | Stably finite crossed products of Z^d-actions on compact spaces are quasidiagonal and AF-embeddable. `stw99-problem-xi-zd-crossed-stably-finite-qd` | open |  |
 | XII | Quasidiagonal Z-crossed products of real rank zero AH algebras are AF-embeddable. `stw99-problem-xii-ah-rr0-crossed-qd-afe` | open |  |
 | XIII | Strongly self-absorbing algebras satisfy the UCT and are the known list. `stw99-problem-xiii-ssa-uct` | open |  |
-| XIV | Every finite strongly self-absorbing C\*-algebra is quasidiagonal. `stw99-problem-xiv-finite-ssa-quasidiagonal` | yes | Lin, [2610.14711](https://arxiv.org/abs/2610.14711) |
-| XIV | Every strongly self-absorbing C\*-algebra other than O_2 embeds into the ultrapower of Q tensor O-infinity. `stw99-problem-xiv2-ssa-embeds-in-q-oinfty` | in part | yes for finite algebras, from part 1 |
+| XIV | Every finite strongly self-absorbing C\*-algebra is quasidiagonal. `stw99-problem-xiv-finite-ssa-quasidiagonal` | open here | known with the UCT: Tikuisis, White and Winter, [1509.08318](https://arxiv.org/abs/1509.08318) |
+| XIV | Every strongly self-absorbing C\*-algebra other than O_2 embeds into the ultrapower of Q tensor O-infinity. `stw99-problem-xiv2-ssa-embeds-in-q-oinfty` | open here | known with the UCT, see our page |
 | XV | Embeddable strongly self-absorbing algebras have known K-theory. `stw99-problem-xv-ssa-k-theory-range` | open |  |
 | XVI | Ordered K-theory determines embeddable strongly self-absorbing algebras. `stw99-problem-xvi-ssa-k-theory-rigidity` | open |  |
 | XVII | Permanence, central sequence characterisation, and a direct self-absorption proof for W. `stw99-problem-xvii-w-stability` | open |  |
@@ -97,7 +99,7 @@ that is missing here, please tell us.
 | LXXVI | Every pure C\*-algebra is Cuntz semigroup regular. `stw99-problem-lxxvi-pure-implies-cu-regular` | in part | simple nuclear algebras: [2610.09390](https://arxiv.org/abs/2610.09390) |
 | LXXVII | Finite nuclear dimension and properly infinite image force O-infinity-stability. `stw99-problem-lxxvii-proper-image-map-oinfty-stable` | in part | identity maps: OpenAI, [Weak pure infiniteness and O-infinity absorption](https://github.com/openai/math/tree/main/preprints/Weak-pure-infiniteness-and-O-infinity-absorption-September-25-2026) |
 | LXXVIII | Every unital map from a simple nuclear Z-stable algebra to a quasitraceless target is O-infinity-stable. `stw99-problem-lxxviii-zstable-map-to-quasitraceless-target` | no | Gabe's remark in the list together with An, Gong and Liu, [2612.22470](https://arxiv.org/abs/2612.22470); `stw78-finite-target-containing-jiang-su` |
-| LXXIX | Characterise finite decomposition rank by quasidiagonality conditions for nowhere scattered algebras. `stw99-problem-lxxix-decomposition-rank-qd` | in part | unital simple algebras: Lin, [2610.14711](https://arxiv.org/abs/2610.14711) |
+| LXXIX | Characterise finite decomposition rank by quasidiagonality conditions for nowhere scattered algebras. `stw99-problem-lxxix-decomposition-rank-qd` | open here | known for unital simple algebras with the UCT, see our page |
 | LXXX | Character-free central sequence algebras force Z-stability. `stw99-problem-lxxx-central-sequence-characters` | yes | OpenAI, [The Kirchberg–Rørdam character criterion](https://github.com/openai/math/tree/main/preprints/The-Kirchberg-Rordam-character-criterion-September-25-2026) |
 | LXXXI | One-dimensional commutative hereditary shadows force nuclear dimension zero, one, or infinity. `stw99-problem-lxxxi-commutative-hereditary-dimension` | in part | no elementary subquotients: OpenAI, [Nuclear dimension and Jiang–Su stability without elementary subquotients](https://github.com/openai/math/tree/main/preprints/Nuclear-dimension-and-Jiang-Su-stability-without-elementary-subquotients-September-23-2026) |
 | LXXXII | Nuclear dimension should be the maximum across an extension. `stw99-problem-lxxxii-nuclear-dimension-extensions` | in part | no elementary subquotients: OpenAI, [Nuclear dimension and Jiang–Su stability without elementary subquotients](https://github.com/openai/math/tree/main/preprints/Nuclear-dimension-and-Jiang-Su-stability-without-elementary-subquotients-September-23-2026); bounds: [2611.03082](https://arxiv.org/abs/2611.03082) |
@@ -124,3 +126,5 @@ that is missing here, please tell us.
 **Combinations.** Some answers or partial answers come from putting two papers together, and we have not seen them written down:
 XXVIII (Fu, and OpenAI's answer to XXI), the second part of XXVII,
 uniform property Γ for unital stably finite algebras of real rank zero (see XXX), and the nuclear stably finite case of XCII. The proofs are a few lines, on the pages named in the table.
+
+**Changed on 16 December 2026.** The rows marked "open here" had another status before. The earlier wording is on the pages of these problems, under Attempts.

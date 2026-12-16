@@ -13,7 +13,7 @@ artifacts:
   - research/artifacts/stw09-ix1-separating-mf-traces-audit-2026-08-30.md
 ---
 
-**Note, 2026-12-16.** For unital simple algebras the answer is yes, without the UCT (`simple-nuclear-algebras-with-trace-are-quasidiagonal`), by Huaxin Lin, [*C\*-algebras of Essentially Tracially Rank One*](https://arxiv.org/abs/2610.14711), arXiv 2610.14711, 10 October 2026, Theorem 1.3. Open: algebras that are not simple. What follows was written before we knew this.
+**Status here, 2026-12-16: open.** With the UCT the answer is yes: Tikuisis, White and Winter, [arXiv 1509.08318](https://arxiv.org/abs/1509.08318), Corollary B. For unital simple algebras without the UCT, the answer yes is Theorem 1.3 of Huaxin Lin, [*C\*-algebras of Essentially Tracially Rank One*](https://arxiv.org/abs/2610.14711), arXiv 2610.14711, 10 October 2026. We could not follow one step of the proof in version 1 (Theorem 10.9, the use of Lemma 10.3), so we do not count this theorem as established here; it may well be true.
 
 **Problem IX(1) of Schafhauser--Tikuisis--White, *Nuclear C\*-algebras: 99 problems*, arXiv:2506.10902 (v2, addenda through April 2026).**  Let `A` be a separable nuclear C\*-algebra with a
 faithful trace.  Is `A` quasidiagonal?
@@ -57,3 +57,7 @@ large `p_n` and the quotient map then give two u.c.p. matrix blocks which
 together recover the ambient norm.  The corner traces need not extend
 tracially to `A`, so this case is not a reformulation of the weak-star
 closed-convex-hull criterion for ambient MF traces.
+
+## Attempts
+
+* *Earlier wording of this page (16 December 2026), replaced on the same day:* "For unital simple algebras the answer is yes, without the UCT (`simple-nuclear-algebras-with-trace-are-quasidiagonal`), by Huaxin Lin, [*C\*-algebras of Essentially Tracially Rank One*](https://arxiv.org/abs/2610.14711), arXiv 2610.14711, 10 October 2026, Theorem 1.3. Open: algebras that are not simple."

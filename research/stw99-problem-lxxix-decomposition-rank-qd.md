@@ -10,7 +10,7 @@ artifacts:
   - research/artifacts/stw79-rational-index-criterion-2026-09-05.md
 ---
 
-**Note, 2026-12-16.** The simple case is known without the UCT: every unital separable simple finite nuclear C\*-algebra of finite nuclear dimension has finite decomposition rank, by Huaxin Lin, [*C\*-algebras of Essentially Tracially Rank One*](https://arxiv.org/abs/2610.14711), arXiv 2610.14711, 10 October 2026, Corollary 1.4. The list already had this under the condition that all traces are quasidiagonal; the paper shows that they always are. So in the unital simple case finiteness is the condition. The question with ideals stays open. What follows was written before we knew this.
+**Status here, 2026-12-16: open.** For unital simple finite algebras of finite nuclear dimension the list has: if all traces are quasidiagonal, then the decomposition rank is finite. With the UCT all traces are quasidiagonal: Tikuisis, White and Winter, [arXiv 1509.08318](https://arxiv.org/abs/1509.08318), Theorem A. Without the UCT, that the decomposition rank is finite is Corollary 1.4 of Huaxin Lin, [*C\*-algebras of Essentially Tracially Rank One*](https://arxiv.org/abs/2610.14711), arXiv 2610.14711, 10 October 2026. We could not follow one step of the proof in version 1 (Theorem 10.9, the use of Lemma 10.3), so we do not count this theorem as established here; it may well be true. The question with ideals is open in any case.
 
 **Problem LXXIX of Schafhauser--Tikuisis--White, arXiv:2506.10902.**
 For nowhere scattered `A` with finitely many ideals and finite nuclear
@@ -41,6 +41,7 @@ rank from the rational stabilization remains unproved in that larger class.
 
 ## Attempts
 
+* *Earlier wording of this page (16 December 2026), replaced on the same day:* "The simple case is known without the UCT: every unital separable simple finite nuclear C\*-algebra of finite nuclear dimension has finite decomposition rank, by Huaxin Lin, [*C\*-algebras of Essentially Tracially Rank One*](https://arxiv.org/abs/2610.14711), arXiv 2610.14711, 10 October 2026, Corollary 1.4. The list already had this under the condition that all traces are quasidiagonal; the paper shows that they always are. So in the unital simple case finiteness is the condition. The question with ideals stays open."
 * **Composition factors alone fail.** The previous proposal to test
   strong quasidiagonality on simple factors of an ideal filtration is
   refuted by `stw79-same-factors-different-decomposition-rank`. Two

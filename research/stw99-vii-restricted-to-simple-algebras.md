@@ -10,7 +10,7 @@ artifacts:
   - research/artifacts/stw10-x1-refutation-hostile-audit-2026-08-30.md
 ---
 
-**Note, 2026-12-16.** This holds if `A ⊗ K` contains a nonzero projection, in particular for all unital `A`, by Huaxin Lin, [*C\*-algebras of Essentially Tracially Rank One*](https://arxiv.org/abs/2610.14711), arXiv 2610.14711, 10 October 2026, Theorem 1.3 and Remark 13.12 (`simple-nuclear-algebras-with-trace-are-quasidiagonal`). Open: simple algebras without projections in `A ⊗ K`. What follows was written before we knew this.
+**Status here, 2026-12-16: open.** With the UCT the answer is yes: Tikuisis, White and Winter, [arXiv 1509.08318](https://arxiv.org/abs/1509.08318), Corollary B. Without the UCT, for `A` such that `A ⊗ K` contains a nonzero projection, in particular for all unital `A`, the answer yes is Theorem 1.3 with Remark 13.12 of Huaxin Lin, [*C\*-algebras of Essentially Tracially Rank One*](https://arxiv.org/abs/2610.14711), arXiv 2610.14711, 10 October 2026. We could not follow one step of the proof in version 1 (Theorem 10.9, the use of Lemma 10.3), so we do not count this theorem as established here; it may well be true.
 
 Every SIMPLE separable nuclear stably finite C\*-algebra is
 quasidiagonal.  Recorded as its own target because the general
@@ -21,6 +21,7 @@ is exactly the case reachable from the trace problems: route
 
 ## Attempts
 
+* *Earlier wording of this page (16 December 2026), replaced on the same day:* "This holds if `A ⊗ K` contains a nonzero projection, in particular for all unital `A`, by Huaxin Lin, [*C\*-algebras of Essentially Tracially Rank One*](https://arxiv.org/abs/2610.14711), arXiv 2610.14711, 10 October 2026, Theorem 1.3 and Remark 13.12 (`simple-nuclear-algebras-with-trace-are-quasidiagonal`). Open: simple algebras without projections in `A ⊗ K`."
 * Under the UCT this is the Tikuisis--White--Winter theorem territory
   (with faithful traces supplied by simplicity + Blackadar--Handelman
   + Haagerup in the unital case).  The UCT-free route now runs

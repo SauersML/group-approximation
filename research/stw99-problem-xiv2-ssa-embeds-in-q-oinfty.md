@@ -11,7 +11,7 @@ artifacts:
   - research/artifacts/ssa-self-kunneth-xiv2-audit-2026-08-31.md
 ---
 
-**Note, 2026-12-16.** For finite `D` the answer is yes. By `stw99-problem-xiv-finite-ssa-quasidiagonal` such a `D` is quasidiagonal, so `Q ≅ Q ⊗ D` for the universal UHF algebra `Q`; tensor with `O_∞`. Open: purely infinite `D` other than `O_2` that are not known to satisfy the UCT. What follows was written before we knew this.
+**Status here, 2026-12-16: open.** With the UCT the answer is yes, as said below. For finite `D` the answer yes would follow from part 1: if `D` is quasidiagonal, then `Q ≅ Q ⊗ D` for the universal UHF algebra `Q`; tensor with `O_∞`. We count part 1 as open without the UCT (`stw99-problem-xiv-finite-ssa-quasidiagonal`).
 
 **Problem XIV(2) of Schafhauser--Tikuisis--White, arXiv:2506.10902**
 (Kirchberg, Abel Proceedings Conjecture 4.7; Winter 3.10).  If `D` is
@@ -29,6 +29,7 @@ uniqueness components.
 
 ## Attempts
 
+* *Earlier wording of this page (16 December 2026), replaced on the same day:* "For finite `D` the answer is yes. By `stw99-problem-xiv-finite-ssa-quasidiagonal` such a `D` is quasidiagonal, so `Q ≅ Q ⊗ D` for the universal UHF algebra `Q`; tensor with `O_∞`. Open: purely infinite `D` other than `O_2` that are not known to satisfy the UCT."
 * The `O_2`-exception is forced by the unit class.  A unital embedding
   `O_2 -> (Q tensor O_infinity)_omega` would send
   `[1_(O_2)] = 0` to the non-torsion unit class of the target ultrapower,

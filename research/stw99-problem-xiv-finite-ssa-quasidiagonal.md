@@ -10,7 +10,7 @@ artifacts:
   - research/artifacts/stw99-x2-unitary-subgroup-reduction-2026-08-30.md
 ---
 
-**ESTABLISHED (2026-12-16)** by `stw14-finite-ssa-quasidiagonal-from-lin`. The answer is yes, without the UCT. It follows at once from Huaxin Lin, [*C\*-algebras of Essentially Tracially Rank One*](https://arxiv.org/abs/2610.14711), arXiv 2610.14711, 10 October 2026, Theorem 1.3. **What this changes for us:** The way through the hyperfinite factor is closed since Ozawa showed that this factor is not quasidiagonal, but it is not needed. The UCT for these algebras stays open (`stw99-problem-xiii-ssa-uct`). What follows was written before we knew this.
+**Status here, 2026-12-16: open.** With the UCT the answer is yes: Tikuisis, White and Winter, [arXiv 1509.08318](https://arxiv.org/abs/1509.08318), Corollary B. Without the UCT, the answer yes would follow at once (`stw14-finite-ssa-quasidiagonal-from-lin`) from Theorem 1.3 of Huaxin Lin, [*C\*-algebras of Essentially Tracially Rank One*](https://arxiv.org/abs/2610.14711), arXiv 2610.14711, 10 October 2026. We could not follow one step of the proof in version 1 (Theorem 10.9, the use of Lemma 10.3), so we do not count this theorem as established here; it may well be true. The way through the hyperfinite factor is closed, since Ozawa showed that this factor is not quasidiagonal. The UCT for these algebras is open too (`stw99-problem-xiii-ssa-uct`).
 
 **Problem XIV(1) of Schafhauser--Tikuisis--White, arXiv:2506.10902**
 (Winter, Abel Proceedings 3.9).  If a strongly self-absorbing C\*-algebra
@@ -32,6 +32,7 @@ implies part 1).
 
 ## Attempts
 
+* *Earlier wording of this page (16 December 2026), replaced on the same day:* "**ESTABLISHED (2026-12-16)** by `stw14-finite-ssa-quasidiagonal-from-lin`. The answer is yes, without the UCT. It follows at once from Huaxin Lin, [*C\*-algebras of Essentially Tracially Rank One*](https://arxiv.org/abs/2610.14711), arXiv 2610.14711, 10 October 2026, Theorem 1.3. **What this changes for us:** The way through the hyperfinite factor is closed since Ozawa showed that this factor is not quasidiagonal, but it is not needed. The UCT for these algebras stays open (`stw99-problem-xiii-ssa-uct`)."
 * **Via the hyperfinite factor.**  `D` finite strongly self-absorbing has
   a unique faithful trace whose GNS closure is an injective II₁ factor,
   i.e. `R`; so `D` embeds unitally and trace-preservingly into `R`, and a
