@@ -1,4 +1,12 @@
-# 1-unconditional bodies with extreme points in {-1,0,1}^d: what is missing for d >= 6
+# 1-unconditional bodies with extreme points in {-1,0,1}^d: what is missing for d >= 7
+
+**Update, 2026-12-16.** `ν(Δ) <= 2^d` is now proved for `d = 6` and for several classes in all dimensions, by another method that does not use `M(a)`: [[op-hadwiger-zero-one-largest-facet]].
+The *fractional* form of the inequality below is also proved, for every `Δ` that is not the full simplex and every vertex `a` outside some largest facet `N`. Put `n = d-1`, `V = [d]\{a}`, `R = V\N`; choose `S ⊆ R` uniformly at random and put
+`R\S` at the bottom, then `N`, then `S`. A face `G` of `lk(a)` is good if `S = G\N`, which has probability `2^{-|R|}`. As `G ∪ {a}` is a face, `|G| <= |N|-1`, so `2^{-|R|} = 2^{-(n-|N|)} >= 2·2^{-(n-|G|)}`. With independent uniform signs and total weight
+`2^{n-1} = 2^{d-2}`, each pair (face, sign pattern) gets weight at least `1`. ∎
+So the random tests described below are no longer needed as evidence for the fractional form. The integral inequality `M(a) <= 2^{d-2}` is still open, and so is `ν(Δ) <= 2^d` for `d >= 7`.
+
+The rest of this note is the version of 2026-12-15.
 
 Status: 2026-12-15. Nothing in this note is a proved result unless it says so. Notation is that of
 [[op-hadwiger-zero-one-unconditional-proof]]: `Δ` is a simplicial complex on `[d]`, "good" is condition (2) there, and `ν(Δ)` is the
