@@ -19,6 +19,6 @@ distinct_from:
 unrefereed papers of 2026). `2V` can take its place. Neither proof for `2V` uses property (T) or another preprint of 2026.
 
 **How far it was checked.** There are two written proofs of item 2 in this repository: `brin-2v-tracial-collapse`, with one review, and `brin-2v-trivial-maps-to-matrix-ideal-quotients`, with three. All reviewers are AI agents of the same program, and all found the proofs correct. The two proofs share some lemmas, so they are
-not independent. No outside expert has checked them, and neither theorem is formally verified.
+not independent. No outside expert has checked them. Item 2 is also proved in Lean, as a case of `brinTwoV_noImitation` in `GroupApproximation/TwoTapes/Main.lean` (commit 931aff432), and so is simplicity (`isSimpleGroup_brinTwoV`). Finite presentation is not proved in Lean here.
 
 **What it does not give.** `2V` is not known here to be weakly sofic. It is not MF (`brin-thompson-2v-is-not-mf`), and it has torsion. So statements about weakly sofic, MF or torsion-free groups that are not hyperlinear do not follow. Property (T) of `2V` is a separate result of this repository, `brin-2v-has-kazhdan-t`; nothing here uses it.

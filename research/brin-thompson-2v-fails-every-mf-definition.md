@@ -15,7 +15,7 @@ Schafhauser or of Gao, Kunnawalkam Elayavalli, Manzoor and Patchell.
 
 The same holds for every group that contains `2V`, except that for such a group `pi` has to be nontrivial on `2V`.
 
-**Trust.** The only input is `brin-thompson-2v-is-not-mf`, a research proof of this project that is not formally verified.
+**Trust.** The only input is `brin-thompson-2v-is-not-mf`. That `2V` is not MF in the sense of row 1 is also proved in Lean (`brinTwoV_not_isCoronaMF` in `GroupApproximation/TwoTapes/Main.lean`, commit 931aff432). The steps from there to the other rows are not in Lean.
 
 **The definitions.** Let `G` be a countable group, and `Q` a norm corona `prod M_(k_n) / directsum M_(k_n)`.
 

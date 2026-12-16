@@ -6,10 +6,13 @@ title: "Matrix algebras contain no system of rooms with a fixed separation, many
 distinct_from:
   brin-2v-tracial-collapse: "That is a statement about the group 2V; this is the statement about matrices, with no group in it, that its proof uses."
   two-tapes-switch-test: "That concerns matrix models of 2V; this concerns arbitrary matrices."
+artifacts:
+  - GroupApproximation/TwoTapes/NoRooms.lean
+  - GroupApproximation/TwoTapes/Interface.lean
 ---
 
-**Status: not established.** This isolates the group-free half of the direct argument for Brin's group 2V (the prediction argument behind `brin-2v-tracial-collapse`). The argument exists as a draft and
-was read by hand by several agents. It is being formalised, and the formalisation is not finished. Everything that uses this node depends on it.
+**Status: proved in Lean 4** (`no_rooms` in `GroupApproximation/TwoTapes/NoRooms.lean`, with Mathlib, without assumptions beyond Lean's three standard axioms; on main since c89a96f70, [strict build of the same files](https://github.com/SauersML/group-approximation/actions/runs/49732880826)). This is the group-free half of the direct argument for Brin's group 2V.
+The definitions below were compared with the structure `Rooms` in `Interface.lean` by one AI agent: same lists, same test list, same normalized norms, same three conditions. Lean also allows `d = 0`. The proof is written out in Sections 5 to 7 of `research/artifacts/two-tapes-illustrated/ideal.tex`.
 
 ## Definitions
 

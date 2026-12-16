@@ -15,10 +15,10 @@ Later the same day a fourth reader, started by `ga-audit`, read sections 2 to 6 
 
 Not done: any formal proof, and a refereed publication. The most delicate places named by the referees: the lemma `pov:selection` with its slow gain in the parameter, and the transfer of minimality to subprojections in section 4.
 
-## 2. The second proof depends on an unestablished statement
+## 2. The second proof depends on a statement that is now proved in Lean
 
-`contracting-branching-pairs-are-not-hyperlinear` and the route `branching-kazhdan-pairs-via-prediction` are written and refereed, given `no-rooms-in-matrix-algebras`. That statement is the group-free half of the direct argument for 2V. It is being formalised and is not established. If the formal statement
-changes, the match with the definition of rooms has to be checked again.
+`contracting-branching-pairs-are-not-hyperlinear` and the route `branching-kazhdan-pairs-via-prediction` are written and refereed, given `no-rooms-in-matrix-algebras`. That statement is the group-free half of the direct argument for 2V. It is now proved in Lean (`no_rooms` in
+`GroupApproximation/TwoTapes/NoRooms.lean`), and one AI agent compared the definition of rooms there with the one used here. Not in Lean: the step from branching pairs to rooms.
 
 ## 3. Few relators
 
