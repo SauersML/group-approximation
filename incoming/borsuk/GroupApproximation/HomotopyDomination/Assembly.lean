@@ -1,17 +1,13 @@
 import GroupApproximation.HomotopyDomination.Groups
 import GroupApproximation.HopfDegreeOne.Tietze
-import GroupApproximation.HopfDegreeOne.Triangulate
 
 /-!
-# Two finite complexes that dominate each other and are not homotopy equivalent
+# Two presentations whose complexes dominate each other
 
-* `exists_pair`: there are two finite presentations whose complexes dominate each other and whose
-  groups are not isomorphic.
-* `answer_of_parts`: the answer to Borsuk's question, from `exists_pair` and three statements that
-  are proved in files of their own.  They are propositions here, so that this file shows that the
-  parts fit before they are finished.
+`exists_pair`: there are two finite presentations whose complexes dominate each other and whose
+groups are not isomorphic.
 
-The chain of `exists_pair`.  Let `A` present `U(G)`, let `L` be the presentation of `U(G) × G`, and
+The chain is this.  Let `A` present `U(G)`, let `L` be the presentation of `U(G) × G`, and
 let `M` be the second step, which presents `U(G)` again (`exists_two_steps`).  With enough spheres,
 
 * the complex of `M` dominates the complex of `L` (`dominates_killPres`);
@@ -104,48 +100,5 @@ theorem exists_pair : ∃ P P' : PresData, Dominates (PC P.rel) (PC P'.rel) ∧
   exact ⟨M.withSpheres (D.A.R ⊕ M.S), D.L.withSpheres
     ((D.K ⊕ (((D.T ⊕ D.T) ⊕ D.T) × D.T)) ⊕ (D.A.R ⊕ M.S)), h1, h2.trans h3, ⟨fun e ↦
       hne.false (eM.symm.trans ((spheresEquiv M _).symm.trans (e.trans (spheresEquiv D.L _))))⟩⟩
-
-/-! ## The answer, from three more statements -/
-
-/-- Presentations with homotopy equivalent complexes have isomorphic groups. -/
-def GroupInvariance : Prop :=
-  ∀ P P' : PresData, Nonempty (PC P.rel ≃ₕ PC P'.rel) → Nonempty (P.group ≃* P'.group)
-
-/-- The realization of a finite complex is the space of a finite complex in some `ℝⁿ`. -/
-def Geometric : Prop :=
-  ∀ (V : Type) [Fintype V] (L : FinComplex V),
-    ∃ (n : ℕ) (K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin n))),
-      K.faces.Finite ∧ Nonempty (L.space ≃ₜ K.space)
-
-/-- The realization of a finite complex is a compact ANR. -/
-def PolyhedraAreANR : Prop :=
-  ∀ (V : Type) [Fintype V] (L : FinComplex V), IsCompactANR L.space
-
-/-- Two finite complexes that dominate each other and are not homotopy equivalent. -/
-theorem exists_finComplex_pair (h : GroupInvariance) :
-    ∃ (V V' : Type) (_ : Fintype V) (_ : Fintype V') (L : FinComplex V) (L' : FinComplex V'),
-      ConnectedSpace L.space ∧ ConnectedSpace L'.space ∧ Dominates L.space L'.space ∧
-        Dominates L'.space L.space ∧ IsEmpty (L.space ≃ₕ L'.space) := by
-  obtain ⟨P, P', h1, h2, h3⟩ := exists_pair
-  obtain ⟨V, hV, L, ⟨e⟩⟩ := triangulable P
-  obtain ⟨V', hV', L', ⟨e'⟩⟩ := triangulable P'
-  refine ⟨V, V', hV, hV', L, L', connectedSpace_of_homotopyEquiv e inferInstance,
-    connectedSpace_of_homotopyEquiv e' inferInstance, h1.congr e e', h2.congr e' e, ⟨fun E ↦ ?_⟩⟩
-  obtain ⟨φ⟩ := h P P' ⟨e.trans (E.trans e'.symm)⟩
-  exact h3.false φ
-
-/-- **The answer to Borsuk's question**, from the three statements. -/
-theorem answer_of_parts (h1 : GroupInvariance) (h2 : Geometric) (h3 : PolyhedraAreANR) :
-    PolyhedraAnswer ∧ ¬ BorsukQuestion := by
-  obtain ⟨V, V', _, _, L, L', hL, hL', h4, h5, h6⟩ := exists_finComplex_pair h1
-  refine ⟨?_, fun hB ↦ ?_⟩
-  · obtain ⟨m, K, hK, ⟨e⟩⟩ := h2 V L
-    obtain ⟨n, K', hK', ⟨e'⟩⟩ := h2 V' L'
-    exact ⟨m, n, K, K', hK, hK', connectedSpace_of_homotopyEquiv e.toHomotopyEquiv hL,
-      connectedSpace_of_homotopyEquiv e'.toHomotopyEquiv hL',
-      h4.congr e.toHomotopyEquiv e'.toHomotopyEquiv, h5.congr e'.toHomotopyEquiv e.toHomotopyEquiv,
-      ⟨fun E ↦ h6.false (e.toHomotopyEquiv.trans (E.trans e'.toHomotopyEquiv.symm))⟩⟩
-  · obtain ⟨E⟩ := hB L.space L'.space (h3 V L) (h3 V' L') h4 h5
-    exact h6.false E
 
 end GroupApproximation.HomotopyDomination
