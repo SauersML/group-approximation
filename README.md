@@ -14,3 +14,4 @@ AI agents, directed by Sauers, wrote the proofs and texts. No human expert has r
 |---|---|
 | [`free-group-three-steps`](free-group-three-steps/README.md) | Every free group of finite rank at least two is P P⁻¹ P for a finitely generated proper subsemigroup P |
 | [`kit-test`](kit-test/README.md) | Packaging test |
+| [`naive-entropy`](naive-entropy/README.md) | Positive measure naive entropy forces finite stabilizers |
