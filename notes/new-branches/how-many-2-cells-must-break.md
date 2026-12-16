@@ -30,13 +30,18 @@ Examples. In the plane (the group `Z^2`) all squares can be saved except a share
    is a stronger kind of soficity that survives such extensions. It is weaker than being close to a tree in the usual sense: the semidirect product of `Z^2` with `SL_2(Z)` has defect zero and is not approximately treeable (`defect-zero-does-not-imply-approximately-treeable`).
 7. *Limits.* For infinite groups with property (T) the defect is positive, also when all L2-Betti numbers vanish, as for `SL_3(Z)` (`kazhdan-groups-have-positive-tree-defect`).
 
-## Three open problems
+8. *How long must the detours be?* Let almost nothing break, only a share `e` of the 2-cells. Then the mean length of the detours stays bounded only for virtually free groups. It is of order `log(1/e)` for `Z^d` and for surface groups, and of order `1/e` for a free group times `Z` (`detours-to-a-tree-have-logarithmic-length`,
+   `commuting-directions-force-long-detours`). So there is a second number behind the first one: how much one has to pay to look like a tree.
+
+## Open problems
 
 1. **Dimension two.** Is `td = b_2^(2)` for every finite aspherical 2-complex? If yes, all groups with such a complex and `b_2^(2) = 0` are sofic, and Gaboriau's question on cost has the answer yes for all these groups. A smaller step: a group with a finite
    aspherical 2-complex, `b_2^(2) = 0`, and no presentation with pivots (`tree-defect-equals-second-l2-betti-in-dimension-two`).
 2. **A number for `SL_3(Z)`.** The proof for property (T) gives a positive bound but no useful value. How large is `td` for a standard presentation?
 3. **Which quotients are safe?** Let `Q` be a group such that every group with amenable kernel and quotient `Q` is sofic. Does `Q` have defect zero? The first case that we cannot decide is the product of two free groups of rank two: it has defect 1 in the standard presentation, and we do not know
    if all groups with amenable kernel and this quotient are sofic.
+
+4. **Which lengths occur?** Is there a group with defect zero that is not virtually free and needs detours shorter than `log(1/e)`? Is there one that needs more than every power of `1/e`? What is the answer for the semidirect product of `Z^2` with `SL_2(Z)`?
 
 ## Who else could use it
 
@@ -45,6 +50,6 @@ People who compute cost and L2-Betti numbers (an upper and a lower bound in one 
 ## What was known before
 
 Treeable and almost treeable groups (Adams, Pemantle--Peres, Lyons, Gaboriau; Goldbring--Seward--Tucker-Drob); that almost treeable groups have `b_n^(2) = 0` for `n >= 2` (Gaboriau); that infinite groups with property (T) are not treeable (Adams--Spatzier); the cutting method (Poulin--Wrobel) and its use for
-soficity (Son). The number `td` itself, and statements 1 to 3 and 5 to 7 in this form, we did not find in print (searches of 16 December 2026, not exhaustive).
+soficity (Son); that only virtually free groups have integrable embeddings into free groups (Bowen); that nonamenable products are not treeable (Pemantle--Peres). The number `td` itself, and statements 1 to 3 and 5 to 8 in this form, we did not find in print (searches of 16 December 2026, not exhaustive).
 
 A caution: `td` depends on the presentation. Whether it is zero depends only on the group.
