@@ -58,7 +58,7 @@ variable [IsManifold (𝓡 n) ∞ M]
 
 /-- The vector field `X` is differentiable at `x`. -/
 abbrev FieldDiffAt (X : Π x : M, TangentSpace (𝓡 n) x) (x : M) : Prop :=
-  MDiffAt (T% X) x
+  MDifferentiableAt (𝓡 n) (𝓡 n).tangent (fun y => (⟨y, X y⟩ : TangentBundle (𝓡 n) M)) x
 
 theorem IsSmoothField.fieldDiffAt {X : Π x : M, TangentSpace (𝓡 n) x} (hX : IsSmoothField X)
     (x : M) : FieldDiffAt X x :=
@@ -314,7 +314,8 @@ theorem exists_connection : ∃ D : CovariantDerivative (𝓡 n) (EuclideanSpace
     obtain ⟨X, hX, rfl⟩ := exists_field v
     refine eq_of_inner_eq g fun Z hZ => ?_
     have e : (L Y x + L Y' x) (X x) = L Y x (X x) + L Y' x (X x) := rfl
-    rw [e, inner_add_left', hL _ x (mdifferentiableAt_add_section hY hY') X Z hX hZ,
+    rw [e, inner_add_left',
+      hL (Y + Y') x (mdifferentiableAt_add_section hY hY') X Z hX hZ,
       hL Y x hY X Z hX hZ, hL Y' x hY' X Z hX hZ, koszul_add_mid g hX hY hY' hZ]
   · intro Y f x hY hf _
     refine ContinuousLinearMap.ext fun v => ?_
@@ -323,7 +324,8 @@ theorem exists_connection : ∃ D : CovariantDerivative (𝓡 n) (EuclideanSpace
     have e : (f x • L Y x + (mvfderiv (𝓡 n) f x).smulRight (Y x)) (X x) =
         f x • L Y x (X x) + dirDeriv f x (X x) • Y x := rfl
     rw [e, inner_add_left', inner_smul_left', inner_smul_left',
-      hL _ x (hf.smul_section hY) X Z hX hZ, hL Y x hY X Z hX hZ, koszul_smul_mid g hf hX hY hZ]
+      hL (f • Y) x (hf.smul_section hY) X Z hX hZ, hL Y x hY X Z hX hZ,
+      koszul_smul_mid g hf hX hY hZ]
 
 /-- **The Levi-Civita connection exists**, and it satisfies Koszul's formula for all fields that are
 differentiable at the point. -/
@@ -337,8 +339,8 @@ theorem exists_leviCivita : ∃ D : CovariantDerivative (𝓡 n) (EuclideanSpace
   · have hX := hX.fieldDiffAt x
     have hY := hY.fieldDiffAt x
     have hZ := hZ.fieldDiffAt x
-    rw [g.symm x (X x), hD Z X Y x hZ hX hY, hD Z Y X x hZ hY hX]
     change dirDeriv (fun y => g.inner y (X y) (Y y)) x (Z x) = _
+    rw [g.symm x (X x) (D.toFun Y x (Z x)), hD Z X Y x hZ hX hY, hD Z Y X x hZ hY hX]
     unfold koszul
     rw [inner_fun_comm g Y X, inner_fun_comm g X Z, inner_fun_comm g Z Y,
       inner_lie_swap g (V := Y) (W := Z), inner_lie_swap g (V := Y) (W := X),

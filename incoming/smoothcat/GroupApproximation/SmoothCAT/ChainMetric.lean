@@ -86,12 +86,14 @@ section Segments
 
 variable {P : Type*} [d : MetricSpace P] [CompactSpace P] {cell : P → P → Prop} {len : P → P → ℝ}
 
+omit [CompactSpace P] in
 theorem IsChainMetric.dist_le (h : IsChainMetric d cell len) {x y : P} {a : ℝ}
     (k : Chain cell len x y a) : dist x y ≤ a := by
   induction k with
   | nil x => exact (dist_self x).le
   | cons h1 _ ih => exact (dist_triangle _ _ _).trans (add_le_add (h.le _ _ h1) ih)
 
+omit [CompactSpace P] in
 theorem IsCutChainMetric.dist_le (h : IsCutChainMetric d cell len) {x y : P} {a : ℝ}
     (k : Chain cell len x y a) : dist x y ≤ a := by
   induction k with
@@ -234,8 +236,9 @@ theorem exists_chainMetric [PreconnectedSpace P] (h : IsCellular cell len) :
   obtain ⟨c, hc, l⟩ := h.lower
   have nonneg : ∀ x y, BddBelow {a | Chain cell len x y a} := fun x y =>
     ⟨0, fun a ha => (mul_nonneg hc.le dist_nonneg).trans (Chain.lower hc l ha)⟩
+  have ne : ∀ x y, {a | Chain cell len x y a}.Nonempty := fun x y => h.exists_chain x y
   obtain ⟨d, d1, d2⟩ := exists_metric_of_sets (fun x y => {a | Chain cell len x y a})
-    h.exists_chain (fun x => Chain.nil x) (fun x y a ha => Chain.reverse h.symm h.len_symm ha)
+    ne (fun x => Chain.nil x) (fun x y a ha => Chain.reverse h.symm h.len_symm ha)
     (fun x y w a ha b hb => ⟨a + b, Chain.append ha hb, le_rfl⟩) hc
     (fun x y a ha => Chain.lower hc l ha)
     h.near_chain
@@ -243,7 +246,7 @@ theorem exists_chainMetric [PreconnectedSpace P] (h : IsCellular cell len) :
   · rw [d1]
     exact csInf_le (nonneg x y) (Chain.single k)
   · rw [d1] at ha
-    obtain ⟨b, hb, hb'⟩ := exists_lt_of_csInf_lt (h.exists_chain x y) ha
+    obtain ⟨b, hb, hb'⟩ := exists_lt_of_csInf_lt (ne x y) ha
     exact ⟨b, hb', hb⟩
 
 /-- The metric of lengths of a compact space with cells, cut off at `π`. -/

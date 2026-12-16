@@ -39,9 +39,11 @@ theorem continuous_gramForm :
     Continuous fun z : Matrix U U ℝ × (U → ℝ) × (U → ℝ) => gramForm z.1 z.2.1 z.2.2 := by
   unfold gramForm
   refine continuous_finsetSum _ fun a _ => continuous_finsetSum _ fun b _ => ?_
-  exact (((continuous_apply a).comp (continuous_fst.comp continuous_snd)).mul
-    (continuous_fst.matrix_elem a b)).mul
-      ((continuous_apply b).comp (continuous_snd.comp continuous_snd))
+  have ha : Continuous fun z : Matrix U U ℝ × (U → ℝ) × (U → ℝ) => z.2.1 a :=
+    (continuous_apply a).comp (continuous_fst.comp continuous_snd)
+  have hb : Continuous fun z : Matrix U U ℝ × (U → ℝ) × (U → ℝ) => z.2.2 b :=
+    (continuous_apply b).comp (continuous_snd.comp continuous_snd)
+  exact (ha.mul (continuous_fst.matrix_elem a b)).mul hb
 
 /-- The coordinate of `c` in the direction of the vertex `u`. -/
 noncomputable def height (G : Matrix U U ℝ) (u : U) (c : U → ℝ) : ℝ :=
@@ -331,8 +333,7 @@ theorem Good.exists_coord (h : Good L κ M G) (hM : 0 < M) {c : U → ℝ} (h0 :
     have D : coordBound U M * (((Fintype.card U : ℝ) + 1) * (M + 1)) = 1 :=
       one_div_mul_cancel (by positivity)
     have D' : (Fintype.card U : ℝ) * coordBound U M * (M + 1) + coordBound U M * (M + 1) = 1 := by
-      rw [← D]
-      ring
+      linear_combination D
     have k := mul_le_mul_of_nonneg_right s1 (by positivity : 0 ≤ M + 1)
     have k' : 0 ≤ coordBound U M * (M + 1) :=
       mul_nonneg (coordBound_pos hM).le (by positivity)

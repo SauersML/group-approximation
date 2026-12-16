@@ -226,19 +226,21 @@ theorem lt_of_spherical_ineq {l s a b c r : ℝ} (l0 : 0 < l) (l1 : l < π) (s0 
   push Not at n
   have r0 : 0 < r := a0.trans_lt a1
   have S0 : 0 < sin l := sin_pos_of_pos_of_lt_pi l0 l1
-  have p1 : 0 ≤ sin (l - s) := sin_nonneg_of_nonneg_of_le_pi (by linarith) (by linarith)
-  have p2 : 0 ≤ sin s := sin_nonneg_of_nonneg_of_le_pi s0 (by linarith)
+  have p1 : 0 ≤ sin (l - s) :=
+    sin_nonneg_of_nonneg_of_le_pi (by linarith only [s1]) (by linarith only [s0, l1])
+  have p2 : 0 ≤ sin s := sin_nonneg_of_nonneg_of_le_pi s0 (by linarith only [s1, l1])
   have add : sin l ≤ sin (l - s) + sin s := by
     have k := sin_add (l - s) s
     rw [sub_add_cancel] at k
     rw [k]
     have k1 := mul_le_mul_of_nonneg_left (cos_le_one s) p1
     have k2 := mul_le_mul_of_nonneg_right (cos_le_one (l - s)) p2
-    linarith
-  have ka : cos r < cos a := cos_lt_cos_of_nonneg_of_le_pi a0 (by linarith [pi_pos]) a1
-  have kb : cos r < cos b := cos_lt_cos_of_nonneg_of_le_pi b0 (by linarith [pi_pos]) b1
+    linarith only [k1, k2]
+  have ka : cos r < cos a := cos_lt_cos_of_nonneg_of_le_pi a0 (by linarith only [r1, pi_pos]) a1
+  have kb : cos r < cos b := cos_lt_cos_of_nonneg_of_le_pi b0 (by linarith only [r1, pi_pos]) b1
   have kc : cos c ≤ cos r := cos_le_cos_of_nonneg_of_le_pi r0.le c1 n
-  have kr : 0 ≤ cos r := cos_nonneg_of_neg_pi_div_two_le_of_le (by linarith [pi_pos]) r1
+  have kr : 0 ≤ cos r :=
+    cos_nonneg_of_neg_pi_div_two_le_of_le (by linarith only [r0, pi_pos]) r1
   obtain ⟨m, hm⟩ : ∃ m, m = min (cos a) (cos b) := ⟨_, rfl⟩
   have m0 : cos r < m := by
     rw [hm]
@@ -255,7 +257,7 @@ theorem lt_of_spherical_ineq {l s a b c r : ℝ} (l0 : 0 < l) (l1 : l < π) (s0 
   have q4 := mul_lt_mul_of_pos_left m0 S0
   have q5 := mul_le_mul_of_nonneg_left kc S0.le
   rw [add_mul] at q3
-  linarith
+  linarith only [h, q1, q2, q3, q4, q5]
 
 /-- **The link condition with a uniform radius.** If the vertex links are CAT(1), then all balls of the
 radius `ballRadius U κ M` are CAT(1). -/
@@ -278,9 +280,9 @@ theorem isSpherical_ball {U : Type} [Fintype U] [DecidableEq U] {L : Cx U} {G : 
     exact min_le_right _ _
   have xu : 8 * r ≤ √κ * x.1 u := by
     have k := mul_le_mul_of_nonneg_left hxu sκ.le
-    linarith
+    linarith only [k, r1]
   have p3 := pi_gt_three
-  have rπ : 4 * r ≤ π := by linarith
+  have rπ : 4 * r ≤ π := by linarith only [r2, p3]
   have hx0 : 0 < x.1 u := (coordBound_pos hM).trans_le hxu
   have huL : {u} ∈ L.faces := by
     obtain ⟨-, -, s, hs, hus, -⟩ := Sph.mem_star hx0
@@ -292,24 +294,24 @@ theorem isSpherical_ball {U : Type} [Fintype U] [DecidableEq U] {L : Cx U} {G : 
   have yu : ∀ y ∈ Metric.ball x r, 7 * r ≤ √κ * y.1 u := by
     intro y hy
     rw [Metric.mem_ball'] at hy
-    have k := Sph.coord_dist H hκ he (y := x) (z := y) (by linarith) u
-    linarith
+    have k := Sph.coord_dist H hκ he (y := x) (z := y) (by linarith only [hy, rπ, r0]) u
+    linarith only [k, xu, hy]
   rw [← hr]
   rcases isEmpty_or_nonempty (Lk L G u) with emp | _
   · refine IsSpherical.of_forall_eq fun y z => Subtype.ext ?_
     exact Sph.eq_of_isEmpty H hκ hu emp
-      (pos_of_lt_sqrt_mul (κ := κ) le_rfl (by linarith [yu y.1 y.2]))
-      (pos_of_lt_sqrt_mul (κ := κ) le_rfl (by linarith [yu z.1 z.2]))
+      (pos_of_lt_sqrt_mul (κ := κ) le_rfl (by linarith only [yu y.1 y.2, r0]))
+      (pos_of_lt_sqrt_mul (κ := κ) le_rfl (by linarith only [yu z.1 z.2, r0]))
   have rep : ∀ y ∈ Metric.ball x r, ∃ p : Pt L G u, (p.star H.symm hu).1 = y.1 := by
     intro y hy
-    have k : 0 < y.1 u := pos_of_lt_sqrt_mul (κ := κ) le_rfl (by linarith [yu y hy])
+    have k : 0 < y.1 u := pos_of_lt_sqrt_mul (κ := κ) le_rfl (by linarith only [yu y hy, r0])
     obtain ⟨p, hp⟩ := Pt.exists_star hu H hκ ⟨y.1, Sph.mem_star k⟩
     exact ⟨p, congrArg Subtype.val hp⟩
   have near : ∀ y ∈ Metric.ball x r, ∀ z ∈ Metric.ball x r, dist y z < 2 * r := by
     intro y hy z hz
     rw [Metric.mem_ball'] at hy hz
     have k := dist_triangle_left y z x
-    linarith
+    linarith only [k, hy, hz]
   -- the inequality for points of the ball
   have claim : ∀ y ∈ Metric.ball x r, ∀ z ∈ Metric.ball x r, ∀ s ∈ Set.Icc 0 (dist y z),
       ∃ p ∈ Metric.ball x r, dist y p = s ∧ dist p z = dist y z - s ∧ ∀ v ∈ Metric.ball x r,
@@ -318,33 +320,33 @@ theorem isSpherical_ball {U : Type} [Fintype U] [DecidableEq U] {L : Cx U} {G : 
     intro y hy z hz s hs
     obtain ⟨s0, s1⟩ := hs
     rcases eq_or_lt_of_le (dist_nonneg : 0 ≤ dist y z) with l0 | l0
-    · have s2 : s = 0 := by linarith
+    · have s2 : s = 0 := by linarith only [l0, s0, s1]
       refine ⟨y, hy, by rw [dist_self, s2], by rw [s2, sub_zero], fun v _ => ?_⟩
       rw [← l0, s2, sub_zero, sin_zero]
       simp
     obtain ⟨P, hP⟩ := rep y hy
     obtain ⟨Q, hQ⟩ := rep z hz
-    have y4 : 4 * r < √κ * y.1 u := by linarith [yu y hy]
-    have z4 : 4 * r < √κ * z.1 u := by linarith [yu z hz]
+    have y4 : 4 * r < √κ * y.1 u := by linarith only [yu y hy, r0]
+    have z4 : 4 * r < √κ * z.1 u := by linarith only [yu z hz, r0]
     have l2 := near y hy z hz
     have e1 : dist y z = P.ang Q :=
-      dist_eq_ang H hκ hu hd he hP hQ rπ y4 (Or.inl (by linarith))
-    obtain ⟨w, w1, w2, w3⟩ := Pt.exists_between sph P Q l0 (by linarith : dist y z < π)
-      (by rw [e1, Pt.cos_ang]) s0 s1
+      dist_eq_ang H hκ hu hd he hP hQ rπ y4 (Or.inl (by linarith only [l2, r0]))
+    have l3 : dist y z < π := by linarith only [l2, rπ, r0]
+    obtain ⟨w, w1, w2, w3⟩ := Pt.exists_between sph P Q l0 l3 (by rw [e1, Pt.cos_ang]) s0 s1
     have a1 : P.ang w = s := by
       unfold Pt.ang
-      rw [w1, arccos_cos s0 (by linarith)]
+      rw [w1, arccos_cos s0 (by linarith only [s1, l3])]
     have a2 : w.ang Q = dist y z - s := by
       unfold Pt.ang
-      rw [w2, arccos_cos (by linarith) (by linarith)]
-    have a1' : P.ang w < 4 * r := by linarith
+      rw [w2, arccos_cos (by linarith only [s1]) (by linarith only [s0, l3])]
+    have a1' : P.ang w < 4 * r := by linarith only [a1, s1, l2, r0]
     obtain ⟨p, hp⟩ := exists_sph H hκ hu hd hP y4 a1'
     have d1 : dist y p = s := (dist_eq_ang H hκ hu hd he hP hp rπ y4 (Or.inr a1')).trans a1
     have p4 : 4 * r < √κ * p.1 u := by
-      have k := Sph.coord_dist H hκ he (y := y) (z := p) (by linarith) u
-      linarith [yu y hy]
+      have k := Sph.coord_dist H hκ he (y := y) (z := p) (by linarith only [d1, s1, l3]) u
+      linarith only [k, yu y hy, d1, s1, l2, r0]
     have d2 : dist p z = dist y z - s :=
-      (dist_eq_ang H hκ hu hd he hp hQ rπ p4 (Or.inr (by linarith))).trans a2
+      (dist_eq_ang H hκ hu hd he hp hQ rπ p4 (Or.inr (by linarith only [a2, s0, l2, r0]))).trans a2
     have ineq : ∀ v ∈ Metric.ball x r, sin (dist y z - s) * cos (dist y v) +
         sin s * cos (dist z v) ≤ sin (dist y z) * cos (dist p v) := by
       intro v hv
@@ -354,16 +356,17 @@ theorem isSpherical_ball {U : Type} [Fintype U] [DecidableEq U] {L : Cx U} {G : 
       have n3 : dist p v < 4 * r := by
         have k := dist_triangle p y v
         rw [dist_comm p y, d1] at k
-        linarith
-      rw [dist_eq_ang H hκ hu hd he hP hV rπ y4 (Or.inl (by linarith)),
-        dist_eq_ang H hκ hu hd he hQ hV rπ z4 (Or.inl (by linarith)),
+        linarith only [k, s1, l2, n1]
+      rw [dist_eq_ang H hκ hu hd he hP hV rπ y4 (Or.inl (by linarith only [n1, r0])),
+        dist_eq_ang H hκ hu hd he hQ hV rπ z4 (Or.inl (by linarith only [n2, r0])),
         dist_eq_ang H hκ hu hd he hp hV rπ p4 (Or.inl n3), Pt.cos_ang, Pt.cos_ang, Pt.cos_ang]
       exact w3 V
     refine ⟨p, ?_, d1, d2, ineq⟩
     have hy' := Metric.mem_ball.1 hy
     have hz' := Metric.mem_ball.1 hz
-    exact Metric.mem_ball.2 (lt_of_spherical_ineq l0 (by linarith) s0 s1 (by linarith) dist_nonneg hy'
-      dist_nonneg hz' (he.le_pi p x) (ineq x (Metric.mem_ball_self r0)))
+    have r3 : r ≤ π / 2 := by linarith only [rπ, r0]
+    exact Metric.mem_ball.2 (lt_of_spherical_ineq l0 l3 s0 s1 r3 dist_nonneg hy' dist_nonneg hz'
+      (he.le_pi p x) (ineq x (Metric.mem_ball_self r0)))
   refine IsSpherical.of_points (fun y z => he.le_pi y.1 z.1) fun y z _ s hs => ?_
   obtain ⟨p, hp, d1, d2, d3⟩ := claim y.1 y.2 z.1 z.2 s hs
   exact ⟨⟨p, hp⟩, d1, d2, fun v => d3 v.1 v.2⟩

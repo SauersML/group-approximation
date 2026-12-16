@@ -467,7 +467,7 @@ theorem Pt.ang_le_len {p q : Pt L G u} (h : Star.cell (p.star H.symm hu) (q.star
   refine arccos_le_arccos ?_
   unfold Pt.cosAng
   by_cases h0 : p.ρ * q.ρ = 0
-  · rw [h0, zero_mul, zero_mul]
+  · exact le_of_eq (by rw [h0, zero_mul, zero_mul])
   have p0 : p.ρ ≠ 0 := left_ne_zero_of_mul h0
   have q0 : q.ρ ≠ 0 := right_ne_zero_of_mul h0
   obtain ⟨s, h1, h2, h3, h4⟩ := h
@@ -569,10 +569,14 @@ theorem Pt.pole_chain (p q : Pt L G u) : Chain Star.cell Star.len (p.star H.symm
 theorem Pt.exists_chain (p q : Pt L G u) {ε : ℝ} (hε : 0 < ε) :
     ∃ a < p.ang q + ε, Chain Star.cell Star.len (p.star H.symm hu) (q.star H.symm hu) a := by
   rcases lt_or_eq_of_le (hd.le_pi p.ζ q.ζ) with h | h
-  · have ct : Continuous fun θ => arccos (p.T * q.T + p.ρ * q.ρ * cos θ) :=
-      continuous_arccos.comp (continuous_const.add (continuous_const.mul continuous_cos))
+  · have c0 : Continuous fun θ : ℝ => p.T * q.T + p.ρ * q.ρ * cos θ :=
+      continuous_const.add (continuous_const.mul continuous_cos)
+    have ct : Continuous fun θ : ℝ => arccos (p.T * q.T + p.ρ * q.ρ * cos θ) :=
+      continuous_arccos.comp c0
+    have at0 : arccos (p.T * q.T + p.ρ * q.ρ * cos (dist p.ζ q.ζ)) < p.ang q + ε :=
+      lt_add_of_pos_right (p.ang q) hε
     have ev : ∀ᶠ θ in 𝓝 (dist p.ζ q.ζ), arccos (p.T * q.T + p.ρ * q.ρ * cos θ) < p.ang q + ε :=
-      (isOpen_lt ct continuous_const).mem_nhds (lt_add_of_pos_right _ hε)
+      (isOpen_lt ct continuous_const).mem_nhds at0
     obtain ⟨δ, hδ, k⟩ := Metric.eventually_nhds_iff.1 ev
     obtain ⟨b, hb, c⟩ := hd.chain p.ζ q.ζ h (min π (dist p.ζ q.ζ + δ))
       (lt_min h (lt_add_of_pos_right _ hδ))
@@ -619,10 +623,10 @@ theorem Pt.exists_between (hL : IsSpherical (Lk L G u)) (p q : Pt L G u) {l s : 
     rw [hS₁, hS₂, hc₁, hc₂, this]
   have p₁ : 0 ≤ S₁ := by
     rw [hS₁]
-    exact sin_nonneg_of_nonneg_of_le_pi (by linarith) (by linarith)
+    exact sin_nonneg_of_nonneg_of_le_pi (by linarith only [s1]) (by linarith only [s0, l1])
   have p₂ : 0 ≤ S₂ := by
     rw [hS₂]
-    exact sin_nonneg_of_nonneg_of_le_pi s0 (by linarith)
+    exact sin_nonneg_of_nonneg_of_le_pi s0 (by linarith only [s1, l1])
   rw [← hS] at S0 ⊢
   rw [← hS₁, ← hS₂, ← hc₁, ← hc₂]
   obtain ⟨A, hA⟩ : ∃ A, A = S₁ * p.ρ / S := ⟨_, rfl⟩
@@ -652,7 +656,7 @@ theorem Pt.exists_between (hL : IsSpherical (Lk L G u)) (p q : Pt L G u) {l s : 
             rw [ec, eS]
             linear_combination (-S₁ ^ 2) * q₂ - S₂ ^ 2 * q₁
     have := (mul_eq_zero.1 this).resolve_left (pow_ne_zero 2 S0.ne')
-    linarith
+    linarith only [this]
   refine ⟨⟨T, ρ, ζ, ρ0, unit⟩, ?_, ?_, fun v => ?_⟩
   · refine mul_right_cancel₀ S0.ne' ?_
     show (p.T * T + p.ρ * ρ * cos (dist p.ζ ζ)) * S = c₂ * S
@@ -692,7 +696,7 @@ theorem Pt.exists_between (hL : IsSpherical (Lk L G u)) (p q : Pt L G u) {l s : 
           rw [T', A', B']
           ring
       _ = v.T * (T * S) + v.ρ * S * (A * cos (dist p.ζ v.ζ) + B * cos (dist q.ζ v.ζ)) := by ring
-      _ ≤ v.T * (T * S) + v.ρ * S * (ρ * cos (dist ζ v.ζ)) := by linarith
+      _ ≤ v.T * (T * S) + v.ρ * S * (ρ * cos (dist ζ v.ζ)) := by linarith only [k1]
       _ = S * (T * v.T + ρ * v.ρ * cos (dist ζ v.ζ)) := by ring
 
 end Star

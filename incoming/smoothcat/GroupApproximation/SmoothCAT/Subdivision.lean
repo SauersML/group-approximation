@@ -117,8 +117,11 @@ theorem Edge.symm {Y : Cx V} {a b : Vtx Y} (h : Edge a b) : Edge b a := by
 theorem exists_chart (s : Finset V) (hs : s.card ≤ 4) :
     ∃ i : Fin 4 ↪ V ⊕ Fin 4, ∀ v ∈ s, ∃ k, i k = Sum.inl v := by
   classical
-  obtain ⟨t, hst, ht⟩ := Finset.exists_superset_card_eq (s := s.map Function.Embedding.inl) (n := 4)
-    (by rwa [Finset.card_map]) (by simp)
+  have h4 : 4 ≤ Fintype.card (V ⊕ Fin 4) := by
+    rw [Fintype.card_sum, Fintype.card_fin]
+    exact Nat.le_add_left 4 _
+  have hs' : (s.map (Function.Embedding.inl : V ↪ V ⊕ Fin 4)).card ≤ 4 := by rwa [Finset.card_map]
+  obtain ⟨t, hst, ht⟩ := Finset.exists_superset_card_eq hs' h4
   refine ⟨(t.equivFinOfCardEq ht).symm.toEmbedding.trans (Function.Embedding.subtype _),
     fun v hv => ?_⟩
   have h1 : (Sum.inl v : V ⊕ Fin 4) ∈ t := hst (Finset.mem_map_of_mem _ hv)
@@ -563,10 +566,11 @@ theorem toY_surjOn : Set.SurjOn (toY Y) (sub Y).space Y.space := by
       intro j
       by_cases hj : c j = 0
       · simp [hj]
-      · rw [Finset.sum_eq_single (⟨w j, hmem j hj⟩ : Vtx Y)]
-        · rw [if_pos rfl]
+      · obtain ⟨a₀, ha₀⟩ : ∃ a₀ : Vtx Y, a₀.1 = w j := ⟨⟨w j, hmem j hj⟩, rfl⟩
+        rw [Finset.sum_eq_single a₀]
+        · rw [if_pos ha₀, ha₀]
         · intro a _ hne
-          rw [if_neg fun h => hne (Subtype.ext h), zero_mul]
+          rw [if_neg fun h => hne (Subtype.ext (h.trans ha₀.symm)), zero_mul]
         · exact fun h => absurd (Finset.mem_univ _) h
     refine (Finset.sum_congr rfl fun j _ => h2 j).trans ?_
     by_cases hv : v ∈ s

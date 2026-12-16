@@ -1,4 +1,4 @@
-# smoothcat, 2026-12-16 16:30: SmoothCAT: all parts, group statement, repairs after the first log; SmoothCAT: M2, the metric on complexes of spherical simplices; SmoothCAT: the link condition (M3) and CAT(1) for all nearby Gram matrices (M6); SmoothCAT: special subdivision of a complex of dimension 3, first build; SmoothCAT: a closed Riemannian manifold is a geodesic space; the universal cover is a Hadamard space (PART 10 from its halves); SmoothCAT: links after the subdivision, the body, the thickening; SmoothCAT: the theorem of Cartan and Hadamard (PART 4); SmoothCAT: small balls of a manifold of nonpositive curvature are Hadamard spaces (PART 10A)
+# smoothcat, 2026-12-16 17:20: SmoothCAT: all parts, a theorem without hypotheses; SmoothCAT: M2, the metric on complexes of spherical simplices; SmoothCAT: the link condition (M3) and CAT(1) for all nearby Gram matrices (M6); SmoothCAT: special subdivision of a complex of dimension 3, first build; SmoothCAT: a closed Riemannian manifold is a geodesic space; the universal cover is a Hadamard space (PART 10 from its halves); SmoothCAT: links after the subdivision, the body, the thickening; SmoothCAT: the theorem of Cartan and Hadamard (PART 4); SmoothCAT: small balls of a manifold of nonpositive curvature are Hadamard spaces (PART 10A)
 GroupApproximation.SmoothCAT.Statement SmoothCAT.question_of_fullAnswer
 GroupApproximation.SmoothCAT.Assumed SmoothCAT.question_of_mainTheorem
 GroupApproximation.SmoothCAT.Hadamard SmoothCAT.IsHadamard.exists_barycentre SmoothCAT.IsHadamard.of_isCAT
@@ -24,7 +24,7 @@ GroupApproximation.SmoothCAT.CornerChart SmoothCAT.isConeChart_corner
 GroupApproximation.SmoothCAT.Boost SmoothCAT.boostMap_near SmoothCAT.boostMap_inv SmoothCAT.boostMap_cell
 GroupApproximation.SmoothCAT.BodyLink SmoothCAT.bodyLinkCondition
 GroupApproximation.SmoothCAT.GroupStatement SmoothCAT.HasGroupExample.hasExample
-GroupApproximation.SmoothCAT.Main SmoothCAT.groupTheorem SmoothCAT.mainTheorem
+GroupApproximation.SmoothCAT.Main SmoothCAT.plGroupTheorem SmoothCAT.groupTheorem SmoothCAT.mainTheorem
 GroupApproximation.SmoothCAT.SphericalComplex SmoothCAT.linkMetricExists
 GroupApproximation.SmoothCAT.SphereTriangles SmoothCAT.susp_tri SmoothCAT.susp_split SmoothCAT.susp_pole SmoothCAT.arccos_sq_mul_le
 GroupApproximation.SmoothCAT.GramForm SmoothCAT.IsGram.exists_good SmoothCAT.Good.coord_le SmoothCAT.Good.exists_coord

@@ -197,11 +197,13 @@ theorem chartMetric_apply (z a b : 𝔼) :
       g.inner ((extChartAt (𝓡 n) p).symm z) (frame p z a) (frame p z b) :=
   rfl
 
-theorem chartMetric_symm (z a b : 𝔼) : chartMetric g p z a b = chartMetric g p z b a :=
-  g.symm _ _ _
+theorem chartMetric_symm (z a b : 𝔼) : chartMetric g p z a b = chartMetric g p z b a := by
+  rw [chartMetric_apply, chartMetric_apply]
+  exact g.symm _ _ _
 
 theorem chartMetric_pos (hz : z ∈ (extChartAt (𝓡 n) p).target) (a : 𝔼) (ha : a ≠ 0) :
     0 < chartMetric g p z a a := by
+  rw [chartMetric_apply]
   refine g.pos _ _ fun h => ha ?_
   refine (isInvertible_frame p hz).injective ?_
   rw [h, map_zero]
@@ -383,7 +385,7 @@ theorem curvature_chart (hz : z ∈ (extChartAt (𝓡 n) p).target) (hX : IsSmoo
       rw [← frame_coords p hy V, hvy]
       exact nabla_const g p hD hy (hY.fieldDiffAt _) hby v
     have sw : ContDiffAt ℝ 1 (fun y => christoffel (chartMetric g p) y v b) z :=
-      (((sΓ.contDiffAt nz).of_le (by exact_mod_cast one_le_two)).clm_apply
+      (((sΓ.contDiffAt nz).of_le one_le_two).clm_apply
         contDiffAt_const).clm_apply contDiffAt_const
     have fd := fieldDiffAt_of_coords p hz (W := fun x => D.toFun Y x (V x)) sw ev
     have ec : coords p (fun x => D.toFun Y x (V x)) =ᶠ[𝓝 z]

@@ -118,6 +118,22 @@ theorem Good.form_pos (H : Good L κ M G) (hκ : 0 < κ) {x : U → ℝ} (hx : C
   obtain ⟨s, hs, k⟩ := hx
   exact (H.isGram hκ).pos s hs x k h0
 
+/-- The unit vectors in the cone lie in a box that depends on `κ` only. -/
+theorem Good.mem_box (H : Good L κ M G) (hκ : 0 < κ) {x : U → ℝ} (hx : x ∈ L.cone)
+    (h1 : gramForm G x x = 1) :
+    x ∈ Set.univ.pi fun _ : U => Set.Icc (-(1 / κ + 1)) (1 / κ + 1) := by
+  have κ1 : 0 < 1 / κ := one_div_pos.2 hκ
+  refine Set.mem_univ_pi.2 fun a => abs_le.1 (abs_le_of_sq_le_sq ?_ (by linarith only [κ1]))
+  have k1 := H.low _ (carries_of_cone hx (ne_zero_of_form h1))
+  rw [h1] at k1
+  have k2 : x a ^ 2 ≤ ∑ b, x b ^ 2 :=
+    Finset.single_le_sum (f := fun b => x b ^ 2) (fun _ _ => sq_nonneg _) (Finset.mem_univ a)
+  have k3 : ∑ b, x b ^ 2 ≤ 1 / κ := by
+    rw [le_div_iff₀ hκ, mul_comm]
+    exact k1
+  have k4 : 1 / κ ≤ (1 / κ + 1) ^ 2 := by nlinarith only [sq_nonneg (1 / κ), κ1]
+  exact k2.trans (k3.trans k4)
+
 theorem gramUnit_mem (H : Good L κ M G) (hκ : 0 < κ) {x : U → ℝ} (hx : x ∈ L.cone) (h0 : x ≠ 0) :
     gramUnit G x ∈ L.cone ∧ gramForm G (gramUnit G x) (gramUnit G x) = 1 := by
   have p := H.form_pos hκ (carries_of_cone hx h0) h0
@@ -186,10 +202,10 @@ theorem arccos_normal_le (H : Good L κ M G) (H' : Good L κ M G') (hκ : 0 < κ
   have f1 : a * b * (2 - 2 * K) ≤ (1 + ε) * (2 - 2 * k) := by
     have w1 := n1 _ (carries_sub hc)
     rw [gramForm_sub_self H.symm, gramForm_sub_self H'.symm, x.2.2, y.2.2, a2, b2, Kab, ← hk] at w1
-    nlinarith [sq_nonneg (a - b)]
+    nlinarith only [w1, sq_nonneg (a - b)]
   have f2 : 2 - 2 * K ≤ (1 + ε) ^ 2 * (2 - 2 * k) := by
-    have w1 := mul_le_mul_of_nonneg_right w (by linarith : 0 ≤ 2 - 2 * K)
-    have w2 := mul_le_mul_of_nonneg_left f1 (by linarith : 0 ≤ 1 + ε)
+    have w1 := mul_le_mul_of_nonneg_right w (by linarith only [mK.2] : 0 ≤ 2 - 2 * K)
+    have w2 := mul_le_mul_of_nonneg_left f1 (by linarith only [hε] : 0 ≤ 1 + ε)
     calc 2 - 2 * K = 1 * (2 - 2 * K) := (one_mul _).symm
       _ ≤ (1 + ε) * (a * b) * (2 - 2 * K) := w1
       _ = (1 + ε) * (a * b * (2 - 2 * K)) := by ring
@@ -221,9 +237,10 @@ theorem arccos_normal_le (H : Good L κ M G) (H' : Good L κ M G') (hκ : 0 < κ
   have z0 : 0 < z := by
     by_contra n
     have := mul_nonpos_of_nonneg_of_nonpos (sq_nonneg q) (not_lt.1 n)
-    linarith
+    linarith only [this, e, sq0]
   have g3 : A ^ 2 * z ≤ (q * B) ^ 2 * z := by
-    calc A ^ 2 * z ≤ A ^ 2 * ((1 + K) / 2) := mul_le_mul_of_nonneg_left (by linarith) (sq_nonneg A)
+    have z1 : z ≤ (1 + K) / 2 := by linarith only [hz, f3, f4]
+    calc A ^ 2 * z ≤ A ^ 2 * ((1 + K) / 2) := mul_le_mul_of_nonneg_left z1 (sq_nonneg A)
       _ ≤ (1 + ε) ^ 2 * B ^ 2 := g2.trans f3
       _ ≤ q ^ 2 * z * B ^ 2 := mul_le_mul_of_nonneg_right e (sq_nonneg B)
       _ = (q * B) ^ 2 * z := by ring
@@ -277,7 +294,7 @@ theorem abs_gramForm_sub_le {θ : ℝ} (h : ∀ a b, |G' a b - G a b| ≤ θ) (v
   rw [e]
   refine e4.trans ?_
   rw [e2]
-  rcases isEmpty_or_nonempty U with _ | ⟨u⟩
+  rcases isEmpty_or_nonempty U with _ | ⟨⟨u⟩⟩
   · simp
   · exact mul_le_mul_of_nonneg_left e3 (θ0 u)
 
@@ -341,8 +358,10 @@ variable {ι : Type*} {l : Filter ι} {Γ : ι → Matrix U U ℝ} {ξ η : ι �
 
 theorem tendsto_gramForm (hΓ : Tendsto Γ l (𝓝 G)) (hξ : Tendsto ξ l (𝓝 x))
     (hη : Tendsto η l (𝓝 y)) :
-    Tendsto (fun i => gramForm (Γ i) (ξ i) (η i)) l (𝓝 (gramForm G x y)) :=
-  (continuous_gramForm.tendsto (G, x, y)).comp (hΓ.prodMk_nhds (hξ.prodMk_nhds hη))
+    Tendsto (fun i => gramForm (Γ i) (ξ i) (η i)) l (𝓝 (gramForm G x y)) := by
+  have k : Tendsto (fun i => (Γ i, ξ i, η i)) l (𝓝 (G, x, y)) :=
+    hΓ.prodMk_nhds (hξ.prodMk_nhds hη)
+  exact (continuous_gramForm.tendsto (G, x, y)).comp k
 
 theorem tendsto_arccos (hΓ : Tendsto Γ l (𝓝 G)) (hξ : Tendsto ξ l (𝓝 x))
     (hη : Tendsto η l (𝓝 y)) :
@@ -457,6 +476,42 @@ theorem dist_le_of_local {X : Type*} [MetricSpace X] {D : ℝ → X} {K δ : ℝ
   obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt (|s - t| / δ) one_lt_two
   exact k n s t ((div_lt_iff₀ hδ).1 hn)
 
+/-- If on short distances `D` increases lengths by at most the factor `q l`, for every `q > 1`, then it
+increases all lengths by at most the factor `l`. -/
+theorem dist_le_of_factor {X : Type*} [MetricSpace X] {D : ℝ → X} {l : ℝ} (l0 : 0 ≤ l)
+    (h : ∀ q > 1, ∃ δ > 0, ∀ s t, |s - t| < δ → dist (D s) (D t) ≤ q * l * |s - t|) (s t : ℝ) :
+    dist (D s) (D t) ≤ l * |s - t| := by
+  refine le_of_forall_pos_le_add fun ε hε => ?_
+  obtain ⟨m, hm⟩ : ∃ m, m = l * |s - t| := ⟨_, rfl⟩
+  have m0 : 0 ≤ m := by
+    rw [hm]
+    exact mul_nonneg l0 (abs_nonneg _)
+  have m1 : 0 < m + 1 := by linarith only [m0]
+  obtain ⟨w, hw⟩ : ∃ w, w = ε / (m + 1) := ⟨_, rfl⟩
+  have e0 : 0 < w := by
+    rw [hw]
+    exact div_pos hε m1
+  have e1 : w * (m + 1) = ε := by rw [hw, div_mul_cancel₀ _ m1.ne']
+  obtain ⟨_, hδ, k⟩ := h (1 + w) (by linarith only [e0])
+  have k1 := dist_le_of_local hδ k s t
+  rw [mul_assoc, ← hm] at k1
+  rw [← hm]
+  linarith only [k1, e1, e0]
+
+/-- A circle with the period `1`, scaled to the period `l`. -/
+theorem hasCircle_of_unit {X : Type*} [MetricSpace X] {l : ℝ} (l0 : 0 < l) {D : ℝ → X}
+    (per : ∀ s, D (s + 1) = D s)
+    (h : ∀ s t, |s - t| ≤ 1 / 2 → dist (D s) (D t) = l * |s - t|) : HasCircle X l := by
+  refine ⟨fun s => D (s / l), fun s => ?_, fun s t hst => ?_⟩
+  · show D ((s + l) / l) = D (s / l)
+    rw [add_div, div_self l0.ne', per]
+  · show dist (D (s / l)) (D (t / l)) = |s - t|
+    have e : |s / l - t / l| = |s - t| / l := by rw [← sub_div, abs_div, abs_of_pos l0]
+    have k : |s / l - t / l| ≤ 1 / 2 := by
+      rw [e, div_le_iff₀ l0]
+      linarith only [hst]
+    rw [h _ _ k, e, mul_comm, div_mul_cancel₀ _ l0.ne']
+
 /-- **Limits of isometric circles.** If there are matrices arbitrarily near `G` with an isometric circle
 whose length lies in `[r, 2π]`, then there is one for `G`. -/
 theorem exists_circle_of_frequently (hκ : 0 < κ) (H : Good L κ M G) {r : ℝ} (r0 : 0 < r)
@@ -483,7 +538,7 @@ theorem exists_circle_of_frequently (hκ : 0 < κ) (H : Good L κ M G) {r : ℝ}
   obtain ⟨F, hF⟩ : ∃ F : Ultrafilter (Matrix U U ℝ), (F : Filter (Matrix U U ℝ)) ≤ 𝓝 G ⊓ 𝓟 P :=
     ⟨Ultrafilter.of _, Ultrafilter.of_le _⟩
   have F1 : (F : Filter (Matrix U U ℝ)) ≤ 𝓝 G := hF.trans inf_le_left
-  have u1 : Tendsto (fun G' : Matrix U U ℝ => G') F (𝓝 G) := F1
+  have u1 : Tendsto (fun G' : Matrix U U ℝ => G') F (𝓝 G) := tendsto_id.mono_left F1
   have u2 : ∀ᶠ G' in (F : Filter (Matrix U U ℝ)), G' ∈ P :=
     (hF.trans inf_le_right) (mem_principal_self P)
   rw [hP] at u2
@@ -498,27 +553,12 @@ theorem exists_circle_of_frequently (hκ : 0 < κ) (H : Good L κ M G) {r : ℝ}
   have tl : Tendsto l F (𝓝 l₀) := tl'
   have lim : ∀ s, ∃ x, Tendsto (fun G' => f G' s) F (𝓝 x) := by
     intro s
-    obtain ⟨R, hR⟩ : ∃ R, R = 1 / κ + 1 := ⟨_, rfl⟩
-    have κ1 : 0 < 1 / κ := one_div_pos.2 hκ
-    have cR : IsCompact (Set.univ.pi fun _ : U => Set.Icc (-R) R) :=
+    have cR : IsCompact (Set.univ.pi fun _ : U => Set.Icc (-(1 / κ + 1)) (1 / κ + 1)) :=
       isCompact_univ_pi fun _ => isCompact_Icc
     have mR : ∀ᶠ G' in (F : Filter (Matrix U U ℝ)), f G' s ∈ Set.univ.pi fun _ : U =>
-        Set.Icc (-R) R := by
-      filter_upwards [good, circ] with G' g1 g2
-      refine Set.mem_univ_pi.2 fun a => abs_le.1 (abs_le_of_sq_le_sq ?_ (by linarith))
-      obtain ⟨m1, m2⟩ := g2.2.mem s
-      have k1 := g1.low _ (carries_of_cone m1 (ne_zero_of_form m2))
-      rw [m2] at k1
-      have k2 : f G' s a ^ 2 ≤ ∑ b, f G' s b ^ 2 :=
-        Finset.single_le_sum (f := fun b => f G' s b ^ 2) (fun _ _ => sq_nonneg _)
-          (Finset.mem_univ a)
-      have k3 : ∑ b, f G' s b ^ 2 ≤ 1 / κ := by
-        rw [le_div_iff₀ hκ, mul_comm]
-        exact k1
-      have k4 : 1 / κ ≤ R ^ 2 := by
-        rw [hR]
-        nlinarith [sq_nonneg (1 / κ)]
-      exact k2.trans (k3.trans k4)
+        Set.Icc (-(1 / κ + 1)) (1 / κ + 1) := by
+      filter_upwards [good, circ] with _ g1 g2
+      exact g1.mem_box hκ (g2.2.mem s).1 (g2.2.mem s).2
     obtain ⟨x, -, hx⟩ := isCompact_iff_ultrafilter_le_nhds'.1 cR (F.map fun G' => f G' s)
       (Ultrafilter.mem_map.2 mR)
     exact ⟨x, hx⟩
@@ -580,7 +620,7 @@ theorem exists_circle_of_frequently (hκ : 0 < κ) (H : Good L κ M G) {r : ℝ}
       obtain ⟨⟨-, l2⟩, hc⟩ := g2
       have lst : l G' * |s - t| < ε :=
         (mul_le_mul_of_nonneg_right l2 (abs_nonneg _)).trans_lt h2
-      obtain ⟨a, ha, k⟩ := hc.short s t h1 (by linarith [pi_gt_three])
+      obtain ⟨a, ha, k⟩ := hc.short s t h1 (by linarith only [lst, ε1, pi_gt_three])
         (min ε (l G' * |s - t| + ρ / q)) (lt_min lst (lt_add_of_pos_right _ (div_pos hρ q0)))
       obtain ⟨b, hb, k'⟩ := (chain_normal H g1 hκ ε0.le q0.le hε n1 n2 k).2
         (ha.le.trans (min_le_left _ _))
@@ -599,7 +639,7 @@ theorem exists_circle_of_frequently (hκ : 0 < κ) (H : Good L κ M G) {r : ℝ}
       have d4 := mul_le_mul_of_nonneg_left (ha.le.trans (min_le_right _ _)) q0.le
       have d5 := dist_triangle4 (D s) (normal H hκ (⟨f G' s, hc.mem s⟩ : Sph L G'))
         (normal H hκ (⟨f G' t, hc.mem t⟩ : Sph L G')) (D t)
-      linarith
+      linarith only [d1, d2, d3, d4, d5, hb]
     have tq : Tendsto (fun G' => q * (l G' * |s - t| + ρ / q)) F
         (𝓝 (q * (l₀ * |s - t| + ρ / q))) :=
       ((tl.mul_const |s - t|).add tendsto_const_nhds).const_mul q
@@ -608,24 +648,7 @@ theorem exists_circle_of_frequently (hκ : 0 < κ) (H : Good L κ M G) {r : ℝ}
       have e' : q * (ρ / q) = ρ := by rw [mul_comm, div_mul_cancel₀ _ q0.ne']
       rw [zero_add, add_zero, mul_add, e', mul_assoc]
     rwa [e] at k
-  have up : ∀ s t, dist (D s) (D t) ≤ l₀ * |s - t| := by
-    intro s t
-    refine le_of_forall_pos_le_add fun ε hε => ?_
-    obtain ⟨X, hX⟩ : ∃ X, X = l₀ * |s - t| := ⟨_, rfl⟩
-    have X0 : 0 ≤ X := by
-      rw [hX]
-      exact mul_nonneg l₀0.le (abs_nonneg _)
-    have X1 : 0 < X + 1 := by linarith
-    obtain ⟨w, hw⟩ : ∃ w, w = ε / (X + 1) := ⟨_, rfl⟩
-    have e0 : 0 < w := by
-      rw [hw]
-      exact div_pos hε X1
-    have e1 : w * (X + 1) = ε := by rw [hw, div_mul_cancel₀ _ X1.ne']
-    obtain ⟨_, hδ, k⟩ := up1 (1 + w) (by linarith)
-    have k1 := dist_le_of_local hδ k s t
-    rw [mul_assoc, ← hX] at k1
-    rw [← hX]
-    linarith
+  have up : ∀ s t, dist (D s) (D t) ≤ l₀ * |s - t| := dist_le_of_factor l₀0.le up1
   -- the limit is not shorter
   have low : ∀ s t, |s - t| ≤ 1 / 2 → l₀ * |s - t| ≤ dist (D s) (D t) := by
     intro s t hst
@@ -633,12 +656,12 @@ theorem exists_circle_of_frequently (hκ : 0 < κ) (H : Good L κ M G) {r : ℝ}
     push Not at n
     have lπ : l₀ * |s - t| ≤ π := by
       have k := mul_le_mul hl₀.2 hst (abs_nonneg _) (mul_pos two_pos pi_pos).le
-      linarith
+      linarith only [k]
     obtain ⟨a, ha, k⟩ := hd.chain _ _ (n.trans_le lπ) _ n
     obtain ⟨g, hg⟩ : ∃ g, g = (l₀ * |s - t| - a) / 4 := ⟨_, rfl⟩
     have g0 : 0 < g := by
       rw [hg]
-      linarith
+      linarith only [ha]
     have e1 : ∀ᶠ G' in (F : Filter (Matrix U U ℝ)), ∀ H' : Good L κ M G', ∃ b < a + g,
         Chain Sph.cell Sph.len (normal H' hκ (D s)) (normal H' hκ (D t)) b :=
       (chain_nearby hκ k g g0).filter_mono F1
@@ -661,24 +684,14 @@ theorem exists_circle_of_frequently (hκ : 0 < κ) (H : Good L κ M G) {r : ℝ}
     have full := hc.long s t hst _ (Chain.cons (len := Sph.len) c1 (k'.append (Chain.single c2)))
     have h2' : Sph.len (⟨f G' s, hc.mem s⟩ : Sph L G') (normal g1 hκ (D s)) < g := h2
     have h3' : Sph.len (normal g1 hκ (D t)) (⟨f G' t, hc.mem t⟩ : Sph L G') < g := h3
-    linarith
+    linarith only [full, h2', h3', hb, h4, hg]
   -- the circle
   have per : ∀ s, D (s + 1) = D s := by
     intro s
     refine Subtype.ext ?_
     rw [hD, hD]
     exact tendsto_nhds_unique (hC (s + 1)) ((hC s).congr' (circ.mono fun _ h => (h.2.per s).symm))
-  refine ⟨l₀, hl₀, fun s => D (s / l₀), fun s => ?_, fun s t hst => ?_⟩
-  · show D ((s + l₀) / l₀) = D (s / l₀)
-    rw [add_div, div_self l₀0.ne', per]
-  · show dist (D (s / l₀)) (D (t / l₀)) = |s - t|
-    have e : |s / l₀ - t / l₀| = |s - t| / l₀ := by rw [← sub_div, abs_div, abs_of_pos l₀0]
-    have e' : l₀ * |s / l₀ - t / l₀| = |s - t| := by
-      rw [e, mul_comm, div_mul_cancel₀ _ l₀0.ne']
-    have h : |s / l₀ - t / l₀| ≤ 1 / 2 := by
-      rw [e, div_le_iff₀ l₀0]
-      linarith
-    exact le_antisymm ((up _ _).trans e'.le) (e'.ge.trans (low _ _ h))
+  exact ⟨l₀, hl₀, hasCircle_of_unit l₀0 per fun s t h => le_antisymm (up s t) (low s t h)⟩
 
 end Unit
 

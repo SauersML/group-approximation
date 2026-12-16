@@ -17,7 +17,8 @@ The proof. Let `R ≤ π` be the largest number such that segments of length les
   `R`, and they are close to each other. By convexity of distances in the cone they coincide.)
 * `hasCircle_of_two_midpoints`: then the two segments from `x` to `y` form an isometric circle of
   length `2R`. The point is `antipode`: opposite points `u` and `v` of the circle have distance
-  `R`. If they were closer, the midpoint of `u` and `v` would be too close to `x` and to `y`.
+  `R`. If they were closer, the midpoint of `u` and `v` would be too close to `x` and to `y`
+  (`dist_le_of_opposite`).
 -/
 
 open Set Filter Real
@@ -89,7 +90,89 @@ theorem mid_cos_le (h : SmallTriangles fun u v : OpenCone L => dist u.dir v.dir 
   rw [e3, OpenCone.sq_dist, OpenCone.sq_dist, OpenCone.sq_dist] at k
   dsimp only [OpenCone.unit] at k
   rw [dist_comm z p, dist_comm z x, dist_comm z y] at k
-  nlinarith [sin_sq_add_cos_sq α]
+  linarith [sin_sq_add_cos_sq α]
+
+/-- The inequality of CAT(1) for three neighbouring points of a segment `c`. -/
+theorem exists_step (h : SmallTriangles fun u v : OpenCone L => dist u.dir v.dir < R) (hR : R ≤ π)
+    {c : ℝ → L} {l : ℝ} (lπ : l < π) {z : L}
+    (ci : ∀ s ∈ Icc 0 l, ∀ t ∈ Icc 0 l, dist (c s) (c t) = |s - t|) {s : ℝ} (hs : s ∈ Ioo 0 l)
+    (hz : dist (c s) z < R ∨ dist (c s) z = π) :
+    ∃ α, 0 < α ∧ α < s ∧ α < l - s ∧
+      cos (dist (c (s - α)) z) + cos (dist (c (s + α)) z) ≤ 2 * cos α * cos (dist (c s) z) := by
+  have h1 : 0 < s := hs.1
+  have h2 : 0 < l - s := sub_pos.2 hs.2
+  have hs' : s ∈ Icc 0 l := ⟨h1.le, hs.2.le⟩
+  have di : ∀ α, 0 < α → α < s → α < l - s → dist (c (s - α)) (c s) = α ∧
+      dist (c s) (c (s + α)) = α ∧ dist (c (s - α)) (c (s + α)) = 2 * α := by
+    intro α α0 α1 α2
+    have m1 : s - α ∈ Icc 0 l := ⟨by linarith, by linarith⟩
+    have m2 : s + α ∈ Icc 0 l := ⟨by linarith, by linarith⟩
+    refine ⟨?_, ?_, ?_⟩
+    · rw [ci _ m1 _ hs', show s - α - s = -α by ring, abs_neg, abs_of_pos α0]
+    · rw [ci _ hs' _ m2, show s - (s + α) = -α by ring, abs_neg, abs_of_pos α0]
+    · rw [ci _ m1 _ m2, show s - α - (s + α) = -(2 * α) by ring, abs_neg,
+        abs_of_pos (mul_pos two_pos α0)]
+  rcases hz with h3 | h3
+  · obtain ⟨α, α0, h4⟩ := exists_between (lt_min (lt_min h1 h2) (sub_pos.2 h3))
+    obtain ⟨h5, α3⟩ := lt_min_iff.1 h4
+    obtain ⟨α1, α2⟩ := lt_min_iff.1 h5
+    obtain ⟨d1, d2, d3⟩ := di α α0 α1 α2
+    exact ⟨α, α0, α1, α2, mid_cos_le h hR α0.le (by linarith) d1 d2 d3 (by linarith)⟩
+  · obtain ⟨α, α0, h4⟩ := exists_between (lt_min h1 h2)
+    obtain ⟨α1, α2⟩ := lt_min_iff.1 h4
+    obtain ⟨d1, d2, -⟩ := di α α0 α1 α2
+    have far : ∀ q, dist (c s) q = α → cos (dist q z) ≤ -cos α := by
+      intro q hq
+      rw [← cos_pi_sub]
+      refine cos_le_cos_of_nonneg_of_le_pi (by linarith) (CutOff.le_pi _ _) ?_
+      linarith [dist_triangle (c s) q z]
+    have f1 := far (c (s - α)) (by rw [dist_comm, d1])
+    have f2 := far (c (s + α)) d2
+    refine ⟨α, α0, α1, α2, ?_⟩
+    rw [h3, cos_pi]
+    linarith
+
+/-- The inequality for three neighbouring points gives the inequality for the whole segment. -/
+theorem stewart_of_step {Y : Type*} [MetricSpace Y] {c : ℝ → Y} {l : ℝ} (l0 : 0 < l) (lπ : l < π)
+    {z : Y} (cc : ContinuousOn c (Icc 0 l))
+    (key : ∀ s ∈ Ioo 0 l, ∃ α, 0 < α ∧ α < s ∧ α < l - s ∧
+      cos (dist (c (s - α)) z) + cos (dist (c (s + α)) z) ≤ 2 * cos α * cos (dist (c s) z))
+    {s : ℝ} (hs : s ∈ Icc 0 l) :
+    sin (l - s) * cos (dist (c 0) z) + sin s * cos (dist (c l) z) ≤
+      sin l * cos (dist (c s) z) := by
+  have sl : 0 < sin l := sin_pos_of_pos_of_lt_pi l0 lπ
+  have mp := max_principle (a := 0) (b := l) (w := fun s => cos (s - l / 2))
+    (g := fun s => sin (l - s) * cos (dist (c 0) z) + sin s * cos (dist (c l) z) -
+      sin l * cos (dist (c s) z))
+    ((Continuous.continuousOn (by fun_prop)).sub
+      (continuousOn_const.mul
+        (continuous_cos.comp_continuousOn (continuousOn_dist cc continuousOn_const))))
+    (Continuous.continuousOn (by fun_prop))
+    (fun s hs => cos_pos_of_mem_Ioo ⟨by linarith [hs.1], by linarith [hs.2]⟩)
+    (by simp) (by simp)
+    (fun s hs => by
+      obtain ⟨α, α0, α1, α2, k⟩ := key s hs
+      have cα : 0 < cos α := cos_pos_of_mem_Ioo ⟨by linarith, by linarith⟩
+      have c2 : 0 < 2 * cos α := mul_pos two_pos cα
+      refine ⟨s - α, ⟨by linarith, by linarith⟩, s + α, ⟨by linarith, by linarith⟩, by linarith,
+        1 / (2 * cos α), 1 / (2 * cos α), one_div_pos.2 c2, (one_div_pos.2 c2).le, ?_, ?_⟩
+      · have t1 : cos (s - α - l / 2) + cos (s + α - l / 2) = 2 * cos α * cos (s - l / 2) := by
+          rw [show s - α - l / 2 = s - l / 2 - α by ring,
+            show s + α - l / 2 = s - l / 2 + α by ring,
+            cos_sub (s - l / 2) α, cos_add (s - l / 2) α]
+          ring
+        rw [← mul_add, t1, one_div, inv_mul_cancel_left₀ c2.ne']
+      · have t1 : sin (l - (s - α)) + sin (l - (s + α)) = 2 * cos α * sin (l - s) := by
+          rw [show l - (s - α) = l - s + α by ring, show l - (s + α) = l - s - α by ring,
+            sin_add (l - s) α, sin_sub (l - s) α]
+          ring
+        have t2 : sin (s - α) + sin (s + α) = 2 * cos α * sin s := by
+          rw [sin_add, sin_sub]
+          ring
+        have t3 := mul_le_mul_of_nonneg_left k sl.le
+        rw [← mul_add, one_div, ← div_eq_inv_mul, le_div_iff₀ c2]
+        linear_combination t3 - cos (dist (c 0) z) * t1 - cos (dist (c l) z) * t2) s hs
+  linarith
 
 /-- **The inequality of CAT(1) below `R`.** -/
 theorem stewart_below (h : SmallTriangles fun u v : OpenCone L => dist u.dir v.dir < R) (hR : R ≤ π)
@@ -100,111 +183,28 @@ theorem stewart_below (h : SmallTriangles fun u v : OpenCone L => dist u.dir v.d
     sin (dist p y) * cos (dist x z) + sin (dist x p) * cos (dist y z) ≤
       sin (dist x y) * cos (dist p z) := by
   have hp' : dist x p + dist p y = dist x y := hp
-  obtain ⟨c, c0, c1, cd, ci⟩ := exists_segment (x := x) (y := y)
-    (fun w hw => seg x w (hw.trans_lt (hl.trans_le hR))) (hU x y hl)
-  obtain ⟨l, hl'⟩ : ∃ l, l = dist x y := ⟨_, rfl⟩
-  rw [← hl'] at hl hp' c1 cd ci ⊢
-  rcases eq_or_lt_of_le (by rw [hl']; exact dist_nonneg : 0 ≤ l) with l0 | l0
+  rcases eq_or_lt_of_le (dist_nonneg : 0 ≤ dist x y) with l0 | l0
   · have a1 : dist x p = 0 := by
       linarith [dist_nonneg (x := x) (y := p), dist_nonneg (x := p) (y := y)]
     have a2 : dist p y = 0 := by linarith
     rw [a1, a2, ← l0, sin_zero]
     simp
-  have lπ : l < π := hl.trans_le hR
-  have sl : 0 < sin l := sin_pos_of_pos_of_lt_pi l0 lπ
-  have bt : ∀ s ∈ Icc 0 l, Between x (c s) y := fun s hs => by
+  have lπ : dist x y < π := hl.trans_le hR
+  obtain ⟨c, c0, c1, cd, ci⟩ := exists_segment (x := x) (y := y)
+    (fun w hw => seg x w (hw.trans_lt lπ)) (hU x y hl)
+  have bt : ∀ s ∈ Icc 0 (dist x y), Between x (c s) y := fun s hs => by
     unfold Between
-    rw [(cd s hs).1, (cd s hs).2, ← hl']
+    rw [(cd s hs).1, (cd s hs).2]
     ring
-  -- the inequality near each point of the segment
-  have key : ∀ s ∈ Ioo 0 l, ∃ α, 0 < α ∧ α < s ∧ α < l - s ∧
-      cos (dist (c (s - α)) z) + cos (dist (c (s + α)) z) ≤ 2 * cos α * cos (dist (c s) z) := by
-    intro s hs
-    have h1 := hs.1
-    have h2 : 0 < l - s := sub_pos.2 hs.2
-    have hs' : s ∈ Icc 0 l := ⟨h1.le, hs.2.le⟩
-    rcases hz _ (bt s hs') with h3 | h3
-    · obtain ⟨α, α0, α1, α2, α3⟩ : ∃ α, 0 < α ∧ α < s ∧ α < l - s ∧ α < R - dist (c s) z := by
-        have h4 : 0 < R - dist (c s) z := sub_pos.2 h3
-        refine ⟨min (min (s / 2) ((l - s) / 2)) ((R - dist (c s) z) / 2),
-          lt_min (lt_min (by linarith) (by linarith)) (by linarith), ?_, ?_, ?_⟩
-        · exact ((min_le_left _ _).trans (min_le_left _ _)).trans_lt (by linarith)
-        · exact ((min_le_left _ _).trans (min_le_right _ _)).trans_lt (by linarith)
-        · exact (min_le_right _ _).trans_lt (by linarith)
-      have m1 : s - α ∈ Icc 0 l := ⟨by linarith, by linarith⟩
-      have m2 : s + α ∈ Icc 0 l := ⟨by linarith, by linarith⟩
-      refine ⟨α, α0, α1, α2, mid_cos_le h hR α0.le (by linarith) ?_ ?_ ?_ (by linarith)⟩
-      · rw [ci _ m1 _ hs', show s - α - s = -α by ring, abs_neg, abs_of_pos α0]
-      · rw [ci _ hs' _ m2, show s - (s + α) = -α by ring, abs_neg, abs_of_pos α0]
-      · rw [ci _ m1 _ m2, show s - α - (s + α) = -(2 * α) by ring, abs_neg,
-          abs_of_pos (by linarith)]
-    · obtain ⟨α, α0, α1, α2⟩ : ∃ α, 0 < α ∧ α < s ∧ α < l - s := by
-        refine ⟨min (s / 2) ((l - s) / 2), lt_min (by linarith) (by linarith), ?_, ?_⟩
-        · exact (min_le_left _ _).trans_lt (by linarith)
-        · exact (min_le_right _ _).trans_lt (by linarith)
-      have m1 : s - α ∈ Icc 0 l := ⟨by linarith, by linarith⟩
-      have m2 : s + α ∈ Icc 0 l := ⟨by linarith, by linarith⟩
-      have far : ∀ q, dist (c s) q = α → cos (dist q z) ≤ -cos α := by
-        intro q hq
-        rw [← cos_pi_sub]
-        refine cos_le_cos_of_nonneg_of_le_pi (by linarith) (CutOff.le_pi _ _) ?_
-        linarith [dist_triangle (c s) q z]
-      have f1 := far (c (s - α)) (by
-        rw [ci _ hs' _ m1, show s - (s - α) = α by ring, abs_of_pos α0])
-      have f2 := far (c (s + α)) (by
-        rw [ci _ hs' _ m2, show s - (s + α) = -α by ring, abs_neg, abs_of_pos α0])
-      refine ⟨α, α0, α1, α2, ?_⟩
-      rw [h3, cos_pi]
-      linarith
-  have cc : ContinuousOn c (Icc 0 l) := continuousOn_of_dist (A := 1) fun s hs t ht => by
+  have cc : ContinuousOn c (Icc 0 (dist x y)) := continuousOn_of_dist (A := 1) fun s hs t ht => by
     rw [ci s hs t ht, mul_one]
-  have mp : ∀ s ∈ Icc 0 l, sin (l - s) * cos (dist x z) + sin s * cos (dist y z) -
-      sin l * cos (dist (c s) z) ≤ 0 := max_principle (w := fun s => cos (s - l / 2))
-    (g := fun s => sin (l - s) * cos (dist x z) + sin s * cos (dist y z) -
-      sin l * cos (dist (c s) z))
-    ((Continuous.continuousOn (by fun_prop)).sub
-      (continuousOn_const.mul
-        (continuous_cos.comp_continuousOn (continuousOn_dist cc continuousOn_const))))
-    (Continuous.continuousOn (by fun_prop))
-    (fun s hs => cos_pos_of_mem_Ioo ⟨by linarith [hs.1], by linarith [hs.2]⟩)
-    (by rw [c0, sub_zero, sin_zero]; linarith)
-    (by rw [c1, sub_self, sin_zero]; linarith)
-    (fun s hs => by
-      obtain ⟨α, α0, α1, α2, k⟩ := key s hs
-      have cα : 0 < cos α := cos_pos_of_mem_Ioo ⟨by linarith [pi_pos], by linarith⟩
-      refine ⟨s - α, ⟨by linarith, by linarith⟩, s + α, ⟨by linarith, by linarith⟩, by linarith,
-        1 / (2 * cos α), 1 / (2 * cos α), by positivity, by positivity, ?_, ?_⟩
-      · have t1 : cos (s - α - l / 2) + cos (s + α - l / 2) = 2 * cos α * cos (s - l / 2) := by
-          rw [show s - α - l / 2 = s - l / 2 - α by ring,
-            show s + α - l / 2 = s - l / 2 + α by ring,
-            cos_sub (s - l / 2) α, cos_add (s - l / 2) α]
-          ring
-        rw [← mul_add, t1, one_div, inv_mul_cancel_left₀ (mul_ne_zero two_ne_zero cα.ne')]
-      · have t1 : sin (l - (s - α)) + sin (l - (s + α)) = 2 * cos α * sin (l - s) := by
-          rw [show l - (s - α) = l - s + α by ring, show l - (s + α) = l - s - α by ring,
-            sin_add (l - s) α, sin_sub (l - s) α]
-          ring
-        have t2 : sin (s - α) + sin (s + α) = 2 * cos α * sin s := by
-          rw [sin_add, sin_sub]
-          ring
-        have t3 := mul_le_mul_of_nonneg_left k sl.le
-        rw [← mul_add, one_div, ← div_eq_inv_mul, le_div_iff₀ (by positivity)]
-        calc (sin (l - s) * cos (dist x z) + sin s * cos (dist y z) - sin l * cos (dist (c s) z)) *
-              (2 * cos α)
-            = (2 * cos α * sin (l - s)) * cos (dist x z) + (2 * cos α * sin s) * cos (dist y z) -
-                sin l * (2 * cos α * cos (dist (c s) z)) := by ring
-          _ ≤ (2 * cos α * sin (l - s)) * cos (dist x z) + (2 * cos α * sin s) * cos (dist y z) -
-                sin l * (cos (dist (c (s - α)) z) + cos (dist (c (s + α)) z)) := by linarith
-          _ = _ := by
-            rw [← t1, ← t2]
-            ring)
-  have hs : dist x p ∈ Icc 0 l := ⟨dist_nonneg, by linarith [dist_nonneg (x := p) (y := y)]⟩
-  have e : c (dist x p) = p :=
-    hU x y (by rwa [← hl']) _ _ (bt _ hs) hp (cd _ hs).1
-  have k := mp _ hs
-  rw [e] at k
-  rw [show dist p y = l - dist x p by linarith]
-  linarith
+  have hs : dist x p ∈ Icc 0 (dist x y) :=
+    ⟨dist_nonneg, by linarith [dist_nonneg (x := p) (y := y)]⟩
+  have e : c (dist x p) = p := hU x y hl _ _ (bt _ hs) hp (cd _ hs).1
+  have k := stewart_of_step (z := z) l0 lπ cc
+    (fun s hs => exists_step h hR lπ ci hs (hz _ (bt s ⟨hs.1.le, hs.2.le⟩))) hs
+  rw [c0, c1, e] at k
+  rwa [show dist p y = dist x y - dist x p by linarith]
 
 end Below
 
@@ -296,6 +296,70 @@ theorem exists_mid_ne (seg : ∀ x y : L, dist x y < π → ∀ s ∈ Icc 0 (dis
     · rw [dist_comm y p, dist_comm y x]
       linarith
 
+/-- The segments in the cone from a unit vector to two vectors `M`, `M'` with the same angle `α`. -/
+theorem fan (h : SmallTriangles fun u v : OpenCone L => dist u.dir v.dir < R) {w : L}
+    {M M' : OpenCone L} {α : ℝ} (απ : α < π) (close : 2 * α + dist M.dir M'.dir < 2 * R)
+    (w1 : dist w M.dir = α) (w2 : dist w M'.dir = α) :
+    ∃ a a' : ℝ → OpenCone L, (∀ t ∈ Icc (0 : ℝ) 1, Divides t (OpenCone.unit w) (a t) M) ∧
+      (∀ t ∈ Icc (0 : ℝ) 1, Divides t (OpenCone.unit w) (a' t) M') ∧
+      ∀ t ∈ Icc (0 : ℝ) 1, dist (a t) (a' t) ≤ t * dist M M' := by
+  have αR : α < R := by linarith [dist_nonneg (x := M.dir) (y := M'.dir)]
+  obtain ⟨a, a0, a1, ad, ai⟩ := h.exists_curve (u := OpenCone.unit w) (v := M)
+    (show dist w M.dir < R by rwa [w1])
+  obtain ⟨a', a0', a1', ad', ai'⟩ := h.exists_curve (u := OpenCone.unit w) (v := M')
+    (show dist w M'.dir < R by rwa [w2])
+  have pair : ∀ s ∈ Icc (0 : ℝ) 1, dist (a s).dir (a' s).dir < R := by
+    intro s hs
+    have b1 : dist w (a s).dir + dist (a s).dir M.dir = dist w M.dir :=
+      OpenCone.between_dir (u := OpenCone.unit w) (v := M) (show dist w M.dir < π by rwa [w1])
+        (ad s hs).between
+    have b2 : dist w (a' s).dir + dist (a' s).dir M'.dir = dist w M'.dir :=
+      OpenCone.between_dir (u := OpenCone.unit w) (v := M') (show dist w M'.dir < π by rwa [w2])
+        (ad' s hs).between
+    have t1 := dist_triangle_left (a s).dir (a' s).dir w
+    have t2 := dist_triangle4 (a s).dir M.dir M'.dir (a' s).dir
+    rw [dist_comm M'.dir (a' s).dir] at t2
+    linarith
+  refine ⟨a, a', ad, ad', fun t ht => ?_⟩
+  have k := h.convex ai ai' pair ht
+  rwa [a0, a0', a1, a1', dist_self, mul_zero, zero_add] at k
+
+/-- Let `M` be the midpoint of `p` and `q`, and `M'` the midpoint of `p'` and `q'`. If `p` and `p'`,
+and also `q` and `q'`, are closer to each other than `M` and `M'` by a factor less than `1`, then
+`M = M'`. All points are near a point `O`. -/
+theorem MidOn.eq_of_close {Y : Type*} [MetricSpace Y] {O : Y} {ρ : ℝ}
+    (mid : MidOn (Metric.ball O ρ))
+    (seg : ∀ u ∈ Metric.ball O ρ, ∀ v ∈ Metric.ball O ρ, ∃ n, Divides (1 / 2) u n v)
+    {M M' p q p' q' : Y} {δ κ : ℝ} (κ0 : 0 < κ) (hδ : δ ≤ ρ / 8) (h1 : dist O M < ρ / 8)
+    (h2 : dist O M' < ρ / 8) (hp : dist p M = δ) (hq : dist q M = δ) (hpq : 2 * δ ≤ dist p q)
+    (hp' : dist p' M' = δ) (hq' : dist q' M' = δ) (hpq' : 2 * δ ≤ dist p' q')
+    (f1 : dist p p' ≤ (1 - κ) * dist M M') (f2 : dist q q' ≤ (1 - κ) * dist M M') : M = M' := by
+  have ρ0 : 0 < ρ := by linarith [dist_nonneg (x := O) (y := M)]
+  have near : ∀ N P : Y, dist O N < ρ / 8 → dist P N = δ → dist O P < ρ / 4 := by
+    intro N P hN hP
+    linarith [dist_triangle_right O P N]
+  have ball : ∀ P : Y, dist O P < ρ / 4 → P ∈ Metric.ball O ρ := fun P hP =>
+    Metric.mem_ball'.2 (by linarith)
+  have opp : ∀ a b N : Y, dist a N = δ → dist b N = δ → 2 * δ ≤ dist a b →
+      Divides (1 / 2) a N b := by
+    intro a b N ha hb hab
+    have e : dist a b = 2 * δ := by linarith [dist_triangle_right a b N]
+    exact ⟨by rw [ha, e]; ring, by rw [dist_comm, hb, e]; ring⟩
+  have n1 := near _ _ h1 hp
+  have n2 := near _ _ h2 hp'
+  have n3 := near _ _ h1 hq
+  have n4 := near _ _ h2 hq'
+  obtain ⟨n, hn⟩ := seg p (ball _ n1) q' (ball _ n4)
+  have n5 : dist O n < ρ := by
+    linarith [dist_triangle O p n, dist_triangle_left p q' O, hn.1]
+  have k := mid.quad (ball _ n1) (ball _ n3) (ball _ n2) (ball _ n4) (ball _ (by linarith))
+    (ball _ (by linarith)) (Metric.mem_ball'.2 n5) (opp _ _ _ hp hq hpq) (opp _ _ _ hp' hq' hpq') hn
+  have k1 : κ * dist M M' ≤ 0 := by linarith
+  have k2 : dist M M' ≤ 0 := by
+    by_contra hneg
+    linarith [mul_pos κ0 (not_le.1 hneg)]
+  exact dist_eq_zero.1 (le_antisymm k2 dist_nonneg)
+
 /-- Two midpoints of `x` and `y` that are close to each other coincide. -/
 theorem mid_eq_of_close (h : SmallTriangles fun u v : OpenCone L => dist u.dir v.dir < R)
     {x y m m' : L} {α : ℝ} (hα : dist x y = 2 * α) (α1 : α < π / 2) (c0 : 0 < cos α)
@@ -305,15 +369,15 @@ theorem mid_eq_of_close (h : SmallTriangles fun u v : OpenCone L => dist u.dir v
     (mid : MidOn (Metric.ball O ρ)) (h1 : dist O ⟨cos α, c0, m⟩ < ρ / 8)
     (h2 : dist O ⟨cos α, c0, m'⟩ < ρ / 8) : m = m' := by
   have α0 : 0 ≤ α := by linarith [dist_nonneg (x := x) (y := y)]
-  have απ : α ≤ π := by linarith [pi_pos]
-  have d0 : 0 ≤ dist m m' := dist_nonneg
-  have αR : α < R := by linarith
-  have x1 : dist x m = α := by linarith [hm.1]
-  have x2 : dist m y = α := by linarith [hm.2]
-  have x3 : dist x m' = α := by linarith [hm'.1]
-  have x4 : dist m' y = α := by linarith [hm'.2]
-  obtain ⟨e1, e2, e3⟩ := cone_mid α0 απ c0 x1 x2 hα
-  obtain ⟨e4, e5, -⟩ := cone_mid α0 απ c0 x3 x4 hα
+  have απ : α < π := by linarith
+  have half : ∀ {a b : L}, dist a b = 1 / 2 * dist x y → dist a b = α := fun e => by
+    rw [e, hα]
+    ring
+  have half' : ∀ {a b : L}, dist a b = (1 - 1 / 2) * dist x y → dist a b = α := fun e => by
+    rw [e, hα]
+    ring
+  obtain ⟨e1, e2, e3⟩ := cone_mid α0 απ.le c0 (half hm.1) (half' hm.2) hα
+  obtain ⟨e4, e5, -⟩ := cone_mid α0 απ.le c0 (half hm'.1) (half' hm'.2) hα
   obtain ⟨M, hM⟩ : ∃ M : OpenCone L, M = ⟨cos α, c0, m⟩ := ⟨_, rfl⟩
   obtain ⟨M', hM'⟩ : ∃ M' : OpenCone L, M' = ⟨cos α, c0, m'⟩ := ⟨_, rfl⟩
   have dM : M.dir = m := by rw [hM]
@@ -321,102 +385,53 @@ theorem mid_eq_of_close (h : SmallTriangles fun u v : OpenCone L => dist u.dir v
   rw [← hM] at e1 e2 h1
   rw [← hM'] at e4 e5 h2
   rw [dist_comm] at e2 e5
-  have s1 : sin α ≤ 1 := sin_le_one α
-  -- distances between the segments from a common point to the two midpoints
-  have fan : ∀ w : L, dist w m = α → dist w m' = α → ∀ a a' : ℝ → OpenCone L,
-      a 0 = OpenCone.unit w → a' 0 = OpenCone.unit w → a 1 = M → a' 1 = M' →
-      (∀ t ∈ Icc (0 : ℝ) 1, Divides t (OpenCone.unit w) (a t) M) →
-      (∀ t ∈ Icc (0 : ℝ) 1, Divides t (OpenCone.unit w) (a' t) M') →
-      (∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1,
-        dist (a s) (a t) = |s - t| * dist (OpenCone.unit w) M) →
-      (∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1,
-        dist (a' s) (a' t) = |s - t| * dist (OpenCone.unit w) M') →
-      ∀ t ∈ Icc (0 : ℝ) 1, dist (a t) (a' t) ≤ t * dist M M' := by
-    intro w w1 w2 a a' a0 a0' a1 a1' ad ad' ai ai' t ht
-    have k := h.convex ai ai' (fun s hs => by
-      have b1 : dist w (a s).dir + dist (a s).dir M.dir = dist w M.dir :=
-        OpenCone.between_dir (u := OpenCone.unit w) (v := M)
-          (show dist w M.dir < π by rw [dM]; linarith [pi_pos]) (ad s hs).between
-      have b2 : dist w (a' s).dir + dist (a' s).dir M'.dir = dist w M'.dir :=
-        OpenCone.between_dir (u := OpenCone.unit w) (v := M')
-          (show dist w M'.dir < π by rw [dM']; linarith [pi_pos])
-          (ad' s hs).between
-      rw [dM, w1] at b1
-      rw [dM', w2] at b2
-      show dist (a s).dir (a' s).dir < R
-      have t1 := dist_triangle_left (a s).dir (a' s).dir w
-      have t2 := dist_triangle4 (a s).dir m m' (a' s).dir
-      rw [dist_comm m' (a' s).dir] at t2
-      linarith) ht
-    rw [a0, a0', a1, a1', dist_self, mul_zero, zero_add] at k
-    exact k
-  have y1 : dist y m = α := by rwa [dist_comm]
-  have y2 : dist y m' = α := by rwa [dist_comm]
-  obtain ⟨a, a0, a1, ad, ai⟩ := h.exists_curve (u := OpenCone.unit x) (v := M)
-    (show dist x M.dir < R by rwa [dM, x1])
-  obtain ⟨a', a0', a1', ad', ai'⟩ := h.exists_curve (u := OpenCone.unit x) (v := M')
-    (show dist x M'.dir < R by rwa [dM', x3])
-  obtain ⟨b, b0, b1, bd, bi⟩ := h.exists_curve (u := OpenCone.unit y) (v := M)
-    (show dist y M.dir < R by rwa [dM, y1])
-  obtain ⟨b', b0', b1', bd', bi'⟩ := h.exists_curve (u := OpenCone.unit y) (v := M')
-    (show dist y M'.dir < R by rwa [dM', y2])
+  have close' : 2 * α + dist M.dir M'.dir < 2 * R := by rwa [dM, dM', ← hα]
+  obtain ⟨a, a', ad, ad', af⟩ := fan h (w := x) απ close' (by rw [dM]; exact half hm.1)
+    (by rw [dM']; exact half hm'.1)
+  obtain ⟨b, b', bd, bd', bf⟩ := fan h (w := y) απ close'
+    (by rw [dM, dist_comm]; exact half' hm.2) (by rw [dM', dist_comm]; exact half' hm'.2)
   obtain ⟨κ, κ0, κ1, κ2⟩ : ∃ κ : ℝ, 0 < κ ∧ κ ≤ 1 ∧ κ ≤ ρ / 8 :=
     ⟨min 1 (ρ / 8), lt_min one_pos (by linarith), min_le_left _ _, min_le_right _ _⟩
   have ht : 1 - κ ∈ Icc (0 : ℝ) 1 := ⟨by linarith, by linarith⟩
-  have f1 := fan x x1 x3 a a' a0 a0' a1 a1' ad ad' ai ai' _ ht
-  have f2 := fan y y1 y2 b b' b0 b0' b1 b1' bd bd' bi bi' _ ht
-  have κs : κ * sin α ≤ κ := mul_le_of_le_one_right κ0.le s1
-  -- four points near the midpoints
-  have g1 : dist (a (1 - κ)) M = κ * sin α := by
-    rw [(ad _ ht).2, e1]
-    ring
-  have g2 : dist (a' (1 - κ)) M' = κ * sin α := by
-    rw [(ad' _ ht).2, e4]
-    ring
-  have g3 : dist (b (1 - κ)) M = κ * sin α := by
-    rw [(bd _ ht).2, e2]
-    ring
-  have g4 : dist (b' (1 - κ)) M' = κ * sin α := by
-    rw [(bd' _ ht).2, e5]
-    ring
-  have near : ∀ N P : OpenCone L, dist O N < ρ / 8 → dist P N = κ * sin α → dist O P < ρ / 4 := by
-    intro N P hN hP
-    have t := dist_triangle_right O P N
-    linarith
-  have n1 := near _ _ h1 g1
-  have n2 := near _ _ h2 g2
-  have n3 := near _ _ h1 g3
-  have n4 := near _ _ h2 g4
-  have ball : ∀ P : OpenCone L, dist O P < ρ / 4 → P ∈ Metric.ball O ρ := fun P hP =>
-    Metric.mem_ball'.2 (by linarith)
-  have opp : ∀ (p q N : OpenCone L), dist p N = κ * sin α → dist q N = κ * sin α →
-      2 * (κ * sin α) ≤ dist p q → Divides (1 / 2) p N q := by
-    intro p q N hp hq hpq
-    have t := dist_triangle_right p q N
-    have e : dist p q = 2 * (κ * sin α) := by linarith
-    refine ⟨by rw [hp, e]; ring, by rw [dist_comm, hq, e]; ring⟩
-  have o1 : 2 * (κ * sin α) ≤ dist (a (1 - κ)) (b (1 - κ)) := by
-    have t := dist_triangle4 (OpenCone.unit x) (a (1 - κ)) (b (1 - κ)) (OpenCone.unit y)
-    rw [e3, (ad _ ht).1, e1, dist_comm _ (OpenCone.unit y), (bd _ ht).1, e2] at t
-    linarith
-  have o2 : 2 * (κ * sin α) ≤ dist (a' (1 - κ)) (b' (1 - κ)) := by
-    have t := dist_triangle4 (OpenCone.unit x) (a' (1 - κ)) (b' (1 - κ)) (OpenCone.unit y)
-    rw [e3, (ad' _ ht).1, e4, dist_comm _ (OpenCone.unit y), (bd' _ ht).1, e5] at t
-    linarith
-  obtain ⟨n, hn⟩ := h.seg _ _ (pair _ (ball _ n1) _ (ball _ n4)) (1 / 2) ⟨by norm_num, by norm_num⟩
-  have n5 : dist O n < ρ := by
-    have t1 := dist_triangle O (a (1 - κ)) n
-    have t2 := dist_triangle_left (a (1 - κ)) (b' (1 - κ)) O
-    have t3 := hn.1
-    linarith
-  have k := mid.quad (ball _ n1) (ball _ n3) (ball _ n2) (ball _ n4) (ball _ (by linarith))
-    (ball _ (by linarith)) (Metric.mem_ball'.2 n5) (opp _ _ _ g1 g3 o1) (opp _ _ _ g2 g4 o2) hn
-  have k0 : κ * dist M M' ≤ 0 := by linarith
-  have k1 : dist M M' ≤ 0 := by
-    by_contra hneg
-    linarith [mul_pos κ0 (not_le.1 hneg)]
-  have k2 : M = M' := dist_eq_zero.1 (le_antisymm k1 dist_nonneg)
-  rw [← dM, ← dM', k2]
+  -- points near the two midpoints, on the segments from `x` and from `y`
+  have near : ∀ N p q : OpenCone L, dist (OpenCone.unit x) N = sin α →
+      dist (OpenCone.unit y) N = sin α → Divides (1 - κ) (OpenCone.unit x) p N →
+      Divides (1 - κ) (OpenCone.unit y) q N →
+      dist p N = κ * sin α ∧ dist q N = κ * sin α ∧ 2 * (κ * sin α) ≤ dist p q := by
+    intro N p q n1 n2 hp hq
+    have t := dist_triangle4 (OpenCone.unit x) p q (OpenCone.unit y)
+    rw [e3, hp.1, n1, dist_comm q (OpenCone.unit y), hq.1, n2] at t
+    exact ⟨by rw [hp.2, n1]; ring, by rw [hq.2, n2]; ring, by linarith⟩
+  obtain ⟨g1, g2, g3⟩ := near M _ _ e1 e2 (ad _ ht) (bd _ ht)
+  obtain ⟨g4, g5, g6⟩ := near M' _ _ e4 e5 (ad' _ ht) (bd' _ ht)
+  have e : M = M' := mid.eq_of_close
+    (fun u hu v hv => h.seg u v (pair u hu v hv) (1 / 2) ⟨by norm_num, by norm_num⟩) κ0
+    ((mul_le_of_le_one_right κ0.le (sin_le_one α)).trans κ2) h1 h2 g1 g2 g3 g4 g5 g6 (af _ ht)
+    (bf _ ht)
+  rw [← dM, ← dM', e]
+
+omit [CutOff L] in
+/-- If `R` is the largest number such that segments of length less than `R` are unique, then there
+are pairs of points with two different midpoints, at distances slightly larger than `R`. -/
+theorem exists_pair (seg : ∀ x y : L, dist x y < π → ∀ s ∈ Icc 0 (dist x y),
+      ∃ p, dist x p = s ∧ dist p y = dist x y - s) (R0 : 0 < R) (hR : R < π)
+    (hU : UniqueBelow L R) (hnot : ∀ R', R < R' → R' ≤ π → ¬ UniqueBelow L R') {δ : ℝ}
+    (δ0 : 0 < δ) :
+    ∃ x y m m' : L, R ≤ dist x y ∧ dist x y < R + δ ∧ dist x y < π ∧
+      Divides (1 / 2) x m y ∧ Divides (1 / 2) x m' y ∧ m ≠ m' := by
+  obtain ⟨κ, κ0, h1⟩ := exists_between (lt_min (lt_min (sub_pos.2 hR) R0) δ0)
+  obtain ⟨h2, κ3⟩ := lt_min_iff.1 h1
+  obtain ⟨κ1, κ2⟩ := lt_min_iff.1 h2
+  have k := hnot (R + κ) (by linarith) (by linarith)
+  unfold UniqueBelow at k
+  push Not at k
+  obtain ⟨x, y, hxy, p, q, hp, hq, e, hne⟩ := k
+  have ge : R ≤ dist x y := by
+    by_contra hlt
+    exact hne (hU x y (not_le.1 hlt) p q hp hq e)
+  have lπ : dist x y < π := by linarith
+  obtain ⟨m, m', hm, hm', hne'⟩ := exists_mid_ne seg hU (by linarith) lπ hp hq e hne
+  exact ⟨x, y, m, m', ge, by linarith, lπ, hm, hm', hne'⟩
 
 /-- If `R < π` is the largest number such that segments of length less than `R` are unique, then
 there are two points at distance `R` with two different midpoints. -/
@@ -428,37 +443,17 @@ theorem exists_two_midpoints [CompactSpace L]
     ∃ x y m m' : L, dist x y = R ∧ Divides (1 / 2) x m y ∧ Divides (1 / 2) x m' y ∧ m ≠ m' := by
   by_contra hcon
   push Not at hcon
-  obtain ⟨κ, κ0, κ1, κ2⟩ : ∃ κ, 0 < κ ∧ κ ≤ π - R ∧ κ ≤ R :=
-    ⟨min (π - R) R, lt_min (sub_pos.2 hR) R0, min_le_left _ _, min_le_right _ _⟩
-  have small : ∀ n : ℕ, 0 < κ * (1 / ((n : ℝ) + 1)) ∧ κ * (1 / ((n : ℝ) + 1)) ≤ κ := fun n => by
-    have p : 0 < 1 / ((n : ℝ) + 1) := Nat.one_div_pos_of_nat
-    refine ⟨mul_pos κ0 p, mul_le_of_le_one_right κ0.le ?_⟩
-    rw [div_le_one (by positivity)]
-    linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
-  -- pairs of points with two different midpoints, at distances that tend to `R`
-  have ex : ∀ n : ℕ, ∃ x y m m' : L, R ≤ dist x y ∧ dist x y < R + κ * (1 / ((n : ℝ) + 1)) ∧
-      Divides (1 / 2) x m y ∧ Divides (1 / 2) x m' y ∧ m ≠ m' := by
-    intro n
-    have k := hnot (R + κ * (1 / ((n : ℝ) + 1))) (by linarith [(small n).1])
-      (by linarith [(small n).2])
-    unfold UniqueBelow at k
-    push Not at k
-    obtain ⟨x, y, hxy, p, q, hp, hq, e, hne⟩ := k
-    have ge : R ≤ dist x y := by
-      by_contra hlt
-      exact hne (hU x y (not_le.1 hlt) p q hp hq e)
-    obtain ⟨m, m', h1, h2, h3⟩ := exists_mid_ne seg hU (by linarith [(small n).2])
-      (by linarith [(small n).2]) hp hq e hne
-    exact ⟨x, y, m, m', ge, hxy, h1, h2, h3⟩
-  choose x y m m' ge lt hm hm' hne using ex
+  have ex : ∀ n : ℕ, ∃ x y m m' : L, R ≤ dist x y ∧ dist x y < R + 1 / ((n : ℝ) + 1) ∧
+      dist x y < π ∧ Divides (1 / 2) x m y ∧ Divides (1 / 2) x m' y ∧ m ≠ m' := fun n =>
+    exists_pair seg R0 hR hU hnot Nat.one_div_pos_of_nat
+  choose x y m m' ge lt lπ hm hm' hne using ex
   obtain ⟨X, lX⟩ := exists_lim x
   obtain ⟨Y, lY⟩ := exists_lim y
   obtain ⟨μ, lμ⟩ := exists_lim m
   obtain ⟨μ', lμ'⟩ := exists_lim m'
   have lR : Tendsto (fun n => dist (x n) (y n)) (hyperfilter ℕ) (𝓝 R) := by
-    have k : Tendsto (fun n : ℕ => R + κ * (1 / ((n : ℝ) + 1))) (hyperfilter ℕ) (𝓝 R) := by
-      have := (tendsto_const_nhds (x := R)).add (lim_one_div.const_mul κ)
-      rwa [mul_zero, add_zero] at this
+    have k := (tendsto_const_nhds : Tendsto (fun _ : ℕ => R) (hyperfilter ℕ) (𝓝 R)).add lim_one_div
+    rw [add_zero] at k
     exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds k ge fun n => (lt n).le
   have hXY : dist X Y = R := tendsto_nhds_unique (lX.dist lY) lR
   have div : ∀ (p : ℕ → L) (P : L), Tendsto p (hyperfilter ℕ) (𝓝 P) →
@@ -474,14 +469,13 @@ theorem exists_two_midpoints [CompactSpace L]
   have eμ : μ = μ' := hcon X Y μ μ' hXY (div m μ lμ hm) (div m' μ' lμ' hm')
   rw [← eμ] at lμ'
   -- the midpoints in the cone
-  have lα : Tendsto (fun n => dist (x n) (y n) / 2) (hyperfilter ℕ) (𝓝 (R / 2)) := lR.div_const 2
-  have α1 : ∀ n, dist (x n) (y n) / 2 < π / 2 := fun n => by linarith [lt n, (small n).2]
+  have α1 : ∀ n, dist (x n) (y n) / 2 < π / 2 := fun n => by linarith [lπ n]
   have c0 : ∀ n, 0 < cos (dist (x n) (y n) / 2) := fun n =>
-    cos_pos_of_mem_Ioo ⟨by linarith [ge n, pi_pos], α1 n⟩
-  have cR : 0 < cos (R / 2) := cos_pos_of_mem_Ioo ⟨by linarith [pi_pos], by linarith⟩
+    cos_pos_of_mem_Ioo ⟨by linarith [ge n], α1 n⟩
+  have cR : 0 < cos (R / 2) := cos_pos_of_mem_Ioo ⟨by linarith, by linarith⟩
   have h := smallTriangles_cone seg loc R0 hR.le hU
   obtain ⟨ρ, ρ0, pair, mid⟩ := h.small ⟨cos (R / 2), cR, μ⟩
-  have lc := (continuous_cos.tendsto (R / 2)).comp lα
+  have lc := (continuous_cos.tendsto (R / 2)).comp (lR.div_const 2)
   have l1 : Tendsto (fun n => (⟨cos (dist (x n) (y n) / 2), c0 n, m n⟩ : OpenCone L))
       (hyperfilter ℕ) (𝓝 ⟨cos (R / 2), cR, μ⟩) := OpenCone.tendsto_iff.2 ⟨lc, lμ⟩
   have l2 : Tendsto (fun n => (⟨cos (dist (x n) (y n) / 2), c0 n, m' n⟩ : OpenCone L))
@@ -489,8 +483,9 @@ theorem exists_two_midpoints [CompactSpace L]
   have l3 : Tendsto (fun n => dist (x n) (y n) + dist (m n) (m' n)) (hyperfilter ℕ) (𝓝 R) := by
     have k := lR.add (lμ.dist lμ')
     rwa [dist_self, add_zero] at k
-  have ev1 := l1.eventually_mem (Metric.ball_mem_nhds _ (by positivity : 0 < ρ / 8))
-  have ev2 := l2.eventually_mem (Metric.ball_mem_nhds _ (by positivity : 0 < ρ / 8))
+  have ρ8 : 0 < ρ / 8 := by linarith
+  have ev1 := l1.eventually_mem (Metric.ball_mem_nhds _ ρ8)
+  have ev2 := l2.eventually_mem (Metric.ball_mem_nhds _ ρ8)
   have ev3 := l3.eventually_lt_const (by linarith : R < 2 * R)
   obtain ⟨n, h1, h2, h3⟩ := (ev1.and (ev2.and ev3)).exists
   exact hne n (mid_eq_of_close h (by ring) (α1 n) (c0 n) (hm n) (hm' n) h3 ρ0 pair mid
@@ -553,6 +548,76 @@ theorem exists_through (seg : ∀ x y : L, dist x y < π → ∀ s ∈ Icc 0 (di
     · rw [main s hs t ht hst, abs_sub_comm, abs_of_nonneg (sub_nonneg.2 hst)]
     · rw [dist_comm, main t ht s hs hst, abs_of_nonneg (sub_nonneg.2 hst)]
 
+/-- The trigonometry in the proof of `dist_le_of_opposite`. -/
+theorem half_le {D s w : ℝ} (hR : R < π) (D0 : 0 < D) (DR : D < R) (hs : s ∈ Icc 0 (R / 2))
+    (hw : R / 2 ≤ w) (hw' : w ≤ π)
+    (k : sin (D / 2) * (cos s + cos (R - s)) ≤ sin D * cos w) : D / 2 ≤ R / 2 - s := by
+  have sD : 0 < sin (D / 2) := sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
+  have cD : 0 < cos (D / 2) := cos_pos_of_mem_Ioo ⟨by linarith, by linarith⟩
+  have cR : 0 < cos (R / 2) := cos_pos_of_mem_Ioo ⟨by linarith, by linarith⟩
+  have e1 : sin D = 2 * sin (D / 2) * cos (D / 2) := by
+    rw [← sin_two_mul]
+    congr 1
+    ring
+  have e2 : cos s + cos (R - s) = 2 * cos (R / 2) * cos (R / 2 - s) := by
+    have e3 : cos s = cos (R / 2 - (R / 2 - s)) := by
+      congr 1
+      ring
+    have e4 : cos (R - s) = cos (R / 2 + (R / 2 - s)) := by
+      congr 1
+      ring
+    rw [e3, e4, cos_sub (R / 2) (R / 2 - s), cos_add (R / 2) (R / 2 - s)]
+    ring
+  have k1 : cos (R / 2) * cos (R / 2 - s) ≤ cos (D / 2) * cos w := by
+    refine le_of_mul_le_mul_left ?_ (mul_pos two_pos sD)
+    rw [e1, e2] at k
+    linarith
+  have k2 : cos w ≤ cos (R / 2) := cos_le_cos_of_nonneg_of_le_pi (by linarith) hw' hw
+  have k3 : cos (R / 2 - s) ≤ cos (D / 2) := by
+    refine le_of_mul_le_mul_left ?_ cR
+    linarith [mul_le_mul_of_nonneg_left k2 cD.le]
+  by_contra hlt
+  exact absurd (cos_lt_cos_of_nonneg_of_le_pi (by linarith [hs.2]) (by linarith) (not_le.1 hlt))
+    (not_lt.2 k3)
+
+/-- Let `x` and `y` have distance `R`, and let `u` and `v` lie opposite to each other on two
+segments from `x` to `y`. If `u` and `v` are closer to each other than `R`, then they are at most as
+far from each other as on ONE segment. The reason: their midpoint is not close to both `x` and
+`y`. -/
+theorem dist_le_of_opposite (h : SmallTriangles fun u v : OpenCone L => dist u.dir v.dir < R)
+    (seg : ∀ x y : L, dist x y < π → ∀ s ∈ Icc 0 (dist x y),
+      ∃ p, dist x p = s ∧ dist p y = dist x y - s) (hR : R < π) (hU : UniqueBelow L R)
+    {u v x y : L} {s : ℝ} (hs : s ∈ Icc 0 (R / 2)) (ux : dist u x = s) (vx : dist v x = R - s)
+    (uy : dist u y = R - s) (vy : dist v y = s) (xy : dist x y = R) (huv : dist u v < R) :
+    dist u v ≤ R - 2 * s := by
+  obtain ⟨D, hD⟩ : ∃ D, D = dist u v := ⟨_, rfl⟩
+  rw [← hD] at huv ⊢
+  have D0 : 0 ≤ D := by
+    rw [hD]
+    exact dist_nonneg
+  rcases eq_or_lt_of_le D0 with D1 | D1
+  · linarith [hs.2]
+  obtain ⟨n, n1, n2⟩ := seg u v (by rw [← hD]; exact huv.trans hR) (D / 2)
+    (by rw [← hD]; exact ⟨by linarith, by linarith⟩)
+  rw [← hD] at n2
+  have n2' : dist n v = D / 2 := by linarith
+  have far : ∀ w, R / 2 ≤ dist n w → cos (dist u w) + cos (dist v w) = cos s + cos (R - s) →
+      dist u w + dist v w = R → D ≤ R - 2 * s := by
+    intro w hw e hw'
+    have k := stewart_below h hR.le seg hU (x := u) (y := v) (p := n) (z := w) (by rwa [← hD])
+      (fun q hq => Or.inl (by
+        have hq' : dist u q + dist q v = dist u v := hq
+        linarith [dist_triangle_left q w u, dist_triangle q v w])) (by
+        unfold Between
+        rw [n1, n2', ← hD]
+        ring)
+    rw [n1, n2', ← hD, ← mul_add, e] at k
+    linarith [half_le hR D1 huv hs hw (CutOff.le_pi _ _) k]
+  rcases le_total (R / 2) (dist n x) with hw | hw
+  · exact far x hw (by rw [ux, vx]) (by rw [ux, vx]; ring)
+  · refine far y ?_ (by rw [uy, vy]; ring) (by rw [uy, vy]; ring)
+    linarith [dist_triangle_left x y n]
+
 /-- Opposite points of the circle have distance `R`: the first half. -/
 theorem antipode_aux (h : SmallTriangles fun u v : OpenCone L => dist u.dir v.dir < R)
     (seg : ∀ x y : L, dist x y < π → ∀ s ∈ Icc 0 (dist x y),
@@ -577,91 +642,21 @@ theorem antipode_aux (h : SmallTriangles fun u v : OpenCone L => dist u.dir v.di
     rw [h1, hi' _ Is' _ IR, show R - s - R = -s by ring, abs_neg, abs_of_nonneg hs.1]
   have xy : dist (γ 0) (γ R) = R := by
     rw [hi _ I0 _ IR, zero_sub, abs_neg, abs_of_pos R0]
-  obtain ⟨D, hD⟩ : ∃ D, D = dist (γ s) (γ' (R - s)) := ⟨_, rfl⟩
-  rw [← hD]
-  by_contra hneD
-  have D0 : 0 ≤ D := by
-    rw [hD]
-    exact dist_nonneg
-  have DR : D < R := by
-    refine lt_of_le_of_ne ?_ hneD
-    rw [hD]
+  by_contra hneR
+  have lt : dist (γ s) (γ' (R - s)) < R := by
+    refine lt_of_le_of_ne ?_ hneR
     linarith [dist_triangle_right (γ s) (γ' (R - s)) (γ 0)]
   have s0 : 0 < s := by
-    refine lt_of_le_of_ne hs.1 fun e => hneD ?_
-    rw [hD, ← e, sub_zero, ← h1, xy]
-  -- the midpoint of the two opposite points
-  obtain ⟨n, n1, n2⟩ := seg (γ s) (γ' (R - s)) (by linarith) (D / 2)
-    (by rw [← hD]; exact ⟨by linarith, by linarith⟩)
-  rw [← hD] at n2
-  have n2' : dist n (γ' (R - s)) = D / 2 := by linarith
-  have st : ∀ w, dist (γ s) w + dist (γ' (R - s)) w = R →
-      sin (D / 2) * (cos (dist (γ s) w) + cos (dist (γ' (R - s)) w)) ≤
-        sin D * cos (dist n w) := by
-    intro w hw
-    have k := stewart_below h hR.le seg hU (x := γ s) (y := γ' (R - s)) (p := n) (z := w)
-      (by rwa [← hD]) (fun q hq => Or.inl (by
-        have hq' : dist (γ s) q + dist q (γ' (R - s)) = dist (γ s) (γ' (R - s)) := hq
-        rw [← hD] at hq'
-        have t1 := dist_triangle_left q w (γ s)
-        have t2 := dist_triangle q (γ' (R - s)) w
-        linarith)) (by
-        unfold Between
-        rw [n1, n2', ← hD]
-        ring)
-    rw [n1, n2', ← hD] at k
-    linarith
-  have lower : R - 2 * s ≤ D := by
-    have t := dist_triangle_left (γ' (R - s)) (γ 0) (γ s)
-    rw [xv, ← hD, xu] at t
-    linarith
-  have upper : D / 2 ≤ R / 2 - s := by
-    rcases eq_or_lt_of_le D0 with D1 | D1
-    · rw [← D1]
-      linarith [hs.2]
-    have sD : 0 < sin (D / 2) := sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
-    have cD : 0 < cos (D / 2) := cos_pos_of_mem_Ioo ⟨by linarith [pi_pos], by linarith⟩
-    have cR : 0 < cos (R / 2) := cos_pos_of_mem_Ioo ⟨by linarith [pi_pos], by linarith⟩
-    have far : ∀ w, R / 2 ≤ dist n w →
-        cos (dist (γ s) w) + cos (dist (γ' (R - s)) w) = cos s + cos (R - s) →
-          dist (γ s) w + dist (γ' (R - s)) w = R → D / 2 ≤ R / 2 - s := by
-      intro w hw e hw'
-      have k := st w hw'
-      have e' : sin D = 2 * sin (D / 2) * cos (D / 2) := by
-        rw [← sin_two_mul]
-        congr 1
-        ring
-      rw [e, e'] at k
-      have k1 : cos s + cos (R - s) ≤ 2 * cos (D / 2) * cos (dist n w) :=
-        le_of_mul_le_mul_left (by linarith) sD
-      have k2 : cos (dist n w) ≤ cos (R / 2) :=
-        cos_le_cos_of_nonneg_of_le_pi (by linarith) (CutOff.le_pi _ _) hw
-      have k3 : cos s + cos (R - s) = 2 * cos (R / 2) * cos (R / 2 - s) := by
-        have e1 : cos s = cos (R / 2 - (R / 2 - s)) := by
-          congr 1
-          ring
-        have e2 : cos (R - s) = cos (R / 2 + (R / 2 - s)) := by
-          congr 1
-          ring
-        rw [e1, e2, cos_sub (R / 2), cos_add (R / 2)]
-        ring
-      have k4 : cos (R / 2 - s) ≤ cos (D / 2) := by
-        have k5 := mul_le_mul_of_nonneg_left k2 cD.le
-        refine le_of_mul_le_mul_left (a := cos (R / 2)) ?_ cR
-        linarith
-      by_contra hlt
-      exact absurd (cos_lt_cos_of_nonneg_of_le_pi (by linarith [hs.2]) (by linarith [pi_pos])
-        (not_le.1 hlt)) (not_lt.2 k4)
-    rcases le_total (R / 2) (dist n (γ 0)) with hw | hw
-    · exact far (γ 0) hw (by rw [xu, xv]) (by rw [xu, xv]; ring)
-    · refine far (γ R) ?_ (by rw [yu, yv]; ring) (by rw [yu, yv]; ring)
-      linarith [dist_triangle_left (γ 0) (γ R) n]
-  have D2 : D = R - 2 * s := by linarith
+    refine lt_of_le_of_ne hs.1 fun e => hneR ?_
+    rw [← e, sub_zero, ← h1, xy]
+  have D2 : dist (γ s) (γ' (R - s)) = R - 2 * s := by
+    refine le_antisymm (dist_le_of_opposite h seg hR hU hs xu xv yu yv xy lt) ?_
+    linarith [dist_triangle_left (γ' (R - s)) (γ 0) (γ s)]
   -- so the first segment runs through `γ s` and `γ' s`, and these coincide
   have e : γ s = γ' s := by
     refine hU (γ 0) (γ' (R - s)) (by rw [dist_comm, xv]; linarith) _ _ ?_ ?_ ?_
     · unfold Between
-      rw [dist_comm (γ 0) (γ s), xu, ← hD, dist_comm (γ 0) (γ' (R - s)), xv, D2]
+      rw [dist_comm (γ 0) (γ s), xu, D2, dist_comm (γ 0) (γ' (R - s)), xv]
       ring
     · unfold Between
       rw [dist_comm (γ 0) (γ' (R - s)), xv, h0, hi' _ I0 _ Is, hi' _ Is _ Is', zero_sub, abs_neg,
@@ -697,89 +692,104 @@ theorem antipode (h : SmallTriangles fun u v : OpenCone L => dist u.dir v.dir < 
       ⟨by linarith [hs.2], by linarith⟩
     rwa [sub_sub_cancel, dist_comm] at k
 
-/-- Two different segments between two points at distance `R` form an isometric circle, if shorter
-segments are unique. -/
-theorem hasCircle_of_two_midpoints [CompactSpace L]
-    (seg : ∀ x y : L, dist x y < π → ∀ s ∈ Icc 0 (dist x y),
-      ∃ p, dist x p = s ∧ dist p y = dist x y - s)
-    (loc : IsLocallySpherical L) (R0 : 0 < R) (hR : R < π) (hU : UniqueBelow L R) {x y m m' : L}
-    (hxy : dist x y = R) (hm : Divides (1 / 2) x m y) (hm' : Divides (1 / 2) x m' y)
-    (hne : m ≠ m') : HasCircle L (2 * R) := by
-  have h := smallTriangles_cone seg loc R0 hR.le hU
-  obtain ⟨γ, a0, a1, a2, hi⟩ := exists_through seg R0 hR hU hxy hm
-  obtain ⟨γ', b0, b1, b2, hi'⟩ := exists_through seg R0 hR hU hxy hm'
-  have I0 : (0 : ℝ) ∈ Icc 0 R := ⟨le_rfl, R0.le⟩
-  have IR : R ∈ Icc 0 R := ⟨R0.le, le_rfl⟩
-  have h0 : γ 0 = γ' 0 := a0.trans b0.symm
-  have h1 : γ R = γ' R := a2.trans b2.symm
-  have anti : ∀ s ∈ Icc 0 R, dist (γ s) (γ' (R - s)) = R := fun s hs =>
-    antipode h seg R0 hR hU h0 h1 hi hi' (by rwa [a1, b1]) hs
-  -- distances between points of the two segments
-  have arc : ∀ a ∈ Icc 0 R, ∀ b ∈ Icc 0 R, (a + b ≤ R → dist (γ b) (γ' a) = a + b) ∧
+section Loop
+
+/-! Two segments of length `R` between the same points in any metric space, as a closed curve. -/
+
+variable {Y : Type*} [MetricSpace Y] {γ γ' : ℝ → Y}
+
+/-- Distances between points of the two segments, if opposite points have distance `R`. -/
+theorem arc_dist (h0 : γ 0 = γ' 0) (h1 : γ R = γ' R)
+    (hi : ∀ s ∈ Icc 0 R, ∀ t ∈ Icc 0 R, dist (γ s) (γ t) = |s - t|)
+    (hi' : ∀ s ∈ Icc 0 R, ∀ t ∈ Icc 0 R, dist (γ' s) (γ' t) = |s - t|)
+    (anti : ∀ s ∈ Icc 0 R, dist (γ s) (γ' (R - s)) = R) {a b : ℝ} (ha : a ∈ Icc 0 R)
+    (hb : b ∈ Icc 0 R) : (a + b ≤ R → dist (γ b) (γ' a) = a + b) ∧
       (R ≤ a + b → dist (γ b) (γ' a) = 2 * R - a - b) := by
-    intro a ha b hb
-    have hb' : R - b ∈ Icc 0 R := ⟨by linarith [hb.2], by linarith [hb.1]⟩
-    have t0 := dist_triangle (γ b) (γ' a) (γ' (R - b))
-    rw [anti b hb, hi' _ ha _ hb'] at t0
-    constructor
-    · intro hab
-      have t1 := dist_triangle (γ b) (γ 0) (γ' a)
-      rw [hi _ hb _ I0, h0, hi' _ I0 _ ha, sub_zero, zero_sub, abs_neg, abs_of_nonneg hb.1,
-        abs_of_nonneg ha.1] at t1
-      rw [abs_sub_comm, abs_of_nonneg (by linarith)] at t0
-      linarith
-    · intro hab
-      have t1 := dist_triangle (γ b) (γ R) (γ' a)
-      rw [hi _ hb _ IR, h1, hi' _ IR _ ha, abs_sub_comm b R, abs_of_nonneg hb'.1,
-        abs_of_nonneg (sub_nonneg.2 ha.2)] at t1
-      rw [abs_of_nonneg (by linarith)] at t0
-      linarith
-  have p : 0 < 2 * R := by linarith
-  obtain ⟨c, hc⟩ : ∃ c : ℝ → L, ∀ t, c t = if toIcoMod p 0 t ≤ R then γ (toIcoMod p 0 t) else
+  have I0 : (0 : ℝ) ∈ Icc 0 R := ⟨le_rfl, ha.1.trans ha.2⟩
+  have IR : R ∈ Icc 0 R := ⟨ha.1.trans ha.2, le_rfl⟩
+  have hb' : R - b ∈ Icc 0 R := ⟨sub_nonneg.2 hb.2, sub_le_self R hb.1⟩
+  have t0 := dist_triangle (γ b) (γ' a) (γ' (R - b))
+  rw [anti b hb, hi' _ ha _ hb'] at t0
+  constructor
+  · intro hab
+    have t1 := dist_triangle (γ b) (γ 0) (γ' a)
+    rw [hi _ hb _ I0, h0, hi' _ I0 _ ha, sub_zero, zero_sub, abs_neg, abs_of_nonneg hb.1,
+      abs_of_nonneg ha.1] at t1
+    rw [abs_sub_comm, abs_of_nonneg (by linarith)] at t0
+    linarith
+  · intro hab
+    have t1 := dist_triangle (γ b) (γ R) (γ' a)
+    rw [hi _ hb _ IR, h1, hi' _ IR _ ha, abs_sub_comm b R, abs_of_nonneg hb'.1,
+      abs_of_nonneg (sub_nonneg.2 ha.2)] at t1
+    rw [abs_of_nonneg (by linarith)] at t0
+    linarith
+
+omit [MetricSpace Y] in
+/-- The closed curve. -/
+theorem exists_loop (R0 : 0 < R) (h0 : γ 0 = γ' 0) (h1 : γ R = γ' R) :
+    ∃ c : ℝ → Y, Function.Periodic c (2 * R) ∧ (∀ t ∈ Icc 0 R, c t = γ t) ∧
+      ∀ t ∈ Icc R (2 * R), c t = γ' (2 * R - t) := by
+  have p : 0 < 2 * R := mul_pos two_pos R0
+  obtain ⟨c, hc⟩ : ∃ c : ℝ → Y, ∀ t, c t = if toIcoMod p 0 t ≤ R then γ (toIcoMod p 0 t) else
       γ' (2 * R - toIcoMod p 0 t) := ⟨_, fun _ => rfl⟩
   have per : Function.Periodic c (2 * R) := fun t => by
     rw [hc, hc, toIcoMod_add_right]
-  have val1 : ∀ t ∈ Icc 0 R, c t = γ t := fun t ht => by
+  have val : ∀ t ∈ Icc 0 R, c t = γ t := fun t ht => by
     have e : toIcoMod p 0 t = t := (toIcoMod_eq_self p).2 ⟨ht.1, by linarith [ht.2]⟩
     rw [hc, e, if_pos ht.2]
-  have val2 : ∀ t, R ≤ t → t ≤ 2 * R → c t = γ' (2 * R - t) := fun t ht ht' => by
-    rcases eq_or_lt_of_le ht with e | e
-    · rw [← e, val1 R IR, h1, show 2 * R - R = R by ring]
-    rcases eq_or_lt_of_le ht' with e' | e'
-    · have k := per 0
-      rw [zero_add] at k
-      rw [e', k, val1 0 I0, h0, sub_self]
-    · have k : toIcoMod p 0 t = t := (toIcoMod_eq_self p).2 ⟨by linarith, by linarith⟩
-      rw [hc, k, if_neg (not_le.2 e)]
-  have val3 : ∀ t, 2 * R ≤ t → t ≤ 3 * R → c t = γ (t - 2 * R) := fun t ht ht' => by
-    have k := per (t - 2 * R)
-    rw [sub_add_cancel] at k
-    rw [k, val1 _ ⟨by linarith, by linarith⟩]
-  have core : ∀ s ∈ Ico 0 (2 * R), ∀ t, s ≤ t → t ≤ s + R → dist (c s) (c t) = t - s := by
-    intro s hs t hst hts
-    rcases le_total s R with h3 | h3
-    · rw [val1 s ⟨hs.1, h3⟩]
-      rcases le_total t R with h4 | h4
-      · rw [val1 t ⟨hs.1.trans hst, h4⟩, hi _ ⟨hs.1, h3⟩ _ ⟨hs.1.trans hst, h4⟩, abs_sub_comm,
-          abs_of_nonneg (sub_nonneg.2 hst)]
-      · rw [val2 t h4 (by linarith),
-          (arc (2 * R - t) ⟨by linarith, by linarith⟩ s ⟨hs.1, h3⟩).2 (by linarith)]
-        ring
-    · rw [val2 s h3 hs.2.le]
-      have m1 : 2 * R - s ∈ Icc 0 R := ⟨by linarith [hs.2], by linarith⟩
-      rcases le_total t (2 * R) with h4 | h4
-      · rw [val2 t (h3.trans hst) h4, hi' _ m1 _ ⟨by linarith, by linarith⟩,
-          abs_of_nonneg (by linarith)]
-        ring
-      · rw [val3 t h4 (by linarith [hs.2]), dist_comm,
-          (arc _ m1 (t - 2 * R) ⟨by linarith, by linarith [hs.2]⟩).1 (by linarith)]
-        ring
+  refine ⟨c, per, val, fun t ht => ?_⟩
+  rcases eq_or_lt_of_le ht.1 with e | e
+  · rw [← e, val R ⟨R0.le, le_rfl⟩, h1, show 2 * R - R = R by ring]
+  rcases eq_or_lt_of_le ht.2 with e' | e'
+  · have k := per 0
+    rw [zero_add, val 0 ⟨le_rfl, R0.le⟩, h0] at k
+    rw [e', k, sub_self]
+  · have k : toIcoMod p 0 t = t := (toIcoMod_eq_self p).2 ⟨by linarith, by linarith⟩
+    rw [hc, k, if_neg (not_le.2 e)]
+
+/-- Distances on the closed curve, for a first point in `[0, 2 R)`. -/
+theorem loop_dist {c : ℝ → Y} (hi : ∀ s ∈ Icc 0 R, ∀ t ∈ Icc 0 R, dist (γ s) (γ t) = |s - t|)
+    (hi' : ∀ s ∈ Icc 0 R, ∀ t ∈ Icc 0 R, dist (γ' s) (γ' t) = |s - t|)
+    (arc : ∀ a ∈ Icc 0 R, ∀ b ∈ Icc 0 R, (a + b ≤ R → dist (γ b) (γ' a) = a + b) ∧
+      (R ≤ a + b → dist (γ b) (γ' a) = 2 * R - a - b))
+    (per : Function.Periodic c (2 * R)) (val : ∀ t ∈ Icc 0 R, c t = γ t)
+    (val' : ∀ t ∈ Icc R (2 * R), c t = γ' (2 * R - t)) {s t : ℝ} (hs : s ∈ Ico 0 (2 * R))
+    (hst : s ≤ t) (hts : t ≤ s + R) : dist (c s) (c t) = t - s := by
+  obtain ⟨s0, s2⟩ := hs
+  rcases le_total s R with h3 | h3
+  · rw [val s ⟨s0, h3⟩]
+    rcases le_total t R with h4 | h4
+    · rw [val t ⟨s0.trans hst, h4⟩, hi _ ⟨s0, h3⟩ _ ⟨s0.trans hst, h4⟩, abs_sub_comm,
+        abs_of_nonneg (sub_nonneg.2 hst)]
+    · rw [val' t ⟨h4, by linarith⟩,
+        (arc (2 * R - t) ⟨by linarith, by linarith⟩ s ⟨s0, h3⟩).2 (by linarith)]
+      ring
+  · rw [val' s ⟨h3, s2.le⟩]
+    have m1 : 2 * R - s ∈ Icc 0 R := ⟨by linarith, by linarith⟩
+    rcases le_total t (2 * R) with h4 | h4
+    · have m2 : 2 * R - t ∈ Icc 0 R := ⟨by linarith, by linarith⟩
+      rw [val' t ⟨h3.trans hst, h4⟩, hi' _ m1 _ m2, abs_of_nonneg (by linarith)]
+      ring
+    · have k := per (t - 2 * R)
+      rw [sub_add_cancel] at k
+      have m2 : t - 2 * R ∈ Icc 0 R := ⟨by linarith, by linarith⟩
+      rw [k, val _ m2, dist_comm, (arc _ m1 _ m2).1 (by linarith)]
+      ring
+
+/-- The closed curve is an isometric circle, if opposite points have distance `R`. -/
+theorem hasCircle_of_antipode (R0 : 0 < R) (h0 : γ 0 = γ' 0) (h1 : γ R = γ' R)
+    (hi : ∀ s ∈ Icc 0 R, ∀ t ∈ Icc 0 R, dist (γ s) (γ t) = |s - t|)
+    (hi' : ∀ s ∈ Icc 0 R, ∀ t ∈ Icc 0 R, dist (γ' s) (γ' t) = |s - t|)
+    (anti : ∀ s ∈ Icc 0 R, dist (γ s) (γ' (R - s)) = R) : HasCircle Y (2 * R) := by
+  obtain ⟨c, per, val, val'⟩ := exists_loop R0 h0 h1
+  have p : 0 < 2 * R := mul_pos two_pos R0
   have full : ∀ s t, s ≤ t → t - s ≤ R → dist (c s) (c t) = t - s := by
     intro s t hst hts
     obtain ⟨K, K1, K2⟩ : ∃ K, toIcoMod p 0 s = s - K ∧ ∀ u, c (u - K) = c u :=
       ⟨toIcoDiv p 0 s • (2 * R), (self_sub_toIcoDiv_zsmul p 0 s).symm,
         fun u => per.sub_zsmul_eq _⟩
-    have k := core (s - K) (by rw [← K1]; exact toIcoMod_mem_Ico' p s) (t - K) (by linarith)
+    have k := loop_dist hi hi' (fun a ha b hb => arc_dist h0 h1 hi hi' anti ha hb) per val val'
+      (s := s - K) (t := t - K) (by rw [← K1]; exact toIcoMod_mem_Ico' p s) (by linarith)
       (by linarith)
     rw [K2, K2] at k
     rw [k]
@@ -792,6 +802,24 @@ theorem hasCircle_of_two_midpoints [CompactSpace L]
   · rw [abs_of_nonneg (sub_nonneg.2 h3)] at hst ⊢
     rw [dist_comm]
     exact full t s h3 hst
+
+end Loop
+
+/-- Two different segments between two points at distance `R` form an isometric circle, if shorter
+segments are unique. -/
+theorem hasCircle_of_two_midpoints [CompactSpace L]
+    (seg : ∀ x y : L, dist x y < π → ∀ s ∈ Icc 0 (dist x y),
+      ∃ p, dist x p = s ∧ dist p y = dist x y - s)
+    (loc : IsLocallySpherical L) (R0 : 0 < R) (hR : R < π) (hU : UniqueBelow L R) {x y m m' : L}
+    (hxy : dist x y = R) (hm : Divides (1 / 2) x m y) (hm' : Divides (1 / 2) x m' y)
+    (hne : m ≠ m') : HasCircle L (2 * R) := by
+  have h := smallTriangles_cone seg loc R0 hR.le hU
+  obtain ⟨γ, a0, a1, a2, hi⟩ := exists_through seg R0 hR hU hxy hm
+  obtain ⟨γ', b0, b1, b2, hi'⟩ := exists_through seg R0 hR hU hxy hm'
+  have h0 : γ 0 = γ' 0 := a0.trans b0.symm
+  have h1 : γ R = γ' R := a2.trans b2.symm
+  exact hasCircle_of_antipode R0 h0 h1 hi hi' fun s hs =>
+    antipode h seg R0 hR hU h0 h1 hi hi' (by rwa [a1, b1]) hs
 
 end Circle
 

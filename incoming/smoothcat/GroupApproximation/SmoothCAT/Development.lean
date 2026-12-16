@@ -254,7 +254,7 @@ abbrev Dev (y₀ : Y) : Type _ :=
   {c : C(I, Y) // c 0 = y₀ ∧ ∃ L, LG (fun t => c (projIcc 0 1 zero_le_one t)) L}
 
 /-- The local geodesic `c` as a function on the real line, constant outside `[0,1]`. -/
-def dfn (c : Dev y₀) (t : ℝ) : Y := c.1 (projIcc 0 1 zero_le_one t)
+noncomputable def dfn (c : Dev y₀) (t : ℝ) : Y := c.1 (projIcc 0 1 zero_le_one t)
 
 theorem dfn_of_mem (c : Dev y₀) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) : dfn c t = c.1 ⟨t, ht⟩ := by
   rw [dfn, projIcc_of_mem zero_le_one ht]

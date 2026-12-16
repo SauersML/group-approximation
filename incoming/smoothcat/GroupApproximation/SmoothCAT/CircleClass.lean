@@ -336,7 +336,7 @@ theorem IsGoodPair.gramForm_eq (h : IsGoodPair Γ L G) {s : Finset (V ⊕ W)} (h
     intro u
     rw [Finset.sum_eq_single u]
     · by_cases h1 : c (Sum.inr u) = 0
-      · rw [h1, zero_mul, zero_mul, zero_mul]
+      · rw [h1, zero_mul, zero_mul]
       · rw [h.diagR u (singleton_face hs (hc _ h1)), mul_one]
     · intro u' _ n
       exact z _ _ fun k => h.cross _ u' (fun e => n (Sum.inr.inj e).symm) k
@@ -398,7 +398,7 @@ theorem IsGoodPair.leftForm_ge (h : IsGoodPair Γ L G) {s : Finset (V ⊕ W)} (h
 omit [Fintype W] in
 theorem IsGoodPair.leftForm_self_nonneg (h : IsGoodPair Γ L G) {s : Finset (V ⊕ W)} (hs : s ∈ L.faces)
     {c : V ⊕ W → ℝ} (hc : ∀ a, c a ≠ 0 → a ∈ s) : 0 ≤ leftForm G c c := by
-  rcases isEmpty_or_nonempty V with _ | ⟨w⟩
+  rcases isEmpty_or_nonempty V with _ | ⟨⟨w⟩⟩
   · simp [leftForm]
   · exact (by positivity : (0 : ℝ) ≤ 3 / 4 * c (Sum.inl w) ^ 2).trans (h.leftForm_ge hs hc w)
 

@@ -22,10 +22,17 @@ noncomputable def flipL (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
   ((ContinuousLinearMap.flipₗᵢ ℝ V V ℝ).toContinuousLinearEquiv :
     (V →L[ℝ] V →L[ℝ] ℝ) →L[ℝ] V →L[ℝ] V →L[ℝ] ℝ)
 
+/-- `(A + B - C) / 2` for linear maps into any normed space. (For maps into bilinear forms the
+instances are not found on their own, so they are given by hand in `lowerChristoffel`.) -/
+noncomputable def halfSum {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (A B C : V →L[ℝ] W) : V →L[ℝ] W :=
+  (1 / 2 : ℝ) • (A + B - C)
+
 /-- Half the sum `DG(c)(a, b) + DG(a)(c, b) - DG(b)(c, a)`, as a linear form in `b`. -/
 noncomputable def lowerChristoffel (G : V → V →L[ℝ] V →L[ℝ] ℝ) (z : V) :
     V →L[ℝ] V →L[ℝ] V →L[ℝ] ℝ :=
-  (1 / 2 : ℝ) • (fderiv ℝ G z + (fderiv ℝ G z).flip - (flipL V).comp (fderiv ℝ G z).flip)
+  @halfSum V _ _ (V →L[ℝ] V →L[ℝ] ℝ) inferInstance inferInstance (fderiv ℝ G z)
+    (fderiv ℝ G z).flip ((flipL V).comp (fderiv ℝ G z).flip)
 
 theorem lowerChristoffel_apply (G : V → V →L[ℝ] V →L[ℝ] ℝ) (z c a b : V) :
     lowerChristoffel G z c a b =
@@ -39,6 +46,12 @@ noncomputable def christoffel (G : V → V →L[ℝ] V →L[ℝ] ℝ) (z : V) : 
 theorem christoffel_eq (G : V → V →L[ℝ] V →L[ℝ] ℝ) (z c a : V) :
     christoffel G z c a = (G z).inverse (lowerChristoffel G z c a) :=
   rfl
+
+/-- The derivative of a smooth map in a fixed direction is smooth. -/
+theorem contDiffOn_fderiv_apply {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] {U : Set V}
+    {B : V → W} (hU : IsOpen U) (hB : ContDiffOn ℝ ∞ B U) (c : V) :
+    ContDiffOn ℝ 2 (fun z => fderiv ℝ B z c) U :=
+  (hB.fderiv_of_isOpen hU two_add_one_le_infty).clm_apply contDiffOn_const
 
 variable [FiniteDimensional ℝ V]
 
@@ -70,11 +83,11 @@ theorem fderiv_metric_symm {z : V} (hz : z ∈ U) (c a b : V) :
     fderiv ℝ G z c a b = fderiv ℝ G z c b a := by
   have d : HasFDerivAt G (fderiv ℝ G z) z :=
     ((hG.contDiffAt (hU.mem_nhds hz)).differentiableAt infty_ne_zero).hasFDerivAt
-  have d1 : ∀ v w : V, HasFDerivAt (fun y => G y v w)
-      (((ContinuousLinearMap.apply ℝ ℝ w).comp (ContinuousLinearMap.apply ℝ (V →L[ℝ] ℝ) v)).comp
-        (fderiv ℝ G z)) z := fun v w =>
-    ((ContinuousLinearMap.apply ℝ ℝ w).comp
-      (ContinuousLinearMap.apply ℝ (V →L[ℝ] ℝ) v)).hasFDerivAt.comp z d
+  have d1 : ∀ v w : V, HasFDerivAt (fun y => G y v w) (((fderiv ℝ G z).flip v).flip w) z := by
+    intro v w
+    have k := (d.clm_apply (hasFDerivAt_const v z)).clm_apply (hasFDerivAt_const w z)
+    refine k.congr_fderiv (ContinuousLinearMap.ext fun u => ?_)
+    simp
   have e : (fun y => G y a b) =ᶠ[𝓝 z] fun y => G y b a := by
     filter_upwards [hU.mem_nhds hz] with y hy
     exact sym y hy a b
@@ -85,9 +98,8 @@ include hU hG pos in
 theorem contDiffOn_christoffel : ContDiffOn ℝ 2 (christoffel G) U := by
   haveI : CompleteSpace V := FiniteDimensional.complete ℝ V
   have hG2 : ContDiffOn ℝ 2 G U := hG.of_le two_le_infty
-  have hD : ContDiffOn ℝ 2 (fderiv ℝ G) U := hG.fderiv_of_isOpen hU two_add_one_le_infty
   have hD3 : ∀ c a b : V, ContDiffOn ℝ 2 (fun z => fderiv ℝ G z c a b) U := fun c a b =>
-    ((hD.clm_apply contDiffOn_const).clm_apply contDiffOn_const).clm_apply contDiffOn_const
+    ((contDiffOn_fderiv_apply hU hG c).clm_apply contDiffOn_const).clm_apply contDiffOn_const
   have hL : ∀ c a : V, ContDiffOn ℝ 2 (fun z => lowerChristoffel G z c a) U := by
     intro c a
     rw [contDiffOn_clm_apply]

@@ -9,6 +9,7 @@ Let `L` be a metric space with distances at most `π`. The cone `OpenCone L` con
 
 * `OpenCone.exists_div`: where `L` is CAT(1), the cone is CAT(0).
 * `OpenCone.polar`: a point that divides a distance in the cone lies where it lies in the plane.
+* `OpenCone.near`: such points depend continuously on the end points, if segments are unique.
 * `smallTriangles_cone`: let `L` be compact and locally CAT(1), and let the segments of length less
   than `R ≤ π` be unique. Then the pairs of vectors with angle less than `R` satisfy
   `SmallTriangles`. So the theorems of `LocalConvexity.lean` apply to them.
@@ -32,13 +33,13 @@ def coneSq (a b c : ℝ) : ℝ := a ^ 2 + b ^ 2 - 2 * a * b * c
 theorem coneSq_nonneg {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : c ≤ 1) : 0 ≤ coneSq a b c := by
   have k := mul_nonneg (mul_nonneg ha hb) (sub_nonneg.2 hc)
   unfold coneSq
-  nlinarith [sq_nonneg (a - b)]
+  linarith [sq_nonneg (a - b)]
 
 theorem coneSq_mono {a b c c' : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (h : c ≤ c') :
     coneSq a b c' ≤ coneSq a b c := by
   have k := mul_nonneg (mul_nonneg ha hb) (sub_nonneg.2 h)
   unfold coneSq
-  nlinarith
+  linarith
 
 theorem coneSq_comm (a b c : ℝ) : coneSq a b c = coneSq b a c := by
   unfold coneSq
@@ -68,12 +69,12 @@ theorem sqrt_coneSq_add (a b c α β : ℝ) :
   have cs : X * Z + Y * W ≤ √(X ^ 2 + Y ^ 2) * √(Z ^ 2 + W ^ 2) := by
     rw [← sqrt_mul p1]
     refine (le_abs_self _).trans (abs_le_sqrt ?_)
-    nlinarith [sq_nonneg (X * W - Y * Z)]
+    linarith [sq_nonneg (X * W - Y * Z)]
   rw [e1, e2, e3, sqrt_le_iff]
   refine ⟨by positivity, ?_⟩
   have s1 := sq_sqrt p1
   have s2 := sq_sqrt p2
-  nlinarith
+  linarith
 
 /-- The triangle inequality in the cone, in a sharp form. -/
 theorem cone_triangle {a b c α β : ℝ} (hb : 0 ≤ b) (hc : 0 ≤ c) (hα : α ≤ π)
@@ -131,11 +132,11 @@ noncomputable instance : MetricSpace (OpenCone L) where
     have c1 := cos_le_one (dist u.dir v.dir)
     have k := mul_nonneg p.le (sub_nonneg.2 c1)
     have r : u.rad = v.rad := by
-      have : (u.rad - v.rad) ^ 2 = 0 := le_antisymm (by nlinarith) (sq_nonneg _)
-      exact sub_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 this)
+      have : (u.rad - v.rad) ^ 2 = 0 := le_antisymm (by linarith) (sq_nonneg _)
+      exact sub_eq_zero.1 ((pow_eq_zero_iff two_ne_zero).1 this)
     have c : cos (dist u.dir v.dir) = cos 0 := by
       have : u.rad * v.rad * (1 - cos (dist u.dir v.dir)) = 0 :=
-        le_antisymm (by nlinarith [sq_nonneg (u.rad - v.rad)]) k
+        le_antisymm (by linarith [sq_nonneg (u.rad - v.rad)]) k
       have := (mul_eq_zero.1 this).resolve_left p.ne'
       rw [cos_zero]
       linarith
@@ -153,7 +154,7 @@ theorem abs_rad_sub_le (u v : OpenCone L) : |u.rad - v.rad| ≤ dist u v := by
   refine abs_le_of_sq_le_sq ?_ dist_nonneg
   have k := mul_nonneg (mul_pos u.pos v.pos).le (sub_nonneg.2 (cos_le_one (dist u.dir v.dir)))
   rw [sq_dist]
-  nlinarith
+  linarith
 
 /-- Convergence in the cone is convergence of the length and of the direction. -/
 theorem tendsto_iff {ι : Type*} {l : Filter ι} {f : ι → OpenCone L} {u : OpenCone L} :
@@ -213,6 +214,10 @@ theorem continuous_dir : Continuous (OpenCone.dir : OpenCone L → L) :=
 theorem eq_of_sq {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (h : x ^ 2 = y ^ 2) : x = y :=
   (pow_left_inj₀ hx hy two_ne_zero).1 h
 
+theorem eq_zero_of_sq_add_sq {x y : ℝ} (h : x ^ 2 + y ^ 2 = 0) : x = 0 ∧ y = 0 :=
+  ⟨(pow_eq_zero_iff two_ne_zero).1 (le_antisymm (by linarith [sq_nonneg y]) (sq_nonneg x)),
+    (pow_eq_zero_iff two_ne_zero).1 (le_antisymm (by linarith [sq_nonneg x]) (sq_nonneg y))⟩
+
 theorem neg_one_lt_cos {θ : ℝ} (h0 : 0 ≤ θ) (h1 : θ < π) : -1 < cos θ := by
   have k := cos_lt_cos_of_nonneg_of_le_pi h0 le_rfl h1
   rwa [cos_pi] at k
@@ -224,12 +229,21 @@ theorem sum_pos {A B c : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) (h : 0 < A + B) (hc 
   · have : 0 < B := by linarith
     have k := mul_pos (mul_pos this this) (by linarith : 0 < 1 + c)
     rw [e]
-    nlinarith
+    linarith
   · have k1 : 0 < (A - B) ^ 2 := by
       have := sub_ne_zero.2 e
       positivity
     have k2 := mul_nonneg (mul_nonneg hA hB) (by linarith : 0 ≤ 1 + c)
-    nlinarith
+    linarith
+
+theorem combination_pos {t a b : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) (ha : 0 < a) (hb : 0 < b) :
+    0 < (1 - t) * a + t * b := by
+  rcases eq_or_lt_of_le ht.1 with h | h
+  · rw [← h]
+    linarith
+  · have k1 := mul_nonneg (sub_nonneg.2 ht.2) ha.le
+    have k2 := mul_pos h hb
+    linarith
 
 /-- **Where `L` is CAT(1), the cone is CAT(0).** -/
 theorem exists_div {u v : OpenCone L} (hl : dist u.dir v.dir < π) {T : Set L}
@@ -240,24 +254,14 @@ theorem exists_div {u v : OpenCone L} (hl : dist u.dir v.dir < π) {T : Set L}
     ∃ m : OpenCone L, Divides t u m v ∧ ∀ w : OpenCone L, w.dir ∈ T →
       dist w m ^ 2 ≤ (1 - t) * dist w u ^ 2 + t * dist w v ^ 2 - t * (1 - t) * dist u v ^ 2 := by
   have t1 : 0 ≤ 1 - t := sub_nonneg.2 ht.2
-  have p1 := u.pos
-  have p2 := v.pos
-  have A0 : 0 ≤ (1 - t) * u.rad := mul_nonneg t1 p1.le
-  have B0 : 0 ≤ t * v.rad := mul_nonneg ht.1 p2.le
-  have AB : 0 < (1 - t) * u.rad + t * v.rad := by
-    rcases eq_or_lt_of_le ht.1 with h | h
-    · rw [← h]
-      linarith
-    · have := mul_pos h p2
-      linarith
+  have A0 : 0 ≤ (1 - t) * u.rad := mul_nonneg t1 u.pos.le
+  have B0 : 0 ≤ t * v.rad := mul_nonneg ht.1 v.pos.le
   obtain ⟨r, ζ, r0, e1, -, e2, e3, e4⟩ :=
     exists_add (T := T) CutOff.le_pi (fun _ => H) A0 B0
   have rpos : 0 < r := by
-    have k := sum_pos A0 B0 AB (neg_one_lt_cos dist_nonneg hl)
+    have k := sum_pos A0 B0 (combination_pos ht u.pos v.pos) (neg_one_lt_cos dist_nonneg hl)
     rw [← e1] at k
-    exact lt_of_le_of_ne r0 fun h => by
-      rw [← h] at k
-      norm_num at k
+    exact lt_of_le_of_ne r0 fun h => k.ne (by rw [← h, zero_pow two_ne_zero])
   refine ⟨⟨r, rpos, ζ⟩, ⟨?_, ?_⟩, fun w hw => ?_⟩
   · refine eq_of_sq dist_nonneg (mul_nonneg ht.1 dist_nonneg) ?_
     rw [mul_pow, sq_dist, sq_dist]
@@ -271,8 +275,8 @@ theorem exists_div {u v : OpenCone L} (hl : dist u.dir v.dir < π) {T : Set L}
   · rw [sq_dist, sq_dist, sq_dist, sq_dist]
     dsimp only
     rw [dist_comm w.dir ζ, dist_comm w.dir u.dir, dist_comm w.dir v.dir]
-    have k := mul_le_mul_of_nonneg_left (e4 w.dir hw) (by linarith [w.pos] : 0 ≤ 2 * w.rad)
-    nlinarith
+    have k := mul_le_mul_of_nonneg_left (e4 w.dir hw) (mul_pos two_pos w.pos).le
+    linear_combination e1 + k
 
 /-- A point that divides a distance in the cone lies where it lies in the plane. -/
 theorem polar {u m v : OpenCone L} {t : ℝ} (hl : dist u.dir v.dir < π) (hm : Divides t u m v) :
@@ -292,7 +296,7 @@ theorem polar {u m v : OpenCone L} {t : ℝ} (hl : dist u.dir v.dir < π) (hm : 
       have p := mul_pos u.pos v.pos
       by_contra hn
       have := mul_pos p (sub_pos.2 (not_le.1 hn))
-      nlinarith
+      linarith
     have k2 : min (dist u.dir m.dir + dist m.dir v.dir) π ≤ dist u.dir v.dir := by
       by_contra hn
       exact absurd (cos_lt_cos_of_nonneg_of_le_pi dist_nonneg (min_le_right _ _) (not_le.1 hn))
@@ -317,13 +321,8 @@ theorem polar {u m v : OpenCone L} {t : ℝ} (hl : dist u.dir v.dir < π) (hm : 
       (m.rad * sin φ - t * v.rad * sin θ) ^ 2 = 0 := by
     linear_combination (1 - t) * d1 + t * d2 + t * (1 - t) * d3 +
       m.rad ^ 2 * sin_sq_add_cos_sq φ + (t * v.rad) ^ 2 * sin_sq_add_cos_sq θ
-  have z1 : m.rad * cos φ - (1 - t) * u.rad - t * v.rad * cos θ = 0 :=
-    pow_eq_zero_iff two_ne_zero |>.1 (le_antisymm (by
-      nlinarith [sq_nonneg (m.rad * sin φ - t * v.rad * sin θ)]) (sq_nonneg _))
-  have z2 : m.rad * sin φ - t * v.rad * sin θ = 0 :=
-    pow_eq_zero_iff two_ne_zero |>.1 (le_antisymm (by
-      nlinarith [sq_nonneg (m.rad * cos φ - (1 - t) * u.rad - t * v.rad * cos θ)]) (sq_nonneg _))
-  refine ⟨?_, by linarith⟩
+  obtain ⟨z1, z2⟩ := eq_zero_of_sq_add_sq z
+  refine ⟨?_, by linear_combination z1⟩
   linear_combination (-m.rad ^ 2) * sin_sq_add_cos_sq φ +
     (m.rad * cos φ + (1 - t) * u.rad + t * v.rad * cos θ) * z1 +
     (m.rad * sin φ + t * v.rad * sin θ) * z2 + (t * v.rad) ^ 2 * sin_sq_add_cos_sq θ
@@ -366,6 +365,119 @@ theorem lim_one_div : Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 1)) (hyperfilter 
 
 variable {L : Type*} [MetricSpace L] [CutOff L]
 
+/-- The points that divide a distance in the cone in a given ratio are unique, if the points of the
+segments between the two directions are unique. -/
+theorem OpenCone.div_unique {u v m m' : OpenCone L} {t : ℝ} (hl : dist u.dir v.dir < π)
+    (hU : ∀ p q, Between u.dir p v.dir → Between u.dir q v.dir →
+      dist u.dir p = dist u.dir q → p = q)
+    (hm : Divides t u m v) (hm' : Divides t u m' v) : m = m' := by
+  obtain ⟨b, e1, e2⟩ := OpenCone.polar hl hm
+  obtain ⟨b', e1', e2'⟩ := OpenCone.polar hl hm'
+  have r : m.rad = m'.rad := OpenCone.eq_of_sq m.pos.le m'.pos.le (e1.trans e1'.symm)
+  have d : cos (dist u.dir m.dir) = cos (dist u.dir m'.dir) := by
+    refine mul_left_cancel₀ m.pos.ne' ?_
+    rw [e2, r, e2']
+  exact OpenCone.ext r (hU _ _ b b'
+    (injOn_cos ⟨dist_nonneg, CutOff.le_pi _ _⟩ ⟨dist_nonneg, CutOff.le_pi _ _⟩ d))
+
+/-- Points `m n` that divide distances in the cone converge, if the end points, the ratios and the
+directions of `m n` converge. The limit divides the limit distance. -/
+theorem OpenCone.exists_limit {l : Filter ℕ} [l.NeBot] {u' v' m : ℕ → OpenCone L} {u v : OpenCone L}
+    {t : ℕ → ℝ} {T : ℝ} {ζ : L} (hθ : dist u.dir v.dir < π)
+    (hθ' : ∀ n, dist (u' n).dir (v' n).dir < π) (lu : Tendsto u' l (𝓝 u)) (lv : Tendsto v' l (𝓝 v))
+    (lt : Tendsto t l (𝓝 T)) (hT : T ∈ Icc (0 : ℝ) 1)
+    (hm : ∀ n, Divides (t n) (u' n) (m n) (v' n)) (lζ : Tendsto (fun n => (m n).dir) l (𝓝 ζ)) :
+    ∃ m₀ : OpenCone L, Tendsto m l (𝓝 m₀) ∧ Divides T u m₀ v := by
+  obtain ⟨lu1, lu2⟩ := OpenCone.tendsto_iff.1 lu
+  obtain ⟨lv1, lv2⟩ := OpenCone.tendsto_iff.1 lv
+  -- the square of the length of the limit
+  obtain ⟨S, hS⟩ : ∃ S, S = ((1 - T) * u.rad) ^ 2 + (T * v.rad) ^ 2 +
+      2 * ((1 - T) * u.rad) * (T * v.rad) * cos (dist u.dir v.dir) := ⟨_, rfl⟩
+  have S0 : 0 < S := by
+    rw [hS]
+    exact OpenCone.sum_pos (mul_nonneg (sub_nonneg.2 hT.2) u.pos.le) (mul_nonneg hT.1 v.pos.le)
+      (OpenCone.combination_pos hT u.pos v.pos) (OpenCone.neg_one_lt_cos dist_nonneg hθ)
+  have lt1 : Tendsto (fun n => 1 - t n) l (𝓝 (1 - T)) := tendsto_const_nhds.sub lt
+  have ld : Tendsto (fun n => cos (dist (u' n).dir (v' n).dir)) l (𝓝 (cos (dist u.dir v.dir))) :=
+    (continuous_cos.tendsto _).comp (lu2.dist lv2)
+  have k : Tendsto (fun n => (m n).rad ^ 2) l (𝓝 S) := by
+    rw [hS]
+    refine Tendsto.congr (fun n => (OpenCone.polar (hθ' n) (hm n)).2.1.symm) ?_
+    exact (((lt1.mul lu1).pow 2).add ((lt.mul lv1).pow 2)).add
+      ((((lt1.mul lu1).const_mul 2).mul (lt.mul lv1)).mul ld)
+  have lr : Tendsto (fun n => (m n).rad) l (𝓝 √S) :=
+    ((continuous_sqrt.tendsto _).comp k).congr fun n => sqrt_sq (m n).pos.le
+  have lm : Tendsto m l (𝓝 (⟨√S, sqrt_pos.2 S0, ζ⟩ : OpenCone L)) :=
+    OpenCone.tendsto_iff.2 ⟨lr, lζ⟩
+  refine ⟨_, lm, ?_, ?_⟩
+  · exact tendsto_nhds_unique (lu.dist lm)
+      (Tendsto.congr (fun n => (hm n).1.symm) (lt.mul (lu.dist lv)))
+  · exact tendsto_nhds_unique (lm.dist lv)
+      (Tendsto.congr (fun n => (hm n).2.symm) (lt1.mul (lu.dist lv)))
+
+/-- Where segments are unique, the points that divide a distance in the cone depend continuously on
+the end points, uniformly in the ratio. -/
+theorem OpenCone.near [CompactSpace L] {R : ℝ} (hR : R ≤ π) (hU : UniqueBelow L R)
+    {u v : OpenCone L} (huv : dist u.dir v.dir < R) {ε : ℝ} (ε0 : 0 < ε) :
+    ∃ δ > 0, ∀ u' v' : OpenCone L, dist u'.dir v'.dir < R → dist u u' < δ → dist v v' < δ →
+      ∀ t ∈ Icc (0 : ℝ) 1, ∀ m m', Divides t u m v → Divides t u' m' v' → dist m m' < ε := by
+  by_contra hcon
+  push Not at hcon
+  have d0 : ∀ n : ℕ, 0 < 1 / ((n : ℝ) + 1) := fun n => Nat.one_div_pos_of_nat
+  choose u' v' huv' hu hv t ht m m' hm hm' hε using fun n : ℕ => hcon _ (d0 n)
+  have tend : ∀ (f : ℕ → OpenCone L) (w : OpenCone L), (∀ n, dist w (f n) < 1 / ((n : ℝ) + 1)) →
+      Tendsto f (hyperfilter ℕ) (𝓝 w) := fun f w h =>
+    tendsto_iff_dist_tendsto_zero.2 (squeeze_zero (fun _ => dist_nonneg)
+      (fun n => by rw [dist_comm]; exact (h n).le) lim_one_div)
+  obtain ⟨T, lT⟩ := exists_lim fun n => (⟨t n, ht n⟩ : Icc (0 : ℝ) 1)
+  have lt : Tendsto t (hyperfilter ℕ) (𝓝 (T : ℝ)) := (continuous_subtype_val.tendsto T).comp lT
+  obtain ⟨ζ, lζ⟩ := exists_lim fun n => (m n).dir
+  obtain ⟨ζ', lζ'⟩ := exists_lim fun n => (m' n).dir
+  have hθ : dist u.dir v.dir < π := huv.trans_le hR
+  obtain ⟨p, lp, hp⟩ := OpenCone.exists_limit (u' := fun _ => u) (v' := fun _ => v) hθ
+    (fun _ => hθ) tendsto_const_nhds tendsto_const_nhds lt T.2 hm lζ
+  obtain ⟨p', lp', hp'⟩ := OpenCone.exists_limit hθ (fun n => (huv' n).trans_le hR) (tend u' u hu)
+    (tend v' v hv) lt T.2 hm' lζ'
+  have l3 := lp.dist lp'
+  rw [OpenCone.div_unique hθ (hU _ _ huv) hp hp', dist_self] at l3
+  exact absurd (ge_of_tendsto l3 (Eventually.of_forall hε)) (not_le.2 ε0)
+
+/-- Small balls in the cone over a locally CAT(1) space satisfy the inequality of CAT(0). -/
+theorem OpenCone.small (loc : IsLocallySpherical L) {R : ℝ} (R0 : 0 < R) (hR : R ≤ π)
+    (y : OpenCone L) : ∃ ρ > 0,
+      (∀ u ∈ Metric.ball y ρ, ∀ v ∈ Metric.ball y ρ, dist u.dir v.dir < R) ∧
+        MidOn (Metric.ball y ρ) := by
+  obtain ⟨r₀, r0, hS⟩ := loc y.dir
+  have hmem : OpenCone.dir ⁻¹' Metric.ball y.dir (min r₀ (R / 2)) ∈ 𝓝 y :=
+    OpenCone.continuous_dir.continuousAt.preimage_mem_nhds
+      (Metric.ball_mem_nhds _ (lt_min r0 (half_pos R0)))
+  obtain ⟨ρ, ρ0, hρ⟩ := Metric.mem_nhds_iff.1 hmem
+  have near : ∀ u ∈ Metric.ball y ρ, dist u.dir y.dir < r₀ ∧ dist u.dir y.dir < R / 2 :=
+    fun u hu => by
+      have k : dist u.dir y.dir < min r₀ (R / 2) := hρ hu
+      exact lt_min_iff.1 k
+  have pair : ∀ u ∈ Metric.ball y ρ, ∀ v ∈ Metric.ball y ρ, dist u.dir v.dir < R :=
+    fun u hu v hv => by
+      linarith [dist_triangle_right u.dir v.dir y.dir, (near u hu).2, (near v hv).2]
+  refine ⟨ρ, ρ0, pair, fun x hx x' hx' c hc z hz hmid => ?_⟩
+  have hl : dist x.dir x'.dir < π := (pair x hx x' hx').trans_le hR
+  obtain ⟨m, hm, H⟩ := OpenCone.exists_div (T := Metric.ball y.dir r₀) hl (fun s hs => by
+    obtain ⟨p, p1, p2⟩ := hS.seg ⟨x.dir, (near x hx).1⟩ ⟨x'.dir, (near x' hx').1⟩ hl s hs
+    refine ⟨p, p1, p2, fun ω hω => ?_⟩
+    have k := hS.stewart ⟨x.dir, (near x hx).1⟩ ⟨x'.dir, (near x' hx').1⟩ p hl
+      (by unfold Between; rw [p1, p2]; ring) ⟨ω, hω⟩
+    rw [p1, p2] at k
+    exact k) (t := 1 / 2) ⟨by norm_num, by norm_num⟩
+  -- the midpoint is unique
+  have e : c = m := by
+    have k := H c (near c hc).1
+    rw [dist_comm c x, hmid.1, hmid.2] at k
+    have k2 : dist c m ^ 2 ≤ 0 := by linarith
+    exact dist_eq_zero.1 ((pow_eq_zero_iff two_ne_zero).1 (le_antisymm k2 (sq_nonneg _)))
+  have k := H z (near z hz).1
+  rw [e]
+  linarith
+
 theorem smallTriangles_cone [CompactSpace L]
     (seg : ∀ x y : L, dist x y < π → ∀ s ∈ Icc 0 (dist x y),
       ∃ p, dist x p = s ∧ dist p y = dist x y - s)
@@ -383,119 +495,7 @@ theorem smallTriangles_cone [CompactSpace L]
     have k := OpenCone.between_dir (huv.trans_le hR) hm
     unfold Between at k
     linarith [dist_nonneg (x := m.dir) (y := v.dir)]
-  near u v huv ε ε0 := by
-    have huv : dist u.dir v.dir < R := huv
-    by_contra hcon
-    push Not at hcon
-    have d0 : ∀ n : ℕ, 0 < 1 / ((n : ℝ) + 1) := fun n => Nat.one_div_pos_of_nat
-    choose u' v' huv' hu hv t ht m m' hm hm' hε using fun n : ℕ => hcon _ (d0 n)
-    have huv' : ∀ n, dist (u' n).dir (v' n).dir < R := huv'
-    have lu : Tendsto u' (hyperfilter ℕ) (𝓝 u) :=
-      tendsto_iff_dist_tendsto_zero.2 (squeeze_zero (fun _ => dist_nonneg)
-        (fun n => by rw [dist_comm]; exact (hu n).le) lim_one_div)
-    have lv : Tendsto v' (hyperfilter ℕ) (𝓝 v) :=
-      tendsto_iff_dist_tendsto_zero.2 (squeeze_zero (fun _ => dist_nonneg)
-        (fun n => by rw [dist_comm]; exact (hv n).le) lim_one_div)
-    obtain ⟨lu1, lu2⟩ := OpenCone.tendsto_iff.1 lu
-    obtain ⟨lv1, lv2⟩ := OpenCone.tendsto_iff.1 lv
-    obtain ⟨T, lT⟩ := exists_lim fun n => (⟨t n, ht n⟩ : Icc (0 : ℝ) 1)
-    have lt : Tendsto t (hyperfilter ℕ) (𝓝 (T : ℝ)) :=
-      (continuous_subtype_val.tendsto T).comp lT
-    have hT : (T : ℝ) ∈ Icc (0 : ℝ) 1 := T.2
-    obtain ⟨ζ, lζ⟩ := exists_lim fun n => (m n).dir
-    obtain ⟨ζ', lζ'⟩ := exists_lim fun n => (m' n).dir
-    have hθ : dist u.dir v.dir < π := huv.trans_le hR
-    have q := fun n => OpenCone.polar hθ (hm n)
-    have q' := fun n => OpenCone.polar ((huv' n).trans_le hR) (hm' n)
-    -- the square of the length of the limit
-    obtain ⟨S, hS⟩ : ∃ S, S = ((1 - (T : ℝ)) * u.rad) ^ 2 + ((T : ℝ) * v.rad) ^ 2 +
-        2 * ((1 - (T : ℝ)) * u.rad) * ((T : ℝ) * v.rad) * cos (dist u.dir v.dir) := ⟨_, rfl⟩
-    have S0 : 0 < S := by
-      have t1 : 0 ≤ 1 - (T : ℝ) := sub_nonneg.2 hT.2
-      rw [hS]
-      refine OpenCone.sum_pos (mul_nonneg t1 u.pos.le) (mul_nonneg hT.1 v.pos.le) ?_
-        (OpenCone.neg_one_lt_cos dist_nonneg hθ)
-      rcases eq_or_lt_of_le hT.1 with h | h
-      · rw [← h]
-        linarith [u.pos]
-      · have := mul_pos h v.pos
-        have := mul_nonneg t1 u.pos.le
-        linarith
-    have lt1 : Tendsto (fun n => 1 - t n) (hyperfilter ℕ) (𝓝 (1 - (T : ℝ))) :=
-      tendsto_const_nhds.sub lt
-    have lr : Tendsto (fun n => (m n).rad) (hyperfilter ℕ) (𝓝 √S) := by
-      have k : Tendsto (fun n => (m n).rad ^ 2) (hyperfilter ℕ) (𝓝 S) := by
-        rw [hS]
-        refine Tendsto.congr (fun n => (q n).2.1.symm) ?_
-        exact (((lt1.mul_const _).pow 2).add ((lt.mul_const _).pow 2)).add
-          ((((lt1.mul_const _).const_mul 2).mul (lt.mul_const _)).mul_const _)
-      exact ((continuous_sqrt.tendsto _).comp k).congr fun n => sqrt_sq (m n).pos.le
-    have ld : Tendsto (fun n => cos (dist (u' n).dir (v' n).dir)) (hyperfilter ℕ)
-        (𝓝 (cos (dist u.dir v.dir))) := (continuous_cos.tendsto _).comp (lu2.dist lv2)
-    have lr' : Tendsto (fun n => (m' n).rad) (hyperfilter ℕ) (𝓝 √S) := by
-      have k : Tendsto (fun n => (m' n).rad ^ 2) (hyperfilter ℕ) (𝓝 S) := by
-        rw [hS]
-        refine Tendsto.congr (fun n => (q' n).2.1.symm) ?_
-        exact (((lt1.mul lu1).pow 2).add ((lt.mul lv1).pow 2)).add
-          ((((lt1.mul lu1).const_mul 2).mul (lt.mul lv1)).mul ld)
-      exact ((continuous_sqrt.tendsto _).comp k).congr fun n => sqrt_sq (m' n).pos.le
-    -- the two limits lie on the same segment
-    have c1 : √S * cos (dist u.dir ζ) = (1 - (T : ℝ)) * u.rad +
-        (T : ℝ) * v.rad * cos (dist u.dir v.dir) := by
-      refine tendsto_nhds_unique (lr.mul ((continuous_cos.tendsto _).comp
-        (tendsto_const_nhds.dist lζ))) (Tendsto.congr (fun n => (q n).2.2.symm) ?_)
-      exact (lt1.mul_const _).add ((lt.mul_const _).mul_const _)
-    have c2 : √S * cos (dist u.dir ζ') = (1 - (T : ℝ)) * u.rad +
-        (T : ℝ) * v.rad * cos (dist u.dir v.dir) := by
-      refine tendsto_nhds_unique (lr'.mul ((continuous_cos.tendsto _).comp (lu2.dist lζ')))
-        (Tendsto.congr (fun n => (q' n).2.2.symm) ?_)
-      exact (lt1.mul lu1).add ((lt.mul lv1).mul ld)
-    have b1 : Between u.dir ζ v.dir :=
-      tendsto_nhds_unique ((tendsto_const_nhds.dist lζ).add (lζ.dist tendsto_const_nhds))
-        (Tendsto.congr (fun n => (q n).1.symm) tendsto_const_nhds)
-    have b2 : Between u.dir ζ' v.dir :=
-      tendsto_nhds_unique ((lu2.dist lζ').add (lζ'.dist lv2))
-        (Tendsto.congr (fun n => (q' n).1.symm) (lu2.dist lv2))
-    have e : dist u.dir ζ = dist u.dir ζ' :=
-      injOn_cos ⟨dist_nonneg, CutOff.le_pi _ _⟩ ⟨dist_nonneg, CutOff.le_pi _ _⟩
-        (mul_left_cancel₀ (sqrt_pos.2 S0).ne' (c1.trans c2.symm))
-    have eζ : ζ = ζ' := hU _ _ huv _ _ b1 b2 e
-    have l1 : Tendsto m (hyperfilter ℕ) (𝓝 (⟨√S, sqrt_pos.2 S0, ζ⟩ : OpenCone L)) :=
-      OpenCone.tendsto_iff.2 ⟨lr, lζ⟩
-    have l2 : Tendsto m' (hyperfilter ℕ) (𝓝 (⟨√S, sqrt_pos.2 S0, ζ⟩ : OpenCone L)) :=
-      OpenCone.tendsto_iff.2 ⟨lr', by rw [eζ]; exact lζ'⟩
-    have l3 := l1.dist l2
-    rw [dist_self] at l3
-    exact absurd (ge_of_tendsto l3 (Eventually.of_forall hε)) (not_le.2 ε0)
-  small y := by
-    obtain ⟨r₀, r0, hS⟩ := loc y.dir
-    have hmem : OpenCone.dir ⁻¹' Metric.ball y.dir (min r₀ (R / 2)) ∈ 𝓝 y :=
-      OpenCone.continuous_dir.continuousAt.preimage_mem_nhds
-        (Metric.ball_mem_nhds _ (lt_min r0 (by linarith)))
-    obtain ⟨ρ, ρ0, hρ⟩ := Metric.mem_nhds_iff.1 hmem
-    have near : ∀ u ∈ Metric.ball y ρ, dist u.dir y.dir < r₀ ∧ dist u.dir y.dir < R / 2 :=
-      fun u hu => by
-        have k : dist u.dir y.dir < min r₀ (R / 2) := hρ hu
-        exact lt_min_iff.1 k
-    have pair : ∀ u ∈ Metric.ball y ρ, ∀ v ∈ Metric.ball y ρ, dist u.dir v.dir < R :=
-      fun u hu v hv => by
-        linarith [dist_triangle_right u.dir v.dir y.dir, (near u hu).2, (near v hv).2]
-    refine ⟨ρ, ρ0, pair, fun x hx x' hx' c hc z hz hmid => ?_⟩
-    have hl : dist x.dir x'.dir < π := (pair x hx x' hx').trans_le hR
-    obtain ⟨m, hm, H⟩ := OpenCone.exists_div (T := Metric.ball y.dir r₀) hl (fun s hs => by
-      obtain ⟨p, p1, p2⟩ := hS.seg ⟨x.dir, (near x hx).1⟩ ⟨x'.dir, (near x' hx').1⟩ hl s hs
-      refine ⟨p, p1, p2, fun ω hω => ?_⟩
-      have k := hS.stewart ⟨x.dir, (near x hx).1⟩ ⟨x'.dir, (near x' hx').1⟩ p hl
-        (by unfold Between; rw [p1, p2]; ring) ⟨ω, hω⟩
-      rw [p1, p2] at k
-      exact k) (t := 1 / 2) ⟨by norm_num, by norm_num⟩
-    have e : c = m := by
-      have k := H c (near c hc).1
-      rw [dist_comm c x, hmid.1, hmid.2] at k
-      have k2 : dist c m ^ 2 ≤ 0 := by nlinarith
-      exact dist_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 (le_antisymm k2 (sq_nonneg _)))
-    have k := H z (near z hz).1
-    rw [e]
-    linarith
+  near _ _ huv _ ε0 := OpenCone.near hR hU huv ε0
+  small := OpenCone.small loc R0 hR
 
 end SmoothCAT

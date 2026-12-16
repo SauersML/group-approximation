@@ -14,8 +14,8 @@ import GroupApproximation.SmoothCAT.MetricParts
   expected ones, and its inner product with any other vector is AT LEAST the expected one.
 * `IsHyperbolic.of_cone`: the hyperbolic cone over a CAT(1) space is CAT(-1) (Berestovskii).
 
-With `exists_add` the theorem on cones is plain algebra. No case distinction is needed for segments
-through the apex.
+With `exists_add` the theorem on cones is plain algebra (`cone_unit`, `cone_dist`, `cone_le`).
+No case distinction is needed for segments through the apex.
 -/
 
 open Real
@@ -204,7 +204,7 @@ theorem exists_polar {A B θ : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) (h : 0 < A + B
   have r2 : r ^ 2 = P ^ 2 + Q ^ 2 := by
     rw [hr]
     exact sq_sqrt pos.le
-  have b : -r ≤ P ∧ P ≤ r := abs_le_of_sq_le_sq' (by nlinarith [sq_nonneg Q]) r0.le
+  have b : -r ≤ P ∧ P ≤ r := abs_le_of_sq_le_sq' (by linarith [sq_nonneg Q]) r0.le
   have c : cos (arccos (P / r)) = P / r :=
     cos_arccos (by rw [le_div_iff₀ r0]; linarith) (by rw [div_le_one r0]; exact b.2)
   have s : sin (arccos (P / r)) = Q / r := by
@@ -292,7 +292,7 @@ theorem exists_add {X : Type*} [MetricSpace X] (pi : ∀ x y : X, dist x y ≤ �
         ring
       · rw [dist_comm η ξ, h1, cos_pi]
         ring
-      · nlinarith [mul_nonneg hB (neg_nonneg.2 (opp ω)), mul_nonneg hA (neg_nonneg.2 (opp ω))]
+      · linarith [mul_nonneg hB (neg_nonneg.2 (opp ω)), mul_nonneg hA (neg_nonneg.2 (opp ω))]
     · refine ⟨B - A, η, by linarith, ?_, ?_, ?_, ?_, fun ω _ => ?_⟩
       · rw [h1, cos_pi]
         ring
@@ -302,7 +302,7 @@ theorem exists_add {X : Type*} [MetricSpace X] (pi : ∀ x y : X, dist x y ≤ �
         ring
       · rw [h1, dist_self, cos_zero, cos_pi]
         ring
-      · nlinarith [mul_nonneg hB (neg_nonneg.2 (opp ω)), mul_nonneg hA (neg_nonneg.2 (opp ω))]
+      · linarith [mul_nonneg hB (neg_nonneg.2 (opp ω)), mul_nonneg hA (neg_nonneg.2 (opp ω))]
   · rw [← hθ] at h1
     obtain ⟨r, φ, r0, φ0, φ1, e1, e2, e3⟩ := exists_polar hA hB h h0 h1
     obtain ⟨p, p1, p2, p3⟩ := H (by rwa [← hθ]) φ ⟨φ0, by rwa [← hθ]⟩
@@ -339,6 +339,75 @@ theorem IsSpherical.exists_add {X : Type*} [MetricSpace X] (h : IsSpherical X) (
       rwa [p1, p2] at k) hA hB
   exact ⟨r, ζ, a1, a2, a3, a4, a5, fun ω => a6 ω trivial⟩
 
+/-! ### The algebra of cones
+
+The hyperbolic case is `ε = 1` and the spherical case is `ε = -1`. A segment is cut into two parts.
+The (hyperbolic) sines of the segment and of the two parts are `S`, `S₁`, `S₂`, and the cosines of
+the parts are `c₁`, `c₂`. The distances of the end points from the apex have the cosines `x`, `y`
+and the sines `x'`, `y'`, and `k` is the cosine of the angle at the apex. The point between the two
+parts has the coordinates `(T, ρ)`, where `ρ` is the length of the sum of two vectors of lengths
+`A`, `B` with this angle. -/
+
+section Algebra
+
+variable {ε S S₁ S₂ c₁ c₂ x x' y y' k A B T ρ : ℝ}
+
+/-- The point lies on the model surface. -/
+theorem cone_unit (S0 : 0 < S) (eS : S = S₁ * c₂ + c₁ * S₂) (q₁ : c₁ ^ 2 = 1 + ε * S₁ ^ 2)
+    (q₂ : c₂ ^ 2 = 1 + ε * S₂ ^ 2) (hx : x ^ 2 = 1 + ε * x' ^ 2) (hy : y ^ 2 = 1 + ε * y' ^ 2)
+    (hC : c₁ * c₂ + ε * (S₁ * S₂) = x * y - ε * (x' * y' * k)) (hA : A * S = S₁ * x')
+    (hB : B * S = S₂ * y') (hT : T * S = S₁ * x + S₂ * y)
+    (hρ : ρ ^ 2 = A ^ 2 + B ^ 2 + 2 * A * B * k) : T ^ 2 = 1 + ε * ρ ^ 2 := by
+  have e : S ^ 2 * (T ^ 2 - (1 + ε * ρ ^ 2)) = 0 := by
+    calc S ^ 2 * (T ^ 2 - (1 + ε * ρ ^ 2))
+        = (T * S) ^ 2 - S ^ 2 -
+            ε * ((A * S) ^ 2 + (B * S) ^ 2 + 2 * (A * S) * (B * S) * k) := by
+          rw [hρ]
+          ring
+      _ = S₁ ^ 2 + S₂ ^ 2 + 2 * S₁ * S₂ * (c₁ * c₂ + ε * (S₁ * S₂)) - S ^ 2 := by
+          rw [hT, hA, hB, hC]
+          linear_combination S₁ ^ 2 * hx + S₂ ^ 2 * hy
+      _ = 0 := by
+          rw [eS]
+          linear_combination (-S₁ ^ 2) * q₂ - S₂ ^ 2 * q₁
+  exact sub_eq_zero.1 ((mul_eq_zero.1 e).resolve_left (pow_ne_zero 2 S0.ne'))
+
+/-- The cosine of the distance of the point from the first end point. -/
+theorem cone_dist (S0 : 0 < S) (eS : S = S₁ * c₂ + c₁ * S₂) (q₂ : c₂ ^ 2 = 1 + ε * S₂ ^ 2)
+    (hx : x ^ 2 = 1 + ε * x' ^ 2) (hC : c₁ * c₂ + ε * (S₁ * S₂) = x * y - ε * (x' * y' * k))
+    (hA : A * S = S₁ * x') (hB : B * S = S₂ * y') (hT : T * S = S₁ * x + S₂ * y) :
+    x * T - ε * (x' * (A + B * k)) = c₂ := by
+  refine mul_right_cancel₀ S0.ne' ?_
+  calc (x * T - ε * (x' * (A + B * k))) * S
+      = x * (T * S) - ε * (x' * (A * S + B * S * k)) := by ring
+    _ = S₁ + S₂ * (c₁ * c₂ + ε * (S₁ * S₂)) := by
+        rw [hT, hA, hB, hC]
+        linear_combination S₁ * hx
+    _ = c₂ * S := by
+        rw [eS]
+        linear_combination (-S₁) * q₂
+
+/-- An inequality for inner products with the sum of the two vectors. -/
+theorem cone_le {z c c' q : ℝ} (S0 : 0 < S) (z0 : 0 ≤ z) (hA : A * S = S₁ * x')
+    (hB : B * S = S₂ * y') (h : A * c + B * c' ≤ q) :
+    z * (S₁ * x' * c + S₂ * y' * c') ≤ z * q * S := by
+  have p := mul_le_mul_of_nonneg_left h (mul_nonneg z0 S0.le)
+  calc z * (S₁ * x' * c + S₂ * y' * c')
+      = z * S * (A * c + B * c') := by
+        rw [← hA, ← hB]
+        ring
+    _ ≤ z * S * q := p
+    _ = z * q * S := by ring
+
+/-- In the hyperbolic case the point is not farther from the apex than both end points. -/
+theorem cone_far (S0 : 0 < S) (p₁ : 0 ≤ S₁) (y0 : 0 ≤ y) (conv : S₁ + S₂ ≤ S)
+    (hT : T * S = S₁ * x + S₂ * y) (h : x ≤ y) : T ≤ y := by
+  refine le_of_mul_le_mul_right ?_ S0
+  rw [hT]
+  linarith [mul_le_mul_of_nonneg_left h p₁, mul_le_mul_of_nonneg_left conv y0]
+
+end Algebra
+
 /-! ### Cones -/
 
 /-- **The hyperbolic cone over a CAT(1) space is CAT(-1)** (Berestovskii). `C` is the cone or a ball
@@ -354,18 +423,22 @@ theorem IsHyperbolic.of_cone {L C : Type*} [MetricSpace L] [MetricSpace C] (hL :
   rw [← hl] at hs' ⊢
   obtain ⟨s0, s1⟩ := hs'
   rcases eq_or_lt_of_le (s0.trans s1) with l0 | l0
-  · have s2 : s = 0 := by linarith
+  · have s2 : s = 0 := le_antisymm (s1.trans_eq l0.symm) s0
     refine ⟨x, by rw [dist_self, s2], by rw [← hl, s2, sub_zero], fun z => ?_⟩
     rw [← l0, s2, sub_zero, sinh_zero]
     simp
+  have t0 : 0 ≤ l - s := sub_nonneg.2 s1
   have S0 : 0 < sinh l := sinh_pos_iff.2 l0
   obtain ⟨S, hS⟩ : ∃ S, S = sinh l := ⟨_, rfl⟩
   obtain ⟨S₁, hS₁⟩ : ∃ S₁, S₁ = sinh (l - s) := ⟨_, rfl⟩
   obtain ⟨S₂, hS₂⟩ : ∃ S₂, S₂ = sinh s := ⟨_, rfl⟩
   obtain ⟨c₁, hc₁⟩ : ∃ c₁, c₁ = cosh (l - s) := ⟨_, rfl⟩
   obtain ⟨c₂, hc₂⟩ : ∃ c₂, c₂ = cosh s := ⟨_, rfl⟩
-  have q₁ : c₁ ^ 2 = S₁ ^ 2 + 1 := by rw [hc₁, hS₁, cosh_sq]
-  have q₂ : c₂ ^ 2 = S₂ ^ 2 + 1 := by rw [hc₂, hS₂, cosh_sq]
+  have sq : ∀ a, cosh a ^ 2 = 1 + 1 * sinh a ^ 2 := fun a => by
+    rw [cosh_sq]
+    ring
+  have q₁ : c₁ ^ 2 = 1 + 1 * S₁ ^ 2 := by rw [hc₁, hS₁, sq]
+  have q₂ : c₂ ^ 2 = 1 + 1 * S₂ ^ 2 := by rw [hc₂, hS₂, sq]
   have eS : S = S₁ * c₂ + c₁ * S₂ := by
     have := sinh_add (l - s) s
     rw [sub_add_cancel] at this
@@ -376,22 +449,18 @@ theorem IsHyperbolic.of_cone {L C : Type*} [MetricSpace L] [MetricSpace C] (hL :
     rw [hS₁, hS₂, hc₁, hc₂, this]
   have p₁ : 0 ≤ S₁ := by
     rw [hS₁]
-    exact sinh_nonneg_iff.2 (by linarith)
+    exact sinh_nonneg_iff.2 t0
   have p₂ : 0 ≤ S₂ := by
     rw [hS₂]
     exact sinh_nonneg_iff.2 s0
-  have g₁ : 1 ≤ c₁ := by
-    rw [hc₁]
-    exact one_le_cosh _
-  have g₂ : 1 ≤ c₂ := by
-    rw [hc₂]
-    exact one_le_cosh _
+  have conv : S₁ + S₂ ≤ S := by
+    rw [eS, hc₁, hc₂]
+    exact add_le_add (le_mul_of_one_le_right p₁ (one_le_cosh _))
+      (le_mul_of_one_le_left p₂ (one_le_cosh _))
   rw [← hS] at S0 ⊢
   rw [← hS₁, ← hS₂]
   have hxy := hd x y
   rw [← hl] at hxy
-  have a0 : 0 ≤ sinh (r x) := sinh_nonneg_iff.2 (r0 x)
-  have b0 : 0 ≤ sinh (r y) := sinh_nonneg_iff.2 (r0 y)
   obtain ⟨A, hA⟩ : ∃ A, A = S₁ * sinh (r x) / S := ⟨_, rfl⟩
   obtain ⟨B, hB⟩ : ∃ B, B = S₂ * sinh (r y) / S := ⟨_, rfl⟩
   obtain ⟨T, hT⟩ : ∃ T, T = (S₁ * cosh (r x) + S₂ * cosh (r y)) / S := ⟨_, rfl⟩
@@ -406,57 +475,27 @@ theorem IsHyperbolic.of_cone {L C : Type*} [MetricSpace L] [MetricSpace C] (hL :
     exact div_nonneg (add_nonneg (mul_nonneg p₁ (cosh_pos _).le) (mul_nonneg p₂ (cosh_pos _).le))
       S0.le
   obtain ⟨ρ, ζ, ρ0, e1, -, e2, e3, e4⟩ := hL.exists_add (dir x) (dir y) (A := A) (B := B)
-    (by rw [hA]; exact div_nonneg (mul_nonneg p₁ a0) S0.le)
-    (by rw [hB]; exact div_nonneg (mul_nonneg p₂ b0) S0.le)
+    (by rw [hA]; exact div_nonneg (mul_nonneg p₁ (sinh_nonneg_iff.2 (r0 x))) S0.le)
+    (by rw [hB]; exact div_nonneg (mul_nonneg p₂ (sinh_nonneg_iff.2 (r0 y))) S0.le)
   obtain ⟨k, hk⟩ : ∃ k, k = cos (dist (dir x) (dir y)) := ⟨_, rfl⟩
   rw [← hk] at hxy e1 e2 e3
-  -- the new point lies on the hyperboloid
-  have unit : T ^ 2 = 1 + ρ ^ 2 := by
-    have : S ^ 2 * (T ^ 2 - 1 - ρ ^ 2) = 0 := by
-      have x2 := cosh_sq (r x)
-      have y2 := cosh_sq (r y)
-      calc S ^ 2 * (T ^ 2 - 1 - ρ ^ 2)
-          = (T * S) ^ 2 - S ^ 2 - ((A * S) ^ 2 + (B * S) ^ 2 + 2 * (A * S) * (B * S) * k) := by
-            rw [e1]
-            ring
-        _ = S₁ ^ 2 + S₂ ^ 2 + 2 * S₁ * S₂ * cosh l - S ^ 2 := by
-            rw [T', A', B', hxy]
-            linear_combination S₁ ^ 2 * x2 + S₂ ^ 2 * y2
-        _ = 0 := by
-            rw [ec, eS]
-            linear_combination (-S₁ ^ 2) * q₂ - S₂ ^ 2 * q₁
-    have := (mul_eq_zero.1 this).resolve_left (pow_ne_zero 2 S0.ne')
-    linarith
+  have hC : c₁ * c₂ + 1 * (S₁ * S₂) =
+      cosh (r x) * cosh (r y) - 1 * (sinh (r x) * sinh (r y) * k) := by
+    linear_combination hxy - ec
+  have unit : T ^ 2 = 1 + 1 * ρ ^ 2 :=
+    cone_unit S0 eS q₁ q₂ (sq (r x)) (sq (r y)) hC A' B' T' e1
   have ρs : sinh (arsinh ρ) = ρ := sinh_arsinh ρ
   have ρc : cosh (arsinh ρ) = T := by
-    rw [cosh_arsinh, ← unit, sqrt_sq T0]
+    rw [cosh_arsinh, show 1 + ρ ^ 2 = T ^ 2 by rw [unit, one_mul], sqrt_sq T0]
   have ρ1 : 0 ≤ arsinh ρ := arsinh_nonneg_iff.2 ρ0
   -- it is not farther from the apex than `x` or `y`
-  have far : arsinh ρ ≤ r x ∨ arsinh ρ ≤ r y := by
-    have conv : S₁ + S₂ ≤ S := by
-      rw [eS]
-      nlinarith [mul_nonneg p₁ (sub_nonneg.2 g₂), mul_nonneg p₂ (sub_nonneg.2 g₁)]
-    have le : ∀ u v : ℝ, 0 ≤ u → 0 ≤ v → cosh u ≤ cosh v → u ≤ v := fun u v hu hv h => by
-      rwa [cosh_le_cosh, abs_of_nonneg hu, abs_of_nonneg hv] at h
-    rcases le_total (cosh (r x)) (cosh (r y)) with h | h
-    · right
-      refine le _ _ ρ1 (r0 y) ?_
-      rw [ρc]
-      refine le_of_mul_le_mul_right ?_ S0
-      rw [T']
-      nlinarith [cosh_pos (r y), mul_le_mul_of_nonneg_left h p₁,
-        mul_le_mul_of_nonneg_left conv (cosh_pos (r y)).le]
-    · left
-      refine le _ _ ρ1 (r0 x) ?_
-      rw [ρc]
-      refine le_of_mul_le_mul_right ?_ S0
-      rw [T']
-      nlinarith [cosh_pos (r x), mul_le_mul_of_nonneg_left h p₂,
-        mul_le_mul_of_nonneg_left conv (cosh_pos (r x)).le]
+  have le : ∀ u, T ≤ cosh (r u) → arsinh ρ ≤ r u := fun u h => by
+    rwa [← ρc, cosh_le_cosh, abs_of_nonneg ρ1, abs_of_nonneg (r0 u)] at h
   obtain ⟨w, w1, w2⟩ : ∃ w, r w = arsinh ρ ∧ (arsinh ρ ≠ 0 → dir w = ζ) := by
-    rcases far with h | h
-    · exact hs x _ ρ1 h ζ
-    · exact hs y _ ρ1 h ζ
+    rcases le_total (cosh (r x)) (cosh (r y)) with h | h
+    · exact hs y _ ρ1 (le y (cone_far S0 p₁ (cosh_pos _).le conv T' h)) ζ
+    · exact hs x _ ρ1 (le x (cone_far S0 p₂ (cosh_pos _).le ((add_comm S₂ S₁).trans_le conv)
+        (T'.trans (add_comm _ _)) h)) ζ
   have w3 : ∀ ω, ρ * cos (dist ω (dir w)) = ρ * cos (dist ω ζ) := fun ω => by
     by_cases h : arsinh ρ = 0
     · have : ρ = 0 := by rw [← ρs, h, sinh_zero]
@@ -466,42 +505,18 @@ theorem IsHyperbolic.of_cone {L C : Type*} [MetricSpace L] [MetricSpace C] (hL :
     intro u
     rw [hd u w, w1, ρc, ρs]
     linear_combination (-sinh (r u)) * w3 (dir u)
-  refine ⟨w, ?_, ?_, fun z => ?_⟩
-  · refine cosh_inj_of_nonneg dist_nonneg s0 (mul_right_cancel₀ S0.ne' ?_)
-    rw [dw x, e2, ← hc₂]
-    have x2 := cosh_sq (r x)
-    calc (cosh (r x) * T - sinh (r x) * (A + B * k)) * S
-        = cosh (r x) * (T * S) - sinh (r x) * (A * S + B * S * k) := by ring
-      _ = S₁ + S₂ * cosh l := by
-          rw [T', A', B', hxy]
-          linear_combination S₁ * x2
-      _ = c₂ * S := by
-          rw [ec, eS]
-          linear_combination (-S₁) * q₂
-  · refine cosh_inj_of_nonneg dist_nonneg (by linarith) (mul_right_cancel₀ S0.ne' ?_)
-    rw [dist_comm w y, dw y, e3, ← hc₁]
-    have y2 := cosh_sq (r y)
-    calc (cosh (r y) * T - sinh (r y) * (A * k + B)) * S
-        = cosh (r y) * (T * S) - sinh (r y) * (A * S * k + B * S) := by ring
-      _ = S₁ * cosh l + S₂ := by
-          rw [T', A', B', hxy]
-          linear_combination S₂ * y2
-      _ = c₁ * S := by
-          rw [ec, eS]
-          linear_combination (-S₂) * q₁
-  · have z0 : 0 ≤ sinh (r z) := sinh_nonneg_iff.2 (r0 z)
-    have k1 := mul_le_mul_of_nonneg_left (e4 (dir z)) (mul_nonneg z0 S0.le)
+  refine ⟨w, cosh_inj_of_nonneg dist_nonneg s0 ?_, cosh_inj_of_nonneg dist_nonneg t0 ?_,
+    fun z => ?_⟩
+  · rw [dw x, e2, ← hc₂]
+    linear_combination cone_dist S0 eS q₂ (sq (r x)) hC A' B' T'
+  · rw [dist_comm w y, dw y, e3, ← hc₁]
+    have eS' : S = S₂ * c₁ + c₂ * S₁ := by linear_combination eS
+    have hC' : c₂ * c₁ + 1 * (S₂ * S₁) =
+        cosh (r y) * cosh (r x) - 1 * (sinh (r y) * sinh (r x) * k) := by
+      linear_combination hC
+    linear_combination cone_dist S0 eS' q₁ (sq (r y)) hC' B' A' (T'.trans (add_comm _ _))
+  · have p := cone_le S0 (sinh_nonneg_iff.2 (r0 z)) A' B' (e4 (dir z))
     rw [dist_comm w z, dw z, hd x z, hd y z, dist_comm (dir z) ζ]
-    calc (cosh (r z) * T - sinh (r z) * (ρ * cos (dist ζ (dir z)))) * S
-        = cosh (r z) * (T * S) - sinh (r z) * S * (ρ * cos (dist ζ (dir z))) := by ring
-      _ ≤ cosh (r z) * (T * S) - sinh (r z) * S *
-            (A * cos (dist (dir x) (dir z)) + B * cos (dist (dir y) (dir z))) := by linarith
-      _ = cosh (r z) * (T * S) - sinh (r z) * (A * S * cos (dist (dir x) (dir z)) +
-            B * S * cos (dist (dir y) (dir z))) := by ring
-      _ = S₁ * (cosh (r x) * cosh (r z) - sinh (r x) * sinh (r z) * cos (dist (dir x) (dir z))) +
-            S₂ * (cosh (r y) * cosh (r z) -
-              sinh (r y) * sinh (r z) * cos (dist (dir y) (dir z))) := by
-          rw [T', A', B']
-          ring
+    linear_combination p + cosh (r z) * T'
 
 end SmoothCAT

@@ -96,6 +96,19 @@ theorem le_sq_mul_of_convex {u m m' g : ℝ → ℝ}
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
+/-! The chain rule for maps into any normed space `W`. Below `W` is a space of bilinear maps. There
+the instances are not found on their own, so they are given by hand. -/
+
+theorem hasFDerivAt_along_fst {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] {B : E → W}
+    {B' : E →L[ℝ] W} {p : E × E} (h : HasFDerivAt B B' p.1) :
+    HasFDerivAt (fun q : E × E => B q.1) (B'.comp (ContinuousLinearMap.fst ℝ E E)) p :=
+  h.comp p hasFDerivAt_fst
+
+theorem hasDerivAt_along {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] {B : E → W}
+    {B' : E →L[ℝ] W} {c : ℝ → E} {T : E} {t : ℝ} (h : HasFDerivAt B B' (c t))
+    (dc : HasDerivAt c T t) : HasDerivAt (fun s => B (c s)) (B' T) t :=
+  h.comp_hasDerivAt t dc
+
 /-- The vector field on `U × E` whose integral curves are the geodesics with their velocities. -/
 noncomputable def geoField (Γ : E → E →L[ℝ] E →L[ℝ] E) (p : E × E) : E × E :=
   (p.2, -Γ p.1 p.2 p.2)
@@ -114,7 +127,8 @@ theorem fderiv_geoField {p : E × E} (h : DifferentiableAt ℝ Γ p.1) (q : E ×
       (q.2, -(fderiv ℝ Γ p.1 q.1 p.2 p.2 + Γ p.1 q.2 p.2 + Γ p.1 p.2 q.2)) := by
   have h1 : HasFDerivAt (fun q : E × E => Γ q.1)
       ((fderiv ℝ Γ p.1).comp (ContinuousLinearMap.fst ℝ E E)) p :=
-    h.hasFDerivAt.comp p hasFDerivAt_fst
+    @hasFDerivAt_along_fst E _ _ (E →L[ℝ] E →L[ℝ] E) inferInstance inferInstance Γ _ p
+      h.hasFDerivAt
   have h2 := ((h1.clm_apply hasFDerivAt_snd).clm_apply hasFDerivAt_snd).neg
   have h3 : HasFDerivAt (geoField Γ) _ p := hasFDerivAt_snd.prodMk h2
   rw [h3.fderiv]
@@ -175,7 +189,8 @@ theorem hasDerivAt_inner (h : ChartData U G Γ) {c X Y : ℝ → E} {T X' Y' : E
       (G (c t) (X' + Γ (c t) T (X t)) (Y t) + G (c t) (X t) (Y' + Γ (c t) T (Y t))) t := by
   have dG : HasFDerivAt G (fderiv ℝ G (c t)) (c t) :=
     ((h.smooth_G.contDiffAt (h.isOpen.mem_nhds hc)).differentiableAt one_ne_zero).hasFDerivAt
-  have d1 : HasDerivAt (fun s => G (c s)) (fderiv ℝ G (c t) T) t := dG.comp_hasDerivAt t dc
+  have d1 : HasDerivAt (fun s => G (c s)) (fderiv ℝ G (c t) T) t :=
+    @hasDerivAt_along E _ _ (E →L[ℝ] E →L[ℝ] ℝ) inferInstance inferInstance G _ c T t dG dc
   refine ((d1.clm_apply dX).clm_apply dY).congr_deriv ?_
   simp only [add_apply, map_add, h.compat (c t) hc]
   ring
@@ -401,7 +416,8 @@ theorem jacobi (h : IsGeodesicFlow U G Γ z₀ a b ρ K α D) {z v : E} (hz : z 
       P' + Γ (c t) (T t) (P t) = -chartCurv Γ (c t) (J t) (T t) (T t) := by
     intro t ht
     have dΓ : HasDerivAt (fun s => Γ (c s)) (fderiv ℝ Γ (c t) (T t)) t :=
-      (h.data.differentiableAt_Γ (cU t ht)).hasFDerivAt.comp_hasDerivAt t (dc t ht)
+      @hasDerivAt_along E _ _ (E →L[ℝ] E →L[ℝ] E) inferInstance inferInstance Γ _ c (T t) t
+        (h.data.differentiableAt_Γ (cU t ht)).hasFDerivAt (dc t ht)
     refine ⟨_, (dL t ht).add ((dΓ.clm_apply (dT t ht)).clm_apply (dJ t ht)), ?_⟩
     have s1 := h.data.symm_Γ (c t) (cU t ht)
     simp only [chartCurv, P, add_apply, map_add, map_neg,

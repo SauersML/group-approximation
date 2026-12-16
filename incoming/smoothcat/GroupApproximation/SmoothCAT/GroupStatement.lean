@@ -45,6 +45,17 @@ theorem HasGroupExample.hasExample {n : ℕ} (h : HasGroupExample n) : HasExampl
   obtain ⟨p⟩ : Nonempty M := inferInstance
   exact k5 n M hM p p (MonoidHom.id _) Function.injective_id
 
+/-- What is proved without any hypothesis: there is a closed piecewise linear manifold `M` of dimension `n`
+with a locally CAT(-1) metric, whose universal cover is a complete CAT(-1) space, and the fundamental group of
+`M` forbids nonpositive curvature. Compared with `HasGroupExample`, two things are missing: a smooth structure
+on `M`, and that the boundary at infinity is a sphere. -/
+def HasPLGroupExample (n : ℕ) : Prop :=
+  ∃ (M : Type) (_ : MetricSpace M), HasPLStructure n M ∧
+    CompactSpace M ∧ ConnectedSpace M ∧ IsLocallyCATMinusOne M ∧
+    (∃ (X : Type) (_ : MetricSpace X) (cov : X → M), IsMetricUniversalCover cov ∧
+      IsCAT ℍ X ∧ CompleteSpace X) ∧
+    GroupForbidsNonpositiveCurvature M
+
 /-- The theorem in dimension 4, with the two published theorems of `Assumed.lean` as hypotheses. -/
 def GroupTheorem : Prop :=
   SmoothingOfPLFourManifolds → BoundaryOfCATZeroFourManifold → HasGroupExample 4
