@@ -4,6 +4,7 @@ id: linear-sofic-approximations-regular-on-cyclic-subgroups
 kind: claim
 title: Over every field, a linear sofic group has approximations in which every element g has rank distance 1 - 1/ord(g) from the identity, as in the regular representation; so torsion-free linear sofic groups reach distance 1
 distinct_from:
+  linear-sofic-infinite-order-separation-in-char-p: that has another proof for elements of infinite order in characteristic p, with a bound for single matrices that depends only on p and eps; this gives the exact value for every element over every field.
   linear-sofic-separation-one-half-over-every-field: that gives the uniform constant 1/2 over every field by a short inequality, and says that torsion-free groups are not treated; this gives the exact value for each element, hence 1 for torsion-free groups. The route starts from that claim.
   local-group-systems-obstruct-rank-models: that uses tensor powers and a walk on characters of a finite abelian group to rule out models; this uses a walk on eigenvalues to improve models.
 ---
