@@ -1,6 +1,6 @@
 #!/bin/sh
-# The Cairn 2.13.0 CLI (github.com/SauersML/Cairn), pinned from upstream
-# commit 2e4ab2b143d1ccac0f6c82f88636f26b033b9f58 —
+# The Cairn 2.14.2 CLI (github.com/SauersML/Cairn), pinned from upstream
+# commit 696eca07cb132004c271839c266f00f9235c5b10 —
 # one dependency-free implementation, committed at tools/cairn.py rather than
 # pulled in as a submodule. This launcher contains no Cairn logic.
 # A submodule is empty in every copy of this repo that is not a git clone

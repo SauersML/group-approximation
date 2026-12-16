@@ -78,7 +78,7 @@ mv "$req.tmp" "$req"
 finish_own() {  # print the result recorded for this request and exit with its code
   cat "$req/out" >&2
   local code; code="$(cat "$req/code")"
-  rm -rf "$req"
+  mkdir -p "$state/land-done" && mv "$req" "$state/land-done/" || true
   exit "$code"
 }
 
@@ -87,9 +87,14 @@ echo "waiting for the land lock ($state/land.lock)" >&2
 flock 9
 [ -f "$req/code" ] && finish_own
 
-wt="$(mktemp -d)"; rmdir "$wt"
-cleanup() { git -C "$root" worktree remove --force "$wt" >/dev/null 2>&1 || true; rm -rf "$wt" "$wt.check.log" "$wt.frontier" "$wt.changed"; }
-trap cleanup EXIT
+# One folder per run for logs and scratch files, left where it is. The worktree
+# in it is a full checkout, so git takes that one away again; nothing here uses
+# rm. A state file (sha, code.pending) that no longer holds is emptied, and
+# counts only when it is not empty.
+tmp="$(mktemp -d)"; wt="$tmp/tree0"
+drop_wt() { [ ! -d "$wt" ] || git -C "$root" worktree remove --force "$wt" >/dev/null 2>&1 || echo "temporary worktree left at $wt" >&2; }
+trap drop_wt EXIT
+forget() { [ ! -d "$1" ] || { : >"$1/sha"; : >"$1/code.pending"; }; }  # what an earlier attempt said about a request
 
 # Pending requests, oldest first; our own is always included.
 batch=()
@@ -109,7 +114,7 @@ merge_in() {  # put one request file at path $2, merging main's newer edits inst
   fi
   # The request was copied from some past version of the file: take the one it
   # removes the fewest lines from (newest on ties) as the base of a three-way merge.
-  b="$(mktemp)"
+  b="$tmp/base"
   for c in $(git -C "$wt" log --format=%H -n 30 HEAD -- "$p"); do
     git -C "$wt" show "$c:$p" >"$b" 2>/dev/null || continue
     del="$(diff "$b" "$f" | grep -c '^<' || true)"
@@ -117,17 +122,16 @@ merge_in() {  # put one request file at path $2, merging main's newer edits inst
     [ "$del" = 0 ] && break
   done
   # No history (the file is only in this batch so far): the request's copy wins.
-  [ -n "$best" ] || { rm -f "$b"; cp -a "$f" "$wt/$p"; return 0; }
+  [ -n "$best" ] || { cp -a "$f" "$wt/$p"; return 0; }
   git -C "$wt" show "$best:$p" >"$b"
-  if git merge-file -q -p "$f" "$b" "$wt/$p" >"$wt/$p.merged" 2>/dev/null ||
+  if git merge-file -q -p "$f" "$b" "$wt/$p" >"$tmp/merged" 2>/dev/null ||
     # Both sides only added text at the same spot (typically a new section at the
     # end of a shared root): keep both, the request's first.
     { { git merge-file -q -p --diff3 "$f" "$b" "$wt/$p" 2>/dev/null || true; } |
         awk '/^\|\|\|\|\|\|\| /{inb=1; next} /^=======$/{inb=0} inb{bad=1} END{exit bad}' &&
-      git merge-file -q -p --union "$f" "$b" "$wt/$p" >"$wt/$p.merged" 2>/dev/null; }; then
-    mv "$wt/$p.merged" "$wt/$p"; rm -f "$b"; return 0
+      git merge-file -q -p --union "$f" "$b" "$wt/$p" >"$tmp/merged" 2>/dev/null; }; then
+    cat "$tmp/merged" >"$wt/$p"; return 0
   fi
-  rm -f "$b" "$wt/$p.merged"
   echo "$p changed on $remote/main since this request copied it ($(git -C "$wt" log --format=%h -n 1 HEAD -- "$p")), and the edits conflict: re-copy it from $remote/main, reapply, resubmit" >"$r_cur/out"
   return 1
 }
@@ -145,7 +149,7 @@ copy_in() {  # copy one request's paths into the worktree
   done <"$r/paths"
 }
 
-check() { (cd "$wt" && bin/cairn check >"$wt.check.log" 2>&1); }
+check() { (cd "$wt" && bin/cairn check >"$tmp/check.log" 2>&1); }
 
 reset_wt() { git -C "$wt" reset -q --hard HEAD; git -C "$wt" clean -qfd; }
 
@@ -163,7 +167,7 @@ commit_req() {  # commit one request's paths; prints nothing, sets status files
 
 land_set() {  # check these requests on top of HEAD; commit them if they pass, else bisect
   [ $# = 0 ] && return 0
-  local r h ok=() bad=0
+  local r h ok=() bad=0 frontier=""
   for r in "$@"; do
     if copy_in "$r"; then ok+=("$r"); else { mv "$r/out" "$r/out.pending"; echo 4 >"$r/code.pending"; } 2>/dev/null || true; bad=1; fi
   done
@@ -172,19 +176,18 @@ land_set() {  # check these requests on top of HEAD; commit them if they pass, e
   if check; then
     # Re-apply the requests one at a time (the same merges, in the same order, so
     # the same tree), committing each, so every commit carries only its own edits.
-    [ -f "$wt/research/FRONTIER.md" ] && cp "$wt/research/FRONTIER.md" "$wt.frontier"
+    if [ -f "$wt/research/FRONTIER.md" ]; then cp "$wt/research/FRONTIER.md" "$tmp/frontier"; frontier=1; fi
     reset_wt
     for r in "$@"; do
       copy_in "$r" || true
-      [ -f "$wt.frontier" ] && { cp "$wt.frontier" "$wt/research/FRONTIER.md"; git -C "$wt" add research/FRONTIER.md; }
+      [ -z "$frontier" ] || { cp "$tmp/frontier" "$wt/research/FRONTIER.md"; git -C "$wt" add research/FRONTIER.md; }
       commit_req "$r"; good+=("$r")
     done
-    rm -f "$wt.frontier"
     return 0
   fi
   reset_wt
   if [ $# = 1 ]; then
-    { echo "bin/cairn check failed on origin/main + these paths; nothing pushed"; tail -40 "$wt.check.log"; } >"$1/out.pending"
+    { echo "bin/cairn check failed on origin/main + these paths; nothing pushed"; tail -40 "$tmp/check.log"; } >"$1/out.pending"
     echo 4 >"$1/code.pending"
     return 0
   fi
@@ -202,25 +205,24 @@ disjoint_graph() {  # true if main moved from $1 to $2 without touching the chec
   local r p
   git -C "$root" diff --quiet "$1" "$2" -- tools bin || return 1
   [ -z "$(git -C "$root" diff --name-only --diff-filter=DR "$1" "$2")" ] || return 1
-  git -C "$root" diff --name-only "$1" "$2" >"$wt.changed"
+  git -C "$root" diff --name-only "$1" "$2" >"$tmp/changed"
   for r in "${good[@]}"; do
-    [ -f "$r/sha" ] || continue
+    [ -s "$r/sha" ] || continue
     while IFS= read -r p; do
-      awk -v p="${p%/}" '$0 == p || index($0, p "/") == 1 { hit = 1 } END { exit !hit }' "$wt.changed" && return 1
+      awk -v p="${p%/}" '$0 == p || index($0, p "/") == 1 { hit = 1 } END { exit !hit }' "$tmp/changed" && return 1
     done <"$r/paths"
   done
   return 0
 }
 
 landed="" good=() live=() base="" rebuild=1 checks=0 replays=0
-for r in "${batch[@]}"; do rm -f "$r/sha" "$r/out.pending" "$r/code.pending"; done
+for r in "${batch[@]}"; do forget "$r"; done
 for attempt in $(seq 1 200); do
   if [ "$rebuild" = 1 ]; then
     checks=$((checks + 1))
     [ "$checks" -gt 20 ] && break
     git -C "$root" fetch -q "$remote" main
-    git -C "$root" worktree remove --force "$wt" >/dev/null 2>&1 || true
-    rm -rf "$wt"
+    drop_wt; wt="$tmp/tree$checks"
     base="$(git -C "$root" rev-parse "$remote/main")"
     git -C "$root" worktree add -q --detach "$wt" "$base"
 
@@ -237,18 +239,18 @@ for attempt in $(seq 1 200); do
       # failures, and rebuild only the requests that passed, so a retry costs one
       # check instead of the whole bisection and can win the race against other pushers.
       live=("${good[@]}")
-      for r in "${live[@]}"; do rm -f "$r/sha" "$r/out.pending" "$r/code.pending"; done
+      for r in "${live[@]}"; do forget "$r"; done
     fi
     good=()
     land_set ${live[@]+"${live[@]}"}
 
-    n=0; for r in "${good[@]}"; do [ -f "$r/sha" ] && n=$((n + 1)); done
+    n=0; for r in "${good[@]}"; do [ -s "$r/sha" ] && n=$((n + 1)); done
     if [ "$n" = 0 ]; then landed="none"; break; fi
   fi
 
   # Record every landed sha from the log.
   shas=(); while IFS= read -r s; do shas+=("$s"); done < <(git -C "$wt" rev-list --reverse "$base..HEAD")
-  i=0; for r in "${good[@]}"; do [ -f "$r/sha" ] && { printf '%s\n' "${shas[$i]}" >"$r/sha"; i=$((i + 1)); }; done
+  i=0; for r in "${good[@]}"; do [ -s "$r/sha" ] && { printf '%s\n' "${shas[$i]}" >"$r/sha"; i=$((i + 1)); }; done
   if git -C "$wt" push -q "$remote" HEAD:main; then
     landed="$(git -C "$wt" rev-parse HEAD)"
     break
@@ -259,7 +261,8 @@ for attempt in $(seq 1 200); do
   # once, which wins against pushers far faster than a check. Otherwise rebuild.
   git -C "$root" fetch -q "$remote" main
   new="$(git -C "$root" rev-parse "$remote/main")"
-  if outside_graph "$base" "$new" && git -C "$wt" rebase -q --onto "$new" "$base" >/dev/null 2>&1 &&
+  # rerere would reuse old conflict resolutions unasked: this rebase is clean or it fails.
+  if outside_graph "$base" "$new" && git -c rerere.enabled=false -C "$wt" rebase -q --onto "$new" "$base" >/dev/null 2>&1 &&
     [ "$(git -C "$wt" rev-list --count "$new..HEAD")" = "${#shas[@]}" ]; then
     echo "push rejected (attempt $attempt); main moved outside the graph, replaying on the new $remote/main" >&2
     base="$new" rebuild=0
@@ -272,13 +275,13 @@ for attempt in $(seq 1 200); do
     replays=$((replays + 1))
     git -C "$wt" reset -q --hard "$new"; git -C "$wt" clean -qfd
     base="$new" rebuild=0 again=()
-    for r in "${good[@]}"; do [ -f "$r/sha" ] && again+=("$r"); done
+    for r in "${good[@]}"; do [ -s "$r/sha" ] && again+=("$r"); done
     for r in "${again[@]}"; do
-      rm -f "$r/sha"
+      : >"$r/sha"
       copy_in "$r" || { rebuild=1; break; }
       commit_req "$r"
     done
-    n=0; for r in "${good[@]}"; do [ -f "$r/sha" ] && n=$((n + 1)); done
+    n=0; for r in "${good[@]}"; do [ -s "$r/sha" ] && n=$((n + 1)); done
     [ "$rebuild" = 0 ] && [ "$n" = 0 ] && { landed="none"; break; }
   else
     git -C "$wt" rebase --abort >/dev/null 2>&1 || true
@@ -295,13 +298,13 @@ fi
 
 for r in "${batch[@]}"; do
   [ -d "$r" ] || continue
-  if [ -f "$r/sha" ]; then
+  if [ -s "$r/sha" ]; then
     echo "landed $(cat "$r/sha") on $remote/main" >"$r/out"; echo 0 >"$r/code.tmp"
     rnode="$(cat "$r/node")"
     CAIRN_ROOT="$root" CAIRN_LIVE="$state" CAIRN_AGENT="$(cat "$r/agent")" \
       python3 "$root/tools/cairn_live.py" landed ${rnode:+--node "$rnode"} \
       --text "$(cat "$r/subject") ($(cat "$r/sha"))" >/dev/null 2>&1 || true
-  elif [ -f "$r/code.pending" ]; then
+  elif [ -s "$r/code.pending" ]; then
     mv "$r/out.pending" "$r/out"; mv "$r/code.pending" "$r/code.tmp"
   else
     continue
