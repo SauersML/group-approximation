@@ -79,7 +79,9 @@ So this is what one loses if one looks only at networks with finite models: in t
 
 **Trees** are different again. A typical infinite random *tree* has infinitely many ends, no link can be erased, and it has more than one link per node. The nodes that no single link cuts off form its core, and [each symmetry fixes every node of the core](../research/symmetries-of-typical-random-networks.md). There is no contradiction: infinite trees are a small part of all networks, and what is typical in a small part need not be typical in the whole.
 
-**What we do not know.** Take a typical infinite network, among all with equal rights. Is each of its symmetries a limit of symmetries that move only finitely many nodes? In other words: for each symmetry and each finite set of nodes, is there a symmetry that does the same on this set and moves only finitely many nodes? For a typical member of `S` this is true.
+**What we do not know.** Take a typical infinite network, among all with equal rights. Is each of its symmetries a limit of symmetries that move only finitely many nodes? In other words: for each symmetry and each finite set of nodes, is there a symmetry that does the same on this set and moves only finitely many nodes? For a typical member of `S` this is true: a symmetry carries a finite part that hangs on one link to another such part, and if the two meet, they are equal, because they have the same number of nodes. So one can do the same as the symmetry inside this part, and nothing outside.
+
+**The group of all symmetries** is known better than its elements. [It is amenable for every typical infinite network](../research/typical-networks-have-amenable-symmetry-groups.md), for two different reasons. In `S` it is an increasing union of compact groups. Among all networks it is compact, since all symmetries fix a unique node. If each node has at most three links, it is made of groups of order 2 only.
 
 ## Where it comes from
 
