@@ -38,3 +38,11 @@ By Higman's argument, applied to the `a_i` and to the `b_i`, it has no nontrivia
 * As there, the proof needs `k >= 5`. It says nothing on shorter cycles.
 
 **Literature check.** On 2026-12-15 we looked at this graph and searched the web for soficity of cyclic amalgams, polygonal products and Higman-type groups, and found no earlier statement.
+
+## Attempts
+
+**Drop the condition that `A_3` and `A_5` are solvable (2026-12-15). Open.** The hypotheses alone make all `A_i` amenable, and one would like to need no more.
+- *What was tried.* In Section 1 of the proof the free group `D`, the kernel of the map from the free product of the copies of `N` to their direct sum, is divided by its derived subgroup `D^(j)`. One could divide by another normal subgroup.
+- *Where it breaks.* The subgroup must be invariant under the acting group, must meet the free factor `D_M` in a subgroup that depends only on `M` and the acting group (Lemma 3), must be killed by the fold to `A_3` or `A_5` (statement (1)), and must leave an amenable quotient. Derived subgroups do all this only if the glued group is solvable. Dividing by the common kernel of all
+  folds is invariant and is killed by the fold, but the quotient lies in an infinite power of an amenable group, which need not be amenable.
+- *What would revive it.* For a given amenable group `M`, a rule that assigns to every free group a characteristic subgroup with amenable quotient, compatible with retractions, and small enough to be killed by the maps to `M` that occur here.

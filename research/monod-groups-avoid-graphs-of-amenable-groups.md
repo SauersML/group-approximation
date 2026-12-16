@@ -39,7 +39,7 @@ Let `Hig_m = < a_j (j in Z/m) : [a_(j-1), a_j] = a_j >`.
   products (Ciobanu--Holt--Rees, arXiv:1212.2739, Theorems 1.2 and 1.1), and certain doubles over other groups. For odd `n` these steps never reach a nontrivial quotient of `G_n`. (A graph product over a finite graph with a vertex `v` is an amalgam that maps to the product of the graph product without `v` and
   the vertex group of `v`, injectively on both factors. So `T_n` is closed under graph products, by the last item of the corollary and induction on the number of vertices.) For even `n` this holds as long as `Hig_(n/2)` has only trivial maps to the amenable edge groups that are used. This is true for elementary amenable edge groups: a
   nontrivial finitely generated group has a simple quotient, a finitely generated simple elementary amenable group is finite (Chou, Illinois J. Math. 24 (1980), 396--407), and `Hig_m` has no nontrivial finite quotient (Higman). We do not know it for all amenable groups.
-* This is not evidence that `G_n` is nonsofic. Whether `G_n` is sofic stays open here.
+* This is not evidence that `G_n` is nonsofic. Whether `G_n` is sofic is open; what was tried is recorded in `monod-group-g-n-is-sofic`.
 
 **Credit.** Part 1 is a local form of Monod's proof that `G_n` has no nontrivial Haagerup quotient. Relative property (T) is replaced by the remark that an infinite image of `Z^2` must be faithful. The short proof of part 2 is due to the referee.
 
