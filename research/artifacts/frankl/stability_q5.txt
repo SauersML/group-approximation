@@ -1,0 +1,6 @@
+k=4  x: least loss | 0:0 1:1 2:2 3:4
+   distance to all subcubes: least loss (only losses <= k/2) | 0:0 2:1
+k=8  x: least loss | 0:0 1:2 2:2 3:3 4:4 5:7 6:12
+   distance to all subcubes: least loss (only losses <= k/2) | 0:0 2:2 4:2 6:4
+k=16  x: least loss | 0:0 1:3 2:4 3:5 4:4 5:5 6:7 7:9 8:8
+   distance to all subcubes: least loss (only losses <= k/2) | 0:0 2:3 4:4 6:5 8:4 10:7 12:8

@@ -1,0 +1,13 @@
+n=6 k=16 r=4 mode=1 runs=481 best=0.0000 e=27 (max 32) M=11 set
+n=6 k=16 r=4 mode=0 runs=419 best=1.0000 e=24 (max 32) M=8 set
+n=6 k=8 r=3 mode=1 runs=136 best=0.0000 e=9 (max 12) M=5 set
+n=7 k=16 r=4 mode=1 runs=137 best=0.0000 e=26 (max 32) M=10 set
+n=6 k=32 r=5 mode=1 runs=1233 best=0.0000 e=70 (max 80) M=22 set
+n=6 k=32 r=5 mode=0 runs=1047 best=1.0000 e=80 (max 80) M=32 set
+n=7 k=32 r=5 mode=1 runs=650 best=0.0000 e=67 (max 80) M=19 set
+n=7 k=32 r=5 mode=0 runs=404 best=1.0428 e=67 (max 80) M=19 set
+n=6 k=24 r=5 mode=0 runs=600 best=1.1906 e=52 (max 52) M=24 set
+n=6 k=28 r=5 mode=0 runs=630 best=1.0254 e=60 (max 64) M=20 set
+n=6 k=13 r=4 mode=0 runs=266 best=1.1735 e=18 (max 22) M=8 set
+n=7 k=14 r=4 mode=0 runs=79 best=1.0254 e=23 (max 25) M=10 set
+n=6 k=11 r=4 mode=0 runs=240 best=1.1982 e=16 (max 17) M=9 set
