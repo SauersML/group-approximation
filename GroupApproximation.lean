@@ -5338,6 +5338,9 @@ import GroupApproximation.Manuscript.SimpleKazhdanSofic.CylinderTables
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.KazhdanQuotientExpanders
 import GroupApproximation.Analysis.TwistedGroupVonNeumann
 import GroupApproximation.Analysis.WeaklyRegular
+import GroupApproximation.BieriCentre.Defs
+import GroupApproximation.BieriCentre.FPGroup
+import GroupApproximation.BieriCentre.FPModule
 import GroupApproximation.BieriCentre.Marks
 import GroupApproximation.BieriCentre.Thompson
 import GroupApproximation.BieriCentre.ThompsonMarks
