@@ -53,7 +53,9 @@ They assume that `{1}` is the only *amenable* normal subgroup. By Theorem 1 this
 *What is left of the free group in such cases.* Two things.
 
 - Theorem 2 does not ask for finitely many rules. For every real number `x` with `0 < x < 1` there is a [simple group](../research/simple-torsion-groups-have-every-l2-betti-number.md) with two generators and `β = x` in which every element has finite order (also from this repository; Osin and Thom had simple groups with values close to 1). By Theorem 2 all these groups are C\*-simple, without any free subgroup. (The first C\*-simple groups without free subgroups were found by Olshanskii and Osin, 2014.)
-- Epstein and Monod (arXiv:0811.3422, Theorem 1.1) proved: if `G` is residually finite and `β(G) > 0`, then `G` is not *unitarisable*. This means that `G` acts on some Hilbert space by bounded linear operators with a common bound on their norms, and no change to an equivalent scalar product makes all of them unitary. Every amenable group is unitarisable, and every group that contains a free group with two generators is not. So here a group with `β > 0` behaves as if it had a free subgroup, even if it has none.
+- Epstein and Monod (arXiv:0811.3422, Theorem 1.1) proved: if `G` is residually finite and `β(G) > 0`, then `G` is not *unitarisable*. This means that `G` acts on some Hilbert space by bounded linear operators with a common bound on their norms, and no change to an equivalent scalar product makes all of them unitary. So here a group with `β > 0` behaves as if it had a free subgroup, even if it has none. Today we know that this needs neither finite quotients nor `β > 0`: every group that is not amenable has this property (see below).
+
+*An example of the theorem at work.* There are infinite groups that are finitely presented and residually finite and in which every element has finite order (OpenAI, manuscript of October 2026; the orders are powers of 2). They contain no free subgroup. So by Theorem 3 their number is `0`.
 
 *Backwards?* No. `SL_3(Z)` is finitely presented and residually finite, and it contains `SL_2(Z)`, which contains free groups. But `β = 0`. The stronger conclusion does not work backwards either: take a closed hyperbolic 3-manifold that is a bundle over the circle. Its group is finitely presented, residually finite and hyperbolic, so it is acylindrically hyperbolic. But the group of the fibre is an infinite, finitely generated normal subgroup of infinite index. By Theorem 1, `β = 0`.
 
@@ -77,7 +79,23 @@ The idea is Gaboriau's: he has the same statement for the cost, and uses it for 
 
 - *Finitely many rules, and nothing else.* Is every finitely presented group with `β > 0` acylindrically hyperbolic? This is a question of Osin in the paper cited above. Theorem 3 gives it only for a subgroup of finite index, and only if the group is residually finite. A finitely presented infinite simple group with `β > 0` would answer it with no, because acylindrically hyperbolic groups are never simple ([page](../research/fp-simple-group-with-positive-first-l2-betti-number.md)).
 - *No torsion.* Does every torsion-free group with `β > 0` contain a free group with two generators? Yes under a weak form of the Atiyah conjecture (Peterson and Thom, Corollary 4.4); in general we found no answer ([page](../research/torsion-free-positive-b1-contains-free-subgroup.md)).
-- *Not residually finite.* Is every group with `β > 0` non-unitarisable? This is a special case of a question of Dixmier from 1950, whether every unitarisable group is amenable. The proof of Epstein and Monod uses subgroups of large finite index. We found no answer for groups that have none, but we made only one short search.
+
+## Unitarisable groups: what is known
+
+Is *every* group with `β > 0` non-unitarisable? Yes, and much more is true. (The first version of this page wrongly called this open.) Day and Dixmier showed in 1950 that amenable groups are unitarisable, and Dixmier asked whether there are any others. The steps we found:
+
+| Not unitarisable are ... | Who |
+|---|---|
+| groups that contain a free group with two generators | classical |
+| residually finite groups with `β > 0`; finitely generated residually finite groups of cost `> 1` | Epstein and Monod 2009 |
+| some torsion groups, so groups without free subgroups | Osin 2009, with the criterion of Epstein and Monod |
+| the groups `A ≀ G` with `A` infinite abelian and `G` not amenable | Monod and Ozawa 2010; for every countable `A ≠ 1` and countable `G` Alpeev 2023 |
+| finitely generated groups with an element of infinite order that do not have fixed price one; this includes `β > 0` | Thom 2013, arXiv:1306.0303 |
+| the same with finite subgroups of unbounded order, or with an infinite amenable subgroup, in place of the element of infinite order | Thom, in a remark in the same paper, without a written proof |
+| non-amenable groups with the `M_d`-approximation property for all `d ≥ 2` | Vergara, arXiv:2202.12198 |
+| **all discrete groups that are not amenable** | OpenAI, *Unitarizability implies amenability for discrete groups*, 23 September 2026; the authors report a machine-checked proof in Lean |
+
+The last row contains all the others and answers Dixmier's question. A group with `β > 0` is never amenable, so it is never unitarisable. But this is no longer something that the number knows better than others.
 
 Which heights the dial can take in which class of groups is a different question; see [this table](which-values-can-the-first-l2-betti-number-take.md).
 
@@ -85,4 +103,6 @@ Which heights the dial can take in which class of groups is a different question
 
 A second AI agent read this page twice. It went through the proof of the lemma line by line, and a short program confirmed that neighbours in the ring of six matrices commute. It compared the cited statements with the relevant passages, not the whole papers, of Peterson and Thom, Breuillard et al., Kennedy, Osin (both papers), Lück and Osin, Osin and Thom, Epstein and Monod, Gaboriau (2000), and Bekka, Cowling and de la Harpe. It also read the erratum that corrects Osin's Corollary 1.2. It proposed several changes of wording, and the last of them were made after its second reading. It did not read Cheeger and Gromov, Gaboriau (2002), Margulis, Lackenby, Olshanskii and Osin, or the main paper of Minasyan and Osin. It did not check the proofs behind the linked pages of this repository. On the open questions it made only a few short searches, which found no answer.
 
-**References.** Cheeger and Gromov, Topology 25 (1986). Gaboriau, Invent. Math. 139 (2000) and Publ. Math. IHÉS 95 (2002). Peterson and Thom, arXiv:0708.4327. Breuillard, Kalantar, Kennedy and Ozawa, arXiv:1410.2518. Kennedy, arXiv:1509.01870. Osin, arXiv:1501.03066 and arXiv:0812.2093. Lück and Osin, arXiv:1011.4739. Osin and Thom, arXiv:1108.2411. Minasyan and Osin, arXiv:1310.6289, with erratum arXiv:1711.09486. Epstein and Monod, arXiv:0811.3422. Bekka, Cowling and de la Harpe, Publ. Math. IHÉS 80 (1994). Olshanskii and Osin, *C\*-simple groups without free subgroups*, Groups Geom. Dyn. 8 (2014).
+After these two readings the author added the section on unitarisable groups and the example of October 2026. For them the author read the statements in the papers of Epstein and Monod and of Thom and the introduction of OpenAI's manuscript on unitarisable groups, and took the rows on Osin, Monod and Ozawa, Alpeev and Vergara from that introduction. Of the manuscript of October 2026 only the abstract was read. The Lean proof was not run.
+
+**References.** Cheeger and Gromov, Topology 25 (1986). Gaboriau, Invent. Math. 139 (2000) and Publ. Math. IHÉS 95 (2002). Peterson and Thom, arXiv:0708.4327. Breuillard, Kalantar, Kennedy and Ozawa, arXiv:1410.2518. Kennedy, arXiv:1509.01870. Osin, arXiv:1501.03066 and arXiv:0812.2093. Lück and Osin, arXiv:1011.4739. Osin and Thom, arXiv:1108.2411. Minasyan and Osin, arXiv:1310.6289, with erratum arXiv:1711.09486. Epstein and Monod, arXiv:0811.3422. Thom, arXiv:1306.0303. Monod and Ozawa, arXiv:0902.4585. Vergara, arXiv:2202.12198. OpenAI, *Unitarizability implies amenability for discrete groups* (23 September 2026) and *An infinite finitely presented residually finite 2-group* (5 October 2026), both at github.com/openai/math. Bekka, Cowling and de la Harpe, Publ. Math. IHÉS 80 (1994). Olshanskii and Osin, *C\*-simple groups without free subgroups*, Groups Geom. Dyn. 8 (2014).
