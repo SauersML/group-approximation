@@ -24,5 +24,10 @@ entropy, and Rokhlin entropy does not compute the base entropy of Bernoulli shif
 positive answer would imply Gottschalk's and Kaplansky's conjectures (arXiv:1501.03367). This is the contrapositive, made
 specific.
 
+**A question of Bowen.** L. Bowen, *Examples in the entropy theory of countable group actions* (https://arxiv.org/abs/1704.06349), Question 5:
+"Does the Rokhlin entropy of a principal algebraic action equal the logarithm of the Fuglede-Kadison determinant?" Not over
+every group. Over `U`, the principal algebraic action of `f = 2` is the Bernoulli shift with two symbols. Its Rokhlin entropy is `0`
+by item 3, and the logarithm of the determinant of `2` is `log 2`. For sofic groups this says nothing.
+
 **Not decided here.** Whether Bernoulli shifts over `U` with different base entropies are isomorphic
 (`bernoulli-shift-entropy-classifies-for-every-group`), and whether `h_sup(G_p)` is zero.
