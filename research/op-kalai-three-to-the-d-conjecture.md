@@ -23,6 +23,8 @@ This is Conjecture A in G. Kalai, *The number of faces of centrally-symmetric po
 | invariant under all permutations of the coordinates | all | [[op-kalai-permutation-polytopes]] (proved here; no earlier result found) |
 | invariant under a reflection group that acts irreducibly on a hyperplane | all | [[op-kalai-mirror-axis]] (proved here; no earlier result found) |
 
+**More than `3^d`.** For an irreducible group of mirrors the exact least number of faces is in [[op-fewest-faces-with-given-mirrors]]. For centrally symmetric polytopes in dimension at least 2 it is `3^d` only for the types `B_d`, `D_d` and `A_3`.
+
 **Stronger statements that fail.** Kalai's Conjectures B and C in the same paper compare finer face numbers with those of Hanner polytopes. B is false from `d = 5` on and C from `d = 4` on (Sanyal–Werner–Ziegler).
 
 **The flag version** asks for at least `2^d d!` complete flags. By Winter, https://arxiv.org/abs/2610.09990, Corollary 1.2, it follows from Mahler's conjecture for centrally symmetric bodies, for which OpenAI announced a proof on 6 October 2026 (cited there). We know of no way from flags to the number of faces.
