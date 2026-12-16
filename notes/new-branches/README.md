@@ -7,6 +7,7 @@ Short invitations to new questions that came out of this project.
 | [price.pdf](price.pdf), [price.tex](price.tex), [corners.tex](corners.tex) | **The price of copying.** How many letters does a group need to do the same thing in N places at once? Two pages with pictures: the question, why some spaces force a price, why cheap copies matter for imitation by matrices, and five open questions |
 | [life-after-sofic.md](life-after-sofic.md) | How do we study infinite groups that cannot be approximated? |
 | [typical-groups.md](typical-groups.md) | What does the typical group do? |
+| [degrees-of-approximability.md](degrees-of-approximability.md) | If finite things cannot imitate a group, what else is needed? |
 | [laws-of-finiteness.md](laws-of-finiteness.md) | Which laws do finite systems obey that some infinite groups break, and can they be listed? |
 
 ## The price of copying
