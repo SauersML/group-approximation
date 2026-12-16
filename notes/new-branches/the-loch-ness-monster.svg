@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="A long tube, closed on the left, going on without end to the right, with a handle hole in every part. Three rings of the tube are coloured and carry one, two and three marks">
+<rect width="900" height="330" fill="#ffffff"/>
+<path d="M130,70 L250,70 A16,70 0 0 1 250,210 L130,210 A16,70 0 0 0 130,70 Z" fill="#dce9f7"/>
+<path d="M310,70 L490,70 A16,70 0 0 1 490,210 L310,210 A16,70 0 0 0 310,70 Z" fill="#dce9f7"/>
+<path d="M550,70 L790,70 A16,70 0 0 1 790,210 L550,210 A16,70 0 0 0 550,70 Z" fill="#dce9f7"/>
+<path d="M850,70 L110,70 A70,70 0 0 0 110,210 L850,210" fill="none" stroke="#1f3a5f" stroke-width="3"/>
+<path d="M130,70 A16,70 0 0 1 130,210" fill="none" stroke="#1f3a5f" stroke-width="2"/>
+<path d="M130,70 A16,70 0 0 0 130,210" fill="none" stroke="#1f3a5f" stroke-width="1.3" stroke-dasharray="4 4"/>
+<path d="M250,70 A16,70 0 0 1 250,210" fill="none" stroke="#1f3a5f" stroke-width="2"/>
+<path d="M250,70 A16,70 0 0 0 250,210" fill="none" stroke="#1f3a5f" stroke-width="1.3" stroke-dasharray="4 4"/>
+<path d="M310,70 A16,70 0 0 1 310,210" fill="none" stroke="#1f3a5f" stroke-width="2"/>
+<path d="M310,70 A16,70 0 0 0 310,210" fill="none" stroke="#1f3a5f" stroke-width="1.3" stroke-dasharray="4 4"/>
+<path d="M490,70 A16,70 0 0 1 490,210" fill="none" stroke="#1f3a5f" stroke-width="2"/>
+<path d="M490,70 A16,70 0 0 0 490,210" fill="none" stroke="#1f3a5f" stroke-width="1.3" stroke-dasharray="4 4"/>
+<path d="M550,70 A16,70 0 0 1 550,210" fill="none" stroke="#1f3a5f" stroke-width="2"/>
+<path d="M550,70 A16,70 0 0 0 550,210" fill="none" stroke="#1f3a5f" stroke-width="1.3" stroke-dasharray="4 4"/>
+<path d="M790,70 A16,70 0 0 1 790,210" fill="none" stroke="#1f3a5f" stroke-width="2"/>
+<path d="M790,70 A16,70 0 0 0 790,210" fill="none" stroke="#1f3a5f" stroke-width="1.3" stroke-dasharray="4 4"/>
+<path d="M63,140 Q82,125 101,140 Q82,155 63,140 Z" fill="#ffffff" stroke="none"/>
+<path d="M55,134 Q82,161 109,134" fill="none" stroke="#1f3a5f" stroke-width="2.6"/>
+<path d="M63,140 Q82,125 101,140" fill="none" stroke="#1f3a5f" stroke-width="2.6"/>
+<path d="M181,140 Q200,125 219,140 Q200,155 181,140 Z" fill="#ffffff" stroke="none"/>
+<path d="M173,134 Q200,161 227,134" fill="none" stroke="#1f3a5f" stroke-width="2.6"/>
+<path d="M181,140 Q200,125 219,140" fill="none" stroke="#1f3a5f" stroke-width="2.6"/>
+<path d="M356,140 Q375,125 394,140 Q375,155 356,140 Z" fill="#ffffff" stroke="none"/>
+<path d="M348,134 Q375,161 402,134" fill="none" stroke="#1f3a5f" stroke-width="2.6"/>
+<path d="M356,140 Q375,125 394,140" fill="none" stroke="#1f3a5f" stroke-width="2.6"/>
+<path d="M431,140 Q450,125 469,140 Q450,155 431,140 Z" fill="#ffffff" stroke="none"/>
+<path d="M423,134 Q450,161 477,134" fill="none" stroke="#1f3a5f" stroke-width="2.6"/>
+<path d="M431,140 Q450,125 469,140" fill="none" stroke="#1f3a5f" stroke-width="2.6"/>
+<path d="M596,140 Q615,125 634,140 Q615,155 596,140 Z" fill="#ffffff" stroke="none"/>
+<path d="M588,134 Q615,161 642,134" fill="none" stroke="#1f3a5f" stroke-width="2.6"/>
+<path d="M596,140 Q615,125 634,140" fill="none" stroke="#1f3a5f" stroke-width="2.6"/>
+<path d="M661,140 Q680,125 699,140 Q680,155 661,140 Z" fill="#ffffff" stroke="none"/>
+<path d="M653,134 Q680,161 707,134" fill="none" stroke="#1f3a5f" stroke-width="2.6"/>
+<path d="M661,140 Q680,125 699,140" fill="none" stroke="#1f3a5f" stroke-width="2.6"/>
+<path d="M726,140 Q745,125 764,140 Q745,155 726,140 Z" fill="#ffffff" stroke="none"/>
+<path d="M718,134 Q745,161 772,134" fill="none" stroke="#1f3a5f" stroke-width="2.6"/>
+<path d="M726,140 Q745,125 764,140" fill="none" stroke="#1f3a5f" stroke-width="2.6"/>
+<path d="M819,140 Q838,125 857,140 Q838,155 819,140 Z" fill="#ffffff" stroke="none"/>
+<path d="M811,134 Q838,161 865,134" fill="none" stroke="#1f3a5f" stroke-width="2.6"/>
+<path d="M819,140 Q838,125 857,140" fill="none" stroke="#1f3a5f" stroke-width="2.6"/>
+<circle cx="84" cy="102" r="5" fill="#c0392b"/>
+<circle cx="200" cy="180" r="8" fill="#c0392b"/>
+<circle cx="375" cy="180" r="8" fill="#c0392b"/>
+<rect x="443" y="173" width="15" height="15" fill="#c0392b"/>
+<circle cx="615" cy="180" r="8" fill="#c0392b"/>
+<rect x="673" y="173" width="15" height="15" fill="#c0392b"/>
+<path d="M745,171 l9,16 l-18,0 z" fill="#c0392b"/>
+<text x="868" y="148" font-size="26" fill="#1f3a5f">...</text>
+<text x="198" y="246" font-size="17" text-anchor="middle" fill="#111">ring 1</text>
+<text x="408" y="246" font-size="17" text-anchor="middle" fill="#111">ring 2</text>
+<text x="678" y="246" font-size="17" text-anchor="middle" fill="#111">ring 3</text>
+<text x="40" y="38" font-size="18" fill="#111">One end, and handles without end</text>
+<text x="40" y="296" font-size="17" fill="#111">Ring 1 has one place for a vote, ring 2 has two, ring 3 has three, and so on.</text>
+</svg>
