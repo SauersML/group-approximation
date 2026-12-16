@@ -23,8 +23,14 @@ This is Theorem 1 of `research/artifacts/two-tapes-illustrated/ideal.tex`.
 - `J` = sequences that tend to zero in operator norm: `2V` is not MF, where MF means that the group embeds in the unitary group of a norm corona of matrices, with no condition on traces.
 - `J` = sequences that tend to zero in normalized Hilbert--Schmidt norm: `2V` is not hyperlinear, and so not sofic.
 
-**How far it was checked: one of three reviews done.** A result of this weight needs three independent reviews here; two more are under way (15 December 2026). One AI agent has refereed exactly this text and found it correct, except for the figures, which it did not check: `research-reviews/two-tapes-illustrated-ideal.md`.
-No human expert has checked it. The Lean version is not finished: `GroupApproximation/TwoTapes/` contains lemmas of the proof, but the theorem itself is not proved there (15 December 2026).
+**How far it was checked: three of three reviews done (16 December 2026).** Three AI agents have refereed exactly this text, separately, and each found it correct. None of them found a gap. The figures were not checked.
+- `research-reviews/two-tapes-illustrated-ideal.md`: line by line. This reader had seen the text and neighbouring files before.
+- `research-reviews/two-tapes-illustrated-ideal-second.md`: line by line and blind, with every step derived again and explicit constants.
+- `research-reviews/two-tapes-illustrated-ideal-third.md`: blind, by attack. It runs the argument on Thompson's group `V`, on infinite-dimensional representations, on sofic pieces of `2V` and on ideals that are not closed, and names the line that stops each attack.
+
+All three are AI agents of this program, so they may share a blind spot. No human expert has checked the proof. The Lean version is not finished: `GroupApproximation/TwoTapes/` contains lemmas of the proof, but the theorem itself is not proved there.
+
+**Where finite matrix size enters.** At one essential place: a set of covariances is compact, and this picks the side of the square whose predictions win. For the regular representation of `2V` that step fails, as it must, because this representation is faithful.
 
 **What is not claimed.** Nothing is said about invertible matrices that are not unitary, or about Thompson's group `V`, which uses one tape. This is not a priority claim. For `nV` with `n` large,
 Sauer and Schesler, with an appendix by Fournier-Facio, prove that the group is not MF, not hyperlinear and not sofic: https://arxiv.org/abs/2610.09524v2, Theorem 1.4.
