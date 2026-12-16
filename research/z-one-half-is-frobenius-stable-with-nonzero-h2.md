@@ -6,6 +6,13 @@ title: The residually finite abelian group Z[1/2] is stable in every bi-invarian
 distinct_from:
   rf-frobenius-stable-kazhdan-group-without-t2: that is a finitely presented group with property (T) and uses the theorem of Bader--Lubotzky--Sauer--Weinberger; this is an elementary example that is not finitely generated and does not have (T).
 ---
+**First of all: with degree one included, the integers already answer Question E.** Question E of F. Fournier-Facio,
+arXiv:2512.09180v2, asks for a (finitely presented) residually finite Frobenius stable group that does not have `(T_2)`.
+In the definition of Bader and Sauer (arXiv:2308.06517, Definition 1.1) `(T_2)` asks that the cohomology in degrees 1 and 2
+vanishes for unitary representations without invariant vectors. So it implies Kazhdan's property (T). The group `Z` is finitely
+presented, residually finite and free, hence Frobenius stable, and it does not have (T). In this reading the question has
+that easy answer. This page is about the harder reading, in which the cohomology in degree 2 itself must not vanish.
+
 **Statement.** Let `A = Z[1/2]` as an additive group.
 
 1. `A` is residually finite.
@@ -18,10 +25,9 @@ distinct_from:
 So a residually finite Frobenius stable group can have nonzero second cohomology in a unitary
 representation without invariant vectors.
 
-**Relation to a printed question.** F. Fournier-Facio, arXiv:2512.09180v2, Question E, asks for a
-(finitely presented) residually finite Frobenius stable group that does not have `(T_2)`. The group
-`A` answers only the version without "finitely presented", since it is not finitely generated. It
-fails `(T_2)` in degree 2 and not only in degree 1. The finitely presented answer with (T) is
+**Relation to the printed question.** In the harder reading the group `A` answers only the version of
+Question E without "finitely presented", since it is not finitely generated. It fails `(T_2)` in degree 2 and not
+only in degree 1. The finitely presented answer with (T) is
 `rf-frobenius-stable-kazhdan-group-without-t2`. We found no earlier answer in arXiv, Semantic
 Scholar, OpenAlex and web searches on 2026-12-15.
 
