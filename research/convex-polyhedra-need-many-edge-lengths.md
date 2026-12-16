@@ -21,7 +21,10 @@ So the smallest number of edge lengths with which a polyhedral graph can be real
 |---|---|---|
 | Two lengths are enough for infinitely many convex polyhedra, for example bipyramids, so many vertices alone do not force many lengths | known | discussed in Eppstein's paper, Sections 1 and 5 |
 | Three lengths can be necessary: `K^i G` has no convex realization with only isosceles faces if `i` is large | Eppstein | the paper above, Section 3 and Section 6 |
+| In every convex realization of `K^i G`, `i` large, some face is almost flat against its three neighbours, and everything that later steps put on this face stays almost flat | Eppstein | the paper above, Section 3, Lemmas 3 and 4 |
 | `K^m G` needs at least `m/2` lengths, so no fixed number is enough | this page | [[convex-polyhedra-need-many-edge-lengths-proof]] |
+
+The two lemmas in the third line are the nearest step towards an answer that we know. Together with a count of ranks like the one in our proof they should also show that no fixed number is enough; we have not written this out. The proof on this page does not use them, and it gives the number `m/2`.
 
 We found no earlier answer (searches on 2026-12-16: this graph, web, arXiv and Zenodo through web search, work citing Eppstein's paper as far as the search showed it; no complete citation list was seen).
 
