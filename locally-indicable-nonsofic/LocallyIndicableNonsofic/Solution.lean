@@ -9,11 +9,13 @@ public import LocallyIndicableNonsofic.Defs
 public import LocallyIndicableNonsofic.FirstGroup.Main
 
 /-!
-# Proof of the statement in `LocallyIndicableNonsofic/Challenge.lean`
+# Proofs of the two statements in `LocallyIndicableNonsofic/Challenge.lean`
 
-`FirstGroup.exists_group` gives a finitely generated group that is locally indicable, with an element `c ≠ 1` that goes close to
-`1` in every good enough approximate representation by unitary matrices. `Compare.lean` translates this into the definitions of
-the statement, which are repeated in `Defs.lean` byte for byte.
+`FreeCopies.central_to_one` says that the central element goes close to `1` in every good enough approximate representation by
+unitary matrices.  `Compare.lean` translates this into the definitions of the statement, and the test follows.
+
+`FirstGroup.exists_group` gives a finitely generated, left-orderable, locally indicable group with the data `FreeCopies` and a
+central element that is not `1`.  By the test it is not hyperlinear.
 -/
 
 @[expose] public section
@@ -22,15 +24,21 @@ set_option autoImplicit false
 
 namespace LocallyIndicableNonsofic
 
-/-- There is a finitely generated locally indicable group that is not hyperlinear, and so not
-sofic. In particular, locally indicable groups need not be sofic. -/
+/-- **A test for groups that are not hyperlinear.** A group with the data `FreeCopies` is not
+hyperlinear, and so not sofic, unless its central element is `1`. -/
+theorem not_isHyperlinear_of_freeCopies (G : Type) [Group G] (H : FreeCopies G)
+    (hc : H.central ≠ 1) : ¬ IsHyperlinear G ∧ ¬ IsSofic G := by
+  have hG : ¬ IsHyperlinear G := not_isHyperlinear_of_central hc fun ε hε => H.central_to_one hε
+  exact ⟨hG, fun hs => hG (isHyperlinear_of_isSofic hs)⟩
+
+/-- There is a finitely generated group that is left-orderable and locally indicable, but not
+hyperlinear, and so not sofic. -/
 theorem main_result :
-    ∃ (G : Type) (_ : Group G),
-      Group.FG G ∧ IsLocallyIndicable G ∧ ¬ IsHyperlinear G ∧ ¬ IsSofic G := by
-  obtain ⟨G, inst, c, hfg, -, hind, hc, h⟩ := FirstGroup.exists_group
-  have hG : ¬ IsHyperlinear G := not_isHyperlinear_of_central hc h
-  refine ⟨G, inst, hfg, fun H h1 h2 => ?_, hG, fun hs => hG (isHyperlinear_of_isSofic hs)⟩
-  obtain ⟨χ, hχ⟩ := hind H h1 h2
+    ∃ (G : Type) (_ : Group G), Group.FG G ∧ IsLeftOrderable G ∧ IsLocallyIndicable G ∧
+      ¬ IsHyperlinear G ∧ ¬ IsSofic G := by
+  obtain ⟨G, inst, H, hfg, hord, hind, hc⟩ := FirstGroup.exists_group
+  refine ⟨G, inst, hfg, hord, fun K h1 h2 => ?_, not_isHyperlinear_of_freeCopies G H hc⟩
+  obtain ⟨χ, hχ⟩ := hind K h1 h2
   exact exists_surjective χ hχ
 
 end LocallyIndicableNonsofic

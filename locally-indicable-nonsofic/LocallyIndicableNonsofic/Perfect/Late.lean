@@ -18,7 +18,7 @@ as in `Rooms`: the rooms `0, …, n - 1` are for the copies, and the rooms `n, �
 rooms do not exist (`Rooms.contradiction`).
 
 * `Copying.near_seen`: seen from the room `i`, in either direction, a program is close to its copy in the room `i`;
-* `Copying.exists_rooms`: all fields of `Rooms` at once.  The order of the choices is that of the text: `K`, then the
+* `Copying.exists_rooms`: all fields of `Rooms` at once.  The numbers are chosen in this order: `K`, then the
   number of rooms, then `C`, then the quality of the model;
 * `Copying.away`: so `c` stays away from `ω`, by a distance that depends only on the group and on `ω`.
 -/

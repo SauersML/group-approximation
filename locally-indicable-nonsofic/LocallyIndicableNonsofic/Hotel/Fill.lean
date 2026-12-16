@@ -11,7 +11,7 @@ public import Mathlib
 /-!
 # Filling up
 
-This is Lemma "fill" of the text.  A bounded symmetric list `Z` is made full by one more matrix,
+A bounded symmetric list `Z` is made full by one more matrix,
 `root η M = √(1 - (1 - η) M)` with `M = ∑ z* z`; the result is `fill η Z`.
 
 * `full_fill`, `lsym_fill`: it is full and symmetric;

@@ -16,7 +16,7 @@ each subgroup that contains these elements (`FreeCopies.restrict`), for instance
 
 @[expose] public section
 
-namespace LocallyIndicableNonsofic.Perfect.FreeCopies
+namespace LocallyIndicableNonsofic.FreeCopies
 
 variable {G : Type} [Group G] (H : FreeCopies G)
 
@@ -60,4 +60,4 @@ def restrict (K : Subgroup G) (hA : H.A ≤ K) (hσ : H.swap ∈ K) (hp : ∀ k,
 
 end
 
-end LocallyIndicableNonsofic.Perfect.FreeCopies
+end LocallyIndicableNonsofic.FreeCopies

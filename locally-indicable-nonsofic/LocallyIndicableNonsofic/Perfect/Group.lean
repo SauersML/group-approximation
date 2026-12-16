@@ -17,7 +17,7 @@ outside, and `copy k a = p k * (σ⁻¹ * a * σ) * (p k)⁻¹` is the copy in t
 
 No element is supposed to have finite order.
 
-The rest of the file has the consequences 1 to 4 of the text: copies in different rooms commute;
+The rest of the file has four consequences: copies in different rooms commute;
 `rest k b = inf b * (room k b)⁻¹` (all rooms but room `k`) is a homomorphism and commutes with everything in
 room `k`; the check of a room sees the switch of this room and no other; and from both sides of the mirror, that
 is, for `σ` and for `σ⁻¹`, a program looks like its copy.

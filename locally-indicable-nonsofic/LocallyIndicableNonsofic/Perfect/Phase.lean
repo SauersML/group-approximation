@@ -15,11 +15,9 @@ The switches `x e` and the checks `w e` are any unitary matrices, and `w e * x e
 * `IsHalf P`: `P = (1 + W) / 2` for a unitary `W`.  Such a matrix is not a projection, but by the parallelogram identity
   `|M P| ^ 2 + |M (1 - P)| ^ 2 = |M| ^ 2` (`IsHalf.split`), and this is all we need;
 * `sum_ask`, `ask_mul`, `ask_near`: the lemmas about the questions `ask` for such matrices;
-* `phaseCut`: the list `H'` of the text, in which the switches are told apart without errors;
+* `phaseCut`: a list `H'` close to `YYYQYYY`, in which the switches are told apart without errors;
 * `notice_phase`: the proposition, `m_Y(YYYQYYY) ≥ 5/8 - κ - 7 δ` with `κ = 12 / (N |1 - ω| ^ 2)` and
   `δ = 7 N ε / |1 - ω| ≤ 1`, when `Q` is the mixture of the switches `x e`.
-
-The text has the adjoints of the matrices `P` in the definition of `H'`; the proof works for both.
 -/
 
 @[expose] public section
@@ -156,7 +154,7 @@ theorem around1_smul (ω : ℂ) (x : Mat d) (Y : ι → Mat d) : around1 (ω •
 
 /-! ### The list with the errors removed -/
 
-/-- The list `H'` of the text: the member `y x_β p` of `YYYQYYY` is replaced by
+/-- The list `H'`, in which the switches are told apart without errors: the member `y x_β p` of `YYYQYYY` is replaced by
 `ν⁻¹ P_1 ⋯ P_{β-1} (1 - P_β) (y x_β p)`. -/
 def phaseCut (ν : ℂ) (v : ι → Mat d) (x w : Fin N → UMat d) :
     Fin N × (((ι × ι) × ι) × ((ι × ι) × ι)) → Mat d :=
@@ -273,7 +271,7 @@ theorem phaseCut_fine (hv : IsOrth v a) (ν : ℂ) (x w : Fin N → UMat d) (h :
         mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left h6 (mul_nonneg zero_le_three hah)) hN
     _ = 3 * ‖ν⁻¹‖ ^ 2 / N * a h * fsq M := by ring
 
-/-- (d) of the text, for lists of norm at most `2`. -/
+/-- The score is Lipschitz in the list: `|m(D) - m(E)| ≤ 4 |D - E|` for lists of norm at most `2`. -/
 theorem sc_lip_two (hv : IsOrth v a) {D E : κ → Mat d} (hD : lnorm D ≤ 2) (hE : lnorm E ≤ 2) :
     sc v a (cov D) ≤ sc v a (cov E) + 4 * d * lnorm (D - E) := by
   have key : ∀ {Z : κ → Mat d}, lnorm Z ≤ 2 → fsq (colMat Z) ≤ 2 ^ 2 * d := fun {Z} hZ => by

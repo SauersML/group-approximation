@@ -14,9 +14,9 @@ public import Mathlib
 `v` is an orthogonal list with squared norms `a`; norms are plain, so probabilities are multiplied by `d`.
 A row `l, j, i, h` is good if one of the pieces `v l`, `v j`, `v i` is at most as large as `v h`.
 
-* `five_eighths_le`: a row is good with probability at least `5/8` (Step 1 of the text);
-* `sum_low_le`: for each `h`, the products `v l * v j * v i` of the good rows are finely cut, compared with `v h`
-  (from Step 2 of the text).
+* `five_eighths_le`: a row is good with probability at least `5/8`;
+* `sum_low_le`: for each `h`, the products `v l * v j * v i` of the good rows are finely cut, compared with `v h`:
+  for each matrix `M` the sum of `|M z| ^ 2` over these products `z` is at most `3 * a h * |M| ^ 2`.
 -/
 
 @[expose] public section

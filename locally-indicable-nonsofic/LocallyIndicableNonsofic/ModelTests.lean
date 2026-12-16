@@ -13,7 +13,7 @@ import Mathlib.Data.ZMod.Basic
 
 Each definition of the shared block is tried on objects where the answer is known, so that a definition that is accidentally
 always true or always false is caught. A case where `IsSofic` and `IsHyperlinear` fail is the main theorem itself. Nothing here
-is part of the compared statement.
+is part of the compared statements.
 -/
 
 set_option autoImplicit false
@@ -39,6 +39,24 @@ theorem not_isLocallyIndicable_of_finite (G : Type) [Group G] [Finite G] [Nontri
 
 /-- The group with two elements is not locally indicable. -/
 example : ¬ IsLocallyIndicable (Multiplicative (ZMod 2)) := not_isLocallyIndicable_of_finite _
+
+/-! ### Left-orderable -/
+
+/-- The group `ℤ` is left-orderable. -/
+example : IsLeftOrderable (Multiplicative ℤ) := Orders.tame_int.1
+
+/-- A finite group with more than one element is not left-orderable: the largest element cannot be moved. -/
+theorem not_isLeftOrderable_of_finite (G : Type) [Group G] [Finite G] [Nontrivial G] : ¬ IsLeftOrderable G := by
+  rintro ⟨o, h⟩
+  obtain ⟨m, hm⟩ : ∃ m : G, ∀ x, x ≤ m := Finite.exists_max (fun x : G => x)
+  obtain ⟨a, ha⟩ := exists_ne (1 : G)
+  have h1 : a⁻¹ * (a * m) ≤ a⁻¹ * m := h a⁻¹ (a * m) m (hm (a * m))
+  rw [inv_mul_cancel_left] at h1
+  have h2 : a⁻¹ * m = 1 * m := (le_antisymm (hm (a⁻¹ * m)) h1).trans (one_mul m).symm
+  exact ha (inv_eq_one.1 (mul_right_cancel h2))
+
+/-- The group with two elements is not left-orderable. -/
+example : ¬ IsLeftOrderable (Multiplicative (ZMod 2)) := not_isLeftOrderable_of_finite _
 
 /-! ### The two distances -/
 
@@ -83,6 +101,53 @@ theorem isSofic_of_finite (G : Type) [Group G] [Finite G] : IsSofic G := by
 /-- The group with two elements is sofic and hyperlinear. -/
 example : IsSofic (Multiplicative (ZMod 2)) ∧ IsHyperlinear (Multiplicative (ZMod 2)) :=
   ⟨isSofic_of_finite _, isHyperlinear_of_isSofic (isSofic_of_finite _)⟩
+
+/-! ### The data of the test -/
+
+/-- Every group has the data in which everything is trivial. Then the central element is `1`, so the test needs the hypothesis that
+it is not. -/
+example (G : Type) [Group G] : ∃ H : FreeCopies G, H.central = 1 := by
+  have h1 : ∀ (x : G) (a : (⊥ : Subgroup G)), Commute x (a : G) := fun x a => by
+    rw [Subgroup.mem_bot.1 a.2]
+    exact Commute.one_right x
+  have h2 : ∀ a : (⊥ : Subgroup G), a ∈ ⁅(⊤ : Subgroup (⊥ : Subgroup G)), (⊤ : Subgroup (⊥ : Subgroup G))⁆ := fun a => by
+    rw [Subsingleton.elim a 1]
+    exact Subgroup.one_mem _
+  refine ⟨{
+    A := ⊥
+    finGen := (Subgroup.fg_iff _).2 ⟨∅, Subgroup.closure_empty, Set.finite_empty⟩
+    P := (⊥ : Subgroup G)
+    incl := MonoidHom.id _
+    incl_mem := fun a => h2 _
+    Room := ℕ
+    copy := fun _ => MonoidHom.id _
+    everywhere := MonoidHom.id _
+    swap := 1
+    carry := fun _ => 1
+    switch := 1
+    check := 1
+    central := 1
+    central_comm := fun g => Commute.one_left g
+    swap_sq_comm := fun a => h1 _ a
+    outside_comm := fun a _ => (h1 _ a).symm
+    switch_comm := fun a => (h1 _ a).symm
+    check_switch := by simp
+    carry_copy := fun _ _ => by simp
+    carry_comm := fun _ _ _ _ => h1 _ _
+    copy_comm := fun _ _ _ _ _ => h1 _ _
+    everywhere_comm := fun _ _ _ => h1 _ _ }, rfl⟩
+
+/-- In a finite group the central element of such data is always `1`. -/
+example (G : Type) [Group G] [Finite G] (H : FreeCopies G) : H.central = 1 := by
+  by_contra h
+  exact (not_isHyperlinear_of_freeCopies G H h).2 (isSofic_of_finite G)
+
+/-- There are data with a central element that is not `1`. -/
+example : ∃ (G : Type) (_ : Group G) (H : FreeCopies G), H.central ≠ 1 := by
+  obtain ⟨G, inst, H, -, -, -, h⟩ := FirstGroup.exists_group
+  exact ⟨G, inst, H, h⟩
+
+/-! ### Other constants -/
 
 /-- Many authors ask for permutations at distance more than `1 - ε` instead of at least `1 / 4`. A group with this property is
 sofic in the sense used here, so the group of the main theorem does not have it. -/

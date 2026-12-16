@@ -13,8 +13,10 @@ public import Mathlib
 /-!
 # Tools for the hidden switches
 
-`v` is an orthogonal list with squared norms `a`, that is, the pieces of a full symmetric list `Y`; the score `sc v a (cov Z)`
-is `d` times the score `m_Y(Z)` of the text, because norms are plain here.
+`v` is an orthogonal list with squared norms `a`, that is, the pieces of a full symmetric list `Y`.  Let `R_i` be the right
+multiplication by `v i`.  The score `m_Y(Z)` says how badly `R_i` can be predicted on the members of `Z`: it is the least value
+of `∑ i, (∑ q, |(R_i - F_i) (Z q)| ^ 2 + a i * |F_i| ^ 2)` over all linear rules `F_i`, in normalised norms.  Here norms are plain,
+so `sc v a (cov Z)` is `d * m_Y(Z)`.
 
 * `finely_cut_le`: finely cut parts are expensive;
 * `weight_sub_le`: the products of a part of a list with the pieces depend on the list with Lipschitz constant `2`;
@@ -107,7 +109,7 @@ theorem lnorm_le_of_len {X : κ → Mat d} {r : ℝ} (hr : 0 ≤ r) (h : len (co
     rw [len_col, mul_comm (√(d : ℝ))] at h
     exact le_of_mul_le_mul_right h h0
 
-/-- (e) of the text: finely cut parts are expensive.  For each `h`, the part `s h` of `Z` is finely cut, compared with the
+/-- Finely cut parts are expensive.  For each `h`, the part `s h` of `Z` is finely cut, compared with the
 piece `v h`; the rows of `M` are matrices `m`. -/
 theorem finely_cut_le (Z : κ → Mat d) (s : ι → Finset κ) {t : ℝ} (ht : 0 < t)
     (h : ∀ h, ∀ M : Matrix (Vx d) (Vx d) ℂ, ∑ q ∈ s h, fsq (M * vecM (Z q)) ≤ t * a h * fsq M) :
