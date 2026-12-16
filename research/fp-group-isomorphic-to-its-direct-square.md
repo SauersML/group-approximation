@@ -36,6 +36,8 @@ There is a group, not trivial, with finitely many generators and finitely many r
 
 Such a `K` is easy to find: take a group whose centre contains the plane `Z[1/2]^2`, on which `GL_2(Z[1/2])` acts by automorphisms of the whole group, and divide by `Z^2`. Then `z = (1/2, 0)` and `y = (0, 1/2)` have order 2, a shear takes `y` to `yz`, and doubling the second coordinate shows that killing `y` changes nothing. A solvable group of 5 by 5 matrices has such a centre and is finitely presented.
 
+One page for students, with a picture: [two copies of itself](../notes/new-branches/two-copies-of-itself.md).
+
 **The question.** It is printed in these places:
 
 - Kourovka Notebook, Problem 21.47 (F. Fournier-Facio), from the source of the version of December 2026 ([arXiv:1401.0300](https://arxiv.org/abs/1401.0300)): "(Well-known problem). Does there exist a finitely presented group $G$ such that $G \cong G \times H$ for some non-trivial group $H$?" No solution and no comment is given there.

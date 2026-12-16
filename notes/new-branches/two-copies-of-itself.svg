@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" font-family="Helvetica, Arial, sans-serif" font-size="15">
+<title>Left: a ring R is cut into two pieces, a symmetry exchanges them, and one piece is R again. Right: the switches as points of a square whose opposite sides are glued.</title>
+<defs>
+<marker id="k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#222222"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+<marker id="p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7a3fa0"/></marker>
+</defs>
+<rect width="960" height="470" fill="#ffffff"/>
+<text x="240" y="30" text-anchor="middle" fill="#222222" font-size="17" font-weight="bold">The ring is two copies of itself</text>
+<rect x="150" y="54" width="90" height="100" fill="#cfe2f7" stroke="none"/>
+<rect x="240" y="54" width="90" height="100" fill="#fbdcc0" stroke="none"/>
+<rect x="150" y="54" width="180" height="100" fill="none" stroke="#222222" stroke-width="2"/>
+<line x1="240" y1="54" x2="240" y2="86" stroke="#222222" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="240" y1="122" x2="240" y2="154" stroke="#222222" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="240" y="112" text-anchor="middle" fill="#222222" font-size="24" font-weight="bold">R</text>
+<line x1="190" y1="160" x2="130" y2="236" stroke="#222222" stroke-width="1.6" marker-end="url(#k)"/>
+<line x1="290" y1="160" x2="350" y2="236" stroke="#222222" stroke-width="1.6" marker-end="url(#k)"/>
+<text x="240" y="202" text-anchor="middle" fill="#222222">cut with the</text>
+<text x="240" y="221" text-anchor="middle" fill="#222222">switch y</text>
+<rect x="60" y="244" width="120" height="100" fill="#cfe2f7" stroke="#222222" stroke-width="1.6"/>
+<text x="120" y="300" text-anchor="middle" fill="#222222" font-size="17">y = 1</text>
+<rect x="300" y="244" width="120" height="100" fill="#fbdcc0" stroke="#222222" stroke-width="1.6"/>
+<text x="360" y="300" text-anchor="middle" fill="#222222" font-size="17">y = &#8722;1</text>
+<line x1="188" y1="294" x2="292" y2="294" stroke="#7a3fa0" stroke-width="2.2" marker-start="url(#p)" marker-end="url(#p)"/>
+<text x="240" y="284" text-anchor="middle" fill="#7a3fa0">s exchanges</text>
+<text x="240" y="314" text-anchor="middle" fill="#7a3fa0">the pieces</text>
+<path d="M56 270 C 10 210, 30 110, 142 100" fill="none" stroke="#2b7a4b" stroke-width="2.2" marker-end="url(#g)"/>
+<text x="18" y="70" fill="#2b7a4b">d: this piece</text>
+<text x="18" y="89" fill="#2b7a4b">is R again</text>
+<text x="240" y="384" text-anchor="middle" fill="#222222">The left piece is R, by d. The right piece is equal to</text>
+<text x="240" y="404" text-anchor="middle" fill="#222222">the left one, by s. So R = R &#215; R.</text>
+<line x1="480" y1="50" x2="480" y2="430" stroke="#d5d9de" stroke-width="1"/>
+<text x="720" y="30" text-anchor="middle" fill="#222222" font-size="17" font-weight="bold">Where s and d come from</text>
+<rect x="600" y="70" width="240" height="240" fill="#f6f7f9" stroke="#9aa3ad" stroke-width="1.6"/>
+<line x1="720" y1="70" x2="720" y2="310" stroke="#d5d9de" stroke-width="1"/>
+<line x1="600" y1="190" x2="840" y2="190" stroke="#d5d9de" stroke-width="1"/>
+<circle cx="600" cy="310" r="6" fill="#222222"/>
+<circle cx="840" cy="310" r="4" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="600" cy="70" r="4" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="840" cy="70" r="4" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<circle cx="720" cy="310" r="7" fill="#c0392b"/>
+<circle cx="600" cy="190" r="7" fill="#1f5fa8"/>
+<circle cx="720" cy="190" r="7" fill="#c86a1a"/>
+<text x="586" y="334" text-anchor="end" fill="#222222">(0, 0)</text>
+<text x="720" y="334" text-anchor="middle" fill="#c0392b">z = (1/2, 0), plays &#8722;1</text>
+<text x="586" y="184" text-anchor="end" fill="#1f5fa8">y = (0, 1/2)</text>
+<text x="732" y="182" fill="#c86a1a">yz = (1/2, 1/2)</text>
+<line x1="612" y1="190" x2="708" y2="190" stroke="#7a3fa0" stroke-width="2.2" marker-end="url(#p)"/>
+<text x="660" y="212" text-anchor="middle" fill="#7a3fa0">s: shear</text>
+<path d="M592 200 C 566 230, 566 270, 591 301" fill="none" stroke="#2b7a4b" stroke-width="2.2" marker-end="url(#g)"/>
+<text x="560" y="248" text-anchor="end" fill="#2b7a4b">d: double</text>
+<text x="560" y="267" text-anchor="end" fill="#2b7a4b">the height</text>
+<text x="720" y="370" text-anchor="middle" fill="#222222">Opposite sides of the square are glued: only the fractional</text>
+<text x="720" y="390" text-anchor="middle" fill="#222222">parts count. The shear fixes z and takes y to yz. Doubling</text>
+<text x="720" y="410" text-anchor="middle" fill="#222222">the height fixes z and takes y to the corner (0, 0).</text>
+</svg>
