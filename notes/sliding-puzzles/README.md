@@ -27,6 +27,8 @@ Apart from a row that is infinite on one or both sides, and finite boards with o
 
 On the infinite chessboard one single hole is enough for every order. On boards with several ways to infinity more may be needed. The picture is a simulation on a window of 23 × 23 squares. Only the colours are put in order here; the theorem puts every single tile in its place. The moves are counted from the first picture on.
 
+You can also play with it: open [onehole.html](onehole.html) in a browser and slide the hole yourself. Whatever you do, it still finishes the heart.
+
 ## Tame or wild
 
 ![Three corridors give a tame group, one open field gives a wild one](alternative.svg)

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One hole is enough</title>
+<style>
+  :root { color-scheme: light; --ink: #1f2933; --soft: #52606d; --line: #cbd2d9; --red: #c2334d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f7f9fb; color: var(--ink); font: 17px/1.55 Helvetica, Arial, sans-serif; }
+  main { width: min(100% - 32px, 600px); margin: 0 auto; padding: 24px 0 48px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 20px; line-height: 1.3; margin: 32px 0 8px; }
+  p { margin: 0 0 12px; }
+  a { color: #1f5f9e; }
+  canvas { display: block; width: min(100%, max(300px, 58vh)); aspect-ratio: 1; margin: 16px auto 8px;
+           cursor: grab; touch-action: none; border-radius: 6px; }
+  canvas:active { cursor: grabbing; }
+  :focus-visible { outline: 3px solid #1f5f9e; outline-offset: 3px; }
+  .count { display: flex; justify-content: center; gap: 28px; font-variant-numeric: tabular-nums; margin: 0 0 8px; }
+  input[type=range] { display: block; width: 100%; height: 32px; margin: 0 0 8px; accent-color: var(--red); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
+  button, select { font: inherit; font-size: 16px; min-height: 44px; padding: 0 16px; color: var(--ink);
+                   background: #fff; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  button:hover, select:hover { border-color: var(--soft); }
+  #play { min-width: 118px; font-weight: bold; color: #fff; background: var(--red); border-color: var(--red); }
+  #play:hover { background: #a82a41; }
+  .hint { color: var(--soft); font-size: 15px; text-align: center; margin: 12px 0 0; min-height: 3.1em; }
+  @media (max-width: 520px) {
+    .row { display: grid; grid-template-columns: 1fr 1fr; }
+    .count { gap: 18px; font-size: 16px; }
+  }
+  .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+</style>
+</head>
+<body>
+<main>
+  <h1>One hole is enough</h1>
+  <p>This chessboard has no end, and at first a tile lay on every square. You see a window of 23 × 23 squares. One hole, the dark square, has come in from the left. It can put the tiles into any order. Here it makes a heart.</p>
+
+  <canvas id="board" tabindex="0" role="application" aria-label="Chessboard with one hole. The arrow keys move the hole, the space bar starts and stops it."></canvas>
+  <p class="count"><span><b id="moves">0</b> moves</span><span><b id="ready">0</b> squares finished</span></p>
+  <input type="range" id="time" min="0" max="1" value="0" aria-label="Moves of the hole">
+  <div class="row">
+    <button id="play">Play</button>
+    <label class="hidden" for="speed">Speed</label>
+    <select id="speed">
+      <option value="5">Slow</option>
+      <option value="60" selected>Medium</option>
+      <option value="300">Fast</option>
+    </select>
+    <button id="again">Start again</button>
+    <button id="fresh">New order</button>
+  </div>
+  <p class="hint" id="hint"></p>
+  <p class="hidden" id="live" aria-live="polite"></p>
+  <noscript><p>This page needs JavaScript. The picture <a href="onehole.svg">onehole.svg</a> shows four moments of the same walk.</p></noscript>
+
+  <h2>Why it works</h2>
+  <p>The hole first finishes the square in the middle, then the ring around it, then the next ring. It never goes back into a finished part, so every tile comes to rest. In the finite puzzle, with the hole back at its place, half of all orders are impossible. Here the board has no end, so a mistake can always be pushed to a ring farther out, until it is nowhere.</p>
+  <p>On the infinite board the hole goes on for ever. Every square is used only finitely often, and after infinitely many moves every tile is at its place.</p>
+  <h2>What this page does not show</h2>
+  <p>The window is finite, and only the colours are put in order here. The theorem is stronger: on the infinite board every single tile comes to the place that you name for it. Read <a href="../../research/op-one-hole-is-enough-on-the-infinite-chessboard.md">the theorem</a>, <a href="../../research/op-one-hole-is-enough-on-the-infinite-chessboard-proof.md">its proof</a>, or <a href="README.md">more about puzzles without end</a>.</p>
+</main>
+<script>
+'use strict';
+// The window: x and y run from -M to M. The hole finishes the rings 0, 1, ..., R.
+const M = 11, R = 7, N = 2 * M + 1;
+const FIRST = 'rbrwwwwwbwwwbrbwwbbwbbrbbrbbwbbwbbwbbbwwbrwwwrwwwbwbwwbwrrbwbwrbbwrwbbwwwrrbwbbbrwbbbwbwbwbbrrwbbwbrwwbbbbrwwbbwrwwbwrrbwrwbwbbrbbwrbrwbrrbbwbbrwbbbrbwwbrbwbbbbwwwrwwrrbrrwbwbwbbbwbwrrwbbbrrbwwbbbbwwbrwwbbbbwbwbbwwrbwwbrbbbrbwwrwwwwwwbwbwbrwwwwrwrwwbrbw.bwwwwwwbwwwbbbbwrwrwbrbbwwwrrrbbwwwwbrbrrrbwwrwwwwbwbwwbwwwbbwwbrwwwbbwwwbrwwbrwbrbwbrbwbbrbbwrrbbwbbrbwrbwbbbrrwwbbwbwwrwbbbwbbwbwbwwbwwwwwwbwwrbrbbwbrbwwwwwwbrwrrrwbbwwbwwwbbrwrwwwbbwwbwbbbrbbwrrbwwbbrbwwwbrbbrwwbwbbwrrwbwbbbwbbwbrwbbbbwbbbwbwbbwbbbwrbbwwrwrwbbwbbbwbwwbwwr';
+const at = (x, y) => (y + M) * N + x + M;
+const X = c => c % N - M, Y = c => Math.floor(c / N) - M;
+const far = c => Math.max(Math.abs(X(c)), Math.abs(Y(c)));
+
+function want(x, y) {              // a heart on a chessboard
+  const u = x / 5.2, v = -(y - .6) / 5.2, k = u * u + v * v - 1;
+  return k * k * k - u * u * v * v * v <= 0 ? 'r' : ((x + y) % 2 ? 'w' : 'b');
+}
+const GOAL = Array.from({ length: N * N }, (_, c) => want(X(c), Y(c)));
+
+function near(c) {
+  const x = X(c), y = Y(c), r = [];
+  if (x < M) r.push(c + 1);
+  if (x > -M) r.push(c - 1);
+  if (y < M) r.push(c + N);
+  if (y > -M) r.push(c - N);
+  return r;
+}
+const NEAR = GOAL.map((_, c) => near(c));
+
+function ring(n) {                 // once around, the last square is a corner
+  if (n === 0) return [at(0, 0)];
+  const r = [];
+  for (let i = -n + 1; i <= n; i++) r.push(at(n, i));
+  for (let i = n - 1; i >= -n; i--) r.push(at(i, n));
+  for (let i = n - 1; i >= -n; i--) r.push(at(-n, i));
+  for (let i = -n + 1; i <= n; i++) r.push(at(i, -n));
+  return r;
+}
+const RINGS = Array.from({ length: R + 1 }, (_, n) => ring(n));
+
+function finished(col) {           // the largest n such that the rings 0, ..., n are right
+  let n = 0;
+  while (n <= R && RINGS[n].every(c => col[c] === GOAL[c])) n++;
+  return n - 1;
+}
+
+function path(a, b, shut, tile) {  // shortest way from a to b, without shut squares and the tile
+  const prev = new Int32Array(N * N).fill(-1), q = [a];
+  prev[a] = a;
+  for (let i = 0; i < q.length; i++) {
+    const c = q[i];
+    if (c === b) {
+      const r = [];
+      for (let d = b; d !== a; d = prev[d]) r.push(d);
+      return r.reverse();
+    }
+    for (const d of NEAR[c]) if (prev[d] < 0 && !shut[d] && d !== tile) { prev[d] = c; q.push(d); }
+  }
+  throw new Error('no way');
+}
+
+// The walk of the hole that finishes all rings, from any order in the window.
+function plan(col, hole) {
+  const pos = new Map(), shut = new Uint8Array(N * N), walk = [];
+  col.forEach((t, c) => { if (c !== hole) pos.set(c, t); });
+  const go = c => { const t = pos.get(c); pos.delete(c); pos.set(hole, t); hole = c; walk.push(c); };
+  const n0 = finished(col);
+  for (let n = 0; n <= n0; n++) for (const c of RINGS[n]) shut[c] = 1;
+  for (let n = n0 + 1; n <= R; n++) for (const goal of RINGS[n]) {
+    if (hole === goal) go(NEAR[hole].find(d => !shut[d]));
+    let best = Infinity, cur = -1;
+    for (const [c, t] of pos) if (!shut[c] && t === GOAL[goal]) {
+      const k = Math.abs(X(c) - X(goal)) + Math.abs(Y(c) - Y(goal));
+      if (k < best) { best = k; cur = c; }
+    }
+    while (cur !== goal) {
+      const step = path(cur, goal, shut, -1)[0];
+      for (const c of path(hole, step, shut, cur)) go(c);
+      const old = cur;
+      go(cur);                     // the tile makes one step, the hole is behind it
+      cur = step;
+      if (hole !== old) throw new Error('hole lost');
+    }
+    shut[goal] = 1;
+  }
+  return walk;
+}
+
+function shuffled() {              // a new order; the tile that has left the window is not red
+  const t = GOAL.slice(), h = at(-M, 0);
+  for (let i = t.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [t[i], t[j]] = [t[j], t[i]];
+  }
+  if (t[h] === 'r') { const j = t.findIndex(c => c !== 'r'); [t[h], t[j]] = [t[j], t[h]]; }
+  t[h] = '.';
+  return t;
+}
+
+// The game: walk[0], ..., walk[t] are the places of the hole up to now, the rest is the plan.
+const game = {
+  col: [], walk: [], t: 0, stale: false,
+  begin(col) { this.col = col.slice(); this.walk = [col.indexOf('.')]; this.t = 0; this.stale = true; this.think(); },
+  get hole() { return this.walk[this.t]; },
+  put(from, to) { this.col[from] = this.col[to]; this.col[to] = '.'; },
+  seek(k) {
+    while (this.t < k) { this.put(this.walk[this.t], this.walk[this.t + 1]); this.t++; }
+    while (this.t > k) { this.put(this.walk[this.t], this.walk[this.t - 1]); this.t--; }
+  },
+  own(c) {                         // the reader moves the hole to the next square c
+    if (!NEAR[this.hole].includes(c)) return false;
+    this.walk.length = this.t + 1; this.walk.push(c); this.seek(this.t + 1); this.stale = true;
+    return true;
+  },
+  think() { if (this.stale) { this.walk = this.walk.concat(plan(this.col, this.hole)); this.stale = false; } },
+  get end() { return this.walk.length - 1; }
+};
+
+function page() {
+  const $ = id => document.getElementById(id);
+  const cv = $('board'), g = cv.getContext('2d'), time = $('time');
+  const COL = { r: '#d6455d', w: '#f4ead7', b: '#b9cfe4' }, FADE = [.7, .42, .18];
+  const HINT = 'Slide the hole yourself: drag it, tap a square in its row or column, or use the arrow keys. Then press Play, and it finishes the heart from your order.';
+  const END = 'The heart is finished. On the infinite board the hole now goes on with the next ring, and the next, without end.';
+  let first = FIRST.split(''), playing = false, part = 0, last = 0, s = 20, told = 0, timer = 0;
+
+  function draw() {
+    const hole = game.hole, next = part > 0 && game.t < game.end ? game.walk[game.t + 1] : -1;
+    const box = (x, y, t, o) => {
+      g.globalAlpha = o; g.fillStyle = COL[t]; g.beginPath();
+      if (g.roundRect) g.roundRect(x, y, s * .92, s * .92, s * .15); else g.rect(x, y, s * .92, s * .92);
+      g.fill();
+    };
+    const alpha = c => { const f = far(c) - M + 2; return f < 0 ? 1 : FADE[f]; };
+    const px = c => (X(c) + M) * s, py = c => (Y(c) + M) * s;
+    g.globalAlpha = 1; g.fillStyle = '#f7f9fb'; g.fillRect(0, 0, cv.width, cv.height);
+    g.fillStyle = '#1f2933';
+    for (const c of [hole, next]) if (c >= 0) g.fillRect(px(c), py(c), s * .96, s * .96);
+    for (let c = 0; c < N * N; c++) if (c !== hole && c !== next) box(px(c), py(c), game.col[c], alpha(c));
+    if (next >= 0) box(px(next) + (px(hole) - px(next)) * part, py(next) + (py(hole) - py(next)) * part, game.col[next], alpha(next));
+    const n = finished(game.col), count = n < 0 ? 0 : (2 * n + 1) ** 2;
+    g.globalAlpha = 1;
+    if (n > 0) {
+      g.strokeStyle = '#1f2933'; g.lineWidth = Math.max(1.5, s * .1);
+      g.strokeRect((M - n) * s - s * .04, (M - n) * s - s * .04, (2 * n + 1) * s, (2 * n + 1) * s);
+    }
+    $('moves').textContent = game.t; $('ready').textContent = count;
+    time.max = game.end; time.value = game.t;
+    time.setAttribute('aria-valuetext', game.t + ' moves, ' + count + ' squares finished');
+    const over = n === R;
+    $('hint').textContent = over ? END : HINT;
+    $('play').textContent = playing ? 'Pause' : over ? 'Play again' : 'Play';
+    if (count !== told) { told = count; $('live').textContent = count + ' squares are finished.'; }
+  }
+  function size() {
+    const w = cv.clientWidth * (window.devicePixelRatio || 1);
+    s = Math.max(4, Math.floor(w / N)); cv.width = cv.height = s * N; draw();
+  }
+  function stop() { playing = false; part = 0; }
+  function frame(now) {
+    if (!playing) return;
+    const v = +$('speed').value;
+    part += Math.max(0, Math.min(.1, (now - last) / 1000)) * v; last = now;
+    const k = Math.min(Math.floor(part), game.end - game.t);
+    game.seek(game.t + k); part -= Math.floor(part);
+    if (game.t >= game.end) stop();
+    const keep = part;
+    if (v > 20) part = 0;          // slide smoothly only when it is slow enough to see
+    draw(); part = playing ? keep : 0;
+    if (playing) requestAnimationFrame(frame);
+  }
+  function toggle() {
+    if (playing) { stop(); draw(); return; }
+    game.think();
+    if (game.t >= game.end) game.seek(0);
+    playing = true; last = performance.now(); draw(); requestAnimationFrame(frame);
+  }
+  function later() { clearTimeout(timer); timer = setTimeout(() => { if (game.stale) { game.think(); draw(); } }, 150); }
+  function slide(c) {              // the hole goes along its row or column to c
+    const dx = X(c) - X(game.hole), dy = Y(c) - Y(game.hole);
+    if (dx && dy || !dx && !dy) return;
+    stop();
+    const d = Math.sign(dx) + Math.sign(dy) * N;
+    while (game.hole !== c && game.own(game.hole + d));
+    draw(); later();
+  }
+  function under(e) {
+    const b = cv.getBoundingClientRect(), k = N / b.width;
+    const x = Math.floor((e.clientX - b.left) * k) - M, y = Math.floor((e.clientY - b.top) * k) - M;
+    return Math.abs(x) <= M && Math.abs(y) <= M ? at(x, y) : -1;
+  }
+  function follow(c) {             // while dragging the hole follows the finger, also around corners
+    if (c < 0) return;
+    slide(at(X(c), Y(game.hole))); slide(c);
+  }
+  let drag = false;
+  cv.addEventListener('pointerdown', e => {
+    const c = under(e); if (c < 0) return;
+    drag = true; cv.setPointerCapture(e.pointerId); slide(c);
+  });
+  cv.addEventListener('pointermove', e => { if (drag) follow(under(e)); });
+  for (const k of ['pointerup', 'pointercancel']) cv.addEventListener(k, () => { drag = false; });
+  cv.addEventListener('keydown', e => {
+    const d = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key];
+    if (d) {
+      e.preventDefault();
+      const x = X(game.hole) + d[0], y = Y(game.hole) + d[1];
+      if (Math.abs(x) <= M && Math.abs(y) <= M) slide(at(x, y));
+    } else if (e.key === ' ') { e.preventDefault(); toggle(); }
+  });
+  time.addEventListener('input', () => { const k = +time.value; stop(); game.think(); game.seek(Math.min(k, game.end)); draw(); });
+  $('play').addEventListener('click', toggle);
+  $('again').addEventListener('click', () => { stop(); game.begin(first); draw(); });
+  $('fresh').addEventListener('click', () => { stop(); first = shuffled(); game.begin(first); draw(); });
+  window.addEventListener('resize', size);
+  game.begin(first); size();
+}
+if (typeof document !== 'undefined') page();
+</script>
+</body>
+</html>
