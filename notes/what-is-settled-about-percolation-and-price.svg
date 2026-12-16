@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<title>Infinite pieces and few links in one network</title>
+<rect width="900" height="330" fill="#ffffff"/>
+<text x="40" y="40" fill="#1f2933" font-size="16" font-weight="bold">How many infinite pieces?</text>
+<text x="40" y="60" fill="#7b8794">tree with ten links at each place, times a line</text>
+<line x1="40" y1="170" x2="150" y2="170" stroke="#7b8794" stroke-width="4"/>
+<line x1="150" y1="170" x2="310" y2="170" stroke="#c2570c" stroke-width="10"/>
+<line x1="310" y1="170" x2="420" y2="170" stroke="#7b8794" stroke-width="4" stroke-dasharray="6 6"/>
+<line x1="420" y1="170" x2="470" y2="170" stroke="#2563a8" stroke-width="10"/>
+<line x1="40" y1="158" x2="40" y2="182" stroke="#1f2933" stroke-width="2"/>
+<text x="40" y="202" text-anchor="middle" fill="#1f2933">0</text>
+<line x1="150" y1="158" x2="150" y2="182" stroke="#1f2933" stroke-width="2"/>
+<text x="150" y="202" text-anchor="middle" fill="#1f2933">1/9</text>
+<line x1="310" y1="158" x2="310" y2="182" stroke="#1f2933" stroke-width="2"/>
+<text x="310" y="202" text-anchor="middle" fill="#1f2933">1/8</text>
+<line x1="470" y1="158" x2="470" y2="182" stroke="#1f2933" stroke-width="2"/>
+<text x="470" y="202" text-anchor="middle" fill="#1f2933">1</text>
+<text x="230" y="138" text-anchor="middle" fill="#c2570c" font-weight="bold">infinitely many</text>
+<text x="445" y="138" text-anchor="middle" fill="#2563a8" font-weight="bold">one</text>
+<text x="85" y="138" text-anchor="middle" fill="#7b8794">at first none</text>
+<text x="360" y="138" text-anchor="middle" fill="#7b8794">not decided</text>
+<text x="360" y="153" text-anchor="middle" fill="#7b8794">by hand</text>
+<text x="255" y="235" text-anchor="middle" fill="#1f2933">probability p that a link is kept (not to scale)</text>
+<text x="540" y="40" fill="#1f2933" font-size="16" font-weight="bold">Few links are enough</text>
+<text x="540" y="60" fill="#7b8794">all vertical links, and a few of the others</text>
+<line x1="560" y1="75" x2="560" y2="305" stroke="#1f2933" stroke-width="2"/>
+<line x1="630" y1="75" x2="630" y2="305" stroke="#1f2933" stroke-width="2"/>
+<line x1="700" y1="75" x2="700" y2="305" stroke="#1f2933" stroke-width="2"/>
+<line x1="770" y1="75" x2="770" y2="305" stroke="#1f2933" stroke-width="2"/>
+<line x1="840" y1="75" x2="840" y2="305" stroke="#1f2933" stroke-width="2"/>
+<line x1="560" y1="113" x2="630" y2="113" stroke="#c2570c" stroke-width="3"/>
+<line x1="560" y1="225" x2="630" y2="225" stroke="#c2570c" stroke-width="3"/>
+<line x1="630" y1="99" x2="700" y2="99" stroke="#c2570c" stroke-width="3"/>
+<line x1="630" y1="295" x2="700" y2="295" stroke="#c2570c" stroke-width="3"/>
+<line x1="700" y1="85" x2="770" y2="85" stroke="#c2570c" stroke-width="3"/>
+<line x1="700" y1="169" x2="770" y2="169" stroke="#c2570c" stroke-width="3"/>
+<line x1="770" y1="99" x2="840" y2="99" stroke="#c2570c" stroke-width="3"/>
+<line x1="770" y1="267" x2="840" y2="267" stroke="#c2570c" stroke-width="3"/>
+<circle cx="560" cy="85" r="3" fill="#1f2933"/>
+<circle cx="560" cy="99" r="3" fill="#1f2933"/>
+<circle cx="560" cy="113" r="3" fill="#1f2933"/>
+<circle cx="560" cy="127" r="3" fill="#1f2933"/>
+<circle cx="560" cy="141" r="3" fill="#1f2933"/>
+<circle cx="560" cy="155" r="3" fill="#1f2933"/>
+<circle cx="560" cy="169" r="3" fill="#1f2933"/>
+<circle cx="560" cy="183" r="3" fill="#1f2933"/>
+<circle cx="560" cy="197" r="3" fill="#1f2933"/>
+<circle cx="560" cy="211" r="3" fill="#1f2933"/>
+<circle cx="560" cy="225" r="3" fill="#1f2933"/>
+<circle cx="560" cy="239" r="3" fill="#1f2933"/>
+<circle cx="560" cy="253" r="3" fill="#1f2933"/>
+<circle cx="560" cy="267" r="3" fill="#1f2933"/>
+<circle cx="560" cy="281" r="3" fill="#1f2933"/>
+<circle cx="560" cy="295" r="3" fill="#1f2933"/>
+<circle cx="630" cy="85" r="3" fill="#1f2933"/>
+<circle cx="630" cy="99" r="3" fill="#1f2933"/>
+<circle cx="630" cy="113" r="3" fill="#1f2933"/>
+<circle cx="630" cy="127" r="3" fill="#1f2933"/>
+<circle cx="630" cy="141" r="3" fill="#1f2933"/>
+<circle cx="630" cy="155" r="3" fill="#1f2933"/>
+<circle cx="630" cy="169" r="3" fill="#1f2933"/>
+<circle cx="630" cy="183" r="3" fill="#1f2933"/>
+<circle cx="630" cy="197" r="3" fill="#1f2933"/>
+<circle cx="630" cy="211" r="3" fill="#1f2933"/>
+<circle cx="630" cy="225" r="3" fill="#1f2933"/>
+<circle cx="630" cy="239" r="3" fill="#1f2933"/>
+<circle cx="630" cy="253" r="3" fill="#1f2933"/>
+<circle cx="630" cy="267" r="3" fill="#1f2933"/>
+<circle cx="630" cy="281" r="3" fill="#1f2933"/>
+<circle cx="630" cy="295" r="3" fill="#1f2933"/>
+<circle cx="700" cy="85" r="3" fill="#1f2933"/>
+<circle cx="700" cy="99" r="3" fill="#1f2933"/>
+<circle cx="700" cy="113" r="3" fill="#1f2933"/>
+<circle cx="700" cy="127" r="3" fill="#1f2933"/>
+<circle cx="700" cy="141" r="3" fill="#1f2933"/>
+<circle cx="700" cy="155" r="3" fill="#1f2933"/>
+<circle cx="700" cy="169" r="3" fill="#1f2933"/>
+<circle cx="700" cy="183" r="3" fill="#1f2933"/>
+<circle cx="700" cy="197" r="3" fill="#1f2933"/>
+<circle cx="700" cy="211" r="3" fill="#1f2933"/>
+<circle cx="700" cy="225" r="3" fill="#1f2933"/>
+<circle cx="700" cy="239" r="3" fill="#1f2933"/>
+<circle cx="700" cy="253" r="3" fill="#1f2933"/>
+<circle cx="700" cy="267" r="3" fill="#1f2933"/>
+<circle cx="700" cy="281" r="3" fill="#1f2933"/>
+<circle cx="700" cy="295" r="3" fill="#1f2933"/>
+<circle cx="770" cy="85" r="3" fill="#1f2933"/>
+<circle cx="770" cy="99" r="3" fill="#1f2933"/>
+<circle cx="770" cy="113" r="3" fill="#1f2933"/>
+<circle cx="770" cy="127" r="3" fill="#1f2933"/>
+<circle cx="770" cy="141" r="3" fill="#1f2933"/>
+<circle cx="770" cy="155" r="3" fill="#1f2933"/>
+<circle cx="770" cy="169" r="3" fill="#1f2933"/>
+<circle cx="770" cy="183" r="3" fill="#1f2933"/>
+<circle cx="770" cy="197" r="3" fill="#1f2933"/>
+<circle cx="770" cy="211" r="3" fill="#1f2933"/>
+<circle cx="770" cy="225" r="3" fill="#1f2933"/>
+<circle cx="770" cy="239" r="3" fill="#1f2933"/>
+<circle cx="770" cy="253" r="3" fill="#1f2933"/>
+<circle cx="770" cy="267" r="3" fill="#1f2933"/>
+<circle cx="770" cy="281" r="3" fill="#1f2933"/>
+<circle cx="770" cy="295" r="3" fill="#1f2933"/>
+<circle cx="840" cy="85" r="3" fill="#1f2933"/>
+<circle cx="840" cy="99" r="3" fill="#1f2933"/>
+<circle cx="840" cy="113" r="3" fill="#1f2933"/>
+<circle cx="840" cy="127" r="3" fill="#1f2933"/>
+<circle cx="840" cy="141" r="3" fill="#1f2933"/>
+<circle cx="840" cy="155" r="3" fill="#1f2933"/>
+<circle cx="840" cy="169" r="3" fill="#1f2933"/>
+<circle cx="840" cy="183" r="3" fill="#1f2933"/>
+<circle cx="840" cy="197" r="3" fill="#1f2933"/>
+<circle cx="840" cy="211" r="3" fill="#1f2933"/>
+<circle cx="840" cy="225" r="3" fill="#1f2933"/>
+<circle cx="840" cy="239" r="3" fill="#1f2933"/>
+<circle cx="840" cy="253" r="3" fill="#1f2933"/>
+<circle cx="840" cy="267" r="3" fill="#1f2933"/>
+<circle cx="840" cy="281" r="3" fill="#1f2933"/>
+<circle cx="840" cy="295" r="3" fill="#1f2933"/>
+</svg>

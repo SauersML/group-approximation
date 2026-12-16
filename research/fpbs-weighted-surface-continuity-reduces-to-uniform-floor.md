@@ -14,7 +14,9 @@ artifacts:
   - experiments/fpbs-sprinkling-anchor-2026-09-17/output.txt
 ---
 
-**OPEN.** Let `Gamma` be finitely generated and `U` finite symmetric.
+**FALSE AS STATED** (status line added 2026-12-16). Item 1 fails for paths that leave the subcritical region; the counterexample on `F_4 x Z` is under Attempts, 1 (17 September 2026). The repaired form, for monotone paths, is `fpbs-uniform-floor-equivalence-restricted-to-monotone-paths`; it is open. It is no longer needed for `p_c < p_u`, which is settled (`fpbs-benjamini-schramm-universal`).
+
+**Statement.** Let `Gamma` be finitely generated and `U` finite symmetric.
 Write `phi(q) = 1/||T_q||_{2->2}` for per-generator weights `q in [0,1)^U`.
 
 1. **Openness is free, closedness is the target.** Let
