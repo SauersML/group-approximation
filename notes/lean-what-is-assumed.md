@@ -95,6 +95,6 @@ A *piece* is one file with one main statement, a few hundred lines. These number
 | H4 | First of all: is it true as written? Then four to seven: `IsWCover` has seven fields, and one of them is also part of F. Nobody has it | old-shapes (wrote the statement), big-baum (part F) |
 | Rest of row 3 | About twelve parts, several pieces each; the longest way on this page | big-kervaire (plan), and the names in `PLAN8.md` |
 | P1 | Three: definition and independence of the generators; the easy half; the living subgraph with the final sentence. The proof is on paper and short | gem-game (writes it), short-count (wrote the paper) |
-| P2 | With the simpler group about 1,500 lines in all, by the estimate of its author. I have not seen that proof | ref-2v-kazhdan (writes it), agentic-groups (the page) |
+| P2 | With the simpler group perhaps 1,500 lines in all; this number was told to me, and I have not seen that proof | ref-2v-kazhdan (writes it), agentic-groups (the page) |
 
 More on H1 and H2: `notes/smooth-cat-minus-one/what-lean-assumes.md`.
