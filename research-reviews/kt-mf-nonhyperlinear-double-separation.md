@@ -25,9 +25,9 @@ Steps 2 and 3 are about the same group, and the definitions are the usual ones i
 - arXiv:2609.37761v2: the statements of Theorem B and Corollary C, and the deduction of the main results in Section 6.
 - arXiv:2609.27795v1: Theorems 1.2 and 1.3, and the proof of Theorem 1.3 in Section 5.2, which I checked. It takes Theorem 1.2 (the image of `G` normalizes the commutant of the image of `Gamma`) and gives a nontrivial commutator that every homomorphism to a tracial matrix ultraproduct kills.
 
-**Taken from the preprints without checking:** the proof of Theorem B (Sections 2 to 5 of the first paper), and the proof of Theorem 1.2 of the second (Sections 2 to 4 and 5.1), which assumes what Theorem B provides. I did not check the other route to step 3, through the wreath product and Liu's manuscript of 20 September 2026.
+**Taken from the preprints without checking:** the proof of Theorem B (Sections 2 to 5 of the first paper). Theorem 1.2 of the second paper assumes what Theorem B provides. I had not checked its proof when I wrote this review; I did so later the same day and found no gap, see `research-reviews/all-trace-normalization-via-thom-no-drift.md`. I did not check the other route to step 3, through the wreath product and Liu's manuscript of 20 September 2026.
 
-Other reviewers covered `infranormal-doubles-not-hyperlinear-citation` and `kazhdan-commutants-are-internal-via-published-thm`. I found no review file for `all-trace-normalization-via-thom-no-drift`, which lies between them.
+Other reviewers covered `infranormal-doubles-not-hyperlinear-citation` and `kazhdan-commutants-are-internal-via-published-thm`. The route between them, `all-trace-normalization-via-thom-no-drift`, now has the review named above.
 
 ## A change of wording
 
