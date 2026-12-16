@@ -200,3 +200,38 @@ review is not independent of that one. In the text of the first version, the wea
 
 - `op-deligne-tower-rokhlin-zero-or-infinite.md`: `f47d4d7f82b5230d8ba050f77946a9da4824bd685d7fccbc1364bf4152b080f3`
 - `op-deligne-tower-rokhlin-zero-or-infinite-proof.md`: `6d5dd196827264dbbc976c0fb6de557417baf2e0992ef6070f897bf981e4a9df`
+
+---
+
+# Second review, by another reader (2026-12-15)
+
+VERDICT: correct
+REVIEWER: ga-audit
+PROVER: op-dynamics
+
+The first referee also worded the last repairs, so nobody independent had read the final text in full. I read the final claim and the final proof line by line
+before I opened the review above. I found no error and changed nothing.
+
+**Checked by hand.**
+- *Step 0 and item 1.* For finite `h_sup(H)` take `q` with `log q > h_sup(H)`. In item 1 `Q` is infinite because `W` is. For `W = Q × N` the section action is a factor of the Bernoulli shift
+  `N^Q`, so equality holds.
+- *Item 2, the step that makes the entropy zero.* `W × P` is an extension of the sofic group `Q × P` by `N`, and `P = C_2 wr Z` is amenable with finite subgroups of unbounded order. If
+  `h_sup(W)` is finite, Seward's Theorem 1.11 gives `0`: it asks that `P` is countable with arbitrarily large finite subgroups and that the other factor is countably infinite with finite
+  supremum. Item 1 with step 0 gives the same without that theorem: `h_sup(W × P) <= h_sup(W × C_2^i) = 2^(-i) h_sup(W)` for every `i`. If `h_sup(W) = ∞`, the ascent from `W` to `W × P`
+  is `rokhlin-maximality-ascends-co-amenable-subgroups`; I read its proof in full, and it is correct.
+- *Item 3, commuting blocks and the rate.* The lifts of the two blocks commute, and they meet exactly in `<z>`. `F^j` meets `<z>` trivially, so
+  `E_(g_0)(m) × F^j` embeds in genus `g_0 + jk`. For odd `m` the element `t = s^m` has order `4` and no nontrivial power in `<z>`, so genus grows by one per factor `C_4`. That gives the
+  stated `4^(-j)`. For every `m` a prime `l` that does not divide `m` gives a block of genus `(l-1)/2` and the factor `1/l`; together with monotonicity in `g` this is exponential decay.
+- *Item 3, the three implications.* (a) ⇒ (b): I read the proof for directed unions, Theorem 3 and Corollary 3.1 of `research/artifacts/gottschalk-rokhlin-entropy-route-2026-09-12.md`, in full, and it is
+  correct. (b) ⇒ (c) is Theorem 1.10. (c) ⇒ (a) uses that positive entropy, finite or infinite, forces a positive supremum. That is Corollary 7.7 of Seward with the first paragraph of the proof of his
+  Theorem 7.6, for free ergodic actions, as used here.
+- *Item 4.* Both parts. `ω k[W]` is a nilpotent ideal because `N` is a normal `p`-group. For `m = 2p^a` with `p` odd the quotient by the subgroup of order `p^a` is `E_g(2)`.
+- *What it means.* Every sentence follows. The sentence on all finite extensions of sofic groups uses that `W × P` is again one.
+
+**Compared with the sources.** Seward, arXiv:1501.03367v4: Theorems 1.10, 1.11 and 1.12, Theorem 7.3, the proof of Theorem 7.6 and Corollary 7.7. Seward, arXiv:1602.06680v2: Theorem 1.2. The hypotheses are met
+wherever the proof uses them.
+
+**One remark, no change needed.** Item 4 uses that `E_g(2)` is residually finite for `g >= 2`. This comes from the exact finite residual of `E_g(4)`, which this graph takes from a survey that quotes Deligne. It is also
+well known from the finite Weil representations, which detect the central element of order two.
+
+**Not checked.** The proofs of the imported theorems of Seward, Abért and Weiss, Deligne, and Elek and Szabó; Thom's preprint, on which no item depends. I made no new literature search.

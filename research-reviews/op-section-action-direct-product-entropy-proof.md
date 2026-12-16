@@ -276,3 +276,32 @@ arXiv:1501.03367v4. Items 1 and 2 are self-contained. In the text, it is the tit
 
 - `op-section-action-direct-product-entropy.md`: `653438fd90461cd1d8e36d8c186429aaba418c62d409c055d802998115451f43`
 - `op-section-action-direct-product-entropy-proof.md`: `0afa1703449d8408003a48c124d802606465bd03d0bb911659b69e0619f8b7f1`
+
+---
+
+# Second review, by another reader (2026-12-15)
+
+VERDICT: correct
+REVIEWER: ga-audit
+PROVER: op-dynamics
+
+The first referee also worded the last repairs, so nobody independent had read the final text in full. I read the final claim and the final proof line by line
+before I opened the review above. I found no error and changed nothing.
+
+**Checked by hand.**
+- *Item 1.* The two entropy computations and the two generation arguments, with infinite values allowed. The identity `(wz)_0 = u w z_0` and the choice of the coordinate
+  `u^(-1)` are right. Only freeness of `N` on `V` is used, and the hypothesis on invariant sets is used where the text says so.
+- *Item 2.* `s_(wv)(π(w)q) = w s_v(q)`, the equivariance of `Φ`, and the trivial action of `N` on the second factor. The invariant sets of `V × K^W` come from `V`
+  also when `V` is not ergodic, because a mixing representation tensored with any other has no invariant vectors.
+- *Item 3.* The largest-coordinate map is equivariant. The imported equality needs `X = K^W` free, which holds when `K` is not a point, and asks of `Ω` only that it is weakly contained in
+  every free action.
+- *Item 4.* All three implications. The subtraction in (a) ⇒ (b) uses `H(L) < ∞`.
+- *What it means, and Credit.* Every sentence follows from the four items and the claims named there.
+
+**Compared with the sources.** Seward, arXiv:1602.06680v2: the definition of relative Rokhlin entropy, Theorem 1.2 (countably infinite group, free `X`, any invariant `F`, `Y` weakly
+contained in all free actions, `Y` not assumed free), Lemmas 8.1 to 8.3, and the sentence that the subgroup formula is unknown for nonamenable groups. Seward, arXiv:1501.03367v4: the
+definition of the supremum and Theorem 1.10 (countably infinite group, `H(L) < ∞`). The hypotheses are met wherever the proof uses them.
+
+**Small cases.** `N` trivial; `K` a point; `W = Q × N`; `W` amenable, where the formula is the classical one for a subgroup of finite index; `W = N` finite in item 1, where both sides are `0`.
+
+**Not checked.** The proofs of the imported theorems of Seward and of Abért and Weiss. I made no new literature search.

@@ -11,6 +11,8 @@
 
 [ALT] says that its proofs are based on [L]. So the two are not independent.
 
+The PDF of [L] must not be landed in this repository or uploaded anywhere.
+
 ## Who read what
 
 | Reader | Text | Taken as given | Verdict |
