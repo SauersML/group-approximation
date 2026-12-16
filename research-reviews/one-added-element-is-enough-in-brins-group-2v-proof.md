@@ -13,3 +13,13 @@ One AI reader, started fresh with only the statement and the proof, and not told
 **Not checked.** Whether the result is new. The programs look only at finite balls, and for long words only at random samples.
 
 **After the reading.** The small corrections of the reader were made and not read again: a table of the four rules, the reason why the graph is a forest, two clearer references inside the proof, the exact meaning of (P) in question 2, products of two small groups, and the remark on amenable groups, which is the reader's.
+
+## Later additions, read separately
+
+After this reading the page was changed: part 1 is now called Lemma 1 and part 2 Theorem 2, and Proposition 4 (free groups), the section on generic elements and the picture were added. Two more AI readers, each started fresh and not told what the prover thinks, read Proposition 4, its proof, the new section, and Steps 1 and 2 of the proof of Lemma 1.
+
+**First of them (ga-flows-referee-generic44): "gap".** Proposition 4 and its proof were found correct. The new section was not: it said "free groups" where rank 1 has to be excluded, and it said "never" for amenable groups and for products, which did not fit the definition of "generic" (for instance, z = (1, 0) is generic for R = {(0, 1)} in ℤ²; the set R was not required to be symmetric). The section was repaired: R = R⁻¹ is now part of the definition, and each point says for which R it holds. The reader also noticed that the square of a^N b^N is enough instead of the cube; this was taken over.
+
+**Second of them (ga-flows-referee-generic45), on the repaired text: "correct".** Checked by hand: the four products with all border cases, the gluing of the reduced forms, the length also for one and two letters z, the use of Lemma 1, sets F that generate the whole group, and every sentence of the section on generic elements. By small programs: all r of length less than N in the four products for ranks 2 and 3 and small N; all 74120 words with radius 1 and at most four letters z; 24000 random longer words; and in nine groups with at most 8 elements that every nonempty symmetric R has a trivial word (W) for every z. Not checked: Step 3 of Lemma 1, Theorem 2, and what is quoted as known. The sentence on acylindrically hyperbolic groups is an expectation and is marked as such on the page.
+
+The small wording corrections of the second reader were made and not read again. The picture was not part of any reading.

@@ -9,9 +9,9 @@ requires: []
 
 Products of homeomorphisms are applied from right to left.
 
-## 1. The criterion
+## 1. Proof of Lemma 1
 
-Let `G`, `F`, `R`, `z` be as in part 1. Note that `R = R⁻¹`, and `f⁻¹ ∈ R ∪ {1}` for `f ∈ F`, since `1 ∈ F`. By (P) with `n = 1` we have `z ∉ F`. Put `T = F ∪ {z}`.
+Let `G`, `F`, `R`, `z` be as in Lemma 1. Note that `R = R⁻¹`, and `f⁻¹ ∈ R ∪ {1}` for `f ∈ F`, since `1 ∈ F`. By (P) with `n = 1` we have `z ∉ F`. Put `T = F ∪ {z}`.
 
 **Step 1. Directions.** *There is a set `M ⊂ G` such that for all `y ∈ G`*
 
@@ -59,9 +59,9 @@ So the graph with vertex set `I` and edges between `i` and `π(i)` is a forest: 
 - Let `x ∈ M = Az`, and `c = xz⁻¹ ∈ A`. The pair with `t = z` occurs if and only if `c ∈ D`. A pair with `t ∈ F` has `x = cz ∈ dF` with `d ∈ D ⊂ I`, so `d = π(c)`; it occurs if and only if `π(c)` is defined and lies in `D`. By (∗) exactly one pair occurs.
 - Let `x ∈ B`. The pair with `t = z` occurs if and only if `xz⁻¹ ∈ D`, that is, if `π(x)` is defined and lies in `D`. A pair with `t ∈ F` has `x ∈ dF` with `d ∈ I`. But also `x ∈ xF` and `x ∈ I`, since `1 ∈ F`. So `d = x`, and the pair occurs if and only if `x ∈ D`. By (∗) exactly one pair occurs. ∎
 
-## 2. The element z
+## 2. Proof of Theorem 2: the element z
 
-Let `G` be as in part 2. A homeomorphism `h: A → B` between clopen sets `A, B ⊂ X` is called *allowed* if `A` is a finite disjoint union of clopen sets on each of which `h` agrees with an element of `G`. Restrictions to clopen sets, compositions and inverses of allowed maps are allowed, and so are finite unions of allowed maps with disjoint domains and disjoint images. An allowed homeomorphism `X → X` lies in `G`, by cut and paste.
+Let `G` be as in Theorem 2. A homeomorphism `h: A → B` between clopen sets `A, B ⊂ X` is called *allowed* if `A` is a finite disjoint union of clopen sets on each of which `h` agrees with an element of `G`. Restrictions to clopen sets, compositions and inverses of allowed maps are allowed, and so are finite unions of allowed maps with disjoint domains and disjoint images. An allowed homeomorphism `X → X` lies in `G`, by cut and paste.
 
 Let `F ⊂ G` be finite with at least two elements. If `f_0 ∈ F` and `f_0⁻¹F ∪ {z′}` is a tile, then `F ∪ {f_0z′}` is a tile. So we may assume `1 ∈ F`. Let `R = FF⁻¹ ∖ {1}` and `S = R ∪ {1}`. Then `R` is a nonempty finite set and `S = S⁻¹`.
 
@@ -97,7 +97,7 @@ This is a bijection from `H^+ ∪ E ∪ H^−` to itself and the identity outsid
 
 **The words (P) are not trivial.** Let `w = z s_1 z s_2 ⋯ z s_n` with `s_i = f_i⁻¹ ∈ S`. For `1 ≤ i ≤ n` let `c_i = s_i` if `s_i ≠ 1`, and otherwise let `c_i ∈ R` be arbitrary; let also `c_0 ∈ R` be arbitrary. Take a point `x ∈ H_{c_n}^+` whose first coordinate begins with `β_{c_{n−1}} ⋯ β_{c_0}`. As before we see that the point `z s_i ⋯ z s_n x` lies in `H_{c_{i−1}}^+` for `i = n, …, 1`. By the last step the second coordinate of `wx ∈ H_{c_0}^+` begins with `λ_ℓ^+`, where `ℓ = (c_1, +, s_1|)` does not depend on the second coordinate of `x`. The set `Λ^+` contains at least two labels, `(b, +, 1)` and `(b, +, b|)` for any `b ∈ R`. So we can choose the second coordinate of `x` such that it begins with `λ_{ℓ′}^+` for some `ℓ′ ≠ ℓ`. Then `wx ≠ x`.
 
-So `z` satisfies (P) and (W), and by part 1 `F ∪ {z}` is a tile of `G`.
+So `z` satisfies (P) and (W), and by Lemma 1 `F ∪ {z}` is a tile of `G`.
 
 **The number.** A set with one element is a tile. So `k(G) ≤ 1`. To see `k(G) ≥ 1`, take an element `g ∈ G` of order 3, which exists since `2V` contains such elements. If `{1, g}` were a tile, then every coset `x{1, g, g²}` would be a disjoint union of sets with two elements, `c{1, g}`, since `c` and `cg` lie in the same coset. But 3 is odd. So `k(G) = 1`.
 
@@ -106,3 +106,22 @@ So `z` satisfies (P) and (W), and by part 1 `F ∪ {z}` is a tile of `G`.
 *Brin's groups `nV`, `n ≥ 2`, on `X = Cⁿ`.* A *brick* is a product of `n` sets `α_iC`. Elements of `nV` map the bricks of a finite partition to the bricks of another one by replacing prefixes. Cut and paste: refine the given clopen partition and the partitions that belong to the finitely many elements of `nV` to one partition into bricks; the restriction of a prefix replacement to a smaller brick is a prefix replacement. All pieces are alike: every nonempty clopen set is a finite disjoint union of bricks, and cutting one brick into two raises the number by one. So we can cut `A` and `B` into the same number of bricks, and also their complements, which are not empty. Two directions: let `K = 0C × C × C^{n−2}`, with the homeomorphism `(0u, v, y) ↦ (u, v, y)` to `C × C × Y`, `Y = C^{n−2}` (one point if `n = 2`).
 
 *All homeomorphisms of the Cantor set.* Cut and paste is clear. Any two nonempty clopen sets are homeomorphic to the Cantor set, and so are their complements if these are not empty. For the third property let `K` be any nonempty clopen set different from `X`; it is homeomorphic to `C × C`.
+
+## 4. Proof of Proposition 4
+
+Let `x = a^N b^N`, so `z = x²`. Let `r ∈ G` have length less than `N`. All words are words in the basis. We look at the reduced forms of four products.
+
+- `x r x`, for all `r`. Write `r = b^{−i} r′ a^{−j}` as a reduced word, with `i ≥ 0` as large as possible, and then `j ≥ 0` as large as possible. Then `i, j < N`, and `x r x = a^N b^{N−i} r′ a^{N−j} b^N`. This word is reduced: `r′` does not begin with `b⁻¹` and does not end with `a⁻¹`, and if `r′ = 1`, then `b^{N−i} a^{N−j}` is reduced.
+- `x⁻¹ r x⁻¹`, for all `r`. This is the inverse of `x r⁻¹ x`.
+- `x⁻¹ r x`, for `r ≠ 1`. If `r = a^i`, then `i ≠ 0` and `x⁻¹ r x = b^{−N} a^i b^N` is reduced. Otherwise write `r = a^i r′ a^j` as a reduced word, where `r′ ≠ 1` neither begins nor ends with `a` or `a⁻¹`. Then `|i|, |j| < N`, and `x⁻¹ r x = b^{−N} a^{i−N} r′ a^{N+j} b^N` is reduced.
+- `x r x⁻¹`, for `r ≠ 1`. In the same way with the roles of `a` and `b` exchanged: `a^N b^i a^{−N}`, or `a^N b^{N+i} r′ b^{j−N} a^{−N}`.
+
+In all four cases, `x^ε r x^δ` with signs `ε, δ`, *the reduced form begins with the first letter of `x^ε` and ends with the last letter of `x^δ`.* (∗∗)
+
+Now let `w = z^{ε_1} r_1 z^{ε_2} ⋯ r_{n−1} z^{ε_n}` with `n ≥ 1`, where all `r_i` have length less than `N`, and `r_i ≠ 1` whenever `ε_i ≠ ε_{i+1}`. Since `z^ε = x^ε x^ε`, we have
+
+`w = x^{ε_1} · (x^{ε_1} r_1 x^{ε_2}) · (x^{ε_2} r_2 x^{ε_3}) ⋯ (x^{ε_{n−1}} r_{n−1} x^{ε_n}) · x^{ε_n}`,
+
+and `w = x^{ε_1} x^{ε_1}` for `n = 1`. Put the reduced forms of the brackets into this product. By (∗∗) two neighboring factors meet as in `x^ε x^ε`, where nothing cancels. So this is the reduced form of `w`. It begins with `x^{ε_1}` and ends with a separate factor `x^{ε_n}`, hence *`w` has length at least `4N`.* (∗∗∗)
+
+Let `F` be a finite set of words of length at most `ρ` with `1 ∈ F`. The elements of `R = FF⁻¹ ∖ {1}` have length at most `2ρ < N`. So words of the form (W) are not trivial by (∗∗∗). If a word (P) were trivial, then `z f_1⁻¹ z ⋯ f_{n−1}⁻¹ z = f_n`. The left side has length at least `4N`, the right side at most `ρ`, a contradiction. By Lemma 1 `F ∪ {z}` is a tile. ∎

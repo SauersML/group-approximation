@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 560" font-family="Helvetica, Arial, sans-serif" fill="#222">
+<title>The element z reads the next place from the first coordinate and stores the old place in the second one</title>
+<rect width="860" height="560" fill="#ffffff"/>
+<text x="150" y="34" font-size="18" text-anchor="middle" font-weight="bold">Before</text>
+<text x="660" y="34" font-size="18" text-anchor="middle" font-weight="bold">After z</text>
+<rect x="75.0" y="60" width="50.0" height="150" fill="#9ecae1" stroke="#ffffff" stroke-width="2"/>
+<text x="100.0" y="141.0" font-size="15" text-anchor="middle" style="fill:#222222">to 1</text>
+<rect x="125.0" y="60" width="50.0" height="150" fill="#fdc48a" stroke="#ffffff" stroke-width="2"/>
+<text x="150.0" y="141.0" font-size="15" text-anchor="middle" style="fill:#222222">to 2</text>
+<rect x="175.0" y="60" width="50.0" height="150" fill="#b5dcae" stroke="#ffffff" stroke-width="2"/>
+<text x="200.0" y="141.0" font-size="15" text-anchor="middle" style="fill:#222222">to 3</text>
+<rect x="75" y="60" width="150" height="150" fill="none" stroke="#222" stroke-width="1.5"/>
+<text x="150.0" y="232" font-size="15" text-anchor="middle">old place A</text>
+<rect x="75.0" y="300" width="50.0" height="150" fill="#2b7bba" stroke="#ffffff" stroke-width="2"/>
+<text x="100.0" y="381.0" font-size="15" text-anchor="middle" style="fill:#ffffff">to 1</text>
+<rect x="125.0" y="300" width="50.0" height="150" fill="#d9731a" stroke="#ffffff" stroke-width="2"/>
+<text x="150.0" y="381.0" font-size="15" text-anchor="middle" style="fill:#ffffff">to 2</text>
+<rect x="175.0" y="300" width="50.0" height="150" fill="#3c9a4b" stroke="#ffffff" stroke-width="2"/>
+<text x="200.0" y="381.0" font-size="15" text-anchor="middle" style="fill:#ffffff">to 3</text>
+<rect x="75" y="300" width="150" height="150" fill="none" stroke="#222" stroke-width="1.5"/>
+<text x="150.0" y="472" font-size="15" text-anchor="middle">old place B</text>
+<path d="M75 482 H225" stroke="#555" stroke-width="1.5" marker-end="url(#m)"/>
+<text x="150" y="503" font-size="14" text-anchor="middle">first coordinate:</text>
+<text x="150" y="521" font-size="14" text-anchor="middle">the places still to visit</text>
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#555"/></marker></defs>
+<path d="M275 235 H425" stroke="#222" stroke-width="2.5" marker-end="url(#m)"/>
+<text x="350" y="220" font-size="22" text-anchor="middle" font-style="italic">z</text>
+<text x="350" y="262" font-size="14" text-anchor="middle">stretch each strip</text>
+<text x="350" y="280" font-size="14" text-anchor="middle">sideways, press it flat,</text>
+<text x="350" y="298" font-size="14" text-anchor="middle">and put it on the pile</text>
+<text x="350" y="316" font-size="14" text-anchor="middle">of its colour</text>
+<rect x="560" y="60.0" width="200" height="55.0" fill="#9ecae1" stroke="#ffffff" stroke-width="2"/>
+<text x="660.0" y="92.5" font-size="15" text-anchor="middle" style="fill:#222222">from A</text>
+<rect x="560" y="115.0" width="200" height="55.0" fill="#2b7bba" stroke="#ffffff" stroke-width="2"/>
+<text x="660.0" y="147.5" font-size="15" text-anchor="middle" style="fill:#ffffff">from B</text>
+<rect x="560" y="60" width="200" height="110" fill="none" stroke="#222" stroke-width="1.5"/>
+<text x="660.0" y="190" font-size="15" text-anchor="middle">new place 1</text>
+<rect x="560" y="220.0" width="200" height="55.0" fill="#fdc48a" stroke="#ffffff" stroke-width="2"/>
+<text x="660.0" y="252.5" font-size="15" text-anchor="middle" style="fill:#222222">from A</text>
+<rect x="560" y="275.0" width="200" height="55.0" fill="#d9731a" stroke="#ffffff" stroke-width="2"/>
+<text x="660.0" y="307.5" font-size="15" text-anchor="middle" style="fill:#ffffff">from B</text>
+<rect x="560" y="220" width="200" height="110" fill="none" stroke="#222" stroke-width="1.5"/>
+<text x="660.0" y="350" font-size="15" text-anchor="middle">new place 2</text>
+<rect x="560" y="380.0" width="200" height="55.0" fill="#b5dcae" stroke="#ffffff" stroke-width="2"/>
+<text x="660.0" y="412.5" font-size="15" text-anchor="middle" style="fill:#222222">from A</text>
+<rect x="560" y="435.0" width="200" height="55.0" fill="#3c9a4b" stroke="#ffffff" stroke-width="2"/>
+<text x="660.0" y="467.5" font-size="15" text-anchor="middle" style="fill:#ffffff">from B</text>
+<rect x="560" y="380" width="200" height="110" fill="none" stroke="#222" stroke-width="1.5"/>
+<text x="660.0" y="510" font-size="15" text-anchor="middle">new place 3</text>
+<path d="M785 490 V380" stroke="#555" stroke-width="1.5" marker-end="url(#m)"/>
+<text x="806" y="435" font-size="14" text-anchor="middle" transform="rotate(-90 806 435)">second coordinate:</text>
+<text x="824" y="435" font-size="14" text-anchor="middle" transform="rotate(-90 824 435)">the past</text>
+<text x="430" y="546" font-size="15" text-anchor="middle">Nothing is lost: colour and layer tell where each point came from. So z can be undone.</text>
+</svg>
