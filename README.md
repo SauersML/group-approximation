@@ -68,9 +68,10 @@ math.GR and class 22D), public lists of results found with AI, and Tanner's thes
 arXiv:2610.09524 (K. Ersoy, arXiv:2610.42140; C. Bruce and T. Takeishi, arXiv:2612.03189) use it only for large `n`.
 
 Not searched: MathSciNet, Google Scholar, X, Zulip, other theses and unpublished work; nobody was asked. Files on Zenodo could
-not be opened. One of them, a preprint by M. Lupini on topological full groups
-([zenodo.25150456](https://doi.org/10.5281/zenodo.25150456), 13 December 2026), mentions Brin–Thompson groups and property (T); only its
-abstract was read. A search can miss work.
+not be opened. One of them is M. Lupini, *Strong ergodicity of topological full groups on atomic orbits*
+([zenodo.25150456](https://doi.org/10.5281/zenodo.25150456), 13 December 2026). By its abstract it shows that a statement of Arimoto
+on these groups fails for measures with atoms. The index of OpenAlex has the words "Brin-Thompson" and "property (T)" for its full
+text; only its abstract was read. A search can miss work.
 
 ## What this builds on
 
@@ -176,7 +177,7 @@ the copies are made in another way, with commutators.
 **Lean.** The proof is written in Lean 4 and uses the library Mathlib, the work of many contributors, above all for groups,
 inner product spaces, convex sets and compact spaces.
 
-As far as we know, nobody named here has seen or approved this package.
+We claim no approval by anybody cited here.
 
 ## The statement
 
