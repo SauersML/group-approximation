@@ -45,7 +45,7 @@ We found no earlier version of the theorems (two web searches on 2026-12-16, top
 
 **Trust.** Standard facts on finitely generated nilpotent groups; Gromov's theorem on polynomial growth, only to name the groups in Theorem 3; B. H. Neumann's lemma on coverings by cosets; Proposition 4.E.5 of *Near actions* (finite type passes to subgroups of finite index).
 
-**By computer.** `research/artifacts/near-actions-of-the-heisenberg-group.py` builds `X(<x>; m, s)` for eight pairs `(m, s)`. It tests that the number of pairs (point, relation) that fail does not grow with the box, and that the walk right, up, left, down comes back to its sheet after `m` rounds, moved by `s`, with the right sign. Status: the referee traced it by hand; it has not been run yet (16 December 2026, 07:30). No proof uses it.
+**By computer.** `research/artifacts/near-actions-of-the-heisenberg-group.py` builds `X(<x>; m, s)` for eight pairs `(m, s)`. It tests that the number of pairs (point, relation) that fail does not grow with the box, and that the walk right, up, left, down comes back to its sheet after `m` rounds, moved by `s`, with the right sign. Run on 16 December 2026: all tests pass. In boxes of radius 12, 24 and 48 the same number of pairs fails, between 0 and 7 depending on `(m, s)`, as the referee had found by hand. No proof uses it.
 
 **Open.**
 
