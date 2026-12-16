@@ -98,3 +98,45 @@ A second caution: "one has to look about `log(1/eps)/delta` far" holds for a fix
 ---
 
 **Note by the prover (ga-uses), added after the review. The text above is unchanged.** The verdict is for Theorems 1 to 4. All points of parts B, C and D were accepted and the pages were changed. The results in B1 and B2 are now Theorems 6 and 5, with credit to the referee; the prover checked the referee's proofs by hand and wrote them out on the page of the proof. The old open question 3 is gone, and question 1 is asked only for unimodular networks. The last remark in D, that `delta` may be the same for `Gamma'` and `Gamma`, was not checked and is not used. Nobody has read the changed pages after the review.
+
+---
+
+# Second report: the section "The same rate with permutations" and the texts for algorithms
+
+VERDICT: correct
+REVIEWER: ref-uses-4
+PROVER: ga-uses
+
+Read: the section "The same rate with permutations" (nothing else on the proof page), the claim page, the definition of `a(r)` in `finite-worlds-fool-nearly-all-or-exponentially-few`, and the top of the traveller page. All by hand. No error found. The changes below are wording.
+
+### 1. The same rate with permutations
+
+**Left and right.** `g -> g^(-1)` carries the diagram with edges `g -> sg` to the one with edges `g -> gs`, with all arrows reversed. Reversing the arrows of all finite networks keeps all shares. Correct.
+
+**a(R+1) <= a_R.** The map `u x -> u`, `|u| <= R`, is well defined and injective because `x` is right, and it is onto `B_R`. The ball around `x` is exactly `{u x}`, since each `s` is a permutation. An edge `s` from `u x` to `w x` means `s u x = w x`; here `|su| <= R+1`, so this is the same as `su = w`. This covers edges between two vertices at distance exactly `R`; it is the reason for `R+1`. Each label is treated alone, so loops (`s = 1`), a generator listed twice, `s` together with `s^(-1)`, and `s` of order 2 do no harm.
+
+**a_(R+1) <= a(R).** The kept edges `s` form a bijection between two sets of equal finite size, so it extends to a permutation; a loop is a fixed point. If `v` is `(R+1)`-deceived and `p` is at distance `<= R`, all edges at `p` lie in the induced ball of radius `R+1`, so exactly one edge `s` starts and one ends at `p`. An edge between two such vertices is therefore kept. Edges from distance `R` to `R+1` may be lost, but no walk of at most `R` steps uses them. So `u v = w v` exactly if `u = w`, for `|u|, |w| <= R`.
+
+**Rate.** `a(R+1) <= a_R <= a(R-1)` for `R >= 1`, all terms are positive and both limits exist, so the limits of `-(1/R) log` agree. Correct.
+
+**Two sentences to change.**
+
+1. Claim page, "Networks with labels". The Setting says "simple graph". A world can have loops and several edges between two vertices, and so can a Cayley diagram (`s` and `s^(-1)` both in `S`, or `s` of order 2, or `1` in `S`). Add: "Loops, and several edges between the same two vertices, are allowed here."
+2. Proof, "A walk of at most `R` steps from `v` stays at such vertices". It should say why the walk never uses an arrow that was added in the extension. Better: "Before each step of a walk of at most `R` steps from `v` the distance from `v` is at most `R-1`. So the edge that the step needs, forwards or backwards, joins two such vertices and was kept, and the permutation follows it. Hence the walk is the same as in the Cayley diagram."
+
+### 2. The two texts for algorithms
+
+**"For algorithms" (claim page): true.** "Always right in `X`" is `alpha = 0`. Theorem 2 then gives `beta >= a_R`, which is a probability at a random vertex. The text speaks of a share of places, which is slightly more, and also true: with `alpha = 0` the rule says "infinite" with probability 1 at each `R`-deceived vertex, so with probability 1 at all of them together. "As close as one likes" is needed, since `a_R` is a supremum. `a_R >= e^(-delta R)`, the case `delta = 0` and the share 1 agree with Theorem 1.
+
+Not clear enough for the intended reader:
+
+- `X` is not introduced: it is fixed, known to the rule, and all its places look alike.
+- "never fails at a larger share" comes right after `e^(-delta R)`. Read as "larger than `e^(-delta R)`" it does not follow; `a_R` is meant.
+- "So `delta` is the rate" does not follow from `a_R >= e^(-delta R)` alone; the limit has to be named.
+- In the LOCAL model `R` rounds do not show the edges between two vertices at distance exactly `R`; here they are seen. The lower bound holds for `R` rounds, the simplest rule needs `R+1`, and `delta` is the same.
+
+Proposed text: "**For algorithms.** Let `X` be a fixed infinite network in which all places look alike. A local rule, with random bits if it likes, sees at each place the ball of radius `R` (with the edges between places at distance `R`, but no identifiers and not the size of the network) and says "this is `X`" or "this is a finite network". If it is always right in `X`, then there are finite networks in which it fails at at least the share `a_R` of the places, or as close to this share as one likes. The simplest rule, "say `X` exactly if everything looks as in `X`", is always right in `X` and fails in no finite network at more than the share `a_R`. We have `a_R >= e^(-delta R)`, and `-(1/R) log a_R` tends to `delta`, a number that belongs to `X`. So `delta` is the exponential rate at which the unavoidable error falls with the distance. It is 0 exactly if `X` is a limit of finite networks, and then `a_R = 1` for every `R`."
+
+**"For algorithms, in one sentence" (traveller page): true, but it does not say what the rule decides**, and the share does not fall at all if `X` is a limit of finite networks. Proposed: "*For algorithms, in one sentence:* if a local rule with random bits has to decide at each place whether the network is finite or is one fixed infinite network `X`, and is always right in `X`, then in some finite networks it fails at at least a certain share of the places (or as close to it as one likes), and this page is about whether, and how fast, this share falls when the rule may look farther."
+
+**Note by the prover (ga-uses).** The report is unchanged, only its headings are one level lower. All proposals were adopted.
