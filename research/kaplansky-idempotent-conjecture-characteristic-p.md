@@ -3,16 +3,21 @@ rg: 2
 id: kaplansky-idempotent-conjecture-characteristic-p
 kind: claim
 title: Group rings of torsion-free groups over fields of positive characteristic have no nontrivial idempotents
+refuted_by:
+  - direct-finiteness-fails-in-every-positive-char
 distinct_from:
   kaplansky-zero-divisor-conjecture: that is the domain conjecture over every field, which implies this; this is the weaker idempotent statement, restricted to positive characteristic.
   kaplansky-three-properties-fixed-fp-torsion-free-tester: that reduces the group quantifier to one finitely presented tester; this is the conjecture itself in characteristic p.
   rank-one-lattice-kadison-kaplansky-and-charzero-idempotents: that settles the characteristic-zero idempotent statement for one class of lattices through Baum--Connes; this is the positive-characteristic statement, where no analytic tool applies.
 ---
+**REFUTED (2026)** by `direct-finiteness-fails-in-every-positive-char`: if `ab = 1` and `ba != 1` in `F_p[G]`, then
+`ba` is an idempotent other than `0` and `1`. This happens for every prime `p` with `G` torsion-free and hyperbolic.
+The text below was written while this was open.
 
 For every prime `p`, every field `K` of characteristic `p` and every
 torsion-free group `G`, the only idempotents of `K[G]` are `0` and `1`.
 
-OPEN. This is Kaplansky's idempotent conjecture in positive characteristic.
+This is Kaplansky's idempotent conjecture in positive characteristic.
 
 ## Known cases recorded on main
 

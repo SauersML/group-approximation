@@ -3,13 +3,19 @@ rg: 2
 id: rokhlin-window-transport-is-dominated
 kind: claim
 title: The random-order transport of every Bernoulli window configuration into one output is at most that output's entropy
+refuted_by:
+  - tester-host-has-zero-rokhlin-entropy
 distinct_from:
   injective-ca-random-order-transport-is-dominated: that is the automaton-level normal form of full site entropy for injective automata; this is the window-level normal form of Bernoulli Rokhlin maximality, for arbitrary configurations.
   bernoulli-witness-information-is-bounded-by-code-reads: that proves the transport sum is at most m H(psi); this asks for the constant 1.
 artifacts:
   - research/artifacts/rokhlin-window-random-order-transport-2026-09-12.md
 ---
-**OPEN.** For every countable group `G`, every configuration `(k, E, F, psi)`, `x` iid uniform on `(A^k)^G`, and i.i.d. order labels `U`:
+**REFUTED (2026)** by `tester-host-has-zero-rokhlin-entropy`: this statement would give maximal Bernoulli Rokhlin
+entropy over every group (route `bernoulli-maximality-via-rokhlin-window-domination`), which fails over the host `U`.
+The text below was written while this was open.
+
+For every countable group `G`, every configuration `(k, E, F, psi)`, `x` iid uniform on `(A^k)^G`, and i.i.d. order labels `U`:
 
     sum_(f in F) I( x(f^-1) ; y_1 | y_(f^-1 F ∩ past(1)), U ) <= H(y_1) .
 

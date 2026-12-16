@@ -8,10 +8,14 @@ distinct_from:
   gottschalk-surjunctivity-conjecture: that is surjunctivity of cellular automata; this is an entropy existence statement from which Seward's Krieger II derives surjunctivity, with no converse known.
   bernoulli-shift-entropy-classifies-for-every-group: that is the classification of Bernoulli shifts by base entropy; this is the positive-entropy hypothesis from which Seward derives the equality of Bernoulli Rokhlin entropy with base entropy.
 refuted_by:
+  - tester-host-has-zero-rokhlin-entropy
   - leavitt-unit-group-nonsurjunctive
 ---
+**REFUTED (2026)** by `tester-host-has-zero-rokhlin-entropy`: no free ergodic action of a certain two-generator
+finitely presented group has positive Rokhlin entropy. So the answer to Seward's question is no. The text below was
+written while this was open.
 
-**OPEN.** Every countably infinite group `G` admits a free ergodic
+Every countably infinite group `G` admits a free ergodic
 probability-measure-preserving action with positive Rokhlin entropy.
 
 **Source.** B. Seward, *Krieger's finite generator theorem for actions of

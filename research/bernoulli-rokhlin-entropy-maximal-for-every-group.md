@@ -4,6 +4,7 @@ id: bernoulli-rokhlin-entropy-maximal-for-every-group
 kind: claim
 title: Every uniform Bernoulli shift over every countable group has Rokhlin entropy equal to its base entropy
 refuted_by:
+  - tester-host-has-zero-rokhlin-entropy
   - leavitt-units-have-zero-rokhlin-entropy-supremum
 distinct_from:
   gottschalk-surjunctivity-conjecture: that is surjunctivity of every group; this is a measurable entropy statement that implies it through strict-automaton-lowers-bernoulli-rokhlin-entropy, and no converse is known.
@@ -11,8 +12,10 @@ distinct_from:
 artifacts:
   - research/artifacts/gottschalk-rokhlin-entropy-route-2026-09-12.md
 ---
+**REFUTED (2026)** by `tester-host-has-zero-rokhlin-entropy`: every Bernoulli shift over the host `U` has Rokhlin
+entropy `0`. The text below was written while this was open.
 
-**OPEN.** For every countably infinite group `G` and every finite alphabet `A`
+For every countably infinite group `G` and every finite alphabet `A`
 with `|A| >= 2`,
 
     h^Rok_G(A^G, uniform product measure) = log |A|.

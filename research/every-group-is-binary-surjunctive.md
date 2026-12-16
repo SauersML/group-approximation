@@ -3,13 +3,17 @@ rg: 2
 id: every-group-is-binary-surjunctive
 kind: claim
 title: Every group is surjunctive for the two-symbol full shift
+refuted_by:
+  - one-host-fails-surjunctivity-at-every-alphabet-size
 distinct_from:
   gottschalk-surjunctivity-conjecture: that is surjunctivity over every finite alphabet; this is the two-symbol alphabet only, implied by the conjecture and, through product alphabets, by surjunctivity over any even alphabet.
 artifacts:
   - research/artifacts/boolean-core-alphabets-and-network-coding-2026-09-12.md
 ---
+**REFUTED (2026)** by `one-host-fails-surjunctivity-at-every-alphabet-size` at size `2`. The first counterexample over
+`F_2` is OpenAI's group of 4 October 2026. The text below was written while this was open.
 
-**OPEN.** For every group `G`, every injective cellular automaton on `{0,1}^G` is surjective.
+For every group `G`, every injective cellular automaton on `{0,1}^G` is surjective.
 
 By `strict-rule-pairs-pass-to-product-alphabets`, this follows from surjunctivity over any even
 alphabet. It gives the full conjecture if strictness descends to two symbols

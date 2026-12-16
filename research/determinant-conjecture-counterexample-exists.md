@@ -10,8 +10,11 @@ artifacts:
   - research/artifacts/determinant-conjecture-serre-class-2026-09-11.md
   - research/artifacts/determinant-spectral-atoms-2026-09-12.md
 ---
+**ESTABLISHED (2026)** by `determinant-counterexample-via-direct-finiteness-failure`. The first counterexample is
+OpenAI's, *A Counterexample to the Group-Ring Determinant Conjecture*, 23 September 2026. The violating group is a
+wreath product `C_l wr H` with `F_p[H]` not directly finite. The text below was written while this was open.
 
-**OPEN.** Exhibit a group `G` and `A in M_{m x n}(Z[G])` with
+Exhibit a group `G` and `A in M_{m x n}(Z[G])` with
 `det_N(G)(A) < 1`. This would refute Lück's determinant conjecture.
 
 **Necessary shape.**

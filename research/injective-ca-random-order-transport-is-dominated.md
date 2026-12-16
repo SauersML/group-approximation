@@ -3,13 +3,19 @@ rg: 2
 id: injective-ca-random-order-transport-is-dominated
 kind: claim
 title: The random-order decoder transport into one output site of an injective automaton is at most that site's entropy
+refuted_by:
+  - some-group-is-not-surjunctive
 distinct_from:
   injective-ca-images-have-full-single-site-entropy: that is the site-entropy bound itself; this is an information inequality among transport terms, equivalent to it through the transport identity, which splits log |A| into |N| averaged conditional mutual informations.
   every-injective-ca-has-uniform-single-site-output-law: that asks for a uniform site law with the output alphabet equal to the input alphabet; this is the domination form of the entropy bound for any output alphabet.
 artifacts:
   - research/artifacts/random-order-decoder-transport-2026-09-12.md
 ---
-**OPEN.** For every group `G`, finite alphabets `A`, `B`, injective automaton `kappa : A^G -> B^G` with left-inverse
+**REFUTED (2026)** by `some-group-is-not-surjunctive`: by `injective-ca-random-order-transport-identity` this
+statement is equivalent to `injective-ca-images-have-full-single-site-entropy`, which is false. The text below was
+written while this was open.
+
+For every group `G`, finite alphabets `A`, `B`, injective automaton `kappa : A^G -> B^G` with left-inverse
 memory `N` containing `e`, `y = kappa(x)` with `x` uniform, and i.i.d. order labels `U`:
 
     sum_(n in N) I( x(n^-1) ; y(e) | y(n^-1 N ∩ past(e)), U ) <= H(y(e)) .

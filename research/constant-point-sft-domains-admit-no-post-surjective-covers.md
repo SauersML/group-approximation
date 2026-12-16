@@ -3,6 +3,8 @@ rg: 2
 id: constant-point-sft-domains-admit-no-post-surjective-covers
 kind: claim
 title: No proper SFT containing a constant configuration strongly post-surjects onto the full shift
+refuted_by:
+  - some-group-is-not-dual-surjunctive
 distinct_from:
   proper-sft-domains-admit-no-dual-failures: that assumes strong irreducibility and concludes pre-injectivity; this drops irreducibility and non-pre-injectivity, assumes a constant point, and concludes non-existence.
   every-group-is-dual-surjunctive: that is about automata on the whole full shift; this is about proper SFT domains with a constant point.
@@ -17,8 +19,11 @@ artifacts:
   - research/artifacts/erasable-pattern-avoiding-cover-pairs-2026-09-19.md
   - research/artifacts/coset-lift-tube-shifts-2026-09-20.md
 ---
+**REFUTED (2026)** by `some-group-is-not-dual-surjunctive`: by `dual-failures-give-constant-point-cover-pairs`, a
+post-surjective automaton that is not pre-injective gives a proper SFT through every constant that covers the full
+shift. The statement for one given group stays meaningful and open. The text below was written while this was open.
 
-**OPEN.** Read group by group. Let `G` be a group and `A` a finite alphabet. No SFT `X ⊊ A^G` that contains
+Read group by group. Let `G` be a group and `A` a finite alphabet. No SFT `X ⊊ A^G` that contains
 a constant configuration admits an automaton `F : X → A^G` that is strongly post-surjective with lifts inside
 `X` (same alphabet on both sides).
 

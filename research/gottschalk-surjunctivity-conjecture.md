@@ -18,7 +18,7 @@ refuted_by:
   - leavitt-unit-group-nonsurjunctive
   - some-group-is-not-surjunctive
 distinct_from:
-  gottschalk-surjunctivity-fixed-two-generator-tester: that establishes a reduction to one group; this is the universal conjecture itself, still unresolved here.
+  gottschalk-surjunctivity-fixed-two-generator-tester: that establishes a reduction to one group; this is the universal conjecture itself, which is false.
   leavitt-unit-group-nonsurjunctive: that seeks one counterexample and would refute this universal positive goal; it is not a positive proof prerequisite.
 artifacts:
   - notes/GOTTSCHALK_RESEARCH_2026-09-07.md
@@ -48,6 +48,10 @@ artifacts:
   - research/artifacts/gottschalk-prefix-symmetry-group-elementary-amenability-2026-09-08.md
   - research/artifacts/rf-lamp-wreath-surjunctivity-2026-09-11.md
 ---
+**REFUTED (2026)** by `some-group-is-not-surjunctive`. The one-sided inverses of Mghirbi and Douglas (OpenAI for `p =
+2`) in `F_p[G]` give linear automata that are injective and not surjective. The conjecture fails at every alphabet
+size from two on (`one-host-fails-surjunctivity-at-every-alphabet-size`). What remains is which groups are
+surjunctive. The named hosts below are still undecided. The text below was written while this was open.
 
 For every group G and every finite nonempty alphabet A, every injective
 cellular automaton tau:A^G -> A^G is surjective. An empty alphabet gives

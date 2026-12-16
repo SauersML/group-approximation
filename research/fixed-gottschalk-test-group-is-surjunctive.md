@@ -3,10 +3,15 @@ rg: 2
 id: fixed-gottschalk-test-group-is-surjunctive
 kind: claim
 title: The fixed all-group universal host is surjunctive
+refuted_by:
+  - one-host-fails-surjunctivity-at-every-alphabet-size
 distinct_from:
   gottschalk-surjunctivity-fixed-two-generator-tester: that proves the tester equivalence; this asks for the still-missing positive assertion about its host.
   gottschalk-surjunctivity-conjecture: that quantifies over all groups; this isolates the single host used by the established reduction.
 ---
+**REFUTED (2026)** by `one-host-fails-surjunctivity-at-every-alphabet-size`, item 2. The host `U` contains every
+finitely presented torsion-free group, and it fails at every alphabet size. The text below was written while this was
+open.
 
 Fix the two-generator finitely presented all-group host U chosen in
 universal-all-group-subgroup-colimit-class-tester and used in

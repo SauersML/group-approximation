@@ -3,6 +3,8 @@ rg: 2
 id: bernoulli-rokhlin-entropy-maximal-on-fixed-tester
 kind: claim
 title: Uniform Bernoulli shifts over the fixed Gottschalk tester host have maximal Rokhlin entropy
+refuted_by:
+  - tester-host-has-zero-rokhlin-entropy
 distinct_from:
   bernoulli-rokhlin-entropy-maximal-for-every-group: that quantifies over all countable groups; this is the single host U, and two recorded routes make them equivalent.
   fixed-gottschalk-test-group-is-surjunctive: that is surjunctivity of U; this is a measurable entropy statement about U that implies it.
@@ -11,8 +13,10 @@ artifacts:
   - research/artifacts/gottschalk-rokhlin-entropy-route-2026-09-12.md
   - research/artifacts/orbit-relation-bernoulli-entropy-2026-09-17.md
 ---
+**REFUTED (2026)** by `tester-host-has-zero-rokhlin-entropy`, item 3: every Bernoulli shift over `U` has Rokhlin
+entropy `0`. The text below was written while this was open.
 
-**OPEN.** Let `U` be the two-generator finitely presented host of
+Let `U` be the two-generator finitely presented host of
 `universal-all-group-subgroup-colimit-class-tester`. For every finite alphabet
 `A` with `|A| >= 2`, `h^Rok_U(A^U, uniform) = log |A|`.
 

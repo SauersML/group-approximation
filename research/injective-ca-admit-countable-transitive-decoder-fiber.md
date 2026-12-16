@@ -3,19 +3,23 @@ rg: 2
 id: injective-ca-admit-countable-transitive-decoder-fiber
 kind: claim
 title: Every injective full-shift automaton admits a decoder with one countable transitive fiber
+refuted_by:
+  - some-group-is-not-surjunctive
 distinct_from:
   gottschalk-surjunctivity-conjecture: this asks for one countable fiber of some local decoder over a transitive configuration; the split-fiber theorem makes it an equivalent unresolved criterion after the finitely generated reduction.
   fixed-gottschalk-test-group-is-surjunctive: that concentrates the conjecture in one universal host; this concentrates it in the fiber structure of local decoders.
 artifacts:
   - research/artifacts/gottschalk-decoder-fibers-2026-09-07.md
 ---
+**REFUTED (2026)** by `some-group-is-not-surjunctive`: this statement implies Gottschalk's conjecture (route
+`gottschalk-via-countable-transitive-decoder-fiber`). The text below was written while this was open.
 
 For every finitely generated infinite group G, finite nonempty alphabet
 A, and injective cellular automaton tau:A^G -> A^G, there exist a
 cellular decoder sigma with sigma tau=id and a configuration z with
 dense G-orbit for which sigma^(-1)(z) is at most countable.
 
-This is an OPEN proposed bridge, not a consequence of compactness.
+This was a proposed bridge, not a consequence of compactness.
 Compactness supplies a decoder but no fiber-size bound. Together with
 split-decoders-have-generic-cantor-fibers this criterion is equivalent to
 Gottschalk's conjecture, not a weakening known to hold universally.

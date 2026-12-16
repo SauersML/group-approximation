@@ -3,14 +3,19 @@ rg: 2
 id: injective-ca-images-have-full-single-site-entropy
 kind: claim
 title: The single-site output law of an injective automaton from A^G into any full shift has entropy at least log |A|
+refuted_by:
+  - some-group-is-not-surjunctive
 distinct_from:
   every-injective-ca-has-uniform-single-site-output-law: that concerns endomorphisms of one full shift; this lets the output alphabet differ from the input alphabet and asks only for the entropy bound.
   bernoulli-rokhlin-entropy-maximal-for-every-group: that bounds every measurable generating partition of a Bernoulli shift; this bounds only the finite-radius generators given by injective automata, so it is weaker.
 artifacts:
   - research/artifacts/finitary-generation-single-site-criterion-2026-09-12.md
 ---
+**REFUTED (2026)** by `some-group-is-not-surjunctive`: a strict automaton gives an injective automaton of a full shift
+into itself whose site law has entropy below the full value
+(`strict-automata-give-injective-ca-with-skewed-site-marginals`). The text below was written while this was open.
 
-**OPEN.** For every group `G`, finite alphabets `A` and `B`, and injective automaton `kappa: A^G -> B^G`,
+For every group `G`, finite alphabets `A` and `B`, and injective automaton `kappa: A^G -> B^G`,
 the law of `kappa(x)(e)` under the uniform product measure on `A^G` has entropy at least `log |A|`.
 
 This is the finite-radius generation invariant, and it sits between the two landmark statements:

@@ -3,13 +3,18 @@ rg: 2
 id: binary-four-plus-memory-automata-are-surjunctive
 kind: claim
 title: Over every group, an injective binary automaton with no memory of at most three elements is surjective
+refuted_by:
+  - strict-binary-automata-with-large-memory-exist
 distinct_from:
   every-group-is-binary-surjunctive: that covers every binary automaton; this leaves out automata with a memory of at most three elements, a case that binary-three-address-strict-automata-are-linear reduces to f2-support-three-one-sided-units-are-units.
   binary-four-address-injective-automata-have-balanced-rules: that asks only for a balanced rule, and only at exactly four memory elements; this asks for surjectivity at every memory size from four on.
   binary-strict-pairs-need-a-memory-with-four-elements: that excludes strictness when encoder and decoder memories both have at most three elements; this asks for surjectivity when every encoder memory has at least four elements, with no condition on the decoder.
 ---
+**REFUTED (2026)** by `strict-binary-automata-with-large-memory-exist` with `N = 3`. The case of memories with at most
+three elements, `f2-support-three-one-sided-units-are-units`, stays open. The text below was written while this was
+open.
 
-**OPEN.** Let `G` be a group and `tau : {0,1}^G -> {0,1}^G` an injective cellular automaton that
+Let `G` be a group and `tau : {0,1}^G -> {0,1}^G` an injective cellular automaton that
 admits no memory set with at most three elements. Then `tau` is surjective.
 
 Together with `binary-three-address-strict-automata-are-linear` and

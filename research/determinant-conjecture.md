@@ -9,8 +9,12 @@ refuted_by:
 artifacts:
   - research/artifacts/determinant-conjecture-serre-class-2026-09-11.md
 ---
+**REFUTED (2026)** by `determinant-conjecture-counterexample-exists`, which is OpenAI's theorem of 23 September 2026.
+The counterexample groups have torsion. The conjecture stays open for torsion-free groups
+(`master-host-satisfies-determinant-conjecture`) and for hyperlinear groups
+(`determinant-conjecture-holds-for-hyperlinear-groups`). The text below was written while this was open.
 
-**OPEN.** For every group `G`, every `m,n`, and every matrix
+For every group `G`, every `m,n`, and every matrix
 `A in M_{m x n}(Z[G])`, the Fuglede--Kadison determinant of right
 multiplication by `A` on `l^2(G)^m` satisfies `det_N(G)(A) >= 1`
 (Lück, *L^2-Invariants*, 2002, Chapter 13).

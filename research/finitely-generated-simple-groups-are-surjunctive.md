@@ -3,6 +3,8 @@ rg: 2
 id: finitely-generated-simple-groups-are-surjunctive
 kind: claim
 title: Every finitely generated simple group is surjunctive
+refuted_by:
+  - simple-groups-fail-direct-finiteness
 distinct_from:
   gottschalk-surjunctivity-conjecture: that asserts surjunctivity of every group; this is the restriction to finitely generated simple groups, which is equivalent to it by localization and embedding into a finitely generated simple overgroup.
   gottschalk-surjunctivity-fixed-two-generator-tester: that reduces the conjecture to one fixed finitely presented host, which is not simple; this reduces it to the whole class of finitely generated simple groups, where no proper normal subgroup or finite quotient is available to peel.
@@ -11,8 +13,10 @@ distinct_from:
 artifacts:
   - research/artifacts/gottschalk-kazhdan-direct-attack-2026-09-12.md
 ---
+**REFUTED (2026)** by `simple-groups-fail-direct-finiteness`. There are counterexamples with property (T), and there
+are finitely presented ones. The text below was written while this was open.
 
-**OPEN.** For every finitely generated simple group `S` and finite alphabet `A`,
+For every finitely generated simple group `S` and finite alphabet `A`,
 every injective cellular automaton `A^S -> A^S` is surjective.
 
 This is equivalent to Gottschalk's conjecture

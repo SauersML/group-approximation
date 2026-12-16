@@ -3,6 +3,8 @@ rg: 2
 id: kaplansky-zero-divisor-conjecture
 kind: claim
 title: Group rings of torsion-free groups over fields have no zero divisors (Kaplansky)
+refuted_by:
+  - direct-finiteness-fails-in-every-positive-char
 root: true
 distinct_from:
   kaplansky-three-properties-fixed-fp-torsion-free-tester: that reduces the group quantifier to one fixed finitely presented torsion-free group; this is the conjecture itself.
@@ -10,6 +12,10 @@ distinct_from:
   strong-atiyah-torsion-free: that is the L^2-integrality conjecture, which implies this statement only in characteristic zero; this is the ring-theoretic statement over every field.
   algebraic-strong-atiyah-for-all-torsion-free-groups: that gives the characteristic-zero case over Qbar; this covers every field, including positive characteristic.
 ---
+**REFUTED (2026)** by `direct-finiteness-fails-in-every-positive-char`: for every prime `p` some torsion-free
+hyperbolic `G` has a nontrivial idempotent `e` in `F_p[G]`, and `e(1 - e) = 0`. The first counterexample, over `F_2`,
+is OpenAI's (2026), and S. V. Ivanov found the first ones in odd characteristic. In characteristic zero the conjecture
+is still open. The text below was written while this was open.
 
 For every field `k` and every torsion-free group `G`, the group ring `k[G]`
 has no zero divisors: `alpha beta = 0` in `k[G]` forces `alpha = 0` or

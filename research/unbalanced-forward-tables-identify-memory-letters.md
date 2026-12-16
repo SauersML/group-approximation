@@ -3,6 +3,8 @@ rg: 2
 id: unbalanced-forward-tables-identify-memory-letters
 kind: claim
 title: For every design with an unbalanced encoder rule, every minimal forward-sufficient table group identifies two memory addresses
+refuted_by:
+  - some-group-is-not-surjunctive
 distinct_from:
   strict-automata-live-on-canonical-table-groups: that equates the goal with reverse sufficiency of every minimal table group's reverse table, for all rules; this restricts to unbalanced rules and equates the goal with one coincidence among the memory letters, never looking at reverse products.
   every-injective-ca-has-uniform-single-site-output-law: that is the one-site-law statement over groups; this is its design form, a word problem for the generators of finitely presented table groups.
@@ -10,8 +12,10 @@ distinct_from:
 artifacts:
   - research/artifacts/unbalanced-design-memory-collisions-2026-09-12.md
 ---
+**REFUTED (2026)** by `some-group-is-not-surjunctive`: this statement implies Gottschalk's conjecture (route
+`gottschalk-via-unbalanced-table-memory-collisions`). The text below was written while this was open.
 
-**OPEN.** Let `D = (A, S, M, nu, mu)` be a design whose encoder rule `mu` is not balanced, and let
+Let `D = (A, S, M, nu, mu)` be a design whose encoder rule `mu` is not balanced, and let
 `E` be minimal in `𝓕_D`. Then two of the elements `1`, `x_m` (`m` in `M \ {1_M}`) coincide in `U_E`.
 
 This is equivalent to the goal (Theorem 3 of the artifact), through two routes that form an intended cycle:

@@ -3,6 +3,8 @@ rg: 2
 id: integral-group-ring-spectra-are-integral-limits
 kind: claim
 title: Every self-adjoint integral group-ring spectrum is a weak limit of symmetric integer matrix spectra
+refuted_by:
+  - determinant-conjecture-counterexample-exists
 distinct_from:
   determinant-conjecture-iff-serre-class-spectra: that is an exact reformulation of the conjecture; this is an approximation property that implies it, may be strictly stronger, and involves no approximation of the group
   integral-spectral-limits-satisfy-serre-inequalities: that proves the limit measures obey the Serre inequalities; this asks that group-ring spectra actually be such limits
@@ -10,8 +12,11 @@ artifacts:
   - research/artifacts/determinant-conjecture-serre-class-2026-09-11.md
   - research/artifacts/determinant-integer-root-limits-2026-09-12.md
 ---
+**REFUTED (2026)** by `determinant-conjecture-counterexample-exists`: this statement implies `determinant-conjecture`
+(route `determinant-conjecture-via-integral-spectral-approximation`), which is false. The text below was written while
+this was open.
 
-**OPEN.** For every group `G`, every `n`, and every self-adjoint
+For every group `G`, every `n`, and every self-adjoint
 `A in M_n(Z[G])`, the spectral measure `mu_A` is a weak limit of normalized
 eigenvalue counting measures of symmetric integer matrices of uniformly
 bounded norm.

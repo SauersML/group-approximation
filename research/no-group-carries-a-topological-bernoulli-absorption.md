@@ -3,14 +3,20 @@ rg: 2
 id: no-group-carries-a-topological-bernoulli-absorption
 kind: claim
 title: No group has a full shift equivariantly homeomorphic to its product with a nontrivial subshift
+refuted_by:
+  - direct-finiteness-fails-in-every-positive-char
 distinct_from:
   gottschalk-surjunctivity-conjecture: that asks every strict pair to be impossible; this asks only that strict pairs whose decoder trivializes its fibres be impossible, a common weakening of Gottschalk, quantum surjunctivity and dual surjunctivity.
   full-shifts-with-different-alphabets-are-not-conjugate: that is the elementary fact that A^G and B^G with |A| != |B| are not conjugate, by counting constants; this forbids A^G = A^G x Y with Y a nontrivial subshift, where fixed-point counting only forces Y to have one fixed point.
   monomial-quantum-automata-are-topological-bernoulli-absorptions: that proves absorptions are strict monomial quantum automata; this is the conjecture that there are none.
   stable-finiteness-failure-is-algebraic-bernoulli-absorption: that identifies Kaplansky failures in characteristic p with algebraic absorptions; this forbids all topological absorptions, so it implies Kaplansky stable finiteness over every F_p.
 ---
+**REFUTED (2026)** by `direct-finiteness-fails-in-every-positive-char`: by
+`stable-finiteness-failure-is-algebraic-bernoulli-absorption`, a failure of stable finiteness of `F_p[G]` gives an
+equivariant homeomorphism of `(F_p^n)^G` onto `(F_p^n)^G x X_P`, where `X_P` is a subshift with at least two points.
+The text below was written while this was open.
 
-**OPEN.** For every group `G`, every finite alphabet `A`, and every subshift `Y` with `|Y| >= 2` over a finite
+For every group `G`, every finite alphabet `A`, and every subshift `Y` with `|Y| >= 2` over a finite
 alphabet, there is no shift-equivariant homeomorphism `A^G -> A^G x Y`.
 
 **Implied by three open conjectures.**

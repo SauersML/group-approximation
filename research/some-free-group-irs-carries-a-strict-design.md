@@ -10,8 +10,10 @@ distinct_from:
 artifacts:
   - research/artifacts/irs-surjunctivity-heretic-2026-09-17.md
 ---
+**ESTABLISHED (2026)** by `free-group-irs-strict-design-via-nonsurjunctive-group`, with the point mass at a normal
+subgroup `N` such that `F_r/N` is not surjunctive. The text below was written while this was open.
 
-**OPEN (counterexample program).** Exhibit `r`, an IRS `mu` of `F_r`, and a design `D` of
+Exhibit `r`, an IRS `mu` of `F_r`, and a design `D` of
 shape-dependent automata with `eps_D(mu) = 0 < delta_D(mu)`. Artifact Section 2.
 
 **Constraints already proved.**

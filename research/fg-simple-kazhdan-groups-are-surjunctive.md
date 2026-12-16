@@ -3,6 +3,8 @@ rg: 2
 id: fg-simple-kazhdan-groups-are-surjunctive
 kind: claim
 title: Every finitely generated simple Kazhdan group is surjunctive
+refuted_by:
+  - simple-groups-fail-direct-finiteness
 distinct_from:
   finitely-generated-simple-groups-are-surjunctive: that asks it for every finitely generated simple group; this asks it only for the Kazhdan subclass. Both are equivalent to Gottschalk's conjecture, by Schupp's embedding for that one and by simple Kazhdan containers for this one.
   fixed-gottschalk-test-group-is-surjunctive: that asks it for one fixed finitely presented host that is neither simple nor Kazhdan-known; this asks it for the class of finitely generated simple Kazhdan groups.
@@ -10,8 +12,9 @@ distinct_from:
 artifacts:
   - research/artifacts/simple-kazhdan-hosts-2026-09-12.md
 ---
+**REFUTED (2026)** by `simple-groups-fail-direct-finiteness`, item 1. The text below was written while this was open.
 
-**OPEN.** For every finitely generated infinite simple group `G` with property
+For every finitely generated infinite simple group `G` with property
 (T) and every finite alphabet `A`, every injective cellular automaton
 `A^G -> A^G` is surjective.
 

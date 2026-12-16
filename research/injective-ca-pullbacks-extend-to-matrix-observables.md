@@ -3,6 +3,8 @@ rg: 2
 id: injective-ca-pullbacks-extend-to-matrix-observables
 kind: claim
 title: Injective full-shift pullbacks extend to unital homomorphisms on full matrix observables
+refuted_by:
+  - some-group-is-not-surjunctive
 distinct_from:
   gottschalk-surjunctivity-conjecture: this is the unresolved full-matrix extension criterion, equivalent to the positive goal by the explicit matrix-unit obstruction.
   injective-ca-admit-countable-transitive-decoder-fiber: that seeks one countable classical decoder fiber; this seeks a multiplicative extension of a diagonal observable map.
@@ -10,6 +12,8 @@ artifacts:
   - research/artifacts/gottschalk-quantum-compression-2026-09-07.md
   - research/artifacts/gottschalk-product-trace-zero-one-law-2026-09-12.md
 ---
+**REFUTED (2026)** by `some-group-is-not-surjunctive`: this statement implies Gottschalk's conjecture (route
+`gottschalk-via-matrix-observable-extension`). The text below was written while this was open.
 
 For every infinite group G, finite nonempty alphabet A, and injective
 cellular automaton tau:A^G -> A^G, the diagonal pullback
@@ -17,7 +21,7 @@ f -> f composed with tau extends to a unital *-homomorphism of the
 quasilocal A-spin algebra into itself. No locality of this extension is
 required in the claim.
 
-This is an OPEN criterion, not a consequence of classical locality.
+This was a proposed criterion, not a consequence of classical locality.
 
 ## Attempts
 

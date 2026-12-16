@@ -3,6 +3,8 @@ rg: 2
 id: tester-host-has-positive-rokhlin-entropy-action
 kind: claim
 title: The Gottschalk tester host admits a free ergodic action of positive Rokhlin entropy
+refuted_by:
+  - tester-host-has-zero-rokhlin-entropy
 distinct_from:
   leavitt-unit-group-has-positive-rokhlin-entropy-action: that asks the entropy question for the binary Leavitt unit group, which would settle Gottschalk's conjecture only for that group; this asks it for the tester host, whose positive answer settles the conjecture for all groups.
   every-group-has-positive-rokhlin-entropy-action: that quantifies over all countably infinite groups; this is the single host, equivalent to it through tester-host-pos-iff-maximal-bernoulli-rokhlin-entropy and the maximality closure on the tester.
@@ -10,8 +12,9 @@ artifacts:
   - research/artifacts/rokhlin-entropy-self-copy-dichotomy-2026-09-12.md
   - research/artifacts/bernoulli-bundle-orbit-relation-entropy-2026-09-17.md
 ---
+**REFUTED (2026)** by `tester-host-has-zero-rokhlin-entropy`, item 3. The text below was written while this was open.
 
-**OPEN.** The fixed two-generator finitely presented host `U_*` of `gottschalk-surjunctivity-fixed-two-generator-tester` admits a free ergodic p.m.p. action with positive Rokhlin entropy.
+The fixed two-generator finitely presented host `U_*` of `gottschalk-surjunctivity-fixed-two-generator-tester` admits a free ergodic p.m.p. action with positive Rokhlin entropy.
 
 By `tester-host-pos-iff-maximal-bernoulli-rokhlin-entropy`, this is equivalent to `bernoulli-rokhlin-entropy-maximal-on-fixed-tester`. It passes down to every infinite countably generated recursively presented group, including the binary Leavitt unit group.
 

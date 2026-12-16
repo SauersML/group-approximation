@@ -8,8 +8,10 @@ distinct_from:
   nonsurjunctive-alphabet-sizes-are-upward-closed: that pushes a failing size to every larger size inside one group; this asks only for one power of two, over any group, so that claim implies this one.
   every-group-is-surjunctive-over-binary-power-alphabets: that is surjunctivity over binary-power alphabets; this is the bridge that turns it into the full conjecture, and the two together are equivalent to the conjecture.
 ---
+**ESTABLISHED (2026)** by `binary-power-witness-from-binary-witness`, now that its premise is established. The text
+below was written while this was open.
 
-**OPEN.** In the notation of `ec-groups-share-the-nonsurjunctive-alphabet-sizes`: if `NS_all` is nonempty, then
+In the notation of `ec-groups-share-the-nonsurjunctive-alphabet-sizes`: if `NS_all` is nonempty, then
 `2^j ∈ NS_all` for some `j >= 1`.
 
 **Place in the graph.**

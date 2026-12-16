@@ -3,6 +3,8 @@ rg: 2
 id: every-group-is-surjunctive-over-binary-power-alphabets
 kind: claim
 title: Every group is surjunctive over every alphabet whose size is a power of two
+refuted_by:
+  - one-host-fails-surjunctivity-at-every-alphabet-size
 distinct_from:
   every-group-is-binary-surjunctive: that is the two-symbol alphabet only; this is every size 2^n, which implies it by product closure, while the converse would need descent from 2^n to 2.
   gottschalk-surjunctivity-conjecture: that is every finite alphabet; this is the binary-power alphabets, which give the conjecture exactly when strictness ascends to larger alphabets.
@@ -10,8 +12,10 @@ distinct_from:
 artifacts:
   - research/artifacts/formalizability-prime-fields-and-alphabet-bridge-2026-09-12.md
 ---
+**REFUTED (2026)** by `one-host-fails-surjunctivity-at-every-alphabet-size`, at every size `2^n`. The text below was
+written while this was open.
 
-**OPEN.** For every group `G` and every `n >= 1`, every injective cellular automaton on `A^G` with
+For every group `G` and every `n >= 1`, every injective cellular automaton on `A^G` with
 `|A| = 2^n` is surjective.
 
 **Place in the graph.**

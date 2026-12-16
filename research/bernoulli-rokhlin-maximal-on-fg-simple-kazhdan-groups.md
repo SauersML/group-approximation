@@ -4,6 +4,7 @@ id: bernoulli-rokhlin-maximal-on-fg-simple-kazhdan-groups
 kind: claim
 title: Uniform Bernoulli shifts over finitely generated simple Kazhdan groups have Rokhlin entropy equal to base entropy
 refuted_by:
+  - simple-groups-fail-direct-finiteness
   - leavitt-units-have-zero-rokhlin-entropy-supremum
 distinct_from:
   bernoulli-rokhlin-entropy-maximal-for-every-group: that is the statement for every countable group; this is its restriction to finitely generated infinite simple Kazhdan groups, equivalent to it by the container embedding and subgroup heredity.
@@ -12,8 +13,11 @@ distinct_from:
 artifacts:
   - research/artifacts/bernoulli-deficit-witness-localization-2026-09-12.md
 ---
+**REFUTED (2026)** by `simple-groups-fail-direct-finiteness`: the simple Kazhdan group there has a strict automaton,
+and `strict-automaton-lowers-bernoulli-rokhlin-entropy` then gives a Bernoulli shift with Rokhlin entropy below its
+base entropy. The text below was written while this was open.
 
-**OPEN.** For every finitely generated infinite simple group `G` with property (T), and every
+For every finitely generated infinite simple group `G` with property (T), and every
 finite alphabet `A` with `|A| >= 2`,
 
     h^Rok_G(A^G, uniform product measure) = log |A|.

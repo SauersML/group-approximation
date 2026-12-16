@@ -3,6 +3,8 @@ rg: 2
 id: measure-theoretic-determinant-conjecture
 kind: claim
 title: Every measured equivalence relation satisfies the Lück--Sauer--Wegner determinant bound over its integral groupoid ring
+refuted_by:
+  - determinant-conjecture-counterexample-exists
 distinct_from:
   determinant-conjecture: that bounds determinants over integral group rings; this bounds them over the integral groupoid rings of all measured equivalence relations, which contain the group rings of free actions, so this implies that
   serre-class-from-unimodular-integral-realizability: that is the Serre-inequality form for unimodular integral networks; this is the literature conjecture in determinant form for relations, equivalent to it by the two routes between them
@@ -10,8 +12,11 @@ distinct_from:
 artifacts:
   - research/artifacts/unimodular-networks-mdc-2026-09-12.md
 ---
+**REFUTED (2026)** by `determinant-conjecture-counterexample-exists`: this statement implies `determinant-conjecture`
+(routes `unimodular-network-serre-via-mdc` and `determinant-via-unimodular-integral-networks`), which is false. The
+text below was written while this was open.
 
-**OPEN.** Conjectured by Lück, Sauer and Wegner (arXiv:0903.2925). The
+Conjectured by Lück, Sauer and Wegner (arXiv:0903.2925). The
 statement and known cases were read from the TeX source (artifact Section 0).
 
 **Statement.** Let `R` be a measured equivalence relation: a countable Borel

@@ -3,13 +3,18 @@ rg: 2
 id: every-group-is-dual-surjunctive
 kind: claim
 title: Every post-surjective cellular automaton over every group is pre-injective
+refuted_by:
+  - some-group-is-not-dual-surjunctive
 distinct_from:
   gottschalk-surjunctivity-conjecture: that says injective automata are surjective; this is Capobianco–Kari–Taati's dual statement that post-surjective automata are pre-injective, hence reversible. No implication between the two universal statements is recorded here.
 artifacts:
   - research/artifacts/gk3-dual-surjunctivity-2026-09-14.md
 ---
+**REFUTED (2026)** by `some-group-is-not-dual-surjunctive`. The statement stays open for particular groups, and so do
+the implications between surjunctivity and dual surjunctivity of one group. The text below was written while this was
+open.
 
-**OPEN.** The dual version of Gottschalk's conjecture introduced by
+The dual version of Gottschalk's conjecture introduced by
 Capobianco, Kari and Taati: for every group `G` and finite alphabet `A`,
 every post-surjective automaton `A^G -> A^G` is pre-injective, hence
 reversible.

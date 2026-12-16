@@ -11,10 +11,13 @@ distinct_from:
 artifacts:
   - research/artifacts/irs-surjunctivity-heretic-2026-09-17.md
 ---
+**ESTABLISHED (2026)** by `nonsurjunctive-group-via-direct-finiteness-failure`: the one-sided inverses of Mghirbi and
+Douglas (for `p = 2`, OpenAI) in `F_p[G]` give strict linear automata over torsion-free hyperbolic groups. By date the
+first counterexample is OpenAI's, 23 September 2026. The text below was written while this was open.
 
-**OPEN.** There exist a group `G`, a finite alphabet `A`, and a cellular automaton `tau : A^G -> A^G`
+There exist a group `G`, a finite alphabet `A`, and a cellular automaton `tau : A^G -> A^G`
 that is injective and not surjective. This is the negation of `gottschalk-surjunctivity-conjecture`.
-It is listed in that claim's `refuted_by`.
+It is listed in that claim's `refuted_by`, so that conjecture is refuted.
 
 Every named counterexample claim in the root's `refuted_by` list implies this claim. They are not wired
 as routes here. The route added with this node is `nonsurjunctive-group-via-irs-strict-design`.

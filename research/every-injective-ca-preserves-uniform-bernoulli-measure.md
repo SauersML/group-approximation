@@ -3,14 +3,18 @@ rg: 2
 id: every-injective-ca-preserves-uniform-bernoulli-measure
 kind: claim
 title: Every injective cellular automaton over every group preserves the uniform Bernoulli measure
+refuted_by:
+  - some-group-is-not-surjunctive
 distinct_from:
   injective-cas-over-leavitt-units-preserve-uniform-bernoulli: that is the same statement over the binary Leavitt unit group only; this quantifies over all groups and is equivalent to the goal.
   bernoulli-rokhlin-entropy-maximal-for-every-group: that is maximal Rokhlin entropy of Bernoulli shifts, an ergodic-theoretic hypothesis that implies surjunctivity with no known converse; this is preservation of the uniform measure by injective automata, equivalent to surjunctivity automaton by automaton.
 artifacts:
   - research/artifacts/gottschalk-tree-calibration-and-bernoulli-preservation-2026-09-12.md
 ---
+**REFUTED (2026)** by `some-group-is-not-surjunctive`: an injective automaton that preserves the uniform measure is
+surjective (`injective-measure-preserving-ca-is-surjective`). The text below was written while this was open.
 
-**OPEN.** For every group `G`, finite alphabet `A` and injective cellular
+For every group `G`, finite alphabet `A` and injective cellular
 automaton `tau` on `A^G`, `tau_* mu_A = mu_A`, where `mu_A` is the uniform product
 measure.
 

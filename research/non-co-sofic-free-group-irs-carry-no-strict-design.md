@@ -12,8 +12,10 @@ artifacts:
   - research/artifacts/irs-surjunctivity-heretic-2026-09-17.md
   - research/artifacts/design-subgroup-tests-2026-09-17.md
 ---
+**REFUTED (2026)** by `some-free-group-irs-carries-a-strict-design`. That witness is not co-sofic, by
+`co-sofic-free-group-irs-carry-no-strict-design`. The text below was written while this was open.
 
-**OPEN.** If `mu` is an invariant random subgroup of `F_r` that is not a weak-* limit of IRS of finite
+If `mu` is an invariant random subgroup of `F_r` that is not a weak-* limit of IRS of finite
 `F_r`-sets, then `mu` carries no strict design (artifact Section 2).
 
 - **Hole of** `irs-surjunctivity-via-co-sofic-split`.

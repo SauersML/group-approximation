@@ -3,14 +3,19 @@ rg: 2
 id: integral-group-ring-spectra-are-integer-root-limits
 kind: claim
 title: Every self-adjoint integral group-ring spectrum is a weak limit of eigenvalue distributions of integer matrices with real spectrum
+refuted_by:
+  - determinant-conjecture-counterexample-exists
 distinct_from:
   integral-group-ring-spectra-are-integral-limits: that asks for symmetric integer approximants; this allows any integer matrix with real spectrum, is implied by that, and is equivalent to the determinant conjecture together with Galois balance of eigenvalues
   determinant-conjecture: that is the Serre inequalities alone; this adds integral, Galois-balanced atoms and is equivalent to the conjunction
 artifacts:
   - research/artifacts/determinant-integer-root-limits-2026-09-12.md
 ---
+**REFUTED (2026)** by `determinant-conjecture-counterexample-exists`: this statement implies `determinant-conjecture`
+(route `determinant-conjecture-via-integer-root-limits`), which is false. The text below was written while this was
+open.
 
-**OPEN.** For every group `G` and every self-adjoint `A in M_n(Z[G])`, there are
+For every group `G` and every self-adjoint `A in M_n(Z[G])`, there are
 `C > 0` and integer matrices with real spectrum in `[-C, C]` whose normalized
 eigenvalue distributions converge weakly to `mu_A`.
 

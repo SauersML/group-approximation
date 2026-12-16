@@ -3,9 +3,14 @@ rg: 2
 id: recipient-affine-three-factor-ca-are-surjunctive
 kind: claim
 title: Injective three-factor CA with constant invertible coefficients on each own track are surjective
+refuted_by:
+  - some-group-is-not-surjunctive
 artifacts:
   - research/artifacts/gottschalk-recipient-affine-normal-form-and-fiber-obstruction-2026-09-08.md
 ---
+**REFUTED (2026)** by `some-group-is-not-surjunctive`: this statement implies
+`three-factor-finite-alphabet-ca-are-surjunctive` (route `affine-normal-form-reduces-three-factor-surjunctivity`),
+which is false. The text below was written while this was open.
 
 For every group G, integer q>=2, and finite positive track count N,
 put R=Z/qZ. Let H:(R^N)^G -> (R^N)^G have coordinate rules
@@ -16,7 +21,7 @@ where epsilon_i is a constant unit of R and B_i uses no value of
 track i. Suppose every B_i is a finite sum of products of at most
 three unary lookup factors. If H is injective, then H is surjective.
 
-This claim remains open. Stable changes put every finite-alphabet
+Stable changes put every finite-alphabet
 CA into this class, as proved in the linked artifacts. Even the
 special coefficients +1 and -1 suffice for that reduction.
 Bijectivity in each own track with the others fixed is not a

@@ -3,6 +3,8 @@ rg: 2
 id: proper-sft-domains-admit-no-dual-failures
 kind: claim
 title: No proper strongly irreducible subshift of finite type maps onto the full shift by a strongly post-surjective automaton that is not pre-injective
+refuted_by:
+  - some-group-is-not-surjunctive
 distinct_from:
   every-group-is-dual-surjunctive: that is about automata from the full shift to itself; this is about automata from a proper strongly irreducible SFT inside the full shift onto the full shift. Neither statement is recorded as implying the other.
   strict-pairs-admit-post-surjective-decoders: that asks for a decoder that is post-surjective on the whole full shift; this asks that no automaton on a proper strongly irreducible SFT is strongly post-surjective without being pre-injective.
@@ -10,8 +12,9 @@ distinct_from:
 artifacts:
   - research/artifacts/bounded-defect-domain-duality-2026-09-17.md
 ---
-
-**OPEN.**
+**REFUTED (2026)** by `some-group-is-not-surjunctive`: by `strict-pairs-give-dual-failures-on-bounded-defect-domains`,
+every group with a strict pair carries such a domain and automaton. The statement for one given group stays meaningful
+and open. The text below was written while this was open.
 
 **Statement.** Let `G` be a group and `A` a finite alphabet. Let `X ⊊ A^G` be a strongly irreducible subshift of
 finite type, and let `F : X → A^G` be an automaton (continuous and equivariant). Suppose `F` is strongly

@@ -12,8 +12,10 @@ distinct_from:
 artifacts:
   - research/artifacts/irs-surjunctivity-heretic-2026-09-17.md
 ---
+**REFUTED (2026)** by `some-free-group-irs-carries-a-strict-design`. The witness is the point mass at a normal
+subgroup with a non-surjunctive quotient. The text below was written while this was open.
 
-**OPEN.** For every `r`, every invariant random subgroup `mu` of `F_r`, and every design `D` of
+For every `r`, every invariant random subgroup `mu` of `F_r`, and every design `D` of
 shape-dependent automata, it is not the case that `eps_D(mu) = 0 < delta_D(mu)`. The terms are defined
 in artifact Section 2.
 

@@ -3,6 +3,8 @@ rg: 2
 id: quantum-surjunctivity-conjecture
 kind: claim
 title: Over every group, every equivariant finite-propagation unital *-endomorphism of the quasi-local matrix algebra is onto
+refuted_by:
+  - direct-finiteness-fails-in-every-positive-char
 distinct_from:
   gottschalk-surjunctivity-conjecture: that is classical surjunctivity of full shifts; this is the operator-algebraic analogue for *-endomorphisms of the tensor product of M_d over G, where injectivity is automatic and strictness means not onto.
   injective-ca-pullbacks-extend-to-matrix-observables: that asks a specific classical encoder pullback to extend multiplicatively, which is equivalent to the goal; this quantifies over all quantum automata, with no classical input.
@@ -13,8 +15,11 @@ artifacts:
   - experiments/quantum-surjunctivity-2026-09-17/clifford_star_f2.py
   - experiments/quantum-surjunctivity-2026-09-17/clifford_star_f2-output.txt
 ---
+**REFUTED (2026)** by `direct-finiteness-fails-in-every-positive-char`: by
+`clifford-quantum-surjunctivity-iff-stable-finiteness`, if `F_p[G]` is not stably finite, then some Clifford quantum
+automaton over `G` on qudits of dimension `p^n` is not onto. The text below was written while this was open.
 
-**OPEN.** Let `G` be a group and `d >= 2`, and write `A = (x)_G M_d` for the quasi-local C*-algebra with the shift
+Let `G` be a group and `d >= 2`, and write `A = (x)_G M_d` for the quasi-local C*-algebra with the shift
 `alpha`. Every unital *-endomorphism `Phi` of `A` that satisfies both conditions below is onto:
 - `Phi alpha_g = alpha_g Phi` for all `g`;
 - `Phi(A_e) <= A_N` for some finite `N`.

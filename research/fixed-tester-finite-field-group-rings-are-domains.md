@@ -3,10 +3,15 @@ rg: 2
 id: fixed-tester-finite-field-group-rings-are-domains
 kind: claim
 title: Finite-field group rings of the fixed torsion-free tester are domains
+refuted_by:
+  - direct-finiteness-fails-in-every-positive-char
 distinct_from:
   kaplansky-all-fields-reduce-to-finite-fields-on-one-group: that proves the equivalence with the global conjecture; this is the open finite-field statement on the one group.
   kaplansky-zero-divisor-conjecture: that is the conjecture over every field and every torsion-free group; this is its equivalent form over finite fields on the fixed tester.
 ---
+**REFUTED (2026)** by `direct-finiteness-fails-in-every-positive-char`. By
+`kaplansky-all-fields-reduce-to-finite-fields-on-one-group`, this statement is equivalent to
+`kaplansky-zero-divisor-conjecture`, which is false. The text below was written while this was open.
 
 For every finite field `F`, the group ring `F[U]` of the fixed finitely
 presented torsion-free tester `U` of

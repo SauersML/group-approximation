@@ -10,8 +10,11 @@ artifacts:
   - research/artifacts/gk3-alphabet-descent-2026-09-14.md
   - research/artifacts/gk3-binary-descent-2-2026-09-14.md
 ---
+**ESTABLISHED (2026)** by `binary-nonsurjunctive-group-exists-outright`: some group fails surjunctivity at two
+symbols, so the implication holds. No method turns a given strict automaton into a binary one. The text below was
+written while this was open.
 
-**OPEN.** In the notation of `ec-groups-share-the-nonsurjunctive-alphabet-sizes`: if `NS_all` is nonempty,
+In the notation of `ec-groups-share-the-nonsurjunctive-alphabet-sizes`: if `NS_all` is nonempty,
 then `2 ∈ NS_all`.
 
 **Place in the graph.**

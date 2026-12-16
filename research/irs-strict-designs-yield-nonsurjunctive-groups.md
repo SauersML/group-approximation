@@ -10,15 +10,17 @@ distinct_from:
 artifacts:
   - research/artifacts/irs-surjunctivity-heretic-2026-09-17.md
 ---
+**ESTABLISHED (2026)** by `irs-design-transfer-holds-outright`: its conclusion is true. The question of a transfer
+mechanism is not answered. The text below was written while this was open.
 
-**OPEN.** If an IRS of some `F_r` carries a strict design (artifact Section 2), then some group is not
+If an IRS of some `F_r` carries a strict design (artifact Section 2), then some group is not
 surjunctive.
 
 - By `atomic-irs-strict-designs-are-nonsurjunctive-quotients` it is equivalent to: a strict design on
   some IRS yields a strict design on some atomic IRS.
 - It is also equivalent to "Gottschalk implies `free-group-irs-carry-no-strict-design`".
-- It can fail on its own. A nonatomic non-co-sofic IRS might carry a strict design while every group is
-  surjunctive.
+- Before 2026 it could have failed on its own: a nonatomic non-co-sofic IRS might have carried a strict design while
+  every group was surjunctive.
 
 ## Attempts
 

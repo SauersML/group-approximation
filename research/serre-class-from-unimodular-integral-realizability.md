@@ -3,13 +3,16 @@ rg: 2
 id: serre-class-from-unimodular-integral-realizability
 kind: claim
 title: Expected root spectral measures of unimodular integer-weighted networks obey every Serre inequality
+refuted_by:
+  - determinant-conjecture-counterexample-exists
 distinct_from:
   integral-group-ring-spectra-are-integral-limits: that asks for integer-matrix approximation of group-ring spectra; this asks for the Serre inequalities themselves on the larger class of unimodular integral networks, with no approximation in the statement
   determinant-conjecture-iff-serre-class-spectra: that is the exact reformulation at one group; this is a network-level statement that implies it for every group at once
   root-measures-of-integer-matrices-can-violate-serre: that shows the inequalities fail at a single root without averaging; this asks whether unimodular averaging restores them in general
 ---
-
-**OPEN.**
+**REFUTED (2026)** by `determinant-conjecture-counterexample-exists`: this statement implies `determinant-conjecture`
+(route `determinant-via-unimodular-integral-networks`), which is false. The text below was written while this was
+open.
 
 **Statement.** Let `(Gr, o)` be a unimodular random rooted network with integer
 symmetric edge weights `w(u,v) in Z`, loops allowed, and weighted degree
