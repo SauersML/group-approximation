@@ -5,6 +5,7 @@ kind: claim
 title: A virtually solvable group of finite Hirsch length is approximable by finite p-groups iff each finitely generated nonabelian subgroup maps onto Z/p
 distinct_from:
   finite-groups-approximable-by-p-or-nilpotent-groups: that gives the obstruction for all groups and the exact answer for finite groups; this gives the exact answer for infinite groups in a large solvable class, and for the Hamming length.
+  approximation-by-extension-closed-finite-classes: that describes the approximable groups for every extension-closed class of finite groups through quotients of pro-V groups; this is a test on finitely generated subgroups, for finite Hirsch length.
   simple-group-sofic-by-finite-p-groups: that builds one infinitely generated simple group with such approximations; this is a criterion for a class of groups.
   fp-nil-approximated-group-is-not-residually-finite: that treats one quotient of Abels' group and primes q dividing p - 1; the criterion here gives every prime for that group.
 ---
