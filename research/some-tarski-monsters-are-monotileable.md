@@ -28,10 +28,10 @@ The tile is made as for free Burnside groups (`free-burnside-groups-are-monotile
 
 **What stays open.**
 
-- Every Tarski monster: for a given one, for instance those of Ol'shanskii, nothing is proved here.
-- Even exponents.
-- The number n_0(G_0) is not computed, and the tile is not explicit.
-- Finitely generated torsion groups in general, and the general question `every-group-is-monotileable`. We know no candidate for a counterexample.
+- Every Tarski monster: for a given one, for instance those of Ol'shanskii, nothing is proved here. (We do not continue this.)
+- Even exponents. (We do not continue this.)
+- The number n_0(G_0) is not computed, and the tile is not explicit. (We do not continue this.)
+- Finitely generated torsion groups in general, and the general question `every-group-is-monotileable`. We know no candidate for a counterexample. (We do not continue this.)
 
 **What it rests on.** Coulon's paper *On the geometry of Burnside quotients of torsion free hyperbolic groups* ([arXiv 1302.6933](https://arxiv.org/abs/1302.6933)): his small cancellation theorem and his induction step, used for a family of relators that contains one more orbit. Theorem 1.4 of Breuillard and Fujiwara, *On the joint spectral radius for isometries of non-positively curved spaces and uniform growth* ([arXiv 1804.00748](https://arxiv.org/abs/1804.00748)). The walk of `free-burnside-groups-are-monotileable-proof`. We did not check the proofs in the two papers.
 
