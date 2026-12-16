@@ -125,6 +125,11 @@ nontrivial finite quotient, nor some member having none.
     and irreducible on every vertex group.
   - **The survivors.** `G_0^{14,26,40}`, `G_4^{14,26,40}` and `G_0^{18,26,40}` have compatible
     triples in dimension 3 and are the natural targets for a trace-ideal search.
+  - **Correction (2026-12-16, ga-hyperbolic).** These three groups are not targets. They are hyperbolic, and one of
+    their links is the graph F40A, so they are virtually special and residually finite by C. Ashcroft, *Link conditions
+    for cubulation*, arXiv:2012.09019, Corollary C (ii). In the tables of CCKW exactly two other hyperbolic groups have
+    no known nontrivial finite quotient, `G_0^{14,16,26}` and `G_7^{14,16,26}` (half-girth type `(3,3,3)`), and
+    Ashcroft's corollary does not cover them. These two are the ones to look at.
   - **Artifact:** `research/artifacts/cckw-quotientless-trivalent-cores-2026-09-13.md`.
 - **Kazhdan members exist (2026-09-13, lane ex2-triangle-persistence; unreviewed).**
   `kazhdan-hyperbolic-sl2-root-triangles` covers every `q = 2^f >= 8` and every gluing.

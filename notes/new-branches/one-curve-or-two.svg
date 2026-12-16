@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 640" font-family="Helvetica, Arial, sans-serif"><title>Kill one curve or two</title><rect width="1480" height="640" fill="#ffffff"/>
+<text x="740.0" y="40" font-size="30" fill="#1f2328" text-anchor="middle" font-weight="bold">Kill one curve or two</text>
+<text x="740.0" y="66" font-size="16" fill="#57606a" text-anchor="middle">A curve dies if it can be shrunk to a point.</text>
+<text x="250" y="100" font-size="20" fill="#1f2328" text-anchor="middle" font-weight="bold">The edge of a space</text>
+<text x="740" y="100" font-size="20" fill="#1f2328" text-anchor="middle" font-weight="bold">Fill the ring: one curve dies</text>
+<text x="1230" y="100" font-size="20" fill="#1f2328" text-anchor="middle" font-weight="bold">Put a cone on it: both curves die</text>
+<path d="M45 285C25 185 130 135 240 142C360 130 465 180 458 290C472 385 370 428 255 420C130 432 35 385 45 285Z" fill="#e3edf7" stroke="#9db7d1" stroke-width="1.5" stroke-dasharray="7 6"/>
+<path d="M100.0 285.0A150.0 78.0 0 1 1 400.0 285.0A150.0 78.0 0 1 1 100.0 285.0ZM188.0 281.0Q250.0 323.0 312.0 281.0Q250.0 245.0 188.0 281.0Z" fill="#ffffff" fill-rule="evenodd" stroke="none"/>
+<path d="M100.0 285.0A150.0 78.0 0 1 1 400.0 285.0A150.0 78.0 0 1 1 100.0 285.0Z" stroke="#1f2328" stroke-width="2.00" fill="none" stroke-linecap="round"/>
+<path d="M174.0 272.0Q250.0 332.0 326.0 272.0" stroke="#1f2328" stroke-width="2.00" fill="none" stroke-linecap="round"/>
+<path d="M188.0 281.0Q250.0 245.0 312.0 281.0" stroke="#1f2328" stroke-width="2.00" fill="none" stroke-linecap="round"/>
+<path d="M138.0 279.0A112.0 50.0 0 1 1 362.0 279.0A112.0 50.0 0 1 1 138.0 279.0Z" stroke="#1f6fb5" stroke-width="3.20" fill="none" stroke-linecap="round"/>
+<path d="M250.0 302.0A15.0 30.5 0 0 1 250.0 363.0" stroke="#c2410c" stroke-width="3.20" fill="none" stroke-linecap="round"/>
+<path d="M250.0 302.0A15.0 30.5 0 0 0 250.0 363.0" stroke="#c2410c" stroke-width="2.60" fill="none" stroke-linecap="round" stroke-dasharray="5.0 4.5"/>
+<text x="250" y="176" font-size="15" fill="#57606a" text-anchor="middle">a 3-dimensional space</text>
+<text x="250" y="398" font-size="15" fill="#57606a" text-anchor="middle">its edge: the surface of a ring</text>
+<path d="M590.0 285.0A150.0 78.0 0 1 1 890.0 285.0A150.0 78.0 0 1 1 590.0 285.0ZM678.0 281.0Q740.0 323.0 802.0 281.0Q740.0 245.0 678.0 281.0Z" fill="#f8dfc8" fill-rule="evenodd" stroke="none"/>
+<path d="M590.0 285.0A150.0 78.0 0 1 1 890.0 285.0A150.0 78.0 0 1 1 590.0 285.0Z" stroke="#1f2328" stroke-width="2.00" fill="none" stroke-linecap="round"/>
+<path d="M664.0 272.0Q740.0 332.0 816.0 272.0" stroke="#1f2328" stroke-width="2.00" fill="none" stroke-linecap="round"/>
+<path d="M678.0 281.0Q740.0 245.0 802.0 281.0" stroke="#1f2328" stroke-width="2.00" fill="none" stroke-linecap="round"/>
+<path d="M628.0 279.0A112.0 50.0 0 1 1 852.0 279.0A112.0 50.0 0 1 1 628.0 279.0Z" stroke="#1f6fb5" stroke-width="3.20" fill="none" stroke-linecap="round"/>
+<path d="M740.0 302.0A15.0 30.5 0 0 1 740.0 363.0A15.0 30.5 0 0 1 740.0 302.0Z" fill="#f2b39b" fill-opacity="0.92"/>
+<path d="M740.0 302.0A15.0 30.5 0 0 1 740.0 363.0" stroke="#c2410c" stroke-width="3.20" fill="none" stroke-linecap="round"/>
+<path d="M740.0 302.0A15.0 30.5 0 0 0 740.0 363.0" stroke="#c2410c" stroke-width="3.20" fill="none" stroke-linecap="round"/>
+<text x="740" y="398" font-size="15" fill="#57606a" text-anchor="middle">the red curve shrinks through the disc,</text>
+<text x="740" y="418" font-size="15" fill="#57606a" text-anchor="middle">the blue one does not</text>
+<path d="M1230 408L1081 224A150 78 0 0 1 1379 224Z" fill="#f8dfc8"/>
+<path d="M1230 408L1081 224M1230 408L1379 224" stroke="#c98b5e" stroke-width="1.60" fill="none" stroke-linecap="round"/>
+<path d="M1218.0 392.3A12.0 6.2 0 1 1 1242.0 392.3A12.0 6.2 0 1 1 1218.0 392.3ZM1225.0 392.0Q1230.0 395.4 1235.0 392.0Q1230.0 389.1 1225.0 392.0Z" fill="#fbeadb" fill-rule="evenodd" stroke="none"/>
+<path d="M1218.0 392.3A12.0 6.2 0 1 1 1242.0 392.3A12.0 6.2 0 1 1 1218.0 392.3Z" stroke="#1f2328" stroke-width="0.90" fill="none" stroke-linecap="round"/>
+<path d="M1223.9 391.3Q1230.0 396.1 1236.1 391.3" stroke="#1f2328" stroke-width="0.90" fill="none" stroke-linecap="round"/>
+<path d="M1225.0 392.0Q1230.0 389.1 1235.0 392.0" stroke="#1f2328" stroke-width="0.90" fill="none" stroke-linecap="round"/>
+<path d="M1221.0 391.8A9.0 4.0 0 1 1 1239.0 391.8A9.0 4.0 0 1 1 1221.0 391.8Z" stroke="#1f6fb5" stroke-width="1.44" fill="none" stroke-linecap="round"/>
+<path d="M1230.0 393.7A1.2 2.4 0 0 1 1230.0 398.6" stroke="#c2410c" stroke-width="1.44" fill="none" stroke-linecap="round"/>
+<path d="M1230.0 393.7A1.2 2.4 0 0 0 1230.0 398.6" stroke="#c2410c" stroke-width="1.17" fill="none" stroke-linecap="round" stroke-dasharray="0.4 0.4"/>
+<path d="M1203.0 372.7A27.0 14.0 0 1 1 1257.0 372.7A27.0 14.0 0 1 1 1203.0 372.7ZM1218.8 372.0Q1230.0 379.6 1241.2 372.0Q1230.0 365.5 1218.8 372.0Z" fill="#fbeadb" fill-rule="evenodd" stroke="none"/>
+<path d="M1203.0 372.7A27.0 14.0 0 1 1 1257.0 372.7A27.0 14.0 0 1 1 1203.0 372.7Z" stroke="#1f2328" stroke-width="0.90" fill="none" stroke-linecap="round"/>
+<path d="M1216.3 370.4Q1230.0 381.2 1243.7 370.4" stroke="#1f2328" stroke-width="0.90" fill="none" stroke-linecap="round"/>
+<path d="M1218.8 372.0Q1230.0 365.5 1241.2 372.0" stroke="#1f2328" stroke-width="0.90" fill="none" stroke-linecap="round"/>
+<path d="M1209.8 371.6A20.2 9.0 0 1 1 1250.2 371.6A20.2 9.0 0 1 1 1209.8 371.6Z" stroke="#1f6fb5" stroke-width="1.44" fill="none" stroke-linecap="round"/>
+<path d="M1230.0 375.8A2.7 5.5 0 0 1 1230.0 386.8" stroke="#c2410c" stroke-width="1.44" fill="none" stroke-linecap="round"/>
+<path d="M1230.0 375.8A2.7 5.5 0 0 0 1230.0 386.8" stroke="#c2410c" stroke-width="1.17" fill="none" stroke-linecap="round" stroke-dasharray="0.9 0.8"/>
+<path d="M1176.0 337.4A54.0 28.1 0 1 1 1284.0 337.4A54.0 28.1 0 1 1 1176.0 337.4ZM1207.7 336.0Q1230.0 351.1 1252.3 336.0Q1230.0 323.0 1207.7 336.0Z" fill="#fbeadb" fill-rule="evenodd" stroke="none"/>
+<path d="M1176.0 337.4A54.0 28.1 0 1 1 1284.0 337.4A54.0 28.1 0 1 1 1176.0 337.4Z" stroke="#1f2328" stroke-width="1.20" fill="none" stroke-linecap="round"/>
+<path d="M1202.6 332.8Q1230.0 354.4 1257.4 332.8" stroke="#1f2328" stroke-width="1.20" fill="none" stroke-linecap="round"/>
+<path d="M1207.7 336.0Q1230.0 323.0 1252.3 336.0" stroke="#1f2328" stroke-width="1.20" fill="none" stroke-linecap="round"/>
+<path d="M1189.7 335.3A40.3 18.0 0 1 1 1270.3 335.3A40.3 18.0 0 1 1 1189.7 335.3Z" stroke="#1f6fb5" stroke-width="1.92" fill="none" stroke-linecap="round"/>
+<path d="M1230.0 343.6A5.4 11.0 0 0 1 1230.0 365.5" stroke="#c2410c" stroke-width="1.92" fill="none" stroke-linecap="round"/>
+<path d="M1230.0 343.6A5.4 11.0 0 0 0 1230.0 365.5" stroke="#c2410c" stroke-width="1.56" fill="none" stroke-linecap="round" stroke-dasharray="1.8 1.6"/>
+<path d="M1137.0 286.5A93.0 48.4 0 1 1 1323.0 286.5A93.0 48.4 0 1 1 1137.0 286.5ZM1191.6 284.0Q1230.0 310.0 1268.4 284.0Q1230.0 261.7 1191.6 284.0Z" fill="#fbeadb" fill-rule="evenodd" stroke="none"/>
+<path d="M1137.0 286.5A93.0 48.4 0 1 1 1323.0 286.5A93.0 48.4 0 1 1 1137.0 286.5Z" stroke="#1f2328" stroke-width="1.57" fill="none" stroke-linecap="round"/>
+<path d="M1182.9 278.4Q1230.0 315.6 1277.1 278.4" stroke="#1f2328" stroke-width="1.57" fill="none" stroke-linecap="round"/>
+<path d="M1191.6 284.0Q1230.0 261.7 1268.4 284.0" stroke="#1f2328" stroke-width="1.57" fill="none" stroke-linecap="round"/>
+<path d="M1160.6 282.8A69.4 31.0 0 1 1 1299.4 282.8A69.4 31.0 0 1 1 1160.6 282.8Z" stroke="#1f6fb5" stroke-width="2.52" fill="none" stroke-linecap="round"/>
+<path d="M1230.0 297.0A9.3 18.9 0 0 1 1230.0 334.8" stroke="#c2410c" stroke-width="2.52" fill="none" stroke-linecap="round"/>
+<path d="M1230.0 297.0A9.3 18.9 0 0 0 1230.0 334.8" stroke="#c2410c" stroke-width="2.05" fill="none" stroke-linecap="round" stroke-dasharray="3.1 2.8"/>
+<path d="M1080.0 212.0A150.0 78.0 0 1 1 1380.0 212.0A150.0 78.0 0 1 1 1080.0 212.0ZM1168.0 208.0Q1230.0 250.0 1292.0 208.0Q1230.0 172.0 1168.0 208.0Z" fill="#fbeadb" fill-rule="evenodd" stroke="none"/>
+<path d="M1080.0 212.0A150.0 78.0 0 1 1 1380.0 212.0A150.0 78.0 0 1 1 1080.0 212.0Z" stroke="#1f2328" stroke-width="2.00" fill="none" stroke-linecap="round"/>
+<path d="M1154.0 199.0Q1230.0 259.0 1306.0 199.0" stroke="#1f2328" stroke-width="2.00" fill="none" stroke-linecap="round"/>
+<path d="M1168.0 208.0Q1230.0 172.0 1292.0 208.0" stroke="#1f2328" stroke-width="2.00" fill="none" stroke-linecap="round"/>
+<path d="M1118.0 206.0A112.0 50.0 0 1 1 1342.0 206.0A112.0 50.0 0 1 1 1118.0 206.0Z" stroke="#1f6fb5" stroke-width="3.20" fill="none" stroke-linecap="round"/>
+<path d="M1230.0 229.0A15.0 30.5 0 0 1 1230.0 290.0" stroke="#c2410c" stroke-width="3.20" fill="none" stroke-linecap="round"/>
+<path d="M1230.0 229.0A15.0 30.5 0 0 0 1230.0 290.0" stroke="#c2410c" stroke-width="2.60" fill="none" stroke-linecap="round" stroke-dasharray="5.0 4.5"/>
+<circle cx="1230" cy="408" r="4.5" fill="#1f2328"/>
+<text x="1230" y="433" font-size="15" fill="#57606a" text-anchor="middle">both curves shrink towards the tip</text>
+<path d="M495 130V575M985 130V575" stroke="#d0d7de" stroke-width="1.30" fill="none" stroke-linecap="round"/>
+<text x="250" y="478" font-size="17" fill="#1f2328" text-anchor="middle">Two curves on the ring generate</text>
+<text x="250" y="501" font-size="17" fill="#1f2328" text-anchor="middle">all others: a red one and a blue one.</text>
+<text x="250" y="536" font-size="17" fill="#57606a" text-anchor="middle">How shall we close the edge?</text>
+<text x="740" y="478" font-size="18" fill="#1f6fb5" text-anchor="middle" font-weight="bold">Finite pictures show everything.</text>
+<text x="740" y="505" font-size="17" fill="#1f2328" text-anchor="middle">Always: the group of the closed space</text>
+<text x="740" y="528" font-size="17" fill="#1f2328" text-anchor="middle">is residually finite.</text>
+<text x="1230" y="478" font-size="18" fill="#c2410c" text-anchor="middle" font-weight="bold">Finite pictures can fail,</text>
+<text x="1230" y="501" font-size="18" fill="#c2410c" text-anchor="middle" font-weight="bold">even approximate ones.</text>
+<text x="1230" y="528" font-size="17" fill="#1f2328" text-anchor="middle">Some of these groups are hyperbolic</text>
+<text x="1230" y="551" font-size="17" fill="#1f2328" text-anchor="middle">and not sofic.</text>
+<text x="740.0" y="612" font-size="17" fill="#57606a" text-anchor="middle">The space may have several such edges. It is the same space in both cases; only the way of closing it is different.</text>
+</svg>

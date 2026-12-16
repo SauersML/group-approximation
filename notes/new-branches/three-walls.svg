@@ -87,9 +87,9 @@
 <text x="1279.1" y="176.4" font-size="14" fill="#1f2328" text-anchor="middle">a</text>
 <text x="1173.6" y="162.5" font-size="14" fill="#1f2328" text-anchor="middle">aa</text>
 <text x="1253.4" y="86.8" font-size="14" fill="#1f2328" text-anchor="middle">aaa</text>
-<text x="250" y="164" font-size="14" fill="#57606a" text-anchor="middle">Example: aaa = 1 at all 12 points</text>
-<text x="740" y="164" font-size="14" fill="#57606a" text-anchor="middle">aaa = 1 at 9 of 11 points</text>
-<text x="1398" y="142" font-size="14" fill="#57606a" text-anchor="middle">aaa is close to 1</text>
+<text x="250" y="164" font-size="14" fill="#57606a" text-anchor="middle">Example: a done three times (aaa) brings all 12 points home</text>
+<text x="740" y="164" font-size="14" fill="#57606a" text-anchor="middle">aaa brings 9 of 11 points home</text>
+<text x="1388" y="142" font-size="14" fill="#57606a" text-anchor="middle">aaa is almost no turn</text>
 <rect x="130" y="211" width="240" height="189" fill="none" stroke="#b08968" stroke-width="1.3" stroke-dasharray="6 6"/>
 <rect x="620" y="211" width="240" height="189" fill="none" stroke="#b08968" stroke-width="1.3" stroke-dasharray="6 6"/>
 <rect x="-23.0" y="-9.5" width="46" height="19" rx="2" fill="#d9a38a" stroke="#7c4a36" stroke-width="1.3" transform="translate(154.0 389.5) rotate(0.0)"/>
@@ -186,7 +186,7 @@
 <text x="250" y="498" font-size="18" fill="#c2410c" text-anchor="middle" font-weight="bold">No. OpenAI, September 2026</text>
 <text x="740" y="440" font-size="18" fill="#1f2328" text-anchor="middle">Is every hyperbolic group</text>
 <text x="740" y="464" font-size="20" fill="#1f2328" text-anchor="middle" font-weight="bold">sofic?</text>
-<text x="740" y="498" font-size="18" fill="#c2410c" text-anchor="middle" font-weight="bold">No. Sandhu and Thom, October 2026</text>
+<text x="740" y="498" font-size="18" fill="#c2410c" text-anchor="middle" font-weight="bold">No. Sandhu and Thom; Douglas and Mghirbi, 2026</text>
 <text x="1230" y="440" font-size="18" fill="#1f2328" text-anchor="middle">Is every hyperbolic group</text>
 <text x="1230" y="464" font-size="20" fill="#1f2328" text-anchor="middle" font-weight="bold">hyperlinear?</text>
 <text x="1230" y="498" font-size="18" fill="#1f6fb5" text-anchor="middle" font-weight="bold">Not known</text>
