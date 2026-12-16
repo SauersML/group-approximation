@@ -452,14 +452,13 @@ theorem pathConnectedSpace_of_homotopyEquiv {K K' : Type} [TopologicalSpace K]
     e.invFun.continuous).trans (L.evalAt y))⟩
 
 /-- **The complement of a twisted complex over the circle.**  Let `K` be a closed subset of
-`Circle × S` that is homotopy equivalent over the circle to the complex of `rel`, where the word
-`rel r` has the value of the letter `τ r` in every group with a commutative normal subgroup that
-contains these letters, and where the remaining letter winds once around the circle.  Suppose that
-two independent linear functionals vanish on `K`, and also at some point outside of `K`.  Then the
-infinite cyclic covering of the complement of `K` in `Circle × S` is simply connected and has no
-homology in positive degrees. -/
+`Circle × S` that is homotopy equivalent over the circle to the complex of a twisted family of
+words, where the letter `none` winds once around the circle and the other letters are constant.
+Suppose that two independent linear functionals vanish on `K`, and also at some point outside of
+`K`.  Then the infinite cyclic covering of the complement of `K` in `Circle × S` is simply connected
+and has no homology in positive degrees. -/
 theorem compl_complex_circle [FiniteDimensional ℝ V] {S R : Type}
-    {rel : R → List (Option S × Bool)} {τ : R ≃ S} (hrel : IsTwistedBy rel τ)
+    {rel : R → List (Option S × Bool)} (hrel : IsTwisted rel)
     {f₀ : C(PC rel, Circle)} (hf₀ : IsWinding f₀) {K : Set (Circle × Metric.sphere (0 : V) 1)}
     (hK : IsClosed K) (e : ContinuousMap.HomotopyEquiv K (PC rel))
     (he : (f₀.comp e.toFun).Homotopic (toCircle K)) (f g : V →L[ℝ] ℝ) (u v : V) (hfu : f u = 1)

@@ -3,13 +3,13 @@ import GroupApproximation.Aspherical.PathsOver
 /-!
 # Complexes that look like a circle to spaces of paths
 
-Let `rel` be a family of words in a letter `x = none` and letters `y_s = some s`, with a bijection
-`τ` from the words to the letters `y_s`.  `IsTwistedBy rel τ` says: in every group with a
-commutative normal subgroup `N`, if all `y_s` are taken from `N`, then the word `rel r` has the
-value of the letter `y_{τ r}`.  In other words, the matrix of the Fox derivatives by the letters
-`y_s`, over the ring of Laurent polynomials in `x`, is a permutation matrix.
+Let `rel` be a family of words in a letter `x = none` and letters `y_s = some s`.
+`IsTwisted rel` says: in every group with a commutative normal subgroup `N`, for every value of `x`
+in the group, the equations `rel r = d r` with right sides in `N` have exactly one solution `y_s` in
+`N`.  In other words, the matrix of the Fox derivatives by the letters `y_s` is invertible over the
+ring of Laurent polynomials in `x`, and the infinite cyclic covering of `PC rel` is acyclic.
 
-An example is `y² · (x y x⁻¹) · y⁻¹ · (x y x⁻¹)⁻¹`, see `isTwistedBy_knot`.  Its group is not the
+An example is `y² · (x y x⁻¹) · y⁻¹ · (x y x⁻¹)⁻¹`, see `isTwisted_knot`.  Its group is not the
 group of the integers.
 
 **Theorem** (`isCircleLike_complex`).  Let `f₀ : PC rel → Circle` be the map that goes once around
@@ -20,11 +20,11 @@ a map from `PC rel` to the space of paths from `a z` to `b z`, over a map homoto
 The proof uses the relators only, no homology and no theorem of Hurewicz or Whitehead.
 
 1. The loops of the letters `y_s` have a contractible image in the circle.  Such loops commute and
-   form a normal subgroup, so the relators say that the loops of the `y_s` are contractible.
+   form a normal subgroup, and they solve the equations `rel r = 1`.  So they are contractible.
 2. After a homotopy the loops of the `y_s` are constant.  Two maps with the same loops differ by one
    sphere for each relator.  A homotopy that moves the loop of `y_s` around a sphere `e s` changes
-   the disc of `r` by the sphere `e (τ r)`.  This is again the relator, now read in the fundamental
-   group of the space of free loops, where the spheres form a commutative normal subgroup.
+   the disc of `r` by the word `rel r`, now read in the fundamental group of the space of free
+   loops.  There the spheres form a commutative normal subgroup, so the equations can be solved.
 -/
 
 set_option backward.defeqAttrib.useBackward true
@@ -40,41 +40,52 @@ open scoped unitInterval
 
 noncomputable section
 
-variable {S R : Type} {rel : R → List (Option S × Bool)} {τ : R ≃ S}
+variable {S R : Type} {rel : R → List (Option S × Bool)}
 
-/-- In every group with a commutative normal subgroup that contains the letters `some s`, the word
-`rel r` has the value of the letter `some (τ r)`. -/
-def IsTwistedBy (rel : R → List (Option S × Bool)) (τ : R ≃ S) : Prop :=
-  ∀ (r : R) (Γ : Type) [Group Γ] (N : Subgroup Γ) [N.Normal],
-    (∀ u ∈ N, ∀ v ∈ N, u * v = v * u) → ∀ c : Option S → Γ, (∀ s, c (some s) ∈ N) →
-      ((rel r).map fun a ↦ cond a.2 (c a.1) (c a.1)⁻¹).prod = c (some (τ r))
+/-- The value `x` for the letter `none`, and `c s` for `some s`. -/
+def withLetter {Γ : Type} [Group Γ] {N : Subgroup Γ} (x : Γ) (c : S → N) : Option S → Γ
+  | none => x
+  | some s => c s
+
+/-- In every group with a commutative normal subgroup `N`, and for every value of the letter `none`,
+the equations `rel r = d r` have exactly one solution in `N`. -/
+def IsTwisted (rel : R → List (Option S × Bool)) : Prop :=
+  ∀ (Γ : Type) [Group Γ] (N : Subgroup Γ) [N.Normal], (∀ u ∈ N, ∀ v ∈ N, u * v = v * u) →
+    ∀ (x : Γ) (d : R → N), ∃! c : S → N, ∀ r, wordValue (withLetter x c) (rel r) = d r
+
+/-- If all letters `y_s` have the value `1`, then the words have the value `1`. -/
+theorem wordValue_one_of_twisted (hrel : IsTwisted rel) {Γ : Type} [Group Γ] (N : Subgroup Γ)
+    (x : Γ) (r : R) : wordValue (withLetter x fun _ : S => (1 : N)) (rel r) = 1 := by
+  obtain ⟨c, hc, -⟩ := hrel Γ ⊥ (fun u hu v hv => by
+    rw [Subgroup.mem_bot.1 hu, Subgroup.mem_bot.1 hv]) x fun _ => 1
+  have h : withLetter x (fun _ : S => (1 : N)) = withLetter x c := by
+    funext o
+    rcases o with _ | s
+    · rfl
+    · exact (Subgroup.mem_bot.1 (c s).2).symm
+  exact (congrArg (fun k => wordValue k (rel r)) h).trans (hc r)
 
 /-- The word `y² · (x y x⁻¹) · y⁻¹ · (x y x⁻¹)⁻¹`. -/
 def knotWord : Unit → List (Option Unit × Bool) := fun _ =>
   [(some (), true), (some (), true), (none, true), (some (), true), (none, false), (some (), false),
     (none, true), (some (), false), (none, false)]
 
-theorem isTwistedBy_knot : IsTwistedBy knotWord (Equiv.refl Unit) := by
-  intro r Γ _ N _ hN c hc
-  have h₁ : c (some ()) ∈ N := hc ()
-  have h₂ : c none * c (some ()) * (c none)⁻¹ ∈ N := ‹N.Normal›.conj_mem _ h₁ _
-  have h₃ := hN _ h₂ _ (N.inv_mem h₁)
-  show c (some ()) * (c (some ()) * (c none * (c (some ()) * ((c none)⁻¹ * ((c (some ()))⁻¹ *
-    (c none * ((c (some ()))⁻¹ * ((c none)⁻¹ * 1)))))))) = c (some ())
-  calc c (some ()) * (c (some ()) * (c none * (c (some ()) * ((c none)⁻¹ * ((c (some ()))⁻¹ *
-        (c none * ((c (some ()))⁻¹ * ((c none)⁻¹ * 1))))))))
-      = c (some ()) * (c (some ()) * ((c none * c (some ()) * (c none)⁻¹) * (c (some ()))⁻¹) *
-          (c none * c (some ()) * (c none)⁻¹)⁻¹) := by group
-    _ = c (some ()) * (c (some ()) * ((c (some ()))⁻¹ * (c none * c (some ()) * (c none)⁻¹)) *
-          (c none * c (some ()) * (c none)⁻¹)⁻¹) := by rw [h₃]
-    _ = c (some ()) := by group
+theorem wordValue_knot {Γ : Type} [Group Γ] {N : Subgroup Γ} (hn : N.Normal)
+    (hN : ∀ u ∈ N, ∀ v ∈ N, u * v = v * u) (x : Γ) (c : Unit → N) (r : Unit) :
+    wordValue (withLetter x c) (knotWord r) = c () := by
+  have h : ∀ y ∈ N, y * (y * (x * (y * (x⁻¹ * (y⁻¹ * (x * (y⁻¹ * (x⁻¹ * 1)))))))) = y := by
+    intro y hy
+    have h₁ := hN _ (hn.conj_mem y hy x) _ (N.inv_mem hy)
+    calc y * (y * (x * (y * (x⁻¹ * (y⁻¹ * (x * (y⁻¹ * (x⁻¹ * 1))))))))
+        = y * (y * ((x * y * x⁻¹) * y⁻¹) * (x * y * x⁻¹)⁻¹) := by group
+      _ = y * (y * (y⁻¹ * (x * y * x⁻¹)) * (x * y * x⁻¹)⁻¹) := by rw [h₁]
+      _ = y := by group
+  exact h (c ()) (c ()).2
 
-/-- The class of the loop of a word is the value of the word. -/
-theorem class_word {T Y : Type} [TopologicalSpace Y] {y : Y} (g : T → Path y y)
-    (w : List (T × Bool)) :
-    (w.map fun a ↦ cond a.2 (loopClass (g a.1)) (loopClass (g a.1))⁻¹).prod =
-      loopClass (wordPath g w) := by
-  rw [← lift_loopClass, FreeGroup.lift_mk]
+theorem isTwisted_knot : IsTwisted knotWord := by
+  intro Γ _ N hn hN x d
+  refine ⟨d, fun r => wordValue_knot hn hN x d r, fun c hc => funext fun r => Subtype.ext ?_⟩
+  exact (wordValue_knot hn hN x c r).symm.trans (hc r)
 
 /-! ## 1. The loops of the letters `y_s` -/
 
@@ -82,15 +93,23 @@ section Loops
 
 variable {B M : Type} [TopologicalSpace B] [TopologicalSpace M] {a b : C(B, M)}
 
-theorem homotopic_refl_of_twisted (hrel : IsTwistedBy rel τ) {q : PathsOver a b}
+theorem homotopic_refl_of_twisted (hrel : IsTwisted rel) {q : PathsOver a b}
     (g : Option S → Path q q) (hg : ∀ s, loopClass (g (some s)) ∈ nullLoops q)
     (d : ∀ r, Path (wordPath g (rel r)) (Path.refl q)) (s : S) :
     (g (some s)).Homotopic (Path.refl q) := by
-  obtain ⟨r, rfl⟩ := τ.surjective s
-  refine homotopic_of_loopClass_eq ?_
-  have h := hrel r _ (nullLoops q) (nullLoops_comm q) (fun o => loopClass (g o)) hg
-  exact h.symm.trans ((class_word g (rel r)).trans
-    (loopClass_eq_of_homotopic (homotopic_of_path (d r))))
+  -- the classes of the loops, and the constant loops, solve the same equations
+  let c : S → nullLoops q := fun s => ⟨loopClass (g (some s)), hg s⟩
+  have hc : withLetter (loopClass (g none)) c = fun o => loopClass (g o) := by
+    funext o
+    rcases o with _ | s
+    · rfl
+    · rfl
+  have h₁ : ∀ r, wordValue (withLetter (loopClass (g none)) c) (rel r) = 1 := fun r =>
+    (congrArg (fun k => wordValue k (rel r)) hc).trans ((wordValue_loopClass g (rel r)).trans
+      (loopClass_eq_of_homotopic (homotopic_of_path (d r))))
+  have h₂ : c = fun _ => 1 := (hrel _ (nullLoops q) (nullLoops_comm q) (loopClass (g none))
+    fun _ => 1).unique h₁ fun r => wordValue_one_of_twisted hrel (nullLoops q) _ r
+  exact homotopic_of_loopClass_eq (congrArg Subtype.val (congrFun h₂ s))
 
 end Loops
 
@@ -125,26 +144,53 @@ def moves (ℓ : Path y y) (e : S → Path (Path.refl y) (Path.refl y)) :
   | none => Path.refl ℓ
   | some s => e s
 
-/-- There is a disc `D` for the word `rel r` such that the motion of this word, followed by `D`, is
-`D` followed by the sphere of the letter `τ r`. -/
-theorem exists_disc_of_twisted (hrel : IsTwistedBy rel τ) (ℓ : Path y y)
-    (e : S → Path (Path.refl y) (Path.refl y)) (r : R) :
-    ∃ D : Path (wordPath (letters (S := S) ℓ) (rel r)) (Path.refl y),
-      ((wordHomotopy (moves ℓ e) (rel r)).trans D).Homotopic (D.trans (e (τ r))) := by
+/-- The class of a sphere belongs to the commutative normal subgroup. -/
+theorem loopClass_transpose_mem (e : Path (Path.refl y) (Path.refl y)) :
+    loopClass (transpose e) ∈ nullLoops (constAt y) :=
+  loopClass_mem_nullLoops.2 (homotopic_of_apply_eq fun _ => rfl)
+
+/-- Every element of this subgroup is the class of a sphere. -/
+theorem exists_sphere_of_mem
+    {v : (FundamentalGroup (PathsOver (ContinuousMap.id Y) (ContinuousMap.id Y)) (constAt y))ᵐᵒᵖ}
+    (hv : v ∈ nullLoops (constAt y)) :
+    ∃ e : Path (Path.refl y) (Path.refl y), loopClass (transpose e) = v := by
+  obtain ⟨L, rfl⟩ := LoopSpace.exists_loopClass v
+  obtain ⟨q, hq⟩ : ∃ q : Path (Path.refl y) (Path.refl y), L.Homotopic (q.map
+      (fibre (a := ContinuousMap.id Y) (b := ContinuousMap.id Y) y).continuous) :=
+    exists_loop_of_null L (loopClass_mem_nullLoops.1 hv)
+  have hc : Continuous fun x : I × I => q x.2 x.1 :=
+    (continuous_uncurry_path q.continuous).comp continuous_swap
+  let e : Path (Path.refl y) (Path.refl y) :=
+    { toFun := fun u =>
+        { toFun := fun t => q t u
+          continuous_toFun := hc.comp (continuous_const.prodMk continuous_id)
+          source' := congrArg (fun p : Path y y => p u) q.source
+          target' := congrArg (fun p : Path y y => p u) q.target }
+      continuous_toFun := Path.continuous_uncurry_iff.mp hc
+      source' := Path.ext (funext fun t => (q t).source)
+      target' := Path.ext (funext fun t => (q t).target) }
+  have h : (q.map (fibre (a := ContinuousMap.id Y) (b := ContinuousMap.id Y)
+      y).continuous).Homotopic (transpose e) :=
+    homotopic_of_apply_eq fun _ => PathsOver.ext rfl fun _ => rfl
+  exact ⟨e, (loopClass_eq_of_homotopic (hq.trans h)).symm⟩
+
+/-- Let the word `w` in the spheres `e s` have the class of the sphere `E`.  Then there is a disc
+`D` for `w` such that the motion of the word, followed by `D`, is `D` followed by `E`. -/
+theorem exists_disc (ℓ : Path y y) (e : S → Path (Path.refl y) (Path.refl y))
+    (w : List (Option S × Bool)) (E : Path (Path.refl y) (Path.refl y))
+    (h : loopClass (wordPath (fun o => transpose (moves ℓ e o)) w) = loopClass (transpose E)) :
+    ∃ D : Path (wordPath (letters (S := S) ℓ) w) (Path.refl y),
+      ((wordHomotopy (moves ℓ e) w).trans D).Homotopic (D.trans E) := by
   let G : Option S → Path (constAt y) (constAt y) := fun o => transpose (moves ℓ e o)
-  have hG : ∀ s, loopClass (G (some s)) ∈ nullLoops (constAt y) := fun s =>
-    loopClass_mem_nullLoops.2 (homotopic_of_apply_eq fun _ => rfl)
-  have h := hrel r _ (nullLoops (constAt y)) (nullLoops_comm _) (fun o => loopClass (G o)) hG
-  obtain ⟨H⟩ : (wordPath G (rel r)).Homotopic (G (some (τ r))) :=
-    homotopic_of_loopClass_eq ((class_word G (rel r)).symm.trans h)
-  have hw : ∀ t u, run (wordPath G (rel r) t) u = wordHomotopy (moves ℓ e) (rel r) u t := by
+  obtain ⟨H⟩ : (wordPath G w).Homotopic (transpose E) := homotopic_of_loopClass_eq h
+  have hw : ∀ t u, run (wordPath G w t) u = wordHomotopy (moves ℓ e) w u t := by
     intro t u
     rw [wordHomotopy_apply]
     exact wordPath_map (f := fun q => run q u) (g := G) (g' := fun o => moves ℓ e o u) rfl
-      (fun _ _ => rfl) (rel r) t
-  have h₀ : ∀ t u, run (H (0, t)) u = wordHomotopy (moves ℓ e) (rel r) u t := fun t u =>
+      (fun _ _ => rfl) w t
+  have h₀ : ∀ t u, run (H (0, t)) u = wordHomotopy (moves ℓ e) w u t := fun t u =>
     (congrArg (fun q => run q u) (ContinuousMap.HomotopyWith.apply_zero H t)).trans (hw t u)
-  have h₁ : ∀ t u, run (H (1, t)) u = e (τ r) u t := fun t u =>
+  have h₁ : ∀ t u, run (H (1, t)) u = E u t := fun t u =>
     congrArg (fun q => run q u) (ContinuousMap.HomotopyWith.apply_one H t)
   have hc : Continuous fun x : (I × I) × I => run (H (x.1.1, x.2)) x.1.2 :=
     continuous_run.comp (((map_continuous H).comp
@@ -156,14 +202,14 @@ theorem exists_disc_of_twisted (hrel : IsTwistedBy rel τ) (ℓ : Path y y)
       source' := congrArg (fun q => run q x.2) (Path.Homotopy.source H x.1)
       target' := congrArg (fun q => run q x.2) (Path.Homotopy.target H x.1) }
   let F : C(I × I, Path y y) := ⟨P, Path.continuous_uncurry_iff.mp hc⟩
-  let D : Path (wordPath (letters (S := S) ℓ) (rel r)) (Path.refl y) :=
+  let D : Path (wordPath (letters (S := S) ℓ) w) (Path.refl y) :=
     { toFun := fun v => F (v, 0)
       continuous_toFun := F.continuous.comp (continuous_id.prodMk continuous_const)
       source' := Path.ext (funext fun t => (h₀ t 0).trans
-        (congrArg (fun q : Path y y => q t) (wordHomotopy (moves ℓ e) (rel r)).source))
+        (congrArg (fun q : Path y y => q t) (wordHomotopy (moves ℓ e) w).source))
       target' := Path.ext (funext fun t => (h₁ t 0).trans
-        (congrArg (fun q : Path y y => q t) (e (τ r)).source)) }
-  refine ⟨D, homotopic_square (wordHomotopy (moves ℓ e) (rel r)) D D (e (τ r)) F
+        (congrArg (fun q : Path y y => q t) E.source)) }
+  refine ⟨D, homotopic_square (wordHomotopy (moves ℓ e) w) D D E F
     (fun u => Path.ext (funext fun t => h₀ t u)) (fun u => Path.ext (funext fun t => h₁ t u))
     (fun _ => rfl) fun v => Path.ext (funext fun t => ?_)⟩
   exact (H (v, t)).2.2.trans (H (v, t)).2.1.symm
@@ -187,17 +233,27 @@ theorem quotient_conj {P : Type} [TopologicalSpace P] {w c : P}
     _ = W.trans δ' := by rw [Path.Homotopic.Quotient.trans_assoc W, a₁]
 
 /-- **Two maps with the same loops, constant on the `y_s`, are homotopic.** -/
-theorem homotopic_out_of_twisted (hrel : IsTwistedBy rel τ) (ℓ : Path y y)
+theorem homotopic_out_of_twisted (hrel : IsTwisted rel) (ℓ : Path y y)
     (d d' : ∀ r, Path (wordPath (letters (S := S) ℓ) (rel r)) (Path.refl y)) :
     (PC.out (letters (S := S) ℓ) d).Homotopic (PC.out (letters (S := S) ℓ) d') := by
-  let e : S → Path (Path.refl y) (Path.refl y) := fun s =>
-    (d' (τ.symm s)).symm.trans (d (τ.symm s))
-  have he : ∀ r, e (τ r) = (d' r).symm.trans (d r) := fun r =>
-    congrArg (fun r' => (d' r').symm.trans (d r')) (τ.symm_apply_apply r)
+  -- spheres `e s` for which the word `rel r` is the difference of the two discs of `r`
+  obtain ⟨c, hc, -⟩ := hrel _ (nullLoops (constAt y)) (nullLoops_comm (constAt y))
+    (loopClass (transpose (Path.refl ℓ)))
+    fun r => ⟨loopClass (transpose ((d' r).symm.trans (d r))), loopClass_transpose_mem _⟩
+  have hex : ∀ s, ∃ e : Path (Path.refl y) (Path.refl y), loopClass (transpose e) = c s :=
+    fun s => exists_sphere_of_mem (c s).2
+  choose e he using hex
+  have hc' : withLetter (loopClass (transpose (Path.refl ℓ))) c =
+      fun o => loopClass (transpose (moves ℓ e o)) := by
+    funext o
+    rcases o with _ | s
+    · rfl
+    · exact (he s).symm
   refine PC.homotopic_out (g := letters (S := S) ℓ) (g' := letters (S := S) ℓ) (moves ℓ e)
     fun r => ?_
-  obtain ⟨D, hD⟩ := exists_disc_of_twisted hrel ℓ e r
-  rw [he r] at hD
+  obtain ⟨D, hD⟩ := exists_disc ℓ e (rel r) ((d' r).symm.trans (d r))
+    ((wordValue_loopClass (fun o => transpose (moves ℓ e o)) (rel r)).symm.trans
+      ((congrArg (fun k => wordValue k (rel r)) hc').symm.trans (hc r)))
   have h₁ := Path.Homotopic.Quotient.eq.mpr hD
   have h₂ := Path.Homotopic.Quotient.eq.mpr
     (homotopic_swap_loops ((d' r).symm.trans (d r)) (D.symm.trans (d' r)))
@@ -302,14 +358,19 @@ theorem exists_circle_map {Y : Type} [TopologicalSpace Y] {y : Y} (ℓ : Path y 
     fun t => DFunLike.congr_fun (hq.lift_comp ℓ.toContinuousMap fun s t hst => h s t hst) t⟩
 
 /-- There is a map to the circle that winds once on `x`. -/
-theorem exists_isWinding (hrel : IsTwistedBy rel τ) : ∃ f₀ : C(PC rel, Circle), IsWinding f₀ := by
+theorem exists_isWinding (hrel : IsTwisted rel) : ∃ f₀ : C(PC rel, Circle), IsWinding f₀ := by
   let c : Path (1 : Circle) 1 := ⟨around, around_zero, around_one⟩
   have h : ∀ r, (wordPath (letters (S := S) c) (rel r)).Homotopic (Path.refl 1) := by
     intro r
-    refine homotopic_of_loopClass_eq ((class_word (letters (S := S) c) (rel r)).symm.trans ?_)
-    refine hrel r _ ⊥ (fun u hu v hv => ?_) (fun o => loopClass (letters (S := S) c o)) fun s => ?_
-    · rw [Subgroup.mem_bot.1 hu, Subgroup.mem_bot.1 hv]
-    · exact Subgroup.mem_bot.2 loopClass_refl
+    have h₁ : (fun o => loopClass (letters (S := S) c o)) = withLetter (loopClass c)
+        fun _ : S => (1 : (⊥ : Subgroup (FundamentalGroup Circle 1)ᵐᵒᵖ)) := by
+      funext o
+      rcases o with _ | s
+      · rfl
+      · rfl
+    exact homotopic_of_loopClass_eq ((wordValue_loopClass (letters (S := S) c) (rel r)).symm.trans
+      ((congrArg (fun k => wordValue k (rel r)) h₁).trans
+        (wordValue_one_of_twisted hrel ⊥ (loopClass c) r)))
   exact ⟨PC.out (letters (S := S) c) fun r => pathOfHomotopy (Classical.choice (h r)),
     fun _ => rfl, fun _ _ => rfl⟩
 
@@ -322,7 +383,7 @@ def IsCircleLike {K : Type} [TopologicalSpace K] (f : C(K, Circle)) : Prop :=
     ((proj a b).comp Φ).Homotopic f → ∃ G : C(Circle, PathsOver a b), Φ.Homotopic (G.comp f)
 
 /-- **The complex of a twisted presentation looks like a circle.** -/
-theorem isCircleLike_complex (hrel : IsTwistedBy rel τ) {f₀ : C(PC rel, Circle)}
+theorem isCircleLike_complex (hrel : IsTwisted rel) {f₀ : C(PC rel, Circle)}
     (hf : IsWinding f₀) : IsCircleLike f₀ := by
   intro M _ a b Φ hΦ
   let q : PathsOver a b := Φ (PC.pt rel)

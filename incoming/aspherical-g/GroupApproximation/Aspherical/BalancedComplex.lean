@@ -3,25 +3,27 @@ import GroupApproximation.Aspherical.DoubleCone
 import GroupApproximation.Aspherical.SphereComplement
 
 /-!
-# Maps from the complex of a balanced presentation to spaces of paths
+# Maps from an acyclic complex to spaces of paths
 
-**Theorem** (`nullToPaths_complex`).  Let `rel` be a finite or infinite family of words with a
-bijection `τ` from the words to the letters, such that the word `rel r` has exponent sum `1` in the
-letter `τ r` and `0` in all other letters.  Then the complex `PC rel` has the property
-`NullToPaths`.
+Let `rel` be a finite or infinite family of words.  `IsBalanced rel` says: in every commutative
+group the equations `rel r = d r` have exactly one solution, for all right sides `d`.  In other
+words, the matrix of the exponent sums is invertible over the integers, and the complex `PC rel` is
+acyclic.
+
+**Theorem** (`nullToPaths_complex`).  If `rel` is balanced, then every map from `PC rel` to a space
+of paths is homotopic to a constant map.
 
 **Corollary** (`compl_complex_sphere`).  If such a complex lies in a sphere, in codimension at least
 two, then its complement is simply connected and has no homology in positive degrees.
 
-An example is Higman's group with the words `x_{i+1}² x_i x_{i+1}⁻¹ x_i⁻¹` and `τ i = i + 1`.  The
-complex is acyclic and in general not contractible.
+An example is Higman's group, see `isBalanced_higman`.  Its complex is acyclic and not contractible.
 
 The proof: a space of paths is homotopy equivalent to a space of loops, so its fundamental group is
-commutative.  Hence the loop of a letter, which is the value of a word whose disc is given, is
-contractible.  After a homotopy all loops are constant and the discs are spheres.  A second homotopy
-moves the loops around spheres `e s`; it changes the sphere of `r` by the word `rel r` in the
-spheres `e s`, which is `e (τ r)`.  So all spheres can be removed at once.  No homology and no
-theorem of Hurewicz or Whitehead is used.
+commutative.  The loops of the letters solve the equations `rel r = 1`, because the discs are given.
+So they are contractible.  After a homotopy all loops are constant and the discs are spheres.  A
+second homotopy moves the loop of the letter `s` around a sphere `e s`; it changes the sphere of `r`
+by the word `rel r` in the spheres `e s`.  So all spheres can be removed at once, by a solution of
+the equations.  No homology and no theorem of Hurewicz or Whitehead is used.
 -/
 
 namespace GroupApproximation.Aspherical
@@ -57,48 +59,95 @@ theorem homotopic_there_and_back {Z : Type} [TopologicalSpace Z] {a b c : Z} (W 
     Path.Homotopic.Quotient.mk_symm, ← Path.Homotopic.Quotient.trans_assoc,
     Path.Homotopic.Quotient.trans_symm, Path.Homotopic.Quotient.refl_trans]
 
-/-- The words `rel r` have exponent sum `1` in the letter `τ r` and `0` in the others. -/
-def IsBalancedBy {S R : Type} (rel : R → List (S × Bool)) (τ : R ≃ S) : Prop :=
-  ∀ (r : R) (M : Type) [CommGroup M] (c : S → M),
-    ((rel r).map fun a ↦ cond a.2 (c a.1) (c a.1)⁻¹).prod = c (τ r)
+/-- The value of a word in a group. -/
+def wordValue {T Γ : Type} [Group Γ] (c : T → Γ) (w : List (T × Bool)) : Γ :=
+  (w.map fun a ↦ cond a.2 (c a.1) (c a.1)⁻¹).prod
+
+theorem wordValue_one {T Γ : Type} [Group Γ] (w : List (T × Bool)) :
+    wordValue (fun _ : T ↦ (1 : Γ)) w = 1 := by
+  induction w with
+  | nil => rfl
+  | cons a w ih =>
+    have h : (cond a.2 (1 : Γ) (1 : Γ)⁻¹) = 1 := by
+      obtain ⟨_, _ | _⟩ := a
+      · exact inv_one
+      · rfl
+    show (cond a.2 (1 : Γ) (1 : Γ)⁻¹) * wordValue (fun _ : T ↦ (1 : Γ)) w = 1
+    rw [h, ih, mul_one]
+
+/-- The class of the loop of a word is the value of the word. -/
+theorem wordValue_loopClass {T Y : Type} [TopologicalSpace Y] {y : Y} (g : T → Path y y)
+    (w : List (T × Bool)) :
+    wordValue (fun s ↦ loopClass (g s)) w = loopClass (wordPath g w) := by
+  unfold wordValue
+  rw [← lift_loopClass, FreeGroup.lift_mk]
+
+/-- In every commutative group the equations `rel r = d r` have exactly one solution. -/
+def IsBalanced {S R : Type} (rel : R → List (S × Bool)) : Prop :=
+  ∀ (M : Type) [CommGroup M] (d : R → M), ∃! c : S → M, ∀ r, wordValue c (rel r) = d r
+
+/-- It suffices that the word `rel r` has exponent sum `1` in the letter `τ r` and `0` in all other
+letters, for a bijection `τ`. -/
+theorem IsBalanced.of_letter {S R : Type} {rel : R → List (S × Bool)} (τ : R ≃ S)
+    (h : ∀ (r : R) (M : Type) [CommGroup M] (c : S → M), wordValue c (rel r) = c (τ r)) :
+    IsBalanced rel := by
+  intro M _ d
+  refine ⟨fun s ↦ d (τ.symm s), fun r ↦ (h r M _).trans (congrArg d (τ.symm_apply_apply r)),
+    fun c hc ↦ funext fun s ↦ ?_⟩
+  exact ((congrArg c (τ.apply_symm_apply s)).symm.trans (h (τ.symm s) M c).symm).trans
+    (hc (τ.symm s))
+
+/-- The words `x_{i+1}² x_i x_{i+1}⁻¹ x_i⁻¹` of Higman's group. -/
+def higmanWord : ZMod 4 → List (ZMod 4 × Bool) := fun i ↦
+  [(i + 1, true), (i + 1, true), (i, true), (i + 1, false), (i, false)]
+
+theorem isBalanced_higman : IsBalanced higmanWord := by
+  refine IsBalanced.of_letter (Equiv.addRight 1) fun i M _ c ↦ ?_
+  have h : ∀ a b : M, a * (a * (b * (a⁻¹ * (b⁻¹ * 1)))) = a := fun a b ↦ by
+    rw [mul_one, mul_left_comm b, mul_inv_cancel, mul_one, mul_inv_cancel, mul_one]
+  exact h (c (i + 1)) (c i)
 
 section Null
 
-variable {S R : Type} {rel : R → List (S × Bool)} {τ : R ≃ S} {Y : Type} [TopologicalSpace Y]
-  {y : Y}
+variable {S R : Type} {rel : R → List (S × Bool)} {Y : Type} [TopologicalSpace Y] {y : Y}
 
 /-- The loops of the letters are contractible. -/
-theorem homotopic_refl_of_balanced (hrel : IsBalancedBy rel τ)
+theorem homotopic_refl_of_balanced (hrel : IsBalanced rel)
     (hcomm : ∀ u v : FundamentalGroup Y y, u * v = v * u) (g : S → Path y y)
     (d : ∀ r, Path (wordPath g (rel r)) (Path.refl y)) (s : S) :
     (g s).Homotopic (Path.refl y) := by
   let G : CommGroup (FundamentalGroup Y y)ᵐᵒᵖ :=
     { (inferInstance : Group (FundamentalGroup Y y)ᵐᵒᵖ) with
       mul_comm := fun a b ↦ MulOpposite.unop_injective (hcomm b.unop a.unop) }
-  obtain ⟨r, rfl⟩ := τ.surjective s
-  refine homotopic_of_loopClass_eq ?_
-  have h₁ : (((rel r).map fun a ↦ cond a.2 (loopClass (g a.1)) (loopClass (g a.1))⁻¹).prod) =
-      loopClass (wordPath g (rel r)) := by
-    rw [← lift_loopClass, FreeGroup.lift_mk]
-  have h₂ : loopClass (wordPath g (rel r)) = loopClass (Path.refl y) :=
-    loopClass_eq_of_homotopic (homotopic_of_path (d r))
-  exact (@hrel r _ G fun s ↦ loopClass (g s)).symm.trans (h₁.trans h₂)
+  have h₁ : ∀ r, wordValue (fun s ↦ loopClass (g s)) (rel r) = 1 := fun r ↦
+    (wordValue_loopClass g (rel r)).trans (loopClass_eq_of_homotopic (homotopic_of_path (d r)))
+  have h₂ : (fun s ↦ loopClass (g s)) = fun _ : S ↦ (1 : (FundamentalGroup Y y)ᵐᵒᵖ) :=
+    (@hrel _ G fun _ ↦ 1).unique h₁ fun r ↦ wordValue_one (rel r)
+  exact homotopic_of_loopClass_eq (congrFun h₂ s)
 
 /-- The discs of constant loops are spheres, and they can all be removed. -/
-theorem homotopic_const_of_balanced (hrel : IsBalancedBy rel τ)
+theorem homotopic_const_of_balanced (hrel : IsBalanced rel)
     (d : ∀ r, Path (wordPath (fun _ : S ↦ Path.refl y) (rel r)) (Path.refl y)) :
     (PC.out (fun _ : S ↦ Path.refl y) d).Homotopic (ContinuousMap.const (PC rel) y) := by
   let D : R → Path (Path.refl y) (Path.refl y) := fun r ↦
     (d r).cast (wordPath_const (rel r)).symm rfl
-  let e : S → Path (Path.refl y) (Path.refl y) := fun s ↦ D (τ.symm s)
-  have he : ∀ r, e (τ r) = D r := fun r ↦ congrArg D (τ.symm_apply_apply r)
+  let G : CommGroup (FundamentalGroup (Path y y) (Path.refl y))ᵐᵒᵖ :=
+    { (inferInstance : Group (FundamentalGroup (Path y y) (Path.refl y))ᵐᵒᵖ) with
+      mul_comm := LoopSpace.class_mul_comm }
+  obtain ⟨c, hc, -⟩ := @hrel _ G fun r ↦ loopClass (D r)
+  have hex : ∀ s, ∃ p : Path (Path.refl y) (Path.refl y), loopClass p = c s := fun s ↦
+    LoopSpace.exists_loopClass (c s)
+  choose e he using hex
+  have hc' : c = fun s ↦ loopClass (e s) := funext fun s ↦ (he s).symm
+  have hD : ∀ r, (LoopSpace.wordSphere e (rel r)).Homotopic (D r) := by
+    intro r
+    refine homotopic_of_loopClass_eq ((LoopSpace.class_wordSphere e (rel r)).trans ?_)
+    exact (congrArg (fun k ↦ wordValue k (rel r)) hc').symm.trans (hc r)
   have h : (PC.out (fun _ : S ↦ Path.refl y) d).Homotopic
       (PC.out (fun _ : S ↦ Path.refl y) fun r ↦ constDisc y (rel r)) := by
     refine PC.homotopic_out (g := fun _ : S ↦ Path.refl y) (g' := fun _ : S ↦ Path.refl y) e
       fun r ↦ ?_
-    have h₁ := wordHomotopy_homotopic_letter e (rel r) (τ r) fun M _ c ↦ hrel r M c
-    rw [he r] at h₁
-    refine homotopic_congr (h₁.symm.trans (Path.Homotopic.trans_refl _).symm) (fun _ ↦ rfl)
+    refine homotopic_congr ((hD r).symm.trans (Path.Homotopic.trans_refl _).symm) (fun _ ↦ rfl)
       fun u ↦ ?_
     rw [Path.trans_apply, Path.trans_apply]
     split_ifs
@@ -111,7 +160,7 @@ theorem homotopic_const_of_balanced (hrel : IsBalancedBy rel τ)
 
 /-- A map from the complex of a balanced presentation to a space whose fundamental group is
 commutative is homotopic to a constant map. -/
-theorem nullhomotopic_of_balanced (hrel : IsBalancedBy rel τ) (F : C(PC rel, Y))
+theorem nullhomotopic_of_balanced (hrel : IsBalanced rel) (F : C(PC rel, Y))
     (hcomm : ∀ u v : FundamentalGroup Y (F (PC.pt rel)), u * v = v * u) : F.Nullhomotopic := by
   let g : S → Path (F (PC.pt rel)) (F (PC.pt rel)) := fun s ↦ (PC.loop rel s).map F.continuous
   let d : ∀ r, Path (wordPath g (rel r)) (Path.refl (F (PC.pt rel))) := fun r ↦
@@ -131,7 +180,7 @@ theorem nullhomotopic_of_balanced (hrel : IsBalancedBy rel τ) (F : C(PC rel, Y)
 
 /-- **Every map from the complex of a balanced presentation to a space of paths is homotopic to a
 constant map.** -/
-theorem nullToPaths_complex (hrel : IsBalancedBy rel τ) : NullToPaths (PC rel) := by
+theorem nullToPaths_complex (hrel : IsBalanced rel) : NullToPaths (PC rel) := by
   intro Z _ x y f
   let c : Path y x := (f (PC.pt rel)).symm
   let F : C(PC rel, Path x x) := (mulRight c).comp f
@@ -151,14 +200,14 @@ end Null
 /-! ## 3. The complement in a sphere -/
 
 /-- **The complement of an acyclic complex in a sphere of large dimension.**  Let `K` be a closed
-subset of the unit sphere of `V` that is homotopy equivalent to the complex of a presentation in
-which the word of `r` has exponent sum `1` in the letter `τ r` and `0` in all other letters.
+subset of the unit sphere of `V` that is homotopy equivalent to the complex of a balanced family of
+words, for example to the complex of Higman's group.
 Suppose that `K` lies in the common kernel of two independent linear functionals and does not
 contain all unit vectors of this kernel.  Then the complement of `K` in the sphere is simply
 connected and has no homology in positive degrees. -/
 theorem compl_complex_sphere {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-    [FiniteDimensional ℝ V] {S R : Type} {rel : R → List (S × Bool)} {τ : R ≃ S}
-    (hrel : IsBalancedBy rel τ) {K : Set (Metric.sphere (0 : V) 1)} (hK : IsClosed K)
+    [FiniteDimensional ℝ V] {S R : Type} {rel : R → List (S × Bool)}
+    (hrel : IsBalanced rel) {K : Set (Metric.sphere (0 : V) 1)} (hK : IsClosed K)
     (e : ContinuousMap.HomotopyEquiv K (PC rel)) (f g : V →L[ℝ] ℝ) (u v : V) (hfu : f u = 1)
     (hfv : f v = 0) (hgu : g u = 0) (hgv : g v = 1) (hKf : ∀ x ∈ K, f (x : V) = 0)
     (hKg : ∀ x ∈ K, g (x : V) = 0) {y : Metric.sphere (0 : V) 1} (hyf : f (y : V) = 0)
