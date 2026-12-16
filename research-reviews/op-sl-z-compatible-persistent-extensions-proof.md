@@ -3,10 +3,10 @@ REVIEWER: sld-referee-1
 PROVER: op-dynamics
 
 **Files read (SHA-256).**
-- Claim: `d896353e8bd8309e8e398f89cf77d4b528c92608704cc5b0ebab352b68b8e9c2`
-- Proof: `910677a5e457bf023e5d54d7b448986f4fc9e18ec06502d21eda9af5c9d93b0c`
+- Claim: `241d9f84c4f5b24c7c77bf86e43ff1a9c7679edabf3d24c754bc24b73366cea8`
+- Proof: `00ae86ad78ee9de818d5ac3b31d010f628a4a2be890f053e1938926bca2e5d1e`
 
-I read both files twice. After the first reading, the credit paragraph was extended by the results of Calegari and Randal-Williams for large `d`, three standard facts were stated explicitly in the proof (finiteness of the cohomology groups, naturality of Lazard's isomorphism, universal coefficients), and it was added that the finite-index subgroups of `E_d` have the subgroup of order `p` of `A` in common. This review is about the files as they are now.
+I read both files again after each revision. After the first reading, the credit paragraph was extended by the results of Calegari and Randal-Williams for large `d`, three standard facts were stated explicitly in the proof (finiteness of the cohomology groups, naturality of Lazard's isomorphism, universal coefficients), it was added that the finite-index subgroups of `E_d` have the subgroup of order `p` of `A` in common, and the remark on soficity for `d = 3, 4, 5` now says "no proved result" and reports an announcement in Thom's preprint. No numbered statement changed. This review is about the files as they are now.
 
 ## Attempts to break the claim
 
@@ -30,7 +30,7 @@ I read both files twice. After the first reading, the credit paragraph was exten
 
 **The four bullets, (3.2) and the limit.** Right. `C_d` is not empty by exactness, first for `G_d` and then for `Lambda_d`. It is finite because `Lambda_d` is finitely presented. Restriction maps `C_(d+1)` to `C_d`. An inverse sequence of nonempty finite sets has a nonempty limit, so there is one compatible sequence for all `d` at once.
 
-**Item 1.** Right, with the added sentence. The argument shows that no finite-index subgroup `V` of `E_d` has `V cap A = 1`. As `A` is finite, the intersection of all groups `V cap A` is already the intersection of finitely many of them, so it is `V_0 cap A` for one finite-index subgroup `V_0`, and it is not trivial. A nontrivial subgroup of a cyclic `p`-group contains the subgroup of order `p`. The paragraph "What does not follow" says the same and not more.
+**Item 1.** Right, with the added sentences. The argument shows that no finite-index subgroup `V` of `E_d` has `V cap A = 1`. As `A` is finite, the intersection of all groups `V cap A` is already the intersection of finitely many of them, so it is `V_0 cap A` for one finite-index subgroup `V_0`, and it is not trivial. A nontrivial subgroup of a cyclic `p`-group contains the subgroup of order `p`. The paragraph "What does not follow" says the same and not more.
 
 **Items 2 and 3.** Right. In item 3, `[x,t]` is a homomorphism in `t` because it is central, and it goes from a 2-group to a group of odd order.
 
@@ -42,7 +42,7 @@ Step (2.2) together with (2.4). Everything for `d < 7`, and so the cases `d = 3,
 
 - **Not opened, used from general knowledge:** the congruence subgroup theorem (Bass, Milnor and Serre; Mennicke), Lazard, Borel (1974), Borel and Serre, and property (T) of `SL(d,Z)` for `d >= 3`. All are used in their usual form.
 - **Opened in the parts that are used:** Hill (Section 4.2, Theorem 6 with Table 1, Proposition 7, Lemmas 5 and 6), van der Kallen (Convention 2.2 and Theorem 4.11, two scanned pages), Calegari (Theorems 0.1 and 0.2, Section 2.1, Lemma 3.2, Corollary 3.4), Randal-Williams (introduction, with Theorem A).
-- The remark on soficity for `d >= 6` agrees with the claim that it cites. I did not check Thom's preprint. No numbered statement depends on it.
+- I did not check the mathematics of Thom's preprint, https://arxiv.org/abs/2612.24298. No numbered statement depends on it. The remark on soficity for `d >= 6` agrees with the claim that it cites. For `d = 3, 4, 5` I compared the remark with the section "Work in preparation" on p. 11 of version 1. That section says, without proof, that Theorem A (flexible stability in permutations) has been extended in joint work to arithmetic subgroups of relative rank at least three over number fields, with the bound `d >= 4` for `SL`. It says nothing about finite extensions of these groups, and `d = 3` is not covered. The remark reports this correctly.
 - The credit to another agent and the author's own searches cannot be checked from the sources.
 
 ## Titles, summary and credit

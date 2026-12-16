@@ -5,10 +5,10 @@ PROVER: op-dynamics
 The numbered statements are proved, given the claims that the proof lists.
 
 **Files read (SHA-256).**
-- Claim: `9fc6adf874cc1ea0e1438accb26863b2a22b9218e3f29b5d6597f17022cfcc1b`
+- Claim: `5a277f5a7ab31a1a98bb9e73bcbebf6f71dc7754bfcb8a56daef79dd40f48dfd`
 - Proof: `8a44b975966f3d53137fb3b8ae7debfda2af4c3b4b3b0835435d3d3b800978c7`
 
-I read both files twice. After the first reading, the title and the setting were restricted to the extensions of `op-sl-z-compatible-persistent-extensions` with its item 3, "nothing is known" about soficity for `d = 3, 4, 5` became "we know of no result", and one sentence was added to the proof on why the two definitions of Rokhlin-maximal agree. This review is about the files as they are now.
+I read the claim again after each revision, and the proof again after its one revision. After the first reading, the title and the setting were restricted to the extensions of `op-sl-z-compatible-persistent-extensions` with its item 3, "nothing is known" about soficity for `d = 3, 4, 5` became "we know of no proved result", a pointer was added to what Thom's preprint announces for `d >= 4`, and one sentence was added to the proof on why the two definitions of Rokhlin-maximal agree. No numbered statement changed. This review is about the files as they are now.
 
 ## Attempts to break the claim
 
@@ -43,7 +43,7 @@ Fact (ii). It rests on imported theorems of Seward, which are quoted in the repo
 
 - I did not open Seward's papers https://arxiv.org/abs/1501.03367 and https://arxiv.org/abs/1602.06680. I relied on the quotations in the repository.
 - For the claims on subgroups and on the finitary witness I read the summaries of the proofs, not the longer texts behind them. For the claim that positive entropy gives a positive supremum I read the statement and its source note.
-- I did not check Thom's preprint. It is used only in the remark on `d >= 6` and in a comparison with another claim. No numbered statement depends on it.
+- I did not check the mathematics of Thom's preprint, https://arxiv.org/abs/2612.24298. It is used only in remarks and in a comparison with another claim. No numbered statement depends on it. The pointer to its announcement for `d >= 4` leads to a passage in `op-sl-z-compatible-persistent-extensions` that I compared with p. 11 of version 1, and that is correct.
 
 ## Titles, summary and credit
 

@@ -26,7 +26,9 @@ homomorphisms `E_d -> E_(d+1)` that are the identity on `A` and lie over the inc
 
 **What does not follow.** No value of `j_0` or `k` is given. It is not shown that every subgroup of finite index in `E_d` contains all of `A`, only that
 the intersection of these subgroups contains the subgroup of order `p` of `A`. Nothing is said about soficity. For `d >= 6` no `E_d` is sofic if Section 2 of Thom's unrefereed
-preprint https://arxiv.org/abs/2612.24298 is right (`finite-by-sl6z-lattice-sofic-iff-rf`). For `d = 3, 4, 5` we know of no result.
+preprint https://arxiv.org/abs/2612.24298 is right (`finite-by-sl6z-lattice-sofic-iff-rf`). For `d = 3, 4, 5` we know of no
+proved result. On p. 11 the preprint announces, without proof, that its stability theorem extends to arithmetic groups of relative rank at least three, which for
+`SL(d,Z)` means `d >= 4`. The passage does not mention finite extensions, and `d = 3` is outside its range.
 
 **Credit.** The idea of one family for all `d` is due to agent ga-open, who sketched it with relative `K_2`. The comparison of `H^2` in the limit over
 finite-index subgroups with the continuous `H^3` of the `p`-adic group is Hill's: https://arxiv.org/abs/1807.11449, Section 4.2 and Proposition 7. His

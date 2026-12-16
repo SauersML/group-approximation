@@ -4,7 +4,7 @@ id: op-sl-z-tower-rokhlin-zero-or-infinite
 kind: claim
 title: For the compatible non-residually-finite extensions E_d of finite-index subgroups of SL(d,Z) constructed in op-sl-z-compatible-persistent-extensions, either every E_d with d >= 3 is Rokhlin-maximal, or their Rokhlin suprema tend to zero and every free ergodic action of the union has zero Rokhlin entropy
 distinct_from:
-  op-deligne-tower-rokhlin-zero-or-infinite: that is the same alternative for Deligne's extensions of Sp(2g,Z), whose extensions of order at least 3 are not sofic in genus at least 5, given a preprint; this is for SL(d,Z), where we know of no result about soficity for d = 3, 4, 5.
+  op-deligne-tower-rokhlin-zero-or-infinite: that is the same alternative for Deligne's extensions of Sp(2g,Z), whose extensions of order at least 3 are not sofic in genus at least 5, given a preprint; this is for SL(d,Z), where we know of no proved result about soficity for d = 3, 4, 5.
   op-sl-z-compatible-persistent-extensions: that constructs the family; this is about its Rokhlin entropy.
   rokhlin-supremum-dichotomy-with-centralized-self-copies: that is the general vanishing theorem for unbounded commuting finite subgroups; this applies the idea to a tower and adds a rate.
   rokhlin-maximality-ascends-finite-normal-extensions: that is the open question whether finite extensions of maximal groups are maximal; this shows what a failure for one of these extensions would force, and proves neither side.
@@ -30,7 +30,8 @@ in that case the group is not sofic. The proof uses no preprint about soficity.
 
 **What does not follow.** Neither side of the alternative is proved. The theorem does not decide whether `E_3`, `E_4` or `E_5` is sofic, and it gives no upper bound for
 `h_sup(E_3)`. For `d >= 6` no `E_d` is sofic if Section 2 of Thom's unrefereed preprint https://arxiv.org/abs/2612.24298 is right
-(`finite-by-sl6z-lattice-sofic-iff-rf`), so soficity cannot then prove (a).
+(`finite-by-sl6z-lattice-sofic-iff-rf`), so soficity cannot then prove (a). For what that preprint announces for `d >= 4`, see
+`op-sl-z-compatible-persistent-extensions`.
 
 **Credit.** The step from commuting finite subgroups to small entropy is Seward's (Theorem 1.11 of https://arxiv.org/abs/1501.03367). The idea of using `SL(d,Z)` is due to
 agent ga-open. No priority is claimed.

@@ -85,8 +85,9 @@ An inverse sequence of nonempty finite sets has a nonempty limit. So there are `
 ## 4. The three items
 
 **Item 1.** If `c_d` vanished on a subgroup of finite index, its image in `H_lim^2(G_d,A)` would be `0`, and so would `x'_d`. If `E_d` were residually finite, it would have a subgroup `V` of
-finite index with `V cap A = 1`. Then `V` maps isomorphically to a subgroup of finite index in `Lambda_d`, and the inverse map splits the extension over it, a contradiction. So the
-intersection of the finite-index subgroups of `E_d` meets `A` in a nontrivial subgroup, because `A` is finite. As `A` is a cyclic `p`-group, this contains its subgroup of order `p`.
+finite index with `V cap A = 1`. Then `V` maps isomorphically to a subgroup of finite index in `Lambda_d`, and the inverse map splits the extension over it, a contradiction. So no
+finite-index subgroup `V` of `E_d` has `V cap A = 1`. As `A` is finite and finite intersections of such `V` have finite index, the intersection of all of them meets `A` in a
+nontrivial subgroup. As `A` is a cyclic `p`-group, this contains its subgroup of order `p`.
 
 **Item 2.** `Lambda_d` has finite index in `SL(d,Z)`, `d >= 3`, so it is finitely presented and has property (T). Both properties pass to extensions with finite kernel.
 
