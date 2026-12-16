@@ -34,6 +34,10 @@ distinct_from:
 
 **Credit and what was known.** For matrices over groups with torsion the negative answer follows at once from OpenAI, *A Counterexample to the Group-Ring Determinant Conjecture* (23 September 2026): if `A` is their matrix, invertible over `Q[G]` with determinant below `1`, then many copies of `A` together with the `1 x 1` matrix `(p)` still have determinant below `1` and are not invertible over `Z[G]`. What this page adds: no larger group and no torsion is needed for matrices, the matrix is written down directly from `X` and `Y`, and the case of a single element.
 
-**Where we looked.** On 2026-12-16: this graph, the web and arXiv for Deninger's question on groups that are not sofic, Zenodo, and the titles of OpenAI's preprints. We found no earlier answer. This is not a claim of priority.
+**Does the answer follow in a few lines from what was known?**
+- *Matrices, some group:* yes. Two lines from OpenAI's determinant below `1`, as described above.
+- *Matrices over torsion-free groups, and a single element:* the proof on this page is itself short. Its only deep input is the failure of direct finiteness modulo `p` (OpenAI; Mghirbi and Douglas). We found no text that draws the conclusion.
+
+**Where we looked.** On 2026-12-16: this graph, the web and arXiv for Deninger's question on groups that are not sofic, Zenodo, and the titles of OpenAI's preprints. Also the papers that Semantic Scholar lists as citing Deninger or Hayes, by title. Two of them are from 2026, and we searched their full text for the question: https://arxiv.org/abs/2609.15567 is about approximation of determinants, and https://arxiv.org/abs/2611.03711 answers a different question, by Li and Thom, on complex coefficients over amenable groups. We found no earlier answer. This is not a claim of priority.
 
 **What does not follow.** No determinant below `1` over a torsion-free group. Nothing for a single element over a torsion-free group. Nothing about hyperlinear groups.
