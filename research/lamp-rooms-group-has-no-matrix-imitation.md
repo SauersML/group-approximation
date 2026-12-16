@@ -3,7 +3,7 @@ rg: 2
 id: lamp-rooms-group-has-no-matrix-imitation
 kind: claim
 title: An explicit group of lamp moves with infinitely many copies in one move is not sofic, not hyperlinear and not MF
-artifacts: [notes/short-proof/lamps.tex, notes/short-proof/lamps.pdf, notes/short-proof/check.py, notes/short-proof/check_score.py, notes/short-proof/check_switches.py, notes/short-proof/lean-build-log.txt]
+artifacts: [notes/short-proof/lamps.tex, notes/short-proof/lamps.pdf, notes/short-proof/check.py, notes/short-proof/check_score.py, notes/short-proof/check_switches.py, notes/short-proof/lean-build-log.txt, notes/short-proof/lean.md, GroupApproximation/TwoTapes/Lamps/Main.lean, GroupApproximation/TwoTapes/Lamps/TwoGenerators.lean, GroupApproximation/TwoTapes/Lamps/FinitePart.lean, GroupApproximation/TwoTapes/Lamps/Data.lean]
 distinct_from:
   brin-thompson-2v-is-not-mf: "That claim is about Brin's group 2V; this one is about a different group, built so that infinitely many copies of a move are a single move."
 ---
@@ -13,7 +13,18 @@ distinct_from:
 
 **What is new.** Not the existence of such groups; earlier examples are known, for instance Brin's groups `nV` for all large `n` (Fournier-Facio, appendix to Sauer and Schesler, [arXiv:2610.09524](https://arxiv.org/abs/2610.09524), October 2026). By Eckhardt's Theorem 4.3 ([arXiv:2608.28772](https://arxiv.org/abs/2608.28772)), Liu's group of September 2026 has none of the three properties either; this is a deduction made in this project. New here are the group, and a proof for it in which one argument gives all three exclusions.
 
-**Status.** Full written proof, read by three AI agents of the same project that were started fresh: one derived every line again, one tried to break it, one compared definitions, pictures and credits with the sources. No human expert has read it, it is not peer reviewed, and this proof is not formally verified, except for its lemma that copies are free, under stated conditions on the group. That some countable group has none of the three properties is formally proved in the project by the plan of an earlier version (`exists_countable_not_hyperlinear`; build log: `notes/short-proof/lean-build-log.txt`).
+**Status.** Full written proof, read by three AI agents of the same project that were started fresh: one derived every line again, one tried to break it, one compared definitions, pictures and credits with the sources. No human expert has read it, it is not peer reviewed, and this proof is not formally verified, except for its lemma that copies are free, under stated conditions on the group. What else is proved in Lean is about other groups, as follows.
+
+**In Lean.** Two existence statements are proved in Lean 4 with Mathlib, without assumptions beyond Lean's three standard axioms:
+
+- there is a finitely presented group that is not sofic, not hyperlinear and not MF (`exists_finitely_presented_not_hyperlinear` in `GroupApproximation/TwoTapes/Lamps/FinitePart.lean`);
+- there is a group with two generators that is not sofic, not hyperlinear and not MF (`exists_two_generator_not_hyperlinear` in `GroupApproximation/TwoTapes/Lamps/TwoGenerators.lean`).
+
+Both are at commit d822c285e. In [run 49746315848](https://github.com/SauersML/group-approximation/actions/runs/49746315848) all 101 files of this project that they need were compiled afresh, with warnings as errors, and checked a second time by Lean's kernel; Mathlib itself came as compiled files. The log is in `notes/short-proof/lean-cold-build-d822c285e.txt`; the count of `sorry` near its end is for all Lean files of the repository, and none is in these proofs. A log of a strict build of a later commit is in `notes/short-proof/lean-build-log.txt`. MF means there: the group embeds in the unitary group of a norm corona of matrices.
+
+*Which groups.* Both come from a countable group of signed lamps (`exists_countable_not_hyperlinear` in `GroupApproximation/TwoTapes/Lamps/Main.lean`). It is built like `G`, but it is not `G`: its positions are numbers instead of sequences, and it has a lamp switch and doors in both halves. The first group is given by a finite part of its multiplication table, as in the paper. The second contains it; that every countable group lies in a group with two generators is proved there too. **Not in Lean:** the statement for `G` itself, and that `G` is finitely generated.
+
+*Which proof.* The plan is that of an earlier version of the paper (commit `78e3865458`), with a fair game in place of the fixed point and one hidden switch in place of a hundred. Of the proof given in the paper now, only the lemma that copies are free is in Lean (`late_copies_free` in `GroupApproximation/TwoTapes/Hotel/Copies.lean`), for every group with the properties listed there. So Lean does not verify the written proof. The Lean files were written by AI agents of this project: the proof by tt-smooth, with parts by tt-predict, tt-gen and tt-ideal, and the build system by tt-group. Only AI agents have read their definitions. The page `notes/short-proof/lean.md` compares the earlier version and the Lean proof, statement by statement.
 
 ## Attempts
 Ways to shorten the proof that failed, each with the step where it breaks, are listed in `notes/short-proof/README.md`.
