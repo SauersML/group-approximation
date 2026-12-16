@@ -396,7 +396,7 @@ theorem isIso_setIncl_compl_iUnion (hk : 1 ≤ k) (hE : Module.finrank ℝ E = k
 
 /-- `H_k(E ∖ A) ≅ ℤ` for a connected nonempty `A`. -/
 theorem nonempty_iso_int_compl_iUnion (hk : 1 ≤ k) (hE : Module.finrank ℝ E = k + 1)
-    (hC : ∀ j, IsCompact (C j)) (hV : ∀ j, Convex ℝ (C j)) (hA : IsConnected (⋃ j, C j)) :
+    (hC : ∀ j, IsCompact (C j)) (hV : ∀ j, Convex ℝ (C j)) (hA : _root_.IsConnected (⋃ j, C j)) :
     Nonempty (Homology k ↥((⋃ j, C j)ᶜ) ≅ ModuleCat.of ℤ ℤ) := by
   obtain ⟨x, hx⟩ := hA.nonempty
   obtain ⟨e⟩ := nonempty_iso_int_compl_singleton hk hE x
@@ -409,7 +409,7 @@ end Unions
 
 /-- The statement for closed boxes `[a j, b j]` in `ℝ^{k+1}`. -/
 theorem isIso_setIncl_compl_boxes {k : ℕ} (hk : 1 ≤ k) {ι : Type} [Finite ι]
-    (a b : ι → Fin (k + 1) → ℝ) (hA : IsConnected (⋃ j, Set.Icc (a j) (b j)))
+    (a b : ι → Fin (k + 1) → ℝ) (hA : _root_.IsConnected (⋃ j, Set.Icc (a j) (b j)))
     {x : Fin (k + 1) → ℝ} (hx : x ∈ ⋃ j, Set.Icc (a j) (b j)) :
     IsIso (setIncl k (compl_subset_compl_singleton hx)) ∧
       Nonempty (Homology k ↥((⋃ j, Set.Icc (a j) (b j))ᶜ) ≅ ModuleCat.of ℤ ℤ) ∧

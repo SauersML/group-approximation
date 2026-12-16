@@ -393,8 +393,8 @@ theorem H_push {a s : ℝ} (ha : 0 < a) (hac : a ≤ D.c) (hs : 0 ≤ s) (hs₁ 
       (abs_le.2 ⟨by linarith, by linarith⟩)]
     ring
 
-theorem isConnected_le {a : ℝ} (ha : 0 < a) (hac : a ≤ D.c) (hD : IsConnected D.carrier) :
-    IsConnected {x | D.H x ≤ -a} := by
+theorem isConnected_le {a : ℝ} (ha : 0 < a) (hac : a ≤ D.c) (hD : _root_.IsConnected D.carrier) :
+    _root_.IsConnected {x | D.H x ≤ -a} := by
   have h : (fun x ↦ x + (-(1 * max (D.H x + a) 0)) • D.dir x) '' D.carrier
       = {x | D.H x ≤ -a} := by
     ext y
@@ -607,7 +607,7 @@ theorem isZero_compl_topCore {a : ℝ} (ha : 0 < a) (hac : a ≤ D.c) {i : ℕ} 
 section Main
 
 variable {D} {k : ℕ} (hι : Fintype.card ι = k + 1) (hk : 1 ≤ k) (hnum : D.num ≤ k)
-  (hD : IsConnected D.carrier)
+  (hD : _root_.IsConnected D.carrier)
 
 include hι hk hnum hD in
 /-- The boundary map at every point of the open top is an isomorphism. -/
@@ -625,7 +625,7 @@ theorem isIso_mvδ_double {y : D.double} (hy : y ∈ D.openTop) :
   have hmem : D.proj y ∈ ⋃ j, Set.Icc (l j) (u j) := by
     rw [← hB]
     exact Set.mem_image_of_mem _ hya
-  have hconn : IsConnected (⋃ j, Set.Icc (l j) (u j)) := by
+  have hconn : _root_.IsConnected (⋃ j, Set.Icc (l j) (u j)) := by
     rw [← hlu]
     exact D.isConnected_le ha hac hD
   exact isIso_mvδ_point D.isOpen_openTop (D.isClosed_topCore a) D.isOpenEmbedding_proj

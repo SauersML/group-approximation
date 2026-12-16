@@ -339,7 +339,7 @@ theorem skel_wordPath (w : List (S × Bool)) (t : I) :
   wordPath_map (f := skel rel) rfl (fun _ _ ↦ rfl) w t
 
 theorem continuous_mk_disc (r : R) : Continuous fun q : I × I ↦ (⟨r, q⟩ : Σ _ : R, I × I) :=
-  continuous_sigmaMk (σ := fun _ : R ↦ I × I) (i := r)
+  @continuous_sigmaMk R (fun _ ↦ I × I) _ r
 
 /-- The disc of a relator, as a path of loops from its boundary word to the constant loop. -/
 def disc (r : R) : Path (wordPath (loop rel) (rel r)) (Path.refl (pt rel)) where

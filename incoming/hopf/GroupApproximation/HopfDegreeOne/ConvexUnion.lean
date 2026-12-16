@@ -174,9 +174,10 @@ theorem isPoint_of_mem {y : Vert Q → ℝ} (hy : y ∈ (cov Q).space) : IsPoint
 theorem IsPoint.normalize_mem {y : Vert Q → ℝ} (hy : IsPoint y) : ‖y‖⁻¹ • y ∈ (cov Q).space := by
   classical
   obtain ⟨j, hj⟩ := hy.supp
-  refine normalize_mem_space (s := Finset.univ.filter fun v ↦ 0 < y v)
-    ⟨j, fun v hv ↦ hj v (Finset.mem_filter.mp hv).2⟩ hy.nonneg hy.ne_zero fun v hv ↦
-      Finset.mem_filter.mpr ⟨Finset.mem_univ v, hv⟩
+  have hs : (Finset.univ.filter fun v ↦ 0 < y v) ∈ (cov Q).faces :=
+    ⟨j, fun v hv ↦ hj v (Finset.mem_filter.mp hv).2⟩
+  exact normalize_mem_space hs hy.nonneg hy.ne_zero fun v hv ↦
+    Finset.mem_filter.mpr ⟨Finset.mem_univ v, hv⟩
 
 theorem continuous_normalize {X : Type*} [TopologicalSpace X] {f : X → Vert Q → ℝ}
     (hf : Continuous f) (h : ∀ x, IsPoint (f x)) : Continuous fun x ↦ ‖f x‖⁻¹ • f x :=
