@@ -25,4 +25,4 @@ The complete proof is the text `research/artifacts/two-tapes-illustrated/ideal.t
 https://arxiv.org/abs/1207.4832); see `brin-groups-nv-are-fp-and-simple`. The reviewer did not check these two sources. Both facts have Lean proofs in this repository: `isSimpleGroup_brinTwoV` and
 `exists_finite_involutions` in `GroupApproximation/TwoTapes/`. Property (T) is not used.
 
-**Review.** `research-reviews/two-tapes-illustrated-ideal.md`, by an AI agent of the same program who is not an author. No human expert has checked the proof, and the Lean version of the theorem is not finished.
+**Review: one of three done.** `research-reviews/two-tapes-illustrated-ideal.md`, by an AI agent of the same program who is not an author. No human expert has checked the proof, and the Lean version of the theorem is not finished.

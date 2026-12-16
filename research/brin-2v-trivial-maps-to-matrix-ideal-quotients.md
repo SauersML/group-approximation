@@ -23,7 +23,7 @@ This is Theorem 1 of `research/artifacts/two-tapes-illustrated/ideal.tex`.
 - `J` = sequences that tend to zero in operator norm: `2V` is not MF, where MF means that the group embeds in the unitary group of a norm corona of matrices, with no condition on traces.
 - `J` = sequences that tend to zero in normalized Hilbert--Schmidt norm: `2V` is not hyperlinear, and so not sofic.
 
-**How far it was checked.** One AI agent has refereed exactly this text and found it correct, except for the figures, which it did not check: `research-reviews/two-tapes-illustrated-ideal.md`.
+**How far it was checked: one of three reviews done.** A result of this weight needs three independent reviews here; two more are under way (15 December 2026). One AI agent has refereed exactly this text and found it correct, except for the figures, which it did not check: `research-reviews/two-tapes-illustrated-ideal.md`.
 No human expert has checked it. The Lean version is not finished: `GroupApproximation/TwoTapes/` contains lemmas of the proof, but the theorem itself is not proved there (15 December 2026).
 
 **What is not claimed.** Nothing is said about invertible matrices that are not unitary, or about Thompson's group `V`, which uses one tape. This is not a priority claim. For `nV` with `n` large,
