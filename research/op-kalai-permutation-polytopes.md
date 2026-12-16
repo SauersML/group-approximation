@@ -3,6 +3,7 @@ rg: 2
 id: op-kalai-permutation-polytopes
 kind: claim
 title: A centrally symmetric polytope in R^m that is unchanged by all permutations of the coordinates has at least 3^m faces
+artifacts: [research/artifacts/op-convex/perm_check.py]
 ---
 **Statement.** Let `m >= 2` and let `P ⊂ R^m` be a convex polytope with interior points such that `P = -P` and every permutation of the coordinates maps `P` to itself. Then `P` has at least `3^m` nonempty faces, `P` itself counted.
 
@@ -18,7 +19,9 @@ So Kalai's `3^d` conjecture ([[op-kalai-three-to-the-d-conjecture]]) holds for t
 
 **Searched (2026-12-16):** as for [[op-kalai-mirror-polytopes]], with the words symmetric group and permutation invariant. We found no earlier answer.
 
-**Examples checked by hand** (in the review): the cube and the cross-polytope, where every word has exactly one face; for `m = 4` the prism and the double pyramid over the image of the cross-polytope in the hyperplane `Σ x_i = 0`, both with exactly `81 = 3^4` faces, where the pairs `{1,2}` and `{2,3}` have no face and the pair `{1,3}` has three. No computer test has been made so far.
+**Examples checked by hand** (in the review): the cube and the cross-polytope, where every word has exactly one face; for `m = 4` the prism and the double pyramid over the image of the cross-polytope in the hyperplane `Σ x_i = 0`, both with exactly `81 = 3^4` faces, where the pairs `{1,2}` and `{2,3}` have no face and the pair `{1,3}` has three.
+
+**Evidence.** `research/artifacts/op-convex/perm_check.py` counts, in exact arithmetic, the faces used in the proof (those over at most two rays) for 7668 random polytopes with `m = 3, 4, 5` (seed 1). The sum was never below `3^m`, and it was equal to `3^m` in 2216 cases. A pair without a face occurred 4084 times, and the surplus of Lemma 8 of the proof was always there. This is evidence, not part of the proof.
 
 ## Attempts
 
