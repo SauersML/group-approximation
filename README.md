@@ -1,7 +1,7 @@
 # A locally indicable group that is not sofic, and not even hyperlinear
 
-**State of the build.** The main proof was compiled under Lean 4.32.0. This package uses Lean 4.37.0. A first
-build stopped at one line, which is repaired here. There is no complete build yet.
+**State of the build.** The main proof was compiled under Lean 4.32.0. This package uses Lean 4.37.0. The second
+build compiled 69 of its 72 files and stopped at one line of `Compare.lean`, which is repaired here. There is no complete build yet.
 
 A group is *locally indicable* if each of its nontrivial finitely generated subgroups has a homomorphism onto the integers. A
 group is *sofic* if finite pieces of it can be imitated by permutations of finite sets, and *hyperlinear* if they can be

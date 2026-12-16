@@ -137,7 +137,7 @@ theorem permMat_apply (σ : Equiv.Perm (Fin n)) (i j : Fin n) : permMat σ i j =
 theorem permMat_mul (σ τ : Equiv.Perm (Fin n)) : permMat (σ * τ) = permMat σ * permMat τ := by
   ext i k
   rw [Matrix.mul_apply, Finset.sum_eq_single (τ k)]
-  · simp [permMat_apply, Equiv.Perm.mul_apply]
+  · rw [permMat_apply, permMat_apply, permMat_apply, Equiv.Perm.mul_apply, ite_eq_left (rfl : τ k = τ k), mul_one]
   · intro j _ hj
     rw [permMat_apply τ, ite_eq_right hj, mul_zero]
   · intro h

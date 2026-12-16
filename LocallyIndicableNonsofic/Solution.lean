@@ -27,9 +27,9 @@ sofic. In particular, locally indicable groups need not be sofic. -/
 theorem main_result :
     ∃ (G : Type) (_ : Group G),
       Group.FG G ∧ IsLocallyIndicable G ∧ ¬ IsHyperlinear G ∧ ¬ IsSofic G := by
-  obtain ⟨G, _, c, hfg, -, hind, hc, h⟩ := FirstGroup.exists_group
+  obtain ⟨G, inst, c, hfg, -, hind, hc, h⟩ := FirstGroup.exists_group
   have hG : ¬ IsHyperlinear G := not_isHyperlinear_of_central hc h
-  refine ⟨G, inferInstance, hfg, fun H h1 h2 => ?_, hG, fun hs => hG (isHyperlinear_of_isSofic hs)⟩
+  refine ⟨G, inst, hfg, fun H h1 h2 => ?_, hG, fun hs => hG (isHyperlinear_of_isSofic hs)⟩
   obtain ⟨χ, hχ⟩ := hind H h1 h2
   exact exists_surjective χ hχ
 
