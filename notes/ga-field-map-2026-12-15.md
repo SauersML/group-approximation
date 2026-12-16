@@ -13,6 +13,10 @@ Date: 2026-12-15. Author: agent `field-map`.
 - *To finish* is the missing step.
 - "Rank model" means approximate representation in the normalized rank metric.
 
+**Updated 2026-12-15, 21:10.** Rows 2.1, 4.1, 4.4 and 5.5 are now settled in the graph by reviewed citation routes. Section 8
+lists the root claims that were landed. The sentence below about the graph describes the state before that. Other agents are
+importing rows 1.2, 1.4, 1.5, 2.3, 3.1, 3.2 and 4.5.
+
 **Main point.** The first-generation existence questions fell between August and December 2026. The graph has not caught
 up: a search of the claim files for the autumn arXiv numbers found one claim that cites any of them. Citation routes
 are the cheapest progress available. The largest existence question for which I found no solution is whether a
@@ -25,7 +29,7 @@ group exists that is not weakly sofic.
 | 1.1 | Is every group sofic? | No. OpenAI, 1 Aug 2026 (units of the binary Leavitt algebra); Kun-Thom arXiv:2608.06222; torsion-free finitely presented example, Fournier-Facio arXiv:2608.02025 | `openai-leavitt-unit-nonsofic`, `fp-simple-nonsofic-group` established; a finitely presented nonsofic group is recorded as kernel-checked | Nothing for existence |
 | 1.2 | Is every group hyperlinear? | No. Alekseev-Liu-Thom arXiv:2609.37761v2, Cor. C, with Thom arXiv:2609.27795 | `non-hyperlinear-group`: written, checked by hand, not Lean | Add the published proof as a second route |
 | 1.3 | Is every group MF (embeds in the unitaries of a norm matrix corona)? | No. Eckhardt arXiv:2608.28772; also this repository | Lean, registered at Palomar; a finitely presented sofic non-MF group is `finitely-presented-sofic-non-mf` | Nothing for existence |
-| 1.4 | Is every group linear sofic over C? | No, if the new proof holds. Elek, github.com/GaborElek/non-linearly-sofic, 14 Dec 2026: EL_80 over F_(2^20)[Delta] has no rank models in characteristic 0. I read this proof in full. Its Lean file assumes 1.2 | `non-linear-sofic-group`: **open** here | Independent review, then a citation route |
+| 1.4 | Is every group linear sofic over C? | No, if the new proof holds. Elek, github.com/GaborElek/non-linearly-sofic, 14 Dec 2026: EL_80 over F_(2^20)[Delta] has no rank models in characteristic 0. I read this proof in full. Its Lean file assumes 1.2 | No claim for `C` alone found; `non-linear-sofic-group` asks only for failure over some field, so 1.5 would settle it | Independent review, then a claim and a citation route |
 | 1.5 | For each prime p, is every group linear sofic in characteristic p? | No for every p. Mghirbi-Douglas arXiv:2611.04599, Cor. 7.13(c) (torsion-free hyperbolic). A free product over all p then fails for every p at once | `group-not-linear-sofic-in-any-positive-characteristic-exists`: **open** here | Citation route plus the free product step |
 | 1.6 | Is every group weakly sofic (approximable by finite groups with bi-invariant metrics)? Glebsky-Rivera arXiv:0709.0026 conjecture no | **Open**, as far as I could find | `non-weakly-sofic-group-exists`: open. The graph reduces it to 1.5 and 1.7 | 1.7 |
 | 1.7 | Is there a group with no rank models over finite fields whose characteristic tends to infinity? | **Open**; I found no paper on it | `non-large-characteristic-linear-sofic-group-exists`: open | A form of Elek's argument without positivity. See section 7, item 1 |
@@ -35,10 +39,10 @@ group exists that is not weakly sofic.
 
 | # | Question | Status today | Here | To finish |
 |---|---|---|---|---|
-| 2.1 | Is every hyperlinear group sofic? (Pestov 3.4) | No. Burton, hexagonmath 2611.01103 (Lean, PALOMAR-2026-11-26-000010); Burton-Juschenko arXiv:2612.02968, Thm A-C | `hyperlinear-nonsofic-group`, `q3-4-resolved`: **open** here | Citation route |
+| 2.1 | Is every hyperlinear group sofic? (Pestov 3.4) | No. Burton, hexagonmath 2611.01103 (Lean, PALOMAR-2026-11-26-000010); Burton-Juschenko arXiv:2612.02968, Thm A-C | `hyperlinear-nonsofic-group`, `q3-4-resolved`: established by citation, reviewed | Nothing for existence |
 | 2.2 | Is every linear sofic group sofic? (Arzhantseva-Paunescu) | **Open**; none found | `linear-sofic-nonsofic-group`: open | Section 7, item 2 |
 | 2.3 | Is every weakly sofic group sofic? | No. Kun-Thom wreath products with Glebsky's theorem | `weakly-sofic-not-sofic`: written | A review |
-| 2.4 | Is every hyperlinear group linear sofic over C, or the reverse? | I found no answer | No root claim found | Test 2.1 examples for rank models |
+| 2.4 | Is every hyperlinear group linear sofic over C, or the reverse? | I found no answer | `c-linear-sofic-nonhyperlinear-group`, `hyperlinear-non-weakly-sofic-group`: open, added with section 8 | Test 2.1 examples and the Kun-Thom wreaths for rank models |
 | 2.5 | MF against sofic and hyperlinear | Different in both directions | `finitely-presented-sofic-non-mf`, `weak-mf-does-not-imply-sofic`, `fp-surjunctive-mf-nonhyperlinear-group`: established | Reviews of the last two |
 | 2.6 | Is there a nonsofic group with MF reduced C*-algebra and finite amenable radical? | I found no answer | `nonsofic-reduced-mf-group-finite-amenable-radical`: open; any example is hyperlinear | Check whether 2.1 examples qualify |
 | 2.7 | Is there a finitely presented, sofic, property (T) group that is not residually finite? (Alekseev-Thom arXiv:2608.05362, Problem 6.1) | Open in that paper; I did not search further | Not checked | Literature check first |
@@ -59,10 +63,10 @@ group exists that is not weakly sofic.
 
 | # | Question | Status today | Here | To finish |
 |---|---|---|---|---|
-| 4.1 | Thompson's F, T, V | Sofic. Chaudkhari-Juschenko-Muliarchyk arXiv:2610.25415 | `thompson-f-is-sofic`, `thompson-v-is-sofic`: **open** here | Citation route |
+| 4.1 | Thompson's F, T, V | Sofic. Chaudkhari-Juschenko-Muliarchyk arXiv:2610.25415 | `thompson-f-is-sofic`, `thompson-t-is-sofic`, `thompson-v-is-sofic`: established by citation, reviewed | Nothing |
 | 4.2 | Is F amenable? | No. OpenAI, 23 Sep 2026 | `thompson-f-is-not-amenable`: **open** here | Citation route |
 | 4.3 | Brin-Thompson nV | For large n: (T), and not sofic, hyperlinear or MF, arXiv:2610.09524v2. Its Question 1.3 asks whether 2V has (T) | `brin-2v-has-kazhdan-t`, `brin-2v-tracial-collapse`: written, offered for scrutiny | Independent review, then Lean |
-| 4.4 | One-relator groups (Pestov 4.10) | Sofic. Son arXiv:2610.02213v3 | `one-relator-groups-sofic`: **open** here | Citation route |
+| 4.4 | One-relator groups (Pestov 4.10) | Sofic. Son arXiv:2610.02213v3 | `one-relator-groups-sofic`: established by citation, reviewed | Nothing |
 | 4.5 | Hyperbolic groups | A non-residually-finite and a nonsofic one exist: OpenAI, 23 Sep 2026; Sandhu-Thom arXiv:2610.24836 | `nonsofic-hyperbolic-group`, `non-residually-finite-hyperbolic-group`: **open** here | Citation route |
 | 4.6 | Is there a nonhyperlinear hyperbolic group? | I found no answer | `nonhyperlinear-hyperbolic-group`: open | Small cancellation over a pair as in 1.2 |
 | 4.7 | Is Higman's group sofic? | **Open** as of 25 Nov 2026: Fisher-Gardam-Sanchez-Peralta arXiv:2611.34571, which shows its group algebras are stably finite | `higman-group-is-sofic`: open | Permutation models, or a rigidity obstruction |
@@ -78,7 +82,7 @@ group exists that is not weakly sofic.
 | 5.2 | Is every amenable residually finite group Hilbert-Schmidt stable? | No. Eckhardt arXiv:2501.07791 | `amenable-flexible-hs-stability-is-strict-hs-stability`: established | Classify the amenable case |
 | 5.3 | Is there a residually finite, Frobenius stable group without (T_2)? (arXiv:2512.09180, Question E) | Open in version 2, June 2026 | No root claim found | Literature check first |
 | 5.4 | Is SL_4(Z) stable in operator norm, and is its reduced C*-algebra MF? | I found no answer | `sl4z-is-not-matricially-stable`, `sl4z-reduced-cstar-is-not-mf`: open. Stability would give non-MF: written, unreviewed | Decide `sl4z-corona-representations-have-block-sl2-norm-four` |
-| 5.5 | Is V, or F, permutation stable? | No. arXiv:2610.25415 | Equivalent to soficity by claims here | Follows from 4.1 |
+| 5.5 | Is V, or F, permutation stable? | No. arXiv:2610.25415 | Equivalent to soficity by claims here, so settled by 4.1 | Nothing |
 
 ## 6. Actions and recognition
 
@@ -102,7 +106,9 @@ Ranked by value times closeness. The ranking is my judgment.
    is weakly sofic exactly when it has rank models over finite fields. Apply this to a finitely presented simple nonsofic
    group K. Either K is not weakly sofic, which settles item 1, or K is linear sofic over finite fields and nonsofic,
    which settles the finite-field form of item 2. So **at least one of the two has a positive answer**, and deciding
-   any single such K settles one of them. The version over C is separate.
+   any single such K settles one of them. The graph already had a related statement for every field, over C as well:
+   `sofic-linear-weakly-sofic-chain-has-a-strict-link`. Its witness, the Kun-Thom wreath, is also not hyperlinear, so
+   over C either some linear sofic group is not hyperlinear, or some weakly sofic group is not linear sofic.
 3. **2V has (T) and is not hyperlinear (4.3).** Full proofs are written here. What is missing is an outside check.
 4. **Rank models of 2V over finite fields and over C.** 2V is finitely presented and simple, so item 2 applies to it.
    The collapse argument here covers unitaries only; the task is to extend it to invertible matrices.
@@ -115,17 +121,21 @@ Ranked by value times closeness. The ranking is my judgment.
    real test cases.
 10. **A nonsofic action of SL_3(Z) (6.2).**
 
-## 8. Root claims proposed for the graph
+## 8. Root claims in the graph
 
-Six questions cover sections 1 to 6. Each gets one root claim, connected to existing claims by proved routes.
+Four new root claims cover sections 1, 2, 3 and 6. Each is connected to existing claims by routes. Two of them are test
+statements: every clause answers a natural question with "no", and a "yes" would refute the claim.
 
-1. Each standard approximation class omits some group (sofic, hyperlinear, MF, linear sofic over each field, weakly
-   sofic). Missing piece: weakly sofic.
-2. The inclusions among those classes are all decided. Missing pieces: 2.2 and 2.4.
-3. Surjunctivity and stable finiteness are placed against each class. Missing pieces: 3.4 and 3.5.
-4. The named groups in section 4 are decided. Missing pieces: 4.6 to 4.9.
-5. Higher-rank lattices are decided for each kind of stability. Missing pieces: 5.1 and 5.4.
-6. The recognition problem has an exact level for each class. Missing pieces: 6.3 and 6.4.
+| Root claim | Content | Still open |
+|---|---|---|
+| `every-approximation-class-omits-a-group` | Some group lies outside each class: sofic, hyperlinear, MF, weakly sofic, linear sofic over each field | One group that is not weakly sofic |
+| `approximation-classes-have-only-known-inclusions` | Among sofic, hyperlinear, linear sofic over C, weakly sofic and MF, only the known inclusions hold | 7 of 20 ordered pairs, which 4 witnesses would settle |
+| `only-soficity-forces-surjunctivity` | Nonsurjunctive groups exist that are linear sofic over a prime field, weakly sofic, hyperlinear, MF | All four |
+| `approximation-recognition-is-pi2-complete` | Recognition from finite presentations is Pi-0-2 complete for sofic, hyperlinear, MF | Sofic and hyperlinear |
+
+Sections 4 and 5 get no new root, because their questions are about separate groups and already have claims of their own,
+for example `higman-group-is-sofic`, `radu-bmw-lattice-sofic`, `nonhyperlinear-hyperbolic-group` and
+`sl3z-is-flexibly-permutation-stable`.
 
 ## 9. Limits of this map
 
