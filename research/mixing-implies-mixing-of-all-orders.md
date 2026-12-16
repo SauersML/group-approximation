@@ -17,5 +17,15 @@ mixing endomorphisms, and for mixing flows that are continuous in measure.
 **What it gives us.** Let a discrete group `G` act by a mixing action, and let `g` in `G` have infinite order. Then `g` alone is mixing of all orders, for every such `G`. So relations like the one of Ledrappier among three far places need
 places that do not lie along the powers of one element.
 
-**What it leaves open.** For which groups `G` every mixing action is mixing of all orders. Theorem 1.1 gives this for `G = Z` and Corollary 8.1 for continuous actions of `R`. The paper does not speak
-about other groups.
+**What it leaves open.** For which countable groups `G` every mixing action is mixing of all orders. Theorem 1.1 gives this for `G = Z` and Corollary 8.1 for continuous actions of `R`. The paper does not speak about other groups. The following is what we can say (2026-12-16).
+
+*Finite extensions.* It is true for groups with a subgroup `Z` of finite index. Let `Z = <z>` and write the elements of a sequence of `k`-tuples as `z^t c` with `c` from a finite set. Along a subsequence the `c` are constant, and the statement for `z` applies to the translates of the sets by these `c`.
+
+*Subgroups.* If it is true for `G`, it is true for each infinite subgroup `L`. Let `L` act on `X`, mixing but not mixing of order `k`. The co-induced action of `G` on `X^{G/L}` is mixing: take products of finitely many functions of mean zero, each in one coordinate, over finite sets `E, E' ⊂ G/L`. The correlation of the two products under `g` is 0 unless `gE = E'`. For these `g` it is a product of correlations in `X` under elements of `L` that tend to infinity with `g`. The coordinate at the coset `L` is a factor map for `L`, so the co-induced action is not mixing of order `k`.
+
+*Groups for which it is false.* By the last point, all groups that contain one of the following.
+- `Z^2` (Ledrappier 1978).
+- A nonabelian free group. A free subgroup of `SL_2(Z)` in which no element except 1 has the eigenvalue 1 acts on the torus `T^2` by mixing automorphisms, and not mixing of order 3. This is due to S. Bhattacharya, *Higher order mixing and rigidity of algebraic actions on compact abelian groups*, Israel J. Math. 137 (2003); see also V. Bergelson and A. Gorodnik, arXiv:math/0512587.
+- A direct sum of infinitely many finite groups `A_1, A_2, ...` with more than one element. Let `R_n` be the set of pairs `(u, v)` in `F_2[A_{2n-1}] × F_2[A_{2n}]` with equal sums of coefficients. On it `a ∈ A_{2n-1}` acts by `(au, v)` and `b ∈ A_{2n}` by `(u, bv)`. Then `(1 - a)(1 - b) = 0` on `R_n`. Let `M` be the tensor product of all `R_n` over `F_2`, as the union of the finite products, with the vectors `(1, 1)` in the other places. If `g m = m'` with `m, m'` not 0 in the product of the first `N` places, then `g` fixes the vectors `(1, 1)` in all later places, so its components there are 1. So for each `m, m'` only finitely many `g` do this, and the action on the compact dual group of `M` is mixing. But `m - a m - b m + ab m = 0` for the vector `m` with `(1, 1)` in all places, all `n`, and `a, b` as above. So the action is not mixing of order 4.
+
+*Not known to us.* `Q`, `Z[1/2]`, the Prüfer groups, the solvable groups `Z[1/n] ⋊ Z`, and infinite groups all of whose proper subgroups are finite. An abelian group for which the statement is true has torsion-free rank at most 1, and its torsion subgroup is a finite sum of cyclic groups and Prüfer groups. No second reader has checked this list, and the parts without a name may be known.
