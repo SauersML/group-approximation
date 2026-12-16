@@ -1,6 +1,6 @@
 # Group Approximation
 
-The remote `verified` branch is automatically fast-forwarded after every complete Lean Prover CI success on `main`. Use that for the most recent correct Lean code.
+The tag [`verified`](https://github.com/SauersML/group-approximation/tree/verified) marks the last commit of `main` whose Lean code passed the complete check. At the moment this is a commit of 23 August 2026; the tag moves forward by itself after the next complete pass. Lean code added since then is on `main`: many of the newer results have been compiled and checked in builds of their own, but not yet everything together.
 
 ## A group that no shuffles and no matrices can imitate
 
