@@ -1,0 +1,6 @@
+{
+  "challenge_module": "BlanchardToeplitz.Challenge",
+  "solution_module": "BlanchardToeplitz.Solution",
+  "theorem_names": ["BlanchardToeplitz.blanchard_question_5_4"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

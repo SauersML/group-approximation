@@ -1,0 +1,127 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Pimsner-Toeplitz Algebra of the Dixmier-Douady Module Is Properly Infinite"
+  description: >-
+    Blanchard asked in 2015 (Question 5.4 of arXiv:1507.02535v1, J. Operator Theory 75 (2016))
+    whether the Pimsner-Toeplitz algebra T(E_DD) of the Dixmier-Douady module over the complex
+    Hilbert cube is properly infinite. We prove that it is: T(E_DD) contains two isometries with
+    mutually orthogonal range projections. The module E_DD is the complement of one unit section
+    in a Hilbert module with constant orthonormal sections, and every section of E_DD vanishes
+    somewhere, so no creation operator of a single section is an isometry. The proof passes to
+    the tensor square of E_DD, where two sections that are linearly independent at every point can
+    be orthonormalised with continuous coefficients; the associated sums of products of two creation
+    operators are the two isometries. The Hilbert cube, the module, its Fock module and the Toeplitz
+    algebra are defined in the Challenge from Blanchard's text, over Mathlib alone. Blanchard's
+    companion question about a second module, and general Hilbert C(X)-modules, are not treated.
+    The text of this submission, this abstract included, was written by Claude (Anthropic).
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.OA]
+  msc2020: ["46L05", "46L08", "46L80"]
+
+sources:
+  - title: The Pimsner-Toeplitz algebra of the Dixmier-Douady module is properly infinite
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: Astra
+        role: AI system that found the mathematical argument, using a custom proof tool
+      - name: Claude (Anthropic)
+        role: wrote the Lean development, the metadata and all text, under the author's direction
+    note: >-
+      First presented in the repository SauersML/group-approximation on 13 September 2026. Searches
+      of arXiv, of papers citing the question and of the Palomar registry, last repeated on 15
+      December 2026, found no earlier answer; this is not a certification of priority.
+
+  - title: Continuous families of properly infinite C*-algebras
+    authors: [Etienne Blanchard]
+    year: 2016
+    type: paper
+    id: https://arxiv.org/abs/1507.02535
+    location: >-
+      Version 1: Question 5.4 (p. 9); proof of Proposition 4.3 (p. 6) for the module E_DD;
+      Definition 5.1 (p. 7) for the Toeplitz algebra; Remark 2.2(b) (p. 2) for proper infiniteness
+    relationship: background
+    note: Asks the question answered here and defines every object in it.
+
+  - title: Properly infinite C(X)-algebras and K1-injectivity
+    authors: [Etienne Blanchard, Randi Rohde, Mikael Rørdam]
+    year: 2008
+    type: paper
+    id: https://arxiv.org/abs/0704.1554
+    relationship: background
+    note: >-
+      Relates proper infiniteness of C(X)-algebras with properly infinite fibres to K1-injectivity,
+      which is the context of the question. Not used in the proof.
+
+  - title: Proper infiniteness does not imply K1-injectivity
+    authors: [Alexander G. Ravnanger, Mikael Rørdam, Ryo Toyota]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2612.11305
+    relationship: background
+    note: >-
+      A preprint of December 2026 showing that properly infinite fibres do not suffice in general.
+      Not used in the proof.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    BlanchardToeplitz/Challenge.lean states Question 5.4 with its definitions, and
+    BlanchardToeplitz/Solution.lean proves it from the other modules of the package. Remark 5.3 a')
+    of the paper, on a second module, is not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: BlanchardToeplitz.blanchard_question_5_4
+      file: BlanchardToeplitz/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-blanchard-toeplitz.json
+
+automation:
+  methods:
+    - method: agent
+      models: [Astra, Claude (Anthropic)]
+      framework: Claude Code
+      tool_setup: >-
+        Astra worked with a custom proof tool; Claude Code agents wrote the Lean development, which
+        was compiled on remote machines and on GitHub Actions
+  notes: >-
+    Astra found the mathematical argument. Claude wrote the Lean development, the metadata and all
+    text, under the author's direction.
+
+fidelity:
+  divergences: >-
+    Hilbert C(B_infinity)-modules are realised as spaces of bounded sections of a constant ambient
+    Hilbert space with the supremum norm, and interior tensor products as pointwise tensor products.
+    The paper's Definition 5.1 prints "the unital subalgebra"; it is read as the unital C*-subalgebra.
+    The Toeplitz algebra is written as the intersection of all sets of C-linear endomorphisms of the
+    Fock module that contain 1 and the creation operators and are closed under sums, scalar
+    multiples, products, adjoints and operator-norm limits; that this is the C*-algebra generated by
+    the creation operators is explained in the Challenge but not proved formally. That E_DD is the
+    module of Dixmier and Douady is taken from the paper.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    AI agents checked the written proof and, separately, compared the formal statement with the
+    paper. No human expert has reviewed this work.
+
+alignment:
+  namespace: BlanchardToeplitz
+  statements:
+    - source: Blanchard, arXiv:1507.02535v1, Question 5.4 (p. 9)
+      lean: BlanchardToeplitz.blanchard_question_5_4
+      module: BlanchardToeplitz.Challenge
+      status: proved
+      note: The question is a yes/no question about one algebra; the theorem is the answer yes.
+
+acknowledgements: Built on Lean 4 and Mathlib.
