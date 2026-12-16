@@ -52,7 +52,7 @@ still unproved.
 computable.  Composing with the computable `transform` makes the source word
 problem computable (`computablePred_comp`), contradicting undecidability of
 the source.  The `correct` field is what makes the composite the source
-predicate: `w = 1` gives a trivial, hence MF, presentation, and `w != 1` gives
+predicate: `w = 1` gives a presentation of a free, hence MF, group, and `w != 1` gives
 one containing `E`, hence non-MF by the forbidden-subgroup clause.
 
 **Not even recursively enumerable.**  `negative_side_not_re`, then

@@ -25,7 +25,7 @@ MarkovMFConsequences.AdianRabinReduction
 
 and that structure has exactly four fields — `markov`, `transform`,
 `transform_computable`, `correct`.  Inhabiting it is what the target asks for:
-a computable map on finite presentations, trivial-hence-MF when the input word
+a computable map on finite presentations, free-hence-MF when the input word
 dies and containing the forbidden non-MF group when it survives, together with
 the correctness equivalence in that form.  `requires: []` is a proof
 commitment, not a placeholder.

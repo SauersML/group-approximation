@@ -5,7 +5,7 @@ kind: claim
 title: An effective Adian-Rabin transformation exists for the MF Markov property
 distinct_from:
   operator-mf-is-a-markov-property: that is the Markov premise the construction consumes and is established; this is the construction itself, which is what remains open.
-  torsion-free-higman-embedding: that is an embedding theorem for recursively presented groups; this is a computable map on finite presentations with a triviality-versus-containment dichotomy, and Higman embedding is one of the routes it must *avoid* needing.
+  torsion-free-higman-embedding: that is an embedding theorem for recursively presented groups; this is a computable map on finite presentations with a freeness-versus-containment dichotomy, and Higman embedding is one of the routes it must *avoid* needing.
 artifacts:
   - non_mf_groups_exist.tex
   - GroupApproximation/Computability/AdianRabinVariantTransform.lean
@@ -20,7 +20,7 @@ ESTABLISHED (2026-08-17), `AdianRabinVariantTransform.reduction`, via
 with undecidable word problem and a **computable** map taking an instance
 `(P, w)` of its word problem to a finite presentation `P_w` such that
 
-- `G(P_w)` is trivial — hence MF — when `w = 1`, and
+- `G(P_w)` is a free group — hence residually finite, hence MF — when `w = 1`, and
 - `E` embeds in `G(P_w)` — hence `G(P_w)` is not MF, by subgroup heredity —
   when `w != 1`,
 
@@ -139,7 +139,9 @@ Recorded so they are not re-attempted:
    finite groups, so the positive side could target more than the trivial
    group; but Adian--Rabin already targets the trivial group, the strongest
    positive case, and the difficulty is the negative side plus the collapse
-   dichotomy.
+   dichotomy.  (Later correction: the construction that closed this claim does
+   use this freedom.  Its positive case is a free group, not the trivial one,
+   which lets a free factor replace one layer of the tower.)
 4. *Use a finitely generated recursively presented group with undecidable word
    problem.*  Elementary to build, but the decision problem is over **finite**
    presentations, and bridging the two is Higman embedding — strictly harder
