@@ -4,6 +4,8 @@ id: stw99-problem-lxxviii-zstable-map-to-quasitraceless-target
 kind: claim
 title: Every unital map from a simple nuclear Z-stable algebra to a quasitraceless target is O-infinity-stable (STW Problem LXXVIII)
 root: true
+refuted_by:
+  - stw78-finite-target-containing-jiang-su
 artifacts:
   - research/artifacts/stw78-domain-and-full-hereditary-reduction-audit-2026-08-30.md
 ---
@@ -19,7 +21,15 @@ phi : A -> B
 
 be `O_infinity`-stable?
 
-This remains open.
+**Answer, 2026-12-16: no, given the preprint arXiv:2612.22470 of An, Gong and
+Liu.** The Jiang--Su algebra embeds unitally in a finite
+simple algebra without quasitraces, and such a map is not `O_infinity`-stable:
+`stw78-finite-target-containing-jiang-su`. The target is a corner of their
+algebra; the embedding is due to Elliott and Rordam (arXiv:math/0502239). That
+such an algebra decides the problem is Gabe's remark, printed in the list right
+after the problem. The target is not exact. What follows was written
+before; its positive classes and reductions remain valid, and exact or nuclear
+targets are not decided.
 
 The domain side has now been reduced exactly to the finite branch.
 `stw78-traceless-domain-branch-is-automatic` proves that if the admissible
