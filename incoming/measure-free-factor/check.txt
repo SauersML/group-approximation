@@ -1,0 +1,6 @@
+# measure-free-factor, 2026-12-16 17:44: Cyclic measure free factors of free groups: the statement, free products as linear algebra, chains, roots, the exchange of edges
+GroupApproximation.MeasureFreeFactor.Statement GroupApproximation.MeasureFreeFactor.CyclicAnswer
+GroupApproximation.MeasureFreeFactor.Linear GroupApproximation.MeasureFreeFactor.exists_eq_succ_of_disjoint GroupApproximation.MeasureFreeFactor.eq_zero_of_no_cycle
+GroupApproximation.MeasureFreeFactor.Chains GroupApproximation.MeasureFreeFactor.boundary_injective GroupApproximation.MeasureFreeFactor.exists_coset_ne_zero
+GroupApproximation.MeasureFreeFactor.Malnormal GroupApproximation.MeasureFreeFactor.mem_zpowers_of_conj GroupApproximation.MeasureFreeFactor.zpow_eq_one_of_isFreeGroup
+GroupApproximation.MeasureFreeFactor.Exchange GroupApproximation.MeasureFreeFactor.LevelData.disjoint_complement GroupApproximation.MeasureFreeFactor.LevelData.sup_complement
