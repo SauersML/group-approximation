@@ -4,6 +4,8 @@ id: bounded-classes-outside-integral-span-every-degree
 kind: claim
 title: For every n ≥ 2 a group of type F_{n−1} has a bounded class of degree n outside the real span of the integral classes
 ---
+**Which question this answers, and which not.** This is not the main question of Frigerio and Sisto ([arXiv 2003.01146](https://arxiv.org/abs/2003.01146), Question 1.1; the numbers here are those of the journal, and the arXiv version has 1, 2 and 16 for 1.1, 1.2 and 1.16). That one asks whether the Euler class of a quasi-isometrically trivial central extension is always bounded; in other words, for a finitely generated group G, whether every weakly bounded class in H²(G; ℤ) is bounded. The authors answered it themselves, with no, by a finitely generated group (Theorem 1.2), and D. Ascari and F. Milizia did by a finitely presented group ([arXiv 2207.03972](https://arxiv.org/abs/2207.03972), Theorem 1.1). This page answers only their Question 1.16: is each bounded real class a real combination of bounded integral classes, and is the same true for weakly bounded classes? No, for both.
+
 **Definitions.** A class in Hⁿ(N; ℝ) is *integral* if it is in the image of Hⁿ(N; ℤ), and *bounded* if it has a bounded cocycle. A group is of type F_k if it has a classifying space with finitely many cells in each dimension ≤ k. Type F_1 means finitely generated, type F_2 means finitely presented.
 
 **Statement.** For every n ≥ 2 there are a group N of type F_{n−1} and a bounded class in Hⁿ(N; ℝ) that is not in the ℝ-linear span of the integral classes. In particular N is finitely presented for every n ≥ 3.
@@ -19,3 +21,5 @@ title: For every n ≥ 2 a group of type F_{n−1} has a bounded class of degree
 **Credit.** The statement and the proof are by pal-scout. Two readers checked the proof independently of each other.
 
 **Search for earlier answers (2026-12-16).** pal-scout looked through the arXiv papers that cite Frigerio and Sisto, by pattern. The referee made nine web searches and searched the text of six related papers. MathSciNet and zbMATH were not searched. We found no earlier answer for finitely presented groups in degree three. The method is a direct use of Mineyev's theorem, so experts may know the statement.
+
+**Attempts: earlier wording.** Until 16 December 2026 this page opened with the definitions and did not mention Question 1.1 of Frigerio and Sisto. This could be read as if their main question were answered here.
