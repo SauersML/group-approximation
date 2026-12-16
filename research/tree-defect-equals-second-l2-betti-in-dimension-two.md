@@ -29,6 +29,9 @@ distinct_from:
 **Not true in dimension three:** torsion-free subgroups of finite index in `SL_3(Z)` have dimension three, `b_2^(2) = 0` and positive defect (`kazhdan-groups-have-positive-tree-defect`). This does not decide the question: an infinite group with property (T) and a finite 2-dimensional
 `K(G,1)` has `b_2^(2) = 1 + b_2(G) >= 1`.
 
+**A tool.** If all relators, or `|S| - 1` of them, have leading edges with different generators in an order, the answer is yes (`leading-edges-save-2-cells`). This is Gaussian elimination with pivots that are generators. In linear algebra over a skew field one can always reach a triangular form when `b_2^(2) = 0`; the question is whether the picture can
+follow.
+
 **First cases to try.**
 1. A presentation with `|S|` generators where `|S| - 1` relators per vertex can be saved, although no order of the generators is visible. For an aspherical presentation of an infinite group with `b_1^(2) = 0` this is what equality means:
    `b_2^(2) = |R| - |S| + 1`.
