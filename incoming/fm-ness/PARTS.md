@@ -11,6 +11,9 @@ in `ℂ × ℂ` with `w² = sin (π z)`, and `MappingClassGroup` is the group of
 This answers the first sentence of the question. **It says nothing about torsion in the abelianization; that sentence stays open.**
 The theorem has no hypothesis: every step down to Mathlib is meant to be proved in these files.
 
+**What Lean does not prove.** `Surface.lean` proves that this set is a connected surface. That it has one end and infinite genus, and is
+therefore the Loch Ness monster surface by the classification of surfaces, is explained in words only.
+
 **Idea.** Take away the point `p = (0, 0)`. The half-plane covers the rest of the surface, and the group of the covering is free. For every
 `n` there is a circle on the surface, and the images of the `n`-th circle under all homeomorphisms that fix `p` cross each other or are
 equal. So they form a system with projections (Bestvina, Bromberg, Fujiwara and Sisto, arXiv:1711.08722, section 4), one for every `n`.
