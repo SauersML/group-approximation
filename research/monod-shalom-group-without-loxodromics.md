@@ -23,7 +23,7 @@ Route: `monod-shalom-group-without-loxodromics-pf`.
 
 ## The printed question
 
-I. Belegradek, *Topology of open nonpositively curved manifolds*, arXiv:1306.1256, Section 8. The class is defined there for countable groups. The question is:
+I. Belegradek, *Topology of open nonpositively curved manifolds*, arXiv:1306.1256v3, Question 8.2 (page 16). The class is defined there for countable groups. The question is:
 
 > Is every group in `C_reg` acylindrically hyperbolic?
 
@@ -31,10 +31,10 @@ By Theorem 2 the answer is no.
 
 **A sentence in print that says this already, without an example.** E. Breuillard, M. Kalantar, M. Kennedy and N. Ozawa, *C\*-simplicity and the unique trace property for discrete groups*, arXiv:1410.2518v3, p. 22, write: "The classes `C_reg` and `D_reg` both properly contain the class of acylindrically hyperbolic groups". They give no example and no reference for the word "properly". For `D_reg` it is known, by the torsion groups named below. For `C_reg` we found no source: Minasyan and Osin (arXiv:1310.6289, p. 7) know examples only in the union of the two classes. So the inclusion may have been known to experts; what we can offer is an example with a proof.
 
-**What stays open.** Our groups are not finitely generated.
+**What stays open.** Our groups are not finitely generated. Finitely generated examples are on a later page, `finitely-generated-torsion-group-in-monod-shalom-class`: every non-elementary hyperbolic group has an infinite torsion quotient in `C_reg`. Open is the question for finitely presented groups.
 
 - *Finitely presented groups.* A. Minasyan and D. Osin (arXiv:1310.6289) ask whether the conditions "in `C_reg`", "in `D_reg`" and "acylindrically hyperbolic" are equivalent for a finitely presented group. They "do not really believe in a positive answer to this question in full generality". Theorem 2 says nothing about this.
-- *Finitely generated groups.* Osin, and W. Lück and Osin, constructed finitely generated infinite torsion groups with positive first `ℓ^2`-Betti number. They are not acylindrically hyperbolic, and they are in the class `D_reg` of A. Thom (non-amenable groups with an unbounded quasi-cocycle into `ℓ^2(G)`). An honest cocycle is a quasi-cocycle, but it gives the class zero in `H^2_b`. So this does not show that these groups are in `C_reg`. Thom proved that a group in `D_reg` is in `C_reg` or has positive first `ℓ^2`-Betti number; whether one of the two classes contains the other was not known to Osin in 2017 (arXiv:1501.03066, Section 3). We do not know a finitely generated group in `C_reg` that is not acylindrically hyperbolic.
+- *Finitely generated groups (answered on the later page).* Osin, and W. Lück and Osin, constructed finitely generated infinite torsion groups with positive first `ℓ^2`-Betti number. They are not acylindrically hyperbolic, and they are in the class `D_reg` of A. Thom (non-amenable groups with an unbounded quasi-cocycle into `ℓ^2(G)`). An honest cocycle is a quasi-cocycle, but it gives the class zero in `H^2_b`. So this does not show that these groups are in `C_reg`. Thom proved that a group in `D_reg` is in `C_reg` or has positive first `ℓ^2`-Betti number; whether one of the two classes contains the other was not known to Osin in 2017 (arXiv:1501.03066, Section 3). The later page gives finitely generated groups in `C_reg` that are not acylindrically hyperbolic, by another method.
 - *Why trees do not give one directly.* If a finitely generated group is the union of an increasing sequence of subgroups, it is equal to one of them. So the towers used here cannot end in a finitely generated group.
 
 ## Remarks
