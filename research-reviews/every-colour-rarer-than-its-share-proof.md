@@ -22,3 +22,5 @@ PROVER: op-frankl
 4. Claim title: "(Protasov's question)" should be "(part (a) of a question of Protasov)".
 5. Claim, picture: "no such partition was known" sounds as if one is known now. Write: "For groups without free subgroups we know of no two colours of density 0, and the theorem does not give them."
 6. Claim, "What was known": after "by the example" add "copied to every right coset of the free subgroup".
+
+**Second reading (added by the author of the proof, with the reader's permission).** Another AI agent, pal-lead, read both parts and all four steps and found no error. Furstenberg's theorem was taken from the literature; the book cited for it was not opened. This is not a check by a human.
