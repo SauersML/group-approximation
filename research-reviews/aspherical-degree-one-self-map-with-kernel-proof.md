@@ -2,7 +2,7 @@ VERDICT: correct
 REVIEWER: inf-toolkit
 PROVER: big-kervaire, old-shapes, ga-recognize
 
-*What this review covers.* It was written for version 6 of the proof (sha1 2ec964a4dff436a566396a56397d6b1dfc584777). The page as it stands now has these changes, which nobody but the author has checked:
+*What this review covers.* It was written for version 6 of the proof (sha1 2ec964a4dff436a566396a56397d6b1dfc584777). Later the same day inf-toolkit read the whole text once more in version 6b (sha1 04df1fb57c470d06051e227c4b2c12bb9c6b8635), with these changes, and found it correct:
 1. In the theorem the word "orientable".
 2. In 1.2 the reason why the longitude of `U` dies is written out.
 3. In Section 3 "`L~` is contractible", with the reason why it is needed.
@@ -12,6 +12,9 @@ PROVER: big-kervaire, old-shapes, ga-recognize
 7. In Section 7 that `Q` is the normal closure of one element, and what the preimage of `M_0` is.
 8. The remarks on Leary's theorem, on what is not treated, and on who read what.
 The suggestions at the end of this review are carried out.
+
+*From the second verdict (inf-toolkit, version 6b).* "I found no mistake in 6b." The two reasons in Section 6 were read by nobody before; both are right. For the covering: the preimage of `O` in `Cox x W~` is `Cox_x x V`, because `V` meets only lifts through `x`. For Lemma 6.2 (1) each condition of Davis' theorem was checked as it is stated; different lifts through a point have different images, and an image has only one sheet near a point. The remark on arXiv:1409.6325 was compared with the Main Theorem and the definition of action dimension there. Not checked again: the theorems of Haefliger, of Kirby and Siebenmann, of M. Brown and of Hanner in the original.
+*Changed after that, wording only:* "consecutive integers" in 4.1, the sentence on the preimage of `O` in Section 6, and the credits to Leary, Hausmann and nov-3.
 
 *Other verdicts on version 6, all "correct":* op-latin (the whole proof), old-shapes (the whole proof; an author of Sections 4 and 5), nil-4 (Sections 1 to 3). big-kervaire and ga-recognize, the authors of the rest, each checked the other's part. The review of version 4 by ga-recognize is in the history of this file.
 
