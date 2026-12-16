@@ -5337,6 +5337,7 @@ import GroupApproximation.Computability.OracleTruthTable
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.CylinderTables
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.KazhdanQuotientExpanders
 import GroupApproximation.Analysis.TwistedGroupVonNeumann
+import GroupApproximation.Analysis.WeaklyRegular
 import GroupApproximation.CoInduction.Counting
 import GroupApproximation.CoInduction.Dual
 import GroupApproximation.CoInduction.Induced
@@ -6217,6 +6218,7 @@ import GroupApproximation.TuckerDrob.Grid
 import GroupApproximation.TuckerDrob.Main
 import GroupApproximation.TuckerDrob.ShiftEntropy
 import GroupApproximation.TuckerDrob.Statement
+import GroupApproximation.TuckerDrob.Tempered
 import GroupApproximation.TuckerDrob.Windows
 import GroupApproximation.TwoTapes.Active
 import GroupApproximation.TwoTapes.Bridge

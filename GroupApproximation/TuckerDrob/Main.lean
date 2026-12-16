@@ -13,7 +13,7 @@ satisfy `3 H(P) ≤ H(P, P ∘ a⁻¹) + H(P, P ∘ b⁻¹)`. But `H(P) = log 16
 at most `48` values, and `3 log 16 = log 4096` is larger than `2 log 48 = log 2304`.
 
 This answers the second sentence of the question. For the first sentence one also needs that this
-action is tempered, see Remark 3.7 of the paper; that is not proved in Lean here.
+action is tempered, see Remark 3.7 of the paper; that is proved in `TuckerDrob/Tempered.lean`.
 -/
 
 set_option autoImplicit false
