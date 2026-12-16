@@ -33,6 +33,8 @@ That the groups `H/H^n`, `H` torsion-free hyperbolic and `n` large and odd, have
 
 **Residually finite groups.** `T` can also be chosen residually finite, with the same exact value: `residually-finite-torsion-groups-take-every-value`.
 
+**Built by a program.** If `x` is computable, a program can build such a group, with solvable word problem: `torsion-groups-built-by-a-program-l2-values`. Overview of the possible values for other classes of groups: `notes/which-values-can-the-first-l2-betti-number-take.md`.
+
 **Not decided here.** Whether the cost of `T` is `1 + x`.
 
 Route: `torsion-groups-have-every-first-l2-betti-number-proof`.
