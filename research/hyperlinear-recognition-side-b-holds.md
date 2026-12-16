@@ -26,7 +26,8 @@ for finite presentations (`hyperlinear-fp-recognition-is-pi2-complete`, open). S
 the set is known not to be `Pi^0_1`, and it is not known here whether it is `Sigma^0_1`.
 
 **What is new.** Little. All three items already followed on main from `non-hyperlinear-group` and the dichotomy. This node states
-them, with the witness `2V`, whose proof uses neither property (T) nor a preprint of 2026. Items 1 and 2 are corollaries. Hyperlinearity passes to subgroups, so one finitely presented
+them, with the witness `2V`. The proof that `2V` is not hyperlinear uses neither property (T) nor a preprint of 2026, although the group
+has property (T) (`brin-2v-has-kazhdan-t`). Items 1 and 2 are corollaries. Hyperlinearity passes to subgroups, so one finitely presented
 nonhyperlinear group makes it a Markov property, and the Adian--Rabin theorem applies. Rauzy (https://arxiv.org/abs/2111.01190v2,
 Theorem 58) states that theorem in the form "`Sigma^0_1`-hard, and thus not co-semi-decidable", which gives item 2 and all of
 item 1 except the upper bound. Nonhyperlinear groups were announced before this: J. Liu, *Nonhyperlinear groups exist*
