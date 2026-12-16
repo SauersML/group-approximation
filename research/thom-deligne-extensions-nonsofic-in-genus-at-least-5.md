@@ -21,6 +21,8 @@ is not peer review.
 
 `E_g/mZ` is finitely presented, has property (T), and is an extension of a residually finite group by a central cyclic group of order `m`.
 
+**Kernels of order 2.** Items 2 and 3 together give one: `E_g/4Z` is not sofic, `E_g/2Z` is residually finite, and the kernel of `E_g/4Z -> E_g/2Z` is `2Z/4Z`, of order 2. So the preprint answers the sofic half of Question 4.1 of Arzhantseva, Berlai, Finn-Sell and Glebsky (https://arxiv.org/abs/1802.04688), also for `|N| = 2`, the case that they single out.
+
 **What it does not decide.**
 - **Genus 2, 3, 4.** Nonsoficity is known to pass from genus `g` to genus `g + 1`, not down (`deligne-cover-hyperlinearity-is-monotone-in-genus`). So
   `deligne-triple-cover-is-sofic`, at `g = 2` and `m = 3`, stays open.
