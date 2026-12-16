@@ -5412,7 +5412,9 @@ import GroupApproximation.Manuscript.NonMFSentences.ChainCoreItineraryClosed
 import GroupApproximation.Manuscript.NonMFSentences.CoreRingReflectionProofClosed
 import GroupApproximation.Manuscript.NonMFSentences.DynamicRankBudgetInducedCoreSentences
 import GroupApproximation.Dynamics.TransientCompactWanderingCover
+import GroupApproximation.FiniteShadows.Base
 import GroupApproximation.FiniteShadows.Cards
+import GroupApproximation.FiniteShadows.Machine
 import GroupApproximation.FiniteShadows.Main
 import GroupApproximation.FiniteShadows.Marking
 import GroupApproximation.FiniteShadows.Matrices
@@ -5421,7 +5423,9 @@ import GroupApproximation.FiniteShadows.Printed
 import GroupApproximation.FiniteShadows.Program
 import GroupApproximation.FiniteShadows.Shadow
 import GroupApproximation.FiniteShadows.Statement
+import GroupApproximation.FiniteShadows.Steps
 import GroupApproximation.FiniteShadows.Tables
+import GroupApproximation.FiniteShadows.Tower
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.FiniteModelsForwardOrbit
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.LEFDiagonalCommutators
 import GroupApproximation.GGT.VanKampen.Estimating.OsinPocketCellFirstTurnsLakeModel
