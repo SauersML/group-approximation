@@ -6128,6 +6128,7 @@ import GroupApproximation.TwoTapes.Corollaries
 import GroupApproximation.TwoTapes.CorollaryOperatorMF
 import GroupApproximation.TwoTapes.Count
 import GroupApproximation.TwoTapes.CountWords
+import GroupApproximation.TwoTapes.CovSet
 import GroupApproximation.TwoTapes.Cube
 import GroupApproximation.TwoTapes.Defs
 import GroupApproximation.TwoTapes.Diagonal
@@ -6143,10 +6144,12 @@ import GroupApproximation.TwoTapes.Half
 import GroupApproximation.TwoTapes.HalfTwoV
 import GroupApproximation.TwoTapes.HalfWords
 import GroupApproximation.TwoTapes.Halves
+import GroupApproximation.TwoTapes.Hide
 import GroupApproximation.TwoTapes.Ideal
 import GroupApproximation.TwoTapes.Interface
 import GroupApproximation.TwoTapes.LeaveCore
 import GroupApproximation.TwoTapes.LeaveOneOut
+import GroupApproximation.TwoTapes.Lipschitz
 import GroupApproximation.TwoTapes.Lists
 import GroupApproximation.TwoTapes.Maps
 import GroupApproximation.TwoTapes.Minimax
@@ -6154,10 +6157,16 @@ import GroupApproximation.TwoTapes.Mix
 import GroupApproximation.TwoTapes.Model
 import GroupApproximation.TwoTapes.ModelSmooth
 import GroupApproximation.TwoTapes.Near
+import GroupApproximation.TwoTapes.NearFit
+import GroupApproximation.TwoTapes.NoRooms
 import GroupApproximation.TwoTapes.Normal
 import GroupApproximation.TwoTapes.Null
 import GroupApproximation.TwoTapes.Ops
+import GroupApproximation.TwoTapes.OrthRep
+import GroupApproximation.TwoTapes.Penalty
+import GroupApproximation.TwoTapes.PickSide
 import GroupApproximation.TwoTapes.Reciprocity
+import GroupApproximation.TwoTapes.Recover
 import GroupApproximation.TwoTapes.Rect
 import GroupApproximation.TwoTapes.Ridge
 import GroupApproximation.TwoTapes.RowColumn
