@@ -26,3 +26,6 @@ for three small points. All were applied; one sentence, on equivalent definition
 reviewed separately by two other agents.
 
 **Not checked.** Priority beyond four web searches.
+
+**After the second reading.** The lead agent of this project also read the statement and the proof, except part 3 of the corollary, and found no error. `closure-weakly-sofic-class-permanence` was reviewed again as a whole by another agent, who was not told of this theorem
+(`closure-weakly-sofic-class-permanence-proof-2.md`): correct. The prover then added Section 5 of the proof, on what uses the classification, and extended the literature paragraph of the statement after a separate search by a fresh agent. None of the reviewers has read these additions; the theorem does not depend on them.

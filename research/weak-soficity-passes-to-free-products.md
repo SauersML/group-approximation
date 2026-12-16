@@ -14,8 +14,8 @@ The proof depends on the classification of finite simple groups, through a theor
 **Statement.** If `A` and `B` are weakly sofic, then `A * B` is weakly sofic.
 
 This is Conjecture 6.16(a) of Alekseev--Bradford, arXiv:2601.18742 (January 2026), for two factors. Finitely many factors follow by
-induction, and any family because weak soficity is local. Holt--Rees, arXiv:1601.01836, report unsuccessful attempts. Four
-searches on 2026-12-15 found no answer. The same theorem gives part (b) of that conjecture, for graph products.
+induction, and any family because weak soficity is local. Holt--Rees, arXiv:1601.01836, report unsuccessful attempts. Arzhantseva--Cherix, arXiv:2008.12954, say that it "is not yet proved for weak soficity". We found no
+earlier answer on 2026-12-15. The same theorem gives part (b) of that conjecture, for graph products.
 
 ## Attempts
 
