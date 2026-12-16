@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" font-family="Helvetica, Arial, sans-serif" font-size="15">
+<title>Top: a line with a loop at every step; two loops change places and pass through each other. Bottom: a line that is infinite in both directions; all loops move one step to the right.</title>
+<defs>
+<marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b5d9b"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker>
+</defs><rect width="960" height="520" fill="#ffffff"/>
+<text x="40" y="32" text-anchor="start" fill="#222222" font-size="18" font-weight="bold">Large enough for every countable group</text>
+<line x1="70" y1="190" x2="860" y2="190" stroke="#7d8791" stroke-width="2"/>
+<path d="M70 190 C 36 138, 104 138, 70 190" fill="none" stroke="#7d8791" stroke-width="2.2"/>
+<circle cx="70" cy="190" r="4.5" fill="#222222"/>
+<text x="70" y="212" text-anchor="middle" fill="#7d8791" font-size="13">1</text>
+<path d="M160 190 C 126 138, 194 138, 160 190" fill="none" stroke="#7d8791" stroke-width="2.2"/>
+<circle cx="160" cy="190" r="4.5" fill="#222222"/>
+<text x="160" y="212" text-anchor="middle" fill="#7d8791" font-size="13">2</text>
+<path d="M250 190 C 216 138, 284 138, 250 190" fill="none" stroke="#c0392b" stroke-width="3.2"/>
+<circle cx="250" cy="190" r="4.5" fill="#222222"/>
+<text x="250" y="212" text-anchor="middle" fill="#7d8791" font-size="13">3</text>
+<path d="M340 190 C 306 138, 374 138, 340 190" fill="none" stroke="#7d8791" stroke-width="2.2"/>
+<circle cx="340" cy="190" r="4.5" fill="#222222"/>
+<text x="340" y="212" text-anchor="middle" fill="#7d8791" font-size="13">4</text>
+<path d="M430 190 C 396 138, 464 138, 430 190" fill="none" stroke="#7d8791" stroke-width="2.2"/>
+<circle cx="430" cy="190" r="4.5" fill="#222222"/>
+<text x="430" y="212" text-anchor="middle" fill="#7d8791" font-size="13">5</text>
+<path d="M520 190 C 486 138, 554 138, 520 190" fill="none" stroke="#2b5d9b" stroke-width="3.2"/>
+<circle cx="520" cy="190" r="4.5" fill="#222222"/>
+<text x="520" y="212" text-anchor="middle" fill="#7d8791" font-size="13">6</text>
+<path d="M610 190 C 576 138, 644 138, 610 190" fill="none" stroke="#7d8791" stroke-width="2.2"/>
+<circle cx="610" cy="190" r="4.5" fill="#222222"/>
+<text x="610" y="212" text-anchor="middle" fill="#7d8791" font-size="13">7</text>
+<path d="M700 190 C 666 138, 734 138, 700 190" fill="none" stroke="#7d8791" stroke-width="2.2"/>
+<circle cx="700" cy="190" r="4.5" fill="#222222"/>
+<text x="700" y="212" text-anchor="middle" fill="#7d8791" font-size="13">8</text>
+<path d="M790 190 C 756 138, 824 138, 790 190" fill="none" stroke="#7d8791" stroke-width="2.2"/>
+<circle cx="790" cy="190" r="4.5" fill="#222222"/>
+<text x="790" y="212" text-anchor="middle" fill="#7d8791" font-size="13">9</text>
+<text x="885" y="195" text-anchor="start" fill="#7d8791" font-size="18">. . .</text>
+<path d="M254 142 C 320 78, 450 78, 510 140" fill="none" stroke="#c0392b" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#r)"/>
+<path d="M506 168 C 450 118, 320 118, 266 166" fill="none" stroke="#2b5d9b" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#b)"/>
+<text x="385" y="76" text-anchor="middle" fill="#222222" font-size="14">they pass through each other</text>
+<text x="40" y="246" text-anchor="start" fill="#222222" font-size="15">Loops 3 and 6 change places, and no trace is left. So every rearrangement of the loops is a symmetry,</text>
+<text x="40" y="267" text-anchor="start" fill="#222222" font-size="15">and every infinite countable group rearranges an infinite list: the list of its own elements.</text>
+<text x="40" y="318" text-anchor="start" fill="#222222" font-size="18" font-weight="bold">What finite imitations see of all this</text>
+<text x="66" y="425" text-anchor="end" fill="#7d8791" font-size="18">. . .</text>
+<line x1="80" y1="420" x2="860" y2="420" stroke="#7d8791" stroke-width="2"/>
+<text x="885" y="425" text-anchor="start" fill="#7d8791" font-size="18">. . .</text>
+<path d="M110 420 C 76 368, 144 368, 110 420" fill="none" stroke="#2b7a4b" stroke-width="2.4"/>
+<circle cx="110" cy="420" r="4.5" fill="#222222"/>
+<path d="M126 380 Q 155 358, 182 378" fill="none" stroke="#2b7a4b" stroke-width="1.8" marker-end="url(#g)"/>
+<path d="M200 420 C 166 368, 234 368, 200 420" fill="none" stroke="#2b7a4b" stroke-width="2.4"/>
+<circle cx="200" cy="420" r="4.5" fill="#222222"/>
+<path d="M216 380 Q 245 358, 272 378" fill="none" stroke="#2b7a4b" stroke-width="1.8" marker-end="url(#g)"/>
+<path d="M290 420 C 256 368, 324 368, 290 420" fill="none" stroke="#2b7a4b" stroke-width="2.4"/>
+<circle cx="290" cy="420" r="4.5" fill="#222222"/>
+<path d="M306 380 Q 335 358, 362 378" fill="none" stroke="#2b7a4b" stroke-width="1.8" marker-end="url(#g)"/>
+<path d="M380 420 C 346 368, 414 368, 380 420" fill="none" stroke="#2b7a4b" stroke-width="2.4"/>
+<circle cx="380" cy="420" r="4.5" fill="#222222"/>
+<path d="M396 380 Q 425 358, 452 378" fill="none" stroke="#2b7a4b" stroke-width="1.8" marker-end="url(#g)"/>
+<path d="M470 420 C 436 368, 504 368, 470 420" fill="none" stroke="#2b7a4b" stroke-width="2.4"/>
+<circle cx="470" cy="420" r="4.5" fill="#222222"/>
+<path d="M486 380 Q 515 358, 542 378" fill="none" stroke="#2b7a4b" stroke-width="1.8" marker-end="url(#g)"/>
+<path d="M560 420 C 526 368, 594 368, 560 420" fill="none" stroke="#2b7a4b" stroke-width="2.4"/>
+<circle cx="560" cy="420" r="4.5" fill="#222222"/>
+<path d="M576 380 Q 605 358, 632 378" fill="none" stroke="#2b7a4b" stroke-width="1.8" marker-end="url(#g)"/>
+<path d="M650 420 C 616 368, 684 368, 650 420" fill="none" stroke="#2b7a4b" stroke-width="2.4"/>
+<circle cx="650" cy="420" r="4.5" fill="#222222"/>
+<path d="M666 380 Q 695 358, 722 378" fill="none" stroke="#2b7a4b" stroke-width="1.8" marker-end="url(#g)"/>
+<path d="M740 420 C 706 368, 774 368, 740 420" fill="none" stroke="#2b7a4b" stroke-width="2.4"/>
+<circle cx="740" cy="420" r="4.5" fill="#222222"/>
+<path d="M756 380 Q 785 358, 812 378" fill="none" stroke="#2b7a4b" stroke-width="1.8" marker-end="url(#g)"/>
+<path d="M830 420 C 796 368, 864 368, 830 420" fill="none" stroke="#2b7a4b" stroke-width="2.4"/>
+<circle cx="830" cy="420" r="4.5" fill="#222222"/>
+<text x="40" y="468" text-anchor="start" fill="#222222" font-size="15">Only the flow: how many loops travel from the left end to the right end. Here it is 1.</text>
+<text x="40" y="489" text-anchor="start" fill="#222222" font-size="15">Every symmetry without flow becomes invisible.</text>
+</svg>
