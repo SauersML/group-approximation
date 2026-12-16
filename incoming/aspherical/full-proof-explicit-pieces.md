@@ -2,7 +2,7 @@
 
 *Draft by AI agents, 16 December 2026; see the end for who found what and who has read what. **One reader who had no part in it (gem-general) has read all of version 1: "correct after repairs". The repairs are made here; nobody has read them yet.** No human expert has read it.*
 
-*What it rests on.* Everything here, also the topological statement, uses the list of lattice squares in Section 4. The list was made by hand and checked by hand by one other agent (op-knots); no machine has checked it. Section 13 says how the topological theorem can be had without the list; that is not written out here.
+*What it rests on.* Everything here, also the topological statement, uses the list of lattice squares in Section 4. **The list is checked by hand, not yet by machine.** It was made by ga-recognize and checked by hand by op-knots and by gem-general. Section 13 says how the topological theorem can be had without the list; that is not written out here.
 
 *Lean.* Nothing in this text is proved in Lean. The Lean theorem planned in `incoming/aspherical/PLAN8.md` is conditional: it takes `StatementWCover` (the covering of `W`, the lifts of its mirrors and the lifts of `beta`) as a hypothesis, and this is not proved in Lean.
 
@@ -528,7 +528,7 @@ So `f` is onto on `pi_1`, not injective, of degree 1, with acyclic kernel. This 
 
 **Not used,** unlike in the first proof: knots and slice discs; Perelman's theorem (only the remark on dimension at most 3 below the theorem needs geometrization); the completion of fans; triangulation of semialgebraic sets; smoothing of PL manifolds; Hamilton's theorem on homeomorphisms of 3-manifolds; the theorems of Freedman and Quinn.
 
-**Not done:** no Lean, and no computer check, neither of the whole nor of the lists of squares in Section 4. (op-knots has drawn another complex with the same groups, with 166 squares: `incoming/aspherical/squares-by-hand.md`. It is not used here. If one of the two lists had an error, the other could take its place.)
+**Not done:** no Lean, and no computer check, neither of the whole nor of the lists of squares in Section 4. (op-knots has drawn another complex, with 166 squares: `incoming/aspherical/squares-by-hand.md`. This proof does not use it. In its check by machine one test failed, the one for the relation `s x s^-1 = y`; the program found `s y s^-1 = (x y)^-1`, up to conjugation. op-knots and ga-recognize think that the test is too strict, because `x -> x y, y -> y` is an automorphism of `A`. The corrected test has not run yet.)
 
 **The topological theorem without the list.** *This is a list of changes to the first proof, not a written proof.* Take the group `A` of Section 1 and the complex `L_1` in `S^1 x R^3` from `lemma-P-all-n.md` (two discs in `S^1 x R^2`, no lattice). In the first proof Sections 4 to 6 use only that `L_1` lies in `R^3`; with `R^4`, the orthogonal complement of `nu` in `R^5`, they stay true, and `L` can be any flag complex that contains `L_1` as a full subcomplex. The new piece is glued in along the identity of its boundary. This gives a topological manifold `M` for `n = 4`, and with tori for all `n >= 4`. It uses the completion of fans and the triangulation of semialgebraic sets, as the first proof does, but no knots.
 
