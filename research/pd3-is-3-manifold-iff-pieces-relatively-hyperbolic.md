@@ -29,4 +29,7 @@ of two different points of the disjoint union of the sets `K/P`, `P` in `Omega`,
 
 Added here: putting them together. We found no source that states the theorem (searches of 2026-12-16, not exhaustive).
 
+**An attempt at the first hope.** Attempt 8 in `every-pd3-group-is-a-3-manifold-group` fills the tori and stops at a statement that is written out there. It leaves a small lemma:
+let `T_1, ..., T_k` be the boundary subgroups of an atoroidal piece `Q`. If `T_i` and `g T_j g^-1` meet only in 1, unless `i = j` and `g` lies in `T_i`, then `Q` does not split over an abelian subgroup.
+
 **Status.** Proved in `pd3-is-3-manifold-iff-pieces-relatively-hyperbolic-proof`.
