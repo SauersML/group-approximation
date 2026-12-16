@@ -125,10 +125,10 @@ theorem norm_off_le {e : Y → H} (he : Orthonormal ℂ e) (w : H) : ‖off e w�
   have h1 : ⟪off e w, ∑ z, ⟪e z, w⟫_ℂ • e z⟫_ℂ = 0 := by
     rw [inner_sum]
     refine Finset.sum_eq_zero fun z _ => ?_
-    rw [inner_smul_right, ← inner_conj_symm, inner_off he, map_zero, mul_zero]
+    rw [inner_smul_right, ← inner_conj_symm (off e w) (e z), inner_off he, map_zero, mul_zero]
   have h2 : ⟪off e w, off e w⟫_ℂ = ⟪off e w, w⟫_ℂ := by
-    conv_lhs => rw [off.eq_def e w]
-    rw [← off.eq_def e w, inner_sub_right, h1, sub_zero]
+    calc ⟪off e w, off e w⟫_ℂ = ⟪off e w, w - ∑ z, ⟪e z, w⟫_ℂ • e z⟫_ℂ := rfl
+      _ = ⟪off e w, w⟫_ℂ := by rw [inner_sub_right, h1, sub_zero]
   have h3 : ‖off e w‖ ^ 2 ≤ ‖off e w‖ * ‖w‖ := by
     calc ‖off e w‖ ^ 2 = (⟪off e w, off e w⟫_ℂ).re :=
           InnerProductSpace.norm_sq_eq_re_inner (𝕜 := ℂ) _

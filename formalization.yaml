@@ -1,0 +1,173 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Amenable traces need not be quasidiagonal (Problem X(1) of Schafhauser, Tikuisis and White)"
+  description: >-
+    Schafhauser, Tikuisis and White ask in Problem X(1) of "Nuclear C*-algebras: 99 problems"
+    (arXiv:2506.10902v2, p. 15): "Are amenable traces on C*-algebras necessarily quasidiagonal?"
+    The question goes back to N. P. Brown's memoir "Invariant means and finite representation theory
+    of C*-algebras". The answer is no. The compared theorems state that some separable unital
+    C*-algebra carries a tracial state that is amenable and not quasidiagonal, and that the universal
+    statement fails for separable unital C*-algebras.
+
+    The algebra is generated on l^2 by a finitely generated group of permutations: four permutations
+    move finitely many lamps by shears over the field with 11 elements, one raises a level, one
+    switches a lamp. Finite windows that the group almost preserves give the amenable trace. For a
+    quasidiagonal trace the averages over the four shears would have almost fixed vectors that are
+    exact in the limit, because a sum of squares identity gives a spectral gap. Ranks in finite
+    matrices cannot drop under conjugation, and this forces the trace to take the value 1 at a group
+    element without fixed points, where it is 0. The proof is self-contained: no theorem from the
+    literature is assumed. It uses the axioms propext, Classical.choice and Quot.sound only.
+
+    A first answer, with a different group, was committed to this repository on 31 August 2026.
+    Ozawa's preprint arXiv:2609.08892 of 8 September 2026 shows that the hyperfinite II_1 factor is
+    not quasidiagonal, which settles Problem X(2) and, as we read it, also gives a negative answer
+    to X(1). The present proof is shorter than our first one. No human expert has reviewed it. This
+    text was written by Claude (Anthropic).
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.OA, math.GR]
+  msc2020: ["46L05", "46L35", "46L30", "20F65"]
+
+sources:
+  - title: "An amenable trace that is not quasidiagonal, from a finitely generated permutation group"
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: Claude (Anthropic)
+        role: >-
+          found the shorter argument used here, wrote its Lean proof and all prose
+      - name: Astra
+        role: >-
+          found the first counterexample in this repository, with a different group, using a custom
+          proof tool
+      - name: Codex (OpenAI)
+        role: worked on the Lean proof of that first counterexample
+    note: >-
+      The first counterexample was committed to the repository SauersML/group-approximation on
+      31 August 2026 (commit 4830b808c, 06:19 UTC). The shorter argument used here was found in
+      December 2026. Literature search on 16 December 2026: web searches for amenable traces that are
+      not quasidiagonal and for Brown's question; Problem X in arXiv:2506.10902v2; the introduction
+      of arXiv:2609.08892v1; the abstract of arXiv:2609.18793v1. No answer earlier than 31 August 2026
+      was found. MathSciNet and zbMATH were not searched.
+
+  - title: "Nuclear C*-algebras: 99 problems"
+    authors: [Christopher Schafhauser, Aaron Tikuisis, Stuart White]
+    year: "2025"
+    type: paper
+    id: https://arxiv.org/abs/2506.10902
+    location: Problem X(1), page 15 of version 2
+    relationship: background
+    note: >-
+      "(1) Are amenable traces on C*-algebras necessarily quasidiagonal?"
+
+  - title: Invariant means and finite representation theory of C*-algebras
+    authors: [Nathanial P. Brown]
+    year: "2006"
+    type: paper
+    id: https://arxiv.org/abs/math/0304009
+    location: "Theorem 3.1.6(2), Definition 3.3.1, Section 3.3, and Section 6.7, Question (2)"
+    relationship: background
+    contributors:
+      - name: Nathanial P. Brown
+        role: problem-proposer
+    note: >-
+      Source of the question and of the two definitions. Printed in Mem. Amer. Math. Soc. 184 (2006),
+      no. 865.
+
+  - title: The hyperfinite II_1 factor is not quasidiagonal
+    authors: [Narutaka Ozawa]
+    year: "2026"
+    type: paper
+    id: https://arxiv.org/abs/2609.08892
+    location: The Theorem in the introduction
+    relationship: background
+    note: >-
+      Dated 8 September 2026, after our first commit and before the present proof. It settles Problem
+      X(2) and, as we read it, also gives a negative answer to X(1), by a different construction.
+
+  - title: Quasidiagonal traces need not form a face
+    authors: [Mehdi Moradi]
+    year: "2026"
+    type: paper
+    id: https://arxiv.org/abs/2609.18793
+    location: Abstract
+    relationship: background
+    note: >-
+      Dated 16 September 2026. A related later result; only its abstract was read.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    StwX1/Challenge.lean states the two theorems and StwX1/Solution.lean proves them. Everything the
+    proof uses beyond Mathlib is proved in the package. Not formalized: that the definition of an
+    amenable trace used here, Brown's Theorem 3.1.6(2), is equivalent to Brown's Definition 3.1.1.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: StwX1.exists_separable_amenable_not_quasidiagonal
+      file: StwX1/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-stw-x1.json
+    - declaration: StwX1.not_every_amenable_trace_quasidiagonal
+      file: StwX1/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-stw-x1.json
+
+automation:
+  methods:
+    - method: agent
+      models: [Claude (Anthropic)]
+      framework: Claude Code
+      tool_setup: >-
+        Claude Code agents; Lean compiled on GitHub Actions
+  notes: >-
+    Sauers directed the work. Claude Code agents found the argument used here, wrote the Lean proof
+    and the prose, and checked them.
+
+fidelity:
+  divergences: >-
+    The printed question does not say "separable" or "unital"; the counterexample is both. Amenability
+    is defined by Brown's Theorem 3.1.6(2), not by a state on B(H), and with sequences of maps, which
+    is the standard form for separable algebras. Matrix sizes are not required to be positive; the
+    trace condition makes all but finitely many positive. Algebras are quantified over Type.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    A separate agent that saw only the statement file and the two source papers compared the statement
+    with the printed question and the definitions and found it faithful; its corrections to the wording
+    were adopted. Another separate agent checked the written proof on which the Lean proof is based.
+    No human expert has reviewed this work.
+
+alignment:
+  namespace: StwX1
+  statements:
+    - source: "Problem X(1), arXiv:2506.10902v2, page 15"
+      lean: StwX1.exists_separable_amenable_not_quasidiagonal
+      module: StwX1.Challenge
+      status: proved
+      note: >-
+        A counterexample that is separable and unital, so stronger than a negative answer to the
+        printed question.
+    - source: "Problem X(1), arXiv:2506.10902v2, page 15"
+      lean: StwX1.not_every_amenable_trace_quasidiagonal
+      module: StwX1.Challenge
+      status: proved
+      note: >-
+        The negation of the universal statement for separable unital C*-algebras. It follows from the
+        first theorem.
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib. The use of a spectral gap and ranks against approximation by finite
+  matrices goes back to work of Wassermann, Kirchberg, Kun and Thom, and others; the angle criterion
+  behind the sum of squares goes back to Dymara and Januszkiewicz, Ershov and Jaikin-Zapirin, and
+  Kassabov.

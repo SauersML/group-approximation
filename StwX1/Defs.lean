@@ -100,11 +100,13 @@ structure QuasidiagonalTraceModel {A : Type*} [CStarAlgebra A] (τ : TracialStat
   tendsto_trace : ∀ a : A,
     Tendsto (fun n ↦ ‖τ.toLinearMap a - normalizedTrace (space n) (map n a)‖) atTop (nhds 0)
 
-/-- `τ` is an amenable trace. -/
+/-- `τ` is an amenable trace. (Form with sequences: the standard notion when `A` is separable, the
+only case used in the theorems.) -/
 def IsAmenableTrace {A : Type*} [CStarAlgebra A] (τ : TracialState A) : Prop :=
   Nonempty (AmenableTraceModel τ)
 
-/-- `τ` is a quasidiagonal trace. -/
+/-- `τ` is a quasidiagonal trace. (Form with sequences: the standard notion when `A` is separable,
+the only case used in the theorems.) -/
 def IsQuasidiagonalTrace {A : Type*} [CStarAlgebra A] (τ : TracialState A) : Prop :=
   Nonempty (QuasidiagonalTraceModel τ)
 

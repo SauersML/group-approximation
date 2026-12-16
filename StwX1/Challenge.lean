@@ -14,14 +14,16 @@ public import Mathlib.Topology.Bases
 /-!
 # Problem X(1) of Schafhauser, Tikuisis and White: amenable traces need not be quasidiagonal
 
-C. Schafhauser, A. Tikuisis, S. White, *99 problems in C⋆-algebras*, arXiv:2506.10902v2, Problem X,
-p. 15, print
+C. Schafhauser, A. Tikuisis, S. White, *Nuclear C⋆-algebras: 99 problems*, arXiv:2506.10902v2,
+Problem X, p. 15, print
 
 > (1) Are amenable traces on C∗-algebras necessarily quasidiagonal?
 
 The question is N. P. Brown's, from *Invariant means and finite representation theory of
-C⋆-algebras*, Mem. Amer. Math. Soc. 184 (2006), no. 865. The theorems below answer it: no, not even
-for separable unital C⋆-algebras.
+C⋆-algebras*, Mem. Amer. Math. Soc. 184 (2006), no. 865 (Section 3.3 and Section 6.7, Question (2),
+in the numbering of arXiv:math/0304009v2). The theorems stated below say that the answer is no,
+already for separable unital C⋆-algebras. This file contains only the statements, with `sorry` in
+place of the proofs; the proofs are in `StwX1/Solution.lean` and the files that it imports.
 
 For a tracial state `τ` on a separable unital C⋆-algebra `A`, Brown calls `τ`
 
@@ -56,6 +58,8 @@ a nonnegative real number. The definitions made here follow Brown:
   equivalence is not formalized.
 * The matrix sizes are not required to be positive: `τ(1) = 1` and the trace clause at `a = 1` make
   all but finitely many index sets nonempty.
+* Nothing is claimed about whether the algebra is exact or nuclear, nor about Problem X(2), whether
+  the hyperfinite II₁ factor is quasidiagonal.
 * Algebras are quantified over `Type`; the counterexample lives there.
 * The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
 * No human expert has reviewed this work; see `README.md` and `formalization.yaml` for how it was made.
@@ -143,11 +147,13 @@ structure QuasidiagonalTraceModel {A : Type*} [CStarAlgebra A] (τ : TracialStat
   tendsto_trace : ∀ a : A,
     Tendsto (fun n ↦ ‖τ.toLinearMap a - normalizedTrace (space n) (map n a)‖) atTop (nhds 0)
 
-/-- `τ` is an amenable trace. -/
+/-- `τ` is an amenable trace. (Form with sequences: the standard notion when `A` is separable, the
+only case used in the theorems.) -/
 def IsAmenableTrace {A : Type*} [CStarAlgebra A] (τ : TracialState A) : Prop :=
   Nonempty (AmenableTraceModel τ)
 
-/-- `τ` is a quasidiagonal trace. -/
+/-- `τ` is a quasidiagonal trace. (Form with sequences: the standard notion when `A` is separable,
+the only case used in the theorems.) -/
 def IsQuasidiagonalTrace {A : Type*} [CStarAlgebra A] (τ : TracialState A) : Prop :=
   Nonempty (QuasidiagonalTraceModel τ)
 
@@ -160,8 +166,8 @@ theorem exists_separable_amenable_not_quasidiagonal :
       ∃ τ : TracialState A, IsAmenableTrace τ ∧ ¬ IsQuasidiagonalTrace τ := by
   sorry
 
-/-- **The printed universal statement fails**: not every amenable tracial state on a separable
-unital C⋆-algebra is quasidiagonal. -/
+/-- **The universal statement fails already in the separable unital case**, and hence so does the
+printed one: not every amenable tracial state on a separable unital C⋆-algebra is quasidiagonal. -/
 theorem not_every_amenable_trace_quasidiagonal :
     ¬ ∀ (A : Type) [CStarAlgebra A] [TopologicalSpace.SeparableSpace A] (τ : TracialState A),
       IsAmenableTrace τ → IsQuasidiagonalTrace τ := by

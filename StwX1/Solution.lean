@@ -79,8 +79,8 @@ theorem exists_separable_amenable_not_quasidiagonal :
   have h2 : τ.toLinearMap (U (elX⁻¹ * (elG * elX * elG⁻¹))) = 0 := h0 _ no_fixed
   exact one_ne_zero (h1.symm.trans h2)
 
-/-- **The printed universal statement fails**: not every amenable tracial state on a separable
-unital C⋆-algebra is quasidiagonal. -/
+/-- **The universal statement fails already in the separable unital case**, and hence so does the
+printed one: not every amenable tracial state on a separable unital C⋆-algebra is quasidiagonal. -/
 theorem not_every_amenable_trace_quasidiagonal :
     ¬ ∀ (A : Type) [CStarAlgebra A] [TopologicalSpace.SeparableSpace A] (τ : TracialState A),
       IsAmenableTrace τ → IsQuasidiagonalTrace τ := by

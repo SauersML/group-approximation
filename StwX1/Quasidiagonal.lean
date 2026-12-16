@@ -171,7 +171,7 @@ theorem norm_kron_sub_le (a b : Matrix Y Y ℂ) :
     _ ≤ ‖a - b‖ * ‖star a‖ + ‖b‖ * ‖star (a - b)‖ :=
         add_le_add (norm_kron_le _ _) (norm_kron_le _ _)
     _ = ‖a - b‖ * (‖a‖ + ‖b‖) := by
-        rw [norm_star, norm_star]
+        rw [norm_star a, norm_star (a - b)]
         ring
 
 theorem norm_one_matrix_le : ‖(1 : Matrix Y Y ℂ)‖ ≤ 1 := by
@@ -238,7 +238,7 @@ theorem norm_nvec_le (M : Matrix Y Y ℂ) : ‖nvec Y M‖ ≤ ‖M‖ := by
     have h2 : ‖nvec Y (1 : Matrix Y Y ℂ)‖ ^ 2 ≤ 1 := by
       rw [← re_inner_self, inner_nvec, star_one, one_mul, normalizedTrace, Matrix.trace_one]
       have h3 : ((Fintype.card Y : ℂ) / (Fintype.card Y : ℂ)) =
-          (((Fintype.card Y : ℝ) / (Fintype.card Y : ℝ) : ℝ) : ℂ) := by push_cast; rfl
+          (((Fintype.card Y : ℝ) / (Fintype.card Y : ℝ) : ℝ) : ℂ) := by push_cast <;> rfl
       rw [h3, Complex.ofReal_re]
       exact div_self_le_one _
     nlinarith [norm_nonneg (nvec Y (1 : Matrix Y Y ℂ))]
@@ -311,7 +311,7 @@ noncomputable def conjSeq (g : G) : bdd (HS M) :=
       filter_upwards [model_bdd M U hU g] with n h
       rw [Matrix.l2_opNorm_toEuclideanCLM]
       refine (norm_kron_le _ _).trans ?_
-      rw [norm_star]
+      rw [norm_star (M.map n (U g))]
       exact mul_le_mul h h (norm_nonneg _) two_pos.le⟩
 
 theorem conjSeq_apply (g : G) (n : ℕ) : (conjSeq M U hU g).1 n =
@@ -384,7 +384,7 @@ theorem model_conj (g x : G) : Tendsto (fun n =>
   refine (norm_sub_le _ _).trans (add_le_add ?_ le_rfl)
   rw [norm_neg]
   refine (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_left ?_ (norm_nonneg _))
-  rwa [norm_star]
+  rwa [norm_star (M.map n (U g))]
 
 include M hU in
 /-- **The obstruction.** If `τ` is quasidiagonal, `x` commutes with the `h i`, and `t` conjugates
@@ -451,7 +451,7 @@ theorem trace_eq_one {p m : ℕ} (hp : p.Prime) (hm : ((m : ℝ) - 1) ^ 2 < p) (
     refine (norm_add_le _ _).trans (add_le_add ((norm_sub_le _ _).trans
       (add_le_add ?_ le_rfl)) le_rfl)
     refine (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
-    rwa [norm_star]
+    rwa [norm_star (M.map n (U x))]
   have lim3 : ∀ a : A, Tendsto (fun n => normalizedTrace (M.space n) (M.map n a)) atTop
       (𝓝 (τ.toLinearMap a)) := by
     intro a
