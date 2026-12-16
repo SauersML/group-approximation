@@ -4,7 +4,7 @@ PROVER: nil-4
 
 "Correct" means only that this import is faithful to its source. I did not run Lean and did not check the proof. On 16 December 2026 I read the record page, the final Lean statement with the definitions it uses, the proof sketch and the question in the Notebook.
 
-**Number, asker, year.** Compared with version 46 of the Notebook: 19.6(b), M. K. Azarian, 2018, printed as a conjecture. Correct. Part (a) is not answered, and the page says so.
+**Number, asker, year.** Compared with version 52 of the Notebook (14 December 2026): 19.6(b), M. K. Azarian, 2018, printed as a conjecture. Correct. Part (a) is not answered, and the page says so.
 
 **Hypotheses.** The Notebook does not say that `H` is proper in both factors. Lean assumes it (`ProperAmalgam.proper`), and the page names this difference and gives the example `1 *_1 C_2` that makes it necessary. I checked the example: in a finite group every subgroup has finite index, so every element passes the test, and the trivial group satisfies a law.
 

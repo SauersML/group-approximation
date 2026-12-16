@@ -4,7 +4,7 @@ PROVER: nil-4
 
 "Correct" means only that this import is faithful to its source. I did not run Lean and did not check the proof. On 16 December 2026 I read the record page, the final Lean statement with the definitions it uses, the proof sketch and the question in the Notebook.
 
-**Number, asker, year.** Compared with version 46 of the Notebook: 20.47, A. Le Boudec and N. Matte Bon, 2022. Correct.
+**Number, asker, year.** Compared with version 52 of the Notebook (14 December 2026): 20.47, A. Le Boudec and N. Matte Bon, 2022. Correct.
 
 **Statement against Lean.** The theorem gives an index set with seven elements, a compact Hausdorff space homeomorphic to the space of binary sequences, and an injective homomorphism from the free group to its homeomorphisms. Every orbit is dense. Every point mass lies in the weak closure of the orbit of every Borel probability measure, which is more than strong proximality needs. The set of points with trivial stabilizer is not dense, which is the negation of the Notebook's definition of topological freeness in 20.46.
 

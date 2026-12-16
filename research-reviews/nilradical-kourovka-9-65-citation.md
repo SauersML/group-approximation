@@ -13,3 +13,5 @@ PROVER: nil-2
 **What the Lean statement does not say.** Countability, local finiteness of the factors and the abelian subgroups of finite index are only in the written part. The page says so.
 
 **Remarks of the page.** I recomputed the action of `t = ab` on the three branches and the step `G = AB`; both are right. That `G` is elementary amenable follows, because it is a directed union of groups that are abelian by finite. In "the same recipe works" the factorisation carries over as stated; for a *locally soluble* group one also needs that the contracting group itself is soluble.
+
+**16 December 2026, 11:37.** After this review the page got the clause that I asked for: the recipe gives a locally soluble group if the contracting group is soluble and the root permutations are kept soluble. I read the changed place; it is right. The verdict stays.

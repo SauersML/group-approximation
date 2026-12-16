@@ -8,6 +8,6 @@ PROVER: nil-4
 
 **Statement against Lean.** `Width.kourovka_21_16` gives one group. First part: for every set `S` such that every element is a product of a list with entries in `S` or inverse to entries in `S`, there is one bound `n` for all elements. Second part: one set `S` such that every element is a product of a list with entries in `S`, and for every `n` some element needs more than `n`. The empty list is allowed, which is the monoid convention.
 
-**What Lean does not say.** The group is not described in the final statement, and the page does not claim this. It is not said whether a countable example exists; the page asks it.
+**What Lean does not say.** The group is not described in the final statement, and the page does not claim this. The page adds that a countable example is impossible. That is right: by 18.83 every countable infinite group has a generating set with unbounded word length, against the first part.
 
 **Idea.** Agrees with the written sketch: a product of one far-moving generator, its inverse and two elements of the stabilizer; then a rotation of order `n + 2` whose inverse is expensive.
