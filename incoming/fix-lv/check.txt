@@ -1,0 +1,6 @@
+# fix-lv, 2026-12-16 15:09: repairs of files on main: TWWKK QalgStabMuAux and QalgStabMuCore
+GroupApproximation.Manuscript.NonMFNotes.Full.TWWKK.QalgStabMuAux GroupApproximation.Full.TWWKK.MuAux.tendsto_ofMat_entryMatrix GroupApproximation.Full.TWWKK.MuAux.single_mul_mem_range GroupApproximation.Full.TWWKK.MuAux.mul_mem_range
+GroupApproximation.Manuscript.NonMFNotes.Full.TWWKK.QalgStabMuCore GroupApproximation.Full.TWWKK.MuAux.exists_inr_eq_mul GroupApproximation.Full.TWWKK.MuAux.StabFunctor.mapJq_mul_mem GroupApproximation.Full.TWWKK.MuAux.StabFunctor.J_ideal GroupApproximation.Full.TWWKK.MuAux.StabFunctor.liftJ
+GroupApproximation.Manuscript.NonMFNotes.Full.TWWKK.QalgStabMuLaws
+GroupApproximation.Manuscript.NonMFNotes.Full.TWWKK.StabMatEmbed
+GroupApproximation.Manuscript.NonMFNotes.Full.TWWKK.StabQGroupFunctor
