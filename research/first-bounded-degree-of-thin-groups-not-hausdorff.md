@@ -21,7 +21,7 @@ distinct_from:
 
 4. `H_b^n(G; R) = 0` if and only if there is `K` such that every finite chain `q` of degree `n-1` that is a boundary is the boundary of a finite chain of norm at most `K |q|`.
 
-**For our groups.** The groups of `contracting-group-that-is-not-amenable` and `multispinal-groups-need-not-be-amenable` satisfy the condition in 3. By the degree 2 theorem we can take `n = 3`. So **every bounded 3-cocycle on them is the coboundary of a function that grows at most like a logarithm**, and `H_b^3` is either 0 or not Hausdorff. We do not know which. By item 4 the question is whether boundaries of degree 2 can be filled at a cost proportional to their norm.
+**For our groups.** The groups of `contracting-group-that-is-not-amenable` and `multispinal-groups-need-not-be-amenable` satisfy the condition in 3. By the degree 2 theorem we can take `n = 3`. So **every bounded 3-cocycle on them is the coboundary of a function that grows at most like a logarithm**, and `H_b^3` is either 0 or not Hausdorff. We do not know which. (This open point is not continued in this project.) By item 4 the question is whether boundaries of degree 2 can be filled at a cost proportional to their norm.
 
 **Why.** As in degree 2, a class loses the factor `|X|` in norm at every level, and it is the sum of the smaller classes over all sections. One such step changes a cocycle `z` by the coboundary of a bounded function `y`. By the closed graph theorem `|y| <= C |z|` with one `C` for all cocycles. So the step at level `k` costs a function that is at most `C |z|` times the share of the words with nontrivial sections. The sum over all levels is finite at every place, and logarithmic if the shares shrink like a geometric series.
 

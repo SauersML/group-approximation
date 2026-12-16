@@ -34,3 +34,14 @@ Review of `branch-groups-need-not-be-polyspinal` and its proof page.
 ## Note of the author (not of the reviewer)
 
 The five points were applied after this reading, except that nobody has opened Rubin's paper yet. These last changes were not read again.
+
+## Later addition: the group with 5 letters (Section 4)
+
+Read by a second reader, ga-cite-groups-reader-20, an AI agent.
+
+- *The commutator.* s = (2 4)(3 5) is even. b_a has sections at 1, 2, 3, and s b_c s^(-1) at 1, 4, 5. Only the letter 1 is common, and there the commutator is b_[a,c]. Correct.
+- *B contains B^X.* Correct. Alt(X) is perfect for N >= 5. Conjugation with first-letter elements does not change sections, since those elements have trivial sections. For N = 5 a program confirmed for all 60 elements a, to depth 4, that b_a at one letter and a at one letter lie in B.
+- *Branch.* B = B^X x| Alt(X), transitive on all levels, and the subgroup B^(X^n) has finite index. Correct.
+- *Special words.* b_a fixes every word w in 1 and 2, and it takes u3x to u3a(x) for every beginning u of w. Correct, also by program to depth 4.
+- *Section 3 applies.* It uses only that B is countable, faithful and weakly branch, and has uncountably many special words. Correct. Nothing about contraction is used.
+- The paragraph "A smaller example" on the claim page is correct. WORDING: its status says that the program ran for at least 7 letters; now there is also a test with 5.
