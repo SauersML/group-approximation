@@ -95,22 +95,22 @@ section Rules
 
 variable {X : Type*} [TopologicalSpace X] {x b c : X}
 
-theorem trans_mk_cancel (p : Path.Homotopic.Quotient x b) (σ : Path x b) (q : Path b c) :
+theorem trans_mk_cancel (p : Path.Homotopic.Quotient x b) (ρ : Path x b) (q : Path b c) :
     (p.trans (Path.Homotopic.Quotient.mk q)).trans
-        (Path.Homotopic.Quotient.mk (σ.trans q)).symm =
-      p.trans (Path.Homotopic.Quotient.mk σ).symm := by
-  have h : (Path.Homotopic.Quotient.mk (σ.trans q)).symm =
-      (Path.Homotopic.Quotient.mk q).symm.trans (Path.Homotopic.Quotient.mk σ).symm := by
+        (Path.Homotopic.Quotient.mk (ρ.trans q)).symm =
+      p.trans (Path.Homotopic.Quotient.mk ρ).symm := by
+  have h : (Path.Homotopic.Quotient.mk (ρ.trans q)).symm =
+      (Path.Homotopic.Quotient.mk q).symm.trans (Path.Homotopic.Quotient.mk ρ).symm := by
     rw [← Path.Homotopic.Quotient.mk_symm, Path.trans_symm, Path.Homotopic.Quotient.mk_trans,
       Path.Homotopic.Quotient.mk_symm, Path.Homotopic.Quotient.mk_symm]
   rw [h, Path.Homotopic.Quotient.trans_assoc,
     ← Path.Homotopic.Quotient.trans_assoc (Path.Homotopic.Quotient.mk q),
     Path.Homotopic.Quotient.trans_symm, Path.Homotopic.Quotient.refl_trans]
 
-theorem trans_symm_change (p : Path.Homotopic.Quotient x b) (τ σ : Path x b) :
+theorem trans_symm_change (p : Path.Homotopic.Quotient x b) (τ ρ : Path x b) :
     (p.trans (Path.Homotopic.Quotient.mk τ).symm).trans
-        (Path.Homotopic.Quotient.mk (τ.trans σ.symm)) =
-      p.trans (Path.Homotopic.Quotient.mk σ).symm := by
+        (Path.Homotopic.Quotient.mk (τ.trans ρ.symm)) =
+      p.trans (Path.Homotopic.Quotient.mk ρ).symm := by
   rw [Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_symm,
     Path.Homotopic.Quotient.trans_assoc,
     ← Path.Homotopic.Quotient.trans_assoc (Path.Homotopic.Quotient.mk τ).symm,
@@ -170,20 +170,20 @@ theorem mem_of_loops_mem (hU : ∀ i, IsOpen (U i)) (hcov : ∀ y, ∃ i, y ∈ 
         have hb' : b ∈ U j := by
           have h1 := hτ 1
           rwa [τ.target] at h1
-        obtain ⟨σ, hσ⟩ := (hc i j hij).joinedIn x ⟨hx i, hx j⟩ b ⟨hb, hb'⟩
-        refine ⟨i, σ.trans q, fun s ↦ ?_, ?_⟩
+        obtain ⟨ρ, hρ⟩ := (hc i j hij).joinedIn x ⟨hx i, hx j⟩ b ⟨hb, hb'⟩
+        refine ⟨i, ρ.trans q, fun s ↦ ?_, ?_⟩
         · rw [Path.trans_apply]
           split_ifs
-          · exact (hσ _).1
+          · exact (hρ _).1
           · exact hq _
-        · have hσ' : ∀ s, σ.symm s ∈ U j := fun s ↦ (hσ (unitInterval.symm s)).2
-          have h1 : cls (τ.trans σ.symm) ∈ G := hG j _ fun s ↦ by
+        · have hρ' : ∀ s, ρ.symm s ∈ U j := fun s ↦ (hρ (unitInterval.symm s)).2
+          have h1 : cls (τ.trans ρ.symm) ∈ G := hG j _ fun s ↦ by
             rw [Path.trans_apply]
             split_ifs
             · exact hτ _
-            · exact hσ' _
+            · exact hρ' _
           have h2 := G.mul_mem h1 h
-          rw [trans_mk_cancel, ← trans_symm_change p τ σ]
+          rw [trans_mk_cancel, ← trans_symm_change p τ ρ]
           exact h2
   obtain ⟨i, τ, hτ, h⟩ := key x g.toPath
   have h1 := G.mul_mem (hG i τ hτ) h

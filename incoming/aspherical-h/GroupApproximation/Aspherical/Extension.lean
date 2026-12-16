@@ -419,9 +419,9 @@ variable {M X' X T : Type*} [Group M] [TopologicalSpace X'] [MulAction M X'] [To
   [TopologicalSpace T] [MulAction M T] {p : X' → X} {ρ : (ι → ℝ) → X}
 
 /-- Over a cell the covering has a section. -/
-theorem exists_section {κ : Type} [Fintype κ] {σ : (κ → ℝ) → X} (hp : IsQuotientCoveringMap p M)
-    (c : κ → ℤ) (hσ : ContinuousOn σ (cell c)) :
-    ∃ S : C(κ → ℝ, X'), ∀ z ∈ cell c, p (S z) = σ z := by
+theorem exists_section {κ : Type} [Fintype κ] {θ : (κ → ℝ) → X} (hp : IsQuotientCoveringMap p M)
+    (c : κ → ℤ) (hθ : ContinuousOn θ (cell c)) :
+    ∃ S : C(κ → ℝ, X'), ∀ z ∈ cell c, p (S z) = θ z := by
   -- the retraction of the space to the cell
   let r : (κ → ℝ) → (κ → ℝ) := fun z i ↦
     max ((c i : ℝ) - width (c i)) (min ((c i : ℝ) + width (c i)) (z i))
@@ -441,11 +441,11 @@ theorem exists_section {κ : Type} [Fintype κ] {σ : (κ → ℝ) → X} (hp : 
     have h4 : (c i : ℝ) - width (c i) ≤ z i := by linarith
     change max ((c i : ℝ) - width (c i)) (min ((c i : ℝ) + width (c i)) (z i)) = z i
     rw [min_eq_right h3, max_eq_right h4]
-  let k : C(κ → ℝ, X) := ⟨fun z ↦ σ (r z), hσ.comp_continuous hr hrc⟩
+  let k : C(κ → ℝ, X) := ⟨fun z ↦ θ (r z), hθ.comp_continuous hr hrc⟩
   obtain ⟨e₀, he₀⟩ := hp.surjective (k 0)
   obtain ⟨S, ⟨-, hS⟩, -⟩ := hp.isCoveringMap.existsUnique_continuousMap_lifts k 0 e₀ he₀
   refine ⟨S, fun z hz ↦ ?_⟩
-  have h : p (S z) = σ (r z) := congrFun hS z
+  have h : p (S z) = θ (r z) := congrFun hS z
   rw [h, hr1 z hz]
 
 /-- The step from a closed set `Λ` to its union with a cell. -/
