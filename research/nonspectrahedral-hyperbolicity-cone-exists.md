@@ -24,5 +24,5 @@ the opposite, that the conjecture is true; an appendix of the paper gives a coun
 **What it gives us.** No page here depends on it yet.
 
 **Not said.** The paper makes no assertion about descriptions with additional variables (projections of spectrahedra). They exist if the
-boundary of the cone is smooth (Netzer and Sanyal). Some other hyperbolicity cones
-have no such description either: `hyperbolicity-cone-without-semidefinite-lift` (OpenAI, 5 October 2026). Dimension and degree are not claimed to be minimal.
+boundary of the cone is smooth (Netzer and Sanyal). The cone `K` above has one, with 307 additional variables
+(OpenAI, [*An exact semidefinite lift of a nonspectrahedral hyperbolicity cone*](https://github.com/openai/math/tree/main/preprints/An-Exact-Semidefinite-Lift-of-a-Nonspectrahedral-Hyperbolicity-Cone-October-5-2026), 5 October 2026). Some other hyperbolicity cones have none: `hyperbolicity-cone-without-semidefinite-lift` (OpenAI, 5 October 2026). Dimension and degree are not claimed to be minimal.
