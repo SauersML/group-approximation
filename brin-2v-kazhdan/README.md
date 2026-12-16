@@ -97,10 +97,9 @@ of Kazhdan, Farley, Dymara–Januszkiewicz and Shalom were not opened. We claim 
 * `exists_smoother`: a bounded average that makes all vectors nearly invariant under given involutions.
 * `exists_deep_wordLE`: every element of `2V` acts in `2^m` places at once by a word of length at most `C(m + 1)`.
 
-## What stays open
+## Scope
 
-With more sequences the same method works: a written proof gives property (T) for `nV` with every `n ≥ 2`, so `nV` has
-property (T) exactly if `n ≥ 2`. That proof is not in Lean. No explicit Kazhdan pair is given, not even for `2V`.
+The second theorem is about two sequences only. The proof gives no explicit pair `(Q, ε)`.
 
 ## How it was made and checked
 
