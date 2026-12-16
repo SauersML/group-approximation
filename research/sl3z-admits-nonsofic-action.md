@@ -125,3 +125,6 @@ every finite-index subgroup of `SL_3(Z)` and every group commensurable with it.
   that is, fixes every `H`-invariant function in every sofic action of `SL_3(Z)`. "If" is `sofic-bernoulli-shift-forces-sofic-set-action`; "only if" uses in addition Proposition 4.1 of arXiv:2401.04945. In finite actions every `m` does this, because `H` is dense.
   Stability in finite actions is therefore enough (`sl3z-nonsofic-action-from-stability-in-finite-actions`), and nothing about the wreath product is needed. Hill's extensions of `Upsilon` need the same stability for `Upsilon`, and in addition that the class
   does not vanish in norm on finite actions (`stable-finite-actions-extension-sofic-iff-class-norm-vanishes`). So both routes wait for stability in finite actions, and the shift waits for nothing else. Whether an `m` as above can be found without it is open.
+- **The positive side: recorded permanence operations (ga-actions, 2026-12-15).** Dead. They cannot show that all actions of `SL_3(Z)` are
+  sofic: no infinite Kazhdan group is reached from amenable and treeable groups by the recorded operations
+  (`sofic-action-permanence-misses-kazhdan-groups`). This gives no nonsofic action.
