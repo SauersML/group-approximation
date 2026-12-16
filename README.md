@@ -3,8 +3,14 @@
 A finitely generated group is *permutation stable* (P-stable) if permutations that almost satisfy its
 relations are close to permutations that satisfy them exactly. It is *LERF* if every finitely
 generated subgroup is an intersection of subgroups of finite index. O. Becker, A. Lubotzky and
-A. Thom asked whether every amenable LERF group is P-stable. This package contains a Lean proof that
-the answer is no, by an explicit group with three generators.
+A. Thom asked whether every amenable LERF group is P-stable. This package contains a draft of a Lean
+proof that the answer is no, by an explicit group with three generators.
+
+**Status: no complete build exists, and the package is not continued (16 December 2026).** In the
+last finished build (commit 7cd80f17d) Lean accepted all files of the proof, including
+`Solution.lean`, and reported one error in the test file `ModelTests.lean`. That test has been
+changed since then, and the change has not been compiled. The axioms of the theorem were never
+printed, so what this page says about them describes what the files are written to give.
 
 ## The question
 
