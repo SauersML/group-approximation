@@ -1,0 +1,141 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Equation (1 - x1)u = bv in the Group Ring of Thompson's Group F"
+  description: >-
+    Guba asked (Question 3.20 of arXiv:2305.07113v4, a survey of 2023, and Question 1 of
+    arXiv:2201.02308) whether, for a field K, Thompson's group F with its standard generators x0 and
+    x1, and every b in the group ring K[F], the equation (1 - x1)u = bv has a non-zero solution. We
+    prove that it does, and that for non-zero b the common multiple bv can be taken non-zero. Guba had
+    proved the statement with x0 in place of x1. The proof reproves that theorem, transfers it to x1
+    through the subgroup of F that fixes a half line, which is isomorphic to F by a map sending x1 to
+    x0 and whose conjugates are nested, and then absorbs the support of b by conjugation. The group is
+    given by the presentation printed in the survey, over Mathlib alone. The result does not bear on
+    the amenability of F: F is now known to be nonamenable, so K[F] fails the Ore condition, and the
+    theorem says that 1 - x1 is never one of two non-zero elements without a non-zero common right
+    multiple. The text of this submission, this abstract included, was written by Claude (Anthropic).
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.GR, math.RA]
+  msc2020: ["20F65", "16S34", "20F05"]
+
+sources:
+  - title: The equation (1 - x1)u = bv is solvable in the group ring of Thompson's group F
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: Astra
+        role: AI system that found the mathematical argument, using a custom proof tool
+      - name: Claude (Anthropic)
+        role: wrote the Lean development, the metadata and all text, under the author's direction
+    note: >-
+      First presented in the repository SauersML/group-approximation in September 2026. Searches of
+      arXiv, of papers citing the question and of the Palomar registry, last repeated on 15 December
+      2026, found no earlier answer; this is not a certification of priority.
+
+  - title: "Amenability problem for Thompson's group F: state of the art"
+    authors: [Victor Guba]
+    year: 2023
+    type: paper
+    id: https://arxiv.org/abs/2305.07113
+    location: Version 4, Question 3.20 and Theorem 3.18 (p. 3:18); presentation (1.2) (p. 3:6)
+    relationship: background
+    note: >-
+      Asks the question answered here. Its Theorem 3.18, the same statement for x0, is an ingredient
+      of the proof and is reproved in this package.
+
+  - title: Systems of equations over the group ring of Thompson's group F
+    authors: [Victor Guba]
+    year: 2022
+    type: paper
+    id: https://arxiv.org/abs/2201.02308
+    location: Question 1; Section 1.5 for the meaning of a non-zero solution
+    relationship: background
+    note: The first appearance of the question and of the theorem for x0.
+
+  - title: Amenability of groups is characterized by Myhill's Theorem
+    authors: [Laurent Bartholdi, Dawid Kielak]
+    year: 2016
+    type: paper
+    id: https://arxiv.org/abs/1605.09133
+    location: Appendix by D. Kielak, Theorem A.1
+    relationship: background
+    note: >-
+      A group ring without zero divisors is an Ore domain exactly when the group is amenable. Context
+      only; not used in the proof.
+
+  - title: A note on the proof of nonamenability of F
+    authors: [Sang-hyun Kim, Yash Lodha]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2610.18360
+    relationship: background
+    note: >-
+      An exposition of the proof that F is nonamenable, announced by OpenAI on 23 September 2026.
+      Context only; not used in the proof.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    GubaThompson/Challenge.lean states Question 3.20 and its form with a non-zero common multiple;
+    GubaThompson/Solution.lean proves both from the other modules of the package.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: GubaThompson.question_3_20
+      file: GubaThompson/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-guba-thompson.json
+    - declaration: GubaThompson.question_3_20_common_multiple
+      file: GubaThompson/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-guba-thompson.json
+
+automation:
+  methods:
+    - method: agent
+      models: [Astra, Claude (Anthropic)]
+      framework: Claude Code
+      tool_setup: >-
+        Astra worked with a custom proof tool; Claude Code agents wrote the Lean development, which
+        was compiled on remote machines and on GitHub Actions
+  notes: >-
+    Astra found the mathematical argument. Claude wrote the Lean development, the metadata and all
+    text, under the author's direction.
+
+fidelity:
+  divergences: >-
+    F is Mathlib's PresentedGroup on two generators with the two relations of presentation (1.2), each
+    written as a relator. A non-zero solution is a pair (u, v) with u or v non-zero, which is the
+    paper's own reading. For b = 0 the printed statement is trivial. The second theorem, with bv
+    non-zero for non-zero b, is equivalent to the first because K[F] has no zero divisors; it is
+    stated separately so that a reader need not rely on that.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    An AI agent compared the formal statements with the paper. No human expert has reviewed this work.
+
+alignment:
+  namespace: GubaThompson
+  statements:
+    - source: Guba, arXiv:2305.07113v4, Question 3.20 (p. 3:18)
+      lean: GubaThompson.question_3_20
+      module: GubaThompson.Challenge
+      status: proved
+      note: The question as printed; the theorem is the answer yes.
+    - source: Guba, arXiv:2305.07113v4, Question 3.20 (p. 3:18)
+      lean: GubaThompson.question_3_20_common_multiple
+      module: GubaThompson.Challenge
+      status: proved
+      note: The form with a non-zero common multiple, for non-zero b.
+
+acknowledgements: Built on Lean 4 and Mathlib.
