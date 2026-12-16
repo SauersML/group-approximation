@@ -6,6 +6,7 @@ module
 
 public import BelegradekQuestion82.WeakLimit
 public import Mathlib.Algebra.BigOperators.Finprod
+public import Mathlib.Algebra.FiniteSupport.Basic
 public import Mathlib.Algebra.Group.Action.Sum
 public import Mathlib.GroupTheory.Coset.Basic
 public import Mathlib.Tactic.Group

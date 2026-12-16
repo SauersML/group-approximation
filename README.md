@@ -98,14 +98,17 @@ order three, and nothing is claimed about its simplicity.
 `Palomar package` builds the package, prints the axioms of the compared theorem
 (only `propext`, `Classical.choice` and `Quot.sound` are allowed) and, when the commit message asks for it, runs the
 complete Palomar preflight. `BelegradekQuestion82/ModelTests.lean` tries every definition on
-known examples and is not part of the statement. One test is missing there: a group that *is*
-acylindrically hyperbolic.
+known examples and is not part of the statement. One test is not in this package, because it is too long:
+a group that *is* acylindrically hyperbolic. For the free group of rank two this is proved, for the same
+definitions, on the main branch, as `isAcylindricallyHyperbolic_freeGroup` in
+`GroupApproximation/MonodShalom/Comparison.lean`.
 
 ## How it was made
 
 The maintainer of this repository directed the work. Claude agents (Anthropic), run in Claude Code, found
 the argument, wrote the page, the Lean files and this text. Two other Claude agents read the written proof
-on the page and found no error in it; that proof is not word for word the one in Lean. No human expert has
+on the page and found no error in it; that proof is not word for word the one in Lean. Another Claude agent
+compared the Lean statement with the printed question and found it faithful. No human expert has
 reviewed this work.
 
 Released under the Apache License 2.0; see [`LICENSE`](LICENSE).

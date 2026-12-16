@@ -21,11 +21,12 @@ such that `H^2_b(G; ℓ^2(G)) ≠ 0`, which refers to the bounded cohomology of 
 the regular representation."
 
 Acylindrical hyperbolicity is defined in the section "Acylindrically hyperbolic groups and rank one
-elements" of the same paper, verbatim: "An isometric action of a group `G` on a Gromov hyperbolic space
-`(X, d)` is called *non-elementary* if its limit set consists of `> 2` points, *acylindrical* if for
-each `ε > 0` there are `R`, `N` such that if `d(x, y) ≥ R`, then at most `N` elements `g ∈ G` satisfy
-`d(x, gx) ≤ ε` and `d(y, gy) ≤ ε`. A group `G` is acylindrically hyperbolic if it admits a
-non-elementary acylindrical isometric action on a Gromov hyperbolic space."
+elements" of the same paper, verbatim with one misprint corrected: "An isometric action of a group
+`G` on a Gromov hyperbolic space `(X, d)` is called *non-elementary* if its limit set consists of
+`> 2` points, *acylindrical* if for each `ε > 0` there are `R`, `N` such that if `d(x, y) ≥ R`, then at
+most `N` elements `g ∈ G` satisfy `d(x, gx) ≤ ε` and `d(y, gy) ≤ ε`. A group `G` is acylindrically
+hyperbolic if it admits a non-elementary acylindrical isometric action on a Gromov hyperbolic
+space."
 
 The theorem below answers the question: no.
 
@@ -50,7 +51,10 @@ are Mathlib's. The following is defined here.
 ## Scope, mismatches and limitations
 
 * The group that is constructed is countable but not finitely generated. The question is printed for
-  countable groups, and this answers it; for finitely generated groups nothing is claimed.
+  countable groups, and this answers it. The theorem itself does not say that the group is not finitely
+  generated, and for finitely generated groups nothing is claimed.
+* "Gromov hyperbolic space" means a geodesic space here. The paper does not say so; it takes the notion
+  of an acylindrically hyperbolic group from Osin, who asks for geodesic spaces.
 * The question does not say whether `ℓ²(G)` is real or complex. The theorem gives one group for both.
 * `H²_b ≠ 0` is written out: some bounded 2-cocycle is not the coboundary of a bounded 1-cochain.
 * The spaces in `IsAcylindricallyHyperbolic` live in the universe of the group. By Osin's Theorem 1.2 a

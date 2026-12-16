@@ -19,8 +19,10 @@ Each definition of the shared block is tried on objects where the answer is
 known, one where it holds and one where it fails. Nothing here is part of the
 compared statement.
 
-One test is missing here: a group that *is* acylindrically hyperbolic. For a free group this needs its
-Cayley graph as a geodesic space, which is too long for this package.
+One test is not in this file: a group that *is* acylindrically hyperbolic. For the free group of
+rank two this is proved, for the same definitions, on the main branch of the repository, as
+`isAcylindricallyHyperbolic_freeGroup` in `GroupApproximation/MonodShalom/Comparison.lean`. It needs
+the Cayley graph as a geodesic space, which is too long for this package.
 -/
 
 set_option autoImplicit false

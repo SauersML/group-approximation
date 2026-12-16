@@ -166,12 +166,12 @@ fidelity:
     does not say this.
 
 review:
-  status: unchecked
+  status: agent-reviewed
   notes: >-
     Two Claude agents read the written proof on the page of the main branch and
-    found no error; the proof in Lean is a variant of it. The comparison of the
-    Lean statement with the printed question by a separate agent is still to
-    come. No human expert has reviewed this work.
+    found no error; the proof in Lean is a variant of it. A separate
+    Claude agent compared the Lean statement with the printed question and
+    found it faithful. No human expert has reviewed this work.
 
 alignment:
   namespace: BelegradekQuestion82
