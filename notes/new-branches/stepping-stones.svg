@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 375" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#1f2430">
+<rect width="1000" height="375" fill="#ffffff"/>
+<text x="20" y="34" fill="#1f2430" font-size="18" text-anchor="start" font-weight="bold">n = m: a shorter road exists</text>
+<text x="20" y="57" fill="#5b616b" font-size="15" text-anchor="start" font-weight="normal">a (baz)^3 (baz^-1)^3 b</text>
+<line x1="26" y1="245" x2="432" y2="245" stroke="#d5d8de" stroke-width="2" stroke-linecap="round" />
+<path d="M 40 245 Q 67 279 94 245" fill="none" stroke="#2563a8" stroke-width="2.5"/>
+<path d="M 94 245 Q 121 279 148 245" fill="none" stroke="#2563a8" stroke-width="2.5"/>
+<path d="M 148 245 Q 175 279 202 245" fill="none" stroke="#2563a8" stroke-width="2.5"/>
+<path d="M 202 245 Q 229 279 256 245" fill="none" stroke="#2563a8" stroke-width="2.5"/>
+<path d="M 256 245 Q 283 279 310 245" fill="none" stroke="#2563a8" stroke-width="2.5"/>
+<path d="M 310 245 Q 337 279 364 245" fill="none" stroke="#2563a8" stroke-width="2.5"/>
+<path d="M 364 245 Q 391 279 418 245" fill="none" stroke="#2563a8" stroke-width="2.5"/>
+<line x1="67" y1="245" x2="67" y2="245" stroke="#efd3c8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 5"/>
+<line x1="121" y1="245" x2="121" y2="211" stroke="#efd3c8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 5"/>
+<line x1="175" y1="245" x2="175" y2="177" stroke="#efd3c8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 5"/>
+<line x1="229" y1="245" x2="229" y2="143" stroke="#efd3c8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 5"/>
+<line x1="283" y1="245" x2="283" y2="177" stroke="#efd3c8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 5"/>
+<line x1="337" y1="245" x2="337" y2="211" stroke="#efd3c8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 5"/>
+<line x1="391" y1="245" x2="391" y2="245" stroke="#efd3c8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 5"/>
+<line x1="40" y1="245" x2="67" y2="245" stroke="#c2542d" stroke-width="3" stroke-linecap="round" />
+<line x1="67" y1="245" x2="121" y2="211" stroke="#c2542d" stroke-width="3" stroke-linecap="round" />
+<line x1="121" y1="211" x2="175" y2="177" stroke="#c2542d" stroke-width="3" stroke-linecap="round" />
+<line x1="175" y1="177" x2="229" y2="143" stroke="#c2542d" stroke-width="3" stroke-linecap="round" />
+<line x1="229" y1="143" x2="283" y2="177" stroke="#c2542d" stroke-width="3" stroke-linecap="round" />
+<line x1="283" y1="177" x2="337" y2="211" stroke="#c2542d" stroke-width="3" stroke-linecap="round" />
+<line x1="337" y1="211" x2="391" y2="245" stroke="#c2542d" stroke-width="3" stroke-linecap="round" />
+<line x1="391" y1="245" x2="418" y2="245" stroke="#c2542d" stroke-width="3" stroke-linecap="round" />
+<circle cx="40" cy="245" r="5" fill="#2563a8" stroke="#2563a8" stroke-width="2"/>
+<circle cx="67" cy="245" r="5" fill="#ffffff" stroke="#c2542d" stroke-width="2"/>
+<circle cx="94" cy="245" r="5" fill="#2563a8" stroke="#2563a8" stroke-width="2"/>
+<circle cx="121" cy="245" r="5" fill="#ffffff" stroke="#c2542d" stroke-width="2"/>
+<circle cx="148" cy="245" r="5" fill="#2563a8" stroke="#2563a8" stroke-width="2"/>
+<circle cx="175" cy="245" r="5" fill="#ffffff" stroke="#c2542d" stroke-width="2"/>
+<circle cx="202" cy="245" r="5" fill="#2563a8" stroke="#2563a8" stroke-width="2"/>
+<circle cx="229" cy="245" r="5" fill="#ffffff" stroke="#c2542d" stroke-width="2"/>
+<circle cx="256" cy="245" r="5" fill="#2563a8" stroke="#2563a8" stroke-width="2"/>
+<circle cx="283" cy="245" r="5" fill="#ffffff" stroke="#c2542d" stroke-width="2"/>
+<circle cx="310" cy="245" r="5" fill="#2563a8" stroke="#2563a8" stroke-width="2"/>
+<circle cx="337" cy="245" r="5" fill="#ffffff" stroke="#c2542d" stroke-width="2"/>
+<circle cx="364" cy="245" r="5" fill="#2563a8" stroke="#2563a8" stroke-width="2"/>
+<circle cx="391" cy="245" r="5" fill="#ffffff" stroke="#c2542d" stroke-width="2"/>
+<circle cx="418" cy="245" r="5" fill="#2563a8" stroke="#2563a8" stroke-width="2"/>
+<circle cx="67" cy="245" r="4.5" fill="#c2542d" stroke="#c2542d" stroke-width="2"/>
+<circle cx="121" cy="211" r="4.5" fill="#c2542d" stroke="#c2542d" stroke-width="2"/>
+<circle cx="175" cy="177" r="4.5" fill="#c2542d" stroke="#c2542d" stroke-width="2"/>
+<circle cx="229" cy="143" r="4.5" fill="#c2542d" stroke="#c2542d" stroke-width="2"/>
+<circle cx="283" cy="177" r="4.5" fill="#c2542d" stroke="#c2542d" stroke-width="2"/>
+<circle cx="337" cy="211" r="4.5" fill="#c2542d" stroke="#c2542d" stroke-width="2"/>
+<circle cx="391" cy="245" r="4.5" fill="#c2542d" stroke="#c2542d" stroke-width="2"/>
+<circle cx="40" cy="245" r="7" fill="#1f2430" stroke="#1f2430" stroke-width="2"/>
+<circle cx="418" cy="245" r="7" fill="#1f2430" stroke="#1f2430" stroke-width="2"/>
+<text x="34" y="231" fill="#1f2430" font-size="14" text-anchor="middle" font-weight="normal">start</text>
+<text x="420" y="231" fill="#1f2430" font-size="14" text-anchor="middle" font-weight="normal">end</text>
+<text x="67" y="170.2" fill="#c2542d" font-size="15" text-anchor="start" font-weight="normal">up 3 times</text>
+<text x="391" y="185.5" fill="#c2542d" font-size="15" text-anchor="middle" font-weight="normal">down 3 times</text>
+<text x="229" y="289" fill="#2563a8" font-size="15" text-anchor="middle" font-weight="normal">even stones: only the jump ab, no height</text>
+<text x="229" y="317" fill="#c2542d" font-size="15" text-anchor="middle" font-weight="bold">red: 8 letters</text>
+<text x="229" y="339" fill="#2563a8" font-size="15" text-anchor="middle" font-weight="bold">blue: 7 letters, same end</text>
+<text x="520" y="34" fill="#1f2430" font-size="18" text-anchor="start" font-weight="bold">n and m different: no shorter road</text>
+<text x="520" y="57" fill="#5b616b" font-size="15" text-anchor="start" font-weight="normal">a (baz)^4 (baz^-1)^2 b</text>
+<line x1="526" y1="245" x2="932" y2="245" stroke="#d5d8de" stroke-width="2" stroke-linecap="round" />
+<path d="M 540 245 Q 567 279 594 245" fill="none" stroke="#2563a8" stroke-width="2.5"/>
+<path d="M 594 245 Q 621 279 648 245" fill="none" stroke="#2563a8" stroke-width="2.5"/>
+<path d="M 648 245 Q 675 279 702 245" fill="none" stroke="#2563a8" stroke-width="2.5"/>
+<path d="M 702 245 Q 729 279 756 245" fill="none" stroke="#2563a8" stroke-width="2.5"/>
+<path d="M 756 245 Q 783 279 810 245" fill="none" stroke="#2563a8" stroke-width="2.5"/>
+<path d="M 810 245 Q 837 279 864 245" fill="none" stroke="#2563a8" stroke-width="2.5"/>
+<path d="M 864 245 Q 891 279 918 245" fill="none" stroke="#2563a8" stroke-width="2.5"/>
+<line x1="567" y1="245" x2="567" y2="245" stroke="#efd3c8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 5"/>
+<line x1="621" y1="245" x2="621" y2="211" stroke="#efd3c8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 5"/>
+<line x1="675" y1="245" x2="675" y2="177" stroke="#efd3c8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 5"/>
+<line x1="729" y1="245" x2="729" y2="143" stroke="#efd3c8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 5"/>
+<line x1="783" y1="245" x2="783" y2="109" stroke="#efd3c8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 5"/>
+<line x1="837" y1="245" x2="837" y2="143" stroke="#efd3c8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 5"/>
+<line x1="891" y1="245" x2="891" y2="177" stroke="#efd3c8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 5"/>
+<line x1="540" y1="245" x2="567" y2="245" stroke="#c2542d" stroke-width="3" stroke-linecap="round" />
+<line x1="567" y1="245" x2="621" y2="211" stroke="#c2542d" stroke-width="3" stroke-linecap="round" />
+<line x1="621" y1="211" x2="675" y2="177" stroke="#c2542d" stroke-width="3" stroke-linecap="round" />
+<line x1="675" y1="177" x2="729" y2="143" stroke="#c2542d" stroke-width="3" stroke-linecap="round" />
+<line x1="729" y1="143" x2="783" y2="109" stroke="#c2542d" stroke-width="3" stroke-linecap="round" />
+<line x1="783" y1="109" x2="837" y2="143" stroke="#c2542d" stroke-width="3" stroke-linecap="round" />
+<line x1="837" y1="143" x2="891" y2="177" stroke="#c2542d" stroke-width="3" stroke-linecap="round" />
+<line x1="891" y1="177" x2="918" y2="177" stroke="#c2542d" stroke-width="3" stroke-linecap="round" />
+<circle cx="540" cy="245" r="5" fill="#2563a8" stroke="#2563a8" stroke-width="2"/>
+<circle cx="567" cy="245" r="5" fill="#ffffff" stroke="#c2542d" stroke-width="2"/>
+<circle cx="594" cy="245" r="5" fill="#2563a8" stroke="#2563a8" stroke-width="2"/>
+<circle cx="621" cy="245" r="5" fill="#ffffff" stroke="#c2542d" stroke-width="2"/>
+<circle cx="648" cy="245" r="5" fill="#2563a8" stroke="#2563a8" stroke-width="2"/>
+<circle cx="675" cy="245" r="5" fill="#ffffff" stroke="#c2542d" stroke-width="2"/>
+<circle cx="702" cy="245" r="5" fill="#2563a8" stroke="#2563a8" stroke-width="2"/>
+<circle cx="729" cy="245" r="5" fill="#ffffff" stroke="#c2542d" stroke-width="2"/>
+<circle cx="756" cy="245" r="5" fill="#2563a8" stroke="#2563a8" stroke-width="2"/>
+<circle cx="783" cy="245" r="5" fill="#ffffff" stroke="#c2542d" stroke-width="2"/>
+<circle cx="810" cy="245" r="5" fill="#2563a8" stroke="#2563a8" stroke-width="2"/>
+<circle cx="837" cy="245" r="5" fill="#ffffff" stroke="#c2542d" stroke-width="2"/>
+<circle cx="864" cy="245" r="5" fill="#2563a8" stroke="#2563a8" stroke-width="2"/>
+<circle cx="891" cy="245" r="5" fill="#ffffff" stroke="#c2542d" stroke-width="2"/>
+<circle cx="918" cy="245" r="5" fill="#2563a8" stroke="#2563a8" stroke-width="2"/>
+<circle cx="567" cy="245" r="4.5" fill="#c2542d" stroke="#c2542d" stroke-width="2"/>
+<circle cx="621" cy="211" r="4.5" fill="#c2542d" stroke="#c2542d" stroke-width="2"/>
+<circle cx="675" cy="177" r="4.5" fill="#c2542d" stroke="#c2542d" stroke-width="2"/>
+<circle cx="729" cy="143" r="4.5" fill="#c2542d" stroke="#c2542d" stroke-width="2"/>
+<circle cx="783" cy="109" r="4.5" fill="#c2542d" stroke="#c2542d" stroke-width="2"/>
+<circle cx="837" cy="143" r="4.5" fill="#c2542d" stroke="#c2542d" stroke-width="2"/>
+<circle cx="891" cy="177" r="4.5" fill="#c2542d" stroke="#c2542d" stroke-width="2"/>
+<circle cx="540" cy="245" r="7" fill="#1f2430" stroke="#1f2430" stroke-width="2"/>
+<circle cx="918" cy="177" r="7" fill="#1f2430" stroke="#1f2430" stroke-width="2"/>
+<text x="534" y="231" fill="#1f2430" font-size="14" text-anchor="middle" font-weight="normal">start</text>
+<text x="920" y="163" fill="#1f2430" font-size="14" text-anchor="middle" font-weight="normal">end</text>
+<text x="567" y="170.2" fill="#c2542d" font-size="15" text-anchor="start" font-weight="normal">up 4 times</text>
+<text x="891" y="117.5" fill="#c2542d" font-size="15" text-anchor="middle" font-weight="normal">down 2 times</text>
+<text x="729" y="289" fill="#2563a8" font-size="15" text-anchor="middle" font-weight="normal">even stones: only the jump ab, no height</text>
+<text x="729" y="317" fill="#c2542d" font-size="15" text-anchor="middle" font-weight="bold">red: 8 letters</text>
+<text x="729" y="339" fill="#2563a8" font-size="15" text-anchor="middle" font-weight="bold">blue: 7 letters, but it ends at height 0</text>
+<line x1="500" y1="20" x2="500" y2="350" stroke="#e3e5ea" stroke-width="1.5" stroke-linecap="round" />
+</svg>

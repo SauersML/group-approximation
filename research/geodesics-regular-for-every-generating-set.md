@@ -31,7 +31,7 @@ If (b) holds, then `G` even has the falsification by fellow traveler property of
 
 **Inheritance.** If `G` has a homomorphism onto a subgroup `R` that is the identity on `R`, and `G` is always good, then so is `R`. Theorem 3 uses this for the infinite group of the square, `D x D` with `D` infinite dihedral. This group is virtually abelian and violates (b).
 
-**A guess.** *A finitely generated group is always good only if it is hyperbolic or satisfies (b) of Theorem 1.* The three theorems and the examples agree with this. We do not know it for `H x Z` with an arbitrary hyperbolic group `H` that is not virtually cyclic.
+**A guess.** *A finitely generated group is always good only if it is hyperbolic or satisfies (b) of Theorem 1.* The three theorems and the examples agree with this. For `H x Z` with an arbitrary hyperbolic group `H` that is not virtually cyclic, for braid groups on at least three strands and for groups that are hyperbolic relative to proper virtually abelian subgroups it is proved in `hyperbolic-times-z-is-not-always-good`.
 
 **Limits.** The proofs need generating sets that are closed under inverses. We say nothing about smaller languages, such as one shortest name for each element. For those, Neumann and Shapiro found a virtually abelian group and an `S` for which no regular set of geodesics reaches every element.
 
