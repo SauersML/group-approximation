@@ -10,6 +10,8 @@ distinct_from:
 
 **ESTABLISHED (2026-12-15)** through `thompson-f-not-amenable-via-openai`. This is a theorem of OpenAI, *Thompson's group F is nonamenable*, 23 September 2026, Theorem 1.1, a preprint with a Lean proof; Kim and Lodha, arXiv:2610.18360, give a human exposition. The attempts below predate it and are kept as history. The proof colours finite sets of dyadic points by a Lipschitz map of the Hilbert ball that moves every point by a fixed amount.
 
+This is Problem 12.20 of the Kourovka Notebook (R. I. Grigorchuk). The [Kourovka Notebook](https://arxiv.org/abs/1401.0300v52), version of 14 December 2026, marks it as solved by a preprint of OpenAI, an AI solution confirmed by S.-H. Kim and Y. Lodha ([arXiv:2610.18360](https://arxiv.org/abs/2610.18360)) and by M. de la Salle ([preprint, 2026](http://math.univ-lyon1.fr/homes-www/delasalle/thompson.pdf)).
+
 Richard Thompson's group `F` is not amenable.
 
 *Marked `root` because it answers a named open problem.* A proof would give a

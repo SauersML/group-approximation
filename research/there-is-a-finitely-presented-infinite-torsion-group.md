@@ -9,6 +9,8 @@ distinct_from:
 
 **ESTABLISHED (2026-12-16)** by `fp-infinite-torsion-group-via-openai`. The example is due to OpenAI, [*An infinite finitely presented periodic group*](https://github.com/openai/math/tree/main/preprints/An-infinite-finitely-presented-periodic-group-September-23-2026), 23 September 2026. There is even a residually finite 2-group with this property: OpenAI, [*An infinite finitely presented residually finite 2-group*](https://github.com/openai/math/tree/main/preprints/An-infinite-finitely-presented-residually-finite-2-group-October-5-2026), 5 October 2026. **What this changes for us:** Zaremsky's Problem 1.11 is answered for finitely presented groups (`zaremsky-1-11-by-construction`). Whether some example has type `F_∞` is not answered there. What follows was written before we knew this.
 
+This is also Problem 8.52 of the Kourovka Notebook (A. Yu. Olshanskii). The [Kourovka Notebook](https://arxiv.org/abs/1401.0300v52), version of 14 December 2026, lists a preprint of OpenAI as an unverified AI solution.
+
 There is a group `Q` with a finite presentation such that `Q` is
 infinite and every element of `Q` has finite order.
 

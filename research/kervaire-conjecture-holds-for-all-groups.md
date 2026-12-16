@@ -16,6 +16,8 @@ the free product `A * <t>`. Then the quotient of `A * <t>` by the normal closure
 
 If the exponents of `t` in `w` add up to 1 or -1, more is true: `A` embeds in the quotient.
 
+**Kourovka 17.94** (J. Mycielski) asks whether the free product of the infinite cyclic group and a nontrivial group can be the normal closure of a single element. By this theorem it cannot. The [Kourovka Notebook](https://arxiv.org/abs/1401.0300v52), version of 14 December 2026, marks the problem as solved by a preprint of OpenAI, an AI solution confirmed by N. V. Bogachev.
+
 **What it gives us.** No group `A` and no `w` as in `deficiency-zero-kervaire-failure-yields-whitehead-counterexample` can
 exist, so that way to a counterexample is closed. The audit `kawauchi-weak-kervaire-rests-on-unresolved-inputs` is about
 an older claimed proof; its verdict on that proof stands.

@@ -33,6 +33,8 @@ Its Theorem 1 is the finite case above, and its Remark 5.1 is the reduction abov
   narrower: one unknown, one equation, exponent sum 1 or -1. This is the reading of two outside groups quoted at
   https://wcook04.github.io/plectis-atlas/families/256.html.
 
+**Kourovka 18.87(a)** (V. A. Roman'kov) is the finite case. It asks whether every system of equations over a group `G` has a solution in some group containing `G` if the matrix of exponent sums has rank equal to the number of equations. Such a solution exists if and only if `G` embeds in the quotient above: a solution gives a homomorphism from the quotient that is the identity on `G`. The [Kourovka Notebook](https://arxiv.org/abs/1401.0300v52), version of 14 December 2026, marks part (a) as proved by a preprint of OpenAI, an AI solution confirmed by N. V. Bogachev. Parts (b) and (c) ask for a nilpotent or soluble larger group if `G` is nilpotent or soluble; the Notebook lists no answer to them.
+
 ## What it gives
 
 - `kervaire-laudenbach-nonsingular-conjecture`, as the case of one equation in one unknown.
