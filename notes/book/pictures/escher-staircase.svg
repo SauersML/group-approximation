@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" font-family="Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Left: a ring of eight steps, seven down and one up. Middle: a crossing of three streets with five turns down and one up. Right: a crossing of three streets with six turns down.">
+<defs><marker id="g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#57606a"/></marker><marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#1f6fb2"/></marker><marker id="r" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#d1480f"/></marker></defs>
+<rect width="920" height="400" fill="#ffffff"/>
+<text x="150.0" y="30.0" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2328">One move</text>
+<path d="M165.7 91.5L201.5 106.3" stroke="#1f6fb2" stroke-width="2" fill="none" marker-end="url(#b)"/>
+<path d="M223.7 128.5L238.5 164.3" stroke="#1f6fb2" stroke-width="2" fill="none" marker-end="url(#b)"/>
+<path d="M238.5 195.7L223.7 231.5" stroke="#1f6fb2" stroke-width="2" fill="none" marker-end="url(#b)"/>
+<path d="M201.5 253.7L165.7 268.5" stroke="#1f6fb2" stroke-width="2" fill="none" marker-end="url(#b)"/>
+<path d="M134.3 268.5L98.5 253.7" stroke="#1f6fb2" stroke-width="2" fill="none" marker-end="url(#b)"/>
+<path d="M76.3 231.5L61.5 195.7" stroke="#1f6fb2" stroke-width="2" fill="none" marker-end="url(#b)"/>
+<path d="M61.5 164.3L76.3 128.5" stroke="#1f6fb2" stroke-width="2" fill="none" marker-end="url(#b)"/>
+<path d="M98.5 106.3L134.3 91.5" stroke="#d1480f" stroke-width="3" fill="none" marker-end="url(#r)"/>
+<circle cx="150.0" cy="85.0" r="14" fill="#eef2f6" stroke="#57606a"/>
+<text x="150.0" y="90.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2328">8</text>
+<circle cx="217.2" cy="112.8" r="14" fill="#eef2f6" stroke="#57606a"/>
+<text x="217.2" y="117.8" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2328">7</text>
+<circle cx="245.0" cy="180.0" r="14" fill="#eef2f6" stroke="#57606a"/>
+<text x="245.0" y="185.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2328">6</text>
+<circle cx="217.2" cy="247.2" r="14" fill="#eef2f6" stroke="#57606a"/>
+<text x="217.2" y="252.2" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2328">5</text>
+<circle cx="150.0" cy="275.0" r="14" fill="#eef2f6" stroke="#57606a"/>
+<text x="150.0" y="280.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2328">4</text>
+<circle cx="82.8" cy="247.2" r="14" fill="#eef2f6" stroke="#57606a"/>
+<text x="82.8" y="252.2" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2328">3</text>
+<circle cx="55.0" cy="180.0" r="14" fill="#eef2f6" stroke="#57606a"/>
+<text x="55.0" y="185.0" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2328">2</text>
+<circle cx="82.8" cy="112.8" r="14" fill="#eef2f6" stroke="#57606a"/>
+<text x="82.8" y="117.8" font-size="14" font-weight="normal" text-anchor="middle" fill="#1f2328">1</text>
+<text x="150.0" y="330.0" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f2328">7 down, 1 up</text>
+<text x="150.0" y="352.0" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2328">On longer rings the ratio tends to 0.</text>
+<text x="455.0" y="30.0" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2328">One street becomes two</text>
+<circle cx="455" cy="185" r="16" fill="#eef2f6" stroke="#57606a"/>
+<path d="M464.0 93.0L464.0 163.0" stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#g)"/>
+<text x="480.0" y="124.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f2328">6</text>
+<path d="M446.0 163.0L446.0 93.0" stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#g)"/>
+<text x="430.0" y="124.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f2328">1</text>
+<text x="455.0" y="80.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2328">A</text>
+<path d="M530.2 238.8L469.6 203.8" stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#g)"/>
+<text x="499.7" y="244.7" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f2328">2</text>
+<path d="M478.6 188.2L539.2 223.2" stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#g)"/>
+<text x="524.7" y="201.3" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f2328">3</text>
+<text x="550.3" y="245.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2328">B</text>
+<path d="M370.8 223.2L431.4 188.2" stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#g)"/>
+<text x="385.3" y="201.3" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f2328">4</text>
+<path d="M440.4 203.8L379.8 238.8" stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#g)"/>
+<text x="410.3" y="244.7" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f2328">5</text>
+<text x="359.7" y="245.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2328">C</text>
+<text x="343.0" y="302.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f6fb2">6→3</text>
+<text x="388.0" y="302.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f6fb2">6→5</text>
+<text x="433.0" y="302.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f6fb2">2→1</text>
+<text x="478.0" y="302.0" font-size="15" font-weight="bold" text-anchor="middle" fill="#d1480f">2→5</text>
+<text x="523.0" y="302.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f6fb2">4→1</text>
+<text x="568.0" y="302.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f6fb2">4→3</text>
+<text x="455.0" y="330.0" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f2328">5 down, 1 up</text>
+<text x="455.0" y="352.0" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2328">A turn goes from an “in” number to an “out” number.</text>
+<text x="765.0" y="30.0" font-size="17" font-weight="bold" text-anchor="middle" fill="#1f2328">Two streets become one</text>
+<circle cx="765" cy="185" r="16" fill="#eef2f6" stroke="#57606a"/>
+<path d="M774.0 93.0L774.0 163.0" stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#g)"/>
+<text x="790.0" y="124.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f2328">4</text>
+<path d="M756.0 163.0L756.0 93.0" stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#g)"/>
+<text x="740.0" y="124.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f2328">1</text>
+<text x="765.0" y="80.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2328">A</text>
+<path d="M840.2 238.8L779.6 203.8" stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#g)"/>
+<text x="809.7" y="244.7" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f2328">4</text>
+<path d="M788.6 188.2L849.2 223.2" stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#g)"/>
+<text x="834.7" y="201.3" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f2328">1</text>
+<text x="860.3" y="245.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2328">B</text>
+<path d="M680.8 223.2L741.4 188.2" stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#g)"/>
+<text x="695.3" y="201.3" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f2328">2</text>
+<path d="M750.4 203.8L689.8 238.8" stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#g)"/>
+<text x="720.3" y="244.7" font-size="16" font-weight="bold" text-anchor="middle" fill="#1f2328">3</text>
+<text x="669.7" y="245.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2328">C</text>
+<text x="653.0" y="302.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f6fb2">4→1</text>
+<text x="698.0" y="302.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f6fb2">4→3</text>
+<text x="743.0" y="302.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f6fb2">4→1</text>
+<text x="788.0" y="302.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f6fb2">4→3</text>
+<text x="833.0" y="302.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f6fb2">2→1</text>
+<text x="878.0" y="302.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f6fb2">2→1</text>
+<text x="765.0" y="330.0" font-size="15" font-weight="bold" text-anchor="middle" fill="#1f2328">6 down, 0 up</text>
+<text x="765.0" y="352.0" font-size="13" font-weight="normal" text-anchor="middle" fill="#1f2328">The two kinds take turns: 11 down, 1 up.</text>
+</svg>

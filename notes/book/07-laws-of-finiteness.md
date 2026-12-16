@@ -10,13 +10,13 @@ Every guest of a hotel moves to another room, and no two guests take the same on
 
 So "no room is left over" is a law of finite systems, like a law of physics. A group whose moves break such a law has no finite imitation, just as a machine that breaks the law of energy cannot be built. In this chapter we collect these laws and ask what they have in common.
 
-**A puzzle that loses its law.** The fifteen puzzle has 15 numbered tiles and one hole, and a tile next to the hole can slide into it. When the hole is back at its place, half of all orders are impossible **[published]**. This is a law of finite boards. Now take an infinite chessboard with a tile on every square and no hole. Can anything move? Yes, as in the hotel: in an infinite row every tile moves one step outwards. No tile is the first to move, for of two tiles the one farther out moves first. So a hole comes in from infinity. It can walk around and leave again, and many holes may do this. The rules are that every square is used only finitely often and every tile moves only finitely often. *Then every order whatsoever can be reached* **[written here]** ([page](../../research/op-infinite-sliding-puzzles-reach-what-ends-allow.md), [pictures and more boards](../sliding-puzzles/README.md)). For if two holes change places, nobody sees it, and the law is gone.
+**A puzzle that loses its law.** The fifteen puzzle has 15 numbered tiles and one hole, and a tile next to the hole can slide into it. When the hole is back at its place, half of all orders are impossible **[published]**. This is a law of every finite chessboard, however large. Now take an infinite chessboard with a tile on every square and no hole. Can anything move? Yes, as in the hotel: in an infinite row every tile moves one step outwards. No tile is the first to move, for of two tiles the one farther out moves first. So a hole comes in from infinity. It can walk around and leave again, and many holes may do this. The rules are that every square is used only finitely often and every tile moves only finitely often. *Then every order whatsoever can be reached* **[written here]** ([page](../../research/op-infinite-sliding-puzzles-reach-what-ends-allow.md), [pictures and more boards](../sliding-puzzles/README.md)). For if two holes change places, nobody sees it, and the law is gone.
 
 One single hole is enough for this, if it may make infinitely many moves **[written here]** ([page](../../research/op-one-hole-is-enough-on-the-infinite-chessboard.md)). It comes in from infinity, puts one square ring after the other in order, and goes away for ever. The old law still says that two tiles may be left in the wrong order. The hole pushes this mistake farther and farther out, until it is nowhere.
 
 ![One hole puts one square ring after the other in order](pictures/onehole.svg)
 
-(The picture with the heart is a simulation on a window of 23 × 23 squares. Only the colours are put in order there. The theorem puts every single tile in its place. The moves are counted from the first picture on.)
+(The picture with the heart is a simulation on a window of 23 × 23 squares. Only the colours are put in order there. The theorem puts every single tile in its place. The moves are counted from the first picture on. There is also a [page to play with](../sliding-puzzles/onehole.html): download it and open it in a browser. You make a mess, and the hole still finishes the heart.)
 
 **Definition 7.1.** Fix a kind of imitation: exact, which means that for every finite part $F$ of the group there is a one-to-one map from $F$ to a finite group that respects all products inside $F$; by permutations (sofic); by matrices with small average error (hyperlinear); by matrices with small error on every vector (MF). A *law of finiteness* of this kind is a finite implication between equations,
 
@@ -50,7 +50,15 @@ The page [The price of a loop, and three reasons](../new-branches/only-two-reaso
 
 Rigidity gives the law of Chapter 6: *if $E(x, y, z) = 1$ and $E(x, y', z') = 1$, then $y = y'$*, although $y$ is not a word in $x$. It holds for permutations and for matrices with small average error.
 
-The second instrument needs an explanation.
+**Escher's staircase.** The first instrument also gives a law with a number in it. On Escher's staircase everybody walks down and still comes back to the start. In a finite world this cannot be: if a move permutes a finite set, and some quantity never rises under this move, then it never falls either. But how few rises are enough to pay for all the falls? On a ring of 8 steps one step up pays for seven steps down, and on longer rings it pays for more. With several moves that obey rules this can change. Take a town in which three streets meet at each crossing. A walker goes along a street, turns left or right at its end, and never turns back. Give each street two heights, one for each direction, as you like.
+
+![On a ring, and at two kinds of crossings](pictures/escher-staircase.svg)
+
+*In every finite town of this kind, and for all heights, the turns that go up are more than $\tfrac{1}{11}$ of those that go down, if any go down. No number larger than $\tfrac{1}{11}$ will do* **[written here]** ([page](../../research/climbing-number-of-no-u-turn-moves.md)). The rules do not seem to force this, for no sequence of left and right turns brings the walker home in every town.
+
+One can ask for this number in every group with a finite set of moves, when the moves act on finite sets and obey the rules with small errors. For the matrices $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ and $\begin{pmatrix}1&0\\1&1\end{pmatrix}$, which generate $SL_2(\mathbb Z)$, it is $\tfrac{1}{23}$ **[written here]** (same page). It is 0 for a certain finitely generated simple group that is not amenable, with suitable moves. And it is positive for eight words in the free group with two generators, although no product of these words is 1 **[written here]** ([page](../../research/climbing-number-zero-without-amenable-quotient.md)). If no two heights are equal and no two crossings are joined by more than one street, the bound $\tfrac{1}{11}$ follows from earlier work on graphs and networks, which the first page names. We found no earlier statement of the rest. When is the number 0? The [note](../new-branches/escher-staircase.md) has this and two more open problems.
+
+Of the five instruments, the second one needs an explanation.
 
 ## 7.3 Calming machines
 
