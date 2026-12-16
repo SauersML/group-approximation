@@ -3,12 +3,16 @@ rg: 2
 id: norm-folner-projections-for-hyperfinite-factor
 kind: claim
 title: The hyperfinite factor admits operator-norm Folner projections
+refuted_by:
+  - hyperfinite-factor-not-quasidiagonal
 distinct_from:
   popa-projection-formulations-of-x2: that is the equivalence theorem between the formulations; this is the norm-Folner property itself, carried as the positive route's workface where the Hilbert-Schmidt-versus-norm gap is precisely located.
   stw99-problem-x2-hyperfinite-factor-quasidiagonal: that is the algebra-level question; this is its projection-level form on L2(R), where Connes' Folner condition is the unconditional neighbour and the missing step is a norm upgrade of one projection.
 artifacts:
   - research/artifacts/x2-popa-formulations-ingestion-2026-08-30.md
 ---
+
+**REFUTED (2026-12-16): false, by the route `x2-via-norm-folner-projections`.** By `popa-projection-formulations-of-x2` this claim is equivalent to quasidiagonality of `R`, and by `hyperfinite-factor-not-quasidiagonal` `R` is not quasidiagonal. This is given the theorem of Ozawa, arXiv:2609.08892, preprint, not refereed. What follows was written while this was open.
 
 For every finite `F ⊂ U(R)` and `ε > 0` there is a nonzero
 finite-rank projection `p₀` on `L²(R)` with `‖u p₀ u* − p₀‖ < ε` for

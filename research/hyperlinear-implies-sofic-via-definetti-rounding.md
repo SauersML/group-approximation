@@ -7,6 +7,7 @@ target: hyperlinear-implies-sofic
 requires:
   - definetti-group-table-rounding
   - balanced-replica-hs-amplification
+  - markov-sofic-equals-sofic
 ---
 
 Let `G` be hyperlinear, fix a finite window `F` and `eps>0`, and let `T` be its

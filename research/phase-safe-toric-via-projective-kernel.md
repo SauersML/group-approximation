@@ -13,6 +13,8 @@ requires:
   - gowers-hatami-finite-group-hs-stability
 ---
 
+**Note, 2026-12-16.** The target is refuted by `normal-phase-safe-toric-games-have-qa-one`. This does not refute the premise `bcs-projective-kernel-phase-compilation`, which stays open, because this route has a gap: the premise gives a compiled presentation with a marked word, and the text does not say how a torically determined two-player game is made from it. Also, the premise speaks of an energy gap for approximate models, while `omega_qa < 1` needs all finite-dimensional vector states.
+
 Use the finite `2`-group word as the scalar phase register and the engineered
 tracial model for perfect completeness.  Finite-group flexible stability
 controls approximate packet tables after the full compiler has excluded the

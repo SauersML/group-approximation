@@ -7,6 +7,8 @@ target: ck-envelope-has-a-finitely-normally-generated-maximal-kernel
 requires: [ck-maximal-kernel-four-regimes, ck-sandwich-ring-has-fp-projective-simple-quotient, ck-steinberg-marked-cover]
 ---
 
+**Note, 2026-12-16.** The target is refuted by `poisoned-ck-envelopes-have-no-fng-maximal-kernel` as a statement about every envelope. This does not refute the premise `ck-sandwich-ring-has-fp-projective-simple-quotient`, which stays open: the premise says that some choice of `H`, `T` and `g` works, so this route gives a finitely normally generated maximal kernel for one envelope, not for every one.
+
 Let `Gamma ->> EL_4(U)` be the finitely presented marked cover from
 [[ck-steinberg-marked-cover]]. By
 [[ck-sandwich-ring-has-fp-projective-simple-quotient]], choose a finitely

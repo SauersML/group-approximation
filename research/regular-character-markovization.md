@@ -3,9 +3,13 @@ rg: 2
 id: regular-character-markovization
 kind: claim
 title: Every regular hyperlinear finite table admits a multiplicative doubly stochastic model
+refuted_by:
+  - hyperlinear-nonsofic-group
 artifacts:
   - research/artifacts/hyperlinear-extreme-breakthroughs-2026-08-18.md
 ---
+
+**REFUTED (2026-12-16): false, by the route `hyperlinear-implies-sofic-via-markovization`.** That route proves from this claim that every hyperlinear group is sofic, and its other premises are established. But by `hyperlinear-nonsofic-group` there is a hyperlinear group that is not sofic. So this claim fails for at least one finite table taken from that group; we do not know which one. This is given the theorem of Burton and Juschenko, arXiv:2612.02968, preprint, not refereed; that the group is hyperlinear is due to Thom (2010). An earlier proof for another group is named on that page. What follows was written while this was open.
 
 **Major positive gate.** For every finite multiplication table `T` and every
 `eps>0`, there is `delta>0` such that any unitary model of `T` with normalized-

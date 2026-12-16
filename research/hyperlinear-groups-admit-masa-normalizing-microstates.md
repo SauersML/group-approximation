@@ -3,6 +3,8 @@ rg: 2
 id: hyperlinear-groups-admit-masa-normalizing-microstates
 kind: claim
 title: Every hyperlinear group has regular HS microstates that approximately normalize a full masa
+refuted_by:
+  - hyperlinear-nonsofic-group
 distinct_from:
   hyperlinear-implies-sofic: that is the group-approximation statement; this is the frame-existence statement that the soft-kernel split proves equivalent to it, with the U(1)-phases of the frame's normalizers allowed arbitrary, so what it asks of a proof is only an approximately invariant frame.
   invariant-cartan-completion: that asks a prescribed Bernoulli lamp algebra of the Kun--Thom crossed product to sit inside an invariant diagonal ultraproduct; this asks, for an arbitrary hyperlinear group, for some frame and some microstates, with nothing prescribed.
@@ -11,7 +13,9 @@ artifacts:
   - research/artifacts/ex-q34-frame-extraction-2026-09-12.md
 ---
 
-**OPEN (equivalent to Q3.4 affirmative).**  For every hyperlinear group `G`,
+**REFUTED (2026-12-16): false, by the route `hyperlinear-implies-sofic-via-frame-extraction`.** That route proves from this claim that every hyperlinear group is sofic, and its other premises are established. But by `hyperlinear-nonsofic-group` there is a hyperlinear group that is not sofic. So this claim, which is equivalent to the affirmative answer to Question 3.4, fails for the free product of that group with `Z`. This is given the theorem of Burton and Juschenko, arXiv:2612.02968, preprint, not refereed; that the group is hyperlinear is due to Thom (2010). An earlier proof for another group is named on that page. What follows was written while this was open.
+
+For every hyperlinear group `G`,
 every finite window `F` and every `eps > 0` there are `n`, unitaries
 `U_g in U(n)` (`g in F`) and an orthonormal basis with diagonal masa `D_n`
 such that

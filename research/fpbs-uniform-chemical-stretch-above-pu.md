@@ -3,12 +3,14 @@ rg: 2
 id: fpbs-uniform-chemical-stretch-above-pu
 kind: claim
 title: On every nonamenable Cayley graph with p_u < 1 one linear chemical stretch constant works at every parameter above p_u
+refuted_by:
+  - fpbs-l2-at-pu-kills-intrinsic-rate-and-stretch
 distinct_from:
   fpbs-intrinsic-l2-rate-bounded-below-above-pu: that is the operator statement Lambda(p_u) > 0; this is a geometric sufficient condition for it, which can fail while it holds
   fpbs-benjamini-schramm-universal: this implies p_c < p_u through the intrinsic-rate chain, and is strictly stronger
 ---
 
-**OPEN.**
+**REFUTED (2026-12-16): false, as `fpbs-l2-at-pu-kills-intrinsic-rate-and-stretch` says, and also by the route `fpbs-intrinsic-l2-rate-via-uniform-stretch`.** On the product of a `k`-regular tree, `k >= 3`, with `Z^d`, `d >= 1`, `K_*(t)` tends to infinity as `t` decreases to `p_u`. This is given the theorem of Hutchcroft and Pan, arXiv:2412.15895, as cited in `fpbs-hutchcroft-pan-tree-times-amenable-l2-threshold-is-pu`. It says nothing against `p_c < p_u`, which holds on these graphs. What follows was written while this was open.
 
 Notation as in `fpbs-intrinsic-l2-rate-closed-zero-set`. A linear stretch
 constant at `t` is a `K` with `inf_(u,v) P_t(d_omega(u,v) <= K(d(u,v)+1)) > 0`,

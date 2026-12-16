@@ -3,6 +3,8 @@ rg: 2
 id: torus-knot-group-k34-is-matricially-stable
 kind: claim
 title: "The (3,4) torus knot group <x,y | x^4 = y^3> is matricially stable: unitaries with A^4 close to B^3 are uniformly close to unitaries with A'^4 = B'^3"
+refuted_by:
+  - torus-knot-group-k34-is-not-matricially-stable
 distinct_from:
   matricially-stable-groups-exist: that exhibits some matricially stable groups; this asks for one specific non-virtually-free, non-virtually-abelian one-relator group with infinite centre.
   torus-knot-group-k34-has-central-eigencorners: that is the eigencorner conclusion for K(3,4), which this implies (matricially-stable-groups-have-central-eigencorners); a failure of stability need not produce a corona representation without eigencorners.
@@ -10,7 +12,9 @@ distinct_from:
   torus-knot-groups-are-rq-stable: that is the established padded version (Willett, Theorem 1.14), where the correction is allowed after adding an uncontrolled block factoring through a finite quotient; this is the unpadded same-dimension statement.
 ---
 
-**OPEN.**  Let `K = <x, y | x^4 = y^3>`.  Statement: for all sequences
+**REFUTED** by `torus-knot-group-k34-is-not-matricially-stable`, which is established by a written proof of this repository. The mark was missing on this page until 2026-12-16. The route `torus-knot-group-k34-central-eigencorners-via-stability` says the same: it leads from this claim to a refuted one. What follows was written while this was open.
+
+Let `K = <x, y | x^4 = y^3>`.  Statement: for all sequences
 `(A_n, B_n)` in `U(k_n)^2` with `||A_n^4 - B_n^3|| -> 0`, there are
 `(A'_n, B'_n)` in `U(k_n)^2` with `A'_n^4 = B'_n^3` and
 `||A_n - A'_n|| + ||B_n - B'_n|| -> 0`.

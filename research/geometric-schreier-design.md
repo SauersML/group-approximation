@@ -3,6 +3,8 @@ rg: 2
 id: geometric-schreier-design
 kind: claim
 title: Spherical almost actions quantize to a labelled Schreier graph
+refuted_by:
+  - hyperlinear-nonsofic-group
 distinct_from:
   hyperlinear-implies-sofic: that is the group statement; this is a quantization theorem about isometries of a sphere and finite point clouds, whose hypothesis is a mean-square almost action and whose conclusion is a labelled matching. It never mentions groups beyond a finite window, and it would also apply to almost actions that come from no group at all.
   spherical-candidate-hypergraph-quasirandom: that is the probabilistic half — degree and codegree control for the candidate graphs — and says nothing about selecting a matching; this is the whole quantization statement, of which that is one input.
@@ -10,6 +12,8 @@ distinct_from:
 artifacts:
   - research/artifacts/hyperlinear-divergent-strategies-2026-08-18.md
 ---
+
+**REFUTED (2026-12-16): false, by the route `hyperlinear-implies-sofic-via-spherical-design`.** That route proves from this claim that every hyperlinear group is sofic, and its other premises are established. But by `hyperlinear-nonsofic-group` there is a hyperlinear group that is not sofic. So this claim fails for at least one finite table taken from that group; we do not know which one. This is given the theorem of Burton and Juschenko, arXiv:2612.02968, preprint, not refereed; that the group is hyperlinear is due to Thom (2010). An earlier proof for another group is named on that page. What follows was written while this was open.
 
 **Target (Target B of the source dossier).**  For every finite table `T` and
 `eps > 0` there are parameters `r > 0`, `N_0`, `delta > 0` such that: if a

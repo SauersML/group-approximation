@@ -3,6 +3,8 @@ rg: 2
 id: definetti-group-table-rounding
 kind: claim
 title: Dimension-free symmetric-extension rounding of a finite multiplication table
+refuted_by:
+  - hyperlinear-nonsofic-group
 distinct_from:
   hyperlinear-implies-sofic: that is the group statement, quantified over all groups and all windows at once; this is a single quantitative theorem about one finite table, with its own extension level and defect threshold chosen in a fixed order.
   group-table-cpsd-cp-face-collapse: that asks for equality of convex closures on a special face; this asks for a quantitative finite-level rounding theorem.
@@ -11,6 +13,8 @@ artifacts:
   - research/artifacts/hyperlinear-divergent-strategies-2026-08-18.md
   - research/artifacts/hyperlinear-extreme-breakthroughs-2026-08-18.md
 ---
+
+**REFUTED (2026-12-16): false, by the route `hyperlinear-implies-sofic-via-definetti-rounding`.** That route proves from this claim that every hyperlinear group is sofic, and its other premises are established. But by `hyperlinear-nonsofic-group` there is a hyperlinear group that is not sofic. So this claim fails for at least one finite table taken from that group; we do not know which one. This is given the theorem of Burton and Juschenko, arXiv:2612.02968, preprint, not refereed; that the group is hyperlinear is due to Thom (2010). An earlier proof for another group is named on that page. What follows was written while this was open.
 
 **Corrected target.** For every finite partial multiplication table `T` and
 `eps>0`, construct an **assignment/context-side** symmetric-extension

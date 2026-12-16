@@ -9,6 +9,8 @@ requires:
   - permutation-traffic-is-simultaneous-fixed-points
 ---
 
+**Note, 2026-12-16.** The target is refuted by `hyperlinear-nonsofic-group`. What this says about the premise `traffic-branching-rounding-hierarchy` depends on its reading; both readings are in `cayley-traffic-law-refutes-markov-reconstruction`. In the weak reading (canonical values, positivity, reflection) the Cayley law of the group satisfies the premise without any microstate, and the last step of this route, the realization by a finite action, is false in general. In the strong reading (the law is close to laws of finite actions) the premise is the target, window by window, so it is now false. Until the premise fixes one reading, it stays open.
+
 Let `G` be hyperlinear with finite window `F` and table `T`.  A microstate of
 sufficient accuracy is lifted, by `traffic-branching-rounding-hierarchy`, to a
 positive graph-indexed law whose connected branching moments are within `o(1)`

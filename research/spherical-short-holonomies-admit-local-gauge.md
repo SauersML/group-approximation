@@ -3,6 +3,8 @@ rg: 2
 id: spherical-short-holonomies-admit-local-gauge
 kind: claim
 title: Short spherical relation holonomies admit simultaneous geometrically local source-gauge trivialization
+refuted_by:
+  - hyperlinear-nonsofic-group
 distinct_from:
   hypergraph-near-perfect-schreier-packing: that claim gives one construction of simultaneous coherent shadow maps; local-source-gauge-is-coherent-shadow-reselection proves the present claim is quantitatively equivalent to producing such maps, although not necessarily by that hypergraph.
   spherical-one-shared-map-relation-extension: that theorem handles one new relation when only one map has already been fixed; this claim is a simultaneous theorem for relation cores reusing only previously constrained maps.
@@ -11,6 +13,8 @@ distinct_from:
 artifacts:
   - research/artifacts/hyperlinear-cycle-synchronization-bypasses-2026-08-21.md
 ---
+
+**REFUTED (2026-12-16): false, by the route `hyperlinear-to-sofic-via-local-holonomy-gauge`.** That route proves from this claim that every hyperlinear group is sofic, and its other premises are established. But by `hyperlinear-nonsofic-group` there is a hyperlinear group that is not sofic. So this claim fails for at least one finite table taken from that group; we do not know which one. This is given the theorem of Burton and Juschenko, arXiv:2612.02968, preprint, not refereed; that the group is hyperlinear is due to Thom (2010). An earlier proof for another group is named on that page. What follows was written while this was open.
 
 For every finite regular-character multiplication table `T` and every
 `eps>0`, there are geometric and microstate tolerances with the following

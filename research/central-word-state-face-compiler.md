@@ -3,13 +3,17 @@ rg: 2
 id: central-word-state-face-compiler
 kind: claim
 title: Compile the fixed tracial non-RU BCS face into a phase-safe central-word clause face
+refuted_by:
+  - normal-phase-safe-toric-games-have-qa-one
 distinct_from:
   phase-safe-toric-gap-game-exists: that asks only for the final game; this is the surviving state-dependent reversible route with the normal-quotient structure exposed
   bcs-projective-kernel-phase-compilation: that seeks a distinguished finite-gadget phase word in a tracial projective kernel; this permits any centralizable one-player word system and formulates soundness directly as separation of state faces
   perfect-lcs-gap-implies-nonhyperlinear: an LCS instance would satisfy this through its solution-group relations; this does not require the compiler output to have LCS syntax
 ---
 
-**OPEN.**  Start with the fixed finite synchronous BCS whose algebra has a
+**REFUTED (2026-12-16): false, by the route `phase-safe-toric-via-central-word-state-face`.** That route proves from this claim that the game of `phase-safe-toric-gap-game-exists` exists, and its other premises are established. By `normal-phase-safe-toric-games-have-qa-one` there is no such game. In short: Property 1 makes the scalar phase survive the normal closure of the clauses, and this forces `omega_qa = 1`; Property 2 says `omega_qa < 1`. What follows was written while this was open.
+
+Start with the fixed finite synchronous BCS whose algebra has a
 tracial state but no `R^U` state.  Construct one finite torically determined
 two-player game with phase group `B`, player groups `G_A,G_B`, and clause
 words

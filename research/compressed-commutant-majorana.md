@@ -3,12 +3,16 @@ rg: 2
 id: compressed-commutant-majorana
 kind: claim
 title: A Majorana in the compressed relative commutant moved anticommutingly by Gamma
+refuted_by:
+  - kazhdan-compression-pairs-normalize-all-tracial-models
 distinct_from:
   kun-thom-clifford-relative-wall: That is the finite matrix endpoint stated with two normalized-Hilbert--Schmidt conditions on a family of almost representations; this is its exact algebraic content after the compressor automorphism has been divided out, a single involution in one relative commutant with a one-step Gamma-conjugation.
   kun-thom-clifford-crossed-product-ce: That asks for Connes embeddability of the whole Clifford crossed product; this asks only for one involution in one relative commutant of an arbitrary Connes-embeddable model.
 artifacts:
   - notes/TRUE_RELATIVE_WALL_IS_COMMUTANT_GROWTH.md
 ---
+
+**REFUTED (2026-12-16): false, by the route `kun-thom-clifford-wall-normal-form-route`.** That route shows that this claim is equivalent to `kun-thom-clifford-relative-wall`, which is refuted. Directly: embed `M` in a tracial ultraproduct `U` of matrix algebras. By `kazhdan-compression-pairs-normalize-all-tracial-models`, `pi(t)` normalizes `pi(Gamma)' cap U`. So `w`, which commutes with `pi(t Gamma t^(-1))`, commutes with `pi(Gamma)`, and `pi(gamma) w pi(gamma)^* = w`. Anticommutation would give `2w^2 = 0`, but `w^2 = 1`. This is given the theorem that commutants of Kazhdan groups are internal (`kazhdan-commutants-are-internal`: Liu, manuscript of 20 September 2026; Alekseev, Liu and Thom, arXiv:2609.37761), preprints, not refereed; the step from there to normalization is due to Thom. For the pairs of Kun and Thom, `kun-thom-commutant-is-that-of-the-laurent-group` gives the same conclusion without that theorem. What follows was written while this was open.
 
 Find a Connes-embeddable finite tracial von Neumann algebra `M`, a
 homomorphism `pi:G->U(M)`, an element `gamma in Gamma`, and a self-adjoint

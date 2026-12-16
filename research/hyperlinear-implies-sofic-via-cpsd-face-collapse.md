@@ -9,6 +9,8 @@ requires:
   - random-hyperplane-hs-binaryization
 ---
 
+**Note, 2026-12-16.** The target is refuted by `hyperlinear-nonsofic-group`. What this says about the premise `group-table-cpsd-cp-face-collapse` depends on a point that the premise does not fix. If quantum points near the regular face may come from tables with a small defect, as the Attempts on its page read it, then this route is complete and the premise is false for at least one finite table of that group. If only exact solutions of the table count, this route has a gap: a microstate satisfies the table only approximately, and it is not proved that its correlations come close to exact solutions. By `exact-finite-dimensional-group-table-classicalizes` an exact solution never shows a difference between the two sides. Until the premise fixes one reading, it stays open.
+
 Let `G` be hyperlinear, `F ⊂ G` finite with table `T`, and `eps > 0`.
 
 *From microstate to conic point.*  The correlation system of

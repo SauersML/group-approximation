@@ -36,9 +36,10 @@ No clause is known to follow from the other two:
 - (c) concerns the central units, since the centre is `E_4 ∩ {d I_4 : d in Z(U/I)^x}`.
 
 **What it would give.** A finitely presented simple group `PE_4(U/I)`
-containing `S`, through [[ck-maximal-kernel-four-regimes]] Step 3. This proves
-[[ck-envelope-has-a-finitely-normally-generated-maximal-kernel]] and hence
-Boone--Higman along [[boone-higman-via-ck-maximal-kernel]].
+containing `S`, through [[ck-maximal-kernel-four-regimes]] Step 3. This gives
+a kernel as in [[ck-envelope-has-a-finitely-normally-generated-maximal-kernel]] for one envelope, and hence
+Boone--Higman along [[boone-higman-via-ck-maximal-kernel]]. (Corrected 2026-12-16: for every envelope that statement
+is refuted by [[poisoned-ck-envelopes-have-no-fng-maximal-kernel]].)
 
 **The necessary ring content.** Any witness contains a finitely presented
 simple ring `R = U/I`, which is a `Q`-algebra or an `F_p`-algebra, has `S`

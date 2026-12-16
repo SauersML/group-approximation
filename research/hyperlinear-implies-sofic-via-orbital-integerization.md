@@ -9,6 +9,8 @@ requires:
   - balanced-replica-hs-amplification
 ---
 
+**Note, 2026-12-16.** The target is refuted by `hyperlinear-nonsofic-group`. This does not refute the premise `coherent-configuration-orbital-rounding`, which stays open, because this route has a gap: a coherent configuration need not come from a permutation group, and the step from the configuration to a permutation model is not proved, as the text below says. The exact rounding also needs a control of the rank that the premise does not supply.
+
 The intermediate-category route: unitary representation → approximately
 coherent orbital algebra → finite relational model → permutation action.
 

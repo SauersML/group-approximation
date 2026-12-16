@@ -3,6 +3,8 @@ rg: 2
 id: stw74-separable-two-level-projection-descent
 kind: claim
 title: In a separable LXXIV algebra a hereditary subalgebra whose 2x2 matrices contain a projection contains one
+refuted_by:
+  - infinite-projections-do-not-force-pure-infiniteness
 distinct_from:
   stw74-hypothesis-forces-property-sp: that asks for a projection in every nonzero hereditary subalgebra of an arbitrary LXXIV algebra; this asks only for level-two descent in separable LXXIV algebras.  The two are equivalent through the routes stw74-separable-two-level-descent-forces-sp and stw74-property-sp-gives-separable-two-level-descent, but the statements differ.
   stw74-lxxiv-hinge-is-two-level-descent: that is a proved equivalence inside each LXXIV algebra; this is the open level-two statement itself, restricted to separable algebras.
@@ -10,6 +12,8 @@ distinct_from:
 artifacts:
   - research/artifacts/stw74-two-level-descent-2026-09-16.md
 ---
+
+**REFUTED (2026-12-16): false, by the route `stw74-separable-two-level-descent-forces-sp`.** The algebra `A` of `infinite-projections-do-not-force-pure-infiniteness` is separable, unital and simple, all its nonzero projections are infinite, and it fails (SP). So by `stw74-lxxiv-hinge-is-two-level-descent` it has a hereditary subalgebra `H` without nonzero projection such that `M_2(H)` has one. This is given the theorem of Ma and Zheng, arXiv:2611.21234, preprint, not refereed. What follows was written while this was open.
 
 Let `B` be a separable unital simple C\*-algebra in which every nonzero
 projection is infinite.  If `H` is a hereditary C\*-subalgebra of `B` and

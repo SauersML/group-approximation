@@ -3,6 +3,8 @@ rg: 2
 id: strict-design-with-one-relator-table-group
 kind: claim
 title: Some strict automaton design has a one-relator canonical table group
+refuted_by:
+  - one-relator-groups-sofic
 distinct_from:
   triangular-forward-tables-force-surjectivity: that proves designs whose forward partitions eliminate completely are bijective; this asks for a strict design whose forward partition leaves exactly one relator after elimination.
   nonsofic-one-relator-group: that asks for a nonsofic one-relator group directly; this asks for one arising as the table group of a strict automaton design, which would supply it.
@@ -10,7 +12,9 @@ artifacts:
   - research/artifacts/canonical-table-groups-for-automaton-designs-2026-09-12.md
 ---
 
-**OPEN.** Exhibit a design `(A, S, M, nu, mu)` and a minimal forward-sufficient
+**REFUTED (2026-12-16): false, by the route `one-relator-table-core-gives-nonsofic-one-relator-group`.** Such a design would give a one-relator group that is not sofic, and the other premises of the route are established. By `one-relator-groups-sofic` every one-relator group is sofic. This is given the theorem of Son, arXiv:2610.02213, preprint, not refereed. What follows was written while this was open.
+
+Exhibit a design `(A, S, M, nu, mu)` and a minimal forward-sufficient
 marked partition `E` whose canonical table group `U_E`, after the triangular
 eliminations of `triangular-forward-tables-force-surjectivity`, is a one-relator
 group, and over which the realization is injective and not surjective.

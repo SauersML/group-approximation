@@ -3,6 +3,8 @@ rg: 2
 id: kt-strong-nielsen-covariant-microstates
 kind: claim
 title: Strong covariant microstates exist for the Kun--Thom affine Nielsen action
+refuted_by:
+  - kt-double-reduced-cstar-is-not-mf
 distinct_from:
   kt-double-mixed-word-trace-selection: that asks only for normalized-Hilbert--Schmidt mixed moments of the two amalgam vertices; this asks for operator-norm strong convergence of the explicit free-radical covariant pair.
   finite-dimensional-nielsen-cocycle-models-kill-mark: that rules out exact finite-dimensional covariant pairs; this permits genuinely approximate actor tables and asks whether they strongly converge.
@@ -10,6 +12,8 @@ distinct_from:
 artifacts:
   - research/artifacts/kt-double-mf-trace-literature-audit-2026-08-30.md
 ---
+
+**REFUTED (2026-12-16): false, by the route `kt-strong-nielsen-models-give-reduced-mf`.** By that route `(SNM2)`, `(SNM3)` and `(SNM5)` embed `C*_r(D)` in a matrix corona, and its other premise is established. By `kt-double-reduced-cstar-is-not-mf` there is no such embedding. This is given results of Liu (manuscript of 20 September 2026) and Thom, and the pair of Kun and Thom, arXiv:2608.06222; preprints, not refereed. The page on the wreath products names a second proof that does not use the result of Liu (`kun-thom-wreath-family-is-not-hyperlinear`). What follows was written while this was open.
 
 Use `X,o,N,alpha` from `kt-double-is-nielsen-semidirect-product`.  There are
 dimensions `d_n` and maps

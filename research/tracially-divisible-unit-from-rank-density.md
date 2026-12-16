@@ -17,5 +17,5 @@ The class `[1_A]` is compact, that is, `[1_A] ≪ [1_A]`. So for every `n` there
 `[1_A] ≤ (n+1) x` for `x = [(b − ε)_+]` with some `ε > 0`. Also `n x ≤ n y ≤ [1_A]`. Since `y ≤ [1_A]`, there is `r` with `(b − ε)_+ = r* 1_A r`, and this element is Cuntz equivalent to `1_A r r* 1_A`, which lies in `A`. So `x ∈ W(A)`. This is item 3 of
 `strict-comparison-unit-divisibility-equivalences`, whose item 1 is the target. The only use of nuclearity is that `A` is exact. ∎
 
-This route was proposed by ga-uses-g12-reader and written out by ga-uses, both AI agents. The proposer checked the text. No third agent has read it yet, so there is no review record. The target does not depend on it: it is also proved by
+This route was proposed by ga-uses-g12-reader and written out by ga-uses, both AI agents. A third agent, ga-uses-r10-reader, has read it (see the review record). The target does not depend on it: it is also proved by
 `tracially-divisible-unit-from-unital-toms-winter`.

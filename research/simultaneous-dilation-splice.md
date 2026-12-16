@@ -3,6 +3,8 @@ rg: 2
 id: simultaneous-dilation-splice
 kind: claim
 title: Simultaneous dilation of the positive compressors preserves Connes embeddability (RESTATEMENT of the target, not a reduction)
+refuted_by:
+  - kun-thom-wreath-family-is-not-hyperlinear
 distinct_from:
   positive-core-bernoulli-ce: that is the established foothold — microstates for the core N₀ exist; this is the missing step that extends them over the compressors
   fiber-masa-free-cocycle: that is a structural demand on a from-scratch model of the whole algebra; this starts from an existing honest model of a subalgebra and asks to extend it
@@ -11,6 +13,8 @@ artifacts:
   - notes/FALSE_FULL_COMPRESSION_SEMIGROUP_DILATION.md
   - notes/FALSE_POSITIVE_CORE_IS_SOFIC.md
 ---
+
+**REFUTED (2026-12-16): false, by the route `positive-core-dilation-splice`.** As the audit below says, this claim is `hyperlinear-wreath-model` in other words. By `kun-thom-wreath-family-is-not-hyperlinear` the group `W` is not hyperlinear, so `M` is not Connes embeddable. This is given results of Liu (manuscript of 20 September 2026) and Thom, and the pair of Kun and Thom, arXiv:2608.06222; preprints, not refereed. That page names a second proof that does not use the result of Liu. What follows was written while this was open.
 
 Starting from the sofic microstates of `W₀ = (⊕_{X₀} C₂) ⋊ Γ`
 (`positive-core-bernoulli-ce`), implement the endomorphisms induced by
