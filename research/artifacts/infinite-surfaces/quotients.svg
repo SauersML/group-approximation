@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Countable commutative groups that are quotients of the group of the Loch Ness monster, and some that are not">
+  <rect width="900" height="330" fill="#ffffff"/>
+  <rect x="30" y="60" width="405" height="240" rx="14" fill="#e6f2ea" stroke="#2e7d4f" stroke-width="2"/>
+  <rect x="465" y="60" width="405" height="240" rx="14" fill="#fbeae8" stroke="#c0392b" stroke-width="2"/>
+  <text x="30" y="38" font-size="19" font-weight="bold" fill="#111">Which countable commutative groups are shadows of the monster?</text>
+  <text x="52" y="94" font-size="18" font-weight="bold" fill="#2e7d4f">Shadows: divisible plus bounded</text>
+  <text x="487" y="94" font-size="18" font-weight="bold" fill="#c0392b">Not shadows: all others</text>
+  <g font-size="17" fill="#111">
+    <text x="52" y="136">all fractions</text>
+    <text x="52" y="170">all fractions, whole numbers count as 0</text>
+    <text x="52" y="204">every finite commutative group</text>
+    <text x="52" y="238">Z/5 + Z/5 + Z/5 + ...</text>
+    <text x="52" y="272">sums of two of these</text>
+    <text x="487" y="136">the whole numbers</text>
+    <text x="487" y="170">fractions with denominator 1, 2, 4, 8, ...</text>
+    <text x="487" y="204">Z/2 + Z/3 + Z/5 + Z/7 + Z/11 + ...</text>
+    <text x="487" y="238">Z/2 + Z/4 + Z/8 + Z/16 + ...</text>
+  </g>
+</svg>
