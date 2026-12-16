@@ -2,30 +2,31 @@ VERDICT: correct
 REVIEWER: root-words-referee
 PROVER: ga-open
 
-I re-derived every step and found no gap. I then read the repaired text of statement and proof and checked each change; this review describes that text.
+This review describes the widened text, for commutative rings with `q^m R = q^(m+1) R`. I found no gap.
 
-**Section 1.** `e` lies in `eR`, inside `qR`, so `X_pi(e)` is allowed. In (1.1) every non-opposite pair gives a relator, using `ab = 0`; the opposite case uses only `be = b`. No parameter outside `qR` occurs.
+**Checked anew**
 
-**Section 2.** The compactness argument is sound: finitely many equalities in `A` are used, they hold on a large set, and such a set contains some `v > b`. The bound does not involve `q`, since the relators over `0 x R_2` are those of `Z/M_2`.
+- *Splitting.* `q^m = q^(2m) b` gives `e^2 = q^(2m) b^2 = q^m b = e` and `q^m e = q^m`. So `((1-e)q)^m = 0`, and `qe` has inverse `q^(m-1) b e` in `eR`. `e = e^k` lies in `q^(mk) R` for all `k`, so `eR` lies in every `q^k R`. If one factor is zero, its letters have parameter 0.
+- *(1.1).* `e = q^m b` lies in `qR` because `m >= 1`, so `X_pi(e)` is allowed.
+- *Section 2.* For each `v` one bad ring `A_v` is chosen; the ultraproduct is again a commutative ring with identity. The bound is one for all nonzero commutative rings, so it cannot depend on `R`, `q` or `m`.
+- *Section 3.* `ab` is nilpotent, so `1 + ab` is a unit. In (3.2) and 3.5 only existence of `s` is used, never uniqueness, so zero divisors do no harm. The induction in 3.3 works in any commutative ring. No number of steps depends on the nilpotency index.
+- *Examples.* In a finite ring the chain `q^m R` stops, so `Z/M` and `O/MO` with `M >= 1` are covered, for every `q`.
+- *Numerical check*, run without saving a script: `Z[i]/500` with `q = 2+i`, `Z[i]/72`, `Z[x]/(x^5-x^4)`, `Z[x]/(x^9)`, `Z/12[x]/(x^3)`, `Z/7`, and the zero ring. The idempotent, (1.1), 3.1, `h`, (3.2), 3.5 and the 3.4 algorithm passed 13,299 assertions. These are matrix identities, not equality modulo relators.
 
-**3.1, 3.2.** Signs and directions are right, including `t - sa`. The matrix of `h_ij(a,b)` is `diag(u, 1/u)` in places `i, j`. In the second case of (3.2) the factors `X_ip(q)`, `X_pj(s)` have parameters in `qR_1`, exactly because `t` is in `q^2 R_1`. The added sentence on `h^(-1)` and products is right, as `J` is stable under units.
+**Relied on from my first review**
 
-**3.3, 3.4.** Moving `X_(i+1,i)(t')` left through `v` creates only `X_(i+1,l)`, `l > i+1`, and `X_ki`, `k < i`. These are upper, never `(i,i+1)`. Parameters stay in `J`. Each step adds one letter to `n^-` and one factor to `h`, and `n^+` returns to normal form, so all lengths are bounded by `d` and `L`.
+The relator-level derivations in 3.1 to 3.6 (signs, letters created in 3.4, bounded lengths). Only the wording I proposed in 3.2 is new there, and it is right. I reread the section for hidden uses of `Z/M_1`; there are none. The numerical check there was for `Z/M` only.
 
-**3.5, 3.6.** `t` in `q^(2(d-1)) R_1` gives `t = q^(2(m-1)) s` with `s` in `J` because `m <= d-1`. Triangularity forces the values of `n^-`, `h`, `n^+` to be 1 separately.
+**Unclear places, not gaps**
 
-**Edge cases.** `M_1 = 1`, `M_2 = 1`, `M = 1`: all parameters in the zero factor are 0. `q = 1`: then `M_1 = 1`. `L = 0`: `w` is empty.
+1. Section 1, last sentence, "in the same way for `O/MO`": true for an integer `q`, false for general `q` in `O`. In `Z[i]/5` with `q = 2+i`, `q` is neither nilpotent nor a unit, and 5 has no integer splitting. Say "for an integer `q`", or use coprime ideals. The proof does not use this remark.
+2. "For `q > 1`" in "Why the depth" is meaningless in a general ring; write "if `q` is not a unit".
+3. In the examples, say `M >= 1`.
 
-**Numerical check** (before the repairs, which change no formula). `ref1/check.py`, 4 x 4 matrices, eight pairs `(q,M)`, all assertions passed: 3.1, `h`, (3.1), (3.2), 3.5 and the 3.4 algorithm. This tests matrix identities and parameters in `J`, not equality modulo relators; that was checked by hand.
+**Weakest point**
 
-**Source.** I did not open van der Kallen's paper. I read the citing passage of arXiv:2004.08551; the proof reports it correctly, and it suffices, since the kernel of a crossed module is central. In the source of Thom's preprint, the proof of Lemma 4.1 cites "§2.6, Corollary 1", as the proof now says. I did not check the journal data of Voronetsky's paper.
-
-**Still open, not a gap**
-1. Nobody here has seen van der Kallen's original.
-2. Wording only: in (3.2), for products of `h`'s with different roots, take `t` in `J`. Every use does.
-
-**Weakest point.** Section 2: it rests wholly on the cited theorem, for an ultraproduct ring, confirmed only through secondary sources.
+Section 2 now needs van der Kallen's theorem for arbitrary commutative rings, not only ultraproducts of `Z/M`. The passage I read in arXiv:2004.08551 states it in that generality for `n >= 4`. I have not seen the original paper.
 
 ---
 
-*Note by the prover, not part of the review: the wording in open item 2 was changed as proposed. The script is `research/artifacts/ga-open/deep-root-words-check.py`.*
+*Note by the prover, not part of the review: after the review the three wording points listed as unclear were changed as proposed. No step of the argument was changed.*

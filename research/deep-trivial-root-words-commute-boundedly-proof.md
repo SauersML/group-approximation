@@ -2,16 +2,16 @@
 rg: 2
 id: deep-trivial-root-words-commute-boundedly-proof
 kind: route
-title: Split Z/M at q; use van der Kallen's centrality on the part prime to q and a Gauss decomposition where q is nilpotent
+title: Split the ring at q; use van der Kallen's centrality where q is invertible and a Gauss decomposition where q is nilpotent
 target: deep-trivial-root-words-commute-boundedly
 requires: []
 ---
 
 **Convention.** For words `u, v` in the letters `X_ij(t)`, `t in qR`, write `u ~ v` if `u v^(-1)` is a product of boundedly many conjugates of Steinberg relators over `qR` and their inverses. *Bounded* means bounded by a number that depends only on `d` and `L`. The relation `~` may be used boundedly many times in a row and inside bounded words. Trivially `X_ij(0) ~ 1` and `X_ij(t)^(-1) ~ X_ij(-t)`. All words below have bounded length.
 
-## 1. Splitting the modulus
+## 1. Splitting the ring
 
-Write `M = M_1 M_2`, where every prime factor of `M_1` divides `q` and `gcd(M_2, q) = 1`. Then `R = R_1 x R_2` with `R_i = Z/M_i`. Let `e = (0,1)`. As `q` is a unit in `R_2`, we have `eR = 0 x R_2`, contained in `q^k R` for all `k`, and `q^k R = q^k R_1 x R_2`.
+By assumption `q^m R = q^(2m) R`, so `q^m = q^(2m) b` with `b in R`. Put `e = q^m b`. Then `e^2 = q^(2m) b^2 = e` and `q^m e = q^m`. Let `R_1 = (1-e)R` and `R_2 = eR`, rings with identities `1-e` and `e`; one of them may be zero. Then `R = R_1 x R_2`. In `R_1` the element `q` is nilpotent, because `q^m (1-e) = 0`. In `R_2` it is a unit, because `q^m b e = e`. So `eR = 0 x R_2` is contained in `q^k R` for all `k`, and `q^k R = q^k R_1 x R_2`. For `R = Z/M` and an integer `q` one can take `R_i = Z/M_i`, where `M = M_1 M_2`, every prime factor of `M_1` divides `q`, and `gcd(M_2,q) = 1`. In the same way `R_i = O/M_i O` for `R = O/MO` and an integer `q`.
 
 **(1.1)** If `a in (1-e)qR` and `b in eR`, then `[X_ij(a), X_kl(b)] ~ 1` for all roots `(i,j)`, `(k,l)`.
 
@@ -21,9 +21,9 @@ Let `w` be as in the statement. Split each letter, `X_ij(t) ~ X_ij((1-e)t) X_ij(
 
 `[w_1, X_kl(t_1)] ~ 1` for `t_1 in q^2 R_1`, and `[w_2, X_kl(t_2)] ~ 1` for `t_2 in R_2`.
 
-## 2. The part prime to q
+## 2. The part where q is a unit
 
-Relations with parameters in `0 x R_2` are the Steinberg relations of the ring with identity `R_2 = Z/M_2`. We may assume `M_2 >= 2`, since otherwise all these parameters are 0. Suppose that no bound for `[w_2, X_kl(t_2)]` exists for some `L`. Then for every `v` there are a modulus `m_v`, a word `w_v` of length at most `L` over `Z/m_v` with matrix value 1, and a root element, such that the commutator needs more than `v` relators. Take a nonprincipal ultrafilter and the ultraproduct `A` of the rings `Z/m_v`. On a large set the lengths, signs and root indices are constant, so we get a word `w` over `A` with matrix value 1 and a root element over `A`. By van der Kallen, *Another presentation for Steinberg groups*, Indag. Math. 39 (1977), 304--312, Section 2.6, Corollary 1, the kernel of `St_d(A) -> SL_d(A)` is central for every commutative ring `A` and `d >= 4`. (That paper was not opened here. The place is quoted from Thom, arXiv:2612.24298, proof of Lemma 4.1. The introduction of Voronetsky, *Centrality of K_2-functor revisited*, J. Pure Appl. Algebra 225:4 (2021), https://arxiv.org/abs/2004.08551, was opened. It states van der Kallen's theorem in the form that `St(n,K)` is a crossed module over `GL(n,K)` for every commutative ring `K` and `n >= 4`; the kernel of a crossed module is central.) So the commutator is a product of some finite number `b` of conjugates of relators over `A`. Choose representatives of the finitely many parameters that occur. The finitely many identities in `A` that make each relator a relator, and those used in the free cancellation, hold on a large set. So on a large set `b` relators are enough, a contradiction for `v > b`. This is the argument of Lemma 4.1 in Thom, arXiv:2612.24298; it is repeated here so that nothing depends on that preprint.
+Relations with parameters in `0 x R_2` are the Steinberg relations of the ring with identity `R_2`. We may assume `R_2 != 0`, since otherwise all these parameters are 0. Suppose that no bound for `[w_2, X_kl(t_2)]` exists for some `L`. Then for every `v` there are a nonzero commutative ring `A_v`, a word `w_v` of length at most `L` over `A_v` with matrix value 1, and a root element, such that the commutator needs more than `v` relators. Take a nonprincipal ultrafilter and the ultraproduct `A` of the rings `A_v`. On a large set the lengths, signs and root indices are constant, so we get a word `w` over `A` with matrix value 1 and a root element over `A`. By van der Kallen, *Another presentation for Steinberg groups*, Indag. Math. 39 (1977), 304--312, Section 2.6, Corollary 1, the kernel of `St_d(A) -> SL_d(A)` is central for every commutative ring `A` and `d >= 4`. (That paper was not opened here. The place is quoted from Thom, arXiv:2612.24298, proof of Lemma 4.1. The introduction of Voronetsky, *Centrality of K_2-functor revisited*, J. Pure Appl. Algebra 225:4 (2021), https://arxiv.org/abs/2004.08551, was opened. It states van der Kallen's theorem in the form that `St(n,K)` is a crossed module over `GL(n,K)` for every commutative ring `K` and `n >= 4`; the kernel of a crossed module is central.) So the commutator is a product of some finite number `b` of conjugates of relators over `A`. Choose representatives of the finitely many parameters that occur. The finitely many identities in `A` that make each relator a relator, and those used in the free cancellation, hold on a large set. So on a large set `b` relators are enough, a contradiction for `v > b`. This is the argument of Lemma 4.1 in Thom, arXiv:2612.24298; it is repeated here so that nothing depends on that preprint.
 
 ## 3. The part where q is nilpotent
 
