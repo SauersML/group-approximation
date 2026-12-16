@@ -8,8 +8,12 @@ import Mathlib.RingTheory.TwoSidedIdeal.Operations
 
 The question is printed as Problem FP2 of the World of Groups list: "Can a non-trivial finitely
 presented group be isomorphic to its direct square?"  The answer is yes.  Finitely generated
-examples have been known since 1974 (J. M. Tyrer Jones, Direct products and the Hopf property).  We
-found no earlier finitely presented one.
+examples have been known since 1974 (J. M. Tyrer Jones, Direct products and the Hopf property).
+
+Two other authors probably had a finitely presented example first.  A preprint of Wei Ji and Jiang
+Yang, "A universal finitely presented Kazhdan group isomorphic to its direct square", registered on
+14 December 2026 (DOI 10.13140/RG.2.2.26320.14080), announces this in its title.  We have not read
+it.
 
 Problem 21.47 of the Kourovka Notebook asks for less: a finitely presented group `G` isomorphic to
 `G × H` for some nontrivial `H`.  Take `H = G`.
