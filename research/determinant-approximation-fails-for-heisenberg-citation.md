@@ -5,8 +5,6 @@ kind: route
 title: Theorem 2 of Kammeyer, arXiv:2609.15567 (preprint)
 target: determinant-approximation-fails-for-heisenberg
 requires: []
-artifacts:
-  - https://arxiv.org/abs/2609.15567
 ---
 **By citation.** Checked 2026-12-15.
 
@@ -35,3 +33,5 @@ value 2 without Deninger's formula.
 the credit belongs to J. Boschheidgen, whose theorem on limit eigenvalue distributions suggested it.
 
 OpenAI's determinant paper of 23 September 2026 also cites this result and notes that it does not violate the lower bound one.
+
+Source: https://arxiv.org/abs/2609.15567

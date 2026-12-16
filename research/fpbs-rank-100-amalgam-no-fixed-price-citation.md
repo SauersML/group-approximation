@@ -5,8 +5,6 @@ kind: route
 title: Import OpenAI, A group without fixed price, Theorem 1.1
 target: fpbs-rank-100-amalgam-has-no-fixed-price
 requires: []
-artifacts:
-  - https://github.com/openai/math/tree/main/preprints/A-group-without-fixed-price-October-5-2026
 ---
 **Source.** OpenAI, *A group without fixed price*, 5 October 2026, unrefereed preprint, without a Lean formalization
 (checked 2026-12-15), at
@@ -41,3 +39,5 @@ For `M > max(100, 99/η)` the two costs differ. This is the target.
 who was not told the result of that reading, did the same and compared the source with the published files. Neither found a
 gap. The least routine step is the planar lemma with coefficients (Lemma 6.1) as used in Theorem 7.1. No person outside this
 project is known to us to have confirmed the proof.
+
+Source: https://github.com/openai/math/tree/main/preprints/A-group-without-fixed-price-October-5-2026

@@ -7,8 +7,6 @@ distinct_from:
   determinant-conjecture-counterexample-exists: that asks for one determinant below one; here every determinant is at least one, and only the convergence along finite quotients fails.
   fk-transfer-needs-uniform-log-integrability: that says what extra tail condition makes determinants converge; this is an integral group-ring element over a nilpotent group where they do not converge.
   determinant-conjecture-holds-for-sofic-groups: that is the lower bound one for sofic groups, which the Heisenberg group satisfies; this shows that finite approximations need not compute the determinant.
-artifacts:
-  - https://arxiv.org/abs/2609.15567
 ---
 **ESTABLISHED (literature import)** by `determinant-approximation-fails-for-heisenberg-citation`. The theorem is due to
 H. Kammeyer.
@@ -32,3 +30,5 @@ Kammeyer it grew out of Question 13.52 of Lück's *L^2-Invariants*, which asks w
 - Lück approximation of `L^2`-Betti numbers is not affected.
 - Convergence still holds when the logarithmic tails are uniformly integrable (`fk-transfer-needs-uniform-log-integrability`).
   So that condition fails for `f` along the chain `H_i`. Section 4 of the source also proves this directly.
+
+Source: https://arxiv.org/abs/2609.15567

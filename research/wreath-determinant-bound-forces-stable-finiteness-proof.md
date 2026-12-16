@@ -5,8 +5,6 @@ kind: route
 title: A rational projection of trace d + theta that factors mod p through d columns, lifted to an integral matrix (OpenAI's construction, any two primes)
 target: wreath-determinant-bound-forces-stable-finiteness
 requires: []
-artifacts:
-  - https://github.com/openai/math/tree/main/preprints/A-Counterexample-to-the-Group-Ring-Determinant-Conjecture-September-23-2026
 ---
 Complete proof, following OpenAI, *A Counterexample to the Group-Ring Determinant Conjecture*, 23 September 2026,
 Sections 2 to 5, where `p = 2` and `l = 3`. Step 0 and its use in Step 5 replace their Lemmas 4.1 and 4.2.
@@ -70,3 +68,5 @@ integral lifts of `u_q, v_q`, of sizes `m x d` and `d x m`. Put
 `log det(J) = -tau(P) log q`. Therefore
 
     log det(A) = d log q - (d + theta) log q = - theta log q < 0.
+
+Source: https://github.com/openai/math/tree/main/preprints/A-Counterexample-to-the-Group-Ring-Determinant-Conjecture-September-23-2026

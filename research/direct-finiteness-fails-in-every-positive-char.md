@@ -8,8 +8,6 @@ distinct_from:
   stable-finiteness-failure-refutes-surjunctivity: that turns a one-sided inverse over a finite field into a strict automaton; this supplies the one-sided inverse.
   direct-finiteness-not-inherited-by-quotients: that is about quotients of rings; this is about group algebras.
   leavitt-unit-group-algebra-not-directly-finite: that asks for a failure on the binary Leavitt unit group; the groups here are given by random graphs, and nothing is said about that group.
-artifacts:
-  - https://arxiv.org/abs/2611.04599
 ---
 **ESTABLISHED (literature import)** by `direct-finiteness-fails-in-every-positive-char-citation`.
 The theorem is due to N. Mghirbi and S. Douglas, building on OpenAI.
@@ -41,3 +39,5 @@ and a surjunctive group has directly finite group algebras over finite fields. S
 - `G_p` depends on `p`.
 - It says nothing about hyperlinearity.
 - It does not name a familiar group. The groups come from random labelled graphs.
+
+Source: https://arxiv.org/abs/2611.04599

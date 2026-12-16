@@ -5,8 +5,6 @@ kind: route
 title: Lift the factorization mod a power of p, build OpenAI's integral matrix, compare idempotents by adding complements, and extend the state
 target: determinant-bound-forces-mod-p-trace-bound
 requires: []
-artifacts:
-  - https://github.com/openai/math/tree/main/preprints/A-Counterexample-to-the-Group-Ring-Determinant-Conjecture-September-23-2026
 ---
 Complete proof. Notation as in the target. For an operator `T` with bounded inverse, `log det(T) = (1/2) tau(log(T* T))`. On
 invertible matrices over `N(G)` the determinant is multiplicative (Fuglede--Kadison 1952; Lück, *L^2-Invariants*,
@@ -76,3 +74,5 @@ to a state `s` on `K_0(R_p)`. This is item 3.
 
 **Finite subgroups.** For `F` finite of order prime to `p`, `P = (1/|F|) sum_(g in F) g` is an idempotent over `Z_(p)[G]` with
 `tau(P) = 1/|F|`. ∎
+
+Source: https://github.com/openai/math/tree/main/preprints/A-Counterexample-to-the-Group-Ring-Determinant-Conjecture-September-23-2026

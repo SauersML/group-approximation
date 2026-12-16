@@ -6,8 +6,6 @@ title: If a group satisfies the determinant conjecture, then K_0 of its group al
 distinct_from:
   wreath-determinant-bound-forces-stable-finiteness: that applies the integral matrix construction to one projection over a wreath product; this states what the construction gives for all idempotents over the group itself, and packages it as a state on K_0.
   determinant-conjecture-iff-serre-class-spectra: that reformulates the conjecture by spectral measures; this is a consequence in characteristic p.
-artifacts:
-  - https://github.com/openai/math/tree/main/preprints/A-Counterexample-to-the-Group-Ring-Determinant-Conjecture-September-23-2026
 ---
 Let `G` be a discrete group and `p` a prime. Write `Z_(p)` for the rationals with denominator prime to `p`, `P'` for the
 reduction mod `p` of a matrix `P` over `Z_(p)[G]`, and `tau(P)` for the sum over the diagonal of the coefficients at `1`.
@@ -35,3 +33,5 @@ self-adjoint. Items 2 and 3 were not found there. No priority is claimed. Checke
 (`research-reviews/determinant-bound-forces-mod-p-trace-bound-proof.md`).
 
 Route: `determinant-bound-forces-mod-p-trace-bound-proof`.
+
+Source: https://github.com/openai/math/tree/main/preprints/A-Counterexample-to-the-Group-Ring-Determinant-Conjecture-September-23-2026

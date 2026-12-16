@@ -5,9 +5,6 @@ kind: route
 title: Main Theorem of Mghirbi and Douglas, arXiv:2611.04599 (preprint; the authors report a Lean 4 proof)
 target: direct-finiteness-fails-in-every-positive-char
 requires: []
-artifacts:
-  - https://arxiv.org/abs/2611.04599
-  - https://github.com/Apsiape/kaplansky-conjectures-hyperbolic-groups
 ---
 **By citation.** Checked 2026-12-15.
 
@@ -52,3 +49,5 @@ There are no further hypotheses. The case `p = 2` is their Corollary 5.2, and od
 - **Lee and Miasnikov**, arXiv:2612.02155v1, Theorem C(2): random torsion-free hyperbolic groups, every positive characteristic.
 
 OpenAI's preprints are at https://github.com/openai/math/tree/main/preprints.
+
+Source: https://arxiv.org/abs/2611.04599 and https://github.com/Apsiape/kaplansky-conjectures-hyperbolic-groups

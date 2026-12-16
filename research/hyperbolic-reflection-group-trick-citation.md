@@ -5,8 +5,6 @@ kind: route
 title: Theorem D of Avramidi, Okun and Schreve, arXiv:2301.06112v2
 target: hyperbolic-reflection-group-trick
 requires: []
-artifacts:
-  - https://arxiv.org/abs/2301.06112
 ---
 **By citation.** Checked 2026-12-15 in the LaTeX source of arXiv:2301.06112v2 (17 January 2024). The article is published in
 Geom. Funct. Anal. 34 (2024), 303--376, doi:10.1007/s00039-024-00667-w; the numbering here is that of the arXiv version.
@@ -33,3 +31,5 @@ Geom. Funct. Anal. 34 (2024), 303--376, doi:10.1007/s00039-024-00667-w; the numb
 
 **How far read.** The introduction and the part of Section 7 that proves (1) to (4). The appendix, which proves (6), was not
 read. Part (6) is not used in `closed-aspherical-hyperbolic-nonsofic-manifolds`.
+
+Source: https://arxiv.org/abs/2301.06112

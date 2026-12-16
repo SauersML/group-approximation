@@ -7,8 +7,6 @@ distinct_from:
   determinant-conjecture-counterexample-exists: that is the bare existence of a violation; this produces one on an explicit group from any failure of stable finiteness in characteristic p.
   stable-finiteness-failure-refutes-surjunctivity: that turns the same datum into a strict automaton over the same group; this turns it into an integral matrix with determinant below one over a wreath product.
   determinant-conjecture-holds-for-sofic-groups: that proves the bound for sofic groups; there F_p[H] is stably finite, so the hypothesis here is never met.
-artifacts:
-  - https://github.com/openai/math/tree/main/preprints/A-Counterexample-to-the-Group-Ring-Determinant-Conjecture-September-23-2026
 ---
 **ESTABLISHED** by `wreath-determinant-bound-forces-stable-finiteness-proof`, which is a complete proof.
 
@@ -31,3 +29,5 @@ to `1`. The block shears are removed by multiplicativity of the determinant inst
 contrapositive is stated.
 
 **What this does not say.** `G` has elements of order `l`, so this gives no violation over a torsion-free group.
+
+Source: https://github.com/openai/math/tree/main/preprints/A-Counterexample-to-the-Group-Ring-Determinant-Conjecture-September-23-2026
