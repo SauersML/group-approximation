@@ -30,4 +30,4 @@ is flexibly HS-stable.
 
 **Literature (checked 2026-12-15).** Fournier-Facio and Willett, https://arxiv.org/abs/2603.18456, prove *very* flexible stability (no bound on D_n/d_n) for groups of manifolds of dimension at most 3, limit groups, virtually free-by-cyclic groups and many one-relator groups; this covers Corollaries 3 and 4 and part of 5 in the weaker sense. Gerasimova and Shchepin, https://arxiv.org/abs/2305.08720, treat amalgams over finite subgroups. We found no earlier result with D_n/d_n -> 1 for the groups in Corollaries 3 to 5 with at least one handle relation.
 
-**What it does not say.** Nothing about strict stability (D_n = d_n), rates, genus 0 or 1, the non-orientable surfaces N_3 and N_4, or orbifolds with reflections (for instance the right-angled Coxeter group of the pentagon).
+**What it does not say.** Nothing about strict stability (D_n = d_n), rates, genus 0 or 1, the non-orientable surfaces N_3 and N_4, or orbifolds with reflections. The right-angled Coxeter groups of polygons with at least 5 sides are treated separately in `polygon-coxeter-groups-are-flexibly-hs-stable`.
