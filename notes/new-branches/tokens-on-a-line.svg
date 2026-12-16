@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" font-family="Helvetica, Arial, sans-serif" font-size="15">
+<title>Top: tokens on random places of a line, more in the middle than near the ends; two neighbouring places are exchanged. Bottom: in dimension one there is room between n tokens and n squared tokens, in dimension two the two numbers agree up to a logarithm, in dimension three there is no room.</title>
+<defs>
+<marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker>
+</defs><rect width="960" height="560" fill="#ffffff"/>
+<text x="40" y="32" text-anchor="start" fill="#222222" font-size="18" font-weight="bold">Many tokens on random places, more in the middle than near the ends</text>
+<path d="M62 205 L480 85 L898 205 Z" fill="#dfe8f3" stroke="none"/>
+<line x1="50" y1="205" x2="910" y2="205" stroke="#7d8791" stroke-width="2"/>
+<line x1="62" y1="201" x2="62" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<line x1="84" y1="201" x2="84" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<line x1="106" y1="201" x2="106" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<line x1="128" y1="201" x2="128" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<line x1="150" y1="201" x2="150" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<circle cx="150" cy="193" r="7" fill="#2b5d9b"/>
+<line x1="172" y1="201" x2="172" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<line x1="194" y1="201" x2="194" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<line x1="216" y1="201" x2="216" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<line x1="238" y1="201" x2="238" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<circle cx="238" cy="193" r="7" fill="#2b5d9b"/>
+<line x1="260" y1="201" x2="260" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<line x1="282" y1="201" x2="282" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<circle cx="282" cy="193" r="7" fill="#2b5d9b"/>
+<circle cx="282" cy="177" r="7" fill="#2b5d9b"/>
+<line x1="304" y1="201" x2="304" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<line x1="326" y1="201" x2="326" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<circle cx="326" cy="193" r="7" fill="#2b5d9b"/>
+<line x1="348" y1="201" x2="348" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<circle cx="348" cy="193" r="7" fill="#2b5d9b"/>
+<circle cx="348" cy="177" r="7" fill="#2b5d9b"/>
+<circle cx="348" cy="161" r="7" fill="#2b5d9b"/>
+<line x1="370" y1="201" x2="370" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<line x1="392" y1="201" x2="392" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<circle cx="392" cy="193" r="7" fill="#2b5d9b"/>
+<circle cx="392" cy="177" r="7" fill="#2b5d9b"/>
+<line x1="414" y1="201" x2="414" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<circle cx="414" cy="193" r="7" fill="#2b5d9b"/>
+<circle cx="414" cy="177" r="7" fill="#2b5d9b"/>
+<circle cx="414" cy="161" r="7" fill="#2b5d9b"/>
+<circle cx="414" cy="145" r="7" fill="#2b5d9b"/>
+<line x1="436" y1="201" x2="436" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<circle cx="436" cy="193" r="7" fill="#2b5d9b"/>
+<circle cx="436" cy="177" r="7" fill="#2b5d9b"/>
+<circle cx="436" cy="161" r="7" fill="#2b5d9b"/>
+<line x1="458" y1="201" x2="458" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<circle cx="458" cy="193" r="7" fill="#2b5d9b"/>
+<circle cx="458" cy="177" r="7" fill="#2b5d9b"/>
+<circle cx="458" cy="161" r="7" fill="#2b5d9b"/>
+<circle cx="458" cy="145" r="7" fill="#2b5d9b"/>
+<circle cx="458" cy="129" r="7" fill="#2b5d9b"/>
+<line x1="480" y1="201" x2="480" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<circle cx="480" cy="193" r="7" fill="#2b5d9b"/>
+<circle cx="480" cy="177" r="7" fill="#2b5d9b"/>
+<circle cx="480" cy="161" r="7" fill="#2b5d9b"/>
+<circle cx="480" cy="145" r="7" fill="#2b5d9b"/>
+<line x1="502" y1="201" x2="502" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<circle cx="502" cy="193" r="7" fill="#2b5d9b"/>
+<circle cx="502" cy="177" r="7" fill="#2b5d9b"/>
+<circle cx="502" cy="161" r="7" fill="#2b5d9b"/>
+<circle cx="502" cy="145" r="7" fill="#2b5d9b"/>
+<circle cx="502" cy="129" r="7" fill="#2b5d9b"/>
+<line x1="524" y1="201" x2="524" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<circle cx="524" cy="193" r="7" fill="#2b5d9b"/>
+<circle cx="524" cy="177" r="7" fill="#2b5d9b"/>
+<circle cx="524" cy="161" r="7" fill="#2b5d9b"/>
+<circle cx="524" cy="145" r="7" fill="#2b5d9b"/>
+<line x1="546" y1="201" x2="546" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<circle cx="546" cy="193" r="7" fill="#c0392b"/>
+<circle cx="546" cy="177" r="7" fill="#c0392b"/>
+<circle cx="546" cy="161" r="7" fill="#c0392b"/>
+<line x1="568" y1="201" x2="568" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<circle cx="568" cy="193" r="7" fill="#2b5d9b"/>
+<circle cx="568" cy="177" r="7" fill="#2b5d9b"/>
+<line x1="590" y1="201" x2="590" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<line x1="612" y1="201" x2="612" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<circle cx="612" cy="193" r="7" fill="#c0392b"/>
+<circle cx="612" cy="177" r="7" fill="#c0392b"/>
+<line x1="634" y1="201" x2="634" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<circle cx="634" cy="193" r="7" fill="#2b5d9b"/>
+<line x1="656" y1="201" x2="656" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<circle cx="656" cy="193" r="7" fill="#2b5d9b"/>
+<line x1="678" y1="201" x2="678" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<circle cx="678" cy="193" r="7" fill="#2b5d9b"/>
+<circle cx="678" cy="177" r="7" fill="#2b5d9b"/>
+<line x1="700" y1="201" x2="700" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<line x1="722" y1="201" x2="722" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<line x1="744" y1="201" x2="744" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<circle cx="744" cy="193" r="7" fill="#2b5d9b"/>
+<line x1="766" y1="201" x2="766" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<line x1="788" y1="201" x2="788" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<circle cx="788" cy="193" r="7" fill="#2b5d9b"/>
+<line x1="810" y1="201" x2="810" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<line x1="832" y1="201" x2="832" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<line x1="854" y1="201" x2="854" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<line x1="876" y1="201" x2="876" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<line x1="898" y1="201" x2="898" y2="209" stroke="#7d8791" stroke-width="1.5"/>
+<path d="M546 214 L546 229 L612 229 L612 214" fill="none" stroke="#c0392b" stroke-width="2.2"/>
+<text x="626" y="234" text-anchor="start" fill="#c0392b" font-size="14">3 and 6 are exchanged</text>
+<text x="40" y="262" text-anchor="start" fill="#222222" font-size="15">One token hardly ever stands on a red place. With about n tokens on a line of length n, one will.</text>
+<text x="40" y="283" text-anchor="start" fill="#222222" font-size="15">A shift of the whole line changes the crowd only a little. It takes about n&#178; tokens to notice this.</text>
+<text x="180" y="113" text-anchor="middle" fill="#5b7fa6" font-size="14">the window; the tokens follow its square</text>
+<text x="546" y="245" text-anchor="middle" fill="#c0392b" font-size="14">3</text>
+<text x="612" y="245" text-anchor="middle" fill="#c0392b" font-size="14">6</text>
+<text x="40" y="334" text-anchor="start" fill="#222222" font-size="18" font-weight="bold">How many tokens are right?</text>
+<text x="340" y="366" text-anchor="middle" fill="#7d8791" font-size="15">n</text>
+<text x="560" y="366" text-anchor="middle" fill="#7d8791" font-size="15">n&#178;</text>
+<text x="780" y="366" text-anchor="middle" fill="#7d8791" font-size="15">n&#179;</text>
+<text x="40" y="405" text-anchor="start" fill="#222222" font-size="15">on a line</text>
+<line x1="190" y1="400" x2="900" y2="400" stroke="#d5d9dd" stroke-width="8"/>
+<line x1="340" y1="400" x2="560" y2="400" stroke="#2b7a4b" stroke-width="8"/>
+<text x="450" y="390" text-anchor="middle" fill="#2b7a4b" font-size="14">room</text>
+<line x1="560" y1="389" x2="560" y2="411" stroke="#2b5d9b" stroke-width="3"/>
+<line x1="340" y1="389" x2="340" y2="411" stroke="#c0392b" stroke-width="3"/>
+<text x="40" y="455" text-anchor="start" fill="#222222" font-size="15">in a plane</text>
+<line x1="190" y1="450" x2="900" y2="450" stroke="#d5d9dd" stroke-width="8"/>
+<circle cx="560" cy="450" r="7" fill="#2b7a4b"/>
+<text x="574" y="440" text-anchor="start" fill="#2b7a4b" font-size="14">just enough, thanks to a logarithm</text>
+<text x="40" y="505" text-anchor="start" fill="#222222" font-size="15">in space</text>
+<line x1="190" y1="500" x2="900" y2="500" stroke="#d5d9dd" stroke-width="8"/>
+<line x1="560" y1="489" x2="560" y2="511" stroke="#2b5d9b" stroke-width="3"/>
+<line x1="780" y1="489" x2="780" y2="511" stroke="#c0392b" stroke-width="3"/>
+<text x="670" y="490" text-anchor="middle" fill="#222222" font-size="14">no room: open</text>
+<text x="560" y="530" text-anchor="middle" fill="#2b5d9b" font-size="14">more than this: the ends are noticed</text>
+<text x="810" y="548" text-anchor="middle" fill="#c0392b" font-size="14">fewer than this: the exchange is not seen</text>
+</svg>
