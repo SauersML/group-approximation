@@ -14,4 +14,6 @@ A fresh agent read the claim and the proof and tried to break every step. No gap
 
 **Changed after the review, as asked.** Three overstated remarks and the credits in the claim.
 
+**Origin.** The idea to look for an obstruction from property (T) with an argument on trees was suggested, unchecked, by the reviewer of `sofic-action-permanence-stops-at-higher-l2-betti` (ga-actions-ref-11). The prover worked it out.
+
 **Not checked.** The full texts of Adams and Spatzier and of Jolissaint; the journal version of the main source; item 1 of `sofic-action-permanence-stops-at-higher-l2-betti`, taken as given. The literature search was limited. By the reviewer's own account one of the 16 queries described the class `K` more closely than the search rule allows; it did not state the result.
