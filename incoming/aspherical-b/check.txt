@@ -1,0 +1,2 @@
+# aspherical-b, 2026-12-16 16:47: Part B2 of the aspherical degree-one theorem, first step: the transport of a graph with group elements on its edges
+GroupApproximation.Aspherical.VoltageTransport GroupApproximation.Aspherical.Voltage.exists_transport GroupApproximation.Aspherical.Voltage.hol_star GroupApproximation.Aspherical.Voltage.hol_segment
