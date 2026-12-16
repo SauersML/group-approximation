@@ -8,7 +8,10 @@ artifacts:
   - research/artifacts/stw99-dynamics-cluster-2026-08-30.md
 ---
 
-**Note, 2026-12-16.** The algebras of both kinds have uniform property `Γ`, by Andrea Vaccaro, [*Stable rank one, tracial local homogeneity and uniform property Γ*](https://arxiv.org/abs/2604.24682), arXiv 2604.24682, April 2026, Theorem A. By the classification of Carrión, Castillejos, Evington, Gabe, Schafhauser, Tikuisis and White ([arXiv 2310.20594](https://arxiv.org/abs/2310.20594), Theorem C) their tracial completions are then determined by the simplex of traces alone. For the Villadsen algebras of the first type that are not `Z`-stable this simplex is the Poulsen simplex (Elliott, Li and Niu, [arXiv 2209.10649](https://arxiv.org/abs/2209.10649), Theorem 4.5). So it is enough to show that the ergodic measures are dense in the invariant measures of the minimal subshifts of Giol and Kerr. What follows was written before we knew this.
+**ESTABLISHED (2026-12-16)** by `stw35-yes-by-the-poulsen-simplex`. **Yes.** The two kinds of algebras even share one and the same tracial completion, `giol-kerr-and-villadsen-share-one-tracial-completion`. Both kinds have uniform property `Γ`,
+by A. Vaccaro ([arXiv 2604.24682](https://arxiv.org/abs/2604.24682), Theorem A). By the classification of tracially complete C\*-algebras ([arXiv 2310.20594](https://arxiv.org/abs/2310.20594), Theorem C) the completions are then
+determined by the simplex of traces. For the Villadsen algebras this is the Poulsen simplex (Elliott, Li and Niu, [arXiv 2209.10649](https://arxiv.org/abs/2209.10649), Theorem 4.5). What we add, and did not find in print, is that it is the
+Poulsen simplex for the subshifts of Giol and Kerr as well: `shifts-with-moving-alphabet-have-poulsen-measures`. The exact words of the problem are: "Let A be a non-Z-stable crossed product from [187]. Is the tracial completion of A the same as the tracial completion of a Villadsen algebra of the first type?" What follows was written before we knew this.
 
 **Problem XXXV of Schafhauser--Tikuisis--White, arXiv:2506.10902.**  Is
 the tracial completion of a non-`Z`-stable Giol--Kerr crossed product

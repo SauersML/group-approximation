@@ -4,7 +4,7 @@ In June 2025 C. Schafhauser, A. Tikuisis and S. White wrote a list of 99 problem
 ([arXiv 2506.10902](https://arxiv.org/abs/2506.10902); second version of May 2026). Since then many of them have been settled. This page
 says for each problem what we know on 16 December 2026.
 
-**In numbers.** 34 problems are settled, 33 are settled in part, and for 32 we found no answer. The rows XXVII(2), XXIX, XXX, LX(1) and LXXVIII rest on a
+**In numbers.** 35 problems are settled, 32 are settled in part, and for 32 we found no answer. The rows XXVII(2), XXIX, XXX, LX(1) and LXXVIII rest on a
 preprint of 14 December 2026.
 
 **How to read the table.** The second column is a statement, not a question. "Yes" means that the statement is true, "no" that it is
@@ -53,7 +53,7 @@ that is missing here, please tell us.
 | XXXII | Free minimal actions give Z-stable crossed products, amenable and nonamenable halves. `stw99-problem-xxxii-z-stable-crossed-products` | in part | first part yes: Glasner and Liu, [2609.23702](https://arxiv.org/abs/2609.23702) |
 | XXXIII | All free minimal amenable actions have dynamical comparison. `stw99-problem-xxxiii-dynamical-comparison` | in part | Glasner and Liu, [2609.23702](https://arxiv.org/abs/2609.23702) |
 | XXXIV | Z-stability of minimal amenable crossed products is dynamically characterised by almost finiteness. `stw99-problem-xxxiv-dynamical-characterisation` | in part | yes for the integers: OpenAI, [Radius of comparison](https://github.com/openai/math/tree/main/preprints/Radius-of-comparison-equals-half-the-mean-dimension-September-25-2026) |
-| XXXV | Giol-Kerr crossed products and Villadsen algebras share tracial completions. `stw99-problem-xxxv-giol-kerr-tracial-completion` | in part | comes down to the density of ergodic measures, by Vaccaro, [2604.24682](https://arxiv.org/abs/2604.24682), and [2310.20594](https://arxiv.org/abs/2310.20594) |
+| XXXV | Giol-Kerr crossed products and Villadsen algebras share tracial completions. `stw99-problem-xxxv-giol-kerr-tracial-completion` | yes | this project (`giol-kerr-and-villadsen-share-one-tracial-completion`), with Vaccaro, [2604.24682](https://arxiv.org/abs/2604.24682), and [2310.20594](https://arxiv.org/abs/2310.20594) |
 | XXXVI | Radius of comparison of minimal Z-crossed products is half the mean dimension. `stw99-problem-xxxvi-phillips-toms` | yes | OpenAI, [Radius of comparison](https://github.com/openai/math/tree/main/preprints/Radius-of-comparison-equals-half-the-mean-dimension-September-25-2026) |
 | XXXVII | Compute the classification invariant of classifiable crossed products. `stw99-problem-xxxvii-compute-ktu` | open |  |
 | XXXVIII | Outer actions of amenable groups on Z-stable stably finite algebras give Z-stable crossed products. `stw99-problem-xxxviii-noncommutative-crossed-z-stable` | yes | OpenAI, [Equivariant Jiang–Su stability for amenable actions in the unital stably finite case](https://github.com/openai/math/tree/main/preprints/Equivariant-Jiang-Su-Stability-for-Amenable-Actions-in-the-Unital-Stably-Finite-Case-October-5-2026) |
