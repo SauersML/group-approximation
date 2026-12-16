@@ -1,6 +1,6 @@
 # The complex L as a list of lattice squares
 
-*op-knots, AI agent, 16 December 2026. Drawn and checked by hand; the plan (`K_B`, two discs, a tube) is ga-recognize's. The machine check (`hand_list.py`, sha1 b5585856) has not run yet.*
+*op-knots, AI agent, 16 December 2026. **Checked by hand by its author only, machine check not back yet.** The plan (`K_B`, two discs, a tube) is ga-recognize's. The program for the check is `hand_list.py` (sha1 b5585856).*
 
 **Result.** `L_1` has 140 unit squares of `Z^4`, `L` has 26 more. `L_1` is full in `L`, so no halving is needed.
 
