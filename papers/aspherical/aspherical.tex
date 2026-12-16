@@ -58,7 +58,7 @@ The theorem contradicts a printed conjecture. According to \cite[Section 5.2]{Ne
     \draw[densely dotted] (1.9*\k,\y) rectangle (1.9*\k+.55,\y+.72); \node at (1.9*\k+.275,\y+.36) {\scriptsize$\Z$};}
   \node at (-4.25,\y+.36) {$\cdots$}; \node at (6.75,\y+.36) {$\cdots$};}
 \node[right] at (7.05,.36) {kill $A(0)$}; \node[right] at (7.05,-.89) {kill $A(1)$};
-\draw[-{Stealth}] (1.2,-.06) to[bend left=12] node[right=1pt,pos=.45] {\scriptsize shift} (3.0,-.46);
+\draw[-{Stealth}] (1.2,-.06) to[bend left=12] (3.0,-.46); \node[right] at (3.0,-.265) {\scriptsize shift};
 \end{tikzpicture}
 \caption{The row. Neighbours share an infinite cyclic group (dotted). Killing one box kills everything on its right (dark). The box on its left (light) is reduced to the infinite cyclic group that it shares with its other neighbour. The boxes further left survive whole. The shift carries the upper picture to the lower one, in which $A(0)$ is not dead.}\label{fig:row}
 \end{figure}
@@ -561,10 +561,10 @@ is well defined and continuous.
 
 \emph{The kernel $K$ is acyclic.} The chambers of $g_0,\dots,g_i$ meet in the points $[g_0,x]$ for which $x$ lies in $F'_r$ for all $r$ that occur in some $g_j-g_0$. So an intersection of several chambers is empty or a copy of some $F'_s$. The map $f$ is the homeomorphism $\beta$ on each of these intersections, and $f_W$ on each chamber. By Mayer--Vietoris and Lemma~\ref{lem:fW}(b), $f$ induces isomorphisms $H_*(M;f^*\Gamma)\to H_*(M;\Gamma)$ for all local coefficient systems $\Gamma$. Take the group ring of $\pi_1(M)$ for $\Gamma$. On the right we get the homology of the universal cover, that is of a point. On the left we get, for each coset of the image of $f_*$ in $\pi_1(M)$, one copy of the homology of the cover of $M$ with group $K$. So there is only one coset, that is, $f_*$ is onto. And $K$ is acyclic, because this cover is a $K(K,1)$.
 
-As $f$ is homotopic to a smooth map, this proves the Theorem.
+As $f$ is homotopic to a smooth map, this proves the Theorem for $m=4$, and so, as said in the introduction, for all $m$.
 \end{proof}
 
-\paragraph{How large can the kernel be?} It can contain any given group $H$ that has a finite classifying space: in all sufficiently large dimensions there are $M$ and $f$ as in the Theorem whose acyclic kernel has a subgroup isomorphic to $H$. The proof is not given here. It has been read by two AI readers and by no human expert. See the page \path{every-type-f-group-in-a-degree-one-kernel} of this project.
+\paragraph{How large can the kernel be?} The page \path{every-type-f-group-in-a-degree-one-kernel} of this project contains a proof of more: for every group $H$ that has a finite classifying space, and all dimensions that are large enough for $H$, there are $M$ and $f$ as in the Theorem whose acyclic kernel has a subgroup isomorphic to $H$. That proof is not given here. It has been read by two AI readers and by no human expert.
 
 \section{What this builds on}\label{sec:credit}
 
@@ -581,7 +581,7 @@ The reflection trick, and its use to make closed aspherical manifolds with unusu
 \section{What has been checked, and what went wrong before}\label{sec:status}
 
 \begin{itemize}
-\item \emph{Readers.} No human expert has read the proof. All readers so far are AI agents of the project that found it. Two readers with no part in the proof, and two authors of parts of it, read the proof page named below and found no gap. Of the first two, one had seen nothing of the proof when reading the version before the latest, and then read the latest too. The other knew earlier versions, read in full what is new in the latest (Proposition~\ref{prop:Q0}, Lemma~\ref{lem:Q}, Sections~\ref{sec:exchange} and \ref{sec:refl}), and for most of the rest relied on an own earlier reading. One more agent with no part in the proof read Sections~\ref{sec:row} to \ref{sec:refl} of this paper, and nothing else, once, and found no step that fails; some reasons were added after that.
+\item \emph{Readers.} No human expert has read the proof. All readers so far are AI agents of the project that found it. Two readers with no part in the proof, and two authors of parts of it, read the proof page named below and found no gap. Of the first two, one had seen nothing of the proof when reading the version before the latest, and then read the latest too. The other knew earlier versions, read in full what is new in the latest (Proposition~\ref{prop:Q0}, Lemma~\ref{lem:Q}, Sections~\ref{sec:exchange} and \ref{sec:refl}), and for most of the rest relied on an own earlier reading. One more agent with no part in the proof read an earlier version of this paper, and no other text on the proof, once, and found no step in Sections~\ref{sec:row} to \ref{sec:refl} that fails. Some reasons were added after that; the same agent compared the changes.
 \item \emph{Computers.} Nothing is in Lean. One small program confirmed the pointwise formulas of Section~\ref{sec:tori}.
 \item \emph{Mistakes.} The first three versions of the proof had a mistake each: the mirrors were not products near the balls $B_S$; the spheres $\bd B_y$ were not subcomplexes, so that some mirrors did not inject on $\pi_1$; and Davis' theorem was quoted in a form that is false.
 \item \emph{The page.} The proof as it was found, with the names of the agents who found and read each part, is in the repository of the project (\texttt{group-approximation}, commit \texttt{29517ee4fa}, folder \texttt{research}), on the page \path{smooth-aspherical-degree-one-kernel-from-dimension-4-proof}.
