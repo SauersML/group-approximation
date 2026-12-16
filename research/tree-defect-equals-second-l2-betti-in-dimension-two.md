@@ -17,13 +17,14 @@ distinct_from:
 - It would fit what is known on the other side. The non-sofic group with a finite aspherical 2-complex of Sandhu and Thom (arXiv:2610.24836v1) has far more relators than generators, so positive Euler characteristic and
   `b_2^(2) > 0`.
 - A positive answer would also answer Gaboriau's question on cost for these groups: every infinite group with a finite aspherical 2-complex would have cost `1 + b_1^(2)` (`few-broken-2-cells-make-a-group-cheap`). So this question is at least as
-  hard, and a group with a finite aspherical 2-complex and larger cost would answer it negatively. For random groups with few relators the cost is `1 + b_1^(2)` (Donoso-Echenique and Silva, arXiv:2610.29502v1, Theorem A), which fits.
+  hard, and a group with a finite aspherical 2-complex and larger cost would answer it negatively. For random groups in the few-relator model the cost is asymptotically almost surely `1 + b_1^(2)` (Donoso-Echenique and Silva, arXiv:2610.29502v1, Theorem A), which fits.
 - A negative answer would be a group of dimension two that hides from L2-homology something that every tree picture must break.
 
 **Evidence.** `td >= b_2^(2)` always. Equality holds
 - for reducible presentations without proper powers, in particular one relator that is not a proper power (both are 0);
 - for right-angled Artin groups of graphs without triangles, so for products of two free groups;
-- for free groups extended by the integers with the usual presentation (both are 0).
+- for all virtually RFRS groups of dimension at most two with `b_2^(2) = 0`, with any finite presentation (`coherent-rfrs-2-groups-are-approximately-treeable`); in this class `td = 0` means coherent;
+- for aspherical mapping tori with extra relators, among them hyperbolic groups with `b_2^(2) > 0` (`mapping-torus-presentations-have-sharp-tree-defect`).
 
 **Not true in dimension three:** torsion-free subgroups of finite index in `SL_3(Z)` have dimension three, `b_2^(2) = 0` and positive defect (`kazhdan-groups-have-positive-tree-defect`). This does not decide the question: an infinite group with property (T) and a finite 2-dimensional
 `K(G,1)` has `b_2^(2) = 1 + b_2(G) >= 1`.
@@ -33,5 +34,8 @@ distinct_from:
    `b_2^(2) = |R| - |S| + 1`.
 2. Small cancellation presentations with more relators than generators.
 3. Two-dimensional groups with `b_2^(2) = 0` that are not known to be sofic.
+
+**A caution.** For `b_2^(2) > 0` the number `td(P)` could depend on the chosen basis of relators, also among aspherical presentations of one group. If it does, the right question is whether some aspherical presentation has `td(P) = b_2^(2)(G)`. The heart of
+the matter is the case `b_2^(2) = 0`, where `td(P) = 0` does not depend on `P`.
 
 **Status.** Open. Searches of 2026-12-16 found no source that asks this; they were not exhaustive.
