@@ -57,7 +57,9 @@ theorem isApproxAction_mul (G : Type) [Group G] [Finite G] (K : Finset G) {ε : 
     rw [hs, proportion_univ]
     linarith
   · have hs : {x : G | g * x = h * x} = ∅ :=
-      Set.eq_empty_iff_forall_notMem.mpr fun x hx => hgh (mul_right_cancel hx)
+      Set.eq_empty_iff_forall_notMem.mpr fun x hx => by
+        have hx' : g * x = h * x := hx
+        exact hgh (mul_right_cancel hx')
     show proportion {x : G | g * x = h * x} ≤ ε
     rw [hs, proportion_empty]
     exact hε.le
@@ -72,7 +74,7 @@ example {M : Type} [Monoid M] [DecidableEq M] {g : M} (hg : g ≠ 1) :
   intro h
   have h1 : proportion {x : Unit | x = x} ≤ 1 / 2 :=
     h.separated g (by simp) 1 (by simp) hg
-  have hs : {x : Unit | x = x} = Set.univ := Set.eq_univ_of_forall fun x => rfl
+  have hs : {x : Unit | x = x} = Set.univ := Set.eq_univ_of_forall fun x => (rfl : x = x)
   rw [hs, proportion_univ] at h1
   norm_num at h1
 
@@ -81,7 +83,9 @@ theorem mostly_left_of_right {Y : Type*} [Finite Y] {δ : ℝ} (f f' : Y → Y)
     (h : Mostly δ fun y => f (f' y) = y) : Mostly δ fun y => f' (f y) = y := by
   have hsub : f' '' {y | f (f' y) = y} ⊆ {y | f' (f y) = y} := by
     rintro _ ⟨y, hy, rfl⟩
-    exact congrArg f' hy
+    have hy' : f (f' y) = y := hy
+    show f' (f (f' y)) = f' y
+    exact congrArg f' hy'
   have hinj : Set.InjOn f' {y | f (f' y) = y} := by
     intro y hy z hz hyz
     have hy' : f (f' y) = y := hy
@@ -117,7 +121,7 @@ theorem not_isSoficMonoid_of_one_sided {M : Type*} [Monoid M] {a b : M} (hab : a
   have e5 : Mostly (3 / 4) fun _ : X => False := by
     refine (((e2.and e3).and e4).weaken (by norm_num)).mono fun x hx => hx.1.2 ?_
     exact hx.1.1.symm.trans (hx.2.trans (h1 x).symm)
-  have h4 := Mostly.le_proportion e5
+  have h4 : (1 : ℝ) - 3 / 4 ≤ proportion {_x : X | False} := Mostly.le_proportion e5
   have hs : {_x : X | False} = ∅ := Set.eq_empty_iff_forall_notMem.mpr fun _ h => h
   rw [hs, proportion_empty] at h4
   norm_num at h4
@@ -133,8 +137,10 @@ def succMap : Function.End ℕ :=
 theorem predMap_mul_succMap : predMap * succMap = 1 :=
   funext fun n => Nat.pred_succ n
 
-theorem succMap_mul_predMap : succMap * predMap ≠ 1 := fun h =>
-  Nat.one_ne_zero (congrFun h 0)
+theorem succMap_mul_predMap : succMap * predMap ≠ 1 := by
+  intro h
+  have h1 : Nat.succ (Nat.pred 0) = 0 := congrFun h 0
+  exact Nat.succ_ne_zero _ h1
 
 /-- The monoid of all maps `ℕ → ℕ` is not sofic. -/
 example : ¬ IsSoficMonoid (Function.End ℕ) :=

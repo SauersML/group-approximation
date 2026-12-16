@@ -60,7 +60,7 @@ abbrev Compression (R : ℕ) (P : Submonoid Q) : Type :=
 
 /-- The point `Γ`. -/
 noncomputable def origin (R : ℕ) (P : Submonoid Q) : Compression R P :=
-  .pt (QuotientGroup.mk 1)
+  CompressionMonoid.pt (QuotientGroup.mk 1 : Cosets R P)
 
 /-- The inclusion of the group. -/
 noncomputable def inc (R : ℕ) (P : Submonoid Q) : Lamplighter Q R →* Compression R P :=
@@ -72,13 +72,14 @@ noncomputable def site (k : Q) (c : ZMod R) : Lamplighter Q R :=
 
 /-- The product of the point `Γ` and an element of the group. -/
 theorem origin_mul (g : Lamplighter Q R) :
-    origin R P * inc R P g = .pt (QuotientGroup.mk g⁻¹) := by
+    origin R P * inc R P g =
+      (CompressionMonoid.pt (QuotientGroup.mk g⁻¹ : Cosets R P) : Compression R P) := by
   have h : (QuotientGroup.mk (g⁻¹ * 1) : Cosets R P) = QuotientGroup.mk g⁻¹ := by rw [mul_one]
   exact congrArg (CompressionMonoid.pt : Cosets R P → Compression R P) h
 
 /-- Elements of `P` act on the point `Γ` from the left like elements of the group from the right. -/
 theorem comp_mul_origin (k : ↥P) :
-    (.comp k : Compression R P) * origin R P = origin R P * inc R P (base (k : Q)) := by
+    (CompressionMonoid.comp k : Compression R P) * origin R P = origin R P * inc R P (base (k : Q)) := by
   rw [origin_mul]
   have h : (QuotientGroup.mk (1 * (base (k : Q) : Lamplighter Q R)⁻¹) : Cosets R P) =
       QuotientGroup.mk (base (k : Q) : Lamplighter Q R)⁻¹ := by
@@ -89,11 +90,12 @@ theorem comp_mul_origin (k : ↥P) :
 theorem origin_mul_site (k : Q) (c : ZMod R) :
     origin R P * inc R P (base k * site k c) = origin R P * inc R P (base k) := by
   have h1 : k * k⁻¹ = 1 := mul_inv_cancel k
-  have h2 : (base k : Lamplighter Q R) * site k c = lampOf (Finsupp.single 1 c) * base k := by
+  have h2 : (base k : Lamplighter Q R) * site k c =
+      lampOf (Finsupp.single (1 : Q) c) * (base k : Lamplighter Q R) := by
     unfold site
     rw [base_mul_lampOf_single, h1]
   have h3 : ((base k : Lamplighter Q R) * site k c)⁻¹⁻¹ * (base k : Lamplighter Q R)⁻¹ =
-      lampOf (Finsupp.single 1 c) := by
+      lampOf (Finsupp.single (1 : Q) c) := by
     rw [inv_inv, h2, mul_inv_cancel_right]
   have h4 : ((base k : Lamplighter Q R) * site k c)⁻¹⁻¹ * (base k : Lamplighter Q R)⁻¹ ∈
       lampsOn R (P : Set Q) := by
@@ -133,7 +135,9 @@ theorem not_isSoficMonoid_compression : ¬ IsSoficMonoid (Compression 120 shears
     map_one (base : SL2Z →* Lamplighter SL2Z 120)
   refine not_isSoficMonoid_of_streets (ι := ZMod 120) (ZMod.card 120)
     (inc 120 shears)
-    (x := origin 120 shears) (tu := .comp ⟨upper, upper_mem⟩) (tl := .comp ⟨lower, lower_mem⟩)
+    (x := origin 120 shears)
+    (tu := (CompressionMonoid.comp ⟨upper, upper_mem⟩ : Compression 120 shears))
+    (tl := (CompressionMonoid.comp ⟨lower, lower_mem⟩ : Compression 120 shears))
     (s := base quarter) (r := base rot) (z := base (quarter * quarter)) (u := base upper) (l := base lower)
     (gu := site upper) (gl := site lower) ?_ ?_ ?_ ?_ ?_ ?_
     (comp_mul_origin shears ⟨upper, upper_mem⟩) (origin_mul_site shears upper)
@@ -164,12 +168,14 @@ theorem exists_sofic_nonsofic_same_unit_action :
   have hQ : Group.ResiduallyFinite SL2Z := SL2Z_residuallyFinite
   have hG : Group.ResiduallyFinite (Lamplighter SL2Z 120) := Lamplighter.residuallyFinite
   have hGfg : Group.FG (Lamplighter SL2Z 120) := Lamplighter.fg SL2Z_fg
+  have hU : Group.ResiduallyFinite (NullMonoid (Lamplighter SL2Z 120) ↥shears (Cosets 120 shears))ˣ :=
+    residuallyFinite_of_injective
+      (NullMonoid.unitsEquiv (Lamplighter SL2Z 120) ↥shears (Cosets 120 shears)).symm.toMonoidHom
+      (NullMonoid.unitsEquiv (Lamplighter SL2Z 120) ↥shears (Cosets 120 shears)).symm.injective
   exact ⟨NullMonoid (Lamplighter SL2Z 120) ↥shears (Cosets 120 shears), Compression 120 shears,
     inferInstance, inferInstance, toCompression, unitsCompression _ _ _,
     ⟨NullMonoid.fg_of_transitive hGfg shears_fg _ (exists_smul_eq shears),
-      CompressionMonoid.fg_of_transitive hGfg shears_fg _ (exists_smul_eq shears),
-      residuallyFinite_of_injective (NullMonoid.unitsEquiv _ _ _).symm.toMonoidHom
-        (NullMonoid.unitsEquiv _ _ _).symm.injective⟩,
+      CompressionMonoid.fg_of_transitive hGfg shears_fg _ (exists_smul_eq shears), hU⟩,
     ⟨NullMonoid.jRel_one_iff_isUnit, CompressionMonoid.jRel_one_iff_isUnit⟩,
     ⟨toCompression_units, toCompression_mul_of_isUnit⟩,
     NullMonoid.isSoficMonoid shears.subtype Subtype.val_injective _

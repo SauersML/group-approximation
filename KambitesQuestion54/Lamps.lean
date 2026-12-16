@@ -224,7 +224,10 @@ theorem fg [NeZero R] (hQ : Group.FG Q) : Group.FG (Lamplighter Q R) := by
 /-- A homomorphism of the groups of places moves the lamps along, and adds them up where places come together. -/
 noncomputable def push {Q' : Type} [Group Q'] (π : Q →* Q') : Lamplighter Q R →* Lamplighter Q' R where
   toFun v := ⟨Finsupp.mapDomain π v.lamp, π v.pos⟩
-  map_one' := Lamplighter.ext Finsupp.mapDomain_zero (map_one π)
+  map_one' := by
+    refine Lamplighter.ext ?_ (map_one π)
+    show Finsupp.mapDomain π (0 : Q →₀ ZMod R) = 0
+    exact Finsupp.mapDomain_zero
   map_mul' := by
     intro v w
     refine Lamplighter.ext ?_ (map_mul π v.pos w.pos)
@@ -238,6 +241,7 @@ noncomputable def push {Q' : Type} [Group Q'] (π : Q →* Q') : Lamplighter Q R
       Finsupp.mapDomain π v.lamp + move (π v.pos) (Finsupp.mapDomain π w.lamp)
     rw [Finsupp.mapDomain_add, h]
 
+omit [Group Q] in
 /-- Finitely many lamps on finitely many places give a finite group. -/
 theorem finite_of_finite [NeZero R] [Finite Q] : Finite (Lamplighter Q R) := by
   refine Finite.of_injective
@@ -271,13 +275,18 @@ theorem residuallyFinite [NeZero R] [Group.ResiduallyFinite Q] :
     have hval : Finsupp.mapDomain π w.lamp (π x) = w.lamp x :=
       Finsupp.mapDomain_apply' (w.lamp.support : Set Q) w.lamp (fun _ h => h) hinj
         (Finset.mem_coe.mpr (Finsupp.mem_support_iff.mpr hx))
-    have hzero : (push π w).lamp (π x) = (1 : Lamplighter Q' R).lamp (π x) := by rw [hone]
+    have hzero : Finsupp.mapDomain π w.lamp (π x) = 0 := by
+      have h := congrArg (fun v : Lamplighter Q' R => v.lamp (π x)) hone
+      exact h
     exact hval.symm.trans hzero
   · obtain ⟨Q', _, _, π, hπ⟩ := exists_finite_quotient_avoiding {w.pos} fun y hy => by
       rw [Finset.mem_singleton.mp hy]
       exact hr
     refine ⟨Lamplighter Q' R, inferInstance, finite_of_finite, push π, fun hone => ?_⟩
-    exact hπ w.pos (Finset.mem_singleton_self _) (congrArg Lamplighter.pos hone)
+    have h : π w.pos = 1 := by
+      have h1 := congrArg Lamplighter.pos hone
+      exact h1
+    exact hπ w.pos (Finset.mem_singleton_self _) h
 
 end Lamplighter
 

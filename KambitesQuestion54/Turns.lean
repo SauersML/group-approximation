@@ -90,11 +90,9 @@ theorem shear_words (hz : s * s = z) (hzz : z * z = 1) (hr : r * (r * r) = 1) (h
   have hsz' : ∀ x, s * (z * x) = z * (s * x) := fun x => by rw [← mul_assoc, hsz, mul_assoc]
   have hrz' : ∀ x, r * (z * x) = z * (r * x) := fun x => by rw [← mul_assoc, hrz, mul_assoc]
   have hzz' : ∀ x, z * (z * x) = x := fun x => by rw [← mul_assoc, hzz, one_mul]
-  have hr' : ∀ x, r * (r * (r * x)) = x := fun x => by
-    rw [← mul_assoc r r x, ← mul_assoc r (r * r) x, hr, one_mul]
   rw [hu, hl]
   refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_, ?_, ?_⟩⟩ <;>
-    simp only [mul_assoc, mul_one, hrz, hrz', hsz, hsz', hzz, hzz', hr, hr']
+    simp only [mul_assoc, mul_one, hrz, hrz', hsz, hsz', hzz', hr]
 
 end Words
 
