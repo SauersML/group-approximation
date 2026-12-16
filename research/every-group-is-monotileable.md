@@ -13,9 +13,12 @@ title: Every finite subset of every group lies in a finite set whose left transl
 
 **What this graph adds.** `micro-supported-groups-are-monotileable`: true for every group with a faithful micro-supported action on a Hausdorff space, for instance Thompson's groups F, T, V and the infinite simple amenable groups of Juschenko and Monod. In particular every group is a subgroup and a quotient of a monotileable group. So if some group is not monotileable, the property passes neither to subgroups nor to quotients.
 
+`micro-supported-amenable-groups-folner-tiles`: if such a group is countable and amenable, the tiles can be chosen almost invariant (Følner). This is Weiss's stronger form of the question, for this class.
+
 ## Attempts
 
 1. **Tiles that move freely.** Look for a finite set T, with at least two elements, such that a single uncovered point can be moved to any other place by exchanging finitely many disjoint translates of T; then only a count modulo |T| would be left. *Impossible in every group.* Such exchanges put 1 − a into the left ideal ℚ[G]T for every a in G, where T also denotes the sum of its elements. As the coefficients of T have sum |T| ≠ 0, the ideal is all of ℚ[G]. Group rings in characteristic 0 are directly finite (Kaplansky), so T is a unit. If 1_C · T is the constant function 1, then 1_C is the constant 1/|T|, which is not an indicator function. So a set that moves freely never tiles.
 2. **Tiles that move freely only inside a finite box of commuting elements.** Works when conjugates of small elements commute: `micro-supported-groups-are-monotileable`.
+3. **The same box, cut by a rule taken from ergodic theory.** Any rule that reads finitely many independent colours of a group element cuts the box into the pieces of one exact tile. An almost equivariant rule gives an almost invariant tile: `micro-supported-amenable-groups-folner-tiles`.
 
 *Not covered by either:* infinite simple groups without small supports. Tarski monsters have no micro-supported action, since commuting elements there lie in one cyclic subgroup. For the simple lattices in products of trees of Burger and Mozes we know no such action.
