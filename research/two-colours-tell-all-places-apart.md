@@ -1,0 +1,47 @@
+---
+rg: 2
+id: two-colours-tell-all-places-apart
+kind: claim
+title: "Every infinite finitely generated group can be painted with two colours such that any two places at distance at most n look different as soon as slightly more than log_2 |B(n)| places around them are in view, B(n) a ball of radius n; if fewer than log_2 |B(n/2)| places are in view, no painting can do it; and such a painting can be computed from the names of the places exactly if the word problem is solvable"
+---
+
+![A piece of the plane grid, painted with two colours. Two places are marked, each with the diamond of radius 3 around it, and the two diamonds are shown enlarged: they are different. In this piece no two places whose diamond lies in the piece have the same diamond](artifacts/ga-tarski/painting.svg)
+
+**The picture.** All places of the map (Cayley graph) of an infinite group look alike. Paint them with two colours. Can you do it such that every place gets a look of its own? Not if you only see a fixed distance `R`: there are only finitely many views of radius `R`, so some of them come back. But you can ask that places that look alike are *far* from each other. *How far must one look to tell apart any two places at distance at most `n`?*
+
+**Definitions.** `G` is an infinite group with a finite symmetric generating set `S`, `B(R)` is the ball of radius `R` around 1, and `β(R) = |B(R)|`. A *painting* is a map `c: G → {0,1}`. The *view* of radius `R` from the place `g` is the map `B(R) → {0,1}`, `t ↦ c(gt)`: we walk from `g` along the word `t` and look. Let `R_c(n)` be the smallest `R` such that any two different places at distance at most `n` have different views of radius `R` (or infinity).
+
+**Theorem.** Let `0 < ε < 1`.
+
+- (a) There are a painting `c` with two colours and a number `R_0` such that for all `R ≥ R_0` the following holds: two different places with the same view of radius `R` have a distance `n` with `β(n) > 2^{(1-ε)β(R)}`.
+- (b) Conversely, let `c` be any painting with two colours. If `β(n) > 2^{β(R)}`, then there are two different places at distance at most `2n` with the same view of radius `R`.
+- (c) If the word problem of `G` is solvable, then the painting in (a) can be chosen such that the colour of a place is computable from its name, that is, from a word for it. If the word problem is not solvable, then no painting as in (a) is computable in this way.
+
+So for the painting in (a) and all large `n`
+
+`β(R_c(n) - 1) < (1-ε)^{-1} log_2 β(n)`,   and   `β(R_c(n)) ≥ log_2 β(⌊n/2⌋)` for every painting `c`.
+
+In words: *with a good painting it is enough to see `(1-ε)^{-1} log_2 β(n)` places around, up to rounding the radius, and with fewer than `log_2 β(⌊n/2⌋)` places in view no painting works.* For polynomial growth the two numbers agree up to a factor close to 1; in general they differ by a factor of at most about 2. One painting is good for all large `n` at the same time. For `k` colours the same holds with `log_k`.
+
+**How far is that?**
+
+| group | `R_c(n)`, for a good painting |
+|---|---|
+| the line `Z` | about `½ log_2 n` (Beck) |
+| the plane grid `Z^2` | about `(log_2 n)^{1/2}` |
+| `Z^d` with the standard generators | about `½ (d!·d·log_2 n)^{1/d}` |
+| any group of exponential growth, `β(n)^{1/n} → e^h`, `h > 0` | `(1/h + o(1)) log n` |
+| Grigorchuk's group | `(log n)^{1.303... + o(1)}` |
+
+In the first three rows "about" means up to a factor that is as close to 1 as we like; the painting depends on this factor, and no single painting reaches the factor `1 + o(1)` (section 5 of the proof). In the last two rows the painting may be any one from (a), and no painting does better. So the radius shows how the group grows: from the smallest possible `R_c` one can read off the dimension of the grid or the growth rate `h`. And one must look farther in Grigorchuk's group than on the line, in the plane or in a free group. (There `β(n) = exp(n^{α+o(1)})` with `α = 0.7674...`, and `1.303... = 1/α`.)
+
+**Why it is so.** *Counting:* with `b` places in view there are only `2^b` views, so among more than `2^b` places two look the same. *The other direction* is a gift of chance: throw a coin for every place. Two given places that are not too close look the same with probability `2^{-b}`. Of course somewhere bad pairs will occur. But each possible bad pair has something to do with only a few others, and then the local lemma of Lovász says that all of them can be avoided together.
+
+**Known.** That every countable group has a painting with two colours in which any two places `g, gs` are told apart within a finite distance that depends only on `s` is a theorem of Gao, Jackson and Seward (Math. Proc. Cambridge Philos. Soc. 147 (2009); Mem. Amer. Math. Soc. 241 (2016)). Aubrun, Barbieri and Thomassé (Groups Geom. Dyn. 13 (2019), arXiv:1507.03369) gave a short proof with the local lemma. For the line, (a) is a theorem of J. Beck (1981): there is a 0-1-sequence in which equal blocks of length `m` are more than `(2-ε)^m` apart, for all large `m`; and (b) is the usual counting. A computable sequence of this kind was found by Mourad (arXiv:2406.10564). Our proof is Beck's idea on a general group; new is only that the size of the ball is the right measure in every group, on both sides, including torsion and places that are close to each other. The computable version of the local lemma that we use is due to Rumyantsev (arXiv:1012.0557, Theorem 4; Rumyantsev and Shen, Fund. Inform. 132 (2014), 1–14, arXiv:1305.1535). Their basic version needs that each bad event has something to do with only finitely many others, which is not so here, as Mourad notes; Theorem 4 is a version for clauses without this condition. The connection of aperiodic paintings with the word problem is due to Jeandel (arXiv:1501.06831); see also Theorem 2.8 of Aubrun, Barbieri and Thomassé. Bernshteyn (Groups Geom. Dyn. 13 (2019), arXiv:1802.07123), and later Rosenfeld for amenable groups (arXiv:2204.00394), showed that sets of aperiodic paintings with two colours can have almost full entropy. The growth of Grigorchuk's group: upper bound by Bartholdi, lower bound by Erschler and Zheng.
+
+**Open.**
+
+1. *The factor 2.* If the growth is exponential, then `log_2 β(2n)` is about twice `log_2 β(n)`, so (a) and (b) leave a factor of 2 in the number of places that must be seen. Which is right? For a free group a painting that is made sphere by sphere suggests that the lower bound is right, but we have no proof. (In a free group this changes the radius only by a bounded amount, in general only by a factor `1 + o(1)`.)
+2. *An explicit painting.* The computable painting in (c) comes from a long search. Is there a simple formula that is good for all `n` at once, already for the line? (Pegden, arXiv:1010.5772, says that none is known there.) For a single `n` the de Bruijn sequences, and in the plane the de Bruijn tori, do it.
+
+We found no earlier statement of (a) and (b) for groups other than `Z` (search of 2026-12-16; MathSciNet was not used).
