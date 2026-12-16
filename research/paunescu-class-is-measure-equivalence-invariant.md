@@ -11,7 +11,7 @@ artifacts:
   - research/artifacts/paunescu-class-measure-equivalence-2026-09-12.md
 ---
 
-**ESTABLISHED (unreviewed).** Let `𝒮` be Păunescu's class of countable groups all
+**ESTABLISHED.** The proof was reviewed on 2026-12-15 (`research-reviews/paunescu-class-me-invariance-proof.md`, verdict: correct). Let `𝒮` be Păunescu's class of countable groups all
 of whose p.m.p. actions are sofic (Definition 3.2 of arXiv:1002.0605; soficity as
 in Definition 1.4). If `G ∈ 𝒮` and `H` is measure equivalent to `G`, then `H ∈ 𝒮`.
 

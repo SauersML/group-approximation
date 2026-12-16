@@ -15,6 +15,10 @@ Unreviewed by `ex-verify-*` at landing time.
   `mixing-free-nonsofic-action-of-sofic-group`. The same holds for every lattice in a noncompact
   connected simple real Lie group with finite center, or in an isotropic simple algebraic group over a
   non-Archimedean local field.
+  *Correction (2026-12-15).* The last sentence holds for the statement about actions. The words "residually
+  finite, hence sofic" need more: if the ambient group is linear, every finitely generated subgroup of the
+  lattice is residually finite (Malcev), so the lattice is sofic. A lattice in a simple Lie group with
+  finite center that is not linear need not be residually finite, and it need not be known to be sofic. Part 2 has the same correction.
 
 The mechanism: nonsoficity of a free action is an orbit-equivalence invariant (Păunescu Theorem 1.5),
 and inducing through `H` produces an action orbit equivalent to one that has the seed as a factor,
