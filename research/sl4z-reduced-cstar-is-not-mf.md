@@ -24,8 +24,9 @@ with `d >= 4`.
 * **From genuine representations.**  Only half the claim:
   `sl4z-representations-have-sl2-invariant-vectors` excludes strongly
   convergent genuine representations, not asymptotic homomorphisms.
-* **Through matricial stability.**  Live and conditional:
-  `sl4z-reduced-not-mf-from-matricial-stability`.
+* **Through matricial stability.**  Dead: the hypothesis of
+  `sl4z-reduced-not-mf-from-matricial-stability` is refuted
+  (`sl4z-is-not-matricially-stable`, 2026-12-15).  This does not decide the claim.
 * **Approximate fixed vectors.**  Not worked.  The Magee--de la Salle proof
   runs through torsion characters of the unipotent subgroup `Z^3` of
   `SL_4(Z/NZ)` and their large stabilizers; an asymptotic homomorphism need not

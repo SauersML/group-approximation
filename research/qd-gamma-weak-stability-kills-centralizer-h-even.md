@@ -29,8 +29,8 @@ Then `H^(2k)(Z_G(g); Q) = 0` for every finite-order `g ∈ G` and every `k ≥ 1
 
 All norms are operator norms, and convergence is pointwise on `G`.
 
-**Literature check, 2026-12-15.** The parts of arXiv:2610.17196 that bear on this were read: Sections 1, 2, 5 and
-10.1-10.2, Remark 9.14, and a text search of the rest for lattices, property (T), gamma-elements and centralizers, which found no
+**Literature check, 2026-12-15.** The parts of arXiv:2610.17196 that bear on this were read: Sections 1, 2.2, 2.4, 5
+and 10.1-10.2, Remark 9.14, and a text search of the rest for lattices, property (T), gamma-elements and centralizers, which found no
 such application. The arXiv listing for matricial stability and quasi-representations, the OpenAI catalog of 11 December
 2026, and web searches showed no paper with this statement. Its ingredients are standard, so an unnoticed or folklore
 source is possible.

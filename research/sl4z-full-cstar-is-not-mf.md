@@ -29,7 +29,8 @@ distinct_from:
   `Lambda >= SL_4(Z)` is MF.
 - Point-norm matricial stability of `SL_4(Z)` would give this claim directly: every
   corona representation would factor through the RFD quotient, so an MF embedding would
-  make `C*(SL_4(Z))` RFD.  That composite passes through the crux.
+  make `C*(SL_4(Z))` RFD.  That composite passes through the crux.  Its hypothesis is
+  refuted (`sl4z-is-not-matricially-stable`, 2026-12-15), so it is not available.
 
 **Contrapositive use.**  An MF model of `C*(SL_4(Z))` would refute both the crux and
 `sl4z-matricially-stable`.

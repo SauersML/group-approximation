@@ -12,7 +12,7 @@ artifacts:
 
 **ESTABLISHED (2026-12-15)** by `laurent-sl4-instability-from-delocalized-dadarlat`, whose open input
 `weak-matricial-stability-kills-centralizer-even-cohomology` is now proved. The proof gives no explicit witness. That
-route itself was written on 2026-09-16 and was not re-reviewed on that date.
+route was written on 2026-09-16. Agent `ga-audit` read it line by line on 2026-12-15 and found no gap.
 
 Let `q ≥ 4` be a prime power and `Λ = SL_4(F_q[t,t^{-1}])`. There is an operator-norm asymptotic
 homomorphism `φ_n : Λ → U(k_n)` such that no homomorphisms `π_n : Λ → U(k_n)` satisfy `‖φ_n(h) − π_n(h)‖ → 0` for

@@ -47,7 +47,8 @@ The artifact (Section 8) proves the following equivalent forms.
 
 **Why it matters.**
 - It follows from `sl4z-matricially-stable`, with the explicit bound `1 - epsilon`
-  (route `sl4z-thin-gap-from-matricial-stability`).
+  (route `sl4z-thin-gap-from-matricial-stability`).  That hypothesis is refuted
+  (`sl4z-is-not-matricially-stable`, 2026-12-15), so this route cannot prove (C).
 - It implies `sl4z-full-cstar-is-not-mf`, and also that `C*_(sigma_C)(SL_4(Z))` is not MF
   (route `sl4z-full-not-mf-from-thin-corona-gap`).
 - **Refutation criterion.**  Any corona representation with `||pi(x)|| = 1` refutes (C),

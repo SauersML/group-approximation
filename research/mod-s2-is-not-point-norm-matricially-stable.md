@@ -9,8 +9,9 @@ distinct_from:
 ---
 
 **ESTABLISHED (2026-12-15)** by `mod-s2-instability-via-bielliptic-delocalized-dadarlat`, whose open input
-`weak-matricial-stability-kills-centralizer-even-cohomology` is now proved. Its other inputs, on the bielliptic
-centralizer and on linearity, were not re-reviewed on that date.
+`weak-matricial-stability-kills-centralizer-even-cohomology` is now proved. Agent `ga-audit` read the route and
+the input on the bielliptic centralizer line by line on that date and found no gap. For linearity, the statement of Bigelow and Budney was
+compared with the paper; its proof was not checked.
 
 There are unital maps `V_n : Mod(S_2) -> U(d_n)` with `||V_n(m)V_n(m') - V_n(mm')||_op -> 0`
 for all fixed `m, m'` such that no honest representations `rho_n : Mod(S_2) -> U(d_n)` satisfy
