@@ -10,7 +10,7 @@ requires:
 ---
 
 **Notation.** `X*` is the set of finite words, `[p]` the cone of infinite words that begin with `p`. For `k` in `Aut(X*)` and a word `a`, `k(aw) = k(a) k|_a(w)` with `k|_a` in `Aut(X*)`. Write `A_d = A_(d,1)`. Choose `r` disjoint cones in
-`X^omega` and extend by the identity: this embeds `A_(d,r)` in `A_d` and `V_(d,r)(G)` in `V_d(G)`. So let `r = 1`. An `h` in `A_d` has *pieces*: complete prefix codes `u_1,...,u_m` and `v_1,...,v_m` and `g_i` in `Aut(X*)` with `h(u_i w) = v_i g_i(w)`.
+`X^omega` and extend by the identity: this embeds `A_(d,r)` in `A_d` and `V_(d,r)(G)` in `V_d(G)`. So let `r = 1`, except in part 3. An `h` in `A_d` has *pieces*: complete prefix codes `u_1,...,u_m` and `v_1,...,v_m` and `g_i` in `Aut(X*)` with `h(u_i w) = v_i g_i(w)`.
 The distance of two points of `X^omega` is `d^(-l)`, where `l` is the length of their longest common prefix.
 
 ## 1. The depth cocycle
@@ -28,7 +28,7 @@ Let `D(h)` be the set of `x` with `hx = x` and `c(h,x) != 0`.
 
 ## 2. The group P = C(C,Z) x| V
 
-**Lemma 2.** `P` is perfect and has no proper subgroup of finite index. The constant function `1_C` is central in `P`.
+**Lemma 2.** `P` is perfect and has no proper subgroup of finite index. The constant function `1_C` is central in `P`. (The first statement is also in arXiv:2407.07703.)
 
 *Proof.* The last statement is clear. Let `q` be a homomorphism from `P` to a finite or to an abelian group. Then `q(V) = 1`, because `V` is infinite, simple and not abelian. So `q(v f v^(-1)) = q(f)` for `f` in `C(C,Z)`, and `v 1_S v^(-1) = 1_(vS)`. For any two nonempty
 clopen sets `S, S'` different from `C` there is a `v` in `V` with `vS = S'`, so `q(1_S) = q(1_(S'))`. Split `S` into two nonempty clopen sets: `q(1_S) = q(1_S)^2`, so `q(1_S) = 1`. The functions `1_S` with `S` as above generate `C(C,Z)`, since
@@ -70,6 +70,27 @@ of depth at least `E + 2B` to itself, so it is the identity. So `H` is residuall
 **Part 2.** Let `Gamma` have no nontrivial finite quotient. Then it has no nontrivial residually finite quotient, so by part 1 `phi` is trivial on the constant functions. `Gamma` is perfect, because a nontrivial finitely generated abelian group has a nontrivial finite quotient. For `gamma` in `Gamma` and a clopen set `S`
 let `gamma_S` be the function with value `gamma` on `S` and `1` elsewhere. For `delta` in `Gamma` the commutator of `delta_S` with the constant function `gamma` is `[delta,gamma]_S`, so `phi([delta,gamma]_S) = 1`. As `Gamma` is perfect,
 `phi(gamma_S) = 1` for all `gamma` and `S`. These functions generate `C(C, Gamma)`.
+
+**Part 3, "only if".** Let `Gamma` be finitely generated and `L(Gamma)` a subgroup of `A_(d,r)`. By part 1 some subgroup `Gamma_0` of finite index `k` in `Gamma` embeds in `Aut(X*)^m`. By the induced action on the `k` cosets of `Gamma_0` the group `Gamma` embeds in the
+permutational wreath product of `Gamma_0` with `Sym(k)`, so in that of `Aut(X*)` with `Sym(km)`. This group acts faithfully by automorphisms on the rooted tree whose root has `km` children and whose other vertices have `d` children. Let `Y` be a set
+with `max(km,d)` elements and view this tree as a subtree of `Y*`; extend the action trivially to the branches that leave the subtree, that is, by `k(sa) = k(s)a` for `s` in the subtree when the first letter of `a` leads out of it. This embeds `Gamma` in `Aut(Y*)`.
+
+**Part 3, "if".** Let `Gamma <= Aut(Y*)`. As above, enlarge `Y` so that `Y = {0,1,2,...,d-1}` with `d >= 3`. Let `Q` be the set of points of `C` that end in `000...`. It is dense in `C` and invariant under `V`. Each `q` in `Q` other than `q_0 = 000...` is
+`w1000...` for exactly one binary word `w`; write `w = w(q)`. Take the disjoint union `Z` of `Y^omega` and of `d - 2` further copies `Z_2,...,Z_(d-1)` of `Y^omega`. For `2 <= j <= d-1` and `q` in `Q` let `B(j,q)` be the cone `[w(q) j]` in `Y^omega` if
+`q` is not `q_0`, and `Z_j` if `q = q_0`. The sets `B(j,q)` are disjoint, each is identified with `Y^omega`, and together they are the complement of `C = {0,1}^omega` in `Z`. Let `L(Gamma)` act on `Z` as follows, for `x` in `C` and `y` in `Y^omega`:
+
+- `v` in `V` maps `x` to `v(x)` and the point `y` of `B(j,q)` to the point `y` of `B(j,vq)`;
+- `f` in `C(C,Gamma)` fixes `x` and maps the point `y` of `B(j,q)` to the point `f(q)(y)` of `B(j,q)`.
+
+This is an action, because `v f v^(-1)` acts on `B(j,q)` by `f(v^(-1)q)`. It is faithful on `V` because `V` acts faithfully on `C`, and an element `fv` that acts trivially has `v = 1` and then `f = 1` on the dense set `Q`, so `f = 1`. It is an action by
+elements of `A_(d,d-1)`:
+
+- Let `v` map `u_i x` to `v_i x` for complete binary prefix codes `(u_i)`, `(v_i)`. If `q = u_i s 1000...`, then `vq = v_i s 1000...`. So `v` maps the cone `[u_i]` of `Y^omega` to `[v_i]` by `u_i y -> v_i y`. The remaining sets are the `B(j,q)` with `q = q_0` or
+  `w(q)` a proper prefix of some `u_i`. They are finitely many, and `v` maps each of them to a set `B(j,vq)` by the identification.
+- Let `f` be constant on the cones `[u]` of `C` with `|u| = n`, with value `gamma_u`. For `gamma` in `Gamma` let `k_gamma` in `Aut(Y*)` be given by `k_gamma(sja) = sj gamma(a)` for a binary word `s` and a letter `j >= 2`, and `k_gamma(s) = s`. Then `f` acts on the cone `[u]`
+  of `Y^omega` by `uy -> u k_(gamma_u)(y)`, and on the finitely many other sets `B(j,q)` by `f(q)` in `Gamma`.
+
+At last, `A_(d,d-1)` is one of the groups `A_(d,r)`. []
 
 **Corollary.** `V` is finitely generated, infinite and simple. So it has no nontrivial finite quotient. `L(V)` is a subgroup of `2V`: let `v` in `V` act by
 `(x,y) -> (vx, y)` and `f` in `C(C,V)` by `(x,y) -> (x, f(x)y)`. For `n >= 2` let `2V` act on the first two coordinates, so `L(V)` is a subgroup of `nV`. By part 2 the kernel of a homomorphism `nV -> A_(d,r)` contains

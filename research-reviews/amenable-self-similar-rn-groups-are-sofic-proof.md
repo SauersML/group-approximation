@@ -17,4 +17,4 @@ condition (a) or tree-likeness is dropped, and when objects keep their old frame
 hyperbolic groups of arXiv:2610.24836 embed in such a group. No published proof or contradiction was found.
 
 **Corrections after the review.** Only side text changed: finite `G` was already known through an embedding in `V`; "arithmetic groups" now excludes amenable ones; the quantifiers in "Where it stops"; the reason why `V_d(G)` never has property (T); the description of places; in the proof the name of the standard factor in Lemma 1, the
-case of empty `F'` in Lemma 2, and one sentence at the end of Section 6. The prover checked these changes; a recheck by referee 1 was requested and was still open when this was landed.
+case of empty `F'` in Lemma 2, and one sentence at the end of Section 6. Referee 1 then read all of these changes and confirmed the statement and the proof. It asked for one more change in the statement, which was made: the remark on amenable groupoids of germs now says what the example `nV` shows and what it leaves open.
