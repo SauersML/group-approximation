@@ -1,6 +1,8 @@
 # How many 2-cells must break before a group looks like a tree?
 
-Two pages by op-twodim, 16 December 2026. Every statement marked with a page name is proved there, and each of these proofs has been read by one fresh reader. One exception: the short proof that approximately treeable groups have the Haagerup property (item 6) was proposed by its only reader.
+Two pages by op-twodim, 16 December 2026. Every statement marked with a page name is proved there, and each of these proofs has been read by one fresh reader.
+
+**In one sentence.** The *cost* of a group counts the edges that are needed to join the points of an orbit, and it is at least `1 + b_1^(2) - b_0^(2)`; the *tree defect* counts the 2-cells that are left when the edges have been bent into a tree as well as possible, and it is at least `b_2^(2)`. So it is a kind of cost, one dimension higher. One difference: its value depends on the presentation, but whether it is zero does not.
 
 ## The picture
 
@@ -49,7 +51,7 @@ People who compute cost and L2-Betti numbers (an upper and a lower bound in one 
 
 ## What was known before
 
-Treeable and almost treeable groups (Adams, Pemantle--Peres, Lyons, Gaboriau; Goldbring--Seward--Tucker-Drob); that almost treeable groups have `b_n^(2) = 0` for `n >= 2` (Gaboriau); that infinite groups with property (T) are not treeable (Adams--Spatzier); the cutting method (Poulin--Wrobel) and its use for
+Cost and its bound by the first L2-Betti number (Levitt, Gaboriau); its connection with the growth of the number of generators (Abert--Nikolov); higher-dimensional variants of Elek's invariant `beta` for sequences of graphs, defined by the homology of Rips complexes (Carderi--Gaboriau--de la Salle, arXiv:1812.00704v3). We found no count of 2-cells like the one here. Treeable and almost treeable groups (Adams, Pemantle--Peres, Lyons, Gaboriau; Goldbring--Seward--Tucker-Drob); that almost treeable groups have `b_n^(2) = 0` for `n >= 2` (Gaboriau); that infinite groups with property (T) are not treeable (Adams--Spatzier); the cutting method (Poulin--Wrobel) and its use for
 soficity (Son); that only virtually free groups have integrable embeddings into free groups (Bowen); that nonamenable products are not treeable (Pemantle--Peres). The number `td` itself, and statements 1 to 3 and 5 to 8 in this form, we did not find in print (searches of 16 December 2026, not exhaustive).
 
 A caution: `td` depends on the presentation. Whether it is zero depends only on the group.

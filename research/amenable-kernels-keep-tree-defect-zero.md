@@ -8,6 +8,18 @@ distinct_from:
   broken-2-cells-at-least-second-l2-betti-number: that defines the tree defect and lists first groups with defect zero; this shows that the class is closed under extensions by amenable groups on both sides.
 ---
 
+> **How to use this.** To show that `G` is sofic, find an amenable normal subgroup `N` such that `G/N` has *defect zero* (defined below). Nothing has to be known about how `G/N` acts on `N`.
+>
+> *Known to have defect zero:*
+> - amenable groups; free, virtually free and surface groups, and all other treeable groups;
+> - limit groups, and all other approximately treeable groups (Goldbring, Seward and Tucker-Drob);
+> - one-relator groups, and groups with a reducible presentation without proper powers (Son);
+> - groups with a presentation in which every relator has a leading edge, with different generators (`leading-edges-save-2-cells`);
+> - free-by-cyclic groups, and all coherent finitely generated virtually RFRS groups of rational dimension at most two (`coherent-rfrs-2-groups-are-approximately-treeable`);
+> - subgroups and increasing unions of such groups, and extensions of such groups by amenable groups, on either side (the theorem below).
+>
+> *Known to have positive defect, so this method does not apply:* groups with `b_2^(2) > 0`, such as the product of two free groups of rank two; for some infinite groups with vanishing L2-Betti numbers, such as `SL_3(Z)`, a fixed share of the 2-cells always breaks too (`kazhdan-groups-have-positive-tree-defect`).
+
 *Broken* 2-cells, *reroutings* and the *tree defect* are defined in `broken-2-cells-at-least-second-l2-betti-number`.
 
 **Definition.** Let `G` be a countable group, `S` a countable alphabet with a map to `G` whose image generates, and `q : F(S) -> G`. We say that `G` has *defect zero* if for every finite subset `W` of `ker q` and every `e > 0` there is a rerouting `a` over some free
