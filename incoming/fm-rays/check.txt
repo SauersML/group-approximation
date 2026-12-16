@@ -1,0 +1,9 @@
+# fm-rays, 2026-12-16 15:12: RayGraphs: PMap of the graphs with and without one more ray are not isomorphic
+GroupApproximation.RayGraphs.Defs
+GroupApproximation.RayGraphs.Letters
+GroupApproximation.RayGraphs.Rigidity RayGraphs.not_isFreeGroup_of_data RayGraphs.exists_free_normal
+GroupApproximation.RayGraphs.Model
+GroupApproximation.RayGraphs.Wind RayGraphs.LoopSystem.homotopic_of_wind RayGraphs.LoopSystem.exists_isData
+GroupApproximation.RayGraphs.Regions RayGraphs.exists_wind_region RayGraphs.rayEnd_injective
+GroupApproximation.RayGraphs.Homotopy RayGraphs.properlyHomotopic_id
+GroupApproximation.RayGraphs.Main RayGraphs.not_isomorphicWithOneMoreRay
