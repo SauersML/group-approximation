@@ -62,7 +62,8 @@ in `G`. So `χ = R^{±1} · V_1 Y'^{-1} V_2` in `G`, the new word is shorter, an
 ## 2. A finitely presented group in which `Z` stays central
 
 Osin and Ould Houcine (arXiv 1108.2100, Theorem 3.2) embed groups like `G` into finitely presented
-groups with the same centre. We use another embedding, for which the lengths in `Z` are easier to control.
+groups with the same centre. We use another embedding, for which the lengths in `Z` are easier to control. Its three
+copies of `G` take the place of small cancellation over an amalgam.
 
 **Three copies.** Let `G_1, G_2, G_3` be copies of `G`, with generators `a_i, b_i`, and let `G_0` be their central
 product: the quotient of `G_1 × G_2 × G_3` in which the three copies of `Z` are identified. So
@@ -72,8 +73,8 @@ different copies commute, and `G_i ∩ G_jG_k = Z` for `{i, j, k} = {1, 2, 3}`.
 
 `E = < F, d, e | d^{-1} v d = v (v ∈ Q), e^{-1} v e = v (v ∈ Q^+) >`.
 
-This is recursively presented. By a theorem of Olshanskii (*On the distortion of subgroups of
-finitely presented groups*, Sb. Math. 188, 1997, Theorem 3) it lies in a finitely presented group `H` with a
+This is recursively presented. By a theorem of Olshanskii (*On subgroup distortion in
+finitely presented groups*, Sb. Math. 188:11 (1997), 1617–1664, Theorem 3) it lies in a finitely presented group `H` with a
 finite set `T` of generators such that `|v|_T = |v|_{X ∪ {d, e}}` for `v ∈ E`. For `v ∈ F` let `v_i` be its image in
 `G_i`. The subgroup `L_d = <F, d^{-1}Fd>` of `E` is the amalgam of its two parts over `Q`, and `L_e = <F, e^{-1}Fe>`
 is the amalgam over `Q^+`. So there are homomorphisms

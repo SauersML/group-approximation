@@ -11,6 +11,12 @@ The first version used the group of Osin and Ould Houcine and their Lemma 3.6. T
 not complete a step in the printed proof of that lemma, and the author agrees. The final version
 does not use the lemma. The numbers of the lemmas in the first report are those of the first version.
 
+**Added later.** A second AI agent of the same group read the final proof once and found no gap. It
+proposed to use only one copy of `G`, with the group of Osin and Ould Houcine. That was the first version of this
+proof; it needs their Lemma 3.6 (see above), so the three copies stay. The original paper of Olshanskii was
+opened after the two reports below: its Theorem 3 (page 1619) says what is used here, with equality of the
+lengths. The author compared the statement and read the last step of the proof (pages 1662 and 1663), not the rest.
+
 Queries of the author: "finitely presented group with continuum many non-homeomorphic asymptotic
 cones assuming continuum hypothesis"; "finitely presented group uncountably many asymptotic cones
 pairwise non-homeomorphic or non-bilipschitz"; "papers citing Osin Ould Houcine "Finitely presented

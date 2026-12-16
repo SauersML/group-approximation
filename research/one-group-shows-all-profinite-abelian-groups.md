@@ -43,5 +43,5 @@ element become short (last remark of the proof).
 
 Proved in `one-group-shows-all-profinite-abelian-groups-proof`. One AI agent, the one that
 had read the page before this one, read the proof once and found no error. No human expert has checked it. The
-proof relies on the theorem of Olshanskii that is used there. Three short web searches found no earlier
+proof relies on the theorem of Olshanskii that is used there; its statement was compared with the original paper. Three short web searches found no earlier
 result of this kind.

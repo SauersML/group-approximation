@@ -22,8 +22,14 @@ probably be attributed to Gromov. The answer is yes. If CH holds, no finitely ge
 more than continuum many cones (Kramer, Shelah, Tent and Thomas, arXiv math/0306420), so then the
 number is exactly the continuum.
 
+The words "up to homeomorphism" matter. Up to isometry one cone would be enough: its walls (see below) have a finite positive
+diameter, so the same cone with its metric multiplied by different numbers gives continuum many cones that are not isometric.
+The survey suggests to look for cones with different fundamental groups. We say nothing about fundamental groups.
+
 **What was known.** Drutu and Sapir (arXiv math/0405030) have a finitely generated group with
-continuum many cones; it is not finitely presented. Kramer, Shelah, Tent and Thomas have
+continuum many cones; it is not finitely presented. Cornulier and Tessera (arXiv 1203.4696, Corollary 1.10) have
+a finitely generated solvable group with at least continuum many cones up to bilipschitz maps, and at least
+countably many up to homeomorphism; they do not say that it is finitely presented. Kramer, Shelah, Tent and Thomas have
 finitely presented groups with `2^(2^ℵ_0)` cones if CH fails, and with one cone if CH holds. Olshanskii and
 Sapir (arXiv math/0504350) have a finitely presented group with two different cones, and Osin
 and Ould Houcine (arXiv 1108.2100) have one with infinitely many, without CH.
@@ -51,12 +57,16 @@ they have infinite compact groups as cones of central subgroups. New here, as fa
 compact separators, the way back from the topology of the cone of `Γ` to the group `K`, and the
 embedding with three copies in section 2. There a central element of length `r` in `Γ` is a product of
 central elements of length at most `2r` in the small group. The embedding rests on a theorem of
-Olshanskii.
+Olshanskii (Sb. Math. 188:11 (1997), 1617–1664, Theorem 3).
 
 ## Status
 
 Proved in `finitely-presented-group-with-continuum-many-cones-proof`. One AI agent that had not seen the work
 read the proof. Its first verdict was "needs changes"; the repair replaced section 2, and the same
-agent read the new version and found no error. No human expert has checked it. The proof
-relies on the theorem of Olshanskii, which we know only as it is quoted by Osin and Ould Houcine. Our web
-searches found no earlier answer; we had no complete citation index.
+agent read the new version and found no error. A second AI agent read the final proof once and found no
+gap. No human expert has checked it. The proof relies on Olshanskii's theorem. We compared its statement with
+the original paper: for every group with a finite generating set and a recursively enumerable set of
+relations it gives an embedding into a finitely presented group with exactly the same word lengths, as we
+use it. We did not check its proof. Several AI agents searched the web, the 2026 title lists of arXiv, Zenodo and
+ResearchGate, the list of OpenAI's papers, Hexagon and ProofForum on 16 December 2026 and found no earlier
+answer. We had no complete citation index; MathSciNet and zbMATH were not searched.
