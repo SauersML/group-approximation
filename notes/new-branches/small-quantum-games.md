@@ -1,0 +1,76 @@
+# How many yes/no questions does infinity need?
+
+Programme C, 2026-12-16. Main open question: `four-yes-no-questions-do-not-need-infinity`. Names in `code` are pages in `research/`.
+
+## For a curious person
+
+Two players sit in separate rooms. A referee asks each of them a yes/no question and pays them according to the two answers. They may not talk, but they may share entangled particles. With more particles they can sometimes do better. **Is there a game in which infinitely much entanglement beats every finite amount by a clear margin?**
+
+For a long time nobody knew. In 2020 Ji, Natarajan, Vidick, Wright and Yuen showed that such games exist. Theirs is enormous. This autumn much smaller ones were written down.
+
+So a new question can be asked, one with a number as its answer: **how small can such a game be?** Today we know this much: three questions are never enough, and 214 are enough. Between 3 and 214 lies the place where infinity begins to matter, and nobody knows where it is.
+
+It also matters *which* questions the referee combines. Draw a dot for every question and a line between two dots if they are asked together. For some drawings no payment rule whatsoever makes infinite entanglement useful. We call these drawings **tame**. If you remove a line from a tame drawing, or shrink a line to a point, it stays tame. A famous theorem of Robertson and Seymour then says that a *finite list* of forbidden drawings decides everything. We do not know a single drawing on that list for certain.
+
+## For an expert
+
+A *yes/no game* on a finite graph `H` has a bias `b_i` for every vertex and a coupling `r_ij` for every edge. A strategy is a family of symmetries `X_i` (`X_i = X_i*`, `X_i^2 = 1`) in a von Neumann algebra with a faithful tracial state `τ`, and it earns
+
+    F(X) = Σ b_i τ(X_i) + Σ r_ij τ(X_i X_j).
+
+`v_fin` is the supremum over matrix algebras, `v_inf` the supremum over all tracial algebras. These are the synchronous finite-dimensional and commuting-operator values.
+
+**Definitions.**
+- `N` is the smallest number of vertices of a game with `v_fin < v_inf`.
+- `H` is *tame* if `v_fin = v_inf` for all games on `H`.
+- `δ(n)` is the largest value of `v_inf - v_fin` over games with `n` vertices and `Σ|b_i| + Σ|r_ij| = 1`.
+
+By Russell's theorem the existence of a single group that no matrices can imitate already implies that `N` is finite. So `N` and `δ` turn the yes-or-no question "does Connes' embedding problem fail?" into a number and a function: how early does it fail, and by how much?
+
+### First theorems
+
+| Statement | Page |
+|---|---|
+| `4 ≤ N ≤ 214`. The lower bound is Russell's (2019). The upper bound is a reading of a polynomial of J. Wang (November 2026) | `infinity-needs-4-to-214-yes-no-questions` |
+| Tame graphs are closed under minors, and tameness is decided block by block. Every graph with neither a `K_4` nor a `C_5` minor is tame. If two questions meet all pairs, there is a closed formula for the value, and 2×2 matrices reach it | `yes-no-games-tame-graphs-are-minor-closed` |
+| If the couplings come from a tree, for instance if all pairs count alike, then `v_fin = v_inf` for any number of questions | `tree-coupled-yes-no-games-do-not-need-infinity` |
+
+The last two are our own proofs, read by one AI referee and by no outside expert. They explain several known facts at once: Russell's theorem on three questions is the graph `K_3`, and the five-question example of Dykema, Paulsen and Prakash, where no finite strategy is best, is a game in which all pairs count alike. There finite strategies still come as close as one likes.
+
+Without biases nothing happens: if all `b_i = 0`, then `v_fin = v_inf` (Tsirelson). Infinity needs both biases and couplings.
+
+### Explicit separations known today
+
+| Source | Size | Gap |
+|---|---|---|
+| Ji, Natarajan, Vidick, Wright, Yuen, arXiv:2001.04383 | one game; the authors expect at most `10^20` questions, not proved | 1 against at most 1/2 |
+| Gao, Yu, Zhi, arXiv:2610.10248 | linear system: 1,417,152 equations, 1,889,684 variables, three per equation; checked in Lean | infinite value 1; the finite value is below 1 by at least `2^(-2^50003)` |
+| Wang, Zhi, arXiv:2610.01536 | polynomial in 6 variables, 33 monomials, degree 72 | large, but with enormous coefficients |
+| J. Wang, arXiv:2611.02604 | quadratic polynomial in 214 variables, hence a yes/no game | the same |
+| Cleve, Culf, Taller, arXiv:2607.06876 | yes/no games, not explicit | a fixed constant (our reading of their undecidability theorem) |
+
+So today a game has either few questions or a gap one could see, never both.
+
+## Open problems
+
+1. **Can four yes/no questions separate?** (`four-yes-no-questions-do-not-need-infinity`) A game that is still open must have six nonzero couplings, three different products `r_12r_34`, `r_13r_24`, `r_14r_23`, and a nonzero bias.
+2. **Can the three pair laws of three symmetries always be copied by matrices?** (`pair-laws-of-three-symmetries-have-matrix-models`) This is Horn's problem for products. If yes, every graph without a `K_4` minor is tame.
+3. **A game with at most 1000 questions and a gap of at least 1/1000** (`yes-no-game-with-few-questions-and-visible-gap`). How does `δ(n)` grow?
+4. **One graph on the forbidden list.** Any single minimal graph that is not tame, with a proof.
+5. **Bring 214 below 50.**
+
+## Who can use this
+
+- *People who bound quantum values with a computer.* The usual hierarchy of semidefinite programs (Navascués, Pironio, Acín) converges to `v_inf`. On a tame graph this is the true finite value, so the bound can be trusted. For all graphs together no algorithm computes the finite value (Cleve, Culf, Taller).
+- *Experimenters and theorists of quantum devices.* `N` says how simple a test could be, in principle, that tells infinite from finite entanglement. The tame graphs say which tests are useless for this.
+- *Operator algebraists.* `N` is the smallest size at which the failure of Connes' embedding problem can be seen in first and second moments alone.
+- *Graph theorists and optimizers.* Tameness is a minor-closed property that comes from quantum games and whose forbidden minors are unknown. The closed formula solves a noncommutative version of Max-Cut with fields on graphs covered by two vertices.
+
+## What is already known, and what we searched
+
+The equivalence of Connes' problem with two-answer synchronous games is due to Russell (arXiv:1910.01696), who also lists four questions as open for the non-synchronous sets. The translation between strategies and traces is due to Paulsen, Severini, Stahlke, Todorov and Winter and to Kim, Paulsen and Schafhauser. The tree theorem rests on the theorem of Bercovici, Collins, Dykema, Li and Timotin on Horn's problem in finite factors. Graph minors were used for *perfect* strategies of linear system games by Paddock, Russo, Silverthorne and Slofstra (arXiv:2205.04645). We found no earlier version of the statements on tame graphs and trees (web and arXiv, 2026-12-16). MathSciNet and zbMATH were not checked.
+
+## Attempts
+
+- Graphs of treewidth two: see the section Attempts of `yes-no-games-tame-graphs-are-minor-closed`.
+- An explicit gap from the group in `lamp-rooms-group-has-no-matrix-imitation`: its proof gives an inequality for matrices of every size, but we have not yet computed the constant or counted the questions.
