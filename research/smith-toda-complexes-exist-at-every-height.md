@@ -14,11 +14,13 @@ with `BP_*X = BP_*/(p, v_1, ..., v_n)` as graded comodules over `BP_*BP`, with t
 
 **Theorem** (second paper). At `p = 1009` there is a Smith--Toda complex `V(4)`.
 
+**Later, by another author.** Vigleik Angeltveit, *The Smith-Toda complex V(4) exists for p >= 11*, arXiv:2610.23215, 16 October 2026 (preprint), proves that `V(4)` exists at every prime `p >= 11`. The proof follows the strategy of the second paper and simplifies it in a few places. The preprint says that ChatGPT was used extensively as a research assistant and that the author checked the arguments independently. At `p = 7` there is no `V(4)`, by the theorem of Nave below, since `(7+1)/2 = 4`.
+
 **What it gives us.**
 
 - All exponents are one. By Hopkins and Smith finite spectra that kill suitable higher powers of the generators exist at every height; there the exponents are chosen in the construction.
-- *No prime `p >= 7` works for all heights.* Nave proved that `V((p+1)/2)` does not exist for these `p`. So a single prime for all `n` could only be 2, 3 or 5; the introductions of the
-  two papers do not discuss these primes.
+- *No single prime works for all heights.* `V(1)` does not exist at `p = 2` and `V(2)` not at `p = 3` (Toda), `V(3)` not at `p = 5` (Ravenel), and `V((p+1)/2)` not at any `p >= 7` (Nave, <https://doi.org/10.4007/annals.2010.171.491>, and
+  for the small primes the introduction of an earlier preprint of Nave, <https://arxiv.org/abs/math/9810178>).
 - No page of ours uses it so far.
 
 **What it does not say.** The first paper gives no explicit bound for the prime and claims no multiplication on the spectrum. The second one needs no multiplication on `V(4)` either.
