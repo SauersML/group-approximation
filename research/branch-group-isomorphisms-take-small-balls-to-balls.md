@@ -7,6 +7,8 @@ distinct_from:
   commensurable-powers-of-branch-groups: "That holds for all branch groups, but it counts orbits and gives only a = b mod g, where g divides q-1 for every prime q dividing d. This gives a = b mod d-1 for every d, under two conditions: the closure contains a layer-transitive group below every vertex, and the action on the children of one vertex is not too imprimitive."
 ---
 
+**Not continued.** This page has been read once, by one AI reader, and stays as it is. The question which powers of one group can be isomorphic or commensurable is not pursued further in this project.
+
 Two groups are *commensurable* if they have isomorphic subgroups of finite index. Always `a, b >= 1`. `T` is the tree of all finite words in `d >= 2` letters, so every vertex has `d` children, and the tree below a vertex is identified with `T`. A *branch group* on `T` is a group of automorphisms of `T` that is transitive on every layer and in which the rigid stabilizer of every layer has finite index. A *ball* is the set of all points of the boundary of `T` below one vertex. For `L <= Aut(T)` and a vertex `u` let `L_u` be the copy of `L` that acts below `u` and is trivial elsewhere. A *block* of a permutation group is a set `Y` such that `gY = Y` or `gY` is disjoint from `Y`, for every `g` in the group.
 
 **Theorem.** Let `G` be a branch group on `T`, with closure `Gc` in `Aut(T)`. Suppose:

@@ -7,6 +7,8 @@ distinct_from:
   fp-groups-with-prescribed-coincidences-of-powers: "That is about isomorphisms between powers of one finitely presented group. This is about isomorphisms between subgroups of finite index in powers of branch groups. The number p-1 appears for the same reason."
 ---
 
+**Not continued.** This page has been read once, by one AI reader, and stays as it is. The question which powers of one group can be isomorphic or commensurable is not pursued further in this project.
+
 Two groups are *commensurable* if they have isomorphic subgroups of finite index. Branch groups are taken in the sense of Garrido and Wilson: `G` acts on a rooted tree in which every vertex has finitely many and at least two children, transitively on every layer, and the rigid stabilizer of every layer has finite index.
 
 **Theorem.** Let `g >= 1`. Let `G_1, ..., G_a` and `G'_1, ..., G'_b` be branch groups on rooted trees (the trees may be different), such that every prime that divides a branching number of one of these trees is `1 mod g`. If `G_1 x ... x G_a` and `G'_1 x ... x G'_b` are commensurable, then `a = b mod g`.
