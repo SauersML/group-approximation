@@ -37,3 +37,12 @@ Even then the group would only be known to have many almost actions. To refute f
 **p-groups (2026-12-16, open).** Here one must also satisfy the relations that hold in all finite p-quotients of K_m. The open chains in the proof do not respect them.
 
 **General groups (2026-12-16, open).** The proof uses an infinite cyclic quotient whose kernel is free. For a general group we do not know how to turn L2-cocycles into freedom on the scale of d!.
+
+**A test group that does not separate (2026-12-16; elementary count by the author, not reviewed).** Let Gamma = J *_E H be the group of Gaboriau written out in Lemma 2 of `fp-groups-every-computable-value-above-degree-one-proof`, with generators c_0, e, t, H = < e, t > the lamplighter group, and beta(Gamma) = y in (0, 1/4]. It was suggested by the author of that page.
+
+- *All actions.* Sending e to 1 maps Gamma onto Z/2 * Z. So t(Gamma) >= 1/2 > y, and b(Gamma) >= beta(Gamma) holds for a trivial reason.
+- *Nearly free actions.* Fix n and R >= p(n-1). Let t act with e_(i+R) = e_i, through the finite wreath product Q of Z/2 and Z/R, and let Q act freely. Let c_(n-1) commute with all e_i; then c_n = c_(n+1) = ... = 1, and all relations of Gamma hold. A free action of a finite group K on d points extends to a free action of a finite group G that contains K in (d!)^{1/|K| - 1/|G| + o(1)} ways, for suitable d. Going along the chain, the action of Q extends in (d!)^{u + o(1)} ways, where u = sum over k < n of (1/|K_k| - 1/|G_k|) + 2^{-R-1}. In these *true* actions G_1, ..., G_(n-1) and Q act freely. As n and R grow, u tends to y.
+
+So true actions that are nearly free reach the density y as well. The additivity formula of Dykema, Kerr and Pichot for amalgams over amenable groups should give y as an upper bound for nearly free almost actions; we have not checked its hypotheses here. If so, counting shows no instability of Gamma, near the free actions or in total. Whether Gamma is flexibly stable is open.
+
+*A lesson for the obstruction.* The number b(G) can be governed by actions that factor through a small quotient, as here. If G is flexibly stable, then for the same reason as in `almost-action-density-bounds-permutation-stability` the almost actions and the true actions must be equally many also among the nearly free ones. This finer comparison may find an instability that b(G) and t(G) hide.
