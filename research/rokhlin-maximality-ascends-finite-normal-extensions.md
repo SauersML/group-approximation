@@ -71,6 +71,17 @@ artifacts:
   - For rigid extensions of Gohla–Thom type, their obstruction is nonzero on actions weakly contained in finite
     actions.
   - No lower-bound tool without finite models other than weak containment appears in the sources read.
+- **Cases (i) and (ii) stay inside the sofic world (op-dynamics, 2026-12-15; reviewed).** Let `N` be nontrivial and `Q`
+  sofic. By `op-finite-extension-sofic-iff-section-action-sofic`, a liftable free action of `Q` that is weakly contained
+  in a Bernoulli shift makes `W` sofic.
+  - So cases (i) and (ii) of `finite-kernel-rokhlin-ascent-from-weakly-minimal-lift` apply over a sofic `Q` only when `W`
+    is already sofic, hence already maximal. They cannot give a lower bound over a nonsofic `W`.
+  - What is left there is case (iii), the direct-product equality for the section action, or the inequality with a constant
+    `c` for some liftable free ergodic action of finite Rokhlin entropy.
+  - **A concrete test pair, if an unrefereed preprint holds.** Thom, https://arxiv.org/abs/2612.24298 (15 December 2026),
+    gives nonsofic `W = E_g/mZ` with `Q = Sp(2g,Z)`, for `g >= 5` and `m >= 3`. `Q` is residually finite, hence maximal. By
+    `op-sp2g-z-section-action-free-mixing-nonsofic`, cases (i) and (ii) both fail for this pair. Whether `W` is maximal is
+    open.
 - **What a counterexample needs** (proved constraints). A pair where ascent fails has all of these:
   - `W` is nonsofic;
   - the extension is non-split over every infinite co-amenable subgroup of `Q`;

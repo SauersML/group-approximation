@@ -9,12 +9,20 @@ distinct_from:
   sofic-groups-in-paunescu-sofic-action-class: that is the refuted universal statement; this is the sharper residual question about the most chaotic actions
 ---
 
-**OPEN.** There is a countable sofic group `G` and an essentially free, mixing
+**Answered if Thom's unrefereed preprint arXiv:2612.24298 is right (2026-12-15).** `op-mixing-nonsofic-action-from-sp2g` derives this
+claim from `op-sp2g-z-section-action-free-mixing-nonsofic`: for `g >= 5`, an explicit section action of the residually
+finite group `Sp(2g,Z)` is free, mixing and not sofic. That rests on Thom, https://arxiv.org/abs/2612.24298 (15 December
+2026, not refereed), Remark after Corollary C. If the preprint has a gap, this claim is open again.
+
+**Statement.** There is a countable sofic group `G` and an essentially free, mixing
 p.m.p. action `G ↷ (X,μ)` that is not sofic (Păunescu Definition 1.4).
 
 ## Why this is the residual question
 
-Every nonsofic p.m.p. action of a sofic group recorded in this graph comes from
+This section and the Attempts were written before 2026-12-15 and are kept as history. The action of `Sp(2g,Z)` above does
+not come from Kun--Thom Theorem C. It is nonsofic because an extension of the group with finite kernel is.
+
+Every nonsofic p.m.p. action of a sofic group recorded in this graph before that date comes from
 Kun--Thom Theorem C: a Kazhdan infranormal subgroup `Γ` whose fixed algebra
 `L^∞(X)^Γ` is not `G`-invariant. `Γ` is infinite, so a mixing action has
 `L^∞(X)^Γ = C`. Mixing passes to factors and to restrictions to infinite
