@@ -8,7 +8,12 @@ Think of an infinite group as a machine with a few buttons and an exact list of 
 
 For some machines this works. For others a part of the machine is lost in *every* such copy: there are button sequences that do something in the machine and nearly nothing in every good finite copy. We call this the **hidden part**. What is left when we ignore it is the **shadow**: the largest part that finite copies can show.
 
-A group with a hidden part used to be called a failure: "it is not sofic". We ask instead: *what can hide, and where?* The first answer is a clear rule. **A piece of a machine that sits inside it symmetrically can always be seen if it has no center and if its own symmetries can be copied. In all other cases some larger machine hides part of it.** For example, a free group on two generators can never be hidden, and the integers can.
+A group with a hidden part used to be called a failure: "it is not sofic". We ask instead: *what can hide, and where?* The first answer is a clear rule. **A piece of a machine that sits inside it symmetrically can always be seen if it has no center and if its own symmetries can be copied. In all other cases some larger machine hides part of it.** For example:
+
+- A free group on two or more letters (finitely many) can never hide: each of its elements except 1 moves the piece itself, and finite copies can show these movements.
+- The integers can hide: none of them moves the piece, and there is a larger machine in which some number other than 0 does almost nothing in every good finite copy.
+
+![Left: the letter a moves b to a b a^-1 and on. Right: no integer moves any other integer](../../research/artifacts/shadow/what-can-hide.svg)
 
 ## For an expert
 
