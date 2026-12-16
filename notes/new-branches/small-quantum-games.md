@@ -10,7 +10,7 @@ For a long time nobody knew. In 2020 Ji, Natarajan, Vidick, Wright and Yuen show
 
 So a new question can be asked, one with a number as its answer: **how small can such a game be?** Today we know this much: three questions are never enough, and 214 are enough. Between 3 and 214 lies the place where infinity begins to matter, and nobody knows where it is.
 
-It also matters *which* questions the referee combines. Draw a dot for every question and a line between two dots if they are asked together. For some drawings no payment rule whatsoever makes infinite entanglement useful. We call these drawings **tame**. If you remove a line from a tame drawing, or shrink a line to a point, it stays tame. A famous theorem of Robertson and Seymour then says that a *finite list* of forbidden drawings decides everything. We do not know a single drawing on that list for certain.
+It also matters *which* questions the referee combines. Draw a dot for every question and a line between two dots if they are asked together. For some drawings no payment rule whatsoever makes infinite entanglement useful. We call these drawings **tame**. If you remove a line from a tame drawing, or shrink a line to a point, it stays tame. A famous theorem of Robertson and Seymour then says that a *finite list* of forbidden drawings decides everything. We do not know a single drawing on that list for certain, but we know that each of them must contain one of three small ones, with 4, 5 and 6 dots.
 
 ## For an expert
 
@@ -32,10 +32,14 @@ By Russell's theorem the existence of a single group that no matrices can imitat
 | Statement | Page |
 |---|---|
 | `4 ≤ N ≤ 214`. The lower bound is Russell's (2019). The upper bound is a reading of a polynomial of J. Wang (November 2026) | `infinity-needs-4-to-214-yes-no-questions` |
-| Tame graphs are closed under minors, and tameness is decided block by block. Every graph with neither a `K_4` nor a `C_5` minor is tame. If two questions meet all pairs, there is a closed formula for the value, and 2×2 matrices reach it | `yes-no-games-tame-graphs-are-minor-closed` |
+| Tame graphs are closed under minors, and tameness is decided block by block. If two questions meet all pairs, there is a closed formula for the value, and 2×2 matrices reach it | `yes-no-games-tame-graphs-are-minor-closed` |
+| Every cycle is tame. The value is the larger of two numbers: the best value with fixed answers, and the best value of the game without biases. No mixture of biases and entanglement does better | `yes-no-games-on-cycles-do-not-need-infinity` |
+| **Every graph without a `K_4`, gem or domino minor is tame.** The gem is a 5-cycle with two chords from one vertex, the domino a 6-cycle with a long chord. One lemma is checked by an exact computation | `yes-no-games-without-k4-gem-domino-minor-are-tame` |
 | If the couplings come from a tree, for instance if all pairs count alike, then `v_fin = v_inf` for any number of questions | `tree-coupled-yes-no-games-do-not-need-infinity` |
 
-The last two are our own proofs, read by one AI referee and by no outside expert. They explain several known facts at once: Russell's theorem on three questions is the graph `K_3`, and the five-question example of Dykema, Paulsen and Prakash, where no finite strategy is best, is a game in which all pairs count alike. There finite strategies still come as close as one likes.
+All but the first are our own proofs, each read by one AI referee and by no outside expert. They explain several known facts at once: Russell's theorem on three questions is the graph `K_3`, and the five-question example of Dykema, Paulsen and Prakash, where no finite strategy is best, is a game in which all pairs count alike. There finite strategies still come as close as one likes.
+
+**The tool: a conserved current.** For a best strategy the operators `K_ij = r_ij (X_iX_j - X_jX_i)` add up to zero at every vertex, like electrical currents, and `K_ij` anticommutes with `X_i` and `X_j`. Where one current flows through a whole path, the biases along the path earn nothing, and the game becomes one about vectors. Where it vanishes, neighbours commute. What remains open are graphs in which several independent currents can flow.
 
 Without biases nothing happens: if all `b_i = 0`, then `v_fin = v_inf` (Tsirelson). Infinity needs both biases and couplings.
 
@@ -54,23 +58,24 @@ So today a game has either few questions or a gap one could see, never both.
 ## Open problems
 
 1. **Can four yes/no questions separate?** (`four-yes-no-questions-do-not-need-infinity`) A game that is still open must have six nonzero couplings, three different products `r_12r_34`, `r_13r_24`, `r_14r_23`, and a nonzero bias.
-2. **Can the three pair laws of three symmetries always be copied by matrices?** (`pair-laws-of-three-symmetries-have-matrix-models`) This is Horn's problem for products. If yes, every graph without a `K_4` minor is tame.
-3. **A game with at most 1000 questions and a gap of at least 1/1000** (`yes-no-game-with-few-questions-and-visible-gap`). How does `δ(n)` grow?
-4. **One graph on the forbidden list.** Any single minimal graph that is not tame, with a proof.
-5. **Bring 214 below 50.**
+2. **Is the gem tame? Is the domino?** With `K_4` these are the smallest open graphs. In all three several independent currents can flow.
+3. **Can the three pair laws of three symmetries always be copied by matrices?** (`pair-laws-of-three-symmetries-have-matrix-models`) This is Horn's problem for products. If yes, every graph without a `K_4` minor is tame.
+4. **A game with at most 1000 questions and a gap of at least 1/1000** (`yes-no-game-with-few-questions-and-visible-gap`). How does `δ(n)` grow?
+5. **One graph on the forbidden list.** Any single minimal graph that is not tame, with a proof.
+6. **Bring 214 below 50.**
 
 ## Who can use this
 
 - *People who bound quantum values with a computer.* The usual hierarchy of semidefinite programs (Navascués, Pironio, Acín) converges to `v_inf`. On a tame graph this is the true finite value, so the bound can be trusted. For all graphs together no algorithm computes the finite value (Cleve, Culf, Taller).
 - *Experimenters and theorists of quantum devices.* `N` says how simple a test could be, in principle, that tells infinite from finite entanglement. The tame graphs say which tests are useless for this.
 - *Operator algebraists.* `N` is the smallest size at which the failure of Connes' embedding problem can be seen in first and second moments alone.
-- *Graph theorists and optimizers.* Tameness is a minor-closed property that comes from quantum games and whose forbidden minors are unknown. The closed formula solves a noncommutative version of Max-Cut with fields on graphs covered by two vertices.
+- *Graph theorists and optimizers.* Tameness is a minor-closed property that comes from quantum games and whose forbidden minors are unknown. The formulas solve a noncommutative version of Max-Cut with fields on the graphs above.
 
 ## What is already known, and what we searched
 
-The equivalence of Connes' problem with two-answer synchronous games is due to Russell (arXiv:1910.01696), who also lists four questions as open for the non-synchronous sets. The translation between strategies and traces is due to Paulsen, Severini, Stahlke, Todorov and Winter and to Kim, Paulsen and Schafhauser. The tree theorem rests on the theorem of Bercovici, Collins, Dykema, Li and Timotin on Horn's problem in finite factors. Graph minors were used for *perfect* strategies of linear system games by Paddock, Russo, Silverthorne and Slofstra (arXiv:2205.04645). We found no earlier version of the statements on tame graphs and trees (web and arXiv, 2026-12-16). MathSciNet and zbMATH were not checked.
+The equivalence of Connes' problem with two-answer synchronous games is due to Russell (arXiv:1910.01696), who also lists four questions as open for the non-synchronous sets. The translation between strategies and traces is due to Paulsen, Severini, Stahlke, Todorov and Winter and to Kim, Paulsen and Schafhauser. The tree theorem rests on the theorem of Bercovici, Collins, Dykema, Li and Timotin on Horn's problem in finite factors. Graph minors were used for *perfect* strategies of linear system games by Paddock, Russo, Silverthorne and Slofstra (arXiv:2205.04645). We found no earlier version of the statements on tame graphs, cycles and trees (web and arXiv, 2026-12-16). MathSciNet and zbMATH were not checked.
 
 ## Attempts
 
-- Graphs of treewidth two: see the section Attempts of `yes-no-games-tame-graphs-are-minor-closed`.
+- The gem, the domino and other graphs of treewidth two: see the sections Attempts of `yes-no-games-without-k4-gem-domino-minor-are-tame` and `yes-no-games-tame-graphs-are-minor-closed`.
 - An explicit gap from the group in `lamp-rooms-group-has-no-matrix-imitation`: its proof gives an inequality for matrices of every size, but we have not yet computed the constant or counted the questions.

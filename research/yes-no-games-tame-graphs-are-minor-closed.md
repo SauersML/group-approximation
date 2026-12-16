@@ -33,7 +33,7 @@ This is the synchronous two-player game in which the referee asks a pair of ques
 
 Part 4 uses the theorem of Robertson and Seymour and an example of J. Wang (`infinity-needs-4-to-214-yes-no-questions`).
 
-**The first open cases.** By 3, every graph on the list in 4 has a `K_4` minor or a cycle of length at least 5. Whether `K_4` is tame and whether `C_5` is tame are both open here.
+**More tame graphs.** All cycles are tame (`yes-no-games-on-cycles-do-not-need-infinity`), and so is every graph without a `K_4`, gem or domino minor (`yes-no-games-without-k4-gem-domino-minor-are-tame`). So every graph on the list in 4 has one of these three as a minor. Whether they are tame themselves is open.
 
 **Consequence.** On a tame graph the value of a yes/no game with rational coefficients can be computed to any precision: finite strategies give lower bounds, and the hierarchy of Navascués, Pironio and Acín, with the synchronous condition added, gives upper bounds that converge to `v_inf`. For all graphs together no algorithm computes `v_fin`, not even up to one fixed, small enough error for games with `Σ|b_i| + Σ|r_ij| ≤ 1` (Cleve, Culf, Taller, arXiv:2607.06876, Corollary 6.15).
 
@@ -47,4 +47,4 @@ Part 4 uses the theorem of Robertson and Seymour and an example of J. Wang (`inf
 
 ## Attempts
 
-- *Graphs of treewidth two, for instance `C_5`.* Removing a vertex with neighbours `u, v` leaves a function of the joint law of `X_u` and `X_v`. Glueing the pieces back along an edge needs matrices in which the joint laws of several pairs are right at once. For one triangle this is the open question `pair-laws-of-three-symmetries-have-matrix-models`. The step breaks there. A positive answer would make every graph without a `K_4` minor tame.
+- *Graphs of treewidth two, for instance the gem (a 5-cycle with two chords from one vertex).* Removing a vertex with neighbours `u, v` leaves a function of the joint law of `X_u` and `X_v`. Glueing the pieces back along an edge needs matrices in which the joint laws of several pairs are right at once. For one triangle this is the open question `pair-laws-of-three-symmetries-have-matrix-models`. The step breaks there. A positive answer would make every graph without a `K_4` minor tame.

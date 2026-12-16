@@ -52,3 +52,5 @@ This note is not part of the review. Remarks 1 to 6 were followed: the single ve
 
 - `yes-no-games-tame-graphs-are-minor-closed.md`: `ace1120594b0bf8eb39c2740a786b4d3770c1d72617baa041fd8e624a30d4c7c`
 - `yes-no-games-tame-graphs-proof.md`: `d0e4298648f96f75c2203501af2744c599aa37bddb633553d91cbb9305bba633`
+
+Later the same day the paragraph on the first open cases and the first line of Attempts in the claim were replaced by pointers to two newer entries. The theorem and its proof are unchanged. New sum of the claim file: `784edcdae2040210732cc133f000dbbef90df8eb1fdb3048c573a7085b93b142`.
