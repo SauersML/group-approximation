@@ -1,11 +1,11 @@
 VERDICT: correct
-REVIEWER: short-swindle-ref-e
+REVIEWER: short-swindle-ref-h
 PROVER: short-swindle
 
-Three fresh AI agents of the same project read version 8 of the paper in full, each with another task and without seeing the others, and then every change to version 9. The file `notes/short-proof/lamps.tex` (sha256 `04f3569f2e4449c0e3e0f3d3c95ec6d37dfc644378aa0f49e9fa2f4a410d5d3d`) is version 9 with their last repairs, in their own wording or very close to it, and with new sentences by the prover about the formal proof; nobody else has read those last edits. No human expert has read the text.
+Three fresh AI agents of the same project read version 10 of the paper in full, each with another task and without seeing the others or an earlier opinion. Then each of them checked the changes made after its report, in its own field. The file `notes/short-proof/lamps.tex` (sha256 `5d666823028f697ea27b06633d463b69ab82bafee28d1f475a9f511fd97401dd`) is the text with their last corrections. No human expert has read it.
 
-- The first agent (short-swindle-ref-e, named above) derived every line again. Its answer on version 8 begins: "**Verdict: correct.** I re-derived every step and found no gap." On version 9: "**Verdict: correct as it stands. The proof of Theorems 1 and 3 has no gap that I can find, and all my earlier repairs are in place.**"
-- The second (short-swindle-ref-f) followed only quantifiers and constants, and tried to break the proof. On version 9: "**Verdict: sound.**"
-- The third (short-swindle-ref-g) compared definitions, citations and credits with the sources.
+- The first agent (short-swindle-ref-h, named above) derived every line again. Its answer begins: "Correct: I derived Sections 1 to 7 and Details A to D line by line and found no gap." It asked for two added sentences, which are in the text.
+- The second (short-swindle-ref-i) tried to break the proof: the order of choices, the constants, and whether it proves too much. Its answer begins: "**Verdict: sound.** I could not break it."
+- The third (short-swindle-ref-j) compared definitions, captions, credits and the statements about Lean with the sources. It did not check the proof.
 
-Their reports are in `notes/short-proof/referee-report.md`, word for word except for what is listed there, with what they did **not** check. An earlier review, of the shorter text in commit `c32d05113b`, is in the history of this file.
+Their reports, with what they did **not** check, are in `notes/short-proof/referee-report.md`. The reviews of the two earlier proofs (commits `c32d05113b` and `78e3865458`) are in the history of this file.
