@@ -5,10 +5,10 @@ kind: claim
 title: In a typical infinite network that finite networks can imitate one edge cuts off any finite set and every vertex has infinitely many doubles, while in a typical infinite network a positive proportion of the vertices has no double
 distinct_from:
   symmetries-of-typical-random-networks: "That treats typical trees and typical limits of finite graphs. This treats all infinite networks, and it gives the shape of the typical limits of finite graphs from which several of their other properties follow."
-  what-a-typical-infinite-network-looks-like: "That is about properties that the two kinds of typical networks have in common. This is about two properties in which they are opposite."
+  what-a-typical-infinite-network-looks-like: "That is about properties that the two kinds of typical networks have in common. This is about properties in which they are opposite."
 ---
 
-**Status (2026-12-16).** Written proof by an AI agent. It was checked by one AI reader, except for the part of Theorem 2 on paths and point 4 of Corollary 5, which were added later. No human expert and no proof assistant has checked it. Theorem 4 and the last sentence of Corollary 5 rest, through `typical-infinite-networks-have-no-finite-models`, on the result that Brin's group `2V` is not sofic. Theorems 1 to 3 and the equivalence in Corollary 5 do not.
+**Status (2026-12-16).** Written proof by an AI agent. It was checked by one AI reader. No human expert and no proof assistant has checked it. Theorem 4 and the last sentence of Corollary 5 rest, through `typical-infinite-networks-have-no-finite-models`, on the result that Brin's group `2V` is not sofic. Theorems 1 to 3 and the equivalence in Corollary 5 do not.
 
 We use the words of `typical-infinite-networks-have-no-finite-models`. Let `d >= 3`. A *random network* is a unimodular random rooted graph, connected, without labels, with degrees at most `d`. `U` is the set of their laws and `S` the set of the limits of finite graphs. `U_i` and `S_i` are the parts with infinite graphs only. *Typical* means: for all laws in a dense `G_delta` set of ergodic laws. A *double* of a vertex `x` is another vertex `y` of the same graph `G` such that an automorphism of `G` maps `x` to `y`. So `x` has no double if and only if every automorphism fixes it. The *core* of an infinite graph is the set of the vertices that no single edge separates from infinity: whatever edge is removed, the vertex stays in an infinite component. For trees this is the core of `symmetries-of-typical-random-networks`.
 
