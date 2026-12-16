@@ -132,7 +132,7 @@ For a long time there was one method for almost everything: replace the infinite
 
 ## And the scale
 
-One tool of the old time remains almost whole. Every group acts on its own space of square-summable functions, and there one can say "this part is one third of the whole". By weighing in this way OpenAI proved that [certain systems of equations over a group](../../research/nonsingular-systems-over-groups-are-solvable.md) can be solved in a larger group, for *every* group (preprint). What is lost is arithmetic: [an integral matrix over a group without finite models can have the eigenvalue 1/2](../../research/integral-matrices-can-have-eigenvalue-one-over-p.md) (*here*). More about this in [life after sofic](life-after-sofic.md), and which old theorems survive is listed in [what finite models were for](what-finite-models-were-for.md).
+One tool of the old time remains almost whole. Every group acts on its own space of square-summable functions, and there one can say "this part is one third of the whole". By weighing in this way OpenAI proved that [certain systems of equations over a group](../../research/nonsingular-systems-over-groups-are-solvable.md) can be solved in a larger group, for *every* group (preprint). What is lost is arithmetic: [an integral matrix over a group without finite models can have the eigenvalue 1/2](../../research/integral-matrices-can-have-eigenvalue-one-over-p.md) ([R. Sharma](https://doi.org/10.5281/zenodo.25227757), 15 December 2026, and *here*). More about this in [life after sofic](life-after-sofic.md), and which old theorems survive is listed in [what finite models were for](what-finite-models-were-for.md).
 
 ## Tool against question
 
