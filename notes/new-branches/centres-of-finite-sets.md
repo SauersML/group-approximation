@@ -81,7 +81,7 @@ number `e`.
 ([statement](../../research/a-stable-midpoint-fills-loops-by-moebius-bands.md),
 [proof](../../research/a-stable-midpoint-fills-loops-by-moebius-bands-proof.md))
 
-![Left: a closed path with two points on it and their middle. Right: a Moebius band covered by a net. Each point of the band is a pair of points of the path, and the edge of the band, where both points are equal, is the path itself](pairs-of-points-form-a-moebius-band.svg)
+![Left: a closed path of eight steps with two of its points marked and their middle. Right: a Moebius band made of 28 squares and 8 triangles. Each corner of the net is a pair of points of the path. The edge of the band, where both points are equal, is the path itself and runs twice around](pairs-of-points-form-a-moebius-band.svg)
 
 Suppose that only pairs of points have a stable middle. Let two points run along a closed path. The pairs of points of a circle,
 without order, form a Moebius band, and its edge is the circle itself. So the middles fill the closed path by a Moebius band, and `n`
@@ -93,6 +93,21 @@ switched while the lamp at 0 is off. Here it is once. In a short closed walk it 
 not come to both lamps. So this walk is not made of short ones. The same is true for every wreath product over an infinite group.
 In **`BS(1,2)`** there are closed paths of length `4n+4` that need `2(2^n-1)` copies of the relation, far more than `n^2`. So in these
 groups not even two points have a stable middle, and a student can check it.
+
+## Holes of every dimension
+
+([statement](../../research/stable-midpoints-leave-no-holes-modulo-two.md),
+[proof](../../research/stable-midpoints-leave-no-holes-modulo-two-proof.md))
+
+This is the reason behind the Moebius band. Suppose that a group has a hole, and let two points run over a sphere around it. If both
+run together, their middle runs over the sphere once. But for holes, running together is the same as first one point running and
+then the other, and by symmetry each contributes the same. So the hole is twice something, and modulo 2 there is no hole: **if
+pairs have stable middles, the group has no large holes modulo 2 in any dimension.** If `k` points have a stable middle, the same is
+true modulo every prime that divides `k`.
+
+So cheap closed paths are not enough. **Stallings' group** is a level surface in a product of three trees, one dimension above
+the lamplighter group. Every closed path of length `n` can be filled there with area about `n^2` (Dison, Elder, Riley and Young). But the
+group contains larger and larger empty octahedra that are not made of small pieces. So not even two points have a stable middle.
 
 ## Two points in a Heisenberg group
 
@@ -115,7 +130,7 @@ that follows the second; and a group that cannot be split follows only one of th
 `Z^n x| Z^k`, there is nothing between yes and no: either all finite sets have stable centres, or not even two points have a stable
 middle.
 
-## Four questions
+## Five questions
 
 1. Does every group that acts properly and cocompactly on a CAT(0) space have centres?
 2. If a group has centres, can they be chosen so that they move along with the group, `c(gA)` close to `g c(A)`? For hyperbolic
@@ -126,6 +141,8 @@ middle.
 4. Is there a group in which every two points have a middle, but large sets have no centres with a common constant?
    In a CAT(0) space the midpoint of two points moves at most as far as the points. So every group as in question 1 has stable
    middles for pairs, and if the answer to question 1 is no, there is such a group.
+5. Is there a group in which every two points have a stable middle, but not every three? One should look for a group with holes modulo 3
+   and none modulo 2.
 
 **Known before.** With the best constant, 1, these are the coarsely injective groups, and for them most of part 3 and part 4 are known.
 For mapping class groups Durham, Minsky and Sisto constructed centres for sets of at most `k` points, for every `k`.
