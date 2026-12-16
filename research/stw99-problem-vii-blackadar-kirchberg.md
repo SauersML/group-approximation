@@ -117,5 +117,7 @@ So exhaustion constructions, index twists and trace realisation cannot kill it.
 Killing subspaces must escape every exhaustion stage at a uniform angle and
 cancel at a scale strictly between `1` and `k_n`.
 
+**Groups of unitaries (2026-12-16; not reviewed, not continued).** `unitary-groups-in-stably-finite-nuclear-algebras` says why groups without matrix models do not directly give a counterexample.
+
 Lean statement: `NinetyNineProblems.ProblemVIIStatement`
 (`GroupApproximation/Manuscript/NinetyNineProblems/StablyFinite.lean`).
