@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Kourovka1731.Challenge",
+  "solution_module": "Kourovka1731.Solution",
+  "theorem_names": ["Kourovka1731.kourovka_17_31"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
