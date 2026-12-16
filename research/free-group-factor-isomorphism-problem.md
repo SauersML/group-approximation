@@ -9,7 +9,12 @@ distinct_from:
   free-group-factor-elementary-equivalence-problem: that asks for elementary equivalence of the free group factors; this asks for isomorphism.
 ---
 
-**OPEN.** Are `L(F_m)` and `L(F_n)` isomorphic for some (equivalently, by
+**SOLVED, positively (checked 2026-12-15).** All free group factors are
+isomorphic: `free-group-factors-are-all-isomorphic` (OpenAI preprint of
+September 2026 with a Lean statement, and a second self-contained proof by
+Shlyakhtenko; neither is refereed). The text below is the record from before.
+
+The question: are `L(F_m)` and `L(F_n)` isomorphic for some (equivalently, by
 `free-group-factor-alternative`, for all) distinct `m, n >= 2`?
 
 Source pins, verbatim:
@@ -41,7 +46,8 @@ Structure on main:
    (Theorems `thm:coarseness intro`, `intro thm: solidity`,
    `thm:Pinkser dichotomy intro`), so none distinguishes parameters. *No
    separation.*
-3. **Free entropy dimension `delta_0`.** It would separate if it were an
+3. **Free entropy dimension `delta_0`.** *Now known to fail:* it depends on the
+   generators, since the factors are isomorphic. Before that: it would separate if it were an
    invariant: the free generators of `L(F_n)` give `n`. Generator independence
    is the missing step. Not pinned at source here; the known partial invariance
    is Jung's: strong 1-boundedness, i.e. the `delta_0 <= 1` regime, is
@@ -55,7 +61,7 @@ Structure on main:
    group factors to share one theory, so a first-order separation must break at
    the very first comparison.
 
-**Exact gap.** One of:
+**Exact gap (before the solution; the second item is what was proved).** One of:
 
 - a generator-independent quantity that is finite on some `L(F_t)` and depends
   on `t`;

@@ -9,7 +9,11 @@ distinct_from:
   free-group-factor-isomorphism-problem: that asks for isomorphism; elementary equivalence is weaker, and non-equivalence would refute isomorphism.
 ---
 
-**OPEN.** Verbatim, Goldbring–Pi arXiv:2305.08168 (Question `foeequestion`):
+**SOLVED, positively (checked 2026-12-15).** The factors are even isomorphic,
+by `free-group-factors-are-all-isomorphic` (preprints and a Lean statement, not
+refereed). The text below is the record from before.
+
+Verbatim, Goldbring–Pi arXiv:2305.08168 (Question `foeequestion`):
 "Is $L(\F_m) \equiv L(\F_n)$ for some (or all) distinct $m, n\geq 2$?"
 
 Known structure: `free-group-factor-first-order-trichotomy` (Goldbring–Pi).
@@ -32,5 +36,5 @@ Known structure: `free-group-factor-first-order-trichotomy` (Goldbring–Pi).
    - one equivalence `L(F_m) = L(F_n)` gives the family
      `L(F_r) = L(F_{1+(r-1)lambda^k})` in theory, with `lambda = (n-1)/(m-1)`.
 
-**Exact gap:** decide `L(F_2) = L(F_3)` in theory. Given that, one further
+**Exact gap (before the solution):** decide `L(F_2) = L(F_3)` in theory. Given that, one further
 log-independent comparison closes the first-order question completely.
