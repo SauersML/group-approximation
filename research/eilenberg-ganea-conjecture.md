@@ -14,12 +14,13 @@ artifacts:
   - research/artifacts/hl-whitehead-bestvina-brady-2026-09-13.md
 ---
 
-**CLAIMED FALSE in preprints; conditional on this graph (2026-12-15).**
+**FALSE, with finitely generated counterexamples, by unrefereed preprints (2026-12-15).**
 - OpenAI, *A finitely generated counterexample to the Eilenberg--Ganea conjecture*, 23 September 2026,
   claims a finitely generated Bestvina--Brady kernel with cohomological dimension 2 and geometric
   dimension 3, with a Lean formalization. Its proof was not read here.
 - `raag-height-kernel-gd-three-criterion` gives such a kernel for every acyclic non-contractible finite
-  flag 2-complex. It depends on `nonsingular-systems-over-groups-are-solvable`.
+  flag 2-complex. It rests on two preprints that were read in full here, through
+  `b1-zero-2-complexes-map-trivially-into-class-s` and `nonsingular-systems-over-groups-are-solvable`.
 - These groups are not finitely presented. No finitely presented counterexample was found in the
   searches of 2026-12-15.
 

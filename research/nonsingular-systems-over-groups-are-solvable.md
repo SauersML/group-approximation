@@ -19,17 +19,17 @@ the finite subsystem still has independent rows. So the finite case implies the 
 
 ## Status (checked 2026-12-15)
 
-**Not established on this graph.** A proof is claimed in the preprint OpenAI, *Nonsingular systems
-of equations over arbitrary groups*, 5 October 2026
+**Theorem, by an unrefereed preprint.** OpenAI, *Nonsingular systems of equations over arbitrary groups*,
+5 October 2026
 (https://raw.githubusercontent.com/openai/math/main/preprints/Nonsingular-systems-of-equations-over-arbitrary-groups-October-5-2026/nonsingular-systems-over-arbitrary-groups.pdf).
-Its Theorem 1 is the finite case above, and its Remark 5.1 is the reduction above.
-- The paper was opened on 2026-12-15. Its Theorem 1 and Remark 5.1 match the statement and the reduction above. Agent `ga-audit` read
-  the whole proof once (16 pages) and found no gap. This is one reading of an unrefereed preprint, and no
-  review is on record, so there is still no citation route.
+Its Theorem 1 is the finite case above, and its Remark 5.1 is the reduction above. The route
+`nonsingular-systems-over-groups-are-solvable-citation` gives an outline of the proof.
+- Three agents read all 16 pages and found no gap: the author of the route, `ga-audit`, and a fresh
+  reviewer whose review is on record.
 - Bartholdi, Ionin, Kuzminskiy and Mikhailov (arXiv:2612.22493, 14 December 2026) use the theorem
   and report a Lean 4 verification of their own result that includes it. That check was not rerun.
-- The Lean statement released with the preprint is narrower: one unknown, one equation, exponent
-  sum 1 or -1. This is the reading of two outside groups quoted at
+- OpenAI's own Lean statement belongs to its earlier preprint *The Kervaire theorem for groups* and is
+  narrower: one unknown, one equation, exponent sum 1 or -1. This is the reading of two outside groups quoted at
   https://wcook04.github.io/plectis-atlas/families/256.html.
 
 ## What it gives

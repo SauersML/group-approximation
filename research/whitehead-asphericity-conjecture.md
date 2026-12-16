@@ -13,13 +13,13 @@ artifacts:
   - research/artifacts/hl-whitehead-bestvina-brady-2026-09-13.md
 ---
 
-**CLAIMED TRUE in a preprint; conditional on this graph (2026-12-15).** Bartholdi, Ionin, Kuzminskiy
+**TRUE, by two unrefereed preprints (2026-12-15).** Bartholdi, Ionin, Kuzminskiy
 and Mikhailov, arXiv:2612.22493v1 (14 December 2026), prove it from the solvability of nonsingular
 systems of equations over arbitrary groups. Their argument was checked line by line here and is
 recorded in `b1-zero-2-complexes-map-trivially-via-systems` and
-`whitehead-asphericity-via-b1-zero-maps`. The one missing input is
-`nonsingular-systems-over-groups-are-solvable`, claimed in a separate preprint that was not read here.
-The attempts below predate this.
+`whitehead-asphericity-via-b1-zero-maps`. The input
+`nonsingular-systems-over-groups-are-solvable` is cited from a separate OpenAI preprint of 5 October
+2026, read in full here. Neither preprint is refereed. The attempts below predate this.
 
 Whitehead's asphericity conjecture, in the form recalled by
 Bestvina--Brady (Invent. Math. 129 (1997), p. 461, read from the Springer PDF

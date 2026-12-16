@@ -14,6 +14,10 @@ distinct_from:
 For `R^x = L_(F_2)(1,2)^x`, every `w in R^x * <t>` with `deg_t(w) != 0`
 gives an injective coefficient map `R^x -> (R^x * <t>)/<<w>>`.
 
+**TRUE, by an unrefereed preprint (2026-12-15):** it is one case of
+`kervaire-laudenbach-nonsingular-conjecture`, see `kl-leavitt-holds-via-general-kl`.
+The text below predates this. It decides nothing about hyperlinearity of `R^x`.
+
 This is the negation of `kl-violating-equation-over-leavitt-unit-group`, and
 the two claims record each other as refuters.  It is marked `root` because it
 heads the positive side of the Leavitt Kervaire--Laudenbach decision, which

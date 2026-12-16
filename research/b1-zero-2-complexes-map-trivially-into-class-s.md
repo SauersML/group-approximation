@@ -24,5 +24,5 @@ verification (https://github.com/madoka-wizard/whitehead-conjecture), which was 
 
 **Status here.** The paper's proof was read in full on 2026-12-15 and is reproduced in
 `b1-zero-2-complexes-map-trivially-via-systems`. Its one outside input is
-`nonsingular-systems-over-groups-are-solvable`, which this graph has not imported. So on this graph
-the claim is conditional on that input.
+`nonsingular-systems-over-groups-are-solvable`, which this graph cites from another unrefereed
+preprint. So the claim rests on two preprints, both read in full here and neither refereed.

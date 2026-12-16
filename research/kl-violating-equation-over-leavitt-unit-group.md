@@ -14,6 +14,9 @@ Exhibit a one-variable equation `w in Z * R^x`, where
 exponent `epsilon(w) != 0`, that has **no** solution in any group containing
 `R^x`.
 
+**There is none, by an unrefereed preprint (2026-12-15):** see
+`kl-leavitt-holds-via-general-kl`. The text below predates this.
+
 By `kervaire-laudenbach-holds-for-hyperlinear` such an equation cannot exist
 over a hyperlinear group, so producing one would prove `R^x` nonhyperlinear.
 

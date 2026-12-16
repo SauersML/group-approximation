@@ -27,7 +27,14 @@ This is the form used throughout this repository, after Nitsche--Thom
 citation correction).  It is **not** the weak conjecture — see
 `weak-kervaire-transfers-only-at-unimodular-degree`.
 
-Open.  Marimon--Pinsker, arXiv:2606.24741v2 (revised 10 August 2026), read
+**TRUE, by an unrefereed preprint (2026-12-15).**  It is the case of one equation
+in one unknown of `nonsingular-systems-over-groups-are-solvable` (OpenAI,
+5 October 2026, read in full here); see `kl-via-nonsingular-systems`.  So no
+violating equation exists over any group, if that preprint is right.
+Everything below predates this, including every sentence that calls the claim
+open.
+
+Earlier status.  Marimon--Pinsker, arXiv:2606.24741v2 (revised 10 August 2026), read
 from source 2026-08-17: "it is a major open problem whether this phenomenon
 might occur also for regular words", and "The one-variable case of this
 question is the famous Kervaire-Laudenbach Conjecture, answered positively

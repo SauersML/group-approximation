@@ -2,7 +2,7 @@
 rg: 2
 id: raag-height-kernel-gd-three-criterion
 kind: claim
-title: Granting solvability of nonsingular systems over groups, if a finite connected flag 2-complex L has H_2 = 0 and H_1 free but is not aspherical or has a fundamental group that is not locally indicable, its Bestvina--Brady kernel has cohomological dimension 2 and geometric dimension 3
+title: If a finite connected flag 2-complex L has H_2 = 0 and H_1 free but is not aspherical or has a fundamental group that is not locally indicable, its Bestvina--Brady kernel has cohomological dimension 2 and geometric dimension 3
 distinct_from:
   acyclic-nonaspherical-l-refutes-eilenberg-ganea-or-whitehead: that is a dichotomy for acyclic non-aspherical L; this decides the geometric dimension, allows H_1(L) to be nonzero, and also covers aspherical acyclic L.
   bestvina-brady-poincare-kernel-has-geometric-dimension-three: that is the single case of a spine of the Poincaré homology sphere.
@@ -28,7 +28,8 @@ every standard generator to 1.
 
 **Status.** Proved in `raag-height-kernel-gd-three-criterion-proof` from
 `b1-zero-2-complexes-map-trivially-into-class-s`. That claim is a theorem of an unrefereed preprint
-(arXiv:2612.22493) and is conditional on this graph. Parts 1 and 2 do not use it.
+(arXiv:2612.22493), which rests on a second one, cited in `nonsingular-systems-over-groups-are-solvable`.
+Parts 1 and 2 use neither.
 
 **What is new.** A counterexample to Eilenberg--Ganea was already claimed: OpenAI, *A finitely
 generated counterexample to the Eilenberg--Ganea conjecture*, 23 September 2026, for one acyclic `L`
@@ -46,5 +47,5 @@ No statement of this generality was found in the searches of 2026-12-15, which w
 
 **Open.** Which `L` have `gd H_L <= 2`? By `bb-kernel-gd-two-if-l-lies-in-contractible-2-complex`, `gd H_L <= 2`
 when `L` lies in a contractible 2-complex. Part 2 gives only that `L` is a homotopy retract of a
-finite subcomplex of one. Granting `b1-zero-2-complexes-map-trivially-into-class-s`, the two agree for
+finite subcomplex of one. By `b1-zero-2-complexes-map-trivially-into-class-s`, the two agree for
 acyclic `L`: both then say that `L` is contractible.
