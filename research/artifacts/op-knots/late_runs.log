@@ -1,0 +1,72 @@
+Outputs of 16 December 2026, unchanged except for these headings.
+Reading aid: 'infinite dihedral x Z (M = -1)' is a wrong label in the program. The generators used there generate the infinite
+dihedral group only. 'k late' means that products of at most k mistakes are allowed.
+
+== late_shelter.py (controls, then Grigorchuk's group for r = 10 to 13)
+infinite dihedral x Z (M = -1), 1 late, ball of radius 3 with 12 elements: largest shelter 0 (4 rounds, 0.0 s)
+infinite dihedral x Z (M = -1), 1 late, ball of radius 5 with 20 elements: largest shelter 0 (6 rounds, 0.0 s)
+infinite dihedral x Z (M = -1), 1 late, ball of radius 7 with 28 elements: largest shelter 0 (8 rounds, 0.0 s)
+p6, 1 late, ball of radius 2 with 17 elements: largest shelter 0 (3 rounds, 0.0 s)
+p6, 1 late, ball of radius 3 with 52 elements: largest shelter 36 (3 rounds, 0.0 s)
+p6, 1 late, ball of radius 4 with 116 elements: largest shelter 96 (4 rounds, 0.0 s)
+p6, 1 late, ball of radius 5 with 212 elements: largest shelter 192 (4 rounds, 0.0 s)
+p6, 1 late, ball of radius 6 with 344 elements: largest shelter 324 (4 rounds, 0.0 s)
+p6, 1 late, ball of radius 7 with 510 elements: largest shelter 490 (4 rounds, 0.0 s)
+p6, 2 late, ball of radius 4 with 116 elements: largest shelter 0 (3 rounds, 0.0 s)
+p6, 2 late, ball of radius 6 with 344 elements: largest shelter 0 (4 rounds, 0.0 s)
+p6, 2 late, ball of radius 8 with 712 elements: largest shelter 0 (6 rounds, 0.1 s)
+p4, 1 late, ball of radius 4 with 80 elements: largest shelter 0 (6 rounds, 0.0 s)
+p4, 1 late, ball of radius 6 with 208 elements: largest shelter 0 (10 rounds, 0.0 s)
+p4, 1 late, ball of radius 8 with 400 elements: largest shelter 0 (14 rounds, 0.1 s)
+Heisenberg, 1 late, ball of radius 2 with 17 elements: largest shelter 0 (3 rounds, 0.0 s)
+Heisenberg, 1 late, ball of radius 3 with 53 elements: largest shelter 21 (3 rounds, 0.0 s)
+Heisenberg, 1 late, ball of radius 4 with 135 elements: largest shelter 131 (2 rounds, 0.0 s)
+Heisenberg, 1 late, ball of radius 5 with 299 elements: largest shelter 295 (2 rounds, 0.0 s)
+trace 3, 1 late, ball of radius 2 with 17 elements: largest shelter 0 (3 rounds, 0.0 s)
+trace 3, 1 late, ball of radius 3 with 53 elements: largest shelter 0 (4 rounds, 0.0 s)
+trace 3, 1 late, ball of radius 4 with 153 elements: largest shelter 0 (8 rounds, 0.0 s)
+trace 3, 1 late, ball of radius 5 with 377 elements: largest shelter 201 (7 rounds, 0.0 s)
+trace 3, 1 late, ball of radius 6 with 867 elements: largest shelter 653 (7 rounds, 0.1 s)
+trace -3, 1 late, ball of radius 3 with 53 elements: largest shelter 0 (4 rounds, 0.0 s)
+trace -3, 1 late, ball of radius 4 with 153 elements: largest shelter 0 (5 rounds, 0.0 s)
+trace -3, 1 late, ball of radius 5 with 377 elements: largest shelter 0 (6 rounds, 0.0 s)
+trace -3, 1 late, ball of radius 6 with 867 elements: largest shelter 0 (7 rounds, 0.2 s)
+Grigorchuk, 1 late, ball of radius 10 with 643 elements: largest shelter 0 (11 rounds, 0.1 s)
+Grigorchuk, 1 late, ball of radius 11 with 999 elements: largest shelter 0 (12 rounds, 0.2 s)
+Grigorchuk, 1 late, ball of radius 12 with 1487 elements: largest shelter 0 (13 rounds, 0.5 s)
+Grigorchuk, 1 late, ball of radius 13 with 2259 elements: largest shelter 0 (14 rounds, 1.0 s)
+Grigorchuk, 1 late, ball of radius 14 with 3313 elements: largest shelter 0 (15 rounds, 2.6 s)
+Grigorchuk, 1 late, ball of radius 15 with 4973 elements: largest shelter 0 (16 rounds, 6.6 s)
+
+== late_sets.py
+mistakes a, x, random choice: at most 10 mixed sites, C = N outside [-6, 6]
+mistakes a, x, worst choice: at most 10 mixed sites, C = N outside [-6, 6]
+mistakes a, x, ax, xa, random choice: at most 20 mixed sites, C = N outside [-11, 11]
+mistakes a, x, ax, xa, worst choice: at most 26 mixed sites, C = N outside [-14, 14]
+mistakes a, x, a 3-cycle, random choice: at most 11 mixed sites, C = N outside [-7, 7]
+mistakes a, x, a 3-cycle, worst choice: at most 11 mixed sites, C = N outside [-7, 7]
+Grigorchuk, length 1: 4 elements, 0 with an answer inside the ball of 5, 0.0 s
+Grigorchuk, length 2: 6 elements, 0 with an answer inside the ball of 11, 0.0 s
+Grigorchuk, length 3: 12 elements, 1 with an answer inside the ball of 23, 0.0 s
+Grigorchuk, length 4: 17 elements, 1 with an answer inside the ball of 40, 0.0 s
+Grigorchuk, length 5: 28 elements, 0 with an answer inside the ball of 68, 0.0 s
+Grigorchuk, length 6: 40 elements, 0 with an answer inside the ball of 108, 0.0 s
+Grigorchuk, length 7: 68 elements, 1 with an answer inside the ball of 176, 0.0 s
+Grigorchuk, length 8: 95 elements, 1 with an answer inside the ball of 271, 0.0 s
+Grigorchuk, length 9: 156 elements, 4 with an answer inside the ball of 427, 0.0 s
+Grigorchuk, length 10: 216 elements, 7 with an answer inside the ball of 643, 0.1 s
+Grigorchuk, length 11: 356 elements, 39 with an answer inside the ball of 999, 0.2 s
+Grigorchuk, length 12: 488 elements, 49 with an answer inside the ball of 1487, 0.5 s
+Grigorchuk, length 13: 772 elements, 97 with an answer inside the ball of 2259, 1.3 s
+Grigorchuk, length 14: 1054 elements, 118 with an answer inside the ball of 3313, 3.0 s
+Grigorchuk, length 15: 1660 elements, 255 with an answer inside the ball of 4973, 6.8 s
+
+== late_grigorchuk.c 13 22, stopped after 18 seconds
+radius 13: ball 2259, largest shelter 0, contains the ball of radius -1, 14 rounds, 0.1 s
+radius 14: ball 3313, largest shelter 0, contains the ball of radius -1, 15 rounds, 0.1 s
+radius 15: ball 4973, largest shelter 0, contains the ball of radius -1, 16 rounds, 0.3 s
+radius 16: ball 7213, largest shelter 0, contains the ball of radius -1, 17 rounds, 0.8 s
+radius 17: ball 10661, largest shelter 0, contains the ball of radius -1, 18 rounds, 1.8 s
+radius 18: ball 15303, largest shelter 0, contains the ball of radius -1, 19 rounds, 3.6 s
+radius 19: ball 22431, largest shelter 0, contains the ball of radius -1, 20 rounds, 7.8 s
+radius 20: 31949 elements, not finished (round 1)
