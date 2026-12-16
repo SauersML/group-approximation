@@ -14,7 +14,7 @@ import GroupApproximation.TwoTapes.Words
 The refinement of the table of `s` used here: on the `N`,`N` grid with target prefixes `a p q`, `b p q`,
 the row of `(p, q)` is split on tape one by the words `c` of length `L - |a p q|`, where `L` bounds all
 `|a p q|`.  The refined rows `(p c, q) ↦ (a c, b)` have `|q| = N` and `|a c| = L`.  In place of the paper's
-`H`, which acts on output rectangles, we use `P = s⁻¹ H s`, which acts on input rectangles."The paper" is `research/artifacts/two-tapes-illustrated/ideal.tex`.
+`H`, which acts on output rectangles, we use `P = s⁻¹ H s`, which acts on input rectangles.  "The paper" is `research/artifacts/two-tapes-illustrated/ideal.tex`.
 -/
 
 namespace GroupApproximation

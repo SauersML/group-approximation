@@ -6147,6 +6147,24 @@ import GroupApproximation.TwoTapes.Halves
 import GroupApproximation.TwoTapes.Hide
 import GroupApproximation.TwoTapes.Ideal
 import GroupApproximation.TwoTapes.Interface
+import GroupApproximation.TwoTapes.Lamps.Control
+import GroupApproximation.TwoTapes.Lamps.Corner
+import GroupApproximation.TwoTapes.Lamps.Data
+import GroupApproximation.TwoTapes.Lamps.Exchange
+import GroupApproximation.TwoTapes.Lamps.Generate
+import GroupApproximation.TwoTapes.Lamps.Hide
+import GroupApproximation.TwoTapes.Lamps.Involutions
+import GroupApproximation.TwoTapes.Lamps.Late
+import GroupApproximation.TwoTapes.Lamps.Leave
+import GroupApproximation.TwoTapes.Lamps.Main
+import GroupApproximation.TwoTapes.Lamps.NoLamps
+import GroupApproximation.TwoTapes.Lamps.Programs
+import GroupApproximation.TwoTapes.Lamps.Reflection
+import GroupApproximation.TwoTapes.Lamps.Round
+import GroupApproximation.TwoTapes.Lamps.Signed
+import GroupApproximation.TwoTapes.Lamps.Smooth
+import GroupApproximation.TwoTapes.Lamps.TwoGenerators
+import GroupApproximation.TwoTapes.Lamps.WarmUp
 import GroupApproximation.TwoTapes.LeaveCore
 import GroupApproximation.TwoTapes.LeaveOneOut
 import GroupApproximation.TwoTapes.Lipschitz
@@ -6180,6 +6198,7 @@ import GroupApproximation.TwoTapes.Switches
 import GroupApproximation.TwoTapes.Tiling
 import GroupApproximation.TwoTapes.Trace
 import GroupApproximation.TwoTapes.Transfer
+import GroupApproximation.TwoTapes.Tuples
 import GroupApproximation.TwoTapes.Words
 
 /-!
