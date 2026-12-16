@@ -28,13 +28,25 @@ arXiv:1909.11842v2, p. 4, repeat the question and give a partial positive answer
 abelian groups, which are LERF, are permutation stable.
 
 **Search.** We found no earlier answer on 2026-12-15 and 2026-12-16 in arXiv listings, Semantic Scholar's list of papers citing the source
-and web searches. MathSciNet, zbMATH and Google Scholar were not searched. We also asked whether known examples
+and web searches. A second, independent search on 2026-12-16, also in zbMATH and DataCite, found none either.
+MathSciNet and Google Scholar were not searched. We also asked whether known examples
 together settle it. C. Eckhardt, arXiv:2501.07791v2, Theorems A and B, and C. Eckhardt, T. Shulman, arXiv:2207.01089v2, Theorem 5.23, have
 residually finite amenable groups that are not stable, but those groups contain `Z[1/p]`. The subgroup `Z` of `Z[1/p]` is not closed in the profinite
 topology, so they are not LERF.
 
 **Related obstruction.** Eckhardt uses a normal subgroup whose trace is not a limit of finite-dimensional traces. The subgroup `N` here plays the
 same role for permutations.
+
+**Known before about LERF.** `G` modulo its center is a lamplighter group, the wreath product of `F_p^2` with `Z`. That it is LERF was known.
+Y. de Cornulier proved it for `A wr Z` with any finitely generated abelian group `A` (*Finitely presented wreath products and double coset
+decompositions*, Geom. Dedicata 122 (2006), 89--108; not opened, cited from Alperin). R. C. Alperin proved it for every wreath product of two finitely
+generated abelian groups (*Metabelian wreath products are LERF*, https://arxiv.org/abs/math/0609611, Theorem 3). Step 3.1 of the proof shows the case
+needed here again, directly. Steps 3.2 to 3.4 go from this quotient to `G`.
+
+**The nearest known construction.** M. Chapman, Y. Dikstein and A. Lubotzky, https://arxiv.org/abs/2410.02913, Section 4, with a claim and a corollary that
+they owe to C. Bodart: central extensions of the lamplighter group by a group of order two in which the commutator of two lamps depends only on their distance.
+As they say, this family was used before by F. Fournier-Facio and A. Genevois (Proc. Amer. Math. Soc. 151 (2023); not opened). One of these groups is amenable
+and not stable, but it is not residually finite, so it is not LERF. The group `G` here puts infinitely many patterns of distances together, each of them periodic.
 
 **What it says about their discussion.** They show that in an amenable P-stable group every almost normal subgroup is
 a limit of subgroups of finite index, in the space of subgroups, and they note that the converse would give a positive answer to
