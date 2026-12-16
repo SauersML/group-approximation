@@ -24,24 +24,30 @@ Let `D(phi)` be the sum of `||phi(r) - 1||^2` over the relators, with `||x||^2 =
 ## First theorems (proved here)
 
 1. **An exact criterion** ([page](../../research/frobenius-stability-is-a-ground-state-trace-bound.md)). A finitely presented group is Frobenius stable, that is, every almost representation is near a true one in the norm `(tr x^* x)^(1/2)`, exactly when `E(phi) <= C D(phi)` for all `phi` with small `D(phi)`.
-2. **Two energy functions** ([page](../../research/energy-functions-of-z2-and-bs12.md)). For small `x`, up to constant factors,
+2. **Energy functions** ([page](../../research/energy-functions-of-z2-and-bs12.md)). For small `x`, up to constant factors,
 
    | group | `e(x)` | what lifts the energy |
    |---|---|---|
    | free groups, without relators | `0` | nothing |
    | finite groups | at most `x` | |
    | `Z^2` | `x^(1/2)` | the lowest Landau level |
+   | surface groups of genus `g >= 2` | `x^(1/2)` ([page](../../research/surface-groups-have-square-root-energy-function.md)) | area enclosed by a closed walk of `4g` steps |
    | `BS(1,2) = <a, t : t a t^(-1) = a^2>` | `1/log(1/x)^2` | a wave that has to be at two scales at once |
 
 3. **Slow repair.** So in the normalized norm small mistakes in `BS(1,2)` cannot be repaired at any polynomial rate: a defect `d` can need a change of order `1/log(1/d)` (same page). Abelian groups have a polynomial rate for permutations, by Becker and Mosheiff.
 4. **Witnesses one can write down** ([page](../../research/bs12-explicit-matrix-below-the-twisted-laplacian.md)). For `BS(1,2)` an explicit sequence of matrices `Y` breaks the criterion. The second cohomology of this group is zero in every finite-dimensional unitary representation, so none of these cohomology groups sees the obstruction. The twisted Laplacian does.
 5. **Finite-dimensional cohomology is not enough for finitely generated groups** ([page](../../research/fd-cohomology-does-not-decide-frobenius-stability.md)). A finitely generated group can have the same finite-dimensional unitary representations and cohomology as the trivial group and still not be stable. The example is not finitely presented.
+6. **Surface groups: the same law, a smaller price** ([page](../../research/surface-groups-have-square-root-energy-function.md)). Suppose that the relation of a surface group of genus `g` holds up to a phase `t`. For small `t` the energy per dimension is `tan(pi/(4g)) |t|` to first order, whatever the matrices are. For the torus this is `|t|`, and in genus two it is about 41 percent of that.
+
+   ![Three polygons with the same sum of squares of the sides: a square of area 1 for the torus, a regular octagon of area 2.41 for genus 2, a regular 12-gon of area 3.73 for genus 3](surface-polygons.svg)
+
+   The relation is a closed walk of `4g` steps. The phase is twice the area it encloses, and the energy is half the sum of the squares of the steps, up to smaller errors. A regular `4g`-gon encloses more than a square. One might expect the hyperbolic plane here, but in a weak field it has no Landau levels, and its energies stay above a positive bound. To first order the cheapest representations come from motions of a flat plane.
 
 ## Open problems
 
-1. **Which functions occur?** `e` is concave, and it does not depend on the presentation, up to constants and a linear term. Is there a group with `e` strictly between `x` and `x^(1/2)`, for example `x^(3/4)`? For the Dehn function there is such a gap, between linear and quadratic.
+1. **Which functions occur?** `e` is concave, and it does not depend on the presentation, up to constants and a linear term. Is there a group with `e` strictly between `x` and `x^(1/2)`, for example `x^(3/4)`? For the Dehn function there is such a gap, between linear and quadratic. We are not continuing this problem.
 2. **Is linear the same as stable?** If `e(x) <= C x`, the group is Frobenius stable. Is the converse true? A yes would be strong: it would imply that the stable groups constructed by De Chiffre, Glebsky, Lubotzky and Thom, which are not residually finite, are not hyperlinear (our sketch, not refereed).
-3. **Surface groups.** The hyperbolic plane has Landau levels too. Is `e(x)` about `x^(1/2)` for surface groups of genus at least two?
+3. **The constant for surface groups.** For genus `g >= 2` we know that `e(x)/x^(1/2)` lies between `tan(pi/(4g))` and 1 as `x` tends to zero. Is the lower value right? It is for mistakes that are a phase.
 4. **`SL_3(Z)`.** Is it Frobenius stable ([open claim](../../research/sl3z-is-frobenius-stable.md))? Compute lower energies in the representations of `SL_3(Z/m)`.
 5. **Two sizes of mistake at once.** Suppose that all second cohomology with unitary coefficients vanishes, and that `phi(r)` tends to 1 in the operator norm for each relator. Does the energy per dimension tend to zero? This is a weak form of a conjecture of Bachner, Dogon and Lubotzky (Conjecture 1.8 in [arXiv:2508.17392](https://arxiv.org/abs/2508.17392)), who ask for true representations of the same size. We are not continuing this problem.
 
