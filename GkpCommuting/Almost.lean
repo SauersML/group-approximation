@@ -55,6 +55,14 @@ theorem card_le_badShare {P : (Σ n, A n) → Prop} {n : ℕ} [Nonempty (A n)] (
   exact Nat.cast_le.mpr (Finset.card_le_card fun a ha =>
     Finset.mem_filter.mpr ⟨Finset.mem_univ a, h a ha⟩)
 
+theorem le_badShare {P : (Σ n, A n) → Prop} {n : ℕ} (s : Finset (A n))
+    (h : ∀ a ∈ s, ¬ P ⟨n, a⟩) : (#s : ℝ) / Fintype.card (A n) ≤ badShare P n := by
+  classical
+  rw [badShare]
+  refine div_le_div_of_nonneg_right (Nat.cast_le.mpr (Finset.card_le_card fun a ha => ?_))
+    (Nat.cast_nonneg _)
+  exact Finset.mem_filter.mpr ⟨Finset.mem_univ a, h a ha⟩
+
 theorem badShare_mono {P Q : (Σ n, A n) → Prop} (h : ∀ x, P x → Q x) (n : ℕ) :
     badShare Q n ≤ badShare P n := by
   classical
@@ -185,12 +193,10 @@ theorem almost_iff_of_imp (τ : ∀ n, Equiv.Perm (A n)) {P : (Σ n, A n) → Pr
     · rw [Classical.not_imp] at ha
       exact Finset.mem_filter.mpr ⟨Finset.mem_univ a, fun h => ha.2 ((hU a).mp h),
         (hU _).mpr ha.1⟩
-    · rw [card_enter_eq (τ n) U, badShare]
-      refine div_le_div_of_nonneg_right (Nat.cast_le.mpr (Finset.card_le_card fun a ha => ?_))
-        (Nat.cast_nonneg _)
+    · rw [card_enter_eq (τ n) U]
+      refine le_badShare _ fun a ha h2 => ?_
       rw [Finset.mem_filter] at ha
-      refine Finset.mem_filter.mpr ⟨Finset.mem_univ a, fun h => ha.2 ((hU _).mpr ?_)⟩
-      exact h ((hU a).mp ha.1)
+      exact ha.2 ((hU _).mpr (h2 ((hU a).mp ha.1)))
   filter_upwards [h, h1] with x h2 h3
   exact ⟨h3, h2⟩
 

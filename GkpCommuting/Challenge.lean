@@ -151,14 +151,15 @@ def combinedActionPair {G₁ G₂ X : Type} [Group G₁] [Group G₂]
 
 /-- **Question 4.2 has a negative answer.** For commuting actions `α_i` of countable groups `G_i` on a
 countable set `X`, with `i` in a finite index set, it is not true in general that the combined action
-of `⊕_i G_i` is sofic if and only if every `α_i` is sofic. -/
+of `⊕_i G_i` is sofic if and only if every `α_i` is sofic. The direction that fails is from the `α_i`
+to the combined action: the restriction of a sofic action to a subgroup is sofic. -/
 theorem commuting_sofic_actions_need_not_combine :
     ¬ ∀ (ι : Type) [Fintype ι] (G : ι → Type) [∀ i, Group (G i)] [∀ i, Countable (G i)]
       (X : Type) [Countable X] (α : ∀ i, G i →* Equiv.Perm X) (hcomm : ActionsCommute α),
       (IsSoficAction (combinedAction α hcomm) ↔ ∀ i, IsSoficAction (α i)) := by
   sorry
 
-/-- **Two commuting sofic actions that do not combine.** Some countable sofic group `G` has two
+/-- **Two commuting sofic actions whose combined action is not sofic.** Some countable sofic group `G` has two
 commuting sofic actions `α₁, α₂` on a countable set `X` whose combined action
 `(g, h) ↦ α₁(g) α₂(h)` of `G × G` is not sofic. -/
 theorem exists_commuting_sofic_actions_not_sofic :
