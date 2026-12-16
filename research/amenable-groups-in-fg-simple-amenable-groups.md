@@ -28,6 +28,13 @@ of reach."
 
 - *LEF hosts are not enough.* LEF passes to subgroups. A finitely presented amenable group that is not residually finite is not LEF, so it needs a host that is not LEF. The finitely presented simple amenable group of `fp-infinite-simple-amenable-group` is not LEF.
 
+**Smallest test cases.** Two finitely presented elementary amenable groups that are not residually finite, hence not LEF.
+We do not know a finitely generated simple amenable group that contains either of them.
+
+- *Houghton's group `H_3`.* It acts on three rays, by translations near the ends. It contains the infinite simple group of even permutations with finite support. (Finitely presented by K. Brown, 1987; not LEF, see [arXiv:1310.4736](https://arxiv.org/abs/1310.4736).)
+
+- *Abels' quotient `Γ_p`,* matrices over `Z[1/p]` modulo a central copy of `Z` (`abels-prufer-quotient-is-fp-sofic-with-fd-invisible-center`). It is solvable, and its centre contains the group of all roots of unity of `p`-power order. It acts on a Cantor space with one singular point (`abels-quotient-product-form-model-with-one-singular-point`), and no skew product with locally constant cocycles over a compact base can carry its centre (`compact-skew-products-cannot-carry-divisible-fiber-subgroups`).
+
 **Searches.** On 2026-12-16 we searched this graph, the web, arXiv and Zenodo and found no answer.
 
 **A reformulation.** *A nontrivial countable group `G` embeds in a finitely generated simple amenable group iff it
