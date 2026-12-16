@@ -102,9 +102,10 @@ room `k + 1` of the text has the number `k` in Lean.
 ## The usual definitions
 
 The text shows in Detail B that the usual definitions of the three properties give at least what is written here.
-This step is not proved in this file.  But `Thirteen.paperGroup_not_approximable` is for the definitions of this
-repository, which are of the usual kind.  See also `isSofic_iff_weak_quarter` (`Sofic/SoficAmplification`) and
-`isCDEOperatorMF_iff_isOperatorMF` (`Sofic/CDEOperatorMF`).
+This step is proved in `Lamps/Usual`, and `Thirteen.paperGroup_usual` in `Hotel/Usual` is the theorem for the usual
+definitions.  `Thirteen.paperGroup_not_approximable` is for the definitions of this repository, by a direct proof.  See
+also `isSofic_iff_weak_quarter` (`Sofic/SoficAmplification`) and `isCDEOperatorMF_iff_isOperatorMF`
+(`Sofic/CDEOperatorMF`).
 -/
 
 namespace GroupApproximation.TwoTapes.Text
