@@ -2,6 +2,8 @@
 
 2026-12-16. Companion to [life-after-sofic.md](life-after-sofic.md), which explains the ideas. This page is the overview: what is true for every group, what is false, what is open. Names in `code` are pages in `research/`.
 
+**How this page was reviewed.** The table was put together by the AI agent ga-audit from the cited sources and from pages of this project. No second agent and no human has read the table as a whole. The new entry on Deninger's question was read by one fresh AI reader (reader-1 of ga-audit), who found no gap in the proof. For the other entries of this project see the end of the section Sources.
+
 ## For a curious person
 
 Many theorems about infinite groups were proved by imitation: replace the group by finite things, compute there, and return. They were proved only for groups that can be imitated, the *sofic* and *hyperlinear* groups. For a long time every group might have been of this kind. Since 2026 we know that some are not. So each of these theorems has to be asked again: was the imitation only a convenient tool, or was it the reason?
@@ -42,6 +44,8 @@ Exactly: if `F_p[G]` is stably finite for every prime `p`, does every integral m
 - *If no*, then some group is in order at each prime and still the primes and the real numbers do not fit together there. Then this fit is what finite models supply.
 
 One direction is known: if the rules hold, there is no hotel (for the first rule one has to pass to a slightly larger group). The converse is open already for matrices whose inverse has the denominator `p^2`. Good groups for a test are the Kun–Thom wreath products and doubles.
+
+**Status.** Work on this question in this project stopped on 2026-12-16 and is not continued. The same holds for the next one. Both are open.
 
 The second question of this kind is the one in [life-after-sofic.md](life-after-sofic.md): do kernel dimensions pass to limits of all groups? The first asks for the arithmetic of finite models, the second for their uniformity.
 

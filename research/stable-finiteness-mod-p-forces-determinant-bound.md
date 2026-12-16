@@ -12,6 +12,8 @@ distinct_from:
 artifacts:
   - notes/new-branches/what-finite-models-were-for.md
 ---
+**Status: not continued.** Work on this question in this project stopped on 2026-12-16. The text stands as it was written; the sketch under Attempts has no review.
+
 **OPEN.** Let `G` be a group such that `F_p[G]` is stably finite for every prime `p`: a square matrix over `F_p[G]` with a one-sided inverse has a two-sided inverse. Are the following two statements true for `G`?
 
 - **(D)** Every matrix over `Z[G]` has Fuglede--Kadison determinant at least `1` (Lück's bound).
