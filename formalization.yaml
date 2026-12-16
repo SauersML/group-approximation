@@ -57,9 +57,11 @@ sources:
       DataCite registry for self-similar and contracting groups together with amenability, a list of
       248 of its records of 2026 collected for the Kourovka Notebook, and the text of arXiv:2607.17477
       and 2608.29219, which solve several problems of the Notebook; nothing there treats this problem.
-      MathSciNet and zbMATH were not searched,
-      Nekrashevych's book of 2022 was not opened, and not everything was read in full. A search can
-      miss work, and this is not a certification of priority.
+      Titles or summaries were also searched at Left to Solve, AlecKriebel/Math, hexagonmath.org, the
+      Maidenhead Project and in OpenAI's list of 783 titles, without an answer; UnsolvedMath lists
+      the question as open. MathSciNet and zbMATH were not searched, Nekrashevych's book of 2022 was
+      not opened, and not everything was read in full. A search can miss work, and this is not a
+      certification of priority.
 
   - title: Unsolved Problems in Group Theory. The Kourovka Notebook
     authors: [E. I. Khukhro, V. D. Mazurov]
@@ -126,11 +128,12 @@ sources:
     relationship: background
     note: >-
       A draft written with AI on Problem 15.12 of the Notebook, which says that it needs independent
-      review; one of our AI agents followed its proof of property (T) and found no error. It
-      gives an infinite self-similar group with property (T), which is therefore not amenable. With its
-      action the group is not contracting, because it is transitive on every level of the tree, and an
-      infinite orbit of a group with property (T) cannot grow polynomially (our remark). Not used in
-      the proof.
+      review; one of our AI agents followed its proof of property (T) by hand and found no error, but
+      did not run its programs. For every prime p >= 11 it gives an infinite self-similar group with
+      property (T). If the draft is right, this group is not amenable, but it is not an example for
+      Problem 16.73 b), because a contracting group with property (T) is finite, whatever its faithful
+      action on words (our remark; file research/kazhdan-subgroups-of-contracting-groups-are-finite.md in the
+      repository SauersML/group-approximation). Not used in the proof.
 
 related_formalizations: []
 

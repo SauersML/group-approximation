@@ -69,8 +69,13 @@ groups together with amenability, or Problem 16.73, and read the public list of 
 16:42 UTC), which does not contain the problem. We also searched the DataCite registry for self-similar and contracting
 groups together with amenability (29 records), a list of 248 of its records of 2026 collected for the Kourovka Notebook,
 and two papers of 2026 with solutions of several problems of the Notebook (arXiv:2607.17477 and 2608.29219). The titles
-and abstracts of these records and the text of the two papers do not treat this problem. A search can miss work, and no
-claim of priority is made.
+and abstracts of these records and the text of the two papers do not treat this problem.
+
+We also looked at other projects that collect or solve open problems with AI, on the same day, and found no answer
+there: Left to Solve (62,754 titles, of each only the first 200 characters), the repository AlecKriebel/Math (1,453
+requests and the list of its files), hexagonmath.org (4,892 titles and summaries), the Maidenhead Project (56 records
+on the Kourovka Notebook) and OpenAI's list of 783 titles. UnsolvedMath lists the question as open. A search can miss
+work, and no claim of priority is made.
 
 The nearest work that we know:
 
@@ -82,14 +87,14 @@ The nearest work that we know:
   that the group is not amenable; the paper does not say this. With this action the group is not contracting: the orbits
   of a finitely generated contracting group on the infinite words grow polynomially (arXiv:0802.2554v1, page 8), and
   expander graphs on all levels force exponential growth. (This comparison is ours.)
-* A. Henriksson, *A branch group with Kazhdan's property (T)*, Zenodo 24958696 (8 December 2026), a draft written with AI
-  on Problem 15.12 of the Notebook. It says that it needs independent review; one of our AI agents followed its proof of
-  property (T) and found no error. It gives an infinite self-similar group whose generators have finitely many states,
-  with property (T), so this group is not amenable. With its action it is not contracting: the orbits of a finitely
-  generated contracting group on the infinite words grow polynomially (arXiv:0802.2554v1, page 8), so the action on each
-  orbit is amenable, and every amenable action of a group with property (T) has a finite orbit (arXiv:1705.04091v1, page
-  27). But this group is transitive on every level of the tree (Theorem 5.5 of the draft), so its orbits on the infinite
-  words are infinite. (This comparison is ours.)
+* A. Henriksson, *A branch group with Kazhdan's property (T)*, [Zenodo
+  24958696](https://doi.org/10.5281/zenodo.24958696) (8 December 2026), a draft written with AI on Problem 15.12 of the
+  Notebook. It says that it needs independent review. One of our AI agents followed its proof of property (T) by hand
+  and found no error, but did not run its programs. For every prime `p ≥ 11` it constructs an infinite self-similar
+  group with property (T) whose generators have finitely many states. If the draft is right, this group is not
+  amenable, but it is not an example for Problem 16.73 b), because [a contracting group with property (T) is
+  finite](https://github.com/SauersML/group-approximation/blob/main/research/kazhdan-subgroups-of-contracting-groups-are-finite.md),
+  whatever its faithful action on words. (This comparison is ours.)
 
 Other work on the question and on the method:
 
