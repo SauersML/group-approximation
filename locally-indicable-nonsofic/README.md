@@ -5,17 +5,23 @@ group is *sofic* if finite pieces of it can be imitated by permutations of finit
 imitated by unitary matrices of finite size. Sofic groups are hyperlinear. This package proves that there is a finitely
 generated group that is locally indicable and not hyperlinear. So it is not sofic either.
 
+A stronger statement is proved on paper only: there is also a finitely presented locally indicable group that is not hyperlinear
+([page](https://github.com/SauersML/group-approximation/blob/main/research/fp-locally-indicable-group-that-is-not-hyperlinear.md)).
+The proof uses a form of Higman's embedding theorem for locally indicable groups. It was found and written by AI agents, it is
+not part of this Lean package, and no human expert has checked it.
+
 **What this rests on.** The hard part, that groups that are not sofic exist at all, is OpenAI's (August 2026). This work came
 after that breakthrough and builds on it: the method goes back to that of OpenAI and of Kun and Thom. The first groups that are not
 hyperlinear, as far as we know, are by Liu and by Alekseev, Liu and Thom (September 2026). The formal proof uses none of
 their groups or theorems: it assumes nothing from the literature. "Not hyperlinear" is stronger than "not sofic", and only "not
 sofic" was asked about.
 
-**State of the build.** Commit `b320dd6b1` of this branch compiles completely under Lean 4.37.0 with Mathlib
+**State of the build.** Commit `b320dd6b1` compiles completely under Lean 4.37.0 with Mathlib
 ([run 49874058014](https://github.com/SauersML/group-approximation/actions/runs/49874058014)). The theorem depends on the axioms
 `propext`, `Classical.choice` and `Quot.sound` only. Lean's kernel then accepted all proofs of the package a second time; Mathlib
-was not checked again. Since that commit only this file and `formalization.yaml` were changed. The complete Palomar preflight has
-not been run.
+was not checked again. Since that commit only this file and `formalization.yaml` were changed.
+The build was made when the package had a branch of its own. It has been moved into this folder since, and no Lean file was
+changed.
 
 **Who made it.** AI agents, directed by Sauers, found the argument and wrote the Lean proof and all text. No human expert has
 reviewed this work.
