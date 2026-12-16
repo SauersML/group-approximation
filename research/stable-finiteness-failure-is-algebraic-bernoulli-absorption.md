@@ -46,9 +46,15 @@ Over a finite field `F_q` with `[F_q : F_p] = d`, a one-sided inverse in `M_n(F_
 - The Leavitt algebra's own doubling `L ≅ L ⊕ L` gives an exact self-square over the unit group
   (`leavitt-module-dual-actions-are-self-squares-off-bernoulli`), but it fails the stabilizer
   test. Inside the Bernoulli world, algebraic doubling is exactly stable finiteness failure.
-- No group with `F_p[G]` not stably finite is known, so (c) is conditional twice: on a
-  counterexample such as `leavitt-unit-group-algebra-not-directly-finite`, and on Bernoullicity
-  of the absorbed factor.
+- Groups with `F_p[G]` not stably finite are known since 2026: for every prime `p` a torsion-free
+  hyperbolic group `G_p`, already with `n = 1` (`direct-finiteness-fails-in-every-positive-char`). So
+  over `G_p` only one condition is left in (c), Bernoullicity of the absorbed factor.
+- *Remark (2026-12-16, not reviewed).* Over `G_p` at least one of these two sentences is false: "every
+  direct factor of a Bernoulli shift is Bernoulli", and "Bernoulli shifts of different base entropies
+  are not isomorphic". Take `n = 1`. By item 2, `b(log p) ≅ b(log p) × X_P`, and `X_P` is not one point.
+  If `X_P` is Bernoulli, its base entropy `d` is positive, possibly infinite, and then
+  `b(log p) ≅ b(log p + d)`. We do not know which of the two is false. Burton's theorem
+  (`burton-group-has-all-bernoulli-shifts-isomorphic`) is about other groups and does not decide it.
 - The absorbed summand has lifted p-adic trace `0` (`lifted-trace-detects-finite-subgroup-projectives`),
   so it is never induced from finite subgroups. The co-induced Ornstein theorem
   `coinduced-finite-subgroup-shifts-add-entropy-to-bernoulli` adds exactly `log p` times the lifted trace, and

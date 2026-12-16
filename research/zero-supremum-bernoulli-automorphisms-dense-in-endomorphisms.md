@@ -6,9 +6,15 @@ title: At zero Rokhlin supremum, the automorphisms of a finite-base Bernoulli sh
 distinct_from:
   iid-density-iff-collapse-and-endomorphism-density: that proves over every group that density of generating i.i.d. partitions is collapse plus this property; this asks for the property at zero supremum.
   iid-generators-dense-at-zero-rokhlin-supremum: that asks for generating i.i.d. partitions of one shift with the distribution of another, which contains an isomorphism between the two; this concerns one shift and its factor maps onto itself.
+refuted_by:
+  - tester-host-bernoulli-shifts-lack-right-inverses
 ---
 
-**OPEN.** Let `G` be countably infinite with `h^Rok_sup(G) = 0`, and let `(L, λ)` be a finite base with
+**REFUTED (2026-12-16)** by `tester-host-bernoulli-shifts-lack-right-inverses`: over a certain two-generator finitely presented
+group the Rokhlin supremum is `0` and the conclusion fails for every base. The text below was written while this was
+open.
+
+**Statement.** Let `G` be countably infinite with `h^Rok_sup(G) = 0`, and let `(L, λ)` be a finite base with
 `H(λ) > 0`. Then `Aut_G(X_λ)` is dense in `End_G(X_λ)` for the metric `d(φ, ψ) = λ^G{y : φ(y)(1_G) ≠ ψ(y)(1_G)}`.
 
 Equivalent forms, by `iid-density-iff-collapse-and-endomorphism-density`:
@@ -28,7 +34,7 @@ Conversely that claim contains this one, the case `κ = λ`.
   nonamenability.
 - Over `Z`, where the supremum is `∞`, the property is expected from Ornstein theory; this was not verified from a
   source here. If so, the property characterizes `s = 0` only among nonamenable groups.
-- No group with `s = 0` is known.
+- Groups with `s = 0` are known since 2026 (`tester-host-has-zero-rokhlin-entropy`). There the claim fails.
 - On every group containing `F_2`, at every supremum, the property fails for bases of entropy `>= log 4`
   (`ornstein-weiss-map-has-no-approximate-right-inverses`). So this claim implies that no group with zero supremum
   contains a free subgroup of rank two.

@@ -22,7 +22,10 @@ of any entropy. The amenable side is verified here only through the `Z` model te
 - It holds for `H(λ) >= log 4` on groups containing `F_2` (`ornstein-weiss-map-has-no-approximate-right-inverses`).
 - It holds for every finite base on nonamenable groups with positive supremum (item 5 of
   `iid-density-iff-collapse-and-endomorphism-density`).
-- The open content is therefore at supremum zero with `H(λ) <= log 4`.
+- It holds for every finite base over Burton's group and over every countable group that contains it
+  (`tester-host-bernoulli-shifts-lack-right-inverses`, 2026-12-16).
+- The open content is therefore at supremum zero with `H(λ) <= log 4`, over groups where `X_λ` is not isomorphic to a
+  Bernoulli shift of larger base entropy.
 - The claim must fail for amenable groups, and over `Z` ARI holds, as required.
 
 ## Attempts

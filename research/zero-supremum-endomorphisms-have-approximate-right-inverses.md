@@ -6,9 +6,15 @@ title: At zero Rokhlin supremum, every endomorphism of a finite-base Bernoulli s
 distinct_from:
   bernoulli-isomorphism-from-approximate-right-inverses: that proves over every group that this property for two shifts gives their isomorphism; this asks for the property at zero supremum.
   zero-supremum-bernoulli-automorphisms-dense-in-endomorphisms: that asks for automorphisms close to every endomorphism, which implies this; this asks only for endomorphisms ζ with φ ∘ ζ close to the identity.
+refuted_by:
+  - tester-host-bernoulli-shifts-lack-right-inverses
 ---
 
-**OPEN.** Let `G` be countably infinite with `h^Rok_sup(G) = 0`, let `(L, λ)` be a finite base with `H(λ) > 0`, and
+**REFUTED (2026-12-16)** by `tester-host-bernoulli-shifts-lack-right-inverses`: over a certain two-generator finitely presented
+group the Rokhlin supremum is `0` and the conclusion fails for every base. The text below was written while this was
+open.
+
+**Statement.** Let `G` be countably infinite with `h^Rok_sup(G) = 0`, let `(L, λ)` be a finite base with `H(λ) > 0`, and
 put `X = X_λ`. For every `φ ∈ End_G(X)` and `ε > 0` there is `ζ ∈ End_G(X)` with `d(φ ∘ ζ, id) < ε`, where
 `d(φ, ψ) = λ^G{y : φ(y)(1_G) ≠ ψ(y)(1_G)}`.
 
@@ -30,7 +36,7 @@ Equivalently (item 1 of `bernoulli-isomorphism-from-approximate-right-inverses`)
 - It holds over `Z` by the residual factor theorem of Burton–Keane–Serafin (model test there). `Z` has supremum `∞`,
   so the property characterizes supremum zero only among nonamenable groups.
 - The content is only in non-invertible `φ`. For an automorphism, `ζ = φ^-1` is exact.
-- No group with `s = 0` is known.
+- Groups with `s = 0` are known since 2026 (`tester-host-has-zero-rokhlin-entropy`). There the claim fails.
 - On every group containing `F_2`, at every supremum, the property fails for bases of entropy `>= log 4`, and no two
   shifts of different entropy both have it (`ornstein-weiss-map-has-no-approximate-right-inverses`). So this claim
   implies that no group with zero supremum contains a free subgroup of rank two.

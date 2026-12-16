@@ -7,9 +7,15 @@ distinct_from:
   zero-rokhlin-supremum-forces-bernoulli-collapse: that asks for one isomorphism between Bernoulli shifts of different base entropy at zero supremum; this is a genericity statement inside one Bernoulli shift, which gives those isomorphisms by the Baire category theorem.
   iid-generators-not-dense-at-positive-rokhlin-supremum: that proves the same density fails on every nonamenable group with positive supremum; this asks for it at supremum zero, where that obstruction is empty.
   bernoulli-classes-meager-on-central-locally-finite-hosts: that concerns conjugacy classes in the space of actions; this concerns partitions inside one fixed Bernoulli shift.
+refuted_by:
+  - tester-host-bernoulli-shifts-lack-right-inverses
 ---
 
-**OPEN.** Let `G` be countably infinite with `h^Rok_sup(G) = 0`. Let `(K, κ)` and `(L, λ)` be finite bases
+**REFUTED (2026-12-16)** by `tester-host-bernoulli-shifts-lack-right-inverses`: over a certain two-generator finitely presented
+group the Rokhlin supremum is `0` and the conclusion fails for every pair of bases. The text below was written while this was
+open.
+
+**Statement.** Let `G` be countably infinite with `h^Rok_sup(G) = 0`. Let `(K, κ)` and `(L, λ)` be finite bases
 with `H(κ), H(λ) > 0`, and put `X = (K^G, κ^G)` with measure `µ`. Let `Ind_λ(X)` be the set of partitions
 `ξ = {ξ_ℓ : ℓ ∈ L}` of `X` whose `G`-translates are independent with `µ(ξ_ℓ) = λ(ℓ)`, with metric
 `d(ξ, ζ) = µ(ξ ≠ ζ)`. Then the generating partitions are dense in `Ind_λ(X)`.
@@ -31,7 +37,7 @@ density fails on the binary Leavitt unit group, Thompson's `V` and the tester ho
 - On nonamenable groups with `s > 0` the density fails for every pair of bases
   (`iid-generators-not-dense-at-positive-rokhlin-supremum`). At `s = 0` the bound used there,
   `H(γ | 𝒜) >= h^Rok_G(X) − h^Rok_G(𝒜)`, is `>= 0` and says nothing.
-- No group with `s = 0` is known, so the claim is not tested on an example.
+- Groups with `s = 0` are known since 2026 (`tester-host-has-zero-rokhlin-entropy`). There the claim fails.
 
 ## Attempts
 

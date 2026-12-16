@@ -28,7 +28,10 @@ such that the Bernoulli shifts over `G` with base entropies `h` and `h'` are iso
 
 **Model tests.**
 - Sofic groups have `s = ∞`, so the claim is vacuous there.
-- No group with `s < ∞` is known.
+- Groups with `s < ∞` are known since 2026 (`tester-host-has-zero-rokhlin-entropy`): `s(G_p) < ∞` for the torsion-free hyperbolic
+  groups `G_p` of Mghirbi and Douglas, and `s(U) = 0` for a two-generator finitely presented group `U`.
+- The claim holds over Burton's group `N x (Z/2 wr Z)` and over every countable group that contains it, `U` included: there all
+  nontrivial Bernoulli shifts are isomorphic (`burton-group-has-all-bernoulli-shifts-isomorphic`). It is open for `G_p`.
 - The formal relation "`a ≈ b` iff `a = b` or `a, b ≥ M`", with `M > s`, satisfies translation, transitivity,
   analyticity and Seward's threshold (the formal content of items 1–4 and 6 of
   `bernoulli-isomorphism-collapse-set-is-a-subgroup`), and fails this claim. So no argument using only that calculus can prove it (artifact of

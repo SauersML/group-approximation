@@ -88,7 +88,8 @@ ARI. This contradicts item 4 when `H(κ) ≠ H(λ)`, and item 3 when `H(λ) > lo
 
 **Item 6.** Let `A`, `B` be the factor joinings in the two directions, and suppose `A ⊆ cl(B)` and `B ⊆ cl(A)`.
 - The category argument in the proof of item 3 of `bernoulli-isomorphism-from-approximate-right-inverses` uses only
-  these inclusions and `A ≠ ∅`. So it gives an isomorphism `θ: X_κ → X_λ`.
+  these inclusions and `A ≠ ∅`, which holds by `nonamenable-bernoulli-shifts-are-weakly-isomorphic`.
+  So it gives an isomorphism `θ: X_κ → X_λ`.
 - For `η ∈ End_G(X_λ)`, put `φ = θ^-1 ∘ η ∈ Fac_G(X_λ, X_κ)`. Then `graph(φ) ∈ A ⊆ cl(B)`, so there are
   `ψ_n ∈ Fac_G(X_κ, X_λ)` whose transposed graphs converge to `graph(φ)`.
 - The (⇐) part of item 1 of that proof, with `φ` in place of an endomorphism, gives `d(φ ∘ ψ_n, id) → 0`.
@@ -97,12 +98,12 @@ ARI. This contradicts item 4 when `H(κ) ≠ H(λ)`, and item 3 when `H(λ) > lo
 - So `X_λ` has ARI, and so does `X_κ` by invariance. That contradicts item 4.
 
 **Item 7.**
-- *Nonamenability.* A group with zero supremum is not sofic, hence nonamenable (item 6 of
+- *Nonamenability.* A group with zero supremum is not sofic, hence nonamenable (proof of item 6 of
   `bernoulli-isomorphism-from-approximate-right-inverses`).
 - *The three claims fail.* Items 3 and 5 refute each claim on every such group: each quantifies over all finite bases,
   including pairs of different entropy and entropies above `log 4`. Conversely, if no group has zero supremum, the
   claims hold vacuously.
 - *Positive entropy.* If no free ergodic action of `G` has positive Rokhlin entropy, the supremum is `0` by definition.
-  If the supremum is `0`, every free ergodic action has Rokhlin entropy `0`, by item 2 of
+  If the supremum is `0`, every free ergodic action has Rokhlin entropy `0`, by items 1 and 2 of
   `generators-dense-iff-zero-rokhlin-entropy`. So "no group has zero supremum" is "every group has a positive-entropy
   free ergodic action".
