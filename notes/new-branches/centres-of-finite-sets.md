@@ -109,6 +109,19 @@ So cheap closed paths are not enough. **Stallings' group** is a level surface in
 the lamplighter group. Every closed path of length `n` can be filled there with area about `n^2` (Dison, Elder, Riley and Young). But the
 group contains larger and larger empty octahedra that are not made of small pieces. So not even two points have a stable middle.
 
+## Holes never come alone
+
+([statement](../../research/midpoints-and-finite-dimension-leave-no-holes-at-all.md),
+[proof](../../research/midpoints-and-finite-dimension-leave-no-holes-at-all-proof.md))
+
+What about holes modulo 3, if only pairs have a stable middle? Then being twice something is no contradiction. But a middle can
+also combine holes of the lowest dimension. Let one point run over a sphere around such a hole, and another point over a sphere
+around a second, independent one. Their middle runs over something of twice the dimension, and this is a new hole. So if a group
+has stable middles for pairs, and its lowest holes have dimension `i`, it also has holes of the dimensions `2i`, `3i`, and so on. In a group of
+finite asymptotic dimension this is impossible: **there, stable middles for pairs leave no large holes over any field.**
+
+For spaces this is known: a finite complex with a continuous symmetric mean is contractible.
+
 ## Two points in a Heisenberg group
 
 ([statement](../../research/heisenberg-groups-have-no-midpoints-for-pairs.md),
@@ -141,8 +154,8 @@ middle.
 4. Is there a group in which every two points have a middle, but large sets have no centres with a common constant?
    In a CAT(0) space the midpoint of two points moves at most as far as the points. So every group as in question 1 has stable
    middles for pairs, and if the answer to question 1 is no, there is such a group.
-5. Is there a group in which every two points have a stable middle, but not every three? One should look for a group with holes modulo 3
-   and none modulo 2.
+5. Is there a group in which every two points have a stable middle, but not every three? One could look for a group with holes modulo 3
+   and none modulo 2. But it must have infinite asymptotic dimension, and holes modulo 3 in infinitely many dimensions.
 
 **Known before.** With the best constant, 1, these are the coarsely injective groups, and for them most of part 3 and part 4 are known.
 For mapping class groups Durham, Minsky and Sisto constructed centres for sets of at most `k` points, for every `k`.
