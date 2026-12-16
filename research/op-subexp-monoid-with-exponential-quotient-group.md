@@ -50,7 +50,7 @@ So the question on semigroups has the answer yes, and Rosenblatt's question stay
 
 ## How fast such a monoid must grow
 
-Every example has `γ_S(n) ≥ e^{c√n}` for some `c > 0` and all large `n`, by op-monoid-growth-bounds-growth-of-quotient-group. arXiv:1111.0512 states a slightly weaker form of this, without proof, after Problem 3. The proof here gives `log γ_S(n) = o(n)`, and no explicit rate is claimed. We do not know how slowly such an `S` can grow between these bounds.
+Every example has `γ_S(n) ≥ e^{c√n}` for some `c > 0` and all large `n`, by op-monoid-growth-bounds-growth-of-quotient-group. arXiv:1111.0512 states a slightly weaker form of this, without proof, after Problem 3. The proof here gives `log γ_S(n) = o(n)`, and no explicit rate is claimed. How slowly such an `S` can grow between these bounds is open, not continued.
 
 ## Priority
 

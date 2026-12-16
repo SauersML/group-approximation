@@ -6,7 +6,7 @@ root: true
 title: A finitely generated group whose growth is strictly slower than exp of the square root of n is virtually nilpotent
 ---
 
-**OPEN.** This is Grigorchuk's gap conjecture. With `e^{n^β}` in place of `e^{√n}` it is called `C(β)`. It is not known for all groups for any `β > 0`.
+**OPEN, not continued.** This is Grigorchuk's gap conjecture. With `e^{n^β}` in place of `e^{√n}` it is called `C(β)`. It is not known for all groups for any `β > 0`.
 
 Source: R. Grigorchuk, *On the reduction of Gap Conjecture to certain classes of groups and around*, arXiv:2611.16279v1 (12 Nov 2026), Conjecture 1. Status checked on 2026-12-16.
 
