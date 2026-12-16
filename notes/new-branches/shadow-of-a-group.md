@@ -60,6 +60,10 @@ The full table, by ga-reduced, is `visible-quotient-permanence-table`: products,
 - *A shadow for subgroups.* The dominion of a subgroup `H` of `G` (Isbell) is the set of elements of `G` at which two homomorphisms from `G` to groups in `P` agree whenever they agree on `H`. For all groups it is `H` itself. For sofic and for hyperlinear groups it can be larger, even all of `G` (`sofic-groups-have-nonsurjective-epimorphisms`): then finite copies of `H` decide what happens outside `H`.
 - *Everything can be hidden.* The typical countable group is simple and has trivial shadow (`typical-countable-group-has-no-shadow`, programme F).
 
+### How much can be read off from inside?
+
+If an element of a finitely presented group is hidden, finitely many relations and one number are the reason. But no algorithm decides whether an element is hidden, and no program lists the elements that are visible. Whether a program can list the hidden ones is open, and not continued by us. It can if and only if some computable list of laws "if these words are 1, then that word is 1" describes exactly the sofic groups. One group with two generators is as hard as all others (`hidden-elements-and-laws-of-sofic-groups`).
+
 ### How strongly is it hidden?
 
 If `w` is hidden, there is a constant `C` such that in every finite copy the part of the cards moved by `w` is at most `C` times the part for which a relation fails. For one word we have an explicit number: `10^128` for permutations (`explicit-forcing-constant-for-one-hidden-word`). Programme G studies this constant (`forcing-constant-is-area-in-dimension-two`, [only-two-reasons.md](only-two-reasons.md)). For words that are trivial in `G` it is at most the area of `w`. For amenable groups with an aspherical finite presentation there is a lower bound at every density of failures (`finite-models-see-area-in-amenable-groups`). It gives a group in which every nearly correct copy is close to a correct one, but only at a very slow rate: `BS(1,m)` is stable and not polynomially stable (`bs1m-is-stable-but-not-polynomially-stable`). This answers Problem 3 of Becker, Lubotzky and Mosheiff, *Testability in group theory*.
