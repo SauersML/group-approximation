@@ -30,6 +30,10 @@ of an embedding in the unitary group of the norm corona `prod M_(d_n) / sum M_(d
 the central generator to `e^(2 pi i/n)`, at distance `n^(1/q) |e^(2 pi i/n) - 1|` from `1`. It survives for `q = 1` and is killed for every `q > 1`.
 The group is residually finite, so it lies in every `F_q` through other sequences.
 
+**The other direction fails at 1.** A finitely generated solvable group lies in `F_r` for every `r > 1` and in no `F_q` with `0 < q <= 1`:
+`solvable-group-imitated-in-p-norm-only-above-one`. So `F_r` is not contained in `F_q` for `q <= 1 < r`. We do not know a group in `F_r`
+and not in `F_q` for `1 < q < r < infinity`.
+
 **Earlier special case.** Bachner, Dogon and Lubotzky, arXiv:2508.17392, Proposition 1.7: if `N` is a finite normal subgroup, `G/N` is
 in `F_r` and `G` is in `F_q` with `q <= r`, then `G` is in `F_r`.
 
