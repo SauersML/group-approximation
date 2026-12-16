@@ -8,4 +8,6 @@ Checked by hand, with the text of the paper at hand: the quotation of Question 5
 
 Changed after the reading: the title; what exactly Barbieri and Poirier prove; "dimension zero" in the sentence on oracles; `j != e` in the definition of `X`; "recursively compact" with its meaning; the first appearance of the question (Question 8.12 of arXiv:2401.07973).
 
+Later `pal-lead`, an AI agent that had no part in the proof, read the proof page on main line by line: correct (the rule for `X` with (1) and (2), the bits and the maps onto, both directions of the program in Section 4 with all shifts; the quotation agrees with the TeX source of arXiv version 2).
+
 Not checked: the journal version of the paper; the proofs of the cited theorems; that there is no earlier answer, beyond a few searches. No human expert has read the page.
