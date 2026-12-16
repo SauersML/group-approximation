@@ -138,8 +138,9 @@ sources:
     relationship: background
     note: >-
       Thompson's group V = 1V has the Haagerup property. It is infinite, so it
-      does not have property (T). Cited as on page 2 of arXiv:2610.09524v2; the
-      paper itself was not opened. Not used in the proof.
+      does not have property (T). Cited as on page 2 of arXiv:2610.09524v2; neither the
+      paper nor its corrigendum was opened. B. Hughes, arXiv:0804.0610,
+      recovers it by an extension of Farley's method (Theorem 1.1 with Example 4.1). Not used in the proof.
 
   - title: Median Geometry and Applications, problem session
     authors: [Anthony Genevois]
@@ -255,7 +256,7 @@ sources:
     year: "2003"
     type: paper
     id: https://arxiv.org/abs/math/0311487
-    location: "Corollary 5.6 (page 13) and Section 6, version 1"
+    location: "Corollary 5.6 (page 13) and the proof of Lemma 7.2 (page 17), version 1"
     relationship: background
     note: >-
       Similar to the use of step 2 of the proof, not the same: whole blocks of
@@ -386,7 +387,8 @@ sources:
       and irreducible lattices, Invent. Math. 141 (2000), 1-54, and points to
       Proposition 4.1.1 of N. J. Korevaar and R. M. Schoen, Global existence
       theorems for harmonic maps to non-locally compact spaces, Comm. Anal.
-      Geom. 5 (1997), 333-387. Those two papers were not opened.
+      Geom. 5 (1997), 333-387, page 382; Proposition 4.2.1 there, page 385, is
+      nearer to step 5. Shalom's paper was not opened.
 
 related_formalizations: []
 
@@ -464,14 +466,15 @@ acknowledgements: >-
   C. B. Zaremsky's list. The group is due to Matthew G. Brin, property (T) to
   David A. Kazhdan, and the definition by Kazhdan pairs is taken from the book
   of Bachir Bekka, Pierre de la Harpe and Alain Valette. The case of large n is
-  due to Sauer and Schesler, the case n = 1 to Daniel S. Farley. In the proof,
+  due to Sauer and Schesler, the case n = 1 to Daniel S. Farley,
+  recovered by Bruce Hughes in a more general theorem. In the proof,
   the generation by exchanges is due to Brin, with a relation from Martyn Quick;
   that finitely many exchanges are enough was known from Quick and from Sauer
   and Schesler; that a copy of the group in one half and little more generate
   the group is an argument of Francesco Fournier-Facio; the idea of running one
   element in many places by a short word is in print in the work of José Burillo
-  and Sean Cleary, for one element; the iteration in the last step is known from
-  work of David Fisher and Gregory A. Margulis, Yehuda Shalom, Nicholas J.
+  and Sean Cleary, for one element; the last step, from a smaller and smaller
+  displacement to an invariant vector, is known from work of David Fisher and Gregory A. Margulis, Yehuda Shalom, Nicholas J.
   Korevaar and Richard M. Schoen, Bruce Kleiner, and Yves Stalder. Similar
   arguments, not the same, are due to Marek Kaluba, Dawid Kielak and Piotr W.
   Nowak and to Martin Nitsche (many commuting pairs), to Martin Kassabov and to

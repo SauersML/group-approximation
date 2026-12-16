@@ -96,8 +96,10 @@ B. Bekka, P. de la Harpe and A. Valette, *Kazhdan's Property (T)*, Cambridge Uni
 **The cases before.** Sauer and Schesler proved property (T) for `nV` for all sufficiently large `n` (Theorem 1.1 of their
 paper). As far as we know, they were the first to show that groups of this family can have it. Their proof is a different one,
 inspired, as they write, by M. Nitsche's argument for `Aut(F_n)`: it argues by contradiction, with a limit of affine isometric
-actions. It is not used here. That `1V` does not have property (T) follows from Farley's theorem, quoted above (that paper
-was not opened).
+actions. It is not used here. That `1V` does not have property (T) follows from Farley's theorem, quoted above (neither
+that paper nor its corrigendum was opened). B. Hughes, *Local similarities and the Haagerup property*,
+[arXiv:0804.0610](https://arxiv.org/abs/0804.0610), recovers that theorem by an extension of Farley's method (Theorem 1.1 with
+Example 4.1).
 
 **The steps of the proof.**
 
@@ -125,8 +127,8 @@ was not opened).
    Brin–Thompson group 2V*, [arXiv:1405.0982](https://arxiv.org/abs/1405.0982), Theorem 4.2, use the two sequences as the two halves
    of the tape of a Turing machine.
    That many commuting elements can be had at the price of a few was used for property (T) before, in similar ways: M. Kassabov,
-   *Kazhdan constants for SL_n(Z)*, [arXiv:math/0311487](https://arxiv.org/abs/math/0311487), Corollary 5.6 and Section 6, for whole
-   blocks of commuting elementary matrices, and Sauer and Schesler, Definition 2.3, where a product of two generators is conjugate
+   *Kazhdan constants for SL_n(Z)*, [arXiv:math/0311487](https://arxiv.org/abs/math/0311487), Corollary 5.6 (page 13) and the proof
+   of Lemma 7.2 (page 17), for whole blocks of commuting elementary matrices, and Sauer and Schesler, Definition 2.3, where a product of two generators is conjugate
    to one of them.
 3. *Many commuting copies give an estimate.* Similar, not the same: M. Kaluba, D. Kielak and P. W. Nowak, *On property (T) for
    Aut(F_n) and SL_n(Z)*, Ann. of Math. 193 (2021), 539–562, [arXiv:1812.03456](https://arxiv.org/abs/1812.03456), Lemma 3.6, and
@@ -159,7 +161,8 @@ was not opened).
    marked groups*, [arXiv:0803.2592](https://arxiv.org/abs/0803.2592), which, as it says there, was directly inspired by Lemma 6.3 of
    Y. Shalom, *Rigidity of commensurators and irreducible lattices*, Invent. Math. 141 (2000), 1–54. Stalder also points to
    Proposition 4.1.1 of N. J. Korevaar and R. M. Schoen, *Global existence theorems for harmonic maps to non-locally compact
-   spaces*, Comm. Anal. Geom. 5 (1997), 333–387. (These two papers were not opened.)
+   spaces*, Comm. Anal. Geom. 5 (1997), 333–387, page 382; Proposition 4.2.1 there, page 385, is nearer to this step. (Shalom's
+   paper was not opened.)
 
 **After the theorem.** The Lean statement answers Question 1.3 directly, so no further theorem is needed for the answer. That `2V`
 is then not hyperlinear and not sofic is F. Fournier-Facio's Corollary A.5. It rests on a theorem of V. Alekseev, J. Liu and
