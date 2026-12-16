@@ -41,6 +41,8 @@ A number is a product of primes. An infinite group can often be cut into two fac
 
 **What it is good for.** Whoever looks for a finitely generated group without centre that has no finite models needs to look only at prime groups: by Theorem C one of the primes of such a group is another. The groups that are known by now fit in, see `bad-primes-and-radicals-in-the-spectrum`.
 
+**Does it decide anything about groups that people know?** See the page [what the primes decide](../notes/new-branches/what-the-primes-decide.md): a table for known families; a theorem on topological full groups that does not mention primes (`full-groups-with-minimal-orbit-closures`); groups that only the topology of the spectrum tells apart (`same-primes-different-neighbours`); and the groups for which the primes say nothing new (`groups-with-infinitely-many-primes-are-wild`).
+
 **Where it stops.** Finite generation is needed in item 2: for the direct sum of infinitely many copies of `Alt(5)` the group `S_x` is trivial at every point that is not isolated. (Item 3 and Theorem C hold without it.) Trivial centre is needed: `Z x Z` has infinitely many direct factors, and they do not form a Boolean algebra. Uniqueness can fail much more: Baumslag found finitely generated torsion-free nilpotent groups with very different decompositions into indecomposable factors (Math. Z. 145 (1975), 1-10). Finitely generated linear groups with trivial centre have a finite spectrum, because the number of factors is bounded (Cornulier and de la Harpe, [arXiv:math/0507366](https://arxiv.org/abs/math/0507366), Section on linear groups).
 
 **Known before, and credit.**

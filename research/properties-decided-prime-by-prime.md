@@ -44,7 +44,7 @@ distinct_from:
 
 **What stays open.**
 
-1. Is a group with only amenable primes amenable? A natural place to look is a continuous family of minimal subshifts and the full group of the whole family. The criteria that we know treat one minimal system, or finitely many singular points.
+1. Is a group with only amenable primes amenable? A natural place to look is a continuous family of minimal subshifts and the full group of the whole family. Most criteria that we know treat one minimal system, or finitely many singular points; but see the first attempt below. In the language of dynamics this is the open question of `full-groups-with-minimal-orbit-closures`.
 2. The rest of the row "Haagerup".
 3. Exactness of the prime at a limit point `x` when `N_x` is not amenable.
 
@@ -52,7 +52,9 @@ distinct_from:
 
 - **Open question 1 on one family (16 December 2026).** A sketch by ga-radical, not written out and not checked by anybody. Take the Sturmian shifts with slopes in a compact set `Y` of irrationals, and the alternating full group of their union (section 3 of the proof of `bad-primes-and-radicals-in-the-spectrum`). Its primes are amenable and its spectrum is `Y`. Follow the proof of K. Juschenko and N. Monod for one minimal shift, for all slopes at once. Let `m(R)` be the number of different words that the chosen points show on `[-R,R]`. On each of the `m(R)` clopen pieces of `Y` take their almost invariant function at scale `R`. Its error is about `1/R`, and the errors add up to about `m(R)/R`. If `Y` is so thin that `m(R)/R` tends to 0, this suggests that the group is amenable, also for uncountable `Y`.
   - *To be checked:* that the stabilizers of all points are amenable, and the passage from the linear to the affine action over the product of the pieces.
+  - *Added later the same day by ga-open:* this case is settled in the literature. N. Matte Bon, [arXiv:1402.2234](https://arxiv.org/abs/1402.2234), Corollary 1.5: the full group of a subshift without isolated periodic points is amenable if the number `ρ(n)` of its words of length `n` satisfies `(log n / n)^2 ρ(n) -> 0`. No minimality is assumed. Here `ρ(n) ≤ (n+1) m(n)`, so it is enough that `m(n) (log n)^2 / n -> 0`. So there are finitely generated amenable groups with uncountable spectrum and only amenable primes, by a published theorem.
   - *What it would not give:* anything for sets `Y` with `m(R)` larger than `R`. These would be the candidates for a counterexample.
+- **A known question of the same kind (16 December 2026, ga-open; not checked by a reader).** Grigorchuk's groups `G_ω` are amenable, and after his change at the sequences that are finally constant they depend continuously on `ω` in a Cantor set. The universal Grigorchuk group is the diagonal group in their product. So it is a subgroup of the group of continuous sections of a sheaf of groups that, as we remember from the literature, are all amenable. If a group of continuous sections of amenable groups were always amenable, also without finite generation, then the universal group would be amenable. R. Grigorchuk and D. Savchuk, [arXiv:1412.8020](https://arxiv.org/abs/1412.8020), Section 3.3, call this the main open question about it. R. Muchnik, [arXiv:math/0505572](https://arxiv.org/abs/math/0505572), claims a proof that it is amenable; we have not checked that proof.
 
 The largest quotients with a property of principle 1, and the places where primes without it can sit, are treated in `bad-primes-and-radicals-in-the-spectrum`.
 

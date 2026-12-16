@@ -70,4 +70,6 @@ Not every property is like this. Each ring in our example is finite, and the who
 * Which patterns of dust belong to groups with a finite rule book? Some infinite ones do: there is a group with a finite rule book whose primes form [one row with one limit](../../research/fp-groups-with-infinitely-many-primes.md). In this row all primes are copies of one and the same group, and still the prime at infinity is a different one. The full list of patterns is not known.
 * What takes the place of the spectrum if some moves commute with everything? Then one group can be cut in two ways that do not fit together. [Part of the answer](../../research/spectrum-of-a-group-with-centre.md) is known: often one gets the primes back by allowing the two parts to share the moves that commute with everything.
 
+**Is it of use for groups that people already know?** We tried three tests: [what the primes decide, and what they do not](what-the-primes-decide.md).
+
 **Exact statement, proof, sources and credit:** [spectrum-of-a-group](../../research/spectrum-of-a-group.md). That the cuts fit together is due to Fell and Tarski (1952), and the description by a space of points is a case of a theorem of Comer (1971).
