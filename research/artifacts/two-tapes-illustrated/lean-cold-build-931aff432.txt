@@ -1,0 +1,43 @@
+sha 931aff4324de091f0739c43497c337a14eef2493
+cold build in run 49737900212, number 1, started 2026-12-16 06:52:55 UTC
+toolchain leanprover/lean4:v4.32.0, warnings are errors: 1
+build of GroupApproximation.TwoTapes.Solution: exit 0, 106 seconds
+project modules compiled: 80
+Build completed successfully (2791 jobs).
+--- axioms
+'BrinTwoTapes.hom_unitary_quotient_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrinTwoTapes.brinTwoV_nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrinTwoTapes.not_sofic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrinTwoTapes.not_hyperlinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrinTwoTapes.not_MF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.collapses_brinTwoV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.brinTwoV_noImitation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.brinTwoV_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.brinTwoV_not_isHyperlinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.brinTwoV_not_isSofic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.brinTwoV_not_isCoronaMF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.brinTwoV_not_isSequentialMF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.brinTwoV_not_isOperatorMF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.no_rooms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.isSimpleGroup_brinTwoV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.exists_finite_involutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- kernel check of 80 project modules: 299 seconds
+--- source scan of all of main (scripts/check.py): exit 1; lines that name TwoTapes: 1
+::error::[maxHeartbeats budget bump] GroupApproximation/TwoTapes/LeaveOneOut.lean:156: set_option maxHeartbeats 1000000 in
+sorry / sorryAx: 166
+admit: 0
+hand-declared axiom: 3
+native_decide (trusts the compiler, not the kernel): 0
+unsafe / implemented_by / opaque escape hatch: 0
+warningAsError disabled: 0
+maxHeartbeats budget bump: 176
+maxRecDepth budget bump: 1
+unmapped result: NOT RUN -- sofic_manuscript.tex is not in the tree; the roster it generated is frozen and cannot be regenerated or diffed
+dangling Lean reference: 0
+dangling Lean reference (wrapped note): NOT RUN -- sofic_manuscript.tex is not in the tree; the roster it generated is frozen and cannot be regenerated or diffed
+axiom-report pinning: NOT RUN -- sofic_manuscript.tex is not in the tree; the roster it generated is frozen and cannot be regenerated or diffed
+stale generated claim map: NOT RUN -- sofic_manuscript.tex is not in the tree; the roster it generated is frozen and cannot be regenerated or diffed
+status contract: NOT RUN -- sofic_manuscript.tex is not in the tree; the roster it generated is frozen and cannot be regenerated or diffed
+source scan: 11752 Lean sources, 3440 findings, FINDINGS
+RESULT: passed
+ended 2026-12-16 07:02:10 UTC
