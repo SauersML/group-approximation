@@ -100,7 +100,7 @@ A \emph{state} of the hotel is a finite set of lit lamps, together with a sign $
 \item $c$ flips the sign.
 \end{itemize}
 
-\hd{Programs} are moves of a special kind, which work outside room~$0$. A program first rearranges the lamps in $T$ somehow. Then it counts the lit lamps in some fixed set $J\subset T$, and flips the sign if their number is odd. Products of programs are programs (Detail~A).
+\hd{Programs} are moves of a special kind, which work outside room~$0$. A program first rearranges the lamps in $T$ somehow. Then it counts the lit lamps in some fixed set $J\subset T$, and flips the sign if their number is odd. A product $bb'$ means: first $b'$, then $b$. Products of programs are programs (Detail~A).
 
 The most important program is the \emph{check} $z$. It moves no lamp and has $J=T$. So it flips the sign if the number of lit lamps outside room~$0$ is odd.
 
@@ -124,7 +124,7 @@ Let $b_\infty$ run \emph{infinitely many copies at once}, one in each of the roo
 \hd{All we need to know} are six facts. Let $b$ be a program and $j,k\ge1$.
 \begin{enumerate}[itemsep=4pt plus 1pt]
 \item[(1)] \emph{Copies are made by moves:}\quad $b_k=p_k\,(\sigma b\sigma)\,p_k$.\\
-For $\sigma b\sigma$ does to $0t$ what $b$ does to $t$, and $p_k$ carries room~$0$ to room~$k$.
+For $\sigma b\sigma$ does to $0t$ what $b$ does to $t$, and nothing else. And $p_k$ carries room~$0$ to room~$k$.
 \item[(2)] \emph{Other rooms do not matter:}\quad $p_j\,b_k=b_k\,p_j$ if $j\ne k$.\\
 For $p_j$ moves only the rooms~$0$ and $j$, and $b_k$ works in room~$k$.
 \item[(3)] \emph{Room~$0$ does not matter to a program:}\quad $x\,b=b\,x$.\\
@@ -147,7 +147,7 @@ There is a set $S$ of ten programs with $s^2=1$, among them $z$, such that the g
 
 \hd{The group $G$} consists of all products of thirteen moves: the ten in $S$, and $\sigma$, $p_1$ and $x$. Each of the thirteen undoes itself. The group contains also
 \[ p_k=W_{1k}\,p_1\,W_{1k}\quad(k\ge2),\qquad x_k=p_k\,x\,p_k\quad(k\ge1),\qquad c=z_1x_1z_1x_1 , \]
-the last one by (4), since $z_1^2=x_1^2=1$.
+the first since $W_{1k}$ leaves room~$0$ alone, the last by (4), since $z_1^2=x_1^2=1$.
 
 \hd{Warm-up: no errors.} Here is the heart of the first proof, for matrices that make no errors at all. \emph{Let $\hat g$, $g\in G$, be invertible $d\times d$ matrices with $\hat g\hat k=\widehat{gk}$ exactly. Then $\hat c=1$:} such matrices cannot tell $c$ from the move that does nothing.
 \begin{itemize}
@@ -158,12 +158,12 @@ the last one by (4), since $z_1^2=x_1^2=1$.
 \end{itemize}
 In $G$ itself, $x_2$ does not feel room~$1$ and does feel room~$2$. Finite matrices have no room for this.
 
-\hd{Why this is not yet a proof.} The warm-up alone proves nothing about small errors. Take the group with three generators $g,h,k$ and the two relations $hgh^{-1}=g^2$ and $kg^2=g^2k$. The same argument, with $g$ and $g^2$ in the place of $b$ and $b_1$, gives $\hat k\hat g=\hat g\hat k$ for matrices without errors, although $kg\ne gk$ in the group. (To see this, let $g,h,k$ move the points $t$ of a line to $t+1$, to $2t$, and to $t+\frac1{10}\sin\pi t$. Then both relations hold, and $kg\ne gk$.) And yet this group is sofic (Elek and Szab\'o, \href{https://arxiv.org/abs/1010.3424v2}{arXiv:1010.3424v2}, Theorem~1): with small errors it can be imitated. \emph{The rest of this paper shows that $G$ cannot, even with small errors.}
+\hd{Why this is not yet a proof.} The warm-up alone proves nothing about small errors. Take the group with three generators $g,h,k$ and the two relations $hgh^{-1}=g^2$ and $kg^2=g^2k$. The same argument, with $g$, $g^2$ and $k$ in the place of $b$, $b_1$ and $x_2$, gives $\hat k\hat g=\hat g\hat k$ for matrices without errors, although $kg\ne gk$ in the group. (To see this, let $g,h,k$ move the points $t$ of a line to $t+1$, to $2t$, and to $t+\frac1{10}\sin\pi t$. Then both relations hold, and $kg\ne gk$.) And yet this group is sofic (Elek and Szab\'o, \href{https://arxiv.org/abs/1010.3424v2}{arXiv:1010.3424v2}, Theorem~1): with small errors it can be imitated. \emph{The rest of this paper shows that $G$ cannot, even with small errors.}
 
 \section{Matrices and models}\label{lists}
 \hd{A matrix is a long vector.} For $d\times d$ matrices $u$ and $v$ let $\ip{u,v}$ be the sum of all products $\overline{u_{ij}}\,v_{ij}$, divided by $d$. Let $\abs v^2=\ip{v,v}$; this is the sum of all $\abs{v_{ij}}^2$, divided by $d$. So a matrix is a vector with $d^2$ coordinates. It has a length $\abs v$, two matrices are \emph{perpendicular} if $\ip{u,v}=0$, and Pythagoras holds. We divide by $d$ so that the matrix $1$ has length $1$.
 
-\hd{Unitary matrices.} Let $m^*$ be the transpose of $m$ with all entries complex conjugated. A matrix $w$ is \emph{unitary} if $w^*w=1$. Then it does not change the length of any vector. Multiplying a matrix $v$ by $w$ from the left does this to each column of $v$, and multiplying from the right does it to each row. So $\abs{wv}=\abs v=\abs{vw}$, and inner products stay the same as well. In particular $\abs w=1$. Note also that $\abs{m^*}=\abs m$.
+\hd{Unitary matrices.} Let $m^*$ be the transpose of $m$ with all entries complex conjugated. A matrix $w$ is \emph{unitary} if $w^*w=1$, and then also $ww^*=1$. It does not change the length of any vector. Multiplying a matrix $v$ by $w$ from the left does this to each column of $v$, and multiplying from the right does it to each row. So $\abs{wv}=\abs v=\abs{vw}$, and inner products stay the same as well. In particular $\abs w=1$. Note also that $\abs{m^*}=\abs m$.
 
 \hd{Two ways to measure.} Let $\norm m$ be the largest factor by which $m$ stretches a vector. This is the \emph{worst case}. The length $\abs m$ is an \emph{average}: $\abs m^2$ is the average of the squared lengths of the $d$ columns, which are the images of the coordinate vectors. So $\abs m\le\norm m$. Also $\norm{m^*}=\norm m$, since for vectors $a,b$ the inner product of $m^*a$ and $b$ is that of $a$ and $mb$. Column by column and row by row we see
 \[ \abs{mv}\le\norm m\,\abs v\qquad\text{and}\qquad\abs{vm}\le\norm m\,\abs v\qquad\text{for every matrix }v. \]
@@ -184,7 +184,7 @@ The size $d$ may vary along the sequence. The model is \emph{strict} if even $\n
 \item \emph{if $G$ were MF, it would have a strict model with $\hat c=-1$ throughout;}
 \item \emph{if $G$ were hyperlinear or sofic, it would have a model with $\hat c=-1$ throughout.}
 \end{itemize}
-To get such a model, we keep only the vectors that $\hat c$ turns into their negatives, and cut away the rest. There are such vectors, since $c\ne1$ and $c^2=1$. The other matrices hardly mix them with the rest, since $c$ commutes with all of $G$. So on these vectors products are still almost right, and there $\hat c$ is $-1$. Detail~B does this in full, with the exact definitions. So Theorem~\ref{main} follows from
+To get such a model, we keep only the vectors that $\hat c$ turns into their negatives, and cut away the rest. There are such vectors, since $c^2=1$ and $c\ne1$, and an imitation keeps the different elements $c$ and $1$ apart. The other matrices hardly mix them with the rest, since $c$ commutes with all of $G$. So on these vectors products are still almost right, and there $\hat c$ is $-1$. Detail~B does this in full, with the exact definitions. So Theorem~\ref{main} follows from
 \begin{theorem}\label{minus}
 The group $G$ has no model with $\hat c=-1$ throughout.
 \end{theorem}
@@ -249,7 +249,7 @@ Let $\ell$ be so large that each $s_\infty$, $s\in S$, is a product of at most $
 \item $s_k$ with $1\le k\le n$ and $k\ne i$, which runs $s$ in one other room;
 \item $s_\infty s_i$, which runs $s$ in all rooms~$k\ge1$ but room~$i$: there $s$ runs twice, and as $s^2=1$, the two runs cancel. This one takes care of the rooms beyond $n$.
 \end{itemize}
-They are in $A$. They have square $1$, as $s_\infty$ and $s_i$ commute. They work outside room~$i$, so they commute with $s_i$ for every $s\in S$.
+They are in $A$. They have square $1$, as $s_\infty$ and $s_i$ commute: in room~$i$ both run $s$, and elsewhere $s_i$ does nothing. They work outside room~$i$, so they commute with $s_i$ for every $s\in S$.
 
 \hd{First without errors.} Suppose for a moment that the matrices multiply exactly as the moves do. Let $\Lambda_i$ be the projection onto the space of those matrices that all $g\in O_i$ leave alone. \emph{So $\Lambda_i$ forgets everything that is felt in other rooms.} As $s_i$ commutes with $O_i$, it maps this space to itself. The map $s_i$ is self-adjoint, so it also maps to itself what is perpendicular to this space. Hence $s_i\Lambda_i=\Lambda_is_i$.
 
@@ -889,10 +889,10 @@ late term&last&last&all $o(1)$ are small enough\\\hline
 \section*{Details}
 
 \subsection*{A. The ten programs (proof of Lemma~\ref{fg})}
-We write down ten programs and build all other moves of the lemma from them. Two reflections make a step along a line of rooms, and steps lead to every room. The rest is one trick: a program that runs in every second room can be made to run in all rooms, or in one room only.
+We write down ten programs and build all other moves of the lemma from them. Two reflections make a step along a line of rooms, and steps lead to every room. The rest is one trick: a program that runs in every second room can be made to run in all rooms, or in one room only. That is why five of the ten programs run in every second room.
 
 \medskip\noindent
-\emph{Products of programs are programs.} Let $b$ and $b'$ rearrange the lamps by $\pi$ and $\pi'$ and count the lit lamps in $J$ and $J'$. Then $bb'$ (first $b'$, then $b$) rearranges them by $\pi\pi'$. (Recall that a program first rearranges, and then counts.) A lamp that $b'$ counts in $J'$ has moved on to $\pi(J')$ at the end. So $bb'$ counts the lamps that lie in exactly one of the sets $J$ and $\pi(J')$.
+\emph{Products of programs are programs.} Let $b$ and $b'$ rearrange the lamps by $\pi$ and $\pi'$ and count the lit lamps in $J$ and $J'$. Then $bb'$ (first $b'$, then $b$) rearranges them by $\pi\pi'$. (Recall that a program first rearranges, and then counts.) A lamp that $b'$ counts in $J'$ has moved on to $\pi(J')$ at the end. So $bb'$ counts the lit lamps that lie in exactly one of the sets $J$ and $\pi(J')$.
 
 \medskip\noindent
 \textbf{The programs.} Put the rooms~$1,2,3,\dots$ on a line, the odd ones to the left and the even ones to the right:
@@ -911,28 +911,42 @@ We start with five programs. Each of them undoes itself.
 \item $W_{12}$ swaps the rooms~$1$ and $2$.
 \item $f$ swaps room~$2k-1$ with room~$2k$, for every $k\ge1$. This is a reflection of the line.
 \item $f'$ swaps room~$2k$ with room~$2k+1$, for every $k\ge1$, and leaves room~$1$ in its place. This is another reflection.
-\item $\iota$ swaps $ijt$ with $(i\circ j)t$, for all even $i,j$ and all $t\in T$. Here $\circ$ is a bijection from pairs of even numbers to odd numbers, for example $2k\circ2l=2^k(2l-1)-1$.
+\item $\iota$ brings copies of copies back to single rooms; we need it in Step~3. It swaps $ijt$ with $(i\circ j)t$, for all even $i,j$ and all $t\in T$. Here $\circ$ is a bijection from pairs of even numbers to odd numbers, for example $2k\circ2l=2^k(2l-1)-1$. (Every even number is $2^k(2l-1)$ with $k,l\ge1$ in exactly one way. Then we subtract $1$.)
 \end{itemize}
-Call the lamps $ijt$, $t\in T$, ``room~$j$ of room~$i$''. So $\iota$ swaps each even room of an even room with a whole odd room. For example $2\circ4=5$, so it swaps room~$4$ of room~$2$ with room~$5$. It leaves the odd rooms of the even rooms alone.
+Only $z$ counts lamps, and what is not mentioned stays as it is.
 
-For a program $b$ let $b_{\mathrm{ev}}$ run one copy of $b$ in each even room. \emph{The set $S$ consists of the five programs $s$ above and the five programs $s_{\mathrm{ev}}$.} We now find the moves of the lemma among the products of elements of $S$, that is, in $A$.
+Call the lamps $ijt$, $t\in T$, ``room~$j$ of room~$i$''. So $\iota$ swaps each even room of an even room with a whole odd room:
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \r/\o in {2/0,4/6} {\draw[thick] (\o-.1,-.34) rectangle (\o+4.7,.34); \node[above] at (\o+2.3,.36) {room~$\r$};
+  \foreach \k/\c in {1/white,2/sky,3/white,4/sky} {\filldraw[fill=\c] (\o+\k-.95,-.24) rectangle (\o+\k-.05,.24); \node at (\o+\k-.5,0) {$\k$};} \node at (\o+4.33,0) {$\cdots$};}
+\foreach \k/\x in {1/1.5,3/4.2,5/6.9,11/9.5} {\filldraw[thick,fill=sky] (\x-.6,-2.04) rectangle (\x+.6,-1.56); \node at (\x,-1.8) {room~$\k$};}
+\node at (8.2,-1.8) {$\cdots$}; \node at (10.6,-1.8) {$\cdots$};
+\foreach \a/\b in {1.5/1.5,3.5/6.9,7.5/4.2,9.5/9.5} \draw[<->] (\a,-.4)--(\b,-1.5);
+\end{tikzpicture}
+\end{center}
+For example $2\circ4=5$, so it swaps room~$4$ of room~$2$ with room~$5$: $2,4,t\leftrightarrow5,t$. It leaves the odd rooms of the even rooms alone.
+
+For a program $b$ let $b_{\mathrm{ev}}$ run one copy of $b$ in each even room, and do nothing in the odd rooms. \emph{The set $S$ consists of the five programs $s$ above and the five programs $s_{\mathrm{ev}}$.} All ten undo themselves, since $(s_{\mathrm{ev}})^2=(s^2)_{\mathrm{ev}}=1$. The second five need copies, too. Must we then add more and more programs? No: this is what $\iota$ is for. We now find the moves of the lemma among the products of elements of $S$, that is, in $A$.
 
 \medskip\noindent
 \textbf{Step~1. All swaps of rooms are in $A$.} Do first $f'$ and then $f$. This moves every room one step to the right on the line: for example $3\mapsto2\mapsto1$ and $1\mapsto1\mapsto2$. So $(ff')^k\,W_{12}\,(ff')^{-k}$ swaps the two neighbours that lie $k$ steps to the right of the rooms~$1$ and $2$ (to the left, if $k<0$). In this way we get the swaps of all neighbours on the line, and products of these give every $W_{ij}$.
 
 \medskip\noindent
-\textbf{Step~2. If $g$ is a program and $g_{\mathrm{ev}}\in A$, then $g_\infty\in A$ and $g_1\in A$.} The reflection $f$ carries the even rooms to the odd ones. So $f\,g_{\mathrm{ev}}\,f$ runs $g$ in every odd room, and
+\textbf{Step~2. If $g$ is a program with $g^2=1$ and $g_{\mathrm{ev}}\in A$, then $g_\infty\in A$ and $g_1\in A$.} The reflection $f$ carries the even rooms to the odd ones. So $f\,g_{\mathrm{ev}}\,f$ runs $g$ in every odd room, and
 \[ g_\infty=g_{\mathrm{ev}}\cdot f\,g_{\mathrm{ev}}\,f . \]
-A step to the right takes the rooms~$2,4,6,\dots$ to the rooms~$4,6,8,\dots$. So $(ff')\,g_{\mathrm{ev}}\,(ff')^{-1}$ runs $g$ in all even rooms but room~$2$. Together with $g_{\mathrm{ev}}$ itself, the inverse of this leaves only the copy in room~$2$:
-\[ g_2=g_{\mathrm{ev}}\cdot(ff')\,g_{\mathrm{ev}}^{-1}\,(ff')^{-1},\qquad g_1=W_{12}\,g_2\,W_{12}. \]
+A step to the right takes the rooms~$2,4,6,\dots$ to the rooms~$4,6,8,\dots$. So $(ff')\,g_{\mathrm{ev}}\,(ff')^{-1}$ runs $g$ in all even rooms but room~$2$. We do this and also $g_{\mathrm{ev}}$. Then in the rooms~$4,6,8,\dots$ the program $g$ runs twice, and that is nothing. Only the copy in room~$2$ is left:
+\[ g_2=g_{\mathrm{ev}}\cdot(ff')\,g_{\mathrm{ev}}\,(ff')^{-1},\qquad g_1=W_{12}\,g_2\,W_{12}. \]
 
 \medskip\noindent
-\textbf{Step~3. $g_{\mathrm{ev}}\in A$ for all ten $g\in S$.} If $g$ is one of the first five programs, then $g_{\mathrm{ev}}$ is one of the other five. Now let $g=s_{\mathrm{ev}}$, where $s$ is one of the first five. Then $g_{\mathrm{ev}}$ runs $s$ in every even room of every even room. The program $\iota$ carries these to all the odd rooms, and there $f\,s_{\mathrm{ev}}\,f$ runs $s$. So
-\[ g_{\mathrm{ev}}=\iota\cdot f\,s_{\mathrm{ev}}\,f\cdot\iota . \]
+\textbf{Step~3. $g_{\mathrm{ev}}\in A$ for all ten $g\in S$.} If $g$ is one of the first five programs, then $g_{\mathrm{ev}}$ is one of the other five. Now let $g=s_{\mathrm{ev}}$, where $s$ is one of the first five. Then $g_{\mathrm{ev}}=(s_{\mathrm{ev}})_{\mathrm{ev}}$ runs $s$ in every even room of every even room. The program $\iota$ carries these to all the odd rooms, and there $f\,s_{\mathrm{ev}}\,f$ runs $s$. So
+\[ (s_{\mathrm{ev}})_{\mathrm{ev}}=\iota\cdot f\,s_{\mathrm{ev}}\,f\cdot\iota . \]
+Everywhere else both sides do nothing. For on the right $f\,s_{\mathrm{ev}}\,f$ does nothing in the even rooms, and $\iota$ carries the odd rooms into even rooms and leaves the odd rooms of the even rooms where they are.
+
 By Step~2, $s_\infty$ and $s_1$ are in $A$ for every $s\in S$. With Step~1 this proves Lemma~\ref{fg}.\qed
 
 \medskip\noindent
-\emph{How many factors?} The product in Step~3 has five factors from $S$. So the product for $g_\infty$ in Step~2 has at most $5+1+5+1=12$. Hence $\ell=12$ and $K=(12^2+1)\cdot10=1450$ will do in Lemma~\ref{smooth}. Then $n=20000$ rooms are enough in Section~\ref{count}, and $n=8\cdot10^{22}$ in Section~\ref{end}.
+\emph{How many factors?} Lemma~\ref{smooth} asks only for $s_\infty$. The product in Step~3 has five factors from $S$. So the product for $g_\infty$ in Step~2 has at most $5+1+5+1=12$. Hence $\ell=12$ and $K=(12^2+1)\cdot10=1450$ will do in Lemma~\ref{smooth}. Then $n=20000$ rooms are enough in Section~\ref{count}, and $n=8\cdot10^{22}$ in Section~\ref{end}. (The second number does not come from $K$, but from $\sqrt{2/n}\le\eta/20$.)
 
 \subsection*{B. Models}
 This part connects the usual definitions with what the two proofs use: a model with $\hat c=-1$. The first proof needs B1 to B3, the second B1, B2 and B4.
@@ -1062,14 +1076,13 @@ The score and earlier forms of Lemmas \ref{smooth} and \ref{fill} are from two e
 
 \emph{The Lean proof follows version 13 of this paper} (commit \texttt{6fc2bc270}, file \nolinkurl{notes/short-proof/lamps.tex}), \emph{not the present text.} The theorems are the same, and so is the plan of both proofs. But some steps are done differently here, and \emph{Lean has not checked them in the present form}:
 \begin{itemize}
-\item \emph{Section~\ref{count}.} Here the switch is in any room other than $i$, and Lemma~\ref{smooth}(i) shows that the two halves of the doubled space are almost perpendicular. In Lean the switch is in one more room, and a projection made from its check does this.
+\item \emph{Section~\ref{count}.} Here the switch is in any room $k\le n$ other than $i$, and Lemma~\ref{smooth}(i) shows that the two halves of the doubled space are almost perpendicular. In Lean the switch is in one more room, and a projection made from its check does this.
 \item \emph{Lemma~\ref{smooth}.} Part (i) is stated here on its own, and the small errors are added up in a slightly different order.
-\item \emph{Lemma~\ref{fill}.} Here (ii) comes from one inner product, and $\eta$ may be any number between $0$ and $1$. In Lean two lengths are compared, for $\eta\le\frac14$. A symmetric list is here one that contains $m^*$ with each member $m$; in Lean it is enough that these $m^*$ form a rotation of the list.
-\item \emph{Property (d) of the score.} Here Detail~D uses no derivatives and gives a weaker bound. In Lean the bound is $2\abs{Z-Z'}$, proved by many short steps from $Z$ to $Z'$.
-\item \emph{Proposition~\ref{notice}.} Here five checks tell $32$ products of switches apart. In Lean a hundred checks tell a hundred single switches apart.
-\item \emph{Lemma~\ref{win}.} Here finitely many lists play a matrix game. In Lean finitely many lists are chosen first, by compactness, and then a list for which the sum of the squares of its losses against them is as small as possible.
+\item \emph{Symmetric lists.} Here a list is symmetric if it contains $m^*$ with each member $m$. In Lean it is enough that these $m^*$ form a rotation of the list.
 \item \emph{Section~\ref{end}.} Here only the average view is filled up. In Lean the list is filled up in every room, and the constants are others.
 \end{itemize}
+Five more parts have a new proof here, and \emph{these new proofs are in Lean, too}: Lemma~\ref{fill}(ii), property~(d) with Detail~D, Proposition~\ref{notice}, Detail~E and Lemma~\ref{win} (commits \texttt{e4e449d86} and \texttt{a911ea9cb}; files \nolinkurl{FillClose.lean}, \nolinkurl{Calm.lean}, \nolinkurl{Patterns.lean}, \nolinkurl{FairGame.lean} and \nolinkurl{Unbeaten.lean}). But the proof of Theorem~\ref{main} in Lean does not use these files; it still goes the way of version~13.
+
 The file \nolinkurl{notes/short-proof/lean.md} compares version 13 with Lean, statement by statement, and names the places where Lean goes another way.
 
 \hd{Earlier work.} The dates, all in 2026, are those of version 1 on arXiv, or else of the first public version we could trace; some texts circulated earlier. The first group that is not sofic is due to OpenAI (1~August) \cite{OAIsofic}; Fournier-Facio (3~August) \cite{FF} and Kun and Thom (6~August) \cite{KT} gave further ones. Groups that are not MF were found concurrently by Sauers (24~August) \cite{Sauers} and by Eckhardt (28~August) \cite{Eck}. For hyperlinear groups, Thom (14~September; a first version circulated in August) \cite{Thom} reduced the question to the centralizer problem, which he and Alekseev had posed (5~August) \cite{AT}. The earliest example we found is Liu's (20~September) \cite{Liu}; by \cite[Theorem~4.3]{Eck} this group already has none of the three properties. Alekseev, Liu and Thom (29~September) \cite{ALT} built on Liu's proof and proved a more general theorem on commutants. Fournier-Facio, in an appendix to a paper of Sauer and Schesler (7~October) \cite{SS}, showed that Brin's groups $nV$ have none of the three properties, for all large $n$. As in several of these examples, a subgroup is carried into a proper part of itself by a conjugation, and our warm-up is a case of the fact from which Eckhardt started \cite[Section~2]{Eck}. The treatment of small errors is different here.
