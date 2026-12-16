@@ -18,6 +18,9 @@ A Hadamard manifold is a complete simply connected Riemannian manifold of nonpos
 
 Route: `closed-aspherical-manifold-no-hadamard-actions-proof`.
 
+**Status** (2026-12-16): read in full by two AI referees who did not write it, both "correct". The second one was pointed at four places: the dimension and the group `H`, asphericity after gluing where the hypersurfaces meet, the lemma on the dying boundary circle, and which actions `H` is known not to have. Small repairs made after the second reading were not read
+again. No human expert has reviewed it, and it is not formalized.
+
 **The question.** I. Belegradek, *Topology of open nonpositively curved manifolds*, in: Geometry, Topology, and Dynamics in Negative Curvature, London Math. Soc. Lecture Note Series 425, Cambridge University Press 2016, pp. 32--83; arXiv:1306.1256. The Section "Homotopy obstructions (after Gromov and Izeki-Nayatani)" considers groups `G` such that
 
 > (a) any isometric `G`-action on a Hadamard manifold has a fixed point

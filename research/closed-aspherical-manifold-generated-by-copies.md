@@ -12,6 +12,9 @@ A group is of type F if it is the fundamental group of a finite aspherical compl
 **Statement.** Let `H` be a nontrivial group of type F. There is a closed aspherical smooth manifold `P` and there are finitely many subgroups `H_1, ..., H_r` of `pi_1(P)`, each isomorphic to `H`, such that the smallest
 normal subgroup of `pi_1(P)` that contains all of them is `pi_1(P)`. If `H` has a finite aspherical complex of dimension 2, then `P` can have any dimension `>= 6`.
 
+**Status** (2026-12-16): read in full by two AI referees who did not write it, both "correct". The second one was pointed at four places: the dimension and the group `H`, asphericity after gluing where the hypersurfaces meet, the lemma on the dying boundary circle, and which actions `H` is known not to have. Small repairs made after the second reading were not read
+again. No human expert has reviewed it, and it is not formalized.
+
 **Dimension.** The dimension of `P` is `n + 2`, where `n >= 4` is the dimension of an orientable thickening of a finite aspherical complex for `H` with handles of index at most `n - 2`. For a complex of dimension 2 every `n >= 4` is possible. For a complex of dimension `d` every `n >= max(4, 2d + 1)` is possible.
 
 Route: `closed-aspherical-manifold-generated-by-copies-pf`.
