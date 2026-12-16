@@ -249,6 +249,13 @@ theorem prob_succ_eq (i : Bool) (n : ℕ) : (mix L α hα hs).prob (n + 1) =
 on the factor `i`. -/
 noncomputable def H (i : Bool) (k n : ℕ) : ℝ := (side L i).R^[k] ((mix L α hα hs).prob n) 1
 
+theorem H_one (i : Bool) (n : ℕ) : H L α hα hs i 1 n =
+    ∑ s, (L i).w s * (mix L α hα hs).prob n (of ((L i).g s))⁻¹ := by
+  have h : H L α hα hs i 1 n =
+      ∑ s, (L i).w s * (mix L α hα hs).prob n (1 * (of ((L i).g s))⁻¹) := rfl
+  rw [h]
+  exact sum_congr rfl fun s _ => by rw [one_mul]
+
 theorem R_iter_V (i : Bool) (k n : ℕ) :
     (side L i).R^[k] (V L α i n) 1 = (L i).prob k 1 * V L α i n 1 := by
   have h := congrFun ((L i).map_R_iter_comp (of : M i →* CoprodI M) k (V L α i n)) 1

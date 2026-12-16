@@ -2,6 +2,7 @@ import GroupApproximation.RandomWalk.RatioLimit.Continuity
 import GroupApproximation.RandomWalk.RatioLimit.Door
 import GroupApproximation.RandomWalk.RatioLimit.Family
 import GroupApproximation.RandomWalk.RatioLimit.Lattice
+import Mathlib.Analysis.Normed.Group.FunctionSeries
 import Mathlib.Topology.Baire.Lemmas
 import Mathlib.Topology.Baire.LocallyCompactRegular
 
@@ -33,7 +34,7 @@ noncomputable def chi (N : Nml) (w : F) : Bool := decide (w ∈ N.1)
 
 theorem chi_eq_true {N : Nml} {w : F} : chi N w = true ↔ w ∈ N.1 := by simp [chi]
 
-instance : TopologicalSpace Nml := TopologicalSpace.induced chi inferInstance
+noncomputable instance : TopologicalSpace Nml := TopologicalSpace.induced chi inferInstance
 
 theorem chi_injective : Function.Injective chi := by
   intro N N' h
@@ -41,9 +42,11 @@ theorem chi_injective : Function.Injective chi := by
   rw [← chi_eq_true, ← chi_eq_true, h]
 
 theorem isClosed_three (P : Bool → Bool → Bool → Prop) (a b c : F) :
-    IsClosed {χ : F → Bool | P (χ a) (χ b) (χ c)} :=
-  (isClosed_discrete {p : Bool × Bool × Bool | P p.1 p.2.1 p.2.2}).preimage
-    ((continuous_apply a).prodMk ((continuous_apply b).prodMk (continuous_apply c)))
+    IsClosed {χ : F → Bool | P (χ a) (χ b) (χ c)} := by
+  have h : Continuous fun χ : F → Bool => (χ a, χ b, χ c) :=
+    (continuous_apply a).prodMk ((continuous_apply b).prodMk (continuous_apply c))
+  have h2 : IsClosed {p : Bool × Bool × Bool | P p.1 p.2.1 p.2.2} := isClosed_discrete _
+  exact h2.preimage h
 
 theorem isClosed_range_chi : IsClosed (Set.range chi) := by
   have h : Set.range chi = {χ : F → Bool | χ 1 = true} ∩
@@ -359,6 +362,24 @@ theorem exists_pair : ∃ y : Bool → Nml, ∀ i N, ∃ n, N ≤ n ∧
 
 /-! ### The end -/
 
+/-- If the quotients of the walk converge, then so does the share of each door. -/
+theorem FreeProduct.exists_tendsto_H {M : Bool → Type*} [∀ i, Group (M i)] (L : ∀ i, Law (M i))
+    (α : Bool → ℝ) (hα : ∀ i, 0 < α i) (hs : α false + α true = 1)
+    (h : ∀ x, ∃ l, Tendsto (fun n => (FreeProduct.mix L α hα hs).prob n x /
+      (FreeProduct.mix L α hα hs).prob n 1) atTop (𝓝 l)) (i : Bool) :
+    ∃ l, Tendsto (fun n => FreeProduct.H L α hα hs i 1 n / (FreeProduct.mix L α hα hs).prob n 1)
+      atTop (𝓝 l) := by
+  choose lim hlim using h
+  refine ⟨∑ s, (L i).w s * lim (Monoid.CoprodI.of ((L i).g s))⁻¹, ?_⟩
+  have h1 : ∀ n, FreeProduct.H L α hα hs i 1 n / (FreeProduct.mix L α hα hs).prob n 1 =
+      ∑ s, (L i).w s * ((FreeProduct.mix L α hα hs).prob n (Monoid.CoprodI.of ((L i).g s))⁻¹ /
+        (FreeProduct.mix L α hα hs).prob n 1) := by
+    intro n
+    rw [FreeProduct.H_one, Finset.sum_div]
+    exact Finset.sum_congr rfl fun s _ => mul_div_assoc _ _ _
+  simp only [h1]
+  exact tendsto_finsetSum _ fun _ _ => tendsto_const_nhds.mul (hlim _)
+
 theorem not_srlp (y : Bool → Nml) (hF : (W y).Full) (hy : ∀ i N, ∃ n, N ≤ n ∧
     wt y i * HW y i 1 n < 1 / 3 * (W y).prob (n + 1) 1) :
     ¬ StrongRatioLimitProperty ((W y).prob 1) := by
@@ -370,20 +391,11 @@ theorem not_srlp (y : Bool → Nml) (hF : (W y).Full) (hy : ∀ i N, ∃ n, N �
     obtain ⟨l, hl⟩ := h 1 x x
     refine ⟨l, hl.congr fun n => ?_⟩
     rw [Law.stepProb_eq, Law.stepProb_eq, inv_one, one_mul, inv_mul_cancel]
-  choose lim hlim using hlim
   have hH : ∀ i, ∃ l, Tendsto (fun n => wt y i * HW y i 1 n / (W y).prob n 1) atTop (𝓝 l) := by
     intro i
-    let L := FreeProduct.side (fun i => fac (y i)) i
-    refine ⟨wt y i * ∑ s, L.w s * lim (1 * (L.g s)⁻¹), ?_⟩
-    have h1 : ∀ n, wt y i * HW y i 1 n / (W y).prob n 1 =
-        wt y i * ∑ s, L.w s * ((W y).prob n (1 * (L.g s)⁻¹) / (W y).prob n 1) := by
-      intro n
-      have h2 : HW y i 1 n = ∑ s, L.w s * (W y).prob n (1 * (L.g s)⁻¹) := rfl
-      rw [h2, mul_div_assoc, Finset.sum_div]
-      congr 1
-      exact Finset.sum_congr rfl fun s _ => mul_div_assoc _ _ _
-    simp only [h1]
-    exact tendsto_const_nhds.mul (tendsto_finsetSum _ fun _ _ => tendsto_const_nhds.mul (hlim _))
+    obtain ⟨l, hl⟩ := FreeProduct.exists_tendsto_H (fun i => fac (y i)) (wt y) (wt_pos y) (wt_sum y)
+      hlim i
+    exact ⟨wt y i * l, (hl.const_mul (wt y i)).congr fun _ => (mul_div_assoc _ _ _).symm⟩
   choose l hl using hH
   have hq : Tendsto (fun n => (W y).prob (n + 1) 1 / (W y).prob n 1) atTop
       (𝓝 (l false + l true)) := by

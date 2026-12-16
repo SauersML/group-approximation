@@ -1,4 +1,4 @@
-# fm-walk, 2026-12-16 15:25: Dor-On: the strong ratio limit property can fail (parts)
+# fm-walk, 2026-12-16 16:28: Dor-On: the strong ratio limit property can fail (parts)
 GroupApproximation.RandomWalk.RatioLimit.Defs
 GroupApproximation.RandomWalk.RatioLimit.TwoDoors
 GroupApproximation.RandomWalk.RatioLimit.Walk
