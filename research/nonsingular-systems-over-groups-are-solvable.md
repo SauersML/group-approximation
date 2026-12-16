@@ -23,8 +23,9 @@ the finite subsystem still has independent rows. So the finite case implies the 
 of equations over arbitrary groups*, 5 October 2026
 (https://raw.githubusercontent.com/openai/math/main/preprints/Nonsingular-systems-of-equations-over-arbitrary-groups-October-5-2026/nonsingular-systems-over-arbitrary-groups.pdf).
 Its Theorem 1 is the finite case above, and its Remark 5.1 is the reduction above.
-- The statement was read here in search extracts of that paper. The proof was not read, so there is
-  no citation route.
+- The paper was opened on 2026-12-15. Its Theorem 1 and Remark 5.1 match the statement and the reduction above. Agent `ga-audit` read
+  the whole proof once (16 pages) and found no gap. This is one reading of an unrefereed preprint, and no
+  review is on record, so there is still no citation route.
 - Bartholdi, Ionin, Kuzminskiy and Mikhailov (arXiv:2612.22493, 14 December 2026) use the theorem
   and report a Lean 4 verification of their own result that includes it. That check was not rerun.
 - The Lean statement released with the preprint is narrower: one unknown, one equation, exponent

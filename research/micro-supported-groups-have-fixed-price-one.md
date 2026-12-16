@@ -21,7 +21,7 @@ No generation, simplicity, compactness or minimality hypothesis is used.
    `G` this removes the hypothesis (LM2) from item 1 of `locally-moving-groups-have-vanishing-first-l2-betti-number`.
 2. **Thompson-like groups.** Thompson's `F`, `T`, `V` and all Brin--Thompson groups `nV`, in particular `2V`, have
    fixed price one. In each case a copy of `F` or `V` is supported in every given interval, cone or brick. (For `F`
-   this is Gaboriau's result.)
+   this is Gaboriau's result. For `V` see Slutsky under **Earlier work**.)
 3. **Topological full groups.** Let `𝒢` be a second countable effective Hausdorff ample groupoid with nonempty compact
    unit space `X`, and suppose every nonempty open subset of `X` contains two distinct points of one `𝒢`-orbit. Then the
    topological full group `[[𝒢]]` has fixed price one. A compact open bisection `B` with source and range disjoint
@@ -34,8 +34,15 @@ the cost of free actions carries no information on whether `2V`, or any other gr
 said here about non-free actions or about combinatorial cost.
 
 **Scope.** This settles fixed price for one class. It gives no comparison between two actions of a group outside the
-class, so it does not advance `fpbs-fixed-price-universal` in general. Literature searched on 2026-12-15 (two web
-searches, excerpts only): no statement for micro-supported groups as a class was found. No priority is claimed.
+class, so it does not advance `fpbs-fixed-price-universal` in general. A preprint, OpenAI, *A group without fixed price*
+(5 October 2026), Theorem 1.1, claims that the general statement is false; its proof was not checked here.
+
+**Earlier work (checked 2026-12-15).** Part of this is not new. R. Slutsky, *A product-neighbourhood criterion for fixed
+price one*, <https://arxiv.org/abs/2607.20273> (preprint, 22 July 2026), Corollary 1.2, treats finitely generated groups with an
+infinite amenable subgroup `Λ` such that `Λ ∩ s^(-1)Λs` is infinite for all generators `s`. He writes after it: "This proves, for example, that
+Thompson's group V and other topological full groups have fixed price one." His Corollary 1.8 adds that the first
+L2-Betti number and the rank gradient of such groups vanish. Web searches found no statement for all micro-supported groups, or for
+groups that are not finitely generated. No priority is claimed. The proof here uses Gaboriau's criterion and not Slutsky's paper.
 
 The theorem was checked by an independent referee (`research-reviews/micro-supported-groups-fixed-price-one-proof.md`).
 

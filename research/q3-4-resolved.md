@@ -11,8 +11,8 @@ artifacts:
   - research/artifacts/approximation-cs-root-audit-2026-08-31.md
 ---
 
-**ESTABLISHED (2026-12-15), answer: no.** Route `q3-4-resolved-by-separation`, through `hyperlinear-nonsofic-group`. The
-status notes below predate this.
+**ESTABLISHED (2026-12-15), answer: no.** Route `q3-4-resolved-by-separation`, through `hyperlinear-nonsofic-group`.
+This rests on an unrefereed 2026 preprint, Burton and Juschenko, arXiv:2612.02968. The status notes below predate this.
 
 A root question of the program, stated as the question rather than one of
 its answers:

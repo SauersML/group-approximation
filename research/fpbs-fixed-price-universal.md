@@ -18,7 +18,12 @@ artifacts:
   - research/artifacts/fpbs/docs/fixed-price-conditional-traffic.md
 ---
 
-**UNIVERSAL GOAL; OPEN.** For every countably infinite group `Gamma`, any two
+**Claimed to be false (checked 2026-12-15).** OpenAI, *A group without fixed price*, 5 October 2026, an unrefereed preprint in
+<https://github.com/openai/math>, Theorem 1.1, gives a finitely generated group (an amalgam of a free group of rank 100 with a direct
+product) with two essentially free actions of different cost. The statement was read here; the proof was not checked,
+and no citation route exists yet. The claim to cite it under is `fpbs-fixed-price-counterexample-exists`. The text below predates this.
+
+**UNIVERSAL GOAL; OPEN in this graph.** For every countably infinite group `Gamma`, any two
 essentially free probability-measure-preserving actions of `Gamma` on standard
 probability spaces have the same cost.
 

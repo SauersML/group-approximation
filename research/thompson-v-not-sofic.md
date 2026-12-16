@@ -11,7 +11,7 @@ distinct_from:
   openai-leavitt-unit-nonsofic: that is the first nonsofic group, produced by the Kazhdan compression mechanism; this would be a nonsofic group containing no infinite Kazhdan subgroup.
 ---
 
-**REFUTED (2026-12-15)** by `thompson-v-is-sofic` (arXiv:2610.25415). The statement and notes below are kept as history.
+**REFUTED (2026-12-15)** by `thompson-v-is-sofic` (arXiv:2610.25415, an unrefereed 2026 preprint). The statement and notes below are kept as history.
 
 Thompson's group `V = G_(2,1)` admits no injective homomorphism into
 the universal sofic group.

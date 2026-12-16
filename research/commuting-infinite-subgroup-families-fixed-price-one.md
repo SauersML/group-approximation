@@ -19,8 +19,14 @@ fixed price one. For a graph that is not finite and complete this already follow
 product of nontrivial elements of two non-adjacent vertex groups has infinite order. For a finite complete graph it is
 Khezeli's product theorem.
 
-**What is new compared with Gaboriau's criteria.** No `H_i` needs an infinite amenable subgroup or an element of infinite
-order, and non-commuting `H_i`, `H_j` may generate anything. The price is dependence on Khezeli's theorem
-(arXiv:2509.08325).
+**Compared with Gaboriau's criteria.** No `H_i` needs an infinite amenable subgroup or an element of infinite
+order, and non-commuting `H_i`, `H_j` may generate anything. The price is dependence on Khezeli's theorem that
+a product of two infinite countable groups has fixed price one.
+
+**What this rests on.** Khezeli, <https://arxiv.org/abs/2509.08325>, Theorem 1.1, is a preprint (first version September 2025, fourth
+version 4 January 2026). Its statement was compared with the use made of it; its proof was not checked here. A second
+proof of the product theorem is in R. Slutsky, <https://arxiv.org/abs/2607.20273>, Corollary 2.4 (also a preprint, proof not checked here).
+
+**Novelty.** A short web search on 2026-12-15 did not find this statement for families without amenable subgroups. No priority is claimed.
 
 Route: `commuting-infinite-subgroup-families-proof`.

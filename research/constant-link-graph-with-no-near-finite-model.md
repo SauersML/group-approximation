@@ -20,7 +20,7 @@ exactly `L`, so the fraction of vertices with link `L` tends to 1 as `M` grows. 
 
 **What it adds.** The question which finite graphs are links goes back to Zykov (1963, the Trahtenbrot--Zykov problem). It was known that
 some `L` is the constant link of an infinite vertex-transitive graph and of no finite graph (Brown and Connelly, *On graphs with a constant
-link II*, Discrete Math. 11 (1975), as quoted in the introduction of Benjamini and Ellis, https://arxiv.org/abs/1409.7587). Here the infinite graph is a Cayley graph, so it
+link II*, Discrete Math. 11 (1975), as quoted in the introduction of versions 1 to 3 of Benjamini and Ellis, https://arxiv.org/abs/1409.7587v3; the current version no longer has this passage). Here the infinite graph is a Cayley graph, so it
 obeys the mass transport principle and no double count separates it from finite graphs; and the failure is robust, not only exact.
 Thom, https://arxiv.org/abs/2502.06144, gives Cayley graphs with no finite graph having all `r`-balls equal to theirs, for large `r`; that is
 the exact version at a large radius. Gelander, https://arxiv.org/abs/2610.08581, Propositions 4.1 and 4.3, encodes a nonsofic group in an

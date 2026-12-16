@@ -25,4 +25,4 @@ Two further facts.
    criterion says nothing about such groups. `V` is one of them. It has a branching pair with `A ≅ D ≅ V`, so all hypotheses hold in it except property (T).
 
 In 3 the groups `A`, `D` are not finitely generated. For finitely generated nonabelian `A`, `D` without property (T), an example that is LEF does not exist
-(`nonabelian-branching-pairs-are-far-from-linear`), and a sofic one exists if `V` is sofic. For soficity of `V`, Chaudkhari--Juschenko--Muliarchyk, arXiv:2610.25415, are reported to prove that; the paper was not opened here.
+(`nonabelian-branching-pairs-are-far-from-linear`), and a sofic one exists if `V` is sofic. That `V` is sofic is Theorem 1.1 of Chaudkhari--Juschenko--Muliarchyk, arXiv:2610.25415 (`thompson-v-is-sofic`), an unrefereed 2026 preprint; its statement was opened, its proof was not checked here.

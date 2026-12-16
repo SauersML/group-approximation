@@ -25,7 +25,7 @@ artifacts:
   - research/artifacts/approximation-cs-root-audit-2026-08-31.md
 ---
 
-**REFUTED (2026-12-15)** by `one-relator-groups-sofic`. The text below predates this and is kept as history.
+**REFUTED (2026-12-15)** by `one-relator-groups-sofic`. This rests on an unrefereed 2026 preprint, Son, arXiv:2610.02213v3. The text below predates this and is kept as history.
 
 OPEN.  Exhibit a group `G = <X | w>` with a single defining relation that is
 **not sofic** — the negative answer to Pestov's Open Question 4.10, whose

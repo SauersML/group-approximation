@@ -10,7 +10,7 @@ distinct_from:
   thompson-v-is-sofic: that is soficity of V, which implies this claim because F <= V; the converse is not known.
 ---
 
-**ESTABLISHED (2026-12-15)** by route `thompson-f-sofic-from-v-sofic`, since `thompson-v-is-sofic` now holds by citation (arXiv:2610.25415).
+**ESTABLISHED (2026-12-15)** by route `thompson-f-sofic-from-v-sofic`, since `thompson-v-is-sofic` now holds by citation (arXiv:2610.25415, an unrefereed 2026 preprint).
 The text below predates this.
 
 Thompson's group `F` embeds in the universal sofic group.

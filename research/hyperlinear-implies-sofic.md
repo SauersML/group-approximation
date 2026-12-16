@@ -10,7 +10,7 @@ distinct_from:
   hyperlinear-nonsofic-group: that is the literal negation of this claim — the separation answer to Q3.4; establishing either forecloses the other
 ---
 
-**REFUTED (2026-12-15)** by `hyperlinear-nonsofic-group`. The text below predates this and is kept as history.
+**REFUTED (2026-12-15)** by `hyperlinear-nonsofic-group`. This rests on an unrefereed 2026 preprint, Burton and Juschenko, arXiv:2612.02968. The text below predates this and is kept as history.
 
 The affirmative answer to Pestov's Question 3.4: hyperlinearity implies
 soficity for groups, i.e. the two approximation classes coincide (the converse,

@@ -15,7 +15,12 @@ artifacts:
   - research/artifacts/fpbs/counterexample-heretic-w5-2026-09-17.md
 ---
 
-**OPEN; the negation of `fpbs-fixed-price-universal`.** There exist a
+**Claimed by a preprint (checked 2026-12-15).** OpenAI, *A group without fixed price*, 5 October 2026, unrefereed, in
+<https://github.com/openai/math>, Theorem 1.1: an amalgam of a free group of rank 100 with a direct product has one free action of cost
+at least `1 + η`, for an explicit `η > 0`, and others of cost at most `1 + 99/M` for every integer `M > 100`. The statement was read here; the proof was
+not checked, so this node has no citation route yet. The text below predates this.
+
+**OPEN in this graph; the negation of `fpbs-fixed-price-universal`.** There exist a
 countably infinite group `Gamma` and two essentially free
 probability-measure-preserving actions of `Gamma` on standard probability
 spaces whose costs differ.

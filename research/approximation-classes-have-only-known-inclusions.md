@@ -33,6 +33,9 @@ other 16:
 | `H` not in `W`, hence `H` not in `L` if it holds | open | `hyperlinear-non-weakly-sofic-group` |
 | `M` not in `W`, hence `M` not in `L` if it holds | open | `mf-non-weakly-sofic-group` |
 
+In this table, `H` not in `S`, `M` not in `H` and `W` not in `H`, and what follows from them, rest on unrefereed 2026 papers, which are named in
+those claims.
+
 So nine separations are established and seven are open. The four open claims in the table settle all seven.
 
 **At least one of the first two open rows holds.** Let `K` be a group in `W` and not in `H`. If `K` is in `L`, then `L` is

@@ -13,3 +13,6 @@ Some countable weakly sofic group is not hyperlinear. A witness is a Kun--Thom w
 
 This combines two claims already in the graph and is not a new analytic result. It strengthens `weakly-sofic-not-sofic`,
 because sofic groups are hyperlinear.
+
+**What this rests on.** Unrefereed 2026 papers: Kun and Thom, arXiv:2608.06222, for the groups, and for the failure of
+hyperlinearity the theorem of Liu and the mechanism of Thom that are named in `kun-thom-wreath-family-is-not-hyperlinear`.

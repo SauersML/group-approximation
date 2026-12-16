@@ -15,4 +15,10 @@ intersection. Then `(d(G_n) - 1) / [G : G_n] → 0`, where `d` is the minimal nu
 In particular the level stabilizers satisfy `d(St_G(n)) = o([G : St_G(n)])`. Amenability of `G` is not assumed; for
 amenable `G` the statement is already known.
 
+**Earlier work (checked 2026-12-15).** R. Grigorchuk, *Some topics in the dynamics of group actions on rooted trees* (Proc. Steklov
+Inst. Math. 273 (2011), <https://people.tamu.edu/~grigorch/publications/freevsnonfree.pdf>), Theorem 11.13, shows that the infimum of the
+costs of the free actions of a branch group is 1. The conclusion here needs cost 1 for every free action. By Abert and Toth,
+<https://arxiv.org/abs/1710.10431>, Theorem 4, fixed price one gives rank gradient zero along every Farber sequence, not only along
+normal chains. A short web search did not find the statement for weakly branch groups. No priority is claimed.
+
 Route: `weakly-branch-groups-zero-rank-gradient-proof`.

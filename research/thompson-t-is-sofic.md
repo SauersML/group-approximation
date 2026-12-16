@@ -9,7 +9,7 @@ distinct_from:
   thompson-t-has-a-fixed-point-free-amenable-action: that is one sufficient condition for this claim through amenable actions; a refutation of it would say nothing against this claim.
 ---
 
-**ESTABLISHED (2026-12-15)** by route `thompson-t-sofic-from-v-sofic`, since `thompson-v-is-sofic` now holds by citation (arXiv:2610.25415).
+**ESTABLISHED (2026-12-15)** by route `thompson-t-sofic-from-v-sofic`, since `thompson-v-is-sofic` now holds by citation (arXiv:2610.25415, an unrefereed 2026 preprint).
 The text below predates this.
 
 Thompson's group `T` embeds in the universal sofic group.
