@@ -2,14 +2,14 @@
 rg: 2
 id: monod-problem-a-gives-every-finite-bounded-dimension
 kind: claim
-title: "If Monod's Problem A has a positive answer, then every number m >= 2 is the bounded cohomological dimension of a countable group SL_2(K), K a number field"
+title: "If bounded and ordinary continuous cohomology agree for all products of copies of SL_2(R) and SL_2(C), then every number m >= 2 is the bounded cohomological dimension of a countable group SL_2(K), K a number field"
 distinct_from:
   rational-and-real-points-share-bounded-cohomology: "That is the unconditional comparison with the real points. This is a conditional consequence for a printed question about the dimension."
 ---
 
 **The question.** For a group `G` let `bcd(G)` be the supremum of all `n` with `H_b^n(G; R) ≠ 0`. C. Löh, *A note on bounded-cohomological dimension of discrete groups*, [arXiv:1504.05760](https://arxiv.org/abs/1504.05760) (J. Math. Soc. Japan 2017), writes that no examples of groups with `bcd(G)` different from 0 and infinity seem to be known. K. Andritsch asks in [arXiv:2210.00459](https://arxiv.org/abs/2210.00459), Question 1.2 (page 10 of the file): "Do there exist groups Γ which are not boundedly acyclic, but for which the bounded cohomology with real coefficients vanishes from a certain degree on?" A group is *boundedly acyclic* if `H_b^n(Γ; R) = 0` for all `n > 0`.
 
-**Problem A** of N. Monod, *An invitation to bounded cohomology* (ICM 2006): is the comparison map from the continuous bounded cohomology to the ordinary continuous cohomology an isomorphism, for a connected semisimple Lie group with finite centre and real coefficients? In general it is open.
+**Problem A** of N. Monod, *An invitation to bounded cohomology* (ICM 2006): is the comparison map from the continuous bounded cohomology to the ordinary continuous cohomology an isomorphism, for a connected semisimple Lie group with finite centre and real coefficients? **In general the answer is no:** A. Kupers, D. Rudenko and I. Sierra, *On the injectivity conjecture of Monod*, [arXiv:2612.22720](https://arxiv.org/abs/2612.22720) (version 1, 14 December 2026), Theorem A, show that the map is not injective for `SL_3(C)` in degree 5, and expect many more examples. This page uses the statement only for products of copies of `SL_2(R)` and `SL_2(C)`. Their paper does not treat these groups, and for them we know of no answer. "Problem A has a positive answer for ..." below means the statement for the groups named there.
 
 **Theorem 1 (no hypothesis).** `bcd(SL_2(Q))` is the supremum of all `n` with `H_cb^n(SL_2(R); R) ≠ 0`.
 
