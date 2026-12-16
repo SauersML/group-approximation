@@ -47,27 +47,28 @@ sentence from Section 5 into Lean.  They differ in the inputs for which an answe
 
 * `ByPresentations`: the finite group is given by a finite presentation, as in Definition 1;
 * `ByTables`: it is given by its multiplication table;
-* `ByMarkedTables`: it is given by its table, and the values of `f` generate it.  This is the form with *marked finite groups* in Section 1.1 of Rauzy's paper.
+* `ByMarkedTables`: it is given by its table, and the values of `f` generate it.  This is
+  the form with *marked finite groups* in Section 1.1 of Rauzy's paper.
 
 ## Scope, mismatches and limitations
 
-* An algorithm is a partial recursive function.  On every input of the kind described above it has to
-  stop with the right answer; on all other inputs it may give any answer or run for ever.
+* An algorithm is a partial recursive function.  On every input of the kind described above it has
+  to stop with the right answer; on all other inputs it may give any answer or run for ever.
 * A generating set is a finite family `g : Fin r → P`, and repetitions are allowed.  The definitions
   make sense for every family; the theorem is about those that generate.
 * For a presentation, the values of `f` are given as words in its generators.  Definition 1 does not
   say how they are given.
 * The printed properties do not depend on the finite generating family.  This is not stated here;
   instead the theorem denies them for *every* finite generating family.
-* For Problem 19 the property of Definition 1 is denied.  For Problem 6 all three are denied.  The sentence that defines the property does not say
-  how the finite group is given; for lists of finite quotients the paper uses Cayley tables.
+* For Problem 19 the property of Definition 1 is denied.  For Problem 6 all three are
+  denied.  The sentence that defines the property does not say how the finite group is given;
+  for lists of finite quotients the paper uses Cayley tables.
 * "Linear" is stronger here than in Problem 6: the group consists of rational matrices of size four.
 * "Find" in Problem 19: the group `F₂ × F₂` is explicit, but of the subgroup only the existence is
   stated.
 * The groups are in the lowest universe.
 * The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
-* No human expert has reviewed this work; see `README.md` and
-  `formalization.yaml` for how it was made.
+* No human expert has reviewed this work.
 -/
 
 @[expose] public section

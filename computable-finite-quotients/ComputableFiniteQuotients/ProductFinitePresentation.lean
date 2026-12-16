@@ -13,23 +13,10 @@ public import Mathlib.GroupTheory.Subgroup.Centralizer
 /-!
 # Direct products of finitely presented groups
 
-Mathlib closes `Group.IsFinitelyPresented` under free products but not
-under direct products, which is what the manuscript's multiplicity
-paragraph needs: the family `E × ℤ^k` has to be finitely presented before
-anything else about it can be said.
-
-The proof is the classical one.  The direct product is the free product
-modulo the commutators between the two factors, and a normal-closure
-witness only has to name commutators of *generators*: the centralizer of
-an element is a subgroup, so commuting with a generating set is commuting
-with the whole factor.  Concretely, `coprodToProd` is surjective and its
-kernel is the normal closure of the finitely many commutators
-`⁅inl a, inr b⁆` with `a` and `b` drawn from finite generating sets, which
-is exactly the input `Group.IsFinitelyPresented.of_surjective` wants.
-
-The inverse map is `MonoidHom.noncommCoprod` applied to the two factor
-maps into the quotient; the commutation hypothesis it needs is the
-two-step centralizer argument.
+The direct product of two finitely presented groups is finitely presented (`instProd`).  It is the
+free product modulo the commutators of the two factors.  The commutators of generators are enough,
+since the centralizer of an element is a subgroup: what commutes with a generating set commutes with
+the whole factor.
 -/
 
 @[expose] public section

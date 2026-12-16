@@ -14,8 +14,8 @@ public import Mathlib.Computability.Halting
 /-!
 # The definitions
 
-The shared block repeats the definitions of `ComputableFiniteQuotients/Challenge.lean` byte for byte.  After it come
-three notions that only the proof uses.
+The shared block repeats the definitions of the statement byte for byte.  After it come
+two notions that only the proof uses.
 -/
 
 @[expose] public section
@@ -86,19 +86,6 @@ def IsShadow {G D : Type} [Group G] [Group D] {r : ℕ} (g : Fin r → G) (d : F
 /-- The input for a choice of permutations of `0, …, N - 1`: the list of their value tables. -/
 def permCode {r N : ℕ} (d : Fin r → Equiv.Perm (Fin N)) : List (List ℕ) :=
   List.ofFn fun i ↦ List.ofFn fun x ↦ (d i x : ℕ)
-
-/-- Some program decides, for permutations `d₁, …, d_r` of finitely many points, whether they are
-a shadow of `g`. -/
-def DecidableByPermutations {G : Type} [Group G] {r : ℕ} (g : Fin r → G) : Prop :=
-  ∃ f : List (List ℕ) → Bool, Computable f ∧
-    ∀ (N : ℕ) (d : Fin r → Equiv.Perm (Fin N)), f (permCode d) = true ↔ IsShadow g d
-
-/-- Some program decides, for a finite group given by its multiplication table and generators
-`d₁, …, d_r` of it, whether they are a shadow of `g`. -/
-def DecidableByTables {G : Type} [Group G] {r : ℕ} (g : Fin r → G) : Prop :=
-  ∃ f : List (List ℕ) × List ℕ → Bool, Computable f ∧
-    ∀ (n : ℕ) [D : Group (Fin n)] (d : Fin r → Fin n), Subgroup.closure (Set.range d) = ⊤ →
-      (f (tableCode D d) = true ↔ IsShadow g d)
 
 end FiniteShadows
 

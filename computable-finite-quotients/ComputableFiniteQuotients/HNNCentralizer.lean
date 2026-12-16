@@ -12,9 +12,8 @@ public import Mathlib.GroupTheory.HNNExtension
 
 For a subgroup `L` of `K` let `CentHNN L` be the HNN extension of `K` with a stable letter `t` that
 commutes with the elements of `L`.  By Britton's lemma, `t` commutes with an element of `K` only if
-the element lies in `L` (`commute_t_of_iff`), and `K` meets its conjugate by `t` exactly in `L`
-(`map_inf_conj_map`).  If `K` is finitely presented and `L` is finitely generated, then `CentHNN L`
-is finitely presented (`isFinitelyPresented_centHNN`).
+the element lies in `L` (`commute_t_of_iff`).  If `K` is finitely presented and `L` is finitely
+generated, then `CentHNN L` is finitely presented (`isFinitelyPresented_centHNN`).
 -/
 
 @[expose] public section
@@ -76,20 +75,10 @@ theorem mem_of_conj_mem_range {g : K}
     exact h
   simp [w] at hnil
 
-/-- The two-sided form. -/
-theorem conj_mem_range_iff (g : K) :
-    (t : CentHNN L)⁻¹ * of g * t ∈ (of : K →* CentHNN L).range ↔ g ∈ L := by
-  constructor
-  · exact mem_of_conj_mem_range L
-  · intro hg
-    rw [conj_eq_self_of_mem L hg]
-    exact ⟨g, rfl⟩
-
 /-- **The stable letter detects membership by commutation.**  In the central
 HNN extension, the stable letter commutes with the image of a base element
-exactly when that element belongs to the associated subgroup.  This is the
-commutator form of `conj_mem_range_iff`: the reverse implication is Britton's
-lemma, not merely the defining HNN relation. -/
+exactly when that element belongs to the associated subgroup.  One
+direction is the defining relation, the other one is Britton's lemma. -/
 theorem commute_t_of_iff (g : K) :
     Commute (t : CentHNN L) (of g) ↔ g ∈ L := by
   constructor
@@ -107,56 +96,13 @@ theorem commute_t_of_iff (g : K) :
       (t : CentHNN L) * of g = t * (t⁻¹ * of g * t) := by rw [hconj]
       _ = of g * t := by group
 
-/-! ## The subgroup form -/
-
-/-- Conjugation by the stable letter, as an automorphism. -/
-noncomputable def conjT : CentHNN L ≃* CentHNN L :=
-  MulAut.conj (t : CentHNN L)⁻¹
-
-@[simp] theorem conjT_apply (x : CentHNN L) :
-    conjT L x = (t : CentHNN L)⁻¹ * x * (t : CentHNN L)⁻¹⁻¹ := rfl
-
-/-- **`G ∩ Gᵗ = G ∩ L`.**  The equation the whole theory is built on: a
-conjugate of `G` by the stable letter meets `G` exactly in the part of `G`
-that the centralized subgroup sees.
-
-Only Britton's lemma is used, through `mem_of_conj_mem_range`. -/
-theorem map_inf_conj_map (G' : Subgroup K) :
-    (G'.map (of : K →* CentHNN L)) ⊓
-        ((G'.map (of : K →* CentHNN L)).map (conjT L).toMonoidHom)
-      = (G' ⊓ L).map (of : K →* CentHNN L) := by
-  refine le_antisymm ?_ ?_
-  · rintro x ⟨hx₁, hx₂⟩
-    obtain ⟨g, hg, rfl⟩ := hx₁
-    obtain ⟨y, hy, hyx⟩ := hx₂
-    obtain ⟨h, hh, rfl⟩ := hy
-    have hyx' : (t : CentHNN L)⁻¹ * of h * (t : CentHNN L) = of g := by
-      rw [← hyx]
-      show _ = conjT L (of h)
-      rw [conjT_apply, inv_inv]
-    have hmem : (t : CentHNN L)⁻¹ * of h * t ∈ (of : K →* CentHNN L).range :=
-      ⟨g, hyx'.symm⟩
-    have hhL : h ∈ L := mem_of_conj_mem_range L hmem
-    have hEq : (of h : CentHNN L) = (of : K →* CentHNN L) g := by
-      rw [← hyx', conj_eq_self_of_mem L hhL]
-    have hgh : g = h := (of_injective (φ := MulEquiv.refl L)) hEq.symm
-    refine ⟨h, ⟨?_, hhL⟩, hEq⟩
-    rw [← hgh]
-    exact hg
-  · rintro _ ⟨g, ⟨hgG, hgL⟩, rfl⟩
-    refine ⟨⟨g, hgG, rfl⟩, ?_⟩
-    refine ⟨of g, ⟨g, hgG, rfl⟩, ?_⟩
-    show conjT L (of g) = _
-    rw [conjT_apply, inv_inv]
-    exact conj_eq_self_of_mem L hgL
-
 /-! ## Finite presentation -/
 
 /-- `K ∗_L t` is finitely presented when `K` is finitely presented and `L` is
 finitely generated. -/
 theorem isFinitelyPresented_centHNN [Group.IsFinitelyPresented K]
     (hL : L.FG) : Group.IsFinitelyPresented (CentHNN L) := by
-  letI : Group.FG L := (Group.fg_iff_subgroup_fg L).mpr hL
+  let : Group.FG L := (Group.fg_iff_subgroup_fg L).mpr hL
   exact HNNFinitePresentation.isFinitelyPresented_hnnExtension (MulEquiv.refl L)
 
 /-- The embedding of the base into the extension is injective. -/

@@ -56,12 +56,5 @@ theorem exists_primrec_of_rePred {α : Type} [Primcodable α] {p : α → Prop}
       · exact (hk hopt).elim
       · exact ⟨x, Code.evaln_sound (Option.mem_def.2 hopt)⟩
 
-/-- The same, in another form. -/
-theorem exists_search_of_rePred {α : Type} [Primcodable α] {p : α → Prop}
-    (hp : REPred p) :
-    ∃ f : α → ℕ → Bool, Primrec₂ f ∧ REPred fun a ↦ ∃ n, f a n = true := by
-  obtain ⟨f, hf, hspec⟩ := exists_primrec_of_rePred hp
-  exact ⟨f, hf, hp.of_eq hspec⟩
-
 end Higman
 end ComputableFiniteQuotients

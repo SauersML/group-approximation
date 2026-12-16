@@ -23,7 +23,7 @@ elements together with the points in `T` generate no new element of `Base P H` (
 Suppose that good letters lead from every point of `T` to one point `h` of `T`.  Then the subgroup
 of the points in `T` is the intersection of `Base P H` with a finitely generated subgroup of `W`
 (`exists_fg_subgroup`).  One more stable letter, which commutes with this subgroup, gives a finitely
-presented group that contains the group `Secret` of `Marking.lean` (`exists_overgroup_of_letters`).
+presented group that contains the group `Secret T₁` (`exists_overgroup_of_letters`).
 No embedding theorem is used.
 -/
 
@@ -197,9 +197,9 @@ theorem exists_tower [Finite P] [Group.IsFinitelyPresented H] (T : Set (P × H))
       · rintro ⟨_, x, rfl⟩ hx
         rw [← hφ x, MulEquiv.symm_apply_apply]
         exact hsub _ ((hgood x).mpr (hT _ hx))
-    haveI : Group.IsFinitelyPresented (Base Unit H) := isFinitelyPresented_base Unit H
-    haveI : Group.FG (Base Unit H) := ProductFinitePresentation.fg_of_isFinitelyPresented _
-    haveI : Group.FG α.range := Group.fg_of_surjective α.rangeRestrict_surjective
+    have : Group.IsFinitelyPresented (Base Unit H) := isFinitelyPresented_base Unit H
+    have : Group.FG (Base Unit H) := ProductFinitePresentation.fg_of_isFinitelyPresented _
+    have : Group.FG α.range := Group.fg_of_surjective α.rangeRestrict_surjective
     refine ⟨HNNExtension W α.range β.range φ, inferInstance,
       HNNFinitePresentation.isFinitelyPresented_hnnExtension φ, HNNExtension.of.comp ι,
       HNNExtension.of '' F ∪ {HNNExtension.t}, (HNNExtension.of_injective (φ := φ)).comp hι,

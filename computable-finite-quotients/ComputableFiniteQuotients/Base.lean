@@ -51,14 +51,14 @@ theorem map_mem_closure_of {α β : Type} {f : α → β} (hf : Function.Injecti
       refine FreeGroup.ext_hom _ _ fun x ↦ ?_
       rw [MonoidHom.comp_apply, MonoidHom.comp_apply, FreeGroup.map.of, hσ, hρ]
       by_cases hx : f x ∈ T
-      · rw [if_pos hx, if_pos hx, FreeGroup.map.of]
-      · rw [if_neg hx, if_neg hx, map_one]
+      · rw [ite_eq_left hx, ite_eq_left hx, FreeGroup.map.of]
+      · rw [ite_eq_right hx, ite_eq_right hx, map_one]
     have h2 : ∀ v ∈ Subgroup.closure (FreeGroup.of '' T), σ v = v := by
       intro v hv
       induction hv using Subgroup.closure_induction with
       | mem v hv =>
         obtain ⟨y, hy, rfl⟩ := hv
-        rw [hσ, if_pos hy]
+        rw [hσ, ite_eq_left hy]
       | one => exact map_one σ
       | mul a b _ _ ha hb => rw [map_mul, ha, hb]
       | inv a _ ha => rw [map_inv, ha]
@@ -73,9 +73,9 @@ theorem map_mem_closure_of {α β : Type} {f : α → β} (hf : Function.Injecti
       | of x =>
         rw [hρ]
         by_cases hx : f x ∈ T
-        · rw [if_pos hx]
+        · rw [ite_eq_left hx]
           exact Subgroup.subset_closure ⟨x, hx, rfl⟩
-        · rw [if_neg hx]
+        · rw [ite_eq_right hx]
           exact one_mem _
       | inv_of x hx =>
         rw [map_inv]
@@ -102,9 +102,6 @@ variable {P H K : Type} [Group H] [Group K]
 def slideEquiv (P : Type) {H : Type} [Group H] (h : H) :
     FreeGroup (P × H) ≃* FreeGroup (P × H) :=
   FreeGroup.freeGroupCongr ((Equiv.refl P).prodCongr (Equiv.mulLeft h))
-
-theorem slideEquiv_of (h : H) (x : P × H) :
-    slideEquiv P h (FreeGroup.of x) = FreeGroup.of (x.1, h * x.2) := rfl
 
 /-- The action of `H` on the free group with letters `P × H`. -/
 def slide (P H : Type) [Group H] : H →* MulAut (FreeGroup (P × H)) :=
@@ -198,10 +195,6 @@ def aff (p : P) (s : H) (e : K →* H) : Base Unit K →* Base P H :=
 theorem aff_pt (p : P) (s : H) (e : K →* H) (k : K) :
     aff p s e (pt () k) = pt p (e k * s) :=
   SemidirectProduct.map_inl _ _ _ _
-
-theorem aff_inr (p : P) (s : H) (e : K →* H) (k : K) :
-    aff p s e (SemidirectProduct.inr k) = SemidirectProduct.inr (e k) :=
-  SemidirectProduct.map_inr _ _ _ _
 
 theorem aff_letter_injective (p : P) (s : H) {e : K →* H} (he : Function.Injective e) :
     Function.Injective fun x : Unit × K ↦ (p, e x.2 * s) := by

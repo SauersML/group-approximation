@@ -18,7 +18,7 @@ Let `T` be the set of all `2ʲ` such that program number `j` stops (`haltSet`). 
 `T` (`rePred_haltSet`).  Suppose that `S = ⟨a, b, c | c commutes with bᵗ a b⁻ᵗ for t in T⟩` lies in
 a finitely presented group, and take the list of `exists_marking`.
 
-For program number `j` use the cards of `Cards.lean` with `2ʲ⁺¹` places and the turn at place `2ʲ`.
+For program number `j` use the cards with `2ʲ⁺¹` places and the turn at place `2ʲ`.
 Since `2ⁱ` is `2ʲ` modulo `2ʲ⁺¹` only for `i = j`, the choice is a shadow exactly if program `j`
 does not stop.  The value tables of the chosen permutations can be computed from `j`
 (`exists_code`), and so no program can decide which choices are shadows (`exists_reduction`,
@@ -80,9 +80,9 @@ theorem pos_flip {n : ℕ} [NeZero n] (p : Fin n × Fin 3) :
   rw [flipVal, pos_div, pos_mod, flipAt_apply]
   by_cases h : p.1 = 0
   · have h' : (p.1 : ℕ) = 0 := by rw [h, val_zero]
-    rw [if_pos h', if_pos h, pos_mk, h3]
+    rw [ite_eq_left h', ite_eq_left h, pos_mk, h3]
   · have h' : ¬ (p.1 : ℕ) = 0 := fun h0 ↦ h (Fin.ext (by rw [h0, val_zero]))
-    rw [if_neg h', if_neg h]
+    rw [ite_eq_right h', ite_eq_right h]
 
 theorem pos_step {n : ℕ} [NeZero n] (p : Fin n × Fin 3) :
     pos (step n p) = stepVal n (pos p) := by
@@ -105,9 +105,9 @@ theorem pos_rot {n : ℕ} [NeZero n] (t : ℕ) (p : Fin n × Fin 3) :
   rw [rotVal, pos_div, pos_mod, rot_apply, mark_apply]
   by_cases h : p.1 = place n t
   · have h' : (p.1 : ℕ) = t % n := congrArg Fin.val h
-    rw [if_pos h', if_pos h, pos_mk, h3]
+    rw [ite_eq_left h', ite_eq_left h, pos_mk, h3]
   · have h' : ¬ (p.1 : ℕ) = t % n := fun h0 ↦ h (Fin.ext h0)
-    rw [if_neg h', if_neg h, add_zero]
+    rw [ite_eq_right h', ite_eq_right h, add_zero]
 
 theorem pos_rot_inv {n : ℕ} [NeZero n] (t : ℕ) (p : Fin n × Fin 3) :
     pos ((rot (mark (place n t)))⁻¹ p) = rotVal (t % n) 2 (pos p) := by
@@ -119,9 +119,9 @@ theorem pos_rot_inv {n : ℕ} [NeZero n] (t : ℕ) (p : Fin n × Fin 3) :
   by_cases h : (q.1 : ℕ) = t % n
   · have h1 : (((q.2 : ℕ) + 1) % 3 + 3 * (q.1 : ℕ)) / 3 = q.1 := by omega
     have h2 : (((q.2 : ℕ) + 1) % 3 + 3 * (q.1 : ℕ)) % 3 = ((q.2 : ℕ) + 1) % 3 := by omega
-    rw [if_pos h, h1, h2, if_pos h, pos]
+    rw [ite_eq_left h, h1, h2, ite_eq_left h, pos]
     omega
-  · rw [if_neg h, pos_div, if_neg h]
+  · rw [ite_eq_right h, pos_div, ite_eq_right h]
 
 theorem primrec_flipVal : Primrec flipVal :=
   (Primrec.ite (Primrec.eq.comp (Primrec.nat_div.comp Primrec.id (Primrec.const 3))

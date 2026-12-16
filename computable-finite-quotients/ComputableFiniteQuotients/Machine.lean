@@ -31,8 +31,8 @@ group `Secret T` lies in a finitely presented group if `T` is the set of the pow
 which the machine halts (`exists_overgroup_of_machine`).
 
 With the machine of a partial recursive function this holds for every recursively enumerable set of
-powers of two (`exists_overgroup_of_rePred`), in particular for the halting problem of
-`Program.lean` (`exists_overgroup_haltSet`).  Higman's embedding theorem is not used.
+powers of two (`exists_overgroup_of_rePred`), in particular for
+`Program.haltSet` (`exists_overgroup_haltSet`).  Higman's embedding theorem is not used.
 -/
 
 @[expose] public section
@@ -106,7 +106,7 @@ abbrev Place : Type :=
 
 omit [DecidableEq K] in
 theorem finite_place [Finite σ] : Finite (Place M S) := by
-  haveI : Finite {q : TM2.Stmt (fun _ : K ↦ A) Λ σ // some q ∈ TM2.stmts M S} :=
+  have : Finite {q : TM2.Stmt (fun _ : K ↦ A) Λ σ // some q ∈ TM2.stmts M S} :=
     Finite.of_injective (fun q ↦ (⟨some q.1, q.2⟩ : {o // o ∈ TM2.stmts M S})) fun q q' h ↦
       Subtype.ext (Option.some_injective _ (congrArg Subtype.val h))
   infer_instance
@@ -157,7 +157,7 @@ def Reach (y : Place M S × Multiplicative (Option K → ℤ)) : Prop :=
 
 theorem reach_done [Finite K] (L : K → List A) :
     Reach M S k₀ a₀ l₀ v₀ (point (.inr Mode.done) 0 L) := by
-  haveI := Fintype.ofFinite K
+  have := Fintype.ofFinite K
   obtain ⟨n, hn⟩ : ∃ n, ∑ k, (L k).length = n := ⟨_, rfl⟩
   induction n using Nat.strong_induction_on generalizing L with
   | _ n ih =>
@@ -305,7 +305,7 @@ theorem reach_command [Finite K] (hS : ∀ l ∈ S, TM2.SupportsStmt S (M l)) (h
       rw [hf]
       rfl
   | goto f =>
-    letI : Inhabited Λ := ⟨l₀⟩
+    let : Inhabited Λ := ⟨l₀⟩
     have h1 : TM2.SupportsStmt S (TM2.Stmt.goto f : TM2.Stmt (fun _ : K ↦ A) Λ σ) :=
       TM2.stmts_supportsStmt (M := M) ⟨hl₀, hS⟩ hq
     have h2 : some (M (f v)) ∈ TM2.stmts M S := mem_stmts (h1 v)
@@ -434,8 +434,8 @@ theorem exists_overgroup_of_machine [Finite K] [Finite σ]
     (hT : ∀ t : ℕ, t ∈ T ↔ ∃ j : ℕ, t = 2 ^ j ∧ Starts M k₀ a₀ l₀ v₀ j L₀) :
     ∃ (W : Type) (_ : Group W) (_ : Group.IsFinitelyPresented W) (i : Secret T →* W),
       Function.Injective i := by
-  haveI : Finite (Place M S) := finite_place M S
-  haveI : Group.IsFinitelyPresented (Multiplicative (Option K → ℤ)) :=
+  have : Finite (Place M S) := finite_place M S
+  have : Group.IsFinitelyPresented (Multiplicative (Option K → ℤ)) :=
     isFinitelyPresented_int (Option K)
   obtain ⟨l, hl, hl'⟩ := exists_letters (Points M S k₀ a₀ l₀ v₀) (bound A)
   let e₀ : Multiplicative ℤ →* Multiplicative (Option K → ℤ) :=
@@ -516,7 +516,7 @@ theorem exists_overgroup_of_rePred {U : Set ℕ} (hU : REPred fun t ↦ t ∈ U)
     rw [h1]
     exact hgU n
   have hs := tr_supports c Cont'.halt
-  haveI : Finite K' := Finite.of_injective
+  have : Finite K' := Finite.of_injective
     (fun | K'.main => (0 : Fin 4) | K'.rev => 1 | K'.aux => 2 | K'.stack => 3) (by
       rintro (_ | _ | _ | _) (_ | _ | _ | _) h <;> first | rfl | exact absurd h (by decide))
   refine exists_overgroup_of_machine (A := Γ') (K := K') (σ := Option Γ') (M := tr)

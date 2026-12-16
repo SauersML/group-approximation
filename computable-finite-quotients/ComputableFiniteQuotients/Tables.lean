@@ -19,8 +19,8 @@ checks that no table comes twice, that the identity is there, and that multiplic
 does not leave the list (`Good`).  Such a list exists, since the group is finite (`exists_good`).
 If a list passes the check, its entries are exactly the elements of the group, each once, and the
 number of an element is its place in the list (`exists_group`).  So the multiplication table can be
-computed from the permutations (`exists_tables`), and the choices of permutations of
-`Program.lean` become marked finite groups.
+computed from the permutations (`exists_tables`), and a choice of permutations
+becomes a marked finite group.
 
 The theorems say this in the form in which it is used: the numbers `d'` generate the group `D` on
 `0, …, n - 1`, and for every list `g` they are a shadow of `g` exactly if `d` is one.  With `g = d`
@@ -45,7 +45,7 @@ theorem transport {X P : Type} [Group P] {r : ℕ} (d : Fin r → P)
       Subgroup.closure (Set.range fun i ↦ ε (gen d i)) = ⊤ ∧
       ∀ (G : Type) [Group G] (g : Fin r → G),
         IsShadow g (fun i ↦ ε (gen d i)) ↔ IsShadow g d := by
-  letI D : Group X := ε.symm.group
+  let D : Group X := ε.symm.group
   let m : X ≃* Subgroup.closure (Set.range d) :=
     { ε.symm with map_mul' := fun x y ↦ ε.symm_apply_apply (ε.symm x * ε.symm y) }
   refine ⟨D, fun _ _ ↦ rfl, ?_, fun G _ g ↦ ?_⟩
@@ -125,16 +125,16 @@ def value (u : List ℕ) : Equiv.Perm (Fin N) := (u.map (sym d)).prod
 theorem value_cons (i : ℕ) (u : List ℕ) : value d (i :: u) = sym d i * value d u := by
   simp only [value, List.map_cons, List.prod_cons]
 
-theorem sym_val (i : Fin r) : sym d i = d i := dif_pos i.isLt
+theorem sym_val (i : Fin r) : sym d i = d i := dite_eq_left i.isLt
 
 theorem act_permCode (i : ℕ) : act N (permCode d) i = tab (sym d i) := by
   have h0 : (permCode d).length = r := List.length_ofFn
   by_cases h : i < r
   · have h1 : i < (permCode d).length := by rw [h0]; exact h
     have h2 : (permCode d)[i] = tab (d ⟨i, h⟩) := List.getElem_ofFn _
-    rw [act, List.getElem?_eq_getElem h1, Option.getD_some, h2, sym, dif_pos h]
+    rw [act, List.getElem?_eq_getElem h1, Option.getD_some, h2, sym, dite_eq_left h]
   · have h1 : (permCode d).length ≤ i := by rw [h0]; exact Nat.le_of_not_lt h
-    rw [act, List.getElem?_eq_none h1, Option.getD_none, sym, dif_neg h, tab_one]
+    rw [act, List.getElem?_eq_none h1, Option.getD_none, sym, dite_eq_right h, tab_one]
 
 theorem eval_permCode (u : List ℕ) : eval N (permCode d) u = tab (value d u) := by
   induction u with
@@ -147,9 +147,9 @@ theorem value_mem (u : List ℕ) : value d u ∈ Subgroup.closure (Set.range d) 
   refine list_prod_mem fun x hx ↦ ?_
   obtain ⟨i, -, rfl⟩ := List.mem_map.mp hx
   by_cases h : i < r
-  · rw [sym, dif_pos h]
+  · rw [sym, dite_eq_left h]
     exact Subgroup.subset_closure ⟨_, rfl⟩
-  · rw [sym, dif_neg h]
+  · rw [sym, dite_eq_right h]
     exact one_mem _
 
 theorem exists_value (h : Equiv.Perm (Fin N)) (hh : h ∈ Subgroup.closure (Set.range d)) :
@@ -217,9 +217,9 @@ theorem exists_group {E : List (List ℕ)}
     | cons i u ih =>
       rw [value_cons]
       by_cases h : i < r
-      · rw [sym, dif_pos h]
+      · rw [sym, dite_eq_left h]
         exact hmul _ _ ih
-      · rw [sym, dif_neg h, one_mul]
+      · rw [sym, dite_eq_right h, one_mul]
         exact ih
   have hall : ∀ h ∈ Subgroup.closure (Set.range d), tab h ∈ E := by
     intro h hh
@@ -274,7 +274,7 @@ theorem exists_group {E : List (List ℕ)}
 theorem exists_good :
     ∃ W : List (List ℕ), Good N (permCode d) (W.map (eval N (permCode d))) := by
   classical
-  haveI : Fintype (Subgroup.closure (Set.range d)) := Fintype.ofFinite _
+  have : Fintype (Subgroup.closure (Set.range d)) := Fintype.ofFinite _
   choose word hword using fun h : Subgroup.closure (Set.range d) ↦ exists_value d h.1 h.2
   let l := (Finset.univ : Finset (Subgroup.closure (Set.range d))).toList
   refine ⟨l.map word, ?_⟩
@@ -396,7 +396,7 @@ theorem exists_tables {r : ℕ} {N : ℕ → ℕ} (hN : Primrec N) {c : ℕ → 
       table (c j) (W.map (eval (N j) (c j))), ?_⟩
     change Option.bind (Encodable.decode (Encodable.encode W)) _ = _
     rw [Encodable.encodek]
-    exact if_pos hW
+    exact ite_eq_left hW
   have key : ∀ j, ∀ v ∈ Nat.rfindOpt (F j), ∃ (n : ℕ) (D : Group (Fin n)) (d' : Fin r → Fin n),
       Subgroup.closure (Set.range d') = ⊤ ∧ v = tableCode D d' ∧
         ∀ (G : Type) [Group G] (g : Fin r → G), IsShadow g d' ↔ IsShadow g (d j) := by
@@ -411,36 +411,15 @@ theorem exists_tables {r : ℕ} {N : ℕ → ℕ} (hN : Primrec N) {c : ℕ → 
       exact ⟨value (d j) u, value_mem _ u, by rw [hcd j, eval_permCode]⟩
     by_cases hgood : Good (N j) (c j) (W.map (eval (N j) (c j)))
     · have h1 : table (c j) (W.map (eval (N j) (c j))) = v :=
-        Option.some.inj ((if_pos hgood).symm.trans hW)
+        Option.some.inj ((ite_eq_left hgood).symm.trans hW)
       generalize W.map (eval (N j) (c j)) = E at hE' hgood h1
       rw [hcd j] at hgood h1
       obtain ⟨n, D, d', h2, h3, h4⟩ := exists_group (d j) hE' hgood
       exact ⟨n, D, d', h2, h1.symm.trans h3.symm, h4⟩
-    · exact absurd ((if_neg hgood).symm.trans hW) (by simp)
+    · exact absurd ((ite_eq_right hgood).symm.trans hW) (by simp)
   exact ⟨fun j ↦ (Nat.rfindOpt (F j)).get (hdom j),
     (Partrec.rfindOpt hF.to_comp).of_eq_tot fun j ↦ Part.get_mem (hdom j),
     fun j ↦ key j _ (Part.get_mem (hdom j))⟩
-
-/-! ## No program for tables either -/
-
-/-- **No program for either kind of input.**  If the group `S` for the programs that stop lies in a
-finitely presented group, then there is a finite list in `F₂ × F₂` whose shadows no program decides,
-neither for permutations nor for multiplication tables. -/
-theorem exists_undecidable {W : Type} [Group W] [Group.IsFinitelyPresented W]
-    (i : Secret Program.haltSet →* W) (hi : Function.Injective i) :
-    ∃ (r : ℕ) (g : Fin r → FreeGroup (Fin 2) × FreeGroup (Fin 2)),
-      ¬ DecidableByPermutations g ∧ ¬ DecidableByTables g := by
-  obtain ⟨r, g, c, d, hc, hcd, h⟩ := Program.exists_reduction i hi
-  refine ⟨r, g, ?_, ?_⟩
-  · rintro ⟨f, hf, hfd⟩
-    refine Program.not_computable (hf.comp hc.to_comp) fun a ↦ ?_
-    rw [hcd, hfd, h]
-  · rintro ⟨f, hf, hfd⟩
-    obtain ⟨c', hc', h'⟩ := exists_tables
-      (Primrec.nat_mul.comp Program.primrec_places (Primrec.const 3)) hc d hcd
-    refine Program.not_computable (hf.comp hc') fun a ↦ ?_
-    obtain ⟨n, D, d', h1, h2, h3⟩ := h' (Encodable.encode a)
-    rw [h2, hfd n d' h1, h3, h]
 
 end Tables
 end FiniteShadows

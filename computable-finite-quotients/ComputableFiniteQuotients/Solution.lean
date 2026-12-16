@@ -7,9 +7,9 @@ module
 public import ComputableFiniteQuotients.Answers
 
 /-!
-# Proof of the statement in `ComputableFiniteQuotients/Challenge.lean`
+# Proof of the main theorem
 
-The definitions are in `Defs.lean`, where the shared block repeats those of the Challenge byte for byte.
+The two parts of `main_result` are `problem_19` and `problem_6`.
 -/
 
 @[expose] public section

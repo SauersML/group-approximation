@@ -101,7 +101,7 @@ example (r : ℕ) : ByPresentations (fun i : Fin r => FreeGroup.of i) ∧
 example : ∃ (P : Subgroup (FreeGroup (Fin 2) × FreeGroup (Fin 2))) (r : ℕ) (g : Fin r → P),
     ¬ ByPresentations g ∧ ¬ ByTables g ∧ ¬ ByMarkedTables g := by
   obtain ⟨P, hP, h⟩ := exists_subgroup
-  haveI : Group.FG P := (Group.fg_iff_subgroup_fg P).mpr hP
+  have : Group.FG P := (Group.fg_iff_subgroup_fg P).mpr hP
   obtain ⟨r, f, hf⟩ := Group.fg_iff_exists_freeGroup_hom_surjective_fin.mp ‹Group.FG P›
   refine ⟨P, r, fun i => f (FreeGroup.of i), h r _ ?_⟩
   have h1 : f = FreeGroup.lift fun i => f (FreeGroup.of i) :=

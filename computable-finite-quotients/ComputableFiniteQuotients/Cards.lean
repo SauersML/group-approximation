@@ -98,10 +98,10 @@ theorem turn_flipAt (t : ℕ) : turn (flipAt (0 : Fin n)) (step n) t = flipAt (p
   refine Prod.ext rfl ?_
   by_cases h : p.1 = 0
   · have h' : p.1 + place n t = place n t := by rw [h, zero_add]
-    simp only [if_pos h, if_pos h']
+    simp only [ite_eq_left h, ite_eq_left h']
   · have h' : ¬ p.1 + place n t = place n t := fun e ↦
       h (add_right_cancel (e.trans (zero_add (place n t)).symm))
-    simp only [if_neg h, if_neg h']
+    simp only [ite_eq_right h, ite_eq_right h']
 
 omit [NeZero n] in
 /-- The turn at place `k` commutes with the exchange at place `i` exactly if the places
@@ -127,8 +127,8 @@ theorem commute_rot_flipAt_iff (k i : Fin n) :
     refine Prod.ext rfl ?_
     by_cases hp : p.1 = i
     · have hk : p.1 ≠ k := fun hk ↦ h (hp.symm.trans hk)
-      simp only [mark, if_pos hp, if_neg hk, add_zero]
-    · simp only [if_neg hp]
+      simp only [mark, ite_eq_left hp, ite_eq_right hk, add_zero]
+    · simp only [ite_eq_right hp]
 
 /-! ## The abelian group of all turns -/
 
@@ -172,16 +172,16 @@ theorem flipAt_mem (i : Fin n) : flipAt i ∈ Subgroup.normalizer (turns n) := b
       rot_apply]
     refine Prod.ext rfl ?_
     by_cases h : p.1 = i
-    · simp only [if_pos h]
+    · simp only [ite_eq_left h]
       exact neg_add p.2 (v p.1)
-    · simp only [if_neg h]
+    · simp only [ite_eq_right h]
   · rw [Equiv.Perm.mul_apply, Equiv.Perm.mul_apply, flipAt_apply, flipAt_apply, rot_apply,
       rot_apply]
     refine Prod.ext rfl ?_
     by_cases h : p.1 = i
-    · simp only [if_pos h]
+    · simp only [ite_eq_left h]
       rw [neg_add, neg_neg]
-    · simp only [if_neg h]
+    · simp only [ite_eq_right h]
 
 theorem step_mem : step n ∈ Subgroup.normalizer (turns n) := by
   refine mem_normalizer_turns _ (fun v x ↦ v (x - 1)) (fun v x ↦ v (x + 1))

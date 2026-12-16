@@ -251,9 +251,9 @@ theorem scale_injective (i : I) (a : ℕ) : Function.Injective (scale i a) := by
   have h1 := congrFun h j
   rw [scale_apply, scale_apply] at h1
   by_cases hj : j = i
-  · rw [if_pos hj, if_pos hj] at h1
+  · rw [ite_eq_left hj, ite_eq_left hj] at h1
     exact mul_left_cancel₀ (by omega : (a : ℤ) + 1 ≠ 0) h1
-  · rwa [if_neg hj, if_neg hj] at h1
+  · rwa [ite_eq_right hj, ite_eq_right hj] at h1
 
 theorem toMultiplicative_scale_injective (i : I) (a : ℕ) :
     Function.Injective (AddMonoidHom.toMultiplicative (scale i a)) := by
@@ -281,9 +281,9 @@ theorem scale_mul_single (i : I) (x : ℕ × ℕ) (S : I → ℤ) :
     (a₁ := scale i x.1 S + (Pi.single i (x.2 : ℤ) : I → ℤ)) (funext fun j ↦ ?_)
   rw [Pi.add_apply, scale_apply]
   by_cases h : j = i
-  · rw [h, if_pos rfl, Pi.single_eq_same, update_self]
+  · rw [h, ite_eq_left rfl, Pi.single_eq_same, update_self]
     rfl
-  · rw [if_neg h, Pi.single_eq_of_ne h, update_of_ne h, add_zero]
+  · rw [ite_eq_right h, Pi.single_eq_of_ne h, update_of_ne h, add_zero]
 
 theorem move_good {p p' : Q} {i : I} {x x' : ℕ × ℕ} {T : Set (Q × Multiplicative (I → ℤ))}
     (h : ∀ S : I → ℤ, (p, Multiplicative.ofAdd (update S i (act x (S i)))) ∈ T ↔
@@ -492,22 +492,22 @@ theorem isFinitelyPresented_int (I : Type) [Finite I] :
   refine Finite.induction_empty_option
     (P := fun I ↦ Group.IsFinitelyPresented (Multiplicative (I → ℤ))) ?_ ?_ ?_ I
   · intro α β e h
-    haveI : Group.IsFinitelyPresented (Multiplicative (α → ℤ)) := h
+    have : Group.IsFinitelyPresented (Multiplicative (α → ℤ)) := h
     let f : (α → ℤ) ≃+ (β → ℤ) :=
       { Equiv.arrowCongr e (Equiv.refl ℤ) with map_add' := fun _ _ ↦ rfl }
     exact Group.IsFinitelyPresented.equiv (AddEquiv.toMultiplicative f)
-  · haveI : Finite (Multiplicative (PEmpty.{1} → ℤ)) :=
+  · have : Finite (Multiplicative (PEmpty.{1} → ℤ)) :=
       inferInstanceAs (Finite (PEmpty.{1} → ℤ))
     infer_instance
   · intro α _ h
-    haveI : Group.IsFinitelyPresented (Multiplicative (α → ℤ)) := h
+    have : Group.IsFinitelyPresented (Multiplicative (α → ℤ)) := h
     let f : (Option α → ℤ) ≃+ ℤ × (α → ℤ) :=
       { toFun := fun S ↦ (S none, fun a ↦ S (some a))
         invFun := fun x o ↦ o.elim x.1 x.2
         left_inv := fun S ↦ funext fun o ↦ by cases o <;> rfl
         right_inv := fun _ ↦ rfl
         map_add' := fun _ _ ↦ rfl }
-    haveI : Group.IsFinitelyPresented (Multiplicative ℤ × Multiplicative (α → ℤ)) :=
+    have : Group.IsFinitelyPresented (Multiplicative ℤ × Multiplicative (α → ℤ)) :=
       ProductFinitePresentation.instProd
     exact Group.IsFinitelyPresented.equiv
       ((AddEquiv.toMultiplicative f).trans (MulEquiv.prodMultiplicative ℤ (α → ℤ))).symm
