@@ -35,10 +35,18 @@ van der Kallen, *Homology stability for linear groups*, Invent. Math. 60 (1980),
 `H^3(SL_(d+1)(R),A) -> H^3(SL_d(R),A)` is an isomorphism for `d >= 7`. The bound does not depend on `k`. Taking limits,
 `H^3_cts(K_(d+1),A) -> H^3_cts(K_d,A)` is an isomorphism for `d >= 7`, and the same holds for coefficients `Z_p`.
 
-**(2.2) Rational classes.** `H^3_cts(K_d,Z_p)` is a finitely generated `Z_p`-module, and
-`H^3_cts(K_d,Z_p) ⊗ Q_p = H^3(sl_d(Q_p),Q_p)`, naturally for homomorphisms of compact `p`-adic analytic groups (Lazard, *Groupes analytiques p-adiques*, Publ. Math. IHES 26 (1965); see Hill, Lemma 5). For `d >= 2` this space has
-dimension one (Hill, Lemma 6) and is spanned by the class of the cocycle `tr(X[Y,Z])`. The cocycle for `sl_(d+1)` restricts to the cocycle for `sl_d`. So
-restriction from `K_(d+1)` to `K_d` is an isomorphism on these spaces.
+**(2.2) Rational classes.** `H^3_cts(K_d,Z_p)` is a finitely generated `Z_p`-module, and `H^3_cts(K_d,Z_p) ⊗ Q_p = H^3_cts(K_d,Q_p)`. For `d >= 2` the space
+`H^3_cts(K_d,Q_p)` has dimension one, and restriction from `K_(d+1)` to `K_d` is an isomorphism on these spaces.
+
+This comes from Lazard's comparison with Lie algebra cohomology (*Groupes analytiques p-adiques*, Publ. Math. IHES 26 (1965), Chapter V). We use it in the form of Huber, Kings and
+Naumann, *Some complements to the Lazard isomorphism*, Compositio Math. 147 (2011), https://arxiv.org/abs/0904.3863 (theorem numbers as in the arXiv version).
+Let `U_d` be the kernel of `K_d -> SL_d(F_p)`. As `p` is odd, `U_d` satisfies the hypotheses of their Theorem 3.1.1 with `e = 1` (their Example 3.3.1), and its Lie algebra is
+`p sl_d(Z_p)`. So, by items (1) and (2) of that theorem, `H^i_cts(U_d,Q_p)` is isomorphic to `H^i(sl_d(Q_p),Q_p)`. By item (3) the isomorphism is natural for homomorphisms that respect the
+filtrations. The inclusion `U_d -> U_(d+1)` and the conjugations of `U_d` by elements of `K_d` are such homomorphisms.
+
+The space `H^3(sl_d(Q_p),Q_p)` has dimension one (Hill, Lemma 6) and is spanned by the class of the cocycle `tr(X[Y,Z])`. The cocycle for `sl_(d+1)` restricts to the cocycle for `sl_d`. So
+restriction from `U_(d+1)` to `U_d` is an isomorphism on `H^3_cts(.,Q_p)`. Conjugation by elements of `K_d` fixes the cocycle, because the trace is invariant. As `U_d` is normal of finite index in
+`K_d`, restriction identifies `H^3_cts(K_d,Q_p)` with the invariants of `K_d` in `H^3_cts(U_d,Q_p)`, and these are the whole space. This gives the statement.
 
 **(2.3)** There are classes `x_d` in `H^3_cts(K_d,Z_p)`, `d >= 3`, such that `x_(d+1)` restricts to `x_d`, no `x_d` is a torsion element, and `x_d` maps to `0` in
 `H^3(G_d,Z/p^j)` for all `d >= 3` and `j >= 1`.
