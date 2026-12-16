@@ -13,6 +13,8 @@ fields `X, Y` and all nonnegative test functions `f`. Here `R` is the distributi
 
 **The question it answers.** A conjecture of Gigli. That Alexandrov spaces satisfy the RCD condition was known (Petrunin; Zhang and Zhu; with the Sobolev theory of Kuwae, Machigashira and Shioya).
 
+**A step of the proof.** For the direction from the curvature bound to Alexandrov's comparison of triangles, the paper uses a theorem of a companion paper of OpenAI: `weak-hessian-bounds-hold-on-every-rcd-geodesic`.
+
 **What it gives us.** No page of ours uses the theorem yet.
 
 **What it leaves open.** Other reference measures: the paper stresses that the theorem is for the Hausdorff measure itself.

@@ -15,6 +15,9 @@ Let `N` bosons move on the flat torus of side `L` in dimension three, with energ
 
 where `u = L^(-3/2)` is the constant function of norm one.
 
+**At temperature zero,** an earlier paper: OpenAI, [*Ground-state condensation in the dilute hard-sphere gas*](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Ground-state-condensation-in-the-dilute-hard-sphere-gas-September-24-2026/paper.pdf), 24 September 2026, Theorem 1.1. There are absolute constants `e_0 > 0` and `c_0 > 0` such that for `rho a^3 < e_0` and every choice of ground states, also complex ones, the same lower limit is at least `c_0`.
+OpenAI's list names a Lean proof of this theorem ([scope page](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/267.md), statement file `HardSphere.lean`), which we did not run. For the ground states a later paper has, according to its abstract, the leading term of the share outside the condensate, `8/(3√π) · √(rho a^3)`, for density tending to zero after the volume tends to infinity: OpenAI, [*Quantum Depletion and Momentum Distribution in the Dilute Hard-Sphere Bose Gas*](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Quantum-Depletion-and-Momentum-Distribution-in-the-Dilute-Hard-Sphere-Bose-Gas-October-5-2026/Quantum-Depletion-in-the-Dilute-Hard-Sphere-Bose-Gas.pdf), 5 October 2026.
+
 **What it does not say.** It does not determine the temperature at which the condensate disappears, and not the size of the condensate. The density must be small.
 
 Source: OpenAI, *Bose-Einstein condensation at positive temperature in the dilute hard-sphere gas*, 5 October 2026, https://github.com/openai/math/tree/main/preprints/Bose-Einstein-condensation-at-positive-temperature-in-the-dilute-hard-sphere-gas-October-5-2026
