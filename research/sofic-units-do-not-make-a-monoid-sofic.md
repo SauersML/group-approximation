@@ -10,6 +10,8 @@ distinct_from:
 **Definition** (Ceccherini-Silberstein and Coornaert; Kambites). A monoid `M` is *sofic* if for every finite `K ⊆ M` and `ε > 0` there are a nonempty finite set `Y` and maps `f_m : Y -> Y`, `m ∈ M`, with `f_1 = id`, such that `f_g(f_h(y)) = f_{gh}(y)` for at least `(1 − ε)|Y|` points `y`, for `g, h ∈ K`, and `f_g(y) = f_h(y)` for at most `ε|Y|` points, for
 `g ≠ h` in `K`. This is left soficity. `M` is right sofic if the opposite monoid is sofic.
 
+This is Kambites' form. Ceccherini-Silberstein and Coornaert (Definitions 3.1 and 3.2) ask only that `f_1(y) = y` for at least `(1 − ε)|Y|` points `y`. Both forms define the same monoids: take a model in their sense for `K` and `ε/3`, and replace `f_1` by the identity. If `g = 1` or `h = 1`, then `f_g(f_h(y)) = f_{gh}(y)` now holds for all `y`. Otherwise `f_g` and `f_h` are unchanged and only `f_{gh}` may have changed, on at most `ε|Y|/3` points. For `g ≠ h`, at most one of `f_g`, `f_h` has changed.
+
 **Statement.** Let `Γ < G` be a pair of Kun and Thom (`kun-thom-nonsofic-wreath`, Theorem E), and let `X = Γ\G` be the set of right cosets `Γg`, on which `G` acts from the right. Let `M = G ⊔ X` with the product of `G` and
 
     x·g = xg,    g·x = x,    x·y = y      (g ∈ G, x, y ∈ X).
