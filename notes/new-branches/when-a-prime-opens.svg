@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" font-family="Helvetica, Arial, sans-serif" role="img"><title>A finite change touches only finitely many primes</title>
+<rect width="1200" height="430" fill="#ffffff"/>
+<text x="30.0" y="34.0" font-size="17" fill="#2d3748" text-anchor="start" font-weight="700">A subgroup of finite index</text>
+<text x="30.0" y="57.0" font-size="13.5" fill="#2d3748" text-anchor="start">few primes are touched, but one of them can open into anything</text>
+<rect x="70" y="90" width="630" height="40" rx="20" fill="#f7fafc" stroke="#e2e8f0"/>
+<rect x="70" y="270" width="630" height="40" rx="20" fill="#f7fafc" stroke="#e2e8f0"/>
+<text x="48.0" y="115.0" font-size="17" fill="#2d3748" text-anchor="middle" font-weight="700">G</text>
+<text x="48.0" y="295.0" font-size="17" fill="#2d3748" text-anchor="middle" font-weight="700">H</text>
+<line x1="100.0" y1="119.0" x2="100.0" y2="281.0" stroke="#a0aec0" stroke-width="1.4"/>
+<circle cx="100.0" cy="110.0" r="5.5" fill="#2b6cb0"/>
+<circle cx="100.0" cy="290.0" r="5.5" fill="#2b6cb0"/>
+<line x1="146.0" y1="119.0" x2="146.0" y2="281.0" stroke="#a0aec0" stroke-width="1.4"/>
+<circle cx="146.0" cy="110.0" r="5.5" fill="#2b6cb0"/>
+<circle cx="146.0" cy="290.0" r="5.5" fill="#2b6cb0"/>
+<line x1="400.0" y1="119.0" x2="400.0" y2="281.0" stroke="#a0aec0" stroke-width="1.4"/>
+<circle cx="400.0" cy="110.0" r="5.5" fill="#2b6cb0"/>
+<circle cx="400.0" cy="290.0" r="5.5" fill="#2b6cb0"/>
+<line x1="446.0" y1="119.0" x2="446.0" y2="281.0" stroke="#a0aec0" stroke-width="1.4"/>
+<circle cx="446.0" cy="110.0" r="5.5" fill="#2b6cb0"/>
+<circle cx="446.0" cy="290.0" r="5.5" fill="#2b6cb0"/>
+<line x1="600.0" y1="119.0" x2="600.0" y2="281.0" stroke="#a0aec0" stroke-width="1.4"/>
+<circle cx="600.0" cy="110.0" r="5.5" fill="#2b6cb0"/>
+<circle cx="600.0" cy="290.0" r="5.5" fill="#2b6cb0"/>
+<line x1="634.0" y1="119.0" x2="634.0" y2="281.0" stroke="#a0aec0" stroke-width="1.4"/>
+<circle cx="634.0" cy="110.0" r="5.5" fill="#2b6cb0"/>
+<circle cx="634.0" cy="290.0" r="5.5" fill="#2b6cb0"/>
+<line x1="656.0" y1="119.0" x2="656.0" y2="281.0" stroke="#a0aec0" stroke-width="1.4"/>
+<circle cx="656.0" cy="110.0" r="5.5" fill="#2b6cb0"/>
+<circle cx="656.0" cy="290.0" r="5.5" fill="#2b6cb0"/>
+<line x1="670.0" y1="119.0" x2="670.0" y2="281.0" stroke="#a0aec0" stroke-width="1.4"/>
+<circle cx="670.0" cy="110.0" r="5.5" fill="#2b6cb0"/>
+<circle cx="670.0" cy="290.0" r="5.5" fill="#2b6cb0"/>
+<line x1="679.0" y1="119.0" x2="679.0" y2="281.0" stroke="#a0aec0" stroke-width="1.4"/>
+<circle cx="679.0" cy="110.0" r="5.5" fill="#2b6cb0"/>
+<circle cx="679.0" cy="290.0" r="5.5" fill="#2b6cb0"/>
+<line x1="685.0" y1="119.0" x2="685.0" y2="281.0" stroke="#a0aec0" stroke-width="1.4"/>
+<circle cx="685.0" cy="110.0" r="5.5" fill="#2b6cb0"/>
+<circle cx="685.0" cy="290.0" r="5.5" fill="#2b6cb0"/>
+<line x1="272.0" y1="122.0" x2="272.0" y2="170.0" stroke="#dd6b20" stroke-width="1.8"/>
+<line x1="272.0" y1="170.0" x2="205.3" y2="210.0" stroke="#dd6b20" stroke-width="1.5"/>
+<line x1="205.3" y1="210.0" x2="183.1" y2="250.0" stroke="#dd6b20" stroke-width="1.5"/>
+<line x1="183.1" y1="250.0" x2="175.7" y2="290.0" stroke="#dd6b20" stroke-width="1.5"/>
+<circle cx="175.7" cy="290.0" r="2.6" fill="#dd6b20"/>
+<line x1="183.1" y1="250.0" x2="190.5" y2="290.0" stroke="#dd6b20" stroke-width="1.5"/>
+<circle cx="190.5" cy="290.0" r="2.6" fill="#dd6b20"/>
+<line x1="205.3" y1="210.0" x2="227.6" y2="250.0" stroke="#dd6b20" stroke-width="1.5"/>
+<line x1="227.6" y1="250.0" x2="220.1" y2="290.0" stroke="#dd6b20" stroke-width="1.5"/>
+<circle cx="220.1" cy="290.0" r="2.6" fill="#dd6b20"/>
+<line x1="227.6" y1="250.0" x2="235.0" y2="290.0" stroke="#dd6b20" stroke-width="1.5"/>
+<circle cx="235.0" cy="290.0" r="2.6" fill="#dd6b20"/>
+<line x1="272.0" y1="170.0" x2="338.7" y2="210.0" stroke="#dd6b20" stroke-width="1.5"/>
+<line x1="338.7" y1="210.0" x2="316.4" y2="250.0" stroke="#dd6b20" stroke-width="1.5"/>
+<line x1="316.4" y1="250.0" x2="309.0" y2="290.0" stroke="#dd6b20" stroke-width="1.5"/>
+<circle cx="309.0" cy="290.0" r="2.6" fill="#dd6b20"/>
+<line x1="316.4" y1="250.0" x2="323.9" y2="290.0" stroke="#dd6b20" stroke-width="1.5"/>
+<circle cx="323.9" cy="290.0" r="2.6" fill="#dd6b20"/>
+<line x1="338.7" y1="210.0" x2="360.9" y2="250.0" stroke="#dd6b20" stroke-width="1.5"/>
+<line x1="360.9" y1="250.0" x2="353.5" y2="290.0" stroke="#dd6b20" stroke-width="1.5"/>
+<circle cx="353.5" cy="290.0" r="2.6" fill="#dd6b20"/>
+<line x1="360.9" y1="250.0" x2="368.3" y2="290.0" stroke="#dd6b20" stroke-width="1.5"/>
+<circle cx="368.3" cy="290.0" r="2.6" fill="#dd6b20"/>
+<line x1="500.0" y1="122.0" x2="525.0" y2="281.0" stroke="#dd6b20" stroke-width="1.8"/>
+<line x1="550.0" y1="122.0" x2="525.0" y2="281.0" stroke="#dd6b20" stroke-width="1.8"/>
+<circle cx="525.0" cy="290.0" r="5.5" fill="#dd6b20"/>
+<circle cx="272.0" cy="110.0" r="5.5" fill="#dd6b20"/>
+<circle cx="272.0" cy="110.0" r="12" fill="none" stroke="#dd6b20" stroke-width="2.2"/>
+<circle cx="500.0" cy="110.0" r="5.5" fill="#dd6b20"/>
+<circle cx="500.0" cy="110.0" r="12" fill="none" stroke="#dd6b20" stroke-width="2.2"/>
+<circle cx="550.0" cy="110.0" r="5.5" fill="#dd6b20"/>
+<circle cx="550.0" cy="110.0" r="12" fill="none" stroke="#dd6b20" stroke-width="2.2"/>
+<text x="272.0" y="332.0" font-size="13.5" fill="#dd6b20" text-anchor="middle" font-weight="700">one prime opens</text>
+<text x="272.0" y="350.0" font-size="13" fill="#2d3748" text-anchor="middle">here into a Cantor set</text>
+<text x="525.0" y="332.0" font-size="13.5" fill="#dd6b20" text-anchor="middle" font-weight="700">two primes melt</text>
+<text x="525.0" y="350.0" font-size="13" fill="#2d3748" text-anchor="middle">into one</text>
+<line x1="738.0" y1="24.0" x2="738.0" y2="400.0" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="770.0" y="34.0" font-size="17" fill="#2d3748" text-anchor="start" font-weight="700">A quotient by a finite group</text>
+<text x="770.0" y="57.0" font-size="13.5" fill="#2d3748" text-anchor="start">few points change, on both sides</text>
+<rect x="820" y="90" width="350" height="40" rx="20" fill="#f7fafc" stroke="#e2e8f0"/>
+<rect x="820" y="270" width="350" height="40" rx="20" fill="#f7fafc" stroke="#e2e8f0"/>
+<text x="792.0" y="115.0" font-size="17" fill="#2d3748" text-anchor="middle" font-weight="700">G</text>
+<text x="790.0" y="295.0" font-size="15" fill="#2d3748" text-anchor="middle" font-weight="700">G/N</text>
+<line x1="846.0" y1="119.0" x2="846.0" y2="281.0" stroke="#a0aec0" stroke-width="1.4"/>
+<circle cx="846.0" cy="110.0" r="5.5" fill="#2b6cb0"/>
+<circle cx="846.0" cy="290.0" r="5.5" fill="#2b6cb0"/>
+<line x1="886.0" y1="119.0" x2="886.0" y2="281.0" stroke="#a0aec0" stroke-width="1.4"/>
+<circle cx="886.0" cy="110.0" r="5.5" fill="#2b6cb0"/>
+<circle cx="886.0" cy="290.0" r="5.5" fill="#2b6cb0"/>
+<line x1="1056.0" y1="119.0" x2="1056.0" y2="281.0" stroke="#a0aec0" stroke-width="1.4"/>
+<circle cx="1056.0" cy="110.0" r="5.5" fill="#2b6cb0"/>
+<circle cx="1056.0" cy="290.0" r="5.5" fill="#2b6cb0"/>
+<line x1="1096.0" y1="119.0" x2="1096.0" y2="281.0" stroke="#a0aec0" stroke-width="1.4"/>
+<circle cx="1096.0" cy="110.0" r="5.5" fill="#2b6cb0"/>
+<circle cx="1096.0" cy="290.0" r="5.5" fill="#2b6cb0"/>
+<line x1="1122.0" y1="119.0" x2="1122.0" y2="281.0" stroke="#a0aec0" stroke-width="1.4"/>
+<circle cx="1122.0" cy="110.0" r="5.5" fill="#2b6cb0"/>
+<circle cx="1122.0" cy="290.0" r="5.5" fill="#2b6cb0"/>
+<line x1="1138.0" y1="119.0" x2="1138.0" y2="281.0" stroke="#a0aec0" stroke-width="1.4"/>
+<circle cx="1138.0" cy="110.0" r="5.5" fill="#2b6cb0"/>
+<circle cx="1138.0" cy="290.0" r="5.5" fill="#2b6cb0"/>
+<line x1="1148.0" y1="119.0" x2="1148.0" y2="281.0" stroke="#a0aec0" stroke-width="1.4"/>
+<circle cx="1148.0" cy="110.0" r="5.5" fill="#2b6cb0"/>
+<circle cx="1148.0" cy="290.0" r="5.5" fill="#2b6cb0"/>
+<line x1="1155.0" y1="119.0" x2="1155.0" y2="281.0" stroke="#a0aec0" stroke-width="1.4"/>
+<circle cx="1155.0" cy="110.0" r="5.5" fill="#2b6cb0"/>
+<circle cx="1155.0" cy="290.0" r="5.5" fill="#2b6cb0"/>
+<line x1="971.0" y1="122.0" x2="948.0" y2="281.0" stroke="#dd6b20" stroke-width="1.8"/>
+<circle cx="948.0" cy="290.0" r="5.5" fill="#dd6b20"/>
+<line x1="971.0" y1="122.0" x2="994.0" y2="281.0" stroke="#dd6b20" stroke-width="1.8"/>
+<circle cx="994.0" cy="290.0" r="5.5" fill="#dd6b20"/>
+<circle cx="971.0" cy="110.0" r="5.5" fill="#dd6b20"/>
+<circle cx="971.0" cy="110.0" r="12" fill="none" stroke="#dd6b20" stroke-width="2.2"/>
+<text x="971.0" y="332.0" font-size="13.5" fill="#dd6b20" text-anchor="middle" font-weight="700">one prime splits</text>
+<text x="971.0" y="350.0" font-size="13" fill="#2d3748" text-anchor="middle">into finitely many</text>
+<text x="30.0" y="396.0" font-size="13.5" fill="#2d3748" text-anchor="start">Each dot is a prime. Blue: the same prime above and below. Orange: touched by the change.</text>
+</svg>
