@@ -6,8 +6,9 @@ title: Import Corollary C and the remark after it from Thom's preprint arXiv:261
 target: thom-deligne-extensions-nonsofic-in-genus-at-least-5
 requires: []
 ---
-Citation import, at statement level. The PDF of arXiv:2612.24298v1 was read in full on 2026-12-15. The proof was read once, not checked line by
-line, so this route is as reliable as an unrefereed preprint.
+Citation import, at statement level. The PDF of arXiv:2612.24298v1 was read in full on 2026-12-15. AI agents then read the proof in parts and
+found no gap; what was read, and what was not, is in `notes/ga-open/thom-2612-24298-proof-check.md`.
+The paper is not refereed, so this route is as reliable as an unrefereed preprint.
 
 Verbatim, p. 2: "Our second application concerns the inverse image E_g of Sp(2g, Z) in the universal covering group of Sp(2g, R). Write Z for the
 infinite cyclic kernel of the projection onto Sp(2g, Z)."

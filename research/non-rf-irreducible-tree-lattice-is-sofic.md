@@ -35,7 +35,7 @@ kernels (`matrix-type-bmw-lattices-are-sofic`, item 3). They are explicit and ex
 
 **What the Cayley graph alone can say.** `Gamma_q` has the product of two regular trees as an unlabelled Cayley graph, which is a limit of finite graphs. The proof here does not use this. Timar,
 *Approximating Cayley diagrams versus Cayley graphs*, https://arxiv.org/abs/1103.4968, asks in Question 2 whether one such Cayley graph forces soficity. A positive answer would make every lattice that acts simply transitively on the vertices of a product of two
-regular trees sofic. If a theorem of Thom holds (https://arxiv.org/abs/2612.24298, 15 December 2026, not refereed and not checked by us), the answer is negative and the route through a general positive answer is closed: see
+regular trees sofic. If a theorem of Thom holds (https://arxiv.org/abs/2612.24298, 15 December 2026, not refereed; AI agents read the proof and found no gap, see `notes/ga-open/thom-2612-24298-proof-check.md`), the answer is negative and the route through a general positive answer is closed: see
 `soficity-not-visible-in-unlabelled-cayley-graphs`. Whether the product of two trees in particular forces soficity stays open. Also if
 Thom's theorem holds, uniform lattices in one locally compact group can differ in soficity. The proof for `Gamma_q` uses the map onto `Z^2`, which virtually simple lattices do not
 have, so it says nothing about them.
