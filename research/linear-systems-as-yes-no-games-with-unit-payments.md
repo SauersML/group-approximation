@@ -25,7 +25,7 @@ and let `F = Σ_e Σ_a τ(Y_ea T_ea)`. This is a yes/no game with `n + 4m` quest
 3. *(With numbers.)* If `F ≥ 8m - η`, then for every equation `|X_jX_k - sX_i|_2^2 ≤ 90η`, where `|A|_2 = τ(A*A)^{1/2}`. The same holds for the other two ways to solve the equation for one variable.
 4. The linear system with 414 equations in 379 variables in `linear-system-of-232-equations-separates-quantum-models` gives a yes/no game with `379 + 4·414 = 2035` questions and all nonzero payments `±1` for which `v_fin < v_inf = 3312`.
 
-**What is not said.** There is no number for `v_inf - v_fin` in 4, because there is none for the linear system. Item 4 rests on the theorem of this project that Brin's group `2V` has no matrix models. It has a proof in Lean, but no outside expert has checked it.
+**A number for the gap in 4** is in `explicit-gap-for-linear-systems-from-2v`: `v_fin ≤ 3312 - 10^-900`. Item 4 as it stands here rests on the theorem of this project that Brin's group `2V` has no matrix models. It has a proof in Lean, but no outside expert has checked it.
 
 So a margin for a linear system becomes a margin for its yes/no game: if symmetries in matrices always leave some equation with `|X_jX_k - sX_i|_2^2 ≥ ε`, then `v_fin ≤ 8m - ε/90`.
 

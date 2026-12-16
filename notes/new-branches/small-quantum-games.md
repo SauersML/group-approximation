@@ -56,15 +56,14 @@ Without biases nothing happens: if all `b_i = 0`, then `v_fin = v_inf` (Tsirelso
 |---|---|---|
 | Ji, Natarajan, Vidick, Wright, Yuen, arXiv:2001.04383 | one game; the authors expect at most `10^20` questions, not proved | 1 against at most 1/2 |
 | Gao, Yu, Zhi, arXiv:2610.10248 | linear system: 1,417,152 equations, 1,889,684 variables, three per equation; checked in Lean | infinite value 1; the finite value is below 1 by at least `2^(-2^50003)` |
-| `linear-system-of-232-equations-separates-quantum-models`, from Brin's group `2V` | linear system: 232 equations, 191 variables, three or four per equation; or 414 and 379 with three per equation | infinite value 1, finite value below 1; no number given |
-| `linear-systems-as-yes-no-games-with-unit-payments`, from the same system | a yes/no game with 2035 questions, written down, all payments `±1` | no number given |
-| `linear-system-of-232-equations-separates-quantum-models` | linear system: 232 equations, 191 variables, three or four per equation (or 414 and 379 with three per equation) | infinite value 1; the finite value is below 1, but there is no number |
+| `linear-system-of-232-equations-separates-quantum-models`, from Brin's group `2V` | linear system: 232 equations, 191 variables, three or four per equation; or 414 and 379 with three per equation | infinite matrices solve it; for finite ones of any size the error is at least `10^-440` (`explicit-gap-for-linear-systems-from-2v`) |
+| `linear-systems-as-yes-no-games-with-unit-payments`, from the same system | a yes/no game with 2035 questions, written down, all payments `±1` | infinite value 3312, finite value at most `3312 - 10^-900` (same page) |
 | Wang, Zhi, arXiv:2610.01536 | polynomial in 6 variables, 33 monomials, degree 72 | large, but with enormous coefficients |
 | J. Wang, arXiv:2611.02604 | quadratic polynomial in 214 variables, hence a yes/no game | the same |
 | Gao, Yu, Zhi, arXiv:2612.09484 | a yes/no game with eight questions exists; checked in Lean | no number given |
 | Cleve, Culf, Taller, arXiv:2607.06876 | yes/no games, not explicit | a fixed constant (our reading of their undecidability theorem) |
 
-The two rows from `2V` are results of this project, each read by one AI referee. They rest on our theorem that `2V` has no matrix models, which is proved in Lean but which no outside expert has checked. The sister page [few-questions-few-equations.md](few-questions-few-equations.md) tells how that list of equations works.
+The two rows from `2V` are results of this project, each read by one AI referee and by no outside expert. The numbers come from a proof of our own that counts how often each equation is used; so `δ(2035) ≥ 10^-904`. This is tiny, but it is a number, for a game that fits on a few pages. The sister page [few-questions-few-equations.md](few-questions-few-equations.md) tells how that list of equations works.
 
 So today a game has either few questions or a gap one could see, never both. If the players may give long answers and only perfect play counts, three questions for one player and four for the other are enough (`three-by-four-questions-capture-synchronous-games`). Fu, Miller and Slofstra (arXiv:2101.11087) prove that for some fixed numbers of questions and answers no algorithm decides which correlations are quantum.
 
@@ -74,7 +73,7 @@ Brin's group `2V` swaps pieces of Cantor squares, and matrices cannot imitate it
 
 - *Size:* one player gets one of 232 equations and answers with one of at most 8 assignments, the other gets one of 191 variables and answers yes or no. This is not a yes/no game in the sense of this page, because the first player's answers are longer.
 - *Infinite strategy:* perfect, in the group von Neumann algebra of `2V`.
-- *Gap:* positive, without a number. The proof for `2V` is by contradiction.
+- *Gap:* explicit. Matrices of any size solve the equations at best up to an error of `10^-440` (`explicit-gap-for-linear-systems-from-2v`).
 - *Fewer questions:* the same equations give a game with three and four questions and about 17 million possible answers.
 
 Exact statements are in `linear-system-of-232-equations-separates-quantum-models`. The page for general readers is [few-questions-few-equations.md](few-questions-few-equations.md).
@@ -84,7 +83,7 @@ Exact statements are in `linear-system-of-232-equations-separates-quantum-models
 1. **Can five yes/no questions separate?** (`five-yes-no-questions-do-not-need-infinity`) If not, what about six and seven? Gao, Yu and Zhi mention a proposed argument for six that they had not yet verified.
 2. **Is the gem tame? Is the domino? Is `K_4` with one subdivided edge?** These are the smallest open graphs. In all three several independent currents can flow.
 3. **Can the three pair laws of three symmetries always be copied by matrices?** (`pair-laws-of-three-symmetries-have-matrix-models`) This is Horn's problem for products. If yes, every graph without a `K_4` minor is tame.
-4. **A game with at most 1000 questions and a gap of at least 1/1000** (`yes-no-game-with-few-questions-and-visible-gap`). How does `δ(n)` grow?
+4. **A game with at most 1000 questions and a gap of at least 1/1000** (`yes-no-game-with-few-questions-and-visible-gap`). Today we have 2035 questions and `10^-900`. How does `δ(n)` grow?
 5. **One graph on the forbidden list.** Any single minimal graph that is not tame, with a proof.
 
 ## Who can use this
@@ -102,4 +101,4 @@ The bounds 5 and 8 are due to Gao, Yu and Zhi (arXiv:2612.09484). The equivalenc
 
 - The gem, the domino and other graphs of treewidth two: see the sections Attempts of `yes-no-games-without-k4-gem-domino-minor-are-tame` and `yes-no-games-tame-graphs-are-minor-closed`.
 - Five questions by the growth of an algebra, with random coefficients: the computed numbers grow exponentially, so the method that works for four questions does not seem to carry over. See the section Attempts of `five-yes-no-questions-do-not-need-infinity`.
-- An explicit gap from the group in `lamp-rooms-group-has-no-matrix-imitation`: its proof gives an inequality for matrices of every size, but we have not yet computed the constant or counted the questions.
+- An explicit gap from the group in `lamp-rooms-group-has-no-matrix-imitation`: we used its proof, but for Brin's group `2V`, where a short list of equations was at hand. See `explicit-gap-for-linear-systems-from-2v`. For the lamp group itself we have not counted anything.

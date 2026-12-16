@@ -4,7 +4,7 @@ Short invitations to new questions that came out of this project.
 
 | File | What it is |
 |---|---|
-| [small-quantum-games.md](small-quantum-games.md) | How many yes/no questions does infinity need? The smallest game in which infinitely much entanglement beats every finite amount has 5, 6, 7 or 8 questions (a theorem of Gao, Yu and Zhi). Which questions have to be asked together? |
+| [small-quantum-games.md](small-quantum-games.md) | How many yes/no questions does infinity need? The smallest game in which infinitely much entanglement beats every finite amount has 5, 6, 7 or 8 questions (a theorem of Gao, Yu and Zhi). With 2035 questions there is one that is written down, with a number for the margin. Which questions have to be asked together? |
 | [price.pdf](price.pdf), [price.tex](price.tex), [corners.tex](corners.tex) | **The price of copying.** How many letters does a group need to do the same thing in N places at once? Two pages with pictures: the question, why some spaces force a price, why cheap copies matter for imitation by matrices, and five open questions |
 | [degrees-of-approximability.md](degrees-of-approximability.md) | If finite things cannot imitate a group, what else is needed? |
 | [the-wall-at-exponent-two.md](the-wall-at-exponent-two.md) | When can one program solve the word problem for all groups of a kind? |
