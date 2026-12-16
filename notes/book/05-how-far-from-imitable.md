@@ -59,6 +59,8 @@ Not all kinds of imitation see the same. Compare permutations (sofic), matrices 
 
 So "cannot be imitated" is not one property. The kinds of imitation form a web and not a ladder.
 
+**A clock.** Here is one place where permutations and matrices part. Let $z$ be an element of infinite order in a group $E$ that commutes with everything. Think of it as the hand of a clock that never comes back. Add the rule $z^n = 1$, and the hand comes back after $n$ steps; call this group $E_n$. A matrix can turn by any angle, and by different angles in different blocks. So one can sort an imitation of $E$ by the angles by which $z$ turns, and the block with the right angle gives an imitation of $E_n$ (an idea of Thom). *Hence $E$ is hyperlinear exactly if all $E_n$ are* **[written here]** ([page](../../research/lifts-of-hyperbolic-groups-hyperlinear-or-sofic.md)). A permutation has no angle, and for "sofic" this is false: *there is a group $E$ with exact finite pictures for which no $E_n$ is sofic* **[written here]**, from a preprint of [Burton and Juschenko](https://arxiv.org/abs/2612.02968) **[preprint]** (same page).
+
 ## 5.4 Imitation with an oracle
 
 Now let the finite system have help from a group $H$. Take $n$ points. A move permutes the points, and each arrow of the permutation carries a label from $H$. If two moves follow each other, the labels are multiplied, the later one on the left. A move *does nothing* at a point only if the arrow returns to the point and its label is 1. All moves form a group, written $H \wr \mathrm{Sym}(n)$. The distance of two moves is the share of points at which they differ, in the arrow or in the label.
