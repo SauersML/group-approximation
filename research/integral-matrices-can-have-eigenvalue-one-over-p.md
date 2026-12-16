@@ -29,12 +29,14 @@ An integer matrix cannot have the eigenvalue 1/2: a rational root of a monic int
 
 **Corollary (a test for direct finiteness).** If every square matrix over `Z[C_l wr H]` that is the identity modulo `p` is injective on `l^2`, for one prime `l != p`, then `F_p[H]` is stably finite.
 
+**Earlier record for `p = 2`.** The eigenvalue 1/2 was there before this page: R. Sharma, *An integral self-adjoint group-ring element with eigenvalue 1/2: counterexamples to Thom's conjectures on integer operators*, https://doi.org/10.5281/zenodo.25227757, 15 December 2026; this page is from 16 December. From the same theorem of OpenAI, its Theorem A gives for every `eps > 0` a finitely presented group `G` and a single self-adjoint element of `Z[G]` whose spectral measure has mass greater than `1 - eps` at 1/2. For `p = 2` this is more than item 2. Its Remark 9.2 sketches item 1 for `p = 2`, `l = 3`, `k = 1`. Its Theorem B (iii) gives self-adjoint matrices over torsion-free groups with an atom at 1/2; it rests on a further preprint of OpenAI (4 October 2026). Not found in that record: odd primes, the powers `p^(-k)` with one `theta` for all `k`, and item 3. Its text was read for this note; its proofs were not checked.
+
 **Input and credit.** Item 2 uses that `F_p[H]` is not directly finite for some `H`: OpenAI (September 2026), Jaikin-Zapirain (https://arxiv.org/abs/2611.08268) and Mghirbi–Douglas (https://arxiv.org/abs/2611.04599), see `direct-finiteness-fails-in-every-positive-char`. Steps 1 to 3 of the proof, the projection of trace `d + theta` and its factorization through `d` columns modulo `p^k`, are OpenAI's, from *A Counterexample to the Group-Ring Determinant Conjecture* (Proposition 2.2 and Lemma 3.1, for `p = 2` and `l = 3`; other primes are a small adaptation). The step added here is short: make the factorization self-adjoint, subtract it, divide by `p^k`, and count dimensions.
 
-**Where we looked.** On 2026-12-16: this graph, the web and arXiv for a non-integral or rational eigenvalue of an integral group-ring matrix, and the text of OpenAI's determinant paper and of Jaikin-Zapirain's note. No earlier statement was found. This is not a priority claim.
+**Where we looked.** On 2026-12-16: this graph, the web and arXiv for a non-integral or rational eigenvalue of an integral group-ring matrix, and the text of OpenAI's determinant paper and of Jaikin-Zapirain's note. No earlier statement was found. A later search on the same day found Sharma's record, see above. This is not a priority claim.
 
 **What does not follow.**
-- Nothing for torsion-free groups: `G` has elements of order `l`.
+- Nothing for torsion-free groups from the construction here: `G` has elements of order `l`. For matrices and `p = 2` see Sharma's Theorem B (iii), named above.
 - No transcendental eigenvalue and no unequal conjugate multiplicities.
 - No failure of Lück's approximation theorem for kernel dimensions. For fixed `G` the eigenvalue `p^(-k)` tends to `0` with multiplicity at least `theta`, but the matrices `N_k` are infinitely many different ones: they cannot all have bounded coefficients and supports in one finite subset of `G`.
 - Nothing about hyperlinearity of `G`.
