@@ -100,3 +100,40 @@ generated groups is bilipschitz. So the line of equivalences at the beginning ho
 `G = P × P'` is bilipschitz equivalent to `G × Z`. By induction it is bilipschitz equivalent
 to `G × Z^n` for all `n`. The groups `G` and `G × Z` are not isomorphic, since the ranks of
 their abelianizations are finite and differ by 1. ∎
+
+## 5. What else can be swallowed
+
+This section was added after the reading. Only the author has checked it, and the theorem in
+section 4 does not use it. All groups here are finitely generated, and `~` now means
+quasi-isometric. We say that `H` *can be swallowed* if `G ~ G × H` for some finitely generated `G`.
+
+**The rule.** If `H × L` and `L` can be swallowed, then `H` can be swallowed. Let
+`G_1 ~ G_1 × H × L` and `G_2 ~ G_2 × L`, and put `G = G_1 × G_2`. Then
+
+`G × H ~ G_1 × H × (G_2 × L) ≅ (G_1 × H × L) × G_2 ~ G`.
+
+If `H` and `L` can be swallowed, then so can `H × L`, by the same `G`. And only the
+quasi-isometry class of `H` matters. The theorem is the case `H = Z`, `L = T`, since
+`T × Z ~ T~`. So every finitely generated abelian group can be swallowed.
+
+**Algebra alone cannot do it.** A group `K` is *equationally noetherian* if every system of
+equations in finitely many variables over `K`, without constants, is equivalent to a finite part
+of it. Linear groups over a field have this property (Bryant; Baumslag, Myasnikov and
+Remeslennikov, *Algebraic geometry over groups I*).
+
+*Let `G` be finitely generated and `θ = (α, β) : G → G × H` surjective, for example an
+isomorphism. Then every homomorphism `f` from `H` to an equationally noetherian group `K` is
+trivial.*
+
+*Proof.* Let `K_n` be the kernel of `α^n`. These groups increase with `n`. The homomorphisms from
+`G` to `K` that are trivial on the union of all `K_n` are the solutions of a system of equations,
+with one variable for each generator of `G`. A finite part of it lies in one `K_n`. So every
+homomorphism `G → K` that is trivial on `K_n` is trivial on `K_{n+1}`. Take `f β α^n`. It is trivial
+on `K_n`. As `α` is surjective, `α^n(K_{n+1}) = ker α`, and `β(ker α) = H` because `θ` is surjective.
+So `f(H) = 1`. ∎
+
+So a group `H` with `G ≅ G × H` has no nontrivial linear representation and no nontrivial finite
+quotient. The group `Z` has both, and still a space can swallow it.
+
+**What we do not know.** Can the free group of rank 2 be swallowed, or the Heisenberg group? Is
+there a finitely generated group that cannot be swallowed at all?

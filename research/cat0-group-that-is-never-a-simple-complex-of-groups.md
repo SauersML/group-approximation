@@ -48,6 +48,10 @@ the three lines that are needed. An earlier version of this page counted the fir
 sentence as answered by us. That was wrong. The complex of groups that belongs to the
 action in part 1 is one more example.
 
+**The last question stands, but narrowly.** Once one has the simple groups of Burger and
+Mozes and the gluing theorem, the answer takes about fifteen lines. The step that is ours
+is the element of order 2 in `Γ / Tor(Γ)`, which Theorem 1 forbids for simple complexes.
+
 **What stays open here.** The negatively curved case with compact `Y`. The group of any
 such example is a hyperbolic group that is not residually finite: a residually finite
 hyperbolic group is virtually torsion-free, and then some finite cover has only trivial

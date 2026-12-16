@@ -13,6 +13,7 @@ proof is this shorter one: remark 1 became section 1 and the end of section 2, L
 became Lemma 2, and section 3 is unchanged except for the names. The author has checked remark 1
 by hand. The reader says that remark 1 was checked with the same care as the draft. The printed text
 itself was not read again. Remarks 3 to 6 were used as well. The sketch in remark 2 is not used.
+Section 5 of the proof was added later. The reader has not seen it, and the verdict does not cover it.
 
 Queries of the author: "finitely generated group G quasi-isometric to G x Z, Bridson question,
 Thompson's group F quasi-isometric to F x Z"; "finitely generated infinite group isomorphic to its
