@@ -1,0 +1,6 @@
+{
+  "challenge_module": "HaglundCat0Group.Challenge",
+  "solution_module": "HaglundCat0Group.Solution",
+  "theorem_names": ["HaglundCat0Group.main_result"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
