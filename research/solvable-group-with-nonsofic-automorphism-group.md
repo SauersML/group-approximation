@@ -22,6 +22,8 @@ Let `N` be the permutational wreath product `(Z/2) wr_X M`: finitely supported f
 1. Baumslag's theorem says that the automorphism group of a finitely generated residually finite group is residually finite. It becomes false if "residually finite" is replaced by "sofic".
 2. `N` is a normal subgroup of a countable group `G` such that some nontrivial element of `N` dies in every homomorphism from `G` to a sofic group (`when-a-normal-subgroup-can-be-hidden`).
 
+3. Only a part of `N` can be hidden: in every group in which `N` is normal some element of `N` stays visible, because `N` has nonabelian finite quotients (`fg-hidden-parts-have-only-abelian-finite-quotients`).
+
 Finite generation is the point: every countable group acts faithfully on a direct sum of countably many copies of `Z/2`.
 
 **Not claimed.** The group of Burton and Juschenko is hyperlinear (`hyperlinear-nonsofic-group`), so nothing follows here for hyperlinear groups.

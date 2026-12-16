@@ -33,11 +33,16 @@ The proof is half a page from known facts; the examples are the harder part. For
 | the integers; a finite cyclic group; every group with a nontrivial center | yes | Deligne's and Hill's extensions, by Thom's theorem |
 | the finitary alternating group of a countably infinite set | yes, all of it | `finitary-alternating-group-is-a-whole-hidden-part`, from the theorem of Kun and Thom |
 | free group of infinite rank | yes | `free-lamp-radical-is-free`, from the theorem of Kun and Thom |
-| a certain finitely generated solvable group of derived length 3, without center | yes | Theorem 2 |
+| a certain finitely generated solvable group of derived length 3, without center | yes, but never all of it | Theorems 2 and 5 |
+| a certain finitely generated simple sofic group | yes, all of it | Theorem 4 |
 
 **Theorem 2** (`solvable-group-with-nonsofic-automorphism-group`). There is a finitely generated solvable group of derived length 3, without center, whose automorphism group is not sofic. Length 3 is the least possible. This uses the nonsofic group of Burton and Juschenko.
 
 **Theorem 3: the whole hidden part** (`rf-groups-that-are-whole-hidden-parts`). A finitely generated residually finite group is the whole hidden part of some group if and only if it is abelian. And then the action is free to choose: for example there is a finitely generated group `G` with hidden part `Z^d` on which `G` acts as `SL(d,Z)`.
+
+**Theorem 4: a simple group can vanish** (`fg-simple-sofic-group-is-a-whole-hidden-part`). There is a finitely generated infinite simple sofic group `S` that is the whole hidden part of a finitely generated group `G`, and `G/S` is residually finite. So a group can be easy to imitate when it stands alone and disappear completely as a part of a larger group. This uses the theorem of Burton and Juschenko, and Nekrashevych's theorems on alternating full groups.
+
+**Theorem 5: what can never vanish completely** (`fg-hidden-parts-have-only-abelian-finite-quotients`). If a finitely generated group is the whole hidden part of some group, then all its finite quotients are abelian. So a finitely generated solvable group is a whole hidden part if and only if it is abelian. In Theorem 2 only a part is hidden.
 
 ### How the shadow behaves (sofic case)
 
@@ -57,8 +62,8 @@ If `w` is hidden, there is a constant `C` such that in every finite copy the par
 
 ## Open problems
 
-1. **Which groups are whole hidden parts?** This is the main question of the programme, `sofic-radicals-are-read-off-automorphisms`. Theorem 3 answers it for finitely generated residually finite groups. A group with trivial shadow is its own hidden part. For a group `N` with trivial center the claim to decide is: `N` is the whole hidden part of some countable group if and only if it is hidden inside some countable group of its own automorphisms. "Only if" is easy. "If" is proved when the outer part of that group is sofic, and open otherwise.
-2. **The first test case.** Can a finitely generated sofic group without center be the whole hidden part of a group? By Theorem 1 its automorphism group cannot be sofic. In the example of Theorem 2 we only know that a part is hidden. Without "finitely generated" the answer is yes, by the finitary alternating group. *Attempt.* It would be enough to have a finitely generated simple sofic group `S` with a sofic group `Q` of automorphisms such that `S x| Q` is not sofic (the lemma in `finitary-alternating-group-is-a-whole-hidden-part`). A natural candidate is the alternating full group (Nekrashevych) of a minimal action of the solvable group `M` of Theorem 2 on the Cantor set. If the action is normalized by the nonsofic group and faithful for it, all is well except finite generation, for which the action of `M` must be expansive. Frisch, Seward and Zucker, https://arxiv.org/abs/2203.04875, find free flows of a countable group on which a given infinite normal subgroup acts minimally; expansiveness for the normal subgroup is what is missing.
+1. **Which groups are whole hidden parts?** This is the main question of the programme. For a group with trivial center: is it enough that it is hidden inside some countable group of its own automorphisms? It is necessary. It is enough if the outer part of that group is sofic. The exact statement and the attempts are on `sofic-radicals-are-read-off-automorphisms`.
+2. **Finitely generated amenable groups.** Can a finitely generated amenable group without center be the whole hidden part of a group? A solvable one cannot (Theorem 5), and a simple sofic one can (Theorem 4). We do not know whether the group constructed there is amenable.
 3. **The same for matrices.** The criterion of Theorem 1 for groups without center holds for hyperlinear groups, too, but Theorem 2 and the examples with center are for sofic groups. Is there a finitely generated amenable group whose automorphism group is not hyperlinear? Which orders can a central element have that is hidden from all matrix models?
 4. **A small number.** *First answer (2026-12-16):* in a lamp group the word `(σzσx)^2` of 8 letters is not 1, but unitary matrices of any size that satisfy all relations of length at most 1300 up to `e` move it by at most `10^64 e` (`explicit-forcing-constant-for-one-hidden-word`). This is a proven gap and not yet a test: the number is far from sharp, and the list of relations is far too long to write down. Find a short list of relations with a constant that one could check in practice.
 
@@ -72,4 +77,4 @@ If `w` is hidden, there is a constant `C` such that in every finite copy the par
 
 The radical is a standard notion, and its finite version is the finite residual. Theorem 1 combines standard steps: conjugation on a center-free normal subgroup, Baumslag's theorem, and gluing along a central element. For split extensions see G. Arzhantseva and S. R. Gal, https://arxiv.org/abs/1312.7682; for minimal nonsofic groups K. Ersoy, https://arxiv.org/abs/2604.19174, Theorem 1.12. Searches on 2026-12-16 (web and this repository; topic words: finite residual, extension, trivial center, automorphism group, sofic, solvable, stability rate) found no statement of Theorem 1 as an equivalence, of Theorems 2 and 3, or of the answer to Problem 3. We read excerpts in most cases and claim no priority.
 
-**Status.** Theorems 1, 2 and 3 and the result on `BS(1,m)` have written proofs, checked by AI agents only. They rest on the cited theorems, some of which are preprints of 2026.
+**Status.** Theorems 1 to 5 and the result on `BS(1,m)` have written proofs, checked by AI agents only. They rest on the cited theorems, some of which are preprints of 2026.
