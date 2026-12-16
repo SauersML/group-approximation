@@ -20,6 +20,12 @@ So each point at which a relation fails costs only boundedly many changes, howev
 
     |U △ T| ≤ c·|∂T|    and    |∂U| ≤ 2^{-J}·|∂T|.
 
+**Corollary (a test by looking at few points).** Let `0 < ε < 1` and `0 < η < 1`, let `C ≥ 1` be the constant of the theorem, and let `N` be an integer with `N ≥ (C/ε)·log(1/η)`. Choose `N` points of `V` at random, uniformly and independently, and check the relations `u_j x = v_j x` at them. If they hold at all `N` points, then one may conclude that changes at no more than `ε|V|` points give a disjoint union of expanders and fixed points as in the theorem (with the constant `h`, and with at most `ε|V|` fixed points): for a model where this is false the test is passed with probability at most `η`. The number `N` does not depend on the size of `V`.
+
+*Proof.* If it is false, then `C|B| > ε|V|`. So one random point is good with probability less than `1 - ε/C`, and `N` points are all good with probability at most `(1 - ε/C)^N ≤ exp(-Nε/C) ≤ η`. ∎ (A model that fails the test need not be far from such a union.)
+
+**Symmetries.** A permutation that almost commutes with the model can be repaired in the same way, at a linear cost: `almost-symmetries-of-kazhdan-models-can-be-repaired`.
+
 **In words.** Take a set of points with a border and let it melt: replace its indicator function again and again by local averages. In a group with property (T) the heat forgets the old border exponentially fast. So after `K_0` steps some level set has a border at most half as long, and one can start again. Altogether the set moves only as far as the old border was long.
 
 Now divide the model into expanders and a rest, the garbage, in the best possible way: few connections between different parts, and little garbage. Suppose that the best way were still bad, compared with the number of violated relations. Then cut the garbage into parts, always the smallest possible one first; let the borders of all parts melt at the same time; and cut off the few points that now hang loosely on a part. The result is a better division, which is impossible.

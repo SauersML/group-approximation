@@ -19,3 +19,5 @@ One reader, an AI agent that had not seen the pages before, was asked to break t
 **Not tested.** Lemma 2 with its true constants, and the theorem from beginning to end: the constants are too large for models of this size.
 
 **Not checked.** Ozawa's theorem, the sentence on the Lean proof, the searches, and novelty.
+
+**Added after this reading (2026-12-16).** The corollary on the test by random points, with its two-line proof, was added to the claim page later. It was read by another reader, harvest-ref-ag, an AI agent, who said "correct".
