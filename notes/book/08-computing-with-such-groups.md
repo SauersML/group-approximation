@@ -88,6 +88,18 @@ Multiply by $\alpha(v)\alpha(v_1)$ on the right: the value of the product is the
 
 The theorem is about choices for given generators, not about the list of all finite quotients. More is in a [two-page note](../finite-shadows/shadows.pdf) and on the [page](../../research/f2xf2-subgroup-with-uncomputable-finite-quotients.md).
 
+**Walls that calculate.** Any group with finitely many relations can hide in a jigsaw puzzle. A *brick* is a region of the square grid bounded by one closed path, and we have finitely many kinds of bricks. Which larger regions can be filled with them, if bricks may be moved but not turned? Conway and Lagarias (1990) **[published]** found a test. Walk once around a region, and write $u$ for a step to the right, $v$ for a step up, $u^{-1}$ and $v^{-1}$ for the steps back. Let $C$ be the group with the generators $u, v$ in which the words around all bricks are 1. If a region can be filled, the word around it is 1 in $C$.
+
+![Five rows of bricks turn the word ststst into 1](pictures/walls.svg)
+
+*How to read the picture.* The bumps on a horizontal side spell an element of a group, here of the six symmetries of a triangle, with two reflections $s, t$ and $r = st$. An orange brick multiplies: below it stand $x, y$ and above it $xy, 1$. A blue brick moves a 1 to the right, a grey one changes nothing. So each row is one step of a calculation, from the bottom up, and the wall can be filled because $ststst = 1$.
+
+A *wall over* a word $w$ has $w$ on its bottom side, followed by as many 1s as one likes, and only 1s on its top side. Its left and right sides are equal.
+
+**Theorem (walls)** **[written here]** ([page](../../research/walls-of-jigsaw-bricks-compute-in-any-group.md)). *For every group $Q$ with finitely many generators and relations there are finitely many kinds of bricks and a finite set of generators of $Q$ such that $Q$ is a subgroup of $C$, and for every word $w$ in these generators: if $w = 1$ in $Q$, then every wall over $w$ that is wide and high enough can be filled; if $w \ne 1$, no wall over $w$ can be filled.*
+
+Now choose $Q$. If its word problem is unsolvable, no program can decide from $w$ whether some wall over $w$ can be filled. (For one single wall a program can try everything.) If $Q$ is $2V$ and $w \ne 1$, then no wall over $w$ can be filled, and the group $C$ sees it. But every homomorphism from $C$ to a group that can be imitated by permutations, or by matrices with small average error, sends the word around the wall to 1, because $2V$ is simple and not hyperlinear. So no test with such a group explains why the wall cannot be built.
+
 ## 8.5 One group for many
 
 A group in which one can compute can also serve as a computer for other groups. We begin with a classical theorem on groups that contain others. It needs no computer.
