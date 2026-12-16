@@ -4,6 +4,7 @@ d8a83e95f2784780115951f4e26343f0de305676,
 file lean/OAI/RingTheory/DirectFiniteness/VertexMerging.lean. Apache License 2.0, see the file LICENSE.
 Changed here: this comment, the line `module`, `public` before each import, the paths of the
 imported files, and the line `@[expose] public section`.
+Changed for Mathlib 4.37.0: in two definitions `simpa` is replaced by the lemma it used, because the definitions are public and a simp lemma of this file is not.
 Nothing else was changed.
 -/
 module
@@ -114,7 +115,8 @@ def WeakBalanced.mergeWhite (D : WeakBalanced R Inc ι) (a : α)
     (ha : ¬ R.white.SameCycle a (R.black a))
     (hl : D.whiteLabel (R.black a) = D.whiteLabel a) :
     WeakBalanced (R.mergeWhite a) Inc ι := by
-  have hn : ¬ R.white.SameCycle a (R.face a) := by simpa [Ribbon.face] using ha
+  have hn : ¬ R.white.SameCycle a (R.face a) := fun h => ha (sameCycle_apply_right.1
+    (show R.white.SameCycle a (R.white (R.black a)) from h))
   apply D.coarsen (R.mergeWhite a) (fun h => h) (sameCycle_swap_mul _ _ _ hn)
     D.blackLabel_rot
   intro x
@@ -127,7 +129,8 @@ def WeakBalanced.mergeBlack (D : WeakBalanced R Inc ι) (a : α)
     (ha : ¬ R.black.SameCycle a (R.white a))
     (hl : D.blackLabel (R.white a) = D.blackLabel a) :
     WeakBalanced (R.mergeBlack a) Inc ι := by
-  have hn : ¬ R.black.SameCycle a (R.black (R.white a)) := by simpa using ha
+  have hn : ¬ R.black.SameCycle a (R.black (R.white a)) := fun h =>
+    ha (sameCycle_apply_right.1 h)
   apply D.coarsen (R.mergeBlack a) (sameCycle_swap_mul _ _ _ hn) (fun h => h)
     _ D.whiteLabel_rot
   intro x
