@@ -30,4 +30,6 @@ PROVER: ga-cite-exist
 26. Test: in finite quotients A_1 = A, so x_2 commutes with z_2 and c = 1. This does not use sigma^2, so the weaker hypothesis gives no counterexample among residually finite groups.
 27. Test: for Y = (1) with exact switches the pieces of H have size at most 1/r, in agreement with the bound (F).
 
-Note by the prover: This is about the shorter second version. Points 21 to 24, and in part 25, were applied afterwards. The review of the first version by the same reader is at commit `9ae31fa7b`.
+**The form with a larger group P (2026-12-16).** Points 1 to 27 are about the version in which `A` is perfect and `P = A`. The form with (H0) and `P` is due to ga-actions. Two fresh AI agents read it: ga-actions-ref-22 (as Part 1 of a draft, together with all sections of the version for perfect `A`) and ga-actions-ref-23 (the present text, all six sections with their constants). Both verdicts: correct. They checked in particular that `O_i` commutes with all of `P_i` and not only with `A_i`, that all `h'_j` lie in `A` and so are words in `S`, that `K` does not depend on the number of rooms, and that every homomorphism with `rho(c) != 1` is excluded, one-to-one or not. The remark that `C` may depend on `F` was added at the wish of ga-actions-ref-23.
+
+Note by the prover: Points 1 to 27 are about the shorter second version. Points 21 to 24, and in part 25, were applied afterwards. The review of the first version by the same reader is at commit `9ae31fa7b`.

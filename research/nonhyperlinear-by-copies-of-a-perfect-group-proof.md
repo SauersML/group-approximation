@@ -7,18 +7,18 @@ target: nonhyperlinear-by-copies-of-a-perfect-group
 requires: []
 ---
 
-The statement and the hypotheses (H1)-(H4) are those of the claim. The plan is that of the lamp group in `notes/short-proof/lamps.tex` of this repository, but nothing outside this page is needed except standard facts: von Neumann's minimax theorem, the spectral theorem, and tracial ultraproducts of matrix algebras.
+The statement and the hypotheses (H0)-(H4) are those of the claim. The plan is that of the lamp group in `notes/short-proof/lamps.tex` of this repository, but nothing outside this page is needed except standard facts: von Neumann's minimax theorem, the spectral theorem, and tracial ultraproducts of matrix algebras.
 
 ## 1. Consequences of the hypotheses
 
-1. `A_j` commutes with `A_k` for `j != k`. Indeed `a_o` commutes with `b_k in A`; conjugate by `p_j`, which commutes with `b_k`.
-2. For `k in N` the map `a -> a_(k) := a_oo a_k^-1` is a homomorphism `A -> A`:
-   `a_oo b_oo b_k^-1 a_k^-1 = a_oo a_k^-1 b_oo b_k^-1`, as `b_(k)` commutes with `a_k`. Its image commutes with `A_k`, and `a_oo = a_k a_(k) = a_(k) a_k`.
+1. `A_j <= P_j` commutes with `P_k` for `j != k`, by (H4).
+2. For `k in N` the map `a -> a_(k) := a_oo a_k^-1` is a homomorphism `P -> A`:
+   `a_oo b_oo b_k^-1 a_k^-1 = a_oo a_k^-1 b_oo b_k^-1` for `a, b in P`, as `b_(k)` commutes with `a_k`. Its image commutes with `P_k`, and `a_oo = a_k a_(k) = a_(k) a_k`.
 3. Put `x_k = p_k x p_k^-1`. Then `z_k x_k = c x_k z_k`; and for `j != k`, `a_j` commutes with `x_k` (`a_j in A` commutes with `p_k` and with `x`).
 4. `a sigma^e p_k^-1 = sigma^e p_k^-1 a_k` for all `a in A` and `e = 1, -1`. (Here (H1) is used: `sigma^-e a sigma^e = a_o` for both signs.)
-5. *(Perfect groups.)* For every `s in A` there are finitely many `u_j, v_j, h_j in A` with `1 - s = sum_j (u_j - v_j)(1 - h_j)` in the group ring `Z[A]`.
+5. *(Commutators.)* For every `s in A` there are finitely many `u_j, v_j, h_j in P` with `1 - s = sum_j (u_j - v_j)(1 - h_j)` in the group ring `Z[P]`.
    For a commutator put `w = g^-1 h^-1`: `1 - g h g^-1 h^-1 = (hg - gh) w = (1-h)(1-g) w - (1-g)(1-h) w`, and
-   `(1-h)(1-g) w = (w - hw)(1 - w^-1 g w)`, similarly for the other term. For products use `1 - ab = (1-a) + a(1-b)`. As `A` is perfect, this gives all `s`.
+   `(1-h)(1-g) w = (w - hw)(1 - w^-1 g w)`, similarly for the other term. For products use `1 - ab = (1-a) + a(1-b)`. By (H0) every `s in A` is a product of commutators of elements of `P`, so this gives all `s in A`.
 
 
 ## 2. Models and lists
@@ -27,7 +27,7 @@ For a `d x d` matrix `m` let `tau(m)` be the normalized trace, `<u,v> = tau(u* v
 `d x d` matrices (`d` may vary) with `|g^ h^ - (gh)^| -> 0` for all `g, h in G`. We may assume `1^ = 1` and `(g^-1)^ = (g^)*`. (If `g^2 = 1`, then `(g^)^2` is close to 1; replace each eigenvalue of `g^` by the nearer of `1, -1`.)
 
 *If `G` is hyperlinear, it has a model with `|c^ - lambda| -> 0` for a complex number `lambda != 1` of absolute value one.* Let `G` be a subgroup of the unitary group
-of a tracial ultraproduct `R` of matrix algebras. As `c != 1`, the spectrum of `c` in `R` contains some `lambda != 1`. For small `delta > 0` the spectral projection `e` of `c` for the disc of radius `delta` around `lambda`
+of a tracial ultraproduct `R` of matrix algebras. (It is enough to have a homomorphism from `G` to this unitary group that does not map `c` to 1; replace `G` and `c` by their images in the next lines.) As `c != 1`, the spectrum of `c` in `R` contains some `lambda != 1`. For small `delta > 0` the spectral projection `e` of `c` for the disc of radius `delta` around `lambda`
 is not zero, and it commutes with `G`, as `c` does. So `g -> ge` is a homomorphism into the unitary group of `eRe`, again a tracial ultraproduct of matrix algebras, and `ce` is
 within `delta` of `lambda e` in operator norm. Let `delta -> 0` and take a diagonal sequence.
 
@@ -59,22 +59,22 @@ Here and below `o(1)` tends to 0 along the model; it may depend on finitely many
 
     sum_(i in F) E_i(Lambda_i Z)^2 <= K E(Z)^2 + o(1)      for all bounded lists Z.
 
-*Proof.* Let `l` be such that each `s_oo`, `s in S`, is a word of length at most `l` in `S`, and `K = (l^2+1)|S|`. Fix `F`. For each `s in S` fix an identity as in 1.5, and let `U` be the finite set of all `u_j, v_j` that occur.
-For `i in F` let `O_i` be the set of all `u_k` (`k in F`, `k != i`) and all `u_(i)`, `u in U`, together with their inverses: a finite symmetric subset of `A` that commutes with `A_i`.
+*Proof.* Let `l` be such that each `s_oo`, `s in S`, is a word of length at most `l` in `S`, and `K = (l^2+1)|S|`. Fix `F`. For each `s in S` fix an identity as in 1.5, and let `U` be the finite subset of `P` of all `u_j, v_j` that occur.
+For `i in F` let `O_i` be the set of all `u_k` (`k in F`, `k != i`) and all `u_(i)`, `u in U`, together with their inverses: a finite symmetric subset of `A` that commutes with `P_i`, by (H4) and 1.2.
 Each `r in O_i` acts on lists of a given length as a unitary map, by conjugation with its own matrix `r^`, and `r^-1` acts as its inverse. Let `M_i` be the average of `(1+r)/2`, `r in O_i`; it is self-adjoint with eigenvalues in `[0,1]`.
 Let `Lambda_i = M_i^q`; the number `q` is chosen at the end of the proof, before the term of the model.
 
 *Forgetting.* For a list `v` and `r in O_i` we have `|(1-r)v|^2 = 2 Re<v,(1-r)v>`. So `<v,(1-M_i)v>` is the average over `r in O_i` of `|(1-r)v|^2/4`, and `|(1-r)v|^2 <= 4|O_i| <v,(1-M_i)v>`. Put `Lambda_i v` for `v`:
 `|(1-r) Lambda_i v|^2 <= 4|O_i| <v, M_i^(2q)(1-M_i) v> <= (2|O_i|/q)|v|^2`, since `2q t^(2q)(1-t) <= 1` on `[0,1]`. Let `kappa = sqrt(2 max|O_i| / q)`. Taking adjoints, `|Lambda_i (1-r) v| <= kappa |v|` for `r in O_i`, so
-`|Lambda_i (u' - v') w| <= 2 kappa |w|` for `u', v' in O_i` and all `w`. Now let `s in S`, and let `s'` be `s_k` with `k in F`, `k != i`, or `s_(i)`. Since `a -> a_k` and `a -> a_(i)` are homomorphisms,
-`1 - s' = sum_j (u'_j - v'_j)(1 - h'_j)` with `u'_j, v'_j in O_i`. So for bounded `w`
+`|Lambda_i (u' - v') w| <= 2 kappa |w|` for `u', v' in O_i` and all `w`. Now let `s in S`, and let `s'` be `s_k` with `k in F`, `k != i`, or `s_(i)`. Since `b -> b_k` and `b -> b_(i)` are homomorphisms `P -> A`,
+`1 - s' = sum_j (u'_j - v'_j)(1 - h'_j)` with `u'_j, v'_j in O_i` and `h'_j in A`. So for bounded `w`
 
     (*)   |Lambda_i (1-s') w| <= 2 kappa sum_j |(1-h'_j) w| + o(1).
 
-*Pythagoras.* `C` stands for constants that depend neither on `q` nor on `Z` or the model. Fix `s in S`; put `u = (1-s_oo) Z`, `y_i = (1-s_i) Lambda_i Z`. As `O_i` commutes with `A_i`, `y_i = Lambda_i (1-s_i) Z + o(1)`. So `|y_i| <= C E(Z) + o(1)`, and `|u| <= l E(Z) + o(1)`.
+*Pythagoras.* `C` stands for constants that may depend on `F`, but neither on `q` nor on `Z` or the model. Fix `s in S`; put `u = (1-s_oo) Z`, `y_i = (1-s_i) Lambda_i Z`. As `O_i` commutes with `A_i`, `y_i = Lambda_i (1-s_i) Z + o(1)`. So `|y_i| <= C E(Z) + o(1)`, and `|u| <= l E(Z) + o(1)`.
 
-- `|y_i - Lambda_i u| <= C kappa E(Z) + o(1)`: since `s_oo = s_i s_(i)`, we have `1 - s_oo = (1-s_i) + s_i (1-s_(i))`; `s_i` commutes with `Lambda_i` up to `o(1)`; and by (*) `|Lambda_i (1-s_(i)) Z| <= 2 kappa sum_j |(1-(h_j)_(i)) Z| + o(1) <= C kappa E(Z) + o(1)`.
-- `|Lambda_k y_i| <= C kappa E(Z) + o(1)` for `k != i` in `F`: apply (*) in room `k` with `s' = s_i`, `w = Lambda_i Z`, and note `(1-(h_j)_i) Lambda_i Z = Lambda_i (1-(h_j)_i) Z + o(1)`.
+- `|y_i - Lambda_i u| <= C kappa E(Z) + o(1)`: since `s_oo = s_i s_(i)`, we have `1 - s_oo = (1-s_i) + s_i (1-s_(i))`; `s_i` commutes with `Lambda_i` up to `o(1)`; and by (*) `|Lambda_i (1-s_(i)) Z| <= 2 kappa sum_j |(1-(h_j)_(i)) Z| + o(1) <= C kappa E(Z) + o(1)`, since `(h_j)_(i) in A` is a word in `S`.
+- `|Lambda_k y_i| <= C kappa E(Z) + o(1)` for `k != i` in `F`: apply (*) in room `k` with `s' = s_i`, `w = Lambda_i Z`, and note `(1-(h_j)_i) Lambda_i Z = Lambda_i (1-(h_j)_i) Z + o(1)`, since `O_i` commutes with `(h_j)_i in P_i`; and `(h_j)_i in A` is a word in `S`.
 
 Hence, up to errors of size `C kappa E(Z)^2 + o(1)`: for `i != k`, `<y_i,y_k> ~ <y_i, Lambda_k u> = <Lambda_k y_i, u> ~ 0`; and `Re<y_i,u> ~ <Lambda_i u, u> >= |Lambda_i u|^2 ~ |y_i|^2`. So
 
