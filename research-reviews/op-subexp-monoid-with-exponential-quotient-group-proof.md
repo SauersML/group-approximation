@@ -6,8 +6,10 @@ This review covers the current versions; it replaces my review of the first vers
 
 sha256 of the files read:
 
-- 090d4c8984ce13d17fba1eea75ad8cd718e966c5c755adc106dc4696e04b3ac7  op-subexp-monoid-with-exponential-quotient-group.md (claim)
+- 9a2d274ca7f3142207831170109fb4112a2b4925a3665198cca1889e728c3ef4  op-subexp-monoid-with-exponential-quotient-group.md (claim)
 - 6be71b47ff9cc7b348f326f430348d44504447306685fb25b94d070ee097f105  op-subexp-monoid-with-exponential-quotient-group-proof.md (proof)
+
+The checksum of the claim changed after my last round because one sentence was reworded to record a status: "We do not know how slowly such an `S` can grow between these bounds." is now "How slowly such an `S` can grow between these bounds is open, not continued." I compared the two versions, and this is the only difference. It does not touch the mathematics. The proof file is unchanged.
 
 All four numbered statements of the claim are proved. The three corrections of my first round are settled, and no required correction is open. The quotations from the literature and the priority search were not checked.
 
