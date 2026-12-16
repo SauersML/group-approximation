@@ -66,12 +66,19 @@ The growth rate is 3, or it is at least `1 + 2√2 = 3.83`. Among these groups o
 
 For groups with `b > 0` that have elements of finite order there is also a gap for growth, if the conjecture holds and the orders of the finite subgroups are bounded. In general we do not know its true size. (For `Z/2 * Z/3` it is known, see the first question at the end.)
 
+## Random elements are like random vectors
+
+Three random vectors in space do not lie in a common plane. The groups of the last section behave in the same way. Let `b + 1` walkers start at home, and let each of them walk at random, without looking at the others. After a long time their places are almost certainly independent, so they are free generators of a subgroup. The chance that they are not independent at time `t` is at most `(b + 1)e^{-κt}`. Here `κ` depends on `b` only and not on the generators: it is `(√3 - 1)² = 0.54` for `b = 1` and `2 - 2/(2b-1)` for larger `b`. For the surface of genus 2 and three walkers the chance is at most `3e^{-4t/3}`.
+
+And if they are not independent, what has happened? A *subgroup* is a part of the group that one cannot leave by multiplying and inverting its elements. In the free group with `R` free generators, `R` walkers are not independent exactly when all of them are in a common subgroup that needs fewer than `R` generators. One way is that one walker is back at home: then the places of the others are enough to generate such a subgroup. For this case there is an exact answer. If the walkers move in continuous time, as in question 4, then after a long time this is the only likely cause: one of them is just back at home. Now let each walker make the same large even number of steps instead. Then this is still the likely cause for up to 14 generators. **From 15 generators on it is another one:** nobody is at home, but all walkers are in a common subgroup that needs only `R - 1` generators. The simplest way to get there is that no walker ever uses the last generator. In each step this has the chance `(1 - 1/R)^R`, which is about `1/e` for every large `R`. Short trips over the last generator and back are allowed, too, and they make the chance a little larger. The way home, however, becomes harder with every new generator, and from 15 generators on it is the harder one. (Without the short trips this would be so only from 16 on.)
+
 ## Who found what
 
 - The average `2 + 2b` of the forest is due to Lyons, after work of Benjamini, Lyons, Peres and Schramm. The bounds for growth, for ways out and for one step of the coins (and so for many steps) are due to Lyons, Pichot and Vassout. That such coin games are a question about regions is classical (Tarski, Følner, Gromov); Deuber, Simonovits and Sós used it in the form we need.
 - For random walks Kesten (1959) knew the two extreme cases, trees and amenable groups. The connection between ways out and getting lost is Cheeger's inequality; we use Mohar's form of it.
 - Peterson and Thom proved that independent generators are free, and they have the main argument for the splitting. For free groups Koubi showed who has the smallest growth rate. Fujiwara, Kim and Tanaka found the second smallest and who has it; for two generators Nyberg Brodda found the value independently. An estimate of Fujiwara, Kim and Tanaka is also a main step in our gap for growth. For each hyperbolic group alone a gap was known (Fujiwara and Sela), without a formula, and for surface groups Fujiwara, Kim and Tanaka have a better bound than ours.
-- New in this project, as far as we could find out: who reaches the bounds when the group is not free, the bound for getting lost for all groups, the rules for generators in the form of vectors, and the gap for growth with one formula for all torsion-free groups as above, and without a sharp formula for groups with torsion. We searched the web, but did not use MathSciNet.
+- That random elements generate free groups is known for many groups, for example, apart from simple exceptions, for linear groups (Aoun) and for hyperbolic groups (Gilman, Miasnikov and Osin). Our proof uses a theorem of Jaikin-Zapirain on subgroups of free groups. For the exact answer in free groups we count words as Puder did.
+- New in this project, as far as we could find out: who reaches the bounds when the group is not free, the bound for getting lost for all groups, the rules for generators in the form of vectors, the gap for growth with one formula for all torsion-free groups as above, and without a sharp formula for groups with torsion, the number `κ` for random elements, and the change of the cause at 15 generators. We searched the web, but did not use MathSciNet.
 
 **How far to trust this page.** Every result of ours has a page with an exact version, linked below. The full proof is on a page with the same name and `-proof` at the end. (The number 3.56 is a short calculation of ours and is not there; it is `(3 + √17)/2`.) Proofs and pages were written and read by AI agents, not by human experts.
 
@@ -81,7 +88,9 @@ For groups with `b > 0` that have elements of finite order there is also a gap f
 [one step, and ways out](../research/one-step-equality-bridges-and-amenable-islands.md) ·
 [getting lost](../research/spectral-gap-from-the-first-l2-betti-number.md) ·
 [generators like vectors](../research/matroid-of-generators-and-sharp-gaps.md) ·
-[gaps with torsion](../research/growth-rates-jump-also-with-torsion.md)
+[gaps with torsion](../research/growth-rates-jump-also-with-torsion.md) ·
+[random elements](../research/random-elements-are-independent-like-vectors.md) ·
+[why it fails, when it fails](../research/exact-rates-for-dependent-random-elements.md)
 
 **Two questions for you.**
 

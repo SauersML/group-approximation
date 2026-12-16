@@ -50,6 +50,8 @@ The number `κ` depends on `b` only, not on the generators. For example: three w
 - *Prediction 2* holds as written. In the tests the largest norm for `R = 3` was `14/3`.
 - *Prediction 3* was too weak. One does not need more generators: every finite generating set can be moved into general position by multiplying some of its elements by products of others.
 
+**Later the same morning: an exact answer for free groups**, see [exact-rates-for-dependent-random-elements](../research/exact-rates-for-dependent-random-elements.md). This was not predicted. The first idea, for rank 3, came from the reader of the page above. With a free basis the places of at most `R` walkers in continuous time are dependent essentially only when one walker is back at 1. If `R` walkers make an even number of steps, this is so for `R ≤ 14`. From `R = 15` on the likely cause is another one: no walker is at 1, but all of them are in a common subgroup of rank `R - 1`. The change comes where `√(2R-1)/R`, the rate of coming home, falls below a number near `1/e`.
+
 **What was less new than we thought.** For free groups the number `2R - κ` is in work of Puder (arXiv:1212.5216), as a growth rate of words. Becker and Breuillard (arXiv:2512.15364) have a uniform gap of the same shape for linear groups.
 
 **What failed.** We hoped for a classification of the groups with a uniform matroid. Prediction 3 shows that there is nothing to classify. And the method says nothing about more than `b + 1` random elements.
