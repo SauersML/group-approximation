@@ -8,6 +8,8 @@ title: A 5-edge-connected graph without eleven disjoint vertex sets bounded by c
 
 `flow-z3-connected-thirteen` replaces eleven by fourteen, using one more theorem from the literature.
 
+**A neighbour that was there first.** Peiwei Wu and Qian Peng, *Three-flows with restrictions on bonds of orders eight, nine and ten*, Zenodo, 12 December 2026, https://doi.org/10.5281/zenodo.25119432. Their Theorem 2 says that a 5-edge-connected graph is Z_3-connected if a weighted count of certain bonds of the orders 8, 9 and 10 is small; at most 34 essential bonds of these orders are always enough. Our condition is about other bonds, those of the orders 5, 6 and 7. It covers graphs that their theorems do not cover, see the example with k ≥ 35 pairs in `flow-z3-connected-thirteen`. It does not contain their theorems.
+
 **What it contains.**
 - Every 6-edge-connected graph (Lovász, Thomassen, Wu, Zhang 2013).
 - Every 5-edge-connected graph with at most ten 5-edge cuts, or with at most ten inclusion-minimal vertex sets of boundary 5. Jiaao Li (arXiv 2005.00297, Theorem 4(d-ii) and Corollary 7) had both with seven.

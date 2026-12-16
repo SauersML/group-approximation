@@ -9,7 +9,9 @@ title: Every 4-edge-connected graph has a nowhere-zero 3-flow
 
 **Status, checked 2026-12-15: open.** It is known for 6-edge-connected graphs (Lovász, Thomassen, Wu, Zhang 2013), and it suffices to prove it for 5-edge-connected graphs (Kochol 2001).
 
-**What the graph has.** `flow-z3-connected-thirteen` and `flow-three-flow-essentially-eleven` settle two classes that contain graphs with arbitrarily many 5-edge cuts. The cases that remain include graphs in which many degree-5 vertices are adjacent to each other, such as 5-regular graphs. `flow-fractional-tree-method-limit` shows that the cut condition behind the method fails on large simple ones that are 4-connected and triangle-free.
+**The closest result in print that we know.** Peiwei Wu and Qian Peng, *Three-flows with restrictions on bonds of orders eight, nine and ten*, Zenodo, 12 December 2026, https://doi.org/10.5281/zenodo.25119432, Theorem 1: a 4-edge-connected graph with no essential bond of order 8, 9 or 10 has a nowhere-zero 3-flow, and it realizes every boundary modulo 3 that sums to zero on the shores of all 4-edge cuts. A bond is *essential* if both shores have at least two vertices. Their paper is a preprint and not refereed. We compared the statements and read their Section 6; we did not check their proof of Theorem 1.
+
+**What the graph has.** `flow-z3-connected-thirteen` and `flow-three-flow-essentially-eleven` (both largely contained in the paper of Wu and Peng) settle two classes that contain graphs with arbitrarily many 5-edge cuts. The cases that remain include graphs in which many degree-5 vertices are adjacent to each other, such as 5-regular graphs. `flow-fractional-tree-method-limit` shows that the cut condition behind the method fails on large simple ones that are 4-connected and triangle-free.
 
 ## Attempts
 
