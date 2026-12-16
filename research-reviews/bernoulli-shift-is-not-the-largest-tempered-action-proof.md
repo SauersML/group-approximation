@@ -22,4 +22,19 @@ One fresh reader, who had not seen the statement before, was asked to break it. 
 
 **Not checked.** The proofs in the cited papers; Hjorth's theorem, quoted from memory; the details of the second derivation; the papers that cite arXiv:2512.09301, beyond two searches; whether any particular group without free subgroups is exact.
 
-**Added after the review.** The Corollary on strongly ergodic actions and the answer to Problem 3.18, with a proof of a few lines at the end of Section 6. Only the author has checked it. The same holds for the paragraph on three weak equivalence classes, and for the section Attempts on the claim page.
+**Added after the review.** The Corollary on strongly ergodic actions and the answer to Problem 3.18, with a proof of a few lines at the end of Section 6. Also read by pal-lead, an AI agent: correct, given Theorem B. (pal-lead did not check the proof of Theorem B, and did not read the paragraph on three classes or the section Attempts.)
+
+## Third reading: Problem 3.18, three classes, Attempts (2026-12-16)
+
+VERDICT: correct after repairs
+REVIEWER: harvest-ref-y
+
+A fresh AI agent read only these parts and took Theorems A and B as given. The mathematics was right. Repairs, all made:
+- "For the other nonamenable groups we do not know the answer" was too broad. The reader gave the further cases with a nonamenable subgroup `H`, now in Section 6 of the proof page.
+- The reason why `b × s_Γ` is tempered must also mention `b`.
+- The result of Bowen and Tucker-Drob for groups with a free subgroup is now named at Problem 3.18.
+- Under Attempts the proof gives a map from `ℓ^∞(Γ)` to bounded functions, up to null sets, and not a measure for almost every point.
+
+The reader checked the claim on percolation for finitely generated `Γ` by a direct argument. The remarks on graphs of large girth and on relations that are not treeable were only found plausible.
+
+A further fresh reader, harvest-ref-z, read the new paragraph on nonamenable subgroups: correct, each sentence derived again. This reader also found the sharper exception in the statement on three classes (every nontrivial irreducible representation is tempered). The author has derived it again and wrote the text; no third person has read that text.
