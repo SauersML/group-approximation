@@ -1,12 +1,92 @@
 VERDICT: correct
-REVIEWER: ga-frobenius-ref-11
+REVIEWER: ga-frobenius-ref-12
 PROVER: ga-frobenius
+
+**Later changes.** This is the review of the second version, whose upper bound in item 2 has the sharp constant. After it corrections 1 to 11 were applied in the wording given here. Correction 12, an optional reference, was not, since nobody has checked the source. The corrected texts were not reviewed again.
+The review of the first version is below; it had the weaker upper bound `x^(1/2)` in item 2, by a different proof. Items 1 and 3 and the lower bound in item 2 are the same in both.
+
+Every step was rederived by hand, and steps (a) to (d) of the new part were also tested numerically with non-commuting matrices. No gap was found. One sentence in (b) is false for exceptional positions of `o`
+(a null set, no effect on the result). The other corrections are wording and references.
+
+## Corrections
+
+Needed:
+
+1. *Proof, (b), first sentence.* If the line through `F(y,s)` contains `o`, the paths from the points of the edge run along the edge into a vertex, so "For all but countably many starting points these paths do not meet a vertex" is false for that edge.
+   Such `o` lie on countably many lines, so (e) is not affected. Replace "Fix a point `o in C`." by
+   "Fix a point `o in C` on none of the lines through the segments `F(y, s)`. These are countably many lines, so this excludes only a null set of `o`, which does not matter for the integration in (e)."
+2. *Claim, "How it differs from the plane".* Mistakes that are not a phase can cost less, so only an upper bound holds. Replace "In genus two a small mistake costs about 41 percent of what it can cost for the torus." by
+   "In genus two a small mistake costs at most about 41 percent of what it can cost for the torus."
+3. *Claim, "Related work".* "their bound" reads as the bound of Dogon and Vidick. Their footnote 1 says that a linear bound on permutation stability of surface groups is known, citing Lazarovich--Levit--Minsky, and that Hilbert--Schmidt stability is still open. Replace "note that their bound is linear and that Hilbert--Schmidt stability of surface groups is open." by
+   "note that the bound of Lazarovich, Levit and Minsky is linear, and that Hilbert--Schmidt stability of surface groups is open."
+
+Recommended (the text is not wrong, but these make it easier to check):
+
+4. *Proof, (c).* "It retracts to the graph" -> "It deformation retracts to the graph" (uniqueness of `B` needs this).
+5. *Proof, (c), after "so that the new transport around `q_y` is `1`."* Insert:
+   "This is possible: the rays are disjoint closed subsets of `Y'`, only finitely many meet a given cell, `sigma` is parallel along the ray, so the new bundle is flat, and a small circle around `q_y` meets no ray except `R_y`, once."
+6. *Proof, (a).* "Each edge `(y, s)` lies in exactly two cells, or twice in one, and they run" -> "Each edge `(y, s)` lies in exactly two cells, which are different because the corners `P_0, ..., P_(n-1)` are distinct, and they run". The case "twice in one" never occurs.
+7. *Claim, "From matrices to a polygon", Sides.* `E(phi)` is a minimum, while here one vector is meant. "is twice the energy, exactly" -> "is twice `sum_s ||s xi - xi||^2`, the energy of the vector `xi`, exactly".
+8. *Same place, Area.* The walk is not closed yet. "This sum is twice the area of the walk, for the area form `Im < , >`." -> "This sum is twice the area that the walk sweeps out as seen from `xi`, for the area form `Im < , >`."
+9. *Claim, item 3, label.* "(The group itself is not used.)" can be misread. -> "(Multiples of the regular representation do not help.)"
+10. *Claim, "A mistake that is not a phase".* For `g = 1` there is no branching. "branched over the plane." -> "branched over the plane (for `g = 1` it is the plane itself)."
+11. *References.* "Ann. Physics 173 (1987), 185 ff." -> "Ann. Physics 173 (1987), 185--209". "Monatsh. Math. (1955)" -> "Monatsh. Math. 59 (1955), 73--90".
+12. *Optional reference.* D. Kazhdan, *On epsilon-representations*, Israel J. Math. 43 (1982), 315--323, is the classical source for almost representations of surface groups of genus at least 2 far from representations, in the operator norm. I saw this only in later papers that cite it (for example arXiv:2212.12958), so check it before citing.
+
+## What was checked, and where I looked for errors
+
+**Lemma 1.** Both Fourier sums, the convention (linear in the second variable), `m = 0`, and `|cot(pi m/n)| <= cot(pi/n)`. Correct.
+
+**Lemma 2.** Sign of (1), the change of the last term and of the last side when the polygon is closed, `||q_(n-1)|| <= eps + |theta|`. The terms sum to at most `eps^2 + 2 eps|theta| + (3/2) theta^2` after multiplication by `t_g <= 1`, so the stated `2 theta^2` and the constant 5 hold.
+
+**Item 1.** Lower bound: `U` is multiplicative on words, the relator acts as `exp(-i theta)`, the normalization `1/k` is right. Upper bound: the signs in `D(z)D(w)` and `R D R^(-1)`; `X_(4m-1) = X_(4m-3)^(-1)` and `X_(4m) = X_(4m-2)^(-1)` from `-exp(i gamma) = zeta^2`; the telescoping product;
+the sign of the area; `theta_0 = 2 g l^2/t_g`; `theta < 0`; agreement with the formulas for `V` in the claim. Correct.
+
+**Item 2, lower bound.** `theta >= x^(1/2) - x/(2 pi)` and `|theta| <= 1` for all `0 < x <= 1`. The total error is at most `5.16 x^(3/4)`. Correct.
+
+**Item 2, upper bound.**
+- *(a)* `rho` is a homomorphism, with the same order of products as `V`; the relator goes to the identity, rotation included. All motions preserve orientation, so all polygons `y(Q)` are positive. The two cells at an edge run through it in opposite directions, so they lie on opposite sides and `F` does not fold.
+  The angle at a vertex is `(4g-2) pi`. Finitely many equal cells at each vertex give completeness. `G` has an abelian translation subgroup with abelian quotient, so it is amenable as a discrete group.
+- *(b)* Two rays that meet have the same direction from `o`, which is a null event for each of countably many pairs. This also covers a ray that hits another `q`. A ray cannot cross an edge twice, because `F` is injective on the ray and its image is a half-line. `T(y,s)`: the map (starting point, time) -> `C` is injective, so `F` is injective on `T`
+  even though `Y` is branched; the branch points cost only countably many paths. The equivalence "crosses the edge exactly if the starting point is in `T`" is the uniqueness of straight continuation away from vertices. Apart from correction 1, correct.
+- *(c)* The transport from the end to the beginning makes the boundary word `phi(x_1) ... phi(x_n) = u` in this order. `sigma` is defined with the old bundle `B`, so the rays of other cells do not enter it. This is the point where a naive construction for non-commuting matrices would fail, and it is handled correctly.
+  After regluing, the transport around `q_y` is `1`, since `sigma` commutes with itself. The product of the `tau` around each cell is then `1`, and `Psi(x_1) ... Psi(x_n) (d_y (x) w) = d_y (x) tau ... tau w = d_y (x) w`. `Psi(s)` is unitary. (2) is a telescoping estimate. The identity before (3) and (3) are correct.
+- *(d)* The `p_c` are at most 1 and add up to the area of the triangle divided by `A`. The second moment is right.
+- *(e)* The boundary terms, `int (f(z+e)-f(z))^2 <= int (e . grad f)^2 = (1/2) int |grad f|^2`, the symmetry of `m` under `z -> z+e`, the three Gaussian means, and the constants. With `b = x^(1/2)/A`, `A = g/t_g`: the first two terms give `g x^(1/2)/A = t_g x^(1/2)`, the last one `(g t_g)^(1/2) x^(3/4) <= x^(3/4)`,
+  because `tan(pi/(4g)) <= tan(pi/4)/g` by convexity. This holds for every `g >= 1`, and in fact for every `x > 0`.
+
+**Item 3.** Kesten's theorem for the symmetric set of `4g` letters, the pointwise bound by `M |F|`, and the constant. Correct.
+
+**Explanatory sections.** Checked sentence by sentence. "Why the walk can be a regular polygon": the third side of a block is `-R(b)` applied to the first one, which gives the angle `pi + pi/g` for `b_m`; the fourth side gives the opposite angle for `a_m`. "Limits": `t_g^2/25` and `(t_g/6)^4` are right.
+Hyperbolic plane: discrete levels exist only for `|B| > 1/2` at curvature `-1`, and the bottom without a field is `1/4`, as stated in words. Kwong's paper does contain the inequality `S >= 4 tan(pi/k) F` for polygons. Apart from the corrections above, correct.
+
+## Numerical test
+
+Files `t.py`, `t2.py`, output `out.txt`, `out2.txt` in this folder; plain Python. Random non-commuting 2 x 2 unitary matrices with `||u - 1||` between 0.04 and 2.7, so far outside the perturbative range too. The surface `Y`, the wedge `T(y,s)`, the rays and `sigma` were computed as in (a) to (c).
+- Genus 1, 2, 3; 92 cells, 450 crossings in all, up to 8 rays through one edge. The product of the `tau` around each cell differed from `1` by at most `3e-14`, and `||tau - phi|| <= N ||u-1||` held to within rounding (`1e-15`).
+- Control: with `sigma` and `sigma^(-1)` exchanged the product misses `1` by up to 1.76. So the test does see the conventions.
+- The area of `T(y,s)`, added up over the cells of `Y`, equals the area of the triangle up to `3e-13`.
+- Mean of `N` against `m`: 1.799 and 1.821 (genus 2, standard error 0.033), 0.983 and 0.980 (genus 3, 0.033). `E N^2` against `m^2 + m`: 4.90 and 5.14; 1.82 and 1.94.
+- Not tested numerically: step (e) and the final constant. These were checked by hand only.
+
+## Weakest point
+
+Step (c), the cutting and regluing of the bundle. It is correct and passes the test, but it is written very briefly; correction 5 supplies what a reader has to add.
+
+## Web searches
+
+Queries: Comtet Landau levels on the hyperbolic plane; Fan--Taussky--Todd discrete Wirtinger; Kazhdan epsilon-representations and surface groups; Hilbert--Schmidt stability of surface groups. Text of arXiv:2607.20135 and arXiv:2111.13352 searched for the cited statements; for arXiv:1901.07182 only the abstract page was read.
+Comtet and Fan--Taussky--Todd were checked only through bibliographic records and papers that cite them. No earlier source for the energy function of a surface group or its constant turned up, but this was a short search.
+
+# Review of the first version
+
+By ga-frobenius-ref-11; verdict: correct.
 
 **Later changes.** After this review all ten corrections below were applied, in the wording given here or very near to it. The corrected texts were not reviewed again.
 
 The three statements and their proof are correct, with the stated constants. One sentence of commentary in the claim ("The picture", which motions glue which sides) is false for every g >= 2 and must be replaced (correction 1). It is not used in the proof. The other corrections are small.
 
-## What I checked, step by step
+### What I checked, step by step
 
 **Definitions.** `frobenius-stability-is-a-ground-state-trace-bound`, item 1, takes the minimum over all unitary representations on Hilbert spaces `H`, so infinite-dimensional `Psi` are allowed, and the minimum is attained. `energy-functions-of-z2-and-bs12` defines `e(x)` as a supremum, with `D` the sum over the relators. There is one relator here, so the claim agrees, except for the word "largest" (correction 3).
 
@@ -37,7 +117,7 @@ Poisson summation is right for both sums. `(1-2q)/(1+3q) >= 1-5q` holds because 
 - Lazarovich--Levit--Minsky: confirmed. Non-stability in the Frobenius norm: stated in the cited claim.
 - My own searches found no energy function of a surface group and no constant `tan(pi/(4g))` in this setting.
 
-## Corrections
+### Corrections
 
 All are in the claim, except 6.
 
@@ -79,12 +159,12 @@ All are in the claim, except 6.
 10. Optional, "Related work". A. Dogon and T. Vidick, arXiv:2607.20135, footnote 1, say that a linear bound is known for surface groups in permutations (from the paper of Lazarovich, Levit and Minsky) and that Hilbert--Schmidt stability of surface groups is open. This is a useful contrast with the square root. Possible sentence after the one on permutations:
     > Their bound is linear, and Hilbert--Schmidt stability of surface groups is open (see A. Dogon and T. Vidick, arXiv:2607.20135).
 
-## Weakest point
+### Weakest point
 
 In the proof: the closing of the polygon in Lemma 2, where all error terms arise. I redid it and it holds with room to spare (`1/6 + 3/2 + 2` instead of 5). The lower bounds say something only for small mistakes: `|theta| < t_g^2/25` in item 1 and `x < (t_g/6)^4` in item 2. This is consistent with the statement, which claims nothing more.
 In the text: the paragraph on gluing (correction 1). The sentence "We expect `t_g` to be right for all mistakes" is marked as unproved; I neither found support for it beyond direct sums of scalar mistakes nor a counterexample.
 
-## Search queries
+### Search queries
 
 - Comtet "On the Landau levels on the hyperbolic plane" Annals of Physics 173 1987 185 abstract discrete spectrum strong magnetic field
 - isoperimetric inequality polygon area sum of squares of side lengths 4 tan(pi/n) regular polygon equality
