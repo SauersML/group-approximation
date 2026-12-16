@@ -46,9 +46,9 @@ sources:
       https://github.com/SauersML/group-approximation, December 2026. We found
       no earlier answer for Cayley graphs. The element of an integral group ring
       with the eigenvalue 1/2 is not new here: see R. Sharma, 15 December 2026,
-      below. On 16 December 2026 we searched the web and arXiv for
+      below. On 16 December 2026 two searches by different AI agents looked for
       eigenvalues or atoms of Cayley graphs and of unimodular networks that are
-      not algebraic integers. This is not a priority claim. The authors of the question were not asked.
+      not algebraic integers; README.md says where, and what was not covered. This is not a priority claim. The authors of the question were not asked.
 
   - title: "Spectrum of random graphs"
     authors: ["Charles Bordenave"]
@@ -120,28 +120,43 @@ sources:
       For sofic groups all eigenvalues of matrices over the integral group
       ring are algebraic integers. Thom writes that the theorem "in a similar
       form has been conjectured" by Dodziuk, Linnell, Mathai, Schick and Yates
-      "to hold for all groups" (page 1 of version 2, January 2007). The example
-      here shows that the integer form fails for some group.
+      "to hold for all groups" (page 1 of version 2, January 2007). The integer
+      form fails for some group; R. Sharma's record, below, says so first, as far
+      as we know.
 
   - title: "Approximating L2-invariants, and the Atiyah conjecture"
     authors: ["Józef Dodziuk", "Peter Linnell", "Varghese Mathai", "Thomas Schick", "Stuart Yates"]
     year: "2003"
     type: paper
     id: "https://arxiv.org/abs/math/0107049"
-    location: "Conjecture 6.8 of version 1 (6 July 2001)"
+    location: "Conjecture 6.8 of version 1 (6 July 2001); Conjecture 4.14 of version 3"
     relationship: background
     note: >-
       "Every discrete group G has the algebraic eigenvalue property." This older
       conjecture speaks of algebraic numbers. The number 1/2 is one, so the
       example here does not refute it and does not touch it.
 
-  - title: "Benjamini-Schramm convergence and spectral measure"
-    authors: ["Miklós Abért", "Andreas Thom", "Bálint Virág"]
-    type: other
-    location: "Corollary 5"
+  - title: "Locally compact sofic groups"
+    authors: ["Lewis Bowen", "Peter Burton"]
+    year: "2021"
+    type: paper
+    id: "https://arxiv.org/abs/2106.09118"
+    location: "Problem 8"
     relationship: background
     note: >-
-      The same for all limits of finite graphs. Not opened for this package.
+      States the conjecture of Dodziuk, Linnell, Mathai, Schick and Yates for
+      integer coefficients and algebraic integers.
+
+  - title: "Benjamini-Schramm convergence and pointwise convergence of the spectral measure"
+    authors: ["Miklós Abért", "Andreas Thom", "Bálint Virág"]
+    type: other
+    id: "https://users.renyi.hu/~abert/luckapprox.pdf"
+    location: "Corollary 5, page 7"
+    relationship: background
+    note: >-
+      The same for all limits of finite graphs. "This corollary may prove to be
+      useful in finding a unimodular random rooted graph (or even a Cayley graph)
+      that is not sofic." Bordenave cites it as a preprint of 2013.
 
   - title: "On the limit of large girth graph sequences"
     authors: ["Gábor Elek"]
@@ -196,6 +211,30 @@ sources:
       written; not used. AI agents checked Remark 9.2 and the main steps of the
       proof of Theorem A (i) and found no error. The other proofs were not checked.
 
+  - title: "Summarized chain of thought (Kaplansky Direct Finiteness in Characteristic Two)"
+    authors: ["OpenAI"]
+    year: "2026"
+    type: other
+    id: "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/reasoning_traces/kaplansky-direct-finiteness-characteristic-two.pdf"
+    location: "pages 6 and 19"
+    relationship: background
+    note: >-
+      Committed on 6 October 2026. An earlier hint at an eigenvalue of an integral
+      group-ring matrix that is not an integer, quoted in README.md. It is a hint
+      and not a result: no proof is given and the eigenvalue is treated as a
+      possible obstacle.
+
+  - title: "Failure of direct finiteness for group algebras in every odd characteristic"
+    authors: ["Elena I. Bunina", "Winston Lee", "Alexei Miasnikov", "Kyrylo Muliarchyk"]
+    year: "2026"
+    type: paper
+    id: "https://arxiv.org/abs/2610.22536"
+    location: "abstract"
+    relationship: background
+    note: >-
+      15 October 2026. Finitely presented groups for every odd prime. Not used in
+      the proof. Only the abstract was read for this package.
+
   - title: "A Note on the OpenAI Construction of Counterexamples to the Kaplansky Direct-Finiteness Conjecture"
     authors: ["Andrei Jaikin-Zapirain"]
     year: "2026"
@@ -216,6 +255,7 @@ sources:
     location: "abstract"
     relationship: background
     note: >-
+      First released on 14 October 2026, https://doi.org/10.5281/zenodo.23374264.
       Torsion-free hyperbolic groups for every prime. For the prime 2 the group
       and the elements a, b are OpenAI's. Not used in the proof. Only the
       abstract was read for this package.
@@ -293,9 +333,10 @@ alignment:
 
 acknowledgements: >-
   The question is by Charles Bordenave and Justin Salez. The hard input and its
-  Lean proof, and the idea of the lamp projections, are OpenAI's. Andrei
-  Jaikin-Zapirain, and Nidhal Mghirbi and Seth Douglas, carried the input on to
-  every prime; the conjecture behind it is I. Kaplansky's. Raghav Sharma gave an
+  Lean proof, and the idea of the lamp projections, are OpenAI's. Nidhal
+  Mghirbi and Seth Douglas, Elena I. Bunina, Winston Lee, Alexei Miasnikov and
+  Kyrylo Muliarchyk, and Andrei Jaikin-Zapirain carried the input on to other
+  primes; the conjecture behind it is I. Kaplansky's. Raghav Sharma gave an
   element of an integral group ring with an atom at 1/2 first. The older algebraic eigenvalue
   conjecture is by Józef Dodziuk, Peter Linnell, Varghese Mathai, Thomas Schick
   and Stuart Yates. The notions and the known cases are due
