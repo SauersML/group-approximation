@@ -176,24 +176,29 @@ sources:
       The basic reference for unimodular random graphs. Not opened for this
       package.
 
-  - title: "Failure of direct finiteness of group rings in positive characteristic"
-    authors: ["A. Jaikin-Zapirain"]
+  - title: "A Note on the OpenAI Construction of Counterexamples to the Kaplansky Direct-Finiteness Conjecture"
+    authors: ["Andrei Jaikin-Zapirain"]
     year: "2026"
     type: paper
     id: "https://arxiv.org/abs/2611.08268"
+    location: "abstract"
     relationship: background
     note: >-
-      Another proof of the hard input. The title here is a description.
+      Explains OpenAI's construction and adapts it to every prime, with
+      hyperbolic groups. Not used in the proof. Only the abstract was read for
+      this package.
 
-  - title: "Failure of direct finiteness of group rings in all positive characteristics"
-    authors: ["N. Mghirbi", "S. Douglas"]
+  - title: "Kaplansky's conjectures fail for torsion-free hyperbolic groups in positive characteristic"
+    authors: ["Nidhal Mghirbi", "Seth Douglas"]
     year: "2026"
     type: paper
     id: "https://arxiv.org/abs/2611.04599"
+    location: "abstract"
     relationship: background
     note: >-
-      Another proof of the hard input. The title here is a description. Not
-      opened for this package.
+      Torsion-free hyperbolic groups for every prime. For the prime 2 the group
+      and the elements a, b are OpenAI's. Not used in the proof. Only the
+      abstract was read for this package.
 
 related_formalizations: []
 
@@ -268,9 +273,9 @@ alignment:
 
 acknowledgements: >-
   The question is by Charles Bordenave and Justin Salez. The hard input and its
-  Lean proof, and the idea of the lamp projections, are OpenAI's; other proofs of
-  the input are by A. Jaikin-Zapirain and by N. Mghirbi and S. Douglas, and the
-  conjecture behind it is I. Kaplansky's. The older algebraic eigenvalue
+  Lean proof, and the idea of the lamp projections, are OpenAI's. Andrei
+  Jaikin-Zapirain, and Nidhal Mghirbi and Seth Douglas, carried the input on to
+  every prime; the conjecture behind it is I. Kaplansky's. The older algebraic eigenvalue
   conjecture is by Józef Dodziuk, Peter Linnell, Varghese Mathai, Thomas Schick
   and Stuart Yates. The notions and the known cases are due
   to Itai Benjamini, Oded Schramm, David Aldous, Russell Lyons, Andreas Thom,
