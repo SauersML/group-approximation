@@ -25,7 +25,7 @@ Then `Λ ∈ 𝒞`. There is an SFT `Y` over `Λ` with a seed such that:
 - (C2) `Y` is the orbit closure of `y_*`;
 - (R) `Y` is `D`-quantum rigid, for all large `D`, over every field over which `Y_A` is.
 
-The other vertex groups need not be in `𝒞`. `Λ` is finitely presented iff the vertex groups are.
+The other vertex groups need not be in `𝒞`. `Λ` is finitely presented if the vertex groups are; the converse holds if the edge groups are finitely presented (`self-similar-wreath-amalgams-are-fp`).
 
 ## Corollaries
 

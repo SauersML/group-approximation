@@ -2,7 +2,7 @@
 rg: 2
 id: m11-odometer-free-host-is-not-finitely-presented
 kind: claim
-title: The odometer-free linear-activity group R'' = <M_11, b, c> is not finitely presented, and neither is its simple Tits host; its ray-loop subgroup <b, u> at 1^infinity is (finite index in R_0 = <M_11, b>) x C_5, and R_0 is a contracting regular branch group, so the loop obstruction applies even though H_1(R'') is finite
+title: The odometer-free linear-activity group R'' = <M_11, b, c> is not finitely presented; its ray-loop subgroup <b, u> at 1^infinity is (finite index in R_0 = <M_11, b>) x C_5, and R_0 is a contracting regular branch group, so the loop obstruction applies even though H_1(R'') is finite
 artifacts:
   - experiments/m11-ray-germ-obstruction-2026-09-18/ray_loop_checks.py
   - experiments/m11-ray-germ-obstruction-2026-09-18/ray_loop_checks.out
@@ -44,8 +44,9 @@ words and on relators.
    - But `R_0` is a contracting regular branch group, and such groups are not finitely
      presented (Bartholdi; cited in `fully-self-replicating-tree-groups-give-fg-tits-hosts`).
 5. **The Tits host.** `Γ⁺ = (R'' ≀ M_12) *_{R''×R''} (R'' ≀ M_12)` is a finitely generated
-   simple group that is **not finitely presented**. This follows from item 4 and the
-   equivalence in `tits-hosts-for-transitive-local-actions`.
+   group. It is **not simple**: its abelianization is `Z/55`, and its derived subgroup is simple.
+   Whether it is finitely presented is **open**. An earlier version said that it is simple and not
+   finitely presented, from false lemmas (`tree-amalgams-of-self-replicating-groups`).
 
 **What this says about the Tits route of `boone-higman-conjecture`.**
 

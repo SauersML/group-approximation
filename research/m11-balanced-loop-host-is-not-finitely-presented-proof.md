@@ -108,7 +108,7 @@ In `R°`, `σ^k(α)` represents `α@1^k` (apply `ι_1` `k` times), which has ord
 trivially on level `k`. So `w_k = σ^k(α)^{11} ∈ K`. Since `σ^k(α)` has trivial level-`k`
 permutation, `w_k|_{1^k} = (σ^k(α)|_{1^k})^{11} = ω_α^{11}` in `F`.
 
-## 4. Conclusion (items 4 and 5)
+## 4. Conclusion (item 4)
 
 Suppose `R°` is finitely presented. By `fp-quotient-iff-kernel-finitely-normally-generated`,
 `K = ⟨⟨R⟩⟩` for a finite `R`. Let `k_0` and `Q^∞` be as in §1. By §2,
@@ -117,9 +117,10 @@ Suppose `R°` is finitely presented. By `fp-quotient-iff-kernel-finitely-normall
 reduced element of syllable length 14 in the free product `A`, so it has infinite order.
 This is a contradiction. So `R°` is not finitely presented.
 
-`R°` is fully self-replicating with root image `M_11`
-(`m11-balanced-loop-host-has-finite-h1`). By `tits-hosts-for-transitive-local-actions` its
-Tits host `Γ⁺` is finitely presented iff `R°` is. So `Γ⁺` is not finitely presented.
+This does not exclude that the Tits host `Γ⁺` (item 5) is finitely presented. Its edge groups `R° × R°`
+are not finitely presented, and then a finitely presented amalgam can have vertex groups that are not.
+Here this happens (`tree-amalgams-of-self-replicating-groups`, item 1, with the L-presentation of
+`m11-balanced-loop-host-has-exact-finite-l-presentation`).
 
 ## 5. The level-3 certificate (item 6)
 

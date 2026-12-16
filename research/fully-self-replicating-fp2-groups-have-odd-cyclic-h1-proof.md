@@ -121,8 +121,8 @@ The last sentence of item 4 of the claim is item 3 of
 
 ## 6. Item 5 and the applications
 
-Item 5 is item 5 of `tits-hosts-for-transitive-local-actions`: the host is finitely
-presented iff `R` is.
+*Item 5* states no result. An earlier version used that the host is finitely presented only if `R`
+is, which is false in general (`tree-amalgams-of-self-replicating-groups`).
 
 The applications only need the hypotheses of item 3. Each group below is fully
 self-replicating with a transitive root image `M_11`, as stated in its node.
@@ -134,8 +134,8 @@ self-replicating with a transitive root image `M_11`, as stated in its node.
 - `m11-odometer-free-linear-host-h1-is-z55-squared`: `H_1 = (Z/55)²`, which is not
   cyclic.
 
-In every case item 3 fails, so the group is not finitely presented, and by item 5
-neither is its host.
+In every case the conclusion of item 3 fails, so the group is not finitely presented. Its host is
+not decided by this.
 
 ## 7. The script
 

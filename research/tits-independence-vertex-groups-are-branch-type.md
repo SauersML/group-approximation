@@ -4,9 +4,9 @@ id: tits-independence-vertex-groups-are-branch-type
 kind: claim
 title: Under Tits' independence property on a locally finite tree, ball fixators split as products of level rigid stabilizers, so vertex stabilizers are branch-type groups and a finitely presented Tits-(P) host with finitely presented edge stabilizers yields a finitely presented branch-type group
 distinct_from:
-  tits-independence-amalgams-force-self-product-edge-groups: that finds V x V inside the edge factor of a (P)-amalgam; this identifies the whole vertex stabilizer as a branch-type group and transfers finite presentability to it, reducing the locally finite Tits route to the existence of finitely presented branch-type groups.
+  tits-independence-amalgams-force-self-product-edge-groups: that finds V x V inside the edge factor of a (P)-amalgam; this identifies the whole vertex stabilizer as a branch-type group and, when the edge stabilizers are finitely presented, transfers finite presentability to it, reducing that case of the locally finite Tits route to the existence of finitely presented branch-type groups.
   micro-supported-tree-actions-self-embed-rigid-stabilizers: that gives infinite direct sums in rigid stabilizers for any micro-supported tree action; this uses local finiteness and (P) to get finite index products at every level of a vertex stabilizer.
-  profinite-tree-hosts-make-fa-subgroups-residually-finite: that makes FA subgroups of faithful locally finite tree hosts residually finite and excludes non-residually-finite FA inputs; this is structural, and says the vertex groups of a (P)-host are branch-type and, for finitely presented hosts, finitely presented, whatever the input.
+  profinite-tree-hosts-make-fa-subgroups-residually-finite: that makes FA subgroups of faithful locally finite tree hosts residually finite and excludes non-residually-finite FA inputs; this is structural, and says the vertex groups of a (P)-host are branch-type and, for finitely presented hosts with finitely presented edge stabilizers, finitely presented, whatever the input.
   bliw-locally-finite-tree-actions-embed-in-fp-simple-groups: that embeds groups acting on locally finite trees in finitely presented simple groups by other means; this constrains hosts whose simplicity comes from Tits' theorem on the tree itself.
 ---
 
@@ -69,10 +69,15 @@ stabilizers.
 - By item 2, it can never place in `Γ` an input with an infinite
   non-residually-finite FA subgroup, such as a decidable infinite simple Kazhdan
   group (`erf-groups-have-decidable-simple-kazhdan-hosts`).
-- Hence the locally finite Tits route strictly reduces to the construction of
+- Hence the locally finite Tits route with finitely presented edge stabilizers strictly reduces to
+  the construction of
   finitely presented branch-type groups whose vertex-group amalgams satisfy (P).
   A Tits-(P) host that avoids this open problem needs infinite valence, or edge
-  stabilizers that are not finitely presented.
+  stabilizers that are not finitely presented. The second case occurs: the host of `⟨A_5, b⟩` in
+  `fully-self-replicating-tree-groups-give-fg-tits-hosts` is finitely presented, and its vertex and
+  edge groups are not. It is not simple. (P) edge by edge, as assumed here, is not enough for Tits'
+  theorem, which needs independence along infinite paths too
+  (`tree-amalgams-of-self-replicating-groups`).
 
 **Calibration.**
 

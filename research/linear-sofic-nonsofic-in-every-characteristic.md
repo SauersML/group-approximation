@@ -29,6 +29,10 @@ Given the preprint of Kun--Thom named below, the case `k_0 = Z` answers Question
 - These groups are not hyperlinear either. This is not part of the statement above, because it needs a second preprint: Alekseev--Liu--Thom, arXiv:2609.37761v2, Corollary D
   (`group-ring-elementary-groups-nonhyperlinear`). That corollary alone would also give "not sofic".
 
+The core of that preprint for our purpose, its Theorem 4.1, has since been proved in Lean in this repository (`GroupApproximation/KunThom/CompressorNormalizationCore.lean`).
+
+**Finitely presented examples** in positive characteristic: `fp-linear-sofic-nonsofic-group`.
+
 The rest uses published theorems: Ershov--Jaikin-Zapirain for (T), Elek--Szabo for amalgams over amenable groups, and
 Bartholdi--Kaimanovich--Nekrashevych for amenability of bounded automata groups.
 

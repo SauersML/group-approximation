@@ -2,7 +2,7 @@
 rg: 2
 id: pure-loop-self-replicating-groups-are-not-fp
 kind: claim
-title: A fully self-replicating group G is finitely presented iff it is a retract of F/<<Q>> along the section-at-1^k map for a finite section-closed Q in K; then no free splitting of F into two factors of proper image can carry Q, so unit-weight recursions whose weight-preserving section cycles are pure loops (a finite screen) are never finitely presented; this kills R°, the separated-loop host R' and the decorated-loop host R_gamma with their Tits hosts
+title: A fully self-replicating group G is finitely presented iff it is a retract of F/<<Q>> along the section-at-1^k map for a finite section-closed Q in K; then no free splitting of F into two factors of proper image can carry Q, so unit-weight recursions whose weight-preserving section cycles are pure loops (a finite screen) are never finitely presented; this kills R°, the separated-loop host R' and the decorated-loop host R_gamma
 artifacts:
   - experiments/stable-retract-criterion-2026-09-18/pure_stable_part_checks.py
   - experiments/stable-retract-criterion-2026-09-18/pure_stable_part_checks.out
@@ -73,10 +73,11 @@ with quotient map `ρ : Γ ↠ G`.
      permutation `γ`, which fixes `1, 2, 3`, and the loop `g|_1 = g` becomes pure.
    - `R'' = ⟨M_11, b, c⟩` fails (C'') at the point `1` (both `b` and `c` loop there). Its
      non-finite presentation comes from `m11-odometer-free-host-is-not-finitely-presented`.
-   - Hence the simple Tits hosts `(G ≀ M_12) *_{G×G} (G ≀ M_12)` of `R'` and `R_γ` are
-     finitely generated and simple, and **not finitely presented**
-     (`tits-hosts-for-transitive-local-actions`).
-5. **Design rule for the Tits route.** A finitely presented candidate needs relators that
+   - The Tits hosts `(G ≀ M_12) *_{G×G} (G ≀ M_12)` of `R'` and `R_γ` are
+     finitely generated. The host of `R'` is not simple. Whether they are finitely presented is **open**. An earlier
+     version said that they are simple and not finitely presented, from false lemmas
+     (`tree-amalgams-of-self-replicating-groups`).
+5. **Design rule for a finitely presented `G`.** A finitely presented candidate `G` needs relators that
    mix state letters with state letters of a different root image, or state letters with
    rooted letters. Mixing is required on the stable cycles in every free basis, so that no
    free splitting of `F` into two factors of proper image carries `Q^∞`. `Γ` also contains
@@ -86,6 +87,7 @@ with quotient map `ρ : Γ ↠ G`.
 
 **What this does not do.** A finitely presented example of this kind would be a finitely
 presented branch group, since `G` is regular branch over itself. Whether one exists is the
-open Bartholdi–Grigorchuk–Šunić question. So the construction requested on this route is
-at least as hard as that question. The screen only kills classes; it does not produce
+open Bartholdi–Grigorchuk–Šunić question. So a finitely presented `G` is
+at least as hard as that question. A finitely presented Tits host does not need a finitely
+presented `G`. The screen only kills classes; it does not produce
 examples.

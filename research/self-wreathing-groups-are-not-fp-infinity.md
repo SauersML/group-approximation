@@ -2,7 +2,7 @@
 rg: 2
 id: self-wreathing-groups-are-not-fp-infinity
 kind: claim
-title: A group isomorphic to its own wreath product R wr_X P over a nontrivial finite P retracts onto every iterated wreath product of P, so H_k(R) contains H_k(P)^n for all n in the first nonzero degree k of P; R is never FP_infinity, never finitely generated if P is not perfect, and never finitely presented if P has nontrivial Schur multiplier, which kills every section-closed Tits host with local action A_(d+1)
+title: A group isomorphic to its own wreath product R wr_X P over a nontrivial finite P retracts onto every iterated wreath product of P, so H_k(R) contains H_k(P)^n for all n in the first nonzero degree k of P; R is never FP_infinity, never finitely generated if P is not perfect, and never finitely presented if P has nontrivial Schur multiplier, so no fully self-replicating group with root image A_d is finitely presented
 artifacts:
   - experiments/self-wreathing-homology-2026-09-17/iterated_wreath_multipliers.g
   - experiments/self-wreathing-homology-2026-09-17/iterated_wreath_multipliers.out
@@ -10,7 +10,7 @@ artifacts:
   - experiments/self-wreathing-homology-2026-09-17/explicit_central_extension.out
 distinct_from:
   fully-self-replicating-fp-infinity-groups-are-acyclic: that works away from |P|, where the Lyndon-Hochschild-Serre sequence collapses, and derives acyclicity from the hypothesis FP_infinity; this works at the primes dividing |P|, using the split complement and its iterated wreath powers, and shows the hypothesis FP_infinity is never met, and finite presentation fails outright for root image A_d.
-  fully-self-replicating-tree-groups-give-fg-tits-hosts: that reduces finite presentation of the Tits host Gamma_R to finite presentation of R; this proves R is never finitely presented when the root image is A_d, so that reduction lands on an impossible statement.
+  fully-self-replicating-tree-groups-give-fg-tits-hosts: that builds the Tits host Gamma_R from R; this proves R is never finitely presented when the root image is A_d, which does not decide the host.
   tits-independence-vertex-groups-are-branch-type: that shows vertex groups of locally finite (P)-hosts are branch-type and asks for a finitely presented branch group; this settles the self-branching case R = R wr_X P negatively for every P with a nontrivial Schur multiplier or abelianization, and leaves branching over proper subgroups open.
 ---
 
@@ -48,14 +48,16 @@ finite group has nonzero integral homology in some positive degree.
 
 **What it does to the Tits route of `boone-higman-conjecture` (Attempt 8).**
 
-- `fully-self-replicating-tree-groups-give-fg-tits-hosts` builds the simple amalgam
+- `fully-self-replicating-tree-groups-give-fg-tits-hosts` builds the amalgam
   `Γ⁺ = (R ≀ A_{d+1}) *_{R×R} (R ≀ A_{d+1})` from any fully self-replicating
-  `R ≤ Aut(X*)` with root image `A_d`. Such an `R` is isomorphic to `R ≀_X A_d`, and
-  `Γ⁺` is finitely presented iff `R` is.
-- By item 4, no such `R` is finitely generated for `d = 3, 4`, and none is finitely
-  presented for `d ≥ 5`. So **no section-closed host `Γ_R` with local action `A_{d+1}`
-  is finitely presented, for any `d`**. This holds whatever the contraction behaviour,
-  so it also covers the non-contracting candidates that Bartholdi's theorem leaves open.
+  `R ≤ Aut(X*)` with root image `A_d`. Such an `R` is isomorphic to `R ≀_X A_d`.
+- By item 4, no such `R` is finitely generated for `d = 3, 4`, and **none is finitely
+  presented for `d ≥ 5`**. This holds whatever the contraction behaviour,
+  so it also covers the non-contracting `R` that Bartholdi's theorem leaves open.
+- **This does not decide the hosts.** An earlier version concluded that no section-closed host
+  `Γ_R` with local action `A_{d+1}` is finitely presented. It used that a host is finitely presented
+  only if `R` is, which is false: for `d = 5` the host of `R = ⟨A_5, b⟩` is finitely presented
+  (`tree-amalgams-of-self-replicating-groups`).
 - Option (a) of the previous lane asked for a `Z[1/d!]`-acyclic `FP_∞` fully
   self-replicating group with root image `A_d`. It does not exist, for any root image,
   by item 3. The `FP_∞` hypotheses of

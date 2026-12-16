@@ -2,7 +2,7 @@
 rg: 2
 id: end-shift-codings-of-q-inputs-need-fp-rf-semilocal-vertex-groups
 kind: claim
-title: The end shift of a cocompact locally finite tree with finitely generated vertex stabilizers is an SFT over the acting group; if that group is finitely presented, contains (Q,+) and acts topologically freely on the ends, some vertex stabilizer is a finitely presented residually finite group containing a semilocalization Z_(S) of Z
+title: The end shift of a cocompact locally finite tree with finitely generated vertex stabilizers is an SFT over the acting group; if that group and the edge stabilizers are finitely presented, and it contains (Q,+) and acts topologically freely on the ends, some vertex stabilizer is a finitely presented residually finite group containing a semilocalization Z_(S) of Z
 distinct_from:
   free-group-boundary-shifts-are-quantum-rigid: that codes the end shift over a group whose Cayley graph is the tree (finite stabilizers); this codes it over any finitely generated group acting cocompactly on a locally finite tree with finitely generated vertex stabilizers, which is what an input containing (Q,+) needs, since its vertex stabilizers are necessarily infinite.
   z-localized-embeds-in-fp-rf-group: that is the OPEN question whether some Z_(l) lies in a finitely presented residually finite group, needed by three gq host routes; this shows the boundary route to (★′) for every input containing (Q,+) needs the weaker semilocal form, so a refutation of the semilocal form kills four routes.
@@ -12,6 +12,10 @@ distinct_from:
 
 **ESTABLISHED** (lane bh-gln-tracka, 2026-09-18; elementary Bass–Serre theory and symbolic dynamics, lane proof, not
 reviewed; no priority claimed).
+
+**Correction (2026-12-16).** Parts 2 and 6 assumed only finitely generated edge stabilizers. Finite presentation of the vertex
+groups follows from that of the whole group only if the edge groups are finitely *presented*
+(`self-similar-wreath-amalgams-are-fp`). The hypothesis is now stated. Part 5 had it already.
 
 **Correction (same day, lane bh-gln-tracka).**
 - Part 1 duplicates item 1 of `locally-finite-tree-end-shifts-are-quantum-rigid-sfts` (bh-star-a, f2bfa4b84), landed
@@ -40,7 +44,7 @@ reviewed; no priority claimed).
    of `∂T` onto a subshift of finite type `X_T ⊆ A^Λ`. So `X_T` is minimal, or topologically free, exactly when the
    action on `∂T` is.
 2. **Vertex groups.** Suppose in addition that:
-   - `Λ` is finitely presented;
+   - `Λ` and the edge stabilizers are finitely presented;
    - `Λ` acts topologically freely on `∂T`;
    - `Λ` contains a nonzero subgroup `A_0` of `(Q,+)` that is `ℓ`-divisible for every prime `ℓ > d`.
 
@@ -56,8 +60,8 @@ reviewed; no priority claimed).
    to `GL_n(Q)`, `Aff(Q)`, `U_3(Q)` or `(Q,+)` presupposes (SL) below, whatever the tree.
 6. **Splittings cannot create (SL).** Let `Λ = π_1(𝕐)` for a finite graph of groups with all edge groups of finite
    index in the adjacent vertex groups, and suppose `Λ` is residually finite and contains `Z_(S)` for a finite set
-   `S`. Then some vertex group, which is residually finite and is finitely presented if `Λ` is and the edge groups
-   are finitely generated, contains `Z_(S')` with `S' = S ∪ {primes ≤ d}`. So an (SL) witness built as such a
+   `S`. Then some vertex group, which is residually finite and is finitely presented if `Λ` and the edge groups
+   are, contains `Z_(S')` with `S' = S ∪ {primes ≤ d}`. So an (SL) witness built as such a
    graph of groups already has one among its vertex groups. Only splittings with edge groups of infinite index,
    where `Z_(S)` can be an ascending union of edge groups along a ray (`z-localized-fixes-a-vertex-or-end-of-every-tree`),
    can produce new divisibility.

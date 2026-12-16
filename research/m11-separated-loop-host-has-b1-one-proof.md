@@ -86,10 +86,13 @@ All three kinds of loop group are finitely presented. ∎
     all have `c'`-exponent `0`. ∎
 
 **Step 5 (item 5).** `R' ≅ R' ≀_X M_11`, and `M_11 ≤ Alt(11)` because `M_11` is simple.
-Also `H_1(R'; Q) ≠ 0`. So item 4 of the loop-character theorem applies with `d = 11`:
+Also `H_1(R'; Q) ≠ 0`. So item 4 of the loop-character theorem applies with `d = 11`, and
+`R'` is not `FP_{10}` over `Q`.
 
-- `R'` is not `FP_{10}` over `Q`;
-- the Tits host is not `FP_{10}` over `Q`, by the Bieri induction given there.
+*The Tits host.* The sections of `b` and `c'` give `θ[b] = [b]` and `θ[c'] = [c'] + [b]` for
+`θ[r] = Σ_x [r|_x]`. So `(1 − θ²)H_1(R') = ⟨2[b]⟩ = ⟨[b]⟩`, because the order of `[b]` is odd. By
+`tree-amalgams-of-self-replicating-groups`, item 3, the abelianization of the host is
+`H_1(R')/⟨[b]⟩ = Z`.
 
 For `FP_2`, item 3(d) of `fully-self-replicating-fp-infinity-groups-are-acyclic` needs
 `b_1 ≤ 1`, which holds. The excess space `E_2` needs two degree-1 classes or an even-degree

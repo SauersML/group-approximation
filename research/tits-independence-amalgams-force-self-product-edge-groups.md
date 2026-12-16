@@ -71,8 +71,11 @@ The same step shows two more things:
 
 **What survives.** A (P)-host needs an edge group with self-similar direct
 products, `V ↪ V × V`, as in Thompson's group `F` or branch groups. Its vertex
-group `A` must be finitely presented and normalize the direct sum `D_A` of
-`[A:C]` commuting copies of `W`. The live question is whether any finitely
-presented group acts faithfully on a tree with (P), nontrivial finitely generated
-edge group, and not both indices 2. That is the first step of any Tits-(P) route
-to `boone-higman-conjecture`. This node records no example.
+group `A` must normalize the direct sum `D_A` of
+`[A:C]` commuting copies of `W`. If the host and `C` are finitely presented, so is `A`; if `C` is only
+finitely generated, `A` need not be. This node asked whether any finitely
+presented group acts faithfully on a tree with the edge-product property, nontrivial finitely
+generated edge group, and not both indices 2. The answer is yes: the host of `⟨A_5, b⟩` in
+`fully-self-replicating-tree-groups-give-fg-tits-hosts` is one. It is not simple: the
+edge-product property does not give Tits' property (P) along infinite paths
+(`tree-amalgams-of-self-replicating-groups`).

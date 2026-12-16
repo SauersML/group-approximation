@@ -2,7 +2,7 @@
 rg: 2
 id: m11-linear-activity-group-b1-two-not-finitely-presented
 kind: claim
-title: The non-contracting M_11 group R = <M_11, a, b, c> has H_1(R) = Z^2 + (finite), because the a- and c-exponent sums survive every relation by a section-descent to stable words; so R and its simple Tits host are not finitely presented
+title: The non-contracting M_11 group R = <M_11, a, b, c> has H_1(R) = Z^2 + (finite), because the a- and c-exponent sums survive every relation by a section-descent to stable words; so R is not finitely presented
 artifacts:
   - experiments/m11-germ-characters-2026-09-18/exponent_descent.py
   - experiments/m11-germ-characters-2026-09-18/exponent_descent.out
@@ -37,9 +37,11 @@ the exponent sums of `a` and `c`.
    2(i) of `fully-self-replicating-fp-infinity-groups-are-acyclic`: two independent degree-1
    classes give `E_2 ≠ 0`. It is also item 3(d) there, which applies with `d = 11` and root
    image `M_11 ≤ Alt(11)`.
-3. **The Tits host dies too.** `Γ⁺_R = (R ≀ M_12) *_{R×R} (R ≀ M_12)` is a finitely
-   generated simple Tits-(P) group with amenable edge groups, but it is not finitely
-   presented, by item 4 of the target node.
+3. **The Tits host.** `Γ⁺_R = (R ≀ M_12) *_{R×R} (R ≀ M_12)` is a finitely
+   generated group with independence at every edge and amenable edge groups. It is **not simple**:
+   its abelianization is `ℤ ⊕ ℤ/2 ⊕ ⟨[b]⟩`. Whether it is finitely presented is **open**. An earlier
+   version said that it is simple and not finitely presented, from false lemmas
+   (`tree-amalgams-of-self-replicating-groups`).
 4. **Descent lemma (the method).** Let `R = ⟨P, Q⟩ ≤ Aut(X*)`, where `P` is finitary and
    each state in `Q` has every section in `Q^{±1} ∪ P`. Call a word over `Q^{±1}`
    **stable at `x`** if every letter has a section in `Q^{±1}` at the point where it is
@@ -75,7 +77,7 @@ not use germs, and it reaches both characters.
 
 **What is left for the Tits route of `boone-higman-conjecture`.**
 
-- **This candidate is dead.** Under item 3(d), a finitely presented `R ≅ R ≀_X P` with
+- **`R` itself is not finitely presented.** Under item 3(d), a finitely presented `R ≅ R ≀_X P` with
   root image in `Alt(X)` and `|X| ≥ 4` needs `b_1(R) ≤ 1`. Every group built like this one
   fails that as soon as two infinite-order states carry independent exponent
   characters.

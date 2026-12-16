@@ -46,9 +46,11 @@ Let `R = ⟨M_11, a, b, c⟩ ≤ Aut(X*)`. Let `S` be two generators of `M_11` t
    - Hence `R` is amenable, by Amir--Angel--Virág (linear-activity automaton groups are
      amenable; cited), and has no non-abelian free subgroup.
 4. **Tits host.** By `tits-hosts-for-transitive-local-actions` item 4, the group
-   `Γ⁺_R = (R ≀ M_12) *_{R × R} (R ≀ M_12)` on `T_{12}` is a finitely generated simple
-   Tits-(P) group with local action `M_12` and amenable edge groups `R × R`.
-   `Γ⁺_R` is finitely presented iff `R` is.
+   `Γ⁺_R = (R ≀ M_12) *_{R × R} (R ≀ M_12)` on `T_{12}` is a finitely generated group with
+   independence at every edge, local action `M_12` and amenable edge groups `R × R`.
+   `Γ⁺_R` is finitely presented if `R` is. An earlier version said "iff", and that `Γ⁺_R` is simple;
+   both came from false lemmas (`tree-amalgams-of-self-replicating-groups`). It is not simple
+   (`m11-linear-activity-group-b1-two-not-finitely-presented`, item 3).
 5. **Canonical L-presentation.** Let `σ : F → F` be the endomorphism sending each
    generator `s` to a fixed word for `s@1` (given in the proof). Let `Q_0` be the finite
    set made of:
@@ -94,7 +96,7 @@ Let `R = ⟨M_11, a, b, c⟩ ≤ Aut(X*)`. Let `S` be two generators of `M_11` t
 **What is left.** Compute `b_1(R)`, or equivalently decide whether the characters `χ_a`
 and `χ_c` of the cover (item 6) vanish on `K`.
 
-- `b_1(R) = 2` kills `R` outright.
+- If `b_1(R) = 2`, then `R` is not finitely presented.
 - `b_1(R) ≤ 1` needs an explicit relation of `R` with nonzero `a`- or `c`-exponent sum.
   Such a relation lies outside `L`, so it is an element of `K`: a word acting trivially on
   the tree that the recursion does not see. After that, the only remaining tools are ones

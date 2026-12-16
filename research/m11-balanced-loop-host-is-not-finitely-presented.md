@@ -2,7 +2,7 @@
 rg: 2
 id: m11-balanced-loop-host-is-not-finitely-presented
 kind: claim
-title: The balanced-loop host R° = <M_11, b, C> is not finitely presented, and neither is its simple Tits host; relations of a finitely presented self-similar group have stable sections in a finite section-closed set, for R° that set is made of pure powers b^55j, alpha^55j, beta^55j, and the relations (sigma^k(alpha))^11 keep the fixed section omega_alpha^11, which is nontrivial in Z/55 * Z/55
+title: The balanced-loop host R° = <M_11, b, C> is not finitely presented; relations of a finitely presented self-similar group have stable sections in a finite section-closed set, for R° that set is made of pure powers b^55j, alpha^55j, beta^55j, and the relations (sigma^k(alpha))^11 keep the fixed section omega_alpha^11, which is nontrivial in Z/55 * Z/55
 artifacts:
   - experiments/m11-balanced-loop-host-not-fp-2026-09-18/nonfp_checks.py
   - experiments/m11-balanced-loop-host-not-fp-2026-09-18/nonfp_checks.out
@@ -52,8 +52,10 @@ level-3 certificate on the sibling L-presentation.
    generators and `b, C ↦ 1`. Then `χ` kills `b^{55j}, α^{55j}, β^{55j}`. But
    `χ(ω_α)` is cyclically reduced of syllable length 14, so `χ(ω_α^{11}) ≠ 1`. By items 1–3,
    `K` is not the normal closure of any finite set.
-5. **Tits host.** `Γ⁺ = (R° ≀ M_12) *_{R°×R°} (R° ≀ M_12)` is a finitely generated simple group
-   that is **not finitely presented** (`tits-hosts-for-transitive-local-actions`).
+5. **Tits host.** `Γ⁺ = (R° ≀ M_12) *_{R°×R°} (R° ≀ M_12)` **is** finitely presented, because
+   `R°` has an exact finite L-presentation (`m11-balanced-loop-host-h1-is-z55`, item 5). An earlier version said no, from the false lemma that the host is finitely presented
+   only if `R°` is (`tree-amalgams-of-self-replicating-groups`). `Γ⁺` is finitely generated and not
+   simple (`m11-balanced-loop-host-h1-is-z55`, item 5).
 6. **The explicit inclusion fails.** `σ(R2(C)) ∉ ⟨⟨Q_0⟩⟩`. The witness is the map
    `φ_3 : F → A ≀ Aut(X^3)` given by level-3 sections followed by `χ`. It kills `Q_0` but
    not `σ(R2(C))`, which has six χ-nontrivial level-3 sections below vertex 1. The same holds

@@ -108,5 +108,6 @@ nothing. Step 2 shows that there is nothing to give. ∎
   criterion does not apply.
 - **The host.** `R°` is finitely generated and fully self-replicating with root image
   `M_11`. So `tits-hosts-for-transitive-local-actions` makes
-  `(R° ≀ M_12) *_{R°×R°} (R° ≀ M_12)` a finitely generated simple group, which is finitely
-  presented iff `R°` is. ∎
+  `(R° ≀ M_12) *_{R°×R°} (R° ≀ M_12)` a finitely generated group. By Step 2, `[b]` generates
+  `H_1(R°; Z)`, and `θ[b] = [b]` there. So the host is simple only if `H_1(R°; Z) = 0`, and this
+  group is `Z/55` by `m11-balanced-loop-host-h1-is-z55`. ∎

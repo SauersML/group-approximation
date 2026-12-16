@@ -270,8 +270,17 @@ Every survivor has `b_1(G) ≥ dim Λ_S ≥ 1` by §1. Item 3 of
 `fully-self-replicating-fp2-groups-have-odd-cyclic-h1` says a fully self-replicating group
 of type `FP_2` has finite `H_1`. So **no survivor is of type `FP_2`, and none is finitely
 presented.** Independently, item 3(d) of `fully-self-replicating-fp-infinity-groups-are-acyclic`
-(`d = 11 ≥ 4`) kills the 1310 survivors with `dim Λ_S ≥ 2`. By item 5 of the `FP_2` node,
-their Tits hosts `(G ≀ F) *_{G×G} (G ≀ F)` are not finitely presented either.
+(`d = 11 ≥ 4`) kills the 1310 survivors with `dim Λ_S ≥ 2`.
+
+*The Tits hosts* `(G ≀ F) *_{G×G} (G ≀ F)` are not decided by this
+(`tree-amalgams-of-self-replicating-groups`). By item 3 there, the abelianization of the host is
+`H_1(G)/(1 − θ²)H_1(G)`, with `θ[g] = Σ_x [g|_x]`. For the survivor of §2, `H_1(G; Z) = Z^3` with
+basis `[s], [t], [u]`, and `θ[s] = [s] + [t]`, `θ[t] = [t] + [u]`, `θ[u] = [u]`. So `θ² − 1` sends
+`[s]` to `2[t] + [u]`, `[t]` to `2[u]` and `[u]` to `0`, and the quotient is `Z ⊕ Z/4`.
+
+No survivor has a simple host. On `H_1(G; Q) ≠ 0`, `θ` is induced by the matrix `M`. In the chain,
+fan and cycle families `p ≤ 2`, so `θ² − 1` is nilpotent there, and it is not onto. In the scycle
+family `θ[u] = [u]`, and `[u] ≠ 0` because `e_u ∈ Λ_S`; so `θ² − 1` has a kernel, and it is not onto.
 
 Combined with item 5 of `unit-weight-polynomial-recursions-split-over-loop-edges`, **all
 16,384 members of the four screened families are not finitely presented.**

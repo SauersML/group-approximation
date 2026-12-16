@@ -50,13 +50,14 @@ basis vectors of `H_*(R; k)`, with the unit class `1 ∈ H_0` included in the ba
    `H_*(P; Z)` is `3`, as for `M_11`, `FP_3` already fails by
    `self-wreathing-groups-are-not-fp-infinity`, and item 4 is empty. It has content for
    `P` with `H_1 = H_2 = H_3 = 0`.
-5. **Tits hosts.** By `tits-hosts-for-transitive-local-actions`, the Tits host
-   `(R ≀ F) *_{R×R} (R ≀ F)` is finitely presented iff `R` is. So item 3 is a necessary
-   condition for a finitely presented section-closed Tits host.
+5. **Tits hosts.** Item 3 is a condition on `R`, not on the Tits host
+   `(R ≀ F) *_{R×R} (R ≀ F)`. An earlier version said that it is necessary for a finitely presented
+   host too. That used a false lemma and is not proved
+   (`tree-amalgams-of-self-replicating-groups`).
 
 **What it kills on the Tits route of `boone-higman-conjecture`.** Every fully
-self-replicating candidate with `b_1 ≥ 1` or with 2-torsion in `H_1` is not finitely
-presented, and neither is its Tits host, whatever the contraction behaviour. On the
+self-replicating candidate `R` with `b_1 ≥ 1` or with 2-torsion in `H_1` is not finitely
+presented, whatever the contraction behaviour. This does not decide its Tits host. On the
 graph:
 
 - `R' = ⟨M_11, b, c'⟩` of `m11-separated-loop-host-has-b1-one` has `H_1 ⊇ Z`, so it is
@@ -74,7 +75,8 @@ graph:
 
 **What survives.** `R_0 = ⟨M_11, b⟩` and the balanced-loop host `R° = ⟨M_11, b, C⟩` have
 `H_1 = Z/55`, which is odd and cyclic (`m11-balanced-loop-host-h1-is-z55`). `R_0` is
-contracting, so Bartholdi's theorem kills it. `R°` passes. So after this node the
+contracting, so it is not finitely presented by Bartholdi's theorem, although its Tits host is
+(`tree-amalgams-of-self-replicating-groups`). `R°` passes. So after this node the
 homological screen at `FP_2` is exactly this: odd cyclic `H_1`, with no condition on
 `H_2`. In degree 2 the only possible excess comes from pairs of degree-1 classes. With one
 degree-1 class in odd characteristic, a swap of the pair acts by `−1`, and every

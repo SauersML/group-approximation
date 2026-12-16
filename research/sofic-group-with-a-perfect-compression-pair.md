@@ -5,7 +5,7 @@ kind: claim
 title: Some finitely generated perfect sofic group N contains a finitely generated subgroup C that is infranormal, normally generates N, and has a non-normal centralizer
 distinct_from:
   sofic-groups-kill-rigid-compression-defects: that says such a pair cannot exist in a sofic group when both groups have property (T); here neither has it, since C is infinite and amenable and N is a nontrivial amalgam.
-  fully-self-replicating-tree-groups-give-fg-tits-hosts: that builds the same kind of amalgam from any fully self-replicating group and proves it simple; this shows that for an amenable one the amalgam is sofic and carries a compression pair.
+  fully-self-replicating-tree-groups-give-fg-tits-hosts: that builds the same kind of amalgam from any fully self-replicating group; this shows that for an amenable one the amalgam is sofic and carries a compression pair.
 ---
 
 **Definition.** A *perfect compression pair* is a finitely generated perfect group `N` with a finitely generated subgroup `C` such that
@@ -21,8 +21,8 @@ distinct_from:
 Put `X_+ = X + {*}` and `W = H wr_(X_+) Alt(X_+)`. Then `W` contains `H x H` in two ways: one factor as `H wr_X Alt(X)` on the coordinates `X`,
 the other as the coordinate copy at `*`; the second way exchanges the roles of the factors. The group is `N = W *_(H x H) W`, and `C = H x 1`.
 
-`N` is the type-preserving group of `fully-self-replicating-tree-groups-give-fg-tits-hosts` with `R = H` and `d = 5`. So it acts on the 6-regular tree, and by that
-node (established there, unreviewed) it is simple. Simplicity is not used below.
+`N` is the type-preserving group of `fully-self-replicating-tree-groups-give-fg-tits-hosts` with `R = H` and `d = 5`. So it acts on the 6-regular tree. By items 2 and 5 of
+`self-similar-wreath-amalgams-are-fp`, `N` is also finitely presented and simple. Neither is used below. (Until 2026-12-16 this page took simplicity from the node on tree groups, whose argument for it was wrong.)
 
 **Remark: such an `N` is never LEF.** Choose finitely many compressors that generate `N`, a finite generating set of `C`, and `delta`, `n`, `c` as in condition 3. The
 relations saying that these compressors map the generators of `C` into `C`, that `delta` commutes with `C`, and `[n delta n^-1, c] != 1` involve finitely many elements. A

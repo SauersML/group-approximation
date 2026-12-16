@@ -2,7 +2,7 @@
 rg: 2
 id: m11-loop-star-survivors-are-not-finitely-presented
 kind: claim
-title: The loops of the chain (a,a,e) survivor generate G, so the loop-star obstruction genuinely fails there, but a linear descent theorem for unit-weight polynomial recursions shows H_1 = Z^3; every one of the 1373 loop-star survivors has b_1 >= 1, so none is finitely presented, and neither is its Tits host
+title: The loops of the chain (a,a,e) survivor generate G, so the loop-star obstruction genuinely fails there, but a linear descent theorem for unit-weight polynomial recursions shows H_1 = Z^3; every one of the 1373 loop-star survivors has b_1 >= 1, so none is finitely presented
 artifacts:
   - experiments/loop-subgroup-membership-2026-09-19/descent.py
   - experiments/loop-subgroup-membership-2026-09-19/classify.py
@@ -49,8 +49,10 @@ Notation follows `unit-weight-polynomial-recursions-split-over-loop-edges`: `P =
 
 2. **But `H_1(G; Z) = Z^3`.** The three signed exponent sums `e_s, e_t, e_u` all descend to
    `G`, so `b_1(G) = 3`. Hence `G` is not of type `FP_2` and **not finitely presented**, by
-   item 3 of `fully-self-replicating-fp2-groups-have-odd-cyclic-h1`. By item 5 there, its
-   Tits host is not finitely presented either.
+   item 3 of `fully-self-replicating-fp2-groups-have-odd-cyclic-h1`. Whether its
+   Tits host is finitely presented is not decided here; an earlier version said no, from a false lemma
+   (`tree-amalgams-of-self-replicating-groups`). The host is not simple: its abelianization is
+   `Z ⊕ Z/4`.
 
 3. **Linear descent theorem.** The hypotheses are:
    - (U): every letter section has at most one state letter;
@@ -88,9 +90,10 @@ Notation follows `unit-weight-polynomial-recursions-split-over-loop-edges`: `P =
 
    So **every survivor has `b_1 ≥ 1` and is not finitely presented.** With item 5 of
    `unit-weight-polynomial-recursions-split-over-loop-edges`, all 16,384 screened
-   three-letter M_11 recursions are not finitely presented.
+   three-letter M_11 recursions are not finitely presented. The Tits hosts of the survivors are
+   not simple (§5 of the proof). Whether they are finitely presented is not decided here.
 
-5. **Design consequence.** Consider a unit-weight polynomial M_11 host satisfying (U),
+5. **Design consequence.** Consider a unit-weight polynomial M_11 group `G` satisfying (U),
    (Poly) and (T_p). If it is finitely presented, then it needs `Λ_S = 0`: every
    exponent-sum functional must be killed by condition (ii). That requires nonzero
    `C_D ∩ ker N`, meaning closed loop-graph walks whose letter sums are fixed by `M^p`,

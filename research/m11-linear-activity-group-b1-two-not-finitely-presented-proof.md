@@ -170,7 +170,10 @@ give `E_2 ≠ 0`. Then `h_2 = h_2 + dim E_2`, so `H_2(R; ℚ)` is infinite-dimen
 `FP_2` over `ℚ` would make it finite-dimensional. Item 3(d) of that node says the same
 directly.
 
-*Item 3.* By item 4 of `m11-linear-activity-self-replicating-group`, which is item 4 of
-`tits-hosts-for-transitive-local-actions`, `Γ⁺_R` is finitely presented iff `R` is.
+*Item 3.* By item 4 of `tits-hosts-for-transitive-local-actions`, `Γ⁺_R` is finitely generated. Let
+`θ[r] = Σ_x [r|_x]` on `H_1(R)`. The sections give `θ[a] = [a]`, `θ[b] = [b]` and
+`θ[c] = [c] + [a]`. So `θ²[c] = [c] + 2[a]`, and `(1 − θ²)H_1(R) = ⟨2[a]⟩`. By item 3 of
+`tree-amalgams-of-self-replicating-groups` the abelianization of `Γ⁺_R` is
+`H_1(R)/⟨2[a]⟩ = ℤ[c] ⊕ ℤ/2 ⊕ ⟨[b]⟩`, which is not `0`.
 
 *Item 4.* This is Lemma 2. ∎

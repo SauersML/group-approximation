@@ -78,6 +78,9 @@ its states inside `𝒪_d` is excluded, whatever its relations, as soon as:
 - **(ii)** some element has nonzero index, in which case it is not `FP_{d−1}`, and not
   `FP_∞`-acyclic as the Tits route expects.
 
+This excludes `R` itself. It does not decide the finiteness properties of the Tits host of `R`
+(`tree-amalgams-of-self-replicating-groups`).
+
 The invariant is the pair `(A, B)`. Every member dies at the same step, the acyclicity count of
 `fully-self-replicating-fp-infinity-groups-are-acyclic` item 3. In particular, redesigning the
 stable section-cycles, as proposed under "What the next candidate needs" in

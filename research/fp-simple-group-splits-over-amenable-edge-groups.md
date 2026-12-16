@@ -8,13 +8,15 @@ distinct_from:
   fg-simple-hyperlinear-tree-group-not-finitely-presented: That realizes this structure for finitely generated simple groups with locally finite stabilizers; this demands a finite presentation.
 ---
 
+**ESTABLISHED (2026-12-16)** by `fp-simple-group-splits-via-self-similar-amalgam`: the group `N = W *_(H x H) W` of `fp-simple-sofic-amalgam-of-amenable-groups`, with amenable vertex groups.
+
 There is a finitely presented infinite simple group `S` that acts without
 inversions on a tree, minimally and with finite quotient graph, whose vertex
 stabilizers are hyperlinear and whose edge stabilizers are amenable.
 
-If `S` is finitely presented and the edge groups are finitely generated, the
-standard finiteness lemma for graphs of groups makes the vertex groups
-finitely presented.  Because `S` is simple and not
+If `S` and the edge groups are finitely presented, the vertex groups are
+finitely presented.  An earlier version of this page said this for finitely generated edge
+groups; that is false, and the example above is a counterexample.  Because `S` is simple and not
 virtually cyclic, the action is faithful and has no global fixed point.
 
 ## Attempts
@@ -34,10 +36,11 @@ virtually cyclic, the action is faithful and has no global fixed point.
   simple (Minasyan--Osin arXiv:1310.6289 with erratum arXiv:1711.09486).
   Recorded as a literature pointer only; no exact theorem statement was
   checked.
-- **Live regime.**  Finitely generated infinite amenable edge groups such that
+- **The regime of the example.**  Finitely generated infinite amenable edge groups such that
   every pairwise vertex-stabilizer intersection is infinite, while the
-  fixator of the whole tree is trivial.  No example and no obstruction is
-  recorded.  A first test case is torsion-free virtually polycyclic edge
+  fixator of the whole tree is trivial.  The edge group of the example is `H x H` for a group
+  `H` of bounded automata; it is not finitely presented, and that is what made this case look
+  empty before.  A first test case is torsion-free virtually polycyclic edge
   groups, where Hirsch length forces fixators along any geodesic extension of
   a minimal segment to be finite-index subgroups of one another.
 - **Virtually nilpotent edge groups with every finite fixator infinite.**

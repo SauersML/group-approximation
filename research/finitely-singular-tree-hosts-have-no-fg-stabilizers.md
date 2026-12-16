@@ -21,7 +21,8 @@ singular vertices and
 `Γ(G, ρ) = {g ∈ Aut(T) : Sing(g) is finite}`.
 
 For a half-tree `Y`, `R_Γ(Y)` is the rigid stabilizer: elements of `Γ` fixing every
-vertex outside `Y`.
+vertex outside `Y`. On this page (P) means independence at every edge,
+`Γ_f = R_Γ(Y_f) · R_Γ(Y_{f̄})`. Tits' simplicity theorem needs it along infinite paths too.
 
 **Theorem.**
 
@@ -76,7 +77,9 @@ stabilizer to have a deep singularity.
 generated edge group, as asked in Attempt 8, must contain elements with infinitely
 many singular vertices over every edge-free core. These are automaton-type or
 branch-type tree automorphisms, as in the locally finite case
-(`tits-independence-vertex-groups-are-branch-type`). The live question becomes
+(`tits-independence-vertex-groups-are-branch-type`). On locally finite trees some of these groups are
+finitely presented, for example the host of `⟨A_5, b⟩` in
+`fully-self-replicating-tree-groups-give-fg-tits-hosts`, which is not simple. The live question is
 whether such infinitely singular (P)-groups of infinite valence can be finitely
 presented.
 

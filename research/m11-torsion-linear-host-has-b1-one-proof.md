@@ -53,7 +53,9 @@ bounded, and `M_11` is finitary. The automaton `{a, b, c, g}` is finite-state wi
 most linear activity, so `R'` is amenable by Amir–Angel–Virág (cited).
 
 **Tits host.** Item 4 of `tits-hosts-for-transitive-local-actions` applies with
-`F = M_12` and `F_0 = M_11`.
+`F = M_12` and `F_0 = M_11`. For `θ[r] = Σ_x [r|_x]` on `H_1(R'; Z)`, the sections give
+`θ[a] = [a]`, `θ[b] = [b]` and `θ[c] = [c] + [g] = [c]`, since `[g] = [a] − [a] = 0`. So `θ = 1`, and by
+`tree-amalgams-of-self-replicating-groups`, item 3, the abelianization of the host is `H_1(R'; Z)`.
 
 ## 2. The relation `U` (item 2)
 

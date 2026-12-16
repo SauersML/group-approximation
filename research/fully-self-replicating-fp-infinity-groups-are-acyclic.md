@@ -7,7 +7,7 @@ artifacts:
   - experiments/self-replicating-homology-2026-09-17/verify_wreath_coinvariants.py
   - experiments/self-replicating-homology-2026-09-17/verify_wreath_coinvariants.out
 distinct_from:
-  fully-self-replicating-tree-groups-give-fg-tits-hosts: that builds the simple Tits-(P) host from a fully self-replicating R and reduces its finite presentation to that of R; this proves homological necessary conditions on R itself, which any finitely presented or FP_infinity host of that shape must meet.
+  fully-self-replicating-tree-groups-give-fg-tits-hosts: that builds the tree amalgam with independence at every edge from a fully self-replicating R; this proves homological necessary conditions for finite presentation and FP_infinity of R itself, which do not decide the amalgam.
   tits-independence-vertex-groups-are-branch-type: that shows vertex groups of (P)-hosts are branch-type; this constrains the homology of the self-replicating groups that such branch-type vertex groups are built from.
   self-similar-spinal-groups-not-fp-torsion-quotients: that is about finitely presented torsion covers of spinal groups; this is a Kunneth-coinvariant argument that uses only the abstract isomorphism R = R wr_X P and applies to non-contracting groups.
 ---
@@ -52,9 +52,12 @@ characteristic does not divide `|P|`, and `h_n = dim_k H_n(R; k)`, a cardinal.
    exist. It is consistent for `P = Sym(X)`, as the script confirms.
 
 **What it says about the Tits route of `boone-higman-conjecture`.**
-`fully-self-replicating-tree-groups-give-fg-tits-hosts` reduces a finitely presented
-simple (P)-host of the form `(R ≀ A_{d+1}) *_{R×R} (R ≀ A_{d+1})` to a finitely presented
-fully self-replicating `R` with root image `A_d`. Contracting `R` are excluded by
+`fully-self-replicating-tree-groups-give-fg-tits-hosts` builds the host
+`(R ≀ A_{d+1}) *_{R×R} (R ≀ A_{d+1})` from a
+fully self-replicating `R` with root image `A_d`. It is finitely presented if `R` is, and also if
+`R` is finitely generated and contracting. An earlier version of this page said "only if `R` is", from a false lemma
+(`tree-amalgams-of-self-replicating-groups`). So what follows is about finitely presented `R`, and
+not about finitely presented hosts. Contracting `R` are not finitely presented, by
 Bartholdi's theorem. This node excludes, whatever the contraction behaviour:
 
 - every candidate `R` with `b_1(R) ≥ 2`, or with `dim H_1(R; F_p) ≥ 2` for a prime

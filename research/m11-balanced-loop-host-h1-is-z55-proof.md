@@ -164,8 +164,14 @@ This is item 2(i) of `fully-self-replicating-fp2-groups-have-odd-cyclic-h1`, so
 
 ## Item 5
 
-Item 5 is item 5 of `tits-hosts-for-transitive-local-actions`, applied to `R°`, with local
-action `M_12 ⊇ M_11` as in `m11-balanced-loop-host-has-finite-h1`. ∎
+Apply item 4 of `tits-hosts-for-transitive-local-actions` to `R°`, with local
+action `M_12 ⊇ M_11` as in `m11-balanced-loop-host-has-finite-h1`. The map `θ[r] = Σ_x [r|_x]`
+sends `[b]` to `[b] + [α] + [β] = [b]`, because `M_11` is perfect. By item 1 `[b]` generates
+`H_1(R°; Z)`, so `θ = 1` and `1 − θ² = 0`. (Check on `C`: `θ[C] = [C] + [bα] − [C] = [b] = [C]`.) By
+`tree-amalgams-of-self-replicating-groups`, item 3, the abelianization of the host is
+`H_1(R°; Z) = Z/55`, and the derived subgroup is simple, since `M_11` has no fixed point on `X`. The host is finitely presented by
+item 1 there: in `m11-balanced-loop-host-has-exact-finite-l-presentation` the endomorphism `σ` lifts
+`s ↦ s@1`, and all relations follow from the words `σ^n(q)`, `q ∈ Q_0`. ∎
 
 ## The script
 

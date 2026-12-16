@@ -131,8 +131,10 @@ every `s ∈ Aut(X*)` with root permutation in `A_d` and all sections in `R` lie
 In particular the rooted permutations, with trivial sections, form a copy of `A_d` in `R`.
 The section map is an isomorphism `R ≅ R ≀_X A_d`, and it carries this copy onto the
 complement. So item 4 applies. `R` is not finitely generated for `d = 3, 4`, and not
-finitely presented for `d ≥ 5`. By item 4 of that node, `Γ_R` and `Γ⁺` are finitely
-presented iff `R` is. So neither is ever finitely presented. ∎
+finitely presented for `d ≥ 5`. ∎
+
+This does not decide `Γ_R` and `Γ⁺`. An earlier version used that they are finitely presented only
+if `R` is, which is false (`tree-amalgams-of-self-replicating-groups`).
 
 ## 6. The script
 

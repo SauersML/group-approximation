@@ -214,5 +214,7 @@ relation on a stable cycle, with `W` as in Lemma 5.
   and of `fully-self-replicating-tree-groups-give-fg-tits-hosts`. For congruence quotients:
   `G_n = G_{n−1} ≀ M_11`, and `M_11` is perfect.
 - **Host.** `tits-hosts-for-transitive-local-actions` applies to any `R` satisfying (S), (B)
-  and (A) with root image `M_11 = Stab_{M_12}(12)`. It gives a finitely generated simple
-  `Γ⁺`, which is finitely presented, or `F_∞`, if and only if `R''` is. ∎
+  and (A) with root image `M_11 = Stab_{M_12}(12)`. It gives a finitely generated
+  `Γ⁺`, which is finitely presented, or `F_∞`, if `R''` is. The map `θ[r] = Σ_x [r|_x]` has
+  `θ[b] = [b]` and `θ[u] = [u] + [b]`, so `(1 − θ²)H_1(R'') = ⟨2[b]⟩ = ⟨[b]⟩`. By
+  `tree-amalgams-of-self-replicating-groups`, item 3, the abelianization of `Γ⁺` is `Z/55`. ∎

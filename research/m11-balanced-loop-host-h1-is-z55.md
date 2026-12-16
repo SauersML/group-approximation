@@ -34,9 +34,12 @@ most 5, and that `b` has order exactly `55`.
 4. **Degree 3 is not silent.** For `p ∈ {5, 11}`, `H_3(R°; F_p)` is infinite-dimensional.
    This is a concrete form of "not `FP_3`", which is already known from
    `self-wreathing-groups-are-not-fp-infinity`.
-5. **Tits host.** The simple host `(R° ≀ M_12) *_{R°×R°} (R° ≀ M_12)` has abelianization
-   `0`, since it is simple. It is finitely presented iff `R°` is, by
-   `tits-hosts-for-transitive-local-actions`. That remains **open**.
+5. **Tits host.** The host `(R° ≀ M_12) *_{R°×R°} (R° ≀ M_12)` is **not simple**: its
+   abelianization is `Z/55`, and its derived subgroup is simple. It is finitely presented, although `R°` is not: `R°` has the
+   finite L-presentation of `m11-balanced-loop-host-has-exact-finite-l-presentation`, and item 1 of
+   `tree-amalgams-of-self-replicating-groups` applies. An earlier version said that it is simple, and
+   finitely presented only if `R°` is; both came from false lemmas
+   (`tree-amalgams-of-self-replicating-groups`).
 
 **What this settles on the step "is `R°` `FP_2`?"** It is not settled. The step is
 blocked on homological grounds, by item 3. Every obstruction on the graph that has been

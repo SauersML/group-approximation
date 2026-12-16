@@ -2,7 +2,7 @@
 rg: 2
 id: m11-separated-loop-host-has-b1-one
 kind: claim
-title: The separated-loop redesign R' = <M_11, b, c'>, c' = (1,1,1,c',b alpha,1,...,1), is fully self-replicating and non-contracting and passes the ray-loop test at every periodic ray (loop groups C_55 at 1^infinity, Z at 4^infinity), but its loop character is onto Z, so H_1(R') = Z + (cyclic of order dividing 55) and R' and its Tits host are not FP_10
+title: The separated-loop redesign R' = <M_11, b, c'>, c' = (1,1,1,c',b alpha,1,...,1), is fully self-replicating and non-contracting and passes the ray-loop test at every periodic ray (loop groups C_55 at 1^infinity, Z at 4^infinity), but its loop character is onto Z, so H_1(R') = Z + (cyclic of order dividing 55) and R' is not FP_10
 artifacts:
   - experiments/m11-separated-loop-host-2026-09-18/separated_loop_checks.py
   - experiments/m11-separated-loop-host-2026-09-18/separated_loop_checks.out
@@ -45,8 +45,11 @@ This is the design proposed at the end of `m11-odometer-free-host-is-not-finitel
    `fp-self-similar-finitely-supported-loops-give-characters` is the `c'`-exponent
    sum. It is a surjection `e : R' ↠ Z`. Hence
    `H_1(R'; Z) ≅ Z[c'] ⊕ ⟨[b]⟩`, with `[b]` of order dividing `55`, and `b_1(R') = 1`.
-5. **Finiteness.** `R'` is not of type `FP_{10}` over `Q`, and not `FP_∞`. Neither is its
-   simple Tits host `(R' ≀ M_12) *_{R'×R'} (R' ≀ M_12)`. `FP_2` is not obstructed by
+5. **Finiteness.** `R'` is not of type `FP_{10}` over `Q`, and not `FP_∞`. For its
+   Tits host `(R' ≀ M_12) *_{R'×R'} (R' ≀ M_12)` this is not decided. An earlier version excluded `FP_{10}`
+   for the host, and called it simple, from false lemmas
+   (`tree-amalgams-of-self-replicating-groups`). The host is **not simple**: its abelianization is
+   `Z`. `FP_2` of `R'` is not obstructed by
    anything on the graph:
    - `b_1 = 1` meets the bound of `fully-self-replicating-fp-infinity-groups-are-acyclic`
      item 3(d), and one odd class gives no excess in degree 2;

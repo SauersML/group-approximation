@@ -2,7 +2,7 @@
 rg: 2
 id: m11-balanced-loop-host-has-finite-h1
 kind: claim
-title: The balanced-loop host R° = <M_11, b, C>, C = (1,1,1,C,b alpha,C^-1,1,...,1), is fully self-replicating, non-contracting and has H_1 cyclic of order dividing 55; its loop groups are C_55, Z or trivial, so it passes the ray-loop test, the loop-character test and the abelianization tests, and finite presentation of R° and of its simple Tits host is open
+title: The balanced-loop host R° = <M_11, b, C>, C = (1,1,1,C,b alpha,C^-1,1,...,1), is fully self-replicating, non-contracting and has H_1 cyclic of order dividing 55; its loop groups are C_55, Z or trivial, so it passes the ray-loop test, the loop-character test and the abelianization tests, and finite presentation of R° and of its Tits host is not decided here
 artifacts:
   - experiments/m11-separated-loop-host-2026-09-18/balanced_loop_checks.py
   - experiments/m11-separated-loop-host-2026-09-18/balanced_loop_checks.out
@@ -58,9 +58,12 @@ This is `R'` of `m11-separated-loop-host-has-b1-one` with one more exit, `C^{−
    - Its activity is exponential: `C` has `2^n` nontrivial level-`n` sections, on
      `{4, 6}^n`. So amenability is unknown.
 
-   Whether `R°` is finitely presented is **open**. So is `FP_∞`. The same holds for its Tits
-   host `(R° ≀ M_12) *_{R°×R°} (R° ≀ M_12)`, which is simple and finitely generated, and
-   finitely presented iff `R°` is, by `tits-hosts-for-transitive-local-actions`.
+   Whether `R°` is finitely presented, or `FP_∞`, is not decided here. It is **not** finitely
+   presented, by `m11-balanced-loop-host-is-not-finitely-presented`. Its Tits
+   host `(R° ≀ M_12) *_{R°×R°} (R° ≀ M_12)` is finitely generated. It is not simple
+   (`m11-balanced-loop-host-h1-is-z55`, item 5), and it is finitely presented (same item).
+   An earlier version called it simple, and finitely presented iff `R°` is, from false lemmas
+   (`tree-amalgams-of-self-replicating-groups`).
 
 **Why the balance matters.** The exit `C^{−1}` at `6` does two jobs. It makes `C` a product
 of conjugates of `M_11` and of a section of `b` (item 2), so no character survives. It also

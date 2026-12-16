@@ -38,7 +38,7 @@ for the rank metric. Whether the criterion of this lane, `branching-kazhdan-pair
 ## Open here
 
 - Does a nonabelian branching pair of Kazhdan groups ever have rank models?
-- Is there a finitely presented linear sofic group that is not sofic? The groups above are finitely generated; finite presentation was not examined.
+- Is there a finitely presented group that is linear sofic *over `C`* and not sofic? In every positive characteristic there is one: `fp-linear-sofic-nonsofic-group` (2026-12-16). The step that is missing in characteristic 0 is in the Attempts there.
 - Is there an amenable group with a perfect compression pair? Then the group ring in the first line would be that of an amenable group. The configuration used here is not
   available: `N` acts on the ends of a tree, `C` is supported on a half-tree `Y`, some elements of `N` move `Y` onto two disjoint subsets of `Y`, and one moves the complement of `Y`
   into `Y`. An invariant mean would give `Y` and its complement the value `0`.

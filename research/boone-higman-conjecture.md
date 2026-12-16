@@ -279,6 +279,20 @@ The August audit and the September correction artifacts carry the arguments.
 
 8. **Tits' independence property as the simplicity engine** (heretic lane,
    2026-09-17).
+   - *Correction (2026-12-16).* Earlier versions of this attempt, and of the September 18 and 19
+     entries below, used two false statements about the hosts `(R ≀ F) *_{R×R} (R ≀ F)`.
+     - *Finite presentation.* They said that a host is finitely presented iff `R` is. It is
+       finitely presented if `R` is, and also if `R` is finitely generated and contracting, although
+       `R` is then not finitely presented. The same holds for some other `R`, such as `R°`. For the
+       remaining `R` that are not finitely presented it is open. The lemma
+       used for "only if" needs finitely *presented* edge groups.
+     - *Simplicity.* They said that the hosts are simple by Tits' theorem. That theorem needs
+       independence along infinite paths too, and the hosts have it only at edges. No host below
+       whose `H_1(R)` is known is simple.
+
+     The correct statements are in `tree-amalgams-of-self-replicating-groups`. What is said below
+     about `R` itself stands. So the kills and design rules are for finitely presented `R`, not for
+     finitely presented hosts.
    - *The idea.* The families here share three unstated assumptions:
      - simplicity comes from a Cantor full group, ring units or a maximal kernel;
      - finite presentation is certified on one overgroup through pair-orbit
@@ -287,8 +301,8 @@ The August audit and the September correction artifacts carry the arguments.
 
      Denying all three at once gives the following scheme. Take an amalgam
      `A *_C B` of finitely presented groups over a finitely generated `C`. It is
-     finitely presented for free. Tits' property (P) on its Bass--Serre tree gives
-     simplicity when `C` normally generates `A` and `B`, and the word problem is
+     finitely presented for free. Tits' property (P) on its Bass--Serre tree, for all paths,
+     gives simplicity when `C` normally generates `A` and `B`, and the word problem is
      only as hard as membership of `C` in `A` and `B`.
    - *Where the geometric version dies.* By
      `tits-independence-amalgams-force-self-product-edge-groups`, a faithful
@@ -309,14 +323,14 @@ The August audit and the September correction artifacts carry the arguments.
      stabilizers are residually finite branch-type groups, and they are branch
      groups when the local actions are 2-transitive. If `Γ` and its edge
      stabilizers are finitely presented, the vertex stabilizers are finitely
-     presented too. The locally finite Tits route therefore needs a finitely
-     presented branch-type group. No finitely presented branch group is known
-     (Bartholdi--Grigorchuk--Šunić). The route also cannot contain an infinite
-     simple Kazhdan input.
+     presented too. With finitely presented edge stabilizers, the locally finite Tits route
+     therefore needs a finitely presented branch-type group. No finitely presented branch group is
+     known (Bartholdi--Grigorchuk--Šunić). With edge stabilizers that are only finitely generated it
+     does not need one. The route also cannot contain an infinite simple Kazhdan input.
    - *What is left.* Edge groups with self-similar direct products, as in Thompson
-     groups or branch groups. It is open whether any finitely presented group acts
-     faithfully on a tree with (P), a nontrivial finitely generated edge group, and
-     not both indices 2.
+     groups or branch groups. It was open here whether any finitely presented group acts
+     faithfully on a tree with independence at every edge, a nontrivial finitely generated edge
+     group, and not both indices 2. The host of `⟨A_5, b⟩` below is one. It is not simple.
    - *The finitary infinite-valence route dies* (heretic lane w3-030,
      2026-09-17). By `finitely-singular-tree-hosts-have-no-fg-stabilizers`, fix
      a core `G ≤ Aut(T)` in which only `1` fixes an edge, and a radius `ρ`. Any
@@ -333,10 +347,10 @@ The August audit and the September correction artifacts carry the arguments.
      - *What is left.* A host with that property needs elements that are
        infinitely singular over every such core, of automaton or branch type,
        as in `tits-independence-vertex-groups-are-branch-type`.
-   - *The section-closed locally finite route dies* (prover lane w6-030,
-     2026-09-18). `fully-self-replicating-tree-groups-give-fg-tits-hosts` builds a
-     finitely generated simple host `(R ≀ A_{d+1}) *_{R×R} (R ≀ A_{d+1})` from a fully
-     self-replicating `R ≅ R ≀_X A_d`. It is finitely presented iff `R` is. By
+   - *The section-closed locally finite route has no finitely presented `R` for `A_{d+1}`*
+     (prover lane w6-030, 2026-09-18). `fully-self-replicating-tree-groups-give-fg-tits-hosts` builds a
+     finitely generated host `(R ≀ A_{d+1}) *_{R×R} (R ≀ A_{d+1})` from a finitely generated fully
+     self-replicating `R ≅ R ≀_X A_d`. By
      `self-wreathing-groups-are-not-fp-infinity`, every iterated wreath product of `P`
      is a retract of any `R ≅ R ≀_X P`. So `H_k(R)` contains `H_k(P)^n` for every `n`,
      where `k` is the first nonzero degree of `P`.
@@ -344,19 +358,24 @@ The August audit and the September correction artifacts carry the arguments.
        For `d ≥ 5`, `k = 2` (Schur multiplier `Z/2`), and `R` is not finitely presented.
        This holds with or without contraction. No `R ≅ R ≀ P` with `P ≠ 1` finite is
        `FP_∞`.
-     - *What is left.* Hosts whose point-stabilizer local action is superperfect, such
-       as `M_12 ⊃ M_11` or `M_24 ⊃ M_23`, where the argument only rules out `FP_3`.
-       Also left are non-split self-branching groups, where `R^X ⊴ R` has no complement.
+     - *What is left.* For a finitely presented `R`: point stabilizers that are superperfect, such
+       as `M_12 ⊃ M_11` or `M_24 ⊃ M_23`, where the argument only rules out `FP_3`, and
+       non-split self-branching groups, where `R^X ⊴ R` has no complement.
+     - *The host does not need this.* For `d = 5` the contracting group `R = ⟨A_5, b⟩` has a
+       finitely presented host. The host is not simple: its abelianization is `Z/15`, and its
+       derived subgroup is a finitely presented infinite simple group.
    - *The superperfect escape is open at FP_2, and the non-split escape is empty*
      (prover lane w7-030, 2026-09-18). See `tits-hosts-for-transitive-local-actions`.
      - *What holds.* The Krasner--Kaloujnine cocycle `κ(σ,c) = τ_{σc}^{-1} σ τ_c`
        replaces the `A_{d+1}` parity lemma. So the host
-       `(R ≀_C F) *_{R×R} (R ≀_C F)` exists, and is simple with (P), for every transitive
-       `F` generated by its point stabilizers. It is finitely presented iff `R` is.
-       A finitely presented host of this form therefore needs a superperfect `F_0`.
+       `(R ≀_C F) *_{R×R} (R ≀_C F)` exists, with independence at every edge, for every transitive
+       `F` generated by its point stabilizers. A finitely presented `R` needs a superperfect
+       `F_0`. A finitely presented host does not: `F = A_6` has one.
        For `F = M_12`, the group `R = ⟨M_11, b⟩` with `b = (b, α, β, 1, …)` is fully
-       self-replicating, checked in GAP. It gives a finitely generated simple (P) group
-       on `T_12`. It is bounded, hence contracting, and Bartholdi's theorem kills it.
+       self-replicating, checked in GAP. It is bounded, hence contracting, so by Bartholdi's
+       theorem `R` is not finitely presented. Its host on `T_12` is finitely presented. The host is
+       not simple: its abelianization is `Z/55`, and its derived subgroup is a finitely presented
+       infinite simple group.
      - *Where it fails.* For superperfect `F_0`, every congruence quotient and every
        retract `W_n` is superperfect. So no finite-quotient or retract argument can
        reach `FP_2`.
@@ -364,9 +383,10 @@ The August audit and the September correction artifacts carry the arguments.
        rooted `F_0` is always a complement there. Without a complement, the transfer
        through `Stab_R(n)` dies: the index `|W_n|` grows exponentially, while the
        available homology `H_k(W_n)` grows only linearly in `n`.
-     - *What is left.* A non-contracting finitely presented fully self-replicating `R`
-       with root image `M_11`, `M_23` or `PSL(2,8)`. This is a case of the open
-       finitely presented branch-group question.
+     - *What is left.* Two questions. Is there a non-contracting finitely presented fully
+       self-replicating `R` with root image `M_11`, `M_23` or `PSL(2,8)`? This is a case of the open
+       finitely presented branch-group question. And which non-contracting `R` have finitely
+       presented hosts?
    - *Infinite-order invariants are blind too. The first non-contracting `M_11`
      candidate reduces to one kernel* (prover lane w8-030, 2026-09-18). See
      `self-wreathing-groups-have-full-sigma-invariants` and
@@ -379,24 +399,28 @@ The August audit and the September correction artifacts carry the arguments.
      - *What holds, part 2: the candidate.* `R = ⟨M_11, a, b, c⟩`, with
        `a = (a, 1, …) α` an odometer and `c = (c, a, 1, …)`. It is fully
        self-replicating, not contracting, of linear activity, and amenable. Its Tits
-       host is a new finitely generated simple (P) group on `T_12`.
+       host is a new finitely generated group on `T_12`. It is not simple.
      - *What holds, part 3: the cover.* The canonical L-presentation
        `⟨S | Q_0 | σ⟩` has `Q_0` = the `M_11` relators plus commutators. It presents a cover
        `G ≅ G ≀ M_11` with `b_1(G) ≥ 2`. So `G` is not finitely presented: this is the
        L-presentation signature, obtained without contraction.
      - *Where it stops.* `R = G/K`, where `K ≅ K^X` is the tree-action kernel of the cover.
-       - If `K = 1`, `R` is dead.
+       - If `K = 1`, `R` is not finitely presented.
        - If `R` is finitely presented, some relator outside the L-presentation has
          nonzero `a`- or `c`-exponent sum.
      - *What is left.* Decide `b_1(R) ∈ {0, 1, 2}`, or equivalently whether `K` kills
-       `χ_a` or `χ_c`. The value `2` kills `R`.
-   - *What is left.* A Tits-(P) host needs infinite valence, or edge stabilizers
-     that are not finitely presented, or a positive answer to the finitely
-     presented branch-group question. The open first step is whether some
-     finitely presented group acts faithfully and minimally, with no fixed end,
-     on a tree of infinite valence with (P) and a nontrivial finitely generated
-     edge group. There the ball fixator only contains the restricted product of
-     rigid stabilizers, and the branch-type conclusion lapses.
+       `χ_a` or `χ_c`. If it is `2`, `R` is not finitely presented.
+   - *What is left.* A finitely presented Tits-(P) host needs infinite valence, or edge
+     stabilizers that are not finitely presented, or a positive answer to the finitely
+     presented branch-group question. The second case occurs on locally finite trees: every finitely
+     generated contracting `R` as above has a finitely presented host. This is no progress on the
+     embedding problem, because a contracting `R` already embeds in Nekrashevych's finitely
+     presented group `V_R`. Open are:
+     - which non-contracting `R` have finitely presented hosts;
+     - whether some finitely presented group acts faithfully and minimally, with no fixed end,
+       on a tree of infinite valence with (P) and a nontrivial finitely generated
+       edge group. There the ball fixator only contains the restricted product of
+       rigid stabilizers, and the branch-type conclusion lapses.
 9. **A universal host from rewriting-system dynamics** (reframer lane sw-010,
    2026-09-17).
    - *The idea.* Feed a hard finitely presented group into
@@ -634,14 +658,16 @@ a presentation or a complexity grade.
 
 **September 18: the balanced-loop Tits host.**  This attempt is the Tits route through
 the fully self-replicating `M_11`-group `R° = ⟨M_11, b, C⟩`
-(`m11-balanced-loop-host-has-finite-h1`). Its simple host is finitely presented iff
-`R°` is.
+(`m11-balanced-loop-host-has-finite-h1`). Its host is finitely presented if `R°` is. An earlier
+version said "iff", and called the host simple. Both came from false lemmas (Attempt 8, correction).
+The host is finitely presented and not simple; its derived subgroup is a finitely presented
+infinite simple group of index 55.
 
 - The homological screen is now complete in degree 2:
   - a fully self-replicating group of type `FP_2` has odd cyclic `H_1`, over every
     field, including `p = 2` and the primes dividing `|P|`
     (`fully-self-replicating-fp2-groups-have-odd-cyclic-h1`);
-  - this kills every `b_1 ≥ 1` candidate on this route.
+  - so no candidate `R` with `b_1 ≥ 1` is finitely presented.
 - `R°` passes that screen: `H_1(R°) = Z/55` exactly
   (`m11-balanced-loop-host-h1-is-z55`).
 - The degree-2 Nakaoka recursion for `R°` is the identity, so homology cannot decide
@@ -665,20 +691,20 @@ There are two ways forward:
 - derive the `M_11` relations for `ι_1(M_11)` inside `G_0`;
 - find a quotient of `G_0` that does not factor through `G_0 ↠ G_0 ≀ M_11`.
 
-**September 18: the balanced-loop host is not finitely presented.**  This closes the `R°`
-route (`m11-balanced-loop-host-is-not-finitely-presented`).
+**September 18: the balanced-loop group `R°` is not finitely presented.**  This settles `R°`
+itself, not its Tits host, which is finitely presented (`m11-balanced-loop-host-is-not-finitely-presented`).
 
 - For a finitely presented self-similar group, the relations have stable sections in a
   finite section-closed set `Q^∞`. For `R°`, weight-preserving section cycles end in pure
   powers, so `Q^∞ ⊆ {b^{55j}, α^{55j}, β^{55j}}`.
 - The relations `σ^k(α)^{11}` keep the fixed section `ω_α^{11}` at `1^k`, and it is
-  nontrivial in `Z/55 * Z/55`. So `R°` and its simple Tits host are not finitely presented.
+  nontrivial in `Z/55 * Z/55`. So `R°` is not finitely presented.
 - The explicit inclusion also fails: `σ(R2(C)) ∉ ⟨⟨Q_0⟩⟩`, witnessed by level-3 sections
   mapped to `S_5`. So the L-presentation tower is strictly increasing.
 
 *Dead* for `R°`. The argument is not homological. It shows that the descent which made
 the L-presentation exact also forces non-finite presentation. A finitely presented
-candidate on the Tits route needs a stable relator that is not a pure power: a relation on
+`R` needs a stable relator that is not a pure power: a relation on
 a weight-preserving section cycle that mixes state letters, or state letters with root
 permutations.
 
@@ -694,13 +720,14 @@ permutations.
   presented.
 
 This gives a second proof for `R°`. It is new for the separated-loop host `R'`, which H_1
-had left open, and for the decorated-loop host `R_γ`, after a Nielsen move. Their simple
-Tits hosts are not finitely presented either.
+had left open, and for the decorated-loop host `R_γ`, after a Nielsen move. Whether their
+Tits hosts are finitely presented is open. An earlier version said no, from a false lemma
+(Attempt 8, correction).
 
-*Dead* for every pure-loop design. A finitely presented candidate needs stable relators
+*Dead* for every pure-loop design of a finitely presented `R`. Such an `R` needs stable relators
 that mix letters of different root image in every free basis. It would also be a finitely
 presented branch group, which is the open Bartholdi–Grigorchuk–Šunić question. So the
-Tits route is at least as hard as that question.
+Tits route with a finitely presented `R` is at least as hard as that question.
 
 **September 18: same-point loops reduce to loop-graph words.** See
 `same-point-loop-recursions-reduce-to-loop-graph-words`.
@@ -810,9 +837,9 @@ See `m11-loop-star-survivors-are-not-finitely-presented`.
   - `b_1 ≥ 2` for 673 survivors;
   - `b_1 ≥ 1` for the other 63 (fan, cycle, scycle).
 
-  By `fully-self-replicating-fp2-groups-have-odd-cyclic-h1`, none is `FP_2`, and neither
-  is its Tits host. All 16,384 screened three-letter M_11 recursions are therefore not
-  finitely presented.
+  By `fully-self-replicating-fp2-groups-have-odd-cyclic-h1`, none is `FP_2`. All 16,384 screened
+  three-letter M_11 recursions are therefore not finitely presented. This does not decide their
+  Tits hosts.
 
 *Design rule (adds to the September 19 loop-star rule)*: a finitely presented unit-weight
 polynomial host needs `Λ_S = 0`. Every exponent-sum functional must be killed by closed

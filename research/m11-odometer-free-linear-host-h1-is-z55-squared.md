@@ -2,7 +2,7 @@
 rg: 2
 id: m11-odometer-free-linear-host-h1-is-z55-squared
 kind: claim
-title: The odometer-free linear-activity group R'' = <M_11, b, c>, c = (c, b alpha, 1, ..., 1), is fully self-replicating, amenable and non-contracting, with H_1(R''; Z) = (Z/55)^2 exactly; so b_1 = 0 and R'' passes every known homological obstruction to finite presentation, including the FP_infinity prime condition, and its Tits host is a simple group with the same finiteness
+title: The odometer-free linear-activity group R'' = <M_11, b, c>, c = (c, b alpha, 1, ..., 1), is fully self-replicating, amenable and non-contracting, with H_1(R''; Z) = (Z/55)^2 exactly; so b_1 = 0 and R'' passes every known homological obstruction to finite presentation, including the FP_infinity prime condition; its Tits host is finitely generated and not simple
 artifacts:
   - experiments/m11-torsion-linear-host-2026-09-18/odometer_free_host.py
   - experiments/m11-torsion-linear-host-2026-09-18/odometer_free_host.out
@@ -64,8 +64,10 @@ the products `bπ`.
    `R''` is the first non-contracting fully self-replicating `M_11` group on the graph for
    which no homological obstruction to type `FP_∞` is known in degree 1.
 5. **Tits host.** By `tits-hosts-for-transitive-local-actions`,
-   `Γ⁺ = (R'' ≀ M_12) *_{R''×R''} (R'' ≀ M_12)` is a finitely generated simple group. It is
-   finitely presented, or of type `F_∞`, if and only if `R''` is.
+   `Γ⁺ = (R'' ≀ M_12) *_{R''×R''} (R'' ≀ M_12)` is a finitely generated group. It is
+   finitely presented, or of type `F_∞`, if `R''` is. An earlier version said "if and only if", and
+   that `Γ⁺` is simple; both came from false lemmas (`tree-amalgams-of-self-replicating-groups`). By
+   item 3 and that node, `Γ⁺` is **not simple**: its abelianization is `Z/55`.
 
 **What is left for the Tits route of `boone-higman-conjecture`.**
 
@@ -96,7 +98,7 @@ the products `bπ`.
 
 - **2026-09-18 (w11-030): finite presentation decided negatively.**
   `m11-odometer-free-host-is-not-finitely-presented` shows that `R''` is not finitely
-  presented, and neither is `Γ⁺`.
+  presented. Whether `Γ⁺` is finitely presented is open.
   - The ray-loop subgroup of `R''` at `1^∞` is `⟨b, u⟩ ≅ L × C_5`, where `L = ⟨α, b⟩` has
     finite index in the contracting branch group `R_0`.
   - The loop obstruction `fp-self-similar-groups-have-fp-ray-loop-subgroups` then applies.

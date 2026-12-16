@@ -51,17 +51,13 @@ a generator of `Z`. Hence `Φ : G → Z` is onto. ∎
 `H_1(G; Q)`. Now apply item 3(a) of `fully-self-replicating-fp-infinity-groups-are-acyclic`
 with `a = 1`: a group `G ≅ G ≀_X P` with `P ≤ Alt(X)` and `H_1(G; Q) ≠ 0` has
 `H_{d−1}(G; Q)` infinite-dimensional, so it is not `FP_{d−1}` over `Q`. `FP_∞` implies
-`FP_{d−1}`.
+`FP_{d−1}`. If `rank Φ(G) ≥ 2`, then `dim H_1(G; Q) ≥ 2`, and
+item 3(d) there forbids finite presentation of `G`. ∎
 
-*The host.* The Tits host of `tits-hosts-for-transitive-local-actions` is
-`Γ⁺ = A *_C A'` with `A ≅ A' ≅ G ≀ F` and `C = G × G`. Suppose `Γ⁺` is `FP_n` over `Q`.
-We show by induction on `j ≤ n` that `G` is `FP_j` over `Q`. For `j = 1` this holds
-because `G` is finitely generated. If `G` is `FP_{j−1}`, then so is `C = G × G`. For an
-amalgam of type `FP_j` over an edge group of type `FP_{j−1}`, the vertex groups are
-`FP_j` (Bieri's Mayer–Vietoris argument). So `A` is `FP_j`. `A` contains `G^{d+1}` with
-finite index, and `G` is a retract of `G^{d+1}`, so `G` is `FP_j`. Taking `n = d − 1`, the
-host is not `FP_{d−1}` over `Q`. If `rank Φ(G) ≥ 2`, then `dim H_1(G; Q) ≥ 2`, and
-item 3(d) there forbids finite presentation. ∎
+*The host.* An earlier version concluded that the Tits host `(G ≀ F) *_{G×G} (G ≀ F)` is not
+`FP_{d−1}` over `Q` either. It used the statement that the vertex groups of an amalgam of type
+`FP_j` over an edge group of type `FP_{j−1}` are `FP_j`. This is false: the edge group must be
+`FP_j` (`tree-amalgams-of-self-replicating-groups`). So the host is not decided here.
 
 **Remarks.**
 

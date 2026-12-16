@@ -15,8 +15,8 @@ distinct_from:
 `D_A` is then automatically normal. For a wreath product `W ≀_X Q`, Cornulier's
 theorem says finite presentability forces finitely many orbits on `X²`, which here
 means `|C\A/C| < ∞`. Does finite presentability of `A` force `|C\A/C| < ∞` in
-general? If yes, vertex groups of a Tits-(P) amalgam would be twisted
-Brin--Thompson-like and the (P) route would collapse into known [A_2] constraints.
+general? If yes, finitely presented vertex groups of a Tits-(P) amalgam would be twisted
+Brin--Thompson-like and the (P) route with such vertex groups would collapse into known [A_2] constraints.
 
 **Theorem.**
 
@@ -44,5 +44,6 @@ splitting, and item 2 shows split data with normal finitely generated `C` and
 `W` having a nontrivial finite quotient force finite index. The remaining Tits-relevant form is the open question below, with `C` not normal.
 
 **Open.** Let `A` be finitely presented, `C ≤ A` finitely generated, with split edge
-data. Must `|C\A/C|` be finite? A positive answer puts every Tits-(P) vertex group
-into the finite-double-coset regime of Cornulier and FFWZ.
+data. Must `|C\A/C|` be finite? A positive answer puts every finitely presented Tits-(P) vertex group
+into the finite-double-coset regime of Cornulier and FFWZ. A finitely presented host can have vertex
+groups that are not finitely presented (`tree-amalgams-of-self-replicating-groups`).

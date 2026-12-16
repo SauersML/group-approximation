@@ -12,6 +12,7 @@ distinct_from:
 **ANSWERED, if a 2026 preprint is right (2026-12-15).** `EL_3(Z[N])` is linear sofic over `C` and not sofic, for an explicit sofic group `N`:
 [[linear-sofic-nonsofic-in-every-characteristic]], through [[c-linear-sofic-rigid-defect-via-group-rings]]. The same works in every characteristic. It rests on Kun--Thom, arXiv:2608.06222, Theorem B, a preprint of 2026.
 If Corollary D of Alekseev--Liu--Thom, arXiv:2609.37761v2, is right as well, the group is not even hyperlinear.
+In positive characteristic there are finitely presented examples: [[fp-linear-sofic-nonsofic-group]].
 
 The text below was written while this was open. Its remark that a witness needs non-algebraic rank models holds for localization pairs of commutative rings; the models of
 `EL_3(Z[N])` are algebraic.
@@ -30,6 +31,12 @@ was known.  Now the candidates are the known nonsofic groups:
 - the Kun--Thom wreath of [[kun-thom-nonsofic-wreath]].
 
 ## Attempts
+
+- **How it was settled, and what failed on the way (2026-12-15 and 16, ga-nonsofic).**
+  - *What works.* Put the compression defect into a sofic group `N` without property (T), and get property (T) from `EL_3` over the group ring. The rank models come from `N`.
+  - *An amenable `N`* would make everything simpler. It cannot come from the configuration used here, because `N` moves a half-tree onto two disjoint parts of itself. Residually finite groups have no perfect compression pair at all.
+  - *Finite presentation of `N`.* An older page said that it fails because the vertex groups are not finitely presented. That lemma is false, and `N` is finitely presented: [[self-similar-wreath-amalgams-are-fp]].
+  - *Finite presentation of the matrix group.* It breaks at `K_2` of the group ring. In characteristic `p` the uncontrolled part is `p`-primary torsion and can be killed; in characteristic 0 this is open.
 
 - **Kun--Thom wreath.** [[sofic-linear-weakly-sofic-chain-has-a-strict-link]]
   says that deciding whether `W` is `C`-linear sofic settles which inclusion is

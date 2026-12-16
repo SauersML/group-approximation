@@ -170,8 +170,15 @@ In all cases below, `α, β` are rooted with `⟨α, β⟩ = M_11`, and `P = M_1
       point `ρ*` of the period would satisfy `n* ≥ 55·n*`, which is impossible.
     - The same check with `γ = 1` recovers the known infinite order of `bα` in `R_0`.
 - **Tits hosts.** `R'` and `R_γ` are fully self-replicating with root image `M_11`. So
-  `tits-hosts-for-transitive-local-actions` gives finitely generated simple hosts, finitely
-  presented iff `R'`, resp. `R_γ`, is. Neither is finitely presented. ∎
+  `tits-hosts-for-transitive-local-actions` gives finitely generated hosts. That `R'` and `R_γ` are
+  not finitely presented does not decide the hosts. By item 3 of
+  `tree-amalgams-of-self-replicating-groups` a host is simple iff `1 − θ²` is onto on `H_1`, with
+  `θ[r] = Σ_x [r|_x]`.
+  - `R'`: its host has abelianization `Z` (`m11-separated-loop-host-has-b1-one`, item 5).
+  - `R_γ`: Step 2 of `m11-balanced-loop-host-has-finite-h1-proof` gives `[C] = [(b_gα)@5] = [b_g]`,
+    so `[b_g]` generates `H_1(R_γ)`. Also `θ[b_g] = [γb_g] + [α] + [β] = [b_g]`. So `θ = 1`, and the
+    abelianization of the host is `H_1(R_γ)`, a cyclic group of order dividing `220`. Its order is not
+    computed here. ∎
 
 ## 5. Item 5 (design rule)
 

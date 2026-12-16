@@ -35,7 +35,10 @@ it is now `g`, which has `a`-exponent `0`, instead of `a`.
    `R' ≅ R' ≀_X M_11`. It is not contracting: `c^m|_1 = c^m` and `c^m|_{21} = a^m`, so
    `c` has infinite order. It has linear activity, so it is amenable
    (Amir–Angel–Virág; cited). Its Tits host `Γ⁺_{R'} = (R' ≀ M_12) *_{R'×R'} (R' ≀ M_12)`
-   is a finitely generated simple Tits-(P) group. It is finitely presented iff `R'` is.
+   is a finitely generated group with independence at every edge. It is finitely presented if `R'`
+   is. An earlier version said "iff", and that the host is simple; both came from false lemmas
+   (`tree-amalgams-of-self-replicating-groups`). The host is **not simple**: its abelianization is
+   `H_1(R'; Z)`, which is infinite by item 3.
 2. **The relation.** `U = ∏_{k=0}^{10} b^{-k} c b^k` is trivial in `R'`, and
    `e_c(U) = 11`. So `11 [c] = 0` in `H_1(R'; Z)`.
 3. **Homology.** `H_1(R'; Z) ≅ Z[a] ⊕ T`, where `T = ⟨[b], [c]⟩` is finite and its order
@@ -77,11 +80,11 @@ it is now `g`, which has `a`-exponent `0`, instead of `a`.
 
 **What is left for the Tits route of `boone-higman-conjecture`.**
 
-- **`R'` is the first non-contracting fully self-replicating `M_11` group that passes
-  every known obstruction to finite presentation.** Deciding whether `R'` is finitely
-  presented, or the same question for a relative of it, would settle whether this route
-  gives a finitely presented simple Tits host.
-  - The question is now about the relators themselves: the kernel of the canonical
+- **`R'` was the first non-contracting fully self-replicating `M_11` group that passed
+  every obstruction to finite presentation known at the time.** It is not finitely presented, since
+  `b_1(R') = 1` (`fully-self-replicating-fp2-groups-have-odd-cyclic-h1`). This does not decide its
+  Tits host.
+  - The question was then about the relators themselves: the kernel of the canonical
     L-presented cover, `K = K^X`.
   - `FP_∞` is out for `R'` by item 4.
 - **A candidate that could be `FP_∞`** must avoid item 5. So it has no odometer state,

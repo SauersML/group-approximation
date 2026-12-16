@@ -37,9 +37,10 @@ these take finitely many values. `H_ξ = ⟨c(s, η)⟩` is the ray-loop subgrou
    Then `H_ξ = ⟨t⟩ ≅ Z`, `Φ(t) = 1`, and `G ↠ Z`.
 4. **Finiteness corollary.** Let `G ≅ G ≀_X P` be fully self-replicating with root image
    `P ≤ Alt(X)`, `d = |X| ≥ 4`. If `Φ(G)` is infinite, then `H_1(G; Q) ≠ 0`. So `G` is not
-   of type `FP_{d−1}` over `Q`, and not `FP_∞`. Its Tits host of
-   `tits-hosts-for-transitive-local-actions` is not of type `FP_{d−1}` over `Q` either,
-   by Bieri's Mayer–Vietoris argument for amalgams. If `rank Φ(G) ≥ 2`, then
+   of type `FP_{d−1}` over `Q`, and not `FP_∞`. Whether its Tits host of
+   `tits-hosts-for-transitive-local-actions` can be of type `FP_{d−1}` over `Q` is not decided. An
+   earlier version excluded this with a false lemma on amalgams
+   (`tree-amalgams-of-self-replicating-groups`). If `rank Φ(G) ≥ 2`, then
    `G` is not finitely presented. Both follow from items 3(a) and 3(d) of
    `fully-self-replicating-fp-infinity-groups-are-acyclic`.
 

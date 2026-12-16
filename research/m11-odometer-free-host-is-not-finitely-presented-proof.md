@@ -114,8 +114,13 @@ over `S` and an end `η = v1^∞`, the section at a deep enough prefix of `η` e
 
 **Step 5 (item 5).** `R''` is fully self-replicating with root image `M_11`
 (`m11-odometer-free-linear-host-h1-is-z55-squared` item 1). So
-`tits-hosts-for-transitive-local-actions` applies: `Γ⁺` is finitely generated and simple, and
-it is finitely presented iff `R''` is. By Step 4 it is not. ∎
+`tits-hosts-for-transitive-local-actions` applies, and `Γ⁺` is finitely generated. By item 3 of
+`m11-odometer-free-linear-host-h1-is-z55-squared`, `H_1(R''; Z) = (Z/55)²` with basis `[b], [u]`. The sections of `b = (b, α, β, 1, …)` and
+`u = (u, b, β^{-1}, 1, …)` give `θ[b] = [b]` and `θ[u] = [u] + [b]` for `θ[r] = Σ_x [r|_x]`. So
+`(1 − θ²)H_1(R'') = ⟨2[b]⟩ = ⟨[b]⟩`, as `2` is invertible mod `55`. By item 3 of
+`tree-amalgams-of-self-replicating-groups` the abelianization of `Γ⁺` is
+`H_1(R'')/⟨[b]⟩ = Z/55`, and the derived subgroup is simple, since `M_11` has no fixed point on `X`.
+Step 4 does not decide whether `Γ⁺` is finitely presented. ∎
 
 **Sanity check (script check (5)).** For the relators `b^{55}`, `u^{55}` and
 `[b, α^{-3} u α^3]` of `R''`, every stable section word `W_η(r)`, at the seven sample ends,

@@ -11,7 +11,7 @@ distinct_from:
   fournier-facio-simple-factor-not-hyperlinear: That is the negative assertion for the specific simple factor of the Fournier--Facio construction; this is the positive existence statement over all finitely presented infinite simple groups.
 ---
 
-**ESTABLISHED (2026-12-15)** through `hyperlinear-fp-simple-group-is-thompson-v`. Thompson's `V` is an example, and it is even sofic, by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415, a preprint. A torsion-free example is not claimed.
+**ESTABLISHED (2026-12-15)** through `hyperlinear-fp-simple-group-is-thompson-v`. Thompson's `V` is an example, and it is even sofic, by Chaudkhari, Juschenko and Muliarchyk, arXiv:2610.25415, a preprint. A second route, `hyperlinear-fp-simple-via-self-similar-amalgam`, gives another sofic example, an amalgam of two amenable groups, and uses published theorems only. A torsion-free example is not claimed.
 
 There exists a finitely presented infinite simple group `S` whose
 group von Neumann algebra embeds in `R^omega`, i.e. `S` is hyperlinear.
@@ -46,14 +46,15 @@ Preferred strengthenings, in order: `S` torsion-free; `S` sofic.
   simple group is amenable, and a finitely presented LEA group is residually
   amenable.  No finitely presented infinite simple amenable group is recorded
   here.
-- **Amenable-edge tree splitting.**  Live.  A finite graph of hyperlinear
+- **Amenable-edge tree splitting.**  This works (2026-12-16): `fp-simple-sofic-amalgam-of-amenable-groups`.  A finite graph of hyperlinear
   groups over amenable edge groups is hyperlinear
   (`amenable-edge-graph-corners-cannot-groupify-a-nonce-game`).  Le Boudec's
   finitely generated simple groups with locally finite vertex stabilizers show
   the route produces simple groups, but those are not finitely presented; see
   `fg-simple-hyperlinear-tree-group-not-finitely-presented`.  The remaining
-  demand is a finitely presented example, which forces finitely generated
-  amenable edge groups and finitely presented vertex groups.
+  demand was a finitely presented example.  It forces finitely generated
+  amenable edge groups.  An earlier version added "and finitely presented vertex groups"; this is
+  false, and it had hidden the example.
 - **Amenable orbit full groups (ex-fp-simple-sofic, 2026-09-12).**  Live, and
   the sharpest positive gate recorded.  Bounded piecewise translations of an
   essentially free measure-preserving amenable action form sofic groups
