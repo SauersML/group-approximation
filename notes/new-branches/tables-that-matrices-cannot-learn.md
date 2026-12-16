@@ -14,6 +14,12 @@ There are two honest ways and one lazy way to be right.
 
 So the interesting quantity is not the size of the matrices. It is their **weight**. The question of this page: *what does a table cost, if size is free?*
 
+![Two multiplication tables with 60 rows and 60 columns, side by side. The table of the cyclic group is made of even stripes; weight 1 holds all of it. The table of A5 is a patchwork; weight 1 holds at most 59 percent of it.](two-tables.svg)
+
+*Two tables of the same size. The shade shows the place of the product in the list of elements. On the left small weights are enough. On the right they are not, however many blocks of size 1 are averaged; more weight, or larger blocks, repair it.*
+
+**What it means outside mathematics.** Two rules can have tables of exactly the same size, and yet one is cheap to store in a machine that works with sums and products and the other is expensive; for rules that come from a group, what counts is how well small matrices can imitate the group.
+
 ## The definition
 
 The **weight** of a system of matrices is the largest value of `tr|M|^3` over all matrices `M` in it. The **price** `w(S)` of a finite set `S` in a group is the smallest weight with which matrices of any size answer every question about elements of `S` correctly (more exactly, the infimum). Some of the pages named below use the cube root of this number.
@@ -44,7 +50,7 @@ For blocks of size 1 the best average over any number of blocks is as good as th
 | `A_6` | 360 | 5 | 0.449 | 0.433 | dimension 5 | 0.422 | dimension 5 |
 | `PSL_2(11)` | 660 | 5 | 0.448 | 0.409 | dimension 5 (95 %) | 0.290 | dimension 10 |
 
-Compare the first two rows. Two tables of the same size, 60 elements. The cyclic one can be answered perfectly at weight 1. For `A_5` at least 41 % of the table stays out of reach at every width. (The value 1.017 is `n/(n-1)`: the characters overshoot by the constant part.) The theorem is close to the truth: the search finds between 91 % and 96 % of its bound.
+Compare the first two rows, the two tables of the picture. The cyclic one can be answered perfectly at weight 1. For `A_5` at least 41 % of the table stays out of reach at every width. (The value 1.017 is `n/(n-1)`: the characters overshoot by the constant part.) The theorem is close to the truth: the search finds between 91 % and 96 % of its bound.
 
 Real numbers do worse where the smallest representations are not real. In `PSL_2(7)` and `PSL_2(11)` the best real functions leave them aside and use an irreducible representation that can be written with real numbers, of the smallest dimension in which there is one.
 
