@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 import ComputableFiniteQuotients.Solution
+import Mathlib.GroupTheory.Finiteness
 import Mathlib.GroupTheory.Perm.Basic
 
 /-!
@@ -102,11 +103,16 @@ example : ∃ (P : Subgroup (FreeGroup (Fin 2) × FreeGroup (Fin 2))) (r : ℕ) 
     ¬ ByPresentations g ∧ ¬ ByTables g ∧ ¬ ByMarkedTables g := by
   obtain ⟨P, hP, h⟩ := exists_subgroup
   have : Group.FG P := (Group.fg_iff_subgroup_fg P).mpr hP
-  obtain ⟨r, f, hf⟩ := Group.fg_iff_exists_freeGroup_hom_surjective_fin.mp ‹Group.FG P›
-  refine ⟨P, r, fun i => f (FreeGroup.of i), h r _ ?_⟩
-  have h1 : f = FreeGroup.lift fun i => f (FreeGroup.of i) :=
-    FreeGroup.ext_hom _ _ fun i => FreeGroup.lift_apply_of.symm
-  rw [← FreeGroup.range_lift_eq_closure, ← h1]
+  obtain ⟨α, _, f, hf⟩ :=
+    Group.fg_iff_exists_freeGroup_hom_surjective_finite.mp ‹Group.FG P›
+  obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin α
+  refine ⟨P, n, fun i => f (FreeGroup.of (e.symm i)), h n _ ?_⟩
+  have h1 : f = FreeGroup.lift fun a => f (FreeGroup.of a) :=
+    FreeGroup.ext_hom _ _ fun a => FreeGroup.lift_apply_of.symm
+  have h2 : Set.range (fun i => f (FreeGroup.of (e.symm i))) =
+      Set.range fun a => f (FreeGroup.of a) :=
+    e.symm.surjective.range_comp fun a => f (FreeGroup.of a)
+  rw [h2, ← FreeGroup.range_lift_eq_closure, ← h1]
   exact MonoidHom.range_eq_top.mpr hf
 
 end ModelTests
