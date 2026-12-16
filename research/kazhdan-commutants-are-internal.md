@@ -41,7 +41,7 @@ This shared analytic premise feeds compression normalization and sequential Kazh
 
 ## What would fall with this theorem
 
-Count of 16 December 2026, by following all complete routes of the graph. It is a snapshot and will age. In the morning 79 claims were established only through this theorem. Now 35 are. The other 44 have a second proof, most of them through `branching-kazhdan-pairs-have-equal-commutants`, a statement about pairs of Kazhdan subgroups that is proved with finite matrices and an averaging argument.
+Count of 16 December 2026, by following all complete routes of the graph. It is a snapshot and will age. A table of what three methods reach is in `notes/branching-pairs/what-each-method-reaches.md`. In the morning 79 claims were established only through this theorem. Now 35 are. The other 44 have a second proof, most of them through `branching-kazhdan-pairs-have-equal-commutants`, a statement about pairs of Kazhdan subgroups that is proved with finite matrices and an averaging argument.
 
 **The short list.** Four claims use the internal form of the commutant itself. Everything else on the list would follow from `kazhdan-compression-pairs-normalize-all-tracial-models`.
 

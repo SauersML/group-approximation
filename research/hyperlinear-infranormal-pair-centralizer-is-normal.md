@@ -7,6 +7,8 @@ distinct_from:
   kazhdan-compression-pairs-normalize-all-tracial-models: "that is the statement about commutants in every tracial model; this is the consequence for centralizers in the group itself"
 ---
 
+**Rests on** `kazhdan-commutants-are-internal`, through its routes. No proof without that theorem is recorded here (count of 16 December 2026, last section of that page).
+
 Let `H <= G` be groups with property (T), and let `H` be *infranormal* in `G`: the elements `t` with `t H t^-1 <= H` generate `G`. If `G` is hyperlinear, then the centralizer
 `C_G(H)` is normal in `G`.
 

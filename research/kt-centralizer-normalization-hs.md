@@ -13,6 +13,10 @@ artifacts:
   - research/artifacts/nonhyperlinear-literature-delta-2026-08-30.md
 ---
 
+**Status: established.** The answer to the question below is yes. Older text below that calls it open was written before that.
+
+**Rests on** `kazhdan-commutants-are-internal`, through its routes. No proof without that theorem is recorded here (count of 16 December 2026, last section of that page).
+
 Let `Γ < G` be an infranormal, non-normal Kazhdan pair and let
 `σ : G → U(∏_𝒰 M_(d_n))` be a trace-preserving (hyperlinear) representation.
 Is the relative commutant `σ(Γ)' ∩ ∏_𝒰 M_(d_n)` normalized by `σ(G)`?

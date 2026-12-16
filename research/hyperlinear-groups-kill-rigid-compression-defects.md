@@ -14,6 +14,10 @@ refuted_by:
   - hyperlinear-group-carries-nontrivial-rigid-defect
 ---
 
+**Status: established.** Older text below that calls the question open was written before that.
+
+**Rests on** `kazhdan-commutants-are-internal`, through its routes. No proof without that theorem is recorded here (count of 16 December 2026, last section of that page).
+
 **OPEN, and a win--win.** The claim: for every countable hyperlinear group
 `H` and every `Gamma <= G <= H` with `Gamma` and `G` Kazhdan and `Gamma`
 infranormal in `G`,

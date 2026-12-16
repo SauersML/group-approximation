@@ -8,6 +8,10 @@ distinct_from:
   near-representation-amenability-dichotomy: That asks for a general charge-visible Kazhdan theorem; this asks only for exclusion of the canonical witness for one explicit group.
 ---
 
+**Status: established.** Older text below that calls the question open was written before that.
+
+**Rests on** `kazhdan-commutants-are-internal`, through its routes. No proof without that theorem is recorded here (count of 16 December 2026, last section of that page).
+
 There do not exist `H`, a purely singular invariant state `phi` on `B(H)`,
 and a `phi`-near representation `pi:G -> U(H)` in the Kahl--Schneider state
 sense with

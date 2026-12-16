@@ -9,6 +9,8 @@ distinct_from:
   kazhdan-commutants-are-internal: that is the operator-algebraic input; this is its group-theoretic consequence.
 ---
 
+**Rests on** `kazhdan-commutants-are-internal`, through its routes. No proof without that theorem is recorded here (count of 16 December 2026, last section of that page).
+
 Let `H < G` be countable groups with property (T). Suppose that `H` is not normal in `G` and is infranormal: the semigroup
 `P_H = {t in G : t H t^(-1) <= H}` generates `G` as a group. Then the amalgamated double `G *_H G` is not hyperlinear.
 

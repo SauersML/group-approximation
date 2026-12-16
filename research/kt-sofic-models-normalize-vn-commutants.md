@@ -10,6 +10,10 @@ distinct_from:
   kt-sofic-monomial-commutant-core-is-normalized: that proves normalization on the monomial core; this is the full commutant, where the open content is the part orthogonal to that core.
 ---
 
+**Status: established.** Older text below that calls the question open was written before that.
+
+**Rests on** `kazhdan-commutants-are-internal`, through its routes. No proof without that theorem is recorded here (count of 16 December 2026, last section of that page).
+
 **OPEN.** Let `Gamma < G` be infranormal with `Gamma` and `G` Kazhdan, and let
 `sigma : G -> S_U` be an injective sofic representation with canonical trace,
 realized by permutation matrices in `M = prod_U M_n`. Then `sigma(G)` normalizes

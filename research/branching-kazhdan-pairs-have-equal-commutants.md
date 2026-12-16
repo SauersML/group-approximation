@@ -26,4 +26,6 @@ Call `(A, D)` a *branching pair* if `Y` is not empty and there are `x_1, x_2` in
 
 **Exact case.** If `π` maps to the unitary group of one matrix algebra, no property (T) is needed: the commutants of `A`, `D` and their conjugates have the same finite dimension, `D^(x) <= A` turns into an inclusion of commutants, and inclusions between spaces of equal dimension are equalities. So `π(A)' = π(x)π(D)'π(x)^*` for every `x` in `X`. For `x_1`, `x_2` and `x_1^(-1)x_2` this gives `π(D)' = π(x_1^(-1)x_2)π(D)'π(x_1^(-1)x_2)^* = π(A)'`; here the triangle is used. The theorem says that this survives small errors. In general errors break it: see `branching-pair-hypotheses-are-sharp` for the need of the triangle, the flip and property (T).
 
+**In plain words, with a picture:** `notes/branching-pairs/picture.md`.
+
 **What it rests on.** Property (T) is used only to make a list of matrices calmer by averaging. The proof is the fair game of the lamp proof (`lamp-rooms-group-has-no-matrix-imitation`) together with `hiding-a-moved-unitary-costs-a-fixed-amount`. It does not use `kazhdan-commutants-are-internal`. It is written out here, and it is not in Lean.

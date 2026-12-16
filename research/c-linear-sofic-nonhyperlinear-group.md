@@ -7,6 +7,8 @@ distinct_from:
   linear-sofic-nonsofic-group: that asks only that the group is not sofic; this asks that it is not even hyperlinear, which is stronger.
 ---
 
+**Rests on** `kazhdan-commutants-are-internal`, through its routes. No proof without that theorem is recorded here (count of 16 December 2026, last section of that page).
+
 **ESTABLISHED, given Corollary D of arXiv:2609.37761v2 (preprint; 2026-12-15)**, by `c-linear-sofic-nonhyperlinear-via-group-rings`: the group `EL_3(Z[N])` of
 `linear-sofic-nonsofic-in-every-characteristic`, which is not hyperlinear by `group-ring-elementary-groups-nonhyperlinear`.
 

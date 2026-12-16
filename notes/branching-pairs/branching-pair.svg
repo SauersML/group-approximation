@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Helvetica, Arial, sans-serif" font-size="17">
+<title>A branching pair: D fits into A in two ways, A fits into D</title>
+<defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<rect width="760" height="330" fill="#ffffff"/>
+<circle cx="190" cy="165" r="135" fill="#fdebd3" stroke="#c9771a" stroke-width="2.5"/>
+<circle cx="570" cy="165" r="135" fill="#dcebf7" stroke="#2b6ca3" stroke-width="2.5"/>
+<text x="80" y="70" font-size="30" font-weight="bold" fill="#a35c0d" text-anchor="end">A</text>
+<text x="680" y="70" font-size="30" font-weight="bold" fill="#1f5380">D</text>
+<circle cx="205" cy="98" r="46" fill="#dcebf7" stroke="#2b6ca3" stroke-width="2"/>
+<circle cx="205" cy="232" r="46" fill="#dcebf7" stroke="#2b6ca3" stroke-width="2"/>
+<text x="205" y="104" text-anchor="middle" fill="#1f5380">D by x₁</text>
+<text x="205" y="238" text-anchor="middle" fill="#1f5380">D by x₂</text>
+<circle cx="560" cy="165" r="50" fill="#fdebd3" stroke="#c9771a" stroke-width="2"/>
+<text x="560" y="171" text-anchor="middle" fill="#a35c0d">A by y</text>
+<path d="M452,98 C390,62 320,62 257,90" fill="none" stroke="#333" stroke-width="2" marker-end="url(#h)"/>
+<path d="M452,232 C390,268 320,268 257,240" fill="none" stroke="#333" stroke-width="2" marker-end="url(#h)"/>
+<path d="M326,165 L504,165" fill="none" stroke="#333" stroke-width="2" marker-end="url(#h)"/>
+<text x="352" y="58" text-anchor="middle">x₁</text><text x="352" y="290" text-anchor="middle">x₂</text><text x="380" y="155" text-anchor="middle">y</text>
+</svg>

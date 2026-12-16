@@ -9,6 +9,8 @@ distinct_from:
   linear-sofic-nonsofic-in-every-characteristic: that compares linear soficity with soficity; this compares linear soficity over different fields.
 ---
 
+**Rests on** `kazhdan-commutants-are-internal`, through its routes. No proof without that theorem is recorded here (count of 16 December 2026, last section of that page).
+
 Let `N` be the sofic group of `linear-sofic-nonsofic-in-every-characteristic`, let `q = 2^20`, and let `F_q[N]` be generated as an `F_q`-algebra by `d` elements, one of which is
 `1`. For `m >= 8d` the group `G = EL_m(F_q[N])` is linear sofic over `F_2`, and over no field of characteristic zero.
 

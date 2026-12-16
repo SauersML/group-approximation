@@ -10,6 +10,8 @@ artifacts:
   - research/artifacts/liu-internality-normalization-audit-2026-09-20.md
 ---
 
+**Rests on** `kazhdan-commutants-are-internal`, through its routes. No proof without that theorem is recorded here (count of 16 December 2026, last section of that page).
+
 ## Attribution
 
 Jihao Liu, [*Nonhyperlinear groups exist*](https://jihaoliu.org/ai-results/nonhyperlinear-groups-exist-2026-09-20.pdf) (2026-09-20), Theorems 6.7 and 7.4. This node records or conditionally uses Liu's result; it does not claim that analytic contribution for Cairn. Andreas Thom has priority for the conditional implication from the universal centralizer theorem to normalization; Liu explicitly credits it.
