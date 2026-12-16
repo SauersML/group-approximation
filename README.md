@@ -243,10 +243,11 @@ reviewed. They prove trace
 factorization for amenable-kernel relation quotients and locate the
 missing module obstruction as a nonzero liftable quotient K-class.
 All bounded positive traces miss its degree-zero candidates; the torus
-example explains why that does not prove vanishing. **General reduced
-Baum–Connes with trivial coefficients remains unresolved in this
-development.** This integration supplies no counterexample or general
-assembly inverse.
+example explains why that does not prove vanishing. This attempt supplies no counterexample and no general
+assembly inverse. **The question itself is settled by OpenAI: the conjecture is false.** Two
+preprints of 23 September 2026 give a group for which [surjectivity fails](https://github.com/openai/math/tree/main/preprints/An-Irrational-Trace-Counterexample-to-Reduced-Baum-Connes-September-23-2026)
+and a torsion-free group for which [injectivity fails](https://github.com/openai/math/tree/main/preprints/A-Torsion-Free-Counterexample-to-Reduced-Baum-Connes-Injectivity-September-23-2026)
+([page](research/baum-connes-counterexample-group-exists.md)).
 
 ## A simple C*-algebra that is not K1-injective
 
