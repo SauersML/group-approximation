@@ -5355,6 +5355,9 @@ import GroupApproximation.Contracting.Average
 import GroupApproximation.Contracting.Calm
 import GroupApproximation.Contracting.CalmCopies
 import GroupApproximation.Contracting.Gap
+import GroupApproximation.Contracting.Halving
+import GroupApproximation.Contracting.Multispinal
+import GroupApproximation.Contracting.MultispinalStatement
 import GroupApproximation.Contracting.Places
 import GroupApproximation.Contracting.Sections
 import GroupApproximation.Contracting.SpectralGap
