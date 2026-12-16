@@ -59,5 +59,5 @@ We found no earlier source for items 5 and 6, Theorem B and Theorem C, and none 
 **What stays open.**
 
 1. Which spaces are spectra of finitely presented groups? There are examples with infinite spectrum, for instance one sequence with its limit, or a Cantor set; and for recursively presented groups the answer is complete: `fp-groups-with-infinitely-many-primes`. Which other properties pass between a group and its primes: `properties-decided-prime-by-prime`.
-2. What replaces the spectrum for groups with centre?
+2. What replaces the spectrum for groups with centre? For perfect groups, and more generally if `G/Z(G)` has trivial centre, there is an answer: `spectrum-of-a-group-with-centre`. In general we do not know.
 3. The automorphisms of `G` act on `X(G)`. Which groups of homeomorphisms arise?
