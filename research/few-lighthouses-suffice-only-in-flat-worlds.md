@@ -57,6 +57,8 @@ So in general the order of growth of `λ(n)` is *not* a property of the group. W
 
 **For students.** The question, three worlds with short full proofs, a picture and exercises are on [a page of their own](../notes/new-branches/lighthouses.md).
 
+**A second page on the same question.** `number-of-towers-that-locate-a-point-in-a-ball`, written shortly after this one, counts in another way: up to `M` places may remain possible, in place of a bounded error `C`, and the towers may stand anywhere. For the Heisenberg group with its two usual generators it finds between `c n/M` and `24 n/M + 4` towers for `1 ≤ M ≤ n` and large `n`.
+
 **What this is good for.** To give addresses in a network by the distances to a few fixed nodes is an old and practical idea (landmarks, beacons, anchors, metric dimension). Theorem 1 says for which infinite networks with the symmetry of a group it can work with a fixed number of nodes. Two known theorems show that it matters that the numbers are distances, and that they are exact.
 
 - *Other short addresses exist in every world of polynomial growth.* Krauthgamer and Lee (Combinatorica 27 (2007), 551–585) showed that such a network can be drawn in a grid `Z^m` with diagonals, such that different places go to different points and neighbours to neighbours. So `m` numbers are enough for an address, and each changes by at most 1 along a street. In the Heisenberg group these numbers cannot be distances to lighthouses.
