@@ -93,7 +93,7 @@ def oldlogs():
     was = json.load(open(f)) if os.path.exists(f) else dict(now)
     for lane, h in now.items():
         if lane.startswith("_") or was.get(lane) == h: continue
-        if git("fetch", "-q", "--depth", "1", "origin", f"+refs/heads/lean-next-log/{lane}:refs/oldlog/{lane}", ok=True).returncode: now[lane] = was.get(lane); continue   # again in the next round
+        if git("fetch", "-q", "--depth", "1", "origin", f"+refs/heads/lean-next-log/{lane}:refs/oldlog/{lane}", f"+refs/heads/lean-next-log/{lane}:refs/remotes/origin/lean-next-log/{lane}", ok=True).returncode: now[lane] = was.get(lane); continue   # again in the next round; the second ref has a reflog, so land_lean.py finds a green log also after the next build
         x = git("show", f"refs/oldlog/{lane}:log.txt", ok=True).stdout.decode("utf-8", "replace").split("\n")
         news(f"old lane {lane}: {x[0][4:13]} {' '.join(x[1:4])}")
     json.dump(now, open(f, "w"))
