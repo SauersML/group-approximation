@@ -14,4 +14,4 @@ The value 1/3 is where the method of Karpas, Wan and Long has to stop: see frank
 
 - Through frankl-boundary-bias. The implication is proved (frankl-dense-one-third-via-boundary-bias); the inequality itself is open in dimension 7 and above, see the attempts listed there.
 - Through the size of the external shadow alone. A union-closed family of any density from 1/4 to 1/2 can have external shadow exactly 2^(n-1) (seen in every such size for n = 3, 4, 5), so density alone does not improve Karpas's bound. The argument must use that all biases have the same sign.
-- A direct attack on densities between 1/3 and 17/48 is open.
+- A direct attack on densities between 1/3 and 17/48 is open and was not continued here. The range from 17/48 on is due to C. D. Long.

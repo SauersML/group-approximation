@@ -17,7 +17,7 @@ If A = -A then all d_i vanish and the statement is the theorem of Ellis and Lead
 
 Use: it gives Frankl's conjecture for families with at least a third of all subsets (frankl-dense-one-third).
 
-Known cases. (0) Every k that is a power of two, in every dimension; and for k <= 2^(n-4) every k up to an error of at most 0.4151 k (frankl-boundary-bias-powers-of-two). (i) n <= 6 (frankl-boundary-bias-small-cases). (ii) All A with r <= sum |d_i|, where r = |A∖(-A)|. This follows from |∂A| >= b(k) + k - r (Ellis and Leader, Theorem 3), which one gets from the antipodal case by doubling: A' = A x {1} ∪ (-A) x {-1} is antipodal in dimension n + 1, has 2k points and 2|∂A| + 2r boundary edges, and the bound for it is 2k + 2b(k).
+Known cases. (0) Every k that is a power of two, in every dimension; and for k <= 2^(n-4) every k up to an error of at most 0.4151 k (frankl-boundary-bias-powers-of-two). (i) n <= 6 (frankl-boundary-bias-small-cases). (iii) C. D. Long (https://hexagonmath.org/2612.01185, Theorem 2, December 2026, unrefereed) covers the densities from 17/48 up to 1/2 in the form that Frankl's conjecture needs: there I(f) + sum |b_i| >= 2. The inequality above asks for g(beta), which is larger than 2 at most of these densities. Between 1/3 and 17/48 the question is open and was not continued here. (ii) All A with r <= sum |d_i|, where r = |A∖(-A)|. This follows from |∂A| >= b(k) + k - r (Ellis and Leader, Theorem 3), which one gets from the antipodal case by doubling: A' = A x {1} ∪ (-A) x {-1} is antipodal in dimension n + 1, has 2k points and 2|∂A| + 2r boundary edges, and the bound for it is 2k + 2b(k).
 
 ## Attempts
 
