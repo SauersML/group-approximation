@@ -274,6 +274,7 @@ theorem proj_pairDiscL (x : J × D.T) (u t : I) :
       (fun _ _ ↦ rfl) (g x.1) x.2 (σ u) t)
     (fun _ _ ↦ rfl) u t
 
+omit [Fintype J] in
 theorem pairDiscA_homotopic (x : J × D.T) : (pairDiscA D g κ x).Homotopic
     ((commNull (loopW D g κ x.1)).trans (pairSphere D κ x)) :=
   symm_trans_trans_homotopic (bracketPath (projLoop D κ J) (g x.1) x.2) _
