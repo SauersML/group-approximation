@@ -1,0 +1,267 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    A self-map of degree one of a closed manifold that is not a homotopy equivalence (Hopf's question,
+    Problem 5.26 of Kirby's list)
+  description: >-
+    R. Kirby's list of problems in low-dimensional topology (1995) asks, with Hopf's name, whether every
+    self-map of degree one or minus one of a closed orientable manifold is a homotopy equivalence.
+    According to J.-C. Hausmann (1987), Hopf raised the part on the fundamental group around 1931. The
+    answer is no. In every sufficiently large dimension there are a closed connected orientable smooth
+    manifold M and a map from M to M that is the identity on the top homology group and not injective on
+    the fundamental group. The proof assumes no published theorem. A second compared theorem says that
+    the question as printed has the answer no. A third one gives a finite connected simplicial complex
+    that dominates itself by a map that is not injective on the fundamental group; whether this can
+    happen was listed as open by D. Kołodziejczyk (2014). Idea: there is a nontrivial finitely presented
+    group G isomorphic to G x G. The projection of G x G to a factor is realized by a self-map with a
+    right inverse up to homotopy, first of a finite complex, then of a compact domain in a Euclidean
+    space. Two copies of the domain are glued along the boundary; the self-map of the resulting closed
+    manifold covers the first copy once and forgets a factor of G on the second. The dimension from which
+    the theorem holds is not computed. Nothing is said about maps that are injective on the fundamental
+    group. The formal proof uses Mathlib and Lean's three standard axioms only. AI agents, directed by
+    Sauers, found the argument and wrote the Lean proof and all text, this abstract included. No human
+    expert has reviewed this work.
+  # People only. Never list an AI model, agent or tool in these two fields.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.GT, math.AT, math.GR]
+  msc2020: ["57N65", "55M25", "57R19", "20F05", "55P15"]
+
+sources:
+  - title: A self-map of degree one that is not a homotopy equivalence
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: AI agents
+        role: >-
+          found the argument, wrote the Lean proof, the metadata and all text, under the author's
+          direction
+    note: >-
+      On 16 December 2026 AI agents searched for an earlier answer: two long searches by different AI
+      agents and several short ones, in arXiv, reviews, MathOverflow, the DataCite register, public lists
+      of results and the papers that cite the sources below. No earlier answer was found. Hausmann's
+      paper of 1987 was not seen, except for its opening page. A search can miss work, and this is not a
+      certification of priority.
+
+  - title: Problems in low-dimensional topology
+    authors: [Robion Kirby]
+    year: 1995
+    type: book
+    location: "Problem 5.26, page 277"
+    relationship: background
+    note: >-
+      "Given a closed, orientable M^m, is every map f : M → M of degree ±1 a homotopy equivalence?" The
+      list credits the question to Hopf and splits it, after Hausmann: (A) is f injective on the
+      fundamental group; (B) if so, is it an isomorphism on homology with coefficients in the group ring.
+      The maps here fail (A). The list also reports Hausmann's self-maps of every degree except 1 and -1.
+
+  - title: Geometric Hopfian and non-Hopfian situations
+    authors: [Jean-Claude Hausmann]
+    year: 1987
+    type: paper
+    location: "Geometry and Topology (Athens, Ga., 1985), Lecture Notes in Pure and Appl. Math. 105, Dekker, 157-166"
+    relationship: background
+    note: >-
+      Says that the question on the fundamental group "was raised by H. Hopf around 1931". Only the
+      opening page was seen. The results are known to us through Kirby's list, two reviews (R. E. Stong in
+      zbMATH; R. Geoghegan in Mathematical Reviews, as quoted by I. Belegradek on MathOverflow) and the
+      article of Daverman. Parts of the construction used here may be in the paper.
+
+  - title: On geomorphisms with a fixed target and Hopf problems
+    authors: [Jean-Claude Hausmann]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2612.12762
+    location: "version 1 (8 December 2026), page 3, Theorem 4.1 and Remark 9.7"
+    relationship: background
+    note: >-
+      Calls the question open. Theorem 4.1 constructs maps of nonzero degree between two closed manifolds
+      from a homomorphism of their groups. Not used in the proof.
+
+  - title: >-
+      A geometric reverse to the plus construction and some examples of pseudo-collars on
+      high-dimensional manifolds
+    authors: [Jeffrey J. Rolland]
+    year: 2015
+    type: paper
+    id: https://arxiv.org/abs/1508.03670
+    location: "Theorem 1.1"
+    relationship: background
+    note: >-
+      A similar construction of maps of degree one between two closed manifolds. Not used in the proof.
+
+  - title: Hyperhopfian groups and approximate fibrations
+    authors: [Robert J. Daverman]
+    year: 1993
+    type: paper
+    id: https://numdam.org/item/CM_1993__86_2_159_0/
+    location: "Compositio Math. 86 (1993), 159-176; page 162 and Theorem 2.2"
+    relationship: background
+    note: >-
+      Calls the problem "a significant, old unsolved problem, due to Hopf" and quotes
+      Hausmann's positive results with their conditions. Not used in the proof.
+
+  - title: Polyhedra for which every homotopy domination over itself is a homotopy equivalence
+    authors: [Danuta Kołodziejczyk]
+    year: 2014
+    type: paper
+    id: https://arxiv.org/abs/1411.1032
+    relationship: background
+    note: >-
+      Lists the question answered by the third compared theorem among "natural but still open problems".
+      It was also asked on MathOverflow in 2018 (question 318743).
+
+  - title: A universal finitely presented Kazhdan group isomorphic to its direct square
+    authors: [Wei Ji, Jiang Yang]
+    year: 2026
+    type: paper
+    id: https://doi.org/10.13140/RG.2.2.26320.14080
+    relationship: background
+    note: >-
+      Preprint of 14 December 2026. It has a finitely presented group isomorphic to its own square before
+      us. The group used here is another one, found two days later without knowledge of this paper. Both
+      proofs use Steinberg groups of a ring isomorphic to its square.
+
+  - title: Remark on spaces dominated by manifolds
+    authors: [Israel Berstein, Tudor Ganea]
+    year: 1959
+    type: paper
+    location: "Fund. Math. 47 (1959), 45-56"
+    relationship: background
+    note: >-
+      A self-map of a closed manifold with a right inverse up to homotopy is a homotopy equivalence. This
+      is why the proof passes through domains with boundary. Known to us through quotations; not used in
+      the proof.
+
+  - title: Presenting GL_n(k<T>)
+    authors: [Sava Krstić, James McCool]
+    year: 1999
+    type: paper
+    location: "J. Pure Appl. Algebra 141 (1999), 175-183"
+    relationship: background
+    note: >-
+      Finite presentations of Steinberg groups over finitely presented rings. Known to us through
+      quotations; the package proves what it needs.
+
+  - title: Direct products and the Hopf property
+    authors: [J. M. Tyrer Jones]
+    year: 1974
+    type: paper
+    location: "J. Austral. Math. Soc. 17 (1974), 174-196"
+    relationship: background
+    note: >-
+      Finitely generated groups isomorphic to their own square; another one is due to D. Meier (1982).
+      Known to us through quotations; not used in the proof.
+
+  - title: Beziehungen zwischen Gruppen und Idealen in einem speziellen Ring
+    authors: [Wilhelm Magnus]
+    year: 1935
+    type: paper
+    location: "Math. Ann. 111 (1935), 259-280, page 276"
+    relationship: background
+    note: >-
+      Credits Hopf with the question whether a finitely generated group can be isomorphic to
+      a proper quotient of itself. Not used in the proof.
+
+related_formalizations:
+  - id: https://github.com/akopjan/HamSandwich
+    title: HamSandwich
+    authors: [akopjan]
+    relationship: adapts
+    note: >-
+      The ten modules in DegreeOneSelfMap/Topology (singular chains, subdivision, Mayer-Vietoris, homology
+      of spheres) are adapted from this development, commit 76202dbbb6610ffcebbccfbf7a56f833a4c2a376,
+      Apache License 2.0; Spheres in large part.
+
+status:
+  scope: >-
+    DegreeOneSelfMap/Challenge.lean states three theorems, and DegreeOneSelfMap/Solution.lean proves them
+    from the other modules of the package. The number N of the first theorem is shown to exist and is not
+    computed. Not formalized: anything about maps that are injective on the fundamental group. This
+    arrangement of the files has not been built yet.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: DegreeOneSelfMap.smoothDegreeOneAnswer
+      file: DegreeOneSelfMap/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-degree-one-self-map.json
+    - declaration: DegreeOneSelfMap.not_kirbyProblem526
+      file: DegreeOneSelfMap/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-degree-one-self-map.json
+    - declaration: DegreeOneSelfMap.exists_selfDomination
+      file: DegreeOneSelfMap/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-degree-one-self-map.json
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
+  notes: >-
+    AI agents found the argument and wrote the Lean development, the metadata and all text. The author
+    directed the work. The AI systems used are not named here.
+
+fidelity:
+  divergences: >-
+    "Connected" is added; the printed question does not say it. Orientable means that the top singular
+    homology group with integer coefficients is isomorphic to the integers, which for closed connected
+    manifolds is equivalent to the usual definition. Degree one means that the map is the identity on
+    this group, and degree one or minus one that it is an isomorphism there. The printed text does not say
+    topological or smooth; the first compared theorem gives smooth manifolds, the second refutes the
+    question for topological ones. A closed manifold is compact, Hausdorff and locally homeomorphic to
+    Euclidean space.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    An AI agent that had no part in the proof compared the formal statement with the printed question and
+    found that it matches. No human expert has reviewed this work.
+
+alignment:
+  namespace: DegreeOneSelfMap
+  statements:
+    - source: R. Kirby (ed.), Problems in low-dimensional topology (1995), Problem 5.26, page 277
+      lean: DegreeOneSelfMap.not_kirbyProblem526
+      module: DegreeOneSelfMap.Challenge
+      status: "proved"
+      note: >-
+        KirbyProblem526 is the printed question for closed connected orientable topological manifolds.
+    - source: The same problem, part (A)
+      lean: DegreeOneSelfMap.smoothDegreeOneAnswer
+      module: DegreeOneSelfMap.Challenge
+      status: "proved"
+      note: >-
+        Smooth manifolds in every sufficiently large dimension, and a map of degree one that is not
+        injective on the fundamental group.
+    - source: D. Kołodziejczyk, arXiv:1411.1032, first question of the introduction
+      lean: DegreeOneSelfMap.exists_selfDomination
+      module: DegreeOneSelfMap.Challenge
+      status: "proved"
+      note: >-
+        The polyhedron is the space of a finite connected simplicial complex in some Euclidean space.
+
+acknowledgements: >-
+  The question is credited to Heinz Hopf, in Robion Kirby's list and by Jean-Claude Hausmann, whose work
+  on such maps shaped the question. The question on complexes is Danuta Kołodziejczyk's. Wei Ji and Jiang
+  Yang found a finitely presented group isomorphic to its own square before us; J. M. Tyrer Jones and
+  David Meier have finitely generated ones, and Ronald Hirshon announced a related finitely presented one
+  in 1986. The steps go back to Michel Kervaire and Robert Steinberg (central extensions), Sava Krstić
+  and James McCool (presentations of Steinberg groups), Hopf (second homology), Heinrich Tietze and
+  J. H. C. Whitehead (presentations and complexes), Israel Berstein and Tudor Ganea (domination by
+  manifolds), and Stanisław Hartman and Jan Mycielski (spaces of step functions). Jeffrey Rolland and
+  Hausmann have similar constructions for two different manifolds. Robert Daverman studied the manifolds
+  for which the answer is yes. Files on singular homology are adapted from HamSandwich by akopjan. Built
+  on Lean 4 and Mathlib, with the work of all their contributors. We claim no approval by anybody cited
+  here.

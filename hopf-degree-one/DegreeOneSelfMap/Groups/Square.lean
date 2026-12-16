@@ -671,6 +671,13 @@ theorem steinberg_iso_square {A : Type} [Ring A] [Nontrivial A] (h : IsFinitelyP
   exact ⟨SteinbergGroup.x 0 1 h01 (1 : A), SteinbergGroup.x 0 1 h01 (0 : A),
     fun k ↦ one_ne_zero (SteinbergGroup.x_injective 0 1 h01 k)⟩
 
+/-- **A nontrivial finitely presented group that is isomorphic to its own direct square.** -/
+theorem exists_group_iso_square :
+    ∃ (G : Type) (_ : Group G), Group.IsFinitelyPresented G ∧ Nontrivial G ∧
+      Nonempty (G ≃* G × G) := by
+  obtain ⟨A, _, hA, _, ⟨e⟩⟩ := exists_ring_iso_square
+  exact ⟨SteinbergGroup (Fin 5) A, inferInstance, steinberg_iso_square hA e⟩
+
 end DegreeOneSelfMap.DirectSquare
 
 end
