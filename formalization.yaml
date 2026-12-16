@@ -8,14 +8,16 @@ project:
   description: >-
     Kielak proved that a finitely generated subsemigroup P of a free group F of finite rank at
     least two is all of F if every element of F is a fraction f g^(-1) with f and g in P or equal
-    to 1. Deroin, Navas and Rivas asked whether there are k > 2 and a finitely generated proper
-    subsemigroup P such that every element of F is a product f_1 f_2^(-1) f_3 ... of k factors
-    from P or 1, and conjectured that the answer is no. The theorem says yes, for every finite rank
+    to 1. Deroin, Navas and Rivas asked in 2014 whether there are k > 2 and a finitely generated
+    proper subsemigroup P such that every element of F is a product f_1 f_2^(-1) f_3 ... of k
+    factors from P or 1; in the version of 2025 they conjecture that the answer is no.
+    The theorem says yes, for every finite rank
     at least two and with k = 3. P consists of 1 and of the reduced words that begin with one kind
     of pair of letters and end with the other kind; it contains no element other than 1 together
     with its inverse. The proof is elementary and about one page long. Kielak's theorem is not used
-    and not formalized. The formal proof uses Mathlib and Lean's three standard axioms only. The
-    text of this submission, this abstract included, was written by Claude (Anthropic).
+    and not formalized. The formal proof uses Mathlib and Lean's three standard axioms only. AI
+    agents, directed by Sauers, found the argument and wrote the Lean proof and all text, this
+    abstract included. No human expert has reviewed it.
   # People only. Never list an AI model, agent or tool in these two fields.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
@@ -30,47 +32,74 @@ sources:
     type: original-proof
     relationship: other
     contributors:
-      - name: Claude (Anthropic)
+      - name: AI agents
         role: >-
-          AI system that found the argument, wrote the Lean proof, the metadata and all text, under
-          the author's direction
+          found the argument and wrote the Lean proof, the metadata and all text, directed by Sauers
     note: >-
       The written proof is in the public repository SauersML/group-approximation, file
       research/free-group-p-pinverse-p-fg-semigroup-proof.md. In rank three and higher it uses
       another semigroup than the formal proof. The Lean proof for Lean 4.32.0 is in the same
       repository, folder GroupApproximation/ThreeSteps (commit cfdfefa0d, 16 December 2026). On 16
-      December 2026 we looked at the present arXiv text of the book, made three short web searches,
-      and looked through titles on arXiv and in the DataCite registry. No earlier answer was found.
-      MathSciNet and zbMATH were not searched, and there is no complete list of the papers that cite
-      Kielak's. A search can miss work, and this is not a certification of priority.
+      December 2026 two independent searches found no earlier answer. zbMATH, arXiv and the DataCite
+      registry were searched; MathSciNet was not, and there is no complete list of the papers that
+      cite Kielak's. A search can miss work, and this is not a certification of priority.
 
   - title: Groups, Orders, and Dynamics
     authors: [Bertrand Deroin, Andrés Navas, Cristóbal Rivas]
     type: paper
     id: https://arxiv.org/abs/1408.5805
-    location: "Section 2.2, Question 2.2.45"
+    location: "Section 2.2, Question 2.2.45 (version 3, 18 December 2025)"
     relationship: background
     note: >-
+      Asked in 2014: the question is in version 1 of 25 August 2014 as Question 2.2.34, and in
+      version 2 of 4 October 2016 as Question 2.2.38, both without the conjecture. Version 3:
       "Do there exist k > 2 and a finitely-generated, proper subsemigroup P of F_n such that every
       element of F_n can be written in the form f_1 f_2^{-1} f_3 ... f_k^{(-1)^{k+1}}, with all f_1,
       ..., f_k belonging to P u {id}?" The authors "conjecture a negative answer".
 
   - title: Groups with infinitely many ends are not fraction groups
     authors: [Dawid Kielak]
-    year: 2013
+    year: 2015
     type: paper
     id: https://arxiv.org/abs/1303.1656
     location: "Theorem 2.3"
     relationship: background
     note: >-
-      Two factors are never enough for a finitely generated proper subsemigroup. Not used in the
-      proof and not formalized here.
+      Groups Geom. Dyn. 9 (2015), 317-323; first arXiv version 2013. Two factors are never enough for
+      a finitely generated proper subsemigroup. It answers a question of A. Navas. Not used in the
+      proof and not formalized here. Its proof works with the ends of the group; so did the search
+      for our semigroup.
+
+  - title: Explicit left orders on free groups extending the lexicographic order on free monoids
+    authors: [Zoran Šunić]
+    year: 2013
+    type: paper
+    id: https://arxiv.org/abs/1304.0837
+    location: "Theorem 1"
+    relationship: background
+    note: >-
+      A similar idea: positive elements of a free group are recognized by counting certain pairs of
+      neighbouring letters. The sequel, Orders on free groups induced by oriented words
+      (arXiv:1309.6070), also counts pairs of the same sign. Here only the first and the last pair of
+      a word count. Not used in the proof.
+
+  - title: Multifraction reduction I
+    authors: [Patrick Dehornoy]
+    year: 2017
+    type: paper
+    id: https://arxiv.org/abs/1606.08991
+    relationship: background
+    note: >-
+      J. Comb. Algebra 1 (2017), 185-228. Products a_1 a_2^(-1) a_3 ... with factors from a monoid, and
+      the number of factors that an element needs. It does not treat this question. Not used in the
+      proof.
 
 related_formalizations: []
 
 status:
   scope: >-
-    Compiled under Lean 4.37.0 (commit 568372030, run 49850461775).
+    Compiled under Lean 4.37.0, and all proofs of the package accepted a second time by
+    Lean's kernel (commit 2a46461c0, run 49879190513).
     FreeGroupThreeSteps/Challenge.lean states two theorems with all definitions.
     FreeGroupThreeSteps/Statement.lean repeats the definitions for the proof files, and
     FreeGroupThreeSteps/Solution.lean proves the theorems from the other modules of the package.
@@ -92,13 +121,11 @@ status:
 automation:
   methods:
     - method: agent
-      models: [Claude (Anthropic)]
-      framework: Claude Code
-      tool_setup: >-
-        Claude Code agents working in a shared repository; Lean was compiled on GitHub Actions
+      models: []
+      tool_setup: AI agents, directed by Sauers; Lean was compiled on GitHub Actions
   notes: >-
-    The author directed the work. Claude found the argument and wrote the Lean development, the
-    metadata and all text.
+    AI agents, directed by Sauers, found the argument and wrote the Lean proof, the metadata and all
+    text. The AI systems used are not named here. No human expert has reviewed this work.
 
 fidelity:
   divergences: >-
@@ -119,16 +146,22 @@ alignment:
     - source: Groups, Orders, and Dynamics, arXiv:1408.5805, Question 2.2.45
       lean: DeroinNavasRivas.question_2_2_45
       module: FreeGroupThreeSteps.Challenge
-      status: "compiled under Lean 4.37.0, commit 568372030, run 49850461775"
+      status: "compiled under Lean 4.37.0, commit 2a46461c0, run 49879190513"
       note: >-
         The theorem gives the full answer yes, for every finite rank n >= 2.
     - source: Groups, Orders, and Dynamics, arXiv:1408.5805, Question 2.2.45
       lean: DeroinNavasRivas.three_factors
       module: FreeGroupThreeSteps.Challenge
-      status: "compiled under Lean 4.37.0, commit 568372030, run 49850461775"
+      status: "compiled under Lean 4.37.0, commit 2a46461c0, run 49879190513"
       note: >-
         A stronger form that is not asked for in the book: k = 3, and P contains 1 and no other
         element together with its inverse.
 
 acknowledgements: >-
-  Built on Lean 4 and Mathlib. The question is due to B. Deroin, A. Navas and C. Rivas.
+  The question is due to Bertrand Deroin, Andrés Navas and Cristóbal Rivas. It continues a theorem of
+  Dawid Kielak, which answers a question of Andrés Navas. Patrick Dehornoy studied products of the same
+  kind over a monoid. The study of semigroups of positive elements
+  in free groups, from which the question comes, owes much to S. H. McCleary, Andrés Navas and
+  Cristóbal Rivas. Zoran Šunić used pairs of neighbouring letters in a similar way. Reduced words are
+  used as in Mathlib's files on free groups by Kenny Lau. Built on Lean 4 and Mathlib, with the work
+  of all their contributors. The README says which works were opened. We claim no approval by anybody cited here.
