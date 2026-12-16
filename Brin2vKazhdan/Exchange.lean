@@ -41,16 +41,16 @@ def exchFun (p q a b : List Bool) (x : Square) : Square :=
 
 theorem exchFun_left (p q a b : List Bool) (u v : Tape) :
     exchFun p q a b (prepend p u, prepend q v) = (prepend a u, prepend b v) := by
-  rw [exchFun, if_pos (prepend_mem_rect p q u v), dropN_prepend, dropN_prepend]
+  rw [exchFun, ite_eq_left (prepend_mem_rect p q u v), dropN_prepend, dropN_prepend]
 
 theorem exchFun_right {p q a b : List Bool} (h : Disjoint (rect p q) (rect a b)) (u v : Tape) :
     exchFun p q a b (prepend a u, prepend b v) = (prepend p u, prepend q v) := by
-  rw [exchFun, if_neg (Set.disjoint_right.1 h (prepend_mem_rect a b u v)),
-    if_pos (prepend_mem_rect a b u v), dropN_prepend, dropN_prepend]
+  rw [exchFun, ite_eq_right (Set.disjoint_right.1 h (prepend_mem_rect a b u v)),
+    ite_eq_left (prepend_mem_rect a b u v), dropN_prepend, dropN_prepend]
 
 theorem exchFun_of_not {p q a b : List Bool} {x : Square} (h1 : x ∉ rect p q)
     (h2 : x ∉ rect a b) : exchFun p q a b x = x := by
-  rw [exchFun, if_neg h1, if_neg h2]
+  rw [exchFun, ite_eq_right h1, ite_eq_right h2]
 
 theorem exchFun_involutive {p q a b : List Bool} (h : Disjoint (rect p q) (rect a b))
     (x : Square) : exchFun p q a b (exchFun p q a b x) = x := by
@@ -93,12 +93,12 @@ def exch (p q a b : List Bool) : brinTwoV :=
 
 theorem exch_apply {p q a b : List Bool} (h : Disjoint (rect p q) (rect a b)) (x : Square) :
     (exch p q a b).1 x = exchFun p q a b x := by
-  rw [exch, dif_pos h]
+  rw [exch, dite_eq_left h]
   rfl
 
 theorem exch_of_not_disjoint {p q a b : List Bool} (h : ¬ Disjoint (rect p q) (rect a b)) :
     exch p q a b = 1 := by
-  rw [exch, dif_neg h]
+  rw [exch, dite_eq_right h]
 
 theorem exch_left {p q a b : List Bool} (h : Disjoint (rect p q) (rect a b)) :
     ReplacesPrefixes (exch p q a b).1 p q a b :=

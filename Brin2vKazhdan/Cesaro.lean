@@ -124,7 +124,7 @@ theorem cesaro_sub_meanOp (p : ℕ) (x : H) :
   exact Finset.sum_congr rfl fun k _ ↦ by rw [end_pow_succ]
 
 /-- The sum of the squared displacements of `w` under the involutions. -/
-theorem sum_norm_sq_eq [Nonempty κ] (ha : ∀ i, a i * a i = 1) (w : H) :
+theorem sum_norm_sq_eq [Nonempty κ] (w : H) :
     ∑ i, ‖ρ (a i) w - w‖ ^ 2 =
       2 * (Finset.univ : Finset κ).card * inner ℝ (w - meanOp ρ a w) w := by
   have h0 : ((Finset.univ : Finset κ).card : ℝ) ≠ 0 :=
@@ -161,7 +161,7 @@ theorem norm_cesaro_sub_sq_le [Nonempty κ] (ha : ∀ i, a i * a i = 1) {p : ℕ
       (p : ℝ)⁻¹ * (2 * ‖x‖) * ‖x‖ :=
     (real_inner_le_norm _ _).trans (mul_le_mul h2 (norm_cesaro_le hp x) (norm_nonneg _)
       (mul_nonneg (inv_nonneg.2 hp'.le) (mul_nonneg zero_le_two (norm_nonneg _))))
-  rw [sum_norm_sq_eq ha] at h1
+  rw [sum_norm_sq_eq] at h1
   refine h1.trans ((mul_le_mul_of_nonneg_left h5 (mul_nonneg zero_le_two (Nat.cast_nonneg _))).trans
     (le_of_eq ?_))
   rw [div_eq_mul_inv]

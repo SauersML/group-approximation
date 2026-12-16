@@ -44,11 +44,11 @@ def firstWord (N : ℕ) (x : Tape) : List Bool := List.ofFn fun i : Fin N ↦ x 
 
 theorem prepend_getElem (w : List Bool) (x : Tape) {n : ℕ} (hn : n < w.length) :
     prepend w x n = w[n] := by
-  rw [prepend, dif_pos hn]
+  rw [prepend, dite_eq_left hn]
 
 theorem prepend_of_length_le (w : List Bool) (x : Tape) {n : ℕ} (hn : ¬ n < w.length) :
     prepend w x n = x (n - w.length) := by
-  rw [prepend, dif_neg hn]
+  rw [prepend, dite_eq_right hn]
 
 theorem isStreamPrefix_prepend (w : List Bool) (x : Tape) : IsStreamPrefix w (prepend w x) := by
   intro k h

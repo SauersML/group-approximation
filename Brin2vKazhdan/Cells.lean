@@ -130,7 +130,7 @@ theorem inside_apply (p q : List Bool) (g : brinTwoV) (u v : Tape) :
       (prepend p (g.1 (u, v)).1, prepend q (g.1 (u, v)).2) := by
   have h := cellwise_apply (fun p' q' ↦ if p' = p ∧ q' = q then g else 1) (p := p) (q := q)
     rfl rfl u v
-  simp only [and_self, if_true] at h
+  simp only [and_self, ite_true] at h
   exact h
 
 theorem inside_of_not {p q : List Bool} {x : Square} (hx : x ∉ rect p q) (g : brinTwoV) :
@@ -140,7 +140,7 @@ theorem inside_of_not {p q : List Bool} {x : Square} (hx : x ∉ rect p q) (g : 
     rintro ⟨rfl, rfl⟩
     exact hx (prepend_mem_rect _ _ u v)
   have h := cellwise_apply (fun p' q' ↦ if p' = p ∧ q' = q then g else 1) hp hq u v
-  simp only [if_neg hne] at h
+  simp only [ite_eq_right hne] at h
   exact h
 
 theorem supportedIn_inside (p q : List Bool) (g : brinTwoV) :

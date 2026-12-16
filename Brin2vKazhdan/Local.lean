@@ -100,18 +100,18 @@ theorem exists_local_contraction {G : Type*} [Group G] {σ : Type*} [Fintype σ]
   have hb : ∀ i x, b i x * b i x = 1 := by
     intro i x
     by_cases h : x.1 = i
-    · simp only [b, if_pos h, mul_one]
-    · simp only [b, if_neg h, ha]
+    · simp only [b, ite_eq_left h, mul_one]
+    · simp only [b, ite_eq_right h, ha]
   have hbcomm : ∀ i s x, Commute (a i s) (b i x) := by
     intro i s x
     by_cases h : x.1 = i
-    · simp only [b, if_pos h]
+    · simp only [b, ite_eq_left h]
       exact Commute.one_right _
-    · simp only [b, if_neg h]
+    · simp only [b, ite_eq_right h]
       exact hcomm i x.1 (Ne.symm h) s x.2
   have hbj : ∀ i j s, j ≠ i → b i (j, s) = a j s := by
     intro i j s h
-    simp only [b, if_neg h]
+    simp only [b, ite_eq_right h]
   obtain ⟨c', hc'⟩ := exists_wordLE_forall (gen := gen)
     (f := fun x : (Fin m → Bool) × (Fin m → Bool) × σ ↦ b x.1 x.2) fun x ↦ hgen _
   obtain ⟨t, ht⟩ := exists_wordLE_forall (gen := gen) (f := T) fun i ↦ hgen (T i)

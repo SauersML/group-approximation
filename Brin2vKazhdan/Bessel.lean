@@ -139,12 +139,12 @@ theorem norm_sum_sq_le [Fintype κ] {x : κ → H} {e₂ : ℝ} (he₂ : 0 ≤ e
       intro j _
       by_cases hij : i = j
       · subst hij
-        rw [if_pos rfl, real_inner_self_eq_norm_sq]
+        rw [ite_eq_left rfl, real_inner_self_eq_norm_sq]
         linarith
-      · rw [if_neg hij, zero_add]
+      · rw [ite_eq_right hij, zero_add]
         exact h2 i j hij
     refine (Finset.sum_le_sum h4).trans (le_of_eq ?_)
-    rw [Finset.sum_add_distrib, Finset.sum_ite_eq, if_pos (Finset.mem_univ i), Finset.sum_const,
+    rw [Finset.sum_add_distrib, Finset.sum_ite_eq, ite_eq_left (Finset.mem_univ i), Finset.sum_const,
       nsmul_eq_mul, Finset.card_univ]
   rw [← real_inner_self_eq_norm_sq, sum_inner]
   have h6 : ∀ i ∈ (Finset.univ : Finset κ),

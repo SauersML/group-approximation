@@ -115,7 +115,7 @@ theorem prod_behind_apply {m : ℕ} (s : brinTwoV) (l : List (List Bool))
       if j ∈ l then (prepend j (s.1 (u, v)).1, (s.1 (u, v)).2) else (prepend j u, v) := by
   induction l with
   | nil =>
-    rw [if_neg List.not_mem_nil]
+    rw [ite_eq_right List.not_mem_nil]
     rfl
   | cons i l ih =>
     obtain ⟨hil, hnd'⟩ := List.nodup_cons.1 hnd
@@ -124,13 +124,13 @@ theorem prod_behind_apply {m : ℕ} (s : brinTwoV) (l : List (List Bool))
     rw [List.map_cons, List.prod_cons, mul_apply, ih']
     by_cases hji : j = i
     · subst hji
-      rw [if_neg hil, if_pos List.mem_cons_self, behind_apply]
+      rw [ite_eq_right hil, ite_eq_left List.mem_cons_self, behind_apply]
     · have h1 : (j ∈ i :: l) ↔ j ∈ l := by
         rw [List.mem_cons]
         exact or_iff_right hji
       by_cases hjl : j ∈ l
-      · rw [if_pos hjl, if_pos (h1.2 hjl), behind_apply_of_ne (hj.trans hi.symm) hji]
-      · rw [if_neg hjl, if_neg fun h ↦ hjl (h1.1 h), behind_apply_of_ne (hj.trans hi.symm) hji]
+      · rw [ite_eq_left hjl, ite_eq_left (h1.2 hjl), behind_apply_of_ne (hj.trans hi.symm) hji]
+      · rw [ite_eq_right hjl, ite_eq_right fun h ↦ hjl (h1.1 h), behind_apply_of_ne (hj.trans hi.symm) hji]
 
 /-- **`B_s` is the product of all copies `a_i(s)`**, for any indexing `addr` of the addresses of length `m`
 and any order `l` of the index set. -/
@@ -149,7 +149,7 @@ theorem prod_behind {κ : Type*} {m : ℕ} (addr : κ → List Bool) (hlen : ∀
   have h3 : i ∈ l.map addr := by
     obtain ⟨k, hk, rfl⟩ := hall i hi
     exact List.mem_map_of_mem hk
-  rw [h1, prod_behind_apply s _ h2 (hnd.map hinj) hi, if_pos h3, deep_apply hi]
+  rw [h1, prod_behind_apply s _ h2 (hnd.map hinj) hi, ite_eq_left h3, deep_apply hi]
 
 /-- The product formula with addresses indexed by functions `Fin m → Bool`. -/
 theorem prod_behind_ofFn {m : ℕ} (l : List (Fin m → Bool)) (hnd : l.Nodup) (hall : ∀ f, f ∈ l)

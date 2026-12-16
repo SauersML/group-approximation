@@ -26,8 +26,8 @@ namespace Brin2vKazhdan
 
 /-- The cells of the `2^N` by `2^N` grid. -/
 noncomputable def gridCells (N : ℕ) : List Cell :=
-  ((finite_words_length_eq (X := Bool) N).toFinset ×ˢ
-    (finite_words_length_eq (X := Bool) N).toFinset).toList
+  ((finite_words_length_eq N).toFinset ×ˢ
+    (finite_words_length_eq N).toFinset).toList
 
 theorem mem_gridCells {N : ℕ} {r : Cell} : r ∈ gridCells N ↔ r.1.length = N ∧ r.2.length = N := by
   simp [gridCells]

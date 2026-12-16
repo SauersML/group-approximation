@@ -48,11 +48,11 @@ def IsLocalReplacement (f : Equiv.Perm Square) : Prop :=
 
 theorem prepend_of_lt (w : List Bool) (x : Tape) {n : ℕ} (hn : n < w.length) :
     prepend w x n = w[n] := by
-  rw [prepend, dif_pos hn]
+  rw [prepend, dite_eq_left hn]
 
 theorem prepend_of_not_lt (w : List Bool) (x : Tape) {n : ℕ} (hn : ¬ n < w.length) :
     prepend w x n = x (n - w.length) := by
-  rw [prepend, dif_neg hn]
+  rw [prepend, dite_eq_right hn]
 
 theorem prepend_nil (x : Tape) : prepend [] x = x := by
   funext n
