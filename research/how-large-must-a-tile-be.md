@@ -14,7 +14,15 @@ artifacts:
 
 A finite subset `T` of a group is a *tile* if translates of `T` cover the group without overlap. Let `f_G(m)` be the smallest `N` such that any `m` elements of `G` lie in a tile with at most `N` elements, and `∞` if there is no such `N`. So `f_G(m)` says how much one has to add to a set of `m` elements, however scattered, before it tiles.
 
+> **Question: linear or at least quadratic?** Let `G` be an infinite group and `A` its largest amenable normal subgroup. Is it true that `f_G(m) ≤ Cm` for some `C` if `A` is finite, and `f_G(m) ≥ κ m^2` for some `κ > 0` if `A` is infinite?
+>
+> **`A` infinite: proved, with one possible exception.** The cost is at least `κ m^2`, unless `A` has bounded exponent (there is `n` with `x^n = 1` for all `x ∈ A`), has only finite abelian subgroups, and is not locally finite. We know no such group. If one exists, there is also an infinite, finitely generated, simple, amenable group of bounded exponent (`wreath-products-with-free-groups-have-cheap-tiles`).
+>
+> **`A` finite: proved for these groups, open in general.** All linear groups over all fields (`tile-cost-gap-for-linear-groups`); products and direct sums of nonabelian free groups and of acylindrically hyperbolic groups without nontrivial finite normal subgroups (`tile-cost-counts-the-factors`); `F_2 ≀ L` for every group `L` (`wreath-products-with-free-groups-have-cheap-tiles`). A proof for all groups would show that every group with finite `A` is monotileable. First tests: Thompson's groups `T` and `V`.
+
 **A surprise.** The simplest infinite group is among the most expensive ones. In a free group of rank at least 2, one extra element is always enough. In the integers each new element can double the size of the tile (proved up to five elements, and for any number given a conjecture on tiles of the integers).
+
+**Tiles do not see soficity.** If `L` is a countable group that is not sofic (such groups exist, `openai-leavitt-unit-nonsofic`), then `L * Z` is not sofic either, but any `m` elements of it lie in a tile with at most `m + 1` elements, by a theorem of MacManus and Mineh ([arXiv 2401.09545](https://arxiv.org/abs/2401.09545)).
 
 **The question.** Is `f_G(m)` finite for every finitely generated group `G` and every `m`? How fast does it grow?
 
@@ -49,7 +57,7 @@ So very different kinds of behaviour occur: linear, quadratic, exponential (in t
 
 1. Is there a finitely generated group with `f_G(2) = ∞`? In abelian groups this happens exactly if elements of infinitely many prime orders exist, but those groups are not finitely generated.
 2. We know linear, quadratic and exponential cost. Does any other growth occur, for instance `m^{3/2}` or `m^3`? In linear groups there is a gap between linear and quadratic cost (`tile-cost-gap-for-linear-groups`). Is there one for all groups? Is there a group whose cost lies between all polynomials and all exponential functions? No torsion abelian group is of this kind (`tile-cost-gap-for-torsion-abelian-groups`).
-3. Which infinite groups have `f_G(m) ≤ m + C` for some constant `C`? The AI referee of `small-tiles-without-invariant-random-tilings` asked whether these are exactly the groups in which the largest amenable normal subgroup is finite. The answer is no: in the wreath product `F_2 ≀ Z` this subgroup is trivial, and there is no such `C` (`tile-cost-counts-the-factors`). What survives is the question with `f_G(m) ≤ Cm`: is the cost linear exactly if the largest amenable normal subgroup is finite? One half is known apart from a possible exception, and `F_2 ≀ L` has linear cost for every group `L` (`wreath-products-with-free-groups-have-cheap-tiles`). For linear groups the answer is yes (`tile-cost-gap-for-linear-groups`), so the first tests are groups that are not linear.
+3. The question in the box above. A version with `m + C` in place of `Cm` was asked by the AI referee of `small-tiles-without-invariant-random-tilings`. It is false for `F_2 ≀ Z` (`tile-cost-counts-the-factors`) and for Thompson's group `T`, and true for linear groups. The smallest such `C` is the completion number `k(G)`; for its exact values see `completing-finite-sets-counts-direct-factors`.
 4. Balls instead of arbitrary sets: in which groups is the smallest tile around the ball of radius `n` at most a constant times larger than the ball? True in free groups. False in the lamplighter group `Z/2 ≀ Z`, where every such tile is exponentially larger (`lamplighter-tiles-are-much-larger-than-balls`). What about the other groups of exponential growth?
 
 ## Attempts

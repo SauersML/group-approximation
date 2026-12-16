@@ -12,6 +12,12 @@ artifacts:
 
 A finite subset `T` of a group `G` is a *tile* if `G` is a disjoint union of translates `cT`. Let `f_G(m)` be the smallest `N` such that any `m` elements of `G` lie in a tile with at most `N` elements. A group is *monotileable* if every finite subset lies in a tile.
 
+> **Question: linear or at least quadratic?** Let `G` be an infinite group and `A` its largest amenable normal subgroup. Is it true that `f_G(m) ≤ Cm` for some `C` if `A` is finite, and `f_G(m) ≥ κ m^2` for some `κ > 0` if `A` is infinite?
+>
+> **`A` infinite: proved, with one possible exception.** The cost is at least `κ m^2`, unless `A` has bounded exponent (there is `n` with `x^n = 1` for all `x ∈ A`), has only finite abelian subgroups, and is not locally finite. We know no such group. If one exists, there is also an infinite, finitely generated, simple, amenable group of bounded exponent (proof page, part 4).
+>
+> **`A` finite: proved for these groups, open in general.** All linear groups over all fields (`tile-cost-gap-for-linear-groups`); products and direct sums of nonabelian free groups and of acylindrically hyperbolic groups without nontrivial finite normal subgroups (`tile-cost-counts-the-factors`); `F_2 ≀ L` for every group `L` (below). A proof for all groups would show that every group with finite `A` is monotileable. First tests: Thompson's groups `T` and `V`.
+
 The wreath product `H ≀ L` is the semidirect product `N ⋊ L`, where `N` is the direct sum of copies of `H`, one for each element of `L`, and `L` permutes the copies by left multiplication. `F_2` is the free group of rank 2, and `𝓗` is the class of groups defined in `tile-cost-counts-the-factors`. It contains all acylindrically hyperbolic groups without nontrivial finite normal subgroups, for instance `F_2`.
 
 ## Statement
@@ -29,14 +35,14 @@ Let `H` be in `𝓗`, for instance `H = F_2`.
 
 **Idea of 1.** Think of an element of `H ≀ L` as a place in `L` together with an element of `H` at every place, almost all of them trivial. Choose a finite window of places. The extra elements of the tile are long at all places of the window, in different directions. If two copies of the tile stand at different places of `L`, their windows are shifted against each other. Choose the window such that shifted windows still share a place whenever the two copies could meet. At this place the two copies use different directions, so they do not collide.
 
-## Linear or at least quadratic?
+## Tiles do not see soficity
 
-By 4, an infinite amenable normal subgroup makes tiles expensive, at least quadratic, with one possible exception: groups `A` that contain an infinite finitely generated group in which all orders are bounded. We do not know an amenable group of this kind. Whether one exists is a known open question (Sapir, *Some group theory problems*, [arXiv 0704.2899](https://arxiv.org/abs/0704.2899)). In particular, apart from this exception every infinite amenable group has at least quadratic cost.
+Not every group is sofic (OpenAI 2026, `openai-leavitt-unit-nonsofic`). If `L` is a countable group that is not sofic, then `L * Z` is not sofic either, since it contains `L`. But any `m` elements of `L * Z` lie in a tile with at most `m + 1` elements, by the theorem of MacManus and Mineh. That `L * Z` is monotileable goes back to Chou. The groups `F_2 ≀ L` are further examples, with `2m` elements.
 
-Now let the largest amenable normal subgroup be finite. In all such groups for which we know the growth of the cost, it is linear: the groups in `𝓗`, their direct products and sums, and the wreath products above. The same holds for all linear groups whose largest amenable normal subgroup is finite, for instance `SL_3(Z)`: `tile-cost-gap-for-linear-groups`. In `small-tiles-without-invariant-random-tilings` it was asked whether a bound `m + C` holds exactly if the largest amenable normal subgroup is finite. This is false (`tile-cost-counts-the-factors`). The following question with `Cm` in place of `m + C` survives all examples.
+## About the question
 
-**Question.** Let `G` be an infinite group. Is `f_G(m) ≤ Cm` for some constant `C` exactly if the largest amenable normal subgroup of `G` is finite?
-
-One half is known by 4, apart from the exception: linear cost forces this subgroup to be finite. The other half is open. A yes would show that every group without infinite amenable normal subgroups is monotileable. For linear groups the answer is yes: `tile-cost-gap-for-linear-groups`. So a counterexample cannot be a linear group.
+- `small-tiles-without-invariant-random-tilings` asked first whether a bound `m + C` holds exactly if the largest amenable normal subgroup is finite. This is false: `F_2 ≀ Z` (`tile-cost-counts-the-factors`) and Thompson's group `T` (`completing-finite-sets-counts-direct-factors`) have no nontrivial amenable normal subgroup and no such bound. For linear groups it is true (`tile-cost-gap-for-linear-groups`).
+- Whether amenable groups of bounded exponent are always locally finite is asked in Sapir, *Some group theory problems* ([arXiv 0704.2899](https://arxiv.org/abs/0704.2899)). If they are, the exception in the box does not occur.
+- In particular, apart from this exception every infinite amenable group has at least quadratic cost.
 
 **What was known.** Extensions of monotileable groups by monotileable groups are monotileable (Chou), so `F_2 ≀ L` was known to be monotileable if `L` is. We found no earlier statement for arbitrary `L` (this graph and two web searches, 2026-12-16; a short search only).
