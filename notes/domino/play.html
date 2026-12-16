@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One free square</title>
+<style>
+  :root { color-scheme: light; --ink: #1f2933; --soft: #52606d; --line: #cbd2d9; --red: #c2334d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f7f9fb; color: var(--ink); font: 17px/1.55 Helvetica, Arial, sans-serif; }
+  main { width: min(100% - 32px, 600px); margin: 0 auto; padding: 24px 0 48px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 20px; line-height: 1.3; margin: 32px 0 8px; }
+  p { margin: 0 0 12px; }
+  a { color: #1f5f9e; }
+  canvas { display: block; width: min(100%, max(300px, 58vh)); aspect-ratio: 1; margin: 16px auto 8px;
+           cursor: grab; touch-action: none; border-radius: 6px; }
+  canvas:active { cursor: grabbing; }
+  :focus-visible { outline: 3px solid #1f5f9e; outline-offset: 3px; }
+  .count { display: flex; justify-content: center; gap: 28px; font-variant-numeric: tabular-nums; margin: 0 0 8px; }
+  input[type=range] { display: block; width: 100%; height: 32px; margin: 0 0 8px; accent-color: var(--red); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
+  button, select { font: inherit; font-size: 16px; min-height: 44px; padding: 0 16px; color: var(--ink);
+                   background: #fff; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+  button:hover, select:hover { border-color: var(--soft); }
+  #play { min-width: 118px; font-weight: bold; color: #fff; background: var(--red); border-color: var(--red); }
+  #play:hover { background: #a82a41; }
+  .hint { color: var(--soft); font-size: 15px; text-align: center; margin: 12px 0 0; min-height: 4.6em; }
+  @media (max-width: 520px) {
+    .row { display: grid; grid-template-columns: 1fr 1fr; }
+    .count { gap: 18px; font-size: 16px; }
+  }
+  .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+</style>
+</head>
+<body>
+<main>
+  <h1>One free square</h1>
+  <p>This floor of dominoes has no end; you see a window of 19 × 19 squares. One free square, the dark one, has come in from the left. A domino next to it can slide or turn into it. In this way every floor can be made, here a heart of standing red dominoes.</p>
+
+  <canvas id="board" tabindex="0" role="application" aria-label="Floor of dominoes with one free square. The arrow keys lead the free square, the space bar starts and stops it."></canvas>
+  <p class="count"><span><b id="moves">0</b> moves</span><span><b id="ready">0</b> of 361 squares as in the heart</span></p>
+  <input type="range" id="time" min="0" max="1" value="0" aria-label="Moves of the free square">
+  <div class="row">
+    <button id="play">Play</button>
+    <label class="hidden" for="speed">Speed</label>
+    <select id="speed">
+      <option value="3">Slow</option>
+      <option value="14" selected>Medium</option>
+      <option value="70">Fast</option>
+    </select>
+    <button id="again">Start again</button>
+    <button id="fresh">New floor</button>
+  </div>
+  <p class="hint" id="hint"></p>
+  <p class="hidden" id="live" aria-live="polite"></p>
+  <noscript><p>This page needs JavaScript. The picture <a href="journey.svg">journey.svg</a> shows three moments of such a journey.</p></noscript>
+
+  <h2>Why it works</h2>
+  <p>Compare your floor with the heart. Where they differ, the dominoes form closed rings, and perhaps one line that begins at the free square. The free square walks to a ring and goes around it once, and then the whole ring is as in the heart. It returns on its own trail, and every domino on the trail goes back to its old place. So it puts one ring after the other in order and spoils nothing.</p>
+  <p>On the infinite floor there is always a next, larger part to put in order. Still no square has to be touched by more than 32 moves.</p>
+  <h2>What this page does not show</h2>
+  <p>The window is finite, and here the free square never leaves it. The theorem is about the infinite floor: one free square that comes from infinity, passes once, and goes to infinity again can turn every floor into every other. In an endless corridor this is no longer true. Read <a href="../../research/op-one-free-square-makes-every-domino-floor.md">the theorem</a>, <a href="../../research/op-one-hole-need-disturb-no-cell-often.md">why 32 moves are enough</a>, or <a href="README.md">more about the missing domino</a>.</p>
+</main>
+<script>
+'use strict';
+// The window: x and y run from -M to M. The free square stays on the squares with x + y even.
+const M = 9, N = 2 * M + 1;
+const at = (x, y) => (y + M) * N + x + M;
+const X = c => c % N - M, Y = c => Math.floor(c / N) - M;
+const even = c => (X(c) + Y(c)) % 2 === 0;
+const far = c => Math.max(Math.abs(X(c)), Math.abs(Y(c)));
+const ALL = Array.from({ length: N * N }, (_, c) => c);
+const NEAR = ALL.map(c => {
+  const x = X(c), y = Y(c), r = [];
+  if (x < M) r.push(c + 1);
+  if (y < M) r.push(c + N);
+  if (x > -M) r.push(c - 1);
+  if (y > -M) r.push(c - N);
+  return r;
+});
+
+// A floor is a list: floor[c] is the other half of the domino on c, and -1 at the free square.
+const HOME = at(-M, 1);
+const GOAL = (() => {
+  const g = new Array(N * N).fill(-1), pair = (a, b) => { g[a] = b; g[b] = a; };
+  const HEART = [[-3, 8], [-5, 6], [-5, 4], [-4, 1]];       // from top to bottom, columns from the middle outwards
+  for (let y = -M; y < 0; y += 2) pair(at(-M, y), at(-M, y + 1));
+  for (let y = 2; y < M; y += 2) pair(at(-M, y), at(-M, y + 1));
+  for (let x = -M + 1; x < M; x += 2) {
+    const [a, b] = HEART[Math.abs(x / 2)] || [1, 0];
+    for (let y = -M; y <= M; y++) {
+      if (y < a || y > b) pair(at(x, y), at(x + 1, y));
+      else if ((y - a) % 2 === 0) for (const z of [x, x + 1]) pair(at(z, y), at(z, y + 1));
+    }
+  }
+  return g;
+})();
+
+function step(f, s, t) {           // the domino on t slides or turns into s; its other end becomes free
+  const z = f[t];
+  f[s] = t; f[t] = s; f[z] = -1;
+  return z;
+}
+
+// A walk is a list of the squares t through which the free square goes. It can be walked back in the same way.
+function way(f, s, goal) {         // shortest walk of the free square from s to goal
+  const from = new Map([[s, -1]]), q = [s];
+  for (const v of q) {
+    if (v === goal) break;
+    for (const t of NEAR[v]) if (!from.has(f[t])) { from.set(f[t], v); q.push(f[t]); }
+  }
+  const r = [];
+  for (let v = goal; v !== s; v = from.get(v)) r.push(f[v]);
+  return r.reverse();
+}
+
+// The tour that turns the floor f with the free square s into GOAL. It walks only to new squares or back.
+function plan(f, s) {
+  const main = [s], ring = new Map(), kids = new Map(), out = [];
+  while (main[main.length - 1] !== HOME) main.push(f[GOAL[main[main.length - 1]]]);
+  const seen = new Set(main);
+  for (const c of ALL) if (even(c) && !seen.has(c) && !ring.has(c) && f[c] !== GOAL[c]) {
+    const r = [c];
+    for (let z = f[GOAL[c]]; z !== c; z = f[GOAL[z]]) r.push(z);
+    for (const z of r) ring.set(z, r);
+  }
+  const q = main.slice();
+  for (const v of q) {
+    const k = [];
+    for (const t of NEAR[v]) {
+      const z = f[t];
+      if (seen.has(z)) continue;
+      const r = ring.get(z), i = r ? r.indexOf(z) : 0;
+      const part = r ? r.slice(i).concat(r.slice(0, i)) : [z];
+      for (const c of part) { seen.add(c); q.push(c); }
+      k.push({ t, part, ring: !!r });
+    }
+    kids.set(v, k);
+  }
+  const useful = new Set();        // squares behind which there is a ring; go through the tree from its leaves
+  for (let i = q.length - 1; i >= 0; i--)
+    if (kids.get(q[i]).some(k => k.ring || useful.has(k.part[0]))) useful.add(q[i]);
+  const explore = v => {
+    for (const { t, part, ring } of kids.get(v)) {
+      if (ring) { out.push(t); for (const c of part) { explore(c); out.push(GOAL[c]); } }
+      else if (useful.has(part[0])) { out.push(t); explore(part[0]); out.push(t); }
+    }
+  };
+  main.forEach((v, i) => { explore(v); if (i < main.length - 1) out.push(GOAL[v]); });
+  return out;
+}
+
+function busiest(f, s, walk) {     // how many moves touch the square that is touched most
+  const g = f.slice(), n = new Array(N * N).fill(0);
+  for (const t of walk) { n[s]++; n[t]++; s = step(g, s, t); n[s]++; }
+  return Math.max(...n);
+}
+
+function mixed(random) {           // a new floor: a long random walk, then home
+  const f = GOAL.slice();
+  let s = HOME;
+  for (let i = 0; i < 40000; i++) { const r = NEAR[s]; s = step(f, s, r[Math.floor(random() * r.length)]); }
+  for (const t of way(f, s, HOME)) s = step(f, s, t);
+  return f;
+}
+function seeded(n) { return () => (n = (n * 48271) % 2147483647) / 2147483647; }
+
+// The game: walk[0], ..., walk[t - 1] is the walk up to now, the rest is the plan.
+const game = {
+  f: [], s: 0, walk: [], t: 0, stale: false, most: 0,
+  begin(f) { this.f = f.slice(); this.s = f.indexOf(-1); this.walk = []; this.t = 0; this.stale = true; this.think(); },
+  seek(k) {
+    while (this.t < k) this.s = step(this.f, this.s, this.walk[this.t++]);
+    while (this.t > k) this.s = step(this.f, this.s, this.walk[--this.t]);
+  },
+  own(t) {                         // the reader leads the free square through t
+    if (!NEAR[this.s].includes(t)) return false;
+    this.walk.length = this.t; this.walk.push(t); this.seek(this.t + 1); this.stale = true;
+    return true;
+  },
+  think() {
+    if (!this.stale) return;
+    const p = plan(this.f, this.s);
+    this.most = busiest(this.f, this.s, p);
+    this.walk = this.walk.concat(p); this.stale = false;
+  },
+  get end() { return this.walk.length; },
+  get right() { return ALL.filter(c => this.f[c] === GOAL[c]).length; }
+};
+
+function page() {
+  const $ = id => document.getElementById(id);
+  const cv = $('board'), g = cv.getContext('2d'), time = $('time');
+  const COL = { up: '#d6455d', down: '#e58294', right: '#b9cfe4', left: '#f0e2c6' }, FADE = [.75, .5, .28];
+  const HINT = 'Lead the free square yourself: tap a domino, drag, or use the arrow keys. If you go back on your own trail, every domino returns to its place. Then press Play, and the heart is made from your floor.';
+  let first = mixed(seeded(12)), playing = false, part = 0, last = 0, u = 20, told = -1, timer = 0;
+
+  function tile(a, b, turn) {      // the domino on a and b; turn = {t, s, z, p}: on its way from z to s around t
+    const w = even(a) ? a : b, k = even(a) ? b : a, dx = X(k) - X(w), dy = Y(k) - Y(w);
+    const fade = Math.min(far(a), far(b)) - M + 2;
+    g.globalAlpha = fade < 0 ? 1 : FADE[fade];
+    g.fillStyle = COL[dx > 0 ? 'right' : dx < 0 ? 'left' : dy > 0 ? 'down' : 'up'];
+    const cx = c => (X(c) + M + .5) * u, cy = c => (Y(c) + M + .5) * u, e = u * .05;
+    g.save();
+    if (turn) {
+      const { t, s, z, p } = turn, line = X(s) + X(z) === 2 * X(t) && Y(s) + Y(z) === 2 * Y(t);
+      if (line) g.translate((cx(s) - cx(t)) * p, (cy(s) - cy(t)) * p);
+      else {
+        const from = Math.atan2(Y(z) - Y(t), X(z) - X(t)), to = Math.atan2(Y(s) - Y(t), X(s) - X(t));
+        const d = Math.atan2(Math.sin(to - from), Math.cos(to - from));
+        g.translate(cx(t), cy(t)); g.rotate(d * p); g.translate(-cx(t), -cy(t));
+      }
+    }
+    const x = Math.min(cx(a), cx(b)) - u / 2 + e, y = Math.min(cy(a), cy(b)) - u / 2 + e;
+    const wide = Math.abs(cx(a) - cx(b)) + u - 2 * e, high = Math.abs(cy(a) - cy(b)) + u - 2 * e;
+    g.beginPath();
+    if (g.roundRect) g.roundRect(x, y, wide, high, u * .2); else g.rect(x, y, wide, high);
+    g.fill(); g.restore();
+  }
+  function draw() {
+    const f = game.f, s = game.s, t = part > 0 && game.t < game.end ? game.walk[game.t] : -1, z = t < 0 ? -1 : f[t];
+    g.globalAlpha = 1; g.fillStyle = '#f7f9fb'; g.fillRect(0, 0, cv.width, cv.height);
+    g.fillStyle = '#1f2933';
+    for (const c of [s, z]) if (c >= 0) g.fillRect((X(c) + M) * u, (Y(c) + M) * u, u, u);
+    for (const c of ALL) if (f[c] > c && c !== t && f[c] !== t) tile(c, f[c]);
+    if (t >= 0) tile(t, z, { t, s, z, p: part });
+    g.globalAlpha = 1;
+    const right = game.right, over = right === N * N;
+    $('moves').textContent = game.t; $('ready').textContent = right;
+    time.max = game.end; time.value = game.t;
+    time.setAttribute('aria-valuetext', game.t + ' moves, ' + right + ' squares as in the heart');
+    $('hint').textContent = over ? 'The heart is finished. On this tour no square was touched by more than ' + game.most + ' moves. On the infinite floor the free square now goes on for ever, farther and farther out.' : HINT;
+    $('play').textContent = playing ? 'Pause' : over ? 'Play again' : 'Play';
+    if (over !== told) { told = over; $('live').textContent = over ? 'The heart is finished.' : ''; }
+  }
+  function size() {
+    const w = cv.clientWidth * (window.devicePixelRatio || 1);
+    u = Math.max(4, Math.floor(w / N)); cv.width = cv.height = u * N; draw();
+  }
+  function stop() { playing = false; part = 0; }
+  function frame(now) {
+    if (!playing) return;
+    const v = +$('speed').value;
+    part += Math.max(0, Math.min(.1, (now - last) / 1000)) * v; last = now;
+    const k = Math.min(Math.floor(part), game.end - game.t);
+    game.seek(game.t + k); part -= Math.floor(part);
+    if (game.t >= game.end) stop();
+    const keep = part;
+    if (v > 20) part = 0;          // move smoothly only when it is slow enough to see
+    draw(); part = playing ? keep : 0;
+    if (playing) requestAnimationFrame(frame);
+  }
+  function toggle() {
+    if (playing) { stop(); draw(); return; }
+    game.think();
+    if (game.t >= game.end) game.seek(0);
+    playing = true; last = performance.now(); draw(); requestAnimationFrame(frame);
+  }
+  function later() { clearTimeout(timer); timer = setTimeout(() => { if (game.stale) { game.think(); draw(); } }, 150); }
+  function lead(c) {               // to the domino on c, on the shortest way
+    if (c < 0 || c === game.s) return;
+    stop();
+    for (const t of way(game.f, game.s, even(c) ? c : game.f[c])) game.own(t);
+    draw(); later();
+  }
+  function under(e) {
+    const b = cv.getBoundingClientRect(), k = N / b.width;
+    const x = Math.floor((e.clientX - b.left) * k) - M, y = Math.floor((e.clientY - b.top) * k) - M;
+    return Math.abs(x) <= M && Math.abs(y) <= M ? at(x, y) : -1;
+  }
+  let drag = false, old = -1;
+  cv.addEventListener('pointerdown', e => { drag = true; cv.setPointerCapture(e.pointerId); old = under(e); lead(old); });
+  cv.addEventListener('pointermove', e => { if (drag && under(e) !== old) { old = under(e); lead(old); } });
+  for (const k of ['pointerup', 'pointercancel']) cv.addEventListener(k, () => { drag = false; });
+  cv.addEventListener('keydown', e => {
+    const d = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key];
+    if (d) {
+      e.preventDefault();
+      const x = X(game.s) + d[0], y = Y(game.s) + d[1];
+      stop();
+      if (Math.abs(x) <= M && Math.abs(y) <= M && game.own(at(x, y))) later();
+      draw();
+    } else if (e.key === ' ') { e.preventDefault(); toggle(); }
+  });
+  time.addEventListener('input', () => { const k = +time.value; stop(); game.think(); game.seek(Math.min(k, game.end)); draw(); });
+  $('play').addEventListener('click', toggle);
+  $('again').addEventListener('click', () => { stop(); game.begin(first); draw(); });
+  $('fresh').addEventListener('click', () => { stop(); first = mixed(Math.random); game.begin(first); draw(); });
+  window.addEventListener('resize', size);
+  game.begin(first); size();
+}
+if (typeof document !== 'undefined') page();
+</script>
+</body>
+</html>

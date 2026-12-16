@@ -26,9 +26,13 @@ The colours in the pictures show in which direction a domino lies, seen from its
 
 Try it with the picture: count at the dashed lines, and then at a line of your own.
 
-**How often is a square disturbed?** Not often. For every task there is a thrifty way in which no square of the plane is touched by more than 32 moves. The free square uses an old trick for mazes: walk only into places where you have not been yet, and if there is none next to you, go back on your own trail. When it goes back, every domino on the trail returns to its old place. So it can look at everything and change only what shall be changed.
+**How often is a square disturbed?** Not often. For every task that is possible at all there is a thrifty way in which no square of the plane is touched by more than 32 moves. The free square uses an old trick for mazes: walk only into places where you have not been yet, and if there is none next to you, go back on your own trail. When it goes back, every domino on the trail returns to its old place. So it can look at everything and change only what shall be changed.
 
 ![A long random journey, and a thrifty one with the same result](thrift.svg)
+
+The picture shows a finite board of 21 × 21 squares.
+
+**You can also play with it:** open [play.html](play.html) in a browser and lead the free square yourself. Whatever you do, it still makes a heart from your floor, in at most 360 moves.
 
 ## The theorems
 
