@@ -50,7 +50,7 @@ For the last three properties one short web search on 16 December 2026 (excerpts
 | locally indicable | yes, and a universal group | this page; no earlier statement found |
 | bi-orderable | we do not know, and found no statement in print | finitely presented bi-orderable groups with unsolvable word problem exist: Bludov and Glass, [arXiv:1008.0507](https://arxiv.org/abs/1008.0507), main theorem |
 
-**Why the proof stops at bi-orderable groups.** They are not closed under extensions (the fundamental group of the Klein bottle is an extension of `Z` by `Z`). The machine group in the construction is itself not bi-orderable: it contains `r^-1 x^m r = x^(m^2)` with `r^-1 x r != x^m`, two different `m`-th roots of one element, and in a bi-orderable group roots are unique. A proof for bi-orderable groups needs another way to let a group run a machine.
+**Why the proof stops at bi-orderable groups.** They are not closed under extensions (the fundamental group of the Klein bottle is an extension of `Z` by `Z`). The machine group in the construction is itself not bi-orderable: it contains `r^-1 x^m r = x^(m^2)` with `r^-1 x r != x^m`, two different `m`-th roots of one element, and in a bi-orderable group roots are unique. A proof for bi-orderable groups needs another way to let a group run a machine. If the relations repeat themselves under a map that preserves the order, no machine is needed: `fp-bi-orderable-group-that-is-not-mf` is an example, and Section 3 of its proof lists three kinds of steps that keep two-sided orders.
 
 **Use.** `fp-left-orderable-group-that-is-not-hyperlinear` and `fp-locally-indicable-group-that-is-not-hyperlinear`: finitely presented groups in these classes that cannot be imitated by matrices.
 
