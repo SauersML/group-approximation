@@ -1,0 +1,93 @@
+# Printed questions compared with this repository
+
+Kept by ga-harvest, 2026-12-16. One row for each question that is printed in a paper and was compared with our claims. Words in quotation marks are copied from the paper; symbols are written out. "Page" is the page of the arXiv version named.
+
+## The rule for a new row
+
+Write "we answer it" only after all of these steps, and write into the claim what was searched.
+
+1. Search this repository.
+2. Search arXiv, the web and Zenodo for the question and for its answer in other words.
+3. Ask whether **two known results together** already settle it. First suspects: Thompson's groups, the nonsofic groups of 2026, the preprints of autumn 2026 (OpenAI, Thom and coauthors, Burton and Juschenko, Sandhu and Thom), and the propositions of the very paper that asks.
+4. For a candidate for Palomar, also look through the papers that cite the source.
+
+Three rows of this table were first written as "ours" and then corrected by steps 2 and 3: Cornulier's Question 5, Kourovka 21.22, and the sofic profile problem. No row is a priority claim.
+
+## 1. Answered by a claim that came out of this comparison
+
+| Source | Question | Answer | Claim | Rests on |
+|---|---|---|---|---|
+| Bradford, Fournier-Facio, arXiv:2211.01510v2, p. 5, Question 1.15 | Is `Δ wr Γ` Hopfian if `Δ` is Hopfian with trivial centre? (short form) | Yes | `wreath-with-centreless-hopfian-base-is-hopfian` | nothing recent |
+| Eilers, Shulman, Sørensen, arXiv:1808.06793v4, p. 36, Question 4 | "Does matricial stability imply Hilbert-Schmidt stability?" | No. Open for MF groups | `matricial-stability-does-not-imply-hs-stability` | our sofic group that is not MF |
+| the same, p. 37, Question 5 | "Can C*_r(G) be (matricially)(weakly) semiprojective when G is non-amenable?" | Yes for "matricially", because there is no map to lift. The rest is open | same claim | any non-MF group |
+| Arzhantseva, Cherix, arXiv:2008.12954v1, p. 30, Question 55 | Can the constant 1/4 for linear sofic groups be replaced by a larger one? (short form) | Up to 1/2 yes, beyond no, over every field; 1 for torsion-free groups. Characteristic 0 is due to Mallahi-Karai and Mohammadi Yekta, arXiv:2112.10111 | `linear-sofic-approximations-regular-on-cyclic-subgroups`, `linear-sofic-separation-one-half-over-every-field` | nothing recent |
+| Mallahi-Karai, Mohammadi Yekta, arXiv:2112.10111v3, p. 19, Remark 5.2 | "It would be interesting to see if the method can be generalized to fields of positive characteristic." | It can | the first of these two | nothing recent |
+| Pestov, arXiv:0804.3968v8, p. 23, 11.1 | Does every group have a largest normal sofic (hyperlinear) subgroup? (short form) | No | `normal-rf-subgroups-product-can-be-nonhyperlinear` | see the claim |
+| Pestov, p. 22, 9.6 | Are exact groups hyperlinear? (short form) | No | `exact-groups-need-not-be-hyperlinear` | see the claim |
+| Brude, Sasyk, arXiv:2004.05735v4, p. 9 | Are unrestricted wreath products of sofic groups sofic? (short form) | No | `unrestricted-wreath-of-sofic-groups-can-be-nonsofic` | see the claim |
+| Bradford, arXiv:2211.15249v2, p. 33, 6.7 (Lubotzky) | Locally stable groups with property (T) | They exist; the idea is Fournier-Facio's | `locally-stable-kazhdan-groups-exist-without-sofic` | see the claim |
+| Kambites, arXiv:1401.7248v1, p. 11, Questions 5.2 and 5.3 | "Let M be a monoid in which the J-class of the identity is a sofic group. Is M necessarily sofic?" (5.3) | No, no | `sofic-units-do-not-make-a-monoid-sofic` | Kun-Thom, arXiv:2608.06222 |
+| Ceccherini-Silberstein, Coornaert, arXiv:1304.4919v5, p. 22 | Do left and right soficity of monoids coincide? (short form) | No | same claim | the same |
+
+## 2. Answered by another claim of this repository
+
+| Source | Question | Answer | Claim |
+|---|---|---|---|
+| Korchagin, arXiv:1704.06906v3, p. 5 | Is `G ⋊ Z` MF for every MF group `G`? (short form) | No. On main since 15 Aug 2026. Eckhardt, arXiv:2608.28772 (28 Aug), gives it too with a short remark | `mf-not-closed-under-integer-extensions` |
+| Pestov, p. 21, 8.7 and 8.8 | Groups approximated in the operator norm: "is every hyperlinear group contained in this class, and vice versa?"; does the class "contain every countable group?" | No, no, no | `finitely-presented-sofic-non-mf`, `mf-implies-hyperlinear` (refuted) |
+| Pestov, p. 21, 9.1 | "Let G be an infinite simple group with Kazhdan's property (T). Can it be hyperlinear (sofic)?" | Yes | see the overview, `notes/ga-overview.md` |
+| Arzhantseva, Berlai, Finn-Sell, Glebsky, arXiv:1802.04688v1, p. 9, Question 4.1 | "Let N ⊴ G be such that N is finite cyclic and G/N is a sofic (respectively: hyperlinear) group. Is G sofic (respectively: hyperlinear)?" | Not always sofic (Thom, arXiv:2612.24298). Hyperlinear: open | `hill-extensions-over-sl6z-are-nonsofic`, `thom-deligne-extensions-nonsofic-in-genus-at-least-5` |
+| Alekseev, Bradford, arXiv:2601.18742v1, p. 27, Conjectures 6.14 and 6.16 | Free products and graph products of linear sofic, and of weakly sofic, groups | Both proved | `linear-sofic-groups-closed-under-graph-products`, `every-weakly-sofic-group-is-in-class-s` |
+| Arzhantseva, Paunescu, arXiv:1212.6780v1, p. 20, Question 8.5 | "Are all linear sofic groups indeed sofic?" | No, given Kun-Thom | `linear-sofic-nonsofic-in-every-characteristic` |
+| Spaas, arXiv:2603.02058v1, p. 6, Remark 12 | Is the right-angled Coxeter group on `K_{3,3}` HS-stable? (short form) | No | `virtual-f2xf2-retract-forbids-flexible-stability` |
+| the same | the pentagon | flexibly yes; strictly open | `polygon-coxeter-groups-are-flexibly-hs-stable` |
+| Gao, Kunnawalkam Elayavalli, Patchell, arXiv:2401.04945v3, p. 14, Questions 4.2 and 4.3 | Products and free products of sofic actions (short form) | 4.2 no, 4.3 yes | `commuting-sofic-actions-need-not-combine`, `free-products-of-sofic-actions-are-sofic` |
+| Timar, arXiv:1103.4968v3, p. 2, Question 2 | "Suppose that a Cayley graph of a group Γ is approximable by a sequence of finite graphs. Is Γ then sofic?" | No, given Thom | `soficity-not-visible-in-unlabelled-cayley-graphs` |
+| Fournier-Facio, Wu, Zaremsky, arXiv:2603.24687v2, p. 27, Question 5.8 | An action of type [A_2] whose image is not finitely presented | Exists | `a2-action-with-non-finitely-presented-image` |
+| Sauer, Schesler, arXiv:2610.09524v2, p. 3, Question 1.3 | "Does the Brin-Thompson group 2V have property (T)?" | Yes, by a written proof that AI agents checked; no human expert and no proof assistant has | `brin-2v-has-kazhdan-t` |
+| Berlai, arXiv:1501.02893v1, p. 8, last question | "Are the groups G_r and Γ_r sofic/hyperlinear?" | Not sofic for matrices of size at least 6, given Thom. Hyperlinear: open | `berlai-doubles-over-free-groups-are-nonsofic` |
+| Capraro, Lupini, arXiv:1309.2034v6, p. 37 | "It is not known whether the group Γ/Z above is sofic." | It is not (Burton, Juschenko, arXiv:2612.02968) | `dyadic-de-cornulier-thom-group-is-nonsofic` |
+| Becker, Lubotzky, Thom, arXiv:1801.08381v2, p. 22, Question 8.6 | "Is every amenable LERF group P-stable?" | No | `amenable-lerf-group-not-permutation-stable` |
+| Nikolov, Schneider, Thom, arXiv:1703.06092v2, p. 11 | Simple groups approximated by finite solvable groups | Exist | `simple-group-sofic-by-finite-p-groups` |
+| Arzhantseva, Cherix, p. 31, Question 61 | A linear group of exponential growth with subexponential sofic profile | Exists | `linear-group-exponential-growth-small-sofic-profile` |
+| Kourovka 21.84 and 21.85; arXiv:2011.05234v4, Problems 2.7 and 2.21 | flexible against strict permutation stability | They differ, given Thom | `flexible-and-strict-permutation-stability-differ` |
+
+## 3. Answered by others
+
+| Source | Question | Answered by |
+|---|---|---|
+| Kourovka 21.22 = arXiv:2211.01510v2, Question 1.14 | Is a wreath product of Hopfian groups Hopfian? No | A. Kriebel, 6 Oct 2026, https://doi.org/10.5281/zenodo.23203143. Later also `wreath-of-hopfian-groups-can-be-non-hopfian` |
+| Cornulier, arXiv:0906.3374v2, p. 2, Question 5 | Is every sofic group elementary sofic? No | soficity of Thompson's `T` and `V`, arXiv:2610.25415, with Cornulier's own Proposition 8. Later, with another group, `sofic-group-that-is-not-elementary-sofic` |
+| Cornulier, arXiv:1305.0993v1, p. 12, Problem 3.18 | sofic profile | Slofstra, arXiv:1806.05267; arXiv:2610.04271 |
+| Capraro, Lupini, p. 46 | Do all sentences of the logic of metric groups have a limit along the symmetric groups? (short form) No | Alekseev, Thom, arXiv:2406.06741v4, p. 18, Remark 5.7: the metric ultraproducts are not all elementarily equivalent |
+| Capraro, Lupini, p. 26; pp. 30 and 51 | Are sofic and hyperlinear different? One-relator and hyperbolic groups sofic? | arXiv:2612.02968 (different); Son, arXiv:2610.02213 (one-relator: sofic); Sandhu and Thom (not all hyperbolic groups) |
+| Arzhantseva, Cherix, p. 30, Question 52 | "Does there exist a sofic group G which is not" permutation stable but Hilbert-Schmidt stable? (short form) Yes | Eckhardt, Shulman, arXiv:2207.01089 |
+| Arzhantseva, Cherix, p. 29, Question 49 | An infinite group that is not approximable by solvable groups | Nikolov, Schneider, Thom, arXiv:1703.06092, for finite solvable groups. For all solvable groups: not checked |
+| Holt, Rees, arXiv:1601.01836v5, p. 4 | strong discrete approximation for linear sofic groups | arXiv:2112.10111, over `C`; over every field in Section 1 |
+| Eckhardt, Shulman, arXiv:2207.01089, first question | Are MAP amenable groups HS-stable? Not all | Eckhardt, arXiv:2501.07791 |
+| Doucha, arXiv:1601.07449v4, last section | Does every group with a bi-invariant metric embed in a metric ultraproduct of finite ones? No | Nikolov, Schneider, Thom |
+| Gohla, Thom, arXiv:2403.09582, Question 3.12 | A residually finite group not stable in finite actions | J. Pinke, arXiv:2610.35841 |
+| Fournier-Facio, Willett, arXiv:2603.18456v2, p. 6, Question 1.6 | "Does F2 × F2 have the (L)LP?" No | Ioana; Roydor. See `f2xf2-full-cstar-algebra-fails-llp` |
+| Dadarlat, arXiv:2007.12655v2, pp. 1, 4, 5 | Is there a group that is not MF? a hyperbolic group that is not residually finite? are one-relator groups hyperlinear? | this repository and arXiv:2608.28772; Sandhu and Thom; Son |
+| Bowen, Burton, arXiv:2106.09118v3, p. 26, Problem 1 | "Are all unimodular lcsc groups sofic?" | No, by any discrete nonsofic group. The Neretin group, named there: open |
+
+## 4. Looked at, not answered here
+
+One line each: what the question comes down to. This is not a proof that it is hard.
+
+- **MF groups, Eilers-Shulman-Sørensen Question 4.** For MF groups, matricial stability forces residual finiteness, so our method (elements that no matrix model sees) says nothing.
+- **The same paper, Question 2** (does matricial stability pass from a subgroup of finite index to the group?). Killing the invisible elements reduces it to the same question for MF groups, so exotic groups do not help.
+- **The same paper, Question 3**, Baumslag-Solitar groups `BS(1,m)`: partial results only, see the `bs12-` claims.
+- **Gerasimova, Shchepin, arXiv:2305.08720v2, p. 25, Question 4**, amalgams of operator-norm stable groups over an infinite central subgroup `C`. If one factor `A` has no nontrivial map to a norm corona, the amalgam `A *_C B` is stable exactly when `B/C` is. So a stable `B` with `B/C` unstable would give "no", for such an `A` with infinite centre. We have neither. The central extensions of the crystallographic group `p2` by `Z` with nonzero Euler class are candidates for `B`.
+- **Bowen, Burton, p. 26**, "If G is connected and sofic then is its universal cover sofic?" For `Sp(2g,R)` the lattices `E_g` in the universal cover are not sofic for `g ≥ 5` (Thom). A model of the cover does not come with a model of the lattice, so nothing follows. The same obstacle stops the question on solvable radicals.
+- **Gao, Kunnawalkam Elayavalli, Patchell, p. 15, Question 4.4** (converse for generalized wreath products): open. Half a step is `sofic-bernoulli-shift-forces-sofic-set-action`.
+- **Arzhantseva, Cherix, Questions 50, 51, 53, 56 to 60, 62 to 72**: not answered. Most ask for the growth of approximation profiles.
+- **Capraro, Lupini, p. 89**, a nonamenable group with `C*(Γ) ⊗_min C*(Γ) = C*(Γ) ⊗_max C*(Γ)`. Such a group contains no free subgroup of rank 2, since `F_2` fails it by MIP* = RE and the property passes to subgroups. Nothing more was tried.
+- **Capraro, Lupini, p. 109**, Popa's question on factorial commutants: open. For property (T) factors there is partial work of Goldbring.
+- **Dadarlat, p. 5 and after** (Nikolov's Question 2): is an amalgam of two amenable groups over a finite group residually amenable? It reduces, for simple amenable groups, to finding one amenable group that contains both with the finite groups identified. Not found, not excluded.
+- **Doucha, last section**: is every group with a bi-invariant metric weakly hyperlinear? Not checked.
+- **Berlai, p. 5**: is `N[G]` directly finite for `N` noetherian and `G` solvable-by-sofic? Partial: `free-kernel-extensions-keep-modular-stable-finiteness`.
+- **Glebsky, arXiv:1506.06940v2, p. 12, Open Question 23** and **Kourovka 21.118**: with other agents.
+- **MF groups and amalgams over finite groups**: matching multiplicities on the finite group by tensor products is not uniformly bounded; this is where the naive proof breaks.
+
+No question was found in Hayes and Sale, arXiv:1601.03286 and arXiv:1608.02610, or in Elek and Szabó, arXiv:math/0305352 and arXiv:1010.3424, that is not in this table.
