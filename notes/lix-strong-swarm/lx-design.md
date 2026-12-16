@@ -27,7 +27,7 @@ Owns `notes/lix-strong-swarm/design-*.md`, `notes/lix-strong-swarm/tools/design_
 
 ## TRAPS
 * `msi "cat > remote"` < local file can upload an EMPTY file with exit 0 (first model-test run printed only
-  the sentinel).  Upload with `rsync -e "ssh -S /tmp/msi-login.sock -o HostKeyAlias=login.msi.umn.edu"`.
+  the sentinel).  Upload with `rsync -e "ssh -S /tmp/msi-login.sock -o HostKeyAlias=LOGIN_HOST"`.
 * A graded Cartan formula on arbitrary even classes needs V′ (`[D_a x] = 0` for `a > d(p−1)`); do not state
   one.  Use `P_tot` (multiplicative with no vanishing lemma) and read graded components only on junk-free
   classes.

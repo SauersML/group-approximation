@@ -1,4 +1,4 @@
-/common/software/install/bundle/scripts/registry.msi.umn.edu/shpc_module_library/sagemath/10.7/bin/sage
+/common/software/install/bundle/scripts/REGISTRY_HOST/shpc_module_library/sagemath/10.7/bin/sage
 32
 gap/v-cfp-order3-1-1.g rc=0 RESULT SEP_QUOTIENT_A5 [SIMPLIFIED gens 3 rels 4] 2s
 gap/v-torsion-2-3-order3-2-2.g rc=0 RESULT SEP_INDEX_3 [SIMPLIFIED gens 2 rels 3] 2s

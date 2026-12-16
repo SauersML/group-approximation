@@ -7,7 +7,7 @@
 #SBATCH --array=0-1
 #SBATCH -o /scratch.global/sauer354/zds/search/n22s/n22s.%A_%a.log
 # Cost sample at n = 22: shards 0 and 1 of 2048 by geng res/mod, with the binary and options of n20.sbatch.
-SIF=/common/software/install/bundle/images/registry.msi.umn.edu/shpc_module_library/sagemath/10.7/registry.msi.umn.edu-shpc_module_library-sagemath-10.7-sha256:ea6b3bd2762c322e36841aaffe64ecad83d8969a2576d2b5165f79af3bbcdd17.sif
+SIF=/common/software/install/bundle/images/REGISTRY_HOST/shpc_module_library/sagemath/10.7/REGISTRY_HOST-shpc_module_library-sagemath-10.7-sha256:ea6b3bd2762c322e36841aaffe64ecad83d8969a2576d2b5165f79af3bbcdd17.sif
 module load singularity 2>/dev/null
 cd /scratch.global/sauer354/zds/search/n22s || exit 1
 OPTS="-c 1000 -cl 64000 -pw 4 8"

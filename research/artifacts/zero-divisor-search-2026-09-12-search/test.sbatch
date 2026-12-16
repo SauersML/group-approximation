@@ -6,7 +6,7 @@
 #SBATCH -c 1
 #SBATCH -o /scratch.global/sauer354/zds/search/test.%j.log
 # Soundness tests for zds on structures realized in finite groups, then the search on n = 6..14.
-SIF=/common/software/install/bundle/images/registry.msi.umn.edu/shpc_module_library/sagemath/10.7/registry.msi.umn.edu-shpc_module_library-sagemath-10.7-sha256:ea6b3bd2762c322e36841aaffe64ecad83d8969a2576d2b5165f79af3bbcdd17.sif
+SIF=/common/software/install/bundle/images/REGISTRY_HOST/shpc_module_library/sagemath/10.7/REGISTRY_HOST-shpc_module_library-sagemath-10.7-sha256:ea6b3bd2762c322e36841aaffe64ecad83d8969a2576d2b5165f79af3bbcdd17.sif
 module load singularity 2>/dev/null
 cd /scratch.global/sauer354/zds/search || exit 1
 md5sum zds.c testgen.g

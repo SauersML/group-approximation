@@ -7,7 +7,7 @@
 #SBATCH -o /scratch.global/sauer354/zds/search/surv22/surv22.%j.log
 # n = 22 survivors (job 603988, shards 17 and 52): rerun zds on the two graphs with stronger sound
 # sieves (larger leaf coset limit, longer power sieve, BS(1,j) sieve at leaves), then GAP analysis.
-SIF=/common/software/install/bundle/images/registry.msi.umn.edu/shpc_module_library/sagemath/10.7/registry.msi.umn.edu-shpc_module_library-sagemath-10.7-sha256:ea6b3bd2762c322e36841aaffe64ecad83d8969a2576d2b5165f79af3bbcdd17.sif
+SIF=/common/software/install/bundle/images/REGISTRY_HOST/shpc_module_library/sagemath/10.7/REGISTRY_HOST-shpc_module_library-sagemath-10.7-sha256:ea6b3bd2762c322e36841aaffe64ecad83d8969a2576d2b5165f79af3bbcdd17.sif
 module load singularity 2>/dev/null
 cd /scratch.global/sauer354/zds/search/surv22 || exit 1
 cp ../n22/zds22.c zds22s.c || exit 1

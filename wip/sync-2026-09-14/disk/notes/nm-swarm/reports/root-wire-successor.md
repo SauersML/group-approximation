@@ -228,7 +228,7 @@ Result: **ROOT GREEN, landed lead-wire daa821b00** at 23:41.
   - Nothing was recorded (`rw-wave22.mods` absent) and nothing was dispatched.
 - A relaunch retried the fetch every 30 s, starting 23:59.
 - Diagnosis at ~00:01: a local network or DNS outage on the lead machine.
-  - The resolver at 127.0.2.2 / 127.0.2.3 returns nothing for `github.com` or `login.msi.umn.edu`, while cached names
+  - The resolver at 127.0.2.2 / 127.0.2.3 returns nothing for `github.com` or `LOGIN_HOST`, while cached names
     (`api.github.com`, `google.com`) still resolve.
   - `curl https://github.com` fails at once, and the MSI SSH master socket is gone.
   - Reported to main as a blocker. This lane changes no DNS, VPN or system setting and starts no MSI auth.
@@ -263,7 +263,7 @@ Result: **ROOT GREEN, landed lead-wire daa821b00** at 23:41.
   - `nmwire.sh` then exited rc=4 at its pre-check `msi true || msi up || exit 4`; the master was down again.
   - The retry rule did not treat rc=4 as infra, so it stopped. The attempt's `rw-wave22.mods` is kept as
     `rw-wave22.mods.nmwire-rc4-0124`.
-- 01:36: `github.com` resolves and fetch works, but `login.msi.umn.edu` does not resolve and the master socket is missing.
+- 01:36: `github.com` resolves and fetch works, but `LOGIN_HOST` does not resolve and the master socket is missing.
   - Two `msi doctor` processes, started outside this lane, are running.
   - Reported to main as a continuing blocker.
 - From 01:37 wave 22 waits behind a stability gate:

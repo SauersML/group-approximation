@@ -19,7 +19,7 @@
 set -uo pipefail
 GQ=/private/tmp/claude-501/-Users-user-nonsofic-existence/e0e77c89-2a2c-477e-b91b-65bc2f656857/scratchpad/gq
 REPO=/Users/user/nonsofic_existence
-MSI=/Users/user/msi-node/msi; SOCK=/tmp/msi-login.sock; ALIAS=login.msi.umn.edu
+MSI=/Users/user/msi-node/msi; SOCK=/tmp/msi-login.sock; ALIAS=${MSI_LOGIN_HOST:?set MSI_LOGIN_HOST to the cluster login host}
 MUSER=sauer354; LOGIN=128.101.190.100
 PHOME=/projects/standard/hsiehph/sauer354; REMOTE=$PHOME/nonsofic_existence
 PQ=$GQ/state/pq

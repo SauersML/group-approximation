@@ -6,7 +6,7 @@
 #SBATCH -c 4
 #SBATCH -o /scratch.global/sauer354/zds/search/n16.%j.log
 # zds v2 on every connected triangle-free cubic graph with n = 6..16 vertices (n = 16 in 4 shards).
-SIF=/common/software/install/bundle/images/registry.msi.umn.edu/shpc_module_library/sagemath/10.7/registry.msi.umn.edu-shpc_module_library-sagemath-10.7-sha256:ea6b3bd2762c322e36841aaffe64ecad83d8969a2576d2b5165f79af3bbcdd17.sif
+SIF=/common/software/install/bundle/images/REGISTRY_HOST/shpc_module_library/sagemath/10.7/REGISTRY_HOST-shpc_module_library-sagemath-10.7-sha256:ea6b3bd2762c322e36841aaffe64ecad83d8969a2576d2b5165f79af3bbcdd17.sif
 module load singularity 2>/dev/null
 cd /scratch.global/sauer354/zds/search || exit 1
 cp /projects/standard/hsiehph/sauer354/zds-search/zds.c zds.c || exit 1
