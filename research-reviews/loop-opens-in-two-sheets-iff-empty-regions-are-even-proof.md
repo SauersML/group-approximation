@@ -4,7 +4,7 @@ PROVER: ga-arithmetic
 
 ## Summary
 
-This is the fourth and last reading. I read the claim, the proof, the page and the picture again as they stand now, and I know of nothing that must still be changed.
+This is the fourth reading of the claim, the proof, the page and the picture. It missed one error about known results, which is repaired since; see "Later corrections" at the end. I know of nothing else that must be changed.
 
 What the earlier readings found, all repaired since:
 - first reading: seven points, among them a missing hypothesis in item 2, a missing step in item 6 (`a` is not a proper power in `pi_1(S)`), a known bound that was not cited (Proposition 8 of arXiv 1712.06671v2), and a false sentence about corners on the page;
@@ -24,7 +24,7 @@ Claim, end of "By computer", and page, end of open question 1. Both say what the
 - **Sheets.** I read `degree`: it tries 1, 2, ... sheets, keeps the partial permutations injective, and forbids equal sheets at the two visits of a crossing. On a sphere with holes a partial covering of the graph can always be completed, so this gives `D(a)`. With `V` as the upper limit, "None" means more than `V` sheets.
 - **Sums.** 18 + 60 + 390 + 1356 + 8514 = 10338 loops, and 18 + 30 + 108 + 126 + 246 = 528 with equality. "More than V" is 0 in every line.
 - **Counts by hand.** Length 4: the exponents are 2, 1, -1 up to direction, which gives 3 · 2 · 3 = 18 loops. Length 5: 6 · 4 = 24 for the exponents 3, 1, -1, and 6 · 6 = 36 for 2, -2, 1, together 60. Both agree with the output.
-- **Origin of the output.** `empty2.out` does not have the form that `four_holes` prints. It was written by the older script `new29/empty2.py`, which uses the same functions `linked`, `degree`, `words` and `canon`. By reading, both do the same test; the older one also tries length 3, where there are no loops. It has a time limit, but no line is marked "STOPPED", so the search was complete.
+- **Origin of the output.** `empty2.out` does not have the form that `four_holes` prints. It was written by an older script, `empty2.py`, which uses the same functions `linked`, `degree`, `words` and `canon`. By reading, both do the same test; the older one also tries length 3, where there are no loops. It has a time limit, but no line is marked "STOPPED", so the search was complete.
 
 ## Item by item
 
@@ -74,11 +74,11 @@ Small cases:
 
 ## The page and the picture
 
-The page says the same as the claim and not more than is proved. The credit in line 53 is right now. The svg is right, and the png has been rendered again with the corrected texts.
+On the theorem, the page says the same as the claim and not more than is proved. The credit for "two floors are enough" in line 53 is right now. The svg is right, and the png has been rendered again with the corrected texts.
 
 ## What I could not check
 
-- the statements about the papers of Patel, Gaster, Das and Kabiraj, Gupta and Kapovich, beyond what arXiv 1712.06671v2 says about them;
+- the statements about the papers of Patel, Das and Kabiraj, Gupta and Kapovich, beyond what arXiv 1712.06671v2 and 1501.00295v1 say about them;
 - the web searches;
 - the runs of the programs. I read the programs and the outputs, but did not repeat the runs.
 
@@ -88,5 +88,18 @@ None.
 
 ## Repairs: would be nice
 
-1. Claim, line 41: say that the words are in the three standard generators and that loops are counted without direction. "A word of length at most 8" depends on the generators.
-2. Run the final program once with the argument `empty` and keep its output, so that the published numbers come from the published program.
+1. Claim, line 41: say that the words are in the three standard generators and that loops are counted without direction. "A word of length at most 8" depends on the generators. (Done since.)
+2. Run the final program once with the argument `empty` and keep its output, so that the published numbers come from the published program. (Reported as done; see below.)
+
+## Later corrections
+
+After the fourth reading I read the text of Gaster, *Lifting curves simply*, arXiv 1501.00295v1.
+
+**An error that my earlier readings missed.** Patel's bound, linear in the length of a geodesic, needs a surface without punctures. With a puncture, Gaster's Theorem 4 gives a lower bound that is exponential in the length, so no linear bound can hold. The claim gave Patel's bound without this condition. The page said "In general", which was my own suggestion in the second reading, and it was wrong. Both are repaired: the claim and the page now restrict Patel's bound to surfaces without punctures and cite Theorem 4, and the page now says "the length of the word" in open question 3. The theorem and its proof do not use any of this.
+
+**Three additions to the claim, all confirmed.**
+1. *Credit to Gaster for item 5.* The part in item 5 is his curve `a b^n` with `n = m-2`. His Proposition 6, with the step to larger surfaces in his proof of Theorem 2, gives the lower bound `n+1 = m-1`. His remark after Proposition 6 also states equality, as the "Examples" say.
+2. *The conjecture `d(a) < 2 n(a)`* of Neumann-Coto and Robles Arenas is quoted correctly (page 13; the introduction asks for `<= 2 n(a)`). It is not settled here. On a sphere with punctures it follows from their Proposition 8.
+3. *The computer search:* the words are in the three standard generators, and loops are counted without direction. This is what the program does.
+
+**The run of the published program.** The prover reports for word lengths 4 to 8: 18, 60, 390, 1356, 8514 loops, with `V` sheets in 18, 30, 108, 126, 246 cases and more in none. These are the numbers in `empty2.out`. I did not see this output myself.
