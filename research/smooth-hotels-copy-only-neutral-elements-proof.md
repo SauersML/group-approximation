@@ -53,27 +53,32 @@ a word of length at most `(n+1)k` in `a, b` and their inverses, which are fixed 
 
 ## Proof of Theorem C
 
-*The letters.* By (H3) `z_j` is in `A_(k(j))`, so in `A`. We replace the letters `p_(k(j))` by `y_j = t^j y t^-j`. They have the same properties:
+*Two zooms.* By (H1) `sigma a_o sigma^-1 = a` and `sigma a sigma^-1 = a_o` for `a` in `A`. By (H3) `p_k a_o p_k^-1 = a_k`, and `p_j` commutes with `A_k` for `j != k`. So for `a` in `A`
 
-- `y_j z_o y_j^-1 = z_j`, because `t` in `A` commutes with `z_o` by (H2), and `t^j z_0 t^-j = z_j`;
-- `y_j` commutes with `z_i` for `i != j`: this says that `y` commutes with `t^-j z_i t^j = z_(i-j)`, which is in `A_(k(i-j))`, and `k(i-j) != k(0)`; so it is (H3).
+    u a_o u^-1 = sigma p_1^-1 a_2 p_1 sigma^-1 = (a_2)_o,          v a_o v^-1 = (a_3)_o,                        (i)
+    u^-1 v a_o v^-1 u = p_2^-1 p_3 a_o p_3^-1 p_2 = a_3,           v^-1 u a_o u^-1 v = a_2,                      (ii)
+    u^-1 a u = p_2^-1 p_1 a_o p_1^-1 p_2 = p_2^-1 a_1 p_2 = a_1,   v^-1 a v = a_1.                               (iii)
 
-Let `x_j = y_j x y_j^-1`. As `t` commutes with `x` by (H2), `x_j = t^j x_0 t^-j` with `x_0 = y x y^-1`. By (H2) and since `c` is central, `z_j x_j = c x_j z_j`. If `i != j`, then `z_i` commutes with `x_j`, because it commutes with `y_j` and, as an element of `A`, with `x`. The `z_j` commute with each other: `z_i` in `A` commutes with `z_o` by (H2) and with `y_j` if `i != j`, so with `z_j`.
+By (i) conjugation by `u` and by `v` takes `A_o` into `A_o`; by (iii) conjugation by `u^-1` and by `v^-1` takes `A` into `A`; by (ii) conjugation by `u^-1 v` and by `v^-1 u` takes `A_o` into `A`.
 
-For integer vectors `d, e` of length `n` put `z^d = z_1^(d_1) ... z_n^(d_n)` and `x^e = x_1^(e_1) ... x_n^(e_n)`, in this order. Then
+Let `w` and `w'` be two different words of the same length in `u` and `v` (no inverses). Then *conjugation by `w^-1 w'` takes `A_o` into `A`.* For, let `p` be the longest common beginning. Then `w = p g s` and `w' = p g' s'` with `{g,g'} = {u,v}`, and `w^-1 w' = s^-1 (g^-1 g') s'`. Use (i) for `s'`, then (ii), then (iii) for `s^-1`.
 
-    z^d x^e = c^(<d,e>) x^e z^d,        <d,e> = d_1 e_1 + ... + d_n e_n.        (1)
+*Many switches.* Fix `l`, let `n = 2^l`, and for each of the `n` words `w` of length `l` in `u, v` let `z_w = w z_o w^-1` and `x_w = w x w^-1`. As `z_o x = c x z_o` and `c` is central, `z_w x_w = c x_w z_w`. If `w != w'`, then `w^-1 z_(w') w` is in `A`, so by (H2) it commutes with `x` and with `z_o`. Hence `z_(w')` commutes with `x_w` and with `z_w`.
 
-If all entries of `e` are 0 or 1, then `z^e` and `x^e` are products of at most `3n` of the elements `t, t^-1, z_0, x_0`, because `t^-k t^(k+1) = t`.
+Put the words in alphabetical order. For integer vectors `d, e` whose entries are indexed by the words let `z^d` be the product of the `z_w^(d_w)` and `x^e` the product of the `x_w^(e_w)`, in this order. Then
+
+    z^d x^e = c^(<d,e>) x^e z^d,        <d,e> = the sum of all d_w e_w.        (1)
+
+*Short words.* If all entries of `e` are 0 or 1, then `z^e` and `x^e` are products of at most `5n` elements of `S`. For, the `w` are the ends of a binary tree of depth `l`, and in the product `w_1 z_o^(e_1) w_1^-1 w_2 z_o^(e_2) w_2^-1 ...` the piece `w_i^-1 w_(i+1)` is the way from one end to the next one. The whole way goes through each edge of the tree twice, and the tree has `2n - 2` edges. So there are at most `4n` letters `u, v, u^-1, v^-1`, and `n` letters `z_o`, or `x`.
 
 *Blocks.* For a point `q'` with `cq' != q'` let the *block* of `q'` be the set of all points between two points of the orbit of `q'` under the powers of `c`. As `c` preserves the order, two blocks are equal or disjoint, and as `c` is central, `G` permutes the blocks. Let `K` be the block of `q`. If `g` in `G` commutes with `c` and `gK = K`, let `tau_K(g)` be the limit of `s_m / m`, where `s_m` is the integer with `c^(s_m) q <= g^m q < c^(s_m + 1) q` (if `cq > q`; otherwise with the inequalities reversed). This is the usual translation number. It exists, because `s_m + s_n <= s_(m+n) <= s_m + s_n + 1`. It does not depend on the choice of `q` in `K`, `tau_K(gc^i) = tau_K(g) + i`, and `tau_(hK)(hgh^-1) = tau_K(g)` for all `h` in `G`.
 
-*Counting.* Let `D` be the group of all `d` in `Z^n` with `z^d K = K`, and `r` the rank of `Z^n / D`. Choose `r` of the `n` unit vectors that are linearly independent modulo `D` over the rational numbers. For the `2^r` vectors `e` with entries 0 or 1 that vanish outside these places the blocks `z^e K` are different, because no difference of two such vectors is in `D`. So the points `z^e q` are different.
+*Counting.* Let `D` be the group of all `d` in `Z^n` (entries indexed by the `n` words) with `z^d K = K`, and `r` the rank of `Z^n / D`. Choose `r` of the `n` unit vectors that are linearly independent modulo `D` over the rational numbers. For the `2^r` vectors `e` with entries 0 or 1 that vanish outside these places the blocks `z^e K` are different, because no difference of two such vectors is in `D`. So the points `z^e q` are different.
 
-Let `d` be in `D` and `e` in `{0,1}^n`. By (1) `z^d = x^e (z^d c^(<d,e>)) x^-e`. So `z^d` maps the block `x^e K` to itself, with translation number `tau_K(z^d) + <d,e>`. If `x^e K = x^(e') K`, then `<d,e> = <d,e'>` for all `d` in `D`. As `D` has rank `n - r`, the vectors `e'` with this property lie in an affine subspace of dimension `r`, and such a subspace contains at most `2^r` vectors with entries 0 or 1. So among the points `x^e q` at least `2^(n-r)` are different.
+Let `d` be in `D` and `e` in `{0,1}^n`. By (1) `z^d = x^e (z^d c^(<d,e>)) (x^e)^-1`. So `z^d` maps the block `x^e K` to itself, with translation number `tau_K(z^d) + <d,e>`. If `x^e K = x^(e') K`, then `<d,e> = <d,e'>` for all `d` in `D`. As `D` has rank `n - r`, the vectors `e'` with this property lie in an affine subspace of dimension `r`, and such a subspace contains at most `2^r` vectors with entries 0 or 1. So among the points `x^e q` at least `2^(n-r)` are different.
 
-One of the numbers `2^r` and `2^(n-r)` is at least `2^(n/2)`. All words used have length at most `3n`. Let `S` be the set of all products of at most three of the elements `1, t, t^-1, z_0, x_0`. QED
+One of the numbers `2^r` and `2^(n-r)` is at least `2^(n/2)`. All points used have the form `gq` with `g` a product of `5n` elements of `S`, where `n = 2^l`. For given `m >= 5` choose `l` with `5n <= m < 10n`. Then `n/2 > m/20`. QED
 
 ## Proof of Corollary D
 
-`t` and `z_0` are in `A`, so by the corollary of Theorem A all elements of the group generated by `phi(t)` and `phi(z_0)` have only neutral fixed points. We use the notation of the proof of Theorem C, for the action on `[0,1]` and a point `q` with `cq != q`. The block `K` is an open interval, and `G` permutes the blocks. The `2^r` different blocks `z^e K` are images of `K` under products of `3n` of the elements `1, t, t^-1, z_0, z_0^-1`. So by Theorem B, 1, `r/n` tends to 0. Hence the number of different blocks `x^e K`, which is at least `2^(n-r)` by the last step of the proof of Theorem C, grows exponentially with `n`, and these blocks are images of `K` under products of `3n` of the elements `1, t, t^-1, x_0, x_0^-1`. If all fixed points of all elements of the group generated by `phi(t)` and `phi(x_0)` were neutral, this would contradict Theorem B, 1. QED
+Let `q` be a point of `[0,1]` that `phi(c)` moves, and `K` its block, an open interval. In the proof of Theorem C the blocks are counted: for `n = 2^l` at least `2^(n/2)` different blocks have the form `gK`, `g` a product of `5n` elements of `S`. Any two blocks are equal or disjoint. If all fixed points of all elements of the group generated by `phi(S)` were neutral, this would contradict the first consequence of Theorem B, applied to the finite set of all elements of `phi(S)` and their inverses. QED

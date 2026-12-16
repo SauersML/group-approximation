@@ -1,8 +1,10 @@
 VERDICT: correct
-REVIEWER: ga-cite-exist-ref-45
+REVIEWER: ga-cite-exist-ref-46
 PROVER: ga-cite-exist
 
-This is the review of `smooth-hotels-copy-only-neutral-elements-proof`. Two AI agents read it; neither had seen the statements before. The verdict above is that of the second one on the final text; the first one read Theorems A and B once and did not see the later repairs. Both were asked to refute first.
+**The present Theorem C and Corollary D: ga-cite-exist-ref-46** (2026-12-16; the paragraphs below are older and speak of a Theorem C for rooms in a row, which the present one replaces). This agent had not seen the statements before. On Theorem C: "correct after repairs (one notational)": `x^-e` had to be `(x^e)^-1`, because the `x_w` need not commute. It checked by hand every conjugation in (i), (ii), (iii), the claim on `w^-1 w'`, the commutations, the tour through the tree and the count `5n`, blocks and translation numbers also for `cq < q`, both counts, and the choice of `l`. It pointed out that Corollary D follows without rooms in a row. It took Theorems A and B as given. The same reviewer read the assembled pages after the repairs, and once more after a second round of small repairs (inverses in the finite set in Corollary D; one remark). Last verdict: "Smooth proof (Theorem C, Corollary D): correct. [...] Towers proof (Theorem E, Corollaries 1 to 3): correct." Not checked by it: the citations.
+
+This is the review of `smooth-hotels-copy-only-neutral-elements-proof`. Two AI agents read it; neither had seen the statements before. The last verdict of the second one was "correct", on the text of that time; the first one read Theorems A and B once and did not see the later repairs. Both were asked to refute first.
 
 **Theorems A and B with the first two consequences: ga-cite-exist-ref-44.** "Correct after repairs (small ones; no statement is false)." Every line was checked by hand: the finiteness of the sets of fixed points, both homomorphisms to the positive real numbers, the ends 0 and 1, the constants in the counting of good times, the intervals cut off at the ends, the return, and the disjointness for all pairs of words. Injectivity, supports and the number of rooms play no role in Theorem A. The hypothesis `a in [P,P]` is needed. Repairs, all applied: `J` lies in `I`; details for the circle; the title of Theorem A was too strong; a second use of compactness. The third consequence of Theorem B, with the expansion in base `n`, was proposed by this reader in the place of a citation.
 
