@@ -44,15 +44,31 @@ Nothing beyond Lean's standard axioms `propext`, `Classical.choice` and `Quot.so
 the literature is taken as a hypothesis. That the definition of an amenable trace used here (Brown,
 Theorem 3.1.6(2)) agrees with Brown's Definition 3.1.1 is not formalized.
 
-## Priority and related work
+## Dates and related work
 
-An earlier counterexample, with a different group, was committed to this repository on 30 August 2026
-as a written proof (commit 94a2c111e) and on 31 August 2026 as a Lean proof (commit 4830b808c).
-N. Ozawa, *The hyperfinite II₁ factor is not quasidiagonal*
-([arXiv:2609.08892](https://arxiv.org/abs/2609.08892), submitted 8 September 2026), answers Problem X(2)
-in the negative by a different construction. This also answers X(1), because the trace of the
-hyperfinite II₁ factor is amenable and, as Schafhauser, Tikuisis and White note, X(2) asks exactly
-whether that trace is quasidiagonal. The proof in this package was found in December 2026.
+An earlier counterexample was committed to this repository on 30 August 2026 as a written proof
+(commit 94a2c111e) and on 31 August 2026 as a Lean proof (commit 4830b808c). It is the canonical trace
+of a group of this repository that is not MF, that is, does not embed into the unitary group of
+∏ M_{d(n)}(ℂ) / ⊕ M_{d(n)}(ℂ). The Lean theorem that the group is not MF was registered on 24 August
+2026 as PALOMAR-2026-08-24-000006.
+
+Two other papers also give the answer.
+
+* C. Eckhardt, *Non-MF groups and non-finite full group C\*-algebras*
+  ([arXiv:2608.28772](https://arxiv.org/abs/2608.28772)), was submitted on 28 August 2026, two days
+  before our written proof of X(1). Theorem 4.3 there gives groups that are not MF; they are very
+  similar to the ones of this project, as the paper says. The paper does not discuss amenable traces,
+  but X(1) follows from the theorem in about ten lines. For Γ = ℤ³ ⋊ SL₃(ℤ) and multiplication by 2
+  on ℤ³ the group of the theorem is an extension by ℤ of an increasing union of residually finite
+  groups, so its canonical trace is amenable. It is not quasidiagonal, because the group is not MF.
+* N. Ozawa, *The hyperfinite II₁ factor is not quasidiagonal*
+  ([arXiv:2609.08892](https://arxiv.org/abs/2609.08892)), was submitted on 8 September 2026 and
+  answers Problem X(2) in the negative by a different construction. This also answers X(1), because
+  the trace of the hyperfinite II₁ factor is amenable and, as Schafhauser, Tikuisis and White note,
+  X(2) asks exactly whether that trace is quasidiagonal.
+
+The proof in this package was found in December 2026, after all of these. It uses none of these
+theorems, and no property (T).
 
 ## How it was made
 

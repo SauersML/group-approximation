@@ -21,8 +21,11 @@ project:
     literature is assumed. It uses the axioms propext, Classical.choice and Quot.sound only.
 
     An earlier counterexample, with a different group, was committed to this repository on 30 August
-    2026 as a written proof and on 31 August 2026 as a Lean proof. Ozawa's preprint arXiv:2609.08892,
-    submitted on 8 September 2026, answers Problem X(2) in the negative by a different construction.
+    2026 as a written proof and on 31 August 2026 as a Lean proof. Two other papers also give the
+    answer. Eckhardt's preprint arXiv:2608.28772, submitted on 28 August 2026, two days before our
+    written proof, gives groups that are not MF. It does not discuss amenable traces, but X(1) follows
+    from its Theorem 4.3 in about ten lines. Ozawa's preprint arXiv:2609.08892, submitted on 8
+    September 2026, answers Problem X(2) in the negative by a different construction.
     This also answers X(1), because the trace of the hyperfinite II_1 factor is amenable and, as
     Schafhauser, Tikuisis and White note, X(2) asks exactly whether that trace is quasidiagonal. The
     present proof was found in December 2026 and is shorter than our earlier one. No human expert has
@@ -54,8 +57,9 @@ sources:
       30 August 2026 as a written proof (commit 94a2c111e) and on 31 August 2026 as a Lean proof
       (commit 4830b808c). The shorter argument used here was found in December 2026. Literature
       search on 16 December 2026: web searches for amenable traces that are not quasidiagonal and for
-      Brown's question; Problem X in arXiv:2506.10902v2; arXiv:2609.08892v1; the abstract of
-      arXiv:2609.18793v1. No answer earlier than 30 August 2026 was found. MathSciNet and zbMATH were not searched.
+      Brown's question; Problem X in arXiv:2506.10902v2; arXiv:2608.28772v1; arXiv:2609.08892v1; the
+      abstract of arXiv:2609.18793v1. No paper earlier than 30 August 2026 that states an answer was
+      found; Eckhardt's paper of 28 August implies one, as said in the README. MathSciNet and zbMATH were not searched.
 
   - title: "Nuclear C*-algebras: 99 problems"
     authors: [Christopher Schafhauser, Aaron Tikuisis, Stuart White]
@@ -80,6 +84,19 @@ sources:
     note: >-
       Source of the question and of the two definitions. Printed in Mem. Amer. Math. Soc. 184 (2006),
       no. 865.
+
+  - title: Non-MF groups and non-finite full group C*-algebras
+    authors: [Caleb Eckhardt]
+    year: "2026"
+    type: paper
+    id: https://arxiv.org/abs/2608.28772
+    location: Theorem 4.3
+    relationship: background
+    note: >-
+      Submitted on 28 August 2026, two days before our earlier counterexample was committed. It gives
+      groups that are not MF and very similar to the ones of this project. It does not discuss
+      amenable traces. X(1) follows from Theorem 4.3 in about ten lines, because for a suitable choice
+      the canonical trace of the group is amenable. No theorem of the paper is used here.
 
   - title: The hyperfinite II_1 factor is not quasidiagonal
     authors: [Narutaka Ozawa]
