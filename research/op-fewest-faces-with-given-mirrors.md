@@ -32,6 +32,8 @@ artifacts: [research/artifacts/op-convex/fewest_faces.py]
 
 **What this says about Kalai's `3^d` conjecture** ([[op-kalai-three-to-the-d-conjecture]]). For centrally symmetric polytopes with an irreducible group of mirrors of rank `d` the bound `3^d` is exact for `B_d`, `D_d` and `A_3 = D_3`. In all other cases of rank at least 2 the true minimum is larger: for example `63 > 27` for `H_3`, `241 > 81` for `F_4`, `2641 > 81` for `H_4`, `5869 > 729` for `E_6`, `33771 > 2187` for `E_7` and `1503841 > 6561` for `E_8`.
 
+**Several groups around an axis.** If `P = -P` and the mirrors have a line in common, the exact least number for most groups is in [[op-fewest-faces-around-an-axis]].
+
 **What is proved, cited, open.** Proved here: (a) to (d), in [[op-fewest-faces-with-given-mirrors-proof]]. Cited there: standard facts on finite reflection groups with their classification, and on the symmetry groups of regular polytopes; the case `A_n` of (c) and the bound in (d) are in [[op-kalai-mirror-polytopes]]. Open: the least number for reducible `W` with a component of type `D_n` or `E_n`; the least number in each single dimension of faces; and which polytopes attain it for `D_n` and `E_n`.
 
 **Searched (2026-12-16):** our own graph, and the web for the least number of faces of polytopes invariant under a Coxeter or Weyl group, for lower bounds on face numbers under such symmetry, and for regular polytopes as minimisers. We found no earlier answer. Known are the face numbers of the polytopes in the table, the possible face vectors of 3-polytopes with a given symmetry group (https://arxiv.org/abs/2002.00355), and descriptions of the faces of the hull of one orbit.

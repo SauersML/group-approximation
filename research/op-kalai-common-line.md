@@ -31,7 +31,11 @@ This is proved in the cases of (b). In general the proof gives two faces instead
 |---|---|---|---|---|---|---|
 | `S_4 × S_4` | 6594 | 0 | 3 | 2187 | 2187 | proved |
 
-**Searched (2026-12-16):** the web and arXiv for the `3^d` conjecture with reflection groups, Coxeter groups and permutation groups, the list of OpenAI's public preprints (by title), and our own graph. We found no earlier answer for groups without `-1`. Two gaps: Zenodo has not been searched by itself, and a preprint of November 2026 with the title *Central hyperplane sections of Hanner polytopes and Kalai's 3^d conjecture* could not be opened. Known before: `d <= 4` (Sanyal–Werner–Ziegler, https://arxiv.org/abs/0708.3661) and `d` perpendicular mirrors (Chambers–Portnoy, https://arxiv.org/abs/2211.09215; Sanyal–Winter, https://arxiv.org/abs/2308.02909).
+**Earlier results.** The bound `3^d` is known for `d <= 4` (Sanyal–Werner–Ziegler, https://arxiv.org/abs/0708.3661) and for `d` perpendicular mirrors (Chambers–Portnoy, https://arxiv.org/abs/2211.09215; Sanyal–Winter, https://arxiv.org/abs/2308.02909). For `d = 5` and all centrally symmetric polytopes there is a manuscript of October 2026 by K. Kitamura with a Lean proof (https://github.com/KitaKen1/kalai-three-pow-five); this is a claim that we have not checked, and nothing here uses it.
+
+**More than `3^d`.** For many of these groups the exact least number of faces is in [[op-fewest-faces-around-an-axis]]: 267 for two threefold groups around an axis, where `3^d = 243`.
+
+**Searched (2026-12-16):** the web and arXiv for the `3^d` conjecture with reflection groups, Coxeter groups and permutation groups, the list of OpenAI's public preprints (by title), and our own graph. We found no earlier answer for groups without `-1`. Two gaps: Zenodo has not been searched by itself, and a preprint of November 2026 with the title *Central hyperplane sections of Hanner polytopes and Kalai's 3^d conjecture* could not be opened.
 
 ## Attempts
 

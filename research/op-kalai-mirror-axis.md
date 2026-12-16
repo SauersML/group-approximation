@@ -14,7 +14,7 @@ title: A centrally symmetric polytope with a reflection group acting irreducibly
 
 **What is proved, cited, open.** Proved here, in [[op-kalai-mirror-axis-proof]]: (a), and (b) for the types `D_n` with `n` odd, `E_6`, `I_2(p)` with `p` odd. For the type `A_n`, (b) is [[op-kalai-permutation-polytopes]]. For the groups that contain `-1` on `H`, there is a further mirror `H`, and (b) follows from [[op-kalai-mirror-polytopes]]. For reducible `W` the bound `3^d` is proved in [[op-kalai-common-line]], with one exception. Open: this exception, and polytopes whose mirrors have a plane or more in common.
 
-**Earlier results.** For `d <= 4` the bound is known for all centrally symmetric polytopes (Sanyal–Werner–Ziegler, https://arxiv.org/abs/0708.3661), and for `d` perpendicular mirrors in all dimensions (Chambers–Portnoy, https://arxiv.org/abs/2211.09215; Sanyal–Winter, https://arxiv.org/abs/2308.02909).
+**Earlier results.** For `d <= 4` the bound is known for all centrally symmetric polytopes (Sanyal–Werner–Ziegler, https://arxiv.org/abs/0708.3661), and for `d` perpendicular mirrors in all dimensions (Chambers–Portnoy, https://arxiv.org/abs/2211.09215; Sanyal–Winter, https://arxiv.org/abs/2308.02909). For `d = 5` and all centrally symmetric polytopes there is a manuscript of October 2026 by K. Kitamura with a Lean proof (https://github.com/KitaKen1/kalai-three-pow-five); this is a claim that we have not checked, and nothing here uses it.
 
 **Searched (2026-12-16):** as for [[op-kalai-mirror-polytopes]]. We found no earlier answer for groups without `-1`.
 

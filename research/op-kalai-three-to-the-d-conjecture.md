@@ -24,7 +24,7 @@ This is Conjecture A in G. Kalai, *The number of faces of centrally-symmetric po
 | invariant under a reflection group that acts irreducibly on a hyperplane | all | [[op-kalai-mirror-axis]] (proved here; no earlier result found) |
 | mirrors with exactly a line in common, in several groups around this line; one case with three groups is excepted, and there at least `2·3^{d-1}` faces | all | [[op-kalai-common-line]] (proved here; no earlier result found) |
 
-**More than `3^d`.** For an irreducible group of mirrors the exact least number of faces is in [[op-fewest-faces-with-given-mirrors]]. For centrally symmetric polytopes in dimension at least 2 it is `3^d` only for the types `B_d`, `D_d` and `A_3`.
+**More than `3^d`.** For an irreducible group of mirrors the exact least number of faces is in [[op-fewest-faces-with-given-mirrors]]. For centrally symmetric polytopes in dimension at least 2 it is `3^d` only for the types `B_d`, `D_d` and `A_3`. For several groups of mirrors around an axis see [[op-fewest-faces-around-an-axis]]: two threefold groups force 267 faces in dimension 5, not 243, and `3^d` is attained only if at most one group needs the axis for itself.
 
 **Stronger statements that fail.** Kalai's Conjectures B and C in the same paper compare finer face numbers with those of Hanner polytopes. B is false from `d = 5` on and C from `d = 4` on (Sanyal–Werner–Ziegler).
 
