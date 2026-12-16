@@ -40,7 +40,7 @@ from sofic groups to a nonsofic strongly MF group. One needs a nonsofic starting
 Toeplitz exactness (Gao and Kunnawalkam Elayavalli, https://arxiv.org/abs/2604.14106, Corollaries 1.2 and 1.3) treats general amalgams and HNN extensions. It needs strongly convergent models of the pieces that are compatible with the conditional expectations onto the edge groups, and it is not a closure theorem for groups. Part 2 has no counterpart there:
 amalgams of sofic groups need not be sofic (`kt-pair-group-double-is-nonsofic`). Hayes (https://arxiv.org/abs/2610.30083, introduction) notes that reduced free products of MF algebras with traces are MF, with no exactness assumed. Other closure theorems may exist that we did not find in the search of 2026-12-15.
 
-**Credit.** Part 1 collects theorems of the papers above. We add only the bookkeeping: traces, exactness, and the order in which the operations may be applied. Part 2 uses the same approximating groups as those papers, and its single cases are known:
+**Credit.** Part 1 collects theorems of the papers above. For (P3)--(P7) it rests on three arXiv preprints of 2026: 2603.24502, 2607.29571 and 2604.22412. Part 2 does not use them. We add only the bookkeeping: traces, exactness, and the order in which the operations may be applied. Part 2 uses the same approximating groups as those papers, and its single cases are known:
 
 * (P1), (P2): Elek and Szabo. (P7): standard.
 * (P3): follows from Gao, Kunnawalkam Elayavalli, Mj, https://arxiv.org/abs/2408.11724, Corollary 1.3.
