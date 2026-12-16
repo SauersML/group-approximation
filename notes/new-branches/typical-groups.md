@@ -61,15 +61,15 @@ For a free group nothing is hidden at the start, and the theorems above do not s
 
 | density | known about the random group | source |
 |---|---|---|
-| `d < 1/6` | acts freely and cocompactly on a cube complex, so residually finite and sofic | Ollivier and Wise; Agol |
-| `d < 3/14` | acts without fixed point on a cube complex | Montee; `1/5` and `5/24` earlier, Ollivier and Wise; Mackay and Przytycki |
-| `d < 1/4` | the same, with a finite-dimensional cube complex; gives no finite quotient by itself | Ashcroft |
+| `d < 1/6` | acts freely and cocompactly on a cube complex, so residually finite and sofic | Ollivier and Wise, Trans. AMS 363 (2011) 4701–4733; [Agol](https://arxiv.org/abs/1204.2810) |
+| `d < 3/14` | acts without fixed point on a cube complex | [Montee](https://arxiv.org/abs/2106.14931); `1/5` and `5/24` earlier, Ollivier and Wise; [Mackay and Przytycki](https://arxiv.org/abs/1407.0332) |
+| `d < 1/4` | the same, with a finite-dimensional cube complex; gives no finite quotient by itself | [Ashcroft](https://arxiv.org/abs/2206.14616) |
 | `1/6 <= d < 1/2` | infinite, hyperbolic, torsion-free; whether it has a finite quotient, or is sofic, is not known as far as we could find | Gromov; Ollivier |
-| any `0 < d < 1/2` | no nontrivial representation of any fixed degree (order at most 2 if `l` is even), so finite quotients must grow with `l` | Kozma and Lubotzky |
+| any `0 < d < 1/2` | no nontrivial representation of any fixed degree (order at most 2 if `l` is even), so finite quotients must grow with `l` | [Kozma and Lubotzky](https://arxiv.org/abs/1810.01529) |
 | `d` close to `1/2`, lengths `l-1`, `l`, `l+1` | for every fixed radius: every nontrivial quotient is injective on the ball of that radius | proved here |
 | `d > 1/2` | trivial, or of order 2 | Gromov |
 
-In the triangular model random groups are free below density `1/3` (Żuk; Antoniuk, Łuczak and Świątkowski), so there finite quotients survive at least up to `1/3`.
+In the triangular model random groups are free below density `1/3` (Żuk; [Antoniuk, Łuczak and Świątkowski](https://arxiv.org/abs/1308.5867)), so there finite quotients survive at least up to `1/3`.
 
 **First provable steps.** (a) Prove the formula for all torsion-free hyperbolic `G` and torsion-free hyperbolic quotients `G/N`. Ollivier's general theorem allows many ways to choose the relations, and one has to check its conditions for images of random elements of `G`. (b) Prove it for quasiconvex subgroups `C`, as Tsai did for free factors. (c) Raise `1/6`, for finite
 quotients, by any amount.

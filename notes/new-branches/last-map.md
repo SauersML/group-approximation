@@ -17,7 +17,7 @@ that can be reached in this way is the **dimension** `v_l(P)`.
 
 **Theorem** (`dimension-of-a-target-bounds-its-last-map`). For every `t >= 1`, a constant times `(v_l(P) + t)` random relations kill all nontrivial maps to groups in `P`, except with probability at most `2^-t`. The constant depends on the number of generators only.
 
-The reason is a known theorem, on ε-nets (Haussler and Welzl; Vapnik and Chervonenkis). In the language of learning, the random relations are examples, the maps are hypotheses, and a map survives if it agrees with all examples. The only fact about groups is that a nontrivial map kills a random word with probability at most `1 - 1/q`.
+The reason is a known theorem, on ε-nets (Haussler and Welzl, Discrete Comput. Geom. 2 (1987) 127–151; Vapnik and Chervonenkis). In the language of learning, the random relations are examples, the maps are hypotheses, and a map survives if it agrees with all examples. The only fact about groups is that a nontrivial map kills a random word with probability at most `1 - 1/q`.
 
 **Theorem** (`density-one-half-is-a-vc-dimension`). For the class of all groups the dimension is `q^((1/2+o(1)) l)`. So Gromov's critical density `1/2` is the exponent of a dimension.
 
@@ -25,11 +25,11 @@ The reason is a known theorem, on ε-nets (Haussler and Welzl; Vapnik and Chervo
 
 | target | random relations that are enough | source |
 |---|---|---|
-| a fixed finite group `H` | a constant times `log|H|`; for a fixed number of relations there is an exact limit law | `finite-targets-die-after-boundedly-many-relators`; for free groups Liu and Wood |
+| a fixed finite group `H` | a constant times `log|H|`; for a fixed number of relations there is an exact limit law | `finite-targets-die-after-boundedly-many-relators`; for free groups [Liu and Wood](https://arxiv.org/abs/1708.08509) |
 | `GL_n(Z)`, `Aut(F_n)`, `Out(F_n)`; mapping classes of a closed surface of genus `n/2` | a constant times `n^2`, for every `l` | `one-finite-group-decides-maps-to-mapping-classes` |
 | rooted trees with at most `n` branches at each vertex | a constant times `n log n`, for every `l` | same page |
 | abelian and solvable groups | a little more than `log log l` | `dimension-of-a-target-bounds-its-last-map` |
-| matrices of size `s` over all fields of one characteristic | a constant times `s^2 log(ls)` | same page; for fixed `s` Kozma and Lubotzky; for all fields at once they need `(3l)^(7M^2s^4)` relations |
+| matrices of size `s` over all fields of one characteristic | a constant times `s^2 log(ls)` | same page; for fixed `s` [Kozma and Lubotzky](https://arxiv.org/abs/1810.01529); for all fields at once they need `(3l)^(7M^2s^4)` relations |
 | actions on trees without a global fixed point | density `d > 0` is enough | Dahmani, Guirardel and Przytycki |
 | torsion-free groups with the Haagerup property | threshold between density `1/6` and `1/4` | Ollivier and Wise; [2609.21255](https://arxiv.org/abs/2609.21255) |
 | all finite groups | threshold between density `1/6` and `1/2`; not known | Ollivier and Wise; Agol; Gromov |
