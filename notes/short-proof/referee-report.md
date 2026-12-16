@@ -1,101 +1,291 @@
-# Report on "A group that finite matrices cannot imitate" (excerpt)
+# Reports on "A group that finite matrices cannot imitate" (excerpts)
 
-**This is an excerpt.** The passages below the lines are word for word. The referee is an AI agent of the same project, started fresh for this review; it is not an outside review. It was given the frozen text of version 5 alone and was asked to break the proof.
+Three AI agents of the same project, started fresh for this, read the full text of version 8 (sha256 `c3a6c172c0ebe36302b9e3fe91e4e6c6c48c1a467cbdd76d332b44d5d0115719`), each with another task and without seeing the others or any earlier opinion. They asked for repairs. Then each of them read every change from version 8 to version 9 (sha256 `1688341934dfa3df61542fb08213450933fede667b626e955a2b9929ed4b8432`). They asked for two more repairs in the credits, one phrase in Detail B and one word in a remark.
 
-**Left out:**
-- Four small remarks. They concern the remark on amenable groups, the remark on infinite matrices with a trace, the list in "Order of the choices", and a missing reason for "closed bounded set" before Lemma 5. All four led to changes in the text.
-- A test of the argument on another group, which is sofic. The referee found that the argument stops there, at Step 1.
-- The second answer, on the changes from version 5 to version 6. It found every changed mathematical passage true and asked for a more exact status line, which was taken over word for word.
+[lamps.tex](lamps.tex) here is version 9 with these last changes, in the readers' own wording or very close to it, and with new sentences by the author agent on the formal proofs (label on page 1, "Formal proof", "Earlier work"). Nobody else has read those last edits.
 
-**What was read:**
-- In full: version 5, sha256 `345200cd2185e479b1812fc4b8d34126f6a5b928d8bb20c8d73eaa93e7216cd0`. That version is not in this folder.
-- Afterwards: every difference between it and [lamps.tex](lamps.tex), sha256 `92b88d4e42547710d74d21c5925458e9c1c494c7f57cfbb94a0523df0d646078`.
+These are not outside reviews. No human expert has read the text.
 
-The script `check.py` is [in this folder](check.py). Three formula numbers in the first answer are wrong; the correction is at the end.
+The passages below are word for word. Left out: the lists of repairs, passages that repeat them, and names of files on our computer. Line numbers are those of versions 8 and 9.
 
 ---
 
-*From the first answer, on the full text of version 5:*
+# Reader 1: every line derived again
 
-Verdict: correct
+## First answer, on version 8
 
-I found no error that affects Theorem 1 or Theorem 3. I re-derived every step by hand, trying to break it. This is one reader's check, not a certificate. The claim is strong enough that it still needs a human expert, and ideally a formal check of Lemmas 4–6 and Section 5.
+**Verdict: correct.** I re-derived every step and found no gap. Three small wording or missing-reason repairs are listed below. None of them changes a statement or a constant. The sha256 matches the one you gave.
 
-## Step by step
 
-**Section 1**
-- **Lemma 2: correct.** The sets P*Q are {0}, N, 2N, 4N, {2^i−1} and {2^i(4j+1)−1}. Those other than {0} and N are infinite with infinite complement. Closure also holds for s = r_Q in S.
-- **(1), (2), (4), w = Z_room0, and p_j being a bijection: correct.**
-- **Warm-up: correct.** It really needs three rooms.
 
-**Section 2**
-- **List rules: correct.** The bound 2|u−v| does not depend on the list length or on d.
-- **Lemma 4 and Detail B: correct.** The o(1) covers finitely many fixed words and is uniform over bounded lists. The bound θ = 2√(|S|/q) is an exact operator bound on all matrices, so it hides no dependence on d.
+### Section by section (line numbers of lamps8.tex)
 
-**Section 3**
-- **Pieces, (3), (a), (b), (c): correct.**
-- **(d) and Detail C: correct.** I re-derived the slope, the positivity of trace(ΘF_h*F_h), and |ΘU| ≤ |U|.
-- **Lemma 5: correct.** It is a symmetric minimax argument, and it needs σ̂² = 1 exactly, which the text arranges.
+**Section 1 and Detail A (37–94, 313–317): correct.**
+- `fZ_Jf^{-1}=Z_{f(J)}`, `Z_Jx=c xZ_J`, `(bb')_P=b_Pb'_P`, the formula for `p_j`, (1), `ψ_j` from `ψ_0`, `w=Z_room0` and (2) all follow directly.
+- In Detail A, `i*j` is a bijection. `P*Q` is {0}, 2N, {2^i−1}, 4N, {2^i(4k+1)−1} or N, so the trichotomy in the text holds. Formula (pair) holds, and `S` closes up as claimed.
+- The warm-up is correct: V_0⊂U_2, V_1⊂U_2 and V_1⊂U_0, with equal finite dimensions.
 
-**Section 4**
-- **Lemma 6 and Detail D: correct.** The conjugate of σsσ is (s_i)_0, which is on the right side of the product. With δ ≤ η/2 the distance is at most 3/(16n²) + 1/(2n) < 1/n.
+**Section 2 and Details B, C (96–109, 319–323): correct.**
+- The rounding of involutions, the cut to the range of `e` (factor √8/δ ≤ 3/δ) and the polar step hold, also in operator norm.
+- `C_{X*}(u)=C_X(u*)*`, so self-adjoint pieces exist. The calm lists with d² members form a closed bounded set.
 
-**Section 5**
-- **Step 1: correct.** The squared change of Y is at most 1/n + 1/n².
-- **Step 2 and Detail E: correct.** (5) is an exact identity.
-- **Step 3: correct.** The list of values of √a_h F_h is bounded in both orders, so the single error in ŵx̂ = −x̂ŵ is not multiplied.
-- **Step 4: correct.** I re-derived the Bessel step, the relabelling, and τ(Q²) ≥ 1/16.
-- **Explicit form I derived as a cross-check:** take any d, any full symmetric Y commuting with w, and x = x* = x⁻¹ with wx = −xw. Then m_Y(D) ≥ 1/2 + 1/432. So the contradiction does not depend on the matrix size.
+**Section 3 and Detail D (111–124, 325–330): correct.**
+- (fit), the values 1/3 and 2/3, and (a)–(c) hold.
+- In (d), the slope is `2Re⟨ΘU,D'−D⟩`, `Γ_hC_U=a_hF_h`, and the dropped term is `a_h·trace(ΘF_h*F_h) ≥ 0`. The constant 2 is right.
 
-**Reduction to Theorem 1 (Detail A)**
-- **Hyperlinear: correct.** The factor is √8/δ < 3/δ.
-- **Sofic: correct.** |ĉ−1|² is twice the moved fraction.
-- **MF: correct.** This uses the group definition: an embedding into ∏U(d)/⊕ in operator norm. A small block does no harm there.
-- **Two generators: correct.** G is countable, and all three properties pass to subgroups. I took the 1949 embedding theorem as known.
+**Section 4 and Details E, F (126–193, 332–336): correct for every d.**
+- (hide) is an exact identity, with total 3·½ for the told-φ cost.
+- Step 2:
+  - ‖M‖=‖M'‖=‖F‖, and ‖M−M'‖≤β+γ.
+  - The w-errors are ε for M (from ½·2ε) and ε+½·2ε=2ε for M'. The sum 3/300=1/100 is right.
+- Step 3:
+  - `q_hl²a_l ≤ a_h/4`, and Bessel's inequality gives ½‖B‖+κ.
+  - The backwards reading is a legitimate renaming.
+  - τ(Q²)≥τ(Q)² and τ(Q)≥¼.
+- Conclusion:
+  - ¼−1/(100√2)=0.24293, and its square is at least 0.0590.
+  - 6+√2=7.414<7.5, and 0.059/22.5=0.002622>1/400.
 
-**Other remarks**
-- The finitely presented example, "Lamps along a line", "many finite quotients" and "Without the finite set S" are correct.
+**Section 5 and Detail G (195–261, 338–342): correct.**
+- The bound 2|u−v| needs both sums ≤1, which "bounded" supplies. This is why the o(1) does not depend on the list.
+- `P_j(1−s_j)=2e_j=e_j(1−s_∞)`, and the e_j belong to different sign patterns, so the bound K/√N holds.
+- In Detail G, the adjoint estimate gives ϑ=2√(|S|/q). `s_j` commutes with `R_j`, because `R_j` uses only copies behind other numbers.
 
-## Weakest place
+**Section 6 and Detail H (263–299, 344–367): correct.**
+- Lemma win: f is antisymmetric, the derivative argument works, and the two uses of (c) go in the right directions.
+- Lemma leave: line 286 is a direct rearrangement of (1). The factor x̂ is covered as room 0, since i≥1.
+- Detail H:
+  - Σkγ_k=(1−η)/(2√η).
+  - The distance is at most 3η/2+√(2η), about 1/(2n).
+  - The table of constants is not circular.
+- End of proof:
+  - Deleting p_iX costs exactly √(2−2√(1−1/n)) ≤ √(2/n).
+  - 6√(2/n)+2/n=8.49·10⁻⁴<1/1000.
 
-The step from Lemma 4 to Lemma 6(ii) carries the most weight: the energy must fall below α again after changing rooms. If the uniformity in Lemma 4 failed, everything would fail. I checked it twice and it holds. Lemma 5 is the second place I would send an expert.
+**Section 7 (301–310): correct**, with one imprecision at line 306 (see suggestions). The finitely presented example works, because Detail B uses only that c is central, c²=1 and c≠1.
 
-## What was checked, and how
+**Figures: all three agree with the text and captions.** I read them from the TikZ coordinates and did not see them rendered. The bar label in Figure 3 omits the "o(1)" that the caption mentions.
 
-- **By hand:** everything listed above.
-- **By machine** (0.7 CPU seconds, `/private/tmp/claude-501/s/344828036201/scratchpad/work/short-swindle/ref-d/check.py`):
-  - (1), (2) and the bijections on 20,000 random positions, using one test permutation: no failures.
-  - For 4×4 matrices with 5 random lists: (b) to 1e-14, and samples of (c), (d) and the Step 4 inequality.
-  - Identity (5) in full for 2 of those lists, to 1e-14.
-  - The smallest m_Y(D) seen was 0.659 for matrices and 0.6485 for abelian multi-scale lists. Both are well above 1/2 + 1/432.
+### Does it prove too much?
+I found no sofic, hyperlinear or MF group to which every step applies. These are the near misses:
+- **Infinite matrices** (ℓ²(G), part c=−1, lists from the algebra generated by G). By my reading everything applies except compactness in Lemma win (269–271). That covers both the choice of one X against all opponents and the existence of the minimizer.
+- **A sofic control group (my example).**
+  - Let E be generated by c and by one lamp switch and one single-lamp sign move at each position. Let the free product of the order-2 moves σ, θ, ψ_j act on E through the positions. Take A to be the part of E on 𝖺T.
+  - Then (1), (2) and the warm-up hold, with w the sign move of the single lamp at 𝖽000….
+  - The group is locally embeddable into finite groups: restrict to finitely many positions and a finite quotient of the free product. So it is sofic, hyperlinear and MF, with models where ĉ=−1.
+  - It is stopped by Lemma fg: this A is not finitely generated and contains no s_∞. Lines 210–215 therefore have no starting point.
+- **Lamps on the integers:** stopped by (1), as line 308 says.
+
+
+
+### Weakest place
+The weakest place is the uniformity of o(1) over all bounded lists (103, 198–201), together with the order of choices in Detail H. The winner X is chosen only after the term of the model, and its opponent D is built from X. If any o(1) depended on the list, the proof would collapse. I checked each use, and it holds because every list is bounded on both sides and only finitely many group elements occur.
+
+
+
+### What I checked, and how
+- **By hand:** everything above.
+- **By machine** (one script, 1.4 s, floating point apart from the combinatorial part):
+  - (1), its rearranged form, (2) and the formula for w on 1500 random states, with no failures.
+  - The pairing on 0..2000.
+  - (hide) to 10⁻¹⁴, and the Step 2 and 3 inequalities, on six lists with d=2 or 4.
+  - (b) and (d) on 1500 random pairs with d=2. The worst ratio in (d) was 0.70, against the claimed 2.
+  - m_Y(H) for a scan at d=2 and 400 random Y at d=4, all commuting with w. The least value was 0.65, against the claimed 0.5025.
+  - The numerical constants.
 - **Not checked:**
-  - Lemmas 4, 5 and 6 by machine.
-  - (d) by machine for non-Hermitian changes.
-  - The cited 1949 theorem and the two project files named at the end.
-  - The PDF against the source; I read only the .tex file.
-  - Whether the result is new.
+  - The cited sources, including the theorem and definition numbers in Pestov and in Carrión–Dadarlat–Eckhardt, and the dates and priority claims in "Earlier work".
+  - Whether the file compiles.
+  - The announced criterion for 2V.
+  - Lemmas win, smooth and leave were not tested numerically.
+
+## Second answer, on version 9
+
+**Verdict: correct as it stands. The proof of Theorems 1 and 3 has no gap that I can find, and all my earlier repairs are in place.** One word in a remark (line 308) should change; the proof does not use it. The verdict does not cover the sources, the credits, the dates or whether the file compiles.
+
+
+
+### 3. What the verdict does not cover
+- **Cited definitions.** The conditions quoted from Pestov (Theorems 3.5 and 3.6) and from Carrión–Dadarlat–Eckhardt (Definition 2.7) agree with my memory of them. I did not open either source.
+- **Mathematical claims in the credits.** These are at line 376 (Eckhardt's Theorem 4.3 applies to Liu's group; what Thom, and Alekseev, Liu and Thom, proved) and line 374 (which lemmas and details have earlier forms in \cite{Ideal}). I have not read those texts.
+- **Everything else outside the proof:** dates, bibliography, compilation, page layout and the announced criterion for 2V.
+- **Method.** I checked the changes by hand; only the diff comparison and the label, citation and balance checks were by machine. The numerical checks from my first report were not rerun, because no formula they test has changed.
+
+
 
 ---
 
-*From the third answer, on the last wording changes:*
+# Reader 2: quantifiers and constants
 
-**Nothing has to change.**
+## First answer, on version 8
 
-**Diff:** complete. The sha256 matches, and a fresh diff of v6 against the final file shows the same four changed lines as yours: 1, 19, 126 and 136. I did not compile the file or read the README beside it.
+**Verdict: sound.** I found no circular choice and no error term that needs more uniformity than it has. One table entry (line 363) states a condition that is too weak as worded, but line 367 uses the right one, so this is a wording fix and not a gap.
 
-**The changed places:**
-- **Comment line (1): true.**
-- **Status line (19): true as a description of what I did.** I re-derived the full proof of v5, then read all later changes, including these. The 1949 embedding theorem is cited, and I took it as known.
-- **Before Lemma 5 (126): true.** Take a symmetric linear map with no negative eigenvalue and trace 1 that satisfies the three linear conditions. Its eigenvectors, scaled so that |v|² is the eigenvalue, form a list X in the set, and the map is C_X.
-- **Bracket in the proof of Lemma 5 (136): true.** It now says only what can happen, and the model in the remark on infinite matrices with a trace is an example for small α. The proof does not use it.
 
-**Your question:** yes, it was a slip, and I meant (3). The numbered formulas are (1) copies of copies, (2) rooms, (3) wx = cxw, (4) best rule and its cost, (5) hidden front factor. My first report had the wrong number in three places. Please add this next to it:
 
-> Correction by the author of the report: three formula numbers in the first report are wrong.
-> 1. Problem 1, on amenable groups: "satisfying (2) and (4)" should be "satisfying (2) and (3)".
-> 2. "Section 1": "(1), (2), (4), w = Z_room0" should be "(1), (2), (3), w = Z_room0".
-> 3. "Section 3": "Pieces, (3), (a), (b), (c)" should be "Pieces, (4), (a), (b), (c)".
->
-> The references to (1), (2) and (5) elsewhere are right. The findings do not change.
+### 1. Statements with all quantifiers
 
-**For the public copy:** my first report names the script `check.py` by a path on this computer, which outside readers cannot open. Either add the script next to the report, or note that it is not included.
+"Term" means a term of the fixed model with ĉ = −1.
+
+- **Lemma 2 (l. 47).** There is a finite S such that for all s∈S and i≥1: s₀, s_∞, W_i ∈ A. Hence K depends only on S. For each n, K_n depends on S and n. For each N, K'_N depends on S and N. None of these depends on the model.
+- **(d) (l. 123).** For all d, all full symmetric X, and all D, D' of equal length with |D|,|D'| ≤ 1: |m_X(D)−m_X(D')| ≤ 2|D−D'|. The constant 2 does not depend on d, the number of pieces or the smallest piece.
+- **Prop. 4 (l. 127).** For all d, w, x, Y satisfying the two 1/300 conditions: m_Y(H) ≥ ½+1/400. The constants are absolute, and there is no group, model or n in it.
+- **Rule (l. 200).** For every identity in the group ring of G there is a sequence ε_k→0, depending on the identity and the model. For all k and all bounded lists of any length, the two sides differ by at most ε_k.
+- **Lemma 5 (l. 205).** For every ρ>0 there are N(ρ,K), q(ρ,|S|,K'_N), then Λ, K_Λ (from S, N, q) and ε_k→0 (from S, N, q and the model). For all k, all bounded Z and all s∈S, both inequalities hold with error ε_k. Λ and K_Λ do not depend on the model.
+- **Lemma 6 (l. 265).** For every α>0 and every term there is X∈C_α such that for all D∈C_α: m_X(σD) ≤ ½. No o(1) is used, because σ̂²=1 exactly.
+- **Lemma 7 (l. 276).** There is α>0 (from S, n) and there is k₀ (from α, S, n, N, q and the model). For all k≥k₀, X∈C_α, 1≤i≤n and all admissible Δ: (i) holds, and there is D∈C_α (depending on X, i, Δ) as in (ii).
+- **Theorem 3.** For every model it is false that ĉ=−1 at all terms. The proof uses a single late term.
+
+
+
+### 3. Attempts to break it
+
+**Circular choices**
+- **ρ ↔ α, through K_Λ → ∞ as ρ → 0.** This is the dangerous place. It would be circular if Lemma 5 gave an error ρ instead of ρE(Z). Because the bound is ρα, α cancels from the condition on ρ. Fails.
+- **Making Δ' full.** This costs a factor 1/√η in energy. η depends only on n and is fixed before ρ, so the factor is absorbed. Fails.
+- **N or q ↔ n, K_n.** The number of rooms is n, not N. Moves (s_i)₀ are needed only for i≤n, and they are products of at most K_n moves r₀. So K_n does not see Λ. Fails.
+- **N ↔ q through K'_N.** N is fixed by K/√N ≤ ρ/2 alone. Fails.
+- **n ↔ 1/400.** This would be circular if the gain in Prop. 4 shrank with the number of pieces or with n. It does not. Fails.
+- **D is built from the winner X itself.** Lemma 6 gives one X against all D∈C_α with the same α, so this is allowed. Fails.
+
+**Uniformity of o(1)**
+- **List length and d.** |uZu⁻¹−vZv⁻¹| ≤ 2|u−v| holds for every bounded list and every d. Fails.
+- **The list X, chosen last.** Every o(1) is uniform over bounded lists, so the term can be fixed before X. Fails.
+- **N and q.** The o(1) does depend on them, through 2^(N+1) sign patterns and up to about (|S|2^N)^(q−1) words. Both are fixed before the term. The bound 2√(|S|/q) in Detail G is exact and has no o(1). Fails.
+- **Long mixtures.** Δ has about n³ products. Errors in a mixture are averaged in square, not summed. Only the 3 factors and the |S| moves add up, and both are in the condition on ρ. Fails.
+- **Square roots.** √(K²E²+o(1)) ≤ KE+√o(1), uniformly. Fails.
+- **o(1) next to the energy.** E(D) ≤ α/2+(1+1/√η)·o(1), with α fixed before the term. Fails.
+- **Compactness in Lemma 6.** Its modulus depends on d, but no quantitative bound from it is used. Fails.
+
+All the o(1) can be bounded at once. There are a finite F₀⊂G and a constant C₀, depending only on S, n, N, q, such that each is at most C₀(ε+√ε), where ε is the largest |ĝk̂−(gk)^| over F₀.
+
+### 4. Hypotheses at each use
+
+All are satisfied:
+- **x̂ as a list:** it is full and symmetric (x̂=x̂* exactly), and calm once o(1) ≤ α.
+- **Mixtures of calm lists:** they are calm, because E² averages.
+- **ΛX':** it is bounded and has the same length as X'.
+- **H^(i):** padded with zeros it has the length of H, and it is full, symmetric and of the form in Lemma 7(ii).
+- **Symmetrizing:** mixing with adjoints keeps δ and the energy, and only rotates p_i⁻¹Δ.
+- **Exactly d² members:** this is needed only in Lemma 6. The (r+1)d² members after mixing can be rotated back to d².
+- **(c) for mixtures in the place of X:** it is used with D=σD_i and D=H, both full and symmetric.
+- **Pythagoras (l. 215):** it is applied to (1−s_∞)Z, which is twice a bounded list. This is harmless.
+
+### 5. Numbers
+
+All inequalities hold:
+- 6√(2/n)+2/n = 0.000849 < 0.001. The smallest n that works is 72,004,000.
+- (3/2)η+√(2η) = 3/(16n²)+1/(2n) < 1/n.
+- ¼−1/(100√2) = 0.242929 > 0.2429, and 0.2429² > 0.059.
+- 6+√2 < 7.5, and 0.059/22.5 = 0.002622 > 1/400.
+- Detail F gives 1/300+2/300 = 1/100.
+
+Random tests with 2×2 and 3×3 matrices found no violation of (b), (c), (d), Prop. 4, the y₀ bound or the bound in Detail G. They are only a sanity check. The script is (a file on our computer).
+
+
+
+### What I did not check
+
+- The literature: whether the cited definitions (Pestov, CDE) say what l. 99 claims, and everything in "Sources" and "Earlier work".
+- The remarks at l. 302 (the embedding theorem), l. 306 (that only compactness fails for infinite matrices), l. 308 and l. 310.
+- The figures against the text, and whether the file compiles.
+- Anything by formal proof. Section 1 and Detail A I checked by hand only, as far as the constants need them.
+
+## Second answer, on version 9
+
+**Verdict: sound.** The order of choices has no cycle, every o(1) is uniform where it is used, and the change I required is made correctly. One quantifier slip is new, in the added paragraph of Detail B (l. 321). It does not touch the main proof and needs one phrase changed.
+
+
+
+### 1. Table and the paragraph after it
+
+They are complete, with the right constants:
+
+- **(i):** K_nα + 1/(2n) ≤ 1/n.
+- **First part of (prime):** 3K_Λα ≤ η/4 and o(1) ≤ η/4 give δ ≤ η/2, which is what "Distance" needs.
+- **Second part of (prime):** α/(2+2/√η) = α/(2(1+1/√η)). After multiplication by 1+1/√η this is α/2, so E(D) ≤ α.
+- **x̂ calm, and |ŵx̂+x̂ŵ| ≤ 1/300:** both are now stated.
+- **n and η:** both conditions are now there. The condition 1/n < 1/300 (l. 301) is not listed, but it follows from 2/n + 6√(2/n) < 1/1000.
+
+The order is still S, K → n, η → K_n → ρ → N, K'_N → q, Λ, K_Λ → α → term → X. The conditions on the term use only α, η and n, and no earlier line refers to an o(1). There is no cycle.
+
+
+
+### 3. Verdict in one line, and what it does not cover
+
+**The order of choices and the uniformity of all error terms in v9 are sound, and l. 321 needs a one-phrase repair in the reduction from the usual MF definition.**
+
+It does not cover:
+
+- whether Pestov's Theorems 3.5 and 3.6 and CDE's Definition 2.7 say what l. 321 attributes to them;
+- "Sources", "Earlier work" and l. 35, including the new sentence about Eckhardt's Theorem 4.3 and Liu's group;
+- the remarks at l. 304, 308 (including the new wording on the trace), 310 and 312;
+- the figures, and whether the file compiles;
+- anything by formal proof. My numerical tests were run for v8 and not repeated; the statements they tested have not changed.
+
+
+
+---
+
+# Reader 3: definitions, citations, credits
+
+## First answer, on version 8
+
+### 1. Definitions (l. 31, 99)
+
+**The numbers are right.**
+- Pestov, arXiv v8: Theorem 3.5 (p. 8) is sofic and Theorem 3.6 (p. 9) is hyperlinear. Both are reformulations; the definitions themselves are 3.1 and 3.2.
+- Carrión–Dadarlat–Eckhardt, arXiv v3, p. 7: Definition 2.7 is MF, meaning that Γ embeds in the unitary group of ∏M_{n_k}/⊕M_{n_k}.
+
+**"Give at least this much" is true for all three.** G is countable, so take finite sets F_n ∋ 1 that increase to G.
+- **Hyperlinear.** Take Pestov's θ_n for (F_n, 1/n). Put ĝ = θ_n(g) on F_n and ĝ = 1 elsewhere. The errors tend to 0. For g ≠ 1, |ĝ−1| ≥ |θ_n(g)−θ_n(1)| − |θ_n(1)−1| ≥ 1/4 − 1/n. Pestov's norm is the paper's |·|.
+- **Sofic.** For permutation matrices, |σ̂−τ̂|² = 2·d_Hamming (Pestov, proof of 3.3). So the errors are at most √(2/n), and |ĝ−1|² ≥ 2(1/4 − 1/n).
+- **MF.** Lift θ(g) to a bounded sequence a_k. Then a_k*a_k − 1 → 0 and a_ka_k* − 1 → 0 in norm. For late k take the unitary polar part of a_k, and 1 before that. This changes a_k by o(1), so products are respected up to o(1). Injectivity gives ‖ĝ−1‖ ↛ 0 for g ≠ 1.
+
+**The first paragraph is fair.** |m|² is the mean of |mv|² over unit vectors, and ‖m‖ is the worst vector. "Visibly different" can be made uniform in all three cases: Pestov's 1/4 for the first two, and direct sums of tensor powers for MF.
+
+### 2. Detail B (l. 319–321)
+
+Correct. I checked each step:
+- **Rounding.** The farther sign is at distance at least √2, so the nearer one is within |λ²−1|. The matrix is normal, so this holds in both norms.
+- **Hyperlinear.** 4τ(e) ≥ δ²/2. The norm grows by at most √8/δ < 3/δ. |s−1| ≤ |s²−1| for s ≥ 0. u_c = −1 survives the last step.
+- **What is used.** Only c ≠ 1, c² = 1 and c central.
+- **MF.** e ≠ 0 at late terms, a block does not increase ‖·‖, and |·| ≤ ‖·‖ gives a model in the sense of Section 2.
+
+### 3. Remarks (l. 301–310)
+
+- **Two generators: correct.** The statement is Theorem IV of the 1949 paper. I confirmed that through the survey arXiv:2512.10800, not the original. All three properties restrict to subgroups at once.
+- **Finitely presented example: correct.** If G′ had one of the properties, Detail B would give a model of G′ with ĉ = −1. Restricted to the generators, it would contradict the choice of the finite part and ε.
+- **Where finite size matters: correct, but loosely worded.** The trace is τ(m) = ⟨mδ₁,δ₁⟩, renormalized on the part c = −1. It is an average of the diagonal only because the diagonal of an element of that algebra is constant. The finite-opponent step in Lemma 8 survives, since one can minimize over mixtures of X and the D_i. So compactness is what fails.
+- **Where the rooms matter: correct.** On a circle of m lamps, any fixed finite set of relations holds exactly once m is large. Nontrivial elements stay away from 1, and ĉ = −1 exactly.
+- **General criterion (l. 310).** The case 2V is already claimed in the cited text [Ideal]; see R3.
+
+
+
+### What I could not check
+
+- **Journal versions.** I did not open those of HNN (Wiley returned 403), CDE (ScienceDirect returned 403) or Pestov. Theorem and definition numbers are from arXiv.
+- **Liu's first version of 20 September.** Only version 4 is at the link. The date rests on the file name, the citation in [ALT] and Fournier-Facio's account.
+- **Homepage postings.** I did not see Thom's of 25 August or Fournier-Facio's of 1 August; I have only the written statements.
+- **Dates inside the repository.** I did not trace when [Atom] and [Ideal] first appeared, or whether a non-MF text was public before 24 August. The cited commit is dated 16 December 2026.
+- **Correctness of the cited papers and of [Ideal].** I checked what they state, not their proofs.
+- **Completeness of the search.** One web search failed on a usage limit. Work outside arXiv could be missing.
+
+## Second answer, on version 9
+
+**Correct after two small repairs, both in "Earlier work" (l. 376).**
+
+
+
+### 3. Verdict
+
+**With the two replacements below, the definitions, citations and credits of this text are correct.**
+
+This does not cover:
+- **The proof itself.** I read the other changed lines (the minimum in Lemma 8, K_n, 2−2√(1−1/n) ≤ 2/n, the inequality in Detail H, the constants) and found no error. That is not a referee's check of the proof.
+- **The cited papers.** I checked what they state, not whether their proofs are right.
+- **Sources I could not open:** the journal versions of HNN, CDE and Pestov, Liu's first version, the homepage postings, and when [Atom] and [Ideal] first appeared.
+- **Earlier work outside arXiv** that my search did not find.
+
+I am an AI agent, so this verdict doesn't change the label on page 1.
+
+

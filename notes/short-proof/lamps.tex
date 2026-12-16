@@ -1,206 +1,396 @@
 % NOT PEER REVIEWED
-\documentclass[10pt]{article}
-\usepackage[margin=.8in]{geometry}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm,tikz}
-\usepackage[hidelinks]{hyperref}
-\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
-\newcommand{\N}{\mathbb N}\newcommand{\eps}{\varepsilon}
+\usepackage[hidelinks,pdftitle={A group that finite matrices cannot imitate}]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
 \newcommand{\abs}[1]{\lvert #1\rvert}\newcommand{\norm}[1]{\lVert #1\rVert}
-\newcommand{\GG}{\mathcal G}\newcommand{\av}{\mathop{\mathrm{avg}}}
+\newcommand{\CC}{\mathcal C}\newcommand{\av}{\mathop{\mathrm{avg}}}
 \newcommand{\ip}[1]{\langle #1\rangle}\newcommand{\ph}{\varphi}
 \newcommand{\sa}{\mathsf a}\newcommand{\sd}{\mathsf d}
-\newcommand{\hd}[1]{\smallskip\noindent\textbf{#1}\ }
+\newcommand{\hd}[1]{\paragraph*{#1}}
 \setlength{\emergencystretch}{2em}
-\setlength{\abovedisplayskip}{5pt plus 2pt}\setlength{\belowdisplayskip}{5pt plus 2pt}
-\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}
-\makeatletter\renewcommand\section{\@startsection{section}{1}{\z@}{-1.4ex}{.6ex}{\large\bfseries}}\makeatother
 \begin{document}
+\title{A group that finite matrices cannot imitate}
+\author{[author]}
+\date{}
+\maketitle
 \begin{center}
-\textbf{NOT PEER REVIEWED.} A proposed proof, prepared with AI assistance. An AI agent of the same project re-derived the full proof step by step and, afterwards, read the last small changes; it found no gap in the proof. No human expert has checked it, and it is not formally verified.\\[3pt]
-{\LARGE A group that finite matrices cannot imitate}
+\textbf{NOT PEER REVIEWED.} A proposed proof, prepared with AI assistance.\\ No human expert has checked it, and it is not formally verified.
 \end{center}
-\noindent A \emph{group} is a collection of moves that contains with $g,k$ also $gk$ (first $k$, then $g$) and the move $g^{-1}$ that undoes $g$. To \emph{imitate} it is to choose a length-preserving (\emph{unitary}) matrix $\hat g$ for each $g$ so that $\hat g\hat k$ is as close as we like to $\widehat{gk}$, for any finitely many $g,k$, while the matrix of each $g\ne1$ stays visibly different from the identity matrix. A group that can be imitated is \emph{hyperlinear} if closeness is measured on an average vector, \emph{sofic} if moreover every $\hat g$ just permutes the coordinates, and \emph{MF} if closeness is measured on the worst vector.
+\begin{abstract}
+We construct an explicit finitely generated group with the following property. No sequence of unitary matrices, of any sizes, can imitate its multiplication with errors tending to zero and at the same time keep every nontrivial element away from the identity. This holds if errors are measured in the normalized Hilbert--Schmidt norm, and also if they are measured in the operator norm. So the group is not hyperlinear, hence not sofic, and it is not MF. One argument gives all three statements: two inequalities about one number, a score in a game between lists of matrices, contradict each other.
+\end{abstract}
+\noindent\emph{2020 Mathematics Subject Classification:} primary 20F65; secondary 20F69, 20E26, 46L05, 46L10.\\
+\emph{Key words:} sofic group, hyperlinear group, MF group, unitary matrices.
+
+\bigskip
+\noindent A \emph{group} is a collection of moves that contains with $g,k$ also $gk$ (first $k$, then $g$) and the move $g^{-1}$ that undoes $g$. To \emph{imitate} it is to choose, for any finitely many moves and any error allowed, a length-preserving (\emph{unitary}) matrix $\hat g$ for each move $g$ so that $\hat g\hat k$ is that close to $\widehat{gk}$, while the matrix of each $g$ other than the move $1$ that does nothing stays visibly different from the identity matrix. A group that can be imitated is \emph{hyperlinear} if closeness is measured on an average vector, \emph{sofic} if moreover every $\hat g$ just permutes the coordinates, and \emph{MF} if closeness is measured on the worst vector. The exact definitions are in Section \ref{lists}.
 \begin{theorem}\label{main}
-There is a group with two generators that is not sofic, not hyperlinear and not MF.
+There is a finitely generated group that is not sofic, not hyperlinear and not MF.
 \end{theorem}
-\hd{The idea.} In our group, doing the same thing in infinitely many places at once is a \emph{single} move. So the errors in $N$ places together are no larger than the error of one move, and the average place has an error $\sqrt N$ times smaller. This lets two players play a fair game: whose list of matrices is cut into finer pieces? In a fair game one can play so as never to lose. We hide a move $x$ inside the list of such a player, who does not notice, and so cannot tell $x$ from $-x$. But another move $w$ can. Details A--E are at the end.
+\noindent Such groups have been known since September 2026; see ``Earlier work'' at the end. New here are the group, and a proof for it.
+\hd{The idea.} In our group, doing the same thing in infinitely many places at once is a \emph{single} move. So the squared errors in $N$ places together are no larger than that of one move, and the average place has an error $\sqrt N$ times smaller. This lets two players play a fair game: whose list of matrices is cut into finer pieces? In a fair game one can play so as never to lose. We hide a move $x$ in the opponent's list. A player who never loses does not notice, and so cannot tell $x$ from $-x$. But another move $w$ can. Details A--H are at the end.
 
 \section{The group}
-$\N=\{0,1,2,\dots\}$, and $T$ is the set of sequences of numbers in $\N$ that are $0$ from some point on. A lamp stands at each \emph{position} $\sa t$ and $\sd t$, $t\in T$; so there are two halves, $\sa T$ and $\sd T$. A \emph{state} is a finite set of lit lamps with a sign $\pm$. We use these moves of states:
-\begin{itemize}\itemsep-2pt\topsep1pt
+Let $\N=\{0,1,2,\dots\}$, and let $T$ be the set of sequences of numbers in $\N$ that are $0$ from some point on. A \emph{position} is a letter $\sa$ or $\sd$ followed by some $t\in T$, and a lamp stands at each; so there are two halves, $\sa T$ and $\sd T$. A \emph{state} is a finite set of lit lamps with a sign $\pm$. We use these moves of states:
+\begin{itemize}
 \item A permutation $f$ of the positions carries the lit lamps along.
 \item $Z_J$, for a set $J$ of positions, flips the sign if the number of lit lamps in $J$ is odd.
 \item $x$ switches the lamp at $\sd000\cdots$ on or off, and $c$ always flips the sign.
 \end{itemize}
-Always, $fbf^{-1}$ does at $f(\cdot)$ what $b$ does at $(\cdot)$; so $fZ_Jf^{-1}=Z_{f(J)}$. And $c$ commutes with everything, and $Z_Jx=c\,xZ_J$ if $J$ contains $\sd000\cdots$, as $x$ changes the number of lit lamps in $J$ by one.
+If $f$ is a permutation of the positions, then $fbf^{-1}$ does at the position $f(r)$ what $b$ does at $r$; so $fZ_Jf^{-1}=Z_{f(J)}$. And $c$ commutes with all these moves, and $Z_Jx=c\,xZ_J$ if $J$ contains $\sd000\cdots$, as $x$ changes the number of lit lamps in $J$ by one.
 
-A \emph{program} is a permutation of $\sa T$ followed by some $Z_J$ with $J\subset\sa T$. For a program $b$ and $P\subset\N$ let $b_P$ be the program that runs a copy of $b$ behind every first letter $i\in P$: it does to $\sa it$ what $b$ does to $\sa t$, and ignores $\sa it$ for $i\notin P$. Write $b_i$ for $b_{\{i\}}$. Then $(bb')_P=b_Pb'_P$, and copies behind different letters commute. \emph{The set $P$ may be infinite.}
-
+\hd{Programs and copies.} A \emph{program} is a permutation of $\sa T$ followed by some $Z_J$ with $J\subset\sa T$. For a program $b$ and $P\subset\N$ let $b_P$ be the program that runs a copy of $b$ behind every first number $i\in P$: it does to $\sa it$ what $b$ does to $\sa t$, and ignores $\sa it$ for $i\notin P$. (If $b$ is a permutation followed by $Z_J$, then $b_P$ is the copied permutation followed by $Z_{J'}$, where $J'$ consists of all $\sa it$ with $i\in P$, $\sa t\in J$.) Write $b_i$ for $b_{\{i\}}$, and $b_\infty$ for $b_\N$, \emph{infinitely many copies at once}. Then $(bb')_P=b_Pb'_P$, and copies behind different numbers commute.
 \begin{lemma}\label{fg}
-There is a finite set $S$ of programs with $s^2=1$, containing $z=Z_{\sa T}$, such that the group $A$ of all products of elements of $S$ contains $s_0$ and $s_\N$ for every $s\in S$, and the swap $W_i:\sa0t\leftrightarrow\sa it$ for every $i$.
+There is a finite set $S$ of programs with $s^2=1$, containing $z=Z_{\sa T}$, such that the group $A$ of all products of elements of $S$ contains $s_0$ and $s_\infty$ for every $s\in S$, and the swap $W_i:\sa0t\leftrightarrow\sa it$ for every $i\ge1$.
 \end{lemma}
-\noindent Hence $b_0$, $b_\N$ and $b_i=W_ib_0W_i$ are in $A$ for \emph{every} $b\in A$.
-\begin{proof}
-The rule $i*j=2^i(2j+1)-1$ numbers the pairs: it is a bijection $\N\times\N\to\N$. Let $\mu$ be the program $\sa ijt\mapsto\sa(i*j)t$. Then copies of copies are copies:
-\begin{equation}\label{pair}
-(b_Q)_P=\mu^{-1}\,b_{P*Q}\,\mu,\qquad P*Q=\{p*q:p\in P,\,q\in Q\}.
-\end{equation}
-Take $P=\{0\}$ or $\N$, and $Q=\{0\}$ or $\N$ or $2\N$, the even numbers. Then $P*Q$ is $\{0\}$, or $\N$, or infinite with infinite complement. In the last case it is $\pi(2\N)$ for a permutation $\pi$ of $\N$, and $b_{\pi(2\N)}=\pi b_{2\N}\pi^{-1}$ if we let $\pi$ also denote the program $\sa it\mapsto\sa\pi(i)t$. Make a finite list: $z$, $\mu$, the few $\pi$ just used, the swap of the first letters $0,1$, and the program moving each first letter one step along the line $\dots,5,3,1,0,2,4,\dots$. The last two generate the swaps of neighbours on this line, hence all $W_i$. Every permutation is a product of two with square $1$: the step $k\mapsto k+1$ is $k\mapsto-k$, then $k\mapsto1-k$; do this on each cycle. So a finite set $S_0\ni z$ of programs with square $1$ generates the whole list. Put $S=S_0\cup\{s_0,s_{2\N},s_\N:s\in S_0\}$ and use \eqref{pair}.
-\end{proof}
+\noindent Detail A gives such a set; there copies of copies become copies, by numbering the pairs $(i,j)$. Put $W_0=1$. Hence $b_0$, $b_\infty$ and $b_i=W_ib_0W_i$ are in $A$ for \emph{every} $b\in A$.
 
-\hd{Rooms.} \emph{Room} $j$ is the set $\sd jT$. Let $\sigma$ swap $\sa t\leftrightarrow\sd t$ for all $t$. Let $p_j$ be the permutation
+\hd{Rooms.} \emph{Room} $j$ is the set $\sd jT$. We use three kinds of swaps; each fixes all positions that are not named:
+\[ \sigma:\ \sa t\leftrightarrow\sd t,\qquad \theta:\ \sd t\leftrightarrow\sa0t,\qquad \psi_j:\ \sd jt\leftrightarrow\sa0t\qquad(t\in T). \]
+Let $p_j=\psi_j\theta$: first $\theta$ exchanges the half $\sd T$ with $\sa0T$, then $\psi_j$ exchanges room $j$ with $\sa0T$. So $p_j$ is the permutation
 \[ \sd t\mapsto\sd jt,\qquad \sa0kt\mapsto\sd kt\ (k\ne j),\qquad \sa0jt\mapsto\sa0t,\qquad \sa kt\mapsto\sa kt\ (k\ge1). \]
-It squeezes the whole half $\sd T$ into room $j$ and fills the other rooms from $\sa0T$. If $i\ne j$ then $p_j^{-1}p_i$ takes $\sd t\mapsto\sd it\mapsto\sa0it$. So for every $b\in A$
+It squeezes the whole half $\sd T$ into room $j$ and fills the other rooms from $\sa0T$. If $i\ne j$ then $p_j^{-1}p_i$ takes $\sd t\mapsto\sd it\mapsto\sa0it$; in words, $p_j^{-1}$ moves room $i$ into $\sa T$. So for every $b\in A$
 \begin{equation}\label{room}
- (p_i^{-1}p_j)^{-1}\,(\sigma b\sigma)\,(p_i^{-1}p_j)=(b_i)_0\in A .
+ (p_j^{-1}p_i)\,(\sigma b\sigma)\,(p_j^{-1}p_i)^{-1}=(b_i)_0\in A\qquad(i\ne j).
 \end{equation}
 \begin{figure}[!ht]\centering
-\begin{tikzpicture}[x=.8cm,y=.44cm,font=\small]
-\draw (0,0) rectangle (8,1); \node[left] at (0,.5) {$\sa T$}; \node at (4,.5) {free space};
-\fill[black!22] (9,0) rectangle (10.6,1); \fill[black!8] (12.2,0) rectangle (13.8,1);
-\draw (9,0) rectangle (17,1); \node[right] at (17,.5) {$\sd T$};
-\foreach \k in {10.6,12.2,13.8,15.4} \draw (\k,0)--(\k,1);
-\node at (9.8,.5) {$0:\ x$}; \node at (11.4,.5) {$1:\ X$}; \node at (13,.5) {$2:\ X$}; \node at (14.6,.5) {$3:\ X$}; \node at (16.2,.5) {$\cdots$};
-\fill[black!22] (0,-2.4) rectangle (1,-1.4); \draw (0,-2.4) rectangle (8,-1.4); \node[left] at (0,-1.9) {$\sa T$};
-\fill[black!8] (9,-2.4) rectangle (17,-1.4); \draw (9,-2.4) rectangle (17,-1.4); \node[right] at (17,-1.9) {$\sd T$};
-\node at (13,-1.9) {room $2$ fills all of $\sd T$};
-\foreach \k in {1,2,3,4} \draw (\k,-2.4)--(\k,-1.4);
-\node at (.5,-1.9) {$x$}; \node at (1.5,-1.9) {$X$}; \node at (2.5,-1.9) {$X$}; \node at (3.5,-1.9) {$\cdots$}; \node at (6,-1.9) {free space};
-\draw[->,thick] (13,-.05)--(13,-1.35) node[midway,right] {$p_2^{-1}$};
-\draw[->,thick] (9.8,-.05)--(.5,-1.35);
+\begin{tikzpicture}[x=.98cm,y=1cm,font=\small]
+% before: top row, y from 2.3 to 2.9
+\fill[black!30] (8,2.3) rectangle (9.44,2.9);
+\fill[black!10] (9.44,2.3) rectangle (13.76,2.9);
+\draw (0,2.3) rectangle (7.2,2.9); \foreach \k in {4.8,6} \draw (\k,2.3)--(\k,2.9); \draw[very thick] (0,2.3) rectangle (3.6,2.9);
+\draw (8,2.3) rectangle (15.2,2.9); \foreach \k in {9.44,10.88,12.32,13.76} \draw (\k,2.3)--(\k,2.9);
+\node[left] at (0,2.6) {$\sa T$}; \node[right] at (15.2,2.6) {$\sd T$};
+\node at (1.8,2.6) {free}; \node at (4.2,2.6) {free}; \node at (5.4,2.6) {free}; \node at (6.6,2.6) {$\cdots$};
+\node at (8.72,2.6) {$x$}; \node at (10.16,2.6) {$X$}; \node at (11.6,2.6) {$X$}; \node at (13.04,2.6) {$X$}; \node at (14.48,2.6) {$\cdots$};
+\node[above] at (1.8,2.88) {$\sa0$}; \node[above] at (4.2,2.88) {$\sa1$}; \node[above] at (5.4,2.88) {$\sa2$};
+\node[above] at (8.72,2.88) {room $0$}; \node[above] at (10.16,2.88) {room $1$}; \node[above] at (11.6,2.88) {room $2$}; \node[above] at (13.04,2.88) {room $3$};
+% after: bottom row, y from 0 to .6
+\fill[black!30] (0,0) rectangle (.72,.6); \fill[black!10] (.72,0) rectangle (1.44,.6); \fill[black!10] (2.16,0) rectangle (2.88,.6);
+\fill[black!10] (8,0) rectangle (15.2,.6);
+\draw (0,0) rectangle (7.2,.6); \foreach \k in {.72,1.44,2.16,2.88} \draw (\k,0)--(\k,.6); \foreach \k in {4.8,6} \draw (\k,0)--(\k,.6); \draw[very thick] (0,0) rectangle (3.6,.6);
+\draw (8,0) rectangle (15.2,.6);
+\node[left] at (0,.3) {$\sa T$}; \node[right] at (15.2,.3) {$\sd T$};
+\node at (.36,.3) {$x$}; \node at (1.08,.3) {$X$}; \node at (1.8,.3) {free}; \node at (2.52,.3) {$X$}; \node at (3.24,.3) {$\cdots$};
+\node at (4.2,.3) {free}; \node at (5.4,.3) {free}; \node at (6.6,.3) {$\cdots$}; \node at (11.6,.3) {$X$};
+\node[below] at (.36,.02) {$\sa00$}; \node[below] at (1.08,.02) {$\sa01$}; \node[below] at (1.8,.02) {$\sa02$}; \node[below] at (2.52,.02) {$\sa03$};
+\node[below] at (4.2,.02) {$\sa1$}; \node[below] at (5.4,.02) {$\sa2$};
+% the map
+\draw[densely dashed] (10.88,2.3)--(8,.6) (12.32,2.3)--(15.2,.6);
+\draw[->,very thick] (11.6,2.2)--(11.6,.7) node[midway,right] {$p_2^{-1}$};
+\draw[densely dotted] (0,2.3)--(1.44,.6) (3.6,2.3)--(2.16,.6);
+\draw[->] (8.72,2.25)--(.4,.66); \draw[->] (10.16,2.25)--(1.12,.66); \draw[->] (13.04,2.25)--(2.56,.66);
 \end{tikzpicture}
-\vspace{-4pt}\caption{Lamps and rooms. Room $0$ holds $x$; later, room $j\ge1$ holds a copy $p_jX$ of a list $X$. Under $p_2^{-1}$ room $2$ grows into all of $\sd T$, and the other rooms move into $\sa T$. So if we first empty room $2$, what is left ends up in the other half.}\label{fig}
+\caption{The map $p_2^{-1}$. Room $2$ grows into the whole half $\sd T$ (dashed). Every other room $k$ moves to $\sa0k$, the old part $\sa0$ shrinks into $\sa02$ (dotted), and $\sa1,\sa2,\dots$ stay. Room $0$ holds $x$; later, the rooms $j\ge1$ hold copies $p_jX$ of one list $X$. Then the copy in room $2$ gets a half for itself, and plays against what was in the other rooms, now in the other half (Lemmas \ref{win} and \ref{leave}).}\label{fig}
 \end{figure}
-
-\noindent Let $G$ be the group of all products of $x,\sigma$, elements of $S$, the $p_j$, and their inverses. It contains $w=p_0(\sigma z\sigma)p_0^{-1}=Z_{\text{room }0}$. As $p_0$ fixes $\sd000\cdots$, and $A$ does not touch $\sd T$,
+\hd{The group $G$.} Let $G$ be the group of all products of the finitely many moves in $S$ and $x,\sigma,\theta,\psi_0$; all of these have square $1$. Since $\sigma W_j\sigma$ swaps $\sd0t\leftrightarrow\sd jt$, we have $\psi_j=(\sigma W_j\sigma)\psi_0(\sigma W_j\sigma)$, so $G$ contains every $p_j$. It contains $w=p_0(\sigma z\sigma)p_0^{-1}=Z_{\text{room }0}$. As $p_0$ fixes $\sd000\cdots$, and $A$ does not touch $\sd T$,
 \begin{equation}\label{sign} w\,x=c\,x\,w,\qquad p_0\,x\,p_0^{-1}=x,\qquad x\text{ commutes with }A. \end{equation}
-So $c\in G$. \emph{We show that $G$ cannot be imitated.} This is enough: $G$ is countable, every countable group lies inside a group with two generators (Higman, Neumann and Neumann, 1949), and who imitates a group also imitates every group inside it.
+So $c\in G$, and $c\ne1$, because $c$ changes every state. \emph{We show that $G$ cannot be imitated.}
 
-\hd{Warm-up: no errors.} \emph{If $G$ is mapped to a finite group, respecting products, then $c$ goes to $1$.} We use the same letters for the images. Let $A'=\sigma A\sigma$. By \eqref{room}, $p_iA'p_i^{-1}$ lies inside $p_jAp_j^{-1}$ if $i\ne j$. All these groups have the same finite size, so they are equal: $p_0A'p_0^{-1}=p_2Ap_2^{-1}=p_1A'p_1^{-1}=p_0Ap_0^{-1}$, that is, $A'=A$. So $x$ commutes with $\sigma z\sigma\in A'$. Conjugating by $p_0$, $x$ commutes with $w$, and $c=1$. \emph{The rest of the paper does the same with small errors.} ``Equal size'' becomes a fair game between the two halves, and ``equal'' becomes: the player who never loses cannot tell the difference.
+\hd{Warm-up: no errors.} \emph{Let $\hat g$, $g\in G$, be invertible $d\times d$ matrices with $\hat g\hat k=\widehat{gk}$ exactly. Then $\hat c=1$.} Let $U_j$ be the space of all linear combinations of the matrices of $p_jAp_j^{-1}$, and $V_i$ that of the matrices of $p_i(\sigma A\sigma)p_i^{-1}$. By \eqref{room}, $p_i(\sigma A\sigma)p_i^{-1}$ lies inside $p_jAp_j^{-1}$, so $V_i\subset U_j$, if $i\ne j$. All these spaces are conjugate, so they have the same finite dimension, and $V_i=U_j$ if $i\neq j$. Hence $V_0=U_2=V_1=U_0$. By \eqref{sign}, $x=p_0xp_0^{-1}$ commutes with $p_0Ap_0^{-1}$, so $\hat x$ commutes with $U_0=V_0$, which contains $\hat w$. So $\hat w\hat x=\hat x\hat w$, and $\hat c=1$. \emph{The rest of the paper does the same with small errors.} ``Equal dimension'' becomes a fair game between the two halves, and ``equal'' becomes: the player who never loses cannot tell the difference.
 
-\section{Matrices and lists}
-For a $d\times d$ matrix $m$ let $m^*$ be the transpose with all entries complex conjugated, $\tau(m)$ the average of the diagonal entries, $\ip{u,v}=\tau(u^*v)$ and $\abs m^2=\ip{m,m}$. This is the sum of all $\abs{\text{entry}}^2$, divided by $d$: a matrix is a long vector, and Pythagoras holds. Note $\tau(uv)=\tau(vu)$ and $\abs{m^*}=\abs m$. A matrix $u$ is \emph{unitary} if $u^*u=1$; multiplying by it changes no lengths. A \emph{model} of $G$ is a sequence of choices of unitary matrices $\hat g$, one for each $g\in G$ (the size $d$ may vary along the sequence), such that $\abs{\hat g\hat k-\widehat{gk}}\to0$ for all $g,k\in G$. We write $o(1)$ for errors that tend to $0$ along the sequence while all else named before is fixed; \emph{late} means far enough along.
+\section{Matrices and lists}\label{lists}
+For a $d\times d$ matrix $m$ let $m^*$ be the transpose with all entries complex conjugated, $\tau(m)$ the average of the diagonal entries, $\ip{u,v}=\tau(u^*v)$ and $\abs m^2=\ip{m,m}$. This is the sum of all $\abs{\text{entry}}^2$, divided by $d$: a matrix is a long vector, and Pythagoras holds. Note $\tau(uv)=\tau(vu)$ and $\abs{m^*}=\abs m$. A matrix $u$ is \emph{unitary} if $u^*u=1$; multiplying by it changes no lengths.
+
+\hd{What Theorem \ref{main} says exactly.} A \emph{model} of a countable group $G$ is a sequence of maps $g\mapsto\hat g$ from $G$ to the unitary $d\times d$ matrices (the size $d$ may vary along the sequence) such that $\abs{\hat g\hat k-\widehat{gk}}\to0$ for all $g,k\in G$. (Different elements need not stay different.) The group is \emph{hyperlinear} if it has a model with $\abs{\hat g-1}\not\to0$ for every $g\neq1$. It is \emph{sofic} if, moreover, all $\hat g$ can be permutation matrices; so sofic groups are hyperlinear. Let $\norm m$ be the largest factor by which $m$ stretches a vector. The group is \emph{MF} if there are unitary matrices $\hat g$ as above with $\norm{\hat g\hat k-\widehat{gk}}\to0$ for all $g,k$ and $\norm{\hat g-1}\not\to0$ for every $g\ne1$. The usual definitions, in the form of \cite[Theorems 3.5 and 3.6]{Pestov} and \cite[Definition 2.7]{CDE}, give at least this much (Detail B), so a group that fails here fails there.
 \begin{theorem}\label{minus}
-$G$ has no model with $\hat c=-1$ throughout.
+The group $G$ of Section 1 has no model with $\hat c=-1$ throughout.
 \end{theorem}
-\noindent This implies Theorem \ref{main}: if $G$ could be imitated, keeping only the vectors $v$ with $\hat cv=-v$ would give such a model (Detail A). \emph{From now on fix a model with $\hat c=-1$.} So $\hat w\hat x=-\hat x\hat w+o(1)$, which by itself is easy, as for $\hat w=\left(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\right)$, $\hat x=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$. We may take $\hat\sigma^2=\hat x^2=1$ exactly, so that $\hat\sigma^*=\hat\sigma$, $\hat x^*=\hat x$: move their eigenvalues to the nearest of $\pm1$.
+\noindent This implies Theorem \ref{main}: if $G$ could be imitated, keeping only the vectors $v$ with $\hat cv=-v$ would give such a model (Detail B). \emph{From now on fix a model of $G$ with $\hat c=-1$.} If $g^2=1$, we may and do take $\hat g=\hat g^*=\hat g^{-1}$ exactly (a small change, Detail B). A quantity is called $o(1)$ if it tends to $0$ along the model. It may depend on the finitely many elements of $G$ in question, so also on constants chosen before, but \emph{never on the list} to which they are applied, nor on its length. \emph{Late} means: from some term of the model on.
 
-\hd{Lists.} A \emph{list} $Z=(z_1,\dots,z_k)$ consists of $d\times d$ matrices, and $\abs Z^2=\sum\abs{z_i}^2$. It is \emph{full} if $\sum z_iz_i^*=\sum z_i^*z_i=1$, and \emph{bounded} if both sums are $\le1$ (no eigenvalue above $1$). The product $YZ$ lists all $y_iz_j$. A \emph{mixture} puts lists one after another, each multiplied by the square root of its probability. Products and mixtures of full (bounded) lists are full (bounded): $\sum y_iz_jz_j^*y_i^*=\sum y_iy_i^*=1$. Averages of bounded lists of equal length are bounded, as the square of an average is at most the average of the squares. If $Y$ is bounded, $\abs{YZ}\le\abs Z$ and $\abs{ZY}\le\abs Z$; so in a product of bounded lists the errors of the factors just add up.
+\hd{Lists.} In the warm-up we compared the dimensions of spaces. Now we compare \emph{lists} $Z=(z_1,\dots,z_k)$ of $d\times d$ matrices: how finely are they cut? Let $\abs Z^2=\sum\abs{z_i}^2$. A list is \emph{full} if $\sum z_iz_i^*=\sum z_i^*z_i=1$, and \emph{bounded} if both sums are $\le1$ (no eigenvalue above $1$), as for a part of a full list. One unitary matrix alone is a full list. The product $YZ$ lists all $y_iz_j$. Given lists and probabilities with sum $1$, the \emph{mixture} puts the lists one after another, each multiplied by the square root of its probability. Products and mixtures of full (bounded) lists are full (bounded): $\sum y_iz_jz_j^*y_i^*=\sum y_iy_i^*=1$. Averages of bounded lists of equal length are bounded, as the square of an average is at most the average of the squares. If $Y$ is bounded, then $\abs{YZ}\le\abs Z$ and $\abs{ZY}\le\abs Z$; so in a product of bounded lists the errors of the factors just add up, as $YZ-Y'Z'=(Y-Y')Z+Y'(Z-Z')$.
 
-\hd{Moves act on lists.} Let $gZ$ be the list of all $\hat gz_i\hat g^{-1}$. A word acts through the matrices of its letters, one after another, and an inverse letter through the inverse matrix. For unitary $u,v$ and bounded $Z$ we have $\abs{uZu^{-1}-vZv^{-1}}\le2\abs{u-v}$ (change one factor at a time), \emph{however long $Z$ is}. So if two words are the same element of $G$, they move $Z$ to the same place up to $o(1)$, with the same $o(1)$ for all bounded lists. We also apply averages: $\frac12(1+s)Z$ is the average of $Z$ and $sZ$, member by member. If $s^2=1$, then $\frac12(1+s)Z$ and $\frac12(1-s)Z$ are, up to $o(1)$, the parts of $Z$ on which $s$ acts as $+1$ and as $-1$, and they are perpendicular.
+\hd{Pieces.} We want to cut a list into perpendicular pieces. To \emph{rotate} a list $X=(x_k)$ is to replace it by the list of all $\sum_ku_{ik}x_k$, with $(u_{ik})$ unitary; zeros may be added before and left out after. For example, $\frac1{\sqrt2}(1,m)$ with $m=\left(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\right)$ can be rotated to $\left(\begin{smallmatrix}1&0\\0&0\end{smallmatrix}\right),\left(\begin{smallmatrix}0&0\\0&1\end{smallmatrix}\right)$. Rotating changes neither $\abs X$ nor $\sum x_kx_k^*$ nor $\sum x_k^*x_k$. Call $X$ \emph{symmetric} if the list $X^*=(x_k^*)$ is a rotation of $X$. \emph{A symmetric list can be rotated so that its members $v_h\ne0$ are perpendicular to each other and $v_h=v_h^*$} (Detail C). These are the \emph{pieces} of $X$, at most $d^2$ of them, and $a_h=\abs{v_h}^2$ are their \emph{sizes}. If $X$ is full, then $\sum v_h^2=1$, and the sizes add up to $1$.
 
-The \emph{energy} of $Z$ is defined by $E(Z)^2=\sum_{s\in S}\abs{sZ-Z}^2$. A word $b$ of length $\ell$ in $S$ moves $Z$ little: $\abs{bZ-Z}\le\ell E(Z)+o(1)$. \emph{Small energy means that $Z$ almost commutes with the programs on $\sa T$, as $x$ does. Picture such a $Z$ as living in the half $\sd T$. Then $p_jZ$ lives in room $j$, and $\sigma Z$ in $\sa T$.} The next lemma makes a list much calmer for all copies $s_0$, and hardly moves it.
-\begin{lemma}[Copies are free]\label{smooth}
-For every $\rho>0$ there are an average $\Lambda$ of finitely many elements of $A$ and a constant $K_\Lambda$ such that for all bounded $Z$
-\[ \abs{s_0\Lambda Z-\Lambda Z}\le\rho E(Z)+o(1)\quad(s\in S),\qquad \abs{\Lambda Z-Z}\le K_\Lambda E(Z)+o(1). \]
-\end{lemma}
-\begin{proof}
-Let $K$ bound the lengths of the words $s_\N$, $s\in S$; it depends on $S$ only. Fix $s\in S$ and any $N$. The $N+1$ moves $s_0,\dots,s_{N-1}$ and $s_{\{N,N+1,\dots\}}$ lie in $A$, commute, have square $1$, and have product $s_\N$. So up to $o(1)$ they split $Z$ into perpendicular parts, one for each pattern of signs. For $j<N$ let $P_j^s$ be the product of $\frac12(1+r)$ over the $N$ moves $r\ne s_j$ among them. Then $P_j^s\frac12(1-s_j)Z$ is the part on which $s_j$ acts as $-1$ and all the others as $+1$; there $s_\N$ acts as $-1$, so $1-s_\N$ as $2$. For different $j$ these are different parts, so by Pythagoras
-\[ \sum_{j<N}\abs{P_j^s(1-s_j)Z}^2=\sum_{j<N}\abs{P_j^s\tfrac{1-s_j}2(1-s_\N)Z}^2+o(1)\le\abs{(1-s_\N)Z}^2+o(1)\le K^2E(Z)^2+o(1): \]
-\emph{$N$ copies together cost no more than the single move $s_\N$.} Let $\Lambda=\av_{j<N}W_jP_j^s$. As $s_0W_j=W_js_j$, and $s_j$ commutes with $P_j^s$, which involves only the other copies, Cauchy--Schwarz gives
-\[ \abs{(1-s_0)\Lambda Z}\le\av_{j<N}\abs{P_j^s(1-s_j)Z}+o(1)\le\tfrac{K}{\sqrt N}E(Z)+o(1). \]
-The second claim holds as each term of $\Lambda$ is a word in $S$. Detail B finds one $\Lambda$ for all $s\in S$ at once.
-\end{proof}
+\hd{Plan.} We define a score $m_Y(H)$ between two lists; it is $\frac12$ if they are equally fine. From the model we shall build a full symmetric list $Y$, and hide $x$ in a second list $H$. Sections \ref{score} and \ref{hidden} are about matrices of any size, without the group: because $w$ sees the sign, $m_Y(H)\ge\frac12+\frac1{400}$. Sections \ref{free} and \ref{end} use the group: because of a fair game, $m_Y(H)<\frac12+\frac1{1000}$. This is the contradiction.
 
-\section{A fair game}
-\hd{Pieces.} To \emph{rotate} a list $X=(x_k)$ is to replace it by the list of all $\sum_ku_{ik}x_k$, with $(u_{ik})$ unitary; zeros may be added first. This changes neither $\abs X$ nor $E(X)$, nor whether $X$ is bounded or full. For example, with $e_{11}=\left(\begin{smallmatrix}1&0\\0&0\end{smallmatrix}\right)$, $e_{12}=\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$ and so on, take the full lists
-\[ X_1=\tfrac1{\sqrt2}(1,\hat w),\qquad X_2=(e_{11},e_{22}),\qquad X_3=(e_{12},e_{21}). \]
-$X_2=\big(\frac1{\sqrt2}(\frac1{\sqrt2}+\frac{\hat w}{\sqrt2}),\frac1{\sqrt2}(\frac1{\sqrt2}-\frac{\hat w}{\sqrt2})\big)$ is a rotation of $X_1$. The list $X_3$ is not, but it can be rotated to $\frac1{\sqrt2}(e_{12}+e_{21},\,ie_{12}-ie_{21})$, whose members satisfy $v=v^*$. This works because taking $*$ only swaps the members of $X_3$.
-
-Two lists are rotations of each other exactly if they have the same $C_X(u)=\sum_kx_k\ip{x_k,u}$, a symmetric linear map on matrices. The eigenvectors of $C_X$, scaled so that $\abs v^2$ is the eigenvalue, are perpendicular and form a rotation of $X$. Call $X$ \emph{symmetric} if $X^*=(x_k^*)$ is a rotation of $X$. Then $C_X(u^*)=C_X(u)^*$, so the eigenvectors can be chosen with $v=v^*$. So \emph{a symmetric list can be rotated to perpendicular matrices $v_h=v_h^*\ne0$}, its \emph{pieces}; their \emph{sizes} are $a_h=\abs{v_h}^2$. If $X$ is full, the sizes add up to $1$.
-
-\hd{The score.} Let $X$ be full and symmetric with pieces $v_h$ of size $a_h$, and $D$ any list. From $u\in D$ one has to guess all products $uv_h$ by linear rules $F_h$. The perfect rule $F_h(u)=uv_h$ is allowed, but large rules cost too:
-\[ m_X(D)=\min_F\sum_h\Big(\sum_{u\in D}\abs{F_h(u)-uv_h}^2+a_h\abs{F_h}^2\Big),\qquad \abs{F_h}^2=\sum_e\abs{F_h(e)}^2\quad(e\text{ in an orthonormal basis}). \]
-Rotating $D$ changes nothing. Let $D$ consist of perpendicular $d_i\neq0$ with $\abs{d_i}^2=a'_i$. Then each pair $i,h$ can be treated alone: $y=F_h(d_i)$ costs $\abs{y-d_iv_h}^2+\frac{a_h}{a'_i}\abs y^2$, a parabola in $y$. So the best rule and its cost are
+\section{The score}\label{score}
+One player has a full symmetric list $X$ with pieces $v_h$ of size $a_h$, the other a list $D$. From $u\in D$ one has to guess all products $uv_h$ by linear rules $F_h$. The perfect rule $F_h(u)=uv_h$ is allowed, but large rules cost too:
+\[ m_X(D)=\min_F\sum_h\Big(\sum_{u\in D}\abs{F_h(u)-uv_h}^2+a_h\abs{F_h}^2\Big), \]
+where $\abs{F_h}^2=\sum_e\abs{F_h(e)}^2$, with $e$ running through an orthonormal basis of the space of matrices. The pieces are unique up to rotations among pieces of equal size; rotating the rules $F_h$ in the same way shows that the score does not depend on this choice. Rotating $D$ changes nothing either. Let $D$ consist of perpendicular $d_i\neq0$ with $\abs{d_i}^2=a'_i$. Then each pair $i,h$ can be treated alone: $y=F_h(d_i)$ costs $\abs{y-d_iv_h}^2+\frac{a_h}{a'_i}\abs y^2$, a parabola in $y$. So the best rule and its cost are
 \begin{equation}\label{fit}
  F_h(d_i)=\frac{a'_i}{a_h+a'_i}\,d_iv_h,\quad F_h(u)=0\text{ if }u\perp\text{all }d_i,\qquad m_X(D)=\sum_{i,h}\frac{a_h}{a_h+a'_i}\abs{d_iv_h}^2 .
 \end{equation}
-\emph{A low score means that $X$ is cut into finer pieces than $D$.} For example, the list $(1)$ has one piece of size $1$, and $X_1$ has two of size $\frac12$; so $m_{X_1}((1))=\frac13$ and $m_{(1)}(X_1)=\frac23$.
-\begin{itemize}\itemsep-2pt\topsep1pt
-\item[(a)] $m_{gX}(gD)=m_X(D)$ for $g\in G$.
-\item[(b)] If $D$ is full and symmetric too, $m_X(D)+m_D(X)=1$, since $\abs{d_iv_h}=\abs{(d_iv_h)^*}=\abs{v_hd_i}$ and $\sum_{i,h}\abs{d_iv_h}^2=1$. In particular $m_X(X)=\frac12$.
+If $D$ is full too, the weights $\abs{d_iv_h}^2$ add up to $1$. So the score is an average of the numbers $\frac{a_h}{a_h+a'_i}$: \emph{it is small if $X$ has the smaller pieces.} We say that $X$ \emph{beats} $D$ if $m_X(D)<\frac12$. For example, the list above has two pieces of size $\frac12$ and beats the list with the single member $1$: the score is $\frac13$, and the other way round $\frac23$.
+\begin{itemize}
+\item[(a)] $m_{uXu^{-1}}(uDu^{-1})=m_X(D)$ for a unitary matrix $u$, where $uXu^{-1}$ is the list of all $ux_ku^{-1}$.
+\item[(b)] If $D$ is full and symmetric too, $m_X(D)+m_D(X)=1$, since $\abs{d_iv_h}=\abs{(d_iv_h)^*}=\abs{v_hd_i}$. In particular $m_X(X)=\frac12$.
 \item[(c)] For a fixed rule, the cost of a mixture in the place of $D$ is the average cost. So its score is at least the average score: one rule must serve all. By (b), for a mixture in the place of $X$ the score is \emph{at most} the average score, if $D$ is full and symmetric.
-\item[(d)] $\abs{m_X(D)-m_X(D')}\le2\abs{D-D'}$ if $\abs D,\abs{D'}\le1$ and $D,D'$ have the same length (Detail C).
+\item[(d)] $\abs{m_X(D)-m_X(D')}\le2\abs{D-D'}$ if $\abs D,\abs{D'}\le1$ and $D,D'$ have the same length (Detail D).
 \end{itemize}
 
-\hd{The winner.} For $\alpha>0$ let $\GG$ be the set of full symmetric lists $X$ with $E(X)\le\alpha$. The list $(1)$ is in $\GG$, mixtures of members are members, and the maps $C_X$, $X\in\GG$, form a closed bounded set: ``full'', ``symmetric'' and $E(X)^2\le\alpha^2$ are linear conditions on $C_X$, which has no negative eigenvalue and trace $1$, and every such map is a $C_X$. The opponent's list $D$ is first moved to the other half:
-\begin{lemma}\label{win}
-At each term of the model there is $X\in\GG$ with $m_X(\sigma D)\le\frac12$ for all $D\in\GG$.
-\end{lemma}
+\section{A hidden sign is noticed}\label{hidden}
+\begin{proposition}\label{notice}
+Let $w$ and $x=x^*$ be unitary $d\times d$ matrices, of any size $d$, and let $Y$ be a full symmetric list, with
+\[ \abs{wYw^{-1}-Y}\le\tfrac1{300}\qquad\text{and}\qquad\abs{wx+xw}\le\tfrac1{300}. \]
+Let $H$ be the mixture of $Y$, $YxY$ and $YYY$ with equal probabilities. Then $m_Y(H)\ge\frac12+\frac1{400}$.
+\end{proposition}
+\noindent Recall $m_Y(Y)=\frac12$. \emph{Why $H$ costs more: a good rule for $H$ must treat products with and without the hidden $x$ alike. As $w$ sees the sign, that forces the rule to be tiny. But a tiny rule cannot guess well.}
 \begin{proof}
-Put $f(X,D)=m_X(\sigma D)-\frac12$. By (a), (b) and $\hat\sigma^2=1$ we have $f(D,X)=-f(X,D)$: the game is fair. By (b) and (d), $f$ is continuous.
+Let $v_h$ be the pieces of $Y$, of size $a_h$. Rotating $Y$ rotates $wYw^{-1}-Y$ in the same way, so we may take $Y=(v_h)$. Put $q_{ih}=a_i/(a_i+a_h)$, so $q_{ih}+q_{hi}=1$. By \eqref{fit} the best rule for guessing $uv_h$, $u\in Y$, is $F_h(v_i)=q_{ih}v_iv_h$, and $F_h=0$ on what is perpendicular to all $v_i$. Let $B$ be the best rule for $u\in H$. The size of a rule $\Phi$ is $\norm\Phi$ with $\norm\Phi^2=\sum_ha_h\abs{\Phi_h}^2$; for a family of rules we add up the squares.
 
-\smallskip
-\centerline{\fbox{\emph{Here, and only here, we use that the matrices have finite size:}}}
-\smallskip\noindent
-a closed bounded set in a space of finite dimension is compact, so it is enough to find $X$ that is not beaten by finitely many given $D_1,\dots,D_r$. (For infinite matrices the game can be like ``name the larger number'', where nobody wins.) Let $X$ minimize $\sum_i\lambda_i^2$, where $\lambda_i=\max(0,f(X,D_i))$. Suppose the minimum is not $0$, and let $X'$ be the mixture of the $D_i$ with probabilities proportional to $\lambda_i$. Mixing a little of $X'$ into $X$ does not lower the sum. Differentiating, and using (c) for mixtures of $X$'s, $\sum\lambda_if(X',D_i)\ge\sum\lambda_if(X,D_i)=\sum\lambda_i^2>0$. But by (c) for mixtures of $D$'s the left side is at most $(\sum\lambda_i)f(X',X')=0$.
-\end{proof}
-
-\section{Leave one room out}
-Products of lists living in rooms other than room $i$ are fair opponents for a list in room $i$ (Figure \ref{fig}):
-\begin{lemma}\label{leave}
-For every $n\ge2$ there is $\alpha>0$ such that at every late term of the model, for $X\in\GG$ and $1\le i\le n$:
-\begin{itemize}\itemsep-2pt\topsep1pt
-\item[\textup{(i)}] $\abs{w\,p_iX-p_iX}\le1/n$.
-\item[\textup{(ii)}] Let $\Delta$ be a symmetric mixture of products of at most three factors, each of them $\hat x$ or $p_jX$ with $1\le j\le n$, $j\neq i$. Then $p_i^{-1}\Delta$ is, up to rotation, within $1/n$ of $\sigma D$ for some $D\in\GG$.
-\end{itemize}
-\end{lemma}
-\begin{proof}
-By \eqref{room} for the rooms $0$ and $i$, $p_i^{-1}wp_i=(z_0)_0\in A$, so (i) holds for small $\alpha$. In (ii), the one-member list $(\hat x)$ is $p_0(\hat x)$ up to $o(1)$, and it belongs to $\GG$ at late terms, since $\hat x^*=\hat x$ and $x$ commutes with $A$. So all factors have the form $p_jX'$ with $X'\in\GG$, $0\le j\le n$, $j\ne i$. Replace $X'$ by $\Lambda X'$, with $\Lambda$ from Lemma \ref{smooth} for a small $\rho$. This moves $p_i^{-1}p_jX'$ by at most $K_\Lambda\alpha+o(1)$. By \eqref{room}, $\sigma s\sigma$ moves the new list $p_i^{-1}p_j\Lambda X'$ as much as $(s_i)_0$ moves $\Lambda X'$, up to $o(1)$. If $K(n)$ bounds the lengths of the words $s_i$, $s\in S$, $i\le n$, then $(s_i)_0$ is a word of length at most $K(n)$ in the $r_0$, $r\in S$; so this is at most $K(n)\rho\alpha+o(1)$. Doing this in every factor we get a bounded list $\Delta'$ with
-\[ \abs{p_i^{-1}\Delta-\Delta'}\le3K_\Lambda\alpha+o(1),\qquad E(\sigma\Delta')\le3\sqrt{\abs S}\,K(n)\,\rho\,\alpha+o(1). \]
-\emph{The energy is again below $\alpha$, however large $K(n)$ is, because $\rho$ is ours to choose.} Detail D makes $\Delta'$ symmetric and full by adding one small matrix.
-\end{proof}
-\noindent\emph{Order of the choices} (some letters are from Details B and D)\emph{:} $S$, which fixes $K$; then $n$, which fixes $K(n)$, $\eta$ and $K''(n)$; then $\rho$; then $N$, which fixes $K'(N)$; then $q$, which fixes $\Lambda$ and $K_\Lambda$; then $\alpha$; then the term of the model; last $X$. Each depends only on the earlier ones. The words for the copies $s_j$, $j<N$, may be long, but $N$ is fixed before the errors go to $0$.
-
-\section{The winner cannot see the sign}
-Given $n\ge2$ take $\alpha$ from Lemma \ref{leave}, a late term of the model, and the winner $X$ from Lemma \ref{win}. Let $Y$ be the mixture of $p_1X,\dots,p_nX$ with equal probabilities, and $D$ the mixture of $Y$, $Y\hat xY$ and $YYY$ with equal probabilities. Both are full and symmetric (reverse the order of the factors). Below, $f\approx g$ means: the sum of $\abs{f-g}^2$ over all free indices is at most some $\delta_n$, and $\delta_n\to0$ as $n\to\infty$. \emph{Plan: $D$ does not beat $Y$, so the best rule for $D$ treats products with and without $\hat x$ alike. That forces it to be tiny. But a tiny rule cannot guess well.}
-
-\hd{Step 1. $D$ does not beat $Y$: $m_Y(D)\le\frac12+\eps_n$ with $\eps_n\to0$.} Delete $p_iX$ from $Y$, renormalize, and form $D^{(i)}$ in the same way. This changes $Y$ by at most $\sqrt{2/n}$, so $D$ by at most $3\sqrt{2/n}$. By (a), (d) and Lemmas \ref{win} and \ref{leave}, $m_{p_iX}(D^{(i)})=m_X(p_i^{-1}D^{(i)})\le\frac12+\frac2n$. So $m_{p_iX}(D)\le\frac12+\frac2n+6\sqrt{2/n}$ for every $i$. As $Y$ is the mixture of the $p_iX$, (c) gives the claim.
-
-\hd{Step 2. A hidden front factor costs nothing.} Now let $v_h,a_h$ belong to $Y$. Put $q_{ih}=a_i/(a_i+a_h)$, so $q_{ih}+q_{hi}=1$. By \eqref{fit} the best rule for guessing $uv_h$, $u\in Y$, is $F_h(v_i)=q_{ih}v_iv_h$. Let $B$ be the best rule for $u\in D$. Up to the factor $1/\sqrt3$, $D$ consists of all $\ph v_i$ with a front factor $\ph$ in one of the three full lists $(1)$, $(v_l\hat x)_l$, $(v_lv_j)_{l,j}$. If you are \emph{told} $\ph$, you can take it off, use $F_h$, and put it back; this costs $\frac12$. The rule $B$ is not told $\ph$, and costs hardly more. So it is almost the same rule: with $L_\ph$ for left multiplication by $\ph$,
+\hd{Step 1. A hidden front factor.} Up to a rotation and the factor $1/\sqrt3$, $H$ consists of all $\ph v_i$ with a front factor $\ph$ in one of the three full lists $(1)$, $(v_lx)_l$, $(v_lv_j)_{l,j}$. If you are \emph{told} $\ph$, you can answer $\ph F_h(v_i)$; this costs $\frac12$. The rule $B$ is not told $\ph$. If it costs hardly more, it must be almost the same rule: with $L_\ph$ for left multiplication by $\ph$,
 \begin{equation}\label{hide}
-\sum_{\ph,h}\Big(\sum_i\abs{B_h(\ph v_i)-\ph F_h(v_i)}^2+a_h\abs{B_hL_\ph-L_\ph F_h}^2\Big)=3\big(m_Y(D)-\tfrac12\big)\le3\eps_n .
+\sum_{\ph}\Big(\sum_{i,h}\abs{B_h(\ph v_i)-\ph F_h(v_i)}^2+\norm{BL_\ph-L_\ph F}^2\Big)=3\big(m_Y(H)-\tfrac12\big).
 \end{equation}
-This is Pythagoras: for a sum of squares, the excess over the minimum is the sum of the squares of the changes (Detail E).
+This is Pythagoras: for a sum of squares, the excess over the minimum is the sum of the squares of the changes (Detail E). Let $\beta^2,\gamma^2,\kappa^2$ be the parts of the left side that belong to the three lists of $\ph$, in this order.
 
-\hd{Step 3. The rules are tiny: $\sqrt{a_h}\,F_h\approx0$ and $\sqrt{a_h}\,B_h\approx0$.} On the orthonormal $v_i/\sqrt{a_i}$ the values of $\sqrt{a_h}F_h$ are $\frac{\sqrt{a_ia_h}}{a_i+a_h}v_iv_h$, with coefficients at most $\frac12$; perpendicular to all $v_i$ it is $0$. By \eqref{hide} for $\ph=1$ and for $\ph=v_l\hat x$,
-\[ \sqrt{a_h}\,F_hL_\ph\approx\sqrt{a_h}\,B_hL_\ph\approx L_\ph\sqrt{a_h}\,F_h\qquad(\ph=v_l\hat x). \]
-Keep the inputs and conjugate only the \emph{outputs} of both sides by $\hat w$. By Lemma \ref{leave}(i) this hardly changes the $v_i$. So it hardly changes the outputs $v_iv_h$ of $F_h$, nor those of the left side, which is $F_h$ with other inputs (use $\sum\ph\ph^*=1$). But the outputs of the right side are multiples of $v_l\,\hat x\,v_iv_h$, and they change their sign, because $\hat w\hat x=-\hat x\hat w+o(1)$; this $o(1)$ is harmless however many outputs there are, as the values of $\sqrt{a_h}F_h$ form a bounded list. So both sides are $\approx0$. As $\sum\ph^*\ph=1$, $\sqrt{a_h}F_h\approx0$, and by \eqref{hide} for $\ph=1$ also $\sqrt{a_h}B_h\approx0$.
+\hd{Step 2. The rule $F$ is small: $\norm F\le(\beta+\gamma+\frac1{100})/\sqrt2$.} Let $\ph$ run through $(v_lx)_l$. We compare the two families of rules
+\[ {\mathcal M}=(FL_\ph)_\ph,\qquad {\mathcal M}'=(L_\ph F)_\ph;\qquad \norm {\mathcal M}=\norm{{\mathcal M}'}=\norm F,\ \text{ as }\textstyle\sum\ph\ph^*=\sum\ph^*\ph=1. \]
+By \eqref{hide} for $\ph=1$, $\norm{F-B}\le\beta$, so $\norm{(FL_\ph)_\ph-(BL_\ph)_\ph}\le\beta$; and $\norm{(BL_\ph)_\ph-(L_\ph F)_\ph}\le\gamma$. Hence $\norm{{\mathcal M}-{\mathcal M}'}\le\beta+\gamma$. Now replace every output $y$ of these rules by $wyw^{-1}$. \emph{This hardly changes ${\mathcal M}$, but turns ${\mathcal M}'$ almost into $-{\mathcal M}'$}, because the outputs of ${\mathcal M}$ are combinations of products $v_iv_h$, and those of ${\mathcal M}'$ of products $v_l\,x\,v_iv_h$. More exactly, ${\mathcal M}$ changes by at most $\frac1{300}$, and ${\mathcal M}'$ becomes $-{\mathcal M}'$ with an error of at most $\frac2{300}$ (Detail F). So $\norm{{\mathcal M}+{\mathcal M}'}\le\norm{{\mathcal M}-{\mathcal M}'}+\frac3{300}$, and by the parallelogram law
+\[ 2\norm F^2=\norm {\mathcal M}^2+\norm{{\mathcal M}'}^2=\tfrac12\big(\norm{{\mathcal M}-{\mathcal M}'}^2+\norm{{\mathcal M}+{\mathcal M}'}^2\big)\le\big(\beta+\gamma+\tfrac1{100}\big)^2 . \]
 
-\hd{Step 4. So tiny a rule cannot guess well.} By \eqref{hide} for $\ph=v_lv_j$ we have $B_h(v_lv_jv_i)\approx q_{ih}\,v_lv_jv_iv_h$. For every matrix $u$ and every $h$, since $\ip{u,v_lv_jv_i}=\ip{uv_iv_j,v_l}$, the $v_l/\sqrt{a_l}$ are orthonormal, and $q_{hl}^2a_l=a_h\,\frac{a_ha_l}{(a_h+a_l)^2}\le\frac{a_h}4$,
+\hd{Step 3. So small a rule cannot guess well: $\frac14\le\norm B+2\kappa$.} \emph{First aim:}
+\begin{equation}\label{aim}
+t\le\tfrac12\norm B+\kappa,\qquad\text{where } t^2=\sum_{l,j,i,h}q_{hl}^2q_{ih}^2\abs{v_lv_jv_iv_h}^2 .
+\end{equation}
+Fix $h$ and a matrix $u$. We have $\ip{u,v_lv_jv_i}=\ip{uv_iv_j,v_l}$, the $v_l/\sqrt{a_l}$ are orthonormal, and $q_{hl}^2a_l=a_h\,\frac{a_ha_l}{(a_h+a_l)^2}\le\frac{a_h}4$. So
 \[ \sum_{l,j,i}q_{hl}^2\abs{\ip{u,v_lv_jv_i}}^2\le\frac{a_h}4\sum_{j,i}\abs{uv_iv_j}^2=\frac{a_h}4\abs u^2 . \]
-Each entry of $B_h(m)$ is $\ip{u,m}$ for a fixed $u$. Adding up over the entries, $\sum_{l,j,i}q_{hl}^2\abs{B_h(v_lv_jv_i)}^2\le\frac{a_h}4\abs{B_h}^2$, and so $q_{hl}q_{ih}\,v_lv_jv_iv_h\approx0$ by Step 3. Think of $v_lv_jv_iv_h$ as a path $l-j-i-h$. Taking $*$ reads it backwards, as $h-i-j-l$; so also $q_{lh}q_{jl}\,v_lv_jv_iv_h\approx0$ (rename $l\leftrightarrow h$, $j\leftrightarrow i$). Multiply the first by $q_{jl}\le1$, the second by $q_{ih}\le1$, and add: as $q_{hl}+q_{lh}=1$, we get $q_{jl}q_{ih}\,v_lv_jv_iv_h\approx0$. But for $Q=\sum_{i,h}q_{ih}^2\,v_iv_h^2v_i$
-\[ \sum_{l,j,i,h}q_{jl}^2q_{ih}^2\abs{v_lv_jv_iv_h}^2=\tau(Q^2)\ge\tau(Q)^2,\qquad
- \tau(Q)=\sum_{i,h}\frac{q_{ih}^2+q_{hi}^2}2\abs{v_iv_h}^2\ge\frac14\sum_{i,h}\abs{v_iv_h}^2=\frac14 . \]
-So $\frac1{16}\le\delta_n$ for every $n$, although $\delta_n\to0$. This contradiction proves Theorem \ref{minus}, and with it Theorem \ref{main}.\qed
+As $B_h$ is linear, $\ip{f,B_h(m)}=\ip{B_h^*f,m}$. Take $u=B_h^*f$ and add up over an orthonormal basis of matrices $f$; then add up over $h$:
+\[ \sum_{l,j,i}q_{hl}^2\abs{B_h(v_lv_jv_i)}^2\le\frac{a_h}4\abs{B_h}^2,\qquad \sum_{l,j,i,h}q_{hl}^2\abs{B_h(v_lv_jv_i)}^2\le\frac14\norm B^2 . \]
+By \eqref{hide} for $\ph=v_lv_j$, the matrices $B_h(v_lv_jv_i)-q_{ih}\,v_lv_jv_iv_h$ have squares with sum at most $\kappa^2$. Multiplying them by $q_{hl}\le1$, we get \eqref{aim}.
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=stealth]
+\newcommand{\sq}[1]{\node[circle,draw,inner sep=0pt,minimum size=15pt] (l) at (0,1.5) {$l$};
+ \node[circle,draw,inner sep=0pt,minimum size=15pt] (j) at (0,0) {$j$};
+ \node[circle,draw,inner sep=0pt,minimum size=15pt] (i) at (2.6,0) {$i$};
+ \node[circle,draw,inner sep=0pt,minimum size=15pt] (h) at (2.6,1.5) {$h$};
+ \draw (j)--(i); \node at (1.3,-.75) {#1};}
+\begin{scope}
+\sq{forwards, times $q_{jl}$: small}
+\draw[->,very thick] (i)--(h) node[midway,right] {$q_{ih}$}; \draw[->,very thick] (h)--(l) node[midway,above] {$q_{hl}$};
+\draw[->,densely dashed] (j)--(l) node[midway,left] {$q_{jl}$};
+\end{scope}
+\node at (4.25,.75) {\Large$+$};
+\begin{scope}[xshift=5.9cm]
+\sq{backwards, times $q_{ih}$: small}
+\draw[->,very thick] (j)--(l) node[midway,left] {$q_{jl}$}; \draw[->,very thick] (l)--(h) node[midway,above] {$q_{lh}$};
+\draw[->,densely dashed] (i)--(h) node[midway,right] {$q_{ih}$};
+\end{scope}
+\node at (10.15,.75) {\Large$=$};
+\begin{scope}[xshift=11.8cm]
+\sq{so this is small too}
+\draw[->,very thick] (j)--(l) node[midway,left] {$q_{jl}$}; \draw[->,very thick] (i)--(h) node[midway,right] {$q_{ih}$};
+\draw[densely dotted] (l)--(h) node[midway,above] {$q_{hl}+q_{lh}=1$};
+\end{scope}
+\end{tikzpicture}
+\caption{Step 3. Each square stands for the products $v_lv_jv_iv_h$, multiplied by the numbers at its arrows; an arrow from $i$ to $h$ carries $q_{ih}=a_i/(a_i+a_h)$. The thick arrows on the left are the first aim; those in the middle are the same, read backwards. The dashed factors, at most $1$, are put in by hand. The edge between $h$ and $l$ is used once in each direction and drops out of the sum.}\label{figpath}
+\end{figure}
+Think of $v_lv_jv_iv_h$ as a path $l,j,i,h$ (Figure \ref{figpath}). Taking $*$ reads it backwards, as $h,i,j,l$, and does not change its length. So \eqref{aim} also holds with $q_{lh}q_{jl}$ in place of $q_{hl}q_{ih}$ (rename $l\leftrightarrow h$, $j\leftrightarrow i$). As $q_{hl}+q_{lh}=1$ and all $q\le1$, we have $q_{jl}q_{ih}\le q_{hl}q_{ih}+q_{lh}q_{jl}$. So by the triangle inequality
+\[ \Big(\sum_{l,j,i,h}q_{jl}^2q_{ih}^2\abs{v_lv_jv_iv_h}^2\Big)^{1/2}\le2t . \]
+But the left side is not small. Put $Q=\sum_{i,h}q_{ih}^2\,v_iv_h^2v_i$. Since $\abs{v_lv_jv_iv_h}^2=\tau(v_jv_l^2v_j\cdot v_iv_h^2v_i)$, its square is
+\[ \tau(Q^2)\ge\tau(Q)^2,\qquad
+ \tau(Q)=\sum_{i,h}q_{ih}^2\abs{v_iv_h}^2=\sum_{i,h}\frac{q_{ih}^2+q_{hi}^2}2\abs{v_iv_h}^2\ge\frac14\sum_{i,h}\abs{v_iv_h}^2=\frac14 , \]
+as $\abs{v_iv_h}=\abs{v_hv_i}$ and $q^2+(1-q)^2\ge\frac12$. So $\frac14\le2t\le\norm B+2\kappa$.
+
+\hd{Conclusion.} As $\norm B\le\norm F+\beta$, Steps 2 and 3 give
+\[ \tfrac14-\tfrac1{100\sqrt2}\le\big(1+\tfrac1{\sqrt2}\big)\beta+\tfrac1{\sqrt2}\gamma+2\kappa . \]
+The left side is more than $0.2429$, and $\big(1+\frac1{\sqrt2}\big)^2+\frac12+4=6+\sqrt2<7.5$. By Cauchy--Schwarz, $0.059\le7.5\,(\beta^2+\gamma^2+\kappa^2)=22.5\,(m_Y(H)-\frac12)$ by \eqref{hide}. So $m_Y(H)-\frac12\ge0.0026>\frac1{400}$.
+\end{proof}
+
+\section{Copies are free}\label{free}
+Now we use the group. Recall that we have fixed a model of $G$ with $\hat c=-1$.
+
+\hd{Moves act on lists.} Let $gZ$ be the list of all $\hat gz_i\hat g^{-1}$. A \emph{word}, that is, a product of moves and inverses of moves, acts through the matrices and inverse matrices of its factors, one after another. For unitary $u,v$ and bounded $Z$ we have $\abs{uZu^{-1}-vZv^{-1}}\le2\abs{u-v}$ (change one factor at a time), \emph{however long $Z$ is}. So if two words are the same element of $G$, they move $Z$ to the same place up to $o(1)$, with the same $o(1)$ for all bounded lists. We also apply combinations: $\frac12(1+s)Z$ is the average of $Z$ and $sZ$, member by member. So:
+\begin{equation}\label{rule}
+\begin{minipage}{.85\textwidth}\emph{An identity between finite linear combinations of elements of $G$, multiplied out as usual, may be used on all bounded lists, up to $o(1)$.}\end{minipage}
+\end{equation}
+Also $\ip{gZ,Z'}=\ip{Z,g^{-1}Z'}$ for the word $g^{-1}$, where $\ip{Z,Z'}=\sum\ip{z_i,z'_i}$.
+
+The \emph{energy} of $Z$ is defined by $E(Z)^2=\sum_{s\in S}\abs{sZ-Z}^2$. Rotating $Z$ does not change it. If $b\in A$ is a product of $\ell$ elements of $S$, then $\abs{bZ-Z}\le\ell E(Z)+o(1)$ for bounded $Z$. \emph{Small energy means that $Z$ almost commutes with the programs on $\sa T$, as $x$ does. Picture such a calm $Z$ as living in the half $\sd T$. Then $p_jZ$ lives in room $j$, and $\sigma Z$ in $\sa T$.} The next lemma makes a list much calmer for all copies $s_0$, and moves it at most in proportion to its energy.
+\begin{lemma}[Copies are free]\label{smooth}
+For every $\rho>0$ there are an average $\Lambda$ of finitely many elements of $A$ and a constant $K_\Lambda$, which do not depend on the model, such that for all bounded $Z$
+\[ \abs{s_0\Lambda Z-\Lambda Z}\le\rho E(Z)+o(1)\quad(s\in S),\qquad \abs{\Lambda Z-Z}\le K_\Lambda E(Z)+o(1). \]
+\end{lemma}
+\begin{proof}
+Let $K$ be such that every $s_\infty$, $s\in S$, is a product of at most $K$ elements of $S$. Fix $s\in S$ and any $N$. The $N+1$ moves
+\[ s_0,\ s_1,\ \dots,\ s_{N-1}\quad\text{and}\quad s_{\{N,N+1,\dots\}}=s_\infty s_0s_1\cdots s_{N-1} \]
+lie in $A$, commute, have square $1$, and have product $s_\infty$. For each pattern of $N+1$ signs multiply the $N+1$ factors $\frac12(1\pm r)$, one for each of these moves $r$. These $2^{N+1}$ products $e$ have sum $1$, satisfy $e^2=e$, and the product of two different ones is $0$. So by \eqref{rule} they split $Z$, up to $o(1)$, into parts $eZ$, and on $eZ$ each of the moves acts as its sign. The parts are perpendicular: as each move $r$ is its own inverse, $\ip{eZ,e'Z}=\ip{Z,ee'Z}+o(1)=o(1)$ if $e\ne e'$.
+
+For $j<N$ let $P_j^s$ be the product of $\frac12(1+r)$ over the $N$ moves $r\ne s_j$ among them. Then $e_j=P_j^s\frac12(1-s_j)$ belongs to the pattern in which only $s_j$ has the sign $-1$. There $s_\infty$ acts as $-1$, so $1-s_\infty$ as $2$, and $P_j^s(1-s_j)=2e_j=e_j(1-s_\infty)$. For different $j$ these are different parts of $(1-s_\infty)Z$, a difference of two bounded lists. So by Pythagoras
+\[ \sum_{j<N}\abs{P_j^s(1-s_j)Z}^2=\sum_{j<N}\abs{e_j(1-s_\infty)Z}^2+o(1)\le\abs{(1-s_\infty)Z}^2+o(1)\le K^2E(Z)^2+o(1): \]
+\emph{$N$ copies together cost no more than the single move $s_\infty$} (Figure \ref{figcopies}). Let $\Lambda=\av_{j<N}W_jP_j^s$. Now $s_0W_j=W_js_j$, and $s_j$ commutes with $P_j^s$, which involves only the other copies. An average of $N$ numbers is at most the root of the average of their squares, so
+\[ \abs{(1-s_0)\Lambda Z}\le\av_{j<N}\abs{P_j^s(1-s_j)Z}+o(1)\le\tfrac{K}{\sqrt N}E(Z)+o(1). \]
+The second claim holds as $\Lambda$ is an average of finitely many products of elements of $S$. So far $\Lambda$ depends on $s$; Detail G finds one $\Lambda$ for all $s\in S$ at once.
+\end{proof}
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[x=.8cm,y=.52cm,font=\small]
+% left table: rows j=0..3 at y=-j ; columns 0..3, rest, product
+\foreach \j in {0,1,2,3} {
+  \fill[black!75] (\j,-\j) rectangle (\j+1,-\j-1);
+  \foreach \k in {0,1,2,3} {\ifnum\j=\k \node[white] at (\k+.5,-\j-.5) {$-$};\else \node at (\k+.5,-\j-.5) {$+$};\fi}
+  \node at (4.75,-\j-.5) {$+$};
+  \node at (6.5,-\j-.5) {$-$};
+  \node[left] at (-.05,-\j-.5) {part $\j$};
+}
+\draw (0,0) rectangle (4,-4); \foreach \k in {1,2,3} \draw (0,-\k)--(4,-\k) (\k,0)--(\k,-4); \draw (4,0) rectangle (5.5,-4); \foreach \j in {1,2,3} \draw (4,-\j)--(5.5,-\j);
+\draw (6,0) rectangle (7,-4); \foreach \j in {1,2,3} \draw (6,-\j)--(7,-\j);
+\foreach \k in {0,1,2,3} \node[above] at (\k+.5,-.05) {$s_{\k}$};
+\node[above] at (4.75,-.05) {$s_{\{4,5,\dots\}}$}; \node[above] at (6.5,-.05) {$s_\infty$};
+% a part with two minus signs
+\begin{scope}[yshift=-.2cm]
+\fill[black!75] (1,-4) rectangle (3,-5);
+\draw[densely dashed] (0,-4) rectangle (5.5,-5) (6,-4) rectangle (7,-5); \foreach \k in {1,2,3,4} \draw[densely dashed] (\k,-4)--(\k,-5);
+\draw[white] (2,-4)--(2,-5);
+\node at (.5,-4.5) {$+$}; \node[white] at (1.5,-4.5) {$-$}; \node[white] at (2.5,-4.5) {$-$}; \node at (3.5,-4.5) {$+$}; \node at (4.75,-4.5) {$+$}; \node at (6.5,-4.5) {$+$};
+\node[left] at (-.05,-4.5) {removed};
+\end{scope}
+% W_j
+\draw[->,thick] (7.4,-2)--(9.1,-2) node[midway,above] {$W_j$};
+% right table
+\foreach \j in {0,1,2,3} {
+  \fill[black!75] (9.5,-\j) rectangle (10.5,-\j-1); \node[white] at (10,-\j-.5) {$-$};
+  \foreach \k in {1,2,3} \node at (\k+10,-\j-.5) {$+$};
+  \node at (14.25,-\j-.5) {$+$};
+}
+\begin{scope}[xshift=7.6cm]\draw (0,0) rectangle (4,-4); \foreach \k in {1,2,3} \draw (0,-\k)--(4,-\k) (\k,0)--(\k,-4); \draw (4,0) rectangle (5.5,-4); \foreach \j in {1,2,3} \draw (4,-\j)--(5.5,-\j);
+\foreach \k in {0,1,2,3} \node[above] at (\k+.5,-.05) {$s_{\k}$}; \node[above] at (4.75,-.05) {$s_{\{4,5,\dots\}}$};\end{scope}
+% bar of squares
+\begin{scope}[yshift=-3.6cm]
+\fill[black!12] (0,0) rectangle (11.6,-.8);
+\draw (0,0) rectangle (15,-.8); \foreach \k in {3.6,5.8,9.4,11.6} \draw (\k,0)--(\k,-.8);
+\node at (1.8,-.4) {part $0$}; \node at (4.7,-.4) {part $1$}; \node at (7.6,-.4) {part $2$}; \node at (10.5,-.4) {part $3$}; \node at (13.3,-.4) {rest};
+\draw[<->] (0,-1.15)--(15,-1.15) node[midway,below] {$\abs{(1-s_\infty)Z}^2\le K^2E(Z)^2$, whatever $N$ is};
+\end{scope}
+\end{tikzpicture}
+\caption{Lemma \ref{smooth} for $N=4$. On part $j$ of $Z$ only the copy $s_j$ acts as $-1$. The parts are perpendicular, and the single move $s_\infty$ acts as $-1$ on all of them. So the squared errors $\abs{P_j^s(1-s_j)Z}^2$ fit side by side into one fixed bar, up to $o(1)$: on average they are at most $1/N$ of it. The swap $W_j$ brings the one bad copy to place $0$. Where two copies act as $-1$, $s_\infty$ acts as $+1$ and notices nothing; so $P_j^s$ first removes all parts on which another copy acts as $-1$.}\label{figcopies}
+\end{figure}
+
+\section{The fair game, and the end of the proof}\label{end}
+\hd{The winner.} For $\alpha>0$ and a term of the model let $\CC=\CC_\alpha$ be the set of \emph{calm} lists: full, symmetric, with $E(X)\le\alpha$. The list with the single member $1$ is calm, and mixtures of calm lists are calm. The opponent's list $D$ is first moved to the other half:
+\begin{lemma}\label{win}
+At each term of the model there is $X\in\CC$ that no $\sigma D$ beats: $m_X(\sigma D)\le\frac12$ for all $D\in\CC$.
+\end{lemma}
+\begin{proof}
+Put $f(X,D)=m_X(\sigma D)-\frac12$ for $X,D\in\CC$. By (a), (b) and $\hat\sigma^2=1$ we have $m_D(\sigma X)=m_{\sigma D}(X)=1-m_X(\sigma D)$, that is, $f(D,X)=-f(X,D)$: the game is fair. Every list can be rotated so that it has exactly $d^2$ members (its pieces, then zeros), and rotating changes nothing here. \emph{Here, and only here, we use that the matrices have finite size:} the lists in $\CC$ with $d^2$ members form a closed bounded set in a space of finite dimension (Detail C), and on it $f$ is continuous, by (d) in $D$ and by (b) and (d) in $X$. So by compactness, if for any finitely many opponents $D_1,\dots,D_r$ some $X$ is not beaten, then one $X$ is not beaten by any opponent.
+
+Given $D_1,\dots,D_r$, let $X$ minimize $\sum_i\lambda_i^2$, where $\lambda_i=\max(0,f(X,D_i))$; a minimum exists by the same compactness. Suppose the minimum is not $0$, and let $X'$ be the mixture of the $D_i$ with probabilities proportional to $\lambda_i$. Mix $X$ and $X'$ with probabilities $1-t$ and $t$. The new list is calm, and can be rotated so that it has $d^2$ members again. By (c) it has $f(\cdot,D_i)\le(1-t)f(X,D_i)+tf(X',D_i)$, and its sum of squares is not smaller than that of $X$. Differentiating at $t=0$, $\sum\lambda_i\big(f(X',D_i)-f(X,D_i)\big)\ge0$, so $\sum\lambda_if(X',D_i)\ge\sum\lambda_i^2>0$. But by (c) for mixtures in the place of $D$ the left side is at most $(\sum\lambda_i)f(X',X')=0$.
+\end{proof}
+\noindent (For infinite matrices the game can be like ``name the larger number'', where nobody wins.)
+
+\hd{Leave one room out.} \emph{We use the rooms $0,1,\dots,n$, where $n=10^8$.} Products of lists living in rooms other than room $i$ are fair opponents for a list in room $i$ (Figure \ref{fig}):
+\begin{lemma}\label{leave}
+There is $\alpha>0$ such that at every late term of the model, for $X\in\CC$ and $1\le i\le n$:
+\begin{itemize}
+\item[\textup{(i)}] $\abs{w\,p_iX-p_iX}\le1/n$.
+\item[\textup{(ii)}] Let $\Delta$ be a symmetric mixture of products of at most three factors, each of them $\hat x$ or $p_jX$ with $1\le j\le n$, $j\neq i$. Then $p_i^{-1}\Delta$ is, up to rotation, within $1/n$ of $\sigma D$ for some $D\in\CC$.
+\end{itemize}
+\end{lemma}
+\noindent (How late depends on $\alpha$, but not on $X$, $i$ or $\Delta$.)
+\begin{proof}
+Let $K_n$ be such that $(z_0)_0$ and every $s_i$, $s\in S$, $1\le i\le n$, are products of at most $K_n$ elements of $S$. By \eqref{room} for the rooms $0$ and $i$, $p_i^{-1}wp_i=(z_0)_0$. This moves $X$ by at most $K_n\alpha+o(1)$, so $w$ moves $p_iX$ by at most that much, and (i) holds for small $\alpha$ at late terms.
+
+In (ii), the list $\hat x$ with one member is $p_0\hat x$ up to $o(1)$, and it is calm at late terms, since $\hat x^*=\hat x$ and $x$ commutes with $A$. So all factors have the form $p_jX'$ with $X'\in\CC$, $0\le j\le n$, $j\ne i$, up to $o(1)$. Replace $X'$ by $\Lambda X'$, with $\Lambda$ from Lemma \ref{smooth} for a small $\rho$. This moves $p_i^{-1}p_jX'$ by at most $K_\Lambda\alpha+o(1)$. By \eqref{room}, $(\sigma s\sigma)\,p_i^{-1}p_j=p_i^{-1}p_j\,(s_i)_0$. So $\sigma s\sigma$ moves the new list $p_i^{-1}p_j\Lambda X'$ as much as $(s_i)_0$ moves $\Lambda X'$, up to $o(1)$. As $s_i$ is a product of at most $K_n$ elements of $S$, $(s_i)_0$ is a product of at most $K_n$ moves $r_0$, $r\in S$; so this is at most $K_n\rho\alpha+o(1)$. Doing this in every factor we get a bounded list $\Delta'$ with
+\begin{equation}\label{prime}
+\abs{p_i^{-1}\Delta-\Delta'}\le3K_\Lambda\alpha+o(1),\qquad E(\sigma\Delta')\le3\sqrt{\abs S}\,K_n\,\rho\,\alpha+o(1).
+\end{equation}
+\emph{The energy is below $\alpha$ again, however large $K_n$ is, because $\rho$ is ours to choose.} Detail H makes $\Delta'$ symmetric and full by adding one small matrix, and gives the order in which the constants are chosen.
+\end{proof}
+
+\hd{End of the proof of Theorem \ref{minus}.} Take $\alpha$ from Lemma \ref{leave}, then a late term of the model with $\abs{\hat w\hat x+\hat x\hat w}\le\frac1{300}$; this is possible, because $wx=c\,xw$ and $\hat c=-1$. Take the winner $X$ from Lemma \ref{win}. Let $Y$ be the mixture of $p_1X,\dots,p_nX$ with equal probabilities, and $H$ the mixture of $Y$, $Y\hat xY$ and $YYY$ with equal probabilities. These lists are full and symmetric (reverse the order of the factors).
+
+\emph{$H$ hardly beats $Y$.} Fix $i$. Delete $p_iX$ from $Y$, renormalize, and form $H^{(i)}$ from the result as $H$ from $Y$. The squared change of $Y$ is $\frac1n+(n-1)\big(\frac1{\sqrt{n-1}}-\frac1{\sqrt n}\big)^2=2-2\sqrt{1-\frac1n}\le\frac2n$, so $H$ changes by at most $3\sqrt{2/n}$. By (a), Lemma \ref{leave}(ii), (d) and Lemma \ref{win},
+\[ m_{p_iX}(H^{(i)})=m_X(p_i^{-1}H^{(i)})\le\tfrac12+\tfrac2n,\qquad\text{so by (d)}\quad m_{p_iX}(H)\le\tfrac12+\tfrac2n+6\sqrt{\tfrac2n}<\tfrac12+\tfrac1{1000}. \]
+As $Y$ is the mixture of the $p_iX$, (c) gives $m_Y(H)<\frac12+\frac1{1000}$.
+
+\emph{But the sign is noticed.} By Lemma \ref{leave}(i), $\abs{\hat wY\hat w^{-1}-Y}\le\frac1n<\frac1{300}$. So Proposition \ref{notice} gives $m_Y(H)\ge\frac12+\frac1{400}$. This contradiction proves Theorem \ref{minus}, and with it Theorem \ref{main}.\qed
+
+\section{Remarks}
+\hd{Two generators.} Every countable group lies inside a group with two generators \cite{HNN}, and each of the three properties passes from a group to its subgroups. So there is also a group with two generators that is not sofic, not hyperlinear and not MF.
+
+\hd{A finitely presented example.} Some finite part of the multiplication table of $G$, with $c$ in it, and some $\varepsilon>0$ already exclude unitary matrices with $\hat c=-1$ that obey this part up to $\varepsilon$ in $\abs\cdot$; otherwise larger and larger parts and smaller and smaller $\varepsilon$ would give a model with $\hat c=-1$. Let $G'$ be the group with one generator for each element in this part, and with these finitely many relations, $c^2=1$, and ``$c$ commutes with every generator''. It maps to $G$, so $c\ne1$ in $G'$, and Detail B works for $G'$ as it stands. So $G'$ is finitely presented and not sofic, not hyperlinear and not MF.
+
+\hd{Where finite size matters.} $G$ itself acts on the Hilbert space $\ell^2(G)$, and the part where $c=-1$ is an exact model by infinite matrices, with the trace of $G$, scaled to be $1$ on this part, in the place of the average of the diagonal, and with lists taken from the von Neumann algebra that $G$ generates there. So a proof that never used finite size would prove too much. The only step that fails there is the compactness in Lemma \ref{win}.
+
+\hd{Where the rooms matter.} Let lamps stand at the integers, with one lamp switch $x$, the sign move $w$ of the same lamp, and the shift. Again $wx=c\,xw$, and there are good matrices with $\hat c=-1$: put the lamps on a long circle. There are no rooms, so \eqref{room} is missing.
+
+\hd{A general criterion.} The same method applies to other groups. A general criterion, with Brin's group $2V$ as a second example (for $2V$ see \cite{Ideal}), is in preparation in the same project.
 
 \section*{Details}
-\hd{A. Theorem \ref{minus} implies Theorem \ref{main}.} \emph{Hyperlinear.} If $G$ were hyperlinear it would have a model with $\abs{\hat c-1}\ge\delta>0$ throughout. As $c^2=1$, moving each eigenvalue of $\hat c$ to the nearest of $\pm1$ changes $\hat c$ by $o(1)$. Let $e$ be the orthogonal projection on the vectors $v$ with $\hat cv=-v$; so $\hat c=1-2e$ and $4\tau(e)=\abs{\hat c-1}^2\ge\delta^2/2$ from some point on: these vectors make up at least the part $\delta^2/8$ of the whole dimension. As $c$ commutes with all $g\in G$, every $\hat g$ commutes with $e$ up to $o(1)$. So in a basis of eigenvectors of $\hat c$, $\hat g$ is almost made of two blocks. The blocks $e\hat ge$ are unitary and multiplicative up to $o(1)$; in them we divide by a smaller size, which makes $\abs\cdot$ at most $3/\delta$ times larger. Replacing all singular values by $1$ (polar decomposition) makes them exactly unitary, and we have a model with $\hat c=-1$. \emph{Sofic.} Permutation matrices are unitary, and $\abs{\hat c-1}^2$ is twice the fraction of coordinates that $\hat c$ moves; so a sofic group is hyperlinear. \emph{MF.} Let $\norm m$ be the largest factor by which $m$ stretches a vector; so $\abs m\le\norm m$. If $G$ were MF, there would be unitaries with $\norm{\hat g\hat k-\widehat{gk}}\to0$ and $\norm{\hat c-1}\not\to0$. Pass to a subsequence; the same rounding gives $e\neq0$. The block may now be a tiny part of the matrix. This does no harm, since $\norm\cdot$ does not grow when we pass to a block; so the same blocks work, with $\norm\cdot$ in place of $\abs\cdot$.
+\hd{A. Proof of Lemma \ref{fg}.} The rule $i*j=2^i(2j+1)-1$ numbers the pairs: it is a bijection $\N\times\N\to\N$. Let $\mu$ be the program $\sa ijt\mapsto\sa(i*j)t$. Then copies of copies are copies:
+\begin{equation}\label{pair}
+(b_Q)_P=\mu^{-1}\,b_{P*Q}\,\mu,\qquad P*Q=\{p*q:p\in P,\,q\in Q\}.
+\end{equation}
+Take $P=\{0\}$ or $\N$, and $Q=\{0\}$ or $\N$ or $2\N$, the even numbers. Then $P*Q$ is $\{0\}$, or $\N$, or infinite with infinite complement. In the last case it is $\pi(2\N)$ for a permutation $\pi$ of $\N$, and $b_{\pi(2\N)}=\pi b_{2\N}\pi^{-1}$ if we let $\pi$ also denote the program $\sa it\mapsto\sa\pi(i)t$. Make a finite list: $z$, $\mu$, the few $\pi$ just used, the swap of the first numbers $0,1$, and the program moving each first number one step along the line $\dots,5,3,1,0,2,4,\dots$. The last two generate the swaps of neighbours on this line, hence all $W_i$. Every permutation is a product of two with square $1$: the step $k\mapsto k+1$ is $k\mapsto-k$, then $k\mapsto1-k$; do this on each cycle. So a finite set $S_0\ni z$ of programs with square $1$ generates the whole list. Put $S=S_0\cup\{s_0,s_{2\N},s_\infty:s\in S_0\}$. Then $s_0,s_\infty\in S$ for $s\in S_0$. For the other $s=b_Q\in S$, with $b\in S_0$, formula \eqref{pair} writes $s_0$ and $s_\infty$ as products of $\mu^{\pm1}$, the $\pi^{\pm1}$ and one of $b_0,b_{2\N},b_\infty$; so they are in $A$.
 
-\hd{B. One average for all $s\in S$ (Lemma \ref{smooth}).} The operators $P_j^s$ on lists, and $M_j=\av_{s\in S}P_j^s$ and $R_j=\frac1q(1+M_j+\dots+M_j^{q-1})$, do not increase $\abs\cdot$. (Powers mean: apply the operator again. Multiplying out and shortening words changes the result by $o(1)$ only.) Let $\abs v=1$ and $v'=R_j^*v$. Then $\abs{(1-M_j^*)v'}\le2/q$, so
+\hd{B. Models.} \emph{The usual definitions.} Write the countable group as a union of finite sets $F_1\subset F_2\subset\cdots$ that contain $1$. If it is hyperlinear in the sense of \cite[Theorem 3.6]{Pestov}, there are for each $n$ unitary matrices $\hat g$, $g\in F_n$, with $\abs{\hat g\hat k-\widehat{gk}}<\frac1n$ if $g,k,gk\in F_n$, with $\abs{\hat1-1}<\frac1n$, and with distance at least $\frac14$ between any two of them. Put $\hat g=1$ for the other $g$. This is a model, and $\abs{\hat g-1}\ge\frac14-\frac1n$ for $g\ne1$ in $F_n$. For sofic groups \cite[Theorem 3.5]{Pestov} the same holds with permutation matrices and the fraction of coordinates that two of them send to different places; this is $\frac12\abs{\hat g-\hat k}^2$, so here too the errors tend to $0$ and $\abs{\hat g-1}$ does not. If the group is MF in the sense of \cite[Definition 2.7]{CDE}, each $g$ is given by a bounded sequence of matrices $m$, up to sequences with $\norm m\to0$, so that products are respected, $m^*m-1\to0$ and $mm^*-1\to0$ in $\norm\cdot$, and only $g=1$ gives $\norm{m-1}\to0$. Replacing all singular values of $m$ by $1$ (also those that are $0$) makes $m$ unitary and changes it by at most $\norm{m^*m-1}$, which tends to $0$.
+
+\emph{Elements with square $1$.} Let $g^2=1$. In a model, $\abs{\hat g^2-1}\to0$, since $\hat g^2$ is close to $\hat1$, and $\hat1$ to $1$. Replace each eigenvalue $\lambda$ of $\hat g$ by the nearer of $1$ and $-1$. This moves it by at most $\abs{\lambda^2-1}$, because $\lambda$ has distance at least $1$ from the other one. So $\hat g$ changes by at most $\abs{\hat g^2-1}$, and now $\hat g=\hat g^*=\hat g^{-1}$. We do this for all such $g$; the result is again a model. The same holds with $\norm\cdot$ in place of $\abs\cdot$.
+
+\emph{Hyperlinear.} If $G$ were hyperlinear, it would have a model with $\abs{\hat c-1}\ge\delta>0$ throughout (pass to a subsequence), and we may take $\hat c=1-2e$ with an orthogonal projection $e$, namely on the vectors $v$ with $\hat cv=-v$. Then $4\tau(e)=\abs{\hat c-1}^2\ge\delta^2/2$ at late terms: these vectors make up at least the part $\delta^2/8$ of the whole dimension. As $c$ commutes with all $g\in G$, $\abs{e\hat g-\hat ge}\to0$. So the blocks $u_g=e\hat ge$, as matrices on the range of $e$, satisfy $u_gu_k-u_{gk}\to0$ and $u_g^*u_g-1\to0$; in them we divide by a smaller size, which makes $\abs\cdot$ at most $3/\delta$ times larger, and this does no harm. Replacing all singular values $s$ of $u_g$ by $1$ makes $u_g$ unitary and changes it by at most $\abs{u_g^*u_g-1}$, since $\abs{s-1}\le\abs{s^2-1}$. And $u_c=-1$. So we have a model with $\hat c=-1$, against Theorem \ref{minus}. \emph{Sofic} groups are hyperlinear. \emph{MF.} Note $\abs m\le\norm m$. If $G$ were MF, there would be unitary matrices with $\norm{\hat g\hat k-\widehat{gk}}\to0$ and $\norm{\hat c-1}\ge\delta>0$ throughout. The same rounding gives $\hat c=1-2e$ with $e\neq0$ at late terms. The range of $e$ may now be a tiny part of the whole space. This does no harm, since $\norm\cdot$ does not grow when we pass to a block; so the same blocks work, with $\norm\cdot$ in place of $\abs\cdot$, and again we have a model with $\hat c=-1$.
+
+\hd{C. Pieces, and calm lists.} Let $C_X(u)=\sum_kx_k\ip{x_k,u}$, a self-adjoint linear map without negative eigenvalues on the space of matrices. Two lists are rotations of each other exactly if they have the same $C_X$. The eigenvectors of $C_X$ with positive eigenvalue, scaled so that $\abs v^2$ is the eigenvalue, are perpendicular and form a rotation of $X$. They are unique up to rotations among those with the same eigenvalue. If $X$ is symmetric then $C_X(u^*)=C_X(u)^*$, so the eigenvectors can be chosen with $v=v^*$. In Lemma \ref{win} we need that the lists $X\in\CC$ with exactly $d^2$ members form a closed bounded set: ``full'' and $E(X)\le\alpha$ are closed conditions, so is ``symmetric'', that is, $C_X(u^*)=C_X(u)^*$ for all $u$, and $\abs X^2=1$ if $X$ is full.
+
+\hd{D. Proof of (d).} We move from $D$ to $D'$ along a segment and show that the score has slope at most $2\abs{D-D'}$ on it. At a point $U$ of it let $F$ be the best rule, $\Gamma_h(u)=uv_h-F_h(u)$ its error, and $\Theta=\sum_h\Gamma_h^*\Gamma_h$. With $V_h(u)=uv_h$ we have $F_h=V_hC_U(C_U+a_h)^{-1}$, which changes smoothly; and as $F$ is best, its change does not matter to first order. So the slope is $2\operatorname{Re}\ip{\Theta U,D'-D}$, where $\Theta U$ is the list of all $\Theta u$, and $\abs{\Theta U}\le\abs U\le1$ is enough. Now $\Gamma_hC_U=a_hF_h$, so $\sum_h\ip{F_h\Theta U,\Gamma_hU}=\sum_ha_h\operatorname{trace}(\Theta F_h^*F_h)\ge0$, and
+\begin{align*}
+\abs{\Theta U}^2&=\sum_h\ip{\Gamma_h\Theta U,\Gamma_hU}\le\operatorname{Re}\sum_h\ip{(\Theta U)v_h,\Gamma_hU}\\
+&\le\abs{\Theta U}\Big(\sum_h\abs{\Gamma_hU}^2\Big)^{1/2}\le\abs{\Theta U}\,\abs U,
+\end{align*}
+the last step by comparing the best rule with the rule $0$, whose cost is $\sum_h\abs{Uv_h}^2=\abs U^2$.
+
+\hd{E. Proof of \eqref{hide}.} Let $k_\ph(\Phi)=\sum_{i,h}\abs{\Phi_h(v_i)-\ph v_iv_h}^2+\norm\Phi^2$, the cost of the rule $\Phi$ if $\ph$ is known. For each of the three full lists, $\sum\ph\ph^*=1$ gives $\sum_\ph\norm{BL_\ph}^2=\norm B^2$, so $3m_Y(H)=\sum_\ph k_\ph(BL_\ph)$. As in \eqref{fit}, $k_\ph$ is smallest at $\Phi=L_\ph F$; so $k_\ph(BL_\ph)-k_\ph(L_\ph F)$ is the $\ph$-part of the left side of \eqref{hide}. And $\sum\ph^*\ph=1$ gives $\sum_\ph k_\ph(L_\ph F)=3m_Y(Y)=\frac32$.
+
+\hd{F. The two errors in Step 2 of Section \ref{hidden}.} Put $\epsilon=\frac1{300}$ and $y'=wyw^{-1}$ for a matrix $y$. On the orthonormal matrices $v_i/\sqrt{a_i}$, the values of $\sqrt{a_h}\,F_h$ are $\zeta_{ih}=\frac{\sqrt{a_ia_h}}{a_i+a_h}v_iv_h$, with coefficients at most $\frac12$; perpendicular to all $v_i$ the rule is $0$. The list $YY$ changes by at most $2\epsilon$ under $y\mapsto y'$, so $\sum_{i,h}\abs{\zeta_{ih}'-\zeta_{ih}}^2\le\epsilon^2$. As $\sum\ph\ph^*=1$, the family ${\mathcal M}=(FL_\ph)_\ph$ also changes by at most $\epsilon$. The values of ${\mathcal M}'$ are the products $\ph\zeta_{ih}$, and
+\[ (\ph\zeta_{ih})'+\ph\zeta_{ih}=\ph'(\zeta_{ih}'-\zeta_{ih})+(\ph'+\ph)\zeta_{ih}. \]
+The first terms have squares with sum at most $\epsilon^2$, as $\sum\ph'^*\ph'=1$. For the second, $\sum_{i,h}\zeta_{ih}\zeta_{ih}^*\le\frac14$, so their squares have sum at most $\frac14\sum_\ph\abs{\ph'+\ph}^2$; and for $\ph=v_lx$ we have $\ph'+\ph=(v_l'-v_l)x'+v_l(x'+x)$, a list of length at most $2\epsilon$. So the second terms contribute at most $\epsilon$, and the error for ${\mathcal M}'$ is at most $2\epsilon$.
+
+\hd{G. One average for all $s\in S$ (Lemma \ref{smooth}).} The idea: an average $R_j$ of many powers of $M_j$ keeps almost only what all the $P_j^s$ keep. Let the $P_j^s$, and $M_j=\av_{s\in S}P_j^s$ and $R_j=\frac1q(1+M_j+\dots+M_j^{q-1})$, act on lists; powers mean: apply the operator again. As averages of products of unitary moves, they do not increase $\abs\cdot$. Let $v$ be a list with $\abs v=1$, and $v'=R_j^*v$. Then $\abs{(1-M_j^*)v'}=\frac1q\abs{(1-M_j^{*q})v}\le2/q$, so
 \[ \av_{s\in S}\abs{v'-(P_j^s)^*v'}^2\le\av_{s\in S}2\operatorname{Re}\ip{v',v'-(P_j^s)^*v'}=2\operatorname{Re}\ip{v',(1-M_j^*)v'}\le4/q. \]
-Hence $(1-P_j^s)^*R_j^*$, and so its adjoint $R_j(1-P_j^s)$, has norm at most $\theta=2\sqrt{\abs S/q}$. Let $\Lambda=\av_{j<N}W_jR_j$. As $s_j$ commutes with $R_j$, and $R_j=R_jP_j^s+R_j(1-P_j^s)$,
-\[ \abs{(1-s_0)\Lambda Z}\le\av_{j<N}\big(\abs{P_j^s(1-s_j)Z}+\theta\abs{(1-s_j)Z}\big)+o(1)\le\big(K/\sqrt N+\theta K'(N)\big)E(Z)+o(1), \]
-where $K'(N)$ bounds the lengths of the words $s_j$, $s\in S$, $j<N$. Choose $N$, then $q$.
+Hence $(1-P_j^s)^*R_j^*$, and so its adjoint $R_j(1-P_j^s)$, has norm at most $\vartheta=2\sqrt{\abs S/q}$. Let $\Lambda=\av_{j<N}W_jR_j$. As $s_j$ commutes with $R_j$ (which involves only copies behind other numbers), and $R_j=R_jP_j^s+R_j(1-P_j^s)$, we get for every $s\in S$ by \eqref{rule}
+\[ \abs{(1-s_0)\Lambda Z}\le\av_{j<N}\big(\abs{P_j^s(1-s_j)Z}+\vartheta\abs{(1-s_j)Z}\big)+o(1)\le\big(K/\sqrt N+\vartheta K'_N\big)E(Z)+o(1), \]
+where every $s_j$, $s\in S$, $j<N$, is a product of at most $K'_N$ elements of $S$. Choose $N$ so that $K/\sqrt N\le\rho/2$, then $q$ so that $\vartheta K'_N\le\rho/2$.
 
-\hd{C. Proof of (d).} Move from $D$ to $D'$ along a segment. At a point $U$ of it let $F$ be the best rule, $\Gamma_h(u)=uv_h-F_h(u)$ its error, and $\Theta=\sum_h\Gamma_h^*\Gamma_h$. With $V_h(u)=uv_h$ we have $F_h=V_hC_U(C_U+a_h)^{-1}$, which changes smoothly; and as $F$ is best, its change does not matter to first order. So the slope is $2\operatorname{Re}\ip{\Theta U,D'-D}$, and $\abs{\Theta U}\le\abs U$ is enough. Now $\Gamma_hC_U=a_hF_h$, so $\sum_h\ip{F_h\Theta U,\Gamma_hU}=\sum_ha_h\operatorname{trace}(\Theta F_h^*F_h)\ge0$, and
-\[ \abs{\Theta U}^2=\sum_h\ip{\Gamma_h\Theta U,\Gamma_hU}\le\operatorname{Re}\sum_h\ip{(\Theta U)v_h,\Gamma_hU}\le\abs{\Theta U}\Big(\sum_h\abs{\Gamma_hU}^2\Big)^{1/2}\le\abs{\Theta U}\,\abs U, \]
-the last step by comparing the best rule with the rule $0$.
+\hd{H. End of the proof of Lemma \ref{leave}: making $\Delta'$ full.} Mix $\Delta'$ and $p_i^{-1}\Delta$ equally with their adjoints; this only rotates the second, and \eqref{prime} still holds. So let $\Delta'$ be symmetric. Let $M=\sum yy^*=\sum y^*y\le1$ over $y\in\Delta'$, $\eta=1/(8n^2)$, and add one matrix, $y_0=\sqrt{1-(1-\eta)M}$: the list $(\sqrt{1-\eta}\,\Delta',y_0)$ is full and symmetric.
 
-\hd{D. Making $\Delta'$ full (Lemma \ref{leave}).} Mix $\Delta'$ and $p_i^{-1}\Delta$ equally with their adjoints; this only rotates the second. So let $\Delta'$ be symmetric. Let $M=\sum zz^*=\sum z^*z\le1$ over $z\in\Delta'$, $\eta=1/(8n^2)$, and add one matrix, $y=\sqrt{1-(1-\eta)M}$: the list $(\sqrt{1-\eta}\,\Delta',y)$ is full and symmetric. \emph{Energy:} a unitary moves $M$ at most twice as much as $\Delta'$, so $M^k$ at most $2k$ times as much, so $y$ at most $2K''(n)$ times as much, where $\sqrt{1-(1-\eta)t}=\sum_k\gamma_kt^k$ and $K''(n)=\sum_kk\abs{\gamma_k}<\infty$. So the new list, moved by $\sigma$, has energy at most $(1+2K''(n))E(\sigma\Delta')\le\alpha$ at late terms, if $\rho$ was chosen small in terms of $n$. \emph{Distance:} let $\delta=\abs{p_i^{-1}\Delta-\Delta'}$. As $\Delta$ is full, $\abs{p_i^{-1}\Delta}=1$, so $\abs y^2=1-(1-\eta)\abs{\Delta'}^2\le\eta+2\delta$, and the new list is within $\delta+\eta+\sqrt{\eta+2\delta}$ of $(p_i^{-1}\Delta,0)$. This is less than $1/n$ if $\delta\le\eta/2$, so at late terms if $\alpha$ is small.
+\emph{Energy.} If $(a_i)$ and $(b_i)$ have the same length and $(b_i)$ is bounded, then $\abs{\sum a_ib_i^*}\le\abs{(a_i)}$, because $\ip{f,\sum a_ib_i^*}=\sum\ip{fb_i,a_i}$ and $\sum\abs{fb_i}^2\le\abs f^2$ for every matrix $f$. Let a unitary matrix move $\Delta'$ by $\nu$, and each $y\in\Delta'$ to $y'$. As $y'y'^*-yy^*=(y'-y)y'^*+y(y'-y)^*$, it moves $M$ by at most $2\nu$, so $M^k$ by at most $2k\nu$, as $M\le1$. We have $\sqrt{1-(1-\eta)t}=1-\sum_{k\ge1}\gamma_kt^k$ with $\gamma_k\ge0$, and $\sum k\gamma_k=\frac{1-\eta}{2\sqrt\eta}$ is the slope at $t=1$, up to the sign. So the unitary moves $y_0$ by at most $\nu/\sqrt\eta$. Hence the new list is $\sigma D$, where $D$ is full and symmetric with $E(D)\le(1+1/\sqrt\eta)\,E(\sigma\Delta')$.
 
-\hd{E. Proof of \eqref{hide}.} Let $c_\ph(\Phi)=\sum_h(\sum_i\abs{\Phi_h(v_i)-\ph v_iv_h}^2+a_h\abs{\Phi_h}^2)$, the cost of the rule $\Phi$ if $\ph$ is known. For each of the three full lists, $\sum\ph\ph^*=1$ gives $\sum_\ph\abs{B_hL_\ph}^2=\abs{B_h}^2$, so $3m_Y(D)=\sum_\ph c_\ph(BL_\ph)$. As in \eqref{fit}, $c_\ph$ is smallest at $\Phi=L_\ph F$; so $c_\ph(BL_\ph)-c_\ph(L_\ph F)$ is the $\ph$-part of the left side of \eqref{hide}. And $\sum\ph^*\ph=1$ gives $\sum_\ph c_\ph(L_\ph F)=3m_Y(Y)=\frac32$.
+\emph{Distance.} Let $\delta=\abs{p_i^{-1}\Delta-\Delta'}$. As $\Delta$ is full, $\abs{p_i^{-1}\Delta}=1$, so $\abs{\Delta'}\ge1-\delta$ and $\abs{y_0}^2=1-(1-\eta)\abs{\Delta'}^2\le\eta+2\delta$. So the new list is within $\delta+\eta+\sqrt{\eta+2\delta}$ of $(p_i^{-1}\Delta,0)$. If $\delta\le\eta/2$, this is at most $\frac32\eta+\sqrt{2\eta}<\frac1n$.
 
-\section*{Remarks}
-\hd{A finitely presented example.} Some finite part of the multiplication table of $G$, with $c$ in it, and some $\eps>0$ already exclude unitary matrices with $\hat c=-1$ that obey this part up to $\eps$ in $\abs\cdot$; otherwise larger and larger parts and smaller and smaller $\eps$ would give a model with $\hat c=-1$. Let $G'$ be the group with one generator for each element in this part, and with these finitely many relations, $c^2=1$, and ``$c$ commutes with every generator''. It maps to $G$, so $c\ne1$ in $G'$, and Detail A works for $G'$ as it stands. So $G'$ is finitely presented and not sofic, not hyperlinear and not MF.
+\emph{The order of the choices.} Each line of the table uses only the lines above it.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lll@{}}
+\hline
+\textbf{constant}&\textbf{chosen so that}&\textbf{used in}\\\hline
+$S$; then $K$&each $s_\infty$ is a product of at most $K$ elements of $S$&Lemma \ref{smooth}\\
+$n=10^8$, $\eta=\frac1{8n^2}$&$\frac2n+6\sqrt{2/n}<\frac1{1000}$; $\frac32\eta+\sqrt{2\eta}<\frac1n$&Section \ref{end}; Detail H\\
+$K_n$&the same as $K$ for $(z_0)_0$ and all $s_i$, $1\le i\le n$&Lemma \ref{leave}\\
+$\rho$&$3\sqrt{\abs S}\,K_n\,\rho\,(1+1/\sqrt\eta)\le\frac12$&energy\\
+$N$; then $K'_N$&$K/\sqrt N\le\rho/2$; the same as $K$ for all $s_j$ with $j<N$&Detail G\\
+$q$; this fixes $\Lambda$, $K_\Lambda$&$2\sqrt{\abs S/q}\;K'_N\le\rho/2$&Detail G\\
+$\alpha$&$3K_\Lambda\alpha\le\eta/4$ and $K_n\alpha\le1/(2n)$&Lemma \ref{leave}\\
+the term of the model&the conditions below&Lemma \ref{leave}; Section \ref{end}\\
+$X$&the winner of Lemma \ref{win} at this term&Section \ref{end}\\\hline
+\end{tabular}
+\end{center}
+The term of the model is so late that $\abs{\hat w\hat x+\hat x\hat w}\le\frac1{300}$, that the list $\hat x$ is calm, and that the $o(1)$ are at most $\frac1{2n}$ in (i), at most $\frac\eta4$ in the first part of \eqref{prime}, and at most $\alpha/(2+2/\sqrt\eta)$ in the second. Then $w$ moves $p_iX$ by at most $K_n\alpha+\frac1{2n}\le\frac1n$; $\delta\le\frac\eta4+\frac\eta4=\frac\eta2$; and $E(D)\le\frac\alpha2+\frac\alpha2=\alpha$. So $D\in\CC$, and Lemma \ref{leave} is proved.
 
-\hd{Which line fails for other groups.} A proof like this must not prove too much.
-\begin{itemize}\itemsep-2pt\topsep1pt
-\item \emph{Lamps along a line.} Let lamps stand at the integers, with one lamp switch $x$, the sign move $w$ of the same lamp, and the shift. Again $wx=c\,xw$, and there are good matrices with $\hat c=-1$: put the lamps on a long circle. There are no rooms, so \eqref{room} is missing.
-\item \emph{Groups with many finite quotients} (every move $\ne1$ stays $\ne1$ in some finite quotient) are easy to imitate. By the warm-up they cannot contain moves with \eqref{room} and \eqref{sign} and $c\neq1$.
-\item \emph{Amenable groups.} However such a group moves positions around, one can give every set of positions a share between $0$ and $1$ that the moves do not change, so that everything together has share $1$ and the shares of disjoint sets add up. So it cannot contain our $\sigma,p_0,p_1,\dots$ acting on our positions: the disjoint rooms would each have the share of $\sd T$, so this share would be $0$; by $\sigma$ that of $\sa T$ too.
-\item \emph{Infinite matrices with a trace.} $G$ itself acts on the Hilbert space $\ell^2(G)$; the part where $c=-1$ is an exact model with a trace $\tau$. All steps except Lemma \ref{win} work there, so for small $\alpha$ Lemma \ref{win} must fail: every list is beaten by some other list.
-\item \emph{Without the finite set $S$.} Replace $A$ by the group of all $Z_J$ with $J\subset\sa T$ finite, and $z$ by $Z_J$ with $J=\{\sa000\cdots\}$, keep $x$, and let $\sigma,p_0,p_1,\dots$ act as before but obey no relation except $\sigma^2=1$. Then \eqref{room} and \eqref{sign} still hold, and there are good matrices with $\hat c=-1$: keep only finitely many lamps, and replace each $p_j$ by a permutation of these lamps that agrees with $p_j$ where it can. Here $A$ is not generated by a finite $S$, and $s_\N$ is not in $A$. So Lemma \ref{fg} carries the proof.
-\end{itemize}
-The score and the fair game between two halves come from this project's earlier texts on Brin's group $2V$ (\texttt{two-tapes-atom-game.md}, \texttt{ideal.tex}).
+\section*{Sources}
+The score and the fair game between two halves come from two earlier texts of the same project, on Brin's group $2V$ \cite{Atom,Ideal}. The second of them also contains earlier forms of Lemmas \ref{smooth} and \ref{leave}, of the three steps of Proposition \ref{notice}, and of Details D, G and H.
+
+\paragraph*{Formal proof.} A formal proof in Lean 4 with Mathlib that there is a countable group with none of the three properties has been written in the same project (theorem \nolinkurl{exists_countable_not_hyperlinear}, commit \texttt{1e27c59ff} of the same repository). We know of no finished build of it at the time of writing, so we do not count it as a check. It has the same plan as this text; in the place of Proposition \ref{notice} it uses another mixture of lists and other estimates. Finite generation and the remarks in Section 7 are not part of it.
+
+\paragraph*{Earlier work.} Dates are those of version 1 on arXiv, or of the first public version we could trace if there is none on arXiv; some of these texts circulated earlier. All are in 2026. The first group shown to be not sofic is due to OpenAI (1~August) \cite{OAIsofic}; Fournier-Facio (3~August) \cite{FF} and Kun and Thom (6~August) \cite{KT} gave further ones. Groups that are not MF were found concurrently by Sauers (24~August) \cite{Sauers} and by Eckhardt (28~August) \cite{Eck}. For hyperlinear groups, Thom (14~September; a first version circulated in August) \cite{Thom} reduced the question to the centralizer problem, which he and Alekseev had posed in arXiv:2608.05362 (5~August). The earliest example we found is Liu's (20~September) \cite{Liu}. Eckhardt's theorem \cite[Theorem 4.3]{Eck} applies to Liu's group as well, so that group already has none of the three properties. Alekseev, Liu and Thom, building on Liu's proof, proved a more general theorem on commutants than his, which gives non-hyperlinear groups again (29~September) \cite{ALT}. All three properties pass to subgroups, so the product of a group that is not hyperlinear and a group that is not MF has none of the three. Fournier-Facio, in an appendix to a paper of Sauer and Schesler, showed that Brin's groups $nV$ have none of them, for all large $n$ (7~October) \cite{SS}. So Theorem \ref{main} is not the first of its kind. What we add is the group, and a proof for it in which one argument excludes all three properties. For Brin's group $2V$ a proof of this kind is in \cite{Ideal}, and a formal proof in Lean 4 is in the same repository (commit \texttt{931aff432}).
+
+\begin{thebibliography}{99}
+\bibitem{ALT} V. Alekseev, J. Liu and A. Thom, \emph{Spectral gap, internality of relative commutants, and non-hyperlinear groups}, preprint, version 2, 26 October 2026, arXiv:2609.37761.
+\bibitem{Atom} \emph{Three partitions and a fresh bit: a proposed obstruction to soficity of Brin's $2V$}, research note, 2026. Repository \url{https://github.com/SauersML/group-approximation}, commit \texttt{c32d05113b}, file \href{https://github.com/SauersML/group-approximation/blob/c32d05113bf551722315e486a3560ddc0d21d4f9/research/artifacts/two-tapes-atom-game.md}{\nolinkurl{research/artifacts/two-tapes-atom-game.md}}.
+\bibitem{CDE} J. R. Carri\'on, M. Dadarlat and C. Eckhardt, \emph{On groups with quasidiagonal $C^*$-algebras}, J. Funct. Anal. \textbf{265} (2013), 135--152. \href{https://doi.org/10.1016/j.jfa.2013.04.004}{doi:10.1016/j.jfa.2013.04.004}, arXiv:1210.4050.
+\bibitem{Eck} C. Eckhardt, \emph{Non-MF groups and non-finite full group $C^*$-algebras}, preprint, version 1, 28 August 2026, arXiv:2608.28772.
+\bibitem{FF} F. Fournier-Facio, \emph{A torsion-free non-sofic group}, preprint, version 2, 14 August 2026, arXiv:2608.02025.
+\bibitem{HNN} G. Higman, B. H. Neumann and H. Neumann, \emph{Embedding theorems for groups}, J. London Math. Soc. \textbf{24} (1949), 247--254. \href{https://doi.org/10.1112/jlms/s1-24.4.247}{doi:10.1112/jlms/s1-24.4.247}.
+\bibitem{Ideal} \emph{A group with no finite matrix imitation}, manuscript, 2026. Same repository and commit, file \href{https://github.com/SauersML/group-approximation/blob/c32d05113bf551722315e486a3560ddc0d21d4f9/research/artifacts/two-tapes-illustrated/ideal.tex}{\nolinkurl{research/artifacts/two-tapes-illustrated/ideal.tex}}.
+\bibitem{KT} G. Kun and A. Thom, \emph{Nonsofic wreath products of residually finite groups}, preprint, version 3, 20 August 2026, arXiv:2608.06222.
+\bibitem{Liu} J. Liu, \emph{Nonhyperlinear groups exist}, manuscript, first posted 20 September 2026; the file now at this address is version 4, dated 21 September 2026, \url{https://jihaoliu.org/ai-results/nonhyperlinear-groups-exist-2026-09-20.pdf}.
+\bibitem{OAIsofic} OpenAI, \emph{Nonsofic groups exist}, Chapter 3 of \emph{Ten Advances in Mathematics and Theoretical Computer Science}, 78--95, updated 6 August 2026, \url{https://cdn.openai.com/pdf/ten-proofs-oai.pdf}.
+\bibitem{Pestov} V. G. Pestov, \emph{Hyperlinear and sofic groups: a brief guide}, Bull. Symbolic Logic \textbf{14} (2008), 449--480. \href{https://doi.org/10.2178/bsl/1231081461}{doi:10.2178/bsl/1231081461}, arXiv:0804.3968.
+\bibitem{Sauers} Sauers, \emph{Non-MF groups}, manuscript, 2026, \url{https://github.com/SauersML/group-approximation}; Lean proof in the Palomar registry, PALOMAR-2026-08-24-000006, version 1, 24 August 2026.
+\bibitem{SS} R. Sauer and E. Schesler, with an appendix by F. Fournier-Facio, \emph{Higher Brin--Thompson groups are Kazhdan}, preprint, version 2, 10 October 2026, arXiv:2610.09524.
+\bibitem{Thom} A. Thom, \emph{A conditional construction of a nonhyperlinear group and the centralizer problem}, preprint, version 1, 14 September 2026, arXiv:2609.27795.
+\end{thebibliography}
 \end{document}
