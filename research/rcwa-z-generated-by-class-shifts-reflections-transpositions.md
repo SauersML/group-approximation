@@ -8,10 +8,12 @@ distinct_from:
   rcwa-groups-satisfy-boone-higman: that embeds finitely generated RCWA groups in finitely presented simple hosts; this is a generation theorem for RCWA(Z) itself and needs no host.
 ---
 
-**ESTABLISHED** (lane proof, not reviewed). It uses only
-`ct-z-is-the-rcwa-group-fixing-the-nonnegative-integers` (Kourovka 17.59) and item 3 of
-`ct-p-z-is-a-one-vertex-k-graph-full-group`, plus two lines of arithmetic. Both nodes are
-lane proofs, not reviewed. No priority is claimed.
+**ESTABLISHED**, by the route `kohl-factorization-conjecture-elementary-and-lean`. The conjecture itself is
+proved in Lean; the normal form and the refinement are in the written proof only. That proof uses
+`ct-z-is-the-rcwa-group-fixing-the-nonnegative-integers` (Kourovka 17.59) and, for the refinement,
+item 3 of `ct-p-z-is-a-one-vertex-k-graph-full-group` or the smooth version of
+`piecewise-canonical-permutations-are-transposition-products`, plus two lines of arithmetic.
+An AI referee passed the deduction (below). No human expert has reviewed it. No priority is claimed.
 
 ## The conjecture
 

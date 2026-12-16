@@ -11,8 +11,10 @@ artifacts:
   - research/artifacts/gq-bh-bh-kourovka-problems.md
 ---
 
-**ESTABLISHED** (lane proof, not reviewed). It is elementary: it uses only the Chinese
-remainder theorem and the cocycle identity for canonical maps. No priority is claimed.
+**ESTABLISHED**, by the route `piecewise-canonical-is-transposition-product-proof`. It is elementary: it uses
+only the Chinese remainder theorem and the cocycle identity for canonical maps. An AI referee checked
+every lemma (below), and the case of `CT(Z)` is proved in Lean. No human expert has reviewed it. No
+priority is claimed.
 
 **Credit.** A. Henriksson proves the same statement independently, also by elementary rewriting, in
 two preprints of 7 December 2026: Zenodo, doi 10.5281/zenodo.24911235 (Section 2, the "table lemma",
