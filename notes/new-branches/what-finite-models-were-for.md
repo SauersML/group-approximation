@@ -28,7 +28,7 @@ Each statement in the table is a theorem for sofic groups, and those marked (h) 
 
 ## One new entry
 
-A square table of whole numbers with determinant 1 can be undone by whole numbers. C. Deninger asked in 2009 whether this holds for elements of the integral group ring of every countable group, if they can be undone by something summable. For sofic groups the answer is yes (B. Hayes). In general it is no, and the reason fits in one line. If `XY = 1` modulo `p`, then
+A square table of whole numbers with determinant 1 can be undone by whole numbers. C. Deninger asked in 2009 whether this holds for elements of the integral group ring of every countable group, if they can be undone by something summable. For sofic groups the answer is yes (B. Hayes). In general it is no. This follows in a few lines from OpenAI's counterexample to the determinant conjecture [8], over groups with torsion. The following matrix shows it also over torsion-free groups, with determinant exactly 1. If `XY = 1` modulo `p`, then
 
     A = [ p , Y ; -X , (1 - XY)/p ]     has determinant 1 and the inverse     [ (1 - YX)/p , -Y ; X , p ],
 
@@ -62,7 +62,7 @@ The second question of this kind is the one in [life-after-sofic.md](life-after-
 7. `finite-spectrum-integral-elements-obey-determinant`.
 8. OpenAI, *A Counterexample to the Group-Ring Determinant Conjecture*, 23 September 2026: `determinant-conjecture-counterexample-exists`. Sofic case: Elek–Szabó (2005). Hyperlinear groups: `determinant-conjecture-holds-for-hyperlinear-groups`, open.
 9. False: `integral-matrices-can-have-eigenvalue-one-over-p`. Sofic case: Thom, https://arxiv.org/abs/math/0701294. Algebraic numbers: Conjecture 4.14 in https://arxiv.org/abs/math/0107049.
-10. `determinant-one-does-not-force-integral-inverse`. Question: https://arxiv.org/abs/0905.0604, Question 26. Sofic case: Hayes, https://arxiv.org/abs/1502.03858.
+10. `determinant-one-does-not-force-integral-inverse`, with the short derivation from OpenAI's theorem in 8. Question: https://arxiv.org/abs/0905.0604, Question 26. Sofic case: Hayes, https://arxiv.org/abs/1502.03858.
 11. Lück, https://arxiv.org/abs/1901.00827, Remark 4.3, and his book *L^2-Invariants*, Chapter 3. Both would also follow from the Farrell–Jones conjecture, so finite models may not be the point here.
 12. `kernel-dimensions-pass-to-limits-of-groups` and `kernel-dims-converge-at-free-and-typical-groups`; Jaikin-Zapirain and López-Álvarez, https://arxiv.org/abs/1810.12135, Theorem 1.5.
 13. `vanishing-homology-in-all-covers-positive-l2-betti`. Known for residually finite groups: Lück's approximation theorem. We know no proof for all sofic groups.
