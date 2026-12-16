@@ -25,7 +25,7 @@ Take a closed space whose universal cover can be shrunk to a point, and map it t
 - *Hopf's question* is Problem 5.26 of Kirby's list (1995): is every map of degree 1 or -1 from a closed oriented manifold to itself a homotopy equivalence? According to Hausmann (1987), Hopf raised its part on the fundamental group around 1931. For all closed manifolds see `degree-one-self-maps-need-not-be-equivalences`. For aspherical manifolds it says: is the map injective on `pi_1`?
 - S. Ivanov, [MathOverflow 20827](https://mathoverflow.net/questions/20827) (April 2010), asks about the group: "Are all fundamental groups of aspherical closed smooth manifolds Hopfian?"
 - C. Neofytidis, [arXiv:2211.06803](https://arxiv.org/abs/2211.06803) (2022), asks the same as Problem 2.11, and as Problem 2.12 whether every self-map of an aspherical manifold is a homotopy equivalence, when the degree is 1 or -1, or homotopic to a nontrivial covering. The theorem answers both with no in every dimension from 14 on.
-- The same author, *On a problem of Hopf for circle bundles over aspherical manifolds with hyperbolic fundamental groups* (Algebr. Geom. Topol. 23 (2023), [arXiv:1712.03582](https://arxiv.org/abs/1712.03582), Section 5.2), writes that the Hopf property of every subgroup of finite index "is actually conjectured to be true for all aspherical manifolds". **The theorem contradicts this conjecture.** This is one more reason to read the proof with suspicion.
+- The same author, *On a problem of Hopf for circle bundles over aspherical manifolds with hyperbolic fundamental groups* (Algebr. Geom. Topol. 23 (2023), [arXiv:1712.03582](https://arxiv.org/abs/1712.03582), Section 5.2), writes that the Hopf property of every subgroup of finite index "is actually conjectured to be true for all aspherical manifolds". Section 2 of the same paper calls it a long-standing question whether the group of every closed aspherical manifold is Hopfian. **The theorem contradicts this conjecture.** This is one more reason to read the proof with suspicion.
 - In [arXiv:2512.07238](https://arxiv.org/abs/2512.07238) (2025) the same author states Problem 2.12 again as Problem 1.7, "Strong version of the Hopf problem for aspherical manifolds", and writes that "no example of a closed aspherical manifold with non-Hopfian fundamental group is known".
 
 If the group is Hopfian, then `f` is a homotopy equivalence. The converse is not clear: a closed aspherical manifold with a group that is not Hopfian need not have such a map of degree 1. The theorem gives both.
@@ -44,6 +44,8 @@ If the group is Hopfian, then `f` is a homotopy equivalence. The converse is not
 The reflection trick is applied to a homeomorphism, which has no kernel. The kernel appears only in the last step. This is how the proof avoids the obstacles in attempts 4 and 5 below.
 
 **Proof:** `aspherical-degree-one-self-map-with-kernel-proof`.
+
+**The principle behind it:** `shrinking-an-acyclic-normal-subgroup` says what follows whenever an automorphism of a closed aspherical manifold group shrinks an acyclic normal subgroup, and what every example with an acyclic kernel must contain.
 
 ## What it rests on
 

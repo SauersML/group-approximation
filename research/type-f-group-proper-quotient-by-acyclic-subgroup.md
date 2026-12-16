@@ -44,10 +44,10 @@ For every set `S` of integers Leary builds a group `G_L(S)` of type FP. For `S` 
 
 These groups are finitely presented only if `S` is finite (his Theorem 1.2), and then the shift gives nothing. **What is new
 here, as far as we know, is exactly this: the group is finitely presented and has a finite classifying space.** The
-construction is close to his. What we add is the letter `s` of the proof, which makes infinitely many relations follow from
-finitely many.
+construction is close to his. What we add is the row of copies of `A`, in which each kills the next, and the letter `s` of the
+proof, which describes the whole row by finitely many relations.
 
 **Status.** Proved in `type-f-group-proper-quotient-by-acyclic-subgroup-proof` by an AI agent, and read by one other AI
 agent, who found it correct (see the review of that page). The review asked for the credit to Leary's Theorem 16.5 and for four
-short explanations in the proof. They were added afterwards and not read again. No human expert has read this. No Lean. We
+short explanations in the proof. They were added afterwards and read by the same agent. No human expert has read this. No Lean. We
 do not claim to be first: the search for earlier answers used titles and a few web searches.
