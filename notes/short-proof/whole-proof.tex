@@ -1,0 +1,120 @@
+% The complete first proof on one A4 page: the group of the short paper (lamps.tex) is not MF. Sections 1, 3, 4 and Details A, B there.
+\documentclass[9pt]{extarticle}
+\usepackage[a4paper,left=8.5mm,right=8.5mm,top=7mm,bottom=6.5mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,tikz,multicol}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage[hidelinks,pdftitle={A group that finite matrices cannot imitate: the whole proof on one page}]{hyperref}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\hd}[1]{\par\vspace{2.2pt plus 3pt}\noindent\textbf{#1}\ }
+\newcommand{\step}[1]{\par\vspace{2.6pt plus 3pt}\noindent\textbf{#1.}\ }
+\newcommand{\why}{\par\noindent\textit{Why.}\ }
+\newcommand{\li}{\par\noindent\hangindent=.8em\hangafter=1\makebox[.8em][l]{$\bullet$}}
+\newcommand{\ru}[1]{\par\noindent\hangindent=1.9em\hangafter=1\makebox[1.9em][l]{(R#1)}}
+\setlength{\parindent}{0pt}\setlength{\columnsep}{5mm}\setlength{\columnseprule}{.3pt}
+\setlength{\emergencystretch}{2em}\widowpenalty=0 \clubpenalty=0 \pagestyle{empty}
+\makeatletter\g@addto@macro\normalsize{\abovedisplayskip=2.5pt plus 1pt\belowdisplayskip=2.5pt plus 1pt\abovedisplayshortskip=1pt\belowdisplayshortskip=2pt}\makeatother
+\begin{document}\normalsize
+\begin{center}
+{\LARGE\bfseries A group that finite matrices cannot imitate}\quad{\large the whole proof on one page}\quad{\small[author]}\quad\raisebox{1.5pt}{\footnotesize\begin{tabular}[c]{@{}l@{}}Not peer reviewed, not checked by a human expert.\\[-1pt]AI-assisted, read by AI readers only.\end{tabular}}
+\end{center}
+\vspace{-15pt}
+\begin{multicols*}{2}
+\hd{The question.} A \emph{group} is a collection of moves; with $g$ and $k$ it contains $gk$ (first $k$, then $g$) and the move that undoes $g$. Can finite matrices \emph{imitate} every group: for each finite list of moves and each $\varepsilon>0$, are there $d\times d$ matrices $\hat g$ (real or complex; the size $d$ may depend on list and $\varepsilon$) that change no lengths, so that for $g,k$ in the list $\hat g\hat k$ and $\widehat{gk}$ differ by at most $\varepsilon$ on vectors of length $1$, while $\hat g$ and $\hat k$ stay visibly different if $g\ne k$ (by an amount not shrinking with $\varepsilon$)? \textbf{No: the group $G$ below cannot be imitated.}
+
+\hd{The hotel.} There is a lamp for every infinite sequence $t$ of numbers $1,2,3,\dots$, and one more lamp $0t$ for every $t$. \emph{Room} $k$ holds the lamps $kt$ (write $k$ in front of $t$). So the rooms $1,2,3,\dots$ together hold all the $t$: \emph{every single room is as large as all of these together.} In a \emph{state}, finitely many lamps are lit, and there is a sign $+$ or $-$. The moves:
+
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\newcommand{\hot}[1]{\draw (0,#1) rectangle (2.7,#1+.32) (3.1,#1) rectangle (8.3,#1+.32); \foreach \k in {5.1,6.6,7.6} {\draw (\k,#1)--+(0,.32);}}
+\newcommand{\run}[3]{\shade[left color=black!50,right color=black!8] (#1,#3) rectangle (#2,#3+.32);}
+\useasboundingbox (0,-1.42) rectangle (9.1,1.42);
+\run{3.1}{8.3}{-.48} \run{5.1}{6.6}{-.93} \run{3.1}{5.1}{-1.38} \run{5.1}{6.6}{-1.38} \run{6.6}{7.6}{-1.38} \run{7.6}{8.3}{-1.38}
+\hot{0} \hot{-.48} \hot{-.93} \hot{-1.38}
+\node at (1.35,.16) {room $0$}; \node at (4.1,.16) {room $1$}; \node at (5.85,.16) {room $2$}; \node at (7.1,.16) {$3$}; \node at (7.95,.16) {$\cdots$};
+\draw (3.1,.4)--(3.1,.8)--(8.3,.8)--(8.3,.4); \draw[<->] (1.0,.4) .. controls (1.2,1.35) and (6.2,1.6) .. (6.9,.86);
+\node[fill=white,inner sep=1pt] at (3.4,1.2) {$\sigma$ swaps $0t\leftrightarrow t$};
+\draw[<->] (2.2,.36) .. controls (2.8,.66) and (5.2,.66) .. (5.75,.36); \node[fill=white,inner sep=1pt] at (4.05,.57) {$p_2$ swaps $0t\leftrightarrow2t$};
+\node[right] at (8.35,-.32) {$b$}; \node[right] at (8.35,-.77) {$b_2$}; \node[right] at (8.35,-1.22) {$b_\infty$};
+\end{tikzpicture}
+
+\li $\sigma$ swaps room $0$ with all other rooms together, $p_k$ with room $k$.
+\li $x$ switches the lamp $0111\dots$ in room $0$; $c$ flips the sign.
+\li A \emph{program} $b$ works outside room $0$ (shaded): it rearranges the lamps $t$, then flips the sign if the number of lit lamps in some fixed set of lamps $t$ is odd. The \emph{check} $z$ rearranges nothing and counts all lamps $t$.
+\li $b_k$ is the copy of $b$ that works in room $k$ only (it treats $kt$ as $b$ treats $t$). And $b_\infty$ runs a copy in all rooms $1,2,3,\dots$ at once: \emph{one single move!}
+
+$S$ is a list of ten programs that undo themselves, $z$ among them (box A). The set $A$ of all their products contains all $s_k$ and $s_\infty$, for $s\in S$. \textbf{$G$ consists of all products of $\sigma,p_1,x$ and the ten programs.} By box A, $p_k,c\in G$.
+
+\hd{Four rules,} seen from what the moves do:
+\ru1 Programs in different rooms \emph{commute}: their order does not matter.
+\ru2 $x_k=p_kxp_k$ switches a lamp in room $k$. It commutes with $s_j$ for $j\ne k$; but $z_kx_k=c\,x_kz_k$, since one lamp more or less changes ``odd''.
+\ru3 $s\cdot\sigma p_i=\sigma p_i\cdot s_i$. For $\sigma p_i$ carries $it$ to $t$, where $s$ does what $s_i$ did before (and all that was outside room $i$ goes into room $0$).
+\ru4 $c$ commutes with all moves; $c^2=1$, but $c\ne1$ ($1$: do nothing).
+
+\hd{The idea.} A move $g$ turns a matrix $v$ into $\hat gv\hat g^{-1}$. Take a largest space of matrices that hardly feel the programs (drawn in room $0$, where no program works). Working in all other rooms at once is a \emph{single} move, so it hardly disturbs them. After a small repair, \emph{the average room disturbs them almost not at all}. Nor does it disturb a switch hidden in another room, and this switch doubles the space!
+
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\newcommand{\bx}[4]{\draw[#4] (.36*#1+2.18,#3+.07+.22*#2) rectangle +(.29,.17);}
+\newcommand{\dt}[3]{\fill (.36*#1+2.325,#3+.155+.22*#2) circle [radius=1.3pt];}
+\newcommand{\hot}[1]{\draw (2.11,#1) rectangle (3.62,#1+.53) (3.9,#1) rectangle (9.1,#1+.53); \foreach \k in {4.6,5.1,6.3,6.8,8.5} {\draw (\k,#1)--+(0,.53);} \foreach \k in {4.85,6.55,8.8} {\node at (\k,#1+.26) {\tiny$\cdots$};}}
+\hot{1.95} \hot{1.15}
+\draw[line width=1.2pt] (2.11,0) rectangle (3.62,.53);
+\node at (2.86,2.64) {room $0$}; \node at (4.25,2.64) {$1$}; \node at (5.7,2.64) {room $i$}; \node at (7.65,2.64) {room $n{+}1$};
+\foreach \c in {0,1,2,3} {\foreach \l in {0,1} {\bx{\c}{\l}{1.95}{fill=black!20}}}
+\bx{0}{0}{1.15}{densely dotted} \bx{0}{1}{1.15}{fill=black!20}
+\foreach \c in {1,2,3} {\foreach \l in {0,1} {\bx{\c}{\l}{1.15}{fill=black!20}}}
+\draw[line width=1.2pt] (5.1,1.15) rectangle (6.3,1.68); \node at (5.7,1.41) {quieter};
+\fill (7.1,1.41) circle [radius=1.8pt]; \node[right] at (7.1,1.41) {switch};
+\draw[rounded corners=2pt] (7.1,1.1)--(7.1,.84)--(2.86,.84); \draw[->] (2.86,1.1)--(2.86,.57);
+\node[fill=white,inner sep=1.5pt] at (5.1,.84) {$\sigma p_i$ carries both into room $0$};
+\foreach \c in {-3,-2,-1,0,1,2,3} {\foreach \l in {0,1} {\bx{\c}{\l}{0}{fill=black!20}}}
+\foreach \c in {-3,-2,-1} {\foreach \l in {0,1} {\dt{\c}{\l}{0}}}
+\dt{0}{0}{0}
+\node[left] at (2.05,2.21) {$D$, the most}; \node[left] at (2.05,1.41) {more than $\frac34D$};
+\node[right,align=left] at (3.75,.26) {more than $\frac32D$, but there are only $D$ places\\[1pt] (box: a quiet matrix; dot: times the switch)};
+\end{tikzpicture}
+
+\hd{Before we start.} Suppose that matrices imitate $G$. By box B we may assume that they are real, that $\hat c=-1$, and that $\hat g$ is symmetric with $\hat g^2=1$ if $g^2=1$. A $d\times d$ matrix $v$ is a vector with $d^2$ entries; $\abs v$ is its length and $\ip{v,w}$ the dot product. A move $g$ acts on $v$ by $gv=\hat gv\hat g^{-1}$: $\hat g$ acts on the columns, then on the rows. This keeps lengths and dot products, and $\ip{gv,w}=\ip{v,gw}$ if $g^2=1$. Rules between moves hold here up to a \emph{tiny} error: $\abs v$ (for squares: $\abs v^2$) times a number that is as small as we like and the same for all $v$. (We choose $n$, $q$, $\lambda$ below in this order, then the finite list, and $\varepsilon$ last.) How much do the programs disturb $v$, and in room $i$ alone?
+\[ \textstyle E(v)^2=\sum_{s\in S}\abs{sv-v}^2,\qquad E_i(v)^2=\sum_{s\in S}\abs{s_iv-v}^2 . \]
+A product of $m$ programs of $S$ moves $v$ by at most $m\,E(v)$ + tiny. A space of $d\times d$ matrices is \emph{quiet} if $E(v)^2\le\lambda\abs v^2$ for all its $v$.
+
+\emph{One known theorem is used:} a linear map $L$ with $\ip{Lv,w}=\ip{v,Lw}$ (we call it \emph{symmetric}) has a basis of perpendicular eigenvectors.
+
+\hd{\large The proof}
+\step1\textbf{There is a largest quiet space $U$}, as \emph{the matrices are finite}: its dimension is $D\le d^2$. And $D\ge1$, as the multiples of the identity matrix form one.
+
+\step2\textbf{We can forget all rooms but room $i$.} Let $i\le n$, and let the \emph{others} (all with $g^2=1$) be the moves $s_k$ ($k\le n$, $k\ne i$) and $s_\infty s_i$ ($s$ in all rooms except $0$ and $i$), $s\in S$. Let $M_iv$ be the average of $\frac12(v+gv)$ over all others $g$; $\Lambda_i=M_i^q$ (average $q$ times). \emph{If one of the others turns $r$ into $-r$ (+ tiny), then $\Lambda_i$ wipes $r$ out: $\abs{\Lambda_ir}\le\theta\abs r$ (+ tiny), $\theta$ as small as we like for large $q$.}
+\why $M_i$ is symmetric with eigenvalues $0\le t\le1$, as $0\le\ip{v,\frac12(v+gv)}\le\abs v^2$. Let $gr=-r$ (if only + tiny, take $\frac12(r-gr)$ for $r$) and $w=M_i^{2q}r$. Then $\abs{\Lambda_ir}^2=\ip{r,w}=\frac12\ip{r-gr,w}=\frac12\ip{r,w-gw}\le\frac12\abs r\,\abs{w-gw}$. For the $N$ others $g$, the numbers $\ip{w,w-gw}\ge0$ have the average $2\ip{w,w-M_iw}$. So $\abs{w-gw}^2=2\ip{w,w-gw}\le4N\ip{w,w-M_iw}\le\frac{4N}{4q+1}\abs r^2$: cut $r$ into eigenvectors and use $(4q+1)\,t^{4q}(1-t)\le(1+t+\dots+t^{4q})(1-t)\le1$.
+
+\step3\textbf{Copies are free:} $\sum_{i\le n}E_i(\Lambda_iv)^2\le K\,E(v)^2$ + tiny for all $v$. \emph{Here $K=1450$, however many rooms there are!}
+\why Take one $s\in S$; let $u=v-s_\infty v$, $v_i=v-s_iv$, $y_i=\Lambda_iv_i$. By (R1) $y_i$ is $\Lambda_iv-s_i\Lambda_iv$ (+ tiny), the disturbance we ask for. So $s_k$ turns $y_k$ into $-y_k$ (+ tiny), and $s_\infty s_i$ turns $u-v_i=s_iv-s_\infty v$ into its negative (+ tiny). By step 2, $\Lambda_iy_k\approx0$ for $k\ne i$, and $\Lambda_iu\approx\Lambda_iv_i$. Hence $\ip{y_i,y_k}=\ip{v_i,\Lambda_iy_k}\approx0$, and $\ip{u,y_i}=\ip{\Lambda_iu,v_i}\approx\ip{\Lambda_iv_i,v_i}\ge\abs{y_i}^2$ (as $t^q\ge t^{2q}$). \emph{So the $y_i$ are perpendicular parts of the one vector $u$}, and Pythagoras says $\sum\abs{y_i}^2\le\abs u^2$ + errors (multiply out $0\le\abs{u-\sum y_i}^2$). Each error is $\theta$ times a product of two lengths (+ tiny). As $s_i$ and $s_\infty$ are products of programs of $S$, all lengths here are at most $E(v)$ times a number that depends only on $n$ (+ tiny). So for large $q$ the errors add up to at most $E(v)^2$ + tiny. And $\abs u\le12E(v)$ + tiny (box A). So $\sum\abs{y_i}^2\le(12^2+1)E(v)^2$ + tiny. Add up the ten $s$.
+
+\step4\textbf{In some room most of $U$ is quieter.} Let $n=6K$. \emph{There are $i\le n$ and a space $U_1\subset U$ with $\dim U_1>\frac34D$ and $E_i(\Lambda_iv)^2\le\frac7{10}\lambda\abs v^2$ on $U_1$.}
+\why Add up step 3 for $D$ perpendicular $v\in U$ of length $1$. All rooms together get at most $(K\lambda+\text{tiny})D$, so some room $i$ gets at most $(\frac\lambda6+\text{tiny})D$. Now $E_i(\Lambda_iv)^2$ is a sum of squares of linear expressions in $v$, that is, $\ip{Lv,v}$ with $L$ symmetric on $U$. The sum of these $D$ numbers is the trace of $L$, the same for every choice of the $D$ vectors. So choose eigenvectors. As $\frac16<\frac14\cdot\frac7{10}$, fewer than $\frac14D$ of them get more than $\frac7{10}\lambda$; the others span $U_1$.
+
+\step5\textbf{A hidden switch doubles this space.} Let $x'=x_{n+1}$, $z'=z_{n+1}$ and $Pa=\frac12(a+z'a)$. \emph{For all $a,b$ the matrices $Pa$ and $\hat x'\cdot Pb$ (a product) are perpendicular (+ tiny). All $u=P\Lambda_iv+\hat x'\cdot P\Lambda_iw$ with $v,w\in U_1$ have $\abs u^2\ge\frac45(\abs v^2+\abs w^2)$ and form a space $U_2$ with $\dim U_2=2\dim U_1>\frac32D$.}
+\why $z'$ leaves $Pa$ as it is, since $z'z'a=a$, and turns $\hat x'\cdot Pb$ into its negative (+ tiny), by (R2) and $\hat c=-1$. But $z'$ keeps dot products, so $\ip{Pa,\hat x'\cdot Pb}$ is almost minus itself, so $\approx0$. For some $C$, all $P\Lambda_i$ ($i\le n$) are averages of products of at most $C$ programs of $S$; choose $\lambda$ with $C\sqrt\lambda=\frac1{20}$. Then $P\Lambda_iv$ is within $\frac1{20}\abs v$ of $v$, so $\abs{P\Lambda_iv}^2\ge\frac9{10}\abs v^2$, up to tiny errors; likewise for $w$, and $\hat x'$ changes no lengths. Now use Pythagoras. So $u=0$ only if $v=w=0$.
+
+\step6\textbf{Too many quiet matrices.} \emph{The matrices $\sigma p_iu$ with $u\in U_2$ form a quiet space of dimension more than $\frac32D$. But $D$ was the largest!}
+\why By (R1) and (R2) $s_i$ commutes with $z'$ and $x'$. So $s_iu-u=Pa+\hat x'\cdot Pb$ (+ tiny) with $a=s_i\Lambda_iv-\Lambda_iv$ and $b=s_i\Lambda_iw-\Lambda_iw$. By step 5, and as $P$ and $\hat x'$ make nothing longer, $\abs{s_iu-u}^2\le\abs a^2+\abs b^2$ + tiny. Add up the ten $s$ and use step 4: $E_i(u)^2\le\frac7{10}\lambda(\abs v^2+\abs w^2)$ + tiny $\le\frac9{10}\lambda\abs u^2$. By (R3) $s$ disturbs $\sigma p_iu$ as much as $s_i$ disturbs $u$. So $E(\sigma p_iu)^2\le\lambda\abs u^2$, and $\abs{\sigma p_iu}=\abs u$. \textbf{So $G$ cannot be imitated.}\hfill$\blacksquare$
+
+\par\vspace{1.5pt plus 1.5pt}
+{\centering\emph{An infinite hotel always has room for more. A finite matrix has not.}\par}
+{\footnotesize
+\hd{Box A: the ten programs.} Put the rooms in a line. Two mirrors $f$ and $f'$ swap whole rooms:\par
+\begin{tikzpicture}[x=.62cm,y=1cm,font=\footnotesize,baseline=0]
+\useasboundingbox (-.9,-.52) rectangle (14,.52);
+\foreach \k/\n in {0/7,1/5,2/3,3/1,4/2,5/4,6/6} {\node[inner sep=1pt] at (\k,0) {$\n$};}
+\node at (-.75,0) {$\cdots$}; \node at (6.75,0) {$\cdots$};
+\foreach \a/\b/\h in {3/4/.12,2/5/.3,1/6/.48} {\draw[<->] (\a,.14) .. controls +(.25,\h) and +(-.25,\h) .. (\b,.14);}
+\foreach \a/\b/\h in {2/4/.12,1/5/.3,0/6/.48} {\draw[<->,densely dashed] (\a,-.14) .. controls +(.25,-\h) and +(-.25,-\h) .. (\b,-.14);}
+\node[right] at (7.3,.32) {$f$ (above): $1,2$ and $3,4$ and $5,6\dots$};
+\node[right] at (7.3,0) {$f'$ (below): $2,3$ and $4,5$ and $6,7\dots$};
+\node[right] at (7.3,-.32) {First $f'$, then $f$: one step to the right.};
+\end{tikzpicture}\par
+\emph{Infinite alone is no obstacle:} on a large circle of $m$ rooms, $f,f'$ are exact $m\times m$ matrices. Let $W$ swap only the rooms $1,2$. Step, swap, step back: this gives the swaps of all neighbours, and with them the swap $W_{jk}$ of any two rooms. Let $\iota$ swap $ijt\leftrightarrow(i\circ j)t$ for all even $i,j$, where $2k\circ2l=2^k(2l-1)-1$ runs through all odd numbers once. Let $b_{\rm ev}$ run a copy of $b$ in every even room. \emph{$S$ consists of $z,W,f,f',\iota$ and $z_{\rm ev},W_{\rm ev},f_{\rm ev},f'_{\rm ev},\iota_{\rm ev}$.} Let $b\in S$. Then $b_{\rm ev}\in A$: if $b=s_{\rm ev}$, then $b_{\rm ev}=\iota fs_{\rm ev}f\iota$. So $b_\infty=b_{\rm ev}\cdot fb_{\rm ev}f\in A$ (even rooms, odd rooms), with at most $5+1+5+1$ factors. And $b_2=b_{\rm ev}\cdot(ff')b_{\rm ev}(ff')^{-1}\in A$ (all even rooms; all but room $2$); by swaps all $b_k\in A$. Also $p_k=W_{1k}p_1W_{1k}$ and $c=z_1x_1z_1x_1$.
+\hd{Box B: a good start.} Write $a+bi$ as $\left(\begin{smallmatrix}a&-b\\b&a\end{smallmatrix}\right)$: real matrices suffice. $\hat1\hat1\approx\hat1$ gives $\hat1\approx1$. If $g^2=1$, then $\hat g^2\approx1$, so $\hat g\approx\hat g^{-1}=\hat g^T$; replace $\hat g$ by $\frac12(\hat g+\hat g^T)$, and its eigenvalues (near $\pm1$) by $\pm1$. As $\hat c$ is not near $1$, some vectors have $\hat cv=-v$; as $c$ commutes with all moves, each $\hat g$ almost maps their space to itself. Keep only this block $m$ of $\hat g$; products still fit, and $m^Tm\approx1$. So $m(m^Tm)^{-1/2}$ is near $m$ and changes no lengths (the power has the eigenvectors of $m^Tm$, with $t^{-1/2}$ for $t$). Now $\hat c=-1$ (minus the identity matrix). Make $\hat g$ symmetric again if $g^2=1$.
+\hd{More.} Mathematicians say: $G$ is not MF. Even if errors need to be small only \emph{on average}, $G$ cannot be imitated (not sofic, not hyperlinear), by the same plan with weighted dimensions: see the paper with this title, {\ttfamily github.com/SauersML/group-approximation}. First such groups we know of (2026): OpenAI (not sofic); Eckhardt and, concurrently, this repository (not MF); Liu (not hyperlinear), generalized by Alekseev, Liu, Thom.\par}
+\end{multicols*}
+\end{document}
