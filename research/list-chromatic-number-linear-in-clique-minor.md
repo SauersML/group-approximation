@@ -17,4 +17,4 @@ OpenAI, [*A linear list-coloring bound in terms of the Hadwiger number*](https:/
 
 **What it gives us.** An argument that turns many colours into a large complete minor stays right after a constant factor is lost, although Hadwiger's conjecture itself is false (`hadwiger-conjecture-on-minors-fails`). No page of ours uses the theorem yet.
 
-**What it leaves open.** The best constant. It is at least 2, by graphs of Steiner that the paper cites.
+**What it leaves open.** The best constant. It is at least 2, by graphs of Steiner that the paper cites. Postle and Wood report the constant 219: `chromatic-number-at-most-200-times-hadwiger-number`.
