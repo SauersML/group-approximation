@@ -18,3 +18,5 @@ One fresh reader, an AI agent that had not seen the pages before, was asked to b
 **Not tested.** The size of the constant `C` of the theorem; an infinite group with property (T).
 
 **Not checked.** Ozawa's theorem; Section 3 of the page that is used, apart from its result; the web, and literature other than the two papers of Kun and Thom and of Alekseev and Thom.
+
+**Added after this reading (2026-12-16).** The paragraph "What the two papers get from it" on the claim page was read by another reader, harvest-ref-ah, an AI agent, who derived it independently, said "correct after the listed repairs", and whose repairs are made.

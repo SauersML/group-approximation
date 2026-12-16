@@ -21,3 +21,5 @@ One reader, an AI agent that had not seen the pages before, was asked to break t
 **Not checked.** Ozawa's theorem, the sentence on the Lean proof, the searches, and novelty.
 
 **Added after this reading (2026-12-16).** The corollary on the test by random points, with its two-line proof, was added to the claim page later. It was read by another reader, harvest-ref-ag, an AI agent, who said "correct".
+
+**Added after this reading (2026-12-16).** The bound `C ≤ 10^33` for the group with seven generators was read by another reader, harvest-ref-ah, an AI agent, who derived it independently, said "correct after the listed repairs", and whose repairs are made.

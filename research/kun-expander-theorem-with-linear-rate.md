@@ -34,7 +34,7 @@ Now divide the model into expanders and a rest, the garbage, in the best possibl
 
     c = 36/(λ|S|)    and    h = λ|S|/7200,
 
-and for `K_0` the least `K` with `(1 - λ/2)^{K/2} ≤ (λ/2)^{1/2}/128`. For exact actions of `Γ` every subset `A` of an orbit `Z` with `|A| ≤ |Z|/2` has `|∂A| ≥ (λ|S|/2)|A|`. This is sharp for `Γ = (Z/2)^n`, `n ≥ 3`, with the standard generators, `λ = 2/n` and `A` half of the cube: there `|∂A| = |A|`. So no bound that depends only on `λ` and `|S|` can be better than `h` by more than the factor 3600. The constant `C` of the theorem can be computed from the identity too, but it is very large.
+and for `K_0` the least `K` with `(1 - λ/2)^{K/2} ≤ (λ/2)^{1/2}/128`. For exact actions of `Γ` every subset `A` of an orbit `Z` with `|A| ≤ |Z|/2` has `|∂A| ≥ (λ|S|/2)|A|`. This is sharp for `Γ = (Z/2)^n`, `n ≥ 3`, with the standard generators, `λ = 2/n` and `A` half of the cube: there `|∂A| = |A|`. So no bound that depends only on `λ` and `|S|` can be better than `h` by more than the factor 3600. The constant `C` of the theorem can be computed from the identity too, but it is very large. For the group with the generators `x_0, ..., x_6` and the relations `x_i x_{i+1} x_{i+3} = 1` (indices modulo 7) one has `λ > 0.108` and `|S| = 14`, so `c < 24`, and for a good choice of the free integers in the proof `C ≤ 10^33`, where a point is bad if one of these seven relations fails there and inverse letters act as inverse permutations. The computation is in `research/artifacts/ga-harvest/constant-for-seven-letters.py`. A page for students on this theorem and its companions is `notes/new-branches/how-a-picture-repairs-itself.md`.
 
 ## What is known, and what is new here
 
