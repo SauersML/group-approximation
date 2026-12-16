@@ -8,7 +8,10 @@ distinct_from:
   binary-leavitt-unit-group-hyperlinear: that asks for a faithful model; this upgrades any faithful model to one whose global commutant is a factor.
 ---
 
-**OPEN.** Let `H = L_(F_2)(1,2)^x`. If `H` is hyperlinear, some homomorphism
+**SETTLED (2026-12-15).** True **vacuously**: `H` is not hyperlinear
+(`leavitt-factorial-model-implication-is-vacuous`). This is not a positive result on factorial commutants. The text below and the comparison lines above were written while this was open.
+
+Let `H = L_(F_2)(1,2)^x`. If `H` is hyperlinear, some homomorphism
 `pi : H -> U(prod_omega M_(d_n))` with regular trace has a factor as global
 commutant `pi(H)' cap prod_omega M_(d_n)`.
 

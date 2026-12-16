@@ -33,23 +33,9 @@ Glebsky's Theorem 1.1 therefore makes `W` weakly sofic.  Kun--Thom
 Theorem A makes `W` nonsofic.  Hence weak soficity does not imply
 soficity.  End proof.
 
-## Provenance note
+## Credit
 
-This deduction is recorded on Fournier-Facio's homepage
-(`https://www.fffmaths.com/`) as a consequence of the August 2026 results —
-"This also shows that there are weakly sofic groups that are not sofic,
-clarifying the relationship between soficity and the other approximation
-properties for which non-examples are still to be found" — without a proof
-or a citation for the permanence step.
-
-An exhaustive search (2026-08-14) found the deduction **in no paper by
-anyone**: "weakly sofic", "Glebsky", "hyperlinear" and "bi-invariant" all
-occur zero times in the full PDF of Fournier-Facio arXiv:2608.02025;
-"weakly sofic" and "bi-invariant" occur zero times in the full PDF of
-Kun--Thom arXiv:2608.06222; and none of Fournier-Facio's fifteen most recent
-arXiv abstracts (through 2026-08-03) mentions weak soficity.
-
-So the homepage sentence is an unsupported-in-the-literature remark and must
-not be cited as literature.  The claim it asserts is nevertheless true, and
-the composition above establishes it from two primary sources that were
-read: cite Glebsky (RMI 2023) and Kun--Thom Theorem A, never the homepage.
+This deduction is stated in Fournier-Facio, arXiv:2608.02025v2 (14 August 2026), Remark 1.4, for the Kun--Thom wreath products and
+with a reference to Glebsky: "This also shows that there are weakly sofic groups that are not sofic". The details are written out here.
+Version 1 of that paper (3 August 2026) does not have the remark. An earlier text of this section, which said that the deduction was in no
+paper, was wrong and is replaced (2026-12-15).

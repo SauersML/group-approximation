@@ -10,7 +10,10 @@ distinct_from:
   kazhdan-weak-ucp-stability-is-flexible-stability: that is a general equivalence for all hyperlinear approximations of a Kazhdan group; this is a strictly restricted approximation class selected by extension to the pinned wreath presentation
 ---
 
-OPEN.  Fix the explicit Kun--Thom Theorem E pair `Gamma<G`, a strict
+**SETTLED (2026-12-15).** True **vacuously**: `W` is not hyperlinear, so it has no canonical microstates
+(`kt-actor-exactification-is-vacuous`). It gives nothing on flexible stability of `G`. The text below and the comparison lines above were written while this was open.
+
+Fix the explicit Kun--Thom Theorem E pair `Gamma<G`, a strict
 compressor `t Gamma t^(-1)<Gamma`, and
 
 ```text

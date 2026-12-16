@@ -9,7 +9,10 @@ distinct_from:
   binary-leavitt-unit-group-hyperlinear: that asks whether any faithful model exists; this excludes only models whose global commutant is a factor.
 ---
 
-**OPEN.** Let `H = L_(F_2)(1,2)^x`. There is no homomorphism
+**SETTLED (2026-12-15).** `H` has no canonical matrix model at all, because it is not hyperlinear
+(`leavitt-no-factorial-model-from-nonhyperlinearity`). The text below and the comparison lines above were written while this was open.
+
+Let `H = L_(F_2)(1,2)^x`. There is no homomorphism
 `pi : H -> U(prod_omega M_(d_n))` with regular trace `tau o pi = delta_1`
 whose global commutant `pi(H)' cap prod_omega M_(d_n)` is a factor.
 

@@ -8,7 +8,11 @@ distinct_from:
   wreath-amenable-near-representation: That asks for a witness for the Kun--Thom wreath; this concerns the separate torsion-free Fournier--Facio candidate.
 artifacts:
   - research/artifacts/fournier-facio-hyperlinearity-survivor-audit-2026-09-11.md
+refuted_by:
+  - fournier-facio-has-no-purely-singular-free-near-representation
 ---
+
+**REFUTED (recorded 2026-12-15).** This is the negation of `fournier-facio-has-no-purely-singular-free-near-representation`, which is established through `fournier-facio-nonhyperlinear-via-rigid-defect`. The text below and the comparison lines above were written while the question was open.
 
 For the finitely presented torsion-free Fournier--Facio group `G`, construct
 a Hilbert space `H`, a purely singular invariant state `phi` on `B(H)`, and a

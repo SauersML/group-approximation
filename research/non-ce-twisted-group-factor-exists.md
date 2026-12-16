@@ -5,6 +5,9 @@ kind: claim
 title: A non-Connes-embeddable twisted group factor exists
 ---
 
+**SETTLED (2026-12-15).** The trivial multiplier on the binary Leavitt unit group is a witness
+(`nonce-twisted-factor-from-trivial-cocycle`). The text below was written while this was open.
+
 There are a countable group `Gamma` and a scalar multiplier
 `omega in Z^2(Gamma,T)` such that `L_omega(Gamma)` is not Connes embeddable.
 

@@ -10,7 +10,10 @@ artifacts:
   - research/artifacts/leavitt-full-character-classification-2026-09-08.md
 ---
 
-**OPEN.** Construct a character `chi` of `H=L_(F_2)(1,2)^x` whose
+**SETTLED (2026-12-15).** The regular character is a witness, because the group is not hyperlinear
+(`leavitt-bad-character-from-nonhyperlinearity`). The text below and the comparison lines above were written while this was open.
+
+The claim: there is a character `chi` of `H=L_(F_2)(1,2)^x` whose
 tracial GNS von Neumann algebra is not Connes embeddable.
 
 The classification `binary-leavitt-full-character-simplex` discharges

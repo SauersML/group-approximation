@@ -12,8 +12,11 @@ artifacts:
   - research/artifacts/leavitt-24k-relative-unitary-reduction-2026-09-08.md
 ---
 
-**OPEN.**  In the notation of `binary-leavitt-hyperlinear-iff-24k-feasible`,
-exhibit `m` and `eta > 0` with
+**SETTLED (2026-12-15).** Such `m` and `eta` exist, because the group is not hyperlinear
+(`leavitt-24k-gap-from-nonhyperlinearity`). No explicit `m` or `eta` is known from this. The text below and the comparison lines above were written while this was open.
+
+In the notation of `binary-leavitt-hyperlinear-iff-24k-feasible`,
+there are `m` and `eta > 0` with
 
 ```text
 max_(r in T_m) || pi_(k,U)(r) - I ||_(2,24k) >= eta

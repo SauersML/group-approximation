@@ -8,7 +8,11 @@ distinct_from:
   fournier-facio-universal-frobenius-stable-t-embedding: That concerns unnormalized Frobenius stability of a related universal construction; this asks for canonical normalized-HS models of the concrete nonsofic group.
 artifacts:
   - research/artifacts/fournier-facio-hyperlinearity-survivor-audit-2026-09-11.md
+refuted_by:
+  - fournier-facio-has-no-purely-singular-free-near-representation
 ---
+
+**REFUTED (recorded 2026-12-15).** By `fournier-facio-hyperlinear-iff-singular-near`, `G` is hyperlinear iff it has a purely singular essentially free amenable near representation. By `fournier-facio-has-no-purely-singular-free-near-representation` it has none; the live route there is `fournier-facio-nonhyperlinear-via-rigid-defect`. The text below and the comparison lines above were written while the question was open.
 
 The finitely presented torsion-free group `G` fixed in
 `fournier-facio-torsion-free-skeleton` has canonical normalized-Hilbert--

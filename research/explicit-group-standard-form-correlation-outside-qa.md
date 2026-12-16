@@ -9,7 +9,10 @@ distinct_from:
   lcs-tracial-ru-gap-equiv-nonhyperlinear: that is the Paddock--Slofstra equivalence for binary linear systems, where every model uses group elements and the canonical trace; this places no group-element, trace, or synchrony condition on the witness.
 ---
 
-OPEN. Find a finitely presented group `Lambda`, finite sets `X,Y,A,B`,
+**SETTLED (2026-12-15).** Existence follows from a finitely presented nonhyperlinear group
+(`group-standard-form-witness-from-fp-leavitt`). **No explicit witness is given**, and the question for a prescribed host stays open. The text below and the comparison lines above were written while this was open.
+
+The claim: there are a finitely presented group `Lambda`, finite sets `X,Y,A,B`,
 projection-valued measures `{P_(x,a)}_a` in `L(Lambda)` and `{Q_(y,b)}_b` in
 `L(Lambda)'`, and a unit vector `xi in l^2(Lambda)`, such that
 

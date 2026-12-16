@@ -14,7 +14,8 @@ distinct_from:
 **Setting.** All groups are countable. The rank length on `GL_n(F)` is `rho(A, 1) = rank(A - 1)/n`.
 - `L_p` (`p` prime) is the class of groups that embed in a rank ultraproduct `prod_omega GL_(n_i)(F_(q_i)) / N_omega`
   with every `q_i` a power of `p`. This is `F_p`-linear soficity.
-- `L_inf` is the class of groups that embed in such an ultraproduct with `char F_(q_i) -> infinity` along `omega`.
+- `L_inf` is the class of groups that embed in such an ultraproduct with `char F_(q_i) -> infinity` along `omega`:
+  for every `N` the set `{i : char F_(q_i) >= N}` is in `omega`.
 - The **characteristic spectrum** of `G` is `S(G) = { p : G in L_p } union { inf : G in L_inf }`.
 
 **Theorem.**
@@ -32,14 +33,16 @@ distinct_from:
    - (b) `group-not-linear-sofic-in-any-positive-characteristic-exists`: some group `G` is in no `L_p`.
 5. **Economical form.** Fix any `H` not in `L_inf`. Then the root holds iff for each of the finitely many primes
    `p` in `S(H)` some group `G_p` is not `F_p`-linear sofic.
-   - The witness is `W = H * G_(p_1) * ... * G_(p_k)`.
-   - It can be taken two-generator simple.
+   - `W = H * G_(p_1) * ... * G_(p_k)` is not linear sofic over finite fields, and it embeds in a two-generator simple
+     group with the same property. That `W` itself is not weakly sofic is not claimed (corrected 2026-12-15).
 
 **What this changes.**
-- The root is a conjunction of two independent problems of different nature.
+- The root is a conjunction of two problems of different nature. Component (b) is settled since 2026-12-15 by a preprint that is not
+  refereed (Mghirbi--Douglas, arXiv:2611.04599), so the root is now
+  equivalent to component (a) (`non-weakly-sofic-iff-no-large-char-rank-models`).
 - Char-`p` stable-finiteness certificates are relevant to the root. If `F_p[G_p]` is not stably finite, then `G_p` is
-  not in `L_p` (`linear-sofic-group-algebra-is-stably-finite`). Such a `G_p` supplies the `p`-component of every
-  witness.
+  not in `L_p` (`linear-sofic-group-algebra-is-stably-finite`). Such a `G_p` supplies the `p`-component of a
+  witness of this product form. Such `G_p` now exist for every `p` (`direct-finiteness-fails-in-every-positive-char`).
   - This corrects the reading on `non-finite-field-linear-sofic-group-exists` that the characteristic-two Kaplansky
     route "cannot produce a witness here". It cannot produce one alone, but it supplies the `p = 2` part.
 - Component (a) is the metric part. By `c-linear-sofic-iff-bounded-dimension-large-characteristic`, it cannot be

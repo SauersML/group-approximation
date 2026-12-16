@@ -10,7 +10,11 @@ distinct_from:
   wreath-not-sofic: that is the established NONSOFICITY of the candidate, an obstruction imported by citation; this is a construction target for its HYPERLINEARITY — opposite directions on the same group, and the pair of them is exactly what would answer Q3.4
 artifacts:
   - research/artifacts/kun-thom-2608-06222-verified.md
+refuted_by:
+  - kun-thom-wreath-family-is-not-hyperlinear
 ---
+
+**REFUTED (recorded 2026-12-15).** By `hyperlinear-near-representation-criterion` such a near representation exists iff `W` is hyperlinear, and `kun-thom-wreath-family-is-not-hyperlinear` says that it is not. The text below and the comparison lines above were written while the question was open.
 
 Construct an essentially free amenable near representation of
 `W = (⊕_{G/Γ} ℤ/2ℤ) ⋊ G` on a Hilbert space, in the sense of Kahl–Schneider.

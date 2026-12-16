@@ -10,7 +10,11 @@ distinct_from:
 artifacts:
   - notes/ATLAS_HS_CRITERION.md
   - notes/NOTEPAD.md
+refuted_by:
+  - leavitt-steinberg-hs-stable
 ---
+
+**REFUTED (recorded 2026-12-15).** This is the negation of `leavitt-steinberg-hs-stable`, which is established from `binary-leavitt-unit-group-is-not-hyperlinear`. The text below and the comparison lines above were written while the question was open.
 
 Construct a normalized-HS asymptotic representation of
 `St_5(L_(F_2)(1,2))` that cannot be corrected to genuine finite-dimensional

@@ -15,7 +15,10 @@ artifacts:
   - research/artifacts/hs-masa-lift-positive-part2-2026-09-13.md
 ---
 
-**OPEN.** Let `Gamma < G` be the Kun--Thom Theorem E pair. For every trace-preserving
+**SETTLED (2026-12-15).** True because commutants of Kazhdan groups are internal
+(`actor-liftable-masa-from-internality`); (H1) is not needed. The text below and the comparison lines above were written while this was open.
+
+Let `Gamma < G` be the Kun--Thom Theorem E pair. For every trace-preserving
 `sigma : G -> U(prod_U M_n)` satisfying (H1) of `hs-stable-vertex-rounding-for-every-model`,
 the algebra `Q = sigma(G)' cap prod_U M_n` has a maximal abelian subalgebra of the form
 `prod_U C_n`, where each `C_n` is spanned by a finite partition of unity of `M_n` by projections.

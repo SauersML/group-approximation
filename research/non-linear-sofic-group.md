@@ -9,8 +9,13 @@ distinct_from:
   linear-sofic-nonsofic-group: that asks for a linear sofic group outside the sofic class; this asks for a group outside the linear sofic class over some field.
 ---
 
-OPEN.  Exhibit a countable group `G` and a field `F` such that `G` is not
-`F`-linear sofic.
+**SETTLED (2026-12-15).** There are a countable group `G` and a field `F` such that `G` is not `F`-linear sofic; `F = C` works.
+- First witness: `EL_80(F_(2^20)[D])` for a Kun--Thom double `D`, from the manuscript *A group which is not linearly sofic* (author line "GPT-6.3 Astra, with minor help
+  of Gabor Elek", 14 December 2026, not refereed): `non-linear-sofic-group-via-elek`.
+- Finitely presented simple witness: the unit group of the binary Leavitt algebra, `non-linear-sofic-group-via-binary-leavitt`.
+- Both routes share one step, `char-two-elementary-rank-models-give-unitary-models`, whose proof is written out in this graph.
+
+The text below and the comparison lines above were written while this was open.
 
 The field matters.  Arzhantseva--Paunescu prove that `C`-linear soficity
 equals `Q`-linear soficity (Theorem 6.5) and passes to finite fields of

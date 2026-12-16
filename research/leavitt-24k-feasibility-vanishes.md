@@ -9,9 +9,13 @@ distinct_from:
   binary-leavitt-unit-group-hyperlinear: that is the group-level question; this is its explicit finite-dimensional optimization form, with both finite factors frozen and one relative unitary as the only unknown.
 artifacts:
   - research/artifacts/leavitt-24k-relative-unitary-reduction-2026-09-08.md
+refuted_by:
+  - binary-leavitt-unit-group-is-not-hyperlinear
 ---
 
-**OPEN.**  In the notation of `binary-leavitt-hyperlinear-iff-24k-feasible`,
+**REFUTED (recorded 2026-12-15).** By `binary-leavitt-hyperlinear-iff-24k-feasible` this is equivalent to hyperlinearity of the binary Leavitt unit group, which fails by `binary-leavitt-unit-group-is-not-hyperlinear`. The text below and the comparison lines above were written while the question was open.
+
+In the notation of `binary-leavitt-hyperlinear-iff-24k-feasible`,
 show that
 
 ```text

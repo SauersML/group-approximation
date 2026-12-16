@@ -10,7 +10,11 @@ distinct_from:
   torsion-free-higman-embedding: that is a group-embedding statement about finitely presented torsion-free groups; this is an analytic statement about matrix microstates and has no embedding of groups in it
 artifacts:
   - notes/TRUE_BLOCK_MONOMIAL_COORDINATE_COLLAPSE.md
+refuted_by:
+  - kun-thom-wreath-family-is-not-hyperlinear
 ---
+
+**REFUTED (recorded 2026-12-15).** The claim asks for a hyperlinear model of `W` with an extra property. By `kun-thom-wreath-family-is-not-hyperlinear`, `W` has no hyperlinear model. The text below and the comparison lines above were written while the question was open.
 
 Construct a hyperlinear model of `W` — finite data `Θ_n` on `ℂ^{d_n}` that is
 `(F,ε)`-multiplicative and `(F,ε)`-separated in the normalized Hilbert–Schmidt

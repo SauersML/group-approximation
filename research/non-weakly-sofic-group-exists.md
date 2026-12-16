@@ -21,6 +21,11 @@ Reinstated as an open node by lane ex-weak-soficity (2026-09-12), whose brief is
 The earlier demotion to an artifact (`research/artifacts/non-weakly-sofic-group.md`) was a
 scoping decision of another program, not a change in the mathematics.
 
+**What is left (2026-12-15).** By `non-weakly-sofic-iff-no-large-char-rank-models` this claim now holds iff some countable group has no
+rank models over finite fields of characteristic tending to infinity (`non-large-characteristic-linear-sofic-group-exists`). The fixed
+characteristics are settled by `group-not-linear-sofic-in-any-positive-characteristic-exists`. This rests on a preprint
+(Mghirbi--Douglas, arXiv:2611.04599) and on an equivalence that has not had an independent review; see that page.
+
 **Fixed tests.** By `universal-local-approximation-fixed-two-generator-test-group` and
 `fixed-finite-relator-quotient-tests-local-permanence`, this claim holds iff one fixed
 two-generator finitely presented group is not weakly sofic, iff weak soficity is not closed under
@@ -62,7 +67,7 @@ quotients.
       tending to infinity;
     - (b) `group-not-linear-sofic-in-any-positive-characteristic-exists`: some group is not `F_p`-linear sofic for
       any prime `p`.
-  - *Assembly.* The witness is the free product. A group without large-characteristic models is `F_p`-linear sofic
+  - *Assembly.* The free product is not linear sofic over finite fields, and the equivalence then gives some group that is not weakly sofic. A group without large-characteristic models is `F_p`-linear sofic
     for only finitely many `p`, by uniform `1/4` amplification and diagonalization over primes. So once (a) has a
     witness, (b) is needed only at finitely many primes.
     - Char-`p` stable-finiteness failures supply those components.

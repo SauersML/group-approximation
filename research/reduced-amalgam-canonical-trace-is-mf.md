@@ -15,7 +15,11 @@ artifacts:
   - research/artifacts/hyperlinear-firewall-dossier-2026-08-24.md
   - research/artifacts/shulman-2603-13564-verified.md
   - research/artifacts/kt-double-mf-trace-literature-audit-2026-08-30.md
+refuted_by:
+  - kt-q2-double-is-not-hyperlinear
 ---
+
+**REFUTED (recorded 2026-12-15).** Maps as in (RAT1) have defects tending to `0` in operator norm, hence in normalized Hilbert--Schmidt norm, and their traces converge to the canonical trace. In the tracial ultraproduct the image of `1` is a projection of trace `1`, so it is `1`, and the images of group elements are unitaries. So the maps would make `D` hyperlinear. That contradicts `kt-q2-double-is-not-hyperlinear`. The text below and the comparison lines above were written while the question was open.
 
 Fix the binary Kun--Thom Theorem E pair
 
