@@ -203,7 +203,7 @@ This is allowed: the elements `b^n a b^(-n)` are free letters of the group that 
 
 ## What is it good for here?
 
-- [Section 8.4](book/08-computing-with-such-groups.md) of the book uses Theorem 7 for a group with one rule for each program that stops. Theorem 6 is the reason why [Theorem 8.3](book/08-computing-with-such-groups.md) is possible: no program recognizes the groups that can be imitated. That needs one more construction, of Adian and Rabin.
+- [Section 8.4](book/08-computing-with-such-groups.md) of the book uses Theorem 7 for a group with one rule for each program that stops. Theorem 6 is the reason why [Theorem 8.3](book/08-computing-with-such-groups.md) is possible: no program recognizes the groups that can be imitated. That needs one more construction, of Adian and Rabin: [What no program can recognize](what-no-program-can-recognize.md).
 - Theorem 7 says when a group fits into a finitely presented one. If the *word problem* is solvable, more is true: [Theorem 8.5](book/08-computing-with-such-groups.md) of the book.
 - This page does not say whether the big group can be imitated if the small one can. The proof gives no reason for it.
 

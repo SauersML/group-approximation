@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 480" font-family="Helvetica, Arial, sans-serif">
+<title>What no program can recognize</title>
+<rect width="1100" height="480" fill="#ffffff"/>
+<defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f6fb5"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f8f5f"/></marker>
+</defs>
+<text x="275.0" y="32.0" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">If w = 1, everything falls</text>
+<path d="M69.4 233.0L80.0 250.0L168.2 194.9L157.6 177.9Z" fill="#fbe6da" stroke="#1f2328" stroke-width="1.4"/>
+<text x="74.0" y="276.0" font-size="18" fill="#c2410c" text-anchor="middle" font-weight="bold">w</text>
+<path d="M133.1 234.7L146.0 250.0L225.7 183.2L212.8 167.8Z" fill="#dce9f5" stroke="#1f2328" stroke-width="1.4"/>
+<text x="140.0" y="276.0" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold">d</text>
+<path d="M197.1 236.6L212.0 250.0L281.6 172.7L266.7 159.3Z" fill="#dce9f5" stroke="#1f2328" stroke-width="1.4"/>
+<text x="206.0" y="276.0" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold">b</text>
+<path d="M261.2 239.1L278.0 250.0L334.6 162.8L317.9 151.9Z" fill="#dce9f5" stroke="#1f2328" stroke-width="1.4"/>
+<text x="272.0" y="276.0" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold">a</text>
+<path d="M325.6 242.2L344.0 250.0L384.6 154.3L366.2 146.5Z" fill="#dce9f5" stroke="#1f2328" stroke-width="1.4"/>
+<text x="338.0" y="276.0" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold">c</text>
+<path d="M390.4 245.8L410.0 250.0L431.6 148.3L412.1 144.1Z" fill="#dce9f5" stroke="#1f2328" stroke-width="1.4"/>
+<text x="404.0" y="276.0" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold">x₁</text>
+<path d="M456.0 250.0L476.0 250.0L476.0 146.0L456.0 146.0Z" fill="#dce9f5" stroke="#1f2328" stroke-width="1.4"/>
+<text x="470.0" y="276.0" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold">x₂</text>
+<line x1="30.0" y1="251.0" x2="530.0" y2="251.0" stroke="#1f2328" stroke-width="1.6"/>
+<path d="M80 288Q107 308 132 290" fill="none" stroke="#1f6fb5" stroke-width="1.8" marker-end="url(#b)"/>
+<text x="107.0" y="322.0" font-size="13" fill="#1f6fb5" text-anchor="middle">rule 0</text>
+<path d="M146 288Q173 308 198 290" fill="none" stroke="#1f6fb5" stroke-width="1.8" marker-end="url(#b)"/>
+<text x="173.0" y="322.0" font-size="13" fill="#1f6fb5" text-anchor="middle">rule 1</text>
+<path d="M212 288Q239 308 264 290" fill="none" stroke="#1f6fb5" stroke-width="1.8" marker-end="url(#b)"/>
+<text x="239.0" y="322.0" font-size="13" fill="#1f6fb5" text-anchor="middle">rule 2</text>
+<path d="M278 288Q305 308 330 290" fill="none" stroke="#1f6fb5" stroke-width="1.8" marker-end="url(#b)"/>
+<text x="305.0" y="322.0" font-size="13" fill="#1f6fb5" text-anchor="middle">rule 3</text>
+<path d="M344 288Q371 308 396 290" fill="none" stroke="#1f6fb5" stroke-width="1.8" marker-end="url(#b)"/>
+<text x="371.0" y="322.0" font-size="13" fill="#1f6fb5" text-anchor="middle">rule 4</text>
+<path d="M410 288Q437 308 462 290" fill="none" stroke="#1f6fb5" stroke-width="1.8" marker-end="url(#b)"/>
+<text x="437.0" y="322.0" font-size="13" fill="#1f6fb5" text-anchor="middle">rule 5</text>
+<text x="275.0" y="404.0" font-size="15" fill="#1f2328" text-anchor="middle">Each rule says: if the letters so far are 1,</text>
+<text x="275.0" y="428.0" font-size="15" fill="#1f2328" text-anchor="middle">then the next letter is 1 too.</text>
+<text x="275.0" y="452.0" font-size="15" fill="#1f2328" text-anchor="middle">So all letters are 1, and the group is trivial.</text>
+<text x="815.0" y="32.0" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">If w is not 1, everything stands</text>
+<rect x="600.0" y="78.0" width="270.0" height="210.0" fill="#dce9f5" stroke="#1f6fb5" stroke-width="1.8" rx="16"/>
+<rect x="780.0" y="108.0" width="260.0" height="150.0" fill="#fbe6da" stroke="#c2410c" stroke-width="1.8" rx="16" fill-opacity="0.75"/>
+<rect x="622.0" y="140.0" width="118.0" height="112.0" fill="#eef6f0" stroke="#3f8f5f" stroke-width="2" rx="12"/>
+<text x="681.0" y="192.0" font-size="26" fill="#3f8f5f" text-anchor="middle" font-weight="bold">U</text>
+<text x="681.0" y="222.0" font-size="13" fill="#3f8f5f" text-anchor="middle">the group we</text>
+<text x="681.0" y="239.0" font-size="13" fill="#3f8f5f" text-anchor="middle">started with</text>
+<text x="690.0" y="108.0" font-size="17" fill="#1f6fb5" text-anchor="middle" font-weight="bold">U, a and b</text>
+<text x="955.0" y="140.0" font-size="17" fill="#c2410c" text-anchor="middle" font-weight="bold">c and d</text>
+<text x="825.0" y="176.0" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="bold">a free</text>
+<text x="825.0" y="196.0" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="bold">group</text>
+<text x="955.0" y="186.0" font-size="14" fill="#1f2328" text-anchor="middle">The right sides of</text>
+<text x="955.0" y="205.0" font-size="14" fill="#1f2328" text-anchor="middle">the rules are free</text>
+<text x="955.0" y="224.0" font-size="14" fill="#1f2328" text-anchor="middle">letters here</text>
+<text x="735.0" y="276.0" font-size="14" fill="#1f2328" text-anchor="middle">The left sides are free letters here</text>
+<text x="815.0" y="404.0" font-size="15" fill="#1f2328" text-anchor="middle">The rules only glue two groups along</text>
+<text x="815.0" y="428.0" font-size="15" fill="#1f2328" text-anchor="middle">a common free subgroup.</text>
+<text x="815.0" y="452.0" font-size="15" fill="#1f2328" text-anchor="middle">Nothing is lost, and U is still inside.</text>
+</svg>
