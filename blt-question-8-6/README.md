@@ -10,11 +10,17 @@ We do not claim that the group is finitely presented. So this does not answer th
 Arzhantseva and Paunescu printed directly below Question 8.6, about finitely presented amenable
 groups, and it says nothing about the Grigorchuk group.
 
+Two stronger statements are proved on paper only ([page](https://github.com/SauersML/group-approximation/blob/main/research/amenable-lerf-group-not-permutation-stable.md)):
+there is such a group for every prime `p`, here `p = 2`, and it is not even *flexibly* permutation stable, that is,
+also not if the permutations that satisfy the relations may act on a slightly larger set. AI agents found
+and wrote that proof. It is not part of this Lean package, and no human expert has checked it.
+
 **Status (16 December 2026).** The build is complete: commit 3c6690cff, Lean 4.37.0, run 49864010964 of
 the workflow `Palomar package`. Lean accepted every file, and the theorem depends only on `propext`,
 `Classical.choice` and `Quot.sound`. Lean's kernel then accepted the proofs of all 13 files other than
-`Challenge.lean` a second time (Mathlib was not checked again). Later commits changed only text. The
-registry's preflight has not been run. No further work on the package is planned.
+`Challenge.lean` a second time (Mathlib was not checked again). Later commits changed only text.
+The build was made when the package had a branch of its own. It has been moved into this folder since, and no Lean file was
+changed.
 
 ## What this builds on
 
@@ -90,7 +96,7 @@ Foelner and von Neumann from M. G. Benli, R. Grigorchuk and P. de la Harpe,
 [arXiv:1206.2072](https://arxiv.org/abs/1206.2072); P. Hall (1959) from Levit and Lubotzky, his use
 of modules from general knowledge; Scott from M. Baker and D. Cooper,
 [arXiv:math/0507004](https://arxiv.org/abs/math/0507004); Neumann, Brieussel and Zheng, Hilbert and
-Schreier from general knowledge. Nobody named here has seen or approved this package.
+Schreier from general knowledge. We claim no approval by anybody cited here.
 
 ## The question
 
@@ -107,7 +113,7 @@ A partial result in the positive direction is known: A. Levit and A. Lubotzky (a
 p. 4) repeat the question and prove that wreath products of two finitely generated abelian groups,
 which are LERF, are permutation stable.
 
-We found no earlier answer in two independent searches, the first on 15 and 16 December 2026, the second
+We found no earlier answer in two searches by different AI agents, the first on 15 and 16 December 2026, the second
 on 16 December 2026. Searched: arXiv, the web, zbMATH, and the DataCite register, which contains Zenodo.
 Not searched: MathSciNet and Google Scholar. Of the papers that cite the source of the question we read
 all titles that Semantic Scholar lists, but not all texts. A search can miss work, and no claim of

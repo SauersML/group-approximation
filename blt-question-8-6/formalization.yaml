@@ -40,7 +40,7 @@ sources:
     note: >-
       Committed to the public repository SauersML/group-approximation on 16 December 2026: a proof that
       cites a criterion of Becker, Lubotzky and Thom (commit fae3f7c35d, 05:32 UTC) and a direct proof
-      (628ddedf05, 07:35 UTC). Two independent searches found
+      (628ddedf05, 07:35 UTC). Two searches by different AI agents found
       no earlier answer, the first on 15 and 16 December 2026, the second on 16 December 2026: arXiv, the
       web, zbMATH and DataCite. MathSciNet and Google Scholar were not searched. No claim of priority is
       made.
@@ -198,7 +198,7 @@ status:
     The build is complete (16 December 2026): commit 3c6690cff, Lean 4.37.0, workflow run 49864010964.
     Lean accepted every file, and the theorem depends only on the three standard axioms. Lean's kernel
     then accepted the proofs of all 13 files other than Challenge.lean a second time; Mathlib was not
-    checked again. Later commits changed only text. The registry's preflight has not been run.
+    checked again. Later commits changed only text.
     BltQuestion86/Challenge.lean states the existence of the group with the definitions of permutation
     stability, LERF and amenability, and BltQuestion86/Solution.lean proves it from the other modules of
     the package. No other result of the paper is formalized.
@@ -258,4 +258,4 @@ acknowledgements: >-
   Schreier; early theorems on LERF groups are due to Marshall Hall and Anatoly I. Mal'cev.
   Amenability is due to John von Neumann, the criterion used here to Erling Foelner. Built on Lean 4
   and Mathlib, with the work of all their contributors. The README says which works were opened.
-  Nobody named here has seen or approved this package.
+  We claim no approval by anybody cited here.
