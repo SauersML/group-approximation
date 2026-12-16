@@ -6258,6 +6258,9 @@ import GroupApproximation.MonodShalom.Regular
 import GroupApproximation.MonodShalom.Statement
 import GroupApproximation.MonodShalom.Tower
 import GroupApproximation.MonodShalom.WeakLimit
+import GroupApproximation.MutualRetracts.FreeProduct
+import GroupApproximation.MutualRetracts.Group
+import GroupApproximation.MutualRetracts.Main
 import GroupApproximation.NaiveEntropy.Answer
 import GroupApproximation.NaiveEntropy.Countable
 import GroupApproximation.NaiveEntropy.Doubling
