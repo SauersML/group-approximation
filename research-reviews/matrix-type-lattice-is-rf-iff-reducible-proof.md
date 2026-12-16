@@ -36,3 +36,14 @@ irreducible, and that lattice is of matrix type (checked in `rev-A.md`). The sur
 ## Weakest point
 
 The direction "irreducible implies not residually finite" rests on an imported theorem (Proposition 4.17 of the survey), which was compared with the source but not reproved. The rest is elementary.
+
+## Second round
+
+Re-read in full: `matrix-type-lattice-is-rf-iff-reducible.md` (md5 da24496d...). Its `-proof.md` is unchanged (md5 fd1720fc...). The verdict stays "correct".
+
+- The irreducibility of the Bondarenko--D'Angeli--Rodaro lattice now has its reference, 1709.05949v3, Proposition 4.6. This is right (old flaw 2).
+- "2606.03616v2, Theorem 1.5" is right (old flaw 3).
+- "Sofic (item 2 of that claim)" is right (old flaw 4).
+- `caprace-vast-matrix-type-bmw-irreducibility` is still not under `requires` (old flaw 1). This is acceptable: the equivalence does not use it, and the sentence on examples now names its sources.
+
+I found no new flaw.

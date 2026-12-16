@@ -33,5 +33,9 @@ Some irreducible lattices that are not residually finite are sofic by published 
 see `amenable-modulo-kernels-tree-lattices-are-sofic`. A search on 2026-12-15 found no paper that says so. The groups here are also amenable modulo the two
 kernels (`matrix-type-bmw-lattices-are-sofic`, item 3). They are explicit and exist for every `q`. They map onto `Z^2`, so they are not virtually simple. We know of no proof or disproof for a virtually simple lattice, for Radu's lattice (`radu-bmw-lattice-sofic`) or for Wise's lattice (`wise-lattice-is-sofic`).
 
-**Relation to Timar's Question 2** (*Approximating Cayley diagrams versus Cayley graphs*, https://arxiv.org/abs/1103.4968: does one sofic unlabelled Cayley graph force soficity?). `Gamma_q` has the product of two regular trees as a Cayley graph, which is a limit of finite graphs. So `Gamma_q` agrees with a positive answer.
-It is no evidence for the virtually simple lattices with the same kind of Cayley graph.
+**What the Cayley graph alone can say.** `Gamma_q` has the product of two regular trees as an unlabelled Cayley graph, which is a limit of finite graphs. The proof here does not use this. Timar,
+*Approximating Cayley diagrams versus Cayley graphs*, https://arxiv.org/abs/1103.4968, asks in Question 2 whether one such Cayley graph forces soficity. A positive answer would make every lattice that acts simply transitively on the vertices of a product of two
+regular trees sofic. If a theorem of Thom holds (https://arxiv.org/abs/2612.24298, 15 December 2026, not refereed and not checked by us), the answer is negative and the route through a general positive answer is closed: see
+`soficity-not-visible-in-unlabelled-cayley-graphs`. Whether the product of two trees in particular forces soficity stays open. Also if
+Thom's theorem holds, uniform lattices in one locally compact group can differ in soficity. The proof for `Gamma_q` uses the map onto `Z^2`, which virtually simple lattices do not
+have, so it says nothing about them.

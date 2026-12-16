@@ -62,3 +62,39 @@ I did not verify that the quotient is an arithmetic lattice.
 ## Weakest point
 
 For the mathematics it is item 3, because it depends on the imported Proposition 4.17. For the text it is the line on Radu's lattice.
+
+## Second round
+
+Re-read in full: `amenable-modulo-kernels-tree-lattices-are-sofic.md` (md5 d801f348...). Its `-proof.md` is unchanged (md5 874a0533...). The verdict stays "correct".
+
+**Radu's lattice (old flaw 1).** Repaired. The line now says that one kernel is trivial and that the quotient by the other contains the free product of three groups of order 2. This is what the argument needs, and it is what I verified in the first round. The cited node
+contains the first fact as its item 5. The second is in its proof (`<a,b,c>` acts simply transitively on the vertices of the horizontal tree). The line says "unreviewed", which is accurate.
+
+**"Cocompact" (old flaw 2).** Repaired. With the definition of "irreducible" in `caprace-tree-lattice-reducibility-and-rf` (no vertices of degree 1), infinitely many ends follow, as explained above, so item 3 applies.
+
+**Virtually simple lattices (old flaw 3), checked as if new.** The argument is right. Its steps:
+1. `Gamma` is infinite, since its projections are not discrete. So a simple subgroup `S` of finite index is infinite. Its normal core has finite index, so it is a nontrivial normal subgroup of `S` and equals `S`. So a *normal* simple subgroup of finite index exists. The text uses
+   this without saying it.
+2. If `S` lay in a kernel, the corresponding projection of `Gamma` would be a quotient of `Gamma/S`, hence finite, hence discrete. This contradicts irreducibility. So `S` meets each kernel in a proper normal subgroup of `S`, which is trivial.
+3. So each kernel embeds in `Gamma/S` and is finite.
+4. A finite normal subgroup `F` fixes a vertex or an edge midpoint of `T_i`. Its fixed set is a nonempty `Gamma`-invariant subtree (of the subdivision). `Gamma` acts cocompactly on `T_i` and `T_i` has no vertex of degree 1, so there is no proper invariant subtree: from a vertex
+   outside one could walk away from it for ever, but all vertices are within bounded distance of it. So `F` acts trivially on `T_1` and on `T_2`, and `F = 1`.
+
+With the sentence before it (faithful actions and an amenable quotient would make `Gamma` amenable) this shows that these lattices are not covered. Optional: "has a normal simple subgroup of finite index" in place of "a simple normal subgroup", to cover step 1.
+
+**Theorem 6.1 (old flaw 4).** The version number is right. So is the pointer to Proposition 5.5(ii). That proposition is about the action on the Diestel--Leader graphs; for the trees one also uses that the image of a vertex stabilizer in `Aut(T_2)` is the infinite group `Lambda_{S1}`,
+which is in the proof of Theorem 6.1.
+
+**Item 5 of the request: the last paragraph of `nonrf-new.md` (md5 b426793f...), "What the Cayley graph alone can say".** I read only this paragraph for correctness. I opened Timar (1103.4968) and Thom (2612.24298v1), and read the claim `soficity-not-visible-in-unlabelled-cayley-graphs` and its route on main. Sentence by sentence:
+1. *Product of two trees as unlabelled Cayley graph, limit of finite graphs.* True: the action is simply transitive on vertices, and products of finite regular graphs of large girth converge to the product of the trees.
+2. *The proof does not use this.* True. Item 4 there is the matrix-type claim, whose proof never uses approximability of the graph.
+3. *Timar's Question 2.* Correctly reported. The source reads: "Suppose that a Cayley graph of a group Gamma is approximable by a sequence of finite graphs. Is Gamma then sofic?", and Cayley graphs are unlabelled in that paper.
+4. *A positive answer would make every simply transitive lattice on a product of two regular trees sofic.* True. A group that is simply transitive on the vertices of a connected graph has it as a Cayley graph, also when generators have order 2.
+5. *If Thom's theorem holds, the answer is negative and this route is closed.* True and properly conditional. The input is the Remark after Corollary C, proved in Section 5.2 together with that corollary: `E_g/mZ` is nonsofic for `g >= 5`, `m >= 3`. I rechecked the elementary part: with full preimages as
+   generators, adjacency depends only on the images in `Sp(2g,Z)`, so `E_g/mZ` and the residually finite group `Sp(2g,Z) x Z/m` have the same unlabelled Cayley graph. I did not check Thom's proof. The date and "not refereed" are right.
+6. *Uniform lattices in one locally compact group can differ in soficity.* True under the same condition: both groups act simply transitively on the vertices of one locally finite graph `X`, so both are uniform lattices in `Aut(X)`.
+7. *"In any case the soficity of `Gamma_q` is no evidence for the virtually simple lattices."* This is a judgement and not a statement that can be proved. I agree with its point.
+
+Two optional improvements of wording, neither of which is an error:
+- In sentence 5, what is closed is the route through a general positive answer to Question 2. Whether the product of two trees *in particular* forces soficity stays open. One could say so.
+- Sentence 7 could be replaced by something checkable: "The proof for `Gamma_q` uses the map onto `Z^2`, which virtually simple lattices do not have, so it says nothing about them."

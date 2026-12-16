@@ -78,3 +78,15 @@ determinant condition. So "many of them are irreducible" is justified.
 ## Weakest point
 
 Lemma 2 carries the whole proof: windows, finite index and section 5 all depend on it. It in turn needs both halves of Lemma 1, and the downward half is where bijectivity of `M` enters. I rechecked that part by hand and by computation and found it sound.
+
+## Second round
+
+Re-read in full: `matrix-type-bmw-lattices-are-sofic.md` (md5 8917fce1...) and its `-proof.md` (md5 86de3a8b...). The verdict stays "correct".
+
+- *`X_n` is infinite (old flaw 1).* Repaired, and the reason is right. A vertex of height `n` has `|V_1| >= 2` incoming edges from height `n-1`, a vertex of height `-n` has `|V_1| >= 2` outgoing edges, and a vertex in between has at least one of each. A tree in which
+  every vertex has at least two neighbours is infinite. The added "because `|V_2| >= 2`" for `L_2` is the same argument for `Y_n` and `K'`.
+- *The example (old flaw 2).* The rewording is right. The four multiplications `1, 1, 1, -1` for `a, b, c, d` and the names `0,1,2 -> a,b,c` and `0,1,2 -> x,z,y` are the data I checked in the first round, and they give the nine relations. The letters no longer clash.
+- *Versions (old flaw 3).* "1709.05949v3, Proposition 4.6" is right. 2606.03616 is cited here without a version, but also without a theorem number, so nothing can go wrong.
+- *"Matrix type" (old flaw 4).* Unchanged. This was only a remark on wording.
+
+I found no new flaw. The rest of the proof reads as I checked it in the first round.

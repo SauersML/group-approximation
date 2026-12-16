@@ -22,5 +22,5 @@ affine group `K x| K^*` of a global function field, so it is metabelian. So thes
 The irreducible lattices of matrix type are covered by item 3 of `matrix-type-bmw-lattices-are-sofic`.
 
 **What it does not cover.** Every cocompact irreducible lattice covered by item 2 is not residually finite, by item 3. If both actions are faithful, the hypothesis says that `Gamma` is amenable, which no lattice of item 3 is.
-Virtually simple cocompact irreducible lattices are not covered: a simple normal subgroup of finite index that lay in a kernel would make a projection finite, so it
-meets both kernels trivially, the kernels are finite, and finite normal subgroups are trivial because the actions on the trees are minimal. So both kernels are trivial.
+Virtually simple cocompact irreducible lattices are not covered. A simple subgroup of finite index is infinite, so it equals its normal core and is normal.
+If it lay in a kernel, a projection would be finite; so it meets both kernels trivially, the kernels are finite, and finite normal subgroups are trivial because the actions on the trees are minimal. So both kernels are trivial.

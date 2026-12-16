@@ -20,7 +20,8 @@ This choice is an example in the introduction of Caprace--Vast, https://arxiv.or
 `v_2 = (y,z)` is `x . (x+y, x+y+z) = (y,z) . (x+z)`. The maps `a` and `d` are bijective. If `(x+z, x+y, x+y+z) = 0`, then `z = 0`, so `x = 0`, so `y = 0`; hence
 `M(v_1,v_2) = (a v_1 + b v_2, c v_1 + d v_2)` is bijective.
 
-**Item 4** is `matrix-type-bmw-lattices-are-sofic`. The simply transitive action in **item 1** is part of that claim's description and is shown in section 0 of its proof.
+**Item 4** is `matrix-type-bmw-lattices-are-sofic`. The simply transitive action in **item 1** is part of `caprace-vast-matrix-type-bmw-irreducibility`; it is also shown in section 0 of
+`matrix-type-bmw-lattices-are-sofic-proof`.
 `Gamma_q` is torsion-free because a nontrivial element of finite order fixes a point of the CAT(0) space `T_1 x T_2`. It would then preserve the open cell (vertex, edge or square)
 that contains the point. As `Gamma_q` preserves the directions of the edges of `T_1` and `T_2`, it would fix the vertices of that cell, but the action on vertices is free.
 

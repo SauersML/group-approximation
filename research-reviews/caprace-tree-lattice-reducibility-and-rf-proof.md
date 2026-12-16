@@ -40,3 +40,15 @@ It says that Theorem 4.9 has four equivalent conditions, that (i) and (iv) are u
 ## Weakest point
 
 The node is an import. I compared it with the survey, but I did not open the primary sources (Burger--Mozes, Proposition 1.2; Caprace--Monod, Proposition 2.4), and I did not reprove Proposition 4.17.
+
+## Second round
+
+Re-read in full: `caprace-tree-lattice-reducibility-and-rf.md` (md5 9bf2a0d5...) and its `-proof.md` (md5 f8695567...), and compared again with version 3 of the source. The verdict stays "correct".
+
+- The version (v3) is now given in both files (old flaw 1).
+- The credit is right (old flaw 2): the source heads Theorem 4.9 with "[CKRW, Corollary 32]", which is Caprace, Kropholler, Reid and Wesolek, and it says that (i) <=> (iv) is due to Burger and Mozes, Proposition 1.2. Optional: give the title of that paper, *On the residual and profinite closures
+  of commensurated subgroups* (arXiv:1706.06853 in the bibliography of the source).
+- `K_1` and `K_2` are now defined as in the source (old flaw 3).
+- The earlier criterion of Burger and Mozes is still not mentioned (old flaw 4). This was optional.
+
+I found no new flaw. The primary sources were again not opened.
