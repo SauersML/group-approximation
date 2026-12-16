@@ -22,9 +22,10 @@ project:
     Quot.sound only.
 
     The first actions of sofic groups that are not sofic come from Kun and Thom (arXiv:2608.06222);
-    the plan of the proof follows theirs. An earlier answer to Question 4.2, which uses their pair of
-    groups, was committed to this repository on 18 August 2026 as a written proof and on 13 September
-    2026 as a Lean proof. The present proof was found in December 2026 and is shorter. No human
+    the plan of the proof follows theirs. The answer to Question 4.2 follows in a few lines from their
+    result, submitted on 6 August 2026, and from Theorem 2.14 and Propositions 2.15 and 2.16 of the
+    paper that asks. That argument was committed to this repository on 18 August 2026 as a written
+    proof and on 13 September 2026 as a Lean proof. The present proof was found in December 2026 and is shorter. No human
     expert has reviewed it. This text was written by Claude (Anthropic).
   authors: [Sauers]
   responsible_maintainers: [SauersML]
