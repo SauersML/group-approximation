@@ -68,6 +68,7 @@ Four rows of this table were first written as "ours" and then corrected by steps
 | Doucha, arXiv:1601.07449v4, last section | Does every group with a bi-invariant metric embed in a metric ultraproduct of finite ones? No | Nikolov, Schneider, Thom |
 | Gohla, Thom, arXiv:2403.09582, Question 3.12 | A residually finite group not stable in finite actions | J. Pinke, arXiv:2610.35841 |
 | Fournier-Facio, Willett, arXiv:2603.18456v2, p. 6, Question 1.6 | "Does F2 × F2 have the (L)LP?" No | Ioana; Roydor. See `f2xf2-full-cstar-algebra-fails-llp` |
+| Dogon, Levit, Vigdorovich, arXiv:2407.11608v2, p. 40, Question 12.10 | "is there an explicit (e.g. computable) upper bound on the stability radius growth of the lamplighter group?" Yes | arXiv:2607.20135, whose abstract says so |
 | Dadarlat, arXiv:2007.12655v2, pp. 1, 4, 5 | Is there a group that is not MF? a hyperbolic group that is not residually finite? are one-relator groups hyperlinear? | this repository and arXiv:2608.28772; Sandhu and Thom; Son |
 | Bowen, Burton, arXiv:2106.09118v3, p. 26, Problem 1 | "Are all unimodular lcsc groups sofic?" | No, by any discrete nonsofic group. The Neretin group, named there: open |
 
@@ -88,6 +89,11 @@ One line each: what the question comes down to. This is not a proof that it is h
 - **Doucha, last section**: is every group with a bi-invariant metric weakly hyperlinear? Not checked.
 - **Berlai, p. 5**: is `N[G]` directly finite for `N` noetherian and `G` solvable-by-sofic? Partial: `free-kernel-extensions-keep-modular-stable-finiteness`.
 - **Glebsky, arXiv:1506.06940v2, p. 12, Open Question 23** and **Kourovka 21.118**: with other agents.
+- **Bachner, Dogon, Lubotzky, arXiv:2508.17392v3, p. 3, Conjecture 1.8** (if `H^2(Γ, V) = 0` for all unitary `V`, then `Γ` is operator-HS-stable): open. Several claims here use it as an assumption. *Attempt to refute it.* It implies that every finitely generated LEF group with this vanishing is residually finite, since finite models are exact in operator norm. So a counterexample would be `Γ = Γ_0/N`, LEF and not residually finite, with `H^1(Γ_0, V) = H^2(Γ_0, V) = 0` and no nonzero `Γ`-map from `N/[N,N]` to a unitary `V`;
+  then `H^2(Γ, V)` injects into `H^2(Γ_0, V) = 0`. It breaks at the choice of `Γ_0`: higher-rank lattices have no such `N`, and for groups with an infinite locally finite normal subgroup the first cohomology of that subgroup (a derived limit) was not controlled.
+- **Dogon, Vigdorovich, arXiv:2506.20843v2, p. 25**: do `(T;FD)` and its robust form differ for residually finite groups? *Attempt.* Take `1 -> N -> Γ -> Q -> 1` with `N` Kazhdan and `Q` infinite, amenable, without finite quotients. Then `Γ` has `(T;FD)`, and models of `Q` should violate the robust form. It breaks at residual finiteness of `Γ`: the known constructions with Kazhdan kernel (Belegradek and Osin) do not give it.
+- **The same paper, p. 3, Question 1.4** (representations of `SL_2(Z)` that almost factor through a congruence quotient): not tried.
+- **Dogon, arXiv:2211.10492v3, p. 6**: the Hilbert-Schmidt statement for `PSL_d(Z)` is "left open". Not tried.
 - **MF groups and amalgams over finite groups**: matching multiplicities on the finite group by tensor products is not uniformly bounded; this is where the naive proof breaks.
 
-No question was found in Hayes and Sale, arXiv:1601.03286 and arXiv:1608.02610, or in Elek and Szabó, arXiv:math/0305352 and arXiv:1010.3424, that is not in this table.
+No question was found in Akhtiamov and Dogon, arXiv:2010.10304, in Hayes and Sale, arXiv:1601.03286 and arXiv:1608.02610, or in Elek and Szabó, arXiv:math/0305352 and arXiv:1010.3424, that is not in this table.
