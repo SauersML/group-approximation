@@ -65,6 +65,19 @@ finite-generation of the acting group does not rescue it.
 
 ## Trust surface
 
+**Update, 2026-12-15: the whole statement is now proved in Lean.** The theorem
+`exists_commuting_sofic_actions_not_sofic` in
+`GroupApproximation/CommutingSoficActions/Endpoint.lean` (added 2026-09-13) has no
+hypotheses. It covers soficity of both coordinate actions, nonsoficity of the coset
+action of the Kun--Thom pair, and the transfer to `G x G`. The `Palomar check` workflow
+found only `propext`, `Classical.choice` and `Quot.sound` in the axioms of the two
+Palomar theorems; its last completed run was on 2026-09-20 (commit cf94c56f0). So the
+claim no longer rests on the two papers below. The mathematics of the pair is still due
+to Kun and Thom.
+
+The rest of this section describes the written proof as it stood in August 2026, before
+the Lean proof existed.
+
 Two layers, and they are not the same strength.
 
 - The transfer principle `nonsofic-orbit-forces-commuting-counterexample` uses
