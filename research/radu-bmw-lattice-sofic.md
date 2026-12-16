@@ -26,6 +26,11 @@ Burger--Mozes groups as not elementary sofic with soficity "unknown".  This
 is an explicit small instance, and it is necessary for
 `titz-witzel-kernel-sofic`.
 
+Some other irreducible lattices in products of two trees that are not residually
+finite are sofic: `non-rf-irreducible-tree-lattice-is-sofic`. The reason, amenability
+modulo the two action kernels (`amenable-modulo-kernels-tree-lattices-are-sofic`),
+gives nothing for `Gamma_R`, so this claim stays open.
+
 Any sofic approximation separates the mark `(xz)^4`, which lies in the
 finite residual.
 
