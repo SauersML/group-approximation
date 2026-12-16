@@ -38,7 +38,7 @@ theorem brownF_translation {g : Equiv.Perm ℚ} (hg : g ∈ brownF m) :
   induction w using PresentedGroup.induction_on with
   | H z =>
     induction z using FreeGroup.induction_on with
-    | C1 => exact ⟨0, 0, fun t _ => by simp⟩
+    | one => exact ⟨0, 0, fun t _ => by simp⟩
     | of x =>
         refine ⟨x.val + 1, 1, fun t ht => ?_⟩
         rw [brownX_of_fin, brownEval_X, xg_apply, xfun_of_ge (by push_cast at ht; linarith)]

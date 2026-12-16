@@ -194,7 +194,7 @@ theorem exists_form (g : BrownGroup m) : ∃ q p : List ℕ, g = (brownPos m q)�
         (brownPos m q')⁻¹ * brownPos m p' := by
     intro w
     induction w using FreeGroup.induction_on with
-    | C1 => exact fun q p => ⟨q, p, by simp⟩
+    | one => exact fun q p => ⟨q, p, by simp⟩
     | of x =>
         intro q p
         obtain ⟨q', p', h⟩ := brown_move m q x.val
