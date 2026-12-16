@@ -61,6 +61,8 @@ Generators are a *free basis* if no product of one or more of them and their inv
 - *Products of subgroups.* In a free group also each product `H_1 H_2 ... H_n` of finitely generated subgroups is a closed set (L. Ribes and P. Zalesskii, 1993; see [Auinger](https://arxiv.org/abs/1501.00839)).
 - *Not everywhere.* In the product of two free groups with two letters some finitely generated subgroups are not closed. For one of them no program can decide which elements it contains (K. A. Mihailova, 1958), and for a closed subgroup the double search above would be such a program (in the pictures each letter of one factor must commute with each letter of the other, which can be checked).
 
+Groups of matrices over a field are residually finite too, if they are finitely generated: [A shadow in a finite field](shadow-mod-p.md).
+
 ## Where it comes from
 
 M. Hall, *Coset representations in free groups*, Transactions of the AMS 67 (1949). The form with the free factor is usually quoted under his name too; as far as we remember, it is written out by R. G. Burns and by A. Karrass and D. Solitar (1969). That subgroups are free is due to J. Nielsen for finitely generated subgroups and to O. Schreier (1927) for all. The way of thinking with finite graphs that are completed is that of J. Stallings, *Topology of finite graphs*, Inventiones 71 (1983); a longer introduction is [Kapovich and Myasnikov](https://arxiv.org/abs/math/0202285). We know the old papers from memory and from search excerpts only.

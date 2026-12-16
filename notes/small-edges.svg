@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" font-family="Helvetica, Arial, sans-serif"><title>Small edges</title><rect width="1200" height="420" fill="#ffffff"/>
+<text x="190" y="32" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">Subgroup: cut into rows</text>
+<line x1="40" y1="90" x2="340" y2="90" stroke="#d0d7de" stroke-width="1.5"/>
+<circle cx="55" cy="90" r="2.5" fill="#57606a"/>
+<circle cx="85" cy="90" r="7" fill="#1f6fb5"/>
+<circle cx="115" cy="90" r="2.5" fill="#57606a"/>
+<circle cx="145" cy="90" r="2.5" fill="#57606a"/>
+<circle cx="175" cy="90" r="7" fill="#1f6fb5"/>
+<circle cx="205" cy="90" r="2.5" fill="#57606a"/>
+<circle cx="235" cy="90" r="2.5" fill="#57606a"/>
+<circle cx="265" cy="90" r="7" fill="#1f6fb5"/>
+<circle cx="295" cy="90" r="2.5" fill="#57606a"/>
+<circle cx="325" cy="90" r="2.5" fill="#57606a"/>
+<line x1="40" y1="136" x2="340" y2="136" stroke="#d0d7de" stroke-width="1.5"/>
+<circle cx="55" cy="136" r="2.5" fill="#57606a"/>
+<circle cx="85" cy="136" r="2.5" fill="#57606a"/>
+<circle cx="115" cy="136" r="7" fill="#1f6fb5"/>
+<circle cx="145" cy="136" r="7" fill="#1f6fb5"/>
+<circle cx="175" cy="136" r="2.5" fill="#57606a"/>
+<circle cx="205" cy="136" r="7" fill="#1f6fb5"/>
+<circle cx="235" cy="136" r="7" fill="#1f6fb5"/>
+<circle cx="265" cy="136" r="2.5" fill="#57606a"/>
+<circle cx="295" cy="136" r="7" fill="#1f6fb5"/>
+<circle cx="325" cy="136" r="2.5" fill="#57606a"/>
+<line x1="40" y1="182" x2="340" y2="182" stroke="#d0d7de" stroke-width="1.5"/>
+<circle cx="55" cy="182" r="2.5" fill="#57606a"/>
+<circle cx="85" cy="182" r="7" fill="#15803d"/>
+<circle cx="115" cy="182" r="7" fill="#15803d"/>
+<circle cx="145" cy="182" r="7" fill="#15803d"/>
+<circle cx="175" cy="182" r="7" fill="#15803d"/>
+<circle cx="205" cy="182" r="7" fill="#15803d"/>
+<circle cx="235" cy="182" r="7" fill="#15803d"/>
+<circle cx="265" cy="182" r="7" fill="#15803d"/>
+<circle cx="295" cy="182" r="7" fill="#15803d"/>
+<circle cx="325" cy="182" r="2.5" fill="#57606a"/>
+<line x1="40" y1="228" x2="340" y2="228" stroke="#d0d7de" stroke-width="1.5"/>
+<circle cx="55" cy="228" r="7" fill="#1f6fb5"/>
+<circle cx="85" cy="228" r="2.5" fill="#57606a"/>
+<circle cx="115" cy="228" r="7" fill="#1f6fb5"/>
+<circle cx="145" cy="228" r="2.5" fill="#57606a"/>
+<circle cx="175" cy="228" r="7" fill="#1f6fb5"/>
+<circle cx="205" cy="228" r="7" fill="#1f6fb5"/>
+<circle cx="235" cy="228" r="2.5" fill="#57606a"/>
+<circle cx="265" cy="228" r="2.5" fill="#57606a"/>
+<circle cx="295" cy="228" r="2.5" fill="#57606a"/>
+<circle cx="325" cy="228" r="7" fill="#1f6fb5"/>
+<line x1="40" y1="274" x2="340" y2="274" stroke="#d0d7de" stroke-width="1.5"/>
+<circle cx="55" cy="274" r="2.5" fill="#57606a"/>
+<circle cx="85" cy="274" r="2.5" fill="#57606a"/>
+<circle cx="115" cy="274" r="2.5" fill="#57606a"/>
+<circle cx="145" cy="274" r="7" fill="#1f6fb5"/>
+<circle cx="175" cy="274" r="2.5" fill="#57606a"/>
+<circle cx="205" cy="274" r="2.5" fill="#57606a"/>
+<circle cx="235" cy="274" r="7" fill="#1f6fb5"/>
+<circle cx="265" cy="274" r="2.5" fill="#57606a"/>
+<circle cx="295" cy="274" r="2.5" fill="#57606a"/>
+<circle cx="325" cy="274" r="2.5" fill="#57606a"/>
+<text x="190" y="334" font-size="15" fill="#1f2328" text-anchor="middle">The rows are the sets Hx. A step from H</text>
+<text x="190" y="356" font-size="15" fill="#1f2328" text-anchor="middle">moves along the rows. One of the rows</text>
+<text x="190" y="378" font-size="15" fill="#1f2328" text-anchor="middle">(green) has a small edge.</text>
+<text x="600" y="32" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">Quotient: look at the hill</text>
+<circle cx="465" cy="266" r="7" fill="#1f6fb5"/>
+<circle cx="495" cy="266" r="7" fill="#1f6fb5"/>
+<circle cx="495" cy="241" r="7" fill="#1f6fb5"/>
+<circle cx="525" cy="266" r="7" fill="#1f6fb5"/>
+<circle cx="525" cy="241" r="7" fill="#1f6fb5"/>
+<circle cx="525" cy="216" r="7" fill="#1f6fb5"/>
+<circle cx="525" cy="191" r="7" fill="#1f6fb5"/>
+<circle cx="525" cy="166" r="7" fill="#1f6fb5"/>
+<circle cx="555" cy="266" r="7" fill="#1f6fb5"/>
+<circle cx="555" cy="241" r="7" fill="#1f6fb5"/>
+<circle cx="555" cy="216" r="7" fill="#1f6fb5"/>
+<circle cx="555" cy="191" r="7" fill="#1f6fb5"/>
+<circle cx="555" cy="166" r="7" fill="#1f6fb5"/>
+<circle cx="555" cy="141" r="7" fill="#1f6fb5"/>
+<circle cx="585" cy="266" r="7" fill="#1f6fb5"/>
+<circle cx="585" cy="241" r="7" fill="#1f6fb5"/>
+<circle cx="585" cy="216" r="7" fill="#1f6fb5"/>
+<circle cx="585" cy="191" r="7" fill="#1f6fb5"/>
+<circle cx="585" cy="166" r="7" fill="#1f6fb5"/>
+<circle cx="585" cy="141" r="7" fill="#1f6fb5"/>
+<circle cx="585" cy="116" r="7" fill="#1f6fb5"/>
+<circle cx="615" cy="266" r="7" fill="#1f6fb5"/>
+<circle cx="615" cy="241" r="7" fill="#1f6fb5"/>
+<circle cx="615" cy="216" r="7" fill="#1f6fb5"/>
+<circle cx="615" cy="191" r="7" fill="#1f6fb5"/>
+<circle cx="615" cy="166" r="7" fill="#1f6fb5"/>
+<circle cx="615" cy="141" r="7" fill="#1f6fb5"/>
+<circle cx="645" cy="266" r="7" fill="#1f6fb5"/>
+<circle cx="645" cy="241" r="7" fill="#1f6fb5"/>
+<circle cx="645" cy="216" r="7" fill="#1f6fb5"/>
+<circle cx="645" cy="191" r="7" fill="#1f6fb5"/>
+<circle cx="645" cy="166" r="7" fill="#1f6fb5"/>
+<circle cx="645" cy="141" r="7" fill="#1f6fb5"/>
+<circle cx="675" cy="266" r="7" fill="#1f6fb5"/>
+<circle cx="675" cy="241" r="7" fill="#1f6fb5"/>
+<circle cx="675" cy="216" r="7" fill="#1f6fb5"/>
+<circle cx="675" cy="191" r="7" fill="#1f6fb5"/>
+<circle cx="675" cy="166" r="7" fill="#1f6fb5"/>
+<circle cx="705" cy="266" r="7" fill="#1f6fb5"/>
+<circle cx="705" cy="241" r="7" fill="#1f6fb5"/>
+<circle cx="735" cy="266" r="7" fill="#1f6fb5"/>
+<line x1="445" y1="286" x2="755" y2="286" stroke="#1f2328" stroke-width="1.5"/>
+<text x="765" y="291" font-size="16" fill="#1f2328" text-anchor="start" font-weight="bold">Q</text>
+<line x1="445" y1="178.5" x2="755" y2="178.5" stroke="#1f2328" stroke-width="1.5" stroke-dasharray="4 5"/>
+<text x="765" y="183.5" font-size="16" fill="#1f2328" text-anchor="start" font-weight="bold">c</text>
+<line x1="516" y1="298" x2="684" y2="298" stroke="#15803d" stroke-width="6"/>
+<text x="600" y="334" font-size="15" fill="#1f2328" text-anchor="middle">Count the points of E above each point</text>
+<text x="600" y="356" font-size="15" fill="#1f2328" text-anchor="middle">of Q. One of the layers of this hill</text>
+<text x="600" y="378" font-size="15" fill="#1f2328" text-anchor="middle">(green) has a small edge.</text>
+<text x="1010" y="32" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">Extension: columns</text>
+<circle cx="865" cy="246" r="6" fill="#1f6fb5"/>
+<circle cx="913" cy="221" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="865" cy="221" r="6" fill="#1f6fb5"/>
+<circle cx="913" cy="196" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="865" cy="196" r="6" fill="#1f6fb5"/>
+<circle cx="913" cy="171" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="865" cy="171" r="6" fill="#1f6fb5"/>
+<circle cx="913" cy="146" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="865" cy="146" r="6" fill="#1f6fb5"/>
+<circle cx="913" cy="121" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="865" cy="121" r="6" fill="#1f6fb5"/>
+<circle cx="913" cy="96" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="865" cy="96" r="6" fill="#1f6fb5"/>
+<circle cx="913" cy="71" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="913" cy="246" r="6" fill="#1f6fb5"/>
+<circle cx="961" cy="246" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="913" cy="221" r="6" fill="#1f6fb5"/>
+<circle cx="961" cy="221" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="913" cy="196" r="6" fill="#1f6fb5"/>
+<circle cx="961" cy="196" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="913" cy="171" r="6" fill="#1f6fb5"/>
+<circle cx="961" cy="171" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="913" cy="146" r="6" fill="#1f6fb5"/>
+<circle cx="961" cy="146" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="913" cy="121" r="6" fill="#1f6fb5"/>
+<circle cx="961" cy="121" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="913" cy="96" r="6" fill="#1f6fb5"/>
+<circle cx="961" cy="96" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="961" cy="246" r="6" fill="#1f6fb5"/>
+<circle cx="1009" cy="271" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="961" cy="221" r="6" fill="#1f6fb5"/>
+<circle cx="1009" cy="246" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="961" cy="196" r="6" fill="#1f6fb5"/>
+<circle cx="1009" cy="221" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="961" cy="171" r="6" fill="#1f6fb5"/>
+<circle cx="1009" cy="196" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="961" cy="146" r="6" fill="#1f6fb5"/>
+<circle cx="1009" cy="171" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="961" cy="121" r="6" fill="#1f6fb5"/>
+<circle cx="1009" cy="146" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="961" cy="96" r="6" fill="#1f6fb5"/>
+<circle cx="1009" cy="121" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="1009" cy="246" r="6" fill="#1f6fb5"/>
+<circle cx="1057" cy="221" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="1009" cy="221" r="6" fill="#1f6fb5"/>
+<circle cx="1057" cy="196" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="1009" cy="196" r="6" fill="#1f6fb5"/>
+<circle cx="1057" cy="171" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="1009" cy="171" r="6" fill="#1f6fb5"/>
+<circle cx="1057" cy="146" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="1009" cy="146" r="6" fill="#1f6fb5"/>
+<circle cx="1057" cy="121" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="1009" cy="121" r="6" fill="#1f6fb5"/>
+<circle cx="1057" cy="96" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="1009" cy="96" r="6" fill="#1f6fb5"/>
+<circle cx="1057" cy="71" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="1057" cy="246" r="6" fill="#1f6fb5"/>
+<circle cx="1105" cy="246" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="1057" cy="221" r="6" fill="#1f6fb5"/>
+<circle cx="1105" cy="221" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="1057" cy="196" r="6" fill="#1f6fb5"/>
+<circle cx="1105" cy="196" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="1057" cy="171" r="6" fill="#1f6fb5"/>
+<circle cx="1105" cy="171" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="1057" cy="146" r="6" fill="#1f6fb5"/>
+<circle cx="1105" cy="146" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="1057" cy="121" r="6" fill="#1f6fb5"/>
+<circle cx="1105" cy="121" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="1057" cy="96" r="6" fill="#1f6fb5"/>
+<circle cx="1105" cy="96" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="1105" cy="246" r="6" fill="#1f6fb5"/>
+<circle cx="1153" cy="221" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="1105" cy="221" r="6" fill="#1f6fb5"/>
+<circle cx="1153" cy="196" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="1105" cy="196" r="6" fill="#1f6fb5"/>
+<circle cx="1153" cy="171" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="1105" cy="171" r="6" fill="#1f6fb5"/>
+<circle cx="1153" cy="146" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="1105" cy="146" r="6" fill="#1f6fb5"/>
+<circle cx="1153" cy="121" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="1105" cy="121" r="6" fill="#1f6fb5"/>
+<circle cx="1153" cy="96" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<circle cx="1105" cy="96" r="6" fill="#1f6fb5"/>
+<circle cx="1153" cy="71" r="9.5" fill="none" stroke="#c2410c" stroke-width="2"/>
+<line x1="845" y1="290" x2="1175" y2="290" stroke="#1f2328" stroke-width="1.5"/>
+<text x="1182" y="295" font-size="16" fill="#1f2328" text-anchor="start" font-weight="bold">Q</text>
+<line x1="856" y1="302" x2="1114" y2="302" stroke="#15803d" stroke-width="6"/>
+<text x="1010" y="334" font-size="15" fill="#1f2328" text-anchor="middle">Blue: E, columns over a set in Q with a small</text>
+<text x="1010" y="356" font-size="15" fill="#1f2328" text-anchor="middle">edge. Red: E after a step. Columns go to</text>
+<text x="1010" y="378" font-size="15" fill="#1f2328" text-anchor="middle">columns, shifted a little. Few columns leave.</text>
+</svg>
