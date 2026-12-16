@@ -1,0 +1,6 @@
+# sigma1, 2026-12-16 17:17: Sigma^1 of a group, the Sigma^1-conjecture for Artin groups, and its failure
+GroupApproximation.Sigma1.Defs Sigma1Artin.Sigma1Conjecture
+GroupApproximation.Sigma1.Basic Sigma1Artin.inSigma1_iff Sigma1Artin.inSigma1_iff_exists_level Sigma1Artin.inSigma1_of_ker_fg Sigma1Artin.characterClass_mem_Sigma1_of_ker_fg
+GroupApproximation.Sigma1.Kernel Sigma1Artin.ker_eq_closure
+GroupApproximation.Sigma1.Tests Sigma1Artin.sigma1_int Sigma1Artin.sigma1_int_prod Sigma1Artin.sigma1_freeGroup
+GroupApproximation.Sigma1.ConjectureFails Sigma1Artin.exists_mem_sigma1_not_connected Sigma1Artin.not_sigma1Conjecture
