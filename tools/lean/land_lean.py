@@ -86,7 +86,7 @@ for i in range(6):
     put = {f: git("hash-object", "-w", "--stdin", inp=content(mine[f])).strip() for f in files}
     if any(put[f] != mine[f] for f in files): stop("a file came out different")
     put["GroupApproximation.lean"] = git("hash-object", "-w", "--stdin", inp="\n".join(lines).encode()).strip()
-    lie = {l.split("\t")[1]: l.split()[2] for l in git("ls-tree", "-r", M, "--", f"incoming/{lane}/").split("\n") if l} if NEW else {}; own = f"incoming/{lane}/"
+    lie = {l.split("\t")[1]: l.split()[2] for l in git("ls-tree", "-r", M, "--", f"incoming/{lane}/").split("\n") if l}; own = f"incoming/{lane}/"
     away = [p for p, h in lie.items() if put.get(p[len(own):]) == h]   # what lands leaves incoming/, and the list with the last file
     if len(away) == len(lie) - 1: away = list(lie)
     git("update-index", "--index-info", inp=("".join(f"0 {'0' * 40}\t{p}\n" for p in away) + "".join(f"100644 {h}\t{d}\n" for d, h in put.items())).encode())
