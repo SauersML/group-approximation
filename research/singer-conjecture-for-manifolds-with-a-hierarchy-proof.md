@@ -8,7 +8,7 @@ requires:
   - l2-betti-numbers-when-the-nerve-is-a-manifold
 ---
 
-We use Section 0 of the proof of [[l2-betti-numbers-when-the-nerve-is-a-manifold]], where the method of Gupta is written out; (A), (B'), (C) and (e) are the statements there.
+We use Section 0 of the proof of [[l2-betti-numbers-when-the-nerve-is-a-manifold]], where the method of Choi and Gupta is written out in the form that Gupta gave it; (A), (B'), (C) and (e) are the statements there.
 
 ## 1. The groups and the division rings
 
@@ -24,7 +24,7 @@ We call `G` *good* if `D_G ⊗_{FG} D_G = D_G` and `Tor_i^{FG}(D_G, D_G) = 0` fo
 
 ## 2. Theorem 3
 
-All groups in this section are residually torsion-free nilpotent. We show that groups in `𝓗_r` are good, by induction on `r`. The trivial group is good.
+All groups in this section are residually torsion-free nilpotent. We show that groups in `𝓗_r` are good, by induction on `r`. The trivial group is good. For groups that act on trees the step in degree 1 was proved before by S. Choi (arXiv:2612.19833, 12 December 2026, section "Tor vanishing"), in another way and directly for the tree; the proof below goes through amalgams.
 
 **Unions.** Let `G` be the union of a directed family of good subgroups `G_a`. Then `D_G` is the union of the `D_{G_a}`, and Tor commutes with directed unions. So `G` is good.
 

@@ -11,7 +11,7 @@ Notation as in the claim. `k` is the field with two elements, `L` has `n` vertic
 
 ## 0. The method
 
-Everything in this section except (C) is due to A. Gupta (*Tate squares, Singer vanishing and Gal's conjecture*, Zenodo 10.5281/zenodo.25208164, Sections 2 and 3). The note is new and not refereed, so we write out what we use.
+Everything in this section except (C) is taken from A. Gupta (*Tate squares, Singer vanishing and Gal's conjecture*, Zenodo 10.5281/zenodo.25208164, Sections 2 and 3). The note is new and not refereed, so we write out what we use. Two days earlier S. Choi (*Singer vanishing and Gal's conjecture*, arXiv:2612.19833, 12 December 2026, not refereed) gave the same two steps in another form: no Tor over the division ring for subgroups of right-angled Artin groups, and squares that kill the cohomology below the middle.
 
 ### 0.1 Squares
 
