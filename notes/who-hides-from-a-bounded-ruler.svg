@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 440" font-family="Helvetica, Arial, sans-serif"><title>What a bounded ruler measures, how a group hides from it, and why a circle cannot hide</title><rect width="1120" height="440" fill="#ffffff"/>
+<text x="190" y="32" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">A triangle in a tree</text>
+<line x1="151" y1="157" x2="155.692" y2="131.427" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+<line x1="151" y1="157" x2="126.556" y2="165.86" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+<line x1="118.5" y1="129.5" x2="123.192" y2="103.927" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+<line x1="118.5" y1="129.5" x2="94.0563" y2="138.36" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+<line x1="86" y1="102" x2="90.6921" y2="76.4269" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+<line x1="86" y1="102" x2="61.5563" y2="110.86" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+<line x1="232" y1="163" x2="255.078" y2="174.975" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+<line x1="232" y1="163" x2="230.686" y2="137.033" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+<line x1="267" y1="140.5" x2="290.078" y2="152.475" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+<line x1="267" y1="140.5" x2="265.686" y2="114.533" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+<line x1="302" y1="118" x2="325.078" y2="129.975" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+<line x1="302" y1="118" x2="300.686" y2="92.0332" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+<line x1="187" y1="227.5" x2="163.487" y2="238.597" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+<line x1="187" y1="227.5" x2="208.45" y2="242.194" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+<line x1="184.5" y1="258.75" x2="160.987" y2="269.847" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+<line x1="184.5" y1="258.75" x2="205.95" y2="273.444" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+<line x1="182" y1="290" x2="158.487" y2="301.097" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+<line x1="182" y1="290" x2="203.45" y2="304.694" stroke="#d0d7de" stroke-width="2" stroke-linecap="round"/>
+<line x1="190" y1="190" x2="60" y2="80" stroke="#57606a" stroke-width="4" stroke-linecap="round"/>
+<line x1="190" y1="190" x2="330" y2="100" stroke="#57606a" stroke-width="4" stroke-linecap="round"/>
+<line x1="190" y1="190" x2="180" y2="315" stroke="#57606a" stroke-width="4" stroke-linecap="round"/>
+<polygon points="143.8,150.9 124.4,143.7 133.5,133.0" fill="#1f6fb5"/>
+<polygon points="104.8,117.9 85.4,110.7 94.5,100.0" fill="#1f6fb5"/>
+<polygon points="283.3,130.1 270.7,146.5 263.1,134.7" fill="#1f6fb5"/>
+<polygon points="184.9,254.0 190.3,274.0 176.3,272.9" fill="#1f6fb5"/>
+<circle cx="190" cy="190" r="11" fill="#c2410c"/>
+<text x="212" y="218" font-size="17" fill="#c2410c" text-anchor="start" font-weight="bold">+1</text>
+<circle cx="60" cy="80" r="5" fill="#1f2328"/>
+<text x="46" y="72" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold">x</text>
+<circle cx="330" cy="100" r="5" fill="#1f2328"/>
+<text x="344" y="92" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold">y</text>
+<circle cx="180" cy="315" r="5" fill="#1f2328"/>
+<text x="180" y="339" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold">z</text>
+<text x="190" y="368" font-size="15" fill="#1f2328" text-anchor="middle">x to y: 2 + 1 + 1 = 4</text>
+<text x="190" y="389" font-size="15" fill="#1f2328" text-anchor="middle">y to z: -1 - 1 = -2</text>
+<text x="190" y="410" font-size="15" fill="#1f2328" text-anchor="middle">z to x: 1 - 2 = -1</text>
+<text x="190" y="431" font-size="15" fill="#c2410c" text-anchor="middle" font-weight="bold">Sum 1: only the middle is left.</text>
+<text x="560" y="32" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">Hiding in a crowd</text>
+<rect x="412" y="120" width="52" height="86" rx="5" fill="#dbeafe" stroke="#1f6fb5" stroke-width="1.5"/>
+<path d="M426 178C426 158 450 168 450 146" fill="none" stroke="#1f2328" stroke-width="2.5"/>
+<path d="M450 178C450 158 426 168 426 146" fill="none" stroke="#1f2328" stroke-width="2.5"/>
+<polygon points="450.0,135.0 454.5,147.4 445.5,147.4" fill="#1f2328"/>
+<polygon points="426.0,135.0 430.5,147.4 421.5,147.4" fill="#1f2328"/>
+<rect x="472" y="120" width="52" height="86" rx="5" fill="#dbeafe" stroke="#1f6fb5" stroke-width="1.5"/>
+<path d="M486 178C486 158 510 168 510 146" fill="none" stroke="#1f2328" stroke-width="2.5"/>
+<path d="M510 178C510 158 486 168 486 146" fill="none" stroke="#1f2328" stroke-width="2.5"/>
+<polygon points="510.0,135.0 514.5,147.4 505.5,147.4" fill="#1f2328"/>
+<polygon points="486.0,135.0 490.5,147.4 481.5,147.4" fill="#1f2328"/>
+<rect x="532" y="120" width="52" height="86" rx="5" fill="#dbeafe" stroke="#1f6fb5" stroke-width="1.5"/>
+<path d="M546 178C546 158 570 168 570 146" fill="none" stroke="#1f2328" stroke-width="2.5"/>
+<path d="M570 178C570 158 546 168 546 146" fill="none" stroke="#1f2328" stroke-width="2.5"/>
+<polygon points="570.0,135.0 574.5,147.4 565.5,147.4" fill="#1f2328"/>
+<polygon points="546.0,135.0 550.5,147.4 541.5,147.4" fill="#1f2328"/>
+<rect x="592" y="120" width="52" height="86" rx="5" fill="#dbeafe" stroke="#1f6fb5" stroke-width="1.5"/>
+<path d="M606 178C606 158 630 168 630 146" fill="none" stroke="#1f2328" stroke-width="2.5"/>
+<path d="M630 178C630 158 606 168 606 146" fill="none" stroke="#1f2328" stroke-width="2.5"/>
+<polygon points="630.0,135.0 634.5,147.4 625.5,147.4" fill="#1f2328"/>
+<polygon points="606.0,135.0 610.5,147.4 601.5,147.4" fill="#1f2328"/>
+<rect x="652" y="120" width="52" height="86" rx="5" fill="#dbeafe" stroke="#1f6fb5" stroke-width="1.5"/>
+<path d="M666 178C666 158 690 168 690 146" fill="none" stroke="#1f2328" stroke-width="2.5"/>
+<path d="M690 178C690 158 666 168 666 146" fill="none" stroke="#1f2328" stroke-width="2.5"/>
+<polygon points="690.0,135.0 694.5,147.4 685.5,147.4" fill="#1f2328"/>
+<polygon points="666.0,135.0 670.5,147.4 661.5,147.4" fill="#1f2328"/>
+<text x="560" y="78" font-size="15" fill="#1f2328" text-anchor="middle">The same move g in n rooms at once</text>
+<text x="560" y="99" font-size="14" fill="#57606a" text-anchor="middle">(here n = 5)</text>
+<path d="M412 222v10h292v-10" fill="none" stroke="#57606a" stroke-width="1.5"/>
+<text x="560" y="256" font-size="15" fill="#1f2328" text-anchor="middle">The ruler reads n times q(g).</text>
+<text x="560" y="296" font-size="15" fill="#1f2328" text-anchor="middle">But for a commutator g = [a, b]</text>
+<text x="560" y="317" font-size="15" fill="#1f2328" text-anchor="middle">all rooms together are again one commutator,</text>
+<text x="560" y="338" font-size="15" fill="#1f2328" text-anchor="middle">so the reading is at most D.</text>
+<text x="560" y="389" font-size="15" fill="#1f2328" text-anchor="middle">So q(g) is at most D/n, for every n:</text>
+<text x="560" y="410" font-size="15" fill="#1f6fb5" text-anchor="middle" font-weight="bold">q(g) = 0. The ruler sees nothing.</text>
+<text x="935" y="32" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">A circle cannot hide</text>
+<circle cx="842" cy="172" r="62" fill="none" stroke="#57606a" stroke-width="4"/>
+<circle cx="842" cy="110" r="6" fill="#1f2328"/>
+<text x="842" y="97" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold">x</text>
+<circle cx="895.694" cy="203" r="6" fill="#1f2328"/>
+<text x="912.148" y="218.5" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold">y</text>
+<circle cx="788.306" cy="203" r="6" fill="#1f2328"/>
+<text x="771.852" y="218.5" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold">z</text>
+<polygon points="901.2,150.5 885.4,137.2 897.5,130.2" fill="#1f6fb5"/>
+<polygon points="831.0,234.0 850.5,227.0 850.5,241.0" fill="#1f6fb5"/>
+<polygon points="793.8,131.5 790.1,151.8 778.0,144.8" fill="#1f6fb5"/>
+<text x="842" y="179" font-size="20" fill="#1f6fb5" text-anchor="middle" font-weight="bold">1 turn</text>
+<circle cx="1030" cy="172" r="62" fill="none" stroke="#57606a" stroke-width="4"/>
+<circle cx="1030" cy="110" r="6" fill="#1f2328"/>
+<text x="1030" y="97" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold">x</text>
+<circle cx="1083.69" cy="203" r="6" fill="#1f2328"/>
+<text x="1100.15" y="218.5" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold">z</text>
+<circle cx="976.306" cy="203" r="6" fill="#1f2328"/>
+<text x="959.852" y="218.5" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="bold">y</text>
+<polygon points="1089.2,150.5 1073.4,137.2 1085.5,130.2" fill="#1f6fb5"/>
+<polygon points="1019.0,234.0 1038.5,227.0 1038.5,241.0" fill="#1f6fb5"/>
+<polygon points="981.8,131.5 978.1,151.8 966.0,144.8" fill="#1f6fb5"/>
+<text x="1030" y="179" font-size="20" fill="#c2410c" text-anchor="middle" font-weight="bold">2 turns</text>
+<text x="935" y="296" font-size="15" fill="#1f2328" text-anchor="middle">Walk forwards from x to y, on to z,</text>
+<text x="935" y="317" font-size="15" fill="#1f2328" text-anchor="middle">and back to x. You go round once or twice.</text>
+<text x="935" y="368" font-size="15" fill="#1f2328" text-anchor="middle">Moves that keep the order on the circle</text>
+<text x="935" y="389" font-size="15" fill="#1f2328" text-anchor="middle">keep this number. Thompson's group T has</text>
+<text x="935" y="410" font-size="15" fill="#c2410c" text-anchor="middle" font-weight="bold">so many of them that it stays visible.</text>
+</svg>
