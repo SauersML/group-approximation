@@ -63,7 +63,7 @@ jobs:
           if [[ -n $FILES ]]; then base64 -d <<< "$FILES" | tar -xJ -C "$d" || exit 1; fi
           unset FILES
           for t in "$d"/*.tex; do
-            [[ -f $t ]] || continue
+            [[ -f $t ]] && grep -q 'documentclass' "$t" || continue # parts that a text reads in are no texts
             n=$(basename "$t" .tex); mkdir -p "$w/$n"; cp -r "$d/." "$w/$n"
           done
           sudo apt-get install -qq -y poppler-utils librsvg2-bin fonts-dejavu-core > /dev/null 2>&1
