@@ -44,6 +44,8 @@ The part derived in this graph was read by AI referees only.
 So twelve separations are established and four are open: `H` and `M` are not known to be outside `W`, nor outside `L`. The two open claims in the table settle all four.
 Each of them needs a group that is not weakly sofic, and none is known. For `L` alone a group in `H` or `M` that is not linear sofic over `C` would be enough.
 
+For the stronger convention *MF with traces* (operator-norm models with traces tending to the regular character) the comparison with `S`, `H` and `M` is complete: see `sofic-hyperlinear-mf-and-mf-with-traces-have-eight-regions`.
+
 ## Where the named nonsofic groups sit
 
 The table `research/artifacts/nonsofic-example-table-2026-12-15.md` lists fourteen nonsofic groups or families of 2026, with the five classes, linear soficity over finite fields, residual finiteness,

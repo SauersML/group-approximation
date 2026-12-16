@@ -4,7 +4,7 @@ id: mf-convention-sofic-separation-map-proof
 kind: route
 title: Assemble the convention-by-convention separation map
 target: mf-convention-sofic-separation-map
-requires: [weak-mf-does-not-imply-sofic, pure-mf-conventions-imply-sofic, maximal-group-cstar-infinite-under-strict-compression, reduced-mf-finite-amenable-radical-is-hyperlinear, reduced-mf-nonsofic-group-dichotomy]
+requires: [weak-mf-does-not-imply-sofic, finitely-presented-kazhdan-mf-with-traces-nonsofic-group, pure-mf-conventions-imply-sofic, maximal-group-cstar-infinite-under-strict-compression, reduced-mf-finite-amenable-radical-is-hyperlinear, reduced-mf-nonsofic-group-dichotomy]
 ---
 
 Each row of the target's table is one prerequisite:
@@ -19,7 +19,8 @@ Each row of the target's table is one prerequisite:
    finite, so it has no MF embedding.
 4. `reduced-mf-finite-amenable-radical-is-hyperlinear` and
    `reduced-mf-nonsofic-group-dichotomy` give the reduced row.
-5. The trace-regular row is immediate from the definition: operator-norm
+5. `finitely-presented-kazhdan-mf-with-traces-nonsofic-group` is the row on MF with traces.
+6. The trace-regular row is immediate from the definition: operator-norm
    models whose normalized traces converge to the regular character have
    `tr -> 0` off the identity.  Every nontrivial element is then tracially
    visible, and `hyperlinear-elementwise-visibility` concludes.  This row is

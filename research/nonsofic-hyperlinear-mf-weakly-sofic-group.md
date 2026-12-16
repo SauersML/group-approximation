@@ -13,5 +13,7 @@ convention) and weakly sofic, and it is not sofic.
 
 So a group can lie in the hyperlinear, MF and weakly sofic classes together without being sofic.
 
+More is true: one sequence of operator-norm models of `K` has traces tending to the regular character, see `finitely-presented-kazhdan-mf-with-traces-nonsofic-group`.
+
 **Trust.** Nonsoficity rests on an unrefereed preprint, arXiv:2612.02968. The three positive properties do not use it. Hyperlinearity is due to
 Thom, *Examples of hyperlinear groups without factorization property*, Groups Geom. Dyn. 4 (2010), 195--208.

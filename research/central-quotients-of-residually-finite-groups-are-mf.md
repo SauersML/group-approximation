@@ -42,5 +42,8 @@ simultaneous diagonalization of commuting unitaries in finite dimensions,
 and extension of characters into the circle.  It uses no property (T), no
 compressor, no ultrafilter, and no comparison of matrix dimensions.
 
+**Credit.** `(CQ2)` is a published theorem: Carrión, Dadarlat and Eckhardt, *On groups with quasidiagonal C*-algebras*, arXiv:1210.4050, Theorem 2.17. Dadarlat, arXiv:2007.12655, Remark 3.3, notes that it applies to
+the de Cornulier--Thom group. The version with traces tending to the regular character is `fc-central-quotients-of-rf-groups-are-mf-with-traces`.
+
 DERIVATION
 central-character-approximation-proof

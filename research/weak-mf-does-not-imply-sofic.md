@@ -37,6 +37,7 @@ profinite regular completion, as recorded in `symmetric-double-weak-mf-proof`.
 
 **What this does not give.**  No MF convention carrying trace data or
 reduced-norm data is separated from soficity by this witness: operator-norm
-separation can live on a subspace of vanishing normalized rank.  Which
+separation can live on a subspace of vanishing normalized rank.  With trace data the
+separation holds for another group, `finitely-presented-kazhdan-mf-with-traces-nonsofic-group`.  Which
 conventions can separate at all is recorded in
 `mf-convention-sofic-separation-map`.
