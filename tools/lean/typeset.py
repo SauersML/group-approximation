@@ -5,7 +5,7 @@
   typeset.py land LABEL/NAME DEST.tex [LOCAL.tex] [LOCAL=DEST...]   puts the PDF on main beside DEST.tex, with LOCAL.tex and other files; only if that is the text that was typeset
 This repository is public: whoever is signed in to GitHub can fetch sources and results of a run for one day, drafts too."""
 import base64, fcntl, hashlib, io, json, os, re, subprocess, sys, tarfile, time
-from work import G, LOCK, M, R, REPO, SET, TRAILER, git
+from work import G, LOCK, M, R, REPO, SET, TRAILER, git, registry
 OPEN, WAIT = SET + "/open.json", SET + "/wait.json"
 def gh(*a):
     r = subprocess.run(["gh", *a], cwd=G, capture_output=True, text=True)
@@ -30,8 +30,8 @@ if a[0] in ("start", "wait"):
         if len(c) > 60000: sys.exit(f"{len(c)} characters packed, GitHub takes at most 65535: fewer files in one run, or put the text on main first")
         x += ["-f", "files=" + c]
     if a[0] == "wait": json.dump({**table(WAIT), a[1]: a[2:]}, open(WAIT, "w")); print("waiting:", a[1]); sys.exit()
-    w = [r["headBranch"] for r in json.loads(gh("run", "list", *REPO, "--status", "queued", "--limit", "60", "--json", "workflowName,headBranch")) if r["workflowName"] == "Palomar package"]
-    if w: sys.exit("nothing started, these go first: " + ", ".join(w))
+    w = registry()
+    if w is None or w: sys.exit("nothing started, these go first: " + (", ".join(w) if w else "not known, GitHub did not answer"))
     gh("workflow", "run", "typeset.yml", *REPO, "-f", f"paper={a[1]}", *x)
     json.dump({**table(OPEN), a[1]: time.strftime("%F %T")}, open(OPEN, "w")); print("started", a[1], len(m), "texts of main,", len(f), "local files,", sum(map(len, x)), "characters")
 elif a[0] == "get":

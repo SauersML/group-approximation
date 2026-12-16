@@ -5,7 +5,7 @@ A push puts files on main under incoming/LANE/ in one commit [skip ci]. It never
 One push per lane and round: while a state waits for its log, the next one is refused (REPLACE=1 if the waiting one is wrong)."""
 import fcntl, importlib.util, json, os, re, subprocess, sys, tempfile, time
 from pathlib import Path
-from work import CHECKS as D, G, HERE, LOCK, M, R, REPO, SET, TRAILER, git
+from work import CHECKS as D, G, HERE, LOCK, M, R, REPO, SET, TRAILER, git, registry
 def tree(lane): p = git("rev-parse", f"{M}:incoming/{lane}", ok=True); return p.stdout.decode().strip() if p.returncode == 0 else ""
 def log(lane): p = f"{D}/logs/{lane}.txt"; return open(p).read() if os.path.exists(p) else ""
 def built(lane, t): return f"\nfolder incoming/{lane}, state {t}\n" in log(lane)
@@ -141,10 +141,9 @@ def serve():
             want = [x for x in want if not built(x, tree(x))]
             if dry >= 3: news("three runs in a row left no log; nothing more is started, look at the runs"); ring(); return
             if want and runs is not None and all(r["status"] == "completed" and (str(r["databaseId"]) in seen) for r in runs):
-                q = gh("run", "list", *REPO, "--status", "queued", "--limit", "60", "--json", "workflowName,headBranch")
-                wait = [r["headBranch"] for r in json.loads(q or "[]") if r["workflowName"] == "Palomar package"]
+                wait = registry()
                 if wait: print(time.strftime("%T"), "waiting for", *wait, flush=True)
-                elif q is not None and gh("workflow", "run", "lean-check.yml", *REPO, "-f", "first=" + (open(D + "/first").read().strip() if os.path.exists(D + "/first") else "")) is not None: print(time.strftime("%T"), "started for", *want, flush=True); time.sleep(60)
+                elif wait is not None and gh("workflow", "run", "lean-check.yml", *REPO, "-f", "first=" + (open(D + "/first").read().strip() if os.path.exists(D + "/first") else "")) is not None: print(time.strftime("%T"), "started for", *want, flush=True); time.sleep(60)
         ring(); time.sleep(300)
 
 def listen():
