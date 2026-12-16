@@ -45,14 +45,10 @@ and a second reader redid the displayed calculations as a student would. Both re
 since then were read by other agents of the project. No human expert has
 checked it. Here are the [reports](notes/short-proof/referee-report-14.md).
 
-**In Lean.** The theorem is proved in Lean 4 with Mathlib for this group, with both proofs, along
-the lines of version 13 of the paper; a few steps of the present text are done differently ([`paperGroup_theorem`](GroupApproximation/TwoTapes/Hotel/PaperGroup.lean),
-and [`paperGroup_usual`](GroupApproximation/TwoTapes/Hotel/Usual.lean) for the usual definitions,
-commit 924ccce39), without assumptions beyond Lean's three standard axioms. All files of the
-project that it needs were compiled afresh and checked a second time by Lean's kernel
-([run 49820255103](https://github.com/SauersML/group-approximation/actions/runs/49820255103), [log](notes/short-proof/lean-cold-build-924ccce39.txt)).
-[This page](notes/short-proof/lean.md) compares paper and Lean, statement by statement, and lists those steps. No human
-expert has read the formal statements. Two existence theorems were proved in Lean before, for a group
+**In Lean.** The theorem is proved in Lean 4 with Mathlib as it is printed, with both proofs, and nothing is
+assumed beyond Lean's three standard axioms ([`theorem_one_as_in_text`](GroupApproximation/TwoTapes/Hotel/TheoremOne.lean)).
+[This page](notes/short-proof/lean.md) compares paper and Lean, statement by statement, names the small differences in the proofs,
+and says what was checked. No human expert has read the formal statements. Two existence theorems were proved in Lean before, for a group
 that is built like this one: there is a finitely presented group that is not sofic, not hyperlinear and not MF
 ([`exists_finitely_presented_not_hyperlinear`](GroupApproximation/TwoTapes/Lamps/FinitePart.lean)),
 and one with two generators
