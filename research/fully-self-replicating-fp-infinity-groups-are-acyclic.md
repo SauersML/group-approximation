@@ -89,7 +89,8 @@ question on finitely presented branch groups.
   allows.
 - An abstract `G ≅ G × G`, the case `d = 2` with trivial `P`, is outside the setting
   because `P` is not transitive. The same count gives `h_1 = 2h_1`. This is consistent
-  with the finitely presented examples of Tyrer Jones: a finitely generated `G ≅ G × G`
+  with the finitely generated examples of Tyrer Jones and the finitely presented one in
+  `fp-group-isomorphic-to-its-direct-square`: a finitely generated `G ≅ G × G`
   is perfect, since `G^{ab} ≅ (G^{ab})^2` forces the finitely generated abelian group
   `G^{ab}` to be `0`.
 - `P = Sym(X)` with one odd class leaves no excess in any degree. So item 4 cannot be

@@ -90,7 +90,9 @@ self-similar structure. Two classes are untouched:
   multiplier maps onto `(Z/2)^2`.
 - `R = Fin(A_d)`, the finitary group, satisfies `R ≅ R ≀ A_d`. It is locally finite and
   not finitely generated, so nothing is contradicted.
-- Trivial `P` is excluded, and must be: Tyrer Jones gives finitely presented groups
-  `G ≅ G × G`, which is `R ≅ R ≀_X 1` with `|X| = 2`.
+- Trivial `P` is excluded: `G ≅ G × G` is `R ≅ R ≀_X 1` with `|X| = 2`. Finitely generated
+  examples are due to Tyrer Jones, a finitely presented one is in
+  `fp-group-isomorphic-to-its-direct-square`. We know none of type `FP_∞`, and the argument
+  does not exclude one.
 - Acyclic infinite `P` would escape the argument, which needs `H_k(P) ≠ 0`. This is why
   the statement is restricted to finite `P`.

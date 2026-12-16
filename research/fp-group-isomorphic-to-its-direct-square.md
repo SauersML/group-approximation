@@ -1,0 +1,64 @@
+---
+rg: 2
+id: fp-group-isomorphic-to-its-direct-square
+kind: claim
+title: "There is a finitely presented ring R, not zero, with R = R x R, and a nontrivial finitely presented group G with G = G x G"
+distinct_from:
+  unit-group-is-automorphisms-of-a-self-doubling-module: "That is about a module isomorphic to its own square (R = R + R as a module). Here the ring itself is isomorphic to its square, with idempotents in the centre."
+  leavitt-pair-unit-hosts-contain-their-own-squares: "Those groups contain their own squares. This group is isomorphic to its square."
+  fully-self-replicating-fp-infinity-groups-are-acyclic: "That is about homology of groups isomorphic to their own wreath product. This constructs a finitely presented group isomorphic to its direct square."
+---
+
+There is a group, not trivial, with finitely many generators and finitely many rules, that is the same as two copies of itself, side by side.
+
+**Theorem.**
+
+1. There is a finitely presented associative ring `R` with 1, not zero, that is isomorphic to `R x R`.
+2. There is a finitely presented group `G`, not trivial, that is isomorphic to `G x G`. One can take the Steinberg group `G = St_5(R)`.
+
+**The picture.** `y` is a central element of the ring `R` with `y^2 = 1`. It cuts `R` into two pieces.
+
+                          R
+                          |
+              cut with the idempotent (1+y)/2
+                   /              \
+             y = 1                  y = -1
+          R/(y - 1)   <-- s -->   R/(y + 1)
+               |
+        d: this is R again
+
+**The plan in four lines.**
+
+1. Take a group `K` with two central elements `y, z` of order 2, and set `z = -1` in its group ring. This is `R`.
+2. A symmetry `s` of `K` fixes `z` and takes `y` to `yz`. In `R` this is `-y`. So `s` exchanges the two pieces.
+3. Killing `y` in `K` gives `K` again (`d`), with the same `z`. So the piece `y = 1` is `R` itself, and `R = R x R`.
+4. The Steinberg group of a product of two rings is the product of their Steinberg groups. So `G = G x G`.
+
+Such a `K` is easy to find: take a group whose centre contains the plane `Z[1/2]^2`, on which `GL_2(Z[1/2])` acts by automorphisms of the whole group, and divide by `Z^2`. Then `z = (1/2, 0)` and `y = (0, 1/2)` have order 2, a shear takes `y` to `yz`, and doubling the second coordinate shows that killing `y` changes nothing. A solvable group of 5 by 5 matrices has such a centre and is finitely presented.
+
+**The question.** It is printed in these places:
+
+- Kourovka Notebook, Problem 21.47 (F. Fournier-Facio), from the source of the version of December 2026 ([arXiv:1401.0300](https://arxiv.org/abs/1401.0300)): "(Well-known problem). Does there exist a finitely presented group $G$ such that $G \cong G \times H$ for some non-trivial group $H$?" No solution and no comment is given there.
+- World of Groups, list of problems, [Problem FP2](https://shpilrain.ccny.cuny.edu/gworld/problems/probFP.html): "Can a non-trivial finitely presented group be isomorphic to its direct square?"
+- R. Hirshon, *Some properties of groups which allow homomorphisms onto their direct square*, J. Algebra 167 (1994), 284-290: "The question whether or not there exists a finitely presented group which is isomorphic to a proper direct factor of itself is an unsolved problem which has been around for a long time" (quoted from [arXiv:2106.13567](https://arxiv.org/abs/2106.13567), Section 6.3).
+- K. Kolodziejczyk, [arXiv:1411.1032](https://arxiv.org/abs/1411.1032): "Does there exist a finitely presented group which is not weakly Hopfian?" A group is weakly Hopfian if it is not a semidirect product `N x| H` with `N != 1` and `H` isomorphic to the group.
+
+The theorem answers these four questions with yes. (Kolodziejczyk's second problem asks for a finite aspherical presentation. Our group has none: it contains `Z^n` for every `n`, see below.)
+
+**Known before, and credit.**
+
+- Finitely generated groups isomorphic to their direct square: J. M. Tyrer Jones, *Direct products and the Hopf property*, J. Austral. Math. Soc. 17 (1974), 174-196; another one is due to D. Meier (1982).
+- A finitely presented group that maps onto its direct square: G. Baumslag and C. F. Miller, *Some odd finitely presented groups*, Bull. London Math. Soc. 20 (1988), 239-244.
+- The step "a ring isomorphic to its square, then a group of matrices over it": I. Chifan, D. Drimbe and A. Ioana, [arXiv:2612.06551](https://arxiv.org/abs/2612.06551), Section 5 (3 December 2026), for a finitely generated ring and 3 by 3 elementary matrices. They do not discuss finite presentation.
+- The matrix group is a variant of a group of H. Abels (*An example of a finitely presented solvable group*, LMS Lecture Note Ser. 36, 1979, 205-211; general theory in LNM 1261, 1987). Larger blocks, and a `GL_n` that acts on the centre, are in Y. de Cornulier, [arXiv:math/0502140](https://arxiv.org/abs/math/0502140).
+- Steinberg groups of rank at least 4 over finitely presented rings are finitely presented: S. Krstic and J. McCool, *Presenting GL_n(k<T>)*, J. Pure Appl. Algebra 141 (1999), 175-183. The proof page has its own short proof for rank at least 5, so it does not use this theorem.
+
+What is ours is the finitely presented ring, that is Lemma 1 of the proof and its use for this matrix group.
+
+**An older announcement.** The review of R. Hirshon's paper in J. Algebra 99 (1986), 232-238 (B. H. Neumann, Zbl 0597.20027) reports a note added in proof. It promises a later publication with a finitely presented example of the weaker kind, `G = G x H` with `H != 1`. We have not read that page of the paper, and we found no such publication. Hirshon calls the question unsolved in 1992 (with Meier) and in 1994.
+
+**What `G` looks like.** `G` is perfect. It has no proper subgroup of finite index: a finitely generated group has only finitely many homomorphisms to a given finite group, and `G = G^n` would have at least `n` of them. By the Kunneth formula `H_2(G) = 0`. Every power `G^n` is isomorphic to `G`, and it is a quotient of `G` by a nontrivial normal subgroup. `G` contains `Z^n` for every `n`, because `x12(1)` has infinite order. The centre of `R` contains infinitely many idempotents.
+
+**Status.** Proved in `fp-group-isomorphic-to-its-direct-square-proof`; the proof cites no theorem that is not in textbooks. Three AI agents that had not seen it before read it: one line by line, one tried to break it with known cases and obstructions, one compared the sources. All three found it correct, and their small repairs are included. The first two proposed, independently of each other, to take rank 5, and each gave a proof of Lemma 4; the final text was read once more by the second. No human expert has read it. A formalization in Lean has been started and is not finished. We found no earlier answer in about 60 web searches on 16 December 2026 (web, arXiv, Zenodo, papers that cite the ones above) and in the source of the current Kourovka Notebook. The papers of Hirshon, Hirshon and Meier, Baumslag and Miller, Tyrer Jones, Abels, and Krstic and McCool we know only through quotations and extracts.
+
+**What stays open.** Is there such a group of type F_infinity? Is there a torsion-free one? Is there a finitely presented group with `G = G x G x G` that is not isomorphic to `G x G`? We have not searched the literature for these three.
