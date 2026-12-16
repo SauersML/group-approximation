@@ -30,3 +30,9 @@ distinct_from:
 **What it does not say.** For a group without copies of its powers nothing is claimed: Deligne's extension of `Sp(4,Z)` has quality at most 0.36, and nobody knows whether it is hyperlinear (`small-central-extensions-have-a-fixed-quality`). If it is not, its powers climb from 0.36 or less to 0.732. The number of copies, the finite set in part 4 and the finite sets on which guessing is best up to a given margin are not bounded. The number in part 4 is not optimal.
 
 **Known before.** Checked 16 December 2026 (web searches, this repository). That agreement slightly better than chance forces a structure is the theme of inverse theorems; for finite groups see Gowers and Hatami ([arXiv:1510.04085](https://arxiv.org/abs/1510.04085)), who also treat maps that are multiplicative only with a small correlation. For the steps with points at infinity see the literature in `fixed-quality-suffices-for-lamplighter-groups`. We found no statement of this kind for hyperlinear groups.
+
+## Attempts
+
+This section is not part of the statement, and the review does not cover it.
+
+- *Is there a group that is not hyperlinear but is imitated better than by guessing?* Stopped, not continued.
