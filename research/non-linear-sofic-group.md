@@ -9,14 +9,22 @@ distinct_from:
   linear-sofic-nonsofic-group: that asks for a linear sofic group outside the sofic class; this asks for a group outside the linear sofic class over some field.
 ---
 
-**SETTLED IF TWO UNREFEREED PAPERS ARE RIGHT (2026-12-15):** *A group which is not linearly sofic* (Elek's repository, 14 December 2026) and the internality theorem of
-Liu and of Alekseev--Liu--Thom, arXiv:2609.37761. There are a countable group `G` and a field `F` such that `G` is not `F`-linear sofic; `F = C` works.
-- First witness: `EL_80(F_(2^20)[D])` for a Kun--Thom double `D`, from the manuscript *A group which is not linearly sofic* (author line "GPT-6.3 Astra, with minor help
-  of Gabor Elek", 14 December 2026, not refereed): `non-linear-sofic-group-via-elek`.
-- Finitely presented simple witness: the unit group of the binary Leavitt algebra, `non-linear-sofic-group-via-binary-leavitt`.
-- Both routes share one step, `char-two-elementary-rank-models-give-unitary-models`, whose proof is written out in this graph.
-- Both also need that a certain group has no faithful, or no nontrivial, unitary matrix models. That rests on the theorem that commutants of Kazhdan groups are
-  internal (Liu, manuscript of September 2026; Alekseev--Liu--Thom, arXiv:2609.37761), which no journal has refereed as far as we know. It is one node here, `kazhdan-commutants-are-internal`; if it fails, this is open again.
+**SETTLED, GIVEN arXiv:2611.04599 (positive characteristic). A second proof, for `F = C`, is conditional on Elek's step and one of two theorems on unitary models (2026-12-15).** None of these is refereed by a journal, as far as we know. There are a countable group `G` and a field `F` such that `G` is not `F`-linear sofic.
+
+**`F` of positive characteristic.** For every prime `p` some torsion-free hyperbolic group is not linear sofic over any field of characteristic `p`: Mghirbi--Douglas, arXiv:2611.04599, Corollary 7.13(c). For `p = 2` OpenAI's example is enough, as they say there. One group works for all `p`:
+`group-not-linear-sofic-in-any-positive-characteristic-exists`. This alone settles the root: `non-linear-sofic-group-via-positive-characteristic`.
+
+**`F = C`.** *Elek's step* turns rank models over `C` of certain groups into unitary models. It is from the manuscript *A group which is not linearly sofic* (author line "GPT-6.3 Astra, with minor help of Gabor Elek", 14 December 2026). A proof is written out at `char-two-elementary-rank-models-give-unitary-models`. All witnesses
+over `C` use it. Each also needs a group that has no faithful, or no nontrivial, unitary matrix models:
+
+| Witness over `C` | Route | Why the group it needs has no such models |
+|---|---|---|
+| `EL_80(F_(2^20)[D])`, `D` a Kun--Thom double (the group of the manuscript) | `non-linear-sofic-group-via-elek` | commutants of Kazhdan groups are internal: Liu; Alekseev--Liu--Thom, arXiv:2609.37761 (`kazhdan-commutants-are-internal`), with Thom, arXiv:2609.27795 |
+| the unit group of the binary Leavitt algebra `L`, finitely presented and simple | `non-linear-sofic-group-via-binary-leavitt` | the same: the internality theorem with Thom, arXiv:2609.27795 |
+| `EL_m(F_(2^20)[2V])`, `2V` Brin's group, `m` large | `non-linear-sofic-group-via-brin-2v` | all tracial models of `2V` are trivial (`brin-2v-is-fp-simple-with-trivial-tracial-models`): two written proofs in this repository, checked by AI agents of the same program only; no property (T) |
+| the unit group of `L (x) L`, finitely presented and simple | `non-linear-sofic-group-via-leavitt-square` | it is simple and contains `2V`; the internality theorem gives it as well |
+
+So over `C` the statement stands if Elek's step is right and one of the two theorems on unitary models is right (the internality theorem together with Thom, arXiv:2609.27795, or the theorem on `2V`); the last witness then works in either case. If Elek's step fails, no witness over `C` remains, and the case of positive characteristic is not affected. That the two unit groups are finitely presented, and that the second is simple, is taken from claims that import a further preprint, Khanh, arXiv:2609.08428. Neither is needed for the root.
 
 The text below and the comparison lines above were written while this was open.
 
@@ -33,7 +41,7 @@ A non-weakly-sofic group would close this root for every field at once, by
 
 ## Attempts
 
-- **Kaplansky over characteristic two.** By
+- **Kaplansky over characteristic two.** (Done in 2026 with other groups: arXiv:2611.04599, see the top. The case of the Leavitt unit group is open.) By
   [[linear-sofic-group-algebra-is-stably-finite]], a one-sided inverse pair
   in `F_2[G]` makes `G` non-linear-sofic over every field of characteristic
   two.  The Leavitt unit group is the candidate, through
@@ -48,7 +56,7 @@ A non-weakly-sofic group would close this root for every field at once, by
     - rounding from property (T) ([[kazhdan-rank-rounding-fails-over-every-field]]);
     - one-piece transport (`research/artifacts/rank-row-compression-audit-2026-09-12.md`,
       Section 3).
-  - The criterion itself remains a win--win. Over `C` it is
+  - (Dead since 2026-12-15: `c-linear-sofic-groups-kill-rigid-compression-defects` is refuted, so this way to the root is closed.) The criterion itself was a win--win. Over `C` it is
     [[c-linear-sofic-groups-kill-rigid-compression-defects]], and if it holds it gives
     this root with `F = C` through [[non-linear-sofic-via-c-rank-row-defect]].
   - Non-weak-soficity cannot be reached this way at all: the Kun--Thom wreath is weakly

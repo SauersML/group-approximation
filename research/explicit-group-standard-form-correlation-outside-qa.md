@@ -12,8 +12,8 @@ distinct_from:
 **SETTLED (2026-12-15).** Existence follows from a finitely presented nonhyperlinear group
 (`group-standard-form-witness-from-fp-leavitt`). **No explicit witness is given**, and the question for a prescribed host stays open. The text below and the comparison lines above were written while this was open.
 
-**Rests on** `kazhdan-commutants-are-internal`, a theorem from papers that are not refereed (Jihao Liu, 20 September 2026; Alekseev--Liu--Thom,
-arXiv:2609.37761). If it fails, this is open again.
+**Two separate supports.** The route through the binary Leavitt unit group rests on `kazhdan-commutants-are-internal`, a theorem from papers that are not refereed (Jihao Liu, 20 September 2026; Alekseev--Liu--Thom, arXiv:2609.37761). As written, it also takes finite presentation from a further preprint, Khanh, arXiv:2609.08428.
+The route `group-standard-form-witness-from-brin-2v` (2026-12-15) uses Brin's group 2V instead. It rests on `brin-2v-is-fp-simple-with-trivial-tracial-models`, a result of this repository with two written proofs, checked by AI agents of the same program only. Both routes also use `standard-form-qa-witness-iff-nonhyperlinear-group`, which rests on Paddock--Slofstra. Given that, this is open again only if both supports fail.
 
 The claim: there are a finitely presented group `Lambda`, finite sets `X,Y,A,B`,
 projection-valued measures `{P_(x,a)}_a` in `L(Lambda)` and `{Q_(y,b)}_b` in

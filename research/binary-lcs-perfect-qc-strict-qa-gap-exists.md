@@ -23,11 +23,14 @@ Equivalently its BCS algebra has a tracial state but no unital
 Boolean constraint system, and the conclusion excludes success approaching
 one, not just success exactly equal to one in a fixed dimension.
 
-The route imports Paddock--Slofstra Proposition 5.8 and Theorem 3.11 and
+The route `binary-lcs-gap-from-liu-leavitt` imports Paddock--Slofstra Proposition 5.8 and Theorem 3.11 and
 uses the finite-presented Leavitt witness. Its nonhyperlinearity ultimately
 uses Jihao Liu's internality theorem; its finite presentation is a separate
 input due to Huynh Viet Khanh. This does not claim a new proof of the
 published group-to-game reduction or literature priority for its application.
+
+**Second support (2026-12-15).** The route `binary-lcs-gap-from-brin-2v` uses Brin's group 2V instead of the Leavitt group. It rests on `brin-2v-is-fp-simple-with-trivial-tracial-models`, a result of this repository with two written proofs, checked by AI agents of the same program only,
+and not on Liu's theorem. Both routes share the reduction of Paddock and Slofstra.
 
 ## Constructive boundary
 

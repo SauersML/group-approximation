@@ -15,4 +15,4 @@ distinct_from:
 Two generators are the minimum, since cyclic groups are sofic. No lower bound on the number of relators is claimed. All these groups contain `Z^k` for every `k`, so their cohomological dimension is infinite. The cohomological dimension over `Z` of any nonhyperlinear group is at least 2, since groups of cohomological dimension at most 1 are free (Stallings, Swan) and free groups are residually finite. Torsion-free
 examples of dimension at most 3 are on main (`fp-torsion-free-nonhyperlinear-group-of-cd-at-most-three`). Dimension 2 is not decided here.
 
-The conclusion rests on the two cited theorems and on the existence of a finitely presented torsion-free nonhyperlinear group, which rests on `kazhdan-commutants-are-internal`.
+The conclusion rests on the two cited theorems and on the existence of a finitely presented torsion-free nonhyperlinear group, which rests on `kazhdan-commutants-are-internal`. Item 1 alone does not need that theorem: `thirteen-relator-universal-group-is-not-hyperlinear`.

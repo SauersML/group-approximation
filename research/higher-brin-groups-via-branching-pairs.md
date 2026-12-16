@@ -12,5 +12,6 @@ distinct_from:
 homomorphism from `nV` to the unitary group of a tracial ultraproduct of matrix algebras, or of
 `prod_k M_(d_k) / ⊕_k M_(d_k)`, is trivial.
 
-**Prerequisite.** This depends on property (T) of `nV` (`brin-all-finite-tapes-kazhdan`), which for small `n`, in particular for `n = 2`, is a proposed result under scrutiny. For those `n` this claim is not established
-before that is. For all sufficiently large `n` property (T) is a theorem of Sauer and Schesler, arXiv:2610.09524, and an appendix by Fournier-Facio there already deduces that such `nV` are neither hyperlinear nor MF.
+**The conclusion without the condition (2026-12-15).** `brin-groups-nv-have-only-trivial-matrix-models` proves the conclusion for every finite `n ≥ 2` with no hypothesis on property (T), from results of this repository on `2V` (one theorem is enough). The next paragraph is about the route through branching pairs.
+
+**Prerequisite of that route.** It depends on property (T) of `nV` (`brin-all-finite-tapes-kazhdan`), for small `n` a result of this repository; see that page for how far it was checked. For all sufficiently large `n` property (T) is a theorem of Sauer and Schesler, arXiv:2610.09524, and an appendix by Fournier-Facio there already deduces that such `nV` are neither hyperlinear nor MF.

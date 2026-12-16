@@ -11,14 +11,14 @@ distinct_from:
 
 Let `P` be a nontrivial finitely generated perfect **Fin**-approximable (that is, weakly sofic) group. Then `P` has a
 nontrivial homomorphism into a metric ultraproduct `prod_U (PSL_(n_i)(q_i), l^pr_i)` with the projective rank length.
-Since `l^c` and `l^pr` are Lipschitz equivalent on nonabelian finite simple groups, the conjugacy length gives the same
-ultraproduct group.
+On groups `PSL_n(q)` the lengths `l^c` and `l^pr` have the same null sequences, so the conjugacy length gives the same
+ultraproduct group (`conjugacy-and-projective-rank-null-sequences-agree`).
 
-**In particular.** A finitely generated simple weakly sofic group embeds in such an ultraproduct, because the
+**In particular.** A finitely generated nonabelian simple weakly sofic group embeds in such an ultraproduct, because the
 homomorphism is injective by simplicity.
 
 **Source status.** This is the proof of Theorem 4 in Nikolov--Schneider--Thom, arXiv:1703.06092v2, pp. 12--14. The
 paper *sketches* the last step, the embedding of the abstract ultraproduct `K/L` of simple factors into
-projective-rank ultraproducts of `PSL_n(q)`. The published version was not checked. An independent proof of the
-consequence used downstream, which needs only the statement of Theorem 4, is route
-`fg-simple-weak-sofic-linear-sofic-via-near-scalar-covering`.
+projective-rank ultraproducts of `PSL_n(q)`. The published version has the same words. The step is proved in full at
+`conjugacy-and-projective-rank-null-sequences-agree`. The route `fg-simple-weak-sofic-linear-sofic-via-near-scalar-covering` to the consequence used downstream starts from the statement of Theorem 4, so it is not
+independent of this.

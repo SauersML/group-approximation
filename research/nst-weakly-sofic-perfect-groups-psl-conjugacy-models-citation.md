@@ -4,8 +4,14 @@ id: nst-weakly-sofic-perfect-groups-psl-conjugacy-models-citation
 kind: route
 title: Nikolov--Schneider--Thom, proof of Theorem 4, pp. 2, 4 and 13--14 of arXiv:1703.06092v2
 target: nst-weakly-sofic-perfect-groups-psl-conjugacy-models
-requires: []
+requires: [nst-perfect-groups-map-to-simple-group-ultraproducts, conjugacy-and-projective-rank-null-sequences-agree]
 ---
+
+**The derivation (2026-12-15).** Let `P` be nontrivial, finitely generated, perfect and weakly sofic. By `nst-perfect-groups-map-to-simple-group-ultraproducts` it has a nontrivial homomorphism to a metric
+ultraproduct of nonabelian finite simple groups with conjugacy length. By item 2 of `conjugacy-and-projective-rank-null-sequences-agree` this ultraproduct embeds in one of groups `PSL_(n_i)(q_i)` with projective rank length. The composite is nontrivial. The groups `PSL_(n_i)(q_i)` are simple, since each contains a nonabelian simple group. By item 3
+the conjugacy length defines the same ultraproduct of the groups `PSL_(n_i)(q_i)`. QED
+
+The second required claim is the step that the authors only sketch. Until 2026-12-15 this route took it from the paper. The record of the reading follows.
 
 Read on 2026-09-13 by lane `ex3-weak-sofic-fg-dichotomy` from the arXiv PDF (arXiv:1703.06092v2, stamped 24 May 2017),
 pages 1--5, 10--14 and 19--20, as page images. The copy is in lane `ex2-weak-sofic-bounded-factors`'s `lit/nst.pdf`.

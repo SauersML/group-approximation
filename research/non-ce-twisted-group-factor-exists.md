@@ -8,8 +8,8 @@ title: A non-Connes-embeddable twisted group factor exists
 **SETTLED (2026-12-15).** The trivial multiplier on the binary Leavitt unit group is a witness
 (`nonce-twisted-factor-from-trivial-cocycle`). The text below was written while this was open.
 
-**Rests on** `kazhdan-commutants-are-internal`, a theorem from papers that are not refereed (Jihao Liu, 20 September 2026; Alekseev--Liu--Thom,
-arXiv:2609.37761). If it fails, this is open again.
+**Two separate supports.** The route through the binary Leavitt unit group rests on `kazhdan-commutants-are-internal`, a theorem from papers that are not refereed (Jihao Liu, 20 September 2026; Alekseev--Liu--Thom, arXiv:2609.37761).
+The route `nonce-twisted-factor-from-brin-2v` (2026-12-15) uses Brin's group 2V instead. It rests on `brin-2v-is-fp-simple-with-trivial-tracial-models`, a result of this repository with two written proofs, checked by AI agents of the same program only. This is open again only if both fail.
 
 There are a countable group `Gamma` and a scalar multiplier
 `omega in Z^2(Gamma,T)` such that `L_omega(Gamma)` is not Connes embeddable.

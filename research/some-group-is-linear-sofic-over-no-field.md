@@ -13,10 +13,9 @@ distinct_from:
 There is a countable group `W` such that for every field `K`, `W` does not embed in any metric ultraproduct of the groups `GL_n(K)` with the normalized rank
 distance.
 
-**What it rests on.** Two theorems from 2026 preprints that are not refereed as far as we know. In characteristic zero: commutants of Kazhdan groups are internal
-(Liu; Alekseev--Liu--Thom, arXiv:2609.37761), here `kazhdan-commutants-are-internal`, through `binary-leavitt-units-not-char-zero-linear-sofic`; the step
-from rank models to unitary models is from the manuscript *A group which is not linearly sofic* and is written out in this graph. In positive characteristic: direct finiteness fails for some
-group algebra in every positive characteristic (Mghirbi--Douglas, arXiv:2611.04599).
+**What it rests on.** In positive characteristic: direct finiteness fails for some group algebra in every positive characteristic (Mghirbi--Douglas, arXiv:2611.04599, a preprint of 2026). In characteristic zero: the step from rank models to unitary models, from the manuscript *A group which is not linearly sofic*, written
+out in this graph, and one of two theorems on groups without unitary models. The route `some-group-is-linear-sofic-over-no-field-proof` uses `kazhdan-commutants-are-internal` (Liu; Alekseev--Liu--Thom, arXiv:2609.37761) together with Thom, arXiv:2609.27795, all preprints of 2026. The route `some-group-linear-sofic-over-no-field-via-brin-2v` uses
+`brin-2v-is-fp-simple-with-trivial-tracial-models`, a result of this repository with two written proofs, checked by AI agents of the same program only. None of these is refereed by a journal as far as we know.
 
 **What it does not say.** The field is fixed along the ultraproduct. The group `W` may still have rank models over finite fields whose characteristic tends to infinity. That is the only
 way left for `W` to be weakly sofic through rank models, and excluding it for some group is
