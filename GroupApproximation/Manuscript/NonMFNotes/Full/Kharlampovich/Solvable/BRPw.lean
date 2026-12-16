@@ -2,7 +2,9 @@
 Copyright (c) 2026. All rights reserved.
 -/
 import Mathlib.Algebra.Group.Commute.Basic
+import Mathlib.Algebra.Group.Int.Defs
 import Mathlib.Algebra.Group.Subgroup.Lattice
+import Mathlib.Data.List.FinRange
 import Mathlib.Logic.Function.Basic
 
 /-!
@@ -36,7 +38,7 @@ theorem lprod_nil (c : Fin K → G) : lprod c [] = 1 := rfl
 
 theorem lprod_cons (c : Fin K → G) (n : Fin K) (L : List (Fin K)) :
     lprod c (n :: L) = c n * lprod c L := by
-  simp only [lprod, List.foldl_cons]
+  change List.foldl (fun h m => h * c m) (1 * c n) L = c n * lprod c L
   rw [foldl_mul_eq, one_mul]
 
 theorem lprod_congr {c d : Fin K → G} (h : ∀ n, c n = d n) (L : List (Fin K)) :
@@ -186,7 +188,7 @@ theorem exists_pw_of_mem_closure
   | mul x y _ _ hx hy =>
     obtain ⟨β, γ, rfl⟩ := hx
     obtain ⟨β', γ', rfl⟩ := hy
-    exact ⟨β + β', γ + γ', (pw_mul a a' hl β γ β' γ').symm⟩
+    exact ⟨β + β', γ + γ', pw_mul a a' hl β γ β' γ'⟩
   | inv x _ hx =>
     obtain ⟨β, γ, rfl⟩ := hx
     exact ⟨-β, -γ, pw_inv a a' hl β γ⟩

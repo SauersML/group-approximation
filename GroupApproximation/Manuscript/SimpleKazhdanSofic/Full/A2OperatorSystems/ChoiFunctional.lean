@@ -81,10 +81,21 @@ theorem star_mem_matrixSystem {E : Submodule ℂ A} (hE : IsOperatorSystem E)
   rw [h]
   exact And.right hE _ (hM q p)
 
+section MatrixAlgebra
+
+/-- `Mₖ(A)` as a C⋆-algebra.  Mathlib builds it from the positivity order of `A`; that order is
+introduced inside this instance only. -/
+local instance matrixCStarAlgebra (k : ℕ) : CStarAlgebra (CStarMatrix (Fin k) (Fin k) A) := by
+  letI : PartialOrder A := CStarAlgebra.spectralOrder A
+  letI : StarOrderedRing A := CStarAlgebra.spectralOrderedRing A
+  exact inferInstance
+
 /-- Matrices over an operator system form an operator system of `Mₖ(A)`. -/
 theorem isOperatorSystem_matrixSystem {E : Submodule ℂ A} (hE : IsOperatorSystem E)
-    (k : ℕ) : IsOperatorSystem (matrixSystem E k) :=
+    (k : ℕ) : IsOperatorSystem (A := CStarMatrix (Fin k) (Fin k) A) (matrixSystem E k) :=
   And.intro (one_mem_matrixSystem hE k) fun _ hM ↦ star_mem_matrixSystem hE hM
+
+end MatrixAlgebra
 
 variable (E : Submodule ℂ A) {k : ℕ}
 

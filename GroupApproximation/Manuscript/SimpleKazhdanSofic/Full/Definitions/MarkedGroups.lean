@@ -128,7 +128,7 @@ theorem isLEFPrinted_iff_isTextbookLEF (G : Type*) [Group G] :
   · intro h Φ
     obtain ⟨Q, instQ, hQ, f, hinj, hmul⟩ := h Φ
     exact ⟨{ groupCarrier := Q, group := instQ, fintype := @Fintype.ofFinite Q hQ,
-      decidableEq := Classical.decEq Q }, f, hinj, hmul⟩
+             decidableEq := Classical.decEq Q }, f, hinj, hmul⟩
   · intro h Φ
     obtain ⟨M, f, hinj, hmul⟩ := h Φ
     exact ⟨M.groupCarrier, M.group, @Finite.of_fintype M.groupCarrier M.fintype, f, hinj, hmul⟩

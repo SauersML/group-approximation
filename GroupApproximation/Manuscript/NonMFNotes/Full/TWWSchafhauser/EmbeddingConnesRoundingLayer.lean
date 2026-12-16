@@ -45,14 +45,8 @@ theorem sum_layerModel_eq {M : Type*} [AddCommMonoid M] (c : Y → ℕ) (f : Y �
 
 /-- The layered model has `∑ᵢ cᵢ` points. -/
 theorem card_layerModel (c : Y → ℕ) : Fintype.card (layerModel Y c) = ∑ i, c i := by
-  first
-    | (show Fintype.card (Σ i : Y, Fin (c i)) = _
-       simp only [Fintype.card_sigma, Fintype.card_fin]
-       done)
-    | (have h := sum_layerModel_eq (M := ℕ) c (fun _ _ ↦ 1)
-       simp only [Finset.sum_const, Finset.card_range, smul_eq_mul, mul_one,
-         Finset.card_univ] at h
-       exact h)
+  show Fintype.card (Σ i : Y, Fin (c i)) = _
+  simp only [Fintype.card_sigma, Fintype.card_fin]
 
 /-- The trace of a layered matrix. -/
 theorem trace_layer (c : Y → ℕ) (M : Matrix Y Y ℂ) :
@@ -117,7 +111,7 @@ theorem layer_defect_apply (c : Y → ℕ) (V X W : Matrix Y Y ℂ) (p q : layer
   rw [layer_mul_apply, layer_apply]
   by_cases h : (p.2 : ℕ) = (q.2 : ℕ)
   · rw [if_pos h, if_pos h, if_pos h]
-    simp only [Matrix.sub_apply, Matrix.mul_apply, layerTail]
+    simp only [Matrix.mul_apply, layerTail]
     have e : ∀ k, X p.1 k * W k q.1
         = (if (p.2 : ℕ) < c k then X p.1 k * W k q.1 else 0)
           + (if c k ≤ (p.2 : ℕ) then X p.1 k * W k q.1 else 0) := fun k ↦ by

@@ -22,6 +22,8 @@ open scoped InnerProductSpace Topology
 
 noncomputable section
 
+set_option linter.unusedSectionVars false
+
 universe v
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -153,11 +155,11 @@ theorem trace_of_mem_spanGraph
   | smul c x _ hx =>
     rw [Prod.smul_snd, Prod.smul_fst, ultratrace_smul, _root_.smul_apply, inner_smul_right, hx]
 
+include hone hmul hstar in
 /-- **Generators suffice.**  If the generator pairs have first coordinates in `M`, are trace
 compatible, and finite combinations of the first coordinates are `‖·ξ‖`-dense in `M`, then there is
 an injective trace-preserving `⋆`-homomorphism `M → N^ω` sending each first coordinate to the second
 one. -/
-include hone hmul hstar in
 theorem exists_injective_of_generators (hω : (ω : Filter ℕ) ≤ cofinite) (hUM : ∀ g, (U g).1 ∈ M)
     (hUtr : ∀ g, ultratrace σ ω (U g).2 = ⟪τ.vec, (U g).1 τ.vec⟫_ℂ)
     (hdense : ∀ T ∈ M, ∀ ε > 0, ∃ t : Finset Λ, ∃ c : Λ → ℂ,

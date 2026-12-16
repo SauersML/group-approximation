@@ -121,7 +121,7 @@ theorem shiftMatrix_mul_single (i : ℤ) (t s : ZMod 5) :
     by_cases ha : t + (i : ZMod 5) = a
     · rw [if_pos ha, if_pos (show t + (i : ZMod 5) = a ∧ s = s from ⟨ha, rfl⟩)]
     · rw [if_neg ha, if_neg (show ¬ (t + (i : ZMod 5) = a ∧ s = s) from fun h => ha h.1)]
-  · rw [Matrix.mul_single_apply_of_ne _ _ _ _ hb, Matrix.single_apply,
+  · rw [Matrix.mul_single_apply_of_ne _ _ _ _ _ hb, Matrix.single_apply,
       if_neg (show ¬ (t + (i : ZMod 5) = a ∧ s = b) from fun h => hb h.2.symm)]
 
 /-- `P^{t'-t} E_{tt} = E_{t't}`. -/

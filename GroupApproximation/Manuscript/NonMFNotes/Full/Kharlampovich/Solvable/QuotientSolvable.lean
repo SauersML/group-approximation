@@ -205,8 +205,11 @@ theorem na_comm_le_t : ⁅naSub M, naSub M⁆ ≤ tSub M := by
       have e : QuotientGroup.mk' (tSub M)
           ⁅c * kLet M (.bigA i) * c⁻¹, d * kLet M (.bigA i') * d⁻¹⁆ = 1 := by
         rw [map_commutatorElement, ew, ew']
-        exact commutatorElement_eq_one_iff_commute.mpr
-          ((wAll_commute M hw hw').map (QuotientGroup.mk' (tSub M)))
+        have h : w * w' = w' * w := wAll_commute M hw hw'
+        refine commutatorElement_eq_one_iff_commute.mpr ?_
+        show QuotientGroup.mk' (tSub M) w * QuotientGroup.mk' (tSub M) w' =
+          QuotientGroup.mk' (tSub M) w' * QuotientGroup.mk' (tSub M) w
+        rw [← map_mul, ← map_mul, h]
       rwa [QuotientGroup.mk'_apply, QuotientGroup.eq_one_iff] at e
 
 /-- Step 3: `⁅T, T⁆ = 1` when the conjugates of the `x`-letters pairwise commute. -/

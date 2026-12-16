@@ -1,6 +1,7 @@
 import GroupApproximation.Dynamics.ClopenGroupCrossedProduct
 import GroupApproximation.Meta.AxiomGuard
 import Mathlib.Algebra.BigOperators.Group.List.Basic
+import Mathlib.Data.ZMod.Basic
 
 /-!
 # The ring `R = LC(C,F_2) ⋊ Λ` and the word balls `B_m`

@@ -306,6 +306,6 @@ end GroupApproximation
 
 open GroupApproximation.Full.A2LocalLifting
 
-#audit_closed_axioms exists_approximateModel
-#audit_closed_axioms localLiftingFactorization
-#audit_closed_axioms not_hasLocalLiftingProperty_of_not_hasFactorizationProperty
+#audit_axioms exists_approximateModel
+#audit_axioms localLiftingFactorization
+#audit_axioms not_hasLocalLiftingProperty_of_not_hasFactorizationProperty

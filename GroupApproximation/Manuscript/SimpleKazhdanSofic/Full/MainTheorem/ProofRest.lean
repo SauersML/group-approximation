@@ -217,7 +217,7 @@ theorem rest_models (S : Subshift A ℤ) (hinf : Infinite S.carrier) (hmin : IsM
         simpa only [zpow_one] using cutoffModel_unit_zpow (D ℓ) ℓ 1
       · refine ⟨(((unit (subshiftHomeo S) (ZMod 2))⁻¹ : (R S)ˣ) : R S),
           Set.mem_insert_of_mem _ (Or.inl (Or.inr rfl)), ?_⟩
-        simpa only [zpow_neg, zpow_one] using cutoffModel_unit_zpow (D ℓ) ℓ (-1)
+        simpa only [_root_.zpow_neg, zpow_one] using cutoffModel_unit_zpow (D ℓ) ℓ (-1)
     · exact ⟨_, Set.mem_insert_of_mem _ (Or.inr ⟨a, rfl⟩), hletter ℓ a⟩
   refine ⟨m, N, hNz, D, fun ℓ => ⟨(hwords ℓ).1, (hwords ℓ).2.2.1, Nat.pos_of_ne_zero (NeZero.ne (N ℓ))⟩,
     htend, fun ℓ f hf t z hz => ?_, fun ℓ ℓ' f hf j hj => ?_, fun r s => ?_,

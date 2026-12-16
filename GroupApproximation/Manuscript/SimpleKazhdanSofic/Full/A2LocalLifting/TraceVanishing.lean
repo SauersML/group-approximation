@@ -306,4 +306,4 @@ end GroupApproximation
 
 open GroupApproximation.Full.A2LocalLifting
 
-#audit_closed_axioms hasTracePreservingMatrixModel_of_isHyperlinear
+#audit_axioms hasTracePreservingMatrixModel_of_isHyperlinear

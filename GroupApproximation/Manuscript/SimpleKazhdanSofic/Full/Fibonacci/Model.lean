@@ -283,7 +283,7 @@ theorem shiftMatrix_mulVec_single (t : ZMod 5) :
     Matrix.mulVec (Pestov91.shiftMatrix (ZMod 2) 5 1) (Pi.single t 1) = Pi.single (t + 1) 1 := by
   rw [Matrix.mulVec_single_one]
   funext a
-  show Pestov91.shiftMatrix (ZMod 2) 5 1 a t = Pi.single (t + 1) (1 : ZMod 2) a
+  show Pestov91.shiftMatrix (ZMod 2) 5 1 a t = (Pi.single (t + 1) 1 : ZMod 5 → ZMod 2) a
   rw [Pestov91.shiftMatrix_apply, Int.cast_one, Pi.single_apply]
   by_cases h : a = t + 1
   · rw [if_pos h.symm, if_pos h]

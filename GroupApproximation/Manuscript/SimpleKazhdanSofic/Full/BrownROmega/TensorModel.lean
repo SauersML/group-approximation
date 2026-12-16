@@ -35,6 +35,8 @@ open scoped InnerProductSpace
 
 noncomputable section
 
+set_option linter.unusedSectionVars false
+
 section Model
 
 variable {G : Type} [Group G] (S : SoficApproximation G) [∀ n, Nonempty (S.model n)]
@@ -167,13 +169,11 @@ theorem ultratrace_pauliSoficModel (hpos : ∀ n, 0 < Fintype.card (S.model n))
 
 end Model
 
-/-- **`L(G) ⊗̄ 𝓡` embeds in `𝓡^ω`** ("Brown's formulation"). For a countable sofic group `G` and a
-free ultrafilter `ω` on `ℕ`, there is an injective `⋆`-homomorphism from the McDuff factor
-`L(G) ⊗̄ 𝓡` into the ultrapower `𝓡^ω` of the hyperfinite II₁ factor. -/
-theorem exists_tensorHyperfinite_embedding {G : Type} [Group G] [Countable G] (hG : IsSofic G)
+/-- The twisted von Neumann algebra of `(P × G, pauliCocycle ⊕ 0)` embeds in `𝓡^ω`. -/
+theorem exists_twisted_sofic_embedding {G : Type} [Group G] [Countable G] (hG : IsSofic G)
     (ω : Ultrafilter ℕ) (hω : (ω : Filter ℕ) ≤ Filter.cofinite) :
-    ∃ Φ : ↥(McDuff.tensorHyperfinite
-          (GroupVonNeumann.groupVonNeumannAlgebra G)).toStarSubalgebra →⋆ₐ[ℂ]
+    ∃ Φ : ↥(twistedVonNeumannAlgebra (TwistedProduct.prodCocycle pauliCocycle
+          (fun _ _ : G ↦ (0 : ZMod 2)))).toStarSubalgebra →⋆ₐ[ℂ]
         HyperfiniteUltrapower ω, Function.Injective Φ := by
   obtain ⟨S, hpos, -, -⟩ := SoficPermutationTrace.exists_soficApproximation_tendsto_normTrace hG
   haveI : ∀ n, Nonempty (S.model n) := fun n ↦ Fintype.card_pos_iff.mp (hpos n)
@@ -183,12 +183,34 @@ theorem exists_tensorHyperfinite_embedding {G : Type} [Group G] [Countable G] (h
       (TwistedProduct.isSignCocycle_zero G)) ω hω
     (pauliSoficModel S ω hω) (pauliSoficModel_one S ω hω) (pauliSoficModel_mul S ω hω)
     (star_pauliSoficModel S ω hω) (fun x hx ↦ ultratrace_pauliSoficModel S ω hω hpos x hx)
+  exact ⟨Φ, hinj⟩
+
+/-- An embedding of a von Neumann algebra carries over to every spatially isomorphic one. -/
+theorem exists_embedding_of_conj_image {H K : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup K] [InnerProductSpace ℂ K]
+    [CompleteSpace K] {M : VonNeumannAlgebra H} {N : VonNeumannAlgebra K} (U : H ≃ₗᵢ[ℂ] K)
+    (hMN : U.conjStarAlgEquiv '' (M : Set (H →L[ℂ] H)) = (N : Set (K →L[ℂ] K)))
+    {B : Type*} [Semiring B] [Algebra ℂ B] [Star B]
+    (h : ∃ Φ : ↥N.toStarSubalgebra →⋆ₐ[ℂ] B, Function.Injective Φ) :
+    ∃ Φ : ↥M.toStarSubalgebra →⋆ₐ[ℂ] B, Function.Injective Φ := by
+  obtain ⟨Φ, hinj⟩ := h
+  refine ⟨Φ.comp (SpatialIso.restrictConj U hMN).toStarAlgHom, ?_⟩
+  rw [StarAlgHom.coe_comp]
+  exact hinj.comp (EquivLike.injective (SpatialIso.restrictConj U hMN))
+
+/-- **`L(G) ⊗̄ 𝓡` embeds in `𝓡^ω`** ("Brown's formulation"). For a countable sofic group `G` and a
+free ultrafilter `ω` on `ℕ`, there is an injective `⋆`-homomorphism from the McDuff factor
+`L(G) ⊗̄ 𝓡` into the ultrapower `𝓡^ω` of the hyperfinite II₁ factor. -/
+theorem exists_tensorHyperfinite_embedding {G : Type} [Group G] [Countable G] (hG : IsSofic G)
+    (ω : Ultrafilter ℕ) (hω : (ω : Filter ℕ) ≤ Filter.cofinite) :
+    ∃ Φ : ↥(McDuff.tensorHyperfinite
+          (GroupVonNeumann.groupVonNeumannAlgebra G)).toStarSubalgebra →⋆ₐ[ℂ]
+        HyperfiniteUltrapower ω, Function.Injective Φ := by
   have h1 := TwistedProduct.curryConj_image_twistedTensor pauliCocycle
     (fun _ _ : G ↦ (0 : ZMod 2)) pauliCocycle_isSignCocycle (TwistedProduct.isSignCocycle_zero G)
   rw [TwistedProduct.groupVonNeumannAlgebra_eq_twisted_zero G]
-  refine ⟨Φ.comp (SpatialIso.restrictConj TwistedProduct.curryLp h1).toStarAlgHom, ?_⟩
-  rw [StarAlgHom.coe_comp]
-  exact hinj.comp (EquivLike.injective (SpatialIso.restrictConj TwistedProduct.curryLp h1))
+  exact exists_embedding_of_conj_image TwistedProduct.curryLp h1
+    (exists_twisted_sofic_embedding hG ω hω)
 
 end
 

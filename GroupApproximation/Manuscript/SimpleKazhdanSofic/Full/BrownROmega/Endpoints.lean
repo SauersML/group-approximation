@@ -131,6 +131,27 @@ theorem brownForm_el (A : Type) [TopologicalSpace A] [DiscreteTopology A] [Finit
   haveI : Countable (SK05.EL n S) := GroupApproximation.countable_of_fg hfg
   exact isBrownROmegaForm hsimple hinfG hsofic
 
+/-- The part of Brown's form that speaks about the McDuff factor `L(G) ⊗̄ 𝓡`. -/
+theorem mcDuff_of_isBrownROmegaForm {G : Type} [Group G] (h : IsBrownROmegaForm G) :
+    McDuff.IsMcDuffFactor (McDuff.tensorHyperfinite (GroupVonNeumann.groupVonNeumannAlgebra G)) ∧
+      (∃ φ : G →* unitary
+          ↥(McDuff.tensorHyperfinite (GroupVonNeumann.groupVonNeumannAlgebra G)).toStarSubalgebra,
+        Function.Injective φ) ∧
+      ∀ ω : Ultrafilter ℕ, (ω : Filter ℕ) ≤ Filter.cofinite →
+        ∃ Φ : ↥(McDuff.tensorHyperfinite
+              (GroupVonNeumann.groupVonNeumannAlgebra G)).toStarSubalgebra →⋆ₐ[ℂ]
+            Hyperfinite.HyperfiniteUltrapower ω, Function.Injective Φ := by
+  unfold IsBrownROmegaForm at h
+  exact ⟨h.2.2.1, h.2.2.2.2.1, fun ω hω => (h.2.2.2.2.2 ω hω).2⟩
+
+/-- For an infinite minimal subshift `X` over a finite alphabet, `G_X` has Brown's form. -/
+theorem isBrownROmegaForm_gx (A : Type) [TopologicalSpace A] [DiscreteTopology A] [Finite A]
+    (S : Subshift A ℤ) (hinf : Infinite S.carrier) (hmin : SimpleKazhdanSofic.IsMinimal S) :
+    IsBrownROmegaForm (SimpleKazhdanSofic.G S) := by
+  obtain ⟨hinfG, hfg, hsimple, -, -, -, hsofic, -⟩ := SK05.main_printed A S hinf hmin
+  haveI : Countable (SimpleKazhdanSofic.G S) := GroupApproximation.countable_of_fg hfg
+  exact isBrownROmegaForm hsimple hinfG hsofic
+
 /-- **Sentence M2** (tex l.82–84). Let `X` be an infinite minimal subshift over a finite alphabet.
 In Brown's form, `G_X` lies in the unitary group of the McDuff factor `L(G_X) ⊗̄ 𝓡`, which embeds in
 `𝓡^ω`. -/
@@ -144,11 +165,8 @@ theorem brownForm_gx (A : Type) [TopologicalSpace A] [DiscreteTopology A] [Finit
       ∀ ω : Ultrafilter ℕ, (ω : Filter ℕ) ≤ Filter.cofinite →
         ∃ Φ : ↥(McDuff.tensorHyperfinite
               (GroupVonNeumann.groupVonNeumannAlgebra (SimpleKazhdanSofic.G S))).toStarSubalgebra
-            →⋆ₐ[ℂ] Hyperfinite.HyperfiniteUltrapower ω, Function.Injective Φ := by
-  obtain ⟨hinfG, hfg, hsimple, -, -, -, hsofic, -⟩ := SK05.main_printed A S hinf hmin
-  haveI : Countable (SimpleKazhdanSofic.G S) := GroupApproximation.countable_of_fg hfg
-  obtain ⟨-, -, hMcDuff, -, hψ, hω⟩ := isBrownROmegaForm hsimple hinfG hsofic
-  exact ⟨hMcDuff, hψ, fun ω hωfree => (hω ω hωfree).2⟩
+            →⋆ₐ[ℂ] Hyperfinite.HyperfiniteUltrapower ω, Function.Injective Φ :=
+  mcDuff_of_isBrownROmegaForm (isBrownROmegaForm_gx A S hinf hmin)
 
 /-- **Row T3 of `tab:props`** (tex l.212). Let `X` be an infinite minimal subshift over a finite
 alphabet. Then `G_X` has infinite conjugacy classes, and `L(G_X)` is a II₁ factor that embeds in

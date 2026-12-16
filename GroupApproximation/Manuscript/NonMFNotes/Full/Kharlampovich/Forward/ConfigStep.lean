@@ -68,7 +68,7 @@ theorem stars_mem (g : Fin K → ℕ) :
 theorem sOp_iterate_comm (g : Fin K → ℕ) (n k : Fin K) :
     ∀ f ∈ (T : Set (KhGroup M)), (sOp M k)^[g k] (sOp M n f) = sOp M n ((sOp M k)^[g k] f) :=
   iterate_comm (T := (T : Set (KhGroup M))) (F := sOp M k) (H := sOp M n) (sOp_mem M hT k)
-    (fun f hf ↦ khStar_khStar_of_commute hT (commute_a_a M n k) (commute_a_a' M n k)
+    (fun _ hf ↦ khStar_khStar_of_commute hT (commute_a_a M n k) (commute_a_a' M n k)
       (commute_a'_a M n k) (commute_a'_a' M n k) hf) (g k)
 
 /-- With glass `n` empty, `f * A_{n+1}` commutes on `T` with every star factor. -/

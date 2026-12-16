@@ -273,5 +273,5 @@ end GroupApproximation
 
 open GroupApproximation.Full.A2LocalLifting
 
-#audit_closed_axioms exists_modelLift
-#audit_closed_axioms isOperatorSystem_generatorSystem
+#audit_axioms exists_modelLift
+#audit_axioms isOperatorSystem_generatorSystem

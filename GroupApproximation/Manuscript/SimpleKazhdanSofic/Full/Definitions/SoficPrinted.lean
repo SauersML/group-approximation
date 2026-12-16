@@ -126,7 +126,7 @@ theorem isSofic_of_printedIsSofic (hG : PrintedIsSofic G) : IsSofic G := by
     have e2 := hammingDistance_left_invariant Y (φ h⁻¹) (φ g) (φ h)
     linarith
   exact ⟨{ carrier := Y, nonempty := hY, map := φ, multiplicative := hmulW,
-    separated := hsepW }⟩
+           separated := hsepW }⟩
 
 /-- **tex l.105–109, sofic.** The printed definition of sofic groups is the corpus notion. -/
 theorem printedIsSofic_iff : PrintedIsSofic G ↔ IsSofic G :=

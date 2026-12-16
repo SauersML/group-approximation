@@ -131,4 +131,4 @@ end GroupApproximation
 
 open GroupApproximation.Full.A2LocalLifting
 
-#audit_closed_axioms isCompletelyPositiveOnMatrices_matrixOfEuclidean
+#audit_axioms isCompletelyPositiveOnMatrices_matrixOfEuclidean

@@ -174,7 +174,7 @@ theorem closure_elementaryGenerators_eq_top {R : Type*} [Ring R] (S : Set R) (hS
       exact ⟨⟨elementaryUnit i j h s, elementaryUnit_mem i j h s⟩, ⟨i, j, h, s, hs, rfl⟩, rfl⟩
   have hmap : (Subgroup.closure (elementaryGenerators S n)).map
       (elementaryGroup (Fin n) R).subtype = elementaryGroup (Fin n) R := by
-    rw [Subgroup.map_closure, himage]
+    rw [MonoidHom.map_closure, himage]
     exact (elementaryGeneration S hS1 hS hn).symm
   refine eq_top_iff.mpr fun g _ => ?_
   have hg : (g : (Matrix (Fin n) (Fin n) R)ˣ) ∈

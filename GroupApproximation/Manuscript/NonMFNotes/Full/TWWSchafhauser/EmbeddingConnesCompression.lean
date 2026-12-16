@@ -37,10 +37,7 @@ variable {A : Type u} [CStarAlgebra A]
 /-- The sesquilinear form of `M` at `(u, v)`, written as a dot product. -/
 theorem form_eq_dotProduct {m : Type*} [Fintype m] (M : Matrix m m ℂ) (u v : m → ℂ) :
     ∑ x : m, ∑ y : m, (starRingEnd ℂ) (u x) * M x y * v y = star u ⬝ᵥ (M *ᵥ v) := by
-  first
-    | (simp only [dotProduct, mulVec, Finset.mul_sum, Pi.star_apply, starRingEnd_apply,
-        mul_assoc]; done)
-    | simp [dotProduct, mulVec, Finset.mul_sum, mul_assoc]
+  simp only [dotProduct, mulVec, Finset.mul_sum, Pi.star_apply, starRingEnd_apply, mul_assoc]
 
 /-- The form of the compression `Vᴴ M V` at `(u, v)` is the form of `M` at `(V u, V v)`. -/
 theorem dotProduct_conjTranspose_mul_mul_mulVec {m n : Type*} [Fintype m] [Fintype n]
@@ -83,9 +80,7 @@ theorem isCompletelyPositiveOnMatrices_conj (Y Z : FiniteModel) (φ : A → Matr
     (hφ : IsCompletelyPositiveOnMatrices Y φ) (V : Matrix Y Z ℂ) :
     IsCompletelyPositiveOnMatrices Z (fun x ↦ Vᴴ * φ x * V) := by
   have h := isCompletelyPositiveOnMatrices_sum_conj Y Z φ hφ (fun _ : Unit ↦ V)
-  first
-    | simpa only [Fintype.sum_unique] using h
-    | simpa using h
+  simpa only [Fintype.sum_unique] using h
 
 /-- Compression `M ↦ Vᴴ M V`, as a `ℂ`-linear map between matrix algebras. -/
 def conjLinear {m n : Type*} [Fintype m] [Fintype n] (V : Matrix m n ℂ) :
@@ -110,9 +105,7 @@ theorem ucp_conjLinear_comp (Y Z : FiniteModel) (φ : A →ₗ[ℂ] Matrix Y Y �
   refine ⟨?_, ?_⟩
   · rw [LinearMap.comp_apply, hone, conjLinear_one V hV]
   · have h := isCompletelyPositiveOnMatrices_conj Y Z (⇑φ) hφ V
-    first
-      | exact h
-      | exact fun m a w ↦ h m a w
+    exact h
 
 end
 

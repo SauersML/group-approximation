@@ -80,8 +80,8 @@ theorem rel_unique (htr : ∀ p ∈ Gr, ultratrace σ ω p.2 = ⟪τ.vec, p.1 τ
     {T : H →L[ℂ] H} {v w : Ultrapower σ ω} (h1 : GraphRel τ Gr T v)
     (h2 : GraphRel τ Gr T w) : v = w := by
   refine eq_of_twoNorm_sub_le σ ω fun ε hε ↦ ?_
-  obtain ⟨-, h1⟩ := h1
-  obtain ⟨-, h2⟩ := h2
+  obtain ⟨_, h1⟩ := h1
+  obtain ⟨_, h2⟩ := h2
   obtain ⟨p, hp, -, -, hpT, hpv⟩ := h1 (ε / 4) (by linarith)
   obtain ⟨q, hq, -, -, hqT, hqw⟩ := h2 (ε / 4) (by linarith)
   have hpq : twoNorm σ ω (p.2 - q.2) < ε / 2 := by
@@ -198,7 +198,7 @@ theorem rel_star (hGM : ∀ p ∈ Gr, p.1 ∈ M) {T : H →L[ℂ] H} {v : Ultrap
 theorem rel_trace (htr : ∀ p ∈ Gr, ultratrace σ ω p.2 = ⟪τ.vec, p.1 τ.vec⟫_ℂ)
     {T : H →L[ℂ] H} {v : Ultrapower σ ω} (h : GraphRel τ Gr T v) :
     ultratrace σ ω v = ⟪τ.vec, T τ.vec⟫_ℂ := by
-  obtain ⟨-, h⟩ := h
+  obtain ⟨_, h⟩ := h
   refine eq_of_forall_dist_le fun ε hε ↦ ?_
   obtain ⟨p, hp, -, -, hpT, hpv⟩ := h (ε / 2) (by linarith)
   rw [dist_eq_norm]

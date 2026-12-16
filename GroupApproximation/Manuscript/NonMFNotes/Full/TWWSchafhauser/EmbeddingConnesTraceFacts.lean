@@ -28,6 +28,8 @@ open scoped ComplexOrder
 
 noncomputable section
 
+set_option linter.unusedSectionVars false
+
 universe u
 
 /-- **A functional that is nonnegative on `x⋆x` is hermitian.**  The proof polarizes at
@@ -49,9 +51,11 @@ theorem apply_star_of_nonneg {A : Type u} [CStarAlgebra A] (ω : A →ₗ[ℂ] �
   simp only [Complex.add_im] at q1
   have e2 : star (1 + Complex.I • y) * (1 + Complex.I • y)
       = 1 + Complex.I • y - Complex.I • star y + star y * y := by
-    rw [star_add, star_one, star_smul, Complex.star_def, Complex.conj_I]
-    simp only [add_mul, mul_add, one_mul, mul_one, smul_mul_assoc, mul_smul_comm, smul_smul,
-      neg_mul, Complex.I_mul_I, neg_neg, one_smul, neg_smul]
+    have h : -(Complex.I • star y) * (Complex.I • y) = star y * y := by
+      rw [neg_mul, smul_mul_assoc, mul_smul_comm, smul_smul, Complex.I_mul_I, neg_one_smul,
+        neg_neg]
+    rw [star_add, star_one, star_smul, Complex.star_def, Complex.conj_I, neg_smul, add_mul,
+      mul_add, mul_add, h, one_mul, one_mul, mul_one]
     abel
   have q2 : 0 = (ω (star (1 + Complex.I • y) * (1 + Complex.I • y))).im :=
     (Complex.nonneg_iff.mp (hpos (1 + Complex.I • y))).2

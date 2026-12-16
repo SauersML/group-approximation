@@ -28,6 +28,8 @@ open Matrix
 
 noncomputable section
 
+set_option linter.unusedSectionVars false
+
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- **Spectral theorem**, in the form used below. -/
@@ -42,10 +44,7 @@ theorem exists_unitary_diagonalize {T : Matrix n n ℂ} (hT : T.IsHermitian) :
   · have h0 := hT.conjStarAlgAut_star_eigenvectorUnitary
     rw [Unitary.conjStarAlgAut_star_apply] at h0
     rw [← Matrix.star_eq_conjTranspose]
-    first
-      | exact h0
-      | (rw [h0]; rfl)
-      | simpa [RCLike.ofReal_eq_complex_ofReal, Function.comp_def] using h0
+    exact h0
 
 /-- Undoing a unitary conjugation. -/
 theorem eq_conj_of_conj_eq {U X W : Matrix n n ℂ} (hU2 : U * Uᴴ = 1)

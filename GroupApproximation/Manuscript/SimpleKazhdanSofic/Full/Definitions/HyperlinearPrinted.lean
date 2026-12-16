@@ -126,7 +126,7 @@ theorem isHyperlinear_of_printedIsHyperlinear (hG : PrintedIsHyperlinear G) :
     have hsq' : (δ / 6) ^ 2 = δ ^ 2 / 36 := by ring
     linarith
   exact ⟨{ carrier := Y, nonempty := hY, map := ψ, isUnitary := hunit, multiplicative := hmulW,
-    separated := hsepW }⟩
+           separated := hsepW }⟩
 
 /-- **tex l.105–109, hyperlinear.** The printed definition of hyperlinear groups is the corpus
 notion. -/

@@ -96,10 +96,11 @@ theorem layer_eq_sum_conj (c : Y → ℕ) (M : Matrix Y Y ℂ) :
     layer c M = ∑ k : Fin (∑ i, c i), (layerVec c (k : ℕ))ᴴ * M * layerVec c (k : ℕ) := by
   ext p q
   rw [layer_apply, Matrix.sum_apply]
-  simp only [layerVec_conj_apply]
   have hp : (p.2 : ℕ) < ∑ i, c i :=
     lt_of_lt_of_le p.2.2
       (Finset.single_le_sum (fun i _ ↦ Nat.zero_le (c i)) (Finset.mem_univ p.1))
+  refine Eq.trans ?_
+    (Finset.sum_congr rfl fun k _ ↦ (layerVec_conj_apply c (k : ℕ) M p q).symm)
   rw [Finset.sum_eq_single (⟨p.2, hp⟩ : Fin (∑ i, c i))]
   · by_cases h : (p.2 : ℕ) = (q.2 : ℕ)
     · have hc : (p.2 : ℕ) = ((⟨p.2, hp⟩ : Fin (∑ i, c i)) : ℕ) ∧
@@ -142,9 +143,8 @@ theorem layerLinear_comp_ucp (c : Y → ℕ) (B : A →ₗ[ℂ] Matrix Y Y ℂ) 
         ∑ k : Fin (∑ i, c i), (layerVec c (k : ℕ))ᴴ * B x * layerVec c (k : ℕ) := by
       funext x
       rw [LinearMap.comp_apply, layerLinear_apply, layer_eq_sum_conj]
-    first
-      | (rw [e]; exact h)
-      | exact e ▸ h
+    rw [e]
+    exact h
 
 end
 
