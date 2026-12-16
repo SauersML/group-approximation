@@ -38,13 +38,21 @@ sources:
       The answer was first committed to the main branch of SauersML/group-approximation on 19
       September 2026 (0ccf4f067e1b for the label 6, c5e0745ecef0 for every odd q; commit times 02:16
       and 06:20 UTC), with a different proof by Novikov homology. The
-      elementary proof given here is of 15 December 2026. Searches of arXiv, OpenAlex, zbMATH and the
-      web on 15 December 2026, by the names of the authors and the titles of the papers below and for
-      papers citing them, found no earlier answer. The full text of Almeida and Kochloukova, Comm.
-      Algebra 43 (2015) 702-728, which treats a class of Artin groups on the complete graph with four
+      elementary proof given here is of 15 December 2026. Searches of arXiv, Zenodo, OpenAlex,
+      zbMATH, papers citing the sources, the web and the Palomar registry on 15 and 16 December 2026
+      found no earlier answer. The full text of Almeida and Kochloukova, Comm.
+      Algebra 43 (2015) 702-718, which treats a class of Artin groups on the complete graph with four
       vertices, was not available to us; Kochloukova, one of its authors, states the present example
       as open in 2020. The 2026 thesis of Escartín-Ferrer (zaguan.unizar.es/record/181056, p. 85),
       of which we read the parts on the conjecture, says that a general solution to it remains open.
+      Almeida and Mendonça (arXiv:2512.16039v1, 17 December 2025, Section 6.2) still speak of "an
+      ongoing general conjecture for Artin groups". Hartmann (arXiv:2407.09264v4) gives a general
+      procedure that can confirm that a character lies in a Σ-invariant, and names certain Artin
+      groups only as a class of examples in mind; the present group is not treated there. Two known
+      families do not contain the example: Theorem A of Kochloukova's paper asks that every closed
+      reduced path with all labels greater than 2 has odd length, and here u, v, w, s is such a path
+      of length 4; Theorem 1.3 of Escartín-Ferrer and Martínez-Pérez (arXiv:2309.03091) asks for one
+      prime dividing half of every even label greater than 2, and here these halves are 2, 2, 2, 3.
       This is not a certification of priority.
 
   - title: "On the Bieri-Neumann-Strebel-Renz Σ¹-invariant of even Artin groups"
