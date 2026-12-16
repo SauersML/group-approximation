@@ -24,3 +24,8 @@ representation without invariant vectors.
 fails `(T_2)` in degree 2 and not only in degree 1. The finitely presented answer with (T) is
 `rf-frobenius-stable-kazhdan-group-without-t2`. We found no earlier answer in arXiv, Semantic
 Scholar, OpenAlex and web searches on 2026-12-15.
+
+**In Lean.** The statement is checked by Lean: `dyadic_frobeniusStable_with_nonzero_second_cohomology` in
+`GroupApproximation/Stability/DyadicFrobeniusStable.lean` for items 1 and 3 and the Frobenius metric, and
+`isStable_unitary_of_biinvariant` in the same file for all bi-invariant metrics in item 2. It uses no `sorry` and only the axioms `propext`, `Classical.choice` and `Quot.sound` (commit 2a555609a, 2026-12-16).
+An independent AI reader compared the Lean statement with this page and with the printed question. No human has read it.

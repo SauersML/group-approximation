@@ -47,3 +47,9 @@ residually finite.
 soficity. The metrics are chosen for the purpose: they are not comparable to a Hamming, rank or
 conjugacy metric. The example does not decide whether stability can hold for a restricted class of
 metrics.
+
+**In Lean.** `quotient_answers_question` in `GroupApproximation/Stability/AbelsNilApproximation.lean` contains
+items 1 and 2, and `not_stable_quotient` in the same file is item 3 for finite `q`-groups. *One thing is assumed and
+not proved there:* that `A` is finitely presented (Abels 1979). It is the explicit hypothesis `AbelsTheorem p`, and it is used only for
+the finite presentation of `Gamma`. It uses no `sorry` and only the axioms `propext`, `Classical.choice` and `Quot.sound` (commit 2a555609a, 2026-12-16).
+An independent AI reader compared the Lean statement with this page and with the printed question. No human has read it.

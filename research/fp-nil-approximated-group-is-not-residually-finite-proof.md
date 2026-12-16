@@ -53,6 +53,12 @@ different from `(1,4)`. Write `y = a/p^k` with `a` a nonzero integer. For `m_n >
 does not divide `a`, so `rho_n(y)` is not zero. So `rho_n(g)` is not in `C_n`, and
 `L_n(rho_n(g)) = 1`.
 
+*A shorter way, used in the Lean proof.* The exact limit is not needed, and `m_n` may be any powers of `q` that tend to
+infinity. Let `x = a/p^k` and let `j` be the integer with `|j| <= m_n/2` that represents `rho_n(x)`. Then `p^k j = a` modulo
+`m_n`. If `|j| < m_n/(2 p^k)` and `m_n > 2|a|`, then `|p^k j - a| < m_n`, so `p^k j = a` and `x = j` is an integer. So for
+`x` outside `Z` the length `L_n(rho_n(z(x))) = |j|/m_n` is at least `1/(2 p^k)` for all large `n`, and for `x` in `Z` it is `|x|/m_n`
+for all large `n`, which tends to 0.
+
 **4. Approximation.** For `x` in `R` we have `||x|| = 0` if and only if `x` is in `Z`. So `L(g) = 0` if and
 only if `g` is in `z(Z)`. As a limit of invariant length functions composed with homomorphisms, `L` is
 symmetric, subadditive and constant on conjugacy classes. In particular `L(g z) = L(g)` for `z` in
