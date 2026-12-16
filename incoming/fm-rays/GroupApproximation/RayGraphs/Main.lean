@@ -65,9 +65,10 @@ theorem IsNorm.comp {f : C(RayGraph n r, RayGraph n r)} (hf : KeepsRays f)
   obtain ⟨M, hM⟩ := hμ i
   obtain ⟨L, hL⟩ := hf i M
   refine ⟨max N L, fun x hx ↦ ?_⟩
-  change b (κ x) * μ (f x) = 1
-  rw [hN x (region_mono _ (le_max_left _ _) hx),
-    hM _ (hL x (region_mono _ (le_max_right _ _) hx)), map_one, one_mul]
+  have h1 : b (κ x) * μ (f x) = 1 := by
+    rw [hN x (region_mono _ (le_max_left _ _) hx),
+      hM _ (hL x (region_mono _ (le_max_right _ _) hx)), map_one, one_mul]
+  exact h1
 
 /-- Far out on a ray without circles, the function `κ` is constant. -/
 theorem exists_const {f : C(RayGraph n r, RayGraph n r)} (hf : KeepsRays f)
@@ -91,8 +92,8 @@ theorem exists_norm [Subsingleton (Fin r)] {f : C(RayGraph n r, RayGraph n r)}
   · obtain ⟨c, N, hc⟩ := exists_const hf hd i
     refine ⟨_, _, hd.conj c⁻¹, fun i' ↦ ⟨N, fun x hx ↦ ?_⟩⟩
     rw [Subsingleton.elim i' i] at hx
-    change c⁻¹ * κ x = 1
-    rw [hc x hx, inv_mul_cancel]
+    have h1 : c⁻¹ * κ x = 1 := by rw [hc x hx, inv_mul_cancel]
+    exact h1
 
 /-- Properly homotopic maps have the same normalised endomorphisms. -/
 theorem norm_of_homotopic {f f' : C(RayGraph n r, RayGraph n r)} (h : ProperlyHomotopic f f')
@@ -113,14 +114,14 @@ theorem norm_of_homotopic {f f' : C(RayGraph n r, RayGraph n r)} (h : ProperlyHo
     refine subset_region (isPreconnected_range (H.evalAt x).continuous) ?_
       ⟨0, (H.evalAt x).source⟩ (h2 x hx2)
     rintro _ ⟨t, rfl⟩
-    refine hR (t, x) ?_
     have h5 := height_of_region hx3
-    change R ≤ height x
-    linarith
-  change κ x * (graphLoops n r).wind (H.evalAt x).toContinuousMap = 1
+    have h7 : R ≤ height x := by linarith
+    exact hR (t, x) h7
   have h6 := wind_mem_far (H.evalAt x) fun t ↦ h4 (mem_range_self t)
   rw [far_inr] at h6
-  rw [h1 x hx1, one_mul, eq_one_of_empty h6]
+  have h7 : κ x * (graphLoops n r).wind (H.evalAt x).toContinuousMap = 1 := by
+    rw [h1 x hx1, one_mul, eq_one_of_empty h6]
+  exact h7
 
 /-- Normalised data are unique, up to a conjugation if every ray has circles. -/
 theorem norm_unique {f : C(RayGraph n r, RayGraph n r)}
@@ -493,8 +494,8 @@ theorem exists_drag_map [Subsingleton (Fin r)] (i₀ : Fin r) (w : FreeGroup (Fi
   rw [ha, MonoidHom.comp_id] at hd'
   refine ⟨f, h3, _, hd', fun i ↦ ⟨lev e₀ + 2, fun x hx ↦ ?_⟩⟩
   rw [Subsingleton.elim i i₀] at hx
-  change w⁻¹ * κ x = 1
-  rw [kappa_region hd _ _ (h4 _) hx, hw', inv_mul_cancel]
+  have h5 : w⁻¹ * κ x = 1 := by rw [kappa_region hd _ _ (h4 _) hx, hw', inv_mul_cancel]
+  exact h5
 
 /-- All transvections come from pure mapping classes. -/
 theorem exists_acts_transvection (y x : Fin n × ℕ) (h : x ≠ y) :

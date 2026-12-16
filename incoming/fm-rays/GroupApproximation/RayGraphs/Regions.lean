@@ -247,8 +247,9 @@ theorem simplyJoined_arc (b : Fin n × ℕ) : SimplyJoined (arc b : Set (RayGrap
     exact continuous_arg_of h1 hslit
   · have h1 := Complex.neg_pi_lt_arg (-(ang x.1 : ℂ))
     have h2 := lt_of_le_of_ne (Complex.arg_le_pi _) (Complex.slitPlane_arg_ne_pi (hslit x))
-    change Complex.arg (-(ang x.1 : ℂ)) + π ∈ Ioo 0 (2 * π)
-    exact ⟨by linarith, by linarith⟩
+    have h3 : Complex.arg (-(ang x.1 : ℂ)) + π ∈ Ioo 0 (2 * π) :=
+      ⟨by linarith, by linarith⟩
+    exact h3
   · exact circ_mem_arc b (exp_ne_one' ht.1 ht.2)
 
 /-- A half of the circle `b`. -/
@@ -546,24 +547,25 @@ theorem exists_push (j : Fin n ⊕ Fin r) (K : ℕ) : ∃ ρ : C(RayGraph n r, R
   refine ⟨⟨fun x ↦ if (K : ℝ) + 1 / 2 ≤ pos x j then x else ray j ((K : ℝ) + 1 / 2),
     Continuous.if_le continuous_id continuous_const continuous_const (continuous_pos_apply j)
       fun x hx ↦ ?_⟩, fun x ↦ ?_, fun x hx ↦ if_pos hx⟩
-  · have h0 : 0 < pos x j := by linarith
+  · have hx' : (K : ℝ) + 1 / 2 = pos x j := hx
+    have h0 : 0 < pos x j := by linarith
     have h1 := pos_eq_of_pos h0
-    rw [← hx] at h1
-    change x = ray j ((K : ℝ) + 1 / 2)
-    refine eq_ray (by linarith) h1 ?_
-    by_contra hne
-    obtain ⟨i, k, h2⟩ := exists_circ hne
-    have h3 : height x = (k : ℝ) + 1 := by
-      rw [h2]
-      exact height_circ i k (ang x)
-    rw [height_of_single h1] at h3
-    have h4 : (k : ℝ) < K := by linarith
-    have h5 : (K : ℝ) < ((k + 1 : ℕ) : ℝ) := by
-      rw [Nat.cast_add, Nat.cast_one]
-      linarith
-    have h6 : k < K := Nat.cast_lt.1 h4
-    have h7 : K < k + 1 := Nat.cast_lt.1 h5
-    omega
+    rw [← hx'] at h1
+    have h8 : ang x = 1 := by
+      by_contra hne
+      obtain ⟨i, k, h2⟩ := exists_circ hne
+      have h3 : height x = (k : ℝ) + 1 := by
+        rw [h2]
+        exact height_circ i k (ang x)
+      rw [height_of_single h1] at h3
+      have h4 : (k : ℝ) < K := by linarith
+      have h5 : (K : ℝ) < ((k + 1 : ℕ) : ℝ) := by
+        rw [Nat.cast_add, Nat.cast_one]
+        linarith
+      have h6 : k < K := Nat.cast_lt.1 h4
+      have h7 : K < k + 1 := Nat.cast_lt.1 h5
+      omega
+    exact eq_ray (by linarith) h1 h8
   · change (if (K : ℝ) + 1 / 2 ≤ pos x j then x else ray j ((K : ℝ) + 1 / 2)) ∈ region j K
     split_ifs with h
     · exact h
@@ -710,20 +712,22 @@ theorem exists_rayEnd (j : Fin n ⊕ Fin r) :
   have hsub : ∀ K, region j (N K) ⊆
       connectedComponentIn (K : Set (RayGraph n r))ᶜ (vert (some (j, N K))) :=
     fun K ↦ (isPreconnected_region j (N K)).subset_connectedComponentIn (hmem K) (hN K)
-  refine ⟨{
+  have hanti : ∀ K L : Compacts (RayGraph n r), K ≤ L →
+      connectedComponentIn (L : Set (RayGraph n r))ᶜ (vert (some (j, N L))) ⊆
+        connectedComponentIn (K : Set (RayGraph n r))ᶜ (vert (some (j, N K))) := by
+    intro K L hKL
+    have h1 : (vert (some (j, max (N K) (N L))) : RayGraph n r) ∈ region j (N K) :=
+      vert_mem_region j (le_max_left _ _)
+    have h2 : (vert (some (j, max (N K) (N L))) : RayGraph n r) ∈ region j (N L) :=
+      vert_mem_region j (le_max_right _ _)
+    rw [connectedComponentIn_eq (hsub K h1)]
+    refine isPreconnected_connectedComponentIn.subset_connectedComponentIn (hsub L h2) ?_
+    exact (connectedComponentIn_subset _ _).trans
+      (compl_subset_compl.2 (SetLike.coe_subset_coe.2 hKL))
+  exact ⟨{
     comp := fun K ↦ connectedComponentIn (K : Set (RayGraph n r))ᶜ (vert (some (j, N K)))
     isComp := fun K ↦ ⟨_, hN K (hmem K), rfl⟩
-    anti := fun K L hKL ↦ ?_ }, fun K ↦ ⟨N K, hsub K⟩⟩
-  have h1 : (vert (some (j, max (N K) (N L))) : RayGraph n r) ∈ region j (N K) :=
-    vert_mem_region j (le_max_left _ _)
-  have h2 : (vert (some (j, max (N K) (N L))) : RayGraph n r) ∈ region j (N L) :=
-    vert_mem_region j (le_max_right _ _)
-  change connectedComponentIn (L : Set (RayGraph n r))ᶜ (vert (some (j, N L))) ⊆
-    connectedComponentIn (K : Set (RayGraph n r))ᶜ (vert (some (j, N K)))
-  rw [connectedComponentIn_eq (hsub K h1)]
-  refine isPreconnected_connectedComponentIn.subset_connectedComponentIn (hsub L h2) ?_
-  exact (connectedComponentIn_subset _ _).trans
-    (compl_subset_compl.2 (SetLike.coe_subset_coe.2 hKL))
+    anti := fun K L hKL ↦ hanti K L hKL }, fun K ↦ ⟨N K, hsub K⟩⟩
 
 /-- The end of the graph at the ray `j`. -/
 def rayEnd (j : Fin n ⊕ Fin r) : SpaceEnd (RayGraph n r) := (exists_rayEnd j).choose

@@ -49,8 +49,7 @@ theorem exists_square {X : Type*} [TopologicalSpace X] {p q p' q' : X} (e : Path
   have hP1 : ∀ (u : I) (t : I), (u : ℝ) = (1 - (t : ℝ)) / 2 → P u = τ t := by
     intro u t hu
     have h1 : (u : ℝ) ≤ 1 / 2 := by linarith [t.2.1]
-    rw [hP, Path.trans_apply, dif_pos h1]
-    change τ _ = τ t
+    rw [hP, Path.trans_apply, dif_pos h1, Path.symm_apply, Function.comp_apply]
     refine congrArg (⇑τ) (Subtype.ext ?_)
     change 1 - 2 * (u : ℝ) = t
     linarith

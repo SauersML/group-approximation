@@ -146,7 +146,8 @@ theorem eq_conj_of_commutes [Nonempty ι] (a : MulAut (FreeGroup (ι × ℕ))) (
   obtain ⟨m, hm⟩ : ∃ m : ℤ, FreeGroup.of y ^ m = keep ((S : Set (ι × ℕ)) ∪ {y}) r := by
     refine Subgroup.mem_zpowers_iff.1 (map_mem_of_mem_letters (fun b hb ↦ ?_) hr')
     by_cases hby : b = y
-    · rw [hby, keep_of_mem (Or.inr rfl)]
+    · have hy' : y ∈ (S : Set (ι × ℕ)) ∪ {y} := Or.inr rfl
+      rw [hby, keep_of_mem hy']
       exact Subgroup.mem_zpowers _
     · rw [keep_of_notMem]
       · exact one_mem _
@@ -287,7 +288,8 @@ theorem exists_commuting_changes [Finite ι] [Nonempty ι] (N : Subgroup (MulAut
       have h2 := congrArg a e1
       rw [MulAut.apply_inv_self, map_mul, map_mul, map_inv] at h2
       exact h2
-    rw [hAapp, e2, e1, map_mul, map_mul, map_inv, e3, map_mul, map_mul, map_inv, e4]
+    have e5 : T (v * r * v⁻¹) = T v * r * (T v)⁻¹ := by rw [map_mul, map_mul, map_inv, e3]
+    rw [hAapp, e2, e1, e5, map_mul, map_mul, map_inv, e4]
     group
   choose w K₁ hwK using hw
   have hAinv : ∀ j k, K₁ j ≤ k → A⁻¹ (FreeGroup.of (j, k)) =

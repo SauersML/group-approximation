@@ -169,7 +169,7 @@ theorem cls_symm_trans {x y z : X} (γ : Cls x y) (δ : Cls y z) :
 /-- Homotopy classes of loops at `x`, with the composition of paths as multiplication. -/
 def Loops (x : X) : Type _ := Cls x x
 
-instance (x : X) : Group (Loops x) where
+noncomputable instance (x : X) : Group (Loops x) where
   mul γ δ := Path.Homotopic.Quotient.trans γ δ
   one := Path.Homotopic.Quotient.refl x
   inv γ := Path.Homotopic.Quotient.symm γ
@@ -179,7 +179,8 @@ instance (x : X) : Group (Loops x) where
   inv_mul_cancel := Path.Homotopic.Quotient.symm_trans
 
 /-- A loop followed by a path. -/
-def act {x y : X} (γ : Loops x) (δ : Cls x y) : Cls x y := Path.Homotopic.Quotient.trans γ δ
+noncomputable def act {x y : X} (γ : Loops x) (δ : Cls x y) : Cls x y :=
+  Path.Homotopic.Quotient.trans γ δ
 
 theorem act_one {x y : X} (δ : Cls x y) : act 1 δ = δ := Path.Homotopic.Quotient.refl_trans δ
 
@@ -375,7 +376,6 @@ noncomputable def core : FiberBundleCore (Option B) X (FreeGroup B) where
   mem_baseSet_at := S.mem_patch_chart
   coordChange i j x v := v * S.turn i j x
   coordChange_self i x hx v := by
-    change v * S.turn i i x = v
     rw [S.turn_self hx, mul_one]
   continuousOn_coordChange i j := by
     rintro ⟨x, v⟩ ⟨⟨hi, hj⟩, -⟩
@@ -391,7 +391,6 @@ noncomputable def core : FiberBundleCore (Option B) X (FreeGroup B) where
         continuous_snd
     exact h2.continuousAt.congr h
   coordChange_comp i j k x hx v := by
-    change v * S.turn i j x * S.turn j k x = v * S.turn i k x
     rw [mul_assoc, S.turn_comp i j k hx.1.1 hx.1.2 hx.2]
 
 /-- The point over `x` with coordinate `v`. -/
@@ -549,7 +548,6 @@ theorem wind_mem_letters {A : Set B} {x y : X} (p : Path x y) (h : ∀ t b, p t 
   refine path_cut S.isOpen_patch (fun x ↦ ⟨S.chart x, S.mem_patch_chart x⟩)
     (fun x y q ↦ S.wind q.toContinuousMap ∈ letters A) ?_ p ?_
   · intro x y z p q r hr hp hq
-    change S.wind r.toContinuousMap ∈ letters A
     rw [← S.wind_congr hr, S.wind_trans]
     exact mul_mem hp hq
   · intro i s t hst

@@ -163,8 +163,8 @@ theorem eq_one_of_commute_of {v : FreeGroup B} {b c : B} (hbc : b ≠ c)
   obtain ⟨k, hk⟩ := exists_zpow_of_commute_of hc
   have h1 : FreeGroup.of b ^ i = FreeGroup.of c ^ k := by rw [← hi, hk]
   have h2 := congrArg (fun w ↦ Multiplicative.toAdd (expo b w)) h1
-  rw [map_zpow (expo b), map_zpow (expo b), expo_self, expo_of_ne hbc.symm, one_zpow, toAdd_zpow, toAdd_ofAdd,
-    smul_eq_mul, mul_one, toAdd_one] at h2
+  rw [map_zpow (expo b), map_zpow (expo b), expo_self, expo_of_ne hbc.symm, one_zpow, toAdd_zpow,
+    toAdd_ofAdd, smul_eq_mul, mul_one, toAdd_one] at h2
   rw [hi, h2, zpow_zero]
 
 /-! ## Words in chosen letters -/
