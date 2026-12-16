@@ -6,7 +6,7 @@ This replaces ยง2 after the elementary list rules, and eliminates iteration in ย
 
 ## Finite proof
 
-Write $g$ for conjugation by a lifted word. Let $Z$ be sub-bistochastic, $e=E_A(Z)$, and fix one half $A$ and depth $m$. Set $N=2^m$, $A_{is}=a_i(s)$, $z_{is}=(A_{is}-I)Z$, $b_s=(B_s-I)Z$. With literal $S$-words, $\|(b_s)_s\|\le De$, $\|(z_{is})_{i,s}\|\le C_m e$. All group-algebra identities below cost $O(\delta)$ on $Z$ by finite expansion, with constants depending on the fixed words and averages only.
+Write $g$ for conjugation by a lifted word. Let $Z$ be sub-bistochastic, $e=E_A(Z)$, and fix one half $A$ and depth $m$. Set $N=2^m$, $A_{is}=a_i(s)$, $z_{is}=(A_{is}-I)Z$, $b_s=(B_s-I)Z$. With literal $S$-words, $\|(b_s)_s\|\le De$ with $D^2=\sum_s\ell_s^2$, $\|(z_{is})_{i,s}\|\le C_m e$. All group-algebra identities below cost $O(\delta)$ on $Z$ by finite expansion, with constants depending on the fixed words and averages only.
 
 Let $P_{is}=\prod_{j\ne i}((I+A_{js})/2)$ in a fixed order. For each $s$, the $2^N$ ordered products of $(I\pm A_{js})/2$ split squared norm exactly: iterate the parallelogram law since each $A_{js}$ is unitary. For the one-minus product $Q_{is}$, negative only at $i$, the group algebra gives
 $$Q_{is}(B_s-I)=P_{is}(A_{is}-I)$$

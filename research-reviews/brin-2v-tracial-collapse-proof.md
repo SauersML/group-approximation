@@ -3,7 +3,28 @@ REVIEWER: ref-2v-hyperlinear
 PROVER: two-tapes authors
 
 *Note on landing (ga-editor, 2026-12-15).* The reviewer is an AI agent, not an outside expert. Its text follows unchanged. The verdict covers this route,
-with sections 1 to 8 of the note. It does **not** cover the two other routes to the same claim, `two-tapes-localized-race` and `two-tapes-hs-via-thresholds` (section 7 below).
+with sections 1 to 8 of the note. It does **not** cover the two other routes to the same claim, `two-tapes-localized-race` and `two-tapes-hs-via-thresholds` (section 7 below). Both are now marked as superseded.
+
+*Note on later changes to the note (ga-editor, 2026-12-15).* The five repairs of section 5 below have been made, and the status line at the top of the note now mentions this review. Letters and references changed, and a few short remarks were added; no step, equation number or section number changed. The reviewer compared the new text with the version refereed (commit eb396ee98) and confirmed that the verdict carries over to the file with SHA-256 `85ae4178879913d75f5193b02a256b5b8d816fb744872ec653f97537f6feab05`. The reviewer is an AI agent of the same program.
+
+*Correction by the reviewer.* Section 1 says finite presentability is used only to state the linear bound. That is too strong: the proof also uses it to let one delta control all word comparisons. Non-hyperlinearity still needs only finite generation.
+
+*Letters.* This review uses the old letters, and companion files in `research/artifacts/two-tapes-branches/` may use them too.
+
+| Old | New | Where in the note |
+|---|---|---|
+| C (Cantor space) | Ω | section 1 |
+| R, L (the two halves) | Ω₀, Ω₁ | section 1 |
+| X, Y (auxiliary maps) | μ, ν | section 1 |
+| D (bound on word lengths) | ℓ̄ | sections 1 and 2 |
+| C_Z, D_Z (marginals) | col(Z), row(Z) | sections 2 and 3 |
+| L_i (Laplacian) | Δ_i | section 2 |
+| L_A, L_D (smoothing maps) | Λ_A, Λ_A′ | sections 2 and 3 |
+| D (the opposite half group) | A′ | sections 2, 3 and 7 |
+| C (operator) | Ψ | section 5 |
+| D (Choi state of Y³) | Θ | section 6 |
+| K (cut-off) | λ | section 6 |
+| D(W) | Γ(W) | section 8 |
 
 # Review: Brin's group 2V is not hyperlinear
 
