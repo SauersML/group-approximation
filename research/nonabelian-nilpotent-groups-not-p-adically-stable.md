@@ -2,10 +2,12 @@
 rg: 2
 id: nonabelian-nilpotent-groups-not-p-adically-stable
 kind: claim
-title: The integral Heisenberg group is not GL(Z_p)-stable, and a finitely generated virtually nilpotent group that is stable is virtually abelian, which answers the main question of Fournier-Facio on finitely presented groups
+title: "The integral Heisenberg group is finitely presented and not GL(Z_p)-stable (Fournier-Facio, Question 10.1), and a finitely generated virtually nilpotent group that is stable is virtually abelian; Z^2 stays open"
 distinct_from:
   fournier-facio-asymptotic-representations-trivial: that is about operator-norm representations of a torsion-free group constructed by Fournier-Facio; this is about approximation by the groups GL_n over the integers of a local field.
 ---
+**What is ours and what is not.** The integral Heisenberg group is finitely presented and not `GL(o)`-stable, for the ring of integers `o` of any non-Archimedean local field. This is short from print. Fournier-Facio names free nilpotent groups as candidates, and Lemma 8.3 and the two matrices of our proof are in that paper (arXiv:2105.00516v5); our own step is about eight lines. **The case of `Z^2` stays open.** The author calls it "the main open question we would like to draw attention to" (p. 80, Question 10.6).
+
 Let `K` be a non-Archimedean local field, `o` its ring of integers, `ω` a uniformiser, `p` the characteristic of the residue field, and `r = |ω|`. The groups `GL_n(o)` carry the metric given by the largest absolute value of an entry of `A - B`. A group `Γ` is *uniformly GL(o)-stable* if maps `φ: Γ -> GL_n(o)` that are uniformly almost multiplicative are uniformly close to homomorphisms, with a bound that does not depend on `n`. It is *pointwise GL(o)-stable* if the same holds for sequences of maps with convergence at each element of `Γ`. For finitely presented groups the two notions agree (Fournier-Facio, arXiv:2105.00516, Theorem 4.11).
 
 **Theorem.** Let `Γ` be a group with a central element `z` such that

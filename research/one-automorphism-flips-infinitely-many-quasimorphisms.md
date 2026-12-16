@@ -7,6 +7,8 @@ distinct_from:
   tape-groups-multiply-bounded-classes: "That is the construction for a general group. This is its use for the lift of Thompson's group T and the printed question on automorphism-invariant quasimorphisms."
 ---
 
+**What is ours and what is not.** There is a finitely generated group with an infinite-dimensional space of homogeneous quasimorphisms and one automorphism that changes the sign of all of them. Fournier-Facio and Wade had this with dimension `n` for each finite `n` (their Example 6.12, the groups `T~^n`). Without finite generation they had an example of infinite dimension, a free group of infinite rank (Example 6.11). Our group replaces their `n` copies of `T~` by one copy for each row of zeros and ones. Finitely presented and acylindrically hyperbolic groups stay open.
+
 **The question.** F. Fournier-Facio and R. D. Wade, *Aut-invariant quasimorphisms on groups*, Transactions of the AMS 376 (2023), [arXiv:2211.00800v2](https://arxiv.org/abs/2211.00800v2), Question 6.10: "Let G be a finitely generated group with an infinite-dimensional space of homogeneous quasimorphisms. Is it possible that G admits no unbounded Aut-invariant quasimorphism?"
 
 A *quasimorphism* is a function `q : G -> R` for which `q(gh) - q(g) - q(h)` is bounded. It is *homogeneous* if `q(g^n) = n q(g)`, and *Aut-invariant* if `q(a(g)) = q(g)` for every automorphism `a` of `G`.

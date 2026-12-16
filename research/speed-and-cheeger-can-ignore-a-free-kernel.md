@@ -7,6 +7,8 @@ artifacts:
   - research/artifacts/monotone-parameters/mono_check.py
 ---
 
+**What is ours.** Dividing by a nonamenable normal subgroup need not lower the speed of the random walk or the Cheeger constant: both conjectures of Kassabov and Pak, in the version they intend, fail for `F_2 x F_2` with suitable generators. The examples are very short. For the rate of growth the authors themselves point to `F_k x F_k` (after Proposition 6.7, p. 15 of the [newest copy](https://www.math.ucla.edu/~pak/papers/Nonamenable24.pdf) of their paper).
+
 **In one sentence.** Dividing a group by a nonamenable normal subgroup always makes the spectral radius larger and the entropy smaller, but it need not change the speed of the random walk, and it need not change the Cheeger constant.
 
 **The questions.** Kassabov and Pak (arXiv:2404.10870, Section 6; Groups Geom. Dyn. 20 (2026), 1493-1521, Conjectures 6.2 and 6.5) study numbers attached to a group `G` with a finite symmetric generating set `S`. Let `N` be a normal subgroup and `S'` the image of `S` in `G/N`. Here and below `S'` is counted with multiplicity: if five generators have the same image, this image counts five times, for steps and for edges. This is the convention of the paper, where generating sets are ordered lists of a fixed length. They print two conjectures.
@@ -14,7 +16,7 @@ artifacts:
 - Conjecture on the Cheeger constant `phi`: for finitely generated `N`, the inequality between `phi(G,S)` and `phi(G/N,S')` is strict if and only if `N` is nonamenable.
 - Conjecture on the speed `sigma`: for finitely generated nonamenable `N`, the inequality between `sigma(G,S)` and `sigma(G/N,S')` is strict.
 
-In the arXiv text (version 2) and in the journal both inequalities are printed as `(G,S) < (G/N,S')`. Both numbers can only go down in a quotient, as the paper itself says, so `>` must be meant. (As printed they fail for `N = G = F_2`.) The examples below give equality, so they refute both versions.
+In the arXiv text (version 2) and in the journal both inequalities are printed as `(G,S) < (G/N,S')`. Both numbers can only go down in a quotient, as the paper itself says, so `>` must be meant; the paper also defines "strictly increasing" with the larger number on the side of `G`. (As printed they fail for `N = G = F_2`.) The examples below give equality, so they refute both versions.
 
 Here `sigma(G,S) = lim E|x_n|/n` for the simple random walk, and `phi(G,S)` is the infimum of `|E(X, G \ X)| / (|S| |X|)` over finite nonempty sets `X`.
 
@@ -37,7 +39,7 @@ So both conjectures are false, already for the direct product of two free groups
 
 **What remains of the conjectures.** The other half of the first one is true and easy: if `N` is amenable, then `phi(G,S) = phi(G/N,S')`. The proof page has the argument.
 
-**Literature.** Kesten: the spectral radius is strict exactly for nonamenable `N`. Kaimanovich: the entropy is strict for nonamenable `N` (both cited in arXiv:2404.10870). For the rate of exponential growth the same thing was known: the paper says that it is not strictly increasing, and refers to Grigorchuk and de la Harpe (1997) for the related notion of growth tightness. The group `F_k x F_k` shows it: with the free generators of both factors its balls grow at the rate of one factor. Searched on 2026-12-16: the web (speed under quotients and its possible values; Cheeger constants of Cayley graphs and their possible values), this graph, and a list of titles of recent machine-made proofs. We found no earlier answer. The examples are short, so they may be known to experts.
+**Literature.** Kesten: the spectral radius is strict exactly for nonamenable `N`. Kaimanovich: the entropy is strict for nonamenable `N` (both cited in arXiv:2404.10870). For the rate of exponential growth the same thing was known: the paper says that it is not strictly increasing, and refers to Grigorchuk and de la Harpe (1997) for the related notion of growth tightness. The group `F_k x F_k` shows it, as the authors remark themselves: with the free generators of both factors its balls grow at the rate of one factor. Searched on 2026-12-16: the web (speed under quotients and its possible values; Cheeger constants of Cayley graphs and their possible values), this graph, and a list of titles of recent machine-made proofs. We found no earlier answer. The examples are short, so they may be known to experts.
 
 **Status.** Proved in [the route](speed-and-cheeger-can-ignore-a-free-kernel-proof.md). Two AI readers read it independently, without contact with each other. Both derived all steps again and found no error in the proof. Both asked for corrections of the wording, above all for the words "with multiplicity": without them part 3 is false. All corrections are made. Both read an earlier text, in which part 3 treated only normal subgroups of the factor `A`. The general form of part 3 was proposed by the second reader and checked only by the same reader. No human expert has read it. The program compares the length formula of part 1 with a search through all elements of length at most 3 and computes the boundary of squares in part 2.
 
