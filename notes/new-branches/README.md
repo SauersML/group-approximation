@@ -56,6 +56,7 @@ Short invitations to new questions that came out of this project.
 | [which-hyperbolic-groups-have-finite-pictures.md](which-hyperbolic-groups-have-finite-pictures.md) | **Which hyperbolic groups have finite pictures?** Not all of them, as we know since 2026. So the question is now which. A map of ten families: yes, no, open |
 | [you-may-speak-once.md](you-may-speak-once.md), [picture](one-guess.svg) | **You may speak once.** What can somebody learn about an infinite group by walking in it? You walk in a hidden quotient of a known group as long as you like, and then you may name it once. The best chance of being right is 1/(1 + number of indivisible infinite pieces): 1/(d+1) for `Z^d`, and 1/2, 1/3 or 1/4 for crystals. This number behaves like a dimension |
 | [dead-ends.md](dead-ends.md), [picture](dead-ends.svg) | **Dead ends.** Places in an infinite group from which every step leads nearer to home. One page for a student |
+| [the-loch-ness-monster-and-every-finite-group.md](the-loch-ness-monster-and-every-finite-group.md), [picture](the-loch-ness-monster.svg) | **The Loch Ness monster and every finite group.** A surface with infinitely many handles and one way to infinity. Its symmetries have a shadow in every finite group, but nobody can write one down. One page for a pupil |
 
 ## The price of copying
 
