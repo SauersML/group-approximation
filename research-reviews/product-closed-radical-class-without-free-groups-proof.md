@@ -114,3 +114,7 @@ Searches of the author (WebSearch):
 1. radical class of groups closed under Cartesian products Plotkin question infinite cyclic group
 2. Kourovka Notebook 6.39 radical classes first order formulae Plotkin Bergman locally finite radical classes
 3. B. J. Gardner "Radical classes closed under products" Communications in Algebra 2013 groups abstract
+
+## Note added later by the author (16 December 2026)
+
+The searches listed here missed an earlier answer to the last question of 6.39: Nilradical v2.0.0, 12 December 2026, with a proof in Lean, [nilradical.ai/results/kourovka-6-39](https://nilradical.ai/results/kourovka-6-39/). The claim page now says so in its first sentence. The proof that was reviewed here is not affected.
