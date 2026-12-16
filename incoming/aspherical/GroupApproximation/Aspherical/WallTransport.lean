@@ -37,9 +37,7 @@ theorem ev_const (T : Transport X G) (x : X) : T.ev (ContinuousMap.const I x) = 
 /-- Another choice of coordinates: values at the two ends are multiplied in. -/
 def gauge (T : Transport X G) (g : X → G) : Transport X G where
   hol {x y} p := g x * T.hol p * (g y)⁻¹
-  hol_trans {x y z} p q := by
-    change g x * T.hol (p.trans q) * (g z)⁻¹ =
-      g x * T.hol p * (g y)⁻¹ * (g y * T.hol q * (g z)⁻¹)
+  hol_trans _ _ := by
     rw [T.hol_trans]
     group
   hol_congr {x y _ _} h := congrArg (fun a ↦ g x * a * (g y)⁻¹) (T.hol_congr h)

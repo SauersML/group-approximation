@@ -67,10 +67,7 @@ variable (A : GaugeAtlas X G ι)
 /-- The transport on one set of the cover. -/
 def onSet (i : ι) : Transport (A.U i) G where
   hol {x y} _ := (A.k i x.1)⁻¹ * A.k i y.1
-  hol_trans {x y z} _ _ := by
-    change (A.k i x.1)⁻¹ * A.k i z.1 =
-      (A.k i x.1)⁻¹ * A.k i y.1 * ((A.k i y.1)⁻¹ * A.k i z.1)
-    group
+  hol_trans _ _ := by group
   hol_congr _ := rfl
 
 theorem exists_transport : ∃! T : Transport X G,

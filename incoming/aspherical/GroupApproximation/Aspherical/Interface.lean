@@ -96,9 +96,9 @@ def push {P : Subgroup Γ} {V₁ : Set V} (x : P × V₁ → ℝ) (y : V) : ℝ 
 the edges. -/
 def rels : Set (Monoid.Coprod Γ (FreeGroup V)) :=
   {c | ∃ y z, G.Adj y z ∧
-    c = ⁅Monoid.Coprod.inr (FreeGroup.of y),
-      Monoid.Coprod.inl (γ.g y z) * Monoid.Coprod.inr (FreeGroup.of z) *
-        Monoid.Coprod.inl (γ.g y z)⁻¹⁆}
+    c = ⁅(Monoid.Coprod.inr (FreeGroup.of y) : Monoid.Coprod Γ (FreeGroup V)),
+      (Monoid.Coprod.inl (γ.g y z) * Monoid.Coprod.inr (FreeGroup.of z) *
+        Monoid.Coprod.inl (γ.g y z)⁻¹ : Monoid.Coprod Γ (FreeGroup V))⁆}
 
 /-- The group `C`: the right-angled Artin group of the covering complex, extended by `Γ`. -/
 abbrev Cgrp : Type := Monoid.Coprod Γ (FreeGroup V) ⧸ Subgroup.normalClosure γ.rels
@@ -118,7 +118,7 @@ structure IsChi (l : Γ →* Multiplicative ℤ) (χ : γ.Cgrp →* Multiplicati
 /-- `e : C → ℤ^V` counts the `t y` and is trivial on `Γ`. -/
 structure IsCount [DecidableEq V] (e : γ.Cgrp →* Multiplicative (V → ℤ)) : Prop where
   onG : ∀ a, e (γ.ofG a) = 1
-  onT : ∀ y, e (γ.t y) = Multiplicative.ofAdd (Pi.single y 1)
+  onT : ∀ y, e (γ.t y) = Multiplicative.ofAdd (Pi.single y 1 : V → ℤ)
 
 /-- The integer of an edge. -/
 def zeta (l : Γ →* Multiplicative ℤ) (y z : V) : ℤ := Multiplicative.toAdd (l (γ.g y z))

@@ -514,13 +514,11 @@ noncomputable def localTransport {U : ι → Set X} (hU : ∀ i, IsOpen (U i))
   covers := hc
   val i γ := evIn (T i) γ
   compat i j γ hi hj := by
-    change evIn (T i) γ = evIn (T j) γ
     have e := hT i j _ _ (asPath γ) hi hj
     rw [(T i).hol_eq_ev, (T j).hol_eq_ev] at e
     rw [evIn_eq (T i) hi, evIn_eq (T j) hj]
     exact e
   seg_mul i γ a b c hab hbc h := by
-    change evIn (T i) (seg γ a b) * evIn (T i) (seg γ b c) = evIn (T i) (seg γ a c)
     obtain ⟨s, hs⟩ : ∃ s : I, b = Icc.convexComb a c s := ⟨_, Icc.eq_convexComb hab hbc⟩
     have hac := seg_mem (hab.trans hbc) h
     have h1 := seg_mem hab fun t h1 h2 ↦ h t h1 (h2.trans hbc)
