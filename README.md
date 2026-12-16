@@ -28,8 +28,11 @@ indicable*, Canad. Math. Bull. 36 (1993), 22-29. It generalises a result of A. H
 groups (*Polycyclic right ordered groups*, Lecture Notes in Math. 848 (1981), 230-234). D. Witte Morris
 proved it for all amenable groups, with an idea of É. Ghys. So the *statement* of the second part below,
 `hasHom_of_preorder`, is not new: the group acts on the ordered set of classes of the preorder, and
-Theorem A applies to the quotient that acts faithfully. Only its proof is written out here from the
-definitions, and most of its steps have forerunners:
+Theorem A applies to the quotient that acts faithfully. It is also a special case of Theorem 3.1 of Antolín and
+Rivas: a finitely generated group with a proper, relatively convex and co-amenable subgroup maps onto the
+integers. Here that subgroup consists of the elements equivalent to 1; it contains a term of the derived
+series, and so it is co-amenable. The proof given here is a different one. It starts from the definitions, and
+most of its steps have forerunners:
 
 - *The coarser preorder* corresponds to the convex hull of a normal subgroup and the order on its cosets:
   Chiswell and Kropholler, Lemmas 3 and 4.
@@ -60,9 +63,11 @@ earlier source was found.
 **Lean 4 and Mathlib,** with the work of all their contributors.
 
 *What was opened:* the paper of Chiswell and Kropholler; the introduction and Section 1 of Witte Morris; the
-introduction of Antolín and Rivas; in Brum et al. and in Farb and Franks the passages named above; page 1 of
+introduction of Antolín and Rivas and their Theorem 3.1; in Brum et al. and in Farb and Franks the passages named above; page 1 of
 Linnell; and the two problem lists. The works of Conrad, Hölder, Plante, Rhemtulla, Sikora and Tararin were not
-opened; they are cited from these papers or, for Hölder, from general knowledge. We claim no approval by anybody cited here.
+opened; they are cited from these papers or, for Hölder, from general knowledge.
+
+We claim no approval by anybody cited here.
 
 ## The question
 
@@ -74,9 +79,9 @@ opened; they are cited from these papers or, for Hölder, from general knowledge
 It is also Problem 2.32 of V. V. Bludov, A. M. W. Glass, V. M. Kopytov and N. Ya. Medvedev, *Unsolved
 problems in ordered and orderable groups*, arXiv:0906.2621, page 12.
 
-**Year of the question: 2009 or earlier.** The Notebook has Problem 17.31 under the heading "Problems from the
-17th Issue (2010)". The arXiv list, posted on 15 June 2009, has it under the heading
-"New problems". No older source was found; the Russian list that it continues was not opened.
+**The question was asked in 2009.** The arXiv list, posted on 15 June 2009, has it under the heading "New
+problems". The Notebook has it since 2010, under the heading "Problems from the 17th Issue (2010)". No older
+source was found; the Russian list that the arXiv list continues was not opened.
 
 **The answer is no, apart from the trivial group.**
 
@@ -90,8 +95,11 @@ groups is a theorem of V. M. Tararin on extensions of an abelian group by a fini
 was not opened; the theorem is cited as P. A. Linnell quotes it, *Left ordered groups with no
 nonabelian free subgroups*, [arXiv:math/0007087](https://arxiv.org/abs/math/0007087), page 1.
 
-No earlier answer was found in a search on 16 December 2026. `formalization.yaml` says what was
-searched and what could not be seen.
+On 16 December 2026 two separate searches by AI agents found no earlier answer for groups that are not
+finitely generated. Among other places arXiv, zbMATH and the DataCite register, which contains Zenodo, were
+searched; MathSciNet was not. Tararin's paper and the book of V. M. Kopytov and N. Ya. Medvedev, *Right-ordered
+groups* (1996), were not opened. A search can miss work, and no claim of priority is made. `formalization.yaml`
+says more about what was searched.
 
 ## The statement
 

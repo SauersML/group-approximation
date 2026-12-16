@@ -46,8 +46,10 @@ sources:
       number; the 21 papers that Semantic Scholar lists as citing
       Chiswell and Kropholler, by title and a few of them by text; and parts of the Russian text of
       Bludov, Kopytov and Rhemtulla (Algebra i Logika 48:3 (2009), 291-308). No earlier answer was
-      found. Not seen: V. M. Tararin, On convex subgroups of right-ordered groups (Siberian Math. J. 35
-      (1994), 1036-1039), of which we know only the quotation of its Theorem 3 by Linnell; the book of
+      found. A second, separate search on the same day, also in zbMATH, MathOverflow and the papers that
+      cite the list of 2009, by title, found none either. MathSciNet was not searched. Not opened: V. M. Tararin, On convex subgroups of right-ordered groups (Siberian Math. J. 35
+      (1994), 1036-1039), of which only the quotation of its Theorem 3 by Linnell and the review Zbl 0851.06006 were
+      seen; the book of
       Kopytov and Medvedev on right-ordered groups (1996); Longobardi and Maj, On some classes of
       orderable groups (1998). Of Longobardi, Maj and Rhemtulla (Proc. Amer. Math. Soc. 128 (2000),
       637-641) we know only the abstract.
@@ -66,7 +68,7 @@ sources:
     relationship: background
     note: >-
       "Can a soluble right-orderable group have finite quotient by the derived subgroup?" The problem stands
-      under the heading "Problems from the 17th Issue (2010)".
+      under the heading "Problems from the 17th Issue (2010)"; it was asked in 2009, see the next source.
 
   - title: "Unsolved problems in ordered and orderable groups"
     authors: ["V. V. Bludov", "A. M. W. Glass", "V. M. Kopytov", "N. Ya. Medvedev"]
@@ -117,10 +119,11 @@ sources:
     year: "2021"
     type: paper
     id: "https://arxiv.org/abs/1802.05217"
-    location: "Definition 1.3 and Theorem 1.4 of the preprint"
+    location: "Definition 1.3, Theorem 1.4 and Theorem 3.1 of the preprint"
     relationship: background
     note: >-
-      Relative orders are the total left-invariant preorders of the second part of the proof. Their
+      The second part of the proof is a special case of Theorem 3.1; the proof given here is a different
+      one. Relative orders are the total left-invariant preorders of that part. Their
       space is compact for a finitely generated group; the limit along an ultrafilter used here is a
       similar argument.
 
@@ -265,7 +268,8 @@ acknowledgements: >-
   E. I. Khukhro and V. D. Mazurov; it is also in the list of V. V. Bludov, A. M. W. Glass, V. M. Kopytov and
   N. Ya. Medvedev. The case of finitely generated groups is due to I. M. Chiswell and P. H. Kropholler,
   after A. H. Rhemtulla for polycyclic groups, and in greater generality to D. Witte Morris with an idea
-  of É. Ghys. Steps of the proof are similar to work of these authors and of O. Hölder, P. Conrad,
+  of É. Ghys. The second part of the proof is a special case of Theorem 3.1 of Y. Antolín and C. Rivas,
+  with a different proof. Steps of the proof are similar to work of these authors and of O. Hölder, P. Conrad,
   J. F. Plante (as explained by B. Farb and J. Franks), A. S. Sikora, Y. Antolín and C. Rivas, and
   J. Brum, N. Matte Bon, C. Rivas and M. Triestino. The nearest earlier theorem for other groups is due
   to V. M. Tararin, quoted by P. A. Linnell. Built on Lean 4 and Mathlib, with the work of all their
