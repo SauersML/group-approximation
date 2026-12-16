@@ -1,0 +1,2 @@
+# aspherical-f, 2026-12-16 16:18: Half-cubes: explicit barycentric coordinates, their chains and sums, and prescribed weights (part F of the aspherical degree-one theorem)
+GroupApproximation.Aspherical.HalfCubes GroupApproximation.Aspherical.HalfCube.wt_chain GroupApproximation.Aspherical.HalfCube.sum_wt GroupApproximation.Aspherical.HalfCube.sum_wt_val GroupApproximation.Aspherical.HalfCube.wt_eq GroupApproximation.Aspherical.HalfCube.continuous_wt GroupApproximation.Aspherical.HalfCube.scale_move
