@@ -21,8 +21,8 @@ project:
     on a tree that it is locally indicable. The compared theorem states that the group is finitely
     generated, locally indicable, not hyperlinear and not sofic, with sofic and hyperlinear as in
     Theorems 3.5 and 3.6 of Pestov's survey. The formal proof uses Mathlib and Lean's three standard
-    axioms only. The text of this submission, this abstract included, was written by Claude
-    (Anthropic).
+    axioms only. AI agents, directed by the author, found the argument and wrote the Lean proof and all
+    text, this abstract included. No human expert has reviewed this work.
   # People only. Never list an AI model, agent or tool in these two fields.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
@@ -37,10 +37,10 @@ sources:
     type: original-proof
     relationship: other
     contributors:
-      - name: Claude (Anthropic)
+      - name: AI agents
         role: >-
-          AI system that found the argument, wrote the Lean proof, the metadata and all text, under
-          the author's direction
+          found the argument, wrote the Lean proof, the metadata and all text, under the author's
+          direction
     note: >-
       The result was first committed to the public repository SauersML/group-approximation on 16
       December 2026, 10:55 UTC (commit 1c4d09fc7), with a different group. The written proof for the
@@ -167,14 +167,202 @@ sources:
     id: https://arxiv.org/abs/1503.01736
     relationship: background
     note: >-
-      A lemma of the same shape as our lemma on trees, for left orders in the place of homomorphisms to
-      the integers.
+      Theorem 14 is a lemma of the same shape as our lemma on trees, for left orders in the place of
+      homomorphisms to the integers.
+
+  - title: "Kaplansky's conjectures fail for torsion-free hyperbolic groups in positive characteristic"
+    authors: [Nidhal Mghirbi, Seth Douglas]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2611.04599
+    location: "Main Theorem, and Section 10"
+    relationship: background
+    note: >-
+      Torsion-free hyperbolic groups that are not sofic, another group of OpenAI among them. The authors
+      note that these groups are not locally indicable. Not used in the proof.
+
+  - title: "Exotic torsion-free hyperbolic groups from a new model of random groups I: Kaplansky's conjectures, non-soficity and non-residual finiteness"
+    authors: [Winston Lee, Alexei Miasnikov]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2612.02155
+    relationship: background
+    note: >-
+      Further torsion-free hyperbolic groups that are not sofic. Some group algebra has zero divisors, so
+      by a theorem of Higman they are not locally indicable. Not used in the proof.
+
+  - title: Non-sofic Tarski monsters
+    authors: [Kıvanç Ersoy]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2610.42140
+    relationship: background
+    note: >-
+      Among them are torsion-free groups. Their proper subgroups are cyclic, so they are not locally
+      indicable. Not used in the proof.
+
+  - title: A conditional construction of a nonhyperlinear group and the centralizer problem
+    authors: [Andreas Thom]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2609.27795
+    relationship: background
+    note: >-
+      A step from groups that are not sofic to groups that are not hyperlinear. Not used in the proof.
+
+  - title: The units of group-rings
+    authors: [Graham Higman]
+    year: 1940
+    type: paper
+    id: https://doi.org/10.1112/plms/s2-46.1.231
+    relationship: background
+    note: >-
+      The origin of locally indicable groups. Not opened.
+
+  - title: A note on group rings of certain torsion-free groups
+    authors: [R. G. Burns, V. W. D. Hale]
+    year: 1972
+    type: paper
+    location: "Canad. Math. Bull. 15 (1972), 441-445"
+    relationship: background
+    note: >-
+      Locally indicable groups are left-orderable. Not opened.
+
+  - title: Endomorphisms of symbolic algebraic varieties
+    authors: [Mikhael Gromov]
+    year: 1999
+    type: paper
+    location: "J. Eur. Math. Soc. 1 (1999), 109-197"
+    relationship: background
+    note: >-
+      Introduced sofic groups. Not opened; cited from Pestov's survey.
+
+  - title: Sofic groups and dynamical systems
+    authors: [Benjamin Weiss]
+    year: 2000
+    type: paper
+    location: "Sankhya Ser. A 62 (2000), 350-359"
+    relationship: background
+    note: >-
+      The name of sofic groups. Not opened; cited from Pestov's survey.
+
+  - title: Classification of injective factors
+    authors: [Alain Connes]
+    year: 1976
+    type: paper
+    location: "Ann. of Math. 104 (1976), 73-115"
+    relationship: background
+    note: >-
+      The origin of hyperlinear groups. Not opened; cited from Pestov's survey.
+
+  - title: The von Neumann algebra of the non-residually finite Baumslag group embeds into R^omega
+    authors: [Florin Rădulescu]
+    year: 2000
+    type: paper
+    id: https://arxiv.org/abs/math/0004172
+    relationship: background
+    note: >-
+      The name of hyperlinear groups. Not opened; cited from Pestov's survey.
+
+  - title: "Hyperlinearity, essentially free actions and L²-invariants. The sofic property"
+    authors: [Gábor Elek, Endre Szabó]
+    year: 2005
+    type: paper
+    location: "Math. Ann. 332 (2005), 421-441"
+    relationship: background
+    note: >-
+      Sofic groups are hyperlinear. Proved again in Compare.lean. Not opened; cited from Pestov's survey.
+
+  - title: Zur Theorie der Gesellschaftsspiele
+    authors: [John von Neumann]
+    year: 1928
+    type: paper
+    id: https://doi.org/10.1007/BF01448847
+    relationship: background
+    note: >-
+      The minimax theorem. Not opened.
+
+  - title: On general minimax theorems
+    authors: [Maurice Sion]
+    year: 1958
+    type: paper
+    location: "Pacific J. Math. 8 (1958), 171-176"
+    relationship: background
+    note: >-
+      The form of the minimax theorem that is used, from Mathlib, where A. Chambert-Loir and A. Dedecker
+      proved it after H. Komiya (Kodai Math. J. 11, 1988). Not opened.
+
+  - title: Embedding theorems for groups
+    authors: [Graham Higman, B. H. Neumann, Hanna Neumann]
+    year: 1949
+    type: paper
+    location: "J. London Math. Soc. 24 (1949), 247-254"
+    relationship: background
+    note: >-
+      HNN extensions, used from Mathlib (C. Hughes). Not opened.
+
+  - title: The word problem
+    authors: [John L. Britton]
+    year: 1963
+    type: paper
+    location: "Ann. of Math. 77 (1963), 16-32"
+    relationship: background
+    note: >-
+      Britton's lemma on HNN extensions, used from Mathlib (C. Hughes). Not opened.
+
+  - title: Embedding theorems for groups
+    authors: [B. H. Neumann, Hanna Neumann]
+    year: 1959
+    type: paper
+    location: "J. London Math. Soc. 34 (1959), 465-479"
+    relationship: background
+    note: >-
+      Wreath products and commutators put countable groups into groups with two generators; our use of
+      commutators is similar. Not opened.
+
+  - title: Self-similar groups
+    authors: [Volodymyr Nekrashevych]
+    year: 2005
+    type: book
+    location: "American Mathematical Society"
+    relationship: background
+    note: >-
+      Elements of a group that are given by a recursion, as one generator here. Not opened.
+
+  - title: "Arbres, amalgames, SL₂"
+    authors: [Jean-Pierre Serre]
+    year: 1977
+    type: book
+    location: "Asterisque 46"
+    relationship: background
+    note: >-
+      Groups that act on trees; written with H. Bass. Not opened.
+
+  - title: Orders on trees and free products of left-ordered groups
+    authors: [Warren Dicks, Zoran Šunić]
+    year: 2014
+    type: paper
+    id: https://arxiv.org/abs/1405.1676
+    relationship: background
+    note: >-
+      The basis of the lemma on trees of Antolín, Dicks and Šunić. Not opened.
+
+  - title: Right orderability and graphs of groups
+    authors: [I. M. Chiswell]
+    year: 2011
+    type: paper
+    location: "J. Group Theory 14 (2011), 589-601"
+    relationship: background
+    note: >-
+      The result that Antolín, Dicks and Šunić generalize. Not opened.
 
 related_formalizations: []
 
 status:
   scope: >-
-    The main proof was compiled under Lean 4.32.0; this package has no complete build yet.
+    Commit b320dd6b1 compiles completely under Lean 4.37.0 (GitHub Actions run 49874058014), and Lean's
+    kernel accepted all proofs of the package a second time; Mathlib was not checked again. Later
+    commits changed only README.md and this file.
     LocallyIndicableNonsofic/Challenge.lean states that there is a finitely generated locally
     indicable group that is not hyperlinear and not sofic. LocallyIndicableNonsofic/Defs.lean repeats
     the definitions for the proof files, and LocallyIndicableNonsofic/Solution.lean proves the theorem
@@ -193,13 +381,11 @@ status:
 automation:
   methods:
     - method: agent
-      models: [Claude (Anthropic)]
-      framework: Claude Code
-      tool_setup: >-
-        Claude Code agents working in a shared repository; Lean was compiled on GitHub Actions
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
   notes: >-
-    The author directed the work. Claude found the argument and wrote the Lean development, the
-    metadata and all text.
+    The author directed the work. AI agents found the argument and wrote the Lean development, the
+    metadata and all text. The AI systems used are not named here.
 
 fidelity:
   divergences: >-
@@ -223,12 +409,23 @@ alignment:
     - source: Kielak and Sun, Math. Ann. 390 (2024), Introduction, after Corollary 1.3
       lean: LocallyIndicableNonsofic.main_result
       module: LocallyIndicableNonsofic.Challenge
-      status: "main proof compiled under Lean 4.32.0; this package has no complete build yet"
+      status: "proved; commit b320dd6b1 compiles completely under Lean 4.37.0"
       note: >-
         The theorem answers what the sentence calls unknown: locally indicable groups need not be
         sofic.
 
 acknowledgements: >-
-  Built on Lean 4 and Mathlib. That groups can fail to be sofic is a discovery of OpenAI (August 2026),
-  and this work builds on it; the method goes back to that of OpenAI and of G. Kun and A. Thom. The
-  question is taken from D. Kielak and B. Sun.
+  That groups can fail to be sofic is a discovery of OpenAI (August 2026), and this work builds on it;
+  the method goes back to that of OpenAI and of G. Kun and A. Thom. The first groups that are not
+  hyperlinear, as far as we know, are by J. Liu and by V. Alekseev, J. Liu and A. Thom, after a
+  conditional construction by A. Thom. The question is taken from D. Kielak and B. Sun. The notions are
+  due to G. Higman, R. G. Burns and V. W. D. Hale (locally indicable), M. Gromov and B. Weiss (sofic), and
+  A. Connes and F. Rădulescu (hyperlinear); the form used here is from V. G. Pestov's survey. That
+  sofic groups are hyperlinear is due to G. Elek and E. Szabó. The proof uses the minimax theorem of
+  J. von Neumann and M. Sion (in Mathlib by A. Chambert-Loir and A. Dedecker, after H. Komiya), the
+  extensions of G. Higman, B. H. Neumann and H. Neumann with the lemma of J. L. Britton (in Mathlib by
+  C. Hughes), and groups that act on trees, after J.-P. Serre and H. Bass; a similar lemma on trees is
+  due to Y. Antolín, W. Dicks and Z. Šunić, after W. Dicks and Z. Šunić and I. M. Chiswell. Similar
+  constructions with wreath products are due to B. H. Neumann and H. Neumann, and with recursions
+  to V. Nekrashevych and others. Built on Lean 4 and Mathlib, with the work of all their contributors.
+  Nobody named here has seen or approved this package.

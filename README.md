@@ -1,7 +1,13 @@
 # A locally indicable group that is not sofic, and not even hyperlinear
 
-**State of the build.** The main proof was compiled under Lean 4.32.0. This package uses Lean 4.37.0. The second
-build compiled 69 of its 72 files and stopped at one line of `Compare.lean`, which is repaired here. There is no complete build yet.
+**State of the build.** Commit `b320dd6b1` of this branch compiles completely under Lean 4.37.0 with Mathlib
+([run 49874058014](https://github.com/SauersML/group-approximation/actions/runs/49874058014)). The theorem depends on the axioms
+`propext`, `Classical.choice` and `Quot.sound` only. Lean's kernel then accepted all proofs of the package a second time; Mathlib
+was not checked again. Since that commit only this file and `formalization.yaml` were changed. The complete Palomar preflight has
+not been run.
+
+**Who made it.** AI agents, directed by Sauers, found the argument and wrote the Lean proof and all text. No human expert has
+reviewed this work.
 
 A group is *locally indicable* if each of its nontrivial finitely generated subgroups has a homomorphism onto the integers. A
 group is *sofic* if finite pieces of it can be imitated by permutations of finite sets, and *hyperlinear* if they can be
@@ -13,6 +19,63 @@ after that breakthrough and builds on it: the method goes back to that of OpenAI
 hyperlinear, as far as we know, are by Liu and by Alekseev, Liu and Thom (September 2026). The formal proof uses none of
 their groups or theorems: it assumes nothing from the literature. "Not hyperlinear" is stronger than "not sofic", and only "not
 sofic" was asked about.
+
+## What this builds on
+
+Works marked with ° were not opened for this package. They are cited from the other works named here or from general knowledge.
+The others were read in the parts that are used.
+
+**The question and its notions**
+
+* The question is taken from D. Kielak and B. Sun; the next section quotes it.
+* Locally indicable groups go back to G. Higman, *The units of group-rings*°, Proc. London Math. Soc. (2) 46 (1940), 231–248. That
+  they can be ordered from the left is due to R. G. Burns and V. W. D. Hale, *A note on group rings of certain torsion-free
+  groups*°, Canad. Math. Bull. 15 (1972), 441–445.
+* Sofic groups were introduced by M. Gromov, *Endomorphisms of symbolic algebraic varieties*°, J. Eur. Math. Soc. 1 (1999),
+  109–197, and named by B. Weiss, *Sofic groups and dynamical systems*°, Sankhyā Ser. A 62 (2000), 350–359. Hyperlinear groups
+  have their origin in A. Connes, *Classification of injective factors*°, Ann. of Math. 104 (1976), 73–115; the name is due to
+  F. Rădulescu, [arXiv:math/0004172](https://arxiv.org/abs/math/0004172)°. The conditions used here, and these credits, are from
+  the survey of V. G. Pestov, [arXiv:0804.3968](https://arxiv.org/abs/0804.3968).
+* That sofic groups are hyperlinear is due to G. Elek and E. Szabó, *Hyperlinearity, essentially free actions and L²-invariants.
+  The sofic property*°, Math. Ann. 332 (2005), 421–441 (Theorem 3.3 in Pestov's survey).
+
+**The method**
+
+* OpenAI, *Nonsofic groups exist* (full reference under "Earlier work"). In Proposition 2.3 there, a group and a second group that
+  commutes with it are both carried into the first one by one conjugation, and the sizes of the pieces in which the group moves are
+  compared. Here a group `A` and a second copy of `A` that commutes with it are used in a similar way, and it is compared how fine
+  certain families of matrices are.
+* G. Kun and A. Thom analyzed the mechanism of OpenAI's proof and found further applications
+  ([arXiv:2608.06222](https://arxiv.org/abs/2608.06222)).
+* The way from "not sofic" to "not hyperlinear" was opened by A. Thom, *A conditional construction of a nonhyperlinear group and
+  the centralizer problem*, [arXiv:2609.27795](https://arxiv.org/abs/2609.27795), by J. Liu, *Nonhyperlinear groups exist*°, and
+  by V. Alekseev, J. Liu and A. Thom, [arXiv:2609.37761](https://arxiv.org/abs/2609.37761). Our proof is a different one.
+
+**The steps of the proof**
+
+* *The test.* Families of matrices, the comparison of two families, "copies in many rooms cost little" and "hidden switches are
+  noticed" were first worked out, also by AI agents, for a group with elements of order two, in
+  [`lamps.tex`](https://github.com/SauersML/group-approximation/blob/main/notes/short-proof/lamps.tex) in the same repository.
+* *The family that no other one beats* comes from the minimax theorem of J. von Neumann, *Zur Theorie der Gesellschaftsspiele*°,
+  Math. Ann. 100 (1928), 295–320, in the form of M. Sion, *On general minimax theorems*°, Pacific J. Math. 8 (1958), 171–176. We
+  use its proof in Mathlib by A. Chambert-Loir and A. Dedecker, which follows H. Komiya, *Elementary proof for Sion's minimax
+  theorem*°, Kodai Math. J. 11 (1988).
+* *The programs* form an iterated wreath product, and one of them contains itself. Such recursions are known from self-similar
+  groups: V. Nekrashevych, *Self-similar groups*°, Amer. Math. Soc., 2005. With wreath products and commutators, B. H. Neumann and
+  H. Neumann put every countable group into a group with two generators, *Embedding theorems for groups*°, J. London Math. Soc. 34
+  (1959), 465–479. Our use of commutators, to do in one room what was done in many, is similar.
+* *The elements `σ` and `p`* are added by the construction of G. Higman, B. H. Neumann and H. Neumann, *Embedding theorems for
+  groups*°, J. London Math. Soc. 24 (1949), 247–254, with the lemma of J. L. Britton, *The word problem*°, Ann. of Math. 77
+  (1963), 16–32. Both are in Mathlib, by C. Hughes.
+* *The switch* comes from a semidirect product with a group of functions, a standard construction.
+* *The lemma on trees* belongs to the theory of J.-P. Serre, *Arbres, amalgames, SL₂*°, Astérisque 46 (1977), written with H. Bass.
+  For left orders in the place of homomorphisms to the integers, a lemma of the same shape is Theorem 14 of Y. Antolín, W. Dicks
+  and Z. Šunić, *Left relatively convex subgroups*, [arXiv:1503.01736](https://arxiv.org/abs/1503.01736). They build on W. Dicks and
+  Z. Šunić, [arXiv:1405.1676](https://arxiv.org/abs/1405.1676)°, and generalize I. M. Chiswell, *Right orderability and graphs of
+  groups*°, J. Group Theory 14 (2011), 589–601. Our condition on the edge groups is similar to the first one in their Remark 6.
+* *Lean 4 and Mathlib*, with the work of all their contributors.
+
+Nobody named here has seen or approved this package.
 
 ## The question
 
@@ -44,14 +107,26 @@ is no: locally indicable groups need not be sofic. We do not discuss what follow
   not residually finite.
 * S. Douglas and N. Mghirbi, [*Non-soficity of OpenAI's torsion-free hyperbolic group*](https://github.com/Apsiape/hyperbolic-group-not-sofic),
   version 1.2.1, November 2026: that group of OpenAI is not sofic.
+* Further torsion-free groups that are not sofic: N. Mghirbi and S. Douglas, *Kaplansky's conjectures fail for torsion-free
+  hyperbolic groups in positive characteristic*, [arXiv:2611.04599](https://arxiv.org/abs/2611.04599), November 2026, with another
+  group of OpenAI among them; W. Lee and A. Miasnikov, [arXiv:2612.02155](https://arxiv.org/abs/2612.02155), December 2026; and
+  K. Ersoy, *Non-sofic Tarski monsters*, [arXiv:2610.42140](https://arxiv.org/abs/2610.42140), October 2026.
 
-A note for experts. Zeng's groups contain an infinite group with property (T). An infinite group with this property is finitely
-generated and has no homomorphism onto the integers, so no group that contains one is locally indicable. The same holds for the
-groups of Theorem A of Kun and Thom, and for the group of Fournier-Facio, which has property (T) itself. For the two
-hyperbolic groups we do not know whether they are locally indicable. Douglas and Mghirbi ask this about OpenAI's group (Question (3)
-in their Section 7) and call it open; Sandhu and Thom do not discuss it. If one of these groups is locally indicable, then it is
-a locally indicable group that is not sofic, and it was there before ours. It is not known either whether these two groups are
-hyperlinear, so "not hyperlinear" would not follow.
+**Are these groups locally indicable?** A note for experts.
+
+* *No, because of property (T).* Zeng's groups contain an infinite group with property (T). Such a group is finitely generated and
+  has no homomorphism onto the integers, so no group that contains one is locally indicable. The same holds for the groups of
+  Theorem A of Kun and Thom, and for the group of Fournier-Facio, which has property (T) itself.
+* *No, because of zero divisors.* The groups of Mghirbi and Douglas and of Lee and Miasnikov are not sofic because some group
+  algebra is not directly finite. Then it has zero divisors, and by a theorem of Higman the group is not locally indicable. Mghirbi and
+  Douglas say this about their groups.
+* *No, because all proper subgroups are cyclic.* This holds for the torsion-free groups of Ersoy. They are finitely generated, and
+  with a homomorphism onto the integers they would be solvable, and so sofic.
+* *Not known to us.* This is so for two hyperbolic groups: OpenAI's group that is not residually finite, and the group of Theorem A
+  of Sandhu and Thom. Douglas and Mghirbi ask this about OpenAI's group (Question (3) in their Section 7) and call it open; Sandhu and
+  Thom do not discuss it. If one of these two groups is locally indicable, then it is a locally indicable group that is not sofic,
+  and it was there before ours. It is not known either whether these two groups are hyperlinear, so "not hyperlinear" would not
+  follow.
 
 We searched arXiv and the web on 16 December 2026, and the lists of papers that cite 15 related papers. We found no earlier
 answer to the question. MathOverflow was not covered. A search can miss work, and no claim of priority is made.
@@ -138,8 +213,8 @@ groups are sofic and hyperlinear.
 
 ## How it was made
 
-Claude (Anthropic), working as Claude Code agents under the author's direction, found the argument and wrote the Lean proof and
-all text, this file included. The result was first committed to
+AI agents, directed by Sauers, found the argument and wrote the Lean proof and all text, this file included. The AI systems used
+are not named here. The result was first committed to
 [SauersML/group-approximation](https://github.com/SauersML/group-approximation) on 16 December 2026 (commit `1c4d09fc7`), with a
 different group. The group used here and its Lean proof for Lean 4.32.0 were committed on the same day (commits `164835beb`,
 `d6e5d67ee`). Separate AI agents checked the written proof. No human expert has reviewed this work.
