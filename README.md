@@ -1,9 +1,8 @@
 # A multispinal group that is not amenable
 
-**State of the build.** This package uses Lean 4.37.0. The sister package, from which the files `Tree.lean` to `Base.lean`
-are copied, is built and checked (commit `3a106ea25`, [run
-49856114432](https://github.com/SauersML/group-approximation/actions/runs/49856114432)). The files that are new here,
-`Amenable.lean`, `Halving.lean` and `Solution.lean`, and the statement have not been compiled yet.
+**State of the build.** This package uses Lean 4.37.0. It was built on 16 December 2026 (commit `2d807b77b`, [run
+49860111228](https://github.com/SauersML/group-approximation/actions/runs/49860111228)): no errors, the theorem uses
+only Lean's three standard axioms, and the kernel check accepted all 13 modules besides the Challenge.
 
 *Multispinal groups* are made by a short recipe from two finite groups. They act on the finite words over a finite
 alphabet, and they are *contracting*: what a long element does behind a letter is done by a much shorter element.

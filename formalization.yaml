@@ -96,8 +96,9 @@ related_formalizations: []
 
 status:
   scope: >-
-    Proof written, not yet compiled. MultispinalGroup/Challenge.lean states that a multispinal group
-    exists that is not spinal and not amenable. MultispinalGroup/Defs.lean repeats its definitions for
+    Proved and built under Lean 4.37.0 (commit 2d807b77b, GitHub Actions run 49860111228, 16 December
+    2026); leanchecker accepted every module except the Challenge. MultispinalGroup/Challenge.lean
+    states that a multispinal group exists that is not spinal and not amenable. MultispinalGroup/Defs.lean repeats its definitions for
     the proof files, and MultispinalGroup/Solution.lean proves the theorem. The files Tree, Sections,
     Average, Places, Calm, Folner, Regular and Base are copies from the sister package
     contracting-group. The statement does not name the group. Not in this package: the proof on paper
@@ -118,7 +119,7 @@ automation:
       models: [Claude (Anthropic)]
       framework: Claude Code
       tool_setup: >-
-        Claude Code agents working in a shared repository; Lean is compiled on GitHub Actions
+        Claude Code agents working in a shared repository; Lean was compiled on GitHub Actions
   notes: >-
     The author directed the work. Claude found the argument and wrote the Lean development, the
     metadata and all text.
@@ -146,7 +147,7 @@ alignment:
     - source: arXiv:2409.02359v4, page 9 (remark) and Section 3.2, page 33 (definition)
       lean: MultispinalGroup.exists_multispinal_not_isAmenable
       module: MultispinalGroup.Challenge
-      status: "proof written, not yet compiled"
+      status: proved
       note: >-
         The remark says that non-spinal multispinal groups are not known to be amenable. The theorem
         gives one that is not.
