@@ -5356,6 +5356,14 @@ import GroupApproximation.Contracting.Sections
 import GroupApproximation.Contracting.SpectralGap
 import GroupApproximation.Contracting.Statement
 import GroupApproximation.Contracting.Tree
+import GroupApproximation.DirectSquare.Letters
+import GroupApproximation.DirectSquare.Main
+import GroupApproximation.DirectSquare.Model
+import GroupApproximation.DirectSquare.PresentedRing
+import GroupApproximation.DirectSquare.Relations
+import GroupApproximation.DirectSquare.Split
+import GroupApproximation.DirectSquare.Statement
+import GroupApproximation.DirectSquare.SteinbergProduct
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.SturmianLanguageCriterion
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.SturmianSubshiftSetting
 import GroupApproximation.Manuscript.SimpleKazhdanSofic.LEFSoficHyperlinear
