@@ -45,7 +45,7 @@ Now let `z` be a cocycle of degree `p` in `A` that is not a coboundary. By (d) t
 
 - (i) If every nontrivial finitely generated subgroup of `F` maps onto the integers, then two Hughes-free division rings for `E*F` are isomorphic over `E*F` (Hughes, Comm. Pure Appl. Math. 23 (1970)).
 - (ii) If `F` is free, of any rank, then submodules of free modules over `S = E*F` are free, on both sides (Cohn, *Free Ideal Rings and Localization in General Rings*).
-- (iii) If `F` is free, the universal localization of `S`, which makes all full square matrices invertible, is a division ring, and it is Hughes-free (Cohn; Henneke and López-Álvarez, arXiv:2006.08454, Theorem 4.2).
+- (iii) If `F` is free, the universal localization of `S`, which makes all full square matrices invertible, is a division ring, and it is Hughes-free (Cohn; Henneke and López-Álvarez, arXiv:2006.08454, Theorem 4.2, which is about extensions of the integers by a free group; a nontrivial free group is of this kind).
 
 *The anti-automorphism.* Every nontrivial subgroup of `G` maps onto the integers: take the first term of the series that contains it. By the independence of cosets, `D` is Hughes-free for `kG`. So is the opposite ring of `D`, with `g` placed at `g⁻¹`. By (i) they are isomorphic, and this is `*`.
 
