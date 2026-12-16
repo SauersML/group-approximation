@@ -22,8 +22,9 @@ project:
     elements arbitrarily deep in the tree that almost fix the vector, which is impossible for the
     vectors that an amenable group would have. The theorem says nothing about iterated monodromy
     groups of rational functions; whether they are all amenable stays open. The formal proof uses
-    Mathlib and Lean's three standard axioms only. The text of this submission, this abstract
-    included, was written by Claude (Anthropic).
+    Mathlib and Lean's three standard axioms only. AI agents, directed by the author, found
+    the argument and wrote the Lean proof and the text of this submission, this abstract included. No
+    human expert has reviewed it.
   # People only. Never list an AI model, agent or tool in these two fields.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
@@ -38,9 +39,9 @@ sources:
     type: original-proof
     relationship: other
     contributors:
-      - name: Claude (Anthropic)
+      - name: AI agents
         role: >-
-          AI system that found the argument, wrote the Lean proof, the metadata and all text, under
+          found the argument, wrote the Lean proof, the metadata and all text, under
           the author's direction
     note: >-
       The written proof is in the public repository SauersML/group-approximation, file
@@ -59,7 +60,10 @@ sources:
       and 2608.29219, which solve several problems of the Notebook; nothing there treats this problem.
       Titles or summaries were also searched at Left to Solve, AlecKriebel/Math, hexagonmath.org, the
       Maidenhead Project and in OpenAI's list of 783 titles, without an answer; UnsolvedMath lists
-      the question as open. MathSciNet and zbMATH were not searched, Nekrashevych's book of 2022 was
+      the question as open. A second search, on the same day until 19:18 UTC, by an AI agent that had
+      not searched for this question before, covered arXiv, zbMATH, 251 titles that cite seven papers on
+      the subject, DataCite and all 2,902 results of the Palomar registry; it found no earlier answer
+      either. MathSciNet and Google Scholar were not searched, Nekrashevych's books of 2005 and 2022 were
       not opened, and not everything was read in full. A search can miss work, and this is not a
       certification of priority.
 
@@ -135,6 +139,110 @@ sources:
       action on words (our remark; file research/kazhdan-subgroups-of-contracting-groups-are-finite.md in the
       repository SauersML/group-approximation). Not used in the proof.
 
+  - title: On the simplicity of Nekrashevych algebras of contracting self-similar groups
+    authors: [Benjamin Steinberg, Nóra Szakács]
+    year: 2023
+    type: paper
+    id: https://arxiv.org/abs/2008.04220
+    location: "Section 7.1, Proposition 7.1, pages 22 and 23"
+    relationship: background
+    note: >-
+      Multispinal groups: a marked element may go on behind several letters. The group of the proof follows
+      this rule, but is not literally multispinal, because the finite group that acts on the first letter does
+      not act freely. The argument of Proposition 7.1 is that of step 2. With one such letter the group is amenable
+      (page 23). Math. Ann. 386 (2023).
+
+  - title: A Wilson group of non-uniformly exponential growth
+    authors: [Laurent Bartholdi]
+    year: 2002
+    type: paper
+    id: https://arxiv.org/abs/math/0210471
+    location: "Pages 1 and 4"
+    relationship: background
+    note: >-
+      The group with one marked letter, the commutator trick of step 1, and the contraction of step 2 with
+      the same constants. The method is similar to J. S. Wilson's, as the paper says.
+
+  - title: Representation zeta functions of wreath products with finite groups
+    authors: [Laurent Bartholdi, Pierre de la Harpe]
+    year: 2010
+    type: paper
+    id: https://arxiv.org/abs/0809.0131
+    location: "arXiv version 2, Section 7, formulas (7.7) to (7.11), pages 26 and 27"
+    relationship: background
+    note: >-
+      The same groups in general form, after P. M. Neumann, Illinois J. Math. 30 (1986), 301-316, and D.
+      Segal, Proc. London Math. Soc. 82 (2001), 597-613, which we did not open. These groups are amenable.
+
+  - title: Some remarks on commutators
+    authors: [Øystein Ore]
+    year: 1951
+    type: paper
+    location: "Proc. Amer. Math. Soc. 2 (1951), 307-314"
+    relationship: background
+    note: >-
+      Every even permutation of at least five things is a commutator. Used in step 1 for five points; the
+      Lean proof checks this case itself. Not opened.
+
+  - title: A new proof of Gromov's theorem on groups of polynomial growth
+    authors: [Bruce Kleiner]
+    year: 2007
+    type: paper
+    id: https://arxiv.org/abs/0710.4593
+    location: "arXiv version 4, Theorem A.1, pages 12 and 13"
+    relationship: background
+    note: >-
+      The iteration of step 5: a vector near by with a fixed part of the displacement, again and again.
+      Kleiner refers to D. Fisher and G. A. Margulis (arXiv:math/0312386, Theorem 2.1 and page 9) and to M.
+      Gromov; see also Y. Stalder, arXiv:0803.2592, Lemma 3.3, after Y. Shalom. There the group stays the
+      same; here it is replaced by one of its copies in each round, for finitely many rounds.
+
+  - title: On amenability of automata groups
+    authors: [Laurent Bartholdi, Vadim A. Kaimanovich, Volodymyr V. Nekrashevych]
+    year: 2010
+    type: paper
+    id: https://arxiv.org/abs/0802.2837
+    location: "Duke Math. J. 154 (2010); arXiv version 1, pages 1 and 7"
+    relationship: background
+    note: >-
+      Groups generated by bounded automata are amenable, so an example cannot be there. It explains the
+      "Münchhausen trick" of V. A. Kaimanovich, after L. Bartholdi and B. Virág: a self-similar group
+      improves an estimate when it passes to its copies. Steps 4 and 5 turn this round (our comparison).
+
+  - title: Liouville property for groups and conformal dimension
+    authors: [Nicolás Matte Bon, Volodymyr Nekrashevych, Tianyi Zheng]
+    year: 2023
+    type: paper
+    id: https://arxiv.org/abs/2305.14545
+    location: "arXiv version 4, Corollary 1.2"
+    relationship: background
+    note: >-
+      A finitely generated contracting group is amenable if its limit space has Ahlfors-regular conformal
+      dimension less than 2. It shows where an example cannot be. Not used in the proof.
+
+  - title: Homology and K-theory for self-similar actions of groups and groupoids
+    authors: [Alistair Miller, Benjamin Steinberg]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2409.02359
+    location: "arXiv version 4 (8 December 2026), page 9"
+    relationship: background
+    note: >-
+      Calls the amenability of an arbitrary contracting self-similar group an open problem, and says that
+      the multispinal groups that are not spinal are not known to be amenable. Not used in the proof.
+
+  - title: Amenability and paradoxical decompositions for pseudogroups and for discrete metric spaces
+    authors: [Tullio Ceccherini-Silberstein, Rostislav I. Grigorchuk, Pierre de la Harpe]
+    year: 2016
+    type: paper
+    id: https://arxiv.org/abs/1603.04212
+    location: "Theorem 32 and items 34 to 36, pages 19 to 21"
+    relationship: background
+    note: >-
+      The proof of step 6, with growing finite sets and P. Hall's marriage theorem, after W. A. Deuber, M.
+      Simonovits and V. T. Sós. The theorem itself is E. Følner's (Math. Scand. 3 (1955), 243-254). Proved
+      in ContractingGroup/Folner.lean.
+
 related_formalizations: []
 
 status:
@@ -172,13 +280,13 @@ status:
 automation:
   methods:
     - method: agent
-      models: [Claude (Anthropic)]
-      framework: Claude Code
-      tool_setup: >-
-        Claude Code agents working in a shared repository; Lean was compiled on GitHub Actions
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
   notes: >-
-    The author directed the work. Claude found the argument and wrote the Lean development, the
-    metadata and all text.
+    AI agents found the argument and wrote the Lean proof, the metadata and all text, under the author's
+    direction. The AI systems used are not named here. The idea of cheap copies came from earlier pages of the
+    same repository on the price of copying a group inside itself (commit ba919218c, 16 December 2026), which
+    have Brin's group 2V as an example; for 2V Sauers had suggested the use of inexpensive replication.
 
 fidelity:
   divergences: >-
@@ -211,5 +319,16 @@ alignment:
         Nekrashevych (arXiv:0802.2554, Theorem 4.2).
 
 acknowledgements: >-
-  Built on Lean 4 and Mathlib. The question is V. V. Nekrashevych's. The commutator trick goes back
-  to groups that are isomorphic to their own wreath product (P. M. Neumann, D. Segal).
+  The question, the definitions and the theorem that excludes free subgroups are V. V. Nekrashevych's. L.
+  Bartholdi, P. V. Silva, A. Miller and B. Steinberg printed the question again. Groups of this kind, with one
+  marked letter, are due to J. S. Wilson, L. Bartholdi, P. M. Neumann and D. Segal, and, with several marked
+  letters, to B. Steinberg and N. Szakács (multispinal groups). The commutator trick is known from the first of
+  these and rests on a theorem of O. Ore. E. Rozenman, A. Shalev and A. Wigderson built the nearest earlier group
+  that is not amenable, and split functions into perpendicular parts in a similar way. The iteration is known from
+  B. Kleiner, D. Fisher, G. A. Margulis, M. Gromov, Y. Shalom and Y. Stalder. That a self-similar group can improve an estimate in its
+  copies is an idea of L. Bartholdi, B. Virág and V. A. Kaimanovich. Amenable groups and their criteria are due to
+  J. von Neumann, S. Banach, A. Tarski, E. Følner, P. Hall and H. Reiter, and the proof of Følner's theorem used here
+  to W. A. Deuber, M. Simonovits, V. T. Sós, T. Ceccherini-Silberstein, R. I. Grigorchuk and P. de la Harpe. L.
+  Bartholdi, V. A. Kaimanovich, V. V. Nekrashevych, N. Matte Bon, T. Zheng, K. Juschenko and M. de la Salle proved
+  the theorems that show where an example cannot be. Built on Lean 4 and Mathlib, with the work of all their
+  contributors. Nobody named here has seen or approved this package.
