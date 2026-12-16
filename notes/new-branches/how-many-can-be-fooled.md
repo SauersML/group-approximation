@@ -1,0 +1,52 @@
+# How many can be fooled?
+
+Somebody builds a finite world and wants its inhabitants to believe that they live in a certain infinite group `G`. How many can be fooled, and for how long?
+
+![Left: a finite world and inside it, smaller and smaller, the sets of those who are fooled up to radius 1, 2 and 3; whoever is fooled up to radius 3 cannot reach the outside of the set for radius 2 in one step. Right: the best share of fooled inhabitants against the radius, on a scale where each line stands for half as much; it is constantly 1 for a sofic group, and for the tree with one incoming and two outgoing arrows at each point it halves with each step from radius 1 on](how-many-can-be-fooled.svg)
+
+## The game
+
+Let `S` be a finite list of moves that generate `G`. A *world* is a finite set with one permutation for each move. An inhabitant `x` is *fooled up to radius `r`* if walks of at most `r` moves, forwards or backwards, show no difference to `G`: two such walks from `x` end at the same place exactly if they are equal in `G`. Let `a(r)` be the best share of fooled inhabitants: the largest number that finite worlds can reach, or come as close to as one likes.
+
+- For the whole numbers with the move +1 take a large circle. *Everybody* is fooled, as long as the circle is longer than `2r`. So `a(r) = 1` for all `r`.
+- Groups with `a(r) = 1` for all `r` are called [sofic](../book/01-what-imitation-means.md). Since 2026 we know groups that are not; the first one is due to OpenAI ([page](../../research/openai-leavitt-unit-nonsofic.md)). What happens there?
+
+## Nearly all, or exponentially few
+
+**Theorem.** `a(r + t) <= a(r) · a(t)`. *So either nearly everybody can be fooled up to every radius, or the best share falls exponentially, about like `e^(-c r)`. The number `c`, the discovery rate, is positive exactly if `G` is not sofic, and it is never larger than the growth rate of `G`.*
+
+*Proof of the inequality.* Send away everybody who is not fooled up to radius `r`. At most the share `a(r)` is left. Some arrows now end nowhere. There are as many loose ends as free places for each move, so we can join them somehow, and we have a smaller finite world. Take somebody who was fooled up to radius `r + t`. Everybody whom this person can reach in `t` steps was fooled up to radius `r`, because `r` more steps are at most `r + t` steps from the start. So they are all still there. So this person is still fooled up to radius `t` in the smaller world, and of such people there is at most the share `a(t)`. QED
+
+There is no middle way: no group for which the best share stays at one half, and none for which it falls to 0 more slowly than exponentially.
+
+## A network where one can count
+
+Take the infinite tree in which each point has one incoming arrow and two outgoing ones. (Now a world is any finite set with arrows, and *fooled* means that the surroundings look as in the tree.) In a finite world everybody who is fooled up to radius `r` has two children who are fooled up to radius `r - 1`, and the children of different people are different, as long as `r - 1 >= 1`. So with each step there are at least twice as many. This gives at most the share `2^(-(r-1))` for `r >= 1`, and this is the exact value. It is as bad as it can be: up to a factor of 2 it is what one gets from a large piece cut out of the tree itself.
+
+For groups that are not sofic the reason is deeper, and we know no value of the rate.
+
+## What the number does
+
+| | |
+|---|---|
+| A part `H` of `G`, with some of the moves of `G` | its rate is at most that of `G` |
+| Direct product, free product | the larger one of the two rates |
+| Limits of groups | the rate cannot jump up in the limit |
+| Other moves for the same group | the rate changes at most by a factor that depends on the two lists of moves; with other and other lists it can become as small as one likes, for one and the same group that is not sofic |
+
+So two groups side by side, or freely joined, do not betray a finite world faster than the worse one of them alone.
+
+## Who could use this
+
+- *Networks that check themselves.* Let the plan be a group that is not sofic, or a tree like the one above, so that the best share is below 1 at some radius. If each machine compares its surroundings up to radius `r` with the plan, then in every finite world all but a share that is exponentially small in `r` will notice that something is wrong. (For groups like the [first example of Section 7.1](../book/07-laws-of-finiteness.md), which is sofic, this is false, although no finite world is perfect there: nearly nobody notices.) The bound does not depend on the size of the network.
+- *Group theory.* "Not sofic" gets a size, for a group with given moves.
+
+## Three questions
+
+1. What is the rate of one group that is not sofic? One number, for one group.
+2. Is there a group for which finite worlds are as bad as they can be, that is, with a positive rate equal to its growth rate? The network above is like this, but it is not a group.
+3. Is there such a number for matrices? A point is right or wrong, but a vector can be a little of both.
+
+## Where the proofs are, and who has checked them
+
+[Exact statements](../../research/finite-worlds-fool-nearly-all-or-exponentially-few.md) and [all proofs](../../research/finite-worlds-fool-nearly-all-or-exponentially-few-proof.md). One AI agent that had not seen them before found its own arguments first, then read the proofs line by line in two rounds and found them correct; no human expert has read them. The same agent read this page once, found one sentence false and nine places unclear, and gave the exact value for the tree. These repairs are made, and nobody has reread them. We found no earlier form of the inequality or of the rate, but we read only excerpts, and the proof is short. That a fixed share for all radii already gives soficity was known here before.
