@@ -55,6 +55,14 @@ then `t^k a t^-k` would come close to `a`; but it commutes with `b`, so `a` woul
 space on which `[A, A]` acts non-trivially, it cannot be rigid for an invariant probability measure if some element of `[A, A]` moves a set of positive measure, and it cannot
 have a basis of eigenvectors in a unitary representation in which `[A, A]` is not trivial.
 
+## Does entropy see solvability?
+
+The powers of `t` never come back, but `t` can still be very orderly. For a finite group `A` let `e(A)` be the least entropy of `t` in
+essentially free measure preserving actions of `A wr Z`. This least value exists, almost every action has it (in the sense of Baire category), and it is the value of a finite puzzle
+(`the-least-entropy-of-the-shift-of-a-hotel`). **If `A` is solvable, then `e(A) = 0`.** So `Sym(3) wr Z` has an essentially free measure preserving action in
+which the shift of the hotel has entropy 0. For `A = Alt(5)` we do not know whether `e(A)` is
+positive.
+
 ## Full groups: the action decides
 
 The theorem on measures leaves actions of groups of exponential growth. There both things happen, for free minimal
@@ -107,6 +115,9 @@ finitary permutations of a countable set, a cycle of `n + 1` blocks gives `n + 1
    `L != 1`, have one. The proof does not cover polycyclic groups.
 2. A group with a hotel in which `t^k` can be written with `o(k)` letters has a distorted element. What does such a cheap hotel
    exclude that does not follow from the distortion or from the hotel alone?
+
+3. Is `e(A) > 0` for `A = Alt(5)`, and for every finite group that is not solvable? It is enough to decide this for minimal simple
+   groups (`least-shift-entropy-reduces-to-simple-groups`).
 
 ## What is known, and what we did not check
 
