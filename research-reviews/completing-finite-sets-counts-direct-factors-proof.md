@@ -20,3 +20,10 @@ One AI reader for the whole page as it stands, started fresh with only the state
 **Weakest point.** The upper bound rests on Step 1 of the proof of `tile-cost-counts-the-factors`, which was taken as given here. Inside the text, the most delicate place is the role 1 in the proposition together with (a) and the shift M + 2 in h.
 
 **Not checked.** The facts taken from other pages, the attributions, the known facts on Thompson's groups and on the groups of Lodha and Moore, and whether the results are new. The lower bound in part 2 and part 4 were not tested by a program in this round.
+
+**Parts 5 and 6 and the table (added later the same day).** Two more fresh readers.
+
+- *Reader table32: "gap".* The proofs of parts 5 and 6 were correct, but the text around the table was not: one sentence was false for Thompson's group T, and "orientable" was missing for the surfaces, without which two lines are false (the reader gave examples in genus 2 and 3). It wrote the new wording, which was taken over.
+- *Reader table33*, who saw only the repaired text: "correct" for parts 5 and 6 and all 17 lines. It computed with the tree of BS(m, n) in a second way, by affine maps, and asked for some missing reasons. They were added in its words or nearly so and not read again.
+
+*Not checked by them:* the papers that are cited in Section 6 (acylindrical hyperbolicity of mapping class groups and of Out(F_n), the simple C*-algebra, centers of mapping class groups and braid groups, Grigorchuk's group). They were compared with memory only.
