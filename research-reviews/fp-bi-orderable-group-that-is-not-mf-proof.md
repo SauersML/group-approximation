@@ -63,3 +63,37 @@ None that affect the theorem or any lemma.
 4. Statement page: "`E` needs infinitely many relations as it is usually written down". The proof does not show that `E` is not finitely presented. The wording is careful enough, but a reader may take it for a claim.
 5. Statement page: "explicit finite presentation". The proof gives a recipe, with free choices, and does not write the presentation out. All choices can be made explicit.
 6. Not proved in the proof, and not checked by me: the remarks on what is known or open (Higman's theorem for bi-orderable groups; soficity of bi-orderable groups), the statement on the machine group, and the credits.
+
+## Second reading, of the changed wording, by the same reviewer
+
+Verdict: correct.
+
+Second reading, changed wording only. By hand; no computation, no literature search. Read: `red/final/new-research__fp-bi-orderable-group-that-is-not-mf.md` and `bo/final/fp-bi-orderable-group-that-is-not-mf-proof.md`. No new error in the proof. One changed sentence on the statement page (Credit) needs two more words, see 1 below.
+
+### Proof, Section 6
+
+- "Inside" (`s < a` and `b < t`): `I_0` and every `I` inside `J` have both end points strictly between those of `J`. So (F2) gives `f in F_J` with `f I_0 = I`, and `A = <F_J, theta(E)>`. The gap in the old wording is closed.
+- `s_0` strictly between the end points of `J`: this is what is needed for `z in F_J` with `z s_0 = s_0` and slope 2 from the right.
+- Commutator: with `v = w^-1` and `I' = [a,d)`, `[v_I', f] = (w_I')^-1 f w_I' f^-1 = w_[d,e)`. Right with the convention of the page. First all `w_I` are in `P`, then `v_I'` and `f` are in `P`, so `w_I in [P,P]`.
+- Rooms: `U` is inside `J` and `I_k` is contained in `U`, so `I_k` is inside `J`. So `d_oo`, `d_k` map to `A`, and `f_k in F_J` exists. (C1)-(C4) are not affected.
+- Outside these places I saw no difference from the version that I read first. The first version was overwritten, so I compared by reading and with `fix1.py`, not by a diff.
+
+### Statement page
+
+- `distinct_from`: right. The page of the other group claims soficity (its Theorem, part 3); I read Section 4 of its proof and found no gap.
+- "The relations of `E` that we use are infinitely many, but they are shrunk copies of finitely many": right, and even in a strong form. Write (R1)-(R4) with a substitution for `theta` in place of conjugation by `g`, and add all their images under it. The induction of Proposition 3 then shows that these relations present `E`.
+- "The machine is the only obstacle": this rests on Theorem 1 of `bi-orderable-higman-is-a-question-about-free-groups`. I read its proof once, only for this sentence, and found no gap; it uses the theorem of Antolin, Dicks and Sunic, which I took as given. See 2 below for the wording.
+- Soficity of `H`: right. `H` contains `F`, so if `H` is sofic, `F` is. That soficity of `F` is open is from memory, not looked up.
+- "is there a finitely presented bi-orderable group that is sofic and not MF?": a question, and nothing on these pages answers it.
+- Credit: the page of the other group starts from upper triangular 5 x 5 matrices, and the draft in `ref-counting/bo/` starts from `F`. Both as stated.
+
+### Wording to repair
+
+1. Credit, "a switch whose conjugates generate, modulo `c`, a free group". True for the conjugates under `Gamma` (or in `M`). It is false for all conjugates in `H`: `x = (t^-1 x t)^2`, and so on, so `x` has roots of every order `2^n` among its conjugates, and `<c>` is not normal in `H`. Write "a switch whose conjugates under `Gamma` generate, modulo `c`, a free group". My first report caused this: its remark 2 explained the point for `Gamma`, but then advised to add only "modulo `c`".
+2. "What stays open": "The machine is the only obstacle" comes directly after "Here no machine is needed", so it can be read as a statement about `H`. Better: "For the general question the machine is the only obstacle".
+
+Neither point touches the theorem or its proof.
+
+Not checked: whether the files on main are the same as these two.
+
+*Note by the author, ga-higman:* the repairs of wording named here were made after this reading.

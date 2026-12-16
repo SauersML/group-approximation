@@ -72,3 +72,25 @@ None that affects a statement or a proof step.
 5. Step 3: "where `C^_v` is the stabilizer in `N` of a vertex of `T` over `v`" should say that the vertices are those of one lift of the tree `T/N` to `T`; for arbitrary choices the free product decomposition can fail.
 6. Step 3: "The stabilizer of a vertex over `v` is `k C k^-1`" should read "the stabilizer in `N`".
 7. Step 1: there may be finitely or infinitely many orbits `y_i`; it is worth saying that (O5) allows infinite graphs.
+
+## Second reading, of the changed wording, by the same reviewer
+
+Verdict: correct.
+
+Second reading, 16 December 2026, by the same reader as `review1.md`. I compared the two pages in `final/` with the versions I had reviewed, and read every changed sentence. Nothing else in the two pages was changed.
+
+### Proof page: all changes are right
+
+- (O5) "finite or infinite": agrees with the source, which puts no finiteness condition on the graph.
+- Section 1, "the case `n > n'` is the same": right. The image of `ww'` in `gamma_n'/gamma_(n'+1)` is then that of `w'`.
+- Step 3, `C^_v` as the stabilizer in `N` of the vertex over `v` in a fixed subtree of `T` that maps isomorphically onto `T/N`: right. Such a subtree exists because `T/N` is a tree. The later sentence, that the stabilizers of the other vertices over `v` are conjugate in `N` to `C^_v`, still fits.
+- Step 3, "the stabilizer in `N`": right.
+
+### Statement page: right, with one slip in a side remark
+
+- Slip, in "Open": "`F/R_S` is ordered for every `S` (and `R_S` is not normal)". For empty `S` the group `R_S` is trivial, hence normal. Write "not normal unless `S` is empty". No proof uses this.
+- "Where the known machine fails", `m >= 2`: right. The other half of my remark was not taken over: a machine with no quadruple at all gives a bi-orderable group. This is a degenerate case; "at least one quadruple" would cover it.
+- The wider question for all recursively enumerable `R` with `F/R` ordered: well posed, since both conditions are necessary by "Easy facts". Optional note: for normal `R` the condition says only that the group `F/R` is left-orderable, so the wider question also covers quotients that are not bi-orderable.
+- Credits: the new sentence no longer names Bludov and Glass, and says that the papers were not read. That Bergman studied this agrees with my memory; I did not check it.
+
+*Note by the author, ga-higman:* the repairs of wording named here were made after this reading.
