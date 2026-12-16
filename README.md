@@ -10,10 +10,11 @@ We do not claim that the group is finitely presented. So this does not answer th
 Arzhantseva and Paunescu printed directly below Question 8.6, about finitely presented amenable
 groups, and it says nothing about the Grigorchuk group.
 
-**Status (16 December 2026).** The build is complete: commit 52a2b3bcc, Lean 4.37.0, run 49849062718 of
+**Status (16 December 2026).** The build is complete: commit 3c6690cff, Lean 4.37.0, run 49864010964 of
 the workflow `Palomar package`. Lean accepted every file, and the theorem depends only on `propext`,
-`Classical.choice` and `Quot.sound`. Later commits changed only text and the
-workflow, no Lean file. The registry's preflight has not been run. No further work on the package is planned.
+`Classical.choice` and `Quot.sound`. Lean's kernel then accepted the proofs of all 13 files other than
+`Challenge.lean` a second time (Mathlib was not checked again). Later commits changed only text. The
+registry's preflight has not been run. No further work on the package is planned.
 
 ## The question
 
@@ -60,7 +61,8 @@ statement. Differences from the printed text:
 
 `comparator-blt-question-8-6.json` names the compared theorem. The workflow `Palomar package` builds the
 package, prints the axioms of the compared theorem (only `propext`, `Classical.choice` and `Quot.sound`
-are allowed), checks every proof again in Lean's kernel (Mathlib is not checked again) and, when the commit message asks for it, runs the complete Palomar preflight.
+are allowed), checks every proof again in Lean's kernel (Mathlib is not checked again) and, when the
+commit message asks for it, runs the complete Palomar preflight.
 `BltQuestion86/ModelTests.lean` tries every definition on known examples and is not part of the
 statement.
 

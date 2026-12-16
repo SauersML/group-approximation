@@ -70,9 +70,10 @@ related_formalizations: []
 
 status:
   scope: >-
-    The build is complete (16 December 2026): commit 52a2b3bcc, Lean 4.37.0, workflow run 49849062718.
-    Lean accepted every file, and the theorem depends only on the three standard axioms. Later commits
-    changed only text. The registry's preflight has not been run.
+    The build is complete (16 December 2026): commit 3c6690cff, Lean 4.37.0, workflow run 49864010964.
+    Lean accepted every file, and the theorem depends only on the three standard axioms. Lean's kernel
+    then accepted the proofs of all 13 files other than Challenge.lean a second time; Mathlib was not
+    checked again. Later commits changed only text. The registry's preflight has not been run.
     BltQuestion86/Challenge.lean states the existence of the group with the definitions of permutation
     stability, LERF and amenability, and BltQuestion86/Solution.lean proves it from the other modules of
     the package. No other result of the paper is formalized.
