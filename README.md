@@ -11,8 +11,8 @@ groups the answer follows at once from Chiswell and Kropholler (1993).
 ## What this builds on
 
 **The question.** It was asked by V. V. Bludov and A. H. Rhemtulla in the *Kourovka Notebook*, edited by
-E. I. Khukhro and V. D. Mazurov, and again in the list of V. V. Bludov, A. M. W. Glass, V. M. Kopytov and
-N. Ya. Medvedev.
+E. I. Khukhro and V. D. Mazurov, 17th issue (2010). It is also in the list of V. V. Bludov, A. M. W. Glass,
+V. M. Kopytov and N. Ya. Medvedev, on arXiv since June 2009.
 
 **The notions.**
 
@@ -74,6 +74,9 @@ approved this package.
 
 It is also Problem 2.32 of V. V. Bludov, A. M. W. Glass, V. M. Kopytov and N. Ya. Medvedev, *Unsolved
 problems in ordered and orderable groups*, arXiv:0906.2621, page 12.
+
+**Year of the question: 2009 or earlier.** The Notebook has Problem 17.31 under the heading "Problems from the
+17th Issue (2010)". The number of the arXiv list shows that it was posted in June 2009.
 
 **The answer is no, apart from the trivial group.**
 

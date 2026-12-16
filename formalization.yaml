@@ -65,7 +65,8 @@ sources:
         role: problem-proposer
     relationship: background
     note: >-
-      "Can a soluble right-orderable group have finite quotient by the derived subgroup?"
+      "Can a soluble right-orderable group have finite quotient by the derived subgroup?" The problem stands
+      under the heading "Problems from the 17th Issue (2010)".
 
   - title: "Unsolved problems in ordered and orderable groups"
     authors: ["V. V. Bludov", "A. M. W. Glass", "V. M. Kopytov", "N. Ya. Medvedev"]
