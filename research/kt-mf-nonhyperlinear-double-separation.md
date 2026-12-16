@@ -19,5 +19,5 @@ without any subgroup-separability assumption, and makes D operator-norm
 MF. The final prerequisite, using Jihao Liu's analytic theorem and Andreas
 Thom's conditional mechanism, makes this same D nonhyperlinear. This proves
 both assertions simultaneously, not by identifying unrelated existential
-witnesses. Shulman supplies an MF completion containing D faithfully; she
+witnesses. Shulman supplies an MF completion containing D faithfully; the paper
 does not assert that the canonical trace on that completion is MF.

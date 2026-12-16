@@ -46,10 +46,12 @@ Both nodes state the operator-norm definition. I read the statements of these tw
 
 ## Small inaccuracies, none of which affects the result
 
-- The title says "Fell-absorb the regular representation". The proof uses the GNS representation of a trace and restriction of the regular representation. There is no Fell absorption.
-- The route says "norm matrix ultraproduct" where the object is the corona.
-- The route calls Theorem 10 its only outside input, but Step 4 also uses Lemma 17 of the same paper. Lemma 17 rests on a theorem of Enders and Shulman (arXiv:2403.12224) that I did not open. It can be avoided: `(A *_C A) *_C (A *_C A)` is the amalgam of four copies, and so on, so Theorem 10 alone gives `2^m` copies, and fewer copies embed.
-- The target says that `kun-thom-wreath-weak-mf` "remains open". That node records a negative answer since 2026-08-23.
+I found these in the text I reviewed. Afterwards I corrected the wording of all four in the route and the target. No step of the proof was changed.
+
+- The title said "Fell-absorb the regular representation". The proof uses the GNS representation of a trace and restriction of the regular representation. There is no Fell absorption.
+- The route said "norm matrix ultraproduct" where the object is the corona.
+- The route called Theorem 10 its only outside input, but Step 4 also uses Lemma 17 of the same paper. Lemma 17 rests on a theorem of Enders and Shulman (arXiv:2403.12224) that I did not open. It can be avoided: `(A *_C A) *_C (A *_C A)` is the amalgam of four copies, and so on, so Theorem 10 alone gives `2^m` copies, and fewer copies embed.
+- The target said that `kun-thom-wreath-weak-mf` "remains open". That node records a negative answer since 2026-08-23.
 
 ## Weakest point
 

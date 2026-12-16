@@ -63,4 +63,5 @@ The argument is about the **free-lamp amalgam**, not the commuting-lamp wreath.
 > this finite certificate is valid but stronger than the already-open weak-MF
 > problem for W.
 
-So `kun-thom-wreath-weak-mf` remains open and is not a corollary of this.
+The commuting-lamp wreath is in fact not weak MF: `kun-thom-wreath-weak-mf` was
+settled negatively on 2026-08-23.
