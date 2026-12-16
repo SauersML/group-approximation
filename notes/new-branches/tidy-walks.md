@@ -28,6 +28,12 @@ The exact statement and the proof are in `tidy-walks-through-one-ended-groups`.
 
 Suppose that you stand at a dead end at distance 1000, and that everything within distance `r` of home is closed. Through every crossing passes a straight line that is infinite in both directions. If both halves of your line run into the closed part, then you are in the middle of a straight piece whose two ends are at most `2r` apart. So you are at most `r` away from the closed part, and at most `2r` from home. So if you are further out than `2r`, one half of the line leads you away to infinity. (Going back a little may still be needed, but never more than to distance `r`.) This is an argument of Funar, Giannoudovardi and Otera. The walk goes through the layers between such closed parts, one after another. That each layer is in one piece is where the finite list of rules is used.
 
+## Dead ends that no other choice of streets removes
+
+The same group can be drawn as many cities: one may choose which short steps count as streets. For some groups this changes a lot. The lamplighter group has dead ends from which you must go back as far as you like, and with other streets they are gone. Is there a group in which no choice of streets helps? Yes, and in a natural space of groups almost every one is like this (`deep-dead-ends-for-every-generating-set`).
+
+The construction is simple. Take a crossing `x` far from home, and a large circle around it. From each point of the circle build a secret passage to a place much nearer to home, and let the passages be so irregular that they create no other short cuts. Then `x` is still far from home, but everything around it is near. So every way out of `x` leads back first. As the passages belong to the group and not to the drawing, this can be done for one choice of streets after another, each time further out.
+
 ## Open problems
 
 1. **Is there a finitely presented group with one end that has no spiral?** This asks for a finitely presented group in which one must go back arbitrarily far to leave a dead end. Brieussel and Gournay (2016) knew none. We did not search for newer examples.

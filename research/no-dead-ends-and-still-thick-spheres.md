@@ -31,7 +31,7 @@ Take any unbounded `φ`, for example `φ(n) = n^2`.
 L. Brieussel and A. Gournay, *Connectedness of spheres in Cayley graphs*, arXiv:1606.02506, section 9 (Algebra and Discrete Mathematics 26, 2018):
 
 * *Question 9.1:* "Is there a finitely generated one-ended group G which, for some generating set S, does not have connected spheres and admits a bound on the retreat depth of dead-ends?" Yes. They add that an answer "with no dead-end elements at all seems daunting to construct"; here there are none for the generators `a, t, u`.
-* *Question 9.2, first half:* "Is there a group which never has connected spheres?" Yes: `G` here, and also the amenable groups in item 5 of `tidy-walks-through-one-ended-groups`. The second half, whether a group can have unbounded retreat depth for every generating set, stays open here.
+* *Question 9.2, first half:* "Is there a group which never has connected spheres?" Yes: `G` here, and also the amenable groups in item 5 of `tidy-walks-through-one-ended-groups`. The second half, whether a group can have unbounded retreat depth for every generating set, is answered by other groups in `deep-dead-ends-for-every-generating-set`.
 * *Question 9.6, second sentence:* "Are there one-ended groups with th(n) growing faster than n+2?" Yes, for infinitely many `n`; see item 5 of `tidy-walks-through-one-ended-groups`.
 
 The numbers are those of the arXiv version, counted by us.
@@ -45,5 +45,5 @@ The numbers are those of the arXiv version, counted by us.
 ## Open problems
 
 1. Is there a group with one end for which `th(n)` is at least, say, `n^2` for *all* large `n`?
-2. The second half of Question 9.2.
+2. One group for both halves of Question 9.2 (see the attempts in `deep-dead-ends-for-every-generating-set`).
 3. The same with an amenable group. The amalgam here contains free groups.
