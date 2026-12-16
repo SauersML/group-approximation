@@ -34,6 +34,8 @@ Moreover, subgroup inheritance gives a separate hard lower bound:
 C^*(G) has LLP  ==>  C^*(F_2 x F_2) has LLP.             (LLPF)
 ```
 
+**Update (2026-12-15).** The right side of `(LLPF)` is false: `f2xf2-full-cstar-algebra-fails-llp`. So `C^*(G)` fails the LLP, and the remarks below about a possible positive theorem are superseded.
+
 The conclusion on the right of `(LLPF)` is Question 1.6 of the same 2026
 paper and remains open there.  Thus the Leavitt self-similarity, its finite
 prefix groups, and its Thompson subgroup do not put `G` inside any currently

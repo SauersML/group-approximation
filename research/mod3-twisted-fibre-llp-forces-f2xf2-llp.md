@@ -11,6 +11,8 @@ artifacts:
   - research/artifacts/sp4-mod3-twisted-fibre-f2xf2-calibration-2026-09-16.md
 ---
 
+**Update (2026-12-15).** C*(F_2 x F_2) is now known to fail the LLP (`f2xf2-full-cstar-algebra-fails-llp`), so (TF3) is false: `sp4-mod3-twisted-fibres-fail-llp`. The implication below stands.
+
 **CLAIM.**  Let `alpha` be the `mu_3`-valued multiplier of Deligne's triple
 cover `1 -> Z/3 -> E_3 -> Sp_4(Z) -> 1` (`sp4-mod3-twisted-fibres-have-llp`).
 Let `A` be `C^*(Sp_4(Z); alpha)` or `C^*(Sp_4(Z); alpha^2)`.  Let `K` be a
