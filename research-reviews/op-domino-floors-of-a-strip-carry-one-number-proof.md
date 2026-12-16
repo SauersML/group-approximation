@@ -60,15 +60,14 @@ For `k = 1` a way from rim to rim is a single vertical step, and both inequaliti
 
 ## Programs
 
-I wrote an independent program (`check.py`, next to this review). Only one of its four parts has run.
+I wrote an independent program (`check.py`, next to this review; pure Python, under one second). All four parts have run, and none found a contradiction.
 
-*Run: gluing (3.1).* For `k = 1, …, 6` the program joins cut patterns with the same number, column by column, for all pairs of patterns, both parities of the first line and all gaps up to `6k + 5` lines. Every gap of at least `k` lines was enough (for `k = 1` every gap). The page asks for `6k + 2` lines, so 3.1 agrees with this and has much room.
+- *Windows (Theorems 1 and 2).* All floors of a window of `m` columns, with dominoes that may stick out at both sides, for `k = 1` (`m = 1, 6`), `k = 2` (`m = 1, 2, 3, 5`), `k = 3` (`m = 1, 2, 3, 4`) and `k = 4` (`m = 1, 2, 3`; 171 floors for `m = 3`). The number is the same at every cut and lies between 0 and `k`. From each floor with a hole outside at one end, all states were found that can be reached. For white and for black holes these are exactly the floors with the same number if the hole ends at the same side, and exactly those with the number changed by 1, with the predicted sign, if it ends at the other side; from the extreme numbers a hole cannot enter at the side where this would leave the range from 0 to `k`.
+- *`μ`,* computed from the words of the claim, against `n(M') − n(M)` at the right end and `n(M) − n(M')` at the left end: 1000 random pairs of windows with 4 columns for each of `k = 1, 2, 3`, at every inner cut. Always equal.
+- *2.1.* 140 random floors with a white hole in long pieces (`k = 1, …, 5`, 42 to 120 columns): every white cell at most 6 columns away from the hole was reached each time.
+- *3.1.* For `k = 1, …, 6`, all pairs of cut patterns with the same number, both parities of the first line and all gaps up to `6k + 5` lines: every gap of at least `k` lines was enough (for `k = 1` every gap). The page asks for `6k + 2` lines, so there is much room.
 
-*Not run yet* (no turn on the machine). These parts were never executed, so they may still contain errors, and nothing in this review rests on them:
-
-- windows of up to 6 columns for `k = 1, …, 4` with dominoes that stick out: whether the number is the same at every cut, and whether a white or black hole that enters from one side can produce exactly the floors of the window that Theorem 2 predicts;
-- `μ` at both ends, computed from the words of the claim, against `n(M') − n(M)`;
-- 2.1: random floors with a white hole in long pieces for `k = 1, …, 5`: whether every white cell near the hole can be reached.
+What this does not show: a window does not see whether two floors differ far out, so the difference between 1 and 2 passages for equal numbers, and the constant `c(k)`, were checked only by hand. The same holds for Theorem 3 on other boards than strips. The verdict rests on the reading by hand.
 
 ## The weakest point
 
