@@ -2,12 +2,14 @@
 rg: 2
 id: sofic-groups-without-ergodic-centralizer
 kind: claim
-title: There is a finitely generated sofic group for which no sofic embedding has an ergodic centralizer, which refutes a conjecture of Hayes and Kunnawalkam Elayavalli and answers a question of Kerr and Li
+title: "From a theorem of Alekseev and Thom: there is a finitely generated sofic group for which no sofic embedding has an ergodic centralizer, which refutes a conjecture of Hayes and Kunnawalkam Elayavalli and answers a question of Kerr and Li"
 distinct_from:
   kazhdan-ergodic-sofic-centralizer-forces-lef: that is the theorem of Alekseev and Thom for groups with property (T); this extends it to ascending HNN extensions of such groups, where sofic groups that are not LEF are easy to find.
   fp-sofic-kazhdan-group-not-residually-finite: that asks for a sofic group that has property (T) itself; the group here maps onto Z.
   simple-kazhdan-lef-group-from-minimal-subshift: that is about the group EL_3(R) itself, which is LEF; here it is the base of an extension that is not LEF.
 ---
+**What is new, in short.** This rests on Theorem 3.1 of Alekseev and Thom (arXiv:2608.05362, August 2026, a preprint) and is about a page from it. Their theorem is about groups with property (T); our proof carries it over to a group that maps onto `Z`. We do not have a sofic group with property (T) that is not LEF, which would answer the question at once.
+
 A sofic embedding of a countable group `G` is an injective homomorphism `π` from `G` to a metric ultraproduct `∏_U Sym(X_n)` of finite symmetric groups such that `π(g)` moves almost every point when `g ≠ 1`. The ultraproduct acts on the Loeb space, the ultraproduct of the finite probability spaces `X_n`. The *centralizer* of `π` is the group of all elements of `∏_U Sym(X_n)` that commute with `π(G)`. It is *ergodic* if every measurable set that it preserves up to null sets has measure 0 or 1. In words: the finite models of `G` have so many approximate symmetries that all places in them look alike.
 
 A group is *LEF* if each finite piece of its multiplication table occurs in a finite group.
@@ -45,5 +47,9 @@ A group is *LEF* if each finite piece of its multiplication table occurs in a fi
 - **Extreme points.** Păunescu's space of sofic embeddings has a convex structure, and he writes (arXiv:1402.5688, Observation 4.9): "The existence of extreme points for any sofic group remains however an open question." An ergodic centralizer gives an extreme point (arXiv:1112.2195, Theorem 2.10), but there are extreme points without one: for the free group `F_2`, an `n`-cycle and a random permutation give an embedding that is an expander, hence an extreme point, and whose centralizer is trivial (Munteanu and Păunescu, arXiv:2107.01236, Propositions 5.4, 5.6, 5.13 and 7.4). So Theorem 2 does not settle his question. It was settled afterwards, with the same group, in `sofic-group-without-extreme-sofic-embeddings`: no sofic embedding of `G` is an extreme point.
 - A shorter proof and a finitely presented example are thinkable; we do not continue this.
 - Whether the theorem of Hayes and Kunnawalkam Elayavalli on sofic embeddings that are not conjugate by automorphisms holds for all nonamenable sofic groups. They derive it from the conjecture; that way is closed, the statement is not refuted.
+
+## Attempts
+
+- *Earlier wording.* Until 16 December 2026 this page had the title "There is a finitely generated sofic group for which no sofic embedding has an ergodic centralizer, which refutes a conjecture of Hayes and Kunnawalkam Elayavalli and answers a question of Kerr and Li". It named the share of Alekseev and Thom only further down. It was made narrower after a check of what was in print.
 
 Route: `sofic-groups-without-ergodic-centralizer-proof`.
