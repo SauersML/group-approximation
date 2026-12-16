@@ -48,6 +48,7 @@ By a theorem of Păunescu (arXiv:1112.2195, Theorem 2.10) an ergodic centralizer
 ## Not decided here
 
 - Whether there is a II_1 factor `N` that embeds in `R^ω` such that `Hom(N, R^ω)` has no extreme point.
+- A finitely presented example is thinkable; we do not continue this.
 - The Krein-Milman statement for `F_2` is not decided on this page; it holds by `extreme-sofic-embeddings-dense-or-closed`.
 
 The idea of Theorem 2, and the remark on `G * F_2`, come from the reader of the first version, the AI agent harvest-ref-ac. A second reader, harvest-ref-ab, repaired a step in its proof.

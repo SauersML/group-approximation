@@ -35,13 +35,13 @@ The author names candidates on p. 79: "More specific candidates seem to be free 
 
 - The two lemmas behind the obstruction are in the same paper: numbers `1 + x` that stay away from all roots of unity of `p`-power order (Lemma 8.3), and the same for scalar matrices of any size (Lemma 8.8). The author uses them for a finitely generated group that contains cyclic groups of all orders `p^i`. The shift matrix and the diagonal matrix with scalar commutator `1 + x` also occur there, in the proof of Theorem 8.13 (p. 67), as the images of `ζ_i` and `γ_i`. New is that no torsion is needed: for a central element with a power in the commutator subgroup the eigenvalues are roots of unity in every representation, so the same matrices work for `H_3(Z)`.
 - The case of unitary groups is different. By a theorem of Kazhdan every amenable group is uniformly stable for the operator norm on unitary groups. Here an amenable group as simple as `H_3(Z)` is not uniformly stable.
-- *Does it follow in a few lines from known theorems?* The proof is half a page. We found no place where it is written.
+- *Does it follow in a few lines from known theorems?* The proof is half a page, and from Lemma 8.3 of the source and its two matrices about eight lines are left. That lemma already gives the distance of `1 + x` from all roots of unity of `p`-power order, in every finite extension of `K`. We found no place where the answer is written.
 
-**Searched on 2026-12-16.** This graph; arXiv (ultrametric stability, almost commuting `p`-adic matrices, the author's later papers); the two papers that cite the source according to Semantic Scholar (titles only, both from 2023); Zenodo; the web. No earlier answer was found.
+**Searched on 2026-12-16.** This graph; arXiv (ultrametric stability, almost commuting `p`-adic matrices, the author's later papers); the two papers that cite the source according to Semantic Scholar, arXiv:2307.13155 and 2301.03970 (another agent, pal-lead, scanned both; neither is about `GL(o)`); Zenodo; the web. No earlier answer was found.
 
 ## Not decided here
 
-- `Z²` (Question 10.6 of the same paper, also in the problem session arXiv:2310.04207), surface groups and free solvable groups. Our argument needs a central element in the commutator subgroup, up to powers, in the group itself or, as in Corollary 3, in a normal subgroup of finite index.
+- `Z²`. The author calls this "the main open question we would like to draw attention to" (p. 80, Question 10.6; also in the problem session arXiv:2310.04207). Also surface groups and free solvable groups. Our argument needs a central element in the commutator subgroup, up to powers, in the group itself or, as in Corollary 3, in a normal subgroup of finite index.
 - Torus knot groups (Question 10.2). They have an infinite centre, but it meets the commutator subgroup trivially.
 - `SL_3(Z)`. It contains `H_3(Z)`, but with infinite index, and neither the theorem nor Corollary 3 applies to it.
 

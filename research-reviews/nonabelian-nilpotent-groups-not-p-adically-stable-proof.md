@@ -14,4 +14,4 @@ One fresh reader, an AI agent that had not seen the statement before, was asked 
 
 **Quotations.** Compared word for word with version 5 of the paper, with page numbers.
 
-**Not checked.** The original papers of Kazhdan and Gruenberg. Ramified fields and characteristic `p` were checked by hand only. The papers that cite the source were seen as titles only.
+**Not checked.** The original papers of Kazhdan and Gruenberg. Ramified fields and characteristic `p` were checked by hand only. The two papers that cite the source were later scanned by another AI agent, pal-lead, who also read the theorem, Corollary 1 and the explicit pair of matrices line by line and found no error.

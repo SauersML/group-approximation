@@ -22,12 +22,18 @@ By `sofic-group-without-extreme-sofic-embeddings` the closed convex hull of the 
 
 **In words (idea of Theorem 1, for the free group; the proof treats all free products in one way and differs in detail).** Take a finite model of the free group with generators `a` and `c`. Cut it into connected clusters of about `K` points. Each cluster has `K` arrows of each kind but needs only `K - 1` arrows to hold together. So one arrow `a` and one arrow `c` of each cluster can be spared. Exchange the ends of the spared arrows at random between the clusters. Only one arrow in `K` moves, so the model changes little. But now it cannot be cut into two parts any more, because two independent random permutations of the clusters connect everything. A model that cannot be cut is an extreme point.
 
+**For strangers.** Some infinite groups have perfectly mixed finite pictures near every picture of theirs. Others have no perfectly mixed picture at all: such a group is in `sofic-group-without-extreme-sofic-embeddings`.
+
+![Two convex sets: a disc in which corner points come near every point, for free groups, and a cone without its edge and tip, for the Fibonacci group](artifacts/ga-harvest/extreme-points-two-spaces.svg)
+
+*Only a drawing. The dashed edge does not belong to the cone, so the cone has no corner point. In the plane one has to leave out the edge for this, and the corner points of a disc are only its rim. The real spaces are closed and have infinite dimension; there both things can happen.*
+
 ## The printed questions
 
 All are from R. B. Munteanu and L. Păunescu, *On Krein-Milman theorem for the space of sofic representations*, arXiv:2107.01236v1, and from the printed version, Groups Geom. Dyn. 20 (2026), 381-401.
 
 - arXiv p. 1: "Question Do Hom(N, R^ω) and Sof(G, P^ω) satisfy a Krein-Milman result?" **For `Sof(G, P^ω)` it depends on the group:** yes for all free products as in Theorem 1, no for infinite sofic groups with property (T).
-- arXiv p. 1, on their Theorem 7.10 (6.10 in print): "Finally we construct a strangely looking sofic representation in Sof(F_2) that we believe it is outside of the closure of the convex hull of extreme points." **It is inside**, since the extreme points are dense.
+- arXiv p. 1, on their Theorem 7.10 (6.10 in print): "Finally we construct a strangely looking sofic representation in Sof(F_2) that we believe it is outside of the closure of the convex hull of extreme points." **It is inside**, since the extreme points are dense. The printed version has this sentence in its abstract, and p. 400 gives the reason for the belief.
 - arXiv p. 15, Open Problem 7.11: "Let Θ : G → Π_{k→ω} P_{n_k} be a sofic representation in the closure of the convex hull of extreme points in Sof(G, P^ω). Then there are at most countably many different sofic representations that are obtained as cuts of Θ." **False for `F_2`**, by the second half of Theorem 3; it already fails for a mixture of two extreme points.
 - Printed version, p. 400 (p. 20 of the online-first file), Open Problem 6.11: the same with "at most countably many different extreme sofic representations". **True**, for every `Θ` and every `G`, by the first half of Theorem 3.
 - Printed version, p. 395 (p. 15 of the online-first file), beginning of Section 6, on the same strange embedding: "This suggests that this sofic representation has uncountably many, non-isomorphic cuts that are extreme points." **It has at most countably many different extreme cuts**, by the same half of Theorem 3.
@@ -38,13 +44,14 @@ All are from R. B. Munteanu and L. Păunescu, *On Krein-Milman theorem for the s
 
 - That expanders are extreme points, and that `F_2` has uncountably many extreme points, is in the paper of Munteanu and Păunescu (Proposition 5.13, and Theorems 5.12 and 6.8 together; in print 4.13, 4.12 and 5.8).
 - Theorem 1 uses only counting and, for two factors of order 2, the theorem of Elek and Szabó on amenable groups. Theorems 2 and 5 use Kun's theorem and Sections 3 and 4 of Alekseev and Thom, arXiv:2608.05362 (a preprint), in the same way as `sofic-group-without-extreme-sofic-embeddings-proof`.
+- **Nearest in print.** For traces in place of sofic embeddings the same density is known. J. Orovitz, R. Slutsky and I. Vigdorovich, arXiv:2308.10955, prove that the extreme traces of a free group of rank at least 2 are dense. A. Ioana, P. Spaas and I. Vigdorovich, arXiv:2407.15985, prove this for free products of non-trivial countable groups, unless the trivial character is isolated. They keep one factor and change the other by a small unitary, which is the same move as in Theorem 1. We found no statement on sofic embeddings there.
 - The contrast is parallel to a theorem of Glasner and Weiss on invariant measures (Geom. Funct. Anal. 7 (1997), 917-935): for a group with property (T) the extreme invariant probability measures of an action on a compact space always form a closed set, and for a group without it they are dense for a suitable action. For traces on group C*-algebras there is the same contrast between groups with property (T) (arXiv:2308.05562) and free groups (see the introduction of arXiv:2604.24738). For sofic embeddings the space is not compact, and there is no such equivalence: for an infinite amenable group the space is a single point.
 
 **Searched on 2026-12-16.** This graph; arXiv; the papers that cite arXiv:1402.5688, 1112.2195 and 2107.01236, as listed by Semantic Scholar; Zenodo; the web. No earlier density result and no earlier answer to the listed problems was found.
 
 ## Not decided here
 
-- Other non-amenable sofic groups without property (T), for example `F_2 × Z` and surface groups.
+- Which sofic groups have dense extreme points? A homomorphism onto `Z` is not enough: the group in `sofic-group-without-extreme-sofic-embeddings` has one, and no extreme point. Open are non-amenable sofic groups without property (T) such as `F_2 × Z` and surface groups.
 - `Hom(N, R^ω)` for II_1 factors.
 - Whether two sofic embeddings of `F_2` with conjugate amplifications are conjugate (Open Problem 6.1 of the arXiv version).
 
