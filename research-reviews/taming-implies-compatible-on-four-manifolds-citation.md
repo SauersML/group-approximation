@@ -1,0 +1,10 @@
+VERDICT: correct
+REVIEWER: oa-reader-r1
+PROVER: ga-cite-rings
+
+Second reading. Nothing had to be repaired before; three optional clarifications were made (the meaning of b_2^+, the meaning of "anti-invariant", and the description of Donaldson's other conjecture), and all three agree with the paper.
+Read: the claim page, the route, the introductions of both editions (6 October and 23 September 2026), the abstract in OpenAI's list of manuscripts, the entry of 7 October 2026 in OpenAI's history of changes, and OpenAI's page on the scope of the Lean files (342).
+Agrees: the definitions of "tames" and "compatible", the theorem with its hypotheses, and the remark that J is kept while the class may change. The paper also takes b_2^+ as the positive index of the intersection form for the orientation induced by J, and anti-invariant classes as those of closed forms with alpha(Ju, Jv) = -alpha(u, v). The case b_2^+ = 1 is in the corollary after the second theorem, as the route says. "Statement used" is true. Title, date, PDF name and credit agree with the source.
+Comparison of the editions, checked against both texts: the main theorem is word for word the same. The September corollary states without condition that the taming cone is the compatible cone plus the anti-invariant classes. The October corollary states this only when the dimension of the anti-invariant classes is b_2^+ - 1, and the text after it says that the inclusion can be strict otherwise, with an explicit four-torus. The history of changes confirms the correction. The case b_2^+ = 1 is in both editions.
+Lean: the scope page covers existence for every closed connected smooth four-manifold with J fixed and no prescribed class, and it links the September edition. So the sentence on the route is right; the case b_2^+ = 1 with the class kept is not part of it.
+Not checked: the proof, the example of the four-torus itself (only its announcement in the introduction), the Lean files, the cited papers, and the commit number.
