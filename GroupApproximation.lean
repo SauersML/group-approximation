@@ -5346,6 +5346,10 @@ import GroupApproximation.CoInduction.PingPong
 import GroupApproximation.CoInduction.Statement
 import GroupApproximation.CoInduction.Trig
 import GroupApproximation.CoInduction.Walsh
+import GroupApproximation.CoRecursive.Lamps
+import GroupApproximation.CoRecursive.Machine
+import GroupApproximation.CoRecursive.Main
+import GroupApproximation.CoRecursive.Statement
 import GroupApproximation.Contracting.Answer
 import GroupApproximation.Contracting.Average
 import GroupApproximation.Contracting.Calm
