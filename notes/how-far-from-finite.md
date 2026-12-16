@@ -22,9 +22,9 @@ Let `Y` be the tree in which each place has three neighbours.
 
 - *With pieces* one can come as close to the share `2^(-r)` as one likes, but not above it: the number of places at least doubles with each step away from the deceived ones.
 - *With all finite networks* everybody can be deceived. There are large networks in which each place has three neighbours and which have no short cycles. From each place they look like the tree. So the share is 1 for every `r`.
-- *With planar networks?* A planar network can have cycles, and cycles save places. For small distances this helps: in a large piece of the hexagonal grid nearly every place looks up to distance 2 as in the tree. But not for long. **Theorem.** *The best share is again `2^(-r)`, up to a factor that is at most `2 r^1.5`.*
+- *With planar networks?* A planar network can have cycles, and cycles save places. For small distances this helps: in a large piece of the hexagonal grid nearly every place looks up to distance 2 as in the tree. But not for long. **Theorem.** *The best share is again `2^(-r)`, up to a constant factor: it is never more than `900 * 2^(-r)`.* (The factor is also at most `2 r^1.5`, which is better up to `r = 58`.)
 
-*Why.* Take the deceived places and everything near them. There are no short cycles there. But a planar network without short cycles has hardly more connections than places (this is Euler's formula). The deceived places have three neighbours each, so there are many connections. So there must be nearly twice as many places one step further out, and so on. The whole proof is half a page.
+*Why.* Take the deceived places and everything near them. There are no short cycles there. But a planar network without short cycles has hardly more connections than places (this is Euler's formula). The deceived places have three neighbours each, so there are many connections. So there must be nearly twice as many places one step further out, and so on. This gives the factor `2 r^1.5` in half a page. For the constant factor one looks more closely: a cycle near the outside must reach far inside, where there are few places, so there are very few such cycles ([statement](../research/cycles-help-planar-networks-by-a-constant-factor.md), [proof](../research/cycles-help-planar-networks-by-a-constant-factor-proof.md)).
 
 The same holds in general, with another proof. **Theorem.** *Let `Y` be any infinite network in which all places look alike. Take any family of finite networks that can be cut into small parts by removing few connections, and that contains with each network also its parts. Then the share of deceived places falls at the same exponential rate as for pieces of `Y`, or it is 0 from some distance on.* There is nothing between. For the network of a free group, or of any hyperbolic group ([all triangles are thin](thin-triangles.md)), this rate is exactly the growth rate `v` of the network: there are about `e^(v r)` places up to the distance `r`, and the best share falls about like `e^(-v r)`. For example, for the network of eight-gons with eight at each corner (the group of a closed surface with two holes; this network is planar) the best share of a planar network falls by a factor of about 6.98 with each step. (This is the growth found by J. Cannon, the largest solution of `x^4 - 6x^3 - 6x^2 - 6x + 1 = 0`.)
 
@@ -59,7 +59,7 @@ Finite networks with such weights were introduced by G. Elek ([arXiv:1908.10170]
 
 - For all finite worlds we know no value of `delta` or `F` that is not 0. For planar worlds, and the other families above, we know `delta` for all hyperbolic groups: it is `v` if the family contains all pieces, and infinite otherwise.
 - For families that cannot be cut into small parts we have no formula for the speed in terms of the price for cutting.
-- What is the right power of `r` for planar networks and the tree?
+- What is the best constant for planar networks and the tree? Does the best share times `2^r` have a limit?
 
 ## Where the proofs are, and who has checked them
 
