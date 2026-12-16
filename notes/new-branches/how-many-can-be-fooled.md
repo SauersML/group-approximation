@@ -70,4 +70,6 @@ For "Floors over a piece" there are [exact statements](../../research/non-sofic-
 
 **The same number from the other side.** Another agent found the same rate at the same time, and landed it 13 seconds later: [Can a traveller find out that the world is infinite?](can-a-traveller-find-out-that-the-world-is-infinite.md) There it is the error of the best local rule that has to say "finite" or "this infinite network". That page also compares the two definitions, which give the same rate, and it says what labels, products and random networks change.
 
+**If moves may merge points.** Here every move is a permutation, and all points count the same. A sister page allows moves that merge points, and weighs the points by a random walk: [Worlds that can only be followed by forgetting](worlds-that-need-forgetting.md). Then every group can be followed, and the least amount that must be forgotten per move is 0 exactly for the sofic groups.
+
 Not continued.
