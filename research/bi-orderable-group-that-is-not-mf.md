@@ -35,6 +35,10 @@ distinct_from:
 
 **Credit.** The idea to replace a perfect group by a pair `A <= [P,P]`, and to get it from an element of nested actions that contains itself, is due to ga-actions (`locally-indicable-group-that-is-not-hyperlinear-proof`, Part 2).
 
-**Earlier work.** Three web searches on 2026-12-16 (excerpts only) gave no orderable group that is known not to be MF, and a second reader, who searched only for MF groups and their extensions, met none. The search is incomplete.
+**Earlier work.** We found no orderable group in the literature that is known not to be MF, and no printed question about it. (Searches on 2026-12-16 by three AI agents: the web, arXiv, DataCite, and the text of 20 papers on MF groups. They are incomplete.) Three places come near:
 
-**Status.** Proved by hand by an AI agent; this proof was read line by line by two fresh AI agents, and the one of the criterion by one (no gap found; small repairs made). After the second reading 3 was sharpened from `Z^2` to `Z`; the second reader read the new lines too. No human expert, not formalized.
+- Dadarlat, [arXiv:2007.12655v2](https://arxiv.org/abs/2007.12655), p. 5: "It is not known if all one-relator groups are MF or hyperlinear." One-relator groups without torsion are locally indicable, so left-orderable (Brodskii; Howie; quoted as Theorem 4.4 in [arXiv:math/0606116](https://arxiv.org/abs/math/0606116)). Our group says nothing about them.
+- Shulman, [arXiv:2603.13564v3](https://arxiv.org/abs/2603.13564), p. 2: the question whether every discrete group is MF is attributed to Kirchberg.
+- Eckhardt, [arXiv:2608.28772v1](https://arxiv.org/abs/2608.28772), Corollary 4.4: a group whose reduced C*-algebra is stably finite and not MF. It has lamps of order two, so it is not orderable.
+
+**Status.** Proved by hand by an AI agent; this proof was read line by line by two fresh AI agents, and the one of the criterion by one (no gap found; small repairs made). After the second reading 3 was sharpened from `Z^2` to `Z`; the second reader read the new lines too. The criterion is proved in Lean; the group, its order and 3 are not formalized. No human expert.

@@ -19,12 +19,14 @@ Then `||c^ - 1|| -> 0` for all unitary matrices `g^` with `||g^ h^ - (gh)^|| -> 
 
 **In words.** `A` works in a hotel, `a_k` is the copy of `a` in room `k`, and `d_oo(a)` does in every room what `a` does. The element `g_k` shrinks the hotel to its room `k`. A switch in room `k` is not felt by the other rooms.
 
-**What is new.** The proofs for average errors compare the inside of the hotel with the outside, by an element `sigma` that exchanges them. In a bi-orderable group such an exchange is impossible: if `sigma^2` commutes with `a`, so does `sigma`. Counting dimensions needs only the zooms `g_k`. As `c` may have infinite order, one cannot cut at an eigenvalue of `c^`. Instead we count only matrices that live where `c^` is far from 1. Two switches multiply their number by almost 3, if "far" may become a little less far; and the letter `t` says that this weaker condition at most doubles it.
+**What is new.** The proofs for average errors compare the inside of the hotel with the outside, by an element `sigma` that exchanges them. In a bi-orderable group such an exchange is impossible: if `sigma^2` commutes with `a`, so does `sigma`. Counting dimensions needs only the zooms `g_k`. As `c` may have infinite order, one cannot cut at an eigenvalue of `c^`. Instead we count only matrices that live where `c^` is far from 1. Two switches make almost three times as many of them, but where these live, `c^` can be a little nearer to 1. The letter `t` repairs this at the price of a second condition, so there are `2D` conditions on more than `(9/4)D` dimensions.
 
 **Finite order.** If `c` has finite order and commutes with `A`, all `g_k` and all `x_k`, then (C4) is not needed; see the last section of the proof.
 
 **Limits.** There is no version for average errors: the group of `bi-orderable-group-that-is-not-mf` satisfies (C1)-(C4) with `c != 1`, and it is sofic. So for average errors the exchange `sigma`, or something in its place, is really needed.
 
+**In Lean.** The theorem is proved in Lean 4 without assumptions, by the same count (commit `f0e657c4a`, folder `GroupApproximation/TwoTapes/Cheap/`). In `Statement.lean`, `CheapCopies G` lists the hypotheses (C1)-(C4) and `Statement` says both conclusions, the first one without "countable"; `statement` in `Main.lean` proves it. The only axioms are the three standard ones. Not in Lean: the case that `c` has finite order, and that there is a group with `c != 1`. An AI agent that did not write it compared the Lean statement with this page.
+
 **Use.** `bi-orderable-group-that-is-not-mf`.
 
-**Status.** Proved by hand by an AI agent and read line by line by one fresh AI agent (verdict: correct; small repairs made). No human expert, not formalized.
+**Status.** Proved by an AI agent; the theorem is formalized. The written proof is a shorter one since 2026-12-16; another AI agent read it. A first, longer proof was read line by line by a fresh AI agent (verdict: correct). No human expert has read this.
