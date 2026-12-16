@@ -13,12 +13,12 @@ r_i = [tⁱa_1t⁻ⁱ, a_2] · [tⁱa_3t⁻ⁱ, a_4], i = 1, 2, 3, …
 1. There is a bounded class α in H²(G; ℝ) that is not in the ℝ-linear span of the integral classes.
 2. For every n ≥ 4 there is a finitely generated group with a bounded class in Hⁿ( · ; ℝ) that is not in the ℝ-linear span of the integral classes. For every n ≥ 2 there is a countable group with this property.
 
-**The question it answers.** R. Frigerio and A. Sisto, *Central extensions and bounded cohomology*, Annales Henri Lebesgue 6 (2023), 225–258, [arXiv 2003.01146](https://arxiv.org/abs/2003.01146), Question 1.16 (Question 16 in the arXiv version):
+**The question it answers.** R. Frigerio and A. Sisto, *Central extensions and bounded cohomology*, Annales Henri Lebesgue 6 (2023), 225–258, [arXiv 2003.01146](https://arxiv.org/abs/2003.01146), Question 1.16 on page 231 (Question 16 in the arXiv version):
 
 - (1) Does every bounded class in Hⁿ(G; ℝ) belong to the ℝ-linear span of the integral bounded classes?
 - (2) Does every weakly bounded class in Hⁿ(G; ℝ) belong to the ℝ-linear span of the weakly bounded integral classes?
 
-Both answers are no, already for n = 2 and a finitely generated group. The class α is bounded, and it is not even in the span of all integral classes.
+Both answers are no, already for n = 2 and a finitely generated group. **Finitely presented groups: open.** Our group G is not finitely presented, because H_2(G; ℚ) has infinite dimension: with finitely many classes c_i up to linear dependence the values of α could not be linearly independent over ℚ. The class α is bounded, and it is not even in the span of all integral classes.
 
 **Idea.** Each relator r_i is the image of a closed surface of genus two, so it gives a homology class c_i. For every m there is a homomorphism from G to a wreath product of a surface group with ℤ/m. It sees the surface c_i if m divides i, and otherwise it does not see it at all. This gives for every m a bounded class with the value 1 on c_i for m | i and the value 0 for the other i. An infinite sum of these classes with small coefficients is still bounded. Its values on c_1, c_2, … can be made linearly independent over ℚ. A finite real combination of integral classes cannot have such values.
 
