@@ -14,14 +14,14 @@ You need linear algebra and the definition of a group. Where a chapter needs mor
 
 | | Chapter | Question | Status |
 |---|---|---|---|
-| 1 | [What it means to imitate](01-what-imitation-means.md) | What is a finite imitation, and what was it good for? | ready |
+| 1 | What it means to imitate | What is a finite imitation, and what was it good for? | in preparation |
 | 2 | [Why imitation fails](02-why-imitation-fails.md) | What stops a finite system? | ready |
-| 3 | [Paradox and cheap copying](03-paradox-and-cheap-copying.md) | Which two abilities can a finite system not have together? | ready |
-| 4 | [Living without finite models](04-living-without-finite-models.md) | Which theorems survive, and what replaces the models? | ready |
-| 5 | [How far from imitable?](05-how-far-from-imitable.md) | If finite systems are not enough, what else is needed? | ready |
-| 6 | [Forced elements](06-forced-elements.md) | What do finite systems know that no word says? | ready |
-| 7 | [Laws of finiteness](07-laws-of-finiteness.md) | Which laws hold for matrices of every size and fail beyond? | ready |
-| 8 | [Computing with such groups](08-computing-with-such-groups.md) | What can a program decide? | ready |
+| 3 | Paradox and cheap copying | Which two abilities can a finite system not have together? | in preparation |
+| 4 | Living without finite models | Which theorems survive, and what replaces the models? | in preparation |
+| 5 | How far from imitable? | If finite systems are not enough, what else is needed? | in preparation |
+| 6 | Forced elements | What do finite systems know that no word says? | in preparation |
+| 7 | Laws of finiteness | Which laws hold for matrices of every size and fail beyond? | in preparation |
+| 8 | Computing with such groups | What can a program decide? | in preparation |
 | 9 | [Forty open problems](09-forty-open-problems.md) | Where to start? | ready |
 
 ## How far you can trust a statement

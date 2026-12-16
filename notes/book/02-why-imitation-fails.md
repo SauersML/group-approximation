@@ -120,7 +120,7 @@ A proof of this kind must fail for groups that *can* be imitated. It is a good h
 | Lamps along a line, with the shift | No rooms. A long circle of lamps is a good imitation |
 | Groups in which every move is seen in some finite quotient | By Theorem 2.1 they cannot contain such moves with $c \ne 1$ |
 | Amenable groups | Every set of positions has a share between 0 and 1 that the moves do not change. Everything has share 1, and shares of separate sets add up. In a hotel all rooms have the same share, and there are infinitely many, so this share is 0. But all the other rooms together have the same share as room 0, and then everything has share 0 |
-| Thompson's group $V$ | It has rooms and a mirror. But $N$ copies cost at least $N$ letters, so Lemma 2.3 gives nothing **[written here]**. See [Chapter 3](03-paradox-and-cheap-copying.md) |
+| Thompson's group $V$ | It has rooms and a mirror. But $N$ copies cost at least $N$ letters, so Lemma 2.3 gives nothing **[written here]**. See Chapter 3 |
 | The lamp group acting on its own infinite Hilbert space | Everything works except Theorem 2.4. There are finer and finer paintings, and none that is its own view |
 
 The remarks of the [paper](../short-proof/lamps.pdf) say more about the first row and the last.
@@ -176,7 +176,7 @@ Size is one price of a mistake. Another is distance: how far is a nearly right i
 
 ## What we do not know
 
-- **A small test.** By a general argument (first remark of the paper) finitely many products and one fixed error already show that the lamp group cannot be imitated. Nobody has written down such a list with a good error. An explicit short list would be a test that finite quantum systems fail and infinite ones pass.
+- **A small test.** By a general argument (first remark of the paper) finitely many products and one fixed error already show that the lamp group cannot be imitated. Nobody has written down such a list with a good error. For a variant of the lamp group a first number is known: if unitary matrices of any size satisfy all relations of length at most 1300 with an error of at most $e$, then they move the sign move $c$ by at most $10^{64} e$ **[written here]** ([page](../../research/explicit-forcing-constant-for-one-hidden-word.md)). So an error below $10^{-64}$ is enough, but this is far from practical, and the list is far too long to write out. An explicit short list would be a test that finite quantum systems fail and infinite ones pass.
 - **A number in the place of a painting.** It would be simpler to give each list one number that says how fine it is, and to take the list with the largest number. For entropy this fails: a small change of a list can change its entropy by an amount that grows with the size of the matrices. Is there such a number? (The fair game of the earlier version avoids the painting, but it is not such a number.) (More failed shortcuts are in the [attempts table](../short-proof/README.md).)
 - **One idea or many?** As far as we can see, every known proof that a group cannot be imitated uses cheap copying, or a strong form of rigidity, or (for permutations) counting dimensions over a finite field ([page](../new-branches/only-two-reasons.md)). Is there a fourth reason?
 - **Patient liars.** Is there a group with rooms, as in the theorem, in which there are liars for every $\varepsilon > 0$? The lamp group is not one: there no liar has a very small error.
