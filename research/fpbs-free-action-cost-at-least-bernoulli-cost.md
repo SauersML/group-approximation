@@ -3,6 +3,8 @@ rg: 2
 id: fpbs-free-action-cost-at-least-bernoulli-cost
 kind: claim
 title: Every free action of a finitely generated group has cost at least its Bernoulli cost
+refuted_by:
+  - fpbs-rank-100-amalgam-has-no-fixed-price
 artifacts:
   - research/artifacts/fpbs/docs/isoperimetric-test-descent.md
   - research/artifacts/fpbs/docs/relative-cycle-iteration.md
@@ -12,7 +14,9 @@ artifacts:
   - research/artifacts/fpbs/responses/55_0909-215618.md
 ---
 
-**OPEN.** For every infinite finitely generated group, every free p.m.p. action a and a nontrivial Bernoulli shift b, prove C(a) >= C(b). With Abert-Weiss maximality, which supplies C(a) <= C(b), this is the missing half of fixed price in the finitely generated case. The comparison has already been sharpened to C(a x b) = C(a) <= C(b), so the whole question is the projection a x b -> b, which forgets the entire a-process.
+**REFUTED (2026-12-15)** by `fpbs-rank-100-amalgam-has-no-fixed-price`: that finitely generated group has a free action of cost below its Bernoulli cost. The text below was written while this was open.
+
+**Statement (false).** For every infinite finitely generated group, every free p.m.p. action a and a nontrivial Bernoulli shift b, prove C(a) >= C(b). With Abert-Weiss maximality, which supplies C(a) <= C(b), this is the missing half of fixed price in the finitely generated case. The comparison has already been sharpened to C(a x b) = C(a) <= C(b), so the whole question is the projection a x b -> b, which forgets the entire a-process.
 
 ## Attempts
 

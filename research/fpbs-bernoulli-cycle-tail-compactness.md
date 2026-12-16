@@ -3,6 +3,8 @@ rg: 2
 id: fpbs-bernoulli-cycle-tail-compactness
 kind: claim
 title: Bernoulli cost minimizers have tight finite-cycle dimension
+refuted_by:
+  - fpbs-rank-100-amalgam-has-no-fixed-price
 artifacts:
   - research/artifacts/fpbs/docs/cost-cycle-structure.md
   - research/artifacts/fpbs/docs/cycle-tail-hodge-gap-dictionary.md
@@ -12,7 +14,10 @@ distinct_from:
   fpbs-graphing-cost-betti-cycle-dimension-identity: that proves the identity and a conditional equivalence; this asserts the unproved existence of compact near-minimizing sequences for all finitely generated groups
 ---
 
-**OPEN.** For every infinite finitely generated group Gamma, its free
+**REFUTED (2026-12-15)** by `fpbs-rank-100-amalgam-has-no-fixed-price`. As noted below, the claim is equivalent to
+`C(b) = 1 + beta_1^(2)(Gamma)`. For that finitely generated group `beta_1^(2) = 0` and `C(b) > 1`. The text below was written while this was open.
+
+**Statement (false).** For every infinite finitely generated group Gamma, its free
 Bernoulli action b admits bounded-degree graphings Phi_n generating its orbit
 relation, with c(Phi_n)->C(b), such that
 

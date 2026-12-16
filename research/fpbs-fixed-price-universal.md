@@ -3,6 +3,8 @@ rg: 2
 id: fpbs-fixed-price-universal
 kind: claim
 title: All free probability-preserving actions of each countably infinite group have equal cost
+refuted_by:
+  - fpbs-fixed-price-counterexample-exists
 root: true
 goal: true
 artifacts:
@@ -18,12 +20,12 @@ artifacts:
   - research/artifacts/fpbs/docs/fixed-price-conditional-traffic.md
 ---
 
-**Claimed to be false (checked 2026-12-15).** OpenAI, *A group without fixed price*, 5 October 2026, an unrefereed preprint in
-<https://github.com/openai/math>, Theorem 1.1, gives a finitely generated group (an amalgam of a free group of rank 100 with a direct
-product) with two essentially free actions of different cost. The statement was read here; the proof was not checked,
-and no citation route exists yet. The claim to cite it under is `fpbs-fixed-price-counterexample-exists`. The text below predates this.
+**REFUTED (2026-12-15)** by `fpbs-fixed-price-counterexample-exists`. OpenAI, *A group without fixed price*, 5 October 2026, an
+unrefereed preprint, gives a finitely generated group with two free actions of different cost (`fpbs-rank-100-amalgam-has-no-fixed-price`).
+Two agents here read the whole proof and found no gap. The text below was written while this was open. What stays open is fixed
+price for special classes, above all groups with property (T).
 
-**UNIVERSAL GOAL; OPEN in this graph.** For every countably infinite group `Gamma`, any two
+**UNIVERSAL GOAL (false).** For every countably infinite group `Gamma`, any two
 essentially free probability-measure-preserving actions of `Gamma` on standard
 probability spaces have the same cost.
 

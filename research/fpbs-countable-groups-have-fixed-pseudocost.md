@@ -3,6 +3,8 @@ rg: 2
 id: fpbs-countable-groups-have-fixed-pseudocost
 kind: claim
 title: All free actions of each countably infinite group have the same pseudocost
+refuted_by:
+  - fpbs-rank-100-amalgam-has-no-fixed-price
 distinct_from:
   fpbs-fixed-price-universal: that asks all free costs to agree; this asks only that all pseudocosts agree, which excludes shape (A) but not an infinite free cost at a group of finite cost (shape (B)).
   fpbs-relative-sandwich-cost-bernoulli-lower-bound: that is a relative comparison on finitely generated groups which implies this; this is the pseudocost statement for arbitrary countable groups.
@@ -12,7 +14,10 @@ artifacts:
   - research/artifacts/fpbs/docs/fixed-price-countable-passage.md
 ---
 
-**OPEN.** Let `Γ` be a countably infinite group. Prove that every free p.m.p.
+**REFUTED (2026-12-15)** by `fpbs-rank-100-amalgam-has-no-fixed-price`. That group is finitely generated, so all its free actions have finite cost,
+and then pseudocost equals cost (`tucker-drob-pseudocost-exhaustion-bounds`, item 1). The text below was written while this was open.
+
+**Statement (false).** Let `Γ` be a countably infinite group. Prove that every free p.m.p.
 action `a` of `Γ` satisfies `PC(a) = PC(s_Γ)`, where `PC` is Tucker-Drob's
 pseudocost.
 

@@ -3,6 +3,8 @@ rg: 2
 id: fpbs-relative-cycle-block-localization
 kind: claim
 title: Near-optimal source graphings admit weighted boundary localization of their relative cycle surplus
+refuted_by:
+  - fpbs-rank-100-amalgam-has-no-fixed-price
 distinct_from:
   fpbs-bernoulli-cycle-tail-compactness: that controls the entire cycle dimension of Bernoulli minimizers and implies cost--Betti equality; this controls only the relative projection across a specified factor
   fpbs-correlated-reuse-flags-removable: that asks for vanishing conditional traffic defect; this asks for an explicit block-boundary estimate on relative cycle operators and uses a different connected rounding construction
@@ -11,7 +13,11 @@ artifacts:
   - research/artifacts/fpbs/docs/zimmer-tower-cost-split-2026-09-17.md
 ---
 
-**OPEN.** For every free p.m.p. factor pi:Y->X of an infinite finitely
+**REFUTED (2026-12-15)** by `fpbs-rank-100-amalgam-has-no-fixed-price`. With `fpbs-relative-cycle-block-rounding-bound` this claim would give
+`C(X) <= C(Y)` for every free factor `Y -> X` of a finitely generated group. For that group a free action of cost below the
+Bernoulli cost maps onto the Bernoulli action. The text below was written while this was open.
+
+**Statement (false).** For every free p.m.p. factor pi:Y->X of an infinite finitely
 generated group, find finite-label generating source graphings Phi_n
 with c(Phi_n)->C(Y). Let H_n be their conditional-support base graphings,
 K_n their relative cycle operators, and d_n a degree bound for H_n.

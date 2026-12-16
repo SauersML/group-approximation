@@ -3,6 +3,8 @@ rg: 2
 id: fpbs-relative-sandwich-cost-bernoulli-lower-bound
 kind: claim
 title: For finitely generated groups the Bernoulli shift minimizes every relative sandwich cost among free actions
+refuted_by:
+  - fpbs-rank-100-amalgam-has-no-fixed-price
 distinct_from:
   fpbs-free-action-cost-at-least-bernoulli-cost: that is the case where F generates Delta, so the sandwich cost is the cost C(a) and the statement is fixed price for finitely generated groups; this asks the same inequality for every finite F, including F generating a proper subgroup, and so implies that one.
   fpbs-countable-groups-have-fixed-pseudocost: that is fixed pseudocost for all countable groups; this is a statement about finitely generated groups only, and implies that one through fpbs-fixed-pseudocost-from-relative-sandwich-bound.
@@ -10,7 +12,9 @@ artifacts:
   - research/artifacts/fpbs-sandwich-cost-quantifier-shift-2026-09-17.md
 ---
 
-**OPEN.** For a countable group `Δ`, a p.m.p. action `a` of `Δ` and a finite
+**REFUTED (2026-12-15)** by `fpbs-rank-100-amalgam-has-no-fixed-price`, in the case where `F` generates `Δ`, when `p^Δ_F` is the cost. The text below was written while this was open.
+
+**Statement (false).** For a countable group `Δ`, a p.m.p. action `a` of `Δ` and a finite
 `F ⊆ Δ`, let
 
     p^Δ_F(a) = inf { C(E) : E_{a|⟨F⟩} ⊆ E ⊆ E_a }.

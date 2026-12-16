@@ -3,6 +3,8 @@ rg: 2
 id: fpbs-correlated-reuse-flags-removable
 kind: claim
 title: Group-correlated reuse flags can be removed without increasing completed cost
+refuted_by:
+  - fpbs-rank-100-amalgam-has-no-fixed-price
 artifacts:
   - research/artifacts/fpbs/docs/sparse-base-surgery.md
   - research/artifacts/fpbs/docs/cost-rank-duality.md
@@ -17,7 +19,11 @@ artifacts:
   - research/artifacts/fpbs-graph-perturbative-removal-fails-all-groups-2026-09-17.md
 ---
 
-**OPEN.** For a factor map pi from a free action Y onto a free action X of a finitely generated group, and in particular for the projection a x b -> b onto a Bernoulli action, prove that there are finite routing plans on Y with budget tending to C(Y) whose conditional traffic defect for pi tends to zero. Equivalently, prove that every free extension generated over its base by the orbit name of one binary observable preserves cost; equivalently, that the pushforwards of the unused-edge measures and of the repeated-use measures can be made asymptotically singular while the near-optimal edge budget is preserved.
+**REFUTED (2026-12-15)** by `fpbs-rank-100-amalgam-has-no-fixed-price`. By `fpbs-traffic-variational-cost-identities` this claim would make the
+projection `a x b -> b` preserve cost, and `C(a x b) = C(a)` by `fpbs-bernoulli-noise-does-not-change-cost`. For that group some
+free `a` has `C(a) < C(b)`. The text below was written while this was open.
+
+**Statement (false).** For a factor map pi from a free action Y onto a free action X of a finitely generated group, and in particular for the projection a x b -> b onto a Bernoulli action, prove that there are finite routing plans on Y with budget tending to C(Y) whose conditional traffic defect for pi tends to zero. Equivalently, prove that every free extension generated over its base by the orbit name of one binary observable preserves cost; equivalently, that the pushforwards of the unused-edge measures and of the repeated-use measures can be made asymptotically singular while the near-optimal edge budget is preserved.
 
 This is the isolated remaining step of the reuse programme. The savings to be preserved are those of a connection used many times and paid for once, and the question is whether they can depend irreducibly on group-correlated information of the source action. No route establishes it.
 
