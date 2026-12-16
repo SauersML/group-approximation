@@ -52,7 +52,7 @@ Most other rows of the table show one of two ways in which this can go wrong.
 | acyclic | yes | Baumslag, Dyer and Miller, Topology 22 (1983), Theorem E |
 | Hopfian; complete | yes | Miller and Schupp, J. Algebra 17 (1971) |
 | metabelian | yes | Baumslag 1973; Remeslennikov 1973 |
-| linear over a field | yes | the group lies in a group of elementary matrices over `Z[1/m][x_1, ..., x_k]` or `F_p[x_1, ..., x_k]`, and for large matrices this is finitely presented ([page](../../research/fg-linear-groups-embed-in-fp-self-similar-groups.md)); not found in print in this form |
+| linear over a field, or over a finite product of fields | yes | the group lies in `GL_M` over `Z[1/m][x_1, ..., x_k]` or `F_p[x_1, ..., x_k]`, or in a finite product of such groups, and for large `M` these are finitely presented ([page](../../research/linear-groups-embed-in-fp-linear-groups.md)); not found in print in this form |
 | **Finite presentation becomes an algorithm** | | |
 | residually finite | no | then the word problem is solvable (McKinsey), but not in all recursively presented residually finite groups (Meskin; Dyson) |
 | residually finite with solvable word problem | no | Rauzy, [2002.02540v2](https://arxiv.org/abs/2002.02540v2), Theorem 1 |
@@ -105,7 +105,7 @@ golden-ratio data, and so it lies in OpenAI's [polygon exchange groups](../../re
 **Effectively residually finite: is computability again the only obstacle?** A group is effectively residually finite if a program finds, for
 every element that is not trivial, a finite quotient in which it survives. Every finitely generated subgroup of a
 finitely presented residually finite group is like this ([Rauzy](https://arxiv.org/abs/2002.02540v2), Facts 3 and 4). Is the converse true for recursively presented groups?
-Rauzy asks this at the end of Section 2 of the same paper. For linear groups it is true, by the table. A yes would be Higman's theorem for the residually finite world: the subgroups are exactly those that a computer can handle.
+Rauzy asks this at the end of Section 2 of the same paper, and also whether a stronger condition is necessary: that a program decides which finite quotients the group has. It is not: `F_2 x F_2` has a finitely generated subgroup for which no such program exists ([theorem](../../research/f2xf2-subgroup-with-uncomputable-finite-quotients.md)). For metabelian groups it is true by the theorem of Baumslag and Remeslennikov, and for linear groups by [this page](../../research/linear-groups-embed-in-fp-linear-groups.md). A yes would be Higman's theorem for the residually finite world: the subgroups are exactly those that a computer can handle.
 
 *First test.* Take two copies of the lamplighter group and identify the lamps at the places in a set `A` of integers. By Rauzy (Proposition 5) the result is
 effectively residually finite for `A = {0} ∪ {1!, 2!, 3!, ...}`. Does it lie in a finitely presented residually finite group? For `A = {0}` it does: put each lamplighter
