@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Kourovka1759.Challenge",
+  "solution_module": "Kourovka1759.Solution",
+  "theorem_names": [
+    "Kourovka1759.kourovka_17_59",
+    "Kourovka1759.kohl_factorization_conjecture"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
