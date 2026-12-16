@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="A tripod with ends X, Y, Z and arms a, b, z. The way from X to Y is a then b, from Y to Z is b backwards then z, from X to Z is a then z">
+  <rect width="900" height="400" fill="#ffffff"/>
+  <g stroke-width="7" stroke-linecap="round" fill="none">
+    <line x1="60" y1="320" x2="218" y2="222" stroke="#1f5fa8"/>
+    <line x1="235" y1="60" x2="235" y2="190" stroke="#c0392b"/>
+    <line x1="410" y1="320" x2="252" y2="222" stroke="#2e7d4f"/>
+  </g>
+  <circle cx="235" cy="212" r="26" fill="#eeeeee" stroke="#777" stroke-width="2" stroke-dasharray="5 4"/>
+  <g fill="#ffffff" stroke-width="3">
+    <circle cx="105" cy="292" r="9" stroke="#1f5fa8"/>
+    <circle cx="165" cy="255" r="9" stroke="#1f5fa8"/>
+    <circle cx="235" cy="95" r="9" stroke="#c0392b"/>
+    <circle cx="235" cy="145" r="9" stroke="#c0392b"/>
+    <circle cx="305" cy="255" r="9" stroke="#2e7d4f"/>
+    <circle cx="365" cy="292" r="9" stroke="#2e7d4f"/>
+  </g>
+  <g font-size="21" fill="#111" text-anchor="middle">
+    <text x="42" y="348">X</text>
+    <text x="235" y="44">Y</text>
+    <text x="428" y="348">Z</text>
+  </g>
+  <g font-size="21" font-style="italic" text-anchor="middle">
+    <text x="118" y="258" fill="#1f5fa8">a</text>
+    <text x="262" y="127" fill="#c0392b">b</text>
+    <text x="352" y="258" fill="#2e7d4f">z</text>
+  </g>
+  <text x="235" y="272" font-size="15" fill="#555" text-anchor="middle">at most 6 errors</text>
+  <g font-size="18" fill="#111">
+    <text x="490" y="96" font-weight="bold">Multiply what you meet, in order</text>
+    <text x="490" y="146">X to Y:</text>
+    <text x="580" y="146" font-style="italic"><tspan fill="#1f5fa8">a</tspan> <tspan fill="#c0392b">b</tspan></text>
+    <text x="490" y="180">Y to Z:</text>
+    <text x="580" y="180" font-style="italic"><tspan fill="#c0392b">b</tspan><tspan font-size="13" dy="-7" fill="#c0392b">-1</tspan><tspan dy="7" fill="#2e7d4f"> z</tspan></text>
+    <text x="490" y="214">X to Z:</text>
+    <text x="580" y="214" font-style="italic"><tspan fill="#1f5fa8">a</tspan> <tspan fill="#2e7d4f">z</tspan></text>
+    <text x="490" y="268">The product of the first two is the third,</text>
+    <text x="490" y="294">in every finite group, commutative or not.</text>
+  </g>
+</svg>
