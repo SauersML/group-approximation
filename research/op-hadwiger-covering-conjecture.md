@@ -18,6 +18,7 @@ root: true
 | invariant under an irreducible finite reflection group, with equality | all | [[op-hadwiger-reflection-groups]] (proved here; no earlier result found for `A_d` with `d >= 4`, `D_d` with `d >= 5`, `E_6`, `E_7`, `E_8`) |
 | 1-symmetric, with equality | `d >= 3` | [[op-hadwiger-one-symmetric]] |
 | 1-unconditional, with equality | `d = 3, 4` | [[op-hadwiger-unconditional-dims-3-4]] |
+| 1-unconditional with all extreme points in `{-1,0,1}^d`, bound only | `d <= 5`; all `d` for the flag ones | [[op-hadwiger-zero-one-unconditional]] (proved here; no earlier result found for `d = 5` in this generality) |
 | smooth bodies (`I = d+1`) | all | Levi 1955 |
 | strictly convex with an irreducible reflection group (`I = d+1`) | all | Schramm, Mathematika 35 (1988) |
 | constant width | all | Schramm (`d >= 16`); for `d = 3`, `d = 4` and `5 <= d <= 15` see the references in Sun–Vritsiou, https://arxiv.org/abs/2407.11331, Introduction |
