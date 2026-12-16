@@ -70,7 +70,7 @@ related_formalizations: []
 
 status:
   scope: >-
-    Compiled under Lean 4.32.0; this package has not been compiled yet.
+    Compiled under Lean 4.37.0 (commit 568372030, run 49850461775).
     FreeGroupThreeSteps/Challenge.lean states two theorems with all definitions.
     FreeGroupThreeSteps/Statement.lean repeats the definitions for the proof files, and
     FreeGroupThreeSteps/Solution.lean proves the theorems from the other modules of the package.
@@ -119,13 +119,13 @@ alignment:
     - source: Groups, Orders, and Dynamics, arXiv:1408.5805, Question 2.2.45
       lean: DeroinNavasRivas.question_2_2_45
       module: FreeGroupThreeSteps.Challenge
-      status: "compiled under Lean 4.32.0; this package has not been compiled yet"
+      status: "compiled under Lean 4.37.0, commit 568372030, run 49850461775"
       note: >-
         The theorem gives the full answer yes, for every finite rank n >= 2.
     - source: Groups, Orders, and Dynamics, arXiv:1408.5805, Question 2.2.45
       lean: DeroinNavasRivas.three_factors
       module: FreeGroupThreeSteps.Challenge
-      status: "compiled under Lean 4.32.0; this package has not been compiled yet"
+      status: "compiled under Lean 4.37.0, commit 568372030, run 49850461775"
       note: >-
         A stronger form that is not asked for in the book: k = 3, and P contains 1 and no other
         element together with its inverse.

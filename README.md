@@ -1,7 +1,10 @@
 # Every free group of finite rank at least two is P P⁻¹ P for a finitely generated proper subsemigroup P
 
-**State of the build.** The proof was compiled under Lean 4.32.0. This package, which uses Lean 4.37.0, has not been
-compiled yet.
+**State of the build.** This package compiles under Lean 4.37.0 with Mathlib 4.37.0: commit `568372030`,
+[run 49850461775](https://github.com/SauersML/group-approximation/actions/runs/49850461775) on GitHub Actions, no errors,
+`sorry` only in the Challenge file, and only the three standard axioms of Lean. Later commits change only texts and add
+a step to the build file, a second check of every proof by Lean's kernel; this step has not run yet. The same proof was
+compiled under Lean 4.32.0 before.
 
 Let `P` be a finitely generated subsemigroup of a free group `F` of finite rank at least two. If every element of `F`
 is a fraction `f g⁻¹` with `f` and `g` in `P` or equal to `1`, then `P` is all of `F`; this is a theorem of Kielak. Do
