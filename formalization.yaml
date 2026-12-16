@@ -7,8 +7,10 @@ project:
     Problem FP2)
   description: >-
     The World of Groups list of open problems asks (Problem FP2): "Can a non-trivial finitely
-    presented group be isomorphic to its direct square?" The theorem says yes, and
-    this is all that is claimed. The weaker question whether some finitely presented group G is
+    presented group be isomorphic to its direct square?" The theorem says yes. A
+    preprint by Wei Ji and Jiang Yang, "A universal finitely presented Kazhdan group isomorphic to its
+    direct square" (doi 10.13140/RG.2.2.26320.14080, registered 14 December 2026), probably answers
+    this question before us. We have not been able to read it yet. The weaker question whether some finitely presented group G is
     isomorphic to G x H with H nontrivial (Kourovka Notebook, Problem 21.47) follows, but the review
     of a paper of Hirshon (1986) reports an announcement of such an example, in a note that we have
     not seen. Finitely generated examples have been known since 1974 (Tyrer Jones). The
@@ -46,7 +48,8 @@ sources:
       research/fp-group-isomorphic-to-its-direct-square-proof.md (commit 729f7a5c6, 16 December 2026,
       14:12 UTC). The Lean proof replaces its group of matrices by a list of 27 relations. On 16
       December 2026 we made about 60 web searches (web, arXiv, Zenodo, papers that cite the ones named
-      here) and looked into the current Kourovka Notebook. No earlier answer was found. MathSciNet and
+      here) and looked into the current Kourovka Notebook. These searches missed
+      the preprint of Ji and Yang named in the description. MathSciNet and
       Google Scholar were not searched. According to its review (B. H. Neumann, Zbl 0597.20027), the
       paper of R. Hirshon in J. Algebra 99 (1986), 232-238, has a note added in proof that announces a
       finitely presented group isomorphic to its product with a nontrivial group. This would answer

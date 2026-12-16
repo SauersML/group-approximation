@@ -4,6 +4,10 @@ There is a group `G`, not trivial, with finitely many generators and finitely ma
 isomorphic to `G × G`. One can take the Steinberg group `G = St_5(R)` of a certain ring `R`, which has finitely
 many generators and relations and is itself isomorphic to `R × R`.
 
+A preprint by Wei Ji and Jiang Yang, "A universal finitely presented Kazhdan group isomorphic to its direct square"
+([doi 10.13140/RG.2.2.26320.14080](https://doi.org/10.13140/RG.2.2.26320.14080), registered 14 December 2026), probably
+answers this question before us. We have not been able to read it yet.
+
 ## The question
 
 *Open problems in combinatorial group theory* (World of Groups), a list started by G. Baumslag, A. G. Myasnikov
@@ -48,7 +52,7 @@ weaker kind was announced in 1986 (see below).
   publication. Hirshon calls the question unsolved in 1992 (with Meier) and in 1994.
 
 On 16 December 2026 we made about 60 web searches (web, arXiv, Zenodo, papers that cite the ones above) and looked into the
-current Kourovka Notebook. No earlier answer was found. MathSciNet and Google Scholar were not searched. The
+current Kourovka Notebook. These searches missed the preprint named at the top. MathSciNet and Google Scholar were not searched. The
 papers of Hirshon, Tyrer Jones, Meier, Abels, and Krstić and McCool we know only through quotations and extracts.
 
 ## The statement
