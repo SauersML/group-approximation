@@ -1333,6 +1333,10 @@ as verified in Section 27, and I sent both to the author.
 Both claims are OPEN and the import is flagged as unread from source, so nothing here is
 decision-level. I did not check Kari 1996 either.
 
+Note of 16 December 2026: the imported statement was false as then written, with one translation in place of
+partial shifts. It has been corrected on `reversible-automata-over-integers-are-block-permutation-words`, and
+the route now treats partial shifts too. The check below is of the older route.
+
 **Partition lemma F1.** `h` is defined on `R x L` by choosing preimages, so well-definedness is
 exactly the displayed chain: `rho(a) = rho(a')` gives `f(a,b) = f(a',b)`, that is `lambda(b)(a')`,
 and `lambda(b) = lambda(b')` turns it into `f(a',b')`.

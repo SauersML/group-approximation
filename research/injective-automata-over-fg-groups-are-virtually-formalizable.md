@@ -49,7 +49,7 @@ The payoff is `stable-finiteness-forces-binary-surjunctivity`, through the route
 - **Where it stops.** Every formal pair known after regrouping is a gate word, hence bijective. No
   mechanism produces formal representatives for a strict automaton.
 - **Block decompositions (gk-fz-kari).** For bijective automata over `Z`, the imported Kari decomposition
-  into block permutations along translated partitions reduces virtual formalizability to sitewise tame
+  into partial shifts and block permutations reduces virtual formalizability to sitewise tame
   permutations, invertible linear maps and structural gates (`reversible-automata-over-integers-are-block-permutation-words`,
   route `kari-words-give-virtual-formalizability-over-integers` into
   `reversible-binary-automata-over-integers-virtually-formalizable`). Words of formally invertible pieces

@@ -82,8 +82,10 @@ statements hold, and neither contradicts the other.
 
 *Trust note.* Kari, "Representation of reversible cellular automata with block permutations",
 Math. Systems Theory 29 (1996), states that every reversible one-dimensional automaton is, after
-grouping cells into blocks, a translation composed with block permutations along two partitions into
-intervals that are translates of each other. I did not read the source verbatim here. No established
+grouping cells into blocks, a finite composition of block permutations and partial shifts (the alphabet is
+written as a product and each coordinate is shifted by its own integer). Corrected on 16 December 2026: this
+note had one translation of the whole configuration in place of the partial shifts, which is false for four
+symbols; see the claim named below. I did not read the source verbatim here. No established
 node uses it; it is the open claim `reversible-automata-over-integers-are-block-permutation-words`.
 
 **Partial derivation: the partition lemma.** Take neighbourhoods `{0,1}` and `{−1,0}`. Let
@@ -98,12 +100,13 @@ and `lambda(b) = f(., b)` in `A^A`, `L = lambda(A)`, `R = rho(A)`.
   `F = h o (translate the L-coordinate one cell) o (lambda, rho)` is a partitioned word (Section 2.3)
   on the alphabet `L x R`.
 
-*Granting the import.* Group along `mZ`, refining so both partitions are unions of blocks:
-- the aligned block permutation is sitewise on blocks of at least two bits (a one-bit sitewise
+*Granting the import.* Group along `mZ`, with `m` a common multiple of all interval lengths:
+- an aligned block permutation is sitewise on blocks of at least two bits (a one-bit sitewise
   permutation is affine anyway);
-- the offset block permutation is conjugate to an aligned one by a regrouped translation, which is
+- an offset block permutation is conjugate to an aligned one by a regrouped translation, which is
   linear with a linear inverse;
-- the final translation is linear too.
+- a partial shift is linear after conjugation by a sitewise permutation, because every factor of the
+  alphabet of blocks has a power of 2 of symbols.
 
 Section 2.3 over the group `mZ` then makes every reversible binary automaton over `Z` formalizable
 after regrouping (route `kari-words-give-virtual-formalizability-over-integers`). This is the
