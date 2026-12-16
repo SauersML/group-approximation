@@ -7,7 +7,7 @@ target: complexes-thicken-one-below-general-position
 requires: []
 ---
 
-Parts 1 and 2 follow X. Peng (hexagonmath.org 2612.02336, section "Saving one dimension in a thickening"). Part 3 is his division by two, carried out for the self-intersection form.
+Parts 1 and 2 follow X. Peng (hexagonmath.org 2612.02336, section "Saving one dimension in a thickening"). Part 3 is Peng's division by two, carried out for the self-intersection form.
 
 **Notation.** `d = k - 1 ≥ 2`, `ε = (-1)^d`, `G = π_1(K)`, `Λ = Z[G]` with `g* = g^{-1}`; for matrices `*` includes the transpose. `K_0` is the `d`-skeleton, with `l` cells of dimension `d`. `K` has `m` cells of dimension `d+1`, with attaching maps `φ_1, ..., φ_m: S^d → K_0`. `P` is the boundary map from `(d+1)`-chains to `d`-chains of `K~`, a matrix with `l` rows and `m` columns over `Λ`. For square matrices write `A ~ B` if `A - B = X - εX*` for some `X`. So `X ~ εX*`.
 
