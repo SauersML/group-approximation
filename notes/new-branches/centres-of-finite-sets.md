@@ -32,7 +32,7 @@ So in a group with centres every closed path can be filled, and quadratic area i
 | abelian groups | the Heisenberg groups |
 | mapping class groups of surfaces of finite type | `Aut(F_n)` and `Out(F_n)` for `n >= 3` |
 | cocompact lattices in semisimple Lie groups with finite centre | `SL_n(Z)` for `n >= 3`, and non-cocompact lattices in `SU(n,1)` for `n >= 2` |
-| groups of finite-dimensional CAT(0) cube complexes (proper, cocompact action) | |
+| groups of finite-dimensional CAT(0) cube complexes (proper, cocompact action) | all semidirect products of `Z^n` and `Z^k` that are not abelian up to finite index |
 
 The table combines the theorem with known results of others, which the proof names.
 
@@ -51,12 +51,30 @@ dimension four.
 group has centres, so has every retract of it. So a single bad retract, for example a Heisenberg group at a cusp, spoils the whole
 group.
 
-## Two questions
+## A hole you can see: the octahedron
+
+([statement](../../research/a-doubled-simplex-is-a-hole-in-a-solvable-group.md),
+[proof](../../research/a-doubled-simplex-is-a-hole-in-a-solvable-group-proof.md))
+
+![Left: three directions in the plane that add up to zero and the triangle that their three walls cut out. Right: eight copies of the triangle, glued along walls of the same colour, form an octahedron; the walls of each colour form one of its three equators](eight-triangles-make-an-octahedron.svg)
+
+Let `Z^k` act on `Z^n` by matrices that stretch some directions and shrink others. As volume is preserved, the rates of stretching
+add up to zero. Take a smallest set of rates with a positive combination that is zero. With two opposite rates, as in the group
+`Sol`, one gets a closed path of four segments that is very expensive to fill. With three rates closed paths can be harmless, and
+the hole is an empty octahedron: eight triangles in eight planes, which practically meet behind their walls. With `j + 1` rates it is
+the analogue of the octahedron in dimension `j + 1`.
+
+So there are only two cases. Either nothing is stretched, and the group is nilpotent up to finite index. Or there is such a
+hole, seen from infinitely far away the group is not contractible, and its finite sets have no centres.
+
+## Three questions
 
 1. Does every group that acts properly and cocompactly on a CAT(0) space have centres?
 2. If a group has centres, can they be chosen so that they move along with the group, `c(gA)` close to `g c(A)`? For hyperbolic
    groups, mapping class groups and abelian groups (also up to finite index) they can. Wherever they can, the group has only
    finitely many finite subgroups up to conjugation.
+3. Is every polycyclic group with centres abelian up to finite index? The octahedron needs that the points moved in the
+   different directions commute.
 
 **Known before.** With the best constant, 1, these are the coarsely injective groups, and for them most of part 3 and part 4 are known.
 For mapping class groups Durham, Minsky and Sisto constructed centres for sets of at most `k` points, for every `k`.

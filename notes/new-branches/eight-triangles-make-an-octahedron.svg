@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-label="Left: three directions in the plane that add up to zero and the triangle that their three walls cut out. Right: eight copies of the triangle, glued along walls of the same colour, form an octahedron; the walls of each colour form one of its three equators">
+<rect width="920" height="470" fill="#ffffff"/>
+<text x="24.0" y="32.0" font-size="17" text-anchor="start" font-weight="bold" fill="#1f2328">Eight triangles that meet behind their walls form a hole</text>
+<text x="24.0" y="54.0" font-size="13" text-anchor="start" font-weight="normal" fill="#6b7280">The hole in a group with three directions of stretching that add up to zero</text>
+<path d="M215.0 394.0L339.7 178.0L90.3 178.0Z" fill="#eef2f7" fill-opacity="1"/>
+<path d="M339.7 178.0L90.3 178.0" stroke="#2a6fc9" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M215.0 250.0L215.0 192.4" stroke="#2a6fc9" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M215.0 192.4L211.1 200.5" stroke="#2a6fc9" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M215.0 192.4L218.9 200.5" stroke="#2a6fc9" stroke-width="2" stroke-linecap="round" fill="none"/>
+<text x="215.0" y="162.8" font-size="15" text-anchor="middle" font-weight="bold" fill="#1f2328">1</text>
+<path d="M90.3 178.0L215.0 394.0" stroke="#d9730d" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M215.0 250.0L165.1 278.8" stroke="#d9730d" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M165.1 278.8L174.1 278.1" stroke="#d9730d" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M165.1 278.8L170.2 271.4" stroke="#d9730d" stroke-width="2" stroke-linecap="round" fill="none"/>
+<text x="135.2" y="301.1" font-size="15" text-anchor="middle" font-weight="bold" fill="#1f2328">2</text>
+<path d="M215.0 394.0L339.7 178.0" stroke="#a23e8c" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M215.0 250.0L264.9 278.8" stroke="#a23e8c" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M264.9 278.8L259.8 271.4" stroke="#a23e8c" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M264.9 278.8L255.9 278.1" stroke="#a23e8c" stroke-width="2" stroke-linecap="round" fill="none"/>
+<text x="294.8" y="301.1" font-size="15" text-anchor="middle" font-weight="bold" fill="#1f2328">3</text>
+<text x="215.0" y="432.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#1f2328">Three directions with sum zero. Two planes that differ</text>
+<text x="215.0" y="450.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#1f2328">only in direction 1 practically meet behind wall 1</text>
+<path d="M777.6 227.7L660.5 370.8L600.9 210.9Z" fill="#eef2f7" fill-opacity="0.8"/>
+<path d="M660.5 370.8L600.9 210.9" stroke="#2a6fc9" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M600.9 210.9L777.6 227.7" stroke="#d9730d" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M777.6 227.7L660.5 370.8" stroke="#a23e8c" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M777.6 203.5L660.5 95.3L600.9 186.7Z" fill="#eef2f7" fill-opacity="0.8"/>
+<path d="M660.5 95.3L600.9 186.7" stroke="#2a6fc9" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M600.9 186.7L777.6 203.5" stroke="#d9730d" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M777.6 203.5L660.5 95.3" stroke="#a23e8c" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M520.9 265.9L638.0 374.1L578.3 214.3Z" fill="#eef2f7" fill-opacity="0.8"/>
+<path d="M638.0 374.1L578.3 214.3" stroke="#2a6fc9" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M578.3 214.3L520.9 265.9" stroke="#d9730d" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M520.9 265.9L638.0 374.1" stroke="#a23e8c" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M520.9 241.7L638.0 98.6L578.3 190.1Z" fill="#eef2f7" fill-opacity="0.8"/>
+<path d="M638.0 98.6L578.3 190.1" stroke="#2a6fc9" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M578.3 190.1L520.9 241.7" stroke="#d9730d" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M520.9 241.7L638.0 98.6" stroke="#a23e8c" stroke-width="2" stroke-linecap="round" fill="none"/>
+<path d="M789.1 234.3L672.0 377.4L731.7 285.9Z" fill="#eef2f7" fill-opacity="0.8"/>
+<path d="M672.0 377.4L731.7 285.9" stroke="#2a6fc9" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+<path d="M731.7 285.9L789.1 234.3" stroke="#d9730d" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+<path d="M789.1 234.3L672.0 377.4" stroke="#a23e8c" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+<path d="M789.1 210.1L672.0 101.9L731.7 261.7Z" fill="#eef2f7" fill-opacity="0.8"/>
+<path d="M672.0 101.9L731.7 261.7" stroke="#2a6fc9" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+<path d="M731.7 261.7L789.1 210.1" stroke="#d9730d" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+<path d="M789.1 210.1L672.0 101.9" stroke="#a23e8c" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+<path d="M532.4 272.5L649.5 380.7L709.1 289.3Z" fill="#eef2f7" fill-opacity="0.8"/>
+<path d="M649.5 380.7L709.1 289.3" stroke="#2a6fc9" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+<path d="M709.1 289.3L532.4 272.5" stroke="#d9730d" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+<path d="M532.4 272.5L649.5 380.7" stroke="#a23e8c" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+<path d="M532.4 248.3L649.5 105.2L709.1 265.1Z" fill="#eef2f7" fill-opacity="0.8"/>
+<path d="M649.5 105.2L709.1 265.1" stroke="#2a6fc9" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+<path d="M709.1 265.1L532.4 248.3" stroke="#d9730d" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+<path d="M532.4 248.3L649.5 105.2" stroke="#a23e8c" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+<text x="690.5" y="188.7" font-size="15" text-anchor="middle" font-weight="bold" fill="#1f2328">1</text>
+<text x="620.9" y="273.7" font-size="15" text-anchor="middle" font-weight="bold" fill="#1f2328">2</text>
+<text x="739.6" y="139.7" font-size="15" text-anchor="middle" font-weight="bold" fill="#1f2328">3</text>
+<text x="655.0" y="432.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#1f2328">Eight copies, one for each choice of "move or not" in the three</text>
+<text x="655.0" y="450.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#1f2328">directions, glued along walls of the same colour: an empty octahedron</text>
+</svg>
