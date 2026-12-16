@@ -19,7 +19,7 @@ Part 2 needs no exactness; it is the standard fact that sofic groups are closed 
 a nonsofic `G` with MF reduced algebra, then infinitely many `G_n` were nonsofic with MF reduced algebra already.
 
 **Source.** The analytic input is Ozawa's Proposition D: such a sequence converges strongly. Ozawa's preprint does not mention MF. The step from strong convergence to MF is the standard
-diagonal argument, compare Rainone and Schafhauser, https://arxiv.org/abs/1601.06090v2, Proposition 3.2(2). For limit groups the strong convergence is due to
-Louder and Magee, https://arxiv.org/abs/2210.08953. We found no earlier statement of part 1 in this generality. By Theorem A and Corollary C there, free groups are
+diagonal argument, compare Rainone and Schafhauser, https://arxiv.org/abs/1601.06090v2, Proposition 3.2(2). That `C*_r(G)` is MF for a limit group `G` already
+follows from Louder and Magee, https://arxiv.org/abs/2210.08953, Theorem 1.1. We found no earlier statement of part 1 in this generality. By Theorem A and Corollary C of Ozawa's preprint, free groups are
 uniformly exact, limit groups have the same modulus as free groups, and the class of all uniformly exact groups is closed under extensions,
-free products, finite graph products and finite-index overgroups. It is an unrefereed preprint.
+free products, finite graph products and finite-index overgroups. Ozawa's paper is an unrefereed preprint of 2026, and part 1 rests on it.

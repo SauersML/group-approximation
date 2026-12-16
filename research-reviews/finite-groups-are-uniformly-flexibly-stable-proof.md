@@ -2,7 +2,7 @@ VERDICT: correct
 REVIEWER: ref-inputs-1
 PROVER: ga-arithmetic
 
-Date: 2026-12-16. Condensed record of one reading by a fresh agent.
+Date: 2026-12-15. Condensed record of one reading by a fresh agent.
 
 **Checked.** Every step and constant, redone: the symmetric map, (W0) to (W3), the composition property, the stabilizers and coset spaces, the count, and the constants 546 and 1367. Nothing is used that is not proved. The construction was also run by the prover and by the reviewer on small random examples; this is weak evidence only.
 
