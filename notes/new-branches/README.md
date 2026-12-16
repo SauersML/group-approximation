@@ -26,6 +26,7 @@ Short invitations to new questions that came out of this project.
 | V pays N and 2V about log N, if all moves of a room are copied | [exact-copying-prices-of-v-and-2v](../../research/exact-copying-prices-of-v-and-2v.md) |
 | Prices multiply; groups of matrices cannot copy a room many times | [copying-prices-multiply](../../research/copying-prices-multiply.md) |
 | The theorem: the paradox, and one time fewer than the square root of N | [one-mirrored-cheap-copy-excludes-matrix-models](../../research/one-mirrored-cheap-copy-excludes-matrix-models.md) |
+| The two square roots of N have one source: one inequality, for flat spaces (Hilbert spaces) of any dimension, if all moves of a room are copied and its group has finite abelianization. Saddle-shaped spaces are not covered and have their own proof | [one-inequality-behind-both-copying-borders](../../research/one-inequality-behind-both-copying-borders.md) |
 | Area-preserving moves from 2V, with a map that doubles all areas, copy cheaply and can be imitated | [cheap-copying-one-way-in-a-sofic-group](../../research/cheap-copying-one-way-in-a-sofic-group.md) |
 | For question 4: cheap copies in amenable groups when all letters of the group count, or when not all moves of the room are copied | [cheap-disjoint-copies-in-amenable-groups](../../research/cheap-disjoint-copies-in-amenable-groups.md) |
 | The group of signed lamps (a proposed proof) | [lamps.pdf](../short-proof/lamps.pdf) |
