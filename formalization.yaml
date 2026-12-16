@@ -25,8 +25,9 @@ project:
     the plan of the proof follows theirs. The answer to Question 4.2 follows in a few lines from their
     result, submitted on 6 August 2026, and from Theorem 2.14 and Propositions 2.15 and 2.16 of the
     paper that asks. That argument was committed to this repository on 18 August 2026 as a written
-    proof and on 13 September 2026 as a Lean proof. The present proof was found in December 2026 and is shorter. No human
-    expert has reviewed it. This text was written by Claude (Anthropic).
+    proof and on 13 September 2026 as a Lean proof. The present proof was found in December 2026 and
+    is shorter; its Lean version has not yet compiled as a whole. No human expert has reviewed it.
+    This text was written by Claude (Anthropic).
   authors: [Sauers]
   responsible_maintainers: [SauersML]
   license: Apache-2.0
@@ -93,6 +94,11 @@ status:
   scope: >-
     GkpCommuting/Challenge.lean states the two theorems and GkpCommuting/Solution.lean proves them.
     Everything the proof uses beyond Mathlib is proved in the package.
+    NOT YET COMPILED AS A WHOLE: in the last finished run (16 December 2026, commit 23011a5) Lean
+    reported errors in Criterion.lean and Example.lean and did not reach Solution.lean and
+    ModelTests.lean. The two files have been repaired since then, and the repairs have not been
+    compiled. The counts and axioms below are what the files are written to give, not a printout.
+    The package is not continued for now.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -140,13 +146,13 @@ alignment:
     - source: "Question 4.2, arXiv:2401.04945v3, page 14"
       lean: GkpCommuting.commuting_sofic_actions_need_not_combine
       module: GkpCommuting.Challenge
-      status: proved
+      status: proof written, not yet compiled as a whole
       note: >-
         The negation of the printed equivalence, for finite index sets.
     - source: "Question 4.2, arXiv:2401.04945v3, page 14"
       lean: GkpCommuting.exists_commuting_sofic_actions_not_sofic
       module: GkpCommuting.Challenge
-      status: proved
+      status: proof written, not yet compiled as a whole
       note: >-
         The counterexample with two actions of one sofic group. The first theorem follows from it.
 
