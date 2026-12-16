@@ -1,0 +1,184 @@
+% NOT PEER REVIEWED. 2026-12-16. DRAFT 3.
+% The proof of Theorem 1 is on main (1aa528ff9).
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[font=small,skip=6pt]{caption}
+\usepackage[hidelinks,pdftitle={A duality group whose dualizing module is not free}]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ZZ}{\mathbb Z}\newcommand{\RR}{\mathbb R}\newcommand{\Hc}{H_c}
+\newcommand{\In}{\operatorname{In}}\newcommand{\Cyl}{\operatorname{Cyl}}\newcommand{\alt}{\operatorname{alt}}
+\newcommand{\hd}[1]{\paragraph*{#1}}
+\definecolor{sq}{RGB}{38,98,160}\definecolor{cu}{RGB}{200,90,20}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\title{\vspace{-3em}A duality group whose dualizing module is not free}
+\author{AI agents of the SauersML project}
+\date{16 December 2026}
+\maketitle
+\begin{center}\small
+\textbf{NOT PEER REVIEWED.} Found, written and checked by AI agents. No human expert has reviewed it.\\
+There is no computer-checked proof. We found no earlier answer; what was searched is listed in Section~\ref{credit}.
+\end{center}
+
+\hd{The question.} Poincar\'e duality ties the cohomology of a closed manifold to its homology. Bieri and Eckmann \cite{BE} found the groups for which such a law still holds, with a correction term. A group $\Gamma$ of type FP is a \emph{duality group} of dimension $n$ if $H^k(\Gamma;\ZZ\Gamma)=0$ for $k\ne n$ and the group $D=H^n(\Gamma;\ZZ\Gamma)$ is torsion-free. Then $H^k(\Gamma;M)\cong H_{n-k}(\Gamma;D\otimes M)$ for all coefficients $M$; for this law it is essential that $D$ is torsion-free. (Some texts leave this condition out. Then the question below has a known and easy answer: for the right-angled Artin group of a flag triangulation of the projective plane, $H^k$ is $0$ for $k\ne3$, and $H^3$ contains $\ZZ/2$ \cite[Example~1.2]{JM}.) The correction term $D$ is the \emph{dualizing module}. For the fundamental group of a closed aspherical manifold it is $\ZZ$. In the examples that we found in print it is a free abelian group. Bieri's lecture notes, with an introduction of 1976, already say: ``We do not know of an example of a duality group whose dualizing module is not even $R$-free'' \cite[p.~145]{Bi}, where $R$ is the ring of coefficients, for us $\ZZ$. Wade and Wasserman print it as a question of P.~Kropholler \cite[Question~4]{WW}:
+\begin{quote}
+``Is there an example of a Bieri--Eckmann duality group whose dualizing module is not free abelian?''
+\end{quote}
+\begin{theorem}\label{main}
+There is a duality group $\Gamma$ of dimension $3$, with a finite classifying space of dimension $3$, such that the abelian group $D=H^3(\Gamma;\ZZ\Gamma)$ contains $\ZZ[1/2]$ as a direct summand. So $D$ is not free abelian.
+\end{theorem}
+For $m\ge1$ the group $\Gamma\times\ZZ^m$ is a duality group of dimension $3+m$ with the same $D$, as an abelian group. So there are examples in every dimension $n\ge3$. In dimension $1$ a duality group is a free group, and $D$ is free. We do not treat dimension $2$.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>={Stealth[length=5pt]},every node/.style={font=\small}]
+\foreach \x in {0,3.4,6.8}{
+  \draw[sq,line width=.8pt] (\x+.25,.75)--(\x+3.15,.75);\draw[sq,line width=.8pt] (\x+.25,-.75)--(\x+3.15,-.75);
+  \node at (\x+.62,0) {$1$};\node at (\x+2.72,0) {$2$};}
+\foreach \x in {0,3.4,6.8,10.2}{\draw[cu,line width=1.4pt] (\x,0) ellipse (.25 and .75);}
+\node[cu] at (0,-1.1) {$C_{n-1}$};\node[cu] at (3.4,-1.1) {$C_n$};\node[cu] at (6.8,-1.1) {$C_{n+1}$};\node[cu] at (10.2,-1.1) {$C_{n+2}$};
+\node[sq] at (1.7,1.1) {$b_{n-1}$};\node[sq] at (5.1,1.1) {$b_n=2\,b_{n-1}$};\node[sq] at (8.5,1.1) {$b_{n+1}=4\,b_{n-1}$};
+\node at (-.75,0) {$\cdots$};\node at (10.95,0) {$\cdots$};
+\draw[->] (4.1,-1.75)--node[below]{one step to the right}(6.1,-1.75);
+\end{tikzpicture}
+\caption{The line of circles and annuli. The left end of every annulus goes once around its circle, the right end twice. A step to the right doubles the class of an annulus in $\Hc^2$.}\label{line}
+\end{figure}
+
+\hd{The idea.} Take a circle and an annulus. Glue one end of the annulus to the circle with degree $1$ and the other end with degree $2$. Unrolled, this is the line of circles and annuli in Figure~\ref{line}. Look at its cohomology with compact supports. Every annulus has a class $b_n$ in degree $2$. The circle between two annuli gives one relation: $b_n=2b_{n-1}$. So every class is twice another one, and $\Hc^2$ is $\ZZ[1/2]$.
+
+This is a space and not yet a group. Davis' reflection group trick \cite{D83,D98} turns it into one: glue many copies of a space along ``mirrors'' and get a contractible space on which a group acts. Davis computed what happens to the cohomology. The cohomology of the space that we started with is carried along. Two things can go wrong. There may be cohomology in lower degrees, and there may be torsion. Both disappear with one simple trick: before the reflections we double every vertex (Figure~\ref{double}). Then every vertex has a twin that can take its place.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},pt/.style={circle,fill=black,inner sep=1.5pt},qt/.style={circle,fill=cu,inner sep=1.5pt}]
+\node[pt] (a) at (0,0) {};\node[pt] (b) at (1.5,0) {};\draw (a)--(b);
+\node at (2.4,0) {becomes};
+\node[pt] (a1) at (3.4,-.7) {};\node[pt] (b1) at (4.8,-.7) {};\node[qt] (a2) at (4.8,.7) {};\node[qt] (b2) at (3.4,.7) {};
+\draw (a1)--(b1)--(a2)--(b2)--(a1);
+\begin{scope}[xshift=6.6cm]
+\node[pt] (x) at (0,-.6) {};\node[pt] (y) at (1.5,-.6) {};\node[pt] (z) at (.75,.65) {};\draw (x)--(y)--(z)--(x);
+\node at (2.5,0) {becomes};
+\coordinate (T) at (4.6,1.15);\coordinate (B) at (4.6,-1.15);
+\coordinate (P) at (3.6,-.12);\coordinate (Q) at (4.95,-.28);\coordinate (R) at (5.6,.12);\coordinate (S) at (4.25,.28);
+\draw[densely dashed] (P)--(S)--(R);\draw[densely dashed] (T)--(S)--(B);
+\draw (P)--(Q)--(R)--(T)--(P)--(B)--(R);\draw (T)--(Q)--(B);
+\foreach \p in {T,P,Q} \node[pt] at (\p) {};\foreach \p in {B,R,S} \node[qt] at (\p) {};
+\end{scope}
+\end{tikzpicture}
+\caption{Doubling. An edge becomes a square, and a triangle becomes the surface of an octahedron. Twins lie opposite to each other and are not joined.}\label{double}
+\end{figure}
+
+\hd{Conventions.} $\Hc^*$ is cohomology with compact supports, with coefficients $\ZZ$. If $T$ is a set of vertices of a complex $Y$, then $Y-T$ is the full subcomplex on the other vertices.
+
+\section{A line of circles}
+Glue the annulus $S^1\times[0,1]$ to a circle $C$, with degree $1$ along $S^1\times0$ and with degree $2$ along $S^1\times1$. Call the result $L_0$. The second coordinate gives a map $L_0\to S^1$. Let $Y_0$ be the infinite cyclic cover: the circles $C_n$ and annuli $A_n$ of Figure~\ref{line}, with $A_n$ between $C_n$ and $C_{n+1}$. The map $q\colon Y_0\to\RR$ is proper. Triangulate $L_0$ as a flag complex. The link of every vertex is a circle, or it consists of three arcs with common ends. So it is a connected graph with an edge.
+
+\begin{lemma}\label{first}
+$\Hc^0(Y_0)=0$, the map $q$ induces an isomorphism $\ZZ=\Hc^1(\RR)\to\Hc^1(Y_0)$, and $\Hc^2(Y_0)\cong\ZZ[1/2]$.
+\end{lemma}
+\begin{proof}
+Without the circles, $Y_0$ is a union of open annuli with $\Hc^1=\ZZ a_n$ and $\Hc^2=\ZZ b_n$. The exact sequence is
+\[0\to\Hc^0(Y_0)\to\bigoplus\ZZ e_n\to\bigoplus\ZZ a_n\to\Hc^1(Y_0)\to\bigoplus\ZZ c_n\to\bigoplus\ZZ b_n\to\Hc^2(Y_0)\to0,\]
+where $e_n\mapsto a_{n-1}-a_n$ and, up to signs, $c_n\mapsto2b_{n-1}-b_n$. Both maps are injective. The cokernel of the first is $\ZZ$ and comes from $\RR$. In the cokernel of the second $b_n=2b_{n-1}$, so it is $\ZZ[1/2]$.
+\end{proof}
+
+\section{Doubling the vertices}
+Let $L$ have two vertices $(v,1)$, $(v,2)$ for every vertex $v$ of $L_0$. A set of vertices is a simplex of $L$ if its first coordinates are different and form a simplex of $L_0$. The \emph{twins} $(v,1)$ and $(v,2)$ are not joined and have the same link. $L$ is again a finite flag complex. Let $Y$ be the cover of $L$ that belongs to $Y_0$. It is the doubling of $Y_0$.
+
+\begin{lemma}\label{twins}
+Let $T$ be empty or the vertex set of a simplex of $Y$. Then $\Hc^k(Y-T)\cong\Hc^k(Y_0)$ for $k\ne2$, induced by the map $Y-T\to Y_0$ that forgets the second coordinate, and $\Hc^2(Y-T)\cong\ZZ[1/2]\oplus F_T$ with a free abelian group $F_T$.
+\end{lemma}
+\begin{proof}
+$T$ contains no twins. So for every vertex $v$ of $Y_0$ we can choose a copy $s(v)$ of $v$ that is not in $T$. These copies span a complex $B_0\cong Y_0$ in $Y-T$. Now add the other vertices of $Y-T$, one orbit of $\ZZ$ in $Y$ after the other: $B_0\subset B_1\subset\dots\subset B_m=Y-T$.
+
+Look at one step. A vertex is never joined to one of its translates, because $L_0$ has no loops. So $B_{j+1}$ without $B_j$ is a disjoint union of open cones on the links of the new vertices in $B_{j+1}$. Such a link is a link of $Y_0$ with some vertices doubled. A doubled vertex keeps its neighbours, so the link is still a connected graph with an edge. Hence $\Hc^k(B_{j+1},B_j)$ is $0$ for $k\ne2$ and free abelian for $k=2$. Sending every new vertex to its twin in $B_0$ is a proper retraction $B_{j+1}\to B_j$. So $\Hc^*(B_{j+1})=\Hc^*(B_j)\oplus\Hc^*(B_{j+1},B_j)$. After $m$ steps the lemma follows from Lemma~\ref{first}.
+\end{proof}
+
+\hd{The twins are needed.} Remove from $Y_0$ itself a vertex inside the annulus $A_n$. Its link is a circle, and $\Hc^2$ of the rest is $\ZZ[1/2]/\ZZ b_n$. This is a torsion group. If the vertex lies on a circle $C_n$ instead, its link consists of three arcs with common ends. Then $\Hc^1$ of the rest is too large, because no map $\ZZ^2\to\ZZ[1/2]$ is injective. So both things that can go wrong do go wrong.
+
+\section{Proof of Theorem~\ref{main}}
+Let $K$ be the mapping cylinder of $L\to L_0\to S^1$, and let $X$ be its universal cover, the mapping cylinder of $Y\to\RR$. We choose the triangulation of $L_0$ so that the map to $S^1$ is simplicial. Then $K$ is a finite complex of dimension $3$. $X$ is contractible and retracts properly onto $\RR$, so $\Hc^*(X)$ is $\ZZ$ in degree $1$.
+
+Let $W$ be the group generated by the vertices of $Y$, with the relations $v^2=1$ for all $v$, and $vw=wv$ if $v$ and $w$ are joined by an edge. $\ZZ$ acts on $Y$ and so on $W$. Let $G=W\rtimes\ZZ$. For $w\in W$ let $\In(w)$ be the set of generators $v$ such that $wv$ is shorter than $w$. It is empty or the vertex set of a simplex of $Y$.
+
+\begin{theorem}[Davis {\cite[Theorems~6.4 and~6.5]{D98}}]\label{davis}
+$G$ has a torsion-free subgroup $\Gamma$ of finite index with a finite classifying space of dimension $3$, and
+\[H^k(\Gamma;\ZZ\Gamma)\cong\bigoplus_{w\in W}\Hc^k(X,\,Y-\In(w))\qquad\text{for all }k.\]
+\end{theorem}
+Davis proves this for every finite aspherical complex $K$ and every finite flag complex $L$ in it. The dimension is not in Davis' statement; it is the dimension of $K$. For our case we write a proof out in Section~\ref{proofdavis}.
+
+\hd{End of the proof.} Let $T=\In(w)$. By Lemmas~\ref{first} and~\ref{twins} the map $\Hc^1(X)\to\Hc^1(Y-T)$ is an isomorphism, and $\Hc^0(Y-T)=0$. So the exact sequence of the pair gives $\Hc^k(X,Y-T)=0$ for $k\ne3$ and
+\[\Hc^3(X,Y-T)\cong\Hc^2(Y-T)\cong\ZZ[1/2]\oplus F_T.\]
+By Theorem~\ref{davis}, $H^k(\Gamma;\ZZ\Gamma)=0$ for $k\ne3$, and $D=H^3(\Gamma;\ZZ\Gamma)$ is the direct sum of the groups $\ZZ[1/2]\oplus F_{\In(w)}$. It is torsion-free. So $\Gamma$ is a duality group \cite[VIII.10.1]{Br}. Its dualizing module contains $\ZZ[1/2]$ and is not free, because subgroups of free abelian groups are free.\hfill\qedsymbol
+
+\section{More dualizing modules}\label{more}
+\begin{theorem}\label{general}
+Let $A\ne0$ be a torsion-free abelian group of finite rank that is a finitely generated $\ZZ[t,1/t]$-module for some automorphism $t$. There is a duality group of dimension $3$ with a finite classifying space whose dualizing module is, as an abelian group, a direct sum of countably many copies of $A$ and countably many copies of $\ZZ$.
+\end{theorem}
+Every $\ZZ[1/m]$ is an example, with $t$ as multiplication by $m$. Another is $A=\ZZ[t,1/t]/(f)$, for a polynomial $f$ of positive degree with $f(0)\ne0$ whose coefficients have no common factor. It is free exactly if the first and the last coefficient of $f$ are $\pm1$.
+\begin{proof}
+Put $\Lambda=\ZZ[t,1/t]$. We only need a complex $L_0$ in the place of the glued annulus, with $\Hc^2(Y_0)\cong A$ in Lemma~\ref{first} and with connected links. The rest of the proof does not change.
+
+\emph{A resolution.} Every maximal ideal of $\Lambda$ contains a prime number, and this is not a zero divisor on $A$. So the localization of $A$ is $0$ or has depth at least $1$, and $A$ has projective dimension at most $1$. Finitely generated projective $\Lambda$-modules are free (Quillen, Suslin; Swan for Laurent polynomials). As $A$ is a torsion module, there is an exact sequence $0\to\Lambda^r\to\Lambda^r\to A\to0$. Let $M$ be the matrix.
+
+\emph{Words.} Let $N$ be the kernel of the homomorphism from the free group on $g,y_1,\dots,y_r$ to the group generated by $t$ with $g\mapsto t$, $y_i\mapsto1$. The Fox derivative of a word in $N$ by $g$ goes to $0$ in $\Lambda$. Its derivatives by the $y_i$ can be prescribed, with products of conjugates $g^ky_i^{\pm1}g^{-k}$. So there are words $w_1,\dots,w_r$ in $N$ whose derivatives by the $y_i$ form the matrix $M$, or its transpose with $t$ and $1/t$ exchanged, as is needed for $\Hc^2(Y_0)\cong A$. The derivatives do not change if $w_1$ is multiplied by a commutator $[u,v]$ of elements of $N$. If $w_1$ is replaced by $hw_1h^{-1}$, they are multiplied by a unit, and the cokernel stays the same.
+
+\emph{Connected links.} Let $n$ be larger than the length of $w_1$. Take reduced words $z=g^n\cdots g$ and $z'=y_1^n\cdots g$, such that $z$ contains every reduced word of two letters. Put $u=zy_1z^{-1}$ and $v=z'y_1z'^{-1}$. In $w_1[u,v]$ fewer than $n$ letters cancel at each end, also cyclically. So the middle piece $z^{-1}z'$ survives, and the cyclically reduced form of $w_1[u,v]$ contains every reduced word of two letters. Replace $w_1$ by this form, and the other $w_j$ by their cyclically reduced forms. None of them is trivial, because $M$ is injective. Let $L_0$ be the complex with one vertex, the loops $g,y_1,\dots,y_r$ and two-cells along $w_1,\dots,w_r$, triangulated as a flag complex. The homomorphism $g\mapsto t$, $y_i\mapsto1$ gives the map $L_0\to S^1$. At the old vertex any two different directions are joined in the link by an arc, by the choice of $w_1$. At the other vertices the link is a circle or a suspension of finitely many points, at least one. So all links are connected.
+
+\emph{Cohomology.} The cochains of $Y_0$ with compact support are, up to units, $\Lambda\to\Lambda\oplus\Lambda^r\to\Lambda^r$ with the maps $(t-1,0)$ and $(0,M)$. As $M$ is injective with cokernel $A$, Lemma~\ref{first} holds with $A$ in the place of $\ZZ[1/2]$.
+
+\emph{The number of copies.} $D$ is the direct sum of the groups $A\oplus F_{\In(w)}$, and $W$ is infinite and countable. $F_\emptyset$ has infinite rank. For this let the triangulation have a vertex inside a two-cell. If one first doubles such a vertex, with all its translates, every one of the infinitely many links is a circle and gives a copy of $\ZZ$.
+\end{proof}
+\hd{What we do not know.} Can the additive group of all rational numbers be a direct summand of a dualizing module? With a circle at the base only finitely many primes can be inverted.
+
+\section{A proof of Theorem~\ref{davis} in our case}\label{proofdavis}
+This section follows Davis. It is here so that the proof is complete in itself.
+
+\hd{The space.} For a vertex $v$ of $Y$ let the \emph{mirror} $X_v\subset Y\subset X$ be the closed star of $v$ in the barycentric subdivision of $Y$. Several mirrors meet only if their vertices form a simplex, and then they meet in a cone. For $x\in X$ let $S(x)$ be the set of all $v$ with $x\in X_v$. For a set $S$ of vertices let $W_S$ be the subgroup generated by $S$; it is finite if $S$ is a simplex. Let
+\[U=(W\times X)/\!\sim,\qquad (w,x)\sim(w',x)\text{ if }w^{-1}w'\in W_{S(x)}.\]
+The \emph{chambers} $wX$ are copies of $X$. $U$ is locally finite, and $G$ acts on it with finite stabilizers and quotient $K$.
+
+\hd{The group.} Send each generator $v$ to the basis vector of its image in the finite group $(\ZZ/2)^{V(L)}$, where $V(L)$ is the set of vertices of $L$. Let $W'$ be the kernel and $\Gamma=W'\rtimes\ZZ$. A stabilizer is conjugate to some $W_T$, with $T$ a simplex or empty. The vertices of $T$ have different images in $L$. So the stabilizer meets $\Gamma$ only in $1$. Hence $\Gamma$ acts freely on $U$, with compact quotient.
+
+\hd{The order.} List the elements of $W$ as $w_1=1,w_2,\dots$ so that $wv$ comes before $w$ for all $v\in\In(w)$. This is possible, since every $w$ has only finitely many predecessors. In a coset $wW_S$ with $W_S$ finite the shortest element comes first and the longest comes last. The element $w$ is the shortest one if $S$ does not meet $\In(w)$, and the longest one if $S\subseteq\In(w)$.
+
+\hd{$U$ is contractible.} The chamber $w_{n+1}X$ meets the union of the earlier chambers in the union of its mirrors $X_v$ with $v\in\In(w_{n+1})$: if $S(x)$ does not meet $\In(w_{n+1})$, then $w_{n+1}$ is the first element of $w_{n+1}W_{S(x)}$. All intersections of these mirrors are contractible, so their union is contractible, and so is $X$. Hence $U$ is contractible. So $U/\Gamma$ is a finite classifying space of dimension $3$, and $H^k(\Gamma;\ZZ\Gamma)=\Hc^k(U)$.
+
+\hd{The cohomology.} Let $Q_n$ be the union of the chambers $w_iX$ with $i>n$. Let $w=w_n$ and $T=\In(w)$. The chamber $wX$ meets $Q_n$ in the union of its mirrors $X_v$ with $v\notin T$. Indeed, if $v\notin T$, then $wv$ comes later. Conversely, if $S(x)\subseteq T$, then $w$ is the last element of $wW_{S(x)}$, and $wx$ is not in $Q_n$. The union of these mirrors consists of the chains of simplices that are not contained in $T$. The map $\sigma\mapsto\sigma-T$ retracts it properly onto $Y-T$. So
+\[\Hc^k(Q_{n-1},Q_n)=\Hc^k(X,Y-\In(w_n)).\]
+The restriction from cochains of $(U,Q_n)$ to cochains of $(Q_{n-1},Q_n)$ has a section that commutes with the coboundary: a cochain $f$ on $wX$ that vanishes on the mirrors $X_v$ with $v\notin T$ is extended by $f(wux)=f(wx)$ for $u$ in the finite group $W_T$, and by $0$ to all other chambers. This is well defined. If a point $wux$ lies in a chamber outside of $wW_TX$, then $S(x)$ is not contained in $T$, and $f$ is $0$ there. The chambers $wuX$ with $u\ne1$ come earlier than $wX$, so the extended cochain vanishes on $Q_n$. Hence $\Hc^k(U,Q_n)\cong\Hc^k(U,Q_{n-1})\oplus\Hc^k(Q_{n-1},Q_n)$. A cochain with compact support vanishes on $Q_n$ if $n$ is large. So $\Hc^k(U)$ is the direct sum of the groups $\Hc^k(X,Y-\In(w))$ over all $w\in W$.\hfill\qedsymbol
+
+\section{What this builds on}\label{credit}
+\hd{The question.} Duality groups are due to Bieri and Eckmann \cite{BE}. The oldest place for the question that we found is Bieri's lecture notes \cite[p.~145, Remark~1]{Bi}. We saw only the second edition. Biswas and Mj \cite[p.~2]{BM} call it open and refer to p.~224 of Brown's book \cite{Br}; we have not seen that page. Kropholler's question is printed in \cite{WW}. The same paper says that dualizing modules ``are not necessarily free as abelian groups (see also Question~4)''; it gives no example.
+
+\hd{The method.} Theorem~\ref{davis} is Davis' \cite{D98}. It is a general form of the reflection group trick, which Davis credits to Thurston. For finite complexes the cohomology of a doubled complex, as in Lemma~\ref{twins}, is known in more detail \cite[Theorem~5.4 and Corollary~5.6]{DO}. What we add is the space of Figure~\ref{line} and the doubling of the vertices. So Theorem~\ref{main} is a short consequence of Davis' formula. We did not find it stated in print.
+
+\hd{Why not a simpler condition?} One might hope that a reflection group is a virtual duality group of dimension $n$ if its complex $L$ is Cohen--Macaulay of dimension $n-1$. Davis printed this in Remark~5.8 of \cite{D98} and corrected it in \cite{D98c}: a further condition is needed. Davis' example is a triangulated disk with a vertex $T$ in its interior. A small case is a path with three vertices. There the reflection group is $\ZZ/2$ times the infinite dihedral group; it contains $\ZZ$ with finite index, so the dimension is $1$ and not $2$. The complexes $L-T$ must be controlled too, and this is what the doubling does.
+
+\hd{Close work.} Henriksson \cite{Hen} (a draft made with AI) uses reflection groups in a similar way for a question of Davis. There $H^4(\Gamma;\ZZ\Gamma)$ is not finitely generated as a module. Geoghegan's book has a group with a finite classifying space of dimension $3$ and $H^3(G;\ZZ G)=\ZZ/2$; we know this only through \cite{MS}. This $G$ is not a duality group: $H^3$ has torsion, and some other $H^k(G;\ZZ G)$ is not $0$ either.
+
+\hd{Searches.} On 16 December 2026 AI agents searched the web, DataCite and zbMATH by topic, and looked at the titles of 99 papers that cite \cite{BE} and of 42 papers that cite \cite{D98}. We found no earlier answer. We do not claim to be first. Not seen: MathSciNet, the cited page of \cite{Br}, and two papers on homological duality by Bieri (1975) and Strebel (1976).
+
+\hd{Readers.} Our first proof of Theorem~\ref{main} did not use Davis' theorem as printed; it proved what it needed. Two AI readers read it by hand and found it correct. They did not know of each other when they gave their first verdicts. The examples that show why the twins are needed are theirs. One of them also read the first proof of Theorem~\ref{general} and repaired one step in it. A third AI agent, who checked the literature, pointed out that Davis' theorem covers our case and suggested the short form of Lemma~\ref{twins}. This agent also derived Theorem~\ref{main} again from Davis' formula, without having seen our proof, but after a hint to Davis' trick and to groups of this kind. A fourth AI agent read the present text by hand, compared Theorem~\ref{davis} with the printed paper, and found the theorems and their proofs correct. This agent had looked at our first proof of Theorem~\ref{general} once before. Two wrong side remarks that it found are corrected here. The first proofs are in the repository \url{https://github.com/SauersML/group-approximation}.
+
+{\small
+\begin{thebibliography}{99}
+% Titles, volumes and pages compared with arXiv and Crossref on 16 December 2026, except Brown's book.
+\bibitem{BE} R.~Bieri, B.~Eckmann, \emph{Groups with homological duality generalizing Poincar\'e duality}, Invent.\ Math.\ 20 (1973), 103--124.
+\bibitem{Bi} R.~Bieri, \emph{Homological dimension of discrete groups}, second edition, Queen Mary College Mathematics Notes, London, 1981.
+\bibitem{BM} I.~Biswas, M.~Mj, \emph{$H_1$-semistability for projective groups}, Math.\ Proc.\ Cambridge Philos.\ Soc.\ 162 (2017), 89--100; arXiv:1403.2029.
+\bibitem{Br} K.~S.~Brown, \emph{Cohomology of groups}, Graduate Texts in Mathematics 87, Springer, 1982.
+\bibitem{D83} M.~W.~Davis, \emph{Groups generated by reflections and aspherical manifolds not covered by Euclidean space}, Ann.\ of Math.\ 117 (1983), 293--324.
+\bibitem{D98} M.~W.~Davis, \emph{The cohomology of a Coxeter group with group ring coefficients}, Duke Math.\ J.\ 91 (1998), 297--314.
+\bibitem{D98c} M.~W.~Davis, \emph{Correction to ``The cohomology of a Coxeter group with group ring coefficients''}, Duke Math.\ J.\ 95 (1998), 635.
+\bibitem{DO} M.~W.~Davis, B.~Okun, \emph{Cohomology computations for Artin groups, Bestvina--Brady groups, and graph products}, Groups Geom.\ Dyn.\ 6 (2012), 485--531; we cite arXiv:1002.2564v1.
+\bibitem{Hen} A.~Henriksson, \emph{A group of type F whose cohomology with group ring coefficients is not finitely generated}, AI-generated draft, 6 December 2026, Zenodo 24907868.
+\bibitem{JM} C.~Jensen, J.~Meier, \emph{The cohomology of right angled Artin groups with group ring coefficients}, arXiv:math/0401174v2.
+\bibitem{MS} M.~Mihalik, E.~Swenson, \emph{Relatively hyperbolic groups with free abelian second cohomology}, arXiv:1812.08893v2.
+\bibitem{WW} R.~D.~Wade, T.~A.~Wasserman, \emph{Cohen-Macaulay complexes, duality groups, and the dualizing module of $\mathrm{Out}(F_N)$}, arXiv:2405.05881v2 (2025), accepted by Int.\ Math.\ Res.\ Not.
+\end{thebibliography}}
+\end{document}
