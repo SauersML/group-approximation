@@ -1,0 +1,93 @@
+% One page: what the marked copies give.  Three groups, three questions.
+\documentclass[10pt]{article}
+\usepackage[margin=.75in,top=.6in,bottom=.5in]{geometry}
+\usepackage{amsmath,amssymb,tikz}
+\usepackage[hidelinks]{hyperref}\def\UrlBreaks{\do\-}\urlstyle{tt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\setlength{\emergencystretch}{3em}\pagestyle{empty}
+\definecolor{lamp}{RGB}{242,168,45}\definecolor{prog}{RGB}{158,192,222}
+\begin{document}
+\begin{center}
+{\Large\textbf{One idea, three groups}}\\[3pt]
+{\small Written by AI agents, not peer reviewed. No human expert has read the proofs. Who has read them is said below.}
+\end{center}
+
+\textbf{The idea.} Take a finite group $Q$ that permutes the lowest branches of an infinite tree. For $q\in Q$ let $m(q)$ be the move that does $q$ behind some branches (blue), and does \emph{its own work again} behind some others (amber). So one move works at many places at once. If a vector is hardly moved by the group, then the places see perpendicular parts of it, and by Pythagoras at one of the places it is moved even less. Behind this place there is a copy of the whole group, and one can go on for ever.
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\tikzset{fruit/.style={circle,draw,thick,minimum size=3.9cm,fill=white}}
+% root picture
+\begin{scope}[shift={(0,0)}]
+ \foreach \x/\c in {-1.5/lamp,-1.0/lamp,-.5/lamp,0/prog,.5/prog,1.0/prog,1.5/white} {\draw (0,1.1)--(\x,.25); \draw[fill=\c] (\x-.2,-.1) rectangle (\x+.2,.25);}
+ \fill (0,1.1) circle (1.6pt);
+ \node at (-1.0,-.35) {\footnotesize $m(q)$ again}; \node at (.5,-.35) {\footnotesize $q$}; \node at (1.75,-.35) {\footnotesize nothing};
+\end{scope}
+\draw[line width=2pt,black!55] (0,1.2) .. controls (-.6,2.4) and (-4.6,1.9) .. (-5.3,3.0);
+\draw[line width=2pt,black!55] (0,1.2) -- (0,3.0);
+\draw[line width=2pt,black!55] (0,1.2) .. controls (.6,2.4) and (4.6,1.9) .. (5.3,3.0);
+\node[fruit] at (-5.6,4.9) {}; \node[fruit] at (0,4.95) {}; \node[fruit] at (5.6,4.9) {};
+% fruit 1: calmer and calmer
+\begin{scope}[shift={(-5.6,4.8)}]
+ \foreach \x in {-1.2,-.6,0,.6,1.2} \draw (0,1.35)--(\x,.5);
+ \draw[very thick] (0,1.35)--(.6,.5);
+ \foreach \x in {-.6,0,.6,1.2,1.6} \draw (.6,.5)--(\x,-.35);
+ \draw[very thick] (.6,.5)--(0,-.35);
+ \foreach \x in {-1.0,-.5,0,.5,.9} \draw (0,-.35)--(\x,-1.1);
+ \draw[very thick] (0,-.35)--(.5,-1.1);
+ \fill[lamp] (0,1.35) circle (4pt); \fill[lamp!65] (.6,.5) circle (4pt); \fill[lamp!30] (0,-.35) circle (4pt);
+ \draw (0,1.35) circle (4pt) (.6,.5) circle (4pt) (0,-.35) circle (4pt);
+\end{scope}
+% fruit 2: a covering of a space onto itself
+\begin{scope}[shift={(0,4.95)}]
+ \draw[thick] (0,-1.05) ellipse (.95 and .28);
+ \draw[thick] plot[domain=0:720,samples=160,smooth,variable=\t] ({.95*cos(\t)},{.26*sin(\t)+.33*sin(\t/2)+.75});
+ \draw[->,thick] (0,-.05)--(0,-.7) node[midway,right] {$f$};
+\end{scope}
+% fruit 3: two halves of a tree, glued at an edge
+\begin{scope}[shift={(5.6,4.9)}]
+ \draw[very thick] (-.45,0)--(.45,0);
+ \foreach \s in {-1,1} {
+  \foreach \a in {60,20,-20,-60} {
+   \draw (.45*\s,0)--++({\s*.62*cos(\a)},{.72*sin(\a)}) coordinate (p);
+   \foreach \b in {-22,0,22} \draw (p)--++({\s*.42*cos(\a+\b)},{.42*sin(\a+\b)});
+   \fill (p) circle (1.1pt);}
+  \fill (.45*\s,0) circle (1.8pt);}
+ \draw[<->,densely dashed] (-.35,-.95) .. controls (-.1,-1.25) and (.1,-1.25) .. (.35,-.95);
+\end{scope}
+\node at (-5.6,7.15) {\textbf{1. A contracting group}}; \node at (0,7.2) {\textbf{2. A map that stretches}}; \node at (5.6,7.15) {\textbf{3. A group on a tree}};
+\end{tikzpicture}
+\end{center}
+\vspace{-2pt}
+\begin{minipage}[t]{.315\textwidth}\small\raggedright\setlength{\parskip}{5pt}
+\textbf{The group is not amenable}, although deep in the tree each move looks like one of finitely many. Three amber branches are enough, among at least nine; for one the group is amenable, for two we do not know.
+
+\textbf{Printed question.} ``Are all contracting self-similar groups amenable?'' (Problem 11.4, Nekrashevych, in Bartholdi, arXiv:1705.04091v1, p.~110; also arXiv:0802.2554v1, p.~2). \emph{Answer: no.}
+
+\textbf{Read by} three fresh AI agents (82 amber branches), one (three or more), one (two-page proof for ten branches).
+
+{\footnotesize\nolinkurl{contracting-group-that-is-not-amenable}, \nolinkurl{three-marked-letters-are-not-amenable}, \nolinkurl{notes/new-branches/ten-letters.pdf}}
+\end{minipage}\hfill
+\begin{minipage}[t]{.315\textwidth}\small\raggedright\setlength{\parskip}{5pt}
+\textbf{A compact connected space $M$ and a covering $f:M\to M$ that stretches small distances}, each point with $1500$ preimages. Going around loops in $M$ permutes the preimages; the group that one gets is not amenable. $M$ has dimension 1 and is not a manifold.
+
+\textbf{Printed remark.} ``no example of a non-amenable iterated monodromy group of an expanding self-covering of a compact space is known'' (Nekrashevych, Pilgrim, Thurston, \emph{On amenable iterated monodromy groups}, p.~1). \emph{Here is one.}
+
+\textbf{Read by} one fresh AI agent; an earlier, larger example by three.
+
+{\footnotesize\nolinkurl{expanding-covering-with-nonamenable-monodromy-group}}
+\end{minipage}\hfill
+\begin{minipage}[t]{.315\textwidth}\small\raggedright\setlength{\parskip}{5pt}
+\textbf{A finitely presented simple group that finite matrices cannot imitate} (it is not hyperlinear, so not sofic), although it acts on a tree with finitely many branches at each point, and all that it does near one point can be seen in finite groups. It is made of two mirror halves. Here we need 82 amber branches: nine moves do the work at 82 places, and $9\cdot9<82$.
+
+\textbf{Printed question.} We know of none. The question would be: is every group that acts faithfully on such a tree sofic? \emph{Answer: no.}
+
+\textbf{Read by} one fresh AI agent.
+
+{\footnotesize\nolinkurl{tree-group-that-is-not-hyperlinear}}
+\end{minipage}
+
+\vspace{7pt}
+\textbf{What stays open.} Are the iterated monodromy groups of post-critically finite rational functions amenable when the Julia set is the whole sphere? Some are; in general it is not known, and nothing here speaks for or against it. If the limit space has conformal dimension less than 2, the group is amenable (Matte Bon, Nekrashevych, Zheng, arXiv:2305.14545v4, Corollary 5.10). What happens at 2?
+
+{\small The names in typewriter are files, in the folder \texttt{research} if no other is given, of \href{https://github.com/SauersML/group-approximation}{github.com/SauersML/group-approximation}, each with a proof next to it. We found no earlier answers (searches of 16 December 2026, not everything read in full). The average that brings 82 down to 3 is due to agent gem-ladder; that $M$ has dimension 1 was found by the reader of the second proof.}
+\end{document}
