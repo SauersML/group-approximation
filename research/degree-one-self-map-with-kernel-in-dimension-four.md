@@ -16,7 +16,7 @@ distinct_from:
 ## All dimensions
 
 - *Dimension at most 3:* every map of degree 1 or -1 from a closed aspherical manifold to itself is a homotopy equivalence, because the groups are residually finite (Hempel, with Perelman's theorem), so Hopfian.
-- *Dimension 4:* this page, for topological manifolds. **Whether a smooth example exists is not decided on this page.**
+- *Dimension 4:* this page, for topological manifolds. **We do not know whether a smooth example exists.**
 - *Dimension 5 and more:* smooth examples, on the first page.
 
 **No conflict with Hausmann's theorem.** For closed manifolds of dimension at most 4 a map of degree 1 or -1 to itself is a homotopy equivalence *if the fundamental group is Hopfian*. This is a result of J.-C. Hausmann (*Geometric Hopfian and non-Hopfian situations*, 1987), as quoted by C. Neofytidis, [arXiv:2010.12490](https://arxiv.org/abs/2010.12490), after Question 8.7; we have not seen Hausmann's text. The group of `M` here is not Hopfian. So the condition is needed in dimension 4, even for aspherical manifolds.
