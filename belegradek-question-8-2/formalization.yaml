@@ -1,0 +1,287 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    A group in the class of Monod and Shalom that is not acylindrically
+    hyperbolic (Belegradek's Question 8.2)
+  description: >-
+    A countable group G is in the class C_reg of N. Monod and Y. Shalom if its
+    second bounded cohomology with coefficients in the regular representation,
+    H^2_b(G; l^2(G)), is not zero. Every countable acylindrically hyperbolic
+    group is in this class. I. Belegradek asked in "Topology of open
+    nonpositively curved manifolds" (arXiv:1306.1256v3, Question 8.2, page 16):
+    "Is every group in C_reg acylindrically hyperbolic?" The answer is no. The
+    compared theorem states that there is a group G that is in C_reg, for real
+    and for complex coefficients, and that is not acylindrically hyperbolic.
+    The group is countable but not finitely generated; for finitely generated
+    groups nothing is claimed. Idea of the proof: a bounded alternating
+    2-cocycle of a vertex group extends, with the same bound, over a tree with
+    cyclic edge groups. So a non-zero class survives an infinite tower of HNN
+    extensions. The tower makes every element of infinite order conjugate to
+    its square, and then every acylindrical action on a hyperbolic space has an
+    empty limit set. No published theorem is assumed; the axioms are propext,
+    Classical.choice and Quot.sound. Breuillard, Kalantar, Kennedy and Ozawa
+    (arXiv:1410.2518, page 22) state without example or reference that the
+    inclusion of the acylindrically hyperbolic groups in C_reg is proper, so the
+    answer may have been known to experts. The extension over trees follows an
+    idea of Bucher, Burger, Frigerio, Iozzi, Pagliantini and Pozzetti
+    (arXiv:1305.2612), the first cocycle an idea of Rolli (arXiv:0911.4234),
+    and the last step a theorem of Osin (arXiv:1304.1246). AI agents, directed
+    by the author, found the argument and wrote the Lean proof and this text.
+  # People only. Never list an AI model, agent or tool in these two fields.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.GR]
+  msc2020: ["20F65", "20F67", "20J06"]
+
+sources:
+  - title: >-
+      A countable group with non-zero second bounded cohomology in its regular
+      representation that is not acylindrically hyperbolic
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: AI agents
+        role: >-
+          Found the argument, wrote the page with the first proof, the Lean
+          proof and the prose, directed by the author
+    note: >-
+      The argument was first committed to SauersML/group-approximation on
+      2026-12-16 at 15:42 UTC (commit
+      4e032b04811657278323b01af17c8c63bb4e6d5f, page
+      research/monod-shalom-group-without-loxodromics.md), with two other groups
+      as examples. The group in Lean is a variant made for this package.
+      First literature search, 2026-12-16: web searches on the class of Monod and
+      Shalom and groups that are not acylindrically hyperbolic, on infinite
+      torsion groups with unbounded quasi-cocycles, on bounded cohomology of
+      amalgams over amenable groups with dual coefficients, and on divisible
+      groups; the titles of the papers that cite arXiv:1306.1256,
+      arXiv:1310.6289 and arXiv:1305.2612. Second, independent search, also on
+      2026-12-16: the papers that cite 13 sources on these classes (the full text
+      of 416 of them on arXiv was searched, three more on arXiv were not), zbMATH
+      and MathOverflow. No earlier answer with a proof was found in either. Not
+      covered: MathSciNet, Google Scholar, and the printed book chapter of
+      Belegradek's survey. Not opened: the papers of Hamenstaedt, of Hull and
+      Osin, and of Bestvina, Bromberg and Fujiwara on this class.
+
+  - title: Topology of open nonpositively curved manifolds
+    authors: ["Igor Belegradek"]
+    year: "2013"
+    type: paper
+    id: "https://arxiv.org/abs/1306.1256"
+    location: >-
+      Section "Monod-Shalom's class and rank one elements", Question 8.2,
+      page 16 of version 3, page 15 of versions 1 and 2
+    relationship: background
+    contributors:
+      - name: Igor Belegradek
+        role: problem-proposer
+    note: >-
+      The question, word for word: "Is every group in C_reg acylindrically
+      hyperbolic?" The words are the same in versions 1, 2 and 3; version 1, of
+      5 June 2013, gives the year. The definitions of C_reg and of acylindrically
+      hyperbolic groups are taken from the same paper.
+
+  - title: C*-simplicity and the unique trace property for discrete groups
+    authors: ["Emmanuel Breuillard", "Mehrdad Kalantar", "Matthew Kennedy", "Narutaka Ozawa"]
+    year: "2014"
+    type: paper
+    id: "https://arxiv.org/abs/1410.2518"
+    location: "page 22"
+    relationship: background
+    note: >-
+      "The classes C_reg and D_reg both properly contain the class of
+      acylindrically hyperbolic groups", without an example or a reference for
+      the word "properly".
+
+  - title: L2-Betti numbers and non-unitarizable groups without free subgroups
+    authors: ["Denis Osin"]
+    year: "2009"
+    type: paper
+    id: "https://arxiv.org/abs/0812.2093"
+    location: "Theorem 2.3"
+    relationship: background
+    note: >-
+      Finitely generated torsion groups with positive first l^2-Betti number.
+      They are not acylindrically hyperbolic and lie in the class D_reg of A.
+      Thom; whether they lie in C_reg was not known. The same holds for the
+      groups of W. Lueck and D. Osin, "Approximating the first L2-Betti number
+      of residually finite groups", J. Topol. Anal. 3 (2011), which was not
+      opened and is cited from Minasyan and Osin.
+
+  - title: Low degree bounded cohomology and L2-invariants for negatively curved groups
+    authors: ["Andreas Thom"]
+    year: "2009"
+    type: paper
+    id: "https://arxiv.org/abs/0710.4207"
+    location: "Definition 2.6 and Remark 2.7"
+    relationship: background
+    note: >-
+      The class D_reg. Remark 2.7: neither inclusion between C_reg and D_reg is
+      known to hold.
+
+  - title: On acylindrical hyperbolicity of groups with positive first l2-Betti number
+    authors: ["Denis Osin"]
+    year: "2015"
+    type: paper
+    id: "https://arxiv.org/abs/1501.03066"
+    location: "page 5 of version 2"
+    relationship: background
+    note: >-
+      Says that no relation between C_reg and D_reg is known.
+
+  - title: Isometric embeddings in bounded cohomology
+    authors: ["Michelle Bucher", "Marc Burger", "Roberto Frigerio", "Alessandra Iozzi", "Cristina Pagliantini", "Maria Beatrice Pozzetti"]
+    year: "2013"
+    type: paper
+    id: "https://arxiv.org/abs/1305.2612"
+    location: "Theorem 1, its proof in Section 4, and Remark 4.2"
+    relationship: background
+    note: >-
+      The extension of bounded cocycles from vertex groups to the group of a
+      finite graph of groups with amenable edge groups, for trivial real
+      coefficients: projection to the star of a vertex, and at most one vertex
+      counts. The main step of the proof here follows this idea, with
+      coefficients in a Hilbert space.
+
+  - title: Quasi-morphisms on Free Groups
+    authors: ["Pascal Rolli"]
+    year: "2009"
+    type: paper
+    id: "https://arxiv.org/abs/0911.4234"
+    location: "Section 2, Remark (iii); Proposition 4.2 and Corollary 4.3"
+    relationship: background
+    note: >-
+      Non-trivial classes in the second bounded cohomology of free products
+      from bounded functions on the factors, for real coefficients; the
+      construction, without non-triviality, also for free groups and Hilbert
+      space coefficients. The first cocycle of the proof here, and the way to
+      show that it is not a coboundary, follow this idea.
+
+  - title: Orbit equivalence rigidity and bounded cohomology
+    authors: ["Nicolas Monod", "Yehuda Shalom"]
+    year: "2006"
+    type: paper
+    location: "Ann. of Math. 164 (2006), 825-878"
+    relationship: background
+    note: >-
+      The class C_reg is due to these authors, here and in "Cocycle
+      superrigidity and bounded cohomology for negatively curved spaces",
+      J. Differential Geom. 67 (2004). Not opened; cited from Belegradek's
+      paper.
+
+  - title: Bounded cohomology and isometry groups of hyperbolic spaces
+    authors: ["Ursula Hamenstädt"]
+    year: "2008"
+    type: paper
+    location: "J. Eur. Math. Soc. 10 (2008), 315-349"
+    relationship: background
+    note: >-
+      Acylindrically hyperbolic groups are in C_reg. This also follows from
+      M. Hull and D. Osin, Algebr. Geom. Topol. 13 (2013), and M. Bestvina,
+      K. Bromberg and K. Fujiwara, Comment. Math. Helv. 91 (2016). Not used in
+      the proof. Not opened; cited from Belegradek and from Minasyan and Osin.
+
+  - title: Acylindrically hyperbolic groups
+    authors: ["Denis Osin"]
+    year: "2013"
+    type: paper
+    id: "https://arxiv.org/abs/1304.1246"
+    location: "Section 2.2, Theorems 1.1 and 1.2, Lemmas 3.4 and 3.6"
+    relationship: background
+    note: >-
+      The notion of an acylindrically hyperbolic group, the definition of a
+      hyperbolic space as a geodesic space, and the classification of
+      acylindrical actions. The part of Theorem 1.1 that is needed is proved in
+      this package; the first half of that proof uses the idea of Lemma 3.4,
+      which Osin credits to S. Ivanov and A. Olshanskii. Theorem 1.2 is used
+      only in a remark about universes.
+
+  - title: Acylindrical hyperbolicity of groups acting on trees
+    authors: ["Ashot Minasyan", "Denis Osin"]
+    year: "2013"
+    type: paper
+    id: "https://arxiv.org/abs/1310.6289"
+    relationship: background
+    note: >-
+      Asks a related question for finitely presented groups, which is not
+      answered here, and says that N. Monod asked before for a geometric
+      characterization of C_reg (ICM 2006, Problem J).
+
+related_formalizations: []
+
+status:
+  scope: >-
+    BelegradekQuestion82/Challenge.lean states that there is a group in the
+    class C_reg, for real and for complex coefficients, that is not
+    acylindrically hyperbolic, and BelegradekQuestion82/Solution.lean proves it.
+    Not formalized: that acylindrically hyperbolic groups are in C_reg, that the
+    group is not finitely generated, and the two groups of the page on the main
+    branch.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: BelegradekQuestion82.main_result
+      file: BelegradekQuestion82/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-belegradek-question-8-2.json
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: >-
+        AI agents, directed by the author; Lean compiled on GitHub Actions
+  notes: >-
+    AI agents found the argument and wrote the Lean proof and all text; the
+    author directed the work. The AI systems are not named here, at the author's
+    wish.
+
+fidelity:
+  divergences: >-
+    The question does not say whether l^2(G) is real or complex; one group works
+    for both. H^2_b being non-zero is written out with bounded homogeneous
+    cochains. A Gromov hyperbolic space is a geodesic metric space with Gromov's
+    inequality for products. The hyperbolic spaces are in the universe of the
+    group, which loses nothing by Theorem 1.2 of arXiv:1304.1246. The group is
+    countable, as the question demands, but not finitely generated; the theorem
+    does not say this.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Two AI agents read the written proof on the page of the main branch and
+    found no error; the proof in Lean is a variant of it. A separate AI agent
+    compared the Lean statement with the printed question and found it
+    faithful. No human expert has reviewed this work.
+
+alignment:
+  namespace: BelegradekQuestion82
+  statements:
+    - source: "Belegradek, arXiv:1306.1256v3, Question 8.2, page 16"
+      lean: BelegradekQuestion82.main_result
+      module: BelegradekQuestion82.Challenge
+      status: proved
+      note: >-
+        The question asks whether every group in C_reg is acylindrically
+        hyperbolic. The theorem gives a group in C_reg that is not, so the answer
+        is no. Built in GitHub Actions run 49870199598 at commit
+        5ee5581fc0cc7e4905ff52c8522fb161bdd63e51; later commits change only
+        README.md and this file.
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib, above all on Mathlib's file on HNN extensions by
+  Chris Hughes. The question is Igor Belegradek's; the class C_reg is due to
+  Nicolas Monod and Yehuda Shalom, acylindrically hyperbolic groups to Denis
+  Osin. The proof follows ideas of Michelle Bucher, Marc Burger, Roberto
+  Frigerio, Alessandra Iozzi, Cristina Pagliantini and Maria Beatrice Pozzetti
+  (cocycles over trees), of Pascal Rolli (free products), of Graham Higman,
+  Bernhard Neumann and Hanna Neumann (towers of extensions), and of Osin, Sergei
+  Ivanov and Alexander Olshanskii (actions without loxodromic elements). None of
+  the people named here has seen this work.

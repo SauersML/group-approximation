@@ -12,6 +12,7 @@ AI agents, directed by Sauers, wrote the proofs and texts. No human expert has r
 
 | Folder | Title |
 |---|---|
+| [`belegradek-question-8-2`](belegradek-question-8-2/README.md) | A group in the class of Monod and Shalom that is not acylindrically hyperbolic |
 | [`blt-question-8-6`](blt-question-8-6/README.md) | An amenable LERF group that is not permutation stable |
 | [`first-order-radical-class`](first-order-radical-class/README.md) | One first-order sentence defines a radical class of groups that is not locally finite |
 | [`free-group-three-steps`](free-group-three-steps/README.md) | Every free group of finite rank at least two is P P⁻¹ P for a finitely generated proper subsemigroup P |
