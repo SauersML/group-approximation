@@ -14,6 +14,7 @@ Short invitations to new questions that came out of this project.
 | [last-map.md](last-map.md) | **When does the last map die?** Take a free group and add random relations. After how many does it lose its last nontrivial map to finite groups, to matrices, or to the symmetries of a surface? One number, a dimension known from learning theory, gives an upper bound for every kind of target |
 | [only-two-reasons.md](only-two-reasons.md) | Why can a group not be imitated by finite things? One number, the forcing constant, and three known reasons |
 | [twisted-laplacians.md](twisted-laplacians.md) | How much energy does a mistake cost? Matrices that almost obey the laws of a group act on it like a magnetic field, and the lowest energies tell whether they can be repaired |
+| [what-genus-2-has-that-genus-3-lacks.md](what-genus-2-has-that-genus-3-lacks.md) | Do finite coverings of a surface show every finite picture of its mapping class group? Known for at most two holes, open from three on. With a picture: why a spiral settles the sphere, a half turn settles two holes, and the middle hole stops both |
 | [laws-of-finiteness.md](laws-of-finiteness.md) | Which laws do finite systems obey that some infinite groups break, and can they be listed? |
 | [the-smallest-table.md](the-smallest-table.md) | How large is the smallest multiplication table that needs a group which finite things cannot imitate? Between 13 and 144 cells |
 | [ten-questions.md](ten-questions.md) | Ten questions a stranger could start on tomorrow, each with a first step |
