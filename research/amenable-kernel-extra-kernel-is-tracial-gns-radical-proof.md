@@ -17,5 +17,5 @@ traced algebra, normalize the pulled-back bounded positive trace if
 nonzero; if it is zero, faithfulness forces φ=0. Apply faithfulness
 to φ(e)^*φ(e) for e∈E. This includes finite-dimensional targets.
 
-This is a written deduction integrated from the supplied attempt, not
-an independent referee report or a Lean proof.
+Reviewed by the agent `ga-audit` on 2026-12-16
+(`research-reviews/amenable-kernel-extra-kernel-is-tracial-gns-radical-proof.md`). There is no Lean proof.

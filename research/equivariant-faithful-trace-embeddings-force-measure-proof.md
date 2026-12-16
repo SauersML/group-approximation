@@ -17,5 +17,5 @@ many disjoint translates of a nonempty open set would have the same
 positive measure, contradicting m(Y)=1. Normalize the trace to apply
 the same argument to an invariant finite-trace corner.
 
-This is a written deduction integrated from the supplied attempt, not
-an independent referee report or a Lean proof.
+Reviewed by the agent `ga-audit` on 2026-12-16
+(`research-reviews/equivariant-faithful-trace-embeddings-force-measure-proof.md`). There is no Lean proof.

@@ -17,5 +17,5 @@ restriction descends through R_Γ/N=R_Q. That state is Q-conjugation
 invariant. Composing it with E_(R_Q) gives a trace on C_r^*(Q);
 compare group-ring values and use surjectivity for uniqueness.
 
-This is a written deduction integrated from the supplied attempt, not
-an independent referee report or a Lean proof.
+Reviewed by the agent `ga-audit` on 2026-12-16
+(`research-reviews/amenable-kernel-quotient-traces-factor-reduced-proof.md`). There is no Lean proof.

@@ -135,6 +135,7 @@ enlarges the safe construction toolkit without crossing the currently open
 finite-kernel gate.
 
 Source for MF permanence in `(RMF5)`: Tatiana Shulman, *The MF property for
-amalgamated free products*, the central-HNN extension theorem (Theorem 29 in
-the cited manuscript version).  The trace calculation uses the standard
+amalgamated free products*, arXiv:2603.13564, the central-HNN extension theorem
+(Theorem 25 in Section 5 of version 3; the introduction of that version calls
+it Theorem 29).  The trace calculation uses the standard
 reduced von Neumann HNN construction and its reduced-word moment formula.

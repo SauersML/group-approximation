@@ -12,7 +12,7 @@ ESTABLISHED.  For every field `F`, an `F`-linear sofic countable group is
 weakly sofic.  So for each `F`,
 
 ```text
-sofic  <=  F-linear sofic  <=  weakly sofic.
+sofic  =>  F-linear sofic  =>  weakly sofic.
 ```
 
 For a finite field this is immediate: `GL_n(F)` is a finite group and the
