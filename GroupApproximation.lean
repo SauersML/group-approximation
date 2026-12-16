@@ -5832,6 +5832,10 @@ import GroupApproximation.Kourovka1012.Supramenable
 import GroupApproximation.Kourovka1012.SupramenableAnswer
 import GroupApproximation.Kourovka1012.Tree
 import GroupApproximation.Kourovka1012.Words
+import GroupApproximation.Kourovka1731.Conjugates
+import GroupApproximation.Kourovka1731.ModelTests
+import GroupApproximation.Kourovka1731.Preorder
+import GroupApproximation.Kourovka1731.Solution
 import GroupApproximation.Kourovka639.Class
 import GroupApproximation.Kourovka639.Example
 import GroupApproximation.Kourovka639.Main
