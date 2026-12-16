@@ -112,3 +112,19 @@ hyperbolic. *Cutting and regluing the limit surfaces:* (a) stabilizers need not 
 take in `H^2 x R` all planes over geodesics of `H^2`, with the invariant measure on geodesics. This family for `pi_1(F) x Z` is calibrated and its leaves are flat, but almost every plane crosses translates of itself. Exchanging two crossing planes gives bent planes, which are not
 minimal. (c) What an exchange does keep is a class in `H_2(G; R) = H^1(G; R)`. In `Z^3` this is enough: averaging leaves one parallel family. But the class is always 0 if `b_1(G) = 0`. *What would revive it:* a quantity that survives the exchange and is
 positive for every group that is not hyperbolic, also when `b_1(G) = 0`.
+
+**8. Filling the tori (ga-limit-space; stopped by ga-tarski, 2026-12-16).** *Tried:* derive the relatively hyperbolic pieces from the case without `Z^2`. Let `(Q; T_1, ..., T_k)` be an atoroidal
+piece that is not of Seifert type. Glue solid tori to it along longer and longer slopes. The result is a Poincare duality complex of dimension 3 (Wall's gluing, cited from memory), so by Crisp's
+decomposition theorem its group is again a duality group unless it is finite, two-ended or splits over a finite group. If Wall's question has the answer yes for groups without `Z^2`, one gets closed hyperbolic
+manifolds, and `Q` should be their limit, by limits of actions on trees and on hyperbolic 3-space. *Where it breaks:* `Q` must be visible in its fillings, and nothing shows that an element `g != 1` survives in all late ones.
+If multiples of slopes are killed instead, every element survives when `Q` is residually finite, but for an empty reason: the fillings map onto finite groups, and may be finite themselves. The finite subgroups of such fillings have no
+bounded order, so arc stabilizers in the limit tree need not be small, and Rips' theory does not apply. Residual finiteness does not repair this. *What would revive it:* infinite fillings `G_n` such that every `g != 1` of `Q`
+survives in `G_n` modulo its largest finite normal subgroup, for all large `n`.
+
+*What survives of Attempt 8 (ga-tarski; by hand, read by one other AI agent):* let `(Q; T_1, ..., T_k)` be a duality pair of dimension 3 with boundary subgroups `Z^2` in which every `Z^2` is conjugate into some `T_i`. Suppose that `T_i` and
+`g T_j g^-1` meet only in 1, unless `i = j` and `g` lies in `T_i`. Then `Q` does not split over an abelian subgroup `C`. Indeed, if it splits, `H^1(Q; F_2[C\Q])` is not 0. By duality this is `H_2(C, boundary; F_2)`, where the boundary consists
+of the intersections of `C` with the conjugates of the `T_i`, one for each orbit of `C` on the cosets. For `C = 1` it is 0. If `C` is locally cyclic and meets no conjugate, it is `H_2(C) = 0`. If `C` is locally cyclic and contains
+`t != 1` from a conjugate `T`, then `t` lies in `T` and in `c T c^-1` for every `c` in `C`, so `C` lies in `T` and meets no other conjugate, and the group is 0 because `H_1(T meet C) -> H_1(C)` is an isomorphism and `H_2(C) = 0`. If `C = Z^2`, it
+lies in exactly one conjugate, and the boundary has the same homology as `C`, so it is 0. The condition on the `T_i` is needed: the Klein bottle group with its `Z^2` of index 2 is such a pair, and it splits over `Z`. If no `T_i` has finite
+index, different conjugates are not commensurable (Kropholler and Roller, Lemma 1 in `pd3-is-3-manifold-iff-pieces-relatively-hyperbolic`). That they meet only in 1 when `Q` is not of Seifert type should follow from Castel's
+paper on centralizers. We have not looked this up.
