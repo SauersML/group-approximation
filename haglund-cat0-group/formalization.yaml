@@ -79,10 +79,8 @@ sources:
       "Find a nonpositively curved complex of groups G(Y) which is not finitely covered by a simple
       complex of groups. Do this in the negatively curved setting as well. Is there a CAT(0) group Γ
       which is not virtually the fundamental group of any (nonpositively curved) simple complex of
-      groups?" Only the last sentence is answered here. The first sentence follows from an older example
-      of Bridson by a short argument that is in the README and not in Lean; Bridson himself says only that
-      such a complex is not finitely covered by one with trivial local groups. The published version of
-      the list (2011) was not opened.
+      groups?" Only the last sentence is answered here. The published version of the list (2011) was not
+      opened.
 
   - title: "Commensurating HNN extensions: nonpositive curvature and biautomaticity"
     authors: ["Ian J. Leary", "Ashot Minasyan"]
@@ -183,8 +181,7 @@ sources:
     location: "Geometry & Topology Monographs 1 (1998); Theorem C (page 2), 3.6 and 3.7 (page 13)"
     relationship: background
     note: >-
-      Another example of this kind (3.7), from which the first sentence of the problem follows by a short
-      argument of ours. From Theorem C, on compact nonpositively curved complexes without nontrivial
+      Another example of this kind (3.7). From Theorem C, on compact nonpositively curved complexes without nontrivial
       finite-sheeted coverings, an answer to the last sentence follows as well, by a central extension and
       the splitting argument of this package; see the README. The paper mentions neither complexes of
       groups that are simple nor the question.
@@ -302,8 +299,8 @@ review:
     On 16 December 2026 two separate AI agents compared the statement with the printed question and with
     the definitions in the paper. Their verdicts were "same with the stated limits" and, for complexes
     of finite groups with a complete development, "stronger". Both found that the remarks claimed too
-    much for complexes whose development is not complete; the remarks were corrected, and neither has
-    read the corrected text. They did not check the proof, and they could not compare the numbers of the
+    much for complexes whose development is not complete; the remarks were corrected, and one of the two
+    has read the corrected remarks and had no further objection. They did not check the proof, and they could not compare the numbers of the
     definitions in the book of Bridson and Haefliger with the book. Another AI agent of the project went
     through the argument on paper and found no wrong step; it did not read the Lean files. No human
     expert has reviewed this work.
@@ -314,7 +311,7 @@ alignment:
     - source: "Farb, Hruska and Thomas, arXiv:0803.2484v2, Problem 20 (Haglund), page 24, last sentence"
       lean: HaglundCat0Group.main_result
       module: HaglundCat0Group.Challenge
-      status: "proof complete; compiled with Lean and Mathlib v4.32.0 on another branch of this repository, not yet with v4.37.0 when this text was written"
+      status: "proof complete; compiled, compared with the Challenge and checked again in Lean's kernel with Lean and Mathlib v4.37.0"
       note: >-
         The Lean theorem gives the answer yes, for simple complexes of finite groups with complete
         developments and with the differences listed under fidelity.
