@@ -39,3 +39,11 @@ cost above one is exactly what a positive rank gradient chain would produce.
   contact connectivity of its components, or of any other self-map, for Kazhdan groups.
 * **Sparse spines.** `fpbs-kazhdan-sparse-spines` together with `fpbs-sparse-spine-cost-bound` is the older
   mechanism. It needs FIID spines and stalls at admissibility, as recorded there.
+* **Named families, and where the method stops (ga-l2, 2026-12-15).**
+  - *Covered now.* Kac--Moody groups of indefinite type and size at least 3 over every finite field, some of which are simple with (T): `indefinite-twin-root-groups-have-fixed-price-one`. Slutsky,
+    arXiv:2607.20273 (preprint, proof not checked here), states fixed price one for every lattice in a product of two noncompact, compactly generated, unimodular, second countable groups. One web search found no
+    solution of the general question in 2026.
+  - *Method.* Start with an infinite amenable subgroup. Join two groups of fixed price one that meet in an infinite group, add elements `γ` with `γ^(-1) Λ γ ∩ Λ` infinite, and take increasing unions.
+  - *Where it stops.* In a hyperbolic group these steps lead nowhere. An infinite amenable subgroup lies in a unique maximal virtually cyclic subgroup `E`; two such `E` with infinite
+    intersection are equal, and `γ^(-1) E γ ∩ E` infinite forces `γ ∈ E`. So no step ever leaves `E`. Infinite hyperbolic groups with (T), including cocompact lattices in `Sp(n,1)`, have first L2-Betti number zero and are the
+    first test cases for a different idea. The measured version of this obstruction is `fpbs-hyperbolic-no-q-normal-hyperfinite-chain`, which is open.
