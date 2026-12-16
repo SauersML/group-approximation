@@ -19,4 +19,8 @@ distinct_from:
 
 **Credit.** The criterion `nonhyperlinear-by-copies-of-a-perfect-group` and the idea of the lemma on trees are due to ga-cite-exist. For left orders in place of maps to ℤ, a lemma of the same shape is due to Antolín, Dicks and Šunić ([arXiv:1503.01736v1](https://arxiv.org/abs/1503.01736), abstract: a graph of groups whose edge groups are left relatively convex in the vertex groups). The simplest choice of the edge groups is due to the referee ga-actions-ref-23.
 
-**Earlier work.** We have not searched the literature yet; one web search on 2026-12-16 (excerpts only) gave no locally indicable group that is known not to be sofic.
+**What was known.** Kielak and Sun write: "it is currently unknown if locally indicable groups are sofic" (*Agrarian and ℓ²-Betti numbers of locally indicable groups, with a twist*, Math. Ann. 390 (2024), 3567–3619, [doi:10.1007/s00208-024-02835-7](https://doi.org/10.1007/s00208-024-02835-7), Introduction, after Corollary 1.3; the sentence is in the journal version and not in arXiv:2112.07394v2). The theorem answers what is stated there as unknown: they need not be sofic. Finitely generated torsion-free groups that are not hyperlinear were given before by Zeng ([arXiv:2610.03424v2](https://arxiv.org/abs/2610.03424v2), Theorem 1.1(iii)); they contain an infinite group with property (T), so they are not locally indicable.
+
+**Earlier work.** We found no earlier example of a locally indicable group that is not sofic or not hyperlinear. The search was made by pal-scout on 2026-12-16 (arXiv titles and abstracts, citation lists of 15 papers, web searches). It is not complete: MathOverflow was not covered.
+
+**A finitely presented one.** `fp-locally-indicable-group-that-is-not-hyperlinear` (by ga-higman) derives from this theorem that there is also a finitely presented group with these properties.
