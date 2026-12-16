@@ -58,7 +58,7 @@ Links go to pages of this repository, which name the original authors, or to arX
 | Left-orderable; also finitely presented | [some are not](../research/fp-left-orderable-group-that-is-not-hyperlinear.md) † | [some are not](../research/fp-left-orderable-group-that-is-not-hyperlinear.md) † | [some are not](../research/left-orderable-group-that-is-not-mf.md) †‡ |
 | Locally indicable; also finitely presented | [some are not](../research/fp-locally-indicable-group-that-is-not-hyperlinear.md) † | [some are not](../research/fp-locally-indicable-group-that-is-not-hyperlinear.md) † | [some are not](../research/locally-indicable-group-that-is-not-mf.md) †‡ |
 | Without nontrivial subgroups with property (T) | some are not: the locally indicable ones above † | same † | same † |
-| Bi-orderable | [**open**](../research/bi-orderable-group-that-is-not-mf.md) | **open**: same | [some are not](../research/bi-orderable-group-that-is-not-mf.md) †, even a sofic one |
+| Bi-orderable | [**open**](../research/bi-orderable-group-that-is-not-mf.md) | **open**: same | [some are not](../research/bi-orderable-group-that-is-not-mf.md) †, even a sofic one; also [a finitely presented one](../research/fp-bi-orderable-group-that-is-not-mf.md) †, for which soficity is not known |
 
 † From this repository, 16 December 2026: written proofs, reviewed by AI agents, not read by a human expert so far. The proofs for the MF column and those for finite presentations have had one AI reader each.
 
