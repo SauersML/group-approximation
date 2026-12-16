@@ -12,10 +12,9 @@ verification. Sections 5 and 6 (reconstruction, deduction of the main results) w
 `contracting-branching-pairs-are-not-hyperlinear` and the route `branching-kazhdan-pairs-via-prediction` are written and refereed, given `no-rooms-in-matrix-algebras`. That statement is the group-free half of the direct argument for 2V. It is being formalised and is not established. If the formal statement
 changes, the match with the definition of rooms has to be checked again.
 
-## 3. Few relators (not landed)
+## 3. Few relators
 
-A finitely presented group that is not hyperlinear embeds in every universal finitely presented group. A paper at hexagonmath.org (2610.00278v1, Theorem 1.1) states one with 2 generators and 13 relators; Chiodo--Hill, arXiv:1610.00977, Theorem 9.2, a universal finitely presented torsion-free
-group with 8 generators and 26 relators. Each would then be not hyperlinear. The proofs of these two theorems were not checked, and the finitely presented nonhyperlinear input still has to be linked.
+Landed as `nonhyperlinear-groups-with-few-relators`. Not verified: whether the thirteen-relator construction, started from a universal torsion-free group, gives a torsion-free example with 2 generators and 13 relators. It would need a torsion theorem for the small-cancellation step in that paper.
 
 ## 4. Open here
 
