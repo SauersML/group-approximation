@@ -26,8 +26,11 @@ duality to pass from degree one to the other degrees, which is not needed here. 
   this kind, in particular virtually compact special groups without `Z^2`. They are hyperbolic by M. Kapovich and B. Kleiner, *The weak hyperbolization conjecture for 3-dimensional CAT(0) groups*, Groups Geom. Dyn. 1
   (2007), Theorem 2. So they are closed hyperbolic 3-manifold groups.
 - In the last two cases, that the manifold is virtually fibred is Agol's theorem.
-- *What needs the step*, as far as we know: RFRS groups that contain `Z^2` and have no nontrivial cyclic normal subgroup
-  (with one, Bowditch's theorem applies), and RFRS groups without a known CAT(0) or hyperbolic structure.
+- *Virtually compact special groups, with or without `Z^2`.* They are 3-manifold groups by `virtually-special-pd3-groups-are-3-manifold-groups`, whose
+  proof uses no L2-Betti numbers. So for them the condition is not needed. Virtual fibring then follows from Agol's theorem on RFRS groups
+  (arXiv:0707.4522).
+- *What needs the step*, as far as we know: RFRS groups that are not known to be virtually compact special, to act on a CAT(0) space without `Z^2`, to be
+  hyperbolic, or to have a nontrivial cyclic normal subgroup (Bowditch).
 
 **Status.** This is two known results put together, in `virtually-rfrs-pd3-groups-are-3-manifold-groups-proof`. The main one is Theorem 5.8 of
 Fisher--Italiano--Kielak, arXiv:2506.14666. We did not find the combination stated elsewhere. We read the nearest places on

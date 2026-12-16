@@ -16,13 +16,18 @@ counterexample on this graph, in OpenAI's list or on the web. The searches were 
 - Word-hyperbolic groups: yes, by Cannon's conjecture (`torsion-free-cannon-conjecture-holds`) and Bestvina--Mess.
 - Groups with a nontrivial cyclic normal subgroup: yes (Bowditch).
 - It is enough to find a finite-index subgroup that is a 3-manifold group (geometrization).
+- Virtually compact special groups: yes, `virtually-special-pd3-groups-are-3-manifold-groups`.
 - Finitely presented virtually RFRS groups: yes, under the condition named in `virtually-rfrs-pd3-groups-are-3-manifold-groups`.
 - Groups without `Z^2` that act properly and cocompactly on a CAT(0) space: yes, by Kapovich--Kleiner (Groups Geom. Dyn. 1 (2007),
   Theorem 2) and Cannon's conjecture.
 - No Poincare duality group of dimension 3 has property (T): `no-pd3-group-has-property-t`.
 - Groups that act on `S^2` as convergence groups: yes, `pd3-group-is-hyperbolic-iff-convergence-group-on-s2`.
 
-**What is left in the atoroidal case.** Let `Gamma` have no subgroup `Z^2`. By `pd3-group-is-hyperbolic-iff-convergence-group-on-s2` it is enough to
+**What is left.** By `pd3-is-3-manifold-iff-pieces-relatively-hyperbolic` the question is equivalent, after passing to a subgroup of index 2 if
+necessary, to one statement about curvature: the atoroidal pieces of the torus decomposition are hyperbolic relative to their boundary subgroups. This is Hope 5.1 in
+Wall's survey of 2004. The other half of the question, Hope 5.2, holds for boundary tori since Cannon's conjecture is proved.
+
+**The atoroidal case.** Let `Gamma` have no subgroup `Z^2`. By `pd3-group-is-hyperbolic-iff-convergence-group-on-s2` it is enough to
 construct a minimal convergence action on a continuum `B` with `H^i(B; F_2) = 0` for `i` not in `{0, 2}` and with a nonzero fixed class in
 `H^2(B; F_2)`. Conversely, a positive answer gives such an action.
 
@@ -54,7 +59,8 @@ take up half of that paper, would not be needed.
 
 **2. Finite covers (op-twodim, 2026-12-16).** *Tried:* vanishing of the first L2-Betti number and Kielak's fibring theorem. *Where it breaks:* it needs many finite
 quotients. Whether a Poincare duality group of dimension 3 can be simple is an open question in Hillman's list (arXiv:1608.01407, question 15). *What would revive it:* a proof that
-atoroidal Poincare duality groups of dimension 3 act properly and cocompactly on CAT(0) cube complexes.
+atoroidal Poincare duality groups of dimension 3 act properly and cocompactly on CAT(0) cube complexes. With a virtually special action the
+answer is yes, also when there are tori: `virtually-special-pd3-groups-are-3-manifold-groups`.
 
 **3. What would a non-hyperbolic group without `Z^2` look like? (op-twodim, 2026-12-16).** *Tried:* find a property that every Poincare duality group
 of dimension 3 has and that such a group would break. *What came out:* `non-hyperbolic-pd3-groups-act-unboundedly-on-l1`. The best fillings of
@@ -62,7 +68,10 @@ loops, rescaled, converge to a cycle `S` with coefficients in an `L^1`-space, ca
 with unbounded orbits. This excludes property (T), but a non-hyperbolic group passes the test instead of breaking it. *Where it stops:* geometrically
 `S` is a measured family of area-minimizing surfaces with relatively small boundary, so one expects amenable planes. In a 3-manifold,
 if the surfaces were disjoint, they would form a measured lamination carried by a finite branched surface, whose finitely many weight equations
-have rational solutions, and a closed surface of Euler characteristic zero would appear. Here different surfaces of the family may
+have rational solutions, and a closed surface of Euler characteristic zero would appear. For groups of finite
+2-complexes such a lamination was found by L. Mosher and U. Oertel, *Spaces which are not negatively curved*, Comm. Anal. Geom. 6 (1998): if the
+complex is not negatively curved, a compact measured lamination of Euler characteristic zero maps to it, with leaves of least area (we have read the review
+Zbl 0915.53020, not the paper). Here different surfaces of the family may
 cross, and nothing makes the family finite-dimensional. *What would revive it:* a way to cut and reglue crossing surfaces that keeps them
 minimal, for the action of a duality group on a 3-dimensional complex; or a proof that the stabilizer of a wall in the resulting space with
 measured walls is infinite. Kapovich and Kleiner avoid the crossings in CAT(0) spaces: they choose flats whose boundary
