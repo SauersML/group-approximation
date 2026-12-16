@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 500" font-family="Helvetica, Arial, sans-serif"><title>Two moves that contain a whole countable group</title><defs><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f6fb5"/></marker><marker id="k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2328"/></marker></defs><rect width="1080" height="500" fill="#ffffff"/>
+<text x="302" y="34" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">The two moves</text>
+<text x="108" y="87" font-size="14" fill="#57606a" text-anchor="end">floor 5</text>
+<rect x="120" y="60" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="172" y="60" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="224" y="60" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="276" y="60" width="52" height="44" fill="#dbeafe" stroke="#57606a" stroke-width="1"/>
+<text x="302" y="87" font-size="15" fill="#1f2328" text-anchor="middle">g<tspan font-size="11" dy="4">3</tspan><tspan dy="-4">·</tspan></text>
+<rect x="328" y="60" width="52" height="44" fill="#dbeafe" stroke="#57606a" stroke-width="1"/>
+<text x="354" y="87" font-size="15" fill="#1f2328" text-anchor="middle">g<tspan font-size="11" dy="4">3</tspan><tspan dy="-4">·</tspan></text>
+<rect x="380" y="60" width="52" height="44" fill="#dbeafe" stroke="#57606a" stroke-width="1"/>
+<text x="406" y="87" font-size="15" fill="#1f2328" text-anchor="middle">g<tspan font-size="11" dy="4">3</tspan><tspan dy="-4">·</tspan></text>
+<rect x="432" y="60" width="52" height="44" fill="#dbeafe" stroke="#57606a" stroke-width="1"/>
+<text x="458" y="87" font-size="15" fill="#1f2328" text-anchor="middle">g<tspan font-size="11" dy="4">3</tspan><tspan dy="-4">·</tspan></text>
+<text x="108" y="131" font-size="14" fill="#57606a" text-anchor="end">floor 4</text>
+<rect x="120" y="104" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="172" y="104" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="224" y="104" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="276" y="104" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="328" y="104" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="380" y="104" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="432" y="104" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<text x="108" y="175" font-size="14" fill="#57606a" text-anchor="end">floor 3</text>
+<rect x="120" y="148" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="172" y="148" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="224" y="148" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="276" y="148" width="52" height="44" fill="#dbeafe" stroke="#57606a" stroke-width="1"/>
+<text x="302" y="175" font-size="15" fill="#1f2328" text-anchor="middle">g<tspan font-size="11" dy="4">2</tspan><tspan dy="-4">·</tspan></text>
+<rect x="328" y="148" width="52" height="44" fill="#dbeafe" stroke="#57606a" stroke-width="1"/>
+<text x="354" y="175" font-size="15" fill="#1f2328" text-anchor="middle">g<tspan font-size="11" dy="4">2</tspan><tspan dy="-4">·</tspan></text>
+<rect x="380" y="148" width="52" height="44" fill="#dbeafe" stroke="#57606a" stroke-width="1"/>
+<text x="406" y="175" font-size="15" fill="#1f2328" text-anchor="middle">g<tspan font-size="11" dy="4">2</tspan><tspan dy="-4">·</tspan></text>
+<rect x="432" y="148" width="52" height="44" fill="#dbeafe" stroke="#57606a" stroke-width="1"/>
+<text x="458" y="175" font-size="15" fill="#1f2328" text-anchor="middle">g<tspan font-size="11" dy="4">2</tspan><tspan dy="-4">·</tspan></text>
+<text x="108" y="219" font-size="14" fill="#57606a" text-anchor="end">floor 2</text>
+<rect x="120" y="192" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="172" y="192" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="224" y="192" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="276" y="192" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="328" y="192" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="380" y="192" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="432" y="192" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<text x="108" y="263" font-size="14" fill="#57606a" text-anchor="end">floor 1</text>
+<rect x="120" y="236" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="172" y="236" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="224" y="236" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="276" y="236" width="52" height="44" fill="#dbeafe" stroke="#57606a" stroke-width="1"/>
+<text x="302" y="263" font-size="15" fill="#1f2328" text-anchor="middle">g<tspan font-size="11" dy="4">1</tspan><tspan dy="-4">·</tspan></text>
+<rect x="328" y="236" width="52" height="44" fill="#dbeafe" stroke="#57606a" stroke-width="1"/>
+<text x="354" y="263" font-size="15" fill="#1f2328" text-anchor="middle">g<tspan font-size="11" dy="4">1</tspan><tspan dy="-4">·</tspan></text>
+<rect x="380" y="236" width="52" height="44" fill="#dbeafe" stroke="#57606a" stroke-width="1"/>
+<text x="406" y="263" font-size="15" fill="#1f2328" text-anchor="middle">g<tspan font-size="11" dy="4">1</tspan><tspan dy="-4">·</tspan></text>
+<rect x="432" y="236" width="52" height="44" fill="#dbeafe" stroke="#57606a" stroke-width="1"/>
+<text x="458" y="263" font-size="15" fill="#1f2328" text-anchor="middle">g<tspan font-size="11" dy="4">1</tspan><tspan dy="-4">·</tspan></text>
+<text x="108" y="307" font-size="14" fill="#57606a" text-anchor="end">floor 0</text>
+<rect x="120" y="280" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="172" y="280" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="224" y="280" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="276" y="280" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="328" y="280" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="380" y="280" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="432" y="280" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<line x1="152.24" y1="302" x2="188.64" y2="302" stroke="#1f6fb5" stroke-width="2.5" marker-end="url(#b)"/>
+<line x1="204.24" y1="302" x2="240.64" y2="302" stroke="#1f6fb5" stroke-width="2.5" marker-end="url(#b)"/>
+<line x1="256.24" y1="302" x2="292.64" y2="302" stroke="#1f6fb5" stroke-width="2.5" marker-end="url(#b)"/>
+<line x1="308.24" y1="302" x2="344.64" y2="302" stroke="#1f6fb5" stroke-width="2.5" marker-end="url(#b)"/>
+<line x1="360.24" y1="302" x2="396.64" y2="302" stroke="#1f6fb5" stroke-width="2.5" marker-end="url(#b)"/>
+<line x1="412.24" y1="302" x2="448.64" y2="302" stroke="#1f6fb5" stroke-width="2.5" marker-end="url(#b)"/>
+<text x="108" y="351" font-size="14" fill="#57606a" text-anchor="end">floor −1</text>
+<rect x="120" y="324" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="172" y="324" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="224" y="324" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="276" y="324" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="328" y="324" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="380" y="324" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="432" y="324" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<text x="146" y="388" font-size="14" fill="#57606a" text-anchor="middle">−3</text>
+<text x="198" y="388" font-size="14" fill="#57606a" text-anchor="middle">−2</text>
+<text x="250" y="388" font-size="14" fill="#57606a" text-anchor="middle">−1</text>
+<text x="302" y="388" font-size="14" fill="#57606a" text-anchor="middle">0</text>
+<text x="354" y="388" font-size="14" fill="#57606a" text-anchor="middle">1</text>
+<text x="406" y="388" font-size="14" fill="#57606a" text-anchor="middle">2</text>
+<text x="458" y="388" font-size="14" fill="#57606a" text-anchor="middle">3</text>
+<text x="108" y="388" font-size="14" fill="#57606a" text-anchor="end">room</text>
+<line x1="514" y1="348" x2="514" y2="84" stroke="#1f2328" stroke-width="2.5" marker-end="url(#k)"/>
+<text x="528" y="219" font-size="19" fill="#1f2328" text-anchor="start" font-weight="bold">t</text>
+<text x="302" y="426" font-size="15" fill="#1f6fb5" text-anchor="middle">s: floor 0 moves to the right,</text>
+<text x="302" y="447" font-size="15" fill="#1f6fb5" text-anchor="middle">floors 1, 3, 5, ... multiply in the rooms 0, 1, 2, ...</text>
+<text x="302" y="472" font-size="15" fill="#1f2328" text-anchor="middle">t: everything goes up one floor</text>
+<text x="822" y="34" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">Why only one room is left</text>
+<text x="640" y="80" font-size="15" fill="#1f2328" text-anchor="start">u: multiply by g from room 0 on</text>
+<rect x="640" y="92" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="692" y="92" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="744" y="92" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="796" y="92" width="52" height="44" fill="#dbeafe" stroke="#57606a" stroke-width="1"/>
+<text x="822" y="119" font-size="15" fill="#1f2328" text-anchor="middle">g·</text>
+<rect x="848" y="92" width="52" height="44" fill="#dbeafe" stroke="#57606a" stroke-width="1"/>
+<text x="874" y="119" font-size="15" fill="#1f2328" text-anchor="middle">g·</text>
+<rect x="900" y="92" width="52" height="44" fill="#dbeafe" stroke="#57606a" stroke-width="1"/>
+<text x="926" y="119" font-size="15" fill="#1f2328" text-anchor="middle">g·</text>
+<rect x="952" y="92" width="52" height="44" fill="#dbeafe" stroke="#57606a" stroke-width="1"/>
+<text x="978" y="119" font-size="15" fill="#1f2328" text-anchor="middle">g·</text>
+<text x="640" y="184" font-size="15" fill="#1f2328" text-anchor="start">one step to the right: undo it from room 1 on</text>
+<rect x="640" y="196" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="692" y="196" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="744" y="196" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="796" y="196" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="848" y="196" width="52" height="44" fill="#ffe4d6" stroke="#57606a" stroke-width="1"/>
+<text x="874" y="223" font-size="15" fill="#c2410c" text-anchor="middle">g<tspan font-size="11" dy="-6">−1</tspan><tspan dy="6">·</tspan></text>
+<rect x="900" y="196" width="52" height="44" fill="#ffe4d6" stroke="#57606a" stroke-width="1"/>
+<text x="926" y="223" font-size="15" fill="#c2410c" text-anchor="middle">g<tspan font-size="11" dy="-6">−1</tspan><tspan dy="6">·</tspan></text>
+<rect x="952" y="196" width="52" height="44" fill="#ffe4d6" stroke="#57606a" stroke-width="1"/>
+<text x="978" y="223" font-size="15" fill="#c2410c" text-anchor="middle">g<tspan font-size="11" dy="-6">−1</tspan><tspan dy="6">·</tspan></text>
+<text x="640" y="288" font-size="15" fill="#1f2328" text-anchor="start" font-weight="bold">both together</text>
+<rect x="640" y="300" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="692" y="300" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="744" y="300" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="796" y="300" width="52" height="44" fill="#dbeafe" stroke="#57606a" stroke-width="1"/>
+<text x="822" y="327" font-size="15" fill="#1f2328" text-anchor="middle">g·</text>
+<rect x="848" y="300" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="900" y="300" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<rect x="952" y="300" width="52" height="44" fill="#f6f8fa" stroke="#57606a" stroke-width="1"/>
+<text x="666" y="364" font-size="14" fill="#57606a" text-anchor="middle">−3</text>
+<text x="718" y="364" font-size="14" fill="#57606a" text-anchor="middle">−2</text>
+<text x="770" y="364" font-size="14" fill="#57606a" text-anchor="middle">−1</text>
+<text x="822" y="364" font-size="14" fill="#57606a" text-anchor="middle">0</text>
+<text x="874" y="364" font-size="14" fill="#57606a" text-anchor="middle">1</text>
+<text x="926" y="364" font-size="14" fill="#57606a" text-anchor="middle">2</text>
+<text x="978" y="364" font-size="14" fill="#57606a" text-anchor="middle">3</text>
+<text x="822" y="404" font-size="15" fill="#1f2328" text-anchor="middle">The lift brings an odd floor down to floor 0, where it meets</text>
+<text x="822" y="425" font-size="15" fill="#1f2328" text-anchor="middle">the step to the right. On every other floor</text>
+<text x="822" y="446" font-size="15" fill="#1f2328" text-anchor="middle">s or its shifted copy does nothing.</text>
+</svg>
