@@ -61,6 +61,8 @@ theorem rightTranslation_isCanonicalMeasure [LocallyCompactSpace G] [MeasurableS
 theorem isSofic_of_compactSpace [T2Space G] [CompactSpace G] [SecondCountableTopology G]
     [m : MeasurableSpace G] [hm : BorelSpace G] : IsSofic G := by
   obtain rfl : m = borel G := hm.measurable_eq
+  letI : MeasurableSpace G := borel G
+  haveI : BorelSpace G := ⟨rfl⟩
   let M : LocalGSpace G := ⟨G, rightTranslation G, rightTranslation_isHomogeneous⟩
   refine ⟨fun _ ↦ M, fun _ ↦ univ, fun n ↦ 1 / ((n : ℝ) + 1), fun _ ↦ ⟨(1 : G)⟩,
     fun _ ↦ ⟨isOpen_univ, isClosed_closure.isCompact⟩, monotone_const, iUnion_const _,
@@ -70,6 +72,8 @@ theorem isSofic_of_compactSpace [T2Space G] [CompactSpace G] [SecondCountableTop
   · refine ⟨(Measure.haar : Measure G), rightTranslation_isCanonicalMeasure,
       isCompact_univ.measure_lt_top, ?_⟩
     have h1 : M.α.core univ = univ := rightTranslation_core isOpen_univ (mem_univ (1 : G))
+    change ENNReal.ofReal _ * (Measure.haar : Measure G) univ ≤
+      (Measure.haar : Measure G) (M.α.core univ)
     rw [h1]
     refine mul_le_of_le_one_left' (ENNReal.ofReal_le_one.mpr ?_)
     have h2 : (0 : ℝ) < 1 / ((n : ℝ) + 1) := by positivity

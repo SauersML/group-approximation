@@ -266,8 +266,8 @@ theorem exists_clockModel {K : Type*} [CommGroup K] (z : E) (ζ : K)
   -- a bound for the cocycle, and the length of the clock
   obtain ⟨B, hB⟩ : ∃ B : ℕ, ∀ g ∈ T, ∀ v, (b g v).natAbs ≤ B :=
     ⟨∑ p ∈ T ×ˢ (Finset.univ : Finset C.V), (b p.1 p.2).natAbs, fun g hg v ↦
-      Finset.single_le_sum (f := fun p : E × C.V ↦ (b p.1 p.2).natAbs) (fun _ _ ↦ Nat.zero_le _)
-        (Finset.mem_product.mpr ⟨hg, Finset.mem_univ v⟩)⟩
+      Finset.single_le_sum (f := fun p : E × C.V ↦ (b p.1 p.2).natAbs) (a := (g, v))
+        (fun _ _ ↦ Nat.zero_le _) (Finset.mem_product.mpr ⟨hg, Finset.mem_univ v⟩)⟩
   obtain ⟨M, hM⟩ := exists_nat_gt (1 / ε + B + 2 * B / ε)
   have hε' : 0 < 1 / ε := one_div_pos.mpr hε
   have hBε : 0 ≤ 2 * (B : ℝ) / ε := by positivity
