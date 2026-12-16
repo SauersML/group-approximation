@@ -20,6 +20,8 @@ distinct_from:
 
 So for such `G` an irrational share is a limit of rational ones that is not reached on any finite set.
 
+A form of this formula without the assumption of a finite presentation is part 3 of `imitation-distance-on-groups`.
+
 **A model.** For stable commutator length the same difference between finitely generated and finitely presented groups has been studied: for recursively presented groups the values are exactly the non-negative right-computable numbers (Heuer, https://arxiv.org/abs/1909.01309), and there are finitely presented groups with elements whose value is algebraic and irrational (Fournier-Facio and Lodha, https://arxiv.org/abs/2110.06286). So for that invariant the analogue of our question has the answer yes.
 
 **What it would mean.** In all examples that we can compute, a share counts pieces, or is a limit of such counts. An irrational share of finitely presented groups would show that one finite list of rules can force a limit of this kind.

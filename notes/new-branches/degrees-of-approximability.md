@@ -59,6 +59,18 @@ The table also separates known [reasons for a group not to be sofic](only-two-re
 
 These results rest on preprints: [Kun and Thom](https://arxiv.org/abs/2608.06222) for the lamps, [Sandhu and Thom](https://arxiv.org/abs/2610.24836) for `D`, [Thom](https://arxiv.org/abs/2612.24298) for the covers. The greatest degree needs some nonsofic group.
 
+## The space of all groups
+
+The score gives a distance: `d(G, H)` is the larger of `-log c(G|H)` and `-log c(H|G)`. It satisfies the triangle inequality, because scores multiply along a chain of imitations. So the groups become the points of a space ([theorem and proof](../../research/imitation-distance-on-groups.md)).
+
+- **One point is far away.** All sofic groups, so all finite ones, are one single point. Every other group is infinitely far from it.
+- **From afar the space contains every landscape.** Take the plane, the hyperbolic plane or any road map. Finitely generated groups can be placed so that all their distances agree with it, up to an error as small as you like.
+- **From nearby it is dust.** Take two groups at a positive distance that have no sofic quotients except the trivial one. No curve joins them, and no walk either if its steps are small enough (how small depends on the two groups). The reason: how well a finite table of products can survive takes only finitely many values, so it cannot change slowly.
+- **It has no holes there.** The groups without sofic quotients form a complete space.
+- **Nearly perfect is perfect on small pieces.** If the score is above `1 - 2/(n(n-1))`, then every `n` elements of the part of `G` that permutations cannot see occur in `H`, with their products.
+
+*A way to read this outside the field.* Think of a machine that permutes finitely many places and can do a move of `H` at each place. The score says how well it can do the moves of `G`. Imitations can be put after each other, and the losses `-log c` add up at most. For a quantum device one would have to replace the permutations by unitary matrices. We have not done this, and the numbers may be different.
+
 ## Open problems
 
 1. **Minimal degrees (the main question).** Is there a nonsofic group with nothing but sofic groups strictly below it? A first case: is anything nonsofic strictly below `W_(Z/2)`? A list of candidates, with what happened to each, is in [this page](../../research/nonsofic-group-strictly-below-binary-lamps.md). The group `W_(Z/2)` has parameters: a field, the size of matrices and a number of variables. If the degree changes with the size or the number of variables, the answer is yes for some choice ([proof](../../research/binary-lamp-degrees-of-all-pairs-are-directed.md)).
@@ -67,6 +79,7 @@ These results rest on preprints: [Kun and Thom](https://arxiv.org/abs/2608.06222
 4. **Which numbers are shares of finitely presented groups?** All fractions `m/k` are. Is there an irrational one? ([Exact question, with a formula to start from](../../research/some-share-of-finitely-presented-groups-is-irrational.md).)
 5. **Does genus matter?** Is the `m`-fold cover in genus `g + 1` below the one in genus `g`?
 6. **Is the degree an invariant of measure equivalence?** Finite index and amenable quotients do not change it.
+7. **Is there a curve of groups?** Can one change a group continuously, in the distance above? By our theorem at least one end of such a curve must have a nontrivial sofic quotient ([exact question](../../research/some-curve-of-groups-exists.md)).
 
 Also open: a version with unitary matrices, and the number of points that good models need.
 
@@ -86,6 +99,7 @@ Also open: a version with unitary matrices, and the number of points that good m
 | Lamps | [lamp-degrees-are-ordered-by-divisibility](../../research/lamp-degrees-are-ordered-by-divisibility.md), [lamps-in-the-radical-keep-the-full-degree](../../research/lamps-in-the-radical-keep-the-full-degree.md), [lamp-groups-are-not-below-groups-with-central-radical](../../research/lamp-groups-are-not-below-groups-with-central-radical.md), [below-lamp-groups-the-radical-has-no-finite-classes](../../research/below-lamp-groups-the-radical-has-no-finite-classes.md) |
 | Copies and products of `D` | [copies-of-a-hyperbolic-group-are-logarithmically-apart](../../research/copies-of-a-hyperbolic-group-are-logarithmically-apart.md), [graph-products-of-d-have-shares-zero-or-one-over-k](../../research/graph-products-of-d-have-shares-zero-or-one-over-k.md) |
 | All numbers as shares | [every-number-from-0-to-1-is-an-imitation-share](../../research/every-number-from-0-to-1-is-an-imitation-share.md) |
+| Distance and space | [imitation-distance-on-groups](../../research/imitation-distance-on-groups.md) |
 | Radical not enough, actions | [sofic-radical-does-not-determine-the-imitation-degree](../../research/sofic-radical-does-not-determine-the-imitation-degree.md), [imitation-degree-detects-sofic-actions](../../research/imitation-degree-detects-sofic-actions.md) |
 | Greatest degree | [top-imitation-degree-is-never-decidable](../../research/top-imitation-degree-is-never-decidable.md) |
 | The main question | [minimal-nonsofic-imitation-degree-exists](../../research/minimal-nonsofic-imitation-degree-exists.md) |
