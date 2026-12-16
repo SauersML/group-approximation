@@ -1,0 +1,10 @@
+{
+  "challenge_module": "SoficProfile.Challenge",
+  "solution_module": "SoficProfile.Solution",
+  "theorem_names": [
+    "SoficProfile.exponential_growth_and_polynomial_sofic_profile",
+    "SoficProfile.growth_not_le_sofic_profile",
+    "SoficProfile.sofic_profile_strictly_below_lef_growth"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
