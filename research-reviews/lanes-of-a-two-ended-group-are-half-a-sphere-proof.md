@@ -12,4 +12,6 @@ Changed after the report, by the referee's proposals, and not read again: the ve
 
 Not checked by the referee: the program with 60 random groups, and the section on what was known before.
 
+**Second reader.** Another fresh AI referee (struct-ref-shapes-2) read an earlier version on its own, reached the same verdict, and found the same sharper fact about large spheres with the same argument. It then read the changed parts as they stand now: the title, part 1 with `|B_S(r)| = 2 W(S) r + c(S)`, and the section "Conclusion", from which the older count of balls was removed. Verdict: correct, no remaining problem. So the repairs described above have now been read. Thanks to both readers.
+
 No human expert has read this.

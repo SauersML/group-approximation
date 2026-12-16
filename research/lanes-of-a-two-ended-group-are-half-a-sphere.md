@@ -2,7 +2,7 @@
 rg: 2
 id: lanes-of-a-two-ended-group-are-half-a-sphere
 kind: claim
-title: In a group with two ends the largest number of disjoint two-way infinite paths, the smallest number of elements that separates the two ends, and half the size of every large sphere are the same number; and this number times the word length does not depend on the generators, up to a bounded error
+title: In a group with two ends the largest number of disjoint two-way infinite paths from one end to the other, the smallest number of elements that separates the two ends, and half the size of every large sphere are the same number; and this number times the word length does not depend on the generators, up to a bounded error
 distinct_from:
   one-view-from-far-away-or-infinitely-many: that says that a group with two ends has only one view from far away; this gives its scale, by counting lanes.
 ---
@@ -10,9 +10,9 @@ distinct_from:
 
 **Statement.**
 
-1. *(Lanes, cuts, spheres.)* `W(S)` is finite. It is the smallest number of vertices whose removal separates the two ends. Every sphere of large radius, that is, the set of all `g` with `|g|_S = r` for `r >= r_0(S)`, has exactly `2 W(S)` elements. So
+1. *(Lanes, cuts, spheres.)* `W(S)` is finite. It is the smallest number of vertices whose removal separates the two ends. Every sphere of large radius, that is, the set of all `g` with `|g|_S = r` for `r >= r_0(S)`, has exactly `2 W(S)` elements. So there is an integer `c(S)` with
 
-   `|B_S(r)| = 2 W(S) r + O(1)`.
+   `|B_S(r)| = 2 W(S) r + c(S)` for all `r >= r_0(S)`.
 2. *(More lanes, shorter distances.)* For any two finite generating sets `S`, `T` there is a constant `C` with
 
    `| W(S) |g|_S - W(T) |g|_T | <= C` for all `g` in `G`.

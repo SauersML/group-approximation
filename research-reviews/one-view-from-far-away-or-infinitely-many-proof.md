@@ -12,4 +12,6 @@ Repaired after the report, by the referee's proposals, and not read again: a com
 
 Not checked by the referee: the section on what was known before.
 
+**Second reader.** Another fresh AI referee (struct-ref-shapes-2) read an earlier version on its own, with the same verdict and the same repair for free groups, and then read the repaired parts as they stand now. Verdict: correct, no remaining problem. One wording that it proposed was taken over afterwards.
+
 No human expert has read this.
