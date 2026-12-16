@@ -12,6 +12,17 @@ Question 5.4, p. 9:
 
 **The answer** is yes: 𝒯(E_DD) contains two isometries with orthogonal range projections.
 
+## Relation to known results
+
+The answer also follows in a few lines from a theorem of 2008, and we have found nobody who says so. In the
+notation used below, the Gram matrix of Pe₁, …, Pe₄ depends on four complex coordinates only, so it lives on
+a ball of dimension 8, and its rank is at least 3 everywhere. Its tensor square has rank at least 9. As
+2 + (8 − 1)/2 ≤ 9, Theorem 4.6 of A. S. Toms, *Comparison theory and smooth minimal C\*-dynamics*
+([arXiv:0805.1688](https://arxiv.org/abs/0805.1688)), says that the constant projection of rank two lies
+below it in the Cuntz order. This gives two orthonormal sections of E_DD ⊗ E_DD, and so two isometries in
+𝒯(E_DD) with orthogonal ranges. Only AI agents have read this short argument. The proof in this package does
+not use it: it writes the two sections down and is complete in Lean.
+
 ## The statement
 
 [`BlanchardToeplitz/Challenge.lean`](BlanchardToeplitz/Challenge.lean) states the theorem
@@ -49,15 +60,15 @@ two isometries in 𝒯(E_DD) with orthogonal ranges.
   [arXiv:2612.11305](https://arxiv.org/abs/2612.11305), with Theorem 5.5 of Blanchard, Rohde and
   Rørdam (J. Noncommut. Geom. 2 (2008), 263–282).
 - That E_DD is the module of Dixmier and Douady is Blanchard's statement; it is not formalized.
-- The answer was first committed to this repository on 13 September 2026. Searches of arXiv, of papers
-  citing the question and of the Palomar registry, repeated on 15 December 2026, found no earlier
-  answer. A search can miss things.
+- The answer was first committed to this repository on 13 September 2026. Searches of arXiv, Zenodo,
+  papers citing the question, the web and the Palomar registry, repeated on 15 and 16 December 2026, found
+  nobody who answers the question. No claim of priority is made.
 
 ## Checking it
 
 `comparator-blanchard-toeplitz.json` names the compared theorem. The workflow `Palomar package` builds the package, prints
-the axioms of the theorem (only `propext`, `Classical.choice` and `Quot.sound` are allowed) and runs
-the complete Palomar preflight.
+the axioms of the theorem (only `propext`, `Classical.choice` and `Quot.sound` are allowed) and, when the
+commit message asks for it, runs the complete Palomar preflight.
 
 ## How it was made
 

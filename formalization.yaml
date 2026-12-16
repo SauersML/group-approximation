@@ -12,7 +12,8 @@ project:
     somewhere, so no creation operator of a single section is an isometry. The proof passes to
     the tensor square of E_DD, where two sections that are linearly independent at every point can
     be orthonormalised with continuous coefficients; the associated sums of products of two creation
-    operators are the two isometries. The Hilbert cube, the module, its Fock module and the Toeplitz
+    operators are the two isometries. The answer also follows in a few lines from a comparison theorem
+    of Toms (arXiv:0805.1688, Theorem 4.6); the proof here does not use it. The Hilbert cube, the module, its Fock module and the Toeplitz
     algebra are defined in the Challenge from Blanchard's text, over Mathlib alone. Blanchard's
     companion question about a second module, and general Hilbert C(X)-modules, are not treated.
     The text of this submission, this abstract included, was written by Claude (Anthropic).
@@ -35,8 +36,9 @@ sources:
         role: wrote the Lean development, the metadata and all text, under the author's direction
     note: >-
       First presented in the repository SauersML/group-approximation on 13 September 2026. Searches
-      of arXiv, of papers citing the question and of the Palomar registry, last repeated on 15
-      December 2026, found no earlier answer; this is not a certification of priority.
+      of arXiv, Zenodo, papers citing the question, the web and the Palomar registry, last repeated on
+      16 December 2026, found nobody who answers the question. The answer does follow in a few lines
+      from a theorem of Toms listed below; see README.md. No claim of priority is made.
 
   - title: Continuous families of properly infinite C*-algebras
     authors: [Etienne Blanchard]
@@ -68,6 +70,17 @@ sources:
     note: >-
       A preprint of December 2026 showing that properly infinite fibres do not suffice in general.
       Not used in the proof.
+
+  - title: Comparison theory and smooth minimal C*-dynamics
+    authors: [Andrew S. Toms]
+    year: 2008
+    type: paper
+    id: https://arxiv.org/abs/0805.1688
+    location: Theorem 4.6
+    relationship: background
+    note: >-
+      Together with a count of ranks for the tensor square of the module, this theorem gives a second,
+      short proof of the answer. Not used in the formal proof.
 
 related_formalizations: []
 
