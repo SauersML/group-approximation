@@ -62,7 +62,8 @@ Rows are groups, columns are properties. The entries come from claims in this gr
 8. `simple-kazhdan-linear-sofic-nonsofic-group`.
 9. `openai-leavitt-unit-nonsofic` (Lean), `binary-leavitt-units-not-char-zero-linear-sofic`, `binary-leavitt-is-fp-simple-kazhdan-nonhyperlinear`, `binary-leavitt-all-ranks-full-mf-radical`.
 10. `direct-finiteness-fails-in-every-positive-char`, `linear-sofic-group-algebra-is-stably-finite`. These are the only groups in the table that are recorded here as not surjunctive, apart from row 14, which contains them.
-11. `torsion-free-nonsofic-hyperbolic-group`. For rows 10 and 11: hyperbolic groups are finitely presented, and a nonelementary hyperbolic group is not simple (Gromov; Olshanskii).
+11. `torsion-free-nonsofic-hyperbolic-group`. For rows 10 and 11: hyperbolic groups are finitely presented, and a nonelementary hyperbolic group is not simple, because it is SQ-universal (Gromov; Olshanskii;
+    Arzhantseva--Minasyan--Osin, arXiv:math/0601590, with the trivial subgroup as the only peripheral one), while a countable simple group has only countably many finitely generated subgroups.
 12. `ersoy-nonsofic-tarski-monsters`. Simple: for exponent `p`, a nontrivial proper normal subgroup has order `p`, so its centralizer has finite index and is the whole group; with a further
     element it would generate a subgroup of order `p^2`, which does not exist. In the torsion-free case the groups of Theorem B of the paper are meant.
     Property (T): the groups of Theorem B are quotients of every non-cyclic torsion-free hyperbolic group, and some of those have property (T); see
@@ -76,7 +77,7 @@ Rows are groups, columns are properties. The entries come from claims in this gr
 In rows 8, 9, 12 and 13 "not residually finite" holds because the group is infinite and simple. In rows 3 to 7, 10 and 11 it follows from "not sofic".
 
 **Checking.** A second agent (`ga-audit`, 2026-12-15) checked the entries of rows 1, 2, 3, 5 and 12 that are argued above and looked through the rest of the second table; it found no wrong
-entry. Cited from memory and not opened for this table: the 2006 paper of de Cornulier in row 3, the two papers in row 13, and the nonsimplicity of hyperbolic groups in rows 10 and 11.
+entry. For the older sources in rows 3, 10, 11 and 13 only the arXiv abstracts were opened (math/0509090, math/0601590, 0904.2624, 1105.3714); each states the result used here.
 
 **Left out.** Brin's group 2V: the arguments in this graph are recorded there as research proofs that await independent checking.
 
