@@ -20,6 +20,7 @@ Short invitations to new questions that came out of this project.
 | [the-smallest-table.md](the-smallest-table.md) | How large is the smallest multiplication table that needs a group which finite things cannot imitate? Between 13 and 144 cells |
 | [forced-without-a-formula.md](forced-without-a-formula.md) | **Forced, but no fixed formula.** Fourteen equations between matrices determine an unknown in every finite size, but no fixed expression gives it, and in infinite size it is not determined |
 | [ten-questions.md](ten-questions.md) | Ten questions a stranger could start on tomorrow, each with a first step |
+| [tidy-walks.md](tidy-walks.md), [picture](tidy-walk.svg) | How tidy can a walk through an infinite group be? One visits every element once, with short steps. With a finite presentation and one end one never has to come back more than half way; in general there is no bound at all |
 | [few-questions-few-equations.md](few-questions-few-equations.md) | How short is a list of equations that only infinity can solve? 232 equations are enough, and three and four questions are enough for a game |
 | [life-after-sofic.md](life-after-sofic.md) | How do we study infinite groups that cannot be approximated? |
 | [tables-that-matrices-cannot-learn.md](tables-that-matrices-cannot-learn.md) | What does a multiplication table cost if the size of the matrices is free? Some finite tables need large blocks, however many small ones are used, and some infinite groups have a list of questions with an error at every size |
