@@ -8,11 +8,21 @@ distinct_from:
   effective-residual-finiteness-separator-for-boone-higman: that is about effectively residually finite groups inside simple groups; the group here is effectively residually finite, and this is not enough for computable finite quotients.
 ---
 
-A finitely generated group `P` with generators `g_1, ..., g_n` has *computable finite quotients* if there is an algorithm that decides, for a finite group `D` and elements `d_1, ..., d_n` of `D`, whether `g_i -> d_i` extends to a homomorphism `P -> D`. This does not depend on the generators. All finitely presented groups have this property: one checks the relations.
+**For a pupil.** Take a few square matrices with whole numbers, and for each of them an element of some finite group. Does this assignment respect all products? That means: whenever a product of the matrices and their inverses is the identity matrix, the same product in the finite group is the identity.
+
+- For `(1 2; 0 1)` and `(1 0; 2 1)` the answer is always yes, because no product of them gives the identity except for trivial reasons.
+- For `s = (0 -1; 1 0)` and `t = (1 1; 0 1)` it is enough to check two rules, `s^4 = 1` and `(s t)^3 = s^2`. All others follow from them.
+- There is a finite list of matrices of size 4 for which no method works: no computer program answers this question correctly for all finite groups. This is the theorem.
+
+**Definition.** A finitely generated group `P` with generators `g_1, ..., g_n` has *computable finite quotients* if there is an algorithm that decides, for a finite group `D` and elements `d_1, ..., d_n` of `D`, whether `g_i -> d_i` extends to a homomorphism `P -> D`. This does not depend on the generators. All finitely presented groups have this property: one checks the relations.
 
 **Theorem.** The direct product `F_2 x F_2` of two free groups has a finitely generated subgroup `P` without computable finite quotients.
 
 The group `F_2 x F_2` is finitely presented and residually finite, and it is a subgroup of `SL_2(Z) x SL_2(Z) <= SL_4(Z)`.
+
+**Where it begins.** No program is right even for the finite solvable groups `D` of derived length at most 3. For derived length at most 2 there is a program for every finitely generated group (P. Hall; see the remarks on the proof page). So 3 is the exact border.
+
+**What it does not say.** The question is about assignments of the given generators, as in both printed problems below. We do not show that the list of all finite groups that are quotients of `P`, without generators, or the list of their orders, cannot be computed.
 
 **Printed questions that this answers.**
 
@@ -21,10 +31,10 @@ The group `F_2 x F_2` is finitely presented and residually finite, and it is a s
 
 **What it means for a Higman theorem for residually finite groups.** Which groups lie in finitely presented residually finite groups? They have to be recursively presented and effectively residually finite. Rauzy asks whether this is enough, and notes that the stronger condition of computable finite quotients "is not known to be unnecessary" (https://arxiv.org/abs/2002.02540v2, end of Section 2). It is unnecessary: `P` lies in such a group and does not satisfy it. Whether effective residual finiteness is enough stays open.
 
-**In plain words.** The group `P` consists of pairs of integer matrices of size 2 and is given by finitely many of them. We can calculate with it, we can tell any two of its elements apart in a finite picture, and still no program can say which finite pictures it has.
+**In plain words.** The group `P` consists of pairs of integer matrices of size 2 and is given by finitely many of them. We can calculate with it, we can tell any two of its elements apart in a finite picture, and still no program can say which assignments of its generators to elements of a finite group give a finite picture of it.
 
 **The idea.** For a finitely presented group `Q = F/R` let `P` be the group of all pairs `(u, v)` in `F x F` with the same image in `Q`. It is finitely generated. Its homomorphisms to finite groups `M x| A`, with `M` abelian, see the groups `H^2(Q; M)`. If `Q` has more structure (type `FP_3`), these can be computed. We build a finitely presented `Q` for which they cannot.
 
 `Q` is glued from two equal pieces `G` along a subgroup `S`. In `S` there is an element `c` that commutes with certain elements `x_t`, one for each `t` in a set `T` of numbers. Take a module `M` and glue two copies of `M x| G` along `S` with a twist, `c -> m c`. This is possible exactly if every `x_t` fixes `m`. These twisted gluings are the elements of `H^2(Q; M)`. For the right modules their number tells how many residues modulo a prime `p` the set `T` meets, and `T` is chosen so that no program can compute this.
 
-**Search.** 16 December 2026: this repository, nine web searches (arXiv, journals, Zenodo; mostly excerpts), and the later papers of Rauzy that are on arXiv (2111.01179, 2111.01190, 2508.11973, 2605.30138v2). We found no earlier answer. Rauzy's thesis (2023) could not be opened. The page was written by an AI agent and read by another one; no human expert has read it.
+**Search.** 16 December 2026: this repository, nine web searches (arXiv, journals, Zenodo; mostly excerpts), and the later papers of Rauzy that are on arXiv (2111.01179, 2111.01190, 2508.11973, 2605.30138v2). We found no earlier answer. Rauzy's thesis (2023) could not be opened. Read by AI agents only, no human expert. The first reader checked every step and found the proof correct; a second, independent reading is under way.
