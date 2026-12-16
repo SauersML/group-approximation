@@ -63,6 +63,7 @@ theorem halts_halt (v : σ) (L : K → List A) : Halts M TM2.Stmt.halt v L :=
   Part.dom_iff_mem.mpr ⟨⟨none, v, L⟩,
     StateTransition.mem_eval.mpr ⟨Relation.ReflTransGen.refl, rfl⟩⟩
 
+omit [DecidableEq K] in
 theorem mem_stmts {S : Finset Λ} {l : Λ} (hl : l ∈ S) : some (M l) ∈ TM2.stmts M S := by
   simp only [TM2.stmts, Finset.mem_insertNone, Finset.mem_biUnion, Option.mem_def,
     Option.some.injEq, forall_eq']
@@ -93,6 +94,7 @@ three modes. -/
 abbrev Place : Type :=
   ({q : TM2.Stmt (fun _ : K ↦ A) Λ σ // some q ∈ TM2.stmts M S} × σ) ⊕ Mode
 
+omit [DecidableEq K] in
 theorem finite_place [Finite σ] : Finite (Place M S) := by
   haveI : Finite {q : TM2.Stmt (fun _ : K ↦ A) Λ σ // some q ∈ TM2.stmts M S} :=
     Finite.of_injective (fun q ↦ (⟨some q.1, q.2⟩ : {o // o ∈ TM2.stmts M S})) fun q q' h ↦
@@ -139,7 +141,7 @@ variable (M S k₀ a₀ l₀ v₀) in
 /-- Good letters lead from `y` to the place `done` with empty stacks. -/
 def Reach (y : Place M S × Multiplicative (Option K → ℤ)) : Prop :=
   Relation.ReflTransGen (Step (Points M S k₀ a₀ l₀ v₀) (bound A)) y
-    (point (.inr Mode.done) 0 fun _ ↦ [])
+    (point (.inr Mode.done) 0 (fun _ ↦ [] : K → List A))
 
 /-! ## From `done` to empty stacks -/
 
@@ -160,11 +162,13 @@ theorem reach_done [Finite K] (L : K → List A) :
       refine Relation.ReflTransGen.head h1 (ih _ ?_ (update L k l) rfl)
       rw [← hn]
       refine Finset.sum_lt_sum (fun j _ ↦ ?_) ⟨k, Finset.mem_univ k, ?_⟩
-      · by_cases hj : j = k
+      · change (update L k l j).length ≤ (L j).length
+        by_cases hj : j = k
         · rw [hj, update_self, hl]
           exact Nat.le_succ _
         · rw [update_of_ne hj]
-      · rw [update_self, hl]
+      · change (update L k l k).length < (L k).length
+        rw [update_self, hl]
         exact Nat.lt_succ_self _
 
 /-! ## Commands -/
@@ -180,14 +184,16 @@ theorem reach_command [Finite K] (hS : ∀ l ∈ S, TM2.SupportsStmt S (M l)) (h
     (q : TM2.Stmt (fun _ : K ↦ A) Λ σ) (hq : some q ∈ TM2.stmts M S) (v : σ) (L : K → List A)
     (h : GoesOn S k₀ a₀ l₀ v₀ (M := M) (TM2.stepAux q v L)) :
     Reach M S k₀ a₀ l₀ v₀ (point (.inl (⟨q, hq⟩, v)) 0 L) := by
+  classical
   induction q generalizing v L with
   | push k f q ih =>
     have hq' : some q ∈ TM2.stmts M S := by
       refine TM2.stmts_trans ?_ hq
-      rw [TM2.stmts₁]
-      exact Finset.mem_insert_of_mem TM2.stmts₁_self
+      rw [TM2.stmts₁, Finset.mem_insert]
+      exact Or.inr TM2.stmts₁_self
     refine Relation.ReflTransGen.head
-      (step_put (p' := .inl (⟨q, hq'⟩, v)) k none (some (f v)) (fun m L ↦ ?_) 0 rfl)
+      (step_put (p' := (Sum.inl (⟨q, hq'⟩, v) : Place M S))
+        k none (some (f v)) (fun _ L ↦ ?_) 0 rfl)
       (ih hq' v _ h)
     refine and_congr_right fun _ ↦ ?_
     rw [show put none (L k) = L k from rfl, update_eq_self]
@@ -195,14 +201,15 @@ theorem reach_command [Finite K] (hS : ∀ l ∈ S, TM2.SupportsStmt S (M l)) (h
   | peek k f q ih =>
     have hq' : some q ∈ TM2.stmts M S := by
       refine TM2.stmts_trans ?_ hq
-      rw [TM2.stmts₁]
-      exact Finset.mem_insert_of_mem TM2.stmts₁_self
+      rw [TM2.stmts₁, Finset.mem_insert]
+      exact Or.inr TM2.stmts₁_self
     have h' : GoesOn S k₀ a₀ l₀ v₀ (M := M) (TM2.stepAux q (f v (L k).head?) L) := h
     cases hL : L k with
     | nil =>
       rw [hL] at h'
       refine Relation.ReflTransGen.head
-        (step_nil (p' := .inl (⟨q, hq'⟩, f v none)) k (fun _ L hk ↦ and_congr_right fun _ ↦ ?_)
+        (step_nil (p' := (Sum.inl (⟨q, hq'⟩, f v none) : Place M S))
+          k (fun _ L hk ↦ and_congr_right fun _ ↦ ?_)
           0 hL) (ih hq' _ L h')
       exact Iff.of_eq (congrArg (fun l : List A ↦ Halts M q (f v l.head?) L) hk)
     | cons a l =>
@@ -210,7 +217,7 @@ theorem reach_command [Finite K] (hS : ∀ l ∈ S, TM2.SupportsStmt S (M l)) (h
       have h1 : Step (Points M S k₀ a₀ l₀ v₀) (bound A)
           (point (.inl (⟨TM2.Stmt.peek k f q, hq⟩, v)) 0 L)
           (point (.inl (⟨q, hq'⟩, f v (some a))) 0 (update L k (put (some a) l))) := by
-        refine step_put k (some a) (some a) (fun m L ↦ and_congr_right fun _ ↦ ?_) 0 hL
+        refine step_put k (some a) (some a) (fun _ L ↦ and_congr_right fun _ ↦ ?_) 0 hL
         change Halts M q (f v (update L k (put (some a) (L k)) k).head?) _ ↔ _
         rw [update_self]
         rfl
@@ -219,8 +226,8 @@ theorem reach_command [Finite K] (hS : ∀ l ∈ S, TM2.SupportsStmt S (M l)) (h
   | pop k f q ih =>
     have hq' : some q ∈ TM2.stmts M S := by
       refine TM2.stmts_trans ?_ hq
-      rw [TM2.stmts₁]
-      exact Finset.mem_insert_of_mem TM2.stmts₁_self
+      rw [TM2.stmts₁, Finset.mem_insert]
+      exact Or.inr TM2.stmts₁_self
     have h' : GoesOn S k₀ a₀ l₀ v₀ (M := M)
         (TM2.stepAux q (f v (L k).head?) (update L k (L k).tail)) := h
     cases hL : L k with
@@ -229,7 +236,8 @@ theorem reach_command [Finite K] (hS : ∀ l ∈ S, TM2.SupportsStmt S (M l)) (h
         (congrArg (update L k) ((congrArg List.tail hk).trans hk.symm)).trans (update_eq_self k L)
       rw [h2 L hL, hL] at h'
       refine Relation.ReflTransGen.head
-        (step_nil (p' := .inl (⟨q, hq'⟩, f v none)) k (fun _ L hk ↦ and_congr_right fun _ ↦ ?_)
+        (step_nil (p' := (Sum.inl (⟨q, hq'⟩, f v none) : Place M S))
+          k (fun _ L hk ↦ and_congr_right fun _ ↦ ?_)
           0 hL) (ih hq' _ L h')
       change Halts M q (f v (L k).head?) (update L k (L k).tail) ↔ _
       rw [h2 L hk]
@@ -237,8 +245,8 @@ theorem reach_command [Finite K] (hS : ∀ l ∈ S, TM2.SupportsStmt S (M l)) (h
     | cons a l =>
       rw [hL] at h'
       refine Relation.ReflTransGen.head
-        (step_put (p' := .inl (⟨q, hq'⟩, f v (some a))) k (some a) none
-          (fun m L ↦ and_congr_right fun _ ↦ ?_) 0 hL) (ih hq' _ _ h')
+        (step_put (p' := (Sum.inl (⟨q, hq'⟩, f v (some a)) : Place M S)) k (some a) none
+          (fun _ L ↦ and_congr_right fun _ ↦ ?_) 0 hL) (ih hq' _ _ h')
       change Halts M q (f v (update L k (put (some a) (L k)) k).head?)
         (update (update L k (put (some a) (L k))) k
           (update L k (put (some a) (L k)) k).tail) ↔ _
@@ -247,26 +255,28 @@ theorem reach_command [Finite K] (hS : ∀ l ∈ S, TM2.SupportsStmt S (M l)) (h
   | load f q ih =>
     have hq' : some q ∈ TM2.stmts M S := by
       refine TM2.stmts_trans ?_ hq
-      rw [TM2.stmts₁]
-      exact Finset.mem_insert_of_mem TM2.stmts₁_self
+      rw [TM2.stmts₁, Finset.mem_insert]
+      exact Or.inr TM2.stmts₁_self
     exact Relation.ReflTransGen.head
-      (step_same (p' := .inl (⟨q, hq'⟩, f v)) (fun _ _ ↦ Iff.rfl) 0 L) (ih hq' _ L h)
+      (step_same (p' := (Sum.inl (⟨q, hq'⟩, f v) : Place M S))
+        (fun _ _ ↦ Iff.rfl) 0 L) (ih hq' _ L h)
   | branch f q₁ q₂ ih₁ ih₂ =>
     have hq₁ : some q₁ ∈ TM2.stmts M S := by
       refine TM2.stmts_trans ?_ hq
-      rw [TM2.stmts₁]
-      exact Finset.mem_insert_of_mem (Finset.mem_union_left _ TM2.stmts₁_self)
+      rw [TM2.stmts₁, Finset.mem_insert, Finset.mem_union]
+      exact Or.inr (Or.inl TM2.stmts₁_self)
     have hq₂ : some q₂ ∈ TM2.stmts M S := by
       refine TM2.stmts_trans ?_ hq
-      rw [TM2.stmts₁]
-      exact Finset.mem_insert_of_mem (Finset.mem_union_right _ TM2.stmts₁_self)
+      rw [TM2.stmts₁, Finset.mem_insert, Finset.mem_union]
+      exact Or.inr (Or.inr TM2.stmts₁_self)
     have h' : GoesOn S k₀ a₀ l₀ v₀ (M := M)
         (cond (f v) (TM2.stepAux q₁ v L) (TM2.stepAux q₂ v L)) := h
     cases hf : f v with
     | true =>
       rw [hf] at h'
       refine Relation.ReflTransGen.head
-        (step_same (p' := .inl (⟨q₁, hq₁⟩, v)) (fun m L ↦ and_congr_right fun _ ↦ ?_) 0 L)
+        (step_same (p' := (Sum.inl (⟨q₁, hq₁⟩, v) : Place M S))
+          (fun _ L ↦ and_congr_right fun _ ↦ ?_) 0 L)
         (ih₁ hq₁ v L h')
       change (StateTransition.eval (TM2.step M)
         (cond (f v) (TM2.stepAux q₁ v L) (TM2.stepAux q₂ v L))).Dom ↔ _
@@ -275,7 +285,8 @@ theorem reach_command [Finite K] (hS : ∀ l ∈ S, TM2.SupportsStmt S (M l)) (h
     | false =>
       rw [hf] at h'
       refine Relation.ReflTransGen.head
-        (step_same (p' := .inl (⟨q₂, hq₂⟩, v)) (fun m L ↦ and_congr_right fun _ ↦ ?_) 0 L)
+        (step_same (p' := (Sum.inl (⟨q₂, hq₂⟩, v) : Place M S))
+          (fun _ L ↦ and_congr_right fun _ ↦ ?_) 0 L)
         (ih₂ hq₂ v L h')
       change (StateTransition.eval (TM2.step M)
         (cond (f v) (TM2.stepAux q₁ v L) (TM2.stepAux q₂ v L))).Dom ↔ _
@@ -287,11 +298,12 @@ theorem reach_command [Finite K] (hS : ∀ l ∈ S, TM2.SupportsStmt S (M l)) (h
       TM2.stmts_supportsStmt (M := M) ⟨hl₀, hS⟩ hq
     have h2 : some (M (f v)) ∈ TM2.stmts M S := mem_stmts (h1 v)
     exact Relation.ReflTransGen.head
-      (step_same (p' := .inl (⟨M (f v), h2⟩, v))
-        (fun m L ↦ and_congr_right fun _ ↦ halts_goto f v L) 0 L) (h (f v) h2 rfl)
+      (step_same (p' := (Sum.inl (⟨M (f v), h2⟩, v) : Place M S))
+        (fun _ L ↦ and_congr_right fun _ ↦ halts_goto f v L) 0 L) (h (f v) h2 rfl)
   | halt =>
     exact Relation.ReflTransGen.head
-      (step_same (p' := .inr Mode.done) (fun m L ↦ and_iff_left (halts_halt v L)) 0 L)
+      (step_same (p' := (Sum.inr Mode.done : Place M S))
+        (fun _ L ↦ and_iff_left (halts_halt v L)) 0 L)
       (reach_done L)
 
 /-- From a command from which the machine halts, good letters lead to `done`. -/
@@ -300,8 +312,7 @@ theorem reach_of_halts [Finite K] (hS : ∀ l ∈ S, TM2.SupportsStmt S (M l)) (
     (h : Halts M q v L) : Reach M S k₀ a₀ l₀ v₀ (point (.inl (⟨q, hq⟩, v)) 0 L) := by
   refine reach_command hS hl₀ q hq v L ?_
   obtain ⟨b, hb⟩ := Part.dom_iff_mem.mp h
-  refine StateTransition.evalInduction
-    (C := fun c ↦ GoesOn S k₀ a₀ l₀ v₀ (M := M) c) hb fun c _ ih ↦ ?_
+  refine StateTransition.evalInduction hb fun c _ ih ↦ ?_
   intro l hl hc
   obtain ⟨o, v, L⟩ := c
   change o = some l at hc
@@ -310,6 +321,7 @@ theorem reach_of_halts [Finite K] (hS : ∀ l ∈ S, TM2.SupportsStmt S (M l)) (
 
 /-! ## Loading -/
 
+omit [Fintype A] in
 theorem sem_load_command (hl₀ : l₀ ∈ S) (m : ℤ) (L : K → List A) :
     Sem M S k₀ a₀ l₀ v₀ (.inr Mode.load) (act (1, 1) m) L ↔
       Sem M S k₀ a₀ l₀ v₀ (.inl (⟨M l₀, mem_stmts hl₀⟩, v₀)) (act (0, 0) m) L := by
@@ -330,6 +342,7 @@ theorem sem_load_command (hl₀ : l₀ ∈ S) (m : ℤ) (L : K → List A) :
   · rintro ⟨h3, h4⟩
     exact ⟨0, by rw [h3, pow_zero, mul_zero, zero_add], (starts_zero L).mpr h4⟩
 
+omit [Fintype A] in
 theorem sem_load_more (m : ℤ) (L : K → List A) :
     Sem M S k₀ a₀ l₀ v₀ (.inr Mode.load) (act (1, 0) m) L ↔
       Sem M S k₀ a₀ l₀ v₀ (.inr Mode.more) (act (0, 0) m) L := by
@@ -354,7 +367,7 @@ theorem sem_load_more (m : ℤ) (L : K → List A) :
 theorem step_more (m : ℤ) (L : K → List A) :
     Step (Points M S k₀ a₀ l₀ v₀) (bound A) (point (.inr Mode.more) m L)
       (point (.inr Mode.load) m (update L k₀ (a₀ :: L k₀))) := by
-  refine step_put k₀ none (some a₀) (fun m L ↦ ?_) m rfl
+  refine step_put k₀ none (some a₀) (fun _ L ↦ ?_) m rfl
   refine exists_congr fun i ↦ and_congr_right fun _ ↦ ?_
   have h : update L k₀ (put none (L k₀)) = L := update_eq_self k₀ L
   rw [h]
@@ -436,7 +449,7 @@ theorem exists_overgroup_of_machine [Finite K] [Finite σ]
     rw [Pi.single_eq_same, Pi.single_eq_same] at h1
     exact Multiplicative.toAdd.injective h1
   refine exists_overgroup_of_letters (Points M S k₀ a₀ l₀ v₀) l hl
-    (point (.inr Mode.done) 0 fun _ ↦ []) (point_mem_region.mpr rfl)
+    (point (.inr Mode.done) 0 (fun _ ↦ [] : K → List A)) (point_mem_region.mpr rfl)
     (fun y hy ↦ Relation.ReflTransGen.mono (fun y z h ↦ hl' y z h) _ _ (reach hS hl₀ y hy)) T
     (.inr Mode.load) (Multiplicative.ofAdd (pos 0 L₀)) e₀ he₀ fun n ↦ ?_
   rw [he]

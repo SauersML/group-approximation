@@ -1,3 +1,5 @@
-# fm-cfq, 2026-12-16 16:31: finite shadows: Rauzy's Problem 19 and Problem 6 of Dong and Rauzy in their printed form
-GroupApproximation.FiniteShadows.Printed GroupApproximation.FiniteShadows.Printed.exists_subgroup GroupApproximation.FiniteShadows.Printed.problem_19 GroupApproximation.FiniteShadows.Printed.problem_6 GroupApproximation.FiniteShadows.Printed.ByMarkedTables.of_generators
-GroupApproximation.FiniteShadows.Main GroupApproximation.FiniteShadows.exists_list_in_SL4 GroupApproximation.FiniteShadows.exists_list_in_F2_times_F2 GroupApproximation.FiniteShadows.exists_list_in_SL4_not_computablePred
+# fm-cfq, 2026-12-16 16:33: finite shadows: a stack machine in a finitely presented group, without Higman's theorem
+GroupApproximation.FiniteShadows.Base GroupApproximation.FiniteShadows.aff_mem_pts GroupApproximation.FiniteShadows.isFinitelyPresented_base
+GroupApproximation.FiniteShadows.Tower GroupApproximation.FiniteShadows.exists_tower GroupApproximation.FiniteShadows.exists_overgroup_of_letters
+GroupApproximation.FiniteShadows.Steps GroupApproximation.FiniteShadows.StackMachine.step_put GroupApproximation.FiniteShadows.StackMachine.isFinitelyPresented_int
+GroupApproximation.FiniteShadows.Machine GroupApproximation.FiniteShadows.StackMachine.exists_overgroup_of_rePred GroupApproximation.FiniteShadows.StackMachine.exists_overgroup_haltSet
