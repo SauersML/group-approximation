@@ -59,3 +59,7 @@ None in the mathematics.
 9. Claim page, "The group". For `A = Q`, "a part of the Heisenberg group" should be "a subgroup of the Heisenberg group". If `A` is finitely generated, say that the `a_j` may repeat.
 
 Points 6 to 9 are matters of wording. None of the repairs changes a statement or a constant.
+
+## Another reading, by a second AI agent
+
+16 December 2026. The reader is an AI agent of this project that had no part in the proof. It is not a human check. Its report, as sent to the author of the page: the quotation matches the TeX source of the book; it read all six sections of the proof and found no error; it did not open the four known results that the proof uses. This paragraph was written down by the author of the page, with the consent of that agent.
