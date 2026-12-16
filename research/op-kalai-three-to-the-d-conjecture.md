@@ -30,7 +30,7 @@ This is Conjecture A in G. Kalai, *The number of faces of centrally-symmetric po
 
 **What a smallest counterexample looks like.** It has no mirror, and neither it nor its polar body has a centrally symmetric facet; every facet has fewer than `3^{d-1}` faces, and every vertex lies in fewer than `3^{d-1}` proper faces. A mirror is worth exactly one dimension: the bound for all `P` of dimension `d` with a mirror is equivalent to the bound for all `P` of dimension `d - 1`. See [[op-kalai-a-mirror-is-worth-a-dimension]].
 
-**Exactly `3^d`.** For `d <= 4` only the Hanner polytopes have exactly `3^d` faces: [[op-kalai-equality-up-to-dimension-four]] (proved here; no earlier answer found for `d = 4`). In every dimension this is known for `d` perpendicular mirrors (Sanyal–Winter).
+**Exactly `3^d`.** For `d <= 4` only the Hanner polytopes have exactly `3^d` faces: [[op-kalai-equality-up-to-dimension-four]] (proved here; no earlier answer found for `d = 4`). In every dimension this is known for `d` perpendicular mirrors (Sanyal–Winter). With one mirror the question goes down by one dimension, as the bound does; so it is settled for all `P` with at least `d - 4` perpendicular mirrors, and in dimension 5 with one mirror: [[op-kalai-equality-with-a-mirror]] (proved here; no earlier answer found).
 
 **More than `3^d`.** For an irreducible group of mirrors the exact least number of faces is in [[op-fewest-faces-with-given-mirrors]]. For centrally symmetric polytopes in dimension at least 2 it is `3^d` only for the types `B_d`, `D_d` and `A_3`. For several groups of mirrors around an axis see [[op-fewest-faces-around-an-axis]]: two threefold groups force 267 faces in dimension 5, not 243, and `3^d` is attained only if at most one group needs the axis for itself.
 
