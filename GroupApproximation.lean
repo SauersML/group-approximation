@@ -6148,6 +6148,7 @@ import GroupApproximation.TwoTapes.Interface
 import GroupApproximation.TwoTapes.LeaveCore
 import GroupApproximation.TwoTapes.LeaveOneOut
 import GroupApproximation.TwoTapes.Lists
+import GroupApproximation.TwoTapes.Maps
 import GroupApproximation.TwoTapes.Minimax
 import GroupApproximation.TwoTapes.Mix
 import GroupApproximation.TwoTapes.Model
@@ -6156,7 +6157,9 @@ import GroupApproximation.TwoTapes.Near
 import GroupApproximation.TwoTapes.Normal
 import GroupApproximation.TwoTapes.Null
 import GroupApproximation.TwoTapes.Ops
+import GroupApproximation.TwoTapes.Reciprocity
 import GroupApproximation.TwoTapes.Rect
+import GroupApproximation.TwoTapes.Ridge
 import GroupApproximation.TwoTapes.RowColumn
 import GroupApproximation.TwoTapes.Separation
 import GroupApproximation.TwoTapes.Simple
