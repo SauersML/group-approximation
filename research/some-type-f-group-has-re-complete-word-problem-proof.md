@@ -19,8 +19,8 @@ Fix `n` (say `n = 0`). Trace the Lean chain behind
 * `Computability.exists_toPartrec_universal_code n` gives a `ToPartrec` code `c`
   with `(c.eval [m]).Dom <-> ((Denumerable.ofNat Nat.Partrec.Code m).eval n).Dom`
   for every `m`: `c` runs the `m`-th partial recursive code on the fixed input `n`.
-* `tm0_halting_not_computablePred n` and
-  `exists_modularMachine_halting_not_computablePred n` take exactly this `c`,
+* `ModularMachineConfigHalting.exists_modularMachine_universal_control n` takes
+  exactly this `c`,
   compile it through Mathlib's `PartrecToTM2`, `TM2to1`, `TM1to0` into a Post--Turing
   machine, restrict it to its finite support, and read it as a modular machine
   `M = (D.toQuad M_1).toModular`, with configuration map
@@ -32,16 +32,17 @@ Fix `n` (say `n = 0`). Trace the Lean chain behind
   where `phi_m` is the partial recursive function with code `ofNat m`. (`hkey` is
   proved for the given `c` without using the non-computability hypothesis.)
 
-**Computability of `f` (by inspection, not machine-checked).** `trList [m]` is the
+**Computability of `f`.** This is part of the statement of
+`exists_modularMachine_universal_control`, so it is machine-checked. In words:
+`trList [m]` is the
 list of binary-digit symbols of `m` with a terminator (`PartrecToTM2.trNat`,
 defined by recursion on the binary expansion); `trInit` reverses it and tags it
 with the main stack (`TM2to1.trInit`); `initQCfg` places it on the tape with the
 default state; `encCfg` reads the two stacks of the resulting configuration as
 base-`M.size` numerals through a fixed finite table (`TMData.ofFintype`
 numbers the finite alphabet and state set). Each is a primitive recursive
-function of `m`, so `f` is computable. (The Lean statements only assert
-non-computability *along* `f`; the computability of `f`, needed for any genuine
-word-problem statement including Novikov--Boone itself, is this remark.)
+function of `m`, so `f` is computable. (Every genuine word-problem statement needs
+this, Novikov--Boone included. An older Lean statement left it out.)
 
 ## 2. The halting set along `f` is m-complete
 

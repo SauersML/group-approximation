@@ -35,9 +35,11 @@ an input list exactly when Mathlib's `TM0.eval` on the same list terminates.
 ## The finiteness side condition, and where it is discharged
 
 `FiniteMachineWordProblem.not_computablePred_wordProblem_of_finite` is the
-form the consumer wants: given undecidable halting on a family of inputs,
+form the consumer wants: given undecidable halting on a family of inputs `f m`,
 *and* a `Finset` of states containing `default` and closed under transitions,
-the word problem of the resulting finite system is not computable.  The
+no algorithm decides for which `m` the word of the first configuration on `f m` is
+equal to `finalWord` in the resulting finite system.  This says something about the
+word problem as soon as `f` is computable, which the consumer has to add.  The
 side condition is exactly Mathlib's `TM0.Supports`.  `MachineRestrict`
 performs the restriction to those states and proves nothing is lost.
 

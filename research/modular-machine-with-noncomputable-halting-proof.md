@@ -34,12 +34,13 @@ never sees `side`, because the digit tags already determine it.
 **Two stacks simulate a Post-Turing tape.**  `QuadMachineTM0` runs the
 simulation in the other direction, and `ModularMachineUndecidable` composes:
 `exists_reaches_restrict` cuts the machine down to the states a run visits, and
-`exists_modularMachine_halting_not_computablePred` transports non-computability
-across the encoding, along a map from `N` to configurations.  That this map is
-computable is `IndexMapComputable.computable_index_map`, and with it
-`ModularMachineConfigHalting` gives a modular machine whose halting set is not
-computable.  The second step is needed: along a map that is not computable the
-statement says nothing.
+`ModularMachineConfigHalting.exists_modularMachine_universal_control` states the
+result: a modular machine and a *computable* map `f` from `N` to configurations such
+that the machine halts from `f(m)` exactly when the program with number `m` halts on a
+fixed input.  So the halting set of this machine is not computable
+(`exists_modularMachine_config_halting_not_computablePred`).  That `f` is computable
+(`IndexMapComputable.computable_index_map`) is needed: along a map that is not
+computable the statement says nothing.
 
 ## Why this was the last external input
 
