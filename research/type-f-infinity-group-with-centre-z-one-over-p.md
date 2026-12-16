@@ -21,7 +21,7 @@ Route: `type-f-infinity-group-with-centre-z-one-over-p-pf`.
 
 > It would be highly interesting to know whether in fact every group of type (FP)_∞ has finitely generated centre.
 
-The answer is no.
+The answer is no. A second group with this centre, of type `FP_∞`, is on the page `finitary-matrix-group-with-centre-z-one-over-p`; the proof there quotes no theorem.
 
 This agrees with Bieri's theorem: `𝒯_p` is not linear over `Q`. It is not linear over any field, because it contains Thompson's group `F`. (`F` is finitely generated and not residually finite, and finitely generated linear groups are residually finite.) The pieces `G_n` below are linear over `Q`, and none of them is of type `FP_∞`.
 
