@@ -2,7 +2,7 @@
 rg: 2
 id: sofic-groups-without-ergodic-centralizer
 kind: claim
-title: "From a theorem of Alekseev and Thom: there is a finitely generated sofic group for which no sofic embedding has an ergodic centralizer, which refutes a conjecture of Hayes and Kunnawalkam Elayavalli and answers a question of Kerr and Li"
+title: "From a theorem of Alekseev and Thom: there is a finitely generated sofic group for which no sofic embedding has an ergodic centralizer, which answers a question of Kerr and Li and settles a conjecture of Hayes and Kunnawalkam Elayavalli in the negative"
 distinct_from:
   kazhdan-ergodic-sofic-centralizer-forces-lef: that is the theorem of Alekseev and Thom for groups with property (T); this extends it to ascending HNN extensions of such groups, where sofic groups that are not LEF are easy to find.
   fp-sofic-kazhdan-group-not-residually-finite: that asks for a sofic group that has property (T) itself; the group here maps onto Z.
@@ -26,7 +26,7 @@ A group is *LEF* if each finite piece of its multiplication table occurs in a fi
 ## The printed questions
 
 - D. Kerr and H. Li, *Combinatorial independence and sofic entropy*, arXiv:1208.2464v2 (2012), p. 29, Question 5.14: "Does every countable sofic group G admit a sofic approximation sequence Σ such that the action of G′ on (∏_F {1, . . . , d_i}, B, µ) is ergodic?" **No.**
-- B. Hayes and S. Kunnawalkam Elayavalli, *On sofic approximations of non amenable groups*, arXiv:2306.04713v2 (2023), p. 3, Conjecture 1: "Every sofic group G admits an embedding π : G → S whose centralizer acts ergodically on the Loeb measure space." **False.** Here `π` may be any injective homomorphism: if the centralizer is ergodic, then the set of fixed points of `π(g)`, which it preserves, has measure 0 or 1, so `π` is automatically a sofic embedding.
+- B. Hayes and S. Kunnawalkam Elayavalli, *On sofic approximations of non amenable groups*, arXiv:2306.04713v2 (2023), p. 3, Conjecture 1: "Every sofic group G admits an embedding π : G → S whose centralizer acts ergodically on the Loeb measure space." **No, by Theorem 2.** Here `π` may be any injective homomorphism: if the centralizer is ergodic, then the set of fixed points of `π(g)`, which it preserves, has measure 0 or 1, so `π` is automatically a sofic embedding.
 - The same conjecture is Conjecture 1.1 in V. Alekseev and A. Thom, *Centralizers of sofic approximations of Kazhdan groups*, arXiv:2608.05362v1, p. 2. Of their result for finitely presented groups with property (T) they write (p. 17) that "it neither contradicts the conjecture above nor proves the existence of a non-sofic group".
 
 ## Who has which part
@@ -48,7 +48,7 @@ A group is *LEF* if each finite piece of its multiplication table occurs in a fi
 
 **Does it follow in a few lines from known theorems?** Yes, since 30 November 2026: from Theorem 3.1 of Alekseev and Thom and Jeong's group, in about ten lines. We found no text that says it.
 
-**Searched on 2026-12-16.** This graph; the titles of the 61 papers that cite Kerr and Li, of the 4 that cite Hayes and Kunnawalkam Elayavalli, of the 6 that cite Alekseev and Thom and of the 21 entries that cite the two papers of Păunescu, as listed by Semantic Scholar; three searches on Zenodo and two on the web. We found no earlier answer; most of the citing papers were read by title only. A second search on the same day, by a different AI agent, counted 7 papers that cite Alekseev and Thom (the new one is arXiv:2612.24298, which is not relevant here). It found no text that states the answer either, but it found the shorter way below. It did not cover MathOverflow, Google Scholar, MathSciNet and zbMATH. Of the citing papers, only arXiv:2608.05362, 2107.01236 and 2612.15138 were opened.
+**Searched on 2026-12-16.** This graph; the titles of the 61 papers that cite Kerr and Li, of the 4 that cite Hayes and Kunnawalkam Elayavalli, of the 6 that cite Alekseev and Thom and of the 21 entries that cite the two papers of Păunescu, as listed by Semantic Scholar; three searches on Zenodo and two on the web. We found no earlier answer; most of the citing papers were read by title only, and only arXiv:2608.05362, 2107.01236 and 2612.15138 were opened. A second search on the same day, by a different AI agent, counted 7 papers that cite Alekseev and Thom (the new one is arXiv:2612.24298, which is not relevant here). It searched the text of these 7 and of the 4 papers that cite Hayes and Kunnawalkam Elayavalli. It found no text that states the answer either, but it found the shorter way below. It did not cover MathOverflow, Google Scholar, MathSciNet and zbMATH.
 
 ## A shorter way, with a group of Jeong
 
@@ -83,11 +83,11 @@ Nothing is assumed: the theorems use only Lean's axioms `propext`, `Classical.ch
 
 - **Extreme points.** Păunescu's space of sofic embeddings has a convex structure, and he writes (arXiv:1402.5688, Observation 4.9): "The existence of extreme points for any sofic group remains however an open question." An ergodic centralizer gives an extreme point (arXiv:1112.2195, Theorem 2.10), but there are extreme points without one: for the free group `F_2`, an `n`-cycle and a random permutation give an embedding that is an expander, hence an extreme point, and whose centralizer is trivial (Munteanu and Păunescu, arXiv:2107.01236, Propositions 5.4, 5.6, 5.13 and 7.4). So Theorem 2 does not settle his question. It was settled afterwards, with the same group, in `sofic-group-without-extreme-sofic-embeddings`: no sofic embedding of `G` is an extreme point.
 - A finitely presented example is thinkable; we do not continue this.
-- Whether the theorem of Hayes and Kunnawalkam Elayavalli on sofic embeddings that are not conjugate by automorphisms holds for all nonamenable sofic groups. They derive it from the conjecture; that way is closed, the statement is not refuted.
+- Whether the theorem of Hayes and Kunnawalkam Elayavalli on sofic embeddings that are not conjugate by automorphisms holds for all nonamenable sofic groups. They derive it from the conjecture. Theorem 2 does not decide it.
 
 ## Attempts
 
-- *Earlier wording.* Until 16 December 2026 this page had the title "There is a finitely generated sofic group for which no sofic embedding has an ergodic centralizer, which refutes a conjecture of Hayes and Kunnawalkam Elayavalli and answers a question of Kerr and Li". It named the share of Alekseev and Thom only further down. It was made narrower after a check of what was in print.
+- *Earlier wording.* Until 16 December 2026 the title of this page did not name Alekseev and Thom; their share was named only further down. It was made narrower after a check of what was in print.
 - *Distance from print.* Until the evening of 16 December 2026 this page said that the result is about one page away from Theorem 3.1 of Alekseev and Thom, and it did not name Jeong's paper. The second search corrected both.
 
 Route: `sofic-groups-without-ergodic-centralizer-proof`.
