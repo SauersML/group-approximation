@@ -9,7 +9,9 @@ distinct_from:
   torsion-groups-have-every-first-l2-betti-number: that constructs torsion groups with prescribed first L2-Betti number; this uses such groups.
 ---
 
-**Notation.** As in `two-translates-three-disjoint-iff-free-subgroup`: for A ⊆ G, cov(A) is the least number of right translates of A that cover G, and pack(A) the supremum of the numbers of pairwise disjoint right translates. β(G) is the first L²-Betti number. In an amenable group pack(A) ≤ cov(A) whenever cov(A) is finite.
+**What stays open.** Protasov's Problem 4 asks about all nonamenable groups, and for all nonamenable groups it stays open (`one-set-paradox-in-every-nonamenable-group`). This page settles it for groups with a free subgroup of rank 2 and for finitely generated residually finite groups with positive first L²-Betti number.
+
+**Notation.** As in `two-translates-three-disjoint-iff-free-subgroup`: for A ⊆ G, cov(A) is the least number of right translates of A that cover G, and pack(A) the supremum of the numbers of pairwise disjoint right translates. Both numbers are taken in {1, 2, …, ∞}; infinite cardinals are not distinguished. So cov(A) < pack(A) includes that cov(A) is finite. β(G) is the first L²-Betti number. In an amenable group pack(A) ≤ cov(A) whenever cov(A) is finite.
 
 **The printed question.** Protasov, *Packings and coverings of groups: some results and open problems*, Mat. Stud. 33 (2010), 115–119 ([pdf](http://matstud.org.ua/texts/2010/33_2/115-119.pdf)), Problem 4: "Is a group G amenable provided that pack(S) ⩽ cov(S) for every subset S of G with finite pack(S)?" So one looks, in a nonamenable group, for a set S with cov(S) < pack(S) < ∞.
 

@@ -33,7 +33,7 @@ If AK = G for a finite set K, then cov(A) ≤ |K|; this gives item 1.
 
 ## Step 2b. Making the packing number finite (items 2 and 3)
 
-Let A, D, K be as in item 2. The set DD⁻¹ is finite, symmetric and contains 1. Choose z₀, z₁ ∈ G with z₀z₁⁻¹ ∉ K⁻¹(DD⁻¹)²K, and put K' = Kz₀ ∪ Kz₁, so |K'| ≤ 2|K|.
+Let A, D, K be as in item 2. We use several times: Ad ∩ Ad' is not empty if and only if a⁻¹a' = d(d')⁻¹ for some a, a' ∈ A. The set DD⁻¹ is finite, symmetric and contains 1. Choose z₀, z₁ ∈ G with z₀z₁⁻¹ ∉ K⁻¹(DD⁻¹)²K, and put K' = Kz₀ ∪ Kz₁, so |K'| ≤ 2|K|.
 
 List the elements of G∖DD⁻¹ as g₁, g₂, … (if G is not countable, use the least ordinal of the size of G). As finitely many translates of A cover G, the set A has the same cardinality as G. So we can choose a₁, a₂, … ∈ A one after the other such that, with t_n = a_n g_n, the sets {a_n, t_n}DD⁻¹K' are pairwise disjoint: at each step the earlier choices exclude only finitely many elements (if G is not countable, fewer than |G|). Let R_n = A ∩ t_nDD⁻¹ and
 
@@ -47,9 +47,9 @@ List the elements of G∖DD⁻¹ as g₁, g₂, … (if G is not countable, use 
 
 Hence E ⊆ DD⁻¹e' for a fixed e' ∈ E, and |E| ≤ |DD⁻¹|.
 
-*A'K' = G.* Let p ∈ G. As AK = G, we can write p = a·k·z₀ = a'·k'·z₁ with a, a' ∈ A and k, k' ∈ K. If a ∈ R_n, then p ∈ t_nDD⁻¹K', and the same for a'. So if both a and a' were removed, they would lie in one set t_nDD⁻¹. Then a⁻¹a' ∈ (DD⁻¹)², and z₀z₁⁻¹ = k⁻¹a⁻¹a'k' ∈ K⁻¹(DD⁻¹)²K, against the choice of z₀ and z₁. So one of a, a' is in A', and p ∈ A'K'. Hence cov(A') ≤ 2|K|.
+*A'K' = G.* Let p ∈ G. As AK = G, we can write p = a·k·z₀ = a'·k'·z₁ with a, a' ∈ A and k, k' ∈ K. If a ∈ R_n and a' ∈ R_m, then p lies in t_nDD⁻¹K' and in t_mDD⁻¹K', so n = m. So if both a and a' were removed, they would lie in one set t_nDD⁻¹. Then a⁻¹a' ∈ (DD⁻¹)², and z₀z₁⁻¹ = k⁻¹a⁻¹a'k' ∈ K⁻¹(DD⁻¹)²K, against the choice of z₀ and z₁. So one of a, a' is in A', and p ∈ A'K'. Hence cov(A') ≤ 2|K|.
 
-*The last sentence of item 2.* Let cov(A) < pack(A). If pack(A) is finite, there is nothing to show. If pack(A) = ∞, take D with 2cov(A) + 1 elements and pairwise disjoint translates Ad, and K with |K| = cov(A). Then cov(A') ≤ 2cov(A) < |D| ≤ pack(A') < ∞. This proves item 2.
+*The last sentence of item 2.* Let cov(A) < pack(A). If pack(A) is finite, there is nothing to show. If pack(A) = ∞, then cov(A) is still finite; take D with 2cov(A) + 1 elements and pairwise disjoint translates Ad, and K with |K| = cov(A). Then cov(A') ≤ 2cov(A) < |D| ≤ pack(A') < ∞. This proves item 2.
 
 This form of the step, without any further hypothesis on A, was found by the referee ga-actions-ref-20.
 
