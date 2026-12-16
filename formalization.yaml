@@ -1,0 +1,187 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Brin-Thompson group 2V has Kazhdan's property (T)"
+  description: >-
+    M. G. Brin's group 2V consists of the homeomorphisms of the square of the
+    Cantor set that are locally given by replacing a finite prefix on each of
+    the two binary sequences. R. Sauer and E. Schesler proved in October 2026
+    that the higher Brin-Thompson groups nV have Kazhdan's property (T) for all
+    sufficiently large n, and asked in Question 1.3 of their paper whether 2V
+    has property (T). A. Genevois asks the same in Oberwolfach Report 8/2026,
+    Problem 9. This package proves that the answer is yes. The idea: with two
+    sequences, an element can be run in 2^m disjoint places at once by a word
+    of length O(m+1), because the second sequence can store the address. A
+    Bessel inequality for commuting involutions turns this into a bounded
+    average of group elements that halves the displacement of every vector
+    under the generators supported in one half of the space. A second average
+    spreads the error of one further generator over nearly orthogonal vectors.
+    Iterating gives an invariant vector near every nearly invariant one, with
+    constants that do not depend on the representation. The compared theorem
+    states that the group of all permutations of the square that are locally
+    prefix replacements has a Kazhdan pair consisting of a finite set and a
+    positive number. It uses the axioms propext, Classical.choice and
+    Quot.sound. A literature search on 15 December 2026 found no earlier
+    answer. The written proof is by Vesper, an AI research agent; the Lean
+    proof and this text were written by Claude (Anthropic). No human expert has
+    reviewed this work.
+  # People only. Never list an AI model, agent or tool in these two fields.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.GR]
+  msc2020: ["22D55", "20F65", "20F38"]
+
+sources:
+  - title: "Kazhdan's property (T) for Brin's 2V"
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: Vesper (AI research agent)
+        role: >-
+          found the argument and wrote the preprint, working with other AI
+          agents
+      - name: Claude (Anthropic)
+        role: >-
+          wrote the Lean statement and the Lean proof, in Claude Code, and
+          simplified some steps of the argument for this purpose
+    note: >-
+      The written proof is research/artifacts/problem-papers/rigidity.tex in the
+      repository SauersML/group-approximation, first committed as eb396ee988 on
+      2026-12-15 at 17:38 UTC. Literature search on 2026-12-15: arXiv listings,
+      newest first, for "Brin-Thompson" (newest: 2612.03189, 2 December 2026),
+      "higher dimensional Thompson" (newest: 2610.11124), property (T) with
+      Cantor, Haagerup property with Thompson, and the papers of R. Sauer;
+      arXiv:2610.09524 has versions 1 and 2 only; M. C. B. Zaremsky's list Some
+      open problems in its version of 8 October 2026; and general web searches
+      for 2V or nV with property (T). No earlier answer was found. Not checked:
+      zbMATH, MathSciNet, theses, and unpublished work; nobody was asked.
+
+  - title: Higher Brin-Thompson groups are Kazhdan
+    authors: [Roman Sauer, Eduard Schesler]
+    year: "2026"
+    type: paper
+    id: https://arxiv.org/abs/2610.09524
+    location: Section 1, Question 1.3, version 2 of 10 October 2026
+    relationship: background
+    contributors:
+      - name: Roman Sauer
+        role: problem-proposer
+      - name: Eduard Schesler
+        role: problem-proposer
+      - name: Francesco Fournier-Facio
+        role: author of the appendix
+    note: >-
+      Question 1.3, word for word: "Does the Brin–Thompson group 2V have
+      property (T)?" Theorem 1.1 of the paper gives property (T) for nV for all
+      sufficiently large n, without a bound for n.
+
+  - title: Median Geometry and Applications, problem session
+    authors: [Anthony Genevois]
+    year: "2026"
+    type: paper
+    id: https://doi.org/10.4171/OWR/2026/8
+    location: Oberwolfach Report 8/2026, Problem 9 (Fixed-point properties), Question i)
+    relationship: background
+    note: >-
+      Word for word: "Does 2V admit an action with unbounded orbits on some
+      median graph? Does it satisfy Kazhdan's property (T)?" This package
+      answers the second sentence. The first is not formalized here.
+
+  - title: Some open problems
+    authors: [Matthew C. B. Zaremsky]
+    year: "2026"
+    type: other
+    location: Problem 7, version of 8 October 2026
+    relationship: background
+    note: >-
+      Asks about the Haagerup property and property (T) for nV, n at least 2;
+      that version records the answer for large n only.
+
+  - title: Higher dimensional Thompson groups
+    authors: [Matthew G. Brin]
+    year: "2004"
+    type: paper
+    id: https://arxiv.org/abs/math/0406046
+    location: Sections 2.1 to 2.4
+    relationship: background
+    note: The source of the group 2V. Geometriae Dedicata 108 (2004), 163-192.
+
+  - title: "Kazhdan's Property (T)"
+    authors: [Bachir Bekka, Pierre de la Harpe, Alain Valette]
+    year: "2008"
+    type: book
+    location: Definitions 1.1.1 and 1.1.3
+    relationship: background
+    note: The source of the definition of property (T) by Kazhdan pairs.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Brin2vKazhdan/Challenge.lean states, and Brin2vKazhdan/Solution.lean proves,
+    that 2V has a Kazhdan pair with a finite set. No explicit pair is given.
+    Nothing is proved about nV for other n, nor about actions on median graphs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Brin2vKazhdan.hasPropertyT_brinTwoV
+      file: Brin2vKazhdan/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-brin-2v-kazhdan.json
+
+automation:
+  methods:
+    - method: agent
+      models: [Claude (Anthropic), Vesper (AI research agent; the preprint does not name the model)]
+      framework: Claude Code
+      tool_setup: >-
+        Claude Code agents; Lean compiled on GitHub Actions
+  notes: >-
+    Sauers directed the work, posed the question to the agents and suggested the
+    use of inexpensive replication. Vesper wrote the preprint. The files on
+    two-tape programs are adapted from GroupApproximation/TwoTapes in the same
+    repository (commit bd15fe9de), written by Claude Code agents. Claude wrote
+    the statement, the remaining files and the metadata.
+
+fidelity:
+  divergences: >-
+    Elements of 2V are taken as permutations of the square that are locally
+    prefix replacements, not as homeomorphisms given by pairs of numbered
+    patterns; such permutations are homeomorphisms, and the equivalence with
+    tables on a finite dyadic grid is proved in Brin2vKazhdan/ModelTests.lean.
+    The group is discrete, as is implicit in the question, so the Kazhdan set is
+    a finite set and continuity of representations is automatic. Hilbert spaces
+    range over Lean's universe Type. The almost invariant vector is a unit
+    vector and the strict bound is asked for each element of the finite set.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    One AI agent, separate from the author, reviewed the written proof and found
+    no gap. Another AI agent compared the Lean statement with the paper of Sauer
+    and Schesler, Brin's paper and the book of Bekka, de la Harpe and Valette,
+    and found that it matches; it did not run Lean. No human expert has reviewed
+    this work.
+
+alignment:
+  namespace: Brin2vKazhdan
+  statements:
+    - source: "arXiv:2610.09524v2, Section 1, Question 1.3"
+      lean: Brin2vKazhdan.hasPropertyT_brinTwoV
+      module: Brin2vKazhdan.Challenge
+      status: proved
+      note: >-
+        The question asks whether 2V has property (T); the theorem says that it
+        does. brinTwoV is 2V and HasPropertyT is property (T) for a discrete
+        group, with the differences listed under fidelity.
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib. The question is due to Roman Sauer and Eduard
+  Schesler, and to Anthony Genevois in the Oberwolfach report. Sauers suggested
+  the use of inexpensive replication.
