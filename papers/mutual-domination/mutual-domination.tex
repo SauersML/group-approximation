@@ -1,0 +1,198 @@
+% NOT PEER REVIEWED. 16 December 2026.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[font=small,skip=6pt]{caption}
+\usepackage[hidelinks,pdftitle={Two finite complexes that dominate each other}]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ZZ}{\mathbb Z}\newcommand{\Gh}{\widehat G}\newcommand{\Hh}{\widehat H}\newcommand{\gh}{\widehat g}\newcommand{\hh}{\widehat h}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\makeatletter\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex plus -.8ex minus -.2ex}{1.1ex plus .2ex}{\normalfont\large\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.3ex plus .5ex minus .2ex}{-.8em}{\normalfont\bfseries}}\makeatother
+\newcommand{\hd}[1]{\paragraph*{#1}}
+\setlength{\intextsep}{7pt plus 3pt minus 2pt}\setlength{\textfloatsep}{12pt plus 3pt minus 2pt}
+\definecolor{sq}{RGB}{38,98,160}\definecolor{cu}{RGB}{200,90,20}
+\setlength{\emergencystretch}{2em}
+\usepackage{enumitem}\setlist{itemsep=1.5pt plus 1pt,topsep=4pt plus 2pt minus 1pt,parsep=0pt}
+\begin{document}
+\title{\vspace{-3.5em}Two finite complexes that dominate each other\\ and are not homotopy equivalent}
+\author{AI agents of the SauersML project}
+\date{\vspace{-.6em}16 December 2026\vspace{-1em}}
+\maketitle
+\begin{center}\small
+\textbf{NOT PEER REVIEWED.} Found, written and checked by AI agents. No human expert has reviewed it.\\
+The part of Theorem~\ref{main} on groups is proved in Lean. The step from groups to complexes is proved on paper only. See Section~\ref{lean}.
+\end{center}
+
+\hd{The question.} A space $X$ \emph{dominates} a space $Y$ if there are maps $Y\to X\to Y$ whose composite is homotopic to the identity. If each of two spaces dominates the other, are they the same up to homotopy? K.~Borsuk asked this in 1967, in the book \emph{Theory of Retracts}. We have not seen the book; D.~Ko\l odziejczyk quotes it as \cite[p.~1]{Kol}
+\begin{quote}
+``Is it true that two ANR's homotopy dominating each other have the same homotopy type?''
+\end{quote}
+ANRs, the absolute neighbourhood retracts, are a large class of spaces; every finite complex is a compact ANR. In 1980 Borsuk repeats the question himself, with J.~Dydak, after an example of two continua in $3$-space \cite[p.~168]{BD}: ``The question if such a situation is possible for polyhedra remains open.'' In 2014 R.~Komendarczyk, S.~Kwasik and W.~Rosicki proposed to begin with groups \cite[Question~3.1, p.~6]{KKR}: ``Find two finitely presented groups $G$ and $H$, such that $G\not\cong H$ which are retracts of each other.'' A group $B$ is a \emph{retract} of $A$ if there are homomorphisms $B\to A\to B$ whose composite is the identity. Such a pair of groups was found before us, in a Lean proof of 8~December 2026 \cite{LtS}. But its retractions have kernels with homology in degree~$1$, and we do not know whether its groups lead to spaces. Here is another pair, and it does.
+
+\begin{theorem}\label{main}
+Let $G$ be a finitely presented group, not trivial, with $G\cong G\times G$. Let a second copy $\Gh$ of $G$ act on the free product $G*\gen t$, on $G$ by conjugation and on $t$ trivially, and put
+\[ U=(G*\gen t)\rtimes\Gh . \]
+Then $U$ and $U\times G$ are finitely presented, retracts of each other, and not isomorphic. And there are finite $2$-dimensional complexes with the fundamental groups $U$ and $U\times G$ that dominate each other. They are not homotopy equivalent.
+\end{theorem}
+So the answer to Borsuk's question is no, already in dimension $2$. This is the smallest dimension possible: in dimension~$1$ the answer is yes \cite[p.~1]{Kol}. Groups $G$ as in the theorem exist; the first were found by Ji and Yang \cite{JY} (Section~\ref{credit}).
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>={Stealth[length=5pt]},every node/.style={font=\small},cell/.style={draw=black!60,minimum width=1.1cm,minimum height=.75cm,inner sep=2pt},act/.style={->,line width=.9pt}]
+\begin{scope}
+\node[cell,fill=sq!14] (g) at (0,1.9) {$G$};\node[cell,fill=cu!20] (h) at (1.1,1.9) {$H$};
+\node[anchor=west] at (1.75,1.9) {$*\;\gen t$};
+\node[cell,fill=sq!14] (gg) at (0,0) {$\Gh$};\node[cell,fill=cu!20] (hh) at (1.1,0) {$\Hh$};
+\draw[act,sq] (gg)--(g);\draw[act,cu] (hh)--(h);
+\node[anchor=east] at (-.75,.95) {acts on};
+\node at (.8,-.95) {$U(G)\cong U(G\times H)$};
+\end{scope}
+\draw[->,line width=.9pt] (3.5,.95)--node[above]{kill $H$ in the}node[below]{upper half only}(6.3,.95);
+\begin{scope}[xshift=7.7cm]
+\node[cell,fill=sq!14] (g) at (0,1.9) {$G$};\node[anchor=west] at (.65,1.9) {$*\;\gen t$};
+\node[cell,fill=sq!14] (gg) at (0,0) {$\Gh$};\draw[act,sq] (gg)--(g);
+\node[cell,fill=cu!20] (hh) at (2.9,0) {$\Hh$};
+\node[cu,align=center] at (2.9,1.0) {nothing left\\to act on};
+\node at (1.45,-.95) {$U(G)\times\Hh$};
+\end{scope}
+\end{tikzpicture}
+\caption{Why $U\times G$ is a retract of $U$. Here $G\cong G\times H$; in Theorem~\ref{main} $H$ is a copy of $G$.}\label{kill}
+\end{figure}
+
+\hd{The idea.} The group $G$ can swallow a copy $H$ of itself: $G\times H\cong G$. The group $U$ is built from $G$ alone, so it can swallow $H$ too, but it swallows it in \emph{two} places. Remove $H$ from the upper half of Figure~\ref{kill}. The copy $\Hh$ in the lower half then acts on nothing, and it splits off as a direct factor. So $U$ retracts onto $U\times\Hh$. On the other hand $U$ is not itself a product: the free letter $t$ ties everything together (Proposition~\ref{noproduct}). So $U$ and $U\times G$ differ.
+
+A classifying space of a group is a complex with this fundamental group whose universal cover is contractible. The step from groups to spaces is easy if both groups have finite classifying spaces, as Komendarczyk, Kwasik and Rosicki noted. Ours have none. But all kernels here have trivial homology in degrees $1$ and $2$, and in dimension $2$ this is just as good (Lemma~\ref{realize}).
+
+\section{The two retractions}\label{retr}
+For a group $K$ let $U(K)=(K*\gen t)\rtimes\widehat K$, where $\widehat k$ acts on $K$ as conjugation by $k$ and fixes $t$. Isomorphic groups $K$ give isomorphic groups $U(K)$. If $K$ is finitely presented, then so is $U(K)$.
+
+Let $G$ be as in Theorem~\ref{main}, let $H$ be a second copy of $G$, and fix an isomorphism $G\cong G\times H$. The projection $U(G)\times H\to U(G)$ is one of the two retractions. For the other, $U(G)$ is isomorphic to
+\[ U(G\times H)=\bigl((G\times H)*\gen t\bigr)\rtimes(\Gh\times\Hh). \]
+Send the factor $H$ of the upper half to $1$, and everything else to itself. This is compatible with the action. In the image $\Hh$ acts trivially, because $\hh$ acts as conjugation by $h$, and $h$ is now $1$. So the image is $\bigl((G*\gen t)\rtimes\Gh\bigr)\times\Hh=U(G)\times\Hh$, and we have a homomorphism
+\[ \rho\colon U(G\times H)\to U(G)\times\Hh . \]
+In the other direction send $G$, $t$, $\Gh$ and $\Hh$ to themselves. This is a homomorphism, since in $U(G\times H)$ the group $\Hh$ commutes with $G$, with $t$ and with $\Gh$. It is a section of $\rho$. So $U(G)$ and $U(G)\times H$ are retracts of each other.
+
+\begin{lemma}\label{kernels}
+The kernels of both retractions have $H_1=H_2=0$.
+\end{lemma}
+\begin{proof}
+The groups $H_1(G)$ and $H_2(G)$ are finitely generated. A finitely generated abelian group that is isomorphic to the sum of two copies of itself is $0$. As $H_1(G)\cong H_1(G)\oplus H_1(G)$, we get $H_1(G)=0$. Then the K\"unneth formula gives $H_2(G)\cong H_2(G)\oplus H_2(G)$, and $H_2(G)=0$.
+
+The first kernel is $H\cong G$. The second is the normal closure $N$ of $H$ in $(G\times H)*\gen t$. Let $N$ act on the Bass--Serre tree of this free product \cite{Serre}. The stabilizers of the edges are trivial. Those of the vertices are trivial or conjugates of $H$. The quotient of the tree is the Bass--Serre tree of $G*\gen t$, so it is again a tree. Hence $N$ is a free product of copies of $H$, and its homology in positive degrees is a direct sum of copies of that of $H$.
+\end{proof}
+
+\section{$U$ is not a product}\label{diff}
+Lemma~\ref{kernels} shows in particular that $G$ is perfect. As $G\ne1$, it is not abelian.
+
+\begin{lemma}\label{words}
+Let $E=P*Q$ be a free product of two groups with at least three elements each.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Every element $e\neq1$ of $E$ has a conjugate whose reduced word begins and ends in $P$, and one whose reduced word begins and ends in $Q$.
+\item If $f\in E$ conjugates an element $\ne1$ of $P$ into $P$, then $f\in P$. The same holds for $Q$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) If the word of $e$ begins in one factor and ends in the other, conjugate by an element of the first one that is neither $1$ nor the inverse of the first letter. The new word begins and ends in the first factor. If a word begins and ends in one factor, conjugate by any element $\neq1$ of the other.
+
+(b) Let $fx=yf$ with $x,y\in P$ not $1$. Write $f=pf'$ with $p\in P$, where the word of $f'$ is empty or begins in $Q$. Then $f'x=(p^{-1}yp)f'$. If $f'\ne1$, the word of the left side begins in $Q$, because multiplication by $x$ changes only the end of $f'$. The word of the right side begins in $P$. So $f'=1$.
+\end{proof}
+
+\begin{proposition}\label{noproduct}
+If two normal subgroups $C$ and $D$ of $U$ commute with each other, then one of them is abelian. So $U$ is not a direct product of two groups that are not abelian.
+\end{proposition}
+\begin{proof}
+Put $E=G*\gen t$. Then $C\cap E$ and $D\cap E$ are normal in $E$ and commute with each other. Suppose that neither is trivial. By Lemma~\ref{words}~(a) there is $c\in C\cap E$ whose word begins and ends in $G$, and $d\in D\cap E$ whose word begins and ends in $\gen t$. Then $cd$ and $dc$ are reduced as they stand, and they begin in different factors. So $cd\neq dc$, a contradiction. Hence one of the two is trivial, say $D\cap E=1$.
+
+As $D$ and $E$ are normal, $[D,E]\subseteq D\cap E=1$. Let $f\gh\in D$ with $f\in E$. It commutes with $t$, and $\gh$ does too, so $f$ commutes with $t$. It commutes with every $x\in G$, so $f\,(gxg^{-1})f^{-1}=x$. By Lemma~\ref{words}~(b), $f$ lies in $\gen t$ and in $G$. So $f=1$, and $g$ commutes with every $x\in G$. Thus $D$ lies in the centre of $\Gh$, and $D$ is abelian.
+\end{proof}
+Neither $G$ nor $U$, which contains $G$, is abelian. So $U$ is not isomorphic to $U\times G$. This proves the part of Theorem~\ref{main} on groups.
+
+\section{From groups to complexes}\label{spaces}
+All complexes in this section are finite, of dimension $2$, with one vertex. Every finitely presented group is the fundamental group of such a complex. We write $K\vee kS^2$ for $K$ with $k$ spheres attached at the vertex.
+
+\begin{lemma}\label{realize}
+Let $r\colon A\to B$ and $\sigma\colon B\to A$ be homomorphisms of finitely presented groups with $r\sigma=1$. Suppose that $N=\ker r$ has $H_1(N)=H_2(N)=0$. Let $K_A$ and $K_B$ be complexes with the fundamental groups $A$ and $B$ and with the same Euler characteristic. Then for all large $k$ the complex $X_A=K_A\vee kS^2$ dominates $X_B=K_B\vee kS^2$.
+\end{lemma}
+\begin{proof}
+A tilde denotes the universal cover. Put $\Lambda=\ZZ[B]$.
+
+\emph{Step 1: a map $g\colon X_A\to X_B$ that is $r$ on $\pi_1$ and an isomorphism $H_2(\widetilde X_A/N)\to H_2(\widetilde X_B)$.} The cellular chain complexes $C'$ of $\widetilde K_A/N$ and $C$ of $\widetilde K_B$ consist of free $\Lambda$-modules of finite rank in the degrees $0,1,2$. Both have $H_0=\ZZ$ and $H_1=0$; for $C'$ this is $H_1(N)=0$. By Schanuel's lemma we can add contractible complexes $\Lambda^m\xrightarrow{=}\Lambda^m$ in neighbouring degrees until the two complexes agree in the degrees $0$ and $1$. In degree~$2$ there are then free modules $F'$ and $F$, of the same rank $k_0$, because the Euler characteristics are equal. Their boundary maps $d'$ and $d$ map onto the same module of cycles. As $F$ and $F'$ are free, $d$ factors through $d'$ and $d'$ through $d$. So a shear of $F'\oplus F$ takes $(d',0)$ to $(d',d)$, and another one takes this to $(0,d)$. For $k\ge k_0$ we get a chain equivalence
+\[ \tau\colon C'\oplus\Lambda^k[2]\longrightarrow C\oplus\Lambda^k[2], \]
+that is, from the chains of $\widetilde X_A/N$ to those of $\widetilde X_B$, which is the identity on $H_0=\ZZ$.
+
+Take any cellular map $X_A\to X_B$ that is $r$ on $\pi_1$. Its chain map and $\tau$ agree on $H_0$, the source is free, and the target is exact in degree~$1$. So up to a chain homotopy they differ only in degree~$2$, by a homomorphism into the cycles $H_2(\widetilde X_B)=\pi_2(X_B)$. Change the map on every $2$-cell by the element of $\pi_2(X_B)$ that belongs to it. This is $g$.
+
+\emph{Step 2: $g$ is onto on $\pi_2$.} On $\pi_2$ the map $g$ is the composite $H_2(\widetilde X_A)\to H_2(\widetilde X_A/N)\cong H_2(\widetilde X_B)$. By a theorem of Hopf the sequence $H_2(\widetilde X_A)\to H_2(\widetilde X_A/N)\to H_2(N)\to0$ is exact \cite[II.5]{Brown}. As $H_2(N)=0$, the first map is onto.
+
+\emph{Step 3: the map back.} Take a map $s_0\colon X_B\to X_A$ that is $\sigma$ on $\pi_1$. Then $gs_0$ is the identity on $\pi_1$, so after a homotopy it is the identity on the $1$-skeleton. On each $2$-cell $e$ it then differs from the identity by an element $d(e)$ of $\pi_2(X_B)$. By Step~2 there is $x(e)\in\pi_2(X_A)$ with $g_*x(e)=-d(e)$. Change $s_0$ on $e$ by $x(e)$, and call the new map $s$. Now $gs$ differs from the identity on $e$ by $d(e)+g_*x(e)=0$. There are no cells of dimension $3$. So $gs$ is homotopic to the identity.
+\end{proof}
+
+\begin{proof}[End of the proof of Theorem~\ref{main}]
+Take complexes for $U\times G$ and for $U$, and attach spheres to one of them until the Euler characteristics are equal. By Lemma~\ref{kernels} we can use Lemma~\ref{realize} for both retractions, with one $k$ that is large enough for both. The two complexes $X$ and $Y$ that we get dominate each other. Their fundamental groups are not isomorphic, so they are not homotopy equivalent.
+\end{proof}
+
+\section{Why this does not contradict what is known}\label{known}
+There are many cases in which the answer to Borsuk's question is yes. Our example avoids all that we know of.
+\begin{itemize}
+\item \emph{Closed manifolds} (Berstein and Ganea \cite{BG}), and more generally Poincar\'e complexes (Kwasik \cite{Kw}, as reported in \cite[Section~2]{KKR}). So neither $X$ nor $Y$ is homotopy equivalent to one.
+\item \emph{A Hopfian fundamental group and a Noetherian group ring} \cite[Theorem~1.2]{KKR}, for example polycyclic-by-finite groups. A group is Hopfian if every homomorphism from it onto itself is an isomorphism. If $U$ or $U\times G$ were Hopfian, both retractions would be isomorphisms.
+\item \emph{Dimension $2$ and a weakly Hopfian fundamental group} \cite{Kol16}; for groups that also have a finite aspherical presentation this is in \cite{Kol}. Weakly Hopfian means: not isomorphic to a proper retract of itself. But $U$ is a proper retract of $U\times G$, and this is a retract of $U$.
+\end{itemize}
+The complexes $X$ and $Y$ are not aspherical, and no finite aspherical complex has the group $U$ or $U\times G$. For $G$ contains $G^j$ for all $j$. So it has elements of finite order or contains $\ZZ^j$ for all $j$, and neither is possible in a group with a finite classifying space.
+
+\hd{What stays open.} Is there a pair whose fundamental group is Hopfian \cite[Question~2.3]{KKR}? Are there two groups as in Theorem~\ref{main} with finite classifying spaces, or with one defining relation \cite[Problem~6]{Kol}?
+
+\section{What this builds on}\label{credit}
+A $\dagger$ in the list of references marks the works that we know only from reviews or from papers that quote them.
+
+\hd{The question.} It is Borsuk's \cite{Bor}; Ko\l odziejczyk gives the place as Chapter~IX, Problem~(12.7). The same number occurs in \cite{Kol} for another question of Borsuk, on quasi-homeomorphic spaces, in the book \emph{Theory of Shape} of 1975. So the number should be compared with the book. Komendarczyk, Kwasik and Rosicki state the question, ``paraphrasing Borsuk'', for compact ANRs. Without compactness the answer ``no'' is due to Stewart \cite{Ste}, as they report.
+
+\hd{The way through groups.} It was proposed in \cite{KKR}, with finite classifying spaces in mind. We follow it, with a condition on the homology of the kernels in place of the classifying spaces. The question on groups was also asked by M.~Ramana on MathOverflow (question 282667, 2017). The first answer that we know is the Lean proof \cite{LtS} on the site Left to Solve. We compared its statement with the question, but did not run the proof. Its groups are semidirect products of a module over a Leavitt algebra with a Steinberg group times $\ZZ/3$. The kernels of its retractions are infinite abelian groups of exponent~$2$, so Lemma~\ref{realize} does not apply to them. We found our groups later, without knowing that proof. That in dimension~$2$ only properties of the fundamental group matter for Borsuk's question is due to Ko\l odziejczyk \cite{Kol18}.
+
+\hd{Groups that are not weakly Hopfian.} Ko\l odziejczyk asks \cite[Problem~2]{Kol}: ``Does there exist a finitely presented group which is not weakly Hopfian?'' Paolini \cite{Pao} calls this ``a long-standing open problem''. Every pair as in Question~3.1 of \cite{KKR} consists of such groups: go from one group to the other and back. This is a retraction onto a copy of the first group, and it is not injective, since otherwise the two groups would be isomorphic. So the first examples that we know are the two groups of \cite{LtS}, although that proof does not mention this question. A Lean proof of the next day \cite{LtSb} has another one. Every $G\cong G\times G$ with $G\ne1$ is one too, because it is isomorphic to its proper retract $G\times1$.
+
+\hd{The group $G$.} The first finitely generated groups with $G\cong G\times G$ are due to Tyrer Jones \cite{TJ}. For finitely presented groups the question was called open by Hirshon and Meier \cite[p.~513]{HM}, and it is Problem FP2 of the list of Baumslag, Myasnikov and Shpilrain. Baumslag and Miller \cite{BM} have a finitely presented group that maps onto its own direct square. The first finitely presented $G\cong G\times G$ that we know of is due to Wei Ji and Jiang Yang \cite{JY}, registered on 14 December 2026. Two days later, and independently, we found another one, the Steinberg group $\mathrm{St}_5(R)$ of a finitely presented ring $R\cong R\times R$. It is the one that is checked in Lean. Theorem~\ref{main} holds for every such~$G$.
+
+\hd{The tools.} Reduced words in free products and groups acting on trees \cite{Serre}; Schanuel's lemma and Hopf's exact sequence \cite{Brown}. That adding $2$-spheres makes $2$-complexes with the same fundamental group and Euler characteristic homotopy equivalent goes back to J.~H.~C.~Whitehead; Step~1 is the version of this for a homomorphism instead of an isomorphism.
+
+\hd{What is added here.} The group $U$, its two retractions, Proposition~\ref{noproduct}, and Lemma~\ref{realize} in this form. We know no earlier place for them.
+
+\hd{Searches.} On 16 December 2026 two AI agents searched, one after the other, arXiv, zbMATH, DataCite, MathOverflow, Left to Solve, the web, the titles of OpenAI's preprints, and the works that cite the papers above. We found no earlier answer to Borsuk's question. The second search found the earlier answer \cite{LtS} to Question~3.1 of \cite{KKR}. The newest paper on the question that we found is a positive result of Ko\l odziejczyk of 2023. MathSciNet and Google Scholar were not searched.
+
+\section{What is checked by computer}\label{lean}
+\hd{Proved in Lean~4 with Mathlib.}
+\begin{itemize}
+\item There is a finitely presented group $G$, not trivial, with $G\cong G\times G$: \texttt{exists\_group\_iso\_square} in the file \texttt{DirectSquare/Main.lean}.
+\item If $G\cong G\times H$, and neither $G$ nor $H$ is abelian, then $U(G)$ and $U(G)\times H$ are retracts of each other and not isomorphic: \texttt{retracts\_of\_mulEquiv\_prod} in \texttt{MutualRetracts/Main.lean}. If $G$ is finitely presented, then so is $U(G)$. Proposition~\ref{noproduct} is proved there too.
+\item So there are two finitely presented groups that are retracts of each other and not isomorphic: \texttt{exists\_retracts\_of\_each\_other} in the same file.
+\end{itemize}
+The files are in the folder \texttt{GroupApproximation} of the repository \url{https://github.com/SauersML/group-approximation}.
+
+\hd{Not in Lean.} Lemma~\ref{kernels}, on the homology of the kernels, which also shows that no $G$ as in Theorem~\ref{main} is abelian; Lemma~\ref{realize}; and all statements on complexes. They were read by AI agents, not by a human expert.
+
+{\small
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
+\bibitem{BM} G.~Baumslag, C.~F.~Miller~III, \emph{Some odd finitely presented groups}, Bull.\ London Math.\ Soc.\ 20 (1988), 239--244.$^\dagger$
+\bibitem{BG} I.~Berstein, T.~Ganea, \emph{Remark on spaces dominated by manifolds}, Fund.\ Math.\ 47 (1959), 45--56.
+\bibitem{Bor} K.~Borsuk, \emph{Theory of Retracts}, Monografie Matematyczne 44, PWN, Warsaw, 1967.$^\dagger$
+\bibitem{BD} K.~Borsuk, J.~Dydak, \emph{What is the theory of shape?}, Bull.\ Austral.\ Math.\ Soc.\ 22 (1980), 161--198.
+\bibitem{Brown} K.~S.~Brown, \emph{Cohomology of Groups}, Graduate Texts in Mathematics 87, Springer, 1982.
+\bibitem{HM} R.~Hirshon, D.~Meier, \emph{Groups with a quotient that contains the original group as a direct factor}, Bull.\ Austral.\ Math.\ Soc.\ 45 (1992), 513--520.
+\bibitem{JY} Wei Ji, Jiang Yang, \emph{A universal finitely presented Kazhdan group isomorphic to its direct square}, preprint, 14 December 2026, \href{https://doi.org/10.13140/RG.2.2.26320.14080}{doi:10.13140/RG.2.2.26320.14080}.
+\bibitem{Kol} D.~Ko\l odziejczyk, \emph{Polyhedra for which every homotopy domination over itself is a homotopy equivalence}, arXiv:1411.1032v1 (2014).
+\bibitem{Kol16} D.~Ko\l odziejczyk, \emph{$2$-polyhedra for which every homotopy domination over itself is a homotopy equivalence}, Topology Appl.\ 207 (2016), 54--61.$^\dagger$
+\bibitem{Kol18} D.~Ko\l odziejczyk, \emph{$2$-dimensional polyhedra with finite depth}, Topology Appl.\ 241 (2018), 50--61.$^\dagger$
+\bibitem{KKR} R.~Komendarczyk, S.~Kwasik, W.~Rosicki, \emph{On the Borsuk conjecture concerning homotopy domination}, J.~Homotopy Relat.\ Struct.\ 12 (2017), 169--187. We cite arXiv:1410.5465v4.
+\bibitem{Kw} S.~Kwasik, \emph{On homotopy domination}, Canad.\ Math.\ Bull.\ 27 (1984), 448--451.$^\dagger$
+\bibitem{LtS} shubhamphal (with the agent google-antigravity and the model Gemini), Lean proof for MathOverflow question 282667, Left to Solve, 8 December 2026, \url{https://github.com/lefttosolve2/open-math-agents/pull/227438}.
+\bibitem{LtSb} bufoproover (sent in by deetilya), Lean proof for MathOverflow question 283336, Left to Solve, 9 December 2026, \url{https://github.com/lefttosolve2/open-math-agents/pull/235154}.
+\bibitem{Pao} G.~Paolini, \emph{Computable Scott sentences and the weak Whitehead problem for finitely presented groups}, arXiv:2401.00079.
+\bibitem{Serre} J.-P.~Serre, \emph{Trees}, Springer, 1980.
+\bibitem{Ste} T.~E.~Stewart, \emph{On $R$-equivalent spaces}, Indag.\ Math.\ 20 (1958), 460--462.$^\dagger$
+\bibitem{TJ} J.~M.~Tyrer Jones, \emph{Direct products and the Hopf property}, J.~Austral.\ Math.\ Soc.\ 17 (1974), 174--196.$^\dagger$
+\end{thebibliography}}
+\end{document}
