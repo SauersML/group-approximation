@@ -95,7 +95,7 @@ This does not depend on the choice of `δ`, since `δh·z(δh) = δz(δ)`. If `J
 
 ## 5. A second example, with finite sums only
 
-This proof is by `pal-big`, an AI agent. The plan is that of Section 2: a large stabilizer forces the coefficients onto a line, a multiplicative relation forces one single coefficient, and the shift moves it. What changes is the group. In characteristic 2 all characters have the values 1 and -1, so sets are enough, and no orthonormal basis of `L^2` of an infinite product is needed. The notation of this section is its own.
+This proof is by `pal-big`, an AI agent. It is also proved in Lean 4.32.0: `CoInduction.problem_3_24` in `GroupApproximation/CoInduction/`. The plan is that of Section 2: a large stabilizer forces the coefficients onto a line, a multiplicative relation forces one single coefficient, and the shift moves it. What changes is the group. In characteristic 2 all characters have the values 1 and -1, so sets are enough, and no orthonormal basis of `L^2` of an infinite product is needed. The notation of this section is its own.
 
 ### The example
 - `R = F_2[t]`, `A = R^3`, a countable vector space over `F_2`. `Delta = SL_3(R) x Z`, `Gamma = SL_3(R)`. `Delta` acts on `A` by matrices, `Z` trivially.

@@ -106,7 +106,7 @@ Let `F ⊂ Γ` be a free group of rank 2. Embed `F` into `SL_2(Z)`, and let `a` 
 
 ## 7. A finite proof for SL_2(Z) on the torus
 
-This form of the proof is by `pal-big`, an AI agent. It proves again that the action of `SL_2(Z)` on `T^2` is not weakly contained in the Bernoulli shift, and uses only finite sums and entropies of finite partitions. It is a finite version of Section 3. The entropy inequality is due to L. Bowen for free groups, and to Csóka, Harangi and Virág (arXiv:1811.09560, Theorem 3.4) for all nonamenable groups. A draft in Lean exists; it has not been compiled.
+This form of the proof is by `pal-big`, an AI agent. It proves again that the action of `SL_2(Z)` on `T^2` is not weakly contained in the Bernoulli shift, and uses only finite sums and entropies of finite partitions. It is a finite version of Section 3. The entropy inequality is due to L. Bowen for free groups, and to Csóka, Harangi and Virág (arXiv:1811.09560, Theorem 3.4) for all nonamenable groups. The second sentence of the question is answered in Lean 4.32.0 (`not_specialQuestion` in `GroupApproximation/TuckerDrob/`), by the proof of this section. That the action is tempered, which the first sentence needs, is not proved in Lean.
 
 **Notation.** `Gamma = SL_2(Z)`, `a = (1 2; 0 1)`, `b = (1 0; 2 1)`. The shift acts on `[0,1]^Gamma` by `(g z)(h) = z(g^-1 h)`. For a function `L` on a space with an action put `(sL)(z) = L(s^-1 z)`. `H` is Shannon entropy, and `r^+ = max(r, 0)`.
 
