@@ -47,7 +47,8 @@ that injective-implies-surjective step and nowhere else.
 That is why the theorem extends verbatim to any target where a finite
 dimension can be recovered -- centrally finite division rings
 (`compression-defect-dies-in-centrally-finite-division-rings`), and then
-weakly locally finite ones -- and why it fails beyond them.  It is also why
+weakly locally finite ones. `algebraic-compressors-kill-the-compression-defect` goes
+further: it is enough that each compressor is algebraic over a central field.  It is also why
 `infinite-cyclic-compression-lamp-mf` is not a contradiction: an infinite
 compressor index gives the commutant room to grow.
 

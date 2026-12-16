@@ -5,7 +5,7 @@ kind: claim
 title: A Linnell skew field can contain a three-generated division subring of infinite central degree
 distinct_from:
   infinite-cyclic-compression-lamp-mf: that shows the same family of integer-lamp groups carries a nontrivial defect inside a faithful MF group, refuting the MF-radical bridge; this shows one member of that family refutes the division-ring bridge instead. Same witness, two different bridges, and neither statement mentions the other's target.
-  compression-defect-dies-in-weakly-locally-finite-division-rings: that is the positive theorem saying the defect dies in weakly locally finite division rings; this is the counterexample showing Linnell skew fields need not be weakly locally finite, so the positive theorem cannot be pushed further.
+  compression-defect-dies-in-weakly-locally-finite-division-rings: that is the positive theorem saying the defect dies in weakly locally finite division rings; this is the counterexample showing Linnell skew fields need not be weakly locally finite, so the positive theorem does not extend to all division rings.
   strong-atiyah-torsion-free: that is the open global conjecture; this is an established structural fact about the Linnell skew field of one group that satisfies it.
 artifacts:
   - research/artifacts/strong-atiyah-audit-2026-08-17.md
