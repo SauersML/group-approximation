@@ -1,0 +1,9 @@
+n=2 R=1 max strict 3 (density 0.7500) ex 7 ; max with <= half 4 ; strict counts by k: 1 0 1 0
+n=2 R=2 max strict 1 (density 0.2500) ex 1 ; max with <= half 4 ; strict counts by k: 1 0 0 0
+n=3 R=1 max strict 7 (density 0.8750) ex 7f ; max with <= half 8 ; strict counts by k: 1 0 7 1 7 0 1 0
+n=3 R=2 max strict 3 (density 0.3750) ex 19 ; max with <= half 8 ; strict counts by k: 1 0 3 0 0 0 0 0
+n=3 R=3 max strict 1 (density 0.1250) ex 1 ; max with <= half 8 ; strict counts by k: 1 0 0 0 0 0 0 0
+n=4 R=1 max strict 15 (density 0.9375) ex 7fff ; max with <= half 16 ; strict counts by k: 1 0 35 11 273 62 715 110 715 62 273 11 35 0 1 0
+n=4 R=2 max strict 5 (density 0.3125) ex 255 ; max with <= half 16 ; strict counts by k: 1 0 19 0 18 0 0 0 0 0 0 0 0 0 0 0
+n=4 R=3 max strict 3 (density 0.1875) ex 181 ; max with <= half 16 ; strict counts by k: 1 0 7 0 0 0 0 0 0 0 0 0 0 0 0 0
+n=4 R=4 max strict 1 (density 0.0625) ex 1 ; max with <= half 16 ; strict counts by k: 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0

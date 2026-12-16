@@ -11,5 +11,5 @@ Status, checked by web search on 2026-12-15: open. Largest constant found in pla
 
 ## Attempts
 
-- Dense families: frankl-dense-one-third, with a proved reduction to an inequality on the cube (frankl-boundary-bias) and a proved limit of the method (frankl-shadow-method-third-barrier).
+- Dense families: frankl-dense-one-third, with a proved reduction to an inequality on the cube (frankl-boundary-bias) and two proved limits of the method (frankl-shadow-method-third-barrier, frankl-local-union-closure-barrier).
 - The entropy method for the constant was read but not improved here; it is open.

@@ -8,7 +8,7 @@ Statement. Let n >= 1 and let F be a union-closed family of subsets of [n] whose
 
 Status: OPEN here. Known with 17/48 = 0.3541... in place of 1/3 (Long, https://hexagonmath.org/2612.01185, December 2026, unrefereed; not checked by us beyond a reading). Searched on 2026-12-15: arXiv, Zenodo and the open web, for union-closed families, Frankl's conjecture and dense families. We found no better density threshold.
 
-The value 1/3 is where the method of Karpas, Wan and Long has to stop: see frankl-shadow-method-third-barrier.
+The value 1/3 is where the method of Karpas, Wan and Long has to stop: see frankl-shadow-method-third-barrier. See also frankl-local-union-closure-barrier: arguments that use only unions of close pairs fail at small densities.
 
 ## Attempts
 
