@@ -22,7 +22,7 @@ Everything follows from one criterion (Theorem A in the proof), except for one c
 * Case 2 is easy for `d >= 10`: one direction for each extreme point is enough, and there are at most `8·C(d,3) <= 2^d` of them. So its content is `d = 7, 8, 9`.
 * For the other bodies with `d = 6`, and for the rest of cases 2, 3 and 4 with `d >= 7`, the searches found no earlier result.
 
-**Not covered.** The equality case is not treated. For `d = 7` see [[op-hadwiger-zero-one-dim-seven]]. For `d >= 8` the bound `2^d` is open for general `Δ`; [[op-hadwiger-zero-one-codim-two]] proves it if some facet has at least `d-2` elements, and [[op-hadwiger-zero-one-all-dims]] in two other cases. The criterion of Theorem A alone is not enough: it fails, for every choice of `N`, for the complex of all sets with at most `d-2` elements, `d >= 6` (for which the bound is known, by the Proposition 3 just quoted).
+**Not covered.** The equality case is not treated. For matroids that are not binary see [[op-hadwiger-matroid-bodies]]. For `d = 7` see [[op-hadwiger-zero-one-dim-seven]]. For `d >= 8` the bound `2^d` is open for general `Δ`; [[op-hadwiger-zero-one-codim-two]] proves it if some facet has at least `d-2` elements, and [[op-hadwiger-zero-one-all-dims]] in two other cases. The criterion of Theorem A alone is not enough: it fails, for every choice of `N`, for the complex of all sets with at most `d-2` elements, `d >= 6` (for which the bound is known, by the Proposition 3 just quoted).
 
 ## Attempts
 

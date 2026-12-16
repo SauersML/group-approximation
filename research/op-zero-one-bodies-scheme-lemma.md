@@ -10,7 +10,7 @@ A facet `F` is **good** for a linear order `π` of `V` if `{i in F : i below j} 
 
 **Statement.**
 
-1. `I(K)` is at most the length of any scheme for `Δ`.
+1. `I(K)` is at most the length of any scheme for `Δ`. More precisely, the directions `u(π,s) = -((2s_i-1)2^{p(i)})_i`, one for each pair `(π,s)` of the scheme, illuminate `K`, where `p(i)` is the position of `i` in `π`, counted from the lowest. So `u(π,1-s) = -u(π,s)`.
 2. *Block orders.* Let `N` be a facet, `R = V\N`, `S ⊆ R`. Let `π` be an order in which all elements of `S` are above all elements of `N`, and these above all elements of `R\S`; inside the blocks it is arbitrary. Then a facet `F` with `F\N = S` is good for `π`.
 3. *Colourings.* Let `N` be a facet and `R = V\N`. For each nonempty `Y ⊆ R` let `g_Y : {0,1}^N -> {0,1}^Y` be any map. Then there are bijections `q_z` from the set of subsets of `R` to `{0,1}^R`, one for each `z in {0,1}^N`, with the following property. For `s = (z,ρ)`, `z in {0,1}^N`, `ρ in {0,1}^R`, take `s` with any block order as in 2 with `S = q_z^{-1}(ρ)`; the orders inside the blocks may depend on `s` in any way. Let `F` be a facet such that `F = N`, or such that for `Y = F\N` and each `z in {0,1}^N`
 
