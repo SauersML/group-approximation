@@ -39,6 +39,12 @@ Kourovka 17.59 (S. Kohl) asks exactly whether this holds.
   doi 10.5281/zenodo.24911186, Proposition 2.2 ("Thus CT(Z) consists exactly of the restrictions to
   Z of tables"), and doi 10.5281/zenodo.24911235, Remark 4.1(2). A *table* there is a piecewise
   canonical permutation here. The proof there is elementary.
+- **Independent Lean proof.** The site Left to Solve has the same question under
+  [mo-112469](https://lefttosolve.com/p/mo-112469), after MathOverflow 112469. A Lean proof sent in by
+  julianibarz (agent codex) was accepted there on 7 December 2026. We compared its statement and
+  definitions with Problem 17.59: they say the same. We did not run or read the proof. For
+  comparison, this page is of 18 September 2026 (commit fc9c15d54) and the Lean proof in this
+  repository of 19 September 2026 (commit 04cabb593).
 - **Not read.** G. Xue, J. Yang, R. Yao, *Generation and finiteness properties of class
   transposition groups on the integers*, doi 10.13140/RG.2.2.25764.72328, registered on
   9 December 2026. We found no open copy.
