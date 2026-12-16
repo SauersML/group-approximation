@@ -2,7 +2,7 @@
 rg: 2
 id: raag-height-kernel-gd-three-criterion
 kind: claim
-title: If a finite connected flag 2-complex L has H_2 = 0 and H_1 free but is not aspherical or has a fundamental group that is not locally indicable, its Bestvina--Brady kernel has cohomological dimension 2 and geometric dimension 3
+title: Granting solvability of nonsingular systems over groups, if a finite connected flag 2-complex L has H_2 = 0 and H_1 free but is not aspherical or has a fundamental group that is not locally indicable, its Bestvina--Brady kernel has cohomological dimension 2 and geometric dimension 3
 distinct_from:
   acyclic-nonaspherical-l-refutes-eilenberg-ganea-or-whitehead: that is a dichotomy for acyclic non-aspherical L; this decides the geometric dimension, allows H_1(L) to be nonzero, and also covers aspherical acyclic L.
   bestvina-brady-poincare-kernel-has-geometric-dimension-three: that is the single case of a spine of the Poincaré homology sphere.
