@@ -12,6 +12,8 @@ PROVER: ga-harvest
 - Tests against known facts. For `Q = Z`, `k_1 = 1` a theorem of Kambites says that `N` is sofic; the only step that fails then is the use of Kun's theorem. For `P = Q` there is no contradiction, as it should be. The argument does not apply to `M`, because (R2) fails there.
 - Source: Question 5.4 is quoted exactly, and the example satisfies its hypotheses with the definition of sofic on p. 2. The remark on Questions 5.2 and 5.3 is right.
 
+**Moved after the review.** The proof in Section 3 is now, word for word, in the route of `monotone-quantities-on-kazhdan-models-are-constant`; Section 3 keeps the statement.
+
 **Weakest point.** That `N` is not sofic rests on Kun's Theorem 1. The rest is elementary.
 
 **Not checked.** Kun's proof and the Lean proof of it in this repository; property (T) of `SL_3(Z)`; Gruenberg's theorem; the journal reference. Three web searches found no earlier answer to Question 5.4 (excerpts only).

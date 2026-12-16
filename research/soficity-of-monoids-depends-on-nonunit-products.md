@@ -4,7 +4,8 @@ id: soficity-of-monoids-depends-on-nonunit-products
 kind: claim
 title: Two finitely generated monoids with the same residually finite group of units and the same right translation action of the units, one sofic and one not
 distinct_from:
-  sofic-units-do-not-make-a-monoid-sofic: there the right action of the units is already not sofic, by the theorem of Kun and Thom, and this makes the monoid nonsofic; here the right action is the one of a sofic monoid, and the obstruction is in the products of non-units. That page leaves the question answered here open.
+  sofic-units-do-not-make-a-monoid-sofic: there the right action of the units is already not sofic, by the theorem of Kun and Thom, and this makes the monoid nonsofic; here the right action is the one of a sofic monoid, and the obstruction is in the products of non-units. That example does not decide the question answered here.
+  monotone-quantities-on-kazhdan-models-are-constant: that is the principle about finite models used in the proof; this is the application to monoids.
   kun-expander-decomposition-formalized: that is the theorem of Kun used here; the use is new, for a quantity that can only grow along a generating semigroup.
   one-sided-compression-nonsofic-criterion: that is about groups and needs a subgroup that is not LEF; here all groups are residually finite.
 ---
@@ -27,11 +28,12 @@ Kambites asks whether it is "an inherent property of sofic monoids" that "the in
 
 **A second answer to Questions 5.2 and 5.3.** All pointwise stabilizers of nontrivial orbits of the units on `N` under right translation are trivial, and the units are residually finite. So `N` also answers these two questions of Kambites negatively, like `sofic-units-do-not-make-a-monoid-sofic`, but without the theorem of Kun and Thom on nonsofic actions.
 
-**The reason, as a lemma that may be of use elsewhere** (*no monotone quantities*). Let `Q` be an infinite group with property (T), generated as a group by `k_1, ..., k_r`. Let `σ_j` be the permutations for `k_j` in a sofic approximation of `Q` on finite sets `Y_n`, and `c_n : Y_n -> (0, ∞)` arbitrary functions such that, for every `η > 0` and every `j`, `c_n(σ_j y) >= (1-η)c_n(y)` for all but `o(|Y_n|)` points `y`. Then for every `ζ > 0` and every `j`, `c_n(σ_j y) <= (1+ζ)c_n(y)` for all but `o(|Y_n|)` points.
-In words: a quantity that never decreases along a generating semigroup does not change at all. This fails for `Q = Z` and `k_1 = 1`: take `Y_n = Z/n` and `c_n(y) = 2^y` for `0 <= y < n`. In `N` the quantity is the size of the set of points with a given image under one element of `X`; the relation `(1, w)·Γ = Γκ(w)` makes it monotone along `P`.
+**The reason** is a principle of its own, `monotone-quantities-on-kazhdan-models-are-constant`: on finite models of an infinite group with property (T), a positive quantity that almost never decreases along a generating semigroup does not change at all. In `N` the quantity is the size of the set of points with a given image under one element of `X`. The relation `(1, w)·Γ = Γκ(w)` makes it monotone along `P`.
+
+**How hard the answer is.** For a reader who knows Kun's theorem the whole argument is about a page and a half: the two monoids and the finite model of `M` (half a page), the principle (half a page), the counting of fibres (half a page). We do not see how to get it in ten lines from known theorems. The depth is in Kun's theorem; what is new is the example and the principle.
 
 **What it rests on.** G. Kun, *On sofic approximations of Property (T) groups*, arXiv:1606.04471v5, Theorem 1 (there is a Lean proof in this repository, see `kun-expander-decomposition-formalized`), and property (T) of `SL_3(Z)`. Nothing from 2026 is used.
 
 **What it does not say.** By the theorem of Kambites (his Theorem 3.1) there is no such pair with an amenable group of units. We do not know for which groups of units soficity depends only on the right action. The monoids are far from cancellative, and nothing follows about groups that are not sofic.
 
-**Search** (2026-12-16): this repository; the text of arXiv:1508.02034, 2310.04235, 2410.17688 and 2510.21349, which cite the source, and of arXiv:2608.06222; five web searches, three of them by the reviewer. A fifth citing title, "Some Remarks on Sofic Monoids" (2014, from Semantic Scholar), could not be found. We found no earlier answer. This is not a priority claim.
+**Search** (2026-12-16): this repository; the text of arXiv:1508.02034, 2310.04235, 2410.17688 and 2510.21349, which cite the source, and of arXiv:2608.06222; five web searches, three of them by the reviewer. A fifth citing title, "Some Remarks on Sofic Monoids" (2014, from Semantic Scholar), could not be found. The papers that cite *On sofic monoids* (arXiv:1304.4919; OpenAlex counts 14) could not be listed, because Semantic Scholar and OpenAlex refused our requests; they are not checked. Zenodo was not searched. We found no earlier answer. This is not a priority claim.
