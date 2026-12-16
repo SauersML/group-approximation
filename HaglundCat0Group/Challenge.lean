@@ -41,10 +41,10 @@ isometries of `X` onto itself are Mathlib's. Defined here:
 
 ## Scope, mismatches and limitations
 
-* **Nonpositive curvature.** In [FHT] a complex of groups `G(Y)` over a polyhedral complex `Y` is
-  nonpositively curved if its local developments are CAT(0) ([BH], III.C.4.16). By a theorem of
-  Stallings and Haefliger ([FHT], Theorem 4; [BH], III.C.4.17) it is then developable. If its
-  development is a complete
+* **Nonpositive curvature.** In [FHT], page 7, a complex of groups `G(Y)` over a polyhedral complex `Y`
+  is nonpositively curved if its local developments are CAT(0) (compare [BH], III.C.4.16). By a theorem
+  of Stallings and Haefliger ([FHT], Theorem 4, page 7; compare [BH], III.C.4.17) it is then
+  developable. If its development is a complete
   geodesic space, as [FHT], section 2.2, assume, then the development is a CAT(0) space, by the
   theorem of Cartan and Hadamard quoted there. It is a polyhedral complex on
   which the fundamental group acts by isometries, and the stabilizer of a point in the interior of

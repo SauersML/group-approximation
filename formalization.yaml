@@ -24,7 +24,8 @@ project:
     of the fundamental group on a complete CAT(0) space in which the stabilizers of points lie in
     conjugates of local groups. That step is quoted and not proved in Lean; the Lean theorem itself has
     no hypothesis taken from the literature. No earlier answer was found in print, but the answer also
-    follows from a theorem of Raghunathan (1984) on lattices in coverings of Spin(2,n) by the splitting
+    follows from a theorem of Raghunathan (1984) on lattices in coverings of Spin(2,n), and from one of
+    Bridson (1998) on complexes without finite coverings, by the splitting
     argument used here. What was not found in print is the link to the question, and the example. The
     proof uses the axioms
     propext, Classical.choice and Quot.sound. AI agents, directed by Sauers, found the argument and wrote the
@@ -56,11 +57,12 @@ sources:
       calculations. Literature search, all by AI agents: several web searches up to 16 December 2026, with
       words such as "simple complex of groups", "CAT(0) group", "virtually", "twisting elements",
       "not virtually torsion-free", "commensurating HNN extensions", "finite central extension", "not
-      residually finite"; the three papers that cite the problem list in Semantic Scholar, by title;
-      the arXiv and Zenodo records of 2026 in the DataCite register. No earlier answer to the last
-      sentence of the problem was found, but one follows easily from the theorem of Raghunathan listed
-      below. Most hits were judged by title or excerpt, and there was no systematic search through all
-      papers that cite the list.
+      residually finite"; the arXiv and Zenodo records of 2026 in the DataCite register. On 16 December
+      2026 an AI agent searched the text of 13 papers that cite the list, 7 of them among the 12 that
+      zbMATH data show, for Problem 20 and found nothing; five of the 12 were not opened. No earlier
+      answer to the last sentence of the problem was found, but one follows easily from the theorem of
+      Raghunathan, and another one from Theorem C of Bridson, both listed below. Most hits of the web
+      searches were judged by title or excerpt.
 
   - title: "Problems on automorphism groups of nonpositively curved polyhedral complexes and their lattices"
     authors: ["Benson Farb", "Chris Hruska", "Anne Thomas"]
@@ -76,8 +78,10 @@ sources:
       "Find a nonpositively curved complex of groups G(Y) which is not finitely covered by a simple
       complex of groups. Do this in the negatively curved setting as well. Is there a CAT(0) group Γ
       which is not virtually the fundamental group of any (nonpositively curved) simple complex of
-      groups?" Only the last sentence is answered here. The first sentence follows from older examples
-      of Wise and of Bridson.
+      groups?" Only the last sentence is answered here. The first sentence follows from an older example
+      of Bridson by a short argument that is in the README and not in Lean; Bridson himself says only that
+      such a complex is not finitely covered by one with trivial local groups. The published version of
+      the list (2011) was not opened.
 
   - title: "Commensurating HNN extensions: nonpositive curvature and biautomaticity"
     authors: ["Ian J. Leary", "Ashot Minasyan"]
@@ -87,9 +91,9 @@ sources:
     location: "Geometry & Topology 25 (2021), 1819-1860"
     relationship: background
     note: >-
-      The groups obtained here by dividing out the centre of order 5 belong to the family studied in
-      this paper, which also proves that they are CAT(0) groups. The central extension and its use for
-      the question are not taken from there.
+      The group obtained here by dividing out the central subgroup of order 5 is exactly the first example
+      of this paper, G_P on page 2, which is proved there to be a CAT(0) group. The central extension and
+      its use for the question are not taken from there.
 
   - title: "Torsion in cocompact lattices in coverings of Spin(2,n)"
     authors: ["M. S. Raghunathan"]
@@ -117,7 +121,8 @@ sources:
     note: >-
       The standard source of the definitions: CAT(0) spaces, proper actions, small categories without
       loops, complexes of groups and their fundamental groups. The book was not opened: the definitions
-      and their numbers were written from memory. Complexes of groups are also defined in section 2.3 of
+      and their numbers were written from memory, and the numbers were then compared with open papers
+      that quote the book, not with the book. Complexes of groups are also defined in section 2.3 of
       the problem list, which was read; that section only sketches the fundamental group.
 
   - title: "Complexes of groups and orbihedra"
@@ -167,17 +172,21 @@ sources:
     relationship: background
     note: >-
       The first compact nonpositively curved complexes of finite groups such that every finite covering
-      keeps a nontrivial local group (thesis, 1996). They answer the first sentence of the problem.
+      keeps a nontrivial local group (thesis, 1996, not opened).
 
   - title: "Controlled embeddings into groups that have no non-trivial finite quotients"
     authors: ["Martin R. Bridson"]
     year: "1998"
     type: paper
     id: "https://arxiv.org/abs/math/9810188"
-    location: "3.6 and 3.7"
+    location: "Geometry & Topology Monographs 1 (1998); Theorem C (page 2), 3.6 and 3.7 (page 13)"
     relationship: background
     note: >-
-      Another example of this kind.
+      Another example of this kind (3.7), from which the first sentence of the problem follows by a short
+      argument of ours. From Theorem C, on compact nonpositively curved complexes without nontrivial
+      finite-sheeted coverings, an answer to the last sentence follows as well, by a central extension and
+      the splitting argument of this package; see the README. The paper mentions neither complexes of
+      groups that are simple nor the question.
 
   - title: "Lattices in a product of trees, hierarchically hyperbolic groups and virtual torsion-freeness"
     authors: ["Sam Hughes"]
@@ -311,7 +320,7 @@ alignment:
 acknowledgements: >-
   The question is Frédéric Haglund's, from the list of B. Farb, C. Hruska and A. Thomas. The groups of
   Ian Leary and Ashot Minasyan are the starting point of the example. M. S. Raghunathan proved in 1984 the
-  theorem from which an answer also follows; the first finite central extensions with this property are
+  theorem from which an answer also follows, and M. R. Bridson in 1998 another one; the first finite central extensions with this property are
   P. Deligne's, and D. Toledo, M. V. Nori, F. Catanese and J. Kollár carried the theorem further. Complexes of
   groups are due to S. Gersten, J. Stallings and A. Haefliger, and the definitions follow the book of
   M. R. Bridson and A. Haefliger; CAT(0) spaces to M. Gromov, after É. Cartan, A. D. Alexandrov and

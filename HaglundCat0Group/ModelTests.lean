@@ -135,10 +135,13 @@ theorem IsCAT0Group.countable {Γ : Type*} [Group Γ] (h : IsCAT0Group Γ) : Cou
     refine hK.induction_on
       (p := fun s => ∃ r > 0, ∀ x : X, {γ : Γ | (ρ γ '' s ∩ ball x r).Nonempty}.Finite)
       ?_ ?_ ?_ ?_
-    · exact ⟨1, one_pos, fun x => by simp⟩
+    · refine ⟨1, one_pos, fun x => Set.finite_empty.subset ?_⟩
+      rintro γ ⟨_, ⟨u, hu, _⟩, _⟩
+      exact False.elim hu
     · rintro s t hst ⟨r, hr, hf⟩
-      exact ⟨r, hr, fun x => (hf x).subset fun γ hγ =>
-        hγ.mono (Set.inter_subset_inter_left _ (Set.image_mono hst))⟩
+      refine ⟨r, hr, fun x => (hf x).subset ?_⟩
+      rintro γ ⟨_, ⟨u, hu, rfl⟩, hy⟩
+      exact ⟨_, ⟨u, hst hu, rfl⟩, hy⟩
     · rintro s t ⟨r, hr, hf⟩ ⟨r', hr', hf'⟩
       refine ⟨min r r', lt_min hr hr', fun x => ((hf x).union (hf' x)).subset ?_⟩
       rintro γ ⟨_, ⟨u, hu | hu, rfl⟩, hy⟩
@@ -161,8 +164,8 @@ theorem IsCAT0Group.countable {Γ : Type*} [Group Γ] (h : IsCAT0Group Γ) : Cou
       rw [mem_ball, dist_comm]
       linarith
     | succ n ih =>
-      refine (ih.biUnion fun δ _ =>
-        hFfin.countable.biUnion fun f _ => (hf (ρ δ f)).countable).mono ?_
+      refine ((Set.Countable.biUnion_iff ih).mpr fun δ _ =>
+        (Set.Countable.biUnion_iff hFfin.countable).mpr fun f _ => (hf (ρ δ f)).countable).mono ?_
       rintro γ ⟨k, hk, hd⟩
       obtain ⟨y, hy1, hy2⟩ : ∃ y : X, dist p y ≤ n * (r / 2) ∧ dist y (ρ γ k) ≤ r / 2 := by
         obtain ⟨c, c0, c1, hc⟩ := hX.geodesic p (ρ γ k)

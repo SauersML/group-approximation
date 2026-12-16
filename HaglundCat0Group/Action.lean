@@ -469,7 +469,13 @@ theorem continuousOn_edge : ContinuousOn edge (Set.Icc 0 1) := by
 theorem isCompact_compactPart : IsCompact compactPart := by
   refine (isCompact_Icc.prod (isCompact_closedBall _ _)).image_of_continuousOn ?_
   refine (WithLp.prod_continuous_toLp 2 T ℂ).comp_continuousOn ?_
-  exact (continuousOn_edge.comp continuousOn_fst fun q hq => hq.1).prodMk continuousOn_snd
+  have h1 : Set.MapsTo (Prod.fst : ℝ × ℂ → ℝ)
+      (Set.Icc (0 : ℝ) 1 ×ˢ closedBall (0 : ℂ) ‖(c₂ : ℂ)‖) (Set.Icc (0 : ℝ) 1) :=
+    fun _ hq => (Set.mem_prod.mp hq).1
+  have h2 : ContinuousOn (fun q : ℝ × ℂ => edge q.1)
+      (Set.Icc (0 : ℝ) 1 ×ˢ closedBall (0 : ℂ) ‖(c₂ : ℂ)‖) :=
+    continuousOn_edge.comp continuousOn_fst h1
+  exact h2.prodMk continuousOn_snd
 
 /-- Every complex number is close to a multiple of `2 + i` in `ℤ[i]`. -/
 theorem exists_lattice (x : ℂ) :
