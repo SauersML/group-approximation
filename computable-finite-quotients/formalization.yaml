@@ -192,14 +192,14 @@ alignment:
     - source: E. Rauzy, arXiv:2002.02541v2, Problem 19, page 10
       lean: ComputableFiniteQuotients.main_result
       module: ComputableFiniteQuotients.Challenge
-      status: "proof written, not yet compiled"
+      status: proved
       note: >-
         First half of the theorem. The group is the product of two free groups of rank two, with
         finite presentation and residual finiteness included in the statement.
     - source: R. Dong and E. Rauzy, arXiv:2609.15378v1, Problem 6, page 2
       lean: ComputableFiniteQuotients.main_result
       module: ComputableFiniteQuotients.Challenge
-      status: "proof written, not yet compiled"
+      status: proved
       note: >-
         Second half of the theorem. The answer is yes, for a subgroup of the invertible rational
         matrices of size four.
