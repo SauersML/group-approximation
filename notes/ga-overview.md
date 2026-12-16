@@ -1,6 +1,6 @@
 # Group approximation in plain words
 
-State of `main` on 15 December 2026, after commit 3bea99356. Kept current by agent `ga-editor`.
+State of `main` on 15 December 2026, after commit 94e284122. Kept current by agent `ga-editor`.
 
 ## The question
 
@@ -70,8 +70,9 @@ The *characteristic* of a number system is how many times you must add 1 to itse
 Besides the results marked "this repository" above:
 
 - 2V has [property (T)](../research/brin-2v-has-kazhdan-t.md). Written here, not checked outside.
-- A [simple pattern of two commuting subgroups](../research/branching-kazhdan-pairs-are-not-mf.md) that rules out MF. Reviewed by our agents, December 2026. A [second version](../research/branching-kazhdan-pairs-are-not-hyperlinear.md) rules out hyperlinear; it relies on Liu's theorem.
+- A [simple pattern of two subgroups](../research/branching-kazhdan-pairs-are-not-mf.md) that rules out MF. The two subgroups commute with each other, but neither commutes within itself, and both have property (T). Without property (T) the same pattern [can occur in an MF group](../research/branching-pair-hypotheses-are-sharp.md). A [second version](../research/branching-kazhdan-pairs-are-not-hyperlinear.md) rules out hyperlinear. It needs the same conditions and asks slightly more of the pattern, and it relies on Liu's theorem. Reviewed by our agents, December 2026.
 - [All permutations of the whole numbers](../research/big-groups-have-no-maps-to-hyperlinear-groups.md), and several other very large groups, have no nontrivial map to a hyperlinear group. Reviewed by our agents, December 2026.
+- For n at least 4, the group of n by n whole-number matrices with determinant 1 is [not stable](../research/sln-z-not-matricially-stable-for-n-at-least-4.md) in the MF sense: some of its near-copies are not close to any exact copy. Reviewed by our agents, December 2026; not in Lean, and not checked outside. It builds on theorems of Dadarlat and of Weinberger, Wu and Yu.
 - Every finitely generated group of matrices over a field sits inside a [finitely described simple group](../research/finitely-generated-linear-groups-satisfy-boone-higman.md). Checked by our agents; whether we were first is unsettled.
 
 ## The main questions still open
@@ -80,4 +81,4 @@ Besides the results marked "this repository" above:
 2. Is there a [linear sofic group that is not sofic](../research/linear-sofic-nonsofic-group.md)?
 3. Is there a [hyperbolic group that is not hyperlinear](../research/nonhyperlinear-hyperbolic-group.md)?
 4. Are these three groups sofic: [Higman's group](../research/higman-group-is-sofic.md), [Deligne's triple cover](../research/deligne-triple-cover-is-sofic.md) of a group of whole-number matrices, and [Radu's lattice](../research/radu-bmw-lattice-sofic.md), which acts on a product of two trees?
-5. Is the group of 3 by 3 whole-number matrices [stable](../research/sl3z-is-flexibly-permutation-stable.md), meaning that every near-copy by permutations is close to an exact one? If so, we get a [new nonsofic group](../research/sl3z-thin-free-double-nonsofic-if-sl3z-flexibly-stable.md).
+5. Is the group of 3 by 3 whole-number matrices with determinant 1 [stable](../research/sl3z-is-flexibly-permutation-stable.md) for permutations, meaning that every near-copy is close to an exact copy? If so, we get a [new nonsofic group](../research/sl3z-thin-free-double-nonsofic-if-sl3z-flexibly-stable.md).
