@@ -9,6 +9,6 @@ title: "Some group with 3 generators and 9 relators has unsolvable word problem 
 
 **Statement.** There is a group with a presentation with 3 generators and 9 relators whose word problem is not solvable.
 
-**The question it answers.** How few relators can a finitely presented group with unsolvable word problem have? The smallest number known before was 12, by Borisov in 1969. One relator is not enough, by Magnus. The least number is not known; it is between 2 and 9.
+**The question it answers.** How few relators can a finitely presented group with unsolvable word problem have? The smallest number known before was 12, by Borisov in 1969. One relator is not enough, by Magnus. By this theorem the least number is between 2 and 9. A later text of Ren reports a group with 3 relators that contains every finitely presented group (`universal-group-with-three-relators`), so its word problem is unsolvable too; given that, the least number is 2 or 3.
 
-**What it gives us.** With item 5 of `walls-of-jigsaw-bricks-compute-in-any-group` this gives a set of 11 polyominoes, instead of 14, whose tile group has unsolvable word problem. The paper has further results, which are not entered here.
+**What it gives us.** With item 5 of `walls-of-jigsaw-bricks-compute-in-any-group` this gives a set of 11 polyominoes, instead of 14, whose tile group has unsolvable word problem. With the later group of Ren five are enough. The paper has further results, which are not entered here.
