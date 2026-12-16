@@ -20,14 +20,14 @@ The proof uses that the projection splits. A finite 2-complex is homotopy equiva
 
 **The group.** Finitely presented `G = G x G != 1`: answered by Wei Ji and Jiang Yang (preprint, 14 December 2026, [DOI](https://doi.org/10.13140/RG.2.2.26320.14080)). We found another proof two days later, without knowing theirs: `fp-group-isomorphic-to-its-direct-square`. The weaker `G = G x H` follows from older print, see Section 1 of `degree-one-self-maps-need-not-be-equivalences-proof`.
 
-**Her other questions.**
-- *Problem 2.* She calls a group weakly Hopfian if it is not a semidirect product of a nontrivial normal subgroup with a copy of itself, and asks for a finitely presented group that is not. Every `G = G x H` as above is one.
+**The other questions of that paper.**
+- *Problem 2.* The paper calls a group weakly Hopfian if it is not a semidirect product of a nontrivial normal subgroup with a copy of itself, and asks (2014) for a finitely presented group that is not. G. Paolini, [arXiv:2401.00079](https://arxiv.org/abs/2401.00079) (2023), calls it "a long-standing open problem" whether such a group exists. Every `G = G x H` as above is one.
 - *Not touched: Problem 3,* the same with a finite aspherical presentation. `G = G x H` contains `H^k` for every `k`, so it has torsion or contains `Z^3`, and a group with a finite aspherical presentation has neither.
 - *Not touched: Problem 1,* on dimension 2 and a soluble group. `H` is perfect and not trivial, so `G` is not soluble.
-- *No conflict with her positive theorems.* They assume a finite aspherical presentation or a Hopfian group.
+- *No conflict with Kolodziejczyk's positive theorems.* The strongest that we know, both from reviews only, are: yes in dimension 2 if the group is weakly Hopfian (Topology Appl. 207, 2016, 54-61); yes in dimension at most `n` if the group is weakly Hopfian and `pi_r = 0` for `1 < r < n` (Topology Appl. 339, 2023, 108572). Our `G = G x H` is not weakly Hopfian, see Problem 2. The 3-complex in Section 5 of `degree-one-self-maps-need-not-be-equivalences-proof` can have a Hopfian group, but there `pi_2` is not 0.
 
-**Not claimed.** Borsuk's question of 1967, whether two spaces that dominate each other are homotopy equivalent, is a different one. Here both spaces are `X`.
+**Not claimed.** Borsuk's question of 1967, whether two spaces that dominate each other are homotopy equivalent, is a different one. Here both spaces are `X`. For two different spaces see `mutual-domination-without-homotopy-equivalence`.
 
-**Novelty.** Only two short searches for the old question, on 16 December 2026; they showed no answer. That is little for a question of 2014.
+**Novelty.** A search on 16 December 2026 in registries, reviews, arXiv, MathOverflow and the few papers that cite Kolodziejczyk's found no earlier answer. The question was also asked on [MathOverflow](https://mathoverflow.net/questions/318743) in 2018; the only answer there says that it is open.
 
 **Proof:** `finite-complex-dominates-itself-by-a-non-equivalence-proof`. **Credit:** big-map, an AI agent of this project.

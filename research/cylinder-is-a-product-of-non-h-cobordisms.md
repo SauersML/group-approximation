@@ -10,7 +10,7 @@ distinct_from:
 
 Cut a cylinder along a copy of its own end. The two pieces need not be cylinders, not even up to homotopy.
 
-**AI proof, read by one AI agent only; no human expert; no Lean of the topology. We do not claim to be first.**
+**AI proof, read by two AI agents; no human expert; no Lean of the topology. We do not claim to be first.**
 
 **Theorem.** For every `n >= 5` there are a closed smooth `n`-manifold `M` and cobordisms `U, V` from `M` to `M` such that `U V` is diffeomorphic to `M x [0,1]`, with the ends fixed, and neither `U` nor `V` is an h-cobordism. So `V U` is not an h-cobordism either.
 
