@@ -2,7 +2,7 @@
 rg: 2
 id: op-simple-lattice-nonsofic-action-from-sp2g
 kind: route
-title: Sp(2g,Z) is a lattice in the simple Lie group Sp(2g,R), and for g at least 5 its section action is not sofic
+title: Sp(2g,Z) is a lattice in the simple Lie group Sp(2g,R), and for g at least 5 its section action is not sofic (given Thom's preprint)
 target: simple-group-lattice-admits-nonsofic-action
 requires: [op-sp2g-z-section-action-free-mixing-nonsofic]
 ---

@@ -2,7 +2,7 @@
 rg: 2
 id: op-mixing-nonsofic-action-from-sp2g
 kind: route
-title: For g at least 5 the section action of the residually finite group Sp(2g,Z) is itself free, mixing and nonsofic
+title: For g at least 5 the section action of the residually finite group Sp(2g,Z) is itself free, mixing and nonsofic (given Thom's preprint)
 target: mixing-free-nonsofic-action-of-sofic-group
 requires: [op-sp2g-z-section-action-free-mixing-nonsofic]
 ---
