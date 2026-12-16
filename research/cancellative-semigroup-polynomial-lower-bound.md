@@ -34,7 +34,7 @@ Whether `γ_S(n)/n^d` has a limit, which arXiv:1111.0512v4 also asks, is not ans
 
 Write `S_n` for the set of elements of length at most `n`, so `γ_S(n) = |S_n|`. For nilpotent `G`, Lemma 4 of the 1988 paper (p. 314) gives `δ_1 > 0` and a positive integer `δ_4` with `δ_1 n^d ≤ |S_{δ_4n}^{-1} S_{δ_4n}|` for all `n`. Inequality (9) on the same page bounds the right side by `|S_{2δ_4n}|^2/|S_{δ_4n}|`. (The square is missing in the display (9), and it is there where (9) is used on p. 315.) From this the paper gets the exponent, as an upper limit. A remark on p. 315 says that (9) also gives `γ_S(n) ≥ δ_5 n^d` if there is a constant `L` with `γ_S(2n) < L γ_S(n)` for all `n`.
 
-That condition is not needed. Put `q = δ_4` and `u_k = |S_{2^kq}| / 2^{kd}`. The two inequalities give `u_{k+1}^2 ≥ κ u_k` with `κ = δ_1 4^{-d}`, so by induction `u_k ≥ min(u_0, κ) > 0` for all `k`, and `γ_S(n) ≥ c n^d` follows because `γ_S` is nondecreasing. (This short argument was added on 2026-12-15 and is still being checked by a second reader.) So the answer to Problem 4 is a short consequence of an inequality printed in 1988, although both papers above ask it as an open question. The proof in `cancellative-semigroup-polynomial-lower-bound-proof` does not use the 1988 paper.
+That condition is not needed. The second proof in `cancellative-semigroup-polynomial-lower-bound-proof` gets the lower bound from (9) in a few lines. So the answer to Problem 4 is a short consequence of an inequality printed in 1988, although both papers above ask it as an open question. The first proof there does not use the 1988 paper.
 
 ## Priority
 

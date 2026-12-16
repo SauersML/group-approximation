@@ -2,15 +2,23 @@ VERDICT: correct
 REVIEWER: short-alien
 PROVER: pal-scout
 
-Every step of the proof holds and it proves the claim as stated. No open corrections.
+Every step of both proofs holds and each proves the claim as stated. No open corrections.
 
 Versions covered (sha256):
-- claim `421412d76573fa9094b09926c5dfc36a68676615bbaaa65c655d7d7254c9f58e`
-- proof `67c66c37717fe3a480caa4d7b60e9c0404fa8406c2425e3f937fb5c88da074a2`
+- claim `fb41a019f7e331cbf5eeb5fb549b0f5243e888851494cf0e0f9f04d96b713f1a`
+- proof `44eda7585d742dfaa902423b326151d267078b067e1e36e143611490c1d8bddb`
 
-This is the second round. The first round read claim `82536d152e12bddb…` and proof `f4e70c4ae7ebd9ec…`, found the proof correct, and asked for one correction in the claim file, outside the statement: formula (2.1) was quoted as a limit, but the paper prints an upper limit. That is now fixed. I read both corrected files in full; the verdict covers only the two versions listed above.
+This is the third reading. The first two read earlier versions (claims `82536d15…` and `421412d7…`, proofs `f4e70c4a…` and `67c66c37…`) and found the proof correct. What is new is the second proof, the comparison with the 1988 paper and the priority section; the first proof is unchanged.
 
-## What was checked by hand
+## What was checked in the third reading
+
+**Second proof.** `G = S^{-1}S` after Step 0: the two sides of a Malcev identity begin with different letters read from the right, so `αx = βy` has a solution in `S`, and then `S^{-1}S` is closed under products and contains every `a = a^{-1}·a^2`. Doubling inequality: from `(ws, wt)` one reads off `g = (ws)^{-1}(wt)`, hence the fixed pair `(s,t)`, hence `w`; so the map is injective and `|S_m^{-1}S_m|·|S_m| ≤ |S_{2m}|^2`. Iteration: with `m = 2^kq` the lemma gives `|S_{2^{k+1}q}|^2 ≥ δ2^{kd}|S_{2^kq}|`, and dividing by `4^{(k+1)d}` gives `u_{k+1}^2 ≥ δ4^{-d}u_k`. The induction with `μ = min(u_0, κ)` is right, and so is the passage to all `n`. The lemma itself was taken from the 1988 paper as given, as the page says.
+
+**The 1988 paper** (pages 312 to 315 of the Russian original, read on the page images). Lemma 4 on p. 314 is quoted correctly, and the standing assumption there is that `G = S^{-1}S` is nilpotent. The display (9) prints `|S_{2δ_4n}|/|S_{δ_4n}|` without the square; on p. 315, where it is used, the square is there. The remark on p. 315 assumes the doubling condition `γ(2n) < Lγ(n)` and gets `γ(n) ≥ δ_5n^d`. The page describes all of this correctly, and "a short consequence of an inequality printed in 1988" is a fair sentence.
+
+**Priority.** The hypotheses of the four sources are as stated: Breuillard, Theorem 1.1, compact symmetric generating set; Breuillard and Le Donne, (1.1), `S = S^{-1}` and `1 ∈ S`; Tao, Theorem 1.9, `(A ∪ {1} ∪ A^{-1})^{mn}`, with the conjecture for `A^{mn}` and the sentence on `|A^n|` on p. 7; Tessera and Tointon, symmetric sets.
+
+## What was checked by hand in the first two readings (Steps 0 to 3)
 
 **Step 0.** With `N` normal of index `m` and `g = s^{-1}t` in `N`: `sN = tN`, so `s^m` and `s^{m-1}t` lie in `S ∩ N` and `g = (s^m)^{-1}(s^{m-1}t)`. This also works for `m = 1`. `G` is finitely generated because `A` generates it, so `N` is too. The passage from `A'` back to `A` loses only a constant factor. Finite index subgroups of `N` have the same `d` because they have the same rational Malcev completion; this is standard and also right when `N` has torsion.
 

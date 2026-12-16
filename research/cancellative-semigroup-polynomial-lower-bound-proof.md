@@ -78,6 +78,22 @@ and therefore `∏_i c_{j,i}^{m^j_i} ≡ ∏_i c_{j,i}^{m'^j_i}` modulo `G_{j+1}
 
 All these products lie in `S_{C'n}` for an integer constant `C'`. Their number is at least `∏_j (n^j/2)^{r_j} = 2^{-Σr_j} n^d`. So `γ_S(C'n) ≥ c'n^d` for all `n ≥ 2`. For `n ≥ 2C'` apply this to `⌊n/C'⌋ ≥ n/(2C')`; for `n < 2C'` use `γ_S(n) ≥ 1`. Since `γ_S` is nondecreasing, `γ_S(n) ≥ c n^d` for all `n ≥ 1` with a smaller constant `c > 0`. (If `d = 0` there is nothing to prove.) ∎
 
+## Second proof, from Grigorchuk's inequality of 1988
+
+This proof uses Lemma 4 of R. I. Grigorchuk, Mat. Zametki 43:3 (1988), 305-319, p. 314, and nothing from Steps 1 to 3. By Step 0 we may assume that `G` is nilpotent and generated as a group by `A`. Then still `G = S^{-1}S`: a nilpotent group satisfies one of Malcev's semigroup identities, so any `x, y ∈ S` have `α, β ∈ S` with `αx = βy` (p. 312 of the paper), hence `S^{-1}S` is a group, and it contains `A`. The lemma gives `δ > 0` and an integer `q ≥ 1` with
+
+    δ n^d ≤ |S_{qn}^{-1} S_{qn}|   for all n ≥ 1.
+
+*Doubling inequality.* Let `m ≥ 1`. For every `g ∈ S_m^{-1}S_m` fix `s, t ∈ S_m` with `g = s^{-1}t`. The map `(g,w) ↦ (ws, wt)` from `S_m^{-1}S_m × S_m` to `S_{2m} × S_{2m}` is injective: `(ws)^{-1}(wt) = g`, so `g` and hence `s` are determined, and then `w = (ws)s^{-1}`. So
+
+    |S_m^{-1}S_m| · |S_m| ≤ |S_{2m}|^2.
+
+*Iteration.* Put `u_k = |S_{2^kq}| / 2^{kd}` for `k ≥ 0`. The two inequalities with `m = 2^kq` give `|S_{2^{k+1}q}|^2 ≥ δ 2^{kd} |S_{2^kq}|`, that is
+
+    u_{k+1}^2 ≥ κ u_k,   κ = δ 4^{-d}.
+
+Let `μ = min(u_0, κ) > 0`. If `u_k ≥ μ`, then `u_{k+1}^2 ≥ κμ ≥ μ^2`. So `u_k ≥ μ` for all `k`, that is `γ_S(2^kq) ≥ μ 2^{kd}`. Since `γ_S` is nondecreasing, `γ_S(n) ≥ μ (n/(2q))^d` for `n ≥ q`, and `γ_S(n) ≥ 1` for `n < q`. ∎
+
 ## Evidence
 
 Lemma 1 was also checked by computer for 2,700 random substitutions of integer unitriangular matrices of sizes 4 to 6, without exception. The proof does not use this.
