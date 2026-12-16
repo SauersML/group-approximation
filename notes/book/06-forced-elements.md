@@ -2,7 +2,7 @@
 
 *The question of this chapter: can a finite system know the value of a move that is not a word in the moves it is shown?*
 
-The marks **[published]**, **[preprint]**, **[written here]**, **[Lean]** and **[guess]** are explained in the [preface](README.md).
+The marks **[published]**, **[preprint]**, **[written here]**, **[Lean]** and **[guess]** are explained in the [preface](README.md). Sections 6.3 and 6.5 also use Hilbert spaces and algebras with a trace (Section 4.2).
 
 ## 6.1 A small example
 
@@ -55,9 +55,9 @@ In the small example the group is amenable, the opposite of rigid. An amenable s
 
 **Theorem (branching pairs)** **[written here]** ([page](../../research/branching-kazhdan-pairs-have-equal-commutants.md), [another picture](../branching-pairs/picture.md)). *Let $A$ and $D$ be a branching pair, both rigid. Then, in the limit of better and better imitations of the large group by unitary matrices, whatever commutes with $A$ commutes with $D$, and the other way round.*
 
-*Proof without errors.* Here rigidity is not needed. Let $C(A)$ be the space of all $d \times d$ matrices that commute with $A$. Since $rDr^{-1}$ is part of $A$, the space $C(A)$ is part of $rC(D)r^{-1}$. The same holds for $s$ and for $w = r^{-1}s$. By $y$, the space $C(D)$ is part of $yC(A)y^{-1}$. So both spaces have the same dimension, and "is part of" becomes "is equal to". Hence $rC(D)r^{-1} = C(A) = sC(D)s^{-1}$, so $C(D) = wC(D)w^{-1} = C(A)$. $\square$
+*Proof without errors.* Here rigidity is not needed. Let $C(A)$ be the space of all $d \times d$ matrices that commute with $A$. Since $rDr^{-1}$ is part of $A$, the space $C(A)$ is part of $rC(D)r^{-1}$: if $m$ commutes with $rDr^{-1}$, then $r^{-1}mr$ commutes with $D$. The same holds for $s$ and for $w = r^{-1}s$. By $y$, the space $C(D)$ is part of $yC(A)y^{-1}$. So both spaces have the same dimension, and "is part of" becomes "is equal to". Hence $rC(D)r^{-1} = C(A) = sC(D)s^{-1}$, so $C(D) = wC(D)w^{-1} = C(A)$. $\square$
 
-With small errors the dimension says nothing. A fair game, as in Chapter 3, takes its place, and rigidity is used to make lists of matrices calm by averaging.
+With small errors the dimension says nothing. A fair game, as in Chapters 2 and 3, takes its place, and rigidity is used to make lists of matrices calm by averaging.
 
 *Example.* Let $D$ be the group $\Gamma$ with $x_2^{-1}$ in the place of $x_2$. The substitution $y$ with $x_1 \to x_3$, $x_2 \to x_2^{-1}$, $x_3 \to x_1$ carries $\Gamma$ to $D$ and is its own inverse. Let $r$ be the substitution $x_1 \to x_3$, $x_2 \to x_2^{-1}x_3^{-1}$, $x_3 \to x_1x_2^2x_3$. Then $r^3 = 1$. It sends $x_1, x_2^{-1}, x_3$ to $x_3,\ x_2x_3,\ x_1x_2^2x_3$, and $r^{-1}$ sends them to $x_1x_2^2x_3,\ x_1x_2,\ x_1$. No negative powers are left, so $r$ carries $D$ into $\Gamma$. Take $s = r^{-1}$; then $r^{-1}s = r^{-2} = r$. So this is a branching pair, and what commutes with $\Gamma$ also commutes with matrices in which $x_2^{-1}$ occurs. With $x_1$ or $x_3$ in the middle place instead of $x_2$, the same argument gives $x_1^{-1}$ and $x_3^{-1}$. Together with $\Gamma$ these matrices generate $N$, so what commutes with $\Gamma$ commutes with all of $N$. *Whoever imitates $G_0$ by finite matrices cannot tell multiplying from dividing.*
 
@@ -65,7 +65,7 @@ With small errors the dimension says nothing. A fair game, as in Chapter 3, take
 
 One forced element is enough for much stronger examples.
 
-**Theorem 6.4** **[written here]** ([page](../../research/sofic-groups-have-nonsurjective-epimorphisms.md)). *In the class of sofic groups, and in the class of hyperlinear groups:*
+**Theorem 6.4** **[written here]**, from the theorems named at Theorem 6.3 **[preprint]** ([page](../../research/sofic-groups-have-nonsurjective-epimorphisms.md)). *In the class of sofic groups, and in the class of hyperlinear groups:*
 
 - *There is a residually finite group $G$ with finitely many generators, and a proper subgroup $H$ with finitely many generators, such that $H$ forces all of $G$. So a homomorphism from $G$ to a sofic group is known as soon as it is known on $H$.*
 - *There are sofic groups $A$ and $B$ with a common subgroup $K$ such that no sofic group contains $A$ and $B$ with the same copy of $K$. The same holds with "hyperlinear" in the place of "sofic".*
@@ -74,7 +74,7 @@ One forced element is enough for much stronger examples.
 
 **A natural example** **[written here]**, from a [preprint of Thom](https://arxiv.org/abs/2612.24298) **[preprint]** ([page](../../research/s-arithmetic-inclusions-are-sofic-epimorphisms.md)). *Let $n \ge 6$. If two homomorphisms from $\mathrm{SL}_n(\mathbb Q)$ to a sofic group agree on $\mathrm{SL}_n(\mathbb Z)$, the matrices with whole entries, they are equal.* The same holds for $\mathrm{SL}_n(\mathbb Z[1/p])$. So, for a sofic observer, the whole numbers know all the fractions.
 
-For the smaller class of residually finite groups both statements of Theorem 6.4 follow from older work (see the page of Theorem 6.4). What is new is that they survive small errors.
+For the smaller class of residually finite groups both statements of Theorem 6.4 follow from older work (see the page of Theorem 6.4). We found no earlier proof that they survive small errors.
 
 In the class of all groups both statements are false. There, for every proper subgroup, two different homomorphisms agree on it, and any two groups can be glued along a common subgroup. So the sofic groups are a world with different rules. The language of categories says it in one line: *in this world there are epimorphisms that are not onto, and amalgamation fails.*
 
@@ -82,19 +82,21 @@ In the class of all groups both statements are false. There, for every proper su
 
 Since groups are given by relations, forced elements can be written as a statement about equations between matrices. Its first part mentions no infinite group.
 
-**Theorem 6.5** **[written here]** (same page). *There is a finite system $E(x, y, z)$ of group equations, with a list of variables $x$, one variable $y$ and a further list $z$, such that:*
+**Theorem 6.5** **[written here]**, from the theorems named at Theorem 6.3 **[preprint]** (same page). *There is a finite system $E(x, y, z)$ of group equations, with a list of variables $x$, one variable $y$ and a further list $z$, such that:*
 
 1. *For every $\varepsilon > 0$ there is $\delta > 0$ such that, for every size $d$: if $(x, y, z)$ and $(x', y', z')$ are unitary $d \times d$ matrices that satisfy $E$ up to $\delta$, and $x$ and $x'$ differ by at most $\delta$, then $y$ and $y'$ differ by at most $\varepsilon$. (Distances are measured on average, as for hyperlinear groups.)*
 2. *$E$ has a solution in a residually finite group for which $y$ is not a word in $x$.*
-3. *In some infinite system with a trace (a finite von Neumann algebra), $E$ has two exact solutions with the same $x$ for which $y$ and $y'$ are perpendicular, so their distance is $\sqrt 2$.*
+3. *In some infinite system with a trace (a finite von Neumann algebra, such as $N(G)$ in Section 4.2), $E$ has two exact solutions with the same $x$ for which $y$ and $y'$ are perpendicular, that is, $\tau(y^*y') = 0$, so their distance is $\sqrt 2$.*
 
 So in finite dimension $x$ determines $y$, with an error bound that does not depend on the dimension. In some infinite systems it does not. This is a *law of finiteness* in the sense of Chapter 7: true for all finite systems and false for some infinite ones. Infinite systems that are limits of finite ones, in the sense of the trace, still obey it.
+
+*Such a system can be written down.* Fourteen short equations in four letters are enough: for matrices of every size three of the letters determine an element, and no word in the three letters gives it **[written here]**, from the same theorems ([page](../../research/fourteen-equations-force-an-unknown.md)). For the number $\delta$ we have no formula.
 
 *Idea of the proof.* Here $x$ generates $\Gamma$, $y$ is the matrix of Section 6.3, and $z$ are the other generators of $G_0$. Write down all relations of $G_0$ for one copy $(x, y, z)$ and for a second copy $(x, y', z')$ with the same $x$. They present the glued group $G_0 *_\Gamma G_0$, in which $y \ne y'$, although every sofic or hyperlinear quotient has $y = y'$. By compactness finitely many relations are enough for this. They are the system $E$. If part 1 failed for some $\varepsilon$, a limit of counterexamples with $\delta \to 0$ would be a hyperlinear group in which $E$ holds twice with the same $x$ and $y \ne y'$. For part 3 take the von Neumann algebra of the glued group.
 
 ## 6.6 Who can use it
 
-- *Logic.* A quantity can be determined by equations without being a word in the given ones. In the class of all groups this never happens. In the class of sofic groups it does. In algebraic logic this is a failure of the Beth definability property for the class. The forced elements are the values of its *implicit operations* ([Carai, Kurtzhals and Moraschini](https://arxiv.org/abs/2512.14326)) **[preprint]**.
+- *Logic.* A quantity can be determined by equations without being a word in the given ones. In the class of all groups this never happens. In the class of sofic groups it does. In algebraic logic the forced elements are called the values of the *implicit operations* of the class ([Carai, Kurtzhals and Moraschini](https://arxiv.org/abs/2512.14326)) **[preprint]**.
 - *Quantum information.* If the operators $x$ are given and the equations hold up to $\delta$ on average, then $y$ is known up to $\varepsilon$, for every finite size of the quantum system. Some infinite systems with a trace violate this. It is not yet a test for a real device: the operators would have to be known, and nobody has computed $\delta$.
 - *Group theory.* To show that a glued group $G *_H G$ is not sofic, find one forced element outside $H$. This turns a question about a huge group into a question about homomorphisms of a small one. If there is no such element, this method says nothing.
 
@@ -117,6 +119,6 @@ So in finite dimension $x$ determines $y$, with an error bound that does not dep
 ## What we do not know
 
 - **Compute forced elements.** For which pairs $H < G$ does $H$ force anything in the class of sofic groups? If the permutations of the cosets of $H$ by $G$ can be imitated in a suitable sense, nothing outside $H$ is forced ([Gao, Kunnawalkam Elayavalli and Patchell](https://arxiv.org/abs/2401.04945), Theorem 3.6) **[preprint]**. Is the converse true?
-- **A small system.** Write down an explicit system $E$ as in Theorem 6.5 with few equations, and an explicit $\delta(\varepsilon)$.
+- **Fewer equations.** Fourteen are enough for Theorem 6.5. What is the smallest number? And find an explicit $\delta(\varepsilon)$.
 - **Which groups are forced by a smaller part?** An amenable group never is. Do the whole-number matrices force $\mathrm{SL}_n(\mathbb Z[1/p])$ also for $n = 3, 4, 5$? And for $n \ge 6$, also among hyperlinear groups?
 - **The smallest good world.** What is the smallest class of groups that contains the finite groups and allows subgroups, products, limits and gluing? It contains groups that are not hyperlinear, and it is not the class of all groups ([page](../../research/sofic-groups-have-nonsurjective-epimorphisms.md), open problem 4). We know of no description.

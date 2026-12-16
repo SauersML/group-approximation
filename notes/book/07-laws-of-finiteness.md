@@ -2,13 +2,21 @@
 
 *The question of this chapter: which laws do all finite systems obey, although some infinite ones break them?*
 
-The marks **[published]**, **[preprint]**, **[written here]**, **[Lean]** and **[guess]** are explained in the [preface](README.md). More for experts is on the programme pages [Laws of finiteness](../new-branches/laws-of-finiteness.md) and [How many yes/no questions does infinity need?](../new-branches/small-quantum-games.md)
+The marks **[published]**, **[preprint]**, **[written here]**, **[Lean]** and **[guess]** are explained in the [preface](README.md). Sections 7.3 and 7.4 use Hilbert spaces and algebras with a trace (Section 4.2). More for experts is on the programme pages [Laws of finiteness](../new-branches/laws-of-finiteness.md) and [How many yes/no questions does infinity need?](../new-branches/small-quantum-games.md)
 
 ## 7.1 The hotel
 
 Every guest of a hotel moves to another room, and no two guests take the same one. If the hotel is finite, no room is left over. If it is infinite, there can be one: the guest in room $n$ moves to room $n + 1$, and room 0 is free.
 
 So "no room is left over" is a law of finite systems, like a law of physics. A group whose moves break such a law has no finite imitation, just as a machine that breaks the law of energy cannot be built. In this chapter we collect these laws and ask what they have in common.
+
+**A puzzle that loses its law.** The fifteen puzzle has 15 numbered tiles and one hole, and a tile next to the hole can slide into it. When the hole is back at its place, half of all orders are impossible **[published]**. This is a law of finite boards. Now take an infinite chessboard with a tile on every square and no hole. Can anything move? Yes, as in the hotel: in an infinite row every tile moves one step outwards. No tile is the first to move, for of two tiles the one farther out moves first. So a hole comes in from infinity. It can walk around and leave again, and many holes may do this. The rules are that every square is used only finitely often and every tile moves only finitely often. *Then every order whatsoever can be reached* **[written here]** ([page](../../research/op-infinite-sliding-puzzles-reach-what-ends-allow.md), [pictures and more boards](../sliding-puzzles/README.md)). For if two holes change places, nobody sees it, and the law is gone.
+
+One single hole is enough for this, if it may make infinitely many moves **[written here]** ([page](../../research/op-one-hole-is-enough-on-the-infinite-chessboard.md)). It comes in from infinity, puts one square ring after the other in order, and goes away for ever. The old law still says that two tiles may be left in the wrong order. The hole pushes this mistake farther and farther out, until it is nowhere.
+
+![One hole puts one square ring after the other in order](pictures/onehole.svg)
+
+(The picture with the heart is a simulation on a window of 23 × 23 squares. Only the colours are put in order there. The theorem puts every single tile in its place. The moves are counted from the first picture on.)
 
 **Definition 7.1.** Fix a kind of imitation: exact, which means that for every finite part $F$ of the group there is a one-to-one map from $F$ to a finite group that respects all products inside $F$; by permutations (sofic); by matrices with small average error (hyperlinear); by matrices with small error on every vector (MF). A *law of finiteness* of this kind is a finite implication between equations,
 
@@ -32,9 +40,9 @@ A definition is not yet a method. How does one find a law? This book mentions fi
 
 | Instrument | Works for | Where in this book |
 |---|---|---|
-| *Compare sizes.* A finite set, or a space of finite dimension, has no copy of itself as a proper part | no errors | 7.1, and the warm-ups of Chapter 2 |
-| *Count calm vectors.* How many directions hardly move? | small error on every vector | 7.3 |
-| *Find a fixed point, or play a fair game.* Some list is its own view; some player never loses | small error on average | Chapters 2 and 3 |
+| *Compare sizes.* A finite set, or a space of finite dimension, has no copy of itself as a proper part | no errors | 2.3 and 7.1 |
+| *Count calm vectors.* How many directions hardly move? | small error on every vector | 2.6 and 7.3 |
+| *Play a fair game.* If one may mix, some move is never beaten (Theorem 2.4) | small error on average | Chapters 2 and 3 |
 | *Use rigidity.* Property (T) saves the comparison of sizes | permutations; small error on average | 6.3 |
 | *Count dimensions over a finite field.* Permutations act on lists of numbers modulo $p$ | permutations | Chapters 1 and 4: $ab = 1$ implies $ba = 1$ |
 
@@ -74,9 +82,9 @@ For every machine $gAg^{-1}$ lies in $A$. Call the machine *reversible* if $gAg^
 
 ## 7.4 How early does infinity show itself?
 
-Take a group that is not hyperlinear (Chapter 2). By Theorem 7.2 there are words such that $r_1 = \dots = r_k = 1$ and $\tau(w) = 0$ has a solution in some infinite system with a trace $\tau$, and not even nearly one in matrices. How small can such a system be? Here is a version of the question that a physicist would ask.
+Take a group that is not hyperlinear (Chapter 2). By Theorem 7.2 there are words such that $r_1 = \dots = r_k = 1$ and $\tau(w) = 0$ has a solution in some infinite system with a trace $\tau$ (in the algebra of the group itself $\tau(w) = 0$ for every $w \ne 1$, Section 4.2), and not even nearly one in matrices. How small can such a system be? Here is a version of the question that a physicist would ask.
 
-Two players sit in separate rooms. A referee asks each of them a yes/no question, and pays them according to the answers. They cannot talk, but they may share a quantum system. *Is there a game in which an infinite system beats all finite ones by a clear margin?* Ji, Natarajan, Vidick, Wright and Yuen showed in 2020 that there is, if longer answers are allowed ([MIP* = RE](https://arxiv.org/abs/2001.04383)) **[published]**. With a theorem of Russell this gives yes/no games too. The game is enormous.
+Two players sit in separate rooms. A referee asks each of them a yes/no question, and pays them according to the answers. They cannot talk, but they may share a quantum system. *Is there a game in which an infinite system beats all finite ones by a clear margin?* Ji, Natarajan, Vidick, Wright and Yuen showed in 2020 that there is, if longer answers are allowed ([MIP* = RE](https://arxiv.org/abs/2001.04383)) **[preprint]**. With a theorem of Russell this gives yes/no games too. The game is enormous.
 
 We ask that the two players give equal answers to equal questions. Then one list of operators describes both. In mathematical form a *yes/no game* with $n$ questions is a list of real numbers $b_i$ and $r_{ij}$. A strategy is a list of symmetries $X_1, \dots, X_n$, that is, $X_i = X_i^*$ and $X_i^2 = 1$, in an algebra with a trace $\tau$. Here $\tau(1) = 1$, $\tau(ab) = \tau(ba)$ and $\tau(a^*a) \ge 0$, as for the trace of a matrix divided by its size. The strategy earns
 
@@ -90,13 +98,13 @@ So infinity begins to matter at 5, 6, 7 or 8 questions, and nobody knows for cer
 
 It also matters which questions are asked together. Draw a dot for each question, and a line between two dots if $r_{ij} \ne 0$ is allowed. Call the drawing *tame* if no game on it has $v_{\mathrm{fin}} < v_{\mathrm{inf}}$.
 
-**Theorem 7.6** **[written here]** ([first page](../../research/yes-no-games-tame-graphs-are-minor-closed.md), [second page](../../research/yes-no-games-tame-without-gem-domino-split-k4.md)). *If one removes a line or a dot from a tame drawing, or shrinks a line to a point, the result is tame. If two dots meet all lines, the drawing is tame. All rings are tame. And a drawing is tame if one cannot get any of these three from it by removing and shrinking: the* gem *(a ring of five with two more lines from one dot), the* domino *(a ring of six with one line across the middle), and the full graph on four dots with one extra dot on one of its lines.*
+**Theorem 7.6** **[written here]** ([first page](../../research/yes-no-games-tame-graphs-are-minor-closed.md), [second page](../../research/yes-no-games-without-3-sun-split-k4-are-tame.md)). *If one removes a line or a dot from a tame drawing, or shrinks a line to a point, the result is tame. If two dots meet all lines, the drawing is tame. All rings are tame. And a drawing is tame if one cannot get either of these two from it by removing and shrinking: the* 3-sun *(a triangle with one more triangle on each of its three sides), and the full graph on four dots with one extra dot on one of its lines.*
 
-The last part uses Theorem 7.5 for the full graph on four dots, and one step of its proof is an exact computation with whole numbers by a program. On a ring one can say more: the best value is reached either without entanglement or with all numbers $b_i$ idle, and no mixture of the two does better ([page](../../research/yes-no-games-on-cycles-do-not-need-infinity.md)).
+So the *gem* (a ring of five with two more lines from one dot) and the *domino* (a ring of six with one line across the middle) are tame. For drawings that contain the full graph on four dots the last part uses the theorem of Gao, Yu and Zhi that four questions are never enough. On a ring one can say more: the best value is reached either without entanglement or with all numbers $b_i$ idle, and no mixture of the two does better ([page](../../research/yes-no-games-on-cycles-do-not-need-infinity.md)).
 
 ![Six drawings of games](pictures/tame.svg)
 
-Not all drawings are tame: by Theorem 7.5 the full graph on eight dots is not. So by a famous theorem of Robertson and Seymour **[published]** there is a *finite list* of forbidden drawings that decides everything. We do not know a single drawing that is certainly on it. We only know that from each drawing on the list one gets one of the three drawings of Theorem 7.6.
+Not all drawings are tame: by Theorem 7.5 the full graph on eight dots is not. So by a famous theorem of Robertson and Seymour **[published]** there is a *finite list* of forbidden drawings that decides everything. We do not know a single drawing that is certainly on it. We only know that from each drawing on the list one gets one of the two drawings of Theorem 7.6.
 
 *Why shrinking is allowed.* Give two questions $i$ and $j$ a very large reward for equal answers. In a good strategy $X_i$ and $X_j$ are then nearly the same, and the two dots act as one. How near depends only on the reward, not on the size of the matrices. If both dots were joined to a third one, give one of the two lines the number 0.
 
@@ -129,8 +137,8 @@ We expect the answer no **[guess]**, because it is no in the two cases that are 
 - **The main question** of 7.5.
 - **The smallest table.** Which number between 13 and 144 is it (7.1)?
 - **Five, six, seven or eight?** Which of these numbers is $N$?
-- **Three drawings.** Are the gem, the domino, and the full graph on four dots with an extra dot on one line tame?
+- **Two drawings.** Are the 3-sun and the full graph on four dots with an extra dot on one line tame?
 - **One forbidden drawing.** Find any drawing that is certainly on the finite list.
-- **A visible gap.** Is there a game with at most 1000 questions in which infinity wins by at least 1/1000, if the numbers $|b_i|$ and $|r_{ij}|$ add up to 1? For the small games known today no gap of a useful size is proved.
+- **A visible gap.** Is there a game with at most 1000 questions in which infinity wins by at least 1/1000, if the numbers $|b_i|$ and $|r_{ij}|$ add up to 1? The smallest yes/no game for which we know a number has 2035 questions, all payments are 1 or $-1$, and the gap is at least $10^{-900}$ at a value of 3312 **[written here]** ([page](../../research/linear-systems-as-yes-no-games-with-unit-payments.md)).
 - **The average.** Under which conditions does a calming machine run backwards for matrices with small average error? Cheap copies, a mirror and many rooms are enough (Chapter 3): then the image of $A$ is commutative and finite, so nothing can be one-way.
 - **Two reasons of one kind.** Is there a group that is not hyperlinear and has only reversible machines?

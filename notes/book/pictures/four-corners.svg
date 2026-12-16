@@ -18,7 +18,8 @@
 <rect x="520" y="180" width="340" height="130" fill="#f2b5a0" stroke="#222" stroke-width="1.3"/>
 <text x="690" y="212" text-anchor="middle" font-weight="bold">cannot be imitated (theorem)</text>
 <text x="690" y="235" text-anchor="middle" font-size="16">Brin’s group 2V: about log N letters</text>
-<text x="690" y="258" text-anchor="middle" font-size="16">the shuffles: a fixed number of letters</text>
+<text x="690" y="258" text-anchor="middle" font-size="16">the shuffles and the lamp group:</text>
+<text x="690" y="281" text-anchor="middle" font-size="16">a fixed number of letters</text>
 <text x="145" y="95" text-anchor="end" >no paradox</text>
 <text x="145" y="115" text-anchor="end" ></text>
 <text x="145" y="235" text-anchor="end" >paradox</text>
