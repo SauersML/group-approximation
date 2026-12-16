@@ -36,7 +36,7 @@ A definition is not yet a method. How does one find a law? This book mentions fi
 | *Use rigidity.* Property (T) saves the comparison of sizes | permutations; small error on average | 6.3 |
 | *Count dimensions over a finite field.* Permutations act on lists of numbers modulo $p$ | permutations | Chapters 1 and 4: $ab = 1$ implies $ba = 1$ |
 
-The page [One inequality, three known reasons](../new-branches/only-two-reasons.md) asks why known groups are not sofic, and finds three reasons: cheap copying (its proof is the fair game), rigidity, and counting dimensions over a finite field.
+The page [The price of a loop, and three reasons](../new-branches/only-two-reasons.md) asks why known groups are not sofic, and finds three reasons: cheap copying (its proof is the fair game), rigidity, and counting dimensions over a finite field.
 
 Rigidity gives the law of Chapter 6: *if $E(x, y, z) = 1$ and $E(x, y', z') = 1$, then $y = y'$*, although $y$ is not a word in $x$. It holds for permutations and for matrices with small average error.
 

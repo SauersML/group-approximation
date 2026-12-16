@@ -131,6 +131,31 @@ A proof of this kind must fail for groups that *can* be imitated. It is a good h
 
 The first three rows and the last are explained in the remarks of the [paper](../short-proof/lamps.pdf).
 
+## 2.9 How large must a liar be?
+
+Without errors, matrices of any finite size say that the sign move $c$ of the lamp group is the identity (Corollary 2.2). With small errors they could try to lie. A *liar* of size $d$ with error $\varepsilon$ consists of unitary $d \times d$ matrices $\hat g$ with $\hat c = -1$ such that $\hat g \hat k$ and $\widehat{gk}$ differ by at most $\varepsilon$, on average over the coordinates, for all pairs from a fixed finite list. The contradiction is still there. It is only spread so thinly over the $d$ coordinates that no single product shows it. How large must $d$ be?
+
+**Theorem 2.7 (a liar is huge)** **[written here]** ([page](../../research/rooms-force-exponentially-large-imitations.md), [proof in five pages](../short-proof/size.pdf)). *For the lamp group there are a finite list of pairs and a number $\kappa > 0$ such that every liar with error $\varepsilon > 0$ has size at least $e^{\kappa/\varepsilon^2 - 1}$.*
+
+![The list no longer fits](pictures/liar.svg)
+
+*Idea of the proof.* Take a list of matrices that the programs hardly change, at first only the matrix 1. Its total squared length is 1. One lap turns it into a new list that the programs again hardly change. In the new list no direction in the space of matrices holds more than half as much as the fullest direction did before. Two matrices $w$ and $x$ from another room do the cutting: $w$ splits the list into two perpendicular parts, and this works because $wx$ is close to $-xw$, which is the lie. Each lap costs a little length. But $d \times d$ matrices have only $d^2$ directions. After about $2\log_2 d$ laps there is no room for the list, unless the laps have used it up before. So the laps must cost a lot in total: the number of laps times the cost of one lap is at least a constant.
+
+Why is the cost of one lap $\varepsilon^2$ and not $\varepsilon$? By Pythagoras. If a vector of length 1 is at distance $\varepsilon$ from a plane, then its shadow on the plane has squared length $1 - \varepsilon^2$. $\square$
+
+**A cheap liar.** That $\hat c = 1$ without errors is not enough for such a theorem. Take the group of Section 2.1, with the rule $tat^{-1} = a^2$, and add a move $x$ and a central move $c$ with $axa^{-1} = cx$ and $x^2 = c^2 = 1$. Without errors $\hat c = 1$ again: the matrices that commute with $\hat a^2$ and those that commute with $\hat a$ form spaces of the same dimension, one inside the other, and $\hat x$ is in the larger one. But here a liar needs only a size of about $1/\varepsilon$ (Exercise 2.6). This group does not have many rooms that share one fixed price, so nothing makes the lie expensive.
+
+So the least size of a liar measures how strongly a group resists.
+
+| Group | Size of a liar with error $\varepsilon$ |
+|---|---|
+| the group with $tat^{-1} = a^2$ above | about $1/\varepsilon$: a constant times this is enough, and a smaller constant times this is needed (Exercises 2.6 and 2.9) |
+| the lamp group, by the short proof | at least $e^{\kappa/\varepsilon^2 - 1}$ |
+| the lamp group, by Theorem 2.5 and its proof | for small $\varepsilon$ no size is enough |
+| Brin's group $2V$, for a similar kind of lie | at least $e^{\kappa/\varepsilon^2}$ ([page](../../research/two-tapes-exponential-hs-profile.md)) **[written here]**; by Theorem 2.6 no size is enough for small $\varepsilon$ |
+
+An exponential of about $1/\varepsilon^2$ does occur in nature. [Douglas and Mghirbi](https://arxiv.org/abs/2610.04271) have an amenable group, so one that can be imitated, in which chosen elements stay visible only at sizes of at least about $e^{1/\varepsilon^2}$, up to logarithms in the exponent. Permutations of nearly that size are enough **[preprint]**. Before that, [Slofstra](https://arxiv.org/abs/1806.05267) had a finitely presented group with the bound $e^{C/\varepsilon^\alpha}$ for every $\alpha < 1/2$ **[preprint]**.
+
 ## Exercises
 
 **2.1.** Let $u, v$ be $d \times d$ matrices with $uv = 1$. Show that $vu = 1$. Find two infinite matrices for which this fails. Which step of your proof used the finite size?
@@ -143,10 +168,19 @@ The first three rows and the last are explained in the remarks of the [paper](..
 
 **2.5.** Put lamps on a circle of $n$ places. Let $x$ switch lamp 0, let $w$ flip the sign if lamp 0 is lit, and let $h$ turn the circle by one step. Show that these moves form a finite group in which $wx = cxw$ with $c \ne 1$. Which words in $x, w, h$ of length less than $n/2$ are trivial here but not for lamps along an infinite line?
 
-*Hints.* 2.1: compare ranks; a shift. 2.2: $a$ and $a^2$ have the same order; let $t$ act on $\mathbb Z/n$ by doubling. 2.3: all of them. 2.4: choose $m$ with $p(X \ge m) < \tfrac12$. The distributions form a set in a space of infinite dimension, and this set is not compact, so the minimax theorem does not apply. 2.5: none.
+**2.6.** Let $d$ be even and $\omega = e^{2\pi i/d}$. Put $\hat a e_k = \omega^k e_k$, $\hat x e_k = e_{k+d/2}$, $\hat t e_{2k} = e_k$ and $\hat t e_{2k+1} = e_{k+d/2}$ for $0 \le k < d/2$, with numbers modulo $d$. Show that $\hat a \hat x \hat a^{-1} = -\hat x$ holds exactly and that $\hat t \hat a \hat t^{-1}$ differs from $\hat a^2$ by at most $2\pi/d$.
+
+**2.7.** Suppose that a lap cost a constant times $\varepsilon$ and not $\varepsilon^2$. Which bound for $d$ would the picture give?
+
+**2.8.** Without errors nothing is lost. How many laps are then possible for matrices of size $d$, and why does this prove Corollary 2.2 once more?
+
+**2.9.** Show that the liar of Exercise 2.6 has nearly the least size: in this group a liar with error $\varepsilon$ has size at least a constant times $1/\varepsilon$.
+
+*Hints.* 2.1: compare ranks; a shift. 2.2: $a$ and $a^2$ have the same order; let $t$ act on $\mathbb Z/n$ by doubling. 2.3: all of them. 2.4: choose $m$ with $p(X \ge m) < \tfrac12$. The distributions form a set in a space of infinite dimension, and this set is not compact, so the minimax theorem does not apply. 2.5: none. 2.6: look at $e_k$ and $e_{k+d/2}$ separately; for $\hat t \hat a \hat t^{-1}$ only the vectors $e_k$ with $k \ge d/2$ show an error. 2.7: $e^{\kappa/\varepsilon}$, up to a constant factor. 2.8: after $m$ laps the list has length 1 and no direction holds more than $2^{-m}$, so $2^m \le d^2$; but laps can always be repeated. 2.9: give each eigenvalue of $\hat a$ the weight $1/d$, and measure how far weights have to be carried along the circle, in the mean square. The eigenvalues are nearly the same as their squares and nearly the same as their opposites (for unitary matrices this follows from the Hoffman–Wielandt inequality). Replace each point by its two square roots, each with half the weight. This halves all distances, and the uniform distribution stays as it is. So the distance $D$ of the weights to the uniform distribution satisfies $D \le C\varepsilon + D/2$, hence $D \le 2C\varepsilon$. But $d$ points with equal weights are at least about $1/d$ away from it. (The finite list of pairs must contain those that occur in the two rules.)
 
 ## What we do not know
 
 - **A small test.** By a general argument (first remark of the paper) finitely many products and one fixed error already show that the lamp group cannot be imitated. Nobody has written down such a list with a good error. An explicit short list would be a test that finite quantum systems fail and infinite ones pass.
 - **A winner without a game.** It would be simpler to name the safe list directly, for example the list with the largest entropy. This fails because entropy is not continuous uniformly in the matrix size, so small errors can change it a lot. Is there a bounded quantity that grows when lists are multiplied, and whose maximum is safe? (More failed shortcuts are in the [attempts table](../short-proof/README.md).)
 - **One idea or many?** As far as we can see, every known proof that a group cannot be imitated uses cheap copying, or a strong form of rigidity, or (for permutations) counting dimensions over a finite field ([page](../new-branches/only-two-reasons.md)). Is there a fourth reason?
+- **Patient liars.** Is there a group with rooms, as in the theorem, in which there are liars for every $\varepsilon > 0$? The lamp group is not one: there no liar has a very small error.
