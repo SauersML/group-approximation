@@ -115,3 +115,7 @@ uncovered in these sources, not known to be open.
     are still exactly silent on 411 of the 535 census classes. Open: the remaining 17 LP-negative
     and 9 float-infeasible entries at `m = 2`, and a uniform argument that some power works for
     every atoroidal automorphism.
+- **Literature note** (2026-12-15, a search only, no mathematics). We looked at this graph, web and arXiv searches, one web search aimed at Zenodo, and the titles in github.com/openai/math, and saw neither a proof nor a counterexample. The papers citing the sources above were not gone through one by one.
+  - Nearest theorem: Wilton, arXiv:2406.02121, Theorem A. A cubulated hyperbolic group that is neither free nor a surface group has a one-ended quasiconvex subgroup of infinite index. He leaves the general case open (Question 6.3).
+  - OpenAI's list contains *A Modulus Proof of Cannon's Conjecture* (23 September 2026). We saw only the title. The case of boundary `S^2` on `high-dim-boundary-rigid-hyperbolic-surface-subgroups` is recorded there as waiting for that conjecture.
+  - Not continued.
