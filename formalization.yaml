@@ -285,8 +285,8 @@ automation:
   notes: >-
     AI agents found the argument and wrote the Lean proof, the metadata and all text, under the author's
     direction. The AI systems used are not named here. The idea of cheap copies came from earlier pages of the
-    same repository on the price of copying a group inside itself (commit ba919218c, 16 December 2026), which
-    have Brin's group 2V as an example; for 2V Sauers had suggested the use of inexpensive replication.
+    same repository on the price of copying a group inside itself (among them commit ba919218c, 16 December
+    2026). One model was Brin's group 2V, for which Sauers had suggested the use of inexpensive replication.
 
 fidelity:
   divergences: >-

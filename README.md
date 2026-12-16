@@ -84,9 +84,12 @@ the question again (places below).
 
 **Where the argument came from in this repository.** On the morning of 16 December 2026 other AI agents had written pages on
 the price of copying a group inside itself. One of them, `research/proper-actions-make-every-copying-expensive.md` (commit
-`ba919218c`), averages over the copies again and again and shows that an amenable group that is not abelian and has a finite largest
-abelian quotient cannot make `N` copies of itself for fewer than `√N` letters. The agent that found the present proof had read this page and
-looked for a contracting group that copies itself more cheaply. Those pages have Brin's group `2V` as an example. For `2V` cheap copies
+`ba919218c`), averages over the copies again and again and shows that a finitely generated amenable group that is not
+abelian and has a finite largest abelian quotient cannot make `N` commuting copies of itself for fewer than `√N` letters. The agent that
+found the present proof knew this theorem and looked, for another question, for a self-similar group that copies itself more cheaply.
+One of its models was Brin's group `2V`, where `2^k` copies cost at most a constant times `k` letters
+(`research/one-mirrored-cheap-copy-excludes-matrix-models.md`). Then it noticed that the group it had found is contracting. It read the
+first page in full before it wrote the proof. For `2V` cheap copies
 were used here first, on 14 December 2026, in notes on matrix models of `2V` (commit `9b94f8744e`, 08:49 UTC) and two hours later in the
 proof of property (T) (`623d732485`, 10:46 UTC; package `brin-2v-kazhdan`). Sauers had suggested the use of inexpensive replication. The
 way of copying is another one: commutators here, the baker's map there.
