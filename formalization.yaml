@@ -1,0 +1,222 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    A finitely generated locally indicable group that is not hyperlinear, and so not sofic
+  description: >-
+    D. Kielak and B. Sun wrote in 2024 that "it is currently unknown if locally indicable groups are
+    sofic". A group is locally indicable if each of its nontrivial finitely generated subgroups has
+    a homomorphism onto the integers. The theorem says that such a group need not be sofic: there is a
+    finitely generated locally indicable group that is not sofic, and not even hyperlinear, which is
+    more than was asked. That groups can fail to be sofic at all was shown by OpenAI in August
+    2026; this work came after that breakthrough and builds on it, but the formal proof does not use
+    their group or their theorem. The proof has two parts. The first is a
+    test: if a finitely generated group contains, for enough of its elements, a copy in every room of
+    an infinite hotel at once and a copy in each single room, and if an outer copy can be exchanged
+    with it and carried into the rooms, then a certain central element goes close to 1 in every good
+    enough approximate representation by unitary matrices of finite size. The second part builds such a
+    group in which this central element is not 1, from a free group with six letters, by an
+    infinite wreath construction, two HNN extensions and a semidirect product, and shows with an action
+    on a tree that it is locally indicable. The compared theorem states that the group is finitely
+    generated, locally indicable, not hyperlinear and not sofic, with sofic and hyperlinear as in
+    Theorems 3.5 and 3.6 of Pestov's survey. The formal proof uses Mathlib and Lean's three standard
+    axioms only. The text of this submission, this abstract included, was written by Claude
+    (Anthropic).
+  # People only. Never list an AI model, agent or tool in these two fields.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.GR, math.OA]
+  msc2020: ["20F65", "20F60", "20E08", "46L10"]
+
+sources:
+  - title: A finitely generated locally indicable group that is not hyperlinear, built from a free group that moves the rooms of an infinite hotel
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: Claude (Anthropic)
+        role: >-
+          AI system that found the argument, wrote the Lean proof, the metadata and all text, under
+          the author's direction
+    note: >-
+      The result was first committed to the public repository SauersML/group-approximation on 16
+      December 2026, 10:55 UTC (commit 1c4d09fc7), with a different group. The written proof for the
+      group used here is in the file
+      research/locally-indicable-not-hyperlinear-from-a-free-group-proof.md (commit d6e5d67ee, 13:53
+      UTC), and the Lean proof for Lean 4.32.0 in the folder GroupApproximation/TwoTapes (commit
+      164835beb, 13:33 UTC, the same day). On 16 December 2026 we searched arXiv, the web and the
+      lists of papers that cite 15 related papers. No earlier answer was found. MathOverflow was not
+      covered. A search can miss work, and this is not a certification of priority.
+
+  - title: Agrarian and ℓ²-Betti numbers of locally indicable groups, with a twist
+    authors: [Dawid Kielak, Bin Sun]
+    year: 2024
+    type: paper
+    id: https://doi.org/10.1007/s00208-024-02835-7
+    location: "Math. Ann. 390 (2024), 3567-3619, Introduction, after Corollary 1.3"
+    relationship: background
+    note: >-
+      "We remark that it is unclear whether the main result of [4] generalises our Theorem 4.4 as it
+      is currently unknown if locally indicable groups are sofic." The sentence is in the journal
+      version and not in arXiv:2112.07394v2. The definition of locally indicable is taken from this
+      paper.
+
+  - title: "Hyperlinear and sofic groups: a brief guide"
+    authors: [Vladimir G. Pestov]
+    year: 2008
+    type: paper
+    id: https://arxiv.org/abs/0804.3968
+    location: "arXiv version 8, Theorems 3.5 and 3.6, Examples 2.3 and 2.7"
+    relationship: background
+    note: >-
+      The definitions of sofic and hyperlinear in the statement are the conditions of these two
+      theorems.
+
+  - title: Nonsofic groups exist
+    authors: [OpenAI]
+    year: 2026
+    type: paper
+    id: https://cdn.openai.com/pdf/ten-proofs-oai.pdf
+    location: "Chapter 3 of Ten Advances in Mathematics and Theoretical Computer Science, pages 78-95, Theorem 1.1"
+    relationship: background
+    note: >-
+      The first group that is not sofic. This work came after it and builds on it: the method goes back
+      to that of OpenAI and of Kun and Thom. The formal proof does not use the group or the theorem.
+
+  - title: Nonsofic wreath products of residually finite groups
+    authors: [Gabor Kun, Andreas Thom]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2608.06222
+    location: "arXiv version 3, Theorem A"
+    relationship: background
+    note: >-
+      Further groups that are not sofic, August 2026. They contain an infinite group with property (T),
+      so they are not locally indicable. Not used in the proof.
+
+  - title: A torsion-free non-sofic group
+    authors: [Francesco Fournier-Facio]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2608.02025
+    relationship: background
+    note: >-
+      The group has property (T), so it is not locally indicable. Not used in the proof.
+
+  - title: Nonhyperlinear groups exist
+    authors: [Jihao Liu]
+    year: 2026
+    type: paper
+    id: https://jihaoliu.org/ai-results/nonhyperlinear-groups-exist-2026-09-20.pdf
+    relationship: background
+    note: >-
+      With the next entry, the first groups that are not hyperlinear, as far as we know (September
+      2026). Not used in the proof.
+
+  - title: Spectral gap, internality of relative commutants, and non-hyperlinear groups
+    authors: [Vadim Alekseev, Jihao Liu, Andreas Thom]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2609.37761
+    relationship: background
+    note: >-
+      A more general theorem, and further groups that are not hyperlinear, September 2026. Not used in the
+      proof.
+
+  - title: QWEP stability under twisted crossed products
+    authors: [Kai Zeng]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2610.03424
+    location: "arXiv version 2, Theorem 1.1(iii)"
+    relationship: background
+    note: >-
+      Finitely generated torsion-free groups that are not hyperlinear. They contain infinite groups
+      with property (T), so they are not locally indicable. Not used in the proof.
+
+  - title: An example of a non-sofic hyperbolic group
+    authors: [Harjas Sandhu, Andreas Thom]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2610.24836
+    location: "arXiv version 1, Theorem A"
+    relationship: background
+    note: >-
+      A torsion-free hyperbolic group that is not sofic. The paper does not discuss local
+      indicability. Not used in the proof.
+
+  - title: Left relatively convex subgroups
+    authors: [Yago Antolín, Warren Dicks, Zoran Šunić]
+    year: 2015
+    type: paper
+    id: https://arxiv.org/abs/1503.01736
+    relationship: background
+    note: >-
+      A lemma of the same shape as our lemma on trees, for left orders in the place of homomorphisms to
+      the integers.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    The main proof was compiled under Lean 4.32.0; this package has not been compiled yet.
+    LocallyIndicableNonsofic/Challenge.lean states that there is a finitely generated locally
+    indicable group that is not hyperlinear and not sofic. LocallyIndicableNonsofic/Defs.lean repeats
+    the definitions for the proof files, and LocallyIndicableNonsofic/Solution.lean proves the theorem
+    from the other modules of the package. Not formalized: that Pestov's conditions are equivalent to
+    his definitions by metric ultraproducts.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: LocallyIndicableNonsofic.main_result
+      file: LocallyIndicableNonsofic/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-locally-indicable-nonsofic.json
+
+automation:
+  methods:
+    - method: agent
+      models: [Claude (Anthropic)]
+      framework: Claude Code
+      tool_setup: >-
+        Claude Code agents working in a shared repository; Lean was compiled on GitHub Actions
+  notes: >-
+    The author directed the work. Claude found the argument and wrote the Lean development, the
+    metadata and all text.
+
+fidelity:
+  divergences: >-
+    Kielak and Sun do not define sofic; the conditions of Pestov's Theorems 3.5 and 3.6 are used.
+    Pestov's maps are defined on the finite set F only; here they are defined on the whole group and
+    nothing is asked outside F, which is the same. The theorem also says that the group is finitely
+    generated and not hyperlinear, which was not asked.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Separate AI agents checked the written proof and found it correct. The formal proof goes another
+    way than the written one at one point (it does not cut at the spectrum of the central element) and
+    stands on its own. Another AI agent, who had not seen the proof, compared the formal statement with
+    the sentence of Kielak and Sun, their definition of locally indicable and Pestov's Theorems 3.5 and
+    3.6, and found that it matches. No human expert has reviewed this work.
+
+alignment:
+  namespace: LocallyIndicableNonsofic
+  statements:
+    - source: Kielak and Sun, Math. Ann. 390 (2024), Introduction, after Corollary 1.3
+      lean: LocallyIndicableNonsofic.main_result
+      module: LocallyIndicableNonsofic.Challenge
+      status: "main proof compiled under Lean 4.32.0; this package has not been compiled yet"
+      note: >-
+        The theorem answers what the sentence calls unknown: locally indicable groups need not be
+        sofic.
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib. That groups can fail to be sofic is a discovery of OpenAI (August 2026),
+  and this work builds on it; the method goes back to that of OpenAI and of G. Kun and A. Thom. The
+  question is taken from D. Kielak and B. Sun.
