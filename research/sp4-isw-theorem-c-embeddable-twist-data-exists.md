@@ -10,6 +10,8 @@ distinct_from:
   scalar-twisted-bernoulli-ce-iff-twisted-group-factor-ce: that proves the Bernoulli classical layer adds no Connes-embeddability obstruction for a constant scalar twist of a residually finite group; this still asks for the surviving Maslov-twisted group factors to be Connes embeddable.
 ---
 
+**Update (2026-12-15).** `sp2g-z-full-c-star-algebra-has-llp` is refuted without this claim: Ioana (https://arxiv.org/abs/2611.36797) and, independently, Roydor (https://arxiv.org/abs/2611.31147), both unrefereed preprints, show that the full C*-algebra of every group containing `F_2 x F_2` fails the LLP (`f2xf2-full-cstar-algebra-fails-llp`). So this claim is no longer needed for that purpose. It stays open as a statement of its own.
+
 OPEN CLAIM.  There exist an ergodic p.m.p. action
 `Gamma = Sp_4(Z) ~> (X,mu)` and 2-cocycles
 `c_n in Z^2(Gamma, L^0(X,T))` such that

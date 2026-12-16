@@ -6,7 +6,7 @@ title: Some symplectic lattice Sp_2g(Z) is flexibly Hilbert-Schmidt stable
 distinct_from:
   sln-z-flexibly-hs-stable: that is flexible HS-stability of SL_n(Z), consumed through a thin co-dense HNN pair; this is flexible HS-stability of Sp_2g(Z), consumed through Deligne's universal-cover central extension by Dogon Corollary 1.9 with no auxiliary construction.
   sl3-z-weakly-ucp-stable: that is the n = 3 instance for SL_3(Z); this concerns the symplectic lattices, where pi_1(Sp_2g(R)) = Z supplies the central extension directly.
-  sp2g-z-full-c-star-algebra-has-llp: that is a lifting hypothesis, implying weak ucp-stability and possible only at g = 2 by the Siegel-Levi fence; this is the stability hypothesis itself, not fenced at g >= 3 by LLP failure.
+  sp2g-z-full-c-star-algebra-has-llp: that is a lifting hypothesis, implying weak ucp-stability and refuted for every g >= 2 (2026-12-15); this is the stability hypothesis itself, which LLP failure does not refute.
   kazhdan-hyperbolic-b2-group-flexibly-hs-stable: that asks flexible stability of a hyperbolic Kazhdan group with b_2 >= 1; this asks it of a higher-rank arithmetic lattice, which is not hyperbolic.
   infinite-hyperlinear-kazhdan-group-is-not-hs-stable: that is the Becker--Lubotzky no-go for STRICT (same-dimension) stability; this is the FLEXIBLE notion, which that theorem leaves open.
 ---
@@ -45,10 +45,11 @@ on this. The permutation version, for `g >= 5`, is `thom-sl-and-sp-over-z-flexib
   Kazhdan, so `kazhdan-weak-ucp-stability-is-flexible-stability` makes weak
   ucp-stability exactly full flexible stability.
 - **Lifting routes.**  LLP of `C^*(Sp_(2g)(Z))` would suffice through
-  `llp-implies-weak-ucp-stability`, but by the Siegel-Levi fence in
-  `sp2g-z-full-c-star-algebra-has-llp` it is impossible for `g >= 3`, and
+  `llp-implies-weak-ucp-stability`, but it
+  fails for every `g >= 2` (`symplectic-lattice-full-cstar-algebras-fail-llp`,
+  which rests on two unrefereed preprints of November 2026), and
   the global LP fails for all `g >= 2` (Ioana--Spaas--Wiersma Example
-  1.3(i)).  Failure of LP or LLP does not refute stability, so for `g >= 3`
+  1.3(i)).  Failure of LP or LLP does not refute stability, so
   only a direct correction theorem remains.
 - **Twisted-sector obstruction (proved).**
   `sp2g-flexible-stability-forces-twisted-non-ce`: stability forces every

@@ -99,7 +99,12 @@ all `GL_n(ℚ)` should be compared with [Mikaelian's earlier announcement of exp
 overgroups, §1.4](https://arxiv.org/html/2507.04347v8); we do not claim the first
 explicit overgroup. The Titz–Witzel lattice PBH examples already occur in
 [Le Bars–Leibtag–Vigdorovich](https://arxiv.org/html/2609.17129v1).
-The general BH conjecture remains open.
+The general BH conjecture was open when these results were written. On
+September 23, 2026 OpenAI released a [preprint](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026)
+with a proof of the conjecture and of its permutational form. It is not
+refereed. OpenAI supplies a Lean proof, which we have not built. If the preprint
+is right, the BH and PBH embeddings in the table are special cases of it.
+[What was checked here](research/boone-higman-conjecture.md).
 
 The [September 20 Cairn integration](research/artifacts/boone-higman-cairn-integration-2026-09-20.md)
 adds two proposed developments: a perfect finitely presented decidable group

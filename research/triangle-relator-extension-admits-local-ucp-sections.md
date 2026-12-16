@@ -14,6 +14,8 @@ distinct_from:
   operator-system-face-colimit-need-not-have-concrete-group-order: that disproves a formal face-colimit identification already for the two-axis cross in Z^2; this asks whether the concrete triangle nevertheless has locally liftable matrix order by a nonformal balancing construction.
 ---
 
+**Update (2026-12-15).** Ioana (https://arxiv.org/abs/2611.36797) and, independently, Roydor (https://arxiv.org/abs/2611.31147), both unrefereed preprints, show that the full C*-algebra of every group containing `F_2 x F_2` fails the LLP (`f2xf2-full-cstar-algebra-fails-llp`). The splitting asked for here is equivalent to the LLP of `C*(Lambda)`, so it is impossible for a lattice `Lambda` that contains `F_2 x F_2`. It is not recorded here whether these lattices do; that has to be checked first.
+
 OPEN CLAIM.  There is an infinite finitely presented simple Kazhdan
 group `Lambda` as supplied by `simple-kazhdan-kac-moody-lattices-exist`
 (e.g. `Lambda_(2,4,6)(q)`, `q > 1764^3`) together with a

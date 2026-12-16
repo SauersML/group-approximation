@@ -9,6 +9,8 @@ distinct_from:
   no-published-unconditional-codense-stable-host: that records fences against stable co-dense hosts (LERF, amenable quotients); this is a fence-removal theorem on the lifting side, for a different candidate class and a different hypothesis type.
 ---
 
+**Update (2026-12-15).** The theorem is unchanged, but the sentences below that say that no known method decides the LLP for these lattices date from August 2026. Ioana (https://arxiv.org/abs/2611.36797) and, independently, Roydor (https://arxiv.org/abs/2611.31147), both unrefereed preprints, show that the full C*-algebra of every group containing `F_2 x F_2` fails the LLP (`f2xf2-full-cstar-algebra-fails-llp`). The theorem does not exclude `F_2 x F_2` as a subgroup, and it is not recorded here whether the simple Kazhdan Kac--Moody lattices contain it.
+
 **THEOREM.**  Let `Lambda` be a group acting properly, factor-preservingly
 and cellularly on a product `X_+ x X_-` of two locally finite, COMPLETE
 CAT(0) polyhedral complexes each with finitely many isometry types of

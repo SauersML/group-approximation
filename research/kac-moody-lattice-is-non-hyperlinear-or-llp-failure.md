@@ -8,6 +8,8 @@ distinct_from:
   simple-kazhdan-kac-moody-lattices-exist: that is the existence of the groups; this is what the programme's theorems say about each of them.
 ---
 
+**Update (2026-12-15).** The dichotomy is unchanged. Ioana (https://arxiv.org/abs/2611.36797) and, independently, Roydor (https://arxiv.org/abs/2611.31147), both unrefereed preprints, show that the full C*-algebra of every group containing `F_2 x F_2` fails the LLP (`f2xf2-full-cstar-algebra-fails-llp`). If `Lambda` contains `F_2 x F_2`, then the LLP fails for this reason, and the dichotomy says nothing about whether `Lambda` is hyperlinear. It is not recorded here whether it does. The remarks below on what is published date from August 2026.
+
 **THEOREM.**  Let `Lambda` be any group as in
 `simple-kazhdan-kac-moody-lattices-exist` (e.g. `Lambda_(2,4,6)(q)`,
 `q > 1764^3`).  Then exactly one of the following holds:

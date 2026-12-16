@@ -8,8 +8,10 @@ artifacts:
 distinct_from:
   braid-prefix-label-space-has-no-ucp-expectation: that rules out one linear label-averaging projection on the six-prefix braid Gram space; this applies to every liftable complete-order model of the entire canonical generator system.
   fixed-chevalley-prefix-grams-give-only-tracial-positivity: that locates the failure at growing matrix levels; this explains why standard finite-dimensional coproduct, null-quotient, and retract constructions cannot bypass that failure.
-  sp4-mod3-twisted-fibres-have-llp: that is the still-open full-algebra property; this proves that the proposed generic finite operator-system models would already imply it, not that LLP holds.
+  sp4-mod3-twisted-fibres-have-llp: that is the full-algebra property, refuted on 2026-12-15 by sp4-mod3-twisted-fibres-fail-llp; this proves that the proposed generic finite operator-system models would already imply it, not that LLP holds.
 ---
+
+**Update (2026-12-15).** `sp4-mod3-twisted-fibres-have-llp` is refuted (`sp4-mod3-twisted-fibres-fail-llp`, from the preprints of Ioana and Roydor on `F_2 x F_2`). So by item 2 the system `S_alpha` does not have the lifting property, and none of the models in item 3 exists.
 
 **ESTABLISHED.** Let
 

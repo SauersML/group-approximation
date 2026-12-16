@@ -2,7 +2,7 @@
 rg: 2
 id: km-lattices-escape-all-published-llp-refutations
 kind: claim
-title: Every published mechanism for refuting the local lifting property is vacuous at the simple Kazhdan Kac-Moody lattices
+title: Every mechanism published by 23 August 2026 for refuting the local lifting property is vacuous at the simple Kazhdan Kac-Moody lattices
 artifacts:
   - research/artifacts/isw-ddjmo-cr-cohomology-sources-2026-08-21.md
   - research/artifacts/km-lattice-cohomology-and-lp-fork-2026-08-23.md
@@ -11,6 +11,8 @@ distinct_from:
   kac-moody-lattice-is-non-hyperlinear-or-llp-failure: that is the forced-witness dichotomy; this is the evidence audit showing the LLP-failure branch has no known proof mechanism, sharpening the stakes of the dichotomy without deciding it.
   compact-hyperbolic-km-lattices-fail-lp: that pursues the LP (global-splitting) failure through Corollary E's surviving clause; this documents that no such pursuit can reach the LLP.
 ---
+
+**Update (2026-12-15).** This audit covers what was published by 23 August 2026. Ioana (https://arxiv.org/abs/2611.36797) and, independently, Roydor (https://arxiv.org/abs/2611.31147), both unrefereed preprints, show that the full C*-algebra of every group containing `F_2 x F_2` fails the LLP (`f2xf2-full-cstar-algebra-fails-llp`). That mechanism is not covered here: it is not recorded whether these lattices contain `F_2 x F_2`. If one does, its full C*-algebra fails the LLP.
 
 **THEOREM (established; proof in
 `km-llp-refutation-vacuity-proof`).**  Let `Lambda` be a simple

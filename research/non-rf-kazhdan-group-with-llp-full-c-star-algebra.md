@@ -10,6 +10,8 @@ distinct_from:
   no-published-unconditional-codense-stable-host: that records that no published stable host with a co-dense Kazhdan subgroup exists; this is a different hypothesis type (LLP) on a different class (non-RF Kazhdan groups) and needs no subgroup structure at all.
 ---
 
+**Update (2026-12-15).** Ioana (https://arxiv.org/abs/2611.36797) and, independently, Roydor (https://arxiv.org/abs/2611.31147), both unrefereed preprints, show that the full C*-algebra of every group containing `F_2 x F_2` fails the LLP (`f2xf2-full-cstar-algebra-fails-llp`). So a candidate must not contain `F_2 x F_2`. This excludes the second candidate below, the Deligne lattice, and Deligne's finite covers: in the universal cover of `Sp_4(R)` the two factors of `SL_2(Z) x SL_2(Z)` still have commuting preimages, and free subgroups lift. It also excludes the unit group of the binary Leavitt algebra (`leavitt-llp-permanence-fence`). The five simple Titz--Witzel groups contain `F_2 x F_2` too, given the preprint of Titz Mite and Witzel; the proof is reviewed but not yet on `main` (2026-12-15). So they are excluded as well, if one of the two LLP preprints is right. For the Kac--Moody candidates it is not recorded here whether they contain `F_2 x F_2`; that has to be checked first. The sentences below that say that no published mechanism reaches a candidate were written in August 2026. The claim stays open, and `non-hyperlinear-from-llp-non-rf-kazhdan` remains a valid implication.
+
 OPEN CLAIM.  There is a finitely generated group `Gamma` with Kazhdan's
 property (T), not residually finite, such that `C^*(Gamma)` has
 Kirchberg's local lifting property.
@@ -132,7 +134,9 @@ a sweeping extension of Ioana--Spaas--Wiersma.
 - **NEW SHARPEST CANDIDATES (2026-08-22): the Titz--Witzel simple CAT(0)
   Kazhdan lattices** (`titz-witzel-simple-kazhdan-cat0-lattices-exist`,
   arXiv:2509.05054v2, source-verified).  Torsion-free, finitely
-  presented (15 generators / 24 short relations at `q = 2`), simple,
+  presented, simple (corrected 2026-12-15: the presentation with 15 generators
+  and 24 relations at `q = 2`, given here before, is that of an extension by a
+  group of order 2, which has torsion and is not simple),
   uniform on single exotic `C~_2`-buildings.  Sharper than the
   Kac--Moody candidates on every differing axis: the LP question is
   DECIDED (fails, `titz-witzel-lattices-fail-lp`, via the free cocompact

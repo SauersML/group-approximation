@@ -8,6 +8,8 @@ distinct_from:
   llp-implies-weak-ucp-stability: that is a general group-level consequence of LLP; this is the exact strictly weaker lifting assertion needed for the two nontrivial projective sectors.
 ---
 
+**Update (2026-12-15).** The LLP of `A_alpha` is refuted (`sp4-mod3-twisted-fibres-fail-llp`), so the way through full LLP listed below is closed. By `maslov-generator-complete-order-model-is-llp-strength` the canonical generator system then has no lifting property, so the ways through a liftable complete-order model are closed too. The claim itself is weaker than LLP and is not refuted by this; it stays open.
+
 Let `A_alpha = C^*(Sp_4(Z);alpha)` for a nontrivial mod-three Deligne
 multiplier, and let `u_s` be its canonical unitaries for a fixed finite
 generating set.  Given any star-homomorphism

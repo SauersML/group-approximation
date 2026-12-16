@@ -10,6 +10,8 @@ distinct_from:
   non-rf-kazhdan-group-with-llp-full-c-star-algebra: that targets the full group algebra of a non-RF Kazhdan group; this needs neither the full norm nor a Kazhdan or residual hypothesis.
 ---
 
+**Update (2026-12-15).** Ioana (https://arxiv.org/abs/2611.36797) and, independently, Roydor (https://arxiv.org/abs/2611.31147), both unrefereed preprints, show that the full C*-algebra of every group containing `F_2 x F_2` fails the LLP (`f2xf2-full-cstar-algebra-fails-llp`). LP of the system below implies the LLP of `C^*_pi(G)`. So if `C^*_pi(G)` is the full group C*-algebra, `G` must not contain `F_2 x F_2`. For other completions the theorem says nothing.
+
 **OPEN CLAIM.**  Give an explicit finitely generated group `G`, an explicit
 unitary representation `pi`, and a finite generating tuple such that
 

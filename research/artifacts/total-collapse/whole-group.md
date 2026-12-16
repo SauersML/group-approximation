@@ -1,5 +1,7 @@
 # One finite test for all unitarily invariant norms
 
+**Note, 2026-12-15.** Superseded for finitely generated groups by [finite-collapse.md](finite-collapse.md), which proves the direction left open here. The tensor-power paragraph after (1) is still used by [absorption-audit.md](absorption-audit.md).
+
 **Proposed equivalence, with one stronger direction unresolved.** For every finitely generated group G, (1) and (3) are equivalent. Item (2) implies both; its converse at arbitrarily small scales remains open here:
 
 1. Every homomorphism from G to any normalized Hilbert–Schmidt metric ultraproduct of finite unitary groups is trivial. Equivalently G has no nontrivial hyperlinear quotient.
