@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 880" font-family="Helvetica, Arial, sans-serif">
+<title>What is left: eight questions and the cells that hang on them</title>
+<rect width="1100" height="880" fill="#ffffff"/>
+<defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f6fb5"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3f8f5f"/></marker>
+</defs>
+<rect x="40.0" y="75.0" width="300.0" height="72.0" fill="#dbeafe" stroke="#1f6fb5" stroke-width="2" rx="8"/>
+<text x="62.0" y="120.0" font-size="26" fill="#1f6fb5" text-anchor="middle" font-weight="bold">B</text>
+<text x="82.0" y="106.0" font-size="15.5" fill="#1f2328" text-anchor="start" font-weight="bold">Do the great lattices</text>
+<text x="82.0" y="126.0" font-size="15.5" fill="#1f2328" text-anchor="start" font-weight="bold">forgive small mistakes?</text>
+<rect x="430.0" y="75.0" width="250.0" height="72.0" fill="#dbeafe" stroke="#1f6fb5" stroke-width="2" rx="8"/>
+<text x="452.0" y="120.0" font-size="26" fill="#1f6fb5" text-anchor="middle" font-weight="bold">A</text>
+<text x="472.0" y="106.0" font-size="15.5" fill="#1f2328" text-anchor="start" font-weight="bold">Can a finite hidden</text>
+<text x="472.0" y="126.0" font-size="15.5" fill="#1f2328" text-anchor="start" font-weight="bold">part spoil a group?</text>
+<rect x="780.0" y="62.0" width="290.0" height="62.0" fill="#ffffff" stroke="#57606a" stroke-width="1.5" rx="4"/>
+<text x="925.0" y="89.0" font-size="14" fill="#1f2328" text-anchor="middle">six cells for “hyperlinear”: same bare</text>
+<text x="925.0" y="107.0" font-size="14" fill="#1f2328" text-anchor="middle">drawing, same orbits, same large shape, ...</text>
+<rect x="780.0" y="150.0" width="290.0" height="62.0" fill="#ffffff" stroke="#57606a" stroke-width="1.5" rx="4"/>
+<text x="925.0" y="177.0" font-size="14" fill="#1f2328" text-anchor="middle">some Sp(2g,Z) has a finite central</text>
+<text x="925.0" y="195.0" font-size="14" fill="#1f2328" text-anchor="middle">extension that is not MF</text>
+<line x1="340.0" y1="111.0" x2="424.0" y2="111.0" stroke="#1f6fb5" stroke-width="2.5" marker-end="url(#b)"/>
+<rect x="369.0" y="89.0" width="26.0" height="19.0" fill="#ffffff" stroke="none" stroke-width="1.5" rx="0"/>
+<text x="382.0" y="104.0" font-size="15" fill="#1f6fb5" text-anchor="middle" font-weight="bold">1</text>
+<line x1="680.0" y1="100.0" x2="774.0" y2="92.0" stroke="#1f6fb5" stroke-width="2.5" marker-end="url(#b)"/>
+<rect x="714.0" y="73.0" width="26.0" height="19.0" fill="#ffffff" stroke="none" stroke-width="1.5" rx="0"/>
+<text x="727.0" y="88.0" font-size="15" fill="#1f6fb5" text-anchor="middle" font-weight="bold">2</text>
+<line x1="680.0" y1="128.0" x2="774.0" y2="172.0" stroke="#1f6fb5" stroke-width="2.5" marker-end="url(#b)"/>
+<rect x="717.0" y="130.0" width="26.0" height="19.0" fill="#ffffff" stroke="none" stroke-width="1.5" rx="0"/>
+<text x="730.0" y="145.0" font-size="15" fill="#1f6fb5" text-anchor="middle" font-weight="bold">3</text>
+<path d="M190 75 C 240 12, 700 10, 860 56" fill="none" stroke="#1f6fb5" stroke-width="2.5" marker-end="url(#b)"/>
+<rect x="507.0" y="14.0" width="26.0" height="19.0" fill="#ffffff" stroke="none" stroke-width="1.5" rx="0"/>
+<text x="520.0" y="29.0" font-size="15" fill="#1f6fb5" text-anchor="middle" font-weight="bold">4</text>
+<text x="620.0" y="14.0" font-size="13" fill="#57606a" text-anchor="middle">five of the six</text>
+<rect x="430.0" y="200.0" width="250.0" height="52.0" fill="#ffffff" stroke="#57606a" stroke-width="1.5" rx="4"/>
+<text x="555.0" y="222.0" font-size="14" fill="#1f2328" text-anchor="middle">SL₃(Z) has an action</text>
+<text x="555.0" y="240.0" font-size="14" fill="#1f2328" text-anchor="middle">that is not sofic</text>
+<line x1="290.0" y1="147.0" x2="424.0" y2="220.0" stroke="#1f6fb5" stroke-width="2.5" marker-end="url(#b)"/>
+<rect x="355.0" y="170.0" width="26.0" height="19.0" fill="#ffffff" stroke="none" stroke-width="1.5" rx="0"/>
+<text x="368.0" y="185.0" font-size="15" fill="#1f6fb5" text-anchor="middle" font-weight="bold">5</text>
+<rect x="430.0" y="300.0" width="250.0" height="62.0" fill="#ffffff" stroke="#57606a" stroke-width="1.5" rx="4"/>
+<text x="555.0" y="327.0" font-size="14" fill="#1f2328" text-anchor="middle">Deligne’s extensions of Sp(2g,Z),</text>
+<text x="555.0" y="345.0" font-size="14" fill="#1f2328" text-anchor="middle">g = 2, 3, 4, are not sofic</text>
+<line x1="230.0" y1="147.0" x2="424.0" y2="312.0" stroke="#c2410c" stroke-width="2.5" marker-end="url(#o)" stroke-dasharray="7 6"/>
+<rect x="321.0" y="230.0" width="26.0" height="19.0" fill="#ffffff" stroke="none" stroke-width="1.5" rx="0"/>
+<text x="334.0" y="245.0" font-size="15" fill="#c2410c" text-anchor="middle" font-weight="bold">10</text>
+<rect x="40.0" y="300.0" width="260.0" height="72.0" fill="#dbeafe" stroke="#1f6fb5" stroke-width="2" rx="8"/>
+<text x="62.0" y="345.0" font-size="26" fill="#1f6fb5" text-anchor="middle" font-weight="bold">H</text>
+<text x="82.0" y="331.0" font-size="15.5" fill="#1f2328" text-anchor="start" font-weight="bold">Which Lie groups</text>
+<text x="82.0" y="351.0" font-size="15.5" fill="#1f2328" text-anchor="start" font-weight="bold">can be imitated?</text>
+<line x1="120.0" y1="147.0" x2="120.0" y2="294.0" stroke="#1f6fb5" stroke-width="2.5" marker-end="url(#b)"/>
+<rect x="107.0" y="212.0" width="26.0" height="19.0" fill="#ffffff" stroke="none" stroke-width="1.5" rx="0"/>
+<text x="120.0" y="227.0" font-size="15" fill="#1f6fb5" text-anchor="middle" font-weight="bold">9</text>
+<line x1="430.0" y1="345.0" x2="306.0" y2="345.0" stroke="#1f6fb5" stroke-width="2.5" marker-end="url(#b)"/>
+<rect x="355.0" y="324.0" width="26.0" height="19.0" fill="#ffffff" stroke="none" stroke-width="1.5" rx="0"/>
+<text x="368.0" y="339.0" font-size="15" fill="#1f6fb5" text-anchor="middle" font-weight="bold">11</text>
+<line x1="40.0" y1="415.0" x2="1070.0" y2="415.0" stroke="#d0d7de" stroke-width="1"/>
+<rect x="40.0" y="455.0" width="250.0" height="72.0" fill="#ffffff" stroke="#57606a" stroke-width="1.5" rx="4"/>
+<text x="165.0" y="478.0" font-size="14" fill="#1f2328" text-anchor="middle">a hyperbolic group that is not</text>
+<text x="165.0" y="496.0" font-size="14" fill="#1f2328" text-anchor="middle">residually finite forgives</text>
+<text x="165.0" y="514.0" font-size="14" fill="#1f2328" text-anchor="middle">small mistakes</text>
+<rect x="400.0" y="455.0" width="280.0" height="72.0" fill="#dbeafe" stroke="#1f6fb5" stroke-width="2" rx="8"/>
+<text x="422.0" y="500.0" font-size="26" fill="#1f6fb5" text-anchor="middle" font-weight="bold">C</text>
+<text x="442.0" y="486.0" font-size="15.5" fill="#1f2328" text-anchor="start" font-weight="bold">Can matrices imitate</text>
+<text x="442.0" y="506.0" font-size="15.5" fill="#1f2328" text-anchor="start" font-weight="bold">every hyperbolic group?</text>
+<line x1="296.0" y1="491.0" x2="394.0" y2="491.0" stroke="#1f6fb5" stroke-width="2.5" marker-end="url(#b)" marker-start="url(#b)"/>
+<rect x="332.0" y="467.0" width="26.0" height="19.0" fill="#ffffff" stroke="none" stroke-width="1.5" rx="0"/>
+<text x="345.0" y="482.0" font-size="15" fill="#1f6fb5" text-anchor="middle" font-weight="bold">6</text>
+<rect x="780.0" y="440.0" width="290.0" height="62.0" fill="#ffffff" stroke="#57606a" stroke-width="1.5" rx="4"/>
+<text x="925.0" y="467.0" font-size="14" fill="#1f2328" text-anchor="middle">bad groups with a law, with finite orders</text>
+<text x="925.0" y="485.0" font-size="14" fill="#1f2328" text-anchor="middle">only, without free subgroups: three cells</text>
+<rect x="780.0" y="528.0" width="290.0" height="44.0" fill="#ffffff" stroke="#57606a" stroke-width="1.5" rx="4"/>
+<text x="925.0" y="555.0" font-size="14" fill="#1f2328" text-anchor="middle">a free Burnside group is bad</text>
+<line x1="680.0" y1="478.0" x2="774.0" y2="471.0" stroke="#1f6fb5" stroke-width="2.5" marker-end="url(#b)"/>
+<rect x="714.0" y="453.0" width="26.0" height="19.0" fill="#ffffff" stroke="none" stroke-width="1.5" rx="0"/>
+<text x="727.0" y="468.0" font-size="15" fill="#1f6fb5" text-anchor="middle" font-weight="bold">8</text>
+<line x1="780.0" y1="548.0" x2="686.0" y2="512.0" stroke="#1f6fb5" stroke-width="2.5" marker-end="url(#b)"/>
+<rect x="720.0" y="508.0" width="26.0" height="19.0" fill="#ffffff" stroke="none" stroke-width="1.5" rx="0"/>
+<text x="733.0" y="523.0" font-size="15" fill="#1f6fb5" text-anchor="middle" font-weight="bold">7</text>
+<line x1="40.0" y1="610.0" x2="1070.0" y2="610.0" stroke="#d0d7de" stroke-width="1"/>
+<rect x="40.0" y="640.0" width="250.0" height="72.0" fill="#dbeafe" stroke="#1f6fb5" stroke-width="2" rx="8"/>
+<text x="62.0" y="685.0" font-size="26" fill="#1f6fb5" text-anchor="middle" font-weight="bold">D</text>
+<text x="82.0" y="671.0" font-size="15.5" fill="#1f2328" text-anchor="start" font-weight="bold">Is a proper action on</text>
+<text x="82.0" y="691.0" font-size="15.5" fill="#1f2328" text-anchor="start" font-weight="bold">Hilbert space enough?</text>
+<rect x="320.0" y="640.0" width="230.0" height="72.0" fill="#dbeafe" stroke="#1f6fb5" stroke-width="2" rx="8"/>
+<text x="342.0" y="685.0" font-size="26" fill="#1f6fb5" text-anchor="middle" font-weight="bold">E</text>
+<text x="362.0" y="671.0" font-size="15.5" fill="#1f2328" text-anchor="start" font-weight="bold">Does a two-sided</text>
+<text x="362.0" y="691.0" font-size="15.5" fill="#1f2328" text-anchor="start" font-weight="bold">order protect?</text>
+<rect x="580.0" y="640.0" width="250.0" height="72.0" fill="#dbeafe" stroke="#1f6fb5" stroke-width="2" rx="8"/>
+<text x="602.0" y="685.0" font-size="26" fill="#1f6fb5" text-anchor="middle" font-weight="bold">F</text>
+<text x="622.0" y="671.0" font-size="15.5" fill="#1f2328" text-anchor="start" font-weight="bold">Can finite groups</text>
+<text x="622.0" y="691.0" font-size="15.5" fill="#1f2328" text-anchor="start" font-weight="bold">imitate everything?</text>
+<rect x="860.0" y="640.0" width="210.0" height="72.0" fill="#dbeafe" stroke="#1f6fb5" stroke-width="2" rx="8"/>
+<text x="882.0" y="685.0" font-size="26" fill="#1f6fb5" text-anchor="middle" font-weight="bold">G</text>
+<text x="902.0" y="671.0" font-size="15.5" fill="#1f2328" text-anchor="start" font-weight="bold">Who can</text>
+<text x="902.0" y="691.0" font-size="15.5" fill="#1f2328" text-anchor="start" font-weight="bold">count?</text>
+<rect x="40.0" y="775.0" width="118.0" height="62.0" fill="#ffffff" stroke="#57606a" stroke-width="1.5" rx="4"/>
+<text x="99.0" y="802.0" font-size="14" fill="#1f2328" text-anchor="middle">lattices in</text>
+<text x="99.0" y="820.0" font-size="14" fill="#1f2328" text-anchor="middle">two trees</text>
+<rect x="172.0" y="775.0" width="118.0" height="62.0" fill="#ffffff" stroke="#57606a" stroke-width="1.5" rx="4"/>
+<text x="231.0" y="802.0" font-size="14" fill="#1f2328" text-anchor="middle">V is</text>
+<text x="231.0" y="820.0" font-size="14" fill="#1f2328" text-anchor="middle">not MF</text>
+<line x1="110.0" y1="712.0" x2="100.0" y2="769.0" stroke="#1f6fb5" stroke-width="2.5" marker-end="url(#b)"/>
+<rect x="71.0" y="729.0" width="26.0" height="19.0" fill="#ffffff" stroke="none" stroke-width="1.5" rx="0"/>
+<text x="84.0" y="744.0" font-size="15" fill="#1f6fb5" text-anchor="middle" font-weight="bold">12</text>
+<line x1="230.0" y1="775.0" x2="216.0" y2="718.0" stroke="#1f6fb5" stroke-width="2.5" marker-end="url(#b)"/>
+<rect x="233.0" y="735.0" width="26.0" height="19.0" fill="#ffffff" stroke="none" stroke-width="1.5" rx="0"/>
+<text x="246.0" y="750.0" font-size="15" fill="#1f6fb5" text-anchor="middle" font-weight="bold">13</text>
+<rect x="320.0" y="775.0" width="230.0" height="62.0" fill="#ffffff" stroke="#57606a" stroke-width="1.5" rx="4"/>
+<text x="435.0" y="802.0" font-size="14" fill="#1f2328" text-anchor="middle">maps of the line with finitely</text>
+<text x="435.0" y="820.0" font-size="14" fill="#1f2328" text-anchor="middle">many linear or projective pieces</text>
+<line x1="435.0" y1="712.0" x2="435.0" y2="769.0" stroke="#1f6fb5" stroke-width="2.5" marker-end="url(#b)"/>
+<rect x="442.0" y="731.0" width="26.0" height="19.0" fill="#ffffff" stroke="none" stroke-width="1.5" rx="0"/>
+<text x="455.0" y="746.0" font-size="15" fill="#1f6fb5" text-anchor="middle" font-weight="bold">14</text>
+<rect x="580.0" y="775.0" width="250.0" height="62.0" fill="#ffffff" stroke="#57606a" stroke-width="1.5" rx="4"/>
+<text x="705.0" y="802.0" font-size="14" fill="#1f2328" text-anchor="middle">Is every hyperlinear group</text>
+<text x="705.0" y="820.0" font-size="14" fill="#1f2328" text-anchor="middle">weakly sofic? Every MF group?</text>
+<line x1="705.0" y1="775.0" x2="705.0" y2="718.0" stroke="#1f6fb5" stroke-width="2.5" marker-end="url(#b)"/>
+<rect x="712.0" y="735.0" width="26.0" height="19.0" fill="#ffffff" stroke="none" stroke-width="1.5" rx="0"/>
+<text x="725.0" y="750.0" font-size="15" fill="#1f6fb5" text-anchor="middle" font-weight="bold">15</text>
+<rect x="860.0" y="775.0" width="210.0" height="62.0" fill="#ffffff" stroke="#57606a" stroke-width="1.5" rx="4"/>
+<text x="965.0" y="802.0" font-size="14" fill="#1f2328" text-anchor="middle">hyperlinear, MF, weakly</text>
+<text x="965.0" y="820.0" font-size="14" fill="#1f2328" text-anchor="middle">sofic, linear sofic</text>
+<line x1="965.0" y1="712.0" x2="965.0" y2="775.0" stroke="#57606a" stroke-width="1.5"/>
+<line x1="880.0" y1="640.0" x2="650.0" y2="532.0" stroke="#1f6fb5" stroke-width="2.5" marker-end="url(#b)"/>
+<rect x="722.0" y="571.0" width="26.0" height="19.0" fill="#ffffff" stroke="none" stroke-width="1.5" rx="0"/>
+<text x="735.0" y="586.0" font-size="15" fill="#1f6fb5" text-anchor="middle" font-weight="bold">16</text>
+<text x="555.0" y="866.0" font-size="14" fill="#57606a" text-anchor="middle">Solid: proved, here or on the linked page.  Dashed: not proved.  “Bad”: not hyperlinear.</text>
+</svg>

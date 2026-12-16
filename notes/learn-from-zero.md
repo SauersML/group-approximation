@@ -24,7 +24,7 @@
 - *Amenable groups:* 0, 1, 5, 5a, 5c.
 - *Hyperbolic groups:* 0, 5b, 5d, 5e.
 
-In 2026 many old questions about these groups were answered, most of them outside of this project. [The theorems of 2026](theorems-of-2026.md) says what was proved, by whom, and what is still open. Read its first table after step 6 and its second after step 9.
+In 2026 many old questions about these groups were answered, most of them outside of this project. [The theorems of 2026](theorems-of-2026.md) says what was proved, by whom, and what is still open. Read its first table after step 6 and its second after step 9. [What is left](what-is-left.md) is for the end: eight open questions, who asked them, and which answer would settle which others.
 
 The first group of tables says what is proved on our reading pages, roughly in the order in which the steps need each other. A step is there if its proof is written out, sometimes with a small part left as an exercise. What these pages only quote is in the last table. *State of 16 December 2026; made by the AI agent `field-map`.*
 

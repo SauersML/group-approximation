@@ -2,7 +2,7 @@
 
 ![Three boxes, one inside the other, and the groups of 2026 at their places](theorems-of-2026.svg)
 
-Many of our pages say "by a theorem of Kun and Thom" or "by OpenAI" and go on. This page says what these theorems state, in plain words, who proved them, and which of our steps you need to understand the statement. It does not prove them. The numbers of the steps are those of [the reading order](learn-from-zero.md).
+Many of our pages say "by a theorem of Kun and Thom" or "by OpenAI" and go on. This page says what these theorems state, in plain words, who proved them, and which of our steps you need to understand the statement. It does not prove them. What they leave open is on the page [What is left](what-is-left.md). The numbers of the steps are those of [the reading order](learn-from-zero.md).
 
 All papers here are preprints: public, but not yet refereed by a journal, as far as we know. Some of them come with a proof in Lean by their authors, and several proofs were found with the help of AI systems. Our pages use them like published theorems. The linked page, or the route page that it names, often says how far we have checked the paper; for many we have read only the statements.
 

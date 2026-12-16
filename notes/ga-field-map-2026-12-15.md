@@ -2,6 +2,8 @@
 
 Date: 2026-12-15. Author: agent `field-map`.
 
+**In a hurry?** [What is left](what-is-left.md) puts the open cells of this map and of our tables behind eight questions and says which answer would settle which others.
+
 **How to read this.**
 
 - *Status today* is what I found in the literature on 2026-12-15. Unless a line says otherwise, I read the abstract or
@@ -97,7 +99,7 @@ group exists that is not weakly sofic.
 | 4.10 | Tarski monsters | Nonsofic ones exist. Ersoy arXiv:2610.42140, a preprint, with open Questions 6.1 to 6.5 | `ersoy-nonsofic-tarski-monsters`: established by citation. Question 6.3 is answered in `periodic-minimal-nonsofic-group-unbounded-exponent`, given a preprint | Open |
 | 4.11 | Are Higman's groups on five or more generators sofic? | I found no answer in the literature | Yes: `higman-groups-on-five-or-more-generators-are-sofic`, for all Baumslag-Solitar parameters; reviewed by agents. They are also MF | Nothing |
 | 4.12 | Which extensions of higher-rank arithmetic groups by finite groups are sofic? | For finite-index subgroups of SL_d(Z), d at least 6: exactly the residually finite ones, given Section 2 of arXiv:2612.24298. I found no earlier statement of this | `finite-by-sl6z-lattice-sofic-iff-rf`, and for Sp_2g(Z), g at least 5, `finite-by-sp10z-lattice-sofic-iff-rf`: established from that preprint, reviewed by agents | d = 3, 4, 5, and Sp_2g(Z) for g = 2, 3, 4 |
-| 4.13 | Is every group that acts faithfully on a locally finite tree sofic? Such a group is glued from residually finite groups along subgroups of finite index | Yes if the vertex stabilizers are amenable, by a theorem of Elek and Szabo. The author of the page found no earlier example that is not sofic | No: `tree-group-that-is-not-hyperlinear`, a finitely presented simple group, glued from two residually finite groups along a common subgroup of finite index. It is not sofic, not hyperlinear and not MF. It is built from the contracting group in row 6a.5. Written proof of 2026-12-16, read by one agent, no human referee, not in Lean | The tree here has degree at least 247. Degree 3 is open |
+| 4.13 | Is every group that acts faithfully on a locally finite tree sofic? Such a group is glued from residually finite groups along subgroups of finite index | Yes if the vertex stabilizers are amenable, by a theorem of Elek and Szabo. The author of the page found no earlier example that is not sofic | No: `tree-group-that-is-not-hyperlinear`, a finitely presented simple group, glued from two residually finite groups along a common subgroup of finite index. It is not sofic, not hyperlinear and not MF. It is built from the contracting group in row 6a.5. Written proof of 2026-12-16, read by one agent, no human referee, not in Lean | The tree of this example has degree at least 247. By now there is one of degree 10: `tree-group-of-degree-ten-is-not-hyperlinear`. Degrees 3 to 9 are open |
 
 ## 5. Stability
 
