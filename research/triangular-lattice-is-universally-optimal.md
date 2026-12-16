@@ -13,6 +13,8 @@ different points of `P` in this disc, divided by the number of points in the dis
 
 A second paper treats the planar Coulomb case: the renormalized energy of Sandier and Serfaty is least for the triangular lattice.
 
+Another proof of the statement above, with smaller finite systems of equations, is OpenAI, [*An atomic certificate for triangular-lattice universal optimality*](https://github.com/openai/math/tree/main/preprints/An-atomic-certificate-for-triangular-lattice-universal-optimality-September-26-2026), 26 September 2026, Theorem 1.1. OpenAI's scope page on Lean names this later paper.
+
 **The question it answers.** The planar case of the conjecture of Cohn and Kumar on universal optimality. In dimensions 8 and 24 the analogous theorem is due to Cohn, Kumar, Miller, Radchenko and Viazovska. Among lattices of covolume one in the plane the triangular lattice was known to be best (Rankin, Cassels, Ennola and Diananda for inverse powers; Montgomery for Gaussians).
 
 **What it gives us.** No page of ours uses the theorem yet.
