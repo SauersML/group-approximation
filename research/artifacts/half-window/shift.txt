@@ -1,0 +1,28 @@
+case 1 A: best 2.625000  bound 3  ok   area 42 rest 10 w 16 seen 16 of n*n=64
+   lo 0 1 1 5 5 5 5 5 5 5 5 13 13 13 13 13
+   hi 5 5 5 5 5 5 5 9 9 9 9 15 15 16 16 16
+case 1 B: best 1.000000  bound 1  ok   area 48 rest 24 w 24 seen 24 of n*n=64
+   lo 0 0 0 0 0 0 0 0 0 0 16 16 16 16 16 16
+   hi 0 0 0 0 0 0 0 16 16 16 16 16 16 16 16 16
+case 1 C: best 1.000000  bound 1  ok   area 48 rest 24 w 24 seen 24 of n*n=64
+   lo 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6
+   hi 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+case 2 A: best 3.500000  bound 4  ok   area 84 rest 36 w 24 seen 48 of n*n=64
+   lo 0 0 0 0 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 11 11 11 11
+   hi 4 4 4 4 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 16 16 16 16
+case 2 B: best 2.000000  bound 2  ok   area 72 rest 48 w 24 seen 48 of n*n=64
+   lo 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+   hi 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10
+case 2 C: best 1.000000  bound 1  ok   area 48 rest 32 w 16 seen 32 of n*n=64
+   lo 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+   hi 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+case 3 A: best 3.870968  bound 5  ok   area 120 rest 58 w 31 seen 93 of n*n=64
+   lo 0 0 0 0 1 4 4 4 4 4 4 5 6 7 7 7 7 11 12 13 20 21 21 21
+   hi 5 5 5 5 5 5 6 9 9 9 9 9 9 9 9 17 17 17 24 24 24 24 24 24
+case 3 B: best 1.903226  bound 3  ok   area 100 rest 59 w 31 seen 87 of n*n=64
+   lo 0 5 5 6 6 6 6 6 6 6 6 6 6 6 7 7 7 11 12 13 19 22 24 24
+   hi 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 17 17 17 22 22 22 22 24 24
+case 3 C: best 0.887097  bound 1  ok   area 63 rest 55 w 31 seen 62 of n*n=64
+   lo 0 0 0 3 3 3 3 4 4 4 4 4 7 7 7 7 7 11 12 17 18 18 18 23
+   hi 0 0 0 3 3 3 3 9 9 9 9 9 9 9 9 17 17 17 17 17 18 18 18 24
+shapes tested 35954315

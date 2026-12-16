@@ -24,6 +24,6 @@ The third part says nothing useful for large shapes, and it cannot: of the whole
 
 ## Open
 
-- Is 2m-1 the right number for all m, for shapes of which no window sees 1/2 or more? For m = 2 it is, by half-window-sees-a-third.
+- Is 2m-1 the right number for all m, for shapes of which no window sees 1/2 or more? For m = 2 it is, by half-window-sees-a-third. For every m it is if no two neighbouring inner lattice points of the big square lie in the shape, by two-m-minus-one-parts-hide-in-a-square. If none of these (m-1)² points lies in the shape, the condition on 1/2 is not needed; see hiding-in-a-box-of-any-dimension, which also treats higher dimensions. What remains is a shape that contains a segment between two neighbouring inner lattice points.
 
 Related work. Part 3 is the usual averaging over all positions of the window together with a formula for the area of a sum of two sets. We found no earlier version of the question; see the searches listed in half-window-sees-a-third, no further search was made for this page.
