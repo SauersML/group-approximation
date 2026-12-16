@@ -2,7 +2,7 @@
 
 Nothing on this page is claimed to be new. It proves two classical facts that our pages use again and again, with one house and no normal forms.
 
-![Left: one room, a copy of G, with its out-doors on the right and its in-doors on the left. Middle: rooms joined by doors form a tree, and a word without a pinch is a walk that never turns back. Right: a pinch is a walk that leaves a room through the door by which it came](rooms-and-doors.svg)
+![Left: one room, a copy of G, with its out-doors on the right and its in-doors on the left. Middle: rooms joined by doors form a tree, and a word without a pinch is a walk that never turns back. Right: a pinch is a walk that leaves a room through the door by which it came. Far right: for two groups with a common subgroup there are rooms of two kinds with common doors, and each factor leads to another door of the same room](rooms-and-doors.svg)
 
 ## The statement
 
@@ -63,7 +63,7 @@ Let `G` and `H` be groups with a common subgroup `C`, and let `P` be the group g
 
 *Proof.* Now there are two kinds of rooms, copies of `G` and copies of `H`, and the doors of a room are its sets `Cx`. To join a door `Cx` of a `G`-room to a door `Cy` of an `H`-room means to glue `cx` to `cy` for all `c` in `C`. Build the house as before. In the end each point lies in exactly one `G`-room and in exactly one `H`-room. So `G` and `H` both act on all points, and the elements of `C` act in the same way in both roles. So `P` acts. As before, the rooms form a tree, whose lines are the glued doors.
 
-A point always stands in a door. A factor from `G` that is not in `C` moves it to another door of the same `G`-room, and a factor from `H` that is not in `C` moves it to another door of the same `H`-room. Since the factors are in turn from `G` and from `H`, the point crosses in turn a `G`-room and an `H`-room. So the doors in which it stands are, one after the other, the lines of a walk that never turns back. In a tree such a walk never returns to a room, so it uses no line twice. So at the end the point stands in another door than at the start. An element of `G` or `H` other than 1 moves every point. QED
+A point always stands in a door. A factor from `G` that is not in `C` moves it to another door of the same `G`-room, and a factor from `H` that is not in `C` moves it to another door of the same `H`-room. Since the factors are in turn from `G` and from `H`, the point crosses in turn a `G`-room and an `H`-room. So the doors in which it stands are, one after the other, the lines of a walk that never turns back (the picture on the far right). In a tree such a walk never returns to a room, so it uses no line twice. So at the end the point stands in another door than at the start. An element of `G` or `H` other than 1 moves every point. QED
 
 ## Where it comes from
 

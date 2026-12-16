@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 400" font-family="Helvetica, Arial, sans-serif"><title>Close the walk</title><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f6fb5"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker></defs><rect width="1180" height="400" fill="#ffffff"/>
+<text x="170" y="32" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">The walk of a word</text>
+<path d="M52.0 190.0Q72.5 190.0 90.0 190.0" fill="none" stroke="#1f6fb5" stroke-width="3" marker-end="url(#a)"/>
+<text x="72.5" y="209" font-size="15" fill="#1f6fb5" text-anchor="middle" font-weight="bold">a</text>
+<path d="M117.0 190.0Q137.5 190.0 155.0 190.0" fill="none" stroke="#c2410c" stroke-width="3" marker-end="url(#b)"/>
+<text x="137.5" y="209" font-size="15" fill="#c2410c" text-anchor="middle" font-weight="bold">b</text>
+<path d="M223.0 190.0Q202.5 190.0 185.0 190.0" fill="none" stroke="#1f6fb5" stroke-width="3" marker-end="url(#a)"/>
+<text x="202.5" y="181" font-size="15" fill="#1f6fb5" text-anchor="middle" font-weight="bold">a</text>
+<path d="M247.0 190.0Q267.5 190.0 285.0 190.0" fill="none" stroke="#c2410c" stroke-width="3" marker-end="url(#b)"/>
+<text x="267.5" y="209" font-size="15" fill="#c2410c" text-anchor="middle" font-weight="bold">b</text>
+<circle cx="40" cy="190" r="10" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+<text x="40" y="195" font-size="13" fill="#1f2328" text-anchor="middle">o</text>
+<circle cx="105" cy="190" r="10" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+<circle cx="170" cy="190" r="10" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+<circle cx="235" cy="190" r="10" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+<circle cx="300" cy="190" r="10" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+<text x="170" y="330" font-size="15" fill="#1f2328" text-anchor="middle">b a<tspan font-size="11" dy="-6">−1</tspan><tspan dy="6" dx="4">b a, read from right to left:</tspan></text>
+<text x="170" y="352" font-size="15" fill="#1f2328" text-anchor="middle">the third step goes against its arrow.</text>
+<text x="570" y="32" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">Close it up</text>
+<path d="M452.0 190.0Q472.5 190.0 490.0 190.0" fill="none" stroke="#1f6fb5" stroke-width="3" marker-end="url(#a)"/>
+<path d="M517.0 190.0Q537.5 190.0 555.0 190.0" fill="none" stroke="#c2410c" stroke-width="3" marker-end="url(#b)"/>
+<path d="M623.0 190.0Q602.5 190.0 585.0 190.0" fill="none" stroke="#1f6fb5" stroke-width="3" marker-end="url(#a)"/>
+<path d="M647.0 190.0Q667.5 190.0 685.0 190.0" fill="none" stroke="#c2410c" stroke-width="3" marker-end="url(#b)"/>
+<path d="M498.1 180.2Q472.5 144.0 448.7 177.7" fill="none" stroke="#1f6fb5" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<path d="M576.9 180.2Q602.5 144.0 626.3 177.7" fill="none" stroke="#1f6fb5" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<path d="M693 180C666 138 734 138 708 177" fill="none" stroke="#1f6fb5" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<path d="M563.1 180.2Q537.5 144.0 513.7 177.7" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#b)"/>
+<path d="M693.1 180.2Q667.5 144.0 643.7 177.7" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#b)"/>
+<path d="M433 200C406 242 474 242 448 203" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#b)"/>
+<circle cx="440" cy="190" r="10" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+<text x="440" y="195" font-size="13" fill="#1f2328" text-anchor="middle">o</text>
+<circle cx="505" cy="190" r="10" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+<circle cx="570" cy="190" r="10" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+<circle cx="635" cy="190" r="10" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+<circle cx="700" cy="190" r="10" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+<text x="570" y="330" font-size="15" fill="#1f2328" text-anchor="middle">Dashed arrows make each letter</text>
+<text x="570" y="352" font-size="15" fill="#1f2328" text-anchor="middle">a permutation. The old walk stays.</text>
+<text x="970" y="32" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">With a subgroup</text>
+<path d="M866.0 219.6Q895.0 170.0 922.4 123.0" fill="none" stroke="#1f6fb5" stroke-width="3" marker-end="url(#a)"/>
+<text x="907.093" y="182.054" font-size="15" fill="#1f6fb5" text-anchor="middle" font-weight="bold">a</text>
+<path d="M936.0 120.4Q965.0 170.0 992.4 217.0" fill="none" stroke="#1f6fb5" stroke-width="3" marker-end="url(#a)"/>
+<text x="952.907" y="182.054" font-size="15" fill="#1f6fb5" text-anchor="middle" font-weight="bold">a</text>
+<path d="M988.0 230.0Q930.0 230.0 875.0 230.0" fill="none" stroke="#c2410c" stroke-width="3" marker-end="url(#b)"/>
+<text x="930" y="221" font-size="15" fill="#c2410c" text-anchor="middle" font-weight="bold">b</text>
+<path d="M942.0 110.0Q1007.5 110.0 1070.0 110.0" fill="none" stroke="#c2410c" stroke-width="3" marker-end="url(#b)"/>
+<text x="1007.5" y="129" font-size="15" fill="#c2410c" text-anchor="middle" font-weight="bold">b</text>
+<path d="M1010.4 224.0Q1070.2 189.7 1082.3 124.7" fill="none" stroke="#1f6fb5" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<path d="M1075.0 103.4Q861.9 -37.4 860.1 215.0" fill="none" stroke="#1f6fb5" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<path d="M869.1 237.8Q930.0 290.0 988.6 239.8" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#b)"/>
+<path d="M1074.0 105.2Q1007.5 76.0 943.7 104.0" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#b)"/>
+<circle cx="860" cy="230" r="10" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+<text x="860" y="235" font-size="13" fill="#1f2328" text-anchor="middle">o</text>
+<circle cx="930" cy="110" r="10" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+<circle cx="1000" cy="230" r="10" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+<circle cx="1085" cy="110" r="10" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+<text x="1113" y="115" font-size="15" fill="#1f2328" text-anchor="middle">wH</text>
+<text x="970" y="330" font-size="15" fill="#1f2328" text-anchor="middle">H is generated by b a a, a closed walk.</text>
+<text x="970" y="352" font-size="15" fill="#1f2328" text-anchor="middle">w = b a is not in H and ends elsewhere.</text>
+<text x="590" y="386" font-size="14" fill="#57606a" text-anchor="middle">blue: a, red: b</text>
+</svg>

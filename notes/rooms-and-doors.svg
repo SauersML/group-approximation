@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 430" font-family="Helvetica, Arial, sans-serif"><title>Rooms and doors</title><defs><marker id="g" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs><rect width="1160" height="430" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1530 430" font-family="Helvetica, Arial, sans-serif"><title>Rooms and doors</title><defs><marker id="g" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs><rect width="1530" height="430" fill="#ffffff"/>
 <text x="160" y="32" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">One room</text>
 <g opacity="1">
 <rect x="80" y="80" width="160" height="220" rx="4" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
@@ -87,4 +87,29 @@
 <text x="1102" y="183" font-size="16" fill="#15803d" text-anchor="middle" font-weight="bold">b</text>
 <text x="985" y="270" font-size="15" fill="#1f2328" text-anchor="middle">If b is in B, the point stays in its door</text>
 <text x="985" y="292" font-size="15" fill="#1f2328" text-anchor="middle">and goes back the way it came.</text>
+<text x="1350" y="32" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">Two groups</text>
+<rect x="1190" y="90" width="110" height="90" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+<text x="1208" y="114" font-size="17" fill="#57606a" text-anchor="middle">G</text>
+<rect x="1300" y="90" width="110" height="90" fill="#fef3c7" stroke="#57606a" stroke-width="1.5"/>
+<text x="1392" y="114" font-size="17" fill="#57606a" text-anchor="middle">H</text>
+<rect x="1300" y="180" width="110" height="90" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+<text x="1318" y="260" font-size="17" fill="#57606a" text-anchor="middle">G</text>
+<rect x="1410" y="180" width="110" height="90" fill="#fef3c7" stroke="#57606a" stroke-width="1.5"/>
+<text x="1502" y="260" font-size="17" fill="#57606a" text-anchor="middle">H</text>
+<rect x="1186" y="117" width="8" height="36" fill="#7c3aed"/>
+<rect x="1296" y="117" width="8" height="36" fill="#7c3aed"/>
+<rect x="1337" y="176" width="36" height="8" fill="#7c3aed"/>
+<rect x="1406" y="207" width="8" height="36" fill="#7c3aed"/>
+<rect x="1516" y="207" width="8" height="36" fill="#7c3aed"/>
+<rect x="1227" y="176" width="36" height="8" fill="#7c3aed"/>
+<rect x="1337" y="266" width="36" height="8" fill="#7c3aed"/>
+<rect x="1337" y="86" width="36" height="8" fill="#7c3aed"/>
+<path d="M1190 135L1300 135L1355 180L1404 222" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" marker-end="url(#g)"/>
+<circle cx="1190" cy="135" r="5" fill="#15803d"/>
+<circle cx="1300" cy="135" r="5" fill="#15803d"/>
+<circle cx="1355" cy="180" r="5" fill="#15803d"/>
+<text x="1350" y="318" font-size="15" fill="#1f2328" text-anchor="middle">If G and H share a subgroup C, rooms</text>
+<text x="1350" y="340" font-size="15" fill="#1f2328" text-anchor="middle">of two kinds have their doors in common.</text>
+<text x="1350" y="362" font-size="15" fill="#1f2328" text-anchor="middle">Each factor leads to another door</text>
+<text x="1350" y="384" font-size="15" fill="#1f2328" text-anchor="middle">of the same room.</text>
 </svg>
