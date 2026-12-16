@@ -8,10 +8,13 @@ distinct_from:
   contracting-group-that-is-not-amenable: "That finds the family of groups. This describes and draws their limit spaces."
   dimension-two-decides-amenability-for-marked-groups: "That computes the conformal dimension of these spaces, which decides about amenability. This is about the topology, which does not."
 artifacts:
+  - research/artifacts/ga-limit-space/levels.svg
   - research/artifacts/ga-limit-space/level-two.svg
   - research/artifacts/ga-limit-space/level-three.svg
   - research/artifacts/ga-limit-space/level-five.svg
+  - research/artifacts/ga-limit-space/open-book.svg
   - research/artifacts/ga-limit-space/draw1.py
+  - research/artifacts/ga-limit-space/draw4.py
   - research/artifacts/ga-limit-space/check.py
 ---
 
@@ -42,11 +45,13 @@ with yes-letters to the left of one fresh letter `f`, and any letters `x`, `x'` 
 2. **The Schreier graphs are pictures of it.** Let `Delta_0` be one edge, with a left end E and a right end A. To get `Delta_(n+1)`, take `d` copies of `Delta_n` and glue them along their free A-ends. In the `a` yes-pages the E-ends become the new free E-ends, in the `b` fresh pages they become the new free A-ends. Then the edges of `Delta_n` are the words of length `n`, and two words are neighbours in the Schreier graph of the group exactly if their edges have a common end. `J` is the inverse limit of the `Delta_n`.
 3. **`J` is connected, locally connected and has dimension 1. If `a, b >= 2`, then it is homeomorphic to the Menger curve.** If `a = 1` or `b = 1`, it is not.
 
-![Level two](artifacts/ga-limit-space/level-two.svg)
+![The first levels](artifacts/ga-limit-space/levels.svg)
 
-![Level three](artifacts/ga-limit-space/level-three.svg)
+*From one edge to level three. In level two the five centres of the pages and the three points of the spine already form the graph `K_(5,3)`: no such book fits into the plane.*
 
-*Levels two and three. In level two the five centres of the pages and the three points of the spine already form the graph `K_(5,3)`: no such book fits into the plane.*
+![The open book](artifacts/ga-limit-space/open-book.svg)
+
+*The book opened: five pages, each with the picture of level three on it, sewn together at the twelve points of the spine. Together this is level four.*
 
 The first picture is an honest shadow: it is the image of `J` under one continuous map to the plane (up to the size of the smallest edges), and different pages cross in it although they meet only at the spine. In space the pages can be bent apart.
 

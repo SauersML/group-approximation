@@ -135,4 +135,4 @@ As in (5.2), for any three points `p_1, p_2, p_3 in B` there is a tripod in `T_(
 
 ## What was checked by a program
 
-`research/artifacts/ga-limit-space/check.py` (pure Python, exact): statement (3.1) for `(d; a, b) = (5; 2, 3), (6; 2, 3), (5; 3, 2), (5; 1, 4)` and `n = 1, 2, 3`. The pictures are made by `draw1.py` in the same folder. Nothing in the proof depends on a program.
+`research/artifacts/ga-limit-space/check.py` (pure Python, exact): statement (3.1) for `(d; a, b) = (5; 2, 3), (6; 2, 3), (5; 3, 2), (5; 1, 4)` and `n = 1, 2, 3`. The pictures are made by `draw1.py` and `draw4.py` in the same folder. Nothing in the proof depends on a program.
