@@ -30,6 +30,8 @@ So the walker is quick where there is little to see, although it does not know t
 
 A constant times `log N` such pieces lead to any given place of `B(n)`, with a probability of at least `exp(-C(log N)^2)`. This gives the square of the logarithm. If the balls are small, one can use a radius that is larger by a factor `log n`, and then one piece is enough; this gives part 2. And because everything happens in a ball, only the map of this ball matters. There are not too many maps of this size. So a random collection of words that is not too long is good for all of them at the same time, and then there is a fixed collection that is good.
 
+**For students.** The question, two easier theorems with proofs, a picture and exercises are on [a page of their own](../notes/new-branches/one-list-of-steps.md).
+
 **What this does not say.** The list exists, and a computer can find it by trying (section 9 of the proof), but we have no simple description of it. We know no lower bound that is better than `β(n)` by more than a constant factor.
 
 **Open.**
