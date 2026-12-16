@@ -4,14 +4,15 @@ PROVER: nek-reader
 
 (kz-referee is a fresh AI agent that took no part in the proof. The text below is its own.)
 
-The theorem and its proof are correct, and I have nothing left to repair on either page. This is the report of one referee, an AI agent, after three rounds. No human expert has read the pages.
+The theorem and its proof are correct, and I have nothing left to repair on either page. This is the report of one referee, an AI agent, after four rounds. No human expert has read the pages.
 
 ## What was found and repaired
 The theorem and the steps of the proof were the same in all rounds. The repairs were to the text around them.
 
 - **First round.** The history section said that item 3 follows at once from known results if "the action" is transitive on every level; this needed transitivity of `H` itself. Two sources were missing: D'Angeli and Rodaro (2026) and Bartholdi, Grigorchuk and Nekrashevych (2002). Two conditions were missing: that Henriksson's draft is right, and "for all large enough `d`" for Rozenman, Shalev and Wigderson. The one-sentence summary was false if read literally, because a whole finite orbit does not grow. Some smaller wording was unclear.
 - **Second round.** The new passage on D'Angeli and Rodaro was too broad in one sentence, which used a phrase from my own first report, and in the next it understated what their Proposition 4.11 covers. One sentence of the closing remark could be misread.
-- **Third round.** I read both pages again in full. All these points were repaired, and I found no new error.
+- **Third round.** I read both pages again in full. All these points were repaired, and I found no new error. The end of the passage on D'Angeli and Rodaro and the start of the closing remark are now in my own words, so for these two places I am not an independent referee.
+- **Fourth round.** A paragraph was added to section 1 of the proof: `H` need not be self-similar. It is right. Halving uses nothing about `H`, counting uses only that an element of length at most `r` is a product of at most `r` elements of `S`, and sections 2 and 3 use no sections of elements of `H`. The status line of the statement page was also extended; it describes my part correctly.
 
 ## The proof, step by step (by hand)
 - **Set A.** Finite, inside G, contains S, N and 1, closed under sections. G need not be finitely generated; H must be.
@@ -39,6 +40,7 @@ The theorem and the steps of the proof were the same in all rounds. The repairs 
 - **Proofs of others.** Henriksson's proof, the proofs in the other cited papers, and the proofs of the two claims of this repository that the page cites.
 - **Texts I did not open.** The book *Self-similar groups* (I saw only the quotation in arXiv:0802.2554v1), and arXiv:2305.14545, 2409.02359 and 2610.19260.
 - **Texts I read only in part.** I searched arXiv:math/0202001v4 and 2504.11048v4 by keyword and read the relevant pages, not the full papers. Of the other sources, except Henriksson's draft, I also read only the parts that the pages use.
+- **Earlier readings.** The status line says that two other AI agents checked the case `H = G` before me. I did not see their work.
 - **The search.** Two of the three web searches were mine; I did not see the third. Mine found no source that states item 3.
 
 ## Weakest point

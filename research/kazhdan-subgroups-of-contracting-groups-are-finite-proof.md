@@ -13,6 +13,8 @@ Notation as in the target. Products act from right to left, so `(gh)|v = g|h(v) 
 
 **A finite set that contains its sections.** Every `g in G` has only finitely many sections: those at long words are in the finite set `N`, and there are only finitely many other words. Let `A` be the set of all sections (at all words, the empty word included) of the elements of `S u N u {1}`. Then `A` is finite, it contains `S`, `N` and `1`, and a section of an element of `A` is in `A`.
 
+**`H` need not be self-similar.** A section of an element of `H` is in `G`, but perhaps not in `H`. This does no harm: the set `A` is a subset of `G` and need not be in `H`, and halving and counting use about `H` only that its elements are products of elements of `S`, which are in `A`. So the count below holds for the points that `H` reaches, with the length in `H`.
+
 **Halving.** There are only finitely many products `ab` with `a, b in A`. So there is `m >= 1` such that `(ab)|v` is in `N`, hence in `A`, for all `a, b in A` and all words `v` of length `m`. Let `g` be a product of `2^j` elements of `A`, with `j >= 1`. Group the factors in pairs: `g = g_1 ... g_q` with `q = 2^(j-1)`, each `g_i` a product of two elements of `A`. At a word `v` of length `m` the section `g|v` is the product of the sections of the `g_i` at words of length `m`, the images of `v` under the factors to the right. So `g|v` is a product of `2^(j-1)` elements of `A`. After `j` steps: *the section of `g` at every word of length `jm` is in `A`.* For `j = 0` this is clear.
 
 **Counting.** Let `h in H` have length at most `r`, where `r >= 1`. Let `j` be the least integer with `2^j >= r`, and `k = jm`. As `1` is in `A`, `h` is a product of exactly `2^j` elements of `A`. Let `v` be a word.
