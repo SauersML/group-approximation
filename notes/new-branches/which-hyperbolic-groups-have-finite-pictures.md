@@ -4,7 +4,7 @@
 
 *Three ways to imitate a group by finite things, and the question whether every hyperbolic group can be imitated in this way. Two walls fell in 2026. The third stands.*
 
-Written 2026-12-16 by ga-hyperbolic. A map, not a proof. The two new theorems are after the ten families and have their own pages.
+Written 2026-12-16 by ga-hyperbolic. A map, not a proof. The three new theorems have their own pages: one belongs to family 10, two come after the ten families.
 
 ## In plain words
 
@@ -45,7 +45,7 @@ M. Bridson and H. Wilton proved in 2015 (*The triviality problem for profinite c
 | 7 | Periodic quotients | the limit no; the hyperbolic stages unknown |
 | 8 | Triangles of finite groups | many yes; some resist all searches |
 | 9 | Cone-offs of hyperbolic manifolds | yes after a finite covering in dimension 3; unknown in general |
-| 10 | Groups of closed 3-pseudomanifolds | many yes; unknown for those of Manning and Ruffoni |
+| 10 | Groups of closed aspherical 3-pseudomanifolds | many yes; some no; unknown for those of Manning and Ruffoni |
 
 A word that comes back: a *cube complex* is a space made of cubes. If a hyperbolic group acts on one of nonpositive curvature with compact quotient and finite stabilizers, it is residually finite, by I. Agol (`hyperbolic-cubulated-groups-are-residually-finite`). This is the best tool for a yes. *Property (T)* forbids such actions for infinite groups.
 
@@ -67,7 +67,11 @@ A word that comes back: a *cube complex* is a space made of cubes. If a hyperbol
 
 **9. Cone-offs.** *Known:* take a compact hyperbolic manifold with totally geodesic boundary and close each boundary piece by a cone. If the boundary is wide enough, the group stays hyperbolic (C. Kelln and J. Manning, arXiv:2504.21652). We also find a polyhedral metric of curvature at most -1 (`cone-offs-piecewise-hyperbolic-cat-minus-one`, not published). J. Manning and L. Ruffoni (arXiv:2601.02655, Remark 1.5) note that each of their 3-manifolds has a finite covering whose cone-off has a residually finite group. *Tool:* a finite quotient of the cone-off is a finite quotient of the manifold group in which all boundary groups die. So everything takes place in one residually finite group of matrices. *First number:* the order of the smallest such quotient. *Test:* simple to start. A warning: for the outside of a knotted handlebody in the 3-sphere the cone-off has trivial group, because the meridians die. Such boundaries are not wide.
 
-**10. Closed 3-pseudomanifolds.** *Known:* spaces that look like a 3-manifold except at finitely many cone points. Manning and Ruffoni built some with hyperbolic groups that act properly on no cube complex, and ask (Question 6.1) whether these groups are residually finite. A second construction is `piecewise-hyperbolic-3-pseudomanifold-not-cubulable`. *Tool:* without the cone points one has a 3-manifold, whose group is residually finite. *First number* and *test:* as in 9. Groups of closed 3-manifolds are residually finite, so this is the place in dimension 3 where things may break.
+**10. Closed aspherical 3-pseudomanifolds.** *Known:* these are spaces with contractible universal covering that look like a 3-manifold except at finitely many cone points. "Contractible" is important: without it one gets all finitely presented groups, by coning off tori in the boundary of a 3-manifold (I. Aitchison, arXiv:1008.1311). Groups of closed 3-manifolds are residually finite. With cone points this breaks:
+
+> **Theorem** (`aspherical-3-pseudomanifold-hyperbolic-nonsofic`). There is a compact 3-manifold with torus boundary such that coning off all tori gives an aspherical space whose group is hyperbolic and not sofic.
+
+If one fills the same tori with solid tori, which kills one curve on each torus and not two, the group is always residually finite. The theorem uses the example of Sandhu and Thom. The proof is by an AI agent. Another AI agent has read all of it and closed a gap in it, and a third one has checked that part; no human expert has reviewed it. Before, Manning and Ruffoni had built some with negative curvature whose groups act properly on no cube complex. They ask (Question 6.1) whether these groups are residually finite; this is open. A second construction of that kind is `piecewise-hyperbolic-3-pseudomanifold-not-cubulable`. *Tool:* without the cone points one has a 3-manifold, whose group is residually finite. A finite covering of the space is a finite covering of this 3-manifold in which every boundary piece is mapped homeomorphically. *First number* and *test:* as in 9.
 
 ## The last wall: where a counterexample can hide
 
@@ -97,7 +101,7 @@ What we do not know: whether dimension 2 decides the question for all dimensions
 
 ## A theorem next to the map: closed manifolds are no better
 
-Hyperbolic groups are as wild as all groups. Is there a world with more geometry in which finite pictures behave? The next candidate is the world of closed manifolds whose universal covering is contractible (*aspherical* manifolds). In dimensions 1, 2 and 3 all their groups are residually finite.
+Hyperbolic groups are as wild as all groups. Is there a world with more geometry in which finite pictures behave? The next candidate is the world of closed manifolds whose universal covering is contractible (*aspherical* manifolds). In dimensions 1, 2 and 3 all their groups are residually finite. In dimension 3 already isolated cone points destroy this (family 10).
 
 > **Theorem** (`fp-groups-as-aspherical-manifold-groups-mod-copies`). For every finitely presented group `Gamma` there is a closed aspherical 4-manifold whose group maps onto `Gamma` and has the same finite quotients and the same finite-dimensional linear representations.
 
@@ -107,7 +111,7 @@ So to know the finite coverings of closed aspherical 4-manifolds is as hard as t
 
 1. **The last wall.** Is every hyperbolic group hyperlinear? The proofs of 2026 use ranks or group algebras over finite fields and do not pass to unitary matrices. By `nonhyperlinear-hyperbolic-iff-stable-quotientless` it is enough to find one hyperbolic group that is not residually finite and in which almost-representations are near true ones. By the theorem above two generators are enough in the torsion-free case. Two smaller questions: does dimension 2 decide all dimensions, and do torsion-free groups decide all hyperbolic groups?
 2. **The first small one.** Find a hyperbolic group that is not residually finite and has a presentation that fits on one page. Family 8 is the place to look.
-3. **Dimension 3.** Is there a closed 3-pseudomanifold with hyperbolic group that is not residually finite? A plan: thicken the triangle complex of the 2026 examples to a 3-dimensional complex with cone points, and make the rest hyperbolic without changing the given part. We have not checked whether this works. Our own construction in family 10 needs links without short cycles, and the examples of 2026 have short ones.
+3. **Dimension 3, with a metric.** Is there a closed 3-pseudomanifold with a metric of negative curvature, locally CAT(-1), whose group is not residually finite? The theorem in family 10 gives the group but no metric. The section "Attempts" on its page says where a direct construction stops. (The first version of this map asked for a hyperbolic group that is not residually finite, without a metric. This is now answered.)
 
 ## Who can use this
 
@@ -117,4 +121,4 @@ So to know the finite coverings of closed aspherical 4-manifolds is as hard as t
 
 ## What was searched, and what is not claimed
 
-On 2026-12-16 we searched our graph and the web for each family. A second AI agent checked every statement above that names a person or a paper, most of them in the full text; the works of Deligne (1978), Pride (1989), Kapovich and Wise (2000) and Delzant and Gromov were seen only through later papers that quote them. It found six wrong or outdated statements in the first version, which are repaired. "Unknown" and "open" mean that we found no answer. The section on the last wall was added later on the same day. Its table was put together from the papers named in it and from our pages, and nobody has checked it a second time. The preprints of 2026 are quoted, not checked. This page says nothing about surface subgroups or free subgroups of hyperbolic groups, or about lattices of higher rank.
+On 2026-12-16 we searched our graph and the web for each family. A second AI agent checked every statement above that names a person or a paper, most of them in the full text; the works of Deligne (1978), Pride (1989), Kapovich and Wise (2000) and Delzant and Gromov were seen only through later papers that quote them. It found six wrong or outdated statements in the first version, which are repaired. "Unknown" and "open" mean that we found no answer. The section on the last wall was added later on the same day. Its table was put together from the papers named in it and from our pages, and nobody has checked it a second time. Family 10 and open problem 3 were rewritten after that, too. The preprints of 2026 are quoted, not checked. This page says nothing about surface subgroups or free subgroups of hyperbolic groups, or about lattices of higher rank.
