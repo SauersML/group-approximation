@@ -23,13 +23,26 @@ R. Grigorchuk, *On the reduction of Gap Conjecture to certain classes of groups 
 
 The answer is yes. Besides the statement above this uses two published theorems.
 
-- Grigorchuk's theorem of 1988 on cancellative semigroups of power growth, reference [15] of the first paper, as restated there on p. 6: a finitely generated cancellative semigroup with growth bounded by a power function has a virtually nilpotent group of left quotients `G = S^{-1}S`. The 1988 paper itself was not opened for this node.
+- Grigorchuk's theorem of 1988, reference [15] of the first paper: R. I. Grigorchuk, *On cancellative semigroups of power growth*, Mat. Zametki 43:3 (1988), 305-319 (Russian; English translation Math. Notes 43:3 (1988), 175-183, doi 10.1007/BF01138837), Theorem 2, p. 307. A finitely generated cancellative semigroup has growth bounded by a power function if and only if it has a virtually nilpotent group of left quotients `G = S^{-1}S`, and then the exponents of `S` and `G`, defined as upper limits, agree. Its proof uses Gromov's theorem on groups of polynomial growth. The Russian original was read for this node.
 - The upper bound of Bass and Guivarc'h.
 
 If the upper limit is `d`, then `γ_S(n) ≤ C n^{d+1}`, so the first theorem applies. Then `c n^{d(G)} ≤ γ_S(n) ≤ C n^{d(G)}`, hence `d = d(G)` and `γ_S(n) ≥ c n^d`.
 
 Whether `γ_S(n)/n^d` has a limit, which arXiv:1111.0512v4 also asks, is not answered here.
 
+## How close the 1988 paper is
+
+Write `S_n` for the set of elements of length at most `n`, so `γ_S(n) = |S_n|`. For nilpotent `G`, Lemma 4 of the 1988 paper (p. 314) gives `δ_1 > 0` and a positive integer `δ_4` with `δ_1 n^d ≤ |S_{δ_4n}^{-1} S_{δ_4n}|` for all `n`. Inequality (9) on the same page bounds the right side by `|S_{2δ_4n}|^2/|S_{δ_4n}|`. (The square is missing in the display (9), and it is there where (9) is used on p. 315.) From this the paper gets the exponent, as an upper limit. A remark on p. 315 says that (9) also gives `γ_S(n) ≥ δ_5 n^d` if there is a constant `L` with `γ_S(2n) < L γ_S(n)` for all `n`.
+
+That condition is not needed. Put `q = δ_4` and `u_k = |S_{2^kq}| / 2^{kd}`. The two inequalities give `u_{k+1}^2 ≥ κ u_k` with `κ = δ_1 4^{-d}`, so by induction `u_k ≥ min(u_0, κ) > 0` for all `k`, and `γ_S(n) ≥ c n^d` follows because `γ_S` is nondecreasing. (This short argument was added on 2026-12-15 and is still being checked by a second reader.) So the answer to Problem 4 is a short consequence of an inequality printed in 1988, although both papers above ask it as an open question. The proof in `cancellative-semigroup-polynomial-lower-bound-proof` does not use the 1988 paper.
+
 ## Priority
 
-Searched on 2026-12-15: arXiv, the web, and the titles of the papers that OpenAlex lists as citing the two sources. No earlier answer was found. MathSciNet, zbMATH and Okninski's book *Semigroup Algebras* were not checked. The nearest results found are for symmetric generating sets: Breuillard and Le Donne, arXiv:1204.1613; Breuillard, arXiv:0704.0095; Tessera and Tointon, arXiv:1612.05152. Tao, arXiv:1507.01276v3, p. 7, says in passing that `|A^n|` is always asymptotic to a polynomial for nilpotent groups, with a reference to Breuillard and Le Donne, who assume that the set is symmetric and contains 1.
+Searched on 2026-12-15: arXiv, the web, Zenodo, and the titles of the papers that OpenAlex lists as citing the two sources and the 1988 paper (25 for the last). No earlier answer was found. These citing papers were not opened, among them two by Okniński on growth of linear semigroups (1996). MathSciNet, zbMATH and Okniński's book *Semigroup Algebras* were not checked.
+
+Results for groups do not contain the statement, because they assume that the generating set is symmetric.
+
+- Breuillard, arXiv:0704.0095v2, Theorem 1.1: `vol(Ω^n)/n^d` has a positive limit for a compact symmetric generating set `Ω`.
+- Breuillard and Le Donne, arXiv:1204.1613v1, (1.1): the same with an error term, for a nilpotent group and a finite set `S` with `S = S^{-1}` and `1 ∈ S`.
+- Tao, arXiv:1507.01276v3, Theorem 1.9: the growth of `(A ∪ {1} ∪ A^{-1})^{mn}`. On p. 7 Tao conjectures an analogue for `A^{mn}` and does not pursue it. The same page says that `|A^n|` is "always asymptotic to a polynomial" for nilpotent groups, with a reference to Breuillard and Le Donne only, so this covers symmetric sets.
+- Tessera and Tointon, arXiv:1612.05152, also treat symmetric generating sets.
