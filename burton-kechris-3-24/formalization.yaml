@@ -6,15 +6,16 @@ project:
     A measure-preserving action that is not weakly contained in the action co-induced from its
     restriction to a normal subgroup with quotient Z (Burton and Kechris, Problem 3.24)
   description: >-
-    A. S. Kechris asked in 2012 (Problem A.4 of Weak containment in the space of actions of a free
-    group), and P. Burton and A. S. Kechris asked again in their survey (Problem 3.24): let Gamma
+    A. S. Kechris asked (Problem A.4 of Weak containment in the space of actions of a free group,
+    printed in 2012, quoted by Bowen in May 2011, and from 2009 by the file date of the author's
+    copy), and P. Burton and A. S. Kechris asked again in their survey (2019, Problem 3.24): let Gamma
     be a subgroup of a countable group Delta such that the action of Delta on Delta/Gamma is
     amenable; is every probability measure preserving action of Delta weakly contained in the
-    action that is co-induced from its restriction to Gamma? True for Gaussian actions, and, if
-    Gamma is normal of infinite index, for ergodic actions that are not strongly ergodic (Bowen and
-    Tucker-Drob, arXiv:1105.0648, Theorem 1.3 and Corollary 5.3); false in general: this is the
-    theorem. The printed
-    question also allows subgroups of finite index, and there the answer no takes a few lines. The
+    action that is co-induced from its restriction to Gamma? True for the trivial action and for
+    some shifts (Kechris, in the same article), for Gaussian actions, and, if Gamma is normal of
+    infinite index with amenable quotient, for ergodic actions that are not strongly ergodic (Bowen
+    and Tucker-Drob, arXiv:1105.0648, Theorem 1.3 and Corollary 5.3); false in general: this is the
+    theorem. The printed question also allows subgroups of finite index, and there the answer no takes a few lines. The
     theorem treats the case that needs work: Gamma is a normal subgroup of infinite index, and the
     containment fails for every choice of representatives of the cosets. In the example Delta is
     SL_3(F_2[t]) x Z, Gamma is the first factor, and Delta acts through this factor on the compact
@@ -26,8 +27,8 @@ project:
     space, would have to fix it. This is impossible for a function with finite support on Z, except
     0. The compared theorem states that the printed statement is false and that there is a
     counterexample in which Gamma is normal and of infinite index. The formal proof uses Mathlib
-    and Lean's three standard axioms only. No human expert has reviewed the proof. The text of this
-    submission, this abstract included, was written by Claude (Anthropic).
+    and Lean's three standard axioms only. AI agents, directed by Sauers, found the argument
+    and wrote the Lean proof and all text, this abstract included. No human expert has reviewed it.
   # People only. Never list an AI model, agent or tool in these two fields.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
@@ -42,10 +43,10 @@ sources:
     type: original-proof
     relationship: other
     contributors:
-      - name: Claude (Anthropic)
+      - name: AI agents
         role: >-
-          AI system that found the argument, wrote the Lean proof, the metadata and all text, under
-          the author's direction
+          found the argument and wrote the Lean proof, the metadata and all text, directed by
+          Sauers
     note: >-
       The written proof is in the public repository SauersML/group-approximation, file
       research/relative-rokhlin-lemma-fails-for-co-induced-actions-proof.md. A first counterexample
@@ -53,19 +54,23 @@ sources:
       09:55 UTC (commit 2def3c610). The example of this package is Section 5 of that file (commit
       2843ada47, 16 December 2026, 12:40 UTC). The Lean proof for Lean 4.32.0 is in the same
       repository, folder GroupApproximation/CoInduction (commit 00b98d18d, 16 December 2026, 12:54
-      UTC). On 16 December 2026 we searched the web and the arXiv lists for "weak containment"
-      together with "co-induced", "co-induction" and "measure-preserving", and went through the
-      papers that cite the survey of Burton and Kechris (30), the paper of Bowen and Tucker-Drob
-      (11) and Kechris's article of 2012 (31), by title and abstract, nine of them by full text. No
-      earlier answer was found. Zenodo could not be searched. A search can miss work, and this is
-      not a certification of priority.
+      UTC). On 16 December 2026 two searches were made by different AI agents. The first
+      covered the web, the arXiv lists for "weak containment" together with "co-induced",
+      "co-induction" and "measure-preserving", and the papers that cite the survey of
+      Burton and Kechris (30), the paper of Bowen and Tucker-Drob (11) and Kechris's article of 2012
+      (31), by title and abstract, nine of them by full text. The agent of the second search had no
+      part in the work. It made eleven web searches and six searches of arXiv, went through the same
+      three lists and the papers that cite Gohla and Thom (7) by title, and asked zbMATH once and the
+      DataCite register twice. Neither search found an earlier answer. Zenodo was searched only by
+      titles and abstracts, through DataCite; MathOverflow, MathSciNet and Google Scholar were not
+      searched. A search can miss work, and this is not a certification of priority.
 
   - title: Weak containment of measure preserving group actions
     authors: [Peter Burton, Alexander S. Kechris]
     year: 2019
     type: paper
     id: https://arxiv.org/abs/1611.07921
-    location: "arXiv version 5 (15 April 2019), page 20, Problem 3.24"
+    location: "arXiv version 5 (15 April 2019), page 20, Problem 3.24; printed in Ergodic Theory Dynam. Systems 40 (2020), 2681-2733"
     relationship: background
     note: >-
       "Let Γ ≤ Δ and assume that the action of Δ on Δ/Γ is amenable. Is it true that for any
@@ -75,27 +80,38 @@ sources:
     authors: [Alexander S. Kechris]
     year: 2012
     type: paper
-    location: "Israel J. Math. 189 (2012), 461-507, Problem A.4"
+    location: "Israel J. Math. 189 (2012), 461-507, Problem A.4 and Proposition A.3"
     relationship: background
     contributors:
       - name: Alexander S. Kechris
         role: problem-proposer
     note: >-
-      The question was first asked here. According to the page of the result on the main branch of
-      the repository, it was read in the author's copy, with the same wording as in the survey;
-      finite index is not excluded. Not used in the proof.
+      The question was first asked here. It was read in the author's copy
+      (http://www.math.caltech.edu/papers/weakcontainment02.pdf, page 44; file date 27 April 2009),
+      with the same wording as in the survey; finite index is not excluded. The journal was not
+      opened. L. Bowen quotes the problem in arXiv:1105.0648v1 of 3 May 2011, page 3, from this article, then
+      still to appear. After the
+      question (author's copy, page 45) Kechris says that the answer is positive for the trivial
+      action and for the shift of Delta on X^(Delta/H), for any subgroup H, by extending arguments of
+      Kechris and Tsankov, and that the general case remains open. Step 1 of the proof uses the form
+      of the co-induced action in Proposition A.3 (author's copy, pages 43-44); the package proves
+      what it needs of it.
 
   - title: On a co-induction question of Kechris
     authors: [Lewis Bowen, Robin Tucker-Drob]
     year: 2011
     type: paper
     id: https://arxiv.org/abs/1105.0648
-    location: "arXiv version 3 (2 August 2011), Theorems 1.1, 1.2 and 1.3, Corollary 5.3"
+    location: "arXiv version 3 (2 August 2011), Theorems 1.1, 1.2 and 1.3, Corollary 5.3, Remarks 3 and 4, Lemma 7.3; printed in Israel J. Math. 194 (2013), 209-224"
     relationship: background
     note: >-
       Proves the containment in special cases: for every Gaussian action whenever the action on the
       cosets is amenable (Theorem 1.3), and for normal subgroups of infinite index with amenable quotient if the
-      action is ergodic but not strongly ergodic, or if it or its restriction is universal. The
+      action is ergodic but not strongly ergodic, or if it or its restriction is universal. For all
+      actions, and such subgroups, it proves the containment in the product of the co-induced action
+      with a free action of the quotient (Theorem 1.1); for finite index Remark 3 (page 9) has a
+      similar statement. The map with the weights n^(-1/2) that the README describes for Gaussian
+      actions is Remark 4 (page 13), an alternative proof of Theorem 1.3. The
       theorem of this package does not contradict Theorem 1.3; together they show that the action of
       the example is not isomorphic to a Gaussian action. Not used in the proof.
 
@@ -108,14 +124,85 @@ sources:
     relationship: background
     note: >-
       Says that Bowen and Tucker-Drob solved Problem A.4. The theorems printed in arXiv:1105.0648
-      give the special cases above only, and the later survey of Burton and Kechris still lists the
-      problem as open. Not used in the proof.
+      give the special cases above only, and the survey of 2019, by Burton and Kechris, lists the
+      problem as open. By our reading, Theorem 3.9 of Gohla and Thom needs less: Theorem 1.1 of
+      Bowen and Tucker-Drob, or their Remark 3 for finite index, can be used in place of Problem A.4.
+      Not used in the proof.
+
+  - title: Global aspects of ergodic group actions
+    authors: [Alexander S. Kechris]
+    year: 2010
+    type: book
+    location: "Mathematical Surveys and Monographs 160, American Mathematical Society"
+    relationship: background
+    note: >-
+      Weak containment of actions was introduced here, as Bowen and Tucker-Drob write in
+      arXiv:1105.0648v3, page 2. The book itself was not opened. Not used in the proof.
+
+  - title: Bounded generation and Kazhdan's property (T)
+    authors: [Yehuda Shalom]
+    year: 1999
+    type: paper
+    id: https://doi.org/10.1007/BF02698832
+    location: "Publ. Math. IHES 90 (1999), 145-168, Lemmas 2.2 and 3.3"
+    relationship: background
+    note: >-
+      Step 3 of the proof (the ping-pong with degrees) is an argument of the kind of these lemmas:
+      elementary matrices move a few regions into each other. Lemma 3.3 treats polynomial rings with
+      a valuation. Shalom gives M. Burger as the source of the argument.
+
+  - title: Kazhdan constants for SL(3, Z)
+    authors: [Marc Burger]
+    year: 1991
+    type: paper
+    location: "J. reine angew. Math. 413 (1991), 36-67, section 4"
+    relationship: background
+    note: >-
+      The first source of the idea of step 3, according to Shalom, page 154. Not opened.
+
+  - title: Universal lattices and unbounded rank expanders
+    authors: [Martin Kassabov]
+    year: 2005
+    type: paper
+    id: https://arxiv.org/abs/math/0502237
+    location: "arXiv version 1, pages 11-16, Theorem 2.2 and Lemmas 2.5 and 2.7"
+    relationship: background
+    note: >-
+      Extends Shalom's argument to noncommutative polynomial rings. As in step 3 of the proof, the
+      regions are defined by comparing the degrees of two coordinates, and elementary matrices move
+      parts of them into disjoint sets. Names M. Burger and Y. Shalom as the first sources.
+
+  - title: Linearity testing in characteristic two
+    authors: [Mihir Bellare, Don Coppersmith, Johan Håstad, Marcos Kiwi, Madhu Sudan]
+    year: 1996
+    type: paper
+    id: https://doi.org/10.1109/18.556674
+    location: "IEEE Trans. Inform. Theory 42 (1996), 1781-1795; opened in the conference version of 1995, section 2"
+    relationship: background
+    note: >-
+      Step 4 of the proof is close to the Fourier proof given here for the linearity test of
+      M. Blum, M. Luby and R. Rubinfeld: a sum of products of three coefficients is bounded by the
+      largest coefficient. The article of Blum, Luby and Rubinfeld was not opened.
+
+  - title: Analysis of Boolean Functions
+    authors: [Ryan O'Donnell]
+    year: 2021
+    type: book
+    id: https://arxiv.org/abs/2105.10386
+    location: "page 32, proof of Theorem 1.30"
+    relationship: background
+    note: >-
+      Has the estimate of step 4 for one function, in the proof for the linearity test: the sum of
+      the cubes of the coefficients is at most the largest one. Step 4 has three functions, whose
+      coefficients lie on three lines.
 
 related_formalizations: []
 
 status:
   scope: >-
-    Compiled under Lean 4.32.0; this package has not been compiled yet.
+    Compiled with Lean and Mathlib 4.37.0 on 16 December 2026 (GitHub Actions run 49859684072, commit
+    63e4528c5dcf2fad0816f55da4000092696479a1). The build was made when the package had a branch of its
+    own. It has been moved into the folder burton-kechris-3-24 of the branch palomar-packages since.
     BurtonKechris324/Challenge.lean states that the printed statement is false and that there is a
     counterexample in which the subgroup is normal and of infinite index.
     BurtonKechris324/Statement.lean repeats the definitions for the proof files, and
@@ -135,13 +222,11 @@ status:
 automation:
   methods:
     - method: agent
-      models: [Claude (Anthropic)]
-      framework: Claude Code
-      tool_setup: >-
-        Claude Code agents working in a shared repository; Lean was compiled on GitHub Actions
+      models: []
+      tool_setup: AI agents, directed by Sauers; Lean compiled on GitHub Actions
   notes: >-
-    The author directed the work. Claude found the argument and wrote the Lean development, the
-    metadata and all text.
+    Sauers directed the work. AI agents found the argument and wrote the Lean proof, the
+    metadata and all text. The AI systems used are not named here.
 
 fidelity:
   divergences: >-
@@ -167,11 +252,19 @@ alignment:
     - source: Burton and Kechris, arXiv:1611.07921v5, page 20, Problem 3.24 (Kechris 2012, Problem A.4)
       lean: BurtonKechris324.problem_3_24
       module: BurtonKechris324.Challenge
-      status: "compiled under Lean 4.32.0; this package has not been compiled yet"
+      status: "compiled with Lean and Mathlib 4.37.0"
       note: >-
         The theorem gives the full answer no to the question as printed, and also the answer no for
         normal subgroups of infinite index.
 
 acknowledgements: >-
-  Built on Lean 4 and Mathlib. The question is A. S. Kechris's. The special cases proved by
-  L. Bowen and R. Tucker-Drob are the background of this work.
+  The question and the notion of weak containment are A. S. Kechris's; the statement follows the
+  survey of P. Burton and A. S. Kechris. The special cases proved by Kechris, by extending
+  arguments of Kechris and T. Tsankov, and by L. Bowen and R. Tucker-Drob, who use a theorem of
+  M. Abért and B. Weiss, are the background of this work. Step 1 uses the form of the co-induced
+  action that Kechris gives. Step 3 uses the same idea as an argument of M. Burger, which Y. Shalom
+  extended to polynomial rings and M. Kassabov to noncommutative ones. Step 4 is close to an
+  argument of M. Bellare, D. Coppersmith, J. Håstad, M. Kiwi and M. Sudan for the linearity test of
+  M. Blum, M. Luby and R. Rubinfeld, which is also in the book of R. O'Donnell.
+  Built on Lean 4 and Mathlib, with the work of all their contributors. We claim no approval by
+  anybody cited here.
