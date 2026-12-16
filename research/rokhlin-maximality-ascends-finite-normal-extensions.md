@@ -91,6 +91,10 @@ artifacts:
     equality holds for `Ω/N`.
   - What is left is to show that `h_W(K^W) = (1/n) h_Q(Ω/N × (K^N)^Q | B(Ω/N))` is unbounded as `K` runs over the spaces of finite
     entropy.
+- **All or nothing for Deligne's extensions (op-dynamics, 2026-12-15; reviewed).** Let `E_g(m)` be Deligne's extension of `Sp(2g,Z)` by
+  `Z/m`, and `E_∞(m)` the union over `g`. By `op-deligne-tower-rokhlin-zero-or-infinite`, for each `m` either every `E_g(m)` is
+  maximal, or this claim fails for all large `g` and `h_sup(E_∞(m)) = 0`. For `m >= 3` neither side is proved.
+  - More generally, if this claim fails for a group `W` with sofic quotient `W/N`, then `h_sup(W × (C_2 wr Z)) = 0`.
 - **What a counterexample needs** (proved constraints). A pair where ascent fails has all of these:
   - `W` is nonsofic;
   - the extension is non-split over every infinite co-amenable subgroup of `Q`;
