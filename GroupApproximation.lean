@@ -5256,6 +5256,7 @@ import GroupApproximation.Sofic.HyperlinearExtensions
 import GroupApproximation.Sofic.HyperlinearProd
 import GroupApproximation.Sofic.HyperlinearRatio
 import GroupApproximation.Sofic.KambitesUnitAction
+import GroupApproximation.Sofic.MalcevMonoid
 import GroupApproximation.Sofic.MonotoneFibres
 import GroupApproximation.Sofic.Mostly
 import GroupApproximation.Sofic.NormalRadicals
