@@ -19,7 +19,7 @@ from math import comb, exp, inf, log
 
 
 def kappa(a):
-    return (0, 1, 3)[a] if a <= 2 else a * a + a - 1
+    return (0, 1, 3, 5)[a] if a <= 3 else a * a + a - 1
 
 
 def delannoy(r, n):

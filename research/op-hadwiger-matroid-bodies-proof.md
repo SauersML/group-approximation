@@ -71,15 +71,41 @@ Both reductions lead to matroids without loops, with fewer elements, and with co
 
 *Proof.* Let `T_0,...,T_a` be the sets. To `s in {0,1}^X` attach an order with `T_i` at the top, `i` the number of ones of `s` modulo `a+1`. Let `E ⊆ X` be independent, so `|E| <= a`. With fixed values on `X\E`, the number of ones takes `|E|+1` consecutive values. `E` meets at most `|E|` of the sets `T_i`. So for some `s` it does not meet `T_i`, and then `cl(U_j) ⊇ cl(T_i) ⊇ X` for all `j in E`. (If `a = 0`, take `T_0 = ∅`.) ∎
 
-**Lemma 4.** *Let `X = {1,2,3,4}` have rank 2 in `Q`, and let any two of its elements be independent. Then `X` has a strong order map.*
+**Lemma 4 (two disjoint bases, rank at most 3).** *Let `X ⊆ V` be nonempty with `rk_Q(X) <= 3`, and let `X` contain two disjoint bases of `Q|X`. Then `X` has a strong order map.*
 
-*Proof.* Let `u = 1` if `s_1 = s_2`, and `u = 2` otherwise. Let `w = 3` if `s_3 = s_4`, and `w = 4` otherwise. The two highest elements are `u` and `w`, with `u` first if `s_1 + s_3` is even, and `w` first if it is odd. Any two elements span `X`. Let `E` be independent, so `|E| <= 2`.
+*Proof.* Whether a map is a strong order map for `X` depends only on `Q|X`.
 
-*`E = {j}`.* Changing `s_j` changes whether `j in {u,w}`. For one value `j not in {u,w}`, and `u,w` are above `j`.
+*Reduction to six elements.* Let `X' ⊆ X` be the union of the two bases. If `X'` has a strong order map, so has `X`: order `X'` by it, according to the values of `s` on `X'`, and put `X\X'` below. For `j in E ∩ X'` use the property for `E ∩ X'`; for `j in E\X'` the set `U_j` contains `X'` and spans `X`. (If the rank is 0, then `X' = ∅` and every map is a strong order map for `X`, as `∅` is the only independent set.) If the rank of `X'` is 1 or 2, take the direct sum of `Q|X'` with one or two pairs of parallel elements. It has rank 3 and is the union of two disjoint bases. From a strong order map for it we get one for `X'`: fix the values of `s` at the added elements, and delete these elements from the orders. So let `X` have rank 3 and be the union of two disjoint bases `T_0`, `T_1`. In this proof, *basis* means basis of `Q|X`.
 
-*`E` has one element in `{1,2}` and one in `{3,4}`.* In the same way we can choose both values such that `u,w not in E`.
+*An exchange pair.* Let `e in T_0`. By the symmetric exchange property there is `f in T_1` such that `(T_0\{e}) ∪ {f}` and `(T_1\{f}) ∪ {e}` are bases. Let `Z = X\{e,f}`, a set with four elements. For `t in {e,f}` let `R_t` be the restriction of `Q/t` to `Z`. Then `T_0\{e}` and `T_1\{f}` are two disjoint bases of `R_t`, for `t = e` and for `t = f`. So `R_t` has rank 2 and no loops, and no three elements of `Z` are parallel to each other in `R_t`.
 
-*`E = {1,2}`.* `w` is fixed. Choose `s_1` such that `s_1+s_3` is odd. Then `w` is the highest element, and for `j in E` the set `U_j ∪ (E\{j})` contains `w` and the other element of `E`. *`E = {3,4}`:* `u` is fixed; choose `s_3` such that `s_1+s_3` is even, and argue in the same way. ∎
+*Pairs.* Let `N_t` be the set of the pairs `{c,d} ⊆ Z` that are parallel in `R_t`. These are the pairs for which `{t,c,d}` is not a basis. Any two of them are disjoint. So there is a division `P_t` of `Z` into two pairs that contains `N_t`. If one division contains `N_e ∪ N_f`, we choose `P_e = P_f`. By construction:
+
+(a) *If `c` and `d` are in different pairs of `P_t`, then `{t,c,d}` is a basis.*
+
+For each `t` and each pair in `P_t` we fix a rule that chooses one element of the pair, according to the parity of the sum of the two values of `s` at the pair, and different elements for different parity. Let `D_t(s)` be the set of the two elements chosen from the two pairs of `P_t`. It depends only on the values of `s` on `Z`.
+
+(b) *The rules can be fixed such that for all values of `s` on `Z` at least one of the sets `{f} ∪ D_e(s)` and `{e} ∪ D_f(s)` is a basis.* If `P_e = P_f`, both are bases, by (a). Otherwise we can write `Z = {x,y,z,w}`, `P_e = {xy, zw}`, `P_f = {xw, yz}`. If `{f} ∪ D_e(s)` is not a basis, then `D_e(s) in N_f ⊆ {xw, yz}`. If one value of `s` on `Z` is changed, exactly one of the two chosen elements changes. So whether `D_e(s)` is in `{xw,yz}` depends only on the parity of the sum of the four values, and it changes with this parity. In the same way, if `{e} ∪ D_f(s)` is not a basis, then `D_f(s) in {xy,zw}`, and this depends only on the same parity. If we exchange the two elements in the rule for one pair of `P_f`, the parity for which `D_f(s) in {xy,zw}` changes. So we can fix the rules such that the two cases belong to different parities.
+
+*The orders.* Let `t = e` if `s_e + s_f` is even, and `t = f` if it is odd. The three highest elements of the order for `s` are the elements of `T(s) = {t} ∪ D_t(s)`, which is a basis by (a). The other elements are below, in any order. It remains to say which element of `T(s)` is the lowest of the three. Let `P_t = {{a,a'}, {b,b'}}`, with names fixed for each `t`. Then the lowest is
+
+* `t`, if `s_e + s_a + s_b` is odd;
+* the element chosen from `{a,a'}`, if `s_e + s_a + s_b` is even and `s_{a'} + s_{b'}` is even;
+* the element chosen from `{b,b'}`, if `s_e + s_a + s_b` is even and `s_{a'} + s_{b'}` is odd.
+
+*The test.* Let `E ⊆ X` be independent, so `|E| <= 3`, and let values on `X\E` be prescribed. If `j in E` is not in `T(s)`, then `U_j` contains the basis `T(s)`. So we only have to look at `j in E ∩ T(s)`.
+
+*Case 1: `E` does not contain both `e` and `f`.* Then we can fix `s_e`, `s_f` such that `t not in E`: if one of `e,f` is in `E`, its value is free. Let `P_t` be as above.
+
+If `E` contains none of the two pairs of `P_t`, we can fix the free values such that no chosen element is in `E`. Then `E ∩ T(s) = ∅`.
+
+If `E` contains `{a,a'}`, it does not contain `{b,b'}`. First fix the values on `{b,b'}` such that the element `d` chosen from this pair is not in `E`. Then choose `s_a` and `s_{a'}` such that `s_e+s_a+s_b` and `s_{a'}+s_{b'}` are even. So `E ∩ T(s) = {j}`, where `j` is the element chosen from `{a,a'}`, and `U_j = {t,d}`. Let `j'` be the other element of `{a,a'}`. By (a), `{t,d,j'}` is a basis, and it is contained in `U_j ∪ (E\{j})`. If `E` contains `{b,b'}`, the argument is the same, with `s_{a'}+s_{b'}` odd.
+
+*Case 2: `E = {e,f}`.* The values on `Z` are prescribed. By (b) there is `t in {e,f}` such that `D_t(s)` together with the other element of `{e,f}` is a basis. Choose `s_e` such that `t` is the lowest element of `T(s)`, and then `s_f` such that the parity of `s_e + s_f` gives this `t`. Then `E ∩ T(s) = {t}`, and `U_t ∪ (E\{t})` is this basis.
+
+*Case 3: `E = {e,f,c}` with `c in Z`.* We take `t = e`. Let `c'` be the partner of `c` in `P_e`. Choose `s_c` such that `c'` is chosen from this pair, then `s_e` such that `e` is the lowest element of `T(s)`, and then `s_f` such that `t = e`. Then `E ∩ T(s) = {e}`. Let `d` be the element chosen from the other pair of `P_e`. The set `U_e ∪ (E\{e})` is `{c',d,f,c}`. The three elements `c,c',d` are not all parallel in `R_f`. So they have rank 2 in `R_f`, and `{f,c,c',d}` has rank 3. ∎
+
+(The graph `K_4` shows why the pairs must depend on `t`: for no division of its six edges into three pairs all choices of one edge from each pair are spanning trees.)
 
 **Irreducible matroids.** We call `M` *irreducible* if it has no loops and no parallel elements and no nonempty `X ⊆ V` has a strong order map. By induction on the number of elements, Lemmas 1 and 2 give:
 
@@ -87,9 +113,9 @@ Both reductions lead to matroids without loops, with fewer elements, and with co
 
 **(3)** *An irreducible matroid of corank `r` with `V != ∅` has fewer than `r(r+1)` elements.* Let `X ⊆ V` be a set for which `|V\X| + (r+1) rk_Q(X)` is smallest. For `Y ⊆ X`, comparison of `Y` with `X` gives `|X\Y| >= (r+1)(rk_Q(X) - rk_Q(Y))`. By Edmonds' theorem on disjoint bases, `X` contains `r+1` pairwise disjoint bases of `Q|X`, and `r+1 >= rk_Q(X)+1`. So `X` has a strong order map by Lemma 3, and `X = ∅`. As this holds for every `X` with the smallest value, `V` does not have the smallest value, and comparison of `∅` with `V` gives `d < (r+1)r`.
 
-Put `κ(0) = 0`, `κ(1) = 1`, `κ(2) = 3` and `κ(a) = a^2 + a - 1` for `a >= 3`.
+Put `κ(0) = 0`, `κ(a) = 2a - 1` for `a = 1, 2, 3`, and `κ(a) = a^2 + a - 1` for `a >= 4`.
 
-**(4)** *Let `M` be irreducible, `Y ⊆ V` and `a = rk_Q(Y)`. Then `|Y| <= κ(a)`.* By Lemma 3, `Q` has no loops and no two parallel elements; this is the case `a <= 1`. By Lemma 4, no four elements of `Q` have rank 2; this is the case `a = 2`. For `a >= 3` repeat the proof of (3) with `Y` in place of `V` and `a` in place of `r`.
+**(4)** *Let `M` be irreducible, `Y ⊆ V` and `a = rk_Q(Y)`. Then `|Y| <= κ(a)`.* We may assume `Y != ∅`. For `a >= 4` repeat the proof of (3) with `Y` in place of `V` and `a` in place of `r`. Let `a <= 3`. Let `X ⊆ Y` be a set for which `|Y\X| + 2 rk_Q(X)` is smallest. As in (3), `X` contains two disjoint bases of `Q|X`. By Lemma 4, `X = ∅`. As this holds for every `X` with the smallest value, comparison of `∅` with `Y` gives `|Y| < 2a`.
 
 **Lemma 5.** *Let `M` be irreducible of corank `r`, `B` a basis, `D = V\B`, and `c_j = |C(j,B)| - 1` for `j in D`. Then `c_j >= 2`, and*
 
@@ -98,17 +124,15 @@ Put `κ(0) = 0`, `κ(1) = 1`, `κ(2) = 3` and `κ(a) = a^2 + a - 1` for `a >= 3`
 
 *Proof.* `c_j >= 2`, as `M` has no loops and no parallel elements. (i) By (4), `cl(J)` has at most `κ(|J|)` elements. As `D` is a basis of `Q`, `cl(J)` is the intersection of the sets `cl(D\{j})`, `j in D\J`. So an element of `V` outside `cl(J)` is in `D\J`, or it is an element `v` of `B` with `v not in cl(D\{j})` for some `j in D\J`, that is, `v in C(j,B)`. (ii) Let `v in B`. If `v in C(j,B)` for at most one `j in D`, then `v` is a loop of `Q` or parallel to `j` in `Q`, by the same description. This is impossible. So each of the `d-r` elements of `B` is counted at least twice. ∎
 
-## Part 2: corank at most 3
+## Part 2: rank at most 3, and corank at most 3
 
-By (2) it is enough to treat an irreducible `M` with `r <= 3` and `V != ∅`. By Lemmas 3 and 4, `Q` has no loops and no two parallel elements, and every line (closed set of rank 2) of `Q` has at most three elements. As `M` has no loops, `Q` has no coloops. So `r = 0` is impossible, and so is `r = 1`, as then `d = 1` and the element is a coloop. If `r = 2`, then `V` is a line, so `d <= 3`, and `d = 3` as there are no coloops. Then `M` has rank 1 and three parallel elements, a contradiction. So `r = 3`. Let `n = d-3` be the rank of `M`. It is not 0, and not 1, as `M` has no parallel elements and `d >= 4`.
+**Rank at most 3.** *If the rank `n` of `M` is at most 3, `M` has a full scheme.* We use parts 3 and 4 of the scheme lemma. Let `N_0` be a basis. For `Y ⊆ V\N_0`, `|Y| = k <= n`, take `g_Y(z) = Σ_{i in N_0} z_iφ_i` with vectors `φ_i in F_2^Y` as follows: all `φ_i = 1` for `k = 1`; a basis of `F_2^Y` for `k = n`; the three nonzero vectors of `F_2^2` for `k = 2`, `n = 3`. If `F` is a basis with `F\N_0 = Y`, then `|N_0\F| = k`, and in each case the `φ_i`, `i in N_0\F`, span `F_2^Y`. The scheme in part 3 of the lemma has one order for each `s in {0,1}^V`.
 
-*`n = 2`, `d = 5`.* `M` has no parallel elements, so any two elements are a basis and `C(j,B) = {j} ∪ B`. Attach to `s` an order whose highest element is `i in {0,...,4}` (we number `V` in this way), the number of ones of `s` modulo 5. For a basis `B` three values are free, so `i` takes four different values, and one of them is in `B`. Then `B` is good.
+**Corank at most 3.** By (2) it is enough to treat an irreducible `M` with `r <= 3` and `V != ∅`. By (4) for `Y = V`, `d <= 2r - 1`. So the rank `d - r` is at most `r - 1 <= 2`, and `M` has a full scheme. ∎
 
-*`n = 3`, `d = 6`, or `n >= 4`.* Let `t_1,t_2` be the functions of (3) in [[op-hadwiger-zero-one-skeleton-gap-proof]] for `V` and `n`. Attach to `s` an order with `t_1(s), t_2(s)` at the top. For a basis `B` with prescribed values there is `s` with `t_1(s),t_2(s) in B`. Let `j in D = V\B`. Then `cl(D\{j})` is a line. It has at most three elements and contains the two elements of `D\{j}`, so it does not contain both `t_1(s)` and `t_2(s)`. Both are in `U_j`. By (iii), `B` is good. ∎
+## Part 3: paving matroids
 
-## Part 3: rank at most 3, and paving matroids
-
-For rank at most 3 see "Small rank" in part 5; parallel elements are allowed there. Let `M` be paving of rank `n >= 4`. The proof of part 1 of [[op-hadwiger-zero-one-skeleton-gap]] for `n >= 4` attaches one order to each `s in {0,1}^V`, so it gives a full scheme. ∎
+Let `M` be paving. If the rank or the corank is at most 3, use part 2. If not, the proof of part 1 of [[op-hadwiger-zero-one-skeleton-gap]] attaches one order to each `s in {0,1}^V`, so it gives a full scheme. ∎
 
 ## Part 4: almost all matroids
 
@@ -116,9 +140,7 @@ By Section 1.1 of R. Pendavingh and J. van der Pol, *On the number of bases of a
 
 ## Part 5: the finite problem
 
-By (2) it is enough to treat an irreducible `M` with `V != ∅`; let `r` be its corank and `n = d-r` its rank. If `r <= 3`, use part 2. Let `r >= 4`. We have `d < r(r+1)` by (3).
-
-**Small rank.** If `n <= 3`, `M` has a full scheme by parts 3 and 4 of the scheme lemma. Let `N_0` be a basis. For `Y ⊆ V\N_0`, `|Y| = k <= n`, take `g_Y(z) = Σ_{i in N_0} z_iφ_i` with vectors `φ_i in F_2^Y` as follows: all `φ_i = 1` for `k = 1`; a basis of `F_2^Y` for `k = n`; the three nonzero vectors of `F_2^2` for `k = 2`, `n = 3`. If `F` is a basis with `F\N_0 = Y`, then `|N_0\F| = k`, and in each case the `φ_i`, `i in N_0\F`, span `F_2^Y`. The scheme in part 3 of the lemma has one order for each `s in {0,1}^V`. So let `n >= 4`.
+By (2) it is enough to treat an irreducible `M` with `V != ∅`; let `r` be its corank and `n = d-r` its rank. If `r <= 3` or `n <= 3`, use part 2. So let `r >= 4` and `n >= 4`. We have `d < r(r+1)` by (3).
 
 **Three lower bounds for `p_B`.** Let `B` be a basis, and `C_j`, `c_j`, `m_j` as in part 1.
 
@@ -152,15 +174,15 @@ For `r = 11` (the second row is rounded down, the third one up):
 
 | `a` | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `(4/3)^11 (9/8)^a` | 23.67 | 26.63 | 29.96 | 33.71 | 37.92 | 42.66 | 47.99 | 53.99 | 60.74 | 68.34 | 76.88 | 86.49 |
-| bound for the right side | 20.40 | 26.51 | 26.03 | 28.44 | 30.84 | 34.21 | 38.54 | 43.84 | 50.10 | 57.31 | 65.50 | 74.64 |
+| `(4/3)^11 (9/8)^a` | 23.67 | 26.63 | 29.96 | 33.71 | 37.92 | 42.66 | 48 | 54 | 60.75 | 68.34 | 76.88 | 86.49 |
+| bound for the right side | 20.40 | 26.51 | 26.03 | 25.55 | 30.84 | 34.21 | 38.54 | 43.84 | 50.10 | 57.31 | 65.50 | 74.64 |
 
 Let `r` grow by one. For fixed `a` the left side grows by at least one third of its value, so by more than `7`, and the right side by less than `3`. For `a = r` the left side is `(3/2)^r`; from `(r,r)` to `(r+1,r+1)` it grows by `(3/2)^r/2`, which is more than `43` for `r = 11`, and the right side grows by `2.4063 + 0.4813(2r-1)`, which is less than `13` for `r = 11`. When `r` grows, the first number is multiplied by `3/2` and the second grows by less than 1. ∎
 
 **(7)** *The case `4 <= r <= 10`.* Lemma 5 restricts the numbers `c_j`, `j in D`. If they are ordered, `c_1 <= ... <= c_r`, then `2 <= c_1`, `c_1 + ... + c_r >= 2n`, and `d <= κ(k) + Σ_{i <= r-k} (c_i+1)` for `k = 0,...,r`. For each `r` and each `d` with `r + 4 <= d < r(r+1)` the program `research/artifacts/op-convex/matroid_list.py` computes the smallest value of `L(B)` that these conditions and `c_r <= n` allow, and compares it with the right side of (5). For `n > r` it uses only the bound (H'), which can only make the value smaller.
 
-The result: (5) holds for each `B` if `r = 9` or `r = 10`, and also for `4 <= r <= 8`, except possibly for the sizes in the table of the claim. The smallest difference of the two sides, over all sizes with `4 <= r <= 10`, is more than `0.01` (it occurs for `r = 8`, `d = 22`). So rounding is not a problem.
+The result: (5) holds for each `B` if `r = 9` or `r = 10`, and also for `4 <= r <= 8`, except possibly for the sizes in the table of the claim. The smallest difference of the two sides, over all sizes with `4 <= r <= 10`, is more than `0.04`. So rounding is not a problem.
 
-By (6) and (7), `M` has a full scheme, or its size is in the table. If it is paving, use part 3. In all other cases `M` is in the finite list: as it is irreducible, it has no loops and no parallel elements, and by Lemmas 3 and 4 its dual has no loops, no parallel elements, and no four elements as in Lemma 4. So `M` has a full scheme by assumption. ∎
+By (6) and (7), `M` has a full scheme, or its size is in the table. If it is paving, use part 3. In all other cases `M` is in the finite list: it is irreducible, so it has no loops and no parallel elements, and (4) holds. So `M` has a full scheme by assumption. ∎
 
-**Checks by program.** `research/artifacts/op-convex/matroid_recursion.py` runs the reductions of part 2 as a recursion for random matroids of corank at most 3 on at most 8 elements, given by vectors over small fields, and tests the definition of a full scheme. No failure was found; a control with a wrong order in Lemma 1 failed each time. `research/artifacts/op-convex/matroid_num_check.py` checks the numbers in (6), the two simpler conditions of case 1 for `r < 60` and sample values of `d < 3000`, the bounds (H') and (G) against exact values of `p_B` in 120 random cases, and the formula for `N` for uniform matroids with `d <= 8`. These are tests of the text, not part of the proof. The program in (7) is part of the proof.
+**Checks by program.** `research/artifacts/op-convex/strong_rank3_check.py` builds the orders of Lemma 4 and tests the definition of a strong order map. `research/artifacts/op-convex/matroid_num_check.py` checks the numbers in (6), the two simpler conditions of case 1 for `r < 60` and sample values of `d < 3000`, the bounds (H') and (G) against exact values of `p_B` in 120 random cases, and the formula for `N` for uniform matroids with `d <= 8`. `research/artifacts/op-convex/matroid_recursion.py` belongs to an earlier version of part 2, which treated the four-point line and the irreducible matroids of corank 3 one by one; its full schemes were tested without a failure. These are tests of the text, not part of the proof. The program in (7) is part of the proof.
