@@ -6215,6 +6215,7 @@ import GroupApproximation.TwoTapes.Hotel.Fill
 import GroupApproximation.TwoTapes.Hotel.Hidden
 import GroupApproximation.TwoTapes.Hotel.LateRooms
 import GroupApproximation.TwoTapes.Hotel.Notice
+import GroupApproximation.TwoTapes.Hotel.Numbers
 import GroupApproximation.TwoTapes.Hotel.OpNorm
 import GroupApproximation.TwoTapes.Hotel.Painting
 import GroupApproximation.TwoTapes.Hotel.PaperGroup
