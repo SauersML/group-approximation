@@ -51,12 +51,13 @@ is a left-orderable group that is not sofic.  So by (1) and (2) some forbidden t
 left-orderable group, and there is a finitely generated, recursively presented witness.  BO and LI stay open.
 
 **What it does not claim.**
-- It does not produce a finitely presented witness.  The Bludov--Glass right-orderable Higman embedding
-  (Proc. LMS 99 (2009)) would upgrade (2) to a finitely presented left-orderable witness only under its own
-  hypothesis on the order, which was not re-read here.  A left order with a recursively enumerable positive cone
-  on a recursively presented group forces a decidable word problem, and `P(P_T)` need not have one.
-- The unique-product cell is not covered: unique products is not visibly axiomatized by propositional clauses on
-  a quotient.
+- It does not itself produce a finitely presented witness.  (Corrected on 16 December 2026.)  The right-orderable Higman
+  embedding of Bludov and Glass (Proc. LMS 99 (2009), Theorem D) has no hypothesis on the order: a finitely
+  generated, recursively presented left-orderable group embeds in a finitely presented one.  So (2) does give
+  finitely presented witnesses for LO, and by `higman-theorem-for-classes-closed-under-extension`, part 3, for LI
+  too.  For BO this is open.
+- The unique-product cell is not covered here.  It is covered by part 3 of the page just named, with first-order
+  sentences in the place of propositional clauses.
 
 **Calibration.**
 - *Torsion.*  A table containing elements `1 != x` with `m(1,1) = 1` and `m(x, x) = 1` embeds in no LO group, and

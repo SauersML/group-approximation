@@ -113,6 +113,11 @@ principle some classes fail at once:
 - *Sofic groups*, which finite permutations imitate: open, together with Higman's embedding theorem inside this class
   (`sofic-higman-embedding-theorem`).
 
+For groups with an order the answer is yes. There is a finitely presented left-orderable group that contains all finitely presented
+left-orderable groups (Bludov and Glass), and the same holds for locally indicable groups, for groups with unique products, and for
+torsion-free groups (Belegradek, Chiodo). The common reason is that these classes are closed under extensions and have axioms that a
+program can list (`higman-theorem-for-classes-closed-under-extension`). For bi-orderable groups we do not know it.
+
 ## Who can use it
 
 - *Computability and complexity.* The class with quadratic Dehn function is a natural example in which every member is in NP
