@@ -61,7 +61,7 @@ If a type-preserving automorphism is trivial on Y, then it fixes every special v
 
 *The pairs (g⁺, g⁻), for g in G strongly regular, are dense in the set of opposite pairs in Y × Y.*
 
-*Credit.* This follows from Ballmann and Brin (*Orbihedra of nonpositive curvature*, Publ. Math. IHÉS 82, 1995, Theorem 8.9): if a group acts properly and cocompactly on a Euclidean building, every compact subset of an apartment lies in an apartment on which its stabilizer acts cocompactly. Their proof uses the same stationary measure on galleries and the same recurrence as the proof below, which we found without knowing theirs and keep for completeness.
+*Credit.* This follows from Ballmann and Brin (*Orbihedra of nonpositive curvature*, Publ. Math. IHÉS 82, 1995, Theorem 8.9): if a group acts properly and cocompactly on a Euclidean building, every compact subset of an apartment lies in an apartment on which its stabilizer acts cocompactly. Their proof also uses a stationary measure on galleries and recurrence. We found the proof below without knowing theirs and keep it for completeness.
 
 *Galleries.* Let A_0 be the model apartment and W its affine Weyl group. Let τ in W be a translation whose direction lies in the interior of a chamber at infinity. Choose a chamber C_0 and a point o in its interior such that the line L_0 through o and τo meets no face of codimension two or more; a generic o has this property. This line is not parallel to any wall. It passes through the chambers …, C_0, C_1, C_2, … one after the other, and C_{i+l} = τC_i for some l ≥ 1. It crosses every wall at most once, so all finite parts of this gallery are minimal. Let s_i be the type of the panel between C_{i−1} and C_i. Then s_{i+l} = s_i.
 

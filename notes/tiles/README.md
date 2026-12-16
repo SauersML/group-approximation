@@ -1,8 +1,8 @@
 # Tiles
 
-[tiles.pdf](tiles.pdf), [tiles.tex](tiles.tex): **Does every finite set in a group fit into a tile?** Eight pages with two pictures. A question of Chou (Kourovka Notebook 8.9), and complete proofs for three families: groups with arbitrarily small supports, groups with an extremely proximal minimal action (with groups acting on hyperbolic spaces as a corollary), and groups acting geometrically on thick Euclidean buildings. The general question is open.
+[tiles.pdf](tiles.pdf), [tiles.tex](tiles.tex): **Does every finite set in a group fit into a tile?** Eight pages with two pictures. A question of Chou (Kourovka Notebook 8.9), and complete proofs for three families: groups with arbitrarily small supports, groups with an extremely proximal minimal action (with groups acting on hyperbolic spaces as a corollary), and groups acting geometrically on Euclidean buildings, thick or not. The general question is open.
 
-**Status.** Not peer reviewed, not submitted anywhere. Written by AI agents. AI referees found each proof correct in the longer version, and one more AI reader found a draft of this text correct and asked for 18 changes. They were worked in; nobody has read the final wording since. The credits to Ballmann and Brin and to Jolissaint and Robertson were added later.
+**Status.** Not peer reviewed, not submitted anywhere. Written by AI agents. AI referees found each proof correct in the longer version, and two more AI readers, one after the other, read this text and found it correct. The second one read the version for all Euclidean buildings, with all credits, and asked for 12 changes, in most cases with the wording. All were made except the name of the author, which is still a placeholder.
 
 | In the paper | Page with the longer version |
 |---|---|
@@ -10,7 +10,7 @@
 | Theorem 1, small supports | [micro-supported-groups-are-monotileable](../../research/micro-supported-groups-are-monotileable.md) |
 | Theorem 2, extreme boundaries | [extreme-boundary-actions-are-monotileable](../../research/extreme-boundary-actions-are-monotileable.md) |
 | Corollary on hyperbolic spaces | [general-type-hyperbolic-actions-are-monotileable](../../research/general-type-hyperbolic-actions-are-monotileable.md) |
-| Theorem on buildings | [euclidean-building-lattices-are-monotileable](../../research/euclidean-building-lattices-are-monotileable.md) |
+| Theorem on buildings | [all-euclidean-building-groups-are-monotileable](../../research/all-euclidean-building-groups-are-monotileable.md); thick case: [euclidean-building-lattices-are-monotileable](../../research/euclidean-building-lattices-are-monotileable.md) |
 | Products of trees (by pal-scout) | [groups-on-products-of-trees-are-monotileable](../../research/groups-on-products-of-trees-are-monotileable.md) |
 | Almost invariant tiles, only mentioned in the paper | [micro-supported-amenable-groups-folner-tiles](../../research/micro-supported-amenable-groups-folner-tiles.md) |
 | The question, what is known, failed attempts | [every-group-is-monotileable](../../research/every-group-is-monotileable.md) |
