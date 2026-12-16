@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520" font-family="Helvetica, Arial, sans-serif">
+<title>sliding the middle block</title>
+<rect width="980" height="520" fill="#ffffff"/>
+<text x="490.0" y="42.0" font-size="24" fill="#222222" font-weight="bold" text-anchor="middle">Slide the middle block: a cone and its two neighbours</text>
+<polygon points="90.0,380.0 340.0,380.0 340.0,130.0 90.0,130.0" fill="#9dbfe0" fill-opacity="0.35" stroke="#222222" stroke-width="0.0" stroke-linejoin="round"/>
+<line x1="90.0" y1="380.0" x2="340.0" y2="380.0" stroke="#8a8a8a" stroke-width="1.8" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="340.0" y1="380.0" x2="340.0" y2="130.0" stroke="#8a8a8a" stroke-width="1.8" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="340.0" y1="130.0" x2="90.0" y2="130.0" stroke="#8a8a8a" stroke-width="1.8" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="90.0" y1="130.0" x2="90.0" y2="380.0" stroke="#8a8a8a" stroke-width="1.8" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="340.0" y1="380.0" x2="340.0" y2="130.0" stroke="#f3a72e" stroke-width="6.0" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="90.0" y1="380.0" x2="340.0" y2="380.0" stroke="#2f6fb0" stroke-width="6.0" stroke-opacity="1.00" stroke-linecap="round"/>
+<line x1="90.0" y1="380.0" x2="340.0" y2="130.0" stroke="#222222" stroke-width="1.5" stroke-opacity="1.00" stroke-linecap="round" stroke-dasharray="7 5"/>
+<line x1="271.2" y1="198.8" x2="328.7" y2="256.2" stroke="#b8740a" stroke-width="2.4" stroke-opacity="1.00" stroke-linecap="round"/><polygon points="335.1,262.6 323.7,258.3 330.8,251.2" fill="#b8740a" fill-opacity="1.00" stroke="#222222" stroke-width="0.0" stroke-linejoin="round"/>
+<line x1="158.8" y1="311.2" x2="216.2" y2="368.7" stroke="#2f6fb0" stroke-width="2.4" stroke-opacity="1.00" stroke-linecap="round"/><polygon points="222.6,375.1 211.2,370.8 218.3,363.7" fill="#2f6fb0" fill-opacity="1.00" stroke="#222222" stroke-width="0.0" stroke-linejoin="round"/>
+<circle cx="271.2" cy="198.8" r="5.0" fill="#222222"/>
+<circle cx="158.8" cy="311.2" r="5.0" fill="#222222"/>
+<circle cx="215.0" cy="255.0" r="6.0" fill="#ffffff"/><circle cx="215.0" cy="255.0" r="3.4" fill="#8a8a8a"/>
+<circle cx="340.0" cy="255.0" r="5.5" fill="#b8740a"/>
+<circle cx="215.0" cy="380.0" r="5.5" fill="#2f6fb0"/>
+<text x="215.0" y="414.0" font-size="15" fill="#8a8a8a" font-weight="normal" text-anchor="middle">second number</text>
+<text x="68" y="255" font-size="15" fill="#8a8a8a" text-anchor="middle" transform="rotate(-90 68 255)">third number</text>
+<text x="215.0" y="102.0" font-size="16" fill="#222222" font-weight="normal" text-anchor="middle">the face (1, ?, ?, -1) of the 4-dimensional cube</text>
+<text x="465.0" y="118.0" font-size="18" fill="#222222" font-weight="bold" text-anchor="middle">neighbour</text>
+<rect x="390" y="135" width="150" height="180" rx="8" fill="#f3a72e" fill-opacity="0.22" stroke="#222222" stroke-width="1.4"/>
+<line x1="403.0" y1="165.0" x2="527.0" y2="165.0" stroke="#8a8a8a" stroke-width="1.0" stroke-opacity="1.00" stroke-linecap="round" stroke-dasharray="3 4"/>
+<line x1="403.0" y1="225.0" x2="527.0" y2="225.0" stroke="#8a8a8a" stroke-width="1.0" stroke-opacity="1.00" stroke-linecap="round" stroke-dasharray="3 4"/>
+<line x1="403.0" y1="285.0" x2="527.0" y2="285.0" stroke="#8a8a8a" stroke-width="1.0" stroke-opacity="1.00" stroke-linecap="round" stroke-dasharray="3 4"/>
+<circle cx="420.0" cy="165.0" r="8.0" fill="#222222"/>
+<circle cx="450.0" cy="165.0" r="8.0" fill="#222222"/>
+<circle cx="480.0" cy="225.0" r="8.0" fill="#222222"/>
+<circle cx="510.0" cy="285.0" r="8.0" fill="#222222"/>
+<text x="465.0" y="342.0" font-size="15" fill="#222222" font-weight="normal" text-anchor="middle">over it: the right edge</text>
+<text x="465.0" y="364.0" font-size="12" fill="#8a8a8a" font-weight="normal" text-anchor="middle">two high, one middle, one low</text>
+<text x="660.0" y="118.0" font-size="18" fill="#222222" font-weight="bold" text-anchor="middle">the cone</text>
+<rect x="585" y="135" width="150" height="180" rx="8" fill="#9dbfe0" fill-opacity="0.22" stroke="#222222" stroke-width="1.4"/>
+<line x1="598.0" y1="165.0" x2="722.0" y2="165.0" stroke="#8a8a8a" stroke-width="1.0" stroke-opacity="1.00" stroke-linecap="round" stroke-dasharray="3 4"/>
+<line x1="598.0" y1="225.0" x2="722.0" y2="225.0" stroke="#8a8a8a" stroke-width="1.0" stroke-opacity="1.00" stroke-linecap="round" stroke-dasharray="3 4"/>
+<line x1="598.0" y1="285.0" x2="722.0" y2="285.0" stroke="#8a8a8a" stroke-width="1.0" stroke-opacity="1.00" stroke-linecap="round" stroke-dasharray="3 4"/>
+<circle cx="615.0" cy="165.0" r="8.0" fill="#222222"/>
+<circle cx="645.0" cy="225.0" r="8.0" fill="#222222"/>
+<circle cx="675.0" cy="225.0" r="8.0" fill="#222222"/>
+<circle cx="705.0" cy="285.0" r="8.0" fill="#222222"/>
+<text x="660.0" y="342.0" font-size="15" fill="#222222" font-weight="normal" text-anchor="middle">over it: the square</text>
+<text x="660.0" y="364.0" font-size="12" fill="#8a8a8a" font-weight="normal" text-anchor="middle">one high, two middle, one low</text>
+<text x="855.0" y="118.0" font-size="18" fill="#222222" font-weight="bold" text-anchor="middle">neighbour</text>
+<rect x="780" y="135" width="150" height="180" rx="8" fill="#2f6fb0" fill-opacity="0.22" stroke="#222222" stroke-width="1.4"/>
+<line x1="793.0" y1="165.0" x2="917.0" y2="165.0" stroke="#8a8a8a" stroke-width="1.0" stroke-opacity="1.00" stroke-linecap="round" stroke-dasharray="3 4"/>
+<line x1="793.0" y1="225.0" x2="917.0" y2="225.0" stroke="#8a8a8a" stroke-width="1.0" stroke-opacity="1.00" stroke-linecap="round" stroke-dasharray="3 4"/>
+<line x1="793.0" y1="285.0" x2="917.0" y2="285.0" stroke="#8a8a8a" stroke-width="1.0" stroke-opacity="1.00" stroke-linecap="round" stroke-dasharray="3 4"/>
+<circle cx="810.0" cy="165.0" r="8.0" fill="#222222"/>
+<circle cx="840.0" cy="225.0" r="8.0" fill="#222222"/>
+<circle cx="870.0" cy="285.0" r="8.0" fill="#222222"/>
+<circle cx="900.0" cy="285.0" r="8.0" fill="#222222"/>
+<text x="855.0" y="342.0" font-size="15" fill="#222222" font-weight="normal" text-anchor="middle">over it: the bottom edge</text>
+<text x="855.0" y="364.0" font-size="12" fill="#8a8a8a" font-weight="normal" text-anchor="middle">one high, one middle, two low</text>
+<line x1="580.0" y1="225.0" x2="562.0" y2="225.0" stroke="#b8740a" stroke-width="2.4" stroke-opacity="1.00" stroke-linecap="round"/><polygon points="553.0,225.0 564.0,220.0 564.0,230.0" fill="#b8740a" fill-opacity="1.00" stroke="#222222" stroke-width="0.0" stroke-linejoin="round"/>
+<line x1="740.0" y1="225.0" x2="758.0" y2="225.0" stroke="#2f6fb0" stroke-width="2.4" stroke-opacity="1.00" stroke-linecap="round"/><polygon points="767.0,225.0 756.0,230.0 756.0,220.0" fill="#2f6fb0" fill-opacity="1.00" stroke="#222222" stroke-width="0.0" stroke-linejoin="round"/>
+<text x="490.0" y="448.0" font-size="16" fill="#222222" font-weight="normal" text-anchor="middle">A point on the diagonal has two equal middle numbers. Move one up and the other down by the same amount:</text>
+<text x="490.0" y="472.0" font-size="16" fill="#222222" font-weight="normal" text-anchor="middle">the point stays on the square until one of them reaches the high or the low number. There begins a face over a neighbour.</text>
+<text x="490.0" y="496.0" font-size="16" fill="#222222" font-weight="normal" text-anchor="middle">One face over the cone, one over each neighbour: three faces, as many as Kalai's count needs.</text>
+</svg>

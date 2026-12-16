@@ -3,7 +3,7 @@ rg: 2
 id: op-fewest-faces-around-an-axis
 kind: claim
 title: The least number of faces of a centrally symmetric polytope with several groups of mirrors around one axis; for two threefold axes it is 267, attained by a twisted prism
-artifacts: [research/artifacts/op-convex/orbit_count.py]
+artifacts: [research/artifacts/op-convex/orbit_count.py, research/artifacts/op-convex/above_middle_below.svg]
 ---
 **Statement.** Faces are nonempty and a polytope is a face of itself. Let `W` be a finite reflection group on `R^d` whose fixed space is a line, with irreducible components `W_1, …, W_q` of the types `A_n`, `B_n`, `D_n` (`n >= 4`), `H_3`, `F_4`, `H_4`, `I_2(p)` (`p >= 3`). Let `P = -P` be a `W`-invariant convex polytope with interior points. Give each component two numbers:
 
@@ -16,7 +16,7 @@ artifacts: [research/artifacts/op-convex/orbit_count.py]
 
 Here `w(2), w(3), … = 3, 13, 27, 141, 303, 1429, …` as in [[op-kalai-mirror-polytopes]] (c). So `A_i = 3, 7, 27, 51, 213, 379, …` for `A_1, A_2, A_3, …`; the two rows agree for `A_2 = I_2(3)`.
 
-(a) Suppose that `W` is not one of the exceptions in [[op-kalai-common-line]] (b). Then `P` has at least
+(a) Suppose that `W` is not one of the exceptions in [[op-kalai-common-line]] (b), or that `W` is one of the groups in (c) there. (At most three components without `-1` is enough.) Then `P` has at least
 
 `2 A_1A_2…A_q + B_1B_2…B_q` faces.
 
@@ -24,7 +24,7 @@ Here `w(2), w(3), … = 3, 13, 27, 141, 303, 1429, …` as in [[op-kalai-mirror-
 
 (c) For the groups in (a), a polytope `P` with exactly `3^d` faces exists iff all components are of the types `A_n`, `B_n`, `D_n`, and at most one of them is of a type `A_n` with `n = 2` or `n >= 4`.
 
-**The picture.** Put the axis upright. Cut a polytope at half height. Its faces are of three kinds: above the middle, through the middle, below it. For one group of mirrors the smallest numbers are `A_1`, `B_1`, `A_1`: the cube standing on a corner has `7 + 13 + 7 = 27`. For several groups each kind is multiplied by itself. So two threefold groups give `7·7 + 13·13 + 7·7 = 267`, and not `27·27/3 = 243`.
+**The picture.** Put the axis upright. Cut a polytope at half height. Its faces are of three kinds: above the middle, through the middle, below it. For one group of mirrors the smallest numbers are `A_1`, `B_1`, `A_1`: the cube standing on a corner has `7 + 13 + 7 = 27`. For several groups each kind is multiplied by itself. So two threefold groups give `7·7 + 13·13 + 7·7 = 267`, and not `27·27/3 = 243`. Drawn in `research/artifacts/op-convex/above_middle_below.svg`.
 
 **Attained by** the twisted prism: take a triangle times a triangle (dimension 4), put it at height `1`, its opposite at height `-1`, and take the convex hull. All its faces lie at the top, at the bottom, or go from the top to the bottom, so none is wasted. For polygons with an odd number `p` of sides it is the same. The other components in (b) enter as factors: a cube or a regular polytope.
 

@@ -3,7 +3,7 @@ rg: 2
 id: op-fewest-faces-with-given-mirrors
 kind: claim
 title: The least number of faces of a polytope with given mirrors, for every irreducible finite reflection group; it is attained by the regular polytopes, the cube and Gosset's polytopes
-artifacts: [research/artifacts/op-convex/fewest_faces.py]
+artifacts: [research/artifacts/op-convex/fewest_faces.py, research/artifacts/op-convex/regular_bodies.svg]
 ---
 **Statement.** Faces are nonempty and a polytope is a face of itself. Let `W` be a finite reflection group on `R^n` with fixed space `0`, and let `P` run through the `W`-invariant convex polytopes with interior points. Let `r` be the number of rays (one-dimensional cones) of the mirror arrangement of `W`.
 
@@ -28,7 +28,7 @@ artifacts: [research/artifacts/op-convex/fewest_faces.py]
 
 **In one sentence.** Among all polytopes with the mirrors of a regular polytope, the regular one and its dual (and only regular ones) have the fewest faces.
 
-**The picture.** The mirrors cut space into cones. Over every ray of this fan every invariant polytope has one face, so there are at least as many proper faces as rays. In a regular polytope there are no others: the rays are the axes through the centres of its faces. If the Coxeter diagram has a branch, then no polytope can do this. Suppose the faces over any two of the rays of one cone were nested. For three nodes in the three arms there would be `F(a) ⊂ F(b) ⊂ F(c)`. Seen from `b`, the arms of `a` and `c` are the same part of the diagram, and `F(b)` would have to be extended in the directions of this part (because of `a`) and not extended in them (because of `c`). So over one of the three pairs there are further faces. Counting the cheapest choice gives the numbers in the table, and Gosset's polytopes have just these.
+**The picture.** The mirrors cut space into cones. Over every ray of this fan every invariant polytope has one face, so there are at least as many proper faces as rays. In a regular polytope there are no others: the rays are the axes through the centres of its faces (hexagon, cube and 24-cell are drawn in `research/artifacts/op-convex/regular_bodies.svg`). If the Coxeter diagram has a branch, then no polytope can do this. Suppose the faces over any two of the rays of one cone were nested. For three nodes in the three arms there would be `F(a) ⊂ F(b) ⊂ F(c)`. Seen from `b`, the arms of `a` and `c` are the same part of the diagram, and `F(b)` would have to be extended in the directions of this part (because of `a`) and not extended in them (because of `c`). So over one of the three pairs there are further faces. Counting the cheapest choice gives the numbers in the table, and Gosset's polytopes have just these.
 
 **What this says about Kalai's `3^d` conjecture** ([[op-kalai-three-to-the-d-conjecture]]). For centrally symmetric polytopes with an irreducible group of mirrors of rank `d` the bound `3^d` is exact for `B_d`, `D_d` and `A_3 = D_3`. In all other cases of rank at least 2 the true minimum is larger: for example `63 > 27` for `H_3`, `241 > 81` for `F_4`, `2641 > 81` for `H_4`, `5869 > 729` for `E_6`, `33771 > 2187` for `E_7` and `1503841 > 6561` for `E_8`.
 

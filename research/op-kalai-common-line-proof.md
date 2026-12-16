@@ -145,35 +145,102 @@ For `N` as in section 4 let
 
 where `M` runs through the `2|T|` neighbours and `M'` through the extended sets of `N`.
 
-**Lemma 8.** *Let all nodes of `N'` belong to components of type `A_1`, and let `c_M = 0` for all extended sets. If `c_N = 1`, then `c_M >= 1` for at least two neighbours `M`.*
+**The reach of a node and of a pair.** For a node `j in S_i` let
+
+`δ_j = (|ω_j|² - <ω_j,ω_{σ(j)}>) / (|ω_j|² + <ω_j,ω_{σ(j)}>)`.
+
+As `θ` is an isometry and all inner products of the `ω`'s of one component are positive, `0 <= δ_j < 1`, and `δ_j = 0` iff `σ(j) = j`. So `δ_j = 0` if `-1 in W_i`. For type `A_{m-1}`, `δ_j = |1 - 2j/m|` by (1); for type `D_n`, `δ_{n-1} = δ_n = 1/(n-1)`. For a large cross pair `N_i = {a,a'}` let `c_i = 1 - 2max(k,l)/m` for type `A`, and `c_i = 1/(n-1)` for type `D_n`. Then `0 < c_i < 1`, and by (1) and (5)
+
+`g/<ω_a,ω_{a'}> = 2c_i/(1 - c_i)`. (R1)
+
+(Type `A`: `<ω_k,ω_{m-l}> = kl/m`, so the quotient is `(m - 2max(k,l))/max(k,l)`. Type `D_n`: `(1/2)/((n-2)/4)`.)
+
+*(R2) If `i` is the only component in a state at `z in Z`, then `x_0y_0 >= c_i`.* With `x^i = uω_a`, `y^i = vω_{a'}` we have `uv<ω_a,ω_{a'}> = 1 - x_0y_0`, and `2x_0y_0 >= uvg` by the proof of Lemma 3. By (R1), `x_0y_0 >= (1 - x_0y_0)c_i/(1 - c_i)`, that is, `x_0y_0 >= c_i`.
+
+**Lemma 8.** *Let `c_M = 0` for all extended sets, and let `c_N = 1`. Suppose that*
+
+*(C1) `δ_j != 0` for at most one node `j in N'`; or*
+
+*(C2) `δ_j² < c_i` for all `j in N'` and all `i in T`.*
+
+*Then `c_M >= 1` for at least two neighbours `M`.*
 
 *Proof.* Let `F` be the only `N`-face; so `cl(O) ⊂ F^+ × F^{⋄+}`. Suppose that `c_M >= 1` for at most one neighbour. Then there is an `i_0 in T` such that, with `T' = T \ {i_0}`, both neighbours for each `i in T'` and at least one neighbour for `i_0` have `c_M = 0`. By Lemma 7, for `i in T'` every leading vector `v != 0` of `i` satisfies
 
 type `A`: `r(b-c) >= l(a-c)` and `r(a-b) >= k(a-c)`; type `D_n`: `b = 0`. (7)
 
-*Choice of two pairs.* We apply Lemma 2 with the following `φ`. Let `i in T'` be of type `A`, `N_i = {k,m-l}`. If `i in I_x(F)`, let `φ_k = k y_k min(x_k + x_{m-l}, m x_k)`, `φ_{m-l} = l y_{m-l} min(x_k + x_{m-l}, m x_{m-l})`. If `i in I_y(F)`, exchange `x` and `y` in these formulas. For all other `a in N` let `φ_a = x_ay_a`. The conditions of Lemma 2 hold. By (7), `x_{m-l} = b-c >= (l/r)(x_k + x_{m-l})` and `x_k >= (k/r)(x_k + x_{m-l})` on `O` for `i in I_x(F)`, and `r <= m`; so both minima are `x_k + x_{m-l} > 0`, and `φ_k = φ_{m-l}` means `k y_k = l y_{m-l}`. So we get two pairs `(x,y) in Σ_+`, `(x',y') in Σ_-`, both in `cl(O) ⊂ F^+ × F^{⋄+}`, such that for `i in T'` of type `A`
+*Normalisation for `i_0`.* By polarity we may assume `i_0 in I_x(F)`. The map `θ` gives `c_M = c_{σ(M)}` for all `M`. So we may replace `N` by `σ(N)` and `F` by `θF`: extended sets go to extended sets and neighbours to neighbours, `i_0` stays in `I_x`, and the numbers `δ_j` and `c_i` stay the same. This exchanges the block lengths `k` and `l`, and maps the neighbour with `Y'_i` of `N` to the neighbour with `Y_i` of `σ(N)`: `{r,r+k}` goes to `{l,k+l}`, and `{1,n-1}` to `{1,n}`. So we may assume that the neighbour with `Y_{i_0}` has `c_M = 0`. Let `N_{i_0} = {a,a'}` with `a = m-l`, `a' = k` for type `A`, and `a = n-1`, `a' = n` for type `D_n`. By Lemma 7, for all `x in F^+` with `x^{i_0} != 0`
+
+type `A`: `r x_a >= l(x_a + x_{a'})`; type `D_n`: `x_a >= x_{a'}`. (7')
+
+In particular `x_a > 0` if `x^{i_0} != 0`.
+
+*Choice of two pairs.* We apply Lemma 2 with the following `φ`. Let `i in T'` be of type `A`, `N_i = {k,m-l}`. If `i in I_x(F)`, let `φ_k = k y_k min(x_k + x_{m-l}, m x_k)`, `φ_{m-l} = l y_{m-l} min(x_k + x_{m-l}, m x_{m-l})`. If `i in I_y(F)`, exchange `x` and `y` in these formulas. For `i_0` let `φ_a = y_a min(x_a + x_{a'}, h x_a)` and `φ_{a'} = λ x_{a'}y_{a'}`, where `h = m` for type `A` and `h = 2` for type `D_n`, and where `λ > 0` is so small that `λ(|ω_a|² - <ω_a,ω_{σ(a)}>) < g`. For all other nodes in `N` let `φ_b = x_by_b`. The conditions of Lemma 2 hold. We get a connected set `S_φ ⊂ O`, on which all `φ_b` are equal and positive, and two pairs in its closure: `(x,y) in Σ_+`, `(x',y') in Σ_-`. Both are in `F^+ × F^{⋄+}`, so
+
+`<y,x> = <y,x'> = <y',x> = <y',x'> = 1`.
+
+Let `i in T' ∩ I_x(F)` be of type `A`. By (7), `x_{m-l} >= (l/r)(x_k + x_{m-l})` and `x_k >= (k/r)(x_k + x_{m-l})` on `O`, and `r <= m`; so on `S_φ` both minima are `x_k + x_{m-l} > 0`, and `k y_k = l y_{m-l}`. Hence for `i in T'` of type `A`
 
 `y^i, y'^i` (if `i in I_x(F)`), respectively `x^i, x'^i` (if `i in I_y(F)`), are multiples `>= 0` of `lω_k + kω_{m-l}`. (8)
 
-Moreover `<y,x> = <y,x'> = <y',x> = <y',x'> = 1`.
+For `i_0`, by (7'), `φ_a = y_a(x_a + x_{a'})` on `S_φ`. So `y_a(x_a + x_{a'}) = λx_{a'}y_{a'}`, and
 
-*Comparison.* Let `x'^♯` arise from `x'` by sliding the components `i in T' ∩ I_x(F)` of type `A`, and `y^♯` from `y` by sliding the components `i in T' ∩ I_y(F)` of type `A`; use the first slide if `k <= l` and the second one if `k > l`. By Lemma 6, `x'^♯ in F` and `y^♯ in F^⋄`. We claim that for every `i != i_0` there is a `g_i in W_i` with
+`y_a <= λy_{a'}`, `y'_a <= λy'_{a'}`. (8')
+
+*Comparison.* Let `x'^♯` arise from `x'` by sliding the components `i in T' ∩ I_x(F)` of type `A`, and `y^♯` from `y` by sliding the components `i in T' ∩ I_y(F)` of type `A`; use the first slide if `k <= l` and the second one if `k > l`. By Lemma 6, `x'^♯ in F` and `y^♯ in F^⋄`. We claim that for every `i in T'` there is a `g_i in W_i` with
 
 `-<(y^♯)^i, g_i(x'^♯)^i> = <y^i,x'^i> = <(y^♯)^i,(x'^♯)^i>`. (9)
 
 The second equation holds because only one of the two vectors is moved, by an element of `R_i`, and the other one is constant on the middle block. For the first:
 
-* `i not in T`: both vectors are `0`, or `W_i` is of type `A_1`; take `g_i = -1`.
-* `i in T'` of type `D_n`: the leading vector, `x'^i` or `y^i`, has last coordinate `0` by (7), or it is `0`. As `n-1` is even, the change of sign of the first `n-1` coordinates is in `W_i`. It maps this vector to its negative. Take it as `g_i`.
-* `i in T'` of type `A`: by polarity let `i in I_x(F)`, `x'^i = (a^k,b^r,c^l)`, which we may assume to be different from `0`, and `y^i = μ(lω_k + kω_{m-l})` by (8). Then `<y^i,x'^i> = μ(l·ka - k·lc) = μkl(a-c)`. Let `k <= l`. By (7) the upper entries reach `a` first (or at the same time) in the first slide, so `(x'^♯)^i = (a^{k+l},b_2^{r-l},c^l)` with `b_2 >= c`. Let `g_i` reverse the order of the coordinates. Then `-<ω_k,g_i(x'^♯)^i>` is minus the sum of the `k` smallest entries, that is, `-kc`, and `-<ω_{m-l},g_i(x'^♯)^i>` is the sum of the `l` largest entries, `la`. Together: `μ(-lkc + kla) = μkl(a-c)`. If `k > l`, the second slide gives `(a^k,b_1^{r-k},c^{k+l})`, with the same two sums.
+* *Type `D_n`:* the leading vector, `x'^i` or `y^i`, has last coordinate `0` by (7), or it is `0`. As `n-1` is even, the change of sign of the first `n-1` coordinates is in `W_i`. It maps this vector to its negative. Take it as `g_i`.
+* *Type `A`:* by polarity in this one component let `i in I_x(F)`, `x'^i = (a^k,b^r,c^l)`, which we may assume to be different from `0`, and `y^i = μ(lω_k + kω_{m-l})` by (8). Then `<y^i,x'^i> = μ(l·ka - k·lc) = μkl(a-c)`. Let `k <= l`. By (7) the upper entries reach `a` first (or at the same time) in the first slide, so `(x'^♯)^i = (a^{k+l},b_2^{r-l},c^l)` with `b_2 >= c`. Let `g_i` reverse the order of the coordinates. Then `-<ω_k,g_i(x'^♯)^i>` is minus the sum of the `k` smallest entries, that is, `-kc`, and `-<ω_{m-l},g_i(x'^♯)^i>` is the sum of the `l` largest entries, `la`. Together: `μ(-lkc + kla) = μkl(a-c)`. If `k > l`, the second slide gives `(a^k,b_1^{r-k},c^{k+l})`, with the same two sums.
 
-Now let `g = w_0^{i_0} Π_{i != i_0} g_i`, where `w_0^{i_0}` is the component of `w_0` in `W_{i_0}`. From `-gx'^♯ in P` we get `<y^♯,-gx'^♯> <= 1 = <y^♯,x'^♯>`, and by (9)
+Now let `g = Π_{i in T'} g_i · Π_{i not in T'} w_0^i`, where `w_0^i` is the component of `w_0` in `W_i`. From `-gx'^♯ in P` we get `<y^♯,-gx'^♯> <= 1 = <y^♯,x'^♯>`. For vectors `p, q` in `V_{i_0}` let `D(p,q) = <p,θq> - <p,q>`. By (9)
 
-`<y^{i_0},θx'^{i_0}> - <y^{i_0},x'^{i_0}> <= 2y_0x'_0 < 0`. (10)
+`D(y^{i_0},x'^{i_0}) - Σ_{j in N'} κ_jy_jx'_j <= 2y_0x'_0 < 0`, where `κ_j = |ω_j|² - <ω_j,ω_{σ(j)}> = |ω_j|² · 2δ_j/(1 + δ_j)`. (10)
 
-In the same way, with the two pairs exchanged, `<y'^{i_0},θx^{i_0}> - <y'^{i_0},x^{i_0}> < 0`. (10')
+In the same way (10) holds with the two pairs exchanged.
 
-*End.* So `x^{i_0}`, `x'^{i_0}`, `y^{i_0}`, `y'^{i_0}` are all different from `0`. By polarity let `i_0 in I_x(F)`. Let `N_{i_0} = {a,a'}`. One neighbour for `i_0` has `c_M = 0`; by Lemma 7 this means that one of the two coordinates of the leading vectors `x^{i_0}`, `x'^{i_0}`, say the one at `a`, is positive: for type `A`, `r(a-b) >= k(a-c) > 0` or `r(b-c) >= l(a-c) > 0`; for type `D_n`, `b >= 0` or `b <= 0`, and so `x_n > 0` or `x_{n-1} > 0`. As both pairs are in `Z`, `y_a = y'_a = 0`, so `y^{i_0} = vω_{a'}` with `v > 0`, hence `x_{a'} = 0`, and in the same way `x'_{a'} = 0`, `x'^{i_0} = u'ω_a` with `u' > 0`. By (5) the left side of (10) is `u'vg > 0`, a contradiction. ∎
+*The two ends.* At the two pairs no `i in T'` is in a state: in type `A`, if the vector in (8) is not `0`, both its coordinates are positive, and the other vector is `0`; in type `D_n`, if the leading vector is not `0`, it is `(a^{n-1},0)` with two positive coordinates. If `i_0` is in a state at `(x,y)`, then `x_a > 0`, so `y_a = 0`, and the state is
+
+`x^{i_0} = uω_a`, `y^{i_0} = vω_{a'}`; (S)
+
+the same holds for `(x',y')`. The set `S_φ` lies in one component of `O`. As `c_N < 3`, Lemma 4 shows that `i_0` is in a state at one of the two pairs. Call this pair `(x_1,y_1)` and the other one `(x_2,y_2)`, and write `(x_1)_0 = x_{10}` and so on. Let
+
+`A = -y_{10}x_{20} > 0`, `A' = -y_{20}x_{10} > 0`; so `AA' = (x_{10}y_{10})(x_{20}y_{20})`.
+
+Let `γ = c_{i_0}`. By (R2), `x_{10}y_{10} >= γ`. If `i_0` is not in a state at `(x_2,y_2)`, then `x_{20}y_{20} = 1`; so
+
+`AA' >= γ`, if `i_0` is not in a state at `(x_2,y_2)`. (S1)
+
+Let `E = <y_1^{i_0},x_2^{i_0}>`, `G = Σ_{j in N'} |ω_j|²(y_1)_j(x_2)_j`, and let `E'`, `G'` be the same numbers with `1` and `2` exchanged. All are `>= 0`. The components in `T'` contribute numbers `>= 0` to `<y_1,x_2>` and `<y_2,x_1>`. So `1 = <y_1,x_2> >= -A + E + G`, and
+
+`E + G <= 1 + A`, `E' + G' <= 1 + A'`. (S2)
+
+*Step 1: `D(y_2^{i_0},x_1^{i_0}) >= 0`.* Here `x_1^{i_0} = uω_a`. By (5) and (8'), `D(y_2^{i_0},ω_a) = g(y_2)_{a'} - (|ω_a|² - <ω_a,ω_{σ(a)}>)(y_2)_a >= 0`.
+
+*Step 2: `D(y_1^{i_0},x_2^{i_0}) >= 0`, except perhaps if `i_0` is of type `A`, `x_2^{i_0} != 0` and `y_2^{i_0} = 0`. In this case `-D(y_1^{i_0},x_2^{i_0}) < E · 2γ/(1 + γ)`.* Here `y_1^{i_0} = vω_{a'}`. If `x_2^{i_0} = 0`, then `D = 0`. If `x_2^{i_0} != 0` and `y_2^{i_0} != 0`, then `i_0` is in the state (S) at `(x_2,y_2)` and `D > 0` by (5). If `i_0` is of type `D_n`, then `θ` changes the sign of the last coordinate, `x_2^{i_0} = (α^{n-1},β)` with `β <= 0` by (7'), and `D(ω_n,x_2^{i_0}) = -β >= 0`. In the remaining case let `x_2^{i_0} = ζω_k + χω_{m-l}`, `a' = k`. We have to show that `<ω_k,θx_2^{i_0}> > <ω_k,x_2^{i_0}>(1-γ)/(1+γ)`. With `h = max(k,l)` we have `(1-γ)/(1+γ) = h/(m-h)`. By (1) the difference of the two sides is
+
+`k > l` or `k = l`: `χ l(m-2k)/(m-k)`; `k < l`: `(k/(m-l)) · ((m-2l)χ - (l-k)ζ)`.
+
+The first is positive, as `χ > 0` by (7'). For the second, (7') says `(r-l)χ >= lζ`. So `(l-k)ζ <= (l-k)(r-l)χ/l < (r-l)χ < (m-2l)χ`, as `m - 2l = r + k - l`.
+
+*Step 3: case (C1).* By Step 1 and (10) for `(x_2,y_2)`, `(x_1,y_1)` in this order, the sum in (10) is positive; so there is a `j in N'` with `δ_j != 0`, `(y_2)_j > 0` and `(x_1)_j > 0`. So `(y_1)_j = 0`. By (C1) all other nodes of `N'` have `κ = 0`. So (10) in the other order says `D(y_1^{i_0},x_2^{i_0}) <= -2A < 0`. By Step 2 we are in the exceptional case, and `2A < E · 2γ/(1+γ) <= (1 + A) · 2γ/(1+γ)` by (S2). This gives `A < γ`. Moreover `x_{10}e in P`, as an average, so `A' = <y_2,-x_{10}e> <= 1`. Hence `AA' < γ`. But `y_2^{i_0} = 0`, so `i_0` is not in a state at `(x_2,y_2)`, and (S1) gives a contradiction.
+
+*Step 4: case (C2).* Let `δ` be the maximum of the `δ_j`, `j in N'` (`0` if `N' = ∅`); so `δ² < γ`. As `2t/(1+t)` increases with `t`, `Σ κ_j(y_1)_j(x_2)_j <= G · 2δ/(1+δ)`. If for some `t in [0,1)` with `t >= δ` we have `-D(y_1^{i_0},x_2^{i_0}) <= E · 2t/(1+t)`, then (10) and (S2) give `2A <= (E + G)2t/(1+t) <= (1 + A)2t/(1+t)`, that is, `A <= t`. The same holds with `1` and `2` exchanged. So `A' <= δ` by Step 1, and `A <= max(δ,γ)` by Step 2.
+
+If `i_0` is not in a state at `(x_2,y_2)`, then `AA' <= max(δ²,δγ) < γ`, in contradiction to (S1).
+
+Let `i_0` be in the state (S) at both pairs, with `u, v` at the first and `u', v'` at the second. Then `E = u'v<ω_a,ω_{a'}>` and `E' = uv'<ω_a,ω_{a'}>`, and by (R1) `D(y_1^{i_0},x_2^{i_0}) = E · 2γ/(1-γ)`. So (10) and (S2) give `A <= -Eγ/(1-γ) + (1 + A - E)δ/(1+δ)`, that is,
+
+`A <= δ - ηE`, and in the same way `A' <= δ - ηE'`, where `η = (γ+δ)/(1-γ)`.
+
+Let `s = 1 - x_{10}y_{10} = uv<ω_a,ω_{a'}>` and `s' = 1 - x_{20}y_{20} = u'v'<ω_a,ω_{a'}>`. By (R2), `0 < s, s' <= 1 - γ`; and `EE' = ss'`. Let `q = (ss')^{1/2}`. As `A, A' > 0`, `ηE < δ` and `ηE' < δ`, so `ηq < δ`, and from `E + E' >= 2q`
+
+`AA' <= δ² - ηδ(E + E') + η²EE' <= (δ - ηq)²`.
+
+On the other hand `AA' = (1-s)(1-s') = 1 - (s + s') + q²`. For given `q`, `s + s' = s + q²/s` is largest at an end of the interval `[q²/(1-γ),1-γ]`, so `AA' >= γ(1 - q²/(1-γ))`. The function `f(q) = γ - γq²/(1-γ) - (δ - ηq)²` is concave. If `δ = 0`, then `A <= 0`, a contradiction. If `δ > 0`, then `f(0) = γ - δ² > 0` and `f(δ/η) = γ(1 - δ²(1-γ)/(γ+δ)²) > 0`; so `f(q) > 0` for `0 <= q <= δ/η`. This is a contradiction. ∎
 
 **Lemma 9.** *Let `T = {i}`, where `W_i` is of type `A_{m-1}`, and let `X = N_i = {k,m-l}` be large. If `c^T_{Y_i} = 0` or `c^T_{Y'_i} = 0`, then there is no state at any point of `Z^T_X`.*
 
@@ -195,7 +262,9 @@ Now suppose that there is a state at a point of `Z_X`, with `s = x_0`. By (ii) a
 
 *(ii) `|T| = 1`;*
 
-*(iii) all nodes of `N'` belong to components of type `A_1`.*
+*(iii) `δ_j != 0` for at most one node `j in N'`;*
+
+*(iv) `δ_j² < c_i` for all `j in N'` and all `i in T`.*
 
 *Proof.* `c_N >= 1` by Lemma 3. If `c^T_{M} >= 1` for an extended set `M` of `X` in `P_T`, then `c_{M ∪ N'} >= 1` by Lemma 5(a), and `s(N) >= 1 + 2`. So suppose that this is not the case. If `c^T_M = 0` for all neighbours `M` of `X`, then by the Corollary in section 4 (for `P_T`) there is no state on `cl(O^T_X) ∩ Z^T_X`, and `c_N >= 3` by Lemma 5(b). So suppose that `c^T_M >= 1` for at least one neighbour. By Lemma 5(a), `c_{M ∪ N'} >= 1`, so `s(N) >= 2`.
 
@@ -203,7 +272,7 @@ Now suppose that there is a state at a point of `Z_X`, with `s = x_0`. By (ii) a
 
 (ii) For type `D_n` this is (i). For type `A`: if both neighbours have `c^T_M >= 1`, then `s(N) >= 3`. If one of them has `c^T_M = 0`, then there is no state on `Z^T_X`, by Lemma 9, and `c_N >= 3` by Lemma 5(b).
 
-(iii) If `c_M >= 1` for an extended set of `N`, then `s(N) >= 1 + 2`. If `c_N >= 2`, then `s(N) >= 3` because of the neighbour just found. Otherwise use Lemma 8. ∎
+(iii), (iv) If `c_M >= 1` for an extended set of `N`, then `s(N) >= 1 + 2`. If `c_N >= 2`, then `s(N) >= 3` because of the neighbour just found. Otherwise use Lemma 8. ∎
 
 ## 6. The count
 
@@ -233,4 +302,6 @@ The sets `N` and extended sets for different `(T,κ,N')` are different: in the c
 
 if `s(N) >= 3` for all `N`, and in general at least `2/3` of this. This is (a) of the claim.
 
-*(b)* Suppose that `s(N) >= 3` does not follow from (i), (ii), (iii) for some `N`. As (i) fails, there is an `i in T` of type `A_{m-1}` with `N_i = {k,m-l}`, `k != l`; so `m/2 >= k + l >= 3`, and the type is `A_n` with `n >= 5`. As (ii) fails, there is another `j in T`. It has a large cross pair, so it is of type `A_{m'-1}` with `m' >= 4` or of type `D_n`. As (iii) fails, `N'` has a node in a component which is not of type `A_1`; it is not in `T`, and it does not contain `-1`. These are the three components excluded in (b). In all other cases `P` has at least `3^d` faces. ∎
+*(b)* Suppose that `s(N) >= 3` does not follow from (i), (ii), (iii) for some `N`. As (i) fails, there is an `i in T` of type `A_{m-1}` with `N_i = {k,m-l}`, `k != l`; so `m/2 >= k + l >= 3`, and the type is `A_n` with `n >= 5`. As (ii) fails, there is another `j in T`. It has a large cross pair, so it is of type `A_{m'-1}` with `m' >= 4` or of type `D_n`. As (iii) fails, `N'` has two nodes with `δ_j != 0`. They lie in two different components outside `T`, which do not contain `-1`. These are the four components excluded in (b). In all other cases `P` has at least `3^d` faces.
+
+*(c)* Let all components without `-1` be of type `A_2` or `A_3`, except at most one, of type `A_{m-1}` with `m <= 7`. If (i) fails for `N`, then the exceptional component is in `T`, with `m = 6` or `7` and `{k,l} = {1,2}`, because `3 <= k + l <= m/2`. Its `c_i` is `1/3` or `3/7`. The other components in `T` are of type `A_3`, with `k = l = 1` and `c_i = 1/2`. The nodes of `N'` belong to components of the types `A_1`, `A_2`, `A_3`, so `δ_j` is `0`, `1/3` or `1/2`, and `δ_j² <= 1/4 < c_i`. This is case (iv). ∎
