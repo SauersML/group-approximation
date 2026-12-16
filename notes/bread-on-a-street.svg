@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 418" width="900" height="418" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#222" role="img" aria-label="Eight houses of an endless street, to the right of the fence where the laying began. Below them loaves lie end to end, each as long as the square root of 2 plots. The second and the sixth house own no loaf. Arrows show how much of a loaf goes over each fence, always less than half">
+<rect x="0" y="0" width="900" height="418" fill="#ffffff"/>
+<text x="24" y="30" font-weight="bold">The first eight houses to the right of the starting fence</text>
+<text x="24" y="54">Each loaf is √2 plots long. It belongs to the house above its middle (the dot).</text>
+<g fill="#9ec0de" stroke="#222" stroke-width="1.8" stroke-linejoin="round">
+<path d="M82 156 V114 L108 88 L134 114 V156 Z"/><path d="M274 156 V114 L300 88 L326 114 V156 Z"/>
+<path d="M370 156 V114 L396 88 L422 114 V156 Z"/><path d="M466 156 V114 L492 88 L518 114 V156 Z"/>
+<path d="M658 156 V114 L684 88 L710 114 V156 Z"/><path d="M754 156 V114 L780 88 L806 114 V156 Z"/>
+</g>
+<g fill="#ffffff" stroke="#222" stroke-width="1.8" stroke-linejoin="round">
+<path d="M178 156 V114 L204 88 L230 114 V156 Z"/><path d="M562 156 V114 L588 88 L614 114 V156 Z"/>
+</g>
+<g text-anchor="middle">
+<text x="108" y="141">1</text><text x="204" y="141">0</text><text x="300" y="141">1</text><text x="396" y="141">1</text>
+<text x="492" y="141">1</text><text x="588" y="141">0</text><text x="684" y="141">1</text><text x="780" y="141">1</text>
+</g>
+<g stroke="#222" stroke-width="1.6">
+<rect x="-75.8" y="186" width="135.8" height="40" rx="16" fill="#f9d694"/>
+<rect x="60" y="186" width="135.8" height="40" rx="16" fill="#f2a82d"/><rect x="195.8" y="186" width="135.7" height="40" rx="16" fill="#f9d694"/>
+<rect x="331.5" y="186" width="135.8" height="40" rx="16" fill="#f2a82d"/><rect x="467.3" y="186" width="135.8" height="40" rx="16" fill="#f9d694"/>
+<rect x="603.1" y="186" width="135.7" height="40" rx="16" fill="#f2a82d"/><rect x="738.8" y="186" width="135.8" height="40" rx="16" fill="#f9d694"/>
+<path d="M900 186 H890.6 A16 16 0 0 0 874.6 202 V210 A16 16 0 0 0 890.6 226 H900" fill="#f2a82d"/>
+</g>
+<line x1="60" y1="84" x2="60" y2="262" stroke="#222" stroke-width="3"/>
+<g stroke="#222" stroke-width="1.5" stroke-dasharray="5 5">
+<line x1="156" y1="84" x2="156" y2="262"/><line x1="252" y1="84" x2="252" y2="262"/><line x1="348" y1="84" x2="348" y2="262"/>
+<line x1="444" y1="84" x2="444" y2="262"/><line x1="540" y1="84" x2="540" y2="262"/><line x1="636" y1="84" x2="636" y2="262"/>
+<line x1="732" y1="84" x2="732" y2="262"/><line x1="828" y1="84" x2="828" y2="262"/>
+</g>
+<g fill="#222">
+<circle cx="127.9" cy="206" r="4"/><circle cx="263.6" cy="206" r="4"/><circle cx="399.4" cy="206" r="4"/>
+<circle cx="535.2" cy="206" r="4"/><circle cx="670.9" cy="206" r="4"/><circle cx="806.7" cy="206" r="4"/>
+</g>
+<g stroke="#222" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M136 278 H176 M167 271 L176 278 L167 285"/><path d="M272 278 H232 M241 271 L232 278 L241 285"/>
+<path d="M368 278 H328 M337 271 L328 278 L337 285"/><path d="M424 278 H464 M455 271 L464 278 L455 285"/>
+<path d="M520 278 H560 M551 271 L560 278 L551 285"/><path d="M656 278 H616 M625 271 L616 278 L625 285"/>
+<path d="M712 278 H752 M743 271 L752 278 L743 285"/><path d="M808 278 H848 M839 271 L848 278 L839 285"/>
+</g>
+<g text-anchor="middle">
+<text x="60" y="284">start</text><text x="60" y="308">0</text>
+<text x="156" y="308">0.29</text><text x="252" y="308">0.41</text><text x="348" y="308">0.12</text><text x="444" y="308">0.17</text>
+<text x="540" y="308">0.46</text><text x="636" y="308">0.24</text><text x="732" y="308">0.05</text><text x="828" y="308">0.34</text>
+</g>
+<text x="24" y="346">The arrows show how much of a loaf goes over each fence (rounded).</text>
+<text x="24" y="371">In the evening each house has the bread that lies on its plot: exactly 1/√2 of a loaf.</text>
+<text x="24" y="396">The street goes on without end on both sides.</text>
+</svg>
