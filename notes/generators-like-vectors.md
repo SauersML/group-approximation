@@ -78,3 +78,26 @@ So we expect: *the theorem of Pappus holds for the elements of a group if and on
 - *The reason.* In the shortest example the three meeting points are `p`, `q` and `z[p⁻¹, q]z⁻¹`. The third one is on the line of the two others only if `p` and `q` commute.
 - *The theorem.* The theorem of Pappus fails for the elements of **every** group in our setting with rank at least 3. So commutative points do not help, and the expected "if and only if" is false. Prediction 5 follows, though with other elements than the nine we had in mind.
 - *What we learned.* The mistake was to look only at coordinates that are powers of one element. Other elements of the same line have coordinates that do not commute. As a gain we know now that the vectors of this branch cannot be replaced by vectors over a commutative field, once the rank is at least 3.
+
+## Predictions of the third round, written on 16 December 2026, 11:09 (ga-flows)
+
+The lead asked: does the theorem of Desargues hold for elements, and what are the "numbers" of this geometry?
+
+*What is not a prediction.* The elements are points of a projective space over a skew field. So the theorem of Desargues holds whenever all its points are elements. Also, any five elements `g_0, ..., g_4` of any group give such a figure: its ten points are the quotients `g_i⁻¹g_j`, and its ten lines are the triples `i, j, k`, because `g_i⁻¹g_j · g_j⁻¹g_k = g_i⁻¹g_k`. The open questions are which other figures there are, and which numbers occur.
+
+In 6 and 7, `F` is a free group, a point is a maximal cyclic subgroup, and a line is a maximal subgroup of rank 2.
+
+**6. All figures of Desargues come from five elements.** Take ten different points `p_ij` (`0 ≤ i < j ≤ 4`) of `F` such that for each triple `i, j, k` the points `p_ij, p_jk, p_ik` are on a line, and these ten lines are different. Then one of the following holds.
+
+- (a) There are five elements `g_0, ..., g_4` such that `g_i⁻¹g_j` is in `p_ij` for all `i < j`.
+- (b) One of the five numbers, say 0, is special: there are an element `t` and four elements `g_1, ..., g_4` such that `g_i⁻¹tg_i` is in `p_0i` and `g_i⁻¹g_j` is in `p_ij`.
+
+We predict the same for the smaller figure of four lines with their six meeting points (four elements, or `t` and three elements).
+
+**7. No number is rational, and the figure of Fano is always incomplete.** Four different points on a line have a cross-ratio, a number in the skew field up to conjugation. It is never a rational number; so there are no four harmonic points. And if four points of a plane are in general position, then the three meeting points of opposite sides are never all three elements of `F`.
+
+*Why we believe it.* For 7 there is a short argument on paper that nobody has read: the rank of elements is the same number in characteristic 0 and in characteristic 2. A line over the field with two elements has only three points, and the three meeting points are on a line in characteristic 2 but not in characteristic 0. For 6 we have only a heuristic: if `a, b, c` are part of a basis, the coefficients on the three lines `ab`, `bc`, `ac` must fit together, and they involve different letters. This says nothing about points that are not part of a basis. We would bet on 6 only two to one.
+
+*The test.* Points given by short words in three letters, and foldings of graphs. For 6: all figures of four lines and of Desargues among these points, and for each of them a search for the elements in (a) and (b). For 7: quadruples of points in general position, with the meeting points anywhere in the group.
+
+*What would prove us wrong.* For 6, one figure without such elements. The search uses only small powers, so a candidate must then be checked by hand. For 7, one quadruple with three meeting points.
