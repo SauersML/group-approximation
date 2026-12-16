@@ -25,5 +25,6 @@ Short invitations to new questions that came out of this project.
 | The theorem: the paradox, and one time fewer than the square root of N | [one-mirrored-cheap-copy-excludes-matrix-models](../../research/one-mirrored-cheap-copy-excludes-matrix-models.md) |
 | Area-preserving moves from 2V, with a map that doubles all areas, copy cheaply and can be imitated | [cheap-copying-one-way-in-a-sofic-group](../../research/cheap-copying-one-way-in-a-sofic-group.md) |
 | The group of signed lamps (a proposed proof) | [lamps.pdf](../short-proof/lamps.pdf) |
+| The same proof with shuffles only, without lamps and without a sign (a proposed proof) | [shuffles-only.md](shuffles-only.md) |
 
 Groups of matrices can be imitated by a classical theorem of Malcev: a finitely generated group of matrices over a field has enough finite quotients. More prices are in the [table for classical groups](../../research/artifacts/copying-price-table-2026-12-16.md).
