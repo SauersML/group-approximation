@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" font-family="Helvetica,Arial,sans-serif">
+<rect width="980" height="430" fill="#ffffff"/>
+<text x="30" y="38" font-size="19" fill="#222">The infinite group: one house for each coset of H. The letter t lives in the house H.</text>
+<text x="30" y="258" font-size="19" fill="#222">What finite pictures of L can see: only the blocks. The lamp of t is on in the whole block.</text>
+<path d="M40 110 L71.0 74 L102 110 Z" fill="#d9822b"/>
+<rect x="40" y="110" width="62" height="58" fill="#fbe3c4" stroke="#7b8794"/>
+<text x="71.0" y="146" font-size="18" text-anchor="middle" fill="#222">H</text>
+<path d="M110 110 L141.0 74 L172 110 Z" fill="#9fb3c8"/>
+<rect x="110" y="110" width="62" height="58" fill="#e8eef4" stroke="#7b8794"/>
+<text x="141.0" y="146" font-size="18" text-anchor="middle" fill="#222">gH</text>
+<path d="M180 110 L211.0 74 L242 110 Z" fill="#9fb3c8"/>
+<rect x="180" y="110" width="62" height="58" fill="#e8eef4" stroke="#7b8794"/>
+<path d="M250 110 L281.0 74 L312 110 Z" fill="#9fb3c8"/>
+<rect x="250" y="110" width="62" height="58" fill="#e8eef4" stroke="#7b8794"/>
+<path d="M342 110 L373.0 74 L404 110 Z" fill="#9fb3c8"/>
+<rect x="342" y="110" width="62" height="58" fill="#e8eef4" stroke="#7b8794"/>
+<path d="M412 110 L443.0 74 L474 110 Z" fill="#9fb3c8"/>
+<rect x="412" y="110" width="62" height="58" fill="#e8eef4" stroke="#7b8794"/>
+<path d="M482 110 L513.0 74 L544 110 Z" fill="#9fb3c8"/>
+<rect x="482" y="110" width="62" height="58" fill="#e8eef4" stroke="#7b8794"/>
+<path d="M552 110 L583.0 74 L614 110 Z" fill="#9fb3c8"/>
+<rect x="552" y="110" width="62" height="58" fill="#e8eef4" stroke="#7b8794"/>
+<path d="M644 110 L675.0 74 L706 110 Z" fill="#9fb3c8"/>
+<rect x="644" y="110" width="62" height="58" fill="#e8eef4" stroke="#7b8794"/>
+<path d="M714 110 L745.0 74 L776 110 Z" fill="#9fb3c8"/>
+<rect x="714" y="110" width="62" height="58" fill="#e8eef4" stroke="#7b8794"/>
+<path d="M784 110 L815.0 74 L846 110 Z" fill="#9fb3c8"/>
+<rect x="784" y="110" width="62" height="58" fill="#e8eef4" stroke="#7b8794"/>
+<path d="M854 110 L885.0 74 L916 110 Z" fill="#9fb3c8"/>
+<rect x="854" y="110" width="62" height="58" fill="#e8eef4" stroke="#7b8794"/>
+<path d="M40 186 L40 196 L312 196 L312 186" fill="none" stroke="#52606d" stroke-width="2"/>
+<line x1="176.0" y1="196" x2="176.0" y2="226" stroke="#52606d" stroke-width="2"/>
+<rect x="40" y="282" width="272" height="76" rx="6" fill="#fbe3c4" stroke="#d9822b" stroke-width="2"/>
+<text x="176.0" y="327" font-size="19" text-anchor="middle" fill="#222">closure of H</text>
+<path d="M342 186 L342 196 L614 196 L614 186" fill="none" stroke="#52606d" stroke-width="2"/>
+<line x1="478.0" y1="196" x2="478.0" y2="226" stroke="#52606d" stroke-width="2"/>
+<rect x="342" y="282" width="272" height="76" rx="6" fill="#e8eef4" stroke="#7b8794" stroke-width="2"/>
+<path d="M644 186 L644 196 L916 196 L916 186" fill="none" stroke="#52606d" stroke-width="2"/>
+<line x1="780.0" y1="196" x2="780.0" y2="226" stroke="#52606d" stroke-width="2"/>
+<rect x="644" y="282" width="272" height="76" rx="6" fill="#e8eef4" stroke="#7b8794" stroke-width="2"/>
+<text x="30" y="400" font-size="17" fill="#444">So t and gtg⁻¹ are different in the infinite group and nearly equal in every finite imitation.</text>
+</svg>
