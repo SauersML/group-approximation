@@ -13,8 +13,9 @@ image contains a nonzero compact operator.
 ## Attempts
 
 The implication from an entangled compact witness to this counterexample is
-complete in `pure-tensor-entangled-compact-route`.  The sole missing input is
-`pure-min-tensor-entangled-compact-witness`; its attempts section records why
+complete in `pure-tensor-entangled-compact-route`.  The last input,
+`pure-min-tensor-entangled-compact-witness`, was supplied on 2026-12-16; its attempts
+section records why
 spatial products and the maximal-tensor property-T diagonal construction do
 not supply a minimal-tensor witness.  The witness is now also known to require
 at least one nonsimple factor: `stw95-simple-pure-factors-exclude-compact-corridor`

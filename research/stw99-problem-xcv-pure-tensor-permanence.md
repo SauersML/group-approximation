@@ -23,7 +23,14 @@ artifacts:
 **Problem XCV, general part, of Schafhauser--Tikuisis--White.**  Is the
 minimal tensor product of pure C\*-algebras pure?
 
-This remains open.  The counterexample to the first part does not refute it:
+**Answer, 2026-12-16: no.** `pure-min-tensor-entangled-compact-witness-proof`
+constructs a separable unital pure algebra `A` for which `A tensor_min A^op` has
+the compact operators as an ideal of a quotient; one can even have `A`
+isomorphic to `A^op`. The factor `A` is neither simple nor exact. We found no
+earlier answer. For exact algebras the question is not decided here, and the
+positive classes below remain valid. The rest of this page was written before.
+
+The counterexample to the first part does not refute the general part:
 both the nuclear Z-stable tensor square and the concrete selfless free-group
 tensor square used in `stw95-cu-z-tensor-counterexample` are pure.  Their
 failure is finer—the tensor product has extra compact Cuntz classes—not a
@@ -36,8 +43,8 @@ selflessness.  The Z-stable case needs no nuclearity at all:
 `stw95-one-zstable-factor-forces-pure-product` proves that if either factor
 absorbs `Z`, then its tensor product with an arbitrary separable C*-algebra
 again absorbs `Z` and is pure.  Thus both factors in a counterexample must be
-non-Z-stable.  No construction is currently recorded that makes either
-almost unperforation or almost divisibility fail after tensoring.
+non-Z-stable.  In the construction above it is almost
+divisibility that fails after tensoring.
 
 Central block assembly now gives a positive class even when both full
 factors are nonexact and non-Z-stable.
@@ -61,8 +68,8 @@ is narrower still for simple factors:
 `stw95-simple-pure-factors-exclude-compact-corridor` proves that at least
 one factor would have to be nonsimple.  Moreover,
 `separable-exact-nowhere-scattered-tensor-permanence` proves that a separable
-compact-bearing witness would require both factors to be nonexact.  These are
-fences around one counterexample mechanism, not a proof of tensor purity.
+compact-bearing witness would require both factors to be nonexact.  The
+example found on 2026-12-16 lies exactly inside these fences.
 
 There are now two further positive reductions.  Tensoring a pure algebra with
 an arbitrary AF algebra is pure, with no exactness assumption on the

@@ -16,6 +16,10 @@ contains a nonzero compact operator.
 
 ## Attempts
 
+**Solved, 2026-12-16**, by `pure-min-tensor-entangled-compact-witness-proof`: lift
+the reduced free group algebra to matrix blocks over the Jiang--Su algebra. The
+points below, written before, say why simpler choices fail.
+
 - For an infinite ICC property-T group, the left-right representation and the
   diagonal Kazhdan projection produce a rank-one operator in the image of the
   **maximal** tensor product.  This does not descend to the minimal tensor

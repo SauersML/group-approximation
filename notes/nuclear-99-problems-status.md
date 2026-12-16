@@ -4,7 +4,7 @@ In June 2025 C. Schafhauser, A. Tikuisis and S. White wrote a list of 99 problem
 ([arXiv 2506.10902](https://arxiv.org/abs/2506.10902); second version of May 2026). Since then many of them have been settled. This page
 says for each problem what we know on 16 December 2026.
 
-**In numbers.** 35 problems are settled, 32 are settled in part, and for 32 we found no answer. The rows XXVII(2), XXIX, XXX, LX(1) and LXXVIII rest on a
+**In numbers.** 36 problems are settled, 31 are settled in part, and for 32 we found no answer. The rows XXVII(2), XXIX, XXX, LX(1) and LXXVIII rest on a
 preprint of 14 December 2026.
 
 **How to read the table.** The second column is a statement, not a question. "Yes" means that the statement is true, "no" that it is
@@ -114,7 +114,7 @@ that is missing here, please tell us.
 | XCIII | C\*_r(F2) tensor the Jiang–Su algebra has property (SI). `stw99-problem-xciii-free-group-jiang-su-si` | open |  |
 | XCIV | The hyperfinite II1 factor is separably Z-stable. `stw99-problem-xciv-hyperfinite-factor-separably-z-stable` | open |  |
 | XCV | Two C\*-algebras with Cuntz semigroup Cu(Z) again have tensor product Cuntz semigroup Cu(Z). `stw99-problem-xcv-cu-z-tensor` | no | this project (`stw95-cu-z-tensor-counterexample`) |
-| XCV | Minimal tensor products of pure C\*-algebras are pure. `stw99-problem-xcv-pure-tensor-permanence` | open |  |
+| XCV | Minimal tensor products of pure C\*-algebras are pure. `stw99-problem-xcv-pure-tensor-permanence` | no | this project (`pure-min-tensor-entangled-compact-witness-proof`), read by one referee; open for exact algebras |
 | XCVI | Every unital separable nowhere-scattered C\*-algebra is singly generated. `stw99-problem-xcvi-nowhere-scattered-single-generation` | no | Elliott, Li and Niu, [2608.13707](https://arxiv.org/abs/2608.13707) |
 | XCVI | Every unital simple separable C\*-algebra is singly generated. `stw99-problem-xcvi-simple-single-generation` | no | Elliott, Li and Niu, [2608.13707](https://arxiv.org/abs/2608.13707) |
 | XCVII | Every unital simple separable nuclear C\*-algebra is singly generated. `stw99-problem-xcvii-nuclear-single-generation` | no | Elliott, Li and Niu, [2608.13707](https://arxiv.org/abs/2608.13707) |
