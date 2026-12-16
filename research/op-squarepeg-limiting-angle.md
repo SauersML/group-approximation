@@ -22,4 +22,4 @@ the angle to the radius has a limit.
 contain rectangles themselves (`op-squarepeg-tight-coils`; see there for V. Jandhyala's unrefereed result). A theorem of the same kind, with one crossing of each small circle in place of
 the limiting angle and with a bound for the turning, is Theorem 1.13 of V. Jandhyala, https://doi.org/10.5281/zenodo.25166552. We have not seen the statement above in print.
 
-**Not covered.** Arms of infinite length whose angle to the radius has no limit, and curves with infinitely many points that have no neighbourhood of finite length. (Arms of finite length need no limiting angle.)
+**Not covered.** Arms of infinite length whose angle to the radius has no limit (many of them are treated in `op-squarepeg-winding-arms`), and curves with infinitely many points that have no neighbourhood of finite length. (Arms of finite length need no limiting angle.)

@@ -10,7 +10,7 @@ of `J` that are the corners of a square of positive side.
 
 **Status, literature checked 2026-12-15.** Open. We found no accepted proof and no counterexample. Some unrefereed
 manuscripts of 2025 and 2026 claim a full proof; nothing here relies on them. A collection of unrefereed papers of December 2026 on
-Zenodo (O. Paloviita, for example https://doi.org/10.5281/zenodo.24785018) lists many necessary conditions for a counterexample.
+Zenodo (O. Paloviita, for example https://doi.org/10.5281/zenodo.24785018) lists many necessary conditions for a counterexample. C. Hugelmeyer (arXiv:2301.01340) reduces the case of finitely many bad points to a conjecture on paths in complex vector spaces.
 
 **Known cases in this graph.**
 - locally monotone curves: `op-squarepeg-locally-monotone`;
@@ -23,6 +23,7 @@ Zenodo (O. Paloviita, for example https://doi.org/10.5281/zenodo.24785018) lists
 - curves whose wild part comes in similar pairs, or has a local symmetry: `op-squarepeg-paired-wild-arcs`;
 - curves with finitely many wild points, each with two different tangent rays and cone cuts: `op-squarepeg-cone-cut-points`;
 - curves of finite length away from finitely many points, each of these approached at an angle to the radius that has a limit, spirals of every pitch included: `op-squarepeg-limiting-angle`;
+- the same with controlled coils in place of a limiting angle, the late turns having any shape given by a positive `C^1` function of the angle: `op-squarepeg-winding-arms`;
 - curves with a coil whose late turns look like a closed curve with finitely many squares: `op-squarepeg-coils-of-a-shape`.
 
 **What is lost for continuous curves.** Smooth curves approximating `J` carry squares, but these can shrink to a
@@ -46,9 +47,10 @@ State of 2026-12-16. Each entry: what was tried, the step where it breaks, what 
 4. **Bound from below the size of a square whose action is well inside `(0, A)`.** This would solve the problem for all curves of area zero, by the theorem of Asano and Ike (see Remarks 4.2 and 5.7 of arXiv:2412.21057v5). Breaks for curves whose swept areas do not converge: a square of
    diameter `h` can have any action if the arcs between its corners wind about `1/h^2` times. For coils that become round the action itself then produces squares (`op-squarepeg-tight-coils`).
 5. **The same for coils whose turns do not become round.** Take a rectangle with three corners on chosen turns and rotate it. The change of its action is, up to sign, half the integral of `(distance of the fourth corner)^2 - (radius of its turn)^2` against the angle of the fourth corner.
-   For round turns that angle increases, so the sign of the integrand decides. For other shapes the family of rectangles can turn back, and the sign says nothing. Done for turns that approach a fixed shape with finitely many squares (`op-squarepeg-coils-of-a-shape`). For shapes with a family of squares that turns round with the shape it would be revived by a family of rectangles in which the fourth corner always moves
-   forward; the case that looks hardest is a shape with a fourfold symmetry that is not a circle.
+   First tried with large rectangles, with corners all round the coil: for turns that are not round the family can turn back, and the sign says nothing. Revived by *small* rectangles, whose corners lie on neighbouring turns at almost the same angle: then all four corners move forward, whatever the shape of the turns. Done for all coils
+   given by a radius `R(theta)` with bounded, uniformly continuous `R'/R` (`op-squarepeg-infinite-coils`): infinite length forces rectangles of every shape. So shapes with a fourfold symmetry are no exception. It breaks where neighbouring turns are not nearly parallel at the scale of their distance: slopes that are unbounded or
+   oscillate faster and faster, and arms that turn back round the point. To go on one needs a family of rectangles that survives without a common direction of the turns, for instance as a connected set found by a degree argument in place of a contraction.
 6. **A counterexample: close the spiral of item 1 without cyclic squares.** The number of cyclic squares is even, so zero is not excluded by parity. Several hundred searches (random closing polygons with up to eleven vertices, about ten spirals, random descent on the number of squares, later also on the distance of
    two squares of opposite sign, and closings with arms of unequal length) ended with 4, 6, 8 or more cyclic squares, once with 2, never with 0. Floating point, evidence only. For finite length zero cyclic squares would need crossed ones
-   (`op-squarepeg-odd-loss-is-repaid`). Such a search cannot produce a counterexample to the root claim, since these curves have finite length. A candidate must have an arm of infinite length whose angle to the radius does not settle, or infinitely many points without a neighbourhood of finite length.
+   (`op-squarepeg-odd-loss-is-repaid`). Such a search cannot produce a counterexample to the root claim, since these curves have finite length. A candidate must have an arm of infinite length that is not a controlled coil in the sense of `op-squarepeg-winding-arms` (it comes arbitrarily close to the radial direction, or turns back round the point, or has infinitely many corners, or changes direction faster and faster), or infinitely many points without a neighbourhood of finite length.
 7. **Infinite wild sets.** Only the paired case was treated. Nothing else was tried.

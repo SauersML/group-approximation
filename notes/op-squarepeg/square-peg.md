@@ -2,7 +2,7 @@
 
 Root claim: `op-squarepeg-every-jordan-curve` (open). Proved here: `op-squarepeg-mod2-count-lemma`, `op-squarepeg-local-index-of-wild-set`, `op-squarepeg-paired-wild-arcs`,
 `op-squarepeg-cone-cut-points`, `op-squarepeg-symmetric-curves`, `op-squarepeg-locally-monotone`, `op-squarepeg-spiral-loses-odd-count`, `op-squarepeg-odd-loss-is-repaid`, `op-squarepeg-tight-coils`,
-`op-squarepeg-limiting-angle`, `op-squarepeg-coils-of-a-shape`. A page with a picture: `spiral-page.md`. *Cyclic* square: the corners appear along the curve in their order round the square.
+`op-squarepeg-limiting-angle`, `op-squarepeg-coils-of-a-shape`, `op-squarepeg-infinite-coils`, `op-squarepeg-winding-arms`. A page with a picture: `spiral-page.md`. *Cyclic* square: the corners appear along the curve in their order round the square.
 
 ## Where continuity costs something
 
@@ -28,8 +28,8 @@ For curves of finite length this is the area swept between the corners (Greene a
 - *Two arms with the same tangent ray.* `op-squarepeg-cone-cut-points` needs two different tangent rays. For a cusp whose arms both have cone cuts, squares with corners on both arms are not excluded. If the two arms are far apart compared with their thickness, one
   can try to show that the index is a sum of one contribution of each arm.
 - *One wild point in general.* A curve without a square and with a single wild point must have index `1` there and swept areas that do not converge. If the curve has locally finite length away from that point, then by `op-squarepeg-limiting-angle` and Asano and Ike
-  some arm has infinite length and its angle to the radius has no limit. The next test case is a coil whose turns are almost parallel but not round. Many almost parallel turns near a closed curve `K` see the squares of `K`; if these are finite in number, the coil has squares (`op-squarepeg-coils-of-a-shape`). If they form a family that rotates with `K`, a first order computation suggests that a square appears on the
-  coil unless all four corners always move with equal speed, which forces `K` to have a fourfold symmetry; and for such `K` the argument of `op-squarepeg-tight-coils` should work. Not carried out.
+  some arm has infinite length and its angle to the radius has no limit. By `op-squarepeg-winding-arms` that arm is not a controlled coil either. This settles the coils near a shape with a fourfold symmetry, which looked like the hardest case: a small rectangle with three corners on neighbouring turns keeps moving forward whatever the shape of the
+  turns, and its action, constant up to the area of one turn, does not allow the turns to come close together and stay close or separate again. The next test case is an arm that turns back round the point again and again, or whose slope is unbounded.
 
 ## What the unrefereed papers of December 2026 say about one wild point
 
@@ -43,6 +43,9 @@ So spirals with infinite swept area and monotone radius are no candidates for a 
 ## Numerical check of the coil theorem
 
 `research/artifacts/op-squarepeg/coil_check.py`: for `g = t^(-1/2)` and `g = t^(-1)`, also with oscillating radius, and for two shapes of rectangles, the sign change of `E` was found in every case, and the four corners lie on the arm up to `3e-15`. Evidence only.
+
+`research/artifacts/op-squarepeg/fourfold_check.py`: small rectangles that slide along four neighbouring turns of `r = t^(-1/2) (1 + cos(4t)/20)`. For the turns `0, 3, 8, 4` counted from the first corner, 14 turns beginning with turn 12 contain 36 squares, the first near turn 21.6 with side about a tenth of the radius, corners on the arm up to `1e-15`; the same number of
+rectangles with diagonals at the angle `1.0`. For `r = t^(-1/2)` and the same turns there is none in this range. Evidence only; the statement itself is proved in `op-squarepeg-infinite-coils`.
 
 ## Literature
 
