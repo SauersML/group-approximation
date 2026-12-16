@@ -30,4 +30,4 @@ The points are sequences of permutations that are trivial from some place on, an
 
 - **More than asked.** The same group has both properties, and the monoid generating set is explicit in the sketch.
 - **Our pages.** None on this question.
-- **Next question.** Is there a countable example?
+- **Next question.** Is there a simple group with both properties? A countable example is impossible: by `nilradical-kourovka-18-83` every countable infinite group has a generating set of infinite width.
