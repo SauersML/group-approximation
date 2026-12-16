@@ -49,7 +49,7 @@ Finite size was used once: $D$ is a number. Where the group acts on an infinite 
 
 **The same fact for all groups.** Behind the count is a statement that needs no lamps, and it holds for matrices over every field.
 
-**Theorem 2.1 (what does not feel one room feels no room).** *Let $A$ be a subgroup of a group $G$, and let $r$ in $G$ satisfy $rAr^{-1} \subseteq A$. Let $\pi$ be a homomorphism from $G$ to a finite group, or to the invertible $d \times d$ matrices over a field. If $y$ in $G$ commutes with every element of $rAr^{-1}$, then $\pi(y)$ commutes with every element of $\pi(A)$.*
+**Theorem 2.1 (what does not feel one room feels no program at all).** *Let $A$ be a subgroup of a group $G$, and let $r$ in $G$ satisfy $rAr^{-1} \subseteq A$. Let $\pi$ be a homomorphism from $G$ to a finite group, or to the invertible $d \times d$ matrices over a field. If $y$ in $G$ commutes with every element of $rAr^{-1}$, then $\pi(y)$ commutes with every element of $\pi(A)$.*
 
 *Proof.* For matrices, let the *reach* of a collection of moves be the space of all matrices that one gets from its images by adding and stretching. The reach of $rAr^{-1}$ is part of the reach of $A$, and it has the same dimension, because the two groups are conjugate in $G$. A subspace of the same finite dimension is the whole space. So the two reaches are equal, and what commutes with one commutes with the other. For finite groups read "image" for "reach" and "number of elements" for "dimension". $\square$
 
