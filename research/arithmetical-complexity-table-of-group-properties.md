@@ -45,10 +45,11 @@ sofic              Pi^0_2 \ Pi^0_1, complete   Pi^0_2-complete               Pi^
                    OPEN [S]
 operator-MF        Pi^0_2-complete [MF]        Pi^0_2-complete               Pi^0_2-complete
 LEF                Pi^0_2-complete [RF]        Pi^0_2-complete               Pi^0_2-complete
-hyperlinear        trivial or Sigma^0_1-hard   trivial or Pi^0_2-complete    same
-                   in Pi^0_2 \ Pi^0_1 [H]      [H]
-weakly sofic,      as hyperlinear              as hyperlinear                same
-linear sofic       (in Pi^0_2 \ Pi^0_1) [W]    (trivial or complete) [W]
+hyperlinear        Sigma^0_1-hard, in          Pi^0_2-complete [H]           Pi^0_2-complete
+                   Pi^0_2 \ Pi^0_1, complete
+                   OPEN [H]
+weakly sofic,      trivial or Sigma^0_1-hard   trivial or Pi^0_2-complete    same
+linear sofic       in Pi^0_2 \ Pi^0_1 [W]      [W]
 finitely           --                          Sigma^0_2-hard, in Sigma^0_3  Sigma^0_2-hard, in Sigma^0_3
 presentable                                    [FP]
 amenable           Pi^0_2 \ Pi^0_1, complete   Pi^0_2-complete               Pi^0_2-complete
@@ -67,8 +68,10 @@ surjunctive        trivial or Sigma^0_1-hard   Pi^0_2 (hardness OPEN)        tri
 
 Legend.  `[S]` = [[sofic-safe-finite-presentation-compiler]];
 `[MF]` = [[mf-recognition-finite-presentations-is-pi2-complete]];
-`[H]` = [[approximation-property-recognition-dichotomy]], side (B) iff a
-non-hyperlinear group exists;
+`[H]` = [[approximation-property-recognition-dichotomy]], side (B), which
+holds because a non-hyperlinear group exists ([[non-hyperlinear-group]]; for
+an explicit family see [[kun-thom-wreath-family-is-not-hyperlinear]]; both
+rest on unrefereed 2026 sources);
 `[A]` = [[amenability-of-finite-presentations-is-pi2-complete]];
 `[PT]` = [[polycyclic-type-classes-of-fp-groups-are-sigma1-complete]]
 (the abelian `fp` cell was previously listed only as `Pi^0_2`; finitely many
@@ -137,6 +140,11 @@ Torsion-freeness is [[torsion-freeness-recognition-is-pi2-complete]] (hardness k
 **One endpoint.**  `Computability/ArithmeticalLedgerEndpoint.arithmetical_ledger` is this ledger's machine-checked cells conjoined into a single closed proposition.
 
 The fourth level is realized too: [[residually-p-for-some-prime-is-sigma4-complete]].
+
+## Literature check of 2026-12-15 for the open sofic and hyperlinear cells
+
+No paper was found that settles whether soficity or hyperlinearity is `Pi^0_2`-complete on finite presentations. The check
+covered web searches, newest first, and the catalogue of github.com/openai/math; most papers were read only in part.
 
 ## Prior and adjacent work (2026-08-26 literature sweep)
 
