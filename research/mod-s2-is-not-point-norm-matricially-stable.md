@@ -8,18 +8,23 @@ distinct_from:
   mod-s2-near-identity-torelli-windings-vanish: that is a statement about honest representations only; this is the resulting instability statement.
 ---
 
-**OPEN.** There are unital maps `V_n : Mod(S_2) -> U(d_n)` with `||V_n(m)V_n(m') - V_n(mm')||_op -> 0`
+**ESTABLISHED (2026-12-15)** by `mod-s2-instability-via-bielliptic-delocalized-dadarlat`, whose open input
+`weak-matricial-stability-kills-centralizer-even-cohomology` is now proved. Its other inputs, on the bielliptic
+centralizer and on linearity, were not re-reviewed on that date.
+
+There are unital maps `V_n : Mod(S_2) -> U(d_n)` with `||V_n(m)V_n(m') - V_n(mm')||_op -> 0`
 for all fixed `m, m'` such that no honest representations `rho_n : Mod(S_2) -> U(d_n)` satisfy
 `||V_n(m) - rho_n(m)||_op -> 0` for every fixed `m`.
 
-**Route.** `mod-s2-instability-via-vanishing-torelli-windings`: the witnesses are `V_n = W_n o pi` for a
+**Second route, still open.** `mod-s2-instability-via-vanishing-torelli-windings`: the witnesses are `V_n = W_n o pi` for a
 Dadarlat asymptotic homomorphism `W_n` of `Sp_4(Z)`, and the only open input is
 `mod-s2-near-identity-torelli-windings-vanish`.
 
-**Consequence if it holds.** `mod-s2-is-point-norm-matricially-stable` is false, and route
+**Consequence.** `mod-s2-is-point-norm-matricially-stable` is false, and route
 `deligne-opnorm-sectors-empty-via-mod-s2-matricial-stability` is dead as filed. The gate would then need the
 weaker form recorded in that node (stability only for maps sending `t_s` near `omega I`), which this
-argument does not touch: the witnesses here send `t_s` to `1`.
+argument does not touch: the witnesses of the second route send `t_s` to `1`, and the first route gives no control
+on `t_s`.
 
 ## Attempts
 

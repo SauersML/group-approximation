@@ -8,20 +8,23 @@ distinct_from:
   laurent-sl4-not-matricially-stable-for-q-at-least-4: that is the same negation for SL_4(F_q[t^±1]) with q >= 4, via a diagonal torsion element with nonreal eigenvalues; for SL_4(Z) all torsion eigenvalue sectors used here are real, and the class is confined to the -1 eigenspace of the center instead.
 ---
 
-**OPEN.** Some asymptotic homomorphism `φ_n : SL_4(Z) → U(k_n)` (operator norm, pointwise)
+**ESTABLISHED (2026-12-15)** by `sl4z-instability-from-delocalized-dadarlat`, whose open input is now proved. The same
+holds for `SL_n(Z)` with every `n ≥ 4`: `sln-z-not-matricially-stable-for-n-at-least-4`. The proof is not constructive:
+it gives no explicit witness.
+
+Some asymptotic homomorphism `φ_n : SL_4(Z) → U(k_n)` (operator norm, pointwise)
 is not pointwise close to any sequence of genuine representations `π_n : SL_4(Z) → U(k_n)`.
 
 ## Routes
 
-- `sl4z-instability-from-delocalized-dadarlat`: conditional on the general statement
-  `weak-matricial-stability-kills-centralizer-even-cohomology`, using the nonzero class of
+- `sl4z-instability-from-delocalized-dadarlat`: complete. It uses the general statement
+  `weak-matricial-stability-kills-centralizer-even-cohomology` and the nonzero class of
   `sl4z-involution-centralizers-have-rational-h2`.
 - `sl4z-instability-from-odd-sector-bott`: conditional on the explicit realization
   `sl4z-odd-central-sector-bott-is-realizable`, using the invariant of
   `sl4z-delocalized-bott-lives-in-odd-central-sector`.
 
-The two prerequisites can fail independently. The first is a theorem about all linear
-groups. The second is a construction for one group, and part 6 of
+The second prerequisite is still open as stated. It is a construction for one group, and part 6 of
 `sl4z-delocalized-bott-lives-in-odd-central-sector` shows it holds on the normalizer of `F`.
 
 ## What a witness must look like

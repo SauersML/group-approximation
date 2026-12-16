@@ -11,7 +11,11 @@ artifacts:
   - research/artifacts/laurent-sl4-delocalized-bott-2026-09-16.md
 ---
 
-**OPEN.** Let `G ⊂ GL_n(K)` be a finitely generated linear group over a field `K`. Suppose `G` is weakly
+**ESTABLISHED (2026-12-15)** by `weak-stability-centralizer-h-even-linear-case`, from the general theorem
+`qd-gamma-weak-stability-kills-centralizer-h-even` (reviewed). The attempts below are kept as history. The proof avoids step (P3):
+it restricts a gamma-class to `π_1(M) × ⟨g⟩` for a closed manifold `M` before realizing it by matrices.
+
+Let `G ⊂ GL_n(K)` be a finitely generated linear group over a field `K`. Suppose `G` is weakly
 matricially stable, in Dadarlat's sense as quoted in `dadarlat-matricial-stability-obstruction` (every sequence of
 ucp maps satisfying his condition (1) is, after padding with homomorphisms, pointwise close to homomorphisms). Then
 `H^{2k}(Z_G(g);Q) = 0` for every finite-order `g ∈ G` and every `k ≥ 1`.

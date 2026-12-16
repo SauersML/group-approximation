@@ -5,14 +5,21 @@ kind: claim
 title: SL_4(Z) is point-norm matricially stable
 distinct_from:
   sln-z-flexibly-hs-stable: that is flexible stability in normalized Hilbert--Schmidt norm, relevant to hyperlinearity; this is point-norm operator-norm stability without padding, relevant to MF of the reduced algebra.
+refuted_by:
+  - sl4z-is-not-matricially-stable
 ---
 
-OPEN.  Every operator-norm asymptotic homomorphism
+**FALSE (2026-12-15)**, by `sl4z-is-not-matricially-stable`. The statement that was asked:
+
+Every operator-norm asymptotic homomorphism
 `phi_n : SL_4(Z) -> U(k_n)` is pointwise close to genuine unitary
 representations `pi_n : SL_4(Z) -> U(k_n)` of the same dimensions.
 
+So the route to non-MF through stability is closed. Whether `C*_r(SL_4(Z))` is MF stays open, and the
+weaker crux `sl4z-corona-representations-have-block-sl2-norm-four` is unaffected.
+
 By `matricially-stable-overgroups-of-sl4z-are-not-reduced-mf` a positive answer
-makes `C*_r(SL_4(Z))` not MF (`sl4z-reduced-cstar-is-not-mf`), turning the
+would have made `C*_r(SL_4(Z))` not MF (`sl4z-reduced-cstar-is-not-mf`), turning the
 Magee--de la Salle obstruction for genuine representations into an obstruction
 for all MF models.
 

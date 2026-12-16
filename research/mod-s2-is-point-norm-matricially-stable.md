@@ -6,10 +6,15 @@ title: The genus-two mapping class group is point-norm matricially stable
 distinct_from:
   sl4z-matricially-stable: that is the same stability question for SL_4(Z), whose rational second cohomology is zero; this is for Mod(S_2), whose rational homology vanishes in every positive degree, and it is aimed at the genus-two Deligne gate.
   mod-s2-exact-models-are-fd-character-limits-of-deligne-sectors: its conditional converse (E3) uses flexible Hilbert-Schmidt stability of Mod(S_2); this is operator-norm stability with the dimension fixed, which normalized-HS arguments cannot supply.
-  matricially-stable-groups-exist: that records groups known to be stable; this is an open instance.
+  matricially-stable-groups-exist: that records groups known to be stable; this is an instance now refuted.
+refuted_by:
+  - mod-s2-is-not-point-norm-matricially-stable
 ---
 
-**OPEN.** Let `M = Mod(S_2)`. For every sequence of maps `V_n : M -> U(d_n)` with `V_n(e) = I`
+**FALSE (2026-12-15)**, by `mod-s2-is-not-point-norm-matricially-stable`. The weaker form below is not refuted and
+stays open. The statement that was asked:
+
+Let `M = Mod(S_2)`. For every sequence of maps `V_n : M -> U(d_n)` with `V_n(e) = I`
 and `||V_n(m)V_n(m') - V_n(mm')||_op -> 0` for all fixed `m, m'`, there are unitary
 representations `rho_n : M -> U(d_n)` with `||V_n(m) - rho_n(m)||_op -> 0` for every fixed `m`.
 
@@ -20,7 +25,8 @@ are honest `rho_n : M -> U(d_n)` with `||V_n(t_s) - rho_n(t_s)||_op -> 0`.
 
 ## Evidence and calibration (not a proof)
 
-- **The known cohomological obstruction is absent.** Dadarlat's almost-flat K-theory obstruction to
+- **The obstruction is absent in the trivial sector only.** (The refutation comes from the centralizer of a bielliptic
+  involution, which this item did not consider.) Dadarlat's almost-flat K-theory obstruction to
   matricial stability needs a nonzero class in even positive rational (co)homology.
   - `H_1(M;Z) = Z/10` and `H_2(M;Z) = Z/2`, both torsion
     (`genus-two-mapping-class-group-homology-and-symplectic-quotient`).
