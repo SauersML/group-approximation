@@ -2,7 +2,7 @@
 rg: 2
 id: baumslag-solitar-chains-of-every-length-lie-in-b-a
 kind: claim
-title: Every finite Baumslag--Solitar chain T_n = <x_1, ..., x_n | x_i^-1 x_(i+1) x_i = x_(i+1)^2> lies in B_A, with its top cyclic subgroup realized as a centralizer; realization propagates up the tower through preimages under the twisted-lamplighter quotient
+title: Every finite Baumslag--Solitar chain T_n = <x_1, ..., x_n | x_i^-1 x_(i+1) x_i = x_(i+1)^2> lies in B_A, with its top cyclic subgroup realized as a centralizer
 distinct_from:
   higman-chain-group-lies-in-b-a: that is the case n = 3 and gives the general amalgam form; this adds the realization of the new top generator, which is what makes the step repeatable.
   bs12-base-generator-is-a-centralizer-in-b-a: that is the case n = 2; this is the induction it starts.
@@ -66,7 +66,8 @@ with `N_0 = Z[1/2]` the normal closure of `x_n` in `Y ≅ BS(1,2)`. Then `T_n = 
 
 - **Other chains.** The same induction works for chains of `BS(1, k_i)` with any `|k_i| >= 2`. The inputs
   are `BS(1,k) ∈ B_A` (linear), and realization of the base generator of `BS(1,k)`. That realization is
-  proved on main only for `k = 2`, so only `k_i = 2` is claimed.
+  proved on main only for `k = 2`, so only `k_i = 2` is claimed. (2026-12-16: this limit belongs to the old proof.
+  The new route works in the same way for all `|k_i| >= 2`.)
 - **Trees of chains.** A tree of such steps also works: any finite tree in which each new vertex group
   `BS(x, y)` is glued along a generator `x` realized in the current group. Only the linear chain is
   written out here.

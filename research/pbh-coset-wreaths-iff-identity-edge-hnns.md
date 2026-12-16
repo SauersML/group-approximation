@@ -60,7 +60,8 @@ subgroups `C` with decidable membership:
 - **centralizer realization:** every such `C` is `C_G(m)` for some `m` in some
   `B_A`-overgroup of `G`.
 
-The first two are OPEN, so the third is too.
+All three hold (2026-12-16), by OpenAI's proof of the Boone--Higman conjecture: the first is
+`pbh-closed-under-decidable-permutational-wreaths`.
 
 ## Referee (bh-ref-bs12, 2026-09-18): PASS, conditional on its literature inputs
 
