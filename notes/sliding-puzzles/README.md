@@ -21,7 +21,14 @@ Apart from a row that is infinite on one or both sides, and finite boards with o
 
 ![Six infinite boards and what can be reached on them](boards.svg)
 
+## Tame or wild
+
+![Three corridors give a tame group, one open field gives a wild one](alternative.svg)
+
+If all ways to infinity are corridors, the possible orders form a small, well understood group: one of Houghton's groups or a still simpler one. A single way to infinity that is not a corridor is enough to make the group huge. There is nothing in between.
+
 ## The theorems
 
 - [What can be reached](../../research/op-infinite-sliding-puzzles-reach-what-ends-allow.md), with [proof](../../research/op-infinite-sliding-puzzles-reach-what-ends-allow-proof.md)
 - [What the group knows about the board](../../research/op-infinite-puzzle-boards-told-apart-by-ends.md), with [proof](../../research/op-infinite-puzzle-boards-told-apart-by-ends-proof.md)
+- [Tame or wild](../../research/op-infinite-puzzle-groups-houghton-or-huge.md), with [proof](../../research/op-infinite-puzzle-groups-houghton-or-huge-proof.md)
