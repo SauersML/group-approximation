@@ -23,7 +23,7 @@
 | 6 | What sofic, hyperlinear, MF, linear sofic and weakly sofic mean. Groups with finite sets that have small edges are sofic | [Sections 1.1 to 1.3](book/01-what-imitation-means.md) | nothing more |
 | 7 | If a group cannot be imitated, a finite table of products shows it, and finitely many relations are to blame | [Section 1.4](book/01-what-imitation-means.md), Theorems [5.1](book/05-how-far-from-imitable.md) and [7.2](book/07-laws-of-finiteness.md) | step 6; for 5.1 compactness |
 | 8 | If *ab* = 1 in the group ring of a sofic group over a field, then *ba* = 1 | [Section 1.5](book/01-what-imitation-means.md) | step 6, rank of a matrix |
-| 9 | The same for every group, if the numbers are complex (Kaplansky) | [Section 4.2](book/04-living-without-finite-models.md) | Hilbert space; gap C |
+| 9 | Every group has a trace: τ(*ST*) = τ(*TS*), and τ(*T\*T*) = 0 only for *T* = 0. So step 8 holds for every group, if the numbers are complex (Kaplansky) | [One entry is enough](one-entry-is-enough.md), [Section 4.2](book/04-living-without-finite-models.md) | Hilbert space, projections |
 | 10 | Half of Lück's limit theorem holds for all groups | [Section 4.3](book/04-living-without-finite-models.md) | step 9, the spectral theorem |
 
 **Why imitation fails**
@@ -53,7 +53,6 @@ The gaps stand in the order in which the steps above, and then the rest of the b
 |---|---|---|---|---|
 | A | Subgroups, quotients, extensions and increasing unions of amenable groups are amenable, and so all solvable groups are. A group has finite sets with small edges exactly if it has an invariant mean | Section 1.3 of the book, the first row of the table in [Which classes are safe](which-classes-are-safe.md), Section 4.8, and wherever the word is used: it is in about half of our reading pages. In Lean, for invariant means: [subgroups and unions](../GroupApproximation/Algebra/Amenable.lean), [extensions](../GroupApproximation/Algebra/AmenableMean.lean), [quotients](../GroupApproximation/Algebra/AmenableConstructions.lean) | step 5 | small |
 | B | A finitely generated group of matrices over a field is residually finite (Malcev) | Sections 1.3 and 2.4. The [claim page](../research/finitely-generated-linear-groups-are-residually-finite.md) is a citation with an idea of the proof; the proof is [in Lean](../GroupApproximation/Algebra/MalcevLinear.lean) | algebra only; for matrices of whole numbers one line is enough | small |
-| C | Two properties of the trace: τ(*ST*) = τ(*TS*), and τ(*T\*T*) = 0 only for *T* = 0 | Section 4.2, step 9, and everything later that weighs with a trace | Hilbert space | small |
 | D | Free products of sofic groups are sofic, and so is a group with a sofic normal subgroup and an amenable quotient (Elek and Szabó) | Theorem 1.2, and the remarks on [Two moves](two-moves.md). The graph has [a citation](../research/elek-szabo-sofic-permanence.md) for all of it, and for the amenable quotient [a sketch and a proof in Lean](../research/sofic-kernel-amenable-quotient-permanence-proof.md) | step 6 | medium |
 | E | Thompson's group *V* and Brin's group 2*V* have finitely many generators and relations, and they are simple | Chapters 2, 3, 4 and 8. For *V* the [claim page](../research/thompson-v-finitely-presented-infinite-simple.md) is a citation. That *V* is sofic is a recent preprint, and much harder | permutations and pictures of cut squares | medium |
 | F | No program decides which programs stop. A group whose relations a program can list lies in a finitely presented group (Higman) | Section 8.4 (step 19), Sections 5.7 and 8.5 | step 2 | large |
@@ -64,12 +63,12 @@ The gaps stand in the order in which the steps above, and then the rest of the b
 
 ## What to write next
 
-1. **A and C.** Each needs about a page, and each repairs a place where a first reader has to stop and believe.
-2. **B.** Pure algebra, and useful far outside this subject. It is the reason why every group of matrices can be imitated.
+1. **A.** It repairs a place where a first reader has to stop and believe. (In work.)
+2. **B.** Pure algebra, and useful far outside this subject. It is the reason why every group of matrices can be imitated. (In work.)
 3. **H.** No other word that we use so often stays without an explanation.
 4. **E.** Our main examples live there, and *V* and 2*V* can be drawn.
 5. **D,** then **F** and **G,** which are one story: how a group can carry a computer. *Rooms and doors* is the tool for it.
 
 ## How this list was made
 
-A small program searched 57 files (the book, the new branches, the short proof and the single reading pages in this folder) for statements, proofs and marks. I read the pages of steps 1, 2, 5 and 14 and parts of the book in full. For the other steps I looked at the statement and at whether a proof is written out, and I used the marks **[published]** and **[preprint]** of the book. I did not check the proofs again. How well a page has been checked is written on the page itself or, for the book, in its [preface](book/README.md). No human expert has read these pages. The list of gaps comes from the same reading and is not complete. Nobody else has read this page yet.
+A small program searched 57 files (the book, the new branches, the short proof and the single reading pages in this folder) for statements, proofs and marks. I read the pages of steps 1, 2, 5 and 14 and parts of the book in full, and I wrote the first page of step 9. (The gap with the letter C was the trace. It is closed.) For the other steps I looked at the statement and at whether a proof is written out, and I used the marks **[published]** and **[preprint]** of the book. I did not check the proofs again. How well a page has been checked is written on the page itself or, for the book, in its [preface](book/README.md). No human expert has read these pages. The list of gaps comes from the same reading and is not complete. Nobody else has read this page yet.

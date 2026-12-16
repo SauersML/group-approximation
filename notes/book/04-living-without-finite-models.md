@@ -20,7 +20,7 @@ Let $\ell^2(G)$ be the space of all functions $\xi : G \to \mathbb C$ for which 
 
 $$ \tau(T) = \langle T\delta_1, \delta_1\rangle . $$
 
-This number is called the *trace*. For $a = \sum a_g g$ in the group ring it is simply the coefficient $a_1$. Two properties do all the work **[published]**:
+This number is called the *trace*. For $a = \sum a_g g$ in the group ring it is simply the coefficient $a_1$. Two properties do all the work **[published]** ([proofs with a picture](../one-entry-is-enough.md)):
 
 - $\tau(ST) = \tau(TS)$;
 - $\tau(T^*T) = |T\delta_1|^2$, and this is 0 only if $T = 0$.
