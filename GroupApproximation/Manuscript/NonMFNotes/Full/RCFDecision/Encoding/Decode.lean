@@ -118,19 +118,17 @@ theorem encFamV_apply (d m : ℕ) (V : Fin m → Fin d → ℂ) (t : Fin m) (r :
 theorem encUmat_decode (P : PresentationCode) (d : ℕ) (G : ℕ → ℕ → ℕ → ℕ → ℂ)
     (U : Fin (genCount P) → Matrix (Fin d) (Fin d) ℂ)
     (hG : ∀ (g : Fin (genCount P)) (r s : Fin d), G 0 g r s = U g r s) :
-    encUmat P (encDecode G) d = U :=
-  funext fun g => Matrix.ext fun r s =>
-    (encUmat_apply P (encDecode G) d g r s).trans (Complex.ext
-      ((encDecode_encIdx G 0 g r s 0).trans ((encPart_zero _).trans (congrArg Complex.re (hG g r s))))
-      ((encDecode_encIdx G 0 g r s 1).trans ((encPart_one _).trans (congrArg Complex.im (hG g r s)))))
+    encUmat P (encDecode G) d = U := by
+  funext g
+  refine Matrix.ext fun r s => Eq.trans ?_ (Complex.eta (U g r s))
+  rw [encUmat_apply, encDecode_encIdx, encDecode_encIdx, encPart_zero, encPart_one, hG g r s]
 
 theorem encEvalVec_decode (G : ℕ → ℕ → ℕ → ℕ → ℂ) (tag t d : ℕ) (v : Fin d → ℂ)
     (hG : ∀ r : Fin d, G tag t r 0 = v r) :
-    encEvalVec (encDecode G) d (encVecOf tag t d) = v :=
-  funext fun r =>
-    (encEvalVec_vecOf (encDecode G) tag t d r).trans (Complex.ext
-      ((encDecode_encIdx G tag t r 0 0).trans ((encPart_zero _).trans (congrArg Complex.re (hG r))))
-      ((encDecode_encIdx G tag t r 0 1).trans ((encPart_one _).trans (congrArg Complex.im (hG r)))))
+    encEvalVec (encDecode G) d (encVecOf tag t d) = v := by
+  funext r
+  refine Eq.trans ?_ (Complex.eta (v r))
+  rw [encEvalVec_vecOf, encDecode_encIdx, encDecode_encIdx, encPart_zero, encPart_one, hG r]
 
 end
 

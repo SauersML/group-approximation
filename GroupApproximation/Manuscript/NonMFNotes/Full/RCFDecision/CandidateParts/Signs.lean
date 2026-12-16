@@ -97,7 +97,7 @@ theorem cand_eventually_sgn_bot (p : ℝ[X]) (hp : p ≠ 0) :
     rw [hlq]
     exact mul_ne_zero (pow_ne_zero _ (by norm_num)) (leadingCoeff_ne_zero.mpr hp)
   have hneg : Filter.Tendsto (fun x : ℝ => -x) Filter.atBot Filter.atTop :=
-    tendsto_neg_atBot_atTop
+    Filter.tendsto_neg_atBot_atTop
   refine (hneg.eventually (cand_eventually_sgn_top (p.comp (-X)) hq0)).mono fun x hx => ?_
   have hx' : sgn ((p.comp (-X)).eval (-x)) = sgnTop (p.comp (-X)) := hx
   have hev : (p.comp (-X)).eval (-x) = p.eval x := by

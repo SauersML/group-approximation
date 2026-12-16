@@ -120,7 +120,9 @@ theorem wf_isReducedRaw_iff (P : PresentationCode) (w : List (ℕ × Bool)) :
       FreeGroup.reduce (GroupApproximation.Computability.normLetters P w) =
         GroupApproximation.Computability.normLetters P w := by
   have hv : Function.Injective fun q : Fin (genCount P) × Bool => ((q.1 : ℕ), q.2) :=
-    fun a b h => Prod.ext (Fin.val_injective (congrArg Prod.fst h)) (congrArg Prod.snd h)
+    fun a b h => by
+      have h' : ((a.1 : ℕ), a.2) = ((b.1 : ℕ), b.2) := h
+      exact Prod.ext (Fin.val_injective (Prod.mk.inj h').1) (Prod.mk.inj h').2
   have hnorm : (w.map fun p => (PresentationCodes.letterOf P p.1, p.2)).map
       (fun q : Fin (genCount P) × Bool => ((q.1 : ℕ), q.2)) =
         GroupApproximation.Computability.normLetters P w := by

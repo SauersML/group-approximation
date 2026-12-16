@@ -16,6 +16,8 @@ This file proves that gluing criterion from the universal property of
 used later.
 -/
 
+set_option linter.unusedSectionVars false
+
 namespace GroupApproximation.Full.NN01b
 
 open GroupApproximation Monoid

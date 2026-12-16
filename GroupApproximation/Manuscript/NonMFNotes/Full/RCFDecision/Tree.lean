@@ -1,4 +1,5 @@
 import GroupApproximation.Manuscript.NonMFNotes.Full.RCFDecision.Poly
+import Mathlib.Tactic.Linarith
 
 /-!
 # Quantifier-free formulas and guarded case trees

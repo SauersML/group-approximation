@@ -5263,6 +5263,7 @@ import GroupApproximation.Sofic.NormalSoficSubgroups
 import GroupApproximation.Sofic.NullMonoidSofic
 import GroupApproximation.Sofic.RightZeroExtension
 import GroupApproximation.Sofic.RightZeroExtensionOpposite
+import GroupApproximation.Sofic.SoficInvisible
 import GroupApproximation.Sofic.SoficMonoid
 import GroupApproximation.Sofic.SoficMonoidHamming
 import GroupApproximation.Sofic.SoficRadicalQuestion

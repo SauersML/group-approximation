@@ -168,11 +168,13 @@ theorem dblBall_succ (S : Finset G) (r : ℕ) :
 
 variable {G Γ}
 
+open Classical in
 theorem mem_dblBall_succ_of_mem {S : Finset G} {r : ℕ} {x : SymmetricDouble G Γ}
     (hx : x ∈ dblBall G Γ S r) : x ∈ dblBall G Γ S (r + 1) := by
   rw [dblBall_succ]
   exact Finset.mem_union_left _ hx
 
+open Classical in
 theorem letter_mem_dblBall {S : Finset G} {r : ℕ} {x : SymmetricDouble G Γ} (b : Bool) {g : G}
     (hg : g ∈ S) (hx : x ∈ dblBall G Γ S r) :
     inDouble G Γ b g * x ∈ dblBall G Γ S (r + 1) := by

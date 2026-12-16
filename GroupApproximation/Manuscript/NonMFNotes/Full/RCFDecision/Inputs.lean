@@ -36,7 +36,7 @@ this map itself; only its composite with `encode` is shown computable, through
 `decidePrenex`. -/
 noncomputable def tarskiInput : TarskiInput where
   decideFormula φ := @decide (φ.Holds fun _ => 0) (Classical.propDecidable _)
-  decideFormula_iff φ := @decide_eq_true_iff _ (Classical.propDecidable _)
+  decideFormula_iff _ := @decide_eq_true_iff _ (Classical.propDecidable _)
 
 /-- The sentence `Φ(P, n, c)` as a printed real formula. -/
 noncomputable def encodeFormula (z : (PresentationCode × ℕ) × PrintedCertificate) :

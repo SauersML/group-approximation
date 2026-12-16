@@ -23,7 +23,7 @@ theorem primrec_mvNeg : Primrec mvNeg :=
     (Primrec.list_cons.comp
       (Primrec.pair (Higman.primrec_int_neg.comp (Primrec.fst.comp Primrec.fst))
         (Primrec.snd.comp Primrec.fst))
-      (Primrec.snd.comp (Primrec.snd.comp Primrec.snd)))
+      (Primrec.snd.comp Primrec.snd))
     rfl (fun _ _ => rfl)
 
 theorem primrec_addExp : Primrec₂ addExp :=

@@ -18,6 +18,11 @@ is shorter than the divisor.  `changes` reads a list against its tail (`changesZ
 
 namespace GroupApproximation.Full.NN11b.PR
 
+/-- A function of the second argument alone. -/
+theorem primrec₂_of_snd {δ α β : Type*} [Primcodable δ] [Primcodable α] [Primcodable β]
+    {f : α → β} (h : Primrec f) : Primrec₂ fun (_ : δ) (a : α) => f a :=
+  (h.comp Primrec.snd).to₂
+
 theorem primrec_bsgn : Primrec bsgn :=
   Primrec.dom_bool bsgn
 
@@ -128,7 +133,7 @@ theorem primrec_chainNext :
                     (primrec_bsgn.comp (Primrec.snd.comp (Primrec.snd.comp Primrec.snd)))
                     (primrec_neg_one_pow.comp
                       (Primrec.list_length.comp (Primrec.fst.comp Primrec.snd)))))
-                (Primrec.const ([] : List (ℤ × ℤ)))))))).to₂).of_eq fun q => by
+                (Primrec.const ([] : List (ℤ × ℤ))))))))).to₂).of_eq fun q => by
     rcases q with ⟨⟨_, _, _, _⟩, _ | ⟨_, _, _⟩⟩ <;> rfl
 
 theorem primrec_chainStep_cons :
@@ -183,7 +188,7 @@ theorem primrec_chainIter : Primrec₂ chainIter := by
       (f := fun r : (ℕ × List (List Atom × St)) × List (List Atom × St) => r.2)
       (g := fun (_ : (ℕ × List (List Atom × St)) × List (List Atom × St)) (st : St) =>
         chainStep st)
-      Primrec.snd (primrec_chainStep.comp Primrec.snd).to₂).to₂).of_eq fun _ => rfl
+      Primrec.snd (primrec₂_of_snd primrec_chainStep)).to₂).of_eq fun _ => rfl
 
 /-! ## Chain values -/
 
@@ -252,7 +257,7 @@ theorem primrec_chainStart :
                       (primrec_bsgn.comp (Primrec.snd.comp (Primrec.snd.comp Primrec.snd)))
                       (primrec_neg_one_pow.comp
                         (Primrec.list_length.comp (Primrec.fst.comp Primrec.snd)))))
-                  (Primrec.const ([] : List (ℤ × ℤ)))))))))).of_eq fun _ => rfl
+                  (Primrec.const ([] : List (ℤ × ℤ))))))))))).of_eq fun _ => rfl
 
 /-! ## Tarski queries -/
 
@@ -289,8 +294,10 @@ theorem primrec_taqTree : Primrec₂ taqTree := by
       (st : St) => leafVal st)
     (t := fun w : ((((List MvP × List MvP) × Option NForm) × NForm) × Option NForm) × NForm =>
       chainStart w.1.1.2.1 w.1.1.2.2.1 w.1.1.2.2.2 w.2.1 w.2.2.1 w.2.2.2)
-    (primrec_leafVal.comp Primrec.snd).to₂
+    (primrec₂_of_snd primrec_leafVal)
     (primrec_chainStart.comp
+      (g := fun w : ((((List MvP × List MvP) × Option NForm) × NForm) × Option NForm) × NForm =>
+        ((w.1.1.2, w.2) : NForm × NForm))
       (Primrec.pair (Primrec.snd.comp (Primrec.fst.comp Primrec.fst)) Primrec.snd))).to₂
 
 end GroupApproximation.Full.NN11b.PR

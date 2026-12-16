@@ -73,7 +73,7 @@ theorem good_taqTree (ρ : ℕ → ℝ) (u0 u1 : List MvP) (Q : ℝ[X])
       show ((changes (st.2.2.2.2.map Prod.snd) : ℕ) : ℤ) -
         ((changes (st.2.2.2.2.map Prod.fst) : ℕ) : ℤ) = taq Q (toPoly ρ u0)
       rw [hacc, map_snd_sgnPair, map_fst_sgnPair]
-      exact (ST.taq_eq_changes (toPoly ρ u0) Q l hP0 hne hch).symm
+      exact (taq_eq_changes (toPoly ρ u0) Q l hP0 hne hch).symm
 
 /-! ## Products of coefficient lists -/
 

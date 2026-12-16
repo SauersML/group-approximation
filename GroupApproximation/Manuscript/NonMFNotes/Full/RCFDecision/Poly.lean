@@ -1,4 +1,5 @@
 import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.Ring
 
 /-!
 # Multivariate integer polynomials as monomial lists

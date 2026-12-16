@@ -145,6 +145,26 @@ theorem primrec_collectAtoms : Primrec₂ collectAtoms :=
 
 /-! ## Deciding a conjunction -/
 
+/-- "One of two integers is positive", read off two trees. -/
+theorem primrec_orTree {B₁ B₂ : List (ℤ × NForm) → List (List Atom × ℤ)} (h₁ : Primrec B₁)
+    (h₂ : Primrec B₂) :
+    Primrec fun d : List (ℤ × NForm) =>
+      tmap (fun z : ℤ × ℤ => decide (0 < z.1) || decide (0 < z.2))
+        (tbind (B₁ d) fun z1 => tmap (Prod.mk z1) (B₂ d)) :=
+  primrec_tmap (α := ℤ × ℤ) (β := Bool)
+    (f := fun (_ : List (ℤ × NForm)) (z : ℤ × ℤ) => decide (0 < z.1) || decide (0 < z.2))
+    (t := fun d : List (ℤ × NForm) => tbind (B₁ d) fun z1 => tmap (Prod.mk z1) (B₂ d))
+    (Primrec.or.comp
+      (primrec2_int_decide_lt.comp (Primrec.const (0 : ℤ)) (Primrec.fst.comp Primrec.snd))
+      (primrec2_int_decide_lt.comp (Primrec.const (0 : ℤ)) (Primrec.snd.comp Primrec.snd))).to₂
+    (primrec_tbind (α := ℤ) (β := ℤ × ℤ) (f := B₁)
+      (g := fun (d : List (ℤ × NForm)) (z1 : ℤ) => tmap (Prod.mk z1) (B₂ d)) h₁
+      (primrec_tmap (α := ℤ) (β := ℤ × ℤ)
+        (f := fun (s : List (ℤ × NForm) × ℤ) (z2 : ℤ) => (s.2, z2))
+        (t := fun s : List (ℤ × NForm) × ℤ => B₂ s.1)
+        (Primrec.pair (Primrec.snd.comp Primrec.fst) Primrec.snd).to₂
+        (h₂.comp Primrec.fst)).to₂)
+
 theorem primrec_conjDecide_else :
     Primrec fun d : List (ℤ × NForm) =>
       tmap (fun z : ℤ × ℤ => decide (0 < z.1) || decide (0 < z.2))
@@ -162,33 +182,23 @@ theorem primrec_conjDecide_else :
     (Primrec.list_map (f := fun d : List (ℤ × NForm) => d)
       (g := fun (_ : List (ℤ × NForm)) (x : ℤ × NForm) => x.1) Primrec.id
       (Primrec.fst.comp Primrec.snd).to₂).of_eq fun _ => rfl
-  exact primrec_tmap (α := ℤ × ℤ) (β := Bool)
-    (f := fun (_ : List (ℤ × NForm)) (z : ℤ × ℤ) => decide (0 < z.1) || decide (0 < z.2))
-    (t := fun d : List (ℤ × NForm) =>
-      tbind (bkrTree (prodUP (d.map fun x => x.2.1 ++ [x.2.2.1]))
-          (d.map fun x => x.2.1 ++ [x.2.2.1]) (d.map Prod.fst)) fun z1 =>
-        tmap (Prod.mk z1) (bkrTree (upDeriv (prodUP (d.map fun x => x.2.1 ++ [x.2.2.1])))
-          (d.map fun x => x.2.1 ++ [x.2.2.1]) (d.map Prod.fst)))
-    (Primrec.or.comp
-      (primrec2_int_decide_lt.comp (Primrec.const (0 : ℤ)) (Primrec.fst.comp Primrec.snd))
-      (primrec2_int_decide_lt.comp (Primrec.const (0 : ℤ)) (Primrec.snd.comp Primrec.snd))).to₂
-    (primrec_tbind (α := ℤ) (β := ℤ × ℤ)
-      (f := fun d : List (ℤ × NForm) =>
-        bkrTree (prodUP (d.map fun x => x.2.1 ++ [x.2.2.1]))
-          (d.map fun x => x.2.1 ++ [x.2.2.1]) (d.map Prod.fst))
-      (g := fun (d : List (ℤ × NForm)) (z1 : ℤ) =>
-        tmap (Prod.mk z1) (bkrTree (upDeriv (prodUP (d.map fun x => x.2.1 ++ [x.2.2.1])))
-          (d.map fun x => x.2.1 ++ [x.2.2.1]) (d.map Prod.fst)))
-      (primrec_bkrTree.comp (Primrec.pair (primrec_prodUP.comp hus) (Primrec.pair hus hσ)))
-      (primrec_tmap (α := ℤ) (β := ℤ × ℤ)
-        (f := fun (s : List (ℤ × NForm) × ℤ) (z2 : ℤ) => (s.2, z2))
-        (t := fun s : List (ℤ × NForm) × ℤ =>
-          bkrTree (upDeriv (prodUP (s.1.map fun x => x.2.1 ++ [x.2.2.1])))
-            (s.1.map fun x => x.2.1 ++ [x.2.2.1]) (s.1.map Prod.fst))
-        (Primrec.pair (Primrec.snd.comp Primrec.fst) Primrec.snd).to₂
-        (primrec_bkrTree.comp
-          (Primrec.pair (primrec_upDeriv.comp (primrec_prodUP.comp (hus.comp Primrec.fst)))
-            (Primrec.pair (hus.comp Primrec.fst) (hσ.comp Primrec.fst))))).to₂)
+  have h₁ : Primrec fun d : List (ℤ × NForm) =>
+      bkrTree (prodUP (d.map fun x => x.2.1 ++ [x.2.2.1])) (d.map fun x => x.2.1 ++ [x.2.2.1])
+        (d.map Prod.fst) :=
+    primrec_bkrTree.comp
+      (g := fun d : List (ℤ × NForm) =>
+        (prodUP (d.map fun x => x.2.1 ++ [x.2.2.1]), (d.map fun x => x.2.1 ++ [x.2.2.1]),
+          d.map Prod.fst))
+      (Primrec.pair (primrec_prodUP.comp hus) (Primrec.pair hus hσ))
+  have h₂ : Primrec fun d : List (ℤ × NForm) =>
+      bkrTree (upDeriv (prodUP (d.map fun x => x.2.1 ++ [x.2.2.1]))) (d.map fun x => x.2.1 ++ [x.2.2.1])
+        (d.map Prod.fst) :=
+    primrec_bkrTree.comp
+      (g := fun d : List (ℤ × NForm) =>
+        (upDeriv (prodUP (d.map fun x => x.2.1 ++ [x.2.2.1])), (d.map fun x => x.2.1 ++ [x.2.2.1]),
+          d.map Prod.fst))
+      (Primrec.pair (primrec_upDeriv.comp (primrec_prodUP.comp hus)) (Primrec.pair hus hσ))
+  exact primrec_orTree h₁ h₂
 
 theorem primrec_conjDecide : Primrec conjDecide := by
   have hσ : Primrec fun d : List (ℤ × NForm) => d.map Prod.fst :=

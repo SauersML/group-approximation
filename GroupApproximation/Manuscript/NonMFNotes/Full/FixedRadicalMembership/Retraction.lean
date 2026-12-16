@@ -4,6 +4,7 @@ import GroupApproximation.Computability.PresentationCodeCompleteness
 import GroupApproximation.Sofic.ActualCoronaMFRadical
 import GroupApproximation.Sofic.OperatorMFPositiveControls
 import GroupApproximation.Meta.AxiomGuard
+import Mathlib.Computability.Reduce
 
 /-!
 # Radical membership on a retracting free factor, at the level of codes

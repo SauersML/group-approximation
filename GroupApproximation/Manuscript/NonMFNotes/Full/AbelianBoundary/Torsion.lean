@@ -70,7 +70,7 @@ instance abelianLamp_countable (A : Type) [AddCommGroup A] [Countable A] :
   wreath_countable
 
 /-- Classical decidable equality on the site set, used only to place one-site lamps. -/
-def gstarCosetsDecEq : DecidableEq GstarCosets := Classical.decEq _
+@[reducible] def gstarCosetsDecEq : DecidableEq GstarCosets := Classical.decEq _
 
 attribute [local instance] gstarCosetsDecEq
 

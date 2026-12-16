@@ -29,6 +29,8 @@ operator-norm approximate: the rotation angles only converge, and no exact
 finite model is used for the double.
 -/
 
+set_option linter.unusedSectionVars false
+
 namespace GroupApproximation.Full.NN01b
 
 open GroupApproximation Matrix

@@ -5,6 +5,7 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Notation.Indicator
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.Linarith
 import GroupApproximation.Meta.AxiomGuard
 
 /-!
@@ -182,7 +183,7 @@ theorem ind_layer_le (e : ℕ → G) {n : ℕ} {K : Subgroup G} {t : G} (ht : t 
       refine ⟨t * c, mul_mem_ball e ht hc, ?_⟩
       have h1 : t • y = t • (QuotientGroup.mk c : G ⧸ K) := by rw [hcy]
       exact h1.symm
-    exact le_of_eq ((ind_of_mem ⟨c, hc, hcy⟩).trans (ind_of_mem hmem).symm)
+    exact le_of_eq ((ind_of_mem (show y ∈ layer e n K k from ⟨c, hc, hcy⟩)).trans (ind_of_mem hmem).symm)
   · exact (ind_of_notMem hy).trans_le (ind_nonneg _ _)
 
 theorem bumpSum_le_smul (e : ℕ → G) {n : ℕ} {K : Subgroup G} {t : G} (ht : t ∈ gens e n)
