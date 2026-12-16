@@ -110,7 +110,7 @@ Now repeat the count. A switch in another room doubles the space. But then we lo
 
 We have left out how large $n$ must be, and how small the small number. The [paper](../short-proof/lamps.pdf) has both.
 
-**On one page.** The [centrefold of this book](../short-proof/one-page.pdf), "One switch too many", tells Sections 2.2 to 2.6 again on a single page. It speaks of arrows instead of matrices, and of quiet arrows instead of calm ones.
+**On one page.** The [centrefold of this book](../short-proof/one-page.pdf), "One switch too many", tells Sections 2.2 to 2.6 again on a single page. It speaks of arrows instead of matrices, and of quiet arrows instead of calm ones. A [second page](../short-proof/whole-proof.pdf), "A group that finite matrices cannot imitate", is for checking: it has the complete proof for errors that are small on every vector, each step with its reason. It calls a matrix $v$ *quiet* if $E(v)^2 \le \lambda |v|^2$. In the PDF of this book both pages stand at the end of this chapter.
 
 ## 2.7 Third idea: a list that no calm list beats
 
