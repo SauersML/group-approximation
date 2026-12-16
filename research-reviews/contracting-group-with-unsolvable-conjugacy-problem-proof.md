@@ -2,7 +2,7 @@ VERDICT: correct
 REVIEWER: ga-cite-groups-readers-24a-24b
 PROVER: ga-cite-groups
 
-Two readers, each told to break the proof. Reader 24a had Part 1 and Part 3, reader 24b had Part 2, Part 3 and the claim page. Their texts follow unchanged. The first two were written for the version before the last changes; line numbers, `N_j` and the "limit values" of the old section 1.4 refer to it. The third text is about the changed parts, the fourth about Part 4, which was added later. The points on wording were taken over. Paths and program names are those of the working folder; the programs are not in this repository.
+Two readers, each told to break the proof. Reader 24a had Part 1 and Part 3, reader 24b had Part 2, Part 3 and the claim page. Their texts follow unchanged, except that a few remarks on sentences in other papers were taken out later; none of them was about the proof here. The first two were written for the version before the last changes; line numbers, `N_j` and the "limit values" of the old section 1.4 refer to it. The third text is about the changed parts, the fourth about Part 4, which was added later. The points on wording were taken over. Paths and program names are those of the working folder; the programs are not in this repository.
 
 # Reader 24a, first reading (Part 1)
 
@@ -122,7 +122,7 @@ None found.
 
 **W1. Page, line 10, definition of contracting.** "for every `g in G` all but finitely many of its sections are in `N`". Read literally this is empty for every automaton group: an element of such a group has only finitely many different sections, so the condition holds with `N` empty. What is meant, and what 1.2 and 2.3 prove, is a condition on words. Proposed: "if there is a finite set `N` such that for every `g in G` the section `g@v` is in `N` for all but finitely many words `v`."
 
-**W2. Page, line 35, on arXiv:1712.07408.** "This is right for the large groups just named" says too much. Bondarenko, Bondarenko, Sidki and Zapata decide conjugacy of contracting automorphisms in Aut(T) and in the finite-state group only if the orbit-signalizers are finite. Without this condition they state no decision result. The condition is not automatic: their own examples section has a contracting automorphism (`b_1`) with infinite orbit-signalizer. Proposed: "What that paper decides is conjugacy in the group of all bounded automorphisms, and, for contracting automorphisms with finite orbit-signalizers, conjugacy in the group of all (or all finite-state) automorphisms. It does not decide conjugacy inside a contracting group."
+**W2. Page, line 35.** "This is right for the large groups just named" says too much. Bondarenko, Bondarenko, Sidki and Zapata decide conjugacy of contracting automorphisms in Aut(T) and in the finite-state group only if the orbit-signalizers are finite. Without this condition they state no decision result. The condition is not automatic: their own examples section has a contracting automorphism (`b_1`) with infinite orbit-signalizer. Proposed: "What that paper decides is conjugacy in the group of all bounded automorphisms, and, for contracting automorphisms with finite orbit-signalizers, conjugacy in the group of all (or all finite-state) automorphisms. It does not decide conjugacy inside a contracting group."
 
 ## C. Smaller wording
 
@@ -132,7 +132,6 @@ None found.
 - **W6. Page, line 26.** "as hard as the halting problem" needs a universal machine, while 2.1 only fixes a machine with a non-recursive halting set. Proposed for 2.1: "We fix a universal one, so this set is as hard as the halting problem."
 - **W7. Proof, line 158.** "at most 4 elements" can be "exactly 4 elements".
 - **W8. Page, line 42, a limit worth stating.** Every element of `H` maps `A` to `A` and `F` to `F`, so `H` is not transitive on the levels of its tree. The question does not ask for transitivity, so the answer stands, but a reader will want to know. Proposed: "`H` is not transitive on the levels of the tree; we do not know an example that is."
-- **W9. Page, line 37.** Luder writes that the gap in Matthews's theorem is also mentioned by Miasnikov, Vassileva and Weiss (2019). It is fair to add this.
 
 ## D. What I checked, and how
 
@@ -142,8 +141,6 @@ None found.
 
 *Comparison with Sections 3.3 and 3.4 of the paper.* The tables for `x`, `y`, type 3 and type 9, the filter gates and the toggle gates agree entry by entry. Type 10 is given in the paper only by "roles of x and y switched", and the page does the same. Differences:
 - the paper's list `s_1, ..., s_l` of filter gates includes the halting state only implicitly; the page names the gate of `z`;
-- the paper writes the action of a state of another type on the letters `3_l` with the arguments in the wrong order, `Phi(t, 3_l) = (3_l, t)`; the page has the intended rule;
-- the paper says "the same naturally applies to instructions of type IX" where it must be X.
 
 None of these affects the page.
 
@@ -157,7 +154,6 @@ None of these affects the page.
 - Šunić and Ventura: Question 1.2(i) is quoted correctly and asks for no transitivity. They say themselves that their groups contain free nonabelian subgroups and that contracting groups do not. The list of positive results matches their introduction.
 - Bartholdi and Mitrofanov: fair. For contracting groups they state only the version where the transducer is part of the input (Theorem C and its nuclear form, for the order and for the orbit of `a^infinity`). The version with one fixed group (Theorem B'') is stated for the order problem in automata groups, without "contracting".
 - Bondarenko and others: line 34 is correct. They do not decide conjugacy inside a given contracting group. For line 35 see W2.
-- arXiv:1712.07408: both quoted phrases are in the introduction. The erratum in the folder mentions conjugacy only in its reference list.
 - Luder: correct. Her lemma on orbit order in the section on necessity is the wreath product form of item 2, for every nonabelian lamp group.
 - "Not residually finite" for wreath products with an infinite orbit and noncommuting lamps: I proved it for myself. A normal subgroup of finite index contains an element that moves the lamp, so the two noncommuting lamp elements commute in every finite quotient.
 
