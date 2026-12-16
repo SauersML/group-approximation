@@ -27,5 +27,6 @@ addressed here.
 
 **The hypotheses matter.** Without finite generation it fails for abelian kernels
 (`sofic-semidirect-product-closure-fails`, `fg-nonhyperlinear-free-abelian-by-rf-kazhdan`). Without residual finiteness
-part 1 fails for finitely generated solvable kernels (`fg-solvable-kernel-split-extension-can-be-nonsofic`). These
+part 1 fails for finitely generated solvable kernels (`fg-solvable-kernel-split-extension-can-be-nonsofic`), and part 2 fails too
+(`fg-solvable-kernel-split-extension-nonhyperlinear`). These
 counterexamples rest on 2026 preprints.

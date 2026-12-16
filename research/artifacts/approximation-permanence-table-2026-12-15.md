@@ -23,12 +23,14 @@ source and have no node of their own.
 | Semidirect product, finitely generated residually finite kernel | yes: `fg-rf-kernel-split-extensions-preserve-soficity` | yes: same claim |
 | Semidirect product, finitely generated solvable kernel of derived length at most 2 | yes: same claim, with P. Hall's theorem | yes: same |
 | Semidirect product, finitely generated solvable kernel of derived length 3, residually finite quotient | no: `fg-solvable-kernel-split-extension-can-be-nonsofic` | OPEN |
+| Semidirect product, finitely generated solvable kernel of derived length at most 4, residually finite quotient | no: `fg-solvable-kernel-split-extension-nonhyperlinear` | no: same claim |
 | Semidirect product, abelian kernel of infinite rank, residually finite quotient | no: `sofic-semidirect-product-closure-fails` | no: `fg-nonhyperlinear-free-abelian-by-rf-kazhdan` |
 | Non-split extension with finite kernel | OPEN, not treated here | OPEN, not treated here |
 | Quotient by a finite normal subgroup | yes: `sofic-quotients-by-finite-normal-subgroups-are-sofic` | yes: the algebra of the quotient is a corner of `L(G)` cut by a central projection |
 | Quotient by a central subgroup | no, already for an infinite cyclic one: `central-cyclic-quotient-can-destroy-soficity` | yes: `central-quotients-preserve-hyperlinearity` |
 | Quotient by a normal subgroup with property (T) | OPEN: `sofic-quotients-by-kazhdan-normal-subgroups-are-sofic` | not checked |
 
-**The open hyperlinear entry for semidirect products.** The known obstruction to soficity gives nothing here, because the examples
-behind it are hyperlinear. The wreath product row was open in the first version of this table. It is now settled:
+**The open hyperlinear entry for semidirect products.** Among finitely generated solvable kernels only derived length 3 is left. The
+known obstruction to soficity gives nothing there, because the examples behind it are hyperlinear, and the known counterexample to
+hyperlinearity has a kernel of derived length 4. The wreath product row was open in the first version of this table. It is now settled:
 `wreath-products-of-hyperlinear-are-hyperlinear` needs no soficity of the acting group.

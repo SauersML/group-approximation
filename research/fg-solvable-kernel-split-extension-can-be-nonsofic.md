@@ -30,8 +30,9 @@ residually finite by a theorem of P. Hall, and every semidirect product of `N` w
 **What it rests on.** Nonsoficity comes from Burton--Juschenko, arXiv:2612.02968, an unrefereed preprint, through
 `central-cyclic-quotient-can-destroy-soficity`. The construction of `N` is elementary.
 
-**Not settled here.** Whether hyperlinearity is preserved by split extensions with finitely generated amenable kernel. The
-group `G` is hyperlinear, so it says nothing about that.
+**Hyperlinearity.** The group `G` is hyperlinear, so it says nothing about hyperlinearity. That is not preserved either, with a
+finitely generated solvable kernel of derived length at most 4: `fg-solvable-kernel-split-extension-nonhyperlinear`. For derived
+length 3 it is open here.
 
 **Literature check, 2026-12-15.** No source stating this was found. Remark 7.1.9 of F. Berlai's thesis (Vienna 2016,
 https://doi.org/10.25365/thesis.44537) calls it open whether every extension, split or not, with solvable kernel and sofic
