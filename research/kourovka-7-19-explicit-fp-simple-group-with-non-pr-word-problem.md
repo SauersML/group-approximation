@@ -17,6 +17,14 @@ simple groups with arbitrarily hard word problem was known: J.-C. Birget, arXiv:
 arXiv:2111.01179, Section 8.1. What is added here is that the presentation can be computed. We searched this graph,
 the web, arXiv and Zenodo on 2026-12-15 and found no earlier answer. The text below was written while this was open.
 
+**Was it already answered without Boone--Higman?** We found no such answer (2026-12-16). The question would have been
+answered earlier if some explicit group with solvable, not primitive recursive word problem lay in a class of groups
+that was known to embed in finitely presented simple groups. In most of these classes the word problem is easy: this
+holds for linear groups over number fields, hyperbolic groups and contracting self-similar groups. The one exception we
+found is the class of finitely presented self-similar groups (Zaremsky, [arXiv:2405.09722](https://arxiv.org/abs/2405.09722),
+Theorem 1.1). For it we know neither a primitive recursive bound nor a hard example
+(`fp-self-similar-groups-with-arbitrarily-hard-word-problem`, open).
+
 **The printed question.** Kourovka Notebook, 21st issue (2026), Problem 7.19, read from the TeX source
 (`21tkt.tex`, lines 1759–1762), verbatim: "Construct an explicit example of a finitely presented simple group
 with word problem not solvable by a primitive recursive function." Attributed to F. B. Cannonito. The 2026
