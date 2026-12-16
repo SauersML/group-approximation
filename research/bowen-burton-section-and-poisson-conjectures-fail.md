@@ -22,7 +22,7 @@ artifacts:
 
 **The printed conjectures.** L. Bowen and P. Burton, *Locally compact sofic groups*, Israel J. Math. 251 (2022), [arXiv:2106.09118v3](https://arxiv.org/abs/2106.09118).
 - Page 30, Problem 18: "We conjecture: if there exists a pmp action G↷(X,µ) and a section S ⊂ X as above such that the discrete measured equivalence relation (S,ν,R^S_G) is sofic then G is sofic." By part 1 this fails for `G_p`.
-- Page 31, Problem 19, for the relation of part 2: "We conjecture that G is sofic if and only if this measured equivalence relation is sofic." (They describe the measure in words, as the Poisson process conditioned to contain the identity; the usual name for it is Palm measure.) By part 2 the direction "if" fails for `G_p`. The direction "only if" is not touched.
+- Page 31, Problem 19, for the relation of part 2: "We conjecture that G is sofic if and only if this measured equivalence relation is sofic." (They describe the measure in words, as the Poisson process conditioned to contain the identity; the usual name for it is Palm measure.) By part 2 the direction "if" fails for `G_p`. The direction "only if" is true: `poisson-relation-of-a-sofic-group-is-sofic`.
 
 **What may be true instead.** The relations see a group only up to small errors. So a natural repair is to allow small errors in the finite models too, that is, partial actions that are right up to `delta` in a metric of the group (question 3 in `irrational-clock-groups-are-not-sofic`). For discrete groups nothing changes. For totally disconnected groups one can ask, for each compact open subgroup, for models in which the action is right modulo this subgroup. The group `G_p` has such models, and even perfect ones.
 
