@@ -241,8 +241,8 @@ So (a) fails with probability at most `|E| |W_(<C_0)| (N/n + d) d^(C_0-ell)` in 
 
 Let `0 < eps < 1`. Take `n` so large that at least `(1-eps)` of all states are in `Good`. All `R`-orbits of full states have the same size, so the image `Goodbar` of `Good` in `Sbar` has at least
 `(1-eps)|Sbar|` elements. For `g` in `E` let `Phi(g)(z) = g_ell.z` for `z` in `Goodbar`. By Lemma 3 this is injective; extend it to a permutation `Phi(g)` of `Sbar`, with `Phi(1) = id`.
-(Indeed `1.z = z`: for `g = 1` we have `I_g = I`, and with `c'_(v) = c_v` the relabeling that shifts `rho·v` to `(c_v,0)` on each inner cell
-matches the root, the tokens and the pointers of `z` and `z'`, by (3.1).)
+(Indeed `1.z = z`: for `g = 1` we have `I_g = I`, and with `c'_(v) = c_v` the relabeling that shifts `rho·v` to `(c_v,0)` on each inner cell and is the
+identity on the outer cells matches the root, the tokens and the pointers of `z` and `z'`, by (3.1).)
 
 - *Almost multiplicative.* Let `g, h, hg` be in `E`. The set of `z` in `Goodbar` with `Phi(g)(z)` in `Goodbar` has at least `(1-2 eps)|Sbar|` elements. On it `Phi(h)Phi(g)z = Phi(hg)z`, by Lemma 2.
 - *Almost free.* Let `g != 1` be in `E`. Then `g_ell != 1`, so `P_(g_ell)(v) != v` or `kappa_(g_ell)(v) != 0` for some `|v| = C`. By Lemma 4 and the choice of `M`, `Phi(g)` has no fixed point in `Goodbar`.

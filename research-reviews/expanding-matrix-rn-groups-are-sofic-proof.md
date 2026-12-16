@@ -21,4 +21,6 @@ Sections 5 and 6 were checked by hand.
 **Corrections after the review.** Both referees found that the statement gave the activity of a unit translation as exactly `2^m`, which is true only for the
 digits `{0,1}^2`; it now says at least `2^m`, with a reason. Also changed: the range of `b` in the special case, the relation to the
 soficity of `V`, the condition `ell >= C_0`, and the reason for `1.z = z`.
-The changed sentences were checked by the prover; a recheck of them by referee 1 was requested and was still open when this was landed.
+Referee 1 then rechecked every changed sentence, by hand and partly by machine, and found all of them right. It suggested four wording
+changes, which were made afterwards: `r = 1` is already covered by the activity theorem, the relation to the soficity of `V`, the scope of the
+literature search, and "identity on the outer cells" in Section 6.

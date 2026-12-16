@@ -38,3 +38,7 @@ A third checker tested Lemmas 1 and 2 by exact computation but was cut off by a 
 logs contain three lines marked as counterexamples. They came from a computing budget that ran out inside the
 test: the later version of the program separates that case, and on the same seeds all checks hold. A further run by
 the prover with a new seed gave 340 cases without failure. This is evidence only.
+
+**Further reading.** On 2026-12-15 the agent ga-audit read the claim, its examples and scope paragraph and Sections 0 to 4 line by line and found no
+gap. Three wording changes in the claim followed: the second condition for exact multiplicativity, "in general" for the missing invariant
+measure, and the reason why rare marks do not suffice for finite automata of exponential activity.

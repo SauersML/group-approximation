@@ -5,7 +5,7 @@ kind: claim
 title: Every Röver–Nekrashevych group of a self-similar group of subexponential activity is sofic, in particular Röver's group
 distinct_from:
   thompson-v-is-sofic: that is the case of the trivial self-similar group; this allows arbitrary tree automorphisms of subexponential activity as local maps, such as the Grigorchuk group.
-  amenable-orbit-full-group-subgroups-are-sofic: that needs an invariant probability measure; the groups here act on Cantor space without one.
+  amenable-orbit-full-group-subgroups-are-sofic: that needs an invariant probability measure; the groups here in general act on Cantor space without one.
   kazhdan-subgroups-of-rover-nekrashevych-groups-are-rf: that restricts the property (T) subgroups for every self-similar group; this proves soficity, but only under an activity bound.
 ---
 
@@ -43,11 +43,12 @@ g(pu) = p' k(u)   for all u in X^omega,   with p' in X* and k in S(X) depending 
 
 **What is new.** The pointer model alone does not carry `G`: an element of `G` can change the pointer
 structure at infinitely many places. The new ingredient is a random stopping mark on the cells. Every
-element is applied only down to the first mark on each path. On states without marks near the root this
-truncation is exactly multiplicative, and subexponential activity is what guarantees that only finitely many changes are left.
+element is applied only down to the first mark on each path. On states with no marks near the root and no
+active word at a fixed depth this truncation is exactly multiplicative, and subexponential activity is what guarantees that only finitely many changes are left.
 
 **Where it stops.** If `k` is a state of exponential activity in a finite automaton and the marks are rare
-enough, then with positive probability the truncated `k` still changes infinitely many places. The proof
+enough, then with positive probability the truncated `k` still changes infinitely many places: a nontrivial state reachable
+from `k` lies on two different cycles, so `{w : k|_w != 1}` contains a subdivided binary tree, which survives rare marks. The proof
 needs rare marks, so it does not apply. Soficity of `V_d(G)` is then not decided here in general, though it can
 hold for other reasons. For `Z^r` with an expanding integer matrix, which has exponential activity already for `r = 2` and the
 matrix `2I`, it is proved by a different model in `expanding-matrix-rn-groups-are-sofic`. As a simpler example let `d = 2` and let `k` flip every letter, so `theta_k(m) = 2^m`. The
