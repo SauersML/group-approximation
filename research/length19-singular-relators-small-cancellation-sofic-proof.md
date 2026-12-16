@@ -70,8 +70,8 @@ Let `G` be one of the 14 groups, with a one-relator `C'(1/6)` presentation `<a,t
   `G` is torsion-free and word-hyperbolic.
 - By Wise (*Cubulating small cancellation groups*, GAFA 14 (2004)), a group with a finite
   `C'(1/6)` presentation acts properly and cocompactly on a CAT(0) cube complex. The same
-  input is recorded in [[hyperbolic-cubulated-groups-are-residually-finite]] and, through
-  Martin–Steenbock, in `cprime-one-sixth-presentations-are-hyperlinear-proof`.
+  input is recorded in [[hyperbolic-cubulated-groups-are-residually-finite]] and in
+  `cprime-one-sixth-presentations-are-hyperlinear-proof`.
 - By [[hyperbolic-cubulated-groups-are-residually-finite]] (Agol 2013, with Haglund–Wise),
   `G` is virtually special, linear over `Z`, and residually finite.
 - Residually finite groups are sofic.
