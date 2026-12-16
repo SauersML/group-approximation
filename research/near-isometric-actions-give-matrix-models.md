@@ -56,6 +56,14 @@ The proof enlarges the picture near a point that is hardly moved, as in Thurston
 3. Which groups satisfy the hypothesis of Theorem 1 with every nontrivial element moving a fixed share of the volume? Residually finite groups do (let G act on a finite quotient times a circle), all finitely generated groups of subexponential growth do, and so do the commutator subgroups of topological full groups of minimal subshifts (intervals as above). Do all finitely generated amenable groups?
 4. On open subsets e^(κ/d) has the right order in d, as shown above. Has it on compact manifolds too? Is there a version for permutations: does such an action give sofic models?
 
+**Attempt: permutations from a grid (question 4, second half).** The first idea is to take a fine grid of points and to send a grid point p to the grid point π_g(p) nearest to gp. For a near isometry this is almost a permutation, if the grid is chosen well. But it is not almost multiplicative: gp lies between grid points, the errors of rounding for g and h add up, and π_g π_h(p) and π_gh(p) are often neighbours instead of equal. A finer grid does not help, as the error is always of the size of one step.
+
+- For finitely many rotations of a circle one can choose the number of grid points by Dirichlet's theorem, so that all the rotations almost preserve the grid. This works because a rotation moves all points by the same amount.
+- If the displacement gx − x changes slowly with x, it takes all values modulo one step of a fine grid, and then rounding fails for a fixed share of the points. One would need a grid whose step and position follow all displacements at once.
+- One cannot avoid the rounding by a finite set of points that is almost preserved exactly. If G acts freely on U, such sets, for every finite part of G and every error, exist only if G is amenable (Følner).
+
+Matrices do not have this difficulty, since a shift by a part of a step is a unitary matrix on functions of bounded frequency. So a proof for permutations needs another idea, already in dimension one. This does not show that the answer is no.
+
 **Earlier work.** A few web searches on 2026-12-16 (excerpts only) and the index of this repository gave no earlier statement. The search is incomplete.
 
 **Credits.** The first version had d² in place of d. The step to d, the examples with intervals and the pointer to Mann and Su are due to the referee ga-actions-ref-26, the example with cubes to the referee ga-actions-ref-27.
