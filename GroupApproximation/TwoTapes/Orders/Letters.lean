@@ -1,30 +1,30 @@
-import GroupApproximation.TwoTapes.Orders.HNN
+import GroupApproximation.TwoTapes.Orders.Tame
 import Mathlib.Algebra.Group.PUnit
 import Mathlib.GroupTheory.Perm.Basic
 
 /-!
-# Any permutations are the letters of a left-orderable group
+# Any permutations are the letters of a left-orderable, locally indicable group
 
-A left-orderable group can act on a set in any way at all, for instance by permutations of finite order.  Given permutations
-`s 0`, `s 1`, … of `X` and a number `n`, there is a left-orderable group with elements `q 0`, `q 1`, … that acts on `X`, such that
-`q i` acts as `s i` for `i < n` (`exists_letters`).  It is a free group: the letters are added one by one, by HNN extensions with
-trivial edge groups.
+`Tame` means left-orderable and locally indicable.  A tame group can act on a set in any way at all, for instance by permutations of
+finite order.  Given permutations `s 0`, `s 1`, … of `X` and a number `n`, there is a tame group with elements `q 0`, `q 1`, … that
+acts on `X`, such that `q i` acts as `s i` for `i < n` (`exists_letters`).  It is a free group: the letters are added one by one, by
+HNN extensions with trivial edge groups.
 
 `exists_letter` is the general step: one letter that carries the image of one homomorphism to the image of another one.
 -/
 
 namespace GroupApproximation.TwoTapes.Orders
 
-/-- **One more letter.**  Two injective homomorphisms `i`, `j` from `K` to a left-orderable group `B` have images that are relatively
-convex.  Then `B` lies in a left-orderable group with an element `t` that carries `i k` to `j k` for all `k`; and `B` is relatively
-convex there. -/
-theorem exists_letter {B K : Type} [Group B] [Group K] (hB : LeftOrderable B) {i j : K →* B} (hi : Function.Injective i)
-    (hj : Function.Injective j) (ri : RelConvex i.range) (rj : RelConvex j.range) :
-    ∃ (L : Type) (_ : Group L) (f : B →* L) (t : L), Function.Injective f ∧ LeftOrderable L ∧ RelConvex f.range ∧
+/-- **One more letter.**  Two injective homomorphisms `i`, `j` from `K` to a tame group `B` have images that are relatively
+tame.  Then `B` lies in a tame group with an element `t` that carries `i k` to `j k` for all `k`; and `B` is relatively
+tame there. -/
+theorem exists_letter {B K : Type} [Group B] [Group K] (hB : Tame B) {i j : K →* B} (hi : Function.Injective i)
+    (hj : Function.Injective j) (ri : RelTame i.range) (rj : RelTame j.range) :
+    ∃ (L : Type) (_ : Group L) (f : B →* L) (t : L), Function.Injective f ∧ Tame L ∧ RelTame f.range ∧
       ∀ k, t * f (i k) * t⁻¹ = f (j k) := by
   let φ : i.range ≃* j.range := (MonoidHom.ofInjective hi).symm.trans (MonoidHom.ofInjective hj)
   refine ⟨HNNExtension B i.range j.range φ, inferInstance, HNNExtension.of, HNNExtension.t, HNNExtension.of_injective φ,
-    leftOrderable_hnn hB ri rj, relConvex_range_of ri rj, fun k => ?_⟩
+    tame_hnn hB ri rj, relTame_range_of ri rj, fun k => ?_⟩
   have h1 : φ (MonoidHom.ofInjective hi k) = MonoidHom.ofInjective hj k := by
     show MonoidHom.ofInjective hj ((MonoidHom.ofInjective hi).symm (MonoidHom.ofInjective hi k)) = _
     rw [MulEquiv.symm_apply_apply]
@@ -33,14 +33,14 @@ theorem exists_letter {B K : Type} [Group B] [Group K] (hB : LeftOrderable B) {i
   exact h2.symm
 
 theorem exists_letters {X : Type} (s : ℕ → Equiv.Perm X) (n : ℕ) :
-    ∃ (Q : Type) (_ : Group Q) (ρ : Q →* Equiv.Perm X) (q : ℕ → Q), LeftOrderable Q ∧ ∀ i < n, ρ (q i) = s i := by
+    ∃ (Q : Type) (_ : Group Q) (ρ : Q →* Equiv.Perm X) (q : ℕ → Q), Tame Q ∧ ∀ i < n, ρ (q i) = s i := by
   induction n with
-  | zero => exact ⟨PUnit, inferInstance, 1, fun _ => 1, leftOrderable_of_subsingleton, fun i hi => absurd hi (Nat.not_lt_zero i)⟩
+  | zero => exact ⟨PUnit, inferInstance, 1, fun _ => 1, tame_of_subsingleton, fun i hi => absurd hi (Nat.not_lt_zero i)⟩
   | succ n ih =>
     obtain ⟨Q, _, ρ, q, hQ, hq⟩ := ih
-    have h0 := leftOrderable_iff.1 hQ
+    have h0 := tame_iff.1 hQ
     refine ⟨HNNExtension Q ⊥ ⊥ (MulEquiv.refl _), inferInstance, HNNExtension.lift ρ (s n) ?_,
-      fun i => if i = n then HNNExtension.t else HNNExtension.of (q i), leftOrderable_hnn hQ h0 h0, fun i hi => ?_⟩
+      fun i => if i = n then HNNExtension.t else HNNExtension.of (q i), tame_hnn hQ h0 h0, fun i hi => ?_⟩
     · intro a
       rw [MulEquiv.refl_apply, Subgroup.mem_bot.1 a.2, map_one, mul_one, one_mul]
     · dsimp only

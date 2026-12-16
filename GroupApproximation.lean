@@ -6328,10 +6328,15 @@ import GroupApproximation.TwoTapes.Ops
 import GroupApproximation.TwoTapes.Orders.Cone
 import GroupApproximation.TwoTapes.Orders.Edges
 import GroupApproximation.TwoTapes.Orders.HNN
+import GroupApproximation.TwoTapes.Orders.Indicable
 import GroupApproximation.TwoTapes.Orders.Letters
 import GroupApproximation.TwoTapes.Orders.Local
 import GroupApproximation.TwoTapes.Orders.Switch
+import GroupApproximation.TwoTapes.Orders.Tame
 import GroupApproximation.TwoTapes.Orders.Tower
+import GroupApproximation.TwoTapes.Orders.TreeAction
+import GroupApproximation.TwoTapes.Orders.TreeFixed
+import GroupApproximation.TwoTapes.Orders.TreeHNN
 import GroupApproximation.TwoTapes.OrthRep
 import GroupApproximation.TwoTapes.Penalty
 import GroupApproximation.TwoTapes.Perfect.Both

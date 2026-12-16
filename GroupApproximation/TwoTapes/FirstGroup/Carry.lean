@@ -1,19 +1,19 @@
 import GroupApproximation.TwoTapes.Orders.Letters
-import GroupApproximation.TwoTapes.Orders.Tower
 import Mathlib.Logic.Function.Basic
 
 /-!
 # A swap and a carrier for the tower group
 
-Let `W = Tower ρ` for a left-orderable group `Q`, and let `o` be a room.  Then `W × W` lies in a left-orderable group with two more
+Let `W = Tower ρ` for a tame group `Q` (that is, left-orderable and locally indicable), and let `o` be a room.  Then `W × W`
+lies in a tame group with two more
 elements (`exists_swap_carry`):
 
 * `σ` exchanges the two factors, `σ (a, b) σ⁻¹ = (b, a)`;
 * `p` carries the second factor to the room `o` of the first factor, and it commutes with everything that the first factor does in
   the other rooms: `p (base m', m o) p⁻¹ = (base m, 1)` for each family `m`, where `m'` is `m` with `1` in the room `o`.
 
-Both are letters of HNN extensions.  For `p` the edge groups are relatively convex in `W × W`, since they are kernels of
-homomorphisms to left-orderable groups, or kernels in such kernels.
+Both are letters of HNN extensions.  For `p` the edge groups are relatively tame in `W × W`, since they are kernels of
+homomorphisms to tame groups, or kernels in such kernels.
 -/
 
 namespace GroupApproximation.TwoTapes.FirstGroup
@@ -55,8 +55,8 @@ theorem inside_injective : Function.Injective (inside ρ) := fun _ _ h => base_i
 variable {ρ}
 
 omit [DecidableEq X] in
-theorem relConvex_inside (h : LeftOrderable Q) : RelConvex (inside ρ).range := by
-  have h1 := relConvex_ker (h.prod (leftOrderable_tower (ρ := ρ) h)) ((head : Tower ρ →* Q).prodMap (MonoidHom.id (Tower ρ)))
+theorem relTame_inside (h : Tame Q) : RelTame (inside ρ).range := by
+  have h1 := relTame_ker (h.prod (tame_tower (ρ := ρ) h)) ((head : Tower ρ →* Q).prodMap (MonoidHom.id (Tower ρ)))
   have h2 : (inside ρ).range = ((head : Tower ρ →* Q).prodMap (MonoidHom.id (Tower ρ))).ker := by
     ext ⟨a, b⟩
     constructor
@@ -69,13 +69,13 @@ theorem relConvex_inside (h : LeftOrderable Q) : RelConvex (inside ρ).range := 
       exact ⟨m, Prod.ext rfl hb.symm⟩
   rwa [h2]
 
-theorem relConvex_outside (h : LeftOrderable Q) : RelConvex (outside ρ o).range := by
+theorem relTame_outside (h : Tame Q) : RelTame (outside ρ o).range := by
   -- first the elements whose first factor does not move the rooms, then among them those that do nothing in the room `o`
   let s : (X → Tower ρ) × Tower ρ →* Tower ρ × Tower ρ := base.prodMap (MonoidHom.id (Tower ρ))
   have hs : Function.Injective s := fun a b hab =>
     Prod.ext (base_injective (congrArg Prod.fst hab)) (show (s a).2 = (s b).2 from congrArg Prod.snd hab)
-  have h1 : RelConvex s.range := by
-    have h2 := relConvex_ker h ((head : Tower ρ →* Q).comp (MonoidHom.fst (Tower ρ) (Tower ρ)))
+  have h1 : RelTame s.range := by
+    have h2 := relTame_ker h ((head : Tower ρ →* Q).comp (MonoidHom.fst (Tower ρ) (Tower ρ)))
     have h3 : s.range = ((head : Tower ρ →* Q).comp (MonoidHom.fst (Tower ρ) (Tower ρ))).ker := by
       ext ⟨a, b⟩
       constructor
@@ -87,7 +87,7 @@ theorem relConvex_outside (h : LeftOrderable Q) : RelConvex (outside ρ o).range
         exact ⟨(m, b), rfl⟩
     rwa [h3]
   let e : (X → Tower ρ) × Tower ρ →* Tower ρ := (Pi.evalMonoidHom (fun _ => Tower ρ) o).comp (MonoidHom.fst _ _)
-  have h2 := (relConvex_ker (leftOrderable_tower (ρ := ρ) h) e).map hs h1
+  have h2 := (relTame_ker (tame_tower (ρ := ρ) h) e).map hs h1
   have h3 : (outside ρ o).range = e.ker.map s := by
     ext x
     constructor
@@ -103,21 +103,21 @@ theorem relConvex_outside (h : LeftOrderable Q) : RelConvex (outside ρ o).range
 end edges
 
 /-- **A swap and a carrier.** -/
-theorem exists_swap_carry [DecidableEq X] (h : LeftOrderable Q) (o : X) :
-    ∃ (L : Type) (_ : Group L) (f : Tower ρ × Tower ρ →* L) (σ p : L), Function.Injective f ∧ LeftOrderable L ∧
+theorem exists_swap_carry [DecidableEq X] (h : Tame Q) (o : X) :
+    ∃ (L : Type) (_ : Group L) (f : Tower ρ × Tower ρ →* L) (σ p : L), Function.Injective f ∧ Tame L ∧
       (∀ a b, σ * f (a, b) * σ⁻¹ = f (b, a)) ∧
       ∀ m : X → Tower ρ, p * f (base (Function.update m o 1), m o) * p⁻¹ = f (base m, 1) := by
-  have hW := leftOrderable_tower (ρ := ρ) h
-  have hc : RelConvex (MulEquiv.prodComm : Tower ρ × Tower ρ ≃* Tower ρ × Tower ρ).toMonoidHom.range := by
-    rw [MonoidHom.range_eq_top.2 (MulEquiv.surjective _)]; exact relConvex_top
-  have hi : RelConvex (MonoidHom.id (Tower ρ × Tower ρ)).range := by
-    rw [MonoidHom.range_eq_top.2 Function.surjective_id]; exact relConvex_top
+  have hW := tame_tower (ρ := ρ) h
+  have hc : RelTame (MulEquiv.prodComm : Tower ρ × Tower ρ ≃* Tower ρ × Tower ρ).toMonoidHom.range := by
+    rw [MonoidHom.range_eq_top.2 (MulEquiv.surjective _)]; exact relTame_top
+  have hi : RelTame (MonoidHom.id (Tower ρ × Tower ρ)).range := by
+    rw [MonoidHom.range_eq_top.2 Function.surjective_id]; exact relTame_top
   obtain ⟨L, _, f, σ, hf, hL, hfr, hσ⟩ := exists_letter (hW.prod hW) Function.injective_id
     (MulEquiv.injective (MulEquiv.prodComm : Tower ρ × Tower ρ ≃* Tower ρ × Tower ρ)) hi hc
-  have r1 : RelConvex (f.comp (outside ρ o)).range := by
-    rw [MonoidHom.range_comp]; exact (relConvex_outside o h).map hf hfr
-  have r2 : RelConvex (f.comp (inside ρ)).range := by
-    rw [MonoidHom.range_comp]; exact (relConvex_inside h).map hf hfr
+  have r1 : RelTame (f.comp (outside ρ o)).range := by
+    rw [MonoidHom.range_comp]; exact (relTame_outside o h).map hf hfr
+  have r2 : RelTame (f.comp (inside ρ)).range := by
+    rw [MonoidHom.range_comp]; exact (relTame_inside h).map hf hfr
   obtain ⟨L', _, f', p, hf', hL', _, hp⟩ := exists_letter hL (i := f.comp (outside ρ o)) (j := f.comp (inside ρ))
     (hf.comp (outside_injective ρ o)) (hf.comp (inside_injective ρ)) r1 r2
   refine ⟨L', inferInstance, f'.comp f, f' σ, p, hf'.comp hf, hL', fun a b => ?_, hp⟩

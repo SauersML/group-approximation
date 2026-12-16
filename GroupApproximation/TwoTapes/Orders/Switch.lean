@@ -1,4 +1,4 @@
-import GroupApproximation.TwoTapes.Orders.Cone
+import GroupApproximation.TwoTapes.Orders.Tame
 import Mathlib.Algebra.Group.Commute.Basic
 import Mathlib.Algebra.Group.Commute.Hom
 import Mathlib.Algebra.Order.Group.Int
@@ -8,8 +8,8 @@ import Mathlib.GroupTheory.SemidirectProduct
 /-!
 # The switch
 
-Let `Γ` be a left-orderable group, `w : L →* Γ` a homomorphism, and `z` an element of `Γ` that commutes with all `w l`. If
-only the trivial power of `z` is a value of `w`, then `Γ` lies in a left-orderable group `G` with an element `x` that commutes
+Let `Γ` be a tame group (that is, left-orderable and locally indicable), `w : L →* Γ` a homomorphism, and `z` an element of `Γ` that commutes with all `w l`. If
+only the trivial power of `z` is a value of `w`, then `Γ` lies in a tame group `G` with an element `x` that commutes
 with all `w l` and for which the commutator of `z` and `x` is a central element `c ≠ 1` (`exists_switch`).
 
 *Proof.* `G` is the semidirect product of the group of all functions from `Γ` to the integers with `Γ`, which acts by
@@ -99,18 +99,18 @@ theorem leftOrderable_int : LeftOrderable (Multiplicative ℤ) :=
     show Multiplicative.toAdd a + Multiplicative.toAdd b ≤ Multiplicative.toAdd a + Multiplicative.toAdd c from
       Int.add_le_add_left h _⟩
 
-/-- Extensions of left-orderable groups, in the form of a semidirect product with functions to the integers. -/
-theorem leftOrderable_shift {Γ : Type} [Group Γ] (hΓ : LeftOrderable Γ) :
-    LeftOrderable ((Γ → Multiplicative ℤ) ⋊[shift Γ] Γ) := by
-  have h1 : LeftOrderable (Γ → Multiplicative ℤ) := leftOrderable_int.pi
+/-- Extensions of tame groups, in the form of a semidirect product with functions to the integers. -/
+theorem tame_shift {Γ : Type} [Group Γ] (hΓ : Tame Γ) :
+    Tame ((Γ → Multiplicative ℤ) ⋊[shift Γ] Γ) := by
+  have h1 : Tame (Γ → Multiplicative ℤ) := (show Tame (Multiplicative ℤ) from ⟨leftOrderable_int, locallyIndicable_int⟩).pi
   refine h1.of_range (f := (inl : (Γ → Multiplicative ℤ) →* (Γ → Multiplicative ℤ) ⋊[shift Γ] Γ)) inl_injective ?_
   rw [range_inl_eq_ker_rightHom]
-  exact relConvex_ker hΓ _
+  exact relTame_ker hΓ _
 
 /-- **The switch.** -/
-theorem exists_switch {Γ L : Type} [Group Γ] [Group L] (hΓ : LeftOrderable Γ) (w : L →* Γ) (z : Γ)
+theorem exists_switch {Γ L : Type} [Group Γ] [Group L] (hΓ : Tame Γ) (w : L →* Γ) (z : Γ)
     (hz : ∀ l, Commute (w l) z) (hfree : ∀ (l : L) (n : ℤ), w l = z ^ n → n = 0) :
-    ∃ (G : Type) (_ : Group G) (i : Γ →* G) (x c : G), Function.Injective i ∧ LeftOrderable G ∧ c ≠ 1 ∧
+    ∃ (G : Type) (_ : Group G) (i : Γ →* G) (x c : G), Function.Injective i ∧ Tame G ∧ c ≠ 1 ∧
       (∀ g, Commute c g) ∧ (∀ l, Commute (i (w l)) x) ∧ i z * x = c * x * i z := by
   obtain ⟨φ, hφw, hφz⟩ := exists_height w z hz hfree
   -- a function moves past an element of `Γ`
@@ -138,7 +138,7 @@ theorem exists_switch {Γ L : Type} [Group Γ] [Group L] (hΓ : LeftOrderable Γ
     intro γ
     rw [hu]
     rfl
-  refine ⟨(Γ → Multiplicative ℤ) ⋊[shift Γ] Γ, inferInstance, inr, inl f, inl u, inr_injective, leftOrderable_shift hΓ,
+  refine ⟨(Γ → Multiplicative ℤ) ⋊[shift Γ] Γ, inferInstance, inr, inl f, inl u, inr_injective, tame_shift hΓ,
     ?_, ?_, ?_, ?_⟩
   · intro h
     have h1 : u = 1 := inl_injective (h.trans (map_one inl).symm)

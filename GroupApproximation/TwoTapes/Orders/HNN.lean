@@ -7,7 +7,8 @@ import Mathlib.Tactic.Ring
 Let `HNNExtension G A B φ` be the HNN extension of `G` with one letter `t` and `t a t⁻¹ = φ a` for `a` in `A`.
 
 **Theorem** (`relConvex_range_of`).  If `A` and `B` are relatively convex in `G`, then `G` is relatively convex in the HNN extension.
-So the HNN extension is left-orderable, if `G` is (`leftOrderable_hnn`).
+So the HNN extension is left-orderable, if `G` is (`leftOrderable_hnn`).  The same for locally indicable groups is in
+`TreeHNN.lean`.
 
 The statement is due to Antolín, Dicks and Šunić (arXiv:1503.01736), for groups that act on trees.  The proof here works with
 reduced words and without a tree.  A reduced word gets a number: each letter `t ^ u` counts `u`, and at each vertex in between, the

@@ -3,16 +3,16 @@ import GroupApproximation.TwoTapes.Orders.Local
 import GroupApproximation.TwoTapes.Orders.Switch
 
 /-!
-# A left-orderable group that is not hyperlinear
+# A left-orderable, locally indicable group that is not hyperlinear
 
-**Theorem** (`exists_leftOrderable_not_isHyperlinear`).  There is a finitely generated left-orderable group that is not hyperlinear.
-In particular it is not sofic.
+**Theorem** (`exists_locallyIndicable_not_isHyperlinear`).  There is a finitely generated group that is left-orderable and locally
+indicable, but not hyperlinear.  In particular it is not sofic.
 
 The construction is the one of the page `locally-indicable-not-hyperlinear-from-a-free-group-proof`.  In five steps, each of which
-keeps the left order:
+keeps both properties (`Tame` means left-orderable and locally indicable):
 
 1. `Q` with six letters, which act on the rooms by the permutations `letters` (`exists_letters`);
-2. `W = Tower ρ`, the families of labels in `Q` (`leftOrderable_tower`), with the finitely generated subgroup `prog`;
+2. `W = Tower ρ`, the families of labels in `Q` (`tame_tower`), with the finitely generated subgroup `prog`;
 3. `W × W` with a swap and a carrier (`exists_swap_carry`);
 4. a switch that commutes with the first factor `W`; conjugation by one element of the second factor multiplies it by a central
    element (`exists_switch`);
@@ -27,9 +27,9 @@ namespace GroupApproximation.TwoTapes.FirstGroup
 
 open Orders Orders.Tower
 
-/-- **There is a finitely generated left-orderable group that is not hyperlinear.** -/
-theorem exists_leftOrderable_not_isHyperlinear :
-    ∃ (G : Type) (_ : Group G), Group.FG G ∧ LeftOrderable G ∧ ¬ IsHyperlinear G := by
+/-- **There is a finitely generated group that is left-orderable and locally indicable, but not hyperlinear.** -/
+theorem exists_locallyIndicable_not_isHyperlinear :
+    ∃ (G : Type) (_ : Group G), Group.FG G ∧ LeftOrderable G ∧ LocallyIndicable G ∧ ¬ IsHyperlinear G := by
   obtain ⟨Q, _, ρ, q, hQ, hq⟩ := exists_letters letters 6
   obtain ⟨L, _, f, σ, p, hf, hL, hσ, hp⟩ := exists_swap_carry (ρ := ρ) hQ (room 0)
   let w : Tower ρ →* L := f.comp (MonoidHom.inl _ _)
@@ -61,7 +61,14 @@ theorem exists_leftOrderable_not_isHyperlinear :
     hidden := hx
     check := hzx }
   obtain ⟨H, hH, hn⟩ := exists_fg_not_isHyperlinear ((D.freeCopies hq).not_isHyperlinear hc)
-  exact ⟨H, inferInstance, (Group.fg_iff_subgroup_fg H).2 hH, hG.of_injective H.subtype_injective, hn⟩
+  have hT : Tame H := hG.of_injective H.subtype_injective
+  exact ⟨H, inferInstance, (Group.fg_iff_subgroup_fg H).2 hH, hT.1, hT.2, hn⟩
+
+/-- **There is a finitely generated left-orderable group that is not hyperlinear.** -/
+theorem exists_leftOrderable_not_isHyperlinear :
+    ∃ (G : Type) (_ : Group G), Group.FG G ∧ LeftOrderable G ∧ ¬ IsHyperlinear G := by
+  obtain ⟨G, _, h1, h2, _, h3⟩ := exists_locallyIndicable_not_isHyperlinear
+  exact ⟨G, inferInstance, h1, h2, h3⟩
 
 /-- There is a finitely generated left-orderable group that is not sofic. -/
 theorem exists_leftOrderable_not_isSofic :

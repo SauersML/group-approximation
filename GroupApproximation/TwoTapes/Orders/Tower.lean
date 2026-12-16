@@ -15,6 +15,7 @@ labels `v ↦ F (k :: v)`.  So `Tower ρ` is the wreath product of itself with `
 * `top_mul_base`: how they commute; `mem_range_base`: `base` has the elements with the label `1` at the empty word.
 
 **Theorem** (`leftOrderable_tower`).  If `Q` is left-orderable, then `Tower ρ` is.  The action on the rooms may be any action.
+The same holds for locally indicable groups (`tame_tower` in `Tame.lean`), by the same labels (`exists_labels`).
 -/
 
 namespace GroupApproximation.TwoTapes.Orders
@@ -152,13 +153,15 @@ theorem mulLabel_first (F F' : List X → Q) (v : List X) (h : ∀ w : List X, w
     show mulLabel ρ (fun v => F (k :: v)) (fun v => F' ((ρ (F []))⁻¹ k :: v)) v = _
     rw [ih _ _ fun w hw => h (k :: w) (Nat.succ_lt_succ hw), h [] (Nat.succ_pos _), map_one]; rfl
 
-/-- **The group `Tower ρ` is left-orderable, if `Q` is.**  Look at the first word that has a label different from `1`, in a
-well-order of the words in which shorter words come first. -/
-theorem leftOrderable_tower (h : LeftOrderable Q) : LeftOrderable (Tower ρ) := by
+variable (ρ) in
+/-- The labels, in a well-order of the words in which shorter words come first: the first labels that are not `1` multiply. -/
+theorem exists_labels : ∃ (I : Type) (_ : LinearOrder I) (_ : WellFoundedLT I) (lab : Tower ρ → I → Q),
+    (∀ F, (∀ i, lab F i = 1) ↔ F = 1) ∧
+      ∀ F F' i, (∀ j < i, lab F j = 1) → (∀ j < i, lab F' j = 1) → lab (F * F') i = lab F i * lab F' i := by
   classical
   obtain ⟨_, _⟩ := exists_wellFoundedLT (List X)
-  refine h.of_labels (I := ℕ ×ₗ List X)
-    (fun F i => if (ofLex i).2.length = (ofLex i).1 then F (ofLex i).2 else 1) (fun F => ⟨fun h1 => ?_, ?_⟩) ?_
+  refine ⟨ℕ ×ₗ List X, inferInstance, inferInstance,
+    fun F i => if (ofLex i).2.length = (ofLex i).1 then F (ofLex i).2 else 1, fun F => ⟨fun h1 => ?_, ?_⟩, ?_⟩
   · ext v
     have h2 := h1 (toLex (v.length, v))
     exact (if_pos rfl).symm.trans h2
@@ -171,6 +174,11 @@ theorem leftOrderable_tower (h : LeftOrderable Q) : LeftOrderable (Tower ρ) := 
       have h3 := h1 (toLex (w.length, w)) (Prod.Lex.left _ _ (hw.trans_eq h2))
       exact (if_pos rfl).symm.trans h3
     · exact (mul_one 1).symm
+
+/-- **The group `Tower ρ` is left-orderable, if `Q` is.** -/
+theorem leftOrderable_tower (h : LeftOrderable Q) : LeftOrderable (Tower ρ) := by
+  obtain ⟨I, _, _, lab, h1, h2⟩ := exists_labels ρ
+  exact h.of_labels lab h1 h2
 
 end Tower
 
