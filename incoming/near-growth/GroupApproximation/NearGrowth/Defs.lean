@@ -19,11 +19,8 @@ All definitions follow Y. Cornulier, *Near actions*, arXiv:1901.05065v1:
 type. Is the growth of the near G-set X asymptotically bounded above by the growth of Γ?" (Here `G`
 and `Γ` are printed for the same group.) This is `Question8B1`.
 
-**Proposition 8.B.2** (p. 105) contains the sentence: "If Γ has growth ≼ exp(n^α) for some
-0 < α ≤ 1, so does every near Schreier graph of Γ." This is `Sentence8B2`.
-
-Both are statements about all finitely generated groups. The other files treat them for one group,
-Grigorchuk's group `grigorchukGroup`, which is defined at the end of this file.
+The question is about all finitely generated groups. The other files treat one group, Grigorchuk's
+group `grigorchukGroup`, which is defined at the end of this file.
 -/
 
 open Filter
@@ -224,7 +221,8 @@ def IsKeyFobCompletion {X : Type*} (G H : SimpleGraph X) : Prop :=
 /-! ## Growth -/
 
 /-- `f ≼ g`: there is a constant `C ≥ 1` with `f n ≤ C g(C n) + C` for all `n`. As the functions are
-defined on the natural numbers, `C` is a natural number. -/
+defined on the natural numbers, `C` is a natural number. For nondecreasing `g ≥ 0`, and all growth
+functions are of this kind, a real constant can be replaced by the next larger natural number. -/
 def AsympLE (f g : ℕ → ℝ) : Prop := ∃ C : ℕ, 1 ≤ C ∧ ∀ n, f n ≤ C * g (C * n) + C
 
 /-- The growth function of a connected graph with a base vertex `x₀`: the number of vertices at
@@ -257,13 +255,6 @@ def NearActionsGrowAtMostLikeGroup (Γ : Type) [Group Γ] : Prop :=
 /-- Question 8.B.1 of the paper, with the answer "yes". -/
 def Question8B1 : Prop :=
   ∀ (Γ : Type) [Group Γ] [Group.FG Γ], NearActionsGrowAtMostLikeGroup Γ
-
-/-- The second sentence of Proposition 8.B.2 of the paper. -/
-def Sentence8B2 : Prop :=
-  ∀ (Γ : Type) [Group Γ] [Group.FG Γ] (β : ℝ), 0 < β → β ≤ 1 →
-    (∀ g, IsGroupGrowthFunction Γ g → AsympLE g fun n ↦ Real.exp ((n : ℝ) ^ β)) →
-    ∀ (X : Type) (α : NearAction Γ X), IsFiniteType α →
-      ∀ f, IsGrowthFunction α f → AsympLE f fun n ↦ Real.exp ((n : ℝ) ^ β)
 
 /-! ## Grigorchuk's group -/
 

@@ -16,9 +16,6 @@ The answer is no, for Grigorchuk's group.
   by `exp (n ^ (4 / 5))`. This is a weak form of a theorem of Grigorchuk.
 * `not_nearActionsGrowAtMostLikeGroup`, `not_question8B1`: so the growth of the near action is not
   bounded above by the growth of the group.
-* `not_sentence8B2`: Proposition 8.B.2 of the paper contains the sentence "If Γ has growth
-  ≼ exp(n^α) for some 0 < α ≤ 1, so does every near Schreier graph of Γ." For Grigorchuk's group and
-  `α = 4 / 5` this does not hold.
 
 What was known: the paper shows that the answer is yes if the group is virtually abelian or has
 exponential growth. The graph with four ends that the construction uses is due to Vorobets
@@ -217,18 +214,15 @@ theorem not_asympLE_exp {f : ℕ → ℝ}
   linarith
 
 /-- Grigorchuk's group has a near action of finite type none of whose growth functions is
-asymptotically bounded above by `exp (n ^ β)`, for no `β < 1`, or by the growth of the group. -/
+asymptotically bounded above by the growth of the group. -/
 theorem exists_nearAction_faster_than_group :
     ∃ (X : Type) (α : NearAction grigorchukGroup X), IsFiniteType α ∧
-      (∃ f, IsGrowthFunction α f) ∧ ∀ f, IsGrowthFunction α f →
-        (∀ β : ℝ, 0 < β → β < 1 → ¬ AsympLE f fun n ↦ Real.exp ((n : ℝ) ^ β)) ∧
-        ∀ g, IsGroupGrowthFunction grigorchukGroup g → ¬ AsympLE f g := by
+      (∃ f, IsGrowthFunction α f) ∧ ∀ f g, IsGrowthFunction α f →
+        IsGroupGrowthFunction grigorchukGroup g → ¬ AsympLE f g := by
   obtain ⟨X, α, hα, hex, h⟩ := exists_fast_nearAction (fun r ↦ Real.log r)
     (Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop)
-  refine ⟨X, α, hα, hex, fun f hf ↦ ?_⟩
-  have h1 : ∀ β : ℝ, 0 < β → β < 1 → ¬ AsympLE f fun n ↦ Real.exp ((n : ℝ) ^ β) :=
-    fun β h0 h1 ↦ not_asympLE_exp (h f hf) h0 h1
-  refine ⟨h1, fun g hg hfg ↦ h1 (4 / 5) (by norm_num) (by norm_num) ?_⟩
+  refine ⟨X, α, hα, hex, fun f g hf hg hfg ↦ ?_⟩
+  refine not_asympLE_exp (h f hf) (β := 4 / 5) (by norm_num) (by norm_num) ?_
   refine AsympLE.trans (fun m n hmn ↦ ?_) (fun n ↦ Real.exp_nonneg _) hfg (growth_le_exp hg)
   exact Real.exp_le_exp.2
     (Real.rpow_le_rpow (Nat.cast_nonneg m) (Nat.cast_le.2 hmn) (by norm_num))
@@ -241,19 +235,10 @@ theorem not_nearActionsGrowAtMostLikeGroup : ¬ NearActionsGrowAtMostLikeGroup g
   have hg : IsGroupGrowthFunction grigorchukGroup
       fun n ↦ ((wordBall (Set.range gen) n).ncard : ℝ) :=
     ⟨Set.range gen, Set.finite_range _, closure_range_gen, rfl⟩
-  exact (h' f hf).2 _ hg (h X α hα f _ hf hg)
+  exact h' f _ hf hg (h X α hα f _ hf hg)
 
 /-- The answer to Question 8.B.1 is no. -/
 theorem not_question8B1 : ¬ Question8B1 := fun h ↦
   not_nearActionsGrowAtMostLikeGroup (h grigorchukGroup)
-
-/-- The second sentence of Proposition 8.B.2, read as a statement about all finitely generated
-groups, does not hold: Grigorchuk's group and the exponent `4 / 5` are an exception. -/
-theorem not_sentence8B2 : ¬ Sentence8B2 := by
-  intro h
-  obtain ⟨X, α, hα, ⟨f, hf⟩, h'⟩ := exists_nearAction_faster_than_group
-  exact (h' f hf).1 (4 / 5) (by norm_num) (by norm_num)
-    (h grigorchukGroup (4 / 5) (by norm_num) (by norm_num) (fun g hg ↦ growth_le_exp hg)
-      X α hα f hf)
 
 end NearGrowth
