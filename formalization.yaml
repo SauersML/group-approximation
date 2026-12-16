@@ -11,7 +11,9 @@ project:
     group F with a free group of rank two, acting on the positive dyadic rationals. The two free
     generators act by repeating, on every unit interval, two elements of Thompson's group of the interval
     that generate a wreath product of Z by Z, and the image of the action retracts onto that wreath
-    product, which is not finitely presented. By Corollary 4.2 of the paper this gives a finitely presented
+    product, which is not finitely presented. The answer also follows in a few lines from earlier results
+    of Brin and of Belk and Zaremsky on Thompson's group F, which the proof here does not assume. By
+    Corollary 4.2 of the paper this gives a finitely presented
     abstract twisted Brin-Thompson group whose simple quotient is not finitely presented; this consequence is not
     formalized. The definitions of type [A2] and of the kernel are stated over Mathlib alone. The text of
     this submission, this abstract included, was written by Claude (Anthropic).
@@ -34,8 +36,10 @@ sources:
         role: wrote the Lean development, the metadata and all text, under the author's direction
     note: >-
       First presented in the repository SauersML/group-approximation in September 2026. Searches of
-      arXiv, of papers citing the question and of the Palomar registry, last repeated on 15 December
-      2026, found no earlier answer; this is not a certification of priority.
+      arXiv, Zenodo, papers citing the question, the web and the Palomar registry, last repeated on 16
+      December 2026, found nobody who answers the question. The answer does follow in a few lines from
+      the papers of Brin and of Belk and Zaremsky listed below; see README.md. No claim of priority is
+      made.
 
   - title: Abstract twisted Brin-Thompson groups
     authors: [Francesco Fournier-Facio, Xiaolei Wu, Matthew C. B. Zaremsky]
@@ -55,6 +59,27 @@ sources:
     note: >-
       Source of several known facts about Higman-Thompson groups that are reproved here, among them that
       the elements supported in an interval form a finitely presented group.
+
+  - title: "The chameleon groups of Richard J. Thompson: automorphisms and dynamics"
+    authors: [Matthew G. Brin]
+    year: 1996
+    type: paper
+    id: https://arxiv.org/abs/math/9507205
+    location: Theorem 1(iv)
+    relationship: background
+    note: >-
+      The normalizer of F among the piecewise linear homeomorphisms of the line, with quotient T x T. With
+      the next source it gives a short proof of the answer. Not used in the formal proof.
+
+  - title: Twisted Brin-Thompson groups
+    authors: [James Belk, Matthew C. B. Zaremsky]
+    year: 2022
+    type: paper
+    id: https://arxiv.org/abs/2001.04579
+    location: Corollary E and its proof
+    relationship: background
+    note: >-
+      Orbits and stabilizers of F on the dyadic rationals. The facts needed here are proved in the package.
 
 related_formalizations: []
 

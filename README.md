@@ -15,6 +15,25 @@ is finitely generated, and G has finitely many orbits on S × S. It need not be 
 
 **The answer** is yes.
 
+## Relation to known results
+
+The answer also follows in a few lines from two papers that are older than the question, and we have found
+nobody who says so.
+
+- M. G. Brin, *The chameleon groups of Richard J. Thompson: automorphisms and dynamics*
+  ([arXiv:math/9507205](https://arxiv.org/abs/math/9507205)), Theorem 1(iv): Thompson's group F has an
+  overgroup N of piecewise linear homeomorphisms of the line in which it is normal, with N/F = T × T, where T
+  is Thompson's group of the circle.
+- J. Belk and M. C. B. Zaremsky, *Twisted Brin–Thompson groups*
+  ([arXiv:2001.04579](https://arxiv.org/abs/2001.04579)), proof of Corollary E: F acts on the dyadic rationals
+  with finitely many orbits on pairs, and the stabilizers of points are products of copies of F.
+
+Take a finitely generated subgroup Q of T × T that is not finitely presented, for example ℤ ≀ ℤ, and a free
+group Φ of finite rank that maps onto Q. Lift this map to N. Then F ⋊ Φ acts with type [A₂], and its image is
+an extension of Q by F, which is not finitely presented because F is finitely generated and Q is not finitely
+presented. The example below is a case of this. Only AI agents have read this argument. The proof in this
+package assumes neither paper; it is complete in Lean.
+
 ## The statement
 
 [`TypeA2/Challenge.lean`](TypeA2/Challenge.lean) states the theorem
@@ -54,15 +73,15 @@ normalize F. So the free group F₂ acts on F, and G = F ⋊ F₂ acts on the po
 - Finite presentation of groups like F, and facts about their subgroups, are known; they are proved here
   so that nothing is assumed. Several proofs follow K. S. Brown and J. Hyde and Y. Lodha
   ([arXiv:2302.04805](https://arxiv.org/abs/2302.04805)).
-- The answer was first committed to this repository in September 2026. Searches of arXiv, of papers citing
-  the question and of the Palomar registry, repeated on 15 December 2026, found no earlier answer. A
-  search can miss things.
+- The answer was first committed to this repository in September 2026. Searches of arXiv, Zenodo, papers
+  citing the question, the web and the Palomar registry, repeated on 15 and 16 December 2026, found nobody
+  who answers the question. No claim of priority is made.
 
 ## Checking it
 
 `comparator-type-a2.json` names the compared theorem. The workflow `Palomar package` builds the package,
-prints the axioms of the theorem (only `propext`, `Classical.choice` and `Quot.sound` are allowed) and
-runs the complete Palomar preflight.
+prints the axioms of the theorem (only `propext`, `Classical.choice` and `Quot.sound` are allowed) and, when
+the commit message asks for it, runs the complete Palomar preflight.
 
 ## How it was made
 
