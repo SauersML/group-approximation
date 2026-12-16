@@ -2,8 +2,8 @@
 
 A finitely generated group is *permutation stable* (P-stable) if permutations that almost satisfy its
 relations are close to permutations that satisfy them exactly. It is *LERF* if every finitely
-generated subgroup is an intersection of subgroups of finite index. O. Becker, A. Lubotzky and
-A. Thom asked whether every amenable LERF group is P-stable. This package contains a Lean proof that
+generated subgroup is an intersection of subgroups of finite index. In 2018 O. Becker, A. Lubotzky
+and A. Thom asked whether every amenable LERF group is P-stable. This package contains a Lean proof that
 the answer is no, by an explicit group with three generators.
 
 We do not claim that the group is finitely presented. So this does not answer the question of
@@ -42,7 +42,18 @@ registry's preflight has not been run. No further work on the package is planned
   the trivial one as centre. Each coordinate of the centre comes from a finite group of its own.
   Putting infinitely many finite groups together in this way is an old idea of B. H. Neumann, *Some
   remarks on infinite groups*, J. London Math. Soc. 12 (1937); J. Brieussel and T. Zheng use it for
-  groups like the lamplighter group, [arXiv:1510.08040](https://arxiv.org/abs/1510.08040).
+  groups like the lamplighter group, [arXiv:1510.08040](https://arxiv.org/abs/1510.08040). The
+  nearest construction that we know is in M. Chapman, Y. Dikstein and A. Lubotzky, *Conditional
+  non-soficity of p-adic Deligne extensions: on a theorem of Gohla and Thom*,
+  [arXiv:2410.02913](https://arxiv.org/abs/2410.02913), Section 4, with a claim and a corollary that
+  they owe to C. Bodart: central extensions of the lamplighter group by a group of order two, in
+  which the commutator of two lamps depends only on their distance. As they say, this family was used
+  before by F. Fournier-Facio and A. Genevois, *No quasi-isometric rigidity for proper actions on CAT(0)
+  cube complexes*, Proc. Amer. Math. Soc. 151 (2023), which we did not open. They show that one of them,
+ 
+  which is solvable and so amenable, is not residually finite and not stable. So it is not LERF and
+  does not answer the question. The group here puts together infinitely many patterns of distances,
+  each of them periodic.
 * *Not P-stable.* The pattern is that of Glebsky and Rivera (Theorem 2) and of Arzhantseva and
   Paunescu (Theorem 7.2), who show that a sofic P-stable group is residually finite: almost actions
   see an element that true actions cannot see. Becker, Lubotzky and Thom extend this to almost
@@ -50,7 +61,11 @@ registry's preflight has not been run. No further work on the package is planned
   residually finite but not P-stable (Corollary 8.7). An earlier written version of the proof used
   their criterion for amenable groups (Theorem 7.10); the Lean proof counts moved points directly.
   C. Eckhardt uses a related obstruction for matrices, *Residually finite amenable groups that are
-  not Hilbert-Schmidt stable*, [arXiv:2501.07791](https://arxiv.org/abs/2501.07791).
+  not Hilbert-Schmidt stable*, [arXiv:2501.07791](https://arxiv.org/abs/2501.07791). C. Eckhardt and
+  T. Shulman, *On amenable Hilbert-Schmidt stable groups*,
+  [arXiv:2207.01089](https://arxiv.org/abs/2207.01089), Theorem 5.23, have a finitely generated
+  amenable group that is stable for matrices with the Hilbert-Schmidt norm but not for permutations;
+  it contains Z[1/2], so it is not LERF either.
 * *LERF.* That the lamplighter groups needed here are LERF is due to Y. de Cornulier, *Finitely
   presented wreath products and double coset decompositions*, Geom. Dedicata 122 (2006); R. C.
   Alperin proved it for all wreath products of two finitely generated abelian groups, *Metabelian
@@ -69,11 +84,12 @@ registry's preflight has not been run. No further work on the package is planned
 **Lean 4 and Mathlib,** with the work of all their contributors.
 
 **What we opened.** The works with an arXiv number, except the one of Brieussel and Zheng, were
-opened in the parts used here. All others were not opened for this package. We cite Glebsky and
-Rivera, Arzhantseva and Paunescu, Abels and Mal'cev from Becker, Lubotzky and Thom; de Cornulier and
-M. Hall from Alperin; P. Hall (1954), Foelner and von Neumann from M. G. Benli, R. Grigorchuk and P.
-de la Harpe, [arXiv:1206.2072](https://arxiv.org/abs/1206.2072); P. Hall (1959) from Levit and
-Lubotzky, his use of modules from general knowledge; Scott from M. Baker and D. Cooper,
+opened in the parts used here. Theorem 7.2 of Arzhantseva and Paunescu was compared in the second
+search, see below. All others were not opened for this package. We cite Glebsky and Rivera, Abels
+and Mal'cev from Becker, Lubotzky and Thom; de Cornulier and M. Hall from Alperin; P. Hall (1954),
+Foelner and von Neumann from M. G. Benli, R. Grigorchuk and P. de la Harpe,
+[arXiv:1206.2072](https://arxiv.org/abs/1206.2072); P. Hall (1959) from Levit and Lubotzky, his use
+of modules from general knowledge; Scott from M. Baker and D. Cooper,
 [arXiv:math/0507004](https://arxiv.org/abs/math/0507004); Neumann, Brieussel and Zheng, Hilbert and
 Schreier from general knowledge. Nobody named here has seen or approved this package.
 
@@ -84,12 +100,19 @@ O. Becker, A. Lubotzky, A. Thom, *Stability and invariant random subgroups*, Duk
 
 > Is every amenable LERF group P-stable?
 
+The question is from 2018. Version 1 of the paper (25 January 2018) asks it on p. 4, less exactly:
+"Is LERF a sufficient condition?" The displayed question is in version 2 (15 February 2018). We did
+not open the journal version.
+
 A partial result in the positive direction is known: A. Levit and A. Lubotzky (arXiv:1909.11842v2,
 p. 4) repeat the question and prove that wreath products of two finitely generated abelian groups,
 which are LERF, are permutation stable.
 
-We found no earlier answer. Searched on 15 and 16 December 2026: arXiv and the web. Not searched:
-MathSciNet, zbMATH, Google Scholar. No claim of priority is made.
+We found no earlier answer in two independent searches, the first on 15 and 16 December 2026, the second
+on 16 December 2026. Searched: arXiv, the web, zbMATH, and the DataCite register, which contains Zenodo.
+Not searched: MathSciNet and Google Scholar. Of the papers that cite the source of the question we read
+all titles that Semantic Scholar lists, but not all texts. A search can miss work, and no claim of
+priority is made.
 
 ## The statement
 

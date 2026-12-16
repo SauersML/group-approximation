@@ -7,7 +7,7 @@ project:
   description: >-
     A finitely generated group is permutation stable (P-stable) if permutations that almost satisfy
     its relations are close to permutations that satisfy them. Becker, Lubotzky and Thom asked
-    (Stability and invariant random subgroups, Question 8.6) whether every amenable LERF group is
+    in 2018 (Stability and invariant random subgroups, Question 8.6) whether every amenable LERF group is
     P-stable. The answer is no. The group is an explicit central extension of a lamplighter group
     with lamps in F_2 x F_2, with three generators; its centre is the group of eventually constant
     sequences over F_2. Maps to finite groups that are multiplicative on any given finite set kill a
@@ -40,8 +40,10 @@ sources:
     note: >-
       Committed to the public repository SauersML/group-approximation on 16 December 2026: a proof that
       cites a criterion of Becker, Lubotzky and Thom (commit fae3f7c35d, 05:32 UTC) and a direct proof
-      (628ddedf05, 07:35 UTC). Searches of arXiv and the web on 15 and 16 December 2026 found no earlier
-      answer. MathSciNet, zbMATH and Google Scholar were not searched. No claim of priority is made.
+      (628ddedf05, 07:35 UTC). Two independent searches found
+      no earlier answer, the first on 15 and 16 December 2026, the second on 16 December 2026: arXiv, the
+      web, zbMATH and DataCite. MathSciNet and Google Scholar were not searched. No claim of priority is
+      made.
 
   - title: Stability and invariant random subgroups
     authors: [Oren Becker, Alexander Lubotzky, Andreas Thom]
@@ -53,8 +55,9 @@ sources:
       for P-stability, section 5 for LERF
     relationship: background
     note: >-
-      Question 8.6: "Is every amenable LERF group P-stable?" No theorem of the paper is used in the
-      formal proof.
+      Question 8.6: "Is every amenable LERF group P-stable?" It dates from 2018:
+      version 1 (25 January 2018) asks it less exactly on p. 4, version 2 (15 February 2018) displays it.
+      The journal version was not opened. No theorem of the paper is used in the formal proof.
 
   - title: Infinitely presented permutation stable groups and invariant random subgroups of metabelian groups
     authors: [Arie Levit, Alexander Lubotzky]
@@ -85,10 +88,10 @@ sources:
     type: paper
     id: J. Funct. Anal. 269 (2015), no. 3, 745-757
     location: >-
-      Theorem 7.2, as cited by Becker, Lubotzky and Thom
+      Theorem 7.2(ii)
     relationship: background
     note: >-
-      Systematic study of stability in permutations. Not opened.
+      Systematic study of stability in permutations. The theorem was compared in the second search.
 
   - title: Residually finite amenable groups that are not Hilbert-Schmidt stable
     authors: [Caleb Eckhardt]
@@ -100,6 +103,33 @@ sources:
     relationship: background
     note: >-
       A related obstruction for matrices in place of permutations. Not used in the formal proof.
+
+  - title: "Conditional non-soficity of p-adic Deligne extensions: on a theorem of Gohla and Thom"
+    authors: [Michael Chapman, Yotam Dikstein, Alexander Lubotzky]
+    year: 2024
+    type: paper
+    id: https://arxiv.org/abs/2410.02913
+    location: >-
+      Section 4 of version 2; Claim 4.1 and Corollary 4.2 are credited there to Corentin Bodart
+    relationship: background
+    note: >-
+      The nearest construction that we know: a central extension of the lamplighter group in which the
+      commutator of two lamps depends only on their distance, amenable and not stable. It is not residually
+      finite, so it is not LERF and does not answer the question. As the paper says, this family of groups
+      was used before by Francesco Fournier-Facio and Anthony Genevois, Proc. Amer. Math. Soc. 151 (2023);
+      that paper was not opened. Not used in the formal proof.
+
+  - title: On amenable Hilbert-Schmidt stable groups
+    authors: [Caleb Eckhardt, Tatiana Shulman]
+    year: 2023
+    type: paper
+    id: https://arxiv.org/abs/2207.01089
+    location: >-
+      Theorem 5.23 of version 2; J. Funct. Anal. 285 (2023), 109954
+    relationship: background
+    note: >-
+      A finitely generated amenable group that is Hilbert-Schmidt stable but not permutation stable. It is
+      not LERF. Not used in the formal proof.
 
   - title: Finiteness conditions for soluble groups
     authors: [Philip Hall]
@@ -219,11 +249,13 @@ acknowledgements: >-
   Andreas Thom; Arie Levit and Alexander Lubotzky gave a partial positive answer. Stability in
   permutations goes back to Lev Glebsky and Luis Manuel Rivera and to Goulnara Arzhantseva and Liviu
   Paunescu, whose pattern of proof is followed here; Caleb Eckhardt used a related obstruction for
-  matrices, and Becker, Lubotzky and Thom treated the groups of Herbert Abels. The group is similar
-  to groups of Philip Hall, and to products of finite groups as used by Bernhard H. Neumann and by
-  Jeremie Brieussel and Tianyi Zheng. The LERF part owes ideas to Philip Hall, Yves de Cornulier,
-  Roger C. Alperin, Peter Scott, Henry Wilton, David Hilbert and Otto Schreier; early theorems on
-  LERF groups are due to Marshall Hall and Anatoly I. Mal'cev. Amenability is due to John von
-  Neumann, the criterion used here to Erling Foelner. Built on Lean 4 and Mathlib, with the work of
-  all their contributors. The README says which works were opened. Nobody named here has seen or
-  approved this package.
+  matrices, Eckhardt and Tatiana Shulman compared both kinds of stability, and Becker, Lubotzky and
+  Thom treated the groups of Herbert Abels. The group is similar to groups used by Francesco
+  Fournier-Facio and Anthony Genevois and by Michael Chapman, Yotam Dikstein and Alexander Lubotzky,
+  with Corentin Bodart, to groups of Philip Hall, and to products of finite groups as used by
+  Bernhard H. Neumann and by Jeremie Brieussel and Tianyi Zheng. The LERF part owes ideas to Philip
+  Hall, Yves de Cornulier, Roger C. Alperin, Peter Scott, Henry Wilton, David Hilbert and Otto
+  Schreier; early theorems on LERF groups are due to Marshall Hall and Anatoly I. Mal'cev.
+  Amenability is due to John von Neumann, the criterion used here to Erling Foelner. Built on Lean 4
+  and Mathlib, with the work of all their contributors. The README says which works were opened.
+  Nobody named here has seen or approved this package.
