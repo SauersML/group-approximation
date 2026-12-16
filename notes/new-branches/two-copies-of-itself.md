@@ -14,7 +14,7 @@ The group with one element can, but that is cheating. With infinitely many basic
 
 The question becomes hard if the group must fit into a **finite rule book**: finitely many basic moves (generators) and finitely many equations between them (relations) from which all other equations follow. With finitely many moves, but an endless rule book, it was done by Tyrer Jones in 1974. For a finite rule book the question is printed in several lists of problems. The Kourovka Notebook calls it well known (Problem 21.47).
 
-**The answer is yes.** Wei Ji and Jiang Yang announced and, as far as we can see, proved this before us, in a preprint of 14 December 2026 ([DOI 10.13140/RG.2.2.26320.14080](https://doi.org/10.13140/RG.2.2.26320.14080)). They also build a ring that is two copies of itself, but a different one. We found the argument on this page before we knew of theirs.
+**The answer is yes.** Wei Ji and Jiang Yang answered this before us, in a preprint of 14 December 2026 ([DOI 10.13140/RG.2.2.26320.14080](https://doi.org/10.13140/RG.2.2.26320.14080)). They also build a ring that is two copies of itself, but a different one. We found the argument on this page before we knew of theirs.
 
 ## Why it looks impossible
 
