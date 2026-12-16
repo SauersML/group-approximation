@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 400" font-family="Helvetica, Arial, sans-serif"><title>Many places at once: one of them is calm</title><rect width="1120" height="400" fill="#ffffff"/>
+<text x="195" y="32" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">Two places, four parts</text>
+<rect x="70" y="76" width="125" height="110" fill="#f6f8fa" stroke="#57606a"/>
+<text x="132.5" y="126" font-size="15" fill="#57606a" text-anchor="middle">x has no</text>
+<text x="132.5" y="146" font-size="15" fill="#57606a" text-anchor="middle">part here</text>
+<rect x="195" y="76" width="125" height="110" fill="#dbeafe" stroke="#57606a"/>
+<text x="257.5" y="126" font-size="15" fill="#1f6fb5" text-anchor="middle">shift at</text>
+<text x="257.5" y="146" font-size="15" fill="#1f6fb5" text-anchor="middle">place 1 alone</text>
+<rect x="70" y="186" width="125" height="110" fill="#ffe4d6" stroke="#57606a"/>
+<text x="132.5" y="236" font-size="15" fill="#c2410c" text-anchor="middle">shift at</text>
+<text x="132.5" y="256" font-size="15" fill="#c2410c" text-anchor="middle">place 2 alone</text>
+<rect x="195" y="186" width="125" height="110" fill="#f6f8fa" stroke="#57606a"/>
+<text x="257.5" y="246" font-size="15" fill="#57606a" text-anchor="middle">not used</text>
+<text x="132.5" y="66" font-size="14" fill="#57606a" text-anchor="middle">place 1 calm</text>
+<text x="257.5" y="66" font-size="14" fill="#57606a" text-anchor="middle">place 1 restless</text>
+<text x="58" y="131" font-size="14" fill="#57606a" text-anchor="middle" transform="rotate(-90 58 131)">place 2 calm</text>
+<text x="58" y="241" font-size="14" fill="#57606a" text-anchor="middle" transform="rotate(-90 58 241)">place 2 restless</text>
+<text x="195" y="336" font-size="15" fill="#1f2328" text-anchor="middle">x is the shift by both moves, of length d.</text>
+<text x="195" y="358" font-size="15" fill="#1f2328" text-anchor="middle">The coloured parts are perpendicular.</text>
+<text x="560" y="32" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">Two legs of a right triangle</text>
+<line x1="460" y1="270" x2="670" y2="270" stroke="#1f6fb5" stroke-width="4"/>
+<line x1="670" y1="270" x2="670" y2="120" stroke="#c2410c" stroke-width="4"/>
+<line x1="460" y1="270" x2="670" y2="120" stroke="#1f2328" stroke-width="3"/>
+<path d="M654 270v-16h16" fill="none" stroke="#57606a" stroke-width="1.5"/>
+<text x="565" y="294" font-size="15" fill="#1f6fb5" text-anchor="middle">shift at place 1 alone</text>
+<text x="690" y="195" font-size="15" fill="#c2410c" text-anchor="middle" transform="rotate(-90 690 195)">shift at place 2 alone</text>
+<text x="548" y="180" font-size="15" fill="#1f2328" text-anchor="middle" transform="rotate(-35.5 548 180)">at most d</text>
+<text x="560" y="336" font-size="15" fill="#1f2328" text-anchor="middle">So one of the legs is at most</text>
+<text x="560" y="358" font-size="15" fill="#1f2328" text-anchor="middle">d divided by the root of 2.</text>
+<text x="935" y="32" font-size="19" fill="#1f2328" text-anchor="middle" font-weight="bold">N places, N legs</text>
+<rect x="800" y="138.642" width="20" height="146.358" fill="#57606a"/>
+<rect x="835" y="180.459" width="20" height="104.541" fill="#57606a"/>
+<rect x="870" y="208.336" width="20" height="76.6635" fill="#57606a"/>
+<rect x="905" y="121.219" width="20" height="163.781" fill="#57606a"/>
+<rect x="940" y="163.035" width="20" height="121.965" fill="#57606a"/>
+<rect x="975" y="190.913" width="20" height="94.0871" fill="#57606a"/>
+<rect x="1010" y="159.551" width="20" height="125.449" fill="#57606a"/>
+<rect x="1045" y="218.791" width="20" height="66.2094" fill="#1f6fb5"/>
+<line x1="788" y1="168.327" x2="1084" y2="168.327" stroke="#c2410c" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="788" y1="285" x2="1084" y2="285" stroke="#1f2328" stroke-width="1.5"/>
+<text x="935" y="78" font-size="14" fill="#57606a" text-anchor="middle">the squares add up to at most d squared</text>
+<text x="1055" y="305" font-size="14" fill="#1f6fb5" text-anchor="middle">calmest</text>
+<text x="935" y="336" font-size="15" fill="#1f2328" text-anchor="middle">The shortest leg is not above the dashed line,</text>
+<text x="935" y="358" font-size="15" fill="#1f2328" text-anchor="middle">which is at d divided by the root of N.</text>
+</svg>
