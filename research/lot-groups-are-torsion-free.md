@@ -12,7 +12,9 @@ artifacts:
   - research/artifacts/hl-lot-torsion-2026-09-14.md
 ---
 
-**OPEN.** For every labelled oriented tree `Gamma`, the LOT group
+**ESTABLISHED (2026-12-16)** through `lot-groups-torsion-free-via-class-s`, given the preprint of Bartholdi, Ionin, Kuzminskiy and Mikhailov (arXiv:2612.22493, 14 December 2026), which builds on OpenAI's theorem on nonsingular systems. The text below was written while this was open.
+
+For every labelled oriented tree `Gamma`, the LOT group
 `G(Gamma) = < V | iota(e) lambda(e) tau(e)^-1 lambda(e)^-1 (e an edge of Gamma) >`
 (notation of `lot-complexes-with-vanishing-first-l2-betti-are-aspherical`) has no
 nontrivial element of finite order.

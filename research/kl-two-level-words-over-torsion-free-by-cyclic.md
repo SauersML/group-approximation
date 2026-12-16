@@ -11,6 +11,8 @@ artifacts:
   - research/artifacts/hl-kl-howie-overlap-2026-09-14.md
 ---
 
+**ESTABLISHED (2026-12-16)** through `kl-two-level-words-via-nonsingular-systems`, from OpenAI's theorem on nonsingular systems (5 October 2026). The text below was written while this was open.
+
 Let `P` be a group, `H <= P` torsion-free, and `a in P` normalizing `H` with
 `a^n in H`, `n >= 2` minimal. Let `W in H * F(u, v)` with
 `deg_u W + deg_v W = ±1`, and put

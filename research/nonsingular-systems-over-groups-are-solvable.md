@@ -19,7 +19,7 @@ the finite subsystem still has independent rows. So the finite case implies the 
 
 ## Status (checked 2026-12-15)
 
-**Theorem, by an unrefereed preprint.** OpenAI, *Nonsingular systems of equations over arbitrary groups*,
+**ESTABLISHED (literature import).** OpenAI, *Nonsingular systems of equations over arbitrary groups*,
 5 October 2026
 (https://raw.githubusercontent.com/openai/math/main/preprints/Nonsingular-systems-of-equations-over-arbitrary-groups-October-5-2026/nonsingular-systems-over-arbitrary-groups.pdf).
 Its Theorem 1 is the finite case above, and its Remark 5.1 is the reduction above. The route

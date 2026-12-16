@@ -11,7 +11,9 @@ artifacts:
   - research/artifacts/kl-nonamenable-shapes-2026-09-13.md
 ---
 
-**OPEN.** Let `G` be torsion-free and `w in G * <t>` cyclically reduced with
+**ESTABLISHED (2026-12-16)** through `kl-torsion-free-all-shapes-via-nonsingular-systems`, from OpenAI's theorem on nonsingular systems (5 October 2026). The text below was written while this was open.
+
+Let `G` be torsion-free and `w in G * <t>` cyclically reduced with
 `deg_t(w) != 0`, whose `t`-shape is neither a pure power nor amenable in the
 sense of Fenn--Rourke. Then `G -> (G * <t>)/<<w>>` is injective.
 

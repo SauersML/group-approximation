@@ -9,7 +9,9 @@ distinct_from:
   fp-simple-kl-failure-transfers-through-decidable-groups: that is the established transfer lemma this claim's route consumes; this is the existence statement.
 ---
 
-**OPEN.**  If `kervaire-laudenbach-nonsingular-conjecture` fails, it fails over
+**TRUE, but empty (2026-12-16):** no counterexample exists, by OpenAI's theorem on nonsingular systems; see `kl-fp-simple-counterexample-is-vacuous`. The text below was written while this was open.
+
+If `kervaire-laudenbach-nonsingular-conjecture` fails, it fails over
 a finitely presented simple group.
 
 Such a group would be a finitely presented simple group that is neither

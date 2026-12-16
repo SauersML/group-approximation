@@ -11,7 +11,9 @@ artifacts:
   - research/artifacts/ideas-topology-2026-09-14.md
 ---
 
-**OPEN.** For every finite connected contractible 2-complex L and every open 2-cell e of L,
+**ESTABLISHED (2026-12-16)** through `one-cell-complement-aspherical-via-whitehead`, given the preprint of Bartholdi, Ionin, Kuzminskiy and Mikhailov (arXiv:2612.22493, 14 December 2026), which builds on OpenAI's theorem on nonsingular systems. The text below was written while this was open.
+
+For every finite connected contractible 2-complex L and every open 2-cell e of L,
 the subcomplex L − e is aspherical.
 
 - It is the special case of `whitehead-asphericity-conjecture` with Y = L and K = L − e.

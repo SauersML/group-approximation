@@ -9,6 +9,8 @@ distinct_from:
   kl-sign-index-two-infinite-order-loops-inject: that removes every case with both sign-change coefficients of infinite order; this concerns the torsion case that theorem leaves.
 ---
 
+**ESTABLISHED (2026-12-16)** through `kl-length-six-residue-via-nonsingular-systems`, from OpenAI's theorem on nonsingular systems (5 October 2026). The text below was written while this was open.
+
 Let `G` be any group and `w` cyclically reduced, not a proper power, of variable
 length six and class `+++++-` or `++++--`, with at least one sign-change
 coefficient of finite order. Normalize by the shift `t -> s c^(-1)` of

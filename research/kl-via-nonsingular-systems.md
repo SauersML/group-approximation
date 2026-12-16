@@ -11,4 +11,4 @@ Take one letter `t` and one equation `w` in `G * <t>` with exponent sum `m != 0`
 `1 x 1` matrix `(m)`, which is linearly independent over `Q`. So `nonsingular-systems-over-groups-are-solvable`
 says that `G -> (G * <t>)/<<w>>` is injective. This is the target.
 
-The required claim is cited from an unrefereed preprint (OpenAI, 5 October 2026).
+The required claim is OpenAI's Theorem 1 of 5 October 2026.

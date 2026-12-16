@@ -8,7 +8,9 @@ distinct_from:
   fp-simple-kl-failure-transfers-through-decidable-groups: that is the established transfer between finitely presented simple counterexamples and decidable ones under Boone--Higman; this is the missing existence input on the decidable side.
 ---
 
-**OPEN.**  If `kervaire-laudenbach-nonsingular-conjecture` fails, it fails over
+**TRUE, but empty (2026-12-16):** no counterexample exists, by OpenAI's theorem on nonsingular systems; see `kl-decidable-counterexample-is-vacuous`. The text below was written while this was open.
+
+If `kervaire-laudenbach-nonsingular-conjecture` fails, it fails over
 a finitely generated group with solvable word problem.
 
 ## Why it is not free

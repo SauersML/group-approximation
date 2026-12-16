@@ -3,6 +3,8 @@ rg: 2
 id: kervaire-killing-failure-over-deficiency-zero-group-exists
 kind: claim
 title: Some nontrivial group with a finite presentation of deficiency zero is killed by adjoining one generator and one relator
+refuted_by:
+  - kervaire-killing-form-holds-over-nonnegative-deficiency-groups
 distinct_from:
   kervaire-laudenbach-nonsingular-conjecture: that is the injectivity conjecture for all groups and all nonzero degrees; this is the existence of one killing failure over a deficiency-zero presentation, which would refute it.
   deficiency-zero-kervaire-failure-yields-whitehead-counterexample: that is the established theorem about what such a failure would give; this is the open existence statement.
@@ -11,7 +13,9 @@ artifacts:
   - research/artifacts/ideas-bridges-2026-09-13.md
 ---
 
-**OPEN.** There are a nontrivial group `G` with a finite presentation having
+**REFUTED (2026-12-16)** by `kervaire-killing-form-holds-over-nonnegative-deficiency-groups`, which follows from OpenAI's theorem on nonsingular systems. The text below was written while this was open.
+
+There are a nontrivial group `G` with a finite presentation having
 as many relators as generators, and `w in G * <t>`, such that
 `(G * <t>)/<<w>> = 1`.
 

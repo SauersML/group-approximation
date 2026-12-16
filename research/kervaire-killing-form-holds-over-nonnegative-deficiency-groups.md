@@ -10,7 +10,9 @@ artifacts:
   - research/artifacts/ideas-bridges-2026-09-13.md
 ---
 
-**OPEN.** For every nontrivial group `G` with a finite presentation
+**ESTABLISHED (2026-12-16)** through `balanced-kervaire-killing-via-nonsingular-systems`, from OpenAI's theorem on nonsingular systems (5 October 2026). The text below was written while this was open.
+
+For every nontrivial group `G` with a finite presentation
 `<x_1, ..., x_n | r_1, ..., r_m>` with `m <= n`, and every `w in G * <t>`,
 `(G * <t>)/<<w>> != 1`.
 

@@ -10,6 +10,8 @@ artifacts:
   - research/artifacts/kl-cyclic-orbit-audit-2026-08-24.md
 ---
 
+**ESTABLISHED (2026-12-16)** through `kl-two-generator-simple-via-nonsingular-systems`, from OpenAI's theorem on nonsingular systems (5 October 2026). The text below was written while this was open.
+
 For every two-generator infinite nonabelian simple group `S`, every `m >= 1`
 and every `w in N_m = ker(S * <t> -> C_m)` with `deg_t(w) = m`, put
 

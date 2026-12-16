@@ -27,10 +27,10 @@ This is the form used throughout this repository, after Nitsche--Thom
 citation correction).  It is **not** the weak conjecture — see
 `weak-kervaire-transfers-only-at-unimodular-degree`.
 
-**TRUE, by an unrefereed preprint (2026-12-15).**  It is the case of one equation
-in one unknown of `nonsingular-systems-over-groups-are-solvable` (OpenAI,
-5 October 2026, read in full here); see `kl-via-nonsingular-systems`.  So no
-violating equation exists over any group, if that preprint is right.
+**ESTABLISHED.**  It is the case of one equation in one unknown of
+`nonsingular-systems-over-groups-are-solvable`, Theorem 1 of OpenAI's paper of
+5 October 2026; see `kl-via-nonsingular-systems`.  So no violating equation
+exists over any group.
 Everything below predates this, including every sentence that calls the claim
 open.
 

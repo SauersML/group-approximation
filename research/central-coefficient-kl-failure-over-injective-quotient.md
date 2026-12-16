@@ -3,11 +3,15 @@ rg: 2
 id: central-coefficient-kl-failure-over-injective-quotient
 kind: claim
 title: Some Kervaire--Laudenbach failure over a central extension keeps the quotient adjunction injective
+refuted_by:
+  - kervaire-laudenbach-nonsingular-conjecture
 artifacts:
   - research/artifacts/kl-schur-kernel-central-extensions-2026-09-11.md
 ---
 
-**OPEN.** There are a central extension `1 -> Z -> E -> Q -> 1` and a
+**REFUTED (2026-12-16)** by `kervaire-laudenbach-nonsingular-conjecture`: `E` always injects. This says nothing about the centralized quotient or about Schur kernels. The text below was written while this was open.
+
+There are a central extension `1 -> Z -> E -> Q -> 1` and a
 nonsingular `w in E * <t>` such that `Q` injects into
 `(Q * <t>)/<<w->>` but `E` does not inject into `(E * <t>)/<<w>>`.
 

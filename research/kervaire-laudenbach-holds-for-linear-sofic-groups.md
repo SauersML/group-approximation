@@ -11,7 +11,9 @@ artifacts:
   - research/artifacts/ideas-nonhyperlinear-2026-09-13.md
 ---
 
-**OPEN.** If `G` is `F`-linear sofic for some field `F` and `w` in
+**ESTABLISHED (2026-12-16)** through `kl-for-linear-sofic-via-nonsingular-systems`, from OpenAI's theorem on nonsingular systems (5 October 2026). The text below was written while this was open.
+
+If `G` is `F`-linear sofic for some field `F` and `w` in
 `G * <t>` has nonzero exponent sum in `t`, then
 `G --> (G * <t>)/<<w>>` is injective.
 

@@ -3,6 +3,8 @@ rg: 2
 id: leavitt-degree-kernel-normally-generated-by-one-word
 kind: claim
 title: A degree-m word normally generating the kernel over the Leavitt unit group
+refuted_by:
+  - kl-holds-over-binary-leavitt-unit-group
 distinct_from:
   kl-violating-equation-over-leavitt-unit-group: that asks for any nonsingular equation over the same group killing some coefficient; this asks for the specific maximal form -- a word whose ambient normal closure is the whole degree-m kernel, which kills every coefficient at once. It is sufficient for that claim and strictly stronger.
   kl-holds-over-two-generator-simple-groups: that asks for nontriviality of every canonical orbit quotient over two-generator infinite simple groups, which would prove the conjecture; this asks for one word over the Leavitt unit group whose orbit quotient is trivial. Opposite answers to the same normal-generation question, over different coefficient classes.
@@ -11,6 +13,8 @@ distinct_from:
 artifacts:
   - research/artifacts/kervaire-laudenbach-audit-2026-08-17.md
 ---
+
+**REFUTED (2026-12-16)** by `kl-holds-over-binary-leavitt-unit-group`: such a word would kill `R^x`, which is not trivial, although its exponent sum `m` is not zero. The text below was written while this was open.
 
 Exhibit `m >= 1` and a word `w in N_m = ker(R^x * <t> -> C_m)` with
 `deg_t(w) = m`, where `R^x = L_(F_2)(1,2)^x`, such that
