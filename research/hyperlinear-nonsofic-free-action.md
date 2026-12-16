@@ -10,7 +10,9 @@ distinct_from:
   kt-free-action-hyperlinear-iff-wreath-hyperlinear: that is the established equivalence for the specific Kun--Thom action; this is the existence question it feeds
 ---
 
-**OPEN.** There is a countable group `G` and an essentially free p.m.p. action
+**ESTABLISHED (2026-12-16)** by `hyperlinear-nonsofic-free-action-from-hyperlinear-nonsofic-group`. The input is due to Burton and Juschenko, [arXiv:2612.02968](https://arxiv.org/abs/2612.02968), 2 December 2026 (preprint, not refereed), together with Thom, Groups Geom. Dyn. 4 (2010): the dyadic de Cornulier--Thom group is hyperlinear and not sofic (`hyperlinear-nonsofic-group`). **What this changes for us:** the Bernoulli shift of that group with a two-point base is such an action. The Kun--Thom action itself is not hyperlinear, by `kt-free-action-hyperlinear-iff-wreath-hyperlinear` and `kun-thom-wreath-family-is-not-hyperlinear`, so the first attempt below is dead. What follows was written while this was open.
+
+There is a countable group `G` and an essentially free p.m.p. action
 `G ↷ (X,μ)` such that `L^∞(X) ⋊ G` embeds in `R^ω` (hyperlinear action, Păunescu
 Definition 1.3) but no embedding carries `L^∞(X)` into the diagonal and `G` into
 permutations (not sofic, Definition 1.4).

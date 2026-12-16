@@ -28,7 +28,7 @@ Whitehead aspherical conjecture".
 So the chain replaces one open problem by several stronger claimed
 resolutions rather than closing it independently.  This graph therefore does
 not carry the weight-one statement as established, and
-`kl-via-weak-conjecture-import` is dead.
+`kl-via-weak-conjecture-import` is dead. (Since 2026-12-16 the weight-one statement is established here by another proof, due to OpenAI: `kervaire-conjecture-holds-for-all-groups`.)
 
 ## What this claim is and is not
 

@@ -11,7 +11,9 @@ artifacts:
   - research/artifacts/fpbs/docs/benjamini-schramm-frontier-map.md
 ---
 
-**OPEN (kernel K).** Let `G` be a Cayley graph of a finitely generated
+**ESTABLISHED (2026-12-16)** by `fpbs-worst-pair-kernel-via-some-lq-two-point`. The input is due to OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Theorem 1.1 (preprint; we read the statement, not the proof), entered here as `fpbs-operator-threshold-exceeds-pc`. **What this changes for us:** kernel (K) holds for every nonamenable Cayley graph, just above the critical value. What follows was written while this was open.
+
+**The statement (kernel K).** Let `G` be a Cayley graph of a finitely generated
 nonamenable group. Then some `p > p_c` and some `c > 0` satisfy, for infinitely
 many `n`,
 

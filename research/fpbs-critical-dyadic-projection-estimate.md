@@ -5,7 +5,9 @@ kind: claim
 title: Critical dyadic cluster-averaging projections have summable size-weighted operator norms
 ---
 
-OPEN research hypothesis Q2 for every nonamenable Cayley graph. Q3 is a stronger optional estimate; neither is established.
+**ESTABLISHED (2026-12-16)** by `fpbs-dyadic-estimate-from-critical-l2-route`. The input is due to OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Theorem 1.1 (preprint; we read the statement, not the proof), entered here as `fpbs-operator-threshold-exceeds-pc`. **What this changes for us:** Q2 holds for every nonamenable Cayley graph, and so does Q3 with `eta = 1/2`, that is `||Q_k|| <= C 2^(-3k/2)` (item 2 of `fpbs-critical-l2-equivalent-to-dyadic-projection-estimate`). What follows was written while this was open.
+
+Research hypothesis Q2 for every nonamenable Cayley graph. Q3 asks for `||Q_k|| <= C 2^(-(1+eta)k)` with some `eta > 0`.
 
 ## Attempts
 

@@ -11,6 +11,6 @@ artifacts:
   - research/artifacts/fpbs/docs/green-visit-kernel-2026-09-17.md
 ---
 
-A conditional route. Its hypothesis NC is OPEN. NC gives some `eps>0` with
+A conditional route. Its hypothesis NC was open when this was written; it now follows from OpenAI's theorem of 24 September 2026 (`fpbs-pivotal-nonconcentration-universal`). NC gives some `eps>0` with
 `A_L(c+eps)<infinity` (ordering item (e)), and `A_S=A_L/2`. PB, IS and the l2
 gap all imply NC or GB, so each of them also reaches this node.

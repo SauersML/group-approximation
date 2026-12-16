@@ -42,7 +42,7 @@ reads in part:
 > the genus of the surface is large. We prove that if this conjecture holds for
 > some genus, then it also holds for all larger genera."
 
-Whether that conjecture has since been proved in any genus was not verified.
+**Reported answer (added 2026-12-16):** Wenchang Yang, *A Complete Classification of Kazhdan's Property (T) and Virtual First Betti Numbers for Mapping Class Groups*, [Hexagon 2612.01223](https://hexagonmath.org/2612.01223), version 1, 11 December 2026. The abstract says that for genus `g ≥ 1` with `n ≥ 0` marked points the virtual first Betti number vanishes if and only if `g ≥ 5`. It is not refereed. Its provenance statement says that AI tools were used extensively and that the detailed arguments "have not yet been fully verified or understood by humans". Only the abstract page was read here.
 This claim does not depend on it.
 
 **Scope.**

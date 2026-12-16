@@ -12,7 +12,9 @@ artifacts:
   - research/artifacts/fpbs/docs/stationary-set-recurrence-2026-09-19.md
 ---
 
-**OPEN.** Let `G = Cay(Gamma,S)` be nonamenable. Then there are `p > p_c(G)`
+**ESTABLISHED (2026-12-16)** by `fpbs-stationary-set-gap-from-green-visit`. The input is due to OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Theorem 1.1 (preprint; we read the statement, not the proof), entered here as `fpbs-operator-threshold-exceeds-pc`. **What this changes for us:** the walk range of simple random walk can serve as the random set. What follows was written while this was open.
+
+Let `G = Cay(Gamma,S)` be nonamenable. Then there are `p > p_c(G)`
 and an independent stationary set `A` such that `V < infinity` almost surely
 under `P_p`. Here `A` is of one of two types:
 

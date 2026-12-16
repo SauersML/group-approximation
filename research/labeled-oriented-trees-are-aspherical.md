@@ -8,7 +8,9 @@ distinct_from:
   injective-labeled-oriented-trees-are-aspherical: that is the established injective case; this asks for all labeled oriented trees, including those in which a vertex labels several edges.
 ---
 
-**OPEN.** A labeled oriented tree (LOT) is a tree whose oriented edges
+**ESTABLISHED (2026-12-16)** by `lot-asphericity-via-whitehead-conjecture`. The input is due to Bartholdi, Ionin, Kuzminskiy and Mikhailov, [arXiv:2612.22493](https://arxiv.org/abs/2612.22493), 14 December 2026, which uses OpenAI, [*Nonsingular systems of equations over arbitrary groups*](https://github.com/openai/math/tree/main/preprints/Nonsingular-systems-of-equations-over-arbitrary-groups-October-5-2026), 5 October 2026. Both are preprints, not refereed. **What this changes for us:** no labeled oriented tree can give a counterexample to Whitehead's conjecture, so nobody needs to certify trees one by one any more to settle this question. What follows was written while this was open.
+
+A labeled oriented tree (LOT) is a tree whose oriented edges
 `e = [s, l, t]` (from `s` to `t`) are labeled by vertices `l`. Its LOT
 presentation has one generator per vertex and one relator `s l t^-1 l^-1` per
 edge, and `K(Γ)` is the standard 2-complex. The claim: `K(Γ)` is aspherical for

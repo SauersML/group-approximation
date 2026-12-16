@@ -14,7 +14,9 @@ artifacts:
   - research/artifacts/eilenberg-ganea-frontier-2026-09-16.md
 ---
 
-**OPEN.** Let `L` be a flag triangulation of a spine of the Poincaré homology sphere, with the path
+**ESTABLISHED (2026-12-16)** by `contractible-2-complex-torsion-free-gives-spine-images-avoid`. The input is due to Bartholdi, Ionin, Kuzminskiy and Mikhailov, [arXiv:2612.22493](https://arxiv.org/abs/2612.22493), 14 December 2026, which uses OpenAI, [*Nonsingular systems of equations over arbitrary groups*](https://github.com/openai/math/tree/main/preprints/Nonsingular-systems-of-equations-over-arbitrary-groups-October-5-2026), 5 October 2026. Both are preprints, not refereed. **What this changes for us:** the special case is settled together with the general statement `contractible-2-complex-subcomplexes-have-torsion-free-pi1`. The stronger ε-map conjecture of Bestvina and Brady (`bestvina-brady-epsilon-map-conjecture`) is not decided by this. What follows was written while this was open.
+
+Let `L` be a flag triangulation of a spine of the Poincaré homology sphere, with the path
 metric in which every simplex is a regular Euclidean simplex of side 1.
 
 **Claim.** There is `ε > 0` such that no contractible 2-dimensional simplicial complex `Y` contains

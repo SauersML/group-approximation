@@ -10,7 +10,9 @@ artifacts:
   - research/artifacts/hl-whitehead-bestvina-brady-2026-09-13.md
 ---
 
-**OPEN.** Let `L` be a flag triangulation of a spine of the Poincaré homology
+**ESTABLISHED (2026-12-16)** by `bb-poincare-kernel-gd-three-via-criterion`. The input is due to Bartholdi, Ionin, Kuzminskiy and Mikhailov, [arXiv:2612.22493](https://arxiv.org/abs/2612.22493), 14 December 2026, which uses OpenAI, [*Nonsingular systems of equations over arbitrary groups*](https://github.com/openai/math/tree/main/preprints/Nonsingular-systems-of-equations-over-arbitrary-groups-October-5-2026), 5 October 2026. Both are preprints, not refereed. **What this changes for us:** this kernel is one of the counterexamples to `eilenberg-ganea-conjecture`; the page there also lists one by OpenAI with an independent proof. What follows was written while this was open.
+
+Let `L` be a flag triangulation of a spine of the Poincaré homology
 sphere and `H_L` the Bestvina--Brady kernel. `H_L` has cohomological dimension
 2 (`eilenberg-ganea-or-whitehead-bestvina-brady-citation`) and geometric
 dimension 3. If established, it refutes `eilenberg-ganea-conjecture`.

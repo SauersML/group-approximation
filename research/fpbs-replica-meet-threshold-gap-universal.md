@@ -11,7 +11,9 @@ artifacts:
   - research/artifacts/fpbs/docs/replica-meet-threshold-2026-09-18.md
 ---
 
-**OPEN ([cap_fin]).** Let `G` be a Cayley graph of a finitely generated
+**ESTABLISHED (2026-12-16)** by `fpbs-replica-meet-gap-from-exp-decay-gap`. The input is due to OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Theorem 1.1 (preprint; we read the statement, not the proof), entered here as `fpbs-operator-threshold-exceeds-pc`. **What this changes for us:** this hole is closed, but it is no longer needed for nonuniqueness, which the same theorem gives directly. What follows was written while this was open.
+
+**The statement ([cap_fin]).** Let `G` be a Cayley graph of a finitely generated
 nonamenable group. Then some `p > p_c` and some integer `k >= 1` satisfy
 
 ```text

@@ -11,7 +11,7 @@ artifacts:
   - research/artifacts/fpbs/docs/pivotal-kernel-ordering-2026-09-12.md
 ---
 
-Conditional route recording Proposition 3.2 of the artifact. IS is OPEN.
+Conditional route recording Proposition 3.2 of the artifact. IS was open when this was written; it now follows from OpenAI's theorem of 24 September 2026 (`fpbs-integrated-sensitivity-universal`).
 
 1. By the rate identity, IS says `lambda_S(c+epsilon) -> rho_S` as
    `epsilon -> 0`.

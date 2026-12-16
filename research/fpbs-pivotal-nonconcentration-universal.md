@@ -7,7 +7,9 @@ distinct_from:
   fpbs-pivotal-budget-universal: that is the uniform near-critical linear budget; this only forbids the whole asymptotic normalized budget from concentrating in some neighbourhood above criticality. It is implied by that claim, and no graph separating the two is known.
 ---
 
-OPEN. With the exact limit order of Section 2, prove that some epsilon>0 has B(epsilon)<-log rho for every nonamenable locally finite Cayley graph. The stronger B(epsilon)->0 would suffice but is not proved.
+**ESTABLISHED (2026-12-16)** by `fpbs-nonconcentration-from-integrated-sensitivity`. The input is due to OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Theorem 1.1 (preprint; we read the statement, not the proof), entered here as `fpbs-operator-threshold-exceeds-pc`. **What this changes for us:** the stronger statement B(epsilon)->0 is reached by the same route. What follows was written while this was open.
+
+With the exact limit order of Section 2, prove that some epsilon>0 has B(epsilon)<-log rho for every nonamenable locally finite Cayley graph. The stronger B(epsilon)->0 would suffice but is not proved.
 
 ## Attempts
 
