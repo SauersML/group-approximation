@@ -20,6 +20,9 @@ and agrees. So the sentence below, that the first sentence of the problem is ans
 true but gives us too much credit. The page is corrected. The second agent also gave the argument at
 the end of section 6; only the author has checked it.
 
+The shorter way at the end of section 3 of the proof was added later still. Only the author has
+checked it, and no verdict here covers it.
+
 Queries of the authors: "nonpositively curved complex of groups not finitely covered by simple
 complex of groups Haglund question CAT(0) group not virtually simple complex of groups"; ""simple
 complex of groups" virtually, CAT(0) group not virtually torsion-free, Haglund problem Farb Hruska

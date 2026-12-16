@@ -61,6 +61,18 @@ is an iterated amalgam, and it contains `K`. By its presentation it is
 `(A * B) / << (ab)^2 >>`. In `K` the element `c` has order 2. So `Γ/Tor(Γ)` contains an
 element of order 2. ∎
 
+**A shorter way when `B` is a copy of `A`.** This was added after the readings, and only the
+author has checked it. Let `B = A'` be a second copy of `A`, with `g'` for the copy of `g`, and take
+`b = (a')^{-1}`. Let `L = (⊕_A Z/2) ⋊ A` be the lamplighter group over `A` and `t ∈ L` the lamp at
+`1`. Define `Φ : Γ → L` by `g ↦ g` and `g' ↦ t g t^{-1}` for `g ∈ A`, and `x, y ↦ 1`. Then
+`Φ(ab) = (a t a^{-1}) t^{-1}` is the sum of the lamps at `a` and at `1`. As `a ≠ 1`, it has order 2.
+So `Φ` respects the relation `(ab)^2 = xy`, and it kills `x` and `y`, hence `Tor(Γ)`. Therefore `ab`
+is not in `Tor(Γ)`, but its square `xy` is. No iterated amalgam is needed.
+
+In this form one can also do without the torsion elements of `Λ`. An element of finite order in `Γ`
+is conjugate into `A * A'`, where it is trivial, or into `Λ`, which `Φ` kills. So `Φ` kills
+`Tor(Γ)`.
+
 ## 4. Part 2
 
 Let `f` be a homomorphism from `Γ` to a finite group. The groups `A` and `B` are infinite

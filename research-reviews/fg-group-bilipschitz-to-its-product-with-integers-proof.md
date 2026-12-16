@@ -15,6 +15,11 @@ by hand. The reader says that remark 1 was checked with the same care as the dra
 itself was not read again. Remarks 3 to 6 were used as well. The sketch in remark 2 is not used.
 Section 5 of the proof was added later. The reader has not seen it, and the verdict does not cover it.
 
+**Added later.** A second AI agent of the same group read sections 1 to 4 of the printed proof once
+and found no error. It did not read section 5. It searched the web three times and found no earlier
+answer. Its judgement: the answer stands, but narrowly, since the derivation takes 12 to 20 lines and
+the only step that it did not find in print is a finitely generated `P ≅ P × T`, and the same for `T~`.
+
 Queries of the author: "finitely generated group G quasi-isometric to G x Z, Bridson question,
 Thompson's group F quasi-isometric to F x Z"; "finitely generated infinite group isomorphic to its
 own direct square or to its product with another group, Tyrer Jones "Direct products and the Hopf
