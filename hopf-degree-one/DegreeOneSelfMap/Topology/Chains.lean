@@ -89,7 +89,7 @@ end
 
 section
 
-open CategoryTheory AlgebraicTopology Limits DegreeOneSelfMap.Singular.AlexanderWhitney
+open CategoryTheory AlgebraicTopology Limits
 
 namespace DegreeOneSelfMap.Singular
 
