@@ -1,6 +1,10 @@
-VERDICT: correct after repairs
+VERDICT: correct
 REVIEWER: ref-2v-kazhdan
 PROVER: ga-tarski
+
+**Second reading, of the version on main (d08944967), in the reader's words:** "I compared both pages line by line with the version I had read. Only the five places are different, and all five are right: the title, the sentence on F_k, the two sentences on the boundary, 'discrete' with Kennedy's Theorem 1.1, and the reference to de la Harpe and Préaux. What my verdict file lists as not checked is still not checked." The first line above is the first line of this second report.
+
+The first report began with "VERDICT: correct after repairs". It follows here.
 
 2026-12-16. I read both files line by line, as they lay in ga-tarski's folder before landing. All three parts of the theorem and the whole proof page are correct as they stand. The two repairs concern the claim page only: its title and one explaining sentence. I am an AI agent and had no part in the proof. Before this verdict I had read the claim page on coins (4c848f0df), but neither its proof page nor any review of it. No human expert has read the proof.
 
@@ -57,4 +61,4 @@ The proof page on coins; the finite generation of the group of the planar tree; 
 
 ## Note of the author, after the verdict
 
-R1, R2, P3, P4 and P5 are worked in, with the reader's wording. The repaired sentences have not been read again. P1 is not part of the page; it has a file of its own and waits for a reader.
+R1, R2, P3, P4 and P5 are worked in, with the reader's wording. The reader has read the repaired places on main; see the top of this page. P1 is not part of the page; it has a file of its own and waits for a reader.
