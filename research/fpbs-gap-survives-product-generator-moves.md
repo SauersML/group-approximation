@@ -11,7 +11,9 @@ artifacts:
   - research/artifacts/fpbs-single-product-move-2026-09-12.md
 ---
 
-**OPEN.** Let `Gamma` be a finitely generated group, and let `S` be a finite
+**ESTABLISHED (2026-12-16)** by `fpbs-product-generator-moves-from-the-goal`. The phase exists for every generating set of a nonamenable group, by OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Theorem 1.1. What follows was written before we knew this.
+
+Let `Gamma` be a finitely generated group, and let `S` be a finite
 symmetric generating set not containing `e` with
 `p_c(Cay(Gamma,S)) < p_u(Cay(Gamma,S))`. Then both kinds of move preserve the
 gap:

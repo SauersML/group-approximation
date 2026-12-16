@@ -5,12 +5,14 @@ kind: claim
 title: 2-to-1 games are NP-hard to approximate near 1 versus near 0 on instances with smooth low-degree pairing designs
 distinct_from:
   rich-2to1-games-conjecture: that demands the uniform distribution on all perfect pairings at every left vertex; this only demands t-wise uniformity for every fixed t plus the pull-back density comparison, which admissible families of size about m^n n^O(t) satisfy, far below all (2n-1)!! pairings.
-  noise-test-sound-on-smooth-design-rich-inputs: that is the proved transfer showing these properties suffice for the reduction; this is the open hardness hypothesis they feed.
+  noise-test-sound-on-smooth-design-rich-inputs: that is the proved transfer showing these properties suffice for the reduction; this is the hardness hypothesis they feed.
 artifacts:
   - research/artifacts/unique-games-smooth-design-richness-2026-09-11.md
 ---
 
-**OPEN.** The Smooth-Design Rich 2-to-1 Conjecture. There is a function
+**ESTABLISHED (2026-12-16)** by `smooth-design-rich-2to1-from-ugc`. The Unique Games Conjecture is a theorem of OpenAI, [*The Unique Games Theorem*](https://github.com/openai/math/tree/main/preprints/The-Unique-Games-Theorem-September-23-2026), 23 September 2026. What follows was written before we knew this.
+
+The Smooth-Design Rich 2-to-1 Conjecture. There is a function
 `C(K,m)` such that for every `epsilon > 0`, `t >= 1`, `m >= 2` and `K >= 1`,
 for arbitrarily large `n` (for every `n_0`, at some `n >= n_0`),
 `Gap-2-to-1_n[1-epsilon, epsilon]` is NP-hard on

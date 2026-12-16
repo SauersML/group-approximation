@@ -8,6 +8,8 @@ distinct_from:
   fp-infinite-simple-amenable-group: that is Problem 1.10, which asks for a finitely presented infinite simple amenable group; this asks for a finitely presented infinite group all of whose elements have finite order, with no simplicity or amenability condition.
 ---
 
+**ANSWERED (2026-12-16): yes, there is a finitely presented one,** by `zaremsky-1-11-by-construction`. The example is due to OpenAI, [*An infinite finitely presented periodic group*](https://github.com/openai/math/tree/main/preprints/An-infinite-finitely-presented-periodic-group-September-23-2026), 23 September 2026 (`fp-infinite-torsion-group-via-openai`). There is even a residually finite 2-group: OpenAI, [*An infinite finitely presented residually finite 2-group*](https://github.com/openai/math/tree/main/preprints/An-infinite-finitely-presented-residually-finite-2-group-October-5-2026), 5 October 2026. The stronger form with type `F_∞` stays open (`there-is-an-infinite-torsion-group-of-type-f-infinity`). What follows was written before we knew this.
+
 M. C. B. Zaremsky, *Some open problems* (version of July 12, 2026,
 https://zaremsky.github.io/open_problems.pdf), Section 1, Problem 11, verbatim:
 "Find a finitely presented (or F∞), infinite, torsion group."
@@ -31,7 +33,7 @@ the finitely presented one through
 exists" is `every-finitely-presented-torsion-group-is-finite`, which settles
 both forms.
 
-**Status.** A classical open problem. Ol'shanskii and Sapir
+**Status before that.** A classical problem. Ol'shanskii and Sapir
 (arXiv:math/0208237, §1.1, p. 3) call "finding a finitely presented infinite
 torsion group" "probably the most famous problem" among the finitely presented
 "monsters", and remark that the finitely generated examples are limits of

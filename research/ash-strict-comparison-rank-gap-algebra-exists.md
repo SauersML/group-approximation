@@ -9,9 +9,12 @@ distinct_from:
   simple-unital-ash-algebras-realize-ranks-approximately: that is the positive assertion that rank functions are dense on every simple unital ASH algebra; this is a candidate for its failure, strengthened by strict comparison.
 artifacts:
   - research/artifacts/toms-winter-rank-density-firewall-2026-09-11.md
+refuted_by: [stw99-problem-xviii-toms-winter-conjecture]
 ---
 
-**OPEN.** There is a unital simple separable infinite-dimensional ASH
+**REFUTED (2026-12-16)** by `stw99-problem-xviii-toms-winter-conjecture`. Such an algebra would be `Z`-stable, by OpenAI, [*Cuntz comparison and Jiang–Su absorption*](https://github.com/openai/math/tree/main/preprints/Cuntz-comparison-and-Jiang-Su-absorption-September-23-2026), 23 September 2026, Theorem 1.1, and all ranks occur in `Z`-stable simple algebras (Elliott, Robert and Santiago). What follows was written before we knew this.
+
+There is a unital simple separable infinite-dimensional ASH
 algebra `A` with strict comparison of positive elements, a continuous strictly
 positive affine function `f` on `T(A)`, and `eta > 0`, such that every
 `y in M_infty(A)_+` has `|d_tau(y) - f(tau)| >= eta` at some trace `tau`.

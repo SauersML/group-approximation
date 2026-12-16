@@ -10,7 +10,9 @@ distinct_from:
   fpbs-sc-choi-seo: that carries the every-generating-set quantifier for acylindrically hyperbolic groups; a nonamenable direct product has infinite center or an infinite direct factor and is never acylindrically hyperbolic, so it lies exactly outside that theorem.
 ---
 
-**OPEN.** Let `H` and `K` be infinite finitely generated groups with `H`
+**ESTABLISHED (2026-12-16)** by `fpbs-products-from-the-goal`. `p_c < p_u` holds on every nonamenable Cayley graph, by OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Theorem 1.1. What follows was written before we knew this.
+
+Let `H` and `K` be infinite finitely generated groups with `H`
 nonamenable, and let `G = H x K`. For every finite symmetric generating set `S`
 of `G` not containing the identity,
 

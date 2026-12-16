@@ -7,6 +7,8 @@ distinct_from:
   artin-group-k-pi-1-conjecture: that is the conjecture for every finite Coxeter graph; this is its case with all labels finite, which implies the general case by the Godelle–Paris reduction.
 ---
 
+**ESTABLISHED (2026-12-16)** by `free-of-infinity-k-pi-1-from-the-general-case`. The whole conjecture is a theorem of OpenAI, [*Harmonic heights and the Artin K(π,1) conjecture*](https://github.com/openai/math/tree/main/preprints/Harmonic-heights-and-the-Artin-K-pi-1-conjecture-September-23-2026), 23 September 2026. What follows was written before we knew this.
+
 For every finite Coxeter graph `Γ` with `m_st < ∞` for all `s, t`, the space `E_Γ` is
 aspherical, so `A_Γ` satisfies the K(π,1) conjecture.
 

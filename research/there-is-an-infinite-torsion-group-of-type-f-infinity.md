@@ -7,6 +7,8 @@ distinct_from:
   there-is-a-finitely-presented-infinite-torsion-group: that asks only for a finite presentation (type F_2); this asks for a classifying space with finitely many cells in each dimension, the strong form named in parentheses in Zaremsky Problem 1.11.
 ---
 
+**Note, 2026-12-16.** This stays open, but there is now a candidate: an infinite finitely presented torsion group exists, by OpenAI, [*An infinite finitely presented periodic group*](https://github.com/openai/math/tree/main/preprints/An-infinite-finitely-presented-periodic-group-September-23-2026), 23 September 2026 (`fp-infinite-torsion-group-via-openai`). Its type beyond `F_2` is not stated in the abstract.
+
 **OPEN.** There is an infinite group `Q` of type F∞ (a `K(Q,1)` with finitely
 many cells in each dimension) in which every element has finite order.
 
@@ -22,6 +24,5 @@ action on an infinite-dimensional contractible complex with finite stabilizers
 
 ## Attempts
 
-- Deferred until a finitely presented example exists: every construction in
-  `there-is-a-finitely-presented-infinite-torsion-group` is dead at finite
-  presentation already, so no F∞ candidate is on record.
+- Before 16 December 2026 we had no finitely presented example, so no candidate for F∞
+  was on record.

@@ -10,7 +10,10 @@ distinct_from:
 artifacts:
   - research/artifacts/stw01-certificates-products-universal-tests-2026-09-11.md
   - research/artifacts/stw01-host-survey-2026-09-12.md
+refuted_by: [some-bounded-2-quasitrace-is-not-a-trace]
 ---
+
+**REFUTED (2026-12-16)** by `some-bounded-2-quasitrace-is-not-a-trace`. This statement would imply that every bounded 2-quasitrace on every C*-algebra is a trace (route `stw01-problem-i-via-full-free-group-host`). That is false, by OpenAI, [*A counterexample to Kaplansky's quasitrace conjecture and failure of tensor-product stable finiteness*](https://github.com/openai/math/tree/main/preprints/A-counterexample-to-Kaplanskys-quasitrace-conjecture-September-23-2026), 23 September 2026, Theorem 1.1. What follows was written before we knew this.
 
 Every bounded 2-quasitrace on the full group C*-algebra `C*(F_2)` is a trace.
 

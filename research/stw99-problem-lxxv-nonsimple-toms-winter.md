@@ -10,6 +10,8 @@ artifacts:
   - research/artifacts/stw99-structural-cu-cluster-2026-08-30.md
 ---
 
+**ESTABLISHED (2026-12-16)** by `stw75-nonsimple-toms-winter-via-openai`. The three conditions are equivalent, by OpenAI, [*Nuclear dimension and Jiang–Su stability without elementary subquotients*](https://github.com/openai/math/tree/main/preprints/Nuclear-dimension-and-Jiang-Su-stability-without-elementary-subquotients-September-23-2026), 23 September 2026, Corollary 1.2. **What this changes for us:** whether pureness implies these conditions is Problem LXXVI and is not answered by it. What follows was written before we knew this.
+
 **Problem LXXV of Schafhauser--Tikuisis--White, arXiv:2506.10902**
 (cf. APTV Question B).  For separable nuclear nowhere scattered `A`,
 are finite nuclear dimension, `Z`-stability, and `Cu`-regularity

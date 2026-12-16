@@ -11,7 +11,9 @@ artifacts:
   - research/artifacts/fpbs/docs/lq-infinite-cluster-reduction-2026-09-18.md
 ---
 
-**OPEN ([Q_fin]).** Let `G` be a Cayley graph of a finitely generated
+**ESTABLISHED (2026-12-16)** by `fpbs-some-lq-from-operator-threshold`. It follows from `p_c < p_(2->2)`, a theorem of OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Theorem 1.1. One can take `k = 2`. What follows was written before we knew this.
+
+**[Q_fin]** Let `G` be a Cayley graph of a finitely generated
 nonamenable group. Then some `p > p_c` and some integer `k >= 1` satisfy
 
 ```text

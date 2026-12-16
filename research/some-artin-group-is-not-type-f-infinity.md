@@ -3,7 +3,10 @@ rg: 2
 id: some-artin-group-is-not-type-f-infinity
 kind: claim
 title: Some finitely generated Artin group is not of type F_infinity
+refuted_by: [every-artin-group-is-type-f-infinity]
 ---
+
+**REFUTED (2026-12-16)** by `every-artin-group-is-type-f-infinity`. The K(π,1) conjecture is a theorem of OpenAI, [*Harmonic heights and the Artin K(π,1) conjecture*](https://github.com/openai/math/tree/main/preprints/Harmonic-heights-and-the-Artin-K-pi-1-conjecture-September-23-2026), 23 September 2026, so every Artin group with finitely many generators has a finite classifying space. What follows was written before we knew this.
 
 There is a finite Coxeter graph `Γ` whose Artin group `A_Γ` has no `K(A_Γ, 1)` with
 finitely many cells in each dimension.

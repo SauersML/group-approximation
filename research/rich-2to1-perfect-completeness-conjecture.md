@@ -8,6 +8,8 @@ distinct_from:
   rich-2to1-conjecture-is-equivalent-to-ugc: that equivalence is for the imperfect-completeness conjecture only; nothing converts this perfect-completeness version into UGC or back.
 ---
 
+**Note, 2026-12-16.** This stays open. The plain version without richness is a theorem of OpenAI, [*Perfect completeness for 2-to-1 games*](https://github.com/openai/math/tree/main/preprints/Perfect-completeness-for-2-to-1-games-September-23-2026), 23 September 2026: for every fixed rational `δ` in `(0,1)` it is NP-hard to distinguish satisfiable 2-to-1 games from games of value at most `δ`. Its abstract does not speak of the richness condition. The version with completeness near 1 is settled (`rich-2to1-games-from-unique-games`).
+
 **OPEN.** Braverman, Khot and Minzer, *On Rich 2-to-1 Games*, ITCS 2021
 (LIPIcs vol. 185, Article 27, doi `10.4230/LIPIcs.ITCS.2021.27`),
 Conjecture 7, verbatim:

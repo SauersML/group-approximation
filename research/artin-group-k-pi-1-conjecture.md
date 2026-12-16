@@ -6,6 +6,8 @@ title: "K(π,1) conjecture: for every finite Coxeter graph the hyperplane orbit 
 root: true
 ---
 
+**ESTABLISHED (2026-12-16)** by `artin-k-pi-1-via-openai`. This is a theorem of OpenAI, [*Harmonic heights and the Artin K(π,1) conjecture*](https://github.com/openai/math/tree/main/preprints/Harmonic-heights-and-the-Artin-K-pi-1-conjecture-September-23-2026), 23 September 2026. **What this changes for us:** every Artin group with finitely many generators is torsion-free and has a finite classifying space, so Zaremsky's Problem 1.5 has the answer yes (`artin-type-f-infinity-via-k-pi-1-conjecture`). The word problem for all Artin groups does not follow from it. What follows was written before we knew this.
+
 Let `(W, S)` be a Coxeter system with `S` finite, acting on `V = R^S` by the
 geometric representation, with Tits cone `I` and set `𝓗` of reflection hyperplanes.
 Put `Ω = (int(I) + iV) − ⋃_{H ∈ 𝓗} H_C`. Then `W` acts freely and properly on `Ω`,

@@ -8,7 +8,9 @@ distinct_from:
   algebraic-strong-atiyah-counterexample-exists: that asks for an algebraic matrix with non-integer von Neumann kernel dimension; this asks for any projection over C*_r with non-integer trace. A spectrally isolated Atiyah failure gives one.
 ---
 
-**OPEN.** There is a countable torsion-free group `Γ` and a projection `p ∈ M_n(C*_r Γ)` with
+**ESTABLISHED (2026-12-16)** by `matrix-trace-defect-from-kk-counterexample`. A nontrivial projection in `C*_r(G)` for a torsion-free group `G` has a trace strictly between 0 and 1. Such a group was found by OpenAI, [*A torsion-free counterexample to the Kadison–Kaplansky projection conjecture*](https://github.com/openai/math/tree/main/preprints/A-Torsion-Free-Counterexample-to-the-Kadison-Kaplansky-Projection-Conjecture-September-23-2026), 23 September 2026. What follows was written before we knew this.
+
+There is a countable torsion-free group `Γ` and a projection `p ∈ M_n(C*_r Γ)` with
 `τ_*(p) = sum_i τ(p_ii) ∉ Z`. This is the negation of the torsion-free trace conjecture
 `τ_*(K_0(C*_r Γ)) ⊆ Z`.
 

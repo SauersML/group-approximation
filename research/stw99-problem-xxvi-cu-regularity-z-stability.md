@@ -8,6 +8,8 @@ artifacts:
   - research/artifacts/stw18-23-26-finite-tracial-boundary-audit-2026-08-30.md
 ---
 
+**ESTABLISHED (2026-12-16)** by `stw26-cuntz-semigroup-criterion-via-openai`. It is contained in OpenAI, [*Cuntz comparison and Jiang–Su absorption*](https://github.com/openai/math/tree/main/preprints/Cuntz-comparison-and-Jiang-Su-absorption-September-23-2026), 23 September 2026, Corollary 1.4, which holds for all separable nuclear C*-algebras. What follows was written before we knew this.
+
 **Problem XXVI of Schafhauser--Tikuisis--White, arXiv:2506.10902**
 (Winter, 2012 CBMS lectures).  If `A` is unital simple separable stably
 finite nuclear with `Cu(A) ≅ Cu(A ⊗ Z)`, is `A` `Z`-stable?

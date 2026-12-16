@@ -8,6 +8,8 @@ distinct_from:
   artin-groups-satisfy-boone-higman: that is the Boone--Higman embedding problem for Artin groups with solvable word problem; this is the finiteness question for all Artin groups, about classifying spaces with finite skeleta, and says nothing about simple overgroups.
 ---
 
+**ANSWERED (2026-12-16): yes,** by `zaremsky-1-05-by-yes`. The K(π,1) conjecture is a theorem of OpenAI, [*Harmonic heights and the Artin K(π,1) conjecture*](https://github.com/openai/math/tree/main/preprints/Harmonic-heights-and-the-Artin-K-pi-1-conjecture-September-23-2026), 23 September 2026 (`artin-k-pi-1-via-openai`). It gives type F for every Artin group with finitely many generators. What follows was written before we knew this.
+
 M. C. B. Zaremsky, *Some open problems* (version of July 12, 2026,
 https://zaremsky.github.io/open_problems.pdf), Section 1, Problem 5, verbatim:
 "Are all Artin groups of type F∞?"

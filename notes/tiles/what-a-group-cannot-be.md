@@ -52,16 +52,20 @@ Adrien Le Boudec had used this group in 2015 to answer another question. It was 
 
 ## A famous question next door
 
-Thompson's group F is a relative of V. Its moves keep the order of the points on a segment. Whether F is amenable is a well-known open question.
+Thompson's group F is a relative of V. Its moves keep the order of the points on a segment. Whether F is amenable was a famous question for more than forty years. Now there is a proof by OpenAI, dated 23 September 2026, that F is not amenable ([paper](https://github.com/openai/math/tree/main/preprints/Thompsons-group-F-is-nonamenable-September-23-2026), together with a proof that a computer can check).
 
-There is a third relative, Thompson's group T, whose moves act on a circle. We proved: **if F is amenable, then tiles in T are expensive,** and cost at least m²/16. So a single tile in T, containing certain moves and small enough, would show that F is not amenable. We do not have such a tile, and we do not claim that there is one. We have not answered the question about F.
+There is a third relative, Thompson's group T, whose moves act on a circle. Before we knew of that proof we had shown: if F is amenable, then tiles in T are expensive, and cost at least m²/16. So one tile in T, containing certain moves and small enough, would have shown that F is not amenable. This detour is no longer needed. And since F is not amenable, our statement tells us nothing about the tiles in T.
+
+What remains is a question about tiles: **are tiles cheap in Thompson's group T?** It is C\*-simple, for the very reason that F is not amenable. So if the answer to the question of the last section is yes, tiles in T are cheap. We do not know.
+
+*An earlier version of this page called the question about F open. That was our mistake.*
 
 ## What is proved, what is open, and where
 
 | Statement | Page |
 |---|---|
 | Proved: at most 3m − 2 in V, and in every larger group of continuous reversible maps of the Cantor set | [groups-containing-v-have-linear-tile-cost](../../research/groups-containing-v-have-linear-tile-cost.md) |
-| Proved: C\*-simplicity, the group of the tree, Thompson's groups F and T | [amenable-confined-subgroups-make-tiles-expensive](../../research/amenable-confined-subgroups-make-tiles-expensive.md) |
+| Proved: C\*-simplicity, the group of the tree, the statement about F and T | [amenable-confined-subgroups-make-tiles-expensive](../../research/amenable-confined-subgroups-make-tiles-expensive.md) |
 | Proved, up to the exotic case: amenable parts that look the same from every point | [wreath-products-with-free-groups-have-cheap-tiles](../../research/wreath-products-with-free-groups-have-cheap-tiles.md), part 4 |
 | Open: tiles in C\*-simple groups. Also a table of all costs that we know | [how-large-must-a-tile-be](../../research/how-large-must-a-tile-be.md) |
 | Open since 1980: is there a tile around every finite shape, in every group? | [every-group-is-monotileable](../../research/every-group-is-monotileable.md) |

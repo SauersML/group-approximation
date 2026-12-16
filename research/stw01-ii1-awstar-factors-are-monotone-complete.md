@@ -10,6 +10,8 @@ artifacts:
   - research/artifacts/stw01-host-survey-2026-09-12.md
 ---
 
+**Note, 2026-12-16.** Together with `stw01-monotone-complete-ii1-awstar-factors-are-w-star` this statement implies that every bounded 2-quasitrace is a trace (`stw01-problem-i-via-monotone-complete-ii1-factors`). That is false, by OpenAI, [*A counterexample to Kaplansky's quasitrace conjecture and failure of tensor-product stable finiteness*](https://github.com/openai/math/tree/main/preprints/A-counterexample-to-Kaplanskys-quasitrace-conjecture-September-23-2026), 23 September 2026, Theorem 1.1 (`some-bounded-2-quasitrace-is-not-a-trace`). So at least one of the two statements is false. We do not know which one.
+
 Every type `II_1` AW*-factor `M` is monotone complete: every norm-bounded
 upward-directed family in `M_sa` has a least upper bound in `M_sa`.
 

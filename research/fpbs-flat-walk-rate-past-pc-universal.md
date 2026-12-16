@@ -10,9 +10,9 @@ distinct_from:
   fpbs-connectivity-polynomials-zero-free-around-criticality: that is a complex zero-free hypothesis on the finite-volume polynomials, which implies this hole; by fpbs-sublinear-zero-interpolant-iff-flat-rate every interpolant-type zero-free hypothesis is equivalent to this hole, and ZG is stronger only by fixing the interpolants
 ---
 
-**OPEN hole [F] (flat rate).**
+**ESTABLISHED (2026-12-16)** by `fpbs-flat-rate-from-fourier-algebra`. The two-point function lies in the Fourier algebra at some `p > p_c` (`fpbs-fourier-algebra-from-operator-threshold`), by the inequality `p_c < p_(2->2)`, a theorem of OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Theorem 1.1. What follows was written before we knew this.
 
-**Statement.** Let `G` be a nonamenable Cayley graph, `X_n` simple random walk
+**[F]** **Statement.** Let `G` be a nonamenable Cayley graph, `X_n` simple random walk
 from `o` independent of Bernoulli bond percolation, `a_n(p) = P_p(o <-> X_n)`
 and `rho = ||P||`. There is `p_+ > p_c` with `a_n(p_+) <= rho^n` for every `n`,
 equivalently `lambda(p_+) = rho`.

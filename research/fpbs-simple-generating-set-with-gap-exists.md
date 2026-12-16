@@ -32,9 +32,9 @@ Nothing here is new. The route adds one elementary step: deleting the identity
 from Thom's set keeps `rho <= 1/3`, so the graph has no loops.
 
 Not claimed.
-- `p_c < p_u` on every Cayley graph. `fpbs-benjamini-schramm-universal` stays open.
+- `p_c < p_u` on every Cayley graph. That is `fpbs-benjamini-schramm-universal`, by now a theorem of OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Theorem 1.1.
 - That the non-uniqueness phase does not depend on the generating set.
-  `fpbs-nonuniqueness-phase-is-a-group-invariant` stays open.
+  This is `fpbs-nonuniqueness-phase-is-a-group-invariant`; it follows from the same theorem.
 - Juschenko--Nagnibeda Questions 6(2) and 6(3), about the powers `S^k`. Thom's
   `S_k` is a subset of `Sigma^k`, not all of `Sigma^k`.
 

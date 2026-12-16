@@ -4,7 +4,6 @@ id: stw99-problem-xxvii-comparison-vs-divisibility
 kind: claim
 title: Strict comparison implies pure, and almost divisibility implies pure (STW Problem XXVII)
 root: true
-refuted_by: [stw27-strict-comparison-non-pure-algebra-exists]
 artifacts:
   - research/artifacts/stw99-ranks-divisibility-cluster-2026-08-30.md
   - research/artifacts/stw27-villadsen-compact-divider-no-go-audit-2026-08-30.md
@@ -12,6 +11,8 @@ artifacts:
   - research/artifacts/stw27-dimension-drop-high-rank-audit-2026-08-30.md
   - research/artifacts/stw27-real-rank-zero-divisibility-audit-2026-08-30.md
 ---
+
+**Note, 2026-12-16.** Part (1) has the answer yes for all exact algebras, in particular for nuclear ones: a simple exact non-elementary C*-algebra with strict comparison has an almost divisible and almost unperforated Cuntz semigroup, so it is pure, by OpenAI, [*Cuntz comparison and Jiang–Su absorption*](https://github.com/openai/math/tree/main/preprints/Cuntz-comparison-and-Jiang-Su-absorption-September-23-2026), 23 September 2026, Theorem 5.1 and Corollary 5.2. Nuclear ones are even `Z`-stable (`toms-winter-via-openai`). Two things stay open: part (1) for algebras that are not exact, and part (2), whether almost divisibility implies pureness. **What this changes for us:** the remarks below on an "open class" for part (1), and on what a counterexample to it needs, are void for exact algebras. What follows was written before we knew this.
 
 **Problem XXVII of Schafhauser--Tikuisis--White, arXiv:2506.10902**, two
 parts, for `A` unital simple separable (nuclear) non-elementary: (1)

@@ -5,6 +5,8 @@ kind: claim
 title: Every finitely generated Artin group is of type F_infinity
 ---
 
+**ESTABLISHED (2026-12-16)** by `artin-type-f-infinity-via-k-pi-1-conjecture`. The K(π,1) conjecture is a theorem of OpenAI, [*Harmonic heights and the Artin K(π,1) conjecture*](https://github.com/openai/math/tree/main/preprints/Harmonic-heights-and-the-Artin-K-pi-1-conjecture-September-23-2026), 23 September 2026. **What this changes for us:** Zaremsky's Problem 1.5 is answered: yes, and even type F. What follows was written before we knew this.
+
 For every finite set `S` and Coxeter matrix on `S`, the Artin group `A_Γ` has a
 `K(A_Γ, 1)` with finitely many cells in each dimension.
 

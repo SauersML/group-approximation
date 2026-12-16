@@ -9,13 +9,16 @@ artifacts:
   - research/artifacts/stw01-quasitrace-status-and-local-permanence-audit-2026-08-30.md
   - research/artifacts/stw01-asymptotic-quasitracial-cut-audit-2026-08-30.md
   - research/artifacts/stw01-sigma-unital-extension-audit-2026-08-30.md
+refuted_by: [some-bounded-2-quasitrace-is-not-a-trace]
 ---
+
+**REFUTED (2026-12-16)** by `some-bounded-2-quasitrace-is-not-a-trace`. The counterexample is due to OpenAI, [*A counterexample to Kaplansky's quasitrace conjecture and failure of tensor-product stable finiteness*](https://github.com/openai/math/tree/main/preprints/A-counterexample-to-Kaplanskys-quasitrace-conjecture-September-23-2026), 23 September 2026, Theorem 1.1. **What this changes for us:** Kaplansky's question whether every AW*-factor of type `II_1` is a von Neumann algebra has the answer no as well. Statements here that assume exactness are not affected. A result here that needs "quasitraces are traces" for all C*-algebras has a false assumption. What follows was written before we knew this.
 
 **Problem I of Schafhauser--Tikuisis--White, *Nuclear C\*-algebras: 99 problems*, arXiv:2506.10902 (v2, addenda through April 2026).**  If `τ` is a bounded quasitrace on a C\*-algebra, must
 `τ` be a trace?
 
 Kaplansky's question.  Haagerup (Adv. Math. 2014, circulated 1991) proved it for
-exact C\*-algebras (STW, Theorem 8); the general case is open.  STW's footnote
+exact C\*-algebras (STW, Theorem 8).  STW's footnote
 152 (Thiel) notes that even for `C*_r(G)` with `G` C\*-simple it is not known
 whether the unique trace is the unique quasitrace; strict comparison with
 respect to the trace would give that (`stw99-xc-implies-quasitrace-for-cstar-simple`).

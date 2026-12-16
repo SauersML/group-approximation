@@ -10,9 +10,12 @@ artifacts:
   - research/artifacts/fpbs/docs/priority-assessment-2026-09-09.md
   - research/artifacts/fpbs/spectral-spike.md
   - research/artifacts/fpbs/exploration.md
+refuted_by: [fpbs-benjamini-schramm-universal]
 ---
 
-**OPEN; the negation of `fpbs-benjamini-schramm-universal`.** There exist a
+**REFUTED (2026-12-16)** by `fpbs-benjamini-schramm-universal`. There is no such graph, by OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Theorem 1.1. What follows was written before we knew this.
+
+The negation of `fpbs-benjamini-schramm-universal`. There exist a
 nonamenable finitely generated group `Gamma` and a finite symmetric generating
 set `S` with
 

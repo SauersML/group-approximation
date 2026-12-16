@@ -8,6 +8,8 @@ artifacts:
   - research/artifacts/stw99-final-band-cluster-2026-08-30.md
 ---
 
+**ESTABLISHED (2026-12-16)** by `stw80-character-criterion-via-openai`. The answer is yes, by OpenAI, [*The Kirchberg–Rørdam character criterion*](https://github.com/openai/math/tree/main/preprints/The-Kirchberg-Rordam-character-criterion-September-25-2026), 25 September 2026. What follows was written before we knew this.
+
 **Problem LXXX of Schafhauser--Tikuisis--White, arXiv:2506.10902**
 (Kirchberg--Rordam, IJM Question 3.1).  If `A` is unital separable and
 `A_ω ∩ A'` has no characters, is `A` `Z`-stable?

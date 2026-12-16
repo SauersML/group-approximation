@@ -7,7 +7,9 @@ distinct_from:
   every-finitely-presented-torsion-group-is-finite: that is the negation of this claim; exactly one of the two holds, and the Problem 1.11 root is established by whichever does.
 ---
 
-**OPEN.** There is a group `Q` with a finite presentation such that `Q` is
+**ESTABLISHED (2026-12-16)** by `fp-infinite-torsion-group-via-openai`. The example is due to OpenAI, [*An infinite finitely presented periodic group*](https://github.com/openai/math/tree/main/preprints/An-infinite-finitely-presented-periodic-group-September-23-2026), 23 September 2026. There is even a residually finite 2-group with this property: OpenAI, [*An infinite finitely presented residually finite 2-group*](https://github.com/openai/math/tree/main/preprints/An-infinite-finitely-presented-residually-finite-2-group-October-5-2026), 5 October 2026. **What this changes for us:** Zaremsky's Problem 1.11 is answered for finitely presented groups (`zaremsky-1-11-by-construction`). Whether some example has type `F_∞` is not answered there. What follows was written before we knew this.
+
+There is a group `Q` with a finite presentation such that `Q` is
 infinite and every element of `Q` has finite order.
 
 This is the construction answer to Zaremsky Problem 1.11

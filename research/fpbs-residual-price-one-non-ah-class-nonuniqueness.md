@@ -10,7 +10,9 @@ artifacts:
   - research/artifacts/fpbs/docs/benjamini-schramm-frontier-map.md
 ---
 
-**OPEN.** Let `Gamma` be a nonamenable finitely generated group such that
+**ESTABLISHED (2026-12-16)** by `fpbs-residual-price-one-class-from-the-goal`. `p_c < p_u` holds on every nonamenable Cayley graph, by OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Theorem 1.1. What follows was written before we knew this.
+
+Let `Gamma` be a nonamenable finitely generated group such that
 
 1. `Gamma` has fixed price one;
 2. `Gamma` is not acylindrically hyperbolic;

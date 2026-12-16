@@ -11,7 +11,9 @@ distinct_from:
   fpbs-tree-projected-letter-exchange-nonunimodular: that covers F_n x Z when two decoration sets agree up to translation and reflection; this is the complementary case.
 ---
 
-**OPEN.** Let `Gamma = F_n x Z` with `n >= 2` and free basis `B`. Let `S` be a
+**ESTABLISHED (2026-12-16)** by `fpbs-rigid-decorations-from-the-goal`. `p_c < p_u` holds on every nonamenable Cayley graph, by OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Theorem 1.1. What follows was written before we knew this.
+
+Let `Gamma = F_n x Z` with `n >= 2` and free basis `B`. Let `S` be a
 finite symmetric generating set with `pi(S) ⊆ {1} ∪ B ∪ B^(-1)`. Put
 `D_s = {k : (s,k) in S}` for `s in B`, and let the vertical part be arbitrary.
 Call the decorations *rigid* if the `2n` sets `D_s`, `-D_s` (`s in B`) are pairwise

@@ -9,6 +9,8 @@ distinct_from:
   some-type-fn-group-embeds-in-no-type-fn-plus-1-group: that is the negation of this claim
 ---
 
+**ESTABLISHED (2026-12-16)** by `type-fn-plus-1-hosts-from-f-infinity-hosts`. One group of type `F_∞` contains every finitely presented group, by OpenAI, [*A universal group of type F∞*](https://github.com/openai/math/tree/main/preprints/A-universal-group-of-type-F-infinity-September-23-2026), 23 September 2026. What follows was written before we knew this.
+
 For every `n >= 2` and every group `G` of type `F_n` there are a group `H` of
 type `F_{n+1}` and an injective homomorphism `G -> H`. This is the affirmative
 answer to the first part of Zaremsky Problem 1.1 (root

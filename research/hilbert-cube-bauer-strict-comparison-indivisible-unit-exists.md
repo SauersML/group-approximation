@@ -9,18 +9,20 @@ distinct_from:
   nontrivial-w-star-bundle-with-r-fibres-exists: that asks for a nontrivial hyperfinite W*-bundle with no C*-algebra and no comparison; a witness here gives one over the Hilbert cube, with strict comparison on top.
 artifacts:
   - research/artifacts/ex-tw-c-space-unit-division-part4-2026-09-13.md
+refuted_by: [stw99-problem-xviii-toms-winter-conjecture]
 ---
 
-**OPEN.** There is a unital, simple, separable, nuclear, non-elementary
+**REFUTED (2026-12-16)** by `stw99-problem-xviii-toms-winter-conjecture`. Such an algebra would be `Z`-stable, by OpenAI, [*Cuntz comparison and Jiang–Su absorption*](https://github.com/openai/math/tree/main/preprints/Cuntz-comparison-and-Jiang-Su-absorption-September-23-2026), 23 September 2026, Theorem 1.1, and the unit of a `Z`-stable algebra is tracially divisible by every `N`. What follows was written before we knew this.
+
+There is a unital, simple, separable, nuclear, non-elementary
 C*-algebra `A` with strict comparison of positive elements, whose trace simplex is
 Bauer with extreme boundary homeomorphic to the Hilbert cube `Q`, and whose unit is
 not tracially `N`-divisible for some `N`.
 
 Such an `A` is not pure (`bauer-strict-comparison-pure-iff-divisible-unit`), so it
 refutes STW XXVII(1) and Toms–Winter (route
-`stw27-counterexample-from-hilbert-cube-indivisible-unit`). The exact non-nuclear
-analogue would refute purity under strict comparison for exact algebras on the
-same locus; it is not recorded as a separate claim.
+`stw27-counterexample-from-hilbert-cube-indivisible-unit`). An exact non-nuclear
+analogue does not exist either, by Theorem 5.1 and Corollary 5.2 of the same paper.
 
 **What a witness must satisfy** (each item names its source on main).
 - **Confinement.** `ℓ_A(ω) ≤ 2^{−c/ω}` for some `c > 0` and all small `ω`: local

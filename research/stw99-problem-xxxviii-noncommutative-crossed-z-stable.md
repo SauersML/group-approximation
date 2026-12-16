@@ -10,6 +10,8 @@ artifacts:
   - research/artifacts/stw99-dynamics-cluster-2026-08-30.md
 ---
 
+**ESTABLISHED (2026-12-16)** by `stw38-crossed-products-z-stable-via-openai`. It follows from OpenAI, [*Equivariant Jiang–Su stability for amenable actions in the unital stably finite case*](https://github.com/openai/math/tree/main/preprints/Equivariant-Jiang-Su-Stability-for-Amenable-Actions-in-the-Unital-Stably-Finite-Case-October-5-2026), 5 October 2026, for all actions, outer or not. What follows was written before we knew this.
+
 **Problem XXXVIII of Schafhauser--Tikuisis--White, arXiv:2506.10902**
 (their "when is..." question, recorded in the closed form its known
 positive cases suggest): for every outer action of a countable discrete

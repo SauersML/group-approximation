@@ -8,6 +8,8 @@ artifacts:
   - research/artifacts/stw99-dynamics-cluster-2026-08-30.md
 ---
 
+**ESTABLISHED (2026-12-16)** by `stw36-radius-of-comparison-via-openai`. The equality holds for all minimal homeomorphisms, by OpenAI, [*Radius of comparison equals half the mean dimension*](https://github.com/openai/math/tree/main/preprints/Radius-of-comparison-equals-half-the-mean-dimension-September-25-2026), 25 September 2026. **What this changes for us:** the direction `>=`, for which we had looked for a counterexample, holds too. What follows was written before we knew this.
+
 **Problem XXXVI of Schafhauser--Tikuisis--White, arXiv:2506.10902**
 (Phillips--Toms conjecture; cf. the introduction to Niu's CJM paper).
 For a minimal action `α : Z ↷ X`, is

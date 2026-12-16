@@ -10,7 +10,9 @@ artifacts:
   - research/artifacts/fpbs/docs/relative-susceptibility-reduction.md
 ---
 
-**OPEN.** Let `Gamma` be a nonamenable finitely generated group with an
+**ESTABLISHED (2026-12-16)** by `fpbs-amenable-wq-normal-class-from-the-goal`. `p_c < p_u` holds on every nonamenable Cayley graph, by OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Theorem 1.1. What follows was written before we knew this.
+
+Let `Gamma` be a nonamenable finitely generated group with an
 infinite amenable wq-normal subgroup. Then every Cayley graph of `Gamma` has
 `p_c < p_u`.
 

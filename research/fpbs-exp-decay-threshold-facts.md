@@ -35,5 +35,5 @@ p_exp = sup{ p in [0,1] : xi_p > 0 }.
 - Item 1 is strict on `Z^2 * (Z/2Z)` and saturated on trees (stated in the
   same source).
 - Hutchcroft's Conjecture 2.1: `p_c < p_exp` for every connected, locally
-  finite, quasi-transitive, nonamenable graph. It is open. Here it is
+  finite, quasi-transitive, nonamenable graph. It is a theorem of OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Corollary 1.3. Here it is
   `fpbs-pc-below-exp-decay-threshold-universal`.

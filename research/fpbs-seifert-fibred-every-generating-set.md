@@ -11,7 +11,9 @@ artifacts:
   - research/artifacts/fpbs/docs/relative-susceptibility-reduction.md
 ---
 
-**OPEN.** Let `M` be a closed Seifert-fibred 3-manifold whose base orbifold is
+**ESTABLISHED (2026-12-16)** by `fpbs-seifert-fibred-from-the-goal`. `p_c < p_u` holds on every nonamenable Cayley graph, by OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Theorem 1.1. What follows was written before we knew this.
+
+Let `M` be a closed Seifert-fibred 3-manifold whose base orbifold is
 hyperbolic. Then for every finite symmetric generating set `S` of `pi_1(M)`,
 
 ```text

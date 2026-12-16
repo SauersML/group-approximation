@@ -9,6 +9,8 @@ distinct_from:
   every-finitely-presented-group-embeds-in-an-f-infinity-group: that quantifies over all finitely presented groups and asks for F_infinity hosts; this asks for one recursively presented FP_infinity host of one universal group, a homological target in which Leary-type FP constructions can be used; the two are equivalent through two routes resting on Fournier-Facio--Zaremsky's Theorem A
 ---
 
+**ESTABLISHED (2026-12-16)** by `rp-fp-infinity-host-from-fp-f-infinity-hosts`. One group of type `F_∞` contains every finitely presented group, by OpenAI, [*A universal group of type F∞*](https://github.com/openai/math/tree/main/preprints/A-universal-group-of-type-F-infinity-September-23-2026), 23 September 2026. What follows was written before we knew this.
+
 Let `U` be a finitely presented group containing an isomorphic copy of every
 finitely presented group (Higman 1961). The claim: there is an injective
 homomorphism `ι: U → H` with `H` recursively presented and of type `FP_∞`

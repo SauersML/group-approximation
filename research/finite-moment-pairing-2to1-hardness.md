@@ -9,6 +9,8 @@ artifacts:
   - research/artifacts/unique-games-finite-density-moments-2026-09-12.md
 ---
 
+**ESTABLISHED (2026-12-16)** by `finite-moment-hardness-from-smooth-design`. It follows from `smooth-design-rich-2to1-hardness`, which follows from the Unique Games Conjecture, a theorem of OpenAI, [*The Unique Games Theorem*](https://github.com/openai/math/tree/main/preprints/The-Unique-Games-Theorem-September-23-2026), 23 September 2026. What follows was written before we knew this.
+
 For every `m>=2`, `K>=1`, and integer `q>=2`, there exists a constant
 `C=C(m,K,q)>=1` such that for every `0<eta<1/2`, integer `t>=1`, and `n0`,
 at some `n>=max(n0,t)`, `Gap-2-to-1_n[1-eta,eta]` is NP-hard on regular

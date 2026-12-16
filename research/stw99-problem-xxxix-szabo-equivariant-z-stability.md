@@ -2,11 +2,13 @@
 rg: 2
 id: stw99-problem-xxxix-szabo-equivariant-z-stability
 kind: claim
-title: All amenable-group actions on Z-stable classifiable algebras are equivariantly Z-stable (STW Problem XXXIX, Szabo's Conjecture A)
+title: All amenable-group actions on unital simple nuclear Z-stable algebras are equivariantly Z-stable (STW Problem XXXIX, the unital case of Szabo's Conjecture A)
 root: true
 artifacts:
   - research/artifacts/stw99-dynamics-cluster-2026-08-30.md
 ---
+
+**ESTABLISHED (2026-12-16)** by `stw39-equivariant-z-stability-via-gardella`. The answer is yes: Gardella, [arXiv 2611.00995](https://arxiv.org/abs/2611.00995), 31 October 2026, Theorem A, also for amenable actions of groups that are not amenable. The stably finite case is OpenAI, [*Equivariant Jiang–Su stability for amenable actions in the unital stably finite case*](https://github.com/openai/math/tree/main/preprints/Equivariant-Jiang-Su-Stability-for-Amenable-Actions-in-the-Unital-Stably-Finite-Case-October-5-2026), 5 October 2026; the other case was known before (Szabó, [arXiv 1904.10897](https://arxiv.org/abs/1904.10897), Corollary 5.1). Szabó states his Conjecture A also for algebras without a unit; that wider form is not covered by these theorems and not asked here. **What this changes for us:** the search for a counterexample described below is void. What follows was written before we knew this.
 
 **Problem XXXIX of Schafhauser--Tikuisis--White, arXiv:2506.10902**
 (Szabo, Conjecture A, Anal. PDE): if `G` is countable discrete

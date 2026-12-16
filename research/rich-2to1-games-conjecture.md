@@ -9,7 +9,9 @@ artifacts:
   - research/artifacts/unique-games-affine-test-soundness-2026-09-07.md
 ---
 
-**OPEN.**  The Rich 2-to-1 Games Conjecture of Braverman, Khot and Minzer:
+**ESTABLISHED (2026-12-16)** by `rich-2to1-games-from-unique-games`. It is equivalent to the Unique Games Conjecture, which is a theorem of OpenAI, [*The Unique Games Theorem*](https://github.com/openai/math/tree/main/preprints/The-Unique-Games-Theorem-September-23-2026), 23 September 2026. What follows was written before we knew this.
+
+The Rich 2-to-1 Games Conjecture of Braverman, Khot and Minzer:
 the near-1 versus near-0 hardness gap holds for 2-to-1 games carrying the
 additional *richness* condition: at each left vertex, a uniformly sampled
 incident edge induces a uniformly random perfect pairing of the left

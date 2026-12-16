@@ -8,6 +8,8 @@ distinct_from:
   some-finitely-presented-group-embeds-in-no-f-infinity-group: that is the negation of this claim
 ---
 
+**ESTABLISHED (2026-12-16)** by `fp-groups-in-one-f-infinity-group-via-openai`. One group of type `F_∞` contains them all, by OpenAI, [*A universal group of type F∞*](https://github.com/openai/math/tree/main/preprints/A-universal-group-of-type-F-infinity-September-23-2026), 23 September 2026. **What this changes for us:** Zaremsky's Problem 1.1 has the answer yes in both parts (`zaremsky-1-01-by-yes`), and all the equivalent forms below hold. What follows was written before we knew this.
+
 Every finitely presented group `G` admits an injective homomorphism into some
 group of type `F_∞`. Groups of type `F_n` with `n >= 2` are finitely presented
 and every finitely presented group is of type `F_2`, so this is exactly the

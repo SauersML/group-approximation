@@ -8,10 +8,10 @@ distinct_from:
   fpbs-intrinsic-l2-rate-bounded-below-above-pu: that is the l2 rate Lambda(p_u) > 0, which sees uniqueness and is strictly stronger than this l1 statement
   fpbs-supercritical-finite-susceptibility: that bounds finite clusters from above for p > p_c; this is a lower bound on all clusters at p_u, and the finite-cluster part contributes at most chi^f to it
   fpbs-intrinsic-growth-rate-positive-above-pc: that proves lambda_1 > 0 on all of (p_c,1] from anchored expansion; this asks for positivity at the single parameter p_u, which by that result is exactly p_u > p_c
-  fpbs-intrinsic-l1-rate-criterion-is-equivalent-to-goal: that proves this claim equivalent to p_c < p_u graph by graph; this is the open premise itself
+  fpbs-intrinsic-l1-rate-criterion-is-equivalent-to-goal: that proves this claim equivalent to p_c < p_u graph by graph; this is the premise itself
 ---
 
-**OPEN.**
+**ESTABLISHED (2026-12-16)** by `fpbs-intrinsic-growth-at-pu-from-the-goal`. It is equivalent to `p_c < p_u`, a theorem of OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Theorem 1.1. What follows was written before we knew this.
 
 Notation as in `fpbs-intrinsic-l2-rate-closed-zero-set`:
 `lambda_1(t) = lim_R R^(-1) log E_t|B^int_R(o)| = inf_R R^(-1) log E_t|B^int_R(o)|`.

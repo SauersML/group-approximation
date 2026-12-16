@@ -9,7 +9,9 @@ artifacts:
   - research/artifacts/fpbs/exploration.md
 ---
 
-**OPEN.** For every connected, locally finite, nonamenable transitive graph
+**ESTABLISHED (2026-12-16)** by `fpbs-critical-l2-via-openai`. Hutchcroft's conjecture is a theorem of OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Theorem 1.1. **What this changes for us:** every claim here that assumed the critical l2 bound on nonamenable transitive graphs now holds without a condition. What follows was written before we knew this.
+
+For every connected, locally finite, nonamenable transitive graph
 `G=(V,E)`, the matrix of critical connection probabilities
 
 ```text

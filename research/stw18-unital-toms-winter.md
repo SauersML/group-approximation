@@ -13,7 +13,9 @@ artifacts:
   - research/artifacts/toms-winter-tracial-ultrapower-comparison-2026-09-12.md
 ---
 
-**OPEN.** Let `A` be a unital, simple, separable, nuclear, non-elementary
+**ESTABLISHED (2026-12-16)** by `unital-toms-winter-from-the-general-case`. This is contained in OpenAI, [*Cuntz comparison and Jiang–Su absorption*](https://github.com/openai/math/tree/main/preprints/Cuntz-comparison-and-Jiang-Su-absorption-September-23-2026), 23 September 2026, Theorem 1.1, and it is proved a second time in OpenAI, [*Tracial projection methods and uniform property Gamma*](https://github.com/openai/math/tree/main/preprints/Tracial-projection-methods-and-uniform-property-Gamma-September-23-2026), 23 September 2026. What follows was written before we knew this.
+
+Let `A` be a unital, simple, separable, nuclear, non-elementary
 C*-algebra with strict comparison of positive elements.  Then `A` is Z-stable.
 
 *Marked `root` because it is the unital Toms--Winter conjecture, the form most

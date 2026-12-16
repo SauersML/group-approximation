@@ -2,7 +2,7 @@
 
 B(m, n) is the free Burnside group of rank m ≥ 2 and large odd exponent n. A(m, n) is Adian's torsion-free group: its center is infinite cyclic and the quotient by the center is B(m, n). Both are nonamenable and have no nonabelian free subgroup. We asked of each question below whether B(m, n) or A(m, n) decides it in half a page.
 
-**Result.** Burnside groups decide none of the ten questions completely. They show that one assumption is needed (number 4). Number 2 has a short answer of another kind; we found no earlier one. Numbers 1 and 3 were already answered by others, and number 8 in part. Every question was read in the cited source, on 2026-12-16.
+**Result.** Burnside groups decide none of the ten questions completely. They show that one assumption is needed (number 4). Number 2 has a short answer of another kind; we found no earlier one. Numbers 1 and 3 were already answered by others, and number 8 by OpenAI, in a paper dated 23 September 2026 (added on 2026-12-16; the first version of this note missed it). Every question was read in the cited source, on 2026-12-16.
 
 | | Question | Source | Answer |
 |---|---|---|---|
@@ -13,7 +13,7 @@ B(m, n) is the free Burnside group of rank m ≥ 2 and large odd exponent n. A(m
 | 5 | What is the smallest Tarski number of a group in which all m-generated subgroups are finite? | same paper, Problem 5.6 | Not decided. For m = 1 it is 6. B(m, n) has infinite 2-generated subgroups, so it says nothing for m ≥ 2. |
 | 6 | Is there a sequence of finitely generated nonamenable groups, each a quotient of the one before, with Tarski numbers tending to infinity? | same paper, Problem 4.7 | Not decided. The groups B(m, n) for fixed odd n ≥ 665 all have Tarski number at most 14. |
 | 7 | Is having a nonabelian free subgroup invariant under quasi-isometry? | Farb; same paper, Remark 1.4 | Not decided. B(m, n) and A(m, n) are on the same side. |
-| 8 | Is every unitarisable group amenable? (Dixmier) Are free Burnside groups unitarisable? (Pisier) | Monod–Ozawa, arXiv 0902.4585 | Dixmier's question is not decided. B(m, np) is not unitarisable for odd n ≥ 3 and odd p ≥ 665 (their theorem on Burnside groups). They call this a partial answer to Pisier's question. |
+| 8 | Is every unitarisable group amenable? (Dixmier) Are free Burnside groups unitarisable? (Pisier) | Monod–Ozawa, arXiv 0902.4585 | Dixmier: **yes**, by OpenAI, [*Unitarizability implies amenability for discrete groups*](https://github.com/openai/math/tree/main/preprints/Unitarizability-Implies-Amenability-for-Countable-Groups-September-23-2026), 23 September 2026. Pisier: **no** whenever B(m, n) is not amenable, so for m ≥ 2 and odd n ≥ 665 (Adian). Before that, Monod and Ozawa had proved it for B(m, np) with odd n ≥ 3 and odd p ≥ 665, and called this a partial answer to Pisier's question. |
 | 9 | For which properties P are there uncountably many quasi-isometric, pairwise non-isomorphic groups with P? | Vankov, arXiv 2511.14277 | Not decided for P = "no nonabelian free subgroup". See below. |
 | 10 | Is every left-orderable group without nonabelian free subgroups locally indicable? | Conjecture of Linnell, quoted in arXiv 2006.14048, introduction | Not decided, and A(m, n) cannot help: it is not left-orderable. See below. |
 

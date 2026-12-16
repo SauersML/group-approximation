@@ -9,9 +9,12 @@ distinct_from:
   stw99-problem-lix-simple-k1-injective: that universal question on simple algebras is already refuted; this asks for the refutation inside the strict-comparison class.
 artifacts:
   - research/artifacts/stw18-k1-route-constraint-map-2026-09-11.md
+refuted_by: [stw99-problem-xviii-toms-winter-conjecture]
 ---
 
-**OPEN.** There is a simple, separable, unital, nuclear, non-elementary
+**REFUTED (2026-12-16)** by `stw99-problem-xviii-toms-winter-conjecture`. Such an algebra would be `Z`-stable, by OpenAI, [*Cuntz comparison and Jiang–Su absorption*](https://github.com/openai/math/tree/main/preprints/Cuntz-comparison-and-Jiang-Su-absorption-September-23-2026), 23 September 2026, Theorem 1.1. Jiang proved that unital simple `Z`-stable algebras are `K_1`-injective. What follows was written before we knew this.
+
+There is a simple, separable, unital, nuclear, non-elementary
 C*-algebra `A` with strict comparison of positive elements, with respect to a
 nonempty trace simplex, and a unitary `u in U(A)` with `[u] = 0` in `K_1(A)`
 but `u` not in `U_0(A)`.

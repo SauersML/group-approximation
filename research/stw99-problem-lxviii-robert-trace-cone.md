@@ -11,6 +11,8 @@ artifacts:
   - research/artifacts/stw99-late-band-audit-2026-08-31.md
 ---
 
+**ESTABLISHED (2026-12-16)** by `stw68-trace-cone-via-openai`. The answer is yes, by OpenAI, [*The trace cone classifies Razak–Jacelon stabilizations*](https://github.com/openai/math/tree/main/preprints/The-trace-cone-classifies-Razak-Jacelon-stabilizations-September-25-2026), 25 September 2026. What follows was written before we knew this.
+
 **Problem LXVIII of Schafhauser--Tikuisis--White, arXiv:2506.10902**
 (Robert).  For separable nuclear `A`, does the isomorphism class of
 `A ⊗ W ⊗ K` depend only on the cone of lower semicontinuous tracial

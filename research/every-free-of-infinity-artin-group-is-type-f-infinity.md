@@ -5,6 +5,8 @@ kind: claim
 title: Every Artin group whose Coxeter graph has only finite labels is of type F_infinity
 ---
 
+**ESTABLISHED (2026-12-16)** by `free-of-infinity-type-f-infinity-from-general`. The K(π,1) conjecture is a theorem of OpenAI, [*Harmonic heights and the Artin K(π,1) conjecture*](https://github.com/openai/math/tree/main/preprints/Harmonic-heights-and-the-Artin-K-pi-1-conjecture-September-23-2026), 23 September 2026. What follows was written before we knew this.
+
 For every finite set `S` and Coxeter matrix on `S` with `m_st < ∞` for all `s ≠ t`, the
 Artin group `A_Γ` is of type `F_∞`.
 

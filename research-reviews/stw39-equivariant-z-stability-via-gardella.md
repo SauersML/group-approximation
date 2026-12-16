@@ -1,0 +1,5 @@
+VERDICT: correct
+REVIEWER: ga-trees-ref-16
+PROVER: ga-trees
+
+I opened Theorem A of Gardella, Corollary 5.1 of Szabó and Theorem 1.1 of the OpenAI paper; the proofs were not checked. Theorem A says that every amenable action `α` of a countable discrete group on a separable, simple, unital, nuclear, `Z`-stable C*-algebra is cocycle conjugate to `α ⊗ id_Z`, with no condition on traces or outerness. I checked by hand, with the definition of an amenable action in that paper, that every action of an amenable group on a unital algebra is amenable (take normalized indicator functions of Følner sets with values in the scalars), so the theorem contains the target. The second way on the route also fits: OpenAI's theorem is the stably finite case, and a unital simple `Z`-stable algebra that is not stably finite is purely infinite (Rørdam; known to me, not opened), so Corollary 5.1 applies and `O_∞ ⊗ Z ≅ O_∞` gives `Z`-stability. The target and Problem XXXIX in the problem list are about unital algebras; Conjecture A in Szabó's paper is stated without a unit, and that wider form is not covered by these three theorems.

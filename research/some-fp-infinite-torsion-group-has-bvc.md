@@ -5,6 +5,8 @@ kind: claim
 title: "Some finitely presented infinite torsion group has BVC"
 ---
 
+**Note, 2026-12-16.** Infinite finitely presented torsion groups exist, by OpenAI, [*An infinite finitely presented periodic group*](https://github.com/openai/math/tree/main/preprints/An-infinite-finitely-presented-periodic-group-September-23-2026), 23 September 2026 (`fp-infinite-torsion-group-via-openai`). Whether one of them has BVC is not decided there. The 2-group of the sequel, OpenAI, [*An infinite finitely presented residually finite 2-group*](https://github.com/openai/math/tree/main/preprints/An-infinite-finitely-presented-residually-finite-2-group-October-5-2026), 5 October 2026, has elements of unbounded order, so it does not have BVC, and neither does the group that contains it.
+
 There is a finitely presented infinite torsion group `G` with BVC.
 
 For a torsion group the virtually cyclic subgroups are exactly the finite
@@ -25,8 +27,7 @@ which is Zaremsky Problem 1.11.
 ## Attempts
 
 - **Deferred to Problem 1.11** (lanes z1-11-torsion-build and
-  z1-11-torsion-block).  No finitely presented infinite torsion group is
-  known at all, with or without BVC.  The small-cancellation torsion groups
+  z1-11-torsion-block).  The small-cancellation torsion groups
   with few conjugacy classes are infinitely presented by construction.  They
   are direct limits of strictly increasing chains of normal subgroups
   `N_1 < N_2 < ...` of a finitely generated free group `F`.  Finitely many

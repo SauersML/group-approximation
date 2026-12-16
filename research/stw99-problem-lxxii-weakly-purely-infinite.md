@@ -16,6 +16,8 @@ artifacts:
   - research/artifacts/stw72-essential-pi-quotient-seam-audit-2026-08-30.md
 ---
 
+**Note, 2026-12-16.** By OpenAI, [*Weak pure infiniteness and O-infinity absorption*](https://github.com/openai/math/tree/main/preprints/Weak-pure-infiniteness-and-O-infinity-absorption-September-25-2026), 25 September 2026, purely infinite C*-algebras are strongly purely infinite, without any assumption (Theorem 1.1), and all three notions coincide for exact algebras, in particular for nuclear ones (Theorem 1.2). What stays open is whether weakly purely infinite implies purely infinite for algebras that are not exact.
+
 **Problem LXXII of Schafhauser--Tikuisis--White, arXiv:2506.10902**
 (Kirchberg--Rørdam, Question 9.5 of the AIM paper).  Do weakly purely
 infinite, purely infinite, and strongly purely infinite coincide for all

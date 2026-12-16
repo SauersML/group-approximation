@@ -5,11 +5,13 @@ kind: claim
 title: Every nonamenable transitive graph has the mean-field critical volume tail
 distinct_from:
   fpbs-triangle-condition-gives-mean-field-magnetization: that derives the volume tail from the triangle condition on a given graph; this asserts the tail on every nonamenable transitive graph, with no triangle hypothesis.
-  fpbs-critical-volume-tail-gives-mean-field-susceptibility: that imports the implication from the tail to gamma=1; this is the OPEN universal statement of the tail itself.
+  fpbs-critical-volume-tail-gives-mean-field-susceptibility: that imports the implication from the tail to gamma=1; this is the universal statement of the tail itself.
   fpbs-nonamenability-bounds-critical-connectivity-operator: that is critical l2 boundedness, which implies this tail; this is the half of the l2 conjecture that is a critical exponent statement, and it is not known to imply l2.
 ---
 
-OPEN. Let `G` be a connected, locally finite, transitive, nonamenable graph.
+**ESTABLISHED (2026-12-16)** by `fpbs-critical-volume-tail-from-critical-l2`. It is contained in OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Corollary 1.3, which also gives the lower bound of the same order. What follows was written before we knew this.
+
+Let `G` be a connected, locally finite, transitive, nonamenable graph.
 Then there is `C<infinity` with
 
     P_{p_c}(|K_o| >= n) <= C n^(-1/2)      for every n >= 1.

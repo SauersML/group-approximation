@@ -8,6 +8,8 @@ distinct_from:
   kadison-kaplansky-torsion-free: that is the universal conjecture; this is its negation, the target a counterexample construction must establish.
 ---
 
+**ESTABLISHED (2026-12-16)** by `kadison-kaplansky-counterexample-via-openai`. The example is due to OpenAI, [*A torsion-free counterexample to the Kadison–Kaplansky projection conjecture*](https://github.com/openai/math/tree/main/preprints/A-Torsion-Free-Counterexample-to-the-Kadison-Kaplansky-Projection-Conjecture-September-23-2026), 23 September 2026. **What this changes for us:** the conjecture of Kadison and Kaplansky is false, and so is the trace conjecture for torsion-free groups (`matrix-trace-defect-from-kk-counterexample`). It does not decide the strong Atiyah conjecture: a projection in `C*_r(G)` need not come from a matrix over the group ring. What follows was written before we knew this.
+
 **Target.** There is a countable torsion-free group `G`, necessarily one for
 which Baum--Connes assembly is not surjective, such that `C*_r(G)` contains a
 projection other than `0` and `1`.

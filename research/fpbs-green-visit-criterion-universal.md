@@ -10,7 +10,9 @@ distinct_from:
   fpbs-benjamini-schramm-universal: that is nonuniqueness at some p above p_c; this is a quantitative certificate for it, and no converse is known.
 ---
 
-OPEN. Let `G=Cay(Gamma,S)` be nonamenable, `X_n` the simple random walk
+**ESTABLISHED (2026-12-16)** by `fpbs-green-visit-from-operator-threshold`. It follows from `p_c < p_(2->2)`, a theorem of OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Theorem 1.1. What follows was written before we knew this.
+
+Let `G=Cay(Gamma,S)` be nonamenable, `X_n` the simple random walk
 independent of Bernoulli bond percolation, and `a_n(p)=P_p(e<->X_n)`. Prove
 that some `p>p_c(G)` has
 

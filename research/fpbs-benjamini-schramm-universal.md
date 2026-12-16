@@ -17,7 +17,9 @@ artifacts:
   - research/artifacts/fpbs/exploration-pivotal-projections.md
 ---
 
-**UNIVERSAL GOAL; OPEN.** For every nonamenable finitely generated group
+**ESTABLISHED (2026-12-16)** by `fpbs-benjamini-schramm-via-openai`. This is a theorem of OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Theorem 1.1, for bond percolation on all nonamenable quasi-transitive graphs. **What this changes for us:** the goal of the percolation programme is reached, by a proof from outside. All the classes of groups that we had kept as separate open cases are settled as well. What follows was written before we knew this.
+
+For every nonamenable finitely generated group
 `Gamma` and every finite symmetric generating set `S` not containing the
 identity,
 

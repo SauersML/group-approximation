@@ -5,9 +5,12 @@ kind: claim
 title: Every finitely presented group in which every element has finite order is finite
 distinct_from:
   there-is-a-finitely-presented-infinite-torsion-group: that is the negation of this claim; exactly one of the two holds, and the Problem 1.11 root is established by whichever does.
+refuted_by: [there-is-a-finitely-presented-infinite-torsion-group]
 ---
 
-**OPEN.** If a group `Q` has a finite presentation and every element of `Q`
+**REFUTED (2026-12-16)** by `there-is-a-finitely-presented-infinite-torsion-group`. The counterexample is due to OpenAI, [*An infinite finitely presented periodic group*](https://github.com/openai/math/tree/main/preprints/An-infinite-finitely-presented-periodic-group-September-23-2026), 23 September 2026. **What this changes for us:** the necessary conditions below are correct and hold for that group. What follows was written before we knew this.
+
+If a group `Q` has a finite presentation and every element of `Q`
 has finite order, then `Q` is finite.
 
 This is the nonexistence answer to Zaremsky Problem 1.11

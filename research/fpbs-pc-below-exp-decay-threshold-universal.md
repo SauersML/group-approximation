@@ -11,7 +11,9 @@ artifacts:
   - research/artifacts/fpbs/docs/replica-meet-exp-decay-threshold-2026-09-19.md
 ---
 
-**OPEN.** This is Hutchcroft's Conjecture 2.1 (EJP 2020, arXiv:1904.05804),
+**ESTABLISHED (2026-12-16)** by `fpbs-exp-decay-gap-from-operator-threshold`. Hutchcroft's Conjecture 2.1 is part of OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Corollary 1.3. What follows was written before we knew this.
+
+This is Hutchcroft's Conjecture 2.1 (EJP 2020, arXiv:1904.05804),
 recorded in `fpbs-exp-decay-threshold-facts`. Let `G` be a Cayley graph of a
 finitely generated nonamenable group. Then some `p > p_c(G)` has
 

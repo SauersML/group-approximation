@@ -13,7 +13,9 @@ distinct_from:
   hyperbolic-bcc-finite-wreath-products: that is an established positive theorem, Baum--Connes with coefficients for hyperbolic groups after finite wreath products; this asks for a group whose reduced assembly map with trivial coefficients is not an isomorphism.
 ---
 
-**OPEN.** There is a countable discrete group `G` for which the reduced
+**ESTABLISHED (2026-12-16)** by `baum-connes-counterexample-via-openai`. Surjectivity fails for a group of OpenAI, [*An irrational-trace counterexample to reduced Baum–Connes*](https://github.com/openai/math/tree/main/preprints/An-Irrational-Trace-Counterexample-to-Reduced-Baum-Connes-September-23-2026), 23 September 2026. Injectivity fails, even rationally, for a torsion-free group of OpenAI, [*A torsion-free counterexample to reduced Baum–Connes injectivity*](https://github.com/openai/math/tree/main/preprints/A-Torsion-Free-Counterexample-to-Reduced-Baum-Connes-Injectivity-September-23-2026), 23 September 2026. **What this changes for us:** this root is settled. The routes below that looked for a counterexample of our own are no longer needed for it. Which of the groups studied here satisfy the conjecture is as open as before, for instance `SL_3(Z)`. What follows was written before we knew this.
+
+There is a countable discrete group `G` for which the reduced
 assembly map
 
 ```text
@@ -23,8 +25,7 @@ mu_r : K^G_*(Ebar G) -> K_*(C*_r G)
 is not an isomorphism.
 
 *Marked `root` because it answers a top-level question in its own right.*
-Nobody knows a counterexample to the Baum--Connes conjecture with trivial
-coefficients. Literature context, not imported here:
+Literature context, not imported here:
 - it holds for groups with the Haagerup property (Higson--Kasparov) and for
   hyperbolic groups (Mineyev--Yu, Lafforgue);
 - the version with coefficients fails for Gromov monster groups containing
@@ -34,7 +35,7 @@ coefficients. Literature context, not imported here:
 ## September 20 integration: deductions and exact open interfaces
 
 The [report integration ledger](artifacts/bc-nonhyperlinearity-integration-2026-09-20.md)
-records proofs, dependencies and source checks. **This root remains OPEN:**
+records proofs, dependencies and source checks. **On that day the root was still open:**
 no ordinary reduced assembly kernel or cokernel witness is supplied.
 
 - **Rips double excluded as a negative candidate.**
@@ -76,7 +77,7 @@ Property (T) closes the Higson--Kasparov route for both.
 ## Further general-closure attempt, 2026-09-20
 
 The [complete follow-up proofs](artifacts/Cairn_Baum_Connes_General_Attempt.md)
-are integrated as claims and proof routes. This root remains **OPEN**.
+are integrated as claims and proof routes. On that day the root was still open.
 
 - [Amenable-kernel trace factorization](amenable-kernel-quotient-traces-factor-reduced.md)
   makes every trace on the quotient by the kernel-relation ideal descend

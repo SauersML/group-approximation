@@ -7,7 +7,9 @@ artifacts:
   - research/artifacts/fpbs/critical-cluster-stability.md
 ---
 
-OPEN target IS from Section 6. The normalized, integrated pivotal sensitivity must tend to zero as the parameter interval shrinks. Equivalently lambda(p) tends down to rho as p decreases to pc. Neither universal proof nor counterexample is supplied. This is a stronger sufficient target than merely ruling out saturation at -log rho.
+**ESTABLISHED (2026-12-16)** by `fpbs-integrated-sensitivity-via-lq-two-point`. The two-point function is square summable at some `p > p_c` (`fpbs-lq-threshold-gap-from-operator-threshold`), by the inequality `p_c < p_(2->2)`, a theorem of OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Theorem 1.1. What follows was written before we knew this.
+
+**(IS)** The target of Section 6. The normalized, integrated pivotal sensitivity must tend to zero as the parameter interval shrinks. Equivalently lambda(p) tends down to rho as p decreases to pc. This is a stronger sufficient target than merely ruling out saturation at -log rho.
 
 ## Attempts
 

@@ -12,6 +12,8 @@ distinct_from:
   kaplansky-zero-divisor-conjecture: that is the algebraic domain conjecture for K[G] over all fields; this is the analytic idempotent conjecture in C*_r(G), whose algebraic consequence is the characteristic-zero idempotent conjecture.
 ---
 
+**REFUTED (2026-12-16)** by `kadison-kaplansky-counterexample-exists`. The counterexample is due to OpenAI, [*A torsion-free counterexample to the Kadison–Kaplansky projection conjecture*](https://github.com/openai/math/tree/main/preprints/A-Torsion-Free-Counterexample-to-the-Kadison-Kaplansky-Projection-Conjecture-September-23-2026), 23 September 2026. **What this changes for us:** the classes of groups below for which the statement is proved stay correct; for torsion-free groups in general it is false. What follows was written before we knew this.
+
 **Conjecture (Kadison--Kaplansky).** Let `G` be a countable torsion-free
 group. Then the reduced group C*-algebra `C*_r(G)` contains no projection
 other than `0` and `1`.

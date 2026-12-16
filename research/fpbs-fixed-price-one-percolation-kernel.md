@@ -5,7 +5,9 @@ kind: claim
 title: Every Cayley graph of a nonamenable fixed-price-one group has strict percolation thresholds
 ---
 
-**OPEN.** For every nonamenable finitely generated group Gamma of fixed price one and every finite symmetric generating set S, prove p_c(Cay(Gamma,S))<p_u(Cay(Gamma,S)). No proof route establishing this claim is supplied. The quantitative cost bound becomes 0<=0 under threshold equality and cannot close it.
+**ESTABLISHED (2026-12-16)** by `fpbs-fixed-price-one-kernel-from-the-goal`. `p_c < p_u` holds on every nonamenable Cayley graph, by OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Theorem 1.1. What follows was written before we knew this.
+
+For every nonamenable finitely generated group Gamma of fixed price one and every finite symmetric generating set S, prove p_c(Cay(Gamma,S))<p_u(Cay(Gamma,S)). No proof route establishing this claim is supplied. The quantitative cost bound becomes 0<=0 under threshold equality and cannot close it.
 
 ## Attempts
 

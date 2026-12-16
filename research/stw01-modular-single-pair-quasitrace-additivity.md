@@ -10,7 +10,10 @@ distinct_from:
 artifacts:
   - research/artifacts/stw01-modular-single-pair-test-2026-09-12.md
   - research/artifacts/stw01-universal-order-pair-test-2026-09-12.md
+refuted_by: [some-bounded-2-quasitrace-is-not-a-trace]
 ---
+
+**REFUTED (2026-12-16)** by `some-bounded-2-quasitrace-is-not-a-trace`. This statement would imply that every bounded 2-quasitrace on every C*-algebra is a trace (route `stw01-problem-i-via-modular-single-pair`). That is false, by OpenAI, [*A counterexample to Kaplansky's quasitrace conjecture and failure of tensor-product stable finiteness*](https://github.com/openai/math/tree/main/preprints/A-counterexample-to-Kaplanskys-quasitrace-conjecture-September-23-2026), 23 September 2026, Theorem 1.1. What follows was written before we knew this.
 
 In `Q = C^3 * C^2 = C*(PSL_2(Z))`, the universal unital C*-algebra of a partition of
 unity `e_1, e_2, e_3` and one projection `p`, put `h = e_1 p e_1` and

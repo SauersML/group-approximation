@@ -11,7 +11,9 @@ artifacts:
   - research/artifacts/fpbs/docs/lq-threshold-power-monotonicity-2026-09-17.md
 ---
 
-**OPEN.** Let `G` be a nonamenable Cayley graph and set
+**ESTABLISHED (2026-12-16)** by `fpbs-lq-threshold-gap-from-operator-threshold`. It follows from `p_c < p_(2->2)`, a theorem of OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Theorem 1.1. Even `q = 2` is allowed. **What this changes for us:** the walk rate `lambda(p)` tends to `rho` when `p` decreases to `p_c` (`fpbs-integrated-sensitivity-via-lq-two-point`). What follows was written before we knew this.
+
+Let `G` be a nonamenable Cayley graph and set
 `p_q = sup{p : sum_x tau_p(o,x)^q < infinity}`.
 
 **[Q].** `p_c < p_q` for every `q > 2`.

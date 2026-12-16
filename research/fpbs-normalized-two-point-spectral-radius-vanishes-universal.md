@@ -5,11 +5,13 @@ kind: claim
 title: On every nonamenable transitive graph the l2 norm of the subcritical two-point operator is little-o of the susceptibility
 distinct_from:
   fpbs-nonamenability-bounds-critical-connectivity-operator: that asks for boundedness of the critical operator; this asks only that the subcritical operator norms grow more slowly than the susceptibility, a ratio statement with no rate and no critical-exponent content.
-  fpbs-hutchcroft-l2-gap-criterion: that imports the criterion mixing susceptibility and iota; this is the universal OPEN statement that 1-iota(T_p) tends to zero, with no susceptibility bound.
+  fpbs-hutchcroft-l2-gap-criterion: that imports the criterion mixing susceptibility and iota; this is the universal statement that 1-iota(T_p) tends to zero, with no susceptibility bound.
   fpbs-critical-volume-tail-mean-field-universal: that is the critical exponent half (V) of critical l2; this is the spectral half (S), the only half that fails on amenable graphs.
 ---
 
-OPEN. Let `G` be a connected, locally finite, transitive, nonamenable graph,
+**ESTABLISHED (2026-12-16)** by `fpbs-spectral-spreading-from-critical-l2`. The critical l2 bound is a theorem of OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Theorem 1.1. What follows was written before we knew this.
+
+Let `G` be a connected, locally finite, transitive, nonamenable graph,
 `T_p` its two-point operator and `chi_p=||T_p||_(1->1)`. Then
 
     ||T_p||_(2->2) / chi_p -> 0     as p ↑ p_c,

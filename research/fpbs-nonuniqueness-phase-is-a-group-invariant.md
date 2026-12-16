@@ -10,7 +10,9 @@ artifacts:
   - research/artifacts/fpbs-choi-seo-q12-invariance-2026-09-12.md
 ---
 
-**OPEN.** Let `Gamma` be a finitely generated group. Suppose some finite
+**ESTABLISHED (2026-12-16)** by `fpbs-nonuniqueness-is-a-group-invariant-from-the-goal`. The phase exists exactly for nonamenable groups, by OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Theorem 1.1 and the older theorem of Burton and Keane. **What this changes for us:** Question 1.2 of Choi and Seo has the answer yes. What follows was written before we knew this.
+
+Let `Gamma` be a finitely generated group. Suppose some finite
 symmetric generating set `S`, not containing the identity, has
 `p_c(Cay(Gamma,S)) < p_u(Cay(Gamma,S))`. Then every such generating set does.
 

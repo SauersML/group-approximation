@@ -10,7 +10,9 @@ distinct_from:
   fpbs-hyperbolic-quotient-every-generating-set: that is the every-generating-set class over any hyperbolic quotient; this is the tree-projected subclass, where fibres are cut sets and an exact finite-radius criterion exists.
 ---
 
-**OPEN.** Let `Gamma` be finitely generated with an infinite cyclic normal
+**ESTABLISHED (2026-12-16)** by `fpbs-tree-projected-from-the-goal`. `p_c < p_u` holds on every nonamenable Cayley graph, by OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Theorem 1.1. What follows was written before we knew this.
+
+Let `Gamma` be finitely generated with an infinite cyclic normal
 subgroup `H` such that `Gamma/H ≅ F_n`, `n >= 2`. Let `S` be a finite symmetric
 generating set whose image in `F_n` lies in a free basis, its inverses and `1`.
 Then

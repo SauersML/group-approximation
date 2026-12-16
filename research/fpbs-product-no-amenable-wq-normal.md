@@ -8,7 +8,9 @@ distinct_from:
   fpbs-product-every-generating-set: that is every nonamenable product; this is the case with no infinite amenable wq-normal subgroup, e.g. F_2 x F_2, where the relative-susceptibility reduction does not apply.
 ---
 
-**OPEN.** Let `H` and `K` be infinite finitely generated groups such that
+**ESTABLISHED (2026-12-16)** by `fpbs-products-no-amenable-wq-from-the-goal`. `p_c < p_u` holds on every nonamenable Cayley graph, by OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Theorem 1.1. What follows was written before we knew this.
+
+Let `H` and `K` be infinite finitely generated groups such that
 `G = H x K` has no infinite amenable wq-normal subgroup. Then every Cayley graph
 of `G` has `p_c < p_u`.
 

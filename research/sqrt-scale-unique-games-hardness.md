@@ -9,7 +9,9 @@ distinct_from:
   unique-games-hard-at-completeness-one-half: that is the proved gap with completeness near 1/2; this hypothesis keeps completeness near 1 and asks only for a soundness deficit C sqrt(eta).
 ---
 
-**OPEN.** Write `Gap-UG_k[c, s]` for the promise problem on bipartite unique
+**ESTABLISHED (2026-12-16)** by `sqrt-scale-hardness-from-unique-games`. It is equivalent to the Unique Games Conjecture, which is a theorem of OpenAI, [*The Unique Games Theorem*](https://github.com/openai/math/tree/main/preprints/The-Unique-Games-Theorem-September-23-2026), 23 September 2026. What follows was written before we knew this.
+
+Write `Gap-UG_k[c, s]` for the promise problem on bipartite unique
 games with alphabet `[k]`, given as edge multisets: YES means `val >= c`, NO
 means `val <= s`. The hypothesis is
 

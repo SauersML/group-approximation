@@ -20,7 +20,9 @@ artifacts:
   - experiments/ugc-sqrt-scale-2026-09-17/output.txt
 ---
 
-**OPEN.** Khot's Unique Games Conjecture: for every `0 < eps < 1/2` there is an
+**ESTABLISHED (2026-12-16)** by `unique-games-via-openai`. This is a theorem of OpenAI, [*The Unique Games Theorem*](https://github.com/openai/math/tree/main/preprints/The-Unique-Games-Theorem-September-23-2026), 23 September 2026. **What this changes for us:** the reformulations of the conjecture on this graph hold too: Rich 2-to-1 games, the square-root scale, the smooth pairing designs. The small-set expansion hypothesis and the Rich 2-to-1 conjecture with perfect completeness do not follow from it. What follows was written before we knew this.
+
+Khot's Unique Games Conjecture: for every `0 < eps < 1/2` there is an
 alphabet size `K = K(eps)` such that, given a two-prover one-round game
 whose every constraint is a permutation of a `K`-letter alphabet, it is
 NP-hard to distinguish

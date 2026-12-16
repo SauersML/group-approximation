@@ -10,7 +10,9 @@ artifacts:
   - research/artifacts/fpbs/docs/ps-averaged-tilt-relative-susceptibility.md
 ---
 
-**OPEN.** For every nonamenable finitely generated group `Gamma` having an
+**ESTABLISHED (2026-12-16)** by `fpbs-relative-subcriticality-from-operator-bound`. It follows from `p_c < p_(2->2)`, a theorem of OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Theorem 1.1, and holds for every infinite amenable subgroup. What follows was written before we knew this.
+
+For every nonamenable finitely generated group `Gamma` having an
 infinite amenable wq-normal subgroup `H`, and every finite symmetric generating
 set `S`, there is `p > p_c(Cay(Gamma,S))` with
 

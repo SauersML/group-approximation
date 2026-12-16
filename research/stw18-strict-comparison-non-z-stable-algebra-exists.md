@@ -8,9 +8,12 @@ distinct_from:
   stw99-problem-xviii-toms-winter-conjecture: that is the universal positive assertion of STW Problem XVIII; this is its negation, recorded as its own root so that counterexample routes have a target.
 artifacts:
   - research/artifacts/stw18-k1-route-constraint-map-2026-09-11.md
+refuted_by: [stw99-problem-xviii-toms-winter-conjecture]
 ---
 
-**OPEN.** There is a simple, separable, nuclear, non-elementary C*-algebra
+**REFUTED (2026-12-16)** by `stw99-problem-xviii-toms-winter-conjecture`. There is no such algebra, by OpenAI, [*Cuntz comparison and Jiang–Su absorption*](https://github.com/openai/math/tree/main/preprints/Cuntz-comparison-and-Jiang-Su-absorption-September-23-2026), 23 September 2026, Theorem 1.1. What follows was written before we knew this.
+
+There is a simple, separable, nuclear, non-elementary C*-algebra
 `A` with strict comparison of positive elements, with respect to a nonempty
 quasitrace simplex, such that `A` is not isomorphic to `A tensor Z`.
 

@@ -8,6 +8,8 @@ distinct_from:
   every-type-fn-group-embeds-in-a-type-fn-plus-1-group: that is the homotopical first part of Zaremsky Problem 1.1; this is its homological form, equivalent through Fournier-Facio--Zaremsky Theorem A
 ---
 
+**ESTABLISHED (2026-12-16)** by `rp-fp-n-hosts-from-type-fn-plus-1-hosts`. One group of type `F_∞` contains every finitely generated recursively presented group, by OpenAI, [*A universal group of type F∞*](https://github.com/openai/math/tree/main/preprints/A-universal-group-of-type-F-infinity-September-23-2026), 23 September 2026. This group is finitely presented and of type `FP_n` for every `n`. What follows was written before we knew this.
+
 For every finite `n >= 1` and every finitely generated recursively presented
 group `Q` there is a recursively presented group `H_n` of type `FP_n`
 containing a copy of `Q`.

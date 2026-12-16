@@ -10,7 +10,9 @@ distinct_from:
   fpbs-fixed-price-one-percolation-kernel: that is the whole fixed-price-one class; this is the subclass certified by a nonzero higher l2-Betti number, which gives a nonvanishing invariant to compress onto the infinite cluster.
 ---
 
-**OPEN.** Let `Gamma` be an infinite finitely generated group with
+**ESTABLISHED (2026-12-16)** by `fpbs-positive-l2-betti-from-the-goal`. `p_c < p_u` holds on every nonamenable Cayley graph, by OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Theorem 1.1. What follows was written before we knew this.
+
+Let `Gamma` be an infinite finitely generated group with
 `beta_k^(2)(Gamma) > 0` for some `k >= 2`. Then every locally finite Cayley
 graph of `Gamma` has `p_c < p_u`.
 

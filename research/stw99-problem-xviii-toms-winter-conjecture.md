@@ -4,7 +4,6 @@ id: stw99-problem-xviii-toms-winter-conjecture
 kind: claim
 title: Strict comparison forces Jiang--Su stability (STW Problem XVIII, Toms--Winter)
 root: true
-refuted_by: [stw18-strict-comparison-non-z-stable-algebra-exists]
 distinct_from:
   stw99-problem-xix-uniform-gamma-stably-finite-nuclear: that asks whether every stably finite algebra in the class has uniform property Gamma; uniform Gamma together with strict comparison is a sufficient route to this problem, but the two assertions are not equivalent.
   stw99-problem-xxv-unique-trace-sr1-z-stable: that assumes unique trace and stable rank one instead of strict comparison.
@@ -13,6 +12,8 @@ artifacts:
   - research/artifacts/stw99-ranks-divisibility-cluster-2026-08-30.md
   - research/artifacts/stw18-23-26-finite-tracial-boundary-audit-2026-08-30.md
 ---
+
+**ESTABLISHED (2026-12-16)** by `toms-winter-via-openai`. This is a theorem of OpenAI, [*Cuntz comparison and Jiang–Su absorption*](https://github.com/openai/math/tree/main/preprints/Cuntz-comparison-and-Jiang-Su-absorption-September-23-2026), 23 September 2026, Theorem 1.1. **What this changes for us:** for simple separable nuclear non-elementary C*-algebras strict comparison, `Z`-stability and finite nuclear dimension are equivalent. Counterexample routes to this problem are closed. What follows was written before we knew this.
 
 **Problem XVIII of Schafhauser--Tikuisis--White, _Nuclear C*-algebras:
 99 problems_, arXiv:2506.10902.**  Let `A` be a simple, separable, nuclear,
@@ -23,7 +24,7 @@ A ~= A tensor Z?
 ```
 
 This is the remaining strict-comparison-to-Jiang--Su-stability direction of
-the Toms--Winter conjecture.  It remains open in this generality.
+the Toms--Winter conjecture.
 
 ## Attempts and established boundaries
 

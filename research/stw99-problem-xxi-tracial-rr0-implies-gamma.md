@@ -5,10 +5,12 @@ kind: claim
 title: Real rank zero of the tracial ultrapower forces uniform property Gamma (STW Problem XXI)
 root: true
 distinct_from:
-  stw99-problem-xix-uniform-gamma-stably-finite-nuclear: that universal assertion is refuted by Toms's AH counterexample; this asks for uniform Gamma under the additional hypothesis that the uniform tracial ultrapower has real rank zero, which remains open, mirroring the role of small projections in Connes' proof that injective II_1 factors have property Gamma.
+  stw99-problem-xix-uniform-gamma-stably-finite-nuclear: that universal assertion is refuted by Toms's AH counterexample; this asks for uniform Gamma under the additional hypothesis that the uniform tracial ultrapower has real rank zero, which is now a theorem, mirroring the role of small projections in Connes' proof that injective II_1 factors have property Gamma.
 artifacts:
   - research/artifacts/stw99-xix-xx-uniform-gamma-recon-2026-08-30.md
 ---
+
+**ESTABLISHED (2026-12-16)** by `stw21-tracial-rr0-gives-gamma-via-openai`. The answer is yes, by OpenAI, [*Tracial projection methods and uniform property Gamma*](https://github.com/openai/math/tree/main/preprints/Tracial-projection-methods-and-uniform-property-Gamma-September-23-2026), 23 September 2026. **What this changes for us:** Toms's algebra without uniform Gamma does not satisfy the hypothesis: its tracial ultrapower does not have real rank zero. What follows was written before we knew this.
 
 **Problem XXI of Schafhauser--Tikuisis--White, arXiv:2506.10902.**  Let
 `A` be unital simple separable nuclear non-elementary stably finite with

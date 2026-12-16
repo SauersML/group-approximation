@@ -11,7 +11,10 @@ artifacts:
   - research/artifacts/stw01-universal-order-pair-test-2026-09-12.md
   - research/artifacts/stw01-order-pair-rescaling-2026-09-12.md
   - research/artifacts/stw01-order-pair-klein-symmetrization-2026-09-16.md
+refuted_by: [some-bounded-2-quasitrace-is-not-a-trace]
 ---
+
+**REFUTED (2026-12-16)** by `some-bounded-2-quasitrace-is-not-a-trace`. This statement would imply that every bounded 2-quasitrace on every C*-algebra is a trace (route `stw01-problem-i-via-universal-order-pair`). That is false, by OpenAI, [*A counterexample to Kaplansky's quasitrace conjecture and failure of tensor-product stable finiteness*](https://github.com/openai/math/tree/main/preprints/A-counterexample-to-Kaplanskys-quasitrace-conjecture-September-23-2026), 23 September 2026, Theorem 1.1. What follows was written before we knew this.
 
 Let `U` be the universal unital C*-algebra of two elements `h_0, k_0` with
 

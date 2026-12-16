@@ -10,7 +10,9 @@ distinct_from:
   fpbs-normally-coamenable-class-nonuniqueness: that class only requires infinite normal subgroups to be co-amenable and contains simple nonamenable groups, Burger–Mozes groups and higher-rank lattices; this class requires every infinite subgroup to be co-amenable, is a proper subclass of it, is periodic, and excludes all of those.
 ---
 
-**OPEN.** Let `Gamma` be a finitely generated nonamenable group in which every
+**ESTABLISHED (2026-12-16)** by `fpbs-all-subgroups-co-amenable-from-the-goal`. `p_c < p_u` holds on every nonamenable Cayley graph, by OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Theorem 1.1. What follows was written before we knew this.
+
+Let `Gamma` be a finitely generated nonamenable group in which every
 infinite subgroup `I` is co-amenable, meaning there is a `Gamma`-invariant mean
 on `ℓ^∞(I\Gamma)`. Then for every finite symmetric generating set `S`,
 

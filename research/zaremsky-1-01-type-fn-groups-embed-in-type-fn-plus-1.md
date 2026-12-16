@@ -11,6 +11,8 @@ distinct_from:
   some-finitely-presented-group-embeds-in-no-f-infinity-group: that is the negative answer to the second part only; this is the question, established only when both parts are answered
 ---
 
+**ANSWERED (2026-12-16): yes to both parts,** by `zaremsky-1-01-by-yes`. One group of type `F_∞` contains every finitely presented group, by OpenAI, [*A universal group of type F∞*](https://github.com/openai/math/tree/main/preprints/A-universal-group-of-type-F-infinity-September-23-2026), 23 September 2026 (`fp-groups-in-one-f-infinity-group-via-openai`). What follows was written before we knew this.
+
 M. C. B. Zaremsky, *Some open problems* (version of July 12, 2026,
 https://zaremsky.github.io/open_problems.pdf), Section 1, Problem 1, verbatim:
 "Does every group of type F_n embed in a group of type F_{n+1}, for n ≥ 2?
@@ -61,7 +63,7 @@ Question 1.3 of Fournier-Facio--Zaremsky, arXiv:2607.21727v1 (23 July 2026):
 "Does every finitely generated recursively presented group embed in a group of
 type F_3? In a group of type F_∞?"
 
-**Status.** Open. Fournier-Facio--Zaremsky, arXiv:2607.21727v1, Introduction:
+**Status before that.** Fournier-Facio--Zaremsky, arXiv:2607.21727v1, Introduction:
 "A fundamental open question (see [Bes], Q 8.7, [KM], 21.146, [Zar], 1.1, and
 the comments to [Ago]) is whether the theorems of Higman and Leary admit
 higher-dimensional analogues." Here [Bes] is Bestvina's *Questions in

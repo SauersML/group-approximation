@@ -10,9 +10,12 @@ distinct_from:
   stw23-rank-problem-counterexample-exists: that asks for one unrealized rank with no comparison hypothesis; this demands strict comparison, and forces failure of even approximate rank density.
 artifacts:
   - research/artifacts/toms-winter-rank-density-firewall-2026-09-11.md
+refuted_by: [stw99-problem-xviii-toms-winter-conjecture]
 ---
 
-**OPEN.** There is a unital, simple, separable, nuclear, non-elementary,
+**REFUTED (2026-12-16)** by `stw99-problem-xviii-toms-winter-conjecture`. Such an algebra would be `Z`-stable, by OpenAI, [*Cuntz comparison and Jiang–Su absorption*](https://github.com/openai/math/tree/main/preprints/Cuntz-comparison-and-Jiang-Su-absorption-September-23-2026), 23 September 2026, Theorem 1.1, and `Z`-stable algebras are pure (Rørdam). What follows was written before we knew this.
+
+There is a unital, simple, separable, nuclear, non-elementary,
 stably finite C-star algebra `A` with strict comparison of positive elements,
 with respect to its nonempty trace simplex, whose Cuntz semigroup is not almost
 divisible, so that `A` is not pure.

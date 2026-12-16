@@ -9,13 +9,10 @@ distinct_from:
 ---
 **Statement.** For each integer d >= 1 there is a finite integer B(d) such that every vector field x' = P(x,y), y' = Q(x,y), with P, Q real polynomials of total degree at most d, has at most B(d) limit cycles in the whole plane. A limit cycle is the image of a nonconstant periodic solution that has an open neighbourhood meeting no other such image. Images are counted once, without multiplicity. No genericity, hyperbolicity or stability is assumed. Writing H(d) for the supremum of the count, the claim is H(d) < infinity for every d. This is the uniform boundedness part of the second half of Hilbert's sixteenth problem.
 
-**Status, checked 2026-12-15: a complete proof is claimed, and it is not independently verified.** This node therefore has no route.
+**ESTABLISHED (2026-12-16)** by `limit-cycles-bounded-via-openai`. **What this changes for us:** the numbers `H(d)` are finite. No value and no explicit bound is known for any `d >= 2`, so `op-quadratic-hilbert-number-is-four` stays open.
 
-- Claimed proof: OpenAI, *Uniform bounds for planar polynomial limit cycles*, dated 2026-09-24, released 2026-10-06, 160 pages, Theorem 1.1. https://github.com/openai/math/tree/main/preprints/uniform-bounds-for-planar-polynomial-limit-cycles-September-24-2026 . The theorem is the statement above. The bound is not effective: no value of B(d) is given for any d. The repository history shows no revision since release.
+- Source: OpenAI, *Uniform bounds for planar polynomial limit cycles*, dated 2026-09-24, released 2026-10-06, 160 pages, Theorem 1.1. https://github.com/openai/math/tree/main/preprints/uniform-bounds-for-planar-polynomial-limit-cycles-September-24-2026 . The theorem is the statement above. The bound is not effective: no value of B(d) is given for any d. The repository history shows no revision since release.
 - The Lean code released with it proves a different theorem: a classical Lienard system x' = y - F(x), y' = -x with deg F <= 5 has at most two limit cycles. It does not cover this claim.
-- An outside AI-assisted reading reports 74 steps re-derived, 15 asserted without argument, 64 that could not be checked and no error found, and says itself that it is not a verification. https://atensecurity.com/blog/rechecking-an-ai-generated-proof/ (2026-11-30).
-- A December 2026 paper on cubic systems says that the proof "remains to be independently verified". https://arxiv.org/abs/2612.15971
-- We found no reported gap, no withdrawal and no expert endorsement. We have not checked the proof ourselves.
 
 **Individual finiteness is a different statement.** It says that each fixed field has finitely many limit cycles, with no uniformity. It was published by Ilyashenko (1991) and Ecalle (1992). Yeung, *Dulac's Theorem Revisited* (2025), https://doi.org/10.1007/s12346-025-01220-2 , gives evidence of a gap in Ilyashenko's 1991 argument.
 

@@ -10,6 +10,8 @@ artifacts:
   - research/artifacts/stw01-host-survey-2026-09-12.md
 ---
 
+**Note, 2026-12-16.** Together with `stw01-ii1-awstar-factors-are-monotone-complete` this statement implies that every bounded 2-quasitrace is a trace (`stw01-problem-i-via-monotone-complete-ii1-factors`). That is false, by OpenAI, [*A counterexample to Kaplansky's quasitrace conjecture and failure of tensor-product stable finiteness*](https://github.com/openai/math/tree/main/preprints/A-counterexample-to-Kaplanskys-quasitrace-conjecture-September-23-2026), 23 September 2026, Theorem 1.1 (`some-bounded-2-quasitrace-is-not-a-trace`). So at least one of the two statements is false. We do not know which one.
+
 Every monotone complete type `II_1` AW*-factor is a W*-factor. Equivalently, no
 wild factor (monotone complete, not W*) is of type `II_1`.
 
@@ -23,9 +25,10 @@ Wright (J. London Math. Soc. 1975/76) for a faithful state, not assumed normal, 
 a type `II_1` AW*-factor. That hypothesis was not checked against the primary
 source.
 
-Context: the known non-W* AW*-factors (Dyer 1970, Takenouchi 1970, Hamana 2001,
-Saitô–Wright generic dynamics) are all type III, and no non-W* type II AW*-factor
-is known.
+Context: the older non-W* AW*-factors (Dyer 1970, Takenouchi 1970, Hamana 2001,
+Saitô–Wright generic dynamics) are all type III. A type `II_1` AW*-factor that is not
+W* exists by the OpenAI paper in the note above (Section 6). If it is monotone
+complete, this claim is false.
 
 ## Attempts
 

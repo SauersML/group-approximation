@@ -9,7 +9,9 @@ distinct_from:
   fpbs-relative-threshold-commensurability-invariant: that kills relative-gap routes on groups whose infinite subgroups all have finite index; this class is larger and still allows non-normal infinite-index subgroups.
 ---
 
-**OPEN.** Let `Gamma` be a finitely generated nonamenable group such that for
+**ESTABLISHED (2026-12-16)** by `fpbs-normally-coamenable-class-from-the-goal`. `p_c < p_u` holds on every nonamenable Cayley graph, by OpenAI, [*Nonuniqueness of percolation on nonamenable quasi-transitive graphs*](https://github.com/openai/math/tree/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026), 24 September 2026, Theorem 1.1. What follows was written before we knew this.
+
+Let `Gamma` be a finitely generated nonamenable group such that for
 every infinite normal subgroup `N` of `Gamma`, the quotient `Gamma/N` is
 amenable. Then for every finite symmetric generating set `S`,
 

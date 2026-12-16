@@ -6,7 +6,10 @@ title: "Some group of type F_n (n >= 2) embeds in no group of type F_{n+1}, henc
 distinct_from:
   some-finitely-presented-group-embeds-in-no-f-infinity-group: that forbids only F_infinity hosts and is weaker; this forbids F_{n+1} hosts for some n, which implies it but is not implied by it
   every-type-fn-group-embeds-in-a-type-fn-plus-1-group: that is the affirmative first part of Problem 1.1; this is its negation
+refuted_by: [every-type-fn-group-embeds-in-a-type-fn-plus-1-group]
 ---
+
+**REFUTED (2026-12-16)** by `every-type-fn-group-embeds-in-a-type-fn-plus-1-group`. One group of type `F_∞` contains every finitely presented group, by OpenAI, [*A universal group of type F∞*](https://github.com/openai/math/tree/main/preprints/A-universal-group-of-type-F-infinity-September-23-2026), 23 September 2026. What follows was written before we knew this.
 
 There are `n >= 2` and a group `G` of type `F_n` such that no group of type
 `F_{n+1}` contains a copy of `G`. Every group of type `F_∞` is of type
