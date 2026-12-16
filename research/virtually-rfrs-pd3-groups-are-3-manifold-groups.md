@@ -14,7 +14,7 @@ finite rationally solvable), for example a virtually special one. Then `G` is th
 **What changed on 2026-12-16.** The first version of this page assumed that `G` is finitely presented, and it used the vanishing of the first L2-Betti number from hexagon:2611.01043, a preprint written by AI systems that is not refereed
 and builds on OpenAI's *The Singer conjecture in dimension four*. Neither is needed now. The new proof goes through finiteness of subgroups: by
 `pd3-groups-in-division-rings-are-almost-coherent` every finitely generated subgroup of an RFRS Poincare duality group of dimension 3 is of type `FP`. By a theorem on coherent RFRS groups (arXiv:2603.16763, Theorem 3.5) the second L2-Betti number is then 0, and by duality the first is 0 too. Then Kielak's
-fibring theorem applies. A second, independent route to the vanishing is `pdn-groups-have-zero-first-l2-betti-number`. It covers all duality groups of dimension at least 3 and rests on OpenAI's proof. There is also an independent second route to the vanishing: `pdn-groups-have-zero-first-l2-betti-number`, for all duality groups of dimension at least 3, which rests on OpenAI's proof.
+fibring theorem applies. A second, independent route to the vanishing is `pdn-groups-have-zero-first-l2-betti-number`. It covers all duality groups of dimension at least 3 and rests on OpenAI's proof.
 
 **Other cases that were known before, by other methods.**
 - *Hyperbolic groups:* `torsion-free-cannon-conjecture-holds` and Bestvina--Mess.
