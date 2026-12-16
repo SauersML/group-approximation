@@ -9,6 +9,10 @@ distinct_from:
   integral-group-ring-eigenvalues-are-galois-balanced: "That is the refuted statement for matrices over group rings."
 ---
 
+For unimodular random trees Salez proved that every atom of the average spectral measure is a totally real algebraic integer ([arXiv:1609.09374](https://arxiv.org/abs/1609.09374), the corollary "Algebraicity"). For a Cayley graph the atoms are exactly the eigenvalues. For Cayley graphs that are not trees the statement fails: 1/2 can be an eigenvalue.
+
+**How far this is from known work.** For 1/2 it is a little more than a page from the papers on which it rests: OpenAI's *A Counterexample to the Group-Ring Determinant Conjecture*, and the theorem that direct finiteness of group rings fails in characteristic `p` (OpenAI; Jaikin-Zapirain; Mghirbi and Douglas). See "Credit" below.
+
 **In plain words.** A network has notes: the eigenvalues of its table of neighbours, like the tones of a drum. No finite network has the note 1/2, because twice the table minus the identity is a table of whole numbers with an odd determinant, and an odd number is not zero. Some infinite network in which all places look alike has the note 1/2. So no finite network, however large, sounds like it.
 
 **Setting.** The adjacency operator `A` of a graph with bounded degree acts on `l^2` of the vertices by `(A f)(v) = sum of f(w) over the neighbours w of v`. An *eigenvalue* of the graph is a real `x` with `A f = x f` for some nonzero `f` in `l^2`. For a finite symmetric subset `S` of a group `Gamma` with `1` not in `S`, `Cay(Gamma,S)` is the graph with vertex set `Gamma` and edges `{v, sv}`, `s` in `S`. It is simple, regular of degree `|S|`, and connected if `S` generates `Gamma`. A real algebraic number is *totally real* if all its conjugates are real; it is an *algebraic integer* if it is a root of a monic polynomial with integer coefficients.
@@ -30,7 +34,7 @@ In particular `1/p` is not an eigenvalue.
 - C. Bordenave, *Spectrum of random graphs* (lecture notes, 2016), after Corollary 2.6: "Even for Cayley graphs, it is an open problem to prove whether the statement of Corollary 2.6 holds for all" unimodular laws. "A negative answer would disprove the conjecture that all unimodular graphs are sofic."
 - J. Salez, *Spectral atoms of unimodular random trees*, https://arxiv.org/abs/1609.09374, after the corollary on algebraicity: "Whether the conclusion extends to all unimodular networks -- and, in particular, to Cayley graphs of finitely generated groups -- remains an open problem." The conclusion is that all atoms are totally real algebraic integers.
 
-Theorem 1 answers both: no, already for Cayley graphs. Abert, Thom and Virag write that their corollary "may prove to be useful in finding a unimodular random rooted graph (or even a Cayley graph) that is not sofic". Here the order of events was the other way round: groups that are not sofic came first, and the note was found with their help.
+For trees the conclusion holds, by the corollary of Salez. (It also follows from the theorem that unimodular random trees are limits of finite graphs, as Salez notes; Elek; Benjamini, Lyons and Schramm.) Theorem 1 shows that it does not extend to all Cayley graphs, and so not to all unimodular laws. Abert, Thom and Virag write that their corollary "may prove to be useful in finding a unimodular random rooted graph (or even a Cayley graph) that is not sofic". Here the order of events was the other way round: groups that are not sofic came first, and the note was found with their help.
 
 **What stays true for every network.** Tree entropy, which for limits of finite graphs is the growth rate of the number of spanning trees, is never negative for infinite unimodular networks with finite expected log-degree (R. Lyons, https://arxiv.org/abs/0712.3035, the theorem on nonnegativity). So `log det(D - A) >= 0` survives. For `2A - 1` the average of `log|2x - 1|` over the spectrum is at least 0 in every finite graph, and minus infinity here, because of the kernel. Whether the determinant without the kernel falls below 1 is not decided here.
 
@@ -42,3 +46,7 @@ Theorem 1 answers both: no, already for Cayley graphs. Abert, Thom and Virag wri
 - No explicit `S` and no value of `theta`: they depend on the elements `a, b` with `ab = 1 != ba`.
 - Nothing for groups without elements of finite order; the group here has many.
 - No transcendental eigenvalue. That none exists is Conjecture 4.14 of Dodziuk, Linnell, Mathai, Schick and Yates, https://arxiv.org/abs/math/0107049, and it is open (`every-group-ring-eigenvalue-is-algebraic`).
+
+## Attempts
+
+**Earlier wording (changed on 2026-12-16).** This page first opened with the paragraph "In plain words", and gave the answer to the two printed questions as: "Theorem 1 answers both: no, already for Cayley graphs." That is correct, but it did not say in the same place that Salez had proved the statement for trees. The theorems and proofs are unchanged. The new wording was compared with the text of Salez's paper by the author of this page; the reviewer has not read it. A note on the word "atom": for a random tree Salez's corollary speaks about the average of the spectral measures at the root, and not about every eigenvalue of every single tree.
