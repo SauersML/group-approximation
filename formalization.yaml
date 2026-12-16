@@ -1,0 +1,129 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    Higman-type groups on five or more generators are sofic: the cyclic amalgams of BS(1,m) for
+    m >= 2 and k >= 5
+  description: >-
+    For k >= 5 and m >= 2 the group with generators a_1, ..., a_k and relations
+    a_i^(-1) a_(i+1) a_i = a_(i+1)^m, with i modulo k, is sofic, and so is its extension by the
+    rotation a_i -> a_(i+1). For m = 2 these are Higman's groups with k generators. Kassabov,
+    Kuperberg and Riley (2019) write that they do not know whether these groups are sofic for
+    k >= 4. The theorem answers this for k >= 5; the case k = 4, which contains Higman's own
+    group, stays open.
+    The proof writes down finite sets with permutations on which the relations hold at almost
+    every point and every nontrivial word moves almost every point. Odometers on a circle of
+    digits model BS(1,m); they are stacked along common generators; an extra coordinate with
+    values in a finite symmetric group records reduced words in a free group and separates
+    elements. The cycle is cut at a_1 and a_3. On both sides these two generators act like a
+    lamplighter on a circle, with the same stabilizers at all points, and so the two sides can be
+    glued. The argument uses finite sets, free groups and counting, and the formal proof uses
+    Mathlib and Lean's three standard axioms only. The text of this submission, this abstract
+    included, was written by Claude (Anthropic).
+  # People only. Never list an AI model, agent or tool in these two fields.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.GR]
+  msc2020: ["20F05", "20E06", "20B07"]
+
+sources:
+  - title: The cyclic amalgams of BS(1,m) on five or more generators act on explicit finite sets that show they are sofic
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: Claude (Anthropic)
+        role: >-
+          AI system that found the argument, wrote the Lean proof, the metadata and all text, under
+          the author's direction
+    note: >-
+      The written proof is in the public repository SauersML/group-approximation, file
+      research/higman-type-groups-have-explicit-finite-models-proof.md (commit f559cbbe64, 15
+      December 2026). An earlier proof in the same repository, file
+      research/higman-groups-on-five-or-more-generators-are-sofic.md (commit b3530ec1b), covers all
+      nonzero exponents by a theorem on amalgams; the cut of the cycle at a_1 and a_3 and a wreath
+      product with a_3 as its lamps are taken from it. On 15 December 2026 the arXiv abstracts that
+      contain both "Higman" and "sofic", the papers citing the source below according to
+      Semantic Scholar, and the web were searched, and no earlier proof was found. A search can miss work, and this is not a
+      certification of priority.
+
+  - title: Soficity and variations on Higman's group
+    authors: [Martin Kassabov, Vivian Kuperberg, Tim Riley]
+    year: 2019
+    type: paper
+    id: https://arxiv.org/abs/1712.07191
+    location: >-
+      arXiv version 1, Section 6.3, page 21 (the sentence), Section 1 (the groups) and
+      Proposition 2.2 (soficity); J. Comb. Algebra 3 (2019), no. 1, 41-70
+    relationship: background
+    note: >-
+      "We do not know whether Hig_k(BS(1,m)) is sofic for k >= 4." This is a remark in the text and
+      not a numbered problem. The proof does not use the paper's results.
+
+  - title: A finitely generated infinite simple group
+    authors: [Graham Higman]
+    year: 1951
+    type: paper
+    id: https://doi.org/10.1112/jlms/s1-26.1.61
+    location: J. London Math. Soc. 26 (1951), 61-64
+    relationship: background
+    note: Introduces the groups for m = 2. Not used in the proof.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    HigmanSofic/Challenge.lean states soficity of both groups for k >= 5 and m >= 2 with their
+    definitions, and HigmanSofic/Solution.lean proves it from the other modules of the package. The
+    case k = 4 and negative m are not treated.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: HigmanSofic.main_result
+      file: HigmanSofic/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-higman-five.json
+
+automation:
+  methods:
+    - method: agent
+      models: [Claude (Anthropic)]
+      framework: Claude Code
+      tool_setup: >-
+        Claude Code agents working in a shared repository; Lean was compiled on GitHub Actions
+  notes: >-
+    The author directed the work. Claude found the argument and wrote the Lean development, the
+    metadata and all text.
+
+fidelity:
+  divergences: >-
+    The paper asks for almost multiplicativity only when g, h and gh lie in the finite set; the
+    definition here asks for it for all g and h in the finite set. This is formally stronger, and it
+    is equivalent after enlarging the set. The paper's sentence is about k >= 4; the theorem covers
+    k >= 5 only.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Two separate AI agents checked the written proof and found it correct up to wording, and a third
+    compared the formal statement with the paper and found it faithful. No human expert has reviewed
+    this work.
+
+alignment:
+  namespace: HigmanSofic
+  statements:
+    - source: Kassabov, Kuperberg and Riley, arXiv:1712.07191v1, Section 6.3, page 21
+      lean: HigmanSofic.main_result
+      module: HigmanSofic.Challenge
+      status: proved
+      note: >-
+        Answers the printed sentence for every k >= 5 and m >= 2. It says nothing about k = 4.
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib. The groups for m = 2 are Graham Higman's; the question and the general
+  family are from Kassabov, Kuperberg and Riley.
