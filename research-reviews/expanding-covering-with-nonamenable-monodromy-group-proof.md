@@ -1,4 +1,54 @@
 VERDICT: correct
+REVIEWER: ga-cite-exist-ref-38
+PROVER: ga-cite-exist
+
+(The first line of this reader was "correct after repairs": "The theorem and its proof are correct and need no repair. The statement page needs one.")
+
+The theorem and its proof are correct and need no repair. The statement page needs one: its first "open" question is already answered by `M`.
+
+**Checked by hand, line by line**
+- **Section 1:** `m` and `n` are homomorphisms; (1) and (2) hold.
+- **Section 2:** `2j-1 <= k` survives merging and cancelling. Regularity matches Definition 2.18.
+- **Section 3:** `z` exists in all three cases. `[(124),(135)] = (123)` holds for left actions. Behind every `i_j` some entry is 1, so (3) holds for all of `G`.
+- **Section 4:** The `R(z,i)` identity, perpendicularity, commutation and constants are right. `B`, `p` and `C` depend only on `G`. On functions of the second letter, unsmoothed, the averaged bound is exactly `b^2/5`.
+- **Section 5:** Step `k` uses the action through `g_[u_(k-1)]`, and `(g_[i])_[u] = g_[ui]` fits. The sum is `2CE/0.3 < 7CE`, uniform in the level. The `s_[u_k]` are distinct.
+- **Section 6:** Both cited results say what is used. A loop with image `g` acts on the fibre as `g`.
+- **"Which spaces are these?":** True. If small loops contract, `f` lifts to a homeomorphism of the universal cover. Counting points of `f^(-n)(point)` in a ball then gives polynomial growth.
+- **Quotations:** The Nekrashevych–Pilgrim–Thurston sentence, "well-known open question" and Corollary 5.10 are accurate.
+
+**Attempts to break it**
+- **One marked place of each kind:** the average has weight 1/25, so the bound is only `a + d(i,0) <= 1.43 b`. The line "< 0.7 b" fails.
+- **One place of kind 0, many of the others:** still no gain, as it should be for amenable bounded-automata groups.
+- **Finite groups:** (3) and "the `s_[u_k]` are different" fail.
+- **Solvable `H`:** the iterated commutators die.
+- **Known theorems:** no conflict with the absence of free subgroups. Conformal dimension at least 2 is compatible with topological dimension 1.
+
+**Error: "What stays open"**
+
+`M` itself has topological dimension 1, and `M x circle` gives dimension 2. Replacement text:
+
+> `M` has topological dimension 1. Points of `M` are left-infinite words `...x_2 x_1` up to equivalence. A nontrivial left-infinite path of sections is `m(q)` all the way, or `m(q)` up to some point, then possibly one element of `K`, then 1. So different tiles of level `n` meet only in the image `D_n` of the words whose letters `x_j`, `j >= n+2`, all have kind 0. On these words equivalence is the orbit relation of a continuous action of the finite group `H`, so `D_n` is compact and zero-dimensional. The complement of the level-`n` tiles that miss a point is a small neighbourhood of it with boundary in `D_n`. So `dim M <= 1`, and `M` is connected with more than one point. The map `f x (z -> z^2)` on `M x circle` gives dimension 2, since its group maps onto `G`. Open: how small can the degree be? Can the conformal dimension be exactly 2?
+
+**Smaller points on the statement page**
+- `STATUSLINE` is an unfilled placeholder.
+- "The dimension of our `M` is at least 2" must say "Ahlfors-regular conformal dimension".
+- "Perpendicular (after a smoothing)" is inaccurate. The parts are perpendicular after a projection; the smoothing makes one vector serve all `z`.
+- The rational-function sentence should say "sub-hyperbolic", as the source does.
+
+**Wording an outsider would not understand**
+- The closing Remark (commit number, agent name, internal page names).
+- Definitions given only by an internal page name.
+- Reused letters: `n` (homomorphism, level, `n_i`), `p` and `p_j`, `b` and `b_t`, and `j` as both count and index in Section 2.
+
+## Note by the prover
+
+All repairs were made after this reading. The argument for dimension 1, which this reader found, is now Section 7 of the proof. The prover checked it; nobody else has read that section. The elements that are called `j` in the count of Section 2 are now called `l`.
+
+---
+
+# Readings of the first version (commit 48e75682a), which had another group, of degree 60 . 5^14
+
+VERDICT: correct
 REVIEWER: ga-cite-exist-ref-36
 PROVER: ga-cite-exist
 
