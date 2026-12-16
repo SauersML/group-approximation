@@ -31,6 +31,25 @@ algorithm, or as that of the Local Statistics Matcher.
 **The answer** to both is yes. The proofs use the same finitely presented group. The two formal statements
 do not name it; they say that a group exists.
 
+## Relation to known results
+
+The answers follow in a few lines from published theorems, and we have found nobody who says so.
+
+- *A finitely generated group.* K. Juschenko and N. Monod, *Cantor systems, piecewise translations and simple
+  amenable groups* ([arXiv:1204.2132](https://arxiv.org/abs/1204.2132)), Corollary B, give infinite, finitely
+  generated, simple, amenable groups. Such a group acts on finite sets only trivially, so the one solution is
+  the tuple of identities, and the generators are the test words. By Theorem 1.14(2) of Becker, Lubotzky and
+  Mosheiff the group is not stable.
+- *A finitely presented group.* A stable sofic group is residually finite (G. Arzhantseva and L. Păunescu,
+  [arXiv:1410.2626](https://arxiv.org/abs/1410.2626), Theorem 4.3). So it is enough to have a finitely presented
+  sofic group with very few finite quotients. Baumslag's group is one: it is an HNN extension of the
+  Baumslag–Solitar group BS(1, 2) over infinite cyclic subgroups, and such extensions are sofic. Since October
+  2026 it is known that Thompson's group V is another
+  ([arXiv:2610.25415](https://arxiv.org/abs/2610.25415)).
+
+So the point is to look at groups with few finite quotients. The proof in this package uses none of these
+theorems. It is elementary and complete in Lean.
+
 ## The statement
 
 [`UnstableRigid/Challenge.lean`](UnstableRigid/Challenge.lean) states the results using only Mathlib and
@@ -81,14 +100,15 @@ one-relator group all of whose finite quotients are cyclic*, J. Austral. Math. S
 - An answer with this group was first committed to the repository
   [SauersML/group-approximation](https://github.com/SauersML/group-approximation) on 16 December 2026
   (04:30 UTC). The simpler permutations A, B, C used here were found later on the same day.
-- A search of arXiv and of the web on 15 December 2026 found no earlier answer. MathSciNet, zbMATH, Google
-  Scholar and MathOverflow were not searched. A search can miss things.
+- Searches of arXiv, Zenodo, Semantic Scholar and the web on 15 and 16 December 2026 found nobody who answers
+  the questions. MathSciNet, zbMATH, Google Scholar and MathOverflow were not searched. No claim of priority
+  is made.
 
 ## Checking it
 
 `comparator-unstable-rigid.json` names the compared theorems. The workflow `Palomar package` builds the
 package, prints the axioms of both theorems (only `propext`, `Classical.choice` and `Quot.sound` are
-allowed) and can run the complete Palomar preflight.
+allowed) and, when the commit message asks for it, runs the complete Palomar preflight.
 
 ## How it was made
 

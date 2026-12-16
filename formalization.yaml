@@ -14,7 +14,8 @@ project:
     Baumslag's one-relator group
     < a, b | (b a b^-1) a (b a b^-1)^-1 = a^2 >. Its finite quotients are cyclic, and this is why it can be
     tested. The second theorem is about the Local Statistics Matcher of the first paper, with O(1/epsilon)
-    queries. The example is not residually finite. The definitions are stated over Mathlib alone. The text
+    queries. The answers also follow in a few lines from published theorems, which the proof here does not
+    use. The example is not residually finite. The definitions are stated over Mathlib alone. The text
     of this submission, this abstract included, was written by Claude (Anthropic).
   authors: [Sauers]
   responsible_maintainers: [SauersML]
@@ -35,9 +36,10 @@ sources:
     note: >-
       An answer with the same group was first committed to the repository SauersML/group-approximation on
       16 December 2026 (commit 32a96ff14, 04:30 UTC). The simpler almost solutions used here were found
-      later on the same day. A search of arXiv and of the web on 15 December 2026 found no earlier answer;
-      MathSciNet, zbMATH, Google Scholar and MathOverflow were not searched. This is not a certification of
-      priority.
+      later on the same day. Searches of arXiv, Zenodo, Semantic Scholar and the web on 15 and 16 December 2026
+      found nobody who answers the questions; MathSciNet, zbMATH, Google Scholar and MathOverflow were not
+      searched. The answers do follow in a few lines from published theorems; see README.md. No claim of
+      priority is made.
 
   - title: Testability in group theory
     authors: [Oren Becker, Alexander Lubotzky, Jonathan Mosheiff]
@@ -73,6 +75,28 @@ sources:
     note: >-
       Introduces the group used here and proves that its finite quotients are cyclic. The Lean proof
       contains its own proof of this fact.
+
+  - title: Cantor systems, piecewise translations and simple amenable groups
+    authors: [Kate Juschenko, Nicolas Monod]
+    year: 2013
+    type: paper
+    id: https://arxiv.org/abs/1204.2132
+    location: Corollary B
+    relationship: background
+    note: >-
+      With Theorem 1.14(2) of the first paper this gives finitely generated examples in a few lines. Not
+      used in the formal proof.
+
+  - title: Almost commuting permutations are near commuting permutations
+    authors: [Goulnara Arzhantseva, Liviu Paunescu]
+    year: 2015
+    type: paper
+    id: https://arxiv.org/abs/1410.2626
+    location: Theorem 4.3
+    relationship: background
+    note: >-
+      A stable sofic group is residually finite. This gives a second proof that the example is not stable,
+      once it is known to be sofic. Not used in the formal proof.
 
 related_formalizations: []
 
