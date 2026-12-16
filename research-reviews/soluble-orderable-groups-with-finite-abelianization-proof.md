@@ -2,12 +2,14 @@ VERDICT: correct
 REVIEWER: readers
 PROVER: questions
 
-Two readers, both separate AI agents. Neither had taken part in the work before reading.
+Three readers, all separate AI agents. None had taken part in the work before reading. The first two read Sections 1 to 3, the third one read Section 4 and the paragraph "What was known" of the claim page.
 
 - The first reader read a version for soluble `G` in which the last step of the proposition used the augmentation ideal of a group ring. The reader proposed the shorter last step (R5 below), and the author checked it.
 - The page now on main has this shorter step, the wording R1, R2 and R4, and a slightly more general statement (`G/K` finitely generated instead of `G` soluble). The second reader read this version. The three clarifications A, B and C were added afterwards.
 
-Both reports follow word for word. A report on an earlier version, with a weaker result and another proof, is in commit 4c78fe2e3.
+- The third reader's own verdict was "correct after small repairs": no mathematical error, one wrong pointer on the claim page and a few omitted checks. All repairs were made. The page also has the reader's shorter versions of Step 2 (i), Step 3 and the end of Step 4 (points 5(a), 5(b) and 5(d) of the report). The author checked them; nobody else has read them in place.
+
+The reports follow word for word. A report on an earlier version, with a weaker result and another proof, is in commit 4c78fe2e3.
 
 ---
 
@@ -183,3 +185,146 @@ A. Proof, Section 1: replace "It is abelian, and it is normal in `G`." by "It is
 B. Claim, remark: replace "For `K = 1` this is the definition of locally indicable, and for `K = G` it is the corollary." by "For `K = 1` this is immediate from the definition of locally indicable, and for `K = G` it gives the corollary."
 
 C. Proof, Section 2: replace "such that each `e in E` has a power in the derived subgroup of `<X>`" by "such that each `e in E` has a power `e^m` with `m >= 1` in the derived subgroup of `<X>`". This excludes the empty reading m = 0.
+
+---
+
+# Third reader (Section 4)
+
+correct after small repairs
+
+No mathematical error was found. Theorem B is proved completely by the printed argument. The repairs are one wrong pointer on the claim page and a few omitted one-line checks. All checking was by hand. Point 5 gives an optional shorter ending for Step 4, which I also checked.
+
+**1. Theorem B, step by step**
+
+**Start and induction.** The statement for d is about all pairs (H, W) with H^(d) acting trivially.
+- For d = 0 the hypotheses contradict each other.
+- For d >= 1, H^(d) contains A', so elements of A commute as maps of W.
+- Passing to the orbit of a point x that is not fixed keeps all hypotheses and gives transitivity and at least two points.
+- The induction hypothesis is used twice (Steps 1 and 3), both times for the same H, another ordered set, and d-1. This is legitimate, because A = H^(d-1) acts trivially there and H does not. If d = 1, then A = H and neither case can occur, which is consistent.
+
+**Step 1.** Correct.
+- D(y) is closed downwards, and any two such subsets of a total order are comparable.
+- z <= a y holds exactly if h z <= (h a h^-1) h y. So h D(y) = D(h y), and the action on the set of all D(y) is well defined and preserves inclusion.
+- D(a y) = D(y), because A a = A. So A acts trivially.
+- If H acts trivially as well, transitivity makes all D(y) equal. As y lies in D(y), they are equal to W. Then z in D(y) gives a, and y in D(z) gives c with y <= c z, so a' = c^-1. This is (1).
+
+**Step 2.** Correct.
+- (i) If b y = y, then I_b(y) = {y} and z = y. Otherwise the powers b^k y are strictly monotone and k exists. The printed text ends with "each lies between two images of the other"; equality of the intervals follows by applying powers of b once more.
+- (ii) The interval depends only on the map b, so c I_b(y) = I_b(c y).
+  - If c y is in I_b(y), all c^n y are in it. The interval is convex, so it contains I_c(y).
+  - If c y is not in it, then c y is not y, and c^-1 y is not in it either. By convexity one of the two points lies above the whole interval and the other below it.
+  - The case that b acts trivially, or fixes y, is covered: I_b(y) = {y}.
+- (iii) Correct. One endpoint is b^0 y = y. For finitely many points one takes the largest of finitely many nested intervals with the same y.
+
+**Step 3.** Correct, with two checks left to the reader.
+- *C and h J.* C is totally ordered by (ii). If J = I_b(x) contains h^-1 x, then h J = I_(h b h^-1)(h x) contains x. By (i) it equals I_(h b h^-1)(x), which is in C.
+- *Ultrafilter.* By (iii) with y = x, finitely many of the sets {J : z in J} have a common element, so U exists.
+- *Order on W\*.* It is well defined on classes. It is total because C is totally ordered and U is an ultrafilter. It is antisymmetric because of the identification.
+- *Action.* h f is defined on the set {J : h^-1 x in f(J)}, which is in U; elsewhere one chooses any values.
+  - That h f is again in W* is not said. It holds because z is in h f(J) exactly if h^-1 z is in f(J).
+  - Then (g h) f = g (h f) on a set of U, and inclusion is preserved.
+- *A acts trivially.* The printed line treats J. It has to be applied to f(J), for the J with a x in f(J). These J form a set of U.
+- *H acts nontrivially.* The identity map is in W*. If it is fixed, finitely many sets {J : h J = J} have a common element J. This J is invariant under H and contains x, so J = W, a contradiction.
+- This is the only place where finite generation is used.
+
+**Step 4, N(h).** Correct. a y is not y, since otherwise I_a(y) = {y} is not W. The points a^n x are strictly increasing, and I_a(x) = W, so N(h) exists and is unique.
+
+**(4a)** Correct.
+- a^(N(b)+N(c)) x <= b c x < a^(N(b)+N(c)+2) x follows by commuting a, b, c. So the defect is 0 or 1 and the limit exists.
+- t is a homomorphism because (b c)^n acts as b^n c^n. t(a) = 1 because N(a^n) = n.
+- First half of (2): as printed.
+- Second half of (2): if b^n z >= a^m z for one z, then b^(nk) z >= a^(mk) z. With the same l, b^(nk) x >= b^(nk) a^-l z >= a^(mk-l) z >= a^(mk-2l) x. So N(b^(nk)) >= mk - 2l and n t(b) >= m.
+
+**(4b)** Correct.
+- If b z >= z for all z, the same holds for h b h^-1, so s(b) >= 0.
+- From m < n t(b) < m' and (2), the elements b^n a^-m and a^m' b^-n move all points upwards. So m s(a) <= n s(b) <= m' s(a).
+- One can take m' - m <= 2. So n |s(b) - t(b) s(a)| <= 2 s(a) for all n >= 1, which gives s(b) = t(b) s(a).
+- c(h) is not 0, because c(h) c(h^-1) = c(1) = 1. The text should say this.
+
+**(4c)** Correct.
+- b = a^-1 h a h^-1 is in A, and t(b) = c(h) - 1 = 0.
+- (2) is stated for n >= 1 only. For n <= -1 one applies it to b^-1, and n = 0 is clear. So (3) holds for all integers n.
+- Lower bound: g a^N(h) x > a^(N(h)-1) g x >= a^(N(g)+N(h)-1) x.
+- Upper bound: g a^(N(h)+1) x < a^(N(h)+2) g x < a^(N(g)+N(h)+3) x.
+- So the defect is one of -1, 0, 1, 2.
+
+**(4d)** Correct.
+- N(h^n) + N(h^-n) is bounded, so q(h^-1) = -q(h). N(g h^n g^-1) - N(h^n) is bounded, so q is invariant under conjugation. q = 0 on H^(d), since N = 0 there.
+- *First point:* (g u)^n = g^n (g^-(n-1) u g^(n-1)) ... (g^-1 u g) u. This is the stated product, all factors are in L', and q(v) = n q(u).
+- *Second point:* [g^n,h] = g [g^(n-1),h] g^-1 [g,h], which gives the stated product by induction. The rest is right. L' is generated by commutators and q is a homomorphism on L', so q = 0 on L'.
+- *Third point:* L/L' is abelian, so u is in L'. The first two points give the claim.
+- For i = 0 this gives q with q(a) = 1, as stated.
+
+**2. What the corollary needs**
+
+Yes, Theorem B gives it.
+- If < is a right order, then "g <' h if g^-1 < h^-1" is a left order. So right and left orders are both covered.
+- Let H be a nontrivial finitely generated subgroup of a soluble right-orderable group. It inherits the order, it acts on itself by left multiplication, nontrivially because H is not 1, and H^(d) = 1 for some d. So H/H' is infinite.
+- That is exactly what excludes the subgroup H of the main theorem. As H/H' is also finitely generated, H maps onto Z. So Section 4 proves local indicability for all soluble right-orderable groups.
+
+**3. Examples**
+
+- **Z^2, lexicographic, first coordinate dominant, acting on itself.** Here d = 1 and A = H.
+  - All D(y) are W. For b = (0,1) the interval is one column. For a = (1,0) it is W, so Step 4 applies.
+  - N(p,q) is p if q >= 0 and p-1 if q < 0; the defect is 0 or 1. t(p,q) = p and c = 1. The result is the projection to the first coordinate.
+- **The affine group of Z[1/2] on the real numbers.** Here d = 2 and A = H' is the group of translations by Z[1/2].
+  - The action is not transitive. The orbit of 0 is Z[1/2].
+  - Every nontrivial translation has interval W, so Step 4 applies with a : z -> z+1.
+  - N(h) is the integer part of h(0), t is the length of the translation, and c(h) is the factor 2^k of h. So c is not trivial, and H/H' is infinite already by (4b).
+- **The same group acting on itself.**
+  - *Order by the factor 2^k first, then by the translation part.* D(y) is the set of all elements with factor at most that of y. The set of all D(y) is a copy of Z on which H acts by k. So Step 1 passes to d = 1, and Step 4 then gives the map h -> k.
+  - *Order by g(s) < h(s) for a fixed irrational s.* H is then the orbit of s, and Step 4 with c(h) = 2^k applies as before.
+- **Step 3 really occurs.** Let H be the wreath product of Z by Z, generated by e_0 and the shift. It acts on W, the finitely supported integer sequences indexed by Z, ordered by the sign of the entry with the highest index. The base group acts by translations.
+  - Here d = 2, and A = H' consists of the sequences with sum 0. A is unbounded.
+  - A nontrivial b in A with highest index m has I_b(0) = J_m, the sequences that vanish above m. This is never W.
+  - C consists of {0} and all J_m, and the shift maps J_m to J_(m+1). On the orbit of the identity map in W*, H acts as Z by translations. Step 4 with d = 1 finishes.
+- **Finite generation is needed in Step 3.** Take the direct sum of infinitely many copies of Z, indexed by the natural numbers, with the same kind of order. Every single element fixes all large J, but no J is fixed by all elements.
+- **Observation.** If d >= 2, the case c = 1 of Step 4 never occurs: a lies in H', but (4d) gives q = 0 on H' and q(a) = 1. This leads to the simplification in point 5.
+
+**4. "What was known" and "Status"**
+
+- The last two sentences on Tararin's theorem are mathematically correct, given the theorem as quoted.
+  - The corollary has no assumption on a quotient G/A.
+  - For the group P one may take A = P. Then P/A = 1 is finitely generated and soluble, P is metabelian and left-orderable, and P/P' is an elementary abelian 2-group. So P has no nontrivial map to the rational numbers.
+- One pointer is wrong. The examples stand *before* this paragraph, so "the first example below" must be "the first example above".
+- The quoted theorem is plausible in its extreme cases. For A = 1 it agrees with Chiswell and Kropholler, and for A = G it is the known fact for torsion-free abelian groups. Its exact wording, the page numbers and the attributions cannot be checked from the text, and I did not check them.
+- In "Status", the sentence that Section 4 proves the needed part from the definitions is correct. It uses the existence of ultrafilters, hence a form of the axiom of choice. The sentences on who found what, and on the earlier version, cannot be checked from the text.
+
+**5. Simplifications (optional)**
+
+**(a) Step 2 (i) without cases.** "If `b^m y <= z <= b^n y`, then `b^-n z <= y <= b^-m z`, so `y in I_b(z)`. If `b^p z <= w <= b^r z`, then `b^(p+m) y <= w <= b^(r+n) y`. So `I_b(z) <= I_b(y)`, and the other inclusion follows by symmetry."
+
+**(b) Step 3 without maps f.** Define the order on H itself. Replacement for the text from "Let `W*` be" to the end of the first bullet:
+
+"For `g, h in H` write `g <~ h` if `{J in C : g J <= h J}` is in `U`. This relation is reflexive, transitive and invariant under left multiplications. Any two elements are comparable: if `J` contains `g^-1 x` and `h^-1 x`, then `g J` and `h J` lie in `C`, so one contains the other. Let `W*` be the set of classes for the relation '`g <~ h` and `h <~ g`'. It is totally ordered, and `H` acts on it by left multiplications, which preserve the order.
+- `A` acts trivially on `W*`: let `a in A`, `h in H` and `b = h^-1 a h`. If `J in C` contains `b x`, then `b J = J` by (i), so `a h J = h b J = h J`."
+
+In the second bullet, "the identity map of `C`" becomes "the class of 1".
+
+**(c) The first point of (4d) is not needed.** Once q = 0 on L', q(g^n h^n u) differs from q(g^n) + q(h^n) + q(u) = n q(g) + n q(h) by a bounded amount.
+
+**(d) A shorter end of Step 4.** The function q and the descending induction can be avoided altogether.
+- Delete "Suppose now that `H/H'` is finite. We look for a contradiction."
+- At the end of (4a) add: "Also `n N(b) <= N(b^n) <= n N(b) + n - 1`, so `N(b) <= t(b) <= N(b) + 1`. If `d = 1`, then `A = H`, and `t` is a homomorphism from `H` to `R` with `t(a) = 1`. So `H/H'` is infinite, and we are done. Let `d >= 2`."
+- Replace the last sentence of (4b) by: "If `c` is not trivial, then `H/H'` is infinite, and we are done. Suppose that `c = 1`. We look for a contradiction."
+- Keep (4c) and replace (4d) by:
+
+"*(4d) The end.* Let `u, h in H`. As `[u,h] (h u) = u h`, three applications of (4c) show that `N([u,h])` lies between -5 and 4. Let `L = H^(d-2)`, so `L' = A`. For `g, h in L` and `n >= 1` the element `[g^n,h]` of `A` is the product of the elements `g^j [g,h] g^-j`, `j = n-1, ..., 0`. As `t` is a homomorphism on `A` and `c = 1`, we get `t([g^n,h]) = n t([g,h])`. So `n t([g,h])` lies between -5 and 5 for all `n >= 1`, and `t([g,h]) = 0`. Hence `t = 0` on `L' = A`. But `t(a) = 1`, a contradiction. QED"
+
+**(e) For a proof assistant.**
+- State Theorem B for total left-invariant preorders on H instead of actions on sets W. "H^(d) acts trivially" becomes "each element of H^(d) is equivalent to 1". The two new orders (Steps 1 and 3) are again preorders on H, so the induction stays inside one type.
+- For U take any ultrafilter finer than the filter of final segments of C.
+- For the limit in (4a), the sequence N(b^n) + 1 is subadditive and is at least n N(b) + 1, so Fekete's lemma applies.
+
+**Repairs**
+
+Repair 1 is needed. Repairs 2 to 6 only add short missing checks. If 5(b) is adopted, repair 2 falls away; if 5(d) is adopted, repair 6 falls away.
+
+1. Claim page, "What was known": replace "the group of the first example below" by "the group of the first example above".
+2. Step 3:
+   - Replace "this is defined, and lies in `C`, for all `J` in a set of `U`." by "this is defined, and lies in `C`, for all `J` with `h^-1 x in f(J)`, hence on a set of `U`; elsewhere we choose any values in `C`. The map `h f` is again in `W*`, since `z in h f(J)` if and only if `h^-1 z in f(J)`."
+   - Replace the first bullet by "`A` acts trivially on `W*`: if `f(J) = I_b(x)` contains `a x`, then `a f(J) = I_b(a x) = f(J)`, and the set of these `J` is in `U`."
+3. (4a): after "Hence the limit `t(b) = lim N(b^n)/n` exists," insert "and as `(b c)^n` acts as `b^n c^n`,".
+4. (4b): replace "and `c(1) = 1`. So `c` is" by "and `c(1) = 1`. In particular `c(h) c(h^-1) = 1`, so `c(h) > 0`. So `c` is".
+5. (4c): replace "By (2), `a^-1 z < b^n z < a z`" by "By (2), applied to `b` and to `b^-1`, `a^-1 z < b^n z < a z`".
+6. (4d): replace "Also `q(h^n) = n q(h)` and `q(g h g^-1) = q(h)`;" by "Also `q(h^n) = n q(h)` for all integers `n`, and `q(g h g^-1) = q(h)`, because `N(h^n) + N(h^-n)` and `N(g h^n g^-1) - N(h^n)` are bounded;".
