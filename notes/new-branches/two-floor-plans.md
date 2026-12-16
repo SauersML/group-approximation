@@ -43,6 +43,12 @@ neighbourhood of the crossing at all crossings of `Z` except a share `eps`.
    subgroups. If the group is amenable after dividing by both, then `X ~ Y` for every product `Y` of two graphs with the same
    degrees ([theorem](../../research/amenable-mod-kernel-lattices-almost-cover-products.md)). The nine tiles are an example.
 
+3. **One direction is enough.** To make the simple groups below sofic one does not need the whole building. It is enough to paint
+   the streets of one direction: for every share of mistakes, a finite almost cover of X in which the pieces of street that go
+   across have `d` colours, different ones at every crossing, and the colour stays the same when one walks up
+   ([theorem](../../research/one-street-colouring-makes-tree-lattices-sofic.md)). This grew out of a remark of the agent
+   `ga-actions`.
+
 ## Why one should care
 
 **Simple groups.** Burger and Mozes found finite plans of this kind whose groups are infinite and simple. It is not known to
@@ -64,10 +70,13 @@ Livne, Lubotzky and Mozes; Panteleev and Kalachev). We do not claim an applicati
 1. **Four tiles.** There are 52 plans with one crossing, two streets across, two streets up and four tiles over the product of two 4-regular trees. At least 50 have
    an exact common building with the product of two figure eights. Two do not: a plan of Janzen and Wise and a plan of Stix and
    Vdovina. Four tiles is the smallest number for which this can happen
-   ([Dergacheva and Klyachko](https://arxiv.org/abs/2108.01398)). Do they have almost common ones? The first would be sofic, which we do not know. The group of the second is residually
+   ([Dergacheva and Klyachko](https://arxiv.org/abs/2108.01398)). Do they have almost common ones? The first would be sofic, which we do not know.
+   For this group there is a small form of the question: make the streets of one direction one-way, with
+   [seven rules](../../research/one-way-streets-make-the-janzen-wise-group-sofic.md) for four permutations and one sign. The group of the second is residually
    finite, so there the question is only about the twist.
 2. **Twenty tiles.** Radu found a plan with 4 crossings and 20 tiles whose group is simple. Against it stands the product of two
-   small graphs, also with 4 crossings and 20 tiles. Is there a building with fewer than 10 percent of mistakes?
+   small graphs, also with 4 crossings and 20 tiles. Is there a building with fewer than 10 percent of mistakes? And is
+   there, for every share of mistakes, one with 4 colours on the streets of one direction? This would make the group sofic.
 3. **How large must the building be?** For the nine tiles ours has about `9^(4/eps)` crossings, times a small factor. Is there one of size
    polynomial in `1/eps`? How fast the size has to grow would be a measure of the twist.
 4. **A no.** If two plans over a product of two trees have no almost common building, then the group `F_2 x F_2` has an action that

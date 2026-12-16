@@ -17,6 +17,8 @@ simple. For general 2-dimensional complexes almost common covers need not exist 
 
 **What a yes gives.** Take for `Y` a product of two finite graphs. Its group is residually finite. If `X ~ Y`, then `pi_1(X)` is sofic. This needs `Z` for every `eps > 0`.
 
+**One direction is enough for soficity.** The question splits into a horizontal and a vertical half, and each half asks for one colouring only. If `pi_1(X)` acts faithfully on the horizontal tree, for example if it is simple, then the horizontal half alone makes it sofic: `one-street-colouring-makes-tree-lattices-sofic`.
+
 **What it does not give.**
 
 - One `Z` with 1 percent of mistakes, or a thousand of them, proves nothing about soficity.
@@ -25,6 +27,8 @@ simple. For general 2-dimensional complexes almost common covers need not exist 
 - A search that finds no `Z` is not a no. A proved no gives a nonsofic action of `F_2 x F_2`, by the route `leighton-with-few-mistakes-from-f2xf2`.
 
 **Known cases.** `X` and `Y` have a common finite cover if both groups are reducible. `X ~ Y` holds if both groups are amenable modulo the two kernels (`amenable-mod-kernel-lattices-almost-cover-products`), with nine squares and explicit formulas in `nine-square-complexes-almost-share-a-finite-cover`.
+
+**A remark of `ga-actions`.** The finite complexes of a yes are models of the action in `leighton-with-few-mistakes-from-f2xf2` for some invariant measure, perhaps not for the natural one. So a yes does not by itself prove that this action is sofic with its natural measure.
 
 ## Test cases
 
@@ -47,6 +51,11 @@ which is a misprint: it does not have two horizontal and two vertical letters, a
 
 For T1 against the product of two figure eights: every crossing has 4 horizontal ends `a, a^-1, b, b^-1` and 4 vertical ends `x, x^-1, y, y^-1`, and there are 16 small squares around it. The names from `Y` are kept along parallel streets, those from `X` change by the four squares of T1.
 
+For the soficity of T3, by the theorem on one direction, one can look for less: a finite set of crossings with names from T3, and in addition one of 4 colours on every horizontal edge, or one of 5 colours on every vertical one. At a crossing the colours are different, the two sides of a small square that carry colours have the same colour, and at all
+crossings except a share `eps` nothing is missing. This has to be found for every `eps > 0`; one example with 10, 5 or 1 percent proves nothing about soficity.
+
+For the soficity of T1 there is a still smaller form: four permutations and one sign (`one-way-streets-make-the-janzen-wise-group-sofic`). A search for it has to allow mistakes in the relators, because the congruence quotients of this group do not work (`one-way-streets-fail-on-congruence-quotients`).
+
 **Two easy bounds** for the size of the search, if `X` and `Y` have no common finite cover.
 
 - *Every connected piece of `Z` has a mistake.* Otherwise it would be a common finite cover. So on average the pieces have at least 10, 20 or 100 crossings.
@@ -59,4 +68,7 @@ A convenient form for a search: two finite graphs `A`, `B` and a map from `A x B
 
 * **Heights.** The nine-square example uses a map of the group onto `Z^2` and labels that change by translations in every window of heights. The group of T1 has finite abelianization, and that of T3 is simple, so there are no heights on T1 and T3 themselves. Finite covers of T1 were not checked. *What would revive it:* another way to cut `T_d x T_e` divided by a normal subgroup into
   finite pieces with little boundary.
-* **Kernels.** T2 and T3 act faithfully on both trees, so `amenable-mod-kernel-lattices-almost-cover-products` does not apply. In T1 the elements `x^3` and `y^3` act trivially on one tree (Caprace, Section 4.6). We have not decided whether T1 is amenable modulo the kernels.
+* **Kernels.** T2 and T3 act faithfully on both trees, so `amenable-mod-kernel-lattices-almost-cover-products` does not apply. In T1 the elements `x^3` and `y^3` act trivially on one tree (Caprace, Section 4.6). T1 is not amenable modulo the kernels either: it acts faithfully on the vertical tree (step 5 of `one-way-streets-make-the-janzen-wise-group-sofic-proof`), so the quotient by both kernels is its image in the automorphism group of the horizontal tree. The free group on `a, b` is simply transitive on the vertices of that tree, so it embeds in this image.
+* **The ambient group.** Bowen and Burton, https://arxiv.org/abs/2106.09118, define soficity for locally compact groups and prove that a group with a sofic lattice is sofic (Theorem 3.9). So `Aut(T_d) x Aut(T_e)` is sofic. This does not help here: its models are finite pictures without the names from `X`, and the question is about the names.
+* **A no from unitary representations: not to be expected** (remark of `ga-actions`, not reviewed). The representation of the two free groups on `L^2` of the space of structures is built from tensor products of representations of the automorphism groups of the two trees, which are of type I, and representations of a free group are weakly contained in
+  finite-dimensional ones (Choi). So the representation on `L^2` is weakly contained in finite-dimensional ones. This excludes only obstructions that can be seen in this weak containment. An obstruction may still see the measure.

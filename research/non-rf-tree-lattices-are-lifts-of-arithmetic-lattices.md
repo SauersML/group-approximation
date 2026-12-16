@@ -8,7 +8,11 @@ distinct_from:
   burger-mozes-infinitely-transitive-tree-groups: that imports Burger-Mozes structure theory, where discrete normal subgroups of locally quasiprimitive closures are trivial; this concerns lattices whose other closure is not locally quasiprimitive, where a projection can have a large free kernel
 ---
 
-**OPEN.** Let `Γ` be the Janzen–Wise lattice
+**Half answered.** For the Janzen–Wise lattice the answer is yes: `janzen-wise-lattice-maps-onto-a-quaternion-lattice`.
+That it has a quaternionic arithmetic image over `Q` is also stated, without details, by Caprace and Vast,
+https://arxiv.org/abs/2606.03616v1, Remark 2.4. What is open is the case of Radu's group `Γ_(4,4)` below.
+
+**The question.** Let `Γ` be the Janzen–Wise lattice
 `<a,b,x,y | axay, ax^(-1)by^(-1), ay^(-1)b^(-1)x^(-1), bxb^(-1)y^(-1)>`
 (Titz Mite–Witzel arXiv:2509.05054v2, Proposition 3.8, p. 11–12, not residually finite with
 `[x^3, y^4]` in the finite residual). The conjecture is that its horizontal tree action factors
@@ -48,12 +52,8 @@ arithmetic lattice along the Cayley graph of its vertex group.
   * *Tree at 3.* `a` and `b` have `v_3(tr^2) = −1`, so they are hyperbolic of translation
     length 1 on the tree of `PGL_2(Q_3)`, moving the base vertex to a neighbour, as horizontal
     letters must. `x` and `y` are elliptic of order 3, matching the 3-cycles of the local action.
-  * *Where it stands.* This is the Radu pattern, with `(Q, S = {2,3})` in place of
-    `(Q(√17), S = {primes above 2})`. It is numerics only. What remains:
-    * exact matrices, whose entries appear to lie in `Q(√2, √3, i)`;
-    * exact relators;
-    * the 3-adic tree identification;
-    * the quaternion algebra over `Q` and its ramification;
-    * the second tree, at 2.
+  * *Settled on 2026-12-16:* `janzen-wise-lattice-maps-onto-a-quaternion-lattice` gives exact quaternions, checks the
+    four relators by hand, identifies both trees and finds the kernel. The algebra is `(-3,-5)` over `Q`,
+    ramified at 5 and infinity.
   * *Seed.* The scripts are `jw_rep_search_constrained.py` and `jw_invariants.py` in lane
     `ex-tree-lattice-mixing`; seed 11.

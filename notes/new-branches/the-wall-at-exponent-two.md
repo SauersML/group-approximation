@@ -39,10 +39,12 @@ computed from the presentation.
    A general CAT(0) space is not given by finitely many numbers. So the question is: *what is a finite certificate for
    nonpositive curvature?*
 2. **How hidden is `K`?** Let `K(N)` be the largest constant needed for the groups with quadratic Dehn function and a
-   presentation of length at most `N`, with a suitable normalisation. No computable function bounds it. Does it grow as fast
-   as the busy beaver function, or faster? And how hard is it to recognise a quadratic Dehn function? The set of finite
-   presentations with Dehn function at most `K n^2` for some `K` is `Σ^0_2`: there is a `K` such that every van Kampen
-   diagram can be replaced by one with the same boundary word `w` and at most `K |w|^2` faces. Is it complete for this level?
+   presentation of length at most `N`. *Answer, given an effective form of a theorem of Olshanskii:* it outgrows the busy
+   beaver function, and every function that can be calculated from it. To recognise a quadratic Dehn function is harder than
+   the halting problem: the set of these presentations is complete for `Σ^0_2`, the level of "this program lists only
+   finitely many numbers" ([statement and proof](../../research/quadratic-dehn-recognition-is-sigma2-complete.md)). The
+   idea came from the agents of the book project. *What is open:* the same two questions for groups that are promised to have
+   more geometry, for example for CAT(0) groups. There one would like to calculate `K`.
 
 ## Definition
 
