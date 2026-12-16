@@ -88,7 +88,8 @@ def member(adj, full):
         if len(cs) == 1 and all(bin(adj[i] & s).count("1") == 2 for i in bits(s)):
             return True
         # flat core: an induced subgraph L0 that is a join of single vertices and of pairs of non-adjacent vertices; every component c of the rest
-        # is either the inner part of a path of length >= 3 between the two vertices of a pair, or is joined completely to its neighbourhood J in L0,
+        # is either the inner part of a path of length >= 3 between the two vertices of a pair, joined completely to a set J' of other vertices of L0,
+        # or is joined completely to its neighbourhood J in L0; the pairs met by J' come before the pair of the path in some order;
         # and no pair of L0 has one vertex used alone by one component and the other vertex used alone by another one.
         t = s
         while t:
@@ -99,22 +100,47 @@ def member(adj, full):
     return f(full)
 
 
+def path_pair(adj, c, nb, core):
+    """The pair (a, b) such that c is the inner part of a path of length >= 3 from a to b, all of c joined to the rest of nb; or None."""
+    if bin(c).count("1") < 2:
+        return None
+    for a in bits(nb):
+        for b in bits(nb):
+            if a < b and not adj[a] >> b & 1:
+                ab = 1 << a | 1 << b
+                if all(adj[i] & nb & ~ab == nb & ~ab and bin(adj[i] & (c | ab)).count("1") == 2 for i in bits(c)) \
+                        and all(bin(adj[i] & c).count("1") == 1 for i in (a, b)):
+                    return a, b
+    return None
+
+
 def page_split(adj, s, core, f):
     alone = 0
+    before = set()  # (pair used in J', pair of the path), pairs named by their bit sets
+    partner = {i: core & ~adj[i] & ~(1 << i) for i in bits(core)}
     for c in comps(adj, s & ~core):
         nb = 0
         for i in bits(c):
             nb |= adj[i] & core
-        deg = [bin(adj[i] & (c | nb)).count("1") for i in bits(c)]
-        if bin(nb).count("1") == 2 and bin(c).count("1") >= 2 and all(d == 2 for d in deg) and not adj[bits(nb)[0]] >> bits(nb)[1] & 1 \
-                and all(bin(adj[i] & c).count("1") == 1 for i in bits(nb)):
-            continue
-        if not all(adj[i] & nb == nb for i in bits(c)) or not f(c):
-            return False
         for i in bits(nb):
-            if core & ~adj[i] & ~(1 << i) & ~nb:
+            if partner[i] & ~nb:
                 alone |= 1 << i
-    return not any(alone & ~adj[i] & ~(1 << i) for i in bits(alone))
+        ab = path_pair(adj, c, nb, core)
+        if ab:
+            pair = 1 << ab[0] | 1 << ab[1]
+            for i in bits(nb & ~pair):
+                if partner[i]:
+                    before.add((partner[i] | 1 << i, pair))
+        elif not all(adj[i] & nb == nb for i in bits(c)) or not f(c):
+            return False
+    if any(alone & partner[i] for i in bits(alone)):
+        return False
+    while before:  # the relation must have no cycle
+        free = {x for x, y in before} - {y for x, y in before}
+        if not free:
+            return False
+        before = {(x, y) for x, y in before if x not in free}
+    return True
 
 
 def badjoin(adj, n):

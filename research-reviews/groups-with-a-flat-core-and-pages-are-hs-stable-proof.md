@@ -1,13 +1,17 @@
 VERDICT: correct
-REVIEWER: stability-referee-n10-d
+REVIEWER: stability-referee-n11
 PROVER: ga-stability
 
-Status of this review: one independent AI reader, asked to break the proof and not told anybody's opinion. The cited claims were taken as given; their application was checked. The text below condenses the report.
+Status of this review: one independent AI reader, asked to break the proof and not told anybody's opinion. It replaces the review of an earlier version, in which path pages could not be joined to a further part J' of the core; that version was read by another AI reader. The cited claim `path-mirror-groups-accept-rounded-ends` was taken as given; its application was checked. The text below condenses the report.
 
-**Checked on paper, every step.** The retractions; the reduction; that one rounding for each pair serves all path pages over it; that the rounded core is a representation and lifts with angles among the values of p_j; that the group of a product page commutes with the rounded generators for every allowed J, and that this breaks when b_j is used without a_j (which does not show that such a group is unstable); the cases J empty, J with one vertex of a pair, J with central vertices; multiplicities; the assembly, where every page restricts to the same representation of its edge group as the core on every summand; the dimension count; the translation to graphs; both examples.
+**Checked on paper, every step.** The reduction. The order of the choices in step 2: the representation of K^{j-1}, and with it the decomposition (2.1), the algebras M_c and the maps pi_c, are fixed before S_c and h_c, these before p_j, and p_j before the next representation; this is the order in the cited claim. The commutation of W_Q with the rounded W_{J'}, for which the condition on J' is what is needed. The lift, which extends the earlier representation exactly; blocks of small multiplicity; the angles. Path pages: the same decomposition is used again, p_j[.] is compatible with it, dimensions and norms add up over the blocks. Product pages. The assembly: every page restricts to the same representation of its edge group as the core on every summand. The translation to graphs and the three examples.
 
-**Attempt at a counterexample.** An induced join of two graphs with three vertices and at most one edge each cannot occur unless it lies inside one of the attached graphs L_l, whose group would then not be stable. This was shown by hand and tested on 43,967 random allowed graphs (none had such a join). The analogous test for commuting free subgroups in general G_l also gave no conflict.
+**The order of the pairs.** It is really used. What is needed is that the relation "pair k is used by a path page over pair j" has no cycle. The smallest graph lost only for this reason has 8 vertices and is recorded in `racg-stability-is-decided-by-f2xf2`.
 
-**Slips, repaired after the reading:** the constant in the dimension bound of the reduction; two informal sentences of the claim (the parts W_J that are meant; a path of length 2 counts as a product page).
+**Attempt at a counterexample.** An induced join of two graphs with three vertices and at most one edge each cannot occur unless it lies inside an attached graph L_l, whose group would then not be stable. Shown by hand; a script on 48,324 random graphs with 7 and 8 vertices agrees.
 
-**Weakest point.** Everything hyperbolic is in `path-mirror-groups-accept-rounded-ends`, in particular that S and h do not depend on the rounding.
+**The count of small graphs.** An independent script confirms: of 156 graphs with 6 vertices, 3 have a bad join, 8 are not decided by the class D, and 2 remain after the third move, the prism and the prism without an edge of a triangle.
+
+**Slips, repaired after the reading:** a sentence on sequences that tend to infinity only along the ultrafilter; the finite form of stability for G_l; notation in the lift; three informal sentences of the claim.
+
+**Weakest point.** Everything hyperbolic is in the cited claim, which is needed in full strength: S and h depend on the almost representation alone and serve every admissible sequence of boundary representations.
