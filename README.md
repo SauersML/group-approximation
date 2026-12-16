@@ -7,7 +7,7 @@ The remote `verified` branch is automatically fast-forwarded after every complet
 A group is a collection of moves that can be combined and undone. Can every group
 be imitated, as exactly as we like, by something finite: by shuffles of a finite
 list, or by matrices? **No.** A [short proposed proof](notes/short-proof/lamps.pdf)
-([source](notes/short-proof/lamps.tex)) describes a group with two generators that
+([source](notes/short-proof/lamps.tex), [exact statement](research/lamp-rooms-group-has-no-matrix-imitation.md)) describes a group with two generators that
 fails all three usual tests at once:
 
 - it is not *sofic*: shuffles of a finite list cannot imitate it;
@@ -119,8 +119,7 @@ linearity; this is a consequence of the same theorem package. Further candidates
 for the combined submission include the [twisted Brin–Thompson finiteness
 criterion](research/twisted-brin-thompson-type-fn-criterion.md),
 [Thompson T's mixed-identity obstruction](research/thompson-t-mixed-identities-are-not-finitely-normally-generated.md),
-and the [non-removable action-kernel construction](research/a2-pair-with-non-removable-kernel-exists.md),
-one step of which is not yet reviewed.
+and the [non-removable action-kernel construction](research/a2-pair-with-non-removable-kernel-exists.md).
 Their inclusion requires completion of the proof and formalization checks in the
 [submission plan](notes/BOONE_HIGMAN_PALOMAR_PLAN.md).
 
