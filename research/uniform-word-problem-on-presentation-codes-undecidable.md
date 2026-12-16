@@ -41,9 +41,11 @@ obligation as discharged.
 This section is about the statement that `NovikovBoone` had until 2026-12-16.  The
 argument below shows how weak it was: with elements in place of words, and no word
 on computability, it was true for a trivial reason.  It has been replaced by a
-statement on words, proved from the pieces of this page.
+statement on words, `NovikovBoone.exists_finitelyPresented_wordProblem_undecidable`,
+proved from the pieces of this page.
 
-The old `NovikovBoone.exists_finitelyPresented_wordProblem_not_computablePred` produced
+The old `NovikovBoone.exists_finitelyPresented_wordProblem_not_computablePred` (no
+longer in Lean) produced
 a group `G`, a proof of `Group.IsFinitelyPresented G`, and a sequence of
 *elements* `g : ℕ → G` with `fun m => g m = 1` not computable.  To contradict
 computability of `wordProblemPred` one needs a code `c₀` and a **computable**

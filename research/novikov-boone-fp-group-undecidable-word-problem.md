@@ -19,7 +19,7 @@ artifacts:
 ---
 
 ESTABLISHED (2026-08-16; the Lean statement was corrected on 2026-12-16),
-`Computability/NovikovBoone.exists_finitelyPresented_wordProblem_not_computablePred`:
+`Computability/NovikovBoone.exists_finitelyPresented_wordProblem_undecidable`:
 there is a finitely presented group such that, for every finite list of
 generators, no algorithm decides which words in them are trivial.  The input is
 the word; the group and the generators are fixed.  The same for one presentation
@@ -27,14 +27,16 @@ code is `exists_code_wordProblem_not_computablePred`.  Unconditional, with no
 literature input --- the only undecidable source anywhere in the chain is
 Mathlib's `ComputablePred.halting_problem`.
 
-**What was wrong until 2026-12-16.**  The Lean theorem of this name said only that
+**What was wrong until 2026-12-16.**  The Lean theorem that this page named until then,
+`exists_finitelyPresented_wordProblem_not_computablePred`, said only that
 some sequence `g : N -> G` of *elements* of a finitely presented group has
 `g m = 1` not computable in `m`.  It did not ask that `g` is computable, so it was
 true for a trivial reason: in the group with two elements, let `g m` be `1` exactly
 for the `m` in a set that is not computable.  The mathematics on this page was
 right, and all parts of the real theorem were already in Lean
-([[uniform-word-problem-on-presentation-codes-undecidable]]); only the statement
-under this name was too weak.
+([[uniform-word-problem-on-presentation-codes-undecidable]]); only that statement
+was too weak.  It was first repaired and then taken out, because the theorem named above
+says the same.
 
 Item **D4** of the cost table in [[adian-rabin-transform-for-mf]], and its
 critical path.  To the best of current knowledge this had never been done in
