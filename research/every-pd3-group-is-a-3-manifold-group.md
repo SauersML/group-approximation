@@ -17,13 +17,16 @@ counterexample on this graph, in OpenAI's list or on the web. The searches were 
 - Groups with a nontrivial cyclic normal subgroup: yes (Bowditch).
 - It is enough to find a finite-index subgroup that is a 3-manifold group (geometrization).
 - Virtually compact special groups: yes, `virtually-special-pd3-groups-are-3-manifold-groups`.
-- Finitely presented virtually RFRS groups: yes, under the condition named in `virtually-rfrs-pd3-groups-are-3-manifold-groups`.
+- Virtually RFRS groups: yes, `virtually-rfrs-pd3-groups-are-3-manifold-groups`. Finite presentation need not be assumed.
 - Groups without `Z^2` that act properly and cocompactly on a CAT(0) space: yes, by Kapovich--Kleiner (Groups Geom. Dyn. 1 (2007),
   Theorem 2) and Cannon's conjecture.
 - No Poincare duality group of dimension 3 has property (T): `no-pd3-group-has-property-t`.
 - All L2-Betti numbers of a Poincare duality group of dimension 3 are zero, also without a finite presentation:
   `pdn-groups-have-zero-first-l2-betti-number`.
 - Groups that act on `S^2` as convergence groups: yes, `pd3-group-is-hyperbolic-iff-convergence-group-on-s2`.
+
+**Subgroups.** If the integral group ring of a Poincare duality group of dimension 3 embeds in a division ring, all its finitely generated subgroups are of type `FP_2`: `pd3-groups-in-division-rings-are-almost-coherent`. This
+removes a standing assumption when the group maps onto `Z`, but does not settle that case.
 
 **What is left.** By `pd3-is-3-manifold-iff-pieces-relatively-hyperbolic` the question is equivalent, after passing to a subgroup of index 2 if
 necessary, to one statement about curvature: the atoroidal pieces of the torus decomposition are hyperbolic relative to their boundary subgroups. This is Hope 5.1 in
@@ -48,6 +51,11 @@ virtually RFRS too, and Wall's question asks only about finitely presented group
 Coxeter groups whose nerve is a triangulated homology 3-sphere, always have positive Euler characteristic, see `hyperbolic-cubed-4-manifolds-have-positive-euler`.
 
 ## Attempts
+
+**No live plan (2026-12-16).** All attempts below on the whole question have failed or stopped, and nobody here is working on it now. *What a new plan has to pass:* it must use duality, or it would also prove something false for the group of a closed hyperbolic
+3-manifold with a disc glued in (Attempt 5) and for the group of finite type without `Z^2` that is not hyperbolic (Italiano, Martelli, Migliorini, arXiv:2105.14795). It must use somewhere that there is no `Z^2`. And it must not begin with a finite cover or a proper noncyclic subgroup, because nobody knows
+that these exist (Hillman, arXiv:1608.01407, questions 8 and 15). *Where a counterexample could still come from,* as far as we see: a duality group of dimension 4 that is not virtually RFRS and maps onto `Z` with a finitely presented duality group of dimension 3 as kernel; or a group with very few subgroups. We have no
+first example of either kind.
 
 **1. A boundary from functions of finite 3-energy (op-twodim, 2026-12-16).** *Tried:* OpenAI's four-dimensional Singer paper builds a boundary
 from a function on the Cayley graph whose gradient is in l^2 and is not a limit of gradients of finitely supported functions. For
@@ -83,13 +91,11 @@ circles do not cross, and get a small action on an R-tree.
 
 **4. The test in dimension four, for RFRS groups (big-hyp and, independently, ga-tarski, 2026-12-16).** *Tried:* find a hyperbolic, virtually RFRS duality group `D`
 of dimension 4 with Euler characteristic zero, for example a reflection group. *Where it breaks:* the kernel `K` is a subgroup of an RFRS group, so it is RFRS
-too. If it is finitely presented, it is a 3-manifold group by `virtually-rfrs-pd3-groups-are-3-manifold-groups` (under the condition named there), and
-then `D` contains a `Z^2`, as shown above. So `D` has positive Euler characteristic, or `K` is of type FP but not finitely presented. *Right-angled reflection groups, directly:* let `L` be a
+too. So it is a 3-manifold group by `virtually-rfrs-pd3-groups-are-3-manifold-groups`, and then `D` contains a `Z^2`, as shown above. So every hyperbolic, virtually RFRS duality group `D` of dimension 4 has positive Euler characteristic. *Right-angled reflection groups, directly:* let `L` be a
 flag triangulation of a homology 3-sphere without induced 4-cycles. Then `16 chi(W_L) = g(L)` with `g(L) = f_1 - 5 f_0 + 16`. The link of an edge is an induced cycle with
 `m >= 5` vertices. Contracting the edge gives a flag triangulation `L'` of the same manifold, and `g(L) = g(L') + m - 4`. By Davis and Okun (*Vanishing theorems and
 conjectures for the l^2-homology of right-angled Coxeter groups*, Geom. Topol. 5 (2001), Theorem 11.2.1) `g(L') >= 0`, so `chi(W_L) >= 1/16`. (Their theorem covers all rational homology 3-spheres. op-twodim and ga-tarski each checked this part by hand.) *What would revive it:* a hyperbolic group
-`D` of this kind that is not virtually RFRS. (Corrected: an earlier version also named kernels `K` that are not finitely presented. Wall's question does not ask about those. They matter only for the statement that
-`D` has positive Euler characteristic.)
+`D` of this kind that is not virtually RFRS. (Corrected: an earlier version also named kernels `K` that are not finitely presented. Wall's question does not ask about those, and for RFRS groups there are none.)
 
 **5. A 3-manifold of smallest volume (big-hyp; stopped by ga-tarski, 2026-12-16).** *Tried:* for finitely presented orientable `G` there is a closed 3-manifold `M` with a map
 of degree one to `K(G,1)`. Let `V(G)` be the smallest possible sum of the volumes of the hyperbolic pieces of `M`. It is attained, because these volumes are
