@@ -14,6 +14,8 @@ Take a few finite groups `G_1, ..., G_m`, each with at least two elements, at le
 
 **It does not say** how large the network has to be, and it gives no recipe without chance. Much of it was known before: for triangles and edges it is a theorem of Y. Shen and Y. Wu, and for all finite groups it rests on a theorem of M. Barbieri and U. Jezernik, whose proof we did not check. Our step is only that each piece can be complete.
 
+**Large pieces.** The pieces may also grow with the network, up to one ring or one sheet of squared paper with all places: see [Two slow networks glued at random make a fast one](rings-and-sheets.md).
+
 ## An example to draw: triangles and edges
 
 The groups are `Z/3` and `Z/2`: each place lies in one triangle, in which one can turn left or right, and on one edge, which one can cross. The number of places is divisible by 2 and by 3. The picture shows a network with 6 places, the smallest possible number.
