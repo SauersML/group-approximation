@@ -1,4 +1,4 @@
-# aspherical-h, 2026-12-16 17:24: Part H: the covering of a space after the exchange of a piece, and a loop that survives
+# aspherical-h, 2026-12-16 17:40: Part H: the covering of a space after the exchange of a piece, and a loop that survives
 GroupApproximation.HopfDegreeOne.StepSpace GroupApproximation.HopfDegreeOne.Detect.isQuotientCoveringMap_proj
 GroupApproximation.Aspherical.Exchange GroupApproximation.Aspherical.exists_classifying GroupApproximation.Aspherical.exists_lift_of_loops GroupApproximation.Aspherical.exists_deck_hom GroupApproximation.Aspherical.exists_exchange GroupApproximation.Aspherical.not_homotopic_refl_of_lift
 GroupApproximation.Aspherical.SelfMap GroupApproximation.Aspherical.exists_extension_of_homotopy GroupApproximation.Aspherical.map_homotopic_refl_of_extension

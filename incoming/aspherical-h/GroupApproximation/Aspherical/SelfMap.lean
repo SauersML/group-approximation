@@ -35,11 +35,11 @@ theorem exists_extension_of_homotopy [NormalSpace Y] (hA : IsClosed A) (hB : IsC
   let s : Y → I := fun y ↦ projIcc 0 1 zero_le_one (τ y)
   have hs : Continuous s := continuous_projIcc.comp τ.continuous
   have hs0 : ∀ y ∈ U, s y = 0 := fun y hy ↦
-    (congrArg (projIcc 0 1 zero_le_one) (h0 y hy)).trans projIcc_left
+    (congrArg (projIcc 0 1 zero_le_one) (h0 y hy)).trans (projIcc_left zero_le_one)
   have hs1 : ∀ y, y ∉ O → ∀ᶠ y' in 𝓝 y, s y' = 1 := by
     intro y hy
     filter_upwards [h1 y hy] with y' hy'
-    exact (congrArg (projIcc 0 1 zero_le_one) hy').trans projIcc_right
+    exact (congrArg (projIcc 0 1 zero_le_one) hy').trans (projIcc_right zero_le_one)
   -- the map on `B`
   let b : Y → Z := fun y ↦ if y ∈ O then H (s y, i y) else z
   have hbO : ∀ y ∈ O, b y = H (s y, i y) := fun y hy ↦ if_pos hy
