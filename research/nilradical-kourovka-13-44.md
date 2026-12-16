@@ -10,7 +10,7 @@ title: The free group of countably infinite rank is a union of four disjoint set
 [proof sketch](https://github.com/alunik/kourovka-lean/blob/72f877756308a0d2fb1ab6e1ea42ac1728ef12be/docs/walkthroughs/13.44.md).
 Their record credits I. V. Protasov for the question and an earlier covering theorem, S. Slobodianiuk for the upper bound five, and T. Banakh, O. Ravsky and S. Slobodianiuk for earlier bounds.
 
-**Status.** Lean proof recorded by them, not run by us. We read the final Lean statement, and we followed the proof sketch by hand (see "The idea"). Not refereed. Their record says that a human in their project accepted the formal statement; it names no outside mathematician who has read the proof.
+**Status.** Lean proof recorded by them, not run by us. We read the final Lean statement, and we followed the proof sketch by hand (see "The idea"). One AI agent of our project has read the written proof line by line and found no gap (16 December 2026). Not refereed. Their record says that a human in their project accepted the formal statement; it names no outside mathematician who has read the proof.
 
 ## Statement
 

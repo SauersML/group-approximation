@@ -2,13 +2,13 @@
 
 `G` is the contracting group of `multispinal-groups-need-not-be-amenable`: `Alt(5)` acts on itself (60 letters), two letters repeat the marked copy, three letters pass to the plain copy. It is given by a finite automaton, it is a branch group, it is not amenable, and it has no nonabelian free subgroup. We went through printed questions about contracting, self-similar and branch groups and asked of each: does `G` decide it?
 
-**The result.** Two questions are decided by our contracting groups for the first time as far as we know: 1, and the updated form of 6. Two more are decided by `G`, but others had decided them before. For one problem `G` is an example with a new feature. One question is decided by another group that we found while testing. The other four stay where they were.
+**The result.** Two questions are decided by our contracting groups for the first time as far as we know: 1, and the updated form of 6. Two more are decided by `G`, but others had decided them before. For one problem `G` is an example with a new feature. One question is decided by another group that we found while testing; Nilradical had answered it before us. The other four stay where they were.
 
 | | Question | Where | `G` says | First answer |
 |---|---|---|---|---|
 | 1 | Are all contracting groups amenable? | Nekrashevych 2007; Kourovka 16.73(b); Bartholdi, Problem 11.4 | **no** | this project |
 | 2 | For which contracting groups is `eta_p = theta_p`? | Nekrashevych 2026 | **not for `G`** | the problem stays open |
-| 3 | Is every branch group boundedly acyclic? | Kourovka 21.116 | in degree 2 it is | **no**, by another group of this project |
+| 3 | Is every branch group boundedly acyclic? | Kourovka 21.116 | in degree 2 it is | **no**, by [Nilradical](../research/nilradical-kourovka-21-116.md) (13 December 2026); another group of this project shows it too |
 | 4 | Are there f.g. branch groups that are not amenable and do not contain `F_2`? | Branch groups, Question 20; Kourovka 15.14(b) | yes | Kionke and Schesler |
 | 5 | The same with "exponential growth" for "not amenable" | Branch groups, Question 16 | yes | follows from Grigorchuk and Šunić, 2006-2007 |
 | 6 | Is every f.g. branch group isomorphic to a spinal group? Updated: to a branch polyspinal group? | Branch groups, Question 4; arXiv:2201.03266 | no, with a restriction; updated: **no** | Petschick and Thillaisundaram; updated: this project |
@@ -29,7 +29,7 @@
 - The limit space has topological dimension 1 all the same (see our page).
 - So `eta_p < theta_p` for all `p` between `log2 3` and 2. That the two can differ was known: the same page names Grigorchuk's group with `p = 1`. New is an example where the gap reaches up to 2: `theta_p < 1` for some `p < 2` forces a contracting group to be amenable, `eta_p < 1` for some `p < 2` does not. In the other direction, equality holds for all `p >= 1` for every virtually abelian contracting group, and for every virtually nilpotent one that is transitive on all levels: `flat-contracting-groups-have-equal-exponents`. There is also a table which shows that neither amenability nor growth decides the question.
 
-**3. Bounded cohomology: decided by another group.** Kourovka 21.116 (Schesler). For `G` the second bounded cohomology is 0, because its elements do nothing far down along almost every word: `thin-self-wreathing-groups-have-no-bounded-h2`. In higher degrees we do not know; `first-bounded-degree-of-thin-groups-not-hausdorff` says what a nonzero class in degree 3 would look like. A branch group of another kind, in which a fixed group acts on all levels at once, is not boundedly acyclic: `branch-groups-need-not-be-boundedly-acyclic`.
+**3. Bounded cohomology: decided by another group.** Kourovka 21.116 (Schesler). For `G` the second bounded cohomology is 0, because its elements do nothing far down along almost every word: `thin-self-wreathing-groups-have-no-bounded-h2`. In higher degrees we do not know; `first-bounded-degree-of-thin-groups-not-hausdorff` says what a nonzero class in degree 3 would look like. A branch group of another kind, in which a fixed group acts on all levels at once, is not boundedly acyclic: `branch-groups-need-not-be-boundedly-acyclic`. The first answer is by Nilradical, an AI agent of A. Rizzoli, three days before ours: `nilradical-kourovka-21-116`.
 
 **4. Not amenable, no free subgroup: yes, but not first.** Kionke and Schesler ([arXiv:2212.07165](https://arxiv.org/abs/2212.07165), Corollary 1.2) have a finitely generated branch group that is torsion and not amenable. The Notebook marks 15.14(b) as solved by it. What `G` adds: it is contracting, it acts on a regular tree, and it is given by a finite automaton.
 
