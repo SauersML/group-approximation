@@ -52,9 +52,6 @@ def toSub (f : A →ₗ[ZMod 2] A) (P : AddSubgroup A) (hP : ∀ x ∈ P, f x �
   { toAddSubmonoid := P.toAddSubmonoid
     smul_mem' := fun p _ hx => aeval_mem f P hP p hx }
 
-theorem mem_toSub (f : A →ₗ[ZMod 2] A) (P : AddSubgroup A) (hP : ∀ x ∈ P, f x ∈ P) (x : A) :
-    letI := polyModule f; x ∈ toSub f P hP ↔ x ∈ P := Iff.rfl
-
 theorem X_smul_eq (f : A →ₗ[ZMod 2] A) (x : A) :
     letI := polyModule f; (X : (ZMod 2)[X]) • x = f x := by
   change (Polynomial.aeval f (X : (ZMod 2)[X]) : Module.End (ZMod 2) A) x = f x

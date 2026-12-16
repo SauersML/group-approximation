@@ -249,14 +249,6 @@ theorem tp_mul (i j : I) : (tp i * tp j : E φ) = tp (i + j) := by
   · simp only [mul_z, tp_x, tp_z, map_zero, add_zero]
   · rfl
 
-theorem tp_mul_mk (i : I) (x : I →₀ V) (z : M) : (tp i * ⟨x, z, 0⟩ : E φ) = ⟨sh i x, z, i⟩ := by
-  apply E.ext
-  · rw [mul_x]; exact zero_add _
-  · rw [mul_z]
-    change 0 + z + beta φ 0 (sh i x) = z
-    rw [map_zero, AddMonoidHom.zero_apply, zero_add, add_zero]
-  · exact add_zero i
-
 theorem mk_mul_tp (x : I →₀ V) (z : M) (i : I) : (⟨x, z, 0⟩ * tp i : E φ) = ⟨x, z, i⟩ := by
   rw [mul_of_i (p := (⟨x, z, 0⟩ : E φ)) rfl]
   apply E.ext
@@ -370,10 +362,6 @@ def zeroSub (P : AddSubgroup ((I →₀ V) × M)) (hP : ∀ v ∈ P, ∀ w ∈ P
     rw [inv_of_i hp, hP _ hp' _ hp', add_zero]
     exact ⟨rfl, P.neg_mem hp'⟩
 
-theorem mem_zeroSub {P : AddSubgroup ((I →₀ V) × M)}
-    {hP : ∀ v ∈ P, ∀ w ∈ P, beta φ v.1 w.1 = 0} {p : E φ} :
-    p ∈ zeroSub P hP ↔ p.i = 0 ∧ (p.x, p.z) ∈ P := Iff.rfl
-
 /-- `zeroSub P` is stable under conjugation by `s` if `P` is stable under `Th s`. -/
 theorem conj_mem_zeroSub {P : AddSubgroup ((I →₀ V) × M)}
     {hP : ∀ v ∈ P, ∀ w ∈ P, beta φ v.1 w.1 = 0} {s : E φ} (hs : ∀ w ∈ P, Th s w ∈ P) {d : E φ}
@@ -395,8 +383,6 @@ def czSub (H : Subgroup (E φ)) : AddSubgroup M where
     change (cz (-z) : E φ) ∈ H
     rw [cz_neg]
     exact H.inv_mem hz
-
-theorem mem_czSub {H : Subgroup (E φ)} {z : M} : z ∈ czSub H ↔ (cz z : E φ) ∈ H := Iff.rfl
 
 /-- Functoriality of `E φ`. -/
 noncomputable def map {φ : I → V →+ V →+ M} {φ' : J → V' →+ V' →+ M'} (f : I →+ J) (g : V →+ V')

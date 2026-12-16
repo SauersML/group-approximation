@@ -14,8 +14,8 @@ public import Mathlib.GroupTheory.Index
 /-!
 # The definitions of the statement
 
-The shared block repeats the definitions of `BltQuestion86/Challenge.lean` byte for byte. They are
-explained there.
+The distance between permutations, permutation stability, LERF and amenability, word for word as in
+the statement of the theorem, where their sources are explained.
 -/
 
 @[expose] public section

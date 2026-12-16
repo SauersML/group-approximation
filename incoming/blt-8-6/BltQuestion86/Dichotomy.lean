@@ -74,8 +74,6 @@ def flat : AddSubgroup ((ℤ →₀ VV) × evs) where
     change -(v.1 a).1 = 0
     rw [hv a, neg_zero]
 
-theorem mem_flat {w : (ℤ →₀ VV) × evs} : w ∈ flat ↔ ∀ a, (w.1 a).1 = 0 := Iff.rfl
-
 theorem beta_flat {x : ℤ →₀ VV} (hx : ∀ a, (x a).1 = 0) (y : ℤ →₀ VV) : beta ph x y = 0 := by
   rw [beta_eq_sum]
   refine Finset.sum_eq_zero fun a _ => Finset.sum_eq_zero fun b _ => evs_ext fun l => ?_
@@ -216,8 +214,6 @@ def res (k : ℕ) : evs →+ (Fin k → ZMod 2) :=
 /-- The form of the quotient of `G` by the sequences that vanish below `k`. -/
 noncomputable def phk (k : ℕ) (n : ℤ) : VV →+ VV →+ (Fin k → ZMod 2) :=
   (AddMonoidHom.compHom (res k)).comp (ph n)
-
-theorem phk_apply (k : ℕ) (n : ℤ) (v w : VV) : phk k n v w = res k (ph n v w) := rfl
 
 theorem phk_periodic (k : ℕ) (n n' : ℤ) (h : (aa k : ℤ) ∣ n - n') : phk k n = phk k n' := by
   refine AddMonoidHom.ext fun v => AddMonoidHom.ext fun w => funext fun l => ?_
