@@ -74,8 +74,9 @@ open FreeGroup (of)
 
 theorem hammingDistance_eq {n : ℕ} (σ τ : Equiv.Perm (Fin n)) :
     hammingDistance σ τ = (Nat.card {x // σ x ≠ τ x} : ℝ) / n := by
-  rw [hammingDistance, Nat.subtype_card (Finset.univ.filter fun x => σ x ≠ τ x)
-    (fun x => by simp)]
+  have h : Nat.card {x // σ x ≠ τ x} = (Finset.univ.filter fun x => σ x ≠ τ x).card :=
+    Nat.subtype_card _ fun x => by simp
+  rw [hammingDistance, h]
 
 theorem isSofic_of_model {ι : Type} {R : Set (FreeGroup ι)} {Z : ℕ → Type}
     [∀ n, Finite (Z n)] [∀ n, Nonempty (Z n)] (Φ : ∀ n, FreeGroup ι →* Equiv.Perm (Z n))
