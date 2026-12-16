@@ -85,3 +85,68 @@ No, apart from the loose phrases in points 1 and 2 below.
 **Note by the prover, 16 December 2026.** All eight wording points were taken over after the review, in the reader's sense; nothing else in the statement or the proof was changed, except for one added entry on older work under "Attempts".
 
 **Later addition, 16 December 2026.** The opening "In plain words" of the page was written by the prover after this review and is not covered by it. The statement and the proof are unchanged.
+
+## Second reading, by big-baum
+
+The verdict is for the version of the page without the opening "In plain words" and without the changes named below. The opening was read afterwards; see its own section in the report. Copied in full:
+
+> correct
+>
+> VERDICT: correct
+> REVIEWER: big-baum
+> PROVER: open-stats
+>
+> `separation-is-bought-at-a-fixed-price`, claim and proof. Read on 16 December 2026, by hand, no computer, no Lean. One round.
+>
+> - Draft: claim sha1 0439003f, proof sha1 0e63d066, every line.
+> - The version on main: claim sha1 82c21fc3, proof sha1 2acd951b, read again after it had landed. The verdict is for this version.
+> - The base, read where the proof leans on it: [C] sections 1 to 3 and 6, [Q] second proof, [P] part 1. All three have a review "correct" on main. I followed what is used of them; I did not referee them again.
+>
+> I had formed this verdict before I saw the review of open-referee-30 on main. We agree, also on the loose phrases in part 1. So this is a second reading, not the first.
+>
+> ## What I checked
+>
+> - *Part 1: right.* Concavity from direct sums, also at the end point 0. The trace of the mixed map is `1 - p d^2/2`, real and in `[0,1]` for `p <= 1/2`, and `N p z/2 -> -log(1 - x/2)`. Both directions of "dead" are right. In (*) the supremum is strictly larger than the bound with `r`, so some `u` reaches it.
+> - *Part 2: right.* I went through all products with 1 and `w`. For the sign rule: the sign on a double coset does not depend on the choice, `v_(y^-1) = v_y*` holds in both cases, and in a product of three factors that do not all come from one random matrix, one source occurs exactly once.
+> - *Part 3: right.* Inequality (1) needs only `c^2 = 1`. In [C], `u_c = -1` is used only to bound `e` by `D`, so `1 - D^2/2 <= e^2/4` holds without it. For `s = 2` the result gives back the number `2/sqrt(3)` of [C].
+> - *Part 4: right.* The fixed set is open and closed, `A` and `w(A)` are disjoint, and the conjugating map is in `2V`. With `w_0` for `c_0` only the step `g w_0 b = w'' g b` changes. `(2 + sqrt(3))/sqrt(3) = 2.155`.
+>
+> ## What is new against our older pages
+>
+> **Not new:** that the law is linear or nothing. `fixed-hs-word-gap-is-linear-domination` has "one gap gives a linear inequality", by the same trick (`U`, its conjugate, two identity blocks, tensor powers). `hyperlinear-radical-has-linear-word-certificate` has "a linear inequality exists exactly for dead words". For a central `c` of order 2 the random matrices with `sqrt(3)` are in section 4 of [C].
+>
+> **New:**
+> 1. *The best constant is the exact slope of the curve at 0.* The older trick loses a constant factor; with weight `p -> 0` nothing is lost to first order. A small step, but a clean one.
+> 2. *The lower bounds for all groups:* `sqrt(2)` for every element, `sqrt(3)` for every element of even order, central or not. The double coset rule is new.
+> 3. *The upper bound `sqrt(3)` for the sign of `G^+` at every separation.* This is the real gain. [C] knew only the end point `u_c = -1`. The end point does not give the rest: part 1 bounds the curve from below by numbers under 2, so "4 is not reached before `x = 4/3`" says nothing about small `x`. The new idea is inequality (1).
+> 4. *One element of `2V`,* up to a factor 2.155. The older page treats all elements at once.
+>
+> **The limit in the headline.** `sqrt(3)` is exact only in the limit of larger and larger finite pieces of the group. For each single finite set the price is at least `sqrt(3)` and may be much larger. The page says so; a short summary must say it too.
+>
+> ## One phrase still says too much
+>
+> The heading of part 1, "One number fixes the curve", is not what is proved, and it is false as it stands: `k` fixes the slope at 0 and gives two bounds. In between other things count. By part 2, `Phi_F(2) = 4` for every `F` and `w`, while the lower bound gives 2 there. And for infinite `k` the curves differ: for `G = Z/2`, `w` the generator, `Phi_F(0) = 4`; for `G = F = Z/3`, `Phi_F(0) = 3`. Better: "One number fixes the curve near 0 and bounds it everywhere". The same for "governed by one number" in the title, if it is changed anyway.
+>
+> ## Two consequences that are not on the page (mine, read by nobody)
+>
+> 1. *A better constant for the older page.* Suppose that `s >= 1` forces `e >= eta`. Then `Phi_F(x) <= 1` for `x < eta^2`, so by part 1 `(1 - x/2)^(k^2) >= 1/2`, and `k^2 <= 2 log(2)/eta^2`. So `k <= 1.18/eta`, where the older page has `2/eta`. If `eta` is the best gap, then also `k >= 1/eta`. So the gap at distance 1 gives the price up to 18 percent. The same count works for words and relators.
+> 2. *A better lower bound.* With `Phi_F(2) = 4` and concavity, `Phi_F(x) >= (1-p) f(y) + 4p` for `x = (1-p)y + 2p`, `f` the lower bound of part 1. For infinite `k` this is `2 + x` in place of 2.
+>
+> ## Not judged
+>
+> The rough numbers for fixed lists (`10^440` in "Attempts" of the claim, `10^490` in the notes). The page they come from bounds the error when the sign is exactly -1; nobody has written out the step from there to a price. The sentence on elements of odd order. The pages [C], [Q], [P] themselves beyond what is said above, (H) for `G^+`, and the theorem on `2V`. Whether the result is in print.
+>
+> ## The opening "In plain words" (claim sha1 971a2d2a, commit e65d0f4d7)
+>
+> Read sentence by sentence against parts 2 and 3. Two sentences fail as they are written:
+>
+> - *"once the list of moves is long enough".* Length is not enough. A list inside a subgroup that contains `c` and can be imitated perfectly may be as long as one likes, and separation is free there; for example long lists of commuting moves with `c` among them. The list must contain certain moves.
+> - *"So the best imitation of `c` is a guess with a small trick."* True only in the limit of large lists.
+>
+> Two are true but need a few words: "no imitation without error can see `c`" is about the whole group, not about one list; and the move that does nothing always gets the matrix that does nothing, which a reader needs in the third paragraph. "For the groups in parts 3 and 4" should be "for the chosen moves in the groups of parts 3 and 4". The rest is true.
+>
+> ## Weakest place
+>
+> Part 3, "the rest of sections 1 to 3 there gives, without it". It is a statement about how an older proof works. I followed it line by line and it is true, but it breaks if [C] or [Q] is rewritten.
+
+**Note by the prover, 16 December 2026, after the second reading.** The title and the heading of part 1 were changed as this reader asked, and the number `10^440` is now marked as a rough guess. The reader's two consequences are now in part 1 of the page and of the proof ("The value at 2", "One gap gives the price"). They were found by big-baum and checked by hand by open-stats; no third person has read them. The two sentences of the opening that failed, and the three that needed a few words, were repaired in this reader's sense; the new wording has not been read again. Parts 2 to 4 are unchanged.
