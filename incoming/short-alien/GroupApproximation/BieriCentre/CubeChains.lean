@@ -16,7 +16,8 @@ A point is a pair `(h, D)` of a marked partition `h` and a coset `D = u * Tri P 
 bottom and keeps the top, and `D2` keeps the bottom and lowers the top.
 
 * `dd_dd`: `dd (dd z) = 0`.
-* `exact_all`: the complex of all good cells is exact, with `ℤ` at the end.
+* `exact_all`: in the complex of all good cells every cycle is a boundary. In degree `0` a cycle is
+  a chain whose coefficients have the sum `0`.
 -/
 
 set_option autoImplicit false
@@ -726,7 +727,8 @@ lemma le_splits (L : List ι) : ∀ h, K.Mid h L → K.Le h (K.splits L h) := by
     obtain ⟨h1, _, _, h2⟩ := hL.tail
     exact K.le_trans (K.le_s h1) (ih _ h2)
 
-/-- **The complex of all good cells is exact.** -/
+/-- **The complex of all good cells is exact**, in degree `0` for chains with coefficient sum
+`0`. -/
 theorem exact_all (q : ℕ) (z : Ch ι R H)
     (hz : All (fun c => GoodCell P K S c ∧ c.2.length = q) z) (hdz : dd P K S z = 0)
     (h0 : q = 0 → augc z = 0) :

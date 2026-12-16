@@ -133,17 +133,20 @@ lemma mir_gam {hΩ : ∀ b ∈ F, ∀ x ∈ Ω, b x ∈ Ω} (hM : Mirror F Ω ρ
   · have h4 := h2 _ ((mem_map_mirror hM.invol Q x).1 hx)
     rw [mir_snd, rel_e, h4, rel_e, hM.invol]
 
+-- from here on `mir` is only used through the lemmas above
+attribute [local irreducible] mir
+
 /-- The mirror image of `Gam P F Ω C Q`. -/
 noncomputable def mirEquiv {hΩ : ∀ b ∈ F, ∀ x ∈ Ω, b x ∈ Ω} (hM : Mirror F Ω ρ) (C Q : Finset ι) :
     (Gam P F Ω hΩ C Q : Subgroup (Amb ι R)) ≃*
       (Gam P F Ω hΩ (Q.map ρ.toEmbedding) (C.map ρ.toEmbedding) : Subgroup (Amb ι R)) where
-  toFun g := ⟨mir ρ g, mir_gam hM g.2⟩
-  invFun g := ⟨mir ρ g, by
+  toFun g := ⟨mir ρ g.1, mir_gam hM g.2⟩
+  invFun g := ⟨mir ρ g.1, by
     have h := mir_gam hM g.2
     rwa [map_map_mirror hM.invol, map_map_mirror hM.invol] at h⟩
-  left_inv g := Subtype.ext (mir_mir hM.invol g)
-  right_inv g := Subtype.ext (mir_mir hM.invol g)
-  map_mul' g g' := Subtype.ext (mir_mul hM.invol g g')
+  left_inv g := Subtype.ext (mir_mir hM.invol g.1)
+  right_inv g := Subtype.ext (mir_mir hM.invol g.1)
+  map_mul' g g' := Subtype.ext (mir_mul hM.invol g.1 g'.1)
 
 /-- **General position.** -/
 theorem gam_fp [Nontrivial R] (hN : Nice F Ω) (hM : Mirror F Ω ρ)

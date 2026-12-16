@@ -10,7 +10,8 @@ import GroupApproximation.BieriCentre.FPGroup
 # The groups `Gam P F Ω S S` are of type `FP_n` for all `n`
 
 * `GroupFP.of_pred`: the criterion for type `FP_n`, for one set of cells with a boundary map.
-* `stab_fp`: the stabilizer of a cell is isomorphic to a group `Tri P T`.
+* `stab_fp`: the stabilizer of a cell is of type `FP_n` for all `n`, if all groups `Tri P T` are;
+  the proof shows that it is isomorphic to one of them.
 * `exists_reps`: the cells whose tops have at most `r` breakpoints form finitely many orbits.
 * `gam_diag_fp`: so `Gam P F Ω S S` is `FP_n` for all `n`, if all groups `Tri P T` are.
 -/
@@ -124,7 +125,6 @@ theorem GroupFP.of_pred {G : Type} [Group G] (n : ℕ) [MulAction G W] (Q : ℕ 
       refine ⟨⟨⟨e, he⟩, hQe⟩, Quotient.sound' ?_⟩
       exact MulAction.orbitRel_apply.2 ⟨g⁻¹, Subtype.ext he'.symm⟩
   · intro i hi x
-    change GroupFP (n - i) (MulAction.stabilizer G (x : X i))
     rw [SubMulAction.stabilizer_of_subMul]
     exact stab i hi x.1 x.2
   · intro i g c
@@ -218,7 +218,8 @@ lemma mvC_one_fix (g : Amb ι R) {y : Pt ι R H} (hy : GoodPt P K S y) {u : Amb 
       rw [h1]
       exact Subgroup.mul_mem_cancel_left _ (Subgroup.inv_mem _ h)
 
-/-- The stabilizer of a cell is isomorphic to a group of triangular matrices. -/
+/-- If all groups `Tri P T` are of type `FP_n` for all `n`, so is the stabilizer of a cell: it is
+isomorphic to one of them. -/
 lemma stab_fp [Nontrivial R]
     (hT : ∀ (T : Finset ι) (n : ℕ), GroupFP n (Tri P T : Subgroup (Amb ι R)))
     {c : Cell ι R H} (hc : GoodCell P K S c)
@@ -448,7 +449,8 @@ theorem gam_diag_fp [Nontrivial R] (K : Marks F Ω H)
     exact Sm_dd (prj_spec g).1 g.1 hc.1
   · change All (Low' P K S (4 * n + 4 + S.card) i) (dd P K S (single c 1))
     rw [dd_apply]
-    have h1 : All (fun c' => c' = c) (single c (1 : ℤ)) := All.single rfl 1
+    have h1 : All (fun c' => c' = c) (single c (1 : ℤ)) :=
+      All.single (Q := fun c' : Cell ι R H => c' = c) rfl 1
     have h2 : ∀ c' : Cell ι R H, c' = c → c'.2.Nodup := fun c' h => by
       rw [h]
       exact hlen _ c hc

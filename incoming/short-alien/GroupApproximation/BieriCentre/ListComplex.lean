@@ -16,8 +16,7 @@ boundary. The empty list spans the group of `0`-chains, so this is an augmented 
 * `exists_bd_eq_of_cone`: if for any finitely many good lists there is one element `v` that can be
   put before all of them, then the complex is exact.
 
-Two cases are used. For increasing lists in a directed poset without a largest element the element
-`v` lies above everything. For columns of a matrix group it is a column with a fresh index.
+It is used for lists of columns of matrices, where `v` is a column with a fresh index.
 -/
 
 set_option autoImplicit false
@@ -149,23 +148,5 @@ theorem exists_bd_eq_of_cone {Good : List Ω → Prop}
   refine Finsupp.supported_mono ?_ (push_mem_supported v h1)
   rintro _ ⟨l, hl, rfl⟩
   exact ⟨hv l hl, by rw [List.length_cons, (hz' l hl).2]⟩
-
-/-! ## Increasing lists in a directed poset -/
-
-section Directed
-
-variable [PartialOrder Ω] [IsDirectedOrder Ω] [NoMaxOrder Ω] [Nonempty Ω]
-
-/-- For any finitely many decreasing lists there is one element above all of them. -/
-theorem exists_cone_of_directed (s : Finset (List Ω))
-    (hs : ∀ l ∈ s, l.Pairwise (fun a b => b < a)) :
-    ∃ v : Ω, ∀ l ∈ s, (v :: l).Pairwise (fun a b => b < a) := by
-  classical
-  obtain ⟨u, hu⟩ := (s.biUnion List.toFinset).exists_le
-  obtain ⟨v, hv⟩ := exists_gt u
-  refine ⟨v, fun l hl => List.pairwise_cons.2 ⟨fun a ha => ?_, hs l hl⟩⟩
-  exact lt_of_le_of_lt (hu a (Finset.mem_biUnion.2 ⟨l, hl, List.mem_toFinset.2 ha⟩)) hv
-
-end Directed
 
 end BieriCentre.ListComplex

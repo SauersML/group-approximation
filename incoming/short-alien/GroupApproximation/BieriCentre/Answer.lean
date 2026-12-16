@@ -11,8 +11,10 @@ import GroupApproximation.BieriCentre.ThompsonNice
 /-!
 # The answer to Bieri's question
 
-For every prime number `p` there is a group of type (FP)_∞ whose centre is isomorphic to the
-additive group of `ℤ[1/p]`. The group consists of products `A * perm b`, where `b` is in Thompson's
+R. Bieri wrote in 1980 (Math. Z. 170, p. 264): "It would be highly interesting to know whether in
+fact every group of type (FP)_∞ has finitely generated centre." The answer is no: for every prime
+number `p` there is a group of type (FP)_∞ whose centre is isomorphic to the additive group of
+`ℤ[1/p]`. The group consists of products `A * perm b`, where `b` is in Thompson's
 group `F` and `A` is a triangular matrix over `ℤ[1/p]` with powers of `p` on the diagonal; one
 column and one row are trivial.
 -/
@@ -58,7 +60,8 @@ theorem exists_group {p : ℕ} (hp : p.Prime) : ∃ (G : Type) (_ : Group G),
   obtain ⟨φ⟩ := hcen
   exact not_fg_of_mulEquiv hp hπ φ ((Group.fg_iff_subgroup_fg _).2 hfg)
 
-/-- **Answer to Bieri's question of 1980: no.** -/
+/-- **Answer to Bieri's question of 1980**, whether every group of type (FP)_∞ has a finitely
+generated centre: no. For every prime number `p` there is one whose centre is `ℤ[1/p]`. -/
 theorem answer :
     (¬ ∀ (G : Type) [Group G], IsFPInfinity G → (Subgroup.center G).FG) ∧
     ∀ p : ℕ, p.Prime → ∃ (G : Type) (_ : Group G),

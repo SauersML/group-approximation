@@ -14,9 +14,10 @@ import GroupApproximation.BieriCentre.Pairs
 * `Gam P F Ω C Q`: the members `g` of `Big P F Ω` with `g.1 (e q) = e q` for `q` in `Q` (columns)
   and `g.2 (e x) = e x` for `x` in `C` (rows).
 * `gam_split`: the two factors of a member of `Gam P F Ω C Q`.
-* `centreEquiv`: for `a < c` in `Ω` the centre of `Gam P F Ω {c} {a}` consists of the matrices that
-  differ from the identity only in the entry `(a, c)`; so it is isomorphic to the additive group
-  of `R`.
+* `exists_centre_equiv`: let `R` be a domain, `Ω` infinite and `a < c` in `Ω`, and suppose that `P`
+  has a member other than `1` and that only the identity of `F` fixes all points of `Ω`. Then the
+  centre of `Gam P F Ω {c} {a}` is isomorphic to the additive group of `R`: it consists of the
+  matrices that differ from the identity only in the entry `(a, c)`.
 -/
 
 set_option autoImplicit false

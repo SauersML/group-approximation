@@ -15,8 +15,8 @@ the set of possible images of `e c`. Lists of such vectors, the newest first, ar
 member differs from all older ones by a vector with the same leading index and a leading
 coefficient in `P`, and these indices grow and are larger than all members of `C ∪ Q` below `c`.
 
-* `gam_step`: if `Gam P F Ω C (Q + c)` is of type `FP_n`, and if `Gam P F Ω C (Q + c + L)` is of
-  type `FP_{n-i}` for all sets `L` with `i > 0` members, then `Gam P F Ω C Q` is of type `FP_n`.
+* `gam_step`: if `Gam P F Ω C (Q + c)` is of type `FP_n`, and if `Gam P F Ω C Q'` is of type `FP_m`
+  for all `m < n` and all finite subsets `Q'` of `Ω`, then `Gam P F Ω C Q` is of type `FP_n`.
 -/
 
 set_option autoImplicit false
