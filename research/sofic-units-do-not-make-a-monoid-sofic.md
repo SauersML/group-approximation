@@ -1,0 +1,32 @@
+---
+rg: 2
+id: sofic-units-do-not-make-a-monoid-sofic
+kind: claim
+title: A finitely generated monoid whose group of units is residually finite, and whose non-units form one orbit of right-zero elements, need not be sofic
+distinct_from:
+  kun-thom-nonsofic-wreath: that is about groups; this is about monoids with a residually finite group of units.
+  commuting-sofic-actions-need-not-combine: that is about actions on sets by permutations; here a transitive set is made into a monoid and acts by maps that are far from injective.
+---
+**Definition** (Ceccherini-Silberstein and Coornaert; Kambites). A monoid `M` is *sofic* if for every finite `K ⊆ M` and `ε > 0` there are a nonempty finite set `Y` and maps `f_m : Y -> Y`, `m ∈ M`, with `f_1 = id`, such that `f_g(f_h(y)) = f_{gh}(y)` for at least `(1 − ε)|Y|` points `y`, for `g, h ∈ K`, and `f_g(y) = f_h(y)` for at most `ε|Y|` points, for
+`g ≠ h` in `K`. This is left soficity. `M` is right sofic if the opposite monoid is sofic.
+
+**Statement.** Let `Γ < G` be a pair of Kun and Thom (`kun-thom-nonsofic-wreath`, Theorem E), and let `X = Γ\G` be the set of right cosets `Γg`, on which `G` acts from the right. Let `M = G ⊔ X` with the product of `G` and
+
+    x·g = xg,    g·x = x,    x·y = y      (g ∈ G, x, y ∈ X).
+
+Then `M` is a finitely generated monoid with the following properties.
+1. The `J`-class of the identity is `G`. It is the group of units, and it is residually finite.
+2. `M` is not sofic.
+3. `M` is right sofic.
+4. For every orbit of the right translation action of `G` on `M`, the quotient of `G` by the pointwise stabilizer of the orbit is residually finite. For `q = 2` these stabilizers are trivial.
+
+**The questions it answers.** M. Kambites, *A large class of sofic monoids*, arXiv:1401.7248v1, p. 11 (Semigroup Forum 91 (2015), 282–294).
+- Question 5.3: "Let M be a monoid in which the J-class of the identity is a sofic group. Is M necessarily sofic?" No.
+- Question 5.2: "Let M be a monoid in which the J-class of the identity is a sofic group G, and such that quotients of G by orbit stabilisers under the right translation action on M are all sofic. Is M necessarily sofic?" No, by item 4. (In that paper the quotients are by pointwise stabilizers of orbits.) Kambites proves soficity when these quotients are amenable; the example shows that "amenable" cannot be replaced by "residually finite".
+
+T. Ceccherini-Silberstein and M. Coornaert, *On sofic monoids*, arXiv:1304.4919v5, p. 22, on left and right soficity: "We don't know, however, whether or not these two notions also coincide for general monoids." They do not, by items 2 and 3.
+
+**Trust.** Item 2 rests on Kun and Thom, arXiv:2608.06222v3, Theorems E and 4.1, an unrefereed preprint of 2026. The other items are elementary. For `q = 2`, `r = d = 3` this repository has a Lean file, `GroupApproximation/CommutingSoficActions/KunThomCosetAction.lean`, whose statement is that the action of `G` on `G/Γ` is not sofic; the second proof in the route deduces item 2 from that statement. The step from monoids to actions is not formalized, and we did not build the file or inspect its axioms for this claim.
+
+**What it does not say.** Question 5.4 of the same paper, whether soficity depends only on the units and their right translation action, is not answered. In our example the failure comes from the right action alone, which fits a positive answer. The monoid `M` is far from cancellative; a nonsofic group is a cancellative nonsofic monoid, so
+the remark in arXiv:1304.4919 that such an example would be interesting is answered by the nonsofic groups themselves.
