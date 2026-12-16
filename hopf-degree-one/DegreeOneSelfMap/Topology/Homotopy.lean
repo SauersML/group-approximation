@@ -202,7 +202,7 @@ theorem sphere_zero_eq_or_neg (x y : Sphere 0) : x = y ∨ x = -y := by
     intro a b hab
     apply PiLp.ext
     intro i
-    obtain rfl : i = 0 := Subsingleton.elim i 0
+    obtain rfl : i = 0 := by omega
     exact hab
   rcases mul_self_eq_mul_self_iff.mp ((key x).trans (key y).symm) with h | h
   · exact Or.inl (Subtype.ext (hext _ _ h))

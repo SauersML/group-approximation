@@ -675,8 +675,9 @@ theorem join_mem_range (r : R) {s : ℝ} {p : ℝ × ℝ} (h0 : 0 ≤ s) (h1 : s
     join r s (bdry rel r p) p ∈ Set.range (emb rel) := by
   have hs : 0 ≤ (s + 1) / 2 := by linarith
   have hn : ‖((s + 1) / 2) • p‖ ≤ 1 := by
+    have hs' : (s + 1) / 2 ≤ 1 := by linarith
     rw [norm_smul, Real.norm_of_nonneg hs]
-    exact mul_le_one₀ (by linarith) (norm_nonneg _) h.norm_le
+    exact (mul_le_of_le_one_left (norm_nonneg _) hs').trans h.norm_le
   obtain ⟨u, t, hut⟩ := exists_sq hn
   refine ⟨PC.disc rel r u t, ?_⟩
   rw [emb_disc, hut, discPt_eq_join rel r h0 h]

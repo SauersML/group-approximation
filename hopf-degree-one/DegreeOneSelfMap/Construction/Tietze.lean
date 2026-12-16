@@ -156,7 +156,9 @@ def mulRightEquiv (c : Path y z) : Path x y ≃ₕ Path x z where
 theorem exists_path_map_homotopic {A B : Type*} [TopologicalSpace A] [TopologicalSpace B]
     (h : A ≃ₕ B) {a b : A} (θ : Path (h.toFun a) (h.toFun b)) :
     ∃ κ : Path a b, (κ.map h.toFun.continuous).Homotopic θ := by
-  obtain ⟨k, hk⟩ := (FundamentalGroupoidFunctor.equivOfHomotopyEquiv h).functor.map_surjective
+  let e : FundamentalGroupoid A ≌ FundamentalGroupoid B :=
+    FundamentalGroupoidFunctor.equivOfHomotopyEquiv h
+  obtain ⟨k, hk⟩ := e.fullyFaithfulFunctor.map_surjective
     (X := FundamentalGroupoid.mk a) (Y := FundamentalGroupoid.mk b)
     (Path.Homotopic.Quotient.mk θ)
   obtain ⟨κ, rfl⟩ := Path.Homotopic.Quotient.mk_surjective k

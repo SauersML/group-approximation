@@ -234,7 +234,7 @@ theorem mapGenerator_kills_relations (f : R →+* S)
         (x i k hik (f (a * b)))⁻¹ = 1
       rw [x_commutator, map_mul]
       simp
-      all_goals assumption
+      assumption
 
 /-- The coefficientwise homomorphism `St_I(R) → St_I(S)` induced by a
 unital ring homomorphism `R → S`. -/

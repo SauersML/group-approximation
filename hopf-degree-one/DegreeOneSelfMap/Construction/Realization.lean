@@ -36,9 +36,13 @@ open Classical in
 `E`. -/
 def vertex (T : (V → ℝ) ≃L[ℝ] E) (v : V) : E := T (Pi.single v (1 : ℝ))
 
+omit [Fintype V] in
+open Classical in
 theorem symm_vertex_self (T : (V → ℝ) ≃L[ℝ] E) (v : V) : T.symm (vertex T v) v = 1 := by
   rw [vertex, T.symm_apply_apply, Pi.single_eq_same]
 
+omit [Fintype V] in
+open Classical in
 theorem symm_vertex_of_ne (T : (V → ℝ) ≃L[ℝ] E) {v w : V} (h : w ≠ v) :
     T.symm (vertex T v) w = 0 := by
   rw [vertex, T.symm_apply_apply, Pi.single_eq_of_ne h]
