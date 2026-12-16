@@ -44,21 +44,23 @@ Draw an edge between `x` and `s x` if they are different.
 
 *Proof.* `T_1` is the path `1, 0`. In `T_(n+1)` the words `x0` and `x1`, `x in T_n`, form two copies of `T_n` with the same edges. The only words `xy` at which `V` acts while it does not act at `x` are `q_n 0` and `q_n 1`, and by (1) they are joined by an edge. The words `p_n 1 = p_(n+1)` and `p_n 0 = q_(n+1)` are the open ends. So `T_(n+1)` is the path from `p_n 1` to `q_n 1`, then `q_n 0`, and back to `p_n 0`. So from either end its first `2^n` points are `T_n u` with one letter `u`, from `p_n u` to `q_n u`. The second statement follows by induction, since `T_n` is in turn counted from `p_n`. QED
 
-In the same way the orbit of `1^oo` is an infinite path `xi_0 = 1^oo, xi_1, xi_2, ...`, and its first `2^m` points are the `x 1^oo`, `x in T_m`, in the order from `p_m` to `q_m`.
+## 3. A node looks like three places in one orbit
 
-## 3. The Schreier graph with four ends
+Let `m >= 1`. For `t in {b,c,d}` let `chi_t : V -> {0,1} = Z/2` be the homomorphism with kernel `{1,t}`. By (1), the letter among `b, c, d` that acts trivially on `1^k 0 {0,1}^oo` runs through all three when `k` runs through `m, m+1, m+2`. So for each `t in {b,c,d}` there is a `k_t in {m, m+1, m+2}` such that `t` acts trivially on `1^(k_t) 0 {0,1}^oo`, and the two other letters change the next letter `y`. In other words,
 
-Let `Y` be the set of germs at `1^oo` of the elements of `G`: the class `[g]` consists of the elements that agree with `g` in a neighbourhood of `1^oo`. `G` acts on `Y` by `h[g] = [hg]`. (This graph is known, see the claim. We only need the following.)
+    (3)   s(1^(k_t) 0 y 1^oo) = 1^(k_t) 0 (y + chi_t(s)) 1^oo   for all s in V.
 
-Let `s_i` be a letter with `s_i xi_(i-1) = xi_i`, and `g_i = s_i ... s_1`, `g_0 = 1`.
+Now let `Z_m = T_m x V`, and let the letters act on the pairs `(x,v)` with `x != q_m` by
 
-**Lemma 2.** `Y` consists of the elements `[g_i v]`, `i >= 0`, `v in V`, and these are pairwise different. `V` acts on the four elements `[g_0 v] = [v]` by left multiplication. If `s` is a letter and `s xi_i = xi_j`, and if `i >= 1` or `s = a`, then `s[g_i v] = [g_j v]`.
+    (4)   s(x,v) = (sx, v)   if s = a or x != p_m;        s(p_m,v) = (p_m, sv)   if s in V.
 
-*Proof.* Different `i` give different images of `1^oo`. By (1) each of `b, c, d` moves points in each neighbourhood of `1^oo`; so the four germs `[v]` are different, and so are the `[g_i v]` for fixed `i`.
+For each `t in {b,c,d}` let
 
-Let `i >= 1` and `s in {b,c,d}`. Then `xi_i` is in a cylinder `1^k 0 {0,1}^oo`. If `s` fixes `xi_i`, then `s` acts trivially on the cylinder, and `s[g_i v] = [g_i v]`. If not, `s` agrees on the cylinder with each other letter of `V` that moves `xi_i`; so we may suppose that `s = s_(i+1)` or `s = s_i` (this letter of the path is in `V` too, as `a` changes the first letter of a word and `V` does not). In the first case `s g_i = g_(i+1)`; in the second `s g_i = s_i s_i g_(i-1) = g_(i-1)`. The same argument holds for `s = a` and all `i >= 0`. So the set of the `[g_i v]` is closed under the letters, and it contains `[1]`. QED
+    f_t : Z_m -> {0,1}^oo,   f_t(x,v) = x 1^(k_t - m) 0 chi_t(v) 1^oo.
 
-So `Y` is made of four copies of the infinite path, one for each `v in V`, whose first points are permuted by `V` without fixed points. *As `Y` is a `G`-set, each `w in N` acts trivially on it.*
+**Lemma 2.** If `x != q_m`, then `f_t(s(x,v)) = s f_t(x,v)` for each letter `s` and each `t`. If `f_t(z) = f_t(z')` for all three `t`, then `z = z'`.
+
+*Proof.* If `s = a` or `x != p_m`, then `s` is defined at `x`, and the equation is (2). If `x = p_m = 1^m` and `s in V`, then `f_t(p_m,v) = 1^(k_t) 0 chi_t(v) 1^oo`, and the equation is (3), since `chi_t(v) + chi_t(s) = chi_t(sv)`. For the second statement, `x` consists of the first `m` letters of `f_t(x,v)`, and `v` is determined by `chi_b(v), chi_c(v), chi_d(v)`: only `v = 1` gives three zeros. QED
 
 ## 4. The near action
 
@@ -70,7 +72,7 @@ Let `nu(1) <= nu(2) <= ...` be natural numbers that tend to infinity. Let `R` be
 
 *First case: no letter of `V` is applied at an open end.* Then all `x_i` lie in one tile `T_n`. By (2) `w(x eta) = (wx) eta` for all `eta`. As `w` is trivial in `G`, `wx = x`.
 
-*Second case: a letter of `V` is applied at an open end `x_i`, `i <= l-1`.* The four open ends at this node have distance at most `i + 1 <= l` from `x`. So their tiles are `T_n` with `n > m`. Let `Z` be the set of the first `2^m` points of these four tiles, counted from this node with the numbers `0, 1, ..., 2^m - 1`. (No tile has both ends at this node, as `R` is a tree.) Let `f : Z -> Y` map the point with number `i` in the tile whose end belongs to `v in V` to `[g_i v]`. By Lemma 1, the last remark of section 2, and Lemma 2, `f` is injective, and `f(sz) = s f(z)` for each letter `s` and each point `z in Z` whose number is not `2^m - 1`: at number 0 this is the action of `V` by left multiplication, or of `a`; at the other points both sides are given by the action on the tile `T_m`. Each `x_j` has distance at most `|i-j| <= l` from `x_i`, and the numbers change by at most 1 in each step. So all `x_j` are in `Z`, with numbers at most `l <= 2^m - 2`. Hence `f(wx) = w f(x) = f(x)`, and `wx = x`. QED
+*Second case: a letter of `V` is applied at an open end `x_i`, `i <= l-1`.* The four open ends at this node have distance at most `i + 1 <= l` from `x`. So their tiles are `T_n` with `n > m`. Let `Z` be the set of the first `2^m` points of these four tiles, counted from this node with the numbers `0, 1, ..., 2^m - 1`. (No tile has both ends at this node, as `R` is a tree.) By Lemma 1 we can write the points of `Z` as pairs `(y,v) in T_m x V`: this is the point `yu` of the tile whose end at this node belongs to `v`, where `u` is the fixed word of Lemma 1 for this end, and its number is the number of `y` in the path from `p_m` to `q_m`. If `y != q_m`, the letters act on `(y,v)` by (4): for a letter of `V` at `y = p_m`, the point with number 0, this is the definition of the action of `V` at a node, and in the other cases it is (2). Each `x_j` has distance at most `|i-j| <= l` from `x_i`, and the numbers change by at most 1 in each step. So all `x_j` are in `Z`, with numbers at most `l <= 2^m - 2`; none of them is a pair `(q_m,v)`. Hence `f_t(wx) = w f_t(x) = f_t(x)` for all three `t` by Lemma 2, as `w` acts trivially on `{0,1}^oo`. So `wx = x`. QED
 
 `X` has only finitely many tiles `T_n` with `n <= m`, since `nu` tends to infinity, and it is locally finite. So by Lemma 3 each `w in N` moves only finitely many points of `X`. So the action of `F` on `X` induces a homomorphism from `G = F/N` to the near permutations of `X`, a near action of `G`. A near Schreier graph is the graph of the action of `F`, with one component; so the near action has finite type.
 
@@ -78,9 +80,9 @@ Let `nu(1) <= nu(2) <= ...` be natural numbers that tend to infinity. Let `R` be
 
 Take as base point an open end at the root. From the beginning to the end of a tile `T_n` one needs `2^n - 1` steps, and at most one step from an open end to another one at the same node. So the far ends of all `4 * 3^(j-1) >= 3^j` tiles of depth `j` have distance at most `R_j = 2^nu(1) + ... + 2^nu(j)` from the base point:
 
-    (3)   b_X(R_j) >= 3^j.
+    (5)   b_X(R_j) >= 3^j.
 
-Let `h : N -> [1, oo)` tend to infinity. We may replace `h(r)` first by the least value of `h` on `r, r+1, r+2, ...`, and then by the smaller of this number and `1 + sqrt(r)`; this makes the claim stronger. Now `h` is nondecreasing, and it still tends to infinity. Let `nu(j)` be the largest natural number with `2^nu(j) <= h(j)`, and `nu(j) = 1` if `h(j) < 2`. So `nu` tends to infinity. Let `r` be large and `R_j <= r < R_(j+1)`. Then `r < (j+1) 2^nu(j+1) <= (j+1) h(j+1)`, if `j` is so large that `h(j+1) >= 2`. As `R_j >= 2j >= j + 1`, we have `h(j+1) <= h(r)`. So `j + 1 > r/h(r)`, and by (3)
+Let `h : N -> [1, oo)` tend to infinity. We may replace `h(r)` first by the least value of `h` on `r, r+1, r+2, ...`, and then by the smaller of this number and `1 + sqrt(r)`; this makes the claim stronger. Now `h` is nondecreasing, and it still tends to infinity. Let `nu(j)` be the largest natural number with `2^nu(j) <= h(j)`, and `nu(j) = 1` if `h(j) < 2`. So `nu` tends to infinity. Let `r` be large and `R_j <= r < R_(j+1)`. Then `r < (j+1) 2^nu(j+1) <= (j+1) h(j+1)`, if `j` is so large that `h(j+1) >= 2`. As `R_j >= 2j >= j + 1`, we have `h(j+1) <= h(r)`. So `j + 1 > r/h(r)`, and by (5)
 
     b_X(r) >= 3^j >= 3^(r/h(r) - 1) >= exp(r/h(r))
 
