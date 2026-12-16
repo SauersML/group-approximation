@@ -8,6 +8,10 @@ distinct_from:
   grigorchuk-fp-amenable-group-satisfies-boone-higman: that is a torsion-type example with finite tail group and a contracting Röver–Nekrashevych host; this is dilation-type, with tail group Z^2 and germ group Z[1/2]^2 ⋊ Z, which cannot be a germ group of a contracting RSG at a rational point (so this construction needs a non-RSG host; other embeddings of B~ are not excluded).
 ---
 
+**Second proof (2026-12-16):** `basilica-fp-amenable-hnn-via-word-problem`, from the solvable word problem and OpenAI's proof of the
+Boone--Higman conjecture (`boone-higman-conjecture`). It does not use the direct proof
+below, which gives an explicit host.
+
 **ESTABLISHED** (lane proof below plus the general theorem; not reviewed; no priority
 claimed).
 

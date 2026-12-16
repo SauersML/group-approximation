@@ -6,7 +6,7 @@ title: A finitely generated soluble minimax group embeds in an isolated group as
 distinct_from:
   hall-type-prufer-quotients-embed-in-isolated-abels-groups: that treats the central quotients A_n/C by explicit Abels hosts; this reduces the whole soluble minimax class to one finite set in the periodic radical, and handles every soluble minimax subgroup of every finitely presented max-n group, including arbitrary quotients of Abels groups.
   fp-groups-with-max-n-are-limits-of-isolated-groups: that shows finitely presented max-n groups are limits of their isolated quotients; this turns that approximation into an honest embedding for soluble minimax subgroups, using that their periodic radical is discriminated by a finite set.
-  fg-soluble-minimax-groups-satisfy-boone-higman: that is the OPEN Boone–Higman statement; this is the weaker isolated-embedding question (CGP Question 4) for the same class, reduced to one embedding problem.
+  fg-soluble-minimax-groups-satisfy-boone-higman: that is the Boone–Higman statement, for groups with solvable word problem, and now known; this is the weaker isolated-embedding question (CGP Question 4) for the same class, reduced to one embedding problem.
 ---
 
 **ESTABLISHED** (lane proof, bh-free-60, 2026-09-18; elementary modulo the landed nodes and
@@ -84,12 +84,19 @@ Let `G` be a finitely generated soluble minimax group, and let `τ = τ(G)`.
 
 ## What remains, and what it implies
 
-- **The one remaining problem.** CGP Question 4 for all finitely generated soluble minimax
+- **The one remaining problem (as of 2026-09-18; answered below).** CGP Question 4 for all finitely generated soluble minimax
   groups follows from a positive answer to:
 
   *Does every finitely generated soluble minimax group embed in a finitely presented group
   with max-n?*
 
+  *Answer (2026-12-16): no as it is stated, and yes for groups with solvable word problem.*
+  - *No:* for every non-computable `u ∈ Z_p` the group `G_u` of
+    `fg-soluble-minimax-groups-can-have-unsolvable-word-problem` embeds in no finitely presented group, and no homomorphism from `G_u` to an isolated group is injective on the elements of order
+    `p`. The proof is at the top of `fg-soluble-minimax-groups-embed-in-fp-max-n-groups`.
+  - *Yes with solvable word problem:* such a group embeds in a finitely presented simple group (`boone-higman-conjecture`,
+    proved by OpenAI). That group is isolated and has max-n.
+  - Question 4 itself is about groups with solvable word problem, so the "no" does not touch it. Items 1 to 3 are not affected.
   - A finitely presented soluble minimax overgroup would NOT automatically do: such groups need not have max-n (Abels 0.2.17). The operative form is item 2, with isolated hosts; see the correction in item 4.
   - This is the minimax analogue of the Baumslag–Remeslennikov theorem that every
     finitely generated metabelian group embeds in a finitely presented metabelian group,

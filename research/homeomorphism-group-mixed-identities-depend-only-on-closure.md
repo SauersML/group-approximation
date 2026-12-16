@@ -16,7 +16,11 @@ distinct_from:
 Let `X` be a compact metrizable space and give `Homeo(X)` the uniform topology. For `S ≤ Homeo(X)` let `S̄` be its closure and `J_k(S) ⊆ S * F_k` its `k`-variable mixed identities.
 
 1. **Closure principle.** `J_k(S) = {w ∈ S * F_k : w(x) = 1 for all x ∈ S̄^k}`. The mixed identities depend only on the closure, with constants in `S`.
-2. **Cantor case.** If `X` is a Cantor space and `S` is dense in `Homeo(X)`, then `S` is MIF: `J_k(S) = 1` for all `k`.
+2. **Cantor case.** Let `X` be a Cantor space. Suppose that every injection between finite subsets of `X` extends to an element of
+   `S̄`. Then `S` is MIF: `J_k(S) = 1` for all `k`. In particular this holds if `S` is dense in `Homeo(X)`.
+   - *Corrected 2026-12-16.* This part was stated for dense `S` only, and the next item called all the groups in it dense. For
+     `d >= 3` the groups `V_d` and `V_d(G)` are not dense: they preserve the number of cones in a partition of a clopen set modulo
+     `d - 1`. They do satisfy the condition above (see the proof), so they are MIF.
    - This covers `V`, `nV`, `V_{n,r}`, every Röver–Nekrashevych group `V_d(G)`, every group containing one of these in its standard action (e.g. full BBMZ rational similarity groups containing `V_d`, Belk–Hyde–Matucci's `VA`), and twisted Brin–Thompson groups. The groups containing Brin–Thompson subgroups are dense because those subgroups carry any dyadic brick onto any nonempty clopen set.
 3. **One-dimensional tame case.** Let `X = [0,1]` with `S ≤ Homeo_+(X)`, or `X = S^1` with `S ≤ Homeo_+(S^1)`. Suppose:
    - `S` is dense in `Homeo_+(X)`;
@@ -34,11 +38,18 @@ Let `X` be a compact metrizable space and give `Homeo(X)` the uniform topology. 
 
 **1.** `Homeo(X)` is a topological group, so `x ↦ w(x)` is continuous on `Homeo(X)^k`, and `{x : w(x) = 1}` is closed. It contains `S^k` iff it contains `S̄^k`.
 
-**2.** Write `w = c_0 x^{n_1} c_1 ⋯ x^{n_m} c_m` in reduced form, with `n_i ≠ 0` and `c_i ≠ 1` for `0 < i < m`. Expand each power into single letters. By 1 and density, it suffices to find `x ∈ Homeo(X)` and `p_0` with `w(x)p_0 ≠ p_0`.
+**2.** Write `w = c_0 x^{n_1} c_1 ⋯ x^{n_m} c_m` in reduced form, with `n_i ≠ 0` and `c_i ≠ 1` for `0 < i < m`. Expand each power into single letters. By 1 it suffices to find `x ∈ S̄` and `p_0` with `w(x)p_0 ≠ p_0`.
 - Follow the trajectory of `p_0` from the right, building a finite partial injection `φ` for `x`. Each `x^{±1}`-step lands at a point outside the current domain, resp. image, of `φ`; there we choose the image freshly.
 - At the last step of each block `x^{n_i}`, choose the new point inside the nonempty open set `supp(c_{i-1})`. Also avoid the finitely many points that would make the next point `c_{i-1}(r)` hit `dom φ ∪ im φ ∪ {p_0}`.
 - The Cantor space has no isolated points, so every avoidance is possible. The trajectory never closes, and the final point differs from `p_0`.
-- Any finite partial injection of a Cantor space extends to a homeomorphism, by exchanging small disjoint clopen neighbourhoods. For `k` variables, build `k` partial injections the same way.
+- By hypothesis `φ` extends to an element of `S̄`. For `k` variables, build `k` partial injections the same way.
+- *Dense `S`.* The hypothesis holds, since any finite partial injection of a Cantor space extends to a homeomorphism.
+- *Groups containing `V_d` (or `V_{d,r}`) in its standard action.* Let `a_i ↦ b_i` be the injection. Take disjoint cones `A_i ∋ a_i` and
+  disjoint cones `B_i ∋ b_i` that do not cover `X`. The two complements are unions of the same number of cones, after subdivision,
+  because these numbers agree modulo `d - 1`. Map the first complement to the second cone by cone. Map `A_i` to `B_i` with
+  `a_i ↦ b_i` as follows: the cone of relative depth `n` around `a_i` minus the next one consists of `d - 1` cones, and so does the
+  same difference around `b_i`. Map these cone by cone, for all `n`. The result is a homeomorphism, and it is the uniform limit of the elements
+  of `V_d` that agree with it up to depth `n` and then map the remaining cone around `a_i` to the one around `b_i`.
 
 **3.** By 1 and density, `w ∉ J_k(S)` iff some `x ∈ Homeo_+(X)^k` and `p_0` have `w(x)p_0 ≠ p_0`.
 - **Unknowns.** Write `w` over the generators of `S` and the `x_i^{±1}`, of length `L`. Take the trajectory points `p_0, …, p_L` as unknowns.

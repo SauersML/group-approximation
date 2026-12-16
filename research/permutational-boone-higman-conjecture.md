@@ -78,7 +78,9 @@ Here an action of Gamma on S is of type (A) when:
   `Alt_fin(X) <= Gamma <= Sym(X)` has faithful highly transitive action with
   finitely generated point stabilizers, so it is a type (A) actor exactly when
   it is finitely presented. Route `pbh-via-fp-finitary-overgroups` reduces this
-  conjecture to `decidable-groups-embed-in-fp-finitary-overgroups` (OPEN).
+  conjecture to `decidable-groups-embed-in-fp-finitary-overgroups`. *(2026-12-16: both are now
+  known, and they are equivalent for each single group, by
+  `permutational-boone-higman-iff-finitary-alternating-hosts`.)*
   Established limits: the input modulo a locally finite normal subgroup must
   embed in the finitely presented quotient `Gamma/(Gamma ∩ FSym(X))`; split
   lampshufflers and Houghton translation twists are dead; a full Cantor

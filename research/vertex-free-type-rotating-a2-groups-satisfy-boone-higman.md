@@ -10,6 +10,10 @@ artifacts:
   - research/artifacts/hl-bh-a2-boundary-hosts-2026-09-14.md
 ---
 
+**Second proof (2026-12-16):** `vertex-free-type-rotating-a2-groups-via-cat0`, from the solvable word problem and OpenAI's proof of the
+Boone--Higman conjecture (`boone-higman-conjecture`). It does not use the direct proof
+below, which gives an explicit host.
+
 **ESTABLISHED** (2026-09-18, bh-groupoid; lane proofs, not independently reviewed): see the
 final update below. The type-transitive and type-preserving cases are
 `type-transitive-vertex-free-a2-groups-embed-in-fp-simple-groups` and

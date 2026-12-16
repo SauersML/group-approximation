@@ -22,8 +22,8 @@ action of `Γ` on `X` is of type (A). So `H ≤ Γ` witnesses 1.
 
 *Step 1. Into `SV_{Γ_0}`.*
 - `S` is countable: `Γ_0` is countable and has finitely many orbits on `S` (if `|S| ≥ 2`,
-  finitely many orbits on 2-subsets give finitely many point orbits; `|S| = 1` is
-  trivial).
+  finitely many orbits on 2-subsets give finitely many point orbits; if
+  `|S| ≤ 1` then `Γ_0 = 1`, and we take one point for `S`).
 - `SV_{Γ_0}` is finitely presented (Zaremsky Theorem A, in
   `twisted-brin-thompson-finite-presentation-criterion`).
 - `g ↦ τ_g` is a homomorphism `Γ_0 → SV_{Γ_0}`: each `τ_g` is one branch with empty

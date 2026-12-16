@@ -8,6 +8,10 @@ distinct_from:
   cubulated-hyperbolic-groups-are-virtually-special: that settles the hyperbolic cubulated case via Agol; this asks for all cubulated groups, most of which contain flats.
 ---
 
+**Second proof (2026-12-16):** `virtually-torsion-free-cubulated-groups-via-cat0`, from the solvable word problem and OpenAI's proof of the
+Boone--Higman conjecture (`boone-higman-conjecture`). It does not use the direct proof
+below, which gives an explicit host.
+
 **ESTABLISHED (internally refereed, 2026-09-18): the answer is YES.** Route:
 `virtually-torsion-free-cubulated-bh-via-f-infinity-hosts`, through
 `torsion-free-cubulated-groups-embed-in-f-infinity-simple-groups` (item 2).

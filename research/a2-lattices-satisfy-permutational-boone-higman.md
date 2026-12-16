@@ -8,6 +8,10 @@ distinct_from:
   exotic-a2-lattices-satisfy-boone-higman: that is the plain Boone--Higman form for exotic buildings (now ESTABLISHED through `a2-lattices-embed-in-fp-simple-groups`); this gives the permutational form for cocompact lattices, through the host of bh-groupoid.
 ---
 
+**Second proof (2026-12-16):** `a2-lattices-satisfy-pbh-via-cat0`, from the solvable word problem and OpenAI's proof of the
+Boone--Higman conjecture (`boone-higman-conjecture`). It does not use the direct proof
+below, which gives an explicit host.
+
 **ESTABLISHED** through `a2-lattices-pbh-via-stabilized-orbit-category` (lane proof;
 not independently reviewed; no priority claimed). The host is bh-groupoid's, and
 this node only adds the type (A) step.

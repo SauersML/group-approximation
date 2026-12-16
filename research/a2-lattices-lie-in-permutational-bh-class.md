@@ -11,6 +11,10 @@ artifacts:
   - research/artifacts/gq-bh-bh-groupoid-frontier.md
 ---
 
+**Second proof (2026-12-16):** `a2-lattices-in-b-a-via-cat0`, from the solvable word problem and OpenAI's proof of the
+Boone--Higman conjecture (`boone-higman-conjecture`). It does not use the direct proof
+below, which gives an explicit host.
+
 **ESTABLISHED** (duplicate of `a2-lattices-satisfy-permutational-boone-higman`, which has priority; both are subsumed by `euclidean-building-lattices-lie-in-permutational-bh-class`). Lane proof, bh-groupoid 2026-09-18, below; not independently reviewed; no
 priority claimed). It combines `a2-lattices-embed-in-fp-simple-groups` (notation: `ℭ_Γ`,
 `𝒢_Γ`, `𝒮_a`) with the comparison method of `stabilized-kgraph-full-group-clopen-action-proof`

@@ -9,8 +9,21 @@ distinct_from:
   fp-simple-highly-transitive-groups-satisfy-pbh: that is BFFHZ Theorem C (high transitivity / MIF of a finitely presented simple overgroup); this is a different normal form, oligomorphic on clopens rather than highly transitive on points, and it keeps the stabilizer condition explicit.
 ---
 
-**ESTABLISHED** (lane proof, elementary, not reviewed; no novelty claimed — it
+**ESTABLISHED** (lane proof, elementary, read line by line by one AI agent on 2026-12-16 without a gap; no novelty claimed — it
 repackages `twisted-btb-clopen-action-is-type-a` and Zaremsky's type (A) definition).
+
+**What now holds (2026-12-16).** *Every finitely generated group with solvable word problem embeds in a finitely presented
+simple group of homeomorphisms of the Cantor set that is dense in the group of all of them, and in which the stabilizer of
+every clopen set is finitely presented.*
+- *Proof.* By OpenAI's Theorem 1.2 (`decidable-groups-lie-in-fp-two-transitive-groups`) such a group has property 1 of the theorem
+  below, since a two-transitive action has one orbit of two-element subsets. Apply (1) ⇒ (2) and the sentence after the theorem.
+- This simple group satisfies no nontrivial mixed identity, by part 2 of `homeomorphism-group-mixed-identities-depend-only-on-closure`.
+- *Type `F_∞`.* The simple group can be taken of type `F_∞`, with all clopen stabilizers of type `F_∞`. For OpenAI's simple
+  overgroup of type `F_∞` is `SV_Λ` for an action of type (A) (`decidable-groups-embed-in-f-infinity-simple-groups`), and the stabilizer
+  of a proper nonempty clopen set is isomorphic to `SV_Λ × SV_Λ`.
+- *Whose it is.* OpenAI's are the embedding in a finitely presented group with a faithful two-transitive action and finitely
+  generated point stabilizers, the highly transitive action used for type `F_∞`, and the simple overgroup of type `F_∞`. That the
+  simple group is dense and has such clopen stabilizers comes from our page `twisted-btb-clopen-action-is-type-a` on the groups `SV_G`.
 
 Let `C = {0,1}^N` and let `Ω` be the countable set of proper nonempty clopen
 subsets of `C`. Give `Homeo(C)` the compact-open topology. Equivalently, this is the
@@ -52,16 +65,16 @@ are `{h : h(U_i) = V_i, i ≤ k}`. So `Γ` is dense if and only if its orbits on
 
 So the action is of type (A), and `H ≤ Γ` gives (1).
 
-**(1) ⇒ (2).** Let `H ≤ G`, with `G` acting on `S` with type (A). Then `S` is
-countable, since `G` is finitely generated and has finitely many orbits.
+**(1) ⇒ (2).** Let `H ≤ G`, with `G` acting on `S` with type (A). We may take
+`S` nonempty, since otherwise `G = 1`. Then `S` is countable, since `G` is finitely generated and has finitely many orbits.
 - By `twisted-btb-clopen-action-is-type-a`:
   - `SV_G ≤ Homeo(C^S)` is finitely presented.
   - Two `k`-tuples of proper nonempty clopens of `C^S` lie in one `SV_G`-orbit
     exactly when their Boolean patterns agree, so `SV_G` is dense.
   - `Stab(U) = D(U) × D(U^c)`, and each factor is isomorphic to `SV_G`, hence
     finitely presented.
-- `SV_G` is simple and contains `G` (Zaremsky's Corollary B, as imported in
-  `type-a-action-gives-boone-higman-for-subgroups`).
+- `SV_G` is simple and contains `G`, since the action is faithful
+  (`twisted-brin-thompson-finite-presentation-criterion`).
 - `C^S` is homeomorphic to `C`, since `S` is countable and nonempty. Conjugating by
   a homeomorphism `C^S → C` preserves finite presentation, density, simplicity and
   the stabilizer groups.
@@ -74,7 +87,8 @@ finitely presented. ∎
 The motivating question was: *does every decidable finitely generated group embed in
 a finitely presented group acting with finitely many orbits on pairs and finitely
 generated stabilizers, built from a decidable homogeneous structure?* That question
-is exactly PBH, which is OPEN, and the theorem gives the following sharper reading.
+is exactly PBH, which was open when this was written and is now known
+(`permutational-boone-higman-conjecture`), and the theorem gives the following sharper reading.
 - **One structure suffices.** The countable atomless Boolean algebra is universal for
   PBH. It is decidable, homogeneous and ω-categorical. No other Fraïssé limit (random
   graph, Henson graphs, generic poset, rational Urysohn space) can widen the class

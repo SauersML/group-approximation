@@ -2,16 +2,21 @@
 rg: 2
 id: d-tilde-artin-groups-satisfy-permutational-boone-higman
 kind: claim
-title: Every Euclidean Artin group of type D̃_n lies in B_A (open), with its reduction to a surface bundle over Conf_n(C) and the obstructions to the known fibre methods
+title: Every Euclidean Artin group of type D̃_n lies in B_A, with its reduction to a surface bundle over Conf_n(C) and the obstructions to the known fibre methods
 distinct_from:
-  artin-groups-satisfy-boone-higman: that is the open named problem over all Artin groups; this is the single Euclidean family D̃_n, which BFFHZ (after Corollary B) and survey Remark 5.4 list as open.
+  artin-groups-satisfy-boone-higman: that is the named problem over all Artin groups, now known; this is the single Euclidean family D̃_n, which BFFHZ (after Corollary B) and survey Remark 5.4 list as open.
   b-tilde-artin-groups-via-one-cone-point-fibration: that settles B̃_n by fibring over the positions of the strands and the puncture; this records why the same move leaves a two-dimensional fibre for D̃_n, whose orbifold has two cone points.
   weyl-toric-arrangements-b-d-e-f-are-not-fiber-type: that rules out toric projections for D_n (n >= 4); this collects that and a second, symmetry obstruction.
 artifacts:
   - research/artifacts/gq-bh-bh-verify-artin-euclidean-toric.md
 ---
 
-**OPEN.** For every `n >= 4`, `A(D̃_n)` lies in `B_A`. So it embeds in a finitely
+**ESTABLISHED (2026-12-16)** by `d-tilde-artin-groups-in-b-a-via-word-problem`, from the solvable word problem of the
+irreducible Euclidean Artin groups (McCammond--Sulway) and OpenAI's proof of the Boone--Higman conjecture
+(`boone-higman-conjecture`). The reduction and the obstructions below were written while this was open. They still matter for
+an explicit host and for a fibration of these arrangements.
+
+For every `n >= 4`, `A(D̃_n)` lies in `B_A`. So it embeds in a finitely
 presented simple group, which is the survey's Problem 5.3(13) for this type. For
 `n = 3`, `D̃_3 = Ã_3` is known.
 

@@ -10,6 +10,10 @@ artifacts:
   - research/artifacts/gq-bh-bh-solvable-status.md
 ---
 
+**Second proof (2026-12-16):** `fp-infinity-soluble-groups-via-word-problem`, from the solvable word problem and OpenAI's proof of the
+Boone--Higman conjecture (`boone-higman-conjecture`). It does not use the direct proof
+below, which gives an explicit host.
+
 **ESTABLISHED** by `fp-infinity-soluble-groups-satisfy-permutational-bh-proof` (lane
 `bh-solvable`, lane proof). It composes literature imports read at source with landed
 nodes. Not independently reviewed. No priority is claimed: this is a direct corollary and

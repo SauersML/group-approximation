@@ -9,7 +9,12 @@ distinct_from:
   every-closed-surface-mcg-embeds-in-some-aut-free-group: that asks for a host Aut(F_n); this asks for a Cantor-group host. Neither premise is known to imply the other.
 ---
 
-**OPEN.** Let `Σ` be a closed orientable surface of genus `g ≥ 3`. Then there exist:
+**ESTABLISHED (2026-12-16)** by `closed-mcg-in-fp-full-cantor-group-via-bh`, with `L = Mod(Σ)`, from OpenAI's proof of the Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Whether `Mod(Σ)`, or a subgroup of finite
+index, embeds in some `nV` stays open.
+
+Let `Σ` be a closed orientable surface of genus `g ≥ 3`. Then there exist:
 - a finite-index subgroup `L ≤ Mod(Σ)`;
 - a Cantor space `Y` and a group `D ≤ Homeo(Y)` satisfying hypotheses 1--3 of
   `fp-clopen-transitive-full-cantor-groups-have-type-a-actions` (full, clopen

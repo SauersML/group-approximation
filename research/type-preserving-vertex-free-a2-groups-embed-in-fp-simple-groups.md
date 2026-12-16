@@ -10,6 +10,10 @@ artifacts:
   - research/artifacts/gq-bh-bh-groupoid-frontier.md
 ---
 
+**Second proof (2026-12-16):** `type-preserving-vertex-free-a2-groups-via-cat0`, from the solvable word problem and OpenAI's theorem on simple
+overgroups of type `F_∞` (`decidable-groups-embed-in-f-infinity-simple-groups`). It does not use the direct proof
+below, which gives an explicit host.
+
 **ESTABLISHED** (lane proof, bh-groupoid 2026-09-18, inline below; not independently
 reviewed; no novelty claimed).
 

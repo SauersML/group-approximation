@@ -5,12 +5,16 @@ kind: claim
 title: For every recursive U some finitely presented simple group has a finitely generated amenable subgroup whose short-expander profile is not bounded by U
 distinct_from:
   fp-simple-amenable-subgroups-beat-every-recursive-folner-bound: that is E, about Følner functions; this is a stronger-mechanism statement about finite expander subgroups on short generators, which implies E and can fail while E holds, since the tower witnesses are torsion-free.
-  short-expander-subgroups-force-folner-growth: that proves the implication from this statement to E; this is the open input.
+  short-expander-subgroups-force-folner-growth: that proves the implication from this statement to E; this is its input.
   higman-thompson-finite-subgroup-profile-is-recursive: that shows no Higman--Thompson group and no torsion-free Röver--Nekrashevych group can supply the witnesses; this asks for some finitely presented simple host that can.
   decidable-amenable-groups-have-no-recursive-folner-bound: that supplies decidable witnesses with no simple host; this asks for witnesses inside finitely presented simple groups.
 ---
 
-**OPEN.** Call this statement E_X. For every recursive non-decreasing
+**ESTABLISHED (2026-12-16)** by `short-expanders-in-fp-simple-groups-via-boone-higman`, from OpenAI's proof of the Boone--Higman conjecture
+([paper](https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Finite-algebraic-envelopes-and-the-Boone-Higman-conjecture-September-23-2026),
+`boone-higman-conjecture`). The text below was written while this was open. Explicit hosts are still of interest.
+
+Call this statement E_X. For every recursive non-decreasing
 `U: N -> N` there are a finitely presented simple group `S`, a finitely
 generated amenable `H = <Y> ≤ S` and `δ > 0` with `X^δ_(H,Y) ⋠ U`. The profile
 `X^δ` is defined in `short-expander-subgroups-force-folner-growth`: the largest
@@ -28,8 +32,9 @@ order of a finite subgroup of `H` with a symmetric generating set of at most
   elements of length `<= 2k_t + 1`, and `|Q_t| > t U(t^2 k_t)`. With the
   property (T) Cheeger bound of Brieussel--Zheng (BZ2 in
   `decidable-amenable-groups-have-no-recursive-folner-bound-proof`), they are
-  uniform expanders on these generators. This second point is not checked
-  here, so this implication is recorded as expected, not established.
+  uniform expanders on these generators. This second point was not checked
+  here at first. *Update 2026-12-16:* it is checked in
+  `short-expanders-in-fp-simple-groups-via-boone-higman`.
 - **Hosts that cannot work.** By `higman-thompson-finite-subgroup-profile-is-recursive`,
   every finitely generated subgroup `K` of every `V_d`, and of every
   `V_d(G)` with `G` torsion-free self-similar, has `FS_K ≼ R♯` for one fixed

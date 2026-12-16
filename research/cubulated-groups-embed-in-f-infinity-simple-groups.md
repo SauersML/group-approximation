@@ -8,6 +8,10 @@ distinct_from:
   virtually-torsion-free-cubulated-groups-satisfy-boone-higman: that is the question node (BBCMP Q1.15, virtually torsion-free); this drops the virtual torsion-freeness hypothesis.
 ---
 
+**Second proof (2026-12-16):** `cubulated-groups-f-infinity-hosts-via-cat0`, from the solvable word problem and OpenAI's theorem on simple
+overgroups of type `F_∞` (`decidable-groups-embed-in-f-infinity-simple-groups`). It does not use the direct proof
+below, which gives an explicit host.
+
 **ESTABLISHED (lane proof, internally refereed by bh-ref-q115-b and bh-ref-q11, 2026-09-19;
 no priority claimed).** Flipped from OPEN after the second referee PASS below. It builds on the
 torsion-free chain `torsion-free-cubulated-groups-embed-in-f-infinity-simple-groups`, which is

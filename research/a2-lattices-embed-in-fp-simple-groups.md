@@ -10,6 +10,10 @@ artifacts:
   - research/artifacts/gq-bh-bh-groupoid-frontier.md
 ---
 
+**Second proof (2026-12-16):** `a2-lattices-in-simple-groups-via-cat0`, from the solvable word problem and OpenAI's theorem on simple
+overgroups of type `F_∞` (`decidable-groups-embed-in-f-infinity-simple-groups`). It does not use the direct proof
+below, which gives an explicit host.
+
 **ESTABLISHED** (lane proof, bh-groupoid 2026-09-18, below; not independently reviewed; no
 priority claimed). Step 5 reruns Steps 1–8 of `primitive-two-graph-fp-simple-embedding-proof`, and
 `type-preserving-vertex-free-a2-groups-embed-in-fp-simple-groups` in the type-preserving

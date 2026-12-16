@@ -9,6 +9,10 @@ distinct_from:
   char-zero-linear-groups-satisfy-permutational-boone-higman: that settles linear inputs; these lattices have no infinite linear image over any commutative ring.
 ---
 
+**Second proof (2026-12-16):** `exotic-a2-lattices-via-cat0`, from the solvable word problem and OpenAI's proof of the
+Boone--Higman conjecture (`boone-higman-conjecture`). It does not use the direct proof
+below, which gives an explicit host.
+
 **ESTABLISHED** (2026-09-18, bh-groupoid; lane proof, not independently reviewed): a special case of
 `a2-lattices-embed-in-fp-simple-groups`, which covers every discrete cocompact group on a locally
 finite thick Ã₂ building, torsion included. The route via Robertson–Steger-type boundary groupoids

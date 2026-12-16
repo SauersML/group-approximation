@@ -8,6 +8,11 @@ distinct_from:
   every-type-fn-group-embeds-in-a-type-fn-plus-1-group: that is the affirmative first part; this claim says the first part already forces the second
 ---
 
+**True, but empty (2026-12-16),** by `f-infinity-hosts-exist-without-the-chain-hypothesis`. The conclusion holds without the hypothesis: one group of
+type `F_∞` contains every finitely presented group, by OpenAI, *A universal group of type F∞*, 23 September 2026
+(`every-finitely-presented-group-embeds-in-an-f-infinity-group`). A direct way from a chain of hosts to one host of type
+`F_∞` is still not known here. What follows was written before.
+
 **Claim.** If every group of type `F_n` (`n >= 2`) embeds in a group of type
 `F_{n+1}`, then every finitely presented group embeds in a group of type
 `F_∞`. The converse implication is trivial, so the claim says the two parts of

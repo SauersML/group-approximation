@@ -10,8 +10,8 @@ distinct_from:
 ---
 
 **ESTABLISHED** by `finitary-symmetric-extension-coxeter-presentation-proof` (elementary
-hand proof via the Coxeter presentation of `Sym(n)`, not independently reviewed; no
-novelty claimed, and whether this criterion is in the literature was not checked).
+hand proof via the Coxeter presentation of `Sym(n)`, read line by line by two AI agents on
+2026-12-16 without a gap; no novelty claimed, and whether this criterion is in the literature was not checked).
 
 ## Statement
 

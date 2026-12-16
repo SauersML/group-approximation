@@ -7,10 +7,14 @@ distinct_from:
   fp-metabelian-groups-satisfy-boone-higman: that is the metabelian class, of unbounded rank, reached through Wehrfritz's quasi-linearity; this is soluble groups of any derived length, but of finite rank and residually finite.
   free-solvable-groups-satisfy-permutational-boone-higman: that is free soluble groups, of infinite rank, reached by Magnus embeddings and lamp wreaths; this is the finite-rank soluble class, reached through linearity.
   global-field-soluble-linear-products-satisfy-boone-higman: that assumes a linear embedding over global fields; this assumes only group-theoretic hypotheses (finite rank, residual finiteness) and derives linearity from Pyber--Segal.
-  fg-soluble-minimax-groups-satisfy-boone-higman: that is the whole finitely generated soluble minimax class, including the non-residually-finite groups with infinite radicable torsion radical, and is OPEN; this is its residually finite part.
+  fg-soluble-minimax-groups-satisfy-boone-higman: that is the whole finitely generated soluble minimax class, including the non-residually-finite groups with infinite radicable torsion radical, and is now known for groups with solvable word problem; this is its residually finite part.
 artifacts:
   - research/artifacts/gq-bh-bh-solvable-status.md
 ---
+
+**Second proof (2026-12-16):** `rf-soluble-minimax-groups-via-word-problem`, from the solvable word problem and OpenAI's proof of the
+Boone--Higman conjecture (`boone-higman-conjecture`). It does not use the direct proof
+below, which gives an explicit host.
 
 **ESTABLISHED** by `rf-soluble-minimax-groups-satisfy-permutational-bh-proof`
 (lane `bh-solvable`, lane proof; it composes one literature import with a reviewed
@@ -39,7 +43,8 @@ solvable word problem and embeds in a finitely presented simple group.
 - **Not covered.** Finitely generated soluble minimax groups that are not residually
   finite, i.e. those whose maximal periodic normal subgroup `τ(G)` is infinite. The
   quotient of Abels' group by a cyclic subgroup of its center `Z[1/p]` is one. See
-  `fg-soluble-minimax-groups-satisfy-boone-higman` (OPEN).
+  `fg-soluble-minimax-groups-satisfy-boone-higman` (since 2026-12-16 known for groups
+  with solvable word problem).
 
 ## Lesson for general BH
 

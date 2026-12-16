@@ -10,6 +10,10 @@ artifacts:
   - research/artifacts/solve-bh-cat0-automatic-2026-09-13.md
 ---
 
+**Second proof (2026-12-16):** `titz-witzel-lattices-in-b-a-via-cat0`, from the solvable word problem and OpenAI's proof of the
+Boone--Higman conjecture (`boone-higman-conjecture`). It does not use the direct proof
+below, which gives an explicit host.
+
 **ESTABLISHED** (2026-09-18) through `titz-witzel-lattices-pbh-via-euclidean-building-lattices`,
 as a special case of bh-groupoid's `euclidean-building-lattices-lie-in-permutational-bh-class`.
 That is a lane proof. *(Status line updated by bh-integrate; it previously read OPEN.)*

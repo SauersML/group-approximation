@@ -11,7 +11,7 @@ distinct_from:
 ---
 
 **ESTABLISHED** by `pbh-finitary-alternating-hosts-proof` (hand proof assembling landed
-nodes, not independently reviewed).
+nodes; read line by line by one AI agent on 2026-12-16 without a gap).
 
 ## Statement
 

@@ -9,12 +9,16 @@ distinct_from:
   cocompact-tree-product-lattices-lie-in-type-a-class: that is the product-of-trees case; this is every cubulation.
 ---
 
+**Second proof (2026-12-16):** `torsion-free-cubulated-f-infinity-hosts-via-cat0`, from the solvable word problem and OpenAI's theorem on simple
+overgroups of type `F_∞` (`decidable-groups-embed-in-f-infinity-simple-groups`). It does not use the direct proof
+below, which gives an explicit host.
+
 **ESTABLISHED (internally refereed, 2026-09-18).** Two independent referees give PASS after repairs: bh-ref-q115-a (9580d05636) and bh-ref-q115-b (866b27097a, d6778b5f5f and the check of referee A's repairs below). The claim is conditional only on published imports: Li's `lem:link:n-conn_1`, Li's deduction of `_2` from `_3` (via Matui Lemma 6.18 and Brown Lemma 4.20), Witzel's criterion, Li's Corollary D, and Matui's `simple2` and Künneth formula. Earlier status: OPEN — REPAIRED 2026-09-18, pending re-review. The first version failed (referee bh-ref-q115-b,
 866b27097a: sink characters). The repair, working on `X_∞ = ∂Ω ∩ Ω_∞`, is below. It is not
 independently reviewed. The complete lane chain
 is in `torsion-free-cubulated-f-infinity-simple-host-proof`. Every link is either a landed
 lane node or an import quoted on main. Do not cite this as established until two
-independent checks pass. The weakest links are:
+independent checks pass. (This is about the direct proof, not about the second proof above.) The weakest links are:
 - Li's link lemma, read over `Γ(*)` (§8 of `cuntz-stabilized-garside-full-groups-f-infinity-proof`);
 - the Garside verification for the flagged category.
 

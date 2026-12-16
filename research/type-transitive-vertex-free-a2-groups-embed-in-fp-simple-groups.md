@@ -11,6 +11,10 @@ artifacts:
   - research/artifacts/gq-bh-bh-groupoid-frontier.md
 ---
 
+**Second proof (2026-12-16):** `type-transitive-vertex-free-a2-groups-via-cat0`, from the solvable word problem and OpenAI's theorem on simple
+overgroups of type `F_∞` (`decidable-groups-embed-in-f-infinity-simple-groups`). It does not use the direct proof
+below, which gives an explicit host.
+
 **ESTABLISHED** (2026-09-18) by route `type-transitive-a2-bh-via-rs-two-graph-full-groups`. Every step is a lane proof or an import pinned at source; none is independently reviewed. The last input, `finite-k-graph-boundary-groupoid-standard-facts`, is proved by `finite-k-graph-standard-facts-proof`. Route:
 `type-transitive-a2-bh-via-rs-two-graph-full-groups`.
 

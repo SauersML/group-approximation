@@ -7,17 +7,45 @@ distinct_from:
   isolated-embedding-of-soluble-minimax-groups-via-max-n-hosts: that proves this gate implies Cornulier–Guyot–Pitsch Question 4 for all finitely generated soluble minimax groups; this is the gate itself.
   fg-soluble-minimax-groups-satisfy-boone-higman: that asks for a finitely presented simple overgroup; this asks only for a finitely presented Noetherian (max-n) one.
   partial-torus-abels-quotients-are-finitely-presented-with-max-n: that is the family of hosts that settles the known cases; this is the statement for every input.
+refuted_by: [fg-soluble-minimax-groups-can-have-unsolvable-word-problem]
 ---
 
 Inputs this claim recorded under the older schema (not a proof; they do not establish it): `isolated-embedding-of-soluble-minimax-groups-via-max-n-hosts`.
 
-**OPEN** (stated by bh-free-60, 2026-09-18).
+**FALSE as stated (2026-12-16), also in the weak form,** by `fg-soluble-minimax-groups-can-have-unsolvable-word-problem`.
+Max-n plays no part in it: some of these groups lie in no finitely presented group at all.
+- **The strong form.** Let `u ∈ Z_p` be non-computable. The finitely generated soluble minimax group `G_u` of that page embeds in
+  no finitely presented group (item 4 there).
+- **The weak form.** Let `u` be non-computable, so `u ≠ 0`. In the notation of that page, `G_u = V ⋊ ⟨t⟩` with
+  `V = (H(R) × H(R))/K_u`, and `D = Z(H(R) × H(R))/K_u ≅ C_(p^∞)`. We show that a homomorphism from `G_u` which is injective on
+  the elements of order `p` in `D` is injective. So its target is not finitely presented.
+  - `τ(G_u) = D`, since `G_u/D = R^4 ⋊ Z` is torsion-free.
+  - `D` is the centre of `V`. Let `(α_1, β_1, α_2, β_2) ∈ V/D = R^4` be the image of a central element of `V`. Commutators with the
+    first factor give `(x, 0) ∈ K_u`, that is `x ∈ Z_p`, for every `x` in the ideal `α_1R + β_1R`. This ideal is `p`-divisible, so
+    it is `0`. The second factor gives `uy ∈ Z_p` for every `y ∈ α_2R + β_2R`, so this ideal is `0` too.
+  - Let `N` be normal in `G_u` with `N ∩ D = 1`. A nontrivial normal subgroup of the nilpotent group `V` meets its centre, so
+    `N ∩ V = 1` and `N` centralizes `V`. But `vt^k` with `v ∈ V` and `k ≠ 0` acts nontrivially on `V/D`. So `N <= V`, and `N = 1`.
+  - A nontrivial subgroup of `D` contains all elements of order `p` in `D`. So the kernel `N` of a homomorphism as above has
+    `N ∩ D = 1`, hence `N = 1`.
+- **Isolated hosts do not help.** Isolated groups are finitely presented (Cornulier--Guyot--Pitsch, Prop. 2.2). So for
+  non-computable `u` no homomorphism from `G_u` to an isolated group is injective on the elements of order `p`.
+
+**With "solvable word problem" added the strong form is true.** Such a group embeds in a finitely presented simple group
+(`boone-higman-conjecture`), and a simple group has max-n. Question 4 of Cornulier--Guyot--Pitsch asks only about
+groups with solvable word problem. So the groups `G_u` above do not touch it, and its answer is yes
+(`every-decidable-group-embeds-in-an-isolated-group`, from OpenAI's proof of the Boone--Higman conjecture).
+
+What follows was written on 2026-09-18 and does not take this into account. Its "open" marks are history. So is the remark that
+the arithmetic hosts have max-n: a group with a normal Prüfer subgroup never has it
+(`isolated-embedding-of-soluble-minimax-groups-via-max-n-hosts`, item 4). (Stated by
+bh-free-60, 2026-09-18.)
 
 **Update (2026-09-18): the max-n formulation is not the operative one.**
 - **Max-n is too strong.** Finitely presented soluble minimax groups need not have max-n:
   Abels' `A_4(Z[1/p])` has a centre that is not finitely normally generated (LNM 1261, 0.2.17).
   A host with a normal Prüfer subgroup never has max-n.
-- **The operative open question** is Question 4 on this class: a homomorphism from `G` to an
+- *(2026-12-16: without a solvable word problem the answer to the following is no, with it the answer is yes; see the top.)*
+  **The operative open question** is Question 4 on this class: a homomorphism from `G` to an
   *isolated* group that is injective on `τ(G)`. That suffices by item 2 of
   `isolated-embedding-of-soluble-minimax-groups-via-max-n-hosts`.
 - **Both named test cases are settled** in that form by

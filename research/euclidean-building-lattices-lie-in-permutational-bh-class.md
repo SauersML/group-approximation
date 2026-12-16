@@ -11,6 +11,10 @@ artifacts:
   - research/artifacts/gq-bh-bh-groupoid-frontier.md
 ---
 
+**Second proof (2026-12-16):** `euclidean-building-lattices-in-b-a-via-cat0`, from the solvable word problem and OpenAI's proof of the
+Boone--Higman conjecture (`boone-higman-conjecture`). It does not use the direct proof
+below, which gives an explicit host.
+
 **ESTABLISHED** (lane proof, bh-groupoid 2026-09-18, below. It was checked adversarially by
 bh-verify-euclid, PASS conditional on the Ciobotaru–Le Bars trust caveat below. No priority claimed.) It rests on:
 - standard building theory (Abramenko–Brown, *Buildings*, Ch. 11; not re-read);

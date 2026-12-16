@@ -4,7 +4,7 @@ id: even-fc-artin-groups-satisfy-permutational-boone-higman
 kind: claim
 title: Every even Artin group of FC type, and every even Artin group whose cliques have irreducible factors of type Z, I_2(2k) or C̃_2, embeds in a finitely presented simple group
 distinct_from:
-  artin-groups-satisfy-boone-higman: that is the open problem over all Artin groups; this settles the even graphs whose cliques factor into vertices, edges and 4-4 paths, a class containing every even FC-type Artin group.
+  artin-groups-satisfy-boone-higman: that is the problem over all Artin groups, now known; this settles the even graphs whose cliques factor into vertices, edges and 4-4 paths, a class containing every even FC-type Artin group.
   spherical-artin-groups-satisfy-permutational-boone-higman: that is the spherical types, through linearity; this is an infinite family of non-spherical, non-Euclidean even Artin groups glued from spherical and C̃_2 cliques, for which no linearity is recorded.
   c-tilde-artin-groups-satisfy-permutational-boone-higman: that is the single Euclidean family C̃_n, through braid groups; this uses C̃_2 only as a clique factor and glues it with others along twisted amalgams.
   admissibly-oriented-artin-groups-satisfy-boone-higman: that is an open 2-dimensional class reduced to HNN permanence over free edge groups; this is a proved class of even graphs of any dimension, reached through retractions across even edges.
@@ -13,8 +13,13 @@ artifacts:
   - research/artifacts/bh-common-retract-amalgams-even-artin-2026-09-16.md
 ---
 
-Proved by the route `even-fc-artin-pbh-via-clique-reduction`. It has not been
-independently reviewed. The novelty check is bounded; see §8 of the artifact.
+**ESTABLISHED (2026-12-16)** by `even-fc-artin-groups-in-b-a-via-word-problem`, from two theorems of OpenAI of 23 September 2026: the word problem
+for all Artin groups (`every-artin-group-has-solvable-word-problem`) and the Boone--Higman conjecture
+(`boone-higman-conjecture`, in the form `countable-decidable-groups-lie-in-b-a`).
+That proof does not use the hypothesis on the cliques.
+
+The earlier proof is by reduction to cliques and is described below. The route page that was to hold it,
+`even-fc-artin-pbh-via-clique-reduction`, is not on main, and the proof has not been independently reviewed. The novelty check is bounded; see §8 of the artifact.
 
 ## Statement
 
@@ -47,6 +52,8 @@ even Artin group of FC type embeds in a finitely presented simple group.**
 
 ## What is new
 
+*(Written in September 2026, before the theorems of OpenAI above.)*
+
 - As far as the bounded search found, this is the first Boone--Higman theorem for even
   Artin groups beyond right-angled, spherical, Euclidean and forest-defined ones.
 - The known structure theory of even FC-type Artin groups gives poly-freeness and
@@ -65,7 +72,7 @@ even Artin group of FC type embeds in a finitely presented simple group.**
   larger irreducible even clique.
 - By `artin-pbh-reduces-to-odd-component-cliques`, those irreducible even cliques are
   exactly what remains of the permutational form of Boone--Higman for even Artin
-  groups.
+  groups. *2026-12-16:* these are now covered too, by the same two theorems of OpenAI.
 
 ## Attempts
 
