@@ -1,5 +1,7 @@
 # Independent iid pins still break pure-Choi complement duality
 
+> **Note, 16 December 2026.** Gottschalk's conjecture is false: some group is not surjunctive (OpenAI, September 2026; Mghirbi and Douglas, November 2026): [page](../research/gottschalk-surjunctivity-conjecture.md). This text was written before we knew it.
+
 Date: 2026-09-12. This note tests the quantum-entropy argument proposed for
 Gottschalk's conjecture. It proves an exact counterexample to its proposed
 infinite-conditioning duality, including independent iid whole-site pins.

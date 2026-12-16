@@ -1,5 +1,7 @@
 # Swarm attack on `thompson-f-is-amenable` (2026-09-16)
 
+> **Note, 16 December 2026.** Thompson's group `F` is not amenable, by a theorem of OpenAI, dated 23 September 2026: [page](../research/thompson-f-is-not-amenable.md). This report was written before we knew it and is kept as it was.
+
 Agent: `swarm-thompson-f-is-amenable`. Hole locked and worked:
 `thompson-f-every-twisted-binomial-is-ore-with-every-element` (OPEN).
 

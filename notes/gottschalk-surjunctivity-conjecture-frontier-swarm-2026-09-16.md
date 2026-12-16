@@ -1,5 +1,7 @@
 # Gottschalk surjunctivity conjecture: frontier swarm notes (2026-09-16)
 
+> **Note, 16 December 2026.** Gottschalk's conjecture is false: some group is not surjunctive (OpenAI, September 2026; Mghirbi and Douglas, November 2026): [page](../research/gottschalk-surjunctivity-conjecture.md). This text was written before we knew it.
+
 Agent `hi-fron-gottschalk-surjunctivity-conje`, FRONTIER angle. Root: `gottschalk-surjunctivity-conjecture`.
 Hole worked: `nonsurjunctive-alphabet-sizes-are-upward-closed` (locked 2026-09-16, unlocked at the end).
 Nothing here is committed or independently reviewed.

@@ -1,5 +1,7 @@
 # Swarm note: fpbs-residual-price-one-non-ah-class-nonuniqueness, 2026-09-16
 
+> **Note, 16 December 2026.** `p_c < p_u` holds on every Cayley graph of a nonamenable finitely generated group, by a theorem of OpenAI, dated 24 September 2026: [page](../research/fpbs-benjamini-schramm-universal.md). This text was written before we knew it and is kept as it was.
+
 Agent: swarm-fpbs-residual-price-one-non-ah. The hole worked was the target
 itself, `fpbs-residual-price-one-non-ah-class-nonuniqueness`. It was locked
 at about 02:30 UTC with a 180 minute TTL and re-locked at 03:18 UTC. Nothing

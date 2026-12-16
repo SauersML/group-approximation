@@ -1,5 +1,7 @@
 # STW Problem I (bounded quasitraces are traces): special case / strengthening swarm, 2026-09-16
 
+> **Note, 16 December 2026.** Not every bounded quasitrace is a trace, by a theorem of OpenAI, dated 23 September 2026: [page](../research/stw99-problem-i-quasitraces-are-traces.md). Results below for special classes of algebras are not affected. This report was written before we knew it and is kept as it was.
+
 Agent `hi-spec-stw99-problem-i-quasitraces-ar`.  Root
 `stw99-problem-i-quasitraces-are-traces`.  Hole locked and closed by a direct route:
 `stw01-matrix-product-algebras-have-qt-linearity`.

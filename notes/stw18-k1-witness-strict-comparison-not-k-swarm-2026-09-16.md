@@ -1,5 +1,7 @@
 # stw18-k1-witness-strict-comparison-not-k1-injective — swarm lane, 2026-09-16
 
+> **Note, 16 December 2026.** A simple, separable, nuclear, non-elementary C*-algebra with strict comparison absorbs the Jiang-Su algebra, by a theorem of OpenAI, dated 23 September 2026: [page](../research/stw99-problem-xviii-toms-winter-conjecture.md). So the example that this report looks for does not exist. The report is kept as it was.
+
 Hole worked: `stw18-k1-witness-strict-comparison-not-k1-injective` (OPEN). The
 lock was held on the target id. Outcome: an obstruction, meaning a new necessary
 condition on any witness together with a firewall with STW Problem XXVIII. No

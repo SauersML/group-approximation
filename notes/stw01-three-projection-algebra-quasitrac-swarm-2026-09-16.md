@@ -1,5 +1,7 @@
 # STW Problem I on three projections: swarm lane, 2026-09-16
 
+> **Note, 16 December 2026.** Not every bounded quasitrace is a trace, by a theorem of OpenAI, dated 23 September 2026: [page](../research/stw99-problem-i-quasitraces-are-traces.md). Results below for special classes of algebras are not affected. This report was written before we knew it and is kept as it was.
+
 Lane `swarm-stw01-three-projection-algebra`. Locked hole:
 `stw01-three-projection-algebra-quasitraces-are-traces`. Outcome: **reduction**. Nothing new is
 settled about Problem I.

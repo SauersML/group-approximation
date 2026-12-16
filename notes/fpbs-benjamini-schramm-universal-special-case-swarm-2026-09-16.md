@@ -1,5 +1,7 @@
 # fpbs-benjamini-schramm-universal: special case / strengthening (swarm, 2026-09-16)
 
+> **Note, 16 December 2026.** `p_c < p_u` holds on every Cayley graph of a nonamenable finitely generated group, by a theorem of OpenAI, dated 24 September 2026: [page](../research/fpbs-benjamini-schramm-universal.md). This text was written before we knew it and is kept as it was.
+
 Agent: `hi-spec-fpbs-benjamini-schramm-univers`. Angle: find the best partial
 results, then prove the conjecture for a new natural class or strengthen a known
 partial result. Target: `fpbs-benjamini-schramm-universal`. Hole worked: the root

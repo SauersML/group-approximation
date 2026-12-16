@@ -68,7 +68,7 @@ Sources by short name:
 | B, Section 14 | "Does every complete manifold with −1 ≤ K ≤ 0 and sublinear volume growth admit a finite volume metric?" | no | not searched |
 | B, Section 15 | "Is there a complete manifold of K ≤ 0 and Inj Rad → 0 that admits no complete finite volume of K ≤ 0?" | no | not searched |
 | B, Section 13 | "Can one strengthen the conclusion 'countably many' in the part (4) of" a theorem on products with the line "to 'a continuum of'?" | no | not searched |
-| M. Sapir, arXiv:1103.3873 | "Is there a finitely presented infinite torsion group?" | no | none found |
+| M. Sapir, arXiv:1103.3873 | "Is there a finitely presented infinite torsion group?" | no | yes, by OpenAI, 23 September 2026: `there-is-a-finitely-presented-infinite-torsion-group` |
 | the same | "Is there a finitely presented Tarski monster?" | no | not searched |
 | the same | "Is there an infinite finitely presented group all of whose non-trivial elements are conjugate?" | no | not searched |
 | the same | "Is there a finitely presented group of intermediate growth?" | no | none found |

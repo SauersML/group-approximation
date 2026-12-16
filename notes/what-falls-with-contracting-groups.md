@@ -68,7 +68,7 @@ An amenable group has each of the following properties. So as long as every cont
 
 - **The Haagerup property.** Fails for A, B and M.
 - **Exactness.** Open: `contracting-groups-are-exact`. We think this is the best next question.
-- **The Baum-Connes conjecture.** We do not know it for A. The known theorem for groups with the Haagerup property does not apply.
+- **The Baum-Connes conjecture.** We do not know it for A. It is false for some other groups (OpenAI, 23 September 2026: `baum-connes-counterexample-group-exists`), so it cannot be taken for granted. The known theorem for groups with the Haagerup property does not apply.
 - **Soficity.** No test: these groups are residually finite, so they are sofic. But groups built from them need not be: `tree-group-that-is-not-hyperlinear`.
 
 ## What was not read

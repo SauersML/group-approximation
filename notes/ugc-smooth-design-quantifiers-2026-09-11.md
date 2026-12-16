@@ -1,5 +1,7 @@
 # Smooth pairing designs: the quantifiers and a finite-parameter construction
 
+> **Note, 16 December 2026.** The Unique Games Conjecture is a theorem of OpenAI, dated 23 September 2026: [page](../research/unique-games-conjecture.md). The hardness claim named below follows from it. This text was written before we knew it.
+
 Date checked: 2026-09-11. This is a proof and scope audit for the live Cairn
 claim `smooth-design-rich-2to1-hardness`, not a proof of that hardness claim
 or of Unique Games. No priority claim is made. The construction completes a

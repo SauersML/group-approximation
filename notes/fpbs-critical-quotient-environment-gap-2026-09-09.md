@@ -1,5 +1,7 @@
 # Next calculation: the stationary quotient environment
 
+> **Note, 16 December 2026.** `p_c < p_u` holds on every Cayley graph of a nonamenable finitely generated group, by a theorem of OpenAI, dated 24 September 2026: [page](../research/fpbs-benjamini-schramm-universal.md). This text was written before we knew it and is kept as it was.
+
 The calculation below was proposed for audit. Its written proof is now
 `research/artifacts/fpbs/quotient-environment-gap.md`, wired through
 `fpbs-critical-quotient-environment-gap`. Section 4 also proves that its

@@ -1,5 +1,7 @@
 # Zaremsky Problem 2.1 (is Thompson's F amenable?): counterexample / minimal-counterexample lane, 2026-09-16
 
+> **Note, 16 December 2026.** Thompson's group `F` is not amenable, by a theorem of OpenAI, dated 23 September 2026: [page](../research/thompson-f-is-not-amenable.md). This report was written before we knew it and is kept as it was.
+
 Agent: `hi-coun-zaremsky-2-01-thompson-f-amena`. Target root: `zaremsky-2-01-thompson-f-amenable`.
 Angle: COUNTEREXAMPLE / MINIMAL-COUNTEREXAMPLE ANALYSIS. Nothing here is committed; the referee lands it.
 

@@ -1,5 +1,7 @@
 # Infinite conditional-entropy duality fails for a reversible CA Choi state
 
+> **Note, 16 December 2026.** Gottschalk's conjecture is false: some group is not surjunctive (OpenAI, September 2026; Mghirbi and Douglas, November 2026): [page](../research/gottschalk-surjunctivity-conjecture.md). This text was written before we knew it.
+
 Date: 2026-09-12. This is an exact test of the pure-Choi entropy argument
 currently being considered for Gottschalk's conjecture. It does not solve
 Gottschalk's conjecture. It shows that global purity and a bounded local

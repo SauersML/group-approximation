@@ -1,5 +1,7 @@
 # Hyperbolic residual finiteness: finite-kernel reduction
 
+> **Note, 16 December 2026.** The question has the answer no: some hyperbolic group is not residually finite, by a theorem of OpenAI, dated 23 September 2026: [page](../research/non-residually-finite-hyperbolic-group.md). This text was written before we knew it.
+
 ## Status and scope
 
 Checked on 2026-09-07: the unrestricted question whether every

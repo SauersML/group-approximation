@@ -60,7 +60,7 @@ Most other rows of the table show one of two ways in which this can go wrong.
 | effectively residually finite | **open** | asked by Rauzy, [2002.02540v2](https://arxiv.org/abs/2002.02540v2), end of Section 2; see below |
 | **No room for the machine** | | |
 | amenable | **open** | Olshanskii and Osin, [1202.6437v4](https://arxiv.org/abs/1202.6437v4), Problem 1.7. They ask it also for elementary amenable groups inside amenable ones; with an elementary amenable host we did not find the question |
-| every element has finite order | **open** | a yes gives an infinite finitely presented torsion group (proof 3) |
+| every element has finite order | **open** | a yes gives an infinite finitely presented torsion group (proof 3); such groups exist ([OpenAI](../../research/there-is-a-finitely-presented-infinite-torsion-group.md), September 2026), which does not answer this row |
 | growth slower than exponential | **open** | a yes gives a finitely presented group of intermediate growth (proof 3) |
 | **Not decided by the two criteria, and nothing found** | | |
 | Haagerup property | not found | neither criterion applies: `Z^2 ⋊ SL_2(Z)` is an amalgamated product of two amenable groups, and it does not have it; it contains `Z^2 ⋊ F_2` with a free group `F_2`, which does not have it either |
@@ -88,7 +88,7 @@ row. Conversely, a finitely generated group with solvable word problem embeds in
 
 **3. Two rows contain famous problems.** Grigorchuk's group is infinite, recursively presented, every element has finite order, and its
 growth lies between polynomial and exponential. A finitely presented group around it with the same property would be an infinite finitely presented torsion group,
-or a finitely presented group of intermediate growth. Neither is known to exist.
+or a finitely presented group of intermediate growth. The first exists by a [theorem of OpenAI](../../research/there-is-a-finitely-presented-infinite-torsion-group.md) (September 2026). That does not decide the row, which asks for such a group around every given one. The second is not known to exist.
 
 ## The two rows we find most beautiful
 
