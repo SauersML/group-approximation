@@ -11,8 +11,8 @@ project:
     rotation a_i -> a_(i+1). For m = 2 these are Higman's groups with k generators. Kassabov,
     Kuperberg and Riley (2019) write, in a remark, that they do not know whether these groups are
     sofic for k >= 4. The theorem is a partial answer: it settles k >= 5, that is, for m >= 2
-    every length in that sentence except the shortest, for groups that are not amenable and, for
-    m = 2, not residually finite. The case k = 4, which contains Higman's own group, stays open. In
+    every length in that sentence except the shortest, for groups that are neither amenable nor
+    residually finite. The case k = 4, which contains Higman's own group, stays open. In
     2019, when no non-sofic group was known, that paper called Higman's group a candidate; it has
     no nontrivial finite quotients, and
     for m = 2 the groups with k >= 5 have none either. Non-sofic groups have been constructed since
@@ -56,7 +56,12 @@ sources:
       OpenAlex, and the web. A separate search on 16 December 2026 covered zbMATH Open, OpenAlex full
       text from 2024 on, Zenodo, MathOverflow and the Kourovka Notebook. We found no earlier proof;
       MathSciNet and Google Scholar were not searched. A search can miss work, and this is not a
-      certification of priority. README.md lists the nearest results.
+      certification of priority. The nearest published theorem is Theorem 2.11 (with Definition 2.10)
+      of Gao, Kunnawalkam Elayavalli and Mj, arXiv:2408.11724v1, on amalgams of different groups over
+      a common subgroup, amenable or not. It makes the earlier proof shorter, but it does not
+      give the result by itself: compatible maps of the two sides of the cut still have to be
+      constructed, and that is the content of the earlier proof. README.md lists the other nearest
+      results.
 
   - title: Soficity and variations on Higman's group
     authors: [Martin Kassabov, Vivian Kuperberg, Tim Riley]

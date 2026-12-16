@@ -29,9 +29,18 @@ Higman's group and Deligne's group). Higman's groups with `k ≥ 5` generators h
 either (I. Soroko and N. Vaskou, arXiv:2604.27526v2, Section 1).
 
 The statement for `k ≥ 5` is of interest as it stands. For `m ≥ 2` it settles every length `k` in the quoted sentence
-except the shortest one. Three common routes to soficity do not apply directly to these groups: for `m = 2` they are not
-residually finite; they contain a free group of rank two and so are not amenable; and the splitting given in the
-paper is over that free group, so the theorem on amalgams over amenable subgroups does not cover it.
+except the shortest one. Three common routes to soficity are closed for these groups, for all `k ≥ 4` and `m ≥ 2`:
+
+* They are not amenable, because they contain a free group of rank two.
+* They are not residually finite. Let `c = a_1 a_2 a_1⁻¹`, so `c^m = a_2`. In a finite quotient `c` and `a_2` have the same
+  order, so they generate the same subgroup, and it normalizes `⟨a_3⟩`. So the commutator `[a_3, c a_3 c⁻¹]` dies in every
+  finite quotient, but it is not trivial in the group.
+* The theorem on graphs of groups with amenable edge groups gives nothing: whenever such a group acts on a tree with
+  amenable edge stabilizers, it fixes a vertex.
+
+The proofs are on the page
+[`research/higman-type-groups-have-explicit-finite-models.md`](https://github.com/SauersML/group-approximation/blob/main/research/higman-type-groups-have-explicit-finite-models.md)
+of the repository. They are not part of the Lean development.
 
 ## Earlier work
 
@@ -42,12 +51,19 @@ Open, OpenAlex full text from 2024 on, Zenodo, MathOverflow and the Kourovka Not
 and no disproof. MathSciNet and Google Scholar were not searched. Searches can miss work, and no claim of
 priority is made. The nearest results we found do not cover these groups in an evident way:
 
+* **The nearest theorem** is Theorem 2.11, with Definition 2.10, of D. Gao, S. Kunnawalkam Elayavalli and M. Mj
+  (arXiv:2408.11724v1). An amalgam of different groups over a common subgroup, amenable or not, is sofic if the groups have
+  compatible embeddings into one ultraproduct ("consistently relatively sofic"). With this theorem our first proof (see
+  *How it was made*) becomes shorter, because it replaces the last step. It does not give the result by itself:
+  one still has to construct compatible maps of the two sides of the cut along `⟨a_1, a_3⟩`, and this is the
+  content of that proof. We found no published construction of them. The same paper shows that doubles of a sofic group
+  along a separable subgroup are sofic (Corollary 1.3); the splittings used here are not doubles.
 * Theorem 1.1 of Kassabov, Kuperberg and Riley: if `G` has a homomorphism to `A × B` that is the identity on `A` and
   on `B`, and `G` is residually solvable, then `Hig_k(G, φ)` is residually solvable for `k ≥ 4`, and so sofic. For
   `m ≥ 2` the group `BS(1,m)` has no such homomorphism, because it would give `a^(m-1) = 1`.
 * Amalgams, and more generally graphs of groups, are sofic if the vertex groups are sofic and the edge groups
-  are amenable (Elek–Szabó, Păunescu; Ciobanu–Holt–Rees, arXiv:1212.2739, Theorem 1.2). The groups here split
-  along a free group of rank two, which is not amenable.
+  are amenable (Elek–Szabó, Păunescu; Ciobanu–Holt–Rees, arXiv:1212.2739, Theorem 1.2). As said above, this cannot
+  give the result.
 * Groups with a reducible presentation without proper powers are sofic (J. Son, arXiv:2610.02213v3). By a
   theorem of Howie such groups are locally indicable. The cyclic groups here are not: they are nontrivial and
   finitely generated, and their abelianization is finite.
@@ -55,9 +71,7 @@ priority is made. The nearest results we found do not cover these groups in an e
   (arXiv:2611.34571v1) embed the group algebras of all generalised Higman groups with `k ≥ 4` generators into division
   rings. Soficity implies stable finiteness (Elek–Szabó). The paper does not claim soficity, and it calls soficity
   of Higman's own group open.
-* Doubles of a sofic group along a separable subgroup are sofic (Gao, Kunnawalkam Elayavalli and Mj,
-  arXiv:2408.11724, Theorem 1.2 and Corollary 1.3), and so are certain one-relator groups (F. Berlai,
-  arXiv:2502.05064). Neither paper mentions Higman's groups, and the splittings used here are not doubles.
+* Certain one-relator groups are sofic (F. Berlai, arXiv:2502.05064). The paper does not mention Higman's groups.
 
 ## The statement
 
@@ -102,8 +116,8 @@ definitions on known examples and is not part of the statement.
 ## How it was made
 
 Claude (Anthropic), working as Claude Code agents under the author's direction, found the argument and wrote the
-Lean proof and all text, this file included. A first proof, by a theorem on amalgams with amenable quotients, covers
-more general exponents; cutting the cycle at `a_1` and `a_3`, and a wreath product with `a_3` as its lamps,
+Lean proof and all text, this file included. A first proof, by a theorem on amalgams with amenable quotients (close to
+Theorem 2.11 of arXiv:2408.11724), covers more general exponents; cutting the cycle at `a_1` and `a_3`, and a wreath product with `a_3` as its lamps,
 come from it. Both proofs are in the repository
 [SauersML/group-approximation](https://github.com/SauersML/group-approximation). Two separate AI agents checked the
 written version of the proof given here, and a third, who did not see the proof, compared the formal statement with
