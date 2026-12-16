@@ -16,7 +16,7 @@ You need linear algebra and the definition of a group. Where a chapter needs mor
 |---|---|---|---|
 | 1 | [What it means to imitate](01-what-imitation-means.md) | What is a finite imitation, and what was it good for? | ready |
 | 2 | [Why imitation fails](02-why-imitation-fails.md) | What stops a finite system? | ready |
-| 3 | Paradox and cheap copying | Which two abilities can a finite system not have together? | in preparation |
+| 3 | [Paradox and cheap copying](03-paradox-and-cheap-copying.md) | Which two abilities can a finite system not have together? | ready |
 | 4 | Living without finite models | Which theorems survive, and what replaces the models? | in preparation |
 | 5 | How far from imitable? | Can one compare groups that cannot be imitated? | in preparation |
 | 6 | Forced elements | What do finite systems know that no word says? | in preparation |
