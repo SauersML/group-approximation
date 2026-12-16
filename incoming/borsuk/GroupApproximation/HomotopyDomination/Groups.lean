@@ -36,7 +36,8 @@ theorem commute_of_letters {c : Γ} {ψ : P.group →* Γ} (h : ∀ t, Commute c
     refine PresData.hom_ext fun t ↦ ?_
     change c * ψ (P.letter t) * c⁻¹ = ψ (P.letter t)
     rw [(h t).eq, mul_inv_cancel_right]
-  exact mul_inv_eq_iff_eq_mul.mp (DFunLike.congr_fun h1 y)
+  have h2 : c * ψ y * c⁻¹ = ψ y := DFunLike.congr_fun h1 y
+  exact mul_inv_eq_iff_eq_mul.mp h2
 
 theorem commute_of_letters_letters {φ : P'.group →* Γ} {ψ : P.group →* Γ}
     (h : ∀ s t, Commute (φ (P'.letter s)) (ψ (P.letter t))) (x : P'.group) (y : P.group) :
@@ -83,7 +84,9 @@ theorem conj_of_letters {φ ψ : P.group →* Γ}
     intro y
     obtain ⟨c, hc⟩ : ∃ c, c = (ψ (P.letter s))⁻¹ * φ (P.letter s) := ⟨_, rfl⟩
     have h1 : c * ψ y * c⁻¹ = ψ y := by
-      have h2 : Commute c (ψ y) := commute_of_letters (fun t ↦ hc ▸ h s t) y
+      have h2 : Commute c (ψ y) := commute_of_letters (fun t ↦ by
+        rw [hc]
+        exact h s t) y
       rw [h2.eq, mul_inv_cancel_right]
     have h3 : φ (P.letter s) = ψ (P.letter s) * c := by rw [hc, mul_inv_cancel_left]
     have h4 : ψ (P.letter s) * c * ψ y * (ψ (P.letter s) * c)⁻¹ =
