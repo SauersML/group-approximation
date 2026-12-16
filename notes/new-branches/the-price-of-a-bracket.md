@@ -22,11 +22,12 @@ Each of the three letters can be a fixed letter of the piece `F`, or run through
 |---|---|
 | `...` &nbsp; `F..` &nbsp; `.F.` &nbsp; `..F` &nbsp; `F.F` &nbsp; `FFF`, all six at once | **all groups** |
 | `FF.` (or `.FF`), alone or together with `...`, `F.F` and `FFF` | exactly the **sofic** groups |
-| `FF.` and `F..` | fewer than the sofic ones; which, we do not know |
+| `FF.` and `F..` | all LEF groups and all **amenable** groups, but not all sofic groups; exactly which, we do not know |
+| all places except `...` | again all LEF and all amenable groups, not all sofic groups; the exact answer is open |
 | `FF.` and `F..` and `...` | exactly the **LEF** groups (each finite piece sits in a finite group) |
 | any one place other than `FFF`, with no exception at all | exactly the **LEF** groups |
 
-([Page with proof](../../research/bracket-rule-costs-only-at-two-neighbouring-letters.md).) The row on sofic groups was known for `FF.` alone. The others we did not find in print.
+([Page with proof](../../research/bracket-rule-costs-only-at-two-neighbouring-letters.md).) The row on sofic groups was known for `FF.` alone. The others we did not find in print. The amenable groups have [their own page](../../research/amenable-groups-keep-seven-of-eight-bracket-places.md).
 
 *The bracket rule has a price only for two neighbouring letters of the group and a third one far away.*
 
@@ -46,7 +47,7 @@ The same holds for every group that contains its own square and cannot be imitat
 
 ## Open problems, each with a first step
 
-1. **Which groups satisfy the middle row?** That is, `FF.` and `F..` together. All LEF groups do. The sofic groups for which no finite pictures have many symmetries do not. *First step:* amenable groups. Cut the set of all pairs `(b, ab)` into long strips that move along with the group, and colour the strips with the letters `c`.
+1. **Which groups satisfy the middle row?** That is, `FF.` and `F..` together. All LEF groups and all amenable groups do. The sofic groups for which no finite pictures have many symmetries do not. *First step:* a sofic group with a finite piece that sits in no amenable group. Y. Cornulier found one (*A sofic group away from amenable groups*, 2011).
 2. **Boundedly many mistakes.** Suppose that for each piece there are squares of unbounded size in which at most 100 letters `c` break `(ab)c = a(bc)`. Is the group LEF? The mistakes cannot always be repaired, not even for the squared paper `Z^2`: think of a surface tiled by many squares, with a few corners at which more than four squares meet ([a square that does not close](a-square-that-does-not-close.md)). *First step:* groups in which one can walk around every bad place in every way, for example finitely presented groups that are simply connected at infinity. There one can hope to cut the bad place out and to repair it.
 3. **A small table with a large price.** Give an explicit piece of `2V`, with a number of elements that one can write down, for which some pair breaks at least one percent of the brackets. The proof above gives no size.
 4. **More letters.** For longer products there are many ways to put brackets, and more places. Does anything new happen, or do two neighbouring letters decide everything?

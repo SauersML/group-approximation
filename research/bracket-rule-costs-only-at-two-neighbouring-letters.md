@@ -46,7 +46,7 @@ In `F.F` a bounded number of exceptions is free for every group, and no exceptio
 
 ## Not decided
 
-- *Which groups does part 5 describe?* LEF groups are among them. Is every amenable group? Is every group with an ergodic centralizer?
+- *Which groups does part 5 describe?* LEF groups are among them, and so are all amenable groups (`amenable-groups-keep-seven-of-eight-bracket-places`). Is every group with an ergodic centralizer?
 - *Boundedly many exceptions in `FF.`* Suppose that for every `F` there are arbitrarily large squares in which `FF.` fails for at most `C(F)` elements `c`. Is `G` LEF? The mistakes cannot always be repaired, not even for `Z^2`: surfaces tiled by squares, with a few corners where the angle is not 360 degrees, give permutations `x, y` of any number of squares for which `xy = yx` fails at a bounded number of squares. (`Z^2` is LEF for other reasons.) See `near-actions-of-nilpotent-groups` for what such mistakes look like.
 
 ## Attempts
