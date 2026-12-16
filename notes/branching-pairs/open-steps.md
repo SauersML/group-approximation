@@ -9,6 +9,8 @@ Nothing in this note is a claim of the graph. Proved statements are in `research
 - In section 4 the coarea lemma has to be applied to the square root of the operator, and then gives a half-open spectral cut.
 - A trace convention in Lemma `pov:selection` has to be stated. Read literally it changes a constant only.
 
+The full reports, with line numbers, are in `research/artifacts/branching-pairs/theorem-b-reading-2026-12-15.md`.
+
 Not done: a second reading of any part, a check of the cited quantum Cheeger inequality at its source, and any formal proof. The most delicate places named by the referees: the lemma `pov:selection` with its slow gain in the parameter, and the transfer of minimality to subprojections in section 4.
 
 ## 2. The second proof depends on an unestablished statement
