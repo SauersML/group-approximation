@@ -30,13 +30,13 @@ In other words: the elements that fix `o` form a subgroup `K` of finite index th
 
 Let `F` act on a set, and let `D` be a connected part of the picture: some points, with `o` among them, and some of the arrows between them. The words of all closed walks in `D` from `o` to `o` form a group `K_D`. Choose a tree `T` of arrows in `D` that reaches all points of `D`. For each arrow `e` of `D` that is not in `T` let `k_e` be the word of this closed walk: in `T` from `o` to the start of `e`, then along `e`, then in `T` back to `o`.
 
-Such a tree exists: for each point other than `o` take the last arrow of one shortest walk from `o` to it. Each of these arrows leads one step farther from `o`, and only one is taken for each point, so they close no circle.
+Such a tree exists: for each point other than `o` take the last arrow of one shortest walk from `o` to it. Each of these arrows leads one step farther from `o`, and only one is taken for each point, so they close no circle. Going back along them, one comes to `o`.
 
 Generators are a *free basis* if no product of one or more of them and their inverses is 1, unless some generator stands next to its own inverse.
 
 **Lemma.** `K_D` is a free group, and the `k_e` are a free basis.
 
-*Proof.* *They generate.* At each point of a closed walk insert the way in `T` to `o` and back. This does not change the element. Now the walk is a product of closed walks, one for each of its arrows: `k_e` or its inverse for an arrow outside `T`, and 1 for an arrow in `T`.
+*Proof.* *They generate.* At each point of a closed walk insert the way in `T` to `o` and back. This does not change the element. Now the walk is a product of closed walks, one for each of its arrows: `k_e` or its inverse for an arrow outside `T`, and 1 for an arrow in `T` (a closed walk in a tree can be shortened until nothing is left).
 
 *They are free.* Take a product of one or more `k_e^(±1)` in which no `k_e` stands next to `k_e^(-1)` for the same arrow `e`, and write it as a walk. Before, between and after the arrows outside `T` it runs in `T`. Shorten these pieces until they do not turn back, that is, never use an arrow and at once the same arrow in the other direction. If nothing is left between two outside arrows, they are not the same arrow there and back. So the outside arrows all stay, and the walk never turns back. At each point only one arrow of each name leaves and only one arrives. So the word of such a walk is reduced, and it is not 1. QED
 
@@ -46,10 +46,25 @@ Generators are a *free basis* if no product of one or more of them and their inv
 
 *Proof.* Let `D` be the part that we kept in the proof: the points `V` and the old arrows between them. It is connected, since each point `uH` of `V` is reached from `o` by the walk of the end piece `u`. A closed walk at `o` in `D` is also one in the picture of all `uH`, so its word is in `H`. And all `h_i` are such words. So `K_D = H`. Choose a tree `T` in `D`. It reaches all points of `V`, so it also serves for the picture with the new arrows, whose group is `K`. By the lemma the old arrows outside `T` give a basis of `H`, and together with the new arrows they give a basis of `K`. This `K` is the same group as in the first proof, so it has finite index and does not contain `w`. QED
 
+## Next door
+
+**What the picture gives for free.**
+
+- *Finitely generated subgroups of free groups are closed.* This is the first form of the theorem (M. Hall, 1949). "Finitely generated" cannot be left out: if `H` is normal and `F/H` is an infinite simple group, then `F` is the only subgroup of finite index that contains `H`, since a subgroup of finite index contains a normal one of finite index.
+- *One can decide whether `w` is in `H`.* Search at the same time for a way to write `w` as a product of the `h_i` and their inverses, and for a finite picture in which all `h_i` fix `o` and `w` does not. One of the two searches ends.
+- *The intersection of two finitely generated subgroups is finitely generated* (A. G. Howson, 1954). *Proof.* Let `D` and `D'` be the finite parts that one keeps for `H` and for `H'`, built from the generators alone, without a `w`. Take the pairs `(p, p')` of their points, and draw an arrow `a` from `(p, p')` to `(q, q')` if `D` has an arrow `a` from `p` to `q` and `D'` has one from `p'` to `q'`. If one shortens a closed walk in `D`, it stays in `D`. So the reduced word of an element of `H` (there is only one: from two different ones, cancelling in `u v^(-1)` would leave a reduced word, not empty, that is 1) is a closed walk in `D`, and the same holds for `H'`. So the elements that lie in both groups are exactly the words of the closed walks at `(o, o')`. Keep only the points that can be reached from `(o, o')`. This is a finite connected part of the picture of `F` acting on all pairs `(uH, u'H')`, so by the lemma the group has a finite basis. QED
+
+**What needs more.** In a group with relations one may not add the missing arrows in any way: the new permutations must satisfy the relations.
+
+- *Surface groups.* Their finitely generated subgroups are closed too. This is a theorem of P. Scott (*Subgroups of surface groups are almost geometric*, 1978), who uses hyperbolic geometry. H. Wilton has [a proof by topology for a larger class](https://arxiv.org/abs/math/0511414).
+- *Limit groups.* The same is true, and there is a form of the statement about free factors as well ([Wilton, *Hall's theorem for limit groups*](https://arxiv.org/abs/math/0605546)).
+- *Products of subgroups.* In a free group also each product `H_1 H_2 ... H_n` of finitely generated subgroups is a closed set (L. Ribes and P. Zalesskii, 1993; see [Auinger](https://arxiv.org/abs/1501.00839)).
+- *Not everywhere.* In the product of two free groups with two letters some finitely generated subgroups are not closed. For one of them no program can decide which elements it contains (K. A. Mihailova, 1958), and for a closed subgroup the double search above would be such a program (in the pictures each letter of one factor must commute with each letter of the other, which can be checked).
+
 ## Where it comes from
 
 M. Hall, *Coset representations in free groups*, Transactions of the AMS 67 (1949). The form with the free factor is usually quoted under his name too; as far as we remember, it is written out by R. G. Burns and by A. Karrass and D. Solitar (1969). That subgroups are free is due to J. Nielsen for finitely generated subgroups and to O. Schreier (1927) for all. The way of thinking with finite graphs that are completed is that of J. Stallings, *Topology of finite graphs*, Inventiones 71 (1983); a longer introduction is [Kapovich and Myasnikov](https://arxiv.org/abs/math/0202285). We know the old papers from memory and from search excerpts only.
 
 ## Who has checked this
 
-One AI agent besides the author read the page and checked each arrow of the picture. The reader found no false statement, but some missing reasons, for example why the tree `T` exists. They are added, and nobody has reread them. A small program closed up all 13,120 reduced words with at most 8 letters `a`, `b`, and tested the lemma on random finite pictures, without a failure. No human expert has checked the page.
+One AI agent besides the author read the page and checked each arrow of the picture. The reader found no false statement, but some missing reasons, for example why the tree `T` exists. They are added, and a second AI agent read them and the section "Next door", and found one false step there: in the proof of Howson's theorem the picture of pairs need not be connected. This is repaired, and nobody has reread the last repairs. A small program closed up all 13,120 reduced words with at most 8 letters `a`, `b`, and tested the lemma on random finite pictures, without a failure. No human expert has checked the page.
