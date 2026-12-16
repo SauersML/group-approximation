@@ -39,9 +39,9 @@ Theorem 2 concerns the method, not the truth: a group outside `𝒞` may still h
 
 **On the other side.** For a group with a twin root datum of finite rank with finite root groups, `G† ∈ 𝒞` as soon as `G†` is infinite; one join of two amenable groups suffices if the Weyl group is irreducible (`infinite-twin-root-groups-have-fixed-price-one`).
 
-**Credit.** Rules (a) and (b) are Gaboriau's (lecture notes on cost, version of 3 October 2025, Corollary 2.40 and Theorem 2.43), and (c) is a case of his criterion VI.24(3). For the first L2-Betti number the corresponding hulls are due to Peterson and Thom, *Group cocycles and the ring of affiliated operators*, Invent. Math. 185 (2011):
+**Credit.** Rules (a) and (b) are Gaboriau's (lecture notes on cost, version of 3 October 2025, Corollary 2.40 and Theorem 2.43), and (c) is a case of his criterion VI.24(3). For the first L2-Betti number the corresponding hulls are due to Peterson and Thom, *Group cocycles and the ring of affiliated operators*, Invent. Math. 185 (2011) (numbers as in arXiv:0708.4327):
 Theorem 4.1 there covers a torsion-free group by malnormal subgroups with trivial pairwise intersections and vanishing first L2-Betti number, and Corollary 5.9 is the analogue of Corollary 1. Corollary 1 also follows from two printed facts: an infinite subgroup is wq-normal in its almost malnormal hull
-(Peterson--Thom, Remark 5.3; Gournay--Jolissaint, arXiv:1607.05056, Lemma 2.10), and fixed price one passes from a wq-normal subgroup to the group (Gaboriau, VI.24(3)). A few web searches on 2026-12-15 did not find Theorem 1 for fixed price or Theorem 2. No priority is claimed;
+(Peterson--Thom, Remark 5.3; Gournay, arXiv:1607.05056, Lemma 2.10), and fixed price one passes from a wq-normal subgroup to the group (Gaboriau, VI.24(3), with rule (b) at limit steps). A few web searches on 2026-12-15 did not find Theorem 1 for fixed price or Theorem 2. No priority is claimed;
 the proofs are short.
 
 Route: `fixed-price-one-hulls-are-almost-malnormal-proof`.

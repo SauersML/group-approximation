@@ -126,3 +126,7 @@ by induction along the chain from Theorems 4.2 and 4.4 of that paper (uniqueness
 relation; quasi-normalizers). The proof covers all lattices in simple
 Lie groups of real rank one with finite center, and also joins `S_1 v S_2` of hyperfinite relations with aperiodic
 intersection. What it leaves open is the cost itself: for hyperbolic groups with (T) another idea is needed.
+Literature: one web search on 2026-12-16 for work of 2026 on maximal hyperfinite, malnormal and
+quasi-normalized subrelations found no other source for this statement. A related older result, seen only in a
+search excerpt: for a hyperbolic group and an infinite maximal amenable subgroup `H`, no hyperfinite subrelation
+properly contains the orbit relation of `H` (Boutonnet--Carderi, arXiv:1310.5864, Corollary C).

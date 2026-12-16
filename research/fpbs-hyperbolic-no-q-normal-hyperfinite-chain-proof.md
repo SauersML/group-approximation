@@ -34,9 +34,9 @@ A *field* is a Borel map `ω : X -> Prob(Λ)`. It is *`S`-invariant* if `ω(gx) 
 
 Enumerate `Γ = {g_1, g_2, ...}`, and for `(x, z) ∈ R` let `p(x, z)` be the first `g_jz` that lies in the `S`-class of `x`. It depends only on `z` and on the `S`-class of `x`. So the images of the `λ_k^x` under `p(x, ·)` are probability measures on the `S`-class of `x` with the same asymptotic invariance. So `S` is amenable, hence hyperfinite (Connes--Feldman--Weiss). ∎
 
-*Why this is not quoted.* [B] states the same for every relation with a metrically proper section of a bundle of hyperbolic spaces (Proposition 2.10 and the first half of Theorem 3.2, arXiv version), with reference to Kaimanovich, *Boundary amenability of hyperbolic spaces*, arXiv:math/0402353, Theorem 3.4. Kaimanovich assumes uniformly bounded vertex degrees. In the generality of [B] such a
+*Why this is not quoted.* [B] states the same for every relation with a metrically proper section of a bundle of hyperbolic spaces (Proposition 2.10, and in Theorem 3.2 the statement that `S` is hyperfinite if `Fix(S)` is not empty; arXiv version), with reference to Kaimanovich, *Boundary amenability of hyperbolic spaces*, arXiv:math/0402353, Theorem 3.4. Kaimanovich assumes uniformly bounded vertex degrees. In the generality of [B] such a
 hypothesis is missing, and it is needed; examples of this kind are in Kaimanovich, Section 3.5, after Burger and Mozes. Here is a combinatorial one. Let the free group `F_2` act on the combinatorial horoball over its Cayley graph (Groves--Manning). This is a locally finite hyperbolic graph with one boundary point, and the action is free and metrically proper. The boundary point is fixed, but the orbit relation of a free p.m.p. action of `F_2` is not hyperfinite. In the same way `F_2 × Z` shows that the uniqueness of maximal hyperfinite subrelations needs such a hypothesis.
-For Cayley graphs of hyperbolic groups the hypothesis holds, so the results of [B] for these groups are not affected. In our setting Lemma 1 supplies what is needed.
+In our setting, in particular for Cayley graphs of hyperbolic groups, Lemma 1 supplies this statement, so what we use from [B] is not affected.
 
 ## Step 2. What is used from Bowen's paper
 
@@ -50,10 +50,11 @@ parts such that `S` is parabolic on one and loxodromic on the other. Let `ω^S` 
 
 - **(B3)** If `S ≤ S'` are aperiodic and hyperfinite, then `ω^S = ω^(S')`. ([B], Lemma 4.3.)
 
-The proofs of (B1), (B2) and (B3) do not use the statement criticized in Step 1. The checking agent found that in the printed proof of Theorem 3.5 a uniform bound on the steps of the map `Φ` is used without being stated, and that it can be supplied: an orbit point far up towards the fixed boundary point and close to one of the lines is an admissible target for all paths that pass near it, so by minimality their steps there are bounded.
+The proofs of (B1), (B2) and (B3) do not use the statement criticized in Step 1. The checking agent found that the printed proof of Theorem 3.5 (Claims 4 and 5) does not treat the case that the steps of the map `Φ` there are unbounded. This can be repaired without bounding them. Let `p` be an orbit point close to the line along which a path of `Φ` runs, and let `z` be the last vertex of the path that is at least a fixed height below `p`.
+If the constant `s` there is large compared with `δ`, then `p` is an admissible target for `z`. So by minimality `Φ(z)` lies within a uniform distance of `p`. This gives the limit paths of Claim 4. A point `p` far up towards the fixed boundary point is close to any finite number of the lines at once, and this gives the final contradiction.
 
-The results are stated for an ergodic ambient relation. We apply (B2) with `S'` as ambient relation, on almost every ergodic component of `S'`. In [B] fields take values in measures on the limit set of the ambient relation, here on `Λ`. This makes no difference. Let `S` be aperiodic with an invariant field supported on two points `a_x, b_x`. For large `r` consider the points of the `S`-class of `x` whose orbit points
-are `r`-close to a geodesic from `a_x` to `b_x`. If they did not accumulate at `b_x`, those furthest towards `b_x`, up to a bounded error, would form a finite nonempty invariant set, and `S` would have finite classes. So both points are limit points of the `S`-orbit.
+The results are stated for an ergodic ambient relation. We apply (B2) with `S'` as ambient relation, on almost every ergodic component of `S'`. In [B] fields consist of measures on the limit set of the ambient relation, here of measures on `Λ`. This makes no difference. Let `S` be aperiodic with an invariant field supported on two points `a_x, b_x`. For large `r` consider the points of the `S`-class of `x` whose orbit points
+are `r`-close to a geodesic from `a_x` to `b_x`. If they did not accumulate at `b_x`, those furthest towards `b_x`, up to a bounded error, would form a finite nonempty invariant set, and `S` would have finite classes. So both points are limit points of the `S`-orbit. So a two-point field of `S` lives on the limit set of `S`, and hence on that of `S'`. A parabolic `S'` has its unique field on its own limit set, because by amenability it has an invariant field there. So (B2) in the sense of [B] gives (B2) as stated here.
 
 ## Step 3. The theorem
 
