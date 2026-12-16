@@ -45,10 +45,6 @@ jobs:
           mapfile -t modules < <(git ls-files 'HigmanSofic/*.lean' | sed 's|/|.|g; s|\.lean$||')
           lake exe cache get "${modules[@]}"
 
-      - name: Build, collecting the errors of all files
-        if: ${{ contains(github.event.head_commit.message, '[build-only]') }}
-        run: python3 .github/keep_going.py
-
       - name: Build
         run: |
           set -o pipefail

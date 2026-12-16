@@ -216,6 +216,7 @@ theorem shortRel_equivalence (n : ℕ) : Equivalence (ShortRel A B n) where
       fun s hs => (k2 s fun z hz => hs z (h1.trans hz)).trans (h2 s hs),
       fun z hz => (h3 z hz).trans (k3 z (h1.symm.trans hz))⟩
 
+omit [NeZero m] in
 theorem shortRel_act (n : ℕ) (e : FreeGroup Bool) (x : StepX A B n) :
     ShortRel A B n x (stepAct A B n (shortPair e) x) := by
   refine rel_of_gen (φ := (stepAct A B n).comp shortPair) (shortRel_equivalence A B n)

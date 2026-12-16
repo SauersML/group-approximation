@@ -46,6 +46,9 @@ Open, OpenAlex full text from 2024 on, Zenodo, MathOverflow and the Kourovka Not
 and no disproof. MathSciNet and Google Scholar were not searched. Searches can miss work, and no claim of
 priority is made. The nearest results we found do not cover these groups in an evident way:
 
+* Theorem 1.1 of Kassabov, Kuperberg and Riley: if `G` has a homomorphism to `A × B` that is the identity on `A` and
+  on `B`, and `G` is residually solvable, then `Hig_k(G, φ)` is residually solvable for `k ≥ 4`, and so sofic. For
+  `m ≥ 2` the group `BS(1,m)` has no such homomorphism, because it would give `a^(m-1) = 1`.
 * Amalgams, and more generally graphs of groups, are sofic if the vertex groups are sofic and the edge groups
   are amenable (Elek–Szabó, Păunescu; Ciobanu–Holt–Rees, arXiv:1212.2739, Theorem 1.2). The groups here split
   along a free group of rank two, which is not amenable.
@@ -57,8 +60,8 @@ priority is made. The nearest results we found do not cover these groups in an e
   rings. Soficity implies stable finiteness (Elek–Szabó). The paper does not claim soficity, and it calls soficity
   of Higman's own group open.
 * Doubles of a sofic group along a separable subgroup are sofic (Gao, Kunnawalkam Elayavalli and Mj,
-  arXiv:2408.11724), and so are certain one-relator groups (F. Berlai, arXiv:2502.05064). Neither paper
-  mentions Higman's groups.
+  arXiv:2408.11724, Theorem 1.2 and Corollary 1.3), and so are certain one-relator groups (F. Berlai,
+  arXiv:2502.05064). Neither paper mentions Higman's groups, and the splittings used here are not doubles.
 
 ## The statement
 

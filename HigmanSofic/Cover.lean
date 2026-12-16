@@ -311,14 +311,14 @@ def Orbits (C : Subgroup (FreeGroup ι)) : Type := Quotient (orbitSetoid φ C)
 instance (C : Subgroup (FreeGroup ι)) [Finite X] : Finite (Orbits φ C) :=
   inferInstanceAs (Finite (Quotient (orbitSetoid φ C)))
 
-instance (C : Subgroup (FreeGroup ι)) [Nonempty X] : Nonempty (Orbits φ C) :=
-  inferInstanceAs (Nonempty (Quotient (orbitSetoid φ C)))
-
 noncomputable instance (C : Subgroup (FreeGroup ι)) : DecidableEq (Orbits φ C) :=
   Classical.decEq _
 
 /-- The orbit of a point. -/
 def orb (C : Subgroup (FreeGroup ι)) (x : X) : Orbits φ C := Quotient.mk (orbitSetoid φ C) x
+
+instance (C : Subgroup (FreeGroup ι)) [h : Nonempty X] : Nonempty (Orbits φ C) :=
+  h.elim fun x => ⟨orb φ C x⟩
 
 theorem orb_eq_iff {C : Subgroup (FreeGroup ι)} {x y : X} :
     orb φ C x = orb φ C y ↔ ∃ c ∈ C, φ c x = y :=
