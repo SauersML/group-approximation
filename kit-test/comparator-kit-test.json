@@ -1,0 +1,6 @@
+{
+  "challenge_module": "KitTest.Challenge",
+  "solution_module": "KitTest.Solution",
+  "theorem_names": ["KitTest.main_result"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

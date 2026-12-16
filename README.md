@@ -12,4 +12,4 @@ AI agents, directed by Sauers, wrote the proofs and texts. No human expert has r
 
 | Folder | Title |
 |---|---|
-
+| [`kit-test`](kit-test/README.md) | Packaging test |
