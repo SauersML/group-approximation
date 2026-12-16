@@ -35,8 +35,9 @@ in 2026. The [overview](notes/ga-overview.md) names them and explains what else 
 
 ## Brin–Thompson groups and finite models
 
-These are **proposed proofs**, not priority guarantees. The second row is also
-proved in Lean, see below; the PDFs themselves are not checked by a computer.
+These are **proposed proofs**, not priority guarantees. The second row, and property (T)
+for 2V in the first, are also proved in Lean, see below; the PDFs themselves are not
+checked by a computer.
 The [question-by-question index](research/artifacts/problem-papers/README.md)
 links each statement to a PDF, its TeX source and the scope of the answer.
 
@@ -57,6 +58,11 @@ many involutions (`exists_finite_involutions`) are proved there too.
 [`Solution.lean`](GroupApproximation/TwoTapes/Solution.lean) states the results
 with every definition written out on top of Mathlib, for readers who want to check what is claimed.
 No human expert has read the proof or these definitions yet.
+
+Property (T) for 2V has a separate Lean proof, also with only the three standard axioms
+([proof](https://github.com/SauersML/group-approximation/tree/754ea567e5ed675a5344fc78f577714995179ccc),
+[build](https://github.com/SauersML/group-approximation/actions/runs/49733511591)).
+For nV with n at least 3 there is only the written proof.
 
 The [six companion papers](research/artifacts/problem-papers/README.md#project-questions)
 cover fourteen project questions on subshift groups and crossed products.
@@ -109,7 +115,7 @@ external acceptance or completion of the Lean formalization.
 | Result | Contribution and prior work | Proof and formalization status |
 | --- | --- | --- |
 | **Every finitely generated linear group over any field satisfies PBH, hence BH.** | Extends [Zaremsky's rational-linear theorem](https://arxiv.org/html/2405.09722v2) to arbitrary fields. Polynomial affine hosts act self-similarly with additional parameter coordinates. | [Written BH proof](research/finitely-generated-linear-groups-satisfy-boone-higman-proof.md). The [Lean route without Suslin absorption](GroupApproximation/BooneHigmanLinear/CharZero/RouteNoSuslin.lean) still takes P1, Z1 and H1; the stronger PBH conclusion also needs its action-theoretic bridge. |
-| **Every finitely generated linear group embeds in a finitely presented self-similar group.** | Answers [Llosa Isenrich–Schesler–Wu Question 1.11](https://arxiv.org/html/2510.01952v1), strengthening the requested finite generation of the host. | [Written result](research/fg-linear-groups-embed-in-fp-self-similar-groups.md), put together from proved parts; the combined proof is not yet independently reviewed. `linearHost_noSuslin` in the [Lean route](GroupApproximation/BooneHigmanLinear/CharZero/RouteNoSuslin.lean) needs P1 and Z1. The [Palomar bridge](GroupApproximation/BHPalomar/LinearSelfSimilar.lean) still uses the older three-input route. |
+| **Every finitely generated linear group embeds in a finitely presented self-similar group.** | Answers [Llosa Isenrich–Schesler–Wu Question 1.11](https://arxiv.org/html/2510.01952v1), strengthening the requested finite generation of the host. | [Written result](research/fg-linear-groups-embed-in-fp-self-similar-groups.md), put together from proved parts; a second AI agent read the [combined proof](research/fg-linear-groups-embed-in-fp-self-similar-groups-proof.md) and found it correct; no outside expert has. `linearHost_noSuslin` in the [Lean route](GroupApproximation/BooneHigmanLinear/CharZero/RouteNoSuslin.lean) needs P1 and Z1. The [Palomar bridge](GroupApproximation/BHPalomar/LinearSelfSimilar.lean) still uses the older three-input route. |
 | **Every finitely generated metabelian group satisfies PBH.** | A major consequence of the linear theorem, known quasi-linearity and product closure; answers [BBMZ Problem 5.3(7)](https://arxiv.org/html/2306.16356v3). | [Written deduction](research/fp-metabelian-bh-via-quasi-linear-pbh.md). The [existing Palomar solution](Palomar/MetabelianBooneHigmanSolution.lean) is a conditional skeleton. |
 | **PBH is closed under graph products over finite graphs.** | Answers [BFFHZ Question 3.1](https://arxiv.org/html/2503.21882v2), through a new embedding for amalgams over retracts. | [Written proof](research/pbh-graph-product-closure-proof.md). The [Lean endpoint](GroupApproximation/BHPalomar/GraphProducts/Main.lean) still assumes `EnvelopeInput`, encoding the required BFFHZ envelope theorems. |
 | **Every ascending HNN extension of a finite-rank free group satisfies PBH and embeds in a simple group of type F∞.** | A Hall-theorem embedding reduces arbitrary injective endomorphisms to the setting of [Bux–Llosa Isenrich–Wu](https://arxiv.org/html/2408.05673v2). This is a likely new deduction from their machinery; free-by-cyclic groups were already covered. | [Written proof](research/ascending-hnn-of-free-groups-bh-proof.md). No unconditional endpoint is selected by the BH Comparator configuration. |
