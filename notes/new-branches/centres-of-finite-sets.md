@@ -72,6 +72,20 @@ the two points do. The reason is short. Midpoints would turn two copies of the h
 sphere with `f(p,p) = p`. Going once around with both points is going once around with each of them, so `1 = 2e` for a whole
 number `e`.
 
+## Two points in a Heisenberg group
+
+([statement](../../research/heisenberg-groups-have-no-midpoints-for-pairs.md),
+[proof](../../research/heisenberg-groups-have-no-midpoints-for-pairs-proof.md))
+
+Here there is no hole, and there is an obvious middle of two points: go half of the way. But if two points at distance `R` move
+by one step, this middle can move by about `sqrt(R)`. No other choice is better in the end: Heisenberg groups have no stable
+middle for pairs, and also none for `k` points, for any `k >= 2`.
+
+The reason is a conflict between commuting and not commuting. Look through a microscope at a typical pair `(x,y)`. There the middle
+is a homomorphism of `H x H` to `H`. The two factors commute, `H` does not. So the middle can really follow only one of the two
+points. Which one it follows cannot change from place to place, because of a conservation law of Kleiner, Mueller and Xie. And by
+symmetry it can be neither.
+
 ## Four questions
 
 1. Does every group that acts properly and cocompactly on a CAT(0) space have centres?
@@ -80,8 +94,7 @@ number `e`.
    finitely many finite subgroups up to conjugation.
 3. Is every polycyclic group with centres abelian up to finite index? The octahedron needs that the points moved in the
    different directions commute.
-4. Does the integer Heisenberg group have midpoints for pairs? It has no centres for all finite sets together. So it may be a group
-   in which two points have a middle, but large sets have none.
+4. Is there a group in which every two points have a middle, but large sets have no centres with a common constant?
 
 **Known before.** With the best constant, 1, these are the coarsely injective groups, and for them most of part 3 and part 4 are known.
 For mapping class groups Durham, Minsky and Sisto constructed centres for sets of at most `k` points, for every `k`.
