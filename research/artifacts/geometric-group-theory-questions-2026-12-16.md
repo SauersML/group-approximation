@@ -125,6 +125,14 @@ had no citation index, so "no answer found" means only that our web searches fou
     stranger: symmetry groups of such spaces with an infinitely long, thin quotient need
     infinitely many rules.
 
+**Added later**
+
+41. **[Sa], "can be probably attributed to Gromov".** "Is there a finitely presented group
+    with continuum asymptotic cones (assuming CH)?" Yes, and CH is not needed:
+    `finitely-presented-group-with-continuum-many-cones`, read by one AI reader and by no
+    human expert. For a stranger: one group with finitely many rules can look, from
+    infinitely far away, like as many different spaces as there are real numbers.
+
 ## 2. We searched and found no full answer
 
 19. **[Be] 1.10, Canary.** "Suppose that for all g ∈ G there is n > 0 such that" the n-th
@@ -179,8 +187,7 @@ had no citation index, so "no answer found" means only that our web searches fou
 36. **[Ka] 19, Wise.** "Is the boundary well-defined for groups acting geometrically on
     CAT (0)-cube complexes?"
 37. **[Ka] 29, Whyte.** "Does every CAT(0) group have finite asymptotic dimension?"
-38. **[Sa].** "Is there a finitely presented group with continuum asymptotic cones
-    (assuming CH)?"
+38. **[Sa].** Asymptotic cones. Now answered, see entry 41.
 39. **[Sa], Brin.** "Is it true that every subgroup of F either contains a copy of F or is
     elementary amenable."
 40. **[AIM] 3.1, Papasoglu.** For a hyperbolic group whose boundary "is not separated by a
