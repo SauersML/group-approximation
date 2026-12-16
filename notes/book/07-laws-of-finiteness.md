@@ -100,6 +100,20 @@ $$ \sum_i b_i\,\tau(X_i) + \sum_{i<j} r_{ij}\,\tau(X_iX_j). $$
 
 Let $v_{\mathrm{fin}}$ be the best value that matrices of finite size can approach, and $v_{\mathrm{inf}}$ the best value for all algebras with a trace.
 
+**A draw that only infinity can reach.** Before the clear margin, here is a smaller difference with its whole proof. Let $P_i = \tfrac12(1 + X_i)$ be the projection that belongs to the answer yes, and let a strategy for five questions earn
+
+$$ -\tau\big((P_1 + \dots + P_5 - \alpha)^2\big), \qquad \alpha = \tfrac{3 + \sqrt5}2 = 2.618\dots $$
+
+Multiplied out, this is a fixed number plus a sum of the form above. So it is a yes/no game. Nobody earns more than 0, and one earns 0 if the five projections add up to $\alpha$ times the identity. With matrices this is the only way. *No matrices of finite size do it, and some infinite system does.*
+
+*Matrices.* The trace of a projection of size $d$, not divided by $d$, is its rank, a whole number. So $\alpha d$ would be a whole number. But $\alpha$ is not a fraction.
+
+![A circle with two mirrors](pictures/two-mirrors.svg)
+
+*An infinite system.* Take a circle of length 1 with the places $0 < x < 1$, and let $t = \alpha - 2$. The first mirror $M$ sends $x$ to $-x$, and the second mirror $M'$ sends $x$ to $2t - x$. They act on the functions on the circle. The function $s(x) = x - \tfrac12$ changes its sign under $M$, and $\sqrt{1 - s^2}$ does not change. So $X_{1,2} = s \pm \sqrt{1 - s^2}\,M$ are symmetries: in the square the mixed terms cancel, and $s^2 + (1 - s^2) = 1$ is left. They give $P_1 + P_2 = 1 + s$. In the same way the second mirror and $s'(x) = -s(x - t)$ give $P_3 + P_4 = 1 + s'$. Now $s + s'$ is $t - 1$ on the arc from 0 to $t$, and $t$ elsewhere. Let $P_5$ be 1 on the arc and 0 elsewhere. Then all five add up to $2 + t = \alpha$. The operators that we use are sums of functions times products of mirrors. The trace of such a sum is the average over the circle of the function that stands without a mirror. $\square$
+
+If one replaces $t$ by a fraction $m/n$ near it and the circle by $n$ points, the same formulas give matrices of size $n$ that earn $-(m/n - t)^2$. So finite systems come as near to the draw as they like, and here $v_{\mathrm{fin}} = v_{\mathrm{inf}}$. That five questions are enough for such a game is a theorem of [Dykema, Paulsen and Prakash](https://arxiv.org/abs/1709.05032) **[published]**, with a shorter proof by [Musat and Rørdam](https://arxiv.org/abs/1806.10242) **[published]**. The two mirrors are **[written here]**; the [page](../games-that-only-infinity-can-win.md) tells the story with two players and money. For a clear margin one needs other games:
+
 **Theorem 7.5** ([Gao, Yu and Zhi](https://arxiv.org/abs/2612.09484)) **[preprint]** ([page](../../research/infinity-needs-5-to-8-yes-no-questions.md)). *Let $N$ be the smallest number of questions of a yes/no game with $v_{\mathrm{fin}} < v_{\mathrm{inf}}$. Then $5 \le N \le 8$.*
 
 So infinity begins to matter at 5, 6, 7 or 8 questions, and nobody knows for certain at which. The authors write that they have also checked both halves in Lean, and they mention an argument for six questions that they have not yet checked. A few weeks earlier the bounds were still 4 ([Russell](https://arxiv.org/abs/1910.01696)) and 214 (from a theorem of [J. Wang](https://arxiv.org/abs/2611.02604) **[preprint]**; [page](../../research/infinity-needs-4-to-214-yes-no-questions.md)).
