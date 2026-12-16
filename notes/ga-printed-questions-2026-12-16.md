@@ -17,7 +17,7 @@ Three rows of this table were first written as "ours" and then corrected by step
 
 | Source | Question | Answer | Claim | Rests on |
 |---|---|---|---|---|
-| Bradford, Fournier-Facio, arXiv:2211.01510v2, p. 5, Question 1.15 | Is `Δ wr Γ` Hopfian if `Δ` is Hopfian with trivial centre? (short form) | Yes | `wreath-with-centreless-hopfian-base-is-hopfian` | nothing recent |
+| Bradford, Fournier-Facio, arXiv:2211.01510v2, p. 5, Question 1.15 | "Let F be a non-abelian free group of finite rank, and let Γ be a finitely generated Hopfian group. Is F ≀ Γ Hopfian?" | Yes. More generally for every Hopfian base with trivial centre | `wreath-with-centreless-hopfian-base-is-hopfian` | nothing recent |
 | Eilers, Shulman, Sørensen, arXiv:1808.06793v4, p. 36, Question 4 | "Does matricial stability imply Hilbert-Schmidt stability?" | No. Open for MF groups | `matricial-stability-does-not-imply-hs-stability` | our sofic group that is not MF |
 | the same, p. 37, Question 5 | "Can C*_r(G) be (matricially)(weakly) semiprojective when G is non-amenable?" | Yes for "matricially", because there is no map to lift. The rest is open | same claim | any non-MF group |
 | Arzhantseva, Cherix, arXiv:2008.12954v1, p. 30, Question 55 | Can the constant 1/4 for linear sofic groups be replaced by a larger one? (short form) | Up to 1/2 yes, beyond no, over every field; 1 for torsion-free groups. Characteristic 0 is due to Mallahi-Karai and Mohammadi Yekta, arXiv:2112.10111 | `linear-sofic-approximations-regular-on-cyclic-subgroups`, `linear-sofic-separation-one-half-over-every-field` | nothing recent |
@@ -84,7 +84,7 @@ One line each: what the question comes down to. This is not a proof that it is h
 - **Arzhantseva, Cherix, Questions 50, 51, 53, 56 to 60, 62 to 72**: not answered. Most ask for the growth of approximation profiles.
 - **Capraro, Lupini, p. 89**, a nonamenable group with `C*(Γ) ⊗_min C*(Γ) = C*(Γ) ⊗_max C*(Γ)`. Such a group contains no free subgroup of rank 2, since `F_2` fails it by MIP* = RE and the property passes to subgroups. Nothing more was tried.
 - **Capraro, Lupini, p. 109**, Popa's question on factorial commutants: open. For property (T) factors there is partial work of Goldbring.
-- **Dadarlat, p. 5 and after** (Nikolov's Question 2): is an amalgam of two amenable groups over a finite group residually amenable? It reduces, for simple amenable groups, to finding one amenable group that contains both with the finite groups identified. Not found, not excluded.
+- **Dadarlat, p. 8** (Nikolov's Question 2): is an amalgam of two amenable groups over a finite group residually amenable? It reduces, for simple amenable groups, to finding one amenable group that contains both with the finite groups identified. Not found, not excluded.
 - **Doucha, last section**: is every group with a bi-invariant metric weakly hyperlinear? Not checked.
 - **Berlai, p. 5**: is `N[G]` directly finite for `N` noetherian and `G` solvable-by-sofic? Partial: `free-kernel-extensions-keep-modular-stable-finiteness`.
 - **Glebsky, arXiv:1506.06940v2, p. 12, Open Question 23** and **Kourovka 21.118**: with other agents.
