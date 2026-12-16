@@ -32,6 +32,7 @@ Four rows of this table were first written as "ours" and then corrected by steps
 | Ceccherini-Silberstein, Coornaert, arXiv:1304.4919v5, p. 22 | Do left and right soficity of monoids coincide? (short form) | No | same claim | the same |
 | Dudko, Medynets, arXiv:2602.16885v1, p. 6 | "We conjecture that the main results of this paper should hold for full groups of minimal almost finite systems" (the list of all extreme characters, and continuity of representations in finite von Neumann algebras) | True | `characters-of-full-groups-of-almost-finite-systems` | nothing from 2026; that the listed characters are extreme is already in the source |
 | Bowen, arXiv:1704.06349v3, p. 59, Question 9 | "If Γ↷^T(X, µ) is ergodic and has positive naive entropy (topological or measure) then is Stab_T(x) finite for a.e. x?" | Measure: yes, for every countable group. Topological: no, by an easy example | `positive-naive-entropy-forces-finite-stabilizers` | nothing from 2026 |
+| Burton, Kechris, arXiv:1611.07921v5, p. 20, Problem 3.24 (Kechris, Israel J. Math. 189 (2012), Problem A.4) | "Let Γ ≤ ∆ and assume that the action of ∆ on ∆/Γ is amenable. Is it true that for any a ∈ A(∆, X, µ), a ≼ CIND^∆_Γ(a|Γ)?" | No. In finite index by an easy example; in infinite index for `SL_3(Z) × Z` and `SL_3(Z)`, acting on the torus | `relative-rokhlin-lemma-fails-for-co-induced-actions` | nothing from 2026 |
 
 ## 2. Answered by another claim of this repository
 
@@ -77,7 +78,10 @@ Four rows of this table were first written as "ours" and then corrected by steps
 | Dadarlat, arXiv:2007.12655v2, pp. 1, 4, 5 | Is there a group that is not MF? a hyperbolic group that is not residually finite? are one-relator groups hyperlinear? | this repository and arXiv:2608.28772; Sandhu and Thom; Son |
 | Carrión, Dadarlat, Eckhardt, arXiv:1210.4050, p. 14, Question 3.7 | "Are there any non-trivial groups Λ such that C*(Λ) has a unique maximal ideal?" Yes | Known locally finite groups, for example Hall's universal group (theorem of 1976; arXiv:1604.08774, p. 23). Finitely generated and finitely presented examples: `fp-group-with-almost-invariant-vectors-everywhere` |
 | Alekseev, Finn-Sell, arXiv:1608.02242v3, p. 28, Question 7.3 | "Does hyperfiniteness of a sofic approximation imply property A for that approximation?" No, but yes after removing a negligible set of points | Kaiser, arXiv:1711.00413, Theorem 5.6 and the example before it |
-| Elek, Lippner, arXiv:0906.3619v1, p. 17, Question 8.1 | "Does there exist a measurable equivalence relation that is not sofic?" Yes | Any nonsofic group (Kun, Thom, arXiv:2608.06222), since by the same paper a group with a free sofic action is sofic. For a sofic group see `f2xf2-admits-mixing-nonsofic-action` |
+| Elek, Lippner, arXiv:0906.3619v1, p. 17, Question 8.1 | "Does there exist a measurable equivalence relation that is not sofic?" Yes | Any nonsofic group (Kun, Thom, arXiv:2608.06222), since by the same paper a group with a free sofic action is sofic. By their Corollary 3.2 there is a free ergodic action of a residually finite group whose relation is not sofic |
+| Burton, Kechris, arXiv:1611.07921v5, p. 42, Problem 10.11, and p. 53, Problem 10.36 | Are co-induction and multiplication continuous on the space of weak equivalence classes? No | A. Bernshteyn, arXiv:1803.09307, Theorem 1.2 and Corollary 1.3 |
+| the same, p. 58 | "It is an open problem whether for a sofic group Γ, every a ∈ FR(Γ, X, µ) is sofic." No | Kun, Thom, arXiv:2608.06222, Corollary 3.2 |
+| the same, p. 27 | "In fact it is not even known if F2 × F2 has property MD." It does not | the negative solution of the Connes embedding problem; see `f2xf2-lacks-kechris-property-md` |
 | Bowen, Burton, arXiv:2106.09118v3, p. 26, Problem 1 | "Are all unimodular lcsc groups sofic?" | No, by any discrete nonsofic group. The Neretin group, named there: open |
 
 ## 4. Looked at, not answered here
