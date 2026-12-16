@@ -25,7 +25,7 @@ Then `||c^ - 1|| -> 0` for all unitary matrices `g^` with `||g^ h^ - (gh)^|| -> 
 
 **Limits.** There is no version for average errors: the group of `bi-orderable-group-that-is-not-mf` satisfies (C1)-(C4) with `c != 1`, and it is sofic. So for average errors the exchange `sigma`, or something in its place, is really needed.
 
-**In Lean.** The theorem is proved in Lean 4 without assumptions, by the same count (commit `f0e657c4a`, folder `GroupApproximation/TwoTapes/Cheap/`). In `Statement.lean`, `CheapCopies G` lists the hypotheses (C1)-(C4) and `Statement` says both conclusions, the first one without "countable"; `statement` in `Main.lean` proves it. The only axioms are the three standard ones. Not in Lean: the case that `c` has finite order, and that there is a group with `c != 1`. An AI agent that did not write it compared the Lean statement with this page.
+**In Lean.** The theorem is proved in Lean 4 without assumptions, by the same count (commit `f0e657c4a`, folder `GroupApproximation/TwoTapes/Cheap/`). In `Statement.lean`, `CheapCopies G` lists the hypotheses (C1)-(C4) and `Statement` says both conclusions, the first one without "countable"; `statement` in `Main.lean` proves it. The only axioms are the three standard ones. At commit `924ccce39` all files of this repository that the proof needs were compiled from nothing and checked a second time by Lean's kernel ([log](../notes/short-proof/lean-cold-build-924ccce39.txt)); Mathlib itself was not checked again. Not in Lean: the case that `c` has finite order, and that there is a group with `c != 1`. An AI agent that did not write it compared the Lean statement with this page.
 
 **Use.** `bi-orderable-group-that-is-not-mf`.
 
