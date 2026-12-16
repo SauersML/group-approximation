@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 470" font-family="Helvetica, Arial, sans-serif">
+<rect width="1120" height="470" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#191919"/></marker></defs>
+<text x="24.0" y="34.0" font-size="17" fill="#191919" text-anchor="start" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">The two pieces</text>
+<polygon points="108.0,88.0 161.7,181.0 54.3,181.0" fill="#666666" fill-opacity="0.16" stroke="#666666" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="108.0" cy="88.0" r="7" fill="#191919" stroke="#ffffff" stroke-width="2"/>
+<circle cx="161.7" cy="181.0" r="7" fill="#191919" stroke="#ffffff" stroke-width="2"/>
+<circle cx="54.3" cy="181.0" r="7" fill="#191919" stroke="#ffffff" stroke-width="2"/>
+<path d="M 96.0 138.0 A 17 17 0 1 1 91.0 152.0" fill="none" stroke="#191919" stroke-width="2" marker-end="url(#a)"/>
+<text x="108.0" y="222.0" font-size="15" fill="#666666" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">turn</text>
+<line x1="60.0" y1="290.0" x2="156.0" y2="290.0" stroke="#666666" stroke-width="3" />
+<circle cx="60.0" cy="290.0" r="7" fill="#191919" stroke="#ffffff" stroke-width="2"/>
+<circle cx="156.0" cy="290.0" r="7" fill="#191919" stroke="#ffffff" stroke-width="2"/>
+<text x="108.0" y="322.0" font-size="15" fill="#666666" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">cross</text>
+<text x="24.0" y="372.0" font-size="15" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">Each place lies in one</text>
+<text x="24.0" y="392.0" font-size="15" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">triangle and on one edge.</text>
+<text x="262.0" y="34.0" font-size="17" fill="#191919" text-anchor="start" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">The smallest coloured network</text>
+<polygon points="392.0,69.0 518.4,288.0 265.6,288.0" fill="#257de0" fill-opacity="0.16" stroke="#257de0" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="392.0,159.0 440.5,243.0 343.5,243.0" fill="#ffffff"/>
+<polygon points="392.0,159.0 440.5,243.0 343.5,243.0" fill="#f47230" fill-opacity="0.16" stroke="#f47230" stroke-width="3" stroke-linejoin="round"/>
+<line x1="392.0" y1="159.0" x2="392.0" y2="69.0" stroke="#666666" stroke-width="3" />
+<line x1="440.5" y1="243.0" x2="518.4" y2="288.0" stroke="#666666" stroke-width="3" />
+<line x1="343.5" y1="243.0" x2="265.6" y2="288.0" stroke="#666666" stroke-width="3" />
+<line x1="405.0" y1="151.0" x2="405.0" y2="103.0" stroke="#191919" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<line x1="410.0" y1="105.0" x2="484.4" y2="254.0" stroke="#191919" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<line x1="480.4" y1="256.0" x2="450.5" y2="233.0" stroke="#191919" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<circle cx="392.0" cy="159.0" r="7" fill="#191919" stroke="#ffffff" stroke-width="2"/>
+<circle cx="440.5" cy="243.0" r="7" fill="#191919" stroke="#ffffff" stroke-width="2"/>
+<circle cx="343.5" cy="243.0" r="7" fill="#191919" stroke="#ffffff" stroke-width="2"/>
+<circle cx="392.0" cy="69.0" r="7" fill="#191919" stroke="#ffffff" stroke-width="2"/>
+<circle cx="518.4" cy="288.0" r="7" fill="#191919" stroke="#ffffff" stroke-width="2"/>
+<circle cx="265.6" cy="288.0" r="7" fill="#191919" stroke="#ffffff" stroke-width="2"/>
+<text x="262.0" y="322.0" font-size="15" fill="#666666" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">orange inside, blue outside</text>
+<text x="262.0" y="372.0" font-size="15" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">Dashed: cross, turn, cross back.</text>
+<text x="262.0" y="392.0" font-size="15" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">With rule B you never leave</text>
+<text x="262.0" y="412.0" font-size="15" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">your colour.</text>
+<text x="600.0" y="34.0" font-size="17" fill="#191919" text-anchor="start" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">600 places, three ways to glue</text>
+<line x1="750.0" y1="80.0" x2="750.0" y2="356.0" stroke="#dddddd" stroke-width="1" />
+<text x="750.0" y="376.0" font-size="14" fill="#666666" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">0.94</text>
+<line x1="860.0" y1="80.0" x2="860.0" y2="356.0" stroke="#dddddd" stroke-width="1" />
+<text x="860.0" y="376.0" font-size="14" fill="#666666" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">0.96</text>
+<line x1="970.0" y1="80.0" x2="970.0" y2="356.0" stroke="#dddddd" stroke-width="1" />
+<text x="970.0" y="376.0" font-size="14" fill="#666666" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">0.98</text>
+<line x1="1080.0" y1="80.0" x2="1080.0" y2="356.0" stroke="#dddddd" stroke-width="1" />
+<text x="1080.0" y="376.0" font-size="14" fill="#666666" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">1.00</text>
+<text x="600.0" y="84.0" font-size="16" fill="#191919" text-anchor="start" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">Rule A</text>
+<line x1="1016.7" y1="86.0" x2="1016.7" y2="196.0" stroke="#191919" stroke-width="2" stroke-dasharray="3 4"/>
+<text x="1008.7" y="92.0" font-size="14" fill="#666666" text-anchor="end" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">best for very large ones: 0.988</text>
+<text x="600.0" y="123.0" font-size="15" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">ring</text>
+<circle cx="1078.6" cy="118.0" r="5.5" fill="#191919" fill-opacity="0.5"/>
+<text x="600.0" y="155.0" font-size="15" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">random</text>
+<circle cx="1009.0" cy="150.0" r="5.5" fill="#191919" fill-opacity="0.5"/>
+<circle cx="1030.0" cy="150.0" r="5.5" fill="#191919" fill-opacity="0.5"/>
+<circle cx="1021.7" cy="150.0" r="5.5" fill="#191919" fill-opacity="0.5"/>
+<circle cx="1025.0" cy="150.0" r="5.5" fill="#191919" fill-opacity="0.5"/>
+<circle cx="1011.3" cy="150.0" r="5.5" fill="#191919" fill-opacity="0.5"/>
+<text x="600.0" y="187.0" font-size="15" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">random, coloured</text>
+<circle cx="1001.4" cy="182.0" r="5.5" fill="#191919" fill-opacity="0.5"/>
+<circle cx="1020.0" cy="182.0" r="5.5" fill="#191919" fill-opacity="0.5"/>
+<circle cx="1003.0" cy="182.0" r="5.5" fill="#191919" fill-opacity="0.5"/>
+<circle cx="1001.9" cy="182.0" r="5.5" fill="#191919" fill-opacity="0.5"/>
+<circle cx="999.7" cy="182.0" r="5.5" fill="#191919" fill-opacity="0.5"/>
+<text x="600.0" y="230.0" font-size="16" fill="#191919" text-anchor="start" font-weight="bold" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">Rule B</text>
+<line x1="844.1" y1="232.0" x2="844.1" y2="342.0" stroke="#191919" stroke-width="2" stroke-dasharray="3 4"/>
+<text x="852.1" y="238.0" font-size="14" fill="#666666" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">best for very large ones: 0.957</text>
+<text x="600.0" y="269.0" font-size="15" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">ring</text>
+<circle cx="1080.0" cy="264.0" r="5.5" fill="#191919" fill-opacity="0.5"/>
+<text x="600.0" y="301.0" font-size="15" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">random</text>
+<circle cx="839.1" cy="296.0" r="5.5" fill="#191919" fill-opacity="0.5"/>
+<circle cx="893.0" cy="296.0" r="5.5" fill="#191919" fill-opacity="0.5"/>
+<circle cx="880.4" cy="296.0" r="5.5" fill="#191919" fill-opacity="0.5"/>
+<circle cx="874.9" cy="296.0" r="5.5" fill="#191919" fill-opacity="0.5"/>
+<circle cx="828.1" cy="296.0" r="5.5" fill="#191919" fill-opacity="0.5"/>
+<text x="600.0" y="333.0" font-size="15" fill="#191919" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">random, coloured</text>
+<circle cx="1080.0" cy="328.0" r="5.5" fill="#191919" fill-opacity="0.5"/>
+<circle cx="1080.0" cy="328.0" r="5.5" fill="#191919" fill-opacity="0.5"/>
+<circle cx="1080.0" cy="328.0" r="5.5" fill="#191919" fill-opacity="0.5"/>
+<circle cx="1080.0" cy="328.0" r="5.5" fill="#191919" fill-opacity="0.5"/>
+<circle cx="1080.0" cy="328.0" r="5.5" fill="#191919" fill-opacity="0.5"/>
+<text x="915.0" y="396.0" font-size="15" fill="#666666" text-anchor="middle" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">tone: 1 means that some crowd never gets even</text>
+<text x="600.0" y="432.0" font-size="14" fill="#666666" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">Random: 5 tries each. In the ring and in the coloured networks rule B</text>
+<text x="600.0" y="450.0" font-size="14" fill="#666666" text-anchor="start" font-weight="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">has tone 1; rule A sees nothing unusual in the coloured ones.</text>
+</svg>

@@ -1,6 +1,8 @@
 # Who is heard? A table, and what the product of two free groups would decide
 
-**In one line.** The braid group on 3 strands and `SL_2(Z)` are heard exactly by finite permutations; the braid groups on 6 and more strands and `Out(F_n)`, `n >= 3`, are not.
+**The idea in one line.** Take a random action and choose it new where it has fixed points that it should not have; far away nothing changes.
+
+**What comes out.** The braid group on 3 strands and `SL_2(Z)` are heard exactly by finite permutations, and so is each group with a finitely generated, amenable, residually finite normal subgroup whose quotient is a nonamenable free product of finitely many finite groups and copies of `Z`. The braid groups on 6 and more strands and `Out(F_n)`, `n >= 3`, are not. What this buys somebody who does not care about groups is on the page [Networks from finite pieces that mix as fast as any can](networks-from-finite-pieces.md), with an example to draw.
 
 **What rests on what.** The "no" is proved on the page [Counted, but not heard](heard-exactly.md), with known theorems from journals. The "yes" for the braid group and `SL_2(Z)` uses theorems of other authors that we know from arXiv preprints: Shen and Wu (arXiv:2511.02517) or, in its place, Barbieri and Jezernik (arXiv:2602.11905) with the repair under "More groups"; Gao, Kunnawalkam Elayavalli and Mj (arXiv:2607.29571); and Cassidy (arXiv:2412.13941). We did not check their proofs.
 
