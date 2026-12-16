@@ -114,3 +114,7 @@ every finite-index subgroup of `SL_3(Z)` and every group commensurable with it.
   nonsofic, then the action of `SL_3(Z)` on the compact dual of `N` is nonsofic. But the criterion of arXiv:2612.02968 applies to no subgroup of such a group
   (`burton-juschenko-misses-locally-finite-by-integral`): an element conjugate to its square is torsion of odd order there, and the criterion needs three commuting ones whose product
   has order two. Web searches on 2026-12-15 found no paper that decides this claim.
+* **Central extensions that are not residually finite (ga-actions, 2026-12-15).** Live. `sl3z-nonsofic-action-or-fp-sofic-non-rf-kazhdan`: this claim holds, or some finitely presented
+  sofic group with property (T) is not residually finite. By Hill, some finite-index subgroup `Upsilon` has a central extension `E` by `Z/n` that is not residually finite, for every `n >= 2`. If one such `E` is not
+  sofic, this claim holds, with a free mixing action. So a negative answer here would answer Open problem 6.1 of Alekseev and Thom positively. What is missing is a proof that one `E` is not sofic. The proof of Thom,
+  https://arxiv.org/abs/2612.24298, for the extensions of `Sp_2g(Z)` needs `g >= 5`, and the extension he announces needs relative rank at least three, so `SL_3(Z)` is outside both.

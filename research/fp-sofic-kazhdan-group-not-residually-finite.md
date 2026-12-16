@@ -51,3 +51,6 @@ finitely presented sofic groups with Kazhdan's property~\((T)\) that are not res
   give non-sofic groups.
 - **Literature check (ga-actions, 2026-12-15).** No solution found. One of the candidates named above is gone: de Cornulier's group `K_0(Z[1/2])/Z` is hyperlinear but not sofic
   (Burton--Juschenko, arXiv:2612.02968, a preprint; `dyadic-de-cornulier-thom-group-is-nonsofic`). Their Remark 2.3 says the same for `Z[1/l]` for every prime `l`.
+- **Central extensions over `SL_3(Z)` (ga-actions, 2026-12-15).** Live. `sl3z-nonsofic-action-or-fp-sofic-non-rf-kazhdan`: this claim holds, or `SL_3(Z)` has a nonsofic action. The candidates are Hill's central
+  extensions by `Z/n` of finite-index subgroups of `SL_3(Z)`: each is finitely presented, has property (T) and is not residually finite, so one sofic one is enough. Such an extension is sofic exactly when one affine action of its
+  quotient is sofic. The analogous extensions `E_g/mZ` of `Sp_2g(Z)`, `g >= 5`, `m >= 3`, are not sofic if Thom, https://arxiv.org/abs/2612.24298 (not refereed), is right, so they are no candidates.

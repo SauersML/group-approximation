@@ -64,3 +64,8 @@ separation `weak-mf-does-not-imply-sofic`.
     (`reduced-trace-mf-passes-to-free-product-with-z`).
   - What is left is the Kazhdan gate itself, now for a residually finite linear group. Web searches on 2026-12-15 found no infinite Kazhdan group
     with MF reduced algebra, and no answer to this claim.
+* **Finite quotients of Deligne's extensions (suggested by ga-editor, checked by ga-actions, 2026-12-15).** Live, behind the same gate. Let `W = E_g/mZ`, `g >= 5`, `m >= 3`, the central extension of `Sp_2g(Z)` by `Z/m`
+  obtained from Deligne's extension `E_g`. It is not sofic if Thom, https://arxiv.org/abs/2612.24298 (not refereed), Remark after Corollary C, is right.
+  - Its amenable radical is finite, of order `2m`: it maps into the amenable radical `{1,-1}` of `Sp_2g(Z)`, and the preimage of `{1,-1}` is a finite normal subgroup. So this claim holds if `C*_r(W)` is MF.
+  - The average of the central subgroup `Z/m` is a central projection `p` with `C*_r(W)p` isomorphic to `C*_r(Sp_2g(Z))`. So `C*_r(W)` MF would make the reduced algebra of the infinite Kazhdan group `Sp_2g(Z)` MF, which is the Kazhdan gate above.
+  - The same paper announces, without proof, that Dogon has shown `E_8` is not hyperlinear, so `g = 8` looks like a poor choice.
