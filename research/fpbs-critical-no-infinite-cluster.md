@@ -21,5 +21,9 @@ arXiv:2508.08932v2 (page 3): "for non-amenable quasi-transitive graphs,
 
 Status records an imported theorem, not independent mathematical verification.
 
+**Added 2026-12-16.** The restriction to nonamenable graphs is no longer needed: OpenAI proved the statement for every
+infinite connected locally finite quasi-transitive graph with `p_c < 1`, which holds for all nonamenable ones, see
+`no-percolation-at-criticality-quasi-transitive`.
+
 DERIVATION
 fpbs-critical-no-infinite-cluster-cite

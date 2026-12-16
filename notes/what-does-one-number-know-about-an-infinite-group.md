@@ -93,7 +93,7 @@ Is *every* group with `β > 0` non-unitarisable? Yes, and much more is true. (Th
 | finitely generated groups with an element of infinite order that do not have fixed price one; this includes `β > 0` | Thom 2013, arXiv:1306.0303 |
 | the same with finite subgroups of unbounded order, or with an infinite amenable subgroup, in place of the element of infinite order | Thom, in a remark in the same paper, without a written proof; for `β > 0` and finite subgroups there is one [here](many-copies-of-one-forest.md) |
 | non-amenable groups with the `M_d`-approximation property for all `d ≥ 2` | Vergara, arXiv:2202.12198 |
-| **all discrete groups that are not amenable** | OpenAI, *Unitarizability implies amenability for discrete groups*, 23 September 2026; the authors report a machine-checked proof in Lean |
+| **all discrete groups that are not amenable** | OpenAI, *Unitarizability implies amenability for discrete groups*, 23 September 2026 ([exact statement](../research/unitarizable-groups-are-amenable.md)); the authors report a machine-checked proof in Lean |
 
 The last row contains all the others and answers Dixmier's question. A group with `β > 0` is never amenable, so it is never unitarisable. But this is no longer something that the number knows better than others.
 

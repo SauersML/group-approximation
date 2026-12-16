@@ -18,7 +18,7 @@ An explicit link stands behind it: for every `n ≥ 2` a good boundary link with
 
 For `F_0` and `F_1 = Z` surgery holds (Freedman; Freedman-Quinn, as cited there).
 
-The paper builds on three preprints of OpenAI of 24 September 2026. One of them shows that `F_2` is not good, so that surgery and the five-dimensional s-cobordism theorem cannot both hold for all groups. The new part is that surgery alone fails.
+The paper builds on three preprints of OpenAI of 24 September 2026. One of them shows that `F_2` is not good, so that surgery and the five-dimensional s-cobordism theorem cannot both hold for all groups (`free-groups-are-not-good-for-disk-embedding`). The new part is that surgery alone fails.
 
 ## What it gives us
 

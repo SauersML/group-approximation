@@ -27,5 +27,5 @@ Either one can choose one cap for each branch so that no two chosen caps meet, o
 ## What it gives us
 
 - An example of how a Følner set replaces a growth estimate in a finite combinatorial argument.
-- OpenAI proved that the free group `F_2` is not good (*A boundary-only obstruction to four-dimensional disk embedding*, 24 September 2026, as cited in Hexagon 2612.02018). Goodness passes to subgroups, so no group with a nonabelian free subgroup is good. Together with this report only nonamenable groups without free subgroups are left. The paper calls it a separate question whether every good group is amenable.
+- OpenAI proved that the free group `F_2` is not good (*A boundary-only obstruction to four-dimensional disk embedding*, 24 September 2026; `free-groups-are-not-good-for-disk-embedding`). Goodness passes to subgroups, so no group with a nonabelian free subgroup is good. Together with this report only nonamenable groups without free subgroups are left. The paper calls it a separate question whether every good group is amenable.
 - See also `four-dimensional-surgery-fails-for-free-groups`.
