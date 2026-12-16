@@ -42,4 +42,4 @@ In 2 the second centre cannot be replaced by a smaller closed connected subgroup
 
 - For the unipotent matrices the border lies between the third and the second centre. Where? A natural guess: if every complex `v` with `ad v` of rank at most 1 lies in the second centre, then the border is the second centre.
 - Part 2 of Theorem 1 for `2j <= s`.
-- Which subgroups are kept if the cone is flexible, for example for the filiform groups?
+- Which subgroups are kept if the cone is flexible? For the model filiform groups of class at least 3 the answer is in `filiform-qi-keep-only-the-abelian-ideal`: only the abelian ideal of codimension 1. A guess for all groups is stated there.
