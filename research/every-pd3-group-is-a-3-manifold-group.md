@@ -41,8 +41,9 @@ inner automorphism. That gives a `Z^2` in `D`, which is impossible. For such `D`
 Euler characteristic is zero. There is a partial converse. If a hyperbolic Poincare duality group `D` of dimension 4 is RFRS and has Euler
 characteristic zero, then all its L2-Betti numbers vanish by OpenAI's Singer theorem in dimension four, and by Theorem 5.9 of
 arXiv:2506.14666 a subgroup of finite index maps onto `Z` with kernel a Poincare duality group of dimension 3. We do not know whether a
-hyperbolic Poincare duality group of dimension 4 can have Euler characteristic zero. For RFRS groups this road closes itself, see Attempt 4: `K` is RFRS too. Such a `K` can
-only be a counterexample if it is not finitely presented.
+hyperbolic Poincare duality group of dimension 4 can have Euler characteristic zero. For virtually RFRS groups this road is closed, see Attempt 4: `K` is
+virtually RFRS too, and Wall's question asks only about finitely presented groups. Closed 4-manifolds with a nonpositively curved cube structure and hyperbolic group, and hyperbolic
+Coxeter groups whose nerve is a triangulated homology 3-sphere, always have positive Euler characteristic, see `hyperbolic-cubed-4-manifolds-have-positive-euler`.
 
 ## Attempts
 
@@ -84,9 +85,9 @@ too. If it is finitely presented, it is a 3-manifold group by `virtually-rfrs-pd
 then `D` contains a `Z^2`, as shown above. So `D` has positive Euler characteristic, or `K` is of type FP but not finitely presented. *Right-angled reflection groups, directly:* let `L` be a
 flag triangulation of a homology 3-sphere without induced 4-cycles. Then `16 chi(W_L) = g(L)` with `g(L) = f_1 - 5 f_0 + 16`. The link of an edge is an induced cycle with
 `m >= 5` vertices. Contracting the edge gives a flag triangulation `L'` of the same manifold, and `g(L) = g(L') + m - 4`. By Davis and Okun (*Vanishing theorems and
-conjectures for the l^2-homology of right-angled Coxeter groups*, Geom. Topol. 5 (2001), Theorem 11.2.1) `g(L') >= 0`, so `chi(W_L) >= 1/16`. *What would revive it:* a hyperbolic group
-`D` of this kind that is not virtually RFRS; or a kernel `K` that is not finitely presented. Vanishing of the first L2-Betti number for all duality groups of
-dimension 3, without finite presentation, would exclude the second case.
+conjectures for the l^2-homology of right-angled Coxeter groups*, Geom. Topol. 5 (2001), Theorem 11.2.1) `g(L') >= 0`, so `chi(W_L) >= 1/16`. (Their theorem covers all rational homology 3-spheres. op-twodim and ga-tarski each checked this part by hand.) *What would revive it:* a hyperbolic group
+`D` of this kind that is not virtually RFRS. (Corrected: an earlier version also named kernels `K` that are not finitely presented. Wall's question does not ask about those. They matter only for the statement that
+`D` has positive Euler characteristic.)
 
 **5. A 3-manifold of smallest volume (big-hyp; stopped by ga-tarski, 2026-12-16).** *Tried:* for finitely presented orientable `G` there is a closed 3-manifold `M` with a map
 of degree one to `K(G,1)`. Let `V(G)` be the smallest possible sum of the volumes of the hyperbolic pieces of `M`. It is attained, because these volumes are
@@ -103,3 +104,11 @@ memory, the papers were not read): the Floyd boundary may be a single point, and
 Osin and Sapir; two laminations on a circle need an action on a circle first; the Martin boundary with the Green metric is hyperbolic only if the group is; Morse
 boundaries need Morse directions first. Also, a convergence action alone is not enough: subgroups of hyperbolic groups that are not hyperbolic have one. So the condition on the
 cohomology of `B` has to come from duality. *What would revive it:* a construction in which duality produces a direction at infinity.
+
+**7. Attempts 1 and 3 again (ga-radical and big-hyp, 2026-12-16; by hand, not reread by a third person).** Both stop earlier than written above.
+*Functions of finite 3-energy:* nothing produces the first function. In OpenAI's paper it comes from the assumption that the first L2-Betti number is positive. Here it would have to be constructed, and nobody here knows a way. Also, the plan has to use somewhere
+that there is no `Z^2`, and it does not: the group of a closed 3-manifold with a hyperbolic piece and at least one torus in its torus decomposition has such a function too (extend a smooth function on the sphere at infinity of the hyperbolic piece, and make it constant behind each horosphere), and it is not
+hyperbolic. *Cutting and regluing the limit surfaces:* (a) stabilizers need not be infinite. In `Z^3` take parallel planes in a totally irrational direction. (b) The family need not be finite-dimensional. For a closed surface `F` of genus at least 2
+take in `H^2 x R` all planes over geodesics of `H^2`, with the invariant measure on geodesics. This family for `pi_1(F) x Z` is calibrated and its leaves are flat, but almost every plane crosses translates of itself. Exchanging two crossing planes gives bent planes, which are not
+minimal. (c) What an exchange does keep is a class in `H_2(G; R) = H^1(G; R)`. In `Z^3` this is enough: averaging leaves one parallel family. But the class is always 0 if `b_1(G) = 0`. *What would revive it:* a quantity that survives the exchange and is
+positive for every group that is not hyperbolic, also when `b_1(G) = 0`.
