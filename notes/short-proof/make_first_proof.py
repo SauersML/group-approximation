@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 IN = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "lamps.tex")
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "first-proof.tex")
 VERSION = "14"
-COMMIT = "fa45e0f843e3f6c0b533cca4db61169c7cd17b99"  # the commit of the paper that the copy names
+COMMIT = "416907058f701403919a5cb92d132d1dd2f70b21"  # the commit of the paper that the copy names
 BLOB = "https://github.com/SauersML/group-approximation/blob/" + COMMIT + "/notes/short-proof/lamps.pdf"
 
 text = open(IN, encoding="utf-8").read()
@@ -59,7 +59,6 @@ cut("Unitary matrices of every size fail, whether", r"\par" + "\n",
     "This is the first of the two proofs in a longer paper. There it is also shown that the group is not hyperlinear, and hence not sofic. "
     "The first groups that are not MF were found in 2026, as far as we know; this is another one. "
     "New are the group and the proof, which uses little more than linear algebra.")
-put("closeness is measured \\dots &", "closeness is measured \\dots\\ (see Section~\\ref{lists}) &")
 put("what we use of them is written out in Detail~B.", "what we use of the first one is written out in Detail~B.")
 put("is not sofic, not hyperlinear and not MF.\n\\end{theorem}\n",
     "is not sofic, not hyperlinear and not MF.\n\\end{theorem}\n"
@@ -79,17 +78,10 @@ cut(r"\hd{How to read this paper.}", "\n\n" + r"\section*{The idea}",
     r"The most important words and signs are listed on page~\pageref{words}.")
 
 # ---------------------------------------------------------------- the idea
-put("A matrix can be copied into any room, and what is done in one room is not felt in the others.",
-    "The swap of room~$0$ with room~$k$ is a move, too. It turns a matrix that feels only what is done in room~$0$ "
-    "into one that feels only what is done in room~$k$. So a matrix can be copied into any room.")
-put("Together they fill more than $\\frac32D$ dimensions.", "``Most'' will mean more than $\\frac34D$ dimensions, so together they fill more than $\\frac32D$.")
 cut("If the errors are small only on average, counting dimensions says nothing.", r"\section{The hotel}")
 
 # ---------------------------------------------------------------- Section 1
 put("The warm-up alone proves nothing about small errors. Take", "The warm-up alone proves nothing about small errors, at least if they are small only on average. Take")
-put("although $kg\\ne gk$ in the group.",
-    "although $kg\\ne gk$ in the group. (To see this, let $g,h,k$ move the points $t$ of a line to $t+1$, to $2t$, and to $t+\\frac1{10}\\sin\\pi t$. "
-    "Then both relations hold, and $kg\\ne gk$.)")
 put("with small errors it can be imitated. \\emph{The rest of this paper shows that $G$ cannot, even with small errors.}",
     "with errors that are small on average it can be imitated. \\emph{So small errors need a proof of their own. "
     "The rest of this copy gives it for $G$, if the errors are small on every vector.}")
@@ -134,8 +126,11 @@ put("changes by at most $\\abs{\\hat g^2-1}\\to0$.", "changes by at most $\\norm
 put("so we still have a model. The same proof works for strict models, with $\\norm\\cdot$ in the place of $\\abs\\cdot$.", "so we still have a strict model.")
 cut(r"\textbf{B1. The exact definitions.}", "\\emph{MF groups.} By",
     r"\textbf{B1. The exact definition.} A countable group is \emph{MF} if it has a strict model such that $\norm{\hat g-1}\not\to0$ for every $g\ne1$. "
-    "The usual definition asks for at least this much. So a group that fails here fails there too. We check this for the source that we cite.\n\n")
+    "The usual definition asks for no less. So a group that fails here fails there too.\n\n")
 put("\\emph{MF groups.} By \\cite[Definition 2.7]{CDE}", "By \\cite[Definition 2.7]{CDE}")
+put("This gives a strict model as above.", "This gives a strict model.")
+put("We keep only the vectors that $\\hat c$ turns into their negatives. As $c$ commutes with everything, the other matrices nearly respect this cut.",
+    "We keep the vectors that $\\hat c$ turns into their negatives. As $c$ commutes with everything, all matrices nearly respect this.")
 cut("\\medskip\\noindent\n\\textbf{B4. If $G$ were hyperlinear or sofic", r"\section*{Sources, formal proof, earlier work}")
 
 # ---------------------------------------------------------------- sources and formal proof

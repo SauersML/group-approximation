@@ -227,13 +227,13 @@ For example, $(1-s_\infty s_i)\,s_iv$ and $s_iv-s_\infty v$ differ by $o(1)$ if 
 \[ E(Z)^2=\sum_{s\in S}\abs{sZ-Z}^2,\qquad E_i(Z)^2=\sum_{s\in S}\abs{s_iZ-Z}^2. \]
 Each $s\in S$ moves $Z$ by at most $E(Z)$. So a product of $\ell$ elements of $S$ moves $Z$ by at most $\ell E(Z)+o(1)$.
 \begin{lemma}[Copies are free]\label{smooth}
-Let $\ell$ be so large that each $s_\infty$, $s\in S$, is a product of at most $\ell$ elements of $S$, and let $K=(\ell^2+1)\abs S$. For every $n$ and every $\delta>0$ there are averages $\Lambda_1,\dots,\Lambda_n$ of finitely many elements of $A$ such that for all matrices $Z$ with $\abs Z\le1$
+Let $\ell$ be so large that each $s_\infty$, $s\in S$, is a product of at most $\ell$ elements of $S$, and let $K=(\ell^2+1)\abs S$. For every $n$ and every $\delta>0$ there are averages $\Lambda_1,\dots,\Lambda_n$ of finitely many products of elements of $A$, each factor acting through its own matrix, such that for all matrices $Z$ with $\abs Z\le1$
 \begin{itemize}
 \item[\textup{(i)}] $\abs{s_k\Lambda_iZ-\Lambda_iZ}\le\delta$ for all $s\in S$ and all rooms~$i,k\le n$ with $k\ne i$;\\[-4pt]
 \item[\textup{(ii)}] $\displaystyle\sum_{i=1}^nE_i(\Lambda_iZ)^2\le K\,E(Z)^2+o(1)$.
 \end{itemize}
 \end{lemma}
-\noindent In words: (i) $\Lambda_i$ forgets the other rooms, and (ii) the average room~$i$ hardly disturbs $\Lambda_iZ$, if there are many rooms. For the sum has $n$ terms, but \emph{there is no $n$ in $K$.} (The $\Lambda_i$ depend neither on $Z$ nor on the term of the model.)
+\noindent In words: (i) $\Lambda_i$ forgets the other rooms, and (ii) the average room~$i$ hardly disturbs $\Lambda_iZ$, if there are many rooms. For the sum has $n$ terms, but \emph{there is no $n$ in $K$.} (Which products we take depends neither on $Z$ nor on the term of the model.)
 
 \hd{The moves outside room~$i$.} Fix $n$. For $i\le n$ let $O_i$ be the set of these moves, for all $s\in S$:
 \begin{itemize}
@@ -302,17 +302,17 @@ Indeed, $M_i$ is an average of projections. So it is self-adjoint, and $\ip{v,M_
 \end{align*}
 (In the second line no term of the average is negative, and $g$ is one of the $h$. For the last line, $(2q+1)\,t^{2q}\le1+t+\dots+t^{2q}$, and this times $1-t$ is $1-t^{2q+1}\le1$.) This proves \eqref{forget}.
 
-\emph{From now on $\Lambda_i=M_i^q$.} The eigenvalues of $\Lambda_i$ are in $[0,1]$. Multiplied out, $\Lambda_i$ is an average of finitely many products of elements of $O_i$, so of elements of $A$, as the lemma demands. Each factor $g\in O_i$ acts through its own matrix $\hat g$. (By the rule \eqref{rule} we may also write each $g$ as a product of elements of $S$, up to $o(1)$.)
+\emph{From now on $\Lambda_i=M_i^q$.} The eigenvalues of $\Lambda_i$ are in $[0,1]$. Multiplied out, $\Lambda_i$ is an average of finitely many products of elements of $O_i$, and these are in $A$. Each factor $g$ acts through its own matrix $\hat g$, as the lemma demands. (By the rule \eqref{rule} we may also write each $g$ as a product of elements of $S$, up to $o(1)$.)
 
 We choose first $n$ and $\delta$, then a number $\epsilon\le\delta$, which depends only on these two and is given below, then $q$, and then a late term of the model. \emph{So there are two kinds of errors: those with $\epsilon$ are small by the choice of $q$, and those written $o(1)$ are small at late terms.} As $s_k\in O_i$ for $k\ne i$, \eqref{forget} gives (i).
 
 \hd{The errors with $\epsilon$ are small compared with the energy.} We need this, since the lemma will be used for matrices $Z$ with very little energy. All $s_i$ with $i\le n$, and $s_\infty$, are products of elements of $S$. So there is a number $\gamma$, which depends on $n$ but not on $\epsilon$ or $q$, such that
 \[ \abs{v_\infty}\le\gamma E(Z)+o(1)\qquad\text{and}\qquad\abs{y_i}\le\abs{v_i}\le\gamma E(Z)+o(1)\quad\text{for all }i\le n . \]
-Here $v_\infty=(1-s_\infty)Z$, $v_i=(1-s_i)Z$ and $y_i=\Lambda_iv_i$ as before. By the rule \eqref{rule}, $y_i=(1-s_i)\Lambda_iZ+o(1)$.
+Here $v_\infty=(1-s_\infty)Z$ and $v_i=(1-s_i)Z$ as before. From now on $y_i$ means $\Lambda_iv_i$. By the rule \eqref{rule} this is $(1-s_i)\Lambda_iZ+o(1)$.
 
-\emph{The principle, with errors.} Let $g\in O_i$, and let $w$ be any matrix. By \eqref{twice} and \eqref{forget},
+\emph{The principle, with errors.} Let $g\in O_i$, and let $w$ be any matrix. By \eqref{twice}, and by \eqref{forget} for $v=v_i$,
 \[ 2\,\abs{\ip{y_i,(1-g)w}}=\abs{\ip{(1-g)y_i,(1-g)w}}\le\epsilon\,\abs{v_i}\,\abs{(1-g)w}. \]
-We use it for the same two $g$ and $w$ as before. Up to $o(1)$, the disturbance $(1-g)w$ is again $y_k$ or $v_\infty-v_i$. In both cases its length is at most $2\gamma E(Z)+o(1)$. So the three lines become
+We use it for the same two $g$ and $w$ as before. Up to $o(1)$, the disturbance $(1-g)w$ is again $y_k$ or $v_\infty-v_i$. In both cases its length is at most $2\gamma E(Z)+o(1)$. (And $E(Z)$ times $o(1)$ is $o(1)$, since $E(Z)\le2\sqrt{\abs S}$.) So the three lines become
 \begin{align*}
 \abs{\ip{y_i,y_k}}&\le\epsilon\gamma^2E(Z)^2+o(1)\quad(k\ne i),&&\text{from $g=s_k$ and $w=\Lambda_kZ$,}\\
 \abs{\ip{y_i,v_\infty-v_i}}&\le\epsilon\gamma^2E(Z)^2+o(1),&&\text{from $g=s_\infty s_i$ and $w=s_iZ$,}\\
@@ -344,8 +344,8 @@ The multiples of the matrix $1$ form a quiet space, as no move changes them. Let
 
 \hd{The choices.} We choose, in this order:
 \begin{enumerate}
-\item the number of rooms~$n>12K$, with the $K$ of Lemma~\ref{smooth}, which does not depend on $n$; the squared energies of a basis of $U$, in all rooms together, will be at most about $K\lambda D$, and so in an average room less than $\frac1{12}\lambda D$;
-\item the averages $\Lambda_1,\dots,\Lambda_n$ of Lemma~\ref{smooth}, for this $n$ and for $\delta=\frac1{20}$; this will make the two halves of the doubled space almost perpendicular;
+\item the number of rooms~$n>12K$, with the $K$ of Lemma~\ref{smooth}, which does not depend on $n$; the squared energies of a basis of $U$, in all rooms together, will be at most about $K\lambda D$, and so in an average room less than $\frac1{12}\lambda D$ (this is Step~1);
+\item the averages $\Lambda_1,\dots,\Lambda_n$ of Lemma~\ref{smooth}, for this $n$ and for $\delta=\frac1{20}$; this will make the two halves of the doubled space almost perpendicular (Step~2);
 \item the energy $\lambda>0$, so small that at late terms each $\Lambda_i$ changes the matrices in a quiet space only a little:
 \begin{equation}\label{near}
 \abs{\Lambda_iv-v}\le\big(\tfrac1{10}+o(1)\big)\abs v\qquad\text{for all $v$ in a quiet space and all }i\le n ;
@@ -389,7 +389,7 @@ Lemma~\ref{smooth} and the rule \eqref{rule} speak of matrices of length at most
 \[ \sum_{i=1}^n\ \sum_{j=1}^DE_i(\Lambda_ie_j)^2\le\big(K\lambda+o(1)\big)D . \]
 It does not matter that $D$ may grow along the model, since the $o(1)$ is the same for all $e_j$. The left side is a sum over $n$ rooms. So in some room~$i$ the inner sum is at most $\frac1n$ of the right side. As $n>12K$, this is less than $\frac1{12}\lambda D$ at late terms. We fix this room~$i$.
 
-Now we pass from the basis to a subspace. The maps $\Lambda_i$ and $s_i$ are linear. So $E_i(\Lambda_iv)^2$ is a sum of squares $\abs{Tv}^2$ with linear maps $T$, one for each $s\in S$. Such a sum is $\ip{Lv,v}$ for a self-adjoint linear map $L$ from $U$ to $U$: in the basis $e_1,\dots,e_D$ its entries are the sums of the $\ip{Te_j,Te_k}$. Its $D$ eigenvalues are not negative, since $\ip{Lv,v}\ge0$. Together they give the sum of all $\ip{Le_j,e_j}$, which is the inner sum above. Can many of them be larger than $\frac13\lambda$? If $D'$ of them are, then these alone add up to more than $D'\cdot\frac13\lambda$ (or $D'=0$). But the whole sum is less than $\frac1{12}\lambda D$. So $D'<\frac14D$. Let $U_1$ be spanned by the other eigenvectors. Then \eqref{most} holds.
+Now we pass from the basis to a subspace. The maps $\Lambda_i$ and $s_i$ are linear. So $E_i(\Lambda_iv)^2$ is a sum of squares $\abs{Tv}^2$ with the linear maps $T=(s_i-1)\Lambda_i$, one for each $s\in S$. Such a sum is $\ip{Lv,v}$ for a self-adjoint linear map $L$ from $U$ to $U$: in the basis $e_1,\dots,e_D$ its entries are the sums of the $\ip{Te_j,Te_k}$. Its $D$ eigenvalues are not negative, since $\ip{Lv,v}\ge0$. Together they give the sum of all $\ip{Le_j,e_j}$, which is the inner sum above. Can many of them be larger than $\frac13\lambda$? If $D'$ of them are, then these alone add up to more than $D'\cdot\frac13\lambda$ (or $D'=0$). But the whole sum is less than $\frac1{12}\lambda D$. So $D'<\frac14D$. Let $U_1$ be spanned by the other eigenvectors. Then \eqref{most} holds.
 
 \hd{Step~2. A switch in another room doubles the space.} Choose any room~$k\le n$ with $k\ne i$. For $v,w\in U_1$ let
 \[ u=\Lambda_iv+\hat x_k\,\Lambda_iw . \]
@@ -411,7 +411,7 @@ since we replace first $z_ka$ by $a$ and then $z_kb$ by $b$. A number that is al
 \[ \abs u^2\ge\abs a^2+\abs b^2-2\abs{\ip{a,\hat x_kb}}\ge\big(\tfrac{81}{100}-\tfrac5{100}-o(1)\big)\big(\abs v^2+\abs w^2\big), \]
 and this is at least $\frac34(\abs v^2+\abs w^2)$ at late terms.
 
-\hd{Step~3. The doubled space is quiet in room~$i$.} \emph{For all $u\in U_2$ we have $E_i(u)^2\le\frac9{10}\lambda\abs u^2$.} Let $s\in S$. By (2) and (3), $s_i$ commutes with $x_k$. So up to $o(1)\abs u$,
+\hd{Step~3. The doubled space is quiet in room~$i$.} \emph{For all $u\in U_2$ we have $E_i(u)^2\le\frac9{10}\lambda\abs u^2$.} Let $s\in S$. By (2) and (3), $s_i$ commutes with $x_k$. So up to $o(1)\abs w$, which by \eqref{nocancel} is $o(1)\abs u$,
 \[ s_iu-u=\big(s_i\Lambda_iv-\Lambda_iv\big)+\hat x_k\big(s_i\Lambda_iw-\Lambda_iw\big) . \]
 We use $\abs{a'+b'}^2\le2\abs{a'}^2+2\abs{b'}^2$, which holds for any two matrices, and add up over $s\in S$:
 \begin{align*}
@@ -484,19 +484,19 @@ This part connects the usual definition of MF with what the proof uses: a strict
 A matrix that is unitary already stays as it is.
 
 \medskip\noindent
-\textbf{B1. The exact definition.} A countable group is \emph{MF} if it has a strict model such that $\norm{\hat g-1}\not\to0$ for every $g\ne1$. The usual definition asks for at least this much. So a group that fails here fails there too. We check this for the source that we cite.
+\textbf{B1. The exact definition.} A countable group is \emph{MF} if it has a strict model such that $\norm{\hat g-1}\not\to0$ for every $g\ne1$. The usual definition asks for no less. So a group that fails here fails there too.
 
-By \cite[Definition 2.7]{CDE} each $g$ has a bounded sequence of matrices $m$ with $m^*m-1\to0$ and $mm^*-1\to0$ in $\norm\cdot$. Products are respected up to sequences that tend to $0$, and $\norm{m-1}\to0$ only for $g=1$. By \eqref{round} we may round all these matrices to unitary ones. This gives a strict model as above.
+By \cite[Definition 2.7]{CDE} each $g$ has a bounded sequence of matrices $m$ with $m^*m-1\to0$ and $mm^*-1\to0$ in $\norm\cdot$. Products are respected up to sequences that tend to $0$, and $\norm{m-1}\to0$ only for $g=1$. By \eqref{round} we may round all these matrices to unitary ones. This gives a strict model.
 
 \medskip\noindent
-\textbf{B2. If $g^2=1$, we may take $\hat g=\hat g^*=\hat g^{-1}$.} A unitary matrix is diagonal in a suitable orthonormal basis. So we can move the eigenvalues of $\hat g$ to $1$ and $-1$, and we check that this is a small change.
+\textbf{B2. If $g^2=1$, we may take $\hat g=\hat g^*=\hat g^{-1}$.} A unitary matrix, too, is diagonal in a suitable orthonormal basis; its eigenvalues have absolute value $1$. So we can move the eigenvalues of $\hat g$ to $1$ and $-1$, and we check that this is a small change.
 
 First, $\hat1$ is close to $1$, since $\hat1\hat1$ is close to $\hat1$ and $\hat1$ is unitary. So $\hat g^2$, which is close to $\hat1$, is close to $1$: that is, $\norm{\hat g^2-1}\to0$. Now replace each eigenvalue $t$ of $\hat g$ by the nearer one of the numbers $1$ and $-1$. The other one has distance at least $1$ from $t$, so $t$ moves by at most
 \[ \abs{t-1}\,\abs{t+1}=\abs{t^2-1}. \]
 Hence $\hat g$ changes by at most $\norm{\hat g^2-1}\to0$. We do this for all $g\in G$ with $g^2=1$. Each single matrix changes by $o(1)$, so we still have a strict model.
 
 \medskip\noindent
-\textbf{B3. If $G$ were MF, it would have a strict model with $\hat c=-1$.} We keep only the vectors that $\hat c$ turns into their negatives. As $c$ commutes with everything, the other matrices nearly respect this cut.
+\textbf{B3. If $G$ were MF, it would have a strict model with $\hat c=-1$.} We keep the vectors that $\hat c$ turns into their negatives. As $c$ commutes with everything, all matrices nearly respect this.
 
 \emph{The start.} As $c\ne1$, there is a strict model with $\norm{\hat c-1}\not\to0$. We pass to a subsequence with $\norm{\hat c-1}\ge\delta>0$ throughout. By B2 we may take $\hat c=\hat c^*=\hat c^{-1}$. Its eigenvalues are $1$ and $-1$, and at late terms $-1$ does occur.
 
@@ -524,7 +524,7 @@ An earlier form of Lemma~\ref{smooth} is from two earlier texts of the same proj
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt plus 1pt}\setlength{\parskip}{0pt}
 \bibitem{BDL} B. Bachner, A. Dogon and A. Lubotzky, \emph{On $L^1$-approximation of groups}, \href{https://doi.org/10.1016/j.jalgebra.2026.04.041}{J. Algebra \textbf{702} (2026), 235--243}, arXiv:2508.17392.
 \bibitem{CDE} J. R. Carri\'on, M. Dadarlat and C. Eckhardt, \emph{On groups with quasidiagonal $C^*$-algebras}, \href{https://doi.org/10.1016/j.jfa.2013.04.004}{J. Funct. Anal. \textbf{265} (2013), 135--152}, arXiv:1210.4050.
-\bibitem{Paper} \emph{A group that finite matrices cannot imitate}, version 14, 2026, not peer reviewed. Repository \url{https://github.com/SauersML/group-approximation}, commit \texttt{fa45e0f84}, file \href{https://github.com/SauersML/group-approximation/blob/fa45e0f843e3f6c0b533cca4db61169c7cd17b99/notes/short-proof/lamps.pdf}{\nolinkurl{notes/short-proof/lamps.pdf}}.
+\bibitem{Paper} \emph{A group that finite matrices cannot imitate}, version 14, 2026, not peer reviewed. Repository \url{https://github.com/SauersML/group-approximation}, commit \texttt{416907058}, file \href{https://github.com/SauersML/group-approximation/blob/416907058f701403919a5cb92d132d1dd2f70b21/notes/short-proof/lamps.pdf}{\nolinkurl{notes/short-proof/lamps.pdf}}.
 \bibitem{Eck} C. Eckhardt, \emph{Non-MF groups and non-finite full group $C^*$-algebras}, \href{https://arxiv.org/abs/2608.28772v1}{arXiv:2608.28772v1}.
 \bibitem{Pestov} V. G. Pestov, \emph{Hyperlinear and sofic groups: a brief guide}, \href{https://doi.org/10.2178/bsl/1231081461}{Bull. Symbolic Logic \textbf{14} (2008), 449--480}, arXiv:0804.3968v8.
 \bibitem{Sauers} Sauers, \emph{Non-MF groups}, manuscript, 2026. Same repository as \cite{Paper}, commit \texttt{c32d05113b}, file \href{https://github.com/SauersML/group-approximation/blob/c32d05113bf551722315e486a3560ddc0d21d4f9/non_mf_groups_exist.tex}{\nolinkurl{non_mf_groups_exist.tex}}. Lean proof in the Palomar registry, PALOMAR-2026-08-24-000006.
