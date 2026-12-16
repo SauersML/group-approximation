@@ -13,6 +13,8 @@ the higher Verlinde category `Ver_{p^n}(k)` of Benson, Etingof and Ostrik. These
 
 **The question it answers.** The finite case of a conjecture of Benson, Etingof and Ostrik. In characteristic zero Deligne's theorem gives functors to super vector spaces. For semisimple categories in characteristic `p` the target `Ver_p` is enough (Ostrik).
 
+**Another proof.** Kevin Coulembier and Johannes Flake, [*The Benson-Etingof-Ostrik conjecture for finite tensor categories*](https://arxiv.org/abs/2610.04096), arXiv 2610.04096v3, 10 November 2026, Theorem B, prove the same theorem with the higher Frobenius functors of an earlier paper of theirs. Version 1 is of 2 October 2026. They write that four days later a commercial AI company, which they do not name, released a proof of the same conjectures, with a very different proof of the one on elementary abelian p-groups. They also write that the main ideas of their proofs were obtained with GPT-6 Astra from a formula that they had found by numerical experiments with the help of Claude Opus. Not refereed; we read the statements only.
+
 **What it gives us.** By Corollary 8.3 every such `C` is equivalent to a category `Rep(G, φ)`: here `G` is an affine group scheme inside some `V = Ver_{p^n}`, `φ` is a homomorphism from the fundamental group of `V` to `G`, and `Rep(G, φ)` consists of the representations of `G` in `V` on which the fundamental group acts, through `φ`, in its
 canonical way. So in positive characteristic the finite symmetric tensor categories are again categories of representations of groups, if "group" is read in the Verlinde categories and this condition is added, as in Deligne's theorem on super groups.
 

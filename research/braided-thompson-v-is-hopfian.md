@@ -21,6 +21,9 @@ Status: complete argument in `research/artifacts/zp-braided-v-hopfian-2026-09-13
 the sources checked, a bounded search without MathSciNet or zbMATH. Wording to use: "answers
 the first question of Zaremsky Problem 2.10 positively; first proof within the sources checked".
 
+Independently Mengfei Zhao proved that `BV` is Hopfian, and also `BF`: [arXiv 2610.42050](https://arxiv.org/abs/2610.42050),
+version 1 of 30 October 2026, Theorems A and B; see `labeled-thompson-group-is-hopfian-iff-its-labels-are`.
+
 Credit: Zaremsky arXiv:1403.8132 (normal subgroups of `V_br`); Brin and Dehornoy (`V_br`);
 Sam–Snowden arXiv:1409.1670 (noetherianity of `FS^op`-representations); Artin, Andreadakis
 and Magnus (residual nilpotence input); Burillo–González-Meneses arXiv:math/0608646 (cloning
