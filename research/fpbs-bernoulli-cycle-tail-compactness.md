@@ -131,8 +131,8 @@ through their published fixed price, not through a routing of this shape. Among
 beta_1^(2)=0 groups the hard remaining class is hyperbolic Kazhdan groups.
 `fpbs-hyperbolic-no-q-normal-hyperfinite-chain` records that normal spines,
 the literal Section 8 shape, cannot exist there, by Popa--Vaes Theorem 1.4
-together with standard facts. It leaves the one-sided q-normal case open at
-single-point boundary fields.
+together with standard facts. The one-sided q-normal case is excluded
+too, by a theorem of Bowen (same page, 2026-12-15).
 Calibrate against finite quotients (b-p-fp5, 2026-09-17). Nothing is proved
 toward the claim, but the claim is shown to be strictly heavier than it
 looks. `fpbs-cycle-tails-force-rank-gradient-equals-l2-betti` derives three

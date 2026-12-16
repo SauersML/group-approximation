@@ -30,7 +30,7 @@ A nontrivial normal subgroup of `Aut(F_n)` need not have fixed price one: `Inn(F
 
 **Credit and novelty.** The method, chains of commuting elements, is Gaboriau's (Invent. Math. 139, 2000, Section VI). The generators in item 4
 are McCool's. That `Aut(F_n)` and `Out(F_n)` themselves have fixed price one is known: Kar and Nikolov, arXiv:1210.2873, Theorem 3 (`Aut(F_n)` for `n ≥ 2`, `Out(F_n)` for
-`n ≥ 3`), and Gaboriau's lecture notes on cost, Corollary 2.44 (`Out(F_n)`, `n ≥ 3`); both were found in a check by a second AI agent, which read these passages. The remark that `Inn(F_n)`
+`n ≥ 3`), and Gaboriau's lecture notes on cost, version of 3 October 2025, Corollary 2.44 (`Out(F_n)`, `n ≥ 3`); both were found in a check by a second AI agent, which read these passages. The remark that `Inn(F_n)`
 takes care of all groups above `PΣ_n` is that agent's. For the smaller groups a short web search on 2026-12-15 did not find these statements. No priority is claimed.
 
 Route: `ia-type-subgroups-have-fixed-price-one-proof`.

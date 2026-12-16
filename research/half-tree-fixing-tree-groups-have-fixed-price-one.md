@@ -16,8 +16,9 @@ A half-tree is one of the two components left after removing the interior of an 
 half-tree pointwise, then `G` has fixed price one.
 
 **Contrapositive.** Suppose `G` acts faithfully on `T`, minimally and of general type, and `G` does not have fixed price
-one, for example `beta_1^(2)(G) > 0` (Gaboriau's inequality, `fpbs-amen2-betti-cost-input`). Then every nontrivial element of `G` moves a vertex in every half-tree. So the
-boundary action `G ↷ ∂T` is topologically free.
+one, for example `beta_1^(2)(G) > 0` (Gaboriau's inequality, `fpbs-amen2-betti-cost-input`). Then every nontrivial element of `G` moves a vertex in every half-tree. An
+element that is trivial on a nonempty open set of ends fixes a half-tree (last part of the route), so the boundary action
+`G ↷ ∂T` is topologically free.
 
 **Case of amalgams.** Let `A` and `B` be countable and `G = A *_C B` with `[A:C] ≥ 3` and `[B:C] ≥ 2`, and suppose `C` contains no nontrivial normal
 subgroup of `G`. If some nontrivial element of `G` fixes a half-tree of the Bass--Serre tree, then `G` has fixed price

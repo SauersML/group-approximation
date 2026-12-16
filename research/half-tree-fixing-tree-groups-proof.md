@@ -49,8 +49,9 @@ fixes every vertex outside `γ H_1^c`, hence every vertex of `H^c`, hence every 
 
 **Contrapositive.** Suppose `g ≠ 1` is trivial on a nonempty open subset of `∂T`. We show that `g` fixes a half-tree
 pointwise, so that `G` has fixed price one by (f).
-- `g` fixes every end in some `∂H`. By (c) there is an axis `L ⊆ H`. The half-trees of two far apart edges of `L`,
-  pointing away from each other, are disjoint and lie in `H`, and by (c) each has at least two ends. So `∂H` has at least
+- `g` fixes every end in some `∂H`. By (c) there is an axis `L ⊆ H`. Take two edges of `L` on
+  different sides of the point of `L` nearest to the edge defining `H`. Their half-trees pointing away from each other are
+  disjoint and lie in `H`, and by (c) each has at least two ends. So `∂H` has at least
   four ends.
 - As in (e), `g` fixes pointwise every axis contained in `H`: it translates the axis, and a nontrivial translation would
   leave only two fixed ends.

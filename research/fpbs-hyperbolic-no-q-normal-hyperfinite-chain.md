@@ -10,13 +10,14 @@ distinct_from:
   fpbs-kazhdan-sparse-spines: that asks for FIID connected vertex sets of small density in the Cayley graph; this concerns hyperfinite subrelations of the orbit relation and their measured q-normalizers.
 ---
 
-**OPEN (obstruction target).** Let `Gamma` be a nonelementary hyperbolic group
+**ESTABLISHED (2026-12-15; proof: `fpbs-hyperbolic-no-q-normal-hyperfinite-chain-proof`, from a theorem of
+Bowen, arXiv:1506.02727).** Let `Gamma` be a nonelementary hyperbolic group
 and `a` any free p.m.p. action with orbit relation `R`. Use the notation of
 `fpbs-q-normal-hyperfinite-chain-forces-cost-one`: `T^g`, `QN(T)`, and the
 chain `T_(k+1) = T_k v R_(<QN(T_k)>)`. Then no aperiodic hyperfinite
 `T_0 <= R` has a chain (indexed by a countable ordinal) with union `R`.
 
-**Stakes both ways.**
+**Stakes both ways** (written while the claim was open; the first case is now the true one).
 
 * If it holds, every mechanism of hyperfinite-spine type dies on every
   hyperbolic group with property (T). That covers wq-normal amenable subgroups,
@@ -114,3 +115,14 @@ unimodularity of the orbit relation rules out a measurable horocyclic spine
 carrying a Busemann-type height cocycle. The AN-subgroup pattern in `Sp(n,1)`,
 where `N` is normal in `AN`, is the non-unimodular model that has to be
 excluded.
+
+**Settled (2026-12-15, ga-l2).** The step where the boundary route died is a theorem of Bowen, *Equivalence
+relations that act on bundles of hyperbolic spaces* (arXiv:1506.02727): in the p.m.p. setting an aperiodic
+subrelation of a hyperfinite relation with a unique invariant boundary point also has only this one. So an
+aperiodic hyperfinite relation and all its aperiodic subrelations have the same canonical boundary field. Hence
+all `T_k` in a chain fix the field of `T_0`, and a relation with an invariant boundary field is hyperfinite. Horocyclic
+(parabolic) relations exist, but no chain that starts from one reaches `R`. For hyperbolic groups the claim follows
+by induction along the chain from Theorems 4.2 and 4.4 of that paper (uniqueness of the maximal hyperfinite
+relation; quasi-normalizers). The proof covers all lattices in simple
+Lie groups of real rank one with finite center, and also joins `S_1 v S_2` of hyperfinite relations with aperiodic
+intersection. What it leaves open is the cost itself: for hyperbolic groups with (T) another idea is needed.

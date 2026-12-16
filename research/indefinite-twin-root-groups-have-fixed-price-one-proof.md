@@ -121,8 +121,8 @@ So the images of the root groups are nontrivial and amenable, those in a common 
 **Theorem 2.** `T_0` normalizes every `U_α`, so `T_0 U_α` is an infinite amenable group. These groups all contain `T_0`, and they generate `G†` because `T_0 ≤ G†`. There are countably many of them, so `G†` has fixed price one by Lemma A(a) and (b), and `Γ` by Lemma A(c).
 If `T_0 ∩ Z` is finite, the image of `T_0` in `G/Z` is infinite, and the same argument applies to the images. ∎
 
-**Example 1.** The root groups are copies of the additive group of the field. From size 3 on, an indecomposable generalized Cartan matrix is of spherical or affine type exactly when its Weyl group is finite or affine: then all `a_ij a_ji ≤ 3`, for a tree diagram
-the normalized symmetrization is twice the form `B`, and the only cycles are `Ã_n`, where all `a_ij = -1`.
+**Example 1.** The root groups are copies of the additive group of the field. From size 3 on, an indecomposable generalized Cartan matrix is of spherical or affine type exactly when its Weyl group is finite or affine. For suppose the Weyl group is finite or affine.
+As the size is at least 3, no `m_ij` is infinite, so all `a_ij a_ji ≤ 3`. For a tree diagram the normalized symmetrization is then twice the form `B`; the only cycles are `Ã_n`, where all `a_ij = -1`.
 
 **Example 3.** For a simple root `α`, `G†` contains the image of `SL_2(K)` under a homomorphism with central kernel, and the image `T_0` of the diagonal group lies in `T`. It is abelian, and infinite since `K` is. The image of `diag(k, k^(-1))` acts on `U_α ≅ K`
 by multiplication by `k²`, so only finitely many elements of `T_0` are central, and Theorem 2 covers the central quotients as well. ∎
