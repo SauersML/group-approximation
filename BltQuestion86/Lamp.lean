@@ -74,7 +74,6 @@ theorem exists_lamp_quotient [Module (ZMod 2) V] [Finite V] {m : ℤ} (hm : m �
         exact hSP ⟨(a, v), ⟨⟨h5, h6⟩, Set.mem_univ _⟩, rfl⟩
       | succ n ih =>
         intro a h3 h4 v
-        push_cast at h3 h4
         by_cases h5 : a = 2 * m.natAbs + n
         · have h6 := (hrec (n : ℤ) v (ih _ (by omega) (by omega) v)).1
             (ih _ (by omega) (by omega) v)
@@ -272,7 +271,8 @@ theorem isLERF_of_periodic [Module (ZMod 2) V] [Finite V] [Finite M] (φ : ℤ �
   · have hz : ∀ p : μ.ker, p.1.z = 0 := fun p => congrArg E.z (MonoidHom.mem_ker.1 p.2)
     have hx : push (AddMonoidHom.id ℤ) (AddMonoidHom.id V) p.1.x =
         push (AddMonoidHom.id ℤ) (AddMonoidHom.id V) q.1.x := congrArg E.x h
-    have hi : p.1.i = q.1.i := congrArg E.i h
+    have hi := congrArg E.i h
+    change p.1.i = q.1.i at hi
     rw [push_id_id, push_id_id] at hx
     exact Subtype.ext (E.ext hx ((hz p).trans (hz q).symm) hi)
 
