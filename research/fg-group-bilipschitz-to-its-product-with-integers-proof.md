@@ -46,7 +46,8 @@ the homeomorphism of `R` with `p(x + 4) = p(x) + 4` and
 
 Let `K = <r, p>` and `z = r^4`. All elements of `K` are increasing and commute with `z`. Let
 `p_1 = r p r^{-1}` and `p_2 = r p_1 r^{-1}`. Up to translation by multiples of 4, the maps `p`, `p_1`,
-`p_2` move only points of `[0, 2]`, `[1, 3]`, `[2, 4]`.
+`p_2` move only points of `[0, 2]`, `[1, 3]`, `[2, 4]`. On the circle `R/4Z` the maps `r` and `p` are, up to
+scale, elements of Thompson's group `T`. We do not need to know which group they generate.
 
 **Two identities.**
 
