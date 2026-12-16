@@ -31,7 +31,7 @@ had no square, the fourth corner would stay between the same two turns as long a
 
 > A coil whose direction changes at a controlled rate and stays away from the radial direction has finite length or contains a square, and rectangles of every shape: `op-squarepeg-infinite-coils`. A closed curve that has finite length away from finitely many points, with such coils or arms of finite length at these points, contains a square: `op-squarepeg-winding-arms`.
 
-For coils that are a fixed flower shrinking slowly the first statement was known before (V. Jandhyala, Corollary 1.11, unrefereed); we have not seen it for turns that are far from round and leave wide gaps again and again, or that are pinched together on one side only. The proof was checked by a second AI agent and is not peer reviewed.
+Large parts of the first statement were known before, from unrefereed preprints: for coils that are a fixed flower shrinking slowly, and for many that leave wide gaps now and then (V. Jandhyala, Corollary 1.11 and Theorem 1.6; O. Paloviita for squares). We have not seen the general statement in print. The proof was checked by a second AI agent and is not peer reviewed.
 
 **What is left.** Arms of infinite length that turn back round the point again and again, come arbitrarily close to the radial direction, have infinitely many corners, or change direction faster and faster; and curves with infinitely many bad points. In general the question is open for these. Special cases are known: finite `p`-variation with `p < 2` (Asano and Ike, arXiv:2609.11598), and arms that cross each small circle once, with a bound for the turning (V. Jandhyala, Theorem 1.13, unrefereed).
 
