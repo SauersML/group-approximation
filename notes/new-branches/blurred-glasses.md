@@ -53,6 +53,17 @@ Finite kernels cannot hurt `K` if `K` can always be lifted. For this we use two 
 in any way and take the quotient of the two lifted copies. A wrong choice of the lift cancels. So `K` has a lift that needs no choice.
 (To get a homomorphism, one adds two such letters twice.)
 
+## Hyperbolic groups and Gromov's question
+
+The group `G` above is large: it contains two commuting copies of `K`. If `K` is hyperbolic, can `G` be hyperbolic too? This turns out to be an old question in new clothes.
+Gromov asked whether every hyperbolic group is residually finite, that is, whether each of its elements can be seen in some finite quotient.
+*Take a one-ended torsion-free hyperbolic group `K`. Then some torsion-free hyperbolic group forces `K` on everybody who looks like it if and only if
+some torsion-free hyperbolic group is not residually finite* ([theorem](../../research/hyperbolic-groups-can-be-forced-by-hyperbolic-groups.md)).
+
+- If all of them were residually finite, one could always find a subgroup of finite index that avoids `K`. It looks the same from far away.
+- Since September 2026 one knows a torsion-free hyperbolic group that is not residually finite. So every torsion-free hyperbolic group `K` can be made visible by a
+  hyperbolic group.
+
 ## Blurred glasses
 
 Let us give the finite networks the same glasses. Call a group *coarsely sofic* if there are finite networks whose surroundings, at
@@ -82,8 +93,7 @@ blurred. The points on all maps, glued along these changes, form a finite set, a
    Thom's preprint announces work of A. Dogon that would give a pair.
 4. Are there two torsion-free groups with the same network of steps, only one of them sofic?
 5. Are there two *hyperbolic* groups that look the same, only one of them sofic?
-6. Can a hyperbolic group `K` be forced into all groups that look like some *hyperbolic* group `G`? Our `G` contains two commuting copies of `K`,
-   so it is not hyperbolic if `K` is infinite.
+6. Can a hyperbolic group `K` *with* elements of finite order be forced into all groups that look like some hyperbolic group?
 
 **Where our methods stop.** Problem 3: our pairs differ by a finite kernel, and we know no two groups with the same quotient and the same size of
 the kernel of which only one is MF. Problem 4: our bounded correspondence rounds a height down to a whole number, and this changes the network.
