@@ -117,4 +117,4 @@ Everything rests on Minasyan's Theorem 1.5. It is a long small-cancellation argu
 
 ## Note by the prover (not part of the verdict)
 
-All nine faults were repaired before landing, along the proposals: 1, 3 and 6 on the popular page and in the picture; 2, 4, 5 and 8 on the claim page; 7 on the proof page. For fault 8 the simple values in question 2, the hint in question 3 and the two amenable examples in question 4 were taken over from this review. Fault 9 needed no change. The repaired sentences were not read a second time.
+All nine faults were repaired before landing, along the proposals: 1, 3 and 6 on the popular page and in the picture; 2, 4, 5 and 8 on the claim page; 7 on the proof page. For fault 8 the simple values in question 2, the hint in question 3 and the two amenable examples in question 4 were taken over from this review. Fault 9 needed no change. The repaired sentences were not read a second time. Later on the same day the candidate in question 2 was replaced by one that uses a theorem of Bumagin and Wise, after a hint from another reader; this review does not cover it.
