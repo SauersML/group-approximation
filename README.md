@@ -62,6 +62,24 @@ commit d822c285e, [run 49746315848](https://github.com/SauersML/group-approximat
 New in the paper are its group and the two proofs. The [overview](notes/ga-overview.md) says who
 found which groups before, and explains what else is known.
 
+## Newest results
+
+Written proofs of December 2026, newest first. Each was read by at least one AI agent of the
+project who had not written it, and by no human expert. For each we searched for an earlier answer and found none,
+but the searches were limited; the linked pages say what was searched. The
+[overview](notes/ga-overview.md#new-theorems) explains them in plain words.
+
+- **Branch groups** (Kourovka Notebook 21.116): their bounded cohomology need [not vanish](research/branch-groups-need-not-be-boundedly-acyclic.md), and neither need their stable commutator length.
+- **Sofic groups:** some have [no imitation with an ergodic centralizer](research/sofic-groups-without-ergodic-centralizer.md) (Kerr and Li, Question 5.14), and their space of imitations [has no corner points](research/sofic-group-without-extreme-sofic-embeddings.md).
+- **Simplicial volume** (Löh, Question 1.2): in each dimension from 4 up, closed spaces with one fixed group of loops can have [arbitrarily small positive volume](research/simplicial-volumes-of-one-group-accumulate-at-zero.md). The same construction answers a question of Frigerio and Sisto.
+- **Closed manifolds** (two questions of Belegradek): in each dimension from 4 up, the group of loops of some closed aspherical manifold [acts trivially on every Hadamard manifold](research/closed-aspherical-n-manifold-generated-by-copies.md), and some [bound nothing](research/aspherical-manifold-bounding-no-hadamard-quotient.md) whose inside has a complete metric of nonpositive curvature.
+- **Tiles:** in a group of matrices, m elements lie in a tile with [at most m + C elements, or some need at least a constant times m²](research/tile-cost-gap-for-linear-groups.md); nothing lies in between.
+- **L²-Betti numbers:** each number from 0 up to, but not including, d − 1 is the first one of an infinite [simple group with d generators](research/simple-torsion-groups-have-every-l2-betti-number.md) in which every element has finite order.
+- **Two ways to add up errors:** one solvable group can be imitated by matrices [in the Schatten p-norm for every p > 1, and not for p = 1](research/solvable-group-imitated-in-p-norm-only-above-one.md).
+- **Contracting groups** (Kourovka Notebook 16.73(b)) [need not be amenable](research/contracting-group-that-is-not-amenable.md).
+- **Matrices of whole numbers:** for some finite lists [no program can tell](research/f2xf2-subgroup-with-uncomputable-finite-quotients.md) which choices of elements of finite groups respect all products.
+- **Ordered groups:** some groups with an order that multiplication from one side respects are [not hyperlinear](research/left-orderable-group-that-is-not-hyperlinear.md), hence not sofic. That there is one with finitely many generators is also proved [in Lean](GroupApproximation/TwoTapes/FirstGroup/Main.lean).
+
 ## Brin–Thompson groups and finite models
 
 These are **proposed proofs**, not priority guarantees. The second row, and property (T)
@@ -108,14 +126,9 @@ how earlier arguments already imply these answers. For 6.14–6.17 see the
 [TeX](research/artifacts/problem-papers/conventions.tex) and
 [earlier examples](research/artifacts/problem-papers/priority-rank.md).
 
-## An ordered group that matrices cannot imitate on average
+## Which classes of groups are safe?
 
-There is a [countable group](research/left-orderable-group-that-is-not-hyperlinear.md) with a total
-order that multiplication from one side respects, and it is not hyperlinear, hence not sofic, where
-errors are averaged (whether this group is MF is open; three fresh AI agents read a longer first proof and two
-of them the present shorter one, no human expert has read either; we found no earlier example).
-
-Which classes of groups are safe? [One table](notes/which-classes-are-safe.md) says for about 30 well-known
+[One table](notes/which-classes-are-safe.md) says for about 30 well-known
 classes whether all their groups are sofic, hyperlinear or MF, with a source for each answer.
 
 ## For experts: the older paper on MF groups
