@@ -14,6 +14,6 @@ requires: [fc-central-quotients-of-rf-groups-are-mf-with-traces, dyadic-de-cornu
   `(n_1, n_2, n_3, n_4) = (1, 3, 3, 1)`; his condition is `n_2, n_3 >= 3`. His subgroup `Z` is the center of `G(Z)`, which here is `z(Z)`. Property (T) of `Gamma/Z` is his Proposition 2.7. Finite presentation of
   `Gamma` is proved in his Section 3, with Abels' criterion in the corrected form of version 4, and `Gamma/Z` is then finitely presented because `Z` is cyclic. Thom, arXiv:0810.2180,
   Section 3.1, states both properties for this group.
-- **The full C*-algebra is infinite.** In `K_0(Z[1/2])` let `L` be the group of matrices with third diagonal block `B` in `SL_3(Z)`, with first row of the block at position (2,3) in `Z^3`, and otherwise equal to the identity matrix. Then `L` is isomorphic to
-  `Z^3 x| SL_3(Z)`, which has property (T). Let `h` be the matrix with second diagonal block `diag(2, 1/2, 1)` and otherwise equal to the identity. It commutes with the block `B` and multiplies the first row by `2`, so `h L h^-1` is a proper subgroup of `L`. `L` meets
-  the center only in `1`, so the same holds in `K`. The third requirement says that `C*(K)` is infinite. MF algebras are stably finite, so `C*(K)` is not MF.
+- **The full C*-algebra is infinite.** In `K_0(Z[1/2])` let `L` be the group of matrices that have a block `B` in `SL_3(Z)` in rows and columns 5 to 7, a row `w` in `Z^3` in row 2, columns 5 to 7, and otherwise the entries of the identity matrix. Then `L` is isomorphic to
+  `Z^3 x| SL_3(Z)`, which has property (T). Let `h = diag(1, 2, 1/2, 1, 1, 1, 1, 1)`. It commutes with the block `B` and multiplies `w` by `2`, so `h L h^-1` is a subgroup of index 8 in `L`. `L` meets
+  the center only in `1`, so the same holds in `K`. The third requirement says that `C*(K)` is infinite; for `L` and `h` this is Eckhardt, arXiv:2608.28772, Theorem 3.1 with Example 3.2. MF algebras are stably finite, so `C*(K)` is not MF.

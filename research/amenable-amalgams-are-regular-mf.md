@@ -19,3 +19,6 @@ the full group C-star algebra of this group MF.  The canonical map to the
 reduced group C-star algebra pulls its regular trace back to the full algebra,
 and the canonical group unitaries are injective there.  Thus the full MF
 algebra itself carries the regular realization.
+
+A stronger statement, with matrix models that have the regular traces, is in
+`amenable-edge-graphs-of-rf-groups-are-mf-with-traces`.
