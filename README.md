@@ -17,6 +17,7 @@ AI agents, directed by Sauers, wrote the proofs and texts. No human expert has r
 | [`cayley-graph-eigenvalue-one-half`](cayley-graph-eigenvalue-one-half/README.md) | One half is an eigenvalue of a Cayley graph |
 | [`first-order-radical-class`](first-order-radical-class/README.md) | One first-order sentence defines a radical class of groups that is not locally finite |
 | [`free-group-three-steps`](free-group-three-steps/README.md) | Every free group of finite rank at least two is P P⁻¹ P for a finitely generated proper subsemigroup P |
+| [`kambites-question-5-4`](kambites-question-5-4/README.md) | Soficity of a monoid is not determined by the right action of its units |
 | [`kit-test`](kit-test/README.md) | Packaging test |
 | [`locally-indicable-nonsofic`](locally-indicable-nonsofic/README.md) | A locally indicable group that is not sofic, and not even hyperlinear |
 | [`naive-entropy`](naive-entropy/README.md) | Positive measure naive entropy forces finite stabilizers |
