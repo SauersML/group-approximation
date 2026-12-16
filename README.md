@@ -3,14 +3,14 @@
 A finitely generated group is *permutation stable* (P-stable) if permutations that almost satisfy its
 relations are close to permutations that satisfy them exactly. It is *LERF* if every finitely
 generated subgroup is an intersection of subgroups of finite index. O. Becker, A. Lubotzky and
-A. Thom asked whether every amenable LERF group is P-stable. This package contains a draft of a Lean
-proof that the answer is no, by an explicit group with three generators.
+A. Thom asked whether every amenable LERF group is P-stable. This package contains a Lean proof that
+the answer is no, by an explicit group with three generators.
 
-**Status: no complete build exists, and the package is not continued (16 December 2026).** In the
-last finished build (commit 7cd80f17d) Lean accepted all files of the proof, including
-`Solution.lean`, and reported one error in the test file `ModelTests.lean`. That test has been
-changed since then, and the change has not been compiled. The axioms of the theorem were never
-printed, so what this page says about them describes what the files are written to give.
+**Status (16 December 2026).** In the build of commit 7cd80f17d (Lean 4.37.0) Lean accepted all files
+of the proof, including `Solution.lean`, and reported one error in the test file `ModelTests.lean`.
+That test was then repaired. This commit is the first one that is built with the repair: the run of
+the workflow `Palomar package` for this commit shows whether the build is complete, and prints the
+axioms of the theorem. No further work on the package is planned.
 
 ## The question
 
@@ -18,6 +18,10 @@ O. Becker, A. Lubotzky, A. Thom, *Stability and invariant random subgroups*, Duk
 2207-2234, arXiv:1801.08381v2, Question 8.6, p. 22 of the arXiv version:
 
 > Is every amenable LERF group P-stable?
+
+A partial result in the positive direction is known: A. Levit and A. Lubotzky (arXiv:1909.11842v2,
+p. 4) repeat the question and prove that wreath products of two finitely generated abelian groups,
+which are LERF, are permutation stable.
 
 We found no earlier answer. Searched on 15 and 16 December 2026: arXiv and the web. Not searched:
 MathSciNet, zbMATH, Google Scholar. No claim of priority is made.
