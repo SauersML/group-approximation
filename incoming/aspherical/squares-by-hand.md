@@ -98,7 +98,7 @@ ga-recognize has made another `L` with the same groups for the written proof in 
 
 *What this does not show.* The program finds that the group of the complement of `K_2` is `Z`. That the complement is a circle up to homotopy is ga-recognize's argument by levels, not a computation. The same holds for the neighbourhoods and the exchange of the two pieces (Section 4, points 2 and 3).
 
-These lines of the output have other numbers than those of the first list below; all other tests give the same `ok`.
+The whole output, with the lists of all squares, is `hand_list_b_output.txt`. These lines of the output have other numbers than those of the first list below; all other tests give the same `ok`.
 
     ok   Euler characteristic of L_1 is 0 (540 squares, 1056 edges, 516 corners)
     ok   Euler characteristic of L is 0 (700 squares, 1360 edges, 660 corners)
