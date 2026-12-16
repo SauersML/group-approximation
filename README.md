@@ -66,7 +66,8 @@ known examples and is not part of the statement.
 ## How it was made
 
 Claude (Anthropic), run as Claude Code agents under the author's direction, found the argument and wrote
-the Lean proof and all text. A separate agent compared the statement with the TeX source of the paper.
+the Lean proof and all text. A separate agent compared the statement with the TeX source of the paper,
+and another one, given only the statement and the written proof, checked the proof line by line.
 No human expert has reviewed this work.
 
 Released under the Apache License 2.0; see [`LICENSE`](LICENSE).

@@ -42,7 +42,9 @@ sources:
       papers citing them, found no earlier answer. The full text of Almeida and Kochloukova, Comm.
       Algebra 43 (2015) 702-728, which treats a class of Artin groups on the complete graph with four
       vertices, was not available to us; Kochloukova, one of its authors, states the present example
-      as open in 2020. This is not a certification of priority.
+      as open in 2020. The 2026 thesis of Escartín-Ferrer (zaguan.unizar.es/record/181056, p. 85),
+      of which we read the parts on the conjecture, says that a general solution to it remains open.
+      This is not a certification of priority.
 
   - title: "On the Bieri-Neumann-Strebel-Renz Σ¹-invariant of even Artin groups"
     authors: [Dessislava H. Kochloukova]
@@ -115,8 +117,9 @@ review:
   status: agent-reviewed
   notes: >-
     A separate AI agent compared the formal statement with the TeX source of the paper, found no
-    difference that must be corrected, and proved the statement again by hand. No human expert has
-    reviewed this work.
+    difference that must be corrected, and proved the statement again by hand. Another AI agent, given
+    only the statement and the written proof, checked the proof line by line and found no gap. No
+    human expert has reviewed this work.
 
 alignment:
   namespace: Sigma1Artin
