@@ -37,8 +37,9 @@ Math. Soc. 110 (1990), 1145--1146); hyperbolicity is what is added.
 
 **What it does not say.**
 
-- It gives no metric. Whether the fundamental group of every closed Riemannian manifold of negative sectional curvature is
-  residually finite is not answered here. No answer was found on 2026-12-15.
+- It gives no metric. In dimension 4 there is an example with a locally CAT(-1) metric, by another construction:
+  `closed-cat-minus-one-4-manifold-group-not-sofic`. For Riemannian metrics of negative sectional curvature the question is open:
+  `closed-negatively-curved-manifold-group-not-rf`.
 - It does not claim a smooth or PL structure on `M`.
 - It does not say that `M` has no finite covers. By construction `pi_1(M)` maps onto the commutator
   subgroup of a right-angled Coxeter group on the triangulated boundary, which is infinite, finitely generated and linear.
