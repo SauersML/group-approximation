@@ -91,7 +91,7 @@ Is *every* group with `β > 0` non-unitarisable? Yes, and much more is true. (Th
 | some torsion groups, so groups without free subgroups | Osin 2009, with the criterion of Epstein and Monod |
 | the groups `A ≀ G` with `A` infinite abelian and `G` not amenable | Monod and Ozawa 2010; for every countable `A ≠ 1` and countable `G` Alpeev 2023 |
 | finitely generated groups with an element of infinite order that do not have fixed price one; this includes `β > 0` | Thom 2013, arXiv:1306.0303 |
-| the same with finite subgroups of unbounded order, or with an infinite amenable subgroup, in place of the element of infinite order | Thom, in a remark in the same paper, without a written proof |
+| the same with finite subgroups of unbounded order, or with an infinite amenable subgroup, in place of the element of infinite order | Thom, in a remark in the same paper, without a written proof; for `β > 0` and finite subgroups there is one [here](many-copies-of-one-forest.md) |
 | non-amenable groups with the `M_d`-approximation property for all `d ≥ 2` | Vergara, arXiv:2202.12198 |
 | **all discrete groups that are not amenable** | OpenAI, *Unitarizability implies amenability for discrete groups*, 23 September 2026; the authors report a machine-checked proof in Lean |
 
