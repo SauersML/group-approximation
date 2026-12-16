@@ -1,0 +1,51 @@
+sha 13b0ec5564b4b376182c0f89704dc53095ad7936
+cold build in run 49809634547, number 5, started 2026-12-16 13:45:09 UTC
+toolchain leanprover/lean4:v4.32.0, warnings are errors: 1
+build of GroupApproximation.Kourovka1012.Main GroupApproximation.Kourovka1012.ModelTests GroupApproximation.Kourovka1012.SupramenableAnswer GroupApproximation.Contracting.Answer GroupApproximation.TwoTapes.FirstGroup.Main GroupApproximation.NaiveEntropy.Answer: exit 0, 306 seconds
+project modules compiled: 151
+Build completed successfully (3551 jobs).
+--- axioms
+'Kourovka1012.mem_ball_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka1012.not_hasExponentialGrowth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka1012.hasSubexponentialGrowth_natGen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka1012.hasExponentialGrowth_letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka1012.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka1012.hasSubexponentialGrowth_gens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka1012.val_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka1012.answerYes_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka1012.answerYes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka1012.isSupramenable_of_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kourovka1012.supramenableAnswer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractingGroup.exists_contracting_not_isAmenable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractingGroup.not_everyContractingGroupIsAmenable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContractingGroup.existsNonamenableContractingGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupApproximation.TwoTapes.FirstGroup.exists_leftOrderable_not_isHyperlinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GroupApproximation.TwoTapes.FirstGroup.exists_leftOrderable_not_isSofic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'NaiveEntropy.naiveEntropy_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NaiveEntropy.measureVersion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NaiveEntropy.not_topologicalVersion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NaiveEntropy.question_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- kernel check of 151 project modules: 1028 seconds
+--- source scan (not part of this build's result): the counts below are for ALL Lean files of the repository, not only for TwoTapes
+source scan of all of main (scripts/check.py): exit 1; lines that name TwoTapes: 0
+sorry / sorryAx: 166
+admit: 0
+hand-declared axiom: 3
+native_decide (trusts the compiler, not the kernel): 0
+unsafe / implemented_by / opaque escape hatch: 0
+warningAsError disabled: 0
+maxHeartbeats budget bump: 175
+maxRecDepth budget bump: 1
+unmapped result: NOT RUN -- sofic_manuscript.tex is not in the tree; the roster it generated is frozen and cannot be regenerated or diffed
+dangling Lean reference: 0
+dangling Lean reference (wrapped note): NOT RUN -- sofic_manuscript.tex is not in the tree; the roster it generated is frozen and cannot be regenerated or diffed
+axiom-report pinning: NOT RUN -- sofic_manuscript.tex is not in the tree; the roster it generated is frozen and cannot be regenerated or diffed
+stale generated claim map: NOT RUN -- sofic_manuscript.tex is not in the tree; the roster it generated is frozen and cannot be regenerated or diffed
+status contract: NOT RUN -- sofic_manuscript.tex is not in the tree; the roster it generated is frozen and cannot be regenerated or diffed
+source scan: 11915 Lean sources, 3439 findings, FINDINGS
+RESULT: passed
+ended 2026-12-16 14:09:58 UTC
