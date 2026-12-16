@@ -22,7 +22,7 @@ room `k + 1` of the text has the number `k` in Lean.
 |---|---|---|
 | the length of a matrix, `abs m` | `mnorm`, `Text.mnorm_eq` | `Lists`, here |
 | a model; a strict model | `Text.Seq.IsModel`; `Text.Seq.IsOpModel` | `Lamps/Text` |
-| hyperlinear, sofic, MF | `Text.Hyperlinear`, `Text.Sofic`, `Text.MF` | `Lamps/Text` |
+| hyperlinear, sofic, MF (Detail B) | `Text.Hyperlinear`, `Text.Sofic`, `Text.MF` | `Lamps/Text` |
 | the same three, written out | `Text.hyperlinear_iff`, `Text.sofic_iff`, `Text.mf_iff` | here |
 | `G` has none of the three properties | `Thirteen.paperGroup_theorem` | here |
 | the same for the definitions of the repository | `Thirteen.paperGroup_not_approximable` | here |
@@ -40,17 +40,19 @@ room `k + 1` of the text has the number `k` in Lean.
 | what `x` and `c` do to a state | `Lamps.switch_apply`, `Lamps.central_apply` | `Lamps/Signed` |
 | `σ` swaps `0t` and `t` | `Thirteen.swapHalves_false`, `Thirteen.swapHalves_true` | `Hotel/Thirteen` |
 | `p_k` swaps `0t` and `kt` | `Thirteen.swp_zero`, `Thirteen.swp_same` | `Hotel/Thirteen` |
-| copies `b_P` of a program | `Lamps.Letters.part` | `Lamps/Programs` |
-| (1), (2) | `Thirteen.swp_side`, `Thirteen.swp_comm` | `Hotel/Thirteen` |
-| (3), (4) | `Hotel.x_comm`, `Hotel.check_sw`, `Hotel.check_comm_sw` | `Hotel/Rooms` |
-| (5) | `Thirteen.c_central`, `Thirteen.hotel_c_ne_one` | `Hotel/Thirteen` |
+| the copies `b_k`, `b_∞` and `b_ev` of a program | `Lamps.Letters.part` | `Lamps/Programs` |
+| (1), (2) | `Thirteen.run_copy`, `Thirteen.swp_comm` | `Hotel/Thirteen` |
+| (3), (4), for every group as in `Hotel` | `Hotel.x_comm`, `Hotel.check_sw`, `Hotel.check_comm_sw` | `Hotel/Rooms` |
+| (5): `c` commutes with all moves, and `c ≠ 1` | `Thirteen.c_central`, `Thirteen.hotel_c_ne_one` | `Hotel/Thirteen` |
+| (5): `c² = 1`, for every group as in `Hotel` | `Hotel.c_sq` | `Hotel/Rooms` |
 | the ten programs of Detail A | `Thirteen.five`, `Thirteen.ten` | `Hotel/Ten` |
 | the example `2p ∘ 2q` of Detail A | `Thirteen.pairing_spec` | `Hotel/Words` |
-| finitely many programs are enough | `Thirteen.swap_mem`, `Thirteen.room_mem`, `Thirteen.all_mem` | `Hotel/Ten` |
+| `A` contains the swap `W_ij` of any two rooms | `Thirteen.swap_mem'` | `Hotel/Ten` |
+| `A` contains `b_k` for `b ∈ A`, and `s_∞` for `s ∈ S` | `Thirteen.room_mem`, `Thirteen.all_mem` | `Hotel/Ten` |
 | the group `G` | `Thirteen.PaperGroup` | `Hotel/Words` |
 | its thirteen moves | `Thirteen.paperMove`, `Thirteen.closure_paperMove` | here |
-| all that the proofs use about `G` | the structure `Hotel` | `Hotel/Rooms` |
-| `G` satisfies it | `Thirteen.paperHotel` | `Hotel/Words` |
+| all that the proofs use about `G`, as conditions | the structure `Hotel` | `Hotel/Rooms` |
+| `G` satisfies them | `Thirteen.paperHotel` | `Hotel/Words` |
 | the warm-up, no errors | `Thirteen.paperGroup_warm_up` | here |
 
 ## The proofs
@@ -59,25 +61,27 @@ room `k + 1` of the text has the number `k` in Lean.
 |---|---|---|
 | Copies are free, for a strict model | `Hotel.op_copies_free` | `Hotel/CopiesModels` |
 | Copies are free, for lists in every model | `Hotel.late_copies_free` | `Hotel/Copies` |
-| First proof: counting quiet matrices | `Hotel.counting`, `Hotel.awayOp` | `Hotel/Counting` |
+| First proof: counting quiet matrices | `Hotel.awayOp` | `Hotel/Counting` |
+| its count, from the four steps | `Hotel.counting` | `Hotel/Counting` |
 | its Step 1 | `Hotel.exists_room` | `Hotel/Counting` |
 | its Step 2 | `Hotel.op_double` | `Hotel/CountDouble` |
 | its Steps 3 and 4 | `Hotel.op_doubled_quiet`, `Hotel.op_look` | `Hotel/CountQuiet` |
 | `G` is not MF, by this proof | `Thirteen.paperGroup_not_mf_by_counting` | here |
-| Pieces of a list, Detail C | `exists_orth` | `OrthRep` |
+| Pieces, Detail C, for full symmetric lists | `exists_orth` | `OrthRep` |
 | Filling up | `Hotel.esq_fill_le`, `Hotel.lnorm_fill_sub_le` | `Hotel/Fill` |
-| The score: (a), (b) | `sc_lconj`, `sc_recip` | `Reciprocity` |
-| The score: (c) | `Hotel.avg_le_sc_lavg`, `Hotel.sc_lavg_le_avg` | `Hotel/View` |
+| The score: (a), (b), for lists of pieces | `sc_lconj`, `sc_recip` | `Reciprocity` |
+| The score: (c), for equal weights | `Hotel.avg_le_sc_lavg`, `Hotel.sc_lavg_le_avg` | `Hotel/View` |
 | The score: (d), (e) | `Hotel.sc_lip'`, `Hotel.finely_cut_le` | `Hotel/Notice` |
 | Detail D | `score_lip` | `Lipschitz` |
 | Hidden switches are noticed | `Hotel.notice` | `Hotel/Notice` |
 | its Step 1 | `Hotel.five_eighths_le` | `Hotel/Paths` |
 | its Step 2 | `Hotel.hidden_sub_cutList_le`, `Hotel.cutList_fine` | `Hotel/Notice` |
 | A list that no quiet list beats | `Hotel.exists_unbeaten`, `Hotel.exists_quiet_winner` | `Hotel/Winner` |
-| The view is quiet | `Hotel.HotelRooms.esq_view_le` | `Hotel/Painting` |
-| The view is finer | `Hotel.HotelRooms.painting_end` | `Hotel/Painting` |
+| The view is quiet: the estimate | `Hotel.HotelRooms.esq_view_le` | `Hotel/Painting` |
+| The view is quiet, so it does not beat `X` | `Hotel.HotelRooms.exists_winner_view` | `Hotel/Winner` |
+| The view is finer: the score in the average room | `Hotel.HotelRooms.painting_end` | `Hotel/Painting` |
 | The end of the proof | `Hotel.away` | `Hotel/End` |
-| Detail B: the cut to `c = -1` | `Lamps.Cut.exists_model` | `Lamps/Corner` |
+| Detail B: the cut, with `c` near `-1` | `Lamps.Cut.exists_model` | `Lamps/Corner` |
 | the same for strict models | `Lamps.Cut.exists_model_op` | `Lamps/CornerOp` |
 
 ## Where Lean goes another way
@@ -85,11 +89,22 @@ room `k + 1` of the text has the number `k` in Lean.
 * *Copies are free.*  The text carries the errors `o(1)` through the proof.  Lean proves the statement for
   actions without errors, and then a limit gives it for all good enough models (`Hotel/Copies`, `Transfer`).
 * *A list that no quiet list beats.*  The argument is that of the text.  But Lean speaks of lists up to
-  rotation, as points of a compact convex set (`CovSet`), and "who beats `X` also beats all lists near `X`" comes
-  from the semicontinuity of the score and not from (d).
+  rotation, as points of a compact convex set (`CovSet`), and "who beats `X` also beats all quiet lists near
+  `X`" comes from the semicontinuity of the score and not from (d).
 * *Detail D.*  In place of a speed, Lean divides the segment into many short steps.
-* The errors `o(1)` are explicit numbers in Lean, and some constants differ a little.  The numbers `η = 10⁻⁶` and
-  `N = 100`, and `n ≥ 100 K / η`, are those of the text.
+* *Detail B.*  After the cut the text has `c = -1`.  Lean has `c` near `-1`, which is enough, since `Hotel.away` and
+  `Hotel.awayOp` keep it away from `-1`.
+* The errors `o(1)` are explicit numbers in Lean, and some constants differ a little: in "The view is quiet" Lean has
+  `50` where the text has `36 + o(1)`.  The numbers `η = 10⁻⁶` and `N = 100`, and `n ≥ 100 K / η`, are those of
+  the text.
+* The score `sc` is `d` times the score of the text.  So `d / 2` is written where the text has `1/2`.
+
+## The usual definitions
+
+The text shows in Detail B that the usual definitions of the three properties give at least what is written here.
+This step is not proved in this file.  But `Thirteen.paperGroup_not_approximable` is for the definitions of this
+repository, which are of the usual kind.  See also `isSofic_iff_weak_quarter` (`Sofic/SoficAmplification`) and
+`isCDEOperatorMF_iff_isOperatorMF` (`Sofic/CDEOperatorMF`).
 -/
 
 namespace GroupApproximation.TwoTapes.Text
@@ -212,7 +227,9 @@ theorem paperGroup_not_approximable :
   obtain ⟨h1, h2, h3⟩ := paperHotel.not_approximable paperHotel_c_ne_one
   exact ⟨h2, h1, h3⟩
 
-/-- The same for the definitions of the text, by sequences of matrices.  These ask for less. -/
+/-- The same for the definitions of the text, by sequences of matrices.  For a countable group, which `G` is, the
+property in the sense of the repository gives the one in the sense of the text.  This is not proved in this file, and
+both are excluded separately. -/
 theorem paperGroup_text : ¬ Text.Sofic PaperGroup ∧ ¬ Text.Hyperlinear PaperGroup ∧ ¬ Text.MF PaperGroup :=
   ⟨Text.not_sofic paperGroup_away paperHotel_c_ne_one, Text.not_hyperlinear paperGroup_away paperHotel_c_ne_one,
     Text.not_mf paperGroup_away.awayOp paperHotel_c_ne_one⟩

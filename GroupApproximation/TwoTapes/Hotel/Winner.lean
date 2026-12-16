@@ -37,7 +37,7 @@ theorem sq_max_le {x y : ℝ} (h : x ≤ y) : max 0 x ^ 2 ≤ y ^ 2 := by
   · rw [max_eq_right h1]
     exact pow_le_pow_left₀ h1 h 2
 
-/-- **Nobody beats everybody's match.**  `f X Z > 0` says that `Z` beats `X`. -/
+/-- **Some player is beaten by nobody.**  `f X Z > 0` says that `Z` beats `X`. -/
 theorem exists_unbeaten {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] {K : Set E}
     (hconv : Convex ℝ K) (hcomp : IsCompact K) (hne : K.Nonempty) {f : E → E → ℝ}
     (fair : ∀ X ∈ K, ∀ Z ∈ K, f Z X = -f X Z) (conc : ∀ X ∈ K, ConcaveOn ℝ K (f X))

@@ -4,7 +4,7 @@ import Mathlib.Algebra.Group.Commute.Basic
 /-!
 # What the proof uses about the hotel
 
-`Hotel S G` is the list of conditions in the remark "What was used" of the text.  The group `A` is generated
+`Hotel S G` is the list of what the proofs use about the group of the text.  The group `A` is generated
 by the finitely many programs `s t`; the mirror `σ` and the swaps `p k` carry a program `b` to its copy
 `copy k b = p k * (σ * b * σ) * p k` in the room `k`; the program `inf t` does in every room what `s t` does.
 

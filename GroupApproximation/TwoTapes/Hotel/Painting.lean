@@ -13,8 +13,9 @@ For a full symmetric list `X`:
 
 The estimates of the text:
 
-* `esq_view_le`: the energy of `V(X)` is much smaller than that of `X`, up to a small error.  The constants are
-  those of the text: a list moves `H(Y) = YYYQYYY` at most six times as much as `Y`;
+* `esq_view_le`: the energy of `V(X)` is much smaller than that of `X`, up to a small error.  The constant
+  is 50; the text has 36, with errors `o(1)`.  A matrix moves `H(Y) = YYYQYYY` at most six times as much as `Y`,
+  up to what it does to `Q`;
 * `cov_view_congr`: rotating `X` rotates `V(X)`;
 * `sc_room`: the score in one room;
 * `painting_end`: suppose that `X` is quiet and scores at most `1/2` against `σ V(X)`.  Then the mixture of the

@@ -546,7 +546,7 @@ theorem numbers {n t : ℝ} (hn : 0 < n) (ht : 0 ≤ t) : 5 / 8 - 2 / n - t ≤ 
   nlinarith [mul_nonneg h4 ht]
 
 /-- **Hidden switches are noticed.**  `Y` is a full symmetric list and `v` its list of pieces, with squared norms `a`.
-The switches `x e` and the checks `w e` are unitary and Hermitian.  Each check moves `Y` by at most `ε`, commutes up
+The switches `x e` are unitary, the checks `w e` unitary and Hermitian.  Each check moves `Y` by at most `ε`, commutes up
 to `ε` with all other switches, and anticommutes up to `ε` with its own.  Then the list `H(Y) = YYYQYYY` with the hidden
 switches is finer than `Y`: its score is at least `5/8 - 2/N - 16 N ε`, times `d`. -/
 theorem notice (hN : 0 < N) (hv : IsOrth v a) {Y : κ → Mat d} (hvY : cov v = cov Y) {x w : Fin N → UMat d} {ε : ℝ}

@@ -5,8 +5,10 @@ import Mathlib.LinearAlgebra.Matrix.Permutation
 /-!
 # Sofic, hyperlinear and MF, in the words of the text
 
-The text defines the three properties by sequences of unitary matrices.  These definitions ask for less than those
-of the repository (`IsSofic`, `IsHyperlinear`, `IsOperatorMF`), so to exclude them is to say more.
+The text defines the three properties by sequences of unitary matrices.  A countable group that is sofic,
+hyperlinear or MF in the sense of the repository (`IsSofic`, `IsHyperlinear`, `IsOperatorMF`) is so in the sense of
+the text as well.  This comparison is not proved in this file; for the group of the text both versions are excluded
+separately.
 
 * `Seq G`: for every `n` a size `d n ≥ 1`, and a unitary `d n × d n` matrix for every `g` in `G`;
 * `Seq.IsModel`, `Seq.IsOpModel`: the matrices of `g k` and the products of those of `g` and `k` come together, for
