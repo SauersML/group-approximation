@@ -13,19 +13,19 @@ disappeared in pairs, an odd number would remain, and the problem would be solve
 meet at the centre, and the total length near the centre is finite. Cut the centre off with a short chord (red). Exactly three cyclic squares hang on the chord. Cut deeper: the same three squares, smaller. In the limit all three are gone, and the
 spiral has no cyclic square of its own. Three is odd. So every closed curve that ends in this spiral keeps an *even* number of cyclic squares, and the count alone cannot exclude zero.
 
-This is a theorem, checked in exact arithmetic and refereed: `op-squarepeg-spiral-loses-odd-count`. What is lost depends only on the shape of the curve at the bad point: `op-squarepeg-local-index-of-wild-set`.
+This is a theorem, checked in exact arithmetic; the proof was checked by a second AI agent and is not peer reviewed: `op-squarepeg-spiral-loses-odd-count`. What is lost depends only on the shape of the curve at the bad point: `op-squarepeg-local-index-of-wild-set`.
 
-**What the spiral does not swallow.** To each square on a curve belongs a second number, its *action*: the area swept along two opposite arcs between its corners, taken modulo the area `A` inside the curve and up to sign. For the three lost
+**What the spiral does not swallow.** To each square on a curve belongs a second number, its *action*: the area swept along the curve from the first corner to the second and from the third to the fourth, the corners counted round the square, taken modulo the area `A` inside the curve and up to sign. For the three lost
 squares, with the distance from the centre to the ends of the chord as unit of length, it is `-0.025`, `-0.232`, `-0.456`, and it is multiplied by `(12/13)^2 = 0.852` with every step of the cut. So the three leave at the action `0`. The theorem of Asano and Ike
-gives a square whose action lies strictly between `0` and `A`. It cannot leave with them. So at least one square remains, and if its corners come in order and it is not a multiple one, there is a second: `op-squarepeg-odd-loss-is-repaid`.
+gives a square whose action lies strictly between `0` and `A`. It cannot leave with them. So there remain two cyclic squares, or one of even multiplicity, or a square whose corners do not come in order: `op-squarepeg-odd-loss-is-repaid`.
 
 **When the action can fail too.** A square can shrink with an action away from `0` only if the areas swept along the approximating curves do not converge, as for an arm that winds round the point so often that it sweeps infinite area. The simplest such arms are coils that meet the radius at an angle tending to a right angle,
-like `r = 1/sqrt(theta)`. For them the same action, followed along a rotating rectangle with three corners on the coil, gives squares on the coil itself, in every neighbourhood of its centre: `op-squarepeg-tight-coils`. With this
+like `r = 1/sqrt(theta)`. For them the same action, followed along a rotating rectangle with three corners on the coil, gives squares on the coil itself, in every neighbourhood of its centre: `op-squarepeg-tight-coils` (known before, in an unrefereed paper of V. Jandhyala, https://doi.org/10.5281/zenodo.25166552; the proof here is a different, short one). With this
 
 > A closed curve that has finite length away from finitely many points, and approaches each of these at an angle to the radius that has a limit, contains a square: `op-squarepeg-limiting-angle`.
 
 Coils whose late turns look like some other closed curve, not a circle, are easier when that curve has only finitely many squares: these squares survive on the coil (`op-squarepeg-coils-of-a-shape`).
 
-**What is left.** Points where the direction never settles: arms of infinite length that switch between running in and running round, or that coil about other centres on their way; coils near shapes with infinitely many squares other than the circle; and curves with infinitely many bad points. For these the question is open.
+**What is left.** Points where the direction never settles: arms of infinite length that switch between running in and running round, or that coil about other centres on their way; coils near shapes with infinitely many squares other than the circle; and curves with infinitely many bad points. In general the question is open for these. Special cases are known: finite `p`-variation with `p < 2` (Asano and Ike, arXiv:2609.11598), and arms that cross each small circle once, with a bound for the turning (V. Jandhyala, Theorem 1.13, unrefereed).
 
 *Figure:* `research/artifacts/op-squarepeg/draw_spiral.py`. *Attempts and dead ends:* section Attempts of `op-squarepeg-every-jordan-curve`, and `square-peg.md` in this folder.

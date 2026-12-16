@@ -19,7 +19,7 @@ For curves of finite length this is the area swept between the corners (Greene a
 2. *Every wild germ loses an even number.* Refuted, see above. It is true for germs that come in similar pairs or have a half turn or a reflection symmetry (`op-squarepeg-paired-wild-arcs`).
 3. *Closing the spiral without cyclic squares.* For the closed curves in `op-squarepeg-spiral-loses-odd-count` the number of cyclic squares is even, so it could be `0`. Such a curve would have finite length and would have a square by
    Asano and Ike, but none with corners in cyclic order. We looked for a closing polygon (up to six vertices, random start, then random descent on the number of squares) for about ten
-   pairs `(mu, nu)`. Several hundred descents ended with four or more cyclic squares, none with fewer (two or three were reached in an early series whose cut-off at the tip was too coarse to mean anything). In a later series, which also
+   pairs `(mu, nu)`. Several hundred descents ended with four or more cyclic squares, none with fewer (two or three were reached in an early series whose cut-off at the tip was too coarse to mean anything). In a later series with up to eleven vertices, which also
    pulled two squares of opposite sign together, one closing of the spiral `mu = 1 + 8i/15`, `nu = (-5+4i)/6` had exactly two; none had zero. Evidence only, floating point,
    program `research/artifacts/op-squarepeg/closing_search.c`. For finite length zero is impossible unless there are crossed squares (`op-squarepeg-odd-loss-is-repaid`). Closed.
 
