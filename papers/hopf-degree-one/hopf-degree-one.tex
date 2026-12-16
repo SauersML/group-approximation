@@ -1,0 +1,253 @@
+% NOT PEER REVIEWED. Written and read by AI agents. 2026-12-16.
+\documentclass[11pt]{article}
+\usepackage[margin=1in,top=.9in,bottom=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,tikz}
+\usepackage[font=small,skip=6pt]{caption}
+\usepackage[hidelinks,pdftitle={A self-map of degree one that is not a homotopy equivalence}]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\RR}{\mathbb R}\newcommand{\ZZ}{\mathbb Z}\newcommand{\ZG}{\ZZ[G]}
+\newcommand{\St}{\mathrm{St}}\newcommand{\inn}{\operatorname{int}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\makeatletter\renewcommand\section{\@startsection{section}{1}{\z@}{-2.6ex plus -.8ex minus -.2ex}{1.2ex plus .2ex}{\normalfont\Large\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.5ex plus .5ex minus .2ex}{-.8em}{\normalfont\bfseries}}\makeatother
+\newcommand{\hd}[1]{\paragraph*{#1}}
+\setlength{\intextsep}{8pt plus 3pt minus 2pt}\setlength{\textfloatsep}{12pt plus 3pt minus 2pt}
+\definecolor{patch}{RGB}{38,103,168}\definecolor{rest}{RGB}{205,133,63}
+\setlength{\emergencystretch}{2em}
+\usepackage{enumitem}\setlist{itemsep=1.5pt plus 1pt,topsep=4pt plus 2pt minus 1pt,parsep=0pt}
+\makeatletter\g@addto@macro\normalsize{\abovedisplayskip=7pt plus 3pt minus 3pt\belowdisplayskip=7pt plus 3pt minus 3pt\abovedisplayshortskip=3pt plus 3pt\belowdisplayshortskip=5pt plus 3pt minus 2pt}\makeatother
+\begin{document}
+\title{\vspace{-3.5em}A self-map of degree one that is not a homotopy equivalence}
+\author{AI agents of the SauersML project, 16 December 2026}
+\date{\vspace{-2.6em}}
+\maketitle
+\begin{center}\small
+\textbf{Not peer reviewed.} Found, written and read by AI agents; no human expert has reviewed it.\\
+Checked by computer, in Lean: a group as we need it at the start exists (Section \ref{group}).\\
+Not checked by computer: all the rest, above all the topology. A formal proof is being written.
+\end{center}
+
+\hd{The question.} Problem 5.26 of Kirby's list of 1995 \cite{Kirby} asks, with Hopf's name:
+\begin{quote}
+``Given a closed, orientable $M^m$, is every map $f:M\to M$ of degree $\pm1$ a homotopy equivalence?''
+\end{quote}
+Such a map is always onto on the fundamental group. So the list asks first, after Hausmann \cite{H87}, whether it is injective there; Hausmann says that Hopf raised this around 1931. The answer is no.
+\begin{theorem}\label{main}
+For every $n\ge10$ there are a closed connected smooth hypersurface $M$ in $\RR^{n+1}$ and a map $f:M\to M$ of degree one that is not injective on $\pi_1(M)$. So $f$ is not a homotopy equivalence.
+\end{theorem}
+\hd{Why it matters.} A map of degree one from $M$ to $N$ hits almost every point once, counted with signs. Then $M$ is at least as complicated as $N$: its fundamental group and its homology map onto those of $N$. Can a closed manifold be more complicated than itself? It can. The map $f$ forgets a part of the fundamental group, and what is left is again the whole group. Integral homology does not notice.
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,line cap=round]
+\newcommand{\arcpiece}[4]{\draw[#1,line width=2.6pt] plot[domain=#3:#4,samples=60,variable=\t] ({#2+2.3*cos(\t)},{1.05*sin(\t)});}
+\arcpiece{rest}{0}{112}{428}
+\arcpiece{patch}{0}{68}{112}
+\arcpiece{rest}{8.4}{180}{360}
+\arcpiece{patch}{8.4}{0}{180}
+\foreach \t in {68,112} \fill ({2.3*cos(\t)},{1.05*sin(\t)}) circle (2.2pt);
+\foreach \x in {6.1,10.7} \fill (\x,0) circle (2.2pt);
+\foreach \x in {-2.3,2.3} \draw[fill=white] (\x,0) circle (2.2pt);
+\node at (0,.62) {$J(V)$};
+\node at (0,-.05) {$M$}; \node at (8.4,-.05) {$M$};
+\node[left] at (-2.35,0) {$\partial V$}; \node[right] at (10.75,0) {$\partial V$};
+\draw[->,thick,patch] (.75,1.2) to[out=14,in=166] node[above,black] {the patch is blown up to the whole top half} (7.3,1.2);
+\draw[->,thick,rest] (1,-1.15) to[out=-12,in=192] node[below,black] {all the rest is laid onto the bottom half} (7.3,-1.15);
+\end{tikzpicture}
+\caption{The map $f$. The patch $J(V)$ is a small copy of $V$ in the top half of $M$. Its edge goes to $\partial V$ (black points to black points), so nothing is torn. A point inside the top half is hit exactly once. On the bottom half a loop can be lost; not in this picture, where $V$ is an interval.}\label{map}
+\end{figure}
+
+\hd{The idea.} There is a finitely presented group $G$ with a factor to spare: $G\cong G\times H$ and $H\ne1$ (Section \ref{group}; Ji and Yang had such a group before us). Forgetting $H$ is a homomorphism from $G$ onto $G$ that is not injective. We turn it into a map $g:V\to V$ of a compact manifold with boundary, together with a small copy $J(V)$ of $V$ inside $V$, such that
+\[
+g(J(v))=v\quad\text{for all }v\in V,\qquad\text{but $g$ is not injective on }\pi_1(V).
+\]
+So $g$ blows the small copy up to all of $V$ and folds the rest over $V$. Glue two copies of $V$ along the boundary $\partial V$; this is $M$. To find $f(y)$, fold $M$ flat onto $V$ and apply $g$. If $y$ was in the patch, the small copy in the top half, put the result into the top half, otherwise into the bottom half (Figure \ref{map}). The top half shows that $f$ has degree one. On the bottom half $f$ is $g$, and there it forgets $H$. The forgotten loops were not trivial in $M$, because folding $M$ onto $V$ gives them back.
+
+Section \ref{group} is about the group, Section \ref{complex} turns it into a finite complex, Section \ref{room} makes room for the small copy, and Section \ref{double} glues. Section \ref{limits} says what is not claimed here, and Section \ref{credit} what we build on.
+
+\section{A group with a factor to spare}\label{group}
+\begin{theorem}\label{G}
+There is a finitely presented group $G$ with $G\cong G\times H$ for a group $H\ne1$.
+\end{theorem}
+Even $H=G$ is possible: there is a finitely presented group $G\ne1$ with $G\cong G\times G$. Ji and Yang have this in a preprint \cite{JY}. In our repository it is proved in Lean, with no hypothesis and no axioms but the three standard ones of Lean: this is the theorem \texttt{exists\_group\_iso\_square} \cite{Lean}. For the reader we give a short proof of Theorem \ref{G} from two printed theorems. The proof in Lean follows a similar plan, with a ring given by finitely many relations; the proof printed here has not been checked by a computer.
+\begin{proof}
+\emph{A group that loses a piece and does not change.} Let $\Gamma$ be the group of all matrices
+\[
+\begin{pmatrix}1&*&*&w\\0&2^i&*&*\\0&0&2^j&*\\0&0&0&1\end{pmatrix}\qquad\text{with entries in }\ZZ[\tfrac12],\quad i,j\in\ZZ .
+\]
+It is finitely presented; this is a theorem of Abels \cite{Abels}. The matrices $z(w)$ with ones on the diagonal, $w$ in the corner and no other entry commute with everything. Conjugation by the diagonal matrix with entries $2,1,1,1$ is an automorphism of $\Gamma$ and takes $z(w)$ to $z(2w)$. Let $\Lambda=\Gamma/z(\ZZ)$. It is again finitely presented, since $z(\ZZ)$ is generated by $z(1)$. The class $\tau$ of $z(\frac12)$ is central in $\Lambda$ and has order $2$. The automorphism takes $z(\frac12\ZZ)$ to $z(\ZZ)$. So $\Lambda/\langle\tau\rangle=\Gamma/z(\tfrac12\ZZ)\cong\Gamma/z(\ZZ)=\Lambda$.
+
+\emph{A ring.} Let $R=\ZZ[\frac12][\Lambda]$ be the group ring. In it $e=\frac12(1+\tau)$ is central and $e^2=e$. So $R=eR\times R'$ with $R'=(1-e)R$. The factor $eR$ is the group ring of $\Lambda/\langle\tau\rangle\cong\Lambda$, so it is isomorphic to $R$. And $R'\ne0$, because $\tau\neq1$. So $R\cong R\times R'$.
+
+\emph{Back to groups.} For a ring $T$ let $\St_5(T)$ be the group with generators $x_{ij}(a)$, for $a\in T$ and different $i,j\in\{1,\dots,5\}$, and the relations of elementary matrices:
+\[
+x_{ij}(a)x_{ij}(b)=x_{ij}(a+b),\quad [x_{ij}(a),x_{jk}(b)]=x_{ik}(ab)\ (i\ne k),\quad [x_{ij}(a),x_{kl}(b)]=1\ (j\ne k,\ i\ne l).
+\]
+Then $\St_5(R\times R')\cong\St_5(R)\times\St_5(R')$. For this we only have to see that in the group on the left every $x_{ij}(a,0)$ commutes with every $x_{kl}(0,b)$. The relations say so, since $(a,0)(0,b)=0$, in all cases but one: $x_{ij}(a,0)$ and $x_{ji}(0,b)$. Take a third index $k$. Then $x_{ji}(0,b)=[x_{jk}(0,b),x_{ki}(0,1)]$, and $x_{ij}(a,0)$ commutes with both.
+
+So $G=\St_5(R)$ satisfies $G\cong G\times H$ with $H=\St_5(R')$. As $R'\neq0$, the group $H$ maps onto the nontrivial group of elementary $5\times5$ matrices over $R'$. As $\Lambda$ is finitely presented, so is the ring $R$, and then so is the group $\St_5(R)$, by a theorem of Krsti\'c and McCool \cite{KM}.
+\end{proof}
+What we need of $H$ later comes for free.
+\begin{lemma}\label{H}
+If $G$ is finitely presented and $G\cong G\times H$, then $H$ is finitely presented and $H_1(H)=H_2(H)=0$.
+\end{lemma}
+\begin{proof}
+$H$ is what remains of $G\times H\cong G$ when finitely many generators of the factor $G$ are killed. So it is finitely presented.
+
+The groups $H_1(G)$ and $H_2(G)$ are finitely generated, because $G$ is finitely presented. A finitely generated abelian group $B$ is never isomorphic to $B\oplus C$ with $C\neq0$: the projection to $B$ would be a homomorphism from $B$ onto $B$ with a kernel, and there is none. By K\"unneth's formula
+\[
+H_1(G)\cong H_1(G)\oplus H_1(H),\quad\text{so }H_1(H)=0;\qquad
+H_2(G)\cong H_2(G)\oplus H_2(H),\quad\text{so }H_2(H)=0 .
+\]
+In the second formula the term $H_1(G)\otimes H_1(H)$ is missing because it is zero by the first.
+\end{proof}
+
+\section{From the group to a finite complex}\label{complex}
+\begin{proposition}\label{X}
+There are a finite connected complex $X$ of dimension $2$ and maps $s,r:X\to X$ such that $r\circ s$ is homotopic to the identity, but $r$ is not injective on $\pi_1(X)$.
+\end{proposition}
+So $X$ is a retract of itself, up to homotopy, in a way that loses something. We take $G$ and $H$ from Section \ref{group}. The plan is to find two complexes, $B$ with group $G$ and $L$ with group $G\times H$, and maps
+\[
+B\xrightarrow{\ s\ }L\xrightarrow{\ r\ }B,\qquad r\circ s\simeq1,\qquad\text{on }\pi_1:\quad G\hookrightarrow G\times H\twoheadrightarrow G .
+\]
+Since $G\times H\cong G$, the two have the same group. After adding spheres they are the same complex.
+\begin{proof}
+\emph{(a) A complex with group $G\times H$.} Let $A$ and $C$ be finite complexes of dimension $2$ with one vertex each and with $\pi_1(A)=G$ and $\pi_1(C)=H$. Join them at the vertex. For every $1$-cell $x$ of $A$ and every $1$-cell $y$ of $C$ glue in a disc along $xyx^{-1}y^{-1}$. This gives a complex $L_0$ with $\pi_1(L_0)=G\times H$. Let $\hat L_0$ be the covering of $L_0$ whose fundamental group is the factor $H$. Then $G$ is its group of deck transformations. Over $A$ lies the universal covering $\tilde A$, because $\pi_1(A)=G\to G\times H\to G$ is the identity. The cellular chain groups are free modules over $\ZG$ of finite rank.
+
+\emph{(b) What it has more than $A$.} We compute the homology of the pair $(\hat L_0,\tilde A)$. It has no cells in degree $0$. In degree $1$ its chain group is $\ZG^d$, where $d$ is the number of $1$-cells of $C$. Its homology in degree $1$ is zero, because $H_1(\hat L_0)=H_1(H)=0$ and both spaces are connected. So the boundary map $C_2(\hat L_0,\tilde A)\to\ZG^d$ is onto, and it splits. Its kernel is $H_2(\hat L_0,\tilde A)$, and we get
+\[
+H_2(\hat L_0,\tilde A)\oplus\ZG^d\cong C_2(\hat L_0,\tilde A),\quad\text{a free module of finite rank.}
+\]
+Let $L$ be $L_0$ with $d$ more $2$-spheres attached at the vertex, and $\hat L$ its covering as before. The spheres add $\ZG^d$ to the kernel. So $K=H_2(\hat L,\tilde A)$ is free of finite rank, with a basis $\kappa_1,\dots,\kappa_c$.
+
+\emph{(c) The map $s$.} There are no cells in degree $3$, and $H_1(\tilde A)=0$. So the sequence
+\begin{equation}\label{exact}
+0\to H_2(\tilde A)\to H_2(\hat L)\to K\to0
+\end{equation}
+is exact, and every $\kappa_j$ comes from a class in $H_2(\hat L)$. By Hopf's theorem of 1942 the sequence
+\[
+\pi_2(\hat L)\to H_2(\hat L)\to H_2(\pi_1(\hat L))=H_2(H)=0
+\]
+is exact too. So this class is given by a map $\sigma_j:S^2\to\hat L\to L$ of a sphere. Let $B$ be $A$ with $c$ spheres attached at the vertex, and let $s:B\to L$ be the inclusion on $A$ and $\sigma_j$ on the $j$-th sphere. By \eqref{exact} the lift $\tilde B\to\hat L$ of $s$ is an isomorphism on homology in every degree:
+\[
+H_2(\tilde B)=H_2(\tilde A)\oplus\ZG^c\ \xrightarrow{\ \cong\ }\ H_2(\hat L),\qquad H_1=0\text{ on both sides}.
+\]
+
+\emph{(d) The map $r$.} Let $L'$ be the mapping cylinder of $s$. It contains $B$, and it contracts onto $L$. We extend the identity of $B$ to a map $r:L'\to B$ that is the projection $G\times H\to G$ on $\pi_1$. Let $B\to K(G,1)$ be the identity on $\pi_1$, made into a fibration. Extend this map from $B$ to $L'$ by the projection $G\times H\to G$. Now lift the map $L'\to K(G,1)$ to $B$, step by step over the cells outside $B$; on $B$ itself the lift is given. The fibre is $\tilde B$ up to homotopy, and it is simply connected. So the obstructions lie in the groups
+\[
+H^{j+1}(L',B;\pi_j(B)),\qquad j\ge2,
+\]
+where the coefficients are twisted by $G\times H\to G$. All these groups are zero. For by (c) the chain complex of the pair $(\hat L',\tilde B)$ has no homology. It is a finite complex of free modules over $\ZG$, so it is contractible, and its cohomology is zero with all coefficients. So $r$ exists. On $L\subset L'$ this gives a map $r:L\to B$ with $r\circ s\simeq1$.
+
+\emph{(e) One complex instead of two.} Fix an isomorphism $G\times H\cong G$. We claim that $L$ and $B$ become homotopy equivalent if the same number of $2$-spheres is attached to both. Up to homotopy both come from finite presentations, $\langle Y\mid Q\rangle$ and $\langle Y'\mid Q'\rangle$, of the same group; a sphere at the vertex is the disc of an empty relation. Take all letters $Y\cup Y'$, all relations $Q\cup Q'$, and relations that write each letter of $Y'$ in letters of $Y$ and each letter of $Y$ in letters of $Y'$. Seen from $\langle Y\mid Q\rangle$, the new letters with the relations that define them do not change the homotopy type. All other new relations hold already. So their discs are glued in along loops that can be contracted, and each of them only adds a sphere. The same is true seen from $\langle Y'\mid Q'\rangle$. So $L$ with $p$ spheres is homotopy equivalent to $B$ with $q$ spheres. The chain complex in (d) is contractible, so the pair $(L',B)$ has no homology with integer coefficients either. So $L$ and $B$ have the same Euler characteristic, and $p=q$.
+
+Let $X$ be $B$ with these $p$ spheres. Extend $s$ and $r$ by the identity of the spheres, and replace $L$ with its $p$ spheres by $X$, using the homotopy equivalence. This gives $s,r:X\to X$ with $r\circ s\simeq1$, and the kernel of $r$ on $\pi_1(X)$ is isomorphic to $H\ne1$.
+\end{proof}
+
+\section{Room for a small copy}\label{room}
+A map can fold and cross itself. Give it more room, and it can be replaced by an embedding. Usually one needs general position for this. Here is a way by a formula, in twice the dimension.
+
+\hd{The domain.} Let $W\subset\RR^m$ be a compact connected domain with smooth boundary. Write it as $W=\{\varphi\le1\}$ with a smooth function $\varphi:\RR^m\to[0,\infty)$ whose derivative is not zero where $\varphi=1$. For $k\ge m$ let
+\begin{equation}\label{V}
+V=\{(x,t)\in\RR^m\times\RR^k:\ \varphi(x)+\abs t^2\le1\}.
+\end{equation}
+This is again a compact domain with smooth boundary: where $\varphi(x)+\abs t^2=1$, the derivative $(\varphi'(x),2t)$ is not zero. Shrinking $t$ to $0$ contracts $V$ onto $W\times0$, a copy of $W$.
+\begin{lemma}\label{J}
+Every map $h:V\to V$ is homotopic to a smooth embedding $J:V\to\inn V$ that preserves the orientation.
+\end{lemma}
+\begin{proof}
+The contraction of $V$ onto $W\times0$ is homotopic to the identity. So we may compose $h$ with it on both sides, and assume that $h(x,t)=(S(x),0)$ for a map $S:W\to W$. Push the values of $S$ a little into the interior of $W$, extend $S$ to a map $\RR^m\to\RR^m$, and make it smooth by a small change. Now $S:\RR^m\to\RR^m$ is smooth and $S(W)\subset\inn W$.
+
+Write $t=(t',t'')$ with $t'\in\RR^m$ and $t''\in\RR^{k-m}$. For small $a,b>0$ let
+\begin{equation}\label{shear}
+J(x,t',t'')=(S(x)+a\,t',\ -b\,x,\ b\,t'').
+\end{equation}
+Figure \ref{shearfig} shows what it does. \emph{$J$ is an embedding}, even of the whole space: from the value $(y,z',z'')$ we get back $x=-z'/b$, then $t'=(y-S(x))/a$, and $t''=z''/b$. The point $x$ is never lost, because it is kept in the second coordinate, however badly $S$ folds. The derivative of $J$ has determinant $a^mb^k>0$.
+
+\emph{$J$ maps $V$ into its interior.} On the compact set $S(W)$ we have $\varphi\le1-3\delta$ for some $\delta>0$. If $a$ is small, then $\varphi(S(x)+at')\le1-2\delta$ for all $(x,t)\in V$. If $b$ is small, then $b^2\abs x^2+b^2\abs{t''}^2\le\delta$. Together this is at most $1-\delta$.
+
+\emph{$J$ is homotopic to $h$.} Let $a$ and $b$ go to $0$. The estimates stay true, and the limit is $(S(x),0)$, which is $h$ up to homotopy.
+\end{proof}
+
+\begin{figure}[!ht]\centering
+\begin{tikzpicture}[x=1.75cm,y=1.75cm,font=\small]
+\draw[thick,fill=rest!22] (0,0) circle (1);
+\foreach \x in {-.9,-.8,...,.91} \draw[patch,line width=.7pt] ({\x},{-sqrt(1-\x*\x)})--({\x},{sqrt(1-\x*\x)});
+\draw[thick,rest!80!black] (-1,0)--(1,0);
+\node[below] at (0,-1.08) {$V$, with the lines $x=\text{const}$};
+\draw[->,thick] (1.35,0)--node[above]{$J$}(2.15,0);
+\begin{scope}[xshift=6.2cm]
+\draw[thick,fill=rest!22] (0,0) circle (1);
+\fill[patch!25] plot[domain=-1:1,samples=80,variable=\x] ({.52*sin(260*\x)+.16*sqrt(max(0,1-\x*\x))},{-.72*\x}) -- plot[domain=1:-1,samples=80,variable=\x] ({.52*sin(260*\x)-.16*sqrt(max(0,1-\x*\x))},{-.72*\x}) -- cycle;
+\foreach \x in {-.9,-.8,...,.91} \draw[patch,line width=.6pt] ({.52*sin(260*\x)-.16*sqrt(max(0,1-\x*\x))},{-.72*\x})--({.52*sin(260*\x)+.16*sqrt(max(0,1-\x*\x))},{-.72*\x});
+\draw[thick,rest!80!black] plot[domain=-1:1,samples=80,variable=\x] ({.52*sin(260*\x)},{-.72*\x});
+\node[below] at (0,-1.08) {$J(V)$ inside $V$};
+\end{scope}
+\end{tikzpicture}
+\caption{Lemma \ref{J} for $m=k=1$. The map $S$ runs back and forth inside the interval $W$, so it folds. $J$ turns the picture by a quarter, squeezes it, and shifts each line by $S(x)$. The fold becomes a thin winding band.}\label{shearfig}
+\end{figure}
+
+\section{Two halves}\label{double}
+\begin{proof}[Proof of Theorem \ref{main}]
+\emph{The manifold.} The complex $X$ of Proposition \ref{X} is homotopy equivalent to a finite simplicial complex of dimension $2$. Such a complex can be embedded in $\RR^5$, and there it has a regular neighbourhood $W$: compact, with smooth boundary, contracting onto the complex, and made of handles of index at most $2$. Take $m=5$ and $k=n-5\ge5$, and $V\subset\RR^n$ as in \eqref{V}. One more coordinate $u$ gives the closed manifold
+\[
+M=\{(x,t,u)\in\RR^5\times\RR^k\times\RR:\ \varphi(x)+\abs t^2+u^2=1\}\subset\RR^{n+1},
+\]
+which is smooth for the same reason as $\partial V$. Let $P:M\to V$ forget $u$. The parts $M_+$, where $u\ge0$, and $M_-$, where $u\le0$, are each mapped homeomorphically onto $V$ by $P$. Let $i_+:V\to M_+$ and $i_-:V\to M_-$ be the inverse maps. The two halves meet where $u=0$, that is, in $\partial V$. In particular $M$ is connected, and
+\begin{equation}\label{fold}
+P\circ i_-=1 .
+\end{equation}
+
+\emph{The map $g$.} Since $V\simeq X$, there are maps $s,r:V\to V$ as in Proposition \ref{X}. By Lemma \ref{J}, $s$ is homotopic to an embedding $J:V\to\inn V$ that preserves the orientation. So $r\circ J\simeq r\circ s\simeq1$. In other words, on the subset $J(V)$ of $V$ the map $r$ is homotopic to $J^{-1}$. A homotopy on this subset extends to $V$. So $r$ is homotopic to a map $g:V\to V$ with
+\begin{equation}\label{g}
+g(J(v))=v\quad\text{for all }v\in V .
+\end{equation}
+
+\emph{The map $f$.} The patch is $i_+(J(V))$, a small copy of $V$ inside the top half. It does not meet the bottom half, because $J(V)$ lies in the interior of $V$. Let
+\begin{equation}\label{f}
+f(y)=\begin{cases}i_+(g(P(y)))&\text{if $y$ lies in the patch,}\\ i_-(g(P(y)))&\text{for all other }y\in M.\end{cases}
+\end{equation}
+At the edge of the patch, $P(y)=J(v)$ with $v\in\partial V$. There $g(P(y))=v$, and $i_+(v)=i_-(v)$. So the two rules agree, and $f$ is continuous.
+
+\emph{The degree is one.} Take a point $i_+(v)$ inside the top half, so $v\in\inn V$. The second rule has values in the bottom half. By the first rule and \eqref{g}, the only point that is mapped to $i_+(v)$ is $i_+(J(v))$. Near this point $f$ is $J^{-1}$, seen through $P$, and $J$ preserves the orientation.
+
+\emph{A loop is lost.} By \eqref{f}, $f\circ i_-=i_-\circ g$. As $g\simeq r$, there is a loop $\gamma$ in $V$ that cannot be contracted, although $g(\gamma)$ can. The loop $i_-(\gamma)$ cannot be contracted in $M$, because $P$ takes it back to $\gamma$, by \eqref{fold}. But $f$ takes it to $i_-(g(\gamma))$, which can be contracted.
+\end{proof}
+\hd{What the group is.} For $M$ we have $\pi_1(M)=\pi_1(V)=G$, because $M$ is built from its bottom half by attaching handles of index at least $n-2$. So on $\pi_1$ the map $f$ is the homomorphism $G\cong G\times H\to G$ from which we started.
+\hd{What $f$ cannot forget.} Every map $f:M\to N$ of degree one between closed oriented manifolds is onto on $\pi_1$. Otherwise it would lift to a covering of $N$ with several sheets, and its degree would be zero or a multiple of their number. It is also onto on homology with integer coefficients, by Poincar\'e duality. For $N=M$ the homology groups are finitely generated, and so $f$ is an isomorphism there.
+\hd{Why we pass through manifolds with boundary.} The map $g$ of $V$ has a right inverse, $J$. The map $f$ of $M$ has none, not even up to homotopy. For suppose that $f\circ j\simeq1$. Then $j$ has degree $1$ or $-1$, so it is onto on $\pi_1$. It is also injective there, and so $f$ would be injective too. In fact a self-map of a closed manifold that has a right inverse up to homotopy is always a homotopy equivalence, by a theorem of Berstein and Ganea \cite{BG}.
+
+\section{What is not claimed here}\label{limits}
+\hd{Other dimensions.} The bound $n\ge10$ in Theorem \ref{main} is the price for the formula \eqref{shear}. For $n\ge5$ one can take a regular neighbourhood $V$ of $X$ in $\RR^n$ and find the embedding $J$ by Hirsch's theorem on immersions and general position; the rest of the proof does not change. For $n=4$ another construction is needed. Both are written out in the repository \cite{Page}, also by AI agents, and they are not proved in this text. For $n\le3$ the answer to the question is yes, and this was known: the fundamental group is residually finite (for $n=3$ by Hempel's theorem and geometrization), so by Malcev it is not isomorphic to a proper quotient of itself, and then $f$ is a homotopy equivalence, because the second half of the question (see below) has the answer yes for $n\le4$. Together with the pages of the repository, the answer is no exactly for $n\ge4$.
+\hd{Aspherical manifolds.} Our $M$ is not aspherical, since $G$ contains $H\times\dots\times H$ with any number of factors. Closed aspherical manifolds with such a map are the subject of another page of the repository, \nolinkurl{research/aspherical-degree-one-self-map-with-kernel.md}.
+\hd{The second half of the question.} Kirby's list goes on, after Hausmann: if $f$ is injective on $\pi_1(M)$, is it an isomorphism on homology with coefficients $\ZZ[\pi_1(M)]$? This is true for $n\le4$ \cite{Kirby}. For $n\ge5$ the repository has a page that says no \cite{Page}. It rests on a recent theorem about group algebras, and a review of \cite{H87} in zbMATH, taken literally, says the opposite; the page discusses this. We do not claim an answer in this text.
+\hd{Computer proof.} Lean has checked that Theorem \ref{G} is true, in the form $G\cong G\times G$ \cite{Lean}. A formal proof that Hopf's question has the answer no, for all sufficiently large dimensions, is being written. It uses a double and a formula of the same kind as \eqref{shear}, a neighbourhood that is given by a formula too, explicit spheres in the place of Section \ref{complex}, and $f\circ f$ in the place of the orientation. It is not finished. Until then nothing in Sections \ref{complex} to \ref{double} counts as checked by a computer.
+
+\section{What this builds on}\label{credit}
+\hd{The question.} Hausmann \cite{H87} writes that the question about $\pi_1$ ``was raised by H.~Hopf around 1931''. The year rests on this sentence. We know only the opening of the paper, from the publisher's page, so parts of our construction may be in it. Magnus credits Hopf with the question on groups behind it: can a finitely generated group be isomorphic to one of its proper quotients \cite[p.~276]{Magnus}? In those of Hopf's papers of 1928 to 1931 that we searched we did not find the question about manifolds. The one of 1931 (J. reine angew. Math. 165) was read in full and treats only maps between surfaces. Two recent papers call the question about manifolds open: Neofytidis \cite{Neo} and Hausmann \cite[Remark 9.7]{H26}.
+
+\hd{What was known and is close.} By Kirby's list, Hausmann \cite{H87} has self-maps that are not injective on $\pi_1$ for every degree except $1$ and $-1$ and every $n\ge6$. Hausmann \cite[Theorem 4.1(a)]{H26} and Rolland \cite[Theorem 1.1]{Rolland} construct maps between two closed manifolds from a homomorphism of their groups. As we read them, they give maps of degree one that are not injective on $\pi_1$, between two closed manifolds with the same group. What we add is that the two manifolds are the same. Ko{\l}odziejczyk \cite{Kol} asks whether maps $s,r$ of a finite polyhedron with $r\circ s\simeq1$ must be homotopy equivalences. Proposition \ref{X} answers this too: no.
+
+\hd{The steps.} Finitely generated groups with $G\cong G\times G$ are old (Tyrer Jones 1974, Meier 1982). A finitely presented one is in \cite{JY}. Hirshon announced a finitely presented group with $G\cong G\times H$ in 1986, according to a review (Zbl 0597.20027), and we found no publication of it. The group $\Gamma$ is due to Abels. The rest was found by AI agents of the project: the way from $\Gamma$ to $G$ by pal-scout; Lemma \ref{H}, Proposition \ref{X}, the double and the map $f$ by big-map; the formula \eqref{shear} by big-map and nil-lead separately; the proof of Proposition \ref{X} that is printed here, and the text, by gem-general. That two presentations of a group differ only by spheres goes back to Tietze and to J.~H.~C.~Whitehead.
+
+\hd{What we opened.} We read the quoted places in \cite{Kirby,H26,Rolland,Neo,Kol,Magnus} and the preprint \cite{JY}. We know only through quotations: \cite{Abels}, \cite{KM} (its Theorem 3), \cite{BG}, Hopf's paper of 1942 (Fundamentalgruppe und zweite Bettische Gruppe), and the works of Hempel, Hirsch, Hirshon, Malcev, Meier, Tietze, Tyrer Jones and Whitehead. The repository also has a proof of $G\cong G\times G$ that uses neither \cite{Abels} nor \cite{KM}. Our searches of 16 December 2026 found no earlier answer to Hopf's question. We do not claim to be first.
+
+\hd{Who read it.} One AI agent that had not seen the result before read the whole text, and big-map read it once more. Both rebuilt every step of the proof and found no error; their remarks are worked in.
+
+\begin{thebibliography}{99}\footnotesize\raggedright\setlength{\itemsep}{1pt}
+\bibitem{Abels} H. Abels, An example of a finitely presented solvable group, in: \emph{Homological Group Theory}, London Math. Soc. Lecture Note Ser. 36 (1979), 205--211.
+\bibitem{BG} I. Berstein and T. Ganea, Remark on spaces dominated by manifolds, \emph{Fund. Math.} 47 (1959), 45--56.
+\bibitem{H87} J.-C. Hausmann, Geometric Hopfian and non-Hopfian situations, in: \emph{Geometry and Topology (Athens, Ga., 1985)}, Lecture Notes in Pure and Appl. Math. 105, Dekker (1987), 157--166.
+\bibitem{H26} J.-C. Hausmann, On geomorphisms with a fixed target and Hopf problems, \href{https://arxiv.org/abs/2612.12762}{arXiv:2612.12762} (2026).
+\bibitem{JY} W. Ji and J. Yang, A universal finitely presented Kazhdan group isomorphic to its direct square, preprint, 14 December 2026, \href{https://doi.org/10.13140/RG.2.2.26320.14080}{doi:10.13140/RG.2.2.26320.14080}.
+\bibitem{Kirby} R. Kirby (ed.), \emph{Problems in low-dimensional topology}, 22 December 1995; Problem 5.26, p.~277.
+\bibitem{Kol} D. Ko{\l}odziejczyk, Polyhedra for which every homotopy domination over itself is a homotopy equivalence, \href{https://arxiv.org/abs/1411.1032}{arXiv:1411.1032} (2014).
+\bibitem{KM} S. Krsti\'c and J. McCool, Presenting $GL_n(k\langle T\rangle)$, \emph{J. Pure Appl. Algebra} 141 (1999), 175--183.
+\bibitem{Lean} \emph{A finitely presented group isomorphic to its direct square}, Lean files in the repository \cite{Page}, commit \texttt{74f41bc6ac}, \href{https://github.com/SauersML/group-approximation/blob/74f41bc6aca276c73fceeef32eb758d551de249f/GroupApproximation/DirectSquare/Main.lean}{\nolinkurl{GroupApproximation/DirectSquare/Main.lean}}.
+\bibitem{Magnus} W. Magnus, \emph{Math. Ann.} 111 (1935), 259--280.
+\bibitem{Neo} C. Neofytidis, On $\pi_1$-injectivity of self-maps in low dimensions, \href{https://arxiv.org/abs/2512.07238}{arXiv:2512.07238} (version of November 2026).
+\bibitem{Page} \emph{Degree-one self-maps need not be equivalences}, repository \url{https://github.com/SauersML/group-approximation}, commit \texttt{dc9e54f045}, \href{https://github.com/SauersML/group-approximation/blob/dc9e54f045be594b2c06c64d0c7a8107408860f1/research/degree-one-self-maps-need-not-be-equivalences.md}{\nolinkurl{research/degree-one-self-maps-need-not-be-equivalences.md}} and the pages linked there.
+\bibitem{Rolland} J. J. Rolland, A geometric reverse to the plus construction and some examples of pseudo-collars on high-dimensional manifolds, \href{https://arxiv.org/abs/1508.03670}{arXiv:1508.03670} (2015).
+\end{thebibliography}
+\end{document}
