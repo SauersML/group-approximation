@@ -32,11 +32,12 @@ The following are equivalent.
 
 ## Meaning
 
-- **What the results of autumn 2026 leave.** Hyperbolic groups that are not residually finite now exist: OpenAI, 23 September 2026,
-  https://github.com/openai/math, and Sandhu--Thom, arXiv:2610.24836, whose group is even nonsofic. That does not give (1), because a
-  nonsofic group may be hyperlinear. By Kapovich--Wise and a common quotient with a Kazhdan group, one then gets infinite
-  hyperbolic Kazhdan groups with no nontrivial finite quotient (route `kazhdan-quotientless-hyperbolic-via-common-quotient`). So in (3)
-  and (4) the algebraic part is available, and the missing part is stability of one such group.
+- **What the results of autumn 2026 leave.** Hyperbolic groups that are not residually finite now exist
+  (`non-residually-finite-hyperbolic-group`: OpenAI, 23 September 2026, https://github.com/openai/math), and even nonsofic ones
+  (`nonsofic-hyperbolic-group`: Sandhu--Thom, arXiv:2610.24836). That does not give (1), because a nonsofic group may be hyperlinear.
+  There are also infinite hyperbolic Kazhdan groups with no nontrivial finite quotient: see
+  `kazhdan-hyperbolic-group-with-no-sofic-quotient`, which excludes all sofic quotients. So in (3) and (4) the algebraic part
+  is available, and the missing part is stability of one such group.
 - **How much this helps.** For an infinite hyperbolic Kazhdan group with no nontrivial finite quotient, stability (strict or flexible) says the
   same as (2) for that group: every asymptotic representation tends to the trivial one. So (3) is a translation of (2), not an
   easier target. Of the two stability statements, only (4) asks for formally less.
