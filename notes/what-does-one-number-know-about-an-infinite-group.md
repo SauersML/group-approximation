@@ -20,7 +20,7 @@ Surprisingly much. And can one read this backwards? No: one single group has all
 
 Amenable groups are the quiet ones, for example `Z`, all abelian and all solvable groups, all groups of subexponential growth. The first half is due to Cheeger and Gromov (1986), the second to Gaboriau (2002). Peterson and Thom (arXiv:0708.4327, Theorem 5.12) need much less than "normal".
 
-*What it gives at once.* If `β(G) > 0`, then `G` is not a product `A × B` of two infinite groups. And if `G` maps onto `Z`, the kernel is never finitely generated. (If it were finite, `G` would be amenable.)
+*What it gives at once.* If `β(G) > 0`, then `G` is not a product `A × B` of two infinite groups. And if `G` maps onto `Z`, the kernel is never finitely generated. (If it were finite, `G` would be amenable.) In the same spirit: if `y` has infinite order, then for some `x` in every generating set the repeated commutators `[x, y]`, `[[x, y], y]`, ... never reach `1` ([page](../research/left-engel-elements-of-infinite-order-force-b1-zero.md)).
 
 *Why "finitely generated" is needed.* The free group with two generators has `β = 1`. It maps onto `Z`, and the kernel is infinite and has infinite index. It is a free group too, but with infinitely many generators.
 
