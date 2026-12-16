@@ -64,6 +64,6 @@ distinct_from:
 
 **Open.**
 
-1. Suppose that G has no nontrivial finite normal subgroup. Is k(G) = k(H) for every subgroup H of finite index? Can k(G) be 2 if, moreover, no subgroup of finite index is a product of two infinite groups?
+1. Suppose that G has no nontrivial finite normal subgroup. Is k(G) = k(H) for every subgroup H of finite index? By `fibre-products-need-two-added-elements` this is true for subdirect products of groups from 𝓗 that meet every factor. That page also answers a second question asked here before: k(G) can be 2 for a torsion-free group G in which no subgroup of finite index is a product of two infinite groups.
 2. Is k(G) finite for Thompson's group V? There part 4 does not apply, since pieces of the Cantor set can cross each other in every way.
 3. Does a finite k(G) force the largest amenable normal subgroup of G to be finite? Yes, with one possible exception that is described in `wreath-products-with-free-groups-have-cheap-tiles` (by ga-trees). For linear groups the converse holds too: `tile-cost-gap-for-linear-groups` (by ga-trees). In general it does not: F_2 ≀ ℤ and Thompson's group T.
