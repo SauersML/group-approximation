@@ -1,0 +1,55 @@
+% One page for a student: a contracting group that is not amenable (claim contracting-group-that-is-not-amenable, by ga-cite-exist).
+\documentclass[10pt]{article}
+\usepackage[margin=.85in,top=.42in,bottom=.38in]{geometry}
+\usepackage{amsmath,amssymb,tikz}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\hd}[1]{\par\vspace{2pt}\noindent\textbf{#1}\ }
+\setlength{\parindent}{0pt}\setlength{\parskip}{2pt}\setlength{\emergencystretch}{2em}\pagestyle{empty}
+\definecolor{lamp}{RGB}{242,168,45}\definecolor{prog}{RGB}{158,192,222}
+\definecolor{lampt}{RGB}{176,102,0}\definecolor{progt}{RGB}{28,84,140}
+\newcommand{\am}{{\color{lampt}amber}}\newcommand{\bl}{{\color{progt}blue}}
+\begin{document}
+\begin{center}
+{\LARGE\textbf{Nine letters, eighty-two places}}\\[2pt]
+A contracting group that is not amenable\\[1pt]
+{\small The idea on one page, for a student who knows what a group is. Not peer reviewed: AI agents have checked the proof,\\ no human expert has. Full proof: \href{https://github.com/SauersML/group-approximation/blob/main/research/contracting-group-that-is-not-amenable-proof.md}{\texttt{research/contracting-group-that-is-not-amenable-proof.md}}}
+\end{center}
+\hd{The question.} Take finitely many moves, the \emph{letters}. All we can spell with them and their inverses is a group. Put a number on every element of the group, so that the squares have a finite sum. This is a \emph{cloud}: an arrow with infinitely many coordinates. It has a length, and Pythagoras holds. A letter moves the cloud: the number on each element goes to the letter times this element. The group is \emph{amenable} if there are clouds of length 1 that every letter moves as little as we like. The whole numbers are: a long, flat cloud hardly changes in one step.
+
+A group that moves the branches of an infinite tree is \emph{contracting} if there is one finite list of works such that each element, deep enough in the tree, does only works from this list. Nekrashevych proved that such groups contain no free group on two letters, which is the best known reason for not being amenable, and in 2008 he called it an open question if all of them are amenable. \emph{They are not.}
+
+\hd{The letters.} In our tree every branch splits into 246 branches: 82 are \am, 82 are \bl, and 82 are white. The first kind of letter is an even \emph{shuffle} of the 246 lowest branches, with all that grows on them. For each shuffle there is also a \emph{marked} letter. It leaves the lowest branches where they are. Behind each \bl\ one it does the work of the shuffle, and behind each \am\ one it does its own work again. \emph{Our group is all that can be spelled with these letters.} There are finitely many. A letter \emph{at a place} of the tree works behind this place and nowhere else.
+
+\hd{Nine letters do the same work at 82 places at once.} Every even shuffle has the form: do a first shuffle, do a second one, undo the first, undo the second. Take the marked letters of these two. Carry the second by a shuffle that keeps the \am\ branches and brings the \bl\ ones to white places. Then do the first, do the second, undo the first, undo the second (picture, left). At a \bl\ place only the first one does anything, and at a white place only the second: there everything cancels. At the \am\ places both work. Marked letters multiply as their shuffles do, so what is left is the marked letter that we want, \emph{at all 82 \am\ places at once}. We have used 8 letters, 4 of them for carrying. For a shuffle itself we carry both marked letters so that their \bl\ branches come to the \am\ places. This takes 9 letters, as two shuffles in a row are one.
+\par\vspace{3pt}\begingroup\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+% left: the trick with nine letters
+\node[above] at (3.02,.45) {\am\ place}; \node[above] at (5.2,.45) {\bl\ place}; \node[above] at (7.15,.45) {white place};
+\draw[fill=lamp!45] (1.9,0) rectangle (4.15,.45); \draw[fill=prog] (4.2,0) rectangle (6.15,.45); \draw (6.2,0) rectangle (8.1,.45);
+\draw[fill=lamp!45] (1.9,-.65) rectangle (4.15,-.2); \draw (4.2,-.65) rectangle (6.15,-.2); \draw[fill=prog] (6.2,-.65) rectangle (8.1,-.2);
+\draw[fill=lamp] (1.9,-1.5) rectangle (4.15,-1.05); \draw (4.2,-1.5) rectangle (6.15,-1.05); \draw (6.2,-1.5) rectangle (8.1,-1.05);
+\node[left] at (1.85,.22) {the first}; \node[left] at (1.85,-.43) {the second, carried}; \node[left] at (1.85,-1.28) {do, do, undo, undo};
+\node at (3.02,.22) {first, marked}; \node at (5.17,.22) {first shuffle}; \node at (7.15,.22) {nothing};
+\node at (3.02,-.43) {second, marked}; \node at (5.17,-.43) {nothing}; \node at (7.15,-.43) {second shuffle};
+\node at (3.02,-1.28) {what we want}; \node at (5.17,-1.28) {nothing}; \node at (7.15,-1.28) {nothing};
+% right: the calm place, again and again (all pieces are amber places; the paler, the calmer)
+\begin{scope}[xshift=8.65cm,x=.47cm]
+\newcommand{\row}[2]{%
+ \foreach \a/\b in {0/1.1,1.1/1.9,1.9/3.2,3.2/3.9,3.9/5.1,5.1/5.7,5.7/6.1,6.1/7.2,7.2/8.1,8.1/8.8,8.8/10,10/10.8,10.8/11.6} \draw[fill=lamp!#2] (\a,#1) rectangle (\b,#1+.36);
+ \draw[thick] (0,#1) rectangle (12,#1+.36); \draw[line width=1.5pt] (5.7,#1) rectangle (6.1,#1+.36);}
+\foreach \y in {.09,-.74} {\draw[densely dashed] (5.7,\y)--(0,\y-.47); \draw[densely dashed] (6.1,\y)--(12,\y-.47);}
+\row{.09}{100} \row{-.74}{45} \row{-1.57}{15}
+\node[above] at (6,.45) {one square for each place, in one bar}; \node[above] at (14.4,.45) {each letter};
+\node[right] at (12.1,.27) {at most $1$}; \node[right] at (12.1,-.56) {at most $\frac12$}; \node[right] at (12.1,-1.39) {at most $\frac14$};
+\end{scope}
+\end{tikzpicture}\par\endgroup\vspace{1pt}
+\hd{Each letter has its own calm place.} Suppose that every letter moves a cloud by at most 1, in a unit that is small compared with the length of the cloud. Then nine letters move it by at most 9, and so does the common work at the 82 places. The square of 9 is 81. We first smooth the cloud a little, so that the works at different places change perpendicular parts of it. By Pythagoras the 82 squares then add up to at most 81, apart from a very small error. \emph{So the average square is less than 1:} for each letter some place is calmer than the whole.
+
+\hd{The heart: one calm place for all letters.} \emph{That 81 is less than 82 is not enough yet, since different letters may have different calm places. For one common place we need many levels of the tree at once.} $9\cdot9$ letters do the work at $82\cdot82$ places, $9\cdot9\cdot9$ letters at $82\cdot82\cdot82$ places, and so on. Each level multiplies the average square by $\frac{81}{82}$, so it gets as small as we like. Now add up, at each place, the squares of all letters. They are finitely many, so with enough levels some place has a sum of at most $\frac14$. \emph{There every letter moves the cloud by at most $\frac12$.}
+
+\hd{Go into that place and repeat} (picture, right). All that our group does at this one place is again a copy of the whole group. So behind it there is a place at which every letter moves the cloud by at most $\frac14$, then one with $\frac18$, and so on. Each time we smooth the cloud again. This changes it by at most a fixed number of units, then by half as many, then by a quarter: together by at most twice the first number. So if the unit is small enough, the cloud does not vanish. And as the later changes get smaller and smaller, the places found before stay calm. \emph{In the end we have a cloud that the letters at deeper and deeper places move less and less.}
+
+But there is no such cloud. Nearly all of a cloud sits on finitely many elements of the group. The letters at deeper and deeper places are infinitely many different elements, and only one element of the group carries a given element to another given one. So all but finitely many of them carry our finitely many to new ones, and move the cloud by more than its length. \emph{So there is a limit to how calm a cloud can be: the group is not amenable.}
+
+{\small\textbf{Not proved here,} but in the full proof or in the literature: that the group is contracting; that every even shuffle has the form above (Ore); that the group contains its copy at one place; how to smooth, and what it costs (\href{https://github.com/SauersML/group-approximation/blob/main/notes/one-of-many-places-is-calm.md}{\texttt{notes/one-of-many-places-is-calm.md}}); that ``amenable'' usually means this (Hulanicki, Reiter). \textbf{Not known to us:} what happens with 2 to 81 \am\ places. With one \am\ and one \bl\ branch, among at least five, the group is amenable (Bartholdi, Kaimanovich and Nekrashevych). \textbf{New?} We found no earlier example.}
+\end{document}
