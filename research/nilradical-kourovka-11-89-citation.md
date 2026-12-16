@@ -12,4 +12,4 @@ Citation import, at statement level. This route is as reliable as the source: a 
 
 **What we did.** On 16 December 2026 we read the record page, the proof sketch, the verification record and the final Lean statement with the definitions it uses. We did not build the project and did not read the proof in Lean.
 
-**From the Lean statement to the claim.** The Lean statement is an equivalence for an infinite index set `I` and an abelian group `A`: `A` is an image of `Z^I` if and only if the two conditions of the claim hold. We read the definitions.
+**From the Lean statement to the claim.** The Lean statement is an equivalence for an infinite index set `I` and an abelian group `A`: `A` is an image of `Z^I` if and only if `A` has at most as many elements as `I` has subsets and there is a map `m` as in the claim. We read the definitions.

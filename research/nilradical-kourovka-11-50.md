@@ -14,7 +14,7 @@ Their record credits A. Mader for the question, E. L. Lady and A. Mader for exte
 
 ## Statement
 
-Let `A`, `C` be abelian groups and `n ≥ 1` such that `na = 0` only for `a = 0` in `A`. For `f: C → A/nA` let `X_f = {(a, c) ∈ A ⊕ C : a + nA = f(c)}`, an extension of `A` by `C`. Put `G = A ⊕ C`.
+Let `A`, `C` be abelian groups and `n ≥ 1` such that `na = 0` only for `a = 0` in `A`. For `f: C → A/nA` let `X_f = {(a, c) ∈ A ⊕ C : a + nA = f(c)}`, an extension of `A` by `C` in which `a ∈ A` is the element `(na, 0)`. Put `G = A ⊕ C`.
 
 1. If `nC = 0`, every abelian extension of `A` by `C` is equivalent to some `X_f`.
 2. For all `f, g` there is a bijection between the isomorphisms `h: X_f → X_g` of groups and the triples `(u, v, S)` of this kind: `u, v` are endomorphisms of `G` with `uv = vu = n²`; with `L = {(na + v(b), u(a) + nb)}` and `R = {(x, y) : u(x) = ny, v(y) = nx}` the third member `S` is a subgroup of `R/L`; the two projections to `G` are one-to-one on `L`, and one-to-one on `S` modulo the projections of `L`; and the projections of `S` modulo `nG` are those of `X_f` and `X_g`. The group `S` is killed by `n`.

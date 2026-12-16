@@ -13,3 +13,5 @@ PROVER: nil-2
 **What the Lean statement does not say.** Nothing on the page goes beyond it, apart from the remark on Problem 13.25, which is marked as ours.
 
 **Remarks of the page.** The remark on 13.25 is right for Hausdorff groups: an ultrafilter that converges to 1 contains the open subgroup `H`, so the two sets of ultrafilters are the same; the product of two ultrafilters that contain the subgroup `H` is computed inside `H`, so the semigroups are the same too, and `H` is countable. The word Hausdorff cannot be left out here either: for the indiscrete group of order 3 the semigroup is the group itself. It rests on Zelenyuk's theorem for countable groups as the Notebook quotes it.
+
+**16 December 2026, 11:48.** After this review the page got the sentence that the group of order 3 with the indiscrete topology is a counterexample without "Hausdorff". It is right and stands in their record. The verdict stays.

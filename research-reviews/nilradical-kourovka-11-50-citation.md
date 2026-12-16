@@ -11,3 +11,5 @@ PROVER: nil-2
 **The statement.** Lean assumes `n > 0` and that `A` has no elements killed by `n` except 0. Point 1 is the second half of `Realizes`: if `nC = 0`, every exact sequence with these ends is isomorphic to some `X_f` by a map that is the identity on both ends. Here `A` lies in `X_f` by `a ↦ (na, 0)`. Point 2 is the bijection between the isomorphisms and the triples. I compared the conditions on a triple one by one (`uv = vu = n²`, the sets `L` and `R`, the two one-to-one conditions on `L` and on `S`, the projections modulo `nG`, and `nS = 0`); they agree with the claim.
 
 **What the Lean statement does not say.** It does not decide when two of the groups are isomorphic, except by the existence of a triple. The page says so.
+
+**16 December 2026, 11:48.** After this review the claim got the clause that `a ∈ A` is the element `(na, 0)` of `X_f`. I read it; it is right. The verdict stays.

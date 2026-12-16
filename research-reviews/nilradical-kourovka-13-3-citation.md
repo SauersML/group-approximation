@@ -13,3 +13,5 @@ PROVER: nil-2
 **What the Lean statement does not say.** The universal property is denied in a weak form, tested only against small groups. This is stronger than what is needed.
 
 **Remarks of the page.** The computation under "The idea" is right with the convention `[x,y] = x y x^{-1} y^{-1}`, which is the one in the Lean file: `t` inverts `b_i`, so `[t,b_i] = b_i^{-2} = b_i` and the map fixes `t` and all `b_i`. The test for free products is right as well.
+
+**16 December 2026, 11:48.** After this review the page got the convention `[x, y] = x y x^{-1} y^{-1}`. With it `[t, b] = b^{-2} = b` holds for an involution `t` that inverts `b` with `b³ = 1`, as the page says. The verdict stays.

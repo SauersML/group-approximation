@@ -8,7 +8,7 @@ title: In some finite primitive permutation group with a regular suborbit two po
 [Lean theorem `Kourovka.P21_29.not_notebookStatement`](https://github.com/alunik/kourovka-lean/blob/65eafd745000fab01a7d73759f66fc9b88544efb/Kourovka/Problems/P21_29/Solution.lean),
 [problem page](https://github.com/alunik/kourovka-lean/blob/65eafd745000fab01a7d73759f66fc9b88544efb/Kourovka/Problems/P21_29/README.md). The project says that this is a result of Rizzoli and Thomas and not of its AI agent, so please cite the paper.
 
-**Status.** Preprint, and a Lean proof of one example recorded in the repository, not run by us. We read the final Lean statement and compared it with the statement below. We did not read the preprint. Not refereed as far as we know.
+**Status.** Preprint, and a Lean proof of one example recorded in the repository, not run by us. We read the final Lean statement and compared it with the statement below. We did not read the preprint. The Notebook (version 52, 14 December 2026) prints this answer and credits the two authors.
 
 ## Statement
 

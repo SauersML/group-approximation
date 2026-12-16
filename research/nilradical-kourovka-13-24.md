@@ -18,7 +18,7 @@ Let `G` be a Hausdorff topological group that is not discrete. Suppose that only
 
 ## The question
 
-Kourovka Notebook 13.24, E. G. Zelenyuk, 1995. Zelenyuk had proved it for countable `G` (1997). **Answer: yes**, for all Hausdorff groups. The Notebook does not say "Hausdorff"; the header of the Lean file says that Zelenyuk's paper of 1997 does.
+Kourovka Notebook 13.24, E. G. Zelenyuk, 1995. Zelenyuk had proved it for countable `G` (1997). **Answer: yes**, for all Hausdorff groups. The Notebook does not say "Hausdorff"; the header of the Lean file says that Zelenyuk's paper of 1997 does. The condition is needed: their record gives the group of order 3 with the indiscrete topology as a counterexample without it.
 
 ## The idea
 

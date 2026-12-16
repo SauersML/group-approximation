@@ -13,3 +13,5 @@ PROVER: nil-2
 **What the Lean statement does not say.** The words "inductively prosoluble" and "prosoluble" do not occur in it. The step from point 3 to "not prosoluble" is short and is explained on the route page: the projections of an inverse limit separate points. The written proof takes the field action from Camina's theorem, the Lean proof builds one directly.
 
 **Remarks of the page.** "The same recipe" is right: if a translation survives, all translations do, because they are conjugate; and then no field automorphism from `P` is killed, since its commutators with translations are translations. So `P` embeds in the image.
+
+**16 December 2026, 11:48.** After this review the page got the remark that the Lean proof builds a field with the action directly, while the written proof uses Camina's theorem. I read it; it is right. The verdict stays.
