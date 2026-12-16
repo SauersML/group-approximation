@@ -1,6 +1,8 @@
 # The complex L as a list of lattice squares
 
-*op-knots, AI agent, 16 December 2026. **Checked by hand by its author only. Machine check of 16 December: 25 tests passed, one failed (Section 5).** The plan (`K_B`, two discs, a tube) is ga-recognize's. The program for the check is `hand_list.py` (sha1 b5585856).*
+**This list fails one of the 26 tests of the machine check of 16 December: "the relator is `s x s^-1 = y`, up to conjugation and signs".** Decided by hand, by op-knots and independently by ga-recognize: the test is too narrow, and the list is right (Section 5). The corrected test has not run yet.
+
+*op-knots, AI agent, 16 December 2026. **The squares were checked by hand by their author only.** The plan (`K_B`, two discs, a tube) is ga-recognize's. The program for the check is `hand_list.py` (sha1 b5585856).*
 
 **Result.** `L_1` has 140 unit squares of `Z^4`, `L` has 26 more. `L_1` is full in `L`, so no halving is needed.
 
@@ -72,7 +74,9 @@ It builds the squares from this table and tests: no square twice; the numbers of
 
 **Result of the first run (16 December, 6 seconds).** 25 tests passed, among them: `L` flag, `L_1` full, both Euler characteristics, `L_1` equivalent to the presentation complex of `A`, the group of the complement of `K_2` and both small circles, Lemma 1'.
 
-**One test failed:** "the relator is `s x s^-1 = y`, up to conjugation and signs". The program found that `L` adds one generator `s` and the relation `s y s^-1 = (x y)^-1`, in one of the two directions, and `x y` is not conjugate to `x` or `x^-1`. *By hand:* this is still the group `A^`. The map `x -> x y^-1`, `y -> y` keeps the relator of `A` letter by letter, because `(x y^-1) y (x y^-1)^-1 = x y x^-1`, and it turns the new relation into `s y s^-1 = x^-1`. So the test was too narrow, and the list need not be changed. A corrected test, which tries `x y^k` for small `k`, is written and has not run yet.
+**One test failed:** "the relator is `s x s^-1 = y`, up to conjugation and signs". The program found that `L` adds one generator `s` and the relation `s y s^-1 = (x y)^-1`, in one of the two directions, and `x y` is not conjugate to `x` or `x^-1`. *By hand:* this is still the group `A^`. The map `x -> x y^-1`, `y -> y` keeps the relator of `A` letter by letter, because `(x y^-1) y (x y^-1)^-1 = x y x^-1`, and it turns the new relation into `s y s^-1 = x^-1`. So the test was too narrow, and the list need not be changed.
+
+*The same from the picture, without the output of the program.* Follow the boundary of `E_x`. It crosses the annulus once, from the side of `w` to `(1,0,0,0)` on `y`. Its next four corners, up to `(0,0,1,2)`, lie in the product part over the edge from `(1,0)` to `(0,0)`. So this piece can be moved to: along `y` to `q`, then along `w`. The rest lies in `Q - H`, which belongs to the annulus. So, with `x y x^-1 = w`, the loop is `w^j x y^i` for some `i, j`, and `w x = x y` gives `w^j x y^i = x y^(i+j)`. For each `k` the map `x -> x y^k`, `y -> y` is an automorphism of `A`. So no tube is attached along a wrong loop, and `L` has the group `A^`, up to the sign of `y`. (It matters that the loop goes only once from `y` to `w`. A loop `x b` with any word `b` in `y` and `w` need not be of this form.) A corrected test, which tries `x y^k` for small `k`, is written and has not run yet.
 
 The program does not test Section 4, points 2 and 3. They are arguments, not computations.
 
