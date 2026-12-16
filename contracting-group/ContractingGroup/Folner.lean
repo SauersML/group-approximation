@@ -24,7 +24,7 @@ import Mathlib.Tactic.Ring
 
 `exists_folner`: let `T` be a finite subset of an amenable group and `δ > 0`. Then there is a nonempty finite set `A`
 such that for every `g` in `T` fewer than `δ |A|` elements `a` of `A` have `g a` outside `A`. This is a theorem of
-Følner. The proof is the one of Tarski.
+Følner. The proof, with growing finite sets and Hall's marriage theorem, is due to W. A. Deuber, M. Simonovits and V. T. Sós.
 
 * If there is no such set, then every nonempty finite set `L` becomes larger by the factor `1 + δ` when it is multiplied
   with `K`, the set `T` together with `1` (`pow_mul_card_le`). So some power `W` of `K` makes every finite set at least

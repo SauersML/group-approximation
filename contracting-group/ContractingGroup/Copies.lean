@@ -39,10 +39,6 @@ section Short
 
 variable {G : Type*} [Group G] {I : Type*} {s : I → G}
 
-/-- `g` is a product of at most `n` factors, and every factor is some `s i` or some `(s i)⁻¹`. -/
-def Short (s : I → G) (n : ℕ) (g : G) : Prop :=
-  ∃ l : List G, l.length ≤ n ∧ (∀ x ∈ l, ∃ i, x = s i ∨ x = (s i)⁻¹) ∧ l.prod = g
-
 theorem Short.mono {n m : ℕ} {g : G} (h : Short s n g) (hnm : n ≤ m) : Short s m g := by
   obtain ⟨l, h1, h2, h3⟩ := h
   exact ⟨l, h1.trans hnm, h2, h3⟩

@@ -13,12 +13,15 @@ import Mathlib.Tactic.Common
 # Contracting self-similar groups: the group and its copies
 
 Let `A` be a finite set with `N` elements. The letters are the pairs `(i, t)` with `i` in `Fin 5` and `t` in `A`. So
-there are five letters for every `t`, and they form the block of `t`. Let `Q` be the finite group of all functions from
-`A` to the alternating group on five points: an element of `Q` permutes every block by its own even permutation.
+there are five letters for every `t`, and they form the block of `t`. Let `q` be a permutation of the letters.
 
-* `rt q` changes the first letter of a word by `q`.
-* `mark q` is the *marked copy* of `q`. Behind a first letter `(1, t)` it acts like `rt q`, behind a first letter
-  `(0, t)` it acts like `mark q` again, and it changes nothing else.
+* `root q` changes the first letter of a word by `q`.
+* `markAll q` is the *marked copy* of `q`. Behind a first letter `(1, t)` it acts like `root q`, behind a first letter
+  `(0, t)` it acts like `markAll q` again, and it changes nothing else.
+
+Let `Q` be the finite group of all functions from `A` to the alternating group on five points. An element of `Q` permutes every
+block by its own even permutation. For `q` in `Q` the two elements are called `rt q` and `mark q`.
+
 * `copy t g` does the work of `g` behind the letter `(0, t)`, and `every g` does it behind all `N` letters `(0, t)`.
 
 Every element of `Q` is a commutator, because every even permutation of five points is one (`exists_comm`). So
@@ -187,12 +190,12 @@ def act : (A → Alt5) →* Perm (Fin 5 × A) where
 def rt : (A → Alt5) →* Perm (List (Fin 5 × A)) := root.comp act
 
 /-- The marked copy of `q`, as a function. -/
-def markFun (q : A → Alt5) : List (Fin 5 × A) → List (Fin 5 × A)
+def markFun (q : Perm (Fin 5 × A)) : List (Fin 5 × A) → List (Fin 5 × A)
   | [] => []
-  | x :: w => x :: (if x.1 = 0 then markFun q w else if x.1 = 1 then rt q w else w)
+  | x :: w => x :: (if x.1 = 0 then markFun q w else if x.1 = 1 then root q w else w)
 
-theorem markFun_cons (q : A → Alt5) (x : Fin 5 × A) (w : List (Fin 5 × A)) :
-    markFun q (x :: w) = x :: (if x.1 = 0 then markFun q w else if x.1 = 1 then rt q w else w) := rfl
+theorem markFun_cons (q : Perm (Fin 5 × A)) (x : Fin 5 × A) (w : List (Fin 5 × A)) :
+    markFun q (x :: w) = x :: (if x.1 = 0 then markFun q w else if x.1 = 1 then root q w else w) := rfl
 
 theorem markFun_one : ∀ w : List (Fin 5 × A), markFun 1 w = w
   | [] => rfl
@@ -203,7 +206,7 @@ theorem markFun_one : ∀ w : List (Fin 5 × A), markFun 1 w = w
       · rw [markFun_cons, ite_eq_right h0, ite_eq_left h1, map_one, Perm.one_apply]
       · rw [markFun_cons, ite_eq_right h0, ite_eq_right h1]
 
-theorem markFun_mul (q r : A → Alt5) : ∀ w : List (Fin 5 × A), markFun (q * r) w = markFun q (markFun r w)
+theorem markFun_mul (q r : Perm (Fin 5 × A)) : ∀ w : List (Fin 5 × A), markFun (q * r) w = markFun q (markFun r w)
   | [] => rfl
   | x :: w => by
     by_cases h0 : x.1 = 0
@@ -216,8 +219,8 @@ theorem markFun_mul (q r : A → Alt5) : ∀ w : List (Fin 5 × A), markFun (q *
           ite_eq_right h1, ite_eq_right h1,
           ite_eq_right h1]
 
-/-- The marked copy of `q`: behind `(1, t)` it acts like `rt q`, and behind `(0, t)` like itself. -/
-def mark : (A → Alt5) →* Perm (List (Fin 5 × A)) where
+/-- The marked copy of `q`: behind `(1, t)` it acts like `root q`, and behind `(0, t)` like itself. -/
+def markAll : (Perm (Fin 5 × A)) →* Perm (List (Fin 5 × A)) where
   toFun q :=
     { toFun := markFun q
       invFun := markFun q⁻¹
@@ -225,6 +228,9 @@ def mark : (A → Alt5) →* Perm (List (Fin 5 × A)) where
       right_inv := fun w => by rw [← markFun_mul, mul_inv_cancel, markFun_one] }
   map_one' := Equiv.ext fun w => markFun_one w
   map_mul' q r := Equiv.ext fun w => markFun_mul q r w
+
+/-- The marked copies of the permutations that keep every block. -/
+def mark : (A → Alt5) →* Perm (List (Fin 5 × A)) := markAll.comp act
 
 /-- `g` at the letters `(0, t)`, `h` at the letters `(1, t)`, and nothing at the others. -/
 def place (g h : Perm (List (Fin 5 × A))) (x : Fin 5 × A) : Perm (List (Fin 5 × A)) :=
@@ -239,17 +245,19 @@ theorem place_else (g h : Perm (List (Fin 5 × A))) {x : Fin 5 × A} (h0 : x.1 �
     place g h x = 1 := by
   rw [place, ite_eq_right h0, ite_eq_right h1]
 
-theorem mark_eq (q : A → Alt5) : mark q = spread (place (mark q) (rt q)) := Equiv.ext fun w => by
+theorem markAll_eq (q : Perm (Fin 5 × A)) : markAll q = spread (place (markAll q) (root q)) := Equiv.ext fun w => by
   cases w with
   | nil => rfl
   | cons x w =>
-    show x :: (if x.1 = 0 then markFun q w else if x.1 = 1 then rt q w else w) = x :: place (mark q) (rt q) x w
+    show x :: (if x.1 = 0 then markFun q w else if x.1 = 1 then root q w else w) = x :: place (markAll q) (root q) x w
     by_cases h0 : x.1 = 0
     · rw [ite_eq_left h0, place_zero _ _ h0]
       rfl
     · by_cases h1 : x.1 = 1
       · rw [ite_eq_right h0, ite_eq_left h1, place_one _ _ h1]
       · rw [ite_eq_right h0, ite_eq_right h1, place_else _ _ h0 h1, Perm.one_apply]
+
+theorem mark_eq (q : A → Alt5) : mark q = spread (place (mark q) (rt q)) := markAll_eq (act q)
 
 theorem rt_conj (q : A → Alt5) (h : Fin 5 × A → Perm (List (Fin 5 × A))) :
     rt q * spread h * (rt q)⁻¹ = spread fun x => h ((q x.2 : Perm (Fin 5))⁻¹ x.1, x.2) := root_conj (act q) h
@@ -268,7 +276,7 @@ theorem exists_comm (q : A → Alt5) : ∃ a b : A → Alt5, comm a b = q := by
 /-- The work of `g` behind all letters `(0, t)`. -/
 def every (g : Perm (List (Fin 5 × A))) : Perm (List (Fin 5 × A)) := spread fun x => if x.1 = 0 then g else 1
 
-/-- The marked copy of a commutator, behind all letters `(0, t)`, for 8 letters. -/
+/-- The marked copy of a commutator, behind all letters `(0, t)`. -/
 theorem every_mark (a b : A → Alt5) :
     every (mark (comm a b)) = comm (mark a) (rt (fun _ => turn) * mark b * (rt fun _ => turn)⁻¹) := by
   have h : ∀ x : Fin 5 × A, (if x.1 = 0 then mark (comm a b) else 1) = comm (place (mark a) (rt a) x)
@@ -293,7 +301,7 @@ theorem every_mark (a b : A → Alt5) :
           (spread fun x => place (mark b) (rt b) ((turn : Perm (Fin 5))⁻¹ x.1, x.2)) := map_comm _ _ _
     _ = _ := congrArg₂ comm (mark_eq a).symm (mark_conj (fun _ => turn) b).symm
 
-/-- A commutator in `Q`, behind all letters `(0, t)`, for 12 letters. -/
+/-- A commutator in `Q`, behind all letters `(0, t)`. -/
 theorem every_rt (a b : A → Alt5) : every (rt (comm a b)) =
     comm (rt (fun _ => turnTwo) * mark a * (rt fun _ => turnTwo)⁻¹)
       (rt (fun _ => turnThree) * mark b * (rt fun _ => turnThree)⁻¹) := by

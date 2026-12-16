@@ -35,6 +35,8 @@ the compared statement.
 * Haagerup property: the integers have it, acting on the line by translations; the group of the main theorem does not.
 * Mixing: every representation of a finite group is; the trivial representation of the integers is not.
 * Spectral gap in the mixing representations: the group of the main theorem has it; a finite group does not.
+* Many cheap copies: a group of permutations of words over 410 letters has them; a commutative group does not.
+* Short products: a generator is a product of at most one factor; an element that is not `1` is not a product of none.
 -/
 
 set_option autoImplicit false
@@ -98,8 +100,24 @@ example : HasHaagerupProperty (Multiplicative ℤ) := by
 representations. -/
 example : ∃ (X : Type) (S : Set (Perm (List X))), ¬ HasHaagerupProperty (Subgroup.closure S) ∧
     HasMixingGap {s : Subgroup.closure S | (s : Perm (List X)) ∈ S} :=
-  let ⟨X, _, S, _, _, _, _, h⟩ := exists_contracting_not_hasHaagerupProperty
+  let ⟨X, _, S, _, _, _, _, _, h⟩ := exists_contracting_not_hasHaagerupProperty
   ⟨X, S, h⟩
+
+/-- The group of all generators that keep the 82 blocks has many cheap copies of itself. -/
+example : SelfCopies (gen (Fin 82)) run 9 := selfCopies_blockGrp (le_of_eq (Fintype.card_fin 82).symm)
+
+/-- A commutative group does not have many cheap copies of itself in this sense. -/
+example {G I Y : Type} [CommGroup G] [Fintype Y] [DecidableEq Y] (s : I → G) (Φ : (Y → G) →* G) (c : ℕ) :
+    ¬ SelfCopies s Φ c := fun h =>
+  let ⟨a, b, hab⟩ := h.not_comm
+  hab (mul_comm a b)
+
+example {G I : Type} [Group G] (s : I → G) (i : I) : Short s 1 (s i) := short_gen i
+
+example {G I : Type} [Group G] (s : I → G) (g : G) (hg : g ≠ 1) : ¬ Short s 0 g := by
+  rintro ⟨l, h1, _, h2⟩
+  rw [List.length_eq_zero_iff.1 (Nat.le_zero.1 h1), List.prod_nil] at h2
+  exact hg h2.symm
 
 /-- A constant that is not `0` is not the translation part of an action. -/
 example : ¬ IsCocycle (1 : Multiplicative ℤ →* (ℝ ≃ₗᵢ[ℝ] ℝ)) fun _ => 1 := by

@@ -3,7 +3,8 @@
   "solution_module": "ContractingGroup.Solution",
   "theorem_names": [
     "ContractingGroup.exists_contracting_not_isAmenable",
-    "ContractingGroup.exists_contracting_not_hasHaagerupProperty"
+    "ContractingGroup.exists_contracting_not_hasHaagerupProperty",
+    "ContractingGroup.farFromAmenable_of_selfCopies"
   ],
   "permitted_axioms": [
     "propext",
