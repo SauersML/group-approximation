@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="436" viewBox="0 0 760 436" role="img" aria-labelledby="t d" font-family="sans-serif" fill="#2b2f4a">
+  <title id="t">The agent writes its diary</title>
+  <desc id="d">Before: the paper begins with the digit 1, called z. The newest words of the diary are 1 1 0, called q, and the agent's answer to them is 1. After one step the digit is gone from the paper, and 1 + 1 = 0 stands in front of the diary. All other digits are where they were.</desc>
+  <defs>
+    <g id="agent" stroke="#2b2f4a" stroke-width="2" stroke-linecap="round">
+      <path d="M0,-20V-30M-10,20V26H-15M10,20V26H15" fill="none"/>
+      <circle cx="0" cy="-33" r="3.5" fill="#f08c2e"/>
+      <rect x="-24" y="-20" width="48" height="40" rx="9" fill="#ffd76a"/>
+      <circle cx="-9" cy="-5" r="6.5" fill="#fff"/>
+      <circle cx="9" cy="-5" r="6.5" fill="#fff"/>
+    </g>
+    <g id="grid9">
+      <rect width="306" height="30" fill="#fff" stroke="#2b2f4a" stroke-width="1.5"/>
+      <path d="M34,0V30M68,0V30M102,0V30M136,0V30M170,0V30M204,0V30M238,0V30M272,0V30" stroke="#2b2f4a"/>
+    </g>
+    <g id="paper" font-size="17" text-anchor="middle">
+      <use xlink:href="#grid9"/>
+      <text x="17" y="21">0</text><text x="51" y="21">1</text><text x="85" y="21">1</text><text x="119" y="21">0</text><text x="153" y="21">0</text>
+      <text x="187" y="21">1</text><text x="221" y="21">0</text><text x="255" y="21">1</text><text x="289" y="21">1</text>
+      <text x="326" y="19">…</text>
+    </g>
+    <g id="diary" font-size="17" text-anchor="middle">
+      <use xlink:href="#grid9"/>
+      <rect width="102" height="30" fill="#d3e4f5" stroke="#2b2f4a" stroke-width="1.5"/>
+      <path d="M34,0V30M68,0V30" stroke="#2b2f4a"/>
+      <text x="17" y="21">1</text><text x="51" y="21">1</text><text x="85" y="21">0</text><text x="119" y="21">1</text><text x="153" y="21">0</text>
+      <text x="187" y="21">0</text><text x="221" y="21">1</text><text x="255" y="21">1</text><text x="289" y="21">0</text>
+      <text x="326" y="19">…</text>
+    </g>
+    <g id="row">
+      <text x="24" y="14" font-size="14">paper</text>
+      <text x="24" y="31" font-size="12" fill="#5d6280">(strip one)</text>
+      <text x="24" y="114" font-size="14">diary</text>
+      <text x="24" y="131" font-size="12" fill="#5d6280">(strip two)</text>
+      <use xlink:href="#paper" x="154"/>
+      <use xlink:href="#diary" x="154" y="100"/>
+      <g font-size="15" font-style="italic" text-anchor="middle">
+        <text x="307" y="-9">u</text><text x="205" y="150">q</text><text x="358" y="150">v</text>
+      </g>
+    </g>
+    <path id="bubble" d="M8,0H202a8,8 0 0 1 8,8V28a8,8 0 0 1 -8,8H8a8,8 0 0 1 -8,-8V24L-14,20L0,14V8a8,8 0 0 1 8,-8Z" fill="#fff" stroke="#2b2f4a" stroke-width="1.5"/>
+    <rect id="new" width="34" height="30" fill="#f9c98b" stroke="#2b2f4a" stroke-width="1.5"/>
+    <rect id="gone" x="1" y="1" width="31" height="28" fill="none" stroke="#f08c2e" stroke-width="1.5" stroke-dasharray="4 3"/>
+  </defs>
+  <rect width="760" height="436" fill="#fff"/>
+
+  <g transform="translate(0,36)">
+    <path d="M205,66L156,97H254Z" fill="#d3e4f5" opacity=".6"/>
+    <use xlink:href="#row"/>
+    <rect x="150" y="96" width="110" height="38" rx="6" fill="none" stroke="#3b6fb5" stroke-width="3"/>
+    <use xlink:href="#new" x="120"/>
+    <text x="137" y="21" font-size="17" font-weight="bold" text-anchor="middle">1</text>
+    <text x="137" y="-9" font-size="15" font-style="italic" text-anchor="middle">z</text>
+    <use xlink:href="#gone" x="120" y="100"/>
+    <path d="M181,66Q142,68 138,35" fill="none" stroke="#2b2f4a" stroke-width="2" stroke-linecap="round"/>
+    <use xlink:href="#agent" x="205" y="69"/>
+    <circle cx="197" cy="67" r="2.8"/><circle cx="215" cy="67" r="2.8"/>
+    <path d="M199,79H211" stroke="#2b2f4a" stroke-width="2" stroke-linecap="round"/>
+    <use xlink:href="#bubble" x="256" y="46"/>
+    <text x="361" y="69" font-size="14" text-anchor="middle">What did I just say?</text>
+    <text x="512" y="12" font-size="16" font-weight="bold">Before</text>
+    <text x="512" y="38" font-size="14">Next digit on the paper: 1.</text>
+    <text x="512" y="58" font-size="14">Newest diary words: 1 1 0.</text>
+    <text x="512" y="78" font-size="14">At least two of them are 1,</text>
+    <text x="512" y="98" font-size="14">so the answer is 1.</text>
+  </g>
+
+  <g transform="translate(0,232)">
+    <use xlink:href="#row"/>
+    <use xlink:href="#gone" x="120"/>
+    <use xlink:href="#new" x="120" y="100"/>
+    <text x="137" y="121" font-size="17" font-weight="bold" text-anchor="middle">0</text>
+    <text x="128" y="150" font-size="15" font-style="italic" text-anchor="middle">z + f(q)</text>
+    <path d="M181,72Q140,70 137,88" fill="none" stroke="#2b2f4a" stroke-width="2" stroke-linecap="round"/>
+    <path d="M137,87V99" stroke="#f08c2e" stroke-width="4" stroke-linecap="round"/>
+    <use xlink:href="#agent" x="205" y="69"/>
+    <circle cx="194" cy="66" r="2.8"/><circle cx="212" cy="66" r="2.8"/>
+    <path d="M197,77Q205,85 213,77" fill="none" stroke="#2b2f4a" stroke-width="2" stroke-linecap="round"/>
+    <use xlink:href="#bubble" x="256" y="46"/>
+    <text x="361" y="69" font-size="14" text-anchor="middle">Dear diary: 0.</text>
+    <text x="512" y="12" font-size="16" font-weight="bold">After one step</text>
+    <text x="512" y="38" font-size="14">1 + 1 = 0 stands in front.</text>
+    <text x="512" y="58" font-size="14">The paper’s 1 is used up.</text>
+    <text x="512" y="78" font-size="14">Everything else stays.</text>
+  </g>
+
+  <text x="380" y="420" font-size="17" text-anchor="middle"><tspan font-style="italic">( z u ,  q v )</tspan>   becomes   <tspan font-style="italic">( u ,  (z + f(q)) q v )</tspan></text></svg>
