@@ -6,6 +6,10 @@ around it. If the points move a little, so does the centre. In which infinite gr
 "A little" means: if two sets are at distance `t` from each other, their centres are at distance at most `K t + K`, with one
 number `K` for all sets, small or huge. The centre need not lie in the set, and it need not respect the multiplication.
 
+**In one line: who can always meet in the middle?** *All finite sets can:* the plane, free groups, all hyperbolic groups. *Not even
+two points can:* the Heisenberg group and every other nilpotent group that is not abelian up to finite index. *All pairs can, but large
+sets cannot:* we know no such group. Groups that act properly and cocompactly on CAT(0) spaces can do it for pairs; for large sets we do not know. (Always with a middle that moves only a little when the points do.)
+
 ![Left: a closed path in the plane, one piece of it with the smallest upright box around it and the middle of the box. Right: the middles for all pieces of all lengths form a net that fills the closed path and ends in one point](centres-sweep-out-a-disc.svg)
 
 **The picture.** Take a closed path in a group with centres. For each point of the path take the piece of the path around it, and
@@ -86,6 +90,13 @@ is a homomorphism of `H x H` to `H`. The two factors commute, `H` does not. So t
 points. Which one it follows cannot change from place to place, because of a conservation law of Kleiner, Mueller and Xie. And by
 symmetry it can be neither.
 
+**All nilpotent groups** ([statement](../../research/nilpotent-groups-with-stable-midpoints-are-abelian.md),
+[proof](../../research/nilpotent-groups-with-stable-midpoints-are-abelian-proof.md)). The same is true for every nilpotent group that is
+not abelian up to finite index. A middle would split the group into two parts that commute, one that follows the first point and one
+that follows the second; and a group that cannot be split follows only one of them. So for nilpotent groups, and for the groups
+`Z^n x| Z^k`, there is nothing between yes and no: either all finite sets have stable centres, or not even two points have a stable
+middle.
+
 ## Four questions
 
 1. Does every group that acts properly and cocompactly on a CAT(0) space have centres?
@@ -95,6 +106,8 @@ symmetry it can be neither.
 3. Is every polycyclic group with centres abelian up to finite index? The octahedron needs that the points moved in the
    different directions commute.
 4. Is there a group in which every two points have a middle, but large sets have no centres with a common constant?
+   In a CAT(0) space the midpoint of two points moves at most as far as the points. So every group as in question 1 has stable
+   middles for pairs, and if the answer to question 1 is no, there is such a group.
 
 **Known before.** With the best constant, 1, these are the coarsely injective groups, and for them most of part 3 and part 4 are known.
 For mapping class groups Durham, Minsky and Sisto constructed centres for sets of at most `k` points, for every `k`.
