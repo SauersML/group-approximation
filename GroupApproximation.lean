@@ -6212,6 +6212,7 @@ import GroupApproximation.TwoTapes.Hotel.Paths
 import GroupApproximation.TwoTapes.Hotel.Rooms
 import GroupApproximation.TwoTapes.Hotel.Ten
 import GroupApproximation.TwoTapes.Hotel.Thirteen
+import GroupApproximation.TwoTapes.Hotel.Usual
 import GroupApproximation.TwoTapes.Hotel.View
 import GroupApproximation.TwoTapes.Hotel.WarmUp
 import GroupApproximation.TwoTapes.Hotel.Winner
@@ -6239,6 +6240,7 @@ import GroupApproximation.TwoTapes.Lamps.Signed
 import GroupApproximation.TwoTapes.Lamps.Smooth
 import GroupApproximation.TwoTapes.Lamps.Text
 import GroupApproximation.TwoTapes.Lamps.TwoGenerators
+import GroupApproximation.TwoTapes.Lamps.Usual
 import GroupApproximation.TwoTapes.Lamps.WarmUp
 import GroupApproximation.TwoTapes.LeaveCore
 import GroupApproximation.TwoTapes.LeaveOneOut
