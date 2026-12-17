@@ -4,9 +4,9 @@ on:
   push:
     branches: [main]
   schedule:
-    # Pushes are immediate.  The quarter-hour pass catches a transient push failure
+    # Pushes are immediate.  The hourly pass catches a transient push failure
     # or a branch-promotion race without waiting for the next repository edit.
-    - cron: '7,22,37,52 * * * *'
+    - cron: '22 * * * *'
   workflow_dispatch:
 
 # Collapse only redundant lightweight runs.  The full Prover promotion is not

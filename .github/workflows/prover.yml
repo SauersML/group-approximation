@@ -86,6 +86,14 @@ jobs:
   gate:
     name: Decide whether the exact proof tree needs verification
     runs-on: ubuntu-latest
+    # Of the pushes and hourly runs that wait here, only the newest stays: a newer one
+    # takes the place of the one that waits. The group belongs to this job alone and is
+    # free again when the job ends, so a run that computes is never in it. That is why
+    # it does not stand at the top, where a shared group once ended a computing run.
+    # Runs started by hand and pull requests are not in it.
+    concurrency:
+      group: ${{ (github.event_name == 'push' || github.event_name == 'schedule') && format('lean-prover-gate-{0}', github.ref) || format('lean-prover-gate-run-{0}', github.run_id) }}
+      cancel-in-progress: false
     permissions:
       contents: read
       # Listing in-flight runs for the same-SHA schedule dedupe below, and

@@ -49,7 +49,7 @@ on:
     workflows: ["Lean Prover CI"]
     types: [completed]
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '37 * * * *'
   workflow_dispatch:
 
 # One reaper at a time, and it must be allowed to FINISH.

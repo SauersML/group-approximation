@@ -16,7 +16,7 @@
 #      in-flight build finishes, and publish_pdf_commit.py's unchanged-source
 #      guard refuses its publish only if the tex has already moved on, so a
 #      stale build can never overwrite a newer PDF.
-#   2. A quarter-hour schedule rebuilds whenever the committed PDF's last
+#   2. An hourly schedule rebuilds whenever the committed PDF's last
 #      update predates the tex's last change.  Any build lost to a race, a
 #      refused publish, or runner starvation is therefore healed within
 #      about fifteen minutes of runners becoming available.
@@ -32,7 +32,7 @@ on:
       - 'non_mf_groups_exist.pdf'
   schedule:
     # Catch-up pass: rebuild only if the PDF is older than the tex.
-    - cron: '3,18,33,48 * * * *'
+    - cron: '3 * * * *'
   workflow_dispatch:
 
 concurrency:
