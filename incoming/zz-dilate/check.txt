@@ -1,2 +1,0 @@
-# zz-dilate, 2026-12-17 12:03: a measurement, not to be landed: how much several ways of one proof cost
-GroupApproximation.BooneHigman.Metabelian.SuslinR2IndDilateTest
