@@ -46,3 +46,13 @@ If the flow is uniquely ergodic, there is only one number `r(m)`. If it were not
 ## The remark on overtwisted structures
 
 On any closed three-manifold on which `w = i_X vol` is exact, the shell of Theorem 1 can be built. If `a` defines an overtwisted contact structure, the upper end is overtwisted, and the theorem of Fish and Hofer applies again. So a smooth minimal flow with exact `w`, such as the horocycle flow on `Sigma(2,3,7)`, is transverse to no overtwisted contact structure.
+
+## Flows that are transverse to no positive contact structure
+
+Give `S^3` its usual orientation. H. Geiges and K. Zehmisch, *Odd-symplectic forms via surgery and minimality in symplectic dynamics* (https://arxiv.org/abs/1711.08322, 2017), Theorem 1.4: there are infinitely many closed 2-forms `w` without zeros on `S^3` for which no compact symplectic four-manifold `(W,O)` has the boundary `S^3` with a positive contact structure `xi` minus `S^3`, such that `O` restricts to `w` on the second sphere and is positive on `xi`.
+
+Take such a `w` and the field `X` with `i_X vol = w`. Suppose that `X` is transverse to a positive contact structure, the kernel of `a`. Replacing `a` by `-a` does not change `a ^ da`, so we may take `a(X) > 0`. Then the shell of Theorem 1 is symplectic for every `R > 0`, it restricts to `w` at the lower end, and at the upper end
+
+    a ^ (w + R da) = a(X) vol + R a ^ da > 0,
+
+so the form is positive on the planes of `a`. This is a four-manifold of the excluded kind. So `X` is transverse to no positive contact structure. For negative ones the orientations do not fit together, and nothing follows.
