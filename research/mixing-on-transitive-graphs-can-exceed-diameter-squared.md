@@ -72,7 +72,9 @@ against it.
 **What stays open.** For all transitive graphs `t_mix` is at most a constant times `Delta D^2 log(4 |G|)`, by Theorem
 13.26 of the book and the usual bound of the mixing time by the relaxation time; and `log |G| <= D log Delta + 1`. So for
 bounded degree the largest possible mixing time lies, up to constants, between `D^2 log D` and `D^3`. Is
-`C Delta D^2 log D` always enough? We do not know: we have no result on it and no recorded attempt.
+`C D^2 log D` always enough for bounded degree, with a constant `C` that may depend on the degree? We do not know: we have
+no result on it and no recorded attempt. With one constant for all degrees `C Delta D^2 log D` is not enough: Jin's graphs
+have diameter at most 5, and `t_mix/Delta` tends to infinity for them.
 
 **Credit for the groups and the device.** The groups are not new. With its generators, `G_m` is the Cayley graph of the
 group called `Γ(h, 3, 2h)` by Jeremie Brieussel, *About the speed of random walks on solvable groups* (arXiv 1505.03294,

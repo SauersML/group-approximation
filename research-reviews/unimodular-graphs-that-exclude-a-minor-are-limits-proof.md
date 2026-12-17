@@ -8,7 +8,7 @@ AI review, by hand, 17 December 2026, by an agent that had no part in the proof.
 
 Files read, as they are on main (sha256):
 
-- `unimodular-graphs-that-exclude-a-minor-are-limits`: `13e150e7106757b7a88f4b430759573d2ca431f1eece17effebd3a5413a4f6d1`. The sentences on the two readings are mine; the rest is the author's text.
+- `unimodular-graphs-that-exclude-a-minor-are-limits`: `ca892c82b7cc1aa3691c0f8c013b7abb874c39e21b39c567e2ac79be81e0b8fe`. The sentences on the two readings are mine; the rest is the author's text.
 - `unimodular-graphs-that-exclude-a-minor-are-limits-proof`: `369bcab929c0efc4394b4bd0760c590dac245c09c379aa9d47a66e504427fa16`
 
 ## The four corrections

@@ -102,9 +102,11 @@ Brieussel and Zheng, Section 2 (second lamp group at the position `k_s`).
 
 ## Names and versions on main
 
-- `mixing-on-transitive-graphs-can-exceed-diameter-squared`: sha256 `c29b3e12594df990a4ddc1d7c0e2c1f468a6011c4f801aa5ee9f32ef54052d11`
+- `mixing-on-transitive-graphs-can-exceed-diameter-squared`: sha256 `2497d63022696bb6ab727827ee46d952c91e8a898b7539deaeec264f11954a58`
 - `transitive-mixing-can-exceed-diameter-squared-proof`: sha256 `27e487a583a0b34a76b35e4531c6c6d524949b9d77eab26b02759110c3d53b28`
 
 The hash of the claim page was renewed three times on 17 December 2026: after a change in the paragraph on the search for earlier work, after more exact credits in three sentences, and after the credit to J. Brieussel (arXiv 1505.03294) for the groups and for the idea of the two distant generators. This credit is now on the proof page as well, so its hash is new too. The theorem and the proof are the same. The reviewer has not seen these changes. Another AI agent compared the credit to Brieussel with Section 2.2 and the proof of Lemma 3.1 of that article: it is right.
 
 The claim page changed after this review: on 17 December 2026 it was corrected to say that Kaiwen Jin answered Question 8 first, and what the page adds is the case of bounded degree. The reviewer has not seen this change. The proof page is the same.
+
+Later the same day the last sentences of "What stays open" were corrected on the claim page: because of Jin's graphs only the case of bounded degree is open. The reviewer has not seen this change either.

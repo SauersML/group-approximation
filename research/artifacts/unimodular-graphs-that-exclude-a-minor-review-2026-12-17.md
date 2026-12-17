@@ -35,7 +35,7 @@ The same reader checked the changed parts, including the new proof about free pr
 
 ## Third reading, of the four corrections
 
-The same reader then checked these four corrections. They are right, except for one sentence in the proof of (Q2): it counted the changes between the two kinds of generators, but what counts is the number of balls through which a path runs. The conclusion was not affected. The sentence has been replaced by a wording that the reader checked. With it the reader accepts the text: proof page, sha256 `369bcab929c0efc4394b4bd0760c590dac245c09c379aa9d47a66e504427fa16`.
+The same reader then checked these four corrections. They are right, except for one sentence in the proof of (Q2): it counted the changes between the two kinds of generators, but what counts is the number of balls through which a path runs. The conclusion was not affected. The sentence has been replaced by a wording that the reader checked. With it the reader found all the corrected places right; the rest was read in the first reading and only looked over this time. The proof page with this sentence has sha256 `369bcab929c0efc4394b4bd0760c590dac245c09c379aa9d47a66e504427fa16`; the reader has not opened that final file.
 
 A second reader has read the whole text: `research-reviews/unimodular-graphs-that-exclude-a-minor-are-limits-proof.md`.
 
