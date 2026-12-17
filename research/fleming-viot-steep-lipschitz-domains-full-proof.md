@@ -11,8 +11,6 @@ This is the full proof of the theorem on the page `fleming-viot-particles-in-ste
 outline, what was known, and what we tried. In the text below `c` and `C` change from line to line. AI agents wrote
 this text, and no human expert has read it.
 
-**Status (2026-12-17).** Two steps in section 5 are being repaired; we expect no change of the theorem. Step 2 uses a theorem of Cioranescu and Murat for more than its statement gives, as we know it from a restatement (arXiv:2208.04557). Step 3 needs that, with a fixed positive chance, all particles pick the same one before any line of ancestors has moved by 1, and the page does not show this. Repairs of both are written and are being read. The reviews were written before these two points were found.
-
 **The process.** N particles move as independent Brownian motions in a domain D of R^d. A particle that hits the boundary dies and
 is reborn at once at the place of one of the other N-1 particles, chosen uniformly. τ_∞ = limit of the times of death. With
 soft killing at rate k the deaths come at rate k(place) instead. FV = this process.
@@ -26,7 +24,7 @@ second proof that does not use their paper. This page is the step from Lemma 1 t
 **Theorem.** Let N ≥ 3 and d ≥ 3. Then there is a bounded connected Lipschitz domain D in R^d
 in which τ_∞ < ∞ with positive probability, from every start.
 
-**What is quoted.** Lemma 1, and in section 5 the theorem of Cioranescu and Murat on domains with many small holes, used with slowly varying radii. Nothing else beyond textbook probability.
+**What is quoted.** Lemma 1. Nothing else beyond textbook probability and analysis. Section 5 has a proof of the fact on many small holes that is needed there (Lemma A); the method is that of D. Cioranescu and F. Murat, *A strange term coming from nowhere* (Topics in the Mathematical Modelling of Composite Materials, Birkhäuser 1997, pages 45-93).
 Lin and Lu also build, for each N ≥ 3, a bounded domain in R^3 in which τ_∞ < ∞ with positive probability: a ball without infinitely many small
 balls that shrink to one boundary point. A bounded Lipschitz domain has only finitely many boundary components, so theirs is not one.
 The construction below is a different one.
@@ -40,7 +38,7 @@ c, C: constants that depend on N, m and the fixed tubes, NOT on Λ, A.
 Powers: "Λ^C" with C not depending on the exponent of A. A = Λ^(C0), C0 chosen last.
 "Line" = ancestral line. "Frozen" = cross-section does not depend on y.
 
-**The main constants, in the order in which they are chosen.** Each depends only on those above it. (Auxiliary ones are introduced where they are used: K1 and M' in section 2, before T; C_A in section 0, after A; c1 and c2 in section 6.)
+**The main constants, in the order in which they are chosen.** Each depends only on those above it. (Auxiliary ones are introduced where they are used: K1 and M' in section 2, before T; s0, and then n, t0, L and η of section 5 (not the η of section 1), before h; C_A in section 0, after A; c1 and c2 in section 6.)
 
 | constant | choice | where |
 |---|---|---|
@@ -297,26 +295,62 @@ in E_1 for a time >> Λ^C, so it sits at ρ Λ ≤ Λ/ρ: l ≤ ρ. No height re
 A/ρ - Λ^C, except with probability e^(-Λ^c), and max s never passes Λ/(2 ρ^3), except with probability e^(-c Λ) (section 3).
 
 ## 5. The tubes (Lemma 2)
+**Lemma A (small holes act like a medium that kills).** Let 𝕋 be the torus R^m/(LZ)^m, let k > 0 be a C^1 function on 𝕋, and let h = L/n. Around each mesh point c in hZ^m put the closed ball B_c of
+radius a_c, where log(1/a_c) = π/(k(c)h^2) for m = 2 and (1/2)(m-2) ω a_c^(m-2) = k(c) h^m for m ≥ 3, ω the area of the unit sphere; h is so small that a_c < h/4. Let P^h_t be the semigroup of Brownian motion killed at the balls
+(P^h_t f = 0 on the balls), and P_t the one of Brownian motion killed at the rate k. Then P^h_t f -> P_t f in L^2(𝕋) as h -> 0, uniformly for t in compact subsets of (0,∞) and f in compact subsets of L^2(𝕋).
+
+*Proof.* The method is that of Cioranescu and Murat. Let V_h be the set of v in H^1(𝕋) with v = 0 on all balls.
+(A1) Let w = 0 on the balls, w = 1 outside all B(c,h/4), and between a_c and h/4 let w be the radial harmonic function with these boundary values. For v in V_h, integration by parts on the shells gives
+(1/2) ∫ ∇w.∇v = ∫ v dλ_h, where λ_h has on each sphere |x-c| = h/4 a uniform mass m_c. For m = 2, m_c = π/log(h/(4a_c)); for m ≥ 3, m_c = (1/2)(m-2) ω / (a_c^(2-m) - (h/4)^(2-m)). In both cases
+m_c = k(c) h^m (1+o(1)), uniformly in c.
+(A2) 0 ≤ w ≤ 1; ∫ |∇w|^2 = 2 Σ m_c ≤ C, by (A1) with v = w; and ∫ (1-w)^2 ≤ ∫ (1-w) ≤ C h^2, since in one cell ∫ (1-w) ≤ C h^2 m_c. So w -> 1 in L^2 and ∇w -> 0 weakly in L^2.
+(A3) Let Q be the unit cube with centre 0, σ the uniform probability on the sphere of radius 1/4, and φ_1 in H^1(Q) a solution of Δφ_1 = σ - 1 with zero normal derivative on the boundary of Q. Scaled to the cells Q_c of side h,
+its gradient gives, for v in H^1(𝕋), | ∫ v dλ_h - Σ_c m_c h^(-m) ∫_(Q_c) v | ≤ C h ||∇v||.
+(A4) Hence, if v_h -> v weakly in H^1(𝕋), then ∫ v_h dλ_h -> ∫ k v, because v_h -> v in L^2 and Σ m_c h^(-m) 1_(Q_c) -> k uniformly.
+
+*Resolvents.* Let f be in L^2(𝕋), and let u_h in V_h solve ∫ u_h v + (1/2) ∫ ∇u_h.∇v = ∫ f v for all v in V_h. Then u_h is bounded in H^1(𝕋); take a subsequence with u_h -> u weakly in H^1 and strongly in L^2. For smooth φ
+put v = wφ. Then ∫ u_h wφ -> ∫ uφ and ∫ f wφ -> ∫ fφ, and
+(1/2) ∫ ∇u_h.∇(wφ) = (1/2) ∫ w ∇u_h.∇φ + ∫ φ u_h dλ_h - (1/2) ∫ u_h ∇φ.∇w,
+by (A1) for φ u_h, which is in V_h. The three terms tend to (1/2) ∫ ∇u.∇φ, to ∫ k φ u by (A4), and to 0. So ∫ uφ + (1/2) ∫ ∇u.∇φ + ∫ k u φ = ∫ fφ for all smooth φ. This has only one solution, so the whole sequence
+converges: R_h f -> R f in L^2(𝕋), where R_h f = u_h (it is 0 on the balls) and R = (1 - Δ/2 + k)^(-1).
+
+*Semigroups.* R_h and R are self-adjoint with spectrum in [0,1]. Let G_t(r) = exp(-t(1/r - 1)) for 0 < r ≤ 1 and G_t(0) = 0. This is continuous on [0,1] for t > 0, and P^h_t = G_t(R_h), P_t = G_t(R). By induction
+R_h^j f -> R^j f for j ≥ 1. Approximate G_t uniformly by polynomials without constant term; so G_t(R_h) f -> G_t(R) f. For t in a compact subset of (0,∞) the G_t form a compact set in C[0,1], and all operators are
+contractions; this gives both uniformities. ∎
+
+**(A5) The chance to be hit early.** Let x be at distance ≥ η h from all centres. Then, for the periodic medium in R^m, P_x(hit a ball before time t) ≤ e(h,η) + C (t + h^2), where e(h,η) = C h^2 log(1/η) for m = 2 and C h^2 η^(2-m) for m ≥ 3.
+*Proof.* Let A_t be the additive functional of λ_h. By (A1), w(X_t) + A_t is a martingale until the first hit, where w = 0. As w ≤ 1, the chance is at most 1 - w(x) + E_x A_t, and 1 - w(x) ≤ e(h,η). For times s ≥ h^2 the Gaussian density averages λ_h
+over the cells, which gives at most C t. For times s ≤ h^2 only the nearest spheres count, and they give at most C h^m h^(2-m) = C h^2. ∎
+
 **Soft to hard.** Mesh h, which divides the periods of k_out and k_in, balls of radius a_c around the mesh points c with capacity per cell k(c)h^m
-(m = 2: log(1/a) = pi/(k h^2)), k = k_out or k_in, functions of s only. Same centres, k_in ≥ k_out: nested.
+as in Lemma A, k = k_out or k_in, functions of s only. Same centres, k_in ≥ k_out: nested.
 Claim: speed_h -> speed as h -> 0.
 1. Uniformly in the start and in h: after time sqrt(h) all particles are at distance ≥ η h from the centres, with
    probability -> 1 (h -> 0, then η -> 0). Let S = sum_i ( |z_i - c_i|^2 - a_(c_i)^2 ), c_i = nearest centre, cut off
    smoothly at distance h/3. A victim contributes 0 and a donor something ≥ 0, so a death never lowers S, also with
    several centres. While all |z_i - c_i| < η h, S has drift mN and stays below N η^2 h^2, so by optional stopping
    P(this lasts for a time t) ≤ C η^2 h^2 / t: by time h^2 somebody is at distance ≥ η h. It then survives for a time sqrt(h)
-   with probability -> 1 (small capacity). Every other particle near a centre dies or leaves within ~h^2, and
+   with probability -> 1, by (A5) with t = sqrt(h). Every other particle near a centre dies or leaves within ~h^2, and
    each death picks the far one with probability 1/(N-1).
-2. From points at distance ≥ η h the killed semigroup converges uniformly to the soft one (short time: no death;
-   replace the law at a small time t0 by the free Gaussian; for starts in one cell these form a compact set in L^2, and
-   strong L^2 convergence, Cioranescu-Murat, is uniform on compact sets). For m = 2 the chance to die before t0 is at most
-   about k h^2 log(1/η)/pi (own ball) + k t0 (the others). The place where the victim dies is
-   irrelevant, so the whole record of deaths up to time T converges in law.
+2. From points at distance ≥ η h the process converges in law to the soft one: the whole record of deaths up to a fixed time T, with the places of the survivors, and the places of all particles at time T.
+   *One particle.* Let p^h_t(z,.) be the density at time t of a living particle that started at z, and p_t the one of the soft process; γ_z is the free Gaussian density at a small time t0.
+   By (A5) the particle dies before time 2 t0 with probability at most e(h,η) + C (t0 + h^2). So p^h_(t0)(z,.) differs from γ_z in L^1 by at most this, and p_(t0)(z,.) by at most (max k) t0. The torus: each particle has its own, between two deaths
+   only. There its path is Brownian, so it moves by L/2 before time T with probability at most C e^(-c L^2/T), for all h and all starts. The side L is a multiple of the period of k; it depends on T and the error, not on h. So the medium on 𝕋 lifts to
+   the periodic one, and the torus only serves to read the displacement. The starts can be shifted by periods of k, for each particle separately and again after each death, into one period cell of k. There the γ_z form a compact set in L^2(𝕋). Lemma A gives
+   P^h_(t-t0) γ_z -> P_(t-t0) γ_z in L^2(𝕋), so in L^1(𝕋), uniformly for t in [2 t0, T] and in z; and t -> P_(t-t0) γ_z is continuous in L^1. Hence p^h_t(z,.) and p_t(z,.) differ in L^1 by at most e(h,η) + C t0 + o(1), uniformly for t in [2 t0, T] and in z.
+   *The first death.* So the survival functions S^h come uniformly close to S on [0,T], and S is continuous. Until the first death the particles are independent. So the mean of φ(τ) ∏_(j≠i) ψ_j(Z_j(τ)) on "i dies first, at
+   time τ" is -∫ φ(t) ∏_(j≠i) ( ∫ p^h_t(z_j,.) ψ_j ) dS^h_i(t), for continuous φ and ψ_j. It comes close to the same expression for the soft process, since the products do so uniformly for t ≥ 2 t0, the limit is a continuous function of t, and
+   dS^h_i is close to dS_i weakly. The same holds for "nobody dies before T" and the places at time T. The place where the victim dies does not enter, two deaths never coincide, and the donor is chosen uniformly in both processes.
+   *All deaths.* The balls of radius η h fill a share C η^m of the space, evenly spread, and p^h_t is at most the free density. So for h -> 0 each survivor of this death is in one of them with probability at most C η^m + o(1), and otherwise
+   the next stage starts well. The law of the soft process depends continuously on the start. So each stage adds an error of at most C t0 + C η^m + o(1) for h -> 0, with C not depending on t0 or η. The order: for a given error choose n so that the soft process has
+   more than n deaths before T with small probability, then t0, L and η, and last h -> 0.
 3. G and M hold with constants not depending on h. An attempt now runs for the time sqrt(h) first; by 1. all are then at
-   distance ≥ η h from the centres and lines have moved o(1), with probability -> 1. Then it runs for one unit of time, in which with
-   probability ≥ c all labels but one die exactly once and pick that one. It is broken off (failure) when a line has moved by 1.
+   distance ≥ η h from the centres and lines have moved o(1), with probability -> 1. Then it runs for a short time s0. It succeeds if in this time all labels but one die exactly once and pick that one, and no driving Brownian motion moves by
+   more than 1/(4N). In the soft process the first event has probability ≥ c s0^(N-1), so by 2. it has probability ≥ (c/2) s0^(N-1) for small h, from every such start. On it there are at most 2N driving motions, two for each label, and each of them
+   moves by more than 1/(4N) in time s0 with probability ≤ C e^(-c/s0) only. So for s0 small an attempt succeeds with probability ≥ (c/4) s0^(N-1). Fix such an s0, then let h be small. On success every line has at most two pieces after the time
+   sqrt(h), so it has moved by less than 1. An attempt is broken off (failure) when a line has moved by 1.
    So the number of attempts is geometric and each moves lines by ≤ 1. Hence the periodic processes are uniformly
-   ergodic, uniformly in h, and T speed_h = stationary mean displacement -> T speed. Fix h.
+   ergodic, uniformly in h (from two starts the laws after a gathering are close in L^1 to the soft ones, so they overlap as those do), and T speed_h = stationary mean displacement -> T speed. Fix h.
 
 **Side wall.** Cylinder |z'| < W, balls near the wall removed. Speed_(h,W) -> speed_h as W -> ∞: the mesh is symmetric
 under z_i' -> -z_i', so the lateral position is a martingale up to bounded terms away from the wall. Near the wall
