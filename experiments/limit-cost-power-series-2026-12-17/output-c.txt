@@ -1,0 +1,192 @@
+x_1                      const 0       +18 -1 first+ {1: 1} 1 first- {1: 4, 2: 1} -305110929209/380936908800000
+tail sum_{i>=1} y_i      const 0       +15 -14 first+ {1: 1} 1 first- {1: 2} -13/12
+sum_{i<=1} y_i           const 0       +18 -1 first+ {1: 1} 1 first- {1: 4, 2: 1} -305110929209/380936908800000
+b_1                      const 2       +5 -12 first+ {1: 3} 641/102060 first- {1: 1} -1/6
+r_1                      const 1/2     +13 -5 first+ {1: 1} 1/24 first- {1: 3} -4183/3265920
+m_1 = l x b              const 0       +13 -6 first+ {1: 1} 2 first- {1: 1, 2: 2} -383/12150
+x_1 b^2                  const 0       +11 -8 first+ {1: 1} 4 first- {1: 3} -1/216
+x_2                      const 0       +10 -10 first+ {2: 1} 1 first- {1: 2} -3/4
+tail sum_{i>=2} y_i      const 0       +14 -14 first+ {2: 1} 2 first- {1: 2} -3/2
+sum_{i<=2} y_i           const 0       +14 -10 first+ {1: 1} 1 first- {1: 2} -13/12
+b_2                      const 1       +5 -5 first+ {1: 2} 529/29160 first- {1: 1} -4/27
+r_2                      const 1       +9 -2 first+ {1: 1} 4/27 first- {1: 3} -170893/36741600
+m_2 = l x b              const 0       +10 -10 first+ {2: 1} 1 first- {1: 2} -3/4
+x_2 b^2                  const 0       +11 -9 first+ {2: 1} 1 first- {1: 2} -3/4
+x_3                      const 0       +11 -6 first+ {3: 1} 1 first- {1: 1, 2: 1} -7/3
+tail sum_{i>=3} y_i      const 0       +13 -13 first+ {3: 1} 3 first- {1: 1, 2: 1} -7
+sum_{i<=3} y_i           const 0       +18 -8 first+ {1: 1} 1 first- {1: 2} -13/12
+b_3                      const 2/3     +2 -4 first+ {1: 2} 17/640 first- {1: 1} -1/8
+r_3                      const 3/2     +4 -2 first+ {1: 1} 9/32 first- {1: 2} -9/1280
+m_3 = l x b              const 0       +11 -6 first+ {3: 1} 2/3 first- {1: 1, 2: 1} -14/9
+x_3 b^2                  const 0       +11 -6 first+ {3: 1} 4/9 first- {1: 1, 2: 1} -28/27
+x_4                      const 0       +8 -10 first+ {4: 1} 1 first- {2: 2} -3/2
+tail sum_{i>=4} y_i      const 0       +10 -13 first+ {4: 1} 4 first- {2: 2} -6
+sum_{i<=4} y_i           const 0       +15 -12 first+ {1: 1} 1 first- {1: 2} -13/12
+b_4                      const 1/2     +1 -2 first+ {1: 2} 93/3125 first- {1: 1} -8/75
+r_4                      const 2       +2 -1 first+ {1: 1} 32/75 first- {1: 2} -788/28125
+m_4 = l x b              const 0       +8 -10 first+ {4: 1} 1/2 first- {2: 2} -3/4
+x_4 b^2                  const 0       +8 -10 first+ {4: 1} 1/4 first- {2: 2} -3/8
+x_5                      const 0       +8 -6 first+ {5: 1} 1 first- {2: 1, 3: 1} -19/5
+tail sum_{i>=5} y_i      const 0       +9 -9 first+ {5: 1} 5 first- {2: 1, 3: 1} -19
+sum_{i<=5} y_i           const 0       +16 -12 first+ {1: 1} 1 first- {1: 2} -13/12
+b_5                      const 2/5     +0 -1 first+ - first- {1: 1} -5/54
+r_5                      const 5/2     +1 -0 first+ {1: 1} 125/216 first- -
+m_5 = l x b              const 0       +8 -6 first+ {5: 1} 2/5 first- {2: 1, 3: 1} -38/25
+x_5 b^2                  const 0       +8 -6 first+ {5: 1} 4/25 first- {2: 1, 3: 1} -76/125
+sum y/i^2                const 0       +20 -9 first+ {1: 1} 1 first- {1: 3} -1/72
+sum y/i                  const 0       +15 -14 first+ {1: 1} 1 first- {1: 2} -1/3
+theta 1 1                const 3       +2 -9 first+ {1: 3} 1105961/110224800 first- {1: 1} -5/27
+Q 1 1                    const 1       +6 -5 first+ {1: 1} 2/9 first- {1: 2} -1897/14580
+Q r_i r_j 1 1            const 1/4     +5 -6 first+ {1: 1} 7/72 first- {1: 2} -4213/233280
+sigma 1 1                const 0       +8 -3 first+ {1: 1} 7/108 first- {1: 2} -61/19440
+b_k/b_i 2 1              const 1/2     +6 -5 first+ {1: 2} 743/116640 first- {1: 1} -7/216
+b_i-b_k 1 2              const 1       +6 -5 first+ {2: 1} 1/54 first- {1: 1} -1/54
+theta 1 2                const 7/3     +1 -5 first+ {1: 3} 5013261151/440899200000 first- {1: 1} -41/216
+Q 1 2                    const 4/9     +4 -2 first+ {1: 1} 25/324 first- {1: 2} -781/8748
+Q r_i r_j 1 2            const 2/9     +4 -2 first+ {1: 1} 175/1944 first- {1: 2} -10699/349920
+sigma 1 2                const 0       +3 -3 first+ {1: 1} 79/864 first- {1: 2} -4451/311040
+b_k/b_i 3 1              const 1/3     +2 -4 first+ {1: 2} 359/34560 first- {1: 1} -5/144
+b_i-b_k 1 3              const 4/3     +3 -3 first+ {2: 1} 8/675 first- {1: 1} -1/24
+theta 1 3                const 13/6    +0 -3 first+ - first- {1: 1} -37/200
+Q 1 3                    const 1/4     +2 -1 first+ {1: 1} 19/600 first- {1: 2} -210421/3600000
+Q r_i r_j 1 3            const 3/16    +2 -1 first+ {1: 1} 477/6400 first- {1: 2} -653809/19200000
+sigma 1 3                const 0       +2 -1 first+ {1: 1} 83/800 first- {1: 2} -19567/800000
+b_k/b_i 4 1              const 1/4     +1 -2 first+ {1: 2} 7303/600000 first- {1: 1} -13/400
+b_i-b_k 1 4              const 3/2     +0 -2 first+ - first- {1: 1} -3/50
+theta 2 2                const 3/2     +1 -2 first+ {1: 2} 59437/9112500 first- {1: 1} -128/675
+Q 2 2                    const 1/4     +2 -1 first+ {1: 1} 16/675 first- {1: 2} -555259/9112500
+Q r_i r_j 2 2            const 1/4     +2 -1 first+ {1: 1} 22/225 first- {1: 2} -1695661/36450000
+sigma 2 2                const 0       +2 -1 first+ {1: 1} 88/675 first- {1: 2} -108229/3037500
+b_k/b_i 4 2              const 1/2     +1 -2 first+ {1: 2} 192709/12150000 first- {1: 1} -22/675
+b_i-b_k 2 4              const 1/2     +0 -3 first+ - first- {1: 1} -28/675
+theta 2 3                const 19/15   +0 -1 first+ - first- {1: 1} -13/72
+Q 2 3                    const 4/25    +1 -0 first+ {1: 1} 1/180 first- -
+Q r_i r_j 2 3            const 6/25    +1 -0 first+ {1: 1} 4/45 first- -
+sigma 2 3                const 0       +1 -0 first+ {1: 1} 43/288 first- -
+b_k/b_i 5 2              const 2/5     +0 -1 first+ - first- {1: 1} -1/30
+b_i-b_k 2 5              const 3/5     +0 -1 first+ - first- {1: 1} -1/18
+theta 3 3                const 1       +0 -0 first+ - first- -
+Q 3 3                    const 1/9     +0 -0 first+ - first- -
+Q r_i r_j 3 3            const 1/4     +0 -0 first+ - first- -
+sigma 3 3                const 0       +0 -0 first+ - first- -
+b_k/b_i 6 3              const 1/2     +0 -0 first+ - first- -
+b_i-b_k 3 6              const 1/3     +0 -0 first+ - first- -
+c_1(x)                   const 0       +10 -9 first+ {1: 1} 1 first- {1: 2} -5/12
+sum_{i<=1} i c_i(x)      const 0       +10 -9 first+ {1: 1} 1 first- {1: 2} -5/12
+sum_{i>=1} i c_i(x)      const 0       +29 -0 first+ {1: 1} 1 first- -
+c_2(x)                   const 0       +10 -10 first+ {2: 1} 1 first- {1: 1, 2: 1} -32/27
+sum_{i<=2} i c_i(x)      const 0       +11 -13 first+ {1: 1} 1 first- {1: 1, 2: 1} -71/27
+sum_{i>=2} i c_i(x)      const 0       +28 -0 first+ {2: 1} 2 first- -
+c_3(x)                   const 0       +8 -9 first+ {3: 1} 1 first- {1: 1, 3: 1} -33/16
+sum_{i<=3} i c_i(x)      const 0       +12 -14 first+ {1: 1} 1 first- {2: 2} -5/3
+sum_{i>=3} i c_i(x)      const 0       +26 -0 first+ {3: 1} 3 first- -
+c_4(x)                   const 0       +9 -9 first+ {4: 1} 1 first- {1: 1, 4: 1} -224/75
+sum_{i<=4} i c_i(x)      const 0       +16 -11 first+ {1: 1} 1 first- {2: 1, 3: 1} -149/25
+sum_{i>=4} i c_i(x)      const 0       +22 -1 first+ {4: 1} 4 first- {1: 5} -2260513/1036800
+c_5(x)                   const 0       +7 -7 first+ {5: 1} 1 first- {1: 1, 5: 1} -425/108
+sum_{i<=5} i c_i(x)      const 0       +18 -10 first+ {1: 1} 1 first- {3: 2} -15/4
+sum_{i>=5} i c_i(x)      const 0       +14 -4 first+ {5: 1} 5 first- {1: 2, 4: 1} -6367/2700
+sum c_i(x)               const 0       +29 -0 first+ {1: 1} 1 first- -
+sum c_i(x)/i             const 0       +6 -23 first+ {1: 1} 1 first- {1: 2} -1/24
+c_1 on x_1^n: ['1', '-5/12', '79/864', '-3589/408240', '416930057/253957939200', '1191131678083/3990767616000000']
+x_1 on c_1^n: ['1', '5/12', '53/864', '6073/1088640', '1241281/253957939200', '5232382148821/41903059968000000']
+
+real	0m0.162s
+user	0m0.156s
+sys	0m0.006s
+x_1                      const 0       +48 -19 first+ {1: 1} 1 first- {1: 4, 2: 1} -305110929209/380936908800000
+tail sum_{i>=1} y_i      const 0       +49 -47 first+ {1: 1} 1 first- {1: 2} -13/12
+sum_{i<=1} y_i           const 0       +48 -19 first+ {1: 1} 1 first- {1: 4, 2: 1} -305110929209/380936908800000
+b_1                      const 2       +25 -40 first+ {1: 3} 641/102060 first- {1: 1} -1/6
+r_1                      const 1/2     +41 -25 first+ {1: 1} 1/24 first- {1: 3} -4183/3265920
+m_1 = l x b              const 0       +36 -31 first+ {1: 1} 2 first- {1: 1, 2: 2} -383/12150
+x_1 b^2                  const 0       +34 -33 first+ {1: 1} 4 first- {1: 3} -1/216
+x_2                      const 0       +37 -34 first+ {2: 1} 1 first- {1: 2} -3/4
+tail sum_{i>=2} y_i      const 0       +48 -47 first+ {2: 1} 2 first- {1: 2} -3/2
+sum_{i<=2} y_i           const 0       +46 -36 first+ {1: 1} 1 first- {1: 2} -13/12
+b_2                      const 1       +19 -24 first+ {1: 2} 529/29160 first- {1: 1} -4/27
+r_2                      const 1       +28 -16 first+ {1: 1} 4/27 first- {1: 3} -170893/36741600
+m_2 = l x b              const 0       +36 -35 first+ {2: 1} 1 first- {1: 2} -3/4
+x_2 b^2                  const 0       +37 -34 first+ {2: 1} 1 first- {1: 2} -3/4
+x_3                      const 0       +41 -25 first+ {3: 1} 1 first- {1: 1, 2: 1} -7/3
+tail sum_{i>=3} y_i      const 0       +47 -46 first+ {3: 1} 3 first- {1: 1, 2: 1} -7
+sum_{i<=3} y_i           const 0       +57 -31 first+ {1: 1} 1 first- {1: 2} -13/12
+b_3                      const 2/3     +16 -12 first+ {1: 2} 17/640 first- {1: 1} -1/8
+r_3                      const 3/2     +19 -10 first+ {1: 1} 9/32 first- {1: 2} -9/1280
+m_3 = l x b              const 0       +41 -25 first+ {3: 1} 2/3 first- {1: 1, 2: 1} -14/9
+x_3 b^2                  const 0       +41 -25 first+ {3: 1} 4/9 first- {1: 1, 2: 1} -28/27
+x_4                      const 0       +29 -36 first+ {4: 1} 1 first- {2: 2} -3/2
+tail sum_{i>=4} y_i      const 0       +44 -46 first+ {4: 1} 4 first- {2: 2} -6
+sum_{i<=4} y_i           const 0       +48 -43 first+ {1: 1} 1 first- {1: 2} -13/12
+b_4                      const 1/2     +8 -10 first+ {1: 2} 93/3125 first- {1: 1} -8/75
+r_4                      const 2       +11 -7 first+ {1: 1} 32/75 first- {1: 2} -788/28125
+m_4 = l x b              const 0       +28 -37 first+ {4: 1} 1/2 first- {2: 2} -3/4
+x_4 b^2                  const 0       +30 -35 first+ {4: 1} 1/4 first- {2: 2} -3/8
+x_5                      const 0       +34 -28 first+ {5: 1} 1 first- {2: 1, 3: 1} -19/5
+tail sum_{i>=5} y_i      const 0       +43 -42 first+ {5: 1} 5 first- {2: 1, 3: 1} -19
+sum_{i<=5} y_i           const 0       +53 -39 first+ {1: 1} 1 first- {1: 2} -13/12
+b_5                      const 2/5     +5 -6 first+ {1: 2} 1090/35721 first- {1: 1} -5/54
+r_5                      const 5/2     +6 -5 first+ {1: 1} 125/216 first- {1: 2} -21625/381024
+m_5 = l x b              const 0       +34 -28 first+ {5: 1} 2/5 first- {2: 1, 3: 1} -38/25
+x_5 b^2                  const 0       +34 -28 first+ {5: 1} 4/25 first- {2: 1, 3: 1} -76/125
+sum y/i^2                const 0       +56 -40 first+ {1: 1} 1 first- {1: 3} -1/72
+sum y/i                  const 0       +49 -47 first+ {1: 1} 1 first- {1: 2} -1/3
+theta 1 1                const 3       +16 -28 first+ {1: 3} 1105961/110224800 first- {1: 1} -5/27
+Q 1 1                    const 1       +18 -26 first+ {1: 1} 2/9 first- {1: 2} -1897/14580
+Q r_i r_j 1 1            const 1/4     +24 -20 first+ {1: 1} 7/72 first- {1: 2} -4213/233280
+sigma 1 1                const 0       +27 -17 first+ {1: 1} 7/108 first- {1: 2} -61/19440
+b_k/b_i 2 1              const 1/2     +20 -24 first+ {1: 2} 743/116640 first- {1: 1} -7/216
+b_i-b_k 1 2              const 1       +17 -27 first+ {2: 1} 1/54 first- {1: 1} -1/54
+theta 1 2                const 7/3     +9 -20 first+ {1: 3} 5013261151/440899200000 first- {1: 1} -41/216
+Q 1 2                    const 4/9     +15 -14 first+ {1: 1} 25/324 first- {1: 2} -781/8748
+Q r_i r_j 1 2            const 2/9     +13 -16 first+ {1: 1} 175/1944 first- {1: 2} -10699/349920
+sigma 1 2                const 0       +18 -11 first+ {1: 1} 79/864 first- {1: 2} -4451/311040
+b_k/b_i 3 1              const 1/3     +17 -12 first+ {1: 2} 359/34560 first- {1: 1} -5/144
+b_i-b_k 1 3              const 4/3     +16 -13 first+ {2: 1} 8/675 first- {1: 1} -1/24
+theta 1 3                const 13/6    +5 -13 first+ {1: 3} 465297347/45360000000 first- {1: 1} -37/200
+Q 1 3                    const 1/4     +9 -9 first+ {1: 1} 19/600 first- {1: 2} -210421/3600000
+Q r_i r_j 1 3            const 3/16    +10 -8 first+ {1: 1} 477/6400 first- {1: 2} -653809/19200000
+sigma 1 3                const 0       +8 -10 first+ {1: 1} 83/800 first- {1: 2} -19567/800000
+b_k/b_i 4 1              const 1/4     +7 -11 first+ {1: 2} 7303/600000 first- {1: 1} -13/400
+b_i-b_k 1 4              const 3/2     +7 -10 first+ {3: 1} 15/392 first- {1: 1} -3/50
+theta 2 2                const 3/2     +6 -12 first+ {1: 2} 59437/9112500 first- {1: 1} -128/675
+Q 2 2                    const 1/4     +9 -9 first+ {1: 1} 16/675 first- {1: 2} -555259/9112500
+Q r_i r_j 2 2            const 1/4     +10 -8 first+ {1: 1} 22/225 first- {1: 2} -1695661/36450000
+sigma 2 2                const 0       +8 -10 first+ {1: 1} 88/675 first- {1: 2} -108229/3037500
+b_k/b_i 4 2              const 1/2     +8 -10 first+ {1: 2} 192709/12150000 first- {1: 1} -22/675
+b_i-b_k 2 4              const 1/2     +8 -10 first+ {3: 1} 4/1225 first- {1: 1} -28/675
+theta 2 3                const 19/15   +3 -8 first+ {1: 2} 108131/7620480 first- {1: 1} -13/72
+Q 2 3                    const 4/25    +6 -5 first+ {1: 1} 1/180 first- {1: 2} -2327581/57153600
+Q r_i r_j 2 3            const 6/25    +6 -5 first+ {1: 1} 4/45 first- {1: 2} -2468807/47628000
+sigma 2 3                const 0       +7 -4 first+ {1: 1} 43/288 first- {1: 2} -271951/5080320
+b_k/b_i 5 2              const 2/5     +5 -6 first+ {1: 2} 7271/396900 first- {1: 1} -1/30
+b_i-b_k 2 5              const 3/5     +3 -8 first+ {1: 3} 8332987489/705732652800 first- {1: 1} -1/18
+theta 3 3                const 1       +3 -3 first+ {1: 2} 17667/768320 first- {1: 1} -33/196
+Q 3 3                    const 1/9     +3 -3 first+ {2: 1} 11/300 first- {1: 1} -1/294
+Q r_i r_j 3 3            const 1/4     +4 -2 first+ {1: 1} 135/1568 first- {1: 2} -723519/12293120
+sigma 3 3                const 0       +4 -2 first+ {1: 1} 135/784 first- {1: 2} -118611/1536640
+b_k/b_i 6 3              const 1/2     +2 -4 first+ {1: 2} 61137/3073280 first- {1: 1} -45/1568
+b_i-b_k 3 6              const 1/3     +1 -5 first+ {1: 3} 605589833119/71154115200000 first- {1: 1} -17/392
+c_1(x)                   const 0       +52 -15 first+ {1: 1} 1 first- {1: 2} -5/12
+sum_{i<=1} i c_i(x)      const 0       +52 -15 first+ {1: 1} 1 first- {1: 2} -5/12
+sum_{i>=1} i c_i(x)      const 0       +96 -0 first+ {1: 1} 1 first- -
+c_2(x)                   const 0       +36 -35 first+ {2: 1} 1 first- {1: 1, 2: 1} -32/27
+sum_{i<=2} i c_i(x)      const 0       +41 -41 first+ {1: 1} 1 first- {1: 1, 2: 1} -71/27
+sum_{i>=2} i c_i(x)      const 0       +95 -0 first+ {2: 1} 2 first- -
+c_3(x)                   const 0       +31 -35 first+ {3: 1} 1 first- {1: 1, 3: 1} -33/16
+sum_{i<=3} i c_i(x)      const 0       +39 -49 first+ {1: 1} 1 first- {2: 2} -5/3
+sum_{i>=3} i c_i(x)      const 0       +93 -0 first+ {3: 1} 3 first- -
+c_4(x)                   const 0       +32 -33 first+ {4: 1} 1 first- {1: 1, 4: 1} -224/75
+sum_{i<=4} i c_i(x)      const 0       +42 -49 first+ {1: 1} 1 first- {2: 1, 3: 1} -149/25
+sum_{i>=4} i c_i(x)      const 0       +89 -1 first+ {4: 1} 4 first- {1: 5} -2260513/1036800
+c_5(x)                   const 0       +34 -28 first+ {5: 1} 1 first- {1: 1, 5: 1} -425/108
+sum_{i<=5} i c_i(x)      const 0       +48 -44 first+ {1: 1} 1 first- {3: 2} -15/4
+sum_{i>=5} i c_i(x)      const 0       +78 -7 first+ {5: 1} 5 first- {1: 2, 4: 1} -6367/2700
+sum c_i(x)               const 0       +96 -0 first+ {1: 1} 1 first- -
+sum c_i(x)/i             const 0       +9 -87 first+ {1: 1} 1 first- {1: 2} -1/24
+c_1 on x_1^n: ['1', '-5/12', '79/864', '-3589/408240', '416930057/253957939200', '1191131678083/3990767616000000', '161162214042476369/905106095308800000000', '606292422570800323806111847/6407344162191726673920000000000', '3722157775358315144189956957961777/67815330612637235116769280000000000000']
+x_1 on c_1^n: ['1', '5/12', '53/864', '6073/1088640', '1241281/253957939200', '5232382148821/41903059968000000', '-36356299213119751/575976606105600000000', '299715730904509146225466003/8009180202739658342400000000000', '-230690299855763910331492284193717/9687904373233890730967040000000000000']
+
+real	0m6.440s
+user	0m6.433s
+sys	0m0.007s
