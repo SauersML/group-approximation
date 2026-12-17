@@ -4,12 +4,13 @@ import GroupApproximation.Aspherical.Extension
 /-!
 # The complex of cliques of a finite graph is a neighbourhood retract
 
-`isEuclideanRetract_realization`: the realization of the complex of cliques of a finite graph is a
-retract of an open set of `ℝ^V`, by a formula.  For `y` in `ℝ^V` let the *defect* of `y` be the sum
-of the positive parts of `min (y v) (y w)` over all pairs `v ≠ w` that are not joined.  It is zero
-on the complex.  Subtract the defect from all coordinates, and take positive parts.  If the
-coordinates of `v` and `w` are still positive, then `min (y v) (y w)` is greater than the defect, so
-`v` and `w` are joined.  So the support is a clique.  Now divide by the sum.
+`isEuclideanRetract_realization`: the realization of the complex of cliques of a finite graph with
+at least one vertex is a retract of an open set of `ℝ^V`, by a formula.  For `y` in `ℝ^V` let the
+*defect* of `y` be the sum of the positive parts of `min (y v) (y w)` over all pairs `v ≠ w` that
+are not joined.  It is zero on the complex.  Subtract the defect from all coordinates, and take
+positive parts.  If the coordinates of `v` and `w` are still positive, then `min (y v) (y w)` is
+greater than the defect, so `v` and `w` are joined.  So the support is a clique.  Now divide by the
+sum.
 -/
 
 namespace GroupApproximation.Aspherical
@@ -137,7 +138,7 @@ def cliqueRetraction [Nonempty V] (y : V → ℝ) : Realization G :=
 theorem cliqueRetraction_of [Nonempty V] {y : V → ℝ} (h : 0 < cutSum G y) :
     cliqueRetraction G y = ⟨_, cutDown_div_mem G h⟩ := dif_pos h
 
-/-- **The complex of cliques of a finite graph is a neighbourhood retract.** -/
+/-- **The complex of cliques of a finite graph with at least one vertex is a neighbourhood retract.** -/
 theorem isEuclideanRetract_realization [Nonempty V] : IsEuclideanRetract (Realization G) := by
   refine ⟨V, inferInstance, ⟨Subtype.val, continuous_subtype_val⟩, {y | 0 < cutSum G y},
     cliqueRetraction G, isOpen_lt continuous_const (continuous_cutSum G), ?_, fun x ↦ ?_⟩

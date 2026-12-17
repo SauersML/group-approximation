@@ -5369,6 +5369,8 @@ import GroupApproximation.Aspherical.ClsPullback
 import GroupApproximation.Aspherical.Collapse
 import GroupApproximation.Aspherical.Conical
 import GroupApproximation.Aspherical.ConicalDef
+import GroupApproximation.Aspherical.CoreCircle
+import GroupApproximation.Aspherical.CoreSplit
 import GroupApproximation.Aspherical.Corner
 import GroupApproximation.Aspherical.CornerAt
 import GroupApproximation.Aspherical.CornerPush

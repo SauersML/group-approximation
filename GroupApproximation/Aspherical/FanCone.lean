@@ -6,8 +6,8 @@ import GroupApproximation.Aspherical.SphereStatement
 
 Let `S` be a complete fan with a pair of rays for every vertex of the graph `G`, and `φ` a linear
 function on the space of the fan with opposite values on the two rays of each pair in `V₁`.  Inside
-the kernel of `φ` lies a copy of the complex of `V₁`: the points whose coordinates are equal on the
-two rays of every pair in `V₁`, and zero elsewhere.
+the kernel of `φ` lies a copy of the complex of `V₁`: the points with sum one whose coordinates are
+equal on the two rays of every pair in `V₁`, and zero elsewhere.
 
 For the coordinates `x` of a point let `corePart x` be the smaller coordinate of each pair in `V₁`,
 on both rays of the pair.  The rest `x - corePart x` is not negative.  Both parts lie in the kernel
