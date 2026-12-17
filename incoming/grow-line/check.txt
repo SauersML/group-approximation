@@ -1,3 +1,4 @@
-# grow-line, 2026-12-17T19:33Z: growth on the line: local moves, uniqueness of the evolution, convergence of small systems
-GroupApproximation.Growth.Line.Statement GroupApproximation.Growth.Line.RingToLine
-GroupApproximation.Growth.Line.Follow GroupApproximation.Growth.follows_chain GroupApproximation.Growth.evolution_unique GroupApproximation.Growth.tendsto_mean
+# grow-line, 2026-12-17T20:04Z: Growth: from boxes to the line
+GroupApproximation.Growth.Line.Box GroupApproximation.Growth.Line.exists_agree GroupApproximation.Growth.Line.lineGen_pow_le
+GroupApproximation.Growth.Line.Process GroupApproximation.Growth.Line.hasDerivWithinAt_mean
+GroupApproximation.Growth.Line.BoxesFollow GroupApproximation.Growth.boxesFollow

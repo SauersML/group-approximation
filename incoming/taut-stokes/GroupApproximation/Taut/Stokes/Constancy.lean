@@ -114,7 +114,7 @@ theorem divergence_test (x : E) :
     (((fderiv ℝ (weight μ n) (y - x)).comp (-ContinuousLinearMap.id ℝ E) : E →L[ℝ] ℝ) :
       E →ₗ[ℝ] ℝ) (Module.finBasis ℝ E j)
   refine Eq.trans h5 ?_
-  rw [ContinuousLinearMap.coe_coe, ContinuousLinearMap.comp_apply, ContinuousLinearMap.neg_apply,
+  rw [ContinuousLinearMap.coe_coe, ContinuousLinearMap.comp_apply, neg_apply,
     ContinuousLinearMap.id_apply, map_neg]
 
 /-! ### Means with the weights -/
@@ -202,7 +202,7 @@ theorem exists_const_on_ball {U : Set E} {D : E → ℝ} (hD : LocallyIntegrable
         · have h2 : fderiv ℝ (weight μ n) (TopologicalSpace.denseSeq E k - t) = 0 :=
             fderiv_of_notMem_tsupport
               (notMem_tsupport_weight μ n _ fun h ↦ ht (hsub h))
-          rw [h2, ContinuousLinearMap.zero_apply, neg_zero, mul_zero, mul_zero, neg_zero]
+          rw [h2, zero_apply, neg_zero, mul_zero, mul_zero, neg_zero]
       rw [integral_neg, htest n k j (hsub.trans hU), neg_zero] at h1
       exact (fderiv_mean_apply hg n _ _).trans h1
     have hclosed : IsClosed {y | fderiv ℝ (mean μ g n) y = 0} :=

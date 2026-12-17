@@ -23,7 +23,14 @@ sign, that connects only paths of one class and whose rows and columns sum to ze
   increasing functions, also functions that look at the heights outside the window, and its entries
   are not negative.
 
-Everything is about finitely many paths; the constants depend on `m` and `V` only.
+Everything is about finitely many paths; the constants depend on `m` and `V` only.  The order criterion
+behind the last statement is that of W. A. Massey, *Stochastic orderings for Markov processes on
+partially ordered spaces* (1987), in the form that is needed here.
+
+These are steps towards the Kardar-Parisi-Zhang limit for exclusion processes of finite range with
+drift.  That theorem was stated by J. Quastel and S. Sarkar, *Convergence of exclusion processes and
+the KPZ equation to the KPZ fixed point* (this part was withdrawn in May 2025), and a proof was
+announced by Lingfu Zhang in November 2026.  It is neither stated nor proved here.
 -/
 
 set_option autoImplicit false
@@ -124,7 +131,7 @@ def upperBound : Prop :=
 move. -/
 def compared : Prop :=
   ∀ (m : ℕ) (V : Matrix (Steps m) (Steps m) ℝ), Balanced V →
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (o : Steps m) (F G : Steps m → ℝ), IncreasingOn o F → IncreasingOn o G →
+    ∃ C : ℝ, 0 < C ∧ ∀ (o : Steps m) (F G : Steps m → ℝ), IncreasingOn o F → IncreasingOn o G →
       |classMean o fun s ↦ F s * (V *ᵥ G) s| ≤
         C * -classMean o fun s ↦ F s * ((strong m - 1) *ᵥ G) s
 

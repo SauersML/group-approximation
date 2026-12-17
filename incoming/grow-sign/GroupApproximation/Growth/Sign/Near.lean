@@ -17,7 +17,7 @@ set_option autoImplicit false
 
 open Finset
 
-namespace GroupApproximation.Growth
+namespace GroupApproximation.Growth.Sign
 
 theorem Front.shift_shift (u v : ℤ) (h : Front) : (h.shift u).shift v = h.shift (u + v) := by
   refine Front.ext_iff'.2 fun z ↦ ?_
@@ -134,7 +134,7 @@ theorem summable_near {N : ℕ} {a b D : ℝ}
     (fun h ↦ ?_) (hw.mul_left D)
   calc boxWeight N a b h * |F h - isUp h|
       ≤ boxWeight N a b h * (D * Real.exp (-|(h 0 : ℝ)|)) :=
-        mul_le_mul_of_nonneg_left (hF.abs_sub_le h) (boxWeight_nonneg N a b h)
+        mul_le_mul_of_nonneg_left (Rising.abs_sub_le hF h) (boxWeight_nonneg N a b h)
     _ = D * (boxWeight N a b h * Real.exp (-|(h 0 : ℝ)|)) := mul_left_comm _ _ _
 
 theorem summable_near' {N : ℕ} {a b D : ℝ}
@@ -142,45 +142,6 @@ theorem summable_near' {N : ℕ} {a b D : ℝ}
     (hF : Rising D F) : Summable fun h ↦ boxWeight N a b h * (F h - isUp h) := by
   refine Summable.of_norm_bounded (summable_near hw hF) fun h ↦ ?_
   rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (boxWeight_nonneg N a b h)]
-
-/-- In the box of size `0` there is only one front with height `0` at the site `0`. -/
-theorem summable_corner_zero (a b : ℝ) :
-    Summable fun h : Front ↦ if h 0 = 0 then boxWeight 0 a b h else 0 := by
-  by_cases hne : ∃ g : Front, Tidy 0 g ∧ g 0 = 0
-  · obtain ⟨g, hg, hg0⟩ := hne
-    refine summable_of_ne_finset_zero (s := {g}) fun h hh ↦ ?_
-    by_cases h1 : h 0 = 0
-    · by_cases h2 : Tidy 0 h
-      · refine absurd (mem_singleton.2 (Front.ext_iff'.2 fun x ↦ ?_)) hh
-        have k1 := hg.left (x := x)
-        have k2 := hg.right (x := x)
-        have k3 := h2.left (x := x)
-        have k4 := h2.right (x := x)
-        simp only [Nat.cast_zero, neg_zero] at k1 k2 k3 k4
-        rcases le_total x 0 with hx | hx
-        · rw [k3 hx, k1 hx, h1, hg0]
-        · rw [k4 hx, k2 hx, h1, hg0]
-      · rw [if_pos h1]
-        exact if_neg h2
-    · exact if_neg h1
-  · have e : ∀ h : Front, (if h 0 = 0 then boxWeight 0 a b h else 0) = 0 := by
-      intro h
-      by_cases h1 : h 0 = 0
-      · rw [if_pos h1]
-        exact if_neg fun h2 ↦ hne ⟨h, h2, h1⟩
-      · exact if_neg h1
-    simp only [e]
-    exact summable_zero
-
-/-- **`Converges`, from the total weight of the corner.** -/
-theorem converges_of_corner
-    (hC : ∀ (N : ℕ) (a b : ℝ), 0 < N →
-      Summable fun h : Front ↦ if h 0 = 0 then boxWeight N a b h else 0)
-    (N : ℕ) (a b D : ℝ) (F : Front → ℝ) (hab : |a - b| ≤ 1 / 2) (hF : Rising D F) :
-    Summable fun h ↦ boxWeight N a b h * |F h - isUp h| := by
-  rcases N.eq_zero_or_pos with rfl | hN
-  · exact summable_near (summable_exp hab (summable_corner_zero a b)) hF
-  · exact summable_near (summable_exp hab (hC N a b hN)) hF
 
 /-! ### The moves of the box -/
 
@@ -310,4 +271,4 @@ theorem summable_window (x : Place N m) {G : Front → ℝ}
 
 end Moves
 
-end GroupApproximation.Growth
+end GroupApproximation.Growth.Sign

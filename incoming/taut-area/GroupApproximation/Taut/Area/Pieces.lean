@@ -1,5 +1,7 @@
 import GroupApproximation.Taut.Area.Count
+import Mathlib.Analysis.Calculus.FDeriv.Const
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+import Mathlib.LinearAlgebra.FreeModule.Determinant
 import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousLinearMap
 import Mathlib.Topology.MetricSpace.Polish
 
@@ -109,8 +111,8 @@ theorem measurableSet_expanding (hU : IsOpen U) (hm : Measurable fun p : Ω × E
     ext ⟨ω, y⟩
     simp only [mem_inter_iff, mem_iInter, mem_setOf_eq, mem_preimage]
     refine and_congr_right fun _ => ⟨fun h x hx => h x (hDU hx), fun h => ?_⟩
-    exact le_of_dense hDU hD (continuousOn_id.dist continuousOn_const)
-      (continuousOn_const.mul ((hc ω).dist continuousOn_const)) h
+    exact le_of_dense hDU hD (continuousOn_dist continuousOn_id continuousOn_const)
+      (continuousOn_const.mul (continuousOn_dist (hc ω) continuousOn_const)) h
   rw [h]
   refine (measurable_snd hU.measurableSet).inter (.biInter hDc fun x _ => ?_)
   have hx : Measurable fun p : Ω × E => Q p.1 x := hm.comp (measurable_fst.prodMk measurable_const)

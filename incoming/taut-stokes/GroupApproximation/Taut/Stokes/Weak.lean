@@ -118,7 +118,7 @@ theorem integral_fderiv_adj_eq_zero {C D : ℝ≥0} {Q : E → E} (hQ : Lipschit
   have h4 : ∫ x in tsupport ψ, fderiv ℝ ψ x (adj (fderiv ℝ Q x) w) ∂μ =
       ∫ x, fderiv ℝ ψ x (adj (fderiv ℝ Q x) w) ∂μ := by
     refine setIntegral_eq_integral_of_forall_compl_eq_zero fun x hx ↦ ?_
-    rw [fderiv_of_notMem_tsupport hx, ContinuousLinearMap.zero_apply]
+    rw [fderiv_of_notMem_tsupport hx, zero_apply]
   rw [← h4, h3]
 
 /-! ### The formula on the whole space -/
@@ -171,7 +171,7 @@ theorem stokes_global (hQ : LipschitzWith C Q) (hξ : ContDiff ℝ 1 ξ) (hξs :
     · exact (hχ'.comp continuous_snd).clm_apply
         ((continuous_adj.comp continuous_fst).clm_apply
           (hξ.continuous.comp (hQc.comp continuous_snd)))
-    · simp only [hχ'0 x hx, ContinuousLinearMap.zero_apply]
+    · simp only [hχ'0 x hx, zero_apply]
   refine ⟨hf, hg, ?_⟩
   -- the derivative of `χ ξ_j(Q)`
   have hderiv : ∀ᵐ x ∂μ, ∀ j, fderiv ℝ (fun y ↦ χ y * coord j (ξ (Q y))) x =
@@ -205,7 +205,7 @@ theorem stokes_global (hQ : LipschitzWith C Q) (hξ : ContDiff ℝ 1 ξ) (hξs :
       · exact continuous_const.clm_comp
           ((hξ'.comp (hQc.comp continuous_snd)).clm_comp continuous_fst)
     · simp only [hχ0 x hx, hχ'0 x hx, smul_zero, zero_smul, add_zero,
-        ContinuousLinearMap.zero_apply]
+        zero_apply]
   have hzero : ∀ j, ∫ x, (coord j (ξ (Q x)) • fderiv ℝ χ x +
       χ x • (coord j).comp ((fderiv ℝ ξ (Q x)).comp (fderiv ℝ Q x)))
         (adj (fderiv ℝ Q x) (Module.finBasis ℝ E j)) ∂μ = 0 := by
@@ -295,8 +295,8 @@ theorem weakStokes : WeakStokes μ := by
       have c : η (Q x) • ξ (Q x) = ξ (Q x) := (hζξ x hx).eq_of_nhds
       simp only [pull]
       rw [← b, c, a]
-    · rw [fderiv_of_notMem_tsupport hx, ContinuousLinearMap.zero_apply,
-        ContinuousLinearMap.zero_apply]
+    · rw [fderiv_of_notMem_tsupport hx, zero_apply,
+        zero_apply]
   rw [hf, hg]
   exact ⟨h1, h2, h3⟩
 

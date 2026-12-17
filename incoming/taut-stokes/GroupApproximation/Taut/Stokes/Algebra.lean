@@ -99,12 +99,12 @@ theorem mat_adj (A : E →L[ℝ] E) : mat (adj A) = (mat A).adjugate := by
   rw [mat, adj, LinearMap.coe_toContinuousLinearMap, LinearMap.toMatrix_toLin]
 
 theorem mat_comp (A B : E →L[ℝ] E) : mat (A.comp B) = mat A * mat B := by
-  rw [mat, ContinuousLinearMap.coe_comp, LinearMap.toMatrix_comp _ (Module.finBasis ℝ E)]
+  rw [mat, ContinuousLinearMap.toLinearMap_comp, LinearMap.toMatrix_comp _ (Module.finBasis ℝ E)]
 
 theorem mat_smul_id (r : ℝ) :
     mat (r • ContinuousLinearMap.id ℝ E) =
       r • (1 : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ) := by
-  rw [mat, ContinuousLinearMap.coe_smul, map_smul, ContinuousLinearMap.coe_id,
+  rw [mat, ContinuousLinearMap.toLinearMap_smul, map_smul, ContinuousLinearMap.coe_id,
     LinearMap.toMatrix_id]
 
 /-- `A ∘ adj A = det A • id`. -/
@@ -189,7 +189,7 @@ theorem sum_apply_adj (A B : E →L[ℝ] E) (φ : E →L[ℝ] ℝ) (v : E) (t : 
       A.det * coord j (B (Module.finBasis ℝ E j)) := by
     intro j
     rw [apply_adj_apply, map_smul, map_smul, smul_eq_mul]
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
+  simp only [add_apply, smul_apply,
     ContinuousLinearMap.comp_apply, smul_eq_mul, h2]
   rw [Finset.sum_add_distrib, h1, trace_eq_sum_coord, Finset.mul_sum, Finset.mul_sum]
 
@@ -217,8 +217,8 @@ theorem exists_det_eq_sum (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
   have heval : ∀ t : ℝ, P.eval t = (ContinuousLinearMap.id ℝ E + t • A).det := by
     intro t
     have hmat : mat (ContinuousLinearMap.id ℝ E + t • A) = t • mat A + 1 := by
-      rw [mat, ContinuousLinearMap.coe_add, ContinuousLinearMap.coe_smul, map_add, map_smul,
-        ContinuousLinearMap.coe_id, LinearMap.toMatrix_id, add_comm]
+      rw [mat, ContinuousLinearMap.toLinearMap_add, ContinuousLinearMap.toLinearMap_smul, map_add,
+        map_smul, ContinuousLinearMap.coe_id, LinearMap.toMatrix_id, add_comm]
     rw [← det_mat, hmat, hP, ← Polynomial.coe_evalRingHom, RingHom.map_det]
     refine congrArg Matrix.det ?_
     ext i j

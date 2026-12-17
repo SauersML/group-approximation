@@ -419,20 +419,20 @@ theorem exists_osc (o : Steps m) (F : Steps m → ℝ) : ∃ s t : Steps m, Same
 theorem compared_holds : Statement.compared := by
   intro m V hV
   obtain ⟨c, hc, h1⟩ := lowerBound_holds m
-  refine ⟨mass V / c, div_nonneg (mass_nonneg V) hc.le, ?_⟩
+  have hM := mass_nonneg V
+  have hC : 0 < (mass V + 1) / c := div_pos (by linarith) hc
+  refine ⟨(mass V + 1) / c, hC, ?_⟩
   intro o F G hF hG
   obtain ⟨s, t, hs, ht, h2⟩ := exists_osc o F
   obtain ⟨s', t', hs', ht', h3⟩ := exists_osc o G
-  have h4 := norm_classMean_le (𝕜 := ℝ) (v := fun s t ↦ V s t) hV.sameEnds hV.row_sum hV.col_sum o
-    h2 h3
+  have h4 : |classMean o fun s ↦ F s * (V *ᵥ G) s| ≤ mass V * (|F s - F t| * |G s' - G t'|) :=
+    norm_classMean_le (𝕜 := ℝ) (v := fun s t ↦ V s t) hV.sameEnds hV.row_sum hV.col_sum o h2 h3
   have h5 := h1 o F G hF hG s t s' t' hs ht hs' ht'
-  have h6 : |classMean o fun s ↦ F s * (V *ᵥ G) s| ≤
-      mass V * (|F s - F t| * |G s' - G t'|) := h4
-  refine h6.trans ?_
-  have h7 : mass V * (|F s - F t| * |G s' - G t'|) =
-      mass V / c * (c * (|F s - F t| * |G s' - G t'|)) := by
-    rw [← mul_assoc (mass V / c) c, div_mul_cancel₀ _ hc.ne']
-  rw [h7]
-  exact mul_le_mul_of_nonneg_left h5 (div_nonneg (mass_nonneg V) hc.le)
+  have h6 : 0 ≤ |F s - F t| * |G s' - G t'| := mul_nonneg (abs_nonneg _) (abs_nonneg _)
+  have h7 : mass V * (|F s - F t| * |G s' - G t'|) ≤
+      (mass V + 1) / c * (c * (|F s - F t| * |G s' - G t'|)) := by
+    rw [← mul_assoc ((mass V + 1) / c) c, div_mul_cancel₀ _ hc.ne']
+    linarith
+  exact h4.trans (h7.trans (mul_le_mul_of_nonneg_left h5 hC.le))
 
 end GroupApproximation.Growth.Window

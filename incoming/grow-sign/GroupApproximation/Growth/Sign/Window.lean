@@ -19,8 +19,9 @@ set_option autoImplicit false
 
 open Finset
 open scoped Nat
+open GroupApproximation.Growth.Front
 
-namespace GroupApproximation.Growth
+namespace GroupApproximation.Growth.Sign
 
 namespace Front
 
@@ -326,4 +327,4 @@ theorem windowForm_comm {N m : ℕ} {a b : ℝ} {F G : Front → ℝ} (hF : Sign
   unfold Sign.Classes.cov
   rw [e, mul_comm ((Front.windowClasses m x).avg F h)]
 
-end GroupApproximation.Growth
+end GroupApproximation.Growth.Sign

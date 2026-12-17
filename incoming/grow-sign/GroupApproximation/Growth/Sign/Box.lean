@@ -20,7 +20,7 @@ set_option autoImplicit false
 open Finset MeasureTheory
 open scoped Nat
 
-namespace GroupApproximation.Growth
+namespace GroupApproximation.Growth.Sign
 
 theorem Front.down_le_up (y : ℤ) (h : Front) : h.down y ≤ h.up y := by
   refine Front.le_iff.2 fun z ↦ ?_
@@ -29,7 +29,7 @@ theorem Front.down_le_up (y : ℤ) (h : Front) : h.down y ≤ h.up y := by
 
 theorem flipDiff_nonneg {F : Front → ℝ} (hF : Monotone F) (y : ℤ) (h : Front) :
     0 ≤ flipDiff y F h :=
-  sub_nonneg.2 (hF (h.down_le_up y))
+  sub_nonneg.2 (hF (Front.down_le_up y h))
 
 theorem flipForm_nonneg {N : ℕ} {a b : ℝ} {F G : Front → ℝ} (hF : Monotone F) (hG : Monotone G) :
     0 ≤ flipForm N a b F G :=
@@ -59,7 +59,7 @@ theorem formsNonneg_of_corner (hC : CornerFinite) : FormsNonneg := by
     · have hw := summable_exp hab (hC N a b hN)
       exact summable_window hw x (summable_near' hw hF)
   exact ⟨flipForm_nonneg hB hG.mono, windowForm_nonneg hBb (hs hG) hB hG.mono,
-    fun hB' ↦ windowForm_comm hBb hG.bdd (hs hB') (hs hG)⟩
+    fun hB' ↦ windowForm_comm hBb (Rising.bdd hG) (hs hB') (hs hG)⟩
 
 section Rule
 
@@ -148,7 +148,7 @@ theorem left_nonpos (hN : 0 < N) {U V : Front → ℝ} (hU : Sign.Bdd U) (mU : M
     refine ⟨k1, Front.le_iff.2 fun x ↦ ?_, tidy_liftLeft hN 1 ht, ?_, k4, ?_⟩
     · rw [Front.liftLeft_apply]
       by_cases hx : x ≤ -N
-      · rw [if_pos hx, if_pos hs, ht.left hx]
+      · rw [if_pos hx, if_pos hs, Tidy.left ht hx]
         omega
       · exact le_of_eq (if_neg hx).symm
     · change ¬ (h.liftLeft (-N) 1) (-N + 1) = (h.liftLeft (-N) 1) (-N) + 1
@@ -165,7 +165,7 @@ theorem left_nonpos (hN : 0 < N) {U V : Front → ℝ} (hU : Sign.Bdd U) (mU : M
     refine ⟨k1, Front.le_iff.2 fun x ↦ ?_, tidy_liftLeft hN (-1) ht, ?_, k4, ?_⟩
     · rw [Front.liftLeft_apply]
       by_cases hx : x ≤ -N
-      · rw [if_pos hx, if_pos hs', ht.left hx]
+      · rw [if_pos hx, if_pos hs', Tidy.left ht hx]
         omega
       · exact le_of_eq (if_neg hx)
     · change (h.liftLeft (-N) (-1)) (-N + 1) = (h.liftLeft (-N) (-1)) (-N) + 1
@@ -190,7 +190,7 @@ theorem right_nonpos (hN : 0 < N) {U V : Front → ℝ} (hU : Sign.Bdd U) (mU : 
     refine ⟨k1, Front.le_iff.2 fun x ↦ ?_, tidy_liftRight hN 1 ht, ?_, k4, ?_⟩
     · rw [Front.liftRight_apply]
       by_cases hx : (N : ℤ) ≤ x
-      · rw [if_pos hx, if_pos hs, ht.right hx]
+      · rw [if_pos hx, if_pos hs, Tidy.right ht hx]
         omega
       · exact le_of_eq (if_neg hx).symm
     · change ¬ (h.liftRight N 1) (N - 1) = (h.liftRight N 1) N + 1
@@ -207,7 +207,7 @@ theorem right_nonpos (hN : 0 < N) {U V : Front → ℝ} (hU : Sign.Bdd U) (mU : 
     refine ⟨k1, Front.le_iff.2 fun x ↦ ?_, tidy_liftRight hN (-1) ht, ?_, k4, ?_⟩
     · rw [Front.liftRight_apply]
       by_cases hx : (N : ℤ) ≤ x
-      · rw [if_pos hx, if_pos hs', ht.right hx]
+      · rw [if_pos hx, if_pos hs', Tidy.right ht hx]
         omega
       · exact le_of_eq (if_neg hx)
     · change (h.liftRight N (-1)) (N - 1) = (h.liftRight N (-1)) N + 1
@@ -359,7 +359,4 @@ theorem interpolation_of_corner (hC : CornerFinite) : Interpolation := by
     have h1 : 0 ≤ (c₀ - c₁) * E := mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.2 hc) hE
     linarith
 
-/-- **The statement `Converges`.** -/
-theorem converges (hC : CornerFinite) : Converges := converges_of_corner hC
-
-end GroupApproximation.Growth
+end GroupApproximation.Growth.Sign

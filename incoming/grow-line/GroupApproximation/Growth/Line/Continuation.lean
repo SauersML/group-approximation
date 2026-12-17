@@ -136,7 +136,6 @@ theorem small_of_small_at_zero {C a : ℝ} (hC : 0 ≤ C) (ha : 0 ≤ a) (T : �
       (∀ k < n, ∀ t, 0 ≤ t → HasDerivWithinAt (u k) (u (k + 1) t) (Ici 0) t) →
       (∀ k ≤ n, ∀ t, 0 ≤ t → |u k t| ≤ C * (a ^ k * (k.factorial : ℝ))) →
       (∀ k < n, |u k 0| ≤ η) → ∀ t, 0 ≤ t → t ≤ T → |u 0 t| ≤ ε := by
-  have ha1 : 0 < a + 1 := by linarith
   obtain ⟨δ, hδ0, hδ1, haδ⟩ : ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧ a * δ ≤ 1 / 4 := by
     refine ⟨1 / (4 * (a + 1)), by positivity, ?_, ?_⟩
     · rw [div_le_one (by positivity)]
@@ -158,7 +157,7 @@ theorem small_of_small_at_zero {C a : ℝ} (hC : 0 ≤ C) (ha : 0 ≤ a) (T : �
     | succ j ih =>
       intro K ε hε
       -- the number `r` of terms in Taylor's formula
-      set D : ℝ := ∑ k ∈ Finset.range (K + 1), C * (a ^ k * ((k.factorial : ℝ) * 2 ^ k)) with hD
+      set D : ℝ := ∑ k ∈ Finset.range (K + 1), C * (a ^ k * ((k.factorial : ℝ) * 2 ^ k))
       obtain ⟨r, hr⟩ : ∃ r : ℕ, D * (1 / 2) ^ r < ε / 2 := by
         have h1 : Tendsto (fun r : ℕ ↦ D * (1 / 2 : ℝ) ^ r) atTop (𝓝 (D * 0)) :=
           (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)).const_mul _
@@ -224,12 +223,6 @@ theorem small_of_small_at_zero {C a : ℝ} (hC : 0 ≤ C) (ha : 0 ≤ a) (T : �
   obtain ⟨n, η, hη, h⟩ := main j 0 ε hε
   exact ⟨n, η, hη, fun u hd hb h0 t h1 h2 ↦
     h u hd hb h0 0 le_rfl t h1 (h2.trans ((div_le_iff₀ hδ0).mp hj))⟩
-
-theorem abs_sub_le_add (a b : ℝ) : |a - b| ≤ |a| + |b| :=
-  norm_sub_le a b
-
-theorem abs_add_le_add (a b : ℝ) : |a + b| ≤ |a| + |b| :=
-  norm_add_le a b
 
 /-! ### Differences of functions with a bounded second derivative -/
 

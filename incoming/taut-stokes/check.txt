@@ -1,4 +1,4 @@
-# taut-stokes, 2026-12-17T19:42Z: Stokes' formula for pullbacks under locally Lipschitz maps, and functions that annihilate all divergences
+# taut-stokes, 2026-12-17T20:04Z: Stokes' formula for pullbacks under locally Lipschitz maps, and functions that annihilate all divergences
 GroupApproximation.Taut.Stokes.Jacobian GroupApproximation.Taut.Stokes.jacobianIntegralEq
 GroupApproximation.Taut.Stokes.Weak GroupApproximation.Taut.Stokes.weakStokes
 GroupApproximation.Taut.Stokes.Constancy GroupApproximation.Taut.Stokes.constancyTest

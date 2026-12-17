@@ -50,10 +50,6 @@ variable {n : ℕ} {p : ℤ}
 
 namespace Height
 
-/-- Height functions are ordered site by site. -/
-instance : PartialOrder (Height n p) :=
-  PartialOrder.lift val fun _ _ ↦ Height.ext
-
 /-- All heights are raised by `2 * u`. -/
 def shift (u : ℤ) (h : Height n p) : Height n p where
   val i := h.val i + 2 * u

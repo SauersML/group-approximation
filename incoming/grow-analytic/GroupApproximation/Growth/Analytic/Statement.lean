@@ -39,8 +39,8 @@ universe u v w
 
 /-- **Vitali's theorem** for uniformly bounded functions, along any filter.  Let `U` be open and
 connected, and let the functions `F i` be analytic on `U` and bounded there by `C`, for all late
-`i`. If `F i z` converges for points `z ≠ z₀` as close to `z₀ ∈ U` as one likes, then `F i` converges
-on all of `U`, locally uniformly, and the limit is analytic and bounded by `C`. -/
+`i`. If `F i z` converges for points `z ≠ z₀` as close to `z₀ ∈ U` as one likes, then `F i`
+converges on all of `U`, locally uniformly, and the limit is analytic and bounded by `C`. -/
 def Vitali : Prop :=
   ∀ ⦃ι : Type u⦄ ⦃l : Filter ι⦄ [l.NeBot] ⦃U : Set ℂ⦄ ⦃F : ι → ℂ → ℂ⦄ ⦃C : ℝ⦄ ⦃z₀ : ℂ⦄,
     IsOpen U → IsPreconnected U →

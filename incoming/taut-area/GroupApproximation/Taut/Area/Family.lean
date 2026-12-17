@@ -44,8 +44,10 @@ theorem lintegral_pieces {Q : E → E} {C : ℕ → Set E} (hC : ∀ n, Measurab
     by_cases hz : z ∈ Q '' C n
     · rw [indicator_of_mem hz, indicator_of_mem hz, Pi.one_apply, one_mul]
     · rw [indicator_of_notMem hz, indicator_of_notMem hz, zero_mul]
-  rw [lintegral_iUnion hC hd, tsum_congr hpiece, ← lintegral_tsum fun n =>
-    ((measurable_one.indicator (himg n)).mul hf).aemeasurable]
+  have hsum : ∑' n, ∫⁻ z, (Q '' C n).indicator 1 z * f z ∂μ =
+      ∫⁻ z, ∑' n, (Q '' C n).indicator 1 z * f z ∂μ :=
+    (lintegral_tsum fun n => ((measurable_one.indicator (himg n)).mul hf).aemeasurable).symm
+  rw [lintegral_iUnion hC hd, tsum_congr hpiece, hsum]
   refine lintegral_congr fun z => ?_
   rw [ENNReal.tsum_mul_right, ← encard_eq_tsum hd hinj z, count]
 
@@ -61,6 +63,7 @@ section Sets
 def regular (Q : Ω → E → E) (U : Set E) : Set (Ω × E) :=
   {p | p.2 ∈ U ∧ (fderiv ℝ (Q p.1) p.2).det ≠ 0}
 
+omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 theorem measurable_det : Measurable fun L : E →L[ℝ] E => L.det :=
   ContinuousLinearMap.continuous_det.measurable
 
@@ -110,7 +113,7 @@ theorem signedCountMeasurable (Ω E : Type*) [MeasurableSpace Ω] [StandardBorel
   rw [h]
   exact hΦ.comp (hp.prodMk hn)
 
-variable (P : Measure Ω) [SFinite P] (μ : Measure E) [μ.IsAddHaarMeasure]
+variable (P : Measure Ω) (μ : Measure E) [μ.IsAddHaarMeasure]
 
 /-- The area formula on a measurable set of points with invertible derivative. -/
 theorem lintegral_regular (hU : IsOpen U) (hm : Measurable fun p : Ω × E => Q p.1 p.2)
@@ -162,7 +165,8 @@ theorem lintegral_regular (hU : IsOpen U) (hm : Measurable fun p : Ω × E => Q 
     _ = ∫⁻ p, count (Q p.1) {y | (p.1, y) ∈ A} p.2 * f p ∂P.prod μ :=
         (lintegral_prod _ (hN.mul hf).aemeasurable).symm
 
-/-- On a set of points with invertible derivative the Jacobian is measurable. -/
+omit [μ.IsAddHaarMeasure] in
+/-- On a measurable subset of `Ω × U` the Jacobian is measurable. -/
 theorem aemeasurable_abs_det (hU : IsOpen U) (hm : Measurable fun p : Ω × E => Q p.1 p.2)
     (hc : ∀ ω, ContinuousOn (Q ω) U) {A : Set (Ω × E)} (hA : MeasurableSet A)
     (hAU : ∀ p ∈ A, p.2 ∈ U) :
@@ -198,6 +202,8 @@ theorem integral_regular {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] 
     (ae_of_all _ fun p => ENNReal.ofReal_lt_top) hN
     (fun g hg => lintegral_regular P μ hU hm hc hA hAr hg) hf hfin
   simpa only [hreal, ENat.toENNReal_lt_top, ENNReal.toReal_ofReal (abs_nonneg _)] using h
+
+variable [SFinite P]
 
 /-- The area formula with signs, for a family of continuous maps. -/
 theorem signedArea_of_continuousOn {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]

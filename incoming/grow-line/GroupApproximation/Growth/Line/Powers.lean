@@ -1,187 +1,191 @@
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Data.Nat.Factorial.BigOperators
-import Mathlib.Logic.Function.Iterate
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import Mathlib.Topology.Instances.Real.Lemmas
-import GroupApproximation.Growth.Line.Moves
+import GroupApproximation.Growth.Frame.Defs
+import GroupApproximation.Growth.Rings.Semigroup
 
 /-!
-# Powers of the generator on functions of finitely many sites
+# Powers of the generator on functions of finitely many heights
 
-Let the moves be local, with at most `b` moves changing a given site, at most `c` sites seen by a move,
-and each move bounded by `M`.  If `F` sees at most `s` sites and `|F| ≤ B`, then the `k`-th power of the
-generator satisfies `|A.gen^[k] F| ≤ B * (b * M * (s + c)) ^ k * k!` (`Moves.Range.iterate_le`).  For
-`A.gen^[k] F` is a sum over words of `k` moves; the letter number `i + 1` must change one of the at most
-`s + c * i` sites seen so far.
+Let every clock ring at a rate of at most `M`, let every height be changed by at most `b` clocks, and
+let every clock look at no more than `c` heights (`IsShort`).  The number of clocks does not matter.
+If `F` depends on `s` heights and `|F| ≤ B`, then the `n`-th power of the generator satisfies
+
+`|(R.gen ^ n) F| ≤ B * ((b * (2 * M) * (s + c)) ^ n * n !)`   (`IsShort.gen_pow_le`).
+
+For `(R.gen ^ n) F` is a sum over words of `n` clocks, and the letter number `i + 1` must change one of
+the at most `s + c * i` heights seen so far.  This is the classical estimate behind the construction of
+infinite particle systems.
 -/
 
 set_option autoImplicit false
 
+open Finset
+open scoped Nat
+
 namespace GroupApproximation.Growth.Line
 
-variable {V J E Ω : Type*}
+/-- `F` depends on the heights at the sites in `S` only. -/
+def Sees (S : Finset ℤ) (F : Front → ℝ) : Prop :=
+  ∀ h g : Front, (∀ x ∈ S, h x = g x) → F h = F g
 
-/-! ### Functions of finitely many sites -/
+theorem Sees.mono {S T : Finset ℤ} {F : Front → ℝ} (hF : Sees S F) (h : S ⊆ T) : Sees T F :=
+  fun g g' e ↦ hF g g' fun x hx ↦ e x (h hx)
 
-theorem Sees.mono {val : Ω → V → E} {S T : Finset V} {F : Ω → ℝ} (hF : Sees val S F) (h : S ⊆ T) :
-    Sees val T F :=
-  fun g g' e ↦ hF g g' fun v hv ↦ e v (h hv)
+theorem Sees.mul {S T : Finset ℤ} {F G : Front → ℝ} (hF : Sees S F) (hG : Sees T G) :
+    Sees (S ∪ T) fun h ↦ F h * G h := by
+  intro g g' e
+  have h1 := hF g g' fun x hx ↦ e x (mem_union_left _ hx)
+  have h2 := hG g g' fun x hx ↦ e x (mem_union_right _ hx)
+  change F g * G g = F g' * G g'
+  rw [h1, h2]
 
-theorem Sees.sum {val : Ω → V → E} {S : Finset V} {α : Type*} {s : Finset α} {G : α → Ω → ℝ}
-    (hG : ∀ a ∈ s, Sees val S (G a)) : Sees val S fun h ↦ ∑ a ∈ s, G a h :=
-  fun g g' e ↦ Finset.sum_congr rfl fun a ha ↦ hG a ha g g' e
+variable {I : Type*}
 
-namespace Moves.Range
+/-- All clocks are slow and local, with bounds that do not depend on the number of clocks. -/
+structure IsShort (R : Rings Front I) (b c : ℕ) (M : ℝ) : Prop where
+  nonneg : 0 ≤ M
+  rate_nonneg : R.Nonneg
+  rate_le : ∀ i, R.rate i ≤ M
+  /-- the height at `x` is changed by at most `b` clocks -/
+  near : ∃ near : ℤ → Finset I, (∀ x, #(near x) ≤ b) ∧
+    ∀ (i : I) (h : Front) (x : ℤ), i ∉ near x → R.move i h x = h x
+  /-- the new height at `x` depends on the old one and on at most `c` more -/
+  look : ∃ look : I → Finset ℤ, (∀ i, #(look i) ≤ c) ∧
+    ∀ (i : I) (h g : Front) (x : ℤ), h x = g x → (∀ y ∈ look i, h y = g y) →
+      R.move i h x = R.move i g x
 
-variable [DecidableEq V] {A : Moves V J E Ω} {b c : ℕ} {M : ℝ}
+/-- The part of the generator that belongs to the clock `i`. -/
+def part (R : Rings Front I) (i : I) (F : Front → ℝ) (h : Front) : ℝ :=
+  R.rate i * (F (R.move i h) - F h)
 
-/-- The moves that change one of the sites in `S`. -/
-noncomputable def touch (R : A.Range b c M) (S : Finset V) : Finset J :=
-  open Classical in S.biUnion R.near.choose
+namespace IsShort
 
-/-- The sites seen by these moves, together with `S`. -/
-noncomputable def reach (R : A.Range b c M) (S : Finset V) : Finset V :=
-  S ∪ (R.touch S).biUnion R.look.choose
+variable {R : Rings Front I} {b c : ℕ} {M : ℝ}
 
-theorem card_touch (R : A.Range b c M) (S : Finset V) : (R.touch S).card ≤ S.card * b := by
+/-- The clocks that change a height in `S`. -/
+noncomputable def touch (hR : IsShort R b c M) (S : Finset ℤ) : Finset I :=
+  open Classical in S.biUnion hR.near.choose
+
+/-- The sites at which these clocks look, together with `S`. -/
+noncomputable def reach (hR : IsShort R b c M) (S : Finset ℤ) : Finset ℤ :=
+  S ∪ (hR.touch S).biUnion hR.look.choose
+
+theorem card_touch (hR : IsShort R b c M) (S : Finset ℤ) : #(hR.touch S) ≤ #S * b := by
   classical
-  exact Finset.card_biUnion_le_card_mul _ _ _ fun v _ ↦ R.near.choose_spec.1 v
+  exact card_biUnion_le_card_mul _ _ _ fun x _ ↦ hR.near.choose_spec.1 x
 
-theorem move_eq_zero (R : A.Range b c M) {S : Finset V} {F : Ω → ℝ} (hF : Sees A.val S F) {j : J}
-    (hj : j ∉ R.touch S) : A.move j F = 0 := by
+theorem card_look (hR : IsShort R b c M) (S : Finset ℤ) (i : I) :
+    #(S ∪ hR.look.choose i) ≤ #S + c :=
+  (card_union_le _ _).trans (Nat.add_le_add_left (hR.look.choose_spec.1 i) _)
+
+theorem part_eq_zero (hR : IsShort R b c M) {S : Finset ℤ} {F : Front → ℝ} (hF : Sees S F) {i : I}
+    (hi : i ∉ hR.touch S) (h : Front) : part R i F h = 0 := by
   classical
-  refine R.near.choose_spec.2 j S F hF fun v hv h ↦ hj ?_
-  exact Finset.mem_biUnion.mpr ⟨v, hv, h⟩
+  have h1 : F (R.move i h) = F h := by
+    refine hF _ _ fun x hx ↦ hR.near.choose_spec.2 i h x fun h2 ↦ hi ?_
+    exact mem_biUnion.2 ⟨x, hx, h2⟩
+  rw [part, h1, sub_self, mul_zero]
 
-theorem move_sees (R : A.Range b c M) {S : Finset V} {F : Ω → ℝ} (hF : Sees A.val S F) (j : J) :
-    Sees A.val (S ∪ R.look.choose j) (A.move j F) :=
-  R.look.choose_spec.2 j S F hF
+theorem part_sees (hR : IsShort R b c M) {S : Finset ℤ} {F : Front → ℝ} (hF : Sees S F) (i : I) :
+    Sees (S ∪ hR.look.choose i) (part R i F) := by
+  intro h g e
+  have h1 : F h = F g := hF h g fun x hx ↦ e x (mem_union_left _ hx)
+  have h2 : F (R.move i h) = F (R.move i g) := hF _ _ fun x hx ↦
+    hR.look.choose_spec.2 i h g x (e x (mem_union_left _ hx)) fun y hy ↦
+      e y (mem_union_right _ hy)
+  rw [part, part, h1, h2]
 
-theorem card_look (R : A.Range b c M) (S : Finset V) (j : J) :
-    (S ∪ R.look.choose j).card ≤ S.card + c :=
-  (Finset.card_union_le _ _).trans (Nat.add_le_add_left (R.look.choose_spec.1 j) _)
+theorem part_le (hR : IsShort R b c M) {F : Front → ℝ} {B : ℝ} (hB : ∀ h, |F h| ≤ B) (i : I)
+    (h : Front) : |part R i F h| ≤ 2 * M * B := by
+  have h1 : |F (R.move i h) - F h| ≤ B + B :=
+    (Rings.abs_sub_le_add _ _).trans (add_le_add (hB _) (hB _))
+  rw [part, abs_mul, abs_of_nonneg (hR.rate_nonneg i)]
+  calc R.rate i * |F (R.move i h) - F h| ≤ M * (B + B) :=
+        mul_le_mul (hR.rate_le i) h1 (abs_nonneg _) hR.nonneg
+    _ = 2 * M * B := by ring
 
-theorem look_subset (R : A.Range b c M) {S : Finset V} {j : J} (hj : j ∈ R.touch S) :
-    S ∪ R.look.choose j ⊆ R.reach S :=
-  Finset.union_subset_union_right (Finset.subset_biUnion_of_mem R.look.choose hj)
+variable [Fintype I]
 
-/-- The generator of a function that sees the sites in `S` is a finite sum. -/
-theorem gen_eq (R : A.Range b c M) {S : Finset V} {F : Ω → ℝ} (hF : Sees A.val S F) :
-    A.gen F = fun h ↦ ∑ j ∈ R.touch S, A.move j F h := by
+/-- On a function of the heights in `S` only the clocks count that change one of them. -/
+theorem gen_eq (hR : IsShort R b c M) {S : Finset ℤ} {F : Front → ℝ} (hF : Sees S F) :
+    R.gen F = ∑ i ∈ hR.touch S, part R i F := by
   funext h
-  exact tsum_eq_sum fun j hj ↦ congrFun (R.move_eq_zero hF hj) h
+  rw [Rings.gen_apply, Finset.sum_apply]
+  exact (sum_subset (subset_univ _) fun _ _ hi ↦ hR.part_eq_zero hF hi h).symm
 
-theorem gen_sees (R : A.Range b c M) {S : Finset V} {F : Ω → ℝ} (hF : Sees A.val S F) :
-    Sees A.val (R.reach S) (A.gen F) := by
-  rw [R.gen_eq hF]
-  exact Sees.sum fun j hj ↦ (R.move_sees hF j).mono (R.look_subset hj)
-
-/-- The sites seen by the powers of the generator. -/
-noncomputable def reaches (R : A.Range b c M) (S : Finset V) (k : ℕ) : Finset V :=
-  R.reach^[k] S
-
-theorem iterate_sees (R : A.Range b c M) {S : Finset V} {F : Ω → ℝ} (hF : Sees A.val S F) (k : ℕ) :
-    Sees A.val (R.reaches S k) (A.gen^[k] F) := by
-  induction k with
-  | zero => exact hF
-  | succ k ih =>
-    rw [reaches, Function.iterate_succ_apply', Function.iterate_succ_apply']
-    exact R.gen_sees ih
-
-theorem gen_sum (R : A.Range b c M) {S : Finset V} {α : Type*} {s : Finset α} {G : α → Ω → ℝ}
-    (hG : ∀ a ∈ s, Sees A.val S (G a)) :
-    A.gen (fun h ↦ ∑ a ∈ s, G a h) = fun h ↦ ∑ a ∈ s, A.gen (G a) h := by
-  have e : (fun h ↦ ∑ a ∈ s, G a h) = ∑ a ∈ s, G a := by
-    funext h
-    rw [Finset.sum_apply]
-  funext h
-  have h1 : ∑ a ∈ s, A.gen (G a) h = ∑ a ∈ s, ∑ j ∈ R.touch S, A.move j (G a) h :=
-    Finset.sum_congr rfl fun a ha ↦ congrFun (R.gen_eq (hG a ha)) h
-  have h2 : A.gen (fun h ↦ ∑ a ∈ s, G a h) h =
-      ∑ j ∈ R.touch S, A.move j (fun h ↦ ∑ a ∈ s, G a h) h :=
-    congrFun (R.gen_eq (Sees.sum hG)) h
-  rw [h2, h1, Finset.sum_comm]
-  refine Finset.sum_congr rfl fun j _ ↦ ?_
-  rw [e, map_sum, Finset.sum_apply]
-
-theorem iterate_sum (R : A.Range b c M) {α : Type*} {s : Finset α} (k : ℕ) :
-    ∀ {S : Finset V} {G : α → Ω → ℝ}, (∀ a ∈ s, Sees A.val S (G a)) →
-      A.gen^[k] (fun h ↦ ∑ a ∈ s, G a h) = fun h ↦ ∑ a ∈ s, A.gen^[k] (G a) h := by
-  induction k with
-  | zero => exact fun _ ↦ rfl
-  | succ k ih =>
-    intro S G hG
-    simp only [Function.iterate_succ_apply]
-    rw [R.gen_sum hG]
-    exact ih fun a ha ↦ R.gen_sees (hG a ha)
+theorem gen_sees (hR : IsShort R b c M) {S : Finset ℤ} {F : Front → ℝ} (hF : Sees S F) :
+    Sees (hR.reach S) (R.gen F) := by
+  intro h g e
+  rw [hR.gen_eq hF, Finset.sum_apply, Finset.sum_apply]
+  refine sum_congr rfl fun i hi ↦ (hR.part_sees hF i).mono ?_ h g e
+  exact union_subset_union_right (subset_biUnion_of_mem hR.look.choose hi)
 
 /-- The bound for the powers of the generator, as a product. -/
-theorem iterate_le_prod (R : A.Range b c M) (k : ℕ) :
-    ∀ (s : ℕ) (S : Finset V) (F : Ω → ℝ) (B : ℝ), Sees A.val S F → S.card ≤ s →
-      (∀ h, |F h| ≤ B) → ∀ h,
-        |A.gen^[k] F h| ≤ (∏ i ∈ Finset.range k, (b * M * (s + c * i) : ℝ)) * B := by
-  have hM := R.nonneg
-  induction k with
+theorem gen_pow_le_prod (hR : IsShort R b c M) (n : ℕ) :
+    ∀ (s : ℕ) (S : Finset ℤ) (F : Front → ℝ) (B : ℝ), Sees S F → #S ≤ s → (∀ h, |F h| ≤ B) →
+      ∀ h, |(R.gen ^ n) F h| ≤ (∏ i ∈ range n, (b * (2 * M) * (s + c * i) : ℝ)) * B := by
+  have hM := hR.nonneg
+  induction n with
   | zero =>
     intro s S F B _ _ hB h
-    simpa using hB h
-  | succ k ih =>
+    rw [pow_zero, Module.End.one_apply, range_zero, prod_empty, one_mul]
+    exact hB h
+  | succ n ih =>
     intro s S F B hF hS hB h
     have hB0 : 0 ≤ B := (abs_nonneg _).trans (hB h)
-    have h1 : A.gen^[k + 1] F = fun h ↦ ∑ j ∈ R.touch S, A.gen^[k] (A.move j F) h := by
-      rw [Function.iterate_succ_apply, R.gen_eq hF]
-      exact R.iterate_sum k fun j hj ↦ (R.move_sees hF j).mono (R.look_subset hj)
-    have h2 : ∀ j ∈ R.touch S, |A.gen^[k] (A.move j F) h| ≤
-        (∏ i ∈ Finset.range k, (b * M * ((s + c : ℕ) + c * i) : ℝ)) * (M * B) := fun j _ ↦
-      ih (s + c) _ _ _ (R.move_sees hF j) ((R.card_look S j).trans (Nat.add_le_add_right hS c))
-        (R.bound j F B hB) h
-    have h3 : 0 ≤ (∏ i ∈ Finset.range k, (b * M * ((s + c : ℕ) + c * i) : ℝ)) * (M * B) :=
-      mul_nonneg (Finset.prod_nonneg fun i _ ↦ by positivity) (mul_nonneg hM hB0)
-    have h4 : ((R.touch S).card : ℝ) ≤ (s : ℝ) * b := by
-      exact_mod_cast (R.card_touch S).trans (Nat.mul_le_mul_right b hS)
-    have h5 : ∏ i ∈ Finset.range (k + 1), (b * M * (s + c * i) : ℝ) =
-        (∏ i ∈ Finset.range k, (b * M * ((s + c : ℕ) + c * i) : ℝ)) * (b * M * s) := by
-      rw [Finset.prod_range_succ']
+    have h1 : (R.gen ^ (n + 1)) F h = ∑ i ∈ hR.touch S, (R.gen ^ n) (part R i F) h := by
+      rw [pow_succ, Module.End.mul_apply, hR.gen_eq hF, map_sum, Finset.sum_apply]
+    have h2 : ∀ i ∈ hR.touch S, |(R.gen ^ n) (part R i F) h| ≤
+        (∏ i ∈ range n, (b * (2 * M) * ((s + c : ℕ) + c * i) : ℝ)) * (2 * M * B) := fun i _ ↦
+      ih (s + c) _ _ _ (hR.part_sees hF i) ((hR.card_look S i).trans (Nat.add_le_add_right hS c))
+        (hR.part_le hB i) h
+    have h3 : 0 ≤ (∏ i ∈ range n, (b * (2 * M) * ((s + c : ℕ) + c * i) : ℝ)) * (2 * M * B) :=
+      mul_nonneg (prod_nonneg fun i _ ↦ by positivity) (by positivity)
+    have h4 : (#(hR.touch S) : ℝ) ≤ (s : ℝ) * b := by
+      exact_mod_cast (hR.card_touch S).trans (Nat.mul_le_mul_right b hS)
+    have h5 : ∏ i ∈ range (n + 1), (b * (2 * M) * (s + c * i) : ℝ) =
+        (∏ i ∈ range n, (b * (2 * M) * ((s + c : ℕ) + c * i) : ℝ)) * (b * (2 * M) * s) := by
+      rw [prod_range_succ']
       congr 1
-      · refine Finset.prod_congr rfl fun i _ ↦ ?_
+      · refine prod_congr rfl fun i _ ↦ ?_
         push_cast
         ring
       · push_cast
         ring
     rw [h1, h5]
-    calc |∑ j ∈ R.touch S, A.gen^[k] (A.move j F) h|
-        ≤ ∑ j ∈ R.touch S, |A.gen^[k] (A.move j F) h| := Finset.abs_sum_le_sum_abs _ _
-      _ ≤ (R.touch S).card •
-          ((∏ i ∈ Finset.range k, (b * M * ((s + c : ℕ) + c * i) : ℝ)) * (M * B)) :=
-        Finset.sum_le_card_nsmul _ _ _ h2
-      _ ≤ (s * b : ℝ) * ((∏ i ∈ Finset.range k, (b * M * ((s + c : ℕ) + c * i) : ℝ)) * (M * B)) := by
+    calc |∑ i ∈ hR.touch S, (R.gen ^ n) (part R i F) h|
+        ≤ ∑ i ∈ hR.touch S, |(R.gen ^ n) (part R i F) h| := abs_sum_le_sum_abs _ _
+      _ ≤ #(hR.touch S) •
+          ((∏ i ∈ range n, (b * (2 * M) * ((s + c : ℕ) + c * i) : ℝ)) * (2 * M * B)) :=
+        sum_le_card_nsmul _ _ _ h2
+      _ ≤ (s * b : ℝ) *
+          ((∏ i ∈ range n, (b * (2 * M) * ((s + c : ℕ) + c * i) : ℝ)) * (2 * M * B)) := by
         rw [nsmul_eq_mul]
         exact mul_le_mul_of_nonneg_right h4 h3
       _ = _ := by ring
 
-/-- **The powers of the generator grow at most like `a ^ k * k!`.** -/
-theorem iterate_le (R : A.Range b c M) {s : ℕ} {S : Finset V} {F : Ω → ℝ} {B : ℝ}
-    (hF : Sees A.val S F) (hS : S.card ≤ s) (hB : ∀ h, |F h| ≤ B) (k : ℕ) (h : Ω) :
-    |A.gen^[k] F h| ≤ B * ((b * M * (s + c)) ^ k * (k.factorial : ℝ)) := by
-  have hM := R.nonneg
+/-- **The powers of the generator grow at most like `a ^ n * n !`.** -/
+theorem gen_pow_le (hR : IsShort R b c M) {S : Finset ℤ} {F : Front → ℝ} {B : ℝ} (hF : Sees S F)
+    (hB : ∀ h, |F h| ≤ B) (n : ℕ) (h : Front) :
+    |(R.gen ^ n) F h| ≤ B * ((b * (2 * M) * (#S + c)) ^ n * (n ! : ℝ)) := by
+  have hM := hR.nonneg
   have hB0 : 0 ≤ B := (abs_nonneg _).trans (hB h)
-  refine (R.iterate_le_prod k s S F B hF hS hB h).trans ?_
+  refine (hR.gen_pow_le_prod n #S S F B hF le_rfl hB h).trans ?_
   rw [mul_comm _ B]
   refine mul_le_mul_of_nonneg_left ?_ hB0
-  have h1 : ∏ i ∈ Finset.range k, (b * M * (s + c * i) : ℝ) ≤
-      ∏ i ∈ Finset.range k, (b * M * (s + c)) * ((i + 1 : ℕ) : ℝ) := by
-    refine Finset.prod_le_prod (fun i _ ↦ by positivity) fun i _ ↦ ?_
-    rw [mul_assoc (b * M : ℝ)]
-    refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (Nat.cast_nonneg b) hM)
-    have h2 : (0 : ℝ) ≤ s * i := by positivity
+  have h1 : ∏ i ∈ range n, (b * (2 * M) * (#S + c * i) : ℝ) ≤
+      ∏ i ∈ range n, (b * (2 * M) * (#S + c)) * ((i + 1 : ℕ) : ℝ) := by
+    refine prod_le_prod (fun i _ ↦ by positivity) fun i _ ↦ ?_
+    rw [mul_assoc (b * (2 * M) : ℝ)]
+    refine mul_le_mul_of_nonneg_left ?_ (by positivity)
+    have h2 : (0 : ℝ) ≤ (#S : ℝ) * i := by positivity
     have h3 : (0 : ℝ) ≤ c := Nat.cast_nonneg c
-    push_cast
-    linarith [mul_add (s + c : ℝ) i 1, add_mul (s : ℝ) c i]
+    have h4 : ((#S : ℝ) + c) * ((i + 1 : ℕ) : ℝ) = #S + c * i + (#S * i + c) := by
+      push_cast
+      ring
+    rw [h4]
+    linarith
   refine h1.trans (le_of_eq ?_)
-  rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_range,
-    ← Finset.prod_range_add_one_eq_factorial, Nat.cast_prod]
+  rw [prod_mul_distrib, prod_const, card_range, ← prod_range_add_one_eq_factorial, Nat.cast_prod]
 
-end Moves.Range
+end IsShort
 
 end GroupApproximation.Growth.Line

@@ -48,23 +48,25 @@ theorem abs_flip_le {o : Steps m} {φ : Steps m → ℝ} {δ : ℝ} (h0 : 0 ≤ 
     · exact absurd (a.trans b.symm) h1
 
 /-- Along a word of rings a function changes by at most `δ` at each ring. -/
-theorem abs_run_sub_le {o : Steps m} {φ : Steps m → ℝ} {δ : ℝ} (h0 : 0 ≤ δ)
-    (h : ∀ (w : Steps m) (j : Fin m), SameEnds o w → |φ (flip j w) - φ w| ≤ δ)
-    (u : List (Fin m × Bool)) : ∀ {s : Steps m}, SameEnds o s → |φ (run u s) - φ s| ≤ u.length * δ := by
+theorem norm_run_sub_le {E : Type*} [SeminormedAddCommGroup E] {o : Steps m} {φ : Steps m → E}
+    {δ : ℝ} (h0 : 0 ≤ δ)
+    (h : ∀ (w : Steps m) (j : Fin m), SameEnds o w → ‖φ (flip j w) - φ w‖ ≤ δ)
+    (u : List (Fin m × Bool)) :
+    ∀ {s : Steps m}, SameEnds o s → ‖φ (run u s) - φ s‖ ≤ u.length * δ := by
   induction u with
   | nil =>
     intro s _
-    rw [run_nil, sub_self, abs_zero, List.length_nil, Nat.cast_zero, zero_mul]
+    rw [run_nil, sub_self, norm_zero, List.length_nil, Nat.cast_zero, zero_mul]
   | cons r u ih =>
     intro s hs
     have h1 := ih (hs.trans (sameEnds_hit r s))
-    have h2 : |φ (hit r s) - φ s| ≤ δ := by
+    have h2 : ‖φ (hit r s) - φ s‖ ≤ δ := by
       rcases hit_eq_or r s with e | e
-      · rw [e, sub_self, abs_zero]
+      · rw [e, sub_self, norm_zero]
         exact h0
       · rw [e]
         exact h s r.1 hs
-    have h3 := abs_sub_le (φ (run u (hit r s))) (φ (hit r s)) (φ s)
+    have h3 := norm_sub_le_norm_sub_add_norm_sub (φ (run u (hit r s))) (φ (hit r s)) (φ s)
     rw [run_cons, List.length_cons, Nat.cast_succ, add_mul, one_mul]
     linarith
 
@@ -75,7 +77,8 @@ theorem osc_le {L : ℕ} (hL : WordBound m L) {o : Steps m} {φ : Steps m → �
       φ (flip j w) - φ w ≤ δ) {s t : Steps m} (hs : SameEnds o s) (ht : SameEnds o t) :
     |φ t - φ s| ≤ L * δ := by
   obtain ⟨u, h1, h2⟩ := hL.connect (hs.symm.trans ht)
-  have h3 := abs_run_sub_le h0 (fun w j hw ↦ abs_flip_le h0 hφ h j hw) u hs
+  have h3 : |φ (run u s) - φ s| ≤ u.length * δ :=
+    norm_run_sub_le h0 (fun w j hw ↦ abs_flip_le h0 hφ h j hw) u hs
   rw [h2] at h3
   exact h3.trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 h1) h0)
 

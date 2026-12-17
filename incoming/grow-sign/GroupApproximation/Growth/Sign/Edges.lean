@@ -12,10 +12,11 @@ import GroupApproximation.Growth.Sign.Window
 set_option autoImplicit false
 
 open Finset
+open GroupApproximation.Growth.Front
 
-namespace GroupApproximation.Growth
+namespace GroupApproximation.Growth.Sign
 
-namespace Sign
+section Pairs
 
 variable {X : Type*} {ν ρ : X → ℝ} {φ : X → X}
 
@@ -149,7 +150,7 @@ theorem two_moves_nonpos [Preorder X] {T S : X → Prop} {u d : X → X} {A B : 
   rw [tsum_congr e2]
   linarith
 
-end Sign
+end Pairs
 
 namespace Front
 
@@ -195,12 +196,12 @@ theorem up_down_cases (y : ℤ) (h : Front) :
 
 theorem up_add_down (y : ℤ) (G : Front → ℝ) (h : Front) :
     G (h.up y) - G h + (G (h.down y) - G h) = G (h.flip y) - G h := by
-  rcases h.up_down_cases y with ⟨e1, e2⟩ | ⟨e1, e2⟩ <;> rw [e1, e2] <;> ring
+  rcases up_down_cases y h with ⟨e1, e2⟩ | ⟨e1, e2⟩ <;> rw [e1, e2] <;> ring
 
 theorem flipDiff_mul (y : ℤ) (F G : Front → ℝ) (h : Front) :
     flipDiff y F h * flipDiff y G h = (F (h.flip y) - F h) * (G (h.flip y) - G h) := by
   unfold flipDiff
-  rcases h.up_down_cases y with ⟨e1, e2⟩ | ⟨e1, e2⟩ <;> rw [e1, e2] <;> ring
+  rcases up_down_cases y h with ⟨e1, e2⟩ | ⟨e1, e2⟩ <;> rw [e1, e2] <;> ring
 
 end Front
 
@@ -324,13 +325,13 @@ theorem liftLeft_facts {N : ℕ} (hN : 0 < N) (a b : ℝ) {s : ℤ} (hs : s = 1 
   · refine Front.ext_iff'.2 fun x ↦ ?_
     rw [Front.liftLeft_apply]
     by_cases hx : x ≤ -N
-    · rw [if_pos hx, if_neg (by omega), ht.left hx]
+    · rw [if_pos hx, if_neg (by omega), Tidy.left ht hx]
       ring
     · rw [if_neg hx]
   · refine Front.ext_iff'.2 fun x ↦ ?_
     rw [Front.liftLeft_apply]
     by_cases hx : x ≤ -N
-    · rw [if_pos hx, e1, e2, if_pos (by omega), ht.left hx]
+    · rw [if_pos hx, e1, e2, if_pos (by omega), Tidy.left ht hx]
       ring
     · rw [if_neg hx, Front.liftLeft_apply, if_neg hx]
   · rw [boxWeight_of_tidy a b (tidy_liftLeft hN s ht), boxWeight_of_tidy a b ht, e1, e3]
@@ -359,13 +360,13 @@ theorem liftRight_facts {N : ℕ} (hN : 0 < N) (a b : ℝ) {s : ℤ} (hs : s = 1
   · refine Front.ext_iff'.2 fun x ↦ ?_
     rw [Front.liftRight_apply]
     by_cases hx : (N : ℤ) ≤ x
-    · rw [if_pos hx, if_neg (by omega), ht.right hx]
+    · rw [if_pos hx, if_neg (by omega), Tidy.right ht hx]
       ring
     · rw [if_neg hx]
   · refine Front.ext_iff'.2 fun x ↦ ?_
     rw [Front.liftRight_apply]
     by_cases hx : (N : ℤ) ≤ x
-    · rw [if_pos hx, e1, e2, if_pos (by omega), ht.right hx]
+    · rw [if_pos hx, e1, e2, if_pos (by omega), Tidy.right ht hx]
       ring
     · rw [if_neg hx, Front.liftRight_apply, if_neg hx]
   · rw [boxWeight_of_tidy a b (tidy_liftRight hN s ht), boxWeight_of_tidy a b ht, e1, e3]
@@ -375,4 +376,4 @@ theorem liftRight_facts {N : ℕ} (hN : 0 < N) (a b : ℝ) {s : ℤ} (hs : s = 1
     push_cast
     ring
 
-end GroupApproximation.Growth
+end GroupApproximation.Growth.Sign
