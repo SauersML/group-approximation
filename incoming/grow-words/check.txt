@@ -1,4 +1,4 @@
-# grow-words, 2026-12-17 13:17: Words of single flips on paths with steps +1 and -1
+# grow-words, 2026-12-17 13:29: Words of single flips on paths with steps +1 and -1
 GroupApproximation.Growth.Words.Statement
 GroupApproximation.Growth.Words.Chains
 GroupApproximation.Growth.Words.Steps
@@ -6,4 +6,6 @@ GroupApproximation.Growth.Words.Sort
 GroupApproximation.Growth.Words.Window
 GroupApproximation.Growth.Words.Connection
 GroupApproximation.Growth.Words.Count
-GroupApproximation.Growth.Words.Main Growth.Words.connectionStatement Growth.Words.chainStatement Growth.Words.energyStatement Growth.Words.oscStatement Growth.Words.countStatement
+GroupApproximation.Growth.Words.Sites
+GroupApproximation.Growth.Words.Separation
+GroupApproximation.Growth.Words.Main GroupApproximation.Growth.Words.connectionStatement GroupApproximation.Growth.Words.chainStatement GroupApproximation.Growth.Words.energyStatement GroupApproximation.Growth.Words.oscStatement GroupApproximation.Growth.Words.countStatement GroupApproximation.Growth.Words.separationStatement

@@ -24,7 +24,7 @@ Two consequences, for a function `G` of the profile with values in a normed grou
 
 set_option autoImplicit false
 
-namespace Growth.Words
+namespace GroupApproximation.Growth.Words
 
 section Paths
 
@@ -416,4 +416,4 @@ theorem norm_sub_le_sum_flips (G : (V → ℤ) → E) {W : Finset V} {o : V → 
 
 end Norms
 
-end Growth.Words
+end GroupApproximation.Growth.Words

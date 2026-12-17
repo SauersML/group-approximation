@@ -13,7 +13,7 @@ number `k` and `k + 1`: it exchanges `-1, +1` to `+1, -1` and does nothing other
 
 set_option autoImplicit false
 
-namespace Growth.Words
+namespace GroupApproximation.Growth.Words
 
 /-- The step that belongs to a truth value. -/
 def step : Bool → ℤ
@@ -220,4 +220,4 @@ theorem hasSteps_act_false {s : ℕ → ℤ} {u v : List Bool} {p q : Bool}
   · rw [hval, hne (u.length + 1 + 1) (by omega), h2, h1]
     ring
 
-end Growth.Words
+end GroupApproximation.Growth.Words

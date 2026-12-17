@@ -1,18 +1,19 @@
 import GroupApproximation.Growth.Words.Chains
 import GroupApproximation.Growth.Words.Connection
+import GroupApproximation.Growth.Words.Separation
 import GroupApproximation.Growth.Words.Count
 
 /-!
 # The statements on words of flips hold
 
 Proofs of the statements in `Statement.lean`: connection, chains, paths at distance at most two,
-oscillation, numbers of paths and flips. The mathematics is elementary; it is the combinatorial part of
+oscillation, numbers of paths and flips, separation. The mathematics is elementary; it is the combinatorial part of
 the comparison of two flips with the same surroundings in a height process with reversible moves.
 -/
 
 set_option autoImplicit false
 
-namespace Growth.Words
+namespace GroupApproximation.Growth.Words
 
 variable (V : Type*) [AddCommGroupWithOne V] [DecidableEq V]
 
@@ -32,4 +33,8 @@ theorem countStatement : CountStatement V :=
   fun _ _ o hV => ⟨pathClass_finite hV o, pathClass_ncard_le hV o, flips_finite hV o,
     flips_ncard_le hV o⟩
 
-end Growth.Words
+theorem separationStatement : SeparationStatement V :=
+  fun _ _ _ _ _ _ _ hV hh hg ha hle hpar hne h0 h1 hy hf =>
+    separation hV hh hg ha hle hpar hne h0 h1 hy hf
+
+end GroupApproximation.Growth.Words

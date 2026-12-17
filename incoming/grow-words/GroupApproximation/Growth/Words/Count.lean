@@ -11,7 +11,7 @@ So there are at most `2 ^ m` of them, and at most `m * 2 ^ m` flips.
 
 set_option autoImplicit false
 
-namespace Growth.Words
+namespace GroupApproximation.Growth.Words
 
 variable {V : Type*} [AddCommGroupWithOne V] [DecidableEq V]
 
@@ -87,4 +87,4 @@ theorem flips_ncard_le {x : V} {m : ℕ} (hV : Fits V m) (o : V → ℤ) :
   rw [Set.ncard_prod, Set.ncard_coe_finset, Finset.card_range]
   exact Nat.mul_le_mul_left m (pathClass_ncard_le hV o)
 
-end Growth.Words
+end GroupApproximation.Growth.Words

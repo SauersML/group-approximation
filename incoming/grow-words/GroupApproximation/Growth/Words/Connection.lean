@@ -13,7 +13,7 @@ have the same number of common steps `+1`, so their words are permutations of ea
 
 set_option autoImplicit false
 
-namespace Growth.Words
+namespace GroupApproximation.Growth.Words
 
 theorem exists_split : ∀ (k : ℕ) (l : List Bool), k + 2 ≤ l.length →
     ∃ (u : List Bool) (p q : Bool) (v : List Bool), l = u ++ p :: q :: v ∧ u.length = k
@@ -162,4 +162,4 @@ theorem connection {m : ℕ} {x y y' : V} {a b a' b' : V → ℤ} (hV : Fits V m
 
 end Flips
 
-end Growth.Words
+end GroupApproximation.Growth.Words

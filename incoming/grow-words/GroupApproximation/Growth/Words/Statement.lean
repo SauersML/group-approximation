@@ -27,7 +27,7 @@ There is no probability here. The words and the bounds do not depend on `V`.
 
 set_option autoImplicit false
 
-namespace Growth.Words
+namespace GroupApproximation.Growth.Words
 
 section Defs
 
@@ -165,4 +165,4 @@ def SeparationStatement : Prop :=
 
 end Statements
 
-end Growth.Words
+end GroupApproximation.Growth.Words

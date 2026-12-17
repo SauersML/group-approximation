@@ -18,7 +18,7 @@ in which the paths differ (`decShift`).
 
 set_option autoImplicit false
 
-namespace Growth.Words
+namespace GroupApproximation.Growth.Words
 
 /-- The lower sequence `s` and the upper sequence `t` have the steps `P`. -/
 def HasPairs (P : List (Bool × Bool)) (s t : ℕ → ℤ) : Prop :=
@@ -270,4 +270,4 @@ theorem go_common {m : ℕ} {l l' : List Bool} (hlen : l.length = m + 1) (h : l.
   rw [List.length_map, hlen, Nat.one_mul, flatMap_decShift, flatMap_decShift] at h2
   exact h2
 
-end Growth.Words
+end GroupApproximation.Growth.Words

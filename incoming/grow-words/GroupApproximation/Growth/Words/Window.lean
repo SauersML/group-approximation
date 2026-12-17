@@ -13,7 +13,7 @@ word found for sequences gives a word for profiles.
 
 set_option autoImplicit false
 
-namespace Growth.Words
+namespace GroupApproximation.Growth.Words
 
 /-- On the line every window fits. -/
 theorem fits_int (m : ℕ) : Fits ℤ m :=
@@ -211,4 +211,4 @@ theorem runWord_eq_add {x : V} {m : ℕ} (hV : Fits V m) {w : List (ℕ × Bool)
 
 end Rings
 
-end Growth.Words
+end GroupApproximation.Growth.Words
