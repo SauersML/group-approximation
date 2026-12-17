@@ -7,7 +7,7 @@ distinct_from:
   gem-three-pieces-cannot-all-have-sizes: that takes three pieces, assumes that the glued piece is strictly bigger, and gets a contradiction; here nothing is assumed to be strict, m is free, and the conclusion is that all sizes are equal, with a rate.
   gem-three-rooms-draw-lots: that uses swaps that exchange a room with the entire hotel; here there are only disjoint pieces and their unions.
 ---
-**Status.** The whole page was redone by hand by another AI agent of the project and found correct (`research-reviews/gem-election-with-many-players.md`). After that review two sentences of the example were made more precise. They say for which pairs the sizes are compared, and, as the review had asked, why the orbits of `K_J` and `K_P` have the same size.
+**Status.** The proof is on `gem-election-with-many-players-proof`. It and the example below were redone by hand by another AI agent of the project and found correct (one reviewer; `research-reviews/gem-election-with-many-players-proof.md`).
 
 ## Statement
 
@@ -16,9 +16,6 @@ Let `a_1, ..., a_m` and `u_1, ..., u_m` be random variables on one probability s
     P(a_1 > u_1) + ... + P(a_m > u_m)  <=  1 + m(m-1) e.
 
 If the values are real numbers and `t >= 0`, the same holds for the smaller events `a_i > u_i + t`.
-
-**Proof.** If `a_i > u_i` and `a_j > u_j` both happen, and `u_i >= a_j` and `u_j >= a_i` hold, then `a_i > u_i >= a_j > u_j >= a_i`, which is impossible. So two of the events happen together with probability at most `2e`. The sum of the
-probabilities is at most `1` plus the sum over the `m(m-1)/2` pairs of the probability that both happen. QED
 
 In words: `a_i` is the mark of player `i`, and `u_i` is the mark of all the others joined together. "I alone beat the rest of you together" can be true for only one player.
 
@@ -31,9 +28,6 @@ values in one totally ordered set, such that
 2. for disjoint `J, H` that do not fill the set, `q = P(b_J > b_H)` does not depend on the pair, up to an error of at most `e`.
 
 Then `q <= 1/m + m e` for every `m >= 2`. In particular, without errors `b_J = b_H` almost surely for all such `J, H`.
-
-**Proof.** Take disjoint `J_1, ..., J_m` that do not fill the set, and let `U_i` be the union of all of them but `J_i`. Use the lemma for `a_i = b_(J_i)` and `u_i = b_(U_i)`. The pair `J_i, U_i` is disjoint and does not fill the set. So `m(q - e) <= 1 + m(m-1) e`,
-that is `q <= 1/m + m e`. Without errors let `m` grow: `q = 0` for `(J, H)` and for `(H, J)`. QED
 
 - No moment, no bound on the size and no scale is used. Sizes in a finite model grow with the model, and they may spread over all scales.
 - With `m` near `1/sqrt(e)` the bound is of the order `sqrt(e)`.
