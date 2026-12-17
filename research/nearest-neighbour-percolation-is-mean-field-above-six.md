@@ -80,6 +80,16 @@ Without transitivity V can be negative at some points, and that is what happens 
 measure is not reflection positive for any q that is not an integer (Biskup, J. Stat. Phys. 92, 1998; abstract only), so one cannot pass from the Potts models q = 2, 3, ... to q = 1 that way. *What a counterexample would look like (heuristic):* on a graph with volume growth R^D on which a walk needs time R^2, large critical clusters would need dimension at least (D+2)/2 + 1/6, that is 2.67 for D = 3 and 3.17 for D = 4; on the grids one expects about 2.52 and 3.05.
 Places to look: the Heisenberg group (D = 4), where eta can be simulated, and a tree times Z. *Killed by:* one family of such graphs on which the best C is unbounded for every kappa < 1/3.
 
+*The smallest open case: two layers (by hand, the two formulas checked by a second AI agent).* Take a finite transitive graph G_0 with N points, two copies of it, and join (x,0) and (x,1) with probability w for every x. For the function f that is +1 on one layer and -1 on the other (W) becomes a bound for one number,
+
+    D(w) = sum over x of ( tau((0,0),(x,0)) - tau((0,0),(x,1)) ) = (1/2N) E[ sum over clusters C of f(C)^2 ],
+
+where f(C) is the sum of f over C. One expects `D(w) <= C/w`, for all G_0 and all p. *What is exact:* remove the edge between y_0 = (y,0) and y_1 = (y,1). On the event that the two are then not connected let `a = f(C(y_0))` and `b = -f(C(y_1))`. Exchanging the layers shows that the other event contributes 0, and Russo's formula gives
+
+    D = (1-w) E[a; not connected],        dD/dw = - E[ab; not connected].
+
+*Missing:* `E[ab; not connected] >= c E[a; not connected]^2` with a universal c > 0. Then `dD/dw <= -c D^2` and `D <= 1/(cw)`. For (W) with some kappa < 1/3 a power of D above 13/7 instead of 2 would do. *What does not suffice:* symmetry and positive association of the law inside a layer. If each layer were, by a fair coin, either one single cluster or only single points, D would be at least about `N(1-w)^2/4`. So a proof has to use that the edges inside a layer are independent: a layer cannot be torn between one large cluster and dust. *What would kill it:* graphs G_0 and probabilities for which `w D(w)` is unbounded.
+
 **Path 4. The gluing inequality of 2026.** For a finite graph with independent edges of any probabilities, a nonempty set A of vertices and vertices s, t:
 `P(s <-> A, s <-> t) >= P(s <-> A) min_{a in A} P(a <-> t)`. Kozma and Nitzan conjectured it (arXiv:2401.12397, 2024). By Gouéré's note arXiv:2610.30063 (21 October 2026) it was proved first in a Lean 4 development by Justin Leder
 (https://github.com/anthropics/formal-math/tree/795efb86f191735c5481675763537cfb4ff37e55/percolation), then in an OpenAI preprint
