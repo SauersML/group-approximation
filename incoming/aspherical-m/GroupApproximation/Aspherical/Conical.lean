@@ -1,4 +1,5 @@
 import GroupApproximation.Aspherical.GlueOpen
+import GroupApproximation.Aspherical.ConicalDef
 
 /-!
 # Conical neighbourhoods, the flip, and the exchange of a piece without boundaries
@@ -29,14 +30,6 @@ open Set Topology
 open scoped NNReal
 
 noncomputable section
-
-/-- **A conical space**, with the core `ρ = 0`. -/
-structure IsConical {O : Type*} [TopologicalSpace O] [MulAction ℝ≥0 O] (ρ : O → ℝ≥0) : Prop where
-  continuous_act : Continuous fun q : ℝ≥0 × O ↦ q.1 • q.2
-  continuous : Continuous ρ
-  smul : ∀ (c : ℝ≥0) (x : O), ρ (c • x) = c * ρ x
-  fixed : ∀ (c : ℝ≥0) (x : O), ρ x = 0 → c • x = x
-  compact : ∀ s : ℝ≥0, IsCompact {x | ρ x ≤ s}
 
 namespace IsConical
 
@@ -377,7 +370,6 @@ theorem compactSpace_exchange [CompactSpace W] [CompactSpace M] (h : IsConical �
   · obtain ⟨x, hx, e⟩ : b.1 ∈ i' '' {x | ρ x < 1} := not_not.1 hb
     have hx0 : ρ x ≠ 0 := fun e' ↦ b.2 ⟨x, e', e⟩
     refine ⟨h.flip ⟨x, hx0⟩, ?_, h.flip_far hi.injective ⟨x, hx0⟩ hx⟩
-    change rimMap hi'.injective (h.flip (h.flip ⟨x, hx0⟩)) = b
     rw [h.flip_apply_flip]
     exact Subtype.ext e
 

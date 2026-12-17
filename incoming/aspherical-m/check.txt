@@ -1,3 +1,4 @@
-# aspherical-m, 2026-12-16 21:09: Gluing along open subsets; conical neighbourhoods, and the exchange of a piece of a space by the flip
+# aspherical-m, 2026-12-16 21:27: Gluing along open subsets; conical neighbourhoods, and the exchange of a piece of a space by the flip
 GroupApproximation.Aspherical.GlueOpen GroupApproximation.Aspherical.Glued.isOpenEmbedding_left GroupApproximation.Aspherical.Glued.isOpenEmbedding_right GroupApproximation.Aspherical.Glued.t2Space GroupApproximation.Aspherical.Glued.compactSpace
 GroupApproximation.Aspherical.Conical GroupApproximation.Aspherical.IsConical.t2Space_exchange GroupApproximation.Aspherical.IsConical.compactSpace_exchange GroupApproximation.Aspherical.IsConical.isOpenEmbedding_shrink GroupApproximation.Aspherical.IsConical.exists_shrink
+GroupApproximation.Aspherical.Slide GroupApproximation.Aspherical.IsFlow.exists_slide GroupApproximation.Aspherical.IsFlow.exists_slide_sub
