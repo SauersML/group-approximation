@@ -17,3 +17,10 @@ for `G(0,x)`, and the Poincare inequality gives an upper bound, both in terms of
 - `climb.c`, `climb_all.sh`: a different strength on each edge, 4 and 5 points, doubles. The same comparison and the one-step inequality `G(0,x) <= sum_v u_{0v}^2 G'(v,x)` (`G'`: without the point 0).
   1,500 climbs on 4 points and 160 on 5 points for each: none above 1. The largest ratios sit in a corner where the edge `0x` is strong and all others are as weak as allowed; there the ratio tends to 1.
 - `triple.c`, `triple_all.sh`: `m, b, c` the three correlations of three points. `E mbc > 0` in all climbs on 3 to 5 points. `E mbc >= E m^2 c^2` is false: ratio 1.06 on the triangle.
+- `peredge.c`, `peredge_all.sh`: exact, a separate `tau_e` for every edge, and every flip pattern `h` for itself: `E N^2 - E N(x)^2 Z(hx)^2 / Z(x)^2`. Only coefficients `>= 0` in `tau_e, 1 - tau_e` on the triangle, the square,
+  the square with a diagonal and all six edges on 4 points (1,000,000 coefficients for each `h`).
+- `flip_check.py`: the same with fractions over all signs and spins, 3,840 cases on 4 points, none negative. `flip.c`: search with rounding on 4 and 5 points, also with four marked points; no violation.
+- `chord.c`: the difference is not above the straight line between removing and contracting an edge (false on the triangle), so that induction fails.
+- `check_attempts.py`: the examples of attempts 7 and 9 and the lemma on weights `Zhat^n`, `n >= 2`, with fractions.
+- `exact6.py N STATE SECONDS`: as `exact_pm.py`, fast enough for 6 points, only graphs that do not split; goes on where it stopped. `exact6_control.py N`: with the glass side 2 % larger every graph must fail, and does.
+  `N = 3, 4, 5`: 2, 8, 48 graphs, no violation. `N = 6`: not run yet.
