@@ -1,2 +1,3 @@
-# aspherical-h4, 2026-12-16 21:04: Neighbourhood retracts of neighbourhood retracts; maps that differ only on a piece that is a neighbourhood retract
+# aspherical-h4, 2026-12-16 21:32: Neighbourhood retracts of neighbourhood retracts; maps that differ only on such a piece; a self-map that is a homeomorphism over some open set
 GroupApproximation.Aspherical.RetractPieces GroupApproximation.Aspherical.IsNbhdRetract.isEuclideanRetract GroupApproximation.Aspherical.IsNbhdRetract.locallyPathConnectedSpace GroupApproximation.Aspherical.homotopicRel_of_retract_piece
+GroupApproximation.Aspherical.Sheet GroupApproximation.Aspherical.exists_pushOff GroupApproximation.Aspherical.exists_extension_of_loops GroupApproximation.Aspherical.exists_homeomorph_over GroupApproximation.Aspherical.exists_sheet
