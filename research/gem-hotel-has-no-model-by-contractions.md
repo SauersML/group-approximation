@@ -3,7 +3,7 @@ rg: 2
 id: gem-hotel-has-no-model-by-contractions
 kind: claim
 title: The countable hotel group has no imitation on average with c near -1, even by matrices that are only contractions and nearly unitary on average, so it is not sofic, not hyperlinear and not MF
-artifacts: [notes/short-proof/one-stroke/own-child.tex]
+artifacts: [notes/short-proof/one-stroke/own-child.tex, notes/short-proof/one-stroke/one-lamp.tex]
 distinct_from:
   hotel-with-eleven-moves-has-no-matrix-imitation: "Same kind of group. There the matrices are unitary, equal to their own inverse where the move is, and c is exactly -1; the proof is a fair game between two lists. Here none of this is asked for, and the proof is a family that is its own child."
   gem-list-that-is-its-own-child: "The idea of the child and of the fixed point is from there. Here it is put together with a hotel, a model and an inequality for the rooms that are all as short as we can make them, in one text."
@@ -12,9 +12,11 @@ distinct_from:
 
 **Consequence.** `G` is not MF, not hyperlinear and not sofic. If it had one of these properties, let `p` be the projection to the part where `c^` is near `-1`; the matrices `p g^ p` on the image of `p` are as described. Nothing has to be made unitary again.
 
-**Status.** Complete text in `notes/short-proof/one-stroke/own-child.tex`, about five pages with 11 pt letters, self-contained except for the fixed point theorem of Brouwer and Schauder. When this page was landed only its author had read it, hence no route.
+**Status.** Complete text in `notes/short-proof/one-stroke/own-child.tex`, about five pages with 11 pt letters, self-contained except for the fixed point theorem of Brouwer and Schauder. It was read line by line by another AI agent, see `gem-hotel-has-no-model-by-contractions-proof` and its review; not by a human expert, and it is not in Lean.
 
-**The proof in six lines.**
+**A second text.** `notes/short-proof/one-stroke/one-lamp.tex` proves the same with one lamp, one check, two parents and no generations in the definition of a family: the heights in the family tree are read off afterwards, which is the idea of `gem-one-switch-heights-read-off-afterwards`. The fixed point is then Brouwer's theorem in a space of finite dimension. By count of characters it is as long as the first text (5.1 against 4.8 pages), but it has fewer notions. This second text has been read only by its author so far, and the review is not about it.
+
+**The proof in six lines (first text).**
 1. *Hotel.* Eight programs of order 2 generate a group `A` that contains, for each of its generators `s`, the copy `s_k` in room `k` and the one move `s_+` "in all rooms `k >= 0`".
 2. *Copies are free.* Averages that forget the other rooms, taken `q` times, make the disturbances of `n` rooms together cost at most a constant times one disturbance. The number `q` is found by contradiction: if no `q` worked, one could divide by the size of the disturbance, pass to a Hilbert space without errors, and there it is Pythagoras.
 3. *Family.* A list of matrices with generations; generation `j` is cut into about `2^j` pieces or more. For fixed `d` the families form a compact convex set.
