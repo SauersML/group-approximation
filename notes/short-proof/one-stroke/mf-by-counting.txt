@@ -1,5 +1,5 @@
 # The hotel group is not MF: six cats sleep where four was the most
-Status: draft by an AI agent, read by one other AI agent, who found no error. No human expert has read it. Only the worst-case ruler (operator norm). Nothing here says that the group is
+Status: complete proof by an AI agent, read in full by three other AI agents, who found no error. No human expert has read it. Only the worst-case ruler (operator norm). Nothing here says that the group is
 not hyperlinear or not sofic. Picture: six-cats.svg in this folder. No theorem is cited.
 
 Theorem. Let G be the group of section 1 and c its move "flip the sign". Let g -> g^ be a sequence of maps from G to unitary d x d matrices (d may
@@ -50,7 +50,7 @@ For k not i, s_k is in A^i, so it fixes y_i. It commutes with A^k, hence with P_
 Suppose c^ does not tend to 1. Pass to a subsequence with ||c^ - 1|| >= delta > 0. We write u ~ v if ||u - v|| -> 0.
 
 We may assume c^ = -1. From 1^1^ ~ 1^ we get 1^ ~ 1, so (c^)^2 ~ 1, and all eigenvalues of c^ are close to 1 or to -1. Let pi be the projection to the
-eigenspaces of those closer to -1. It is not 0 at late terms, as ||c^ - 1|| >= delta. Since c^ ~ 1 - 2 pi and c commutes with every g, pi g^ ~ g^ pi. So the matrices
+eigenspaces of those closer to -1. It is not 0 at late terms, as ||c^ - 1|| >= delta (this is the only use of delta). Since c^ ~ 1 - 2 pi and c commutes with every g, pi g^ ~ g^ pi. So the matrices
 u_g = pi g^ pi on the image of pi satisfy u_g u_k ~ u_gk, u_g* u_g ~ 1 and u_c ~ -1. Write u_g = w q with w unitary, q = (u_g* u_g)^(1/2). Then
 ||u_g - w|| = ||q - 1|| <= ||q^2 - 1|| -> 0. Replace u_g by w for g not c, and u_c by -1.
 
@@ -83,7 +83,7 @@ satisfy b(gh) = b(g) + g b(h), and |b(s_inf)| <= l.
 The room. By Lemma 2, added up over the eight s in S, sum_{i<=n} sum_s |P_i b(s_i)|^2 <= K. So there is a room i <= n with sum_s |P_i b(s_i)|^2 <= K/n. We keep it.
 
 Finitely many moves are enough. P_i u is the shortest vector in the closed convex hull of {gu : g in A^i}: the shortest vector is unique, so A^i fixes it, and P_i
-has the same value P_i u on the whole hull. We use this for the eight vectors b(s_i), s in S, together, that is, in the sum of eight copies of H. So there are finitely many
+has the same value P_i u on the whole hull. We use this for the eight vectors b(s_i), s in S, together, that is, in the sum of eight copies of H, where moves and P_i act on each copy. So there are finitely many
 g_q in A^i and t_q >= 0 with sum t_q = 1, such that sum_s |sum_q t_q g_q b(s_i)|^2 <= (K+1)/n = 1/64. For matrices let Lv = sum_q t_q g_q.v. As the g_q commute with s_i,
 s_i.(Lv) - Lv = L(s_i.v - v) up to a tiny error. So mu/D times sum_j E_i(L e_j)^2 has a limit <= 1/64, and at late terms
      sum_{j=1..D} mu E_i(L e_j)^2 <= D/32.
@@ -104,6 +104,7 @@ Now sigma p_i turns room i into the whole hotel: by (5), mu E(w)^2 <= |w|^2 for 
 But D was the largest possible dimension. This contradiction proves the theorem. QED
 
 ## Where good groups escape, and where the average ruler escapes
+(An explanation, not a part of the proof, and not proved here.)
 - Many groups with good imitations also contain copies of themselves and hidden switches. What the hotel has in addition is that "s in all rooms" is a
   product of finitely many programs. Without this the number K in section 5 may grow with n, and then no good room is found.
 - With errors on average, "the error is small for all matrices v at once" in section 3 is false: v may sit in a small corner where the errors are large.
