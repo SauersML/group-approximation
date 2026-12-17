@@ -1,4 +1,5 @@
 import GroupApproximation.Dye.Folner
+import Mathlib
 
 /-!
 # Towers of almost invariant finite sets exist
@@ -86,21 +87,22 @@ theorem sum_range_mul_mod (f : ℕ → ℕ) (m μ : ℕ) :
       rw [Nat.add_comm (μ * m) x, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt (mem_range.1 hx)]
     rw [Nat.add_one_mul, sum_range_add, ih, h, Nat.add_one_mul]
 
-/-! ## Invariant sets -/
-
 variable {G : Type} [Group G]
 
-theorem Invariant.weaken {K K' F : Finset G} {δ δ' : ℝ} (h : Invariant K δ F) (hK : K' ⊆ K)
-    (hδ : δ ≤ δ') : Invariant K' δ' F :=
+/-! ## Invariant sets -/
+
+open Classical in
+theorem Invariant.card_le {K F B : Finset G} {δ : ℝ} (h : Invariant K δ F) {k : G} (hk : k ∈ K)
+    (hB : ∀ f ∈ B, f ∈ F ∧ k * f ∉ F) : (#B : ℝ) ≤ δ * #F :=
+  le_trans (Nat.cast_le.2 (card_le_card fun f hf ↦ mem_filter.2 (hB f hf))) (h.2 k hk)
+
+theorem Invariant.mono {K K' F : Finset G} {δ δ' : ℝ} (h : Invariant K' δ' F) (hK : K ⊆ K')
+    (hδ : δ' ≤ δ) : Invariant K δ F :=
   ⟨h.1, fun k hk ↦ (h.2 k (hK hk)).trans (mul_le_mul_of_nonneg_right hδ (Nat.cast_nonneg _))⟩
 
-theorem Invariant.card_filter_le {K F : Finset G} {δ : ℝ} (h : Invariant K δ F) {k : G}
-    (hk : k ∈ K) [DecidablePred fun f ↦ k * f ∉ F] : (#{f ∈ F | k * f ∉ F} : ℝ) ≤ δ * #F :=
-  (Nat.cast_le.2 (card_le_card fun _ hf ↦ mem_filter.2 (mem_filter.1 hf))).trans (h.2 k hk)
-
 /-- A set that is very invariant under `K` has at least as many elements as `K`. -/
-theorem Invariant.card_ge {K F : Finset G} {δ : ℝ} (h : Invariant K δ F) (hδ : #K * δ < 1) :
-    #K ≤ #F := by
+theorem Invariant.card_le_card {K F : Finset G} {δ : ℝ} (h : Invariant K δ F)
+    (hδ : (#K : ℝ) * δ < 1) : #K ≤ #F := by
   classical
   have hF : (0 : ℝ) < #F := Nat.cast_pos.2 h.1.card_pos
   obtain ⟨f, hf⟩ : ∃ f, ∀ k ∈ K, k * f ∈ F := by
@@ -111,15 +113,15 @@ theorem Invariant.card_ge {K F : Finset G} {δ : ℝ} (h : Invariant K δ F) (h�
       exact hcon ⟨f, fun k hk ↦ by_contra fun hkf ↦
         hne (mem_biUnion.2 ⟨k, hk, mem_filter.2 ⟨hf, hkf⟩⟩)⟩
     have h2 : (#F : ℝ) ≤ ∑ k ∈ K, (#{f ∈ F | k * f ∉ F} : ℝ) := by
-      exact_mod_cast (card_le_card h1).trans card_biUnion_le
+      exact_mod_cast (Finset.card_le_card h1).trans card_biUnion_le
     have h3 : ∑ k ∈ K, (#{f ∈ F | k * f ∉ F} : ℝ) ≤ ∑ _k ∈ K, δ * #F :=
-      sum_le_sum fun k hk ↦ h.card_filter_le hk
+      sum_le_sum fun k hk ↦ h.card_le hk fun f hf ↦ mem_filter.1 hf
     rw [sum_const, nsmul_eq_mul, ← mul_assoc] at h3
     have h4 := mul_lt_mul_of_pos_right hδ hF
     rw [one_mul] at h4
     linarith
   calc #K = #(K.image (· * f)) := (card_image_of_injective K (mul_left_injective f)).symm
-    _ ≤ #F := card_le_card fun y hy ↦ by
+    _ ≤ #F := Finset.card_le_card fun y hy ↦ by
       obtain ⟨k, hk, rfl⟩ := mem_image.1 hy
       exact hf k hk
 
@@ -292,7 +294,7 @@ theorem exists_lost {M k : ℕ} {W : ℕ → Finset G} {X : Finset (ℕ × G)} {
     · exact mem_union_left _ (mem_sdiff.2 ⟨hx, hxc⟩)
   · have h1 : (#(core M fun r ↦ {f ∈ W r | g * f ∉ W r}) : ℝ) ≤ ε * #(core M W) := by
       rw [card_core, card_core, Nat.cast_sum, Nat.cast_sum, mul_sum]
-      exact sum_le_sum fun r hr ↦ (hW r (mem_range.1 hr)).card_filter_le hg
+      exact sum_le_sum fun r hr ↦ (hW r (mem_range.1 hr)).card_le hg fun f hf ↦ mem_filter.1 hf
     have h2 : (#(X \ core M W) : ℝ) + #(core M W) = 2 ^ k := by
       exact_mod_cast (card_sdiff_add_card_eq_card hsub).trans hX
     have h3 : (#((X \ core M W) ∪ core M fun r ↦ {f ∈ W r | g * f ∉ W r}) : ℝ) ≤
@@ -345,8 +347,13 @@ theorem exists_step {k k' : ℕ} (hk : k ≤ k') {ε : ℝ} (h0 : 0 ≤ ε) {Y X
     ((h (z / 2 ^ k)).1, (e (z % 2 ^ k)).2 * c (h (z / 2 ^ k)) (e (z % 2 ^ k)).1)
   have hu : ∀ z ∈ A, ∀ w ∈ A, u z = u w → z = w := by
     intro z hz w hw hzw
+    have h5 := congrArg Prod.fst hzw
+    have h6 := congrArg Prod.snd hzw
+    change (h (z / 2 ^ k)).1 = (h (w / 2 ^ k)).1 at h5
+    change (e (z % 2 ^ k)).2 * c (h (z / 2 ^ k)) (e (z % 2 ^ k)).1 =
+      (e (w % 2 ^ k)).2 * c (h (w / 2 ^ k)) (e (w % 2 ^ k)).1 at h6
     obtain ⟨h1, h2⟩ := hdis _ (hh1 _ (hAI z hz)) _ ((hA z).1 hz).2.2 _ (hh1 _ (hAI w hw)) _
-      ((hA w).1 hw).2.2 (congrArg Prod.fst hzw) (congrArg Prod.snd hzw)
+      ((hA w).1 hw).2.2 h5 h6
     have h3 := hh2 _ (hAI z hz) _ (hAI w hw) h1
     have h4 := hinj _ (hlt z) _ (hlt w) h2
     rw [← Nat.div_add_mod z (2 ^ k), ← Nat.div_add_mod w (2 ^ k), h3, h4]
@@ -481,11 +488,11 @@ theorem Level.Good.exists_next [Infinite G] {L : Level G} {E : Finset G} {ε : �
     (mul_le_mul_of_nonneg_right (sub_le_sub_left hη1 1) (by positivity)).trans h1
   have hbig : ∀ r < M, (2 : ℝ) ^ L.k ≤ ε * #(W r) := by
     intro r hr
-    have h3 : (n : ℝ) ≤ #(W r) := Nat.cast_le.2 (hK3.trans ((hW r hr).card_ge hη3))
+    have h3 : (n : ℝ) ≤ #(W r) := Nat.cast_le.2 (hK3.trans ((hW r hr).card_le_card hη3))
     have h4 := mul_le_mul_of_nonneg_right h3 h0.le
     have h5 := (div_lt_iff₀ h0).1 hn
     linarith
-  have hq := fun (r : ℕ) (hr : r < M) ↦ hL.holds (W r) ((hW r hr).weaken hK2 hη2)
+  have hq := fun (r : ℕ) (hr : r < M) ↦ hL.holds (W r) ((hW r hr).mono hK2 hη2)
   choose! q c hq1 hq2 hq3 using hq
   obtain ⟨X, hX, hXc⟩ := Infinite.exists_superset_card_eq (core M W) (2 ^ k') h2
   have hm : ∀ i ∈ core M fun r ↦ range (q r), ∀ x ∈ L.Y, (i.1, x.2 * c i.1 i.2 x.1) ∈ X := by
@@ -516,7 +523,7 @@ theorem Level.Good.exists_next [Infinite G] {L : Level G} {E : Finset G} {ε : �
   obtain ⟨e', bad, b1, b2, b3, b4, b5, b6, b7⟩ := exists_step hk.le h0.le hL.inj
     (fun x hx ↦ hL.surj x (hL.sub hx)) hL.card hXc (c := fun i ↦ c i.1 i.2) hm hd hI
   exact ⟨⟨k', X, core M W, e', S', δ'⟩, ⟨hX, b1, b2, b3, hc, hδ', hH.weaken hη1, fun g hg ↦
-    exists_lost hXc hX hc h0'.le (fun r hr ↦ (hW r hr).weaken hK1 hη1) hg⟩,
+    exists_lost hXc hX hc h0'.le (fun r hr ↦ (hW r hr).mono hK1 hη1) hg⟩,
     bad, ⟨hk, b4, b5, b6, b7⟩⟩
 
 /-! ## The tower -/
@@ -558,7 +565,9 @@ theorem nonempty_tower_of_patches [Countable G] [Infinite G] (h : Patches G) :
   · obtain ⟨hv1, hv2⟩ := mem_filter.1 (mem_coe.1 hv)
     refine mem_coe.2 (hT1 _ ((hs' n).mem v (mem_range.1 hv1)) fun h1 ↦ hv2 ?_)
     obtain ⟨w, hw, hwe⟩ := (hs' n).surj _ h1
-    exact ⟨w, hw, congrArg Prod.fst hwe, congrArg Prod.snd hwe⟩
+    have h2 := congrArg Prod.fst hwe
+    have h3 := congrArg Prod.snd hwe
+    exact ⟨w, hw, h2, h3⟩
   · exact (hs' n).inj v (mem_range.1 (mem_filter.1 (mem_coe.1 hv)).1) w
       (mem_range.1 (mem_filter.1 (mem_coe.1 hw)).1) hvw
 
