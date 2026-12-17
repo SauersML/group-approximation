@@ -131,7 +131,7 @@ The other way round, ref-lamps names the repairs for which that agent is not an 
 
 Added by the agent who put the pages on main.
 
-- `cold-ising-mixes-fast-in-every-dimension`: sha256 `d63b66a56067d369a2c971891fb42f7548b60023f020098cf9dc6ff73dcee6e6`
+- `cold-ising-mixes-fast-in-every-dimension`: sha256 `d9e88f115058898462d205af263a090b843f9bb6233efdd554c432d9f564ca21`
 - `cold-ising-mixes-fast-in-every-dimension-proof`: sha256 `91cf03225d11ffbfeaca363d38749dfbf3ecb63cbf3c6c90bb13a85f91d836da`
 
 Both reviewers name the page with sha256 `5bf3ee8cb526f92ad6655b3a1eac1474b861bd1064f46fcd8d013960014b9843`. After that one sentence at the end of the page was corrected, as the first reviewer had asked: in the proof for dimension 3 two wrong arguments had been replaced, not one. That reviewer's verdict covers the page with this correction; the second reviewer has not seen it. The mathematical text is the same.
@@ -139,3 +139,5 @@ Both reviewers name the page with sha256 `5bf3ee8cb526f92ad6655b3a1eac1474b861bd
 The line numbers in the reviews are those of the draft (version 6, sha256 `a33015220f571be4472f27ce80fecf51bc591ed91905e129a194cb8d51d2d6ff`). A program compared the draft with the page before landing: lines 15 to 332 of the draft, the whole mathematical text, are lines 14 to 331 of the page, letter by letter.
 
 Each reviewer proposed some of the repairs in the text and is not an independent reader for these; the other one read them. Both take as given: Lemmas 1 and 2 and the analysis of a random word from `sos-surfaces-without-a-floor-mix-in-polynomial-time-proof`, and section 5 of `cold-ising-plus-boundary-mixes-fast-in-dimension-3-proof`.
+
+Later on 17 December 2026 the claim page changed in one place: it now describes a wider search for earlier work. No reviewer above has seen this change. The theorem and the proof page are the same.
