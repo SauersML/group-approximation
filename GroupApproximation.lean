@@ -5356,6 +5356,7 @@ import GroupApproximation.BieriCentre.CubeTop
 import GroupApproximation.BieriCentre.Defs
 import GroupApproximation.BieriCentre.FPGroup
 import GroupApproximation.BieriCentre.FPModule
+import GroupApproximation.BieriCentre.FiniteGen
 import GroupApproximation.BieriCentre.Links
 import GroupApproximation.BieriCentre.ListComplex
 import GroupApproximation.BieriCentre.ListFP
