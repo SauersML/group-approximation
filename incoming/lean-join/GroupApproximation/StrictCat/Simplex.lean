@@ -84,7 +84,8 @@ theorem alt_sum {ι : Type} [LinearOrder ι] (p : ι → Bool) (e : Bool) (U : F
       forall_mem_insert a s _
     have key (x y : ℤ) (b : Bool) : cond e x y * sgn b + (if (b ^^ true) = e then x - y else 0) =
         (if b = true then x else 0) - (if b = false then y else 0) := by
-      cases b <;> cases e <;> simp [sgn] <;> ring
+      cases b <;> cases e <;> simp [sgn]
+      ring
     rw [sum_insert ha, if_congr h₁ rfl rfl, h₃, if_congr (h₄ true) rfl rfl,
       if_congr (h₄ false) rfl rfl, ite_and, ite_and, ← key]
     cases e <;> rfl
@@ -256,7 +257,9 @@ theorem af_bdry [Fintype V] (e : Bool) (c a : Finset V) :
     refine (sum_congr rfl fun u hu => ?_).trans ((alt_sum (par a) e (c \ a)).trans ?_)
     · rw [af_insert ha hu, Nat.cast_ite, Nat.cast_one, Nat.cast_zero]
     · simp only [Nat.cast_ite, Nat.cast_one, Nat.cast_zero]
-      exact congrArg₂ (· - ·) (if_congr Iff.rfl rfl rfl) (if_congr Iff.rfl rfl rfl)
+      have same (P : Prop) (i j : Decidable P) : @ite ℤ P i 1 0 = @ite ℤ P j 1 0 := by
+        rw [Subsingleton.elim i j]
+      exact congrArg₂ (· - ·) (same _ _ _) (same _ _ _)
   · rw [af_zero ha, af_zero ha, sub_self]
     refine sum_eq_zero fun u _ => ?_
     have h : ¬ insert u a ⊆ c := fun h => ha ((subset_insert u a).trans h)

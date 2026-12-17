@@ -139,7 +139,7 @@ theorem summable_act_front (hN : m + 1 < N) {K : Matrix (Steps m) (Steps m) ℝ}
           exact (if_neg h8).trans (if_neg h7).symm
     change ∑ s, K (stepsAt m x h) s * front (insertPath x s h) = 0
     rw [Finset.sum_congr rfl fun s _ ↦ key s, ← Finset.sum_mul, h0, zero_mul]
-  exact summable_of_finite_support ((finite_heights _).subset h1)
+  exact summable_of_hasFiniteSupport ((finite_heights _).subset h1)
 
 /-- So a local move sends functions near the reference function to summable functions. -/
 theorem summable_act (hN : m + 1 < N) {K : Matrix (Steps m) (Steps m) ℝ}
@@ -157,6 +157,7 @@ theorem summable_act (hN : m + 1 < N) {K : Matrix (Steps m) (Steps m) ℝ}
   rw [e, one_mul]
   rfl
 
+omit [NeZero N] in
 theorem summable_bdd {F f : RingHeight N → ℝ} (hF : Bdd F) (hf : Summable f) :
     Summable fun h ↦ F h * f h := by
   obtain ⟨M, hM⟩ := hF

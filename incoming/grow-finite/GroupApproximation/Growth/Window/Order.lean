@@ -61,12 +61,15 @@ theorem OrderOp.pow (hA : OrderOp c A) (n : ℕ) : OrderOp (c ^ n) (A ^ n) := by
     · rw [e]
       exact hA.nonneg _ (ih.bdd_apply hb) (ih.nonneg G hb hG) h
 
+omit [Preorder X] in
+theorem sum_smul_apply {ι : Type*} (S : Finset ι) (r : ι → ℝ) (A : ι → Op X) (G : X → ℝ) (h : X) :
+    (∑ i ∈ S, r i • A i) G h = ∑ i ∈ S, r i * A i G h := by
+  rw [LinearMap.sum_apply, Finset.sum_apply]
+  exact Finset.sum_congr rfl fun i _ ↦ rfl
+
 theorem orderOp_sum {ι : Type*} (S : Finset ι) {r : ι → ℝ} {A : ι → Op X} (hr : ∀ i ∈ S, 0 ≤ r i)
     (hA : ∀ i ∈ S, OrderOp 1 (A i)) : OrderOp (∑ i ∈ S, r i) (∑ i ∈ S, r i • A i) := by
-  have e : ∀ G h, (∑ i ∈ S, r i • A i) G h = ∑ i ∈ S, r i * A i G h := by
-    intro G h
-    rw [LinearMap.sum_apply, Finset.sum_apply]
-    exact Finset.sum_congr rfl fun i _ ↦ rfl
+  have e := sum_smul_apply S r A
   refine ⟨fun G M hG h ↦ ?_, fun G hb hG x y hxy ↦ ?_, fun G hb hG h ↦ ?_⟩
   · rw [e, Finset.sum_mul]
     refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun i hi ↦ ?_)
@@ -177,8 +180,11 @@ theorem keepsOrder_of_sum {ι : Type*} (S : Finset ι) {r : ι → ℝ} {A : ι 
     (hr : ∀ i ∈ S, 0 ≤ r i) (hA : ∀ i ∈ S, OrderOp 1 (A i)) :
     Sign.KeepsOrder (∑ i ∈ S, r i • (A i - 1)) := by
   have e : ∑ i ∈ S, r i • (A i - 1) = ∑ i ∈ S, r i • A i + (-∑ i ∈ S, r i) • (1 : Op X) := by
-    rw [neg_smul, Finset.sum_smul, ← sub_eq_add_neg, ← Finset.sum_sub_distrib]
-    exact Finset.sum_congr rfl fun i _ ↦ smul_sub _ _ _
+    refine LinearMap.ext fun G ↦ funext fun h ↦ ?_
+    change _ = (∑ i ∈ S, r i • A i) G h + (-∑ i ∈ S, r i) * G h
+    rw [sum_smul_apply, sum_smul_apply, neg_mul, Finset.sum_mul, ← sub_eq_add_neg,
+      ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun i _ ↦ mul_sub (r i) (A i G h) (G h)
   rw [e]
   exact (orderOp_sum S hr hA).keepsOrder _
 

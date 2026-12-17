@@ -18,7 +18,7 @@ namespace GroupApproximation.Growth.Compare
 variable {N m : ℕ}
 
 /-- The sites that are not an end of the box. -/
-def innerSites (N : ℕ) : Finset (Site N) :=
+noncomputable def innerSites (N : ℕ) : Finset (Site N) :=
   Finset.univ.filter fun v ↦ -(N : ℤ) < v.1 ∧ v.1 < N
 
 theorem mem_innerSites {v : Site N} : v ∈ innerSites N ↔ -(N : ℤ) < v.1 ∧ v.1 < N := by

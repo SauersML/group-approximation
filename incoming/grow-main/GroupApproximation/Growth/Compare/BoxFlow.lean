@@ -427,8 +427,7 @@ def drawn (hN : 0 < N) (x : Place N m) (σ : Equiv.Perm (Fin (m + 1))) (h : Tidy
     have h1 := place_bounds hN x
     exact h.2.congr_outside fun z hz ↦ Front.redraw_outside x.1 σ h.1 (by omega)⟩
 
-open Classical in
-theorem tsum_ite_mul {Ω : Type*} (z : Ω) (φ : Ω → ℝ≥0∞) :
+theorem tsum_ite_mul {Ω : Type*} [DecidableEq Ω] (z : Ω) (φ : Ω → ℝ≥0∞) :
     ∑' g, (if z = g then (1 : ℝ≥0∞) else 0) * φ g = φ z := by
   rw [tsum_eq_single z]
   · rw [if_pos rfl, one_mul]
@@ -648,10 +647,10 @@ theorem sum_into_le {a b p q k : ℝ} (hpq : |p - q| ≤ 1) {l r : ℤ} (hl : -(
       (if -(N : ℤ) < l then (p - q) * (stepUp a - u (-(N : ℤ))) else 0) +
       if r < N then (p - q) * (u ((N : ℤ) - 1) - stepUp b) else 0 := by
     have k1 : ∀ y : Inner N,
-        ((if P (Sum.inl (Sum.inl y)) then into a b p q k (Sum.inl (Sum.inl y)) g else 0) -
+        ((if P (Sum.inl (Sum.inl y)) then into (m := m) a b p q k (Sum.inl (Sum.inl y)) g else 0) -
           if P (Sum.inl (Sum.inl y)) then (boxRule N m a b p q k).rate (Sum.inl (Sum.inl y))
             else 0) +
-        ((if P (Sum.inl (Sum.inr y)) then into a b p q k (Sum.inl (Sum.inr y)) g else 0) -
+        ((if P (Sum.inl (Sum.inr y)) then into (m := m) a b p q k (Sum.inl (Sum.inr y)) g else 0) -
           if P (Sum.inl (Sum.inr y)) then (boxRule N m a b p q k).rate (Sum.inl (Sum.inr y))
             else 0) =
         (p - q) * (if -(N : ℤ) < y.1 ∧ y.1 < l then u (y.1 - 1) - u y.1 else 0) +

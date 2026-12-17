@@ -116,7 +116,8 @@ theorem setOf_dist_le_mem_nhds (x₀ : X) : {g : X ≃ᵢ X | dist (g x₀) x₀
     change dist x₀ x₀ < 1
     rw [dist_self]
     exact one_pos
-  exact mem_of_superset (h1.mem_nhds h2) fun g hg => le_of_lt hg
+  have h3 : ∀ g : X ≃ᵢ X, dist (g x₀) x₀ < 1 → dist (g x₀) x₀ ≤ 1 := fun _ h => h.le
+  exact mem_of_superset (h1.mem_nhds h2) fun g hg => h3 g hg
 
 section Proper
 

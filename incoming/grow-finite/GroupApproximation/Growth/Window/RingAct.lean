@@ -147,6 +147,7 @@ theorem act_insertPath (hN : m + 1 < N) {K : Matrix (Steps m) (Steps m) ℝ}
   · rw [h1, zero_mul, zero_mul]
   · rw [insertPath_insertPath hN e (hK s t h1)]
 
+omit [NeZero N] in
 theorem act_sub (K K' : Matrix (Steps m) (Steps m) ℝ) (x : ZMod N) :
     act (K - K') x = act K x - act K' x := by
   refine LinearMap.ext fun F ↦ funext fun h ↦ ?_
@@ -156,6 +157,7 @@ theorem act_sub (K K' : Matrix (Steps m) (Steps m) ℝ) (x : ZMod N) :
   rw [← Finset.sum_sub_distrib]
   exact Finset.sum_congr rfl fun s _ ↦ sub_mul _ _ _
 
+omit [NeZero N] in
 theorem act_add (K K' : Matrix (Steps m) (Steps m) ℝ) (x : ZMod N) :
     act (K + K') x = act K x + act K' x := by
   refine LinearMap.ext fun F ↦ funext fun h ↦ ?_
@@ -165,6 +167,7 @@ theorem act_add (K K' : Matrix (Steps m) (Steps m) ℝ) (x : ZMod N) :
   rw [← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun s _ ↦ add_mul _ _ _
 
+omit [NeZero N] in
 theorem act_smul (c : ℝ) (K : Matrix (Steps m) (Steps m) ℝ) (x : ZMod N) :
     act (c • K) x = c • act K x := by
   refine LinearMap.ext fun F ↦ funext fun h ↦ ?_
@@ -190,10 +193,12 @@ theorem act_one (hN : m + 1 < N) (x : ZMod N) :
 noncomputable def swapPath (x : ZMod N) (p : RingHeight N × Steps m) : RingHeight N × Steps m :=
   if SameEnds (stepsAt m x p.1) p.2 then (insertPath x p.2 p.1, stepsAt m x p.1) else p
 
+omit [NeZero N] in
 theorem swapPath_pos {x : ZMod N} {h : RingHeight N} {s : Steps m}
     (e : SameEnds (stepsAt m x h) s) : swapPath x (h, s) = (insertPath x s h, stepsAt m x h) :=
   if_pos e
 
+omit [NeZero N] in
 theorem swapPath_neg {x : ZMod N} {h : RingHeight N} {s : Steps m}
     (e : ¬ SameEnds (stepsAt m x h) s) : swapPath x (h, s) = (h, s) :=
   if_neg e
@@ -209,6 +214,7 @@ theorem swapPath_involutive (hN : m + 1 < N) (x : ZMod N) :
     rw [swapPath_pos e, swapPath_pos e', h1, insertPath_insertPath hN e e.symm, insertPath_self hN]
   · rw [swapPath_neg e, swapPath_neg e]
 
+omit [NeZero N] in
 /-- A function on pairs with a summable bound for each height function is summable. -/
 theorem summable_pairs {E : Type*} [NormedAddCommGroup E] [CompleteSpace E]
     {Φ : RingHeight N × Steps m → E} {u : RingHeight N → ℝ} (hu : Summable u)
@@ -218,6 +224,7 @@ theorem summable_pairs {E : Type*} [NormedAddCommGroup E] [CompleteSpace E]
     hu.abs.mul_of_nonneg h1 (fun g ↦ abs_nonneg _) fun _ ↦ hC
   exact Summable.of_norm_bounded h2 fun p ↦ h p.1 p.2
 
+omit [NeZero N] in
 theorem tsum_pairs {E : Type*} [NormedAddCommGroup E] [CompleteSpace E]
     {Φ : RingHeight N × Steps m → E} (h : Summable Φ) :
     (Summable fun g ↦ ∑ s, Φ (g, s)) ∧ ∑' g, ∑ s, Φ (g, s) = ∑' p, Φ p := by
@@ -280,11 +287,20 @@ theorem tsum_act (hN : m + 1 < N) {K : Matrix (Steps m) (Steps m) ℝ}
     exact mul_le_mul_of_nonneg_left (mul_le_mul (entry_le_mass K _ _)
       ((hM _).trans (le_abs_self M)) (abs_nonneg _) (mass_nonneg K)) (abs_nonneg _)
   have h1 := tsum_swapPath hN x he hΨ
-  have e1 : ∀ h, ∑ s, Φ (h, s) = g h * act K x f h := fun h ↦ (Finset.mul_sum _ _ _).symm
-  have e2 : ∀ h, ∑ s, Ψ (h, s) = act Kᵀ x g h * f h := fun h ↦ (Finset.sum_mul _ _ _).symm
+  have e1 : ∀ h, ∑ s, Φ (h, s) = g h * act K x f h := by
+    intro h
+    change ∑ s, g h * (K (stepsAt m x h) s * f (insertPath x s h)) =
+      g h * ∑ s, K (stepsAt m x h) s * f (insertPath x s h)
+    rw [Finset.mul_sum]
+  have e2 : ∀ h, ∑ s, Ψ (h, s) = act Kᵀ x g h * f h := by
+    intro h
+    change ∑ s, K s (stepsAt m x h) * g (insertPath x s h) * f h =
+      (∑ s, K s (stepsAt m x h) * g (insertPath x s h)) * f h
+    rw [Finset.sum_mul]
   simp only [e1, e2] at h1
   exact h1
 
+omit [NeZero N] in
 /-- The action has a bound. -/
 theorem abs_act_le (K : Matrix (Steps m) (Steps m) ℝ) (x : ZMod N) {g : RingHeight N → ℝ} {M : ℝ}
     (hg : ∀ h, |g h| ≤ M) (h : RingHeight N) : |act K x g h| ≤ mass K * M := by

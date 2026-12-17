@@ -118,7 +118,7 @@ def height {N : ℕ} (h : TidyFront N) (x : Site N) : ℤ :=
   h.1 x.1
 
 /-- The sites `l + 1, ..., r`. -/
-def sites (N : ℕ) (l r : ℤ) : Finset (Site N) :=
+noncomputable def sites (N : ℕ) (l r : ℤ) : Finset (Site N) :=
   Finset.univ.filter fun v ↦ l < v.1 ∧ v.1 ≤ r
 
 theorem mem_sites {l r : ℤ} {v : Site N} : v ∈ sites N l r ↔ l < v.1 ∧ v.1 ≤ r := by
@@ -135,7 +135,7 @@ def reachOf (N m : ℕ) : BoxClock N m → ℤ × ℤ :=
     fun w ↦ (w.1.1, w.1.1 + m))
 
 /-- The sites that a clock can change. -/
-def support (N m : ℕ) (i : BoxClock N m) : Finset (Site N) :=
+noncomputable def support (N m : ℕ) (i : BoxClock N m) : Finset (Site N) :=
   sites N (reachOf N m i).1 (reachOf N m i).2
 
 theorem mem_support {i : BoxClock N m} {v : Site N} :
@@ -311,21 +311,25 @@ theorem move_loc (hN : 0 < N) (a b p q k : ℝ) (i : BoxClock N m) {h g : Front}
     have hz := Finset.mem_Ioo.1 z.2
     obtain rfl : y = z.1 := by omega
     change h.up z.1 z.1 = g.up z.1 z.1
-    rw [Front.up_apply, Front.up_apply]
-    unfold Front.Valley
-    rw [e z.1 (by omega) (by omega) (by omega) (by omega),
-      e (z.1 + 1) (by omega) (by omega) (by omega) (by omega),
-      e (z.1 - 1) (by omega) (by omega) (by omega) (by omega)]
+    have e0 := e z.1 (by omega) (by omega) (by omega) (by omega)
+    have h1 : h.Valley z.1 ↔ g.Valley z.1 := by
+      unfold Front.Valley
+      rw [e0, e (z.1 + 1) (by omega) (by omega) (by omega) (by omega),
+        e (z.1 - 1) (by omega) (by omega) (by omega) (by omega)]
+    rw [Front.up_apply, Front.up_apply, e0]
+    exact if_congr (and_congr h1 Iff.rfl) rfl rfl
   · change ∀ v : ℤ, -(N : ℤ) ≤ v → v ≤ N → z.1 - 1 ≤ v → v ≤ z.1 + 1 → h v = g v at e
     change z.1 - 1 < y ∧ y ≤ z.1 at hy
     have hz := Finset.mem_Ioo.1 z.2
     obtain rfl : y = z.1 := by omega
     change h.down z.1 z.1 = g.down z.1 z.1
-    rw [Front.down_apply, Front.down_apply]
-    unfold Front.Peak
-    rw [e z.1 (by omega) (by omega) (by omega) (by omega),
-      e (z.1 + 1) (by omega) (by omega) (by omega) (by omega),
-      e (z.1 - 1) (by omega) (by omega) (by omega) (by omega)]
+    have e0 := e z.1 (by omega) (by omega) (by omega) (by omega)
+    have h1 : h.Peak z.1 ↔ g.Peak z.1 := by
+      unfold Front.Peak
+      rw [e0, e (z.1 + 1) (by omega) (by omega) (by omega) (by omega),
+        e (z.1 - 1) (by omega) (by omega) (by omega) (by omega)]
+    rw [Front.down_apply, Front.down_apply, e0]
+    exact if_congr (and_congr h1 Iff.rfl) rfl rfl
   · change ∀ v : ℤ, -(N : ℤ) ≤ v → v ≤ N → -(N : ℤ) - 1 ≤ v → v ≤ -(N : ℤ) + 1 → h v = g v at e
     change -(N : ℤ) - 1 < y ∧ y ≤ -(N : ℤ) at hy
     obtain rfl : y = -(N : ℤ) := by omega
@@ -336,7 +340,7 @@ theorem move_loc (hN : 0 < N) (a b p q k : ℝ) (i : BoxClock N m) {h g : Front}
   · change ∀ v : ℤ, -(N : ℤ) ≤ v → v ≤ N → (N : ℤ) - 1 ≤ v → v ≤ (N : ℤ) + 1 → h v = g v at e
     change (N : ℤ) - 1 < y ∧ y ≤ (N : ℤ) at hy
     obtain rfl : y = (N : ℤ) := by omega
-    change Front.liftRight (y : ℤ) _ h y = Front.liftRight y _ g y
+    change Front.liftRight (N : ℤ) _ h (N : ℤ) = Front.liftRight (N : ℤ) _ g (N : ℤ)
     rw [Front.liftRight_apply, Front.liftRight_apply,
       e (N : ℤ) (by omega) (by omega) (by omega) (by omega),
       e ((N : ℤ) - 1) (by omega) (by omega) (by omega) (by omega)]

@@ -336,6 +336,7 @@ theorem startsAgree (hK : KeepsRising) (hT : TestRises) (hL : LineExists)
       exact h7
     have q4 : ∑' V, w V * (sgn s * (Φ k V - Φ 0 V)) ≤ e * ∑' V, w V := by
       have h7 := hN₁ N n2
+      change |∑' h, _| ≤ _ at h7
       rw [onFronts_more y' y ρ l τ, atEnd_more y' y ρ Ψ l τ] at h7
       have h8 : ∑' V, w V * (sgn s * (Φ k V - Φ 0 V)) =
           sgn s * ∑' V, boxWeight N (a / ρ) (b / ρ) V *

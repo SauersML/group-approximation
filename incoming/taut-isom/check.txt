@@ -1,2 +1,3 @@
-# taut-isom, 2026-12-17T20:10Z: The isometry group of a proper metric space is a locally compact Polish group
+# taut-isom, 2026-12-17T21:32Z: The isometry group of a proper metric space: locally compact, Polish, unimodular if two-point homogeneous
 GroupApproximation.Taut.Frame.IsomGroup GroupApproximation.Taut.IsomGroup.isCompact_setOf_dist_le GroupApproximation.Taut.IsomGroup.isClosedEmbedding_withInverse GroupApproximation.Taut.IsomGroup.isClosedEmbedding_values
+GroupApproximation.Taut.Frame.IsomHaar GroupApproximation.Taut.IsomGroup.isMulRightInvariant

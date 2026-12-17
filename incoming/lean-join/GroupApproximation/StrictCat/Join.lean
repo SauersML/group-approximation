@@ -171,7 +171,7 @@ theorem exists_oatom (hK : K.Good) (p : Option K.B) : ∃ y, K.OAtom y p := by
       cases b with
       | none => rw [od_none, mul_zero]
       | some b =>
-        change ((if some b = none then 1 else 0 : ℕ) : ℤ) * K.od (some b) a = 0
+        refine (?_ : ((if some b = none then 1 else 0 : ℕ) : ℤ) * K.od (some b) a = 0)
         rw [if_neg (Option.some_ne_none b), Nat.cast_zero, zero_mul]
     · exact fun h => absurd rfl h
   | some b =>
@@ -492,7 +492,7 @@ def join (K L : DirCx) : DirCx where
   bd_dim e p r h := by
     have h₁ := jbd_dim h
     have h₂ := odim_pos r.2
-    change K.odim r.1.1 + L.odim r.1.2 - 1 + 1 = K.odim p.1.1 + L.odim p.1.2 - 1
+    refine (?_ : K.odim r.1.1 + L.odim r.1.2 - 1 + 1 = K.odim p.1.1 + L.odim p.1.2 - 1)
     omega
   bd_disj p r := jbd_disj p.1 r.1
   bd_bd p r := by
@@ -503,7 +503,7 @@ def join (K L : DirCx) : DirCx where
     have h₁ : ∑ q : {p : Option K.B × Option L.B // p ≠ (none, none)}, K.jd L p.1 q.1 = 0 := by
       refine Eq.trans (Finset.sum_congr rfl fun q _ => ?_)
         ((sum_ne (fun q => K.jd L p.1 q * K.jd L q (none, none)) ?_).trans (jd_jd p.1 (none, none)))
-      · change K.jd L p.1 q.1 = K.jd L p.1 q.1 * K.jd L q.1 (none, none)
+      · refine (?_ : K.jd L p.1 q.1 = K.jd L p.1 q.1 * K.jd L q.1 (none, none))
         by_cases hq : K.odim q.1.1 + L.odim q.1.2 = 1
         · rw [jd_empty_right hq, mul_one]
         · rw [jd_eq_zero (p := p.1) (r := q.1) (by omega), zero_mul]
@@ -590,8 +590,8 @@ def twCell {p : Option K.B × Option L.B} (hp : p ≠ (none, none)) (hy : K.OAto
       refine Eq.trans (Finset.sum_congr rfl fun q _ => ?_)
         ((sum_ne (fun q => (tw y z e q : ℤ) * K.jd L q (none, none)) ?_).trans
           ((tw_bdry hy.bdry hz.bdry e (none, none)).trans ?_))
-      · change ((if K.odim q.1.1 + L.odim q.1.2 - 1 = 0 then tw y z e q.1 else 0 : ℕ) : ℤ) =
-          (tw y z e q.1 : ℤ) * K.jd L q.1 (none, none)
+      · refine (?_ : ((if K.odim q.1.1 + L.odim q.1.2 - 1 = 0 then tw y z e q.1 else 0 : ℕ) : ℤ) =
+          (tw y z e q.1 : ℤ) * K.jd L q.1 (none, none))
         have hq := odim_pos q.2
         by_cases h : K.odim q.1.1 + L.odim q.1.2 = 1
         · rw [if_pos (by omega), jd_empty_right h, mul_one]
@@ -706,8 +706,8 @@ theorem join_good {K L : DirCx} (hK : K.Good) (hL : L.Good) : (K.join L).Good wh
       · exact digits_lt ((hr _ _).1 h₂) (hd _ _)
       · have b₁ := hm p.1.2
         have b₂ := hm q.1.2
-        change r q.1.1 * m + cond (K.fl q.1.1) (m - 1 - t q.1.2) (t q.1.2) <
-          r p.1.1 * m + cond (K.fl p.1.1) (m - 1 - t p.1.2) (t p.1.2)
+        refine (?_ : r q.1.1 * m + cond (K.fl q.1.1) (m - 1 - t q.1.2) (t q.1.2) <
+          r p.1.1 * m + cond (K.fl p.1.1) (m - 1 - t p.1.2) (t p.1.2))
         rw [← h₁]
         refine Nat.add_lt_add_left ?_ _
         cases hf : K.fl p.1.1
@@ -721,8 +721,8 @@ theorem join_good {K L : DirCx} (hK : K.Good) (hL : L.Good) : (K.join L).Good wh
       · exact digits_lt ((hr _ _).2 h₂) (hd _ _)
       · have b₁ := hm p.1.2
         have b₂ := hm q.1.2
-        change r p.1.1 * m + cond (K.fl p.1.1) (m - 1 - t p.1.2) (t p.1.2) <
-          r q.1.1 * m + cond (K.fl q.1.1) (m - 1 - t q.1.2) (t q.1.2)
+        refine (?_ : r p.1.1 * m + cond (K.fl p.1.1) (m - 1 - t p.1.2) (t p.1.2) <
+          r q.1.1 * m + cond (K.fl q.1.1) (m - 1 - t q.1.2) (t q.1.2))
         rw [← h₁]
         refine Nat.add_lt_add_left ?_ _
         cases hf : K.fl p.1.1

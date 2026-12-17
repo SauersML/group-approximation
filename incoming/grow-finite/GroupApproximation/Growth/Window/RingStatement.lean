@@ -45,7 +45,7 @@ namespace GroupApproximation.Growth.Window
 
 open Sign (Op Bdd Dual Factor J)
 
-/-- Height functions on the ring of `N` sites, ordered site by site. -/
+/-- Height functions on the ring of `N` sites, ordered site by site.  For odd `N` there are none. -/
 abbrev RingHeight (N : ℕ) : Type := {h : ZMod N → ℤ // Loops.IsHeight h}
 
 variable {N m : ℕ}

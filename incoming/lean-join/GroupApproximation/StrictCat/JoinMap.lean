@@ -375,7 +375,7 @@ def join (M : DirCx) : ChMap (K.join M) (L.join M) where
         (by simp only [jd_empty_left, mul_zero])
       refine Eq.trans (Finset.sum_congr rfl fun q _ => ?_)
         (h₂.trans ((g.jc_comm p.1 (none, none)).trans ?_))
-      · change (g.jc p.1 q.1 : ℤ) = (g.jc p.1 q.1 : ℤ) * L.jd M q.1 (none, none)
+      · refine (?_ : (g.jc p.1 q.1 : ℤ) = (g.jc p.1 q.1 : ℤ) * L.jd M q.1 (none, none))
         by_cases hq : g.jc p.1 q.1 = 0
         · rw [hq, Nat.cast_zero, zero_mul]
         · obtain ⟨h₃, h₄⟩ := g.jc_ne hq

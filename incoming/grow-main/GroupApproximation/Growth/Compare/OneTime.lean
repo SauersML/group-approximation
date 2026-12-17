@@ -179,7 +179,8 @@ theorem sum_classes_le {W : ι → Finset V} {M L : ℕ} (hW : FewFlips ht W ν 
   calc ∑ x, ∑' h, ν h * winSum ht (W x) h φ
       = ∑' e : Flip ht, φ e * ∑ x, if e.site ∈ W x then
           ∑' h, (if AgreeOff ht (W x) h e.lo then ν h else 0) else 0 := by
-        rw [Finset.sum_congr rfl fun x _ ↦ h1 x, ← tsum_fintype, ENNReal.tsum_comm]
+        rw [Finset.sum_congr rfl fun x _ ↦ h1 x,
+          ← tsum_fintype (L := SummationFilter.unconditional _), ENNReal.tsum_comm]
         refine tsum_congr fun e ↦ ?_
         rw [ENNReal.tsum_mul_left, tsum_fintype]
     _ ≤ ∑' e : Flip ht, L * if e.site ∈ S then ν e.lo * φ e else 0 := by

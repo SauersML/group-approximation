@@ -208,7 +208,8 @@ theorem windowEnergy_insertPath (hN : m + 1 < N) (G : RingHeight N → ℂ) {x :
 theorem mapMat_sameEnds {f : Steps m → Steps m} (h1 : ∀ s, SameEnds s (f s)) (s t : Steps m)
     (h : mapMat f s t ≠ 0) : SameEnds s t := by
   by_contra h2
-  exact h (if_neg fun e ↦ h2 (e ▸ h1 s))
+  have h3 : f s ≠ t := fun e ↦ h2 (e ▸ h1 s)
+  exact h (if_neg h3)
 
 theorem summable_windowEnergy (hN : m + 1 < N) (x : ZMod N) {G : RingHeight N → ℂ}
     (hG : Summable fun h ↦ ‖G h‖ ^ 2) : Summable fun h ↦ windowEnergy m x G h := by

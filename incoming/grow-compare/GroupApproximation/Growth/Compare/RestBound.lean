@@ -185,9 +185,11 @@ theorem window_le (hh : IsHeights adj ht) (hR : IsLocal adj ht R supp)
           ((block adj supp W l).card : ℝ≥0∞) * winSum ht (block adj supp W l)
             (R.run h (l.filter fun i ↦ ¬ supp i ⊆ block adj supp W l)) J else 0 := by
       simp only [hY]
-      exact sum_blocks (hits R δ) W fun B l ↦
+      refine (sum_blocks (hits R δ) W fun B l ↦
         if adm B ∧ ¬ (B.card ≤ K ∧ (l.filter fun i ↦ supp i ⊆ B).length ≤ K) then
-          (B.card : ℝ≥0∞) * winSum ht B (R.run h (l.filter fun i ↦ ¬ supp i ⊆ B)) J else 0
+          (B.card : ℝ≥0∞) * winSum ht B (R.run h (l.filter fun i ↦ ¬ supp i ⊆ B)) J
+        else 0).trans ?_
+      exact ringMean_congr fun l ↦ if_congr Iff.rfl rfl rfl
     refine (winSum_le (c := ∑ B, Y B h) fun e he heh ↦ ?_).trans (mul_le_mul_left (hM h) _)
     rw [h2]
     refine (sq_rest_le hG K W e).trans (ringMean_mono fun l ↦ ?_)
@@ -222,7 +224,8 @@ theorem window_le (hh : IsHeights adj ht) (hR : IsLocal adj ht R supp)
       ≤ ∑' h, ν h * (M * ∑ B, Y B h) :=
         ENNReal.tsum_le_tsum fun h ↦ mul_le_mul_right (h1 h) _
     _ = M * ∑ B, ∑' h, ν h * Y B h := by
-        rw [← tsum_fintype, ENNReal.tsum_comm, ← ENNReal.tsum_mul_left]
+        rw [← tsum_fintype (L := SummationFilter.unconditional _), ENNReal.tsum_comm,
+          ← ENNReal.tsum_mul_left]
         refine tsum_congr fun h ↦ ?_
         rw [mul_left_comm, ENNReal.tsum_mul_left, tsum_fintype]
     _ ≤ M * ∑ B, ENNReal.ofReal (Real.exp (δ * C)) *
@@ -237,16 +240,19 @@ theorem window_le (hh : IsHeights adj ht) (hR : IsLocal adj ht R supp)
         rw [← Finset.mul_sum, mul_assoc]
         congr 2
         simp only [h3]
-        rw [← tsum_fintype, ENNReal.tsum_comm]
+        rw [← tsum_fintype (L := SummationFilter.unconditional _), ENNReal.tsum_comm]
         refine tsum_congr fun e ↦ ?_
         rw [ENNReal.tsum_mul_left, tsum_fintype]
     _ = _ := by
         congr 1
         refine tsum_congr fun e ↦ ?_
-        rw [sum_blocks (hits R δ) W fun B l ↦
+        have h4 : J e = e.jump G ^ 2 := by rw [hJ]
+        rw [h4]
+        congr 1
+        refine (sum_blocks (hits R δ) W fun B l ↦
           if (adm B ∧ ¬ (B.card ≤ K ∧ (l.filter fun i ↦ supp i ⊆ B).length ≤ K)) ∧
-            e.site ∈ B then (B.card : ℝ≥0∞) * N B.card else 0, hJ]
-        rfl
+            e.site ∈ B then (B.card : ℝ≥0∞) * N B.card else 0).trans ?_
+        exact ringMean_congr fun l ↦ if_congr Iff.rfl rfl rfl
 
 /-- **The rest is small in the mean square.** -/
 theorem restBound (hh : IsHeights adj ht) (hR : IsLocal adj ht R supp) (W : ι → Finset V)
@@ -281,7 +287,8 @@ theorem restBound (hh : IsHeights adj ht) (hR : IsLocal adj ht R supp) (W : ι �
             ∑ x, mean R δ (fun l ↦ if (adm (block adj supp (W x) l) ∧
                 ¬ Good adj supp K (W x) l) ∧ e.site ∈ block adj supp (W x) l then
               (block adj supp (W x) l).card * N (block adj supp (W x) l).card else 0) := by
-        rw [← Finset.mul_sum, ← tsum_fintype, ENNReal.tsum_comm]
+        rw [← Finset.mul_sum, ← tsum_fintype (L := SummationFilter.unconditional _),
+          ENNReal.tsum_comm]
         congr 1
         refine tsum_congr fun e ↦ ?_
         rw [ENNReal.tsum_mul_left, tsum_fintype]

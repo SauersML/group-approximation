@@ -77,9 +77,8 @@ theorem osc_le {L : ℕ} (hL : WordBound m L) {o : Steps m} {φ : Steps m → �
       φ (flip j w) - φ w ≤ δ) {s t : Steps m} (hs : SameEnds o s) (ht : SameEnds o t) :
     |φ t - φ s| ≤ L * δ := by
   obtain ⟨u, h1, h2⟩ := hL.connect (hs.symm.trans ht)
-  have h3 : |φ (run u s) - φ s| ≤ u.length * δ :=
-    norm_run_sub_le h0 (fun w j hw ↦ abs_flip_le h0 hφ h j hw) u hs
-  rw [h2] at h3
+  have h3 := norm_run_sub_le (φ := φ) h0 (fun w j hw ↦ abs_flip_le h0 hφ h j hw) u hs
+  rw [h2, Real.norm_eq_abs] at h3
   exact h3.trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 h1) h0)
 
 /-! ### The change made by the perturbation -/
@@ -208,8 +207,8 @@ theorem perturbed_keepsOrder {L : ℕ} (hL : WordBound m L) {V : Matrix (Steps m
       have h6 := hgap u h2
       rw [h3] at h6
       linarith
-    have h2 := abs_mulVec_le hV fun u hu ↦ osc_le hL hδ hφ h1 (SameEnds.refl s) hu
-    have h2' := abs_mulVec_le hV fun u hu ↦ osc_le hL hδ hψ h1' (SameEnds.refl t) hu
+    have h2 := abs_mulVec_le (s := s) hV fun u hu ↦ osc_le hL hδ hφ h1 (SameEnds.refl s) hu
+    have h2' := abs_mulVec_le (s := t) hV fun u hu ↦ osc_le hL hδ hψ h1' (SameEnds.refl t) hu
     have h3 : |k * ((V *ᵥ ψ) t - (V *ᵥ φ) s)| ≤ g := by
       have h4 : |(V *ᵥ ψ) t - (V *ᵥ φ) s| ≤ 2 * (mass V * L) * (g / gapConst m L) := by
         have h5 := abs_le.1 h2

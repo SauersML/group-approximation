@@ -27,7 +27,7 @@ def Inside (N : ℕ) (B : Finset (Site N)) : Prop :=
   ∃ (l : ℤ) (n : ℕ), 0 < n ∧ -(N : ℤ) ≤ l ∧ l + n < N ∧ B = sites N l (l + n)
 
 /-- The windows of the box. -/
-abbrev wins (N m : ℕ) (x : Place N m) : Finset (Site N) :=
+noncomputable abbrev wins (N m : ℕ) (x : Place N m) : Finset (Site N) :=
   sites N x.1 (x.1 + m)
 
 theorem card_sites {l : ℤ} {n : ℕ} (hl : -(N : ℤ) ≤ l) (hr : l + n ≤ N) :

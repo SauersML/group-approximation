@@ -62,6 +62,7 @@ lemma tendsto_eval_mul_several {l : Filter Θ} {P P' : Θ → ProbabilityMeasure
       rw [several_times, map_mul, MvPolynomial.eval_X, id, mul_assoc]
     simp only [e]
 
+omit [Fintype J] [Fintype S] in
 /-- On a compact set a continuous function is close to a polynomial. -/
 lemma exists_eval_near (φ : C(J × S → ℝ, ℝ)) {K : Set (J × S → ℝ)} (hK : IsCompact K) {δ : ℝ}
     (hδ : 0 < δ) : ∃ p : MvPolynomial (J × S) ℝ, ∀ z ∈ K, |MvPolynomial.eval z p - φ z| < δ := by

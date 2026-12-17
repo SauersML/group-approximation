@@ -120,14 +120,8 @@ theorem interpolation {R R' Q Q' : Op X} (hR : Dual ν R R') (hQ : Dual ν Q Q')
     rw [h7, mul_left_comm]
   -- Duhamel's formula with the roles of the two rules exchanged
   have hduh : NormedSpace.exp (t • T) - NormedSpace.exp (t • S) =
-      ∫ s in (0 : ℝ)..t, NormedSpace.exp ((t - s) • S) * (T - S) * NormedSpace.exp (s • T) := by
-    have h1 := exp_sub_exp S T t
-    have e1 : ∀ s : ℝ, NormedSpace.exp ((t - s) • S) * (T - S) * NormedSpace.exp (s • T) =
-        -(NormedSpace.exp ((t - s) • S) * (S - T) * NormedSpace.exp (s • T)) := by
-      intro s
-      rw [← neg_sub S T, mul_neg, neg_mul]
-    simp only [e1]
-    rw [intervalIntegral.integral_neg, ← h1, neg_sub]
+      ∫ s in (0 : ℝ)..t, NormedSpace.exp ((t - s) • S) * (T - S) * NormedSpace.exp (s • T) :=
+    exp_sub_exp' T S t
   constructor
   · have h1 := L.continuous.comp hc
     refine h1.congr fun s => ?_

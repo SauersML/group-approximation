@@ -74,7 +74,7 @@ theorem jump_semi (hR : IsLocal adj ht R supp) (hδ : 0 ≤ δ) (hG : UnitMono h
   have h3 : ∀ l, 0 ≤ R.weight δ l * (G (R.run e.hi l) - G (R.run e.lo l)) := fun l ↦
     mul_nonneg (hw l) (sub_nonneg.2 (hG.mono _ _ (run_mono hR l e.lo_le)))
   have h4 : Summable fun l ↦ R.weight δ l * (G (R.run e.hi l) - G (R.run e.lo l)) :=
-    ((h1 e.hi).sub (h1 e.lo)).congr fun l ↦ mul_sub _ _ _
+    ((h1 e.hi).sub (h1 e.lo)).congr fun l ↦ (mul_sub _ _ _).symm
   rw [Flip.jump, h2, ENNReal.ofReal_tsum_of_nonneg h3 h4, mean, ringMean]
   refine tsum_congr fun l ↦ ?_
   rw [ENNReal.ofReal_mul (hw l), ← coe_ringWeight hR.nonneg hδ, ENNReal.ofReal_coe_nnreal, gap]
@@ -111,15 +111,16 @@ theorem ringMean_block (hR : IsLocal adj ht R supp) (ρ : I → ℝ≥0) (W B : 
   · rw [if_pos hb, if_pos ((block_eq_iff hR.conn).1 hb), hf l hb]
   · rw [if_neg hb, if_neg fun h ↦ hb ((block_eq_iff hR.conn).2 h)]
 
-omit [DecidableEq V] in
 open Classical in
 /-- A mean is the sum over all possible blocks. -/
 theorem sum_blocks (ρ : I → ℝ≥0) (W : Finset V) (φ : Finset V → List I → ℝ≥0∞) :
     ∑ B, ringMean ρ (fun l ↦ if block adj supp W l = B then φ B l else 0) =
       ringMean ρ fun l ↦ φ (block adj supp W l) l := by
-  rw [← tsum_fintype, ← ringMean_tsum]
+  rw [← tsum_fintype (L := SummationFilter.unconditional _), ← ringMean_tsum]
   refine ringMean_congr fun l ↦ ?_
-  rw [tsum_eq_single (block adj supp W l) fun B hB ↦ if_neg hB.symm, if_pos rfl]
+  refine (tsum_eq_single (block adj supp W l) fun B hB ↦ ?_).trans ?_
+  · exact if_neg hB.symm
+  · exact if_pos rfl
 
 end Block
 

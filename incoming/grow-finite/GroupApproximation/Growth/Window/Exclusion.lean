@@ -57,42 +57,39 @@ theorem extend_smul (c : ℝ) (G : RingHeight N → ℝ) (h : ZMod N → ℤ) :
   · have h0 : ∀ G : RingHeight N → ℝ, extend G h = 0 := fun G ↦ dif_neg e
     rw [h0, h0, mul_zero]
 
-variable [NeZero N]
+theorem jump_extend_add (i : ZMod N) (v : ℤ) (F G : RingHeight N → ℝ) (h : ZMod N → ℤ) :
+    Loops.jump i v (extend (F + G)) h =
+      Loops.jump i v (extend F) h + Loops.jump i v (extend G) h := by
+  unfold Loops.jump
+  split_ifs
+  · rw [extend_add, extend_add]
+    ring
+  · exact (add_zero 0).symm
+
+theorem jump_extend_smul (i : ZMod N) (v : ℤ) (c : ℝ) (G : RingHeight N → ℝ) (h : ZMod N → ℤ) :
+    Loops.jump i v (extend (c • G)) h = c * Loops.jump i v (extend G) h := by
+  unfold Loops.jump
+  split_ifs
+  · rw [extend_smul, extend_smul]
+    ring
+  · exact (mul_zero c).symm
 
 /-- The exclusion process with jump law `q`, as an operator on the functions of the heights. -/
 noncomputable def exclusionOp (N : ℕ) [NeZero N] (q : ℤ →₀ ℝ) : Op (RingHeight N) where
   toFun G h := Loops.exclusion q (extend G) h.1
   map_add' F G := by
     funext h
-    change Loops.exclusion q (extend (F + G)) h.1 =
-      Loops.exclusion q (extend F) h.1 + Loops.exclusion q (extend G) h.1
-    unfold Loops.exclusion Finsupp.sum
-    rw [← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun i _ ↦ ?_
-    rw [← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun v _ ↦ ?_
-    rw [← smul_add]
-    congr 1
-    unfold Loops.jump
-    split_ifs
-    · rw [extend_add, extend_add]
-      ring
-    · exact (add_zero 0).symm
+    change ∑ i, ∑ v ∈ q.support, q v * Loops.jump i v (extend (F + G)) h.1 =
+      ∑ i, ∑ v ∈ q.support, q v * Loops.jump i v (extend F) h.1 +
+        ∑ i, ∑ v ∈ q.support, q v * Loops.jump i v (extend G) h.1
+    simp only [jump_extend_add, mul_add, Finset.sum_add_distrib]
   map_smul' c G := by
     funext h
-    change Loops.exclusion q (extend (c • G)) h.1 = c * Loops.exclusion q (extend G) h.1
-    unfold Loops.exclusion Finsupp.sum
-    rw [Finset.mul_sum]
-    refine Finset.sum_congr rfl fun i _ ↦ ?_
-    rw [Finset.mul_sum]
-    refine Finset.sum_congr rfl fun v _ ↦ ?_
-    rw [smul_eq_mul, smul_eq_mul, mul_left_comm]
-    congr 1
-    unfold Loops.jump
-    split_ifs
-    · rw [extend_smul, extend_smul]
-      ring
-    · exact (mul_zero c).symm
+    change ∑ i, ∑ v ∈ q.support, q v * Loops.jump i v (extend (c • G)) h.1 =
+      c * ∑ i, ∑ v ∈ q.support, q v * Loops.jump i v (extend G) h.1
+    simp only [jump_extend_smul, Finset.mul_sum, mul_left_comm (q _) c]
+
+variable [NeZero N]
 
 /-- The action in a window is the one of the exclusion processes. -/
 theorem act_eq_window (hN : m + 1 < N) {K : Matrix (Steps m) (Steps m) ℝ}
@@ -121,12 +118,17 @@ theorem grow_eq (hN : 2 < N) (G : RingHeight N → ℝ) (h : RingHeight N) :
   rw [grow, total_apply]
   refine Finset.sum_congr rfl fun x _ ↦ ?_
   rw [act_eq_window hN (jumpTo_sameEnds sameEnds_raise), jumpTo_raise_eq,
-    Loops.window_jumpMatrix h.2 hN x 0 1, Finsupp.sum_single_index (zero_smul ℝ _), one_smul]
+    Loops.window_jumpMatrix h.2 hN x 0 1]
   have e1 : x + (((0 : Fin (1 + 1)) : ℕ) : ZMod N) = x := by
     change x + ((0 : ℕ) : ZMod N) = x
     rw [Nat.cast_zero, add_zero]
   have e2 : (((1 : Fin (1 + 1)) : ℕ) : ℤ) - (((0 : Fin (1 + 1)) : ℕ) : ℤ) = 1 := rfl
-  rw [e1, e2]
+  have e3 : (Finsupp.single (1 : ℤ) (1 : ℝ)).sum
+      (fun v r ↦ r • Loops.jump x v (extend G) h.1) = Loops.jump x 1 (extend G) h.1 := by
+    rw [Finsupp.sum_single_index]
+    · exact one_smul ℝ _
+    · exact zero_smul ℝ _
+  rw [e1, e2, e3]
 
 /-- **The exclusion process is growth plus a balanced local perturbation.** -/
 theorem exists_exclusionOp_eq (p : ℤ →₀ ℝ) (hp : ∀ v, 0 ≤ p v) (hd : 0 < Loops.drift p) :

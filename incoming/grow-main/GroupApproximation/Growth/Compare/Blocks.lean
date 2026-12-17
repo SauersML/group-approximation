@@ -139,7 +139,7 @@ omit [DecidableEq V] [Fintype I] in
 theorem run_cons (h : Ω) (i : I) (l : List I) : R.run h (i :: l) = R.run (R.move i h) l :=
   rfl
 
-omit [DecidableEq V] [Fintype I] in
+omit [Fintype I] in
 /-- A move inside `B` and a move outside `B` commute. -/
 theorem move_comm (hh : IsHeights adj ht) (hR : IsLocal adj ht R supp) {i j : I} (hi : supp i ⊆ B)
     (hj : Outer adj supp B j) (h : Ω) : R.move j (R.move i h) = R.move i (R.move j h) := by
@@ -161,7 +161,7 @@ theorem move_comm (hh : IsHeights adj ht) (hR : IsLocal adj ht R supp) {i j : I}
       · exact (hj x hx).2 z (hi hzi) (hh.symm _ _ hxz)
     · rw [hR.off j _ y hyj, hR.off j _ y hyj, hR.off i _ y hyi]
 
-omit [DecidableEq V] [Fintype I] in
+omit [Fintype I] in
 theorem move_run_comm (hh : IsHeights adj ht) (hR : IsLocal adj ht R supp) {j : I}
     (hj : Outer adj supp B j) (u : List I) (hu : ∀ i ∈ u, supp i ⊆ B) (h : Ω) :
     R.run (R.move j h) u = R.move j (R.run h u) := by
@@ -208,7 +208,7 @@ theorem agree_run_inside (hR : IsLocal adj ht R supp) (u : List I) (hu : ∀ i �
     rw [run_cons, ih (fun a ha ↦ hu a (List.mem_cons_of_mem _ ha)) _ y hy]
     exact hR.off i h y fun hyi ↦ hy (hu i List.mem_cons_self hyi)
 
-omit [DecidableEq V] [Fintype I] in
+omit [Fintype I] in
 /-- For rings outside `B`, the state outside `B` depends only on the start outside `B`. -/
 theorem agree_run_outer (hh : IsHeights adj ht) (hR : IsLocal adj ht R supp) (v : List I)
     (hv : ∀ i ∈ v, Outer adj supp B i) {h g : Ω} (hg : AgreeOff ht B h g) :
@@ -242,7 +242,7 @@ theorem run_shift (hR : IsLocal adj ht R supp) (l : List I) {h g : Ω}
   | nil => exact hg
   | cons i l ih => exact ih (h := R.move i h) (g := R.move i g) (hR.shift i h g hg)
 
-omit [DecidableEq V] [Fintype I] in
+omit [Fintype I] in
 /-- Two states at distance at most two stay at distance at most two. -/
 theorem run_le_add_two (hh : IsHeights adj ht) (hR : IsLocal adj ht R supp) (l : List I) {h g : Ω}
     (hg : ∀ y, ht g y ≤ ht h y + 2) (y : V) : ht (R.run g l) y ≤ ht (R.run h l) y + 2 := by

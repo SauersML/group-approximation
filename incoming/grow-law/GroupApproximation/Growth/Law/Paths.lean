@@ -51,7 +51,7 @@ lemma abs_integral_sub_le_of_near {X : Type} [TopologicalSpace X] [MeasurableSpa
   refine norm_integral_le_of_norm_le ((integrable_const η).add I) (ae_of_all _ fun x ↦ ?_)
   rw [Real.norm_eq_abs]
   by_cases hx : x ∈ K
-  · rw [indicator_of_notMem (fun hx' ↦ hx' hx), mul_zero, add_zero]
+  · rw [indicator_of_notMem (show x ∉ Kᶜ from fun hx' ↦ hx' hx), mul_zero, add_zero]
     exact h x hx
   · rw [indicator_of_mem (show x ∈ Kᶜ from hx), Pi.one_apply, mul_one]
     have h1 := abs_le.1 (hφ x)
@@ -66,7 +66,7 @@ lemma continuous_clip (M : ℝ) : Continuous (clip M) :=
 
 /-! ### Functionals that look at finitely many places -/
 
-variable {J : Type} [Fintype J]
+variable {J : Type}
 
 /-- The values of the functions `h j` at the places in `S`. -/
 def values (S : Finset ℝ) (h : J → C(ℝ, ℝ)) (i : J × S) : ℝ :=
@@ -82,7 +82,6 @@ lemma continuous_values (S : Finset ℝ) : Continuous (values (J := J) S) :=
 def value (i : J × ℝ) : C(J → C(ℝ, ℝ), ℝ) :=
   ⟨fun h ↦ h i.1 i.2, continuous_value i.1 i.2⟩
 
-omit [Fintype J] in
 /-- A polynomial in the values looks at finitely many places only. -/
 lemma exists_values_eq {g : C(J → C(ℝ, ℝ), ℝ)}
     (hg : g ∈ Algebra.adjoin ℝ (range (value (J := J)))) :
@@ -113,7 +112,6 @@ lemma exists_values_eq {g : C(J → C(ℝ, ℝ), ℝ)}
         (hψ'.comp (continuous_pi fun i ↦ continuous_apply _)),
       fun h ↦ congrArg₂ (· * ·) (e h) (e' h)⟩
 
-omit [Fintype J] in
 /-- On a compact set a bounded continuous functional is close to a function of finitely many values
 with the same bound. -/
 lemma exists_values_near (φ : C(J → C(ℝ, ℝ), ℝ)) {M : ℝ} (hφ : ∀ h, |φ h| ≤ M)
@@ -142,11 +140,12 @@ lemma exists_values_near (φ : C(J → C(ℝ, ℝ), ℝ)) {M : ℝ} (hφ : ∀ h
 def increments (j : J) (h : J → C(ℝ, ℝ)) : C(ℝ, ℝ) :=
   h j - ContinuousMap.const ℝ (h j 0)
 
-omit [Fintype J] in
 lemma continuous_increments (j : J) : Continuous (increments j) :=
   (continuous_apply j).sub (ContinuousMap.continuous_const'.comp (continuous_value j 0))
 
-variable [MeasurableSpace C(ℝ, ℝ)] [BorelSpace C(ℝ, ℝ)]
+section Tight
+
+variable [Fintype J] [MeasurableSpace C(ℝ, ℝ)] [BorelSpace C(ℝ, ℝ)]
 
 /-- One compact set carries nearly the whole mass of all late members of the family. -/
 lemma exists_compact_paths {P P' : ℕ → ProbabilityMeasure (J → C(ℝ, ℝ))}
@@ -269,6 +268,8 @@ lemma tendsto_paths {P P' : ℕ → ProbabilityMeasure (J → C(ℝ, ℝ))}
   rw [Real.dist_eq] at h2 ⊢
   have k3 := abs_lt.1 h2
   exact abs_lt.2 ⟨by linarith [k1.1, k2.2, k3.1], by linarith [k1.2, k2.1, k3.2]⟩
+
+end Tight
 
 /-- See `LawOfPaths`. -/
 theorem lawOfPaths : LawOfPaths := by

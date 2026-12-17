@@ -49,6 +49,17 @@ theorem exp_sub_exp (P Q : 𝔸) (t : ℝ) :
   simp only [sub_self, zero_smul, exp_zero, one_mul, mul_one, sub_zero]
   abel
 
+/-- The same with the two exponentials in the other order. -/
+theorem exp_sub_exp' (P Q : 𝔸) (t : ℝ) :
+    exp (t • P) - exp (t • Q) =
+      ∫ s in (0 : ℝ)..t, exp ((t - s) • Q) * (P - Q) * exp (s • P) := by
+  have e : ∀ s : ℝ, exp ((t - s) • Q) * (P - Q) * exp (s • P) =
+      -(exp ((t - s) • Q) * (Q - P) * exp (s • P)) := by
+    intro s
+    rw [← neg_sub Q P, mul_neg, neg_mul]
+  simp only [e]
+  rw [intervalIntegral.integral_neg, ← exp_sub_exp Q P t, neg_sub]
+
 /-- The integrand of the derivative, as a linear map in the direction `H`. -/
 noncomputable def sandwich (t : ℝ) (P Q : 𝔸) (s : ℝ) : 𝔸 →L[ℝ] 𝔸 :=
   ContinuousLinearMap.mulLeftRight ℝ 𝔸 (exp ((t - s) • P)) (exp (s • Q))

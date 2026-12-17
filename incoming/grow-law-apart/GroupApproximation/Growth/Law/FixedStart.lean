@@ -1,5 +1,5 @@
 import GroupApproximation.Growth.Law.Converge
-import GroupApproximation.Growth.Law.CornerStatement
+import GroupApproximation.Growth.Law.Fronts
 
 /-!
 # Two exclusion processes from the same fixed start
@@ -19,12 +19,6 @@ open Filter MeasureTheory Set Topology
 open scoped NNReal
 
 namespace GroupApproximation.Growth.Law
-
-/-- A Lipschitz function with values in `[0, 1]`. -/
-structure IsSoft {S : Type} [Fintype S] (Ψ : (S → ℝ) → ℝ) : Prop where
-  nonneg : ∀ z, 0 ≤ Ψ z
-  le_one : ∀ z, Ψ z ≤ 1
-  lipschitz : ∃ L : ℝ≥0, LipschitzWith L Ψ
 
 section Path
 
@@ -204,6 +198,12 @@ noncomputable def later (N m : ℕ) (a b c k : ℝ) (y : S → ℝ) (ρ s : ℝ)
     (l : List (((S → ℝ) → ℝ) × ℝ)) (Ψ : (S → ℝ) → ℝ) : Front → ℝ :=
   (grow N m a b c k).semi (s * ρ ^ 3)
     (chain (grow N m a b c k) (onFronts (place y ρ) ρ s l) (atEnd (place y ρ) ρ s l Ψ))
+
+omit [Fintype S] in
+lemma after_zero (N m : ℕ) (a b c k : ℝ) (y : S → ℝ) (ρ τ : ℝ) (l : List (((S → ℝ) → ℝ) × ℝ))
+    (Ψ : (S → ℝ) → ℝ) : after N m a b c k y ρ 0 τ l Ψ = later N m a b c k y ρ τ l Ψ := by
+  unfold after later
+  rw [zero_add]
 
 /-- **In large boxes.**  Boxes of the size `N ≥ N₀ ρ ε` follow the line up to `ε`, from every start
 and for all slopes. -/

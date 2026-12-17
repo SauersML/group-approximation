@@ -76,6 +76,7 @@ theorem opMap_line {w : Tangent} (hw : ‖w‖ = 1) :
   rw [mat_opMap, map_smul, map_sub, h1, h2]
   exact cayleyMap_vecMulVec (genMatrix b B) h3
 
+omit [DecidableEq ν] in
 theorem exists_coords (x : ν → ℝ) : ∃ v, Det.coords B v = x := by
   refine ⟨B.repr.symm (WithLp.toLp 2 x), funext fun i => ?_⟩
   exact (B.repr_apply_apply _ i).symm.trans
@@ -96,21 +97,45 @@ end Coordinates
 universe u
 
 variable {Ω : Type u} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
-  {w : Ω → Tangent}
 
-theorem integrable_line (hw : AEStronglyMeasurable w μ) (h1 : ∀ᵐ θ ∂μ, ‖w θ‖ = 1) :
+/-- The projections to the lines `ℝ w` are integrable. -/
+theorem integrable_span {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {w : Ω → E}
+    (hw : AEStronglyMeasurable w μ) (h1 : ∀ᵐ θ ∂μ, ‖w θ‖ = 1) :
     Integrable (fun θ => (Submodule.span ℝ {w θ}).starProjection) μ := by
   refine Integrable.of_bound ?_ 1 (Filter.Eventually.of_forall fun θ =>
     Submodule.starProjection_norm_le ..)
-  have hc : Continuous fun v : Tangent => ContinuousLinearMap.smulRightL ℝ Tangent Tangent
-      (innerSL ℝ v) v :=
-    (ContinuousLinearMap.smulRightL ℝ Tangent Tangent).continuous₂.comp
-      ((innerSL (E := Tangent) ℝ).continuous.prodMk continuous_id)
+  have hc : Continuous fun v : E => ContinuousLinearMap.smulRightL ℝ E E (innerSL ℝ v) v :=
+    ((ContinuousLinearMap.smulRightL ℝ E E).continuous.comp
+      (innerSL (E := E) ℝ).continuous).clm_apply continuous_id
   refine (hc.comp_aestronglyMeasurable hw).congr ?_
   filter_upwards [h1] with θ hθ
   refine ContinuousLinearMap.ext fun v => ?_
   rw [Submodule.starProjection_unit_singleton (𝕜 := ℝ) hθ]
   rfl
+
+omit [IsProbabilityMeasure μ] in
+/-- If a continuous linear map `T` sends `f` to `(g - f) / 7`, then it sends the integral of `f` to
+one seventh of the difference of the integrals. -/
+theorem integral_image {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
+    (T : V →L[ℝ] V) {f g : Ω → V} (hf : Integrable f μ)
+    (hT : ∀ᵐ θ ∂μ, T (f θ) = (1 / 7 : ℝ) • (g θ - f θ)) :
+    Integrable g μ ∧ T (∫ θ, f θ ∂μ) = (1 / 7 : ℝ) • (∫ θ, g θ ∂μ - ∫ θ, f θ ∂μ) := by
+  have h1 : Integrable (fun θ => T (f θ)) μ := T.integrable_comp hf
+  have h2 : Integrable (fun θ => (7 : ℝ) • T (f θ) + f θ) μ := (h1.smul (7 : ℝ)).add hf
+  have h3 : (fun θ => T (f θ)) =ᵐ[μ] fun θ => (1 / 7 : ℝ) • (g θ - f θ) := hT
+  have hg : Integrable g μ := by
+    refine h2.congr (hT.mono fun θ hθ => ?_)
+    change (7 : ℝ) • T (f θ) + f θ = g θ
+    rw [hθ, smul_smul]
+    norm_num
+  refine ⟨hg, ?_⟩
+  rw [← T.integral_comp_comm hf, integral_congr_ae h3, integral_smul, integral_sub hg hf]
+
+variable {w : Ω → Tangent}
+
+theorem integrable_line (hw : AEStronglyMeasurable w μ) (h1 : ∀ᵐ θ ∂μ, ‖w θ‖ = 1) :
+    Integrable (fun θ => (Submodule.span ℝ {w θ}).starProjection) μ :=
+  integrable_span hw h1
 
 theorem inner_lineAverage (hw : AEStronglyMeasurable w μ) (h1 : ∀ᵐ θ ∂μ, ‖w θ‖ = 1)
     (x y : Tangent) : ⟪x, lineAverage μ w y⟫ = ∫ θ, ⟪w θ, x⟫ * ⟪w θ, y⟫ ∂μ := by
@@ -124,29 +149,16 @@ theorem inner_lineAverage (hw : AEStronglyMeasurable w μ) (h1 : ∀ᵐ θ ∂μ
 
 /-- The projections to the Cayley lines are integrable. -/
 theorem integrable_cayley (hw : AEStronglyMeasurable w μ) (h1 : ∀ᵐ θ ∂μ, ‖w θ‖ = 1) :
-    Integrable (fun θ => (cayleyLine (w θ)).starProjection) μ := by
-  have hl := integrable_line hw h1
-  refine ((((opMap (stdOrthonormalBasis ℝ Octonion)
-    (stdOrthonormalBasis ℝ Tangent)).integrable_comp hl).smul (7 : ℝ)).add hl).congr ?_
-  filter_upwards [h1] with θ hθ
-  change (7 : ℝ) • opMap _ _ (Submodule.span ℝ {w θ}).starProjection +
-    (Submodule.span ℝ {w θ}).starProjection = _
-  rw [opMap_line _ _ hθ, smul_smul]
-  norm_num
+    Integrable (fun θ => (cayleyLine (w θ)).starProjection) μ :=
+  (integral_image (opMap (stdOrthonormalBasis ℝ Octonion) (stdOrthonormalBasis ℝ Tangent))
+    (integrable_line hw h1) (h1.mono fun _ hθ => opMap_line _ _ hθ)).1
 
 /-- `T H = (Ĥ - H) / 7`. -/
 theorem opMap_lineAverage {κ ν : Type*} [Fintype κ] [Fintype ν] [DecidableEq ν]
     (b : OrthonormalBasis κ ℝ Octonion) (B : OrthonormalBasis ν ℝ Tangent)
     (hw : AEStronglyMeasurable w μ) (h1 : ∀ᵐ θ ∂μ, ‖w θ‖ = 1) :
-    opMap b B (lineAverage μ w) = (1 / 7 : ℝ) • (cayleyAverage μ w - lineAverage μ w) := by
-  have hl := integrable_line hw h1
-  have hT : (fun θ => opMap b B (Submodule.span ℝ {w θ}).starProjection) =ᵐ[μ] fun θ =>
-      (1 / 7 : ℝ) • ((cayleyLine (w θ)).starProjection -
-        (Submodule.span ℝ {w θ}).starProjection) := by
-    filter_upwards [h1] with θ hθ
-    exact opMap_line b B hθ
-  rw [lineAverage, ← (opMap b B).integral_comp_comm hl, integral_congr_ae hT, integral_smul,
-    integral_sub (integrable_cayley hw h1) hl, cayleyAverage]
+    opMap b B (lineAverage μ w) = (1 / 7 : ℝ) • (cayleyAverage μ w - lineAverage μ w) :=
+  (integral_image (opMap b B) (integrable_line hw h1) (h1.mono fun _ hθ => opMap_line b B hθ)).2
 
 /-- **The inequality `det H ≤ det ((Ĥ - H) / 7)` for the averages `H` and `Ĥ` of the projections to
 real lines and to their Cayley lines.** -/

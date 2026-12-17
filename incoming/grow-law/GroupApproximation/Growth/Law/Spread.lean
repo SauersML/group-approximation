@@ -63,6 +63,7 @@ lemma several_times [DecidableEq J] (j₀ : J) (s₀ : S) (g : ℝ → ℝ) (f :
   unfold several times
   rw [Finset.prod_mul_distrib, Finset.prod_ite_eq', if_pos (Finset.mem_univ j₀)]
 
+omit [Fintype J] in
 lemma times_mem_bumps [Fintype S] [DecidableEq J] (j₀ : J) (s₀ : S) {g : ℝ → ℝ}
     (hg : ContDiff ℝ ∞ g) {f : J → (S → ℝ) → ℝ} (hf : ∀ j, f j ∈ bumps S) (j : J) :
     times j₀ s₀ g f j ∈ bumps S := by

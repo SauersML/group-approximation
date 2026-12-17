@@ -43,11 +43,13 @@ theorem Flip.hi_of_ne (e : Flip ht) {y : V} (hy : y ≠ e.site) : ht e.hi y = ht
 
 omit [Fintype V] in
 theorem Flip.lo_le (e : Flip ht) : ht e.lo ≤ ht e.hi := by
-  intro y
-  by_cases hy : y = e.site
-  · rw [hy, e.hi_site]
-    omega
-  · exact (e.hi_of_ne hy).ge
+  have h : ∀ y, ht e.lo y ≤ ht e.hi y := by
+    intro y
+    by_cases hy : y = e.site
+    · rw [hy, e.hi_site]
+      omega
+    · exact (e.hi_of_ne hy).ge
+  exact h
 
 omit [Fintype V] in
 theorem Flip.hi_le (e : Flip ht) (y : V) : ht e.hi y ≤ ht e.lo y + 2 := by
@@ -134,7 +136,7 @@ theorem sq_jump_le (hh : IsHeights adj ht) {G : Ω → ℝ} (hG : UnitMono ht G)
     intro y
     by_cases hy : y ∈ S
     · obtain ⟨k, hk⟩ := hh.parity hi lo y
-      have h6 := h1 y
+      have h6 : ht lo y ≤ ht hi y := h1 y
       have h7 := h2 y
       have h8 := (hS y).1 hy
       rw [if_pos hy]

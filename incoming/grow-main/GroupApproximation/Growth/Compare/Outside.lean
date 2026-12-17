@@ -134,8 +134,9 @@ theorem outer_le (hR : IsLocal adj ht R supp) (hν : BlockMeasure adj ht R supp 
             ENNReal.ofReal (R.rate i) * ψ (R.move i h) else 0) := by
           rw [← ENNReal.tsum_mul_left]
           refine tsum_congr fun h ↦ ?_
-          rw [mul_left_comm, Finset.mul_sum]
+          rw [mul_left_comm]
           congr 1
+          rw [Finset.mul_sum]
           refine Finset.sum_congr rfl fun i _ ↦ ?_
           by_cases hi : Outer adj supp B i
           · rw [if_pos hi, ← mul_assoc, ← ENNReal.ofReal_mul hδ, ← hr1 i hi,

@@ -1,5 +1,4 @@
-import GroupApproximation.Growth.Frame.Several
-import GroupApproximation.Growth.Law.CornerStatement
+import GroupApproximation.Growth.Law.Fronts
 
 /-!
 # Two exclusion processes from most corner starts: statements
@@ -16,16 +15,6 @@ on the scale `ρ`.
 set_option autoImplicit false
 
 namespace GroupApproximation.Growth.Law
-
-/-- The function of the test function `Ψ` that goes to `0` on the side where the weight of a corner
-with the slopes `a` and `b` grows: `Ψ` itself for `b < a`, and `1 - Ψ` otherwise. -/
-noncomputable def cutAt {S : Type} (a b : ℝ) (Ψ : (S → ℝ) → ℝ) (z : S → ℝ) : ℝ :=
-  if b < a then Ψ z else 1 - Ψ z
-
-/-- The same for all functions of a list. -/
-noncomputable def cutList {S : Type} (a b : ℝ) (l : List (((S → ℝ) → ℝ) × ℝ)) :
-    List (((S → ℝ) → ℝ) × ℝ) :=
-  l.map fun p ↦ (cutAt a b p.1, p.2)
 
 /-- **Two exclusion processes are close to each other from most corner starts.** -/
 def ApartVanishes : Prop :=

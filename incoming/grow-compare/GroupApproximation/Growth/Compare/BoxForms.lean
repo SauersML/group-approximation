@@ -280,7 +280,6 @@ theorem windowForm_le (hN : 0 < N) (a b : ℝ) {F G : Front → ℝ} (hF : Monot
           (boxWeight N a b h.1 * (Sign.Front.windowClasses m x).cov F G h.1) := by
         refine (tsum_tidy (N := N) (u := fun h ↦ ENNReal.ofReal
           (boxWeight N a b h * (Sign.Front.windowClasses m x).cov F G h)) fun h ht ↦ ?_).symm
-        dsimp only
         rw [boxWeight_of_not_tidy a b ht, zero_mul, ENNReal.ofReal_zero]
     _ ≤ ∑' h : TidyFront N, 2 * (mass a b h *
           (winSum height (wins N m x) h (fun e ↦ e.jump fun g : TidyFront N ↦ F g.1) *
