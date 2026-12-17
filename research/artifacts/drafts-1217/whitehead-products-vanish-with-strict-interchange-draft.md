@@ -73,6 +73,8 @@ Take first `S = S^3 v S^3` with its two spheres as `alpha`, `beta`. The class of
 `boundary of (K x D^3)`, of the preimages of one point in each sphere. Fill both preimages over all of `K`, by the moving points themselves. An alpha-point meets a beta-point only if `(s,s) = (t,1-t)` and `u = 0`: at the one point `s = t = 1/2`, `u = 0`, where `-alpha` meets `-beta`. The difference of the two is `(t-s, 1-s-t, u)`, an invertible linear
 function near this point. So the fillings meet once, transversally, and the linking number is `+-1`. For general `S`, map `S^3 v S^3` to it by `alpha` and `beta`. QED
 
+**Remark: what strictness does to the diagram.** Here the space of a category is its classifying space, with identities added, as in Sun; it is not `Z` of a fibrant replacement. The space of the free weak category on `X` is `S^3 v S^3`: the two 3-cells on each place form a sphere `S^3`, and each bar cancels one of these four spheres. By Sun (square (5), Lemma 4.3 and section 4.4) the space of the free strict category has one more cell, of dimension six. It is attached along `L`, since the circle of cuts of `A | B` is `L`. So by the lemma this space is `S^3 x S^3`. The Euler characteristics agree: counting generators gives -1, as for `S^3 v S^3`, and Sun finds 0 for the strict category, as for `S^3 x S^3`. Strict interchange turns the wedge into the product.
+
 ## 4. From a strict category to its space
 
 Let `C` be a fibrant category without identities (H, 6.1.7: weak units and weak inverses). `O_n` is Street's oriental, `(x)` the Gray tensor product, which is closed, with unit `O_0` (H, 3.2.3 and 5.3). For `Y` free on cells put
@@ -85,7 +87,7 @@ A *shape* is a finite row of globes, `D^n1 u_(D^k1) D^n2 u ...`. `Theta'` is the
 2. `M` turns gluings into fibre products, inclusions of polygraphs into Kan fibrations, and extensions by generating anodyne maps into trivial fibrations (H, 6.1.5, and the proof of 6.1.7).
 3. Both inclusions `D^(n-1) -> D^n` are generating anodyne: they leave out one side and the top cell. So each shape `t` is made from any of its end vertices `v` by such maps, and `M(t) -> M(v) = Z(C)` is a trivial fibration. By induction on `n`, `M(bd D^n)` is the space of maps `S^(n-1) -> Z(C)`.
 
-*Why constant.* The map `M(t) -> Z(C)` depends on a vertex of `t`, and strict functors move vertices. So take the cone `Ct = * join t` (H, 5.4.4 to 5.4.6, after Ara and Maltsiniotis). It is made from the point `*` by generating anodyne steps (H, 6.1.3): add the pairs `x, Tx` by dimension; `x` occurs once in the target of `Tx` and not in its source. Hence `M(Ct) -> M(*) = Z(C)` is a trivial fibration.
+*Why constant.* The map `M(t) -> Z(C)` depends on a vertex of `t`, and strict functors move vertices. So take the cone `Ct = * join t` (H, 5.4.4 to 5.4.6, after Ara and Maltsiniotis). It is again a polygraph without units: in the linearization the source of `Tx` is `T` of the target of `x` (H, 5.4.6), so it has full dimension. It is made from the point `*` by generating anodyne steps (H, 6.1.3): add the pairs `x, Tx` by dimension; `x` occurs once in the target of `Tx` and not in its source. Hence `M(Ct) -> M(*) = Z(C)` is a trivial fibration.
 `M(Ct) -> M(t)` is an equivalence too: restrict further to `v`, and use that `*` and `v` are the two ends of the 1-cell `Tv`, and that both ends of a 1-cell give equivalences. The cone is natural for the functors of `Theta'`, and its value on such a functor again sends no arrow to an identity. So
 
     M(t) <- M(Ct) -> Z(C)
@@ -113,7 +115,7 @@ The loop `L` exists in `W'(X)`, because each of its steps is an interchange law 
 **Corollary.** The first conjecture in S. Henry, *Non-unital polygraphs form a presheaf category*, arXiv:1711.00744, A.9, is false: there is no functor `|.|` from polygraphs without units to spaces that sends the point to a point, is a left adjoint, sends monomorphisms to cofibrations, and makes `|A| -> |P|` an equivalence when `A` is an n-plex `P` without its top cell and one (n-1)-cell.
 
 *Proof.* Suppose `|.|` exists. Let `N` be its right adjoint and `S` a fibrant space. The generating anodyne maps go to acyclic cofibrations, so `N(S)` is a fibrant polygraph, and `C = N(S)*`, the free category on it, is fibrant (H, 6.2.3). `Z(C)` consists of all strict functors `O_n -> C`. The polygraph maps `O_n -> N(S)` give the same space, because `N(S)` goes to the nerve of `C` by an acyclic
-cofibration of fibrant polygraphs (H, 6.2.4), and `Hom(O_., -)` is right Quillen (H, 6.3.5). They are the maps `|O_n| -> S`. The `|O_n|` are contractible, and `|bd O_n| -> |O_n|` is a cofibration, so these maps form the singular complex of `S`, up to equivalence. Hence `Z(C) = S` for every `S`, against the theorem. QED
+cofibration of fibrant polygraphs (H, 6.2.4), and `Hom(O_., -)` is right Quillen (H, 6.3.5; stated there for regular polygraphs, the proof works for all polygraphs without units). They are the maps `|O_n| -> S`. The `|O_n|` are contractible by the last condition, since `O_n` is made from a point by such steps, and `|bd O_n| -> |O_n|` is a cofibration, so these maps form the singular complex of `S`, up to equivalence. Hence `Z(C) = S` for every `S`, against the theorem. QED
 
 The second conjecture in A.9 speaks of all such functors. It becomes empty, not false. This consequence is no independent evidence for the theorem.
 
@@ -124,6 +126,7 @@ The second conjecture in A.9 speaks of all such functors. It becomes empty, not 
 - **One object and one arrow.** Here strict interchange does kill `[pi_2, pi_2]`, even if the units are weak: J. Kock, arXiv:math/0608452, Corollary 3.4. This is a more special setting than the one here.
 - **The regular form** is a theorem (H). There only balls have a strict composite, and `a1 a3` is not a ball. If the bars are thickened in the middle to 3-dimensional pieces, these two pieces lie at the same place in directions 0 and 1. Then no interchange law makes "the middle of `A`, then `B`" equal to "`B`, then the middle of `A`", and the slides (1) fail. (This also covers
   the case that both middle pieces are the same arrow.)
+  Z. Sun, *Failure of homotopical pasting for regular 4-polygraphs*, Zenodo 25337574, 17 December 2026, says that gluing fails for regular polygraphs too. This doesn't touch Henry's theorem: the composite in question is not a ball (Proposition 3.3 there), so a regular category doesn't compose it.
 - **Strict identities** kill more, already `[pi_2, pi_2]` (Eckmann and Hilton).
 
 ## 7. Sources and origin

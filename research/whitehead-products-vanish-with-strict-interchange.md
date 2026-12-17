@@ -5,7 +5,7 @@ kind: claim
 title: "If all compositions are strict and only the identities are weak, every Whitehead product of two classes in pi_3 is zero; this refutes Henry's general Simpson conjecture for spaces"
 ---
 
-**Status.** **OPEN** until the search for earlier work is finished. A complete written proof exists, `research/artifacts/drafts-1217/whitehead-products-vanish-with-strict-interchange-draft.md`; it uses published theorems of S. Henry. It is an AI proof. Two independent AI readers found an earlier version correct. After that one step without a reason was found. The reason is now in the text, and both readers and a third one have checked it. No human expert has checked the proof, it is not in Lean, and the search for
+**Status.** **OPEN** until the search for earlier work is finished. A complete written proof exists, `research/artifacts/drafts-1217/whitehead-products-vanish-with-strict-interchange-draft.md`; it uses published theorems of S. Henry. It is an AI proof. Two AI readers, separately, found an earlier version correct; some parts of the present text come from them (section 7 of the proof). After that one step without a reason was found. The reason is now in the text, and both readers and a third one have checked it. No human expert has checked the proof, it is not in Lean, and the search for
 earlier work is still running.
 
 **Credit.** The diagram behind the proof, and its loop, are in print: Zhenyu Sun, *Counterexamples to homotopical pasting for positive polygraphs*, Zenodo 25218849, 15 December 2026, Theorem 1.2 and section 4.4. We found them separately, on 17 December. The crossing itself, one dimension lower, is due to S. Forest and S. Mimram (LICS 2019; Forest, arXiv:1903.00282, section 1.4). What is added here: the loop is a Whitehead product, and
@@ -23,6 +23,6 @@ be linked any more. But there are spaces in which linking matters.
 **What it does not say.**
 - *The regular form*, where only diagrams that are balls have a strict composite, is a theorem of Henry and is not touched.
 - Simpson's two conjectures of 1998 (arXiv:math/9810059) are not settled by this. Please never quote this page as "Simpson's conjecture is false".
-- *Dimensions three and four.* The statement is empty for them. Joyal and Kock get all simply connected 3-types with weak units.
+- *Dimensions three and four.* The statement is empty for them. Joyal and Kock get all simply connected 3-types with weak units. Z. Sun, *Strict composition and weak units in dimension four*, Zenodo 25134091, 12 December 2026, states that weak 4-categories with a set of 4-arrows for each boundary have such models, where only cells of equal dimension are composed.
 
 Question: `henry-general-simpson-conjecture-for-spaces`.
