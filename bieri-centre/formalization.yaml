@@ -257,10 +257,14 @@ status:
     The statement: not every group of type (FP)_∞ has a finitely generated
     centre, and for every integer n ≥ 2 there is one with centre isomorphic to
     ℤ[1/n]. All of its proof is formalized. Not formalized: anything about the
-    stronger types F_∞, FP and F. The version for prime numbers was built completely with Lean 4.37.0 in commit 36a6770f4, run 49950723204 of
-    GitHub Actions, without errors. The present version, for all integers n ≥ 2,
-    has not been built yet; the counts and axioms below are those of the version
-    for prime numbers.
+    stronger types F_∞, FP and F. The index set and Thompson's group are defined in
+    Lean by the maps that split an interval; that they are the dyadic numbers
+    between 0 and 1 and the group in its usual form was checked on paper only, and
+    the theorem does not depend on it. The whole package was built with Lean
+    4.37.0 in commit 525e256c7, run 49961149117 of GitHub Actions, without errors.
+    The theorem in Solution.lean was compared with the statement in Challenge.lean,
+    and Lean's kernel checked the proofs a second time. After that commit only
+    README.md and this file were changed.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -289,9 +293,8 @@ fidelity:
 review:
   status: "agent-reviewed"
   notes: >-
-    A separate agent compared the statement, then for prime numbers, with the
-    printed page and found no difference except the universe. Six agents read the
-    proof on paper by hand.
+    A separate agent compared the statement with the printed page and found no
+    difference except the universe. Six agents read the proof on paper by hand.
     No human expert has reviewed this work.
 
 alignment:
@@ -300,7 +303,7 @@ alignment:
     - source: "Bieri 1980, page 264, first comment after Corollary 2"
       lean: BieriCentre.main_result
       module: BieriCentre.Challenge
-      status: "proof written; built for prime numbers, not yet for all n"
+      status: proved
       note: "The first part of the theorem is the negative answer; the second part says which centres occur."
 
 acknowledgements: >-
