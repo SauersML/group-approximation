@@ -297,7 +297,7 @@ theorem exists_coefficients {C : Set Torus} (hC : MeasurableSet C) : ∃ c : (Ix
       change ‖cent C (act M⁻¹ t) - cent C t‖ ^ 2 = ind ((act M⁻¹ ⁻¹' C) ∆ C) t
       rw [norm_cent_sub_sq]
       by_cases h1 : act M⁻¹ t ∈ C <;> by_cases h2 : t ∈ C <;>
-        simp [ind, Set.indicator_apply, Set.mem_symmDiff, h1, h2]
+        simp [ind, Set.mem_symmDiff, h1, h2]
     rw [e] at h
     simp only [hd]
     exact h

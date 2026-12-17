@@ -30,10 +30,8 @@ def rep (t : UnitAddCircle) : ℝ := (AddCircle.equivIco (1 : ℝ) 0 t : ℝ)
 
 theorem rep_nonneg (t : UnitAddCircle) : 0 ≤ rep t := (AddCircle.equivIco (1 : ℝ) 0 t).2.1
 
-theorem rep_lt_one (t : UnitAddCircle) : rep t < 1 := by
-  have h := (AddCircle.equivIco (1 : ℝ) 0 t).2.2
-  rw [zero_add] at h
-  exact h
+theorem rep_lt_one (t : UnitAddCircle) : rep t < 1 :=
+  (AddCircle.equivIco (1 : ℝ) 0 t).2.2.trans_eq (zero_add 1)
 
 theorem coe_rep (t : UnitAddCircle) : ((rep t : ℝ) : UnitAddCircle) = t := AddCircle.coe_equivIco
 
@@ -467,7 +465,11 @@ theorem mu_up_inter {E : Set Space} (hE : MeasurableSet E) :
     exact h1
   have hR : ∑' n, (2 : ℝ≥0∞)⁻¹ ^ (n + 1) * lam (lev n (down ∩ E)) =
       ∑' n, (2 : ℝ≥0∞)⁻¹ ^ (n + 1 + 1) * lam (lev (n + 1) (down ∩ E)) := by
-    rw [Summable.tsum_eq_zero_add' ENNReal.summable, h0, measure_empty, mul_zero, zero_add]
+    have h : ∑' n, (2 : ℝ≥0∞)⁻¹ ^ (n + 1) * lam (lev n (down ∩ E)) =
+        (2 : ℝ≥0∞)⁻¹ ^ (0 + 1) * lam (lev 0 (down ∩ E)) +
+          ∑' n, (2 : ℝ≥0∞)⁻¹ ^ (n + 1 + 1) * lam (lev (n + 1) (down ∩ E)) :=
+      tsum_eq_zero_add' ENNReal.summable
+    rw [h, h0, measure_empty, mul_zero, zero_add]
   rw [mu_apply (measurableSet_up.inter (measurable_link hE)),
     mu_apply (measurableSet_down.inter hE), hR]
   refine tsum_congr fun n => ?_

@@ -96,7 +96,7 @@ theorem asymptoticallyInvariant_of_generators [MeasurableConstSMul F2 X] [IsFini
     (h1 : Tendsto (fun n => μ.real (((FreeGroup.of 1 : F2) • A n) ∆ A n) / μ.real (A n)) atTop
       (𝓝 0)) : AsymptoticallyInvariant F2 μ A := by
   have hsmul : ∀ (g : F2) (B : Set X), μ.real (g • B) = μ.real B := fun g B =>
-    congrArg ENNReal.toReal (measure_smul g B)
+    congrArg ENNReal.toReal (measure_smul μ g B)
   refine ⟨hA, hA0, free_induction ?_ h0 h1 ?_ ?_⟩
   · have e : ∀ n, μ.real (((1 : F2) • A n) ∆ A n) / μ.real (A n) = 0 := by
       intro n
