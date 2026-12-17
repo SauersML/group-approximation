@@ -1,3 +1,2 @@
-# aspherical-i, 2026-12-16 20:34: The quotient of an acyclic space by an acyclic group is acyclic
-GroupApproximation.Aspherical.SingularChains GroupApproximation.Aspherical.isZero_homology_iff GroupApproximation.Aspherical.exists_bdry_of_total_eq_zero
-GroupApproximation.Aspherical.Bridge GroupApproximation.Aspherical.ker_acyclic GroupApproximation.Aspherical.isZero_homology_quotient
+# aspherical-i, 2026-12-16 21:29: The quotient of an acyclic space by an acyclic group is acyclic: one module structure
+GroupApproximation.Aspherical.Bridge GroupApproximation.Aspherical.ker_acyclic GroupApproximation.Aspherical.ker_acyclic_of_exact GroupApproximation.Aspherical.isZero_homology_quotient

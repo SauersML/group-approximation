@@ -28,14 +28,16 @@ noncomputable section
 
 /-! ## 1. Shift of dimension -/
 
+/-! Over any commutative ring, so that there is only one module structure in sight. -/
+
 section Algebra
 
-variable {G : Type} [Group G]
+variable {k G : Type} [CommRing k] [Group G]
 
 /-- No homology in positive degree. -/
-def IsAcyclicRep (M : Rep.{0} ℤ G) : Prop := ∀ n : ℕ, IsZero (groupHomology M (n + 1))
+def IsAcyclicRep (M : Rep.{0} k G) : Prop := ∀ n : ℕ, IsZero (groupHomology M (n + 1))
 
-theorem le_comap_ker {A B : Rep.{0} ℤ G} (f : A ⟶ B) (g : G) :
+theorem le_comap_ker {A B : Rep.{0} k G} (f : A ⟶ B) (g : G) :
     LinearMap.ker f.hom.toLinearMap ≤ (LinearMap.ker f.hom.toLinearMap).comap (A.ρ g) := by
   intro x hx
   have hx' : f.hom x = 0 := hx
@@ -43,40 +45,35 @@ theorem le_comap_ker {A B : Rep.{0} ℤ G} (f : A ⟶ B) (g : G) :
   rw [Rep.hom_comm_apply, hx', map_zero]
 
 /-- The kernel of a map of representations. -/
-abbrev kerRep {A B : Rep.{0} ℤ G} (f : A ⟶ B) : Rep.{0} ℤ G :=
+abbrev kerRep {A B : Rep.{0} k G} (f : A ⟶ B) : Rep.{0} k G :=
   Rep.subrepresentation A (LinearMap.ker f.hom.toLinearMap) (le_comap_ker f)
 
 /-- The sums of differences `g z - z` with `f z = 0`. -/
-def diffs {A B : Rep.{0} ℤ G} (f : A ⟶ B) : Submodule ℤ A :=
-  Submodule.span ℤ {y | ∃ (g : G) (z : A), f.hom z = 0 ∧ y = A.ρ g z - z}
+def diffs {A B : Rep.{0} k G} (f : A ⟶ B) : Submodule k A :=
+  Submodule.span k {y | ∃ (g : G) (z : A), f.hom z = 0 ∧ y = A.ρ g z - z}
 
 /-- **Shift of dimension.**  Let `q : A → M` be onto, with the same kernel as `f`.  If `A` and `M`
 have no homology in positive degree, then the kernel has none.  An element of the kernel that is a
 sum of differences in `A` is a sum of differences of elements of the kernel. -/
-theorem ker_acyclic {A B M : Rep.{0} ℤ G} (f : A ⟶ B) (q : A ⟶ M) (hq : Function.Surjective q.hom)
+theorem ker_acyclic {A B M : Rep.{0} k G} (f : A ⟶ B) (q : A ⟶ M) (hq : Function.Surjective q.hom)
     (hfq : ∀ a, q.hom a = 0 ↔ f.hom a = 0) (hA : IsAcyclicRep A) (hM : IsAcyclicRep M) :
     IsAcyclicRep (kerRep f) ∧
       ∀ x : A, f.hom x = 0 → x ∈ Coinvariants.ker A.ρ → x ∈ diffs f := by
   let i : kerRep f ⟶ A := Rep.subtype A (LinearMap.ker f.hom.toLinearMap) (le_comap_ker f)
-  let S : ShortComplex (Rep.{0} ℤ G) := ShortComplex.mk i q
+  let S : ShortComplex (Rep.{0} k G) := ShortComplex.mk i q
     (Rep.hom_ext (IntertwiningMap.ext (LinearMap.ext fun x ↦ (hfq x.1).2 x.2)))
-  have hS : S.ShortExact :=
-    { exact := by
-        rw [← ShortComplex.exact_map_iff_of_faithful (S := S)
-          (F := forget₂ (Rep.{0} ℤ G) (ModuleCat.{0} ℤ)), ShortComplex.moduleCat_exact_iff]
-        exact fun b hb ↦ ⟨⟨b, (hfq b).1 hb⟩, rfl⟩
-      mono_f := (Rep.mono_iff_injective _).2 fun _ _ h ↦ Subtype.ext h
-      epi_g := (Rep.epi_iff_surjective _).2 hq }
+  have hS : S.ShortExact := shortExact_of_elements (S := S) (fun _ _ h ↦ Subtype.ext h)
+    (fun b hb ↦ ⟨⟨b, (hfq b).1 hb⟩, rfl⟩) hq
   refine ⟨fun n ↦ ?_, fun x hx hxA ↦ ?_⟩
   · haveI := epi_δ_of_isZero hS (n + 1) (hA n)
     exact IsZero.of_epi (groupHomology.δ hS (n + 1 + 1) (n + 1) rfl) (hM (n + 1))
   · -- the coinvariants of the kernel inject
     haveI h1 : Mono (groupHomology.map (MonoidHom.id G) i 0) :=
       (mapShortComplex₁_exact hS (rfl : 0 + 1 = 1)).mono_g ((hM 0).eq_of_src _ _)
-    have h2 : (Rep.coinvariantsFunctor ℤ G).map i =
+    have h2 : (Rep.coinvariantsFunctor k G).map i =
         (H0Iso (kerRep f)).inv ≫ groupHomology.map (MonoidHom.id G) i 0 ≫ (H0Iso A).hom := by
       rw [map_id_comp_H0Iso_hom, Iso.inv_hom_id_assoc]
-    have h3 : Mono ((Rep.coinvariantsFunctor ℤ G).map i) := by
+    have h3 : Mono ((Rep.coinvariantsFunctor k G).map i) := by
       rw [h2]
       infer_instance
     have h4 := (ModuleCat.mono_iff_injective _).1 h3
@@ -93,7 +90,7 @@ theorem ker_acyclic {A B M : Rep.{0} ℤ G} (f : A ⟶ B) (q : A ⟶ M) (hq : Fu
     exact h7 ((Coinvariants.mk_eq_zero _).1 h5)
 
 /-- The case of an exact sequence `A → B → C`. -/
-theorem ker_acyclic_of_exact {A B C : Rep.{0} ℤ G} (f : A ⟶ B) (g : B ⟶ C)
+theorem ker_acyclic_of_exact {A B C : Rep.{0} k G} (f : A ⟶ B) (g : B ⟶ C)
     (h : ∀ b, g.hom b = 0 ↔ ∃ a, f.hom a = b) (hA : IsAcyclicRep A)
     (hg : IsAcyclicRep (kerRep g)) : IsAcyclicRep (kerRep f) ∧
       ∀ x : A, f.hom x = 0 → x ∈ Coinvariants.ker A.ρ → x ∈ diffs f := by
@@ -305,8 +302,9 @@ end Lifts
 
 /-! ## 4. The theorem -/
 
-/-- **Quotients of acyclic spaces.**  If `Q` acts freely on an acyclic space and `Q` is
-acyclic, then the quotient is acyclic. -/
+/-- **Quotients of acyclic spaces.**  Let `Q` act on a path connected space `E` without homology in
+positive degrees, such that `p : E → X` is a quotient covering with group `Q`.  If `Q` has no homology
+in positive degrees, then `X` has none. -/
 theorem isZero_homology_quotient {Q E X : Type} [Group Q] [TopologicalSpace E] [TopologicalSpace X]
     [MulAction Q E] {p : E → X} (hp : IsQuotientCoveringMap p Q) (hc : PathConnectedSpace E)
     (hE : ∀ i : ℕ, 0 < i → IsZero (Homology i E))
