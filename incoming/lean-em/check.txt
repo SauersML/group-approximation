@@ -1,4 +1,4 @@
-# lean-em, 2026-12-17T22:40Z: The category with one abelian group in one dimension is fibrant and represents cocycles; an equivalence would make the cup product strict
+# lean-em, 2026-12-17T23:49Z: The category with one abelian group in one dimension is fibrant and represents cocycles; an equivalence would make the cup product strict
 GroupApproximation.StrictCat.EM Simpson.EM Simpson.EM.value_glue
 GroupApproximation.StrictCat.EMPath Simpson.EMPath.exists_fills Simpson.EM.diag
 GroupApproximation.StrictCat.EMFibrant Simpson.EM_fibrant

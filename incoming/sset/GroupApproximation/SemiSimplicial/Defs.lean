@@ -50,12 +50,16 @@ theorem len_le {k m : SemiSimplexCategory} (α : k ⟶ m) : k.len ≤ m.len := b
   have h := Fintype.card_le_of_injective _ (vert_strictMono α).injective
   simpa using h
 
+/-- The maps of a representable presheaf, in any category. -/
+theorem yoneda_obj_map_apply.{v, u} {C : Type u} [Category.{v} C] {X : C} {k l : Cᵒᵖ}
+    (f : k ⟶ l) (α : k.unop ⟶ X) : (yoneda.obj X).map f α = f.unop ≫ α := rfl
+
 /-- The faces of a simplex of the standard simplex. The morphisms of the semi-simplex category are
-irreducible, so this has to be used by rewriting and not by unfolding. -/
+irreducible, so this has to be used by rewriting and not by unfolding. It is proved for all
+categories first, where there is nothing to unfold. -/
 theorem simplex_map {n : ℕ} {k l : SemiSimplexCategoryᵒᵖ} (f : k ⟶ l)
     (α : k.unop ⟶ SemiSimplexCategory.mk n) : (simplex n).map f α = f.unop ≫ α :=
-  (ConcreteCategory.congr_hom (yoneda_obj_map (SemiSimplexCategory.mk n) f) α).trans
-    (TypeCat.ofHom_apply _ α)
+  yoneda_obj_map_apply (C := SemiSimplexCategory) (X := SemiSimplexCategory.mk n) f α
 
 /-- The faces of a simplex of a subfunctor. -/
 theorem toFunctor_map_val {X : SSSet} (G : Subfunctor X) {k l : SemiSimplexCategoryᵒᵖ} (f : k ⟶ l)

@@ -16,9 +16,7 @@ taut-minors 2026-12-17T21:42Z
 taut-fixed 2026-12-17T21:42Z
 grow-rings 2026-12-17T21:42Z
 taut-area 2026-12-17T21:42Z
-taut-deform 2026-12-17T21:42Z
 taut-integrable 2026-12-17T21:42Z
-taut-g4 2026-12-17T21:42Z
 grow-quiet 2026-12-17T21:42Z
 grow-words 2026-12-17T21:42Z
 taut-ergodic 2026-12-17T21:44Z
@@ -44,11 +42,13 @@ strict-cat 2026-12-17T22:16Z
 grow-near 2026-12-17T22:22Z
 grow-ring-box 2026-12-17T22:22Z
 strict-cert 2026-12-17T22:22Z
-strict-final 2026-12-17T22:32Z
 grow-one 2026-12-17T22:41Z
 grow-analytic-tests 2026-12-17T22:52Z
 grow-times 2026-12-17T23:27Z
 grow-coins 2026-12-17T23:35Z
 grow-push 2026-12-17T23:39Z
+strict-final 2026-12-17T23:43Z
 grow-kink 2026-12-17T23:47Z
 lean-join 2026-12-17T23:47Z
+sset 2026-12-17T23:49Z
+lean-em 2026-12-17T23:49Z
