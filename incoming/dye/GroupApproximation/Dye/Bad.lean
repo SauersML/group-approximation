@@ -146,7 +146,7 @@ theorem measureReal_mixed_le (hR : StrictMono R) (n i t D : ℕ) :
   have hV : ∀ k, M.ν.real (V k) ≤ 2 * (2 ^ n * D) / 2 ^ R (t + 1) := by
     intro k
     by_cases hk : t < 2 ^ (i + 1) + k
-    · set r := R (2 ^ (i + 1) + k) with hr
+    · set r := R (2 ^ (i + 1) + k)
       have h1 := measureReal_pos_lt_le M.mp M.measurable_π M.π_T r (2 ^ n * D)
       have h2 := measureReal_le_pos_add_le M.mp M.measurable_π M.π_T r (2 ^ n * D)
       have h3 : M.ν.real (V k) ≤ M.ν.real ({y | pos r (M.π y) < 2 ^ n * D} ∪
@@ -242,7 +242,7 @@ theorem measureReal_leaves_le (n i k s : ℕ) :
         2 ^ (R (2 ^ (i + 1) + k) + i) *
           (2 * s / 2 ^ n + haar.real {x | s ≤ (E.α x).natAbs}) := by
   set P := 2 ^ (R (2 ^ (i + 1) + k) + i) with hP
-  set b := R (2 ^ (i + 1 + 1)) with hb
+  set b := R (2 ^ (i + 1 + 1))
   -- the points that may leave their tile in one step
   let X : Set ℤ_[2] := ({x | pos n x < s} ∪ {x | 2 ^ n ≤ pos n x + s}) ∪
     {x | s ≤ (E.α x).natAbs}
@@ -331,7 +331,7 @@ theorem Nice.cnt_le {z : ℤ_[2]} (hz : E.Nice z) (hR : StrictMono R) {n i k l :
   have hcard : ∀ (A : Set M.Y) [DecidablePred fun y ↦ y ∈ A],
       #{y ∈ Q | y ∈ A} = cnt (2 ^ n) fun q ↦ f q ∈ A := fun A _ ↦ by
     rw [filter_image, card_image_of_injOn (hinj.mono (coe_subset.2 (filter_subset _ _)))]
-    exact (cnt_eq_card _ _).symm
+    exact card_eq_cnt
   have hQ : #Q = 2 ^ n := by rw [card_image_of_injOn hinj, card_range]
   have key := mul_card_label_le M.T.toEquiv Q {y | M.typ i y = l} {y | E.G y ∈ E.Leaves n i k}
     (2 ^ (r + i)) (2 ^ r) ?_ ?_
@@ -384,9 +384,8 @@ theorem Nice.cnt_le {z : ℤ_[2]} (hz : E.Nice z) (hR : StrictMono R) {n i k l :
       exact h1)
     change cnt (2 ^ (R (2 ^ (i + 1) + M.typ (i + 1) (f q)) + i))
       (fun q' ↦ M.typ i (M.T^[q'] (f q)) = l) = 2 ^ R (2 ^ (i + 1) + M.typ (i + 1) (f q)) at h2
-    rw [hkq, ← hr, cnt_eq_card] at h2
-    rw [← h2]
-    refine congrArg card (filter_congr fun a _ ↦ ?_)
+    rw [hkq, ← hr] at h2
+    refine card_eq_cnt.trans ((cnt_congr fun a _ ↦ ?_).trans h2)
     rw [Set.mem_setOf_eq, ← zpow_natCast, coe_zpow_natCast]
 
 variable (E)

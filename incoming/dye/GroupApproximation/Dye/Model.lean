@@ -129,7 +129,7 @@ theorem Good.typ_zpow_eq {y : M.Y} (hy : M.Good y) {i d : ℕ} {a : ℤ} (ha : a
   · rw [coe_zpow_natCast]
     exact (hy.typ_run hR (by omega)).1
   · have hn : n ≤ d := by omega
-    set k := M.typ (i + 1) y with hk
+    set k := M.typ (i + 1) y
     set y' := (M.T.toEquiv ^ (-(n : ℤ))) y with hy'
     have hyy : M.T^[n] y' = y := by
       rw [← coe_zpow_natCast, hy', ← zpow_add_apply, add_neg_cancel, zpow_zero_apply]
@@ -164,8 +164,8 @@ theorem Good.cnt_typ {y : M.Y} (hy : M.Good y) {i l : ℕ} (hl : l < 2 ^ i)
       2 ^ R (2 ^ (i + 1 + 1))) :
     cnt (2 ^ (R (2 ^ (i + 1) + M.typ (i + 1) y) + i)) (fun q ↦ M.typ i (M.T^[q] y) = l) =
       2 ^ R (2 ^ (i + 1) + M.typ (i + 1) y) := by
-  have h0 := card_filter_win_eq (r := R (2 ^ (i + 1) + M.typ (i + 1) y)) hl (M.π y)
-  rw [← cnt_eq_card] at h0
+  have h0 := card_eq_cnt.symm.trans
+    (card_filter_win_eq (r := R (2 ^ (i + 1) + M.typ (i + 1) y)) hl (M.π y))
   refine Eq.trans (cnt_congr fun q hq ↦ ?_) h0
   have h1 : M.typ (i + 1) (M.T^[q] y) = M.typ (i + 1) y := hy.typ_block (by omega)
   rw [(hy.iterate q).typ_eq, h1, map_iterate M.T M.π_T]

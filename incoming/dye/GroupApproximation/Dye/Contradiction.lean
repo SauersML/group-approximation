@@ -203,7 +203,7 @@ theorem false_of_speeds (h : Speeds φ gap R U s D) (hR : ∀ t, R t + t < R (t 
   obtain ⟨m, hm⟩ := exists_pow_lt_of_lt_one
     (show (0 : ℝ) < 1 / 2 / (8 * (B + 1) + (1 + 3 * B)) by positivity)
     (show (1 / 2 : ℝ) < 1 by norm_num)
-  set i₀ := max m E.C with hi₀
+  set i₀ := max m E.C
   have hi₀C : E.C ≤ i₀ := le_max_right _ _
   have hsmall : (8 * (B + 1) + (1 + 3 * B)) * (1 / 2) ^ i₀ < 1 / 2 := by
     have h1 : (1 / 2 : ℝ) ^ i₀ ≤ (1 / 2) ^ m :=
@@ -214,7 +214,7 @@ theorem false_of_speeds (h : Speeds φ gap R U s D) (hR : ∀ t, R t + t < R (t 
   obtain ⟨n₀, hn₀⟩ := exists_forall_measureReal_ne_le (E.measurable_L i₀) (E.L_lt i₀)
     (show (0 : ℝ) < 1 / 4 by norm_num)
   set I := i₀ + n₀ with hI
-  set n := U (2 ^ (I + 1 + 1) - 1) with hn
+  set n := U (2 ^ (I + 1 + 1) - 1)
   have hnn : n₀ ≤ n := by
     have h1 : I + 1 + 1 < 2 ^ (I + 1 + 1) := Nat.lt_two_pow_self
     have h2 : 2 ^ (I + 1 + 1) - 1 ≤ n := h.strictMono_size.le_apply

@@ -22,20 +22,42 @@ open scoped Classical in
 noncomputable def cnt (n : ℕ) (P : ℕ → Prop) : ℕ :=
   #{q ∈ range n | P q}
 
-theorem cnt_eq_card (n : ℕ) (P : ℕ → Prop) [DecidablePred P] : cnt n P = #{q ∈ range n | P q} :=
-  le_antisymm (card_le_card fun _ h ↦ mem_filter.2 (mem_filter.1 h))
-    (card_le_card fun _ h ↦ mem_filter.2 (mem_filter.1 h))
+/-- The number of elements of a filtered range, with any way to decide `P`. -/
+theorem card_eq_cnt {n : ℕ} {P : ℕ → Prop} {_ : DecidablePred P} :
+    #{q ∈ range n | P q} = cnt n P := by
+  unfold cnt
+  congr
 
-theorem cnt_mono {n : ℕ} {P Q : ℕ → Prop} (h : ∀ q < n, P q → Q q) : cnt n P ≤ cnt n Q :=
-  card_le_card fun q hq ↦ by
-    have hq' := mem_filter.1 hq
-    exact mem_filter.2 ⟨hq'.1, h q (mem_range.1 hq'.1) hq'.2⟩
+theorem cnt_eq_card (n : ℕ) (P : ℕ → Prop) [DecidablePred P] : cnt n P = #{q ∈ range n | P q} :=
+  card_eq_cnt.symm
+
+theorem cnt_le_card {n : ℕ} {P : ℕ → Prop} {s : Finset ℕ} (h : ∀ q < n, P q → q ∈ s) :
+    cnt n P ≤ #s := by
+  classical
+  rw [cnt_eq_card]
+  refine card_le_card fun q hq ↦ ?_
+  obtain ⟨h1, h2⟩ := mem_filter.1 hq
+  exact h q (mem_range.1 h1) h2
+
+theorem cnt_mono {n : ℕ} {P Q : ℕ → Prop} (h : ∀ q < n, P q → Q q) : cnt n P ≤ cnt n Q := by
+  classical
+  rw [cnt_eq_card n Q]
+  exact cnt_le_card fun q hq hP ↦ mem_filter.2 ⟨mem_range.2 hq, h q hq hP⟩
 
 theorem cnt_congr {n : ℕ} {P Q : ℕ → Prop} (h : ∀ q < n, P q ↔ Q q) : cnt n P = cnt n Q :=
   le_antisymm (cnt_mono fun q hq ↦ (h q hq).1) (cnt_mono fun q hq ↦ (h q hq).2)
 
 theorem cnt_le (n : ℕ) (P : ℕ → Prop) : cnt n P ≤ n :=
-  (card_filter_le _ _).trans_eq (card_range n)
+  (cnt_le_card fun _ hq _ ↦ mem_range.2 hq).trans_eq (card_range n)
+
+theorem cnt_le_one {n : ℕ} {P : ℕ → Prop} (h : ∀ q < n, ∀ q' < n, P q → P q' → q = q') :
+    cnt n P ≤ 1 := by
+  classical
+  rw [cnt_eq_card]
+  refine card_le_one.2 fun q hq q' hq' ↦ ?_
+  obtain ⟨h1, h2⟩ := mem_filter.1 hq
+  obtain ⟨h3, h4⟩ := mem_filter.1 hq'
+  exact h q (mem_range.1 h1) q' (mem_range.1 h3) h2 h4
 
 theorem cnt_of_forall {n : ℕ} {P : ℕ → Prop} (h : ∀ q < n, P q) : cnt n P = n := by
   classical
@@ -45,8 +67,10 @@ theorem cnt_of_forall_not {n : ℕ} {P : ℕ → Prop} (h : ∀ q < n, ¬ P q) :
   classical
   rw [cnt_eq_card, filter_false_of_mem fun q hq ↦ h q (mem_range.1 hq), card_empty]
 
-theorem cnt_pos {n q : ℕ} {P : ℕ → Prop} (hq : q < n) (h : P q) : 0 < cnt n P :=
-  card_pos.2 ⟨q, mem_filter.2 ⟨mem_range.2 hq, h⟩⟩
+theorem cnt_pos {n q : ℕ} {P : ℕ → Prop} (hq : q < n) (h : P q) : 0 < cnt n P := by
+  classical
+  rw [cnt_eq_card]
+  exact card_pos.2 ⟨q, mem_filter.2 ⟨mem_range.2 hq, h⟩⟩
 
 /-! ## Powers of a measurable equivalence -/
 
@@ -184,8 +208,6 @@ theorem measureReal_le_of_tower [IsFiniteMeasure m] (n : ℕ) {E E' : Set Z} (hE
           · exact (Finset.measurable_fun_sum _ fun q _ ↦
               (hm.comp (hT.iterate q).measurable).const_mul _).aemeasurable
           · filter_upwards [h] with z hz h0
-            change ∑ q ∈ range (2 ^ n), E.indicator (1 : Z → ℝ≥0∞) (T^[q] z) ≤
-              ∑ q ∈ range (2 ^ n), ENNReal.ofReal c * E'.indicator (1 : Z → ℝ≥0∞) (T^[q] z)
             rw [← mul_sum, key, key]
             have h2 := ENNReal.ofReal_le_ofReal (hz h0)
             rwa [ENNReal.ofReal_mul hc, ENNReal.ofReal_natCast, ENNReal.ofReal_natCast] at h2
@@ -224,10 +246,9 @@ theorem measureReal_pos_lt_le [IsProbabilityMeasure m] (n a : ℕ) :
       push_cast
       rw [div_mul_cancel₀ _ (by positivity)]
       have h2 : cnt (2 ^ n) (fun q ↦ T^[q] z ∈ {z | pos n (π z) < a}) ≤ #(range a) := by
-        refine card_le_card fun q hq ↦ ?_
-        have hq' := mem_filter.1 hq
-        have h3 : pos n (π (T^[q] z)) < a := hq'.2
-        rw [map_iterate T hπT, pos_add_of_base h0 (mem_range.1 hq'.1)] at h3
+        refine cnt_le_card fun q hq hmem ↦ ?_
+        have h3 : pos n (π (T^[q] z)) < a := hmem
+        rw [map_iterate T hπT, pos_add_of_base h0 hq] at h3
         exact mem_range.2 h3
       rw [card_range] at h2
       exact_mod_cast h2)
@@ -245,12 +266,10 @@ theorem measureReal_le_pos_add_le [IsProbabilityMeasure m] (n a : ℕ) :
       rw [div_mul_cancel₀ _ (by positivity)]
       have h2 : cnt (2 ^ n) (fun q ↦ T^[q] z ∈ {z | 2 ^ n ≤ pos n (π z) + a}) ≤
           #(Ico (2 ^ n - a) (2 ^ n)) := by
-        refine card_le_card fun q hq ↦ ?_
-        have hq' := mem_filter.1 hq
-        have h3 : 2 ^ n ≤ pos n (π (T^[q] z)) + a := hq'.2
-        rw [map_iterate T hπT, pos_add_of_base h0 (mem_range.1 hq'.1)] at h3
-        have h4 := mem_range.1 hq'.1
-        exact mem_Ico.2 ⟨by omega, h4⟩
+        refine cnt_le_card fun q hq hmem ↦ ?_
+        have h3 : 2 ^ n ≤ pos n (π (T^[q] z)) + a := hmem
+        rw [map_iterate T hπT, pos_add_of_base h0 hq] at h3
+        exact mem_Ico.2 ⟨by omega, hq⟩
       rw [Nat.card_Ico] at h2
       have h5 : cnt (2 ^ n) (fun q ↦ T^[q] z ∈ {z | 2 ^ n ≤ pos n (π z) + a}) ≤ a := by omega
       exact_mod_cast h5)

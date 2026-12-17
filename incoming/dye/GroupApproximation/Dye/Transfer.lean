@@ -121,9 +121,9 @@ theorem measureReal_agreeBelow_le {U : ℕ → ℕ} (hU : Monotone U) {i n : ℕ
     · exact Or.inl (Or.inr hx2)
     refine Or.inr ?_
     obtain ⟨hx3, hx4⟩ := hx
-    set k := E.L (i + 1) x with hk
+    set k := E.L (i + 1) x
     have hklt : k < 2 ^ (i + 1) := E.L_lt _ x
-    set u := U (2 ^ (i + 1) + k) with hu
+    set u := U (2 ^ (i + 1) + k)
     have huv : u ≤ U (2 ^ (i + 1 + 1) - 1) := hU (by omega)
     refine Set.mem_iUnion₂.2 ⟨k, mem_range.2 hklt, ?_, ?_, ?_, hx3⟩
     · -- the tile of `x` has one type of level `i + 1`
@@ -139,9 +139,7 @@ theorem measureReal_agreeBelow_le {U : ℕ → ℕ} (hU : Monotone U) {i n : ℕ
       have hb : base u (x + w) + (q : ℤ_[2]) = base u x + (q : ℤ_[2]) + w := by
         rw [base_add_of_pos_eq_zero x (pos_zero_of_le (huv.trans hn) hw)]
         ring
-      change E.L i (base u (x + w) + (q : ℤ_[2])) ≠ E.L i (x + w)
-      rw [hb]
-      exact hne
+      exact fun hcon ↦ hne ((congrArg (E.L i) hb.symm).trans hcon)
     · exact fun h ↦ hx1 (Or.inr (Set.mem_iUnion₂.2 ⟨k, mem_range.2 hklt, Or.inr h⟩))
   have h1 : haar.real ((fun x ↦ x + w) ⁻¹' E.Bad U i) = haar.real (E.Bad U i) :=
     (measurePreserving_add w).measureReal_preimage (E.measurableSet_bad U i).nullMeasurableSet

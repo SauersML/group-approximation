@@ -88,13 +88,11 @@ theorem measureReal_pos_eq_le (n p : ℕ) : m.real {z | pos n (π z) = p} ≤ (1
       push_cast
       rw [← mul_pow, one_div, inv_mul_cancel₀ (two_ne_zero' ℝ), one_pow]
       have h2 : cnt (2 ^ n) (fun q ↦ T^[q] z ∈ {z | pos n (π z) = p}) ≤ 1 := by
-        refine card_le_one.2 fun q hq q' hq' ↦ ?_
-        have h3 := mem_filter.1 hq
-        have h4 := mem_filter.1 hq'
-        have h5 : pos n (π (T^[q] z)) = p := h3.2
-        have h6 : pos n (π (T^[q'] z)) = p := h4.2
-        rw [map_iterate T hπT, pos_add_of_base h0 (mem_range.1 h3.1)] at h5
-        rw [map_iterate T hπT, pos_add_of_base h0 (mem_range.1 h4.1)] at h6
+        refine cnt_le_one fun q hq q' hq' h3 h4 ↦ ?_
+        have h5 : pos n (π (T^[q] z)) = p := h3
+        have h6 : pos n (π (T^[q'] z)) = p := h4
+        rw [map_iterate T hπT, pos_add_of_base h0 hq] at h5
+        rw [map_iterate T hπT, pos_add_of_base h0 hq'] at h6
         rw [h5, h6]
       exact_mod_cast h2)
   rwa [probReal_univ, mul_one] at h1
@@ -233,9 +231,7 @@ theorem exists_measureReal_eq_le {L : ℤ_[2] → ℕ} (hL : Measurable L) (n : 
               {z | L' (x + 2 ^ n * z) = L' x} := by
             ext z
             exact eq_comm
-          change haar (Prod.mk x ⁻¹' _) ≤ _
-          rw [h4, hrow]
-          exact hcol _
+          exact (congrArg haar h4).trans_le ((hrow (L' x) x).trans_le (hcol (L' x)))
       _ = ENNReal.ofReal (η + κ) := by rw [lintegral_const, measure_univ, mul_one]
   obtain ⟨z, hz⟩ := exists_le_lintegral (μ := haar) (f := fun z ↦ haar ((fun x ↦ (x, z)) ⁻¹'
     {p : ℤ_[2] × ℤ_[2] | L' p.1 = L' (p.1 + 2 ^ n * p.2)}))
