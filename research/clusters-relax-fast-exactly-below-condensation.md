@@ -7,9 +7,9 @@ title: "A reversible coagulation-fragmentation process on n particles relaxes in
 
 **In plain words.** `n` particles are grouped into clusters. Any two clusters may merge, any cluster may break in two, and the rates depend only on the sizes. How long does the system need to forget where it started? For merging rates that stay between two constants the answer is a phase transition. If the particles are less dense than a critical value, computed from the rates by one power series, the relaxation time stays bounded however large `n` is. At the critical density and above it, where one giant cluster wants to form, the relaxation time tends to infinity.
 
-**Asked by** David Aldous, [Mixing times for coagulation-fragmentation processes](https://www.stat.berkeley.edu/~aldous/Research/OP/coag_frag.html), on his list of open problems (written there in August 2012, mentioned in conversation many years earlier). He calls it a "broad and vague" problem: bound the relaxation and mixing times of the reversible models by the parameters of the model.
+**Asked by** David Aldous, [Mixing times for coagulation-fragmentation processes](https://www.stat.berkeley.edu/~aldous/Research/OP/coag_frag.html), on a public list of open problems (written there in August 2012, mentioned in conversation many years earlier). It is called there a "broad and vague" problem: bound the relaxation and mixing times of the reversible models by the parameters of the model.
 
-**Status.** Proved in `clusters-relax-fast-exactly-below-condensation-proof`. The proof was written by an AI agent. A second AI agent read it line by line and found no gap. No human expert has read it, and there was no computer check. We found no earlier answer in thirteen web searches on 16 December 2026; arXiv itself could not be searched that night.
+**Status.** Proved in `clusters-relax-fast-exactly-below-condensation-proof`. The proof was written by an AI agent. A second AI agent read it line by line and found no gap. No human expert has read it, and there was no computer check. We found no earlier answer to the general question in thirteen web searches on 16 December 2026 and in a second search by another agent on 17 December (DataCite with Zenodo, GitHub, the closest papers). The search on arXiv itself is not finished. For `a_j = β` the fast side was known, see below.
 
 ## The model
 
@@ -52,8 +52,8 @@ A finite `B(z_*)` forces `ρ_c > 1`. Conversely, if `ρ_c > 1` and `a_(j+1)/a_j`
 
 ## Examples
 
-* **Aldous's own example.** `K = 2`, `a_j = β`: every bond of a chain molecule breaks at rate `β`, every pair of molecules joins at rate `2/n`. Here `ρ_c = ∞`, so the relaxation time is bounded for every `β > 0`. The exact value is on the page `aldous-cluster-chain-relaxes-like-its-cluster-count`.
-* **Weighted random transpositions.** `K(i,j) = ij`, `a_j = θ/j`: on permutations, a transposition that joins two cycles is used at rate `1/n`, one that cuts a cycle at rate `θ`. Again `ρ_c = ∞`, so 2(a) gives a bounded relaxation time for each fixed `θ > 0`. Here the exact spectrum is known through Jack polynomials (P. Diaconis and P. Hanlon, 1992), and the gap is `1 + θ - 1/n`. At `θ = 1/n` this is the usual random transposition walk.
+* **Aldous's own example.** `K = 2`, `a_j = β`: every bond of a chain molecule breaks at rate `β`, every pair of molecules joins at rate `2/n`. Here `ρ_c = ∞`, so the relaxation time is bounded for every `β > 0`. This was known: `1/β` is Aldous's own bound, and Yitzchak Shmalo found the exact value, see `aldous-cluster-chain-relaxes-like-its-cluster-count`.
+* **Weighted random transpositions.** `K(i,j) = ij`, `a_j = θ/j`: on permutations, a transposition that joins two cycles is used at rate `1/n`, one that cuts a cycle at rate `θ`. Again `ρ_c = ∞`, so 2(a) gives a bounded relaxation time for each fixed `θ > 0`. Here the exact spectrum is known through Jack polynomials (P. Diaconis and P. Hanlon, 1992; Y. Jiang, Ann. Appl. Probab. 2015), and the gap is `1 + θ - 1/n`. Shmalo records it in this form, also for merging rates between two constant multiples of `ij`. At `θ = 1/n` this is the usual random transposition walk.
 * **A real threshold.** `K = 1`, `a_j = β j^(-α)` with `α > 2`: bounded relaxation time if and only if `β ζ(α-1) > 1`.
 
 ## Why it is true
@@ -65,13 +65,14 @@ A finite `B(z_*)` forces `ρ_c > 1`. Conversely, if `ρ_c > 1` and `a_(j+1)/a_j`
 ## What was known before
 
 * Aldous, in [notes linked from the problem](https://www.stat.berkeley.edu/~aldous/Research/OP/coag_frag_mix.pdf): the example `K = 2`, `a_j = β`, with `1/β` as upper bound.
-* B. Granovsky and M. Erlihson, *On time dynamics of coagulation-fragmentation processes* (arXiv:0711.0503): the kernels `K(i,j) = a(i+j)+b` with one special choice of `a_j`, for which the number of clusters is itself a Markov chain; bounds for its gap.
+* Yitzchak Shmalo, *Sharp relaxation, cutoff, and graph diffusion for a linear-polymer chain* ([GitHub](https://github.com/yspennstate/linear-polymer-relaxation), 12 October 2026; [Zenodo](https://doi.org/10.5281/zenodo.24150186)): the exact gap in this example, and by comparison a bounded relaxation time for `a_j = β` and every `K` between two positive constants. In *Relaxation and mixing of linear polymers beyond the count process* ([Zenodo](https://doi.org/10.5281/zenodo.25174672), 14 December 2026): the order of the gap when `K` is a power of `i+j` or the product `ij`, with the same stationary law.
+* B. Granovsky and M. Erlihson, *On time dynamics of coagulation-fragmentation processes* (arXiv:0711.0503): the kernels `K(i,j) = a(i+j)+b` with one special choice of `a_j`, for which the number of clusters is itself a Markov chain. They state that the gap of the process equals the gap of this chain, and give bounds for it.
 * C. Bernardin and F. L. Toninelli, *A one-dimensional coagulation-fragmentation process with a dynamical phase transition* (Stochastic Process. Appl. 122, 2012, arXiv:1107.3227): only neighbouring intervals merge; mixing time slow above a critical value and fast below it.
 * E. Hingant and R. Yvinec (arXiv:1609.00697, 1807.11770): stochastic Becker-Döring, limits for large `n` and the phase transition of the stationary law. Sun (arXiv:2404.09287): condensation in the stationary law of the reversible models. We saw no relaxation times there.
 
 ## What is still open
 
-1. **The value of the limit.** One expects `1/τ_n` to converge to the spectral gap of the linearised deterministic equation. The proof loses constants. In Aldous's example it is true.
+1. **The value of the limit.** One expects `1/τ_n` to converge to the spectral gap of the linearised deterministic equation. The proof loses constants. In Aldous's example it is true, by Shmalo's theorem.
 2. **How slow above the threshold?** For `a_j = β j^(-α)` the relaxation time should grow like a power of `n`. Which one?
 3. **Unbounded merging rates above the threshold.** In 2(b), `K` is bounded. We expect that this cannot simply be dropped: for `K(i,j) = ij` and `a_j = s j^(j-2)/j!` the process adds and removes edges of a random forest, `ρ_c = s`, and the theory of random walks on matroids suggests a good gap for every `s > 0`.
 4. **The mixing time between `log n` and `n`** in terms of the rates at which large clusters break.

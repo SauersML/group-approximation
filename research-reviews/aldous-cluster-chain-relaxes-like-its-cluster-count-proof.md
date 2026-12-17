@@ -59,7 +59,9 @@ I checked each of them. They are right.
 
 ## Names and versions on main
 
-- `clusters-relax-fast-exactly-below-condensation`: sha256 `d9353b8d670fd116853cf3de1aa03a5ca9ccf454ab798cf950615bd88a2ef680`
+- `clusters-relax-fast-exactly-below-condensation`: sha256 `4666ca192454b6026d6ddf405061c3a31afafa342b2c06f5a1a8238b7fe5a5a2`
 - `clusters-relax-fast-exactly-below-condensation-proof`: sha256 `91123b7a69919959fc6c2eeec73d5d151604a6261f51e58da1372f1354033a83`
-- `aldous-cluster-chain-relaxes-like-its-cluster-count`: sha256 `9ddf05dac6aa42de9192db0a9171ea02b571a3dbce34234ea1160efb47958057`
-- `aldous-cluster-chain-relaxes-like-its-cluster-count-proof`: sha256 `dc382fa624e13daaed313340ea129318f55d4af888f9f88d0420b6a764e1836d`
+- `aldous-cluster-chain-relaxes-like-its-cluster-count`: sha256 `901e28605464b13669d7d9233dcdaae4da223e479ab0df95f3c86a89438e33d7`
+- `aldous-cluster-chain-relaxes-like-its-cluster-count-proof`: sha256 `bab513fe68268f8195e1d0b0d82607163fe3dc17bc5be5faecd9404985b4a738`
+
+On 17 December 2026 credit and status text changed on both claim pages and at the head of the proof on Aldous's own chain: that theorem is by Yitzchak Shmalo (public since 12 October 2026), and the proof reviewed here is a second one. The statements about the general case, all proofs and the verdict are unchanged, apart from the better error terms of Shmalo that the claim page now quotes. The reader did not read the new lines.

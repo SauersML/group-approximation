@@ -7,6 +7,8 @@ target: aldous-cluster-chain-relaxes-like-its-cluster-count
 requires: []
 ---
 
+**Priority.** Sections 1 to 4 prove theorems of Yitzchak Shmalo, *Sharp relaxation, cutoff, and graph diffusion for a linear-polymer chain* (public since 12 October 2026, https://doi.org/10.5281/zenodo.24150186). They were written later, on 16 December 2026, without knowledge of that paper. The proof there has the same structure (layers, rotation, comparison with the derivative of the slowest function of the count), and its error terms are better than those in section 4 here.
+
 Notation is that of the claim page. All matrices are finite. We use two standard facts about a matrix `X` whose entries off the diagonal are `≤ 0`.
 
 * **(P)** If `Xp > 0` in every place for some `p > 0`, then `Xv ≥ 0` implies `v ≥ 0`. (Look at the place where `v/p` is smallest.)
