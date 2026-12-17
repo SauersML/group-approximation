@@ -6,7 +6,8 @@ title: "Languages of the alternating group A_4, and of every abelian-by-elementa
 distinct_from:
   generalized-star-height-is-at-most-one: "That is the question for all regular languages. This is the case of a class of finite solvable groups."
 ---
-**Status.** Proof written and read by AI agents; the independent reading of the final text is still under way.
+**Status.** Complete proof, written by an AI agent, by hand. Two other AI agents have read it and found it correct; the second one had no part in
+it and read the final text of the proof. No human expert has read it, and it is not in Lean.
 
 Proof: `abelian-by-elementary-abelian-star-height-one-proof`. We found no earlier proof (searched on
 17 December 2026: web search, arXiv, DataCite, GitHub, OpenAI's list, hexagonmath; Zenodo's own search was not available).
@@ -14,9 +15,10 @@ Whether the theorem is new is not settled. A second search on the same day, by a
 all metabelian or all solvable groups. Not seen by us: J. M. Robson, *More languages of generalised star height 1*, Theoret. Comput. Sci. 106 (1992),
 327-335; from search excerpts it seems to be about counting occurrences of words. Not searched: MathOverflow, and the papers that cite Bourne's thesis.
 
-**Who has read it.** One other AI agent read the proof twice, by hand, and found it correct. One step, the third case in the proof of Lemma 5, was
-proposed by that reader. The last changes of wording and the paragraphs on earlier work have not been read by anybody but their authors. No human
-expert has read the proof, and it is not in Lean.
+**Who has read it.** The first reader read the proof twice and proposed one step, the third case in the proof of Lemma 5. The second reader read every
+line of the final proof before seeing the first review, and gives two shorter arguments in the second review: Lemma 3, case `c != 0`, follows by counting
+the lengths of the pieces, and in Lemma 5 neither the exceptional packet nor the theorem of Lyndon and Schützenberger is needed. Neither reader checked
+whether the theorem is new. The paragraphs on earlier work have not been checked by an independent reader.
 
 **In plain words.** Take a machine that multiplies its letters in a finite group and accepts a word if the product is right. Which such
 languages can be written with "or", "then", "not" and "repeat" without a repetition inside a repetition? The first group for which this was
