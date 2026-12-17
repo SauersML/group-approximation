@@ -1,4 +1,4 @@
-**About an earlier version.** This is the report on the first draft. The gaps are repaired in `cold-ising-mixes-fast-in-every-dimension-proof`, which two others have read. It is kept as a record only.
+**About an earlier version.** This is the report on the first draft. The gaps are repaired in `cold-ising-mixes-fast-in-every-dimension-proof`, which two others have read. It is kept as a record only. **Later on 2026-12-17 a fresh reading found that page incomplete for `d ≥ 4` too;** see `cold-ising-mixes-fast-in-dimension-4-and-higher`. Dimension 3 has its own proof, `cold-ising-plus-boundary-mixes-fast-in-dimension-3-proof`.
 
 VERDICT: not correct as written; five places need repair, all of them local; I found nothing against the theorem or the strategy
 REVIEWER: ref-lamps

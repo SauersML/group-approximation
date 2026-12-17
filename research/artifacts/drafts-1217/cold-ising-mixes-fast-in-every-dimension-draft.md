@@ -1,6 +1,6 @@
 # Draft, not confirmed: the cold Ising model with plus boundary mixes in polynomial time in every dimension
 
-**Replaced.** The proof is now on the page `cold-ising-mixes-fast-in-every-dimension-proof`, read by two others. This text is an earlier version with gaps and is kept as a record only.
+**Replaced.** The proof is now on the page `cold-ising-mixes-fast-in-every-dimension-proof`, read by two others. This text is an earlier version with gaps and is kept as a record only. **Later on 2026-12-17 a fresh reading found that page incomplete for `d ≥ 4` too;** see `cold-ising-mixes-fast-in-dimension-4-and-higher`. Dimension 3 has its own proof, `cold-ising-plus-boundary-mixes-fast-in-dimension-3-proof`.
 
 **A reader found five gaps in this proof (17 December 2026). They are not repaired in this text.** They concern bound (9) and the word "linked" in section 3, bounds (4) and (5) in Lemma 3, step A of Lemma 7, and the sets `E_j` in sections 3 and 5. The report, with examples and proposed repairs, is `research/artifacts/drafts-1217/cold-ising-mixes-fast-in-every-dimension-draft-review.md`. This is the draft for the open page `cold-ising-mixes-fast-in-every-dimension`. Written by an AI agent on 2026-12-17.
 
