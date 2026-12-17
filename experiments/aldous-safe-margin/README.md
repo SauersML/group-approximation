@@ -9,12 +9,12 @@ Belongs to the claim `red-segment-keeps-a-safe-distance-from-blue`, Lemma 2 of i
     gcc -O3 -march=native -fopenmp -o cert cert.c -lm
     ./cert BETA K PASSES
 
-The finer run uses `-DETA=0.0005 -DDL=0.0167 -DNX=120 -DNR=200 -DNH=128 -DJM=1000 -DJMAX=2400` and the arguments `1.005 100 120`.
+The finer run uses `-DETA=0.0005 -DDL=0.0167 -DNX=120 -DNR=200 -DNH=128 -DJM=1000 -DJMAX=2400` and the arguments `1.005 100 120`. The script `run-fine.sh` compiles and starts it.
 
 It shows the inequality for the exponent `BETA > 1` if all three are printed:
 1. `outside:` both ratios are below 1;
 2. `CLOSED`;
-3. `max f/fs` is at most 1.
+3. `max f/fs` is visibly below 1, not 1.0000: the function of the proof is larger than the table by a factor of about `1 + 10^-8`, as room for rounding.
 
 A larger `K` helps with the third point. The table of `f` is written to `cert_table.txt`, in the folder `$OUT` if that is set. Do not use `-ffast-math`.
 
