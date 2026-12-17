@@ -1,0 +1,340 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in,top=.95in,bottom=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta}
+\usepackage[hidelinks,pdftitle={Every finite group is a quotient of the mapping class group of the Loch Ness monster},pdfauthor={Sauers}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\A}{\mathcal A}
+\newcommand{\st}{\mathcal M}
+\newcommand{\inv}{^{-1}}
+\newcommand{\til}[1]{\widetilde{#1}}
+\setlength{\emergencystretch}{2em}
+\usepackage{enumitem}
+\setlist{topsep=3pt,itemsep=1pt,parsep=0pt}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Every finite group is a quotient of the\\[3pt] mapping class group of the Loch Ness monster}\\[10pt]
+{\large Sauers}\\[4pt]
+December 2026\\[8pt]
+\begin{minipage}{.86\textwidth}\small
+AI agents, directed by the author, found the proof and wrote this text. No human expert has reviewed it. Lean has checked a weaker theorem, not Theorem~\ref{main} (Section~\ref{sec:lean}).
+\end{minipage}\\[10pt]
+\input{nessie}
+\end{center}
+
+\section{The question and the answer}
+
+In 2021 Chandran, Patel and Vlamis asked \cite[Question 2.4]{CPV}:
+\begin{quote}
+\emph{Does the mapping class group of the Loch Ness monster surface have any proper finite-index subgroups?}
+\end{quote}
+The K3 problem list of 2026 asks it again, as Problem 2.39\,(b) \cite{K3}. The \emph{Loch Ness monster} $L$ is the orientable surface of infinite genus with one end and without boundary (Figure~\ref{fig:surface}). For a surface $\Sigma$ let $\Map(\Sigma)$ be the group of its orientation-preserving homeomorphisms up to isotopy.
+
+\suppressfloats[t]
+\begin{figure}[t]
+\centering
+\input{fig-surface}
+\caption{The surface $L$ with the point $p$, the rings $B_1,B_2$ and their circles $c_1,c_2$. The curve $d_2$ goes through both handles of $B_2$ and crosses $c_2$ twice, once in front and once on the back (dashed).}
+\label{fig:surface}
+\end{figure}
+
+\begin{theorem}\label{main}
+For every finite group $G$ there is a surjective homomorphism $\Map(L)\to G$. It is trivial on all mapping classes with compact support. The same holds for $L$ with one puncture.
+\end{theorem}
+
+So the answer is yes: for $G$ of order $2$ the kernel has index $2$. The theorem also answers, for finite groups, Question 2.8 of \cite{CPV}, whether there is a single mapping class group that has every finite group as a quotient. For countable groups $\Map(L)$ is not such a group, because every homomorphism from $\Map(L)$ to $\Z$ is trivial \cite[Corollary 1.1]{LV}. Question 2.4 has a second sentence, on torsion in the abelianization; it is not treated here.
+
+Closed surfaces are different. If the genus is at least $3$, the mapping class group is perfect \cite{Po}, so it has no subgroup of index $2$. Masbaum and Reid proved that every finite group is a quotient of a subgroup of finite index \cite[Theorem 1.1]{MR}. For $L$ no subgroup is needed.
+
+On bounded parts of $L$ the homomorphisms of Theorem~\ref{main} cannot be seen, and this has to be so: every homomorphism from $\Map(L)$ to a finite group is trivial on the classes with compact support \cite[Proposition 4.6]{PV}, and these classes are dense in $\Map(L)$ \cite[Theorem 4]{PV}. So the kernels are dense. The proof uses the axiom of choice, in the form of an ultrafilter.
+
+\paragraph{The idea.} Around a point $p$ of $L$ there are infinitely many disjoint rings, further and further out. In each ring we choose a circle $c$ around $p$. Any two different images of $c$ under homeomorphisms that fix $p$ must cross. On the way from one image $X$ to another one $Z$ there are certain images $W$ around which one has to turn far, and one meets them in a definite order. We give an element of $G$ to certain amounts of turning, and its inverse to the same amount in the other direction, and multiply along the way. For three images $X,Y,Z$, the way from $X$ to $Z$ is the way from $X$ to $Y$ followed by the way from $Y$ to $Z$, up to a piece that is walked forwards and then backwards (Figure~\ref{fig:triangle}). This piece cancels, also if $G$ is not commutative. Errors arise only at the corner. In the $n$-th ring we do this $n$ times, with different amounts of turning, and at most $9$ of the $n$ products are wrong, for every $n$. An ultrafilter forgets them.
+
+\section{Circles and turning numbers}\label{sec:circles}
+
+Curves, and homeomorphisms where they act on curves, are taken up to isotopy.
+
+\paragraph{The rings.} The surface $L$ is the union of compact surfaces $D_1\subset D_2\subset\dots$, each in the interior of the next, such that $D_m$ has genus $m$ and one boundary circle. Let $p$ be a point in the interior of $D_1$. Put $L^*=L\setminus\{p\}$ and $H=\Map(L^*)$. Every element of $H$ fixes $p$. For $n\ge1$ let
+\[ B_n=D_{2n+1}\setminus\operatorname{int}D_{2n-1},\qquad c_n=\partial D_{2n}. \]
+The ring $B_n$ has genus $2$ and two boundary circles. The rings have disjoint interiors, and a compact set meets only finitely many of them. In the interior of $B_n$ there is a simple closed curve $d_n$ that crosses $c_n$ twice (Figure~\ref{fig:surface}). No isotopy makes it cross less often, because the two curves bound no bigon. Let $b_n$ be a Dehn twist about $d_n$. Then $b_nc_n\ne c_n$ \cite[Proposition 3.2]{FM}.
+
+Until Section~\ref{sec:all} we fix $n$ and write $c=c_n$, $b=b_n$. Let $\Y$ be the set of all $hc$, $h\in H$.
+
+\begin{lemma}\label{cross}
+Two different elements of $\Y$ cannot be made disjoint by an isotopy of $L^*$.
+\end{lemma}
+\begin{proof}
+Let $W,X\in\Y$ be disjoint. They bound compact surfaces $D_W,D_X\subset L$ of genus $2n$ that contain $p$. If $W$ does not meet $D_X$, then $D_X$ is connected, contains $p$ and misses $W=\partial D_W$, so $D_X\subset D_W$. If $W$ lies in $D_X$, then the complement of $D_X$ is connected, not relatively compact, and misses $W$, so it misses $D_W$, and $D_W\subset D_X$. In both cases the part between the two circles has genus $0$ and two boundary circles, and it does not contain $p$. So it is an annulus in $L^*$, and $W=X$.
+\end{proof}
+
+\paragraph{Lifts.} We fix a complete hyperbolic metric on $L^*$; the universal cover is the hyperbolic plane $\HH$. No $W\in\Y$ can be shrunk to a point or into $p$, since $D_W$ has genus. We represent $W$ by its closed geodesic, again called $W$. By Lemma~\ref{cross} two different ones cross. A \emph{lift} of $W$ is a line $\til W$ in $\HH$ over $W$. Since $W$ is simple, its lifts are disjoint. The deck transformations that preserve $\til W$ are the powers of one of them, $w$, and $\til W$ is its axis. Different lifts of elements of $\Y$ have no common end at infinity.
+
+Let $h$ be a homeomorphism of $L^*$ and $\til h$ a lift of $h$ to $\HH$. The curve $\til h(\til W)$ has the same ends as exactly one lift of $hW$. We call this lift $\til h\til W$. An isotopy of $h$ does not change it. For two elements $W,X$ of $\Y$ we can choose $h$ in its isotopy class such that it maps the two geodesics to geodesics; all four curves lie in a compact piece of $L^*$, and there this is \cite[Section 2.3]{FM}. So $\til h$ preserves whether two lifts cross, and also the direction in which they cross, if $h$ preserves the orientation.
+
+\paragraph{Turning numbers.} Let $\til W$ be a lift of $W\in\Y$. Seen in the direction in which $w$ moves it, $\til W$ has a left and a right side, and each side has an open arc at infinity. We choose a coordinate on each of the two arcs such that $w$ acts as $x\mapsto x+1$. A line that crosses $\til W$ has a left end $x$ and a right end $x'$. Two such lines, with ends $(x,x')$ and $(y,y')$, cross if and only if $y-x$ and $y'-x'$ have opposite signs.
+
+Let $\A(W)$ be the set of all lifts of elements of $\Y\setminus\{W\}$ that cross $\til W$, up to powers of $w$. Another choice of $\til W$ gives the same set, up to a deck transformation. So each $h\in H$ gives a map $\A(W)\to\A(hW)$. For $\alpha,\beta\in\A(W)$ with ends $(x,x')$ and $(y,y')$ let
+\[ \sigma(\alpha,\beta)=\#\{j\in\Z: y+j<x,\ y'+j>x'\}-\#\{j\in\Z: y+j>x,\ y'+j<x'\}. \]
+We call $\sigma(\alpha,\beta)$ the \emph{turning number} from $\alpha$ to $\beta$. One of the two numbers is $0$. So $|\sigma(\alpha,\beta)|$ is the number of translates of the line $\beta$ under powers of $w$ that cross the line $\alpha$, and these are translates by consecutive powers. The first set consists of the integers strictly between $x'-y'$ and $x-y$, and similarly for the second. So with $\tau(\alpha)=x'-x$
+\begin{equation}\label{tau}
+|\sigma(\alpha,\beta)-(\tau(\beta)-\tau(\alpha))|\le1,\qquad \sigma(\beta,\alpha)=-\sigma(\alpha,\beta),\qquad \sigma(h\alpha,h\beta)=\sigma(\alpha,\beta)\quad(h\in H).
+\end{equation}
+For the last equation note that $h$ preserves the orientation, and that $\sigma$ stays the same if we replace $w$ by $w\inv$: then $(x,x')$ becomes $(-x',-x)$. By \eqref{tau} we have $|\sigma(\alpha,\gamma)|\le|\sigma(\alpha,\beta)|+|\sigma(\beta,\gamma)|+3$. So $d(\alpha,\beta)=|\sigma(\alpha,\beta)|+3$ for $\alpha\ne\beta$ is a metric on $\A(W)$, and $H$ preserves these metrics.
+
+For $X\in\Y$, $X\ne W$, let $\pi^\circ_W(X)\subset\A(W)$ be the set of the lifts of $X$ that cross $\til W$. It is not empty. Any two of its elements have turning number $0$, since the lifts of $X$ are disjoint. So its diameter is at most $3$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.95,line cap=round]
+  \newcommand{\geo}[4]{\draw[#4] (#1:1) .. controls (#1:#3) and (#2:#3) .. (#2:1);}
+  \begin{scope}
+    \draw[gray] (0,0) circle (1);
+    \draw[line width=2.2pt,gray!60] (128:1) arc (128:232:1);
+    \draw[line width=2.2pt,gray!60] (-52:1) arc (-52:52:1);
+    \geo{128}{232}{.42}{thick}
+    \draw[thick] (90:1)--(270:1);
+    \geo{52}{-52}{.42}{thick}
+    \geo{165}{-14}{.3}{blue!70!black,thick}
+    \geo{200}{16}{.3}{red!75!black,thick}
+    \node[above] at (128:1) {$\til X_1$}; \node[above] at (90:1) {$\til X_2$}; \node[above] at (52:1) {$\til X_3$};
+    \node[left] at (165:1.02) {$\til W$}; \node[left] at (200:1.02) {$\til Z$};
+    \node[right] at (0:1.03) {$I'$}; \node[left] at (182:1.03) {$I$};
+  \end{scope}
+  \begin{scope}[xshift=3.35cm]
+    \draw[gray] (0,0) circle (1);
+    \draw[line width=2.2pt,gray!60] (25:1) arc (25:155:1);
+    \draw[blue!70!black,thick] (180:1)--(0:1);
+    \geo{155}{25}{.4}{blue!70!black,thick}
+    \draw[red!75!black,thick] (270:1)--(90:1);
+    \geo{318}{102}{.5}{thick}
+    \geo{338}{97}{.5}{thick}
+    \fill (0,0) circle (.028) node[below left=-1pt] {$o$};
+    \fill (0,.232) circle (.028) node[below left=-2pt] {$zo$};
+    \fill (0,.414) circle (.028) node[left=0pt] {\small$q_3$};
+    \fill (0,.6) circle (.028) node[right=1pt,yshift=2pt] {\small$q_4$};
+    \node[left] at (180:1.02) {$\til W$}; \node[left] at (153:1.02) {$z\til W$};
+    \node[above] at (88:1) {$\til Z$};
+    \node at (316:1.17) {$\til X_3$}; \node at (337:1.19) {$\til X_4$};
+    \node[right] at (45:1.02) {$J$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: $\til W$ and $\til Z$ cross three neighbouring lifts of $X$, so on each side their ends lie in the same thick arc. Right: the case that cannot occur. If $q_3$ were not between $o$ and $zo$, the ends of $\til X_3$ and $\til X_4=w\til X_3$ would both lie in the thick arc $J$, and $J$ would be too long.}
+\label{fig:lines}
+\end{figure}
+
+\begin{lemma}\label{axioms}
+Let $d_W(X,Z)$ be the diameter of $\pi^\circ_W(X)\cup \pi^\circ_W(Z)$. For pairwise different $W,X,Z\in\Y$:
+\begin{enumerate}
+\item[(a)] if $d_W(X,Z)>10$, then $d_X(W,Z)\le10$;
+\item[(b)] for given $X,Z$ only finitely many $W$ satisfy $d_W(X,Z)>10$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $d_W(X,Z)>10$. Then there are lifts of $X$ and of $Z$ that cross $\til W$ and have a turning number of absolute value at least $8$. So some lift $\til Z$ that crosses $\til W$ also crosses $8$ lifts $\til X_j=w^j\til X_0$ of $X$, for consecutive $j$, and each $\til X_j$ crosses $\til W$. The $\til X_j$ are disjoint, and $\til X_j$ separates $\til X_{j-1}$ from $\til X_{j+1}$.
+
+(a) Take three consecutive ones, $\til X_1,\til X_2,\til X_3$ (Figure~\ref{fig:lines}, left), and let $\xi$ generate the deck transformations that preserve $\til X_2$. On its side of $\til X_2$ the line $\til X_1$ cuts off an arc $I$ at infinity. It contains one end of $\til W$ and one end of $\til Z$, because both lines cross $\til X_2$ and $\til X_1$. The lifts $\til X_1$ and $\xi\til X_1$ do not cross. So in the coordinate of $\til X_2$ the interval $I$ does not overlap its translate by $1$, and its length is at most $1$. The same holds for the arc $I'$ that $\til X_3$ cuts off on the other side. So on both sides of $\til X_2$ the ends of $\til W$ and $\til Z$ differ by less than $1$, and the turning number of $\til W$ and $\til Z$ in $\A(X)$ is $0$ or $\pm1$. Hence $d_X(W,Z)\le3+4+3=10$.
+
+(b) We fix one lift $\til Z$ of $Z$ and move the other lines by a deck transformation, so that they cross this one. Let $o$ be the point $\til W\cap\til Z$. The points $\til X_j\cap\til Z$ lie on $\til Z$ in the order of $j$, and at most one of them is $o$. So at least four consecutive ones lie on the same side of $o$. After a change of the numbers, and of $w$ to $w\inv$ if necessary, these are $q_1,q_2,q_3,q_4$, in this order when we walk away from $o$, with $q_j\in\til X_j$ and $\til X_{j+1}=w\til X_j$. Let $z$ generate the deck transformations that preserve $\til Z$, with $zo$ on the same side of $o$.
+
+\emph{The points $q_1,q_2,q_3$ lie between $o$ and $zo$.} Suppose that $q_3$ does not. The line $z\til W$ goes through $zo$ and does not meet $\til W$. It enters the triangle that $\til W$, $\til Z$ and $\til X_4$ form, through a point of the side on $\til Z$, and it can leave it only through $\til X_4$, since it does not meet $\til W$ and meets $\til Z$ only once. So it crosses $\til X_4$, and in the same way $\til X_3$ (or it meets $\til X_3$ in $q_3=zo$). So the arc $J$ that $z\til W$ cuts off on its side of $\til W$ contains an end of $\til X_3$ and an end of $\til X_4=w\til X_3$ (Figure~\ref{fig:lines}, right). In the coordinate of $\til W$ these differ by $1$, so $J$ is an interval of length more than $1$. It overlaps its translate by $1$, and none of the two contains the other. So $z\til W$ and $wz\til W$ cross. But both are lifts of $W$, a contradiction.
+
+After a translation by a power of $z$ the point $q_1$ lies in a fixed segment of $\til Z$ of the length of $Z$, and $q_1,q_2,q_3$ lie in a fixed segment of three times this length. Only finitely many lifts of $X$ meet this segment. So there are only finitely many possible triples $(\til X_1,\til X_2,\til X_3)$. An orientation-preserving isometry that maps $\til X_1$ to $\til X_2$ and $\til X_2$ to $\til X_3$ is determined by the triple: it maps the common perpendicular of the first two lines to that of the last two. So up to conjugation by powers of $z$ there are finitely many possibilities for $w$, and therefore finitely many for $W$.
+\end{proof}
+
+\begin{lemma}\label{twist}
+Let $t$ be the Dehn twist about $W\in\Y$, in a suitable one of the two directions. For $\alpha,\beta\in\A(W)$ and $m\ge0$ we have $\sigma(\alpha,t^m\beta)\ge\sigma(\alpha,\beta)+m-4$.
+\end{lemma}
+\begin{proof}
+Let $t$ be the identity outside a thin annulus around $W$, and let $N$ be the strip over this annulus that contains $\til W$. Let $\til t$ be the lift of $t$ that is the identity on the left edge of $N$. On the right edge it is $w$ or $w\inv$, and we choose the direction of $t$ so that it is $w$. So $\til t^m$ is the identity on the left of $N$ up to the next strips over the annulus, and $w^m$ on the right of $N$ up to the next strips. Let $\til X$ be a line for $\beta$. It crosses lifts of $W$ again and again in both directions, and on the left of $\til W$ it crosses a first one, $\til W'$. As $\til t^m$ preserves $\til W'$, it preserves the arc at infinity that $\til W'$ cuts off. This arc contains the left end of $\til X$, so also that of $\til t^m\til X$. Its length is at most $1$, since the lifts of $W$ are disjoint. So the left end moves by at most $1$, and in the same way the right end moves by $m$, up to an error of at most $1$. So $\tau(t^m\beta)\ge\tau(\beta)+m-2$, and the claim follows from \eqref{tau}.
+\end{proof}
+
+\section{The way from one circle to another}\label{sec:way}
+
+The sets $\pi^\circ_W(X)$ satisfy the projection axioms of Bestvina, Bromberg and Fujiwara \cite{BBF} with the constant $10$: their diameter is at most $10$, and (a) and (b) of Lemma~\ref{axioms} hold. These authors and Sisto showed how to make such projections exact \cite{BBFS}. Put $\theta=11\cdot10$. There are nonempty bounded sets $\pi_W(X)\subset\A(W)$ for all $W\ne X$ in $\Y$, with $h\pi_W(X)=\pi_{hW}(hX)$ for $h\in H$, such that the following holds for pairwise different $W,X,Z$. From now on $d_W(X,Z)$ is the diameter of $\pi_W(X)\cup\pi_W(Z)$.
+\begin{enumerate}
+\item[(S1)] If $d_W(X,Z)>\theta$, then $\pi_Z(X)=\pi_Z(W)$.
+\item[(S2)] The diameter of $\pi_W(X)$ is at most $\theta$.
+\item[(S3)] For given $X,Z$ only finitely many $W$ satisfy $d_W(X,Z)>\theta$.
+\end{enumerate}
+Here (S1) is Lemma 4.13 of \cite{BBFS}, and the rest is Theorem 4.1 there. Each $\pi_W(X)$ is a union of sets $\pi^\circ_W(X')$, so it consists of lines that cross $\til W$, and they have turning numbers. In (S1) also $\pi_X(Z)=\pi_X(W)$, since $X$ and $Z$ can be exchanged. For $X\ne Z$ we call
+\[ \st(X,Z)=\{W\in\Y\setminus\{X,Z\}: d_W(X,Z)>2\theta\} \]
+the set of \emph{stations} on the way from $X$ to $Z$. It is finite. For $W\ne W'$ in $\st(X,Z)$ we write $W\to W'$, and say that $W$ comes before $W'$, if
+\[ \pi_W(W')=\pi_W(Z)\quad\text{and}\quad\pi_{W'}(W)=\pi_{W'}(X). \]
+
+\begin{lemma}\label{order}
+This is a total order on $\st(X,Z)$. On the way from $Z$ to $X$ the order is reversed.
+\end{lemma}
+\begin{proof}
+Let $W\ne W'$ be stations. By the triangle inequality $d_W(X,W')>\theta$ or $d_W(W',Z)>\theta$. In the first case (S1) gives $\pi_{W'}(X)=\pi_{W'}(W)$. So $d_{W'}(W,Z)=d_{W'}(X,Z)>\theta$, and (S1) gives $\pi_W(W')=\pi_W(Z)$. This is $W\to W'$. In the second case we get $W'\to W$ in the same way. If both hold, then $\pi_W(X)=\pi_W(W')=\pi_W(Z)$, against (S2).
+
+Let $W\to W'\to W''$, and suppose that $W\to W''$ is false. We have $W''\ne W$, since otherwise $W\to W'$ and $W'\to W$. So $W''\to W$. Then $\pi_W(W')=\pi_W(Z)$ and $\pi_W(W'')=\pi_W(X)$, hence $d_W(W',W'')>\theta$, and $\pi_{W''}(W')=\pi_{W''}(W)$ by (S1). The left side is $\pi_{W''}(X)$, because $W'\to W''$. The right side is $\pi_{W''}(Z)$, because $W''\to W$. This is against (S2). The last statement is clear from the definition.
+\end{proof}
+
+The order of two stations $W,W'$ depends only on the sets $\pi_W(X),\pi_W(Z),\pi_{W'}(X),\pi_{W'}(Z)$.
+
+\begin{lemma}\label{third}
+Let $X,Y,Z\in\Y$ be pairwise different, and consider stations on the way from $X$ to $Y$ that are different from $Z$.
+\begin{enumerate}
+\item[(a)] If $\pi_W(Z)=\pi_W(Y)$ and $\pi_{W'}(Z)=\pi_{W'}(X)$ for two such stations, then $W\to W'$.
+\item[(b)] For at most two such stations $W$ the sets $\pi_W(X),\pi_W(Y),\pi_W(Z)$ are pairwise different.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By (S2) $W\ne W'$. Suppose $W'\to W$, that is, $\pi_{W'}(W)=\pi_{W'}(Y)$ and $\pi_W(W')=\pi_W(X)$. Then $d_{W'}(Z,W)=d_{W'}(X,Y)>\theta$, so $\pi_W(Z)=\pi_W(W')=\pi_W(X)$ by (S1). But $\pi_W(Z)=\pi_W(Y)$, against (S2).
+
+(b) Suppose that there are three, $W_1\to W\to W_2$. By the triangle inequality $d_W(Z,Y)>\theta$ or $d_W(X,Z)>\theta$. In the first case $\pi_W(W_2)=\pi_W(Y)$ gives $d_W(Z,W_2)>\theta$, so $\pi_{W_2}(Z)=\pi_{W_2}(W)=\pi_{W_2}(X)$ by (S1), and $W_2$ is not of this kind. In the second case $\pi_W(W_1)=\pi_W(X)$ gives $d_W(Z,W_1)>\theta$, so $\pi_{W_1}(Z)=\pi_{W_1}(W)=\pi_{W_1}(Y)$, and $W_1$ is not of this kind.
+\end{proof}
+
+\section{Values in \texorpdfstring{$G$}{G}}\label{sec:values}
+
+Let $t$ be the twist about $c$ from Lemma~\ref{twist}, and
+\[ S=\pi_c(b\inv c),\qquad T=\pi_c(bc). \]
+Then $t^mT=\pi_c(t^mbc)$. By (S3) there is a number $R\ge2\theta$ with $d_W(c,bc)\le R$ for all $W\in\Y\setminus\{c,bc\}$. The sets $S$ and $T$ are bounded. So by Lemma~\ref{twist} the turning number $\sigma(\alpha,\beta)$ for $\alpha\in S$, $\beta\in t^mT$ goes to $+\infty$ with $m$, uniformly in $\alpha$ and $\beta$. Hence we can choose positive integers $m_{i,g}$ for $1\le i\le n$ and $g\in G$, one after the other, such that
+\begin{enumerate}
+\item[(i)] $\sigma(\alpha,\beta)>0$ for all $\alpha\in S$ and $\beta\in t^{m_{i,g}}T$;
+\item[(ii)] the numbers $\ell_{i,g}=\diam(S\cup t^{m_{i,g}}T)$ are larger than $R$ and pairwise different.
+\end{enumerate}
+
+\paragraph{The value of a station.} Let $1\le i\le n$, and let $W,X,Z\in\Y$ with $W\ne X,Z$. We define $r_i(W;X,Z)\in G$:
+\begin{itemize}
+\item $r_i(W;X,Z)=g$ if there is $h\in H$ with $W=hc$, $\pi_W(X)=hS$ and $\pi_W(Z)=h\,t^{m_{i,g}}T$;
+\item $r_i(W;X,Z)=g\inv$ if there is $h\in H$ with $W=hc$, $\pi_W(Z)=hS$ and $\pi_W(X)=h\,t^{m_{i,g}}T$;
+\item $r_i(W;X,Z)=1$ otherwise.
+\end{itemize}
+In the first two cases we say that $W$ is \emph{marked with $i$} for $(X,Z)$. Then $d_W(X,Z)=\ell_{i,g}>R\ge2\theta$, so $W$ is a station on the way from $X$ to $Z$. By (ii) this distance determines $i$ and $g$. The first two cases exclude each other. Otherwise some $h\in H$ with $hc=c$ exchanges $S$ and $t^{m_{i,g}}T$. For $\alpha\in S$, $\beta\in t^{m_{i,g}}T$ we would have $\sigma(h\alpha,h\beta)=\sigma(\alpha,\beta)>0$ by (i), but also $\sigma(h\alpha,h\beta)=-\sigma(h\beta,h\alpha)<0$ by (i), as $h\beta\in S$ and $h\alpha\in t^{m_{i,g}}T$. So $r_i$ is well defined, and
+\[ r_i(W;Z,X)=r_i(W;X,Z)\inv,\qquad r_i(hW;hX,hZ)=r_i(W;X,Z)\quad(h\in H). \]
+
+\paragraph{The product.} For $X\ne Z$ in $\Y$ let $P_i(X,Z)\in G$ be the product of the values $r_i(W;X,Z)$ over all stations $W$ on the way from $X$ to $Z$, in the order of Lemma~\ref{order}. Let $P_i(X,X)=1$. Then $P_i(Z,X)=P_i(X,Z)\inv$, and $P_i(hX,hZ)=P_i(X,Z)$ for $h\in H$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.0,line cap=round,>={Stealth[length=5pt]}]
+  \coordinate (O) at (0,0); \coordinate (X) at (-4.2,-1.0); \coordinate (Z) at (4.2,-1.0); \coordinate (Y) at (0,2.5);
+  \draw[line width=1.1pt] (X)--(O) (Z)--(O) (Y)--(O);
+  \draw[gray,fill=gray!20] (O) circle (.36);
+  \foreach \s in {.3,.48,.66} \fill[blue!70!black] ($(X)!\s!(O)$) circle (.085);
+  \foreach \s in {.3,.48,.66} \fill[orange!85!black] ($(Z)!\s!(O)$) circle (.085);
+  \foreach \s in {.25,.45,.65} \fill[red!75!black] ($(Y)!\s!(O)$) circle (.085);
+  \node[left] at (X) {$X$}; \node[right] at (Z) {$Z$}; \node[above] at (Y) {$Y$};
+  \node[blue!70!black] at (-2.0,-.98) {$\lambda$}; \node[orange!85!black] at (2.0,-.98) {$\nu$};
+  \draw[->,red!75!black] (-.3,.75)--(-.3,2.05) node[midway,left] {$\mu$};
+  \draw[->,red!75!black] (.3,2.05)--(.3,.75) node[midway,right] {$\mu\inv$};
+  \draw[->,blue!70!black] (-3.35,-.45)--(-1.25,.05);
+  \draw[->,orange!85!black] (1.25,.05)--(3.35,-.45);
+\end{tikzpicture}
+\caption{Three circles and the stations between them. The product from $X$ to $Y$ is $\lambda\mu$, from $Y$ to $Z$ it is $\mu\inv\nu$, and from $X$ to $Z$ it is $\lambda\nu$. Only the grey corner makes errors.}
+\label{fig:triangle}
+\end{figure}
+
+\begin{lemma}\label{cocycle}
+For $X,Y,Z\in\Y$ we have $P_i(X,Z)=P_i(X,Y)\,P_i(Y,Z)$ for all $i\in\{1,\dots,n\}$ except at most $9$.
+\end{lemma}
+\begin{proof}
+If two of $X,Y,Z$ are equal, this holds for all $i$. Let them be pairwise different. We call $i$ \emph{spoiled} if one of the following $W$ is marked with $i$:
+\begin{itemize}
+\item one of $X,Y,Z$, for the pair of the two others;
+\item some $W\ne X,Y,Z$ with pairwise different $\pi_W(X),\pi_W(Y),\pi_W(Z)$, for one of the pairs $(X,Y),(Y,Z),(X,Z)$.
+\end{itemize}
+For a given pair, each $W$ is marked with at most one $i$. The first item gives at most $3$ spoiled $i$. By Lemma~\ref{third}\,(b) the second gives at most $2$ for each pair. So at most $9$ are spoiled.
+
+Let $i$ be not spoiled, and let $W$ be marked with $i$ for at least one of the three pairs. Then $W\ne X,Y,Z$, and two of the sets $\pi_W(X),\pi_W(Y),\pi_W(Z)$ are equal. Not all three are equal, by (S2). So all these $W$ fall into three classes: in $\mathbf x$ the set $\pi_W(X)$ is the different one, in $\mathbf y$ the set $\pi_W(Y)$, in $\mathbf z$ the set $\pi_W(Z)$.
+\begin{itemize}
+\item $W\in\mathbf x$ has the same value for $(X,Y)$ and $(X,Z)$, and is not marked for $(Y,Z)$.
+\item $W\in\mathbf z$ has the same value for $(X,Z)$ and $(Y,Z)$, and is not marked for $(X,Y)$.
+\item $W\in\mathbf y$ has inverse values for $(X,Y)$ and $(Y,Z)$, and is not marked for $(X,Z)$.
+\end{itemize}
+The order of two stations depends only on the projections to them. So two elements of $\mathbf x$ come in the same order on the ways from $X$ to $Y$ and to $Z$, and two elements of $\mathbf z$ on the ways from $X$ and from $Y$ to $Z$. Two elements of $\mathbf y$ come in the same order on the ways from $X$ and from $Z$ to $Y$, so in the reverse order from $Y$ to $Z$. By Lemma~\ref{third}\,(a), applied to the three pairs, $\mathbf x$ comes before $\mathbf y$ from $X$ to $Y$, $\mathbf y$ before $\mathbf z$ from $Y$ to $Z$, and $\mathbf x$ before $\mathbf z$ from $X$ to $Z$. Let $\lambda$ and $\mu$ be the products over $\mathbf x$ and over $\mathbf y$ on the way from $X$ to $Y$, and $\nu$ the product over $\mathbf z$ on the way from $X$ to $Z$ (Figure~\ref{fig:triangle}). Then
+\[ P_i(X,Y)\,P_i(Y,Z)=\lambda\mu\cdot\mu\inv\nu=\lambda\nu=P_i(X,Z).\qedhere \]
+\end{proof}
+
+\section{Every value occurs}\label{sec:values-occur}
+
+\begin{lemma}\label{value}
+For $g\in G$ write $m_i=m_{i,g}$ and let
+\[ f=b\,t^{m_1}\,b\,t^{m_2}\,b\cdots b\,t^{m_n}\,b . \]
+Then $P_i(c,fc)=g$ for all $i=1,\dots,n$.
+\end{lemma}
+\begin{proof}
+Let $u_j=b\,t^{m_1}\cdots b\,t^{m_j}$ for $0\le j\le n$, so $u_0=1$ and $f=u_nb$. Let $X_j=u_jc$ for $0\le j\le n$ and $X_{n+1}=fc$. Since $tc=c$,
+\begin{align}
+(X_j,X_{j+1})&=u_j(c,bc)&&\text{for }0\le j\le n,\label{pair}\\
+(X_{j-1},X_j,X_{j+1})&=v_j(b\inv c,\;c,\;t^{m_j}bc)\quad\text{with }v_j=u_{j-1}b&&\text{for }1\le j\le n.\label{three}
+\end{align}
+So for $1\le j\le n$ we have $\pi_{X_j}(X_{j-1})=v_jS$ and $\pi_{X_j}(X_{j+1})=v_jt^{m_j}T$, and the diameter of the union is $\ell_{j,g}>2\theta$.
+
+\emph{Claim: for $1\le j\le n$, $X_k\ne X_j$ for all $k\ne j$, with $\pi_{X_j}(X_k)=v_jS$ for $k<j$ and $\pi_{X_j}(X_k)=v_jt^{m_j}T$ for $k>j$.} We use induction on $|k-j|$. For $|k-j|=1$ this is what we just saw. Let $k<j-1$. By induction, for $j-1$ in place of $j$, we have $X_k\ne X_{j-1}$, and the diameter of $\pi_{X_{j-1}}(X_k)\cup\pi_{X_{j-1}}(X_j)$ is $\ell_{j-1,g}>\theta$. So $X_k\ne X_j$ by (S2), and $\pi_{X_j}(X_k)=\pi_{X_j}(X_{j-1})$ by (S1). For $k>j+1$ the proof is the same, with $j+1$ in place of $j-1$.
+
+In particular $\pi_{X_1}(X_0)\cup\pi_{X_1}(X_{n+1})$ has diameter $\ell_{1,g}>\theta$, so $X_0\ne X_{n+1}$ by (S2). On the way from $X_0=c$ to $X_{n+1}=fc$ each $X_j$, $1\le j\le n$, is a station, it is marked with $j$ and with no other number, and its value is $g$. It remains to show that no other station is marked. Let $W$ be one that is. Then $d_W(X_0,X_{n+1})>R$. Let $j$ be the largest number in $\{1,\dots,n\}$ with $X_j\to W$, and $j=0$ if there is none. Then $\pi_W(X_0)=\pi_W(X_j)$: this is trivial for $j=0$, and part of $X_j\to W$ otherwise. And $\pi_W(X_{n+1})=\pi_W(X_{j+1})$: this is trivial for $j=n$, and part of $W\to X_{j+1}$ otherwise. By \eqref{pair},
+\[ d_W(X_0,X_{n+1})=d_W(X_j,X_{j+1})=d_{u_j\inv W}(c,bc)\le R, \]
+a contradiction.
+\end{proof}
+
+\section{All rings together}\label{sec:all}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Now $n$ varies, and with it $\Y$, $R$ and the numbers $m_{i,g}$. For each $n$ the last two sections give an element $P_{n,i}(X,Z)\in G$ for $1\le i\le n$ and $X,Z\in Hc_n$, and for each $g\in G$ a homeomorphism $f_{n,g}$ with $P_{n,i}(c_n,f_{n,g}c_n)=g$ for all $i\le n$. It is a product of twists about $c_n$ and $d_n$, so we can take it to be the identity outside the interior of $B_n$.
+
+Let $\Lambda$ be the set of all pairs $(n,i)$ with $1\le i\le n$. We call a subset of $\Lambda$ \emph{small} if for some number $K$ it contains, for each $n$, at most $K$ pairs $(n,i)$. Finite unions of small sets are small, and $\Lambda$ is not small. So there is an ultrafilter on $\Lambda$ that contains no small set. Since $G$ is finite, for each $h\in H$ there is exactly one element $\rho(h)\in G$ with $P_{n,i}(c_n,hc_n)=\rho(h)$ for all $(n,i)$ in a set of the ultrafilter.
+
+\emph{$\rho$ is a homomorphism.} Let $h,k\in H$. By Lemma~\ref{cocycle}, for all $(n,i)$ outside a small set
+\[ P_{n,i}(c_n,hkc_n)=P_{n,i}(c_n,hc_n)\,P_{n,i}(hc_n,hkc_n)=P_{n,i}(c_n,hc_n)\,P_{n,i}(c_n,kc_n). \]
+The complement of a small set is in the ultrafilter. So $\rho(hk)=\rho(h)\rho(k)$.
+
+\emph{$\rho$ is surjective.} Let $g\in G$, and let $f_g$ be the product of all $f_{n,g}$, $n\ge1$. This is a homeomorphism of $L^*$, because the interiors of the rings are disjoint and a compact set meets only finitely many rings. For each $n$ we have $f_g=f_{n,g}e$, where $e$ is the identity on $B_n$. So $f_gc_n=f_{n,g}c_n$, and $P_{n,i}(c_n,f_gc_n)=g$ for all $(n,i)$. Hence $\rho(f_g)=g$.
+
+\emph{$\rho$ is trivial on compact support.} Let $h\in H$ be the identity outside a compact subset of $L$, which may contain $p$. Then $hc_n=c_n$ for all but finitely many $n$, so $P_{n,i}(c_n,hc_n)=1$ outside a finite set of pairs. So $\rho(h)=1$.
+
+This is the theorem for $L$ with one puncture. For $L$ itself, consider the map $H\to\Map(L)$ that fills in $p$. It is surjective, since every homeomorphism of $L$ is isotopic to one that fixes $p$. Let $h$ be in the kernel, and let $h_s$, $0\le s\le1$, be an isotopy of $L$ from the identity to $h$. There is an isotopy $k_s$ with compact support, $k_0=1$ and $k_s(p)=h_s(p)$. Then $k_s\inv h_s$ fixes $p$ for all $s$, so $h=k_1$ in $H$. As $k_1$ has compact support, $\rho(h)=1$. So $\rho$ induces a surjective homomorphism $\Map(L)\to G$. A homeomorphism of $L$ with compact support is isotopic to one that has compact support and fixes $p$. So the homomorphism is trivial on all classes with compact support.
+\end{proof}
+
+\section{What has been checked in Lean}\label{sec:lean}
+
+A weaker theorem has a formal proof in Lean~4 with Mathlib.\footnote{\url{https://github.com/SauersML/group-approximation}} There the surface is the curve $w^2=\sin(\pi z)$ in $\mathbb C^2$, and Lean checked that it is connected, orientable and without boundary, with one end and infinite genus. For its mapping class group Lean checked:
+\begin{itemize}
+\item every finite group that is generated by elements with square $1$ is a quotient; so every finite symmetric group is;
+\item there is a subgroup of index $2$;
+\item every finite group is a quotient of a subgroup of index $2$.
+\end{itemize}
+The formal proof also multiplies along stations, but its turning numbers have no direction; this is why it needs elements with square $1$. That there is only one surface with these properties is the classification of surfaces \cite{Ri}. It is quoted there, not proved. Theorem~\ref{main} for all finite groups has not been checked in Lean.
+
+\section{What this builds on}
+
+The question is due to Chandran, Patel and Vlamis \cite{CPV}. In December 2026 we searched arXiv, zbMATH, the papers that cite \cite{CPV} and the web, and found no earlier answer. The model for the statement is the theorem of Masbaum and Reid \cite{MR} on closed surfaces.
+
+Domat, and Domat with Dickmann, combined projections with infinite products over disjoint pieces of a surface and showed that the abelianization of $\Map(L)$ is large \cite[Theorem A.1]{Do}. To add a puncture and to remove it at the end is also a step of this appendix. Bestvina, Domat and Rafi made this a general tool \cite{BDR}. These results concern homomorphisms to $\mathbb Q$. Mann, after an example of Rosendal, used an ultrafilter to find finite quotients that are not continuous, for certain surfaces with infinitely many ends \cite[Examples 2.2 and 2.3]{Ma}.
+
+The way from one circle to another, with its order, is taken from the projection complexes of Bestvina, Bromberg and Fujiwara \cite{BBF} and from the exact form of their axioms, found with Sisto \cite{BBFS}: Lemma~\ref{order} is Lemma 2.2 with Proposition 2.3 there, the chain in Lemma~\ref{value} follows Lemma 2.4, and Lemma~\ref{third}\,(b) is close to Lemma 3.6, a variant of a lemma of Hull and Osin \cite{HO}. Turning numbers are the annular projections of Masur and Minsky \cite{MM}. Lemma~\ref{axioms}\,(a) is Behrstock's inequality \cite{Be} for annuli, and for (b) see also \cite[Lemma 3.8]{Do}; we gave short proofs for our circles. Counting patterns along a way, forwards and backwards, goes back to Brooks \cite{Br}.
+
+{\small
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}\raggedright
+\bibitem{Be} J. Behrstock, \emph{Asymptotic geometry of the mapping class group and Teichm\"uller space}, Geom. Topol. 10 (2006), 1523--1578.
+\bibitem{BBF} M. Bestvina, K. Bromberg, K. Fujiwara, \emph{Constructing group actions on quasi-trees and applications to mapping class groups}, Publ. Math. Inst. Hautes \'Etudes Sci. 122 (2015), 1--64, arXiv:1006.1939.
+\bibitem{BBFS} M. Bestvina, K. Bromberg, K. Fujiwara, A. Sisto, \emph{Acylindrical actions on projection complexes}, Enseign. Math. 65 (2019), 1--32. The numbers of statements are those of arXiv:1711.08722.
+\bibitem{BDR} M. Bestvina, G. Domat, K. Rafi, \emph{Classification of stable surfaces with respect to automatic continuity}, arXiv:2411.12927.
+\bibitem{Br} R. Brooks, \emph{Some remarks on bounded cohomology}, in: Riemann surfaces and related topics, Ann. of Math. Stud. 97 (1981), 53--63.
+\bibitem{CPV} Y. Chandran, P. Patel, N. G. Vlamis, \emph{Infinite-type surfaces and mapping class groups: open problems}, 2021, \url{https://www.patelp.com/uploads/2/5/7/9/25792573/inftypeproblems.pdf}.
+\bibitem{Do} G. Domat, with an appendix by R. Dickmann and G. Domat, \emph{Big pure mapping class groups are never perfect}, arXiv:2007.14929.
+\bibitem{FM} B. Farb, D. Margalit, \emph{A primer on mapping class groups}, Princeton University Press, 2012.
+\bibitem{HO} M. Hull, D. Osin, \emph{Induced quasicocycles on groups with hyperbolically embedded subgroups}, Algebr. Geom. Topol. 13 (2013), 2635--2665, arXiv:1203.5436.
+\bibitem{K3} R. \.I. Baykur, R. Kirby, D. Ruberman (eds.), \emph{K3: A new problem list in low-dimensional topology}, American Mathematical Society, 2026.
+\bibitem{LV} J. Lanier, N. G. Vlamis, \emph{Mapping class groups with the Rokhlin property}, arXiv:2105.11280.
+\bibitem{Ma} K. Mann, \emph{Automatic continuity for homeomorphism groups and big mapping class groups}, Michigan Math. J. 74 (2024), 215--224; earlier version, with another title: arXiv:2003.01173.
+\bibitem{MR} G. Masbaum, A. W. Reid, \emph{All finite groups are involved in the mapping class group}, Geom. Topol. 16 (2012), 1393--1411, arXiv:1106.4261.
+\bibitem{MM} H. A. Masur, Y. N. Minsky, \emph{Geometry of the complex of curves II: Hierarchical structure}, Geom. Funct. Anal. 10 (2000), 902--974.
+\bibitem{PV} P. Patel, N. G. Vlamis, \emph{Algebraic and topological properties of big mapping class groups}, arXiv:1703.02665.
+\bibitem{Po} J. Powell, \emph{Two theorems on the mapping class group of a surface}, Proc. Amer. Math. Soc. 68 (1978), 347--350.
+\bibitem{Ri} I. Richards, \emph{On the classification of noncompact surfaces}, Trans. Amer. Math. Soc. 106 (1963), 259--269.
+\end{thebibliography}}
+\end{document}
