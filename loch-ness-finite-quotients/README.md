@@ -93,4 +93,5 @@ Question 2.4 has a second sentence, on torsion in the abelianization. It is not 
 ## How it was made
 
 AI agents, directed by Sauers, found the proof, formalized it and wrote all texts. The AI systems used are not named here.
+**The files have not been compiled completely yet.**
 No human expert has reviewed this work. We claim no approval by anybody cited here. Licence: Apache 2.0.

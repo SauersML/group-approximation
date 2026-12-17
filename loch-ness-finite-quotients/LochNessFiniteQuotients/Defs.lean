@@ -100,7 +100,8 @@ theorem KeepsWinding.comp {f g : Surface ≃ₜ Surface} {x : Surface} (hg : Kee
     (h1 γ hγ (fun s => ⟨(hs s).1.1, (hs s).2⟩) hc k hk)
 
 /-- **The homeomorphisms that preserve the orientation**: they and their inverses keep the winding
-numbers of all small closed curves around every point. -/
+numbers of all small closed curves around every point. The condition on the inverse is no extra
+assumption: it follows from the one on `h`, and it makes clear at once that this is a group. -/
 def orientationPreserving : Subgroup (Surface ≃ₜ Surface) where
   carrier := {h | ∀ x, KeepsWinding h x ∧ KeepsWinding h.symm x}
   one_mem' := fun x => ⟨keepsWinding_id x, keepsWinding_id x⟩

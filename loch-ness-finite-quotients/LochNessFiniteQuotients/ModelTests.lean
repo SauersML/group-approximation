@@ -68,11 +68,14 @@ example : ¬ InfiniteGenus ℝ := by
   obtain ⟨hcont, hinj⟩ := hc 0
   let e : ℝ → Metric.sphere (0 : ℂ) 1 := fun t => ⟨Complex.exp (t * Complex.I), by
     rw [mem_sphere_zero_iff_norm, Complex.norm_exp_ofReal_mul_I]⟩
-  have he : Continuous e := Continuous.subtype_mk
-    (Complex.continuous_exp.comp (Complex.continuous_ofReal.mul continuous_const)) _
+  have he' : Continuous fun t : ℝ => Complex.exp (t * Complex.I) :=
+    Complex.continuous_exp.comp (Complex.continuous_ofReal.mul continuous_const)
+  have he : Continuous e := he'.subtype_mk _
   let g : ℝ → ℝ := fun t => c 0 (e t) - c 0 (e (t + Real.pi))
-  have hg : Continuous g :=
-    (hcont.comp he).sub (hcont.comp (he.comp (continuous_id.add continuous_const)))
+  have hg1 : Continuous fun t : ℝ => c 0 (e t) := hcont.comp he
+  have hs : Continuous fun t : ℝ => t + Real.pi := continuous_id.add continuous_const
+  have hg2 : Continuous fun t : ℝ => c 0 (e (t + Real.pi)) := hcont.comp (he.comp hs)
+  have hg : Continuous g := hg1.sub hg2
   have h1 : e (0 + Real.pi + Real.pi) = e 0 := by
     apply Subtype.ext
     change Complex.exp (((0 + Real.pi + Real.pi : ℝ) : ℂ) * Complex.I) =

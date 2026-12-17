@@ -281,7 +281,7 @@ theorem horo_not_mem_piece {n : ℕ} (hn : 1 ≤ n) {i : ℤ} (h1 : 1 ≤ i) (h2
       linarith
 
 /-- The connected set in the middle. -/
-def core (n : ℕ) : Set Plane := mid '' Icc (-(n : ℝ)) n ∪ horo '' Icc (-2) 2
+noncomputable def core (n : ℕ) : Set Plane := mid '' Icc (-(n : ℝ)) n ∪ horo '' Icc (-2) 2
 
 theorem mid_zero : horo 0 = mid 0 := by
   refine Subtype.ext (Prod.ext ?_ ?_)

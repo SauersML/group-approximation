@@ -103,7 +103,8 @@ theorem exists_chart_of_inverse {c : Surface → ℂ} {N : Set Surface} (hc : Co
       open_source := hN
       open_target := hT
       continuousOn_toFun := hc
-      continuousOn_invFun := IsInducing.subtypeVal.continuousOn_iff.2 (hg.congr hk) }
+      continuousOn_invFun := (IsInducing.subtypeVal.continuousOn_iff (f := k)).2
+        (hg.congr fun v hv => hk v hv) }
   exact ⟨e, rfl, rfl, fun _ => rfl⟩
 
 /-- Where `w ≠ 0`, the coordinate `z` is a chart. -/
@@ -456,12 +457,19 @@ theorem mem_orientationPreserving_of_rotation {h : Surface ≃ₜ Surface}
       exact mul_right_cancel₀ (Complex.exp_ne_zero _) hv
     have hft : ∀ t, ∀ y ∈ e.source, f t (e y) ∈ e.target := fun t y hy =>
       hrot _ (e.map_source hy) _
+    have c1 : MapsTo (fun q : ℝ × Surface => q.2) ((univ : Set ℝ) ×ˢ e.source) e.source :=
+      fun q hq => (Set.mem_prod.1 hq).2
+    have c2 : ContinuousOn (fun q : ℝ × Surface => e q.2) ((univ : Set ℝ) ×ˢ e.source) :=
+      e.continuousOn.comp continuousOn_snd c1
+    have c3 : ContinuousOn (fun q : ℝ × Surface => (q.1, e q.2)) ((univ : Set ℝ) ×ˢ e.source) :=
+      continuousOn_fst.prodMk c2
+    have c4 : MapsTo (fun q : ℝ × Surface => f q.1 (e q.2)) ((univ : Set ℝ) ×ˢ e.source) e.target :=
+      fun q hq => hft q.1 q.2 (Set.mem_prod.1 hq).2
+    have c5 : ContinuousOn (fun q : ℝ × Surface => e.symm (f q.1 (e q.2)))
+        ((univ : Set ℝ) ×ˢ e.source) :=
+      e.continuousOn_symm.comp (hf.comp_continuousOn c3) c4
     have hd := keepsWinding_of_deformation (G := fun t y => e.symm (f t (e y)))
-      (e.open_source.mem_nhds hx)
-      (e.continuousOn_symm.comp
-        (hf.comp_continuousOn (continuousOn_fst.prodMk
-          (e.continuousOn.comp continuousOn_snd fun q hq => hq.2)))
-        fun q hq => hft q.1 q.2 hq.2)
+      (e.open_source.mem_nhds hx) c5
       (fun t y hy hyx hxy => hyx (e.injOn hy hx
         (hfi t _ _ (e.symm.injOn (hft t y hy) (hft t x hx) hxy))))
       (fun y hy => by
@@ -648,8 +656,11 @@ theorem exists_lift_upper (q : Surface) {u : ℝ → ℂ} (hu : Continuous u) (h
     change (ε * root (u t)) ^ 2 = Complex.sin (Real.pi * u t)
     rw [mul_pow, hε, one_mul, root_sq]⟩
   refine ⟨f, ?_, Subtype.ext (Prod.ext h0 ?_), fun _ => rfl⟩
-  · exact IsInducing.subtypeVal.continuousOn_iff.2 (hu.continuousOn.prodMk
-      (continuousOn_const.mul (continuousOn_root.comp hu.continuousOn hi)))
+  · have h1 : ContinuousOn (fun t => root (u t)) (Icc 0 1) :=
+      continuousOn_root.comp hu.continuousOn hi
+    have h2 : ContinuousOn (fun t => ε * root (u t)) (Icc 0 1) := continuousOn_const.mul h1
+    have h3 : ContinuousOn (fun t => (u t, ε * root (u t))) (Icc 0 1) := hu.continuousOn.prodMk h2
+    exact (IsInducing.subtypeVal.continuousOn_iff (f := f)).2 h3
   · change ε * root (u 0) = wCoord q
     rw [h0, hqε]
 
