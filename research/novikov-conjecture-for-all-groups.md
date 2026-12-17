@@ -18,7 +18,7 @@ This is Conjecture 3.3 in Lück and Schick, [arXiv:2612.09636v1](https://arxiv.o
 
 **In one sentence.** Bending a closed manifold without tearing it, in the sense of homotopy, may change its curvature classes, but never the part of them that the fundamental group can see.
 
-## Status on 16 December 2026: open
+## Status on 17 December 2026: open
 
 - Lück and Schick (same paper, Section 4.f) know no counterexample. They tend to believe that the conjecture is not true for all groups, and know no promising strategy against the stronger Farrell--Jones conjecture (Section 1).
 - The reduced Baum--Connes conjecture implied it and is false, see `baum-connes-counterexample-group-exists`. This does not touch the Novikov conjecture: by Theorems 6.2 and 6.5 of the same paper the groups that refute Baum--Connes satisfy it.
@@ -28,6 +28,7 @@ This is Conjecture 3.3 in Lück and Schick, [arXiv:2612.09636v1](https://arxiv.o
 - Known for all classes `x`: among others, groups that embed coarsely into Hilbert space (Yu; Skandalis, Tu and Yu).
 - Searched on 16 December 2026: the titles of OpenAI's manuscripts, title lists of 2026 from the DataCite registry (arXiv, Zenodo, ResearchGate), two web searches. No settlement found.
 - Searched again in the evening of the same day: four web searches, seen as excerpts, and once more the titles of OpenAI's manuscripts. Neither a proof nor a counterexample was found. Tian and Yu, [arXiv:2605.12930](https://arxiv.org/abs/2605.12930), prove a strong form under an embedding condition, so not for all groups; we know it from an excerpt only. arXiv's own search was not used.
+- Searched once more on 17 December 2026: arXiv's own search for abstracts with "Novikov conjecture" (the newest 60 titles, up to 14 December), "higher signatures", and "assembly map" or "Farrell-Jones" together with "counterexample"; two web searches, seen as excerpts. No title and no excerpt claims a settlement. Zenodo, GitHub and hexagonmath.org were not searched that day.
 
 ## The strong form, and what it would give
 
@@ -44,6 +45,8 @@ Both consequences are in J. Rosenberg, *C*-algebras, positive scalar curvature, 
 
 It is a statement about one group: `one-fp-group-tests-the-novikov-conjecture`.
 
+Which operations keep the conjecture true: `closure-of-the-novikov-conjecture` (open claim, the written proof is unread). In short: directed colimits and the way up from finite index do; for quotients by acyclic normal subgroups it is the whole conjecture. For all groups together, Ogle and Ye ([arXiv:1109.6356](https://arxiv.org/abs/1109.6356)) reduce it to rational isomorphism of L-theory assembly for acyclic groups.
+
 ## Attempts
 
 - **Reuse the groups that refute Baum--Connes.** Dead: they satisfy the Novikov conjecture (Lück and Schick, Theorems 6.2 and 6.5), because they are directed colimits of groups for which the needed injectivity is known, and that injectivity passes to such colimits.
@@ -51,3 +54,4 @@ It is a statement about one group: `one-fp-group-tests-the-novikov-conjecture`.
 - **Look for a group to which coarse embedding does not apply.** Only an observation, not continued. For a finitely generated group `H` the group `EL_3(Z[H])` contains the commutator subgroup `[H,H]`, by `c ↦ diag(c, 1, 1)`: the matrix `diag([h,k], 1, 1)` is the commutator of `diag(h, h⁻¹, 1)` and `diag(k, 1, k⁻¹)`. So if `[H,H]` does not embed coarsely into Hilbert space, neither does `EL_3(Z[H])`. This closes one way to prove the conjecture for such a group; it is no evidence against the conjecture. We found no statement on these groups in the literature, but did not search thoroughly.
 - **Reduce to one group.** Works, see above, but decides nothing. We know no method that proves the conjecture for the test group.
 - **A counterexample, and a proof for all groups** (two attempts begun on 16 December 2026). **Stopped, no attempt was made.** Only the literature check above was done. Nothing follows in either direction.
+- **Closure properties of the conjecture itself** (17 December 2026), see `closure-of-the-novikov-conjecture`. They decide nothing. For an extension by `Z` of a group `N` that satisfies the conjecture, a counterexample is the same as an element `x` of the rational L-theory of `N` that the automorphism changes by an assembled class which is not itself a difference `h − t h`. Missing: any `N` with such an `x`, or a reason why there is none. The way down to subgroups of finite index is also missing.
