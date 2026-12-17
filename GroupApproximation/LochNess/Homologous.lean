@@ -14,6 +14,8 @@ is odd, and so every letter `i` of the list gives `f i * g i`. This is `1` for t
 `η loop` for the parabolic letter, which occurs once.
 -/
 
+set_option autoImplicit false
+
 namespace GroupApproximation.LochNess.PingPong
 
 /-! ### Alternating products -/

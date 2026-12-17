@@ -9,14 +9,17 @@ is compact, up to the point `p`. A homeomorphism carries it to a compact part ag
 keeps `circleGen n` cannot exchange the two sides of the line.
 
 * `PingPong.above_iff_of_fix`: let `k` be a homeomorphism of the plane that carries the action of
-  the group to itself, by an automorphism `φ` with `φ (circleGen n) = circleGen n`. Then the ends
-  of `φ v` and `v` lie on the same side of the line of the `n`-th circle. For if `k` exchanges the
+  the group to itself, by an automorphism `φ` with `φ (circleGen n) = circleGen n`, and let no
+  `v ^ i` with `i ≠ 0` be a power of `circleGen n` (`NoPower`). Then the ends of `φ v` and `v` lie
+  on the same side of the line of the `n`-th circle. For if `k` exchanges the
   sides, then `φ` maps all bridges of higher level, which lie outside, into the group of the inside.
   This group is finitely generated, but the bridges do not lie in a finitely generated subgroup.
 * `HalfPlane.above_iff_of_lifts`: two lifts that carry the circle to lines over the same curve on
   the surface give the same direction and the same sides, up to an element of the group. This needs
   that the homeomorphisms preserve the orientation (`LoopWinding`).
 -/
+
+set_option autoImplicit false
 
 open Set Filter
 

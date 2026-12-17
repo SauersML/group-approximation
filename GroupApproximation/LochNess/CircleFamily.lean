@@ -25,7 +25,7 @@ are such matrices, then we get:
   has a homomorphism to `Q` that is trivial on compact support and takes every value on a
   homeomorphism that preserves the orientation.
 * `exists_hom_of_signs`: every finite group is a quotient of the mapping class group, if in addition
-  the distances have a direction. That is an assumption here.
+  the distances have a direction. That is an assumption here; `AllFinite.lean` removes it.
 * `exists_index_two_of_comparison`: the mapping class group has a subgroup of index 2.
 -/
 

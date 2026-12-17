@@ -35,8 +35,8 @@ the ones that preserve the orientation.
 * `mappingClassGroup_exists_hom_perm`: in particular every finite symmetric group is.
 * `mappingClassGroup_exists_index_two_hom`: every finite group is a quotient of a subgroup of index
   2 of the mapping class group. For closed surfaces Masbaum and Reid (arXiv:1106.4261) proved this
-  with subgroups of finite index. Nothing here says that every finite group is a quotient of the
-  mapping class group itself.
+  with subgroups of finite index. That every finite group is a quotient of the mapping class group
+  itself is not proved here, but in `AllFinite.lean`.
 * `lochNessMonster_exists_index_two`, `lochNessMonster_finite_quotients`: the answer, together with
   the properties of the surface.
 

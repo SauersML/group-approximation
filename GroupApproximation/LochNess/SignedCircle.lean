@@ -15,6 +15,8 @@ turn far around `w` to come from `u` to `v`, and this has a direction.
   same if `v` is replaced by a circle that is much closer to `v` than `u` is.
 -/
 
+set_option autoImplicit false
+
 noncomputable section
 
 open Set Filter

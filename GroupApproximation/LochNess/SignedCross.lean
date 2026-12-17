@@ -18,6 +18,8 @@ frame of `x` the fixed points of `y` and `z` are explicit, and this entry is a p
 differences of them (`conj_lower_ends`).
 -/
 
+set_option autoImplicit false
+
 noncomputable section
 
 open Set Filter

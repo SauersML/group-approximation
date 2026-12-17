@@ -16,9 +16,11 @@ of `surfaceGroup` changes the logarithm by a constant multiple of `2 π i`. This
   twice as often as `w`, and `w` is the coordinate that is used to define the winding numbers
   around `p`.
 * `exists_direction`: the same for the circles, because `circleGen n` and `loop` have the same image
-  in every commutative group. So a homeomorphism that preserves the orientation and carries a circle
-  to itself does not reverse the circle.
+  in every commutative group. So a homeomorphism that fixes `p`, preserves the orientation and
+  carries a circle to itself does not reverse the circle.
 -/
+
+set_option autoImplicit false
 
 open Topology Filter
 
