@@ -14,7 +14,8 @@ theorem needs is `⟸ of r.e.`, and it is his Sections 2 and 4 together:
   `S` by the nine operations (`HigmanTheoremThree` below);
 * **Section 4** --- the family of subsets with benign subgroup contains `Z`
   and `S` and is closed under the nine operations
-  (`Higman.OperationClosures`, of which three are proved);
+  (`Higman.OperationClosures`; `Higman.operationClosures_of_omega` proves them
+  from the closure under `ωₘ`, which is `Higman.OmegaSharedProof.omegaInput`);
 
 and then
 

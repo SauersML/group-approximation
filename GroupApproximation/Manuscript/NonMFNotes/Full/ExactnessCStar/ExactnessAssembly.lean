@@ -43,7 +43,8 @@ section Assembly
 
 variable {G : Type u} [Group G]
 
-/-- The tolerance of the property-A witness: `τ = ε / (4 (s + 1))`. -/
+/-- A tolerance for the property-A witness: some `τ > 0` with `s τ / 2 ≤ ε / 8`.  The proof takes
+`τ = ε / (4 (s + 1))`. -/
 theorem exists_first_tolerance {s ε : ℝ} (hs : 0 ≤ s) (hε : 0 < ε) :
     ∃ τ : ℝ, 0 < τ ∧ s * (τ / 2) ≤ ε / 8 := by
   have h : 0 < 4 * (s + 1) := by linarith

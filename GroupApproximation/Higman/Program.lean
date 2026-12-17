@@ -80,9 +80,10 @@ worth recording, because both are simplifications of the classical one:
   `(K ∗_{M₁} t₁) ∗_{M₂} t₂` with `Z = ⟨A₁, A₂, Gᵗ¹⟩` and `Q = G`, whose
   hypotheses are supplied by the first application.
 
-What is left of (A) is stated as one structure, `Higman.REBenign` in
+The rest of (A) is stated as one structure, `Higman.REBenign` in
 `Higman/EmbeddingTheorem.lean`: *a recursively enumerable normal subgroup of a
-free group of finite rank is benign*.  That is Higman's Sections 2--4 --- the
+free group of finite rank is benign*.  It is proved since, as
+`Higman.OmegaSharedProof.reBenign`.  That is Higman's Sections 2--4 --- the
 sequence space, the operations `(H)`, and the closure of the benign family
 under them --- and with it `Higman.fpOvergroup_of_fgRecursive` proves Higman's
 embedding theorem for finitely generated groups outright, because the other

@@ -23,11 +23,12 @@ This file:
 * proves the induction: the base cases plus the closures give benignness for
   every `HigmanGenerated` set.
 
-So what `REBenignTF` still owes is exactly: the remaining operation closures,
-the base case `S`, Higman's Section 2, and the transport of his Section 5.
-Each is a separate, classical, independently attackable statement, and
+So `REBenignTF` follows from the remaining operation closures, the base case
+`S`, Higman's Section 2, and the transport of his Section 5;
 `benignTF_of_higmanGenerated` below is the proof that nothing else is needed to
-combine them.
+combine them.  All of them are proved in later files, and
+`Higman.reBenignTF_of_omega` with `Higman.OmegaSharedProof.omegaInput` puts them
+together.
 
 The `ρ` closure is proved by `Higman.FlipGroup` over
 `Higman.TorsionFreeImageClosure`, and `Higman.ClosuresAssembly` fills that
