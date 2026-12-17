@@ -407,7 +407,8 @@ theorem ind_eq_iff {P R : Finset A} {a : A} :
     refine ⟨fun ha ↦ ?_, ?_⟩
     · have h2 := h1 a
       rw [if_pos ha, if_pos rfl] at h2
-      split_ifs at h2 <;> omega
+      split_ifs at h2
+      omega
     · ext c
       have h2 := h1 c
       rw [mem_insert]
