@@ -13,6 +13,7 @@ Aim: the exact statement of the cobordism hypothesis (framed, for every dimensio
 | `Statement.lean` | mapping spaces, evaluation at the point, the statement |
 | `CheckInfCat.lean` | checks: `IsWeakEq` on sets is bijectivity; every commutative monoid is an example |
 | `CheckDualizable.lean` | check: in a commutative monoid, fully dualizable means invertible |
+| `CheckNerve.lean` | checks: a commutative monoid as a category with one object satisfies the Segal condition, and it is complete exactly if 0 is its only invertible element |
 | `CheckBord.lean` | check: framed parabolas and lines as bordisms; for n = 1 and a commutative monoid as target the value at the point is fully dualizable |
 
 The checks are meant to fail if a definition is wrong. They do not prove the hypothesis in any case: for n = 1 and commutative monoids `CheckBord.lean` has only the half that says that evaluation at the point lands in the fully dualizable objects. The other half needs the classification of framed 1-manifolds.
