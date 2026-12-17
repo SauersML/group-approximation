@@ -21,7 +21,13 @@ Simons Institute workshop on 24 February 2016, where the bound for the relaxatio
 whether the mixing time is always at most of the order of `D^2`, with a constant that depends on the number of generators
 (arXiv 1506.00886, Section 6). For the relaxation time the bound is true (Theorem 13.26 of the book).
 
-**Answer: no.** Already for degree 4 there is no such constant.
+**Answer: no, first by Kaiwen Jin.** The paper [*Slow Mixing on Vertex-Transitive Graphs of Bounded
+Diameter*](https://github.com/MColbrook/AIM/pull/206), public since 3 December 2026, constructs vertex-transitive graphs with
+degree `Delta = 2^r`, diameter at most 5 and mixing time at least `c Delta log r`. So no constant works for all transitive
+graphs, which answers Question 8. We learned of this paper on 17 December 2026, after this page was written.
+
+**What this page adds: bounded degree.** In Jin's graphs the degree tends to infinity. The conjecture of 2009 is about graphs
+of bounded degree. It fails too: already for degree 4 there is no such constant.
 
 The distance here is total variation. In two other distances it was known that `D^2` is not enough: in the uniform norm
 the lamplighter on a ring already needs order `D^3` (Breuillard and Tointon, Section 6, who refer to Haggstrom and
@@ -81,11 +87,11 @@ Benjamini and, for bounded degree, by Hermon and Kozma (arXiv 2008.07517, Sectio
 generators slow a walk down? We read only its abstract, which does not mention the
 diameter.
 
-**Search.** We found no earlier answer (web search on 16 December 2026, and a second search by a different AI agent). On 17
-December 2026 the second agent also searched arXiv (7 queries, by title) and found no earlier counterexample in total
-variation. This cannot exclude one. The
+**Search.** For bounded degree we found no earlier answer (web search on 16 December 2026, and two more searches by different
+AI agents, on 17 December also in arXiv, zbMATH, DataCite and GitHub). This cannot exclude one: the web searches had not shown
+Jin's paper either, and only a search in the files on GitHub found it. The
 problem list of the AIM workshop of 2016 (aimpl.org/markovmixing) does not contain the question. Not checked: the list of
-the AIM workshop of 2004, *Sharp thresholds for mixing times*, whose pages were not found; MathSciNet; zbMATH; Zenodo's own
+the AIM workshop of 2004, *Sharp thresholds for mixing times*, whose pages were not found; MathSciNet; MathOverflow; Zenodo's own
 search. Known positive cases: moderate growth (Diaconis and Saloff-Coste for groups; for transitive graphs
 announced by Tessera and Tointon, arXiv 1908.06044, Remark 2.9, proved for bounded degree by Berestycki, Hermon and
 Teyssier, arXiv 2202.02255, Proposition 2.14, and in general by Guo, arXiv 2611.41534), and non-negative curvature (Munch and Salez, arXiv 2206.08294).
