@@ -34,3 +34,4 @@ for `G(0,x)`, and the Poincare inequality gives an upper bound, both in terms of
 - `beyond_check.py`: the proof for the orbit of 0 and an exact example against positive definiteness on the quotient, with fractions. `twist.c`, `twist_all.sh`: the search that found it.
 - `bern.c`, `bern_all.sh`: exact, `r = 3`, `T_0` cleared of denominators, four signed steps: 417 choices, all coefficients `>= 0`. With `ctl` a false statement, which does show negative ones.
 - `bern2.c`, `bern2_all.sh`: the same with all signed steps at once, two to four of them as variables, rounding with an error bound: no negative coefficient for `r <= 4`; the false statement has some in 7 of 600 trials.
+- `overlap_check.py`: fact 9, the site overlap of copies for slightly different couplings, with fractions on three graphs; no value above the bound.
