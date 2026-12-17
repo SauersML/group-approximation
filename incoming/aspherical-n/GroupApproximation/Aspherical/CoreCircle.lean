@@ -7,17 +7,19 @@ import GroupApproximation.Aspherical.Twist
 # The conical neighbourhood in the product of a circle and a sphere
 
 Let `S.CoreNbhd V₁ φ` be the conical space of `FanCone.lean`.  Its core is the complex of cliques of
-the graph on `V₁`.  Let `c` be any map from this complex to the circle.
+the graph on `V₁`.  Assume that a second linear function, independent of `φ`, also has opposite values
+on the two rays of each pair in `V₁`.  Let `c` be any continuous map from this complex to the circle.
 
 `Sphere.exists_conical_circle`: the conical space is an open piece of `Circle × S`, where `S` is a
 sphere, and its core is the graph of `c`: the set of all `(c ξ, j ξ)`, for an embedding `j` of the
 complex in `S`.
 
-The proof.  Write the kernel of `φ` as `E × ℝ`, so that the core lies in `E`.  A point `(v, r)` with
-`v ≠ 0` gives the direction `v / ‖v‖` in the unit sphere `S` of `E`, and the number `r / ‖v‖`.  This is
-a homeomorphism from an open subset of the conical space to an open subset of `ℝ × S`
-(`Sphere.polarChart`).  On the core the number is zero.  The map `c` extends to a neighbourhood of the
-complex in `S`, and there the number is used as an angle, measured from `c` (`twist`).
+The proof.  Write the kernel of `φ` as `E × ℝ`, where the last coordinate is the second function.
+So the core lies in `E`.  A point `(v, r)` with `v ≠ 0` gives the direction `v / ‖v‖` in the unit
+sphere `S` of `E`, and the number `r / ‖v‖`.  This is a homeomorphism from an open subset of the
+conical space to an open subset of `ℝ × S` (`Sphere.polarChart`).  On the core the number is zero.
+The map `c` extends to a neighbourhood of the complex in `S`, and there the number is used as an
+angle, measured from `c` (`twist`).
 -/
 
 namespace GroupApproximation.Aspherical
@@ -201,9 +203,11 @@ def polarChart (s₀ : Metric.sphere (0 : E) 1) :
 
 /-! ## 3. The theorem -/
 
-/-- **The conical space in the product of the circle and a sphere.**  Its core is the graph of the
-given map `c` to the circle, over an embedding `j` of the complex in the sphere.  The last part says
-where `j ξ` lies: in the direction of the point `ξ` of the core. -/
+/-- **The conical space in the product of the circle and a sphere.**  `A` writes the space of the fan
+as `(E × ℝ) × ℝ`.  The last coordinate is `φ`, and the one before it is zero on the core, as it has
+opposite values on the two rays of each pair in `V₁` (`hη`).  Then the core is the graph of the given
+map `c` to the circle, over an embedding `j` of the complex in the sphere.  The last part says where
+`j ξ` lies: in the direction of the point `ξ` of the core. -/
 theorem exists_conical_circle [Fintype I] (hne : V₁.Nonempty)
     (hη : ∀ y ∈ V₁, (A (S.w (S.ι (y, true)))).1.2 + (A (S.w (S.ι (y, false)))).1.2 = 0)
     {c : Realization (G.induce V₁) → Circle} (hc : Continuous c) :
