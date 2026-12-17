@@ -50,4 +50,11 @@ Start with `y_v = c_v` for a `c` in `C`, and let `S` be the set of `v` with `y_v
 Two starts `c, d` in `C` therefore stay distinguishable for ever if they differ at more than `2an` vertices. At most `2^|U| · 2^(2anq)` elements of `C` differ from a given one at `2an` vertices or fewer, and `2anq = ηnq/3200 < |U|q/3200`. So at least `2^(0.02|U|q - |U| - |U|q/3200) >= 2^(0.01|U|q)` elements of `C` differ pairwise at more than `2an`
 vertices. This is more than `2^(ηn)`.
 
-**The equivalence for families.** If for every `η, δ > 0` some member is `(η, δ)`-cuttable, then part 1 with `η = ε/2` and `δ = ε/(2B_r)`, where `B_r` is a bound for all graphs of degree at most `D`, gives for every `ε, r` a member that loses every bit within `5/ε` steps. Otherwise parts 2 and 3 apply to all members with the same constants.
+**Part 4.** Let `W` be a cut set with `|W| <= δn` and components `C` of `G - W` with at most `ηn` vertices. The bags `W ∪ C`, arranged on a path, form a tree decomposition of width less than `(η + δ)n`.
+
+Now let a tree decomposition of width `w` be given, with a root. As long as more than `ηn` vertices are left, take a lowest node such that the bags at and below it hold more than `ηn` of the vertices that are left. Put the vertices of its bag into `W`, and take away all vertices in the bags at and below it. The pieces cut off in this way lie below the children of the node, so
+they have at most `ηn` vertices, and no edge joins two of them or leads from them to the rest. Every round takes away more than `ηn` vertices, so there are fewer than `1/η` rounds, and `|W| < (w + 1)/η`. If `G` is not `(η, δ)`-cuttable, then `(w + 1)/η > δn`.
+
+**The equivalence for families.** Let `B_r` be a bound for all graphs of degree at most `D`. If for every `η, δ > 0` some member is `(η, δ)`-cuttable, then part 1 gives for every `ε, r` a member that loses every bit within `5/ε` steps. Otherwise parts 2 and 3 apply to all members with the same constants. This is the equivalence of the first three conditions.
+
+If no member is `(η, δ)`-cuttable, then `tw(G) + 1 > ηδn` for all members by part 4. Conversely let `tw(G) + 1 >= cn` for all members, with `0 < c <= 1`. Then no member is `(c/4, c/4)`-cuttable. For `n < 2/c` nothing can be removed, since `cn/4 < 1`, and no component has at most `cn/4 < 1` vertices. For `n >= 2/c` we have `tw(G) >= cn - 1 >= cn/2`, and part 4 applies.

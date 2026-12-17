@@ -32,8 +32,9 @@ representation, so it has no almost invariant vectors. If `G` is amenable, no er
 
 *Mixing.* Products of mixing actions are mixing. By Jolissaint's theorem (Cherix, Cowling, Jolissaint, Julg, Valette, *Groups with the Haagerup property*, Theorems 2.1.3 and 2.2.2) `G` has the Haagerup property exactly if it has a mixing action that is not strongly ergodic.
 
-*All stationary noise.* If `G` has property (T), all ergodic actions together satisfy the uniformity statement, since the functions `1_A - μ(A)` would be almost invariant vectors of norm bounded below. So part 1 holds for all of them with one rule, and for noise that is not ergodic one applies it to each ergodic part. If `G` does not have (T), then by
-Connes and Weiss (Israel J. Math. 37 (1980), 209-210) it has an ergodic action that is not strongly ergodic, and part 2 applies.
+*All stationary noise.* If `G` has property (T), all ergodic actions together satisfy the uniformity statement, since the functions `1_A - μ(A)` would be almost invariant vectors of norm bounded below. So part 1 holds for all of them with one rule, and for noise that is not ergodic one applies it to each ergodic part. (The class of all ergodic actions is not
+closed under products, so the theorem is not applied to the class; the uniformity statement is checked directly.) If `G` does not have (T), then by Connes and Weiss (Israel J. Math. 37 (1980), 209-210) it has an ergodic action that is not strongly ergodic, and part 2 applies. This action can be taken weakly mixing: without (T) there is a weakly mixing
+orthogonal representation with almost invariant vectors (Bekka and Valette), and its Gaussian action is weakly mixing and not strongly ergodic. So weakly mixing noise gives the same condition.
 
 **Finite Cayley graphs.** Let the graphs have degree at most `D` and `n` vertices, `n → ∞`.
 

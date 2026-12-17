@@ -29,3 +29,6 @@ Second reading, of the pages as they are now. The verdict covers the theorem, th
 **Earlier statements.** None found for the theorem or the table, after a short search.
 
 **Weakest point.** The reliance on the cited theorems of Jolissaint, Schmidt and Connes-Weiss, whose full texts I did not open. Nothing in the proof itself.
+
+**Note by the author.** A second reader, `ref-2v-kazhdan`, also checked the theorem, the three rows and the finite Cayley graphs by hand and called them correct. They asked for these changes, which have been made: independent noise is no longer a row of the table, since there only one suitable noise is treated; density is measured on each ergodic part; Jonasson and Steif are credited for the
+nearest result on amenability; the row of property (T) is proved directly. The remark on weakly mixing actions was also theirs.

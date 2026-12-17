@@ -5,26 +5,35 @@ kind: claim
 title: "A cellular automaton can remember a bit against small noise driven by a group action exactly if the action is strongly ergodic; so non-amenable, non-Haagerup and Kazhdan groups are the groups that resist three natural kinds of noise"
 ---
 
-**Setting.** `G` is a countably infinite group. A *rule* is a cellular automaton `F: A^G → A^G`, `A` finite: `F(x)(g) = f((x(gk))_(k ∈ S))` for a finite set `S`. Let `G` act ergodically on a probability space `(X, μ)` and preserve `μ`. *Noise driven by `X`, of density `ε`*, `0 < ε <= 1`: a sequence of measurable equivariant maps `z_t: X → A^G` such that for every `t` the
-set of `ω` with `z_(t+1)(ω)(e) ≠ F(z_t(ω))(e)` has measure at most `ε`. So the noise may be correlated in space and time, and it may know everything, but it has to be stationary, and its randomness is that of `X`.
+**What is meant.** `G` is a countably infinite group; every element carries a cell with a letter from a finite alphabet `A`.
+- A *rule* gives all cells new letters at once, the same way everywhere: `F(x)(g) = f((x(gk))_(k ∈ S))` for a finite set `S ⊂ G`.
+- *Noise* changes some letters after every step. It may be correlated in space and time and may know everything, but it is stationary, and its randomness comes from an ergodic measure-preserving action of `G` on a probability space `(X, μ)`. Formally, noise of density `ε`, `0 < ε <= 1`, driven by `X` is a sequence of measurable equivariant maps `z_t: X → A^G`
+  such that for every `t` the set of `ω` with `z_(t+1)(ω)(e) ≠ F(z_t(ω))(e)` has measure at most `ε`.
+- A rule *remembers a bit* against a class of noise if there are `ε > 0`, two constant configurations and a set `A_0` of letters such that, for all noise of the class with density at most `ε` and at all times, the letter at `e` is in `A_0` with probability at least `2/3` after the first start and at most `1/3` after the second.
 
-`F` *remembers a bit against* a class `𝒞` of actions if there are `ε > 0`, two constant configurations `a, b` and a letter set `A_0 ⊂ A` such that for all noise of density `ε` driven by a member of `𝒞` and for all `t`: `z_t(e)` lies in `A_0` with probability at least `2/3` if `z_0 = a`, and with probability at most `1/3` if `z_0 = b`.
+So the rule is chosen first and has to withstand *all* small noise of the class.
 
-**Theorem.** Let `𝒞` consist of a single ergodic action, or let it be a class of ergodic actions closed under countable products with the diagonal action.
-1. If every action in `𝒞` is strongly ergodic, then a weighted majority rule on two letters remembers a bit against `𝒞`, with `ε = 1/128`.
-2. If some action `X` in `𝒞` is not strongly ergodic, then for every rule and every `ε` there is noise of density `ε` driven by `X` that makes the configuration independent of the start within `5/ε` steps.
-
-**The groups that resist.** For a countably infinite group `G`:
+**The groups that resist.**
 
 | noise of small density | some rule remembers a bit exactly if |
 |---|---|
 | computed from independent coins at the elements of `G` (a factor of i.i.d.) | `G` is not amenable |
 | driven by mixing actions | `G` does not have the Haagerup property |
-| all stationary noise (of density at most `ε` on each ergodic part) | `G` has Kazhdan's property (T) |
+| all stationary noise, of small density on each ergodic part | `G` has Kazhdan's property (T) |
 
-Compare noise that is independent in space and time: some automaton with positive rates has two invariant measures exactly if `G` is not locally finite, see `some-automaton-remembers-iff-not-locally-finite`. That is a statement about one suitable noise, not about all noise of small density.
+In the last row it is the same to ask for all noise driven by weakly mixing actions. The nearest earlier result for the first row is that of Jonasson and Steif, *Amenability and phase transition in the Ising model* (J. Theoret. Probab. 12 (1999), 549-559): `G` is not amenable exactly if the Ising model on its Cayley graphs has a phase transition at some nonzero field.
 
-**Finite quotients.** For finite connected Cayley graphs of bounded degree and size tending to infinity, with the adversary of `networks-hold-bits-for-ever-or-lose-one-at-once`: for some `ε, r` all graphs of the sequence hold a bit for more than `5/ε` steps exactly if they form an expander family after finitely many are left out, and then they hold it for ever.
+**Theorem behind the table.** Let `𝒞` consist of a single ergodic action, or let it be a class of ergodic actions closed under countable products with the diagonal action.
+1. If every action in `𝒞` is strongly ergodic, then a weighted majority rule on two letters remembers a bit against `𝒞`. It does so for density `1/128`, and at all times the letter at `e` is right with probability at least `63/64`.
+2. If some action `X` in `𝒞` is not strongly ergodic, then for every rule and every `ε` there is noise of density `ε` driven by `X` that makes the whole configuration independent of the start within `5/ε` steps. This also holds for rules that change with time.
+
+So nothing depends on how exactly "remembers" is defined, and a group that resists one of these kinds of noise at all resists it at density `1/128`. In the last row density has to be measured on each ergodic part: with average density, noise can reset one invariant part after the other, over every group.
+
+**Independent noise is a different question.** Some automaton with positive rates has two invariant measures exactly if `G` is not locally finite, see `some-automaton-remembers-iff-not-locally-finite`. That concerns one suitable noise for each group. For one rule against *all* small noise that is independent in space and time we know: no rule if `G` is locally finite; some rule if `G` is not amenable (first
+row) or has an element of infinite order (Gács). For amenable torsion groups that are not locally finite, such as Grigorchuk's, this is open.
+
+**Finite quotients.** For finite connected Cayley graphs of bounded degree and size tending to infinity, with the adversary of `networks-hold-bits-for-ever-or-lose-one-at-once`: for some `ε, r` all graphs of the sequence hold a bit for more than `5/ε` steps exactly if they form an expander family, and then they hold it for ever.
 
 **Known part.** The facts about strong ergodicity are those of Schmidt, of Losert and Rindler, of Connes and Weiss, and of Jolissaint. Percolation has similar tables, with connectivity in place of memory: Benjamini, Lyons, Peres and Schramm for amenability, Glasner and Weiss for (T), Mukherjee and Recke for the Haagerup property and (T)
-(https://arxiv.org/abs/2303.17429). For independent noise there are memories on structures that contain regular trees (McCann and Pippenger, https://arxiv.org/abs/0709.0967), on graphs with enough expansion (De Gaspari, https://arxiv.org/abs/2508.06935), and Toom contours over arbitrary countable groups (Swart, Szabó and Toninelli, https://arxiv.org/abs/2501.09660). Abért and Elek compare strong ergodicity and spectral gap for profinite actions (https://arxiv.org/abs/1005.3188). We found no earlier statement of the theorem or of the table in web searches on 16 December 2026.
+(https://arxiv.org/abs/2303.17429). For independent noise there are memories on structures that contain regular trees (Pippenger and McCann, https://arxiv.org/abs/0709.0967) and on regular trees and graphs with enough expansion (Ding and Huang, https://arxiv.org/abs/2501.16202; De Gaspari, https://arxiv.org/abs/2508.06935). Swart, Szabó and Toninelli develop Toom contours with an
+arbitrary countable group as the lattice (https://arxiv.org/abs/2501.09660). Abért and Elek compare strong ergodicity and spectral gap for profinite actions (https://arxiv.org/abs/1005.3188). We found no earlier statement of the theorem or of the table in web searches on 16 December 2026.
