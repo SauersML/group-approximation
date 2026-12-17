@@ -22,6 +22,8 @@ distinct_from:
 4. **The law is broken by long words.** For all `n`, `q` there is `g in PSL_n(q)` with `l^pr(g^N) >= 1 - 2N/n`. So in the models of item 3 the length of `w^N` tends to `0` for every fixed word `w`, while the largest length of `g^N` over all elements `g` of the
    finite group tends to `1`.
 
+5. **The solvable case is true.** Every finitely generated group of exponent dividing `N` that is approximable by finite solvable groups, with any invariant lengths, is finite. (Definition on `nst-simple-weakly-sofic-groups-are-psl-approximable`.)
+
 **What it is good for.** The restricted Burnside theorem says that finite groups obeying `x^N = 1` are bounded. Its approximate form asks whether a finite group with an invariant distance can obey the law up to small errors on short words, and still imitate
 an infinite group. Item 1 says that for this question all distances reduce to one, the rank.
 

@@ -8,6 +8,7 @@ requires:
   - bounded-exponent-fg-group-residual-has-finite-index
   - restricted-burnside-finiteness
   - nst-weakly-sofic-perfect-groups-psl-conjugacy-models
+  - nst-simple-weakly-sofic-groups-are-psl-approximable
   - projective-rank-psl-ultraproducts-embed-by-adjoint
   - finitely-generated-linear-groups-are-residually-finite
 ---
@@ -27,4 +28,7 @@ The adjoint representation embeds `PSL_n(q_i)` in `GL_(n^2)(F_(q_i))`, so `L` em
 
 **Item 4.** Let `c` be the permutation matrix of a cycle of length `n`, and let `g` be `c` with one entry multiplied by `det(c)^(-1)`, so that `det g = 1`. Then `rk(g - c) <= 1`, and
 `g^N - c^N = sum_(j=0)^(N-1) g^j (g - c) c^(N-1-j)` has rank at most `N`. The permutation `c^N` has `gcd(n,N) <= N` cycles. An eigenvector of a cyclic permutation matrix is determined by one of its coordinates, so for each `lambda` in `F_q` the space `ker(c^N - lambda)` has
-dimension at most `N`. Hence `rk(g^N - lambda) >= n - 2N` for every `lambda`, which is the claim for the image of `g` in `PSL_n(q)`. For a fixed word `w` the length of `w^N` tends to `0` along `U`, because `w^N = 1` in `L`. QED
+dimension at most `N`. Hence `rk(g^N - lambda) >= n - 2N` for every `lambda`, which is the claim for the image of `g` in `PSL_n(q)`. For a fixed word `w` the length of `w^N` tends to `0` along `U`, because `w^N = 1` in `L`.
+
+**Item 5.** Let `G` be finitely generated, of exponent dividing `N` and approximable by finite solvable groups. Its finite residual `K` has finite index, so it is finitely generated, and it is perfect. Restricting the maps shows that `K` is approximable by finite solvable groups too.
+By Theorem 1 of Nikolov, Schneider and Thom, as stated on `nst-simple-weakly-sofic-groups-are-psl-approximable`, a nontrivial finitely generated perfect group is not. So `K` is trivial and `G` is finite. QED
