@@ -44,10 +44,9 @@ and an element of the group has only a bounded number of lamps at every level. S
 elements conjugate?". And a contracting group can compute, so the first question can be undecidable.
 
 1. *A function that halts or not.* Fix `P > 1` and a number `u(r)` for every residue `r` modulo `P`, such that `P` divides
-   `u(r) r`. Let `next(n) = u(n mod P) n / P`, and say that `n` halts if the iteration comes to a number with `u = 0`. For a
-   suitable `u` no algorithm decides which `n` halt. Every primitive recursive
-   function gets a small program with registers; its state is a product of powers of primes, and every step multiplies by a
-   fraction.
+   `u(r) r`. Write `u(n)` for `u(n mod P)`, let `next(n) = u(n) n / P`, and say that `n` halts if the iteration comes to a
+   number with `u = 0`. For a suitable `u` no algorithm decides which `n` halt. Every primitive recursive function gets a
+   small program with registers; its state is a product of powers of primes, and every step multiplies by a fraction.
 2. *Two gates that compute.* A gate changes the first letter of a word, and then either does the same behind this letter or
    stops. For every such `u` there are two gates `q` and `x` such that `(q xⁿ)^(3 + u(n))` fixes the letter `o` and acts behind
    it like `q x^next(n)`, if `u(n) > 0`, and `(q xⁿ)³` fixes `o` and does nothing behind it, if `u(n) = 0`. So the orbit of
@@ -61,28 +60,31 @@ elements conjugate?". And a contracting group can compute, so the first question
 
 **Conjugacy** is solvable in Grigorchuk's group (Y. G. Leonov, 1998; A. V. Rozhkov, 1998) and in classes of branch groups (J.
 S. Wilson and P. A. Zalesskii, 1997; Grigorchuk and Wilson, 2000). I. Bondarenko, N. Bondarenko, S. Sidki and F. Zapata
-([2013](https://arxiv.org/abs/1011.2227)) decide conjugacy in the group of all bounded automorphisms of the tree (Theorem 4)
-and, for contracting automorphisms with finite orbit-signalizers, in the group of all automorphisms (Theorem 3). Inside a
-given subgroup this is another question, as D. Kahrobaei, A. Malik and D. Savchuk point out
+([2013](https://arxiv.org/abs/1011.2227)) decide conjugacy in the group of all bounded automorphisms of the tree (Theorem 4).
+For finite-state automorphisms with finite orbit-signalizers they give a criterion for conjugacy in the group of all
+automorphisms (Theorem 2), and for contracting ones a finite-state conjugator is then enough (Theorem 3). Inside a given
+subgroup this is another question, as D. Kahrobaei, A. Malik and D. Savchuk point out
 ([2024](https://arxiv.org/abs/2408.14355), page 4). A. Bishop and E. Schesler ([2025](https://arxiv.org/abs/2509.12161))
 constructed a finitely generated branch group with solvable word problem and unsolvable conjugacy problem.
 
 **The machine.** L. Bartholdi and I. Mitrofanov ([arXiv 2017](https://arxiv.org/abs/1710.10109), printed 2020) proved: no
 algorithm finds, for a given contracting automaton group, the order of an element or the size of the orbit of a word `aaa...`
-(Theorem 3.4). That a contracting group can simulate a machine, such that an orbit is finite if and only if the machine
-stops, is their idea. From their theorems it is about a page to the answer. The two gates used here are a different machine.
-The functions of step 1 are due to J. H. Conway (*Unpredictable iterations*, 1972; *FRACTRAN*, 1987), a fixed universal one
-to F. Kaščák (1992), and programs with registers to M. Minsky (1961).
+(Theorem 3.4), and there is one automaton group with elements `s`, `t` such that no algorithm decides from `n` whether `s tⁿ`
+has finite order (Theorem B2). The idea that a contracting group simulates a machine, with its counters in the exponents and
+a finite orbit exactly if it stops, is theirs. With their theorems and the lamps below, the answer is about a page away; we
+did not find it in print. The two gates used here are a different machine. The functions of step 1 are due to J. H. Conway
+(*Unpredictable iterations*, 1972; *FRACTRAN*, 1987), and programs with registers to M. Minsky (1961).
 
 **The lamps.** J. Matthews (1966) studied conjugacy in wreath products. If the lamps do not commute, it depends on whether
 orbits are finite; S. Luder ([2026](https://arxiv.org/abs/2607.12411)) calls this the orbit order problem. Wreath products
-with lamps from a finite abelian group at the orbit of an infinite word are self-similar by Bartholdi and Sidki
-([2018](https://arxiv.org/abs/1805.04732)), and under some conditions contracting by M. R. Almeida, A. C. Dantas and A. S. de
-Oliveira-Tosti ([2026](https://arxiv.org/abs/2609.01868), Theorem C). To reach a smaller set of places by a commutator is a
-known trick, used for example by Bartholdi ([2003](https://arxiv.org/abs/math/0210471)). That even permutations are
-commutators is a theorem of O. Ore (1951).
+with commuting lamps at the orbit of an infinite word were studied by Bartholdi and Sidki
+([2018](https://arxiv.org/abs/1805.04732)) and by M. R. Almeida, A. C. Dantas and A. S. de Oliveira-Tosti
+([2026](https://arxiv.org/abs/2609.01868)). To reach a smaller set of places by a commutator is a known trick, used for
+example by Bartholdi ([2003](https://arxiv.org/abs/math/0210471)). That even permutations are commutators is a theorem of O.
+Ore (1951).
 
-**Contracting groups** are due to V. Nekrashevych, whose definition is used here, and go back to Grigorchuk.
+**Contracting groups** are due to V. Nekrashevych, whose definition is used here ([2010](https://arxiv.org/abs/0802.2554),
+Definition 4.2), and go back to Grigorchuk. That they contain no free groups of rank two is Theorem 4.2 of the same paper.
 
 **Added here** are the lamps along the whole ray, in place of one lamp at its end, which keep the group contracting; the two
 gates; and so the answer. We did not open the works cited without a link. We claim no approval by anybody cited

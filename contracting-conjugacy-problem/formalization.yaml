@@ -122,16 +122,19 @@ sources:
     year: "2017"
     type: paper
     id: https://arxiv.org/abs/1710.10109
-    location: "Theorem 3.4, page 14 (Theorem C of the introduction)"
+    location: "Theorem 3.4, page 14; Theorem B2, page 2; Section 1.3, page 3"
     relationship: background
     note: >-
       No algorithm finds, for a given contracting automaton group, the order of an
-      element or the size of the orbit of a word aaa... . Groups Geom. Dyn. 14 (2020),
-      705-728; read on arXiv.
-      That a contracting group can simulate a machine, such that an orbit is finite if
-      and only if the machine stops, is the idea of this paper. From its theorems it is about a
-      page to the answer. The two automorphisms used here are different ones, and
-      the Lean proof does not use the paper.
+      element or the size of the orbit of a word aaa... (Theorem 3.4). There is
+      one automaton group with states s, t such that the set of all n for which s
+      t^n has finite order is not recursive (Theorem B2); this is the model for
+      the second theorem here. The idea that a contracting group simulates a
+      machine, with its counters in the exponents (Section 1.3) and a finite orbit
+      exactly if it stops, is of this paper. With its theorems and the lamps the
+      answer is about a page away; we did not find it in print. The two
+      automorphisms used here are different ones, and the Lean proof does not use
+      the paper. Groups Geom. Dyn. 14 (2020), 705-728; read on arXiv.
 
   - title: Free subgroups in groups acting on rooted trees
     authors: [Volodymyr Nekrashevych]
@@ -151,11 +154,12 @@ sources:
     id: https://arxiv.org/abs/1011.2227
     relationship: background
     note: >-
-      Conjugacy in the group of all bounded automorphisms of the tree (Theorem 4),
-      and, for contracting automorphisms with finite orbit-signalizers, in the group
-      of all automorphisms or of all finite-state ones (Theorem 3). Here the conjugator has to lie in the
-      given group. Groups Geom. Dyn. 7 (2013), 323-355; read on arXiv. Not used in
-      the proof.
+      Decides conjugacy in the group of all bounded automorphisms of the tree
+      (Theorem 4). For finite-state automorphisms with finite orbit-signalizers it
+      gives a criterion for conjugacy in the group of all automorphisms (Theorem
+      2), and for contracting ones a finite-state conjugator is then enough
+      (Theorem 3). Here the conjugator has to lie in the given group. Groups Geom.
+      Dyn. 7 (2013), 323-355; read on arXiv, version 2. Not used in the proof.
 
   - title: Contracting Self-similar Groups in Group-Based Cryptography
     authors: [Delaram Kahrobaei, Arsalan Akram Malik, Dmytro Savchuk]
@@ -298,7 +302,8 @@ alignment:
       module: ContractingConjugacyProblem.Challenge
       status: "proved; compiled under Lean 4.37.0 (commit 62a28c7a0, run 49957732856)"
       note: >-
-        Four fixed elements and one number n as the input.
+        Four fixed elements and one number n as the input. The form is that of
+        Theorem B2 of arXiv:1710.10109, which is on finite order.
     - source: "Well known; see the introduction of arXiv:1710.10109"
       lean: ContractingConjugacyProblem.computablePred_wordValue_eq_one
       module: ContractingConjugacyProblem.Challenge
@@ -310,14 +315,15 @@ alignment:
 acknowledgements: >-
   The question was asked by V. Nekrashevych in talks, printed by Z. Šunić and E.
   Ventura, and asked again by L. Bartholdi. Contracting groups are due to V.
-  Nekrashevych, whose definition is used here, and go back to R. I. Grigorchuk. That a
-  contracting group can simulate a machine is an idea of L. Bartholdi and I.
-  Mitrofanov. The iteration that halts or not is due to J. H. Conway (Unpredictable
-  iterations, 1972; FRACTRAN, 1987), a fixed universal one to F. Kaščák (Small
-  universal one-state linear operator algorithm, 1992), programs with registers to M.
-  Minsky (1961). That conjugacy in wreath products can depend on whether an orbit is
-  finite is stated by S. Luder, who starts from J. Matthews (1966). That even permutations are
-  commutators is a theorem of O. Ore (Proc. Amer. Math. Soc. 2 (1951), 307-314). The
-  works of Conway, Kaščák, Minsky, Matthews and Ore were not opened; they are cited as
-  others quote them. Built on Lean 4 and Mathlib, with the work of all their contributors. We claim
-  no approval by anybody cited here.
+  Nekrashevych, whose definition is used here, and go back to R. I. Grigorchuk.
+  That a contracting group can simulate a machine is an idea of L. Bartholdi and
+  I. Mitrofanov. The iteration that halts or not is due to J. H. Conway
+  (Unpredictable iterations, 1972; FRACTRAN, 1987), a fixed universal one to F.
+  Kaščák (Small universal one-state linear operator algorithm, 1992; known to us
+  only from the wiki of the Busy Beaver Challenge), programs with registers to M.
+  Minsky (1961). That conjugacy in wreath products can depend on whether an orbit
+  is finite is stated by S. Luder, who starts from J. Matthews (1966). That even
+  permutations are commutators is a theorem of O. Ore (Proc. Amer. Math. Soc. 2
+  (1951), 307-314). The works of Conway, Kaščák, Minsky, Matthews and Ore were not
+  opened; they are cited as others quote them. Built on Lean 4 and Mathlib, with
+  the work of all their contributors. We claim no approval by anybody cited here.
