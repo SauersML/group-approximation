@@ -2,7 +2,6 @@ import GroupApproximation
 import GroupApproximation.Computability.MFRadicalComputer
 import Audit.Scan
 import Lean.Elab.Command
-import Lean.Util.CollectAxioms
 
 /-!
 # Kernel audit of the headline theorems
@@ -893,19 +892,6 @@ def projectDeclarations (env : Environment) : Array Name :=
   env.constants.fold (init := #[]) fun acc n _ =>
     if (`GroupApproximation).isPrefixOf n then acc.push n else acc
 
-/-- The union of the transitive axiom closures of `roots`. -/
-def axiomClosure (roots : Array Name) : CommandElabM (Array Name) := do
-  let mut result := #[]
-  for n in roots do
-    let axioms ← collectAxioms n
-    for a in axioms do
-      unless result.contains a do
-        result := result.push a
-  return result
-
-def disallowed (axioms : Array Name) : Array Name :=
-  axioms.filter fun a => !allowedAxioms.contains a
-
 run_cmd do
   let env ← getEnv
 
@@ -919,22 +905,17 @@ route its universal sentence through a named closed proposition"
   for n in headlineTheorems do
     unless env.contains n do
       throwError "audit target `{n}` does not exist in the environment"
-    let axioms ← collectAxioms n
-    let bad := disallowed axioms
-    unless bad.isEmpty do
-      throwError "`{n}` depends on disallowed axioms: {bad.toList}"
-    logInfo m!"{n} depends on: {axioms.toList}"
 
   let decls := projectDeclarations env
   if decls.size < 100 then
     throwError "only {decls.size} declarations found in the `GroupApproximation` \
 namespace; the audit is not seeing the library"
-  let axioms ← axiomClosure decls
-  let bad := disallowed axioms
-  unless bad.isEmpty do
-    throwError "the `GroupApproximation` namespace depends on disallowed \
-axioms: {bad.toList}"
-  logInfo m!"audited {decls.size} declarations; no disallowed axioms"
+  let found := Audit.axiomScan env (headlineTheorems.toArray ++ decls) allowedAxioms
+  unless found.isEmpty do
+    let places := found.toList.map fun f => s!"{f.decl}, {f.detail}"
+    throwError "the library depends on disallowed axioms: {places}"
+  logInfo m!"audited {decls.size} declarations and the {headlineTheorems.length} \
+headline theorems; no disallowed axioms"
 
 /-! ## 2b. Route guards: printed-route proofs must stay printed-route
 
@@ -1071,25 +1052,17 @@ def routeGuards : List (Name × Name) :=
     (`GroupApproximation.KazhdanAsymptoticCommutant.manuscriptKazhdanTransport,
      `GroupApproximation.ProperProjectionCompression.unitary_conjugate_eq_of_absorbs) ]
 
-/-- Does the dependency closure of `root` contain `target`?  A depth-first
-walk over `ConstantInfo.getUsedConstantsAsSet`, which visits types and proof
-terms alike -- the same reachability the kernel's axiom collector uses. -/
-partial def closureContainsGo (env : Environment) (target : Name)
-    (visited : NameSet) : List Name → Bool
-  | [] => false
-  | n :: rest =>
-    if n == target then true
-    else if visited.contains n then closureContainsGo env target visited rest
-    else
-      let visited := visited.insert n
-      match env.find? n with
-      | some ci =>
-          closureContainsGo env target visited
-            (ci.getUsedConstantsAsSet.toList ++ rest)
-      | none => closureContainsGo env target visited rest
+/-- The names that were compiled in this library.  Nothing that was compiled
+before it can mention one of its names, so a walk that looks for such a name
+need not go into Mathlib. -/
+def ours (env : Environment) (names : List Name) : Array Name :=
+  (names.filter (Audit.inCorpusModule env `GroupApproximation)).toArray
 
-def closureContains (env : Environment) (root target : Name) : Bool :=
-  closureContainsGo env target {} [root]
+/-- Everything of this library in the dependency closure of `root`.  The walk
+visits types and proof terms alike -- the same reachability the kernel's axiom
+collector uses. -/
+def dependencies (env : Environment) (root : Name) : Std.HashSet Name :=
+  Audit.reach env (fun ci => ours env ci.getUsedConstantsAsSet.toList) #[root]
 
 run_cmd do
   let env ← getEnv
@@ -1100,7 +1073,10 @@ environment"
     unless env.contains required do
       throwError "route guard: required dependency `{required}` does not \
 exist in the environment"
-    unless closureContains env endpoint required do
+    unless Audit.inCorpusModule env `GroupApproximation required do
+      throwError "route guard: `{required}` is not from this library, and the \
+walk only sees names that are"
+    unless (dependencies env endpoint).contains required do
       throwError "route guard: `{endpoint}` no longer depends on \
 `{required}`.  Its statement may be unchanged, but the proof no longer \
 travels the printed route the ledger records for it; restore the route, or \
@@ -1257,29 +1233,21 @@ def literaturePackages : List Name :=
    -- Adian--Rabin, as reduction data for the C*-recognition consequences.
    ``CStarRecognitionConsequences.GroupCStarAdianRabinReductions]
 
-/-- Every constant reachable from `seeds`, unfolding through the type *and*
-the value of everything it meets.  Same reachability as `closureContainsGo`;
-what differs is where the quarantine seeds it -- see `statementConstants`. -/
-partial def reachableFrom (env : Environment) (visited : NameSet) :
-    List Name → NameSet
-  | [] => visited
-  | n :: rest =>
-    if visited.contains n then reachableFrom env visited rest
-    else
-      let visited := visited.insert n
-      match env.find? n with
-      | some ci =>
-          -- A structure's own `ConstantInfo` mentions only the constants of
-          -- its *sort*, so a package reached only through a field would be
-          -- invisible without this: the fields live in the constructor's
-          -- type.  `MainTheoremData D` names `FournierFacioDefectData` this
-          -- way and no other.
-          let ctors := match ci with
-            | .inductInfo iv => iv.ctors
-            | _ => []
-          reachableFrom env visited
-            (ci.getUsedConstantsAsSet.toList ++ ctors ++ rest)
-      | none => reachableFrom env visited rest
+/-- Everything of this library that can be reached from `seeds`, unfolding through
+the type *and* the value of everything it meets.  Same reachability as
+`dependencies`; what differs is where the quarantine seeds it -- see
+`statementConstants`. -/
+def reachableFrom (env : Environment) (seeds : List Name) : Std.HashSet Name :=
+  Audit.reach env (seeds := seeds.toArray) fun ci =>
+    -- A structure's own `ConstantInfo` mentions only the constants of
+    -- its *sort*, so a package reached only through a field would be
+    -- invisible without this: the fields live in the constructor's
+    -- type.  `MainTheoremData D` names `FournierFacioDefectData` this
+    -- way and no other.
+    let ctors := match ci with
+      | .inductInfo iv => iv.ctors
+      | _ => []
+    ours env (ci.getUsedConstantsAsSet.toList ++ ctors)
 
 /-- The constants of a declaration's **type**, which is where the quarantine
 walk starts.  Seeding at the declaration itself would drag in its proof term,
@@ -1298,6 +1266,9 @@ run_cmd do
 environment.  A quarantine roster cannot outlive the name it quarantines: \
 either restore the package, or delete this line together with whatever \
 replaced it"
+    unless Audit.inCorpusModule env `GroupApproximation pkg do
+      throwError "literature quarantine: `{pkg}` is not from this library, and \
+the walk only sees names that are"
   let roots := headlineTheorems ++ zeroInputEndpoints
   for r in roots do
     unless env.contains r do
@@ -1308,11 +1279,11 @@ exist in the environment"
   -- for each result only serves to name the guilty ones, so it waits for a
   -- hit.  With about 300 results and a library of this size, walking for each
   -- of them every time does not finish.
-  let together := reachableFrom env {} (roots.flatMap (statementConstants env))
+  let together := reachableFrom env (roots.flatMap (statementConstants env))
   let mut breaches : Array String := #[]
   unless (literaturePackages.filter (fun p => together.contains p)).isEmpty do
     for r in roots do
-      let reachable := reachableFrom env {} (statementConstants env r)
+      let reachable := reachableFrom env (statementConstants env r)
       let hits := literaturePackages.filter (fun p => reachable.contains p)
       unless hits.isEmpty do
         breaches := breaches.push s!"{r} states: {hits}"

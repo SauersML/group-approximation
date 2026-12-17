@@ -77,8 +77,8 @@ declarations escape the audit. -/
 def inCorpusModule (env : Environment) (moduleRoot : Name) (n : Name) : Bool :=
   match env.getModuleIdxFor? n with
   | some idx =>
-      match env.header.moduleNames[idx.toNat]? with
-      | some m => m.getRoot == moduleRoot
+      match env.header.modules[idx.toNat]? with
+      | some m => m.module.getRoot == moduleRoot
       | none => false
   | none => false
 
@@ -117,58 +117,71 @@ def valueOf? : ConstantInfo → Option Expr
 
 /-! ## AXIOM -/
 
-/-- Axiom-closure traversal state. -/
-structure AxiomState where
-  visited : NameSet := {}
-  axioms : Array Name := #[]
+/-- The constants that a declaration rests on: those of its type and of its value
+or proof, and for an inductive type its constructors. -/
+def uses (ci : ConstantInfo) : Array Name :=
+  let inType := ci.type.getUsedConstants
+  let inAll := match valueOf? ci with
+    | some v => inType ++ v.getUsedConstants
+    | none => inType
+  match ci with
+  | .inductInfo v => inAll ++ v.ctors.toArray
+  | _ => inAll
 
-/-- Walk the transitive closure of `c` through the environment, accumulating
-axioms.
+/-- Everything that can be reached from `seeds`, when each constant leads on to
+`next` of it.
 
-Written out rather than calling `Lean.CollectAxioms.collect`, which this
-toolchain's module system does not export to downstream code -- the public
-`Lean.collectAxioms` wrapper is exported, but it allocates a fresh visited set
-per call, and the whole point here is to sweep thousands of roots against ONE
-shared set.  Per-root closures over a corpus this size are quadratic and do not
-finish. -/
-partial def collectFrom (env : Environment) (c : Name) : StateM AxiomState Unit := do
-  unless (← get).visited.contains c do
-    modify fun s => { s with visited := s.visited.insert c }
-    match env.find? c with
-    | some (.axiomInfo v) =>
-        modify fun s => { s with axioms := s.axioms.push c }
-        v.type.getUsedConstants.forM (collectFrom env)
-    | some ci =>
-        ci.type.getUsedConstants.forM (collectFrom env)
-        if let some val := valueOf? ci then
-          val.getUsedConstants.forM (collectFrom env)
-        if let .inductInfo v := ci then
-          v.ctors.forM (collectFrom env)
-    | none => pure ()
+One walk for all seeds together.  A walk of its own for each declaration goes
+through Mathlib again every time, and with a library of this size that does not
+finish.  A constant is marked when it is put on the pile, so it lies there at
+most once and the pile stays smaller than the environment. -/
+def reach (env : Environment) (next : ConstantInfo → Array Name)
+    (seeds : Array Name) : Std.HashSet Name := Id.run do
+  let mut seen : Std.HashSet Name := {}
+  let mut pile : Array Name := #[]
+  for n in seeds do
+    unless seen.contains n do
+      seen := seen.insert n
+      pile := pile.push n
+  while !pile.isEmpty do
+    let top := pile.back!
+    pile := pile.pop
+    if let some ci := env.find? top then
+      for n in next ci do
+        unless seen.contains n do
+          seen := seen.insert n
+          pile := pile.push n
+  return seen
 
-/-- Axioms reachable from `roots`, sharing one visited set so the sweep over
-the whole corpus stays a single traversal. -/
+/-- The axioms among the constants of `seen`. -/
+def axiomsAmong (env : Environment) (seen : Std.HashSet Name) : Array Name :=
+  seen.fold (init := #[]) fun acc n =>
+    match env.find? n with
+    | some (.axiomInfo _) => acc.push n
+    | _ => acc
+
+/-- Axioms reachable from `roots`, through types and proof terms alike. -/
 def axiomClosure (env : Environment) (roots : Array Name) : Array Name :=
-  (((roots.forM (collectFrom env)).run {}).2).axioms
+  axiomsAmong env (reach env uses roots)
 
-/-- Corpus declarations that reach `target`, capped: the point is to name a
-place to start reading, not to enumerate every debtor. -/
-def debtorsOf (env : Environment) (names : Array Name) (target : Name)
-    (cap : Nat := 5) : Array Name := Id.run do
-  let mut out := #[]
-  for n in names do
-    if out.size ≥ cap then break
-    if (axiomClosure env #[n]).contains target then out := out.push n
-  return out
+/-- Members of `seen` that use `target` themselves, capped: the point is to name
+a place to start reading, not to enumerate every debtor. -/
+def usersOf (env : Environment) (seen : Std.HashSet Name) (target : Name)
+    (cap : Nat := 5) : Array Name :=
+  seen.fold (init := #[]) fun acc n =>
+    if acc.size < cap && ((env.find? n).map uses |>.getD #[]).contains target then
+      acc.push n
+    else acc
 
 def axiomScan (env : Environment) (names : Array Name) (allowed : List Name) :
     Array Finding := Id.run do
-  let bad := (axiomClosure env names).filter fun a => !allowed.contains a
+  let seen := reach env uses names
   let mut out := #[]
-  for a in bad do
-    out := out.push
-      { tag := "AXIOM", decl := a,
-        detail := s!"reached from {(debtorsOf env names a).toList}" }
+  for a in axiomsAmong env seen do
+    unless allowed.contains a do
+      out := out.push
+        { tag := "AXIOM", decl := a,
+          detail := s!"used by {(usersOf env seen a).toList}" }
   return out
 
 /-! ## Shared expression classifiers -/

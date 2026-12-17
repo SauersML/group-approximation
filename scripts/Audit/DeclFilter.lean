@@ -89,8 +89,8 @@ def isGeneratedP13ResidualCoordinate (env : Environment) (n : Name) : Bool :=
   if !generatedName then false else
     match env.getModuleIdxFor? n with
     | some idx =>
-        match env.header.moduleNames[idx.toNat]? with
-        | some m => m.toString.startsWith
+        match env.header.modules[idx.toNat]? with
+        | some m => m.module.toString.startsWith
             "GroupApproximation.Sofic.LiteralP13HodgeResidual"
         | none => false
     | none => false

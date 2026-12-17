@@ -764,12 +764,22 @@ jobs:
       - name: Kernel audit [outcome masked -- read the verdict]
         id: kernel-audit
         continue-on-error: true
-        # Line by line, with the memory once a minute: if the machine kills this
-        # step, the log says how far it came and whether memory was the reason.
+        # If the machine runs out of memory, the whole log of the job is lost with
+        # it.  So the memory is watched, and the audit ends before that happens.
         run: |
-          (while sleep 60; do free -m | awk 'NR == 2 { print "memory in use:", $3, "MB, still available:", $7, "MB" }'; done) &
+          export LEAN_PATH="$(lake env printenv LEAN_PATH)"
+          stdbuf -oL lean scripts/Audit.lean &
+          audit=$!
+          (while sleep 60; do
+             left=$(awk '/MemAvailable/ { print int($2 / 1024) }' /proc/meminfo)
+             echo "$(date +%T) memory left: $left MB"
+             if [ "$left" -lt 500 ]; then
+               echo "::error::the kernel audit needs more memory than this machine has"
+               kill "$audit"
+             fi
+           done) &
           watch=$! code=0
-          stdbuf -oL lake env lean scripts/Audit.lean || code=$?
+          wait "$audit" || code=$?
           kill "$watch" || true
           exit "$code"
 

@@ -66,7 +66,7 @@ def libRoot : Name := `GroupApproximation
 /-- The module a constant was declared in, if it came from an import. -/
 def moduleOf? (env : Environment) (n : Name) : Option Name :=
   match env.getModuleIdxFor? n with
-  | some idx => env.header.moduleNames[idx.toNat]?
+  | some idx => env.header.modules[idx.toNat]?.map (·.module)
   | none => none
 
 /-- Was `n` declared in this development? -/
