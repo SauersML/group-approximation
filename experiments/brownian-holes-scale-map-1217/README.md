@@ -24,4 +24,19 @@ A second control: for `v = 0` the curve must not touch the paths at all, and the
 
 **Files.** `cop.c`: contact numbers by maximum flow, strand counts, and the iteration. `run.sh R SAMPLES FLOWSAMPLES CHARGE` does everything.
 
-**Results.** None yet.
+## Results (17 December 2026, `run.sh 1600 60 300 0` and `run.sh 1600 60 300 1`)
+
+**The iteration got stuck. It says nothing about the question.**
+
+- *Trace alone.* For every start `v = 0, 2, 4, 8, 16, 32, 64` and every cut-off the iteration rose to the same values. With the start "raw" they are about
+
+  | N | 1 | 2 | 3 | 4 | 5 | 6 | 8 |
+  |---|---|---|---|---|---|---|---|
+  | end of the iteration | .39 | .58 | .74 | .86 | .90 | .94 | .97 |
+  | measured `P(V > 0)` | .35 | .59 | .69 | .81 | .86 | .90 | .96 |
+
+  With "safe" they are higher. The second row is the chance that no closed curve avoids the paths altogether. So a circuit of these boxes gains nothing from the contacts it is allowed to make: the boxes are too poor.
+- *With a loop soup of charge 1.* From every start the iteration rose to 1 for all `N`. This is what we expect if the answer is "no" there.
+- *With `v = 0`* the iteration stayed near its start, as it should.
+
+What a better try would need: boxes that follow the paths, or many more sizes and positions; weighted sampling of the rare boxes with many strands; finer grids. The work was stopped here, and larger runs were not made.
