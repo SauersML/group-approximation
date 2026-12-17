@@ -151,7 +151,8 @@ theorem isWeakEq_completeMap_oneObject_iff :
     refine isWeakEq_of_bijective _ fun L => ⟨fun x y _ => funext fun i : Fin 0 => i.elim0, ?_⟩
     rintro ⟨t, ht⟩
     obtain ⟨h1, h2⟩ := (mem_invertibles_oneObject_iff L t).1 ht
-    refine ⟨(fun i => i.elim0 : Fin 0 → A), Subtype.ext ((hc _).trans (funext fun i : Fin 3 => ?_))⟩
+    refine ⟨(fun i => i.elim0 : Fin 0 → A),
+      Subtype.ext ((hc (fun i => i.elim0 : Fin 0 → A)).trans (funext fun i : Fin 3 => ?_))⟩
     match i with
     | 0 => exact (hA _ _ h1).symm
     | 1 => exact (hA _ _ h2).symm
