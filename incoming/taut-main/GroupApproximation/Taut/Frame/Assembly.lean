@@ -91,11 +91,13 @@ theorem isGivenByIsometries_of_pieces (hspace : HypSpaceExists K n)
     (fun i => (hX i).measure_ne_top) (fun i => (hX i).existsUnique.mono fun ω hω => hω.exists)
     hD.measurableSet (vol_ne_top 𝓗 hD.isCompact_closure)
     (ae_of_all _ fun y => (hD.existsUnique y).exists) hΦm
-    (fun i γ => by rw [hν]; exact hΦe i γ) (fun i => by rw [hν]; exact hΦa i) hSm hSc hSe hSi
+    (fun i γ => by have h := hΦe i γ; rw [← hν] at h; exact h)
+    (fun i => by have h := hΦa i; rw [← hν] at h; exact h) hSm hSc hSe hSi
     (fun i j Q hQ hQc hQe hQi => hdegree hn 𝓗 h𝓗 Γ hΓ hO Ω m hc he X D hX hD i j Q hQ
       (ae_of_all _ fun ω => (hQc ω).locallyLipschitz) hQe hQi)
   refine ⟨fun ω => toIsometryEquiv h𝓗 (Θ ω) (hΘ ω).1 (hΘ ω).2, fun y => ?_, fun a b => ?_⟩
-  · exact chart.continuous.measurable.comp (hΘm (chart.symm y))
+  · change Measurable fun ω => (chart (Θ ω (chart.symm y)) : Hyp K n)
+    exact chart.continuous.measurable.comp (hΘm (chart.symm y))
   · filter_upwards [hΘe (a, b)] with ω hω y
     have h1 : chart.symm (a • y) = a • (chart.symm y : V K n) :=
       (congrArg (fun z : Hyp K n => chart.symm ((a : hypGroup K n) • z))
