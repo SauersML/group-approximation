@@ -98,6 +98,7 @@ jobs:
           lake exe cache get "${modules[@]}"
 
       - name: Build
+        id: build
         run: |
           set -o pipefail
           lake build 2>&1 | tee "$RUNNER_TEMP/build.log"
@@ -110,7 +111,7 @@ jobs:
       # order of the imports, also on top of files with errors. A failed proof counts as `sorry` there, so one log shows
       # the errors of all files and not only of the first layer. The job stays red.
       - name: Show the errors of all files at once
-        if: ${{ failure() && needs.pick.outputs.mode == 'library' }}
+        if: ${{ failure() && steps.build.outcome == 'failure' }}
         timeout-minutes: 60
         run: |
           cat > "$RUNNER_TEMP/Deep.lean" <<'LEAN'
