@@ -1,0 +1,74 @@
+/-
+Copyright (c) 2026 Sauers. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+module
+
+public import Mathlib
+
+/-!
+# Spaces whose homotopy groups in degree at least two vanish
+
+`HigherHomotopyTrivial X` says that `π_k(X, x)` has one element for all `k ≥ 2` and all `x`.  A
+space is aspherical if it is connected and has this property.
+
+Mathlib defines the homotopy groups by maps of the cube `N → I` that send the boundary to the base
+point.
+
+* `subsingleton_homotopyGroup_iff`: a homotopy group has one element exactly if every such map is
+  null-homotopic relative to the boundary.
+* `homotopicRel_mk`: a homotopy relative to a subset, given as a function on the product.
+-/
+
+@[expose] public section
+
+-- Several terms are compared after unfolding definitions in their types.
+set_option backward.isDefEq.respectTransparency.types false
+
+namespace AsphericalHopfQuestion.Aspherical
+
+open scoped unitInterval
+
+noncomputable section
+
+variable {N : Type*} {E X : Type*} [TopologicalSpace E] [TopologicalSpace X]
+
+/-! ## When a homotopy group has one element -/
+
+/-- A homotopy group has one element if and only if every map of the cube is null-homotopic. -/
+theorem subsingleton_homotopyGroup_iff {x : X} : Subsingleton (HomotopyGroup N X x) ↔
+    ∀ f : GenLoop N X x, GenLoop.Homotopic f GenLoop.const := by
+  constructor
+  · intro h f
+    have e : ∀ a b : HomotopyGroup N X x, a = b := fun a b ↦ Subsingleton.elim a b
+    exact Quotient.exact (s := GenLoop.Homotopic.setoid N x)
+      (e (Quotient.mk (GenLoop.Homotopic.setoid N x) f)
+        (Quotient.mk (GenLoop.Homotopic.setoid N x) GenLoop.const))
+  · intro h
+    refine ⟨?_⟩
+    rintro ⟨f⟩ ⟨g⟩
+    exact Quotient.sound (s := GenLoop.Homotopic.setoid N x) ((h f).trans (h g).symm)
+
+/-- To give a homotopy relative to `S`, as a function on the product. -/
+theorem homotopicRel_mk {A Y : Type*} [TopologicalSpace A] [TopologicalSpace Y] {f₀ f₁ : C(A, Y)}
+    {S : Set A} (K : I × A → Y) (hK : Continuous K) (h0 : ∀ a, K (0, a) = f₀ a)
+    (h1 : ∀ a, K (1, a) = f₁ a) (hS : ∀ t, ∀ a ∈ S, K (t, a) = f₀ a) : f₀.HomotopicRel f₁ S :=
+  ⟨{  toFun := K
+      continuous_toFun := hK
+      map_zero_left := h0
+      map_one_left := h1
+      prop' := hS }⟩
+
+/-! ## The statements about all degrees -/
+
+/-- The homotopy groups in degree at least two vanish, for every base point. -/
+def HigherHomotopyTrivial (X : Type*) [TopologicalSpace X] : Prop :=
+  ∀ k : ℕ, 2 ≤ k → ∀ x : X, Subsingleton (HomotopyGroup.Pi k X x)
+
+namespace HigherHomotopyTrivial
+
+end HigherHomotopyTrivial
+
+end
+
+end AsphericalHopfQuestion.Aspherical

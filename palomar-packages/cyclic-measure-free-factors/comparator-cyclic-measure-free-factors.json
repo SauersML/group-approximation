@@ -1,0 +1,13 @@
+{
+  "challenge_module": "CyclicMeasureFreeFactors.Challenge",
+  "solution_module": "CyclicMeasureFreeFactors.Solution",
+  "theorem_names": [
+    "CyclicMeasureFreeFactors.bridsonTweedaleWilton",
+    "CyclicMeasureFreeFactors.isMeasureFreeFactor_zpowers_iff"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

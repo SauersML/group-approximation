@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
+public import LightRoadNetworks.Nets
 
 /-!
 # Few places see two far points of a finite set
@@ -31,10 +32,6 @@ namespace LightRoadNetworks
 section Pack
 
 variable {E : Type*} [MetricSpace E]
-
-/-- Different points of `S` have distance at least `r`. -/
-def Sep (S : Finset E) (r : ℝ) : Prop :=
-  ∀ x ∈ S, ∀ y ∈ S, x ≠ y → r ≤ dist x y
 
 open Classical in
 /-- The largest number of points of `X` with mutual distances at least `r`. -/
@@ -154,7 +151,8 @@ theorem card_add_pack_le {X G : Finset E} {R D L : ℝ} (hD : 0 < D) (hR : 0 ≤
       obtain ⟨q', hq', i', h3⟩ := hTmem y hy
       rw [← h2, ← h3]
       refine h1 q hq i q' hq' i' fun e => hne ?_
-      rw [← h2, ← h3, congrArg Prod.fst e, congrArg Prod.snd e]
+      obtain ⟨e₁, e₂⟩ := Prod.mk.inj e
+      rw [← h2, ← h3, e₁, e₂]
   have hsub : S₁ ∪ T ⊆ X := by
     refine Finset.union_subset (hS₁S.trans hSX) fun x hx => ?_
     obtain ⟨q, hq, i, h2⟩ := hTmem x hx
@@ -179,47 +177,12 @@ theorem sum_range_le_add (f : ℕ → ℕ) (N : ℕ) (hf : ∀ k, f k ≤ N) (n 
       Finset.sum_congr rfl fun k _ => congrArg f (by omega)
     have h4 := hf (0 + b)
     have h5 : (b + 1) * N = b * N + N := by ring
-    simp only at h1 h2
     rw [h3] at h2
     omega
 
 section Places
 
 variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-
-/-- A ball of radius `K * D` has at most `C` points with mutual distances at least `D`, where `C`
-does not depend on `D`. -/
-theorem exists_card_le_of_sep (K : ℝ) :
-    ∃ C : ℕ, ∀ D : ℝ, 0 < D → ∀ (q : E) (S : Finset E), (∀ x ∈ S, dist x q ≤ K * D) → Sep S D →
-      S.card ≤ C := by
-  obtain ⟨t, -, ht, hcov⟩ := (isCompact_closedBall (0 : E) K).finite_cover_balls
-    (e := 1 / 2) (by norm_num)
-  refine ⟨ht.toFinset.card, fun D hD q S h1 h2 => ?_⟩
-  have key : ∀ x ∈ S, ∃ c ∈ ht.toFinset, dist (D⁻¹ • (x - q)) c < 1 / 2 := by
-    intro x hx
-    have h3 : D⁻¹ • (x - q) ∈ closedBall (0 : E) K := by
-      rw [mem_closedBall_zero_iff, norm_smul, norm_inv, Real.norm_of_nonneg hD.le, ← dist_eq_norm]
-      refine (inv_mul_le_iff₀ hD).2 ?_
-      rw [mul_comm]
-      exact h1 x hx
-    obtain ⟨c, hc, h4⟩ := mem_iUnion₂.1 (hcov h3)
-    exact ⟨c, ht.mem_toFinset.2 hc, mem_ball.1 h4⟩
-  choose! c hc hd using key
-  refine Finset.card_le_card_of_injOn c hc ?_
-  intro x hx y hy hxy
-  by_contra hne
-  have hx' := Finset.mem_coe.1 hx
-  have hy' := Finset.mem_coe.1 hy
-  have h5 : dist (D⁻¹ • (x - q)) (D⁻¹ • (y - q)) < 1 := by
-    have h6 := hd x hx'
-    have h7 := hd y hy'
-    rw [← hxy] at h7
-    have h8 := dist_triangle_right (D⁻¹ • (x - q)) (D⁻¹ • (y - q)) (c x)
-    linarith
-  rw [dist_smul₀, norm_inv, Real.norm_of_nonneg hD.le, dist_sub_right] at h5
-  have h9 := (inv_mul_lt_iff₀ hD).1 h5
-  rw [mul_one] at h9
-  exact absurd (h2 x hx' y hy' hne) (not_le.2 h9)
 
 /-- **Few places see two far points.** Let different places of `F` with the same scale `2 ^ j` have
 distance at least `2 ^ j`. If each place `(j, q)` of `F` has two points of `X` within `R * 2 ^ j` of

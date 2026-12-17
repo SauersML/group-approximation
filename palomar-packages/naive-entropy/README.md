@@ -74,6 +74,10 @@ element would be below `h`. This is impossible. So `E` has little entropy wherev
   by the size of the stabilizers ([arXiv:1705.09707](https://arxiv.org/abs/1705.09707), Corollary 1.12).
 * For naive entropy Bowen had proved the case in which infinitely many elements act trivially
   ([arXiv:1603.02621](https://arxiv.org/abs/1603.02621), Lemma 9.3).
+* T. Hauser and F. M. Schneider ([arXiv:2202.02088](https://arxiv.org/abs/2202.02088), Corollary 6.8; Ergodic Theory Dynam.
+  Systems 45, 2025, 1461-1502) proved that the naive entropy is 0 for every measure-preserving action of a topological group that
+  contains an infinite precompact subset. Their actions are continuous: `μ(A △ gA)` tends to 0 as `g` tends to 1. This is a
+  condition on the topology of the group, not on stabilizers, and a discrete group has no such subset.
 * B. H. Neumann's theorem on coverings by cosets (1954) is taken from Mathlib. The lemma in step 3 (`exists_translate_apart`)
   is a case of the separation lemma of P. M. Neumann (1976; [lecture notes](https://arxiv.org/abs/2307.11564), Theorem 3.1):
   if all orbits of a group are infinite, some element moves a given finite set off another one. Here the group acts on itself

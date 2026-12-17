@@ -55,7 +55,7 @@ theorem exists_shift_mem_good {A D h l s ρ σ P η : ℝ} {e f g n : E} (hA : 1
   have hA0 : 0 < A := by linarith
   have hP0 : 0 < P := by rw [hP]; positivity
   have hη0 : 0 < η := by rw [hη]; positivity
-  have hηP : η * P = h / 200000 := by rw [hη]; field_simp <;> ring
+  have hηP : η * P = h / 200000 := by rw [hη]; field_simp
   have hη1 : η ≤ 1 / 1000 := by
     rw [hη, div_le_iff₀ (by positivity)]
     linarith
@@ -218,7 +218,7 @@ theorem exists_shift_mem_good {A D h l s ρ σ P η : ℝ} {e f g n : E} (hA : 1
   · have h2 : ‖(h / (200000 * A * D ^ 2)) • g‖ ≤ η := by
       rw [norm_smul, hg, Real.norm_eq_abs, abs_of_pos (by positivity), hη, hP]
       apply le_of_eq
-      field_simp <;> ring
+      field_simp
     obtain ⟨h3, h4, h5⟩ := key _ h2
     refine ⟨_, Or.inr rfl, h3, h4, h5, ?_⟩
     have h6 : inner ℝ (n + (((i : ℝ) * η) • e + (h / (200000 * A * D ^ 2)) • g)) g =
@@ -226,7 +226,8 @@ theorem exists_shift_mem_good {A D h l s ρ σ P η : ℝ} {e f g n : E} (hA : 1
       rw [add_zero, ← add_assoc, inner_add_left _ ((h / (200000 * A * D ^ 2)) • g),
         real_inner_smul_left, real_inner_self_eq_norm_sq, hg]
       congr 1
-      field_simp <;> ring
+      field_simp
+      ring
     rw [h6]
     have h7 := (abs_lt.1 (not_le.1 h1)).1
     refine le_trans ?_ (le_abs_self _)
@@ -234,6 +235,7 @@ theorem exists_shift_mem_good {A D h l s ρ σ P η : ℝ} {e f g n : E} (hA : 1
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
+omit [FiniteDimensional ℝ E] in
 theorem measurableSet_good (a v g : E) (m : ℝ) : MeasurableSet (good a v g m) := by
   have h1 : IsClosed {n : E | ‖n‖ ≤ 1} := isClosed_le (by fun_prop) (by fun_prop)
   have h2 : IsClosed {n : E | m ≤ inner ℝ n a} := isClosed_le (by fun_prop) (by fun_prop)
@@ -242,6 +244,7 @@ theorem measurableSet_good (a v g : E) (m : ℝ) : MeasurableSet (good a v g m) 
   have h4 : IsClosed {n : E | m ≤ |inner ℝ n g|} := isClosed_le (by fun_prop) (by fun_prop)
   exact (h1.inter (h2.inter (h3.inter h4))).measurableSet
 
+omit [FiniteDimensional ℝ E] in
 theorem measurableSet_cuts (b y z z' : E) : MeasurableSet (cuts b y z z') := by
   have h1 : IsClosed {x : E × ℝ | ‖x.1‖ ≤ 1} := isClosed_le (by fun_prop) (by fun_prop)
   have h2 : ∀ p q : E,
@@ -350,11 +353,12 @@ theorem exists_good_ge (A : ℝ) (hA : 1 ≤ A) :
   refine (ENNReal.ofReal_le_iff_le_toReal hGtop).2 ?_
   have h3 : V / (1200000 * A) * (h / D) = V * (η / 6) := by
     rw [hη, hP]
-    field_simp <;> ring
+    field_simp
+    ring
   rw [h3]
   have h4 := mul_le_mul_of_nonneg_right h2 (by positivity : 0 ≤ η / 6)
   have h5 : 6 / η * (volume G).toReal * (η / 6) = (volume G).toReal := by
-    field_simp <;> ring
+    field_simp
   rwa [h5] at h4
 
 variable (E) in
@@ -438,7 +442,7 @@ theorem exists_measure_cuts_ge (A : ℝ) (hA : 1 ≤ A) :
         refine ENNReal.ofReal_le_ofReal ?_
         have h1 : m * (c * (k / D)) = c / (400000 * A) * (k ^ 2 / D) := by
           rw [hm]
-          field_simp <;> ring
+          field_simp
         rw [h1]
         gcongr
     _ = ENNReal.ofReal m * ENNReal.ofReal (c * (k / D)) := ENNReal.ofReal_mul hm0.le

@@ -23,11 +23,12 @@ project:
     many times. Quotients of both kinds are dense in one compact space of normal subgroups, so by the
     theorem of Baire there is one pair of factors for which this happens to each of the two doors. The share
     of a door is a sum of quotients with fixed positive weights; if none of them swung by the factor K, then
-    the shares could not change that much. For graphs with weights such a failure was found by G. Kozma
-    (arXiv:1111.4593), whose idea of two halves that take turns is used here, and an example of F. J. Dyson
-    for Markov chains is older. We found no earlier answer for groups. Nothing is assumed from the
-    literature. The proof uses the axioms propext, Classical.choice and Quot.sound. AI agents, directed by
-    Sauers, found the argument and wrote the Lean proof and this text. No human expert has reviewed it.
+    the shares could not change that much. Outside of groups such a failure was known. The idea of two
+    halves that take turns, which is used here, is in an example of H. Kesten (1995) for a chain on the
+    integers and in the graph with weights of G. Kozma (arXiv:1111.4593); an example of F. J. Dyson for
+    Markov chains is older. We found no earlier answer for groups. Nothing is assumed from the literature.
+    The proof uses the axioms propext, Classical.choice and Quot.sound. AI agents, directed by Sauers, found
+    the argument and wrote the Lean proof and this text. No human expert has reviewed it.
   authors: [Sauers]
   responsible_maintainers: [SauersML]
   license: Apache-2.0
@@ -97,6 +98,29 @@ sources:
     note: >-
       Prints the question again: "In general, we do not know if this limit exists".
 
+  - title: "A ratio limit theorem for (sub) Markov chains on {1, 2, ...} with bounded jumps"
+    authors: ["H. Kesten"]
+    year: "1995"
+    type: paper
+    id: "https://doi.org/10.2307/1428129"
+    location: "Adv. Appl. Probab. 27 (1995), 652-691"
+    relationship: background
+    note: >-
+      An example of a Markov chain on the integers, with steps of length at most 1, that can be stopped for
+      good at 0. The negative and the positive numbers take turns for ever in being the likelier place, and T.
+      Kousha showed that the ratio limit property fails for it, see the next entry. Known to us through the
+      thesis of T. Kousha; of the paper itself we saw only the summary.
+
+  - title: "Kesten's Yaglom limit counterexample"
+    authors: ["T. Kousha"]
+    year: "2007"
+    type: thesis
+    id: "https://ruor.uottawa.ca/handle/10393/27467"
+    location: "M.Sc. thesis, University of Ottawa, page 17 and Section 3.6"
+    relationship: background
+    note: >-
+      Works out Kesten's example in detail. Section 3.6 shows that the ratio limit property fails for it.
+
   - title: "A graph counterexample to Davies' conjecture"
     authors: ["G. Kozma"]
     year: "2014"
@@ -107,10 +131,11 @@ sources:
     note: >-
       A connected graph with bounded weights and two vertices for which the quotient of the two return
       probabilities does not converge. Two halves take turns for ever in being the better place for a return;
-      this idea is used here. On a group that quotient is always 1. The paper also describes an older example
-      of F. J. Dyson, an aperiodic recurrent Markov chain that is not reversible, printed in K. L. Chung's
-      book on Markov chains (1960). The paper starts from a conjecture of E. B. Davies on heat kernels of
-      manifolds (J. London Math. Soc. 55, 1997, 105-125, not opened by us).
+      this idea is used here; it is also in the older example of H. Kesten. On a group that quotient is always
+      1. The paper also describes an older example of F. J. Dyson, an aperiodic recurrent Markov chain that is
+      not reversible, printed in K. L. Chung's book on Markov chains (1960). The paper starts from a
+      conjecture of E. B. Davies on heat kernels of manifolds (J. London Math. Soc. 55, 1997, 105-125, not
+      opened by us).
 
   - title: "Strong ratio limit property"
     authors: ["S. Orey"]
@@ -123,7 +148,10 @@ sources:
       According to E. A. van Doorn (arXiv:1801.00506) the property was introduced for Markov chains by Orey
       and by W. E. Pruitt (Proc. Amer. Math. Soc. 16, 1965, 196-200). According to A. Dor-On it was first
       proved for integer lattices by K. L. Chung and P. Erdős (1951) and by H. Kesten (1963). None of these
-      four was opened by us.
+      four was opened by us. The definitions of Orey and Pruitt are quoted by van Doorn (slides, Durham 2017,
+      slide 3, https://www.maths.dur.ac.uk/lms/108/talks/1256vdoo.pdf) and by K. Krickeberg (Proc. Fifth
+      Berkeley Symposium, vol. II, part 2, 1967, formulas (4.6) and (4.16)). They also ask that the limits
+      have a product form. This package uses the definition of Dor-On, which does not.
 
   - title: "Random walks on free products, quotients and amalgams"
     authors: ["D. I. Cartwright", "P. M. Soardi"]
@@ -138,9 +166,10 @@ sources:
       Anal. 66, 1986, 323-346) and J. C. McLaughlin (thesis, New York University), according to L. Gilch
       (arXiv:0708.3763). The proof uses such a recursion for finite sums. None of the four was opened by us.
       That one factor can govern the return probabilities, and that the weights decide this, is due to D. I.
-      Cartwright (Monatsh. Math. 107, 1989, 287-290, not opened by us), E. Candellero and L. A. Gilch (Random
-      Structures Algorithms 40, 2012, 150-181, arXiv:0909.1893) and M. Dussaule, M. Peigné and S. Tapie
-      (Electron. J. Probab. 29, 2024, no. 84, arXiv:2303.05818).
+      Cartwright (Monatsh. Math. 107, 1989, 287-290, not opened by us) and to E. Candellero and L. A. Gilch
+      (Random Structures Algorithms 40, 2012, 150-181, arXiv:0909.1893). At a critical weight still other laws
+      can hold: M. Dussaule, M. Peigné and S. Tapie, Electron. J. Probab. 29, 2024, no. 84, arXiv:2303.05818,
+      Theorem 1.2.
 
   - title: "Full Banach mean values on countable groups"
     authors: ["H. Kesten"]
@@ -182,8 +211,8 @@ sources:
     note: >-
       Diagonal products of lamp groups over the integers whose two kinds of lamp generators stand at places
       far apart. The groups of this package are built in the same way, with lamps in SL_2(Z). The idea is in
-      J. Brieussel, arXiv:1505.03294 (2015). Both papers say that the construction is reminiscent of groups of
-      A. Erschler (Duke Math. J. 134, 2006, 591-613) and of M. Kassabov and I. Pak (Ann. of Math. 177, 2013,
+      J. Brieussel, arXiv:1505.03294 (2015). Both papers compare the construction with earlier work of A.
+      Erschler (Duke Math. J. 134, 2006, 591-613) and of M. Kassabov and I. Pak (Ann. of Math. 177, 2013,
       arXiv:1108.0262). Erschler's paper was not opened by us.
 
   - title: "A two-ended warped product manifold does not satisfy the strong ratio limit property"
@@ -342,11 +371,12 @@ acknowledgements: >-
   The question is due to Adam Dor-On, who printed it again with Matthieu Dussaule, Ilya Gekhtman and Pavel
   Prudnikov; the definitions are Dor-On's, and the notion goes back to S. Orey and W. E. Pruitt, with first
   results by K. L. Chung and P. Erdős and by H. Kesten. The idea that two parts take turns for ever in being
-  the better place for a return is due to Gady Kozma, after an older example of F. J. Dyson and a conjecture
-  of E. B. Davies. The groups are built like the diagonal products of J. Brieussel and T. Zheng, after A.
-  Erschler, M. Kassabov and I. Pak. The recursion for free products is of the kind used by D. I. Cartwright
-  and P. M. Soardi, J. C. McLaughlin, W. Woess and D. Voiculescu, the link between amenability and return
-  probabilities is due to H. Kesten, the ping-pong argument goes back to F. Klein, and the compact space of
-  groups to C. Chabauty, M. Gromov and R. I. Grigorchuk; in it the theorem of R. Baire is used, in the way of
-  M. G. Benli, R. Grigorchuk and Y. Vorobets, after A. M. Stepin. Built on Lean 4 and Mathlib, with the work
-  of all their contributors. We claim no approval by anybody cited here.
+  the better place for a return is in an example of Harry Kesten and in a graph of Gady Kozma, whose paper
+  starts from a conjecture of E. B. Davies; an example of F. J. Dyson is older. The groups are built like the
+  diagonal products of J. Brieussel, and of J. Brieussel and T. Zheng, who compare them with earlier work of
+  A. Erschler and of M. Kassabov and I. Pak. The recursion for free products is of the kind used by D. I.
+  Cartwright and P. M. Soardi, J. C. McLaughlin, W. Woess and D. Voiculescu, the link between amenability and
+  return probabilities is due to H. Kesten, the ping-pong argument goes back to F. Klein, and the compact
+  space of groups to C. Chabauty, M. Gromov and R. I. Grigorchuk; in it the theorem of R. Baire is used, in
+  the way of M. G. Benli, R. Grigorchuk and Y. Vorobets, after A. M. Stepin. Built on Lean 4 and Mathlib, with
+  the work of all their contributors. We claim no approval by anybody cited here.

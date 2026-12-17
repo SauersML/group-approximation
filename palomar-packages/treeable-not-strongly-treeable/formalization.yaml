@@ -1,0 +1,295 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    A treeable group that is not strongly treeable (Gaboriau, Question VI.2, 2000)
+  description: >-
+    D. Gaboriau asked in 2000 (Invent. Math. 139, Question VI.2) whether there are groups some of
+    whose free probability measure preserving actions are treeable while others are not. An action is treeable
+    if there is a measurable graph on the space whose components are trees and are the orbits, up to a null
+    set. The answer is yes. The compared theorem says: there is a finitely presented group G with a free
+    treeable action of cost less than 3, while its Bernoulli shift, the action on [0,1]^G, is free, has cost at
+    least 3 and is not treeable. So a treeable group need not be strongly treeable. G is an amalgam of a free
+    group A with J x Z/M over a subgroup J of A. In one action, chosen by hand, J is a free factor of A up to
+    orbits, and this gives a treeing of cost less than 3. The action maps onto the Bernoulli shift. A treeing
+    of the shift could be pulled back with the same cost, and a treeing always has the least cost (Gaboriau).
+    But every graph that connects the orbits of the shift costs at least 3. The method of this lower bound is
+    that of the preprint A group without fixed price (OpenAI, 5 October 2026): a transfer from graphs on a
+    Bernoulli shift to the ranks of finitely presented groups, a bound for these ranks from expansion, and a
+    bound for the cost of amalgams. These results are proved again in the package, so nothing is assumed from the
+    literature. The formal proof uses Mathlib and Lean's three standard axioms only. AI agents, directed by Sauers, found
+    the argument and wrote the Lean proof and all text, this abstract included; the method of the lower bound is that of OpenAI's preprint. No human expert has reviewed it.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.DS, math.GR]
+  msc2020: ["37A20", "37A15", "20E06", "20F05", "22F10"]
+
+sources:
+  - title: A treeable group that is not strongly treeable
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: AI agents
+        role: >-
+          found the argument and wrote the Lean proof, the metadata and all text, directed by
+          Sauers; the method of the lower bound is that of OpenAI's preprint
+    note: >-
+      A written proof is in the public repository SauersML/group-approximation, file
+      papers/treeable-group/treeable-group.tex (first commit 8cb5a19c8f9, 17 December 2026, 15:32 UTC), for a different group made
+      in the same way. The Lean proof for Lean 4.32.0 is in the same repository, folders GroupApproximation/Treeable and
+      GroupApproximation/FixedPrice (commit d370e33d30d, 17 December 2026, 20:44 UTC). New in it: N copies of the pair
+      of groups in OpenAI's preprint are tied together by one common letter, so that A has only one generator more than J while the lower
+      bound grows with N; the cyclic group is finite, since with an infinite one no free action would be treeable (Gaboriau 2000,
+      Corollaire VI.22); and a treeable free action is made by levels, which do the work of the heights in Proposition 2.4 of OpenAI's
+      preprint but give a graph without cycles. So the treeing and the lower bound hold for the same group. The written proof relies on the preprint of OpenAI; the Lean proof does not assume it.
+      Two searches by different AI agents on 17 December 2026: arXiv, the web, Semantic Scholar, zbMATH, HAL,
+      DataCite with Zenodo, Crossref and GitHub. OpenAlex and MathOverflow are still to be searched; MathSciNet and Google
+      Scholar were not. No earlier answer was found. A search
+      can miss work, and this is not a certification of priority.
+
+  - title: Coût des relations d'équivalence et des groupes
+    authors: [Damien Gaboriau]
+    year: 2000
+    type: paper
+    id: https://doi.org/10.1007/s002229900019
+    location: "Invent. Math. 139 (2000), 41-98, Question VI.2, page 80; Section IV"
+    relationship: background
+    contributors:
+      - name: Damien Gaboriau
+        role: problem-proposer
+    note: >-
+      "Question VI.2. Existe-t-il des groupes dont certaines actions seraient arborables et d'autres
+      non ?" In Definition VI.1 a group is called "arborable" if all its free actions are treeable, which is now called
+      strongly treeable. Used in the proof, and proved in the package: a treeing attains the cost (Théorème IV.1). Proposition VI.21: if all
+      free actions of a group are treeable, then they have the same cost; if only one is, this can fail, as it does here. The
+      deployment of a graph along an amalgam (Section IV) is the source of the bound for the cost of amalgams.
+
+  - title: A group without fixed price
+    authors: [OpenAI]
+    year: 2026
+    type: preprint
+    id: https://github.com/openai/math
+    location: "preprint of 5 October 2026, Propositions 2.4, 4.1, 5.1 and 5.2, Theorem 7.1"
+    relationship: background
+    note: >-
+      The source of the lower bound. Proposition 4.1: the cost of a free action of an amalgam A *_J B is at least 1 plus the least cost
+      of edges that connect the orbits of A together with those of J (in the package for infinite J). Proposition 5.1: for Bernoulli shifts
+      the latter is at least the limit of rank D(V) / |V| for finite permutation models V. Proposition 5.2: random models have
+      expanding relations with few overlaps. Theorem 7.1: then the rank is large. The proof in the package follows the plan of theirs (a smallest
+      labelled graph, a long piece of a relation, a shorter path in its place); the choice of the set of columns, the end of the argument
+      and the form of the Greendlinger lemma are different. The package proves what it needs of these in Lean, for
+      N blocks in place of one. The group of the package has the form of theirs (display (1)), A *_J (J x Z) with A free
+      and one long word in J; here there are N words with one common letter, and Z/M in place of Z. The product with the Bernoulli
+      shift and the marked points are also as in its Section 2; the marked points go back to Gaboriau (2000, Proposition VI.23).
+      Proposition 2.4: free actions of cost close to 1 from a height coordinate; the induction on the
+      level in step 2 has the same pattern. Poulin and Wróbel used this idea before, see the next entry. The preprint has not been refereed as far as we know. Its group has free actions of
+      different costs. It is not treeable, since it has a free action of cost close to 1 and is not
+      amenable, so it does not answer the question. The preprint names as its sources Gaboriau (deployment of graphs along an amalgam),
+      Arzhantseva and Ol'shanskii, Kapovich and Schupp (the method of the rank bound) and Greendlinger.
+
+  - title: Cost of one-relator groups
+    authors: [Antoine Poulin, Konrad Wróbel]
+    year: 2026
+    type: preprint
+    id: https://arxiv.org/abs/2606.23506
+    location: "Theorem 3.4 and Remark 3.6 (in version 1 of 22 June 2026 too)"
+    relationship: background
+    note: >-
+      In a suitable free action that counts how far one has advanced, nearly all edges with one label can be left out, because
+      a relation of the group recovers them one after the other. This is the idea of the heights in OpenAI's Proposition 2.4 and
+      of the levels in step 2 here, and it is older than both. Remark 3.6: this gives no bound for the Bernoulli shift. The
+      paper has no treeing and no group with two different costs.
+
+  - title: Hyperbolic groups break Abért-Nikolov's (2012) cost multiplicativity at every index
+    authors: [D. Goel]
+    year: 2026
+    type: preprint
+    id: https://doi.org/10.5281/zenodo.25185506
+    location: "preprint of 13 December 2026"
+    relationship: background
+    note: >-
+      Groups whose free actions attain all costs in an interval. Their first L2-Betti number is 0 and
+      they are not amenable, so none of their free actions is treeable, and they do not answer the question.
+
+  - title: The class of groups all of whose subgroups with lesser number of generators are free is generic
+    authors: [Goulnara N. Arzhantseva, Alexander Yu. Ol'shanskii]
+    year: 1996
+    type: paper
+    id: https://doi.org/10.1007/BF02308683
+    location: "Math. Notes 59 (1996), 350-355"
+    relationship: background
+    note: >-
+      The method behind the rank bound: a labelled graph of least size that represents a generating set is shortened along a relator.
+      Named after the preprint of OpenAI. Not opened.
+
+  - title: "Genericity, the Arzhantseva-Ol'shanskii method and the isomorphism problem for one-relator groups"
+    authors: [Ilya Kapovich, Paul Schupp]
+    year: 2005
+    type: paper
+    id: https://arxiv.org/abs/math/0210307
+    location: "Math. Ann. 331 (2005), 1-19"
+    relationship: background
+    note: >-
+      An account of the same method that the preprint of OpenAI uses. Abstract and introduction read.
+
+  - title: Examples of groups that are measure equivalent to the free group
+    authors: [Damien Gaboriau]
+    year: 2005
+    type: paper
+    id: https://arxiv.org/abs/math/0503181
+    location: "arXiv version, Definition 3.1, Theorems 3.2 and 3.6; printed in Ergodic Theory Dynam. Systems 25 (2005), 1809-1827"
+    relationship: background
+    note: >-
+      Measure free factors, and the theorem that an iterated amalgam of copies of a group that is measure equivalent to a free group over a measure
+      free factor is again measure equivalent to a free group. This is how the treeing of the whole group arises from the action of A.
+
+  - title: Measure free factors of free groups
+    authors: [Juan Alonso]
+    year: 2012
+    type: paper
+    id: https://arxiv.org/abs/1202.0571
+    location: "arXiv version, Theorem 2.18; printed in Groups Geom. Dyn. 8 (2014), 1-21"
+    relationship: background
+    note: >-
+      An amalgam of two treeable groups over a subgroup that is a measure free factor of one of them is treeable.
+
+  - title: One-ended spanning subforests and treeability of groups
+    authors: [Clinton T. Conley, Damien Gaboriau, Andrew S. Marks, Robin D. Tucker-Drob]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2104.07431
+    location: "arXiv version 3 (19 March 2026), pages 3 and 5, Question B.2; to appear in Trans. Amer. Math. Soc."
+    relationship: background
+    note: >-
+      Proves that surface groups, finitely generated groups with a planar Cayley graph and finitely generated elementarily free
+      groups are strongly treeable. Calls the question longstanding, and asks in Question B.2 which of the inclusions between four classes of
+      treeable groups are strict. Proposition A.11: strongly treeable groups have fixed price. The theorem shows that the inclusion of the strongly treeable groups in the treeable ones is
+      strict, and says nothing about the other two.
+
+  - title: Free products, orbit equivalence and measure equivalence rigidity
+    authors: [Aurélien Alvarez, Damien Gaboriau]
+    year: 2012
+    type: paper
+    id: https://arxiv.org/abs/0806.2788
+    location: "Question 2.5; printed in Groups Geom. Dyn. 6 (2012), 53-82"
+    relationship: background
+    note: >-
+      "Are there groups with both treeable and non-treeable free p.m.p. actions?"
+
+  - title: Around the orbit equivalence theory, measure equivalence, cost and l2 Betti numbers
+    authors: [Damien Gaboriau]
+    year: 2025
+    type: other
+    location: "lecture notes, version of 3 October 2025, Question 2.61 (Strong Treeability Problem)"
+    relationship: background
+    note: >-
+      "Can you find treeable but non-strongly treeable groups?" The number of the question changes with the version.
+
+  - title: Global aspects of measure preserving equivalence relations and graphs
+    authors: [Alexander S. Kechris]
+    year: 2021
+    type: paper
+    location: "New Zealand J. Math. 52 (2021), 691-726, Problem 14.15"
+    relationship: background
+    note: >-
+      Asks whether a class-bijective factor of a treeable relation is treeable, and shows that a yes would make every treeable
+      group strongly treeable. The question is also Problem 17.18 in his manuscript The spaces of measure preserving
+      equivalence relations and graphs. In the package the treeable action maps onto the Bernoulli shift, and both are free, so the answer is no.
+
+  - title: Existentially closed measure-preserving actions of approximately treeable groups
+    authors: [Isaac Goldbring, Brandon Seward, Robin Tucker-Drob]
+    year: 2025
+    type: paper
+    id: https://arxiv.org/abs/2507.03195
+    location: "copy on B. Seward's page; also Section 2.5, 'a prominent open question'"
+    relationship: background
+    note: >-
+      Calls it "a well-known open problem whether there exists a group that is treeable but not strongly treeable".
+
+  - title: Classification of regular subalgebras of the hyperfinite II_1 factor
+    authors: [Sorin Popa, Dimitri Shlyakhtenko, Stefaan Vaes]
+    year: 2018
+    type: paper
+    id: https://arxiv.org/abs/1811.06929
+    location: "Section 6, Proposition 6.4; printed in J. Math. Pures Appl. 140 (2020), 280-308"
+    relationship: background
+    note: >-
+      Weakly treeable relations; for those that are orbit relations of free actions, whether they are treeable is
+      equivalent to the question. S. Popa and D. Shlyakhtenko
+      (arXiv:1805.10707v1, 27 May 2018, Section 4.5, page 11) write of the class of all treeable groups that it "conjecturally
+      coincides with the class of strongly treeable (or even OE-free) groups".
+
+  - title: On the cost of generating an equivalence relation
+    authors: [Gilbert Levitt]
+    year: 1995
+    type: paper
+    id: https://doi.org/10.1017/S0143385700009846
+    location: "Ergodic Theory Dynam. Systems 15 (1995), 1173-1181"
+    relationship: background
+    note: >-
+      Introduced cost. Not opened.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Not yet compiled as a whole with Lean and Mathlib 4.37.0.
+    TreeableNotStronglyTreeable/Challenge.lean states that there is a finitely presented group with a free treeable action
+    of cost less than 3 whose Bernoulli shift is free, has cost at least 3 and is not treeable, and that the first action maps onto the Bernoulli shift.
+    TreeableNotStronglyTreeable/Solution.lean proves it.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: TreeableNotStronglyTreeable.question_VI_2
+      file: TreeableNotStronglyTreeable/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-treeable-not-strongly-treeable.json
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents, directed by Sauers; Lean compiled on GitHub Actions
+  notes: >-
+    Sauers directed the work. AI agents found the argument and wrote the Lean proof, the
+    metadata and all text. The AI systems used are not named here. The preprint A group without fixed price, on which the
+    lower bound rests, is cited as a source; it is not a part of this work.
+
+fidelity:
+  divergences: >-
+    Gaboriau speaks of treeable equivalence relations; here the actions themselves are called treeable. Actions are
+    actions in the usual sense, not only up to null sets, on standard probability spaces. A graphing is a graph with a
+    measurable set of edges in place of a countable family of partial isomorphisms, and its components are the orbits up to
+    a null set. The cost is half of the mean number of neighbours.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    An AI agent that wrote no part of the package compared the Lean statement with the printed question and found that it
+    matches. A second AI agent that wrote no part of it read README, metadata and Challenge.lean. Neither of them read the
+    Lean proofs for this review. No human expert has reviewed this work.
+
+alignment:
+  namespace: TreeableNotStronglyTreeable
+  statements:
+    - source: Gaboriau 2000, Question VI.2, page 80
+      lean: TreeableNotStronglyTreeable.question_VI_2
+      module: TreeableNotStronglyTreeable.Challenge
+      status: "not yet compiled as a whole with Lean and Mathlib 4.37.0"
+      note: "The theorem gives the full answer yes to the question as printed, for a finitely presented group."
+
+acknowledgements: >-
+  The question, the theory of cost and treeings and measure free factors are D. Gaboriau's; cost was introduced by
+  G. Levitt. The lower bound for the Bernoulli shift is due to OpenAI's preprint A group without fixed price, which follows
+  G. N. Arzhantseva, A. Yu. Ol'shanskii, I. Kapovich and P. Schupp in the bound for ranks, and M. Greendlinger. The idea of the
+  levels was used before by A. Poulin and K. Wróbel, and by OpenAI. The gluing of
+  treeings follows Gaboriau and J. Alonso. The question was asked again by A. Alvarez and D. Gaboriau and by C. T. Conley,
+  D. Gaboriau, A. S. Marks and R. D. Tucker-Drob. A. S. Kechris, and S. Popa, D. Shlyakhtenko and S. Vaes, found equivalent and
+  related questions. Built on Lean 4 and Mathlib, with the work of all their contributors. We claim no approval by anybody
+  cited here.

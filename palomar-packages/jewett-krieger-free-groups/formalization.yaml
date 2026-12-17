@@ -9,17 +9,19 @@ project:
     The theorem of R. Jewett and W. Krieger says that every ergodic measure-preserving transformation is
     isomorphic to a uniquely ergodic homeomorphism of a compact metrizable space. B. Seward asked in 2023
     (arXiv:2305.00248, Question 5.4) whether actions of free groups have such models too. The answer is
-    no. The main theorem gives, for every countable free group on at least two generators, an ergodic and
-    essentially free measure-preserving action on a standard probability space that has no uniquely
-    ergodic topological model. The question does not say whether the actions are to be free; a second,
-    much shorter theorem gives an action on the circle that is not essentially free, for every free group
-    on at least two generators. The third theorem is the reason,
+    no, even for essentially free actions: the main theorem gives, for every countable free group on at
+    least two generators, an ergodic and essentially free measure-preserving action on a standard
+    probability space that has no uniquely ergodic topological model. A second, much shorter theorem gives
+    an example on the circle that is not essentially free, for every free group on at least two generators.
+    For actions that are not free, the answer also follows in a few lines from a theorem of E. Glasner and
+    B. Weiss (2015) on the lamplighter group. The third theorem is the reason,
     and it holds for all groups: an action with a uniquely ergodic model reappears, up to small errors,
     inside all its asymptotically invariant sets, even if the measures of these sets tend to zero. Idea of
     the proof: averages of continuous functions over such sets converge to the integral. In the free
     example the space consists of infinitely many copies of a torus, joined by small links, and two
     integer matrices act with a spectral gap; far copies are almost invariant, but by the gap they contain
-    no almost invariant part that could imitate a single copy. We found no earlier answer. The theorems
+    no almost invariant part that could imitate a single copy. The free example has the plan of an example
+    of K. Schmidt (1981). For essentially free actions we found no earlier answer. The theorems
     use only the axioms propext, Classical.choice and Quot.sound. AI agents, directed by Sauers, found the
     argument and wrote the Lean proof and all text, this abstract included. No human expert has reviewed
     this work.
@@ -43,13 +45,30 @@ sources:
     note: >-
       The written proof is in the public repository SauersML/group-approximation, page
       research/jewett-krieger-fails-for-free-groups.md. The Lean proof was first written there, in the
-      folder GroupApproximation/JewettKrieger, for two generators, and adapted and
-      extended here: the free action to all countable free groups on at least two generators, with other
-      matrices, and the example on the circle to all free groups on at least two generators. The page contains further
-      statements that are not formalized. AI agents searched for an earlier answer on 16 December 2026, by
-      web searches, in arXiv, in the DataCite register with Zenodo, in GitHub issues, in the Palomar registry
-      and in three papers that cite the problem list, and found none. MathOverflow, MathSciNet,
-      zbMATH and Google Scholar were not searched. This is not a claim of priority.
+      folder GroupApproximation/JewettKrieger, for two generators, and adapted and extended here: the free
+      action to all countable free groups on at least two generators, with other matrices, and the example
+      on the circle to all free groups on at least two generators. The page contains further statements
+      that are not formalized. AI agents searched for an earlier answer on 16 December 2026, by web
+      searches, in arXiv, in the DataCite register with Zenodo, in GitHub issues, in the Palomar registry
+      and in three papers that cite the problem list, and found none. Two later searches on 17 December,
+      also in zbMATH, Crossref, HAL and GitHub, found that the answer for actions that are not free
+      follows from Theorem 4.5 of Glasner and Weiss (2015), see below, and no earlier answer for
+      essentially free actions. MathOverflow, MathSciNet, Google Scholar and OpenAlex could not be
+      searched. This is not a claim of priority.
+
+  - title: "Which group actions have a uniquely ergodic model?"
+    authors: [AI agents of the SauersML project]
+    year: 2026
+    type: paper
+    id: https://github.com/SauersML/group-approximation/blob/main/papers/unique-models/unique-models.pdf
+    location: "Theorems 1 and 2, and the paragraph More generators"
+    relationship: background
+    note: >-
+      Proofs by hand of the first and the third theorem of this package. Theorem 2, with the paragraph on
+      more generators, is the first theorem here, with models on compact metric spaces. Theorem 1 is the
+      third theorem here, for countable groups, standard probability spaces and models on compact metric
+      spaces, with bounded functions in place of colourings. The further results of the paper are not
+      formalized. It was found, written and checked by AI agents and is not peer reviewed.
 
   - title: Open questions in descriptive set theory and dynamical systems
     authors: [Jérôme Buzzi, Nishant Chandgotia, Matthew Foreman, Su Gao, Felipe García-Ramos, Anton Gorodetski, François Le Maître, Federico Rodríguez-Hertz, Marcin Sabok]
@@ -91,8 +110,9 @@ sources:
     id: https://arxiv.org/abs/2501.04445
     relationship: background
     note: >-
-      Uniquely ergodic models for free ergodic actions of amenable groups; the result is also credited to
-      A. Rosenthal (unpublished). Not used in the proof.
+      Uniquely ergodic models for free ergodic actions of amenable groups; the result is also credited to A.
+      Rosenthal (unpublished). The proof rests on a theorem of B. Frej and D. Huczek (2018). Not used in the
+      proof here.
 
   - title: >-
       Adic realizations of ergodic actions by homeomorphisms of Markov compacta and ordered Bratteli
@@ -115,7 +135,8 @@ sources:
     relationship: background
     note: >-
       For almost invariant sets whose measures stay away from zero, the whole action is seen inside the
-      sets. The third theorem is about sets whose measures may tend to zero. Not used in the proof.
+      sets. The third theorem is about sets whose measures may tend to zero. Not opened; known from Bowen
+      and Tucker-Drob, who name the proof of Lemma 2.3. Not used in the proof.
 
   - title: Bernoulli actions are weakly contained in any free action
     authors: [Miklós Abért, Benjamin Weiss]
@@ -124,7 +145,9 @@ sources:
     id: https://arxiv.org/abs/1103.1063
     location: "Lemma 11"
     relationship: background
-    note: The same for weak containment. Not used in the proof.
+    note: >-
+      The same for weak containment. The limit argument in the proof of Lemma 11 is also used here in the
+      third theorem.
 
   - title: The space of stable weak equivalence classes of measure-preserving actions
     authors: [Lewis Bowen, Robin Tucker-Drob]
@@ -139,11 +162,11 @@ sources:
     authors: [Alexander S. Kechris]
     year: 2010
     type: book
-    location: "Mathematical Surveys and Monographs 160, American Mathematical Society"
+    location: "Mathematical Surveys and Monographs 160, American Mathematical Society; Section 10 (C) (pages 63-64 in the draft)"
     relationship: background
     note: >-
       Introduces weak containment of measure-preserving actions. The condition in the third theorem is a
-      form of it. Not opened, and not used in the proof.
+      form of it. Read in a draft on the website of the author's department. Not used in the proof.
 
   - title: Infinitesimal containment and sparse factors of iid
     authors: [Mikołaj Frączyk]
@@ -168,10 +191,14 @@ sources:
     authors: [Klaus Schmidt]
     year: 1981
     type: paper
-    location: "Ergodic Theory Dynam. Systems 1 (1981), 223-236"
+    id: https://doi.org/10.1017/S014338570000924X
+    location: "Ergodic Theory Dynam. Systems 1 (1981), 223-236, Lemma 2.1 and Proposition 2.3 (page 225), Example 2.7 (page 229)"
     relationship: background
     note: >-
-      Almost invariant sets, spectral gap and invariant means. Not opened, and not used in the proof.
+      Example 2.7 has the plan of the essentially free example: infinitely many copies of a torus with
+      summable weights, two integer matrices that act on every copy, one more generator that joins the
+      copies. Lemma 2.1 and Proposition 2.3 link almost invariant sets of small measure, invariant means and
+      spectral gap. No result of the paper is used in the proof.
 
   - title: Kazhdan constants for SL(3,Z)
     authors: [Marc Burger]
@@ -193,6 +220,126 @@ sources:
     note: >-
       Lemmas 2.2 and 3.3 are of the kind of the ping-pong argument used here, and Shalom names M. Burger
       as its source. The lemmas themselves are not used in the proof.
+
+  - title: "Uniformly recurrent subgroups"
+    authors: [Eli Glasner, Benjamin Weiss]
+    year: 2015
+    type: paper
+    id: https://arxiv.org/abs/1402.5028
+    location: "Theorem 4.5; Contemp. Math. 631 (2015), 63-75"
+    relationship: background
+    note: >-
+      An ergodic action of the lamplighter group, not free, without a minimal model. As this group is
+      amenable, the action has no uniquely ergodic model either, and through a quotient map this answers the
+      question for actions of free groups that are not free. Not used in the proof.
+
+  - title: "On dense totipotent free subgroups in full groups"
+    authors: [Alessandro Carderi, Damien Gaboriau, François Le Maître]
+    year: 2023
+    type: paper
+    id: https://arxiv.org/abs/2009.03080
+    location: "Theorem 2.5; Geom. Topol. 27 (2023), 2297-2318"
+    relationship: background
+    note: >-
+      Ergodic actions of free groups, not free, without minimal models. Not used in the proof.
+
+  - title: "Strictly ergodic models for dynamical systems"
+    authors: [Benjamin Weiss]
+    year: 1985
+    type: paper
+    id: https://doi.org/10.1090/S0273-0979-1985-15399-6
+    location: "Bull. Amer. Math. Soc. 13 (1985), 143-146"
+    relationship: background
+    note: >-
+      Models for commuting transformations, according to later papers. Not opened, and not used in the
+      proof.
+
+  - title: "Minimal models for free actions"
+    authors: [Benjamin Weiss]
+    year: 2012
+    type: paper
+    id: https://doi.org/10.1090/conm/567/11253
+    location: "Contemp. Math. 567 (2012), 249-264"
+    relationship: background
+    note: >-
+      Every free ergodic action of an infinite countable group has a minimal model, according to Glasner and
+      Weiss (2015). Not opened, and not used in the proof.
+
+  - title: "Faces of simplices of invariant measures for actions of amenable groups"
+    authors: [Bartosz Frej, Dawid Huczek]
+    year: 2018
+    type: paper
+    id: https://arxiv.org/abs/1603.03018
+    location: "Monatsh. Math. 185 (2018), 61-80"
+    relationship: background
+    note: >-
+      The theorem behind the proof of Weiss for amenable groups. Not used in the proof here.
+
+  - title: "Three zutot"
+    authors: [Eli Glasner, Benjamin Weiss]
+    year: 2017
+    type: paper
+    id: https://doi.org/10.12775/TMNA.2016.084
+    location: "Section 3; Topol. Methods Nonlinear Anal. 49 (2017), 351-358"
+    relationship: background
+    note: >-
+      Uniquely ergodic actions behave differently for groups that are not amenable: a strictly ergodic
+      action of SL(2,Z) with a factor that is not uniquely ergodic. We read this section only in the
+      first arXiv version, which the authors later withdrew because of an error in another section; we did
+      not open the journal version. Not used in the proof.
+
+  - title: "Invariant measures of Toeplitz subshifts on non-amenable groups"
+    authors: [Paulina Cecchi-Bernales, María Isabel Cortez, Jaime Gómez]
+    year: 2023
+    type: paper
+    id: https://arxiv.org/abs/2305.09835
+    location: "Theorem 1.2"
+    relationship: background
+    note: >-
+      Uniquely ergodic models for special actions, also of free groups: for every countable residually
+      finite group the translations of a totally disconnected metric compactification have a uniquely
+      ergodic subshift as a model. Only the introduction was read. Not used in the proof.
+
+  - title: "Counterexamples in ergodic theory and number theory"
+    authors: [Andrés del Junco, Joseph Rosenblatt]
+    year: 1979
+    type: paper
+    id: https://doi.org/10.1007/BF01673506
+    location: "Math. Ann. 245 (1979), 185-197"
+    relationship: background
+    note: >-
+      Almost invariant sets of small measure and invariant means, according to Schmidt (1981). Not opened,
+      and not used in the proof.
+
+  - title: "Almost invariant sets"
+    authors: [Viktor Losert, Harald Rindler]
+    year: 1981
+    type: paper
+    id: https://doi.org/10.1112/blms/13.2.145
+    location: "Bull. London Math. Soc. 13 (1981), 145-148"
+    relationship: background
+    note: >-
+      Almost invariant sets of small measure and invariant means. Not opened, and not used in the proof.
+
+  - title: "Asymptotically invariant sequences and an action of SL(2,Z) on the 2-sphere"
+    authors: [Klaus Schmidt]
+    year: 1980
+    type: paper
+    id: https://doi.org/10.1007/BF02760961
+    location: "Israel J. Math. 37 (1980), 193-208"
+    relationship: background
+    note: >-
+      Asymptotically invariant sequences. Not opened, and not used in the proof.
+
+  - title: "Property T and asymptotically invariant sequences"
+    authors: [Alain Connes, Benjamin Weiss]
+    year: 1980
+    type: paper
+    id: https://doi.org/10.1007/BF02760962
+    location: "Israel J. Math. 37 (1980), 209-210"
+    relationship: background
+    note: >-
+      Strong ergodicity and property (T). Not opened, and not used in the proof.
 
 related_formalizations: []
 
@@ -268,12 +415,14 @@ alignment:
       status: "proved in JewettKriegerFreeGroups/Solution.lean"
       note: >-
         Answers the question with no, for every free group on at least two generators, by an action that
-        is not essentially free.
+        is not essentially free. This case also follows from a theorem of Glasner and Weiss (2015).
 
 acknowledgements: >-
   The question is Brandon Seward's. The theorem for single transformations is due to Robert Jewett and
   Wolfgang Krieger; for amenable groups there are results of A. Rosenthal, Benjamin Weiss and Anatoly
-  Vershik. Weak containment of actions was introduced by Alexander Kechris; that large almost invariant
+  Vershik. For actions that are not free the answer also follows from work of Eli Glasner and Benjamin Weiss.
+  The free example has the plan of an example of Klaus Schmidt, and almost invariant sets of small measure
+  come from Andrés del Junco, Joseph Rosenblatt, Viktor Losert, Harald Rindler and Schmidt. Weak containment of actions was introduced by Alexander Kechris; that large almost invariant
   sets see the whole action goes back to Vaughan Jones and Klaus Schmidt and is in works of Miklós Abért,
   Benjamin Weiss, Lewis Bowen and Robin Tucker-Drob. The spectral gap and its use follow Joseph
   Rosenblatt, Klaus Schmidt, Marc Burger and Yehuda Shalom. Built on Lean 4 and Mathlib, with the work of

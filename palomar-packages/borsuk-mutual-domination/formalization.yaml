@@ -48,11 +48,12 @@ sources:
       https://github.com/SauersML/group-approximation, commit d1439929116. The pair of groups is the same
       there; the step from groups to complexes uses the homology of the kernels, where the formal proof
       writes the maps down on loops and discs. The written proof has further theorems, which are not
-      claimed here. The literature search of 16 December 2026 covered arXiv, the papers that cite
+      claimed here. The literature search of 16 and 17 December 2026 covered arXiv, the papers that cite
       arXiv:1410.5465, arXiv:1411.1032 and Kolodziejczyk 2018, the public lists of results on Left to
-      Solve and of the registry, DataCite and Zenodo, and general web searches by topic words. No earlier
+      Solve and of the registry, DataCite and Zenodo, MathOverflow and Mathematics Stack Exchange, and
+      general web searches by topic words. No earlier
       answer to Borsuk's question for compact ANRs or polyhedra and none to Moron's question was found.
-      MathSciNet and Google Scholar were not searched, MathOverflow and zbMATH only in part. A search can
+      MathSciNet and Google Scholar were not searched, zbMATH only in part. A search can
       miss work, and this is not a certification of priority.
 
   - title: 2-dimensional polyhedra with finite depth
@@ -125,6 +126,50 @@ sources:
       The first finitely presented group, not trivial and isomorphic to its own square, that we know. The
       group used here is the Steinberg group of another ring and was found later.
 
+  - title: Remark on R-equivalent spaces
+    authors: [T. Ganea]
+    year: 1952
+    type: paper
+    id: https://real-j.mtak.hu/7426/
+    location: "Acta Math. Acad. Sci. Hungar. 3 (1952), 295-297"
+    relationship: background
+    contributors:
+      - name: K. Borsuk
+        role: problem-proposer
+    note: >-
+      Quotes a question that Borsuk submitted in 1946, after S. Eilenberg, On the problems of topology,
+      Ann. of Math. 50 (1949), 247-260, Problem 4: if each of two spaces is homeomorphic to a retract of
+      the other, are their homology and cohomology groups isomorphic? "Assuming in addition that A and B
+      are absolute neighborhood retracts, are the homotopy groups of A and B isomorphic? Are A and B of
+      the same homotopy type?" Ganea proves yes under a condition on the composite of the two embeddings.
+      The question does not ask for compactness. The README derives the answer no to the last two questions,
+      also for compact ANRs, from the construction behind the first compared theorem; this step is not in
+      Lean. Ganea's paper was read, Eilenberg's list was not opened.
+      The first part of the question, on homology and cohomology groups, is not treated here. C. T. Yang, On
+      Borsuk's problem, Summa Brasil. Math. 3 (1952), 13-20, is about it according to J. de Groot, Canad. J.
+      Math. 9 (1957), 291-297, p. 292. E. Sasiada, Negative solution of I. Kaplansky's first test problem for
+      abelian groups and a problem of K. Borsuk concerning cohomology groups, Bull. Acad. Polon. Sci. 9
+      (1961), 331-334, is about it by its title. Neither was opened.
+
+  - title: On homotopy type and deformation retracts
+    authors: [R. H. Fox]
+    year: 1943
+    type: paper
+    location: "Ann. of Math. 44 (1943), 40-50, p. 43"
+    relationship: background
+    note: >-
+      Page 43: "It may happen, even for compact ANR-sets A and B, that no map of A into B has a 2-sided
+      inverse although maps of A into B can be found with either right or left inverses." Inverses are meant
+      up to homotopy. The example is the product of countably many figure eights, and the product of that
+      space with a circle. Each is a retract of the other, and their fundamental groups differ. The two spaces
+      are not ANRs in the sense used here, because their fundamental groups are uncountable and that of a
+      compact ANR is finitely presented. So the example does not answer the question for ANRs. For "ANR-sets"
+      Fox refers to N. Aronszajn and K. Borsuk, Fund. Math. 18 (1932), 193-197, Theorem 6, which is about
+      products of absolute retracts. For compact metric spaces in general the example gives the answer no,
+      before the question was asked. We know of no source that discusses this point. C. E.
+      Robinson, A Generalization of Retracts, thesis, University of Alabama, 1962, Example 2.15, gives the
+      example again, with credit to Fox. The three works were read.
+
   - title: Remark on spaces dominated by manifolds
     authors: [I. Berstein, T. Ganea]
     year: 1959
@@ -153,8 +198,9 @@ sources:
     location: "Indag. Math. 20 (1958), 460-462"
     relationship: background
     note: >-
-      ANRs that are not compact, dominate each other and are not homotopy equivalent. Not opened; cited
-      after arXiv:1410.5465.
+      ANRs that are not compact, dominate each other and are not homotopy equivalent. So they also answer
+      the question of 1946 for ANRs that are not compact; that each is a retract of the other is our reading of
+      the description in arXiv:1410.5465, Remark 3.11. Not opened.
 
   - title: What is the theory of shape?
     authors: [K. Borsuk, J. Dydak]
@@ -401,7 +447,8 @@ fidelity:
     The answer to Moron's question follows from the first theorem: two polyhedra take turns. The dimension
     is stated as an upper bound: every simplex has at most three vertices. The theorem on self-dominations
     says more than the question asks: the map is not injective on the fundamental group at some point.
-    Problem 4 of the paper, on infinite depth, is not answered.
+    Problem 4 of the paper, on infinite depth, is not answered. Borsuk's stricter question of 1946, on ANRs
+    that are homeomorphic to retracts of each other, is not stated in Lean.
 
 review:
   status: agent-reviewed
@@ -449,11 +496,11 @@ acknowledgements: >-
   groups, and M. Ramana for asking; W. Ji and J. Yang for the first finitely presented group isomorphic to
   its square that we know, and I. Chifan, D. Drimbe and A. Ioana for the step from a ring to a group;
   bufoproover for a finitely presented group that is a proper retract of itself; J. Dydak, A. Kadlof and
-  S. Nowak for keeping the question alive, and J. West for compact ANRs; M. Kervaire, R. Steinberg, S.
+  S. Nowak for keeping the question alive, S. Eilenberg and T. Ganea for its older form, and J. West for compact ANRs; M. Kervaire, R. Steinberg, S.
   Krstić and J. McCool for Steinberg groups, H. Hopf for the formula for the second homology, H. Tietze
   for moves between presentations, J. H. C. Whitehead for complexes that agree after adding spheres, S.
   Hartman and J. Mycielski for spaces of step functions, and K. Borsuk, J. Leray and A. Weil for the nerve
   theorem; J. M. Tyrer Jones, D. Meier and R. Hirshon for groups isomorphic to their squares, and G.
-  Baumslag and C. F. Miller for one that maps onto its square; I. Berstein, T. Ganea, S. Kwasik and T. E.
-  Stewart for the cases known before, and W. T. Gowers for the same question on Banach spaces. Built on
+  Baumslag and C. F. Miller for one that maps onto its square; I. Berstein, T. Ganea, S. Kwasik, T. E.
+  Stewart, R. H. Fox and C. E. Robinson for the cases known before, and W. T. Gowers for the same question on Banach spaces. Built on
   Lean 4 and Mathlib, with the work of all their contributors. We claim no approval by anybody cited here.

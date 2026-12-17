@@ -1,0 +1,237 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    Every maximal cyclic subgroup of a countable free group is a measure free factor: a question of Bridson,
+    Tweedale and Wilton
+  description: >-
+    A subgroup of a countable group is a measure free factor, in the sense of D. Gaboriau, if for some
+    essentially free action of the group that preserves a probability measure the orbit relation of the group
+    is the free product of the orbit relation of the subgroup and some other Borel equivalence relation. In
+    2005 M. R. Bridson, M. Tweedale and H. Wilton asked whether each maximal cyclic subgroup of a free group
+    is a measure free factor (arXiv:math/0511275, last page), and D. Gaboriau asked for all measure free
+    factors of the free group with two generators (arXiv:math/0503181, Question 3.9). The first theorem
+    answers the first question: yes, in every countable free group. The second theorem answers the
+    second question for cyclic subgroups: in every countable free group, a nontrivial element generates a
+    measure free factor exactly if it is not a proper power. This was known for several families of words
+    (Gaboriau 2005; Alonso 2012; Conley, Gaboriau, Marks and Tucker-Drob 2021), and that proper powers do not
+    generate measure free factors is a remark of Gaboriau. The idea of the proof: cut the orbits of the
+    element into long random intervals, add for each interval one new edge between its ends to the graph of
+    the action, and remove one old edge inside it. The intervals have levels, and an interval gives up an
+    edge only where all other lines have a higher level; then the exchanges do not disturb each other. The
+    randomness comes from an independent 2-adic integer on each orbit, and free products of equivalence
+    relations are turned into linear algebra. The proof uses Mathlib and Lean's three standard axioms only.
+    AI agents, directed by the author, found the argument and wrote the Lean proof and all text, this
+    abstract included. No human expert has reviewed this work.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.GR, math.DS]
+  msc2020: ["37A20", "20E05", "37A15", "22F10"]
+
+sources:
+  - title: A nontrivial element of a free group generates a measure free factor exactly if it is not a proper power
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: AI agents
+        role: >-
+          found the argument and wrote the Lean proof, the metadata and all text, under the author's
+          direction
+    note: >-
+      The written proof is in the public repository SauersML/group-approximation, file
+      research/maximal-cyclic-subgroups-are-measure-free-factors-pf.md. It was first committed there on 16
+      December 2026 at 16:48 UTC. The proof formalized here follows the same plan, with
+      four changes: free products of relations are treated by linear algebra and not by trees, the element
+      need not be cyclically reduced, the random intervals come from 2-adic integers and not from a renewal
+      process, and no ergodicity is used. The converse for proper powers is Gaboriau's remark; the proof of
+      it here is a different one. On 16 December 2026 two AI agents looked for earlier answers: web
+      searches, the titles of the papers that Semantic Scholar lists as citing arXiv:math/0511275 (16) and
+      arXiv:math/0503181 (82), and the passages on free factors in arXiv:1202.0571, 2104.07431v3,
+      2410.11754 and 2610.32038 and in the thesis of J. Alonso (Cornell, 2012), and arXiv:2610.34323 was
+      searched for free factors. On 17 December 2026 another AI agent searched again: the works that cite seven papers on this subject, arXiv, HAL, Zenodo
+      and DataCite, Crossref, zbMATH, OpenAIRE, theses, GitHub, problem lists and the web, in five
+      languages. No earlier answer was found. MathOverflow, MathSciNet and Google Scholar could not be
+      searched directly. A search can miss work, and this is not a certification of priority. The nearest
+      result is the theorem of D. Shlyakhtenko on von Neumann algebras below, sent to arXiv one day before
+      the proof here was committed.
+
+  - title: "Limit groups, positive-genus towers and measure-equivalence"
+    authors: [Martin R. Bridson, Michael Tweedale, Henry Wilton]
+    year: 2005
+    type: paper
+    id: https://arxiv.org/abs/math/0511275
+    location: >-
+      arXiv version 2, last paragraph; Ergodic Theory Dynam. Systems 27 (2007), 703-712
+    relationship: background
+    note: >-
+      "It is natural to ask if each maximal cyclic subgroup of F is a measure free factor." F is a free
+      group. The next question there, for the maximal abelian cyclic subgroups of towers, is not answered
+      here.
+
+  - title: Examples of groups that are measure equivalent to the free group
+    authors: [Damien Gaboriau]
+    year: 2005
+    type: paper
+    id: https://arxiv.org/abs/math/0503181
+    location: >-
+      arXiv version 2, Definition 3.1, Theorem 3.2, Question 3.9 and the remark after it; Ergodic Theory
+      Dynam. Systems 25 (2005), 1809-1827
+    relationship: background
+    note: >-
+      "What are all the measure free-factors of the free group F_2?" Also the source of the definition of
+      measure free factors, of the example of the product of commutators, and of the remark that a cyclic
+      subgroup that is strictly contained in a larger cyclic subgroup is not a measure free factor. The plan of
+      the proof here is that of Theorem 3.2, for which Gaboriau thanks Y. Peres for crucial indications, and
+      co-induced actions are in Section 3.4. The
+      definition of the free product of relations is repeated in Section 2.2.
+
+  - title: "Coût des relations d'équivalence et des groupes"
+    authors: [Damien Gaboriau]
+    year: 2000
+    type: paper
+    id: https://doi.org/10.1007/s002229900019
+    location: "Déf. IV.9; Invent. Math. 139 (2000), 41-98"
+    relationship: background
+    note: >-
+      The free product of equivalence relations. The definition was read in the author's copy; the paper of
+      2005 repeats it.
+
+  - title: Measure free factors of free groups
+    authors: [Juan Alonso]
+    year: 2012
+    type: paper
+    id: https://arxiv.org/abs/1202.0571
+    location: >-
+      the two theorems on free groups in the introduction; Groups Geom. Dyn. 8 (2014), 1-21
+    relationship: background
+    note: >-
+      The theorem for two families of words: a^k b^n in the free group with two generators, and x y_1 x^(m_1)
+      y_1^-1 ... y_k x^(m_k) y_k^-1. The introduction and Section 2 describe the question for cyclic
+      subgroups as posed by Gaboriau.
+
+  - title: One-ended spanning subforests and treeability of groups
+    authors: [Clinton T. Conley, Damien Gaboriau, Andrew S. Marks, Robin D. Tucker-Drob]
+    year: 2021
+    type: paper
+    id: https://arxiv.org/abs/2104.07431
+    location: arXiv version 3 (19 March 2026), the section on cyclic measure strong free factors
+    relationship: background
+    note: >-
+      The theorem for v w, with nontrivial words v and w in disjoint sets of generators, and for v t w t^-1,
+      with a generator t that does not occur in the nontrivial words v and w. The result there is stronger:
+      the orbit relation splits for every free action. The question which subgroups of a free group have this
+      stronger property is asked there and is not answered here.
+
+  - title: "On the Isomorphism of Semicircular Algebras: Free Complementation in Free Group Factors"
+    authors: [D. Shlyakhtenko]
+    year: 2026
+    type: paper
+    id: https://arxiv.org/abs/2610.19590
+    location: arXiv version 2 (15 December 2026), Theorem 6.5 and Section 7
+    relationship: background
+    note: >-
+      The parallel statement for von Neumann algebras: for g ≠ 1 in a free group of rank at least 2, the
+      algebra generated by g is freely complemented in the group factor exactly if g is not a proper power.
+      It answers a question of R. Boutonnet and S. Popa, see the next two entries.
+      Version 1 (October 2026) does not have it. It is not used here, and it says nothing about actions or
+      their orbit relations. Its proof also uses the Fox derivative of g, for another purpose.
+
+  - title: Maximal amenable MASAs of radial type in the free group factors
+    authors: [Rémi Boutonnet, Sorin Popa]
+    year: 2023
+    type: paper
+    id: https://arxiv.org/abs/2302.13355
+    location: Remark 1.4
+    relationship: background
+    note: >-
+      Leaves open whether the algebra generated by g is freely complemented in the group factor, for g that
+      is not a proper power and does not generate a free factor. Not used here.
+
+  - title: Coarse decomposition of II1 factors
+    authors: [Sorin Popa]
+    year: 2018
+    type: paper
+    id: https://arxiv.org/abs/1811.11016
+    location: Questions 5.5; Duke Math. J. 170 (2021), 3073-3110
+    relationship: background
+    note: >-
+      Asks whether there are maximal amenable subalgebras of the free group factors that are not freely
+      complemented. Not used here.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    CyclicMeasureFreeFactors/Challenge.lean states both theorems with the two definitions they need, and
+    CyclicMeasureFreeFactors/Solution.lean proves them from the other modules of the package. Not formalized:
+    the consequences for amalgams that are measure equivalent to free groups.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: CyclicMeasureFreeFactors.bridsonTweedaleWilton
+      file: CyclicMeasureFreeFactors/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-cyclic-measure-free-factors.json
+    - declaration: CyclicMeasureFreeFactors.isMeasureFreeFactor_zpowers_iff
+      file: CyclicMeasureFreeFactors/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-cyclic-measure-free-factors.json
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
+  notes: >-
+    The author directed the work. AI agents found the argument and wrote the Lean development, the metadata
+    and all text. The AI systems used are not named here.
+
+fidelity:
+  divergences: >-
+    Gaboriau calls an action free if almost every point has trivial stabilizer; this is written out here.
+    The second condition for free products in that paper speaks of almost every cycle; here it is stated for almost every
+    point and every cycle through it whose first step is in the first relation, which is the same because
+    the classes are countable. The probability space lies in the same universe as the group. Bridson,
+    Tweedale and Wilton do not say which rank the free group has; the first theorem is for every countable
+    free group, the trivial group and the integers included. The second theorem is stated for every countable
+    free group, not only for two generators.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    A separate AI agent, who did not write these files, compared the two definitions and the two statements
+    with the papers. Two AI agents without a part in the proof read the written version, and an AI agent read
+    the estimate of the probabilities in the Lean version. No human expert has reviewed this work.
+
+alignment:
+  namespace: CyclicMeasureFreeFactors
+  statements:
+    - source: M. R. Bridson, M. Tweedale and H. Wilton, arXiv:math/0511275v2, last paragraph
+      lean: CyclicMeasureFreeFactors.bridsonTweedaleWilton
+      module: CyclicMeasureFreeFactors.Challenge
+      status: proved
+      note: The answer to the question is yes, in every countable free group. The paper does not say which rank is meant.
+    - source: D. Gaboriau, arXiv:math/0503181v2, Question 3.9
+      lean: CyclicMeasureFreeFactors.isMeasureFreeFactor_zpowers_iff
+      module: CyclicMeasureFreeFactors.Challenge
+      status: proved
+      note: >-
+        The answer for cyclic subgroups, in every countable free group. Subgroups that are not cyclic are not
+        treated.
+
+acknowledgements: >-
+  The question is by M. R. Bridson, M. Tweedale and H. Wilton. The notions of measure free factor and of free
+  product of equivalence relations, the wider question, the first example that is not a free factor and the
+  remark on proper powers are due to D. Gaboriau. Families of words were treated by J. Alonso and by C. T.
+  Conley, D. Gaboriau, A. S. Marks and R. D. Tucker-Drob. The parallel theorem for von Neumann algebras is due
+  to D. Shlyakhtenko, after a question of R. Boutonnet and S. Popa. Y. Peres is thanked by Gaboriau for crucial
+  indications for Theorem 3.2, whose plan is followed here, and R. Sauer for pointing to co-induced actions. That subgroups of free groups are free is due to J.
+  Nielsen and O. Schreier, and the derivatives in free groups are due to R. Fox. Built on Lean 4 and Mathlib,
+  with the work of all their contributors. We claim no approval by anybody cited here.

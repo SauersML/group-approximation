@@ -13,6 +13,11 @@ equivalent to one, so for polyhedra the question is the same. Borsuk himself rep
 open", *What is the theory of shape?*, Bull. Austral. Math. Soc. 22, p. 168), and J. Dydak, A. Kadlof and S. Nowak state it for a wider
 class in their problem list of 1981.
 
+A stricter form is older. In 1946 Borsuk asked about two ANRs, each of them homeomorphic to a retract of the other: are their homotopy
+groups isomorphic, and are they of the same homotopy type? T. Ganea quotes this in 1952 ([*Remark on R-equivalent
+spaces*](https://real-j.mtak.hu/7426/), p. 295) after S. Eilenberg's problem list of 1949, and proves that the answer is yes under a
+further condition.
+
 Next to it stands a question posed by M. Moron, published by J. M. Sanjurjo in *Open Problems in Topology II* (edited by E. Pearl,
 2007) as Problem 1436. D. Kołodziejczyk gives it in 2018 (p. 51) as
 
@@ -21,6 +26,22 @@ Next to it stands a question posed by M. Moron, published by J. M. Sanjurjo in *
 
 **The answers.** No to Borsuk's question, already for finite polyhedra of dimension two, and yes to Moron's. In dimension one the answer
 to Borsuk's question is yes (arXiv:1411.1032, p. 2), so two is the smallest possible dimension.
+
+The two questions of 1946, as Ganea quotes them, are about ANRs and do not ask for compactness. With ANRs that are not compact T. E.
+Stewart gave the answer no in 1958 (*On R-equivalent spaces*); we know this only from arXiv:1410.5465, Remark 3.11. For compact ANRs the
+answer to both is no as well. This follows from the construction by a short argument that is not in Lean (see Scope).
+
+**An example of 1943.** Before Borsuk asked, R. H. Fox wrote (*On homotopy type and deformation retracts*, Ann. of Math. 44 (1943),
+40-50, p. 43):
+
+> "It may happen, even for compact ANR-sets A and B, that no map of A into B has a 2-sided inverse although maps of A into B can be
+> found with either right or left inverses."
+
+Inverses are meant up to homotopy. The example there is the product of countably many figure eights, and the product of that space with a
+circle. Each is a retract of the other, and their fundamental groups differ. These two spaces are not ANRs in the sense used here, because
+their fundamental groups are uncountable and that of a compact ANR is finitely presented. So the example does not answer the question for
+ANRs. For compact metric spaces in general it gives the answer no, before the question was asked. We know of no source that discusses this
+point. For polyhedra Borsuk still calls the question open in 1980.
 
 **Why it is interesting.** For sets there is the theorem of Cantor and Bernstein: if each of two sets fits into the other, they have
 the same size. Borsuk asks for the same in topology, where "fits into" means "is a retract up to homotopy". It holds for closed
@@ -103,8 +124,10 @@ more than half of the formal proof.
   and H. Hopf 1931 for the group theory). For polyhedra whose fundamental group is polycyclic-by-finite: D. Kołodziejczyk
   ([2005](https://doi.org/10.1016/j.topol.2003.09.016)); see also arXiv:1410.5465, Corollary 1.3. In dimension two D. Kołodziejczyk showed
   in 2016 and 2018 that a condition on the fundamental group is enough.
-- **Outside compact ANRs** the answer "no" was known: T. E. Stewart (1958) has ANRs that are not compact, and Komendarczyk, Kwasik and
-  Rosicki construct compact continua that are not ANRs (arXiv:1410.5465, Theorem 3.5).
+- **Outside compact ANRs** the answer "no" was known. T. E. Stewart (1958) has ANRs that are not compact. The earliest compact example
+  that we know is the one of R. H. Fox (1943) described above. C. E. Robinson's thesis (*A Generalization of Retracts*, University of
+  Alabama, 1962, Example 2.15) gives it again, with credit to Fox. Other compact continua that are not ANRs are in arXiv:1410.5465,
+  Theorem 3.5, by Komendarczyk, Kwasik and Rosicki.
 - **The group `G`.** The first finitely presented group `G ≅ G × G ≠ 1` that we know is due to W. Ji and J. Yang (14 December 2026,
   [doi:10.13140/RG.2.2.26320.14080](https://doi.org/10.13140/RG.2.2.26320.14080)). The one used here is another one. Finitely generated
   ones are due to J. M. Tyrer Jones (1974) and D. Meier (1982), and R. Hirshon and D. Meier (1992) called the finitely presented case
@@ -120,14 +143,21 @@ more than half of the formal proof.
 - **What is added here:** the group `U`, the step from groups to spaces without finite classifying spaces, dimension two, and the formal
   proof. No earlier answer to Borsuk's or to Moron's question was found; `formalization.yaml` says what was searched and what was not.
 
-Borsuk's book, the lists of 1981 and 2007, the papers of West, Stewart, Berstein and Ganea, Gowers, Kwasik, Tyrer Jones, Meier (1982),
-Baumslag and Miller, and Krstić and McCool, and Kołodziejczyk's of 2005 and 2016 were not opened; they are cited after abstracts, reviews
-or papers that quote them. We claim no approval by anybody cited here.
+Borsuk's book, the lists of 1949, 1981 and 2007, the papers of West, Stewart, Berstein and Ganea, Gowers, Kwasik, Tyrer Jones, Meier (1982),
+Baumslag and Miller, and Krstić and McCool, and Kołodziejczyk's of 2005 and 2016 were not opened; they are cited after abstracts, extracts,
+reviews or papers that quote them. We claim no approval by anybody cited here.
 
 ## Scope
 
 That two is the smallest possible dimension is quoted and not proved here. The theorems do not say what the fundamental groups of the
 polyhedra are. The sequence in the proof of theorem 4 has two homotopy types and not infinitely many.
+
+The question of 1946 is not treated in Lean. The argument is this. Thicken the two polyhedra to compact domains `V` and `W` in `ℝ⁵`.
+Let `s : V → W`, with values in the interior of `W`, have the left inverse `r` up to homotopy. For small `ε > 0` the map
+`e(v, c) = (s(v) + εc, εv)` embeds `V × [−1, 1]⁵` into `W × [−1, 1]⁵`; this formula is also in aiXiv:2612.02318, Section 4. On the
+image, the inverse of `e` is homotopic to the restriction of `(w, d) ↦ (r(w), 0)`. So by Borsuk's homotopy extension theorem it extends
+to all of `W × [−1, 1]⁵`, and the image is a retract. The same works with `V` and `W` exchanged. The two products are compact ANRs of
+dimension ten, each homeomorphic to a retract of the other, with the fundamental groups `U` and `U × G`, which are not isomorphic.
 
 ## How it was made
 

@@ -140,6 +140,23 @@ sources:
       693-699), explicit in work of B. Nica; these were not opened. Not
       formalized here.
 
+  - title: Questions
+    authors: [Anthony Genevois]
+    year: "2026"
+    type: other
+    id: https://sites.google.com/view/agenevois/questions
+    location: "List of questions on the author's page, undated, read on 17 December 2026; it cites a paper of August 2022"
+    relationship: background
+    contributors:
+      - name: Anthony Genevois
+        role: problem-proposer
+    note: >-
+      On Brin-Thompson's group nV it asks: "Has Brin-Thompson's
+      group nV the fixed-point property FW" and "Is the group a-T-menable?" The
+      list does not ask there about property (T). For n at least 2 the answers
+      follow from property (T): yes to the first and no to the second. These
+      steps are not formalized here.
+
   - title: "Topological full groups"
     authors: [Owen Tanner]
     year: "2024"
@@ -279,6 +296,18 @@ sources:
       unitary representation of V with an almost invariant vector and without
       nonzero vectors invariant under [F, F]. The proof of this case here is
       another one.
+
+  - title: Groupes de Neretin et propriété (T) de Kazhdan
+    authors: [Andrés Navas]
+    year: "2002"
+    type: paper
+    id: https://www.numdam.org/item/CRMATH_2002__335_10_789_0/
+    location: "Page 790; C. R. Acad. Sci. Paris, Ser. I 335 (2002), 789-792"
+    relationship: background
+    note: >-
+      Remarks in passing that the method used there for Neretin's groups gives a new
+      proof that Thompson's groups T (called G there) and V do not have property (T),
+      with a reference to Farley's work. The proof for V is not written out there.
 
   - title: Proper isometric actions of Thompson's groups on Hilbert space
     authors: [Daniel S. Farley]
@@ -652,15 +681,15 @@ alignment:
 acknowledgements: >-
   The earliest print of the question that we found is Matthew C. B. Zaremsky's
   list (2023, for all nV); Anthony Genevois and then Roman Sauer and Eduard
-  Schesler asked it for 2V in 2026. Hiroki Matui, Zaremsky and Owen Tanner asked
-  about the Haagerup property. The groups are due to Matthew G. Brin, who
+  Schesler asked it for 2V in 2026. Hiroki Matui, Zaremsky, Owen Tanner and Genevois
+  asked about the Haagerup property, and Genevois about actions on median graphs. The groups are due to Matthew G. Brin, who
   also proved that they are simple; that they are finitely presented is due to
   Brin for 2V and to Johanna Hennig and Francesco Matucci for all n, and that no
   two of them are isomorphic to Collin Bleak and Daniel Lanoue; property (T) to
   David A. Kazhdan; its definition by Kazhdan pairs is taken from Bachir Bekka, Pierre de
   la Harpe and Alain Valette. The case of large n is due to Sauer and Schesler,
-  the case n = 1 to Daniel S. Farley; a direct proof of this case is due to
-  Arnaud Brothier and Vaughan F. R. Jones. Weaker statements for all n at least 2
+  the case n = 1 to Daniel S. Farley; Andrés Navas remarked in 2002 that another
+  method gives it too, and a direct proof is due to Arnaud Brothier and Vaughan F. R. Jones. Weaker statements for all n at least 2
   are due to Motoko Kato (actions on trees), to Francesco Fournier-Facio, Xiaolei
   Wu and Matthew C. B. Zaremsky by a criterion of Anthony Genevois (cube
   complexes of finite dimension), and to Antonin Callard and Ville Salo, with

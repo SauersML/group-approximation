@@ -1,0 +1,78 @@
+/-
+Copyright (c) 2026 Sauers. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+module
+
+public import Mathlib
+public import AsphericalHopfQuestion.Aspherical.NbhdExtensor
+public import AsphericalHopfQuestion.Aspherical.Exchange
+public import AsphericalHopfQuestion.Aspherical.Extension
+
+/-!
+# Changing a map on a piece that is a neighbourhood retract
+
+* `IsNbhdRetract.isEuclideanRetract`: let `X` be a neighbourhood retract of some `ℝ^ι`.  Then every
+  nonempty neighbourhood retract `A` of `X` is one too.
+* `IsNbhdRetract.locallyPathConnectedSpace`: a neighbourhood retract of a locally path connected
+  space is locally path connected.
+-/
+
+@[expose] public section
+
+-- Several terms are compared after unfolding definitions in their types.
+set_option backward.isDefEq.respectTransparency.types false
+
+namespace AsphericalHopfQuestion.Aspherical
+
+open Set Topology
+
+section Retract
+
+variable {X : Type*} [TopologicalSpace X] {A : Set X}
+
+/-- A nonempty neighbourhood retract of a neighbourhood retract of `ℝ^ι` is one. -/
+theorem IsNbhdRetract.isEuclideanRetract (hA : IsNbhdRetract A) (hX : IsEuclideanRetract X)
+    (hne : A.Nonempty) : IsEuclideanRetract A := by
+  classical
+  obtain ⟨ι, _, e, U, R, hU, hR, he⟩ := hX
+  obtain ⟨O, r, hO, hAO, hr, hrA, hr1⟩ := hA
+  obtain ⟨a₀, ha₀⟩ := hne
+  have hW : IsOpen (U ∩ R ⁻¹' O) := hR.isOpen_inter_preimage hU hO
+  let g : (ι → ℝ) → A := fun z ↦ if h : r (R z) ∈ A then ⟨r (R z), h⟩ else ⟨a₀, ha₀⟩
+  have hg : ∀ z, r (R z) ∈ A → (g z : X) = r (R z) := fun z h ↦
+    congrArg Subtype.val (dif_pos h)
+  have hgc : ContinuousOn g (U ∩ R ⁻¹' O) := by
+    refine IsEmbedding.subtypeVal.isInducing.continuousOn_iff.2 ?_
+    have c : ContinuousOn (fun z ↦ r (R z)) (U ∩ R ⁻¹' O) :=
+      hr.comp (hR.mono inter_subset_left) fun z hz ↦ hz.2
+    exact c.congr fun z hz ↦ hg z (hrA hz.2)
+  have hec : Continuous fun a : A ↦ e (a : X) := e.continuous.comp continuous_subtypeVal
+  refine ⟨ι, inferInstance, ⟨_, hec⟩, U ∩ R ⁻¹' O, g, hW, hgc, fun a ↦ ?_⟩
+  have h1 : R (e (a : X)) = a := (he a).2
+  have h2 : r (R (e (a : X))) = a := by
+    rw [h1]
+    exact hr1 a a.2
+  have h3 : R (e (a : X)) ∈ O := by
+    rw [h1]
+    exact hAO a.2
+  have h4 : r (R (e (a : X))) ∈ A := by
+    rw [h2]
+    exact a.2
+  exact ⟨⟨(he a).1, h3⟩, Subtype.ext ((hg _ h4).trans h2)⟩
+
+/-- A neighbourhood retract of a locally path connected space is locally path connected. -/
+theorem IsNbhdRetract.locallyPathConnectedSpace [LocallyPathConnectedSpace X]
+    (hA : IsNbhdRetract A) : LocallyPathConnectedSpace A := by
+  obtain ⟨O, r, hO, hAO, hr, hrA, hr1⟩ := hA
+  have : LocallyPathConnectedSpace O := hO.locallyPathConnectedSpace
+  have c : Continuous fun x : O ↦ (⟨r x, hrA x.2⟩ : A) :=
+    (continuousOn_iff_continuous_domRestrict.1 hr).subtype_mk _
+  have d : Continuous fun a : A ↦ (⟨a, hAO a.2⟩ : O) := continuous_subtypeVal.subtype_mk _
+  have h : IsQuotientMap fun x : O ↦ (⟨r x, hrA x.2⟩ : A) :=
+    IsQuotientMap.of_inverse d c fun a ↦ Subtype.ext (hr1 a a.2)
+  exact h.locallyPathConnectedSpace
+
+end Retract
+
+end AsphericalHopfQuestion.Aspherical

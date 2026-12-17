@@ -1,0 +1,12 @@
+{
+  "challenge_module": "LightRoadNetworks.Challenge",
+  "solution_module": "LightRoadNetworks.Solution",
+  "theorem_names": [
+    "LightRoadNetworks.exists_light_steinerSpanner"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

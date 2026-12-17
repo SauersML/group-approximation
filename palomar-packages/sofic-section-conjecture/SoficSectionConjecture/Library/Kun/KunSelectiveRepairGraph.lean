@@ -363,7 +363,10 @@ theorem unmatchedCount_le
     (marker_ne : ∀ s, marker s ≠ stubEndpoint X P s.1) :
     (editWitness X P B marker marker_ne).unmatchedCount ≤
       3 * (X.crossingEdges P.block).card + (badSourceEdges X B).card := by
-  rw [EdgeEditWitness.unmatchedCount]
+  have h : (editWitness X P B marker marker_ne).unmatchedCount =
+      (editWitness X P B marker marker_ne).sourceUnmatched.card +
+        (editWitness X P B marker marker_ne).targetUnmatched.card := rfl
+  rw [h]
   have hs := card_sourceUnmatched_le X P B marker marker_ne
   have ht := card_targetUnmatched_le X P B marker marker_ne
   omega

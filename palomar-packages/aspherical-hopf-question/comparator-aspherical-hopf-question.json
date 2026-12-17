@@ -1,0 +1,12 @@
+{
+  "challenge_module": "AsphericalHopfQuestion.Challenge",
+  "solution_module": "AsphericalHopfQuestion.Solution",
+  "theorem_names": [
+    "AsphericalHopfQuestion.exists_degreeOne_onto_not_injective",
+    "AsphericalHopfQuestion.exists_not_isHopfian",
+    "AsphericalHopfQuestion.not_neofytidisProblem12",
+    "AsphericalHopfQuestion.not_neofytidisProblem211",
+    "AsphericalHopfQuestion.not_asphericalDegreeOneQuestion"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -32,11 +32,13 @@ With theorems of others more follows, which is not part of the Lean proof:
   Lanoue 2010](https://arxiv.org/abs/0807.4955)).
 * For `n ≥ 2`, `nV` does not have the Haagerup property. H. Matui asked this in [2016](https://arxiv.org/abs/1602.00383)
   (page 23) for a larger family that contains all `nV`, then Zaremsky, and O. Tanner in 2024 for `2V`
-  ([thesis](https://theses.gla.ac.uk/84586/), Question 4.5.3).
+  ([thesis](https://theses.gla.ac.uk/84586/), Question 4.5.3). Genevois asks it for all `nV` in an online [list of
+  questions](https://sites.google.com/view/agenevois/questions).
 * All actions of these groups on median graphs have bounded orbits ([I. Chatterji, C. Druţu and F.
   Haglund](https://arxiv.org/abs/0704.3749), Theorem 1.2; for discrete groups this direction goes back, as they write, to G.
   Niblo and L. Reeves (1997), G. Niblo and M. Roller (1998) and B. Nica). Sauer and Schesler announce this for all `n ≥ 2`,
-  by a result of N. Matte Bon, V. Nekrashevych and T. Zheng. Genevois asked it for `2V`.
+  by a result of N. Matte Bon, V. Nekrashevych and T. Zheng. Genevois asks it for all `nV` in the
+  same list.
 
 ## The theorems
 
@@ -91,9 +93,11 @@ is not used here. Property (T) is due to D. A. Kazhdan (1967); its definition he
 Harpe and A. Valette.
 
 **One sequence.** That `V` has the Haagerup property, and so not property (T), is due to Farley
-([2003](https://doi.org/10.1155/S107379280321014X), corrigendum [2023](https://doi.org/10.1093/imrn/rnab325)). A. Brothier
-and V. F. R. Jones ([2019](https://arxiv.org/abs/1805.02177), Section 2) prove directly that `V` does not have property (T),
-by a unitary representation with almost invariant vectors and no nonzero invariant vector. The proof here is another one.
+([2003](https://doi.org/10.1155/S107379280321014X), corrigendum [2023](https://doi.org/10.1093/imrn/rnab325)). A. Navas
+([2002](https://www.numdam.org/item/CRMATH_2002__335_10_789_0/), page 790) remarks that the method used there for Neretin's
+groups gives another proof that `V` does not have property (T). A. Brothier and V. F. R. Jones
+([2019](https://arxiv.org/abs/1805.02177), Section 2) prove it directly, by a unitary representation with almost invariant
+vectors and no nonzero invariant vector. The proof here is another one.
 The action and the set in step 5 are those of B. Hughes ([2009](https://arxiv.org/abs/0804.0610)), who calls this a zipper
 action and finds the idea in Farley's paper. The bound under property (T) is one direction of a theorem of G. Robertson and
 T. Steger ([1998](https://arxiv.org/abs/1302.5789), Theorem 2.1); see also Y. Cornulier

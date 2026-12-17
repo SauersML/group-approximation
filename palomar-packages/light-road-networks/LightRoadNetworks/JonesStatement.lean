@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib
+public import LightRoadNetworks.Nets
 
 /-!
 # Flatness of a connected union of segments at all places and scales: the statement
@@ -12,7 +13,8 @@ public import Mathlib
 P. Jones (plane) and K. Okikiolu (all dimensions): for a connected set `Γ` of finite length, the
 squares of the numbers that measure how far `Γ` is from a line, summed over all places and scales
 with the scale as weight, are at most a constant times the length of `Γ`. Here `Γ` is a connected
-finite union of segments. This file has only the definition and the statement.
+finite union of segments. This file has only the statement. The number `beta` is defined in
+`LightRoadNetworks/Nets.lean`.
 
 The proof follows Section 3 of C. J. Bishop, *The traveling salesman theorem for Jordan curves*,
 Adv. Math. 404 (2022): count the hyperplanes that meet `Γ` in two points far from each other.
@@ -23,15 +25,6 @@ Adv. Math. 404 (2022): count the hyperplanes that meet `Γ` in two points far fr
 open Metric Set
 
 namespace LightRoadNetworks
-
-/-- `beta Γ q r D` is the smallest `b ≥ 0` for which there is a line such that every point of `Γ` in
-the closed ball of radius `r` around `q` has distance at most `b * D` from the line. The line is
-`{p + t • v | t : ℝ}` with a unit vector `v`. "Smallest" is an infimum; it is `0` if `d = 0`, where
-there is no line. -/
-noncomputable def beta {d : ℕ} (Γ : Set (EuclideanSpace ℝ (Fin d))) (q : EuclideanSpace ℝ (Fin d))
-    (r D : ℝ) : ℝ :=
-  sInf {b : ℝ | 0 ≤ b ∧ ∃ p v : EuclideanSpace ℝ (Fin d), ‖v‖ = 1 ∧
-    ∀ x ∈ Γ ∩ closedBall q r, ∃ t : ℝ, dist x (p + t • v) ≤ b * D}
 
 /-- **The theorem of Jones and Okikiolu for finite unions of segments.** For each dimension `d` and
 each `A` there is a constant `C` with the following property. Let `Γ` be a connected union of

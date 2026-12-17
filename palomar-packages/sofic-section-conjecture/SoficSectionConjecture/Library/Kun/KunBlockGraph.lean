@@ -84,9 +84,11 @@ theorem unmatchedCount_editWitness (X : FiniteMultiGraph)
     (P : BlockStructure X.vertex) :
     (editWitness X P).unmatchedCount =
       (X.crossingEdges P.block).card := by
-  rw [EdgeEditWitness.unmatchedCount, sourceUnmatched_editWitness,
-    targetUnmatched_editWitness]
-  simp
+  have h : (editWitness X P).unmatchedCount =
+      (editWitness X P).sourceUnmatched.card +
+        (editWitness X P).targetUnmatched.card := rfl
+  rw [h, sourceUnmatched_editWitness, targetUnmatched_editWitness,
+    Finset.card_empty, Nat.add_zero]
 
 theorem editDistance_le_two_mul_crossing (X : FiniteMultiGraph)
     (P : BlockStructure X.vertex) :

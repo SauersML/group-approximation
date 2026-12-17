@@ -1,0 +1,300 @@
+/-
+Copyright (c) 2026 Sauers. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+module
+
+public import Mathlib
+public import AsphericalHopfQuestion.Construction.SubspaceHomology
+public import AsphericalHopfQuestion.Topology.Spheres
+
+/-!
+# The complement of a finite union of boxes in `ℝⁿ`
+
+Let `E` be a real normed space of dimension `k + 1`, `k ≥ 1`, and `A ⊆ E` a connected union of
+finitely many compact convex sets, for example of closed boxes.  For every `x ∈ A` the inclusion
+`E ∖ A → E ∖ {x}` is an isomorphism on `H_k`, and `H_k(E ∖ {x})` is
+infinite cyclic (`nonempty_iso_int_compl_singleton`).
+
+This is the case of Hatcher, *Algebraic Topology*, Lemma 3.27, that is needed for the degree, with
+`H_k` of complements in place of `H_{k+1}` of pairs.  The proof is Mayer-Vietoris by induction over
+the number of sets.  The induction runs over all finite unions, connected or not, because the
+intersection of a connected union with one more set need not be connected.
+
+Also `isZero_homology_compl_iUnion`: the complement of a finite union of compact convex sets,
+connected or not, has no homology from degree `k + 1` on.
+-/
+
+@[expose] public section
+
+set_option backward.defeqAttrib.useBackward true
+
+set_option backward.isDefEq.respectTransparency false
+
+set_option backward.isDefEq.respectTransparency.types false
+
+namespace AsphericalHopfQuestion.Construction
+
+open CategoryTheory CategoryTheory.Limits
+
+open AsphericalHopfQuestion.Singular
+
+noncomputable section
+
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+section Point
+
+variable [FiniteDimensional ℝ E]
+
+/-- The complement of a point in a space of dimension `k + 1` is homotopy equivalent to `S^k`. -/
+def complSingletonEquivSphere {k : ℕ} (hE : Module.finrank ℝ E = k + 1) (x : E) :
+    ContinuousMap.HomotopyEquiv ↥({x}ᶜ : Set E) (Sphere k) :=
+  let e : E ≃L[ℝ] EuclideanSpace ℝ (Fin (k + 1)) :=
+    ContinuousLinearEquiv.ofFinrankEq (hE.trans finrank_euclideanSpace_fin.symm)
+  let h : ↥({x}ᶜ : Set E) ≃ₜ ↥({0}ᶜ : Set (EuclideanSpace ℝ (Fin (k + 1)))) :=
+    ((Homeomorph.addRight (-x)).trans e.toHomeomorph).subtype
+      (p := fun y : E => y ∈ ({x}ᶜ : Set E))
+      (q := fun z : EuclideanSpace ℝ (Fin (k + 1)) => z ∈ ({0}ᶜ : Set _)) (fun y => by
+        refine not_congr ⟨fun h => ?_, fun h => ?_⟩
+        · have h' : y = x := h
+          show e (y + -x) = 0
+          rw [h', add_neg_cancel, map_zero]
+        · have h' : e (y + -x) = 0 := h
+          have h'' : y + -x = 0 := e.injective (h'.trans (map_zero e).symm)
+          show y = x
+          exact add_neg_eq_zero.1 h'')
+  h.toHomotopyEquiv.trans (AlgTop.puncturedHomotopyEquivSphere (EuclideanSpace ℝ (Fin (k + 1))))
+
+/-- The isomorphism on homology induced by a homotopy equivalence. -/
+def homologyIsoOfEquiv {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] (i : ℕ)
+    (e : ContinuousMap.HomotopyEquiv X Y) : Homology i X ≅ Homology i Y :=
+  have := isIso_homologyMap_of_homotopic i e.toFun e.invFun e.left_inv e.right_inv
+  asIso (homologyMap i e.toFun)
+
+theorem isZero_homology_compl_singleton {k : ℕ} (hE : Module.finrank ℝ E = k + 1) (x : E) {i : ℕ}
+    (hi : k + 1 ≤ i) : IsZero (Homology i ↥({x}ᶜ : Set E)) := by
+  have h : IsZero (Homology i (Sphere k)) := CharClass.sphereHomologyOf_isZero_of_gt ℤ k i hi
+  exact h.of_iso (homologyIsoOfEquiv i (complSingletonEquivSphere hE x))
+
+theorem nonempty_iso_int_compl_singleton {k : ℕ} (hk : 1 ≤ k) (hE : Module.finrank ℝ E = k + 1)
+    (x : E) : Nonempty (Homology k ↥({x}ᶜ : Set E) ≅ ModuleCat.of ℤ ℤ) :=
+  ⟨homologyIsoOfEquiv k (complSingletonEquivSphere hE x) ≪≫
+    modelIso_of_sphereTopHomologyIso (sphereTopHomologyIso_unconditional k hk)⟩
+
+end Point
+
+/-- At time `1` the point `y`, at time `0` the point at distance `ρ` from `x` on the ray from `x`
+through `y`; in between a straight line. -/
+def radial (x : E) (ρ t : ℝ) (y : E) : E := x + ((1 - t) * (ρ / ‖y - x‖) + t) • (y - x)
+
+theorem radial_one (x : E) (ρ : ℝ) (y : E) : radial x ρ 1 y = y := by
+  unfold radial
+  rw [sub_self, zero_mul, zero_add, one_smul, add_sub_cancel]
+
+omit [NormedSpace ℝ E] in
+theorem radial_coeff_pos {x y : E} {ρ t : ℝ} (hρ : 0 < ρ) (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1)
+    (hy : y ≠ x) : 0 < (1 - t) * (ρ / ‖y - x‖) + t := by
+  have hq : 0 < ρ / ‖y - x‖ := div_pos hρ (norm_pos_iff.2 (sub_ne_zero.2 hy))
+  rcases ht₀.eq_or_lt with h | h
+  · rw [← h, sub_zero, one_mul, add_zero]
+    exact hq
+  · exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.2 ht₁) hq.le) h
+
+theorem radial_ne {x y : E} {ρ t : ℝ} (hρ : 0 < ρ) (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) (hy : y ≠ x) :
+    radial x ρ t y ≠ x := by
+  intro h
+  have h' : ((1 - t) * (ρ / ‖y - x‖) + t) • (y - x) = 0 := by
+    have h'' : x + ((1 - t) * (ρ / ‖y - x‖) + t) • (y - x) = x + 0 := by
+      rw [add_zero]
+      exact h
+    exact add_left_cancel h''
+  rcases smul_eq_zero.1 h' with h'' | h''
+  · exact (radial_coeff_pos hρ ht₀ ht₁ hy).ne' h''
+  · exact hy (sub_eq_zero.1 h'')
+
+/-- The radial push stays outside a convex set that contains `x` and lies in the ball. -/
+theorem radial_notMem {C : Set E} (hC : Convex ℝ C) {x : E} (hx : x ∈ C) {ρ : ℝ} (hρ : 0 < ρ)
+    (hb : C ⊆ Metric.ball x ρ) {t : ℝ} (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) {y : E} (hy : y ∉ C) :
+    radial x ρ t y ∉ C := by
+  have hyx : y ≠ x := fun h => hy (h ▸ hx)
+  have hn : 0 < ‖y - x‖ := norm_pos_iff.2 (sub_ne_zero.2 hyx)
+  have hc := radial_coeff_pos hρ ht₀ ht₁ hyx
+  obtain ⟨c, hcdef⟩ : ∃ c, c = (1 - t) * (ρ / ‖y - x‖) + t := ⟨_, rfl⟩
+  have hr : radial x ρ t y = x + c • (y - x) := by
+    rw [hcdef]
+    rfl
+  rw [← hcdef] at hc
+  rw [hr]
+  intro hmem
+  rcases le_or_gt 1 c with h1 | h1
+  · apply hy
+    have hle : c⁻¹ ≤ 1 := inv_le_one_of_one_le₀ h1
+    have h := hC hx hmem (sub_nonneg.2 hle) (inv_nonneg.2 hc.le) (sub_add_cancel 1 c⁻¹)
+    have e : (1 - c⁻¹) • x + c⁻¹ • (x + c • (y - x)) = y := by
+      rw [smul_add, smul_smul, inv_mul_cancel₀ hc.ne', one_smul, ← add_assoc, ← add_smul,
+        sub_add_cancel, one_smul, add_sub_cancel]
+    rwa [e] at h
+  · have hq : ρ / ‖y - x‖ < 1 := by
+      by_contra hcon
+      have hcon' : 1 ≤ ρ / ‖y - x‖ := not_lt.1 hcon
+      have := mul_nonneg (sub_nonneg.2 ht₁) (sub_nonneg.2 hcon')
+      nlinarith
+    have hqc : ρ / ‖y - x‖ ≤ c := by
+      have := mul_nonneg ht₀ (sub_nonneg.2 hq.le)
+      nlinarith
+    have hρc : ρ ≤ c * ‖y - x‖ := (div_le_iff₀ hn).1 hqc
+    have hd : dist (x + c • (y - x)) x < ρ := Metric.mem_ball.1 (hb hmem)
+    rw [dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_of_nonneg hc.le] at hd
+    exact absurd hρc (not_le.2 hd)
+
+theorem radial_zero_notMem {C : Set E} {x : E} {ρ : ℝ} (hρ : 0 < ρ)
+    (hb : C ⊆ Metric.ball x ρ) {y : E} (hy : y ≠ x) : radial x ρ 0 y ∉ C := by
+  intro hmem
+  have hn : 0 < ‖y - x‖ := norm_pos_iff.2 (sub_ne_zero.2 hy)
+  have hd : dist (radial x ρ 0 y) x < ρ := Metric.mem_ball.1 (hb hmem)
+  unfold radial at hd
+  rw [sub_zero, one_mul, add_zero, dist_eq_norm, add_sub_cancel_left, norm_smul,
+    Real.norm_of_nonneg (div_pos hρ hn).le, div_mul_cancel₀ _ hn.ne'] at hd
+  exact lt_irrefl _ hd
+
+theorem continuous_radial {S : Set E} {x : E} (ρ : ℝ) (hS : ∀ y ∈ S, y ≠ x) :
+    Continuous fun p : unitInterval × S => radial x ρ (p.1 : ℝ) (p.2 : E) := by
+  have h₁ : Continuous fun p : unitInterval × S => ((p.1 : unitInterval) : ℝ) :=
+    continuous_subtypeVal.comp continuous_fst
+  have h₂ : Continuous fun p : unitInterval × S => ((p.2 : S) : E) - x :=
+    (continuous_subtypeVal.comp continuous_snd).sub continuous_const
+  have h₃ : ∀ p : unitInterval × S, ‖((p.2 : S) : E) - x‖ ≠ 0 := fun p =>
+    norm_ne_zero_iff.2 (sub_ne_zero.2 (hS p.2 p.2.2))
+  have h₄ : Continuous fun p : unitInterval × S => ρ / ‖((p.2 : S) : E) - x‖ :=
+    continuous_const.div h₂.norm h₃
+  unfold radial
+  exact continuous_const.add ((((continuous_const.sub h₁).mul h₄).add h₁).smul h₂)
+
+theorem compl_subset_compl_singleton {X : Type} {A : Set X} {x : X} (hx : x ∈ A) :
+    Aᶜ ⊆ ({x}ᶜ : Set X) :=
+  Set.compl_subset_compl.2 (Set.singleton_subset_iff.2 hx)
+
+/-- For `C` convex and bounded and `x ∈ C`, the inclusion `E ∖ C → E ∖ {x}` is an isomorphism on
+homology.  The point `x` may lie on the boundary of `C`. -/
+theorem isIso_setIncl_compl_convex (i : ℕ) {C : Set E} (hC : Convex ℝ C)
+    (hbd : Bornology.IsBounded C) {x : E} (hx : x ∈ C) :
+    IsIso (setIncl i (compl_subset_compl_singleton hx)) := by
+  obtain ⟨ρ, hρ, hb⟩ := hbd.subset_ball_lt 0 x
+  have hCx : ∀ y ∈ Cᶜ, y ≠ x := fun y hy h => hy (h ▸ hx)
+  have hxx : ∀ y ∈ ({x}ᶜ : Set E), y ≠ x := fun y hy h => hy h
+  have hι : Continuous fun y : ↥({x}ᶜ : Set E) => ((0 : unitInterval), y) :=
+    continuous_const.prodMk continuous_id
+  let g : C(↥({x}ᶜ : Set E), ↥(Cᶜ)) :=
+    ⟨fun y => ⟨radial x ρ ((0 : unitInterval) : ℝ) y, radial_zero_notMem hρ hb (hxx y y.2)⟩,
+      ((continuous_radial ρ hxx).comp hι).subtype_mk _⟩
+  refine isIso_setMap i (ContinuousMap.id E)
+    (mapsTo_id_of_subset (compl_subset_compl_singleton hx)) g ?_ ?_
+  · exact Nonempty.intro {
+      toFun := fun p => ⟨radial x ρ (p.1 : ℝ) (p.2 : E),
+        radial_notMem hC hx hρ hb p.1.2.1 p.1.2.2 p.2.2⟩
+      continuous_toFun := (continuous_radial ρ hCx).subtype_mk _
+      map_zero_left := fun _ => rfl
+      map_one_left := fun y => Subtype.ext (radial_one x ρ (y : E)) }
+  · exact Nonempty.intro {
+      toFun := fun p => ⟨radial x ρ (p.1 : ℝ) (p.2 : E),
+        radial_ne hρ p.1.2.1 p.1.2.2 (hxx p.2 p.2.2)⟩
+      continuous_toFun := (continuous_radial ρ hxx).subtype_mk _
+      map_zero_left := fun _ => rfl
+      map_one_left := fun y => Subtype.ext (radial_one x ρ (y : E)) }
+
+/-- What the induction proves about the open set `B = X ∖ A`: no homology from degree `k + 1` on,
+and a class of degree `k` is zero if it is zero in `X ∖ {x}` for every `x ∉ B`. -/
+def DetectedByPoints {X : Type} [TopologicalSpace X] (k : ℕ) (B : Set X) : Prop :=
+  (∀ i, k + 1 ≤ i → IsZero (Homology i B)) ∧
+    ∀ a : Homology k B, (∀ (x : X) (hx : B ⊆ ({x}ᶜ : Set X)), (setIncl k hx).hom a = 0) → a = 0
+
+theorem detectedByPoints_congr {X : Type} [TopologicalSpace X] {k : ℕ} {B B' : Set X}
+    (h : B = B') (hB : DetectedByPoints k B) : DetectedByPoints k B' := h ▸ hB
+
+/-- The step of the induction, by Mayer-Vietoris. -/
+theorem DetectedByPoints.inter {X : Type} [TopologicalSpace X] {k : ℕ} {B B' : Set X}
+    (hB : IsOpen B) (hB' : IsOpen B')
+    (h : DetectedByPoints k B) (h' : DetectedByPoints k B')
+    (hU : ∀ i, k + 1 ≤ i → IsZero (Homology i ↥(B ∪ B'))) : DetectedByPoints k (B ∩ B') := by
+  refine ⟨fun i hi => isZero_homology_inter i hB hB' (hU (i + 1) (by omega)) (h.1 i hi)
+    (h'.1 i hi), fun a ha => ?_⟩
+  refine eq_zero_of_setIncl_eq_zero k hB hB' (hU (k + 1) le_rfl) a ?_ ?_
+  · refine h.2 _ fun x hx => ?_
+    rw [setIncl_setIncl]
+    exact ha x _
+  · refine h'.2 _ fun x hx => ?_
+    rw [setIncl_setIncl]
+    exact ha x _
+
+theorem detectedByPoints_univ {k : ℕ} (hk : 1 ≤ k) :
+    DetectedByPoints k (Set.univ : Set E) := by
+  refine ⟨fun i hi => isZero_homology_of_convex convex_univ (by omega), fun a _ => ?_⟩
+  have := ModuleCat.subsingleton_of_isZero
+    (isZero_homology_of_convex (convex_univ (𝕜 := ℝ) (E := E)) hk)
+  exact Subsingleton.elim _ _
+
+section Unions
+
+variable [FiniteDimensional ℝ E] {k : ℕ}
+
+theorem detectedByPoints_compl_convex (hk : 1 ≤ k) (hE : Module.finrank ℝ E = k + 1) {C : Set E}
+    (hC : Convex ℝ C) (hbd : Bornology.IsBounded C) : DetectedByPoints k (Cᶜ) := by
+  rcases C.eq_empty_or_nonempty with rfl | ⟨x, hx⟩
+  · exact detectedByPoints_congr Set.compl_empty.symm (detectedByPoints_univ hk)
+  · refine ⟨fun i hi => ?_, fun a ha => ?_⟩
+    · have := isIso_setIncl_compl_convex i hC hbd hx
+      exact (isZero_homology_compl_singleton hE x hi).of_iso
+        (asIso (setIncl i (compl_subset_compl_singleton hx)))
+    · have hiso := isIso_setIncl_compl_convex k hC hbd hx
+      have hinj := ((ConcreteCategory.isIso_iff_bijective
+        (setIncl k (compl_subset_compl_singleton hx))).1 hiso).1
+      exact hinj ((ha x (compl_subset_compl_singleton hx)).trans (map_zero _).symm)
+
+/-- **The induction over the number of sets.** -/
+theorem detectedByPoints_compl_biUnion (hk : 1 ≤ k) (hE : Module.finrank ℝ E = k + 1) {ι : Type}
+    (s : Finset ι) : ∀ C : ι → Set E, (∀ j ∈ s, IsCompact (C j)) → (∀ j ∈ s, Convex ℝ (C j)) →
+      DetectedByPoints k (⋃ j ∈ s, C j)ᶜ := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+    intro C _ _
+    exact detectedByPoints_congr (by simp) (detectedByPoints_univ hk)
+  | insert a s ha ih =>
+    intro C hC hV
+    have hCa := hC a (Finset.mem_insert_self a s)
+    have hVa := hV a (Finset.mem_insert_self a s)
+    have hCs : ∀ j ∈ s, IsCompact (C j) := fun j hj => hC j (Finset.mem_insert_of_mem hj)
+    have hVs : ∀ j ∈ s, Convex ℝ (C j) := fun j hj => hV j (Finset.mem_insert_of_mem hj)
+    have hcl : IsClosed (⋃ j ∈ s, C j) :=
+      s.finite_toSet.isClosed_biUnion fun j hj => (hCs j hj).isClosed
+    have e : (C a)ᶜ ∩ (⋃ j ∈ s, C j)ᶜ = (⋃ j ∈ insert a s, C j)ᶜ := by
+      rw [Finset.set_biUnion_insert, Set.compl_union]
+    refine detectedByPoints_congr e (DetectedByPoints.inter hCa.isClosed.isOpen_compl
+      hcl.isOpen_compl (detectedByPoints_compl_convex hk hE hVa hCa.isBounded) (ih C hCs hVs) ?_)
+    have h := ih (fun j => C a ∩ C j) (fun j hj => hCa.inter (hCs j hj))
+      (fun j hj => hVa.inter (hVs j hj))
+    have e' : (⋃ j ∈ s, C a ∩ C j)ᶜ = (C a)ᶜ ∪ (⋃ j ∈ s, C j)ᶜ := by
+      rw [← Set.inter_iUnion₂, Set.compl_inter]
+    exact (detectedByPoints_congr e' h).1
+
+variable {ι : Type} [Finite ι] {C : ι → Set E}
+
+theorem detectedByPoints_compl_iUnion (hk : 1 ≤ k) (hE : Module.finrank ℝ E = k + 1)
+    (hC : ∀ j, IsCompact (C j)) (hV : ∀ j, Convex ℝ (C j)) :
+    DetectedByPoints k (⋃ j, C j)ᶜ := by
+  cases nonempty_fintype ι
+  exact detectedByPoints_congr (by simp)
+    (detectedByPoints_compl_biUnion hk hE Finset.univ C (fun j _ => hC j) (fun j _ => hV j))
+
+/-- `H_i(E ∖ A) = 0` for `i ≥ dim E`. -/
+theorem isZero_homology_compl_iUnion (hk : 1 ≤ k) (hE : Module.finrank ℝ E = k + 1)
+    (hC : ∀ j, IsCompact (C j)) (hV : ∀ j, Convex ℝ (C j)) {i : ℕ} (hi : k + 1 ≤ i) :
+    IsZero (Homology i ↥((⋃ j, C j)ᶜ)) :=
+  (detectedByPoints_compl_iUnion hk hE hC hV).1 i hi
+
+end Unions
+
+end
+
+end AsphericalHopfQuestion.Construction

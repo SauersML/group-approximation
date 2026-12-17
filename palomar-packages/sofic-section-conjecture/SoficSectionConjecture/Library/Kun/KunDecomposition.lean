@@ -129,7 +129,7 @@ theorem exists_expanderDecomposition
       (fun _ ↦ by positivity) (fun _ ↦ by positivity) _ hmajor
     intro n
     have hcard := card_badVertices_le (X n) (P n) (E n) K
-    rw [card_crossingStub] at hcard
+    rw [card_crossingStub (X n) (P n)] at hcard
     have hcard' : (B n).card ≤ (E n).card +
         2 * K * ((X n).crossingEdges (P n).block).card := by
       calc

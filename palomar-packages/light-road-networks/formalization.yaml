@@ -1,0 +1,339 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    Light Steiner spanners in dimension three and higher (answers Question 1 of Bhore and Tóth, Light
+    Euclidean Steiner spanners in the plane, for every d at least 3)
+  description: >-
+    Bhore and Tóth ask in Light Euclidean Steiner spanners in the plane (2020, arXiv:2012.02216, Question
+    1) whether every finite set of points in d-dimensional Euclidean space has a Steiner
+    (1 + epsilon)-spanner of lightness O(epsilon^(-d/2)), for any d at least 2. A Steiner spanner is a
+    network of segments, with junctions allowed anywhere, in which every two of the points are joined by a
+    way at most 1 + epsilon times as long as their distance; its lightness is its length divided by the
+    length of a shortest spanning tree. They proved it for d = 2 in the same paper, and showed in another
+    one that no smaller power of 1/epsilon is enough in any dimension. Tóth posed the problem for d at least 3 again
+    in 2025. The theorem here says yes for every d at least 3: there is a constant C that depends on d
+    only, such that for every finite set P and every epsilon with 0 < epsilon <= 1/2 there is such a
+    network of length at most C epsilon^(-d/2) times the length of a shortest spanning tree of P. The case
+    d = 2 and the lower bound are not part of the Lean theorem. Idea of the proof: all pairs of points in
+    one tube of length D and width sqrt(epsilon) D share a road. Where the points lie almost on a line,
+    roads of smaller size are enough, and the theorem of Jones and Okikiolu bounds the cost at all other
+    places. In places where many points lie close together a road is needed only for tubes with points
+    near both ends, and for d at least 3 this shows that each piece of a connecting set pays at boundedly
+    many sizes only. The theorem of Jones and Okikiolu for finite unions of segments is proved here, too.
+    We found no earlier answer for d at least 3. The theorem uses only the axioms propext,
+    Classical.choice and Quot.sound. AI agents, directed by Sauers, found the argument and wrote the Lean
+    proof and all text, this abstract included. No human expert has reviewed this work.
+  authors: [Sauers]
+  responsible_maintainers: [SauersML]
+  license: Apache-2.0
+
+classification:
+  arxiv: [cs.CG, math.MG, math.CA]
+  msc2020: ["68U05", "28A75", "05C12"]
+
+sources:
+  - title: Light Steiner spanners in dimension three and higher
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: AI agents
+        role: >-
+          found the argument, wrote the Lean proof, the metadata and all text, under the author's
+          direction
+    note: >-
+      The written proof is in the public repository SauersML/group-approximation, page
+      research/light-road-networks-without-logarithm.md, first committed on 17 December 2026. Separate AI
+      agents searched for an earlier answer on 16 and 17 December 2026: arXiv's own search, the papers
+      that cite the earlier bounds (Semantic Scholar), DataCite with Zenodo, Crossref, the proceedings at
+      Dagstuhl, GitHub, zbMATH Open (titles), the libraries of formal proofs, and web searches. No earlier answer was found for
+      any d at least 3, and D. Frost, K. Kokado and C. D. Tóth still say on page 1 of arXiv:2605.26633
+      (26 May 2026) that there is a gap between the bounds for d at least 3. OpenAlex, MathSciNet, Google
+      Scholar and MathOverflow were not searched.
+      One more search is still to come. This is not a claim of priority.
+
+  - title: Light Euclidean Steiner spanners in the plane
+    authors: [Sujoy Bhore, Csaba D. Tóth]
+    year: 2020
+    type: paper
+    id: https://arxiv.org/abs/2012.02216
+    location: "Version 2, Section 1, Question 1, page 3; 37th Symposium on Computational Geometry (2021)"
+    relationship: background
+    note: >-
+      "Do there exist Euclidean Steiner (1+ε)-spanners for a finite set of points in R^d, of lightness
+      O(ε^{-d/2}), for any d ≥ 2?" Theorem 2 of the same paper is the case d = 2.
+
+  - title: "On Euclidean Steiner (1+ε)-spanners"
+    authors: [Sujoy Bhore, Csaba D. Tóth]
+    year: 2020
+    type: paper
+    id: https://arxiv.org/abs/2010.02908
+    location: "38th Symposium on Theoretical Aspects of Computer Science (2021)"
+    relationship: background
+    note: The lower bound of order ε^(-d/2) for every d ≥ 2. Not formalized here.
+
+  - title: "Problem in Section 5.13 of the report on Dagstuhl Seminar 25212"
+    authors: [Csaba D. Tóth]
+    year: 2025
+    type: other
+    id: https://doi.org/10.4230/DagRep.15.5.134
+    location: "Dagstuhl Reports 15(5), 134-157, Section 5.13"
+    relationship: background
+    note: >-
+      "Close the gap between the upper and lower bounds for d ≥ 3 (or, at least for d = 3)."
+
+  - title: 'Approximating geometrical graphs via "spanners" and "banyans"'
+    authors: [Satish B. Rao, Warren D. Smith]
+    year: 1998
+    type: paper
+    id: http://graphics.stanford.edu/courses/cs468-06-winter/Papers/rs-tsp.pdf
+    location: "Full version of 23 May 1998, Section 6, pages 24 to 26, Theorem 56; STOC 1998, 540-550, doi:10.1145/276698.276868"
+    relationship: background
+    note: >-
+      How much junctions can save. Theorem 56, with a sketch of the proof: random points in dimension d need
+      length of order ε^(-(d-1/d)/2) times the shortest connecting tree, also with junctions. The authors ask
+      for the constants in the exponents.
+
+  - title: A unified and fine-grained approach for light spanners
+    authors: [Hung Le, Shay Solomon]
+    year: 2020
+    type: paper
+    id: https://arxiv.org/abs/2008.10582
+    location: "Version 2, Theorem 1.7; A unified framework for light spanners, STOC 2023, 295-308"
+    relationship: background
+    note: >-
+      The bound ε^(-(d+1)/2) for d ≥ 3, up to logarithms of 1/ε, which was the best one before. The
+      introduction of version 4 (2023) says that their paper of 2019 left open whether junctions give
+      ε^(-d/2) in every dimension d.
+
+  - title: Light Euclidean spanners with Steiner points
+    authors: [Hung Le, Shay Solomon]
+    year: 2020
+    type: paper
+    id: https://arxiv.org/abs/2007.11636
+    location: "Version 2, Theorem 1.3; 28th European Symposium on Algorithms (2020), 67:1-67:22"
+    relationship: background
+    note: >-
+      The step before: for d ≥ 3 the bound ε^(-(d+1)/2) + ε^(-2) log Δ, up to logarithms of 1/ε, where Δ is
+      the quotient of the largest and the smallest distance between two of the points.
+
+  - title: Truly optimal Euclidean spanners
+    authors: [Hung Le, Shay Solomon]
+    year: 2019
+    type: paper
+    id: https://arxiv.org/abs/1904.12042
+    location: "60th Symposium on Foundations of Computer Science (2019), Theorems 1.1, 1.2 and 1.3"
+    relationship: background
+    note: >-
+      Without junctions the right power for the length is ε^(-d), up to a factor log(1/ε), in every fixed
+      dimension. For the number of segments alone, with junctions, ε^(-(d-1)/2) for each point is enough, up
+      to logarithms (Theorem 1.3). Only quoted, not used in the Lean proof.
+
+  - title: A new way to weigh malnourished Euclidean graphs
+    authors: [Gautam Das, Giri Narasimhan, Jeffrey S. Salowe]
+    year: 1995
+    type: paper
+    location: "6th SODA, 215-222, Theorem 1.3"
+    relationship: background
+    note: >-
+      For every stretch 1 + ε and every dimension, a network of length at most a constant times the
+      shortest spanning tree is enough, even without junctions. Not used in the Lean proof.
+
+  - title: Optimally sparse spanners in 3-dimensional Euclidean space
+    authors: [Gautam Das, Paul Heffernan, Giri Narasimhan]
+    year: 1993
+    type: paper
+    location: "9th Symposium on Computational Geometry, 53-62"
+    relationship: background
+    note: >-
+      The same for d = 3, before, according to the paper of Das, Narasimhan and Salowe, page 216. Not
+      opened.
+
+  - title: Short cuts in higher dimensional space
+    authors: [Gautam Das, Giri Narasimhan]
+    year: 1995
+    type: paper
+    id: https://www.cccg.ca/proceedings/1995/Paper18.pdf
+    location: "7th Canadian Conference on Computational Geometry, 103-108, Theorem 2"
+    relationship: background
+    note: >-
+      The same for all points of a given connected graph of segments, not only for its vertices, by adding
+      short cuts. It is not said how the constant depends on ε.
+
+  - title: How to take short cuts
+    authors: [Claire Kenyon, Richard Kenyon]
+    year: 1992
+    type: paper
+    id: https://doi.org/10.1007/BF02293048
+    location: "Discrete Comput. Geom. 8, 251-264"
+    relationship: background
+    note: Short cuts for a curve in the plane, with a constant stretch. Read in parts.
+
+  - title: A Lipschitz decomposition of minimal surfaces
+    authors: [John B. Garnett, Peter W. Jones, Donald E. Marshall]
+    year: 1992
+    type: paper
+    id: https://doi.org/10.4310/jdg/1214448261
+    location: "J. Differential Geom. 35, 659-673"
+    relationship: background
+    note: >-
+      Short cuts for curves in higher dimensions, with a constant stretch, as stated by Azzam and Schul, Theorem 1.4.
+      Not opened.
+
+  - title: Rectifiable sets and the traveling salesman problem
+    authors: [Peter W. Jones]
+    year: 1990
+    type: paper
+    id: https://doi.org/10.1007/BF01233418
+    location: "Invent. Math. 102, 1-15"
+    relationship: background
+    note: >-
+      The theorem on flatness at all places and sizes, in the plane, and short cuts with a constant stretch
+      for connected sets there. Not opened.
+
+  - title: "Characterization of subsets of rectifiable curves in R^n"
+    authors: [Kate Okikiolu]
+    year: 1992
+    type: paper
+    id: https://doi.org/10.1112/jlms/s2-46.2.336
+    location: "J. London Math. Soc. (2) 46, 336-348"
+    relationship: background
+    note: >-
+      The same theorem in all dimensions. It is proved here for finite unions of segments. Only the first
+      page was opened.
+
+  - title: The traveling salesman theorem for Jordan curves
+    authors: [Christopher J. Bishop]
+    year: 2022
+    type: paper
+    id: https://doi.org/10.1016/j.aim.2022.108443
+    location: "Adv. Math. 404, article 108443, Section 3"
+    relationship: background
+    note: The Lean proof of the theorem of Jones and Okikiolu follows this section.
+
+  - title: "How to take shortcuts in Euclidean space: making a given set into a short quasi-convex set"
+    authors: [Jonas Azzam, Raanan Schul]
+    year: 2012
+    type: paper
+    id: https://arxiv.org/abs/0912.1356
+    location: "Proc. London Math. Soc. 105, 367-392, Section 3.2"
+    relationship: background
+    note: >-
+      The plan to build where a set is not flat and each time that small bends have added up, and to pay
+      with the theorem of Jones and Okikiolu; there for a constant stretch.
+
+  - title: Steiner shallow-light trees are exponentially lighter than spanning ones
+    authors: [Michael Elkin, Shay Solomon]
+    year: 2015
+    type: paper
+    id: https://doi.org/10.1137/13094791x
+    location: "SIAM J. Comput. 44, 996-1025"
+    relationship: background
+    note: >-
+      Trees with junctions that are both short and nearly straight; see also S. Solomon, Euclidean Steiner
+      shallow-light trees, J. Comput. Geom. 6 (2015), 113-139. The roads at one place begin with similar
+      trees.
+
+  - title: Potentiel d'équilibre et capacité des ensembles avec quelques applications à la théorie des fonctions
+    authors: [Otto Frostman]
+    year: 1935
+    type: paper
+    location: "Meddelanden från Lunds Universitets Matematiska Seminarium 3, 1-118"
+    relationship: background
+    note: >-
+      The weights on the points of a crowded place are chosen in Frostman's way. Not opened.
+
+  - title: A general form of the covering principle and relative differentiation of additive functions
+    authors: [Abram S. Besicovitch]
+    year: 1945
+    type: paper
+    id: https://doi.org/10.1017/S0305004100022453
+    location: "Proc. Cambridge Philos. Soc. 41, 103-110; part II: 42 (1946), 1-10"
+    relationship: background
+    note: >-
+      The covering theorem by which the balls are chosen; the Lean proof uses the version in Mathlib. Not
+      opened.
+
+related_formalizations:
+  - id: https://github.com/goranzuzic/high-dimensional-steiner-spanners
+    relationship: other
+    note: >-
+      G. Zuzic, D. P. Woodruff and V. Mirrokni; also in LeanPool/lean-pool, folder LeanPool/SteinerSpanners.
+      It defines Steiner spanners in Lean and proves lower bounds for the number of edges at constant
+      stretch in l_p spaces whose dimension grows with the number of points. It says nothing about the
+      length. Another theorem; nothing is taken from it.
+  - id: https://github.com/google-deepmind/formal-papers
+    relationship: other
+    note: >-
+      The files Weighted.lean and WeightedExt.lean in PaperLib/Combinatorics/SimpleGraph/Spanner treat the
+      lightness of the greedy spanner in finite weighted graphs, without Steiner points. The files
+      JonesBeta.lean and DiscreteReifenberg.lean in PaperLib/Analysis/EllipticCriticalSet prove a discrete
+      Reifenberg theorem: small sums of beta numbers bound the mass of a packing of balls. The theorem of
+      Jones and Okikiolu goes the other way, from the length of a connected set to a bound for its beta
+      numbers. Other theorems; nothing is taken from them. A search on 17 December 2026, also in the pull
+      requests to Mathlib, found no other formal proof about light Steiner spanners and none of the theorem
+      of Jones and Okikiolu. Such a search by words can miss a proof under other names.
+
+status:
+  scope: >-
+    LightRoadNetworks/Challenge.lean states, and LightRoadNetworks/Solution.lean proves, the upper bound for
+    every d at least 3 and every epsilon with 0 < epsilon <= 1/2, with a constant that depends on d only.
+    Everything the proof uses beyond Mathlib is proved in the package, also the theorem of Jones and
+    Okikiolu for finite unions of segments. Not formalized: the case d = 2 and the lower bound. All files
+    were compiled with Lean and Mathlib 4.37.0 on 17 December 2026, and Lean's kernel then checked every
+    proof of the package a second time.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: LightRoadNetworks.exists_light_steinerSpanner
+      file: LightRoadNetworks/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-light-road-networks.json
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      tool_setup: AI agents, directed by the author; Lean compiled on GitHub Actions
+  notes: >-
+    AI agents found the argument and wrote the Lean proof and all text. Sauers directed the work. The AI
+    systems used are not named here.
+
+fidelity:
+  divergences: >-
+    The question is asked for d at least 2; the theorem is for d at least 3. The number epsilon is at most
+    1/2, because the bound tends to 0 for large epsilon while every network has to connect the points. As in
+    the paper, one may change from one segment to another only at a common end point, not where two segments
+    cross. The theorem is about the length only: it says nothing about the number of junctions or segments,
+    for which a bound was known before (Le and Solomon 2019), and it gives no algorithm.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Lean checked the proof. A separate AI agent compared the Lean statement with the printed question and
+    found that it says the same for every d at least 3. An AI agent that had not written them compared the
+    files Window.lean and Main.lean in the folder Crowded with the written proof, step by step. Not every
+    file had a second reader. No human expert has reviewed this work.
+
+alignment:
+  namespace: LightRoadNetworks
+  statements:
+    - source: "Bhore and Tóth, arXiv:2012.02216v2, Question 1, page 3, for d at least 3"
+      lean: LightRoadNetworks.exists_light_steinerSpanner
+      module: LightRoadNetworks.Challenge
+      status: "proved; compiled with Lean and Mathlib 4.37.0 on 17 December 2026"
+      note: >-
+        The answer yes for every d at least 3. The definitions of the length of a spanning tree and of a
+        Steiner spanner are written out in the file; graphs, walks and trees are Mathlib's.
+
+acknowledgements: >-
+  The question is due to S. Bhore and C. D. Tóth, and the question of the exponents goes back to S. B. Rao
+  and W. D. Smith. The proof rests on ideas of P. W. Jones, K. Okikiolu and C. J. Bishop (flatness at all
+  places and sizes), J. Azzam and R. Schul (where to build), M. Elkin and S. Solomon (trees with
+  junctions), O. Frostman (weights) and A. S. Besicovitch (coverings). H. Le and S. Solomon proved the bound
+  before this one; G. Das, P. Heffernan, G. Narasimhan, J. S. Salowe, C. Kenyon, R. Kenyon, J. Garnett and
+  D. Marshall proved the first bounds of this kind. Built on Lean 4 and Mathlib, with the work of all their contributors. We claim no
+  approval by anybody cited here.

@@ -131,8 +131,45 @@ sources:
     location: "Ann. of Math. 58 (1953), 458-480"
     relationship: background
     note: >-
-      Credited for the fact that a map of degree one is onto on the fundamental group, for example in
-      arXiv:2210.03395. Not opened; not used in the proof.
+      Credited for the fact that a map of degree one is onto on the fundamental group, for example by Das
+      and Gadgil (2023). Not opened; not used in the proof.
+
+  - title: The π1-injectivity of self-maps of nonzero degree on 3-manifolds
+    authors: [Shicheng Wang]
+    year: 1993
+    type: paper
+    id: https://eudml.org/doc/165125
+    location: "Math. Ann. 297 (1993), 171-189"
+    relationship: background
+    note: >-
+      Part (A) has the answer yes in dimension 3, for every degree except 0, for closed orientable
+      3-manifolds not covered by the 3-sphere. Not opened; known through the review Zbl 0793.57008 and arXiv:2512.07238,
+      Theorem 1.2. Not used in the proof.
+
+  - title: Surfaces of infinite-type are non-Hopfian
+    authors: [Sumanta Das, Siddhartha Gadgil]
+    year: 2023
+    type: paper
+    id: https://doi.org/10.5802/crmath.504
+    location: "C. R. Math. 361 (2023), 1349-1356, main theorem (arXiv:2210.03395)"
+    relationship: background
+    note: >-
+      Every orientable surface whose fundamental group is not finitely generated has a proper self-map of
+      degree one that is not injective on the fundamental group. So the answer without the word "closed"
+      was known in dimension 2. Not used in the proof.
+
+  - title: On the Borsuk conjecture concerning homotopy domination
+    authors: [R. Komendarczyk, S. Kwasik, W. Rosicki]
+    year: 2014
+    type: paper
+    id: https://arxiv.org/abs/1410.5465
+    location: "Section 3, before Question 3.1 (J. Homotopy Relat. Struct. 12, 2017, 169-187)"
+    relationship: background
+    note: >-
+      The step from groups to finite complexes when the groups have finite classifying spaces: two groups
+      that are not isomorphic and are retracts of each other give two such complexes that dominate each
+      other. A nontrivial group isomorphic to its own square has no finite classifying space. Not used in
+      the proof.
 
   - title: Fundamental group problems related to Poincaré duality
     authors: [Jean-Claude Hausmann]
@@ -208,11 +245,13 @@ sources:
     year: 2025
     type: paper
     id: https://arxiv.org/abs/2512.07238
-    location: "version 2 (11 November 2026), Problem 1.7"
+    location: "version 2 (11 November 2026), Theorem 1.3 and Problem 1.7"
     relationship: background
     note: >-
-      Asks a stronger form of the question for aspherical manifolds, which are not treated here. Not used
-      in the proof.
+      Theorem 1.3: part (A) has the answer yes, for every degree except 0, for geometric 4-manifolds and
+      their connected sums, with a list of exceptions; also a new proof of Wang's theorem. Problem 1.7 asks
+      a stronger form of the question for aspherical manifolds, which are not treated here. Printed in
+      manuscripta math. 178 (2026), https://doi.org/10.1007/s00229-026-01763-x. Not used in the proof.
 
   - title: Polyhedra for which every homotopy domination over itself is a homotopy equivalence
     authors: [Danuta Kołodziejczyk]
@@ -228,8 +267,9 @@ sources:
       has another example. In the fourth compared theorem the map moreover is not injective on the
       fundamental group. The question was also asked on MathOverflow in 2018 (question 318743). It is
       older: the article of 2023 (Topology Appl. 339, 108572) credits it to a Problem (3.15), probably
-      in J. Dydak, A. Kadlof, S. Nowak, Open problems in shape theory, Warsaw 1981. Of the article only
-      excerpts were seen, and the list was not opened.
+      in J. Dydak, A. Kadlof, S. Nowak, Open problems in shape theory, Warsaw 1981. The article of 2023 also
+      has the step from a group with a finite classifying space that is isomorphic to a proper retract of
+      itself to a counterexample. Of the article only excerpts were seen, and the list was not opened.
 
   - title: A Counterexample to Kaplansky's Direct-Finiteness Conjecture in Characteristic Two
     authors: [OpenAI]
@@ -472,8 +512,11 @@ acknowledgements: >-
   on such maps shaped the question. Adam Henriksson answered the printed question before us and has the step
   from complexes to manifolds; an AI-written note submitted by D. M. Hamdy also has an answer, and the
   formula for the small copy. Hausmann took up the one on homomorphisms after Sylvain Cappell. G. A. Swarup
-  settled dimension 3 for Hopfian groups, and Paul Olum is credited for maps of degree one being onto on
-  the fundamental group. The question on complexes is taken from Danuta Kołodziejczyk; it probably goes
+  settled dimension 3 for Hopfian groups, Shicheng Wang and Christoforos Neofytidis proved injectivity for
+  manifolds of dimension 3 and geometric manifolds of dimension 4, and Sumanta Das and Siddhartha Gadgil have the maps on surfaces
+  that are not compact. Paul Olum is credited for maps of degree one being onto on the fundamental group.
+  R. Komendarczyk, S. Kwasik and W. Rosicki passed from groups with finite classifying spaces to finite
+  complexes. The question on complexes is taken from Danuta Kołodziejczyk; it probably goes
   back to a list by Jerzy Dydak, A. Kadlof and S. Nowak. Wei Ji and Jiang Yang found a finitely presented
   group isomorphic to its own square before us, and Ionuţ Chifan, Daniel Drimbe and Adrian Ioana passed
   from a ring to such a group before us. J. M. Tyrer Jones and David Meier have finitely generated ones,
