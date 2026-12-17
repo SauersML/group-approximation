@@ -832,7 +832,7 @@ theorem o_eq_none {b : Option L.B} (h : i.o b = none) : b = none := by
 /-- A subcomplex in the second place of a join. -/
 def joinRight (K : DirCx) {L M : DirCx} (i : Incl L M) : Incl (K.join L) (K.join M) where
   toFun q := ⟨(q.1.1, i.o q.1.2), fun h =>
-    q.2 (Prod.ext (congrArg Prod.fst h) (i.o_eq_none (congrArg Prod.snd h)))⟩
+    q.2 (Prod.ext (Prod.mk.inj h).1 (i.o_eq_none (Prod.mk.inj h).2))⟩
   inj q q' h := by
     have h₁ := congrArg Subtype.val h
     exact Subtype.ext (Prod.ext (congrArg Prod.fst h₁) (i.o_inj (congrArg Prod.snd h₁)))
@@ -848,7 +848,7 @@ def joinRight (K : DirCx) {L M : DirCx} (i : Incl L M) : Incl (K.join L) (K.join
     obtain ⟨⟨a, c⟩, hr⟩ := r
     have key (b : Option L.B) (hb : i.o b = c) : (⟨(a, c), hr⟩ : (K.join M).B) ∈ Set.range
         (fun q : (K.join L).B => (⟨(q.1.1, i.o q.1.2), fun h =>
-          q.2 (Prod.ext (congrArg Prod.fst h) (i.o_eq_none (congrArg Prod.snd h)))⟩ :
+          q.2 (Prod.ext (Prod.mk.inj h).1 (i.o_eq_none (Prod.mk.inj h).2))⟩ :
             (K.join M).B)) := by
       refine ⟨⟨(a, b), fun h' => hr ?_⟩, Subtype.ext (Prod.ext rfl hb)⟩
       have h₁ : a = none := congrArg Prod.fst h'

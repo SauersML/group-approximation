@@ -15,37 +15,37 @@ universe u v
 
 /-! ## Categories, one-sorted -/
 
-/-- [H1], Definition 1.1.1, axiom by axiom. `src k`, `tgt k` are `pi_k^-`, `pi_k^+`, and
+/-- [H1], Definition 1.1.1, rule by rule. `src k`, `tgt k` are `pi_k^-`, `pi_k^+`, and
 `comp n x y h` is `x #_n y`, which exists exactly if `pi_n^+ x = pi_n^- y`. -/
 structure InfCat (X : Type u) where
   src : Nat → X → X
   tgt : Nat → X → X
-  /-- axiom 1 -/
+  /-- rule 1 -/
   comp : (n : Nat) → (x y : X) → tgt n x = src n y → X
-  /-- axiom 2 -/
+  /-- rule 2 -/
   exists_dim : ∀ x, ∃ n, src n x = x ∧ tgt n x = x
-  /-- axiom 3, `n < m` -/
+  /-- rule 3, `n < m` -/
   src_src_lt : ∀ {n m} x, n < m → src n (src m x) = src n x
   src_tgt_lt : ∀ {n m} x, n < m → src n (tgt m x) = src n x
   tgt_src_lt : ∀ {n m} x, n < m → tgt n (src m x) = tgt n x
   tgt_tgt_lt : ∀ {n m} x, n < m → tgt n (tgt m x) = tgt n x
-  /-- axiom 3, `n ≥ m` -/
+  /-- rule 3, `n ≥ m` -/
   src_src_ge : ∀ {n m} x, m ≤ n → src n (src m x) = src m x
   src_tgt_ge : ∀ {n m} x, m ≤ n → src n (tgt m x) = tgt m x
   tgt_src_ge : ∀ {n m} x, m ≤ n → tgt n (src m x) = src m x
   tgt_tgt_ge : ∀ {n m} x, m ≤ n → tgt n (tgt m x) = tgt m x
-  /-- axiom 4 -/
+  /-- rule 4 -/
   src_comp_self : ∀ n x (h : tgt n (src n x) = src n x), comp n (src n x) x h = x
   comp_tgt_self : ∀ n x (h : tgt n x = src n (tgt n x)), comp n x (tgt n x) h = x
-  /-- axiom 5 -/
+  /-- rule 5 -/
   src_comp : ∀ n x y h, src n (comp n x y h) = src n x
   tgt_comp : ∀ n x y h, tgt n (comp n x y h) = tgt n y
   src_comp_gt : ∀ {n k} x y h, n < k → ∃ h', src k (comp n x y h) = comp n (src k x) (src k y) h'
   tgt_comp_gt : ∀ {n k} x y h, n < k → ∃ h', tgt k (comp n x y h) = comp n (tgt k x) (tgt k y) h'
-  /-- axiom 6: if one side is defined, so is the other, and they are equal -/
+  /-- rule 6: if one side is defined, so is the other, and they are equal -/
   assoc : ∀ n x y z h₁ h₂, ∃ h₃ h₄, comp n x (comp n y z h₁) h₂ = comp n (comp n x y h₃) z h₄
   assoc' : ∀ n x y z h₃ h₄, ∃ h₁ h₂, comp n (comp n x y h₃) z h₄ = comp n x (comp n y z h₁) h₂
-  /-- axiom 7: if the left side is defined, so is the right, and they are equal -/
+  /-- rule 7: if the left side is defined, so is the right, and they are equal -/
   interchange : ∀ {k n} x y z w h₁ h₂ h₃, k < n → ∃ h₄ h₅ h₆,
     comp k (comp n x y h₁) (comp n z w h₂) h₃ = comp n (comp k x z h₄) (comp k y w h₅) h₆
 
@@ -56,7 +56,7 @@ variable {X : Type u} {Y : Type v} (C : InfCat X) (D : InfCat Y)
 /-- `x` has dimension exactly `n` ([H1], 1.1.2). -/
 def HasDim (n : Nat) (x : X) : Prop := C.src n x = x ∧ ∀ m, m < n → C.src m x ≠ x
 
-/-- [H1], A.5: the two additional axioms of a category without identities. -/
+/-- [H1], A.5: the two additional rules of a category without identities. -/
 structure NonUnital : Prop where
   src_dim : ∀ n m x, C.HasDim m x → n < m → C.HasDim n (C.src n x)
   tgt_dim : ∀ n m x, C.HasDim m x → n < m → C.HasDim n (C.tgt n x)

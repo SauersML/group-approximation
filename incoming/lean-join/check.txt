@@ -1,8 +1,12 @@
-# lean-join, 2026-12-17T21:32Z: The simplex as a chain complex, the orientals as a functor (Steiner, 3.8), joins of complexes and of functors
+# lean-join, 2026-12-17T21:55Z: Joins of complexes and of functors, the orientals (Steiner, 3.8), and the map of nerves of a diagram of pasting shapes
 GroupApproximation.StrictCat.Nu Simpson.DirCx.nonUnital Simpson.DirCx.IsAtom.eq_atom Simpson.DirCx.IsAtom.unital
 GroupApproximation.StrictCat.Maps Simpson.DirCx.ChMap.functor_trans Simpson.DirCx.Incl.functor_atom Simpson.DirCx.Incl.functor_trans
+GroupApproximation.StrictCat.Sub Simpson.DirCx.sub_good Simpson.DirCx.exists_glue
 GroupApproximation.StrictCat.Simplex Simpson.DirCx.simplexOn_good Simpson.DirCx.simplexIncl_trans
-GroupApproximation.StrictCat.Join Simpson.DirCx.join_good Simpson.DirCx.joinInl Simpson.DirCx.joinInr Simpson.DirCx.Incl.joinRight
-GroupApproximation.StrictCat.JoinMap Simpson.DirCx.functor_ofHom Simpson.DirCx.joinMap_id Simpson.DirCx.joinMap_comp Simpson.DirCx.joinInl_joinMap Simpson.DirCx.joinInr_joinMap Simpson.DirCx.joinRight_joinMap Simpson.DirCx.joinMap_atom Simpson.DirCx.joinMap_pair Simpson.DirCx.joinMap_pair_zero
 GroupApproximation.StrictCat.Orientals Simpson.orientals Simpson.top_hasDim
+GroupApproximation.StrictCat.Join Simpson.DirCx.join_good Simpson.DirCx.joinInl Simpson.DirCx.joinInr Simpson.DirCx.Incl.joinRight
+GroupApproximation.StrictCat.JoinMap Simpson.DirCx.functor_ofHom Simpson.DirCx.joinMap_id Simpson.DirCx.joinMap_comp Simpson.DirCx.joinInl_joinMap Simpson.DirCx.joinInr_joinMap Simpson.DirCx.joinRight_joinMap Simpson.DirCx.joinMap_pair Simpson.DirCx.joinMap_pair_zero
 GroupApproximation.StrictCat.Extend Simpson.DirCx.Acyclic.extend Simpson.DirCx.Acyclic.extend_dim Simpson.DirCx.simplexOn_top
+GroupApproximation.StrictCat.ExtendCocycle Simpson.DirCx.Acyclic.extend_cocycle Simpson.DirCx.Acyclic.extend_functor
+GroupApproximation.StrictCat.Filler Simpson.DirCx.exists_filler
+GroupApproximation.StrictCat.NerveMap Simpson.hasNerveMap

@@ -1,0 +1,2 @@
+# ising-link, 2026-12-17T21:55Z: Trial build: the theorems of the cold Ising package from the theorems of the library
+GroupApproximation.Ising.PackageLink ColdIsingPlusStart.torus_random_start ColdIsingPlusStart.plus_start ColdIsingPlusStart.flat_interface

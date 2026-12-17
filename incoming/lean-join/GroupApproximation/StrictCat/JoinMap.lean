@@ -485,7 +485,9 @@ theorem joinInl_ch (g : ChMap K L) (M : DirCx) :
   by_cases hr : r ∈ Set.range (joinInl L M).toFun
   · obtain ⟨b, rfl⟩ := hr
     rw [Incl.trans_toCh_c]
-    exact if_pos rfl
+    have h₁ : g.jc ((some a, none) : Option K.B × Option M.B) (some b, none) = g.c a b :=
+      if_pos rfl
+    exact h₁
   · rw [Incl.trans_toCh_out _ _ _ hr]
     refine Classical.byContradiction fun h => ?_
     obtain ⟨h₁, h₂⟩ := g.jc_ne h
