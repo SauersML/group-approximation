@@ -128,7 +128,7 @@ theorem nearlyFixed_of_fixed (hfixed : FixedStatement.{u}) : NearlyFixedStatemen
   rw [hr2] at hN
   obtain ⟨a, ha, haS, ha1⟩ := hfix r₀ hr₀.le le_rfl N hN (√(η / 2)) (Real.sqrt_pos.2 (by linarith))
   have htot : ∀ s, total (Finsupp.single s (1 : ℝ) - Finsupp.single (1 : G) 1) = 0 := fun s => by
-    rw [map_sub, total_single, total_single, sub_self]
+    rw [map_sub, total_pointMass, total_pointMass, sub_self]
   have hgen : ∀ s ∈ S, N (Finsupp.single s 1 - Finsupp.single 1 1) ≤ √(2 * β) := by
     intro s hs
     refine Real.le_sqrt_of_sq_le
@@ -158,7 +158,7 @@ theorem nearlyFixed_of_fixed (hfixed : FixedStatement.{u}) : NearlyFixedStatemen
   have ev1 : ∀ᶠ n in (hyperfilter ℕ : Filter ℕ), ∀ s ∈ S, lrNorm μ r (ε n)
       (fun x => form (k n x) (translate s a - a) (translate s a - a)) ≤ η := by
     refine (eventually_all_finset S).2 fun s hs => ?_
-    have h1 : total (translate s a - a) = 0 := by rw [map_sub, total_translate, sub_self]
+    have h1 : total (translate s a - a) = 0 := by rw [map_sub, total_translated, sub_self]
     have h2 : N (translate s a - a) ^ 2 < η := by
       have h3 := pow_le_pow_left₀ (hN.nonneg _) (haS s hs) 2
       rw [Real.sq_sqrt (by linarith)] at h3
@@ -167,7 +167,7 @@ theorem nearlyFixed_of_fixed (hfixed : FixedStatement.{u}) : NearlyFixedStatemen
   have ev2 : ∀ᶠ n in (hyperfilter ℕ : Filter ℕ), lrNorm μ r (ε n)
       (fun x => form (k n x) (a - Finsupp.single 1 1) (a - Finsupp.single 1 1)) ≤ C₁ := by
     have h1 : total (a - Finsupp.single (1 : G) 1) = 0 := by
-      rw [map_sub, total_single, ha.total_eq, sub_self]
+      rw [map_sub, total_pointMass, ha.total_eq, sub_self]
     have h2 : N (a - Finsupp.single 1 1) ^ 2 < C₁ := by
       have h3 := pow_le_pow_left₀ (hN.nonneg _) ham 2
       rw [hC₁]
@@ -182,15 +182,15 @@ theorem nearlyFixed_of_fixed (hfixed : FixedStatement.{u}) : NearlyFixedStatemen
   obtain ⟨γ, hγ, hγ1, hγ2⟩ := hround μ hgap (k n) (hfam n) (ε n) (hε n) h4n a ha F hF (e n) (he n)
     (he0 n) (hn n) h3n h1n h2n
   -- the section
-  refine hno n ⟨fun x => move c (z n) (γ x) x, hasLevels_move_choice hcl (hz n) hγ, ?_, ?_⟩
-  · have h1 : {x | τ * lam n < disp S (T : Set H) c (fun x => move c (z n) (γ x) x) x} ⊆
+  refine hno n ⟨fun x => moved c (z n) (γ x) x, hasLevels_move_choice hcl (hz n) hγ, ?_, ?_⟩
+  · have h1 : {x | τ * lam n < disp S (T : Set H) c (fun x => moved c (z n) (γ x) x) x} ⊆
         ⋃ s ∈ S, {x | 4 * τ' < 1 - k n (s • x) (γ (s • x)) (s * γ x)} := by
       intro x hx
       by_contra hcon2
       simp only [Set.mem_iUnion, Set.mem_setOf_eq, exists_prop, not_exists, not_and,
         not_lt] at hcon2
-      have hx' : τ * lam n < disp S (T : Set H) c (fun x => move c (z n) (γ x) x) x := hx
-      have h2 : disp S (T : Set H) c (fun x => move c (z n) (γ x) x) x ≤ ⌊τ * lam n⌋₊ := by
+      have hx' : τ * lam n < disp S (T : Set H) c (fun x => moved c (z n) (γ x) x) x := hx
+      have h2 : disp S (T : Set H) c (fun x => moved c (z n) (γ x) x) x ≤ ⌊τ * lam n⌋₊ := by
         refine disp_le fun s hs => Nat.le_floor ?_
         rw [wordDist_move hcs]
         have h3 := le_of_one_sub_expBase_pow_le (hl n) (by linarith) (hcon2 s hs)
@@ -198,7 +198,7 @@ theorem nearlyFixed_of_fixed (hfixed : FixedStatement.{u}) : NearlyFixedStatemen
         exact mul_le_mul_of_nonneg_right (by linarith) (hl n).le
       have h4 : ((⌊τ * lam n⌋₊ : ℕ) : ℝ) ≤ τ * lam n :=
         Nat.floor_le (mul_nonneg hτ.le (hl n).le)
-      have h5 : (disp S (T : Set H) c (fun x => move c (z n) (γ x) x) x : ℝ) ≤
+      have h5 : (disp S (T : Set H) c (fun x => moved c (z n) (γ x) x) x : ℝ) ≤
           (⌊τ * lam n⌋₊ : ℕ) := Nat.cast_le.2 h2
       linarith
     calc _ ≤ _ := measureReal_mono h1
@@ -209,7 +209,7 @@ theorem nearlyFixed_of_fixed (hfixed : FixedStatement.{u}) : NearlyFixedStatemen
           rw [Finset.sum_const, nsmul_eq_mul]
           ring
       _ ≤ τ * ε n := mul_le_mul_of_nonneg_right h3τ' (hε n).le
-  · have h1 : {x | lam n / 16 < wordDist (T : Set H) (z n x) (move c (z n) (γ x) x)} ⊆
+  · have h1 : {x | lam n / 16 < wordDist (T : Set H) (z n x) (moved c (z n) (γ x) x)} ⊆
         {x | 2 * τ' + 1 / 64 < 1 - k n x 1 (γ x)} := by
       intro x hx
       by_contra hcon2
@@ -218,10 +218,10 @@ theorem nearlyFixed_of_fixed (hfixed : FixedStatement.{u}) : NearlyFixedStatemen
         linarith
       have h3 := le_of_one_sub_expBase_pow_le (hl n) (by norm_num) h2
       have h4 : orbitDist (T : Set H) c (z n) x 1 (γ x) =
-          wordDist (T : Set H) (z n x) (move c (z n) (γ x) x) := by
+          wordDist (T : Set H) (z n x) (moved c (z n) (γ x) x) := by
         rw [orbitDist, move_one hcs]
       rw [h4] at h3
-      have hx' : lam n / 16 < wordDist (T : Set H) (z n x) (move c (z n) (γ x) x) := hx
+      have hx' : lam n / 16 < wordDist (T : Set H) (z n x) (moved c (z n) (γ x) x) := hx
       linarith
     refine (measureReal_mono h1).trans ((hγ2 (1 / 64) (by norm_num)).trans ?_)
     exact mul_le_mul_of_nonneg_right (by linarith) (hε n).le

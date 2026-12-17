@@ -1,0 +1,2 @@
+# lean-join, 2026-12-17T20:28Z: Chain complexes with a basis as strict infinity-categories (Steiner), first files
+GroupApproximation.StrictCat.Basic Simpson.DirCx.cat Simpson.DirCx.nonUnital Simpson.DirCx.IsAtom.unique Simpson.DirCx.Incl.nuMap_atom Simpson.DirCx.Incl.nuMap_trans

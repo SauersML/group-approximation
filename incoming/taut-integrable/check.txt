@@ -1,4 +1,4 @@
-# taut-integrable, 2026-12-17T20:12Z: Taut: integrable cocycles of groups with property (T)
+# taut-integrable, 2026-12-17T20:28Z: Taut: integrable cocycles of groups with property (T)
 GroupApproximation.Taut.Integrable.Statement GroupApproximation.Taut.Integrable.IntegrabilityStatement GroupApproximation.Taut.Integrable.FixedStatement GroupApproximation.Taut.Integrable.NearlyFixedStatement
 GroupApproximation.Taut.Integrable.TreeKernel GroupApproximation.Taut.Integrable.exists_posSemidef_kernel
 GroupApproximation.Taut.Integrable.Gap GroupApproximation.Taut.Integrable.exists_gap
@@ -13,3 +13,14 @@ GroupApproximation.Taut.Integrable.Rounding GroupApproximation.Taut.Integrable.e
 GroupApproximation.Taut.Integrable.ExpFamily GroupApproximation.Taut.Integrable.exists_lrNorm_bound GroupApproximation.Taut.Integrable.exists_error
 GroupApproximation.Taut.Integrable.NearlyFixed GroupApproximation.Taut.Integrable.nearlyFixed_of_fixed
 GroupApproximation.Taut.Integrable.Tail GroupApproximation.Taut.Integrable.integral_min_rpow_le GroupApproximation.Taut.Integrable.integrable_rpow_of_tail
+GroupApproximation.Taut.Integrable.Change GroupApproximation.Taut.Integrable.measureReal_spread_le GroupApproximation.Taut.Integrable.exists_limit_of_geometric
+GroupApproximation.Taut.Integrable.Start GroupApproximation.Taut.Integrable.exists_start
+GroupApproximation.Taut.Integrable.Minimal GroupApproximation.Taut.Integrable.exists_minimal_section
+GroupApproximation.Taut.Integrable.Radius GroupApproximation.Taut.Integrable.exists_radius
+GroupApproximation.Taut.Integrable.Pulled GroupApproximation.Taut.Integrable.exists_pulled_section
+GroupApproximation.Taut.Integrable.Improve GroupApproximation.Taut.Integrable.exists_not_tame
+GroupApproximation.Taut.Integrable.Decay GroupApproximation.Taut.Integrable.exists_section
+GroupApproximation.Taut.Integrable.Main GroupApproximation.Taut.Integrable.integrability_of_nearlyFixed
+GroupApproximation.Taut.Integrable.Domain GroupApproximation.Taut.Integrable.map_move GroupApproximation.Taut.Integrable.ergodicSMul_dom
+GroupApproximation.Taut.Integrable.Hyp GroupApproximation.Taut.Integrable.kazhdanStatement_of_integrability
+GroupApproximation.Taut.Integrable.Final GroupApproximation.Taut.Integrable.integrabilityStatement GroupApproximation.Taut.Integrable.kazhdanStatement

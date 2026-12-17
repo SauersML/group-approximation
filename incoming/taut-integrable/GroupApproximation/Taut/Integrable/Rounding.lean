@@ -259,7 +259,7 @@ theorem exists_height_bound (S : Finset G) {K r C₁ τ : ℝ} (hK : 0 ≤ K) (h
       · -- here the change of `h` is small
         have h5 : |h (s • x) - h x| ≤ 11 * σ := by
           have h6 := (hk.isClose (s • x)).abs_form_sub_form_le_of_small (hn (s • x)) hc
-            (hc.translate s) hF.support (hF.translate s hs) hσ0 hσ1 (not_lt.1 hxB) (he0 _)
+            (hc.translated s) hF.support (hF.translate s hs) hσ0 hσ1 (not_lt.1 hxB) (he0 _)
             ((le_abs_self _).trans (not_lt.1 hxE))
           have h7 : form (k (s • x)) (translate s c) (translate s c) = form (k x) c c :=
             form_translate (hk.equivariant x s) c c
@@ -406,9 +406,9 @@ theorem exists_rounding [Countable G] (S : Finset G) {K r C₁ τ : ℝ} (hK : 0
         form_translate (hk.equivariant x s) c c
       have h8 : form (k (s • x)) (Finsupp.single (s * γ x) 1) (translate s c) =
           form (k x) (Finsupp.single (γ x) 1) c := by
-        rw [← translate_single]
+        rw [← translate_pointMass]
         exact form_translate (hk.equivariant x s) _ c
-      have h9 := (hk.isClose (s • x)).one_sub_le_of_centres hc (hc.translate s)
+      have h9 := (hk.isClose (s • x)).one_sub_le_of_centres hc (hc.translated s)
         (g := γ (s • x)) (g' := s * γ x) h3 (by rw [h7]; exact h2) (hγ' (s • x))
         (by rw [h7, h8]; exact hγ' x) h4
       have hx' : 4 * τ < 1 - k (s • x) (γ (s • x)) (s * γ x) := hx

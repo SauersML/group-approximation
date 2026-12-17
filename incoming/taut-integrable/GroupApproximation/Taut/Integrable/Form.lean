@@ -48,7 +48,7 @@ theorem form_comm {k : G → G → ℝ} (hk : ∀ g h, k g h = k h g) (a b : G �
   refine Finset.sum_congr rfl fun g _ => Finset.sum_congr rfl fun h _ => ?_
   rw [hk h g, mul_comm (a h)]
 
-theorem total_single (g : G) (t : ℝ) : total (Finsupp.single g t) = t := by
+theorem total_pointMass (g : G) (t : ℝ) : total (Finsupp.single g t) = t := by
   rw [total, Finsupp.linearCombination_single, smul_eq_mul, mul_one]
 
 /-- The form of the constant kernel. -/
@@ -60,21 +60,21 @@ theorem form_one (a b : G →₀ ℝ) : form (fun _ _ => (1 : ℝ)) a b = total 
     induction b using Finsupp.induction_linear with
     | zero => rw [map_zero, map_zero, mul_zero]
     | add b b' h h' => rw [map_add, map_add, h, h', mul_add]
-    | single h u => rw [form_single_single, total_single, total_single, mul_one]
+    | single h u => rw [form_single_single, total_pointMass, total_pointMass, mul_one]
 
 section Translate
 
 variable [Group G]
 
-theorem translate_single (s g : G) (t : ℝ) :
+theorem translate_pointMass (s g : G) (t : ℝ) :
     translate s (Finsupp.single g t) = Finsupp.single (s * g) t := by
   rw [translate, Finsupp.lmapDomain_apply, Finsupp.mapDomain_single]
 
-theorem total_translate (s : G) (a : G →₀ ℝ) : total (translate s a) = total a := by
+theorem total_translated (s : G) (a : G →₀ ℝ) : total (translate s a) = total a := by
   induction a using Finsupp.induction_linear with
   | zero => rw [map_zero]
   | add a a' h h' => rw [map_add, map_add, map_add, h, h']
-  | single g t => rw [translate_single, total_single, total_single]
+  | single g t => rw [translate_pointMass, total_pointMass, total_pointMass]
 
 theorem form_translate {k k' : G → G → ℝ} {s : G} (hk : ∀ g h, k' (s * g) (s * h) = k g h)
     (a b : G →₀ ℝ) : form k' (translate s a) (translate s b) = form k a b := by
@@ -87,7 +87,7 @@ theorem form_translate {k k' : G → G → ℝ} {s : G} (hk : ∀ g h, k' (s * g
     | zero => rw [map_zero, map_zero, map_zero]
     | add b b' h h' => rw [map_add, map_add, map_add, h, h']
     | single h u =>
-      rw [translate_single, translate_single, form_single_single, form_single_single, hk]
+      rw [translate_pointMass, translate_pointMass, form_single_single, form_single_single, hk]
 
 end Translate
 

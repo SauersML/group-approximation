@@ -6,7 +6,7 @@ import Mathlib.MeasureTheory.Order.Lattice
 # Sections of a cocycle, and the pseudometrics they define on the group
 
 Let `c : G × X → H` be a cocycle whose equation holds everywhere, and `z : X → H` a map. The group
-`G` acts on such maps by `(g z) x = c (g, g⁻¹ x) * z (g⁻¹ x)` (`move`). For each `x` the distances
+`G` acts on such maps by `(g z) x = c (g, g⁻¹ x) * z (g⁻¹ x)` (`moved`). For each `x` the distances
 between the points `(g z) x` give a pseudometric on `G` (`orbitDist`). It satisfies the four-point
 condition if `H` is hyperbolic, and `G` permutes these pseudometrics. The displacement of `z` at `x`
 is the largest distance from `1` to a generator.
@@ -86,11 +86,11 @@ variable {G X H : Type*} [Group G] [MulAction G X] [Group H]
 def IsStrict (c : G → X → H) : Prop := ∀ g k x, c (g * k) x = c g (k • x) * c k x
 
 /-- The section `z`, moved by `g`. -/
-def move (c : G → X → H) (z : X → H) (g : G) (x : X) : H := c g (g⁻¹ • x) * z (g⁻¹ • x)
+def moved (c : G → X → H) (z : X → H) (g : G) (x : X) : H := c g (g⁻¹ • x) * z (g⁻¹ • x)
 
 /-- The distance between the values of `g z` and `h z` at `x`. -/
 noncomputable def orbitDist (T : Set H) (c : G → X → H) (z : X → H) (x : X) (g h : G) : ℕ :=
-  wordDist T (move c z g x) (move c z h x)
+  wordDist T (moved c z g x) (moved c z h x)
 
 variable {c : G → X → H} {T : Set H}
 
@@ -99,14 +99,14 @@ theorem IsStrict.one (hc : IsStrict c) (x : X) : c 1 x = 1 := by
   rw [mul_one, one_smul] at h1
   exact left_eq_mul.1 h1
 
-theorem move_one (hc : IsStrict c) (z : X → H) (x : X) : move c z 1 x = z x := by
-  rw [move, inv_one, one_smul, hc.one, one_mul]
+theorem move_one (hc : IsStrict c) (z : X → H) (x : X) : moved c z 1 x = z x := by
+  rw [moved, inv_one, one_smul, hc.one, one_mul]
 
 theorem move_smul (hc : IsStrict c) (z : X → H) (s g : G) (x : X) :
-    move c z (s * g) (s • x) = c s x * move c z g x := by
+    moved c z (s * g) (s • x) = c s x * moved c z g x := by
   have h1 : (s * g)⁻¹ • s • x = g⁻¹ • x := by
     rw [mul_inv_rev, mul_smul, inv_smul_smul]
-  rw [move, h1, hc, smul_inv_smul, move, mul_assoc]
+  rw [moved, h1, hc, smul_inv_smul, moved, mul_assoc]
 
 theorem orbitDist_smul (hc : IsStrict c) (z : X → H) (x : X) (s g h : G) :
     orbitDist T c z (s • x) (s * g) (s * h) = orbitDist T c z x g h := by
@@ -145,7 +145,7 @@ theorem orbitDist_one_le_disp (hc : IsStrict c) (hT : IsSymmetricGeneratingSet T
 
 /-- The displacement of the section `x ↦ (γ x) z`. -/
 theorem wordDist_move (hc : IsStrict c) (z : X → H) (γ : X → G) (s : G) (x : X) :
-    wordDist T (move c z (γ (s • x)) (s • x)) (c s x * move c z (γ x) x) =
+    wordDist T (moved c z (γ (s • x)) (s • x)) (c s x * moved c z (γ x) x) =
       orbitDist T c z (s • x) (γ (s • x)) (s * γ x) := by
   rw [orbitDist, move_smul hc]
 
@@ -159,13 +159,13 @@ variable {G X H : Type*} [Group G] [MulAction G X] [Group H] [MeasurableSpace X]
   [MeasurableConstSMul G X] [Countable H] {c : G → X → H} {z : X → H}
 
 theorem hasLevels_move (hc : ∀ g, HasLevels (c g)) (hz : HasLevels z) (g : G) :
-    HasLevels (move c z g) :=
+    HasLevels (moved c z g) :=
   ((hc g).map₂ hz fun a b => a * b).comp (measurable_const_smul g⁻¹)
 
 theorem hasLevels_move_choice [Countable G] (hc : ∀ g, HasLevels (c g)) (hz : HasLevels z)
-    {γ : X → G} (hγ : HasLevels γ) : HasLevels fun x => move c z (γ x) x := by
+    {γ : X → G} (hγ : HasLevels γ) : HasLevels fun x => moved c z (γ x) x := by
   intro h
-  have h1 : {x | move c z (γ x) x = h} = ⋃ g : G, {x | γ x = g} ∩ {x | move c z g x = h} := by
+  have h1 : {x | moved c z (γ x) x = h} = ⋃ g : G, {x | γ x = g} ∩ {x | moved c z g x = h} := by
     ext x
     simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_inter_iff, exists_eq_left']
   rw [h1]
@@ -241,7 +241,7 @@ theorem exists_measureReal_orbitDist_le (hc : IsStrict c) (hcm : ∀ g, HasLevel
       refine ⟨0, le_rfl, fun z _ => ?_⟩
       have h1 : {x : X | 1 ≤ orbitDist T c z x 1 1} = ∅ := by
         refine Set.eq_empty_of_forall_notMem fun x hx => ?_
-        have h2 : 1 ≤ wordDist T (move c z 1 x) (move c z 1 x) := hx
+        have h2 : 1 ≤ wordDist T (moved c z 1 x) (moved c z 1 x) := hx
         rw [wordDist_self] at h2
         omega
       rw [h1, measureReal_empty, zero_mul]
@@ -267,7 +267,7 @@ theorem exists_measureReal_orbitDist_le (hc : IsStrict c) (hcm : ∀ g, HasLevel
       obtain ⟨C, hC0, hC⟩ := hg
       refine ⟨C, hC0, fun z hz => le_trans (le_of_eq ?_) (hC z hz)⟩
       rw [← hinv z hz g 1 g⁻¹, mul_one, mul_inv_cancel]
-      simp only [orbitDist, wordDist_comm hT (move c z g _)]
+      simp only [orbitDist, wordDist_comm hT (moved c z g _)]
   obtain ⟨C, hC0, hC⟩ := key (g⁻¹ * h) (by rw [hS.closure_eq]; exact Subgroup.mem_top _)
   refine ⟨C, hC0, fun z hz => le_trans (le_of_eq ?_) (hC z hz)⟩
   rw [← hinv z hz g⁻¹ g h, inv_mul_cancel]

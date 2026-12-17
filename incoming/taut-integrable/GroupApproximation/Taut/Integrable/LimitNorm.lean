@@ -204,7 +204,7 @@ theorem exists_limit_norm (μ : Measure X) [IsProbabilityMeasure μ] [SMulInvari
     rw [mul_zero, add_zero, Real.rpow_inv_rpow h4 hr0.ne'] at h3
     exact h3
   · -- translations
-    have hsa : total (translate s a) = 0 := by rw [total_translate, ha]
+    have hsa : total (translate s a) = 0 := by rw [total_translated, ha]
     have h1 : ∀ n, L n (translate s a) = L n a := fun n => by
       have h2 : ∀ x, form (k n (s • x)) (translate s a) (translate s a) = form (k n x) a a :=
         fun x => form_translate (heq n x s) a a

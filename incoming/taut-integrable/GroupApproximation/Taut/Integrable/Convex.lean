@@ -30,15 +30,16 @@ theorem total_eq_sum {c : G →₀ ℝ} {F : Finset G} (hF : c.support ⊆ F) :
     Finsupp.sum_of_support_subset c hF _ fun i _ => zero_smul ℝ _]
   exact Finset.sum_congr rfl fun g _ => by rw [smul_eq_mul, mul_one]
 
-theorem translate_apply [Group G] (s : G) (c : G →₀ ℝ) (g : G) : translate s c g = c (s⁻¹ * g) := by
+theorem translated_apply [Group G] (s : G) (c : G →₀ ℝ) (g : G) :
+    translate s c g = c (s⁻¹ * g) := by
   have h1 := Finsupp.mapDomain_apply (mul_right_injective s) c (s⁻¹ * g)
   rw [mul_inv_cancel_left] at h1
   rw [translate, Finsupp.lmapDomain_apply]
   exact h1
 
-theorem isConvexComb_single (g : G) : IsConvexComb (Finsupp.single g (1 : ℝ)) := by
+theorem isConvexComb_pointMass (g : G) : IsConvexComb (Finsupp.single g (1 : ℝ)) := by
   classical
-  refine ⟨fun h => ?_, total_single g 1⟩
+  refine ⟨fun h => ?_, total_pointMass g 1⟩
   rw [Finsupp.single_apply]
   split_ifs
   · exact zero_le_one
@@ -48,9 +49,9 @@ namespace IsConvexComb
 
 variable {c : G →₀ ℝ}
 
-theorem translate [Group G] (hc : IsConvexComb c) (s : G) :
-    IsConvexComb (GroupApproximation.Taut.Integrable.translate s c) :=
-  ⟨fun g => by rw [translate_apply]; exact hc.nonneg _, by rw [total_translate, hc.total_eq]⟩
+theorem translated [Group G] (hc : IsConvexComb c) (s : G) :
+    IsConvexComb (translate s c) :=
+  ⟨fun g => by rw [translated_apply]; exact hc.nonneg _, by rw [total_translated, hc.total_eq]⟩
 
 theorem massOn_eq (hc : IsConvexComb c) {F : Finset G} (hF : c.support ⊆ F) :
     massOn F c = 1 := by
@@ -186,13 +187,13 @@ theorem abs_form_sub_form_le_of_small (hk : IsClose k) (hn : NearPSD F k e)
   linarith
 
 /-- If `c` is close to the point `1`, then `form k c c` is close to `1`. -/
-theorem one_sub_form_le_of_small [Group G] (hk : IsClose k) (hn : NearPSD F k e) (hc : IsConvexComb c)
-    (hF : c.support ⊆ F) (h1F : (1 : G) ∈ F) (hσ0 : 0 < σ) (hσ1 : σ ≤ 1)
+theorem one_sub_form_le_of_small [Group G] (hk : IsClose k) (hn : NearPSD F k e)
+    (hc : IsConvexComb c) (hF : c.support ⊆ F) (h1F : (1 : G) ∈ F) (hσ0 : 0 < σ) (hσ1 : σ ≤ 1)
     (hQ : |form k (c - Finsupp.single 1 1) (c - Finsupp.single 1 1)| ≤ σ ^ 2) (he0 : 0 ≤ e)
     (he : e ≤ σ ^ 2) : 1 - form k c c ≤ 15 * σ := by
   classical
   set d : G →₀ ℝ := Finsupp.single 1 1 with hd
-  have hd1 : IsConvexComb d := isConvexComb_single 1
+  have hd1 : IsConvexComb d := isConvexComb_pointMass 1
   have hdF : d.support ⊆ F :=
     Finsupp.support_single_subset.trans (Finset.singleton_subset_iff.2 h1F)
   have hu : massOn F (c - d) ≤ 2 := by
@@ -230,8 +231,8 @@ theorem one_sub_le_of_centres (hk : IsClose k) (hc : IsConvexComb c) (hc' : IsCo
     (hQ : |form k (c' - c) (c' - c)| ≤ 2 * τ) : 1 - k g g' ≤ 4 * τ := by
   have h3 := form_sub_sub hk.symm c' c
   have h4 := (abs_le.1 hQ).2
-  have h5 := hk.form_triangle (isConvexComb_single g) hc hc'
-  have h6 := hk.form_triangle (isConvexComb_single g) hc' (isConvexComb_single g')
+  have h5 := hk.form_triangle (isConvexComb_pointMass g) hc hc'
+  have h6 := hk.form_triangle (isConvexComb_pointMass g) hc' (isConvexComb_pointMass g')
   rw [form_single_single, one_mul, one_mul, form_comm hk.symm c' (Finsupp.single g' 1)] at h6
   rw [form_comm hk.symm c c'] at h5
   linarith
@@ -244,7 +245,7 @@ theorem one_sub_le_of_centre_one [Group G] (hk : IsClose k) (hc : IsConvexComb c
   have h3 := form_sub_sub hk.symm c (Finsupp.single 1 1)
   rw [hk.form_single_self 1] at h3
   have h4 := le_abs_self (form k (c - Finsupp.single 1 1) (c - Finsupp.single 1 1))
-  have h5 := hk.form_triangle (isConvexComb_single 1) hc (isConvexComb_single g)
+  have h5 := hk.form_triangle (isConvexComb_pointMass 1) hc (isConvexComb_pointMass g)
   rw [form_single_single, one_mul, one_mul, form_comm hk.symm c (Finsupp.single g 1),
     form_comm hk.symm (Finsupp.single 1 1) c] at h5
   have h6 : form k c c ≤ 1 := by

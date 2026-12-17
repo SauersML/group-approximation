@@ -474,7 +474,7 @@ theorem abs_exp_neg_one_lt : |Real.exp (-1)| < 1 := by
   exact Real.exp_lt_one (by norm_num)
 
 /-- The translation along the line from `-ξ` to `ξ`, and the unipotent elements it contracts. -/
-noncomputable def northSouth (ξ : Bdry K n) : NorthSouth (hypGroup K n) (Bdry K n) where
+noncomputable def northSouth (ξ : Bdry K n) : Ergodic.NorthSouth (hypGroup K n) (Bdry K n) where
   a := boost (geo ξ 1)
   p := ξ
   q := anti ξ
@@ -613,7 +613,7 @@ theorem continuous_geo : Continuous fun x : Bdry K n × ℝ => geo x.1 x.2 := by
   exact (h1.comp continuous_snd).smul (Bdry.continuous_val.comp continuous_fst)
 
 /-- The rays from the centre to the points at infinity, for a subgroup. -/
-noncomputable def rays (Γ : Subgroup (hypGroup K n)) : Rays Γ (Hyp K n) (Bdry K n) where
+noncomputable def rays (Γ : Subgroup (hypGroup K n)) : Ergodic.Rays Γ (Hyp K n) (Bdry K n) where
   ray := geo
   continuous_ray := continuous_geo
   asymptotic g b := ⟨Real.log ‖den (g : hypGroup K n) (b : V K n)‖,

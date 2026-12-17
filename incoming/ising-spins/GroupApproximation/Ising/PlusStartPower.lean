@@ -96,6 +96,27 @@ theorem power_bound {b c₀ x D B V T K κ : ℝ} {n : ℕ} (hx : 0 ≤ x) (hD :
     _ ≤ V * V * E * Real.exp x := mul_le_mul_of_nonneg_left hBx h7
     _ = Real.exp (x * -K) := h6
 
+/-- The number `n` of plaquettes up to which the contours are treated one by one: it is large enough
+for the error, and small enough for the time. -/
+theorem exists_count {b c₀ x κ : ℝ} (hc : 0 < c₀) (hb : 2 * c₀ ≤ b) (hx : 0 ≤ x) (hκ : 0 ≤ κ) :
+    ∃ n : ℕ, 2 * κ * x ≤ (b - c₀) * n ∧ 3 * b * n ≤ 12 * κ * x + 3 * b := by
+  have hb4 : 0 < b - c₀ := by linarith
+  have hb5 : 0 ≤ 3 * b := by linarith
+  obtain ⟨y, hy0, hy⟩ : ∃ y : ℝ, 0 ≤ y ∧ y * (b - c₀) = 2 * κ * x :=
+    ⟨2 * κ * x / (b - c₀), div_nonneg (mul_nonneg (mul_nonneg zero_le_two hκ) hx) hb4.le,
+      div_mul_cancel₀ _ hb4.ne'⟩
+  refine ⟨⌈y⌉₊, ?_, ?_⟩
+  · rw [← hy, mul_comm y]
+    exact mul_le_mul_of_nonneg_left (Nat.le_ceil y) hb4.le
+  · have h1 : 3 * b * (⌈y⌉₊ : ℝ) ≤ 3 * b * (y + 1) :=
+      mul_le_mul_of_nonneg_left (Nat.ceil_lt_add_one hy0).le hb5
+    have h2 : 0 ≤ y * (b - 2 * c₀) := mul_nonneg hy0 (sub_nonneg.2 hb)
+    have h3 : 12 * κ * x = 6 * (y * (b - c₀)) := by
+      rw [hy]
+      ring
+    have h4 : 6 * (y * (b - c₀)) + 3 * b - 3 * b * (y + 1) = 3 * (y * (b - 2 * c₀)) := by ring
+    linarith
+
 /-- **The start from all plus, with any accuracy.**  Let `d ≥ 2` and `b ≥ 2 * log (128 * d ^ 2)`.
 For each `K ≥ 0` and all large `L` the dynamics in the box of side `L` with plus outside, started
 from all plus, is within `L ^ (-K)` of its equilibrium at all times
@@ -110,8 +131,6 @@ theorem tv_plus_start_pow (hd : 2 ≤ d) {b K : ℝ} (hb : 2 * Real.log (128 * (
     have h : (1 : ℝ) ≤ (d : ℝ) ^ 2 := one_le_pow₀ (Nat.one_le_cast.2 (one_le_two.trans hd))
     exact Real.log_pos (by linarith)
   have hb3 : coldFrom d ≤ b := by linarith
-  have hb4 : 0 < b - coldFrom d := by linarith
-  have hb5 : 0 ≤ 3 * b := by linarith
   obtain ⟨κ, hκ⟩ : ∃ κ : ℝ, κ = K + 5 / 2 * d + 1 := ⟨_, rfl⟩
   have hκ0 : 0 ≤ κ := by
     rw [hκ]
@@ -134,25 +153,8 @@ theorem tv_plus_start_pow (hd : 2 ≤ d) {b K : ℝ} (hb : 2 * Real.log (128 * (
     rw [← Finset.card_pos, card_cube]
     exact pow_pos (Nat.cast_pos.1 hL4) d
   rw [Real.rpow_def_of_pos hL4] at ht ⊢
-  -- the contours that are treated one by one
-  obtain ⟨y, hy0, hy⟩ : ∃ y : ℝ, 0 ≤ y ∧ y * (b - coldFrom d) = 2 * κ * Real.log L :=
-    ⟨2 * κ * Real.log L / (b - coldFrom d),
-      div_nonneg (mul_nonneg (mul_nonneg zero_le_two hκ0) hx) hb4.le,
-      div_mul_cancel₀ _ hb4.ne'⟩
-  have hn : 2 * κ * Real.log L ≤ (b - coldFrom d) * (⌈y⌉₊ : ℝ) := by
-    rw [← hy, mul_comm y]
-    exact mul_le_mul_of_nonneg_left (Nat.le_ceil y) hb4.le
-  have hn' : 3 * b * (⌈y⌉₊ : ℝ) ≤ 12 * κ * Real.log L + 3 * b := by
-    have h1 : 3 * b * (⌈y⌉₊ : ℝ) ≤ 3 * b * (y + 1) :=
-      mul_le_mul_of_nonneg_left (Nat.ceil_lt_add_one hy0).le hb5
-    have h2 : 0 ≤ y * (b - 2 * coldFrom d) := mul_nonneg hy0 (sub_nonneg.2 hb2)
-    have h3 : 12 * κ * Real.log L = 6 * (y * (b - coldFrom d)) := by
-      rw [hy]
-      ring
-    have h4 : 6 * (y * (b - coldFrom d)) + 3 * b - 3 * b * (y + 1) =
-        3 * (y * (b - 2 * coldFrom d)) := by ring
-    linarith
-  have h := tv_plus_start_le hd hb3 hne (Contours.escapes_box (0 : ZMod 2) 1 (L : ℤ)) ⌈y⌉₊
+  obtain ⟨m, hn, hn'⟩ := exists_count hc hb2 hx hκ0
+  have h := tv_plus_start_le hd hb3 hne (Contours.escapes_box (0 : ZMod 2) 1 (L : ℤ)) m
     ((Real.exp_pos _).le.trans ht)
   exact h.trans (power_bound hx hd0 hK hκ hB hV (by rwa [he]) hx' hn hn' ht)
 
