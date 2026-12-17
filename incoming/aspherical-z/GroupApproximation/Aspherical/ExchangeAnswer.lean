@@ -347,7 +347,8 @@ theorem answerIn_of_exchange {k : ℕ} (hk : 2 ≤ k) {O W S E N Q X L A J : Typ
         (Set.ext fun z ↦ ⟨by rintro ⟨w, rfl⟩; exact w.2, fun hz ↦ ⟨⟨z, hz⟩, rfl⟩⟩)
         (f := fun z : NewCover i' ρ ↦ (⟨(Circle.exp z.1.1, z.1.2), z.2⟩ : Off i' ρ)) fun _ ↦ rfl)
       inferInstance hB' k hk
-  have htop' := h.not_isZero_exchange hi hi' hm hε h0 (E := EuclideanSpace ℝ (Fin (k + 1)))
+  haveI : PathConnectedSpace W := hp.surjective.pathConnectedSpace hp.isCoveringMap.continuous
+  have htop' := h.not_isZero_exchange hi hi' hm hε h0 hne (E := EuclideanSpace ℝ (Fin (k + 1)))
     (one_le_two.trans hk) finrank_euclideanSpace_fin (hasBalls_of_chartedSpace _ _) htop hcore hout hz
   -- the end
   haveI := h.t2Space_exchange hi hi'

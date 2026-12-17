@@ -30,9 +30,9 @@ def Reflected.piece (w : W × P → B) (κ : J ↪ J') (h1 : ∀ q j, w q ∈ F'
   ⟨(w (a.1.1.1, a.2), Function.extend κ a.1.1.2 1), fun j' ↦ by
     by_cases hj : ∃ j, κ j = j'
     · obtain ⟨j, rfl⟩ := hj
-      have e := congrArg abs (κ.injective.extend_apply a.1.1.2 1 j)
+      have e := congrArg abs (κ.injective.extend_apply a.1.1.2 (1 : J' → ℝ) j)
       exact (a.1.2 j).imp (fun h ↦ ⟨(h1 _ j).2 h.1, e.trans_le h.2⟩) fun h ↦ e.trans h
-    · exact Or.inr ((congrArg abs (Function.extend_apply' a.1.1.2 1 j' hj)).trans abs_one)⟩
+    · exact Or.inr ((congrArg abs (Function.extend_apply' a.1.1.2 (1 : J' → ℝ) j' hj)).trans abs_one)⟩
 
 /-- **An open piece with matching mirrors gives an open piece of the reflected space.** -/
 theorem Reflected.exists_piece [Finite J'] {w : W × P → B} (hw : IsOpenEmbedding w) (κ : J ↪ J')
@@ -42,14 +42,15 @@ theorem Reflected.exists_piece [Finite J'] {w : W × P → B} (hw : IsOpenEmbedd
       ∀ z : Reflected F', z.1.1 ∈ range w → (∀ j', (∀ j, κ j ≠ j') → 0 < z.1.2 j') → z ∈ range e := by
   let O : Set (Reflected F') := {z | z.1.1 ∈ range w ∧ ∀ j', (∀ j, κ j ≠ j') → 0 < z.1.2 j'}
   have hO : IsOpen O := by
-    refine (hw.isOpen_range.preimage (continuous_fst.comp continuous_subtype_val)).inter ?_
     have e : {z : Reflected F' | ∀ j', (∀ j, κ j ≠ j') → 0 < z.1.2 j'} =
         ⋂ (j' : J') (_ : ∀ j, κ j ≠ j'), {z : Reflected F' | 0 < z.1.2 j'} := by
       ext z
       simp only [mem_setOf_eq, mem_iInter]
-    rw [e]
-    exact isOpen_iInter_of_finite fun j' ↦ isOpen_iInter_of_finite fun _ ↦
-      isOpen_lt continuous_const ((continuous_apply j').comp (continuous_snd.comp continuous_subtype_val))
+    have h3 : IsOpen {z : Reflected F' | ∀ j', (∀ j, κ j ≠ j') → 0 < z.1.2 j'} := by
+      rw [e]
+      exact isOpen_iInter_of_finite fun j' ↦ isOpen_iInter_of_finite fun _ ↦
+        isOpen_lt continuous_const ((continuous_apply j').comp (continuous_snd.comp continuous_subtype_val))
+    exact (hw.isOpen_range.preimage (continuous_fst.comp continuous_subtype_val)).inter h3
   let q : O → W × P := fun z ↦ hw.isEmbedding.toHomeomorph.symm ⟨z.1.1.1, z.2.1⟩
   have hq : ∀ z, w (q z) = z.1.1.1 := fun z ↦
     congrArg Subtype.val (hw.isEmbedding.toHomeomorph.apply_symm_apply ⟨z.1.1.1, z.2.1⟩)
@@ -60,19 +61,19 @@ theorem Reflected.exists_piece [Finite J'] {w : W × P → B} (hw : IsOpenEmbedd
   let g : O → Reflected F × P := fun z ↦ (⟨_, hmem z⟩, (q z).2)
   have hpO : ∀ a, Reflected.piece w κ h1 a ∈ O := fun a ↦ by
     refine ⟨mem_range_self _, fun j' hj ↦ ?_⟩
-    exact one_pos.trans_eq (Function.extend_apply' a.1.1.2 1 j' fun ⟨j, e⟩ ↦ hj j e).symm
+    exact one_pos.trans_eq (Function.extend_apply' a.1.1.2 (1 : J' → ℝ) j' fun ⟨j, e⟩ ↦ hj j e).symm
   have hgf : ∀ a, g ⟨Reflected.piece w κ h1 a, hpO a⟩ = a := fun a ↦ by
     have e : q ⟨Reflected.piece w κ h1 a, hpO a⟩ = (a.1.1.1, a.2) := hw.injective (hq _)
     have e1 := congrArg (fun c : W × P ↦ c.1) e
     have e2 := congrArg (fun c : W × P ↦ c.2) e
     exact Prod.ext (Subtype.ext (Prod.ext e1
-      (funext fun j ↦ κ.injective.extend_apply a.1.1.2 1 j))) e2
+      (funext fun j ↦ κ.injective.extend_apply a.1.1.2 (1 : J' → ℝ) j))) e2
   have hfg : ∀ z : O, Reflected.piece w κ h1 (g z) = z := fun z ↦ by
     refine Subtype.ext (Prod.ext (hq z) (funext fun j' ↦ ?_))
     by_cases hj : ∃ j, κ j = j'
     · obtain ⟨j, rfl⟩ := hj
-      exact κ.injective.extend_apply (fun j ↦ z.1.1.2 (κ j)) 1 j
-    · refine (Function.extend_apply' (fun j ↦ z.1.1.2 (κ j)) 1 j' hj).trans ?_
+      exact κ.injective.extend_apply (fun j ↦ z.1.1.2 (κ j)) (1 : J' → ℝ) j
+    · refine (Function.extend_apply' (fun j ↦ z.1.1.2 (κ j)) (1 : J' → ℝ) j' hj).trans ?_
       have h3 : ∀ j, κ j ≠ j' := fun j e ↦ hj ⟨j, e⟩
       rcases z.1.2 j' with h | h
       · exact absurd (by rw [hq z]; exact h.1) (h2 (q z) j' h3)
@@ -85,11 +86,11 @@ theorem Reflected.exists_piece [Finite J'] {w : W × P → B} (hw : IsOpenEmbedd
     by_cases hj : ∃ j, κ j = j'
     · obtain ⟨j, rfl⟩ := hj
       have e : (fun a : Reflected F × P ↦ Function.extend κ a.1.1.2 1 (κ j)) = fun a ↦ a.1.1.2 j :=
-        funext fun a ↦ κ.injective.extend_apply a.1.1.2 1 j
+        funext fun a ↦ κ.injective.extend_apply a.1.1.2 (1 : J' → ℝ) j
       rw [e]
       exact (continuous_apply j).comp (continuous_snd.comp (continuous_subtype_val.comp continuous_fst))
     · have e : (fun a : Reflected F × P ↦ Function.extend κ a.1.1.2 1 j') = fun _ ↦ (1 : ℝ) :=
-        funext fun a ↦ Function.extend_apply' a.1.1.2 1 j' hj
+        funext fun a ↦ Function.extend_apply' a.1.1.2 (1 : J' → ℝ) j' hj
       rw [e]
       exact continuous_const
   · refine Continuous.prodMk (Continuous.subtype_mk ((continuous_fst.comp hqc).prodMk

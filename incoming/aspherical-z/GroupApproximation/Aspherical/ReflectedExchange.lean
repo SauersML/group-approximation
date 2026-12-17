@@ -1,5 +1,6 @@
 import GroupApproximation.Aspherical.FiniteCopies
 import GroupApproximation.Aspherical.MirrorExchange
+import GroupApproximation.Aspherical.ReflectedConnected
 import GroupApproximation.Aspherical.ReflectedOver
 import GroupApproximation.ManifoldDegree.TopCut
 
@@ -9,9 +10,9 @@ import GroupApproximation.ManifoldDegree.TopCut
 Let `W` be a space with mirrors, and exchange a conical piece `O` that meets no mirror, by the flip
 (`Conical.lean`, `MirrorExchange.lean`).  Reflect both `W` and the new space in their mirrors.
 
-`IsConical.not_isZero_exchange`: suppose that `W` reflected is a manifold of dimension `k + 1 ≥ 2` with
-`H_{k+1} ≠ 0`, and that the piece that comes in has `H_k = 0`.  Then the new space reflected has
-`H_{k+1} ≠ 0` too.
+`IsConical.not_isZero_exchange`: suppose that `W` is compact and path connected, that no mirror is empty,
+that `W` reflected is a manifold of dimension `k + 1 ≥ 2` with `H_{k+1} ≠ 0`, and that the piece that
+comes in has `H_k = 0`.  Then the new space reflected has `H_{k+1} ≠ 0` too.
 
 Outside of the core both reflected spaces are the same.  Since the piece meets no mirror, the part over it
 consists of finitely many copies of the piece.  So this is `ManifoldDegree.not_isZero_of_exchange`.
@@ -33,6 +34,7 @@ namespace IsConical
 variable {O W M J : Type} [TopologicalSpace O] [MulAction ℝ≥0 O] {ρ : O → ℝ≥0}
   [TopologicalSpace W] [TopologicalSpace M] {i : O → W} {i' : O → M} {m : J → W → ℝ} {ε : ℝ}
 
+omit [TopologicalSpace W] [TopologicalSpace M] in
 /-- A point outside of the core lies in the piece exactly if it lies in the new piece after the
 exchange. -/
 theorem old_mem_range_new (h : IsConical ρ) (hi : Function.Injective i) (hi' : Function.Injective i')
@@ -52,9 +54,10 @@ theorem old_mem_range_new (h : IsConical ρ) (hi : Function.Injective i) (hi' : 
 
 /-- **The exchange of a piece that meets no mirror keeps the top homology of the reflected space**, if
 the piece that comes in has no homology one degree lower. -/
-theorem not_isZero_exchange [T2Space W] [T2Space M] [Finite J] (h : IsConical ρ)
+theorem not_isZero_exchange [CompactSpace W] [T2Space W] [PathConnectedSpace W] [T2Space M] [Finite J]
+    (h : IsConical ρ)
     (hi : IsOpenEmbedding i) (hi' : IsOpenEmbedding i') (hm : ∀ j, Continuous (m j))
-    (hε : ∀ j x, ε ≤ m j (i x)) (h0 : 0 < ε) {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (hε : ∀ j x, ε ≤ m j (i x)) (h0 : 0 < ε) (hne : ∀ j, ∃ w, m j w = 0) {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {k : ℕ} (hk : 1 ≤ k) (hE : Module.finrank ℝ E = k + 1)
     (hB : HasBalls E (Reflected fun j ↦ {w | m j w = 0}))
     (hT : ¬ IsZero (Homology (k + 1) (Reflected fun j ↦ {w | m j w = 0})))
@@ -65,6 +68,9 @@ theorem not_isZero_exchange [T2Space W] [T2Space M] [Finite J] (h : IsConical ρ
   let F' : J → Set (h.Exchange hi.injective hi'.injective) := fun j ↦
     {y | h.mirrorAfter hi.injective hi'.injective hm hε j y = 0}
   let F₀ : J → Set (Off i ρ) := fun j ↦ {a | m j a.1 = 0}
+  haveI : CompactSpace (Reflected fun j ↦ {w | m j w = 0}) :=
+    compactSpace_reflected fun j ↦ isClosed_eq (hm j) continuous_const
+  haveI : PathConnectedSpace (Reflected fun j ↦ {w | m j w = 0}) := Reflected.pathConnectedSpace hne
   have hval := h.isOpenEmbedding_val hi.continuous
   have hold := h.isOpenEmbedding_old hi hi'
   have hnew := h.isOpenEmbedding_new hi hi'

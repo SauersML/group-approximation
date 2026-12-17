@@ -16,7 +16,7 @@ import GroupApproximation.Aspherical.Realized
   `RowG = ⟨RowA, s | s * x * s⁻¹ = y⟩`.  Both are towers over `ℤ`.  `exists_rowGraph`: **the graph
   half of Part B**, for the group `RowG` and the subgroup `RowA`.
 
-That `RowG` is a row (`IsRow` in `InterfaceGroups.lean`) is not proved here.
+That `RowG` is a row (`IsRow` in `RowDef.lean`) is not proved here, but in `RowIso.lean`.
 -/
 
 namespace GroupApproximation.Aspherical

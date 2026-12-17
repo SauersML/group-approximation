@@ -62,6 +62,8 @@ theorem smul_mem_kerCone {x : S.U → ℝ} (hx : x ∈ S.kerCone φ) {t : ℝ} (
 def scaleT (φ : (I → ℝ) →ₗ[ℝ] ℝ) (s : ℝ) (x : S.kerCone φ) : S.kerCone φ :=
   ⟨Real.exp s • x.1, smul_mem_kerCone x.2 (Real.exp_pos s).le⟩
 
+theorem scaleT_coe (s : ℝ) (x : S.kerCone φ) : (S.scaleT φ s x).1 = Real.exp s • x.1 := rfl
+
 theorem isFlow_scaleT : IsFlow (S.scaleT φ) where
   cont := Continuous.subtype_mk ((Real.continuous_exp.comp continuous_fst).smul
     (continuous_subtype_val.comp continuous_snd)) _
@@ -163,23 +165,37 @@ theorem three_lt {x : S.kerCone φ} (hx : x ∈ S.coneZone V₁ φ) : 3 < ‖S.i
   have h3 : (1 / 3 : ℝ)⁻¹ = 3 := by norm_num
   linarith
 
-theorem grows_invs : Grows (S.scaleT φ) (S.coneZone V₁ φ) 1 fun x ↦ ‖S.invs x.1‖ - 4 := by
-  intro x hx s h0 _ hs
-  have ht : 1 < Real.exp s := Real.one_lt_exp_iff.2 h0
-  have h3 : 3 < ‖S.invs (Real.exp s • x.1)‖ := three_lt hs
-  change ‖S.invs x.1‖ - 4 < ‖S.invs (Real.exp s • x.1)‖ - 4
-  refine sub_lt_sub_right ((pi_norm_lt_iff (by linarith)).2 fun y ↦ ?_) 4
-  rw [Real.norm_of_nonneg (S.invs_nonneg x.1 y)]
+omit [Fintype V] in
+variable {S V₁ φ} in
+/-- A number `om y` with `‖om y‖ < 1/2` gets smaller if the point is multiplied by `t > 1`. -/
+theorem norm_om_lt {x x' : S.kerCone φ} {t : ℝ} (ht : 1 < t) (e : x'.1 = t • x.1)
+    (hx : x ∈ S.coneZone V₁ φ) (hx' : x' ∈ S.coneZone V₁ φ) {y : V} (h : ‖S.om y x.1‖ < 1 / 2) :
+    ‖S.om y x'.1‖ < ‖S.om y x.1‖ := by
+  have h1 : (S.om y x'.1).re = 1 - t * (1 - (S.om y x.1).re) := by rw [e, S.om_smul_re]
+  have h2 : (S.om y x'.1).im = t * (S.om y x.1).im := by rw [e, S.om_smul_im]
+  exact norm_scale_lt ht h1 h2 ((Complex.re_le_norm _).trans_lt h) (hx.1 y) (hx.2.1 y) (hx'.1 y)
+    (hx'.2.1 y)
+
+variable {S V₁ φ} in
+/-- The largest of the numbers `1 / ‖om y‖` grows if the point is multiplied by `t > 1`. -/
+theorem norm_invs_lt {x x' : S.kerCone φ} {t : ℝ} (ht : 1 < t) (e : x'.1 = t • x.1)
+    (hx : x ∈ S.coneZone V₁ φ) (hx' : x' ∈ S.coneZone V₁ φ) : ‖S.invs x.1‖ < ‖S.invs x'.1‖ := by
+  have h3 : 3 < ‖S.invs x'.1‖ := three_lt hx'
+  have h0 : 0 < ‖S.invs x'.1‖ := (by norm_num : (0 : ℝ) < 3).trans h3
+  refine (pi_norm_lt_iff h0).2 fun y ↦ ?_
+  have h7 : ‖S.om y x'.1‖⁻¹ ≤ ‖S.invs x'.1‖ := HalfCube.coord_le_norm (S.invs_nonneg x'.1) y
+  have h8 : ‖S.invs x.1 y‖ = ‖S.om y x.1‖⁻¹ := Real.norm_of_nonneg (S.invs_nonneg x.1 y)
+  rw [h8]
   by_cases h4 : ‖S.om y x.1‖ < 1 / 2
-  · have h5 : ‖S.om y (Real.exp s • x.1)‖ < ‖S.om y x.1‖ :=
-      norm_scale_lt ht (S.om_smul_re _ _ y) (S.om_smul_im _ _ y)
-        ((Complex.re_le_norm _).trans_lt h4) (hx.1 y) (hx.2.1 y) (hs.1 y) (hs.2.1 y)
-    exact (inv_strictAnti₀ (om_pos_of_re (hs.1 y)) h5).trans_le
-      (HalfCube.coord_le_norm (S.invs_nonneg (Real.exp s • x.1)) y)
+  · exact (inv_strictAnti₀ (om_pos_of_re (hx'.1 y)) (norm_om_lt ht e hx hx' h4)).trans_le h7
   · have h5 : ‖S.om y x.1‖⁻¹ ≤ (1 / 2 : ℝ)⁻¹ := inv_anti₀ (by norm_num) (not_lt.1 h4)
     have h6 : (1 / 2 : ℝ)⁻¹ = 2 := by norm_num
-    change ‖S.om y x.1‖⁻¹ < ‖S.invs (Real.exp s • x.1)‖
     linarith
+
+theorem grows_invs : Grows (S.scaleT φ) (S.coneZone V₁ φ) 1 fun x ↦ ‖S.invs x.1‖ - 4 := by
+  intro x hx s h0 _ hs
+  have h := norm_invs_lt (Real.one_lt_exp_iff.2 h0) (S.scaleT_coe s x) hx hs
+  exact sub_lt_sub_right h 4
 
 omit [Fintype V] in
 theorem grows_core :

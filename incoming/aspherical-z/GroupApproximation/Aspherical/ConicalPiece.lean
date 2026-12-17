@@ -895,11 +895,18 @@ theorem exchange_cover {E N Q X L A : Type} [TopologicalSpace E] [TopologicalSpa
     constructor
     · rintro ⟨x, hx⟩
       have hx0 : ρ x ≠ 0 := fun h0 ↦ w.2 ⟨x, h0.trans_le zero_le_one, hx⟩
-      exact ⟨rimMap hi'.injective (h.flip ⟨x, hx0⟩),
-        ((Glued.left_eq_right _ _).2 ⟨⟨x, hx0⟩, Subtype.ext hx, rfl⟩).symm⟩
+      have h1 : rimMap hi.injective (⟨x, hx0⟩ : Rim ρ) = outsideOff w := Subtype.ext hx
+      have h2 : h.old hi.injective hi'.injective (rimMap hi.injective ⟨x, hx0⟩) =
+          h.new hi.injective hi'.injective (rimMap hi'.injective (h.flip ⟨x, hx0⟩)) :=
+        Glued.left_glue _ _ (⟨x, hx0⟩ : Rim ρ)
+      rw [h1] at h2
+      exact ⟨_, h2.symm⟩
     · rintro ⟨b, hb⟩
-      obtain ⟨x, hx, -⟩ := (Glued.left_eq_right _ _).1 hb.symm
-      exact ⟨x.1, congrArg Subtype.val hx⟩
+      have h1 : h.old hi.injective hi'.injective (outsideOff w) =
+          h.new hi.injective hi'.injective b := hb.symm
+      obtain ⟨x, hx, -⟩ := (Glued.left_eq_right _ _).1 h1
+      have h2 := congrArg Subtype.val hx
+      exact ⟨x.1, h2⟩
   · have h1 : (fun v : h.Cover hi'.continuous ↦ i v.1.2) ⁻¹' outside i ρ =
         range (h.far hi'.continuous) := by
       rw [h.range_far]
@@ -912,23 +919,29 @@ theorem exchange_cover {E N Q X L A : Type} [TopologicalSpace E] [TopologicalSpa
         have hx' : ρ x ≤ 1 := hx
         rw [hi.injective hxv] at hx'
         exact absurd hv' (not_lt.2 hx')
-    rw [h1]
-    exact isPathConnected_range (h.continuous_far hi'.continuous)
+    have h2 := isPathConnected_range (h.continuous_far hi'.continuous)
+    rw [← h1] at h2
+    exact h2
   · rintro _ ⟨a, -, rfl⟩
     obtain ⟨z⟩ := (inferInstance : Nonempty L)
     refine ⟨l z, ((PathConnectedSpace.somePath z (a • z)).map l.continuous).cast rfl
       (hlA a z).symm, fun t ↦ ?_⟩
-    change p (l _) ∈ range i
-    rw [hl]
-    exact mem_range_self _
+    have h1 : p (l (PathConnectedSpace.somePath z (a • z) t)) ∈ range i := by
+      rw [hl]
+      exact mem_range_self _
+    exact h1
   · have h1 : h.newPoint hi.injective hi'.injective ⁻¹'
         range (h.outsideMap hi.injective hi'.injective) = range (h.near hi' hδ) := by
       ext b
       constructor
       · rintro ⟨w, hw⟩
-        obtain ⟨x, hx, hx'⟩ := (Glued.left_eq_right _ _).1 hw
-        have h2 : i x.1 = w.1 := congrArg Subtype.val hx
-        have h3 : i' (h.flip x).1 = (Circle.exp b.1.1, b.1.2) := congrArg Subtype.val hx'
+        have h0 : h.old hi.injective hi'.injective (outsideOff w) =
+            h.new hi.injective hi'.injective ⟨(Circle.exp b.1.1, b.1.2), b.2⟩ := hw
+        obtain ⟨x, hx, hx'⟩ := (Glued.left_eq_right _ _).1 h0
+        have h5 := congrArg Subtype.val hx
+        have h6 := congrArg Subtype.val hx'
+        have h2 : i x.1 = w.1 := h5
+        have h3 : i' (h.flip x).1 = (Circle.exp b.1.1, b.1.2) := h6
         have h4 : 1 < ρ x.1 := not_le.1 fun h0 ↦ w.2 ⟨x.1, h0, h2⟩
         exact h.exists_near hi' hδ b h3 (h.flip x).2 (by
           rw [h.rho_flip_val]
@@ -941,8 +954,9 @@ theorem exchange_cover {E N Q X L A : Type} [TopologicalSpace E] [TopologicalSpa
         have hx' : ρ x ≤ 1 := hx
         rw [hi.injective hxw] at hx'
         exact absurd h2 (not_lt.2 hx')
-    rw [h1]
-    exact isPathConnected_range (h.continuous_near hi' hδ)
+    have h2 := isPathConnected_range (h.continuous_near hi' hδ)
+    rw [← h1] at h2
+    exact h2
 
 end Exchange
 
