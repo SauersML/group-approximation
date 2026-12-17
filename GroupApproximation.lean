@@ -5363,6 +5363,7 @@ import GroupApproximation.Aspherical.Chambers
 import GroupApproximation.Aspherical.CircleComplement
 import GroupApproximation.Aspherical.CircleDeformation
 import GroupApproximation.Aspherical.CliqueComplex
+import GroupApproximation.Aspherical.CliqueCover
 import GroupApproximation.Aspherical.CliqueCylinder
 import GroupApproximation.Aspherical.CliqueRetract
 import GroupApproximation.Aspherical.ClsPullback
@@ -5391,6 +5392,7 @@ import GroupApproximation.Aspherical.FanChart
 import GroupApproximation.Aspherical.FanCone
 import GroupApproximation.Aspherical.Fold
 import GroupApproximation.Aspherical.FreeAction
+import GroupApproximation.Aspherical.GaugeAtlas
 import GroupApproximation.Aspherical.Glue
 import GroupApproximation.Aspherical.GlueOpen
 import GroupApproximation.Aspherical.HNNTree
