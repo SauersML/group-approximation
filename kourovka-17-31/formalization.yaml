@@ -15,9 +15,10 @@ project:
     groups that are not finitely generated. For finitely generated groups the answer follows from a result
     that V. M. Tararin announced in 1991, and from the theorem of I. M. Chiswell and P. H. Kropholler
     (1993). The proof has two parts.
-    The first is the second compared theorem, which mentions no order: if a nontrivial group with finite
-    abelianization has a soluble normal subgroup with finitely generated quotient, then it has a
-    nontrivial finitely generated subgroup with finite abelianization. Its key step shows that finitely
+    The first is the second compared theorem, which mentions no order: if a group G with finite
+    abelianization has a soluble normal subgroup with finitely generated quotient, then every finite
+    subset of G lies in a finitely generated subgroup whose abelianization is finite and has the same
+    exponent as the abelianization of G. Its key step shows that finitely
     many conjugates of a set of normal generators catch the matching conjugates of any finite set. The
     second part is known: a nontrivial finitely generated soluble right-orderable group has a nonzero
     additive map to the real numbers. It is proved here from the definitions. No theorem from the
@@ -257,9 +258,10 @@ related_formalizations: []
 status:
   scope: >-
     Kourovka1731/Challenge.lean states, and Kourovka1731/Solution.lean proves, two theorems. A nontrivial
-    soluble right-orderable group has infinite quotient by its derived subgroup. A nontrivial group with
-    finite abelianization that has a soluble normal subgroup with finitely generated quotient has a
-    nontrivial finitely generated subgroup with finite abelianization. Everything that the proof needs
+    soluble right-orderable group has infinite quotient by its derived subgroup. If a group
+    G with finite abelianization has a soluble normal subgroup with finitely generated quotient, then
+    every finite subset of G lies in a finitely generated subgroup whose abelianization is finite and has
+    the same exponent as the abelianization of G. Everything that the proof needs
     beyond Mathlib is proved in Kourovka1731/Conjugates.lean and Kourovka1731/Preorder.lean. The examples
     that show that the hypotheses are needed are not formalized, except for the trivial group in
     Kourovka1731/ModelTests.lean.
@@ -304,13 +306,12 @@ review:
     agents had read the written proof on which the Lean proof is based, with K = G in the first part, and
     found no error in its final form; no single one of them read all sections in that form. One of these
     four also read the complete Lean proof of that version line by line before it first compiled and found
-    no mathematical error. A further agent followed the proof of the second theorem on paper and found no
-    gap. The first statement was also compared with the TeX source of the Kourovka Notebook, and the
-    second with its description in words, by agents who did not write them; they match. On 16 December
-    2026 GitHub Actions built the present Lean files, commit 21ef7bfef1ab0ce77084d774033b92d3cc62efaa,
-    without errors (run 49940396471). The comparison of both theorems passed, and Lean's kernel accepted
-    the proofs of all modules besides the Challenge once more, without checking Mathlib again. Only texts
-    were changed after that build. No human expert has reviewed this work.
+    no mathematical error. A further agent followed the proof of the second theorem on paper, with the equality
+    of the exponents, and found no gap. The first statement was also compared with
+    the TeX source of the Kourovka Notebook by an agent who did not write it, and they match. On 16
+    December 2026 GitHub Actions built an earlier version with a weaker second theorem, commit
+    21ef7bfef1ab0ce77084d774033b92d3cc62efaa, without errors (run 49940396471). The second theorem was
+    made stronger after that build. No human expert has reviewed this work.
 
 alignment:
   namespace: Kourovka1731

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import Mathlib.GroupTheory.Exponent
 public import Mathlib.GroupTheory.Finiteness
 public import Mathlib.GroupTheory.Solvable
 public import Kourovka1731.Conjugates
@@ -15,9 +16,9 @@ The two statements are those of `Kourovka1731/Challenge.lean`. The two parts of 
 `Kourovka1731/Conjugates.lean` and `Kourovka1731/Preorder.lean`.
 
 Suppose that `G` is nontrivial, soluble and right-orderable, and that `G` has finite abelianization.
-By the general theorem, with `K = G`, some nontrivial finitely generated subgroup of `G` has finite
-abelianization, so it has no nonzero additive map to the real numbers. But this subgroup is soluble
-and right-orderable, so by the second part it has one.
+By the general theorem, with `K = G` and `X = {x}` for some `x ≠ 1`, a nontrivial finitely generated
+subgroup of `G` has finite abelianization, so it has no nonzero additive map to the real numbers.
+But this subgroup is soluble and right-orderable, so by the second part it has one.
 -/
 
 @[expose] public section
@@ -86,15 +87,17 @@ theorem exists_der_eq_bot {G : Type*} [Group G] (K : Subgroup G) [hK : Group.IsS
   obtain ⟨n, hn⟩ := hK.solvable
   exact ⟨n, by rw [h n, hn, Subgroup.map_bot]⟩
 
-/-- **The general form of the first half of the proof.** Let `G` be a nontrivial group with finite
-abelianization, and let `K` be a soluble normal subgroup of `G` such that `G ⧸ K` is finitely
-generated. Then `G` has a nontrivial finitely generated subgroup with finite abelianization. -/
-theorem exists_fg_subgroup_finite_abelianization {G : Type*} [Group G] (nontrivial : Nontrivial G)
-    (K : Subgroup G) [K.Normal] (soluble : Group.IsSolvable K) (fg : Group.FG (G ⧸ K))
-    (finite : Finite (G ⧸ commutator G)) :
-    ∃ H : Subgroup G, H.FG ∧ H ≠ ⊥ ∧ Finite (H ⧸ commutator H) := by
+/-- **The general form of the new step.** Let `G` be a group with finite abelianization, and let `K`
+be a soluble normal subgroup of `G` such that `G ⧸ K` is finitely generated. Then every finite
+subset `X` of `G` lies in a finitely generated subgroup `H` of `G` whose abelianization is finite
+and has the same exponent as the abelianization of `G`. -/
+theorem exists_fg_subgroup_finite_abelianization {G : Type*} [Group G] (K : Subgroup G) [K.Normal]
+    (soluble : Group.IsSolvable K) (fg : Group.FG (G ⧸ K)) (finite : Finite (G ⧸ commutator G))
+    {X : Set G} (hX : X.Finite) :
+    ∃ H : Subgroup G, X ⊆ (H : Set G) ∧ H.FG ∧ Finite (H ⧸ commutator H) ∧
+      Monoid.exponent (H ⧸ commutator H) = Monoid.exponent (G ⧸ commutator G) := by
   obtain ⟨n, hn⟩ := exists_der_eq_bot K
-  exact exists_fg_of_der K hn fg finite
+  exact exists_fg_of_der K hn fg finite hX
 
 /-- **Kourovka Notebook, Problem 17.31.** A nontrivial soluble right-orderable group has infinite
 quotient by its derived subgroup. So the answer to the printed question is no. -/
@@ -105,8 +108,9 @@ theorem kourovka_17_31 {G : Type*} [Group G] (nontrivial : Nontrivial G)
   have hfin : Finite (G ⧸ commutator G) := not_infinite_iff_finite.1 hinf
   have hsub : Subsingleton (G ⧸ (⊤ : Subgroup G)) := QuotientGroup.subsingleton_quotient_top
   have hfg : Group.FG (G ⧸ (⊤ : Subgroup G)) := Group.fg_iff_monoid_fg.2 Monoid.fg_of_finite
-  obtain ⟨H, hH, hne, hab⟩ :=
-    exists_fg_subgroup_finite_abelianization nontrivial (⊤ : Subgroup G) inferInstance hfg hfin
+  obtain ⟨x, hx⟩ := exists_ne (1 : G)
+  obtain ⟨H, hxH, hH, hab, -⟩ := exists_fg_subgroup_finite_abelianization (⊤ : Subgroup G)
+    inferInstance hfg hfin (Set.finite_singleton x)
   obtain ⟨S, hcl, hS⟩ := Group.fg_iff.1 ((Group.fg_iff_subgroup_fg H).2 hH)
   obtain ⟨n, hn⟩ := exists_der_eq_bot (⊤ : Subgroup H)
   obtain ⟨lt, irrefl, trans, total, mul⟩ := orderable
@@ -118,10 +122,8 @@ theorem kourovka_17_31 {G : Type*} [Group G] (nontrivial : Nontrivial G)
     · rcases h2 with h2 | h2
       · exact h2.symm
       · exact absurd (trans _ _ _ h1 h2) (irrefl _)
-  have hnt : ∃ k : H, ¬ Triv (fun a b : H => a = b ∨ lt (a : G)⁻¹ (b : G)⁻¹) k := by
-    have hH1 : Nontrivial H := (Subgroup.nontrivial_iff_ne_bot H).2 hne
-    obtain ⟨k, hk⟩ := exists_ne (1 : H)
-    exact ⟨k, fun h => hk (triv k h)⟩
+  have hnt : ∃ k : H, ¬ Triv (fun a b : H => a = b ∨ lt (a : G)⁻¹ (b : G)⁻¹) k :=
+    ⟨⟨x, hxH (Set.mem_singleton x)⟩, fun h => hx (congrArg Subtype.val (triv _ h))⟩
   have hder : ∀ k ∈ der (⊤ : Subgroup H) n,
       Triv (fun a b : H => a = b ∨ lt (a : G)⁻¹ (b : G)⁻¹) k := by
     intro k hk
