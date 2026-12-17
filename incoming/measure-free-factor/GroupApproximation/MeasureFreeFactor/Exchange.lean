@@ -83,7 +83,7 @@ theorem eq_top_of_triangular {Y : Set X} (f : X → E →₀ k) (e : X → E) (l
         rw [Finsupp.support_erase, Finset.mem_erase, mem_support_iff] at ha
         by_cases hY : ∀ y' ∈ Y, a ≠ e y'
         · exact hW a hY
-        · push_neg at hY
+        · push Not at hY
           obtain ⟨y', hy', rfl⟩ := hY
           rcases htri y hy y' hy' ha.2 with h | h
           · exact absurd (by rw [h]) ha.1
@@ -98,7 +98,7 @@ theorem eq_top_of_triangular {Y : Set X} (f : X → E →₀ k) (e : X → E) (l
   refine eq_top_iff.2 fun v _ => hsum v fun a _ => ?_
   by_cases hY : ∀ y ∈ Y, a ≠ e y
   · exact hW a hY
-  · push_neg at hY
+  · push Not at hY
     obtain ⟨y, hy, rfl⟩ := hY
     exact key _ y hy rfl
 

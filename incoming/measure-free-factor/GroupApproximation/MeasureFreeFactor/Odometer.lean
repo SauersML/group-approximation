@@ -175,7 +175,8 @@ noncomputable def odometer : @Odometer Γ _ g (RightCosets g → ℤ_[2]) (moveA
       rw [← PadicInt.cast_toZModPow m m' h (ev g 1 ω), ← ZMod.natCast_val, ZMod.val_natCast] }
 
 theorem odometer_res_smul (m : ℕ) (z : Γ) (ω : RightCosets g → ℤ_[2]) :
-    (odometer g hg).res m (move g z ω) = (PadicInt.toZModPow m (ev g z ω)).val := by
+    @Odometer.res Γ _ g _ (moveAction g hg) (odometer g hg) m (move g z ω) =
+      (PadicInt.toZModPow m (ev g z ω)).val := by
   show (PadicInt.toZModPow m (ev g 1 (move g z ω))).val = _
   rw [ev_move g hg, one_mul]
 
@@ -313,6 +314,7 @@ theorem isUniform_odometer (hg : ∀ n : ℤ, g ^ n = 1 → n = 0) :
   rw [hset, real_preimage_eq (haar g) F Φ hF hΦ hm, hcard, Fintype.card_fun, Fintype.card_fun, ZMod.card,
     Nat.cast_pow, Nat.cast_pow, Nat.cast_pow, Nat.cast_ofNat]
 
+omit [Countable Γ] in
 theorem measurable_odometer (hg : ∀ n : ℤ, g ^ n = 1 → n = 0) (m : ℕ) :
     Measurable (@Odometer.res Γ _ g _ (moveAction g hg) (odometer g hg) m) := by
   refine measurable_to_countable' fun n => ?_
@@ -396,7 +398,7 @@ theorem Odometer.ae_free {Γ : Type*} [Group Γ] [Countable Γ] {g : Γ} {X : Ty
           rw [hh]
           exact Finset.mem_range.1 ha)
         rw [h, Finset.card_singleton, Fintype.card_unit, Fintype.card_bool, pow_one, sq, Nat.cast_one]
-      calc μ.real {x | γ • x = x} ≤ _ := measureReal_mono hsub
+      calc μ.real {x | γ • x = x} ≤ _ := measureReal_mono hsub (measure_ne_top _ _)
         _ ≤ _ := measureReal_biUnion_finset_le _ _
         _ = (2 ^ m : ℝ) * (1 / ((2 : ℝ) ^ m * 2 ^ m)) := by
           rw [Finset.sum_congr rfl hone, Finset.sum_const, Finset.card_range, nsmul_eq_mul,

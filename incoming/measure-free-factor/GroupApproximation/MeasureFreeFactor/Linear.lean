@@ -23,7 +23,7 @@ variable {k : Type*} [Field k] {X : Type*}
 
 variable (k) in
 /-- The span of the differences `[x] - [y]` of equivalent points. -/
-def diffSpan (R : Setoid X) : Submodule k (X →₀ k) :=
+noncomputable def diffSpan (R : Setoid X) : Submodule k (X →₀ k) :=
   Submodule.span k {v | ∃ x y, R x y ∧ v = single x 1 - single y 1}
 
 theorem sub_mem_diffSpan {R : Setoid X} {x y : X} (h : R x y) :
@@ -52,7 +52,7 @@ theorem rel_of_sub_mem_diffSpan {R : Setoid X} {x y : X}
     have : R a y ↔ R b y := ⟨fun h => R.trans' (R.symm' hab) h, fun h => R.trans' hab h⟩
     simp [this]) h
   by_contra hxy
-  simp [hxy, R.refl' y] at h0
+  simp [hxy] at h0
 
 /-- The differences along a generating relation are enough. -/
 theorem diffSpan_eqvGen_le (r : X → X → Prop) (W : Submodule k (X →₀ k))
@@ -127,12 +127,12 @@ theorem not_closed_of_injOn {A B : Setoid X} (h : Disjoint (diffSpan k A) (diffS
   have hval : ξ (c 0) = 1 := by
     rw [hξ, Finsupp.finsetSum_apply, Finset.sum_eq_single 0]
     · have h01 : c 1 ≠ c 0 := fun e => absurd (hinj 1 0 (by omega) (by omega) e) one_ne_zero
-      simp [Finsupp.single_apply, h01]
+      simp [h01]
     · intro i hi hi0
       have hi' := Finset.mem_range.1 hi
       have h1 : c (2 * i) ≠ c 0 := fun e => hi0 (by have := hinj _ _ (by omega) (by omega) e; omega)
       have h2 : c (2 * i + 1) ≠ c 0 := fun e => absurd (hinj _ _ (by omega) (by omega) e) (by omega)
-      simp [Finsupp.single_apply, h1, h2]
+      simp [h1, h2]
     · intro h0
       exact absurd (Finset.mem_range.2 (by omega)) h0
   rw [hξ0] at hval
@@ -215,7 +215,7 @@ theorem ne_of_reduced {R₁ R₂ : Setoid X} (h : Disjoint (diffSpan k R₁) (di
           · rw [if_neg hn2]
             exact hne (n + 1) (by omega)
         · have h0 : (0 : ℕ) ≠ 2 * p := by omega
-          simp [h0, hp0.ne']
+          simp [h0]
 
 /-- If the two subspaces meet in `0`, every alternating cycle has two equal neighbours. -/
 theorem exists_eq_succ_of_disjoint {R₁ R₂ : Setoid X}
@@ -224,7 +224,7 @@ theorem exists_eq_succ_of_disjoint {R₁ R₂ : Setoid X}
     (hR : ∀ i < p, R₁ (c (2 * i)) (c (2 * i + 1)) ∧ R₂ (c (2 * i + 1)) (c (2 * i + 2))) :
     ∃ j < 2 * p, c j = c (j + 1) := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   refine ne_of_reduced h (2 * p) (by omega) 0 c (fun i hi => ?_) hcon hc
   rcases Nat.even_or_odd i with he | ho
   · obtain ⟨j, rfl⟩ := he
@@ -241,12 +241,12 @@ theorem exists_other {R : Setoid X} {ξ : X →₀ k} (hξ : ξ ∈ diffSpan k R
     (hx : x ∈ ξ.support) : ∃ y ∈ ξ.support, y ≠ x ∧ R x y := by
   classical
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have h0 := linearCombination_eq_zero (fun z => if R x z then (1 : k) else 0) (fun a b hab => by
     have : R x a ↔ R x b := ⟨fun h => R.trans' h hab, fun h => R.trans' h (R.symm' hab)⟩
     simp [this]) hξ
   rw [linearCombination_apply, Finsupp.sum, Finset.sum_eq_single x] at h0
-  · simp [R.refl' x] at h0
+  · simp at h0
     exact (mem_support_iff.1 hx) h0
   · intro y hy hyx
     simp [hcon y hy hyx]
@@ -287,11 +287,11 @@ theorem eq_zero_of_no_cycle {R₁ R₂ : Setoid X} {ξ : X →₀ k} (h₁ : ξ 
   have hR₁ : ∀ i, R₁ (w (2 * i)) (w (2 * i + 1)) := by
     intro i
     rw [w_succ, if_pos (even_two_mul i)]
-    exact hn₁'' _ (hw _)
+    exact hn₁'' (w (2 * i)) (hw (2 * i))
   have hR₂ : ∀ i, R₂ (w (2 * i + 1)) (w (2 * i + 2)) := by
     intro i
     rw [w_succ (2 * i + 1), if_neg (Nat.not_even_iff_odd.2 ⟨i, rfl⟩)]
-    exact hn₂'' _ (hw _)
+    exact hn₂'' (w (2 * i + 1)) (hw (2 * i + 1))
   -- two even times at the same point
   obtain ⟨a, b, hab, e⟩ := Finite.exists_ne_map_eq_of_infinite
     (fun i : ℕ => (⟨w (2 * i), hw _⟩ : ξ.support))

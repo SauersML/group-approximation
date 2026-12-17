@@ -252,7 +252,7 @@ theorem mem_zpowers_of_isMeasureFreeFactor {Γ : Type u} [Group Γ] [Countable �
   have hsome : ∀ b : Γ →₀ ℚ, v - b ∈ diffSpan ℚ T → ∃ n : ℤ, b (g ^ n) ≠ 0 := by
     intro b hb
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have h1 := linearCombination_eq_zero (fun a : Γ => if a ∈ Subgroup.zpowers g then (1 : ℚ) else 0)
       (fun a c hac => by
         have h2 : c * a⁻¹ ∈ Subgroup.zpowers g := QuotientGroup.rightRel_apply.1 hac

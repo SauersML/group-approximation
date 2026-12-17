@@ -119,6 +119,7 @@ section Torsion
 
 variable {G : Type u} [Group G] [IsFreeGroup G]
 
+omit [IsFreeGroup G] in
 /-- All elements of `⟨g⟩` commute. -/
 theorem zpowers_comm (g : G) (a b : Subgroup.zpowers g) : a * b = b * a := by
   obtain ⟨a, ha⟩ := a
@@ -210,7 +211,7 @@ theorem subsingleton_of_conj {q g : G} (hgen : ∀ K : Subgroup G, q ∈ K → g
     intro a
     exact Subgroup.mem_centralizer_singleton_iff.1 (by rw [htop]; exact Subgroup.mem_top a)
   · -- all exponent sums of `g` are `0`, so the exponent sums of `q` alone would have to be free
-    push_neg at hχ
+    push Not at hχ
     refine ⟨fun x y => ?_⟩
     by_contra hxy
     have hall : ∀ a : G, ∃ m : ℤ, expSum x a = expSum x q ^ m ∧ expSum y a = expSum y q ^ m := by

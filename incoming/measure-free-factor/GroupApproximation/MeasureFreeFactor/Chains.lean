@@ -62,7 +62,14 @@ theorem walk_apply (γ : FreeGroup β) :
   induction γ using FreeGroup.induction_on with
   | C1 => intro x c; simp [chain]
   | of s => intro x c; simp [chain, walk_of]
-  | inv_of s _ => intro x c; simp [chain, walk_of_inv, sub_eq_add_neg]
+  | inv_of s _ =>
+    intro x c
+    show walk k X (FreeGroup.of s)⁻¹ (x, c) =
+      ((FreeGroup.of s)⁻¹ • x, c + (walk k X (FreeGroup.of s)⁻¹ (x, 0)).2)
+    rw [walk_of_inv, walk_of_inv]
+    refine Prod.ext rfl ?_
+    show c - single (s, (FreeGroup.of s)⁻¹ • x) 1 = c + (0 - single (s, (FreeGroup.of s)⁻¹ • x) 1)
+    rw [zero_sub, sub_eq_add_neg]
   | mul a b ha hb =>
     intro x c
     have h : ∀ c : β × X →₀ k,
@@ -254,7 +261,7 @@ theorem exists_coset_ne_zero {g : FreeGroup β} (hg : ∀ n : ℤ, g ^ n = 1 →
     rw [one_mul, zpow_one] at h2
     simp [ψ, h2]
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hzero : mapDomain (Prod.map id π) (chain k g (1 : FreeGroup β)) = 0 := by
     ext ⟨s, q⟩
     obtain ⟨a, rfl⟩ := QuotientGroup.mk_surjective q

@@ -124,7 +124,7 @@ theorem real_bad_le (hU : O.IsUniform μ) (K r : ℕ) {d : ℕ} (q : Fin d → �
       have h2 : 2 ^ (K * (l + 1)) ≤ 2 ^ (K * (l + 1) + (l + 1)) :=
         Nat.pow_le_pow_right two_pos (Nat.le_add_right _ _)
       omega
-  calc μ.real {x | O.bad K r q l x} ≤ _ := measureReal_mono hsub
+  calc μ.real {x | O.bad K r q l x} ≤ _ := measureReal_mono hsub (measure_ne_top _ _)
     _ ≤ _ := measureReal_biUnion_finset_le _ _
     _ = _ := by
       rw [Finset.sum_congr rfl hone, Finset.sum_const, Finset.card_range, nsmul_eq_mul, Nat.cast_pow,
@@ -286,7 +286,7 @@ theorem ae_good (hU : O.IsUniform μ) (hres : ∀ m, Measurable (O.res m))
         2 ^ ((d + 2) * (l + 1)) * (2 ^ ((d + 2) * (l + 1)) * μ.real {x | O.bad (d + 2) r q l x}) := by
       refine (measureReal_biUnion_finset_le _ _).trans ((Finset.sum_le_sum h2).trans (le_of_eq ?_))
       rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, Nat.cast_pow, Nat.cast_ofNat]
-    refine (measureReal_mono hsub).trans ((measureReal_union_le _ _).trans (add_le_add ?_ ?_))
+    refine (measureReal_mono hsub (measure_ne_top _ _)).trans ((measureReal_union_le _ _).trans (add_le_add ?_ ?_))
     · exact (real_mark hU (d + 2) (l + 1)).le
     · refine h3.trans (le_trans ?_ ((exp_bound hc (d + 2) l).trans (le_of_eq (by rw [hC]))))
       exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (hbad l hl) (by positivity))
