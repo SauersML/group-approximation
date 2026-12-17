@@ -18,8 +18,8 @@ group `F` that maps onto `SL₃(𝔽₂[t])`, for instance for the free group `F
 The printed question allows subgroups `Γ` of finite index. There the answer "no" is easy: take
 `Δ = Γ × Z/2` with `Γ` countable and not amenable, and let `Δ` act on `Y × {0, 1}`, where `Γ` acts
 on `Y` by the Bernoulli shift and `Z/2` flips `{0, 1}`. The case that needs work is infinite index,
-where the question can be seen as a relative form of the Rokhlin lemma. All counterexamples of
-`problem_3_24` are of this kind.
+where the question can be seen as a relative form of the Rokhlin lemma. The examples that
+`problem_3_24` names, `F × 1` in `F × ℤ`, have infinite index.
 
 ## How the words of the question are read
 
