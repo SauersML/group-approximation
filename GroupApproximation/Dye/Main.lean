@@ -31,8 +31,8 @@ such that no conjugate of `S` has the form `x ↦ T ^ t(x) x` with `μ(|t| > q�
 theorems of this file: if `φ` grows slowly, then `φ(|t|)` can be integrable without such a bound.
 
 Vershik's example of a dyadic sequence of measurable partitions that is not standard (Soviet Math.
-Dokl. 11 (1970), 1007-1011; known to us from Vershik's survey arXiv:1705.06619, Section 6.2) is
-related.  The proof here does not use it.
+Dokl. 11 (1970), 1007-1011; Theorem 1 and Section 4 in the Russian original, Dokl. Akad. Nauk SSSR
+193 (1970), 748-751) is related.  The proof here does not use it.
 -/
 
 open Filter Finset MeasureTheory
