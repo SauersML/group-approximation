@@ -57,3 +57,5 @@ The proof is the file `e8f693ba3f24` with a shorter id and another form of one l
 - **(b).** Both ways to compute the two-time law use only the Markov property of one path in its own filtration. The rows of the orthogonal matrix have `Σ|c_ij| <= 1` and `Σ c_ij^2 = 1`, hence one entry each.
 
 Not checked by this reader: the literature, and what the page says about the paper of 2013.
+
+*Added on 17 December 2026.* The claim page was changed after this reading: the two open questions are answered on `every-lipschitz-domain-has-look-ahead-shy-couplings`, and the sections on open questions and attempts now say so. The same reader has read this change. Version on main now: `convex-domains-can-have-shy-couplings-that-look-ahead`, sha256 `7136a9f3b3a97b3cd022913baba6422773577da1cca00e728713833c9f6d2116`.

@@ -115,5 +115,7 @@ No computer check, no search on arXiv, no Lean run.
 
 ## Names and versions on main
 
-- `shy-couplings-need-not-be-rigid`: sha256 `c2b64379606fb2a2fbb1f42be0f1272ff919f4bd9c217ef453fc53fd2f06af4a`
+- `shy-couplings-need-not-be-rigid`: sha256 `f75897406a944c3fb9779a0501138f83c98c9ee7d5bdc79b57d993855909e993`
 - `shy-couplings-need-not-be-rigid-proof`: sha256 `15afdde5e4e8601bec4310dbd257b33305da4a3111df065e691d54a898fccaad`
+
+The hash of the claim page was renewed on 17 December 2026, after two changes in the section on open questions: under "One hole" a pointer to a draft about convex rings, and the answer to the question about couplings without a common filtration. The reviewer has not seen these changes.

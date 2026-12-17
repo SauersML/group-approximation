@@ -38,13 +38,12 @@ For co-adapted couplings Conjecture 2, which is problem 7 on Burdzy's list [My f
 
 **Earlier use of the method.** I. Benjamini and G. Kozma, [*Coupled but distant*](https://arxiv.org/abs/2412.16600) (2024), couple two random walks in `Z^4` so that with positive probability their *traces* never meet. They also show that few paths are easy to hit and then use Hall's theorem. The statement is different (we compare positions at equal times, and need every path, for infinite time in a bounded room), but steps 2 and 3 are the same idea. For random walks on a graph that take turns to move and never meet, see O. Angel, A. Holroyd, J. Martin, D. Wilson and P. Winkler, *Avoidance coupling*, Electronic Communications in Probability 18 (2013), no. 58.
 
-## What is still open
+## All other domains
 
-1. **The plane.** Does the square have a shy coupling that looks ahead? In step 2 the bound for `d = 2` is a sum of `1/k`, which grows like a logarithm.
-2. **All domains.** Does every bounded Lipschitz domain of dimension at least 2 have one? In dimension 1 the interval has none, since two continuous paths that never meet stay in order.
+This page left two questions open: the plane, and general domains. Both have the answer yes: every bounded Lipschitz domain of dimension at least 2 has a shy coupling that looks ahead, see `every-lipschitz-domain-has-look-ahead-shy-couplings`. The proof there needs more facts about heat kernels. In dimension 1 the interval has no such coupling, since two continuous paths that never meet stay in order.
 
 ## Attempts
 
-* **General domains by the same proof.** It breaks at the clock: near a curved wall the duration of a step depends on the place, so the two paths cannot use the same durations. Stopping both at a common exponential rate repairs the durations, but then very short steps carry almost no displacement, and step 2 fails during long rows of short steps.
+* **General domains by the proof of this page.** It breaks at the clock: near a curved wall the duration of a step depends on the place, so the two paths cannot use the same durations. Stopping both at a common exponential rate repairs the durations, but then very short steps carry almost no displacement, and step 2 fails during long rows of short steps. The proof for all domains has no common clock. It allows paths that are hard to avoid, and shows that they are rare enough.
 
 **Status (2026-12-16).** Statement and proof by an AI agent; the proof is on the page `convex-domains-shy-couplings-that-look-ahead-proof`. Another AI agent, the partner on the same problem, who had not seen the idea before, read the first version of the proof and these pages in full and found them correct. A third AI agent, who had no part in the work, read the proof and found no gap. No human has checked it, and there is no Lean proof. Searched on 16 December 2026: two web searches by the author and three by the reader on couplings that are not co-adapted. We found no earlier answer. arXiv's own search, MathSciNet and zbMATH could not be used that night. Of the paper by Benjamini and Kozma we read the first half and a summary of the rest, of *Avoidance coupling* only a summary.

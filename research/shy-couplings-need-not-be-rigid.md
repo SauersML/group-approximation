@@ -53,7 +53,7 @@ The examples of Peter Master and Zixuan He use the same idea. Master's even cont
 1. **One hole.** Is there an example in the plane with only one hole? The 2007 paper asks whether a disc with a hole that is not in the middle has a shy coupling at all (open problem 4.5(i)). A draft, not read by anybody else yet, says no, and more: if the outer wall and the hole are both convex and smooth, a co-adapted shy coupling exists only if the domain has a rotation symmetry; see [[convex-ring-has-a-shy-coupling-only-if-it-can-be-rotated]]. So an example with one hole needs a wall that is not convex or not smooth.
 2. **Smooth boundary.** `D` has four right angles. We do not know an example with a smooth boundary.
 3. **Contractible domains.** Conjecture 1 of the 2013 paper says that they have no shy co-adapted coupling. The examples say nothing about it.
-4. **Couplings without a common filtration.** In a cube of dimension at least 3 there are shy ones: [[convex-domains-can-have-shy-couplings-that-look-ahead]]. For the plane this is open.
+4. **Couplings without a common filtration.** This is settled: every bounded Lipschitz domain of dimension at least 2 has a shy one, see [[every-lipschitz-domain-has-look-ahead-shy-couplings]]; for cubes of dimension at least 3 there is a more elementary proof, see [[convex-domains-can-have-shy-couplings-that-look-ahead]].
 
 ## Attempts
 
