@@ -1,0 +1,4 @@
+# aspherical-q, 2026-12-16 22:52: A product neighbourhood of W in the ball, and the reflected ball as a closed connected manifold
+GroupApproximation.Aspherical.Thick GroupApproximation.Aspherical.Sphere.exists_thick
+GroupApproximation.Aspherical.ReflectedPiece GroupApproximation.Aspherical.Reflected.exists_piece GroupApproximation.Aspherical.Sphere.exists_thick_reflected
+GroupApproximation.Aspherical.ReflectedBall GroupApproximation.Aspherical.Reflected.pathConnectedSpace GroupApproximation.Aspherical.Sphere.cornerAt_Ball GroupApproximation.Aspherical.Sphere.compactSpace_ballReflected GroupApproximation.Aspherical.Sphere.pathConnectedSpace_ballReflected GroupApproximation.Aspherical.Sphere.nonempty_chartedSpace_ballReflected
