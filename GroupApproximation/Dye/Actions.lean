@@ -18,13 +18,13 @@ the `2`-adic integers with the same orbits as the odometer.  D. Ornstein and B. 
 that every free ergodic measure-preserving action of a countably infinite amenable group on a
 standard probability space is orbit equivalent to an ergodic action of `ℤ`, and so, by H. Dye
 (1959), to the odometer.  So all these groups have odometer orbits.  That result is not in Mathlib,
-and the amenable case is not proved here.  So far `HasOdometerOrbits G` has not been shown in Lean
-for any group `G`.
+and it is not used here.  One action for each group is enough, and it is built directly; this is
+`hasOdometerOrbits_of_isAmenable` in `AmenableGroups`.
 
 T. Delabie, J. Koivisto, F. Le Maître and R. Tessera (arXiv:2002.00719, Question 1.5) ask whether
 the free ergodic actions of a finitely generated amenable group have a common rate.  We read this as
-a question on both cocycles.  If the group is infinite, then the theorem and the results of
-Ornstein, Weiss and Dye together give the answer no.
+a question on both cocycles.  If the group is infinite, then the answer is no, by
+`noRateForGroup_of_isAmenable` in `AmenableGroups`.
 
 This file contains definitions and statements only.
 -/

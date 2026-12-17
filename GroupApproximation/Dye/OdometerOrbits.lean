@@ -7,8 +7,8 @@ import GroupApproximation.Dye.Main
 `noRateForGroupsWithOdometerOrbits`: let `G` be a finitely generated group that has a free ergodic
 action `σ` with the orbits of the odometer (`HasOdometerOrbits G`).  Then for every rate and every
 free ergodic action `S` of a finitely generated group there is a free ergodic action of `G` that is
-not orbit equivalent to `S` with this rate.  The condition `HasOdometerOrbits G` has not been shown
-in Lean for any group so far; see `Actions` for what is known about it.
+not orbit equivalent to `S` with this rate.  The condition `HasOdometerOrbits G` holds for every
+countably infinite amenable group, by `hasOdometerOrbits_of_isAmenable` in `AmenableGroups`.
 
 The proof starts from the theorem for one transformation, `noRateForExtensions` in `Main`: for every
 rate there is an extension `T` of the odometer that is not orbit equivalent to it with this rate.
