@@ -379,16 +379,14 @@ theorem five_steps (x : ℝ) :
 
 /-- **Second fact.** -/
 theorem turn_relation : (push * turn⁻¹) ^ 5 * turn ^ 4 = 1 := by
+  have h4 : ∀ x : ℝ, (turn ^ 4 : ℝ ≃o ℝ) x = x + 4 := fun x ↦ by
+    simp only [pow_succ, pow_zero, one_mul, RelIso.mul_apply, turn_apply]
+    ring
+  have h5 : ∀ x : ℝ, ((push * turn⁻¹) ^ 5 : ℝ ≃o ℝ) x = x - 4 := fun x ↦ by
+    simp only [pow_succ, pow_zero, one_mul, RelIso.mul_apply]
+    exact five_steps x
   refine RelIso.ext fun x ↦ ?_
-  have e : (push * turn⁻¹) ^ 5 * turn ^ 4 =
-      (push * turn⁻¹) * (push * turn⁻¹) * (push * turn⁻¹) * (push * turn⁻¹) * (push * turn⁻¹) *
-        (turn * turn * turn * turn) := by
-    simp only [pow_succ, pow_zero, one_mul]
-  rw [e]
-  change push (turn⁻¹ (push (turn⁻¹ (push (turn⁻¹ (push (turn⁻¹ (push (turn⁻¹
-    (turn (turn (turn (turn x))))))))))))) = x
-  rw [five_steps]
-  simp only [turn_apply]
+  rw [RelIso.mul_apply, h4, h5, RelIso.one_apply]
   ring
 
 /-- The inverse of `squeeze`. -/

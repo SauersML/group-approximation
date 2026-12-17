@@ -209,7 +209,7 @@ theorem BilipschitzEquivalent.sameShape (h : BilipschitzEquivalent G H) : SameSh
   obtain ⟨T, hT⟩ := Group.exists_of_isMulFG H
   obtain ⟨C, hC⟩ := he S T hS hT
   refine ⟨e, Controlled.of_lipschitz T hT C fun x y ↦ (hC x y).1,
-    Controlled.of_lipschitz S hS C fun x y ↦ ?_⟩
+    Controlled.of_lipschitz (S := (T : Set H)) S hS C fun x y ↦ ?_⟩
   have h := (hC (e.symm x) (e.symm y)).2
   rwa [e.apply_symm_apply, e.apply_symm_apply] at h
 

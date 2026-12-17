@@ -9,8 +9,8 @@ public import Mathlib
 /-!
 # A finitely generated group that is quasi-isometric to its product with the integers
 
-M. Bestvina, *Questions in Geometric Group Theory*, version of July 2004, page 19, Question 11.6, attributed there to
-M. Bridson, verbatim:
+M. Bestvina, *Questions in Geometric Group Theory*, Question 11.6 (version of August 2000, page 18; version of July 2004,
+page 19), attributed there to M. Bridson, verbatim:
 
 > Is G×Z quasi-isometric to G for G =Thompson's group? Any f.g. group?
 

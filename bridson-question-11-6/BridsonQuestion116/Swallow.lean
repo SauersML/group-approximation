@@ -18,9 +18,10 @@ group `P` with `P ≃* H × P` (`exists_swallow`).
 sequences that are trivial except at `0`. Forgetting the first term maps `P` onto itself, because it sends `w` to a conjugate of
 `w`. So the first term and the rest of a sequence give the isomorphism.
 
-That there are finitely generated groups with `P ≃* H × P` was shown by J. M. Tyrer Jones, *Direct products and the Hopf
-property*, J. Austral. Math. Soc. 17 (1974). Another method is due to R. Hirshon and D. Meier, Bull. Austral. Math. Soc. 45
-(1992).
+This is the method of J. M. Tyrer Jones, *Direct products and the Hopf property*, J. Austral. Math. Soc. 17 (1974),
+Proposition 1, for a simple group `H`. `IsSwallowable` says what the proof needs of `H`. D. Meier, *Non-Hopfian groups*,
+J. London Math. Soc. 26 (1982), has a group `P ≃* P × P` of the same kind. Another method is due to R. Hirshon and D. Meier,
+Bull. Austral. Math. Soc. 45 (1992).
 
 If `A` has the shape of `B × C`, and both `A` and `B` can be swallowed, then `C` is absorbed too, up to the shape
 (`exists_sameShape_prod`).
