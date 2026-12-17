@@ -49,7 +49,7 @@ The first step, for finite rows, is known: Navas calls it a finite ping-pong lem
 
 - **Used:** order-preserving maps of a line, finitely many generators, and that *some* word of bounded length is trivial for each pair. Nothing about amenability, growth or torsion.
 - **It stops** at groups without free subgroups that satisfy no law. The two elements have to be raised to powers `N` that depend on the length `L` of the word. If one `N` worked for all `L`, there would be a free subgroup, and Linnell's question would be answered.
-- **It does not say** that the group is close to soluble. Whether a group of homeomorphisms of the line that satisfies a law is virtually soluble is Question (i) of Navas's paper and stays open here.
+- **It does not say** that the group is close to soluble. It need not be: Question (i) of Navas's paper, whether a group of homeomorphisms of the line that satisfies a law is virtually soluble, has the answer no. This is contained in substance in Kim and Rhemtulla, *On orderable poly Engel groups*, Comm. Algebra 34 (2006), 3023-3027 (known to us from its abstract); another construction, with a proof, is on [ordered-group-with-a-law-not-virtually-soluble](ordered-group-with-a-law-not-virtually-soluble.md).
 
 ## Uses
 
