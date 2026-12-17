@@ -15,8 +15,8 @@ and three do not.
 
 The question comes from left orders on groups. The positive elements of a left order form a semigroup `P`, and every
 element of the group is a fraction of two elements of `P ∪ {1}`. By Kielak's theorem no left order on a free group of
-finite rank at least two has a finitely generated `P`. The result here shows that with a
-third factor the obstruction is gone.
+finite rank at least two has a finitely generated `P`. The result here shows that Kielak's theorem is special to two
+factors.
 
 ## The theorem
 
@@ -28,6 +28,9 @@ third factor the obstruction is gone.
 3. `of_quotient`, for all groups: let `N` be a finitely generated normal subgroup of `G`. If `G/N` has a finitely generated
    submonoid `P`, not the whole group, such that every element is a product `f_1 f_2⁻¹ f_3 ⋯` of `k` factors from `P`,
    then `G` has one too, with the same `k`.
+
+Together, 2 and 3 give the property with `k = 3` for every group `G` with a finitely generated normal subgroup `N` such
+that `G/N` is free of finite rank at least two.
 
 Lean checks these three theorems from its three standard axioms, with nothing assumed.
 

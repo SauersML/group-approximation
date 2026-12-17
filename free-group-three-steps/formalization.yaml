@@ -39,7 +39,9 @@ sources:
       Written proof: https://github.com/SauersML/group-approximation, file
       research/free-group-p-pinverse-p-fg-semigroup-proof.md. In rank three and higher it uses another
       semigroup than the formal proof. The same Lean proof for Lean 4.32.0 is in the folder
-      GroupApproximation/ThreeSteps there. Literature: on 16 December 2026 two searches by different AI
+      GroupApproximation/ThreeSteps there. The repository also has a written proof for all
+      non-elementary hyperbolic groups, which is not formalized:
+      research/hyperbolic-groups-p-pinverse-p-fg-semigroup-proof.md. Literature: on 16 December 2026 two searches by different AI
       agents found no earlier answer; zbMATH, arXiv and the DataCite registry were searched, MathSciNet
       was not. OpenAlex, OpenCitations and Crossref together list five works that cite Kielak's paper: the
       book with the question, A. Navas (arXiv:1712.06462), S. Hermiller and Z. Šunić (arXiv:1609.06288), A.
