@@ -120,8 +120,7 @@ theorem jump_self : jump a c a c = 1 := by
 
 variable {a c} in
 theorem jump_eq_zero {i : α} {g : FreeGroup α} (h : ¬ (i = a ∧ g = c)) : jump a c i g = 0 := by
-  rw [jump, ite_eq_right_iff]
-  exact fun h' => absurd h' h
+  simpa [jump] using h
 
 /-- Follow the edge with the letter `i`, and add up the jumps in the second coordinate. -/
 noncomputable def shift (i : α) : Equiv.Perm (FreeGroup α × ℤ) where
