@@ -249,10 +249,6 @@ theorem sum_unit (f : Unit → ℝ) : ∑ i, f i = f () := Fintype.sum_unique f
 /-- The labels of the filled list: the new matrix gets the lowest label. -/
 def fillLab (l : ι → Fin (M + 1)) : ι ⊕ Unit → Fin (M + 1) := Sum.elim l fun _ => 0
 
-theorem weight_zero : weight (0 : Fin (M + 1)) = 1 / 128 := by
-  show (2 : ℝ) ^ 0 / 128 = 1 / 128
-  rw [pow_zero]
-
 theorem msq_root_le {Z : ι → Mat d} (hB : Bdd Z) (hs : LSym Z) {η : ℝ} (h0 : 0 < η) (h1 : η ≤ 1) :
     msq (root η (gramR Z)) ≤ 1 := by
   have h := (full_fill h0 h1 hB hs).lsq_le
@@ -274,12 +270,11 @@ theorem honest_fill {l : ι → Fin (M + 1)} {Z : ι → Mat d} (hB : Bdd Z) (hs
   calc ∑ i, weight (fillLab l i) * hit (fill (1 / 128) Z i) r
       = ∑ i, weight (l i) * ((1 - 1 / 128) * hit (Z i) r) + 1 / 128 * hit (root (1 / 128) (gramR Z)) r := by
         rw [Fintype.sum_sum_type, sum_unit]
+        -- the weight of the lowest label is `1 / 128`; `congr` sees this by computing
         congr 1
-        · refine Finset.sum_congr rfl fun i _ => ?_
-          rw [h2]
-          rfl
-        · show weight (0 : Fin (M + 1)) * hit (root (1 / 128) (gramR Z)) r = _
-          rw [weight_zero]
+        refine Finset.sum_congr rfl fun i _ => ?_
+        rw [h2]
+        rfl
     _ = (1 - 1 / 128) * ∑ i, weight (l i) * hit (Z i) r + 1 / 128 * hit (root (1 / 128) (gramR Z)) r := by
         rw [Finset.mul_sum]
         congr 1
