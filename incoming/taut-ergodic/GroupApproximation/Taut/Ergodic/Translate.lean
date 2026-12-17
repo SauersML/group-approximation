@@ -169,6 +169,7 @@ theorem rtr_smul (l : Λ) (h : G) (x : G × Ω) : rtr h (l • x) = l • rtr h 
   Prod.ext (smul_mul_assoc l x.1 h) rfl
 
 variable (G Λ Ω) in
+omit [SecondCountableTopology G] in
 theorem measurableConstSMul_prod [MeasurableConstSMul Λ Ω] : MeasurableConstSMul Λ (G × Ω) where
   measurable_const_smul l := by
     have := measurableConstSMul_of_tower G Λ
@@ -176,6 +177,7 @@ theorem measurableConstSMul_prod [MeasurableConstSMul Λ Ω] : MeasurableConstSM
       ((measurable_const_smul l).comp measurable_snd)
 
 variable (Λ μ m) in
+omit [SecondCountableTopology G] in
 theorem smulInvariantMeasure_prod [MeasurableConstSMul Λ Ω] [μ.IsMulLeftInvariant] [SFinite μ]
     [SFinite m] [SMulInvariantMeasure Λ Ω m] : SMulInvariantMeasure Λ (G × Ω) (μ.prod m) where
   measure_preimage_smul l s hs := by

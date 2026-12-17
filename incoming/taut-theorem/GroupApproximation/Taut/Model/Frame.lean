@@ -62,6 +62,27 @@ theorem det_pos_of_inner_pos {A : E →L[ℝ] E} (h : ∀ v ≠ 0, 0 < ⟪A v, v
 
 end Positive
 
+section Bilinear
+
+variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
+  [NormedSpace ℝ F]
+
+/-- If the product of `f` and `u` is near `x` the affine map `y ↦ y + k A y - w` and `f x = 0`, then
+the product of the derivative of `f` with `u x` is the linear part of this map. -/
+theorem bilinear_fderiv_apply (B : E →L[ℝ] F →L[ℝ] E) {f : E → E} {u : E → F} {f' : E →L[ℝ] E}
+    {u' : E →L[ℝ] F} {A : E →L[ℝ] E} {x w : E} {k : ℝ} (hf : HasFDerivAt f f' x)
+    (hu : HasFDerivAt u u' x)
+    (h : (fun y => B (f y) (u y)) =ᶠ[nhds x] fun y => y + k • A y - w) (h0 : f x = 0) (v : E) :
+    B (f' v) (u x) = v + k • A v := by
+  have h1 := B.hasFDerivAt_of_bilinear hf hu
+  have h2 : HasFDerivAt (fun y => y + k • A y - w) (ContinuousLinearMap.id ℝ E + k • A) x :=
+    ((hasFDerivAt_id x).add (A.hasFDerivAt.const_smul k)).sub_const w
+  have h3 := h1.unique (h2.congr_of_eventuallyEq h)
+  have h4 : B (f x) (u' v) + B (f' v) (u x) = v + k • A v := DFunLike.congr_fun h3 v
+  rwa [h0, map_zero, zero_apply, zero_add] at h4
+
+end Bilinear
+
 variable {K : Type*} [NormedDivisionRing K] [StarRing K] [InnerProductSpace ℝ K] [IsHypScalar K]
   {n : ℕ}
 
@@ -94,49 +115,52 @@ theorem tl_boost_inv (p : Hyp K n) (x : V K n) :
     mul_smul_comm, mul_neg, smul_neg, neg_mul, mul_one]
   module
 
+theorem hasFDerivAt_den_boost_inv (p : Hyp K n) :
+    HasFDerivAt (den (boost p)⁻¹) (ch (p : V K n) • -hdotL (p : V K n)) (p : V K n) := by
+  have h : den (boost p)⁻¹ = fun x => ch (p : V K n) • (1 - hdotL (p : V K n) x) := by
+    funext x
+    rw [den_boost_inv, hdotL_apply]
+  rw [h]
+  exact (((hdotL (p : V K n)).hasFDerivAt).const_sub 1).const_smul _
+
+theorem den_boost_inv_self (p : Hyp K n) :
+    den (boost p)⁻¹ (p : V K n) = (ch (p : V K n))⁻¹ • (1 : K) := by
+  have hc := (ch_pos p.norm_lt).ne'
+  rw [den_boost_inv, hdot_self, norm_sq_eq_ch p.norm_lt]
+  generalize ch (p : V K n) = c at hc ⊢
+  have h : c • ((1 : K) - (1 - c⁻¹ ^ 2) • (1 : K)) = (c * c⁻¹ * c⁻¹) • (1 : K) := by module
+  rw [h, mul_inv_cancel₀ hc, one_mul]
+
+theorem rmulB_frac_boost_inv (p : Hyp K n) :
+    (fun x => rmulB (frac (boost p)⁻¹ x) (den (boost p)⁻¹ x)) =ᶠ[nhds (p : V K n)]
+      fun x : V K n => x + (ch (p : V K n) ^ 2 / (1 + ch (p : V K n))) • lineProj (p : V K n) x -
+        ch (p : V K n) • (p : V K n) := by
+  have ho : ∀ᶠ y in nhds (p : V K n), den (boost p)⁻¹ y ≠ 0 :=
+    (hasFDerivAt_den_boost_inv p).continuousAt.eventually_ne (den_ne_zero _ p.norm_lt.le)
+  filter_upwards [ho] with y hy
+  rw [rmulB_apply, rmul_frac _ hy, tl_boost_inv]
+
 /-- The derivative at `p` of the motion that takes `p` to the centre. -/
 theorem hasFDerivAt_frac_boost_inv (p : Hyp K n) :
     HasFDerivAt (frac (boost p)⁻¹)
       (ch (p : V K n) • (ContinuousLinearMap.id ℝ (V K n) +
         (ch (p : V K n) ^ 2 / (1 + ch (p : V K n))) • lineProj (p : V K n))) (p : V K n) := by
-  have hc0 := ch_pos p.norm_lt
-  have hn := norm_sq_eq_ch p.norm_lt
+  have hc := (ch_pos p.norm_lt).ne'
   have h0 : frac (boost p)⁻¹ (p : V K n) = 0 := congrArg Hyp.val (boost_inv_smul p)
-  have hd := den_boost_inv p
-  have hT := tl_boost_inv p
-  generalize ch (p : V K n) = c at hc0 hn hd hT ⊢
   have hF := (differentiableAt_frac (boost p)⁻¹ p.norm_lt.le).hasFDerivAt
-  have hden : den (boost p)⁻¹ = fun x => c • (1 - hdotL (p : V K n) x) := by
-    funext x
-    rw [hd, hdotL_apply]
-  have hD : HasFDerivAt (den (boost p)⁻¹) (c • -(hdotL (p : V K n))) (p : V K n) := by
-    rw [hden]
-    exact (((hdotL (p : V K n)).hasFDerivAt).const_sub 1).const_smul c
-  have h1 := (rmulB (K := K) (n := n)).hasFDerivAt_of_bilinear hF hD
-  have h2 : HasFDerivAt (fun x : V K n =>
-      x + (c ^ 2 / (1 + c)) • lineProj (p : V K n) x - c • (p : V K n))
-      (ContinuousLinearMap.id ℝ (V K n) + (c ^ 2 / (1 + c)) • lineProj (p : V K n)) (p : V K n) :=
-    ((hasFDerivAt_id _).add ((lineProj (p : V K n)).hasFDerivAt.const_smul _)).sub_const _
-  have h3 : (fun x => rmulB (frac (boost p)⁻¹ x) (den (boost p)⁻¹ x)) =ᶠ[nhds (p : V K n)]
-      fun x : V K n => x + (c ^ 2 / (1 + c)) • lineProj (p : V K n) x - c • (p : V K n) := by
-    have ho : ∀ᶠ y in nhds (p : V K n), den (boost p)⁻¹ y ≠ 0 :=
-      hD.continuousAt.eventually_ne (den_ne_zero _ p.norm_lt.le)
-    filter_upwards [ho] with y hy
-    rw [rmulB_apply, rmul_frac _ hy, hT]
-  have h4 := h1.unique (h2.congr_of_eventuallyEq h3)
-  have hdp : den (boost p)⁻¹ (p : V K n) = c⁻¹ • (1 : K) := by
-    have h : c • ((1 : K) - (1 - c⁻¹ ^ 2) • (1 : K)) = (c * c⁻¹ * c⁻¹) • (1 : K) := by module
-    rw [hd, hdot_self, hn, h, mul_inv_cancel₀ hc0.ne', one_mul]
-  refine hF.congr_fderiv ?_
-  ext1 v
-  have h5 : rmulB (frac (boost p)⁻¹ (p : V K n)) ((c • -hdotL (p : V K n)) v) +
-      rmulB (fderiv ℝ (frac (boost p)⁻¹) (p : V K n) v) (den (boost p)⁻¹ (p : V K n)) =
-      v + (c ^ 2 / (1 + c)) • lineProj (p : V K n) v := DFunLike.congr_fun h4 v
-  have h6 : rmulB (frac (boost p)⁻¹ (p : V K n)) ((c • -hdotL (p : V K n)) v) = 0 := by
-    simp only [h0, map_zero, zero_apply]
-  rw [h6, zero_add, hdp, map_smul, rmulB_apply, rmul_one] at h5
-  rw [smul_apply, add_apply, smul_apply, ContinuousLinearMap.id_apply, ← h5, smul_smul,
-    mul_inv_cancel₀ hc0.ne', one_smul]
+  refine hF.congr_fderiv (ContinuousLinearMap.ext fun v => ?_)
+  have h : rmulB (fderiv ℝ (frac (boost p)⁻¹) (p : V K n) v) (den (boost p)⁻¹ (p : V K n)) =
+      v + (ch (p : V K n) ^ 2 / (1 + ch (p : V K n))) • lineProj (p : V K n) v :=
+    bilinear_fderiv_apply (rmulB (K := K) (n := n)) (A := lineProj (p : V K n)) hF
+      (hasFDerivAt_den_boost_inv p) (rmulB_frac_boost_inv p) h0 v
+  rw [den_boost_inv_self, map_smul, rmulB_apply, rmul_one] at h
+  calc fderiv ℝ (frac (boost p)⁻¹) (p : V K n) v
+      = ch (p : V K n) • (ch (p : V K n))⁻¹ • fderiv ℝ (frac (boost p)⁻¹) (p : V K n) v := by
+        rw [smul_smul, mul_inv_cancel₀ hc, one_smul]
+    _ = ch (p : V K n) •
+        (v + (ch (p : V K n) ^ 2 / (1 + ch (p : V K n))) • lineProj (p : V K n) v) :=
+      congrArg (fun w => ch (p : V K n) • w) h
+    _ = _ := by rw [smul_apply, add_apply, smul_apply, ContinuousLinearMap.id_apply]
 
 /-! ## The chart -/
 

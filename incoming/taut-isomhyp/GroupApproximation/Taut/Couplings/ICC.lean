@@ -59,7 +59,8 @@ theorem ae_smul_eq_or [IsProbabilityMeasure κ] {a : G} {p q : B} (hq : a • q 
         ((a ^ n * x * (a ^ n)⁻¹) • q ≠ q ∧ r ≤ dist ((a ^ n * x * (a ^ n)⁻¹) • q) p)
       rw [hconj]
       refine and_congr_left fun _ => not_congr ⟨fun h => by rw [h, hpow], fun h => ?_⟩
-      rw [← hpow' n, ← h, inv_smul_smul, hpow']
+      exact (inv_smul_smul (a ^ n) (x • q)).symm.trans
+        ((congrArg (fun b : B => (a ^ n)⁻¹ • b) h).trans (hpow' n))
     have hc : ∀ n : ℕ, Measurable fun x : G => a ^ n * x * (a ^ n)⁻¹ := fun n =>
       ((continuous_const.mul continuous_id).mul continuous_const).measurable
     have hTm : ∀ n, MeasurableSet (T n) := fun n => by
@@ -81,7 +82,7 @@ theorem ae_smul_eq_or [IsProbabilityMeasure κ] {a : G} {p q : B} (hq : a • q 
       obtain ⟨n, hn⟩ := mem_iUnion.1 (hx N)
       exact absurd (hN n n.2) (not_lt.2 hn.2)
     have hlim := tendsto_measure_iInter_atTop (μ := κ) (s := U)
-      (fun N => (MeasurableSet.iUnion fun n => hTm n).nullMeasurableSet) hU
+      (fun N => (MeasurableSet.iUnion fun n : {n : ℕ // N ≤ n} => hTm n).nullMeasurableSet) hU
       ⟨0, measure_ne_top κ _⟩
     rw [hUempty, measure_empty] at hlim
     refine le_antisymm (ge_of_tendsto' hlim fun N => ?_) zero_le

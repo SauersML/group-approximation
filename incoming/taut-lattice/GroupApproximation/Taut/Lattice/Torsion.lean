@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Order.GroupWithZero.Basic
 import Mathlib.Algebra.Ring.Int.Units
 import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.RingTheory.Coprime.Lemmas
@@ -56,8 +57,7 @@ theorem exists_eq_three_smul (htf : ∀ (m : ℤ) (x : A), m ≠ 0 → m • x =
       module
     have h2 := htf _ _ (h3 _) h1
     refine ⟨-((3 : ℤ) ^ j • (a * a) + (3 : ℤ) ^ (2 * j) • (a * a * a)), ?_⟩
-    rw [eq_neg_of_add_eq_zero_left h2]
-    module
+    exact (eq_neg_of_add_eq_zero_left h2).trans (by module)
   · obtain ⟨w, hw⟩ := exists_one_add_pow x q
     rw [h, add_assoc, left_eq_add] at hw
     have h1 : (3 : ℤ) ^ (j + 1) • ((q : ℤ) • a + (3 : ℤ) ^ (j + 1) • (a * a * w)) = 0 := by
@@ -92,7 +92,7 @@ theorem three_smul_eq_zero_of_pow_eq_one (htf : ∀ (m : ℤ) (x : A), m ≠ 0 �
         · exact h0
       have hmn : m < n := by
         rw [hm]
-        nlinarith [hq.two_le]
+        exact lt_mul_of_one_lt_left hm0 hq.one_lt
       -- the power `m` is again congruent to 1
       obtain ⟨w, hw⟩ := exists_one_add_pow ((3 : ℤ) • a) m
       have h2 : (1 + (3 : ℤ) • a) ^ m = 1 + (3 : ℤ) • ((m : ℤ) • a + (3 : ℤ) • (a * a * w)) := by
@@ -105,7 +105,8 @@ theorem three_smul_eq_zero_of_pow_eq_one (htf : ∀ (m : ℤ) (x : A), m ≠ 0 �
             (3 : ℤ) • ((m : ℤ) • a + (3 : ℤ) • (a * a * w)) = (3 : ℤ) ^ (k + 1) • y := by
           intro k
           induction k with
-          | zero => exact ⟨_, by rw [zero_add, pow_one]⟩
+          | zero =>
+            exact ⟨(m : ℤ) • a + (3 : ℤ) • (a * a * w), by rw [zero_add, pow_one]⟩
           | succ k ihk =>
             obtain ⟨y, hy⟩ := ihk
             obtain ⟨b, hb⟩ := exists_eq_three_smul htf hq hy h3

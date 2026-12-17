@@ -1,4 +1,4 @@
-# taut-ergodic, 2026-12-17T21:00Z: Taut, ergodic part: ergodicity on pairs of boundary points, no invariant measure, amenable boundary action
+# taut-ergodic, 2026-12-17T21:44Z: Taut, ergodic part: ergodicity on pairs of boundary points, no invariant measure, amenable boundary action
 GroupApproximation.Taut.Ergodic.Translate GroupApproximation.Taut.Ergodic.ae_rtr_mem_iff GroupApproximation.Taut.Ergodic.isMulRightInvariant_of_fundamentalDomain
 GroupApproximation.Taut.Ergodic.Ergodic GroupApproximation.Taut.Ergodic.ergodicityStatement
 GroupApproximation.Taut.Ergodic.NoInvariant GroupApproximation.Taut.Ergodic.noInvariantProbabilityStatement

@@ -181,10 +181,12 @@ section Transport
 
 variable {R ι κ : Type*} [NormedRing R] [StarRing R] [Fintype ι] [DecidableEq ι]
 
+omit [StarRing R] [DecidableEq ι] in
 theorem mulVec_mem_vectorsOver {O : Subring R} {γ : Matrix ι ι R} (hγ : ∀ i j, γ i j ∈ O)
     {x : ι → R} (hx : x ∈ vectorsOver ι O) : γ *ᵥ x ∈ vectorsOver ι O := fun i =>
   O.sum_mem fun j _ => O.mul_mem (hγ i j) (hx j)
 
+omit [DecidableEq ι] in
 /-- If the form vanishes on `e' q` and `z` for all `q`, and the `e' q` generate the vectors over `O`,
 then `z = 0`. -/
 theorem eq_zero_of_hform_eq_zero {O : Subring R} {S : Matrix ι ι R}
@@ -269,6 +271,7 @@ theorem conjTranspose_mul_mul_eq {O : Subring R} {S γ : Matrix ι ι R} {e e' :
     star_single_dotProduct_mulVec] at h3
   exact h3
 
+omit [StarRing R] in
 /-- A matrix that does not change generators modulo `N` is congruent to `1` modulo `N`. -/
 theorem exists_eq_one_add_smul {O : Subring R} {γ : Matrix ι ι R} {N : ℕ} {e : κ → ι → R}
     (hgen : ∀ x ∈ vectorsOver ι O, x ∈ AddSubgroup.closure (Set.range e))
@@ -299,6 +302,7 @@ theorem exists_eq_one_add_smul {O : Subring R} {γ : Matrix ι ι R} {N : ℕ} {
   rw [Matrix.mulVec_single_one, Matrix.col_apply] at h2
   rw [h2, Matrix.one_apply, Pi.add_apply, Pi.smul_apply, Pi.single_apply]
 
+omit [StarRing R] in
 /-- A matrix is determined by its values on generators. -/
 theorem eq_one_of_mulVec_eq {O : Subring R} {A : Matrix ι ι R} {e : κ → ι → R}
     (hgen : ∀ x ∈ vectorsOver ι O, x ∈ AddSubgroup.closure (Set.range e))
@@ -315,6 +319,7 @@ theorem eq_one_of_mulVec_eq {O : Subring R} {A : Matrix ι ι R} {e : κ → ι 
   refine Matrix.ext_of_mulVec_single fun j => ?_
   rw [h1 _ (hgen _ (single_mem_vectorsOver O.one_mem j)), Matrix.one_mulVec]
 
+omit [StarRing R] in
 /-- If a matrix is bounded on generators, its entries are bounded. -/
 theorem exists_entry_bound {O : Subring R} {e : κ → ι → R}
     (hgen : ∀ x ∈ vectorsOver ι O, x ∈ AddSubgroup.closure (Set.range e)) (ρ : ℝ) :
@@ -363,11 +368,12 @@ theorem mulVecMap_apply (g : Matrix ι ι R) (x : ι → R) : mulVecMap g x = g 
 
 variable [FiniteDimensional ℝ R] [StarRing R] [ContinuousStar R]
 
+omit [FiniteDimensional ℝ R] in
 theorem star_smul_real (r : ℝ) (a : R) : star (r • a) = r • star a :=
   ((starAddEquiv : R ≃+ R).toAddMonoidHom.toRealLinearMap continuous_star).map_smul r a
 
 /-- The real bilinear form `τ (x* S y)`. -/
-def realForm (S : Matrix ι ι R) (τ : R →ₗ[ℝ] ℝ) : LinearMap.BilinForm ℝ (ι → R) :=
+noncomputable def realForm (S : Matrix ι ι R) (τ : R →ₗ[ℝ] ℝ) : LinearMap.BilinForm ℝ (ι → R) :=
   LinearMap.mk₂ ℝ (fun x y => τ (hform S x y))
     (fun x y z => by rw [hform_add_left, map_add])
     (fun r x y => by

@@ -39,8 +39,11 @@ theorem abs_integral_shift_le {v : ℝ → ℝ} (hv : Continuous v) {C : ℝ} (h
   have h3 : (∫ t in s..T + s, v t) - ∫ t in (0 : ℝ)..T, v t =
       (∫ t in s..(0 : ℝ), v t) - ∫ t in T + s..T, v t :=
     intervalIntegral.integral_interval_sub_interval_comm (hi _ _) (hi _ _) (hi _ _)
-  have h4 : ∀ a b : ℝ, |∫ t in a..b, v t| ≤ C * |b - a| := fun a b ↦
-    intervalIntegral.norm_integral_le_of_norm_le_const fun t _ ↦ hC t
+  have h4 : ∀ a b : ℝ, |∫ t in a..b, v t| ≤ C * |b - a| := fun a b ↦ by
+    rw [← Real.norm_eq_abs (∫ t in a..b, v t)]
+    refine intervalIntegral.norm_integral_le_of_norm_le_const fun t _ ↦ ?_
+    rw [Real.norm_eq_abs]
+    exact hC t
   have h5 : |∫ t in s..(0 : ℝ), v t| ≤ C * |s| := by
     have h := h4 s 0
     rwa [zero_sub, abs_neg] at h

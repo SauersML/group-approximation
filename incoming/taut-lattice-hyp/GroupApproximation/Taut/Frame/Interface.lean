@@ -106,14 +106,15 @@ def DegreeStatement : Prop :=
     OrientedInChart Γ (Hyp.val : Hyp K n → V K n) →
   ∀ (Ω : Type v) [MeasurableSpace Ω] [StandardBorelSpace Ω] [MulAction (Γ × Γ) Ω] (m : Measure Ω),
     IsCoupling Γ Γ m → IsErgodic Γ Γ m →
-  ∀ (X : Bool → Set Ω) (D : Set (V K n)), (∀ i, IsSideDomain m i (X i)) → IsChartDomain Γ D →
+  ∀ (X : Bool → Set Ω) (D : Set (V K n)), (∀ i, IsSideDomain (Γ := Γ) m i (X i)) →
+    IsChartDomain Γ D →
   ∀ (i j : Bool) (Q : Ω → V K n → V K n), (Measurable fun p : Ω × V K n => Q p.1 p.2) →
-    (∀ᵐ ω ∂m, LocallyLipschitz (Q ω)) → Equivariant m i j Q →
+    (∀ᵐ ω ∂m, LocallyLipschitz (Q ω)) → Equivariant (Γ := Γ) m i j Q →
     (∀ k, k = Module.finrank ℝ (V K n) - 1 ∨ k = Module.finrank ℝ (V K n) →
       Integrable (fun p : Ω × V K n => minorNorm k (frameDeriv 𝓗.L (Q p.1) p.2))
         ((m.prod 𝓗.vol).restrict (X i ×ˢ D))) →
     ∃ d : ℤ, HasDegree ((m.prod 𝓗.vol).restrict (X i ×ˢ D)) ((m.prod 𝓗.vol).restrict (X j ×ˢ D))
-      (Invariant m j) (fun p => (frameDeriv 𝓗.L (Q p.1) p.2).det) Q d
+      (Invariant (Γ := Γ) m j) (fun p => (frameDeriv 𝓗.L (Q p.1) p.2).det) Q d
 
 open scoped ChartAction in
 /-- Lemma 5: an integrable coupling has an equivariant family of smooth maps with integrable minors,
@@ -125,9 +126,9 @@ def IntegrableStatement : Prop :=
   ∀ (Ω : Type v) [MeasurableSpace Ω] [StandardBorelSpace Ω] [MulAction (Γ × Γ) Ω] (m : Measure Ω),
     IsCoupling Γ Γ m → IsIntegrable Γ Γ m →
   ∀ (i : Bool) (D : Set (V K n)), IsChartDomain Γ D →
-    ∃ X : Set Ω, IsSideDomain m i X ∧ ∃ S : Ω → V K n → V K n,
+    ∃ X : Set Ω, IsSideDomain (Γ := Γ) m i X ∧ ∃ S : Ω → V K n → V K n,
       (Measurable fun p : Ω × V K n => S p.1 p.2) ∧
-      (∀ ω, ContDiff ℝ 1 (S ω)) ∧ Equivariant m i (!i) S ∧
+      (∀ ω, ContDiff ℝ 1 (S ω)) ∧ Equivariant (Γ := Γ) m i (!i) S ∧
       ∀ j ≤ Module.finrank ℝ (V K n),
         Integrable (fun p : Ω × V K n => minorNorm j (frameDeriv 𝓗.L (S p.1) p.2))
           ((m.prod 𝓗.vol).restrict (X ×ˢ D))

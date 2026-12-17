@@ -1,4 +1,4 @@
-# taut-lattice, 2026-12-17T21:15Z: Torsion-free cocompact lattices: fundamental domain, generators, orientation, and explicit examples in O(n,1), U(n,1), Sp(n,1)
+# taut-lattice, 2026-12-17T21:44Z: Torsion-free cocompact lattices: fundamental domain, generators, orientation, and explicit examples in O(n,1), U(n,1), Sp(n,1)
 GroupApproximation.Taut.Lattice.Action GroupApproximation.Taut.fundamentalDomainOfUniform GroupApproximation.Taut.finitelyGeneratedOfUniform
 GroupApproximation.Taut.Lattice.Cutoff GroupApproximation.Taut.cutoffOfUniform
 GroupApproximation.Taut.Lattice.Proper GroupApproximation.Taut.uniformActionOfLattice

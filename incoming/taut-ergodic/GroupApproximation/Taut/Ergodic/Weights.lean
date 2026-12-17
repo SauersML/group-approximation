@@ -189,9 +189,11 @@ theorem exists_weights [Countable Γ] [MeasurableSpace Γ] [DiscreteMeasurableSp
     have h2 : ∑ γ ∈ A, ENNReal.ofReal (bump K (γ⁻¹ • y) / S y) = 1 := by
       rw [← ENNReal.ofReal_sum_of_nonneg fun γ _ ↦ hq y γ, ← Finset.sum_div, h1,
         div_self (hS0 y).ne', ENNReal.ofReal_one]
-    have h3 := hasSum_sum_of_ne_finset_zero (s := A)
-      (f := fun γ : Γ ↦ ENNReal.ofReal (bump K (γ⁻¹ • y) / S y))
-      fun γ hγ ↦ by rw [hA γ hγ, zero_div, ENNReal.ofReal_zero]
+    have h3 : HasSum (fun γ : Γ ↦ ENNReal.ofReal (bump K (γ⁻¹ • y) / S y))
+        (∑ γ ∈ A, ENNReal.ofReal (bump K (γ⁻¹ • y) / S y)) :=
+      hasSum_sum_of_ne_finset_zero fun γ hγ ↦ by
+        change ENNReal.ofReal (bump K (γ⁻¹ • y) / S y) = 0
+        rw [hA γ hγ, zero_div, ENNReal.ofReal_zero]
     rwa [h2] at h3
   let p : H → PMF Γ := fun y ↦ ⟨fun γ ↦ ENNReal.ofReal (bump K (γ⁻¹ • y) / S y), hsum y⟩
   have hp : ∀ y γ, p y γ = ENNReal.ofReal (bump K (γ⁻¹ • y) / S y) := fun _ _ ↦ rfl

@@ -8,6 +8,7 @@ import Mathlib.Order.Filter.Ultrafilter.Basic
 import Mathlib.Probability.Kernel.Composition.IntegralCompProd
 import Mathlib.Probability.Kernel.Disintegration.StandardBorel
 import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+import Mathlib.Topology.Metrizable.Urysohn
 
 /-!
 # Limits of measurable families of probability measures
@@ -24,6 +25,7 @@ everywhere (`ae_map_eq_of_limit`).
 -/
 
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
 
 open Filter MeasureTheory ProbabilityTheory Set
 open scoped BoundedContinuousFunction ENNReal Topology
@@ -131,6 +133,9 @@ theorem exists_limit_kernel [StandardBorelSpace Y] [Nonempty Z] (η : Measure Y)
     rw [← h1]
     exact tendsto_nhds_unique h2 (tendsto_const_nhds.congr fun n ↦ (h3 n).symm)
   let P : Kernel Y Z := (R : Measure (Y × Z)).condKernel
+  have hPm : IsMarkovKernel P := by
+    change IsMarkovKernel (R : Measure (Y × Z)).condKernel
+    infer_instance
   have hRP : η ⊗ₘ P = (R : Measure (Y × Z)) := by
     have h := (R : Measure (Y × Z)).disintegrate (R : Measure (Y × Z)).condKernel
     rwa [hfst] at h
@@ -154,7 +159,7 @@ theorem exists_limit_kernel [StandardBorelSpace Y] [Nonempty Z] (η : Measure Y)
     have h := hlim F
     rw [← hRP, hF P] at h
     exact h.congr fun n ↦ hF (κ n)
-  refine ⟨P, inferInstance, fun f hf c ↦ ?_⟩
+  refine ⟨P, hPm, fun f hf c ↦ ?_⟩
   -- and for integrable functions by approximation
   rw [Metric.tendsto_nhds]
   intro ε hε

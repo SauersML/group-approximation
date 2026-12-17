@@ -39,6 +39,7 @@ theorem finite_setOf_norm_eq_one [Module.Finite ℝ (V K n)]
 
 variable [MeasurableSpace K] [BorelSpace K]
 
+omit [BorelSpace K] in
 /-- The boundary carries a probability measure without atoms only in real dimension at least 2. -/
 theorem two_le_of_space (𝓗 : Space (V K n) (Bdry K n)) : 2 ≤ n * Module.finrank ℝ K := by
   rw [← finrank_V (K := K) (n := n)]
