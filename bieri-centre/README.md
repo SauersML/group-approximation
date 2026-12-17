@@ -20,9 +20,13 @@ is for another group and for type (FP)_∞, the type in the question.
 
 **What stays open.** The result says nothing about groups of type FP or of type F
 (those with a finite classifying space). Whether a group of type F can have a
-centre that is not finitely generated is Question 2.5 in I. Belegradek,
-arXiv:1208.5220v2; it is not answered here. The group below contains Thompson's
-group F, so it has infinite cohomological dimension.
+centre that is not finitely generated is Question 2.5 in I. Belegradek, *Obstructions to
+nonpositive curvature for open manifolds* (2012, [arXiv:1208.5220](https://arxiv.org/abs/1208.5220),
+Proc. London Math. Soc. 109 (2014), 763-784); it is not answered here. As is explained there, the
+centre is finitely generated if a group of type FP is elementary amenable, or linear over a field
+of characteristic zero. For type FP we know no place where the question is printed. We found no
+answer to either. The group below contains Thompson's group F, so it has infinite cohomological
+dimension.
 
 ## The question
 
@@ -37,17 +41,22 @@ Corollary 2 there says that every ℚ-linear group of type (FP)_∞ has a finite
 generated centre. So the group below is not linear over ℚ.
 
 The question is from 1980: the paper was printed in that year, and we read this page of
-it.
+it. We know no earlier print. The Kourovka Notebook has three other questions of Bieri on type
+(FP)_∞ from its 6th issue of 1978 (6.3, 6.4 and 6.5), but not this one. Bieri's lecture notes
+*Homological dimension of discrete groups* (Queen Mary College, 1976, second edition 1981) we
+did not see.
 
 ## What this builds on
 
 **The question and its notions.** The question is Robert Bieri's. The finiteness types
-(FP)_n and the first theorems about them are due to him and to those before him whom he
-cites; that every ℚ-linear group of type (FP)_∞ has a finitely generated centre is his
-Corollary 2.
+(FP)_n and the first theorems about them are due to Bieri and to the earlier authors cited in
+that paper; that every ℚ-linear group of type (FP)_∞ has a finitely generated centre is
+Corollary 2 there.
 
 **The matrix groups.** Groups of upper triangular matrices over ℤ[1/p] whose first and last
-diagonal entries are 1 are due to Herbert Abels. H. Abels and K. S. Brown (*Finiteness
+diagonal entries are 1 are due to Herbert Abels (*An example of a finitely presented solvable
+group*, in: Homological Group Theory, London Math. Soc. Lecture Note Ser. 36, 1979). H. Abels and
+K. S. Brown (*Finiteness
 properties of solvable S-arithmetic groups: an example*, J. Pure Appl. Algebra 44 (1987),
 77-83) showed how their finiteness properties grow with the size of the matrices. So there
 was, for every `n`, a group of type F_n with centre ℤ[1/p]; none of these is of type F_∞.
@@ -56,12 +65,37 @@ Zaremsky below. That the centre is ℤ[1/p] is written out in R. Bieri, Y. Cornu
 and R. Strebel, *Infinite presentability of groups and condensation*, J. Inst. Math. Jussieu
 13 (2014), 811-848, [arXiv:1010.0271](https://arxiv.org/abs/1010.0271).
 
+Matrices whose rows and columns are indexed by a dense order, upper triangular and different from
+the identity in finitely many places, are those of D. H. McLain (*A characteristically simple
+group*, Proc. Cambridge Philos. Soc. 50 (1954), 641-642), who took the rational numbers as
+indices and 1 on the diagonal. M. Droste and R. Göbel (*McLain groups over arbitrary rings and
+orderings*, Math. Proc. Cambridge Philos. Soc. 117 (1995), 439-467) studied such groups in general.
+Our matrices are of this kind, with powers of `p` on the diagonal. We did not open the papers of
+Abels, McLain, and Droste and Göbel.
+
+**Thompson's group and its action.** That F is of type (FP)_∞ is a theorem of K. S. Brown and
+R. Geoghegan (*An infinite-dimensional torsion-free FP_∞ group*, Invent. Math. 77 (1984),
+367-381); with it they answered another question of Bieri on this type, Kourovka 6.4. F acts on the
+dyadic numbers between 0 and 1 with finitely many orbits on the subsets of each finite size, and the
+stabilizers are powers of F (J. W. Cannon, W. J. Floyd and W. R. Parry, *Introductory notes on
+Richard Thompson's groups*, Enseign. Math. 42 (1996), 215-256). The nearest relative of our group in
+this respect is in L. Bartholdi, Y. de Cornulier and D. H. Kochloukova, *Homological finiteness
+properties of wreath products* (Q. J. Math. 66 (2015), 437-457,
+[arXiv:1406.5261](https://arxiv.org/abs/1406.5261), Section 6): the wreath product of a group H
+with F over the dyadic numbers is of type FP_m exactly when H is. There every point carries a copy
+of H; here the points are the indices of the matrices.
+F. Fournier-Facio, P. H. Kropholler, R. A. Lyman and M. C. B. Zaremsky
+([arXiv:2506.02319](https://arxiv.org/abs/2506.02319), 2025) study which groups besides F have such
+actions. Of these two arXiv papers we read the places that concern F; the other two papers we know from
+them. None of the four is quoted in the proof.
+
 **Matrices and Thompson's group together.** S. Witzel and M. C. B. Zaremsky (*Thompson groups
-for systems of groups, and their finiteness properties*, Groups Geom. Dyn. 12 (2018), 289-358,
-[arXiv:1405.5491](https://arxiv.org/abs/1405.5491)) glue such matrix groups together along the
+for systems of groups, and their finiteness properties*, on arXiv since 2014, Groups Geom. Dyn. 12
+(2018), 289-358, [arXiv:1405.5491](https://arxiv.org/abs/1405.5491)) glue such matrix groups together along the
 splittings of an interval, as in Richard Thompson's group F, and show that the result can be of
-type F_∞ (Theorem 7.3, Propositions 5.9 and 8.3). J. Bashwinger and M. C. B. Zaremsky
-([arXiv:2104.04826](https://arxiv.org/abs/2104.04826)) used before us that a central element
+type F_∞ (Theorem 7.3, Propositions 5.9 and 8.3). E. Bashwinger and M. C. B. Zaremsky (*Von Neumann
+algebras of Thompson-like groups from cloning systems*, 2021,
+[arXiv:2104.04826](https://arxiv.org/abs/2104.04826)) used before us that a central element
 which respects the splittings stays central. The short step from there to Bieri's question is
 described at the top of this page. We took it first, for another group and with their theorems
 quoted, on the page
@@ -78,17 +112,24 @@ found no word on centres in either; we did not read them in full.
 **The tools of the proof.** To get finiteness properties from an action on a complex that is
 filtered by smaller ones is the method of K. S. Brown (*Finiteness properties of groups*, J. Pure
 Appl. Algebra 44 (1987), 45-75). The complex of cubes is modelled on the complexes of M. Stein
-and D. Farley for groups like Thompson's. Complexes of vectors in general position are a standard
+(*Groups of piecewise linear homeomorphisms*, Trans. Amer. Math. Soc. 332 (1992), 477-514) and
+D. S. Farley (*Finiteness and CAT(0) properties of diagram groups*, Topology 42 (2003), 1065-1082)
+for groups like Thompson's. That type (FP)_∞ passes to extensions is in Bieri's lecture notes, as Kourovka 6.3 says. Complexes of vectors in general position are a standard
 tool in homological stability and for finiteness properties. That finiteness of a resolution does
 not depend on the resolution is Schanuel's lemma. We did not open the papers of Brown, Stein and
 Farley for this proof; what is needed is proved here from the beginning, in the form that is
 needed.
 
-**Lean.** Lean 4 and Mathlib, with the work of all their contributors.
+**Lean.** Lean 4 and Mathlib, with the work of all their contributors. The statement and the proof
+use in particular Mathlib's projective resolutions (Markus Himmel, Kim Morrison, Jakob von Raumer,
+Joël Riou), representations (Antoine Labelle), finitely generated groups (Riccardo Brasca),
+localizations (Kenny Lau, Mario Carneiro, Johan Commelin, Amelia Livingston, Anne Baanen), and
+exterior and Clifford algebras (Zhangir Azerbayev, Adam Topaz, Eric Wieser); the names are those at
+the top of the files.
 
 We claim no approval by anybody cited here.
 
-**Has anybody said it before?** Two searches on 2026-12-16 found no earlier answer. The 16
+**Has anybody said it before?** Three searches on 2026-12-16 found no earlier answer. The 16
 papers that OpenAlex lists as citing Bieri's were seen by title, and two of them were searched
 in the text. MathOverflow could not be searched. The same proof in words, with all details, is the
 page `research/finitary-matrix-group-with-centre-z-one-over-p.md` of the repository named above.

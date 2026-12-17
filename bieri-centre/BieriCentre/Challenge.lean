@@ -47,7 +47,9 @@ generated module), `CategoryTheory.ProjectiveResolution` and
 
 * The question is about type (FP)_∞, and so is the answer. The questions
   whether a group of type FP or of type F can have a centre that is not
-  finitely generated are not touched; they are open as far as we know.
+  finitely generated are not touched. For type F this is Question 2.5 in
+  I. Belegradek, arXiv:1208.5220. Our searches up to 2026-12-16 found no
+  answer to either.
 * The group lives in the lowest universe `Type`. This loses nothing: a group of
   type (FP)_∞ is finitely generated, so it is countable and has a copy there.
 * Nothing is assumed from the literature.
@@ -58,7 +60,7 @@ generated module), `CategoryTheory.ProjectiveResolution` and
 
 @[expose] public section
 
--- BEGIN SHARED BLOCK (byte-identical in `BieriCentre/Challenge.lean` and `BieriCentre/Solution.lean`)
+-- BEGIN SHARED BLOCK (byte-identical in `BieriCentre/Challenge.lean` and `BieriCentre/Defs.lean`)
 
 set_option autoImplicit false
 

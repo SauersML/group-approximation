@@ -19,7 +19,7 @@ The definition used in the statement about Bieri's question (1980).
 
 @[expose] public section
 
--- BEGIN SHARED BLOCK (byte-identical in `BieriCentre/Challenge.lean` and `BieriCentre/Solution.lean`)
+-- BEGIN SHARED BLOCK (byte-identical in `BieriCentre/Challenge.lean` and `BieriCentre/Defs.lean`)
 
 set_option autoImplicit false
 

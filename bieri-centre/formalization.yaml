@@ -91,6 +91,101 @@ sources:
     note: >-
       Writes out the centre of the groups of Abels. Not used in the proof.
 
+  - title: "Homological finiteness properties of wreath products"
+    authors: [Laurent Bartholdi, Yves de Cornulier, Dessislava H. Kochloukova]
+    year: "2015"
+    type: paper
+    id: "https://arxiv.org/abs/1406.5261"
+    location: "Q. J. Math. 66 (2015), 437-457; Section 6"
+    relationship: background
+    note: >-
+      The wreath product of a group H with Thompson's group F over the dyadic numbers is
+      of type FP_m exactly when H is. The nearest relative of our group for the action of
+      F. Not used in the proof.
+  - title: "Finiteness properties of stabilisers of oligomorphic actions"
+    authors: [Francesco Fournier-Facio, Peter H. Kropholler, Robert Alonzo Lyman, Matthew C. B. Zaremsky]
+    year: "2025"
+    type: paper
+    id: "https://arxiv.org/abs/2506.02319"
+    location: "Section 2.1 and Appendix"
+    relationship: background
+    note: >-
+      Which groups have actions like that of F on the dyadic numbers. Not used in the proof.
+  - title: "An infinite-dimensional torsion-free FP_∞ group"
+    authors: [Kenneth S. Brown, Ross Geoghegan]
+    year: "1984"
+    type: paper
+    id: "https://doi.org/10.1007/BF01388451"
+    location: "Inventiones Mathematicae 77 (1984), 367-381"
+    relationship: background
+    note: >-
+      Thompson's group F is of type (FP)_∞. Not opened, and not quoted in the proof.
+  - title: "A characteristically simple group"
+    authors: [D. H. McLain]
+    year: "1954"
+    type: paper
+    id: "https://doi.org/10.1017/S0305004100029819"
+    location: "Proc. Cambridge Philos. Soc. 50 (1954), 641-642"
+    relationship: background
+    note: >-
+      Upper triangular matrices with the rational numbers as indices, different from the
+      identity in finitely many places. Our matrices are of this kind. Not opened.
+  - title: "McLain groups over arbitrary rings and orderings"
+    authors: [Manfred Droste, Rüdiger Göbel]
+    year: "1995"
+    type: paper
+    id: "https://doi.org/10.1017/S0305004100073291"
+    location: "Math. Proc. Cambridge Philos. Soc. 117 (1995), 439-467"
+    relationship: background
+    note: >-
+      Such matrix groups in general. Not opened.
+  - title: "An example of a finitely presented solvable group"
+    authors: [Herbert Abels]
+    year: "1979"
+    type: paper
+    id: "https://doi.org/10.1017/CBO9781107325449.008"
+    location: "Homological Group Theory, London Math. Soc. Lecture Note Ser. 36"
+    relationship: background
+    note: >-
+      The first of the groups of Abels. Not opened.
+  - title: "Von Neumann algebras of Thompson-like groups from cloning systems"
+    authors: [Eli Bashwinger, Matthew C. B. Zaremsky]
+    year: "2021"
+    type: paper
+    id: "https://arxiv.org/abs/2104.04826"
+    location: "arXiv:2104.04826"
+    relationship: background
+    note: >-
+      Uses that a central element which respects the splittings stays central. Not used in
+      the proof.
+  - title: "Groups of piecewise linear homeomorphisms"
+    authors: [Melanie Stein]
+    year: "1992"
+    type: paper
+    id: "https://doi.org/10.1090/S0002-9947-1992-1094555-4"
+    location: "Trans. Amer. Math. Soc. 332 (1992), 477-514"
+    relationship: background
+    note: >-
+      Complexes of cubes for groups like Thompson's, the model for ours. Not opened.
+  - title: "Finiteness and CAT(0) properties of diagram groups"
+    authors: [Daniel S. Farley]
+    year: "2003"
+    type: paper
+    id: "https://doi.org/10.1016/S0040-9383(02)00029-0"
+    location: "Topology 42 (2003), 1065-1082"
+    relationship: background
+    note: >-
+      As the entry before. Not opened.
+  - title: "Obstructions to nonpositive curvature for open manifolds"
+    authors: [Igor Belegradek]
+    year: "2014"
+    type: paper
+    id: "https://arxiv.org/abs/1208.5220"
+    location: "Proc. London Math. Soc. 109 (2014), 763-784; Question 2.5"
+    relationship: background
+    note: >-
+      Asks whether a group of type F can have a centre that is not finitely generated. That
+      question is not answered here.
   - title: "Finiteness properties of groups"
     authors: [Kenneth S. Brown]
     year: "1987"
@@ -132,7 +227,8 @@ status:
     in commit 36a6770f4, run 49950723204 of GitHub Actions, without errors. The
     theorem in Solution.lean was compared with the statement in Challenge.lean,
     and Lean's kernel checked all files except Challenge.lean, where the proof is
-    left out, a second time. After that commit only texts were changed.
+    left out, a second time. After that commit only texts, and comments in
+    Challenge.lean and Defs.lean, were changed.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -176,10 +272,12 @@ alignment:
 
 acknowledgements: >-
   The question and the notion of type (FP)_n: Robert Bieri. The matrix groups:
-  Herbert Abels; their finiteness properties: H. Abels and K. S. Brown; their
+  Herbert Abels, and D. H. McLain for dense orders of indices; their finiteness properties: H. Abels and K. S. Brown; their
   centres: R. Bieri, Y. Cornulier, L. Guyot and R. Strebel. Matrix groups glued
   along Richard Thompson's group F: S. Witzel and M. C. B. Zaremsky; central
-  elements in such groups: J. Bashwinger and M. C. B. Zaremsky. The method of
+  elements in such groups: E. Bashwinger and M. C. B. Zaremsky. The type of F: K. S.
+  Brown and R. Geoghegan; wreath products over its action on the dyadic numbers: L.
+  Bartholdi, Y. de Cornulier and D. H. Kochloukova. The method of
   filtered complexes: K. S. Brown; complexes of cubes for groups like Thompson's:
   M. Stein and D. Farley. Schanuel's lemma. Built on Lean 4 and Mathlib, with the
   work of all their contributors. We claim no approval by anybody cited here.
