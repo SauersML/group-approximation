@@ -53,8 +53,8 @@ lemma coinWeight_nonneg {d n : ℕ} {β : ℝ} (hβ : 0 < β) (k : ℕ) (c : Tic
   OAI.Heisenberg.LayeredExchange.layerWeight_nonneg _ (fun _ => ringProb_mem hβ k) c
 
 open scoped Classical in
-/-- On one mesh: the probability that the line of the origin stays inside is the sum of the weights
-of the coins for which it does. -/
+/-- On one mesh: if the weights of the coins for which the line of the origin stays inside add up to at
+most `p`, then it stays inside with probability at most `p`. -/
 lemma measure_inside_le {d : ℕ} (hcoins : CoinLaw d) {β : ℝ} [Fact (0 < β)] {Ω : Type}
     [MeasurableSpace Ω] {P : Measure Ω} {M : Ω → Measure (Bool × ElboimSly.RingSpace (d+1) β)}
     (hM : ElboimSly.IsPoissonPointProcess M (directedIntensity d β) P) {n k : ℕ} {p : ℝ}

@@ -49,9 +49,8 @@ variable {V : Type*} [Fintype V]
 
 def unpinned (E : Set V) : Finset V := Finset.univ.filter (fun j=>j∉E)
 
-/-- Induction over the number of points without a pin. `A E T` stands for the probability that all
-points of `T` lie on cycles that miss `E`, and `r E T` for the mean share of points of `T` whose
-line returns to `T` before it reaches `E`. Nothing about them is used except what is assumed. -/
+/-- Induction over the number of points outside `E`, for two arbitrary functions `A` and `r`. Nothing
+about them is used except what is assumed. -/
 theorem finite_pin_induction (A r : Set V → Finset V → ℝ)
     (E₀ : Set V) (admissible : Finset V → Prop) (p : ℝ)
     (hempty : ∀ E : Set V,A E ∅ ≤ 1) (hr : ∀ (E : Set V) (T : Finset V),0 ≤ r E T)

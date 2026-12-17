@@ -19,9 +19,9 @@ open scoped ENNReal
 
 universe u
 
-/-- The estimate in the cube, on a fine mesh: with a probability bounded away from one the line of the
-origin leaves the inner cube, for all large `β`, in every cube. This is the hypothesis of the main
-theorem and is not proved here. -/
+/-- The estimate in the cube, on a fine mesh: for all large `β`, in every cube, the line of the origin
+stays in the inner cube with probability at most `p < 1`. This is the hypothesis of the main theorem
+and is not proved here. -/
 def MeshBound (d : ℕ) : Prop :=
   ∃ p : ℝ, 0 < p ∧ p < 1 ∧ ∃ β₀ : ℝ, 0 < β₀ ∧ ∀ β : ℝ, β₀ ≤ β → ∀ n : ℕ, ∀ᶠ k : ℕ in atTop,
     open scoped Classical in
