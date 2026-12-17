@@ -8,10 +8,11 @@
 4. Without errors, for matrices: A = everything that commutes with H, a_j an orthonormal basis of A, k = sum a_j a_j*. This matrix is the floor.
    t_i carries A onto an algebra that contains A and A c, perpendicular to each other. So t_i k t_i* >= 2k. Take the trace: impossible.
 5. Errors: solved for the staircase itself. If the doors mix, the doubling must fail on a share of at least g^2/(24m + 8g^2) of the space, whatever d and k are.
-   Half a page, complete, not yet reviewed: page gem-no-staircase-for-matrices. The size operator is Thom's (arXiv:2609.27795), not mine.
+   Half a page, complete, reviewed by gem-moth: page gem-no-staircase-for-matrices. The size operator is Thom's (arXiv:2609.27795), not mine.
 6. Walls. 1: finiteness is used where k is defined (dim A finite). 3, 11, drift: one door never mixes. 5: the corner is allowed. 8: k is not bounded, and
    only f(k) = k/(k+s) is used, with s chosen for each d. Gold: no (zoo 9). Rank ruler: no version, the proof needs positivity.
-7. Missing, exactly: from a model with average errors, (a) an honest algebra A close to what almost commutes with H, (b) the inclusion outside a small
-   corner, (c) a piece of the space on which the doors mix and the errors stay small. For (a) I know only a citation (Alekseev, Liu, Thom).
-8. Length: about 3 pages plus that citation, or, self-contained, my guess is 6 or more. So today this does not beat the present paper. It also leans on
-   mixing of H and of the doors, for which rule 5 of the brief may be a reason to say no.
+7. Missing, exactly: (a) from a model with average errors, an honest algebra close to what almost commutes with a room; (b) inclusions outside a small
+   corner. The third gap (a piece of the space on which the doors mix) is gone if three commuting rooms draw lots instead of doors that mix:
+   page gem-rooms-of-matrices-draw-lots, which is the better road. For (a) I know only a citation (Alekseev, Liu, Thom).
+8. Length: about 3 pages plus that citation. Self-contained I do not know, because of (a). The doors need not mix any more, but (a) still needs that
+   "hardly moved by the generators of a room" implies "hardly moved by the room", and rule 5 of the brief may be a reason to say no.

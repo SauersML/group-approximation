@@ -3,7 +3,8 @@
 2. PICTURE: Russian doll, but every doll contains TWO dolls of its own size.
 3. GROUP: K with two commuting copies inside, both made by moving K around: g K g^-1 and h K h^-1 lie in K and commute, and meet only in 1.
    (Example: K = the moves of Thompson's V that live on one half; two disjoint quarters each carry a conjugate of K.)
-4. WITHOUT ERRORS: in a finite group |K| >= |gKg^-1| * |hKh^-1| = |K|^2 as soon as K has trivial centre, so |K| = 1. For matrices: the algebra
+4. WITHOUT ERRORS: in a finite image K^ the two copies commute, so they meet in the centre and |K^| >= |K^|^2 / |centre|. So K^ is commutative,
+   and K is not. (Corrected by gem-frost: K^ may have a centre although K has none.) For matrices: the algebra
    of K splits into blocks; average of log(block size) for K is at least twice itself, so it is 0 and K is commutative. One line, all rulers.
 5. ERRORS: "size" would have to be a number that changes little when the generators change little.
    THIS CANNOT WORK FOR A GENERAL K, and here is the reason. Grigorchuk's group has a finite-index subgroup K, finitely generated and not

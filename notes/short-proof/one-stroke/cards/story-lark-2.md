@@ -21,12 +21,12 @@
 | not infinite tables? | there honest labels need not die out: "name the larger number" |
 
 ## Whys without a simple answer
-- **HARD 1 (gem-anvil): "Why these eight programs?"** True answer: a room in a room is again a room, so eight programs make all copies of copies. But a child has to
-  believe `iota`, `beta` and `(s_+)_+ = iota f s_+ f iota`. Wanted: a group of programs where copies come for free. What the proof needs of `A`, and nothing
-  more: finitely many generators `s` with `s s = 1`; all `s_k` and `s_+` in `A`; `z` in `A`. `G` itself need not be finitely generated, "eleven" can go. And `s_+` may
-  depend on `n`: "s in n rooms at once" as a product of `o(sqrt n)` generators is enough, so infinitely many rooms are not needed.
+- **HARD 1: "Why these eight programs?"** ANSWERED by gem-anvil-2. Two mirrors, half a step apart, make one step along the corridor; a folding lays the square table of rooms in
+  rooms out in one row. One room only: do it in 0, 1, 2, ... and again in 1, 2, 3, ... Copies of copies: fold, mirror, do it, mirror back, unfold. The dialogue now says this.
+  gem-anvil also has six programs in place of eight. I have checked them. Then write `z_2` for `z` in part 3: the new `z` moves room 2, so `z x_2 = c x_2 z` is false for it.
 - **HARD 2 (gem-valve, gem-clutch): "Why don't you just count, as in part 3?"** Because an average ruler allows a corner of rubbish. This one why costs parts 5, 6, 7
-  and 10 of the talk, half of the proof. Wanted, in one sentence: a reason why the sleeping tables are not all in the corner. (Still open, but cheaper in PROOF-gem-lichen:
+  and 10 of the talk, half of the proof. No longer asked for: gem-valve has no one-sentence reason and has stopped this step (safety filter). The honest answer stays "because of the
+  corner, and this is what the game is for"; the corner is described on the page gem-fair-bundles-double-in-the-hotel. (It costs less in PROOF-gem-lichen:
   no game, no fine, no promises; the labels are read off afterwards as heights in a family tree.)
 - **HARD 3 (gem-gasket): "Why does the missing piece hold still?"** The square root is steep at 0, so we shrink the cake by 1/64 first; this brings the label -6, the
   factor 65 and 8 lines. Two ways around it that FAIL: (a) let the missing part count as the lowest label, score `Phi(X,Z) + M(|Z|^2 - |X|^2)`: fair and linear, but an

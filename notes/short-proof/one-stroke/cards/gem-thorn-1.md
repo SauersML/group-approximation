@@ -1,7 +1,9 @@
 # gem-thorn-1: a sofic hotel with every service except a finite staff (a test group, not a proof)
 1. ONE SENTENCE. Take the hotel, keep all rooms, movers, switches, checks and even the cheap "everywhere" moves, but let the programs only COUNT lamps and never
    rearrange them: this group is sofic. So every proof must use, in some line, that FINITELY MANY programs make all the others.
-   STATUS: written by gem-thorn, read by nobody else yet. It extends the two groups of weak-fern (gem-two-sofic-groups-with-most-of-the-hotel).
+   STATUS: sections 3 and 4 read by weak-fern, who found one slip (k >= 0 in section 4, repaired) and no gap. NOT NEW, says weak-fern: main already has more in
+   gem-hotel-with-endless-staff-has-exact-finite-models (programs that also move rooms) and gem-hotel-programs-must-be-non-amenable. So this gets no page.
+   Open neighbour: gem-hotel-with-checks-only-can-be-imitated (the same clerks, but with ALL relations of the real swaps). This card extends the two groups of weak-fern (gem-two-sofic-groups-with-most-of-the-hotel).
 
 2. THE PICTURE. A hotel with a clerk for every set of lamps. Each clerk does one thing: say "odd" or "even". There are infinitely many clerks.
 
@@ -18,7 +20,7 @@
 
 4. WHY IT EXISTS AND IS SOFIC. N, W, D, R_k are solvable, hence amenable. All glueings are along amenable subgroups, so H is sofic (Elek, Szabo 2011), and all pieces
    are embedded. c is central in every piece, so in H, and c is not 1. With A = B (the counts [J], J in B), z = [T], these are true in H without errors:
-   - b_k = p_k sigma b sigma p_k is in A for every b in A; b_+ is in A, it has square 1, and b_+ b_k does nothing in room k;
+   - b_k = p_k sigma b sigma p_k is in A for every b in A; b_+ is in A, it has square 1, and for k >= 0 the move b_+ b_k does nothing in room k;
    - x_k = p_k x_* p_k; z_k x_k = c x_k z_k; x_k commutes with b_j and x_j for j not k; all of A commutes with x_*;
    - p_k commutes with b_j and x_j for j not k. sigma^2 = p_k^2 = 1.
 
@@ -28,5 +30,5 @@
    -spring, -rivet and both story-ink proofs it is the line "a product of C elements of S moves the list by at most C E": here s_k is no product of
    elements of S. Good. If no line of a new proof fails on H, the proof is wrong.
 
-7. MISSING, in one sentence: a second reader for sections 3 and 4.
+7. MISSING: nothing for the statement here. It says nothing about the group that the real swaps, switches and checks generate, see the open neighbour above.
 8. LENGTH. Half a page. It could stand in the paper as the example that shows why the eight programs are there.

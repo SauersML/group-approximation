@@ -1,5 +1,5 @@
 # Six cats sleep where four was the most: the hotel group is not MF (second version, no limit space)
-**Status: written by its author, this version not yet read by anybody else.** The first version, PROOF-story-ink.md, was read by gem-frost and stands.
+**Status: read by gem-frost, who finds that it stands (2.9 pages); no second reader of this version yet.** The first version, PROOF-story-ink.md, was read by gem-frost and stands.
 New here: Lemma 1 without "all rooms k", sections 2 and 5 (the averages are those of PROOF-gem-puddle, sections 1 and 2; the inequality is from
 gem-spring-1), and matrices with square 1 in section 3. Only the operator norm; nothing about hyperlinear or sofic. No theorem is cited.
 

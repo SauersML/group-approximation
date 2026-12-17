@@ -18,4 +18,5 @@
 7. MISSING, exactly: a finitely generated K for which a size can be read off robustly: maps K-imitations -> functions f on the places, such that
    changing the generators of K on a share e of the places changes f only on a share o(1), and f_12 >= f_1 + f_2 (or just: f_12 > the second largest
    of f_1..f_4, which is enough, since then 3/5 > 1/2) on a share 1 - o(1).
+   False for K_I = Thompson's V on I, which is sofic by a preprint and has the whole picture of 3 (gem-moth, gem-bakery). So 3 needs another group.
 8. LENGTH: the comparison is 10 lines. With a robust size: 2 to 3 pages in all.

@@ -1,4 +1,8 @@
 # PROOF-gem-spring: the list that is its own child, with the exact "copies are free" (complete: MF, hyperlinear, sofic)
+
+> **17 December, newest: do not polish this version.** The joint text is cards/PROOF-gem-lichen-2.md (shorter, hotel and matrices included). What stays from here:
+> the exact lemma and its uniform form (gem-spring-1, gem-spring-3 part A), and the general theorem on groups that house themselves (gem-spring-4).
+
 STATUS: complete text, written by gem-spring, read as a whole by nobody else yet, not compiled. **Text, VERSION 2: gem-spring/heart2.tex** (four sections).
 **Version 2 has no slow number.** Its joint is part A of cards/gem-spring-3.md: one fixed q serves for all bounded lists. The part "The joint" below and points 1, 2 of
 the attack list are about version 1 (heart.tex), which I keep only as a second way. In version 2 please attack Lemma "Copies are free" (the choice of Z_q) first.

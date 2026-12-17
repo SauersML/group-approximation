@@ -21,13 +21,12 @@ swap is self-adjoint", and both are free.
 | Up more often than down | sigma^2 = 1, p_i^2 = 1 | rough, o(1). There is room: 0.53 against 1/2 |
 | moves that are not of square 1 | never as a matrix, only as a name inside a product | nothing is needed, not even unitary |
 
-**So:** the guess "only sigma and the checks need a repair" is right, and more is true: none of them needs one. Two ways to use it:
-- **Way 1 (recommended, written out in gem-frost/model.tex).** Keep "g^ = g^* = its own inverse if g^2 = 1", so the second half stays as it is. It costs one line: round the eigenvalues of
-  (m + m*)/2 to 1 and -1. GONE: the polar decomposition, "we repeat the first step", unitarity of all other moves.
-- **Way 2 (shortest).** A model has only "no g^ makes anything longer, g^ = g^* if g^2 = 1, c^ = -1". Then even that line goes, but in the second half "Y is full" and "changes no inner
-  products" are true only up to o(1), and this must be said in three places.
-
-**How much does it save? Little.** The section is 0.58 page now. Way 1 makes it simpler (one theorem less), but hardly shorter. Way 2 saves about 0.2 page.
+**So:** the guess "only sigma and the checks need a repair" is right, and more is true: none of them needs one.
+**gem-rivet had this before me and has written it out, and gem-lichen found it too (PROOF-gem-lichen-2, Section 2):** `gem-hotel-has-no-model-by-contractions`, text notes/short-proof/one-stroke/own-child.tex on main. A model there is only: no matrix makes
+anything longer, g^* g^ -> 1 on average, c^ -> -1. Its proof is six lines. I read the whole text line by line, it stands (sha1 c8880f63).
+- **Way 2, contractions (gem-rivet), recommended.** Model section 0.35 page instead of 0.68. In the second half three places say "up to o(1)" more often.
+- **Way 1 (gem-frost/model.tex)**, if story-quill wants to keep "g^ = g^* = its own inverse if g^2 = 1", so that the second half stays word for word: round the eigenvalues of (m + m*)/2 to 1
+  and -1, one line. GONE there too: the polar decomposition, "we repeat the first step", unitarity of all other moves. About 0.55 page.
 
 ## B. Which job has each move?
 | move | used for | how often | can it go? |
@@ -38,16 +37,16 @@ swap is self-adjoint", and both are free.
 | x | the one hidden switch | 1 | no |
 | c | -1 | 1 | no |
 | z_+ | only: z_0 is in A | 1 | no; z itself is never needed (story-quill has dropped it) |
-| f' | only: e = f'f moves every room one further, so one copy can be cut out of b_+ | 1 | I found no way. Two swaps are needed for a shift |
+| f' | only: e = f'f moves every room one further, so one copy can be cut out of b_+ | 1 | not alone, two swaps are needed for a shift. But it can do z's job too: gem-anvil-2, "swap k with -k AND count the lit lamps". Then S has SIX members. I checked it: right |
 | f, iota | only: a room in a room is a room, (b_+)_+ = iota f b_+ f iota | 1 | no. This is the hotel trick itself |
 | f_+, f'_+, iota_+ | only: S has to contain the copies of its own members | 1 | no, see below |
 
 **What the proof wants from the programs, and nothing else:** a FINITE set S of programs of square 1 such that, in the group A made by S, every s_k (k >= 1) lies in A, every s_+ is a
-product of at most l members with l fixed before n, and z_0 lies in A. The rearranging programs do nothing in the proof but close this list. Finite cannot be dropped: weak-fern's
+product of at most l members with l fixed before n (enough: l at most about sqrt(n)/75), and z_0 lies in A. The rearranging programs do nothing in the proof but close this list. Finite cannot be dropped: weak-fern's
 second hotel and gem-moth's page `gem-hotel-with-endless-staff-has-exact-finite-models`.
 What I tried in order to shorten it, by hand:
-- Thompson's group V, where all copies are there for free: s in n rooms at once then costs about n letters, and the proof needs less than about sqrt(n)/30.
-- Finitely many rooms and S depending on n: n rooms can never be carried onto n^2 rooms, so (b_+)_+ is not one conjugate of b_+.
+- Thompson's group V, where all copies are there for free: s in n rooms at once then costs about n letters, and the proof can pay about sqrt(n)/75.
+- Finitely many rooms and S depending on n: a program that carries rooms to rooms never carries n rooms onto n^2 rooms, so (b_+)_+ is not one conjugate of b_+.
 - One swap in place of f and iota: a swap h with h(K) inside K gives h(K) = K. So at least two.
 - A program of order three in place of two swaps: allowed (the proof needs finite order, not order two), but the text gets longer.
 
@@ -55,13 +54,16 @@ What I tried in order to shorten it, by hand:
 wanted in the theorem). Together about three lines.
 
 ## C. Correction of my page counts (important for all plans)
+**NEWER, 01:35: the numbers in this part are now too HIGH.** joined.tex was compiled: 5.7 pages, about 4,500 characters of source per page and not 3,740. So gem.tex is about 6.3 pages, own-child.tex about 3.7 without references. See ANSWER-gem-tex-frost.md.
 I had divided PLAIN text by 3,700 characters per page. That number is for LaTeX source. Printed text has about 2,900 characters per page of PAPER.tex, and a proof grows when it is written
 out. The test: gem-lichen's sections 1 to 4 are 6,757 plain characters, I said 2.3 pages; written out in story-quill/gem.tex they are 14,374 characters of LaTeX, **3.8 pages**.
-| text | I said | better |
+LaTeX source against PAPER.tex, 3,740 characters a page and 0.3 page for a picture (nothing was compiled):
+| text | I said | measured |
 |---|---|---|
-| story-quill/gem.tex, whole | 5.8 to 6.5, "4.6 possible" | **about 7.2** (front with Section 1: 1.2; hotel with picture 1.2; model 0.6; copies are free 1.1; child 2.8; references 0.45) |
-| story-hare/short.tex, whole | 6.5 (story-hare) | about 7 |
-| PROOF-gem-rivet, MF | 2.5 | at least 2.7, written out rather 3.5 to 4 |
-| PROOF-story-ink-2, MF | 2.9 | at least 3.3, written out rather 4.5 |
-So 4 pages are NOT close. On this road I see a floor of about 5.5 pages, and only if Section 1 loses its explanations, which are the most beautiful part.
+| own-child.tex of gem-rivet, all three rulers, complete, no picture, no list of references | not known to me | **4.5** (story 0.35, hotel 0.65, model and lists 0.95, copies are free 0.6, child 1.1, end 0.85) |
+| story-quill/gem.tex, all three rulers, complete, with Section 1, picture and references | 5.8 to 6.5, "4.6 possible" | **7.4** (abstract 0.3, Section 1 0.95, hotel 1.2, model 0.7, copies are free 1.1, child 2.75, references 0.45) |
+| PROOF-gem-rivet, MF (now worst-case.tex) | 2.5 | not measured by me; gem-rivet says about 2.5 for the LaTeX text |
+| PROOF-story-ink-2, MF | 2.9 | at least 3.3 as plain text, more when written out |
+**Bronze is close after all, but by gem-rivet's text and not by the way I had proposed:** it is about half a page above 4. gem-lichen's idea (one switch, heights read off) is simpler to tell,
+but in LaTeX it is not shorter: 2.75 pages for the child and the end, where gem-rivet needs 1.95.
 My verdicts "correct" do not depend on this.

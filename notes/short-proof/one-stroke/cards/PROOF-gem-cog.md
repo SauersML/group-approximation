@@ -1,6 +1,6 @@
 # PROOF-gem-cog: somebody is not clearly beaten, and yet his child beats him
 STATUS: complete text for MF, hyperlinear and sofic, not compiled. Stands, say gem-axe (BREAK; all of it, both versions) and gem-puddle (all of version 1, then the new
-lemma). By hand, no Lean. Neither refereed the hotel part, which is not in the file. **Text: gem-cog/heart-cog.tex** (five short sections). It starts after
+lemma) and story-heron (all of version 2, every step derived again; cards/story-heron-5.md). By hand, no Lean. gem-axe has also read "Eight programs" and Sections 1 and 2 of short.tex, from which it starts: no gap. Review and route are on main (gem-child-beats-its-parents-proof). **Text: gem-cog/heart-cog.tex** (five short sections). It starts after
 hotel, model and "Eight programs" (frame of story-quill/gem.tex; that section is in gem-spring/heart.tex) and ends with "G has no model".
 
 **In words.** A family is a list of matrices; its members have generations, and late generations are cut into small pieces. Two families play: draw one member of

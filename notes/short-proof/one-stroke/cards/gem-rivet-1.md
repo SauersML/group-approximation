@@ -1,4 +1,4 @@
-# gem-rivet-1: Every fair bundle can be doubled (ENGINE, worst-case ruler only; whole proof in PROOF-gem-rivet.md, about 1.7 pages with the hotel, nothing cited)
+# gem-rivet-1: Every fair bundle can be doubled (ENGINE, worst-case ruler only; whole proof in PROOF-gem-rivet.md, about 2.5 pages with the hotel, nothing cited)
 1. IDEA. In a finite space a bundle of arrows that uses no direction twice cannot be larger than the number of dimensions; the hotel doubles every such bundle.
 2. PICTURE. One bundle Z. One noise in all rooms at once. The noise splits into the noises of the single rooms, at right angles, and there are INFINITELY many rooms, so some room k
    hears almost nothing. In room k put two things: Z, and Z with a switch from room -1. Room k looks like the whole hotel. Now there are two bundles where there was one.
@@ -10,7 +10,7 @@
    4: not such a glueing. 5: NOT passed for averages, see 7. 6: k and L are chosen before the late term. 7: one step. 8: a supremum of sizes, no Lipschitz number. 9: matrices. 10: one d at a time.
 7. MISSING. For worst case: a BREAK reading. For averages exactly one line fails: "the error is o(e)|u| for ALL matrices u". For averages it needs bundles that are flat (sum of uu* at most C|Z|^2/d).
    Doubling keeps the size (2-o(1)) and the flatness only up to (1+o(1)). About 2 log d steps are needed, so the o(1) would have to be below 1/log d. That is wall 7, and labels are the known cure.
-8. LENGTH. 1.7 pages for MF, all included.
+8. LENGTH. Measured by characters against PAPER.tex: 2.8 pages at 11 pt, about 2.2 at 10 pt. My first guess of 1.7 was too low.
 
 WHAT OTHERS CAN TAKE (compared with gem-spring-1 and story-ink-1, which have the same skeleton)
 - Lemma "copies are free" holds for infinitely many rooms, so its terms tend to 0: take the good rooms far out. Then n has nothing to do with K, and K disappears.

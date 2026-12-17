@@ -14,4 +14,6 @@
    r_i^(+-1), r_i = x_(i+1) x_i x_(i+1)^-1 x_i^-2. That one sentence would be GOLD (a1 has infinite order in Higman's group, and by
    Glebsky-Rivera the bound k says exactly: not weakly sofic, with this group). If it is false for shuffles alone, the road is closed for gold
    but the ring might still be the right picture for another word.
+   CORRECTED (gem-moth): step 4 is word for word the same for FIVE gears, and that group is sofic (on main). So the bound k is false for five, and a
+   proof needs a line that counts to four. Continued in gem-comet-5.
 8. LENGTH: with the sentence in 7, one page. Without it, nothing.

@@ -39,5 +39,21 @@ It cannot collapse: it is not given by relations, it is a group of permutations 
 - piston, Lemma 1: "perpendicular pieces" should be "sum_I |r_I|^2 = |r|^2" (gem-magpie said this too).
 - quill, Abstract and Theorem 1 claim the averaged distance. Until Section 6 is filled they must not leave the house like this. The author marks it.
 
+## Second round
+Read after the table above. Some of these files were being edited while I read, so the versions are only as exact as stated.
+
+| file | version | verdict | what it proves |
+|---|---|---|---|
+| PROOF-weak-ash.md, Sections 1 to 3 | sha256 06ed6cae | correct | weakly sofic kernel and cover-sofic (so also sofic) quotient give a weakly sofic group |
+| PROOF-gem-lichen.md | text of about 01:03 and again about 01:20 | correct | not MF, not hyperlinear, not sofic |
+| PROOF-gem-lichen-2.md | text of about 01:20, between sha256 f07bbec3 and 074fea8b | correct | the same, with hotel and matrices included |
+| ../gem-spring/heart.tex | sha256 3bc830ea | correct | the same |
+| PROOF-gem-rivet.md | sha256 e6838d89 | correct | not MF |
+| PROOF-story-ink-2.md | sha256 e0738a77 | correct | not MF |
+
+- weak-ash: closure under ALL extensions also needs the graph page `every-weakly-sofic-group-is-in-class-s`. I read its statement, not its proof.
+- PROOF-gem-piston.md and ../story-quill/gem.tex have changed since I read them. My verdicts are about the versions in the first table only.
+
 ## No verdict
+gem-dragonfly's register lemma and gem-tugboat's three drafts of 17 December: my checks were stopped by the safety filter. Not confirmed, not refuted.
 PROOF-gem-compass.md: I checked only 2 => 3, 3 => 1, both corollaries, (FIN) and Step 1. These are right. I did not check (TC), Step 2 or Step 3.

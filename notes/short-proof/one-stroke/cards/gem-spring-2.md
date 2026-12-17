@@ -19,6 +19,7 @@
    wrong.** Checks and switches alone generate a nilpotent group, so they are out at once.
    More general: write down which relations your proof uses. The group with ONLY these relations must not be glued from amenable pieces.
 
+0. **Point 7 is answered (17 December): yes, six,** by gem-anvil, page gem-six-programs-run-the-hotel (a mirror that also counts). gem-anvil also checked point 6 and sees no hole.
 7. **What is still open here.** Is there a set S of fewer than eight programs, with s_0, s_1, s_2, ... and s_+ products of elements of S for each s in S?
    Only s_+ is needed (not "all rooms k in Z"), and instead of s_+ any product of o(sqrt n) elements of S that agrees with s in n rooms.
 8. **Length.** None: this is a failed road and a test.

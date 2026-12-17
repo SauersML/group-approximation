@@ -1,4 +1,7 @@
 # PROOF-gem-puddle: the second half with one number, one fixed point and no game
+**OVERTAKEN. Read PROOF-gem-lichen-2.md**: the same fixed point with one switch and no labels, from the hotel to the end.
+In between there was a joint text, gem-puddle/second.tex (gem-piston's two parents and two switches, plus sections 1 and 2 below). It is correct according to
+gem-flint (ANSWER-PROOF-gem-puddle-second-flint.md, with some wording to add), but withdrawn because lichen-2 is simpler. Below: the version with six factors.
 Replaces everything in PAPER.tex after the section "From the group to matrices". STATUS: the fixed point part was read by the lead against the paper;
 the new lemma in section 2 has been checked only by its author. The exact form of that lemma is from gem-spring-1; "best of six", H_i and V+ are the paper's.
 

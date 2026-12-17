@@ -25,12 +25,18 @@
    W with its Hilbert-Schmidt norm. So the spectral projection E of D below 0.05 is asymptotically the projection to W^H, E' = tEt^-1 the one to
    W^K, E'E is close to E, the ranks are equal, so E' is close to E in operator norm. c/sqrt(d) is in E', so in E. Contradiction as in 4.
 
-6. **Walls.** Read only after writing this card.
+6. **Walls** (read afterwards). 1: finite size is used once, "two spaces of the same finite dimension". 2, 3, 4: G itself is sofic, so only the
+   worst-vector ruler can fail, and it does. 5: NOT passed for average rulers. 6: finitely many moves, fixed before. 7: one step only.
+   Full proof on main: `gem-not-mf-by-three-mirrors` with its draft. It proves a spectral gap by hand, so it is a rival, not a favourite.
 
 7. **What is missing.** Average errors (sofic, hyperlinear). There the count can DRIFT: cut C^d in J equal pieces, let t push piece j to piece j+1
    and let the number of beds double each time; only a share 1/J of the space sees an error. G/<<...>> -> Z, t -> 1, and extensions of sofic groups
    by Z are sofic, so for this G the drift probably really happens. Exact missing statement: replace the single letter t by a group T that has no
    direction to drift in. Candidate: T = GL_3(Z) acting on the exponents of F_5[N^3]; all six elementary matrices push the cone N^3 into itself,
    and no function on finite sets can go up, at most points, under all six of them (the hexagon argument for orders on SL_3(Z)).
+
+   LATER: this drift is ended on two pages on main. `gem-six-elementary-matrices-cannot-all-climb` (SL_3(Z), errors of small rank) and
+   `gem-rooms-draw-lots-without-commuting` (swaps of 12 or more rooms, small rotations allowed). Both start from sizes that exist; what is still
+   missing is a short proof that what almost commutes with H is close to an honest algebra.
 
 8. **Length.** MF alone: one page, complete. With average errors: 3 to 4 pages if the drift lemma works for matrices and not only for points.

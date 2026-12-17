@@ -18,7 +18,7 @@ WS = weakly sofic. [P] published, [G] on our graph, read by agents only, [new] =
 | amalgam A *_C B, HNN extension | yes for amenable C [P: Elek--Szabo, Paunescu], NO in general | exactly if A, B sit compatibly in one WS group [G: `gem-glue-is-free-for-weak-soficity`] | the kernel of the map is free |
 | ... doubles A *_C A, any C | NO in general | yes [G] | fold |
 | ... C normal in A and B; C, A/C, B/C WS | ? | yes [new] | extension of C by A/C * B/C |
-| ... C finite, or infinite cyclic, or amenable | yes [P] | **OPEN** | see below |
+| ... C amenable (finite, infinite cyclic, ...) | yes [P] | yes if C embeds in a sofic image of A and of B (draft, NOT yet read: `gem-weak-glue-needs-only-the-edge-groups`); otherwise **OPEN** | the map of the glue criterion only has to be injective on C; then the kernel is a free product of subgroups of A, B and a free group. Open question: `gem-weakly-sofic-amalgams-over-finite-groups` |
 | quotient by a finite normal or a central subgroup | NO for central Z (preprint) | residually finite group on top: yes [G]; otherwise **OPEN** | `gem-central-quotients-of-weakly-sofic-groups` |
 | all quotients | NO | **OPEN = the main question** [G] | `fixed-finite-relator-quotient-tests-local-permanence` |
 

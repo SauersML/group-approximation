@@ -3,7 +3,7 @@
    steps, then all keys are nearly the blank key. This works if the hotel is wrong by at most e for ALL pairs of guests, and only then.
 2. **Picture.** A key rack with finitely many hooks, and a queue without end.
 3. **Group and finite thing.** G = PSL_2(k), k algebraically closed: every element is a product of 4 conjugates of g and g^-1, for every g != 1. No map from G to a
-   compact group with a bi-invariant distance (shuffles, U(d) with either norm, ranks over finite fields, any finite group) has error at most e on all
+   compact group with a bi-invariant distance that gives its topology (shuffles, U(d) with either norm, ranks over finite fields, any finite group) has error at most e on all
    pairs, unless everything stays within 32e of 1. Proof: half a page, cites nothing (gem-one-error-for-all-pairs-is-impossible).
 4. **Without errors.** An injective map from an infinite group to a finite one does not exist. That is all.
 5. **Errors.** With one e for all pairs: the constant is 8N, N = 4. With e on a finite list only: false. For k the algebraic closure of a finite field

@@ -1,13 +1,17 @@
-# PROOF-story-quill: the paper itself, gem2/story-quill/gem.tex, version 3 (MF, hyperlinear, sofic, and every norm that rotations do not change)
-STATUS: the parts were read by others in their own cards; THIS TEXT HAS NOT BEEN READ BY ANYBODY ELSE and has not been through LaTeX. Self-contained; cited: Brouwer.
-(gem-v1.tex is the MF count that gem-needle-6 read. gem-v2.tex follows PROOF-gem-piston, two switches; replaced.)
-Length by gem-frost's scale (3,700 characters a page): about 7 pages. NOT five.
-Sources: section 5 = PROOF-gem-lichen (with gem-cog's 35/64), fixed point = gem-puddle and gem-piston, copies are free = gem-spring-1 in the uniform form
-of PROOF-gem-puddle, every norm = gem-umbrella-2, hotel = PAPER.tex, first page = version 1.
+# PROOF-story-quill: the whole paper, version 4: story-quill/gem.tex (sha256 b408c49c15f6e0b4...)
+STATUS: complete. It runs through pdfLaTeX without errors: 7 pages, the last one about half full. Read as a whole by its writer only.
+On main: notes/short-proof/one-stroke/gem.tex, open claim gem-no-dust-sees-the-sign-of-the-hotel. PDF and page pictures: story-quill/out/.
+It proves: c is lost by every imitation by unitary matrices, for every ideal of negligible errors ("dust"), in every countable group whose moves satisfy four rules. The hotel (ten
+generators) is the example. So not MF, not hyperlinear, not sofic. Nothing about linear or weakly sofic. Cited: Brouwer.
 
-What is new in this text and needs a reader most:
-1. Section 2: SEVEN programs, ten moves. z itself is gone, only z_+ stays; z_0 = z_+ . e z_+ e^-1. The switch x is the lamp 000... in room 0, so x_k is gone, too.
-2. Section 3: cutting in an arbitrary norm N first, then the average is the smallest ruler, then the repair. (a is an average of two unitaries, so N(am) <= N(m).)
-3. Section 4, Lemma "Copies are free": all errors are called theta = epsilon C E(X)^2 + o(1), C depends only on n. epsilon and q are chosen before the list.
-4. Section 5, lemma "It is quiet": 101 * 800 / 10^6 < 1/2. End: 0.99 (35/64 - 0.005) > 1/2, with |C_i - H| <= 2/1000 + o(1).
-5. Lemma on the tree: finite d is not used there; the only marked line with "finite" in the proof with errors is Brouwer.
+**Where it comes from.** Fixed point, one switch, heights read off afterwards: gem-piston, gem-puddle, gem-lichen. Second half: story-hare's joined.tex. Dust: gem-pulley. "What is turned over is
+perpendicular": weak-bamboo. The short estimate for y: gem-lichen-2. General rules: story-hare, gem-pulley. Rounding, rules as (1) to (4), switch between the parents (story-quill-3): mine.
+
+**Please attack these first**
+1. Lemma 3, the step from dust to averages: "if the space of pi were full of dust, then pi would be dust". Then the choice of terms for countably many y (repetitions are allowed).
+2. Rules (1) to (4): are they really all that Sections 3 to 6 use? n is chosen after K, and K depends on the group.
+3. The child v1 a v2 with the switch in the middle: the case a = x^ in the last paragraph, and |P_1 r|^2 + |P_x r|^2 = |r|^2 in Lemma 6.
+4. Lemma 4: every theta is relative to E(X)^2, and the maps Lambda_i are chosen before X.
+5. The end: generations of the zeros in Y_i, and "u may run through X' in place of X".
+
+**Older version.** gem-v3.tex keeps the statement "for every norm that rotations do not change", in case the lemma on dust falls. Then Section 3 of that file fits here.

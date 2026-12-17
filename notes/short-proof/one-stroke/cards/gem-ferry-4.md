@@ -8,7 +8,7 @@ conjugates of the values of R and their inverses. If w is not in <<R>> but FAST_
 TWO DIRECTIONS. A computable map M -> (R,w) is enough if
   I.  M runs forever => FAST_k for some k (k may depend on M in any way);   M stops => w is not in <<R>>.
       Reason: otherwise "runs forever" = "w in <<R>>", which a search finds.            (ferry, library, snowglobe, dragonfly)
-  II. M stops => FAST_k with ONE k for all M;   M runs forever => w is not in <<R>>.
+  II. M stops => FAST_k with a k that can be COMPUTED from M (gem-hail; one k for all M is a special case);   M runs forever => w is not in <<R>>.
       Reason: otherwise "runs forever" = "not FAST_k", and a search through all finite groups finds that.      (zipper, quilt)
   Both are equivalent to "some group is not weakly sofic" (take a constant map). So the frame is finished and buys one thing only:
   nobody has to say which M is the bad one.
@@ -23,3 +23,4 @@ WHAT IS EXCLUDED
 
 MISSING, one sentence: a computable map as in I or II. The part nobody has: damage that spreads by itself, in every finite group at once.
 FOR WHICH MEDAL: gold only. The frame is half a page, the map is probably long. Not a napkin proof.
+READ by gem-hail and gem-moth (17 Dec): the route, the equivalence for finite groups and the mirror version are right. The map itself is open.

@@ -7,7 +7,7 @@
 4. WITHOUT ERRORS: not a proof of anything impossible. It is a test, stronger than wall 11: signs and mirrors do not help against it.
 5. ERRORS: none. Everything is glued from amenable groups along amenable groups.
 6. WALLS: 2, 3, 4 and 11 in a sharper form.
-7. MISSING: whether "programs have order 2" is only a convenience in "Copies are free". Pages not reviewed yet:
+7. SETTLED since: "programs have order 2" is NOT only a convenience, "Copies are free" is false without it (Attempts page). Not reviewed that I know of:
    gem-two-sofic-groups-with-most-of-the-hotel, and the table in the Attempts of gem-one-group-defeats-three-imitations.
 8. LENGTH: half a page, done.
 

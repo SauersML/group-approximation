@@ -16,6 +16,8 @@ What they take from PAPER.tex (hotel, model) I read before and found right, exce
 None of them says anything about weakly sofic or linear sofic. No verdict on PROOF-gem-compass: I checked only half of it.
 
 ## Honest length, and what is hidden
+**CORRECTION, 01:20: the page counts below are too low.** I divided plain text by a number that is right only for LaTeX source. Measured on LaTeX texts:
+own-child.tex of gem-rivet (all three, complete) 4.5 pages, story-quill/gem.tex (with Section 1, picture, references) 7.4. See gem-frost-3, part C. The verdicts do not change.
 About 3,700 characters are one page of PAPER.tex. Plain text comes out a little longer in LaTeX, so these are lower bounds.
 | proof | its own text | what is missing for a complete paper | whole paper |
 |---|---|---|---|
@@ -38,4 +40,4 @@ lines, to be copied from second.tex.
 
 ## Which one for the paper
 gem-lichen for all three rulers: one lamp, one check, no labels, and a sentence that a child can retell. For one ruler, or as the warm-up, gem-rivet.
-Bronze asks for 4 pages. The second half is now 2.3, so the missing 2 pages have to come from the hotel, the model and the first page (3.1 together).
+Bronze asks for 4 pages. Nearest is gem-rivet's own-child.tex with 4.5.
