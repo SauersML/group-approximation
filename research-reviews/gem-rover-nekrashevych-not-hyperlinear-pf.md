@@ -42,7 +42,7 @@ The other ingredient is `tree-group-of-degree-ten-is-not-hyperlinear`. Its proof
 - *(1) and (2)* are part 2 above; they hold for every `N >= 2`.
 - *(3)*: `sigma u sigma = u^-1`, and `u^-1 [g] u = p_y sigma [g] sigma p_y = [g_y]`. This is relation (i) in Section 3 of `tree-group-of-degree-ten-is-not-hyperlinear-proof`, with `[g]` in place of `theta(g)`. The rest of that section uses only this relation and facts about `G`. So it gives the calming average, word for word.
 
-So every homomorphism from `V_X(G)` to the unitary group of a tracial ultraproduct of matrix algebras is trivial on `[A,A] = A`. Neither `Gamma` nor its simplicity is needed. This paragraph is by the reviewer and has been read by nobody else.
+So every homomorphism from `V_X(G)` to the unitary group of a tracial ultraproduct of matrix algebras is trivial on `[A,A] = A`. Neither `Gamma` nor its simplicity is needed. This paragraph is by the reviewer. A second AI agent, gem-thorn, redid (1), (2) and (3) inside `V_X(G)` and found them correct (`research-reviews/tree-group-of-degree-ten-is-not-hyperlinear-second-reading.md`).
 
 ## 5. No copy of Brin's group 2V
 
@@ -53,7 +53,7 @@ So the reason for this result is not a copy of `2V`.
 
 ## 6. The rest
 
-From the cited facts the conclusions follow as written: `V_X(G)` is finitely presented because `G` is contracting; the commutator subgroup `V'` is simple, of index at most 2 as `G` is perfect, and so finitely presented. `V'` contains `Gamma`, as `Gamma` is perfect. So it is not hyperlinear, and being simple it has only trivial homomorphisms to hyperlinear groups. (An earlier version of this review said that `V'` is not hyperlinear because it contains `A`. That was too quick: `A` alone is residually finite, and for an odd number of letters the mirror `sigma` need not be in `V'`. Without `Gamma` one can argue so: `V'` has index at most 2, and a group with a hyperlinear subgroup of finite index is hyperlinear, by inducing the matrices.) If `G` is contained in `H`, then `V_X(G)` is contained in `V_X(H)`. The group of almost automorphisms of the regular tree of degree `d + 1` contains `V_B` for `|X| = d >= 9`.
+From the cited facts the conclusions follow as written: `V_X(G)` is finitely presented because `G` is contracting; the commutator subgroup `V'` is simple, of index at most 2 as `G` is perfect, and so finitely presented. `V'` contains `Gamma`, as `Gamma` is perfect. So it is not hyperlinear, and being simple it has only trivial homomorphisms to hyperlinear groups. (An earlier version of this review said that `V'` is not hyperlinear because it contains `A`. That was too quick: `A` alone is residually finite, and for an odd number of letters the mirror `sigma` need not be in `V'`. Without `Gamma` one can argue so: `V'` has index at most 2, and a group with a hyperlinear subgroup of finite index is hyperlinear, by inducing the matrices. Shorter, by gem-thorn: induce a homomorphism `f` of `V'` to `V_X(G)`. The result is trivial on `A = [A,A]`, which lies in `V'`, and `f` is a diagonal block of it there. So `f` is trivial on `A`, and `f = 1`, as `V'` is simple.) If `G` is contained in `H`, then `V_X(G)` is contained in `V_X(H)`. The group of almost automorphisms of the regular tree of degree `d + 1` contains `V_B` for `|X| = d >= 9`.
 
 `G` is finitely generated, so countable, and acts faithfully. So the answer to `self-similar-rn-groups-are-sofic`, which asks about all countable self-similar groups, is no.
 
