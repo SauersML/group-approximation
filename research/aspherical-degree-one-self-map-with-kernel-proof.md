@@ -263,7 +263,7 @@ So the universal cover of `M` is simply connected and acyclic, so contractible: 
 
 ## 8. Another row, in which all pieces are acyclic
 
-Versions 1 to 5 of this proof (every `m >= 14`) used the following row. It is kept here because its algebra is what the Lean files that were begun treat (none is finished), and because the groups `P_-`, `P_+` can be varied. It is not needed for the theorem.
+Versions 1 to 5 of this proof (every `m >= 14`) used the following row. It is kept here because part of its algebra is proved in Lean (see the end of this section), and because the groups `P_-`, `P_+` can be varied. It is not needed for the theorem.
 
 *The group.* Let `P = <a,b,c,d | b^-1 a b = a^2, c^-1 b c = b^2, d^-1 c d = c^2, a^-1 d a = d^2>` (Higman). `P` is not trivial and acyclic, its 2-complex is aspherical, so `P` is torsion-free. If `a = 1`, then `d = 1`, `c = 1`, `b = 1`. So `P = <<a>>_P`. Take copies `P_-`, `P_+` of `P`, an element
 `w != 1` of `P_-`, the element `u = a` of `P_+`, and an infinite cyclic group `<z>`. Put
@@ -289,12 +289,14 @@ Let `A_0 = ker l` and `A(k) = s^k A s^-k`. `A_0` is the amalgam of the `A(k)`, `
 
 With this row `L` has dimension 3, and Section 4 needs `m >= 6`.
 
+*In Lean, with nothing assumed.* `GroupApproximation/Aspherical/Row.lean` treats every perfect group `P` that is the normal closure of one element `a`, with `w = u = a`: (b) (`cell_kill`); from (c) a map from `A` to `P` that kills `P_+` and is the identity on `P_-` (`cellOf`), so `P_-` meets `<<P_+>>_A` trivially; (e) (`row_right`); the last sentence of (f), if `P` is not trivial (`row_left`); and the algebraic end of Section 7: an automorphism that maps a normal subgroup `Q` onto a proper subgroup of `Q` induces a map of the quotient by `Q` to itself that is onto and not injective (`exists_surjective_not_injective`). `Higman4.lean` proves for Higman's group `P` that it is perfect, that it is the normal closure of `a`, and that `a` has infinite order. There `A` is given by generators and relations. Not in Lean: that this group is the amalgam above, that `A` is of type F, that any of the groups is acyclic ((a), (d), (g)), the rest of (c) and (f), and everything on manifolds.
+
 ## What is not proved here
 
 **Used without proof:** the theorems of Haefliger, of Kirby and Siebenmann, and of M. Brown on collars. They were compared with print: Kirby and Siebenmann, and Brown, in the original; Haefliger's theorem as quoted in Davis' book, in S. Lim and A. Thomas, arXiv:math/0605303, Section 2.4.4, and, with the finiteness of shapes and the CAT(0) development, in J. T. Verano, arXiv:2510.01516 (big-baum: all its conditions hold in 3.1). Haefliger's paper of 1992 (Ann. Inst. Fourier 42) was opened; the one of 1991 and the book of Bridson and Haefliger were not. Also used: the convex hull of points on the moment curve is a simplicial polytope; PL maps of compact polyhedra can be triangulated; and
 standard facts on knots (exteriors are aspherical and have a spine of dimension 2; the torus of a nontrivial companion is incompressible; untwisted Whitehead doubles have Alexander polynomial 1), on Salvetti complexes and on cofibrations.
 **Not treated here:** dimension 4, see the two pages named at the beginning; and dimension 3, where no automorphism shrinks an acyclic normal subgroup (`perfect-subgroups-do-not-shrink-in-3-manifold-groups`).
-**Not done:** no computer check of the whole, no Lean. A small program of old-shapes confirmed only the pointwise formulas of 4.2 and 4.3, and a program of ga-map compared the homology modulo 2 of the manifold and of the Salvetti complex in nine tiny cases.
+**Not done:** no computer check of the whole. In Lean are only the algebraic points named at the end of Section 8. A Lean proof for large dimensions by a different geometry is being written in `GroupApproximation/Aspherical/`; it is not finished, and it is not a check of this page. A small program of old-shapes confirmed only the pointwise formulas of 4.2 and 4.3, and a program of ga-map compared the homology modulo 2 of the manifold and of the Salvetti complex in nine tiny cases.
 
 ## Close to it in print
 
