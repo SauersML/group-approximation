@@ -5,24 +5,23 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Kasparov stabilization, lane `nm-tww-16`: endpoint
 
-## Truth check (loud)
+## Complete modules are needed
 
-The corpus field `HilbertModule.StabilizationInput.absorbs` reads "`H_B ⊕ E ≅ H_B` for every
-countably generated `E`". **As stated it is false**, because a corpus `CStarModule` need
-not be complete. A unitary `H_B ⊕ E → H_B` makes `E` complete
-(`completeModule_of_stabilization`), and for `B ≠ 0` the finitely supported sequences
-`c₀₀(B)` are countably generated and not complete. The corrected statement is
-`KasparovStabilizationStatement`, which adds `IsCompleteModule E`.
+`KasparovStabilizationStatement` asks for `H_B ⊕ E ≅ H_B` for countably generated `E` that
+are **complete**; a corpus `CStarModule` need not be. Without completeness the statement is
+false: a unitary `H_B ⊕ E → H_B` makes `E` complete (`completeModule_of_stabilization`),
+and for nontrivial unital `B` the finitely supported sequences `c₀₀(B)` are countably
+generated and not complete (`KasparovClosed.not_isCompleteModule_c00`).
 
 ## What is proved
 
-`kasparovStabilization_of_polarUnitary`: the corrected Kasparov stabilization theorem
-follows from `PolarUnitaryStatement`. For a generating sequence `x` of a complete `E`, the
+`kasparovStabilization_of_polarUnitary`: the Kasparov stabilization theorem follows
+from `PolarUnitaryStatement`. For a generating sequence `x` of a complete `E`, the
 Mingo--Phillips operator `T = mingoPhillips hE x : H_B ⊕ E → H_B` is adjointable, and
 both `T` and `T⋆` have dense range (`hasDenseRange_mingoPhillips` and
 `hasDenseRange_adjoint_mingoPhillips`). Both modules are complete.
 
-## The remaining gap: `PolarUnitaryStatement`
+## The other half: `PolarUnitaryStatement`, proved in `Polar/Closed.lean`
 
 "If `T : E → F` is adjointable between complete modules and `T`, `T⋆` have dense range,
 then `E ≅ F` unitarily." This is Lance, *Hilbert C⋆-modules*, Prop. 3.8. The unitary is
@@ -51,7 +50,7 @@ open GroupApproximation.HilbertModule
 
 universe v
 
-/-- **Kasparov stabilization, corrected**: `H_B ⊕ E ≅ H_B` for countably generated, complete
+/-- **Kasparov stabilization**: `H_B ⊕ E ≅ H_B` for countably generated, complete
 `E`. -/
 def KasparovStabilizationStatement (B : Type v) [NonUnitalCStarAlgebra B] [PartialOrder B]
     [StarOrderedRing B] : Prop :=

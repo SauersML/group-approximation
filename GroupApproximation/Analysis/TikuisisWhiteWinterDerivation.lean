@@ -33,11 +33,11 @@ and the translation into the form it is *stated* in is a theorem here.
 ## Derivation 2: from Connes--Haagerup and the local core
 
 `Analysis.TikuisisWhiteWinterCore` already splits the citation along its other
-natural seam: the Annals theorem proper hypothesizes an *amenable* trace and
-concludes *local* quasidiagonality, and two further steps --- that every trace
-on a nuclear algebra is amenable (Connes, Haagerup, Choi--Effros) and that
-local quasidiagonality upgrades to the sequence form (proved there) --- close
-the gap.
+natural seam: its core takes an *amenable* trace to a *locally* quasidiagonal
+one, and two further steps close the gap.  Every faithful trace on a separable
+nuclear algebra is amenable (Connes, Haagerup, Choi--Effros; proved in
+`NonMFNotes.Full.TWWSchafhauser.EmbeddingNuclearInput`), and local
+quasidiagonality upgrades to the sequence form (proved there).
 
 `tikuisisWhiteWinterTheorem_of_core` re-runs that assembly at the defined UCT.
 The only new ingredient it needs is a *link*: the abstract predicate the core
@@ -75,10 +75,9 @@ Four published theorems, none of which is Tikuisis--White--Winter's statement:
   `OrderZero.CoronaOrderZeroLiftInput`, which are what a proof of the
   remaining input would consume, and which nothing here consumes.
 
-The honest summary has not changed --- the Annals theorem is not proved here
-and cannot be --- but the surface on which it is assumed is now stated in the
-vocabulary of its own proof, and every step from that vocabulary to the
-manuscript's sentence is machine-checkable.
+The Annals theorem is not proved here.  But the surface on which it is assumed
+is now stated in the vocabulary of its own proof, and every step from that
+vocabulary to the manuscript's sentence is machine-checkable.
 -/
 
 namespace GroupApproximation
@@ -149,8 +148,8 @@ theorem tikuisisWhiteWinterTheorem_of_coronaEmbedding {T : KasparovTheory.{u}}
 
 /-! ## Derivation 2: Connes--Haagerup and the local core -/
 
-/-- **Derivation 2**: the Annals theorem in its own local, amenable-trace form,
-together with Connes--Haagerup, gives the theorem at the defined UCT.
+/-- **Derivation 2**: the core of the Annals theorem, in local form for amenable
+traces, together with Connes--Haagerup, gives the theorem at the defined UCT.
 
 The step that is not a citation is the diagonal argument
 `Quasidiagonal.isQuasidiagonalTrace_of_isLocallyQuasidiagonalTrace`, already

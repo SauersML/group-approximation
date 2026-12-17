@@ -19,14 +19,13 @@ This module fixes the sequential vocabulary the other modules of the lane use.
 * Algebraic facts the corpus lacks: `act_zero_right` and `act_smul_right`.
 * Continuity of the inner product in its second slot (`IsLimit.tendsto_inner_right`).
 
-## Truth check (loud)
+## Completeness
 
-The corpus statement `HilbertModule.StabilizationInput` quantifies over every
-countably generated module and is **false**. Completeness is missing.
+The theorem is stated for modules that are complete. That is needed:
 `H_B ⊕ E` contains `E` isometrically, so a unitary `H_B ⊕ E → H_B` forces `E` to be
-complete (`ProdComplete.isCompleteModule_of_unitary`). For `B ≠ 0`, the finitely
-supported sequences `c₀₀(B)` form a countably generated module that is not complete.
-The lane proves the corrected statement, which adds `IsCompleteModule E`.
+complete (`ProdComplete.isCompleteModule_of_unitary`). For nontrivial unital `B`, the
+finitely supported sequences `c₀₀(B)` form a countably generated module that is not
+complete.
 -/
 
 set_option linter.unusedSectionVars false

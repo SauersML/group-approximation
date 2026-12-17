@@ -17,9 +17,9 @@ Lane `nm-tww-09` is on disk. Its criterion
 Choi--Effros interface `LiftCriterion.CoronaUCPCoordinatesStatement` of lane `nm-tww-08`, and
 `Reduction.lean` imports and uses both.
 
-Lanes `nm-tww-06` and `nm-tww-13` are written in parallel and publish no interface on disk.
-Following the author brief, their interfaces are recorded here as propositions that are
-asserted nowhere.
+The interfaces of lanes `nm-tww-06` and `nm-tww-13` are recorded here as propositions; this
+file asserts neither. That of `nm-tww-13` is proved in
+`NonMFNotes/Full/TWWSchafhauser/EmbeddingConnes.lean`.
 
 ## Truth check of the `nm-tww-06` interface (correction)
 
@@ -39,11 +39,11 @@ So the corrected interface is true.
 
 ## Truth check of the `nm-tww-13` interface
 
-`NuclearAmenableTraceStatement` is the separable case of the repository input
-`QuasidiagonalMF.NuclearAmenableTraceInput`. It is proved from that input below, so it is
-no stronger. It is true: on a separable nuclear C⋆-algebra every tracial state is amenable
-(Connes, Haagerup; Brown--Ozawa, Theorem 6.2.7), and separability is what turns local
-models into one sequence.
+`NuclearAmenableTraceStatement` is the field of the repository input
+`QuasidiagonalMF.NuclearAmenableTraceInput`, and it is proved from that input below. It is
+true: on a separable nuclear C⋆-algebra every tracial state is amenable (Connes, Haagerup;
+Brown, Mem. Amer. Math. Soc. 184 (2006), no. 865, Theorem 4.2.1), and separability is what
+turns local models into one sequence.
 -/
 
 namespace GroupApproximation
@@ -65,13 +65,13 @@ def NuclearAmenableTraceStatement : Prop :=
 
 #audit_axioms GroupApproximation.Manuscript.NonMF.TWWLanes.TraceKernelInterface.NuclearAmenableTraceStatement
 
-/-- The repository input `QuasidiagonalMF.NuclearAmenableTraceInput`, which has no
-separability hypothesis, gives the `nm-tww-13` interface. -/
+/-- The repository input `QuasidiagonalMF.NuclearAmenableTraceInput` gives the `nm-tww-13`
+interface. -/
 theorem nuclearAmenableTraceStatement_of_input
     (h : QuasidiagonalMF.NuclearAmenableTraceInput.{u}) :
     NuclearAmenableTraceStatement.{u} := by
   intro A _ _ hnuc τ
-  exact h.amenableTrace A inferInstance hnuc τ
+  exact h.amenableTrace A inferInstance inferInstance hnuc τ
 
 #audit_axioms GroupApproximation.Manuscript.NonMF.TWWLanes.TraceKernelInterface.nuclearAmenableTraceStatement_of_input
 

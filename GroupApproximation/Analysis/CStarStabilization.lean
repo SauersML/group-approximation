@@ -4,11 +4,14 @@ import GroupApproximation.Analysis.CStarStandardModuleEquiv
 # Truncation in `H_B`, countably generated modules, and stabilization
 
 Kasparov's stabilization theorem --- `H_B ⊕ E ≅ H_B` for every countably
-generated Hilbert `B`-module `E` --- is the theorem that makes `KK(A,B)` a
-*group*: the inverse of a cycle is built by absorbing its module into the
-standard one.  `Analysis.CStarStandardModuleEquiv` proved the case `E = H_B`.
-This file states the general case, and proves the one lemma about `H_B` that
-every approach to it starts from.
+generated complete Hilbert `B`-module `E` --- lets one take the standard module in
+every class of `KK(A,B)`.  Sources: G. G. Kasparov, *Hilbert C⋆-modules: theorems
+of Stinespring and Voiculescu*, J. Operator Theory **4** (1980), 133--150;
+J. A. Mingo and W. J. Phillips, *Equivariant triviality theorems for Hilbert
+C⋆-modules*, Proc. Amer. Math. Soc. **91** (1984), 225--230.
+`Analysis.CStarStandardModuleEquiv` proved the case `E = H_B`.
+This file defines countably generated modules, and proves the one lemma about
+`H_B` that every approach to the general case starts from.
 
 ## What is proved
 
@@ -22,18 +25,12 @@ finitely supported sequences are dense in `H_B`, and it is the first step of
 the Mingo--Phillips proof of stabilization as well as of the proof that `H_B`
 is countably generated when `B` is separable.
 
-## What is stated and not proved
+## The general case
 
-`StabilizationInput`.  Two remarks about it.
-
-* It is stated for modules whose carrier lies in the same universe as `B`,
-  because a structure field cannot quantify over universes.  Every module this
-  development builds --- `H_B`, direct sums of copies of it, submodules ---
-  satisfies that.
-* `stabilization_self` records that its conclusion is *already proved* for
-  `E = H_B`.  That is not a proof of the input; it is the check that the input
-  is not vacuous, and it locates precisely what is missing: the passage from
-  the standard module to an arbitrary countably generated one.
+It is proved in `GroupApproximation.Manuscript.NonMF.TWWLanes.KasparovStab.Polar.Closed`
+(`kasparovStabilizationStatement_holds`), for countably generated modules that are
+complete.  Completeness is needed there, because a `CStarModule` here need not be
+complete.  `stabilization_self` below is the case `E = H_B`.
 -/
 
 namespace GroupApproximation
@@ -141,25 +138,10 @@ def IsCountablyGenerated (E : CStarModule.{v, w} B) : Prop :=
 
 /-! ## Stabilization -/
 
-/-- **Kasparov's stabilization theorem**, as an input: the standard module
-absorbs every countably generated module.
-
-Kasparov, *The operator K-functor and extensions of C⋆-algebras* (1980),
-Theorem 2; the proof used here would be Mingo--Phillips.  It is stated for
-carriers in the universe of `B` because a structure field cannot quantify over
-universes, and every module built in this development satisfies that. -/
-structure StabilizationInput (B : Type v) [NonUnitalCStarAlgebra B]
-    [PartialOrder B] [StarOrderedRing B] : Prop where
-  /-- `H_B ⊕ E ≅ H_B` for countably generated `E`. -/
-  absorbs : ∀ E : CStarModule.{v, v} B, IsCountablyGenerated E →
-    ∃ U : Adjointable (prod (standardModule ℕ B) E) (standardModule ℕ B),
-      U.IsUnitaryAdj
-
 /-- **The conclusion of stabilization, proved for `E = H_B`.**
 
-This is `natSumMerge`, and it is what makes `StabilizationInput` a statement
-about the passage from `H_B` to a general countably generated module rather
-than about absorption as such. -/
+This is `natSumMerge`.  The general case, for countably generated complete
+modules, is proved in `KasparovStab.Polar.Closed`. -/
 theorem stabilization_self (B : Type v) [NonUnitalCStarAlgebra B]
     [PartialOrder B] [StarOrderedRing B] :
     ∃ U : Adjointable (prod (standardModule ℕ B) (standardModule ℕ B))

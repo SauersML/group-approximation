@@ -13,10 +13,12 @@ amenable".
 
 This is known mathematics; only the formal proof is ours.  Amenable traces and their
 description by finite-dimensional approximations go back to A. Connes (injective factors) and
-E. Kirchberg.  That every trace on a nuclear C⋆-algebra is amenable is standard; see
+E. Kirchberg.  That every trace on a nuclear C⋆-algebra is amenable is due to Connes and
+U. Haagerup by way of M.-D. Choi and E. G. Effros; it is Theorem 4.2.1 of
 N. P. Brown, *Invariant means and finite representation theory of C⋆-algebras*, Mem. Amer.
-Math. Soc. 184 (2006), no. 865, and N. P. Brown and N. Ozawa, *C⋆-algebras and
-finite-dimensional approximations*, Section 6.2 (and Prop 2.2.6 for unital maps).
+Math. Soc. 184 (2006), no. 865.  The general description of amenable traces is Theorem 3.1.6
+there; see also N. P. Brown and N. Ozawa, *C⋆-algebras and finite-dimensional
+approximations*, Section 6.2 (and Prop 2.2.6 for unital maps).
 
 The chain is:
 
@@ -39,7 +41,7 @@ namespace GroupApproximation.Full.TWWSchafhauser
 
 universe u
 
-/-- **Tikuisis--White--Winter input** (known; Connes, Kirchberg, Brown).
+/-- **Tikuisis--White--Winter input** (known; Connes, Haagerup, Choi--Effros, Kirchberg, Brown).
 Every faithful tracial state
 on a separable nuclear C⋆-algebra is amenable.  (Faithfulness is not used.) -/
 theorem isAmenableTrace_of_isNuclearCStarAlgebra {A : Type u} [CStarAlgebra A]

@@ -6694,6 +6694,7 @@ import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.UHFUltrapowe
 import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.UHFUltrapowerKernel
 import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.EmbeddingConnesSqrtLeafPS
 import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.EmbeddingNuclear
+import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.EmbeddingNuclearInput
 import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.ExtensionAbsorbDiagonalLimit
 import GroupApproximation.Manuscript.NonMFNotes.Full.TWWSchafhauser.ExtensionAbsorbLocalMatrix
 import GroupApproximation.Manuscript.NonMFNotes.Full.TWWUCT.BootstrapMinTensorMap
@@ -6722,6 +6723,7 @@ import GroupApproximation.Manuscript.NonMF.TWWLanes.KKMonoid.KKRelation
 import GroupApproximation.Manuscript.NonMF.TWWLanes.KKMonoid.ZeroCycle
 import GroupApproximation.Manuscript.NonMF.TWWLanes.KasparovClosedFinSupp
 import GroupApproximation.Manuscript.NonMF.TWWLanes.KasparovStab.AdjSingle
+import GroupApproximation.Manuscript.NonMF.TWWLanes.KasparovStab.Basic
 import GroupApproximation.Manuscript.NonMF.TWWLanes.KasparovStab.DenseAdj
 import GroupApproximation.Manuscript.NonMF.TWWLanes.KasparovStab.ProdComplete
 import GroupApproximation.Manuscript.NonMF.TWWLanes.KasparovStab.Series
@@ -6729,9 +6731,11 @@ import GroupApproximation.Manuscript.NonMF.TWWLanes.KasparovStab.StandardCoord
 import GroupApproximation.Manuscript.NonMF.TWWLanes.LiftCriterion.Statement
 import GroupApproximation.Manuscript.NonMF.TWWLanes.MultimatrixTrace.Amplification
 import GroupApproximation.Manuscript.NonMF.TWWLanes.MultimatrixTrace.MatrixTrace
+import GroupApproximation.Manuscript.NonMF.TWWLanes.NuclearAmenable.Glue
 import GroupApproximation.Manuscript.NonMF.TWWLanes.NuclearAmenable.LocAmenTraceEndpoint
 import GroupApproximation.Manuscript.NonMF.TWWLanes.NuclearAmenable.LocAmenTraceKraus
 import GroupApproximation.Manuscript.NonMF.TWWLanes.NuclearAmenable.LocAmenTraceOutright
+import GroupApproximation.Manuscript.NonMF.TWWLanes.NuclearAmenable.LocalAmenable
 import GroupApproximation.Manuscript.NonMF.TWWLanes.NuclearDensity.ChoiEffrosKraus
 import GroupApproximation.Manuscript.NonMF.TWWLanes.NuclearDensity.ChoiEffrosReduction
 import GroupApproximation.Manuscript.NonMF.TWWLanes.NuclearDensity.ChoiEffrosUcpReduction

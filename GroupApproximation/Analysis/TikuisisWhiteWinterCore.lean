@@ -8,25 +8,24 @@ import GroupApproximation.Analysis.TikuisisWhiteWinter
 `Analysis.TikuisisWhiteWinter` types the theorem as one opaque input,
 `TikuisisWhiteWinterInput`: *every faithful trace on a separable nuclear
 C⋆-algebra satisfying the UCT is quasidiagonal.*  That is the right
-transcription of the printed sentence, and it is the wrong granularity for
-asking what the theorem costs, because the published statement is not a single
-implication.  It is
+transcription of the printed theorem
 
 > Tikuisis, White, Winter, *Quasidiagonality of nuclear C⋆-algebras*,
-> Ann. of Math. (2) **185** (2017), 229--284, Theorem A: **every faithful
-> amenable trace** on a separable nuclear C⋆-algebra satisfying the UCT is
-> quasidiagonal,
+> Ann. of Math. (2) **185** (2017), 229--284, Theorem A: every faithful trace
+> on a separable nuclear C⋆-algebra satisfying the UCT is quasidiagonal,
 
-together with the standing fact that on a nuclear algebra *every* trace is
-amenable, which is a different theorem by different people.  This file splits
-the input along that seam and proves everything between the pieces.
+and it is the wrong granularity for asking what the theorem costs.  Its proof
+starts from the fact that every trace on a nuclear algebra is *amenable*, which
+is an older theorem by different people.  This file splits the input along that
+seam and proves everything between the pieces.  (For faithful amenable traces
+on separable exact algebras satisfying the UCT, the theorem is due to Gabe.)
 
 ## The four ingredients, and who owns each
 
 | | statement | owner |
 |---|---|---|
 | 1 | a trace is **amenable** when it has ucp matrix models that are approximately multiplicative in the **`2`-norm** | `AmenableTraceModel` --- a definition |
-| 2 | on a nuclear C⋆-algebra every trace is amenable | `NuclearAmenableTraceInput` --- Connes, Haagerup, Choi--Effros; **input** |
+| 2 | on a separable nuclear C⋆-algebra every faithful trace is amenable | `NuclearAmenableTraceInput` --- Connes, Haagerup, Choi--Effros; **input** here, **proved** later in `NonMFNotes.Full.TWWSchafhauser.EmbeddingNuclearInput` |
 | 3 | a faithful amenable trace on a separable nuclear UCT algebra is **locally** quasidiagonal | `TikuisisWhiteWinterCoreInput` --- TWW; **input** |
 | 4 | locally quasidiagonal + separable ⟹ quasidiagonal | `Quasidiagonal.isQuasidiagonalTrace_of_isLocallyQuasidiagonalTrace` --- **proved** |
 
@@ -35,11 +34,10 @@ and the assembly `isQuasidiagonalTrace_of_core` is proved from 2, 3, 4.
 Two things are gained by the split, and they are the point of the file.
 
 **The assumed statement got weaker.**  Ingredient 3 asks only for the *local*
-form --- one ucp map per finite set and tolerance --- which is what the paper
-proves, and it asks it only of *amenable* traces, which is what the paper
-hypothesizes.  `TikuisisWhiteWinterInput` asked for the sequence form at every
-faithful trace, i.e. for the paper's theorem plus a diagonal argument plus
-ingredient 2.  Both extras are now theorems or separate citations.
+form --- one ucp map per finite set and tolerance --- and it asks it only of
+*amenable* traces.  `TikuisisWhiteWinterInput` asks for the sequence form at
+every faithful trace, so it contains a diagonal argument and ingredient 2 as
+well.  Both extras are now theorems.
 
 **The converse is unconditional.**  `isAmenableTrace_of_isQuasidiagonalTrace`
 proves that a quasidiagonal trace is amenable --- the `2`-norm defect is
@@ -57,10 +55,10 @@ through: the Kirchberg--Rørdam structure theory of the corona
 cone picture; Voiculescu's theorem; `KK`-theory, the Rosenberg--Schochet
 universal coefficient theorem, and the Dadarlat--Eilers stable uniqueness
 result, which is where the UCT hypothesis is consumed; and the tracial
-machinery of Ozawa--Rørdam--Sato.  Of that list, `KK`-theory, the UCT and
-order-zero maps have no definition in mathlib or here --- which is also why
-the `UCT` predicate enters every statement below as an uninterpreted
-parameter.  The honest formalization is the reduction, not the theorem.
+machinery of Ozawa--Rørdam--Sato.  The `UCT` predicate enters every statement
+below as a parameter; `Analysis.TikuisisWhiteWinterDerivation` puts the
+repository's definition of the UCT in its place (`uctExists`).  What is
+formalized is the reduction, not the theorem.
 
 What *is* proved unconditionally, and is a genuine instance of ingredient 3,
 is the scalar case: `Quasidiagonal.isQuasidiagonalTrace_complex`
@@ -121,7 +119,8 @@ structure AmenableTraceModel (τ : A → ℂ) where
     Tendsto (fun n ↦ ‖τ a - normTrace (space n) (map n a)‖) atTop (nhds 0)
 
 /-- `τ` is an amenable trace: models in the sense of `AmenableTraceModel`
-exist.  This is the hypothesis of Tikuisis--White--Winter's Theorem A. -/
+exist.  Through this property nuclearity enters the proof of
+Tikuisis--White--Winter's Theorem A. -/
 def IsAmenableTrace (τ : A → ℂ) : Prop :=
   Nonempty (AmenableTraceModel τ)
 
@@ -169,37 +168,46 @@ open ReducedGroupCStarTrace
 
 noncomputable section
 
-/-! ## Ingredient 2: every trace on a nuclear algebra is amenable -/
+/-! ## Ingredient 2: every faithful trace on a separable nuclear algebra is amenable -/
 
-/-- **Nuclear ⟹ every trace is amenable, as a typed input.**
+/-- **Separable and nuclear ⟹ every faithful trace is amenable, as a typed input.**
 
 For a nuclear C⋆-algebra the identity factors approximately through matrix
-algebras by unital completely positive maps, and the resulting maps are
-approximately multiplicative in the `2`-norm of any trace; that a trace on a
-nuclear algebra is amenable in the sense of `Quasidiagonal.IsAmenableTrace` is
-due to Connes and Haagerup by way of Choi--Effros (see Brown--Ozawa,
-Theorem 6.2.7).
+algebras by unital completely positive maps, and Connes' trick turns them into
+maps that are approximately multiplicative in the normalized `2`-norm.  That a
+trace on a nuclear algebra is amenable in the sense of
+`Quasidiagonal.IsAmenableTrace` is due to Connes and Haagerup by way of
+Choi--Effros; amenable traces go back to Connes and Kirchberg (see
+N. P. Brown, *Invariant means and finite representation theory of
+C⋆-algebras*, Mem. Amer. Math. Soc. **184** (2006), no. 865, Theorem 4.2.1).
+
+**Separability is needed.**  `Quasidiagonal.IsAmenableTrace` asks for a
+*sequence* of matrix models.  If the trace is faithful, such a sequence embeds
+the algebra into a set of at most continuum many elements, so larger nuclear
+algebras have none.  Without separability this input would be false, and
+everything deduced from it would be empty.
 
 It is a **separate citation from Tikuisis--White--Winter**, and separating it
 is the point: `TikuisisWhiteWinterInput` bundled the two, so a reader could
-not see that the amenability of the trace --- which is where nuclearity is
-used --- is not part of the Annals paper's own theorem.
+not see that the amenability of the trace is an older theorem.
 
-No inhabitant is constructed here.  The repository's own completely positive
+No inhabitant is constructed here; `nuclearAmenableTraceInput` in
+`NonMFNotes.Full.TWWSchafhauser.EmbeddingNuclearInput` is one.
+The repository's own completely positive
 approximation property (`CStarExactness.IsNuclearCStarAlgebra`) is the
 hypothesis, which is the form the Følner construction of
 `Analysis.LanceNuclearAmenable` produces. -/
 structure NuclearAmenableTraceInput : Prop where
-  /-- Every faithful trace on a nuclear C⋆-algebra is an amenable trace. -/
+  /-- Every faithful trace on a separable nuclear C⋆-algebra is an amenable trace. -/
   amenableTrace : ∀ (A : Type u) (_ : CStarAlgebra A),
-    CStarExactness.IsNuclearCStarAlgebra A →
-      ∀ τ : FaithfulTracialState A,
-        Quasidiagonal.IsAmenableTrace (fun a : A ↦ τ a)
+    TopologicalSpace.SeparableSpace A →
+      CStarExactness.IsNuclearCStarAlgebra A →
+        ∀ τ : FaithfulTracialState A,
+          Quasidiagonal.IsAmenableTrace (fun a : A ↦ τ a)
 
-/-! ## Ingredient 3: the Annals theorem itself -/
+/-! ## Ingredient 3: the core of the Annals theorem -/
 
-/-- **Tikuisis--White--Winter, Theorem A, as a typed input --- the actual
-statement.**
+/-- **The core of Tikuisis--White--Winter, Theorem A, as a typed input.**
 
 A faithful **amenable** trace on a separable nuclear C⋆-algebra satisfying the
 UCT is **locally** quasidiagonal.
@@ -207,9 +215,9 @@ UCT is **locally** quasidiagonal.
 Two differences from `TikuisisWhiteWinterInput`, both of which make this the
 weaker assumption:
 
-* it hypothesizes `IsAmenableTrace`, as the paper does, rather than deriving
-  it from nuclearity inside the input (that is ingredient 2, a separate
-  theorem by separate authors);
+* it hypothesizes `IsAmenableTrace` rather than deriving it from nuclearity
+  inside the input (that is ingredient 2, a separate theorem by separate
+  authors);
 * it concludes `IsLocallyQuasidiagonalTrace`, the finite-set/`ε` form the
   paper proves, rather than the sequence form, which needs a diagonal argument
   over a countable dense set (that is ingredient 4, proved in
@@ -236,7 +244,7 @@ structure TikuisisWhiteWinterCoreInput (UCT : Type u → Prop) : Prop where
 /-- **The conclusion of `TikuisisWhiteWinterInput`, from the two finer inputs
 and one proof.**
 
-Given the Connes--Haagerup input and the Annals theorem in its own form, a
+Given the Connes--Haagerup input and the core of the Annals theorem, a
 faithful trace on a separable nuclear UCT C⋆-algebra is quasidiagonal in the
 sequence sense.  The step that is *not* a citation is the last one: the
 diagonal argument of
@@ -258,12 +266,12 @@ theorem isQuasidiagonalTrace_of_core {UCT : Type u → Prop}
     Quasidiagonal.IsQuasidiagonalTrace (fun a : A ↦ τ a) :=
   Quasidiagonal.isQuasidiagonalTrace_of_isLocallyQuasidiagonalTrace hsep
     (core.locallyQuasidiagonal A inferInstance hsep hnuc huct τ
-      (connes.amenableTrace A inferInstance hnuc τ))
+      (connes.amenableTrace A inferInstance hsep hnuc τ))
 
 /-- **`INT.11`, group by group, over the finer inputs.**
 
 Every countable amenable group is operator-MF, granting: Connes--Haagerup,
-the Annals theorem in its own form, Lance's nuclearity theorem and Tu's UCT.
+the core of the Annals theorem, Lance's nuclearity theorem and Tu's UCT.
 This is `isOperatorMF_of_isAmenable_of_tww` with its third input replaced by
 the two ingredients it bundles, with the diagonal argument moved out of the
 citation and into the proof, and with the ucp binder discharged by
@@ -307,11 +315,9 @@ literature-quarantine gate an object to name.
 
 **Roster obligation.**  This is a corpus-defined `Prop` whose content is a
 theorem the repository does not prove, so it belongs on `literaturePackages`
-in `scripts/Audit.lean`, together with `TikuisisWhiteWinterCoreInput` and
-`NuclearAmenableTraceInput`.  That edit is *not* made here, because
-`scripts/Audit.lean` is a shared file and the three names do not exist in any
-compiled tree yet; it is recorded in `notes/TWW_REDUCTION_WAVE.md` as the
-first thing to do once these modules build. -/
+in `scripts/Audit.lean`, together with `TikuisisWhiteWinterCoreInput`.
+`NuclearAmenableTraceInput` does not belong there: it is proved in
+`NonMFNotes.Full.TWWSchafhauser.EmbeddingNuclearInput`. -/
 def TikuisisWhiteWinterStatement (UCT : Type u → Prop) : Prop :=
   ∀ (A : Type u) (_ : CStarAlgebra A),
     TopologicalSpace.SeparableSpace A →
@@ -329,8 +335,8 @@ theorem tikuisisWhiteWinterStatement_iff_input (UCT : Type u → Prop) :
 /-- **The theorem follows from the two finer inputs.**  This is
 `isQuasidiagonalTrace_of_core` read as a statement about the named
 proposition, and it is the precise sense in which this file "takes the
-citation apart": granting Connes--Haagerup and the Annals theorem *in its own
-form*, the packaged statement is a consequence rather than an assumption.
+citation apart": granting Connes--Haagerup and the core of the Annals theorem,
+the packaged statement is a consequence rather than an assumption.
 
 It is **not** a proof of `TikuisisWhiteWinterStatement`; it is a proof of an
 implication whose antecedent contains the irreducible ingredient.  Nothing in
@@ -344,15 +350,11 @@ theorem tikuisisWhiteWinterStatement_of_core {UCT : Type u → Prop}
 
 /-! ## What the two inputs are equivalent to -/
 
-/-- **The two finer inputs together give the packaged one, pointwise.**  The
-converse direction --- that `TikuisisWhiteWinterInput` gives the core input
---- is *false* as stated, because the core input's conclusion is the local
-form at amenable traces and the packaged one says nothing about traces that
-are not known to be faithful-on-a-nuclear-algebra.  What is true, and is the
-useful direction, is that a reader who has granted the packaged input has
-granted everything the finer pair grants; that is exactly
-`isQuasidiagonalTrace_of_core` compared with
-`TikuisisWhiteWinterInput.quasidiagonalTrace`.
+/-- **The packaged input at one algebra.**  This is the field of
+`TikuisisWhiteWinterInput`, to be compared with `isQuasidiagonalTrace_of_core`,
+which draws the same conclusion from the two finer inputs.  The packaged input
+also gives the core input, since a quasidiagonal trace is locally
+quasidiagonal (take a late term of the sequence); this is not proved here.
 
 Recorded as a theorem about one algebra at a time, again to stay out of the
 discharge fixpoint. -/

@@ -4,7 +4,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Closing Kasparov stabilization, lane `nm-tww-24`: the module `c₀₀(B)`
 
-The corpus statement `HilbertModule.StabilizationInput` has no completeness hypothesis.
+Kasparov's stabilization theorem needs complete modules.
 This file builds the pre-Hilbert module of finitely supported sequences
 
   `c₀₀(B) = {f ∈ H_B | f i = 0 for all large i}`,

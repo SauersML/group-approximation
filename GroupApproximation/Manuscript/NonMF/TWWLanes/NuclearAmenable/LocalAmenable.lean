@@ -4,7 +4,7 @@ import GroupApproximation.Meta.AxiomGuard
 /-!
 # Lane nm-tww-13, part 1: amenable traces in local form, and the diagonal argument
 
-`QuasidiagonalMF.NuclearAmenableTraceInput` (Analysis/TikuisisWhiteWinterCore.lean:192)
+`QuasidiagonalMF.NuclearAmenableTraceInput` (`Analysis/TikuisisWhiteWinterCore.lean`)
 concludes `Quasidiagonal.IsAmenableTrace`, the **sequence** form: one sequence of ucp
 matrix models `φₙ`, with Hilbert--Schmidt multiplicative defects and trace defects
 tending to zero at **every** pair of elements.  Connes' trick (Brown--Ozawa,

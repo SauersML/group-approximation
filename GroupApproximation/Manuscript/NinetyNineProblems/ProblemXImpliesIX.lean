@@ -30,11 +30,15 @@ and every literature input in its binders.
 Let `A` be separable and nuclear with a faithful tracial state `τ`.
 
 1. **`τ` is an amenable trace.**  Nuclearity factors the identity approximately
-   through matrix algebras by unital completely positive maps, and those maps
-   are approximately multiplicative in the `2`-norm of any trace.  Connes and
-   Haagerup by way of Choi--Effros; Brown--Ozawa, *C⋆-algebras and
-   Finite-Dimensional Approximations*, Theorem 6.2.7.  **Cited**, as the binder
-   `QuasidiagonalMF.NuclearAmenableTraceInput`.
+   through matrix algebras by unital completely positive maps, and Connes'
+   trick turns them into maps that are approximately multiplicative in the
+   normalized `2`-norm.  Connes and Haagerup by way of Choi--Effros; amenable
+   traces go back to Connes and Kirchberg; N. P. Brown, *Invariant means and finite
+   representation theory of C⋆-algebras*, Mem. Amer. Math. Soc. **184** (2006),
+   no. 865, Theorem 4.2.1.  Separability of `A` is used, because amenability
+   asks for one sequence of models.  **Cited** here, as the binder
+   `QuasidiagonalMF.NuclearAmenableTraceInput`; proved in
+   `NonMFNotes.Full.TWWSchafhauser.EmbeddingNuclearInput`.
 2. **`τ` is a quasidiagonal trace.**  This is Problem X(1), the binder `hX`.
 3. **`A` is MF.**  A faithful quasidiagonal trace makes the corona
    homomorphism of its own models injective.  **Proved below**, unconditionally
@@ -196,7 +200,7 @@ theorem isNFAlgebra_of_faithfulTracialState_of_problemX1Statement
     (hnuc : CStarExactness.IsNuclearCStarAlgebra A)
     (τ : FaithfulTracialState A) : IsNFAlgebra A := by
   have hamen : Quasidiagonal.IsAmenableTrace (fun a : A ↦ τ a) :=
-    connes.amenableTrace A inferInstance hnuc τ
+    connes.amenableTrace A inferInstance hsep hnuc τ
   have hqd : Quasidiagonal.IsQuasidiagonalTrace (fun a : A ↦ τ a) :=
     hX A τ.toTracialState hamen
   exact Manuscript.NonMF.PriorWork.blackadarKirchberg_isNFAlgebra_of_isNuclear_of_isMFAlgebra
@@ -211,9 +215,10 @@ the contractivity of unital completely positive matrix maps that it consumes is
 a theorem of this repository.
 
 The hypotheses of Problem IX(1) are used unevenly, which is worth seeing:
-nuclearity is used twice --- once to make the trace amenable and once for the
-Blackadar--Kirchberg converse --- while separability is used only at the end,
-where `IsMFAlgebra` and `IsNFAlgebra` both carry it. -/
+nuclearity is used twice, once to make the trace amenable and once for the
+Blackadar--Kirchberg converse, and so is separability, once for the amenable
+trace and once at the end, where `IsMFAlgebra` and `IsNFAlgebra` both carry
+it. -/
 theorem problemIX1Statement_of_problemX1Statement
     (connes : QuasidiagonalMF.NuclearAmenableTraceInput.{u})
     (bk : Manuscript.NonMF.PriorWork.BlackadarKirchbergNFConverseInput.{u})
