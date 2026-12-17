@@ -9,7 +9,8 @@ IFS=, read -ra list <<< "$modes"
 i=0
 for m in "${list[@]}"; do
   start=R; [[ $m == *0 ]] && start=0
-  "$OUT/one-level" "${m%0}" $((seed + i * 1000000)) "$secs" "$s" "$blocks" "$start" > "$OUT/$i-$m.txt" 2>&1 &
+  size=$s; [[ $m == gap ]] && size=40  # R must be much larger than the 20 steps between two orders
+  "$OUT/one-level" "${m%0}" $((seed + i * 1000000)) "$secs" "$size" "$blocks" "$start" > "$OUT/$i-$m.txt" 2>&1 &
   i=$((i + 1))
 done
 wait

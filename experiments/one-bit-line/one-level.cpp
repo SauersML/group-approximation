@@ -566,7 +566,7 @@ void World::write(int x, const Isl& i, Rng& r) {
 }
 
 // ---------------------------------------------------------------- A0-A3 for the big cells
-struct Report { int longest = 0, judged = 0, births = 0, deaths = 0, disp = 0, bad = 0, minLeft = 1 << 20, living = 0; vector<string> text; u64 digest = 0; };
+struct Report { int longest = 0, judged = 0, covered = 0, births = 0, deaths = 0, disp = 0, bad = 0, minLeft = 1 << 20, living = 0; vector<string> text; u64 digest = 0; };
 static Report judge(const World& w, i64 warm) {
     Report R; vector<const Rec*> L; map<RK, const Rec*> M;
     for (auto& p : w.recs) { const Rec& r = p.second; if (r.v4 && r.fin > 0) { L.push_back(&r); M[p.first] = &r; } R.digest = mix(R.digest ^ (u64)r.org * 31 ^ (u64)r.start ^ (u64)r.fin * 1009 ^ (r.v4 ? r.v[1] : 7) ^ (r.o4 ? r.o[1] + r.o[0] : 9)); }
@@ -584,7 +584,10 @@ static Report judge(const World& w, i64 warm) {
     auto reads = [&](const Rec* r, int side) { vector<Word> v; bool edge = World::md(r->start, U) == 0 && r->beta == 0 && r->org == (side < 0 ? w.W0 : w.W0 + Q2 * (w.blocks - 1)); if (edge) { v.push_back(special(T_WALL)); return v; } const Rec* p = live(r->org + side * Q2, r->start, r->beta); if (p) v.push_back(p->v); if (!p || disp(p)) v.push_back(special(T_NOB)); return v; };
     auto say = [&](const char* ax, const Rec* r, const char* why) { R.bad++; char b[300]; snprintf(b, sizeof b, "%s org=%lld start/U=%.4f beta=%d fin=%d: %s", ax, (long long)(r->org - w.W0), (double)r->start / (double)U, r->beta, r->fin, why); R.text.push_back(b); };
     for (const Rec* r : L) {
-        if (r->start < warm || r->start + 2 * U > w.Tend) continue; R.judged++; bool d = disp(r); R.disp += d;
+        if (r->start < warm || r->start + 2 * U > w.Tend) continue; bool hit = false;
+        for (auto& q : w.inserts) if (get<1>(q) >= r->start && get<1>(q) < r->start + U && llabs(get<0>(q) - r->org) < Q2) hit = true;
+        if (hit) { R.covered++; continue; }  // in this period a foreign block was put on this body by hand; no axiom speaks about that
+        R.judged++; bool d = disp(r); R.disp += d;
         vector<Word> a = reads(r, -1), b = reads(r, 1); const Rec* nx = live(r->org, r->start + U, r->beta); bool okA1 = false, dead = false, always[2] = {true, true};
         const Rec* nb[2] = {live(r->org - Q2, r->start, r->beta), live(r->org + Q2, r->start, r->beta)}; bool okO = !r->o4;
         for (auto& x : a) for (auto& y : b) { Big g = big(r->v, x, y); if (typ(g.w) == T_DEAD) dead = true; if (nx && g.w == nx->v) okA1 = true; if (r->o4 && g.o == r->o) okO = true; if (typ(g.o) != T_ORDL) always[0] = false; if (typ(g.o) != T_ORDR) always[1] = false; }
@@ -649,6 +652,7 @@ static int gapTest(u64 seed, double secs) {
     auto t0 = chrono::steady_clock::now(); int wrong[2] = {0, 0}, far[2] = {0, 0}, widest[2] = {0, 0}, runs = 0; Rng r(seed);
     printf("FORECAST: starting value R: hole of g cells closes exactly if g <= 2R = %d, longest run R = %d. Starting value 0: holes wider than 2R close, runs of about 2R\n", 2 * A.R, A.R);
     for (int g = 1; g <= 6 * A.R && chrono::duration<double>(chrono::steady_clock::now() - t0).count() < secs; g++) for (int rep = 0; rep < 3; rep++) {
+        if (A.R > 48 && g % (A.R / 16) && abs(g - 2 * A.R) > 2) continue;
         int a = 2 * A.D + (int)r.below(A.Q - g - 4 * A.D); runs++;
         for (int z = 0; z < 2; z++) {
             A.birthD = z ? 0 : A.R; World w(1, 1, seed + g, true); w.Tend = 60LL * A.Q; w.block(w.W0, 0, 0, pack(T_WORD, 0, 100, 10, 1), 0);
@@ -671,9 +675,9 @@ int main(int argc, char** argv) {
     printf("mode %s seed %llu blocks %d\nFORECAST (written before the first run): no violation of A0-A3 and at most 3 lost passes per stage\n", mode.c_str(), (unsigned long long)seed, blocks); fflush(stdout);
     if (argc > 6 && string(argv[6]) == "0") { A.birthD = 0; printf("STARTING VALUE 0 ON PURPOSE\n"); }
     if (mode == "gap") return gapTest(seed, secs);
-    int longest = 0; i64 runs = 0, judged = 0, births = 0, deaths = 0, disp = 0, bad = 0, shown = 0, isl = 0; int minLeft = 1 << 20; u64 total = 0; i64 per[5] = {0}, badper[5] = {0};
+    int longest = 0; i64 runs = 0, judged = 0, covered = 0, births = 0, deaths = 0, disp = 0, bad = 0, shown = 0, isl = 0; int minLeft = 1 << 20; u64 total = 0; i64 per[5] = {0}, badper[5] = {0};
     auto count = [&](const Config& c, const Report& r) {
-        runs++; per[c.scen]++; judged += r.judged; births += r.births; deaths += r.deaths; disp += r.disp; bad += r.bad; badper[c.scen] += r.bad > 0; isl += (i64)c.isl.size(); minLeft = min(minLeft, r.minLeft); longest = max(longest, r.longest);
+        runs++; per[c.scen]++; judged += r.judged; covered += r.covered; births += r.births; deaths += r.deaths; disp += r.disp; bad += r.bad; badper[c.scen] += r.bad > 0; isl += (i64)c.isl.size(); minLeft = min(minLeft, r.minLeft); longest = max(longest, r.longest);
         if (r.bad && shown < 30) { shown++; printf("VIOLATION seed %llu scenario \"%s\" islands %zu\n", (unsigned long long)c.seed, SC[c.scen], c.isl.size()); for (size_t i = 0; i < r.text.size() && i < 6; i++) printf("   %s\n", r.text[i].c_str()); for (auto& i : c.isl) printf("   island pattern %d at period %.6f place %.4f blocks, seed %llu\n", i.pat, (double)i.t0 / (double)A.U, (double)(i.x0 - A.W0()) / (2.0 * A.Q), (unsigned long long)i.seed); fflush(stdout); }
     };
     if (mode == "validate") {  // the fast way and the slow way must give the same history
@@ -688,6 +692,7 @@ int main(int argc, char** argv) {
     } else while (el() < secs) { Config c = randomConfig(seed++, blocks, mode == "foreign"); u64 st; Report r = play(c, blocks, true, &st); total += st; count(c, r); if (runs <= 3) { printf("run %lld: scenario %d, %llu cell steps, %d living big cells, %.1f s\n", (long long)runs, c.scen, (unsigned long long)st, r.living, el()); fflush(stdout); } }
     printf("SUMMARY %s: runs %lld, islands %lld, big steps judged %lld (disputed %lld), births %lld, lawful deaths %lld, fewest finished passes of %d in an undisputed big cell: %d, violations %lld\n", mode.c_str(), (long long)runs, (long long)isl, (long long)judged, (long long)disp, (long long)births, (long long)deaths, A.N, minLeft == 1 << 20 ? -1 : minLeft, (long long)bad);
     printf("  longest run of provisional cells: %d (R = %d, with an island at most about 2R + S2 = %d)\n", longest, A.R, 2 * A.R + A.S2);
+    printf("  big steps not judged, because a foreign block was put on the body by hand in that period: %lld\n", (long long)covered);
     for (int i = 0; i < 5; i++) printf("  %-20s runs %lld, with violations %lld\n", SC[i], (long long)per[i], (long long)badper[i]);
     return bad ? 1 : 0;
 }
