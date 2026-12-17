@@ -1,20 +1,16 @@
 # Which lanes are built first, one name or pattern in a line. All others come after them. Read again for every build.
 # What closes a proof:
-stroke
 treeable
+ising-spins
 rank
 treeable-*
+stroke
 berg-ae
-kharl-tww
-# Read already, only the build with single imports is missing:
-ising-walls
-ising-contours
-ising-typical
-single-imports
-# The frames, on which many files stand, and the two large lanes of the Ising model:
+# The frames, on which many files stand, and the large lane of the Ising model:
 *-frame
-ising-spins
 ising-t2
+ising-*
+single-imports
 audit-*
 loops-*
 taut-*
