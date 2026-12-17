@@ -147,11 +147,11 @@ theorem add_sum_le_gf {I I' : Set ℕ} (hI : I ⊆ I') (S : Finset ℕ) (hS : �
     exact (ev_cw {k} j).1 h2
   have h2 : ∑' s : List J, (if s ∈ S.image cw then pw (w / 65) s else 0) =
       ENNReal.ofReal (∑ j ∈ S, (w / 65) ^ (4 * len j + 4)) := by
-    rw [tsum_eq_sum (s := S.image cw) fun s hs => if_neg hs,
+    rw [tsum_eq_sum (s := S.image cw) fun s hs => ite_eq_right hs,
       sum_image fun a _ b _ h => hcw a b h,
       ENNReal.ofReal_sum_of_nonneg fun j _ => pow_nonneg hθ _]
     refine sum_congr rfl fun j hj => ?_
-    rw [if_pos (mem_image_of_mem cw hj), pw, cw_length, ENNReal.ofReal_pow hθ]
+    rw [ite_eq_left (mem_image_of_mem cw hj), pw, cw_length, ENNReal.ofReal_pow hθ]
   rw [← ENNReal.ofReal_le_ofReal_iff (hg I'),
     ENNReal.ofReal_add (hg I) (sum_nonneg fun j _ => pow_nonneg hθ _), ← h2, ← tsum_ev I h0 h1,
     ← tsum_ev I' h0 h1, ← tsum_add]
@@ -161,12 +161,12 @@ theorem add_sum_le_gf {I I' : Set ℕ} (hI : I ⊆ I') (S : Finset ℕ) (hS : �
       intro h5
       obtain ⟨j, hj, rfl⟩ := mem_image.1 h5
       exact (hS j hj).2 ((ev_cw I j).1 h3)
-    rw [if_pos h3, if_neg h4, add_zero, if_pos (ev_mono hI h3)]
-  · rw [if_neg h3, zero_add]
+    rw [ite_eq_left h3, ite_eq_right h4, add_zero, ite_eq_left (ev_mono hI h3)]
+  · rw [ite_eq_right h3, zero_add]
     by_cases h4 : s ∈ S.image cw
     · obtain ⟨j, hj, rfl⟩ := mem_image.1 h4
-      rw [if_pos h4, if_pos ((ev_cw I' j).2 (hS j hj).1)]
-    · rw [if_neg h4]; exact zero_le
+      rw [ite_eq_left h4, ite_eq_left ((ev_cw I' j).2 (hS j hj).1)]
+    · rw [ite_eq_right h4]; exact zero_le
 
 /-! ### The Green function of the free group -/
 
@@ -193,7 +193,7 @@ theorem norm_mk_mul {c p : Fin 32 × Bool} {l : List (Fin 32 × Bool)} {x : FF}
   have h2 : FreeGroup.reduce x.toWord = x.toWord := FreeGroup.isReduced_toWord.reduce_eq
   rw [h1, FreeGroup.norm, FreeGroup.toWord_mk, FreeGroup.reduce.cons, h2, FreeGroup.norm, hx]
   show (if c.1 = p.1 ∧ c.2 = !p.2 then l else c :: p :: l).length = (p :: l).length + 1
-  rw [if_neg h]; rfl
+  rw [ite_eq_right h]; rfl
 
 /-- At most one letter brings the walk closer to `1`. -/
 theorem exists_letter (x : FF) : ∃ j0 : J, ∀ j, j ≠ j0 → x.norm ≤ ((bl j)⁻¹ * x).norm := by
@@ -231,7 +231,7 @@ theorem LF_super {ϑ : ℝ} (h0 : 0 < ϑ) (h1 : ϑ ≤ 1) (x : FF) :
       ϑ ^ x.norm + if j = j0 then ϑ⁻¹ * ϑ ^ x.norm else 0 := by
     intro j
     by_cases hj : j = j0
-    · rw [if_pos hj]
+    · rw [ite_eq_left hj]
       have h2 : x.norm ≤ ((bl j)⁻¹ * x).norm + 1 := by
         have h3 := FreeGroup.norm_mul_le (bl j) ((bl j)⁻¹ * x)
         have h4 := norm_bt_le [j]
@@ -244,12 +244,12 @@ theorem LF_super {ϑ : ℝ} (h0 : 0 < ϑ) (h1 : ϑ ≤ 1) (x : FF) :
       rw [h4]
       have h5 := mul_le_mul_of_nonneg_left h3 hinv.le
       linarith
-    · rw [if_neg hj, add_zero]
+    · rw [ite_eq_right hj, add_zero]
       exact pow_le_pow_of_le_one h0.le h1 (hj0 j hj)
   have h2 : LF.T (fun y => ϑ ^ y.norm) x = ∑ j : J, 1 / 65 * ϑ ^ ((bl j)⁻¹ * x).norm := rfl
   rw [h2, ← mul_sum]
   have h3 := sum_le_sum fun j (_ : j ∈ (univ : Finset J)) => key j
-  rw [sum_add_distrib, sum_const, card_univ, card_J, sum_ite_eq' univ j0, if_pos (mem_univ j0),
+  rw [sum_add_distrib, sum_const, card_univ, card_J, sum_ite_eq' univ j0, ite_eq_left (mem_univ j0),
     nsmul_eq_mul] at h3
   push_cast at h3
   have h4 : (ϑ⁻¹ + 65) / 65 * ϑ ^ x.norm = 1 / 65 * (65 * ϑ ^ x.norm + ϑ⁻¹ * ϑ ^ x.norm) := by ring
@@ -271,8 +271,8 @@ theorem GG_le {θ ϑ q : ℝ} (hθ : 0 ≤ θ) (h0 : 0 < ϑ) (h1 : ϑ ≤ 1) (hq
       rw [h4, mul_div_cancel_left₀ _ (by norm_num : (65 : ℝ) ≠ 0)]
     rw [h3]
     by_cases hx : bt s = x
-    · exact (if_pos hx).trans (if_pos hx).symm
-    · exact (if_neg hx).trans (if_neg hx).symm
+    · exact (ite_eq_left hx).trans (ite_eq_left hx).symm
+    · exact (ite_eq_right hx).trans (ite_eq_right hx).symm
   have h5 : Summable fun n : ℕ => ϑ ^ x.norm * q ^ n :=
     (summable_geometric_of_lt_one hq0 hq).mul_left _
   rw [h2, ← tsum_geometric_of_lt_one hq0 hq, ← tsum_mul_left,
@@ -316,9 +316,9 @@ theorem tsum_cut_le {θ : ℝ} (x : FF) :
   refine tsum_le_tsum fun t => ?_
   obtain ⟨c, hc⟩ : ∃ c : ℝ≥0∞, c = if bt t = x then pw θ t else 0 := ⟨_, rfl⟩
   have h0 : ∀ i ∈ range (t.length + 1), (if i ≤ t.length then c else 0) = c := fun i hi =>
-    if_pos (Nat.le_of_lt_succ (mem_range.1 hi))
+    ite_eq_left (Nat.le_of_lt_succ (mem_range.1 hi))
   have h3 : ∑' i : ℕ, (if i ≤ t.length then c else 0) = ((t.length + 1 : ℕ) : ℝ≥0∞) * c := by
-    rw [tsum_eq_sum (s := range (t.length + 1)) fun i hi => if_neg fun h =>
+    rw [tsum_eq_sum (s := range (t.length + 1)) fun i hi => ite_eq_right fun h =>
       hi (mem_range.2 (Nat.lt_succ_of_le h)), sum_congr rfl h0, sum_const, card_range,
       nsmul_eq_mul]
   rw [← hc, h3, hc]
@@ -348,8 +348,8 @@ theorem tsum_split_le {θ : ℝ} (x : FF) :
           fun s hs => ?_
         have hs' : s ∈ Split x := by
           by_contra h
-          exact hs (if_neg h)
-        rw [if_pos hs']
+          exact hs (ite_eq_right h)
+        rw [ite_eq_left hs']
         obtain ⟨s0, s1, s2, s3, s4, h1, h2, h3, h4, h5⟩ := hs'
         refine ⟨((s4 ++ s0, s4.length), (s1, (s2, s3))), ?_, ?_⟩
         · show (s4 ++ s0).drop s4.length ++ s1 ++ s2 ++ s3 ++ (s4 ++ s0).take s4.length = s
@@ -360,7 +360,7 @@ theorem tsum_split_le {θ : ℝ} (x : FF) :
               (if bt s3 = x then pw θ s3 else 0)))
           have h6 : s4.length ≤ (s4 ++ s0).length := by
             rw [List.length_append]; exact Nat.le_add_right _ _
-          rw [if_pos h2, if_pos h3, if_pos h4, if_pos h5, if_pos h6, h1]
+          rw [ite_eq_left h2, ite_eq_left h3, ite_eq_left h4, ite_eq_left h5, ite_eq_left h6, h1]
           simp only [pw_append]
           refine le_of_eq ?_
           ring
@@ -411,15 +411,15 @@ theorem fine {I I' : Set ℕ} (hI : I ⊆ I') {k : ℕ} (hk : ∀ j ∈ I' \ I, 
   rw [← tsum_ev I h0.le hw, ← tsum_ev I' h0.le hw, ← tsum_add, ← tsum_add]
   refine tsum_le_tsum fun s => ?_
   by_cases h3 : ev I' s = 1
-  · rw [if_pos h3]
+  · rw [ite_eq_left h3]
     by_cases h4 : ev I s = 1
-    · rw [if_pos h4]; exact le_self_add
+    · rw [ite_eq_left h4]; exact le_self_add
     · obtain ⟨j, hj, h5⟩ := exists_split hI h3 h4
       rw [hk j hj] at h5
       rcases h5 with h5 | h5
-      · rw [if_pos h5]; exact le_self_add.trans le_add_self
-      · rw [if_pos h5]; exact le_add_self.trans le_add_self
-  · rw [if_neg h3]; exact zero_le
+      · rw [ite_eq_left h5]; exact le_self_add.trans le_add_self
+      · rw [ite_eq_left h5]; exact le_add_self.trans le_add_self
+  · rw [ite_eq_right h3]; exact zero_le
 
 /-! ### The exchange -/
 

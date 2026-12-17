@@ -71,9 +71,9 @@ theorem sign_val_eq_one_iff {t : Equiv.Perm (Fin 4)} (ht : Equiv.Perm.sign t = 1
     rw [val_cons, Equiv.Perm.sign_mul]
     cases b with
     | true =>
-      rw [cond_true, sign_σ, List.count_cons_self, Nat.even_add_one, ← ih]
+      rw [Bool.cond_true, sign_σ, List.count_cons_self, Nat.even_add_one, ← ih]
       rcases Int.units_eq_one_or (Equiv.Perm.sign (val t l)) with h | h <;> rw [h] <;> decide
-    | false => rw [cond_false, ht, one_mul, List.count_cons_of_ne (by simp), ih]
+    | false => rw [Bool.cond_false, ht, one_mul, List.count_cons_of_ne (by simp), ih]
 
 theorem even_count {t : Equiv.Perm (Fin 4)} (ht : Equiv.Perm.sign t = 1) {l : List Bool}
     (h : val t l = 1) : Even (l.count true) :=
@@ -150,7 +150,7 @@ theorem exists_pattern (l : List Bool) (h1 : Even (l.count true)) (h2 : Even (l.
     have ne2 : ((!x) == x) = false := by cases x <;> rfl
     rw [List.count_cons, List.count_append, List.count_append, List.count_replicate,
       List.count_replicate, List.count_replicate] at e1 e2
-    simp only [beq_self_eq_true, ne1, ne2, if_true, Bool.false_eq_true, if_false] at e1 e2
+    simp only [beq_self_eq_true, ne1, ne2, ite_true, Bool.false_eq_true, ite_false] at e1 e2
     have hsq : ∀ y : Bool, cond y σ τ * cond y σ τ = 1 := by
       intro y; cases y
       · exact τ_mul_self
@@ -431,8 +431,8 @@ theorem ev_f (I : Set ℕ) (k : ℕ) (s : List J) (p : FF) :
           if p = gk k then false :: rd (gk k) p s else rd (gk k) p s)
       rw [inv_one, one_mul, lampI_f]
       split_ifs
-      · rw [val_cons, cond_true]
-      · rw [val_cons, cond_false]
+      · rw [val_cons, Bool.cond_true]
+      · rw [val_cons, Bool.cond_false]
       · rw [one_mul]
     | some a => exact one_mul _
 
@@ -461,10 +461,10 @@ theorem count_false_rd {g : FF} (hg : g ≠ 1) (s : List J) (p : FF) :
         rd g p s).count false = (if p * g⁻¹ = 1 then 1 else 0) + ct (p * g⁻¹) s
       by_cases h1 : p = 1
       · have h2 : ¬ p * g⁻¹ = 1 := fun h => hg (by rw [← mul_inv_eq_one.1 h, h1])
-        rw [if_pos h1, if_neg h2, List.count_cons_of_ne (by simp), ih, zero_add]
+        rw [ite_eq_left h1, ite_eq_right h2, List.count_cons_of_ne (by simp), ih, zero_add]
       · by_cases h2 : p = g
-        · rw [if_neg h1, if_pos h2, if_pos (mul_inv_eq_one.2 h2), List.count_cons_self, ih, add_comm]
-        · rw [if_neg h1, if_neg h2, if_neg fun h => h2 (mul_inv_eq_one.1 h), ih, zero_add]
+        · rw [ite_eq_right h1, ite_eq_left h2, ite_eq_left (mul_inv_eq_one.2 h2), List.count_cons_self, ih, add_comm]
+        · rw [ite_eq_right h1, ite_eq_right h2, ite_eq_right fun h => h2 (mul_inv_eq_one.1 h), ih, zero_add]
     | some a =>
       have h := ih ((bl (some a))⁻¹ * p)
       rw [mul_assoc] at h
@@ -551,11 +551,11 @@ theorem exists_split {I I' : Set ℕ} (hI : I ⊆ I') {s : List J} (h' : ev I' s
     by_contra! h1
     exact h (ext' (fun k p => by rw [ev_f, h1, one_f]) (by rw [ev_b, hb, one_b]))
   have h1 : tI I k ≠ tI I' k := fun h2 => hkp (by rw [h2]; exact hf k p)
-  have h2 : k ∉ I := fun h3 => h1 (by unfold tI; rw [if_pos h3, if_pos (hI h3)])
+  have h2 : k ∉ I := fun h3 => h1 (by unfold tI; rw [ite_eq_left h3, ite_eq_left (hI h3)])
   have h3 : k ∈ I' := by
     by_contra h4
-    exact h1 (by unfold tI; rw [if_neg h2, if_neg h4])
-  have h4 : tI I k = τ := by unfold tI; rw [if_neg h2]
+    exact h1 (by unfold tI; rw [ite_eq_right h2, ite_eq_right h4])
+  have h4 : tI I k = τ := by unfold tI; rw [ite_eq_right h2]
   rw [h4] at hkp
   have heven : ∀ q, Even (ct q s) := by
     intro q
@@ -585,7 +585,7 @@ theorem ev_mono {I I' : Set ℕ} (hI : I ⊆ I') {s : List J} (h : ev I s = 1) :
   refine ext' (fun k p => ?_) (by rw [ev_b, hb, one_b])
   rw [ev_f, one_f]
   by_cases h1 : k ∈ I'
-  · have h2 : tI I' k = 1 := by unfold tI; rw [if_pos h1]
+  · have h2 : tI I' k = 1 := by unfold tI; rw [ite_eq_left h1]
     have h3 : ∀ l : List Bool, val 1 l = σ ^ l.count true := by
       intro l
       induction l with
@@ -593,12 +593,12 @@ theorem ev_mono {I I' : Set ℕ} (hI : I ⊆ I') {s : List J} (h : ev I s = 1) :
       | cons b l ih =>
         rw [val_cons, ih]
         cases b with
-        | true => rw [cond_true, List.count_cons_self, pow_succ']
-        | false => rw [cond_false, one_mul, List.count_cons_of_ne (by simp)]
+        | true => rw [Bool.cond_true, List.count_cons_self, pow_succ']
+        | false => rw [Bool.cond_false, one_mul, List.count_cons_of_ne (by simp)]
     rw [h2, h3]
     exact pow_even σ_mul_self (even_count (sign_tI I k) (hf k p))
   · have h2 : tI I' k = tI I k := by
-      unfold tI; rw [if_neg h1, if_neg fun h3 => h1 (hI h3)]
+      unfold tI; rw [ite_eq_right h1, ite_eq_right fun h3 => h1 (hI h3)]
     rw [h2, hf]
 
 /-! ### One word for every relation -/
@@ -650,8 +650,8 @@ theorem ev_cw (I : Set ℕ) (k : ℕ) : ev I (cw k) = 1 ↔ k ∈ I := by
   · intro h
     by_contra hk
     have h1 : (u * u).f k (gk k) = 1 := by rw [h, one_f]
-    have h2 : tI I k = τ := by unfold tI; rw [if_neg hk]
-    rw [uuf, uf, inv_mul_cancel, lampI_f, lampI_f, if_neg (gk_ne_one k), if_pos rfl, if_pos rfl,
+    have h2 : tI I k = τ := by unfold tI; rw [ite_eq_right hk]
+    rw [uuf, uf, inv_mul_cancel, lampI_f, lampI_f, ite_eq_right (gk_ne_one k), ite_eq_left rfl, ite_eq_left rfl,
       h2] at h1
     exact τσ_mul_self_ne h1
   · intro hk
@@ -660,15 +660,15 @@ theorem ev_cw (I : Set ℕ) (k : ℕ) : ev I (cw k) = 1 ↔ k ∈ I := by
     rw [uuf, uf, one_f]
     by_cases h1 : p = 1
     · have h2 : (lampI I).f j ((gk k)⁻¹ * p) = 1 := by
-        rw [h1, mul_one, lampI_f, if_neg hg2, if_neg (hg1 j)]
+        rw [h1, mul_one, lampI_f, ite_eq_right hg2, ite_eq_right (hg1 j)]
       rw [h2, mul_one, hsq]
     · by_cases h3 : p = gk j
       · by_cases h4 : j = k
         · have h5 : (lampI I).f j p = 1 := by
-            rw [lampI_f, if_neg h1, if_pos h3, h4]; unfold tI; rw [if_pos hk]
+            rw [lampI_f, ite_eq_right h1, ite_eq_left h3, h4]; unfold tI; rw [ite_eq_left hk]
           rw [h5, one_mul, hsq]
         · have h2 : (lampI I).f j ((gk k)⁻¹ * p) = 1 := by
-            rw [lampI_f, if_neg, if_neg]
+            rw [lampI_f, ite_eq_right, ite_eq_right]
             · intro h5
               rw [h3] at h5
               exact inv_ne_one.2 (gk_ne_one k) (mul_eq_right.1 h5)
@@ -676,7 +676,7 @@ theorem ev_cw (I : Set ℕ) (k : ℕ) : ev I (cw k) = 1 ↔ k ∈ I := by
               rw [h3, inv_mul_eq_one] at h5
               exact h4 (gk_injective h5).symm
           rw [h2, mul_one, hsq]
-      · have h5 : (lampI I).f j p = 1 := by rw [lampI_f, if_neg h1, if_neg h3]
+      · have h5 : (lampI I).f j p = 1 := by rw [lampI_f, ite_eq_right h1, ite_eq_right h3]
         rw [h5, one_mul, hsq]
 
 end EverySpectralRadius

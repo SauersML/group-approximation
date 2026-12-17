@@ -91,7 +91,7 @@ theorem takenBelow_subset (k : ℕ) : takenBelow Φ k₀ r k ⊆ taken Φ k₀ r
 theorem mem_taken {k : ℕ} (hk : k₀ ≤ k) (h : Φ (insert k (takenBelow Φ k₀ r k)) ≤ r) :
     k ∈ taken Φ k₀ r := by
   show k ∈ takenBelow Φ k₀ r (k + 1)
-  rw [takenBelow_succ, if_pos ⟨hk, h⟩]
+  rw [takenBelow_succ, ite_eq_left ⟨hk, h⟩]
   exact Set.mem_insert k _
 
 /-- **The interval lemma.** Let `Φ` be a monotone real function of a set of natural numbers. Suppose

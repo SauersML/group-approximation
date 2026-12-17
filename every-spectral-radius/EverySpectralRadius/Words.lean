@@ -55,7 +55,7 @@ theorem tsum_length (L : Law G) {z : ℝ} (hz : 0 ≤ z) (n : ℕ) (x : G) :
       · have hx' : ¬ (1 : G) = x := fun h => hx h.symm
         simp [hx', dirac_of_ne hx]
     · intro s hs
-      rw [if_neg]
+      rw [ite_eq_right]
       rintro ⟨h, _⟩
       exact hs (List.length_eq_zero_iff.1 h)
   | succ n ih =>
@@ -64,7 +64,7 @@ theorem tsum_length (L : Law G) {z : ℝ} (hz : 0 ≤ z) (n : ℕ) (x : G) :
         Set.range fun p : L.ι × List L.ι => p.1 :: p.2 := by
       intro s hs
       cases s with
-      | nil => exact (hs (if_neg fun h => absurd h.1 (by simp))).elim
+      | nil => exact (hs (ite_eq_right fun h => absurd h.1 (by simp))).elim
       | cons j s => exact ⟨(j, s), rfl⟩
     have h5 : ∀ j ∈ (univ : Finset L.ι),
         0 ≤ z ^ (n + 1) * (L.w j * L.prob n ((L.g j)⁻¹ * x)) := fun j _ =>
@@ -80,8 +80,8 @@ theorem tsum_length (L : Law G) {z : ℝ} (hz : 0 ≤ z) (n : ℕ) (x : G) :
           (s.length = n ∧ (s.map L.g).prod = (L.g j)⁻¹ * x) := by
         rw [List.length_cons, Nat.succ_inj, List.map_cons, List.prod_cons, eq_inv_mul_iff_mul_eq]
       by_cases h4 : s.length = n ∧ (s.map L.g).prod = (L.g j)⁻¹ * x
-      · rw [if_pos h4, if_pos (h3.2 h4), lw_cons L hz]
-      · rw [if_neg h4, if_neg fun h => h4 (h3.1 h), mul_zero]
+      · rw [ite_eq_left h4, ite_eq_left (h3.2 h4), lw_cons L hz]
+      · rw [ite_eq_right h4, ite_eq_right fun h => h4 (h3.1 h), mul_zero]
     calc ∑' s : List L.ι, (if (j :: s).length = n + 1 ∧ ((j :: s).map L.g).prod = x then
           lw L z (j :: s) else 0) = ∑' s : List L.ι, ENNReal.ofReal (z * L.w j) *
           (if s.length = n ∧ (s.map L.g).prod = (L.g j)⁻¹ * x then lw L z s else 0) :=
@@ -99,7 +99,7 @@ theorem tsum_words (L : Law G) {z : ℝ} (hz : 0 ≤ z) (x : G) :
       ∑' n, ENNReal.ofReal (z ^ n * L.prob n x) := by
   rw [← tsum_congr fun n => tsum_length L hz n x, tsum_comm]
   refine tsum_congr fun s => ?_
-  rw [tsum_eq_single s.length fun n hn => if_neg fun h => hn h.1.symm]
+  rw [tsum_eq_single s.length fun n hn => ite_eq_right fun h => hn h.1.symm]
   simp
 
 open Classical in
@@ -128,7 +128,7 @@ theorem prob_mono {H : Type*} [Group H] {ι : Type} [Fintype ι] {w : ι → ℝ
   rw [← ENNReal.ofReal_le_ofReal_iff ((Law.mk ι w g' hw hs).prob_nonneg n 1), ← h1, ← h2]
   refine tsum_le_tsum fun s => ?_
   by_cases h3 : s.length = n ∧ (s.map g).prod = 1
-  · exact (le_of_eq (if_pos h3)).trans (le_of_eq (if_pos ⟨h3.1, h s h3.1 h3.2⟩).symm)
-  · exact (le_of_eq (if_neg h3)).trans zero_le
+  · exact (le_of_eq (ite_eq_left h3)).trans (le_of_eq (ite_eq_left ⟨h3.1, h s h3.1 h3.2⟩).symm)
+  · exact (le_of_eq (ite_eq_right h3)).trans zero_le
 
 end EverySpectralRadius

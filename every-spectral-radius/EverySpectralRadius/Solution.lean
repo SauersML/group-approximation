@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import EverySpectralRadius.FreeProductRadius
 public import EverySpectralRadius.Interval
 public import EverySpectralRadius.Spread
 public import Mathlib
@@ -16,7 +17,8 @@ The statements are those of `EverySpectralRadius/Challenge.lean`, and the defini
 
 * `Walk.lean`, `Quad.lean`, `Generating.lean`, `Rad.lean`: random walks and their radius.
 * `TwoDoors.lean`, `FreeProduct.lean`, `Door.lean`, `Converse.lean`, `Cert.lean`: the radius of a walk on a
-  free product. `FreeProductRadius.lean` puts this into one formula, which is not used in the proof.
+  free product. `FreeProductRadius.lean` puts this into one formula, for use elsewhere; the proof of the four
+  theorems does not need it.
 * `Big.lean`, `Words.lean`, `Second.lean`, `Gain.lean`: the family of groups, and how much one relation adds.
 * `IntervalLemma.lean`, `Greedy.lean`: the radii of the family fill an interval.
 * `Spread.lean`: from an interval to all numbers in `(0,1]`, by standing still and by powers.

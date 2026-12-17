@@ -63,9 +63,10 @@ Write `p_n` for the probability of being back after `n` steps, and `U(w) = Σ p_
 5. **From an interval to everything.** If the walk stands still with probability `p`, then `ρ` becomes `(1 − p)ρ + p`. This
    gives all numbers between `r₀` and 1. If `j` independent walks run on `Gʲ`, then `ρ` becomes `ρʲ`. This gives all numbers
    between 0 and 1.
-6. **From weights to sets of generators.** So far the steps have rational weights; Lemma C replaces them by a set of
-   generators, of the same size for all `H_I`, which gives theorem 3. This size can be multiplied by any `j`, and for large
-   `j` the resulting intervals of numbers `|S|ρ` overlap, which gives theorem 4.
+6. **From weights to sets of generators.** So far the steps have rational weights. Lemma C replaces them by a set of 465920
+   generators for every `H_I`, and new commuting generators of order 2 lead to every larger number; this gives theorem 3. One
+   can also have `465920 · j` generators for any `j`, and for large `j` the intervals of numbers `|S|ρ` overlap; this gives
+   theorem 4.
 
 ## What this builds on
 

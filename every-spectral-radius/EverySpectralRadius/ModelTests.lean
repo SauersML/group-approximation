@@ -74,7 +74,7 @@ theorem spectralRadius_two : spectralRadius two = 1 := by
   refine spectralRadius_eq (uni_symm hs) (fun _ => rfl)
     ⟨zero_le_one, bdd_one _, fun q hq hb => ?_⟩
   have h1 := cogrowth_eq two 2
-  rw [cogrowth_two, if_pos even_two, Fintype.card_fin, Nat.cast_one, one_pow, one_mul] at h1
+  rw [cogrowth_two, ite_eq_left even_two, Fintype.card_fin, Nat.cast_one, one_pow, one_mul] at h1
   have h2 := hb 2
   rw [← h1] at h2
   exact (one_le_sq_iff₀ hq).1 h2

@@ -206,8 +206,8 @@ theorem cogrowth_eq (s : ι → G) (n : ℕ) :
   refine sum_congr rfl fun w _ => ?_
   rw [mul_one]
   by_cases h : (List.ofFn fun j => s (w j)).prod = 1
-  · rw [if_pos h, h, inv_one, dirac_one]
-  · rw [if_neg h, dirac_of_ne fun h1 => h (inv_eq_one.1 h1)]
+  · rw [ite_eq_left h, h, inv_one, dirac_one]
+  · rw [ite_eq_right h, dirac_of_ne fun h1 => h (inv_eq_one.1 h1)]
 
 theorem spectralRadius_eq_limsup (s : ι → G) : spectralRadius s =
     limsup (fun n : ℕ => (uni s).prob n 1 ^ (1 / (n : ℝ))) atTop := by

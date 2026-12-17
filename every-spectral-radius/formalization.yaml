@@ -270,27 +270,27 @@ alignment:
     - source: "M. Kassabov and I. Pak, arXiv:2404.10870v2, Open Problem 7.1, page 15"
       lean: EverySpectralRadius.openProblem71
       module: EverySpectralRadius.Challenge
-      status: "proof written, not yet compiled in this package; the version for Lean 4.32.0 compiles"
+      status: "proved"
       note: >-
         The printed equality of sets, with the definitions of the paper and the differences listed under
         fidelity.
     - source: "M. Kassabov and I. Pak, arXiv:2404.10870v2, Section 1.3, page 2, the sentence on every α in (0,1]"
       lean: EverySpectralRadius.exists_spectralRadius_eq
       module: EverySpectralRadius.Challenge
-      status: "proof written, not yet compiled in this package; the version for Lean 4.32.0 compiles"
+      status: "proved"
       note: >-
         Every number in (0,1] occurs, for a set of generators without repetition and without 1.
     - source: "M. Kassabov and I. Pak, arXiv:2404.10870v2, Section 7.4, page 15, the sets X_{ρ,k}"
       lean: EverySpectralRadius.exists_interval_card
       module: EverySpectralRadius.Challenge
-      status: "proof written, not yet compiled"
+      status: "proved"
       note: >-
         Not a printed question. For each k ≥ 465920 the set of spectral radii for k generators contains an
         interval.
     - source: "J. Bell, H. Liu and M. Mishna, arXiv:2110.00089v1, Question 4.2, page 17"
       lean: EverySpectralRadius.exists_card_mul_spectralRadius_eq
       module: EverySpectralRadius.Challenge
-      status: "proof written, not yet compiled"
+      status: "proved"
       note: >-
         A partial answer: every number from some y₀ on is realized. The numbers between 2√2 and y₀ are not
         treated.

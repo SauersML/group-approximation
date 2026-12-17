@@ -79,10 +79,10 @@ theorem exists_involutions (i : ℕ) : ∃ t : Fin i → (Fin i → ℤˣ),
   refine ⟨fun j l => if l = j then -1 else 1, fun j j' h => ?_, fun j h => ?_, fun j => ?_⟩
   · by_contra hne
     have h1 : (if j = j then (-1 : ℤˣ) else 1) = if j = j' then -1 else 1 := congrFun h j
-    rw [if_pos rfl, if_neg hne] at h1
+    rw [ite_eq_left rfl, ite_eq_right hne] at h1
     exact absurd h1 (by decide)
   · have h1 : (if j = j then (-1 : ℤˣ) else 1) = 1 := congrFun h j
-    rw [if_pos rfl] at h1
+    rw [ite_eq_left rfl] at h1
     exact absurd h1 (by decide)
   · exact funext fun l => (Int.units_inv_eq_self _).symm
 
