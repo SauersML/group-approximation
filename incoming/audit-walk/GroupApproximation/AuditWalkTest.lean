@@ -15,8 +15,8 @@ declarations escape the audit. -/
 def inCorpusModule (env : Environment) (moduleRoot : Name) (n : Name) : Bool :=
   match env.getModuleIdxFor? n with
   | some idx =>
-      match env.header.moduleNames[idx.toNat]? with
-      | some m => m.getRoot == moduleRoot
+      match env.header.modules[idx.toNat]? with
+      | some m => m.module.getRoot == moduleRoot
       | none => false
   | none => false
 
@@ -186,6 +186,19 @@ partial def oldReachableFrom (env : Environment) (visited : NameSet) :
             (ci.getUsedConstantsAsSet.toList ++ ctors ++ rest)
       | none => oldReachableFrom env visited rest
 
+/-- Was `n` compiled in a module of the corpus source tree?
+
+Membership is deliberately by module, not namespace.  A project file may
+open `Algebra`, `Ring`, or any other namespace; that must not let its
+declarations escape the audit. -/
+def oldInCorpusModule (env : Environment) (moduleRoot : Name) (n : Name) : Bool :=
+  match env.getModuleIdxFor? n with
+  | some idx =>
+      match env.header.moduleNames[idx.toNat]? with
+      | some m => m.getRoot == moduleRoot
+      | none => false
+  | none => false
+
 /-- Old: everything that `closureContainsGo` went through. -/
 partial def oldDependencies (env : Environment) (visited : NameSet) : List Name → NameSet
   | [] => visited
@@ -195,6 +208,12 @@ partial def oldDependencies (env : Environment) (visited : NameSet) : List Name 
       match env.find? n with
       | some ci => oldDependencies env (visited.insert n) (ci.getUsedConstantsAsSet.toList ++ rest)
       | none => oldDependencies env (visited.insert n) rest
+
+/-- As in scripts/StatementClosure.lean. -/
+def moduleOf? (env : Environment) (n : Name) : Option Name :=
+  match env.getModuleIdxFor? n with
+  | some idx => env.header.modules[idx.toNat]?.map (·.module)
+  | none => none
 
 /-- Do both hold the same names, looking at this library only if `inside`? -/
 def agree (env : Environment) (inside : Bool) (old : List Name) (new : Std.HashSet Name) : Bool :=
@@ -211,6 +230,17 @@ run_cmd do
   let new := dependencies env root
   logInfo m!"new walk of one route guard: {new.size} constants"
   let t2 ← IO.monoMsNow
+  for n in old do
+    let was := oldInCorpusModule env `GroupApproximation n
+    unless inCorpusModule env `GroupApproximation n == was &&
+        ((moduleOf? env n).map Name.getRoot == some `GroupApproximation) == was do
+      throwError "{n}: the two tests for the library differ"
+  let s0 ← IO.monoMsNow
+  let all := env.constants.fold (init := 0) fun k n _ =>
+    if inCorpusModule env `GroupApproximation n then k + 1 else k
+  logInfo m!"{all} names of the library among all"
+  let s1 ← IO.monoMsNow
+  logInfo m!"ms: {old.length} names tested both ways {s0 - t2}, all names of the environment {s1 - s0}"
   unless agree env true old new do throwError "route guards: the walks differ"
   for n in [`GroupApproximation.UltraproductModelConstruction.rowMat_conjDouble_mulVec,
       `GroupApproximation.ProperProjectionCompression.unitary_conjugate_eq_of_absorbs] do
