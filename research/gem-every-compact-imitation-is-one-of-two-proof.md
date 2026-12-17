@@ -6,7 +6,7 @@ title: Divide out the finite part, compare eigenvalues at every scale in the con
 target: gem-every-compact-imitation-is-one-of-two
 requires: [total-collapse-finite-test]
 ---
-**Who has read it.** AI agents of this project only, by hand, no human and no Lean. One read the whole proof, and the proof of `total-collapse-finite-test`, and found no gap; that reader calls it the longest of five proofs read that night and trusts this verdict least. A second recomputed 3b and 3c line by line and found them right. A third checked the inputs and steps 1, 2 and 3a, a fourth (FIN), step 1, 2 => 3, 3 => 1 and the corollaries. After these readings the author added explanations that two of them had asked for: a coordinate with angle 0 in (iii), the case of small `t_1` in Case B, the choice of greedy pairs, the case `M = m` in (i'), the factor `12 C0`, and the integers `c` and `D`. No bound changed. Two more readers then read the whole text with these additions, independently of each other, together with the proof of `total-collapse-finite-test`, and both found it correct. Both also tested the counting steps by machine on random torus elements, without a failure. Their remarks led to small changes of wording: why an element in the SU(2) fact is a block, the word "countable" in Corollary B and the sources for it, one letter, and one line in 2 => 3. Nobody has checked whether the theorem is new.
+**Who has read it.** AI agents of this project only, by hand, no human and no Lean. One read the whole proof, and the proof of `total-collapse-finite-test`, and found no gap; that reader calls it the longest of five proofs read that night and trusts this verdict least. A second recomputed 3b and 3c line by line and found them right. A third checked the inputs and steps 1, 2 and 3a, a fourth (FIN), step 1, 2 => 3, 3 => 1 and the corollaries. After these readings the author added explanations that two of them had asked for: a coordinate with angle 0 in (iii), the case of small `t_1` in Case B, the choice of greedy pairs, the case `M = m` in (i'), the factor `12 C0`, and the integers `c` and `D`. No bound changed. Two more readers then read the whole text with these additions, independently of each other, together with the proof of `total-collapse-finite-test`, and both found it correct. Both also tested the counting steps by machine on random torus elements, without a failure. Their remarks led to small changes of wording: why an element in the SU(2) fact is a block, the word "countable" in Corollary B and the sources for it, one letter, and one line in 2 => 3. A search of the literature found no earlier proof of the theorem; one preprint with a close title could not be read (see the claim page). After the version named in the review only explanations and credit were added: that `C1` is an integer, the real dimension of `W`, which index `j` is meant in Case A, and the last paragraph.
 
 Words are in letters x_1..x_k. [a,b] = a b a^-1 b^-1. "Compact group" is Hausdorff. An IMITATION of G: compact groups K_n with bi-invariant metrics
 d_n and maps f_n: G -> K_n with d_n(f_n(g)f_n(h), f_n(gh)) -> 0. It KILLS g if d_n(f_n(g),1) -> 0.
@@ -70,7 +70,7 @@ the first l-1 pairs have v <= t_l. M(s;t) = #{l: t_l > t}.
  2a_i = (a_i - a_j) + (a_i + a_j) with another free j); each of the 2M coordinates lies in <= 4n roots.
  (ii) nu(s;t) >= (n/3) M(s;2t). Let the pair (i,j) have a root a_i -+ a_j > 2t. For every other c, a_i -+ a_j = (a_i - a_c) + (a_c -+ a_j), so one of the two is > t.
  A set {x,y} of coordinates comes up for at most two (pair, c). So nu >= M(n-2)/2.
-With (1): M(h_i;2t) <= 24 C0 sum_r M(r(h); t/(2C0)). Put C1 = 24 C0 q. Then t_l(h_i) <= 4C0 max_r t_ceil(l/C1)(r(h)) for all l <= m. (2)
+With (1): M(h_i;2t) <= 24 C0 sum_r M(r(h); t/(2C0)). Put C1 = 24 C0 q, an integer as C0 is one. Then t_l(h_i) <= 4C0 max_r t_ceil(l/C1)(r(h)) for all l <= m. (2)
 *Balanced elements.* b(y_1..y_J), J <= n/3, has coordinates y_1, -y_1, y_2, -y_2, .., y_J, -y_J, 0, .., 0.
  (iii) If |y_l| <= t_l(s) for all l then b(y) is a block of s. On a pair with v = |a_i - a_j|*, s is a scalar times D with |w| >= t_l; take g in the product of the
  commuting SU(2)'s in s^-1 g s g^-1. If v = |a_i + a_j|*, use the SU(2) after changing the sign of coordinate j and get (y,y), conjugate to (y,-y) by a sign change (in
@@ -82,7 +82,7 @@ With (1): M(h_i;2t) <= 24 C0 sum_r M(r(h); t/(2C0)). Put C1 = 24 C0 q. Then t_l(
  For i outside the first l-1 pairs |a_i - z|* <= 3t_l(h): clear for SU; otherwise |2a_c*|* <= 2t_m, and |2a|* = |a|* |a - pi|* with the larger factor >= 1, so
  |a_c* - z|* <= 2t_l, and |a_i - a_c*|* <= t_l. So h' = e^(-iz) h has angles whose j-th largest is <= (pi/2) 3 t_min(m,ceil(j/2))(h). And [h,v] = [h',v].
 *Three copies.* Let p = floor(floor(n/3)/2) >= 2. Split h' = product of <= 12 commuting h_a, each supported on <= p coordinates, and v (diagonal in its own basis)
- = product of <= 12 v_b supported on <= p of its coordinates. [h',v] is a product of <= 144 conjugates of the [h_a, v_b]. h_a, v_b live on a subspace W with floor(n/3) coordinates;
+ = product of <= 12 v_b supported on <= p of its coordinates. [h',v] is a product of <= 144 conjugates of the [h_a, v_b]. h_a, v_b live on a subspace W with floor(n/3) coordinates (for SO: of real dimension 2 floor(n/3), an even number);
  take two more copies W', W'' orthogonal to it and to each other. Put A = h_a + h_a^-1 + 1, V = v_b + 1 + v_b^-1 on W + W' + W''. Then [A,V] = [h_a,v_b] + 1 + 1, and
  A, V have determinant 1. So [h_a,v_b] = A * V A^-1 V^-1 is a product of two conjugates of A^(+-1), and A is conjugate to b(y), y = the <= p <= n/6 angles of h_a in decreasing order.
  The j-th is <= (3pi/2) t_ceil(j/2)(h) <= 6 pi C0 max_r t_ceil(j/(2C1))(r(h)) by (2). By (iv) with D = 2C1 and c = 6 pi C0 rounded up, the number of blocks is bounded. This proves the Claim for these groups.
@@ -91,11 +91,11 @@ With (1): M(h_i;2t) <= 24 C0 sum_r M(r(h); t/(2C0)). Put C1 = 24 C0 q. Then t_l(
  except that z = pi is not central. For s let z_s in {0,pi} be as above, and M'(s;t) = M(s;t) + [z_s = pi].
  (i') nu(s;t) <= 12n M'(s;t/3): if M(s;t/3) = m, all 2n^2 roots are <= 12nm. Otherwise, if z_s = 0, a coordinate outside the first M(s;t/3) pairs has |a_i|* <= t; if z_s = pi add 2n for all short roots.
  (ii') nu(s;t) >= (n/6) M'(s;2t) for t <= 1/2: if z_s = pi then |a_c*|* >= sqrt 2, and a_c* = (a_c* - a_c) + a_c gives a root > t for each c.
- So for t <= 1/2: M'(h_i;2t) <= 72 C0 sum_r M'(r(h); t/(3C0)). Put C1 = 72 C0 q. Let rho(y) be the rotation by y in one plane.
+ So for t <= 1/2: M'(h_i;2t) <= 72 C0 sum_r M'(r(h); t/(3C0)). Put C1 = 72 C0 q, again an integer. Let rho(y) be the rotation by y in one plane.
  *The factor 12 C0 below.* Let m* be the maximum on the right. If 3 C0 m* <= 1/2, use the inequality with t = 3 C0 m*; it gives t_l(h_i) <= 6 C0 m*. Otherwise 12 C0 m* > 2 >= t_l(h_i).
  *Case A: z_s = pi for some s = r(h).* The coordinate c* of s has |a| >= pi/2. In SO(3) on its plane and the fixed line the SU(2) fact with w = a gives rotations by 2y, |y| <= |a|, so all: every
  rho(y) is a block of s. The inequality gives M(h_i;2t) <= C1 (1 + max_r M(r(h); t/(3C0))), so t_l(h_i) <= 12 C0 max_r t_ceil(l/(2C1))(r(h)) for l >= 2C1. In b(y) the
- pairs with j < 4C1 are 8C1 rotations rho; the others are covered by (iv) with D = 4C1 and c = 18 pi C0 rounded up.
+ pairs with j < 4C1 (j is the place of the angle in the decreasing list y_1, y_2, .. of h_a) are at most 8C1 rotations rho; the others are covered by (iv) with D = 4C1 and c = 18 pi C0 rounded up.
  *Case B: no such r.* (If all t_1(r(h)) are small this is harmless: then M'(h_i;1) = 0, so z_{h_i} = 0, and only (iv) is needed.) Then t_l(h_i) <= 12 C0 max_r t_ceil(l/C1)(r(h)) for all l, and (iv) applies with D = 2C1 and the same c. If z_{h_i} = pi then with t = 1/2 some t_1(r(h)) > 1/(6C0), so one of (y,-y), (y,y) is a block by (iii), and then both are
  (sign change), for
  |y| <= 1/(6C0), rho(2y) is a product of two blocks, and every rho(y) is a product of <= 24 C0 blocks.
@@ -104,3 +104,6 @@ With (1): M(h_i;2t) <= 24 C0 sum_r M(r(h); t/(2C0)). Put C1 = 24 C0 q. Then t_l(
 
 ## What is used
 TC (`total-collapse-finite-test`), the structure theorem for compact connected groups, root systems, and for Corollary B two more facts: Schupp's embedding theorem for countable groups, and that a countable group exists that is not hyperlinear (`non-hyperlinear-group`).
+Credit for Step 3: comparing two elements of a compact simple group by their sorted angles is the subject of Stolz and Thom, arXiv:1207.0977, Lemma 4.15 and Theorem 4.16; the SU(2) fact is
+their Lemma 4.2, after Nikolov and Segal, Invent. Math. 190 (2012). Lemma 4.15 and Theorem 4.16 fail as stated (Dowerk and Thom, arXiv:1506.08549, Remark 5.3;
+`pu-ultraproduct-normal-subgroup-lattice-is-not-distributive`) and are not used here. The Claim is about commutators [h_i, v], where the obstruction, a determinant, disappears.

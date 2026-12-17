@@ -18,13 +18,27 @@ distinct_from:
 
 **Status.** Proved in `gem-every-compact-imitation-is-one-of-two-proof`, which uses `total-collapse-finite-test`. The proof has been read by AI agents only; the route says who checked what.
 
-**What it gives.** (The readers of the proof did not check this list.)
+**What it gives.** (The readers of the proof did not check this list, nor the two sections on credit and on printed questions.)
 
 - *One weakest property.* Being imitated by compact groups with bi-invariant metrics follows from each of: sofic, hyperlinear, MF, weakly sofic, linear sofic over any field (through finite groups, `linear-sofic-implies-weakly-sofic-over-every-field`), and approximation in any unitarily invariant norm. For a finitely generated simple group it is exactly "hyperlinear or weakly sofic".
 - *One group for all rulers.* Take a countable group that is not hyperlinear and a countable group that is not weakly sofic, and embed their product in a two-generator simple group (`countable-group-embeds-in-two-generator-simple-group`). Both failures pass to the simple group, so by 1 => 3 each of its elements is killed by every imitation. So `gem-one-group-defeats-all-imitation` holds if and only if `non-weakly-sofic-group-exists` holds. No single construction has to do both jobs.
 - *The unitary part alone.* For a finitely generated simple group, "not hyperlinear" already gives "not MF" and "not sofic". This part is `total-collapse-finite-test`.
 
 **The two properties in 1 are different.** Weakly sofic does not imply hyperlinear (`weakly-sofic-not-hyperlinear`). Whether hyperlinear implies weakly sofic is open (`hyperlinear-non-weakly-sofic-group`).
+
+**Names and credit.** We found no earlier proof of the theorem. One preprint with a close title could not be read: J. Gismatullin, *On weak sofic and weak hyperlinear groups*, cited in Oberwolfach Report 47/2014, p. 2660.
+
+- Groups imitated by compact groups with bi-invariant metrics were introduced by Gismatullin as *weakly hyperlinear* groups; in print in Arzhantseva and Cherix, arXiv:2008.12954, Definition 22, and Doucha, arXiv:1601.07449. In these words: a finitely generated simple group is weakly hyperlinear if and only if it is hyperlinear or weakly sofic.
+- A criterion with finitely many relators, for finitely generated simple groups that are not weakly sofic: Gismatullin, same report, Theorem 4. It is an older form of the finite side of 1 <=> 2.
+- For finite groups, the reduction to one family: Nikolov, Schneider and Thom, arXiv:1703.06092, Theorem 4, with `PSL_n(q)`.
+- Imitation described by products of at most `K` conjugates, without metrics: Glebsky, arXiv:1506.06940, Definition 6 and Lemma 3.
+- To put a bad group into a simple group, so that no nontrivial quotient can be imitated: Fournier-Facio, arXiv:2512.09180, Lemma 2.1 and Remark 2.2.
+- For the comparison of elements by sorted angles, see the end of the proof page.
+
+**Printed questions it touches.**
+
+- *Thom, arXiv:1712.01052, Question 1.9: is any group a sub-quotient of a compact group?* Read it as "subgroup of a quotient by any normal subgroup, closed or not". Suppose `G` satisfies 1, and let `G -> C/N` be a homomorphism with `C` compact. Lift the generators to a tuple `x` in `C`. Then `r(x)` lies in `N` for `r` in `R`, so by 2 each `x_i` lies in `N`, and the homomorphism is trivial. So if some countable group is not weakly sofic, the simple group above embeds in no quotient of a compact group, and the answer is no. If every countable group is weakly sofic, the answer is yes for countable groups, since a metric ultraproduct of finite groups is a quotient of their product, which is compact. So for countable groups this question and the question of Glebsky and Rivera are equivalent.
+- *Glebsky, arXiv:1405.7329v3, Open Question 15: is a factor of a direct product of groups `PSU(n)` hyperlinear?* A partial answer: every nontrivial finitely generated subgroup of such a factor has a nontrivial quotient that is hyperlinear or weakly sofic.
 
 **Plan of the proof.**
 
@@ -36,5 +50,5 @@ distinct_from:
 
 ## Attempts
 
-- **Domination of single elements is false.** One would like: if `g` in `PU(m)` has singular values dominated by those of `s`, then `g` is a product of boundedly many conjugates of `s` and its inverse. For `s = diag(e^(ia), 1, ..., 1)` and `g = diag(e^(ia/2), 1, ..., 1)` with `a/pi` irrational this fails: the determinant forces about `m` factors. That is why the proof works with commutators `[g, v]` and uses that `G` is perfect.
+- **Domination of single elements is false.** One would like: if `g` in `PU(m)` has singular values dominated by those of `s`, then `g` is a product of boundedly many conjugates of `s` and its inverse. For `s = diag(e^(ia), 1, ..., 1)` and `g = diag(e^(ia/2), 1, ..., 1)` with `a/pi` irrational this fails: the determinant forces about `m` factors. This obstruction is known: Dowerk and Thom, arXiv:1506.08549, Remark 5.3; in ultraproducts, `pu-ultraproduct-normal-subgroup-lattice-is-not-distributive`. That is why the proof works with commutators `[g, v]` and uses that `G` is perfect.
 - **Unnormalized Schatten norms below 2 by positive definite functions.** For exponent 2 the exterior algebra turns the unnormalized norm into the normalized one (`schatten-classes-nest-modulo-nilpotent-kernels`). For `1 <= p < 2` the function `Tr |1 - u|^p` on `U(d)` is not conditionally negative definite for large `d`: near 1 that would embed the Hermitian matrices with the Schatten `p`-norm isometrically in an `L^p` space. So the same trick does not extend by this road. The theorem does not need it.
