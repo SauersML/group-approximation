@@ -5,8 +5,6 @@ kind: claim
 title: "For every monotone system of n spins, random updates mix within n log(4n) relaxation times, whatever the temperature and the field, and a factor of order n is needed"
 ---
 
-**A written proof exists; nobody but its author has read it:** `research/artifacts/drafts-1217/monotone-systems-mix-in-n-log-n-relaxation-times-draft.md`.
-
 ## In plain words
 
 Two numbers measure how fast a random process forgets its start. The relaxation time looks at the slowest mode in equilibrium. The mixing time looks at the worst start. The usual comparison between them has the factor `log(1/μ_min)`, where `μ_min` is the probability of the rarest state, and this can be as large as one likes at low temperature. For spins that like to agree (or, more generally, for monotone systems) the factor is at most `n log(4n)`, with no dependence on the temperature or the field.
@@ -21,11 +19,14 @@ Let `μ` be a probability distribution on `{-1,1}^V`, `n = |V|`, that gives ever
 
 **Corollary.** For every monotone system and every order `α` of the vertices, with `P_α` the chain that redraws all spins once in this order, `n t_mix(P_α) >= (t_mix(P) - 1)/(20 n log(4n))`. So a fixed order is never faster than random updates by more than a factor of order `n log n`. The same path shows that a factor of order `n` occurs.
 
+DERIVATION
+monotone-systems-mix-in-n-log-n-relaxation-times-proof
+
 ## What was known
 
 - `t_mix(P) <= t_rel(P) log(4/μ_min)` for every reversible chain with eigenvalues at least 0. If all conditional probabilities are bounded away from 0, this is already of order `n t_rel(P)`, and the theorem says nothing new.
-- For the ferromagnetic Ising model without field the all-plus state has probability at least `2^(-n)`, and item 2 of `ising-sweeps-gain-at-most-a-logarithm` gives `t_mix(P) <= (log(4n) + 0.35 n) t_rel(P)`. This is slightly better than the theorem. The theorem is of use with a field, or for other monotone systems.
+- For the ferromagnetic Ising model without field the all-plus state has probability at least `2^(-n)`, and item 2 of `ising-sweeps-gain-at-most-a-logarithm` gives `t_mix(P) <= (log(4n) + 0.35 n) t_rel(P)`. This is better than the theorem by a factor of order `log n`. The theorem is of use with a field, or for other monotone systems.
 - That the law started from the top state has an increasing density at all times is due to Peres and Winkler (arXiv:1112.0603).
 - Feng and Yang (arXiv:2507.11031) bound mixing from the top state for monotone systems by comparison with field dynamics. We found no bound by the relaxation time in the main text of that paper; its appendices were not read.
 
-A short search on 17 December 2026 found no earlier source for the theorem. The proof is short, and we do not claim that it is new.
+**Status (2026-12-17).** AI proof, checked by hand by a second AI agent. No human expert has checked it. Short searches by both found no earlier source for the theorem. The proof is short, and we do not claim that it is new.

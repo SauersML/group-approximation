@@ -1,6 +1,13 @@
-**A written proof exists; nobody but its author has read it.** It belongs to the claim `monotone-systems-mix-in-n-log-n-relaxation-times`. Notation as there. AI-written, 17 December 2026.
+---
+rg: 2
+id: monotone-systems-mix-in-n-log-n-relaxation-times-proof
+kind: route
+title: "From all plus the density stays increasing; leaving an up-set lowers the total spin by exactly 2, so the total spin forgets the start at rate gap/n"
+target: monotone-systems-mix-in-n-log-n-relaxation-times
+requires: [no-update-order-beats-the-relaxation-time]
+---
 
-# Proof of the theorem
+Notation as on the page of the claim. The page named under `requires` is used only for the example and the corollary.
 
 `P` is self-adjoint in `L^2(μ)`. Let `γ = 1/t_rel(P)` be its gap, `<f, g> = Σ_x μ(x) f(x) g(x)`, `Cov` the covariance under `μ`, and
 
@@ -26,13 +33,15 @@ So `a_t <= (1 - γ/n)^t a_0`. In the same way, with plus and minus exchanged, `b
 
 This is at most `1/4` as soon as `t >= (n/γ) log(4n)`. QED
 
+Steps 1 and 2 use only that the chain is reversible, maps increasing functions to increasing functions and changes one spin at a time.
+
 # The factor n is needed
 
 Take the path `1, ..., n` with coupling `J = 10 log n`, a field `2 log n` towards plus at the vertices `2, ..., n` and `20 log n` at vertex `1`: `μ(σ) ∝ exp(J Σ σ_i σ_(i+1) + Σ h_i σ_i)`. It is monotone.
 
 *Relaxation time.* Update the vertices in the order `1, ..., n`, from any start. Vertex `1` gets a total field of at least `10 log n`. Vertex `i > 1`, if `i - 1` is already plus, gets at least `2 log n`. A spin in a total field `H` becomes minus with probability at most `e^(-2H)`. So after one sweep all spins are plus, except with probability at most `n · n^(-4) = n^(-3)`. As `μ` is preserved by the sweep, `μ` also gives all plus a probability of at least `1 - n^(-3)`. So `t_mix(P_α) = 1` for `n >= 2`, and `t_rel(P) <= 20 n` by the theorem of `no-update-order-beats-the-relaxation-time`.
 
-*Mixing time.* Start random updates from all minus. As long as vertex `i > 1` and its neighbours are minus, an update of `i` gives plus with probability at most `n^(-16)`: the total field is `-18 log n` for `1 < i < n` and `-8 log n` for `i = n`. So during `n^2` steps, except with probability at most `n^(-14)`, a vertex `i > 1` can become plus for the first time only after `i - 1` has. The time until vertex `n` is plus is then at least a sum of `n - 1` independent waiting times with mean `n` each, for the choice of the vertices `2, ..., n` in this order. The sum has mean `n (n-1)` and variance at most `n^3`. So by Chebyshev it is larger than `n^2/2` with probability tending to 1, while under `μ` vertex `n` is plus with probability at least `1 - n^(-3)`. So `t_mix(P) >= n^2/2` for large `n`.
+*Mixing time.* Start random updates from all minus. As long as vertex `i > 1` and its neighbours are minus, an update of `i` gives plus with probability at most `n^(-16)`: the total field is `-18 log n` for `1 < i < n` and `-8 log n` for `i = n`. So during `n^2` steps, except with probability at most `n^(-14)`, no vertex `i > 1` turns plus while all its neighbours are minus. Suppose that this is so, and let `T_i` be the first time at which `i` is plus. Then `T_i > T_(i-1)` for all `i > 1`, up to time `n^2`. Indeed, take the first time at which some `i > 1` becomes plus although `i - 1` never was. Then `i + 1` was never plus either, since otherwise the rule would have failed earlier, at `i + 1`. So `i` and its neighbours were minus, which we excluded. Let `S_1 = 0` and let `S_i` be the first time after `S_(i-1)` at which vertex `i` is chosen. Vertex `i` is chosen at time `T_i`, and `T_i > T_(i-1) >= S_(i-1)`, so `T_i >= S_i` by induction. It does no harm if a vertex turns minus again. `S_n` is a sum of `n - 1` independent waiting times with mean `n` each. The sum has mean `n (n-1)` and variance at most `n^3`. So by Chebyshev it is larger than `n^2/2` with probability tending to 1, while under `μ` vertex `n` is plus with probability at least `1 - n^(-3)`. So `t_mix(P) >= n^2/2` for large `n`.
 
 # The corollary
 
